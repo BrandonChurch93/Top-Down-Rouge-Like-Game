@@ -184,7 +184,7 @@ describe('a weapon that takes the facing is the same weapon on any direction las
     expectSame(watch(WEAPONS[0]!.id, r, unit(1, 0)), watch(WEAPONS[0]!.id, r, null));
   });
 
-  // THE ONE DOOR (frame.ts, facingDir; kit/addenda/036): the way forward is the contract's word rider.dir, or
+  // THE ONE DOOR (frame.ts, wayForward; kit/addenda/036): the way forward is the contract's word rider.dir, or
   // the told side, level, while rider.faceTold stands. Each on the first weapon of the list, at its first rank.
   it('the side his PICTURE shows turns no weapon: the picture laid to the left, the direction not ridden, the field is the start\'s', () => {
     const r = checkRows(WEAPONS[0]!.id)[0]!;
@@ -203,6 +203,17 @@ describe('a weapon that takes the facing is the same weapon on any direction las
     const up = QUARTERS[1]!.d;
     const first = watch(WEAPONS[0]!.id, r, null);
     expectSame(watch(WEAPONS[0]!.id, r, left, 'turned', (fx) => { ridden(fx, up.x, up.y); fx.state.rider.faceTold = Math.sign(left.x) as 1 | -1; }), first);
+  });
+  it('a told DIRECTION stands over the told side and the direction ridden (SYS l.93; the contract\'s wayForward, rider.faceToldDir): ridden along the height, told aslant, the field is the start\'s turned aslant', () => {
+    const r = checkRows(WEAPONS[0]!.id)[0]!;
+    const told = ASLANT[0]!.d;
+    const up = QUARTERS[1]!.d;
+    const first = watch(WEAPONS[0]!.id, r, null);
+    expectSame(watch(WEAPONS[0]!.id, r, told, 'turned', (fx) => {
+      ridden(fx, up.x, up.y);
+      fx.state.rider.faceTold = Math.sign(told.x) as 1 | -1;
+      fx.state.rider.faceToldDir = { x: told.x, y: told.y };
+    }), first);
   });
 
   for (const w of WEAPONS) {

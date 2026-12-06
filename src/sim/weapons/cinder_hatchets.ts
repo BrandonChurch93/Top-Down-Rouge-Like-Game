@@ -8,7 +8,7 @@ import { cos, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
-  addBurn, animScale, beat, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, inCircle, LEFT, nameOf,
+  addBurn, animScale, beat, byNearThenOld, cycle, DEG, facingAngle, flash, foes, hit, inCapsule, inCircle, LEFT, nameOf,
   num, ownList, ownNumber, periodS, row, rowFlag, rowHas, shotStop, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -76,7 +76,7 @@ function burst(f: Fire, h: Hatchet): void {
   const radius = sized(f, row(f, 'burst_radius_L'));
   // The beat `burst` (game-plan/SOUND.md l.290): a hatchet that has hit a foe bursts where it ends.
   beat(f, 'burst', at);
-  show(f, `burst${h.n}`, { kind: 'circle', x: at.x, y: at.y, r: radius }, { from: f.now, until: f.now });
+  flash(f, `burst${h.n}`, { kind: 'circle', x: at.x, y: at.y, r: radius });
   strikeProps(f, (b) => inCircle(b, at.x, at.y, radius));
   for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, radius)).sort(byNearThenOld(at))) {
     // For a guard: a burst, an area hit from the burst's centre.

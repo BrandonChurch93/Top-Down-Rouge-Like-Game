@@ -1,0 +1,132 @@
+{
+ "browser": "156.0.8078.48",
+ "drawing": "software (SwiftShader)",
+ "fill_shown_percent": 40,
+ "name_bytes_inline": 11356,
+ "rows": [
+  {
+   "window": "wide",
+   "family": "computer",
+   "named": false,
+   "track": [
+    562,
+    534.5,
+    796,
+    11
+   ],
+   "name": null,
+   "dpr": 1
+  },
+  {
+   "window": "ipad",
+   "family": "ipad",
+   "named": false,
+   "track": [
+    284,
+    380,
+    456,
+    8
+   ],
+   "name": null,
+   "dpr": 2
+  },
+  {
+   "window": "phoneUpright",
+   "family": "upright_phone",
+   "named": false,
+   "track": [
+    31,
+    422,
+    331,
+    8
+   ],
+   "name": null,
+   "dpr": 3
+  },
+  {
+   "window": "phoneSideways",
+   "family": "sideways_phone",
+   "named": false,
+   "track": [
+    274.5,
+    192.5,
+    303,
+    8
+   ],
+   "name": null,
+   "dpr": 3
+  },
+  {
+   "window": "wide",
+   "family": "computer",
+   "named": true,
+   "track": [
+    562,
+    587.25,
+    796,
+    11
+   ],
+   "name": [
+    562,
+    481.75,
+    796,
+    72.5
+   ],
+   "dpr": 1
+  },
+  {
+   "window": "ipad",
+   "family": "ipad",
+   "named": true,
+   "track": [
+    284,
+    412.77,
+    456,
+    8
+   ],
+   "name": [
+    284,
+    347.23,
+    456,
+    41.53
+   ],
+   "dpr": 2
+  },
+  {
+   "window": "phoneUpright",
+   "family": "upright_phone",
+   "named": true,
+   "track": [
+    31,
+    449.06,
+    331,
+    8
+   ],
+   "name": [
+    31,
+    394.92,
+    331,
+    30.14
+   ],
+   "dpr": 3
+  },
+  {
+   "window": "phoneSideways",
+   "family": "sideways_phone",
+   "named": true,
+   "track": [
+    274.5,
+    218.3,
+    303,
+    8
+   ],
+   "name": [
+    274.5,
+    166.7,
+    303,
+    27.59
+   ],
+   "dpr": 3
+  }
+ ]
+}

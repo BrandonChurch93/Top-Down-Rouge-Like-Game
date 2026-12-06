@@ -1,0 +1,304 @@
+{
+ "sha": "35453b95",
+ "browser": "156.0.8078.48",
+ "drawing": "software (SwiftShader)",
+ "lands": [
+  "la1",
+  "la4",
+  "la5"
+ ],
+ "windows": {
+  "wide": {
+   "window": "1920x1080",
+   "ride": {
+    "id": "menu.title.ride",
+    "x": 48,
+    "y": 339,
+    "width": 796,
+    "height": 162
+   },
+   "bar": {
+    "x": 48,
+    "y": 512,
+    "width": 796,
+    "height": 11
+   },
+   "asking": true,
+   "first": {
+    "screen": "title",
+    "live": 0,
+    "tick": null,
+    "pressed": true,
+    "control": "menu.title.ride"
+   },
+   "shares": [
+    [
+     0.06918238993710692,
+     54.610493667614364
+    ],
+    [
+     0.9408284023668639,
+     742.6615870957282
+    ],
+    [
+     0.9467455621301775,
+     747.3324146875252
+    ],
+    [
+     0.9526627218934911,
+     752.0032422793223
+    ],
+    [
+     0.9644970414201184,
+     761.3448974629164
+    ],
+    [
+     0.9704142011834319,
+     766.0157250547134
+    ],
+    [
+     0.9763313609467456,
+     770.6865526465104
+    ],
+    [
+     0.9822485207100592,
+     775.3573802383075
+    ],
+    [
+     0.9940828402366864,
+     784.6990354219015
+    ]
+   ],
+   "heldFiles": 11,
+   "midStill": 0.9408284023668639,
+   "comeStill": {
+    "share": 0.9940828402366864,
+    "drawnByTheLookBeforeIt": true,
+    "theMarkStillStoodAfterIt": true
+   },
+   "ended": true,
+   "begun": true,
+   "screenAfter": "teach_captions",
+   "faults": []
+  },
+  "ipad": {
+   "window": "2048x1536",
+   "ride": {
+    "id": "menu.title.ride",
+    "x": 48,
+    "y": 552,
+    "width": 912,
+    "height": 200
+   },
+   "bar": {
+    "x": 48,
+    "y": 768,
+    "width": 912,
+    "height": 16
+   },
+   "asking": true,
+   "first": {
+    "screen": "title",
+    "live": 0,
+    "tick": null,
+    "pressed": true,
+    "control": "menu.title.ride"
+   },
+   "shares": [
+    [
+     0.06707317073170732,
+     60.52388907450719
+    ],
+    [
+     0.9425287356321839,
+     850.4966147063454
+    ],
+    [
+     0.9482758620689655,
+     855.6825696740672
+    ],
+    [
+     0.9540229885057471,
+     860.8685246417887
+    ],
+    [
+     0.9655172413793104,
+     871.240434577232
+    ],
+    [
+     0.9712643678160919,
+     876.4263895449536
+    ],
+    [
+     0.9770114942528736,
+     881.6123445126752
+    ],
+    [
+     0.9827586206896551,
+     886.7982994803968
+    ],
+    [
+     0.9942528735632183,
+     897.1702094158401
+    ]
+   ],
+   "heldFiles": 11,
+   "midStill": 0.9425287356321839,
+   "comeStill": {
+    "share": 0.9942528735632183,
+    "drawnByTheLookBeforeIt": true,
+    "theMarkStillStoodAfterIt": true
+   },
+   "ended": true,
+   "begun": true,
+   "screenAfter": "teach_captions",
+   "faults": []
+  },
+  "phoneUpright": {
+   "window": "1179x2556",
+   "ride": {
+    "id": "menu.title.ride",
+    "x": 93,
+    "y": 2148,
+    "width": 993,
+    "height": 258
+   },
+   "bar": {
+    "x": 93,
+    "y": 2430,
+    "width": 993,
+    "height": 24
+   },
+   "asking": true,
+   "first": {
+    "screen": "title",
+    "live": 0,
+    "tick": null,
+    "pressed": true,
+    "control": "menu.title.ride"
+   },
+   "shares": [
+    [
+     0.06707317073170732,
+     65.63339458737053
+    ],
+    [
+     0.9425287356321839,
+     922.2966461974491
+    ],
+    [
+     0.9482758620689655,
+     927.9204062352385
+    ],
+    [
+     0.9540229885057471,
+     933.5441662730278
+    ],
+    [
+     0.9655172413793104,
+     944.7916863486065
+    ],
+    [
+     0.9712643678160919,
+     950.4154463863957
+    ],
+    [
+     0.9770114942528736,
+     956.0392064241852
+    ],
+    [
+     0.9827586206896551,
+     961.6629664619744
+    ],
+    [
+     0.9942528735632183,
+     972.9104865375531
+    ]
+   ],
+   "heldFiles": 11,
+   "midStill": 0.9425287356321839,
+   "comeStill": {
+    "share": 0.9942528735632183,
+    "drawnByTheLookBeforeIt": true,
+    "theMarkStillStoodAfterIt": true
+   },
+   "ended": true,
+   "begun": true,
+   "screenAfter": "teach_captions",
+   "faults": []
+  },
+  "phoneSideways": {
+   "window": "2556x1179",
+   "ride": {
+    "id": "menu.title.ride",
+    "x": 181.5,
+    "y": 355.5,
+    "width": 909,
+    "height": 192
+   },
+   "bar": {
+    "x": 181.5,
+    "y": 571.5,
+    "width": 909,
+    "height": 24
+   },
+   "asking": true,
+   "first": {
+    "screen": "title",
+    "live": 0,
+    "tick": null,
+    "pressed": true,
+    "control": "menu.title.ride"
+   },
+   "shares": [
+    [
+     0.06626506024096386,
+     59.27636573692028
+    ],
+    [
+     0.9431818181818182,
+     843.7084371108343
+    ],
+    [
+     0.9488636363636364,
+     848.7910180572851
+    ],
+    [
+     0.9545454545454546,
+     853.873599003736
+    ],
+    [
+     0.9659090909090909,
+     864.0387608966375
+    ],
+    [
+     0.9715909090909091,
+     869.1213418430883
+    ],
+    [
+     0.9772727272727273,
+     874.2039227895392
+    ],
+    [
+     0.9829545454545454,
+     879.28650373599
+    ],
+    [
+     0.9943181818181818,
+     889.4516656288915
+    ]
+   ],
+   "heldFiles": 11,
+   "midStill": 0.9431818181818182,
+   "comeStill": {
+    "share": 0.9943181818181818,
+    "drawnByTheLookBeforeIt": true,
+    "theMarkStillStoodAfterIt": true
+   },
+   "ended": true,
+   "begun": true,
+   "screenAfter": "teach_captions",
+   "faults": []
+  }
+ }
+}

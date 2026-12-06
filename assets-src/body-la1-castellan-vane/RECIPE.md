@@ -188,6 +188,38 @@ STATE (Dec 5, 2026, 8:52 AM MT): THE PART AS THE LEAD RULED IT (Dec 5, 2026, 8:1
 - `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, upright phone at 300 percent - 4682x2288.jpg` (2,482,495 B)
 - `proof/cure1-game-sheet.json`: the record (each pair of stills: tick, key, place, px a L, the cell, how many px stand apart).
 
+## The four single keys whose helm stands over the guard's, in the game's own stills (the mapper's row O1705; begun on the lead's word of Dec 6, 2026, 2:39 AM MT). No take, nothing cut
+
+The helm's table (`proof/helm-table.json`) names a sheet by its middle key; four keys stand at or over its line while their sheet is not named: `p2-v2-tell-3`, `p2-v3-tell-1`, `p2-v3-strike-1`, `p3-v2-rec-1` (`singles.json`, `single`). The row asks a still of the game of each beside the guard, then the lead's look.
+
+    node assets-src/body-la1-castellan-vane/clip-stills.mjs --clips assets-src/body-la1-castellan-vane/singles.json --windows wide --out out/work/bodies-q4/vane-singles/wide
+    node assets-src/body-la1-castellan-vane/clip-stills.mjs --clips assets-src/body-la1-castellan-vane/singles.json --nopack --windows phoneUpright --out out/work/bodies-q4/vane-singles/phoneUpright
+    python3 assets-src/body-la1-castellan-vane/singles-sheet.py
+
+- `clip-stills.mjs` takes `--clips <file>` (by default `cure2.json`, as before); `CLIPS.json` names the file it rode by. Nothing else of it is changed.
+- `singles.json`: three cards (Phase II the thrust, Phase II the pikes, Phase III the thrust), each with its guard, the single keys, and under `maybe` the neighbours stilled where the game lays them in that playing.
+- `singles-sheet.py` proves before it writes (each still is the window and holds the key it is named for; every single key is stilled after its guard; no two cells of a row are one picture; no sheet of 3 MB or more) and writes six sheets and `proof/singles-sheet.json`. THE GAME's rows are cut out of the stills, nothing laid. THE BARE rows are the same keys as the part holds them, scaled by the sheet to the still's px a L on a flat ground: NOT the game's draw, there for the head's size alone, because the scene's stand-in rider stands over him in the thrust's stills (the page's meeting rider is the one he thrusts at).
+- MEASURED by the rides (seed 1, LA1.10, software drawing): the wide window stilled all four at 64 px a L, the upright phone at 96.44; `p3-v2-recopen-1` was not laid in either playing.
+- PICKS: `singles-sheet.py` l.43 to l.46 (the floor kept about him, the enlargement, the margins, the most bytes: the sheet's own); the bare row's ground is the game cell's mean colour, computed.
+
+## The four single keys CUT SMALLER by code to the guard's helm, no take (the lead's rulings of Dec 6, 2026, 3:17 AM MT on the sheets of cabd2998)
+
+The lead looked at the bare sheet of the wide window at 300 percent: `p3-v2-rec-1 is cut smaller by code to the guard's helm, no take`; `THE THREE OF PHASE II are settled by a measure, not by the eye: ... measure the BODY beside the helm ... Where the body is over the guard's by a like share (1.05 or more), the whole key was drawn larger: cut it by code to the guard's helm`.
+
+    python3 assets-src/body-la1-castellan-vane/body-table.py      # the body's measure: proof/body-table.json (before), proof/body-table-cut.json (after)
+    python3 assets-src/body-la1-castellan-vane/cut-keys.py && python3 assets-src/body-la1-castellan-vane/make-part.py && python3 assets-src/body-la1-castellan-vane/derive.py
+
+- THE MEASURE (`body-table.py`, `body.json`): the lead's own two measures (shoulder width, feet to shoulder) are ruled by the posture here (the guard crouches turned three quarters, the pikes' keys stand upright: feet to shoulder reads 1.277 on `p2-v3-tell-1`), so two pieces that do not bend are measured against the guard's: the front boot BY SCRIPT and the cloak's clasp BY EYE (`body.json`, its boxes read off an enlarged grid); the body's factor is the root of the two. The shoulder's width was not taken. STATED, a probe of mine: a neighbour whose helm IS the guard's comes out at 1.005 and 1.009, so the measure's own scatter is about a hundredth.
+- `p2-v2-tell-3` (`t1_p2thrusttell.png`): helm 1.101, boot 1.064, clasp 1.116, BODY 1.09 of the guard's: at or over the line, the whole key was drawn larger: CUT by 1.101. After the cut: boot 0.964, clasp 1.014, body 0.988; its box 666 by 523 px.
+- `p2-v3-tell-1` (`t2_p2piketell.png`): helm 1.086, boot 1.073, clasp 1.173, BODY 1.122 of the guard's: at or over the line, the whole key was drawn larger: CUT by 1.086. After the cut: boot 0.991, clasp 1.08, body 1.034; its box 558 by 734 px.
+- `p2-v3-strike-1` (`t2_p2pike.png`): helm 1.081, boot 1.073, clasp 1.116, BODY 1.094 of the guard's: at or over the line, the whole key was drawn larger: CUT by 1.081. After the cut: boot 0.991, clasp 1.033, body 1.012; its box 483 by 728 px.
+- `p3-v2-rec-1` (`t1_p3thrust.png`): RULED by the lead on his own look (`the bare head plainly larger than his guard's`), no measure of the body asked: CUT by 1.102; its box 456 by 461 px.
+- THE CUT: `keys.json`, `headOver`, a row a sheet with `keys` (the way cure 1 cut one key ALONE on its sheet; `cut-keys.py`): the key is scaled by 1 over its helm's factor about its foot. MEASURED: `keys/index.json` moved in those four keys and no other; twelve pictures changed (the four keys with edge and flash); `part.json` and `marks.json` did not move. `heads.json`: the four heads' boxes carried by code, and `singles` says what was cut and the boxes before. `proof/helm-table.json` stands as it was before the cut (it is what the cut was read from).
+- NOT ONE OF THE FOUR: `p2-v3-tell-2` reads body 1.057 with its head turned (not counted in the helm's table). Not cut: no ruling names it (asked of the lead; my pick: the Phase 3 look list).
+- `p2-v3-strike-1` is a STRIKE key cut smaller: the halberd stands planted upright in it and no reach is drawn along the hit's lane; the hit's shape is the rules' and did not move.
+- THE TEST, red first (3 of 6 before the cut): `tests/world/rider/vane-singles-cut.test.ts` holds the four at what they now are (the factor, the index and the paint, the heads' boxes, ALONE on its sheet, the ground point, the body's table before). `tests/world/rider/vane-singles.test.ts` holds the sheets made anew (1 of 5 red before they were made).
+- THE SHEETS, made anew after the cut by the same two rides and `singles-sheet.py` (above): THE GAME's rows are the cut keys in the game's own stills; the BARE rows set each key AS IT WAS (read from the hand-in cabd2998 by git) over the key AS IT LIES, and the script stops unless each cut key's two pictures differ and every other key's are one.
+
 ## Cure 2, THE CUT: the Banner's tells 1, 3 and 4 cut LARGER by code, no take (the lead's YES of Dec 5, 2026, 8:29 PM MT on the trial's sheets)
 
 The lead: `YES, YOUR PICK: cut larger the Banners tells 1, 3 and 4 ALONE. NOT tell 2, NOT the strike, NOT the ends of Phase I (a drawn reach that grows past an unmoved hit shape tells a player a lie): those and your four single keys are look rows for Phase 3`.
