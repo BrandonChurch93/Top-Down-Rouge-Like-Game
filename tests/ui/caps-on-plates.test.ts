@@ -81,6 +81,11 @@ const midY = (r: { y: number; height: number }): number => r.y + r.height / HALF
 
 /** The frames that are plates of one line (src/ui/tail-plates.json `lines`: the lesson's plate; tests/ui/line-frames.test.ts). */
 const LINE_FRAMES = new Set((tailPlates as unknown as { lines: string[] }).lines);
+/** The plates on whose bottom shade a tail may stand (the lead's ruling of 10:06 AM MT; src/ui/tail-plates.json `shade`): the 2 clear rows are counted to the gold line. */
+const SHADE = new Set((tailPlates as unknown as { shade: string[] }).shade);
+/** The chest's names on such a strip, seen: by window and Text size, how far each is lifted. */
+const shadeLifts: string[] = [];
+let shadeWords = 0;
 /** A piece of the kit that is a plate (a button, a tab, a pill, a strip, a bar's track), by the register's own word; or such a frame. */
 const isPlate = (it: Thing): boolean => it.kind !== 'text' && it.piece !== undefined && (rowOf(COMMITTED, it.piece)?.row.kind === 'plate' || LINE_FRAMES.has(it.piece.part));
 /** A plate with a well: a bar's track, whose fill is laid in it (the register's `well`). */
@@ -276,7 +281,10 @@ beforeAll(async () => {
         const [topIn, footIn] = edge.flat ?? [edge.face[1], edge.face[3]];
         const scale = laid.kind === 'slices' ? laid.scale : laid.height / edge.size[1];
         const top = Math.max(plate.rect.y, laid.y) + topIn * scale;
-        const foot = Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - footIn * scale;
+        // A TAIL MAY STAND ON THE BOTTOM SHADE of the plates so named (`SHADE`): there the clear rows are counted to the last row of the ground before the gold line (`face`).
+        const shade = SHADE.has(plate.piece.part);
+        const foot = Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - (shade ? edge.face[3]! : footIn) * scale;
+        if (shade) { shadeWords += 1; if (lift > 0 && Math.ceil(foot - ROW_SHARE - HAIR) - WHOLE_PX - (tailRow + lift) >= CLEAR_PX) shadeLifts.push(`${told} on ${plate.piece.part}: lifted ${lift} px where its tail in the middle keeps ${Math.ceil(foot - ROW_SHARE - HAIR) - WHOLE_PX - (tailRow + lift)} rows to the gold line`); }
         word.line = { clear: Math.ceil(foot - ROW_SHARE - HAIR) - WHOLE_PX - tailRow, over: base - Math.round(caps) - Math.ceil(top - HAIR) };
       }
       // A LIT PLATE AND ITS EMPTY TWIN: a word on a piece that is no plate, of the size and in the box of a marked word on a plate of the kit of that size, is marked and stands on that word's line.
@@ -375,6 +383,12 @@ describe('a word is set up and down by its capitals only where it stands alone i
     console.log(`caps-on-plates: THE KIT'S ROWS, a plate too low for its letters (under 2 clear rows with the capitals on the face's first row or over it): ${[...short.entries()].sort().map(([part, count]) => `${part} ${count} (${[...(lacks.get(part) ?? new Map<number, number>()).entries()].sort((a, b) => a[0] - b[0]).map(([rows, n]) => `${rows} short: ${n}`).join(', ')})`).join(', ') || 'none'}`);
     expect(told(low)).toEqual(told([]));
     expect(told(high)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('A TAIL MAY STAND ON THE BOTTOM SHADE (the lead\'s ruling of 10:06 AM MT on the chest\'s name strips; the seventh reader\'s rows 361 to 363): on a plate so named no word is lifted whose tail, with the capitals in the middle of the lit face, keeps 2 rows or more to the gold line', () => {
+    expect(SHADE.size).toBeGreaterThan(0);
+    expect(shadeWords).toBeGreaterThan(0);
+    expect(shadeLifts.slice(0, SHOWN), `${shadeLifts.length} of ${shadeWords} words`).toEqual([]);
   }, CAPS_MS);
 
   it('A PLATE WHOSE ROW OF THE REGISTER NAMES ITS HEIGHT IN ITS WORD\'S SIZE (`words_tall`; the lead\'s ruling of 7:21 AM MT on the strip "Escaping": "no fewer than 2 clear rows of the face over the capital as well as under the tail") is not too low for its letters, in any window at any Text size', () => {
