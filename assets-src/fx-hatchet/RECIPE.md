@@ -21,4 +21,8 @@ Written Dec 6, 2026, 3:39 AM MT (the machine's clock). NO TAKE was made for this
 
 ## How to make it again
 
-`python3 assets-src/fx-hatchet/cut.py`, then the bare stills (`src/world/effects/dev/still.mjs --bare`, level 4.3, zoom 0.75, windows wide and phoneUpright into `out/work/hat_w_bare` and `hat_p_bare`; the iPad's and the sideways phone's are the Rune Stones' of level 1.5, `stone_i_bare` and `stone_s_bare`), then `DK_MAIN=<the main the branch that made the stills holds> python3 assets-src/fx-hatchet/sheet.py` (`DK_LOOK=1` writes the rows alone to /tmp for a look before the faults are written). The stills of these sheets were made on the branch while it held main 054cb0ea; the sheets' names say so.
+`python3 assets-src/fx-hatchet/cut.py`, then the four bare stills (`src/world/effects/dev/still.mjs --bare`, level 4.3, zoom 0.75, key `900:stones1t20`, one window each into `out/work/hat2_w_bare`, `hat2_i_bare`, `hat2_p_bare`, `hat2_s_bare`), then `DK_MAIN=<the main the branch that made the stills holds> python3 assets-src/fx-hatchet/sheet.py` (`DK_LOOK=1` writes the rows alone to /tmp for a look before the faults are written).
+
+## ADDED Dec 6, 2026, 3:47 AM MT: the sheets were made twice; the second pair stands
+
+The first pair (stills of 3:24 to 3:26 AM on the branch while it held main 054cb0ea; committed in ac369adb, mailed to no one) showed the horse with an EMPTY SADDLE. The cause was my own clone, not the game: to save disk I had left `assets-src/rider/` out of my sparse checkout, and the dev page's stills pack `assets-src/` anew, so their pack held no frame of the knight. I checked the folder out again (all but its `proof/`), shot the four bare stills anew at 3:43 to 3:46 AM on the branch holding main 06f459f6 (level 4.3 in all four windows now), and made the sheets again; the first pair is removed from `proof/`. With the knight in view the list of faults gained its line 10 (the fan is born under the horse's chest, not at the saddle).

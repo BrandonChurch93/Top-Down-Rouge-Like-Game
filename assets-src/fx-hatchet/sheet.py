@@ -62,7 +62,7 @@ LIFT = 0.5          # MY PICK: the hatchet flies at this share of the height a s
 APART = 0.381966    # each hatchet of a fan begins its turn this share of a turn after its neighbour (the Rune Stones' own share): no two stand alike
 CLEAR = 48          # a pixel counts as the hatchet's body when the lay moves it by more than this (the sum over red, green and blue)
 FEATHER_DISCS = 3   # the discs the shadow's soft edge is made of (as the bolts', src/world/effects/shots.ts)
-WINDOWS4 = [('wide', 'computer', 'hat_w_bare'), ('ipad', 'iPad', 'stone_i_bare'), ('phoneUpright', 'upright phone', 'hat_p_bare'), ('phoneSideways', 'sideways phone', 'stone_s_bare')]
+WINDOWS4 = [('wide', 'computer', 'hat2_w_bare'), ('ipad', 'iPad', 'hat2_i_bare'), ('phoneUpright', 'upright phone', 'hat2_p_bare'), ('phoneSideways', 'sideways phone', 'hat2_s_bare')]
 LAND = 'level 3 of land 4 (where the plan reveals the weapon: game-plan/GAME-PLAN-catalogue.md l.25)'
 
 
