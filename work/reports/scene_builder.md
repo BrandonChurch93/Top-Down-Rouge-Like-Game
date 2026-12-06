@@ -3,6 +3,132 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T50: THE GROUND CAP, AND THE WAY HIS FORWARD WEAPONS GO IN THE SCENE (written Dec 5, 10:36 PM MT by my clock; a hand-in)
+
+Branch agent/scene-cap, sha bec6f8fe5a50205bfc26b17a40d6272ecf3536aa. It holds main 054cb0eab64119687111e5304adfd9751b198574 by a merge
+(84da241c), the marks painter's agent/world-marks-word 2f0fd331 by a merge (e17d4985, the lead's yes of 10:01 PM)
+and the knight's painter's agent/knight-aim 344e1b0e by a merge (7cf3fc10, the lead's word of 10:08 PM).
+Main had not moved at 10:25 PM (MEASURED: `git fetch origin main; git rev-parse origin/main`).
+src/data/MANIFEST.json not moved.
+
+### 0. MEASURED (the gate the lead ruled at 10:08 PM; THE WHOLE npm test: NOT RUN, it is the trial's)
+
+- tsc: `npx tsc --noEmit -p .` exit 0 on bec6f8fe.
+- tests/scenes whole (`nice -n 15 npx vitest run tests/scenes`), 10:23:43 to 10:27:12 PM on bec6f8fe:
+  **150 files passed of 150; 806 tests passed, 0 failed** (207 s). Beside it: reading only (no file written
+  under src/ or tests/, no browser, no build).
+- The quick list of the parts that walk the picture (the command of every hand-in of mine: tests/scenes/level,
+  no-clock, world/floors, sheets, marks, effects, rider, bodies, and the contract's and the lords' tests of
+  the picture), 10:27:37 to 10:35:31 PM on bec6f8fe:
+  **341 files passed of 341; 4,795 tests passed, 0 failed, 44 skipped, 1 expected fail** (472 s). Beside it:
+  reading, a scratch file under /tmp, this report's draft, one mail to the marks painter; nothing written
+  under src/ or tests/, no browser.
+- `nice -n 15 npm run build`: exit 0 at 10:35:45 PM on bec6f8fe (dist 3,727 files, 137,118,381 B, 0 paths not
+  relative, 0 outside addresses that could be loaded).
+- THE PAGE, the cap (dev page from source, the game's packs, the machine's Chromium, LA1.1 seed 20261202;
+  `node src/scenes/level/dev/ground-textures.mjs`):
+  - BEFORE the cure (3,000 steps, exit 1): from 0.75 wide 2 textures at once (512x512 and 1024x1024), ipad 4,
+    phoneUpright 2, phoneSideways 2; from 1.00 one at once, but over the rectangle's step in 11 to 67 pictures.
+  - RED, the whole ride (ipad, 18,000 steps, exit 1, ended 9:38:55 PM): from 0.75 4 at once, 865 of 865 ground
+    pictures over a step, greatest rectangle 671 by 672 px; from 1.00 2 at once, 311 over a step.
+  - AFTER (3,000 steps, the four windows, both starts, exit 0 at 10:00:32 PM): at most 1 at once, 0 over a
+    step, 0 standing with no ground look; sides in steps of 128 (384 to 768).
+  - GREEN, the whole ride on the cap's final code e17d4985 (`--windows ipad --label green`, 10:07:46 to
+    10:20:27 PM, exit 0; src/ untouched while it ran, a file no one imported and tests were written beside it):
+    from 0.75: 900 pictures, 865 with the ground looks shown, at most 1 texture standing, sides {640x640: 574,
+    512x512: 184, 768x768: 97, 640x768: 4, 512x640: 3, 640x512: 2, 768x640: 1}, 0 with no ground look, 0 over
+    the rectangle's step, 0 shown and drawn into none, greatest rectangle 671 by 672 px (step 1620), buffers
+    1.6 MB. From 1.00: 900 pictures, 862 shown, at most 1, sides {512x512: 644, 640x640: 164, 384x384: 53,
+    384x512: 1}, 0, 0, 0, greatest 591 by 591 px (step 13900), buffers 1.0 MB.
+    The aim's commits after e17d4985 touch model.ts, kinds.ts, aim.ts and no file of the cap: the page was NOT
+    measured again on bec6f8fe (STATED: `git diff --stat e17d4985 bec6f8fe -- src/scenes/level`).
+- THE LOOK DID NOT MOVE to the eye; it is NOT the same bit for bit in three stills of eight. The censer's
+  smoke before and after, at 100 percent, the four windows from 1.00 and 0.75, step 3000 (`--compare
+  before,after`; the script PROVES the stills differ where they should: its control, two stills of one label
+  that show two views, differ in 3,145,600 pixels): 0 pixels differ in five; **6** (ipad 1.00), **7**
+  (phoneSideways 1.00) and **8** (wide 0.75) differ in three, each by 1 of 255 on one channel, each inside the
+  ground looks' rectangle. Cause UNKNOWN. Ruled out by measure: the frame and the projection (91788ebe made
+  them the engine's own and the count did not move), the texture's scale mode. STATED reading: the engine's
+  filter samples its pool texture a float's error off the texel centres where mine does not.
+  Sheets (before | after | the pixels that differ in white), out/work/scene/ground-cap/PAIR-before-after/,
+  eight files of 642,364 to 1,243,901 B, attached to the mail.
+- SEEN by me, all eight: the mounted knight on grass and flagstones inside the censer's ring of eight pale
+  see-through curls of smoke with a darker rim; left and right the same to my eye; the third panel black but
+  for 6 to 8 single white pixels in three sheets. A FAULT I see in one (phoneUpright 0.75): the Lance's orange
+  beam is painted over the horse's legs. That is the old layering, on main bb9f84f1; this rev cures it (row a).
+- PICKS: 198 of src/scenes/level and tests/scenes/level (`node tools/picks.mjs`, 10:35 PM on bec6f8fe; 194 at
+  dee1a915; work/PICKS.md put back with `git checkout`).
+- Free space of my disk: 3,553 MB (`df -m .`, 10:35 PM).
+
+### 1. What the rev holds, a line a thing (red first; the commit named)
+
+THE GROUND CAP (the lead's order of 8:18 PM):
+- The ground looks' layer is drawn into ONE texture the scene owns (src/scenes/level/ground-cap.ts), no larger
+  than the layer's rectangle on the screen rounded up one step (ground-step.ts, CAP_STEP_PX 128, a PICK), and
+  none stands where no ground look does. Red 9713e6fc, cure 1ea9539d, the frame's bind 91788ebe.
+  paint.ts untouched. The engine's names used are its typed public ones (renderer.renderTarget.bind,
+  getBindState, finishRenderPass; globalUniforms.push, pop; RenderTexture, RenderContainer, Rectangle): no
+  inner name.
+- A CLASS ADDED to a list another part's test may read: the picture's box now holds children labelled
+  'ground cap turn' (two) and 'ground cap shown'.
+- The maker's word `chevrons` in CUT_BEHIND (the lead's 8:05 PM), with the marks painter's test cure merged.
+- A barrier told lowered on the very tick of its `until` no longer ends before its time (gone-barriers.ts);
+  LOWERED_IS_SPENT stays false. The Pike Wall cure stands as taken.
+
+THE AIM (the lead's orders of 10:01 and 10:08 PM; Brandon's word of 9:31 PM). Red 2e3e4cd8 (7 failed, 3
+passed), cure 5bb1510c; the breath: red 30c84cce (1 failed, 10 passed), cure bec6f8fe.
+- (a) THE LANCE'S BEAM UNDER THE KNIGHT: the look knight_lance (and unbroken_charge) of form capsule joined
+  SHAPES_UNDER_THE_KNIGHT; tests/scenes/level/under-knight-shapes.test.ts holds four rows now.
+- (b) THE PLACES THAT KNEW TWO SIDES, each read against a way of any direction (src/scenes/level/aim.ts:
+  aimWay, angleOfWay, aimAngle):
+  1. the sweep's sense (which way the Greatsword's arc is swept): by the way's angle now, two places;
+  2. the Unbroken Charge's block: its angle is the way's;
+  3. a blow's angle where the event tells none: the way's;
+  4. a hit on the knight with no body that dealt it: thrown against the way.
+  LEFT TWO-SIDED ON PURPOSE: the knight's picture flip (rider.facing is his picture's side, the weapons
+  builder's word); the tie of an elite going off (it matches the app's cue, src/ui/edge-marker.ts leavingOf).
+- WHERE A FORWARD WEAPON'S PICTURE BEGINS: the breath's second place is the knight's painter's
+  `aimAt(knight, now, way, 'muzzle')` for the breath's OWN direction (its sector's dir), live and kept, so a
+  kept breath begins where it went. muzzle.test.ts follows (its bed lays the sector's dir to the side faced).
+  The scene has no other forward weapon whose picture begins at a point of the knight's: the Lance's beam, the
+  Charge's block, the Greatsword's arc and the rest are drawn from the rules' shape itself.
+- (c) THE QUIET MARK, the scene's half: one item (kind warning, look `facing`, id FACING_MARK_ID, the
+  knight's shown place, angle = the way's, his radius, flags 0), listed among the floor's things, under the
+  first danger mark and every body, by ONE switch (kinds.ts, FACING_MARK), and only where a painter is
+  registered for the look by its own name. NOTHING IS DRAWN YET on this sha: the marks painter's painter
+  (agent/world-marks-facing) and the data's names (addendum 036) are not on main. NO STILL of the mark.
+
+### 2. PICKS of this rev (each marked PICK in the code with the plan's file and line)
+
+- AIM_FROM_THE_PRIVATE_PAIR (aim.ts): until the rider's step writes rider.dir, the scene reads the rider's
+  private pair (own.dirX, own.dirY) first, then rider.dir, then (facing, 0); where the player tells a side
+  (faceTold) that side stands. The lead's ruling of 10:10 PM allows the pair "until the write stands"; the
+  weapons builder's mail of 10:15 PM says do not read it. My pick is the lead's; ONE LINE to undo.
+- The Charge's capsule goes under the knight with the Lance's (the same beam along his way).
+- The quiet mark's place among the floor's things (after the ground looks, before the first danger mark).
+- A hit with no body is thrown against the way he rides (it was: against his side).
+- CAP_STEP_PX 128. The look `facing` is NOT in WARNING_LOOKS / casesOf('warning') (as the roar's gust: an
+  item of the scene's own; tests/world/marks/looks.test.ts holds WARNING_LOOKS equal to the marks' cases with
+  a card, and cardOf throws for this look). The marks painter is told.
+
+### 3. NOT DONE (each named, none hidden)
+
+- THE WHOLE npm test on this sha: NOT RUN (the lead's ruling: the trial's).
+- THE STILLS of each forward weapon riding up, down and aslant: NOT in this sha. The weapons' aim rule is not
+  on main 054cb0ea (it is on agent/weapons-aim-proof c6b6d5ce, a branch for reading only), so on this sha every
+  forward weapon still goes to a side and a still would show nothing new. They follow in my next sha.
+- THE CLOSER VIEW's eight rows (the lead's 7:56 PM) and which of my tests lay a view of 1: NOT in this sha;
+  measured and said before the cut.
+- The ghost layer (the picture kept before a cut) keeps the engine's AlphaFilter: one more texture may stand
+  for the length of a cut's fade. A resolution other than 1: unmeasured.
+- The three stills' 6 to 8 pixels: cause UNKNOWN (above).
+- O1693 (the pale warning mark over Castellan Vane's legs), a still of a lord's live bolt line, the Skylord's
+  block row (waits on agent/boss-2), the rows that end `spent` and vanish in a step: T51.
+- Backlog as it stood at dee1a915: R115, the ice's form, O1452, paintCut (agent/scene-paintcut 5a42ad9b), R129,
+  B668, markOver's fill, O1194, O1336, O1378, O1620, O1697, the standard's health item, the Gargoyle aloft,
+  the model.test shake doubt at the closer view, FORMS_OF_KIND a PICK. The app calls none of the five Display
+  doors (O1675 to O1679).
+
 ## T50: THE CONTRACT'S T49 WORDS READ, THE GUST'S SETTLE, THE PIKE ROW'S BOX, THE LOOP CURE MERGED (written Dec 5, 9:15 PM MT by my clock; a hand-in)
 
 Branch agent/scene-t50, sha dee1a915c3f35d8b929cfb54bcdae37569860854. It holds main
