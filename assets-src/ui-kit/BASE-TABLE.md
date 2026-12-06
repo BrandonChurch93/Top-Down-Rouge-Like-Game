@@ -2,17 +2,17 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 121 files, 60,464,140 B (60.5 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 121 files, 58,945,756 B (58.9 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
 | LIVE: the ride goes on under it | 51 | 14,033,804 | 14.0 |
-| OPENS OUT OF PLAY: in one step, the ride standing still under it | 63 | 43,710,848 | 43.7 |
+| OPENS OUT OF PLAY: in one step, the ride standing still under it | 63 | 42,192,464 | 42.2 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
 | OUTSIDE A RIDE ALONE: no moment of a ride names it | 6 | 1,478,208 | 1.5 |
 
-OF WHAT OPENS OUT OF PLAY, named by the chest's three alone (evolve_fuse_choice, evolution, fusion), which open only from a chest that already stands: 5 files, 4,410,920 B (4.4 MB).
+OF WHAT OPENS OUT OF PLAY, named by the chest's three alone (evolve_fuse_choice, evolution, fusion), which open only from a chest that already stands: 5 files, 2,892,536 B (2.9 MB).
 
 ## The widest draw
 
@@ -30,7 +30,7 @@ MEASURED by the game's own composer and its own rule of laying a picture (`pipel
 
 The widest draw of a file is its own width times the largest scale it is drawn at (px of the screen for one px of the file). A whole picture: its drawn size over its own. A frame or a plate, whose middle is stretched by design: the scale of its corners and caps. A floor, laid at its own scale and cropped: that scale, and how much of the file is ever shown. `stand-in`: the page draws a stand-in still, and the picture is laid in the stand-in's box. `role`: the page draws no picture for the role yet, and the picture is laid by the record's rule. The px a file has over its widest draw is its width less that: under 0, the file is drawn larger than it is cut.
 
-CUT WIDER THAN ANY USE: 21 files, 14,379,908 B loaded (14.4 MB). REASONED from the measure, nothing cut: each at its widest draw would load 13,194,500 B, 1,185,408 B less (1.2 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
+CUT WIDER THAN ANY USE: 21 files, 12,861,524 B loaded (12.9 MB). REASONED from the measure, nothing cut: each at its widest draw would load 11,720,888 B, 1,140,636 B less (1.1 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
 
 DRAWN LARGER THAN CUT in some window: 51 files; in a judged window: 31. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 10.
 
@@ -43,7 +43,6 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 | `kit/bar.health.track.png` | 943 x 130 | 755 | 188 | 490,360 | 314,080 | 176,280 |
 | `kit/bar.health.track.rim.png` | 943 x 130 | 755 | 188 | 490,360 | 314,080 | 176,280 |
 | `kit/panel.frame.webp` | 1384 x 882 | 1373 | 11 | 4,882,752 | 4,805,500 | 77,252 |
-| `kit/card.frame.gold.png` | 941 x 420 | 927 | 14 | 1,580,880 | 1,535,112 | 45,768 |
 | `kit/bar.escape.track.rim.png` | 1271 x 80 | 1208 | 63 | 406,720 | 367,232 | 39,488 |
 | `kit/card.frame.dark.png` | 658 x 254 | 641 | 17 | 668,528 | 635,872 | 32,656 |
 | `kit/bar.health.track.well.under.png` | 168 x 130 | 135 | 33 | 87,360 | 56,160 | 31,200 |
@@ -56,6 +55,7 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 | `kit/panel.crest.png` | 350 x 98 | 347 | 3 | 137,200 | 134,636 | 2,564 |
 | `kit/divider.arm.png` | 374 x 60 | 369 | 5 | 89,760 | 88,560 | 1,200 |
 | `kit/divider.webp` | 391 x 60 | 386 | 5 | 93,840 | 92,640 | 1,200 |
+| `kit/card.frame.gold.png` | 126 x 124 | 125 | 1 | 62,496 | 61,500 | 996 |
 | `kit/seal.star.wax.png` | 108 x 112 | 107 | 1 | 48,384 | 47,508 | 876 |
 | `kit/toggle.track.off.png` | 246 x 106 | 244 | 2 | 104,304 | 103,456 | 848 |
 
@@ -179,7 +179,6 @@ The 51 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/box.block.webp` | 2048 x 229 | 1,875,968 | 5340 (2.607; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 4038 | -3292 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm | defeat, victory |  |
 | `kit/chest.front.closed.png` | 860 x 537 | 1,847,280 | 860 (1.000; 3840 x 2160; chest/chest_lands_computer) | 524 | 0 |  | chest (awaited) |  |  |  |
 | `kit/button.disabled.png` | 2048 x 210 | 1,720,320 | 3160 (1.543; 3840 x 2160; title/first_ride_other_tab_not_approved_computer) | 2517 | -1112 |  | banish_confirm, level_up | save_notices, settings | buy_confirm, upgrades |  |
-| `kit/card.frame.gold.png` | 941 x 420 | 1,580,880 | 927 (0.985; 1290 x 2796; evolve_fuse_choice/choice_one_evolution_upright_phone) | 847 | 14 |  | evolve_fuse_choice |  |  |  |
 | `kit/banner.save.png` | 1337 x 285 | 1,524,180 | 1972 (1.474; 1290 x 2796; main_menu/cannot_save_not_approved_upright_phone_t150) | 1802 | -635 |  | save_notices | save_notices, settings |  |  |
 | `kit/chest.front.open.png` | 653 x 539 | 1,407,868 | 652 (0.998; 3840 x 2160; chest/chest_summary_one_computer) | 497 | 1 |  | chest (awaited) |  |  |  |
 | `kit/header.plate.png` | 1390 x 240 | 1,334,400 | 1732 (1.246; 3840 x 2160; chest/chest_lands_computer) | 1390 | -342 |  | banish_confirm, chest, evolution, evolve_fuse_choice, fusion, level_up, teach_captions |  | mount_won |  |
@@ -212,6 +211,7 @@ The 51 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/divider.webp` | 391 x 60 | 93,840 | 386 (0.985; 1290 x 2796; buy_confirm/single_purchase_upright_phone) | 352 | 5 |  | chest, evolution, fusion, teach_captions |  | buy_confirm, mount_won, refund_confirm, upgrades |  |
 | `kit/slot.hud.final.png` | 144 x 144 | 82,944 | 144 (1.000; 3840 x 2160; fusion/fusion_m4_computer) | 88 | 0 |  | fusion, level_up |  |  |  |
 | `kit/card.frame.default.png` | 146 x 127 | 74,168 | 250 (1.706; 3840 x 2160; banish_confirm/banish_carried_computer) | 187 | -104 |  | banish_confirm, evolution, fusion, level_up, teach_captions |  |  |  |
+| `kit/card.frame.gold.png` | 126 x 124 | 62,496 | 125 (0.985; 1290 x 2796; evolve_fuse_choice/choice_one_evolution_upright_phone) | 114 | 1 |  | evolve_fuse_choice |  |  |  |
 | `kit/cap.bumper.webp` | 164 x 78 | 51,168 | 164 (1.000; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 140 | 0 |  | controller_lost | remap_keys, settings | buy_confirm |  |
 | `kit/seal.star.wax.png` | 108 x 112 | 48,384 | 107 (0.991; 3840 x 2160; abandon_confirm/abandon_and_ride_computer) | 83 | 1 |  | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, save_notices, teach_captions | credits, end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, mount_won, refund_confirm, upgrades, victory |  |
 | `kit/icon.controller_lost.png` | 132 x 87 | 45,936 | 132 (0.995; 1290 x 2796; controller_lost/ctrl_lost_live_upright_phone) | 120 | 0 |  | controller_lost |  |  |  |

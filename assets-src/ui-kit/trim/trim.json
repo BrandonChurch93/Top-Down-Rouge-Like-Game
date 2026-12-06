@@ -692,11 +692,11 @@
         ],
         [
           1152,
-          910
+          95
         ],
         [
           1191,
-          941
+          126
         ]
       ],
       "y": [
@@ -710,17 +710,18 @@
         ],
         [
           494,
-          390
+          94
         ],
         [
           531,
-          420
+          124
         ]
       ],
       "size": [
-        941,
-        420
+        126,
+        124
       ],
+      "short": 64,
       "rows": {
         "card.frame.gold": {
           "slice": {
@@ -736,13 +737,13 @@
             17
           ],
           "run": [
-            879,
-            361
+            64,
+            64
           ]
         }
       },
       "file": "trim/card.frame.gold.png",
-      "sha256": "db95a863bdca006c81449cd567b940d9c1d113e0a40f6169e5c10b1e952e053a"
+      "sha256": "dc8a9799f8a789c3331288c29b9bdcc77e12361dcc81fe84d1539dc292d3d093"
     },
     "kit/chest.front.closed.png": {
       "of": "assets-src/ui-kit/pieces/chest.front.closed.png",
