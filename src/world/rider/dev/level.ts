@@ -87,6 +87,10 @@ const flashingBy = flashingWord === null ? 'none asked' : typeof tell === 'funct
 if (flashingWord !== null && typeof tell === 'function') tell.call(scene, flashingWord);
 // `?frost=<rank>`: THE FROST BY THE PAGE'S HAND (the scene tells the mount's mutation in no field of the rider's item
 // yet; asked for kit/REQUESTS.md): his item is made to say the frost rank in its `look`, as index.ts `frostRank` reads it.
+// `?zoom=<row>`: A RIDE OF MY OWN WHOSE FIELD STARTS AT THAT ZOOM (the start's own `fieldZoomStart`, a row of the
+// setting `field_zoom_start_choices`: src/sim/contract/types.ts; makeState throws at any other). For a sheet at the
+// closer view; no number of the game is typed here, the row is the caller's word.
+const zoomAsked = Number(new URLSearchParams(window.location.search).get('zoom'));
 const frostAsked = Number(new URLSearchParams(window.location.search).get('frost'));
 const frostWord = Number.isInteger(frostAsked) && frostAsked > 0 ? `${FROST}${frostAsked}` : '';
 const proof: Proof = {
@@ -157,7 +161,8 @@ const riderLevel = {
     // the app's word of the next bar before each step. The file's own inputs of a view are another window's: left out.
     const own = Math.abs(file.start.view.w / file.start.view.h - width / height) > SAME_SHAPE;
     const mine = own ? pageViewOf(data, file.start.level, width, height) : null;
-    const start = mine ? { ...file.start, view: mine.start } : file.start;
+    const viewed = mine ? { ...file.start, view: mine.start } : file.start;
+    const start = zoomAsked > 0 ? { ...viewed, fieldZoomStart: zoomAsked } : viewed;
     telling = mine ? mine.teller : null;
     if (own) for (const [tick, list] of inputs) inputs.set(tick, list.filter((i) => i.type !== 'view'));
     run = createSim(start, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
