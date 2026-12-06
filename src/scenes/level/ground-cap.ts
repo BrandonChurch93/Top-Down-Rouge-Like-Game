@@ -21,8 +21,8 @@
 // The rectangle is read as the picture is LAID (aim), not as it is drawn: the flat picture that shows it is a
 // part of the picture as every other and must stand in its place before the engine reads the picture. It is
 // the box's own bounds on the screen (Container.getBounds), cut to the canvas, on whole pixels.
-import { Bounds, Matrix, RenderContainer, RenderTexture, Texture } from 'pixi.js';
-import type { Container, Renderer, RenderSurface } from 'pixi.js';
+import { Bounds, Matrix, Rectangle, RenderContainer, RenderTexture, Texture } from 'pixi.js';
+import type { BindOptions, Container, Renderer } from 'pixi.js';
 import { FlatPicture } from './flat-picture';
 import { CAP_SHOWN, CAP_TURN, capSide } from './ground-step';
 
@@ -44,8 +44,17 @@ export class GroundCap {
   private readonly corner = { x: 0, y: 0 };
   /** What `begin` hands the engine: the picture moved by the rectangle's corner. One object, made once. */
   private readonly moved = { offset: this.corner };
-  /** What was bound before `begin`, until `end`. */
-  private back: RenderSurface | null = null;
+  /**
+   * The part of the texture the layer is drawn into: the rectangle's own size from the texture's first
+   * corner. The engine's filter binds its pool texture by such a frame (TexturePool.getOptimalTexture sets
+   * the texture's frame to the rectangle asked for), and the engine makes the picture's projection from the
+   * frame bound, not from the texture's sides: bound by the same frame the layer is drawn by the projection
+   * the filter drew it by, whatever the texture's sides are.
+   */
+  private readonly frame = new Rectangle();
+  /** What was bound before `begin` (the engine's own capture, getBindState), and whether `end` owes it back. */
+  private readonly back: BindOptions = { target: Texture.EMPTY };
+  private bound = false;
   /**
    * How many pixels of the screen one length of the engine is, and whether the screen is drawn with more than
    * one sample a pixel: as the engine's filter reads them, from what is bound when the layer is drawn. Read
@@ -132,12 +141,15 @@ export class GroundCap {
       t.resize(widePx / k, highPx / k, k);
     }
     this.rect = { x: x0, y: y0, w: x1 - x0, h: y1 - y0, widePx, highPx };
+    this.frame.width = x1 - x0;
+    this.frame.height = y1 - y0;
     this.corner.x = x0;
     this.corner.y = y0;
     // The picture's box is moved, sized and turned (the camera, the shake); the texture is laid on the
     // screen's own pixels, so the flat picture undoes what its parent does and stands at the corner.
+    // The texture says its own resolution, so its picture at its own size is a pixel on a pixel.
     const m = parent.getGlobalTransform(this.matrix, false).invert();
-    m.append(TO_CORNER.set(1 / k, 0, 0, 1 / k, x0, y0));
+    m.append(TO_CORNER.set(1, 0, 0, 1, x0, y0));
     this.shown.setFromMatrix(m);
     this.shown.alpha = alpha;
     this.begin.visible = true;
@@ -150,22 +162,23 @@ export class GroundCap {
     const source = targets.renderTarget.colorTexture.source;
     this.resolution = source.resolution;
     this.antialias = source.antialias;
-    this.back = null;
+    this.bound = false;
     const t = this.texture;
     if (!t || !this.rect) return;
-    this.back = targets.renderSurface;
-    targets.bind(t, true);
+    targets.getBindState(this.back);
+    this.bound = true;
+    targets.bind({ target: t, clear: true, frame: this.frame });
     renderer.globalUniforms.push(this.moved);
   }
 
   private endNow(renderer: Renderer): void {
-    const back = this.back;
-    if (!back) return;
-    this.back = null;
+    if (!this.bound) return;
+    this.bound = false;
     const targets = renderer.renderTarget;
     renderer.globalUniforms.pop();
     targets.finishRenderPass();
-    targets.bind(back, false);
+    // The capture clears nothing when it is bound again.
+    targets.bind(this.back);
   }
 }
 
