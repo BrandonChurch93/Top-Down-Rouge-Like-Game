@@ -1285,3 +1285,13 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Absent, both: an item with no `boltPath`, and an item of a scene that does not write them yet; a painter then lays each piece as before.
 - Who: the scene's builder writes them (`src/scenes/level/model.ts`); the marks' painter reads them. No line of `src/sim` is moved: the rules say neither number, the scene counts them from what it kept of the tell.
 - Held by `tests/sim/contract/world-bolt-told.test.ts` (4 tests). Red first: 3 of 4 and tsc 9 lines (f4443890).
+
+### The figures of a row: `Hazard.figures` (the round after the round after T53; Dec 6, 2026, 3:40 PM MT; the lead's yes of 3:19 PM MT to the scene builder's muster row; settled by the scene builder, the second boss roles' builder and me)
+
+- The plan (`game-plan/ENEMIES-bosses.md` l.522, l.524, l.526): six spectral guards form in one row along the wall and march; those beyond the round wall do not show; they are a formation effect, not helpers; they are the guards' own walk poses with a pale wash. The picture had the band alone: no word said which figure stands where.
+- THE KEY (`types.ts`): `figures?: HazardFigure[]` on `Hazard`, `HazardFigure = { body: DataId; x: number; y: number }`. On a hazard that lays a row of figures alone (today W4 Muster Line, each side's hazard its own guards): the figures that SHOW on this tick, from the aisle outward; `body` the catalogue's id of the enemy whose walk the figure wears (as `Enemy.body`; the scene's `look` is made from it); `x`, `y` its ground point in L. Given from the tick the tell begins to the hazard's end.
+- Additive. Absent = as before: a reader draws the band alone. No reader of the rules reads it. It is plain data of the state, so the hash of a state that says it moves, and of no other.
+- THE GUARD (`figures.ts`, `figureStrays(hazards)`): a key that is no list, a figure that is none, a body that is no word, a place that is no number. A row of the bed (`tests/sim/integration/bed.ts`, `stateFaults`).
+- PICK (`types.ts`, at the key; ENEMIES-bosses.md l.524): an empty list is let stand (no figure shows on this tick). To undo: one clause more in `figureStrays`.
+- Who: the second boss roles' builder writes it (`src/sim/boss/warlord.ts`); the scene's builder lays each figure as a body of that look and washes it. No word of `WorldItem` is asked.
+- Held by `tests/sim/contract/hazard-figures.test.ts` (7 tests). Red first: 6 of 7 and tsc 5 lines (6f26388f).

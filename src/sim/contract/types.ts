@@ -1289,6 +1289,15 @@ export type HazardEffect = (typeof HAZARD_EFFECTS)[number];
 export const HAZARD_CLIPS = ['walls'] as const;
 export type HazardClip = (typeof HAZARD_CLIPS)[number];
 
+/** One figure of a row a hazard lays (Hazard.figures): whose walk it wears, and where it stands. */
+export interface HazardFigure {
+  /** The catalogue's id of the enemy whose walk the figure wears (as Enemy.body), never a shown name. */
+  body: DataId;
+  /** Its ground point in the world, in L. */
+  x: number;
+  y: number;
+}
+
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
 export interface Hazard {
   id: number;
@@ -1442,6 +1451,32 @@ export interface Hazard {
    * clause more in pieceStrays.
    */
   pieceOf?: number;
+  /**
+   * THE FIGURES OF A ROW (the round after the round after T53; the lead's yes of Dec 6, 2026, 3:19 PM MT
+   * to the scene builder's muster row: "for each guard that shows, the data id of its look and its
+   * place"; the scene builder's key, with `body` for his `look`; the second boss roles' builder's yes of
+   * 3:23 PM MT). The plan, game-plan/ENEMIES-bosses.md: l.522, the Tell ("Six spectral guards form side
+   * by side in one straight row along the wall behind the Warlord"); l.524, the Strike ("where the
+   * round wall cuts the row short, those beyond the wall do not show" and "They are a formation effect,
+   * not helpers"); l.526 ("the spectral guards are the guards' own walk poses with a pale wash").
+   * On a hazard that lays a row of figures alone (today W4 Muster Line, each side's hazard its own
+   * guards): the figures that SHOW on this tick, in their order along the row from the aisle outward;
+   * those beyond the round wall are left out. Each says `body`, the catalogue's id of the enemy whose
+   * walk the figure wears (as Enemy.body, never a shown name), and `x`, `y`, its ground point in the
+   * world, in L. Given from the tick the tell begins to the hazard's end (the second boss roles'
+   * builder's pick: the row forms at the start wall in the tell, l.522), and written anew by its maker on
+   * each tick the row moves. A figure says no way: the march's way is the mark's own.
+   * Absent on every other hazard: a reader then draws the band alone, as before the key. No reader of
+   * the rules reads it: a figure hurts nothing and is no body, no helper and no count toward a cap; the
+   * hazard hurts by its shape as it did. It is for the picture alone: the scene lays each figure as a
+   * body of that look and washes it. Hashed where given (rule 5 of hash.ts: an absent key is not hashed),
+   * the list in the order it stands (rule 3: a figure has no id). The guard is figureStrays of
+   * figures.ts; the bed asks it of every ride.
+   * PICK (game-plan/ENEMIES-bosses.md l.524, "those beyond the wall do not show", names no row of
+   * which none shows): an empty list is let stand, no figure shows on this tick, and a reader draws the
+   * band alone as where the key is absent. To undo: one clause more in figureStrays.
+   */
+  figures?: HazardFigure[];
 }
 
 // ---------------------------------------------------------------------------------------------------
