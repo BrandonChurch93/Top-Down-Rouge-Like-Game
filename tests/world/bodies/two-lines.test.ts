@@ -51,7 +51,8 @@ for (const B of TWO) {
   describe(`the ${B.name}'s line of the register`, () => {
     it('is named for the pack of his land, in the three forms a regular comes in, on his own part, and his elite on its own', () => {
       const elite = B.elite ? [{ id: B.id, pack: 'la1', part: B.elite, forms: ['elite'], elite: true }] : [];
-      expect(PAINTED.filter((b) => b.id === B.id)).toEqual([{ id: B.id, pack: 'la1', part: B.part, forms: ['regular', 'event', 'helper'] }, ...elite]);
+      // his tougher form: the first further picture, on the part `<his part>-tougher`, for the form `regular` (O1438; held against the packs by tougher.test.ts)
+      expect(PAINTED.filter((b) => b.id === B.id)).toEqual([{ id: B.id, pack: 'la1', part: B.part, forms: ['regular', 'event', 'helper'], further: [{ part: `${B.part}-tougher`, forms: ['regular'] }] }, ...elite]);
       expect(bodyLines().filter((l) => l.look === B.id).map((l) => [l.pack, l.form])).toEqual([['la1', 'regular'], ['la1', 'event'], ['la1', 'helper'], ...elite.map(() => ['la1', 'elite'])]);
     });
 

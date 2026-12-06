@@ -1,9 +1,11 @@
 // The Burrower (game-plan/ENEMIES-behaviours.md l.460 to l.484): a body that digs, travels under the soil
 // to where the rider stood and breaks out along a warned strip. Its cards: Erupt (the regular) and Double
 // Break (the elite, a second strip turned crosswise).
-// NOT BUILT: "If terrain blocks the strip, clip it before the tell" (l.467); the dirt ripple of the trace (a picture);
+// "If terrain blocks the strip, clip it before the tell" (l.467; l.478): a strip ends at a map's wall
+// (stripSpan), what hurts and what is painted both.
+// NOT BUILT: the dirt ripple of the trace (a picture);
 // "recheck visibility and route" of the second site (l.477: the way out rule, l.39, is not built).
-import { CLOCKWISE, addHazard } from '../contract/index';
+import { CLOCKWISE, addHazard, clipWalls, firstHit } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, JsonObject, Shape, State, Vec } from '../contract/index';
 import { cos, sin } from '../../core/math';
 import { radians } from './bodies';
@@ -54,23 +56,49 @@ export function stripSize(state: State, ctx: Ctx, e: Enemy, nth: number): { len:
 }
 
 /**
+ * How far a strip reaches behind its seam and ahead of it along its bearing (l.466), cut at a wall (l.467,
+ * "If terrain blocks the strip, clip it before the tell"; l.478, "Clip against terrain before either
+ * tell"), and whether a wall cut it at all.
+ * PICK (ENEMIES-behaviours.md l.467 and l.478 say "terrain" and name no class of a solid): the solids are
+ * those the contract's key of the walls is cut by (clipWalls: a map's wall, and a gate as the wall; no prop,
+ * pillar or barrier: l.25, "marks ... pass over them"), as the Sapper's blast (sapper.ts). The key itself
+ * cuts nothing on a capsule or a box (clip.ts, clipCentre), so the hand shortens the strip. To undo: another
+ * list here.
+ * PICK (the same lines name no line of the strip the terrain is asked on): the strip's own middle line, a
+ * line of no width from the seam each way, ends at the first wall it meets, and the strip is cut square
+ * there over its whole width. To undo: this one function.
+ */
+export function stripSpan(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec, nth: number): { back: number; ahead: number; cut: boolean } {
+  const back = num(headingOf(e), 'seamBack_L');
+  const ahead = stripSize(state, ctx, e, nth).len - back;
+  const walls = clipWalls(state);
+  if (walls.length === 0) return { back, ahead, cut: false };
+  const fore = firstHit(walls, seam.x, seam.y, seam.x + dir.x * ahead, seam.y + dir.y * ahead);
+  const aft = firstHit(walls, seam.x, seam.y, seam.x - dir.x * back, seam.y - dir.y * back);
+  return { back: aft ? back * aft.t : back, ahead: fore ? ahead * fore.t : ahead, cut: fore !== null || aft !== null };
+}
+
+/**
  * The Fissure strip of a seam (l.466): "starting 0.35 L behind the seam, extending along that bearing".
  * PICK (the contract's Shape holds no rectangle before CONTRACT 3's `box`): the capsule that lies in the
- * strip, as the other boxes of this folder.
+ * strip, as the other boxes of this folder. A strip a wall cut (stripSpan) is the capsule that lies in what
+ * is left of it; where that is shorter than the strip is wide, the circle that lies in it, so that nothing
+ * hurts past the wall.
  */
 export function stripOf(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec, nth: number): Extract<Shape, { kind: 'capsule' }> {
   const { len, width } = stripSize(state, ctx, e, nth);
-  const r = width / 2;
-  const from = r - num(headingOf(e), 'seamBack_L');
-  const to = len - r - num(headingOf(e), 'seamBack_L');
+  const span = stripSpan(state, ctx, e, seam, dir, nth);
+  const r = span.cut ? Math.min(width / 2, (span.back + span.ahead) / 2) : width / 2;
+  const from = r - span.back;
+  const to = span.cut ? span.ahead - r : len - r - span.back;
   return { kind: 'capsule', x0: seam.x + dir.x * from, y0: seam.y + dir.y * from, x1: seam.x + dir.x * to, y1: seam.y + dir.y * to, r };
 }
 
-/** The strip's own rectangle (l.466), square at its two ends: the mark of the strip's hazard. */
+/** The strip's own rectangle (l.466), square at its two ends and at a wall that cut it (stripSpan): the mark of the strip's hazard. */
 export function stripBox(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec, nth: number): AnyShape {
-  const { len, width } = stripSize(state, ctx, e, nth);
-  const back = num(headingOf(e), 'seamBack_L');
-  return cardBox(seam.x - dir.x * back, seam.y - dir.y * back, seam.x + dir.x * (len - back), seam.y + dir.y * (len - back), width / 2);
+  const { width } = stripSize(state, ctx, e, nth);
+  const { back, ahead } = stripSpan(state, ctx, e, seam, dir, nth);
+  return cardBox(seam.x - dir.x * back, seam.y - dir.y * back, seam.x + dir.x * ahead, seam.y + dir.y * ahead, width / 2);
 }
 
 /** How many Burrowers may hold an Erupt at once (l.466, "One active Erupt through LA5, two later"). */
@@ -181,7 +209,9 @@ function surface(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   // the bearing sampled at dig start" (l.466). The second strip is the first's, turned (l.478).
   const dir = nth === 0 ? { x: play.bx, y: play.by } : turned({ x: play.fx, y: play.fy });
   const strip = stripOf(state, ctx, e, e.pos, dir, nth);
-  if (!open(state, ctx, e, e.pos) || dist(e.pos, state.rider.pos) > num(heading, 'range_L') || !underCap(state, e, strip)) {
+  // A strip a wall cut to nothing is no strip (l.467): the seam itself stands in the wall.
+  const span = stripSpan(state, ctx, e, e.pos, dir, nth);
+  if (!open(state, ctx, e, e.pos) || !(span.back + span.ahead > 0) || dist(e.pos, state.rider.pos) > num(heading, 'range_L') || !underCap(state, e, strip)) {
     popUp(state, ctx, e);
     return;
   }

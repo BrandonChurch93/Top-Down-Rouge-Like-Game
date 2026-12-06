@@ -8,6 +8,7 @@
 // as they are. No number of the game is typed: the view's area is the data's, the HUD strip the app's.
 import { isDeepStrictEqual } from 'node:util';
 import { comparePlay, differenceWords, isRefusal, replayFaults } from './replay-run.mjs';
+import { thrownCall } from './judged-find.mjs';
 
 export const BOTS = 'bots/index.ts';
 const WINDOW_RULE = 'src/ui/window-rule.ts';
@@ -178,9 +179,17 @@ export function traceOf(rules, replay, measures = {}) {
   }
   const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit ?? '' });
   const trace = [factsOf(run.state, 0, measures)];
+  // For the dying (dyingOf): the radius each body had while it lived, by its id; a dead body is in no state.
+  const radii = new Map();
+  let dying = [];
   for (let step = 0; step < replay.steps; step++) {
-    run.step(inputs.get(step) ?? []);
-    trace.push(factsOf(run.state, step + 1, measures));
+    if (measures.picture) for (const e of run.state.enemies) radii.set(e.id, e.radius);
+    const told = run.step(inputs.get(step) ?? []);
+    if (measures.picture) {
+      dying = dyingOf(dying, told.events, run.state.clock.tick, radii, measures.picture);
+      for (const e of told.events) if (e.type === ENEMY_KILLED) radii.delete(e.id);
+    }
+    trace.push(factsOf(run.state, step + 1, measures, told.events, dying));
   }
   return { trace, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state };
 }
@@ -221,6 +230,177 @@ export function firstMomentOf(io, id) {
   throw new Error(`there is no screen "${id}" in ${SCREEN_LISTS.join(' or ')}`);
 }
 
+/** The setting that gives the death moment its length (kit/addenda/012-sizes-and-lengths.md, rule 4; src/capture/game-interface.ts reads the same). */
+export const DEATH_MOMENT = 'death_moment_s';
+/** The rider's rig: `fallPlay.fly` is the share of the death moment the knight is in the air (src/world/rider/index.ts, fallAt). */
+export const RIDER_RIG = 'src/world/rider/rig.json';
+
+/**
+ * What the rule of the knight thrown is asked with: the death moment's length in calls of the loop, the share
+ * of it the knight flies, and the call that is the middle of his flight (tools/lib/judged-find.mjs, thrownCall).
+ * Read from the data and the rig, so that no number of the fall is typed here.
+ * @param {{ sim: { ticksOf: (seconds: number) => number }, data: { number: (name: any) => number } }} rules
+ * @param {{ read: (file: string) => string }} io
+ */
+export function fallMeasures(rules, io) {
+  const momentCalls = rules.sim.ticksOf(rules.data.number(DEATH_MOMENT));
+  const fly = JSON.parse(io.read(RIDER_RIG))?.fallPlay?.fly;
+  if (typeof fly !== 'number') throw new Error(`${RIDER_RIG} gives no share of the death moment for the knight's flight (fallPlay.fly).`);
+  return { momentCalls, fly, thrownCall: thrownCall(momentCalls, fly) };
+}
+
+/** The form of a named elite in the field, the contract's word (src/sim/contract/types.ts, EnemyForm). */
+export const NAMED_ELITE = 'namedElite';
+/** The event of a chest that drops, the contract's name (src/sim/contract/events.ts). */
+export const CHEST_DROPPED = 'chestDropped';
+/** The event of an enemy that dies, the contract's name (src/sim/contract/events.ts). */
+export const ENEMY_KILLED = 'enemyKilled';
+/** The scene's file of how long its own marks stay (LIFE_S, in seconds of the rules' clock). */
+export const SCENE_LIVES = 'src/scenes/level/standin-style.ts';
+
+/** The scene's file of how large a loose thing lies and how large the knight is (pickupSize, riderRadius, MOUNT_HALF_LENGTH_L). */
+export const SCENE_KINDS = 'src/scenes/level/kinds.ts';
+/** The scene's file of how high a body is drawn over its feet (drawnHeightL: game-plan/BALANCE-feel.md l.233 to l.242). */
+export const SCENE_BODIES = 'src/scenes/level/bodies.ts';
+/** The contract's file that lays the interface's parts on the ground (hudOverGround). */
+export const VIEW_STATE = 'src/sim/contract/state.ts';
+
+/**
+ * How long the scene shows a chest dropping, in steps. The scene draws the drop as the chest's ring, which
+ * lives a burst's life and a ring's life (src/scenes/level/model.ts, the event chestDropped: `this.life.burst +
+ * this.life.ring`); both are read here from the scene's own file and turned to steps as the scene turns them
+ * (ticksOf), so that neither is typed.
+ * @param {{ sim: { ticksOf: (seconds: number) => number }, load: (file: string) => Promise<object> }} rules
+ */
+export async function dropMeasures(rules) {
+  const lives = (await rules.load(SCENE_LIVES))?.LIFE_S;
+  if (typeof lives?.burst !== 'number' || typeof lives?.ring !== 'number') throw new Error(`${SCENE_LIVES} gives no length of a burst and of a ring (LIFE_S.burst, LIFE_S.ring): the show of a chest's drop has no length`);
+  return { dropSteps: rules.sim.ticksOf(lives.burst) + rules.sim.ticksOf(lives.ring) };
+}
+
+/**
+ * How large the pictures on the ground are, for the question whether a chest lies bare (bareChests): each
+ * read from the scene's own files, none typed.
+ *  - `chestHalf`: half the side of a chest's picture: the scene's stand-in of it (src/scenes/level/table.ts,
+ *    `it.size * RATIO.chest`, the size a loose thing's: model.ts, `this.loose` = pickupSize()).
+ *  - `drawnHigh(r)`: how high a body of the radius r is drawn over its feet (bodies.ts, drawnHeightL).
+ *  - `riderRadius`, `mountHalf`: the knight's body radius and half his mount's length (kinds.ts).
+ *  - `hudOver(state)`: the interface's parts that lie over the field, on the ground now (the contract's
+ *    hudOverGround).
+ *  - `deadSteps(form)`: how many world ticks the scene lists a dead body of that form, so long may its death be
+ *    painted where it stood (bodies.ts, deadBodyListedTicks).
+ * @param {{ load: (file: string) => Promise<object> }} rules
+ */
+export async function pictureMeasures(rules) {
+  const ratio = (await rules.load(SCENE_LIVES))?.RATIO?.chest;
+  if (!(ratio > 0)) throw new Error(`${SCENE_LIVES} gives no size of a chest's picture (RATIO.chest).`);
+  const kinds = await rules.load(SCENE_KINDS);
+  if (typeof kinds?.pickupSize !== 'function' || typeof kinds?.riderRadius !== 'function' || !(kinds?.MOUNT_HALF_LENGTH_L > 0)) throw new Error(`${SCENE_KINDS} gives no size of a loose thing, of the knight's body and of his mount (pickupSize, riderRadius, MOUNT_HALF_LENGTH_L).`);
+  const bodies = await rules.load(SCENE_BODIES);
+  if (typeof bodies?.drawnHeightL !== 'function' || typeof bodies?.deadBodyListedTicks !== 'function') throw new Error(`${SCENE_BODIES} gives no drawn height of a body and no time a dead one is listed (drawnHeightL, deadBodyListedTicks).`);
+  const viewState = await rules.load(VIEW_STATE);
+  if (typeof viewState?.hudOverGround !== 'function') throw new Error(`${VIEW_STATE} gives no place of the interface's parts on the ground (hudOverGround).`);
+  return {
+    chestHalf: kinds.pickupSize() * ratio, drawnHigh: (r) => bodies.drawnHeightL(r), riderRadius: kinds.riderRadius(), mountHalf: kinds.MOUNT_HALF_LENGTH_L,
+    hudOver: (state) => viewState.hudOverGround(state), deadSteps: (form) => bodies.deadBodyListedTicks(form),
+  };
+}
+
+/**
+ * The dying of a step, for bareChests: the bodies the scene may still paint as they die. `before` is the list
+ * of the step before, `events` what this step sent, `tick` the WORLD tick the step left (state.clock.tick),
+ * `radii` the radius each living body had by its id before the step (a body never seen alive has none: 0).
+ * A body killed on world tick n is listed while the world's tick is under n + deadSteps(its form), as the
+ * scene lists it (src/scenes/level/bodies.ts: `until: tick + deadBodyListedTicks(form)`, kept while
+ * `now < until`). World ticks, never steps: under a hand of cards or a chest's screen no world tick runs and
+ * the dead body stands painted (step 25115 of the ride of Dec 6, 2026: 70 steps after the boss's death, his
+ * fall still over the chest).
+ * @returns {{ pos: { x: number, y: number }, radius: number, until: number }[]}
+ */
+export function dyingOf(before, events, tick, radii, picture) {
+  const dying = before.filter((d) => d.until > tick);
+  for (const e of events) {
+    if (e.type !== ENEMY_KILLED || !e.pos) continue;
+    const until = e.tick + picture.deadSteps(e.form);
+    if (until > tick) dying.push({ pos: { x: e.pos.x, y: e.pos.y }, radius: radii.get(e.id) ?? 0, until });
+  }
+  return dying;
+}
+
+/**
+ * The boxes of a state's picture for the questions below: where the view lies and where the strip ends, and
+ * what may lie over a thing on the ground: the interface's parts, every living body, the dying, the knight.
+ * PICKS (the scene knows no outline of a painted picture, and neither does this tool):
+ *  - a body's picture is the scene's own box of it (src/scenes/level/model.ts, bodyBox): as high over its feet
+ *    as its class is drawn, as wide as it is high, about the feet; a dying body's is the same where it stood;
+ *  - the knight's picture is as wide as his mount is long or as he is drawn high, the wider, as high over his
+ *    feet as a body of his radius is drawn, and his radius under them (the scene's own PICK of his box,
+ *    model.ts decideGives (c), is his radius up and down: this one is the taller, so it errs to "not bare").
+ * Two boxes that only touch do not lie over one another. To undo any: its own line below.
+ */
+function pictureBoxes(state, picture, dying) {
+  const { view } = state;
+  const left = view.x - view.w / 2;
+  const top = view.y - view.h / 2;
+  // The strip's foot on the ground now, as the contract reads it (src/sim/contract/state.ts: base.hudTop times the zoom under the view's top).
+  const stripFoot = top + (view.base?.hudTop ?? 0) * (view.zoom ?? 1);
+  const bodyBox = (pos, radius) => {
+    const high = picture.drawnHigh(radius);
+    return { x0: pos.x - high / 2, y0: pos.y - high, x1: pos.x + high / 2, y1: pos.y };
+  };
+  const parts = picture.hudOver(state).map((p) => ({ x0: p.x, y0: p.y, x1: p.x + p.w, y1: p.y + p.h }));
+  const bodies = state.enemies.map((e) => bodyBox(e.pos, e.radius));
+  for (const d of dying) bodies.push(bodyBox(d.pos, d.radius));
+  const riderHigh = picture.drawnHigh(picture.riderRadius);
+  const riderHalf = Math.max(picture.mountHalf, riderHigh / 2);
+  const r = state.rider.pos;
+  bodies.push({ x0: r.x - riderHalf, y0: r.y - riderHigh, x1: r.x + riderHalf, y1: r.y + picture.riderRadius });
+  const whole = (b) => b.x0 >= left && b.x1 <= left + view.w && b.y0 >= stripFoot && b.y1 <= top + view.h;
+  const under = (b, boxes) => boxes.some((o) => o.x1 > b.x0 && o.x0 < b.x1 && o.y1 > b.y0 && o.y0 < b.y1);
+  return { parts, bodies, bodyBox, whole, under };
+}
+
+/**
+ * The chests of a state that lie BARE in its picture, by id in the field's order: neither touched nor opened,
+ * the chest's picture whole in the view under the top strip, and no body's picture, living or dying, not the
+ * knight's, and no part of the interface over it (the lead's ruling of Dec 6, 2026, 12:16 PM MT: "the body of
+ * the chest is seen in the picture (not under the star, not under a body)"; the star is the rule's own clause,
+ * by the length of its show: tools/lib/judged-find.mjs, namedEliteChestDrop).
+ * PICK: a chest's picture is the square of the scene's stand-in about its place (`chestHalf` each way); the
+ * others' are pictureBoxes'. To undo: the line of the box below.
+ * @param {object} state
+ * @param {{ chestHalf: number, drawnHigh: (r: number) => number, riderRadius: number, mountHalf: number, hudOver: (state: object) => { x: number, y: number, w: number, h: number }[] }} picture pictureMeasures()
+ * @param {{ pos: { x: number, y: number }, radius: number }[]} [dying] dyingOf()
+ */
+export function bareChests(state, picture, dying = []) {
+  const { parts, bodies, whole, under } = pictureBoxes(state, picture, dying);
+  const half = picture.chestHalf;
+  const bare = [];
+  for (const c of state.field?.chests ?? []) {
+    if (c.touched || c.opened) continue;
+    const box = { x0: c.pos.x - half, y0: c.pos.y - half, x1: c.pos.x + half, y1: c.pos.y + half };
+    if (whole(box) && !under(box, parts) && !under(box, bodies)) bare.push(c.id);
+  }
+  return bare;
+}
+
+/**
+ * The named elites of a state whose picture stands WHOLE in the view: under the top strip, inside the view's
+ * sides and foot, and under no part of the interface; by their data ids, in the field's order. A body that
+ * only touches the view's edge shows nothing of itself (step 25085 of the first ride set by the rule of the
+ * bare chest, Dec 6, 2026: the elite at the left edge).
+ */
+export function namedWhole(state, picture) {
+  const { parts, bodyBox, whole, under } = pictureBoxes(state, picture, []);
+  const names = [];
+  for (const e of state.enemies) {
+    if (e.form !== NAMED_ELITE) continue;
+    const box = bodyBox(e.pos, e.radius);
+    if (whole(box) && !under(box, parts)) names.push(e.body);
+  }
+  return names;
+}
+
 /** The places the knight's pace is kept to: a share of the mount's speed, so that a last bit lost in a sum is no slower ride. A measure of this tool. */
 const PACE_PLACES = 6;
 
@@ -247,23 +427,34 @@ export async function traceMeasures(rules) {
  * pickups that lie in the view (field.pickups) and the enemies in the view whose body shows a status
  * (Enemy.shown, the weapons' own list of what the scene draws), and the barriers that stand (barriersOf):
  * `barriers` each as `id:what` joined by commas (empty: none stands), `barriersInView` how many of them
- * touch the view.
+ * touch the view. For "a named elite, a chest dropping" (kit/07-QUALITY-BAR.md l.102): `named`, the data ids
+ * of the named elites whose body touches the view, in the field's order; `chests`, the ids of the chests that
+ * lie in the view neither touched nor opened; `drops`, the ids of the chests that the events of this step say
+ * dropped in the view (none where the caller hands no events: the start, before any step).
+ * `bare`, the ids of the chests that lie bare in the picture (bareChests), and `namedWhole`, the named elites
+ * whose picture stands whole in the view (namedWhole): none of either where `measures.picture`, the scene's
+ * sizes of pictureMeasures(), is not handed. `dying` is the bodies that die where they stood (dyingOf).
  * @param {object} state
  * @param {number} step
- * @param {{ finalStage?: number }} [measures] traceMeasures()
+ * @param {{ finalStage?: number, picture?: object }} [measures] traceMeasures(), and `picture` of pictureMeasures()
+ * @param {{ type: string, id?: number, pos?: { x: number, y: number } }[]} [events] what the step sent (StepReport.events)
  */
-export function factsOf(state, step, measures = {}) {
+export function factsOf(state, step, measures = {}, events = [], dying = []) {
   const { view } = state;
   const halfW = view.w / 2;
   const halfH = view.h / 2;
   const seen = (pos, radius) => Math.abs(pos.x - view.x) <= halfW + radius && Math.abs(pos.y - view.y) <= halfH + radius;
   let inView = 0;
   let statusInView = 0;
+  const named = [];
   for (const e of state.enemies) {
     if (!seen(e.pos, e.radius)) continue;
     inView += 1;
     if (Array.isArray(e.shown) && e.shown.length > 0) statusInView += 1;
+    if (e.form === NAMED_ELITE) named.push(e.body);
   }
+  const chests = (state.field?.chests ?? []).filter((c) => !c.touched && !c.opened && seen(c.pos, 0)).map((c) => c.id);
+  const drops = events.filter((e) => e.type === CHEST_DROPPED && seen(e.pos, 0)).map((e) => e.id);
   let pickupsInView = 0;
   for (const p of state.field?.pickups ?? []) if (seen(p.pos, 0)) pickupsInView += 1;
   let bossMarks = 0;
@@ -282,6 +473,8 @@ export function factsOf(state, step, measures = {}) {
     mutationFinal: measures.finalStage > 0 ? stages.filter(([, stage]) => stage >= measures.finalStage).map(([element]) => element).join(',') : '',
     pickupsInView, statusInView,
     barriers: standing.map((b) => `${b.id}:${b.what ?? ''}`).join(','), barriersInView: standing.filter((b) => b.inView).length,
+    named: named.join(','), namedWhole: measures.picture ? namedWhole(state, measures.picture).join(',') : '', chests: chests.join(','), drops: drops.join(','),
+    bare: measures.picture ? bareChests(state, measures.picture, dying).join(',') : '',
   };
 }
 

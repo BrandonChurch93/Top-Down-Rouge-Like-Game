@@ -103,7 +103,7 @@ A piece is bound to its name in binds.json only after the lead has seen its take
 Needs Pillow; a gilded piece numpy and scipy; a piece with `line_of`, a chest, a part of the divider and a restyled piece need numpy (`line_of`, `lid` and a restyled piece scipy too). Reads
 no clock and no random number.
 """
-import io, json, os, sys
+import io, json, math, os, sys
 from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -163,8 +163,13 @@ PIECES = {
     # windows, cuts as drawn, no take - RECIPE.md, "B": iPad and sideways phone x 50 to 460, y 418 to 612, the
     # knight whole with his sword; upright phone x 50 to 460, y 418 to 559, the knight whole). Places on the
     # picked picture in its own px, no number of the game. NOT APPROVED: a working picture.
-    'art.defeat.knight.sword.png': {'take': PICKED, 'cut': (50, 418, 460, 612)},
-    'art.defeat.knight.png': {'take': PICKED, 'cut': (50, 418, 460, 559)},
+    # KIT 70. `matte`: the cut fades to nothing at its four sides, the alpha alone, every colour as the picked
+    # picture holds it (the lead's rule of Dec 6, 2026, 8:51 AM MT: "no straight edge of its own ground shows: the
+    # cut fades to nothing at its four sides (a soft matte of the same picture, nothing painted, no take), by at
+    # least an eighth of its shorter side"; his YES of 9:58 AM MT, after the sheet of KIT 68: "THE MATTE AS
+    # ORDERED: YES"). The same matte as the sheet's (proof_defeat_matte.py, `matted`).
+    'art.defeat.knight.sword.png': {'take': PICKED, 'cut': (50, 418, 460, 612), 'matte': True},
+    'art.defeat.knight.png': {'take': PICKED, 'cut': (50, 418, 460, 559), 'matte': True},
     # The Title's default rider: the approved KN1-1 alone on clear (the record's row `knight`, its box as left,
     # top, right, bottom; `alone` is the record's `join`). NOT APPROVED as a cut.
     'art.title.rider.png': {'take': KN1, 'cut': (38, 238, 38 + 792, 238 + 543), 'alone': 6},
@@ -599,6 +604,33 @@ def gilded(im, how):
     return Image.fromarray(out, 'RGBA'), face_rgb, edge_rgb, own
 
 
+# The share of a cut's shorter side over which a matte fades it to nothing at each side (the lead's, Dec 6, 2026,
+# 8:51 AM MT: "by at least an eighth of its shorter side").
+MATTE = 1 / 8
+
+
+def matted(im):
+    """The cut with its alpha set by a soft matte: nothing at the outermost px of its four sides, whole from MATTE
+    of its shorter side inward (rounded up to a whole px), a smooth step between; every colour as it was."""
+    im = im.convert('RGBA')
+    w, h = im.size
+    band = math.ceil(min(w, h) * MATTE)
+
+    def ramp(n):
+        out = []
+        for i in range(n):
+            t = min(1.0, min(i, n - 1 - i) / band)      # px from the nearer side: 0 at the outermost px
+            out.append(3 * t ** 2 - 2 * t ** 3)
+        return out
+
+    across, down = ramp(w), ramp(h)
+    own = list(im.getchannel('A').getdata())
+    alpha = Image.new('L', (w, h))
+    alpha.putdata([round(own[y * w + x] * down[y] * across[x]) for y in range(h) for x in range(w)])
+    im.putalpha(alpha)
+    return im
+
+
 def make(spec):
     if spec.get('chest'): return png(CHESTS[spec['take']])
     if spec.get('restyled'): return png(restyled(spec)[0])
@@ -608,6 +640,7 @@ def make(spec):
         im = Image.open(os.path.join(SRC, spec['take']))
         if spec.get('alone'): im = alone(im.convert('RGBA'), spec['cut'], spec['alone'])
         im = im.crop(spec['cut'])
+        if spec.get('matte'): im = matted(im)
         out = io.BytesIO()
         im.save(out, 'PNG', optimize=False, compress_level=9)
         return out.getvalue(), im.size

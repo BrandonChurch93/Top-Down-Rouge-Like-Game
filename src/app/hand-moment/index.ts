@@ -112,6 +112,14 @@ export interface Player<C> {
   readonly hand: { handNo: number; op: number } | null;
   /** The counted steps of the part that have gone. */
   readonly count: number;
+  /**
+   * The page steps counted since the hand's first step. PICK P19 (kit/addenda/044, rules 1 and 2: the rays' turn
+   * and the pip's breath go round "for as long as the hand stands", and no line says what counts them; the
+   * lead's YES of Dec 6, 2026, 12:00 PM MT): it goes on through every part, the rest, a Reroll, a refill, a
+   * chain and the choice, stands where every count stands (Pause, a lost controller, the freeze), and begins
+   * at 0 with a hand that plays the entrance and with a ride restored into a hand.
+   */
+  readonly since: number;
   /** At rest the hand's cards as last told; in the choice the hand's; in a swap the cards before it. */
   readonly cards: readonly C[];
   /** At rest what was sent on the last step; in a swap what made it; in the choice the press. */
@@ -133,15 +141,16 @@ export interface Answer<C> {
 }
 
 /** The moment a frame draws. `step` counts from 0 and is under `steps`. */
+/** `since` on every moment: the page steps since the hand's first step (Player.since, PICK P19). */
 export type Moment<C> =
-  | { name: 'entrance'; step: number; steps: number }
+  | { name: 'entrance'; step: number; steps: number; since: number }
   /** The cards of a chain, a Reroll or a refill change: `cards` are the cards BEFORE it, `chosen` the card picked or banished. */
-  | { name: 'swap'; step: number; steps: number; cards: readonly C[]; by: Cause; chosen: number | null }
+  | { name: 'swap'; step: number; steps: number; cards: readonly C[]; by: Cause; chosen: number | null; since: number }
   /** The new cards stand and the gate is still shut. */
-  | { name: 'settle'; step: number; steps: number }
-  | { name: 'rest' }
+  | { name: 'settle'; step: number; steps: number; since: number }
+  | { name: 'rest'; since: number }
   /** `chosen` is null for a Skip. The ride goes on at its end. */
-  | { name: 'choice'; step: number; steps: number; cards: readonly C[]; by: Cause; chosen: number | null };
+  | { name: 'choice'; step: number; steps: number; cards: readonly C[]; by: Cause; chosen: number | null; since: number };
 
 const HAND_BODIES: readonly string[] = ['pick', 'reroll', 'skip', 'hold', 'banish', 'confirm', 'cancel'];
 const STICK_BODIES: readonly string[] = ['steer', 'face'];
@@ -189,7 +198,7 @@ export function holds(data: MomentData, reduceMotion: boolean): { entrance: numb
 
 /** A ride begun: no hand is known. */
 export function start<C>(): Player<C> {
-  return { part: 'none', hand: null, count: 0, cards: [], cause: null, kept: [] };
+  return { part: 'none', hand: null, count: 0, since: 0, cards: [], cause: null, kept: [] };
 }
 
 /** A ride restored into a hand: the hand at rest, with no entrance (rule 9). With no hand open it is `start()`. */
@@ -210,48 +219,52 @@ function sync<C>(player: Player<C>, seen: Seen<C>): Player<C> {
   const sent = player.part === 'rest' ? player.cause : null;
   if (known !== null && known.handNo !== hand.handNo && sent !== null && (sent.by === 'pick' || sent.by === 'skip')) {
     // A chain: the pick was sent at once and the next hand stands with no live step between (rule 13).
-    return { part: 'swap', hand: now, count: 0, cards: player.cards, cause: sent, kept };
+    return { part: 'swap', hand: now, count: 0, since: player.since, cards: player.cards, cause: sent, kept };
   }
   if (known !== null && known.handNo === hand.handNo) {
     // The same hand drew anew: a Reroll or a refill. Where no press of this player made it, it is told as a Reroll.
     const cause = sent !== null && (sent.by === 'reroll' || sent.by === 'confirm') ? sent : { by: 'reroll' as const, chosen: null };
-    return { part: 'swap', hand: now, count: 0, cards: player.cards, cause, kept };
+    return { part: 'swap', hand: now, count: 0, since: player.since, cards: player.cards, cause, kept };
   }
   // PICK P2 (kit/addenda/037, rule 13, speaks of hands that wait as a choice is made; no line says what a hand
   // does that the choice itself brings, a Skip's XP reaching the next level, exact-rules C5): it was not known
   // as the choice began, the choice played whole and its dim lifted, so the new hand plays the entrance whole.
-  return { part: 'entrance', hand: now, count: 0, cards: [], cause: null, kept };
+  // PICK P19: a hand that plays the entrance begins the count since its first step.
+  return { part: 'entrance', hand: now, count: 0, since: 0, cards: [], cause: null, kept };
 }
 
 /** The moment a frame draws, read AFTER the page step's rules' step (or its hold): null where no hand is open. */
 export function shown<C>(player: Player<C>, seen: Seen<C>, reduceMotion: boolean, data: MomentData): Moment<C> | null {
   const p = sync(player, seen);
   const steps = stepsFor(data, reduceMotion);
+  const since = p.since;
   switch (p.part) {
     case 'none':
       return null;
     case 'rest':
-      return { name: 'rest' };
+      return { name: 'rest', since };
     case 'entrance':
-      return p.count < steps.entrance ? { name: 'entrance', step: p.count, steps: steps.entrance } : { name: 'rest' };
+      return p.count < steps.entrance ? { name: 'entrance', step: p.count, steps: steps.entrance, since } : { name: 'rest', since };
     case 'swap': {
       const cause = p.cause ?? { by: 'reroll' as const, chosen: null };
-      if (p.count < steps.swap) return { name: 'swap', step: p.count, steps: steps.swap, cards: p.cards, by: cause.by, chosen: cause.chosen };
-      return p.count < steps.swap + steps.settle ? { name: 'settle', step: p.count - steps.swap, steps: steps.settle } : { name: 'rest' };
+      if (p.count < steps.swap) return { name: 'swap', step: p.count, steps: steps.swap, cards: p.cards, by: cause.by, chosen: cause.chosen, since };
+      return p.count < steps.swap + steps.settle ? { name: 'settle', step: p.count - steps.swap, steps: steps.settle, since } : { name: 'rest', since };
     }
     case 'choice': {
       const cause = p.cause ?? { by: 'pick' as const, chosen: null };
-      return { name: 'choice', step: p.count, steps: steps.choice, cards: p.cards, by: cause.by, chosen: cause.chosen };
+      return { name: 'choice', step: p.count, steps: steps.choice, cards: p.cards, by: cause.by, chosen: cause.chosen, since };
     }
   }
 }
 
-const rested = <C>(hand: SeenHand<C>, cause: Player<C>['cause']): Player<C> =>
-  ({ part: 'rest', hand: { handNo: hand.handNo, op: hand.op }, count: 0, cards: hand.cards, cause, kept: [] });
+const rested = <C>(hand: SeenHand<C>, cause: Player<C>['cause'], since: number): Player<C> =>
+  ({ part: 'rest', hand: { handNo: hand.handNo, op: hand.op }, count: 0, since, cards: hand.cards, cause, kept: [] });
 
 /** The hand at rest with its gate open: what a press does. */
 function pressed<C>(p: Player<C>, hand: SeenHand<C>, told: Told<C>, steps: Steps, open: boolean): Answer<C> {
   const out: InputBody[] = [...p.kept];
+  // PICK P19: a page step that is not stopped is one more since the hand's first.
+  const since = p.since + 1;
   let cause: Player<C>['cause'] = null;
   let taken = false;
   for (const [at, body] of told.bodies.entries()) {
@@ -285,7 +298,7 @@ function pressed<C>(p: Player<C>, hand: SeenHand<C>, told: Told<C>, steps: Steps
         // rules takes its inputs and then runs a world tick in the same call where the gate is open.
         const heard = told.stored ? rest : rest.filter((b) => !ofHand(b) && !PAUSE_PRESSES.includes(b.type));
         return {
-          player: { part: 'choice', hand: { handNo: hand.handNo, op: hand.op }, count: 0, cards: hand.cards, cause: made, kept: [...out, body, ...heard] },
+          player: { part: 'choice', hand: { handNo: hand.handNo, op: hand.op }, count: 0, since, cards: hand.cards, cause: made, kept: [...out, body, ...heard] },
           hold: true, send: [], open,
         };
       }
@@ -296,7 +309,7 @@ function pressed<C>(p: Player<C>, hand: SeenHand<C>, told: Told<C>, steps: Steps
     if (hand.banishAsk === null && body.type === 'reroll') cause = { by: 'reroll', chosen: null };
     if (hand.banishAsk !== null && body.type === 'confirm') cause = { by: 'confirm', chosen: hand.banishAsk };
   }
-  return { player: rested(hand, cause), hold: false, send: out, open };
+  return { player: rested(hand, cause, since), hold: false, send: out, open };
 }
 
 /**
@@ -314,23 +327,25 @@ export function asked<C>(player: Player<C>, told: Told<C>, data: MomentData): An
   // press of the hand is heard; a kept press of a choice stays kept.
   if (seen.stopped) {
     if (p.part === 'choice') return { player: p, hold: false, send: heard, open: false };
-    const stands = p.part === 'rest' ? rested(hand, null) : { ...p, kept: [] };
+    const stands = p.part === 'rest' ? rested(hand, null, p.since) : { ...p, kept: [] };
     return { player: stands, hold: false, send: [...p.kept, ...heard], open: false };
   }
   const guardDone = seen.gateTick >= hand.inputFrom;
+  // PICK P19: a page step that is not stopped is one more since the hand's first.
+  const since = p.since + 1;
   if (p.part === 'choice') {
     const step = p.count + 1;
     // No other press is taken meanwhile (rule 12; the ONE MAIL, line 7: nothing is taken in the choice's hold).
     const others = told.stored ? heard : heard.filter((body) => !PAUSE_PRESSES.includes(body.type));
     const leaves = !told.stored && others.some((body) => OUT_OF_SIGHT.includes(body.type));
     // PICK P3, as above: the page gone out of sight ends the moment there, the pick first and the Pause after.
-    if (leaves || step >= steps.choice) return { player: rested(hand, null), hold: false, send: [...p.kept, ...others], open: false };
-    if (told.stored) return { player: { ...p, count: step, kept: [...p.kept, ...others] }, hold: true, send: [], open: false };
+    if (leaves || step >= steps.choice) return { player: rested(hand, null, since), hold: false, send: [...p.kept, ...others], open: false };
+    if (told.stored) return { player: { ...p, count: step, since, kept: [...p.kept, ...others] }, hold: true, send: [], open: false };
     // A body that is no press and no stick (the window, an option, the freeze) goes through at once: the hand
     // is still open in the rules, so their step moves nothing of the field.
     const through = others.filter((body) => !ofStick(body));
     const kept = [...p.kept, ...others.filter(ofStick)];
-    return { player: { ...p, count: step, kept }, hold: through.length === 0, send: through, open: false };
+    return { player: { ...p, count: step, since, kept }, hold: through.length === 0, send: through, open: false };
   }
   if (p.part === 'entrance' || p.part === 'swap') {
     const length = lengthOf(p.part, steps);
@@ -341,8 +356,8 @@ export function asked<C>(player: Player<C>, told: Told<C>, data: MomentData): An
     const cut = told.stored && told.bodies.some(ofHand);
     if ((step >= length && guardDone) || cut) return pressed(p, hand, told, steps, guardDone || told.stored);
     // The rules are held over the steps that bring them nothing but the stick; any other body goes through.
-    if (step <= heldOf(length, steps) && heard.every(ofStick)) return { player: { ...p, count: step, kept: [...p.kept, ...heard] }, hold: true, send: [], open: false };
-    return { player: { ...p, count: Math.min(step, length), kept: [] }, hold: false, send: [...p.kept, ...heard], open: false };
+    if (step <= heldOf(length, steps) && heard.every(ofStick)) return { player: { ...p, count: step, since, kept: [...p.kept, ...heard] }, hold: true, send: [], open: false };
+    return { player: { ...p, count: Math.min(step, length), since, kept: [] }, hold: false, send: [...p.kept, ...heard], open: false };
   }
   return pressed(p, hand, told, steps, guardDone || told.stored);
 }
