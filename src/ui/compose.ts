@@ -9,11 +9,12 @@ import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { linesTold, toldMeet } from './line-break';
+import { linesTold, platedWords, toldMeet } from './line-break';
 import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
-import type { Piece } from './kit-register';
+import { COMMITTED, plateRooms } from './kit-register';
+import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
@@ -196,6 +197,13 @@ export interface ComposeOptions {
    * word is told none and the painter wraps it, as a compose with no page under it does.
    */
   iconWidth?(piece: Piece, h: number): number;
+  /**
+   * The rooms a plate keeps for its words as the painter draws it in `rect` (src/ui/kit-register.ts `plateRooms`),
+   * null for a part that names none: the boss warning's banner, whose name goes on the taller plate where one
+   * line would set it too small (src/ui/line-break.ts `platedWords`). Not given, the rooms are read from the
+   * register committed in the tree, which is the one the page draws by.
+   */
+  rooms?(piece: Piece, rect: Rect): PlateRooms | null;
   /**
    * True for a control, by its id, whose press the app refuses as things stand (src/app/core.ts `shut`): it is
    * drawn dead and takes no press, as one its binder turned off.
@@ -946,7 +954,16 @@ function crosses(part: Rect, box: Rect): boolean {
   return out && on;
 }
 
-export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+export function compose(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+  // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
+  // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
+  // a copy of the file's top row, in the file's own units, before anything is laid. Every other file is as carried.
+  const roomsOf = options.rooms ?? ((piece: Piece, rect: Rect): PlateRooms | null => plateRooms(COMMITTED, piece, rect));
+  const file = platedWords(
+    carried,
+    (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
+    (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
+  );
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
