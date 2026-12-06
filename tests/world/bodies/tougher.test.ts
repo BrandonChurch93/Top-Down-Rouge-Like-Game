@@ -111,7 +111,8 @@ describe('the sheet of the tougher form beside the first (assets-src/body-common
   interface Pair { readonly part: string; readonly window: string; readonly floor: string; readonly first: [number, number]; readonly tougher: [number, number]; readonly differ: number | null }
   const PROOF = join(ROOT, 'assets-src/body-common/proof');
   const said = JSON.parse(readFileSync(join(PROOF, 'tougher-measures.json'), 'utf8')) as { tree: string; sheet: string; bytes: number; pairs: Pair[] };
-  const windows = Object.keys((JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, unknown> }).windows);
+  const showcase = (JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, unknown> }).windows;
+  const windows = Object.keys(showcase).filter((w) => typeof showcase[w] === 'object');
 
   it('holds a pair for every part with a further picture, every window and two floors, and each pair differs', () => {
     const parts = PAINTED.filter((p) => (p.further ?? []).length > 0).map((p) => p.part).sort();
