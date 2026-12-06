@@ -11,6 +11,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
@@ -671,12 +672,23 @@ function middleOf(discs: readonly Disc[]): { x: number; y: number } {
 }
 
 /**
- * Whether an item is a striped patch: a whole round mark in its strike that carries the word of lingering
- * ground (numbers.ts, PATCH.word). Its tell is the mark's own (card M3, ENEMIES-bosses.md l.336: "four
+ * Whether an item is a striped patch: a whole round mark in its strike that carries a word of lingering
+ * ground (numbers.ts, PATCH.word, or a word of its family: patchWord below). Its tell is the mark's own (card M3, ENEMIES-bosses.md l.336: "four
  * Landing rings (FX6-7, way B)"), and a ring, a cone and a lane are never one.
  */
 function patchOf(it: WorldItem, card: Card): card is Extract<Card, { kind: 'round' }> {
-  return it.mark === PATCH.word && it.form === 'live' && card.kind === 'round' && !(card.hole > 0);
+  return patchWord(it.mark) && it.form === 'live' && card.kind === 'round' && !(card.hole > 0);
+}
+
+/**
+ * Whether a mark's word is of the patch's FAMILY (src/sim/contract/marks.ts, markFamilyOf: the word before
+ * its first point): `patch`, and from T52 `patch.cross`, the Elder Briar Witch's Hex-Cross Root Glyph (the
+ * lead's ruling of Dec 6, 2026, 7:41 AM MT, as the contract builder mailed it at 7:43 AM MT). No pointed
+ * word is asked by name: until the glyph's own X is painted it is laid as a patch, and a word a later round
+ * lays in the family is a patch from its first tick. A mark that is no word is none (it never throws).
+ */
+export function patchWord(mark: unknown): boolean {
+  return typeof mark === 'string' && markFamilyOf(mark) === PATCH.word;
 }
 
 /** The word that asks a Bolt line's track by name, whatever the lever says (numbers.ts, TRACK). */
