@@ -299,6 +299,19 @@ function placeOf(spot: unknown): Vec | null {
   return typeof x === 'number' && typeof y === 'number' ? { x, y } : null;
 }
 
+/**
+ * THE TOP WALL OF A RING ON THE UPRIGHT PHONE: A PROOF BEHIND A LEVER THAT IS OFF (the lead's rows of Dec 6,
+ * 2026, 2:25 and 2:32 PM MT: "ON THE UPRIGHT PHONE THE TOP WALL OF A RING GOES UNDER THE TOP STRIP AND THE
+ * TRAY ... a STOP like heldAtEdge, the camera follows him as today and only never goes so low that the top of
+ * the ring passes under the foot of the strip and tray ... Behind a lever that is OFF ... Nothing lands on
+ * before my word"). The plan as written (game-plan/BALANCE-feel.md l.176: "On an upright phone ... the camera
+ * stays at 1.00x and uses normal knight follow (1.00 knight weight, no ring-centre pull)") holds a ring's wall
+ * by nothing there, so the cure changes the plan's camera and waits on Brandon's word: the build has it OFF,
+ * and with it off the camera is the camera of before on every tick. No line of the game writes it; a test
+ * alone turns it on, in its own file (tests/sim/rider/camera-ring-top.test.ts).
+ */
+export const RING_TOP_STOP: { on: boolean } = { on: false };
+
 function camera(state: State, ctx: Ctx, rides = true): void {
   const r = state.rider;
   const cam = ownOf(state).cam;
