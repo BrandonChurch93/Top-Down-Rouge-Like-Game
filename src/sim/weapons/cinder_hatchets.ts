@@ -9,7 +9,7 @@ import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
   addBurn, animScale, beat, byNearThenOld, cycle, DEG, facingAngle, flash, foes, hit, inCapsule, inCircle, LEFT, nameOf,
-  num, ownList, ownNumber, periodS, row, rowFlag, rowHas, shotStop, show, strikeProps,
+  num, ownList, ownNumber, periodS, row, rowFlag, rowHas, shotStop, show, strikeProps, wallStop,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -113,6 +113,15 @@ function tick(f: Fire): void {
     if (stop) {
       h.x = stop.x;
       h.y = stop.y;
+      h.left = 0;
+    }
+    // A map's wall ends the hatchet where its middle meets the wall's face (frame.ts, wallStop: the lead's
+    // ruling of Dec 6, 2026, 9:58 AM MT, the plan silent): what stood in the stretch before the face is hit,
+    // and a hatchet that had hit a foe bursts there as at any end.
+    const wall = wallStop(f, from.x, from.y, h.x, h.y);
+    if (wall) {
+      h.x = wall.x;
+      h.y = wall.y;
       h.left = 0;
     }
     // For the scene (contract 3, W1): the hatchet in flight, from where it was to where it is on this tick.
