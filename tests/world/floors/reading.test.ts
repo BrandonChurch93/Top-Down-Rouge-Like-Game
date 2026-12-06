@@ -17,7 +17,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
 import { settingNumber } from '../../../src/data/settings';
-import { LAYERS, TILE_L, floor } from '../../../src/world/floors/layout';
+import { LAYERS, PAINTED_L, decals, keepShare, tiles } from '../../../src/world/floors/layout';
 import { READ_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -69,6 +69,14 @@ const BARE_ALL = 0.5;
 /** The reader's rule of counting (the lead, 4:28 PM MT): a mark finds a line within this many pixels. */
 const MARK_PX = 40;
 
+/**
+ * THE LAY THE READERS READ: both packets show the base at the side it was painted for (frames.json, `tileL`), as
+ * the game laid it on the days of the readings. Since the lead's ruling of Dec 6, 2026, 7:23 AM MT the game lays
+ * the base denser (look.ts, BASE_LAY); the packets stay the record of what was read and are held to THAT lay, the
+ * decals as the game lays them today. The denser lay has had no blind reading.
+ */
+const READ_L = PAINTED_L;
+
 const PACKETS = [
   { number: 1, pictures: FIRST, layouts: 'reading_layouts.json', key: 'reading-key.json', names: 'reading-' },
   { number: 2, pictures: SECOND, layouts: 'reading_layouts_2.json', key: 'reading-2-key.json', names: 'reading-2-' },
@@ -81,13 +89,13 @@ function layouts(pictures: readonly Place[]): unknown {
     pictures: pictures.map((p) => {
       const w = windows[p.window]!;
       const v = visibleArea(w.width, w.height, rule);
-      const side = Math.round(PART_SIDE_TILES * TILE_L * v.pxPerL);
+      const side = Math.round(PART_SIDE_TILES * READ_L * v.pxPerL);
       const x0 = Math.round(p.part ? p.part.at[0] * w.width - side / 2 : 0), y0 = Math.round(p.part ? p.part.at[1] * w.height - side / 2 : 0);
       return {
-        lay: p.lay, window: p.window, width: w.width, height: w.height, pxPerL: round(v.pxPerL), cx: p.cx, cy: p.cy, tileL: TILE_L, mirrored: false, quality: 'high',
-        ...(p.part ? { planted: { x0, y0, x1: x0 + side, y1: y0 + side, shift_px: PART_SHIFT_TILES.map((t) => Math.round(t * TILE_L * v.pxPerL)) } } : {}),
+        lay: p.lay, window: p.window, width: w.width, height: w.height, pxPerL: round(v.pxPerL), cx: p.cx, cy: p.cy, tileL: READ_L, mirrored: false, quality: 'high',
+        ...(p.part ? { planted: { x0, y0, x1: x0 + side, y1: y0 + side, shift_px: PART_SHIFT_TILES.map((t) => Math.round(t * READ_L * v.pxPerL)) } } : {}),
         layers: LAYERS.map((l) => ({ ox: round(l.ox), oy: round(l.oy), alpha: l.alpha })),
-        parts: floor(p.cx, p.cy, v.widthL, v.heightL, 'high').map((q) => ({ frame: q.frame, x: round(q.x), y: round(q.y), sx: round(q.sx), sy: round(q.sy), rot: round(q.rot), alpha: q.alpha })),
+        parts: decals(p.cx, p.cy, v.widthL, v.heightL, keepShare('high'), tiles(p.cx, p.cy, v.widthL, v.heightL, [], READ_L)).map((q) => ({ frame: q.frame, x: round(q.x), y: round(q.y), sx: round(q.sx), sy: round(q.sy), rot: round(q.rot), alpha: q.alpha })),
       };
     }),
   };
@@ -121,7 +129,7 @@ describe.each(PACKETS)('packet $number of the blind reading (LR330 (1), Proof 1;
     expect(new Set(all.map((p) => `${p.cx},${p.cy}`)).size).toBe(all.length);
     for (const a of PICTURES) for (const b of all) {
       if (a === b) continue;
-      const off = (d: number): number => Math.abs(d / TILE_L - Math.round(d / TILE_L));
+      const off = (d: number): number => Math.abs(d / READ_L - Math.round(d / READ_L));
       expect(off(a.cx - b.cx) > 0.01 || off(a.cy - b.cy) > 0.01, `${a.cx},${a.cy} and ${b.cx},${b.cy}`).toBe(true);
     }
   });

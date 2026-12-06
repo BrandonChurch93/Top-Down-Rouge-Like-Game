@@ -1,0 +1,180 @@
+{
+ "sheet": "Dusk Knight - Rime Glaive BUILT the short haft, the trace twice as wide over a dark edge, the chips on the way back, by the game's painter, computer and upright phone at the closer view - main 06f459f6 - 3064x1471.png",
+ "bytes": 807192,
+ "main": "06f459f6",
+ "seenFrom": 9,
+ "allowPx": 1.5,
+ "frame": {
+  "sheet": 0,
+  "x": 721,
+  "y": 647,
+  "w": 57,
+  "h": 48,
+  "wL": 0.577024,
+  "hL": 0.487706,
+  "ax": 0.476658,
+  "ay": 0.555233,
+  "from": [
+   "assets-src/fx-glaive/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
+  ]
+ },
+ "packPxPerL": 98.534446,
+ "measures": {
+  "wide": {
+   "pxPerL": 106.152,
+   "drawnTimesItsFile": 1.077,
+   "rideAs": "NOT a stored ride: the page's own rider on level 5.3, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun), the field's zoom at the start 0.75",
+   "keys": {
+    "glaiveOt14L": [
+     {
+      "ground": [
+       757.65,
+       587.78
+      ],
+      "hitRadiusPx": 37.15,
+      "shadowWide": 76,
+      "shadowWideWanted": 76.43,
+      "shadowMiddleOffX": 0.35,
+      "shadowFoot": 607,
+      "shadowFootWanted": 607.42,
+      "footUnderANeighbour": false,
+      "bodyFarthest": 36.55,
+      "trace": {
+       "runs": 2,
+       "seenPx": 307,
+       "firstAcross": 9,
+       "beyondPx": 0,
+       "firstLong": 23
+      }
+     }
+    ],
+    "glaiveBt44L": [
+     {
+      "ground": [
+       770.28,
+       585.43
+      ],
+      "hitRadiusPx": 37.12,
+      "shadowWide": 76,
+      "shadowWideWanted": 76.37,
+      "shadowMiddleOffX": -0.28,
+      "shadowFoot": 605,
+      "shadowFootWanted": 605.05,
+      "footUnderANeighbour": false,
+      "bodyFarthest": 30.78,
+      "trace": {
+       "runs": 0,
+       "seenPx": 0,
+       "firstAcross": null,
+       "beyondPx": 276,
+       "firstLong": null
+      }
+     }
+    ],
+    "glaiveNt14L": [
+     {
+      "ground": [
+       757.13,
+       579.71
+      ],
+      "hitRadiusPx": 37.02,
+      "shadowWide": 76,
+      "shadowWideWanted": 76.15,
+      "shadowMiddleOffX": 0.87,
+      "shadowFoot": 600,
+      "shadowFootWanted": 599.27,
+      "footUnderANeighbour": false,
+      "bodyFarthest": 35.19,
+      "trace": {
+       "runs": 0,
+       "seenPx": 0,
+       "firstAcross": null,
+       "beyondPx": 0,
+       "firstLong": null
+      }
+     }
+    ]
+   },
+   "worstShadowOffPx": 0.87,
+   "farthestBodyOverHitRadius": 0.984
+  },
+  "phoneUpright": {
+   "pxPerL": 127.892,
+   "drawnTimesItsFile": 1.298,
+   "rideAs": "NOT a stored ride: the page's own rider on level 5.3, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun), the field's zoom at the start 0.75",
+   "keys": {
+    "glaiveOt14L": [
+     {
+      "ground": [
+       345.68,
+       1206.9
+      ],
+      "hitRadiusPx": 44.76,
+      "shadowWide": 92,
+      "shadowWideWanted": 92.08,
+      "shadowMiddleOffX": 0.32,
+      "shadowFoot": 1231,
+      "shadowFootWanted": 1230.56,
+      "footUnderANeighbour": false,
+      "bodyFarthest": 44.07,
+      "trace": {
+       "runs": 2,
+       "seenPx": 389,
+       "firstAcross": 9,
+       "beyondPx": 0,
+       "firstLong": 28
+      }
+     }
+    ],
+    "glaiveBt44L": [
+     {
+      "ground": [
+       361.0,
+       1204.08
+      ],
+      "hitRadiusPx": 44.69,
+      "shadowWide": 92,
+      "shadowWideWanted": 91.94,
+      "shadowMiddleOffX": -0.0,
+      "shadowFoot": 1228,
+      "shadowFootWanted": 1227.7,
+      "footUnderANeighbour": false,
+      "bodyFarthest": 37.32,
+      "trace": {
+       "runs": 0,
+       "seenPx": 0,
+       "firstAcross": null,
+       "beyondPx": 404,
+       "firstLong": null
+      }
+     }
+    ],
+    "glaiveNt14L": [
+     {
+      "ground": [
+       345.06,
+       1197.11
+      ],
+      "hitRadiusPx": 44.59,
+      "shadowWide": 92,
+      "shadowWideWanted": 91.72,
+      "shadowMiddleOffX": -0.06,
+      "shadowFoot": 1221,
+      "shadowFootWanted": 1220.68,
+      "footUnderANeighbour": false,
+      "bodyFarthest": 43.7,
+      "trace": {
+       "runs": 0,
+       "seenPx": 0,
+       "firstAcross": null,
+       "beyondPx": 0,
+       "firstLong": null
+      }
+     }
+    ]
+   },
+   "worstShadowOffPx": 0.44,
+   "farthestBodyOverHitRadius": 0.985
+  }
+ }
+}

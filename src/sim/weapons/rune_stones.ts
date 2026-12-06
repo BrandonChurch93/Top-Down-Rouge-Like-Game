@@ -2,7 +2,7 @@
 // of a bounce with nowhere to go, l.96 to l.110). Aim: Facing, then bounce; fires on every cooldown. The
 // stones leave on the facing in a tight fan, turn at each hit to the nearest foe within
 // w_runestones_bounce_reach_L that the stone has not hit, and turn at the edges of a box of
-// w_runestones_box_L centred on the knight, cut to the window, while they fly. Each stone is one strike of LR78 with its own
+// w_runestones_box_L centred on the knight, cut to the window and to the map's walls, while they fly. Each stone is one strike of LR78 with its own
 // list: b bounces give b + 1 hits; with no unhit foe in reach the bounces left return to the body last hit,
 // one a jump gap, together w_runestones_lone_return_total_share of the stone's hit on it. Evolved (Wyrd
 // Stones): three stones and Shock. Quiver adds stones at the fan's edges; Fletching's pierce becomes
@@ -12,7 +12,7 @@ import { proseNumber } from '../../data/index';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addShock, animScale, beat, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, LEFT, nameOf, nearest,
+  addShock, animScale, beat, beatWay, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, LEFT, nameOf, nearest,
   num, nums, ownList, ownNumber, periodS, row, rowFlag, send, shotMeets, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -98,16 +98,26 @@ function loose(f: Fire, stones: Stone[]): void {
 
 /**
  * One axis of the box, from its edge `lo` to its edge `hi`: a stone past an edge and flying outward turns back
- * and is set as far inside as it had gone out. `seenLo`, `seenHi`: whether that edge is the window's (the
- * nearer to the knight than the plan's). A stone the window's edge has passed (it flies inward, or along the
- * edge, more slowly than the edge goes: the knight outrode it) is set on that edge and keeps its way.
+ * and is set as far inside as it had gone out. `holdsLo`, `holdsHi`: whether that edge is the window's or a
+ * wall's (nearer to the knight than the plan's). A stone past such an edge and not flying outward (the
+ * window's edge passed it, the knight outriding it; or it left his hand at a wall with its rim past the face)
+ * is set on that edge and keeps its way.
  */
-function edge(place: number, way: number, lo: number, hi: number, seenLo: boolean, seenHi: boolean): { place: number; way: number } {
+function edge(place: number, way: number, lo: number, hi: number, holdsLo: boolean, holdsHi: boolean): { place: number; way: number } {
   if (place > hi && way > 0) return { place: Math.max(lo, hi + hi - place), way: -way };
   if (place < lo && way < 0) return { place: Math.min(hi, lo + lo - place), way: -way };
-  if (place > hi && seenHi) return { place: hi, way };
-  if (place < lo && seenLo) return { place: lo, way };
+  if (place > hi && holdsHi) return { place: hi, way };
+  if (place < lo && holdsLo) return { place: lo, way };
   return { place, way };
+}
+
+/**
+ * The least and the most a stone's middle may be along one way of the map by its walls: the inner face (the
+ * field's own word, state.field.bounds, Contract 3 S3: null on a side with no wall, the whole absent on an
+ * Open Field) with the stone's radius off it; no bound on a side with no wall.
+ */
+function walls(lo: number | null | undefined, hi: number | null | undefined, radius: number): { lo: number; hi: number } {
+  return { lo: lo === null || lo === undefined ? -Infinity : lo + radius, hi: hi === null || hi === undefined ? Infinity : hi - radius };
 }
 
 /** The share of a stretch gone when it begins at or in a solid (src/sim/contract/solids.ts, SolidHit.t: "0: it starts inside"). */
@@ -126,6 +136,10 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // The returns left are dropped when the body is gone (l.104).
     if (!standing(last)) return false;
     // The beat `bounce` (game-plan/SOUND.md l.313, "and returns on a lone target"): a return is a bounce.
+    // PICK (src/sim/contract/events.ts, weaponFired.way, "the way the weapon's thing goes AFTER the beat ...
+    // Absent: no way is told, and a reader makes none up"; SOUND.md l.313 names the return and no way of it):
+    // a return tells NO way: the stone is in no flight and goes nowhere after it. To undo: say `beatWay` here
+    // with the way the stone last flew by (s.dx, s.dy).
     beat(f, 'bounce', last.pos);
     send(f, last, s.back);
     s.left -= 1;
@@ -194,8 +208,6 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // centre (l.101, l.718); it uses one bounce. The stone flies straight at the place the foe stands now.
     const next = nearest(foes(f.state), e.pos, num('w_runestones_bounce_reach_L'), s.taken);
     if (next) {
-      // The beat `bounce` (game-plan/SOUND.md l.313, "A stone hits a foe and turns to the next").
-      beat(f, 'bounce', { x: s.x, y: s.y });
       s.bounces -= 1;
       // The turn was made at a barrier's near edge: the next leg begins there (the pick of `leaves`, above).
       if (stop) s[EDGE] = true;
@@ -204,6 +216,10 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
         s.dx = (next.pos.x - s.x) / far;
         s.dy = (next.pos.y - s.y) / far;
       }
+      // The beat `bounce` (game-plan/SOUND.md l.313, "A stone hits a foe and turns to the next"), with the
+      // stone's NEW way (events.ts, weaponFired.way): the way to that foe. A stone that stands on the next
+      // foe's middle keeps its way, and that way is the one told.
+      beatWay(f, 'bounce', { x: s.x, y: s.y }, s.dx, s.dy);
       return true;
     }
     // Nowhere to go: the bounces left return to this body, one a jump gap, all together the lone share of
@@ -237,17 +253,38 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   // WINDOW'S is set on that edge and keeps its way (`edge`, its two lines of `seen`). An edge that is the
   // plan's holds no stone: a stone it has passed flies on as before, so where the window holds the whole box
   // nothing changes. To undo: hand `edge` false for both.
+  // THE LEAD'S RULING of Dec 6, 2026, 4:39 AM MT (found by tests/sim/weapons/rune_stones_box.test.ts: no wall
+  // of a map stopped a stone, a wall being a solid and no barrier): "a Rune Stone TURNS at a map wall's inner
+  // face, as it turns at an edge of the box: the bounce is free and unlimited as the plan's edge bounces are
+  // (BALANCE-weapons.md l.714), it counts as no foe bounce, and it never ends the stone. So each edge of the
+  // box becomes the nearest to the knight of three: the plan's edge, the window's, the wall's inner face. Read
+  // the wall from the field's own door". The door is state.field.bounds (the rider and field builder's word of
+  // 4:49 AM MT: the faces themselves, written once when the state is made; a side with no wall is null, an
+  // Open Field has no bounds). A ring's wall is not in it and turns no stone here.
+  // PICK (the ruling names the face and not what of the stone turns at it; BALANCE-weapons.md l.716 gives the
+  // stone a radius, and every body of the field stands its own radius off the face, src/sim/rider/index.ts,
+  // wallSpan): the stone's rim turns at the face, so its middle's edge is the face with its radius off it.
+  // To undo: hand `walls` a radius of none.
+  // PICK (the stone's radius goes with Area and at the Area's cap is over the knight's own stand-off from a
+  // wall, so a stone may leave his hand with its rim past the face, flying along the wall or away from it,
+  // and no edge turns a stone that does not fly outward): a wall's edge holds a stone as the window's does
+  // (the pick above): the stone is set on it and keeps its way. To undo: hold at the window's edge alone.
   const at = f.state.rider.pos;
   const v = f.state.view;
   const halfSide = num('w_runestones_box_L') / 2;
-  const left = v.x - v.w / 2;
-  const right = v.x + v.w / 2;
-  const top = v.y - v.h / 2;
-  const foot = v.y + v.h / 2;
+  const wx = walls(f.state.field.bounds?.x0, f.state.field.bounds?.x1, s.radius);
+  const wy = walls(f.state.field.bounds?.y0, f.state.field.bounds?.y1, s.radius);
+  const left = Math.max(v.x - v.w / 2, wx.lo);
+  const right = Math.min(v.x + v.w / 2, wx.hi);
+  const top = Math.max(v.y - v.h / 2, wy.lo);
+  const foot = Math.min(v.y + v.h / 2, wy.hi);
   const x = edge(s.x, s.dx, Math.max(at.x - halfSide, left), Math.min(at.x + halfSide, right), left > at.x - halfSide, right < at.x + halfSide);
   const y = edge(s.y, s.dy, Math.max(at.y - halfSide, top), Math.min(at.y + halfSide, foot), top > at.y - halfSide, foot < at.y + halfSide);
-  // The beat `bounce` (game-plan/SOUND.md l.313, "or turns at the edge of the 10 L box round the knight").
-  if (x.way !== s.dx || y.way !== s.dy) beat(f, 'bounce', { x: x.place, y: y.place });
+  // The beat `bounce` (game-plan/SOUND.md l.313, "or turns at the edge of the 10 L box round the knight"): a
+  // turn at the window's edge or a wall's is a turn at an edge of that box.
+  // The stone's NEW way is told (events.ts, weaponFired.way): at a corner both axes turn, in one beat. A stone
+  // held on an edge keeps its way and says no beat.
+  if (x.way !== s.dx || y.way !== s.dy) beatWay(f, 'bounce', { x: x.place, y: y.place }, x.way, y.way);
   s.x = x.place;
   s.dx = x.way;
   s.y = y.place;

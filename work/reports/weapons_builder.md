@@ -2,6 +2,51 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE WAY OF A BOUNCE: the Rune Stones tell the way a stone leaves a bounce by (weaponFired.way; T52 CUT; Dec 6, 2026)
+
+Written at 08:38 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. ONE sha: the head of origin agent/weapons, code 384ef209fbabd6ab3d940f3edf202bd9c505ea34 and this report on it. It holds by merge: main fe55e8f662cc799016622cd89effe24964f967b4 (T51 landed), the contract's T52 head 62420992ce1b7cccd53c4ffcb503878b03b1719c (the key `way` on weaponFired; tsc 0 with the marks painter's row 2b9ccc01), the helper's T52 head 6513e2bdee8ac036e613bfad4a3273502ee558e4 (the Rune Stones turn at a map wall's inner face, whole and untouched).
+
+### What it does
+
+- The lead's yes of 7:41 AM MT (by the contract builder's mail of 7:44 AM MT) to `way?: number` on the event weaponFired (src/sim/contract/events.ts): "the way the weapon's thing goes AFTER the beat, in radians as a sector's dir ..., from -PI to PI. Its MAKER writes it on a beat that turns a thing". THE FAULT A PLAYER MEETS: the ring the effects' painter lays where a stone bounced lies with no way (the scene builder's need of 5:14 AM MT).
+- src/sim/weapons/frame.ts: `beatWay(f, name, pos, dx, dy)`: a weaponFired with `way: atan2(dy, dx)` (the core's atan2). The one place of the weapons that writes the key; `beat` is as it was.
+- src/sim/weapons/rune_stones.ts (the helper's file, his YES of 7:47 AM MT to all three): (1) the turn to the next foe says the way to that foe (the beat now stands below the lines that set the stone's way; no event lies between, so the order of events is as it was); (2) the turn at an edge (the plan's, the window's, a wall's) says the way of both axes after the turn, one beat at a corner; (3) a return on a lone target says no way.
+- Nothing of the flight, of a hit or of a number moves. Events are not hashed (the contract builder's word; STATED): no state hash moves. A stored ride's own list of events, where a file holds one, would gain the key on those beats.
+
+### Red first, MEASURED
+
+- tests/sim/weapons/rune_stones_way.test.ts (new, 48 tests; a named limit of 120,000 ms; the bed at the view 1 by name through weaponFixture; every loop bounded): on the code before the fill (b1797ea5) 6 of 48 red ("the event tells a way: expected false to be true", "a way was told: expected 0 to be greater than 0"); after it 48 of 48. Clauses, one test each at the first row and the evolved one: (1) a turn at an edge tells the NEW way: the way the stone came by with an axis turned about, and the way the stone holds after the step, by exact equality; (2) a turn to the next foe tells the way to that foe from the beat's place; (3) a return tells no way; (4) no beat but `bounce` tells a way, and a way is a number from -PI to PI; (5) no other weapon and no fusion tells a way (40 cases).
+- GREEN BEFORE THE FILL, said plainly: (3) and (5) are guards of what is absent; they were green before it and stay green.
+
+### MEASURED (each run ALONE on its machine)
+
+| what | the sha | the data | by | began to ended (MT) | files (red) | tests | passed | failed | skipped |
+|---|---|---|---|---|---|---|---|---|---|
+| tests/sim/weapons and the contract's two tests of the way (tests/sim/contract/weapon-fired-way.test.ts, tests/sim/integration/weapon-fired-way.test.ts) | 384ef209, THE HANDED CODE | as it stands, 0.75 | me | 08:12:27 to 08:27:43 | 96 (0) | 3,010 | 3,009 | 0 | 1 |
+| of that run, tests/sim/weapons alone | 384ef209 | 0.75 | me | the same run | 94 (0) | 2,996 | 2,995 | 0 | 1 |
+| tests/sim/weapons, the 35 files of the quick list beside it (the shapes' and beats' readers in tests/scenes and tests/sim, five files of stored rides) and the contract's two | af863410, the code BEFORE the two merges (the contract's 2d41bd8e and the helper's ce53c9b6 under it; tsc red there in the one line of tests/world/marks/footprints.test.ts the contract builder named) | 0.75 | me | 07:48:15 to 08:11:18 | 131 (0) | 3,469 | 3,468 | 0 | 1 |
+
+- The one skipped test is blight_curse.real.test.ts's OWED case, as in every round.
+- The 35 files of the quick list were NOT run again on 384ef209: the two merges over af863410 change five files, none in src/sim or tests/sim (src/world/marks/dev/patch-cast.ts, src/world/marks/paint.ts, tests/world/marks/footprints.test.ts, tests/world/marks/patch.test.ts, work/reports/weapons_helper.md; `git diff --name-only`, MEASURED).
+- THE OTHER VIEW, 1.00 (the ONE line laid over src/data/settings.json, committed nowhere, put back), by the weapons helper on his machine, alone (his mail of 8:37 AM MT), on 384ef209: tests/sim/weapons 94 files, 2,996 tests, 2,995 passed, 0 failed, 1 skipped; 08:21:39 to 08:37:26.
+- `npx tsc --noEmit` on 384ef209: exit 0, 08:11:59 to 08:12:12, alone.
+- `npm run build` on 384ef209: exit 0, 08:27:54 to 08:28:18, alone.
+- Free disk: 2.2 GB of 25 on my machine (under 3 GB, said).
+
+### PICKS
+
+- A return on a lone target tells NO way (rune_stones.ts, at the return's beat; events.ts, "Absent: no way is told, and a reader makes none up"; game-plan/SOUND.md l.313 names the return and no way of it): the stone is in no flight and goes nowhere after it. To undo: say `beatWay` there with the way the stone last flew by.
+- A stone that stands on the next foe's middle when it turns keeps its way, and that kept way is the one told (the helper's point (a)): no test lays that case.
+
+### Faults of the plan or the data
+
+- None found in this row.
+
+### NOT RUN, NOT DONE
+
+- NOT RUN on the handed sha: the whole `npm test`, the plan-values check, tests/app/page-check.mjs, the gate, `judged --check`, `npm run bots`, the 45 other files that name a stored ride (so whether a test outside the lists holds a stored list of events with these beats is UNKNOWN).
+- NOT DONE: nothing of the scene reads the way yet (the scene builder's row).
+
 ## THE WORD `show`: a show of one step says it (WeaponShape.show; T51, a second sha over the hand-in; Dec 6, 2026)
 
 Written at 04:34 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. ONE sha over the T51 hand-in f6b02d8d: origin agent/weapons-show, code 6b9c4d45618571f0f6f1450bb316af64973d8fa9 and this report on it. It holds by merge f6b02d8d (so main 06f459f6 and the contract's head c0122670).

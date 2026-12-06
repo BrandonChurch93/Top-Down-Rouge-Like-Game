@@ -111,6 +111,11 @@ function outOf(k: number, tones: number, px: number): number {
   return px * (0.5 - (k + 0.5) / tones);
 }
 
+/** Whether a leaf `long` by `wide` can be laid in `tones` leaves on a px of this length: its innermost leaf is a shape. */
+export function leafFits(long: number, wide: number, tones: number, px: number | undefined): px is number {
+  return px !== undefined && Number.isFinite(px) && px > 0 && tones > 1 && middle(long, wide) + outOf(tones - 1, tones, px) > 0;
+}
+
 /**
  * ONE LEAF OF THE BLADE WITH A SOFT EDGE. The game draws a shape laid by code with no smoothing of its side
  * (src/core/renderer.ts: a px is filled wholly or not at all), so a slanting side is a stair of whole px, and
@@ -119,8 +124,9 @@ function outOf(k: number, tones: number, px: number): number {
  * another across ONE px about the true side, the outermost first, each at the strength over what lies under
  * it that brings the leaves so far to an even share of the leaf's whole strength: where the stair of one
  * steps, the next has not yet, and the side passes through `tones` tones.
+ * A lane's teeth are laid through it too (teeth.ts): one cure for every small slanting shape of the marks.
  */
-function leaf(sink: WorldSink, mx: number, my: number, way: number, long: number, wide: number, colour: number, strength: number, tones: number, px: number): void {
+export function leaf(sink: WorldSink, mx: number, my: number, way: number, long: number, wide: number, colour: number, strength: number, tones: number, px: number): void {
   const inner = middle(long, wide);
   const c = Math.cos(way);
   const s = Math.sin(way);

@@ -10,7 +10,7 @@ import type { SimData } from '../../../src/sim/contract/index';
 import { fieldZoomRidden } from '../../../src/sim/rider/field-zoom-ridden';
 import { CHOICES, OFF_THE_LIST, withFieldZoom } from '../contract/field-zoom-data';
 import { MADE, WINDOWS } from './field-zoom-bed';
-import { JUDGED, LIST_IS_MADE, RIDDEN_WINDOWS, VALUES } from './field-zoom-level';
+import { JUDGED, JUDGED_LEVEL, LIST_IS_MADE, RIDDEN_WINDOWS, VALUES } from './field-zoom-level';
 import { TEST_LIMIT_MS } from './ride-limit';
 
 // The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts): the
@@ -35,6 +35,10 @@ describe('the values a ride may be offered: the door\'s one fact is held to what
     expect([...RIDDEN_WINDOWS].sort()).toEqual(JUDGED.map((j) => j.name).sort());
     expect(JUDGED.length).toBe(WINDOWS.length);
     expect(new Set(JUDGED.map((j) => j.name)).size).toBe(WINDOWS.length);
+    // ONE ride a window, and it is of the level the level files mean, whatever other judged levels the repo
+    // carries (the lead's order of Dec 6, 2026, 9:08 AM MT; field-zoom-level.ts, JUDGED_LEVEL).
+    for (const j of JUDGED) expect(j.start.level, j.file).toBe(JUDGED_LEVEL);
+    expect([...new Set(JUDGED.map((j) => j.seed))]).toEqual([JUDGED[0]!.seed]);
   });
 
   it('where the made data holds a list, the window itself is given (the door still offers today\'s view) and a closer row with it', () => {
