@@ -22,6 +22,8 @@
 // skylord-la6; warlord-la6; the Runner's signatures answer none) was laid in a ride, by its name.
 // NOT HELD HERE: a ground a signature answers only where these rides do not go (the rider stands still and
 // every way-out check is answered yes); the search above is the other half, and it is a reading.
+// THE RUNNER: its rides play no loop in this fixture and lay no ground, so this file holds nothing of the
+// Runner but that its lands were counted; that its signatures answer no ground is the search's word alone.
 // No number of the game is typed here.
 
 import { describe, expect, it, vi } from 'vitest';

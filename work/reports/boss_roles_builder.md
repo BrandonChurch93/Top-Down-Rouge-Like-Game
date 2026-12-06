@@ -181,6 +181,9 @@ Signed J2b. My own open row, named to the lead at 8:56 AM MT; on main fe55e8f6 (
 - NOT RUN: the quick list, the build, the replay, the whole `npm test`, Chromium. Tests alone: no stored
   ride can move by it (no file of `src` differs from main fe55e8f6).
 - PICKS: none new. The watch asks the eight names; a ninth ground is held by it only where a ride lays it.
+- J2's READ (9:26 AM MT): YES after two things, both done in the commit over this block's first: his report
+  commits b89910fa merged in (his block below, whole), and the test's header says what it holds of the
+  Runner (nothing but its lands counted). The file again 1 of 1 (9:26:22 to 9:26:27 AM MT), tsc exit 0.
 
 ## J2: AFTER T51 LANDED: the three heads' replays, the probe, the Warlord's part read, the folder on main fe55e8f6 (Dec 6, 2026, 7:58 AM MT)
 
