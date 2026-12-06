@@ -1222,9 +1222,49 @@ export const SWEEP = {
   asBare: 'bare',
   asFilled: 'filled',
   asBeam: 'beam',
+  asHead: 'head',
+  asFading: 'fading',
+  fadeOf: 0.1,
   filled: true as boolean,
   sliceRad: Math.PI / 48,
   hideOf: 0.6,
+} as const;
+
+// THE ORDER NOTCHES (the Ashen Monarch's A6 Hung Chain; notch.ts). game-plan/ENEMIES-lords.md l.531: "One
+// Landing ring and one reverse Cone, 1.50 s ... One notch marks the disk, two the sweep" (the disk hurts
+// first, the sweep second). The lead's ruling of Dec 6, 2026, 4:36 AM MT: "A6 Hung Chain's cone: SWEPT, the
+// strike's blade decides, the card's two notches kept on it". NO NOTCH WAS PAINTED before this (READ), so the
+// card's notches are built here. PICK (mine until ruled; a sheet to the lead first, NOTHING IS WIRED: no
+// builder writes the word):
+//   `word`, `counts`: an item's `mark` that ends, after a point where other words stand before it, with the
+//     word and after a point the word of a count wears so many notches in its tell.
+//   `spanDeg`, `atL`: a notch is as long, from tip to tip, as the Landing ring's own fixture draws its rim
+//     notch (research/round6/tools/mark_paint.py l.292, FX6-6: "s.arc(1.11, 259, 281, p, s.td)": an arc of
+//     so many degrees on so long a radius; GAME-PLAN-settings.md l.136: "A glyph's own size ... [is] not
+//     scaled": a length, so a notch on a cone's far rim is no longer than one on a disk).
+//   `gapDeg`: the bare rim between two notches, tip to tip, on the notch's radius (the same fixture's ticks,
+//     l.294: "for da in (-17, 0, 17)"). PICK: no fixture draws two notches.
+//   Its breadth and how far inside the painted outline it lies are the fuse marks' (FUSE.cordOfPale,
+//     FUSE.insetL: the lead's ruling of Dec 5, 2026, 5:11 AM MT on a line beside the rim that "read as the
+//     rim's line laid twice": "about twice as broad as the rim's pale line and set a little further in").
+//   Where they stand: about 12 o'clock on a round mark (the fixture's place), about its middle line on a cone.
+// THE HEAD (SWEEP.asHead above; l.533: "its leading head, a 13 degree wedge ..., enters the marked fan ...
+// the opposite elbow catches the shaft at the far edge, ending damage"): only the head hurts, so the strike
+// of a swept cone with this word lays the core ONCE on the head's wedge alone (the item's `part`: its middle
+// and its half angle, anywhere inside the card's angle), on the whole fan's wash and rim. PICK (no line says
+// what a strike that crosses as a wedge wears inside; the beam's rule above: only what hurts wears the core).
+// THE FADING EDGE (SWEEP.asFading, SWEEP.fadeOf above; the lead's word of Dec 6, 2026, 6:58 AM MT on the
+// swept cone's sheet: "the edge's line beside the far rim at 95 of 100 reading as a doubled rim (offer one
+// cure on the next sheet: the edge's line fades into the rim over the last tenth, or the rim yields where
+// the edge stands on it)"). THE ONE CURE OFFERED, behind this word until he rules: over the last share
+// `fadeOf` of the tell (his "last tenth") the edge's pale line and its surround lose their strength evenly,
+// to none at the tell's end; the fill is as without the word. To undo: take the word and `fadeOf` out.
+export const NOTCH = {
+  word: 'notch',
+  counts: { one: 1, two: 2 },
+  spanDeg: 22,
+  atL: 1.11,
+  gapDeg: 17,
 } as const;
 
 // A LANE'S TEETH (Castellan Vane's V3 Pike Wall; the mapper's row O1474, the marks' table of land 1, row 33:
