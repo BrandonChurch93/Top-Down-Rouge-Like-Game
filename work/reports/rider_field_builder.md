@@ -2,6 +2,676 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 11:03 PM MT: B 075 2: my ten at 0.75 as ONE sha on main 054cb0ea; keg-staff; and what else rode tonight
+
+ONE SHA: the parent of this report commit's own tip is named in the mail; the tests' tip is
+3786732deabf4ff7b5e8244ca0f1c63be0e4e06b on `agent/rider-field-075`: code 75c6d39a (B 075 1, below), the merge of
+main 054cb0eab64119687111e5304adfd9751b198574 with the trailer (56566b13), and one commit of
+tests/sim/field/keg-staff.test.ts. src/data untouched in every commit; src/data/MANIFEST.json not moved.
+
+THE TEN AT 0.75 AND AT 1.00, ON THE UNION WITH MAIN 054cb0ea (MEASURED, first clone, alone, niced, GIT_NO_LAZY_FETCH=1):
+- tsc --noEmit: exit 0.
+- As the data stands (field_zoom_start 1.00): `npx vitest run tests/sim/rider tests/sim/field`, 10:43:18 to
+  10:53:37 PM: 86 files passed; 1,848 passed | 6 expected fail (1,854); 607.82 s.
+- With the one line 0.75 laid over src/data/settings.json in the work tree (never committed; taken back by
+  `git checkout`): the same command, 10:53:37 to 11:03:13 PM: 86 files passed; 1,847 passed | 6 expected fail (1,853); 573.90 s.
+- RED AT THE CUT IN MY FOLDERS: none at 1.00 and none at 0.75 (one line laid). Over rider.dir and the real data of T50 the
+  stored rides are recorded anew; that is not measured here.
+- The six expected fails are the six of B 075 1 (the same count at 1.00 and at 0.75); the count of tests differs
+  by one between the two values, as it did in B 075 1's runs.
+
+THE WHOLE RUN (MEASURED, dk-run, alone, niced) was on the code sha 75c6d39a over the OLD main bb9f84f1, before the
+merge: START 8:47:11 PM; `npm test` ended 9:59:32 PM: plan-values ok, tsc ok, vitest 1,455 files: 1 failed |
+1,454 passed; tests 1 failed | 23,628 passed | 8 expected fail | 103 skipped | 15 todo (23,755); 4,330.65 s. The
+one red is tests/world/kit/ui_kit.portraits.test.ts (ENOENT references/approved/MANIFEST.sha256): the run clone's
+sparse checkout holds no references/, it is the clone's own and no red of the tree (earlier MEASURED 6 of 6 with
+that one file written from HEAD). `npm run build` EXIT 0 (9:59:49 PM). The replay: "10 of 10 replays equal at
+every checkpoint and at the end" (10:06:56 PM). Free disk then 2.1 GB.
+NOT RUN ON THE UNION with 054cb0ea: the whole run, the build, the replay. STATED: main's move bb9f84f1 to 054cb0ea
+touches src/ui, src/scenes/level, src/app, tools and the tests of those; no path of src/sim, src/data or src/core
+(read by `git diff --stat`), so the two narrow runs above are what the union moved for my folders.
+NOT RUN at 0.75: the whole run (the 0.75 runs are narrow: my two folders); the trial on the real data is the judge.
+
+THE LEAD'S FIVE OF 10:01 PM:
+(1) above. (2) tests/sim/enemies/glamour.hold.test.ts, lent: `agent/rider-field-glamour-view`
+36dd9737111279b2faae777bef6abd90785b1a2d over main 054cb0ea: bedAt() lays the view by name at ZOOM_NONE (addendum
+035, rule 3: a bed that lays a body by the view and does not test the view). MEASURED: tsc 0; 18 passed as the
+data stands and 18 passed with 0.75 laid; it ends (no loop left open). Handed in 10:12 PM, taken.
+(3) Rule 7 of addendum 032, the values that stand ridden today: 0.67, 0.75, 0.83 and 1.00, each a whole level on
+each of the four judged windows (tests/sim/rider/field-zoom-level-{ipad,phone-sideways,phone-upright,wide}.test.ts),
+MEASURED green in the whole run above and in both narrow runs.
+(4) The Crystal Hail Fan of the Blizzard Caller at 0.67 in a square window: no cause known to me. UNKNOWN.
+(5) No test of mine reads the side he faces for a weapon. One of mine rides the real loop with the real weapons
+and moved on the weapons' rule: keg-staff, next.
+
+KEG-STAFF (the weapons builder's witness of 10:14 PM; tests/sim/field/keg-staff.test.ts, commit 3786732d):
+- CAUSE, MEASURED by a probe (untracked, removed) on agent/weapons-aim-proof c6b6d5ce alone: seed 20261203 rides
+  another way under the rule of the direction last ridden; a keg of the field's own drops falls on the step of the
+  lay (0.33 from him, in the state's units) and is taken on the step after. The staff takes two hits, each min(max health x the
+  elite's share, the elite's cap). No rule failed; the test read one keg where the ride took two.
+- On the scratch union 054cb0ea + c6b6d5ce (never pushed) the OLD file was green, 2 of 2: there another keg lies
+  2.4 off at the lay and is not taken in the two steps read. The red rode the proof's older base (c2535c66).
+  So the test stood on a chance of the ride either way.
+- THE CURE, in the test only: the kegs taken from the lay on are counted by the loop's own pickupCollected; the
+  staff's keg hits are asked to be that many, each of the elite's pair; the hits on the lay's own step are asked
+  to be the kegs taken on that step; the staff is asked to have stood with more than all of them. The laid keg is
+  still asked by its tick (hitAt = laidAt + 1). Not loosened: a keg that hits twice, or not at all, is another
+  count than the kegs taken.
+- MEASURED: tsc 0; 2 of 2 on this branch (main 054cb0ea); 2 of 2 with the file laid on c6b6d5ce (1 of 2 red
+  there before).
+
+RIDER.DIR (the lead's ruling of 10:10 PM; addendum 036, rule 1): `agent/rider-field-dir`
+f8ab88035a60cc5f78e7ba4847dc473c26dbd195, two commits over the contract's word agent/contract-t50 8f5f535d (NOT in
+this branch: it stands on the contract's sha). Red first (1debf4b31, tests/sim/rider/dir.test.ts, 6 of 7 red),
+then the write in src/sim/rider/index.ts (init, and step 5 after the private pair is made). MEASURED: 7 of 7; tsc
+0; narrow rider + field alone 10:28:53 to 10:38:39 PM: 84 files, 3 failed | 81 passed; 13 failed | 1,706 passed |
+6 expected fail; 584.35 s; the 13 are the guard's end without my seam (next line), none the write's. STATED: it
+moves the hash of every ride that steers another way than right. Handed in 10:39 PM, taken 10:44 PM.
+
+THE SEAM for the contract's guard's end (its ask of 9:57 PM): `agent/rider-field-t50-seam`
+a12f05e902c7207c174257ee532b7c847031874a over its 6243fdc5: four test files of mine (field-zoom-bed.ts NAMELESS
+keeps the start at ZOOM_NONE and lacks the other six; (j) and (a) by their new titles; field-zoom-ridden LISTLESS
+asks the refusal). MEASURED 10:07 to 10:10 PM: tsc 0; 3 files, 174 passed, 137.72 s. Merged by the contract
+builder as f9681fcd (STATED by it).
+
+A FAULT OF MY DISK, TWICE, AND ITS CAUSE (MEASURED): at 10:27 PM the first narrow run of rider.dir died with the
+disk at 0 free, and at 10:42 PM a `git archive <data-views sha> src/data` of mine did the same: each time a
+`tmp_pack_*` of 2.2 to 2.4 GB in .git/objects/pack of my first clone. A lazy fetch of ONE missing object from the
+promisor remote brought a pack of gigabytes (the second time: "could not fetch 037876dd... from promisor
+remote", "No space left on device"). Both packs removed; free 2.3 GB of 25 after. What I do now: every run and
+every git call beside a run carries GIT_NO_LAZY_FETCH=1; a file of another branch is read through the trees I
+hold or not at all. Which call fetched at 10:24 PM beside the run is UNKNOWN (no git call of mine rode then).
+
+PICKS: 1, as in B 075 1: src/sim/rider/index.ts, "A TURNED WINDOW AT A CLOSE VIEW". None new.
+QUESTION WITH MY PICK (as in B 075 1): tests/sim/rider/camera.test.ts stays pinned to the row 1.00 by
+`WINDOW_ITSELF`; the close rows are held by camera-foot-ease, camera-knight-clear and the field-zoom files.
+NOT DONE: the pike-gap row (`agent/rider-field-pike` be20bb82e: the red test only, NOT RUN; the cure is a patch
+on my side): T51 by my pick. The comments of src/sim/rider/field-zoom.ts l.36 to 38 and field-zoom-ridden.ts that
+still say the names are read guarded: after T50 lands.
+
+## Dec 5, 2026, 8:47 PM MT: B 075 1: my ten at a start of 0.75 (the lead's order of 7:55 PM MT); NARROW RUNS; the whole run rides
+
+Branch `agent/rider-field-075`, made from b1207fa9 (B RING C 2, the T50 sha; main bb9f84f1 is in it). Code sha
+75c6d39a4a83a83430deb961e9a0af7a987f0edc (three commits: ede3e03b, f1e5ec15, 75c6d39a), report children over it.
+src/data untouched in every commit (the scratch value 0.75 was laid over src/data/settings.json in my work tree
+for the runs named so, and taken back by `git checkout`; `git status --short` clean before each commit).
+
+FIRST, camera-foot-ease l.233: A FAULT OF THE RULES AT A CLOSE VIEW, CURED (src/sim/rider/index.ts, camera).
+- THE CAUSE (MEASURED by probe, then held by tests): the field camera's centre (cam.fx, cam.fy) holds the knight's
+  rest place in it, and the rest place is a share of the window (camera_rest_y_portrait against
+  camera_rest_y_landscape). When the window changed its sides the centre stood at the OLD window's rest and came
+  to the new one's only by the catch-up (camera_catchup_rate). For those steps he was shown higher than his rest.
+  At 1.00 the showcase's windows have room for it (least under the new foot 0.351 L, upright phone to sideways
+  phone). Closer they have not: upright phone to sideways phone, his paint under the tray's new foot by
+  0.0811 L and 0.0041 L (two steps) at 0.75, by 0.219, 0.151, 0.088, 0.031 L (four steps) at 0.67; none at 0.83 at
+  the wall, one pair at 0.83 in the open riding. At the top wall of LA1.3 and in the open field alike: it is no
+  fault of the hold, it is the field camera's. Every other pair of the four windows was clear at every row.
+- A SECOND PLACE, found by probe after the first cure and cured in the second commit: in the first steps of a
+  ring's warning the field's value is 1.00 already (addendum 033, rule 1) and the zoom SHOWN is still on its way up
+  from it. A phone turned there laid his paint under the new foot too: 0.080 L at 0.75 (turned up to 20 steps into
+  the warning), 0.218 L at 0.67 (up to 30 steps).
+- THE CURE: while the zoom shown is under 1.00 the camera keeps the window's sides it last saw (a key `sides` of
+  the camera's own part); on a step whose window has other sides, before the catch-up, the centre is moved by
+  what the new window's rest place differs from the old one's, both at this step's zoom. He stands at the new
+  window's rest on the turn's own step; what the centre lagged its aim by (the lead) stays. At a zoom shown of 1.00
+  or more the key is deleted, so a ride at the window itself holds no new key and no state of it moves.
+  src/sim/rider/field-zoom.ts is as it was at b1207fa9 (the first commit touched it; the second put it back).
+- PICK, marked in the code (index.ts, "A TURNED WINDOW AT A CLOSE VIEW"): the order names the fault and not its
+  cure, and BALANCE-feel.md l.172 names no change of the window. The rest place is taken at once, with no ease, as
+  the hold takes a turned window's foot at once; and only under 1.00. To undo: the block and the key gone.
+  NOT TAKEN: a clamp by rider_picture_reach_up_L under the foot (a new rule, which could bind in a fight and move
+  stored rides); a key kept always (it would move every hash at 1.00).
+- TESTS, red first, tests/sim/rider/camera-foot-ease.test.ts (15 tests before, 40 now): (8) at every row of the data's list, held at the top wall, in the open standing and
+  riding, and (rows under 1.00) in a ring's warning turned on every fifth step of the ring's ease: from every
+  window to every other no part of the painted knight is under the new foot on the turn's own step or after;
+  (9) under 1.00 in the open, standing and riding: on the turn's own step and after it the rectangle is the one of
+  a run begun in the new window; (10) the key stands only while the zoom shown is under 1.00: none at a start of
+  1.00 through a turn and a ring. RED: 14 of 34 on b1207fa9's code (the first commit's tests); 5 of 40 on
+  ede3e03b's code (the ring's warning and (10)). MUTATION (the line `cam.fy += ...` out): 13 red of 34, then 18
+  red of 40.
+
+SECOND, camera-knight-clear l.485, read to its cause: IT WAS THE BOUND, NOT THE RULE. MEASURED by probe at 0.75
+(iPad and the wide window): through the warning the steps of the window's middle are 0.00028, 0.00083, 0.00138,
+0.00194 L at the start (no jump), the greatest 0.0405 L at step 68 of 90, and the zoom goes 0.75012, 0.75049,
+0.75109 up to the ring's 1.0855 by the ease. The test's bound is three halves of an even share of the way, and
+its sum of the way took the zoom before the ring as the window itself: "the half-height the zoom adds" from 1.00.
+From 0.75 the zoom adds more. With the zoom before the ring read from the view the bound is 0.0612 L and the step
+0.0405 L is under it; at 1.00 the sum is the same to the bit. So no mail of a fault.
+
+THEN THE EIGHT (tests only; no expect made weaker; at 1.00 each sum is the same to the bit, by x 1.00):
+| File | What the test presumed | What it reads now |
+| --- | --- | --- |
+| camera-tray.test.ts l.152 | the tray's hang on the ground is the hang | the hang times the zoom shown (and both views show one zoom) |
+| camera-tray.test.ts l.175 | a window grown taller than the Bridge at 1.00 | grown until what a run SHOWS at its start is taller |
+| camera-clear-hold.test.ts l.155 | the same | the same |
+| camera-walls.test.ts l.202 | a window grown wider than the Courtyard at 1.00 | the same |
+| camera-tray-windows.test.ts l.321, l.322 | the hang at 1.00 against the hold's spare room | the hang times the start's zoom, in the list of windows "bitten" and in the sum (at 0.75 one window, iPad dread, is no longer bitten and has no test: 105 tests there, 106 at 1.00) |
+| camera-held.test.ts l.329 | the catch-up's tail under 5e-10 one ease after the lock | read one ease later (the tail is a share of the way; from 0.75 the way is longer: it missed by 6.9e-10) |
+| camera.test.ts (19 red) | the plan's camera at the window itself, all through | ITS RIDES GIVE THE ROW 1.00 of the data's list (RunStart.fieldZoomStart), said in the file, with one new test of that bed |
+| field/ground.test.ts l.280, l.449, l.579; field/tactical.test.ts l.204 | a far place at the SHOWN view's sides, which at 0.75 fell on a prop of the field (the gem was laid beside it) | the far place is past the window itself (view.base) |
+| field/ground.test.ts l.141 | a flight half the shown view long outlasts the ticks read | half the window itself |
+QUESTION with my pick, on camera.test.ts alone: it is pinned to the row 1.00 rather than made to ride every
+start, because its clauses are the plan's own at 1.00 (the table of zooms of l.139; "the ring does not fit: the
+zoom stays 1.00", which rule C itself makes untrue from a closer start), and each has its twin from a closer start
+in field-zoom.test.ts (a), (f), field-zoom-ring.test.ts (a) to (f), field-zoom-first-ring.test.ts (1) to (6). My
+pick: pinned. To undo: one constant.
+
+RUNS (MEASURED; my first clone, sparse, niced; nothing beside any of them but file reads and git):
+- AT 1.00 (the data as it stands), on ede3e03b: `vitest run tests/sim/rider tests/sim/field`, 8:07:30 PM to
+  8:17:16 PM MT: 86 files passed, 1,841 tests passed, 6 expected fail, 583.98 s.
+- AT 0.75 (scratch), the ten files, before the test changes, on ede3e03b: 9 files red, 49 tests red;
+  camera-foot-ease green (34). After them: 10 files, 556 tests, all green (8:22 PM MT).
+- AT 0.75 (scratch), on the tree of 75c6d39a: `vitest run tests/sim/rider tests/sim/field`, 8:34:19 PM to
+  8:44:18 PM MT: 86 files passed, 1,847 tests passed, 6 expected fail, 597.86 s.
+- AT 1.00, on 75c6d39a: tsc --noEmit exit 0; the ten files and six field-zoom files (field-zoom, -start, -ring,
+  -first-ring, -ring-sum, -ride), 8:44 PM to 8:46:52 PM MT: 16 files, 910 tests, all green, 118.24 s.
+- NOT RUN on 75c6d39a when this entry was written: the whole of tests/sim/rider and tests/sim/field at 1.00 in one
+  run, the plan-values check, the build, the replay of the stored rides, any file outside my two folders. The
+  whole run (npm test, npm run build, the replay) rides alone in the clone with the art whole from 8:47:11 PM MT;
+  its figures are in the entry above this one when it has ended.
+
+NOT DONE: the other 50 rows of the scratch table are their owners'. The pike row's gap of -1.11e-16 (the lead's
+mail of 8:44 PM MT): mine, answered, next.
+
+## Dec 5, 2026, 8:00 PM MT: B RING C 2: rule C with main bb9f84f1 (T49 landed), for T50; narrow run only
+
+WHAT IT HOLDS: 2870092f (B RING C 1, taken for T50) merged with origin/main bb9f84f150ca31cc1bc0f703a460adb27c46fc08:
+the merge b37e1193e907da1e89be6be0a453bb1cc02b59d9 (two parents, no conflict, no rebase, no force), and report
+children. The merge moved eight paths, none of mine and none of the rules: parts/PARTS.json,
+pipeline/PICTURE-MEMORY.page.json and .tsv, src/world/bodies/big/index.ts, three tests of tests/world/bodies/big,
+work/OWED.md (MEASURED: `git diff --name-only 2870092f b37e1193`). No line of code of mine is new since 2870092f.
+
+MEASURED on b37e1193's tree in the sparse clone, niced, with no other test, tsc, build or node beside it (beside it:
+the report written, one commit and push of the report, polls): `npx tsc --noEmit` exit 0 (7:49:51 to 7:50:06 PM MT);
+`npx vitest run tests/sim/rider tests/sim/field` 7:50:06 to 7:59:43 PM MT: 86 files, 86 passed, 0 failed;
+1,821 tests passed, 6 expected fail, 0 skipped; 574.88 s.
+
+NOT RUN on this sha: the whole npm test, the plan-values check, the build, the replay of the ten stored rides and
+the second narrow run (integration, contract, the stored-ride tests): they were green on 2870092f (the entry of
+6:29 PM MT below), and the merge moved no path they read but the three tests of tests/world/bodies/big, which are not
+mine and were not run here. No path of src/data moved. PICKS: none new.
+
+NEXT (the lead, 7:55 PM MT): my ten red files at 0.75, on a branch over this sha: first camera-foot-ease l.233 red
+first and cured, second camera-knight-clear l.485 read to its cause, then the eight that lay a view of 1; one sha,
+a whole run alone when the machine is free.
+
+## Dec 5, 2026, 7:51 PM MT: THE SCRATCH WHOLE RUN AT field_zoom_start 0.75 (the lead's order 5 of 5:35 PM MT; NOT a hand-in), and two loops that do not end there
+
+WHAT WAS RUN (MEASURED). In the whole-run clone (art whole), detached at 2870092f (rule C over trial/t49 06dea629; NOT
+this main), with ONE line laid over the data and committed nowhere: `src/data/settings.json`, field_zoom_start, raw
+"0.75", value 0.75 (MANIFEST untouched; the file put back by `git checkout --` at 7:48 PM, `git status --short`
+empty). `nice -n 15 npx vitest run`, 6:30:41 PM to 7:48:13 PM MT, 4,651.80 s. Beside it on the machine: only reading,
+git, and four short calls of the node inspector into two workers that did not end (below); no test, tsc or build.
+The plan-values check and tsc were not part of it (vitest alone). Free disk 2.2 GB of 25.
+
+FIGURES (MEASURED): test files 1,455: 1,393 passed, 60 failed, 2 NOT ENDED (killed by me; vitest counts them as
+2 errors). Tests 23,329: 23,038 passed, 142 failed, 8 expected fail, 106 skipped, 15 todo.
+
+THE TWO THAT DID NOT END (MEASURED by stopping each worker in its loop: SIGUSR1, the node inspector, the stack and
+the values of its frames):
+
+- `tests/scenes/level/stood-cut.test.ts` (2.3 s at 1.00; killed at 1,581 s): NOT the test's loop and not the rules':
+  `src/scenes/level/model.ts`, markUnder (l.252 to 266), called from decideGives l.1571. The fourth column of the solid
+  `long` of the demo scene is cut to x0 = -5.91, x1 = -5.909999999999999 (g.left -7.41, g.width 0.5, g.footRight
+  -5.909999999999999: the foot ends one rounding step past the column's edge), so w = 8.88e-16, h = 2.0,
+  half = 4.44e-16 and n = ceil(max(w, h) / (2 x half)) = 2,251,799,813,685,249 rounds; i stood at 13.7 thousand
+  million. In the page: scene.tick never returns, a frozen tab. Not a thing of 0.75 in itself: the demo scene lays its
+  solid by the view (18 L wide at 0.75), and there it lands on such a place; any raised solid whose foot ends one
+  rounding step past a column edge, with a danger mark under it, does the same at any zoom. Mailed 7:15 PM MT; the
+  lead ordered the sweep and the cure to the scene builder at 7:17 PM MT. Nothing of it is built by me.
+- `tests/sim/enemies/glamour.hold.test.ts` (0.1 s at 1.00; killed at 425 s): the TEST's own loop, l.122
+  (`while (e.onScreenTick < 0 || ...) step(bed, e)`): its body is laid at x = 7.05 with no speed, the view at 0.75 is
+  13.5 L wide (half 6.75), so it is never on the screen: onScreenTick -1 at tick 25,749,056. A test that lays a view
+  of 1; no fault of the rules.
+
+OF MINE, NONE FAILED TO END. `tests/sim/rider/camera.test.ts`, whose loop at l.649 I named at 1:22 PM MT under rule A,
+ENDS under C (869 ms, 19 of 111 red): the ring puts the value at 1.00 and the way back comes to ZOOM_NONE. One more
+file ended only by its limit: `tests/sim/director/lesson-late-tell.test.ts`, a hook at 240,000 ms (78 s at 1.00).
+
+THE REDS, BY FILE, BY OWNER, BY KIND. The owner is STATED by folder (and by the subjects of the folder's commits). The
+kind is STATED from the first line of each failure, NOT from reading each test through: S = a stored ride, recorded
+anew at step 2; V = a test that lays a view of 1 (its bed, its place or its expect is worked at 1.00); V? = the same
+by my reading, with a doubt named, for its owner to read; R = a fault of the rules; A = the scratch's own (the data
+no longer says what the addendum's list says); T = not of 0.75 at all (this tree's or this clone's own red).
+
+| file | owner | kind | what the failure says |
+|---|---|---|---|
+| `tests/capture/judged-ride.test.ts` | riders | V | the run's first view expected at the window's own size (13.5 got, 18 asked) |
+| `tests/capture/players-ride.test.ts` | riders | S | the 10 stored rides and one cut ride: the guard finds a step that parts |
+| `tests/data/addenda-settings.test.ts` | pipeline | A | the scratch's own: the data says 0.75, the addendum's list says 1 |
+| `tests/data/field-zoom-settings.test.ts` | pipeline | A | the scratch's own: the same line |
+| `tests/scenes/level/coming.test.ts` | scene | V | a place on the view's edge asked for at a view of 1 (10.469 got, 10.509 asked) |
+| `tests/scenes/level/ground-layer.test.ts` | scene | V | a count of parts in the picture (560 got, 540 asked) |
+| `tests/scenes/level/map-walls.test.ts` | scene | V | a window larger than the map: none larger at 0.75 |
+| `tests/scenes/level/marks-under-rider.test.ts` | scene | S | two stored rides |
+| `tests/scenes/level/model.test.ts` | scene | V? | sizes read at a view of 1; AND the shake's roll over the test's bound (0.01036 over 0.00785): the model scales the shake's place by min(1, zoom) and not its roll; the scene's own question, its owner reads |
+| `tests/scenes/level/seam.test.ts` | scene | V | a count of parts (438 got, 418 asked) |
+| `tests/scenes/level/view.test.ts` | scene | V | a count of parts (568 got, 548 asked) |
+| `tests/scenes/level/stood-cut.test.ts` | scene | NOT ENDED | NOT ENDED: the scene's loop of markUnder (the fault mailed 7:15 PM); killed at 1,581 s |
+| `tests/sim/contract/crowd-in-base.test.ts` | contract | V | lays a closer data set beside the data as it stands and asks it narrower (14.4 against 13.5) |
+| `tests/sim/contract/field-zoom.test.ts` | contract | V | a hash asked equal to the hash of a state with no setting |
+| `tests/sim/contract/hud-over.test.ts` | contract | V | zoom asked 1 on the ground |
+| `tests/sim/contract/state.test.ts` | contract | V | the view starts at 1.00 on the window; a hash at rest |
+| `tests/sim/integration/bed-riders.test.ts` | contract | V? | the bed's rider steers ([1, 0] got, null asked) toward a ring's wall: UNKNOWN whether the bed or the test's place; its owner reads |
+| `tests/sim/integration/field-zoom-same.test.ts` | contract | V | a ride on the data as it stands against one at 1: they part at call 0, as they must at 0.75 |
+| `tests/sim/integration/stored-rides.test.ts` | contract | S | replays/la1-1-death.json: 15 checkpoints against 39 (the knight dies sooner) |
+| `tests/sim/integration/window-own-ride.test.ts` | contract | V | first bodies judged against the window at 1 (four inside it) |
+| `tests/sim/loop/gate.test.ts` | contract | V | a changed window written to the view (20.25 got, 27 asked; zoom 0.75 got, 1 asked) |
+| `tests/sim/director/file.test.ts` | enemies (director) | V | a file's first place by the view (1.101 got, 1.15 asked) |
+| `tests/sim/director/lesson-late-tell.test.ts` | enemies (director) | V? | a hook of the director's own run ended by its limit of 240,000 ms (78 s at 1.00): its ride does not come to its mark at 0.75; UNKNOWN why, its owner reads |
+| `tests/sim/director/stampede-ring.test.ts` | enemies (director) | V | 8 tests: a lane from just off the screen, the screen taken at 1 |
+| `tests/sim/director/walls-ride.test.ts` | enemies (director) | S | replays/la1-1-death.json parts at checkpoint 0 |
+| `tests/sim/enemies/briar-snags.test.ts` | enemies | V | its bed never came to the stop |
+| `tests/sim/enemies/formation.share.test.ts` | enemies | V | a minute's sample holds no file (0 got) |
+| `tests/sim/enemies/glamour.hold.test.ts` | enemies | NOT ENDED | NOT ENDED: the TEST's own loop (l.122): a body laid at x 7.05 with no speed is never on a screen 13.5 L wide; killed at 425 s, tick 25,749,056 |
+| `tests/sim/enemies/glamour.hounds.test.ts` | enemies | V | a cap counted on bodies laid by a view of 1 (2 got, 3 asked) |
+| `tests/sim/enemies/glamour.test.ts` | enemies | V | 7 tests: places by a view of 1; no whole copy |
+| `tests/sim/enemies/land-rules-ride.test.ts` | enemies | V | a ride of the real loop: no arrow stopped by a crest (0 got) |
+| `tests/sim/enemies/plunderer.test.ts` | enemies | V | a kick asked at a place the body does not reach |
+| `tests/sim/enemies/elites/bile-belly-troll.test.ts` | elites | V | the card does not begin (-1): its bed lays by a view of 1 |
+| `tests/sim/enemies/elites/cards-window.test.ts` | elites | V | the file throws while it is gathered (Mire Grasp begins in the open: false): 0 tests ran |
+| `tests/sim/enemies/elites/finality-clear.test.ts` | elites | V | 5 tests: the ring is not shown |
+| `tests/sim/enemies/elites/mire-rings.test.ts` | elites | V | the veteran's third ring |
+| `tests/sim/enemies/elites/module.test.ts` | elites | V | 5 tests: Ashen Finality's ring is not shown |
+| `tests/sim/enemies/elites/obsidian-scarab-guard.test.ts` | elites | V | the card does not begin (-1) |
+| `tests/sim/enemies/elites/trims-marks.test.ts` | elites | V | Mire Grasp does not begin (-1) |
+| `tests/sim/enemies/elites/walls-clip.test.ts` | elites | V | Mire Grasp does not begin (-1) |
+| `tests/sim/enemies/elites/way-out.test.ts` | elites | V | Mire Grasp does not begin (-1) |
+| `tests/sim/field/ground.test.ts` | rider and field (mine) | V | 4 tests: gems laid at view-made places (13.5, 13.5) |
+| `tests/sim/field/tactical.test.ts` | rider and field (mine) | V | 1 test: the same bed |
+| `tests/sim/rider/camera-clear-hold.test.ts` | rider and field (mine) | V | a window asked taller than a map (24.58 got, over 25 asked) |
+| `tests/sim/rider/camera-foot-ease.test.ts` | rider and field (mine) | R | l.233: his paint under the tray's new foot by 0.081 L on a phone's turn (LA1.3): the small fault named in the 1:22 PM list, still there under C |
+| `tests/sim/rider/camera-held.test.ts` | rider and field (mine) | V | 7 tests, l.329: a closeness of 5e-10 missed by 6.9e-10 (a test's closeness worked at a view of 1) |
+| `tests/sim/rider/camera-knight-clear.test.ts` | rider and field (mine) | V? | l.485: the window's middle moves 0.0405 against a bound of 0.0354 through the warning and the lock on the iPad; UNKNOWN whether the bound or the rule; mine to read at step 2 |
+| `tests/sim/rider/camera-tray-windows.test.ts` | rider and field (mine) | V | 6 tests: corners of a walled map worked at a view of 1 |
+| `tests/sim/rider/camera-tray.test.ts` | rider and field (mine) | V | 9 tests: the same; and a window asked taller than the Bridge |
+| `tests/sim/rider/camera-walls.test.ts` | rider and field (mine) | V | a window asked wider than the Courtyard (34.43 got, over 39 asked) |
+| `tests/sim/rider/camera.test.ts` | rider and field (mine) | V | 19 tests: "in the field the rectangle is the window at ZOOM_NONE"; zoom asked never under 1 in a ring's ease; the lead at a view of 1. It ENDS under C (869 ms): the loop of l.649 named at 1:22 PM is gone |
+| `tests/sim/weapons/made_7e_grid.test.ts` | weapons | V | 3 tests: a stretch no weapon was brought to on the real loop |
+| `tests/sim/weapons/steel_pulse_loop.test.ts` | weapons | V | 1 test: the wall's own bed on the real loop (0 got) |
+| `tests/sound/glamour.test.ts` | sound | V | 2 tests: no whole copy (the same bed as the enemies' glamour) |
+| `tests/tools/parts-painted.test.ts` | pipeline | T | not of 0.75: two bodies painted in a pack and counted stand-ins on this tree (parts/PARTS.json moved on main bb9f84f1) |
+| `tests/ui/binders/results-line-row.test.ts` | screens and app | S | a ride of the page that does not come to the Clear |
+| `tests/ui/marker-foot.test.ts` | screens and app | V? | 2 tests (wide, teach_first_boss and _alt): no marker comes over the lesson's plate to be moved (0 got): UNKNOWN whether only the bed; its owner reads |
+| `tests/ui/ride-list.test.ts` | screens and app | S | two stored rides end sooner (6,241 steps against 12,957; 8,892 against 41,825) |
+| `tests/ui/words-made.test.ts` | screens and app | S | the same two rides |
+| `tests/world/bodies/big/packed.test.ts` | lords or painter | T | not of 0.75: WAITING holds two lines whose packs are whole (src/world/bodies/big moved on main bb9f84f1) |
+| `tests/world/floors/courtyard.test.ts` | scene (floors) | V | a ride of the still of a pillar on the sideways phone (15 got, 19 asked) |
+| `tests/world/kit/ui_kit.portraits.test.ts` | pipeline or painter | T | not of 0.75: the clone holds no references/approved/MANIFEST.sha256 (red in the whole run at 1.00 too) |
+
+COUNTS: S 7 files; V 42; V? 5; R 1; A 2; T 3; NOT ENDED 2 (one the scene's loop, one a test's). By owner: mine 10,
+contract 9, elites 9, enemies 7 and the director's 4, scene 8 and the floors' 1, screens and app 4, pipeline 3 (2 of
+them A), riders 2, weapons 2, sound 1, lords or painter 1, pipeline or painter 1.
+
+THE ONE FAULT OF THE RULES I CAN NAME (kind R; STATED from the 1:22 PM list and seen again here):
+`tests/sim/rider/camera-foot-ease.test.ts` l.233: on a turn of the phone from upright to sideways on LA1.3 at 0.75,
+the knight's paint stands under the tray's new foot by 0.081 L (two ticks by the 1:22 PM probe). Mine, to cure at
+step 2. Against the 1:22 PM list (rule A): the same ten files of mine are red; camera.test.ts no longer hangs.
+
+WHAT STEP 2 COSTS, BY THIS RUN (STATED): the stored rides are recorded anew (7 files hold them); about 47 files lay
+or ask a view of 1 and are moved by their owners (to read the start from the data, or to lay their bed's data at 1
+where the test is not about the view); two loops are cured first (the scene's is a fault at any zoom).
+
+NOT DONE: no 1.00 whole run on 2870092f beside this one (the three T rows are told by their messages and by what main
+bb9f84f1 moved, not by a second run); no red read through to its cause but the two loops; no build.
+
+## Dec 5, 2026, 6:29 PM MT: B RING C 1: A RING ENDS THE CLOSE VIEW (kit/addenda/033; the lead's ruling C and order of 5:35 PM MT), built red first over trial/t49 06dea629; narrow runs only, NO whole run stands behind it
+
+WHAT IS BUILT (two files of src/sim/rider/, no setting, no file of another owner):
+
+- `field-zoom.ts`, fieldZoomStep(state, ctx, kept, ringed): the camera says on each tick whether it stands on a ring
+  (`ring !== null` of camera(): the one condition by which its ease to the ring begins; a giant's, a boss's and a
+  lord's ring alike, since it reads BossFight.ring and no kind). On the first such tick with a value kept, both keys
+  (`field`, `crowd`) go and the value is 1.00: rule 1 and rule 2 (free of the rate). After it the step returns at its
+  first line for the rest of the level: no floor, no crowd, no rate read.
+- `index.ts`, camera(): (i) the call passes `ring !== null`; (ii) THE LEAD OF RULE 7 OF ADDENDUM 031 is multiplied by
+  `Math.min(ZOOM_NONE, zoom)`, the lesser of 1.00 and the zoom SHOWN this tick, where it was multiplied by the field's
+  value. Nothing else of the camera moved.
+
+WHICH TICK. The loop's step 14 (the boss) lays the warning's ring; the camera is the last thing of step 5. So the
+camera first sees the ring on the tick AFTER the state first shows the warning: that tick is "the tick on which the
+camera's ease to the ring begins" of rule 1, and it was so before this rule (the ease's `easeAt = tick - 1`). On the
+tick the state first shows the warning the value still stands at the sum and the key is still kept (held by the ride
+test and by the whole-level rides: `fullAt <= rings[0].tick + 1`).
+
+RULE 3, WHAT I DO WITH THE LEAD, AND HOW NOTHING JUMPS (the addendum leaves the how to me):
+
+- THE ZOOM SHOWN. No line was needed: while a value is kept the camera's end is that value, under 1.00; a ring's zoom
+  is never under 1.00 (ringFit: `need = max(1.00, ...)`), so the ring's first tick always finds a new end and the
+  ease block sets `zoomFrom = cam.zoom`, the zoom the tick before showed. A first draft carried a flag to keep
+  zoomFrom off the new value on that tick; it could not be made to fail a test (the ease block overwrites it), so it
+  is NOT in the sha. Held: (3a) on every window, and the ride.
+- THE LEAD. Had it stayed on the field's value, the lead and its cap would step by 1/value on that tick (up to x1.49
+  at 0.67) and the catch-up would carry the rectangle toward it at once: a lurch of the centre in the ease's first
+  ticks. With the lesser of 1.00 and the zoom shown: in the field before a ring it is the field's value TO THE BIT
+  (the zoom shown there is the value), so rule 7 of 031 stands in the field; through the ease into the first ring it
+  grows with the view, by the ease's own curve, while the ring's weight takes the lead away as before; at a ring's
+  zoom and on the way back (never under 1.00 after a ring) it is 1.00, the ring's picture of before the rule. At a
+  start of 1.00 the factor is 1.00 on every tick, as it was: no bit moves (the proof below).
+- MUTATION (MEASURED, ended 5:47:32 PM MT by the log's own time): the lead put back on the field's value: tests/sim/rider/field-zoom-first-ring.test.ts
+  16 failed, 58 passed: (3b) 8 of 8 and (3c) 8 of 8. Put back: green.
+
+RED FIRST (MEASURED, ended 5:45:47 PM MT by the log's own time; the four files on the tree before the code: field-zoom-first-ring, field-zoom-ring,
+field-zoom-ring-sum, field-zoom-ring-ride): 4 files failed; 115 tests failed, 36 passed (151). Green before the code,
+as guards: (3a) 8 (the zoom's ease from the zoom shown: true already), (6) 8 (a start of 1.00 keeps no key), ring (a),
+(b), (d) 18, and the two tests of the lists. After the code: field-zoom-first-ring 74,
+field-zoom-ring 42 and field-zoom-ring-sum 31 green (147 of 147, 11.02 s, ended 5:46:57 PM MT), and the ride file 4 of 4 in
+narrow run 1 below.
+
+THE TESTS (all in tests/sim/rider/; no number of the game typed; each limit a named number of ride-limit.ts):
+
+| file | what it holds | how |
+|---|---|---|
+| field-zoom-first-ring.test.ts (NEW, 74 tests) | rules 1, 2, 3 (3a zoom, 3b the lead, 3c the centre), 4 (the way back; the upright phone), 5 by clause (a) of the ring file, "to the level's end" (a level's whole length of ticks, a crowd, a second ring), 6 (no key at 1.00) | the real rider alone, two datas x the four windows |
+| field-zoom-ring-sum.test.ts (NEW, 31 tests) | THE SUM at the first tick of the first ring's warning: 10 levels of land 1 x the 3 values under 1.00, each on the 4 windows, to four places; never falls on the way; 1.00 and no key on the camera's next tick | the real rider alone, ticked to the level's first fight's hour, no crowd; the figure stands in each test's name |
+| field-zoom-ring-ride.test.ts (NEW, 4 tests) | THE RIDE: see below | the real loop, every real module, the bed's EveryTickRider kept alive |
+| field-zoom-sum.ts (NEW helper) | the levels of the first land, the values under 1.00, the sum | read from the data |
+| field-zoom-ring.test.ts (MOVED, mine) | (c) the way back now finds 1.00; (e) was "the value goes on under a fight" and is now "it does not: the ring ended it, and a twin that met no fight is still closer"; (f) Reduce motion steps back to 1.00 | rule 4 changes what the value is there; (a), (b), (d) untouched |
+| field-zoom-level.ts (MOVED, mine) | the whole-level rides of 032 rule 7 hold besides: the level has a ring; `fullAt <= rings[0].tick + 1`; no tick after the first ring's ease shows a zoom under 1.00 | the four level files, 16 rides |
+
+THE RIDE, MY PICK: LA1.3 on the judged window of the iPad (the judged ride's start, seed 20261202 and cap row, with
+the level laid in), the bed's rider kept alive, at 0.67, 0.75 and 0.83. Picked in code, not by name: of land 1, the
+level whose first ring comes earliest on the wave clock (the first such in the land's order), since the sum is
+furthest under 1.00 there and the step asks the most. On the table of 5:22 PM its twelve rides showed the bare sum.
+The test does not take that on trust: it holds that the value on the tick the state first shows the warning IS the
+sum to four places (0.8640, 0.8970, 0.9299), which says that the crowd lifted none; then 1.00 with no key on every
+tick to the ride's end; the zoom shown on each tick of the ring's ease is the curve from the zoom shown before; no
+tick of the ride moves the zoom by more than that ease's steepest tick; from the ease's end no tick under 1.00; the
+ring fight is ridden to its end and the way back stands on 1.00. MEASURED in narrow run 1: 4 of 4 green,
+47 s for the file: the bed's rider ended that ring at all three values under C.
+
+WHAT OF THE TABLE OF 5:22 PM A TEST NOW HOLDS, AND WHAT STAYS A PROBE'S (rule 7: "A figure no test holds stays a
+probe's and is named so"):
+
+HELD BY A TEST:
+- Column C at the first tick of the first ring's warning, all 30 figures (LA1.1, 1.2: 0.9728 / 0.9794 / 0.9860;
+  LA1.3 to 1.9: 0.8640 / 0.8970 / 0.9299; LA1.10: 0.8540 / 0.8894 / 0.9248): field-zoom-ring-sum.test.ts, as the
+  rule's own value with no crowd. Column A's figure at that tick is the same number (A and C differ only after it).
+- The same three figures of LA1.3 on the iPad ON THE REAL LOOP: field-zoom-ring-ride.test.ts.
+- C: 1.00 from that tick to the level's end, never falls, the way back to 1.00: first-ring (4), (5); the ride; the 16
+  whole-level rides (LA1.1, the four judged windows, the four values).
+- That the zoom of a fight is ringFit's (rule 5): ring (a), as before.
+
+STAYS A PROBE'S (STATED; no test holds it):
+- Every RIDDEN figure of column A but LA1.3 on the iPad: the 108 other "equal" readings and the 20 rides the crowd
+  lifted over the sum (their figures, levels and windows).
+- Column A's way-back figures (0.8661 / 0.8986 / 0.9310; 0.8554 / 0.8905 / 0.9255; 0.9741 / 0.9803 / 0.9866) and the
+  "1.00 at" clocks of the rides: A's rule, not built further.
+- Column B whole (0.9833 / 0.9873 / 0.9914, back 0.9848 / 0.9885 / 0.9922): B is not built.
+- The zooms shown at the fights as NUMBERS (1.0855 iPad, 1.2500 sideways phone, 1.0000 upright phone, 1.2323 wide;
+  1.2500 on LA1.6): no test of this rev names them; ring (a) holds only that they are ringFit's.
+- "fell 0 on 240 rides": the probe's; a test holds "never falls" on the rides it rides (16 + 3) and with the rider alone.
+- The seven rides that never left ring 1, and the reading of why (the bed's bot, 5.4 L from the Marksman): the
+  lead's row to the mapper; no work of mine.
+- Under C on the real loop, the value at the warning for levels other than LA1.3 and windows other than the iPad:
+  NOT RIDDEN under C. Where a crowd lifts the value over the sum before the ring, C shows that higher value until
+  the warning and 1.00 after; the sum is the least it can be there (held: the value never falls and is never under
+  the floor, by the rule's max; the figure of such a ride is no test's).
+
+THE PROOF AT 1.00 (rule 6; order 3): MEASURED on b55516d7e, with no ride recorded anew
+(`git status --short` clean after each; replays/ and judged/ are trial/t49's own, made anew there by the riders'
+builder on d040a504 and fbbe7f49, so on this tree they are of the tree's data set and are played, not refused):
+- `node tools/replay.mjs replays/*.json judged/*.json`, niced, alone, 6:08:23 PM to 6:15:26 PM MT, EXIT 0: "10 of 10
+  replays equal at every checkpoint and at the end" (the four stored rides and the six judged rides; 1,057
+  checkpoints in all by the lines of the run).
+- The tests that play the stored and judged rides, in narrow run 2 below, all green: tests/sim/integration/
+  stored-rides.test.ts (2), tests/sim/boss/warlord-stored-rides.test.ts (4), tests/bots/replays.test.ts (10),
+  tests/ui/ride-list.test.ts (20), tests/ui/words-made.test.ts (4), tests/capture/players-ride.test.ts (22),
+  tests/ui/binders/results-line-row.test.ts (2).
+- And by test, as for step 1: field-zoom-ride.test.ts (a), a start of 1.00 has on every tick the hash of a data that
+  holds none of the names (green in narrow run 1); first-ring (6), no key before, in or after a ring at 1.00.
+- STATED of the code, why: at 1.00 no key is ever kept, so the new branch of fieldZoomStep is never reached; and
+  the lead's factor min(1.00, zoom) is 1.00 on every tick, since at 1.00 the zoom shown is never under 1.00
+  (the field's 1.00, or a ring's zoom, which ringFit never gives under 1.00), and x 1.00 moves no bit.
+- NOT RUN for this proof: `npm run replay` with --twice and --all-rates (the plain play above is what was run).
+
+RUNS (MEASURED; every one NARROW; my machine, niced; what stood beside each is said):
+- tsc --noEmit: clean on the tree of the sha (run after the last edit of field-zoom-level.ts, before narrow run 1b).
+- NARROW RUN 1, `vitest run tests/sim/rider tests/sim/field`, 5:47:49 PM to 5:57:52 PM MT, nothing beside it:
+  86 files: 82 passed, 4 FAILED; 1,809 tests passed, 12 failed, 6 expected fail; 601.36 s. The four reds were the
+  four level files, 12 tests, on ONE expect of mine: "no tick showed closer than the field's value" (`under`),
+  which rule 3 itself moves (the view eases after the value's step: 12 to 89 ticks of the first ring's ease on
+  those twelve rides, by the run's own lists; the ease has 90). Moved in field-zoom-level.ts, said in its header: none outside the first ring's ease, and inside
+  it fewer ticks than the ease has. No src line moved after this run.
+- NARROW RUN 1b, the four level files and field-zoom-ridden on the helper as moved, 5:58:25 PM to 6:08:01 PM MT,
+  nothing beside it: 5 files, 26 tests, all green; 573.71 s (ipad 298 s, phone-sideways 284 s, phone-upright
+  311 s, wide 287 s; 16 whole levels of LA1.1). fieldZoomRidden stays true by them.
+  So tests/sim/rider and tests/sim/field on the sha: 86 files, 1,827 tests, green in two runs, not in one.
+- THE REPLAY, above: 6:08:23 PM to 6:15:26 PM MT, alone.
+- NARROW RUN 2, `vitest run tests/sim/integration tests/sim/contract` and the six other files of the proof,
+  6:15:35 PM to 6:28:41 PM MT; beside it only file reads, git and two reads of the repo's tree over the API (no
+  test, tsc, build or node of mine): 93 files, all green; 777 tests passed, 33 skipped, 4 todo; 783.98 s. The
+  contract's bed in it (view = base x zoom, zoom never under the start) is green.
+- These runs were in my first clone (sparse: no art), which holds everything the sim's tests read. The clone
+  with the art whole (dk-run) still stands at 031e0cc6: taking this tree there costs about 310 MB of new blobs
+  and about 240 MB more in the work tree (MEASURED from the two trees' sizes over the API); free disk 2.5 GB of
+  25 now, so about 1.9 GB after. I take it there for order 5.
+
+PICKS: 1 new, tests/sim/rider/field-zoom-ring-ride.test.ts (which level and window the ride of rule 7 is: LA1.3 by
+"the earliest first ring of land 1", the iPad). The PICK of field-zoom-level.ts (the cap of steps) stands as it was.
+No PICK in src/.
+
+THE TWO QUESTIONS:
+(a) YES. After the step the rule keeps no key, and fieldZoomStep returns at its first line (`kept.field ===
+    undefined`): the floor, the crowd and the rate are read no more in that level, so nothing reads the wave clock
+    for the zoom, standing or running. (Under A the 0.0021 between "at the warning" and "back to" was the 1.5 s of the
+    way back with the clock running again; under C there is no such figure.) Held: first-ring (5) and the ride (no
+    key on any tick after).
+(b) YES, the same ease: the one ease block of camera(), boss_camera_ease_s = 1.5 s by the data, 90 ticks at
+    sim_step_hz 60, by the same smooth step, from the camera's first tick of the ring. On the upright phone the ring's
+    zoom is its cap, 1.00, and the ring has no pull there (onX = onY = 0), so all that eases is the zoom, from the
+    value shown to 1.00, and it stays (MEASURED by test: first-ring (3a) and (4) on the upright phone's window, under both datas).
+
+FOR THE CONTRACT BUILDER (its bed's asks of 2:59 PM): both stand under C. view.w = base.w x zoom and view.h =
+base.h x zoom on every tick (held here on every tick of every test above), and the zoom is never under
+fieldZoomStart(state.meta.start, data) (it only rises to 1.00 or to a ring's zoom). Nothing of it is moved.
+
+NOT DONE:
+- A whole `npm test` and `npm run build` on this sha: NOT RUN. What I did not run: every test outside the files
+  named under RUNS.
+- Order 5 (the scratch run of the whole suite at field_zoom_start 0.75): after this hand-in, as ordered.
+- T50's move of NAMELESS / LISTLESS to the contract's dropped guard: when its child lands.
+- The plan's words: addendum 033 is not in this tree (the pipeline builder lays it); the comments cite its path.
+
+## Dec 5, 2026, 5:22 PM MT: THE TABLE FOR STEP 2 (the lead's order of 2:32 PM): the field's value at the start of every ring of every level of land 1, in three columns of rule; my pick is C; nothing of B or C is built
+
+WHAT THE FIGURES ARE. Every figure marked "ridden" below is A PROBE'S FIGURE: run here, and STATED until a test holds
+it (the lead's rule of Dec 5). No test of the tree holds a figure of this entry. The probe was an untracked file in
+dk-run (tests/sim/rider/zz-rings.test.ts; taken off again, `git status --short` clean): the bed's EveryTickRider kept
+alive, seed 20261202 of the judged rides, the start's own line (`fieldZoomStart: value`), the four judged windows,
+the three values under 1.00 of the made data's list, the level's cap of steps. For column B the probe laid
+field_zoom_full_share 0.40 over the made data (the number AND the table's row); no file of the tree was moved.
+The sums are the rule's own (src/sim/rider/field-zoom.ts, fieldZoomStep): start + (1 - start) x smooth step of
+(wave seconds - field_zoom_hold_s) / (field_zoom_full_share x the level's length - field_zoom_hold_s).
+
+RUN HERE (dk-run at 031e0cc6, niced, probes two at a time, NOT whole runs; no whole run was beside them):
+- A, 120 rides (10 levels x 4 windows x 3 values), each to the field's first tick at 1.00 or the cap:
+  4:11:33 PM to 4:48:45 PM (2,229 s) and to 5:02:55 PM (3,079 s).
+- B, 120 rides: LA1.1, 1.2, 1.3, 1.6, 1.9 (60 rides) to the field's first tick at 1.00; LA1.4, 1.5, 1.7, 1.8, 1.10
+  (60 rides) to the first ring's fight only, to spare the clock. 4:49:20 PM to 5:21:27 PM. One of its runs was
+  ended from outside after 9 rides (EXIT 143 at 5:03:07 PM; why: UNKNOWN) and its 15 rides were ridden again
+  (5:08:16 PM to 5:12:12 PM).
+- C: NOT RIDDEN. It asks code, and the lead's word is "No code for B or C before my ruling". It is by the sum alone.
+- "fell" (ticks on which the field's value went down): 0 on all 240 rides.
+
+### THE ONE TABLE
+
+The three figures of a cell are the starts 0.67 / 0.75 / 0.83, by the rule's own sum, at the first tick of the ring's
+warning. "ridden 12" = the four windows x the three starts; "equal" = the ride's figure is the sum's to four places.
+Where a ride stood over the sum, the crowd lifted it (the rule's second floor), and the window and the figure are named.
+For a second and a third ring: "at 1.00 before this ring's hour" = the ride's field first stood at 1.00 at a wave
+clock before the ring's; the ride was ended there, so the figure at that ring's own tick stands on the law "never
+falls" (fell 0), not on a tick ridden.
+
+| level | ring, wave clock | A: the numbers as they are | B: field_zoom_full_share 0.40 | C: A, and a ring's warning lifts the value to 1.00 for good |
+|---|---|---|---|---|
+| LA1.1 | 1, 5:00 | 0.9728 / 0.9794 / 0.9860. ridden 12: 10 equal; the crowd lifted iPad 0.83: 0.9876, phone upright 0.83: 0.9992 | 1.0000 / 1.0000 / 1.0000. ridden 12: 12 equal | 0.9728 / 0.9794 / 0.9860 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.1 | 2, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.2 | 1, 5:00 | 0.9728 / 0.9794 / 0.9860. ridden 12: 10 equal; the crowd lifted phone upright 0.67: 1.0000, phone upright 0.75: 0.9803 | 1.0000 / 1.0000 / 1.0000. ridden 12: 12 equal | 0.9728 / 0.9794 / 0.9860 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.2 | 2, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.3 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 12 equal | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.3 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.3 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.4 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 9 equal; the crowd lifted iPad 0.67: 0.8746, phone upright 0.67: 0.9092, phone upright 0.75: 0.9266 | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.4 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 6 at 1.00 before this ring's hour, 6 never left ring 1 (the bot) | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.4 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 6 at 1.00 before this ring's hour, 6 never left ring 1 (the bot) | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.5 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 12 equal | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.5 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 11 at 1.00 before this ring's hour, 1 never left ring 1 (the bot) | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.5 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 11 at 1.00 before this ring's hour, 1 never left ring 1 (the bot) | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.6 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 12 equal | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.6 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.6 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.7 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 8 equal; the crowd lifted phone upright 0.67: 0.9266, phone upright 0.75: 0.9541, phone upright 0.83: 0.9805, wide 0.83: 0.9316 | 0.9833 / 0.9873 / 0.9914. ridden 12: 11 equal; the crowd lifted phone upright 0.67: 0.9919 | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.7 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.7 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.8 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 12 equal | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.8 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.8 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.9 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 9 equal; the crowd lifted phone sideways 0.67: 0.8650, phone upright 0.75: 0.9120, phone upright 0.83: 0.9333 | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.9 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.9 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.10 | 1, 5:00 | 0.8540 / 0.8894 / 0.9248. ridden 12: 6 equal; the crowd lifted iPad 0.67: 0.8559, iPad 0.75: 0.9228, iPad 0.83: 0.9251, phone upright 0.67: 0.8782, phone upright 0.75: 0.9547, phone upright 0.83: 0.9998 | 0.9728 / 0.9794 / 0.9860. ridden 12: 11 equal; the crowd lifted phone upright 0.83: 0.9998 | 0.8540 / 0.8894 / 0.9248 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.10 | 2, 10:00 | 1.00 (the sum: full at wave 9:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 6:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.10 | 3, 15:00 | 1.00 (the sum: full at wave 9:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 6:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+
+### WHAT THE COLUMNS COST AND GIVE (the question is the way back)
+
+In every column the ring's fight itself is shown at the ring's own zoom, never closer than the window (ridden, all
+240: 1.0855 iPad, 1.2500 sideways phone, 1.0000 upright phone, 1.2323 wide; 1.2500 on LA1.6's iPad and wide). The
+columns differ in what the view comes back in to when the first ring ends, and in how long the close view lasts.
+
+| | A: as they are | B: full_share 0.40 | C: the warning lifts it for good |
+|---|---|---|---|
+| the view after the first ring comes back in to (0.67 / 0.75 / 0.83), LA1.3 to LA1.9 | 0.8661 / 0.8986 / 0.9310 (ridden) | 0.9848 / 0.9885 / 0.9922 (ridden on LA1.3, 1.6, 1.9) | 1.00 (the sum) |
+| the same, LA1.10 | 0.8554 / 0.8905 / 0.9255 (ridden) | 0.9741 / 0.9803 / 0.9866 (the same sum as A's LA1.1 and LA1.2, ridden there; here ridden to the fight only) | 1.00 (the sum) |
+| the same, LA1.1 and LA1.2 | 0.9741 / 0.9803 / 0.9866 (ridden) | 1.00 (ridden) | 1.00 (the sum) |
+| the field is at 1.00 from wave | 6:00 (LA1.10: 9:00) | 4:00 (LA1.10: 6:00) | the first ring: 3:30 on LA1.3 to 1.9, 5:00 on LA1.1, 1.2 and 1.10; no later than A |
+| the value at wave 2:00 from 0.67 (the sum) | 0.7388 (LA1.10: 0.7019) | 0.8126 (LA1.10: 0.7388) | as A |
+| what it asks | nothing | one number of the plan moved | code in src/sim/rider/ and no new number: the ease is boss_camera_ease_s, the ring's own |
+
+MY PICK: C. It ends the way back whole (after a ring the view is never closer than it is in the game of today at
+1.00), it leaves the opening as step 1 has it (B shortens the close view on every level, with or without a ring in
+it), and it moves no number of the plan. What it costs: on LA1.3 to LA1.9 the close view ends at 3:30 where A holds
+some of it to 6:00, and on LA1.10 at 5:00 where A holds it to 9:00. The law of the field's value (never falls)
+stands under C as under A and B. NOTHING OF IT IS BUILT; it waits on addendum 033.
+
+### MY "B RING" OF 2:31 PM, SET RIGHT (said to the lead at 4:10 PM as B RING 3)
+
+I wrote that the first ring is fought under 0.90. That was wrong. A ring's fight is never shown closer than the
+window: from the warning's first tick the view eases to the ring's own fit (src/sim/rider/index.ts, the ease of
+boss_camera_ease_s inside boss_warning_s). The figures under 0.90 are (1) the field's value at the warning's first
+tick, where the widening starts from, and (2) the value the view comes back in to when the ring ends. (2) is the
+question of step 2.
+
+### THE RINGS THE BED'S RIDER NEVER ENDS: THE BOT'S, NOT THE RULE'S, AND NOT A FAULT A PLAYER MEETS (a probe's figures)
+
+Seven of A's 120 rides never left the first ring in 288,000 steps: LA1.4 on the sideways phone and on wide at all
+three starts, and LA1.5 on the upright phone at 0.83. Read on LA1.4 (the Marksman's card, "Brigand Quarrelmaster")
+by a second probe at a field of 1.00, 30,000 steps a window:
+- the boss's body is targetable and stands inside the weapons' aim box on every tick of the fight (17,221 of 17,221
+  on wide, the sideways phone and iPad; 15,587 on the upright phone);
+- its health never moves on wide, the sideways phone and the upright phone (2,556.4 of 2,556.4); on iPad it fell
+  555 times in the same ticks;
+- the rider holds the greatsword alone and never comes nearer the body than 5.40 L (wide), 5.68 L (sideways phone),
+  3.59 L (upright phone), 5.54 L (iPad). The bed's rider steers away from every body within a quarter of the view's
+  width (tests/sim/integration/bed.ts, EveryTickRider), and in a ring the boss is the one body there is.
+So the bot, kept alive by the test's switch at 1 health, circles a boss it will not close with: at 1.00 as at 0.67.
+A player closes with it, or dies. UNKNOWN: why LA1.5's one ride stalls (not read; the same kind by its shape), and
+the greatsword's reach in L (not read). Not my part; no mail of its own was sent for it.
+
+### A, ridden: every first ring (the value at the warning; the value the view comes back in to; the ride clock at which the field first stood at 1.00)
+
+| level, window | first ring (wave) | zoom shown at the fight | start 0.67 | start 0.75 | start 0.83 |
+|---|---|---|---|---|---|
+| LA1.1 ipad | 5:00 | 1.0855 | 0.9728; back to 0.9741; 1.00 at 7:44 | 0.9794; back to 0.9803; 1.00 at 8:20 | 0.9876; back to 0.9876; 1.00 at 7:43 |
+| LA1.1 phone-sideways | 5:00 | 1.2500 | 0.9728; back to 0.9741; 1.00 at 10:39 | 0.9794; back to 0.9803; 1.00 at 8:04 | 0.9860; back to 0.9866; 1.00 at 8:00 |
+| LA1.1 phone-upright | 5:00 | 1.0000 | 0.9728; back to 0.9740; 1.00 at 6:58 | 0.9794; back to 0.9803; 1.00 at 7:06 | 0.9992; back to 0.9992; 1.00 at 7:17 |
+| LA1.1 wide | 5:00 | 1.2323 | 0.9728; back to 0.9741; 1.00 at 7:54 | 0.9794; back to 0.9803; 1.00 at 7:44 | 0.9860; back to 0.9866; 1.00 at 10:30 |
+| LA1.2 ipad | 5:00 | 1.0855 | 0.9728; back to 0.9741; 1.00 at 7:09 | 0.9794; back to 0.9803; 1.00 at 9:45 | 0.9860; back to 0.9866; 1.00 at 7:12 |
+| LA1.2 phone-sideways | 5:00 | 1.2500 | 0.9728; back to 0.9741; 1.00 at 7:27 | 0.9794; back to 0.9803; 1.00 at 10:21 | 0.9860; back to 0.9866; 1.00 at 10:30 |
+| LA1.2 phone-upright | 5:00 | 1.0000 | 1.0000; at 1.00 before the ring; 1.00 at 4:25 | 0.9803; back to 0.9803; 1.00 at 9:53 | 0.9860; back to 0.9866; 1.00 at 6:52 |
+| LA1.2 wide | 5:00 | 1.2323 | 0.9728; back to 0.9741; 1.00 at 7:33 | 0.9794; back to 0.9803; 1.00 at 11:09 | 0.9860; back to 0.9866; 1.00 at 7:08 |
+| LA1.3 ipad | 3:30 | 1.0855 | 0.8640; back to 0.8661; 1.00 at 6:56 | 0.8970; back to 0.8986; 1.00 at 6:50 | 0.9299; back to 0.9310; 1.00 at 6:44 |
+| LA1.3 phone-sideways | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 7:15 | 0.8970; back to 0.8986; 1.00 at 7:56 | 0.9299; back to 0.9310; 1.00 at 6:59 |
+| LA1.3 phone-upright | 3:30 | 1.0000 | 0.8640; back to 0.8661; 1.00 at 6:46 | 0.8970; back to 0.8986; 1.00 at 6:48 | 0.9299; back to 0.9310; 1.00 at 6:48 |
+| LA1.3 wide | 3:30 | 1.2323 | 0.8640; back to 0.8661; 1.00 at 6:41 | 0.8970; back to 0.8986; 1.00 at 7:46 | 0.9299; back to 0.9310; 1.00 at 7:13 |
+| LA1.4 ipad | 3:30 | 1.0855 | 0.8746; back to 0.8793; 1.00 at 13:24 | 0.8970; back to 0.8986; 1.00 at 8:36 | 0.9299; back to 0.9310; 1.00 at 14:43 |
+| LA1.4 phone-sideways | 3:30 | 1.2500 | 0.8640; ring not ended; never 1.00 in the ride | 0.8970; ring not ended; never 1.00 in the ride | 0.9299; ring not ended; never 1.00 in the ride |
+| LA1.4 phone-upright | 3:30 | 1.0000 | 0.9092; back to 0.9092; 1.00 at 9:06 | 0.9266; back to 0.9324; 1.00 at 15:26 | 0.9299; back to 0.9310; 1.00 at 7:45 |
+| LA1.4 wide | 3:30 | 1.2323 | 0.8640; ring not ended; never 1.00 in the ride | 0.8970; ring not ended; never 1.00 in the ride | 0.9299; ring not ended; never 1.00 in the ride |
+| LA1.5 ipad | 3:30 | 1.0855 | 0.8640; back to 0.8661; 1.00 at 7:29 | 0.8970; back to 0.8986; 1.00 at 7:34 | 0.9299; back to 0.9310; 1.00 at 7:36 |
+| LA1.5 phone-sideways | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 7:45 | 0.8970; back to 0.8986; 1.00 at 7:10 | 0.9299; back to 0.9310; 1.00 at 7:44 |
+| LA1.5 phone-upright | 3:30 | 1.0000 | 0.8640; back to 0.8661; 1.00 at 7:31 | 0.8970; back to 0.8986; 1.00 at 7:52 | 0.9299; ring not ended; never 1.00 in the ride |
+| LA1.5 wide | 3:30 | 1.2323 | 0.8640; back to 0.8661; 1.00 at 7:41 | 0.8970; back to 0.8986; 1.00 at 7:44 | 0.9299; back to 0.9310; 1.00 at 7:46 |
+| LA1.6 ipad | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 6:36 | 0.8970; back to 0.8986; 1.00 at 6:39 | 0.9299; back to 0.9310; 1.00 at 6:36 |
+| LA1.6 phone-sideways | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 6:37 | 0.8970; back to 0.8986; 1.00 at 6:38 | 0.9299; back to 0.9310; 1.00 at 6:37 |
+| LA1.6 phone-upright | 3:30 | 1.0000 | 0.8640; back to 0.8661; 1.00 at 6:38 | 0.8970; back to 0.8986; 1.00 at 6:36 | 0.9299; back to 0.9310; 1.00 at 6:36 |
+| LA1.6 wide | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 6:37 | 0.8970; back to 0.8986; 1.00 at 6:36 | 0.9299; back to 0.9310; 1.00 at 6:37 |
+| LA1.7 ipad | 3:30 | 1.0855 | 0.8640; back to 0.8661; 1.00 at 19:58 | 0.8970; back to 0.8986; 1.00 at 47:37 | 0.9299; back to 0.9310; 1.00 at 75:10 |
+| LA1.7 phone-sideways | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 41:55 | 0.8970; back to 0.8986; 1.00 at 14:52 | 0.9299; back to 0.9310; 1.00 at 13:05 |
+| LA1.7 phone-upright | 3:30 | 1.0000 | 0.9266; back to 0.9266; 1.00 at 19:04 | 0.9541; back to 0.9541; 1.00 at 19:01 | 0.9805; back to 0.9805; 1.00 at 18:24 |
+| LA1.7 wide | 3:30 | 1.2323 | 0.8640; back to 0.8661; 1.00 at 29:56 | 0.8970; back to 0.8986; 1.00 at 12:41 | 0.9316; back to 0.9316; 1.00 at 12:47 |
+| LA1.8 ipad | 3:30 | 1.0855 | 0.8640; back to 0.8661; 1.00 at 17:50 | 0.8970; back to 0.8986; 1.00 at 13:34 | 0.9299; back to 0.9310; 1.00 at 16:29 |
+| LA1.8 phone-sideways | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 17:38 | 0.8970; back to 0.8986; 1.00 at 44:08 | 0.9299; back to 0.9310; 1.00 at 19:17 |
+| LA1.8 phone-upright | 3:30 | 1.0000 | 0.8640; back to 0.8661; 1.00 at 14:05 | 0.8970; back to 0.8986; 1.00 at 12:24 | 0.9299; back to 0.9310; 1.00 at 29:05 |
+| LA1.8 wide | 3:30 | 1.2323 | 0.8640; back to 0.8661; 1.00 at 21:02 | 0.8970; back to 0.8986; 1.00 at 19:08 | 0.9299; back to 0.9310; 1.00 at 17:52 |
+| LA1.9 ipad | 3:30 | 1.0855 | 0.8640; back to 0.8661; 1.00 at 7:44 | 0.8970; back to 0.8986; 1.00 at 7:52 | 0.9299; back to 0.9310; 1.00 at 7:50 |
+| LA1.9 phone-sideways | 3:30 | 1.2500 | 0.8650; back to 0.8661; 1.00 at 8:58 | 0.8970; back to 0.8986; 1.00 at 8:41 | 0.9299; back to 0.9310; 1.00 at 9:22 |
+| LA1.9 phone-upright | 3:30 | 1.0000 | 0.8640; back to 0.8661; 1.00 at 7:44 | 0.9120; back to 0.9120; 1.00 at 7:53 | 0.9333; back to 0.9333; 1.00 at 7:27 |
+| LA1.9 wide | 3:30 | 1.2323 | 0.8640; back to 0.8661; 1.00 at 8:16 | 0.8970; back to 0.8986; 1.00 at 8:22 | 0.9299; back to 0.9310; 1.00 at 8:38 |
+| LA1.10 ipad | 5:00 | 1.0855 | 0.8559; back to 0.8559; 1.00 at 48:34 | 0.9228; back to 0.9228; 1.00 at 18:32 | 0.9251; back to 0.9255; 1.00 at 59:49 |
+| LA1.10 phone-sideways | 5:00 | 1.2500 | 0.8540; back to 0.8554; 1.00 at 45:59 | 0.8894; back to 0.8905; 1.00 at 53:07 | 0.9248; back to 0.9255; 1.00 at 53:56 |
+| LA1.10 phone-upright | 5:00 | 1.0000 | 0.8782; back to 0.8782; 1.00 at 53:51 | 0.9547; back to 0.9547; 1.00 at 15:09 | 0.9998; back to 0.9998; 1.00 at 22:35 |
+| LA1.10 wide | 5:00 | 1.2323 | 0.8540; back to 0.8554; 1.00 at 73:11 | 0.8894; back to 0.8905; 1.00 at 57:06 | 0.9248; back to 0.9255; 1.00 at 60:50 |
+
+### B (field_zoom_full_share 0.40 laid over the data by the probe), ridden
+
+| level, window | first ring (wave) | zoom shown at the fight | start 0.67 | start 0.75 | start 0.83 |
+|---|---|---|---|---|---|
+| LA1.1 ipad | 5:00 | 1.0855 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.1 phone-sideways | 5:00 | 1.2500 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.1 phone-upright | 5:00 | 1.0000 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.1 wide | 5:00 | 1.2323 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.2 ipad | 5:00 | 1.0855 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.2 phone-sideways | 5:00 | 1.2500 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.2 phone-upright | 5:00 | 1.0000 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.2 wide | 5:00 | 1.2323 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.3 ipad | 3:30 | 1.0855 | 0.9833; back to 0.9848; 1.00 at 4:56 | 0.9873; back to 0.9885; 1.00 at 4:53 | 0.9914; back to 0.9922; 1.00 at 4:55 |
+| LA1.3 phone-sideways | 3:30 | 1.2500 | 0.9833; back to 0.9848; 1.00 at 4:57 | 0.9873; back to 0.9885; 1.00 at 5:02 | 0.9914; back to 0.9922; 1.00 at 5:17 |
+| LA1.3 phone-upright | 3:30 | 1.0000 | 0.9833; back to 0.9848; 1.00 at 4:40 | 0.9873; back to 0.9885; 1.00 at 4:51 | 0.9914; back to 0.9922; 1.00 at 4:53 |
+| LA1.3 wide | 3:30 | 1.2323 | 0.9833; back to 0.9848; 1.00 at 5:10 | 0.9873; back to 0.9885; 1.00 at 5:32 | 0.9914; back to 0.9922; 1.00 at 5:02 |
+| LA1.4 ipad | 3:30 | 1.0855 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.4 phone-sideways | 3:30 | 1.2500 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.4 phone-upright | 3:30 | 1.0000 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.4 wide | 3:30 | 1.2323 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.5 ipad | 3:30 | 1.0855 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.5 phone-sideways | 3:30 | 1.2500 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.5 phone-upright | 3:30 | 1.0000 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.5 wide | 3:30 | 1.2323 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.6 ipad | 3:30 | 1.2500 | 0.9833; back to 0.9848; 1.00 at 4:36 | 0.9873; back to 0.9885; 1.00 at 4:35 | 0.9914; back to 0.9922; 1.00 at 4:37 |
+| LA1.6 phone-sideways | 3:30 | 1.2500 | 0.9833; back to 0.9848; 1.00 at 4:36 | 0.9873; back to 0.9885; 1.00 at 4:34 | 0.9914; back to 0.9922; 1.00 at 4:34 |
+| LA1.6 phone-upright | 3:30 | 1.0000 | 0.9833; back to 0.9848; 1.00 at 4:36 | 0.9873; back to 0.9885; 1.00 at 4:38 | 0.9914; back to 0.9922; 1.00 at 4:38 |
+| LA1.6 wide | 3:30 | 1.2500 | 0.9833; back to 0.9848; 1.00 at 4:35 | 0.9873; back to 0.9885; 1.00 at 4:36 | 0.9914; back to 0.9922; 1.00 at 4:37 |
+| LA1.7 ipad | 3:30 | 1.0855 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.7 phone-sideways | 3:30 | 1.2500 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.7 phone-upright | 3:30 | 1.0000 | 0.9919; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.7 wide | 3:30 | 1.2323 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.8 ipad | 3:30 | 1.0855 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.8 phone-sideways | 3:30 | 1.2500 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.8 phone-upright | 3:30 | 1.0000 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.8 wide | 3:30 | 1.2323 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.9 ipad | 3:30 | 1.0855 | 0.9833; back to 0.9848; 1.00 at 5:59 | 0.9873; back to 0.9885; 1.00 at 5:47 | 0.9914; back to 0.9922; 1.00 at 5:45 |
+| LA1.9 phone-sideways | 3:30 | 1.2500 | 0.9833; back to 0.9848; 1.00 at 6:53 | 0.9873; back to 0.9885; 1.00 at 7:13 | 0.9914; back to 0.9922; 1.00 at 6:47 |
+| LA1.9 phone-upright | 3:30 | 1.0000 | 0.9833; back to 0.9848; 1.00 at 5:49 | 0.9873; back to 0.9885; 1.00 at 5:56 | 0.9914; back to 0.9922; 1.00 at 5:53 |
+| LA1.9 wide | 3:30 | 1.2323 | 0.9833; back to 0.9848; 1.00 at 6:48 | 0.9873; back to 0.9885; 1.00 at 6:27 | 0.9914; back to 0.9922; 1.00 at 6:25 |
+| LA1.10 ipad | 5:00 | 1.0855 | 0.9728; ridden to the ring's fight only | 0.9794; ridden to the ring's fight only | 0.9860; ridden to the ring's fight only |
+| LA1.10 phone-sideways | 5:00 | 1.2500 | 0.9728; ridden to the ring's fight only | 0.9794; ridden to the ring's fight only | 0.9860; ridden to the ring's fight only |
+| LA1.10 phone-upright | 5:00 | 1.0000 | 0.9728; ridden to the ring's fight only | 0.9794; ridden to the ring's fight only | 0.9998; ridden to the ring's fight only |
+| LA1.10 wide | 5:00 | 1.2323 | 0.9728; ridden to the ring's fight only | 0.9794; ridden to the ring's fight only | 0.9860; ridden to the ring's fight only |
+
+NOT DONE: no code for B or C; no test holds a figure of this entry; rings 2 and 3 were not ridden to their own
+ticks (see the table's words); the levels of lands 2 and up were not ridden (the order names land 1).
+
 ## Dec 5, 2026, 4:05 PM MT: B ZOOM 1, THE HAND-IN: the whole run on 031e0cc6 (the join with trial/t49-rides a3db6945: the rule, the barrier's words, the door's fact); this commit is report-only over the measured sha
 
 MEASURED in dk-run (the clone with the assets whole), detached at 031e0cc6304cf13cb5b1e1ded2713bc7dfb46b83, niced,

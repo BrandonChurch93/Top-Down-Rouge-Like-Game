@@ -9,7 +9,7 @@ import behaviours from '../../../src/data/plan-tables/ENEMIES-behaviours.json';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { clipsOf, frameOf, keyAt, poseAt } from '../../../src/world/bodies/clip';
-import { FLIER_CLASS, GAITS, bodyOfPlan, cardTicks, drawnLengthL, flierClipTable, regularClipTable, stepHz } from '../../../src/world/bodies/plan';
+import { FLIER_CLASS, GAITS, bodyOfPlan, cardTicks, drawnLengthL, edgeAndShadow, flierClipTable, regularClipTable, stepHz } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { SHADOW_FRAME, regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { ClipTable } from '../../../src/world/bodies/plan';
@@ -266,5 +266,52 @@ describe('the Rookery Gargoyle\'s body', () => {
     const boar = regularBody('enemy_la1_boar_raider', 'body-la1-boar-raider');
     regularPainter(boar, frames)({ ...item, look: 'enemy_la1_boar_raider' } as WorldItem, { now: 0, picture: (name: string, x: number, y: number) => { ground.push({ name, x, y }); } } as unknown as WorldSink);
     for (const p of ground) expect(p.y).toBe(20);
+  });
+
+  // The lead's ruling of Dec 5, 2026, 1:52 PM MT, D: "The shadow of a body aloft at the strength of
+  // shot_shadow_alpha by name in place of the contact shadow: YES, red first, no new number; it holds for every
+  // Flier and for the crows." PICK (the plan gives a landing no strength of its own): between the ground and its
+  // own drawn length the strength goes evenly from the contact shadow's to the shot shadow's by the pose's lift,
+  // so the shadow does not jump the tick a Flier lands or leaves.
+  it('wears its shadow at the strength of shot_shadow_alpha while aloft, the contact shadow\'s on the ground, and between them by its lift', () => {
+    const frames: FrameBook = (name) => ({ wL: name === SHADOW_FRAME ? 1 : 2, hL: name === SHADOW_FRAME ? 1 / 2 : 1, ax: 1 / 2, ay: name === SHADOW_FRAME ? 1 / 2 : 1 });
+    const strengthOf = (painter: ReturnType<typeof regularPainter>, item: WorldItem, now: number): number => {
+      const laid: number[] = [];
+      painter(item, { now, picture: (name: string, _x: number, _y: number, _w: number, _h: number, _rot: number, _rgb: number, alpha: number) => { if (name === SHADOW_FRAME) laid.push(alpha); } } as unknown as WorldSink);
+      expect(laid.length).toBe(1);
+      return laid[0]!;
+    };
+    const aloft = settingNumber('shot_shadow_alpha'), contact = edgeAndShadow().shadowAlpha;
+    expect(aloft).not.toBe(contact);
+    const item = { kind: 'enemy', id: 5, x: 10, y: 20, size: 0, facing: 1, flags: 0, look: ROOKERY.id, form: 'regular' } as unknown as WorldItem;
+    // a Flier in flight: by its lift, whole at its own drawn length and over it (its breath lifts and sinks it by a
+    // small share of its length: the strength follows the lift under one length and never passes the shot shadow's)
+    const mix = (lift: number): number => contact + (aloft - contact) * Math.min(1, lift);
+    let whole = 0;
+    for (let now = 0; now < 240; now++) {
+      const lift = poseAt(body.clips, { id: 5 }, now).lift!;
+      const got = strengthOf(regularPainter(body, frames), item, now);
+      expect(got).toBeCloseTo(mix(lift), 12);
+      expect(got).toBeLessThanOrEqual(aloft);
+      if (lift >= 1) { whole++; expect(got).toBeCloseTo(aloft, 12); }
+    }
+    expect(whole).toBeGreaterThan(0);
+    // a Flier's death falls: at its last key it lies on the ground and wears the contact shadow times its fade
+    const dead = { ...item, deadAt: 100 } as unknown as WorldItem;
+    const last = body.clips.death.starts[body.clips.death.starts.length - 1]!;
+    const half = 100 + Math.round(last / 2);
+    const liftAt = poseAt(body.clips, { id: 5, deadAt: 100 }, half), down = poseAt(body.clips, { id: 5, deadAt: 100 }, 100 + last);
+    expect(liftAt.lift!).toBeGreaterThan(0);
+    expect(liftAt.lift!).toBeLessThan(1);
+    expect(down.lift).toBe(0);
+    const deadPainter = regularPainter(body, frames);
+    expect(strengthOf(deadPainter, dead, half)).toBeCloseTo((contact + (aloft - contact) * liftAt.lift!) * liftAt.alpha, 12);
+    expect(strengthOf(deadPainter, dead, 100 + last)).toBeCloseTo(contact * down.alpha, 12);
+    // a crow of a sweep flies level: the same strength
+    const crow = regularBody('enemy_la1_carrion_crow_swarm', 'body-la1-carrion-crow-swarm');
+    expect(strengthOf(regularPainter(crow, frames), { ...item, look: 'enemy_la1_carrion_crow_swarm' } as WorldItem, 7)).toBeCloseTo(aloft, 12);
+    // red control: a body of the ground wears the contact shadow
+    const boar = regularBody('enemy_la1_boar_raider', 'body-la1-boar-raider');
+    expect(strengthOf(regularPainter(boar, frames), { ...item, look: 'enemy_la1_boar_raider' } as WorldItem, 0)).toBeCloseTo(contact, 12);
   });
 });

@@ -8,7 +8,7 @@ import { atan2 } from '../../../src/core/math';
 import { proseNumber, settingNumber, settingNumbers, weapons as weaponRows } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import { DEG, LEFT, PERCENT, facingAngle, wrap } from '../../../src/sim/weapons/frame';
-import { checkRows, checkTolerance, crowdReads, liftMarks, rideStraight, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, forward, liftMarks, rideStraight, rowSetting, run, runWhile, still, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
 import type { Enemy } from '../../../src/sim/contract/index';
 
@@ -32,6 +32,17 @@ const gap = proseNumber('rune_stone_jump_gap_s');
 
 interface Flying { x: number; y: number; dx: number; dy: number; back: number; shot: number; extra: boolean; share: number }
 const stones = (fx: WeaponFixture) => (fx.slot.own['stones'] ?? []) as unknown as Flying[];
+/**
+ * Where a body stands `far` L ahead of the knight on his way forward (helper.ts, `forward`: the direction last
+ * ridden, to the right at a run's start; GAME-PLAN-systems.md l.92) and `side` L across it: an offset from him.
+ * The side his picture shows (rider.facing) is not read: no weapon reads it.
+ */
+const off = (fx: WeaponFixture, far: number, side = 0): [number, number] => {
+  const way = forward(fx);
+  return [way.x * far - way.y * side, way.y * far + way.x * side];
+};
+/** A stone that flies back against his way forward: it has turned. */
+const back = (fx: WeaponFixture, s: Flying): boolean => { const way = forward(fx); return s.dx * way.x + s.dy * way.y < 0; };
 const flying = (fx: WeaponFixture) => stones(fx).filter((s) => s.back < 0);
 const sum = (hits: Landed[]) => hits.reduce((s, h) => s + h.amount, 0);
 const of = (fx: WeaponFixture, e: Enemy) => fx.hits.filter((h) => h.enemyId === e.id);
@@ -71,7 +82,7 @@ const bossInReach = (r: CheckRow) => {
  */
 function line(fx: WeaponFixture, n: number, form: Enemy['form'] = 'regular', step = reach / 4): Enemy[] {
   const first = radius + radius + radius + radius;
-  return Array.from({ length: n }, (_, i) => still(fx, fx.state.rider.facing * (first + i * step), 0, form));
+  return Array.from({ length: n }, (_, i) => still(fx, ...off(fx, first + i * step), form));
 }
 
 /** The damage a second of whole cooldowns on `n` still bodies in a line; `keep` chooses the hits counted. */
@@ -168,7 +179,7 @@ describe('the Rune Stones: the fan, the bounces, the returns', () => {
     it(`${r.label}: ${shocks(r) ? 'a stone\'s hit lays a Shock charge, and the next stone\'s hit on that body spends it' : 'no Shock'}`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       const [foe] = line(fx, 1);
-      while (fx.hits.length === 0) run(fx, 1);
+      runWhile(fx, () => fx.hits.length === 0);
       expect(foe!.status['shock'] !== undefined).toBe(shocks(r));
       run(fx, fx.ctx.ticks(cooldown(r)) - fx.state.clock.tick);
       const own = of(fx, foe!).filter(isHit(r)).map((h) => h.amount);
@@ -183,11 +194,11 @@ describe('the Rune Stones: the fan, the bounces, the returns', () => {
     const [a, b] = line(fx, 1 + 1);
     // The stone turns from the first body to the second, which is gone before it comes; it flies on to the
     // box's edge and back along its own line, through the first body again and again, for its whole life.
-    while (fx.hits.length === 0) run(fx, 1);
+    runWhile(fx, () => fx.hits.length === 0);
     b!.gone = true;
     let turned = false;
     run(fx, fx.ctx.ticks(cooldown(r)) - fx.state.clock.tick, () => {
-      if (stones(fx).some((s) => Math.sign(s.dx) === -fx.state.rider.facing)) turned = true;
+      if (stones(fx).some((s) => back(fx, s))) turned = true;
     });
     expect(turned).toBe(true);
     expect(of(fx, a!).length).toBe(count(r));
@@ -198,7 +209,7 @@ describe('the Rune Stones: the fan, the bounces, the returns', () => {
     const r = rows[0]!;
     const fx = weaponFixture(ID, r.rank, r.form);
     const [foe] = line(fx, 1);
-    while (fx.hits.length <= 1) run(fx, 1);
+    runWhile(fx, () => fx.hits.length <= 1);
     foe!.gone = true;
     run(fx, fx.ctx.ticks(cooldown(r)) - fx.state.clock.tick);
     expect(fx.hits.length).toBe(1 + 1);
@@ -218,7 +229,7 @@ describe('the Rune Stones: the box, the life, the most alive', () => {
           const at = fx.state.rider.pos;
           for (const s of stones(fx).filter((x) => x.shot === 1)) {
             farthest = Math.max(farthest, Math.abs(s.x - at.x), Math.abs(s.y - at.y));
-            if (Math.sign(s.dx) === -fx.state.rider.facing) turned = true;
+            if (back(fx, s)) turned = true;
           }
         });
         expect(turned).toBe(true);
@@ -292,7 +303,7 @@ describe('the Rune Stones and the build', () => {
       fx.state.build.derived.extraCount = settingNumber('extra_projectile_cap');
       fx.state.build.derived.more['quiverHitShare'] = share;
       // So near that every stone of the widened fan meets it.
-      const foe = still(fx, fx.state.rider.facing * (radius / 2), 0);
+      const foe = still(fx, ...off(fx, radius / 2));
       run(fx, fx.ctx.ticks(cooldown(r)), liftMarks);
       unshock(fx, r, [1, share]);
       const mine = of(fx, foe);
@@ -321,7 +332,7 @@ describe('the Rune Stones and the build', () => {
     const hitBeside = (mult: number) => {
       const fx = weaponFixture(ID, r.rank, r.form);
       fx.state.build.derived.areaMult = mult;
-      const beside = still(fx, fx.state.rider.facing * (radius + radius + radius), radius * (1 + area) / 2);
+      const beside = still(fx, ...off(fx, radius + radius + radius, radius * (1 + area) / 2));
       run(fx, fx.ctx.ticks(cooldown(r)));
       return of(fx, beside).length > 0;
     };

@@ -12,7 +12,7 @@ import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { GROUND_SHAPE_LOOKS, RINGS_OF_A_TAKE, SHAPES_UNDER_THE_KNIGHT, isKnight, isShapeUnderTheKnight, riderRadius } from '../../../src/scenes/level/kinds';
+import { CHARGE_LOOK, GROUND_SHAPE_LOOKS, LANCE_LOOK, RINGS_OF_A_TAKE, SHAPES_UNDER_THE_KNIGHT, isKnight, isShapeUnderTheKnight, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -84,8 +84,8 @@ function held(list: DrawItem[], where: string): void {
 }
 
 describe('the pulse\'s circle and the breath\'s sector are listed under the knight (R124)', () => {
-  it('names the two looks of the row with their shapes, and no other', () => {
-    expect(SHAPES_UNDER_THE_KNIGHT.map(([look, shape]) => `${look} ${shape}`).sort()).toEqual([`${FROST} sector`, `${STEEL} circle`]);
+  it('names the two looks of the row with their shapes, and with them the beams of the Lance and of the Charge alone (the lead\'s order of Dec 5, 2026, 10:01 PM MT; aim-way.test.ts)', () => {
+    expect(SHAPES_UNDER_THE_KNIGHT.map(([look, shape]) => `${look} ${shape}`).sort()).toEqual([`${FROST} sector`, `${STEEL} circle`, `${LANCE_LOOK} capsule`, `${CHARGE_LOOK} capsule`].sort());
     expect(isShapeUnderTheKnight(STEEL, 'circle')).toBe(true);
     expect(isShapeUnderTheKnight(FROST, 'sector')).toBe(true);
     // The pulse's capsule is not of the row (the lead's ruling of 5:34 PM MT, point 2); nor any other look.

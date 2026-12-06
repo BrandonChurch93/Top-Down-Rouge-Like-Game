@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import type { DataId, Enemy, EnemyHit } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { makeBed } from '../driver';
-import { half, idByName, makeEliteBed, momentsOf, NEVER, runOut, start } from './bed';
+import { atWindowItself, half, idByName, makeEliteBed, momentsOf, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
 const SNAP = 'linksSnap';
@@ -193,7 +193,7 @@ describe('in the real module on LA1.1: the Captain\'s Heavy Cleave snaps the lin
   it('the Raider is linked by the Rally, the rider comes into the Cleave, and the snap is said once on the tick the module lets the Raider go', () => {
     const RALLY = 'Shield-Wall Rally, Ironclad Captain';
     const CLEAVE = 'Heavy Cleave, Ironclad Captain';
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     expect(bed.state.meta.start.level).toBe('LA1.1');
     const all = eliteCards((sec) => bed.ctx.ticks(sec), bed.data.stepHz);
     const rally = all.find((c) => c.heading === RALLY)!;

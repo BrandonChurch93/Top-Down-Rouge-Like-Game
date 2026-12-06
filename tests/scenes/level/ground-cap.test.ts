@@ -20,7 +20,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, groundAlphaMax, groundShownAt, riderRadius } from '../../../src/scenes/level/kinds';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { ANY, register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, capShownOf, ofTheCap, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 type Pixi = typeof import('pixi.js');
@@ -88,7 +88,7 @@ function bed(looks: readonly string[]) {
 
 const boxOf = (scene: { root: Container }): Container => scene.root.children[0] as Container;
 const layersOf = (scene: { root: Container }): Container[] => (boxOf(scene).children as Container[]).filter((c) => c.label === viewModule.GROUND_LAYER);
-const shown = (box: Container): Container[] => (box.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN && c.label !== viewModule.GROUND_LAYER);
+const shown = (box: Container): Container[] => (box.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN && c.label !== viewModule.GROUND_LAYER && !ofTheCap(c));
 const sprites = (nodes: Container[]): InstanceType<Pixi['Sprite']>[] => nodes.filter((c) => c instanceof pixi.Sprite) as InstanceType<Pixi['Sprite']>[];
 /** What lies over the ground where every one of the parts lies, each laid over the one before. */
 const together = (alphas: number[]): number => 1 - alphas.reduce((through, a) => through * (1 - a), 1);
@@ -115,20 +115,22 @@ describe('the cap of the ground effects over a painter\'s work: kinds over each 
     expect(layers.length).toBe(1);
     const layer = layers[0]!;
     expect(layer.visible).toBe(true);
-    // Once at the cap: one filter on the layer, its strength the data's.
-    const filters = layer.filters as unknown as InstanceType<Pixi['AlphaFilter']>[];
-    expect(filters.length).toBe(1);
-    expect(filters[0]).toBeInstanceOf(pixi.AlphaFilter);
+    // Once at the cap: the layer is drawn into the scene's one texture and that is shown by one picture
+    // right after it (ground-cap.ts), its strength the data's; no filter of the engine stands on the layer.
+    expect((layer.filters as unknown as unknown[] | null) ?? []).toEqual([]);
+    const cap = capShownOf(boxOf(scene), layer);
+    expect(cap).toBeInstanceOf(pixi.Sprite);
+    expect(cap.visible).toBe(true);
     // By the letter of the plan (game-plan/BALANCE-weapons.md l.1211, "never draw above this opacity
     // anywhere"; the lead's order of Dec 3, 2026, 4:28 PM MT: "a floor, not a round"): the layer is shown
     // at a whole number of a screen channel's steps, the greatest that is not over the cap, so that no
     // pixel rounds up over it. The next step up would pass the cap.
-    const steps = filters[0]!.alpha * CHANNEL_WHOLE;
+    const steps = cap.alpha * CHANNEL_WHOLE;
     expect(steps).toBeCloseTo(Math.round(steps), 9);
     expect(Math.round(steps)).toBeLessThanOrEqual(MOST * CHANNEL_WHOLE);
     expect(Math.round(steps) + 1).toBeGreaterThan(MOST * CHANNEL_WHOLE);
-    expect(filters[0]!.alpha).toBe(groundShownAt());
-    expect(filters[0]!.alpha).toBeLessThanOrEqual(MOST);
+    expect(cap.alpha).toBe(groundShownAt());
+    expect(cap.alpha).toBeLessThanOrEqual(MOST);
     // RED CONTROL: the cap itself, where it is no whole number of steps, is not such a strength: a screen
     // rounds it, and may round it up.
     if (!Number.isInteger(MOST * CHANNEL_WHOLE)) expect(Math.abs(MOST * CHANNEL_WHOLE - Math.round(MOST * CHANNEL_WHOLE))).toBeGreaterThan(1 / CHANNEL_WHOLE / CHANNEL_WHOLE);
@@ -173,9 +175,9 @@ describe('the cap of the ground effects over a painter\'s work: kinds over each 
     expect(together(plain.map((g) => g.alpha))).toBeGreaterThan(MOST);
     viewModule.setGroundCapped(true);
     scene.draw(dev.state, 0);
-    const filters = layer.filters as unknown as InstanceType<Pixi['AlphaFilter']>[];
-    expect(filters.length).toBe(1);
-    expect(filters[0]!.alpha).toBe(groundShownAt());
+    const cap = capShownOf(boxOf(scene), layer);
+    expect(cap.visible).toBe(true);
+    expect(cap.alpha).toBe(groundShownAt());
     const capped = shown(layer);
     expect(capped.map((g) => g.alpha)).toEqual(capped.map((_, i) => Math.min(1, STAMP[i % STAMP.length]! / MOST)));
     scene.destroy();
