@@ -25,7 +25,7 @@
 //                 one figure a moment asked;
 //   bodies        each painted body: its id, its part, its attack's card and times, its clips' lengths.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
-import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
+import { Application, Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
@@ -1579,6 +1579,39 @@ type OutlineHow = 'pair' | 'dark' | 'third' | 'none';
 const THIRD = 1 / 3;
 const PALE_SHARE: Record<OutlineHow, number> = { pair: 1, dark: 0, third: THIRD, none: 0 };
 const leveredEdges = new Map<string, Texture>();
+/**
+ * THE TWINS OF THE BAKED PARTS (twin.mjs), for the outline's measure alone: a baked part's pack holds one frame a key,
+ * its edge laid over its plain key, and the plan's measure wants the two apart (the contour is the plain key's, the ink
+ * the edge's). The still-maker packs of each baked part a twin whose key and edge are two frames again, by the sheets'
+ * own packer; the page reads those frames here, by name, beside the game's packs and never through the sheets (which
+ * hold the game's packs alone). `outlineStill` asks a twin only where a still lays a baked body's plain key without its
+ * edge, or its edge alone: the body as the game lays it is the baked frame, from the game's pack.
+ */
+const twins = new Map<string, { t: Texture; wL: number; hL: number; ax: number; ay: number }>();
+async function loadTwins(base: string): Promise<number> {
+  twins.clear();
+  for (const pack of PACKS) {
+    const said = await fetch(`${base}${pack}/pack.json`);
+    if (!said.ok) continue;
+    const json = (await said.json()) as { sheets: { file: string }[]; frames: Record<string, { sheet: number; x: number; y: number; w: number; h: number; wL: number; hL: number; ax: number; ay: number }> };
+    const sheets: Texture[] = [];
+    for (const sheet of json.sheets) {
+      const img = new Image();
+      img.src = `${base}${pack}/${sheet.file}`;
+      await img.decode();
+      sheets.push(Texture.from(img));
+    }
+    for (const [name, f] of Object.entries(json.frames)) twins.set(name, { t: new Texture({ source: sheets[f.sheet]!.source, frame: new Rectangle(f.x, f.y, f.w, f.h) }), wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
+  }
+  return twins.size;
+}
+/** The twin's frames of a baked key: its plain key and its edge, or nothing where the frame is no baked key or no twin was loaded. */
+function twinOf(name: string): { key: NonNullable<ReturnType<typeof twins.get>>; edge: NonNullable<ReturnType<typeof twins.get>> } | null {
+  const slash = name.indexOf('/');
+  if (slash < 0 || !BAKED_PARTS.has(name.slice(0, slash))) return null;
+  const key = twins.get(name), edge = twins.get(`${name.slice(0, slash)}/edge-${name.slice(slash + 1)}`);
+  return key && edge ? { key, edge } : null;
+}
 const BYTE = 255, CHANNELS = 4;
 function leveredEdge(name: string, share: number): Texture | null {
   const t = frame(name);
@@ -1695,7 +1728,39 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
   let edges = 0;
   const frames: string[] = [];
   const share = PALE_SHARE[how];
+  const lay = (t: Texture, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number, ay: number): void => {
+    const s = new Sprite(t);
+    s.anchor.set(ax, ay);
+    s.position.set(x * px, y * px);
+    s.scale.set((sx * px) / t.width, (sy * px) / t.height);
+    s.rotation = rot;
+    s.tint = tint;
+    s.alpha = alpha;
+    row.addChild(s);
+  };
   const picture = ((name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
+    // A BAKED KEY holds the body and its edge in one frame. With both asked and the edge as it lies, it is laid as the game
+    // lays it (below) and counts as a frame of the outline. With the plain key alone or the edge alone asked (a measure's
+    // stills), the twin's frame is laid at the same ground point, turned and scaled as the painter scaled the baked frame.
+    const baked = twinOf(name);
+    if (baked) {
+      const wantBody = parts.includes('b'), wantEdge = parts.includes('e') && how !== 'none';
+      if (!wantBody && !wantEdge) return;
+      if (!(wantBody && wantEdge && share === 1)) {
+        if (wantEdge && share !== 1) throw new Error(`"${name}": the lever of the pale line (${how}) is not built for a baked body: its edge is in its key`);
+        const info = frameInfo(name);
+        if (!info) throw new Error(`"${name}": the sheets hold no such frame`);
+        const fx = sx / info.wL, fy = sy / info.hL;
+        const one = wantBody ? baked.key : baked.edge;
+        lay(one.t, x, y, fx * one.wL, fy * one.hL, rot, tint, alpha, one.ax, one.ay);
+        if (wantEdge) edges++;
+        if (wantBody) frames.push(name);
+        return;
+      }
+      edges++;
+    } else if (BAKED_PARTS.has(name.slice(0, Math.max(0, name.indexOf('/')))) && twins.size === 0 && !(parts.includes('b') && parts.includes('e') && how !== 'none') && !name.includes('shadow')) {
+      throw new Error(`"${name}" is of a baked part and no twin is loaded: a still of its plain key or of its edge alone cannot be laid (twin.mjs, loadTwins)`);
+    }
     const edge = name.includes('/edge-'), shadow = name.includes('shadow');
     if (!parts.includes(edge ? 'e' : shadow ? 's' : 'b')) return;
     if (edge && how === 'none') return;
@@ -1742,7 +1807,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
