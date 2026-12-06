@@ -128,6 +128,10 @@ describe('the game\'s own build', () => {
     for (const f of files.filter(runtime)) expect(asks(f), `${f} (the bundler's own) asks for a script`).toEqual([]);
     for (const f of world) expect(asks(f).filter((a) => game.includes(a)), `${f} (the world) asks for the game's script`).toEqual([]);
     for (const f of library) expect(asks(f).filter((a) => !library.includes(a) && !runtime(a)), `${f} asks outside the library`).toEqual([]);
+    // the map of every layout to its script: one script, asked for by the game's, asking for none of the game's or the world's
+    const map = files.filter((f) => bare(f) === 'layouts');
+    expect(map).toHaveLength(1);
+    expect(asks(map[0]!).filter((a) => game.includes(a) || world.includes(a)), 'the layouts\' map asks for the game\'s script or the world\'s').toEqual([]);
     for (const f of data) expect(asks(f).filter((a) => !data.includes(a) && !runtime(a)), `${f} (lists) asks for code`).toEqual([]);
   });
 

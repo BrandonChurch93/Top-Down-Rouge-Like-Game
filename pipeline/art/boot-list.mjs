@@ -84,21 +84,24 @@ export function layoutScript(id) {
  * THE BUILD'S SCRIPTS, CUT BY THE FOLDERS' SEAMS: what vite.config.ts gives the bundler as
  * `build.rollupOptions.output` (the lend of that word, the lead's mail of Dec 6, 2026, 8:28 AM MT). Without it
  * the bundler writes one script for each file a line asks for later (3,411 layouts, one each) and one for all
- * that the game's first lines share (2,210,777 B on the T52 cut). The groups, the first that takes a file has it:
+ * that the game's first lines share (2,235,442 B on T52's joined head 797e7172). The groups, the first that takes a file has it:
  *   layouts   each layout, by `layoutScript`;
  *   library   the engine and what else comes from node_modules, kept apart by which entries ask for it (what a
- *             line asks for later stays later);
- *   layouts   src/ui/layouts.ts alone: the map of every layout to its script, the largest file of code;
- *   world     the painted world and the scenes (src/world, src/scenes);
+ *             line asks for later stays later), each part with the files it asks for (the bundler's own way:
+ *             MEASURED without it, the engine's first script asked at once for the parts that are for later);
+ *   layouts   src/ui/layouts.ts, the map of every layout to its script and the largest file of code, with the
+ *             one file of code it reads (src/ui/window-rule.ts, which reads a list alone): so the map asks for
+ *             nothing of the game's script, which asks for the map;
+ *   world     the painted world and the scenes (src/world, src/scenes), kept apart the same way: the page's own
+ *             script reads a few files of them, and a script's first line waits for every script its first
+ *             lines ask for. MEASURED with the world in one script: the page's script waited for 41 scripts of
+ *             6,899,272 B and the mark's fill stood 6.9 s at 1,000,000 bytes a second before it was watched;
  *   data      every other list (.json), kept apart as the library is, in pieces near `PIECE`.
  * What is in no group lies where the bundler lays it: the game's script (the screens and the app), the rules'.
  * WHY BY SEAMS: a script runs after the scripts its first lines ask for, so a cut is safe where the files of one
  * side never ask for the other's: a list asks for nothing, the library for the library alone, the world for
  * nothing of the screens or the app. MEASURED: a cut by size alone, across the folders, stopped the page at its
  * start ("Cannot read properties of undefined"). tests/page/boot-mark-scripts.test.ts holds the seams on the build.
- * The map alone asks for one file of the game's script (src/ui/window-rule.ts) and the game's for the map: neither
- * reads the other while it is being run (the map's own lines read nothing of it), and the page stands (MEASURED,
- * tests/page/boot-mark-check.mjs).
  * @returns {{ codeSplitting: { groups: { name: string | ((id: string) => string | null), test?: RegExp, priority: number, entriesAware?: boolean, includeDependenciesRecursively?: boolean, maxSize?: number }[] } }}
  */
 export function scripts() {
@@ -106,9 +109,9 @@ export function scripts() {
     codeSplitting: {
       groups: [
         { name: layoutScript, priority: 5 },
-        { name: 'library', test: /[\\/]node_modules[\\/]/, priority: 4, entriesAware: true, includeDependenciesRecursively: false },
-        { name: 'layouts', test: /[\\/]src[\\/]ui[\\/]layouts\.ts$/, priority: 3, includeDependenciesRecursively: false },
-        { name: 'world', test: /[\\/]src[\\/](?:world|scenes)[\\/].*\.ts$/, priority: 3, includeDependenciesRecursively: false },
+        { name: 'library', test: /[\\/]node_modules[\\/]/, priority: 4, entriesAware: true },
+        { name: 'layouts', test: /[\\/]src[\\/]ui[\\/](?:layouts|window-rule)\.ts$/, priority: 3, includeDependenciesRecursively: false },
+        { name: 'world', test: /[\\/]src[\\/](?:world|scenes)[\\/].*\.ts$/, priority: 3, entriesAware: true, includeDependenciesRecursively: false },
         { name: 'data', test: /\.json$/, priority: 1, entriesAware: true, maxSize: PIECE },
       ],
     },
