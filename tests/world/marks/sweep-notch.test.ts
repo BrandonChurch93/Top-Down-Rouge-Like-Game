@@ -17,9 +17,9 @@
 // l.137: "Every pale line is `Bright interior motion` at full strength, with the dark surround ... All of it
 // lies inside the two edge lines").
 //
-// NO NOTCH IS PAINTED TODAY (READ: no line of src/world/marks lays one), so the card's notches are built here.
+// NO ORDER NOTCH IS PAINTED TODAY (READ: no line of src/world/marks lays one), so the card's notches are built here.
 //
-// THE LAW ASKED (src/world/marks/numbers.ts, NOTCH, SWEEP.asHead, SWEEP.asFading, SWEEP.fadeOf):
+// THE LAW ASKED (src/world/marks/numbers.ts, ORDER_NOTCH, SWEEP.asHead, SWEEP.asFading, SWEEP.fadeOf):
 //   THE NOTCHES. An item whose `mark` carries, after a point where other words stand before it, the word of
 //   the notch and after a point the word of a count (one, two) wears in its TELL that many notches on its
 //   rim, the same at every share of the tell (they say an order, not a time), and none in its strike:
@@ -60,7 +60,7 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 /** The words asked, read so that a tree without them is red and not broken. */
 interface NotchWords { word: string; counts: Record<string, number>; spanDeg: number; atL: number; gapDeg: number }
-const NOTCH = (numbers as unknown as { NOTCH?: NotchWords }).NOTCH ?? { word: 'NOT-BUILT', counts: { one: 1, two: 2 }, spanDeg: 0, atL: 0, gapDeg: 0 };
+const ORDER_NOTCH = (numbers as unknown as { ORDER_NOTCH?: NotchWords }).ORDER_NOTCH ?? { word: 'NOT-BUILT', counts: { one: 1, two: 2 }, spanDeg: 0, atL: 0, gapDeg: 0 };
 const S = SWEEP as unknown as { asHead?: string; asFading?: string; fadeOf?: number };
 const HEAD = S.asHead ?? 'NOT-BUILT-HEAD';
 const FADING = S.asFading ?? 'NOT-BUILT-FADING';
@@ -84,7 +84,7 @@ const CONES: Record<string, Cone> = {
 const DISKS: Record<string, { x: number; y: number; r: number }> = { a6: { x: -0.8, y: 0.9, r: 1.4 }, large: { x: 2.2, y: -1.4, r: 2.6 } };
 
 const word = (...parts: string[]): string => parts.join('.');
-const notch = (n: 'one' | 'two'): string => word(NOTCH.word, n);
+const notch = (n: 'one' | 'two'): string => word(ORDER_NOTCH.word, n);
 
 function cone(c: Cone, t: number, mark: string | undefined, more: Record<string, unknown> = {}): WorldItem {
   return item('hazard', { look: 'sector.Heavy', form: 'tell', t, x: c.x, y: c.y, size: c.r, size2: 0, angle: c.dir, arc: c.half, ...(mark === undefined ? {} : { mark }), ...more } as Partial<WorldItem>);
@@ -124,8 +124,8 @@ const under = n.outsetL - w.dark - w.pale / 2;
 
 /** A notch's measures: its pale's breadth, its length tip to tip, the bare rim between two, all in L. */
 const cord = w.pale * FUSE.cordOfPale;
-const long = NOTCH.spanDeg * DEG * NOTCH.atL;
-const gap = NOTCH.gapDeg * DEG * NOTCH.atL;
+const long = ORDER_NOTCH.spanDeg * DEG * ORDER_NOTCH.atL;
+const gap = ORDER_NOTCH.gapDeg * DEG * ORDER_NOTCH.atL;
 /** The radius of the notches' line on a mark of the radius `r`. */
 const lineOf = (r: number): number => r + n.outsetL - FUSE.insetL;
 /** Where the notch `i` of `many` begins along the line, from the middle (L). */
@@ -163,14 +163,14 @@ function expectNotches(parts: Part[], x: number, y: number, at: number, mid: num
 
 describe('the order notches: the words', () => {
   it("the words are the painter's own, and none another's", () => {
-    expect((numbers as unknown as { NOTCH?: unknown }).NOTCH, 'numbers.ts names NOTCH').toBeDefined();
-    expect(NOTCH.word.length).toBeGreaterThan(0);
-    expect(NOTCH.word).not.toContain('.');
-    expect(NOTCH.counts['one']).toBe(1);
-    expect(NOTCH.counts['two']).toBe(2);
+    expect((numbers as unknown as { ORDER_NOTCH?: unknown }).ORDER_NOTCH, 'numbers.ts names ORDER_NOTCH').toBeDefined();
+    expect(ORDER_NOTCH.word.length).toBeGreaterThan(0);
+    expect(ORDER_NOTCH.word).not.toContain('.');
+    expect(ORDER_NOTCH.counts['one']).toBe(1);
+    expect(ORDER_NOTCH.counts['two']).toBe(2);
     expect(typeof S.asHead).toBe('string');
     expect(typeof S.asFading).toBe('string');
-    expect(new Set([NOTCH.word, FUSE.word, SWEEP.word, SWEEP.asAgainst, SWEEP.asBare, SWEEP.asFilled, SWEEP.asBeam, HEAD, FADING, ...Object.keys(NOTCH.counts)]).size).toBe(9 + Object.keys(NOTCH.counts).length);
+    expect(new Set([ORDER_NOTCH.word, FUSE.word, SWEEP.word, SWEEP.asAgainst, SWEEP.asBare, SWEEP.asFilled, SWEEP.asBeam, HEAD, FADING, ...Object.keys(ORDER_NOTCH.counts)]).size).toBe(9 + Object.keys(ORDER_NOTCH.counts).length);
     expect(HEAD).not.toContain('.');
     expect(FADING).not.toContain('.');
     expect(FADE_OF).toBeGreaterThan(0);
@@ -216,7 +216,7 @@ describe("the order notches: on a cone's rim", () => {
       it(`${name}, ${text}: on a swept cone the sweep is the sweep's own and the notches the same`, () => {
         for (const sweep of [SWEEP.word, word(SWEEP.word, SWEEP.asAgainst), word(SWEEP.word, HEAD)]) {
           for (const t of [0, 0.31, 0.5, 0.97, 1]) {
-            const both = cone(c, t, word(sweep, NOTCH.word, text));
+            const both = cone(c, t, word(sweep, ORDER_NOTCH.word, text));
             const bare = cone(c, t, sweep);
             expect(own(both, bare).map(key).sort()).toEqual(own(cone(c, t, notch(text)), cone(c, t, undefined)).map(key).sort());
             expect(own(bare, both)).toHaveLength(0);
@@ -236,7 +236,7 @@ describe("the order notches: on a cone's rim", () => {
   }
   it('a count it does not know, the word alone, a mark too small: as without the word; a number that is none never throws', () => {
     const c = CONES['a6']!;
-    for (const bad of [NOTCH.word, word(NOTCH.word, 'nine'), word(NOTCH.word, 'one', 'two'), word(SWEEP.word, NOTCH.word), word(SWEEP.word, NOTCH.word, 'nine')]) {
+    for (const bad of [ORDER_NOTCH.word, word(ORDER_NOTCH.word, 'nine'), word(ORDER_NOTCH.word, 'one', 'two'), word(SWEEP.word, ORDER_NOTCH.word), word(SWEEP.word, ORDER_NOTCH.word, 'nine')]) {
       expect(keys(cone(c, 0.4, bad)), bad).toEqual(keys(cone(c, 0.4, undefined)));
       expect(keys(disk(DISKS['a6']!, 0.4, bad)), bad).toEqual(keys(disk(DISKS['a6']!, 0.4, undefined)));
     }
@@ -248,7 +248,7 @@ describe("the order notches: on a cone's rim", () => {
       expect(() => laid(cone({ ...c, half: v }, 0.4, notch('two')))).not.toThrow();
       expect(() => laid(disk({ x: 0, y: 0, r: v }, 0.4, notch('one')))).not.toThrow();
     }
-    expect(() => laid(cone({ ...c, dir: NaN }, 0.4, word(SWEEP.word, HEAD, NOTCH.word, 'two')))).not.toThrow();
+    expect(() => laid(cone({ ...c, dir: NaN }, 0.4, word(SWEEP.word, HEAD, ORDER_NOTCH.word, 'two')))).not.toThrow();
   });
 });
 

@@ -1,4 +1,4 @@
-// THE ORDER NOTCHES (the Ashen Monarch's A6 Hung Chain; numbers.ts, NOTCH; the lead's ruling of Dec 6, 2026,
+// THE ORDER NOTCHES (the Ashen Monarch's A6 Hung Chain; numbers.ts, ORDER_NOTCH; the lead's ruling of Dec 6, 2026,
 // 4:36 AM MT: "A6 Hung Chain's cone: SWEPT, the strike's blade decides, the card's two notches kept on it").
 // ONE CHILD THAT CAN BE LEFT OUT: paint.ts asks it of a round mark's or a cone's tell whose item carries the
 // word, OVER the mark's own front and under its two edge lines, and where it says no (or where it is taken
@@ -16,7 +16,7 @@
 // cone. They say an ORDER (which of a card's marks hurts first), not a time: the same at every share of the
 // tell, with Reduce Motion too, and none in the strike. One made shape for a mark (a piece of a ring), laid
 // twice (the surround, the pale) for each notch, and four discs. It reads no clock. It never throws.
-import { FUSE, NOTCH } from './numbers';
+import { FUSE, ORDER_NOTCH } from './numbers';
 import type { Card, Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -35,10 +35,10 @@ const NONE: NotchAsk = { count: 0, rest: undefined };
 export function notchAsk(mark: string | undefined): NotchAsk {
   if (typeof mark !== 'string') return NONE;
   const parts = mark.split('.');
-  const at = parts.indexOf(NOTCH.word);
+  const at = parts.indexOf(ORDER_NOTCH.word);
   if (at < 0) return { count: 0, rest: mark };
   if (at !== parts.length - 2) return NONE;
-  const count = (NOTCH.counts as Record<string, number>)[parts[at + 1]!];
+  const count = (ORDER_NOTCH.counts as Record<string, number>)[parts[at + 1]!];
   if (typeof count !== 'number' || !(count > 0)) return NONE;
   return { count, rest: at > 0 ? parts.slice(0, at).join('.') : undefined };
 }
@@ -55,8 +55,8 @@ function runOf(card: Card, count: number, outsetL: number, w: Lines): { at: numb
   const cord = w.pale * FUSE.cordOfPale;
   const all = cord + w.surround * 2;
   const at = card.r + outsetL - FUSE.insetL;
-  const long = NOTCH.spanDeg * RAD * NOTCH.atL;
-  const gap = NOTCH.gapDeg * RAD * NOTCH.atL;
+  const long = ORDER_NOTCH.spanDeg * RAD * ORDER_NOTCH.atL;
+  const gap = ORDER_NOTCH.gapDeg * RAD * ORDER_NOTCH.atL;
   const whole = count * long + (count - 1) * gap;
   const mid = card.kind === 'wedge' ? card.dir : -TURN / 4;
   const room = card.kind === 'wedge' ? 2 * card.half * at : TURN * at;

@@ -1233,9 +1233,10 @@ export const SWEEP = {
 // THE ORDER NOTCHES (the Ashen Monarch's A6 Hung Chain; notch.ts). game-plan/ENEMIES-lords.md l.531: "One
 // Landing ring and one reverse Cone, 1.50 s ... One notch marks the disk, two the sweep" (the disk hurts
 // first, the sweep second). The lead's ruling of Dec 6, 2026, 4:36 AM MT: "A6 Hung Chain's cone: SWEPT, the
-// strike's blade decides, the card's two notches kept on it". NO NOTCH WAS PAINTED before this (READ), so the
+// strike's blade decides, the card's two notches kept on it". NO ORDER NOTCH WAS PAINTED before this (READ), so the
 // card's notches are built here. PICK (mine until ruled; a sheet to the lead first, NOTHING IS WIRED: no
-// builder writes the word):
+// builder writes the word). Its name is not NOTCH: tests/world/marks/entry.test.ts holds that numbers.ts names
+// no NOTCH (the entry mark's notch, ruled out by the lead on Dec 5, 2026, 8:19 AM MT, is another thing):
 //   `word`, `counts`: an item's `mark` that ends, after a point where other words stand before it, with the
 //     word and after a point the word of a count wears so many notches in its tell.
 //   `spanDeg`, `atL`: a notch is as long, from tip to tip, as the Landing ring's own fixture draws its rim
@@ -1259,7 +1260,7 @@ export const SWEEP = {
 // the edge stands on it)"). THE ONE CURE OFFERED, behind this word until he rules: over the last share
 // `fadeOf` of the tell (his "last tenth") the edge's pale line and its surround lose their strength evenly,
 // to none at the tell's end; the fill is as without the word. To undo: take the word and `fadeOf` out.
-export const NOTCH = {
+export const ORDER_NOTCH = {
   word: 'notch',
   counts: { one: 1, two: 2 },
   spanDeg: 22,
