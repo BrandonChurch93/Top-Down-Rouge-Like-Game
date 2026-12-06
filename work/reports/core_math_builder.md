@@ -1,5 +1,82 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 44: the four older signature names of the list each have a row of the cues that sound them, and a test holds that no name of an attack is listed as deaf without one (Dec 6, 2026; written 2:31 PM MT, the clock read)
+
+The order. The lead, 11:57 AM MT: "SOUND 43 a9089586 TAKEN as your T53 hand-in ... The two kept switches riding
+on it: a red is one line to me, green goes into your next rev, as you say. NEXT ROW: SOUND 44 as you name it
+(the moments test for the four older names, red first; Cut Loose without a cue said as a red or a question):
+YES. ElevenLabs stays at 0."
+
+Commits over a9089586: 64f3a410 (RED), 06becfb1 (GREEN), and this report. tests/sound/owed.test.ts only: no
+file of src, no file of another owner; src/data/MANIFEST.json not moved; no line of the pairing moved;
+deaf.json and owed.json unmoved. Main is 7e5612b0 as at the last hand-in (git ls-remote, read before this
+commit): nothing new to merge.
+
+WHAT IT HOLDS:
+- A new test, in every npm test: "every name of an attack that the list of the deaf holds has a row here: none
+  is listed and left unsounded". It reads tests/sound/deaf.json at every trigger whose key has the part
+  `attack` (attackBeat and hazardEnded.owner; the place of the part is read from TRIGGERS, not typed) and fails
+  with a line a name for each word that no row of SIGNATURES names. A name the tool lists tomorrow is red until
+  its cues are named.
+- SIGNATURES holds six rows where it held two. The four new ones, each name read from the rules' own file:
+  Buck the Downdraft B184 (skylord-la4.ts); Cut Loose B239 (runner-la5.ts); Cracked Step Plates B251, B252
+  (breaker-la6.ts; the name is read from crackedStepPlates().name, its constant is not exported); Slab Shard
+  B260, B590, B261 (skylord-la6.ts). The three tests of SOUND 43 now ride all six rows: a ride of a middle boss
+  sends the name, no line names it, the list holds it; each cue is a line of that boss at its body's own
+  moment and a ride asks for it; the red control strikes one cue's moments out and that line alone falls silent.
+- CUT LOOSE HAS A CUE: B239, the trace-snap, said by runner-la5.ts as a moment of the body. My line of SOUND 43
+  ("Cut Loose has no cue at all") was wrong. No red and no question comes of it.
+
+MEASURED (each run alone on this machine, niced, but where I say otherwise):
+- RED 64f3a410, 2:03:00 to 2:04:12 PM: tsc 0; tests/sound/owed.test.ts 1 failed, 9 passed (10), 53.70 s. Six
+  lines: Buck the Downdraft, Cracked Step Plates, Cut Loose, Slab Shard at attackBeat; Cracked Step Plates,
+  Slab Shard at hazardEnded.owner.
+- GREEN 06becfb1, 2:04:21 to 2:05:28 PM: tsc 0; tests/sound/owed.test.ts 10 passed (10), 52.08 s.
+- THE HANDED TREE 06becfb1, one chain 2:05:44 to 2:31:06 PM: tsc 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 24 files passed, 243 passed, 0 failed, 0 skipped,
+  407.39 s; npm run build 0; the deep file (SOUND_DEEP=1) 12 passed, 0 failed, 64 rides, 1,076.70 s (1,204
+  kinds, 782 heard, 422 deaf; 22 listed). Free disk 5.0 GB; git status clean. This report is the one file
+  that differs from the measured tree.
+- The moments, printed by the test on 06becfb1: B184 of LA4 Great Roc 2 moments on 10 rides; B239 of LA5 Draugr
+  Sled-Robber 2 on 10; B251 of LA6 Basalt Behemoth 111 on 8; B252 44 on 8; B260 of LA6 Ember Wyrm 77 on 10;
+  B590 2 on 10; B261 2 on 10. The two Warlords' as before: B236 111 on 10, B237 2 on 10, B263 12 on 8, B264
+  106 on 8.
+- THE KEPT SWITCHES on a9089586 (the T53 hand-in, main 7e5612b0 merged), SOUND_KEPT=1 SOUND_REST_KEPT=1,
+  11:54:00 AM to 1:54:58 PM: 12 passed, 0 failed, 96 rides (16 by a knight who may fall, 80 by a knight kept
+  alive, all 80 for the level's whole length), 7,255.56 s; 2,764 kinds, 1,724 heard, 1,040 deaf; 22 listed.
+  GREEN, as owed to the lead. NOT ALONE: two probes of mine rode beside it (1:01:19 to 1:02:13 PM and 1:02:36
+  to 1:02:40 PM): its counts stand, its time is no measure.
+
+NOT RUN:
+- The whole npm test (the lead's rule: no owner runs it before handing in).
+- SOUND_KEPT=1 and SOUND_REST_KEPT=1 on 06becfb1: this rev moves no line of the pairing and no word of the
+  list (the lead's rule rides them at a rev that moves one). SOUND_REST=1 on any head since the merge of main
+  7e5612b0.
+
+STATED (read or probed, no test holds it):
+- The answer on B137 (mailed 1:03 PM): a script of mine over the data's lines counted 83 loops; B137 is the
+  only one that starts at a tell and ends at a lock of the same attack; a probe on main (526 boss rides, 72,399
+  ticks) found B038 and B384 started and ended on one tick four times each. No row was made of it (the lead,
+  1:04 PM: taken as STATED).
+UNKNOWN:
+- Which levels send the four names (the tool prints counts a ride, not the words a ride).
+- Whether a knight in a browser hears these cues: the engine is constructed nowhere in src (the apps builder's
+  row), and no file is played (ElevenLabs is 0).
+
+PICKS: one new, 50 lines by grep on 06becfb1 (src/sound, tests/sound), 49 before.
+- tests/sound/owed.test.ts, at SIGNATURES: the cues of each of the four older names are every moment its own
+  file says by a cue's code (the lead's ruling of 8:16 AM names cues for the two Warlords only;
+  game-plan/sound/cues.tsv l.496, l.551, l.563, l.564, l.572, l.573, l.892). To undo: a row's list.
+
+NOT DONE:
+- SOUND 45, the next row (the lead, 1:04 PM): B137, the Mosquito Queen's buzz, starts at her entry and returns
+  at the strike of the Swoop and of the Cross Swoop, red first with her lock and tell on one tick; a standing
+  test over every ride that no end of a loop finds nothing and is followed by its start on that tick. The three
+  start lines go to the data builder as his row. 9338cc8b (the lock's sender) is not on a head I hold: not ridden.
+- O362's last part: a second seed; the rider who keeps away, kept alive.
+- O361: B247 and B668 wait on the scene. The Level Up cue (R007) waits for Brandon's letter.
+- sound_skipped_fade_ms is read by nothing. The gate has no SOUND_DEEP step.
+
 ## SOUND 43, for T53, on the merge of the landed main 7e5612b0: the two Warlords' signature names are listed as deaf by the sounds' own tool, and a test holds that their bodies' moments sound them (Dec 6, 2026; written 11:53 AM MT, the clock read)
 
 The order. The lead, 8:16 AM MT, on my question of the T52 cut: "YOUR PICK: the two Warlords' signature names
