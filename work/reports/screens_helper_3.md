@@ -2,6 +2,39 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE WORDS OF THE TOP STRIP STAND CENTRED (T50; agent/screens-3-strip, over the plate's 122dc59d and main 054cb0ea; Dec 5, 2026)
+
+The lead's order of 10:01 PM MT on Brandon's word of 9:31 PM after playing ("Your level, how many kills you have, and so on. Pretty much everything is misaligned inside of its container"): every word of the run's top strip stands centred both ways in the clear room of its plate, by its ink, at every length of its value, in the four windows at the three Text sizes; the coin and the skull centred up and down; no box of a seal, an icon or a plate moved without the lead's word. Sheets looked at by the lead at 10:32 PM; the five picks stand; question 1 KEEP, question 2 LEAVE for T50.
+
+WHAT THE SHA HOLDS, a line a thing:
+- `src/ui/strip-words.ts` (new): `STRIP_KEYS` (the keys of the strip: `run.hud.`), `stripWords(file, clearOf)`: a copy of the file in which each one-line word of the strip has the clear room of its plate for its box, `align` centre and the mark `ink`; `wordInk(text, sizePx, weight)` (where the ink of the word's first and last letters stands in their advance and how high its capitals and figures are, from the table); `inkPlace(room, ink, letters, baseline, fit)` (the place of the word's canvas so that the middle of its ink is the middle of the room, on a whole pixel).
+- THE ROOM: rows = the plate's; right = the plate's inner right edge (the register's `clear_from` of the piece at its drawn scale; `clearOf` in `src/ui/kit-register.ts`); left = the greater of the plate's inner left edge, the end of a seal or icon laid on the plate before the word plus the file's own gap (the word's carried left edge), and the right end of a plate laid over this one's head (the level plate over the health bar). A word with no plate (the clock) keeps its own box. The waiting count stands on the seal: its room is the seal's box.
+- THE ICON: a seal or icon before a word on its plate has its box's middle at the plate's middle up and down (it was 0.25 pt above on the upright phone alone; the lead: KEEP).
+- `src/ui/compose.ts`: one step after `platedWords`: `stripWords`; a marked word's text item carries `ink: true`. `src/ui/paint.ts`: in `word()` a marked word is placed by `inkPlace`; `wordPlace` and `lineBox` are as they were (a word with no table or no baseline falls back to `wordPlace`).
+- `src/ui/face-ink.json` (made, not typed): the left and right bearings of every ASCII letter of the face in em at the weights the game draws, with the register's features (lining tabular figures), the height of its capitals and figures, its rise and fall; by `tests/ui/fit/face-ink.py` from `public/assets/ui/fonts/Vollkorn-wght.ttf` (`--check` proves the file on hand is what the font gives).
+- `tests/ui/strip-centred.test.ts` (4 tests, each with its own limit `STRIP_MS` 240,000 ms): the 48 carried files of the HUD (4 states, 4 windows, 3 Text sizes) read twice (at the start of a ride through `createCore` and `bindHud`; as carried, the record's longest values); across, up and down, and the icons, to half a device pixel OF THE SUMS (the painter's own `lineBox`, the face's line as the browser counts it, the table's widths and the ink table); the room is worked out in the test on its own.
+- No line of CARRY.json, MANIFEST.json or a carried layout moved. No number of the game and no English typed.
+
+THE WORDS OF THE FOUR STATES (hud_wave, hud_chest_arrow, hud_guide_arrows_off, hud_levelups_waiting): level (on plate.level), health (on bar.health.track), clock (no plate), gold and kills (on pill.dark.plain) in all four; the waiting count (on the seal) in the fourth. Not of the strip, and for the lead's list of 10:20 PM: the boss's name (plate.boss_name) and phase tag.
+
+RED FIRST: 83127b624: 3 of 4 red (414 faults across, 492 up and down, 48 icons). Green at 53c7d887.
+
+MEASURED (on 53c7d887e6bcdf95fc71185db88609d656934ff6, niced, each alone on the machine):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/ui tests/app`, 10:31:50 to 10:43:23 PM MT: 244 files passed of 244; 3,137 tests passed, 1 expected fail, 2 skipped, 0 failed.
+- `npm run build`: exit 0.
+- `node tests/app/page-check.mjs` on that build: the first run, 10:43:53 PM, wrote 528 PASS and 0 FAIL through its section `list` and into `fault` (wide), then STOOD STILL: no line from 11:04:59 PM, at the tap case of `fault`; killed at 11:26 PM (22 minutes still; no time limit of the script had spoken). Run again ALONE, the sections it had not ended, one after another: `only=fault` 11:26:32 to 11:33:11 PM, 84 PASS, 0 FAIL, exit 0 (the tap case with them); `only=review` 31 PASS, exit 0; `only=turn` 2 PASS, exit 0; `only=net` 36 PASS, exit 0 (11:33:16 to 11:41:37 PM). So: every section passed, 0 FAIL in all; NOT one whole run from end to end. The stall is not explained (UNKNOWN; not met again in the section alone).
+- `python3 tests/ui/fit/face-ink.py --check`: the file on hand is what the font file gives.
+- NOT RUN by me: the whole `npm test` (the lead: the trial's, for this row).
+
+STATED (my pixel probe of the stills of the built page; no test holds it): before, on the upright phone a counter's 0 stood 61 px left of the middle of its room and 7 px HIGH (wide: 49.5 left, 3.5 high); Level 1 14.7 px left and 7.5 high (wide 13.5, 2). After: 0 to 0.5 px both ways. The words stood left and a little high, not low. The comma of 99,999 hangs under the digits: the face's.
+
+SHEETS (mailed 10:31 PM, made by out/work/strip-sheets.py, which proves each before/after pair differs; from the built pages of c929a40bd and 53c7d887; not committed): the four windows at 100 percent (start, late, level-ups waiting; before over after), the upright phone at 300 percent (start, late), a 400 percent crop of the two counters.
+
+PICKS (5): (1) the rule in compose and the painter, no line of CARRY.json (the lead's (c)); (2) the room from the register's `clear_from`, the icon's end and the file's gap (the lead's (a), (b)); (3) health's room from the level plate's point to the bar's inner right end; (4) the ink table made from the font file; (5) the boss's name and phase tag are not of the strip.
+
+NOT DONE: the late stills hold health 100 / 100 and clock 00:00 (level, gold, kills set long); Text 125 and 150 on a still (the test reads them); a count of five digits (O1688's finding test, next); the skull's ink to the coin's height in its box (the lead: a row for the round after); the real card UNKNOWN (SwiftShader only).
+
 ## THE TWO-LINE WARNING PLATE (T50; agent/screens-3-plate, over main bb9f84f1 with 59630958 merged; Dec 5, 2026)
 
 The lead's orders of 7:55 PM MT (the row: the kit builder makes the taller plate and names its rooms in the record; I bind it in src/ui/compose.ts and line-break.ts, red first) and 8:05 PM MT (the three picks stand: under four fifths is judged in the file the fight is shown in; one clear room for the name in a window on both plates; the kit's record names the name's room, the kind word's room and the four studs' boxes for both plates and my test reads the studs by name; the break rule is built and judged by eye on stills).
