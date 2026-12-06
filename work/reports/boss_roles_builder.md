@@ -200,6 +200,15 @@ list, the build, the replay, the whole `npm test`, Chromium, the page check.
 Runner, the Marksman and the Warlord (no caller); a death in a beat's tell on the roles other than the
 Skylord (NOT TESTED); ground that stays, laid with a tell of no length (UNKNOWN whether any is built).
 
+**ON THE ROW "A DEATH IN A BEAT'S TELL ON A ROLE OTHER THAN THE SKYLORD"** (written 7:59 AM MT; mailed to the
+lead as a correction of my T52 CUT mail, where I had picked it as the next row). STATED, by reading main
+fe55e8f6, not measured on the three roles: the frame takes the key off on the death tick for every role
+(`src/sim/boss/index.ts`, `clearMade`, `delete fight.entryMarks`, reached at the death after the role's
+`died`, and at the Runner's leave); the boss agent's `tests/sim/boss/entry-marks.test.ts` holds that line on
+a giant's death. No key can stand in a beat of the Bombardier, the Runner or the Marksman today: no
+signature asks `marks: true` there. I build no test on it: it would need a made-up signature and would hold
+the boss agent's line a second time. The row stays as J2b wrote it: the first caller owes the red test.
+
 ## J2b: THE WARLORD'S CALL TO ARMS WRITES `BossFight.entryMarks`; a child over the T51 hand-in (Dec 6, 2026, 5:26 AM MT)
 
 Signed J2b. The lead's mail of 4:58 AM MT (the second cut: ONE sha over the hand-in 65f9c996, red first).
