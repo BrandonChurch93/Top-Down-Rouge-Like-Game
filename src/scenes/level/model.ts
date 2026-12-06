@@ -660,7 +660,9 @@ export class SceneModel {
   private readonly auraBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
   /** The auras of this picture that stand about the body that made them, two numbers each: the hazard's id, its maker's (hazard, auraBegins). */
   private readonly auras: number[] = [];
-  private readonly beforeSolid: { dead: boolean; blast?: true; at: number; solid: number }[] = [];
+  private readonly beforeSolid: { dead: boolean; blast?: true; ash?: true; at: number; solid: number }[] = [];
+  /** The tick of the last clearing of the field the rules said (the event fieldCleared); -1: none. */
+  private fieldClearedAt = -1;
   private readonly markOutset = markOutsetL();
   /** The share a standing solid's part over its foot is seen through at: behind it a mark or a body, and the knight. */
   private readonly seenThrough = solidSeenThroughShare();
@@ -921,6 +923,7 @@ export class SceneModel {
     this.nextEffectId = 1;
     this.flashAt.clear();
     this.moments.reset();
+    this.fieldClearedAt = -1;
     this.props.reset();
     this.brokenProps.reset();
     this.goneBarriers.reset();
@@ -1262,6 +1265,31 @@ export class SceneModel {
       const blast = d.blast;
       if (blast) this.moments.blasted(d.enemyId, d.tick, d.pos.x, d.pos.y, blast.strikeUntil, blast.recoverUntil);
     }
+    // THE CROWD CLEARED AT A BOSS'S WARNING (the lead's row of Dec 6, 2026, 2:14 PM MT; game-plan/
+    // ENEMIES-bosses.md l.67: "every ordinary enemy on the screen dies at once ... each crumples and fades to
+    // grey ash in 0.4 s"): on the tick the rules say the clearing (the event fieldCleared), every body the
+    // state's records say left on that tick with no credit is kept for the ash's time (bodies.ts, AshBody),
+    // before the look below forgets it. Not an elite (the clearing takes none: one that left on that tick
+    // withdrew), not a body of another owner (a boss's helper, a part), not one that perished at its own
+    // blast (it is kept for its card, above).
+    // PICK (the record says no way of leaving: src/sim/contract/types.ts, Departure, holds no word that
+    // tells a body cleared ON the screen, which leaves its gems and turns to ash, from one cleared OFF it,
+    // which leaves nothing, nor from a far removal on the same tick; a NEED of the contract, in the report):
+    // the scene asks the rules' own question of the clearing again (src/sim/boss/index.ts, onScreen: the
+    // body's place nearer the view's middle than half the view and its radius, on each axis), with the
+    // state's view as it stands after the step and the radius the body had at the last tick the scene saw
+    // it alive. The rider's module moves the view before the boss's module clears (MODULE_NAMES), so the
+    // two read one view. To undo: read the record's own word once it has one.
+    if (this.fieldClearedAt === now) {
+      const v = state.view;
+      for (const d of state.departed) {
+        if (d.tick !== now || d.credit || d.owner !== 'enemies' || d.blast !== undefined || ELITE_FORMS.includes(d.form)) continue;
+        const r = this.moments.radiusOf(d.enemyId);
+        if (r === undefined) continue;
+        if (!(Math.abs(d.pos.x - v.x) < v.w / 2 + r && Math.abs(d.pos.y - v.y) < v.h / 2 + r)) continue;
+        this.moments.cleared(d.enemyId, d.tick, d.pos.x, d.pos.y);
+      }
+    }
     // A boss's part that left with its killed boss (T51; bodies.ts, partsFell): kept as a dead body by the
     // frame's record of its leaving, on the step of the kill, before the look below forgets the part.
     this.moments.partsFell(state.departed);
@@ -1561,6 +1589,12 @@ export class SceneModel {
       case 'ringFell':
       case 'bossKilled':
         if (this.ringSeen && this.ringSeen.id === e.fight && this.ringDiedAt < 0) this.ringDiedAt = e.tick;
+        break;
+      // The field's clearing at a boss's warning (src/sim/boss/index.ts, clearField; a lord's the same,
+      // src/sim/boss/lords/frame.ts): the tick is kept, and the bodies it took are read from the state's
+      // records of that tick (tick, below).
+      case 'fieldCleared':
+        this.fieldClearedAt = e.tick;
         break;
       case 'enemyKilled': {
         const body = enemyById(state, e.id);
@@ -3400,6 +3434,37 @@ export class SceneModel {
       if (solid >= 0) beforeSolid.push({ dead: false, blast: true, at: k, solid });
       else layBlast(b);
     }
+    // The bodies the field's clearing took at a boss's warning (bodies.ts, AshBody; ENEMIES-bosses.md l.67):
+    // each at the place it left, as itself and as it stood (no `deadAt`: "They do not use their element
+    // deaths"), with the share of the ash's time run (DrawItem.ash): the scene crumples, thins and greys
+    // what is laid for it (table.ts, ashBy).
+    // PICKS (the row, "the scene keeps the picture of each cleared body 0.4 s, crumpling and fading to
+    // grey", names no place in the order and no body without a painter):
+    //  - laid with the dead, after them and after the blasts, under every living body, and on the dead's
+    //    side of a standing solid: the boss that enters walks over the ash. To undo: lay it by its y;
+    //  - a stand-in's body too (the dead of a stand-in are a burst; a cleared body has none): the crowd
+    //    of a dev page crumples as a painted one does. To undo: the lookFor of the dead, here.
+    //  - no mark of health and no status mark is listed for it: it is in no list of the state.
+    const layAsh = (b: AshBody): void => {
+      const it = this.item('enemy', b.id, b.x, b.y, b.radius);
+      it.look = bodyLook(b.body).id;
+      it.form = b.form;
+      it.facing = b.facing;
+      it.speed = 0;
+      it.since = b.since;
+      it.hitAt = b.hitAt;
+      it.ash = clamp01((now + a - b.at) / (b.until - b.at));
+      it.flags |= this.veteranBit(state, b.form);
+      it.picture = this.pictureOf(state, b.form, b.id, fight);
+    };
+    const ashBodies = this.moments.ashes;
+    for (let k = 0; k < ashBodies.length; k++) {
+      const b = ashBodies[k]!;
+      if (now + a >= b.until || !seen(b.x, b.y, b.radius)) continue;
+      const solid = this.solidBehind(b.x, b.y, b.radius, b.air);
+      if (solid >= 0) beforeSolid.push({ dead: false, ash: true, at: k, solid });
+      else layAsh(b);
+    }
     // Lays the standing solid at the place `k` of their order, and after it the dead and the goings before it.
     const layStanding = (k: number): void => {
       const st = standing[k]!;
@@ -3415,6 +3480,7 @@ export class SceneModel {
         if (b.solid !== k) continue;
         if (b.dead) layDead(deadBodies[b.at]!);
         else if (b.blast === true) layBlast(blastBodies[b.at]!);
+        else if (b.ash === true) layAsh(ashBodies[b.at]!);
         else layGoing(this.goings[b.at]!);
       }
     };

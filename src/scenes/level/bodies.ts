@@ -436,6 +436,26 @@ export class BodyMoments {
     return kept;
   }
 
+  /**
+   * The body `id` was taken by the field's clearing at `tick`, at `x`, `y`: kept for the ash's time. Called
+   * before this tick's look (tick, below), while the body's memo still stands. Nothing is kept of a body the
+   * scene never saw alive, and a record read a second time keeps nothing more.
+   */
+  cleared(id: number, tick: number, x: number, y: number): AshBody | null {
+    const m = this.memo.get(id);
+    if (!m || m.body === '' || m.facing === 0) return null;
+    for (const a of this.ashes) if (a.id === id) return null;
+    const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
+    this.ashes.push(kept);
+    return kept;
+  }
+
+  /** The radius of the body `id` at the last tick the scene saw it alive; undefined where it never did. */
+  radiusOf(id: number): number | undefined {
+    const m = this.memo.get(id);
+    return m && m.body !== '' ? m.radius : undefined;
+  }
+
   /** A hit of the body that no guard halved, at `tick`. */
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
@@ -613,6 +633,9 @@ export class BodyMoments {
     kept = 0;
     for (const b of this.blasts) if (now < b.recoverUntil) this.blasts[kept++] = b;
     this.blasts.length = kept;
+    kept = 0;
+    for (const a of this.ashes) if (now < a.until) this.ashes[kept++] = a;
+    this.ashes.length = kept;
   }
 
   /** The side the body looks to at the state's tick; 0 where this tick was not shown to the scene. */

@@ -10,7 +10,7 @@
 // plan's neutral pale (neutral_cue_inner_rgb), every place is read from the made state, and what a part
 // becomes is computed from the share the item says.
 import { afterEach, describe, expect, it } from 'vitest';
-import { proseNumber, settingWord } from '../../../src/data/index';
+import { proseNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { onScreen } from '../../../src/sim/boss/index';
 import { ZOOM_NONE, buildData, fieldZoomStart, firstRideStart, ticksOf } from '../../../src/sim/contract/index';
 import type { Departure, Enemy, SimEvent, State } from '../../../src/sim/contract/index';
@@ -19,11 +19,15 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { ELITE_FORMS, ashColour, bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { buildModules, createSim } from '../../../src/sim/index';
 import { layItem } from '../../../src/scenes/level/table';
 import type { PictureSink } from '../../../src/scenes/level/table';
 import { register, unregister } from '../../../src/world/index';
+import { BED_SEEDS, EveryTickRider, data, start } from '../../sim/integration/bed';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 
+/** The ride's own limit, in milliseconds: it rides the real loop to a boss's warning. */
+const RIDE_MS = 240_000;
 /** A test's own limit: a demo state and a list, nothing rides the loop. */
 const TEST_MS = 60_000;
 const DATA = buildData();
@@ -234,3 +238,75 @@ describe('a body the field\'s clearing took is kept as itself for the ash\'s tim
     });
   }, TEST_MS);
 });
+
+describe('the real rules\' clearing, ridden: the scene keeps an ash of every body the rules say they left on the screen, and of no other', () => {
+  it('on the first level, to its first boss\'s warning: on the tick of fieldCleared as many ashes as the event\'s own count of bodies left on the screen, fewer than it took off; each is in the picture for the ash\'s time with its share run, and then none', () => {
+    // PLAINLY: the real loop with every real module and the integration bed's rider. THE TEST'S HAND, and
+    // nothing else: the knight's health is filled before each tick, and the wave's clock is put before the
+    // level's first fight by the director's own quiet before a boss (ev_boss_clear_s), so that a crowd
+    // stands on the field at the warning and the ride is short. The view is the data's own.
+    const level = start.level;
+    const row = data.level(level);
+    const seed = BED_SEEDS[0];
+    const sim = createSim({ ...start, firstRun: false }, seed, 'computer', buildModules());
+    const state: State = sim.state;
+    state.clock.wave = Math.max(0, ticksOf(row.fights[0]!.atS) - ticksOf(settingNumber('ev_boss_clear_s')));
+    const rider = new EveryTickRider(seed);
+    const model = new SceneModel();
+    const cap = 2 * ticksOf(row.lengthS);
+    const ashesIn = (alpha: number): DrawItem[] => copy(model.list(state, alpha)).filter((it) => it.kind === 'enemy' && it.ash !== undefined);
+    let steps = 0;
+    let at = -1;
+    let left = 0;
+    let removed = 0;
+    let ids: number[] = [];
+    let after = 0;
+    while (state.run.end === null && steps < cap && after <= ASH_TICKS) {
+      state.rider.hp = state.rider.maxHp;
+      const events = sim.step(rider.inputs(state)).events;
+      steps += 1;
+      model.tick(state, events);
+      const now = state.clock.tick;
+      if (at < 0) {
+        const said = events.find((e) => e.type === 'fieldCleared');
+        if (!said || said.type !== 'fieldCleared') {
+          expect(ashesIn(0).length, `tick ${now}: no clearing, no ash`).toBe(0);
+          continue;
+        }
+        at = now;
+        left = said.left;
+        removed = said.removed;
+        ids = model.ashes().map((a) => a.id);
+        // The rules' own count of the bodies left on the screen, and the records of this tick.
+        expect(ids.length, 'as many ashes as the rules left bodies on the screen').toBe(left);
+        const records = state.departed.filter((d) => d.tick === now && !d.credit);
+        for (const id of ids) {
+          const d = records.find((r) => r.enemyId === id);
+          expect(d, `ash ${id}: a record of this tick`).toBeDefined();
+          const kept = model.ashes().find((a) => a.id === id)!;
+          expect([kept.x, kept.y]).toEqual([d!.pos.x, d!.pos.y]);
+          expect(state.enemies.some((e) => e.id === id && !e.gone), `ash ${id}: no longer a living body`).toBe(false);
+        }
+      }
+      if (now - at === after) {
+        // One tick of the world on from the last look (an overlay may hold the clock: then the same picture again).
+        for (const alpha of ALPHAS) {
+          const got = ashesIn(alpha);
+          const what = `tick ${now}, ${after} of the ash, alpha ${alpha}`;
+          if (after + alpha >= ASH_TICKS) expect(got.length, `${what}: the ash's time is over`).toBe(0);
+          else {
+            expect(got.map((it) => it.id).sort((p, q) => p - q), `${what}: every ash in the picture`).toEqual([...ids].sort((p, q) => p - q));
+            for (const it of got) expect(it.ash, what).toBeCloseTo((after + alpha) / ASH_TICKS, 12);
+          }
+        }
+        after += 1;
+      }
+    }
+    console.log(`cleared-ash: ${level}, ${steps} steps, the clearing at tick ${at}: ${removed} bodies taken off, ${left} left on the screen, ${ids.length} ashes kept for ${ASH_TICKS} ticks`);
+    expect(at, 'the ride reached a clearing').toBeGreaterThanOrEqual(0);
+    expect(left, 'a crowd stood on the screen').toBeGreaterThan(0);
+    expect(removed, 'and bodies off it, which leave no ash').toBeGreaterThan(left);
+    expect(after, 'the ash was followed to its end').toBe(ASH_TICKS + 1);
+  }, RIDE_MS);
+});
+
