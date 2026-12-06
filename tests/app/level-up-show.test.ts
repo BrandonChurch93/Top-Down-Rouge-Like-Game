@@ -184,6 +184,41 @@ describe('the Level Up moment\'s paint, laid in the four Containers', () => {
     levelUpShow(layers, frame({ parts: { pipBreath: null } }));
     expect(levelUpShown(layers).pip).toBeNull();
   });
+  // The apps builder, Dec 6, 2026, 12:43 PM MT: "YES to your pick: `pips?: readonly Rect[]` (every card's newest pip, in visible
+  // order), all in the one Container behind the pips; `pip` stays as the first of them, so a reader of one is not broken."
+  it('EVERY CARD\'S NEWEST PIP: where `pips` is told, each has its halo, in the one mesh, in the order told; `pip` alone where it is not', () => {
+    const layers = layersOf();
+    const boxes = [PIP, rect(600, 700, 16, 16), rect(200, 704, 20, 20)];
+    levelUpShow(layers, { ...frame(), pips: boxes });
+    const each = boxes.map((b) => levelUpPip(PARTS.pipBreath, { x: b.x + b.width / 2, y: b.y + b.height / 2, size: b.width }, 'on')!);
+    const got = levelUpShown(layers).pip!;
+    expect(got.positions).toEqual(each.flatMap((l) => l.positions));
+    expect(got.strength).toEqual(each.flatMap((l) => l.strength));
+    expect(got.pale).toEqual(each.flatMap((l) => l.pale));
+    let before = 0;
+    const indices: number[] = [];
+    for (const l of each) { indices.push(...l.indices.map((v) => v + before)); before += l.strength.length; }
+    expect(got.indices).toEqual(indices);
+    expect(meshes(layers.behindPip)).toHaveLength(1);
+    // none told: the one `pip`; an empty list: none
+    levelUpShow(layers, frame());
+    same(levelUpShown(layers).pip, each[0]!);
+    levelUpShow(layers, { ...frame(), pips: [] });
+    expect(levelUpShown(layers).pip).toBeNull();
+  });
+  // The apps builder, the same mail: "NOT YET in my seam: `raysTurn` and `pipBreath` ... Until then your structural read finds them
+  // absent: treat absent as null."
+  it('a frame of a seam that does not carry the two shares that go round: absent is null (the rays stand as they are dealt, no halo)', () => {
+    const layers = layersOf();
+    const { raysTurn: _t, pipBreath: _b, ...older } = PARTS;
+    const f = frame();
+    levelUpShow(layers, { ...f, moment: { ...f.moment, parts: older } });
+    const got = levelUpShown(layers);
+    expect(got.pip).toBeNull();
+    const stage = f.moment.stage.words!;
+    same(got.rays, levelUpRays('turning', null, raysLight({ light: f.words!.light, fall: stage.fall }), atRestSize(f.words!.box, stage.scale)));
+    for (const v of got.rays!.positions) expect(Number.isFinite(v)).toBe(true);
+  });
   it('FLASHING reduced or off (rule 14): every part takes its calm form; the sweep is a steady highlight; a word that is not the setting\'s throws', () => {
     expect(ON).toBe('on');
     expect(CALM.length).toBeGreaterThan(0);

@@ -133,6 +133,13 @@ describe('the ring: a wave of light out from the knight', () => {
 });
 
 describe('the sparks: struck at the strike of the words (addendum 044: "the sparks share 0 is the strike")', () => {
+  // The bound of 10:18 AM, kept by the ruling of 11:42 AM: "nothing brighter than the words LEVEL UP". MEASURED on the stills of the film
+  // (assets-src/fx-levelup/film_check.py, the computer, step 18): where sparks cross, the paint adds a third more than one spark alone does
+  // (212 of 255 against 159), and one spark at its whole is already about as bright as the letters' brightest pixel (181). So a spark's
+  // strongest corner leaves room for a half spark more: one and a half of it stays within the paint's whole.
+  it('"nothing brighter than the words LEVEL UP": a spark and a half are within the paint\'s whole', () => {
+    expect(LEVEL_UP.sparks.light * 1.5).toBeLessThanOrEqual(1);
+  });
   const N = 40;
   const VERTS = 7;
   const heads = (l: Lights): [number, number][] => Array.from({ length: l.strength.length / VERTS }, (_, k) => [l.positions[2 * VERTS * k]!, l.positions[2 * VERTS * k + 1]!] as [number, number]);
