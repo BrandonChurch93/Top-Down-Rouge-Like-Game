@@ -6180,6 +6180,10 @@
         75,
         28
       ],
+      "face_inset": [
+        42,
+        41
+      ],
       "from": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
       "asked_by": [],
       "awaited_by": [
