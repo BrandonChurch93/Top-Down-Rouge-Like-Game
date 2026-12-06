@@ -26,12 +26,25 @@
 //                    with the base tile laid at TILE_L times the data's start of the view (...-dense-whole,
 //                    -dense-bare), for the sheet of assets-src/floor-la1/proof_dense.py; then the whole once
 //                    more, which must be the still to the byte.
+//   --offer <folder> AN OFFER FOR A SHEET (assets-src/floor-la1/offer_pieces.py, offer_base.py): assets-src/ as it is
+//                    but for the files of the offer's part found in <folder> (a folder under out/: its PNGs, and its
+//                    part.json where it brings frames more), laid under out/ by links and packed by the game's own
+//                    packer into <folder>-pack; the door is entered with that pack. No file of the game is changed.
+//                    FACTS names the offer.
+//   --packed         the packs as the run before left them under out/ (the game's files' and the offer's): nothing
+//                    is packed again; for one sheet's further windows and views on the one tree.
+//   --paving         THE PAVING LAID ANOTHER WAY, for the sheet of assets-src/floor-la1/proof_paving.py (courtyard.ts,
+//                    pngPaving; the ways: paving-ways.ts): the same state drawn, whole and as the bare field, with the
+//                    paving of each way in the paving's place: today (the page's copy of the game's sum: its whole
+//                    must be the game's still to the byte), yards and, with an --offer that holds pieces, pieces and
+//                    joined (every group as all of its pieces: the bare field alone, for the measure of their place).
+//                    Then the whole once more, which must be the still to the byte.
 // It packs assets-src/ into out/work/floors/assets/ first (never public/assets/). The stills go to
 // out/work/floors/courtyard/ (git ignores it), with FACTS.json: each file's sha256 and what it holds. For each
 // window: the level on its stand-ins (no pack), then through the door.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -58,9 +71,50 @@ const PAGE = '/tests/world/floors/dev/courtyard.html';
 /** The parts the crowd's still is drawn in besides the whole (courtyard-ride.ts, PARTS). */
 const PARTS = ['bare', 'pillars', 'higher', 'lower'];
 
-const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--out', PACK_OUT], { cwd: ROOT, encoding: 'utf8' });
-process.stdout.write(packed.stdout.split('\n').slice(-2).join('\n'));
-if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
+/** --packed: the packs as the run before left them under out/ (the offer's too): nothing is packed again. For a second window or view of ONE sheet on ONE tree; FACTS says so. */
+const KEPT = Boolean(a.packed);
+if (KEPT && !existsSync(at(PACK_OUT))) { console.error(`courtyard still: --packed, but there is no ${PACK_OUT}`); process.exit(1); }
+if (!KEPT) {
+  const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--out', PACK_OUT], { cwd: ROOT, encoding: 'utf8' });
+  process.stdout.write(packed.stdout.split('\n').slice(-2).join('\n'));
+  if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
+}
+const offer = typeof a.offer === 'string' ? a.offer.replace(/\/$/, '') : null;
+let offered = null;
+if (offer !== null) {
+  if (!offer.startsWith('out/') || !existsSync(at(`${offer}/offer.json`))) { console.error('courtyard still: --offer names a folder under out/ that an offer script wrote (offer.json)'); process.exit(1); }
+  offered = JSON.parse(readFileSync(at(`${offer}/offer.json`), 'utf8'));
+  const part = offered.part;
+  if (typeof part !== 'string' || !existsSync(at(`assets-src/${part}/part.json`))) { console.error(`courtyard still: --offer: there is no part assets-src/${part}`); process.exit(1); }
+  const SRC = `${offer}-src`;
+  if (KEPT && !existsSync(at(`${offer}-pack`))) { console.error(`courtyard still: --packed, but there is no ${offer}-pack`); process.exit(1); }
+  if (!KEPT) {
+  rmSync(at(SRC), { recursive: true, force: true });
+  mkdirSync(at(`${SRC}/${part}`), { recursive: true });
+  for (const n of readdirSync(at('assets-src'))) if (n !== part) symlinkSync(at(`assets-src/${n}`), at(`${SRC}/${n}`));
+  const files = new Set(readdirSync(at(offer)).filter((n) => n.endsWith('.png') || n === 'part.json'));
+  for (const n of new Set([...readdirSync(at(`assets-src/${part}`)), ...files])) symlinkSync(files.has(n) ? at(`${offer}/${n}`) : at(`assets-src/${part}/${n}`), at(`${SRC}/${part}/${n}`));
+  rmSync(at(`${offer}-pack`), { recursive: true, force: true });
+  const r = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', SRC, '--out', `${offer}-pack`], { cwd: ROOT, encoding: 'utf8' });
+  process.stdout.write(r.stdout.split('\n').slice(-2).join('\n'));
+  if (r.status !== 0) { process.stderr.write(r.stdout + r.stderr); process.exit(1); }
+  }
+  const files = new Set(readdirSync(at(offer)).filter((n) => n.endsWith('.png') || n === 'part.json'));
+  offered = { folder: offer, pack: `${offer}-pack`, files: [...files].sort(), ...offered };
+}
+/** The pack the door is entered with: the game's own files, or the offer's. */
+const SHOWN_PACK = offer !== null ? `${offer}-pack` : PACK_OUT;
+/** The pieces of an offer that holds some (offer_pieces.py), each read back from the pack it was packed into: the frame is there, at the px the table says. */
+let pieces = null;
+if (offered && offered.pieces) {
+  const packJson = JSON.parse(readFileSync(at(`${SHOWN_PACK}/${offered.pack_name ?? 'la1'}/pack.json`), 'utf8'));
+  for (const [group, rows] of Object.entries(offered.pieces)) for (const row of rows) {
+    const f = packJson.frames[`${offered.part}/${row.frame}`];
+    if (!f || f.w !== row.px[0] || f.h !== row.px[1] || Math.abs(f.ax - row.ax) > 1e-5 || Math.abs(f.ay - row.ay) > 1e-5) { console.error(`courtyard still: --offer: the piece ${row.frame} of ${group} is not in the offer's pack as its table says (${JSON.stringify(f)} against ${JSON.stringify(row)})`); process.exit(1); }
+  }
+  pieces = offered.pieces;
+}
+if (a.paving && a.crowd) { console.error('courtyard still: --paving is not ridden with --crowd'); process.exit(1); }
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -108,7 +162,7 @@ try {
     }
     const before = await page.evaluate(() => ({ counts: window.courtyardDev.show(0.5), url: window.courtyardDev.png(0.5) }));
     errors.length = 0;
-    const door = await page.evaluate(([b]) => window.courtyardDev.world(b), [`/${PACK_OUT}/`]);
+    const door = await page.evaluate(([b]) => window.courtyardDev.world(b), [`/${SHOWN_PACK}/`]);
     const after = await page.evaluate(() => ({ counts: window.courtyardDev.show(0.5), url: window.courtyardDev.png(0.5), pillars: window.courtyardDev.pillars() }));
     if (!door.ready || !door.stood || !door.ground || !door.pillar || door.faults.length) { failed = true; console.error(`courtyard still: ${name}: the door: ${JSON.stringify(door)}`); }
     if (before.counts.pictures || !after.counts.pictures) { failed = true; console.error(`courtyard still: ${name}: pictures before ${before.counts.pictures}, after ${after.counts.pictures}`); }
@@ -161,13 +215,35 @@ try {
       if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the denser lay is not the still (${again} against ${whole})`); }
       else console.log(`courtyard still: ${name}: the whole drawn again after the denser lay is the still to the byte`);
     }
+    // The paving laid another way: the same state, the same alpha, through the same door.
+    if (a.paving) {
+      const id = toward[0];
+      const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
+      const ways = pieces ? [['today', 'whole'], ['today', 'bare'], ['yards', 'whole'], ['yards', 'bare'], ['pieces', 'whole'], ['pieces', 'bare'], ['joined', 'bare']] : [['today', 'whole'], ['today', 'bare'], ['yards', 'whole'], ['yards', 'bare']];
+      for (const [wayOf, part] of ways) {
+        const got2 = await page.evaluate(([p, i, w, t]) => window.courtyardDev.pngPaving(0.5, p, i, w, t ?? undefined), [part, id, wayOf, pieces]);
+        const bytes = pngBytes(got2.url);
+        const sha = createHash('sha256').update(bytes).digest('hex');
+        const file = `${OUT}/courtyard-${name}${AT}-paving-${wayOf}-${part}.png`;
+        writeFileSync(at(file), bytes);
+        facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, rider: { x: got.x, y: got.y }, view: got.view, zoom: started.view.zoom, kind: `the paving laid another way: ${wayOf}, ${part}`, way: wayOf, laid: { pictures: got2.pictures, groups: got2.groups, pieces: got2.pieces }, sha256: sha });
+        console.log(`courtyard still: ${file}  ${width}x${height}  the paving by "${wayOf}", ${part}, of tick ${got.tick}: ${got2.pictures} pictures in the paving's place (${got2.groups} whole groups, ${got2.pieces} pieces)`);
+        if (wayOf === 'today' && part === 'whole') {
+          if (sha !== whole) { failed = true; console.error(`courtyard still: ${name}: the paving by the page's copy of the game's sum is not the game's still (${sha} against ${whole})`); }
+          else console.log(`courtyard still: ${name}: the paving by the page's copy of the game's sum is the game's still to the byte`);
+        }
+      }
+      const again = createHash('sha256').update(pngBytes(await page.evaluate(() => window.courtyardDev.png(0.5)))).digest('hex');
+      if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the paving's ways is not the still (${again} against ${whole})`); }
+      else console.log(`courtyard still: ${name}: the whole drawn again after the paving's ways is the still to the byte`);
+    }
     console.log(`courtyard still: ${name}: pillars of the plan ${after.pillars.length}, of them in the field's window ${after.pillars.filter((p) => p.inField).length}; the door ${JSON.stringify(door)}`);
     if (errors.length) { failed = true; console.error(`courtyard still: errors of the page at ${name}: ${errors.join(' | ')}`); }
     console.log(`courtyard still: ${name}: requests to another site: ${outside.length}`);
     if (outside.length) failed = true;
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${wayAll ? (CLOSER ? '--crowd closer' : '--crowd') : `--toward ${toward.join(',')} --share ${share} --seconds ${seconds}`}`, way: wayAll, browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${wayAll ? (CLOSER ? '--crowd closer' : '--crowd') : `--toward ${toward.join(',')} --share ${share} --seconds ${seconds}`}`, way: wayAll, offer: offered, packed: KEPT ? 'the packs of the run before' : 'packed by this run', browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
   console.log(`courtyard still: ${version}, ${drawing}`);
 } catch (e) {
   failed = true;
