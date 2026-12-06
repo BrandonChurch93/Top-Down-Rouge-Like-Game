@@ -1,5 +1,21 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 4:24 AM MT: THE RIME GLAIVE ON A SHEET (the plan's words, the plan's picture, a draft laid by script; no take, nothing built); the sheets builder's word on upToTimes
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 4:14 AM: the hatchets' column received, not looked at; the ruling A or the other rides T52; "build nothing of the hatchets; the next of your list that needs no ruling". The next of the lead's order of 12:30 AM that needs none is the Rime Glaive's sheet (hand 1 of level 3 of land 5).
+
+- THE SHEETS (assets-src/fx-glaive/sheet.py; bare stills of 4:17 to 4:20 AM on level 5.3, the branch holding main 06f459f6, the knight in the saddle and land 5's own ground in view, looked at): `assets-src/fx-glaive/proof/Dusk Knight - Rime Glaive the plan's words and the draft laid by script, computer at the closer view - main 06f459f6 - 3180x5067.png` (1,288,054 B); `assets-src/fx-glaive/proof/Dusk Knight - Rime Glaive the plan's words and the draft laid by script, upright phone at the closer view - main 06f459f6 - 3380x4449.png` (1,000,819 B). Numbers: `assets-src/fx-glaive/proof/glaive-sheet-measures.json`.
+- THE PIECE: `assets-src/fx-glaive/pieces/glaive.png`, 518x473, cut by `cut.py` from the items' own original by the items' recipe (no copy, no take); its row is the last of ASSETS.md.
+- A is the icon whole; B, THE DRAFT, has the head 1.3 times A's and 169 of 642 px of the haft taken out under the upper band ("A short haft with a long hooked blade", the picture's words).
+- MEASURED on the drawn picture: computer, A [58, 53] px, farthest paint 36.2 of the hit radius 37.2; B [61, 52] px, 36.2, off the place asked by [0.39, 0.21] px (0 wanted). Upright phone: A [70, 64], 43.8 of 44.9; B [74, 63], 43.8, off by [0.35, -0.06]. The largest the game can ask of B (the closest start view and Area at its cap, arithmetic): [144.3, 131.8] px on the computer, [177.7, 162.3] on the iPad, against the shorter picture's file; in no window larger than its file. Every picture differs from its bare still and every two of a row differ (the script dies otherwise).
+- THE FAULTS (nine, assets-src/fx-glaive/faults/sheet.txt): the picture's wide loop and thick ribbon against the rules' straight line and the words' thin broken line; the trace barely seen on land 5's pale floor; A reads as a long-hafted axe; the flat turn; the glaive on the knight's waist at the birth and the catch with no hand; the evolved second glaive over the land's stone on this still; small chips, no flash, no Chill mark; motion NOT JUDGED; other ways of the throw NOT SHOWN.
+- MY PICK: B, red first, no take; for the trace 2 times as wide over a 1 px dark edge, on a sheet before it is built. One frame for the common pack (about 150x130 px), its count asked of the sheets builder before any hand-in; T52.
+- THE SHEETS BUILDER, 4:23 AM: my word `upToTimes` is ruled YES by the lead for T52 as a sha of his own; I write it into no part.json until he mails that sha. His dry sum (STATED): fx-stone +35,490 B, fx-bell +191,900 B; the rings' and the horn's sources do not hold the pixels and would have to be painted larger first.
+- NO FILE THE GAME LOADS MOVED: the T51 hand-in fd60f19d stands. Takes: none since 2:48 AM.
+- NOT DONE: the Dead Fuse's pop on a sheet (next); the hatchets (wait on the ruling); the Pyre's joints' cure and its second listing (T52); the dev page's reads of rider.facing; the Level Up stills on this main; the stones' trace, flash and tick; iPad and sideways phone for the pennant, the Pyre and the stones.
+
 ## Dec 6, 2026, 4:11 AM MT: THE HATCHETS' ONE MORE COLUMN (the head 1.3 times as large within the hit circle, the fan born at the saddle); the lead's word on the Pyre's listing
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
