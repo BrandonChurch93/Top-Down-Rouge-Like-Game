@@ -323,6 +323,28 @@ export interface WorldItem {
   readonly pose?: string | undefined;
   readonly poseSince?: number | undefined;
   /**
+   * HOW A BOSS'S PART STANDS (kind enemy, the form `part`; T51, the lead's ruling of Dec 6, 2026, 12:48 AM MT
+   * on the giants' painter's finding of Dec 5, 11:02 PM MT: the rules held the Warchief's standard toppled
+   * and its picture stood upright, no word saying how the part stands). It is the rules' word, Enemy.stand
+   * (src/sim/contract/types.ts, PartStand), handed on by the scene as the state holds it in the picture's
+   * later tick, changed in nothing: `how` is 'planted' (it stands in the ground by itself), 'held' (the body
+   * that holds it carries it or holds it up) or 'lie' (it is toppled and lies on the ground); `since` the
+   * tick it came to stand so; `until`, on a lying part alone and only once the rules know it, the tick it
+   * stands again: the state of that tick is the first that holds it planted. A painter shows the part by
+   * the word and by `sink.now` against the two ticks, keeps no memory of how it stood, and reads no rule
+   * from it: whether the part is a target is the rules' own.
+   * Absent: on a part whose maker says nothing, which a painter shows as it did before the word; and on
+   * every other form and kind.
+   * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.138, the Warchief's death: "the standard tilts and
+   * falls with it", names the fall and no word of a dead part; the scene's builder's no of Dec 6, 2026,
+   * 1:08 AM MT to the first reading, which gave a dead part none): a dead part's item keeps the word of its
+   * last living tick, `how`, `since` and `until` as they stood, as it keeps `since` and `hitAt`; the tick
+   * `until` may lie past its `deadAt` and is not mended. So a standard that lay when its boss was killed is
+   * a dead item that lies, and is not drawn standing to fall a second time. To undo: one line of the scene
+   * (src/scenes/level/model.ts, layDead) and this sentence.
+   */
+  readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined } | undefined;
+  /**
    * kind shape (kit/REQUESTS.md R24): one of the rules' `state.shapes`, the place a weapon of the knight's
    * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.
    * `id` the shape's own; `look` the weapon's id of the data (`mutation_<line>` for a mutation's);
@@ -346,6 +368,18 @@ export interface WorldItem {
    * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
    * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
    * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
+   * WHILE THE WORLD STANDS (a hand, a pause, a chest: the gate's tick goes on, the world's does not, and
+   * `sink.now` stands with the world; T51, the lead's ruling of Dec 6, 2026, 2:10 AM MT) the scene runs a
+   * show of the rules and every kept shape out on the gate's ticks: `stateSince`, `until`, `endAt` and
+   * `keptUntil` are then EARLIER than the rules' ticks by the gate's ticks the world has stood since the
+   * scene first saw the show, and `t` by the same count, so that `sink.now` less `endAt` and `sink.now`
+   * less `stateSince` read as if the world's time had gone on; a show that ran out under a stand is listed
+   * kept (`t` 1, `endAt`, `keptUntil`) though the rules still list it, then no more, and does not come back
+   * when the world goes on. A show is a shape that says so (WeaponShape.show of
+   * src/sim/contract/types.ts) and, where it does not say the word, a shape of no flight whose told life
+   * is under the scene's short time (kinds.ts, shortShowTicks). A thing that stands in the world (a
+   * flight, a shape of a longer told life, one whose end the rules rewrite each tick) is given as the rules
+   * say it.
    */
   readonly shape?: string | undefined;
   /**
@@ -530,6 +564,13 @@ export interface WorldItem {
    * item is the first with this word: every field of the mark stands on it as on the first, the same
    * numbers of the same picture (its places and sizes, `look`, `form`, `t`, `liveAt`, `endAt`, `mark`,
    * `cut`, `hole`, `paintCut`, `maker`), so a painter keeps no memory of the first to paint the second.
+   * ONE THING the second may carry that the first does not (the lead's ruling of Dec 6, 2026, 12:04 AM MT,
+   * on the floors' builder's fault of 12:01 AM MT: the pale line ran on over a map wall's face, where the
+   * mark's own paint is hidden): the map's walls, as more boxes of `paintCut.boxes`, each in the form and
+   * the frame of a box there and read by the rule of `paintCut` as it stands, so the line is cut at a map's
+   * wall and no paint of the first moves. Every box of the first stands on the second too. A painter of
+   * the line reads the line's own `paintCut` and still keeps no memory of the first. Which walls of the
+   * map are handed, and in which pictures, is the scene's to say.
    * Absent: on a hazard's first listing, which is painted as it always was, and on every other kind; there
    * is no false. Which hazards are listed a second time, and in which pictures, is the scene's to say by
    * the ruling. A painter of the kind hazard reads the word from the rev that lists a second item: one that
