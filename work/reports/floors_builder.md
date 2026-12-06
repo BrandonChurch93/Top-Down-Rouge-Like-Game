@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 12:50 AM MT, Dec 6: RULED by the lead (12:49 AM MT) on the forty-seventh sheet's question: a prop of the map on the ring's line. A row of mine is owed by it; nothing built yet.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE RULING (the lead's mail of 12:49 AM MT, STATED): "nothing of the map stands in the band of the wall while a ring stands. At the raise (a) a prop that can break and whose foot lies in the band breaks as if struck, and what it holds is laid at the nearest free place inside the ring; (b) a pickup or a chest in the band is moved to the nearest free place inside; (c) a solid that cannot break (a pillar, a stone, a wall of the map) keeps its place, and there, alone, the pieces of the ring are not laid over its foot: that last is yours, by the list of the scene. The rule (a) and (b) is a row for the rider field builder ...; you build (c) when his word for the band stands, T51 or the round after."
+- OWED BY ME, NOT BEGUN: (c) the ring's pieces are not laid over the foot of a solid that cannot break (src/world/floors/ring-wall.ts, by the scene's list), red first, once the field rule's builder's word for the band stands.
+- ALSO STATED by that mail: O1671 and the forty-seventh sheet are taken (page 1 looked at by the lead); T50 is cut at b309c9890ccfde2dada4ae8b1b55e8c6398d9bd6 and holds my 1401fc4c; "the painted Gargoyle rides T50, so the stand-in disc of your stills ends there"; "The closer sheet after T50 lands; sheets 43 and 46 again on the new main."
+- No file but this report moved; nothing run.
+
 ## 12:46 AM MT, Dec 6: O1671 MADE: THE FORTY-SEVENTH SHEET: the five levels of land 1 that raise a barrier, each at the tick of the raise, wide and upright phone (ten pages), on main 054cb0ea. No src, no test, no dev file moved.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
