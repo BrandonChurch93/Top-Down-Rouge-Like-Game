@@ -7,6 +7,29 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE DRY RUN OF THE RECORDER FOR T50 (0.75 and the forward weapons together), AND 7a78e1b9 FOR T50; written Dec 5, 2026, 11:36 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+
+Orders: the lead's mail of 10:01 PM (a dry run of the recorder on a scratch merge of main 054cb0ea with c6b6d5ce and the one line 0.75; one mail with what it found and how long the recording takes; mailed 10:16 PM and 10:51 PM), his rulings of 10:18 PM (7a78e1b9 taken for T50) and 10:44 PM (replays/ is the riders builder's; I bring no seed).
+
+### 7a78e1b9653c8cdb52dbc3425b3c8f9edb13b903: my T50 code holding main 054cb0ea (TAKEN 10:18 PM in the place of 5d8833ed)
+
+- A merge of origin/main 054cb0eab64119687111e5304adfd9751b198574 (the stick round landed; tree 546afed1) into agent/capture; 7 paths against main, all mine (tests/capture/barrier-rides.test.ts, judged-ride.test.ts, judged-set.test.ts, tools/judged.mjs, tools/lib/judged-ride.mjs, tools/views.mjs, this report). MANIFEST not moved.
+- MEASURED alone, real node_modules, 9:54:06 to 10:06:56 PM: `npm run build` exit 0 (dist 3,727 files, 137,094,307 bytes, sha256 d225245492456a1de7a74ab8f22b9e94d736ac78d956d106f465e3e6e1a9d008, the stick round's own sum); tsc exit 0; tests/capture with the two gate files: 22 files, 520 passed, 0 failed, 427 s; `node tools/replay.mjs judged/*.json` 6 of 6 equal. NOT run on it: the whole `npm test` (no src of mine), the twelve pairs (12 of 12 on this main's tree as trial/t49s c8f36946, block below).
+
+### The dry run
+
+- THE SCRATCH (3fbbc6cb, never pushed): 7a78e1b9 merged with agent/weapons-aim-proof c6b6d5ce321809124206c828ad8329ebd89d6322 (no conflict; 4 files of src/sim/weapons and one test), the one line `field_zoom_start` raw "0.75" value 0.75 laid over src/data/settings.json. NOT in it: the data builder's DV70 (the data set's name in its files is still 19436012…), rider.dir, the riders builder's cure. Alone, real node_modules, 10:07:55 to 11:35:40 PM. All MEASURED:
+  - `npm run build` exit 0 in 14 s (dist 3,727 files, 137,094,695 bytes, sha256 9b7c546359d3390c2e0b5b6e47916f6adbc3b17c982a0e6ec9f7aaf9c275968c); tsc exit 0.
+  - `node bots/run.mjs --record replays`: exit 1 in 414 s. 4 files written; NOT WHOLE: la1-1-death.json (seed 20: clear at tick 38,527, 39,402 steps, where its line said death; as the data stands death at tick 12,737) and la1-1-death-revive.json (seed 20: 0 rises where its line said 1, clear where it said death). Made as they were: la1-1-none-seed-0 (clear at tick 40,843, 41,613 steps), la1-1-all-seed-0 (clear at tick 38,044, 38,975 steps). RULED 10:44 PM: the riders builder finds the seed on the trial's head; replays/ is his.
+  - `node tools/judged.mjs --set all`: exit 0 in 986 s. ALL SIX MADE AS THEY WERE (LA1.1, rider none, the same seeds, clear, every checkpoint equal from its file): 20261202 upright phone 44,868 steps, wide 46,407, iPad 46,593, sideways phone 46,607; 20261203 wide 38,868, upright phone 38,945. 6 units set from 6 rides; no seed passed over; arsenal still2 (the fusion firing) at second 574.167 of seed 20261203, 88 enemies in the view: the death of that seed at 0.75 (block below) was without c6b6d5ce. It wrote config/showcase.json (54 lines changed), judged/README.md and the six files.
+  - `node tools/replay.mjs --all-rates` (the ten of the scratch): exit 0 in 1,948 s: 10 of 10 equal at every checkpoint and at the end, and at 30, 60 and 120 pictures a second.
+  - `node tools/determinism.mjs --replays-only`: exit 0 in 1,035 s: 10 of 10 equal over two plays.
+  - tests/capture with tests/tools/gate.test.ts and gate2.test.ts, on the rides just made: exit 0 in 511 s: 22 files, 520 passed, 0 failed.
+  - `node tools/judged.mjs --check`: exit 0 in 349 s: 22 views of the config found again at their seconds in their replays; 6 of 6 views of a screen stand on the built page in their windows.
+- THE HOUR OF THE TRIAL, MINE, from these: build and tsc under 1 min, the judged set 16.4 min, the six at every rate about 20 min (3.3 min a ride), the tests 7 to 8.5 min, the views' check 6 min, the twelve pairs 19 min (not run on the scratch): about 75 min alone from the head's mail to one sha.
+- NOT run on the scratch: the twelve pairs; the whole `npm test`.
+- The scratch is thrown away: nothing of it is on a branch.
+
 ## A PROBE: THE SIX JUDGED RIDES AT field_zoom_start 0.75: FIVE CAN BE MADE AS THEY WERE, ONE RIDER DIES (mailed to the lead 9:28 PM MT as a stop); written Dec 5, 2026, 9:33 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 Why: the lead's rule on rides ("a rider that now dies where it won ... STOP and mail me that ride at once with its tick; do not swap a seed or a rider without my word") and his row that the stored rides are recorded anew once on the trial of the round in which the data moves. This probe asks beforehand whether they can be. Nothing of it is committed but this block; every figure is MEASURED by the command named, and held by no test (a builder's own probe).
