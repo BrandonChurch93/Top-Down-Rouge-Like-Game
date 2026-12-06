@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## LAND 2, THE DUSK BY LAYERS AS A MOCK, ONE PAGE FOR BRANDON (the lead's mail of Dec 6, 2026, 3:04 AM MT, (3); made 3:05 to 3:15 AM MT, before the closer sheet of land 1 because the landing mail of T50 had not come; no hand-in asked; nothing packed, nothing in src/)
+## LAND 2, THE DUSK BY LAYERS AS A MOCK, ONE PAGE FOR BRANDON (the lead's mail of Dec 6, 2026, 3:04 AM MT, (3); made 3:05 to 3:14 AM MT, before the closer sheet of land 1 because the landing mail of T50 had not come; no hand-in asked; nothing packed, nothing in src/)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -14,7 +14,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - MEASURED: `nice -n 15 npx vitest run tests/world/floors` on this tree, alone: 12 files, 162 passed, 0 failed, 0 skipped. tsc, build, whole run: NOT RUN (no file of src/ or tests/ changed).
 - LOOKED AT: the page whole at two fifths of its size; at its own px: the heading (both halves), the foot with the two small pictures and the legend (both halves), the mock's upper left quarter and its middle band (two pieces of 960x540 each); in a scratch making of the same layers the mock's left 1100x700 at its own px. NOT at its own px: the mock's upper right quarter but for its top, its lower third, and the approved picture.
 - WHAT A FRESH EYE WOULD FAULT: `assets-src/floor-la2/dusk-mock-faults.txt`, word for word on the page. First: it is a mock and shows a mood, not a build; the rim on all four sides is the approved picture's own frame; the ground about the bodies reads as a lamp's pool.
-- PICKS (all in `assets-src/floor-la2/dusk_mock.py` l.33-60, each a pick of the mock by the lead's mail of 3:04 AM (3) and PLAN.md's silence on a mock): WIN, CLOSER (the data's choice, asserted in the data's list); OPEN; RIM_SOFT_L, RIM_EDGE; UNDER_SOFT_L, UNDER_EDGE, UNDER_DARK; MIST, MIST_RGB; SHAFTS, SHAFT_RGB; DARK_FROM_TO, DARK_MOST, DARK_TINT; CLEAR_AT_L, CLEAR_L, CLEAR_EDGE; NEAR_L; LAYERS; SMALL_W.
+- PICKS (all in `assets-src/floor-la2/dusk_mock.py` l.35-59, each a pick of the mock by the lead's mail of 3:04 AM (3) and PLAN.md's silence on a mock): WIN, CLOSER (the data's choice, asserted in the data's list); OPEN; RIM_SOFT_L, RIM_EDGE; UNDER_SOFT_L, UNDER_EDGE, UNDER_DARK; MIST, MIST_RGB; SHAFTS, SHAFT_RGB; DARK_FROM_TO, DARK_MOST, DARK_TINT; CLEAR_AT_L, CLEAR_L, CLEAR_EDGE; NEAR_L; LAYERS; SMALL_W.
 - NOT DONE: none of the five layers is built; no take of a rim; the other three windows; nothing packed; the game has drawn none of it.
 - THE PAGE (JPEG, quality 92): `assets-src/floor-la2/proof/Dusk Knight - Working - Land 2 Blackwood Weald, the working ground with the dusk as a mock by script beside the approved picture, the wide window at the closer start, the bodies as on main 054cb0ea - 3912x1894.jpg` (2799406 B).
 
