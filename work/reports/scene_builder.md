@@ -3,6 +3,83 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## THE LOOP CURE: THE ROUNDS A DANGER MARK IS ASKED UNDER A SOLID'S BOX ARE BOUNDED (written Dec 5, 7:38 PM MT by my clock; a hand-in)
+
+Branch agent/scene-markunder, sha 834eeabffd7bb4c2f8c198377a2bd16bc3a3ae28: ONE child of trial/t49c
+c95ca20446fd6522cb96f7d7aa1019deab13071d (MEASURED: `git log -1 --format=%P`), the tree main bb9f84f1 holds.
+Three paths: src/scenes/level/mark-under.ts (new), src/scenes/level/model.ts (markUnder moved out, 2 lines
+in, 25 out), tests/scenes/level/mark-under-rounds.test.ts (new, 4 tests). src/data/MANIFEST.json not moved.
+
+THE FAULT (found by the rider field builder, 7:15 PM MT; read by the lead on c95ca204 and c2535c66): markUnder
+covered a box by ceil(longer side / shorter side) rounds, whatever the sides. decideGives hands it, for each
+column of a painted long solid, what stands over the foot between the solid's two sides; where the foot ends
+one rounding step past a column's edge that box is 8.88e-16 L wide and 2 L high: 2,251,799,813,685,249 rounds,
+and scene.tick never returns.
+
+THE CURE (src/scenes/level/mark-under.ts):
+- MARK_SLIVER_L (1/1024 L, a PICK): a box narrower or lower than that holds nothing to hide; markRoundsOf
+  gives 0 and markUnder false (the rider field builder's pick).
+- MARK_ROUNDS_MOST (64, a PICK): markRoundsOf never gives more, whatever is handed (its last line; a side that
+  is no number or without end gives the bound). A box longer than 64 of its shorter side is covered by 64
+  WIDER rounds, each over its own stretch of the longer side from corner to corner, so no mark under it is
+  missed. A box of 64 rounds or fewer is asked exactly as before: no paint of such a box moves.
+
+RED FIRST, BY A COUNT (MEASURED 7:26 PM, model.ts as c95ca204 has it, out/work/scene/t50/freeze-red.log): the
+test's own mock of in-mark.ts counts every asking and throws past (columns + 1) x MARK_ROUNDS_MOST:
+"Error: a mark was asked 321 times under one solid: past the 320 rounds the bound allows". 1 failed, 3 passed.
+GREEN after the cure: 4 of 4 (freeze-green.log).
+
+THE FOUR TESTS: (1) the bound and the sliver are named; markRoundsOf for every pair of 133 sides (1e-12 L to
+7e12 L, 0, -1, NaN, without end, the least float, the sliver and a step under it) is a whole count from 0 to
+the bound, 0 for a sliver; (2) markUnder asks a far mark exactly markRoundsOf times for 34 x 34 boxes from
+1e-12 L to 3e4 L, and a box held to the bound (1 L by 256 L) finds a small mark at each of 257 places along
+it, upright and lying; (3) at each window of phase 1, a long solid three of its radius wide laid at the first
+place where its foot ends a rounding step past its last column's edge (searched, not typed; width under
+1e-12 L), a mark under its west end: the tick ENDS within (columns + 1) x the bound askings, and the first
+column still thins while the sliver's column stands over it; (4) THE SWEEP KEPT: all 80 levels of the 8
+lands, every standing solid within 300 L of the start (land 1's pack held, the floors' own painters): no
+column over its foot is a sliver and none asks for more than the bound.
+
+MEASURED:
+- (4)'s own line: 80 levels, 80,644 standing solids, 80,644 painted, 162,210 columns over their foot, least
+  width 0.027430229126423455 L, MOST ROUNDS 10, widest box 2.973579 L. 1.1 s.
+- `nice -n 15 npx vitest run tests/scenes tests/no-clock.test.ts` 7:27 to 7:29 PM: 126 files, 713 passed,
+  0 failed (freeze-scenes.log).
+- tsc --noEmit: 0 on the committed tree.
+- THE QUICK LIST on 834eeabf's tree, 7:30 to 7:37 PM, alone: 312 files, 4,231 passed, 44 skipped, 1 expected
+  fail, 0 failed (freeze-quick.log).
+- NOT RUN: the whole npm test, npm run build. Free disk 3,771 MB.
+- PICKS: 172 of src|tests/scenes/level on this tree (170 at T49), the two new ones mark-under.ts l.21, l.33.
+
+THE LEAD'S TWO QUESTIONS OF 7:23 PM (scratch tests, not committed; logs in out/work/scene/t50/):
+(a) VANE'S PIKE ROWS: NO SLIVER. MEASURED (vane.log): the lords' own made scene of V3 (tests/sim/boss/lords/
+    vane-pikes-after-hit.test.ts's scene: lordFixture, the field's real raise, the knight in the clean
+    middle) at LA1.10, ring (0, 0) r 8: two barriers, capsules r 0.4, half length 3.075, at x +-4.525, y 0,
+    level. Through the floors' painter of the raised barrier and decideGives's own lines: 2 columns each,
+    0.4 L and 0.088 L wide over the foot; no column under 0.001 L, none over 64 rounds.
+    SEEN ON THE WAY, NOT CURED, a question below: the box the scene measures for a pike row is 0.516 L wide
+    at the row's far end only (x 7.512 to 8.028 of a row from 1.05 to 8.0; `pictures` 15): measure.ts,
+    turnedBoxOf takes the LAST picture a painter lays as the solid (its PICK, written for a shadow and one
+    picture), and a pike row is fifteen.
+    THE OTHER RAISED KINDS OF LAND 1 (STATED, by reading every caller of field.raise in src/sim): boss
+    rings (runner.ts) are circles, and a circle has one column as wide as its box: no sliver by
+    construction. The other callers are named for lands 2 to 8 (marksman-la2/la4, breaker-la3/la7/la8,
+    bombardier-la5, skylord, ridges of LA4, the elites' ridge): not read further.
+(b) THE TIMING, 600 steps of SceneModel.tick, one danger mark under the barrier's box, one barrier, nothing
+    else (performance.now in a scratch test; timing-before.log on c95ca204's model.ts, timing-after.log):
+    - Vane's row (r 0.4, half length 3.075): before median 0.037 ms, worst 2.44 ms; after 0.037, 2.84.
+    - the sweep's sliver (a `barrier` capsule of NO length, r 0.5, whose box stands 1.07e-6 L past its
+      foot): BEFORE median 8.85 ms, worst 44.4 ms a step; AFTER median 0.026 ms, worst 0.99 ms.
+
+A CORRECTION OF MY 7:21 PM MAIL: it said a raised long barrier can stall. What the sweep measured was a
+capsule of class `barrier`; the six slivers it printed were all capsules of no length (hx 0, hy 0), and with
+(a) above the reason is plain: a row with a length is measured by its last picture, not by its foot. Whether
+any rule raises a capsule of no length is UNKNOWN (STATED: I found none). So the stall is MEASURED for that
+shape only, and not for any row a land-1 fight lays.
+
+QUESTION, with my pick: the pike row's box (above). My pick: a row of T50, red first: the box of a row is the
+box of all its standing pictures; until then a pike row gives way at its far end's last pike only.
+
 ## T50, THE TWO SHEETS FOR A RULING: THE NUMBERS' STACK AND THE MOUNT'S HEALTH BAR (written Dec 5, 4:20 PM MT by my clock; NOT a hand-in: no whole run yet)
 
 Branch agent/scene-t50, sha d5f9221ca933bc3515dbe1e14e30e55a1735063b (holds main c2535c66 by ancestry, MEASURED:
