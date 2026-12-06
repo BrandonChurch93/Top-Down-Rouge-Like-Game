@@ -145,11 +145,11 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     }
   }, G2_READS_FILES_MS);
 
-  it('A SHEET ENDS ON A BORDER: its top and its foot cut through no card, no tool, no strip and no line of words of the hand under it; and where the sheet begun at its card and as tall as its lines cuts nothing, it stands so', () => {
+  it('A SHEET ENDS ON A BORDER: its top and its foot cut through no card, no tool, no strip and no line of words of the hand under it; it hides no line of words but a card\'s, a tool\'s or the strip\'s; and where the sheet begun at its card and as tall as its lines cuts nothing, it stands so', () => {
     // The lead's fault (3) of Dec 6, 2026, 1:23 PM MT: "on the upright phone the sheet over the first card ends
     // through the name of the second card [...]: the sheet ends on a border of a card or between two cards,
     // never through a line of words."
-    interface Span { name: string; x: number; right: number; top: number; foot: number }
+    interface Span { name: string; x: number; right: number; top: number; foot: number; line?: boolean }
     const tells: [string, (state: State, card: HandCard) => CardTold][] = [['plain', plain], ...Object.entries(LINES).flatMap(([element, stages]) => stages.map((id, n): [string, () => CardTold] => [id, () => ({ mount: { element, stage: n + ONE }, ready: false })]))];
     const spanOf = (el: LayoutElement, x = NONE, y = NONE, up = NONE): Span => ({ name: el.name, x: x + el.box![X]!, right: x + el.box![X]! + el.box![W]!, top: y + el.box![Y]! + up, foot: y + el.box![Y]! + el.box![H]! });
     const shownKids = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => k.hidden !== true && k.box !== undefined);
@@ -171,7 +171,7 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
           if (isCard(el)) return [cardSpan(el)];
           const ground = within(card, el.box!);
           if (isTool(el) || (shownKids(el).length > NONE && !ground)) return [spanOf(el)];
-          return wordsOf(el, NONE, NONE);
+          return wordsOf(el, NONE, NONE).map((t) => ({ ...t, line: true }));
         });
         for (const [told, tell] of tells) {
           const { sheet } = sheetOf(h, { card: i }, tell);
@@ -180,6 +180,9 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
           const under = things.filter((t) => t.x < right - DUST && left < t.right - DUST);
           const cuts = (edge: number): string[] => under.filter((t) => t.top + DUST < edge && edge < t.foot - DUST).map((t) => t.name);
           expect([at, cuts(top), cuts(foot)]).toEqual([at, [], []]);
+          // It hides whole only what is of the choice (a card, a tool, the strip): no other line of words (the
+          // title, the figures of the ride) lies under it.
+          expect([at, under.filter((t) => t.line === true && t.top < foot - DUST && top < t.foot - DUST).map((t) => t.name)]).toEqual([at, []]);
           // As tall as its lines: the air over the first is the air under the last.
           const lines = shownKids(sheet!);
           const need = Math.max(...lines.map((el) => el.box![Y]! + el.box![H]!)) + Math.min(...lines.map((el) => el.box![Y]!));
