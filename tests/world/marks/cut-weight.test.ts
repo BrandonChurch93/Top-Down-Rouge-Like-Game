@@ -9,11 +9,15 @@
 // sides that are the mark's own outline too. An eighth of a pixel there is a whole column of pixels where a
 // line lies along the pixels (a lane straight up or straight across).
 //
-// THE RULE HELD HERE: a wall that cuts a mark's far end moves nothing of the mark on the ground's side. Clear
-// of the wall's face (`CLEAR_PX` pixels: the lap reaches into the wall there, and the cut's own pieces stand
-// beside it) the cut mark's line and the whole mark's line are the same, pixel middle for pixel middle: of
-// the second listing (`line`), and of the first listing's parts at full strength and its wash; a lane
-// straight down or across the pixels and one aslant, a wall straight across it and a ring wall's round face.
+// THE RULE HELD HERE: a wall that cuts a mark's far end moves nothing of the mark's LINES on the ground's
+// side. Clear of the wall's face (`CLEAR_PX` pixels: the lap reaches into the wall there, and the cut's own
+// pieces stand beside it) the cut mark's line and the whole mark's line are the same, pixel middle for pixel
+// middle: of the second listing (`line`), and of the first listing's parts at full strength (its dark and
+// its pale edge); a lane straight down or across the pixels and one aslant, a wall straight across it and a
+// ring wall's round face. THE WASH is not a line: its pieces lie out over one another as before (a wash's
+// straight pieces have neighbours of the same wash at their sides, and a pixel between two of them would
+// stay bare now and then: hole.test.ts, "the pieces of a cut where they meet"); what it gains lies under
+// the mark's own edges (numbers.ts, PICK 27), and that is held: none clear of them, none lost.
 //
 // The places, sizes and pixels here are the test's own and reach no picture of the game.
 import { describe, expect, it, vi } from 'vitest';
@@ -93,10 +97,14 @@ function ringAcross(it: WorldItem, turn: number): { cut: Cut; clear: (x: number,
 
 interface Tale { gained: number; lost: number; far: number; read: number; whole: number }
 
-/** Every pixel's middle about the lane that lies clear of the wall: painted by the whole, by the cut. */
-function tale(whole: readonly Part[], cut: readonly Part[], px: number, clear: (x: number, y: number, by: number) => boolean): Tale {
+/**
+ * Every pixel's middle about the lane that lies clear of the wall: painted by the whole, by the cut.
+ * `under`: a pixel gained where one of these parts lies is not counted (they are laid over it).
+ */
+function tale(whole: readonly Part[], cut: readonly Part[], px: number, clear: (x: number, y: number, by: number) => boolean, under: readonly Part[] = []): Tale {
   const a = reader(whole);
   const b = reader(cut);
+  const hid = reader(under);
   // About all the whole lays: a straight part's own corners, a round one's whole circle.
   let x0 = Infinity;
   let x1 = -Infinity;
@@ -123,7 +131,7 @@ function tale(whole: readonly Part[], cut: readonly Part[], px: number, clear: (
       const A = a(x, y) > 0;
       const B = b(x, y) > 0;
       if (A) out.whole++;
-      if (B && !A) out.gained++;
+      if (B && !A && hid(x, y) === 0) out.gained++;
       if (A && !B) {
         out.lost++;
         // A lost pixel with nothing of the cut line on any pixel beside it.
@@ -159,7 +167,7 @@ describe('a wall that cuts a lane\'s far end moves nothing of its lines on the g
       expect(faults).toEqual([]);
     });
 
-    it(`a lane ${name}, a wall straight across it: the mark's own edges at full strength and its wash are the whole mark's, pixel for pixel`, () => {
+    it(`a lane ${name}, a wall straight across it: the mark's own edges at full strength are the whole mark's, pixel for pixel, and its wash gains none clear of them`, () => {
       const faults: string[] = [];
       let read = 0;
       for (const px of PIXELS) {
@@ -177,9 +185,10 @@ describe('a wall that cuts a lane\'s far end moves nothing of its lines on the g
             if (t.gained > 0 || t.lost > 0) faults.push(`${px.toFixed(2)} px an L, ${k} aside, the colour ${colour.toString(16)}: ${t.gained} px gained, ${t.lost} lost, of ${t.whole}`);
           }
           expect(whole.washes.length, 'the mark lays a wash').toBeGreaterThan(0);
-          const t = tale(whole.washes, cut.washes, px, wall.clear);
+          // The wash ends under the pale edge (numbers.ts, PICK 27): what it gains there is hidden by the edges.
+          const t = tale(whole.washes, cut.washes, px, wall.clear, full(whole));
           read += t.whole;
-          if (t.gained > 0 || t.lost > 0) faults.push(`${px.toFixed(2)} px an L, ${k} aside, the wash: ${t.gained} px gained, ${t.lost} lost, of ${t.whole}`);
+          if (t.gained > 0 || t.lost > 0) faults.push(`${px.toFixed(2)} px an L, ${k} aside, the wash: ${t.gained} px gained clear of the edges, ${t.lost} lost, of ${t.whole}`);
         }
       }
       expect(read).toBeGreaterThan(0);
