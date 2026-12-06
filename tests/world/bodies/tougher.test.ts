@@ -23,6 +23,8 @@ import { withWord } from './made';
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 const ROOT = join(__dirname, '..', '..', '..');
+/** A proof sheet is a JPEG of at most 3 MB a file (the lead's standing ruling on proof sheets). Not a number of the game. */
+const PROOF_SHEET_BYTES = 3 * 1024 * 1024;
 interface Row { readonly id: string; readonly form: string; readonly picture: number; readonly part: string }
 const byName = (a: Row, b: Row): number => `${a.id} ${a.form} ${a.picture}`.localeCompare(`${b.id} ${b.form} ${b.picture}`);
 
@@ -99,5 +101,36 @@ describe('the further picture of a painted regular', () => {
     const form = none.forms[0]!;
     expect(laid(none.id, form, rows[0]!.picture)).toEqual(laid(none.id, form, undefined));
     expect(partsOf(laid(none.id, form, rows[0]!.picture))).toEqual([none.part]);
+  });
+});
+
+// THE SHEET OF THE TWO PICTURES SIDE BY SIDE (assets-src/body-common/tougher-proof.py, of the outline judge's stills):
+// the record it wrote beside the sheet says a pair for every further part of PAINTED, every window of the showcase and
+// two floors, and each pair differs, by its two sizes or by its pixels. The page's stills, not the real level.
+describe('the sheet of the tougher form beside the first (assets-src/body-common/proof/tougher-measures.json)', () => {
+  interface Pair { readonly part: string; readonly window: string; readonly floor: string; readonly first: [number, number]; readonly tougher: [number, number]; readonly differ: number | null }
+  const PROOF = join(ROOT, 'assets-src/body-common/proof');
+  const said = JSON.parse(readFileSync(join(PROOF, 'tougher-measures.json'), 'utf8')) as { tree: string; sheet: string; bytes: number; pairs: Pair[] };
+  const windows = Object.keys((JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, unknown> }).windows);
+
+  it('holds a pair for every part with a further picture, every window and two floors, and each pair differs', () => {
+    const parts = PAINTED.filter((p) => (p.further ?? []).length > 0).map((p) => p.part).sort();
+    expect(parts.length).toBeGreaterThan(0);
+    expect([...new Set(said.pairs.map((p) => p.part))].sort()).toEqual(parts);
+    const floors = [...new Set(said.pairs.map((p) => p.floor))].sort();
+    expect(floors).toEqual(['darkest', 'palest']);
+    expect(said.pairs.map((p) => `${p.part} ${p.window} ${p.floor}`).sort())
+      .toEqual(parts.flatMap((part) => windows.flatMap((w) => floors.map((f) => `${part} ${w} ${f}`))).sort());
+    for (const p of said.pairs) {
+      if (p.differ === null) expect(`${p.first[0]}x${p.first[1]}`, `${p.part}, ${p.window}, ${p.floor}`).not.toBe(`${p.tougher[0]}x${p.tougher[1]}`);
+      else expect(p.differ, `${p.part}, ${p.window}, ${p.floor}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('the sheet it names lies beside it, a JPEG under the proof sheets\' size, made of a tree with no uncommitted file', () => {
+    expect(existsSync(join(PROOF, said.sheet))).toBe(true);
+    expect(said.sheet.endsWith('.jpg')).toBe(true);
+    expect(said.bytes).toBeLessThanOrEqual(PROOF_SHEET_BYTES);
+    expect(said.tree).toMatch(/^TREE: [0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
   });
 });
