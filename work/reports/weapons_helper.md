@@ -2,6 +2,17 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE WHOLE RUN ON 72b5418f; the measure at 0.75 for the weapons builder (Dec 6, 2026, 12:48 AM MT)
+
+THE WHOLE RUN ON THE HAND-IN agent/helper-rows2 72b5418f91f647661ea0068b0125a59f362e1680 (taken for T50 by the lead, 10:44 PM MT Dec 5). MEASURED, ALONE (nothing beside it on this machine: no node, no git, no other test; waiting only), 11:35:35 PM Dec 5 to 12:47:42 AM MT Dec 6: `nice -n 15 npm test` Test Files 1 failed | 1,459 passed (1,460); Tests 1 failed | 23,555 passed | 10 expected fail | 103 skipped | 15 todo (23,684); 4,294.09 s; exit 1. `npm run build` exit 0.
+- GREEN BY ONE WHOLE RUN PLUS ONE RERUN OF THE ONE FILE, CAUSE THE SPARSE TREE (the lead's words of 11:44 PM MT, which hold for the run on c38a1f07 below as well): the one red is `tests/world/kit/ui_kit.portraits.test.ts` l.117, "ENOENT ... references/approved/MANIFEST.sha256", a red of this sparse tree (references/ is not checked out here), not of the code. MEASURED 12:47 AM MT: with that one file laid from HEAD by `git show`, `npx vitest run tests/world/kit/ui_kit.portraits.test.ts` 6 of 6; the file taken away again, tree clean. The trial's whole run on a whole tree is the proof for the round.
+- FROM NOW (the lead's order): before a whole run `references/approved/MANIFEST.sha256` is laid in this tree first, so the run is one run. This run had begun before the order came.
+
+THE MEASURE AT field_zoom_start 0.75 (the weapons builder's row 3), on his origin agent/weapons e31796fcf61f7ee3d382051f9bf4668bd7667dd6, the one line laid over src/data/settings.json (committed nowhere, put back). MEASURED, ALONE, 10:56:34 PM to 11:29:18 PM MT Dec 5: `nice -n 15 npx vitest run tests/sim/weapons <326 files of his list> --reporter=json`, exit 1: 415 files, 399 passed, 16 failed; numTotalTests 9,454, passed 9,380, failed 40, pending 31, todo 3. tests/sim/weapons alone: 89 files, 0 failed; 2,713 passed, 1 skipped. No red is a time limit.
+- THE SPLIT. MEASURED 11:30:05 to 11:35:13 PM MT, the 16 red files again AS THE DATA STANDS (the view of 1) on the same sha: 7 failed | 9 passed; 20 failed | 257 passed (277).
+- Red at the view of 1 too (20 tests, 7 files, each plays a stored or judged ride; STATED cause: the rides recorded before the forward weapons took the direction ridden, to be recorded anew once on the trial; UNKNOWN whether one hides another cause until then): capture/players-ride 11, ui/ride-list 2, ui/words-made 2, scenes/level/marks-under-rider 2, sim/director/walls-ride 1, sim/integration/stored-rides 1, ui/binders/results-line-row 1.
+- Red at 0.75 alone (20 tests, 9 files): sim/enemies/glamour 7 (among them a TypeError at src/sim/enemies/glamour.ts l.279), sim/enemies/elites/module 5, sim/enemies/elites/trims-marks 1, scenes/level/model 2, coming 1, no-wait 1, seam 1, capture/judged-ride 1, world/floors/courtyard 1. Mailed to the weapons builder with every red's file, line and words (11:30 and 11:35 PM MT); none of these files is mine.
+
 ## MAIN 054cb0ea MERGED; the whole run on c38a1f07; the callers of field.lower; the weapons builder's two rows (Dec 5, 2026, 10:41 PM MT)
 
 THE MERGE (the lead's order of 10:05 PM MT): main 054cb0eab64119687111e5304adfd9751b198574 merged into agent/helper-rows2 (a merge, no rebase, no force). Over that main this branch holds three files: `tests/sim/boss/barrier-sides-six-signatures.test.ts`, `tests/sim/director/lesson-late-tell.test.ts`, this report. No src, no data; src/data/MANIFEST.json is main's.
