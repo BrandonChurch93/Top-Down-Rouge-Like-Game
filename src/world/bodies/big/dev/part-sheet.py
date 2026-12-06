@@ -3,7 +3,10 @@
 under each frame.
 
 Run: python3 src/world/bodies/big/dev/part-sheet.py <FACTS-part.json> <frames dir> <view.json> <part>
-        <short name> <frames at 300, comma separated> <what the sheet is of> <a line of what is seen>
+        <short name> <frames at 300, comma separated> <what the sheet is of> <a line of what is seen> [<px more above>]
+
+<px more above>, where given: every cell is that many pixels of the game taller at its top (a standard lifted
+over his head stands above the cell that holds it planted).
 
 <FACTS-part.json> is what part-ride.mjs wrote: a rider's own ride, and step by step what the rules held (the
 fight's pose and card, whether the standard is planted, whether it lies, whether the part and the boss are in
@@ -63,7 +66,7 @@ def stacked(parts):
     return out
 
 
-def main(facts_path, frames_dir, view_path, part, short, large, what, seen):
+def main(facts_path, frames_dir, view_path, part, short, large, what, seen, above=0):
     f = json.load(open(facts_path))
     view = json.load(open(view_path))
     files = sorted(glob.glob(os.path.join(frames_dir, '*.png')))
@@ -110,7 +113,8 @@ def main(facts_path, frames_dir, view_path, part, short, large, what, seen):
         return im.crop((x + box[0], y + box[1], x + box[2], y + box[3]))
 
     small = list(range(n))
-    a, b = [cell(i, SMALL) for i in small], [cell(i, LARGE) for i in large]
+    taller = lambda box: (box[0], box[1] - above, box[2], box[3])
+    a, b = [cell(i, taller(SMALL)) for i in small], [cell(i, taller(LARGE)) for i in large]
     for cells_, frames in ((a, small), (b, large)):
         for p, q, i, j in zip(cells_, cells_[1:], frames, frames[1:]):
             D.must_differ(p, q, f'frames {i} and {j}')
@@ -145,4 +149,4 @@ def main(facts_path, frames_dir, view_path, part, short, large, what, seen):
 
 if __name__ == '__main__':
     v = sys.argv
-    main(v[1], v[2], v[3], v[4], v[5], [int(x) for x in v[6].split(',')], v[7], v[8])
+    main(v[1], v[2], v[3], v[4], v[5], [int(x) for x in v[6].split(',')], v[7], v[8], int(v[9]) if len(v) > 9 else 0)

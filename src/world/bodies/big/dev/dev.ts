@@ -43,7 +43,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../../contracts/w
 import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
 import { packsToEnter } from './packs';
-import { LINES as BODIES, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody } from '../index';
+import { LINES as BODIES, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';
@@ -62,7 +62,7 @@ const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)
 /** A body in layers (../layered.ts): its painter is the layers' own, and its item needs the aim. */
 const layered = (b: BigBody): b is LayeredBody => 'layers' in b;
 /** The painter of a big body: the layers' own where the body stands in layers. */
-const painterOf = (b: BigBody, moment: (item: WorldItem) => BigMoment): WorldPainter => (layered(b) ? layeredPainter(b, frameInfo, moment) : bigPainter(b, frameInfo, moment));
+const painterOf = (b: BigBody, moment: (item: WorldItem) => BigMoment): WorldPainter => (layered(b) ? layeredPainter(b, frameInfo, moment) : b.part === WARCHIEF_PART ? warchiefPainter(b, standardBody(STANDARD_PART), frameInfo, moment) : bigPainter(b, frameInfo, moment));
 let GIANT: BigBody = ALL[0]!;
 let LINE = BODIES.find((b) => b.look === GIANT.id)!;
 /** The bodies' packs that do not stand in the folder the page was given (`load`): none until it is told. */

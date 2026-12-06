@@ -19,8 +19,9 @@
 //     the raising begins: it tips over, lies in the toppled key, and is heaved upright for his stamp;
 //   - `deadAt`, the tick its boss died, on a part listed as long as its boss: it falls with him and pales with
 //     him;
-//   - `state` 'held' (he holds it up) and every other word: as it stands today, until the carried keys are
-//     painted.
+//   - `state` 'held' (he holds it up) and every other word: it stands. IN HIS FIST it is laid by the Warchief's
+//     own painter, behind his body, from the planted keys (./carried.ts), which tells this painter (`tellCarried`):
+//     in a picture in which he holds it this painter lays nothing, by no word of the item.
 // NO RULES AND NO SCENE SAY THEM on the tree this was written on (over main 054cb0ea): the tests and the dev
 // page hand them, and nothing of it is a claim at play. Without the words, as before:
 //   - it STANDS, wherever the rules put it, and its banner ripples through the three planted keys;
@@ -38,7 +39,8 @@
 // the book holds the key; else the plain standard, key by key ("A painter that has no further picture of a
 // body draws its first"). The scene gives a part no picture today (src/scenes/level/model.ts, pictureOf: "a
 // child and a part say nothing"): asked of the lead with the stronger form's own asking.
-// It keeps no memory and reads no clock but the sink's: the same run gives the same pictures.
+// It reads no clock but the sink's, and remembers one word from the Warchief's painting to its own in the same
+// picture (`tellCarried`): the same run gives the same pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { settingNumber } from '../../../data/index';
 import { buildData } from '../../../sim/contract/data';
@@ -67,6 +69,30 @@ const STRONGER_LIE = 'dreadlie';
 const LIES = 'lie';
 /** What every key of the stronger form's standard wears before its name (`dreadstand-1`, `dreadlie-1`). */
 const STRONGER_KEY = 'dread';
+
+/** A key of the planted standard, the plain one's or the stronger form's: no toppled key. */
+export function plantedStandardKey(key: string): boolean {
+  const clip = key.slice(0, key.lastIndexOf('-'));
+  return clip === STAND || clip === STRONGER_STAND;
+}
+
+/**
+ * The Warchief's painter tells that it has laid the standard in his fist in this picture (./carried.ts): the
+ * part's painter, laid right after him, lays nothing in the same picture. What is remembered is that one word,
+ * from his painting to the part's in the same picture (`sink.now`), as the ice remembers its body (../ice.ts).
+ */
+let carried: { now: number; look: string } | null = null;
+export function tellCarried(sink: WorldSink, look: string): void {
+  carried = { now: sink.now ?? 0, look };
+}
+/** The Warchief's painter says that it holds no standard in this painting: a word of an earlier painting at the same moment does not stand. */
+export function forgetCarried(look: string): void {
+  if (carried !== null && carried.look === look) carried = null;
+}
+/** True where the boss of the look `look` was painted holding the standard in this picture. */
+export function toldCarried(sink: WorldSink, look: string): boolean {
+  return carried !== null && carried.look === look && carried.now === (sink.now ?? 0);
+}
 
 /** A key of the part that the stronger form alone shows: no key of the plain standard. */
 export function strongerStandardKey(key: string): boolean {
@@ -264,6 +290,8 @@ export function standardPainter(body: StandardBody, frames: FrameBook): WorldPai
   const look = edgeAndShadow(), tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
     const now = sink.now ?? 0;
+    // in his fist: the Warchief's painter has laid it behind his body in this picture (./carried.ts)
+    if (toldCarried(sink, item.look)) return;
     const pose = standardPoseAt(body, item, now);
     if (pose === null) return;
     const plain = pose.lying ? standardLieKey(body) : standardKeyAt(body, pose.at);
