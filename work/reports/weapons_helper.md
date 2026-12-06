@@ -2,6 +2,42 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## TWO ROWS FOR THE WEAPONS BUILDER'S T51: the Wild Hunt's line held; seven test files moved onto the way forward (Dec 6, 2026, 1:15 AM MT)
+
+Clock read 1:15:05 AM MT. Both rows are test files only, in the weapons builder's folder by his ask (12:23 AM and
+12:51 AM); he merges them into his T51 row. `src/data/MANIFEST.json` not moved. `helper.ts` not touched.
+
+### Row 1: `tests/sim/weapons/the_wild_hunt_facing.test.ts`
+
+- origin `agent/helper-hunt` 54840caccac3be4d674ebdc6d4fe76b681d3bb26 = origin agent/weapons 076dab9e + one commit; mailed 12:50 AM; taken by the weapons builder (fast forward, his mail of 12:51 AM).
+- MEASURED: `npx tsc --noEmit` 0; the file 8 of 8 as the data stands (1.00) and with 0.75 laid over; 5 of 8 red with main's `src/sim/weapons` laid (`git checkout origin/main -- src/sim/weapons`), the red-first of the row.
+- STATED: its time limit is a named number, its bed's view is `BED_VIEW` by name.
+
+### Row 2: seven test files lay their bodies on the way forward
+
+- origin `agent/helper-forward` e60699af2886ac334f6f46d943c19aa5b0661641 = origin agent/weapons 755d9ae068f7050ff9d6c4b6adcd574da409e882 + one commit; mailed 1:15 AM to the weapons builder and the lead. The trial head b3531f06 is not merged by me (the weapons builder's word of 1:07 AM: he merges it).
+- The files named `rider.facing` (the side the knight's picture shows) to put a body ahead of or behind him. The weapons read the direction last ridden (`frame.ts`, `facingDir`; GAME-PLAN-systems.md l.92). The beds now read `forward(fx)` of helper.ts; `made_7e_grid` reads `facingDir(state)`, its bed being the real loop. Lines moved: storm_falcons 8, rune_stones 5, rime_glaive 5, the_wild_hunt 3, cathedral_of_dawn 3, made_7e_grid 3, rime_glaive_facing 1.
+- The guard of the row is the weapons builder's line in `weaponFixture` (`fx.state.rider.facing = -fx.state.rider.facing as 1 | -1;`): the bed shows the picture's side against the way forward. It is his to commit, over this sha; it is not in the sha.
+
+MEASURED, `npx vitest run <the seven files>`, 856 tests each time, nothing else running beside it:
+
+| tree | guard line | view | result | from - to (AM MT) |
+|---|---|---|---|---|
+| 755d9ae0 (before the move) | laid | 1.00 | 48 failed, 808 passed: rune_stones 45 of 63, rime_glaive_facing 2 of 15, cathedral_of_dawn 1 of 15 | 12:51:40 - 12:56:05 |
+| the move | laid | 1.00 | 856 of 856 | 12:56:42 - 1:01:08 |
+| the move | laid | 0.75 laid over | 856 of 856 | 1:01:08 - 1:05:37 |
+| the move | none | 0.75 laid over | 856 of 856 | 1:05:37 - 1:10:05 |
+| the move | none | 1.00 | 856 of 856 | 1:10:05 - 1:14:30 |
+
+- MEASURED: `npx tsc --noEmit` 0 on the moved files, before the runs. The tree was clean at the commit (the guard line and the 0.75 lifted).
+- No expected value moved. Three reads were written on the picture's side and are now written on the way forward; the weapons builder is told and may say no:
+  - `cathedral_of_dawn.test.ts` l.128-129: was "its y near the rider's y, the sign of its dx toBe(rider.facing)"; now "the cross with the way forward near 0, the sign of the dot toBe(1)".
+  - `rune_stones.test.ts`, "a stone has turned", twice: was `Math.sign(s.dx) === -rider.facing`; now `s.dx * way.x + s.dy * way.y < 0`.
+- Left on purpose: `made_7e_grid.test.ts` l.271 keeps `facing: state.rider.facing` in its `Ride` record: a record, it lays no body.
+- STATED: at a run's start the way forward is (1, 0), so each offset is the number it was; this is read from the code, the 856 green at both views agree with it.
+- NOT RUN on e60699af: the folder `tests/sim/weapons` (the weapons builder runs it at 1.00 and at 0.75 with his guard), `npm test`, `npm run build`.
+- UNKNOWN: whether any file outside these seven still lays a body by the picture's side; the weapons builder's folder run with the guard is the measure of that.
+
 ## THE WHOLE RUN ON 72b5418f; the measure at 0.75 for the weapons builder (Dec 6, 2026, 12:48 AM MT)
 
 THE WHOLE RUN ON THE HAND-IN agent/helper-rows2 72b5418f91f647661ea0068b0125a59f362e1680 (taken for T50 by the lead, 10:44 PM MT Dec 5). MEASURED, ALONE (nothing beside it on this machine: no node, no git, no other test; waiting only), 11:35:35 PM Dec 5 to 12:47:42 AM MT Dec 6: `nice -n 15 npm test` Test Files 1 failed | 1,459 passed (1,460); Tests 1 failed | 23,555 passed | 10 expected fail | 103 skipped | 15 todo (23,684); 4,294.09 s; exit 1. `npm run build` exit 0.
