@@ -3,6 +3,7 @@
 // the run to the fallen standard, the raising), and what his painter lays. Every number here is read by name
 // from the data, from the kit or from the part.
 import { readFileSync } from 'node:fs';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { settingNumber } from '../../../../src/data';
@@ -152,7 +153,7 @@ describe('the phases of his own', () => {
 });
 
 describe('the Skull-Banner Warchief\'s painter', () => {
-  const part = JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { frames: { name: string }[] };
+  const part = wholePart(P) as { frames: { name: string }[] };
 
   it('asks only for frames the part holds, through every state of a fight in both forms, walking and dying, and shows every painted key', () => {
     const held = new Set(part.frames.map((f) => `${P}/${f.name}`));
@@ -215,7 +216,7 @@ describe('his line, and his top', () => {
     expect(line).toHaveLength(1);
     expect((JSON.parse(readFileSync('src/world/sheets/packs.json', 'utf8')) as { packs: string[] }).packs).toContain(line[0]!.pack);
     const held = new Set(Object.keys((JSON.parse(readFileSync(`public/assets/${line[0]!.pack}/pack.json`, 'utf8')) as { frames: Record<string, unknown> }).frames));
-    const part = (JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
+    const part = (wholePart(P) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
     const later = FURTHER.find((f) => f.look === k.look && f.form === k.form);
     expect(later).toBeDefined();
     const owed = part.filter((f) => !later!.is(f.slice(P.length + 1)));

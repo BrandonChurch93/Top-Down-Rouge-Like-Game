@@ -198,66 +198,6 @@
    "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png",
    "sha256": "b88d9a860cea52e18bbf87a6d93d868c512045a00a401f1c2ef1f074ac44a87f"
   },
-  "assets-src/body-la1-brigand-quarrelmaster/keys/dreaddeath-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
-   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/edge/dreaddeath-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
-   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/flash/dreaddeath-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
-   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/keys/dreaddeath-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
-   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/edge/dreaddeath-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
-   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/flash/dreaddeath-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
-   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/keys/dreaddeath-3.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
-   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/edge/dreaddeath-3.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
-   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/flash/dreaddeath-3.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
-   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/keys/dreadopen-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
-   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/edge/dreadopen-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
-   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/flash/dreadopen-1.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
-   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/keys/dreadopen-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
-   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/edge/dreadopen-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
-   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
-  },
-  "assets-src/body-la1-brigand-quarrelmaster/flash/dreadopen-2.png": {
-   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
-   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
-  },
   "assets-src/body-la1-brigand-quarrelmaster/layers/body.png": {
    "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png",
    "sha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea"
@@ -341,6 +281,66 @@
   "assets-src/body-la1-brigand-quarrelmaster/flash/hood-1.png": {
    "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png",
    "sha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/dreaddeath-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
+   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/dreaddeath-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
+   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/dreaddeath-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
+   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/dreaddeath-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
+   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/dreaddeath-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
+   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/dreaddeath-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
+   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/dreaddeath-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
+   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/dreaddeath-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
+   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/dreaddeath-3.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_death.png",
+   "sha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/dreadopen-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
+   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/dreadopen-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
+   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/dreadopen-1.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
+   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/keys/dreadopen-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
+   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/edge/dreadopen-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
+   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
+  },
+  "assets-src/body-la1-brigand-quarrelmaster/flash/dreadopen-2.png": {
+   "original": "assets-src/body-la1-brigand-quarrelmaster/original/t1_dread_open.png",
+   "sha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d"
   },
   "assets-src/body-la1-brigand-quarrelmaster/layers/dreadbow.png": {
    "original": "assets-src/body-la1-brigand-quarrelmaster/original/t3_dread_arms.png",

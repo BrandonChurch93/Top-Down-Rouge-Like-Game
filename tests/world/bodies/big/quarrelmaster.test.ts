@@ -2,8 +2,8 @@
 // what the painter lays and in which order, where the bow points, how it hands over to its second picture, and
 // that his clips run on the rules' own times. Every number here is read by name from the data, from the kit,
 // from the part or from the layers' file; an angle typed here is an angle of the test's own asking.
-import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { settingNumber } from '../../../../src/data';
@@ -35,7 +35,7 @@ const EPS = 1e-9;
 const deg = (d: number): number => (d * Math.PI) / 180;
 
 interface Frame { name: string; file: string; anchor?: number[] }
-const part = JSON.parse(readFileSync(join(ROOT, 'assets-src', P, 'part.json'), 'utf8')) as { anchor: number[]; size: { px: number; L: number }; frames: Frame[] };
+const part = wholePart(P, ROOT) as { anchor: number[]; size: { px: number; L: number }; frames: Frame[] };
 const PX_L = part.size.px / part.size.L;
 const sizes = new Map<string, [number, number]>();
 function sizeOf(f: Frame): [number, number] {

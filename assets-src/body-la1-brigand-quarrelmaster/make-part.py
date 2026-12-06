@@ -35,6 +35,15 @@ facing, y down) and radians (0 toward his facing, above 0 down the screen):
   crankTurn      the frames of one turn of the crank, in order
   stronger       his stronger form's own `level`, `down` and `crankTurn`; every other number is the plain form's, and
                  `reachL` is the farthest of both forms
+
+FURTHER.JSON (the lead's ruling of Dec 5, 2026, 8:48 PM MT: "NOTHING A PLAYER CANNOT SEE IS PACKED"): the frames and
+the sets of the stronger form (every clip whose name begins with FURTHER_WORD) are written to further.json beside
+part.json, in part.json's own words, and part.json names none of them: the game's packer reads part.json alone, so
+they are in no pack before a scene
+draws them. Every tool of this folder and the code's
+own readers read the two files as one (src/world/bodies/big/whole-part.mjs). They move into part.json, by a
+FURTHER_WORD no clip begins with, in the round in which the scene shows the stronger form and the sheets' builder
+packs it.
 """
 import json, math, os
 import numpy as np
@@ -72,6 +81,18 @@ def hood_top(path):
     y0, tall = int(ys[0]), int(ys[-1]) + 1 - int(ys[0])
     xs = np.where(a[y0:y0 + int(tall * TOP_SHARE)].any(axis=0))[0]
     return np.array([(int(xs[0]) + int(xs[-1]) + 1) / 2, y0])
+
+
+FURTHER_WORD = 'dread'   # the stronger form's clips begin with it: written to further.json
+
+
+def further_set(clip):
+    """Whether a clip is of the stronger form: its frames stand in further.json, not in part.json."""
+    return clip.startswith(FURTHER_WORD)
+
+
+def is_further(name):
+    return further_set((name[len('edge-'):] if name.startswith('edge-') else name).rsplit('-', 1)[0])
 
 
 def main():
@@ -114,9 +135,27 @@ def main():
         'frames': frames,
         'looks': [{'kind': 'enemy', 'look': BODY_ID, 'form': FORM, 'sets': sets}],
     }
+    # the stronger form's frames and sets stand aside, in the file the packer does not read
+    further = {
+        'note': 'MADE BY make-part.py of this folder. The frames and the sets of the stronger form, in part.json\'s own words. '
+                'The game\'s packer reads part.json alone, so these are in no pack (the lead\'s ruling of Dec 5, 2026, 8:48 PM MT: '
+                'nothing a player cannot see is packed); src/world/bodies/big/whole-part.mjs reads the two files as one.',
+        'part': part['part'],
+        'frames': [f for f in frames if is_further(f['name'])],
+        'sets': {clip: keys for clip, keys in sets.items() if further_set(clip)},
+    }
+    part['frames'] = [f for f in frames if not is_further(f['name'])]
+    part['looks'][0]['sets'] = {clip: keys for clip, keys in sets.items() if not further_set(clip)}
     with open(os.path.join(HERE, 'part.json'), 'w') as f:
         json.dump(part, f, indent=2)
         f.write('\n')
+    aside = os.path.join(HERE, 'further.json')
+    if further['frames']:
+        with open(aside, 'w') as f:
+            json.dump(further, f, indent=2)
+            f.write('\n')
+    elif os.path.exists(aside):
+        os.remove(aside)
 
     # the layers' numbers for the painter
     foot = np.array([SPEC['canvas']['footX'], SPEC['canvas']['footY']], float)

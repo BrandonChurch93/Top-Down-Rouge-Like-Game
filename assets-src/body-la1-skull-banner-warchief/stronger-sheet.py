@@ -51,9 +51,21 @@ ROWS = {   # (the part's folder, the key), or the name of an approved figure
 }
 
 
+def whole_part(home):
+    """part.json with the frames and the sets of further.json after its own (the stronger form's, which the game's
+    packer does not read: make-part.py; src/world/bodies/big/whole-part.mjs reads the two files the same way)."""
+    part = json.load(open(os.path.join(home, 'part.json')))
+    aside = os.path.join(home, 'further.json')
+    if os.path.exists(aside):
+        more = json.load(open(aside))
+        part['frames'] = part['frames'] + more['frames']
+        part['looks'][0]['sets'] = {**part['looks'][0]['sets'], **more['sets']}
+    return part
+
+
 def main():
     still_file, px_l, top, words, takes = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4], sys.argv[5]
-    parts = {home: json.load(open(os.path.join(home, 'part.json'))) for home in (HERE, STANDARD)}
+    parts = {home: whole_part(home) for home in (HERE, STANDARD)}
     drawn_l = FS.plan_length()
     for part in parts.values():
         if part['size']['L'] != drawn_l or part['size']['px'] != parts[HERE]['size']['px']:

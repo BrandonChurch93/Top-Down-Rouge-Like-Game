@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BODIES, FURTHER, LINES, WAITING } from '../../../../src/world/bodies/big/index';
+import { furtherOfPart, wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 
 /**
  * The time limit of every test of this file, a named number of its own (the lead's rule of Dec 4, 1:22 AM MT:
@@ -31,10 +32,16 @@ function framesOf(pack: string): Set<string> | null {
 }
 const partNames = (part: string): string[] => read<{ frames: { name: string }[] }>(`assets-src/${part}/part.json`).frames.map((f) => f.name);
 const partFrames = (part: string): string[] => partNames(part).map((name) => `${part}/${name}`);
+/**
+ * The names of a part's frames WHOLE: part.json's, which the game's packer reads and the pack owes, and after
+ * them further.json's, which the packer does not read (the lead's ruling of Dec 5, 2026, 8:48 PM MT: "NOTHING A
+ * PLAYER CANNOT SEE IS PACKED"; src/world/bodies/big/whole-part.mjs).
+ */
+const wholeNames = (part: string): string[] => (wholePart(part, ROOT) as { frames: { name: string }[] }).frames.map((f) => f.name);
 /** The frames of a line's further picture (FURTHER, src/world/bodies/big/index.ts): laid only where the book holds them. */
 const furtherOf = (look: string, form: string): string[] => {
   const row = FURTHER.find((f) => f.look === look && f.form === form), part = partOf(look, form);
-  return row && part ? partNames(part).filter((name) => row.is(name)).map((name) => `${part}/${name}`) : [];
+  return row && part ? wholeNames(part).filter((name) => row.is(name)).map((name) => `${part}/${name}`) : [];
 };
 
 describe('the big bodies the game names and the packs on disk', () => {
@@ -83,10 +90,22 @@ describe('the big bodies the game names and the packs on disk', () => {
       expect(WAITING.some((w) => w.look === f.look && w.form === f.form), `${f.look} waits whole: it needs no row of FURTHER`).toBe(false);
       const later = furtherOf(f.look, f.form);
       expect(later.length, `${f.look}: frames of a further picture in its part`).toBeGreaterThan(0);
-      expect(later.length, `${f.look}: its first picture's frames`).toBeLessThan(partFrames(partOf(f.look, f.form)!).length);
-      // every frame of the further picture is a frame of the part (the pack is asked for none of them above)
-      const whole = new Set(partFrames(partOf(f.look, f.form)!));
-      for (const name of later) expect(whole.has(name), name).toBe(true);
+      const part = partOf(f.look, f.form)!;
+      expect(partFrames(part).length, `${f.look}: its first picture's frames`).toBeGreaterThan(0);
+      // THE FURTHER FRAMES STAND IN THE FILE THE PACKER DOES NOT READ, all of them and no other, and part.json
+      // names none: so the game's own check of the pack (tests/world/sheets/held.test.ts, passed.test.ts) holds
+      // on the pack as it stands, and no byte a player cannot see is fetched.
+      const aside = (furtherOfPart(part, ROOT) as { frames: { name: string }[] } | null)?.frames.map((x) => `${part}/${x.name}`) ?? [];
+      expect([...later].sort(), `${f.look}: the row's frames are further.json's`).toEqual([...aside].sort());
+      for (const name of partNames(part)) expect(f.is(name), `${part}/${name} stands in part.json`).toBe(false);
+    }
+  });
+
+  it('reads a part whole as part.json with further.json after it, no name twice', () => {
+    for (const part of Object.keys(KEYS)) {
+      const names = wholeNames(part), aside = (furtherOfPart(part, ROOT) as { frames: { name: string }[] } | null)?.frames.map((x) => x.name) ?? [];
+      expect(names).toEqual([...partNames(part), ...aside]);
+      expect(new Set(names).size, part).toBe(names.length);
     }
   });
 

@@ -7,6 +7,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { describe, expect, it } from 'vitest';
 import { planTable } from '../../../../src/data/plan-tables';
 import { drawnLengthL } from '../../../../src/world/bodies/plan';
@@ -73,7 +74,7 @@ const FILE_MS = 60_000;
 for (const B of BODIES) {
   const PART = `assets-src/${B.part}`;
   const read = <T>(file: string): T => JSON.parse(readFileSync(join(PART, file), 'utf8')) as T;
-  const part = read<Part>('part.json');
+  const part = wholePart(B.part) as Part;
   const index = read<Index>('keys/index.json');
   // A part cut by hand holds keys.json; a part cut by build.py says the same in prepared.json and keys/index.json.
   const spec: Spec = existsSync(join(PART, 'keys.json'))

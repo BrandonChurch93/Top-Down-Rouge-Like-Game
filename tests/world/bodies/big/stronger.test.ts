@@ -5,6 +5,7 @@
 // part, the layers' file or the body's clips.
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
@@ -24,7 +25,7 @@ const l = layersOf(P);
 const EPS = 1e-9;
 
 interface Frame { name: string; file: string; from: string; anchor?: number[] }
-const part = JSON.parse(readFileSync(join(ROOT, 'assets-src', P, 'part.json'), 'utf8')) as { anchor: number[]; size: { px: number; L: number }; frames: Frame[] };
+const part = wholePart(P, ROOT) as { anchor: number[]; size: { px: number; L: number }; frames: Frame[] };
 const frame = (name: string): Frame | undefined => part.frames.find((f) => f.name === name);
 /** A book that holds every frame of the part, each a unit square: the test reads names and order, not sizes. */
 const book: FrameBook = (name) => (name === SHADOW_FRAME || frame(name.slice(P.length + 1)) ? { wL: 1, hL: 1, ax: 0.5, ay: 0.5 } : null);

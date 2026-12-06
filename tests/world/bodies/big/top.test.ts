@@ -13,6 +13,7 @@ import type { KeyMotion } from '../../../../src/world/bodies/big/index';
 import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
 import { corners, entryOf, groundOf, keyOf, mark, markOf, reach, reachOfFile } from '../../../../src/world/bodies/big/tops.mjs';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 
 interface Part { pack: string; size: { px: number; L: number }; anchor: [number, number]; frames: { name: string; file: string; canvas?: string; anchor?: [number, number] }[] }
 interface PackFrame { wL: number; hL: number; ax: number; ay: number }
@@ -330,7 +331,7 @@ for (const b of BIG) {
       // and no lower than the tallest frame as the painter may draw it at its lowest
       expect(one).toBeGreaterThan(kept.topL * (1 - m.squashShare) * Math.cos(m.tiltRad));
       // the deciding key's frames, read again pixel by pixel
-      const part = JSON.parse(readFileSync(`assets-src/${b.part}/part.json`, 'utf8')) as Part, perPx = part.size.L / part.size.px;
+      const part = wholePart(b.part) as Part, perPx = part.size.L / part.size.px;
       const read = part.frames.filter((f) => keyOf(f.name) === by).map((f): [number, number] => { const r = reachOfFile(process.cwd(), b.part, f.file, groundOf(part, f))!; return [r.topPx, r.sidePx]; });
       expect(read.length).toBeGreaterThan(1);
       const again = (corners(read) as [number, number][]).map(([up, out]) => [Number((up * perPx).toFixed(6)), Number((out * perPx).toFixed(6))]);
@@ -348,7 +349,7 @@ for (const b of BIG) {
 
 for (const b of BIG) {
   const kept = partReach(b.part);
-  const part = JSON.parse(readFileSync(`assets-src/${b.part}/part.json`, 'utf8')) as Part;
+  const part = wholePart(b.part) as Part;
   const perPx = part.size.L / part.size.px;
   // The committed sheet is /root/sheets_builder's alone (public/assets/, by `npm run art`): a part it does not hold
   // yet has no sheet to hold to its top, and the three checks of the sheet wait for it. They run by themselves

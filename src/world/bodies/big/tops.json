@@ -953,11 +953,6 @@
     "death-3": [[0.733496, 0.953906]],
     "open-1": [[1.752441, 0.802148]],
     "open-2": [[1.521191, 0.762402]],
-    "dreaddeath-1": [[1.788574, 1.083984]],
-    "dreaddeath-2": [[1.423633, 0.823828]],
-    "dreaddeath-3": [[0.766016, 0.961133]],
-    "dreadopen-1": [[1.770508, 0.802148]],
-    "dreadopen-2": [[1.513965, 0.776855]],
     "brace-1": [[1.857227, 0.747949]],
     "bow-1": [[1.737988, 0.928613]],
     "bow-2": [[1.737988, 0.928613]],
@@ -965,13 +960,18 @@
     "bow-4": [[1.737988, 0.928613]],
     "bowdown-1": [[1.615137, 0.686523]],
     "hood-1": [[1.857227, 0.234863]],
+    "dreaddeath-1": [[1.788574, 1.083984]],
+    "dreaddeath-2": [[1.423633, 0.823828]],
+    "dreaddeath-3": [[0.766016, 0.961133]],
+    "dreadopen-1": [[1.770508, 0.802148]],
+    "dreadopen-2": [[1.513965, 0.776855]],
     "dreadbow-1": [[1.868066, 1.044238]],
     "dreadbow-2": [[1.868066, 1.044238]],
     "dreadbow-3": [[1.868066, 1.044238]],
     "dreadbow-4": [[1.868066, 1.044238]],
     "dreadbowdown-1": [[1.636816, 0.863574]]
    },
-   "framesSha256": "1abe5cd9b27c958344343e3362ac41105aa4064caf184199d3334104a567cfa0"
+   "framesSha256": "5b88f88da23ca1b85a849575c286c0d71dc70e70d4a38a4bf56a21ef232006bc"
   },
   "body-la1-powder-badger": {
    "look": "enemy_la1_powder_badger",
@@ -1095,7 +1095,7 @@
     "muster-tell-4": [[1.741602, 2.980957]],
     "muster-strike-1": [[1.813867, 2.959277]]
    },
-   "framesSha256": "cb6fb6243bef87ee91de0794517256560d8d5ce7865720e3e83ea8bcc5ad0a34"
+   "framesSha256": "aebf8686cd5ac0a32e0bcab4876a4b709b2ed16ba2410d1fd51dc75e3236a6a8"
   },
   "body-la1-warchief-standard": {
    "look": "enemy_la1_skull_banner_warchief",
@@ -1117,7 +1117,7 @@
     "dreadstand-3": [[3.158008, 0.596191]],
     "dreadlie-1": [[0.646777, 3.327832]]
    },
-   "framesSha256": "8ce6ed96e3623ef0d0254148de12cf09f67ea82f9ba5c2319ab91f02b1a2edcb"
+   "framesSha256": "247f4ead25868c5cd8863cc62cfee29ddfd982e8025594ab9d3a7dfc1934c4ab"
   },
   "body-la1-fox-plunder-rider": {
    "look": "enemy_la1_fox_plunder_rider",
