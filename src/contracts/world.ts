@@ -530,6 +530,13 @@ export interface WorldItem {
    * item is the first with this word: every field of the mark stands on it as on the first, the same
    * numbers of the same picture (its places and sizes, `look`, `form`, `t`, `liveAt`, `endAt`, `mark`,
    * `cut`, `hole`, `paintCut`, `maker`), so a painter keeps no memory of the first to paint the second.
+   * ONE THING the second may carry that the first does not (the lead's ruling of Dec 6, 2026, 12:04 AM MT,
+   * on the floors' builder's fault of 12:01 AM MT: the pale line ran on over a map wall's face, where the
+   * mark's own paint is hidden): the map's walls, as more boxes of `paintCut.boxes`, each in the form and
+   * the frame of a box there and read by the rule of `paintCut` as it stands, so the line is cut at a map's
+   * wall and no paint of the first moves. Every box of the first stands on the second too. A painter of
+   * the line reads the line's own `paintCut` and still keeps no memory of the first. Which walls of the
+   * map are handed, and in which pictures, is the scene's to say.
    * Absent: on a hazard's first listing, which is painted as it always was, and on every other kind; there
    * is no false. Which hazards are listed a second time, and in which pictures, is the scene's to say by
    * the ruling. A painter of the kind hazard reads the word from the rev that lists a second item: one that

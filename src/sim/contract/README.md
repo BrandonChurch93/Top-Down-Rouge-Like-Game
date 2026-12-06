@@ -1111,3 +1111,10 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - THE APP'S, not built here: `src/app/inputs/face.ts` and `src/app/core.ts` l.1337 send the side alone today. To tell a direction the page sends the bearing beside the side; how coarse it makes it (the input is logged at each change) is the page's.
 - PICK (addendum 036 rule 5 names the direction and no shape): two optional keys of the input and one optional key of the state, beside the side. To undo: drop them.
 - Held by `tests/sim/loop/face-dir.test.ts` (9 tests).
+
+### T51: the line may carry the map's walls (Dec 6, 2026, 12:16 AM MT; the lead's ruling of 12:04 AM MT on the floors' builder's fault of 12:01 AM MT; `src/contracts/world.ts` lent by the ruling's naming of its l.530 to l.532)
+
+- The fault: the pale line of a danger mark (addendum 029) ran on over a map wall's face, where the mark's own paint is hidden.
+- THE CLAUSE (`world.ts`, over `line`): the second listing is still the first in every field, with one thing it may carry that the first does not: the map's walls, as more boxes of `paintCut.boxes`, in the form and the frame of a box there, read by the rule of `paintCut` as it stands. Every box of the first stands on the second too. No type moved; no paint of the first moves.
+- Who: the scene's builder hands the boxes on the line's item alone; the marks' painter reads the line's own `paintCut` and keeps no memory of the first, as before.
+- Held by `tests/sim/contract/world-line-walls.test.ts` (5 tests; red first: the sentence's test, 1 of 5).
