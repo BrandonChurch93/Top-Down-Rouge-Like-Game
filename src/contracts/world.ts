@@ -349,20 +349,25 @@ export interface WorldItem {
    * later tick, changed in nothing: `how` is 'planted' (it stands in the ground by itself), 'held' (the body
    * that holds it carries it or holds it up) or 'lie' (it is toppled and lies on the ground); `since` the
    * tick it came to stand so; `until`, on a lying part alone and only once the rules know it, the tick it
-   * stands again: the state of that tick is the first that holds it planted. A painter shows the part by
+   * stands again: the state of that tick is the first that holds it planted; `fall`, on a lying part alone
+   * and only where its maker names one, the side it fell to, 1 to the right and -1 to the left as `facing`
+   * names its sides, yet a sign of its own, not the item's `facing` (PartStand.fall; the lead's ruling of
+   * Dec 6, 2026, 3:05 PM MT; the plan, game-plan/boss-cards/LA1-borderland-keep.md l.151: "a toppled
+   * standard never falls on the rider"; which side keeps that line is the rules' own). A painter shows the part by
    * the word and by `sink.now` against the two ticks, keeps no memory of how it stood, and reads no rule
    * from it: whether the part is a target is the rules' own.
    * Absent: on a part whose maker says nothing, which a painter shows as it did before the word; and on
-   * every other form and kind.
+   * every other form and kind. And `fall` by itself. Absent on a lying part whose maker names no side,
+   * which a painter lays as it did before the key; and on every part that stands or is held.
    * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.138, the Warchief's death: "the standard tilts and
    * falls with it", names the fall and no word of a dead part; the scene's builder's no of Dec 6, 2026,
    * 1:08 AM MT to the first reading, which gave a dead part none): a dead part's item keeps the word of its
-   * last living tick, `how`, `since` and `until` as they stood, as it keeps `since` and `hitAt`; the tick
+   * last living tick, `how`, `since`, `until` and `fall` as they stood, as it keeps `since` and `hitAt`; the tick
    * `until` may lie past its `deadAt` and is not mended. So a standard that lay when its boss was killed is
    * a dead item that lies, and is not drawn standing to fall a second time. To undo: one line of the scene
    * (src/scenes/level/model.ts, layDead) and this sentence.
    */
-  readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined } | undefined;
+  readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined; readonly fall?: 1 | -1 | undefined } | undefined;
   /**
    * kind shape (kit/REQUESTS.md R24): one of the rules' `state.shapes`, the place a weapon of the knight's
    * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.

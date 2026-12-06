@@ -719,6 +719,22 @@ export interface PartStand {
   since: Tick;
   /** On a lying part alone, once known: the tick it stands again. */
   until?: Tick;
+  /**
+   * On a lying part alone: the side it fell to, 1 to the right and -1 to the left on the state's ground (the
+   * two sides `facing` names). A SIGN OF ITS OWN, not the part's facing (the lead's ruling of Dec 6, 2026,
+   * 3:05 PM MT to the second boss roles' builder, whose proposal this key is: a part's `facing` stays what
+   * its maker lays it by, and the side it lies to is said here alone). The plan:
+   * game-plan/boss-cards/LA1-borderland-keep.md l.151, Never: "a toppled standard never falls on the rider".
+   * Which side keeps the plan's line is the maker's own rule: a reader lays the part to the side said and
+   * reads no rule from it.
+   * Written by the part's maker on the tick `how` becomes 'lie', with `since` that tick, and kept as it is
+   * as long as `how` is 'lie' (through its boss's run to it and the heave, to `until`). Absent on a part
+   * that stands or is held, and on a lying part whose maker names no side: a reader then shows it as it did
+   * before the key. Hashed where given (rule 5 of hash.ts: an absent key is not hashed, so a ride whose
+   * parts name no side hashes as before the key). partStandStrays(state) of state.ts holds the form: a side
+   * on a part that does not lie, or a side that is neither 1 nor -1, strays.
+   */
+  fall?: 1 | -1;
 }
 
 /** One body on the field. Kept in state.enemies in id order (ids rise in spawn order). */
@@ -837,6 +853,8 @@ export interface Enemy {
    * `how` is a word of PART_STANDS: 'planted', 'held' or 'lie'. `since` is the tick it came to stand so.
    * `until` stands on a lying part alone: the tick it stands again. Absent while its boss runs to it (the
    * tick is not known before the heave begins), given through the heave; a planted and a held part say none.
+   * `fall` stands on a lying part alone, where its maker names one: the side it fell to, a sign of its own
+   * (the sentence at PartStand.fall).
    * Absent on every body that is no part, and on a part whose maker says nothing (a reader then shows the
    * part as it did before the word). Written by the part's maker alone (the role or the hand that made the
    * part and writes its `facing`), on the tick the part comes to stand so, with `since` that tick; no other
