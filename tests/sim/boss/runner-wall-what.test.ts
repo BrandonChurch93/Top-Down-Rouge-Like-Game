@@ -11,7 +11,11 @@
 //   2. told to rest with the wall live, each disc's end is told once, with the word, as lowered;
 //   3. a signature whose answer names another word of the contract's list: every disc carries that word;
 //   4. no stored ride (replays/, judged/) starts in a level with a Runner's fight: the word, which is
-//      written into the state, is written in none of them.
+//      written into the state, is written in none of them. THE RED OF T53 (the lead's ruling of Dec 6, 2026,
+//      9:25 AM MT, on the Skylord's clause of the same shape, which T52's joined head showed red): a ride
+//      made after the word may start in such a level, and the clause forbids it. It is asked here of one
+//      ride more, made in the test as the capture builder would store one (the real loop from a first
+//      ride's start in the Hart's level, its file by `Sim.replay`), and is red by that ride.
 //
 // What the field does with the word is the field's and the contract's stub's; here the role's ask is held
 // through the stub. Every expected number is read from the data by its name or from the role's own bag.
@@ -25,16 +29,19 @@ import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit, RunnerSeams } from '../../../src/sim/boss/runner';
 import { brambleCutoff, cutoffOwn } from '../../../src/sim/boss/runner-la2';
 import type { Signature } from '../../../src/sim/boss/role';
-import { data } from '../integration/bed';
-import { at, events, rideTo, roleFixture, until } from './role-helpers';
+import { buildModules, createSim } from '../../../src/sim/index';
+import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
+import { at, events, fightOf, rideTo, roleFixture, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 /**
  * The time limit of every test of this file, in the machine's milliseconds: a named number of its own (the
  * lead's rule 1 of Dec 4, 2026, 1:22 AM MT). Three tests ride the role's fixture and one reads the carried
- * rides. No number of the game.
+ * rides. REAL_RIDE_MS: a test that rides the real loop with every real module (the same rule: at least
+ * 240,000). No number of the game.
  */
 const FILE_MS = 60_000;
+const REAL_RIDE_MS = 240_000;
 vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<RunnerKit>;
@@ -72,6 +79,22 @@ function live(strong = false, sign: Signature<RunnerSeams> = brambleCutoff()): F
   until(f, () => f.state.clock.tick >= from, 'the tell\'s end');
   expect(f.state.clock.tick).toBe(from);
   return f;
+}
+
+/** The steps of the ride made in the test: a count of the test, no number of the game. */
+const MADE_STEPS = 600;
+
+/**
+ * A ride made here as the capture builder would store one: the real loop with every real module, from a
+ * first ride's start in the data's first level with the Hart's fight, the bed's rider in the saddle; its
+ * file is the loop's own (`Sim.replay`), of this tree's data set.
+ */
+function madeRide(): { name: string; file: ReplayFile } {
+  const where = fightOf('Runner', false, LAND);
+  const sim = createSim({ ...start, level: where.level, firstRun: false }, BED_SEEDS[0], 'computer', buildModules());
+  const rider = new EveryTickRider(BED_SEEDS[0]);
+  for (let steps = 0; steps < MADE_STEPS && sim.state.run.end === null; steps++) sim.step(rider.inputs(sim.state));
+  return { name: `made here: ${where.level}`, file: sim.replay() };
 }
 
 describe('the Runner\'s wall says what it is (T49, Barrier.what)', () => {
@@ -123,7 +146,10 @@ describe('the Runner\'s wall says what it is (T49, Barrier.what)', () => {
     expect(stored.length).toBeGreaterThan(0);
     const f = live();
     expect(data.level(f.state.meta.start.level).fights.some((x) => x.row.role === 'Runner')).toBe(true);
-    const withRunner = stored.filter((s) => data.level(s.file.start.level).fights.some((x) => x.row.role === 'Runner'));
+    // One ride more: made here, after the word, in a level with a Runner's fight.
+    const made = madeRide();
+    expect(made.file.dataHash).toBe(data.hash);
+    const withRunner = [...stored, made].filter((s) => data.level(s.file.start.level).fights.some((x) => x.row.role === 'Runner'));
     expect(withRunner.map((s) => s.name)).toEqual([]);
-  });
+  }, REAL_RIDE_MS);
 });
