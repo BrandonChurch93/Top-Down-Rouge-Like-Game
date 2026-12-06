@@ -71,10 +71,19 @@ def wrap(draw, text, f, width):
 
 
 def teeth_in(with_word, today):
-    """The patches of a cell that differ from today's same tick: how many, and each one's height in px."""
+    """The patches of a cell that differ from today's same tick: the height in px of each that lies whole in the cell, and how many the cell's edge cuts."""
     mask = np.any(with_word != today, axis=-1).astype(np.uint8)
     n, _, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
-    return sorted(int(stats[i, cv2.CC_STAT_HEIGHT]) for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] >= LEAST)
+    whole, cut_by_edge = [], 0
+    for i in range(1, n):
+        if stats[i, cv2.CC_STAT_AREA] < LEAST:
+            continue
+        left, wide = int(stats[i, cv2.CC_STAT_LEFT]), int(stats[i, cv2.CC_STAT_WIDTH])
+        if left == 0 or left + wide == mask.shape[1]:
+            cut_by_edge += 1
+        else:
+            whole.append(int(stats[i, cv2.CC_STAT_HEIGHT]))
+    return sorted(whole), cut_by_edge
 
 
 def main():
@@ -108,8 +117,8 @@ def main():
     end_box = band(end_row, end_row["right"]["x"] - END_L * px, end_row["right"]["x"] + PAST_L * px)
 
     def said_of(shot_word, shot_today, b):
-        t = teeth_in(cut(still(shot_word), b), cut(still(shot_today), b))
-        return f"{len(t)} teeth in this cell" + (f", {t[0]} to {t[-1]} px tall with the surround" if t else "")
+        t, more = teeth_in(cut(still(shot_word), b), cut(still(shot_today), b))
+        return f"{len(t)} teeth whole in this cell" + (f" ({more} more cut by the cell's edge)" if more else "") + (f", {t[0]} to {t[-1]} px tall with the surround" if t else "")
 
     said, measures, grid = [], [], []
     # The tell: today beside hand-set.
@@ -163,7 +172,8 @@ def main():
     head = [
         f"Dusk Knight - a lane's teeth - V3 {one['name']} - {WINDOWS.get(a.window, a.window)} {W} x {H}",
         f"{a.tree}. Every cell is cut from a still of the marks' dev page (dev/teeth-still.mjs; drawn in {facts['drawing']}); the rows are handed the word by hand "
-        f"(HAND-SET: no builder writes it yet). The rider stands in the gap; the lord stands up the gate line, out of these cells (he is in the film).",
+        f"(HAND-SET: no builder writes it yet). The rider stands in the gap; the lord stands up the gate line, out of these cells (he is in the film). "
+        f"The teeth's sides are laid soft, as the facing blade's are (4 tones across one px; on the sheet of MARKS 47 they were hard).",
     ]
     out_name = f"Dusk Knight - a lane's teeth V3 {a.window}"
     os.makedirs(a.out, exist_ok=True)
