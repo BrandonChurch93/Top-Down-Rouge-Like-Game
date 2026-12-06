@@ -16,9 +16,9 @@ import { weapons } from '../../../../src/sim/weapons/index';
 import { warningBudget } from '../../../../src/sim/enemies/plan';
 import { bodiesOf, hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
-import { idByName, rulesOf, walkerOf } from './bed';
+import { atWindowItself, idByName, loopBound, rulesOf, walkerOf } from './bed';
 
-const probe = makeBed();
+const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
 const names = [...new Set(all.map((c) => c.elite))];
 
@@ -32,7 +32,7 @@ describe('the named elites in the real module', () => {
     const cards = all.filter((c) => c.elite === name);
     const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
     expect(far).toBeGreaterThan(0);
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(name).id, 'namedElite', { x: rider.x + far, y: rider.y });
     const seen = new Map<number, { attack: string; elite: boolean; rest: boolean }>();
@@ -59,7 +59,7 @@ describe('the named elites in the real module', () => {
     const card = rallies.find((c) => c.heading === heading)!;
     const cards = all.filter((c) => c.elite === card.elite);
     const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far, y: rider.y });
     // A walking regular of the elite's own land: the body every rally's When line names.
@@ -86,7 +86,7 @@ describe('the named elites in the real module', () => {
     const card = all.find((c) => c.heading === heading)!;
     const tether = eliteNumber(heading, 'tether_L');
     const far = Math.max(...all.filter((c) => c.elite === NAME && eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(NAME).id, 'namedElite', { x: rider.x + far, y: rider.y });
     // A walking regular of the elite's own land: the body every rally's When line names.
@@ -126,7 +126,7 @@ describe('the named elites in the real module', () => {
   it('the Alpha Dire Wolf\'s Briar Snag is the module\'s follow-up: the place of his card passes to it on the tick it is laid', () => {
     const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
     const card = all.find((c) => c.heading === heading)!;
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     // Set down beyond the card's range of a rider who stands: his arrival is over before he comes into it
     // (he begins no attack while he arrives), and he lunges from its far edge.
@@ -146,7 +146,9 @@ describe('the named elites in the real module', () => {
     expect(held, 'he held his card\'s place on the tick before').toBe(true);
     expect(e.ai['place'], 'and holds none now').toBeUndefined();
     // Nothing of his takes it back while the snag lies and no card of his begins.
+    const turn = loopBound(bed, 'the snag gone or a card of his begun');
     while (snag() && e.ai['st'] !== 'tell') {
+      turn();
       expect(e.ai['place']).toBeUndefined();
       bed.step();
     }
@@ -159,7 +161,7 @@ describe('the named elites in the real module', () => {
   it('the Alpha Dire Wolf\'s Briar Snag rests by the module: its footprint is no free site of the land until the rest\'s end after the snag\'s, and the hand\'s bag keeps none', () => {
     const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
     const card = all.find((c) => c.heading === heading)!;
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + eliteNumber(heading, 'range_L') + eliteNumber(heading, 'range_L'), y: rider.y });
     const snag = (): Hazard | undefined => hazardsOf(bed, e).find((h) => h.own['form'] === 'patch' && h.phase !== 'spent');
@@ -198,7 +200,7 @@ describe('the named elites in the real module', () => {
     const heading = 'Crossed Hex-Wands, Elder Briar Witch';
     const card = all.find((c) => c.heading === heading)!;
     expect(card.patch!.rule).toBe(false);
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + eliteNumber(heading, 'range_L'), y: rider.y });
     const glyph = (): Hazard | undefined => hazardsOf(bed, e).find((h) => h.own['form'] === 'patch' && h.phase !== 'spent');
@@ -222,7 +224,7 @@ describe('the named elites in the real module', () => {
     const WEAPON = 'test.weapon' as DataId;
     /** The Caller in the card's range of a rider who stands, stepped until its staff stands: the bed, the Caller and the staff. */
     const planted = (hpMult?: number): { bed: ReturnType<typeof makeBed>; e: Enemy; staff: Enemy } => {
-      const bed = makeBed();
+      const bed = atWindowItself(makeBed());
       const rider = bed.state.rider.pos;
       const e = bed.put(idByName(NAME).id, 'namedElite', { x: rider.x + (eliteNumber(heading, 'rangeFrom_L') + eliteNumber(heading, 'range_L')) / 2, y: rider.y }, hpMult);
       const staff = (): Enemy | undefined => bed.state.enemies.find((o) => o.form === 'part' && o.parent === e.id && !o.gone);
@@ -519,7 +521,7 @@ describe('the named elites in the real module', () => {
     const RUSH = 'Twin-Blade Rush, Dread Champion';
     const veteranCards = (bed: Bed) => eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, true).filter((c) => c.elite === NAME);
     const veteran = (): Bed => {
-      const bed = makeBed();
+      const bed = atWindowItself(makeBed());
       bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('elite_veteran_from_level') };
       return bed;
     };
@@ -599,7 +601,7 @@ describe('the named elites in the real module', () => {
     });
 
     it('a plain Champion killed leaves none', () => {
-      const bed = makeBed();
+      const bed = atWindowItself(makeBed());
       expect(bed.state.meta.level.level).toBeLessThan(bed.data.number('elite_veteran_from_level'));
       expect(fell(bed, 0)).toBeUndefined();
       expect(bed.state.hazards.length).toBe(0);

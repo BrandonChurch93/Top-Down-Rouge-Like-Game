@@ -1,0 +1,410 @@
+{
+ "made": "python3 assets-src/walls-la1/proof39.py",
+ "tree": "a74bd4d629e59ef37baca73f393a8ba3316cee75",
+ "main": "c2535c667522c30a533a7c697ab913909764f26d",
+ "was": "857ac0abd0fe6524ddc4529c8902ca966e7060b2",
+ "scene": "f58369b810eed3802ad4f40a2295a1e0617b539b",
+ "windows": {
+  "wide": {
+   "held": {
+    "level": "LA1.7",
+    "px_per_L": 64.918,
+    "stills": 2,
+    "below": {
+     "tick": 12966,
+     "the_block_by_the_rules": {
+      "x": 3.7075086707457037,
+      "y": 1.09794834462125,
+      "r": 0.5
+     },
+     "the_knight_by_the_rules": {
+      "x": 3.739755252590676,
+      "y": 1.9573435726504236
+     },
+     "the_knight_from_the_blocks_place_L": 0.86,
+     "the_knight_under_the_blocks_place_L": 0.859,
+     "px_that_differ_was_now": 1567,
+     "was": {
+      "px": 1569,
+      "wide_L": 1.16,
+      "tall_L": 0.89,
+      "upper_edge_over_the_place_L": 0.6,
+      "lower_edge_under_the_place_L": 0.29
+     },
+     "now": {
+      "px": 940,
+      "wide_L": 1.16,
+      "tall_L": 0.89,
+      "upper_edge_over_the_place_L": 0.4,
+      "lower_edge_under_the_place_L": 0.49
+     },
+     "ground_between_the_pictures_lower_edge_and_the_knights_place_L_was": 0.56,
+     "ground_between_the_pictures_lower_edge_and_the_knights_place_L_now": 0.36
+    },
+    "above": {
+     "tick": 13164,
+     "the_block_by_the_rules": {
+      "x": 3.7075086707457037,
+      "y": 1.09794834462125,
+      "r": 0.5
+     },
+     "the_knight_by_the_rules": {
+      "x": 3.7406199910841282,
+      "y": 0.2385859993527094
+     },
+     "the_knight_from_the_blocks_place_L": 0.86,
+     "the_knight_under_the_blocks_place_L": -0.859,
+     "px_that_differ_was_now": 3330,
+     "was": {
+      "px": 2741,
+      "wide_L": 1.16,
+      "tall_L": 0.89,
+      "upper_edge_over_the_place_L": 0.6,
+      "lower_edge_under_the_place_L": 0.3
+     },
+     "now": {
+      "px": 2584,
+      "wide_L": 1.16,
+      "tall_L": 0.89,
+      "upper_edge_over_the_place_L": 0.4,
+      "lower_edge_under_the_place_L": 0.5
+     },
+     "ground_between_the_knights_place_and_the_pictures_upper_edge_L_was": 0.26,
+     "ground_between_the_knights_place_and_the_pictures_upper_edge_L_now": 0.46
+    },
+    "the_picture_moved_down_L": 0.2
+   },
+   "crack": {
+    "level": "LA1.4",
+    "px_per_L": 64.918,
+    "stills": 71,
+    "whole": {
+     "tick": 44292,
+     "block": 0,
+     "x": -2.474862933980318,
+     "y": 3.7048242714761797,
+     "was": {
+      "box": {
+       "px": 2742,
+       "wide_L": 1.16,
+       "tall_L": 0.89,
+       "upper_edge_over_the_place_L": 0.61,
+       "lower_edge_under_the_place_L": 0.29
+      },
+      "reading": {
+       "px_darker_than_the_whole_block_by_more_than": {
+        "20": 61,
+        "60": 0
+       },
+       "of_the_px_the_frame_covers": 2119
+      },
+      "nearer": {
+       "block_whole": 15.73,
+       "block_cracked": 31.1,
+       "px_where_the_two_frames_differ": 496
+      }
+     },
+     "now": {
+      "box": {
+       "px": 2569,
+       "wide_L": 1.16,
+       "tall_L": 0.89,
+       "upper_edge_over_the_place_L": 0.41,
+       "lower_edge_under_the_place_L": 0.49
+      },
+      "reading": {
+       "px_darker_than_the_whole_block_by_more_than": {
+        "20": 58,
+        "60": 0
+       },
+       "of_the_px_the_frame_covers": 2119
+      },
+      "nearer": {
+       "block_whole": 11.49,
+       "block_cracked": 21.0,
+       "px_where_the_two_frames_differ": 521
+      }
+     }
+    },
+    "cracked": {
+     "tick": 45693,
+     "block": 2,
+     "x": 0.49576367687949874,
+     "y": 8.198491480156594,
+     "ticks_after_the_lane_ended_at_it": 66,
+     "was": {
+      "box": {
+       "px": 2729,
+       "wide_L": 1.14,
+       "tall_L": 0.88,
+       "upper_edge_over_the_place_L": 0.59,
+       "lower_edge_under_the_place_L": 0.28
+      },
+      "reading": {
+       "px_darker_than_the_whole_block_by_more_than": {
+        "20": 163,
+        "60": 14
+       },
+       "of_the_px_the_frame_covers": 2119
+      },
+      "nearer": {
+       "block_whole": 26.73,
+       "block_cracked": 24.18,
+       "px_where_the_two_frames_differ": 497
+      }
+     },
+     "now": {
+      "box": {
+       "px": 2537,
+       "wide_L": 1.14,
+       "tall_L": 0.88,
+       "upper_edge_over_the_place_L": 0.39,
+       "lower_edge_under_the_place_L": 0.48
+      },
+      "reading": {
+       "px_darker_than_the_whole_block_by_more_than": {
+        "20": 187,
+        "60": 46
+       },
+       "of_the_px_the_frame_covers": 2119
+      },
+      "nearer": {
+       "block_whole": 30.73,
+       "block_cracked": 23.93,
+       "px_where_the_two_frames_differ": 529
+      }
+     }
+    }
+   }
+  },
+  "phoneUpright": {
+   "held": {
+    "level": "LA1.7",
+    "px_per_L": 96.442,
+    "stills": 2,
+    "below": {
+     "tick": 12966,
+     "the_block_by_the_rules": {
+      "x": 3.7075086707457037,
+      "y": 1.09794834462125,
+      "r": 0.5
+     },
+     "the_knight_by_the_rules": {
+      "x": 3.740617597458517,
+      "y": 1.957310782113095
+     },
+     "the_knight_from_the_blocks_place_L": 0.86,
+     "the_knight_under_the_blocks_place_L": 0.859,
+     "px_that_differ_was_now": 3482,
+     "was": {
+      "px": 3446,
+      "wide_L": 1.15,
+      "tall_L": 0.9,
+      "upper_edge_over_the_place_L": 0.61,
+      "lower_edge_under_the_place_L": 0.29
+     },
+     "now": {
+      "px": 2071,
+      "wide_L": 1.15,
+      "tall_L": 0.89,
+      "upper_edge_over_the_place_L": 0.4,
+      "lower_edge_under_the_place_L": 0.49
+     },
+     "ground_between_the_pictures_lower_edge_and_the_knights_place_L_was": 0.57,
+     "ground_between_the_pictures_lower_edge_and_the_knights_place_L_now": 0.37
+    },
+    "above": {
+     "tick": 13164,
+     "the_block_by_the_rules": {
+      "x": 3.7075086707457037,
+      "y": 1.09794834462125,
+      "r": 0.5
+     },
+     "the_knight_by_the_rules": {
+      "x": 3.74061691978011,
+      "y": 0.23858588102054334
+     },
+     "the_knight_from_the_blocks_place_L": 0.86,
+     "the_knight_under_the_blocks_place_L": -0.859,
+     "px_that_differ_was_now": 7389,
+     "was": {
+      "px": 6092,
+      "wide_L": 1.14,
+      "tall_L": 0.89,
+      "upper_edge_over_the_place_L": 0.6,
+      "lower_edge_under_the_place_L": 0.29
+     },
+     "now": {
+      "px": 5747,
+      "wide_L": 1.14,
+      "tall_L": 0.89,
+      "upper_edge_over_the_place_L": 0.4,
+      "lower_edge_under_the_place_L": 0.49
+     },
+     "ground_between_the_knights_place_and_the_pictures_upper_edge_L_was": 0.26,
+     "ground_between_the_knights_place_and_the_pictures_upper_edge_L_now": 0.46
+    },
+    "the_picture_moved_down_L": 0.2
+   },
+   "crack": {
+    "level": "LA1.4",
+    "px_per_L": 96.442,
+    "stills": 71,
+    "whole": {
+     "tick": 44238,
+     "block": 0,
+     "x": -4.376497977200077,
+     "y": 3.112924442387729,
+     "was": {
+      "box": {
+       "px": 6029,
+       "wide_L": 1.15,
+       "tall_L": 0.89,
+       "upper_edge_over_the_place_L": 0.6,
+       "lower_edge_under_the_place_L": 0.29
+      },
+      "reading": {
+       "px_darker_than_the_whole_block_by_more_than": {
+        "20": 256,
+        "60": 4
+       },
+       "of_the_px_the_frame_covers": 4699
+      },
+      "nearer": {
+       "block_whole": 18.53,
+       "block_cracked": 26.19,
+       "px_where_the_two_frames_differ": 967
+      }
+     },
+     "now": {
+      "box": {
+       "px": 5705,
+       "wide_L": 1.15,
+       "tall_L": 0.89,
+       "upper_edge_over_the_place_L": 0.4,
+       "lower_edge_under_the_place_L": 0.49
+      },
+      "reading": {
+       "px_darker_than_the_whole_block_by_more_than": {
+        "20": 197,
+        "60": 0
+       },
+       "of_the_px_the_frame_covers": 4699
+      },
+      "nearer": {
+       "block_whole": 14.85,
+       "block_cracked": 31.82,
+       "px_where_the_two_frames_differ": 1004
+      }
+     }
+    },
+    "cracked": {
+     "tick": 45639,
+     "block": 2,
+     "x": -1.4081021355850205,
+     "y": 7.6062966383986925,
+     "ticks_after_the_lane_ended_at_it": 66,
+     "was": {
+      "box": {
+       "px": 6039,
+       "wide_L": 1.15,
+       "tall_L": 0.88,
+       "upper_edge_over_the_place_L": 0.6,
+       "lower_edge_under_the_place_L": 0.28
+      },
+      "reading": {
+       "px_darker_than_the_whole_block_by_more_than": {
+        "20": 418,
+        "60": 32
+       },
+       "of_the_px_the_frame_covers": 4699
+      },
+      "nearer": {
+       "block_whole": 23.4,
+       "block_cracked": 16.24,
+       "px_where_the_two_frames_differ": 999
+      }
+     },
+     "now": {
+      "box": {
+       "px": 5617,
+       "wide_L": 1.15,
+       "tall_L": 0.88,
+       "upper_edge_over_the_place_L": 0.4,
+       "lower_edge_under_the_place_L": 0.48
+      },
+      "reading": {
+       "px_darker_than_the_whole_block_by_more_than": {
+        "20": 568,
+        "60": 97
+       },
+       "of_the_px_the_frame_covers": 4699
+      },
+      "nearer": {
+       "block_whole": 33.18,
+       "block_cracked": 16.75,
+       "px_where_the_two_frames_differ": 1001
+      }
+     }
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The fallen block's lower pivot and its darker, wider cracks laid by the game, was and now, main c2535c66 with the scene's T49 - thirty-ninth sheet, page 1 of 3 - 2282x4239.jpg",
+   "bytes": 2990161,
+   "quality": 92,
+   "size": [
+    2282,
+    4239
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The fallen block's lower pivot and its darker, wider cracks laid by the game, was and now, main c2535c66 with the scene's T49 - thirty-ninth sheet, page 2 of 3 - 3338x1989.jpg",
+   "bytes": 1413809,
+   "quality": 92,
+   "size": [
+    3338,
+    1989
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The fallen block's lower pivot and its darker, wider cracks laid by the game, was and now, main c2535c66 with the scene's T49 - thirty-ninth sheet, page 3 of 3 - 3338x2232.jpg",
+   "bytes": 1680436,
+   "quality": 92,
+   "size": [
+    3338,
+    2232
+   ]
+  }
+ ],
+ "fault": "(1) PARTS PASS THROUGH EACH OTHER: held from below, the mounted knight's picture stands over nearly the whole block, WAS and NOW, and NOW more of the block lies behind him (it stands lower). By the rules he is in front of it and the order is right, but a fresh eye sees a knight standing in a block: horse and rider are taller than the block and than the ground the solid leaves between them. The pivot does not cure it and no pivot can. (2) VISIBLE SEAM OR EDGE: NOW the block that lies at the ring's edge (the cracked one) stands with its foot and its loose stones on the ring's dark rim and its pale band; WAS it ended at the rim. The rules let a block lie there. (3) FLAT OR PLASTIC MATERIAL: the crack NOW is one dark jagged line of much the same width from the top to the foot: it reads as a line drawn on the stone more than as a break in it: no chipped edge, no lighter broken face beside it, and the right half sits no further off than it did. (4) BLURRY WHERE IT SHOULD BE SHARP: in the wide window the block is drawn smaller than its file and its joints run together at 100 percent, WAS and NOW; the crack NOW is the one thing in it that stays sharp. (5) MOTION THAT FLOATS (a still cannot show it; said from the measure): from above the knight is stopped with bare ground between his hooves and the picture NOW, where WAS his hooves touched it; from below he comes nearer the picture than he did. The two sides are nearly even NOW. (6) FLICKER OR POP: whole to cracked is one picture swapped for another at one tick; no still here shows the tick itself. (7) EMPTY OR UNFINISHED: the Gargoyle is a stand-in. (8) DOES NOT MATCH THE APPROVED PICTURE: there is none of the block; nothing here is approved.",
+ "seen": "Q4, THE PIVOT. Held from above, WAS: the horse's hooves touch the block's upper stones and the block's picture stands out over the solid's upper edge (the magenta ring). NOW: a strip of grass lies between hooves and block, the picture's top lies a little inside the ring and its foot on the ring's lower edge: the picture sits in the ring. Held from below, WAS and NOW: the knight stands in front of the block and covers most of it; NOW the block's upper stones show over his plume less than they did. Q5, THE CRACKS. WAS: at 100 percent the cracked block reads as the whole one; at 300 percent a thin seam shows and the right half sits a little lower. NOW: at 100 percent in both windows a dark jagged line runs from the upper stones to the foot, left of the middle of the right half; the whole block beside it has none. The block's foot NOW lies on the ring's rim (my fault 2). Nothing here was looked at in motion.",
+ "the_pictures_by_their_files": {
+  "was": {
+   "block_whole": {
+    "foot_under_the_anchor_L": 0.291,
+    "top_over_the_anchor_L": 0.603,
+    "wide_L": 1.0048
+   },
+   "block_cracked": {
+    "foot_under_the_anchor_L": 0.282,
+    "top_over_the_anchor_L": 0.601,
+    "wide_L": 1.0048
+   }
+  },
+  "now": {
+   "block_whole": {
+    "foot_under_the_anchor_L": 0.491,
+    "top_over_the_anchor_L": 0.403,
+    "wide_L": 1.0048
+   },
+   "block_cracked": {
+    "foot_under_the_anchor_L": 0.482,
+    "top_over_the_anchor_L": 0.401,
+    "wide_L": 1.0048
+   }
+  }
+ }
+}

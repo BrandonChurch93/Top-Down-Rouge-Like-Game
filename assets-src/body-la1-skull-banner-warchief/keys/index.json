@@ -845,6 +845,210 @@
     539
    ],
    "stance": 191.5
+  },
+  "dreadentry-1": {
+   "sheet": "original/t2_dreadentry.png",
+   "sheetSha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57",
+   "sheetBox": [
+    360,
+    24,
+    606,
+    865
+   ],
+   "factor": 1.47977,
+   "calBodyPx": 346,
+   "calPx": 599,
+   "box": [
+    720,
+    56,
+    364,
+    1244
+   ],
+   "stance": 180.0,
+   "canvas": {
+    "width": 1800,
+    "height": 1400,
+    "footX": 900,
+    "footY": 1300
+   }
+  },
+  "dreadentry-2": {
+   "sheet": "original/t2_dreadentry.png",
+   "sheetSha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57",
+   "sheetBox": [
+    647,
+    76,
+    1024,
+    857
+   ],
+   "factor": 1.47977,
+   "calBodyPx": 346,
+   "calPx": 599,
+   "box": [
+    652,
+    144,
+    558,
+    1156
+   ],
+   "stance": 247.5,
+   "canvas": {
+    "width": 1800,
+    "height": 1400,
+    "footX": 900,
+    "footY": 1300
+   }
+  },
+  "dreadentry-3": {
+   "sheet": "original/t2_dreadentry.png",
+   "sheetSha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57",
+   "sheetBox": [
+    1005,
+    236,
+    1358,
+    861
+   ],
+   "factor": 1.47977,
+   "calBodyPx": 346,
+   "calPx": 599,
+   "box": [
+    672,
+    375,
+    522,
+    925
+   ],
+   "stance": 228.0,
+   "canvas": {
+    "width": 1800,
+    "height": 1400,
+    "footX": 900,
+    "footY": 1300
+   }
+  },
+  "dreadentry-4": {
+   "sheet": "original/t2_dreadentry.png",
+   "sheetSha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57",
+   "sheetBox": [
+    1383,
+    218,
+    1668,
+    857
+   ],
+   "factor": 1.47977,
+   "calBodyPx": 346,
+   "calPx": 599,
+   "box": [
+    692,
+    354,
+    422,
+    946
+   ],
+   "stance": 207.5,
+   "canvas": {
+    "width": 1800,
+    "height": 1400,
+    "footX": 900,
+    "footY": 1300
+   }
+  },
+  "muster-tell-1": {
+   "sheet": "original/t1_mustera.png",
+   "sheetSha256": "a928fe28c009d71b19b80ff4eb85ffd8eb5ef31a863fbbcbdef31ef63b123486",
+   "sheetBox": [
+    656,
+    15,
+    1033,
+    898
+   ],
+   "factor": 1.1179,
+   "calBodyPx": 458,
+   "calPx": 804,
+   "box": [
+    686,
+    163,
+    421,
+    987
+   ],
+   "stance": 214.0
+  },
+  "muster-tell-2": {
+   "sheet": "original/t1_mustera.png",
+   "sheetSha256": "a928fe28c009d71b19b80ff4eb85ffd8eb5ef31a863fbbcbdef31ef63b123486",
+   "sheetBox": [
+    1142,
+    159,
+    1625,
+    904
+   ],
+   "factor": 1.1179,
+   "calBodyPx": 458,
+   "calPx": 804,
+   "box": [
+    600,
+    317,
+    540,
+    833
+   ],
+   "stance": 299.5
+  },
+  "muster-tell-3": {
+   "sheet": "original/t1_musterb.png",
+   "sheetSha256": "620c44f92c0609a3975f281982162a9de7d92b31502e27f9f23ee45a61f827c1",
+   "sheetBox": [
+    391,
+    208,
+    809,
+    801
+   ],
+   "factor": 1.41436,
+   "calBodyPx": 362,
+   "calPx": 728,
+   "box": [
+    676,
+    311,
+    591,
+    839
+   ],
+   "stance": 223.5
+  },
+  "muster-tell-4": {
+   "sheet": "original/t2_musterc.png",
+   "sheetSha256": "89bfac464e80166abff7f01b2890542ea86e82bea57a4734ce2ea9c31f2e8c59",
+   "sheetBox": [
+    639,
+    442,
+    1672,
+    902
+   ],
+   "factor": 1.04277,
+   "calBodyPx": 491,
+   "calPx": 893,
+   "box": [
+    647,
+    670,
+    1077,
+    480
+   ],
+   "stance": 253.0
+  },
+  "muster-strike-1": {
+   "sheet": "original/t2_musterd.png",
+   "sheetSha256": "fdd00b7a2519ae45179c6ba41fed80c86e26cb799892b454e4be01636ac865e2",
+   "sheetBox": [
+    629,
+    423,
+    1672,
+    903
+   ],
+   "factor": 1.04065,
+   "calBodyPx": 492,
+   "calPx": 892,
+   "box": [
+    632,
+    650,
+    1085,
+    500
+   ],
+   "stance": 267.5
   }
  }
 }
