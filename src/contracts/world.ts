@@ -535,6 +535,16 @@ export interface WorldItem {
    */
   readonly cut?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
   /**
+   * A strike seen and hurting no more (the lead's order of Dec 6, 2026, 3:30 PM MT; the marks painter's
+   * word of 4:08 PM MT). On an item of the row `warning` or `hazard` that the scene lists for a hazard of
+   * the state: 'spent' from the tick the hazard's own `seen` says 'spent' (src/sim/contract/types.ts,
+   * Hazard.seen; the ONE reading is seenSpent of src/sim/contract/seen.ts) to the end of its strike: the
+   * strike is shown still and hurts no more. Written by the scene; a reader reads it and never writes it.
+   * Absent: a hazard that hurts or can hurt still, as before the word, and every other kind. A painter
+   * that does not read it lays the strike as one that hurts: more is warned of, never less.
+   */
+  readonly seen?: 'spent' | undefined;
+  /**
    * kinds hazard and warning, on an item the scene makes from a hazard whose shape that hurts has a hole (R81,
    * the scene's need; the lead's ruling of Dec 4, 2026, 3:17 AM MT; src/sim/contract/types.ts, HoledShape:
    * `of` the whole shape, `hole` a box cut out of it; game-plan/boss-cards/LA7-gloaming-glade.md l.53, "left
