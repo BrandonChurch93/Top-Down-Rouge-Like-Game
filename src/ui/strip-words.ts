@@ -664,17 +664,10 @@ export function lineBase(item: { rect: Rect; sizePx: number; lineHeight: number;
   return Math.round((item.rect.y + (item.rect.height - line * fit) / HALF + under * fit) / unit) * unit;
 }
 
-/** The plates of the kit a word with a tail stands on at some moment of the carried files, by part (src/ui/tail-plates.json, held by tests/ui/caps-on-plates.test.ts). */
-const TAIL_PLATES = new Set((tailPlates as unknown as { parts: string[] }).parts);
 /** How far a tail keeps from the foot of its plate's face, in the window's own pixels (the lead's ruling of Dec 6, 2026, 4:09 AM MT: "nearer than 2 px to the inner rim"). */
 export const TAIL_CLEAR_PX = 2;
 /** What a sum of laid lengths may add, in px: far under a pixel. */
 const FILL_HAIR_PX = 1e-6;
-/**
- * THE COUNTED PLATES, as "screen part" (src/ui/tail-plates.json `counted`): the plates of a screen whose every word of small letters, at every moment of the carried files, holds a figure and no
- * letter with a tail (a count: "3 of 5"). Held by tests/ui/caps-on-plates.test.ts against the carried files.
- */
-const COUNTED_PLATES = new Set(Object.entries((tailPlates as unknown as { counted: Record<string, string[]> }).counted).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
 /**
  * THE FRAMES THAT ARE PLATES OF ONE LINE (src/ui/tail-plates.json `lines`: the lesson's plate): cut in nine, so the
  * register calls them frames, and laid as a plate with one line of words in its middle. A word of one line alone
@@ -703,15 +696,6 @@ export function deepTail(sizePx: number, weight: number): number | null {
   const tails = FACES[String(weight)]?.tails;
   const deep = tails === undefined ? [] : Object.values(tails).filter((d): d is number => d !== undefined);
   return deep.length === 0 ? null : Math.max(...deep) * sizePx;
-}
-
-/**
- * Whether a word is of the kind a tail can stand in: it holds a small letter (one that has a capital of its
- * own). A word in capitals and figures only ("CONTINUE", "79 / 100", "LT") cannot, whatever it says at another
- * moment: a lift of it would be "a lift with no need" (the lead's Twin ruling), so its plate's line is (i).
- */
-export function canTail(text: string): boolean {
-  return [...text].some((ch) => ch !== ch.toUpperCase());
 }
 
 /**
@@ -762,8 +746,6 @@ export function faceRows(drawn: Drawn, box: Rect): { top: number; foot: number }
 
 /** What `capsOnPlates` asks of the kit about a thing that is drawn. */
 export interface PlateWords {
-  /** The screen the words are of (the carried file's own `screen_id`). */
-  screen: string;
   /** A plate of the kit: a button, a tab, a pill, a strip, a bar's track (the register's own word). */
   plate(item: Item): boolean;
   /** A plate with a well: a bar's track, whose fill is laid in it. */
@@ -820,11 +802,13 @@ export interface PlateWords {
  * of the kit's register itself (`dead`: a spent tool's dashed box), keeps its mark where a marked word of the same size and weight stands on a plate of the kit of
  * the same size, its box as far under the plate's top and as high: it is drawn on that word's line, with its
  * lift.
- * A LIFT WITH NO NEED COMES BACK (the same ruling, of the Twin): the line of a tail is the line of a word that
- * holds a tail, and of a word of small letters (`canTail`) on a plate a tail stands on at some moment of the
- * carried files (src/ui/tail-plates.json: a chip, a name's plate, a pill). A word in capitals and figures only
- * ("CONTINUE", "79 / 100"), and a word on a plate no tail ever stands on (the strip's "Level 21"), stands by
- * (i): no tail can come on its line; it is lifted only as one of a row.
+ * A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of Dec 6, 2026, 9:11 AM MT, over (iii) of
+ * 6:41 AM: "line (ii) binds a plate only where the word carries a letter with a tail; capitals with no tail are
+ * held by the middle alone"; his order of 10:06 AM on the seventh reader's rows 310 and 311: the one large
+ * strip's name, "Greatsword", stood 3 px over the middle, lifted "as if a tail could come"; "a word with no
+ * letter that hangs below the line is held by its middle alone; the lift comes only for a word that has a
+ * tail"). So the line of a tail is the line of a word that holds a tail itself (`tailOf`); every other word
+ * stands by (i), whatever its plate holds at another moment, and is lifted only as one of a row.
  * A FRAME THAT IS A PLATE OF ONE LINE (the lesson's plate; `LINE_FRAMES`; the lead's order of Dec 6, 2026, 8:40 AM
  * MT, row (4), on the sixth reader's thirteenth table: its words stood 5 and 6 px high) is a plate here: a word
  * of one line alone in its middle keeps its mark. The table tells no face of it, so nothing is lifted on it:
@@ -891,11 +875,9 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     of.words.push(item);
     rows.set(row, of);
     marks.push({ word: item, plate, size, row: of });
-    // A LIFT WITH NO NEED: a word in capitals and figures only holds no tail, and on a plate no tail stands on at any moment none comes: it stands by (i), and is lifted only with its row.
-    // A COUNTED PLATE (the lead's ruling D3 of Dec 6, 2026, 8:08 AM MT: "a plate whose every word is known to carry no tail (a counted pill "N of M", "Level N") stands by its capitals in the
-    // face's middle ...: no lift for a tail it never shows"): the table tells such plates screen by screen (`COUNTED_PLATES`).
-    if (tailOf(item.text, size, item.weight) === null && !(canTail(item.text) && plate.kind !== 'text' && plate.piece !== undefined && TAIL_PLATES.has(plate.piece.part) && !COUNTED_PLATES.has(`${kit.screen} ${plate.piece.part}`))) return;
-    // THE PLATE'S LINE: by the face's deepest tail at this size, whatever letters the word holds.
+    // A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of 9:11 AM MT): it stands by (i), and is lifted only with its row.
+    if (tailOf(item.text, size, item.weight) === null) return;
+    // THE PLATE'S LINE OF A TAIL: by the face's deepest tail at this size, whichever tail the word holds.
     const tail = deepTail(size, item.weight);
     const face = tail === null ? null : kit.face(plate);
     if (tail === null || face === null) return;

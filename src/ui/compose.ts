@@ -1493,7 +1493,6 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // on a tail's line is lifted clear of the foot of its plate's lit face (his ruling of 6:41 AM MT, ONE PLATE, ONE
   // LINE); the word on a lit plate's empty twin (a plate painted dead) stands on the lit plate's line.
   capsOnPlates(items, {
-    screen: carried.screen_id,
     plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
     well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
     dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),

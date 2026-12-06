@@ -17,6 +17,9 @@
 // line as a word with one, so two like plates in a row, and one plate at two moments, read level." "A lit plate
 // and its empty twin ARE like plates." THE FACE: "a row counts as the lit flat face when its light is within 4
 // of the face's own".
+// A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of 9:11 AM MT, over (iii): "line (ii) binds a
+// plate only where the word carries a letter with a tail; capitals with no tail are held by the middle alone";
+// his order of 10:06 AM on the seventh reader's rows 310 and 311): such a word is lifted only as one of a row.
 // THIS FILE IS THE COUNTING SCRIPT of that ruling: every carried file of the four windows; every marked word
 // counted IN WHOLE ROWS as a reader counts them on the still (the baseline's row, the tail's last row by the
 // face's DEEPEST tail at the word's drawn size, the rows of the plate's lit flat face as laid); and it PRINTS
@@ -61,6 +64,8 @@ const MOMENT_PX = 2;
 const LINE = ink as unknown as { rise: number; fall: number };
 const FACES = (ink as unknown as { weights: Record<string, { caps: number; tails: Record<string, number> } | undefined> }).weights;
 const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: [number, number, number, number]; flat?: [number, number] } | undefined> }).parts;
+/** Whether python3 with Pillow answers here (the script that reads the kit's pictures needs both; as tests/world/kit/ui_kit.proof.test.ts asks it). */
+const PILLOW = spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8' }).status === 0;
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 const midY = (r: { y: number; height: number }): number => r.y + r.height / HALF;
 
@@ -229,7 +234,7 @@ beforeAll(async () => {
         const word: InRow = { told, part: plate.piece.part, judged: own, base, main, lift, own, line: null };
         row.push(word);
         // ONE PLATE AT TWO MOMENTS: how far under its plate's top the baseline stands, by window, plate and letters' size.
-        const like = [file.shape, word.judged ? 'on a tail\'s line' : 'in the middle', plate.piece.part, plate.piece.state ?? '', plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
+        const like = [file.shape, word.judged ? 'on a tail\'s line' : lift > 0 ? 'with its row on a tail\'s line' : 'in the middle', plate.piece.part, plate.piece.state ?? '', plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
         const bothKey = [file.shape, plate.piece.part, plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
         const kinds = both.get(bothKey) ?? { judged: '', kept: '' };
         both.set(bothKey, kinds);
@@ -367,7 +372,7 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect(told(twinless)).toEqual(told([]));
   }, CAPS_MS);
 
-  it('(iii) one plate at two moments: in one window the words of one size and kind on one plate stand as far under the plate\'s top, to the rows the plate itself falls on', () => {
+  it('one plate at two moments: in one window the words of one size and kind (with a tail; with none, in the middle; with none, lifted with a word of its row) on one plate stand as far under the plate\'s top, to the rows the plate itself falls on', () => {
     const mixed = [...both.values()].filter((k) => k.judged !== '' && k.kept !== '');
     console.log(`caps-on-plates: a plate and letters' size that hold a word with a tail at one moment and a word with none, in the middle, at another (the lead's ruling of 9:11 AM MT): ${mixed.length}${mixed.slice(0, SHOWN).map((k) => `\n  ${k.judged} and ${k.kept}`).join('')}`);
     const shared = [...moments.entries()].filter(([, m]) => m.files.size > 1);
@@ -381,7 +386,7 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect([...unflat].sort()).toEqual([]);
   }, CAPS_MS);
 
-  it('THE BOUND OF A PLATE THAT FADES (the lead\'s D1 of 8:08 AM MT): the carried table of the faces\' rows is what the script reads from the kit\'s own pictures, a row of the face while its light is within 4 levels of the face\'s light beside the word', () => {
+  it.skipIf(!PILLOW)('THE BOUND OF A PLATE THAT FADES (the lead\'s D1 of 8:08 AM MT): the carried table of the faces\' rows is what the script reads from the kit\'s own pictures, a row of the face while its light is within 4 levels of the face\'s light beside the word', () => {
     const said = spawnSync('python3', [fileURLToPath(new URL('./fit/part-edges.py', import.meta.url)), '--check'], { encoding: 'utf8' });
     expect(`${said.status} ${said.stdout.trim()}`).toMatch(/^0 part-edges: \d+ parts, as carried$/);
   }, CAPS_MS);
