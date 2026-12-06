@@ -13,7 +13,7 @@
 // Hazard.tellAt, which the scene reads the share from).
 //
 // THE CONE WITH A HOLE (the lead's ruling of Dec 6, 2026, 4:36 AM MT: "W2 Crooked Axe: SWEPT, a build of its
-// own for the cone with the hole ... a sheet first"): the Brand Warden's W2, by the same tools, its measures
+// own for the cone with the hole ... a sheet first"): the Horned Warden's W2, by the same tools, its measures
 // the reads of src/sim/boss/lords/warden.ts (the card W2: the angle, the reach and the near edge of its
 // Tell, its blade with the state's growing angle), mirrored here line for line.
 //

@@ -19,7 +19,7 @@
 // With --set clip no still is kept: for each window and card one film, <land>-<window>-<card>.mp4, at the
 // rules' own rate, a picture a tick: the lord alone, the tell from its first tick to its last, the strike
 // from its first tick to its last, the lord alone. The pictures go straight to ffmpeg; none is written.
-// A card with a hole (--cards W2, the Brand Warden's on his own land: --lands LA2) has in the set `look`
+// A card with a hole (--cards W2, the Horned Warden's on his own land: --lands LA2) has in the set `look`
 // beside these:
 //   today-NN       the tell NN hundredths run (25, 50, 75), as the game draws such a cone today
 // --nolord: no lord stands at the apex in the set `look` (a card laid on another lord's land).

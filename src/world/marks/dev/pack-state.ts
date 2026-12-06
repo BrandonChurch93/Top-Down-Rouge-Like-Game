@@ -185,7 +185,7 @@ export interface Asked {
   lane?: LaneWhich;
   /**
    * Of the lay `sweep` alone (dev/sweep-lay.ts: one of Castellan Vane's two swept cones, V1 or V5, or the
-   * Brand Warden's cone with a hole, W2, with nothing else of danger and no lord: the apex up the fan's aim
+   * Horned Warden's cone with a hole, W2, with nothing else of danger and no lord: the apex up the fan's aim
    * from the rider, who stands inside it;
    * `marks` 'tell' at the `share` of its tell run, or 'live': its strike with `spent` of the strike's time
    * run, the fan the rules hold live then). `edge`, read by the page and not the state (dev/sweep-hand.ts):

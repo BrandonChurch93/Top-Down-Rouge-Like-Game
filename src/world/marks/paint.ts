@@ -817,7 +817,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     arcLine(pale, card.x, card.y, r, card.dir - half, card.dir + half, line);
     return;
   }
-  // A swept edge on a cone with a hole (sweep.ts, the Brand Warden's W2): the edge crosses the band between
+  // A swept edge on a cone with a hole (sweep.ts, the Horned Warden's W2): the edge crosses the band between
   // the hole and the reach and the pocket is never filled; where the cone cannot hold it (wider than a half
   // turn), or where its strike hands no part crossed, the mark as every such cone without the word wears it.
   if (sweep && !sweep.beam && card.kind === 'wedge' && build === 'band' && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask))) return;

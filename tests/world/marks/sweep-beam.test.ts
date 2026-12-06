@@ -22,8 +22,12 @@
 // THE LAW ASKED (src/world/marks/numbers.ts, SWEEP.asBeam; sweep.ts; paint.ts):
 //   A cone with no hole whose item carries the word of the sweep with the word of the beam, and beside it
 //   the beam's breadth in L (`part.wide`), lays in its TELL, in the crescent's place:
-//   - ONE stripe and nothing else: a box of `Bright interior motion` at full strength, as broad as the beam
-//     and as long as the beam, in a box of the dark surround; from the foot the beam turns about;
+//   - ONE stripe and nothing else: `Bright interior motion` at full strength, laid once, in the shape the
+//     rules' beam hurts in (src/sim/boss/lords/geometry.ts, lane, READ: "the capsule's round ends lie inside
+//     the stated length"; GAME-PLAN-settings.md l.154, the Bolt's track: "two ends are round, a half circle
+//     of the track's width, and the surround follows round them"): as broad as the beam, from the foot the
+//     beam turns about to the beam's length, round at both ends; under it the dark surround, that shape
+//     grown by the front's surround;
 //   - at the tell's first frame its outer side lies on the card's entering side, at its end on the card's
 //     far side; between them its middle line turns about the foot at a steady pace: with the state's
 //     growing angle for the plain word, against it for the word `against`;
@@ -37,6 +41,9 @@
 //   Where no breadth is handed, where the fan can hold no such beam, on a cone with a hole and on every
 //   other mark: as without the word. It never throws.
 //
+// THE SECOND RED (Dec 6, 2026; the stamp is in the report): the first asked a stripe with square ends; the
+// rules' beam is a capsule, so the stripe and the strike's core are asked round ended, red again first.
+//
 // Written BEFORE the painter (red first). The items carry the word and the breadth by hand: no builder
 // writes them. No picture is read. The cones' places and sizes are the test's own (F1's angle, reach and
 // breadth as the card says them, l.387 and l.389) and reach no picture of the game.
@@ -44,7 +51,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { REDUCE_MOTION_BIT, SWEEP, chevronStep, paintNumbers } from '../../../src/world/marks/numbers';
 import { hazard, widths } from '../../../src/world/marks/paint';
-import { item, outside, recorder, type Part } from './raster';
+import { count, item, outside, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
@@ -113,18 +120,32 @@ const isPale = (p: Part): boolean => p.colour === n.palette.bright && Math.abs(p
 const isDark = (p: Part): boolean => p.colour === n.edge && Math.abs(p.alpha - 1) < EPS;
 const isCore = (p: Part): boolean => p.colour === n.palette.core;
 
-/** A box's four corners. */
-function corners(p: Part): { x: number; y: number }[] {
-  const c = Math.cos(p.rot);
-  const s = Math.sin(p.rot);
-  return [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].map(([u, v]) => ({ x: p.x + u! * p.sx * c - v! * p.sy * s, y: p.y + u! * p.sx * s + v! * p.sy * c }));
-}
 /** An angle brought to within a half turn of nothing. */
 const near = (a: number): number => a - Math.round(a / (Math.PI * 2)) * Math.PI * 2;
 /** The beam's middle line at a share of its sweep. */
 const lineAt = (b: Beam, turn: 1 | -1, p: number): number => b.dir - turn * b.half + turn * 2 * b.half * p;
-/** The beam's box at a middle line: its middle, its length, its breadth. */
-const boxAt = (b: Beam, line: number) => ({ x: b.fx + (Math.cos(line) * b.reach) / 2, y: b.fy + (Math.sin(line) * b.reach) / 2, sx: b.reach, sy: b.wide });
+/** The test's own: how near a line of the paint a place is not asked (L). */
+const AWAY = 0.004;
+/**
+ * Places about a beam at a middle line, each with how far it lies from the beam's own middle stretch (the
+ * capsule the rules' beam is: from half its breadth up the line from the foot to half its breadth short of
+ * its length): a grid in the beam's own frame, a little past it every way.
+ */
+function* about(b: Beam, line: number): Generator<{ x: number; y: number; d: number }> {
+  const r = b.wide / 2;
+  const ux = Math.cos(line);
+  const uy = Math.sin(line);
+  const nA = 47;
+  const nB = 19;
+  for (let i = 0; i <= nA; i++) {
+    const a = -0.3 + ((b.reach + 0.6) * i) / nA;
+    for (let j = 0; j <= nB; j++) {
+      const c = -(r + 0.3) + ((2 * r + 0.6) * j) / nB;
+      const along = Math.min(b.reach - r, Math.max(r, a));
+      yield { x: b.fx + ux * a - uy * c, y: b.fy + uy * a + ux * c, d: Math.hypot(a - along, c) };
+    }
+  }
+}
 /** What is translucent ends here outside the card (paint.ts, paintDanger). */
 const under = n.outsetL - w.dark - w.pale / 2;
 
@@ -151,47 +172,39 @@ describe("a swept cone's beam: the words", () => {
 describe("a swept cone's beam: the stripe of the tell", () => {
   for (const [name, b] of Object.entries(BEAMS)) {
     for (const [word, turn] of WAYS) {
-      it(`${name}, "${word}": one stripe of the beam's own breadth and length, bright at full strength in its dark surround, turning about the foot at a steady pace`, () => {
-        for (let k = 0; k <= 20; k++) {
-          const t = k / 20;
+      it(`${name}, "${word}": one stripe in the shape of the rules' beam, round at both ends, bright at full strength and laid once, over its dark surround, turning about the foot at a steady pace`, () => {
+        const c = cardOf(b);
+        const r = b.wide / 2;
+        for (let k = 0; k <= 10; k++) {
+          const t = k / 10;
           const parts = own(row(b, t, word), row(b, t, undefined));
           const pale = parts.filter(isPale);
           const dark = parts.filter(isDark);
-          expect(parts).toHaveLength(2);
-          expect(pale).toHaveLength(1);
-          expect(dark).toHaveLength(1);
-          const want = boxAt(b, lineAt(b, turn, t));
-          const [p] = pale as [Part];
-          const [d] = dark as [Part];
-          expect(p.shape).toBe('box');
-          expect(d.shape).toBe('box');
-          expect(Math.abs(near(p.rot - lineAt(b, turn, t)))).toBeLessThan(EPS);
-          expect(p.x).toBeCloseTo(want.x, 6);
-          expect(p.y).toBeCloseTo(want.y, 6);
-          expect(p.sx).toBeCloseTo(want.sx, 6);
-          expect(p.sy).toBeCloseTo(want.sy, 6);
-          // The surround: the same box grown by the front's surround on every side, laid before the stripe.
-          expect(d.x).toBeCloseTo(p.x, 6);
-          expect(d.y).toBeCloseTo(p.y, 6);
-          expect(Math.abs(near(d.rot - p.rot))).toBeLessThan(EPS);
-          expect(d.sx).toBeCloseTo(p.sx + w.surround * 2, 6);
-          expect(d.sy).toBeCloseTo(p.sy + w.surround * 2, 6);
+          expect(pale.length).toBeGreaterThan(0);
+          expect(dark.length).toBeGreaterThan(0);
+          expect(pale.length + dark.length).toBe(parts.length);
+          // The surround is laid before the stripe.
           const all = laid(row(b, t, word)).map(key);
-          expect(all.indexOf(key(d))).toBeGreaterThanOrEqual(0);
-          expect(all.indexOf(key(d))).toBeLessThan(all.indexOf(key(p)));
+          expect(Math.max(...dark.map((p) => all.indexOf(key(p))))).toBeLessThan(Math.min(...pale.map((p) => all.indexOf(key(p)))));
+          for (const q of about(b, lineAt(b, turn, t))) {
+            if (Math.abs(q.d - r) > AWAY) expect(count(pale, q.x, q.y), `t ${t}, the stripe at ${q.x.toFixed(3)}, ${q.y.toFixed(3)}`).toBe(q.d < r ? 1 : 0);
+            if (Math.abs(q.d - r - w.surround) > AWAY) expect(count(dark, q.x, q.y) > 0, `t ${t}, the surround at ${q.x.toFixed(3)}, ${q.y.toFixed(3)}`).toBe(q.d < r + w.surround);
+            // Nothing of it outside the two edge lines.
+            if (q.d < r + w.surround - AWAY) expect(outside(c, q.x, q.y)).toBeLessThan(under);
+          }
         }
       });
       it(`${name}, "${word}": at the first frame its outer side lies on the card's entering side, at the end on the card's far side`, () => {
         const c = cardOf(b);
         for (const [t, side] of [[0, -turn], [1, turn]] as [number, number][]) {
-          const [p] = own(row(b, t, word), row(b, t, undefined)).filter(isPale) as [Part];
-          // The two corners of the stripe's side that looks out of the fan there: on the card's straight side.
+          const pale = own(row(b, t, word), row(b, t, undefined)).filter(isPale);
+          // A place at the middle of the card's straight side, and across it: `off` out of the fan.
           const line = c.dir + side * c.half;
-          const off = corners(p).map((q) => (q.x - c.x) * -Math.sin(line) + (q.y - c.y) * Math.cos(line)).map((v) => v * side);
-          off.sort((u, v) => v - u);
-          expect(off[0]).toBeCloseTo(0, 6);
-          expect(off[1]).toBeCloseTo(0, 6);
-          expect(off[2]).toBeCloseTo(-b.wide, 6);
+          const at = (off: number): [number, number] => [c.x + (Math.cos(line) * c.r) / 2 + Math.cos(line + (side * Math.PI) / 2) * off, c.y + (Math.sin(line) * c.r) / 2 + Math.sin(line + (side * Math.PI) / 2) * off];
+          expect(count(pale, ...at(AWAY))).toBe(0);
+          expect(count(pale, ...at(-AWAY))).toBe(1);
+          expect(count(pale, ...at(-b.wide + AWAY))).toBe(1);
+          expect(count(pale, ...at(-b.wide - AWAY))).toBe(0);
         }
       });
       it(`${name}, "${word}": NO fill behind it: no part of the core's colour at any tick of a tell of 87`, () => {
@@ -208,12 +221,6 @@ describe("a swept cone's beam: the stripe of the tell", () => {
           expect(beam.map(key).filter((k) => !stripe.includes(k))).toEqual(plain.map(key).filter((k) => !crescent.includes(k)));
         }
       });
-      it(`${name}, "${word}": nothing of it lies outside the two edge lines`, () => {
-        const c = cardOf(b);
-        for (let k = 0; k <= 40; k++) {
-          for (const p of own(row(b, k / 40, word), row(b, k / 40, undefined))) for (const q of corners(p)) expect(outside(c, q.x, q.y)).toBeLessThan(under);
-        }
-      });
     }
   }
 });
@@ -222,20 +229,14 @@ describe("a swept cone's beam: its strike (only the beam hurts)", () => {
   for (const [name, b] of Object.entries(BEAMS)) {
     for (const [word, turn] of WAYS) {
       const live = (line: number | undefined, more: Record<string, unknown> = {}): WorldItem => row(b, 1, word, { form: 'live', part: line === undefined ? { wide: b.wide } : { wide: b.wide, angle: line }, ...more });
-      it(`${name}, "${word}": the core at its whole strength once on the beam alone, at every tick of a strike of 45`, () => {
-        for (let k = 0; k < 45; k++) {
+      it(`${name}, "${word}": the core at its whole strength once on the beam alone, in the shape of the rules' beam, at ticks of a strike of 45`, () => {
+        const r = b.wide / 2;
+        for (let k = 0; k < 45; k += 4) {
           const line = lineAt(b, turn, k / 44);
           const core = laid(live(line)).filter(isCore);
-          expect(core).toHaveLength(1);
-          const [p] = core as [Part];
-          const want = boxAt(b, line);
-          expect(p.shape).toBe('box');
-          expect(p.alpha).toBeCloseTo(n.coreStrength, 9);
-          expect(Math.abs(near(p.rot - line))).toBeLessThan(EPS);
-          expect(p.x).toBeCloseTo(want.x, 6);
-          expect(p.y).toBeCloseTo(want.y, 6);
-          expect(p.sx).toBeCloseTo(want.sx, 6);
-          expect(p.sy).toBeCloseTo(want.sy, 6);
+          expect(core.length).toBeGreaterThan(0);
+          for (const p of core) expect(p.alpha).toBeCloseTo(n.coreStrength, 9);
+          for (const q of about(b, line)) if (Math.abs(q.d - r) > AWAY) expect(count(core, q.x, q.y), `tick ${k}, at ${q.x.toFixed(3)}, ${q.y.toFixed(3)}`).toBe(q.d < r ? 1 : 0);
         }
       });
       it(`${name}, "${word}": the whole fan's wash and rim stand as the swept cone's strike wears them: no crescent and no line of the tell`, () => {

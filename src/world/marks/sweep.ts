@@ -48,7 +48,7 @@
 // It makes no shape of its own for a frame: the made shapes of a whole tell are four (the corner, the half
 // apex, a slice's two). It reads no clock: where the edge stands is the tell's share alone. It never throws.
 //
-// THE CONE WITH A HOLE (the Brand Warden's W2 Crooked Axe; the lead's ruling of Dec 6, 2026, 4:36 AM MT:
+// THE CONE WITH A HOLE (the Horned Warden's W2 Crooked Axe; the lead's ruling of Dec 6, 2026, 4:36 AM MT:
 // "W2 Crooked Axe: SWEPT, a build of its own for the cone with the hole (the pocket under the haft stays
 // unfilled)"; game-plan/ENEMIES-lords.md l.153: "Warn the outer 1.05 L to 2.5 L of a 100-degree sweep, with
 // the unfilled pocket under the haft. A wedge moves left to right through the edge"). Where the hole stays
