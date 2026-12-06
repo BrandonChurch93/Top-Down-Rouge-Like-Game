@@ -1,5 +1,5 @@
 {
- "tree": "TREE: e059a748e6cd0dfe17684d5e42475e3fc3d4535c, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: fd2e0fa695afcb49739e49cd3bd055b99e02c213, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -59,6 +59,12 @@
  "bodies": {
   "body-la1-boar-raider.regular": {
    "part": "body-la1-boar-raider",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 0.55,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "a0cacf54750905793e28f4154d279c78e2930f7b40dcf81ad67661b4d57660ec",
    "frames": [
     "body-la1-boar-raider/move-1"
@@ -809,6 +815,12 @@
   },
   "body-la1-gargoyle-hound.regular": {
    "part": "body-la1-gargoyle-hound",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 0.7,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "4c92f464269c0578807b238c00a5cfb3fd78efdb14694c1f82047bd14fe169e7",
    "frames": [
     "body-la1-gargoyle-hound/move-1"
@@ -1574,6 +1586,12 @@
   },
   "body-la1-ogre-knight.regular": {
    "part": "body-la1-ogre-knight",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.05,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "8fdbeb20a2548d2c52fc48b953947b51b5c1240bc5a5a8d6cee268124f5190e7",
    "frames": [
     "body-la1-ogre-knight/move-1"
@@ -2324,6 +2342,12 @@
   },
   "body-la1-boar-raider-elite.elite": {
    "part": "body-la1-boar-raider-elite",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.35,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "34772ab9b3ea9d12165a9295524db875fa75318b5941e011132231af35e6b103",
    "frames": [
     "body-la1-boar-raider-elite/move-1"
@@ -3074,6 +3098,12 @@
   },
   "body-la1-gargoyle-hound-elite.elite": {
    "part": "body-la1-gargoyle-hound-elite",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.35,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "745a17c84bfb0e35665ee6e6b62df21396eb7842e31474f42c21a0fd9d4e5ca5",
    "frames": [
     "body-la1-gargoyle-hound-elite/move-1"
@@ -3824,6 +3854,12 @@
   },
   "body-la1-ogre-knight-elite.elite": {
    "part": "body-la1-ogre-knight-elite",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.35,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "b6f0ede1c559003985e893d32402071926c1d349815259b059c3767fdbfdd047",
    "frames": [
     "body-la1-ogre-knight-elite/move-1"
@@ -4574,6 +4610,12 @@
   },
   "body-la1-brigand-crossbowman.regular": {
    "part": "body-la1-brigand-crossbowman",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 0.7,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "f0a0cfc36e9773c22ed5d91a3c8b41968ccc4f245201959b52f5ff638e75d832",
    "frames": [
     "body-la1-brigand-crossbowman/move-1"
@@ -5324,6 +5366,12 @@
   },
   "body-la1-brigand-crossbowman-elite.elite": {
    "part": "body-la1-brigand-crossbowman-elite",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.35,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "53117f3da6776ad5c2fb02229c0e2a701892cee5e1008cb0d52ac0af44934cd2",
    "frames": [
     "body-la1-brigand-crossbowman-elite/move-1"
@@ -6074,6 +6122,12 @@
   },
   "body-la1-warhorn-herald.regular": {
    "part": "body-la1-warhorn-herald",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 0.78,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "c6bc3f9dc322df67a42cd3b39e0374f158e7bcb30f24213692e5fca6de21c937",
    "frames": [
     "body-la1-warhorn-herald/move-1"
@@ -6968,6 +7022,12 @@
   },
   "body-la1-battering-rammer.regular": {
    "part": "body-la1-battering-rammer",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.05,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "0a843d7e56deb47d0059ebce3c25354ffed136386dee2fa09391e6e985e75bb0",
    "frames": [
     "body-la1-battering-rammer/move-1"
@@ -7718,6 +7778,12 @@
   },
   "body-la1-siege-sapper.regular": {
    "part": "body-la1-siege-sapper",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 0.7,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "3ff0fd6b174da997643a4c5efaa93399a2a11cb5924c28175508370ba82c5922",
    "frames": [
     "body-la1-siege-sapper/move-1"
@@ -8483,6 +8549,12 @@
   },
   "body-la1-rookery-gargoyle.regular": {
    "part": "body-la1-rookery-gargoyle",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 0.7,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "4299567aee1963ee404d9f5c028ec0bc29493079ad02266b97b27d94fd0b3249",
    "frames": [
     "body-la1-rookery-gargoyle/move-1"
@@ -9290,6 +9362,12 @@
   },
   "body-la1-camp-looter.regular": {
    "part": "body-la1-camp-looter",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 0.7,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "70bf168ae50df774eed43be086af6e0efeb3523783826157df85fb7b41fd4445",
    "frames": [
     "body-la1-camp-looter/move-1"
@@ -10040,6 +10118,12 @@
   },
   "body-la1-carrion-crow-swarm.regular": {
    "part": "body-la1-carrion-crow-swarm",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 0.55,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "3d1845f25e71c1d6b0d4a68bd283d454310bb31c7fb8976ca786194cebcf4719",
    "frames": [
     "body-la1-carrion-crow-swarm/strike-1"
@@ -10948,6 +11032,12 @@
   },
   "enemy_la1_giant_boar_raider.giant": {
    "part": "body-la1-giant-boar-raider",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.85,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "9393f3eb30b0845787f8979a6aa060cf110d05ac83a5663317dd2bfae73351b5",
    "frames": [
     "body-la1-giant-boar-raider/move-1"
@@ -11698,6 +11788,12 @@
   },
   "enemy_la1_siege_breaker_ogre.boss": {
    "part": "body-la1-siege-breaker-ogre",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.85,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "4dc3656ee3d14c12b4ac1e59d51c4b20c1a6556915b9dc291687163de0728b2e",
    "frames": [
     "body-la1-siege-breaker-ogre/move-1"
@@ -12463,6 +12559,12 @@
   },
   "enemy_la1_ironclad_captain.namedElite": {
    "part": "body-la1-ironclad-captain",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.35,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "1d22732b6877ac9523bd8d9b203582dd828e18dcb333e2bc95d599743022c3b1",
    "frames": [
     "body-la1-ironclad-captain/move-1",
@@ -13214,6 +13316,12 @@
   },
   "enemy_la1_giant_gargoyle_hound.giant": {
    "part": "body-la1-giant-gargoyle-hound",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.85,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "e263c282f9194f375ec4eb7316b702e50875bf7675a5006eafc78bf97cd6c40e",
    "frames": [
     "body-la1-giant-gargoyle-hound/pace-1"
@@ -13964,6 +14072,12 @@
   },
   "enemy_la1_giant_battering_rammer.giant": {
    "part": "body-la1-giant-battering-rammer",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.85,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "848d8fb84a2ef074552bd4efb36cdec919f5860724cfb3b10f1d70fd46b97dab",
    "frames": [
     "body-la1-giant-battering-rammer/move-1"
@@ -14714,6 +14828,12 @@
   },
   "enemy_la1_houndmaster.namedElite": {
    "part": "body-la1-houndmaster",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.35,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "ca624741ae17632a52c6f16e8fb92e7afd5dffd8dc432df4fc84974f7ab3866a",
    "frames": [
     "body-la1-houndmaster/move-1",
@@ -15465,6 +15585,12 @@
   },
   "enemy_la1_brigand_quarrelmaster.boss": {
    "part": "body-la1-brigand-quarrelmaster",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.85,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "8a3a71a9024ac44386b69d772a1dec74604dea6b0695b91fe2ed48f397c7fe40",
    "frames": [
     "body-la1-brigand-quarrelmaster/move-1",
@@ -16246,6 +16372,12 @@
   },
   "enemy_la1_skull_banner_warchief.boss": {
    "part": "body-la1-skull-banner-warchief",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.85,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "9c6c9a7ed5084e4f1608a0367853f7c04db728666f318860043536f99b6cc8c5",
    "frames": [
     "body-la1-skull-banner-warchief/move-1"
@@ -16996,6 +17128,12 @@
   },
   "enemy_la1_battlement_gargoyle.boss": {
    "part": "body-la1-battlement-gargoyle",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 1.85,
+    "pxPerL": 98.534446,
+    "baked": false
+   },
    "edges": "c8a94d4f5423cc1391c6a28e942216e7a6050a134bef09c867213c6e59383606",
    "frames": [
     "body-la1-battlement-gargoyle/block",
