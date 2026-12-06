@@ -1584,8 +1584,17 @@ export interface BossFight {
    * T49 (the lead's yes of Dec 5, 2026, 11:11 AM MT, on the scene's line of 8:30 AM MT: it read the marks of
    * a call from the boss module's own bag, "a need of a contract word"): the entry marks of a call on the
    * ring's wall (ENEMIES-bosses.md l.490, l.628), written by the boss module on the tick the call's tell
-   * starts and taken off (the key deleted) once the marks are over. Absent: no call is told; never empty.
+   * starts and taken off (the key deleted) in the boss module's own step of the tick `endAt`, as a hazard is
+   * spent on its `endAt` and taken out in that tick's clean-up: no state after that step holds the key, so
+   * a state holds it only while `endAt` is not behind the world's tick (entryMarksStray of state.ts, asked
+   * with the tick). A role's call (`endAt` equal to `liveAt`) loses it on the tick its helpers step in. A
+   * call given up before its end (a Rise again, the death, the fight's end) loses it at once, on that tick.
+   * Absent: no call is told; never empty, never null.
    * Read it with entryMarksOf(fight) of state.ts. The marks hurt nobody: helpers enter there.
+   * PICK (ENEMIES-bosses.md l.490 and l.628 name the marks and no tick they go on; T50, the boss roles'
+   * builder's question of Dec 5, 2026, 8:30 PM MT): the tick `endAt` itself and not the tick after it, which
+   * keeps what the scene showed before the word, tick for tick (a giant's marks while the call's hazard was
+   * not spent, a role's through the call's tell). To undo: one tick later, here and in entryMarksStray.
    */
   entryMarks?: EntryMarks;
   /**
