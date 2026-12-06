@@ -210,13 +210,82 @@ export function stripWords<F extends { elements: LayoutElement[] }>(file: F, cle
     const set: Inked = { ...laid[at]!, box: room, align: 'center', ink: true };
     laid[at] = set;
   });
-  return onTheRow(laid === null ? file : { ...file, elements: laid });
+  return underTheShade(onTheRow(laid === null ? file : { ...file, elements: laid }));
 }
 
 /** A boxed control of the strip: the part its files name for the Pause box, and any of its family. */
 export const BOXED_CONTROL = 'button.iconbox.';
 /** The wordless pieces of the strip that stand on no plate, by the parts their files name: the experience bar across the window's head, and the clock's flourishes. */
 export const STRIP_BARE: readonly string[] = ['bar.xp.', 'timer.flourish'];
+
+/**
+ * THE PLAY STRIP of a file, by the places of its pieces in it:
+ *  its words: the one-line words of the strip's keys that are pinned to the window's edge (a panel of a screen
+ *    that shows a health bar of its own, as the sideways phone's Level Up does, is not pinned: it is the screen's);
+ *  the plate of each: the last part laid before it that holds its middle (`stripParts`: never a backdrop);
+ *  what is laid on such a plate after it and is no word: the seal and its star, the coin, the skull;
+ *  the boxed control of its corner (Pause): pinned, with a role no plate of the strip has (a plate is read, the
+ *    control is pressed; the paused tile of a boss's gate clock is read, and is the boss bar's);
+ *  the wordless pieces that stand on no plate (`STRIP_BARE`).
+ * None where the file holds no pinned word of the strip.
+ */
+export function stripPieces(elements: readonly LayoutElement[]): number[] {
+  const parts = stripParts(elements);
+  const strip = new Set<number>();
+  const plates: { el: LayoutElement; index: number; box: Box }[] = [];
+  elements.forEach((word, at) => {
+    const own = boxOf(word);
+    if (own === null || word.pin === undefined || !isStripWord(word)) return;
+    strip.add(at);
+    const under = parts.filter((p) => p.index < at && holds(p.box, midX(own), midY(own)));
+    const on = under[under.length - 1];
+    if (on !== undefined) { strip.add(on.index); plates.push(on); }
+  });
+  if (strip.size === 0) return [];
+  const read = new Set(plates.map((p) => p.el.role));
+  const meet = (a: Box, b: Box): boolean => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && rowsMeet(a, b);
+  for (const p of parts) {
+    if (p.el.pin === undefined || strip.has(p.index)) continue;
+    const name = p.el.part!;
+    if (STRIP_BARE.some((bare) => name.startsWith(bare)) || (name.startsWith(BOXED_CONTROL) && p.el.role !== undefined && !read.has(p.el.role))) strip.add(p.index);
+    else if (!isWord(p.el) && plates.some((on) => p.index > on.index && meet(p.box, on.box))) strip.add(p.index);
+  }
+  return [...strip].sort((a, b) => a - b);
+}
+
+/**
+ * ONE STRIP, ONE STATE (the lead's rulings of Dec 6, 2026, 3:20 and 3:23 AM MT: "a piece of the play strip is
+ * drawn under the first whole-window shade of a file and without a state of its own"). The files of Level Up,
+ * the chest, Pause and eleven more folders lay the health bar, the level, the clock, the gold and the kills
+ * AFTER the shade, bright on it, and the Pause box before it and dimmed besides: one strip in two states. The
+ * carried files stay byte for byte (the lead's rule of Dec 6, 2:02 AM MT), so the composer lays them by this
+ * rule: every piece of the strip (`stripPieces`) that the file lays after its first shade (an element with
+ * `dim`: the composer paints it over the whole window) is drawn just before that shade, in the file's own order
+ * among themselves, and no piece keeps a `state`: the shade is the strip's one state. A control under a shade
+ * takes no press either way (src/ui/compose.ts: what a shade covers is not live). The file is given back itself
+ * where it lays no shade, holds no strip, or already lays its strip so.
+ */
+export function underTheShade<F extends { elements: LayoutElement[] }>(file: F): F {
+  const shade = file.elements.findIndex((el) => el.dim !== undefined && el.dim !== false && el.hidden !== true);
+  if (shade < 0) return file;
+  const strip = stripPieces(file.elements);
+  if (!strip.some((at) => at > shade || file.elements[at]!.state !== undefined)) return file;
+  const of = new Set(strip);
+  const whole = (el: LayoutElement): LayoutElement => {
+    if (el.state === undefined) return el;
+    const plain = { ...el };
+    delete plain.state;
+    return plain;
+  };
+  return {
+    ...file,
+    elements: [
+      ...file.elements.slice(0, shade).map((el, at) => (of.has(at) ? whole(el) : el)),
+      ...strip.filter((at) => at > shade).map((at) => whole(file.elements[at]!)),
+      ...file.elements.slice(shade).filter((_, k) => !of.has(shade + k)),
+    ],
+  };
+}
 
 /**
  * A boxed control on the row of the strip's plates shares their middle line (the lead's order of Dec 6, 2026,
