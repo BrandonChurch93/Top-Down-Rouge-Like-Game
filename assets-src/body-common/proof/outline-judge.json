@@ -1,5 +1,5 @@
 {
- "tree": "TREE: cafd7c5a8fe28d6fb02d9b22caf01416d5a096a5, with 1 uncommitted file(s) of src/ or assets-src/",
+ "tree": "TREE: 078e746858d25de9873182e0bcb3ff3746f2887d, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -4780,6 +4780,404 @@
     }
    }
   },
+  "body-la1-carrion-crow-swarm.regular": {
+   "part": "body-la1-carrion-crow-swarm",
+   "edges": "300cf3dc25d593275eb550ba203af9b7c687d1dcd3689b4d52ea58e9eebde6d6",
+   "frames": [
+    "body-la1-carrion-crow-swarm/strike-1"
+   ],
+   "check": 2.0,
+   "windows": {
+    "wide": {
+     "pxPerL": 80,
+     "contourPx": 177,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.733397193603392,
+      "best": 3.450106565009001,
+      "patches": [
+       3.1052431989323104,
+       3.152961979908062,
+       3.2118403376061098,
+       3.3631585993588553,
+       2.733397193603392,
+       3.17288297568336,
+       3.0919812044948154,
+       3.450106565009001,
+       2.9080148622099893
+      ]
+     },
+     "darkest": {
+      "worst": 2.867385887495842,
+      "best": 3.8463116877674985,
+      "patches": [
+       3.1119893996543557,
+       2.867385887495842,
+       3.641118829321234,
+       3.0017668100062074,
+       3.17964557319512,
+       2.877230029303514,
+       2.956872757076911,
+       3.8463116877674985,
+       3.342003528419358
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.3843393537706916,
+       "darkest": 2.7398649753680653
+      },
+      "larger": {
+       "palest": 2.5861103039153996,
+       "darkest": 2.514150705774028
+      }
+     },
+     "whole": {
+      "worst": 2.129819744165239,
+      "atPx": [
+       40,
+       880
+      ],
+      "boxPx": [
+       65,
+       87
+      ],
+      "footPx": [
+       32,
+       70
+      ],
+      "radiusL": 0.2,
+      "places": 1085,
+      "under": 0,
+      "best": 4.53664976842183,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
+      "underAt": []
+     }
+    },
+    "ipad": {
+     "pxPerL": 98.53444594169613,
+     "contourPx": 224,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.997618010830581,
+      "best": 3.7018426892980507,
+      "patches": [
+       3.287827718340972,
+       2.997618010830581,
+       3.4625720155497857,
+       3.7018426892980507,
+       3.643667887620073,
+       3.1739841003230214,
+       3.356598847657389,
+       3.4199539673046035,
+       3.222640466787561
+      ]
+     },
+     "darkest": {
+      "worst": 2.7442887214346854,
+      "best": 3.8411287575611386,
+      "patches": [
+       3.8411287575611386,
+       2.799254140869351,
+       3.1161265575103734,
+       3.228979217042817,
+       2.7442887214346854,
+       3.336456233542189,
+       3.3738722213100445,
+       3.212203774498245,
+       3.123022541583851
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.767443400773048,
+       "darkest": 2.6343878750238727
+      },
+      "larger": {
+       "palest": 2.6141656353885256,
+       "darkest": 2.6215304806704
+      }
+     },
+     "whole": {
+      "worst": 2.244032252524285,
+      "atPx": [
+       588,
+       588
+      ],
+      "boxPx": [
+       80,
+       107
+      ],
+      "footPx": [
+       40,
+       86
+      ],
+      "radiusL": 0.2,
+      "places": 1140,
+      "under": 0,
+      "best": 4.610424629086198,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 0,
+      "worst": null,
+      "atPx": null,
+      "solid": null,
+      "under": 0,
+      "underAt": []
+     }
+    },
+    "phoneUpright": {
+     "pxPerL": 96.44169222903548,
+     "contourPx": 224,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.8332525443323537,
+      "best": 4.350251755509972,
+      "patches": [
+       2.9213765629650736,
+       3.6297148556419057,
+       3.7009072962165965,
+       3.2341803031494574,
+       4.350251755509972,
+       2.9283570576156404,
+       2.8332525443323537,
+       3.9615967929075486,
+       2.8831714041331806
+      ]
+     },
+     "darkest": {
+      "worst": 2.7208876670031676,
+      "best": 4.073681856201893,
+      "patches": [
+       2.958882263557559,
+       2.7208876670031676,
+       3.524610385571238,
+       2.7644612106753566,
+       3.2428436429780247,
+       3.5162694816184725,
+       4.073681856201893,
+       3.3551646539892848,
+       4.0038311118685455
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.720773513393532,
+       "darkest": 2.4759806755188682
+      },
+      "larger": {
+       "palest": 2.8229930830607644,
+       "darkest": 2.545367353186483
+      }
+     },
+     "whole": {
+      "worst": 2.144305556407806,
+      "atPx": [
+       720,
+       1488
+      ],
+      "boxPx": [
+       78,
+       105
+      ],
+      "footPx": [
+       39,
+       85
+      ],
+      "radiusL": 0.2,
+      "places": 1089,
+      "under": 0,
+      "best": 4.952482135570459,
+      "forbidden": 7,
+      "forbiddenUnder": 4,
+      "forbiddenWorst": 1.533949575762129,
+      "underAt": [],
+      "forbiddenUnderAt": [
+       {
+        "atPx": [
+         864,
+         2352
+        ],
+        "p10": 1.533949575762129,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.17644473148775985
+        }
+       },
+       {
+        "atPx": [
+         864,
+         2304
+        ],
+        "p10": 1.5964860850656633,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.6152229016588766
+        }
+       },
+       {
+        "atPx": [
+         912,
+         2304
+        ],
+        "p10": 1.65300218039773,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.365971412679408
+        }
+       },
+       {
+        "atPx": [
+         912,
+         2352
+        ],
+        "p10": 1.6759491951827066,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": -0.07303712385364541
+        }
+       }
+      ]
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 20,
+      "worst": 1.9716022253267957,
+      "atPx": [
+       851,
+       2369
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.029796580037049974
+      },
+      "under": 1,
+      "underAt": [
+       {
+        "atPx": [
+         851,
+         2369
+        ],
+        "p10": 1.9716022253267957,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.029796580037049974
+        }
+       }
+      ]
+     }
+    },
+    "phoneSideways": {
+     "pxPerL": 96.44169222903547,
+     "contourPx": 224,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.702929921373523,
+      "best": 3.4680199271697325,
+      "patches": [
+       3.0512919472375137,
+       3.323325209474303,
+       3.357161287744829,
+       3.4680199271697325,
+       2.702929921373523,
+       3.18920751418816,
+       3.2512182047748004,
+       3.254107817109561,
+       3.077019269981682
+      ]
+     },
+     "darkest": {
+      "worst": 2.888996896995148,
+      "best": 3.7700761898018786,
+      "patches": [
+       3.4774066956142144,
+       2.979753671180097,
+       3.3177375078437077,
+       2.8942116049992377,
+       2.888996896995148,
+       3.040355622267003,
+       3.7700761898018786,
+       3.0299394250911944,
+       3.6457643660994257
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.7714936219657895,
+       "darkest": 2.7554846076077237
+      },
+      "larger": {
+       "palest": 2.8933418852955843,
+       "darkest": 2.6857183366721915
+      }
+     },
+     "whole": {
+      "worst": 2.144229898437541,
+      "atPx": [
+       960,
+       48
+      ],
+      "boxPx": [
+       78,
+       105
+      ],
+      "footPx": [
+       39,
+       85
+      ],
+      "radiusL": 0.2,
+      "places": 1087,
+      "under": 0,
+      "best": 4.555655151545516,
+      "forbidden": 9,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": 2.032298129328237,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 22,
+      "worst": 2.180289448985712,
+      "atPx": [
+       2417,
+       574
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.12026518131087319
+      },
+      "under": 0,
+      "underAt": []
+     }
+    }
+   }
+  },
   "enemy_la1_giant_boar_raider.giant": {
    "part": "body-la1-giant-boar-raider",
    "edges": "8cf19ad425bb202f4f3394566e6f3bec001ed571185ccb72be79ee2492b22ed9",
@@ -9284,7 +9682,7 @@
  "sameMadeRim": 6,
  "checkWorstAt": "body-la1-boar-raider-elite.elite, wide, the darkest place",
  "checkWorst": 4.0,
- "numbers": 176,
+ "numbers": 184,
  "underLine": [
   "body-la1-boar-raider.regular, wide, palest",
   "body-la1-boar-raider.regular, wide, darkest",
@@ -9389,6 +9787,14 @@
   "body-la1-camp-looter.regular, phoneUpright, darkest",
   "body-la1-camp-looter.regular, phoneSideways, palest",
   "body-la1-camp-looter.regular, phoneSideways, darkest",
+  "body-la1-carrion-crow-swarm.regular, wide, palest",
+  "body-la1-carrion-crow-swarm.regular, wide, darkest",
+  "body-la1-carrion-crow-swarm.regular, ipad, palest",
+  "body-la1-carrion-crow-swarm.regular, ipad, darkest",
+  "body-la1-carrion-crow-swarm.regular, phoneUpright, palest",
+  "body-la1-carrion-crow-swarm.regular, phoneUpright, darkest",
+  "body-la1-carrion-crow-swarm.regular, phoneSideways, palest",
+  "body-la1-carrion-crow-swarm.regular, phoneSideways, darkest",
   "enemy_la1_giant_boar_raider.giant, wide, palest",
   "enemy_la1_giant_boar_raider.giant, wide, darkest",
   "enemy_la1_giant_boar_raider.giant, ipad, palest",
@@ -9472,18 +9878,19 @@
    0
   ]
  },
- "sweeps": 88,
- "besides": 352,
+ "sweeps": 92,
+ "besides": 368,
  "underGateWhole": [
   "body-la1-boar-raider.regular, wide",
   "body-la1-warhorn-herald.regular, phoneUpright",
   "body-la1-warhorn-herald.regular, phoneSideways"
  ],
- "forbidden": 432,
- "forbiddenUnder": 29,
- "touches": 1012,
+ "forbidden": 448,
+ "forbiddenUnder": 33,
+ "touches": 1054,
  "underGateTouching": [
-  "body-la1-siege-sapper.regular, phoneUpright"
+  "body-la1-siege-sapper.regular, phoneUpright",
+  "body-la1-carrion-crow-swarm.regular, phoneUpright"
  ],
  "touchStepL": 0.25,
  "lowestBeside": {

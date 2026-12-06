@@ -6,7 +6,7 @@ that floor or that body").
 
 Run: node src/world/bodies/dev/crow-still.mjs --seed <seed> --level <the level> --still <the sweeps> --out <a>
      (the hang of src/world/bodies/clip.ts, LEVEL_HANG, changed; the same call) --out <b>
-     MAIN=<short sha> A=<a>/SWEEPS.json B=<b>/SWEEPS.json JUDGE_A=<the judge's file of a> JUDGE_B=<of b> \
+     MAIN=<short sha> [MAIN_A=<the main of the first ride, where it is another>] A=<a>/SWEEPS.json B=<b>/SWEEPS.json JUDGE_A=<the judge's file of a> JUDGE_B=<of b> \
        python3 assets-src/body-la1-carrion-crow-swarm/hang-proof.py
 
 EVERY PICTURE IS THE GAME'S OWN WINDOW: the stills of crow-still.mjs of two rides of the same level by the same
@@ -105,7 +105,7 @@ def main():
         judge_words(b, jb),
         'The red lane, the bars, the gold numbers, the gems and the white flash of a hit are the game\'s own marks, not the painter\'s.',
         'NOT ON THIS SHEET: the iPad and the sideways phone (the judge measures all four windows).',
-        f'THE CROW\'S KEYS are generated working pictures, NOT APPROVED. Made on main {P.MAIN}.',
+        f'THE CROW\'S KEYS are generated working pictures, NOT APPROVED. Made on main {P.MAIN}' + (f' (the ride hung {a["hang"]} was made before, on main {os.environ["MAIN_A"]}; no file of the bodies\' painter or of the floor lies between the two mains).' if os.environ.get('MAIN_A') else '.'),
         P.STATUS,
     ]
     folder = os.path.join(HERE, 'proof')
