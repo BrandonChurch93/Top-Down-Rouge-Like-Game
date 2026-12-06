@@ -2,6 +2,138 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## A MAP'S WALL AND THE PLAYER'S SHOTS AND SNARES: THE LEAD'S RULING OF 9:58 AM, BUILT (Dec 6, 2026, 11:05 AM MT)
+
+The lead's ruling of 9:58 AM MT on the list below (the plan silent): (a) a snare past a wall laid at the face;
+(b) arrows and hatchets end at the face, the glaive turns back at it; (c) beams, swings and falcons: the rules
+stay, the cut of the PICTURE is the scene builder's. Bounds (1) to (6) of that mail, in order.
+
+SHAS (branch agent/helper-ring, on main fe55e8f6, T51; trial/t52 NOT merged)
+- 6fcf96b82a (tests, red first), 87de112ac84758f621d09b7ef11ca9a971b886e1 (the cure: every src change),
+  5c317732d0e8e81ad9e86f028f4e5c4cf4ae26a2 (one more test file, no src: the measure of (1) held). This section
+  is a commit of its own on top (the report alone).
+
+(1) THE ONE MEASURE BEFORE THE CURE: CAN A FOE'S BODY STAND PAST A WALL'S INNER FACE?
+HELD BY A TEST NOW (5c317732d, tests/sim/weapons/foe_at_wall.test.ts, 12 tests, MEASURED green at both views):
+the real loop without the director, on LA1.3 (Walled Courtyard) and LA1.5 (Bridge), at each of the six walls:
+the knight rides into the wall and is held by it (in a gate's mouth where the start's line meets one); all 12
+bodies of the land's roster, the Plunderer among them, are put along the wall with their rims on the face and
+do what their behaviour does until none is on the field. At every tick the middle of a body on the field is
+inside the face or on it; the one body that leaves past a face is the Plunderer, by a gate, and he is gone on
+the tick his middle is past. A control at each wall: a Swarmer set a gate's width past the face by hand is
+read as past, and the next step has it inside. What the test does NOT hold: the director's own entries and a
+whole level's crowd; those are the probe below, whose figures stay STATED (the contract builder quotes them
+nowhere, his mail of 10:41 AM).
+THE PROBE (I ran it; no committed test holds its figures):
+- Scratch (never committed), on f80e8f34, 10:08 to 10:20 AM: the real loop whole (director, enemies, boss,
+  rider, field), the riders' own mind (bots/policy `decide`), 15 rides on the walled levels: LA1.3 (all);
+  LA1.5 (all, none); LA1.6 (all, none at two seeds); LA1.8 (none, two seeds); LA1.9 (all, none); LA2.6, LA3.8
+  (none); LA4.5, LA5.9 (all); LA7.6 (none). 6,644 s of play, 17,702,987 foe-ticks: every living foe on every
+  world tick against state.field.bounds.
+- NO FOE'S MIDDLE lay past a face on any tick (the nearest: 0.0125 L inside). NO FOE stood wholly past (0).
+- A BODY'S CIRCLE past a face: the escaping Plunderer alone, in a gate's mouth: 11 escapes, 45 ticks in all
+  (4 ticks an escape), at most 0.227 L of his 0.24 L radius past; his hurt rim to 0.267 L past. He is gone on
+  the tick his middle crosses (src/sim/enemies/plunderer.ts, gatePass: STATED).
+- Every other body: its circle at most on the face (1.6e-15 L past, a rounding); its HURT rim pokes at most
+  0.07 L past (hurtRadius less radius), anywhere along a wall.
+- An entry: the director's spawnPlace lays a body strictly inside the walls (STATED, read).
+THE ANSWER: no foe can stand past a face with its middle. So I named NO place where a shot must pass, and
+took this PICK instead, which loses no aimed hit anywhere:
+
+PICK 1 (the ruling names the face and not what of the shot ends at it): a shot ends, and the glaive turns,
+where its MIDDLE meets the face, not its rim. Why it is enough: any straight way from inside into the part of
+a hurt circle that pokes past the face crosses that circle's own chord on the face, so the shot's middle is
+inside the body on or before the face: the Plunderer in the gate's mouth is hit as before. Why not the rim: a
+shot's radius grown by Area is over the knight's own stand-off from a wall (rider_body_radius_L 0.36; glaive
+0.35, hatchet 0.25, arrow 0.12 before Area), so at a wall a shot would end in his hand. What is lost: a graze
+whose nearest point to the foe lies past the face (the shot would be in the wall there). To undo (one line of
+frame.ts, wallStop): end the stretch its radius short. If the lead would rather open the gate's mouth: one
+change in wallStop (ask gatesNear), not built.
+
+(2) ONE ROW A WEAPON (each in its own test file, on the shared bed tests/sim/weapons/wall_bed.ts)
+
+| Weapon | What it does at a map's wall now | Src | Its test | Tests | Red on the old src |
+|---|---|---|---|---|---|
+| Longbow | an arrow ends where its middle meets the face; what stood before the face is hit | longbow.ts (frame.ts wallStop) | longbow_wall.test.ts | 10 | 6 (the 4 keeps green) |
+| The Wild Hunt | its arrows as the Longbow's; the falcons read no wall (held equal to a field with none, step for step) | the_wild_hunt.ts | the_wild_hunt_wall.test.ts | 6 | 4 (2 keeps) |
+| Cinder Hatchets | a hatchet ends where its middle meets the face; one that had hit a foe bursts there as at any end | cinder_hatchets.ts | cinder_hatchets_wall.test.ts | 10 | 6 (4 keeps) |
+| Rime Glaive | on its way out it turns back at the face on that tick, hits a foe at the wall once on each leg, and is caught (beat `catch`, never `end`); the evolved row's second glaive too | rime_glaive.ts | rime_glaive_wall.test.ts | 10 | 8 (2 keeps) |
+| Iron Snares | a snare whose trigger circle would pass a face is laid at the face, the circle's rim on it, along each axis by itself; a foe between it and the wall springs it | iron_snares.ts `laid` | iron_snares_wall.test.ts | 22 | 16 (6 keeps) |
+| Stormward Snares | the same, by the Iron Snares' own drop (dropOnCooldown) | iron_snares.ts `laid` | stormward_snares_wall.test.ts | 8 | 6 (2 keeps) |
+| Rune Stones | (done before, 6baa1857, taken for T53) a stone turns with its rim on the face | rune_stones.ts | rune_stones_box.test.ts | (its own) | (its own) |
+
+- The beds: the weapons' own bed on the first level of each walled map shape of the data (LA1.3 Walled
+  Courtyard, LA1.5 Bridge), the level's bounds laid as the field lays them (boundsOf), the knight a gate's
+  width (escape_gate_width_L) off each wall and in each corner, a still foe ON the face (where the Plunderer's
+  middle comes to at its deepest) straight before him and a gate's width along the wall to either hand; and
+  THE REAL LOOP: the real rider rides from the start to the first wall, a Swarmer of the land's roster held
+  against it (its rim on the face). First rank and Evolved; a fusion at its one row. View of 1 BY NAME; every
+  loop bounded by the level's ticks; no number of the game typed.
+- RED FIRST, MEASURED 10:29 AM: the six test files on the old src (the six src files stashed, tree at
+  f80e8f34): 66 tests, 46 failed, 20 passed (the 20 are the keeps, by name). On the cure: 66 passed, 0 failed.
+- PICK 2 (snares; the ruling names the face and not what of the snare lies at it): the trigger circle's rim
+  (w_snares_trigger_radius_L, which no Area scales) on the face, so the whole waiting snare lies on the floor.
+  To undo: hold the middle at the face.
+- PICK 3 (snares): the places of one drop that pass the same face on one line (a rank's line straight behind
+  a knight whose back is to the wall) come to ONE place at the face and are laid there together (held by
+  iron_snares_wall.test.ts, "THE PICK"). To undo: lay only the first.
+- A corner: a shot met by two faces at once ends in the corner itself (wallStop holds both axes).
+- The glaive's way back homes on the knight, who stands inside the walls, so it reads no wall (STATED).
+
+(3) (c) THE RULES THAT STAY, MAILED TO THE SCENE BUILDER 10:31 AM (the face's line: state.field.bounds x0, x1,
+y0, y1, the inner faces; null = no wall that side; the camera shows camera_wall_overscan_L past it)
+- BEAMS: Saint's Ray, Cathedral of Dawn.
+- SWINGS and what he carries or casts round him: Greatsword, Knight Lance, Spiked Flail, Frost Horn, Iron
+  Bulwark, Censer, Pyre Nova, Unbroken Charge, Comet Flail, Frostfire Maelstrom.
+- FALCONS: Storm Falcons, The Wild Hunt's flock.
+- Also told him: with the middle rule a shot still shows up to its own radius past the face on the step it
+  ends or turns, and a sprung snare's snap circle may overlap the face.
+
+(4) THE CONTRACT'S LINE: the words mailed to the contract builder 10:30 AM (src/sim/contract/solids.ts l.69,
+"A weapon of the player is stopped by none: no card names a wall for one", was untrue from this cure on). His
+answer of 10:41 AM (STATED, his): the words stand in the sentence at SOLID_STOPS on agent/contract-t53 at
+30f9edd2c4b33f2fed718269bccd0dbfb580ee66 (not yet handed in), with a column `weapons` and a word stopsWeapon by
+the lead's yes of 10:11; "your readers hold as they are". I read state.field.bounds as before and touched no
+file of src/sim/contract/.
+
+(5) STORED RIDES: WHICH WEAPONS MOVE A RIDE'S HASH (STATED: by the rules' reach; no stored ride was replayed)
+- On a WALLED level only (levels 3, 5, 6, 8, 9 of a land); an Open Field ride moves by none of these.
+- Rune Stones (by b0eaa97a, in 6baa1857): any ride that throws a stone within the box's half of a wall.
+- Longbow, The Wild Hunt, Cinder Hatchets, Rime Glaive: a ride in which a shot's middle came to a face (the
+  shot's place and life differ from that tick; the shapes are hashed).
+- Iron Snares (every rank and the Maw) and Stormward Snares: a ride in which a drop's place fell within the
+  trigger's radius of a face or past it.
+- src/data/MANIFEST.json does NOT move: no data file is touched.
+
+(6) For Brandon's one line: the knight's shots end at a level's outer wall (the glaive comes back from it, a
+snare is set down at it). If he says no, (a) and (b) come out by taking the calls of wallStop and `laid` out
+(five call sites); (c) stays.
+
+MEASURED ON 87de112ac (alone on this machine each time; trial/t52 not merged)
+- Weapons folder at field_zoom_start 0.75 (the data's), 10:30 to 10:45 AM, `nice npx vitest run tests/sim/weapons
+  --reporter=json`: exit 0; 99 files, 3,079 tests, 3,078 passed, 0 failed, 1 skipped. (Before the cure: 93
+  files, 3,013 tests; the six new files are the 66 more.)
+- Weapons folder at 1.00 (the start laid back in the working tree, undone after), 10:46 to 11:02 AM, the same
+  command: exit 0; 99 files, 3,079 tests, 3,078 passed, 0 failed, 1 skipped. (While it ran I wrote and ran the
+  one new test file beside it; nothing else.)
+- The six wall files alone: at 0.75, 10:29 AM: 66 passed of 66; at 1.00, 10:46 AM: 66 passed of 66.
+- tsc (`npx tsc --noEmit -p .`), 10:46 AM: exit 0. Build (`npm run build`), 10:46 AM: exit 0.
+MEASURED ON 5c317732d (the head before this report; it adds foe_at_wall.test.ts alone, no src)
+- The seven files (`npx vitest run` of the six and foe_at_wall), 11:03 AM: at 0.75: 7 files, 78 passed of 78;
+  at 1.00: 7 files, 78 passed of 78.
+- tsc, 11:04 AM: exit 0. Build, 11:04 AM: exit 0.
+- NOT RUN on 5c317732d: the weapons folder (its two runs above are of 87de112ac, the same src).
+
+NOT RUN: the whole npm test; the stored rides' replay; any look at the picture; trial/t52's head with this.
+KNOWN RED: none of mine. The folder's one skipped test is tests/sim/weapons/blight_curse.real (OWED, as before).
+WHEN T52 LANDS: I merge origin/main and measure again as a new sha. STATED by the weapons builder (10:26 and
+10:51 AM): his 58eeeff4 on trial/t52 also edits src/sim/weapons/frame.ts (`beatWay`), a merge of text is
+likely there; and his T53 row (agent/weapons-t53 58be5269, not handed in) adds a `reads` row to each weapon's
+definition line and a field to WeaponDef in frame.ts, nothing near shotStop: my five files changed no
+definition line, so he expects no conflict.
+FILES OUTSIDE MY FOLDERS: none (src/sim/weapons/ and tests/sim/weapons/ by the weapons builder's lend, told
+him 10:20 AM which six src files; this report).
+
 ## THE LIST: WHICH OF THE PLAYER'S WEAPONS' THINGS PASS A MAP'S WALL OR GATE TODAY (Dec 6, 2026, 9:50 AM MT)
 
 The lead's yes of 9:45 AM MT ("a list first, no cure before my word"). No src, no test: this section is the
