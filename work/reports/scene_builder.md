@@ -3,6 +3,56 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T51 rev 1: the pale line cut at a map's wall, the Frost Horn's cone under the knight, the way forward by the contract's word, a boss's part (Dec 6, 2026, 1:26 AM MT by my clock)
+
+Branch `agent/scene-line-wall`, HEAD `220e9ff73f949fc4e8f3ab679d64d168af674c16`. Base: `agent/scene-cap` 6161514b (T50, taken). It holds main 054cb0ea (MEASURED: `git merge-base --is-ancestor origin/main HEAD`, yes, 1:00 AM) and `agent/contract-t51` 6b6654e5 by three merges (2f517e2d, a11d416a, 6b6654e5), each with the trailer. It does NOT hold trial/t50 b3531f06 (a trial branch: read only).
+
+### What it holds, a row a thing (each red first)
+
+1. THE PALE LINE IS CUT AT A MAP'S WALL (the lead's ruling of 12:02 AM and word of 12:04 AM). `model.ts`: `wallBodiesOf`, `lineCutOf`, `wallBoxes`, `lineCuts`: the walls of a walled map that the grown mark reaches go as capsules into `paintCut.boxes` of the mark's LINE item alone (the second listing); the first listing carries none, so no pixel of any paint moves. Red 43ffb57f, cure e3ae8b10; the page's measure and its switch (`SceneModel.lineWallCut`, `sceneDev.lineWallCut(on)`, `src/scenes/level/dev/line-wall.mjs`) 40432586. Tests: `tests/scenes/level/line-wall-cut.test.ts` (10).
+2. THE FROST HORN'S CONE LIES UNDER THE KNIGHT (the lead's ruling (a) of 12:23 AM). `kinds.ts` `HORN_LOOK`; `[HORN_LOOK, 'sector']` in `SHAPES_UNDER_THE_KNIGHT`, plain and evolved. Red d2d922f8, cure f1541115. A LIST ANOTHER PART READS MOVED: the effects and weapons painters are told in the mail.
+3. THE WAY FORWARD IS THE CONTRACT'S WORD (addendum 036, rule 1; the contract builder's `wayForward(state)`). `aim.ts`: `aimWay` is gone, `aimAngle(state) = angleOfWay(wayForward(state))`; no line of the scene reads `rider.faceTold` or `rider.faceToldDir`. Red dc88db18, cure 46cad853.
+4. A BOSS'S PART SAYS HOW IT STANDS AND DIES WITH ITS BOSS (the lead's order of 12:48 AM). `kinds.ts` `DrawItem.stand` (the contract's key `WorldItem.stand`, a11d416a): on a living part's item the state's `Enemy.stand` as it is, on no other item. `bodies.ts` `BodyMoments.partsFell(state.departed)`, called in `model.ts` before the tick's look: a part of the boss's whose record of leaving (no credit) stands on the tick its holder's record says a kill with the credit is kept as a dead body: `deadAt` that tick, at the record's place, with the word of its last living tick (the contract's 6b6654e5, on my no to the first reading). Red 4fe78bbc, cure 488cb315, then 8aee391a, 7769d32a, 220e9ff7 (words and the bed's view). Tests: `tests/scenes/level/part-stand.test.ts` (5), `tests/scenes/level/part-stand-ride.test.ts` (1, the real loop).
+
+### MEASURED
+
+- `npx tsc --noEmit -p .` on 220e9ff7: exit 0 (1:25 AM).
+- `nice -n 15 npx vitest run tests/scenes` whole on 7769d32a at a view of 1.00: 154 files passed, 829 tests passed, 0 failed, 0 skipped (1:08:32 to 1:12:07 AM). Beside it I read files (rg, sed) and nothing else. Since 7769d32a only words moved in src (the merge of 6b6654e5: comments of `src/contracts/world.ts`, a README, one contract test; and a comment of `kinds.ts`): MEASURED by `git diff --cached -- src`, no line that is not a comment.
+- The same with `field_zoom_start` 0.75 laid over `src/data/settings.json` (committed nowhere, put back, `git status` clean): 153 files passed, 1 failed; 827 passed, 2 failed (1:12:13 to 1:14:45 AM, alone). The two reds are the known ones: `marks-under-rider.test.ts`, the stored rides `la1-1-death.json` and `la1-1-death-revive.json`, which wait for the rides recorded anew on the T50 trial (addendum 036, rule 10; the lead's mail of 12:54 AM).
+- The quick list on 220e9ff7, alone (the list of the hand-ins before, and `tests/sim/contract/{part-stand,world-part-stand,way-forward,world-line-walls}.test.ts`, `tests/sim/boss/role-kill.test.ts`): 350 files passed; 4864 passed, 1 expected fail, 44 skipped, 0 failed (1:17:00 to 1:25:00 AM).
+- `npm run build` on 220e9ff7: exit 0 (1:25:09 to 1:25:23 AM).
+- THE PAGE, the marks painter's painter the judge: `node src/scenes/level/dev/line-wall.mjs --main 054cb0ea…` on 220e9ff7, exit 0 at both views. The script proves in each window that the picture before the cut and the picture now differ, that the same state drawn twice differs in 0 px, and that the paint (the line switched off) moved 0 px. Line pixels past the upper wall's bound, BEFORE then NOW, at 1.00: wide 2843 then 0, ipad 4142 then 0, phoneUpright 3282 then 0, phoneSideways 3988 then 0; the farthest before 1.85 L past. With 0.75 laid over: 4768, 7338, 5943, 7095, each then 0.
+- The real ride (`part-stand-ride.test.ts`, LA1.6, the Warlord, seed 20261202; the test's hand holds his health at the least a body has from the first step a part stands in his fight): killed at tick 933; 1 part stood the step before; 1 kept dead in the window at the record's place. A living part's item was read 692 times, 0 of them with a word: the boss roles' builder has not written `Enemy.stand` yet.
+- PICKS of `src/scenes/level` and `tests/scenes/level` by `node tools/picks.mjs`: 199 (198 before this rev). The new one: `bodies.ts`, `partsFell` (three readings in the one block, below). `work/PICKS.md` put back.
+- Free disk: 3,250 MB (`df -m .`, 1:25 AM).
+
+### NOT RUN
+
+The whole `npm test` (the trial's, by the lead's gate ruling for T50). No ride of `npm run bots`.
+
+### What I saw in the stills (out/work/scene/line-wall/, made by the script, not committed)
+
+- `wide-PAIR-main054cb0ea-220e9ff7.png` and `phoneUpright-PAIR-…` (before OVER now, a view of 1.00): byte for byte the stills of 40432586 (`cmp`). Before, the pale pink line of the round mark, of the ring and of the lane runs on over the wall's stone and the gate; now it ends at the wall's line. On the ground's side the two look the same. FAULTS SEEN, not of this row: the paint and its dark rim still show through a gap of the battlement and over the gate past the wall in both halves (the first listing's; the rest of R95); a horizontal bar crosses the lane just under the wall in both; a white stand-in body stands at the right edge of the phone sheet.
+- `wide-PAIR-close-x4-main054cb0ea-220e9ff7-unsaved.png` (0.75 laid over, so `unsaved`): before, the big ring's pink line runs over the wall up to the battlement; now it ends at the wall's foot. The paint's dark rim shows at the battlement's gap in both. A painted armoured body is cut by the sheet's right edge; a small grey winged beast stands in the red mark.
+
+### PICKS of this rev
+
+- `bodies.ts`, `partsFell` (game-plan/boss-cards/LA1-borderland-keep.md l.138): (a) whose kill: the part's holder (Enemy.parent, else the fight's body), and where the scene knows no holder any body of a fight's form killed with the credit on that tick; (b) listed as long as its boss's dead body; (c) in the order of the dead right before its boss where it stood inside his body circle (the ruling of Dec 5, 6:19 PM for the living), else after him.
+- Repeated: the scene cures the pale line, the boxes on the LINE's item alone (the lead's word of 12:04 AM).
+
+### STATED
+
+- The lords builder's note of 12:48 AM (a held lord's pike row moves its `until`): the scene keeps no `until` from the raise. `gone-barriers.ts` l.229 to l.235 rebuilds `stood` from the state's barriers every tick, and `model.ts` l.2182 reads `Barrier.until` at each picture. Read, not run on his branch.
+
+### NOT DONE
+
+- A wall among the solids of a field with no legal ground (no `state.field.bounds`) gives the line no box.
+- `paintCut.ring`, `paintCut.wedges` and the first listing's boxes: the rest of R95 (parked, agent/scene-paintcut 5a42ad9b).
+- The four sides: the page's measure is of the UPPER wall alone; the face against the bound on the other three is UNKNOWN until the floors builder's sheet.
+- The line's raster on the ground's side is not the uncut line's, 1 px aside (gained/lost at 1.00: wide 166/0, ipad 230/2, phoneUpright 919/80, phoneSideways 240/0): the marks painter's to judge, told at 1:00 AM.
+- No painter reads `stand` yet, and no still of a part: the giants' painter's and the boss roles' builder's revs.
+- The rows that came since: the Level Up ring on the ground under the bodies and the stroke caught on the level's step (the effects painter, 1:13 AM); `level.ground` of the stand-ins (the lead, 1:04 AM); the backlog (the 6/7/8 px by 1 of 255, O1693, the lords' bolt still, the Skylord block row).
+
 ## T50, THE CHILD FOR no-wait: THE GROUND LOOK BY A MADE RIDE (6161514b) (written Dec 6, 12:14 AM MT by my clock; a hand-in)
 
 Branch agent/scene-cap, sha 6161514b769035cfe114a085611911032ec1365c: 816f2b91 and two commits, of
