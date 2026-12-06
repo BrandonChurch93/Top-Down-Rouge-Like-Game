@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 import { enemyCards, proseNumbers } from '../../../src/data/index';
 import type { EnemyCard } from '../../../src/data/index';
 import { ZOOM_NONE, fieldZoomChoices, makeFixture, stubModules } from '../../../src/sim/contract/index';
-import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, Hazard, SimData, SimEvent, Vec } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, Hazard, Rider, SimData, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { eliteSlots, taughtBodies } from '../../../src/sim/director/index';
 import { attacking, enemies } from '../../../src/sim/enemies/index';
 
@@ -121,6 +121,33 @@ export function nearOf(card: EnemyCard): number {
 }
 
 /**
+ * The line of a rider who stands, of length 1: the way forward (addendum 036, rules 5 and 6): the told side,
+ * level, while a side is told (rider.faceTold), or rider.dir, the contract's word for the last direction he
+ * rode (GAME-PLAN-systems.md l.92). The Pack Flanker's halves are counted against it (ENEMIES-behaviours.md
+ * l.125, l.129). The beds' rider stands still; a test of a rider who moves reckons his line from his velocity.
+ */
+export function wayOf(rider: Rider): Vec {
+  return rider.faceTold !== undefined ? { x: rider.faceTold, y: 0 } : rider.dir;
+}
+
+/** How far a place lies off the rider's line, signed: over 0 on the half a side of +1 is given, 0 on the line. */
+export function acrossLine(rider: Rider, at: Vec): number {
+  const way = wayOf(rider);
+  return (at.y - rider.pos.y) * way.x - (at.x - rider.pos.x) * way.y;
+}
+
+/** +1 or -1: the half of the rider's line a place lies on; 0 on the line. */
+export function halfOfLine(rider: Rider, at: Vec): number {
+  return Math.sign(acrossLine(rider, at));
+}
+
+/** The place `d` off the rider, square to his line, on the half a side (+1 or -1) is given; `d` under 0 is the other half. */
+export function besideLine(rider: Rider, side: number, d: number): Vec {
+  const way = wayOf(rider);
+  return { x: rider.pos.x - way.y * side * d, y: rider.pos.y + way.x * side * d };
+}
+
+/**
  * A Pack Flanker stood on its assigned half of the rider's line, as far from him as it was set down: the
  * first cut locks only from there (ENEMIES-behaviours.md l.129). On the line it is turned a quarter round
  * him to its half; on the other half it is laid over the line. Any other body is left where it is.
@@ -129,13 +156,13 @@ export function toItsSide(f: Fixture, e: Enemy): Enemy {
   if (e.role !== 'Pack Flanker') return e;
   const rider = f.state.rider;
   const side = e.ai['side'] as number;
-  // The bed's rider stands still: his line is his facing.
-  const line = rider.facing;
-  const dx = e.pos.x - rider.pos.x;
-  const dy = e.pos.y - rider.pos.y;
-  const across = dy * line;
+  // The bed's rider stands still: his line is the way forward.
+  const way = wayOf(rider);
+  const across = acrossLine(rider, e.pos);
   if (across * side > 0) return e;
-  const to = across === 0 ? { x: rider.pos.x, y: rider.pos.y + side * line * Math.abs(dx) } : { x: e.pos.x, y: rider.pos.y - dy };
+  const along = (e.pos.x - rider.pos.x) * way.x + (e.pos.y - rider.pos.y) * way.y;
+  // Laid over the line: the place along the line as it was, the place across it turned about.
+  const to = across === 0 ? besideLine(rider, side, Math.abs(along)) : { x: e.pos.x + 2 * across * way.y, y: rider.pos.y + along * way.y - across * way.x };
   e.pos = to;
   e.prev = { x: to.x, y: to.y };
   return e;
