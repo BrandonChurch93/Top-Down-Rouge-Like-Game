@@ -15,8 +15,8 @@
 // stepped in the rules, and on every step a fight stands the moment of the fight's body is made AS THE SCENE
 // MAKES ITS ITEM (src/scenes/level/model.ts: `speed` the length of Enemy.vel; `state` the fight's pose, else
 // Enemy.act.state; `stateSince`, `until`, `card` of Enemy.act; `hitAt` the tick of its last `enemyHit` no guard
-// halved; `since` its onScreenTick; open by the fight; with --keys also `first`, which the dev page's record says
-// and the game's scene does not: it moves a tell's keys alone) and handed to the body's own code (BigBody.poseAt, or
+// halved; `since` its onScreenTick; open by the fight; `held` its bit of a stun, stunUntil past the tick; no
+// `first`: the scene says none and the dev page hands none on since Dec 6, 2026) and handed to the body's own code (BigBody.poseAt, or
 // bigPoseAt of its clips: the call its painter makes). Counted, by the word of the fight's pose:
 //   - the steps; those with a speed of 0; those in which the rules hold the body (Enemy.stunUntil above the tick:
 //     a Freeze or a stun);
@@ -138,7 +138,7 @@ try {
       const speed = Math.hypot(e.vel.x, e.vel.y);
       const m = {
         id: e.id, state: typeof word === 'string' ? word : undefined, until: act && typeof act.until === 'number' ? act.until : undefined,
-        card: act && typeof act.card === 'string' ? act.card : undefined, first: KEYS !== null && (fight.own?.loop ?? 0) === 0 && fight.own?.rose !== true, stateSince: act && typeof act.since === 'number' ? act.since : undefined,
+        card: act && typeof act.card === 'string' ? act.card : undefined, first: false, stateSince: act && typeof act.since === 'number' ? act.since : undefined,
         run: undefined, since: cur.since, hitAt: hitAt.get(e.id), speed, deadAt: undefined, open: fight.open === true, picture: undefined,
       };
       const stunned = e.stunUntil > now;
