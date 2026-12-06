@@ -2,6 +2,39 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 2:34 PM MT: DV-T54j, ADDENDUM 045, THE CHEST'S SHOW ON A DARKER GROUND (the lead's order of 2:25 PM). src/data/MANIFEST.json and the data set MOVE: eb5ba5d5 -> 1f3997259285f60d5ddf2d0916a26a61711e1c76dc1029c1c0ae452a1fb660d5
+
+The code commit is 957421e71392dca1f50c09591c76cc8cd67c453a; it sits on the merge d5d6412f of the lead's head 2503fc89383d91d669d113c67bceeedcd2ffdad8 (lead/addenda-045, two paths under kit/addenda, the addendum byte for byte: blob 626f9482), which sits on cb5d5aa7. It holds ed0c103e, 54f8906d (O1448), c12baf57 (the chest tile measure) and both report commits. Main was not merged (7e5612b0 at the time of writing, by ls-remote).
+
+### What it holds
+
+- The row of `pipeline/addenda.where.tsv` (line 18): `045-the-chests-show-on-a-darker-ground.md`, `## The setting`.
+- The setting `chest_show_ground_black`: number, raw "0.85", value 0.85, no unit; provenance kit/addenda/045-the-chests-show-on-a-darker-ground.md line 11, source addendum. Settings 1,355 -> 1,356; from addenda 74 -> 75.
+- The style `dim_layer_chest` of src/data/ui/styles.json: `{ _note, blur: 0, color: "rgba(0,0,0,.85)" }`, made by the new reader `pipeline/lib/stylesadded.mjs` from the one row of the new `pipeline/styles-added.where.tsv` (style, setting, like, note, why). The black is the setting's value, the blur is dim_layer_play's own, the colour is dim_layer_play's with its last figure written anew as that file writes a figure (no nought before the point). Nothing the composed styles hold is changed (held by two tests against research/round7/compose/styles.json); provenance/ui.json keeps the carried file's hash and names the added style under `styles.added`.
+- One row of `pipeline/settings-unread.read.tsv` (137 lines with the header): the setting is unbuilt in the code, the page and the test of rule 5 being the apps builder's.
+- Tests: `tests/data/chest-show-ground.test.ts` (4 clauses, each naming 60,000 ms), `pipeline/tests/stylesadded.test.mjs` (4 tests, 20 stops). A paragraph of pipeline/README.md.
+
+### The pick (marked PICK in pipeline/lib/stylesadded.mjs and in the row's why)
+
+Rule 4 of the addendum leaves the way to the apps builder and me: "a row of the styles beside `victory_dim`, or the page answering the layouts' `"dim": "play"` with the chest's value on a chest moment". My pick is the row of the styles, under the name `dim_layer_chest`: the addendum gives the style no name in code marks, and a name of the family of the carried grounds serves both ways. A layout's `"dim": "chest"` would reach it by the readers as they are built (src/packs/bind.ts line 48, src/ui/compose.ts line 1120), and the page may answer a chest moment with it where the layout says "play". The layouts are of the planning record and are not edited; which of the two the page does is the apps builder's.
+
+The reader stops by name and never falls back to a typed number: another header, a row that lacks a cell, a style in two rows or in the composed styles already, a name not of the like ground's family, a like ground that is not there or is no plain black with a blur, a setting that is no setting, no number, written with a unit, no share of 1 (above 0, under 1), or not written as one plain number.
+
+### MEASURED (each run alone, nothing beside it; times by the machine's clock, Mountain Time)
+
+- Red first, 2:28:32 PM: tests/data/chest-show-ground.test.ts, 4 failed of 4 ("the one row of pipeline/addenda.where.tsv that names addendum 045: expected [] to have a length of 1").
+- `npm run data`, 2:30:34 to 2:31:10 PM and again 2:31:36 to 2:32:09 PM after the row of the hand readings: exit 0, 269 node tests pass, 0 fail, 0 settings differ, the same hash both times.
+- The own list, 2:32:13 to 2:33:04 PM: data:check 0, plan-values 0, tsc 0, vitest (tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts) 84 files, 387 passed, 0 failed, 0 skipped, build 0.
+- After that run one comment was added to pipeline/lib/stylesadded.mjs (the PICK sentence, no code): its own 4 node tests run again, 4 pass. The made data was not made again after it; the reader's code is the same.
+- No test outside tests/data names a top-level key list of the styles (read by a search of tests/, src/ and bots/); that no other owner's test turns red on the new key is otherwise UNKNOWN: their folders were not run.
+
+### NOT DONE
+
+- The whole npm test and the page check: NOT RUN (the lead's rule of 3:36 AM).
+- The page does not read `dim_layer_chest` yet, so a chest moment still stands on dim_layer_play's black 75: the apps builder's row, with the test of rule 5 and the sheet.
+- Addendum 045's UNKNOWNs stand as it writes them (the burst and the peaks, the three other windows, whether 0.85 is right, the HUD under the ground).
+- The LA1.10 row waits on the riders builder's health table. T53 is not on main, so the rows of T53 are not read again.
+
 ## Dec 6, 2026, 2:22 PM MT: DV-T54i, THE LORD OF LAND 1 AND THE MODEL (the lead's row of 2:14 PM). A reading and a run of the model; nothing built, no data moves, no file but this report
 
 The ride read: the riders builder's report RIDERS-AN, top block, on agent/riders-t53 9bbffb88946e7e7b4b1740719943a25fb2f7af25 (the campaign rode on b61a879d), read by the raw path and no pack. Every figure of the ride below is STATED (his).
