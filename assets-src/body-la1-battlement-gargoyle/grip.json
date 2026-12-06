@@ -1,6 +1,6 @@
 {
  "made_by": "grip.py",
- "note": "The painter lays block/block.png UNDER the body with `block.gripPx` on the key's `atPx` (px of the keys' canvas, at the keys' own scale). Every figure is read off the pictures by grip.py; none is typed. `stood`: on the ground the block stands BEHIND the body (laid under it) with the middle of its lowest row on `footPx`.",
+ "note": "The painter lays block/block.png UNDER the body with `block.gripPx` on the key's `atPx` (px of the keys' canvas, at the keys' own scale). Every figure is read off the pictures by grip.py; none is typed. `stood`: on the ground the block stands BEHIND the body (laid under it) with the middle of its lowest row on `footPx`. `laid`: block/laid.png is the block on the keys' canvas, its grip point's column on the foot column and its lowest row on the foot row; `laid.keys` says, for each key that shows the block, where the block frame's anchor lies from the body's, in px of the canvas.",
  "block": {
   "file": "block/block.png",
   "from": "original/t4_block.png",
@@ -138,20 +138,6 @@
    ],
    "marked": true
   },
-  "swoop-strike-1": {
-   "atPx": [
-    1000,
-    790
-   ],
-   "marked": true
-  },
-  "swoop-strike-2": {
-   "atPx": [
-    905,
-    1000
-   ],
-   "marked": true
-  },
   "call-recovery-3": {
    "atPx": [
     632,
@@ -252,6 +238,127 @@
     970
    ],
    "hindmostCol": 457
+  }
+ },
+ "laid": {
+  "file": "block/laid.png",
+  "pastePx": [
+   656,
+   789
+  ],
+  "keys": {
+   "move-1": [
+    -76.0,
+    150
+   ],
+   "move-2": [
+    -74.4,
+    148
+   ],
+   "move-3": [
+    -74.8,
+    148
+   ],
+   "move-4": [
+    -73.8,
+    149
+   ],
+   "rest-1": [
+    -66.9,
+    157
+   ],
+   "rest-2": [
+    -52.5,
+    150
+   ],
+   "entry-1": [
+    21.6,
+    229
+   ],
+   "entry-2": [
+    -25.0,
+    159
+   ],
+   "flinch-1": [
+    12.7,
+    99
+   ],
+   "flinch-2": [
+    197.5,
+    -58
+   ],
+   "flinch-3": [
+    14.7,
+    152
+   ],
+   "death-1": [
+    -67.5,
+    110
+   ],
+   "swoop-tell-1": [
+    7.5,
+    75
+   ],
+   "swoop-tell-2": [
+    -127.5,
+    10
+   ],
+   "call-recovery-3": [
+    -135.5,
+    22
+   ],
+   "drop-tell-1": [
+    15.5,
+    67
+   ],
+   "drop-recovery-2": [
+    100.5,
+    5
+   ],
+   "perch-1": [
+    -393.0,
+    -30
+   ],
+   "perch-2": [
+    -393.0,
+    -30
+   ],
+   "perch-3": [
+    -393.0,
+    -30
+   ],
+   "call-tell-1": [
+    -393.0,
+    -30
+   ],
+   "call-tell-2": [
+    -393.0,
+    -30
+   ],
+   "call-tell-3": [
+    -393.0,
+    -30
+   ],
+   "call-strike-1": [
+    -393.0,
+    -30
+   ],
+   "call-recovery-1": [
+    -393.0,
+    -30
+   ],
+   "call-recovery-2": [
+    -393.0,
+    -30
+   ],
+   "open-1": [
+    -393.0,
+    -31
+   ],
+   "open-2": [
+    -393.0,
+    -30
+   ]
   }
  }
 }

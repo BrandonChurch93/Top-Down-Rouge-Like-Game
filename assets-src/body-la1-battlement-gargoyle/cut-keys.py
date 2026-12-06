@@ -89,6 +89,119 @@ def horn(fig):
     return int(((al > 200) & (r - b > 45) & (r > g + 12) & (r > 90)).sum())
 
 
+# the levels' search: how often the curve is tried, and how near the targets it stops, in L (the search's own, no size of the game)
+TRIES = 24
+NEAR_L = 0.01
+
+
+def lightness(px):
+    """CIE L of each pixel of an RGBA array (sRGB, D65), 0 to 100."""
+    rgb = px[..., :3].astype(float) / 255
+    lin = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    y = lin @ np.array([0.2126, 0.7152, 0.0722])
+    return np.where(y > 0.008856, 116 * np.cbrt(y) - 16, 903.3 * y)
+
+
+def light_of(l):
+    """The light (CIE Y, 0 to 1) of a lightness L."""
+    return np.where(l > 8, ((l + 16) / 116) ** 3, l / 903.3)
+
+
+def curved(px, curve):
+    """The picture with each pixel's lightness moved along `curve` (L in, L out): its light is multiplied by the
+    light of the new lightness over the light of the old, so hue and saturation stay; alpha untouched."""
+    rgb = px[..., :3].astype(float) / 255
+    lin = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    l = lightness(px)
+    gain = np.where(l > 0, light_of(curve(l)) / np.maximum(light_of(l), 1e-9), 1)
+    lin = np.clip(lin * gain[..., None], 0, 1)
+    out = px.copy()
+    out[..., :3] = np.rint(np.where(lin <= 0.0031308, lin * 12.92, 1.055 * lin ** (1 / 2.4) - 0.055) * 255).astype(np.uint8)
+    return out
+
+
+def horn_paint(a):
+    """The figure's firm warm paint, as `horn` counts it: the ram's horn (and the lichen's warmest flecks)."""
+    a = a.astype(int)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    return (al > 200) & (r - b > 45) & (r > g + 12) & (r > 90)
+
+
+def stone_paint(a):
+    """The figure's firm paint that is near grey: the bare stone of the body, without lichen, moss and horn.
+    The two bounds are marks of the picture, as `horn`'s are: no size of the game."""
+    a = a.astype(int)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    return (al > 200) & (abs(r - b) < 14) & (abs(r - g) < 10)
+
+
+def level(spec, index, canvases):
+    """THE LEVELS OF A TAKE THAT CAME BACK PALER (keys.json `levels`: the takes named; the lead's word of Dec 5,
+    2026, 4:09 PM MT, on the painter's fault (5), the stone paler from the hover's keys to others: "if a levels
+    match by code at the cut closes it with no take, do it and say the figures").
+    THE MEASURE is two materials of the body that do not move with the pose, each by the mean CIE L of its own
+    paint: the horn (`horn_paint`) and the bare stone (`stone_paint`). The whole figure's mean was tried first
+    and left: it moves with what a pose shows (a spread wing's pale inside raised a key's mean by 3 L while its
+    horn stood level with every other take's).
+    THE CURE: the keys of a named take that are set alike (on the ground; aloft: `set` hang and air) are moved
+    TOGETHER along ONE curve of lightness, the smooth rising curve (scipy's PCHIP) through black, the group's
+    stone and the group's horn, moved until the means of those very pixels stand on the other takes', and white. No number is typed:
+    the targets are measured on the other takes' keys of this cut. The alpha is not touched. keys/index.json
+    says of each levelled key its group's curve and its own two means before and after."""
+    from scipy.interpolate import PchipInterpolator
+    named = spec.get('levels', [])
+    if not named:
+        return
+    paint = {n: np.array(c) for n, c in canvases.items()}
+
+    def sums(px):
+        l = lightness(px)
+        return [(float(l[m].sum()), int(m.sum())) for m in (stone_paint(px), horn_paint(px))]
+
+    def means(pictures):
+        got = [sums(px) for px in pictures]
+        return [sum(g[i][0] for g in got) / sum(g[i][1] for g in got) for i in (0, 1)]
+
+    target = means([paint[n] for n in index if index[n]['sheet'].split('/')[-1] not in named])
+    groups = {}
+    for n in index:
+        take = index[n]['sheet'].split('/')[-1]
+        if take in named:
+            groups.setdefault(take + ', ' + ('ground' if index[n]['set'] == 'ground' else 'aloft'), []).append(n)
+    for group, names in groups.items():
+        # the two materials' pixels are found ONCE, on the keys as cut, and measured there before and after: the
+        # paint a bound names moves with the cure, the pixels do not
+        masks = {n: (stone_paint(paint[n]), horn_paint(paint[n])) for n in names}
+
+        def held(pictures):
+            got = [[(float(lightness(px)[m].sum()), int(m.sum())) for m in masks[n]] for n, px in pictures.items()]
+            return [sum(g[i][0] for g in got) / sum(g[i][1] for g in got) for i in (0, 1)]
+
+        now = held({n: paint[n] for n in names})
+        if not 0 < now[0] < now[1] < 100 or not 0 < target[0] < target[1] < 100:
+            raise SystemExit(f'{group}: the stone and the horn do not stand in order ({now}, {target}); no curve')
+        # the curve's two points are moved until the pixels' means stand on the targets (a mean of a curve is
+        # not the curve of a mean); it stops when both are within a hundredth of an L, or says that it did not
+        to = list(target)
+        for _ in range(TRIES):
+            curve = PchipInterpolator([0, now[0], now[1], 100], [0, to[0], to[1], 100])
+            after = {n: curved(paint[n], curve) for n in names}
+            got = held(after)
+            if max(abs(got[i] - target[i]) for i in (0, 1)) < NEAR_L:
+                break
+            to = [to[i] + target[i] - got[i] for i in (0, 1)]
+            if not 0 < to[0] < to[1] < 100:
+                raise SystemExit(f'{group}: no rising curve brings it there ({to})')
+        else:
+            raise SystemExit(f'{group}: the curve did not settle in {TRIES} tries ({got} for {target})')
+        for n in names:
+            before, mine = held({n: paint[n]}), held({n: after[n]})
+            index[n]['levels'] = {'group': group, 'curve': [[0, 0], [round(now[0], 2), round(to[0], 2)], [round(now[1], 2), round(to[1], 2)], [100, 100]],
+                                  'stoneL': [round(before[0], 2), round(mine[0], 2)], 'hornL': [round(before[1], 2), round(mine[1], 2)]}
+            canvases[n] = Image.fromarray(after[n], 'RGBA')
+        print(f"levels: {group} ({', '.join(names)}): the stone's mean L {now[0]:.2f} to {got[0]:.2f} (the other takes' {target[0]:.2f}), the horn's {now[1]:.2f} to {got[1]:.2f} ({target[1]:.2f})")
+
+
 def main():
     spec = json.load(open(os.path.join(HERE, 'keys.json')))
     (_, ref_fig), = figures(Image.open(os.path.join(HERE, 'original', spec['reference']['take'])).convert('RGBA'), 1)[0]
@@ -100,7 +213,7 @@ def main():
     if ref_w != spec['reference']['lengthPx']:
         raise SystemExit(f"keys.json says the approved figure is {spec['reference']['lengthPx']} px wide; measured here: {ref_w}")
     os.makedirs(os.path.join(HERE, 'keys'), exist_ok=True)
-    index, sheets = {}, {}
+    index, sheets, canvases = {}, {}, {}
     bad = 0
     for sheet, names in spec['sheets'].items():
         sets = [spec['set'].get(n, '') for n in names]
@@ -175,9 +288,12 @@ def main():
             if ox < 0 or oy < 0 or ox + w > cv['width'] or oy + h > cv['height']:
                 print(f'{name}: does not fit the canvas ({ox},{oy},{w},{h})', file=sys.stderr)
                 bad += 1
-            canvas.save(os.path.join(HERE, 'keys', name + '.png'), optimize=True)
             rec['box'] = [ox, oy, w, h]
             index[name] = rec
+            canvases[name] = canvas
+    level(spec, index, canvases)
+    for name, canvas in canvases.items():
+        canvas.save(os.path.join(HERE, 'keys', name + '.png'), optimize=True)
     json.dump({'canvas': cv, 'reference': {'key': spec['reference']['key'], 'widthPx': ref_w}, 'sheets': sheets, 'keys': index},
               open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
     print(f'{len(index)} keys written; the reference is {ref_w} px wide; islands left out: ' + ', '.join(f"{s} {len(v['leftOut'])}" for s, v in sheets.items()))

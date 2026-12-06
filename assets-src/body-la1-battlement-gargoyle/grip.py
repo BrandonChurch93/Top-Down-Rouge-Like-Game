@@ -141,6 +141,19 @@ def main():
         v['footPx'][0] = round(min(u['hindmostCol'] for u in stood.values()) + STOOD_UNDER * block.width - block.width / 2)
     out['stood'] = stood
     out['note'] += ' `stood`: on the ground the block stands BEHIND the body (laid under it) with the middle of its lowest row on `footPx`.'
+    # THE BLOCK AS A FRAME OF THE PART (make-part.py names it `block`): the block on the keys' own canvas with its
+    # grip point's column on the canvas's foot column and its lowest row on the foot row, so that the sheets give it the part's one anchor and one scale; and,
+    # key by key, where that anchor is laid from the body's own (px of the canvas, x toward the facing, y down):
+    # a carried key's grip point, a stood key's place. The painter lays the block UNDER the body there.
+    cv = index['canvas']
+    paste = [round(cv['footX'] - gx), cv['footY'] - block.height]   # its lowest row on the foot row: with the grip point there its dark edge would leave the canvas
+    laid = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
+    laid.paste(block, tuple(paste))
+    laid.save(os.path.join(HERE, 'block', 'laid.png'), optimize=True)
+    at = {k: [round(v['atPx'][0] - (paste[0] + gx), 1), v['atPx'][1] - (paste[1] + gy)] for k, v in keys.items()}
+    at.update({k: [round(v['footPx'][0] - block.width / 2 - paste[0], 1), v['footPx'][1] - block.height - paste[1]] for k, v in stood.items()})
+    out['laid'] = {'file': 'block/laid.png', 'pastePx': paste, 'keys': at}
+    out['note'] += ' `laid`: block/laid.png is the block on the keys\' canvas, its grip point\'s column on the foot column and its lowest row on the foot row; `laid.keys` says, for each key that shows the block, where the block frame\'s anchor lies from the body\'s, in px of the canvas.'
     json.dump(out, open(os.path.join(HERE, 'grip.json'), 'w'), indent=1)
     print(f"the block {block.width}x{block.height} (height of width {block.height / block.width:.4f}; the approved {approved['blockHeightOfBlockWidth']}), its grip point {gx:.1f}, {gy} (share {share:.4f}; the top edge under the foot's {span} px: rows {int(under[under >= 0].min())} to {gy})")
     for k, v in keys.items():
