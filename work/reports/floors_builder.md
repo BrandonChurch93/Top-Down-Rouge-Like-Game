@@ -2,7 +2,20 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## Dec 6, 2026, 4:08 PM MT: THE MEND OF THE STRETCH, red first (the lead's word of 3:44 PM MT, Q4 YES)
+## Dec 6, 2026, 4:12 PM MT: ROW (c) OF THE RING WALL, red first, behind the seam (the lead's ruling of 12:49 AM MT; his order of 3:44 PM MT)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE RULING: "(c) a solid that cannot break (a pillar, a stone, a wall of the map) keeps its place, and there, alone, the pieces of the ring are not laid over its foot: that last is yours, by the list of the scene." The band's word stands (the field's builder, `src/sim/field/index.ts`, THE BAND OF A RING IS CLEAR: from ring.r to ring.r and boss_arena_band_L; a thing in it where any part of its circle lies between the two reaches).
+- RED FIRST (MEASURED, `tests/world/floors/ring-wall.test.ts`, five new clauses): before the build 4 failed, 14 passed of 18 ("disc at -1.57...: expected true to be false", "ring_stake_7 ...", "expected 0 to be greater than 0"); after it 18 passed.
+- WHAT IS BUILT (`src/world/floors/ring-wall.ts`, 7 of its head): the painter reads `solids` off the wall's item (each a solid's own five numbers: middle, radius, half spine), reads itself which stand in the band, and leaves out a stake whose picture as it stands risen, or whose shade, meets such a foot (the same stake through the whole rise; in the break no broken picture lies over the foot either) and a banner whose whole box meets one. Everything else of the wall is laid exactly as without the solid (a test holds the list equal but for what is left out, standing, rising and breaking, on the boss's and the Runner's ring, at seven places of the ring, for a round solid and for a wall across the band). It asks no clock and keeps nothing.
+- BEHIND THE SEAM, SAID PLAINLY: the scene lists no `solids` on the wall's item and the contract has no such word, so IN THE GAME NOTHING CHANGES YET: the stakes still run through a pillar in the band. The ask went to the lead in one line at 4:11 PM MT for kit/REQUESTS.md (the contract's builder: the word; the scene's builder: to fill it).
+- PICKS: (1) "not laid over its foot" read as the box of the piece against the solid's ground shape (the ruling; `src/sim/contract/solids.ts` l.16, "every solid is a spine thickened by a radius"). (2) A gate of a Runner's ring is laid whatever stands at it (game-plan/ENEMIES-bosses.md l.540, "drawn as barred gaps in the wall": its picture says what the rules hold). (3) A solid whose foot lies clear of the band changes nothing, though a stake's picture rises past the band and can lie over the foot of a solid that stands just outside it (the ruling says "in the band"; said to the lead as a question with my pick).
+- NOT MEASURED: no still. Nobody has seen the wall with a gap at a pillar. A FRESH EYE WOULD FAULT (kinds of kit/FAULTS.md, no number given), STATED from the rule, not from a picture: beside a narrow foot the gap is wider than the foot by up to a stake each side and may read as a way out where the rules hold none; the scene lays a standing solid over the wall, so a stake that stands in front of a solid just outside the band is still hidden behind it.
+- MEASURED on this tree: `npx tsc --noEmit` 0, alone; `npx vitest run tests/world/floors tests/sim/cards/outside-rides.test.ts tests/data/assets-rows.test.ts`: 17 files, 391 passed, 0 failed (4:10 to 4:11 PM MT).
+- DISK: 1,776 MB free at 4:11 PM MT.
+
+## Dec 6, 2026, 4:06 PM MT: THE MEND OF THE STRETCH, red first (the lead's word of 3:44 PM MT, Q4 YES)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
