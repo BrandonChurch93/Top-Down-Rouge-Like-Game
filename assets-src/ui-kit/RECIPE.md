@@ -1605,6 +1605,12 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 66: two sheets of panel.frame whole and short on whole panels; nothing generated, no take, no model
+
+- `node tests/world/kit/stills.mjs --source --windows wide,phoneUpright --out out/work/panel/<whole or short> pause/pause_stats victory/victory_first_clear`, the BEFORE with the pack's three files of d199edbc in the tree (put back after), the AFTER with the pack as it stands.
+- `python3 assets-src/ui-kit/proof_panel.py panel.frame <wide or phoneUpright> <main's sha> pause/pause_stats victory/victory_first_clear`: the panel's box of the carried layout, px for px, whole beside short; it counts the px that differ before it writes.
+- The two cuts at 3 times: cut from the same PNG stills by hand in Python (nearest px, no smoothing).
+
 ## KIT 65: `face_inset` on 33 rows, panel.frame with a short run of 512; nothing generated, no take, no model
 
 - No picture was generated; no call of a picture tool was made. `face_inset` changes no picture; panel.frame is the kit's own picture, cut by script.
