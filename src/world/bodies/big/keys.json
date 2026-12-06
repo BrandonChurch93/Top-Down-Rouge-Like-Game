@@ -403,7 +403,12 @@
     "ring-tell": 3,
     "cough": 1,
     "blast": 4,
-    "hunt": 3
+    "hunt": 3,
+    "dreadentry": 4,
+    "barrel-tell": 4,
+    "barrel-turn": 1,
+    "barrel-look": 1,
+    "barrel-run": 4
    }
   },
   "body-la1-skull-banner-warchief": {
