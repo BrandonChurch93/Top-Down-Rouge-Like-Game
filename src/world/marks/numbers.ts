@@ -1257,6 +1257,20 @@ export function trackGhost(land?: string): number {
 //     stripe stands under the beam on the palest floor below 0.66 and on the darkest below 0.35: `soft` is
 //     under the first alone, `softer` under both. What they are on drawn pictures is the sheet's to say.
 //     To undo: `stripeInGame` to `full`; to take it out, the five names and their lines of sweep.ts and paint.ts.
+//   `asKept`, `asCrossed`, `strikeInGame`, `liveOf`: THE STRIKE THAT KEEPS THE TELL'S FILL, A LOOK BY NAME
+//     (the lead's order of Dec 6, 2026, 3:19 PM MT, on the sheets of V1 by the rules, MARKS 75: "a cure on a
+//     dev lay, red first, a sheet to me first ...: the part swept takes the live colour at full, the rest
+//     stays at the strength of the last tick of the tell, and the fill does NOT fall back at the tick the
+//     danger begins. Nothing of it in the game before my look."). With `asKept` after the sweep's word the
+//     strike of a swept cone lays the tell's last fill on the WHOLE painted fan (the core's colour at the
+//     core's strength, the tell's own pieces) and over it, on the part the blade has crossed, the core's
+//     colour at the share `liveOf`: full. `asCrossed` asks the look of today by name (the core on the part
+//     crossed alone), for a sheet's "before". `strikeInGame` names the look the sweep's word alone wears:
+//     `crossed`, TODAY'S, UNTIL THE LEAD HAS LOOKED. THE ONE NAME: set to `kept`, and the game wears it.
+//     PICK (no line names "the live colour"): `Core stroke`, the colour a strike's fill is painted in
+//     (GAME-PLAN-settings.md l.137), at full strength in the place of the plan's share of it. The tell, the
+//     head's strike (`asHead`) and the beam's (`asBeam`) are not touched. To take it out: the four names
+//     and their lines of sweep.ts and paint.ts.
 export const SWEEP = {
   word: 'sweep',
   asAgainst: 'against',
@@ -1269,6 +1283,10 @@ export const SWEEP = {
   asFull: 'full',
   stripeOf: { full: 1, soft: 0.6, softer: 0.3 },
   stripeInGame: 'softer' as 'full' | 'soft' | 'softer',
+  asKept: 'kept',
+  asCrossed: 'crossed',
+  strikeInGame: 'crossed' as 'crossed' | 'kept',
+  liveOf: 1,
   filled: true as boolean,
   sliceRad: Math.PI / 48,
   hideOf: 0.6,

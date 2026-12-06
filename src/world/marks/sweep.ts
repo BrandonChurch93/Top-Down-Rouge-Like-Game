@@ -127,9 +127,11 @@ interface Lines { readonly pale: number; readonly surround: number }
  * reached (numbers.ts, chevronStep). `head`: the strike lays the core on the head's wedge alone (numbers.ts,
  * SWEEP.asHead). `stripe`: the share of their strength a beam's stripe and its surround are laid at in the
  * tell: the share of the look the game wears (numbers.ts, SWEEP.stripeInGame), or of a look asked by name
- * for a sheet (SWEEP.stripeOf).
+ * for a sheet (SWEEP.stripeOf). `kept`: the strike keeps the tell's last fill on the whole fan and lays the
+ * part crossed at full over it (numbers.ts, SWEEP.asKept): the look the game wears (SWEEP.strikeInGame), or
+ * a look asked by name.
  */
-export interface SweepAsk { readonly turn: 1 | -1; readonly filled: boolean; readonly stepped: boolean; readonly beam: boolean; readonly head: boolean; readonly stripe: number }
+export interface SweepAsk { readonly turn: 1 | -1; readonly filled: boolean; readonly stepped: boolean; readonly beam: boolean; readonly head: boolean; readonly stripe: number; readonly kept: boolean }
 
 const HALF = Math.PI / 2;
 const QUARTER = Math.PI / 4;
@@ -150,6 +152,7 @@ export function sweepAsk(mark: string | undefined, stepped: boolean): SweepAsk |
   let beam = false;
   let head = false;
   let stripe: number = SWEEP.stripeOf[SWEEP.stripeInGame];
+  let kept: boolean = SWEEP.strikeInGame === 'kept';
   for (const part of rest) {
     if (part === SWEEP.asAgainst) turn = -1;
     else if (part === SWEEP.asBeam) beam = true;
@@ -159,9 +162,11 @@ export function sweepAsk(mark: string | undefined, stepped: boolean): SweepAsk |
     else if (part === SWEEP.asSoft) stripe = SWEEP.stripeOf.soft;
     else if (part === SWEEP.asSofter) stripe = SWEEP.stripeOf.softer;
     else if (part === SWEEP.asFull) stripe = SWEEP.stripeOf.full;
+    else if (part === SWEEP.asKept) kept = true;
+    else if (part === SWEEP.asCrossed) kept = false;
     else return null;
   }
-  return { turn, filled, stepped, beam, head, stripe };
+  return { turn, filled, stepped, beam, head, stripe, kept };
 }
 
 /** Where the edge stands: how far outside the entering side (`lam`), the angle crossed (`span`), how far outside the far side (`mu`). */
@@ -356,8 +361,14 @@ export function sweepPart(it: unknown): SweepPart | null {
  * place of the crescent a cone's strike wears. Says whether it laid it: false where the fill is not asked,
  * where the cone can hold none, or where the part does not begin at the side the blade enters at (the
  * strike is then laid as without the word).
+ * THE LOOK THAT KEEPS THE TELL'S FILL (numbers.ts, SWEEP.asKept; the lead's order of Dec 6, 2026, 3:19 PM MT:
+ * "the part swept takes the live colour at full, the rest stays at the strength of the last tick of the
+ * tell, and the fill does NOT fall back at the tick the danger begins"): where it is asked and `full` is
+ * handed (the core's colour at full strength), the core is laid first on the WHOLE painted fan, the tell's
+ * last fill piece for piece, and `full` over it on the part crossed, the pieces the look of today lays
+ * there. Each of the two once on every place; no made shape that the tell has not.
  */
-export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepPart, core: Lay, under: number, w: Lines, ask: SweepAsk, pale?: Lay): boolean {
+export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepPart, core: Lay, under: number, w: Lines, ask: SweepAsk, pale?: Lay, full?: Lay): boolean {
   const { x, y, r, half, dir } = card;
   if (!(half > 0) || !(half <= HALF) || !(r > 0) || !Number.isFinite(x + y + dir + r + under) || !(under >= 0)) return false;
   if (ask.head) {
@@ -394,7 +405,10 @@ export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepP
   }
   const hide = SWEEP.hideOf * (w.pale / 2 + w.surround);
   const { each, count } = slices(r, half, under, hide, SWEEP.hideOf * (w.pale / 2));
-  fillTo(core, card, under, ask.turn, { lam: 0, span: whole ? 2 * half : 2 * part.arc, mu: whole ? under : 0 }, hide, each, count);
+  const keeps = ask.kept && full !== undefined;
+  // The rest: the tell's last fill, the whole painted fan.
+  if (keeps) fillTo(core, card, under, ask.turn, { lam: 0, span: 2 * half, mu: under }, hide, each, count);
+  fillTo(keeps ? full : core, card, under, ask.turn, { lam: 0, span: whole ? 2 * half : 2 * part.arc, mu: whole ? under : 0 }, hide, each, count);
   return true;
 }
 
