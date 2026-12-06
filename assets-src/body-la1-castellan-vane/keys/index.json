@@ -93,7 +93,8 @@
    "boxBroad": 1.0457,
    "row": "passed-in/p2-four.json",
    "headOverOfKeys": {
-    "p2-v3-tell-1": 1.086
+    "p2-v3-tell-1": 1.086,
+    "p2-v3-tell-2": 1.057
    }
   },
   "t1_p2seam.png": {
@@ -922,14 +923,14 @@
     1546,
     674
    ],
-   "factor": 1.39577,
+   "factor": 1.3205,
    "box": [
-    792,
-    316,
-    493,
-    784
+    804,
+    358,
+    466,
+    742
    ],
-   "stance": 208.0
+   "stance": 196.5
   },
   "p2-v3-tell-4": {
    "sheet": "original/t2_p2piketell.png",

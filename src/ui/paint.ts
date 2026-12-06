@@ -43,7 +43,7 @@ import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf,
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
-import { capsOf, inkPlace, inkRow, wordInk } from './strip-words';
+import { baseUnder, capsOf, inkPlace, inkRow, wordInk } from './strip-words';
 import type { Family, Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -645,14 +645,11 @@ const litOf = (item: Item & { kind: 'text' }): Lit | null => {
 export interface LineBox { top: number; height: number; /** What the canvas is wider than its letters, at their right: a shadow's reach. None where not given. */ spare?: number; /** The first line's baseline under the line's top, where the face was told in points: the browser puts a baseline on a whole point. */ base?: number; /** The pixels of a point, told with `base`. */ unit?: number }
 /** A face's rise and fall. With `unit` (the pixels of a point) the two are the face's at the word's size in points, whole as the browser rounds them. */
 export interface FaceLine { rise: number; fall: number; unit?: number }
-/** The browser's layout counts in this many parts of a point; a half that is a whole point but for the arithmetic's last digit stays whole. */
-const LAYOUT_PARTS = 64;
+// The browser's layout counts in parts of a point; a half that is a whole point but for the arithmetic's last digit stays whole (src/ui/strip-words.ts `baseUnder`, `LAYOUT_PARTS`: one sum for the painter and for the composer's reckoning of main's line).
 export function lineBox(line: number, lines: number, laid: { ascent: number; content: number }, face: FaceLine | null): LineBox {
   const more = line * (Math.max(1, lines) - 1);
   if (face === null) return { top: 0, height: Math.max(line, laid.content) + more };
-  const under = face.unit === undefined
-    ? (line + face.rise - face.fall) / 2
-    : (Math.floor(Math.round(((line / face.unit - (face.rise + face.fall)) / 2) * LAYOUT_PARTS) / LAYOUT_PARTS) + face.rise) * face.unit;
+  const under = baseUnder(line, face);
   return { top: laid.ascent + Math.max(0, (line - laid.content) / 2) - under, height: line + more, ...(face.unit !== undefined ? { base: under, unit: face.unit } : {}) };
 }
 
@@ -1679,7 +1676,10 @@ export class ScreenPainter {
     const fit = text.scale.y;
     const words = { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit };
     const down = groupOf(item.rect, NO_ICON, words, item.align, item.valign).words.y;
-    text.position.set(Math.round(lineFrom(item.rect, from, words.width, item.align, stack.lead)), Math.round(down - lines.top * fit));
+    // After a seat's rule a one-line word the composer marks stands by its capitals as on a plate with no seat
+    // (the lead's order of Dec 6, 2026, 4:25 AM MT, (iv)): the capitals' middle at the middle of its box, less its lift.
+    const caps = item.caps === true && this.oneLine.has(text) && lines.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
+    text.position.set(Math.round(lineFrom(item.rect, from, words.width, item.align, stack.lead)), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(down - lines.top * fit));
     return text;
   }
 
@@ -1745,7 +1745,7 @@ export class ScreenPainter {
     const at = groupOf(item.rect, room, { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit }, item.align, item.valign);
     // Beside its icon a one-line word in the middle of its box stands by its capitals as well (the composer's mark, `caps`): the icon's middle is the box's.
     const caps = item.caps === true && this.oneLine.has(text) && lines.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
-    text.position.set(Math.round(at.words.x), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) : Math.round(at.words.y - lines.top * fit));
+    text.position.set(Math.round(at.words.x), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(at.words.y - lines.top * fit));
     const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
     const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];
     return [...drawn, ...this.dressed(item, text)];
@@ -1897,7 +1897,8 @@ export class ScreenPainter {
     // A word in the middle of its box (the composer's mark, `caps`) that is drawn on one line: up and down, the middle of its
     // capitals' height at the middle of its box, where the canvas's baseline is known (the same ruling, (1)).
     const caps = inked === null && !byLine && item.caps === true && this.oneLine.has(text) && box.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
-    text.position.set(at.x, caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) : at.y);
+    // A word with a tail is set `lift` higher, clear of the foot of its plate's face (the composer's tail rule).
+    text.position.set(at.x, caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) - (item.lift ?? 0) : at.y);
     text.alpha = item.alpha * item.color.alpha;
     return text;
   }
