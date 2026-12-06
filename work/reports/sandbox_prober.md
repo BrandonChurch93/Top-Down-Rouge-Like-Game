@@ -2,6 +2,24 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 4:48 PM MT: T54, THE PLAYED ROW HANDED IN: a9f6e780c2b050b5cf5c07ef1f0f2a0b8b9a1094 (agent/packs-t53-row), one child of the new main
+
+THE LEAD'S ORDER of 4:46 PM: main is d76bc4f5fa369c3bba11f42389b0def180772ee1 since 4:33 PM (T53 landed: the
+tested head bb603347, the tools builder's row eea2d7e7, work/PICKS.md written anew; tree 9de52e6f); "commit the
+two files you hold over d76bc4f5 as one child, the trailer once, and mail the sha with your figures."
+DONE: main fetched by its full sha (free disk 4.1 GB before and after), its tree read back as
+9de52e6fd97ab6ea595688c7ebb9d6a94299e455; by `git diff-tree` it differs from bb603347 by tools/lib/git-hold.mjs
+and work/PICKS.md alone (MEASURED). The commit a9f6e780 holds pipeline/PICTURE-MEMORY.page.json and
+pipeline/PICTURE-MEMORY.tsv and no other file, 5 lines each, to the byte as the ride on bb603347 left them (the
+entry below; sha256 read back before the commit). No new ride; the commit says so and names the head ridden.
+MEASURED on a9f6e780's tree, alone, 4:47 to 4:48 PM: `node src/app/doorways/picture-memory.mjs --check` PASS (peak
+281.0 MB of 300; played ipad 112.3 MB beside its land at chest/chest_open, with LA1.10 241.6 MB of 290);
+`npx tsc --noEmit` 0; the quick list 33 files, 218 passed, 0 failed, 3 expected fail.
+NOT RUN on it: the played check, the whole npm test, the build, the stand-in check, the lost-context check, the
+whole page check, the draw-cost check. That no code of the page reads the two files: STATED.
+Mailed to the lead at 4:48 PM as the hand-in for T54. This entry is not in a9f6e780 (two files, as ordered).
+NEXT: the draw-cost check on main d76bc4f5 (packs moved); then DEFEAT ON BLACK, the two ways measured, a sheet first.
+
 ## Dec 6, 2026, 4:13 PM MT: T53, THE SECOND HEAD: my list all green; the played ledger written anew, NOT committed (the lead's word of 3:52 PM)
 
 THE HEAD: trial/t53 bb6033471442e706363891b0ad43d649b8ea8364, fetched by its full sha (free disk 4.15 GB before,
