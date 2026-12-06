@@ -32,6 +32,8 @@ every part that is a picture of one file (`size`: the picture's own, so a reader
       fill): its face is the rim's hole, which is all of a fill the eye sees.
       `flat` [top, foot], how far in from the picture's top and foot its LIT FLAT FACE begins (`flat`): the face
       less the shade, the highlight and the hairline that lie inside its gold line.
+      `flat_ends` [left, right], how far in from the picture's left and right its LIT FLAT FACE begins across, at
+      the rows where a word stands (`flat_ends`): the face less the shade that lies inside its rim at each end.
 
 `paint_rows`, `lit_rows`, `face_rows`: the left and right of `paint`, of `lit` and of `face` again, band by band: the rows from the
 paint's (the face's) top to its foot in seventy-two runs of equal height, each [left, right] as the middle one of its
@@ -56,6 +58,8 @@ DARK_PLATES = ('pill.dark.plain', 'plate.level')  # the plates whose grounds the
 DRAWN = 0.4                                 # the share of its own size a window draws a seal or an icon at, about (a third to a half)
 FLAT_LEVELS = 4                             # levels of 255: a row within this of the face's own light is of the lit flat face (the lead's rulings of 6:41 and 8:08 AM MT)
 FLAT_BEHIND = 12                            # the rows behind the walk whose mean is a shaded face's own light where the row stands
+FLAT_REACH = 1 / 12                         # the share of a plate's height within which the shade its rim throws on its face ends, across
+FLAT_EVEN = 4                               # pixels of the picture: the shade inside a rim is so much alike at a plate's two ends, or `flat_ends` is no reading
 FLAT_LEAST = 0.25                           # the least share of a plate's height a face takes: a reading under it is no reading
 LIGHT = (0.2126, 0.7152, 0.0722)            # the light of a pixel: the weights of Rec. 709 on its red, green and blue
 BANDS = 72                                  # a shape's ends are told in so many runs of rows, top to foot
@@ -229,6 +233,38 @@ def flat(im, face, row):
     return [max(first, face[1]), max(h - 1 - last, face[3])]
 
 
+def flat_ends(im, face, row):
+    """The LIT FLAT FACE of a plate ACROSS, at the rows where a word stands (the lead's ruling (A) of Dec 6, 2026,
+    10:35 AM MT on the sixth reader's sixteenth table: "the room is the lit face from the inner rim to the key cap,
+    NEVER the plate's outer box"; the reader's inner rim stood where the SHADE the rim throws on the face ends: on
+    the dimmed plate of the computer's tool row 3 px further in than `face`, on the gold one at the first column
+    after the dark hairline). The light of a column is the middle value of its pixels over the middle third of the
+    plate's rows. At each end, in the columns from `face`'s end inward as far as a share FLAT_REACH of the plate's
+    height (where a rim's shade lies), the shade's last column is the innermost that is darker by more than
+    FLAT_LEVELS (D1's measure: "within 4 levels of the face's light") than the face's own light there, the middle
+    value of the columns of the next such run inward; the flat face begins after it, at `face`'s end where no column
+    is so. [left, right], each from its own side of the picture; None where the face is too short for the runs or
+    the two ends' shades differ by more than FLAT_EVEN (a face lit from one side: no reading)."""
+    w, h = im.size
+    head, foot = h // THIRD, h - h // THIRD - 1
+    reach = max(1, round(h * FLAT_REACH))
+    if foot <= head or face[0] + face[2] + 4 * reach >= w: return None
+    data = im.tobytes()
+
+    def light(x):
+        run = sorted(data[(y * w + x) * 4] * LIGHT[0] + data[(y * w + x) * 4 + 1] * LIGHT[1] + data[(y * w + x) * 4 + 2] * LIGHT[2] for y in range(head, foot + 1))
+        half = len(run) // 2
+        return run[half] if len(run) % 2 else (run[half - 1] + run[half]) / 2
+
+    def end(start, step):
+        own = median([light(start + step * (reach + k)) for k in range(reach)])
+        shade = [k for k in range(reach) if own - light(start + step * k) > FLAT_LEVELS]
+        return (shade[-1] + 1) if shade else 0
+    ends = [face[0] + end(face[0], 1), face[2] + end(w - 1 - face[2], -1)]
+    if abs((ends[0] - face[0]) - (ends[1] - face[2])) > FLAT_EVEN: return None
+    return ends
+
+
 def main():
     register = json.load(open(os.path.join(ROOT, KIT, 'kit', 'register.json'), encoding='utf-8'))
     parts = {}
@@ -270,6 +306,8 @@ def main():
             if face_rows is not None: out['face_rows'] = face_rows
             lit_flat = flat(im, face, row) if face is not None else None
             if lit_flat is not None: out['flat'] = lit_flat
+            ends = flat_ends(im, face, row) if face is not None else None
+            if ends is not None: out['flat_ends'] = ends
         if len(out) > 1: parts[name] = out
     table = {
         'note': 'Made by tests/ui/fit/part-edges.py from the pictures of public/assets/ui/kit; do not edit by hand. In the pictures\' own pixels, each from its own side: [left, top, right, foot]; *_rows: [left, right] in each of the runs of rows from that top to that foot.',
