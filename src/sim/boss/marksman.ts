@@ -105,8 +105,13 @@ export interface MarksmanSeams extends BeatSeams {
    * of the kit's (a shorter line, a line on another bearing, a bent line as several); `also` are marks that
    * lock, tell and strike with them and are checked with them (a class null is a neutral mark, no hazard);
    * `delayS` is how long after the tell's end each line flies, a number a line.
+   * `pieceOf` is for a bent line (LA7-gloaming-glade.md l.76, the arc): the bolt each answered line is a
+   * piece of, a number a line, from nought and never falling; the pieces of a bolt stand one after another
+   * from the bow, each beginning where the one before ends. They are ONE bolt: one number (`nth`), one tell
+   * and one strike (beats.ts, PIECE_OF), one hit (Hazard.group), the card's strike time for the whole of
+   * its way, one `flown`; its `delayS` is its first piece's. Absent: each line is a bolt of its own.
    */
-  lines?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley, nth: number, lines: Bolt[]): { lines: Bolt[]; also?: BeatMark[]; delayS?: number[] } | null;
+  lines?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley, nth: number, lines: Bolt[]): { lines: Bolt[]; also?: BeatMark[]; delayS?: number[]; pieceOf?: number[] } | null;
   /** Told when lines have locked (they passed the check): as they stand, `nth` the number of the first. */
   locked?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley, nth: number, lines: Bolt[]): void;
   /** Told when a line's strike is over. The answer is ground laid beside the loop (beat.ts). */
@@ -273,6 +278,16 @@ export type Shot = Bolt & {
   endAt: Tick;
   /** The card's width of its line. */
   wideL: number;
+  /**
+   * A piece of a bent bolt (MarksmanSeams.lines, `pieceOf`); absent on a line that is a bolt whole.
+   * `head`: the hazard of the bolt's first piece. `from` and `until`: the ticks the whole bolt flies from and
+   * to (the piece's own `liveAt` and `endAt` are the ticks the bolt is on it). `before` and `whole`: the
+   * length of the bolt's way before this piece, and of all of it. `lead` and `trail`: how far the piece's
+   * line as it is told reaches past its first and its last end, half the line's width at a joint with a
+   * neighbour and nought at the bolt's own two ends. `last`: the piece at the bolt's far end. `mx`, `my`: the
+   * bolt's mouth.
+   */
+  bent?: { head: number; from: Tick; until: Tick; before: number; whole: number; lead: number; trail: number; last: boolean; mx: number; my: number };
 };
 
 export type MarksmanOwn = LoopOwn & BeatsOwn & {
