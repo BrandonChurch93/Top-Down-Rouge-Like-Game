@@ -1,3 +1,123 @@
+## T55, FIRST REV: agent/scene-t55 at 790a56646d80c6a090bf0eee7b91702d678a70fe (Dec 6, 2026, 3:59 PM MT by my clock)
+
+Branch scene-t55, pushed as agent/scene-t55. Under it: the taken scene-t54 3751345a (which holds 2533cafe, the cure
+of the hand-made beam of tests/scenes/level/mark-fronts.test.ts: MEASURED, git merge-base --is-ancestor 2533cafe
+3751345a, exit 0) and the contract's 3b210862 (WorldItem.path), merged by its full sha (b4533ea5).
+NOT over the trial's second head bb603347: I merge main when T53 lands and measure again there.
+
+### What it holds, a line a thing
+
+1. THE FOX'S DUST TRAIL (the lead's 1:47 PM: "red first ... your three picks YES; one still"). Red f8178cf8, cure
+   dd084f69, the dev page's ride and still be595bd2. New: src/scenes/level/fox-trail.ts; model.ts (foxTrail).
+   Test: tests/scenes/level/fox-trail.test.ts (2 tests, the real loop on LA1.3: 420 steps, 180 ticks with a trail,
+   the longest 90 places).
+   - Listed as a warning of the look `trail` with WorldItem.path the list of the fight's bag AS IT STANDS (no copy),
+     at the Runner's SHOWN place, first over the floor: under every danger mark, the splash, the Level Up ring and
+     the knight's ground shapes. The one reading of fight.own, ordered by name.
+   - PICKS: no form, no t and no ticks on the item; listed from one place on; no body, no trail; id 0; the test
+     checks the list's first and last place alone; listed only where a painter answers.
+   - THE STILL (made on be595bd2, main 7e5612b0, wide 1920x1080 and a cut at 300 percent; out/work/scene/fox/).
+     MEASURED by the script, of the drawn picture: 1,238 pixels differ with the trail held aside, in the box
+     1420,200 to 1502,482; 90 places. SEEN: the Fox on his boar at the ring's right wall; a faint pale cream dashed
+     line of about four dashes runs up from his head along the inside of the ring. FAULTS: faint against the grass;
+     about four dashes show of 90 places; fainter toward the far end; the boar faces left and down while the trail
+     runs up (the body's facing is not mine); no HUD on a dev page.
+2. THE ASH OF THE CROWD CLEARED AT A BOSS'S WARNING (the lead's 2:14 PM; game-plan/ENEMIES-bosses.md l.67: "each
+   crumples and fades to grey ash in 0.4 s"). Red 5b2808c0 (4 of 5), cure c00a8547, the film's ride and script
+   cbfcefe2, the test's cure for the view of 1.00 790a5664. No change of the rules.
+   - bodies.ts: `AshBody`, `BodyMoments.ashes`, `cleared(id, tick, x, y)`: the last picture of a body is kept for
+     `field_clearing_ash_fade_s` (proseNumber, src/data/views.json) in ticks.
+   - model.ts: on the tick an event `fieldCleared` is heard, every departure of that tick with no credit, of an
+     ordinary enemy (not an elite), that the rules' own `onScreen` (src/sim/boss/index.ts) finds on the screen is
+     kept; `SceneModel.ashes()`; each is listed as its body's item with `DrawItem.ash`, the share run, with the
+     dead, under every living body.
+   - table.ts (`ashBy`): by the one share the picture sinks to its foot, thins, and turns to `neutral_cue_inner_rgb`.
+   - Tests: tests/scenes/level/cleared-ash.test.ts, 6 tests at the data's view (5 at 1.00: the sixth is the one
+     more of the closer view). The last RIDES THE REAL LOOP on LA1.1 to its first warning (limit 240,000 ms, the
+     wave's clock put `ev_boss_clear_s` before the fight, the knight's health filled). MEASURED: at 0.75, 1,284
+     steps, the clearing at tick 1260, 88 bodies taken off, 39 left on the screen, 39 ashes kept 24 ticks; at 1.00,
+     62 taken off, 33 left, 33 ashes, 2 looks at an ash the window had left behind.
+   - A RED OF MY OWN, FOUND BY THE QUICK LIST AT 1.00 on cbfcefe2: the ride asked every ash in every picture; at
+     1.00 one ash of 33 leaves the window in the ash's last tick (tick 1283, alpha 0) and the list rightly holds
+     nothing outside the picture. Cured in the test alone (790a5664): every ash that stands whole in the window.
+   - PICKS: the grey is `neutral_cue_inner_rgb`; crumple to nothing at the foot, the fade and the grey together by
+     the one share; laid with the dead under living bodies; a stand-in's body too; the screen asked again with
+     state.view after the step and the body's kept radius; no mark of health and no status mark on an ash.
+   - THE FILM (not committed; made on cbfcefe2, main 7e5612b0): out/work/scene/ash/"Dusk Knight - the cleared
+     crowd's ash at a boss's warning - LA1.1 tick 1260 wide - main 7e5612b0 scene-t55 cbfcefe2 - 1920x1080.mp4",
+     1,686,656 B, sha256 87067f5a5325b6f58f6cb4efc007409cf4e326e79dc03cb5111e78884496bcb9, 341 pictures at 60 a
+     second (5.68 s): 119 at true speed, then the ticks 1254 to 1290 held 6 pictures each. Four stills beside it
+     (ticks 1259, 1266, 1272, 1282) and FACTS.json. Script: src/scenes/level/dev/ash-film.mjs.
+     MEASURED by the script, of the drawn pixels: 43 of 43 pictures with an ash whose time has not run out differ
+     with the ashes held aside (1,821 to 47,321 pixels); 49 bodies taken off, 49 left on the screen, 49 ashes.
+     SEEN (the four stills and two pictures cut from the film's slow part): tick 1259 a crowd of brown raiders
+     and grey hounds left of the knight in the warning's ring, his weapons firing; tick 1266 every one of them
+     is grey, about a third lower and see-through, a blue gem over each; tick 1272 small grey smudges under the
+     gems; tick 1282 gems alone. FAULTS: from about a third of its time the ash is small and faint, so the eye
+     reads a quick shrink more than a crumple to ash; the gems the rules drop where each body stood lie over the
+     ash from its first tick and draw the eye; one brown body lies among the grey ones (STATED, my reading: a
+     body the knight killed on those ticks, the dead's own fade, not an ash); THE CLOCK STOOD ON THE CLEARING'S
+     TICK FOR 21 PICTURES (0.35 s) and the ash stands whole through them, barely greyed, then runs its 24 ticks
+     (UNKNOWN which screen holds the clock there; the ash runs by the world's tick as every body does); no ash
+     is painted (the effects painter is asked nothing yet: the picture is the body's own, crumpled); no HUD on a
+     dev page.
+3. THE DEV PAGE: `sceneDev.foxRide`, `foxTrailProof`, `ashRide`, `ashStep`, `ashNow`, `ashProof`; scripts
+   fox-trail-still.mjs and ash-film.mjs. Nothing of them is in dist/.
+
+### MEASURED
+
+- Quick list (tests/scenes, tests/no-clock.test.ts, tests/world/marks, tests/world/effects, tests/sim/contract,
+  tests/app), niced, one at a time, light work beside (this file written, mails read):
+  - on cbfcefe2 at 0.75, 3:23:23 to 3:34:58 PM: 454 files passed, 5,706 passed, 5 expected fail, 3 skipped, 1 todo.
+  - on cbfcefe2 at 1.00, 3:34:58 to 3:45:48 PM: 453 passed, 1 FAILED (the ash's ride, above), 5,704 passed.
+  - on 790a5664 at 1.00, 3:47:17 to 3:58:22 PM: 454 files passed, 0 failed; 5,705 passed, 5 expected fail, 3 skipped, 1 todo, exit 0.
+  - on 790a5664 at 0.75: tests/scenes/level/cleared-ash.test.ts alone, 6 passed (the one file that differs from
+    cbfcefe2); the whole quick list at 0.75 NOT run again on 790a5664.
+- tsc: `npx tsc --noEmit -p .` exit 0 on 790a5664. npm run build: exit 0 on 790a5664; dist 942 files, 144,816,720 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- PICKS: `node tools/picks.mjs` 2,658 in 571 files (work/PICKS.md put back, not committed); mine (src/scenes/level, tests/scenes/level) 254 in 45 files.
+- The whole npm test: NOT RUN (the standing rule). Free disk: 1,775 MB.
+
+### NEEDS of the contract (no reading by guessing)
+
+- The Fox's trail as a thing of the state (it is read from fight.own by the one order that names it).
+- A Departure says not HOW a body left (cleared on the screen, cleared off it, removed far off): the scene asks
+  the rules' onScreen again after the step.
+
+### AGREED WITH OTHER SEATS, nothing built yet
+
+- R-BOLT-1 and R-BOLT-2: `WorldItem.boltTold`, `WorldItem.boltOver` (the contract builder's words of 2:51 PM), the
+  writing mine in model.ts where boltPath is written; his sha about 4:05 PM.
+- THE STANDARD'S FALL: `fall?: 1 | -1` on WorldItem.stand (the contract's 3cc9457d); the carrying mine, red first.
+- THE MUSTER ROW (O1774; the lead's yes of 3:19 PM): first the band alone from Hazard.shape of the two live
+  hazards; then the six guards from `Hazard.figures?: HazardFigure[]`, `HazardFigure { body: DataId; x; y }`
+  (the contract builder's name, J2b's yes, written on the tell too). The band as a picture: the effects painter,
+  after his bolt, a sheet first; he asks five things of the item (the capsule cut at the wall, the march's way, t
+  the share of the march, a look `muster.band` with a bit for the square end at the gap, listed under the guards
+  and over the mark's fill).
+  STATED: all eight lands hold a stronger Warlord (src/data/levels.json); the row's guards are the land's own
+  three regulars that W1 calls (warlord.ts GUARDS), so a land whose called guards are drawn has their walks.
+  UNKNOWN: which lands' packs are built.
+- A SLIP: three mails to other seats were stamped 3:24 PM without a clock read; the clock read 3:21 PM after.
+
+### NOT DONE
+
+- O1778 (the mapper's rev 148, "the knight's fall on the real page is not looked at on one tree that holds both
+  sides"): DONE BEFORE IT WAS WRITTEN, not anew: my section below, "The film of the death moment on T52's joined
+  head" (9:29 AM MT), on trial/t52 797e7172, which held both sides: two films of the built page and two sheets
+  step by step, what I saw and the faults. Said to the mapper in one line. NOT looked at again on main 7e5612b0.
+- The effects painter's ee9a5b38 and 550b367f are not merged by me; the Lance's band's near end under the horse
+  is not looked at.
+- Carried: steel_blood_fade_s (HOLD until "go 30"); 041's sideways-phone sheet; beam, swing and falcon cut at a
+  map wall's inner face; weaponFired.way; the dead fuse's pop (R195); Hung Chain A6; the pennant's size; O1693;
+  the lords' bolt still; the still of the real bent Lure Bolt; the Skylord's block row; land 2's rows O1737,
+  O1741, O1742.
+
+### QUESTIONS, each with my pick (I build on the pick)
+
+- The ash is small and faint from a third of its time. Pick: leave the one share; if Brandon wants more ash, the
+  effects painter paints an ash and the scene hands him the share.
+- The damage figure on a lifted bar: later. The first picture of a hold shows two eighths: leave.
+
 ## T54, THE SHORT ROUND AFTER T53: agent/scene-t54 at 3751345ab3b13f9958abbd73e1e77995f29742a3 (Dec 6, 2026, 2:24 PM MT by my clock)
 
 Branch scene-t54, pushed as agent/scene-t54. Under it: the T53 one sha d297c198 (main 7e5612b0), the contract's
