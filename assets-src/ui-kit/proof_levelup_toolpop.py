@@ -67,13 +67,18 @@ def without(elements, start):
 # 1 no pointer; 7 the kit's sizes win: the scrim is the kit's dim layer (styles.json `dim_layer`), the cost line in the
 # kit's soft ink, button words RULED_WORDS pt at least; a window of a finger shows no focus.
 RULED_WORDS = 14.0             # the lead: "button words 14 at least"
+NONE_LEFT = 'None left this run.'      # the lead's ruling 4 of 3:38 AM: a used-up tool's line, in the help's place, in the kit's soft ink (working words, no key)
+RING_OUT_PX = 2                # the lead's ruling 5: the focus ring "in the dark ink 2 px outside the button" (px of the window)
+LIT = 'ready'                  # MINE: "the button's own lit state" is the kit's state `ready` (styles.json: glow_gold, the stronger of its two gold glows)
+STYLES = json.loads((O.F.ROOT / 'src/data/ui/styles.json').read_text())
 KIT_DIM = json.loads((O.F.ROOT / 'src/data/ui/styles.json').read_text())['dim_layer']['color']
 
 
 class Pop(O.Opt):
     ruled = False
 
-    def pop(self, tool, dead):
+    def pop(self, tool, dead, focus=None):
+        """`focus` (a ruled pop-up on a window of keys): 'ring', the kit's ring in its dark ink outside the button; 'lit', the button's lit state."""
         t = TOOLS[tool]
         counts = [2, 1, 1, None]
         forms = ['charge'] * 4
@@ -103,13 +108,21 @@ class Pop(O.Opt):
         h = y1 - y0
         keys = not self.touch
         bw, bh = BUTTON
-        by = h - PAD - bh - (y1 - y0 - (help_n - 1) * lh - 168.0 if keys else 0)      # the computer's sheet is taller by what the caps ask (the planner: 6)
+        grow = (y1 - y0 - (help_n - 1) * lh - 168.0) if keys else 0       # the computer's sheet is taller by what the caps ask (the planner: 6)
+        if self.ruled and keys:       # ruling 7: key caps of the kit's 16 pt, "the sheet grows by what that needs": the caps' part under the button, and the pad under them
+            grow = CAP[1]
+            y0 = y1 - 168.0 - (help_n - 1) * lh - grow
+            h = y1 - y0
+        by = h - PAD - bh - grow
         kids = [
             self.el('pop-up title', PAD, TITLE_TOP, w - 2 * PAD, TITLE * 1.1, style='ink_name', size=TITLE, scales=False, line_height=1.0, text=t['title']),
             self.el('pop-up help', PAD, HELP_TOP, w - 2 * PAD, help_n * lh, style='ink_text', size=LINE, scales=True, lines=2, line_height=O.LINE_H, text_key=t['help']),
         ]
         cy = HELP_TOP + help_n * lh + LINE_GAP
-        if dead:
+        if dead and self.ruled:       # ruling 4: "None left this run." in the help's place, in the soft ink; what the tool does under it
+            kids[1] = self.el('pop-up none left', PAD, HELP_TOP, w - 2 * PAD, lh, style='ink_text', size=LINE, scales=True, line_height=O.LINE_H, treatment=COST_INK, text=NONE_LEFT)
+            kids.append(self.el('pop-up help', PAD, HELP_TOP + lh + LINE_GAP, w - 2 * PAD, help_n * lh, style='ink_text', size=LINE, scales=True, lines=2, line_height=O.LINE_H, text_key=t['help']))
+        elif dead:
             kids.append(self.el('pop-up reason', PAD, cy, w - 2 * PAD, lh, style='ink_text', size=LINE, scales=True, line_height=O.LINE_H, treatment=COST_INK, text_key='run.card.tool_dim_used'))
         elif tool == 'skip':
             kids.append(self.el('pop-up gives', PAD, cy, w - 2 * PAD, lh, style='ink_text', size=LINE, scales=True, line_height=O.LINE_H, treatment=COST_INK, text_key='run.card.tool_skip_xp', vars={'xp': 18}))
@@ -117,18 +130,39 @@ class Pop(O.Opt):
             kids.append(self.el('pop-up cost', PAD, cy, w - 2 * PAD, lh, style='ink_text', size=LINE, scales=True, line_height=O.LINE_H, treatment=COST_INK,
                                 text=COST.replace('{charges}', str(counts[t['at']]))))
         word = RULED_WORDS if self.ruled else LINE
-        kids.append(self.el('CANCEL', PAD, by, bw, bh, role='secondary', part='button.iron', style='button_on_iron', size=word, scales=False, text_key='run.card.cancel',
-                            **({'state': 'focused'} if dead else {})))
-        go = {'role': 'primary', 'style': 'button_on_gold', 'size': word, 'scales': False, 'text': t['go']}
-        if dead:
-            go.update(part='button.disabled', state='disabled')
+        if self.ruled:
+            # ruling 4: a used-up tool has ONE button, CLOSE (the text file's menu.common.close), in the middle; no dead go-on button, no Enter
+            lit = {'state': LIT} if focus == 'lit' else {}
+            if dead:
+                held = (w - bw) / 2
+                kids.append(self.el('CLOSE', held, by, bw, bh, role='secondary', part='button.iron', style='button_on_iron', size=word, scales=False, text_key='menu.common.close', **lit))
+                caps_at = [('Esc', held)]
+            else:
+                held = w - PAD - bw
+                kids.append(self.el('CANCEL', PAD, by, bw, bh, role='secondary', part='button.iron', style='button_on_iron', size=word, scales=False, text_key='run.card.cancel'))
+                kids.append(self.el('go on', held, by, bw, bh, role='primary', part='button.gold', style='button_on_gold', size=word, scales=False, text=t['go'], **lit))
+                caps_at = [('Esc', PAD), ('Enter', held)]
+            if focus == 'ring':       # ruling 5: the kit's ring in its dark ink, RING_OUT_PX px of the window outside the button
+                ring = STYLES['focus_ring']
+                px = self.W / F.windows()[self.shape][0]          # a px of the window in pt
+                line = ring['gold_w'] * px                         # MINE: as wide as the kit's gold line
+                out_by = RING_OUT_PX * px + line / 2
+                kids.append(self.el('focus ring (dark ink, trial)', held - out_by, by - out_by, bw + 2 * out_by, bh + 2 * out_by, stroke=ring['dark'], stroke_w=round(line * self.k, 2),
+                                    radius=round((ring['radius'] * px + out_by) * self.k, 2)))
         else:
-            go.update(part='button.gold', **({} if self.ruled and self.touch else {'state': 'focused'}))
-        kids.append(self.el('go on', w - PAD - bw, by, bw, bh, **go))
+            kids.append(self.el('CANCEL', PAD, by, bw, bh, role='secondary', part='button.iron', style='button_on_iron', size=word, scales=False, text_key='run.card.cancel',
+                                **({'state': 'focused'} if dead else {})))
+            go = {'role': 'primary', 'style': 'button_on_gold', 'size': word, 'scales': False, 'text': t['go']}
+            if dead:
+                go.update(part='button.disabled', state='disabled')
+            else:
+                go.update(part='button.gold', state='focused')
+            kids.append(self.el('go on', w - PAD - bw, by, bw, bh, **go))
+            caps_at = [('Esc', PAD), ('Enter', w - PAD - bw)]
         if keys:
             ch = CAP[0] + CAP[1]
-            for word, bx in (('Esc', PAD), ('Enter', w - PAD - bw)):
-                kids.append(self.el(f'cap {word}', bx + (bw - ch * CAP_WIDE) / 2, by + bh - CAP[0], ch * CAP_WIDE, ch, part='key.wide', style='small_bold', size=F.CAP_TEXT, scales=True, text=word))
+            for key_word, bx in caps_at:
+                kids.append(self.el(f'cap {key_word}', bx + (bw - ch * CAP_WIDE) / 2, by + bh - CAP[0], ch * CAP_WIDE, ch, part='key.wide', style='small_bold', size=F.CAP_TEXT, scales=True, text=key_word))
         face = 'trial.tool.round.spent' if dead else 'trial.tool.round'
         med = {'part': face}
         if dead:
@@ -152,6 +186,7 @@ class Pop(O.Opt):
             'over_badges': round(badge_top - y1, 1), 'button': [bw, bh], 'button_top': round(y0 + by, 1),
             'go_w': round(F.text_w(t['go'], word), 1), 'word': word, 'side': [round(x0, 1), round(self.W - x1, 1)],
             'covers': round(y0 - MEDALLION / 2, 1), 'W': self.W, 'H': round(self.H, 1),
+            'under_caps': round(h - by - bh - CAP[1], 1) if keys else None, 'focus': focus,
         }
         return out
 

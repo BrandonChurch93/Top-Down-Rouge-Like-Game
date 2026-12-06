@@ -344,7 +344,7 @@ describe('the results', () => {
     expect(core.screen().id).toBe(route === 'clear' ? 'victory' : 'defeat');
     const r = receiptOf(state)!;
     const { text, amountOf, elements } = boundLines(core);
-    expect(text('stat TIME value')).toBe(clockText(state.clock.wave));
+    expect(text('stat TIME value')).toBe(clockText(state.run.end!.tick));
     expect(text('stat KILLS value')).toBe(count(r.kills));
     expect(text('stat LEVEL value')).toBe(count(r.runLevel));
     expect(text('total gold amount')).toBe(words('run.chest.gold', { amount: count(r.total) }));
@@ -390,7 +390,7 @@ describe('the results', () => {
     expect(core.screen().id).toBe('victory');
     const r = receiptOf(state)!;
     const { text, amountOf, elements } = boundLines(core);
-    expect(text('stat TIME value')).toBe(clockText(state.clock.wave));
+    expect(text('stat TIME value')).toBe(clockText(state.run.end!.tick));
     expect(text('stat KILLS value')).toBe(count(r.kills));
     expect(text('stat LEVEL value')).toBe(count(r.runLevel));
     // No chest was left: Collected is the receipt's whole figure.

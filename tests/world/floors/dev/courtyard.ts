@@ -15,8 +15,12 @@ import type { CapRowName, Sim } from '../../../../src/sim/index';
 import { createLevelScene } from '../../../../src/scenes/level/index';
 import type { LevelView } from '../../../../src/scenes/level/view';
 import { levelId } from '../../../../src/sim/contract/data';
-import { install, lookFor, packOf } from '../../../../src/world/index';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../../src/contracts/world';
+import { settingNumber } from '../../../../src/data/index';
+import { ANY, install, lookFor, packOf, register } from '../../../../src/world/index';
 import type { WorldDoor } from '../../../../src/world/index';
+import { LANDS, paintGround } from '../../../../src/world/floors/index';
+import { PAINTED_L, PART, TILE_L } from '../../../../src/world/floors/layout';
 import { PARTS, PILLAR, partOf, pillarsOf, rideToCrowd, rideToward, startCourtyard } from './courtyard-ride';
 import type { Crowd, CrowdWay, Part, PillarAt, Ridden } from './courtyard-ride';
 
@@ -30,6 +34,57 @@ top.addChild(scene.root);
 scene.resize(width, height);
 let run: Sim | null = null;
 let door: WorldDoor | null = null;
+
+/**
+ * THE GROUND AS IT LAY BEFORE the paving kept off the pillars' feet (the lead's ruling of Dec 6, 2026, 5:20 AM MT;
+ * src/world/floors/layout.ts, feetOf), for the sheet that sets the two side by side from ONE ride: the game's own
+ * ground painter, handed the ground's item without the legal ground it carries. On a ground walled on all four
+ * sides that is the lay with no feet and no deck, picture for picture the lay of before
+ * (tests/world/floors/pillar-slabs.test.ts holds the painter to it). It is named for the one drawing and the
+ * game's own painter is named again after it; the run's state is read and not changed.
+ */
+const groundBefore: WorldPainter = (item, sink) => paintGround({ ...item, bounds: undefined } as WorldItem, sink);
+/** One drawing with another painter of the ground; the game's own is named again after it. */
+function laidBy<T>(painter: WorldPainter, draw: () => T): T {
+  for (const land of LANDS) register('ground', land, ANY, painter);
+  try { return draw(); } finally { for (const land of LANDS) register('ground', land, ANY, paintGround); }
+}
+const laidBefore = <T>(draw: () => T): T => laidBy(groundBefore, draw);
+
+/**
+ * THE BASE LAID DENSER, A DRY LOOK (the lead's ruling of Dec 6, 2026, 6:58 AM MT, on the sum for the closer view:
+ * "the take in hand laid as an 8.33 L tile beside today's 11.10 L"; no take, no pack, no file of the game). The
+ * game's own ground painter, handed a sink that hands every call on but the base's tiles: in their place, at
+ * the first of them, the SAME frame is laid side by side at the side `PAINTED_L` times the data's start of the
+ * view (`field_zoom_start`, read by name): the tile's px then meet the sharpest window's px one to one where
+ * the field starts closer. The box under the tiles, the wear, the paving and all else are the game's own calls
+ * in the game's own order. For one drawing; the run's state is read and not changed.
+ * SINCE THE RULING OF Dec 6, 2026, 7:23 AM MT the game itself lays the base so (look.ts, BASE_LAY): this lay is
+ * the painted side (PAINTED_L) times the data's start, as the dry sheet showed it, and is today's own while the
+ * data's start is the lay's figure; assets-src/floor-la1/proof_dense.py proves its two lays differ and so runs
+ * only on the tree of its sheet.
+ */
+const BASE = `${PART}/base`;
+const groundDense: WorldPainter = (item, sink) => {
+  const t = PAINTED_L * settingNumber('field_zoom_start');
+  let laid = false;
+  const picture: WorldSink['picture'] = (frame, x, y, sx, sy, rot, tint, alpha, ...more) => {
+    if (frame !== BASE) { sink.picture(frame, x, y, sx, sy, rot, tint, alpha, ...more); return; }
+    if (laid) return;
+    laid = true;
+    const x0 = Math.floor((item.x - item.x2 / 2) / t), x1 = Math.floor((item.x + item.x2 / 2) / t);
+    const y0 = Math.floor((item.y - item.y2 / 2) / t), y1 = Math.floor((item.y + item.y2 / 2) / t);
+    for (let iy = y0; iy <= y1; iy++) for (let ix = x0; ix <= x1; ix++) sink.picture(frame, (ix + 0.5) * t, (iy + 0.5) * t, t, t, rot, tint, alpha, ...more);
+  };
+  const through = new Proxy(sink, {
+    get(target, prop) {
+      if (prop === 'picture') return picture;
+      const v: unknown = Reflect.get(target, prop);
+      return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
+    },
+  });
+  paintGround(item, through);
+};
 
 function need(): Sim {
   if (!run) throw new Error('No run is started: call courtyardDev.startRun first');
@@ -107,6 +162,23 @@ const courtyardDev = {
     stage.renderer.render(top);
     finish(stage);
     return canvas.toDataURL('image/png');
+  },
+  /**
+   * The same picture with THE GROUND AS IT LAY BEFORE (groundBefore): `part` is 'whole' (the still itself) or a
+   * part of pngOf. Drawn through the door only: before it the ground is the scene's stand-in, not the floors'.
+   */
+  pngBefore(alpha: number, part: string, id: number): string {
+    if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
+    return laidBefore(() => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
+  },
+  /** The same picture with THE BASE LAID DENSER (groundDense): `part` as pngBefore's. Through the door only. */
+  pngDense(alpha: number, part: string, id: number): string {
+    if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
+    return laidBy(groundDense, () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
+  },
+  /** The side of the base tile in L as the game lays it, and as pngDense lays it. */
+  tileL(): { today: number; dense: number } {
+    return { today: TILE_L, dense: PAINTED_L * settingNumber('field_zoom_start') };
   },
 };
 declare global { interface Window { courtyardDev: typeof courtyardDev } }

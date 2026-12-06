@@ -1,6 +1,6 @@
 // What the tests of the G2 menu screens share: the files of a screen as carried, and the account a forge shows.
 import { readFileSync, readdirSync } from 'node:fs';
-import { each, find, kids, named } from '../../../src/ui/bind';
+import { count, each, find, kids, named } from '../../../src/ui/bind';
 import type { BindContext, Binder } from '../../../src/ui/bind';
 import { freshRunUi } from '../../../src/ui/flow';
 import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
@@ -151,3 +151,22 @@ export function boundOf(bind: Binder, screen: string, of: Carried, view?: unknow
 }
 /** The value imports a source file names, as written. */
 export const importsOf = (path: string): string[] => [...readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8').matchAll(/^import (?!type )[^;]*? from '([^']+)';/gm)].map((m) => m[1]!);
+
+/**
+ * What a weapon's total reads in the results' list Damage by weapon (kit/addenda/040-a-weapons-total-written-short.md),
+ * from the digits of the whole number alone, by no division: the binder's arithmetic is not the tests'. The
+ * addendum's form, none of the game's: "three figures" (rules 2, 3), a letter for three digits, whole "under ten
+ * thousand" (rule 4: four digits), the sign "a full stop" (rule 5); the letters by their keys.
+ */
+export const TOTAL_FIGURES = 3;
+export const TOTAL_WHOLE_TO = 4;
+export const TOTAL_STOP = '.';
+export const TOTAL_SHORT_KEYS = ['run.result.damage_total_k', 'run.result.damage_total_m'] as const;
+export function totalReads(total: number): string {
+  const d = String(Math.round(total));
+  if (d.length <= TOTAL_WHOLE_TO) return count(total);
+  const unit = Math.floor((d.length - 1) / TOTAL_FIGURES);
+  const before = d.length - unit * TOTAL_FIGURES;
+  const n = before >= TOTAL_FIGURES ? d.slice(0, before) : `${d.slice(0, before)}${TOTAL_STOP}${d.slice(before, TOTAL_FIGURES)}`;
+  return words(TOTAL_SHORT_KEYS[unit - 1]!, { n });
+}

@@ -50,8 +50,11 @@ function pikeWall(code: string, heading: string): LordCard {
     tell(c, strikeAt) {
       const ring = c.fight.ring!;
       const of = c.ctx.ticks(strikeS);
-      // "Tell: Stampede lane silhouette" (l.86): each row's rectangle is its mark (frame.ts, layLane).
-      for (const row of rows(ring)) layLane(c, this, 'stampede', row.from, row.dir, row.length, wide, strikeAt, of);
+      // "Tell: Stampede lane silhouette in two segments ... with short iron teeth ticking upward inside it"
+      // (l.86): each row's rectangle is its mark (frame.ts, layLane), and its word is the contract's 'teeth'
+      // in place of the lane's own 'stampede' (types.ts, DANGER_MARK_KINDS, T52; the lead's row of Dec 6,
+      // 2026, 5:23 AM MT, for the Pike Wall alone). Each box's first end is the gap's, its far end the rim's.
+      for (const row of rows(ring)) layLane(c, this, 'teeth', row.from, row.dir, row.length, wide, strikeAt, of);
       return of;
     },
     strike(c, t) {
