@@ -1605,6 +1605,14 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 81: the tall chest ribbon on a turned card at 300 percent beside the kept one; the look KIT 71 left owing; a sheet, nothing built, nothing generated
+
+Written 1:57 PM MT by the clock, Dec 6, 2026.
+
+- THE STILLS, KIT 71's trial drawn again on this head (source of 5c7f158e over main 7e5612b0): `python3 assets-src/ui-kit/proof_tall_ribbon.py lay`; `node tests/world/kit/stills.mjs --source --windows wide,ipad --out out/work/tallr/turn_now chest/chest_peak_three`; the same with `--lay out/work/tallr/lay_tall.json --out out/work/tallr/turn_tall`. Both exit 0.
+- THE SHEET (`proof_tall_turned.py`): the two turned cards' ribbons on the computer and the iPad, the kept beside the tall, every px 3 x 3, none smoothed; the cuts found by the script as the first and the last of the three runs of columns in which the two stills differ. MEASURED before it wrote: the stills differ in every cut (28,447; 28,332; 34,936; 35,010 px).
+- `proof/Dusk Knight - the tall chest ribbon on a turned card at 300 percent beside the kept ribbon, computer and iPad, not approved, nothing built, main 7e5612b0 - 2856x1818.webp` (780,580 B, WebP at quality 92). Not approved; nothing built.
+
 ## KIT 80: the chest's show on the upright phone, its ground darker at two strengths beside today; a sheet, nothing built, nothing generated
 
 Written 1:54 PM MT by the clock, Dec 6, 2026. By the lead's row of 12:00 PM MT (the second of two).

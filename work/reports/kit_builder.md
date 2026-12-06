@@ -5,6 +5,22 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 81: A SHEET, NO REV. THE TALL CHEST RIBBON ON A TURNED CARD AT 300 PERCENT, THE LOOK KIT 71 LEFT OWING (written 1:57 PM MT by the clock, Dec 6, 2026); stills from the source of 5c7f158e over main 7e5612b0
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the tall chest ribbon on a turned card at 300 percent beside the kept ribbon, computer and iPad, not approved, nothing built, main 7e5612b0 - 2856x1818.webp (780,580 B). Script: assets-src/ui-kit/proof_tall_turned.py. Recipe: RECIPE.md, KIT 81. The stills tool's trial (`--lay`), NOT a moment of the game.
+
+MEASURED by the script before it wrote: the kept and the tall still differ in each of the four cuts (the computer 28,447 and 28,332 px; the iPad 34,936 and 35,010).
+
+LOOKED, my eye, the four cuts at 300 percent, the kept beside the tall:
+- THE TALL RIBBON'S FIELD ON A TURNED CARD: no seam, no mirror line, no step of light where the rows were laid in; the two gold lines and the studs read as on the kept one. The look KIT 71 owed is made: nothing found against the picture.
+- SEEN IN BOTH, the kept and the tall alike, NOT the picture's: the outer edge of a turned ribbon, of the turned picture tile and of the parchment is STEPPED (stairs of 1 px of the still every 10 to 20 px, 3 px on the sheet), not smoothed. It is how a turned part's edge is drawn (the painter's; UNKNOWN whether the game's own window steps it alike: the stills tool's draw is all I looked at). At 100 percent I see it only on the ribbon's long upper edge.
+
+| # | Where | What | Category | Grade | Seen on | Status |
+|---|---|---|---|---|---|---|
+| 1 | chest_peak_three, computer and iPad, the two turned cards | the edges of turned parts are stepped, the kept ribbon's as the tall one's | edges jagged | not graded | the sheet, both columns | open; the painter's, told to the lead |
+
+NOT DONE: nothing built; the phones (their cards stand upright).
+
 ## KIT 80: A SHEET, NO REV. THE CHEST'S SHOW ON THE UPRIGHT PHONE, ITS GROUND DARKER AT TWO STRENGTHS BESIDE TODAY (written 1:54 PM MT by the clock, Dec 6, 2026); stills from the build of 2327b1e4 over main 7e5612b0
 
 By the lead's row of 12:00 PM MT. A sheet rides in no round. Nothing built; no file of the source, the data or a layout touched.
