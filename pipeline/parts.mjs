@@ -555,8 +555,10 @@ export function comparePainted(register, painted) {
     unknown: painted.filter((b) => !bodies.has(b.id)).map((b) => b.id),
   };
 }
+/** The one line that moves named parts (`<kind>:<id>`) to a state: the one way a state moves. */
+export const stateCommand = (keys, state = 'built') => `npm run parts -- --state ${keys.map((k) => `${k}=${state}`).join(' ')}`;
 /** The one line that moves the painted bodies still counted a stand-in. */
-export const paintedCommand = (ids) => `npm run parts -- --state ${ids.map((id) => `body:${id}=built`).join(' ')}`;
+export const paintedCommand = (ids) => stateCommand(ids.map((id) => `body:${id}`));
 
 /** One line a part, so that a change of one part is a change of one line. */
 export function serialize(register) {
