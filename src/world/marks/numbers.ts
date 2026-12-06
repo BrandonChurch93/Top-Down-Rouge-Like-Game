@@ -1152,6 +1152,19 @@ export const TRACK = {
   ghostOf: { LA5: 0.65 } as Readonly<Record<string, number>>,
 } as const;
 
+// THE BOLT OF SEVERAL PIECES AS ONE LINE (bolt-one.ts; the lead's rulings of Dec 6, 2026, 12:29 PM MT, point
+// 3, and 1:00 PM MT, point 5; the scene builder's field `boltPath`, his words of 1:37 PM MT).
+//   `word`, `inGame`: THE LEVER. While `inGame` is false a piece under its plain word is painted whole, as
+//     before, list or no list, and the one line is asked by its name alone, `TRACK.word` then this word
+//     (the sheet's page hands it by hand): the lead's rule of Dec 5, 2026, 3:56 AM MT, "I look before one is
+//     wired into the game". THE ONE FLAG: true, and every round-ended lane that carries a list it stands on
+//     is painted as its share. To undo: the flag; to take it out, this and bolt-one.ts and their lines of
+//     paint.ts.
+//   `meetL`: how near two ends are one end, in L: a piece is found on its list where each of its two ends
+//     lies no farther than this from a place of it. A painter's own tolerance (a millionth of an L, the
+//     rounding of the scene's two sums), no number of the game.
+export const BOLT_ONE = { word: 'one', inGame: false as boolean, meetL: 1e-6 } as const;
+
 let trackSurround: number | undefined;
 /** How far the dark surround lies beside the lit stretch, in L: the data's `bolt_lit_surround_L` (l.156), read once. */
 export function trackSurroundL(): number {

@@ -31,6 +31,10 @@
 //   into the game"). While `BOLT_ONE.inGame` is false a piece under its plain word is painted as today,
 //   list or no list; the one line is asked by its name (the sheet's page hands it by hand).
 //
+// THE RED (Dec 6, 2026, 2:04 PM MT, on a9b6bdc1's painter): 6 failed, 6 passed of 12. ONE EDIT AFTER THE
+// RED, at the cure: the outline's test asks the tell's first frame. At half the tell the middle piece's own
+// head line lay under six of the places asked on the first piece's round end, a dark part that is no edge.
+// It was run again on the painter of before the cure and is red there too (said in the report).
 // Written BEFORE the painter (red first). The items carry the word and the list by hand: the contract's
 // item does not carry `boltPath` on this tree, so it is laid on by a cast. No picture is read. The sizes of
 // the paint are the data's by name; the line's own are the test's.
@@ -221,7 +225,8 @@ describe('the pieces of a bent bolt are painted as one line, each its share, ask
   });
 
   it('ONE outline: no dark edge of a piece inside the line\'s body, and the dark edge whole where the line ends', () => {
-    const at = PIECES.map((_, k) => reader(darks(paint(piece(LINE, k)))));
+    // At the tell's first frame: no band's head stands yet, so every dark part asked is an edge's.
+    const at = PIECES.map((_, k) => reader(darks(paint(piece(LINE, k, { t: 0 })))));
     let outline = 0;
     let inside = 0;
     for (let k = 0; k < PIECES.length; k++) {

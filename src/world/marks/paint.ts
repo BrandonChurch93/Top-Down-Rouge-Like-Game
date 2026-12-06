@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, BOLT_ONE, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -19,6 +19,7 @@ import { allOf, bandsOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, 
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
+import { boltShare } from './bolt-one';
 import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
@@ -119,8 +120,9 @@ export function squareEnded(mark: string | undefined): boolean {
  * rectangle, which may be shorter than wide, its two ends in one place. A round-ended lane reads neither.
  */
 function laneCard(it: WorldItem): Card {
-  // A Bolt line asked to wear its track by name (numbers.ts, TRACK) is a Bolt line: round at both ends.
-  const square = paintNumbers().squareLanes && squareEnded(it.mark === TRACK_BY_NAME ? TRACK.word : it.mark);
+  // A Bolt line asked to wear its track by name (numbers.ts, TRACK), or to be painted as its share of one
+  // line (BOLT_ONE), is a Bolt line: round at both ends.
+  const square = paintNumbers().squareLanes && squareEnded(it.mark === TRACK_BY_NAME || it.mark === ONE_BY_NAME ? TRACK.word : it.mark);
   const card = { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square } as const;
   if (!square || !(it.size2 > 0)) return card;
   return { ...card, reach: Math.max(0, it.size2 - Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2), way: it.angle };
@@ -711,6 +713,18 @@ export function patchWord(mark: unknown): boolean {
 
 /** The word that asks a Bolt line's track by name, whatever the lever says (numbers.ts, TRACK). */
 const TRACK_BY_NAME = `${TRACK.word}.${TRACK.asTrack}`;
+/** The word that asks a piece of a bent bolt to be painted as its share of the one line, whatever the lever says (numbers.ts, BOLT_ONE). */
+const ONE_BY_NAME = `${TRACK.word}.${BOLT_ONE.word}`;
+
+/**
+ * What cuts a piece of a bent bolt down to its share of the one line (bolt-one.ts): of a tell that is asked
+ * to (by name, or by the lever), where the item is a piece of a list it stands on. No cut for every other,
+ * and in the strike: the mark whole, as before.
+ */
+function oneOf(it: WorldItem, card: Card, grown: number): Cutter[] {
+  if (it.form === 'live' || !(BOLT_ONE.inGame || it.mark === ONE_BY_NAME)) return NO_CUT;
+  return boltShare(it, card, grown) ?? NO_CUT;
+}
 
 /**
  * Whether an item's tell wears the Bolt's track (track.ts): it is a lane, in its tell, and a Bolt line that
@@ -1115,7 +1129,9 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
     else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it));
   };
-  const cuts = share.length > 0 ? [...all, ...share] : all;
+  // A piece of a bent bolt lays its share of the one line alone (bolt-one.ts).
+  const one = oneOf(it, card, n.outsetL);
+  const cuts = share.length > 0 || one.length > 0 ? [...all, ...share, ...one] : all;
   if (cuts.length === 0) {
     paint(sink);
     return;
@@ -1169,10 +1185,12 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
   const cast = patchOf(it, card) ? castOf(it, card) : null;
   const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
   if (!share) return;
+  // The line of a piece of a bent bolt is the one line's: its share of the one outline alone (dangerOf).
+  const one = oneOf(it, card, n.outsetL);
   const lap = lapOf(sink);
   // What cuts the mark under the bodies cuts its line, in the same order; the maker's box after them.
   const less = (cutters: Cutter[]): WorldSink => {
-    const by = box || share.length > 0 ? [...cutters, ...share, ...(box ? [box] : [])] : cutters;
+    const by = box || share.length > 0 || one.length > 0 ? [...cutters, ...share, ...one, ...(box ? [box] : [])] : cutters;
     return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
   };
   stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
