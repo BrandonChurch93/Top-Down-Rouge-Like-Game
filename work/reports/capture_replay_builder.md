@@ -7,6 +7,29 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## T50: THE SIX JUDGED RIDES RECORDED ANEW ONCE ON THE TRIAL HEAD b3531f06, AS 8d2f262a; written Dec 6, 2026, 1:34 AM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+
+- STATED (the lead's mails, 12:54 AM, 1:03 AM, 1:24 AM): origin trial/t50 = b3531f0640d31f2642c75d8a277eb87457a5992a (tree d0c9838f…), the tree lays the view at 0.75; the trial passed its build; 8d2f262a taken into the children's list of T50.
+- THE HAND-IN: 8d2f262a01c9c54bd6c0cc168657a035efdf16df on origin agent/capture-t50-rides, ONE commit over b3531f06. 8 paths, no code: config/showcase.json (units.<id>.views alone), judged/README.md, the six judged/*.json. Nothing under replays/. src/data/MANIFEST.json not moved.
+- MEASURED, alone, on b3531f06 (12:55 AM): build 0, tsc 0, dist 3,734 files, 140,004,952 bytes, sha256 e96f5cbdb8359371a148a85c652d5e5ef128af17ab5039e37b67fa667c54ea18.
+- MEASURED, BY THE FILE ITSELF, before anything was recorded: `node tools/replay.mjs judged/*.json` exit 1, 0 of 6: every one REFUSED and not played (ReplayDataSetError: made on the data set 1943601256872e5c…, the set here dda77d72c031a061…). So all six moved. The cause is the round's data set (field_zoom_start 0.75 and the facing settings); which of the round's rules (the closer view, the forward weapons by the last direction, the facing) moved which step is UNKNOWN: not measured apart.
+- MEASURED, RECORDED ANEW ONCE: `node tools/judged.mjs --set all` exit 0 in 1,001 s. All six CLEAR on the screen Victory with the seeds as they stood; no new seed was looked for (the command's own rule called for none).
+
+| ride (LA1.1, rider none) | steps before | steps now | clear at tick now | end hash before | end hash now |
+|---|---|---|---|---|---|
+| seed 20261202, upright phone | 46,104 | 45,257 | 44,528 | dc6cfe5a73d8ac16 | d7495056dbfcf593 |
+| seed 20261202, wide | 46,869 | 44,933 | 44,284 | 54e0578ba4d5951c | bb58bf45e5357b23 |
+| seed 20261202, ipad | 44,279 | 46,389 | 45,721 | 91128d892222b9df | 87006cd6c5feafad |
+| seed 20261202, phone sideways | 46,008 | 45,764 | 45,075 | ac905a7a81ff7491 | 9671c322c657ee23 |
+| seed 20261203, wide | 39,307 | 38,719 | 37,828 | 561260f1a9d006f3 | 9e74c482a3d864f5 |
+| seed 20261203, upright phone | 38,761 | 38,886 | 37,995 | 5725dac62e1a968a | 66cfa7a721cd5f58 |
+
+- MEASURED: the views were found again by the same rules; every unit's seconds moved (the command's own lines, /tmp log). The arsenal's two stills stay on seed 20261203: still1 second 438.867 (three evolved weapons), still2 second 574.733 (the fusion comet_flail).
+- MEASURED on 8d2f262a, alone (1:12 to 1:20 AM): build 0, tsc 0, dist 3,734 files, 140,004,952 bytes, sha256 6f2ad9d78ad85726d86d22b489407e1361d488a341337432d9961b35745b53dc; THE SIX PLAYED A SECOND TIME 6 of 6 equal at every checkpoint and at the end, 305 s, the six end hashes the same as the table's (record out/work/mail/replay-six-second-on-t50.json, sha256 a1b7147ee8bc1fde26af36830e431df71141a182736d3c4834cf35fdcdb37d05, 3,384 bytes, mailed); tests/capture/judged-ride.test.ts WHOLE 13 of 13 passed, 128.92 s.
+- MEASURED on 8d2f262a, alone (1:21 to 1:28 AM), A RED, mailed 1:28 AM: `npx vitest run tests/capture tests/tools/gate.test.ts tests/tools/gate2.test.ts` 22 files, 21 passed, 1 failed; 521 tests, 508 passed, 13 failed, 379.71 s. All 13 in tests/capture/players-ride.test.ts. The cause by the files: the four stored rides of replays/ (the riders builder's) are still of the data set 19436012… and build a3db69459, each REFUSED. 4 of the 13 are those files' own tests; the other 9 are the guard's tests whose bed is the first stored ride with a tray's foot, a replays/ file (READ in the test, l.35 to l.46). The six judged files pass the guard, played whole, 6 of 6, in the same run. Nothing of mine was changed: the guard stays as it is and goes green when the four are recorded anew.
+- MEASURED on 8d2f262a, alone (1:28 to 1:33 AM): `node tools/judged.mjs --check` exit 0 in 341 s: 22 views of the config found again at their seconds in their replays; 6 of 6 views of a screen stand on the built page.
+- DISK: assets-src (3.5 GB) left out of my second worktree /tmp/wt5 by one line of its own sparse-checkout file (a checkout brings it back; nothing of the repo moved). Free 5.6 GB before the long checks.
+
 ## THE RED ON THE DRY JOIN OF T50, CURED: THE JUDGED RIDE'S TEST LAYS THE START THROUGH THE CONTRACT'S HELPER; written Dec 5, 2026, 11:59 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 - STATED (the lead's mail, 11:55 PM): on the dry heads d951385d and d3de204c, tests/capture/judged-ride.test.ts, "at every start value of the field zoom the data lists", AssertionError 0.67: expected 0.75 to be 0.67. His reading: the test laid the start by a row in data.tables.settings alone; on the contract's T50 line the rules read it through the data's reader number().
