@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## Dec 6, 2026, 10:38 AM MT: THE GRASS PAINTED FIRMER, A SHEET OF ONE NEW TAKE OF THE BASE BESIDE TODAY'S (the lead's ruling of 7:23 AM MT, point 2). Four takes made, one kept and shown; nothing packed; no file of the game moved
+## Dec 6, 2026, 10:36 AM MT: THE GRASS PAINTED FIRMER, A SHEET OF ONE NEW TAKE OF THE BASE BESIDE TODAY'S (the lead's ruling of 7:23 AM MT, point 2). Four takes made, one kept and shown; nothing packed; no file of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
