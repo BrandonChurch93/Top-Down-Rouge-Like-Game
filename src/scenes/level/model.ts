@@ -521,6 +521,16 @@ export class SceneModel {
    * at every picture (the boxes' numbers are the picture's; the lists never change).
    */
   private readonly lineCuts: ({ boxes: PaintBox[] } | undefined)[] = [];
+  /**
+   * THE LOCKED RING'S FENCE of this tick or picture (fenceOf): the rules' own face (BossRing x, y, r), filled
+   * anew where a ring stands locked. One object and one cut of it, handed on every mark that passes the face
+   * (hazard; src/contracts/world.ts, WorldItem.paintCut, `ring`); nothing is made a picture.
+   */
+  private readonly fence = { x: 0, y: 0, r: 0 };
+  private readonly fenceCut: NonNullable<DrawItem['paintCut']> = { ring: this.fence };
+  private fenceStands = false;
+  /** A line's cut that has the walls' boxes and the fence both, by the walls' cut it stands beside (fencedOf). */
+  private readonly fencedCuts = new Map<object, NonNullable<DrawItem['paintCut']>>();
   private ringDiedAt = -1;
   /** Where in the list of the picture being made the marks stand that are listed once more as their line (list; R123). */
   private readonly lined: number[] = [];
@@ -800,6 +810,7 @@ export class SceneModel {
         // The window and what is drawn over it, once a tick and only where a mark asks.
         ready = true;
         this.clipsFor(state, now);
+        this.fenceOf(state);
         win.x = v.x - v.w / 2;
         win.y = v.y - v.h / 2;
         win.w = v.w;
@@ -2342,6 +2353,7 @@ export class SceneModel {
     marks.length = 0;
     this.out = marks;
     this.clipsFor(state, now);
+    this.fenceOf(state);
     for (const h of state.hazards) if (h.phase !== 'spent' && isGround(h, now)) this.hazard(h, now, STANDS_AT, false, state.enemies);
     this.out = listed;
     this.used = used;
@@ -2611,16 +2623,12 @@ export class SceneModel {
    * a lane's with square ends (its `x`, `y` lies on its middle line, half its spine from its middle) the way
    * to its farther corners and the outset. Every wall the ground has whose body that circle reaches or
    * touches, shown in the picture or not.
-   * NOT SAID (the rest of that word, kit/REQUESTS.md R95, its own row): the ring wall's face, the walls'
-   * shadow, a wall that stands among the solids of a field with no legal ground, and any of it on the first
-   * listing.
+   * NOT SAID (the rest of that word, kit/REQUESTS.md R95, its own row): the walls' shadow, a wall that
+   * stands among the solids of a field with no legal ground, and the boxes on the first listing. The ring
+   * wall's face is said on both listings (hazard, fenceOf).
    */
   private lineCutOf(first: DrawItem): DrawItem['paintCut'] {
-    let reach = first.size + this.markOutset;
-    if (hazardLookParts(first.look).shape === 'capsule') {
-      const long = Math.hypot(first.x2 - first.x, first.y2 - first.y);
-      reach = (first.size2 > 0 ? Math.hypot(long / 2 + first.size2, first.size) : long + first.size) + this.markOutset;
-    }
+    const reach = this.grownReach(first, hazardLookParts(first.look).shape === 'capsule');
     let which = 0;
     for (let i = 0; i < this.wallBodies.length; i++) {
       const w = this.wallBodies[i]!;
@@ -2636,6 +2644,47 @@ export class SceneModel {
     if (!cut) {
       cut = { boxes: this.wallBoxes.filter((_, i) => (which & (1 << i)) !== 0) };
       this.lineCuts[which] = cut;
+    }
+    return cut;
+  }
+
+  /**
+   * THE CIRCLE ABOUT THE GROWN MARK (src/contracts/world.ts, WorldItem.paintCut: "the circle about the item's
+   * `x`, `y` whose radius is the grown mark's farthest reach from there"): its radius, for a mark as it is
+   * listed. A round mark's, a ring's and a sector's `size` and the plan's outset of the paint
+   * (game-plan/BALANCE-feel.md l.189); a lane's with round ends (`lane`, listed at its first end) its length,
+   * its `size` and the outset; a lane's with square ends (listed on its middle line, half its spine from
+   * its middle) the way to its farther corners and the outset.
+   */
+  private grownReach(it: DrawItem, lane: boolean): number {
+    if (!lane) return it.size + this.markOutset;
+    const long = Math.hypot(it.x2 - it.x, it.y2 - it.y);
+    return (it.size2 > 0 ? Math.hypot(long / 2 + it.size2, it.size) : long + it.size) + this.markOutset;
+  }
+
+  /**
+   * THE LOCKED RING'S FENCE, read off the state before its marks are listed (the lead's order of Dec 6, 2026,
+   * 9:58 AM MT: "the part of a mark outside a locked ring's fence is not drawn"; src/contracts/world.ts,
+   * WorldItem.paintCut, `ring`: "the ring wall's inner FACE as the rules hold it (..., BossRing: its centre
+   * `x`, `y` and its radius `r`), while a ring wall stands locked"). The rules' ring as it stands on this
+   * tick, never the spot the ring is drawn at (ringDrawnAt): what hurts ends at the rules' face.
+   */
+  private fenceOf(state: State): void {
+    const ring = state.boss?.ring;
+    this.fenceStands = false;
+    if (!ring || !ring.locked) return;
+    this.fenceStands = true;
+    this.fence.x = ring.x;
+    this.fence.y = ring.y;
+    this.fence.r = ring.r;
+  }
+
+  /** The cut of a line that a map's walls and the locked ring's fence both cut: the walls' boxes and the fence, one object for each walls' cut. */
+  private fencedOf(walls: NonNullable<DrawItem['paintCut']>): NonNullable<DrawItem['paintCut']> {
+    let cut = this.fencedCuts.get(walls);
+    if (cut === undefined) {
+      cut = { ring: this.fence, boxes: walls.boxes };
+      this.fencedCuts.set(walls, cut);
     }
     return cut;
   }
@@ -3105,6 +3154,7 @@ export class SceneModel {
     const lined = this.lined;
     lined.length = 0;
     this.castsOf(marks);
+    this.fenceOf(state);
     for (const h of marks) {
       const from = this.out.length;
       this.hazard(h, now, a, false, state.enemies);
@@ -3642,7 +3692,11 @@ export class SceneModel {
       Object.assign(it, first);
       it.line = true;
       // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
-      if (bounds !== undefined && this.lineWallCut) it.paintCut = this.lineCutOf(first);
+      // The locked ring's fence stands on it as on the first (hazard), beside the boxes where both cut.
+      if (bounds !== undefined && this.lineWallCut) {
+        const walls = this.lineCutOf(first);
+        if (walls !== undefined) it.paintCut = first.paintCut === undefined ? walls : this.fencedOf(walls);
+      }
     }
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
@@ -4478,6 +4532,17 @@ export class SceneModel {
     }
     // A spawn mark turns in place over its tell and stands turned through its strike (entry-marks.ts).
     if (spawn) it.angle = spawnMarkTurn(it.t);
+    // THE LOCKED RING'S FENCE (fenceOf): on a mark of the ground whose grown circle passes the face, the face
+    // itself, on this listing (the marks' painter's ask of Dec 6, 2026, 10:42 AM MT: "on the FIRST listing")
+    // and so on its line's (list: every field of the first stands on the line). A missile in flight lies on
+    // no ground and carries none.
+    // PICK (the order says "a mark" and names no owner and no kind; src/contracts/world.ts gives the word to
+    // "kinds hazard and warning"): every mark this lists on the ground, a boss's, an enemy's and the field's,
+    // a danger and a notice alike. To undo: an owner or a kind asked here.
+    if (!shot && this.fenceStands) {
+      const f = this.fence;
+      if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, shape === 'capsule') > f.r) it.paintCut = this.fenceCut;
+    }
   }
 
   /**

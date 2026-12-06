@@ -102,7 +102,8 @@ function shapesAt(ring: Ring, way: number, past: number): { name: string; shape:
   const inner = half - w;
   const corner = Math.hypot(inner + half, w);
   const box = at(d(corner));
-  // The box's middle: `inner` on along its spine from the place it is listed at (its spine lies across the way).
+  // The box's middle: `inner` on along its spine from the place it is listed at (its spine lies across the
+  // way); its two ends, half its length each way from there (src/sim/contract/state.ts, shapeBox).
   const sx = -uy;
   const sy = ux;
   return [
@@ -110,7 +111,7 @@ function shapesAt(ring: Ring, way: number, past: number): { name: string; shape:
     { name: 'ring', shape: { kind: 'ring', x: round.x, y: round.y, rInner: size * INNER, rOuter: size } },
     { name: 'sector', shape: { kind: 'sector', x: round.x, y: round.y, rInner: 0, rOuter: size, dir: way, halfAngle: HALF_ANGLE } },
     { name: 'capsule', shape: { kind: 'capsule', x0: lane.from.x, y0: lane.from.y, x1: lane.to.x, y1: lane.to.y, r: size * INNER } },
-    { name: 'box', shape: shapeBox(box.x + sx * inner, box.y + sy * inner, sx * half, sy * half, w) },
+    { name: 'box', shape: shapeBox(box.x + sx * (inner - half), box.y + sy * (inner - half), box.x + sx * (inner + half), box.y + sy * (inner + half), w) },
   ];
 }
 
