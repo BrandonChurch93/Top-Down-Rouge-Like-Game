@@ -3,7 +3,7 @@
 
 The lead's ruling of Dec 6, 2026, 12:49 AM MT (the proof) and of 12:53 AM MT (the early look). No picture is generated.
 
-  python3 assets-src/body-common/baked-proof.py ledger <two|baked>
+  python3 assets-src/body-common/baked-proof.py ledger <two|baked> [<part> ...]
       on a tree where `npm run art`, the levels and the picture ledger were made: writes
       out/work/bodies/baked/<way>/LEDGER.json (the megabytes the pack and the ledger say of that tree)
   python3 assets-src/body-common/baked-proof.py sheet --two <folder> --baked <folder> --main <short sha> [--out <folder>]
@@ -32,7 +32,7 @@ ELITE_SHOWN = ('standing', 'at a hit, flashing on')
 LEAVE_OUT = ('at a hit, flashing reduced',)
 
 
-def ledger(way):
+def ledger(way, only=()):
     pack = json.load(open(os.path.join(ROOT, 'public', 'assets', 'la1', 'pack.json')))
     peak = None
     for line in open(os.path.join(ROOT, 'pipeline', 'PICTURE-MEMORY.tsv'), encoding='utf8'):
@@ -41,9 +41,20 @@ def ledger(way):
             peak = {'counts': r[1], 'MB': float(r[2].split()[0]), 'of': r[3]}
     if peak is None:
         raise SystemExit('pipeline/PICTURE-MEMORY.tsv holds no row of the peak')
-    said = json.load(open(os.path.join(ROOT, 'out', 'work', 'bodies', 'baked', way, 'BAKED.json')))
+    # THE RECORD OF EVERY BAKED PART (assets-src/body-common/proof/baked-ledger.json; tests/world/bodies/baked.test.ts holds
+    # it): on the baked tree the parts are those the pack says the word of; on the two-layered tree (bake.py --undo of the
+    # same parts) those the record names already, so the baked side is written first.
+    rec_path = os.path.join(HERE, 'proof', 'baked-ledger.json')
+    rec = json.load(open(rec_path)) if os.path.exists(rec_path) else {'parts': {}}
+    listed = sorted(n for n, v in pack['parts'].items() if v.get('edge') == 'baked' and (not only or n in only)) if way == 'baked' else sorted(rec['parts'])
+    if way == 'baked':
+        rec['parts'] = {n: v for n, v in rec['parts'].items() if n in listed}
+    if not listed:
+        raise SystemExit('no part to measure: on the baked tree the pack says the word of none; on the two-layered tree the record names none yet (measure the baked side first)')
+    if way == 'two' and any(pack['parts'][n].get('edge') is not None for n in listed):
+        raise SystemExit('this pack says the word of a part the record names: it is not the two-layered tree (bake.py --undo, npm run art)')
     parts = {}
-    for p in said['parts']:
+    for p in listed:
         names = [n for n in pack['frames'] if n.startswith(p + '/')]
         g = pack['groups'].get(p)
         parts[p] = {'word': pack['parts'][p].get('edge'), 'frames': len(names), 'edgeFrames': sum('/edge-' in n for n in names),
@@ -53,7 +64,19 @@ def ledger(way):
     tree = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     out = {'way': way, 'tree': tree, 'la1MB': round(pack['memoryBytes'] / MB, 3), 'peak': peak, 'parts': parts}
     path = os.path.join(ROOT, 'out', 'work', 'bodies', 'baked', way, 'LEDGER.json')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(out, open(path, 'w'), indent=1)
+    dirty = subprocess.run(['git', 'status', '--porcelain', '--', 'assets-src', 'src', 'pipeline/art'], cwd=ROOT, capture_output=True, text=True).stdout.strip().splitlines()
+    rec['what'] = "The megabytes of the baked edge, MEASURED by the pack and the picture ledger (python3 assets-src/body-common/baked-proof.py ledger <two|baked>, after npm run art, pipeline/art/dev/levels.mjs --write and src/app/doorways/picture-memory.mjs): `two` is the tree named with every listed part's edge a frame of its own again (bake.py --undo, in the working tree alone), `baked` the tree as committed. A part's bytes are its own sheets' as the pack says them (groups.<part>.memoryBytes)."
+    rec[way] = {'tree': tree, 'changedInTheWorkingTree': len([d for d in dirty if not d.endswith('proof/baked-ledger.json')]), 'la1Bytes': pack['memoryBytes'], 'peakMB': peak['MB'], 'peakOf': peak['of'], 'peakCounts': peak['counts']}
+    for p in listed:
+        names = [n for n in pack['frames'] if n.startswith(p + '/')]
+        side = {'frames': len(names), 'edgeFrames': sum('/edge-' in n for n in names), 'bytes': pack['groups'][p]['memoryBytes']}
+        was = rec['parts'].setdefault(p, {})
+        was['sizeL'], was['pxPerL'] = pack['parts'][p]['sizeL'], pack['parts'][p]['pxPerL']
+        was[way] = side
+    json.dump(rec, open(rec_path, 'w'), indent=1)
+    open(rec_path, 'a').write('\n')
     print(f'WROTE {os.path.relpath(path, ROOT)}: ' + '; '.join(f'{p} {v["groupMB"]} MB as sheets, {v["framesMB"]} of frames, {v["frames"]} frames ({v["edgeFrames"]} edge)' for p, v in parts.items()) + f'; LA1 {out["la1MB"]} MB; the peak {peak["MB"]} MB')
 
 
@@ -225,7 +248,7 @@ def main(args):
 
 if __name__ == '__main__':
     if len(sys.argv) >= 3 and sys.argv[1] == 'ledger':
-        ledger(sys.argv[2])
+        ledger(sys.argv[2], sys.argv[3:])
     elif len(sys.argv) >= 2 and sys.argv[1] == 'sheet':
         main(sys.argv[2:])
     else:

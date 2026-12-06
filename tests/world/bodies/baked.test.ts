@@ -117,7 +117,7 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     'body-la1-warhorn-herald': 'Dec 6, 2026, 1:30 AM MT, the knight painter\'s word: he bakes his own folders on his branch after this step is handed in, his tests of the part moved red first in the same change',
     'body-la1-brigand-crossbowman-tougher': 'Dec 6, 2026, 1:30 AM MT, the knight painter\'s word: he bakes his own folders on his branch after this step is handed in, his tests of the part moved red first in the same change',
     'body-la1-warhorn-herald-tougher': 'Dec 6, 2026, 1:30 AM MT, the knight painter\'s word: he bakes his own folders on his branch after this step is handed in, his tests of the part moved red first in the same change',
-    'body-la1-battering-rammer': 'Dec 6, 2026, 1:29 AM MT, the giants painter\'s folder: his yes asked',
+    'body-la1-battering-rammer': 'Dec 6, 2026, 1:32 AM MT, the giants painter\'s word: he bakes the Rammer on his own branch (bake.py --again) after his test rev, and takes this line off in the sha that bakes it',
   };
   it('the parts that say the word are the ruled ones, and every ruled part says it but those owed by another owner (OWED)', () => {
     expect(withWordOf.map((p) => p.dir).filter((d) => !RULED.includes(d))).toEqual([]);
@@ -163,4 +163,57 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
       }
     });
   }
+
+  // THE FIGURE OF THE LEDGER (the lead, Dec 6, 2026, 12:49 AM MT: "the megabytes MEASURED by the ledger before and
+  // after ... Red first where a test can hold it (the figure of the ledger ...)"). The record is written by
+  // `python3 assets-src/body-common/baked-proof.py ledger <two|baked>` on a tree where the packer, the levels and the
+  // picture ledger ran (npm run art; pipeline/art/dev/levels.mjs --write; src/app/doorways/picture-memory.mjs), once
+  // with every part of this painter two-layered (bake.py --undo) and once baked: it says of each part its frames, its
+  // edge frames and the bytes of its own sheets as the pack says them, and the ledger's peak. Held here: the record
+  // names every baked part; a baked part holds no edge frame and its plain frames, and no more bytes than it had;
+  // and THE PACK OF THIS TREE agrees with the record's side it is of (the pack's own word of each part says which),
+  // frame for frame, and byte for byte where the part is cut at the size the record was measured at.
+  const LEDGER = join(SRC, 'body-common', 'proof', 'baked-ledger.json');
+  type Side = { frames: number; edgeFrames: number; bytes: number };
+  type Ledger = { two: { tree: string; la1Bytes: number; peakMB: number }; baked: { tree: string; la1Bytes: number; peakMB: number }; parts: Record<string, { sizeL: number; pxPerL: number; two: Side; baked: Side }> };
+  it('the ledger\'s record names every baked part: baked, it holds its plain frames and no edge frame, and no more bytes than two-layered; the land and the peak are no heavier', () => {
+    expect(existsSync(LEDGER), 'python3 assets-src/body-common/baked-proof.py ledger <two|baked>').toBe(true);
+    const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
+    // the bodies painter's own nine (another owner's baked part is measured by its owner)
+    const THEIRS = ['body-la1-brigand-crossbowman', 'body-la1-warhorn-herald', 'body-la1-brigand-crossbowman-tougher', 'body-la1-warhorn-herald-tougher', 'body-la1-battering-rammer'];
+    expect(Object.keys(led.parts).sort()).toEqual(RULED.filter((d) => !THEIRS.includes(d)).sort());
+    for (const name of Object.keys(led.parts)) expect(withWordOf.map((p) => p.dir)).toContain(name);
+    let two = 0, bakedBytes = 0;
+    for (const [name, part] of Object.entries(led.parts)) {
+      expect(part.two.edgeFrames, name).toBeGreaterThan(0);
+      expect(part.baked.edgeFrames, name).toBe(0);
+      expect(part.baked.frames, name).toBe(part.two.frames - part.two.edgeFrames);
+      expect(part.baked.bytes, name).toBeLessThanOrEqual(part.two.bytes);
+      two += part.two.bytes;
+      bakedBytes += part.baked.bytes;
+    }
+    expect(bakedBytes).toBeLessThan(two);
+    expect(led.baked.la1Bytes).toBeLessThan(led.two.la1Bytes);
+    expect(led.baked.peakMB).toBeLessThanOrEqual(led.two.peakMB);
+    expect(led.two.tree).toMatch(/^[0-9a-f]{40}$/);
+    expect(led.baked.tree).toMatch(/^[0-9a-f]{40}$/);
+  });
+
+  it('the pack of this tree agrees with the ledger\'s record: each part\'s frames on the side the pack\'s word says, and its sheets\' bytes where it is cut at the record\'s size', () => {
+    const packFile = resolve('public/assets/la1/pack.json');
+    const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
+    // the pack is the sheets builder's, committed by him over a sha of this painter: a tree may hold it of either side
+    const pack = JSON.parse(readFileSync(packFile, 'utf8')) as { parts: Record<string, { sizeL: number; pxPerL: number; edge?: string }>; frames: Record<string, unknown>; groups: Record<string, { memoryBytes: number }> };
+    let held = 0;
+    for (const [name, part] of Object.entries(led.parts)) {
+      const said = pack.parts[name];
+      if (said === undefined) continue;
+      const side = said.edge === 'baked' ? part.baked : part.two;
+      const names = Object.keys(pack.frames).filter((n) => n.startsWith(`${name}/`));
+      expect(`${name} ${names.length} frames, ${names.filter((n) => n.includes('/edge-')).length} edge`).toBe(`${name} ${side.frames} frames, ${side.edgeFrames} edge`);
+      if (said.sizeL === part.sizeL && said.pxPerL === part.pxPerL) expect(`${name} ${pack.groups[name]!.memoryBytes}`).toBe(`${name} ${side.bytes}`);
+      held++;
+    }
+    expect(held).toBeGreaterThan(0);
+  });
 });
