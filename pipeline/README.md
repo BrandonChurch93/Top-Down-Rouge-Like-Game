@@ -335,3 +335,11 @@ Some code reads a measure of a card by its place: the card, the field, the unit 
 - When it is red: read again every read by place of the card and the field it names, mend the read or the data, and only then make the file anew. `node pipeline/measure-places.mjs` alone lists what moved.
 
 The file moves nothing of `src/data/`. Names by card for the lords' measures are a row of Phase 3 (one sha of the data, one of the lords).
+
+## What is drawn above its cut at the closer start
+
+`pipeline/DRAWN-OVER-CUT.md` (made by `node pipeline/drawn-over-cut.mjs --at "<the clock's time>" --write pipeline/DRAWN-OVER-CUT.md`, never by hand; the lead's row of Dec 6, 2026, 5:18 AM MT): one row a kind of picture drawn in a ride, by the four judged windows: drawn pixels over cut pixels at `field_zoom_start` and at 1.00; the seconds of a level the view is closer than the zoom at which the kind is drawn at 1.00; the bytes on the card today and if cut for the start. A table, nothing built: no file of `src/` reads it, and `npm run data` does not make it.
+
+- It types no number of the game. `pipeline/drawn-over-cut.reads.tsv` names every setting it reads and every line of the code, of an addendum or of the plan its sums stand on; `pipeline/drawn-over-cut.where.tsv` names, a kind, the pack's parts, the frames, the painter's line and the scale that line gives. A line that no longer reads so stops the script by name (`CutError`), and no number stands in for it.
+- The file says the commit and the tree it was read from: it is a table of THAT tree's packs and settings, and is made anew on the head it is asked of (`--root <tree>` reads another checkout). `--land` and `--level` name the level of its seconds (1 and 1 where none is named).
+- `pipeline/tests/drawn-over-cut.test.mjs` holds the sums on made-up packs; it reads no pack and no line of another owner, so another owner's change cannot turn `npm run data` red through it.
