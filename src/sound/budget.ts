@@ -151,6 +151,8 @@ export interface CueFacts {
   gem: boolean;
   /** True for a mount effect (l.170). */
   mount: boolean;
+  /** True for the flood of gems (l.170). */
+  flood: boolean;
 }
 
 const cueRows = soundCues as Readonly<Record<string, Record<string, string | number | null> | undefined>>;
@@ -189,6 +191,8 @@ export function factsOf(cue: string): CueFacts {
     hurt,
     gem: (pairing[cue] ?? []).some((pair) => pair.trigger === GEM_SIZE_TRIGGER || (pair.trigger === 'pickupCollected' && pair.key === GEM_KIND)),
     mount: letter === MOUNT_GROUP && !isLoop(cue) && !hurt,
+    // THE SEAM of the red rev: no cue is the flood.
+    flood: false,
   };
   known.set(cue, facts);
   return facts;
