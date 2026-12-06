@@ -38,6 +38,8 @@
 //                    paving of each way in the paving's place: today (the page's copy of the game's sum: its whole
 //                    must be the game's still to the byte), yards and, with an --offer that holds pieces, pieces and
 //                    joined (every group as all of its pieces: the bare field alone, for the measure of their place).
+//                    With each way's bare field, the same with the way's worn earth and NONE of its slabs (-earth):
+//                    the px in which the two differ are the slabs' own, as drawn.
 //                    Then the whole once more, which must be the still to the byte.
 // It packs assets-src/ into out/work/floors/assets/ first (never public/assets/). The stills go to
 // out/work/floors/courtyard/ (git ignores it), with FACTS.json: each file's sha256 and what it holds. For each
@@ -219,9 +221,9 @@ try {
     if (a.paving) {
       const id = toward[0];
       const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
-      const ways = pieces ? [['today', 'whole'], ['today', 'bare'], ['yards', 'whole'], ['yards', 'bare'], ['pieces', 'whole'], ['pieces', 'bare'], ['joined', 'bare']] : [['today', 'whole'], ['today', 'bare'], ['yards', 'whole'], ['yards', 'bare']];
+      const ways = ['today', 'yards', ...(pieces ? ['pieces'] : [])].flatMap((w) => [[w, 'whole'], [w, 'bare'], [w, 'earth']]).concat(pieces ? [['joined', 'bare']] : []);
       for (const [wayOf, part] of ways) {
-        const got2 = await page.evaluate(([p, i, w, t]) => window.courtyardDev.pngPaving(0.5, p, i, w, t ?? undefined), [part, id, wayOf, pieces]);
+        const got2 = await page.evaluate(([p, i, w, t]) => window.courtyardDev.pngPaving(0.5, p === 'earth' ? 'bare' : p, i, w, t ?? undefined, p !== 'earth'), [part, id, wayOf, pieces]);
         const bytes = pngBytes(got2.url);
         const sha = createHash('sha256').update(bytes).digest('hex');
         const file = `${OUT}/courtyard-${name}${AT}-paving-${wayOf}-${part}.png`;
@@ -243,7 +245,7 @@ try {
     if (outside.length) failed = true;
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${wayAll ? (CLOSER ? '--crowd closer' : '--crowd') : `--toward ${toward.join(',')} --share ${share} --seconds ${seconds}`}`, way: wayAll, offer: offered, packed: KEPT ? 'the packs of the run before' : 'packed by this run', browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${wayAll ? (CLOSER ? '--crowd closer' : '--crowd') : `--toward ${toward.join(',')} --share ${share} --seconds ${seconds}`}${a.paving ? `${typeof a.view === 'string' ? ` --view ${a.view}` : ''} --paving` : ''}${offer !== null ? ` --offer ${offer}` : ''}${KEPT ? ' --packed' : ''}`, way: wayAll, offer: offered, packed: KEPT ? 'the packs of the run before' : 'packed by this run', browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
   console.log(`courtyard still: ${version}, ${drawing}`);
 } catch (e) {
   failed = true;

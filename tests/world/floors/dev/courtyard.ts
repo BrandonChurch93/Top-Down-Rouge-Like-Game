@@ -99,7 +99,7 @@ const groundDense: WorldPainter = (item, sink) => {
  */
 type Picture = Parameters<WorldSink['picture']>;
 const LAID = { way: '', pictures: 0, groups: 0, pieces: 0 };
-const groundPaved = (way: Way, pieces: Pieces | undefined): WorldPainter => (item, sink) => {
+const groundPaved = (way: Way, pieces: Pieces | undefined, slabs: boolean): WorldPainter => (item, sink) => {
   const calls: { frame: string; x: number; y: number; args: Picture }[] = [];
   const through = new Proxy(sink, {
     get(target, prop) {
@@ -113,7 +113,8 @@ const groundPaved = (way: Way, pieces: Pieces | undefined): WorldPainter => (ite
   const tint = calls[0]!.args[6];
   const quality = sink.quality ?? settingWord('graphics_quality');
   const bounds = (item as WorldItem & { readonly bounds?: Parameters<typeof feetOf>[0] }).bounds;
-  const trial = pavingOf(way, item.x, item.y, item.x2, item.y2, keepShare(quality), feetOf(bounds), pieces);
+  // `slabs` false: the way's worn earth alone, its groups and pieces left out (the still against which the slabs' own px are told).
+  const trial = pavingOf(way, item.x, item.y, item.x2, item.y2, keepShare(quality), feetOf(bounds), pieces).filter((p) => slabs || !p.frame.startsWith(`${PART}/paving_`));
   LAID.way = way;
   LAID.pictures = trial.length;
   LAID.groups = trial.filter((p) => /\/paving_[a-z]$/.test(p.frame)).length;
@@ -217,12 +218,13 @@ const courtyardDev = {
   /**
    * The same picture with THE PAVING LAID ANOTHER WAY (groundPaved; paving-ways.ts, WAYS): `part` as pngBefore's;
    * `pieces`: the table of an offer's pieces (assets-src/floor-la1/offer_pieces.py), for the ways that lay pieces.
-   * Through the door only. It gives the picture and what the way laid in the paving's place.
+   * `slabs` false: the way's worn earth alone, with none of its slabs. Through the door only. It gives the picture
+   * and what the way laid in the paving's place.
    */
-  pngPaving(alpha: number, part: string, id: number, way: string, pieces?: Pieces): { url: string; way: string; pictures: number; groups: number; pieces: number } {
+  pngPaving(alpha: number, part: string, id: number, way: string, pieces?: Pieces, slabs: boolean = true): { url: string; way: string; pictures: number; groups: number; pieces: number } {
     if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
     if (!(WAYS as readonly string[]).includes(way)) throw new Error(`There is no way "${way}": the ways are ${WAYS.join(', ')}`);
-    const url = laidBy(groundPaved(way as Way, pieces), () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
+    const url = laidBy(groundPaved(way as Way, pieces, slabs), () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
     return { url, ...LAID };
   },
   /** The side of the base tile in L as the game lays it, and as pngDense lays it. */
