@@ -1026,7 +1026,7 @@ export class SceneModel {
     this.riderFaced = faces;
     this.props.tick(state);
     this.brokenProps.tick(state);
-    this.goneBarriers.tick(state);
+    this.goneBarriers.tick(state, events);
     this.skylordBlocks.tick(state, (id) => this.barrierKept(state, id));
     this.shotFlights.tick(state);
     this.sideAt = now;
@@ -2102,10 +2102,14 @@ export class SceneModel {
     }
     // A raised barrier's ticks (the lead's ruling of Dec 5, 2026, 8:29 AM MT, (2): "so that the painter can
     // lay the rise and sink the row over its last 9 ticks while it still blocks"): `until` the rules' own
-    // (Barrier.until), `since` the tick the scene saw it come (gone-barriers.ts, raisedAt: a PICK).
+    // (Barrier.until), `since` the tick it was raised: the rules' own (T49, Barrier.from) where the field
+    // writes it, else the tick the scene saw it come (gone-barriers.ts, raisedAt: a PICK).
     if (so.class === BARRIER) {
       // A row that sinks after an early end (list; gone-barriers.ts, sinks): the tick it went, the word of
       // how and the share of the sinking that is spent, and none of a standing one's ticks.
+      // What it is, where its maker said so (T49: Barrier.what; src/contracts/world.ts, WorldItem.what):
+      // standing, its foot and, kept, sinking.
+      it.what = (so as Barrier).what;
       const gone = this.goneBarriers.goneOf(so.id);
       if (gone !== undefined && gone.solid === so) {
         it.brokenAt = gone.at;
@@ -2113,7 +2117,7 @@ export class SceneModel {
         it.t = clamp01((this.listNow - gone.at) / BARRIER_SINK_TICKS);
         return it;
       }
-      it.since = this.goneBarriers.raisedAt(so.id);
+      it.since = (so as Barrier).from ?? this.goneBarriers.raisedAt(so.id);
       it.until = (so as Barrier).until;
       // A block of the Skylord: the first tick a lane ended at it (skylord-blocks.ts; the floors' ask).
       const words = this.skylordBlocks.wordsOf(this.fightNow, so.id);
@@ -2219,7 +2223,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined;
     it.line = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined;
     it.pose = undefined; it.poseSince = undefined;
@@ -2503,12 +2507,14 @@ export class SceneModel {
       it.brokenAt = b.at;
       it.t = clamp01((now + a - b.at) / goneTicks(b));
       it.state = b.state;
+      it.what = b.what;
       // A block of the Skylord: the bag's own word of its end stands over the scene's reading of the two
-      // ticks, and the first tick a lane ended at it is carried on (skylord-blocks.ts).
+      // ticks (and under the rules' own word of the end, where the tick's events told one: gone-barriers.ts,
+      // `told`), and the first tick a lane ended at it is carried on (skylord-blocks.ts).
       const words = this.skylordBlocks.wordsOf(state.boss, b.id);
       if (words !== null) {
         it.lanedAt = words.lanedAt;
-        if (words.ended !== undefined) it.state = words.ended;
+        if (words.ended !== undefined && !b.told) it.state = words.ended;
       }
     }
 
