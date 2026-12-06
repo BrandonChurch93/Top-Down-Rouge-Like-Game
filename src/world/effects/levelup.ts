@@ -28,7 +28,7 @@
 // the words' width, of a life, of a strength), an angle of a look, a count of pieces or a colour's name in
 // the data: no length and no time of the game.
 import { settingWord } from '../../data/index';
-import { BONE } from './banner';
+import { BONE } from './bone';
 
 /** The player's `flashing` (game-plan/GAME-PLAN-settings.md l.36). */
 export type Flashing = 'on' | 'reduced' | 'off';
