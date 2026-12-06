@@ -1,0 +1,153 @@
+/**
+ * The counting of the measure "whether a boss's warning can be seen before its strike" (marks-seen.ts), on
+ * made-up hazards walked step by step: what a strike is, when it reached the knight or passed near, the
+ * warning he had, and which steps of a tell are counted unseen. The numbers here are a test's own steps and
+ * lengths on a made-up ground, none of the game.
+ */
+import { describe, expect, it } from 'vitest';
+import type { AnyShape, Hazard, SimEvent, State } from '../../../src/sim/index';
+import { Seen } from './marks-seen';
+import type { AttackSeen } from './marks-seen';
+import type { Rect } from './marks-window';
+
+/** The knight at the middle of the ground, a body of radius 1; the window about him; a strike passes near within 2. */
+const BODY = 1;
+const NEAR = 2;
+const WIN: Rect = { left: -10, right: 10, top: -5, bottom: 5 };
+/** A mark of radius 1 at a place on the line through him. */
+const disc = (x: number): AnyShape => ({ kind: 'circle', x, y: 0, r: 1 });
+const OUT = disc(20);
+const EDGE = disc(10.5);
+
+interface Made { id: number; attack: string; phase: Hazard['phase']; shape: AnyShape; liveAt: number; tellAt?: number; mark?: Hazard['mark']; effect?: Hazard['effect']; owner?: Hazard['owner'] }
+const hazard = (m: Made): Hazard => ({ owner: 'boss', ...m }) as Hazard;
+const stateOf = (hazards: Hazard[]): State => ({ rider: { pos: { x: 0, y: 0 } }, hazards }) as unknown as State;
+const hit = (attack: string, tick: number): SimEvent => ({ type: 'riderHit', class: 'Heavy', raw: 1, taken: 1, attack, from: 0, tick }) as SimEvent;
+
+/** Walks a list of steps, each the hazards that stand on it (and the step's events), from tick 1; then one empty step. */
+function walk(steps: readonly { hazards: Hazard[]; events?: SimEvent[]; chevron?: boolean; boss?: boolean }[], near: number | null = NEAR): Map<string, AttackSeen> {
+  const seen = new Seen(BODY, near);
+  let tick = 0;
+  for (const s of steps) {
+    tick += 1;
+    seen.step(stateOf(s.hazards), tick, WIN, s.events ?? [], () => s.chevron === true, () => s.boss === true);
+  }
+  seen.step(stateOf([]), tick + 1, WIN, [], () => false, () => false);
+  return seen.attacks;
+}
+
+describe('whether a warning can be seen before its strike', () => {
+  it('a strike that lands on him: his warning runs from the first step a part of its mark lay in the window', () => {
+    // A tell of 4 steps (ticks 1 to 4, live at 5): its mark out of the window for two, at the window's rim for two; then live on him for one.
+    const tell = (shape: AnyShape): Hazard => hazard({ id: 7, attack: 'Blow', phase: 'tell', shape, liveAt: 5, tellAt: 1 });
+    const a = walk([
+      { hazards: [tell(OUT)], chevron: true },
+      { hazards: [tell(OUT)], boss: true },
+      { hazards: [tell(EDGE)] },
+      { hazards: [tell(EDGE)] },
+      { hazards: [hazard({ id: 7, attack: 'Blow', phase: 'live', shape: disc(0), liveAt: 5, tellAt: 1 })] },
+    ]).get('Blow')!;
+    expect(a.strikes).toBe(1);
+    expect(a.lifted).toBe(0);
+    expect(a.reached).toBe(1);
+    expect(a.passed).toBe(0);
+    // The tell as laid is 4 steps; he saw it from tick 3: 2 steps to the live step, and it reached him on that step.
+    expect(a.tells).toEqual([4]);
+    expect(a.toLive).toEqual([2]);
+    expect(a.toNear).toEqual([2]);
+    expect(a.short).toBe(1);
+    expect(a.never).toBe(0);
+    expect(a.bare).toBe(0);
+    expect(a.tellsAll).toEqual([4]);
+    expect(a.toLiveAll).toEqual([2]);
+    expect(a.shortAll).toBe(1);
+    // Its marks' steps: 4, of them 2 with no part in the window; a chevron stood on one, the boss's marker on the other.
+    expect(a.markSteps).toBe(4);
+    expect(a.unseen).toBe(2);
+    expect(a.unseenChevron).toBe(1);
+    expect(a.unseenBoss).toBe(1);
+    expect(a.unseenNeither).toBe(0);
+    expect(a.chevronSteps).toBe(1);
+  });
+
+  it('a strike that passes him by: counted within the near length alone, and by its first such step', () => {
+    const live = (x: number): Hazard => hazard({ id: 3, attack: 'Shot', phase: 'live', shape: disc(x), liveAt: 3, tellAt: 1 });
+    const tell: Hazard = hazard({ id: 3, attack: 'Shot', phase: 'tell', shape: disc(8), liveAt: 3, tellAt: 1 });
+    // Live at 3 far from him; at tick 4 its rim is 1.5 from his body (3.5 less the two radii); at tick 5 it is far again.
+    const steps = [{ hazards: [tell] }, { hazards: [tell] }, { hazards: [live(8)] }, { hazards: [live(3.5)] }, { hazards: [live(8)] }];
+    const a = walk(steps).get('Shot')!;
+    expect(a.strikes).toBe(1);
+    expect(a.reached).toBe(0);
+    expect(a.passed).toBe(1);
+    expect(a.tells).toEqual([2]);
+    expect(a.toLive).toEqual([2]);
+    expect(a.toNear).toEqual([3]);
+    expect(a.short).toBe(0);
+    // A mark that came into the window only after it had passed him gave him no warning; it did not reach him.
+    const late = walk([{ hazards: [hazard({ ...tell, shape: OUT })] }, { hazards: [hazard({ ...tell, shape: OUT })] }, { hazards: [live(3.5)] }]).get('Shot')!;
+    expect(late.passed).toBe(1);
+    expect(late.never).toBe(1);
+    expect(late.neverReached).toBe(0);
+    expect(late.toNear).toEqual([0]);
+    // With a shorter near length it passed him by unseen by the count; with none given only a strike that reached him is counted.
+    expect(walk(steps, 1).get('Shot')!.passed).toBe(0);
+    expect(walk(steps, null).get('Shot')!.tells).toEqual([]);
+    expect(walk(steps, null).get('Shot')!.toLiveAll).toEqual([2]);
+  });
+
+  it('a mark never in the window gave no warning; a hazard with no mark is counted apart; a tell taken off is no strike', () => {
+    const tell = (id: number, attack: string, mark?: Hazard['mark']): Hazard => hazard({ id, attack, phase: 'tell', shape: OUT, liveAt: 3, tellAt: 1, ...(mark === undefined ? {} : { mark }) });
+    const live = (id: number, attack: string): Hazard => hazard({ id, attack, phase: 'live', shape: disc(0), liveAt: 3, tellAt: 1 });
+    const none: Hazard['mark'] = { kind: 'none', shape: OUT, from: 1 };
+    const all = walk([
+      { hazards: [tell(1, 'Far'), tell(2, 'Bare', none), tell(4, 'Lifted')] },
+      { hazards: [tell(1, 'Far'), tell(2, 'Bare', none), tell(4, 'Lifted')] },
+      { hazards: [live(1, 'Far'), live(2, 'Bare')] },
+    ]);
+    const far = all.get('Far')!;
+    expect(far.reached).toBe(1);
+    expect(far.toLive).toEqual([0]);
+    expect(far.never).toBe(1);
+    expect(far.neverReached).toBe(1);
+    expect(far.bare).toBe(0);
+    expect(far.unseen).toBe(2);
+    expect(far.unseenNeither).toBe(2);
+    const bare = all.get('Bare')!;
+    expect(bare.reached).toBe(1);
+    expect(bare.toLive).toEqual([0]);
+    expect(bare.never).toBe(0);
+    expect(bare.bare).toBe(1);
+    expect(bare.bareSteps).toBe(2);
+    expect(bare.markSteps).toBe(0);
+    const lifted = all.get('Lifted')!;
+    expect(lifted.strikes).toBe(0);
+    expect(lifted.lifted).toBe(1);
+  });
+
+  it('a shot spent by its hit on the step it went live is a strike that reached him, by the rules\' own word', () => {
+    const tell: Hazard = hazard({ id: 9, attack: 'Bolt', phase: 'tell', shape: disc(4), liveAt: 3, tellAt: 1 });
+    // Gone from the state on its live step, the hit said on that step; and a hit of another card is not given to it.
+    const a = walk([{ hazards: [tell] }, { hazards: [tell] }, { hazards: [], events: [hit('Other', 3), hit('Bolt', 3)] }]);
+    expect(a.has('Other')).toBe(false);
+    const bolt = a.get('Bolt')!;
+    expect(bolt.strikes).toBe(1);
+    expect(bolt.reached).toBe(1);
+    expect(bolt.toLive).toEqual([2]);
+    expect(bolt.toNear).toEqual([2]);
+  });
+
+  it('a mark spent in its tell, the cast\'s one hit landed, is no strike though it lies on him to its end', () => {
+    const spent = (tick: number): Hazard => hazard({ id: 5, attack: 'Cast', phase: tick < 2 ? 'tell' : 'spent', shape: disc(0), liveAt: 4, tellAt: 1 });
+    const a = walk([1, 2, 3, 4, 5].map((tick) => ({ hazards: [spent(tick)] }))).get('Cast')!;
+    expect(a.strikes).toBe(0);
+    expect(a.lifted).toBe(1);
+    expect(a.reached).toBe(0);
+  });
+
+  it('a hazard of another module, and one that carries an effect and cannot hurt, is not counted', () => {
+    const a = walk([
+      { hazards: [hazard({ id: 1, attack: 'Wave', phase: 'live', shape: disc(0), liveAt: 1, owner: 'enemies' }), hazard({ id: 2, attack: 'Slow', phase: 'live', shape: disc(0), liveAt: 1, effect: { kind: 'slow' } as unknown as Hazard['effect'] })] },
+    ]);
+    expect(a.size).toBe(0);
+  });
+});

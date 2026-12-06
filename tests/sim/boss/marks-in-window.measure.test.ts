@@ -69,6 +69,30 @@
  * NOT COUNTED: the entry marks of a giant's call (BossFight.entryMarks: no hazard); the HUD's parts that lie
  * over the field under the strip (hudOver); a mark's rounded ends (a capsule is taken by its rectangle, so a
  * mark is never said inside when it is not; it may be said out by less than the hair of a corner).
+ * WHETHER THE WARNING CAN BE SEEN (the lead's ring ruling of Dec 6, 2026, 5:13 AM MT, point 2; marks-seen.ts
+ * holds the counting and its readings, taken by the lead 5:18 AM MT). FOR EACH CARD (the lines MEASURE-STRIKE):
+ * its strikes, those that reached the knight's body and those that passed within the near length given at the
+ * asking (BOSS_MARKS_NEAR_L, in L; the lead's is 1.0, typed in no file; without it only those that reached
+ * him are counted); of those, in seconds, least and middle: the tell as laid in the state, his warning to the
+ * step the strike is live (from the first step any part of its mark's own shape lay in the window under the
+ * strip), and to the step it reached or passed him; how many gave a warning shorter than the tell, how many
+ * showed no part of the mark before they struck, how many showed no mark at all. (MEASURE-UNSEEN): the steps
+ * its marks showed, those with no part in the window, and of those on how many an attack-entry chevron stood
+ * for that one hazard, the boss's own marker stood, neither stood (and of all its marks' steps, on how many
+ * a chevron stood for it): asked of the page's own functions
+ * (src/ui/edge-marker.ts, entryChevrons and bossMarker, as src/app/game.ts lays them while the boss's block
+ * shows), on the window of config/showcase.json of the judged ride's name and its composed form.
+ * THE KNIGHT HIMSELF (MEASURE-KNIGHT): the steps of the fight on which his place, and some part of his body,
+ * lay out of the window under the strip: a strike can reach him there with its mark in the window or not.
+ * THE OUTER RING (point 4; MEASURE-OUTER): the ring's floor and its band on each side (boss_arena_band_L),
+ * the steps the ring was locked on which the whole of it lay in the window, the zoom the view stood at on
+ * those steps (least, middle, most), the rule's own sum (src/sim/rider/index.ts, ringFit: outer, need, cap,
+ * zoom), and THE SAME SUM AT ANOTHER CAP given at the asking (BOSS_MARKS_CAP_WHATIF; the plan's what-if of
+ * BALANCE-feel.md l.85, typed in no file): the zoom the sum would give, and the steps on which the outer
+ * ring would lie whole at that zoom with the camera where it stood (not of a window taller than wide, whose
+ * cap is another row). A rim out by less than a hair (HAIR) is in: the rule lays the ring flush. The sum is copied in a line below and
+ * held to ringFit's at the built cap on every ride; nothing of the rules is run at the other cap.
+ *
  * PICK (the lead's words name "the top strip" and no foot): the strip is base.hudTop, the block as it stands
  * in a ring fight, on every step a fight stands, the warning's steps too. To undo: one line of
  * windowUnderStrip.
@@ -80,10 +104,19 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { levels } from '../../../src/data/index';
+import showcase from '../../../config/showcase.json';
+import { levels, proseNumber } from '../../../src/data/index';
 import { buildModules, createSim, ticksOf } from '../../../src/sim/index';
-import type { AnyShape, CapRowName, InputBody, LevelId, ReplayFile, RunStart, State } from '../../../src/sim/index';
+import type { AnyShape, CapRowName, Hazard, InputBody, LevelId, ReplayFile, RunStart, State } from '../../../src/sim/index';
+import { ringFit } from '../../../src/sim/rider/index';
+import { CHEVRON_SOURCE, bossMarker, bossMarkerForm, entryChevrons, markerSource } from '../../../src/ui/edge-marker';
+import type { LayoutElement } from '../../../src/ui/layouts';
+import { layoutWindow, referenceWindow } from '../../../src/ui/window-rule';
+import type { WindowLayout } from '../../../src/ui/window-rule';
+import { layoutFile } from '../../app/helpers';
 import { BED_SEEDS, EveryTickRider } from '../integration/bed';
+import { Seen } from './marks-seen';
+import type { AttackSeen } from './marks-seen';
 import { extentOf, holds, outBy, shown, warningMark, wayOut, windowUnderStrip, within, zoomToHold } from './marks-window';
 import type { Rect } from './marks-window';
 
@@ -91,6 +124,26 @@ import type { Rect } from './marks-window';
 const ASKED = (process.env['BOSS_MARKS_MEASURE'] ?? '').split(',').map((s) => s.trim()).filter((s) => s !== '');
 /** The windows to ride, by the names of the judged rides, commas between. Absent or empty: every one. */
 const ASKED_WINDOWS = (process.env['BOSS_MARKS_WINDOWS'] ?? '').split(',').map((s) => s.trim()).filter((s) => s !== '');
+
+/** A number given at the asking, or null: typed in no file. */
+const asked = (word: string): number | null => {
+  const given = (process.env[word] ?? '').trim();
+  if (given === '') return null;
+  const n = Number(given);
+  if (!Number.isFinite(n) || n <= 0) throw new Error(`${word} is no length: ${given}`);
+  return n;
+};
+/** How near the knight's body a strike may pass and be counted with those that reached it, in L (the lead's ruling names 1.0). */
+const NEAR_L = asked('BOSS_MARKS_NEAR_L');
+/** Another cap of the ring's zoom to do the rule's sum at (the plan's what-if, BALANCE-feel.md l.85). */
+const CAP_WHATIF = asked('BOSS_MARKS_CAP_WHATIF');
+
+/**
+ * A hair, in L and in zoom: the measure's own closeness, no number of the game. The rule's zoom lays the outer
+ * ring and the knight's room flush in the window's height, so that a rim stands on the window's side to the
+ * last place of a float; a rim out by less than this is in. The most it lay out by is printed beside it.
+ */
+const HAIR = 1 / 10 ** 9;
 
 /** How many seeds after the bed's greatest are ridden for a boss that the bed's seeds left with no number: the measure's own count, no number of the game. */
 const SEEDS_MORE = 4;
@@ -135,6 +188,42 @@ class NarrowEyes {
     const eyes = Object.assign(Object.create(Object.getPrototypeOf(state) as object) as State, state, { view: { ...state.view, w: side } });
     return this.bed.inputs(eyes);
   }
+}
+
+/**
+ * The page's window of a judged ride, by its name: config/showcase.json names the four judged windows in one
+ * word each (phoneUpright for phone-upright). The layout places a marker; whether one stands is the state's.
+ */
+function pageWindow(name: string): WindowLayout {
+  const key = name.replace(/-(.)/g, (_, c: string) => c.toUpperCase());
+  const size = (showcase.windows as unknown as Record<string, { width: number; height: number } | undefined>)[key];
+  if (size === undefined || typeof size !== 'object') throw new Error(`config/showcase.json names no window ${key} (the judged ride ${name})`);
+  return layoutWindow(referenceWindow(key, size));
+}
+
+/** The composed forms of the markers, a file read once: the warning of the fight that stands (src/app/game.ts). */
+const forms = new Map<string, LayoutElement | null>();
+function formOf(state: State, lay: WindowLayout): LayoutElement | null {
+  const source = markerSource(state) ?? CHEVRON_SOURCE;
+  const key = `${source.id}/${source.moment}/${lay.family}`;
+  let form = forms.get(key);
+  if (form === undefined) {
+    form = bossMarkerForm(layoutFile(source.id, source.moment, lay.family));
+    forms.set(key, form);
+  }
+  return form;
+}
+
+/** The state with one hazard alone in its list, for the page's question of that one: nothing else of it differs, and the rules never see it. */
+const withOne = (state: State, h: Hazard): State => Object.assign(Object.create(Object.getPrototypeOf(state) as object) as State, state, { hazards: [h] });
+
+/**
+ * The rule's own sum of the ring's zoom (src/sim/rider/index.ts, ringFit) at a cap that is given: a copy for
+ * the what-if alone, held to ringFit's zoom at the built cap on every ride below.
+ */
+function zoomAtCap(fit: { outer: number; need: number; room: number }, clearH: number, cap: number): number {
+  const wish = fit.need <= cap ? Math.max(fit.need, (fit.outer + fit.room) / clearH) : fit.need;
+  return Math.min(wish, cap);
 }
 
 interface Want { kind: string; level: LevelId; fight: number }
@@ -209,6 +298,22 @@ interface Count {
   ringSteps: number;
   ringInside: number;
   ringZoom: number;
+  /** The outer ring (the floor and its band on each side): the steps locked on which the whole of it lay in the window; those on which it would at the zoom of the sum at the cap given. */
+  outerInside: number;
+  outerWould: number;
+  /** The most the outer ring lay out of the window by, in L, of all the steps locked. */
+  outerWorst: number;
+  /** The zoom the view stood at on each step the ring was locked. */
+  ringZooms: number[];
+  /** The rule's sum for this ring in this window, in words; and the zoom of the same sum at the cap given, or null. */
+  fit: string;
+  zoomWould: number | null;
+  /** The steps of the fight; those on which the knight's own place lay out of the window under the strip, and those on which some part of his body did. */
+  fightSteps: number;
+  knightOut: number;
+  knightPartOut: number;
+  /** Whether its warnings could be seen (marks-seen.ts). */
+  seen: Seen;
   /** How far the rider stood from the boss's body, in L, on each step of its tells: where THIS rider stood, of whom the share is. */
   apart: number[];
   /** The same on every step the boss's body stood in the fight. */
@@ -226,10 +331,12 @@ function newTell(): Tell {
 }
 
 /** One ride of a level on a window by a seed: the count of each fight of the list it came to, and how it ended. */
-function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): { counts: Map<number, Count>; steps: number; cap: number; ended: string; zoomStart: string } {
+function ride(level: LevelId, list: readonly Want[], j: Judged, lay: WindowLayout, seed: number): { counts: Map<number, Count>; steps: number; cap: number; ended: string; zoomStart: string } {
   const sim = createSim({ ...j.start, level, firstRun: false, keptAlive: true }, seed, j.capRow, buildModules());
   const state = sim.state;
   const rider = new NarrowEyes(seed);
+  const bodyR = sim.data.number('rider_body_radius_L');
+  const band = proseNumber('boss_arena_band_L');
   const last = Math.max(...list.map((w) => w.fight));
   const counts = new Map<number, Count>();
   // The bed's cap (twice the level's length) for each fight the ride must come through: the last it is sent to, and those before it.
@@ -249,7 +356,9 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
     const fight = state.boss;
     if (fight !== null && !stood.has(fight.fight)) stood.set(fight.fight, tick);
     for (const [n, c] of counts) {
-      if (c.over < 0 && (fight === null || fight.fight !== n)) c.over = tick;
+      if (c.over >= 0 || (fight !== null && fight.fight === n)) continue;
+      c.over = tick;
+      c.seen.end();
     }
     if (counts.has(last) && (fight === null || fight.fight !== last)) done = true;
     if (fight === null || !list.some((w) => w.fight === fight.fight)) continue;
@@ -258,6 +367,7 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
       c = {
         steps: 0, inside: 0, marks: 0, closer: 0, closerOut: 0, worst: null, zoomLeast: state.view.zoom, zoomMost: state.view.zoom, card: fight.card, body: '', from: tick, killed: -1, over: -1,
         tells: new Map(), ringR: 0, ringSteps: 0, ringInside: 0, ringZoom: 0, apart: [], apartAll: [],
+        outerInside: 0, outerWould: 0, outerWorst: 0, ringZooms: [], fit: '', zoomWould: null, fightSteps: 0, knightOut: 0, knightPartOut: 0, seen: new Seen(bodyR, NEAR_L),
       };
       counts.set(fight.fight, c);
     }
@@ -270,6 +380,30 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
       c.ringSteps += 1;
       if (outBy(ring, win) <= 0) c.ringInside += 1;
       c.ringZoom = Math.max(c.ringZoom, zoomToHold(ring, state));
+      const outer: Rect = extentOf({ kind: 'circle', x: fight.ring.x, y: fight.ring.y, r: fight.ring.r + band });
+      const outerBy = outBy(outer, win);
+      if (outerBy <= HAIR) c.outerInside += 1;
+      c.outerWorst = Math.max(c.outerWorst, outerBy);
+      c.ringZooms.push(state.view.zoom);
+      if (c.fit === '') {
+        const base = state.view.base;
+        const fit = ringFit(sim.data, base, fight.ring.r);
+        const clearH = base.h - base.hudTop;
+        // The copy of the sum gives the rule's own zoom at the built cap, or the what-if below says nothing.
+        expect(zoomAtCap(fit, clearH, fit.cap)).toBe(fit.zoom);
+        // The other cap is the plan's what-if for the windows of the one row (boss_camera_max_zoom_out); a window taller than wide has a cap of its own, which is not asked.
+        c.zoomWould = CAP_WHATIF === null || base.h > base.w ? null : zoomAtCap(fit, clearH, CAP_WHATIF);
+        c.fit = `outer ${fit.outer.toFixed(PLACES)} L | the strip ${base.hudTop.toFixed(PLACES)} L of ${base.w.toFixed(PLACES)} x ${base.h.toFixed(PLACES)} L | need ${fit.need.toFixed(PLACES + 1)} | the knight's room ${fit.room.toFixed(PLACES)} L | cap ${fit.cap.toFixed(PLACES)} | the sum's zoom ${fit.zoom.toFixed(PLACES + 1)} (fits across ${String(fit.fitsX)}, down ${String(fit.fitsY)}${fit.held ? ', held at the cap' : ''})`;
+      }
+      if (c.zoomWould !== null && zoomToHold(outer, state) <= c.zoomWould + HAIR) c.outerWould += 1;
+    }
+    {
+      const at = state.rider.pos;
+      c.fightSteps += 1;
+      if (!within(win, at.x, at.y)) c.knightOut += 1;
+      if (outBy(extentOf({ kind: 'circle', x: at.x, y: at.y, r: bodyR }), win) > 0) c.knightPartOut += 1;
+      const form = formOf(state, lay);
+      c.seen.step(state, tick, win, events, (h) => form !== null && entryChevrons(form, withOne(state, h), lay).length > 0, () => form !== null && bossMarker(form, state, lay) !== null);
     }
     const bossOut = body !== undefined && !within(win, body.pos.x, body.pos.y);
     const knight = state.rider.pos;
@@ -331,6 +465,7 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
     c.zoomLeast = c.steps === 1 ? state.view.zoom : Math.min(c.zoomLeast, state.view.zoom);
     c.zoomMost = c.steps === 1 ? state.view.zoom : Math.max(c.zoomMost, state.view.zoom);
   }
+  for (const c of counts.values()) c.seen.end();
   const how = state.run.end !== null ? `the run ended (${state.run.end.route}) at tick ${state.clock.tick}` : done ? `its last fight over at tick ${state.clock.tick}` : `the cap of ${cap} steps`;
   const fights = [...stood].map(([n, from]) => `fight ${n} from tick ${from}`).join(', ');
   const ended = `${how}; the fights that stood: ${fights === '' ? 'none' : fights}${state.boss !== null ? `; fight ${state.boss.fight} still stood at the end` : ''}`;
@@ -338,6 +473,18 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
 }
 
 const PLACES = 1 + 1;
+/** Ticks as seconds, to the hundredth. */
+const seconds = (ticks: number): string => (ticks / ticksOf(1)).toFixed(PLACES);
+const leastOf = (list: readonly number[]): number => list.reduce((a, b) => (b < a ? b : a), Infinity);
+const mostOf = (list: readonly number[]): number => list.reduce((a, b) => (b > a ? b : a), -Infinity);
+/** A card's strikes that reached the knight or passed near him, in words. */
+function strikeLine(a: AttackSeen): string {
+  const counted = a.tells.length;
+  const all = a.strikes === 0 ? '' : ` (of all: the tell as laid ${seconds(leastOf(a.tellsAll))} to ${seconds(mostOf(a.tellsAll))} s; his warning to the live step least ${seconds(leastOf(a.toLiveAll))} s, middle ${seconds(middleOf(a.toLiveAll))} s; shorter than the tell ${a.shortAll}; no part of its mark in the window before the live step ${a.neverAll}; no mark shown at all ${a.bareAll})`;
+  const head = `strikes ${a.strikes}${all} | tells lifted before they struck ${a.lifted} | reached his body ${a.reached} | passed within ${NEAR_L === null ? 'no length given' : `${NEAR_L} L`} and did not reach ${a.passed}`;
+  if (counted === 0) return `${head} | of those counted 0`;
+  return `${head} | of those counted ${counted}: the tell as laid ${seconds(leastOf(a.tells))} to ${seconds(mostOf(a.tells))} s | his warning to the live step: least ${seconds(leastOf(a.toLive))} s, middle ${seconds(middleOf(a.toLive))} s | to the step it reached or passed him: least ${seconds(leastOf(a.toNear))} s, middle ${seconds(middleOf(a.toNear))} s | a warning shorter than the tell ${a.short} | no part of its mark in the window before it struck ${a.never} (of them ${a.neverReached} reached his body) | no mark shown at all ${a.bare}`;
+}
 const percent = (part: number, of: number): string => (of > 0 ? `${((100 * part) / of).toFixed(1 + 0)} %` : 'none');
 /** The middle one of a list of numbers; of an even count, the lower of the two. */
 const middleOf = (list: readonly number[]): number => [...list].sort((a, b) => a - b)[Math.floor((list.length - 1) / (1 + 1))]!;
@@ -357,6 +504,7 @@ describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of 
   });
 
   it.each(rides)('$level on the $window', ({ level, list, window, j }) => {
+    const lay = pageWindow(window);
     const after = Math.max(...BED_SEEDS);
     const seeds = [j.seed, ...BED_SEEDS.filter((s) => s !== j.seed), ...Array.from({ length: SEEDS_MORE }, (_, k) => after + 1 + k).filter((s) => s !== j.seed)];
     /** The fights of the list that a ride came to, and those that have a step of a tell. */
@@ -364,7 +512,7 @@ describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of 
     const numbered = new Set<number>();
     for (const seed of seeds) {
       if (list.every((w) => numbered.has(w.fight))) break;
-      const r = ride(level, list, j, seed);
+      const r = ride(level, list, j, lay, seed);
       for (const w of list) {
         const c = r.counts.get(w.fight);
         const where = `${w.kind} | ${level} fight ${w.fight} | ${window} | seed ${seed}`;
@@ -382,6 +530,14 @@ describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of 
         const end = c.killed >= 0 ? `killed at tick ${c.killed}` : c.over >= 0 ? `not killed, the fight over at tick ${c.over}` : `not killed in ${r.steps} steps (the cap ${r.cap})`;
         console.log(`MEASURE ${where} | field_zoom_start ${r.zoomStart} | ${c.card} | ${c.body || 'no body seen'} | steps of its tells ${c.steps} | whole inside ${c.inside} | share ${share} | marks ${c.marks} | worst: ${worst} | zoom on those steps ${zooms} | of them under a closer view ${c.closer}, not whole inside ${c.closerOut} | the rider stood from the boss, tenth to ninetieth of those steps, ${tenthToNinetieth(c.apart)} | and of every step of the fight (${c.apartAll.length}), ${tenthToNinetieth(c.apartAll)} | fight from tick ${c.from} | ${end}`);
         console.log(`MEASURE-RING ${where} | radius ${c.ringR.toFixed(PLACES)} L | steps locked ${c.ringSteps} | the whole ring in the window ${c.ringInside} (${percent(c.ringInside, c.ringSteps)}) | the most zoom to hold it ${c.ringZoom.toFixed(PLACES + 1)}`);
+        const stood = c.ringZooms;
+        const would = c.zoomWould === null ? 'no other cap asked of this window' : `at the cap ${CAP_WHATIF}: the sum's zoom ${c.zoomWould.toFixed(PLACES + 1)}, the whole outer ring would lie in the window, the camera where it stood, on ${c.outerWould} (${percent(c.outerWould, c.ringSteps)})`;
+        console.log(`MEASURE-KNIGHT ${where} | steps of the fight ${c.fightSteps} | the knight's place out of the window under the strip ${c.knightOut} (${percent(c.knightOut, c.fightSteps)}) | some part of his body out of it ${c.knightPartOut} (${percent(c.knightPartOut, c.fightSteps)})`);
+        console.log(`MEASURE-OUTER ${where} | ring ${c.ringR.toFixed(PLACES)} L | ${c.fit === '' ? 'no ring locked' : c.fit} | steps locked ${c.ringSteps} | the whole outer ring in the window ${c.outerInside} (${percent(c.outerInside, c.ringSteps)}; at its worst out by ${c.outerWorst.toFixed(PLACES + 1)} L) | the zoom on those steps: ${stood.length === 0 ? 'none' : `least ${leastOf(stood).toFixed(PLACES + 1)}, middle ${middleOf(stood).toFixed(PLACES + 1)}, most ${mostOf(stood).toFixed(PLACES + 1)}`} | ${would}`);
+        for (const [attack, a] of c.seen.attacks) {
+          console.log(`MEASURE-STRIKE ${where} | ${attack} | ${strikeLine(a)}`);
+          console.log(`MEASURE-UNSEEN ${where} | ${attack} | its marks' steps ${a.markSteps} | no part of the mark in the window ${a.unseen} (${percent(a.unseen, a.markSteps)}) | of those: an attack-entry chevron stood for it ${a.unseenChevron}, the boss's marker stood ${a.unseenBoss}, neither ${a.unseenNeither} | of all its marks' steps an attack-entry chevron stood for it on ${a.chevronSteps} | steps of its tells with no mark shown ${a.bareSteps}`);
+        }
         for (const [attack, t] of c.tells) {
           const outs = t.out > 0
             ? ` | of those: the whole of it out ${t.whole}, its middle out ${t.middle}, its rim alone ${t.rim} | mean share shown ${percent(t.shownSum, t.out)} | the boss's body out of the window ${t.bossOut} | the knight stood in it ${t.knightIn}, his nearest clear ground in the window ${t.wayShown} | zoom to hold: the middle of the steps out ${middleOf(t.zoomsOut).toFixed(PLACES + 1)}`
