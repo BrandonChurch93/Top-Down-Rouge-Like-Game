@@ -26,7 +26,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { args, at, config, mt } from './lib.mjs';
-import { dataHashOf, holdForRides, holdForRidesWords, lastLineOf, printFile, recordNeeds, recordRuns, RECORDS_OF_THE_BUILT_PAGE, wordsOf } from './gate.mjs';
+import { dataHashOf, gitReadsOf, gitReadsWords, holdForRides, holdForRidesWords, lastLineOf, ofTheCloneWords, PHASE2, printFile, recordNeeds, recordRuns, RECORDS_OF_THE_BUILT_PAGE, wordsOf } from './gate.mjs';
+import { redsOfTheClone } from './lib/git-hold.mjs';
 import { equalGates, makeRecord, RECORD_KINDS, RIDDEN_WITH, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 
 /** Where a record is written when no --out names another place. @param {string} kind */
@@ -67,8 +68,17 @@ async function main() {
   // (holdForRides) held here too, and then with git fetching nothing by the way (RIDDEN_WITH).
   const env = rideEnvOf(process.env);
   say(`${kind}, at commit ${commit}, tree ${tree}, data ${dataHash ?? 'not read'}, ${mt()}; this run must be alone on its machine`);
-  for (const line of holdForRidesWords(await holdForRides(at('.'), cfg))) say(`held before the run, as in the gate's first minutes: ${line}`);
+  const holds = await holdForRides(at('.'), cfg);
+  for (const line of holdForRidesWords(holds)) say(`held before the run, as in the gate's first minutes: ${line}`);
   say(`every run is ridden with ${riddenWithWords(RIDDEN_WITH)}, as the gate's own are: git fetches nothing by the way`);
+  // The check of the list, as in the gate: git's own trace of every call the runs make (a file of out/), read
+  // at the end for a blob asked for by name that no row of the list held. A run that is green because this
+  // clone happens to hold such a blob names it here, before a clone that lacks it is red by it.
+  const trace = `out/work/gate/record-${kind}-git-trace.jsonl`;
+  mkdirSync(dirname(at(trace)), { recursive: true });
+  rmSync(at(trace), { force: true });
+  env.GIT_TRACE2_EVENT = at(trace);
+  env.GIT_TRACE2_EVENT_BRIEF = '1';
   if (RECORDS_OF_THE_BUILT_PAGE.includes(kind)) {
     const build = spawnSync('npm', ['run', 'build'], { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env });
     say(`npm run build exit code ${build.status}`);
@@ -88,7 +98,19 @@ async function main() {
     files.push({ path: printFile(i), bytes: Buffer.from(stdout + stderr, 'utf8') });
     for (const f of run.files) if (existsSync(at(f))) files.push({ path: f, bytes: readFileSync(at(f)) });
     say(`${wordsOf(run)}: exit code ${r.status}, ${seconds.toFixed(1)} s`);
+    // A red of the tests by a file this clone did not write out is named as such: the red stands.
+    if (run.files.includes(PHASE2.testReport) && existsSync(at(PHASE2.testReport))) {
+      try {
+        const words = ofTheCloneWords(redsOfTheClone({ report: JSON.parse(readFileSync(at(PHASE2.testReport), 'utf8')), root: at('.'), holds: (path) => git('ls-tree', '--name-only', 'HEAD', '--', path) === path, written: (path) => existsSync(at(path)) }));
+        if (words) say(words);
+      } catch (e) { say(`OF THE CLONE: NOT READ: ${String(e?.message ?? e).split('\n')[0]}`); }
+    }
   });
+  // A note may not cost the record: whatever goes wrong in reading the trace is said.
+  try {
+    const held = new Set([...(holds.m7?.shas ?? []), ...(holds.marks?.entries ?? []).map((e) => e.sha), ...holds.reads.flatMap((r) => (r.held?.entries ?? []).map((e) => e.sha))]);
+    say(`git reads: ${gitReadsWords(gitReadsOf({ root: at('.'), trace: at(trace), held }), trace, 'the runs of this record')}`);
+  } catch (e) { say(`git reads: NOT READ: ${String(e?.message ?? e).split('\n')[0]}`); }
   // The tree must be as clean at the end as at the start: a run that moved a tracked file is no record of this tree.
   const after = git('status', '--porcelain').split('\n').filter(Boolean);
   const record = makeRecord({ kind, maker, commit, tree, dirty: after.length > 0, dataHash, node: process.version, root: at('.'), made: mt(), riddenWith: RIDDEN_WITH, commands, files });
