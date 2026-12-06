@@ -52,14 +52,17 @@ export const PACKS_DIR = 'public/assets';
 export const PAINTED_KIND = 'enemy';
 export const TOUGHER_FORMS = ['elite'];
 /**
- * HELD BY ANOTHER OWNER'S TEST. tests/world/bodies/big/prepared.test.ts l.119 (the giants' painter's) holds every
- * giant whose folder of SOURCES_DIR carries a HELD_FILE to the state `stand-in`, also where the folder is built
- * and a pack paints it. That file is not this script's owner's to change: a painted body with a HELD_FILE in its
- * folder is named apart and its state is left as it stands, until that test's owner changes its line.
- * To undo, once it has: set HELD_FILE to null, then run the line `--painted` prints.
+ * HELD BY ANOTHER OWNER'S TEST. tests/world/bodies/big/prepared.test.ts l.119 to l.122 (the giants' painter's) holds
+ * a giant whose folder of SOURCES_DIR carries a HELD_FILE to the state `stand-in` for as long as that file has no
+ * word HELD_UNTIL ("a prepared body no key is cut of is still a stand-in"). That file is not this script's owner's
+ * to change: a painted body so held is named apart and its state is left as it stands. Once the file carries the
+ * word, that test takes either state (l.121: "stand-in until a pack paints it, built after"), and a giant a pack
+ * paints is free to move like any other body; tests/tools/parts-painted.test.ts reads those two lines by their
+ * words, so that a change of them is red there.
  */
 export const SOURCES_DIR = 'assets-src';
 export const HELD_FILE = 'prepared.json';
+export const HELD_UNTIL = 'built';
 
 /** The unit of a land by its number: the config names them `land-<number>`. */
 const landUnit = (n) => `land-${n}`;
