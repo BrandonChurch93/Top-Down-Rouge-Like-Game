@@ -1393,6 +1393,24 @@ export interface Hazard {
    * the guard of the key is clipStrays there.
    */
   clip?: HazardClip;
+  /**
+   * The round after T53 (the lead's ruling of Dec 6, 2026, 12:29 PM MT, asked by the second boss roles'
+   * builder with the scene builder): a piece of the one drawn thing whose first piece has this id, laid
+   * first piece first. A maker that lays ONE thing of the picture as several hazards (a bent mark laid in
+   * straight pieces) writes on each piece the id of the piece it laid first, and lays them in the order
+   * they join, the first piece first; the list keeps that order (addHazard: the list stays in id order).
+   * Absent = as before: the hazard is a thing of its own. No reader of the rules reads it: every piece
+   * hurts, is told, is spent and ends as a hazard of its own (`group`, `again`, `clip` and `mark` say what
+   * they said). It is for the picture alone: the scene and the painters may draw the pieces as one thing.
+   * The ONE reading is thingOf and piecesOf of pieces.ts; the guard is pieceStrays there.
+   * PICK (the lead's mail of Dec 6, 2026, 12:29 PM MT, "a piece of the one drawn thing whose first piece
+   * has this id, laid first piece first"; the plan is silent, game-plan/ENEMIES-lords.md l.31 asks only
+   * that a card marks its danger): the first piece may say its own id or say none, and reads the same;
+   * and the first piece may be over and out of the list before the rest, which name its id still, so a
+   * reader puts the pieces together by the number and never looks the first piece up. To undo: one
+   * clause more in pieceStrays.
+   */
+  pieceOf?: number;
 }
 
 // ---------------------------------------------------------------------------------------------------

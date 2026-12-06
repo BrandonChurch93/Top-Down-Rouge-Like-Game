@@ -34,6 +34,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `fixture.ts` | `makeFixture(options)`, `firstRideStart()`, `viewOf(aspect, data, hudTopShare = 0)` |
 | `solids.ts` | Contract 2: the one shared helper of the solid props: `solidGap`, `solidNormal`, `pushOut`, `solidTouch`, `slideStep`, `moveRound`, `placeFree`, `nearestSolid`, `firstHit`; `solidCircle`, `solidCapsule`; `solidsReach` |
 | `clip.ts` | The walls' clip: `isHazardClip`, `clipCentre`, `clipStrays` (the guard), `clipWalls`, `clipCuts`, `clippedAt` (the one reading of `Hazard.clip`), `cutFrom` (the same reading from a place that is no hazard's centre) |
+| `pieces.ts` | A piece of one drawn thing: `thingOf`, `piecesOf` (the one reading of `Hazard.pieceOf`), `pieceStrays` (the guard, which the bed asks of every ride). |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 | `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded` |
 
@@ -1252,3 +1253,12 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - The field that was free: `size2`, which the scene writes on a lane, a sector and a ring and on no circle of the kinds hazard and warning. No new field, no state, no hash.
 - The word (with the marks' painter, 10:16 AM MT, and the scene's builder, 10:22 AM MT; the lead's line to the scene's builder of 10:23 AM MT): the radius, in L from the item's `x`, `y`, that the WHOLE of the aura's line stands outside when it begins: the line's INNER edge. The scene writes the far corner of the bar and its gap; the painter adds his line's breadth, which nobody else says. Never more than `size`; 0: not told.
 - The sentence stands in `src/contracts/world.ts` at `size2` (the lead's file, lent for this one comment at 10:14 AM MT). Held by `tests/sim/contract/world-aura-rim.test.ts` (3 tests; red first: 1 of 3).
+
+### A piece of one drawn thing: `Hazard.pieceOf` (the round after T53; Dec 6, 2026, 12:33 PM MT; the lead's ruling of 12:29 PM MT, asked by the second boss roles' builder with the scene builder)
+
+- The word: optional, a number: a piece of the one drawn thing whose first piece has this id, laid first piece first. A maker that lays ONE thing of the picture as several hazards writes on each piece the id of the piece it laid first, in the order the pieces join.
+- Additive. Absent = as before, a thing of its own. No reader of the rules reads it: every piece hurts, is told, is spent and ends as a hazard of its own. It is plain data of the state, so the hash of a state that says it moves, and of no other.
+- The ONE reading, `pieces.ts`: `thingOf(hazard)` (what it says, or its own id) and `piecesOf(hazards, thing)` (the pieces in the list's order, first piece first). The guard: `pieceStrays(hazards)`: the word is an id; no piece names a hazard laid after it; the hazard a piece names says no other thing; the pieces of one thing stand in the order laid. The bed asks it of every tick of every ride (`tests/sim/integration/bed.ts`).
+- A PICK, said to the lead: the first piece may say its own id or none, and reads the same; and it may be over and out of the list before the rest, which name its id still: a reader puts the pieces together by the number and never looks the first piece up. To undo: one clause more in `pieceStrays`.
+- WRITER of the word: none on this head (the second boss roles' builder's `own.pieceOf` is his stand-in until he moves to the word). The scene's reader and `WorldItem` are not moved here: `src/contracts/world.ts` is the lead's.
+- Held by `tests/sim/contract/hazard-piece.test.ts` (11 tests; red first: 10 of 11).

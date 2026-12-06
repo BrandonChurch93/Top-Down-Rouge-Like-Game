@@ -1,0 +1,164 @@
+// A PIECE OF ONE DRAWN THING (the lead's ruling of Dec 6, 2026, 12:29 PM MT, asked by the second boss roles'
+// builder with the scene builder): `Hazard.pieceOf`, optional, a number: "a piece of the one drawn thing
+// whose first piece has this id, laid first piece first". Additive: a hazard that says none is what it was,
+// and no reader of the rules reads the word. Held here: the word's form, the three readers of pieces.ts
+// (thingOf, piecesOf, pieceStrays), the sentence over the word, and that the bed asks pieceStrays of every
+// ride. No number of the game is typed: the sizes and the time are settings of the plan.
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import * as contract from '../../../src/sim/contract/index';
+import { addHazard, hashState, makeFixture, shapeBox } from '../../../src/sim/contract/index';
+import type { Fixture, Hazard } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
+
+const BODY = settingNumber('rider_body_radius_L');
+const A_WHILE_S = settingNumber('victory_settle_s');
+const ROOT = path.resolve(__dirname, '../../..');
+/** The pieces of this file's drawn thing, a count of this file: a first, a middle and a last. */
+const PIECES = ['first', 'middle', 'last'] as const;
+
+/** A hazard with the word, as the contract is to say it: the key is read by name so that this file runs where it is not yet. */
+type Piece = Hazard & { pieceOf?: number };
+type ThingOf = (hazard: Hazard) => number;
+type PiecesOf = (hazards: readonly Hazard[], thing: number) => Hazard[];
+type PieceStrays = (hazards: readonly Hazard[]) => string[];
+/** The three readers this file is about, taken by name for the same reason. */
+const thingOf = (contract as unknown as { thingOf: ThingOf }).thingOf;
+const piecesOf = (contract as unknown as { piecesOf: PiecesOf }).piecesOf;
+const pieceStrays = (contract as unknown as { pieceStrays: PieceStrays }).pieceStrays;
+
+/** One straight piece of a mark on the ground, the `i`th of a line laid end to end from the rider's place. */
+function piece(f: Fixture, i: number): Piece {
+  const at = f.state.rider.pos;
+  const from = at.x + BODY * i;
+  return addHazard(f.state, {
+    ownerId: -1, owner: 'boss', attack: 'wake', class: 'Hit', phase: 'tell',
+    shape: shapeBox(from, at.y, from + BODY, at.y, BODY), liveAt: f.state.clock.tick + f.ctx.ticks(A_WHILE_S), endAt: f.state.clock.tick + f.ctx.ticks(A_WHILE_S) + f.ctx.ticks(A_WHILE_S),
+    once: false, own: {},
+  });
+}
+
+/** A drawn thing of this file's pieces, laid first piece first, every piece after the first saying the first's id. */
+function thing(f: Fixture): Piece[] {
+  const made = PIECES.map((_, i) => piece(f, i));
+  const first = made[0]!;
+  for (const p of made) if (p !== first) p.pieceOf = first.id;
+  return made;
+}
+
+/** The sentence over `pieceOf` in the contract's Hazard, as one run of words: the comment's stars and line ends taken out. */
+function sentenceOfPiece(): string {
+  const text = fs.readFileSync(path.join(ROOT, 'src/sim/contract/types.ts'), 'utf8');
+  const at = text.indexOf('  pieceOf?: number;');
+  expect(at, 'the word `pieceOf` in src/sim/contract/types.ts').toBeGreaterThan(-1);
+  const from = text.lastIndexOf('/**', at);
+  return text.slice(from, at).replace(/^\s*\/?\*+\/?/gm, ' ').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+}
+
+describe('Hazard.pieceOf: a piece of the one drawn thing whose first piece has this id', () => {
+  it('a hazard that says none carries no key, is a thing of one piece, and does not stray: it is what it was', () => {
+    const f = makeFixture({});
+    const h = piece(f, 0);
+    expect('pieceOf' in h).toBe(false);
+    expect(thingOf(h)).toBe(h.id);
+    expect(piecesOf(f.state.hazards, h.id)).toEqual([h]);
+    expect(pieceStrays(f.state.hazards)).toEqual([]);
+  });
+
+  it('the pieces of one thing say its first piece\'s id, and are read first piece first', () => {
+    const f = makeFixture({});
+    const other = piece(f, PIECES.length);
+    const made = thing(f);
+    const first = made[0]!;
+    for (const p of made) expect(thingOf(p), `piece ${p.id}`).toBe(first.id);
+    expect(thingOf(other)).toBe(other.id);
+    expect(piecesOf(f.state.hazards, first.id)).toEqual(made);
+    expect(piecesOf(f.state.hazards, other.id)).toEqual([other]);
+    expect(pieceStrays(f.state.hazards)).toEqual([]);
+  });
+
+  it('the first piece may say its own id: the thing reads the same', () => {
+    const f = makeFixture({});
+    const made = thing(f);
+    const first = made[0]!;
+    first.pieceOf = first.id;
+    for (const p of made) expect(thingOf(p)).toBe(first.id);
+    expect(piecesOf(f.state.hazards, first.id)).toEqual(made);
+    expect(pieceStrays(f.state.hazards)).toEqual([]);
+  });
+
+  it('the word is plain data of the state: the hash moves by it, and a state that says it is saved and read whole', () => {
+    const f = makeFixture({});
+    const made = thing(f);
+    const said = hashState(f.state);
+    for (const p of made) delete p.pieceOf;
+    expect(hashState(f.state)).not.toBe(said);
+    made[made.length - 1]!.pieceOf = made[0]!.id;
+    const round = JSON.parse(JSON.stringify(f.state.hazards)) as Piece[];
+    expect(round[round.length - 1]!.pieceOf).toBe(made[0]!.id);
+  });
+
+  it('when the first piece is over and taken out, the rest are still the one thing, in the order laid', () => {
+    const f = makeFixture({});
+    const made = thing(f);
+    const first = made[0]!;
+    f.state.hazards = f.state.hazards.filter((h) => h !== first);
+    const rest = made.filter((p) => p !== first);
+    for (const p of rest) expect(thingOf(p)).toBe(first.id);
+    expect(piecesOf(f.state.hazards, first.id)).toEqual(rest);
+    expect(pieceStrays(f.state.hazards)).toEqual([]);
+  });
+
+  it('a piece that names a hazard laid after it strays: the first piece is laid first', () => {
+    const f = makeFixture({});
+    const made = thing(f);
+    const last = made[made.length - 1]!;
+    made[0]!.pieceOf = last.id;
+    const faults = pieceStrays(f.state.hazards);
+    expect(faults.length).toBeGreaterThan(0);
+    expect(faults.join('\n')).toContain(`hazard ${made[0]!.id}`);
+  });
+
+  it('a first piece that names another thing strays: a thing has one first piece', () => {
+    const f = makeFixture({});
+    const before = piece(f, PIECES.length);
+    const made = thing(f);
+    made[0]!.pieceOf = before.id;
+    const faults = pieceStrays(f.state.hazards);
+    expect(faults.length).toBeGreaterThan(0);
+    expect(faults.join('\n')).toContain(`hazard ${made[0]!.id}`);
+  });
+
+  it('a word that is no id strays: a number that is not whole, and no number', () => {
+    for (const bad of [BODY / (BODY + BODY), Number.NaN, -BODY]) {
+      const f = makeFixture({});
+      const made = thing(f);
+      made[made.length - 1]!.pieceOf = bad;
+      expect(pieceStrays(f.state.hazards).length, String(bad)).toBeGreaterThan(0);
+    }
+  });
+
+  it('pieces listed out of the order laid stray: first piece first', () => {
+    const f = makeFixture({});
+    thing(f);
+    f.state.hazards.reverse();
+    expect(pieceStrays(f.state.hazards).length).toBeGreaterThan(0);
+  });
+
+  it('the contract says the word in the lead\'s words, and who reads it', () => {
+    const words = sentenceOfPiece();
+    expect(words).toMatch(/a piece of the one drawn thing whose first piece has this id/);
+    expect(words).toMatch(/laid first piece first/);
+    expect(words).toMatch(/No reader of the rules reads it/);
+    expect(words).toMatch(/thingOf/);
+  });
+
+  it('the bed asks pieceStrays of the hazards of every ride', () => {
+    const bed = fs.readFileSync(path.join(ROOT, 'tests/sim/integration/bed.ts'), 'utf8');
+    expect(bed).toMatch(/pieceStrays\(state\.hazards\)/);
+  });
+});
