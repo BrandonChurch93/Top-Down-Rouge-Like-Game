@@ -19,7 +19,11 @@
 //   upgrade by its own name in mixed case, a starter by its shown name; its words stand in its box;
 //   in every other case it is hidden: no fact, not the first defeat, another level, another land, a tick before
 //   the first boss time, a wallet that covers nothing, a Victory;
-//   in a ring's file with its form at hand the line stands once, shown, of the form's style, size and lines, in
+//   on the sideways phone at a larger Text size the ring keeps its own buttons (the lead's yes of 2:14 PM MT):
+//   each in its own place across and of its own size, all higher by the height of the line, which stands in one
+//   line of words about the middle of the plate of UPGRADES, its foot where the buttons' foot stood; the
+//   buttons rise by less than the form's laying asks, and a line of the gold stands whole in a window at rest;
+//   in every other ring's file with its form at hand the line stands once, shown, of the form's style, size and lines, in
 //   the form's box; the three buttons stand in the form's boxes at the form's sizes, their foot and the line's
 //   where the ring's own buttons had theirs; the line stands under the plate of UPGRADES, of its width, outside
 //   it, and meets nothing; nothing that stood over the buttons meets them, and every window that scrolls over
@@ -63,6 +67,21 @@ const KIND_KEY = /^menu\.upgrades\.(up_([a-z_]+))$/;
 const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
+const HALVES = 2;
+/** A line of the gold in the results' list, by its key. */
+const GOLD_LINE = 'run.result.gold_kept';
+/** The ring's files that keep their own buttons (the lead's yes of Dec 6, 2026, 2:14 PM MT): the sideways phone at a larger Text size. */
+const SIDEWAYS = 'sideways_phone';
+const keepsItsOwn = (c: Carried): boolean => c.family === SIDEWAYS && c.size !== '';
+/** Whether the thing of a window that says `key` stands whole in the window at rest. */
+function wholeIn(pane: LayoutElement, key: string): boolean {
+  const walk = (list: LayoutElement[], top: number): boolean => list.some((k) => {
+    if (k.box === undefined || k.hidden === true) return false;
+    const from = top + k.box[Y]!;
+    return (k.text_key === key && from >= -NEAR && from + k.box[H]! <= pane.box![H]! + NEAR) || walk(kids(k), from);
+  });
+  return walk(kids(pane), Number(false));
+}
 /** A row of Damage by weapon, by the composed files' own name of it. */
 const ROW = /^damage row [^,]*$/;
 /** The composed files' own name of the window of the damage's rows. */
@@ -191,19 +210,47 @@ describe('The hint of the first defeat', () => {
       const was = BUTTONS.map((key) => one(c.file.elements, key));
       const like = BUTTONS.map((key) => one(form.elements, key));
       const now = BUTTONS.map((key) => one(elements, key));
-      // The group's foot stays where the ring's own buttons had theirs.
-      const down = Math.max(...was.map(footOf)) - Math.max(footOf(formLine), ...like.map(footOf));
-      const moved = (box: number[]): number[] => [box[X]!, box[Y]! + down, box[W]!, box[H]!];
-      expect(line.box, `${c.name}: the line's box`).toEqual(moved(formLine.box!));
-      expect([line.style, line.size, line.lines, line.valign, line.align, line.scales], c.name).toEqual([formLine.style, formLine.size, formLine.lines, formLine.valign, formLine.align, formLine.scales]);
-      now.forEach((button, i) => {
-        expect(button.box, `${c.name}: ${BUTTONS[i]!}`).toEqual(moved(like[i]!.box!));
-        expect(button.size, `${c.name}: ${BUTTONS[i]!}`).toBe(like[i]!.size);
-        expect(button.hidden, `${c.name}: ${BUTTONS[i]!}`).not.toBe(true);
-      });
-      // Under the plate, of its width, outside it.
       const plate = now[BUTTONS.indexOf(UPGRADES)]!;
-      expect([line.box![X], line.box![W]], c.name).toEqual([plate.box![X], plate.box![W]]);
+      const down = Math.max(...was.map(footOf)) - Math.max(footOf(formLine), ...like.map(footOf));
+      if (keepsItsOwn(c)) {
+        // The lead's yes of Dec 6, 2026, 2:14 PM MT: "the sideways phone at Text 125 and 150 in a ring keeps
+        // its own buttons and the line stands under its own UPGRADES". The ring's own three, each in its own
+        // place across, of its own size, all higher by one height: the height of the line, which stands in ONE
+        // line of words, its foot where the buttons' foot stood, about the middle of the plate of UPGRADES.
+        const up = was[0]!.box![Y]! - now[0]!.box![Y]!;
+        expect(up, `${c.name}: the buttons rise`).toBeGreaterThan(NEAR);
+        now.forEach((button, i) => {
+          const own = was[i]!.box!;
+          expect(button.box, `${c.name}: ${BUTTONS[i]!}`).toEqual([own[X]!, own[Y]! - up, own[W]!, own[H]!]);
+          expect(button.size, `${c.name}: ${BUTTONS[i]!}`).toBe(was[i]!.size);
+          expect(button.hidden, `${c.name}: ${BUTTONS[i]!}`).not.toBe(true);
+        });
+        expect([line.style, line.size, line.valign, line.align, line.scales], c.name).toEqual([formLine.style, formLine.size, formLine.valign, formLine.align, formLine.scales]);
+        expect(line.lines, `${c.name}: the line's lines`).toBe(FIRST);
+        expect(Math.abs(line.box![H]! - up), `${c.name}: the buttons rise by the line's height`).toBeLessThan(NEAR);
+        expect(Math.abs(footOf(line) - Math.max(...was.map(footOf))), `${c.name}: the line's foot`).toBeLessThan(NEAR);
+        expect(Math.abs(line.box![X]! + line.box![W]! / HALVES - plate.box![X]! - plate.box![W]! / HALVES), `${c.name}: about the plate's middle`).toBeLessThan(NEAR);
+        expect(line.box![X]!, c.name).toBeGreaterThanOrEqual(Math.min(...now.map((b) => b.box![X]!)) - NEAR);
+        expect(line.box![X]! + line.box![W]!, c.name).toBeLessThanOrEqual(Math.max(...now.map((b) => b.box![X]! + b.box![W]!)) + NEAR);
+        // It takes less of the page than the form's laying would: the buttons rise by less.
+        expect(up, `${c.name}: less than the form's`).toBeLessThan(was[0]!.box![Y]! - like[0]!.box![Y]! - down);
+        // The list over the buttons shows more than its heads at rest: a line of the gold stands whole in a window.
+        const whole = panesOf(elements).some((pane) => pane.box !== undefined && [...each(kids(pane))].some((el) => el.text_key === GOLD_LINE) && wholeIn(pane, GOLD_LINE));
+        expect(whole, `${c.name}: a line of the gold whole at rest`).toBe(true);
+      } else {
+        // The group's foot stays where the ring's own buttons had theirs.
+        const moved = (box: number[]): number[] => [box[X]!, box[Y]! + down, box[W]!, box[H]!];
+        expect(line.box, `${c.name}: the line's box`).toEqual(moved(formLine.box!));
+        expect([line.style, line.size, line.lines, line.valign, line.align, line.scales], c.name).toEqual([formLine.style, formLine.size, formLine.lines, formLine.valign, formLine.align, formLine.scales]);
+        now.forEach((button, i) => {
+          expect(button.box, `${c.name}: ${BUTTONS[i]!}`).toEqual(moved(like[i]!.box!));
+          expect(button.size, `${c.name}: ${BUTTONS[i]!}`).toBe(like[i]!.size);
+          expect(button.hidden, `${c.name}: ${BUTTONS[i]!}`).not.toBe(true);
+        });
+        // Of the plate's width.
+        expect([line.box![X], line.box![W]], c.name).toEqual([plate.box![X], plate.box![W]]);
+      }
+      // Under the plate, outside it.
       expect(line.box![Y]!, c.name).toBeGreaterThanOrEqual(footOf(plate) - NEAR);
       // The words of the line stand in it.
       const need = needOf(line, c.file);
