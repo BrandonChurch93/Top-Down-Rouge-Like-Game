@@ -12,7 +12,7 @@
 // model's campaign row, which every level has. No lever is named here and no number of the plan moves by it.
 // No clock of the machine is read here; the command reads the wall time outside.
 import { levelId } from '../src/sim/contract/index';
-import type { LevelId, RunStart, SimData } from '../src/sim/contract/index';
+import type { LevelId, RunStart, SimData, ViewSize } from '../src/sim/contract/index';
 import { barViewOf } from './bar-view';
 import type { Teller } from './bar-view';
 import { CAP_ROW, GATE_SEEDS, REPLAY_FOLDER, levelFactsOf, startWindow, weaponIdsByName } from './command';
@@ -185,17 +185,29 @@ export interface AttemptRide extends CampaignRide {
   fights: FightSight[];
 }
 
+/** The start of the expected rider on a level with this much banked, under a view the caller took at the app's door. */
+function startUnder(setup: CampaignSetup, level: LevelId, banked: number, rodeBefore: boolean, view: ViewSize): RunStart {
+  return riderStart('expected', { level, view, modelWay: false, data: setup.data, banked, buyOrder: setup.order.value, rodeBefore });
+}
+
 /** The start of the expected rider on a level with this much banked: the app's view of the wide window under the level's first bar. */
 export function attemptStart(setup: CampaignSetup, level: LevelId, banked: number, rodeBefore: boolean): { start: RunStart; teller(): Teller } {
   const { viewOfKind } = startWindow(setup.sim, setup.io, setup.data, setup.strip);
   const barView = barViewOf(setup.strip.bar, setup.data, level, viewOfKind);
-  const start = riderStart('expected', { level, view: barView.start, modelWay: false, data: setup.data, banked, buyOrder: setup.order.value, rodeBefore });
-  return { start, teller: () => barView.teller() };
+  return { start: startUnder(setup, level, banked, rodeBefore, barView.start), teller: () => barView.teller() };
 }
 
-/** The rides of one attempt, or of one share of them (the seeds whose place in the attempt falls to the share). */
+/**
+ * The rides of one attempt, or of one share of them (the seeds whose place in the attempt falls to the share).
+ * The sim is made in the block that goes through the app's door (barViewOf): the view its start holds and the
+ * views it is told are the app's own, and a reader of this block alone sees so (the guard of the rides made
+ * outside the players' way, tests/sim/cards/outside-rides.test.ts, reads the block that makes the sim).
+ */
 export function playAttempt(setup: CampaignSetup, ask: AttemptAsk, part: { index: number; of: number } | null = null): AttemptRide[] {
-  const { start, teller } = attemptStart(setup, ask.level, ask.banked, ask.rodeBefore);
+  const { viewOfKind } = startWindow(setup.sim, setup.io, setup.data, setup.strip);
+  const barView = barViewOf(setup.strip.bar, setup.data, ask.level, viewOfKind);
+  const start = startUnder(setup, ask.level, ask.banked, ask.rodeBefore, barView.start);
+  const teller = () => barView.teller();
   const lord = levelFactsOf(ask.level, setup.data).lord;
   const rides: AttemptRide[] = [];
   attemptSeeds(setup, ask.attempt).forEach((seed, i) => {
