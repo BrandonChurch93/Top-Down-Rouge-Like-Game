@@ -2,6 +2,33 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 12:26 AM MT: the whole run on DV70 846db94d: npm test does not end at a start of 0.75 on main 054cb0ea; 54 red files named
+
+The whole run, alone and niced (nothing beside it on this machine but light reads of files and two fetches of one branch each, with GIT_NO_LAZY_FETCH=1): begun 10:52:14 PM, Dec 5; STOPPED by me at 12:20:27 AM, Dec 6, with npm test not ended. Free disk 7.0 GB of 25 before and after.
+
+MEASURED:
+- npm run data:check 0, tools/plan-values.mjs --check 0, touch-wordings --check 0, tsc 0.
+- npm test: 1,461 of 1,463 files ended: 1,407 passed, 54 red. Two files NEVER ENDED, each a worker at about 100 percent of a core for 25 and 31 minutes when stopped: tests/sim/enemies/glamour.hold.test.ts and tests/sim/rider/camera.test.ts. No total of tests is given: the run printed none.
+- build 0 and hostcheck PASS, run after it, alone, 12:25:48 to 12:26:24 AM (largest committed file 4.47 MiB).
+
+Why the two never end (READ, not cured by me: not my files): each holds a while loop with no bound, which a test's time limit cannot stop. glamour.hold.test.ts l.122: while (e.onScreenTick < 0 || bed.state.clock.tick + 1 < e.onScreenTick + graceTicks(bed)) step(bed, e). camera.test.ts l.649: while (moving.state.view.zoom !== ZOOM_NONE). STATED by the lead at 12:23 AM, measured by him on his dry join of the 40 rows (head 2c339503): both end there (glamour.hold 18 passed in 88 ms by the rider field builder's cb15fb89; camera.test.ts exit 0 by his 75c6d39a). Mailed by me at 12:22 AM to the lead, the enemies builder and the rider field builder.
+
+The 54 red files (tests/...), by cause:
+- the data set moved (MEASURED in the reds' own words, "is of this tree's data", "names the data set of the tree"), recorded anew once on the T50 trial by their owners (addendum 035 rule 2, addendum 036 rule 10): capture/players-ride (19 failed), ui/ride-list (4), ui/words-made (4), bots/table-data (1), capture/judged-ride (1).
+- the value itself, held at the old value by a test (MEASURED: the reds' names): sim/contract/field-zoom (1), sim/integration/field-zoom-same (1), sim/rider/field-zoom-ride (1), sound/glamour (2).
+- taken as addendum 035 rule 3, a bed that stood on the view at 1.00 (STATED, not measured file by file; DV68's whole run at the old value had 4 red files, and the eleven new settings have no reader on this tree): scenes/level/coming, ground-layer, map-walls, marks-under-rider, model, seam, view; sim/contract/crowd-in-base, hud-over, state; sim/director/file, stampede-ring; sim/enemies/briar-snags, formation.share, glamour.hounds, glamour, land-rules-ride, plunderer; sim/enemies/elites/bile-belly-troll, finality-clear, mire-rings, module, obsidian-scarab-guard, trims-marks, walls-clip, way-out; sim/field/ground, tactical; sim/integration/bed-riders, window-own-ride; sim/loop/gate; sim/rider/camera-clear-hold, camera-foot-ease, camera-held, camera-knight-clear, camera-tray-windows, camera-tray, camera-walls; sim/weapons/made_7e_grid, steel_pulse_loop; ui/binders/results-line-row, marker-foot; world/floors/courtyard.
+- not a failed test: sim/director/lesson-late-tell (3 skipped, none failed, 247,192 ms; its line: "ticks of a tell in it 0; first tell after it tick -1": the case it rides is not live at this view) and sim/enemies/elites/cards-window (0 test: the file did not load; cause not read).
+
+The probe, THROWN AWAY on the lead's word of 12:23 AM: the 49 red files that are not rides, and the two that never ended, with the start laid at 1.00 over src/data/settings.json in my tree (not committed; restored byte for byte from a copy, git status clean after). Begun 12:21:00 AM, stopped 12:25:37 AM. What had ended, 5 files, all green at 1.00: sound/glamour, sim/contract/field-zoom, sim/rider/field-zoom-ride, sim/integration/field-zoom-same, sim/enemies/land-rules-ride. Nothing is claimed of the other 46.
+
+Thrown away earlier: the whole run begun on DV69 e03e2bbc, 10:38:40 to 10:47:33 PM, stopped on the lead's order of 10:44 PM (the 036 child first).
+
+STATED by the lead, 12:23 AM: of the 54 he ran 14 of the worst on the join: 10 green, 4 red (glamour 7, glamour.hounds 1, formation.share 1: the enemies builder's sha owed; marker-foot 2: the apps builder's). The trial's whole run tells what is left.
+
+A fault of my own mail: my 12:22 AM mail's stamp was written without a new read of the clock (the last read was 12:20:27 AM; the probe's start file says 12:21:00 AM, so the mail went between the two).
+
+T51, mine, not begun: addendum 037's row of thirty (lead/addenda-037 4e0866a5, READ: l.11 to l.40); addendum 038 (lead/addenda-038 7f9f5434, READ: touch_stick_rest_strength l.11; the words' table l.19 to l.21, in the form the reader takes): the setting's row, the new where-file of words, the reader and its named faults, red first.
+
 ## Dec 5, 2026, 10:51 PM MT: DV70, the eleven settings of the quiet mark (addendum 036), red first
 
 Ordered by the lead at 10:44 PM MT: merge lead/addenda-036 476a1553d3fb7c7946a7c39a6cceb7cd85fc89e2 (one child of 348beb8c, two paths), one row of pipeline/addenda.where.tsv, the data made anew, ONE sha in the place of DV69; then the whole run alone on THAT sha.
