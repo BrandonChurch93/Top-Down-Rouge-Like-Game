@@ -31,29 +31,19 @@ vi.setConfig({ testTimeout: FLASH_OUT_LIMIT_MS });
 const ROOT = join(__dirname, '..', '..', '..');
 const TREE = process.env.DUSK_FLASH_ROOT ?? ROOT;
 
-const GIANTS = "the giants' painter's: ordered of it by the lead for T46 (the lead's mail of Dec 4, 2026, 11:12 PM MT)";
 /**
  * NOT YET: the parts whose makeable flash frames still stand in a pack by the lead's word, each with its reason.
  * A part off this list that names one is a fault. PICK: a name that no longer holds one is NOT a fault here (a
- * red for a kept promise would stop the union); the round after takes such a name off. The knight's two
- * (`rider`, `mount-destrier`) stood here until his 25 left in this same change (agent/world-rider-26 170d2632):
- * they are read as any part now, and the destrier's frost frames are kept BY MEASURE (their pictures are not
- * the rule's shape of their plain frames, their boxes not the plain frames' own).
+ * red for a kept promise would stop the union); the round after takes such a name off.
+ * EMPTY since Dec 6, 2026 (the mapper's row O1747: "the names that hold no makeable flash frame any more leave
+ * NOT_YET"): the 19 names that stood here, the giants' painter's (ordered of it by the lead for T46, his mail of
+ * Dec 4, 2026, 11:12 PM MT: land 1's Giant Battering Rammer, Giant Boar Raider, Giant Gargoyle Hound, Ironclad
+ * Captain, Siege-Breaker Ogre, Battering Rammer and Houndmaster, and the three giants each of lands 2 to 5), each
+ * named no makeable flash frame any more by this test's own NOTE (MEASURED on the joined pair of T53, Dec 6, 2026,
+ * 10:30 AM MT: "NOT_YET names 19 parts; 19 of them need no listing any more"). Every part is read as any part now.
+ * The list and its note stay for a part a later round may name.
  */
-const NOT_YET: Readonly<Record<string, string>> = Object.fromEntries([
-  ...[
-    // in a pack today (the first land's, the fourth's, the fifth's)
-    'body-la1-giant-battering-rammer', 'body-la1-giant-boar-raider', 'body-la1-giant-gargoyle-hound', 'body-la1-ironclad-captain', 'body-la1-siege-breaker-ogre',
-    'body-la4-giant-jackal-raider', 'body-la4-giant-sand-skitterer', 'body-la4-giant-sandstone-golem',
-    // the fifth land's three, in its pack since T45's main 739c642a (Dec 5, 2026, 2:19 AM MT): they landed beside this test,
-    // which went red on the union by them (MEASURED 2:24 AM MT on the merge f9d8d518: 29, 32 and 35 makeable frames)
-    'body-la5-giant-frost-draugr', 'body-la5-giant-glacial-ram', 'body-la5-giant-snow-stalker',
-    // named for a pack in assets-src/ and in no pack yet
-    'body-la1-battering-rammer', 'body-la1-houndmaster',
-    'body-la2-giant-barkskin-treant', 'body-la2-giant-briar-thrall', 'body-la2-giant-dire-wolf',
-    'body-la3-giant-bog-drowned', 'body-la3-giant-marsh-leech', 'body-la3-giant-mire-troll',
-  ].map((part) => [part, GIANTS] as const),
-]);
+const NOT_YET: Readonly<Record<string, string>> = {};
 
 /** What of a frame's box a made flash shares with its plain frame (flash.ts: "The frame's box, its size in L and its anchor are the plain frame's own"). */
 const BOX = ['w', 'h', 'wL', 'hL', 'ax', 'ay'] as const;
@@ -87,7 +77,7 @@ function walkPacks(root: string): FlashFound[] {
 }
 
 /** Every part.json under `<root>/assets-src/`: the flash frames it names for a pack. */
-function walkSource(root: string): FlashFound[] {
+function walkSource(root: string, notYet: Readonly<Record<string, string>> = NOT_YET): FlashFound[] {
   const found: FlashFound[] = [];
   for (const dir of dirs(join(root, 'assets-src'))) {
     const file = join(root, 'assets-src', dir, 'part.json');
@@ -102,7 +92,7 @@ function walkSource(root: string): FlashFound[] {
       const plainFile = from === undefined ? undefined : frames.get(from);
       let made = plainFile !== undefined;
       // a part not yet out is counted by name alone (its pictures are not read: the giants' are large and many)
-      if (plainFile !== undefined && NOT_YET[part] === undefined) {
+      if (plainFile !== undefined && notYet[part] === undefined) {
         try {
           const plain = readPng(join(root, 'assets-src', dir, plainFile)), flash = readPng(join(root, 'assets-src', dir, flashFile));
           made = plain.width === flash.width && plain.height === flash.height && Buffer.compare(flashOf(plain.rgba), flash.rgba) === 0;
@@ -117,7 +107,7 @@ function walkSource(root: string): FlashFound[] {
 
 /** The names of a list that no longer hold a makeable flash frame: what the round after takes off NOT_YET. */
 const listedNoMore = (listed: readonly string[], holds: ReadonlySet<string>): string[] => listed.filter((part) => !holds.has(part));
-const faults = (found: readonly FlashFound[]): string[] => found.filter((f) => f.makeable.length > 0 && NOT_YET[f.part] === undefined).map((f) => `${f.at}: ${f.part} names ${f.makeable.length} flash frames the draw can make (${f.makeable.slice(0, 3).join(', ')}, ...)`);
+const faults = (found: readonly FlashFound[], notYet: Readonly<Record<string, string>> = NOT_YET): string[] => found.filter((f) => f.makeable.length > 0 && notYet[f.part] === undefined).map((f) => `${f.at}: ${f.part} names ${f.makeable.length} flash frames the draw can make (${f.makeable.slice(0, 3).join(', ')}, ...)`);
 const line = (what: string, found: readonly FlashFound[]): string => `flash out: ${what}: ${found.length} parts with flash frames; makeable ${found.reduce((n, f) => n + f.makeable.length, 0)} (${found.filter((f) => f.makeable.length > 0).map((f) => `${f.part} ${f.makeable.length}`).join(', ') || 'none'}); kept ${found.reduce((n, f) => n + f.kept.length, 0)} (${found.filter((f) => f.kept.length > 0).map((f) => `${f.part} ${f.kept.length}`).join(', ') || 'none'})`;
 
 describe('the flash frames the draw can make, by discovery', () => {
@@ -207,7 +197,8 @@ describe('the walk on a tree with a makeable flash frame in it', () => {
       put('assets-src/out/part.json', JSON.stringify({ part: 'out', frames: frames(['move-1']) }));
       put(`assets-src/out/${FLASH.prefix}move-1.png`, shape);
       // a part not yet out
-      const later = Object.keys(NOT_YET)[0]!;
+      // (a made list of one: the game's own list is empty today)
+      const later = 'later', listed = { [later]: 'a made case: a part not yet out' };
       put(`assets-src/${later}/part.json`, JSON.stringify({ part: later, frames: frames(['move-1', `${FLASH.prefix}move-1`]) }));
       put(`assets-src/${later}/move-1.png`, key);
       put(`assets-src/${later}/${FLASH.prefix}move-1.png`, shape);
@@ -218,21 +209,23 @@ describe('the walk on a tree with a makeable flash frame in it', () => {
       } }));
       put('public/assets/whole/pack.json', JSON.stringify({ frames: { [`in/${FLASH.prefix}whole`]: { sheet: 0 } } }));
 
-      const source = walkSource(root);
+      const source = walkSource(root, listed);
       expect(source.map((f) => [f.part, f.makeable, f.kept])).toEqual([
         [later, [`${FLASH.prefix}move-1`], []],
         ['in', [`${FLASH.prefix}move-1`], [`${FLASH.prefix}head-move-1`, `${FLASH.prefix}frost-1`]],
       ].sort((a, b) => (a[0] as string).localeCompare(b[0] as string)));
-      expect(faults(source)).toHaveLength(1);
-      expect(faults(source)[0]).toContain('assets-src/in/part.json');
+      expect(faults(source, listed)).toHaveLength(1);
+      expect(faults(source, listed)[0]).toContain('assets-src/in/part.json');
+      // and without the list the part not yet out is a fault too
+      expect(faults(source, {})).toHaveLength(2);
 
       const packs = walkPacks(root);
       expect(packs.map((f) => [f.at, f.part, f.makeable, f.kept])).toEqual([
         ['public/assets/p', later, [`${FLASH.prefix}move-1`], []],
         ['public/assets/p', 'in', [`${FLASH.prefix}move-1`], [`${FLASH.prefix}head-move-1`, `${FLASH.prefix}frost-1`]],
       ].sort((a, b) => (a[1] as string).localeCompare(b[1] as string)));
-      expect(faults(packs)).toHaveLength(1);
-      expect(faults(packs)[0]).toContain('public/assets/p: in');
+      expect(faults(packs, listed)).toHaveLength(1);
+      expect(faults(packs, listed)[0]).toContain('public/assets/p: in');
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

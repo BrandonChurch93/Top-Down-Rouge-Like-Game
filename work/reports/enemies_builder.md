@@ -1,5 +1,193 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 11:47 AM MT (clock read). D T53: the shots' mouth and way flown; the Sprint bodies of lands 2 to 8; a map's wall cuts a blast, a strip and a ring (O32); the veteran's word; a test of mine made whole for addendum 042 (agent/enemies-t53)
+
+THE HAND-IN is this report alone over the code sha 1ed1a89150e58f476df51c68b452f1dd11fc4f40 (main 7e5612b0, T52 as landed, merged in by ca4eb757, a merge and no rebase). No rebase, no force. src/data/MANIFEST.json does
+not move. Five files of src move, all mine: src/sim/enemies/skirmisher.ts, sapper.ts, burrower.ts, landrule.ts
+and src/sim/director/index.ts. No file outside my folders is touched.
+
+ROW 1, Hazard.mouth and Hazard.flown on my shots (the lead, Dec 6, 8:25 AM MT; src/sim/contract/types.ts).
+- RED FIRST c230d21c0: tests/sim/enemies/shot-mouth.test.ts, 14 tests, 10 red without the mend (MEASURED).
+- THE MEND b8fd96ced, skirmisher.ts alone, the one hand of mine that lays a shot that travels (the Single
+  Bolt, an elite's Fan Shot ray by ray, the Venom Toad's glob; shards.ts is the mapper's): at the release
+  `mouth` is a point of its own at the shooter's place and `flown` is nought; on each tick after, `flown`
+  grows by the piece of the tick before, so it is the way from the mouth to the first end of the piece laid
+  on that tick (the place of `prev`); the mouth is never written again. 14 of 14 green (MEASURED).
+- WHAT THE TEST HOLDS, a clause a test: the mouth at the release, a point of its own; flown nought at the
+  release; the same mouth on every tick; flown the way to the piece's first end and never less; on the last
+  tick the reach less the last step; shotStrays of the contract says no hazard strays on any tick; the fan,
+  each ray its own point and its own line; the rays of the tell (marks on the ground) say neither word; a
+  bolt a ridge ends keeps its mouth and stops short; a bolt that lands had said both on every tick; the glob.
+- THE RIDES: TWO JUDGED RIDES' CHECKPOINTS MOVE WITH THIS ROW, and must be made anew by their owner on
+  T53's trial: judged/la1-5-none-seed-20261202-wide.json and judged/la1-5-none-seed-20261202-phone-sideways.json.
+  MEASURED first on a dry merge of T52's second head ccf2bd12 into e6b0bcdf (10:31:27 to 10:40:18 AM, alone):
+  tests/capture/players-ride.test.ts, 2 failed, "28 of 40 checkpoints equal" and "28 of 42"; the other twelve
+  rides of replays/ and judged/ pass; ccf2bd12 alone passes both. The cause, by a bisect of my commits (red
+  from b8fd96ced on, the same words with every later row) and a scratch probe (STATED, no test holds it): only
+  the checkpoints taken while a bolt flies differ (wide: 29 and 31; sideways: 29 to 33), every other is equal
+  and the END IS EQUAL (route, tick, banked gold, run level, kills): the flying hazard carries two more words
+  in the state, no rule moves. I moved no expect and no ride. The earlier measure of this row (b8fd96ced,
+  8:32:10 to 8:50:33 AM, 286 files, 6,353 passed, 0 failed) stood on main fe55e8f6, which holds no judged
+  ride of LA1.5 (the four came with T52; LA1.1 has no Skirmisher): it could not see this.
+
+ROW 2, the Sprint bodies of lands 2 to 8 (the same mail). The row names no clause.
+- PICK (marked in the file's head): the only bodies of the rosters that say Sprint are the Plunderers
+  ("Run speed (Sprint bursts when chased)", game-plan/ENEMIES-rosters.md l.115, l.227, l.339, l.789), and
+  plunderer.test.ts asks the burst of LA1's Camp Looter alone; the row is read as those rules held on the
+  later lands' bodies. Asked of the lead at 9:18 AM MT; his YES at 9:19 AM ("that is what I meant").
+- f26a2e4f1, tests/sim/enemies/plunderer-lands.test.ts, 22 tests, no file of src moved: the bodies are found
+  by the roster's note, none by a typed name (the print: "of 8 lands, after LA1: LA2 Relic Stag (1.4x, first
+  met level 6); LA3 Sunken Peddler (1x, ...); LA7 Gilded Hob (1x, ...); none in LA4, LA5, LA6, LA8"). Of each:
+  it sprints faster than it runs and strides as the first land's body whatever its size; a fresh body bursts
+  before it kicks, kicks in its rest, only runs to the rest's end and bursts on the tick it is over; no burst
+  for a rider beyond the reach, a burst on the tick he is within it; the tougher tier's rest on the level it
+  is first met; frozen in its burst and in its rest it rides on as its never-frozen twin; and in the module
+  itself its longest step of the burst is longer than any after it and the kick's tell comes after the burst.
+- GREEN AS BUILT: no rule was found broken, so there is no mend. Its teeth, MEASURED by a probe edit put
+  back (the burst's gait made a Run in plunderer.ts): 6 of 22 red.
+- STATED by the test's print, not held as a number by an expect: in the module each of the three bursts at
+  4.40 L/s and runs at 3.20 L/s after it; the kick's tell on tick 43 where the burst is 42 ticks.
+- SEEN, not a fault of this row, STATED by reading the data: tier2_from_level is 6 and every Plunderer is
+  first met on level 6, so from the level it is first met a Plunderer rests the tougher tier's 2.4 s and the
+  data's 2.8 s plays only where one is laid on an earlier level. Whether a ride lays one there is UNKNOWN.
+
+ROW 3, O32, its open part: a map's wall cuts a blast, a strip and a ring (the lead's order of 9:34 AM MT and
+his YES of 9:37 AM; named to him before the build). Each red first.
+- THE SAPPER (ENEMIES-behaviours.md l.283, "Solid walls stop the hit; clip the shown disk at the wall";
+  l.292; l.305). RED 4410f40e3: tests/sim/enemies/sapper-walls.test.ts, 19 tests, 11 red. MEND f11459a5f,
+  sapper.ts: the Lit Fuse's circle, the Deep Fuse's core and ring and the Dead Fuse's pop carry the
+  contract's key `Hazard.clip` 'walls', so the rider's step, his way out and the scene's picture are cut by
+  the contract's one reading; blastBodies strikes no body, the boss's too, whose middle is cut from the
+  blast's middle (clipWalls, cutFrom), so a Sapper behind a wall is not chained. 19 of 19 (MEASURED).
+- THE BURROWER (l.467, "If terrain blocks the strip, clip it before the tell"; l.478). RED 315f7586b:
+  tests/sim/enemies/burrower-walls.test.ts, 26 tests, 13 red. MEND e0c24236b, burrower.ts: the contract's
+  key cuts nothing on a capsule or a box, so the hand shortens the strip: stripSpan asks the strip's middle
+  line from the seam, ahead and behind, of the same walls; what hurts (the capsule) and what is painted (the
+  box) end at the wall's near face; a strip shorter than it is wide hurts as the circle that lies in it; a
+  strip cut to nothing (a seam in a wall) is the harmless emergence, its two tests added with the mend and
+  red without the clause (MEASURED by a probe edit put back). 28 of 28. With no wall the strip is bit for
+  bit the old one (the old expression is kept on that branch; burrower.test.ts green as it stood).
+- THE RINGS LEFT ON THE GROUND (l.266 the Venom Toad's pool, "clipped against solid terrain"; l.551 Lingering
+  Bile, "clipped by solids"; l.586 Cinder Fall, "clipped for terrain before warning"). RED (5 of 5), then
+  the MEND 52215cfcc, skirmisher.ts and landrule.ts: each ring carries the key. The three older PICKs that
+  said "lay the clipped shape when the contract holds one" are rewritten to name the key (no new PICK there).
+- PICKS of the row, each marked: "terrain" and "Solid walls" name no class of a solid, so the solids are the
+  contract's own (clipWalls: a map's wall, a gate as the wall; no prop, pillar or barrier: l.25, "marks ...
+  pass over them") (sapper.ts, burrower.ts, skirmisher.ts); a body is behind a wall by its middle, as the
+  rider's place is read (sapper.ts); the strip is asked on its middle line and cut square (burrower.ts).
+- NOT IN IT: the Briar Snag (l.540, "clipped to dry playable floor"): a snag whose disk meets a solid is
+  still not laid at all (landrule.ts, onFloor; its PICK stands). A Sand Ridge (a barrier) cuts none of these.
+- THE RIDES: every key is absent where it was absent on a level with none of these bodies; MEASURED on
+  52215cfcc, alone but for one mail's clock read, 9:50:56 to 10:09:21 AM: the quick list, the stored rides'
+  readers and the neighbours that read these hazards (tests/sim/boss clear-marks, warlord-la6, bombardier-la7,
+  lords/lane-marks, lane-marks-late, m9-early, warden-cards, hit-from; tests/sim/weapons made_7a, 7b, 7c;
+  tests/world/marks/fuse; tests/scenes/level neutral-hazard, sapper-blast, enemy-source-hit): 305 files,
+  6,600 passed, 0 failed, 1 skipped, 1 todo (not mine); walls-ride 34 of 34 checkpoints equal. That measure
+  stood before T52 landed. On T52's rides (the measure at the foot): rows 3 and 4 move no ride of replays/ or
+  judged/ beyond row 1's two (the bisect of 10:42 AM: the same two reds, the same words, at each of my
+  commits from b8fd96ced to 24155e83a).
+
+ROW 4, the veteran's word (the lead's question of 9:58 AM MT, my YES of 10:00 AM; O450, O651).
+- RED: tests/sim/director/veteran-word.test.ts, 9 tests, 8 red. MEND 24155e83a, src/sim/director/index.ts,
+  arriveElite: `eliteArrived` carries `veteran: true` for a named body of the slots (E1, E2) on a level from
+  the data's `elite_veteran_from_level` on (ENEMIES-elites.md l.24; events.ts, V5), and no key at all else.
+  The test asks every slot of levels 1, the one before, that one and the last of every land, and that the
+  elites' own hand (elites/play.ts, veteranAt, read only) says the same of the level. 9 of 9 (MEASURED).
+- tests/sound/owed.test.ts is green as it stands with it: no line of tests/sound/owed.json falls, so the
+  sounds' tool wrote nothing (MEASURED: owed, pairing, contract3 green beside it).
+- A RIDE'S WORDS: an elite's arrival on a level from 6 on now says one key more in its event; no state
+  moves. Whether a judged ride of such a level stores its events is UNKNOWN to me (not my files).
+
+ROW 5, O33, a comment alone (e6b0bcdff): the Skirmisher's head said three things of the pool were not built
+that are (the way out at the ring's lock, the boundary's clearing, and now the clip). What is left of the
+row, STATED by reading: "A regular reveal teaches one pool before mixing it with other announced attacks"
+(l.272) is held of the Skirmisher's own attacks (toad.test.ts, the pool holds the lesson's one place); no
+rule holds another role's attack back in a Toad's lesson. QUESTION with my pick below.
+
+ROW 6, a test of mine made whole for the lead's addendum 042 (the rider's builder's mail of 11:07 AM MT; the
+lead's word of 11:16 AM). 1ed1a8915, tests/sim/enemies/hazard-ended.test.ts alone, no file of src: "the real
+loop and the real rider: a bolt that lands on the standing knight says a hit" rides the level past
+ticks(teach_ride_caption_s) before the Crossbowman is born, and asks that the knight stood where he stood.
+- MEASURED: on a dry merge of agent/rider-field-042 2639947f into ca4eb757 the test as it stood is RED
+  (1 failed, 9 passed: hazardEnded says hit false); with the cure GREEN there (10 of 10) and on this branch
+  alone (10 of 10).
+- MY PICK of the two ways, with its reason (the lead: the steer unless I have a reason for the other): the
+  test's own name and its expect are of a knight who STANDS; a step of steer moves him and turns him before
+  the bolt is aimed, the wait moves nothing (the director is a stub, no body is in play, his place is asked
+  equal after it). To undo: one line, a steered step in its place.
+
+THE WALLS' STORED RIDE UNDER A BARE OVERLAY OF THE VIEW (ruled by the lead at 10:33 AM: no fault, named here,
+no expect moved). With field_zoom_start laid to 1.00 over src/data/settings.json alone (MANIFEST not moved)
+tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays equal
+at every checkpoint and at its end", is red: "0 of 40 checkpoints equal, the end NOT equal". The ride is of
+the 0.75 data set; the loop refuses a ride of another data set by MANIFEST's dataSetHash
+(src/capture/game-interface.ts l.230), which a bare overlay leaves as it was, so the ride is played and not
+refused. MEASURED the same on T52's head ccf2bd12 with none of my rows (10:30 AM); at 0.75, 40 of 40.
+
+THE TOUGHER TIER, facts given to the lead at 10:30 AM (MEASURED on main fe55e8f6 by a scratch probe never
+committed; no test holds them, so STATED here): on LA1.5 against LA1.6 health and damage move by the level
+step alone (level_hp_step 0.09, x 1.0662; level_dmg_step 0.03, x 1.0268), XP is equal; tier2_hp, tier2_dmg,
+tier2_xp and tier_first_beat_s are read by no rule; a tougher level changes the cards' `tougher_` measures
+and the Ogre-Knight's arc alone. Ruled 10:33 AM: the pick stands, nothing is built until the planner's word.
+
+MEASURED, ALONE on 1ed1a89150e58f476df51c68b452f1dd11fc4f40 (one script, the four runs one after another,
+nothing beside them on this machine; the worktree clean but for the 1.00 overlay of the second run):
+- tsc --noEmit: 0.
+- tests/sim/enemies and tests/sim/director at 0.75 (the data as it stands), 11:16:00 to 11:26:07 AM:
+  208 files, 5,839 passed, 0 failed, 1 skipped; "WALLS: replays/la1-1-death.json: 40 of 40 checkpoints
+  equal, the end equal". (The folder holds the elites' and the mapper's tests too.)
+- the same at 1.00 (the bare overlay), 11:26:07 to 11:36:59 AM: 208 files, 5,836 passed, 1 FAILED, 1 skipped:
+  the walls' stored ride, the overlay's own red named above, word for word. Nothing else.
+- the quick list outside my folders, the stored rides' readers and the neighbours that read my hazards, at
+  0.75, 11:36:59 to 11:46:12 AM (tests/sim/contract, engine-math, no-clock, data/land-rule-targets, sound
+  glamour, owed, pairing, ticks, contract3; sim/integration/stored-rides, capture/players-ride, ui/ride-list,
+  ui/words-made, scenes/level marks-under-rider, shot-flight, shot-mouth-word, neutral-hazard, sapper-blast,
+  enemy-source-hit; bots/lane-ride; sim/boss clear-marks, warlord-la6, bombardier-la7, lords/lane-marks,
+  lane-marks-late, m9-early, warden-cards, hit-from; sim/weapons made_7a, 7b, 7c; world/marks/fuse):
+  107 files, 854 passed, 2 FAILED, 1 todo (not mine). THE TWO, word for word, both of row 1 and both ruled
+  by the lead at 10:47 AM (made anew by the capture builder on T53's trial):
+  "judged/la1-5-none-seed-20261202-phone-sideways.json passes the guard, played whole": "plays again otherwise
+  than its checkpoints: 28 of 42 checkpoints equal; checkpoint 29 of 42: recorded livePlay at step 11432
+  (world tick 11312) hash f28042e0706d7dfe, played livePlay at step 11432 (world tick 11312) hash
+  0445848773261cec";
+  "judged/la1-5-none-seed-20261202-wide.json passes the guard, played whole": "plays again otherwise than
+  its checkpoints: 28 of 40 checkpoints equal; checkpoint 29 of 40: recorded livePlay at step 11193 (world
+  tick 11073) hash 7cf3b9787892c189, played livePlay at step 11193 (world tick 11073) hash 2bcce8b147b00372".
+  The four rides of replays/ and the other eight of judged/ pass.
+- npm run build, 11:46:12 to 11:46:35 AM: exit 0.
+- About 0.5 hours of whole runs on this sha.
+
+NOT RUN, by name: the whole npm test; the whole page check and any reader of a built page; the neighbours'
+list at 1.00; the folders tests/sim/weapons, tests/sim/boss, tests/sim/rider, tests/sound, tests/ui,
+tests/scenes, tests/bots beyond the files named above; npm run replay; no still and no film was made; the
+tree with addendum 042 merged beyond the one file of row 6; the Burrower's and the Toad's clip on a real
+ride of a walled level of their lands (the beds alone hold them).
+
+WHAT MOVES: src/data/MANIFEST.json does NOT move. No ride of replays/ moves. Two judged rides must be made
+anew (row 1, above). LANDS WITH: those two rides made anew, and nothing else; it waits on no other seat.
+OUTSIDE MY FOLDERS: nothing touched, no lend used.
+
+PICKS: 187 marked in 24 files of src/sim/enemies and src/sim/director that are mine (182 before; +2
+sapper.ts, +2 burrower.ts, +1 skirmisher.ts), 1 in tests/sim/enemies/plunderer-lands.test.ts, and the pick
+of row 6 in tests/sim/enemies/hazard-ended.test.ts's comment and here.
+
+NOT DONE: the Briar Snag's clip (row 3); "when the safe gap remains" of the pool (skirmisher.ts l.103); the
+tougher form's first showing (tier_first_beat_s), by the lead's word; O34, O42, O430's rest, O481's rest,
+O1380, O706, O1164, O1035, O878, the pipeline's stand-ins, a still of the spark; the four time-limit reds of
+4a6bf27d were never run again alone.
+
+QUESTIONS, each with my pick:
+1. O33, l.272, "A regular reveal teaches one pool before mixing it with other announced attacks": my pick is
+   that it is held as built (of the Skirmisher's own attacks) and no rule holding other roles' attacks back
+   in a Toad's lesson is built unless you rule it.
+2. UNKNOWN to me: whether a judged ride of a level from 6 on stores its events; if one does, the new key
+   `veteran` of eliteArrived shows there (no state moves). My pick: nothing to do until such a ride exists.
+
+SLIPS OF MINE, said plainly: the one line naming O32 was stamped "9:40 AM MT" with no clock read (the clock
+stood at 9:35:51); the run of 9:50:56 to 10:09:21 AM had one clock read and one mail beside it; the measure
+of row 1 on b8fd96ced said "no stored ride's hash moves" of a main that held no ride with a Skirmisher: it
+was true of what it ran and blind to the rides T52 brought.
+
 ## Dec 6, 2026, 8:24 AM MT (clock read). D T52, the Pack Flankers weighed (agent/enemies-t52)
 
 THE HAND-IN is this report alone over 850408fe19b1c4e4b548e5151073ea8a0eb853de (the test) over

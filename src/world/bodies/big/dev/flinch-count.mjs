@@ -15,8 +15,8 @@
 // stepped in the rules, and on every step a fight stands the moment of the fight's body is made AS THE SCENE
 // MAKES ITS ITEM (src/scenes/level/model.ts: `speed` the length of Enemy.vel; `state` the fight's pose, else
 // Enemy.act.state; `stateSince`, `until`, `card` of Enemy.act; `hitAt` the tick of its last `enemyHit` no guard
-// halved; `since` its onScreenTick; open by the fight; with --keys also `first`, which the dev page's record says
-// and the game's scene does not: it moves a tell's keys alone) and handed to the body's own code (BigBody.poseAt, or
+// halved; `since` its onScreenTick; open by the fight; `held` its bit of a stun, stunUntil past the tick; no
+// `first`: the scene says none and the dev page hands none on since Dec 6, 2026) and handed to the body's own code (BigBody.poseAt, or
 // bigPoseAt of its clips: the call its painter makes). Counted, by the word of the fight's pose:
 //   - the steps; those with a speed of 0; those in which the rules hold the body (Enemy.stunUntil above the tick:
 //     a Freeze or a stun);
@@ -44,6 +44,12 @@ if (KEYS !== null && RIDES.length !== 1) throw new Error('--keys holds ONE ride 
 // (0 up to 1 at play); `still.mjs --keys` draws every step at the share 1, so the record is held at 1.
 const SHARE = a.share !== undefined ? Number(a.share) : KEYS !== null ? 1 : 0;
 if (!(SHARE >= 0 && SHARE <= 1)) throw new Error('--share is 0 to 1');
+// `--free`: the moment says no hold (the bodies' code as it was before a held giant held his key), to count what
+// that code named. Without it the moment says the hold as the scene's item does (its bit of a stun: stunUntil
+// past the tick), and the painter's default moment reads it (big.ts, bigMomentOf with FLAG.stunned).
+const FREE = a.free !== undefined && a.free !== false;
+// A second share of the tick, at which a held step's key is asked again: a held body shows one key at every share.
+const SECOND_SHARE = 3 / 4;
 /** A key's clip: its name less its number. */
 const clipOf = (frame) => { const cut = frame.lastIndexOf('-'); return cut > 0 && /^\d+$/.test(frame.slice(cut + 1)) ? frame.slice(0, cut) : frame; };
 
@@ -132,16 +138,25 @@ try {
       const speed = Math.hypot(e.vel.x, e.vel.y);
       const m = {
         id: e.id, state: typeof word === 'string' ? word : undefined, until: act && typeof act.until === 'number' ? act.until : undefined,
-        card: act && typeof act.card === 'string' ? act.card : undefined, first: KEYS !== null && (fight.own?.loop ?? 0) === 0 && fight.own?.rose !== true, stateSince: act && typeof act.since === 'number' ? act.since : undefined,
+        card: act && typeof act.card === 'string' ? act.card : undefined, first: false, stateSince: act && typeof act.since === 'number' ? act.since : undefined,
         run: undefined, since: cur.since, hitAt: hitAt.get(e.id), speed, deadAt: undefined, open: fight.open === true, picture: undefined,
       };
-      const pose = poseOf(cur.body, m, now + SHARE);
       const stunned = e.stunUntil > now;
+      m.held = stunned && !FREE;
+      const pose = poseOf(cur.body, m, now + SHARE);
       const room = Math.hypot(st.rider.pos.x - e.pos.x, st.rider.pos.y - e.pos.y) - (e.radius + riderR), meets = room <= 0;
-      const w = (cur.words[word ?? '(no word)'] ??= { steps: 0, stood: 0, held: 0, flinch: 0, flinchHeld: 0, flinchMeetsTheRider: 0, flinchNeither: 0, flinchWhileMoving: 0, flinchKeys: {}, firstFlinchSteps: [] });
+      const w = (cur.words[word ?? '(no word)'] ??= { steps: 0, stood: 0, held: 0, heldKeyChanges: 0, heldKeyShakes: 0, flinch: 0, flinchHeld: 0, flinchMeetsTheRider: 0, flinchNeither: 0, flinchWhileMoving: 0, flinchKeys: {}, firstFlinchSteps: [] });
       w.steps += 1;
       if (speed <= 0) w.stood += 1;
-      if (stunned) w.held += 1;
+      const shown = pose.over ? `${pose.frame} + ${pose.over.frame}` : pose.frame;
+      if (stunned) {
+        w.held += 1;
+        // the key moved on from the held step before it (same word), or is another at a later share of this tick
+        if (cur.heldBefore !== undefined && cur.heldBefore.word === word && cur.heldBefore.step === s - 1 && cur.heldBefore.key !== shown) w.heldKeyChanges += 1;
+        const later = poseOf(cur.body, m, now + SECOND_SHARE);
+        if ((later.over ? `${later.frame} + ${later.over.frame}` : later.frame) !== shown) w.heldKeyShakes += 1;
+        cur.heldBefore = { word, step: s, key: shown };
+      }
       if (clipOf(pose.frame) === 'flinch') {
         w.flinch += 1;
         w.flinchKeys[pose.frame] = (w.flinchKeys[pose.frame] ?? 0) + 1;
@@ -167,7 +182,7 @@ try {
       const total = Object.values(f.words).reduce((n, w) => n + w.flinch, 0);
       console.log(`  ${f.look} (steps ${f.fromStep} to ${f.toStep}): a flinch key named in ${total} steps alive`);
       for (const [word, w] of Object.entries(f.words)) {
-        console.log(`    ${word}: ${w.steps} steps; speed 0 in ${w.stood}; held by the rules in ${w.held}; a flinch key in ${w.flinch}${w.flinch ? ` (${Object.entries(w.flinchKeys).map(([k, n]) => `${k} ${n}`).join(', ')}; held ${w.flinchHeld}; meeting the rider's body ${w.flinchMeetsTheRider}; standing, neither ${w.flinchNeither}; MOVING ${w.flinchWhileMoving}; first at steps ${w.firstFlinchSteps.join(', ')}${w.firstNeither ? `; the first standing, neither: step ${w.firstNeither.step}, ${w.firstNeither.roomToTheRiderL.toFixed(3)} L of room to the rider's body, ${w.firstNeither.fromTheRingsMiddleL === null ? 'no ring' : `${w.firstNeither.fromTheRingsMiddleL.toFixed(3)} L from the ring's middle`}` : ''})` : ''}`);
+        console.log(`    ${word}: ${w.steps} steps; speed 0 in ${w.stood}; held by the rules in ${w.held}${w.held ? ` (the key changed from the held step before in ${w.heldKeyChanges}, is another at the share ${SECOND_SHARE} in ${w.heldKeyShakes})` : ''}; a flinch key in ${w.flinch}${w.flinch ? ` (${Object.entries(w.flinchKeys).map(([k, n]) => `${k} ${n}`).join(', ')}; held ${w.flinchHeld}; meeting the rider's body ${w.flinchMeetsTheRider}; standing, neither ${w.flinchNeither}; MOVING ${w.flinchWhileMoving}; first at steps ${w.firstFlinchSteps.join(', ')}${w.firstNeither ? `; the first standing, neither: step ${w.firstNeither.step}, ${w.firstNeither.roomToTheRiderL.toFixed(3)} L of room to the rider's body, ${w.firstNeither.fromTheRingsMiddleL === null ? 'no ring' : `${w.firstNeither.fromTheRingsMiddleL.toFixed(3)} L from the ring's middle`}` : ''})` : ''}`);
       }
       console.log(f.died === null ? '    the dying: it did not die in this ride' : `    the dying: died at tick ${f.died.tick}, its last hit ${f.died.lastHitTicksBefore === null ? 'none' : `${f.died.lastHitTicksBefore} ticks before`}; the hitstop's ${f.dying.ticks} ticks name ${Object.entries(f.dying.keys).map(([k, n]) => `${k} ${n}`).join(', ')}: a flinch key in ${f.dying.flinch}`);
     }
@@ -177,6 +192,6 @@ try {
   await rules.close();
 }
 mkdirSync(dirname(at(OUT)), { recursive: true });
-writeFileSync(at(OUT), JSON.stringify({ made: 'src/world/bodies/big/dev/flinch-count.mjs', share: SHARE, rides: all }, null, 1));
+writeFileSync(at(OUT), JSON.stringify({ made: 'src/world/bodies/big/dev/flinch-count.mjs', share: SHARE, free: FREE, rides: all }, null, 1));
 console.log(`flinch count: written ${OUT}`);
 if (failed) process.exitCode = 1;

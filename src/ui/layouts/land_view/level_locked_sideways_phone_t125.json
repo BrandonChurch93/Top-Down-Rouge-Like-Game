@@ -1032,7 +1032,10 @@
    "icon_h": 19.0,
    "gap": 4.0,
    "icon_color": "#f6c95a",
-   "text_key": "menu.land.level_lock"
+   "text_key": "menu.land.level_lock",
+   "vars": {
+    "level": 4
+   }
   },
   {
    "name": "locked level padlock",

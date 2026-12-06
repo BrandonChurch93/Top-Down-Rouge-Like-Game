@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 20. TWO, not built by by-code rows not judged final alone: 25 (hud, found_banner, land_rules, boss_bar, level_up, banish_confirm, chest, evolve_fuse_choice, evolution, fusion, pause, leave_prompt, end_run_confirm, restart_confirm, post_revive, controller_lost, defeat, title, resume_panel, settings, save_notices, codex_armoury, codex_achievements, credits, kit_swatch); the rows: bar.fill.cyan (not judged) 595 pieces, bar.fill.gold (not judged) 394 pieces, bar.fill.red (no status) 820 pieces, bar.fill.steel (not judged) 12 pieces, button.tool.spent (not judged) 48 pieces, icon.arrow (no status) 69 pieces, icon.plus (no status) 45 pieces. THREE, not built otherwise: 2 (teach_captions: 12 pieces no row draws; app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3411 carried files, 135378 pieces listed, 133300 laid painted; 2066 drawn by code by rows of the register not judged final (by_code), 12 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3411 carried files, 135346 pieces listed, 133268 laid painted; 2066 drawn by code by rows of the register not judged final (by_code), 12 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | boss_bar | 120 | 4884 of 5076 | 192 | 0 | 192 of 5076 listed pieces are not painted pieces | bar.fill.red, by code, no status: 132; bar.fill.cyan, by code, not judged: 36; bar.fill.gold, by code, not judged: 12; bar.fill.steel, by code, not judged: 12 |
 | level_up | 96 | 9006 of 9200 | 194 | 0 | 194 of 9200 listed pieces are not painted pieces | bar.fill.red, by code, no status: 91; bar.fill.cyan, by code, not judged: 67; button.tool.spent (disabled), by code, not judged: 36 |
 | banish_confirm | 24 | 2230 of 2268 | 38 | 0 | 38 of 2268 listed pieces are not painted pieces | bar.fill.red, by code, no status: 22; bar.fill.cyan, by code, not judged: 16 |
-| chest | 144 | 6469 of 6743 | 274 | 0 | 274 of 6743 listed pieces are not painted pieces | bar.fill.cyan, by code, not judged: 131; bar.fill.red, by code, no status: 131; button.tool.spent (disabled), by code, not judged: 12 |
+| chest | 144 | 6437 of 6711 | 274 | 0 | 274 of 6711 listed pieces are not painted pieces | bar.fill.cyan, by code, not judged: 131; bar.fill.red, by code, no status: 131; button.tool.spent (disabled), by code, not judged: 12 |
 | evolve_fuse_choice | 36 | 1195 of 1258 | 63 | 0 | 63 of 1258 listed pieces are not painted pieces | bar.fill.red, by code, no status: 36; bar.fill.cyan, by code, not judged: 27 |
 | evolution | 48 | 2732 of 2828 | 96 | 0 | 96 of 2828 listed pieces are not painted pieces | bar.fill.cyan, by code, not judged: 48; bar.fill.red, by code, no status: 48 |
 | fusion | 48 | 3277 of 3373 | 96 | 0 | 96 of 3373 listed pieces are not painted pieces | bar.fill.cyan, by code, not judged: 48; bar.fill.red, by code, no status: 48 |

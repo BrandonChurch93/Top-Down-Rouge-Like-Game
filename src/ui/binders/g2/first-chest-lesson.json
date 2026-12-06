@@ -1,0 +1,728 @@
+{
+ "_note": "The plate of the first chest's lesson as the planning composed it, and the box of Skip it stands over, for each family and Text size (kit/addenda/030-the-chests-show.md, rule 13). Written by src/ui/carry-first-chest-lesson.mjs from the files named, each with its sha256; read by src/ui/binders/g2/first-chest-lesson.ts. Not written by hand.",
+ "source": "research/round7/compose/layouts/teach_captions",
+ "moment": "teach_first_chest_reveal",
+ "plates": [
+  {
+   "file": "teach_first_chest_reveal_computer.json",
+   "sha256": "adc9623bad59379a5bf0878f1acc3739794a20375cdf08eab573a7ebe10d17e9",
+   "shape": "computer",
+   "text_scale": 1,
+   "skip": [
+    48,
+    956,
+    182.5,
+    76
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     48,
+     856,
+     400,
+     89
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       8,
+       40,
+       8.5,
+       8.5
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       383,
+       40,
+       8.5,
+       8.5
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       33,
+       0,
+       334,
+       89
+      ],
+      "style": "small_bold",
+      "size": 30,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_computer_t125.json",
+   "sha256": "1413846dbbd78118c42691881f3b9aa04557d370b6c35bde675548cdca165aa8",
+   "shape": "computer",
+   "text_scale": 1.25,
+   "skip": [
+    48,
+    956,
+    182.5,
+    76
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     48,
+     838,
+     493,
+     107
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       8,
+       49,
+       8.5,
+       8.5
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       476,
+       49,
+       8.5,
+       8.5
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       38,
+       0,
+       417,
+       107
+      ],
+      "style": "small_bold",
+      "size": 30,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_computer_t150.json",
+   "sha256": "74d166586f06167b65fd7bc21b0f17998bafbd264a64409ebc27b84a5f439265",
+   "shape": "computer",
+   "text_scale": 1.5,
+   "skip": [
+    48,
+    956,
+    182.5,
+    76
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     48,
+     820,
+     586,
+     125
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       8,
+       58,
+       8.5,
+       8.5
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       569,
+       58,
+       8.5,
+       8.5
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       43,
+       0,
+       500,
+       125
+      ],
+      "style": "small_bold",
+      "size": 30,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_ipad.json",
+   "sha256": "631b3a43eda57c6a545c71fb0375153dbebe6aef51800b7e26b31af01a52ceab",
+   "shape": "ipad",
+   "text_scale": 1,
+   "skip": [
+    24,
+    665,
+    153.5,
+    64
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     24,
+     597,
+     270,
+     60
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       6,
+       27,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       258,
+       27,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       23.5,
+       0,
+       223,
+       60
+      ],
+      "style": "small_bold",
+      "size": 20,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_ipad_t125.json",
+   "sha256": "8d944bd0cb524216b7c7bcbc7f7ebd985fb7a10e90aeaddc5124f5c144be22a6",
+   "shape": "ipad",
+   "text_scale": 1.25,
+   "skip": [
+    24,
+    665,
+    153.5,
+    64
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     24,
+     585,
+     332,
+     72
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       6,
+       33,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       320,
+       33,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       27,
+       0,
+       278,
+       72
+      ],
+      "style": "small_bold",
+      "size": 20,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_ipad_t150.json",
+   "sha256": "bb26a567c52f8aa66c486dd261ec843273bfde64fc412e7a9ce53ac4f7d04adf",
+   "shape": "ipad",
+   "text_scale": 1.5,
+   "skip": [
+    24,
+    665,
+    153.5,
+    64
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     24,
+     573,
+     363,
+     84
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       6,
+       39,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       351,
+       39,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       14.5,
+       0,
+       334,
+       84
+      ],
+      "style": "small_bold",
+      "size": 20,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ],
+    "note": "STUD AIR: with the stud a capital's height from the words this plate would take a line more (or lose its lead's size); the stud stands as near as before stamp 24 (the cure is a wider plate)"
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_upright_phone.json",
+   "sha256": "3c2c6843421952c8ab2ae31becd6c19b7503b715fe0588ef01cfb160a811420b",
+   "shape": "upright_phone",
+   "text_scale": 1,
+   "skip": [
+    16,
+    750,
+    125,
+    52
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     16,
+     691.5,
+     221,
+     50.5
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       6,
+       22.5,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       209,
+       22.5,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       21.5,
+       0,
+       178,
+       50.5
+      ],
+      "style": "small_bold",
+      "size": 16,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_upright_phone_t125.json",
+   "sha256": "542de88c097bd5a6b81c4f3d2881d7b50b53bdb3df133c5afe4d228b692fe3fb",
+   "shape": "upright_phone",
+   "text_scale": 1.25,
+   "skip": [
+    16,
+    750,
+    125,
+    52
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     16,
+     682,
+     270,
+     60
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       6,
+       27,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       258,
+       27,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       23.5,
+       0,
+       223,
+       60
+      ],
+      "style": "small_bold",
+      "size": 16,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_upright_phone_t150.json",
+   "sha256": "d2165413207cbcf61e6aa84550b5fca05824c1d5c8484ea6dd49b9a95eef041f",
+   "shape": "upright_phone",
+   "text_scale": 1.5,
+   "skip": [
+    16,
+    750,
+    125,
+    52
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     16,
+     672,
+     319,
+     70
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       6,
+       32,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       307,
+       32,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       26,
+       0,
+       267,
+       70
+      ],
+      "style": "small_bold",
+      "size": 16,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_sideways_phone.json",
+   "sha256": "13ad1fc45b86d4739219c85dbf551694b8bc96a6dd63dcdfd82fe167c1ba23ca",
+   "shape": "sideways_phone",
+   "text_scale": 1,
+   "skip": [
+    59,
+    317,
+    125,
+    52
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     59,
+     258.5,
+     221,
+     50.5
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       6,
+       22.5,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       209,
+       22.5,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       21.5,
+       0,
+       178,
+       50.5
+      ],
+      "style": "small_bold",
+      "size": 16,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_sideways_phone_t125.json",
+   "sha256": "4dd1fd55fddf8b8423d3530b0a54edf9d4e1ef365db92450932822d0fb9fe652",
+   "shape": "sideways_phone",
+   "text_scale": 1.25,
+   "skip": [
+    59,
+    317,
+    125,
+    52
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     59,
+     249,
+     270,
+     60
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       6,
+       27,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       258,
+       27,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       23.5,
+       0,
+       223,
+       60
+      ],
+      "style": "small_bold",
+      "size": 16,
+      "scales": true,
+      "lines": 2,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  },
+  {
+   "file": "teach_first_chest_reveal_sideways_phone_t150.json",
+   "sha256": "e35fbc5bb41afe0d36a13370e0235b0a6940a68711bda2e9f40e8908688477e7",
+   "shape": "sideways_phone",
+   "text_scale": 1.5,
+   "skip": [
+    59,
+    317,
+    125,
+    52
+   ],
+   "plate": {
+    "name": "lesson run.teach.first_chest",
+    "box": [
+     59,
+     181.5,
+     209,
+     127.5
+    ],
+    "part": "plate.lesson",
+    "role": "read",
+    "children": [
+     {
+      "name": "lesson run.teach.first_chest stud 1",
+      "box": [
+       6,
+       60.5,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest stud 2",
+      "box": [
+       197,
+       60.5,
+       6,
+       6
+      ],
+      "part": "plate.lesson.stud"
+     },
+     {
+      "name": "lesson run.teach.first_chest words",
+      "box": [
+       25.5,
+       0,
+       158,
+       127.5
+      ],
+      "style": "small_bold",
+      "size": 16,
+      "scales": true,
+      "lines": 4,
+      "break": "sentence",
+      "text_key": "run.teach.first_chest"
+     }
+    ]
+   }
+  }
+ ]
+}

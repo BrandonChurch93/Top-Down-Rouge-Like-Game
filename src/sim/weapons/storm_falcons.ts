@@ -249,4 +249,7 @@ function tick(f: Fire): void {
   });
 }
 
-export const stormFalcons: WeaponDef = { id: 'storm_falcons', key: 'falcons', prefix: 'w', tick };
+export const stormFalcons: WeaponDef = {
+  id: 'storm_falcons', key: 'falcons', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'extraCount', 'more.quiverHitShare'],
+};
