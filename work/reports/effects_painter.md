@@ -1,5 +1,33 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 2:54 AM MT: RUNE STONES, THE ONE TAKE (the stone seen from above) AND THE SECOND SHEET: the two sizes side by side (NOT a hand-in; no file the game loads moved)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 2:48 AM MT: "(1) YOUR PICK STANDS for the build, red first ... (2) THE ONE TAKE: yes, by my 12:30 AM ruling; logged with model, prompt and bytes; a working picture. ... (4) The two lines for kit/REQUESTS.md: send them yourself to the scene builder and the contract builder; they ride no round before both say yes. (5) Fault 2 (as large as a foe): the hit circle is the rules'. On your next sheet show both side by side: the stone drawn at the hit circle, and at two thirds with the circle shown as the rim of its shadow; I rule on that sheet." 2:51 AM MT: the find of the stones' box is ruled (the weapons helper's row, a later round); the upright phone's first sheet LOOKED AT, "your seven faults are what I see".
+
+THE TAKE (1 made, 1 kept as the working picture): `assets-src/fx-stone/original/t1_stones_above.png`, 1774x887 px, 1,443,519 B, sha256 `106cbfe509c7394b31f7de349b92d81c21af26fd18ee4bb70b0b6f1796c443b1`; `generate_image`, `gpt_image_2_6_flare` named in the call (MEASURED on the file's own block: `gpt-image-2.6-flare`), 16:9, transparent; passed in: the icon's cut `pieces/stone.png` alone; the prompt whole in `original/prompts.json`; made 2:48 AM MT. Cut by `cut_take.py` into `pieces/above-a.png` 675x679 and `pieces/above-b.png` 658x679 (no pixel repainted or scaled). RECIPE.md has the part added; ASSETS.md has its row at the end.
+
+THE SHEETS (assets-src/fx-stone/proof/, made by `sheet_take.py`, laid by script, not by the game):
+- `Dusk Knight - Rune Stones the stone of the take, at the hit circle beside two thirds with the rim, computer at the closer view - main 054cb0ea - 3126x3656.png`, 1,234,995 B.
+- `Dusk Knight - Rune Stones the stone of the take, at the hit circle beside two thirds with the rim, upright phone at the closer view - main 054cb0ea - 2806x2569.png`, 751,707 B.
+
+MEASURED by `sheet_take.py` on the drawn pictures (proof/stone-take-measures.json), at the closer view; each stone at the hit circle and at two thirds, then the largest the game can ask (STATED, by sum):
+- computer 1920x1080: left 55x55 and 37x37, right 56x57 and 37x38, at most 102x102 and 103x106; the rim 55x54 px of 53.3.
+- iPad 2048x1536: left 68x68 and 45x46, right 68x71 and 46x47, at most 125x126 and 126x130; the rim 67x67 px of 65.7.
+- upright phone 1179x2556: left 66x67 and 44x45, right 67x69 and 45x46, at most 123x124 and 124x128; the rim 65x65 px of 64.3.
+- sideways phone 2556x1179: left 66x67 and 44x45, right 67x69 and 45x46, at most 123x124 and 124x128; the rim 65x65 px of 64.3.
+- Every stone as drawn is the size asked within 2 px and at the place asked within 1 px (the script dies otherwise); the largest offset of the left stone at the hit circle: 0.42 px (0 wanted). No picture is drawn larger than its file.
+- Every two stills of a row differ pixel for pixel; every moment differs from the bare still (computer 5,224, 7,948, 8,627, 9,075 px; upright phone 7,579, 11,660, 12,016, 12,211 px).
+
+MY OWN FAULTS AND MY PICK: `assets-src/fx-stone/faults/take.txt`, whole on both sheets. Short: the take can read as a coin and its two stones are near twins, but it holds when turned whole; at the hit circle the stone is still as wide as a foe; at two thirds it reads as a stone, and the rim may read as a mark on the ground; the flash covers the stone on its first tick. MY PICK: two thirds with the rim; second pick the same disc with no line.
+
+THE TWO LINES FOR kit/REQUESTS.md went to the scene builder (2:47 AM) and to the contract builder (2:49 AM). THE CONTRACT BUILDER, 2:54 AM by its mail (its clock read 2:51:16): the rules' contract needs nothing; no new field in the scene's contract, but each of (A) and (B) owes ONE SENTENCE in `src/contracts/world.ts` (the lead's file) before a painter reads it; with the sentences in, yes. The scene builder has not answered yet.
+
+NOT RUN: no vitest, no tsc, no build (no file of src/ or tests/ moved). TAKES: 1 new (36 made as I count from my last count of 35, STATED; kept UNKNOWN in whole, this one kept).
+
+NEXT: the painter red first on the lead's ruling of the size: the stone and its shadow alone until the scene's two answers and the two sentences are in.
+
 ## Dec 6, 2026, 2:46 AM MT: RUNE STONES, THE SHEET OF THE PLAN'S WORDS AND A DRAFT LAID BY SCRIPT (two sheets; NOT a hand-in; no file the game loads moved)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

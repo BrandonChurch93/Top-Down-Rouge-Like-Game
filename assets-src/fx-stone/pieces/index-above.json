@@ -1,0 +1,62 @@
+{
+ "original": "original/t1_stones_above.png",
+ "sha256": "106cbfe509c7394b31f7de349b92d81c21af26fd18ee4bb70b0b6f1796c443b1",
+ "bytes": 1443519,
+ "size": [
+  1774,
+  887
+ ],
+ "specksLeftOutPx": 13,
+ "stones": {
+  "above-a": {
+   "file": "pieces/above-a.png",
+   "box": [
+    105,
+    98,
+    675,
+    679
+   ],
+   "frame": [
+    675,
+    679
+   ],
+   "solidAreaPx": 334756,
+   "roundRadiusPx": 326.43,
+   "middle": [
+    0.5016,
+    0.5018
+   ],
+   "alphaOfTheSolid": {
+    "least": 128,
+    "middle": 253,
+    "most": 255
+   },
+   "sha256": "4a6d61b1c46000a27d4030e391df3860d6725011b202840371efe659bf912de7"
+  },
+  "above-b": {
+   "file": "pieces/above-b.png",
+   "box": [
+    1012,
+    96,
+    658,
+    679
+   ],
+   "frame": [
+    658,
+    679
+   ],
+   "solidAreaPx": 313342,
+   "roundRadiusPx": 315.82,
+   "middle": [
+    0.4901,
+    0.5175
+   ],
+   "alphaOfTheSolid": {
+    "least": 128,
+    "middle": 253,
+    "most": 255
+   },
+   "sha256": "22dc73167a3265edee2aa0079cfd2bffa2f17e1862f9190c2096e4a26d5689af"
+  }
+ }
+}
