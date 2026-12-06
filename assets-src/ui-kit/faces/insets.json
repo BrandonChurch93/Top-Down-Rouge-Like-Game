@@ -160,14 +160,14 @@
     },
     "bar.escape.track": {
       "file": "kit/bar.escape.track.png",
-      "sha256": "7503236a8aeef024d401a33243a071d0876ef89fd2179f6238f5144a7eb76d0a",
+      "sha256": "54f9423e33971283831c948f478a0bf2f98095aad09ffeeaae9bb4eb82012390",
       "size": [
-        1271,
-        80
+        1651,
+        104
       ],
       "inset": [
-        20,
-        14
+        26,
+        17
       ]
     },
     "pill.pale": {
