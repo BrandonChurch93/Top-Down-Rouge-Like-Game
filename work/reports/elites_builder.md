@@ -2,6 +2,12 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 43 over the contract's hand-in 62420992: the head for the T52 cut (Dec 6, 2026, 7:58 AM MT)
+
+The contract builder named his head for the cut at 7:58 AM: origin agent/contract-t52 62420992ce1b7cccd53c4ffcb503878b03b1719c (2d41bd8e + a merge of the marks painter's 2b9ccc01: the KINDS row 'patch.cross', his two readers of the family, his patch.test.ts). Merged into agent/elites over 87923390 with no conflict; it touches no file of mine (src/world/marks/paint.ts, src/world/marks/dev/patch-cast.ts, tests/world/marks/footprints.test.ts, tests/world/marks/patch.test.ts). The head for the cut is this block's commit over that merge: it differs from the merge by this file alone.
+The measures on exactly that head (tsc, my folder at 0.75 and 1.00, the quick list, the build) are run after this commit, so they stand in my T52 CUT mail to the lead and in the next block above this one, not here.
+What the rev holds, what it moves and what it must land with: the block below (ELITES 43).
+
 ## ELITES 43, the Hex-Cross Root Glyph prints 'patch.cross' (Dec 6, 2026, 7:56 AM MT), branch agent/elites, code rev 7dc866b96d64d08e9c7f1bfff4be42e3286e99ae; NOT YET A HAND-IN (waits on the contract builder's hand-in sha)
 
 Ordered by the contract builder's mail of 7:43 AM (the lead's yes of 7:41 AM): "the word on the Hex-Cross Root Glyph ALONE (src/sim/enemies/elites/play.ts l.1597, mark.kind 'patch.cross' in place of 'patch' where the patch is the Witch's own glyph and no rule; the Briar Snags and the Troll Bile Pools keep 'patch'), red first, over my hand-in's sha which I name to you when tsc is 0 on it." It closes my own finding of 2:39 AM (the mapper's row O1728: the glyph and the Wolf's snag both said 'patch' and were painted alike; ENEMIES-elites.md l.143 says "distinct crossed-X ... visually distinct from regular circular LA2 `Briar Snags`").
