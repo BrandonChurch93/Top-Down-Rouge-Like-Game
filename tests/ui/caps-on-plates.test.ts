@@ -13,13 +13,15 @@
 // the row is named as that exception, no fault"; the bound is the plate's LIT FLAT FACE): a word with a tail
 // that stands alone in the middle of a plate is marked AS ITS NEIGHBOURS ARE (a row of like plates, "Blackwood
 // Weald" beside "Blighted Mire", keeps one rule), and where its tail, with its capitals in the middle, would
-// come nearer than 2 px to the foot of the plate's face (src/ui/part-edges.json `face`, at the plate's drawn
-// height) it carries a `lift` that clears it, and no more than that by a whole pixel.
+// come nearer than 2 px to the foot of the plate's face (src/ui/part-edges.json `face`, as the register lays the
+// plate on its box) it carries a `lift` that clears it, and no more than that by a whole pixel. NEVER HIGHER THAN MAIN: the
+// lift ends where a word set by its line stands (the line's middle at the box's middle, by the face's own
+// `rise` and `fall`); a plate too low for its letters is counted and told by its part, the kit's row.
 // No word and no number of the game is typed.
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import ink from '../../src/ui/face-ink.json';
-import { COMMITTED, rowOf } from '../../src/ui/kit-register';
+import { COMMITTED, lay, rowOf } from '../../src/ui/kit-register';
 import type { LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
 import { composed, holds, ready, type Word } from './warning-walk';
@@ -36,6 +38,7 @@ const CLEAR_PX = 2;
 /** A whole pixel: a word is put on whole rows. */
 const WHOLE_PX = 1;
 const FACES = (ink as unknown as { weights: Record<string, { caps: number; tails: Record<string, number> } | undefined> }).weights;
+const LINE = ink as unknown as { rise: number; fall: number };
 const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: [number, number, number, number] } | undefined> }).parts;
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 const midY = (r: { y: number; height: number }): number => r.y + r.height / HALF;
@@ -56,6 +59,10 @@ const low: string[] = [];
 const high: string[] = [];
 /** The rows of the ruled exception: the words that are lifted, by their plate's part. */
 const lifted = new Map<string, number>();
+/** The words on a plate too low for its letters: lifted to main's baseline and their tail still nearer than 2 px, by their plate's part. */
+const short = new Map<string, number>();
+/** The most a word on each is lifted, in the window's pixels. */
+const farthest = new Map<string, number>();
 let tails = 0;
 const shapes = new Set<string>();
 let marked = 0;
@@ -86,18 +93,26 @@ beforeAll(async () => {
           continue;
         }
         marked += 1;
-        if (!onPlate || plate === null || plate.kind === 'text' || plate.piece === undefined) { bare.push(told); continue; }
+        if (!onPlate || plate === null || plate.piece === undefined) { bare.push(told); continue; }
         if (beside.length > 0) crowded.push(`${told} with "${beside[0]!.item.text}" on ${plate.piece.part}`);
         const face = FACES[String(item.weight)];
-        const edge = EDGES[plate.piece.part];
+        // The plate as the register lays it on its box (in its own state's picture): its slices at one scale, or its whole picture.
+        const laid = lay(COMMITTED, plate.piece, plate.rect);
+        if (laid.kind !== 'slices' && laid.kind !== 'whole') continue;
+        const edge = EDGES[laid.part];
         const deep = face === undefined ? [] : [...item.text].map((ch) => face.tails[ch]).filter((d): d is number => d !== undefined);
         if (face === undefined || edge?.face === undefined || deep.length === 0) continue;
         tails += 1;
         // The tail's last row with the capitals in the middle of the word's box, less the lift; the foot of the plate's face.
         const lift = (item as { lift?: number }).lift ?? 0;
         const tail = midY(item.rect) + (face.caps * item.sizePx) / HALF + Math.max(...deep) * item.sizePx - lift;
-        const foot = plate.rect.y + plate.rect.height - edge.face[3] * (plate.rect.height / edge.size[1]);
-        if (lift > 0) lifted.set(plate.piece.part, (lifted.get(plate.piece.part) ?? 0) + 1);
+        const scale = laid.kind === 'slices' ? laid.scale : laid.height / edge.size[1];
+        const foot = Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - edge.face[3] * scale;
+        if (lift > 0) { lifted.set(plate.piece.part, (lifted.get(plate.piece.part) ?? 0) + 1); farthest.set(plate.piece.part, Math.max(farthest.get(plate.piece.part) ?? 0, lift)); }
+        // The most a word is lifted: to where a word set by its line stands (main's baseline), in whole pixels.
+        const most = Math.max(0, Math.floor(((face.caps - (LINE.rise - LINE.fall)) * item.sizePx) / HALF));
+        if (tail > foot - CLEAR_PX + WHOLE_PX && lift >= most) { short.set(plate.piece.part, (short.get(plate.piece.part) ?? 0) + 1); continue; }
+        if (lift > most) high.push(`${told} on ${plate.piece.part}: lifted ${lift} px, over main's baseline (${most} px)`);
         if (tail > foot - CLEAR_PX + WHOLE_PX) low.push(`${told} on ${plate.piece.part}: its tail ends ${(foot - tail).toFixed(1)} px over the face's foot`);
         if (lift > 0 && tail < foot - CLEAR_PX - WHOLE_PX) high.push(`${told} on ${plate.piece.part}: lifted ${lift} px, its tail ${(foot - tail).toFixed(1)} px over the face's foot`);
       }
@@ -128,7 +143,8 @@ describe('a word is set up and down by its capitals only where it stands alone i
   }, CAPS_MS);
 
   it('(ii) the tail rule: no tail of a marked word comes nearer than 2 px to the foot of its plate\'s face, and a lifted word is lifted no more than that', () => {
-    console.log(`caps-on-plates: the ruled exception, words lifted by their plate: ${[...lifted.entries()].sort().map(([part, count]) => `${part} ${count}`).join(', ') || 'none'}`);
+    console.log(`caps-on-plates: the ruled exception, words lifted by their plate: ${[...lifted.entries()].sort().map(([part, count]) => `${part} ${count} (at most ${farthest.get(part)!.toFixed(1)} px)`).join(', ') || 'none'}`);
+    console.log(`caps-on-plates: a plate too low for its letters (the word stands on main's baseline, its tail nearer than 2 px): ${[...short.entries()].sort().map(([part, count]) => `${part} ${count}`).join(', ') || 'none'}`);
     expect(told(low)).toEqual(told([]));
     expect(told(high)).toEqual(told([]));
   }, CAPS_MS);

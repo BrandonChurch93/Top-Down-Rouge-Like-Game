@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { capsOf, capsOnPlates, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { capsOf, capsOnPlates, faceFoot, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
 import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -122,7 +122,7 @@ export interface Line { from: { x: number; y: number }; to: { x: number; y: numb
 
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -1423,7 +1423,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit
-  // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`).
-  capsOnPlates(items, (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate');
+  // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`), and a word
+  // with a tail is lifted clear of the foot of its plate's lit face (the tail rule of the same ruling).
+  capsOnPlates(
+    items,
+    (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
+    (item) => (item.kind !== 'text' && item.piece !== undefined ? faceFoot(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+  );
   return { items, controls, scrolls };
 }

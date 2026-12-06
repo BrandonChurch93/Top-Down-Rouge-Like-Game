@@ -1645,7 +1645,7 @@ export class ScreenPainter {
     const at = groupOf(item.rect, room, { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit }, item.align, item.valign);
     // Beside its icon a one-line word in the middle of its box stands by its capitals as well (the composer's mark, `caps`): the icon's middle is the box's.
     const caps = item.caps === true && this.oneLine.has(text) && lines.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
-    text.position.set(Math.round(at.words.x), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) : Math.round(at.words.y - lines.top * fit));
+    text.position.set(Math.round(at.words.x), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(at.words.y - lines.top * fit));
     const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
     const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];
     return [...drawn, ...this.dressed(item, text)];
@@ -1797,7 +1797,8 @@ export class ScreenPainter {
     // A word in the middle of its box (the composer's mark, `caps`) that is drawn on one line: up and down, the middle of its
     // capitals' height at the middle of its box, where the canvas's baseline is known (the same ruling, (1)).
     const caps = inked === null && !byLine && item.caps === true && this.oneLine.has(text) && box.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
-    text.position.set(at.x, caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) : at.y);
+    // A word with a tail is set `lift` higher, clear of the foot of its plate's face (the composer's tail rule).
+    text.position.set(at.x, caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) - (item.lift ?? 0) : at.y);
     text.alpha = item.alpha * item.color.alpha;
     return text;
   }
