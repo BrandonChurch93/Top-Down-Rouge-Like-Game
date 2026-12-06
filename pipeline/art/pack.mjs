@@ -173,28 +173,12 @@ export function passedOf(root = ROOT) {
 }
 
 /**
- * THE CLOSER CUT (pipeline/art/close.json, "close"; absent: none; the lead's row of Dec 5, 2026, 11:22 PM MT).
- * A row is `{ "part", "why" }`: the part is cut for the field's closest view (closeView() above: the start of
- * the view, read by name) and not for the view at 1.00, so that view draws it at its own pixels and does not
- * enlarge it. Never more than the source has. The part's manifest stays as its painter wrote it.
+ * The pixels for 1 L a part is cut at: the pack's (`target`), times the part's own `upTo`, times its `closer`
+ * (THE WORD OF THE CLOSER CUT, `size.closer` of part.json: 1 over the start of the view it names; 1 for a part
+ * that does not say it), and never more than its source holds.
  */
-export function closeOf(root = ROOT) {
-  const file = join(root, 'pipeline/art/close.json');
-  if (!existsSync(file)) return [];
-  const rows = JSON.parse(readFileSync(file, 'utf8')).close ?? [];
-  if (!Array.isArray(rows)) throw new Error('pipeline/art/close.json: "close" must be a list of { part, why }');
-  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/close.json: a row of "close" needs "part" (a folder of assets-src) and "why"');
-  if (new Set(rows.map((r) => r.part)).size !== rows.length) throw new Error('pipeline/art/close.json: a part is named twice');
-  return rows;
-}
-
-/**
- * The pixels for 1 L a part is cut at: the pack's (`target`), times the part's own `upTo`, times `times`, how
- * many times larger than cut the closest view draws the pack (1 for a part the closer cut does not name), and
- * never more than its source holds.
- */
-export function cutOf(part, target, times = 1) {
-  return Math.min(part.px / part.sizeL, target * part.upTo * Math.max(1, times));
+export function cutOf(part, target) {
+  return Math.min(part.px / part.sizeL, target * part.upTo * part.closer);
 }
 
 export function readPart(dir, root = ROOT) {
@@ -297,6 +281,22 @@ export function readPart(dir, root = ROOT) {
     if (!row || row.unit !== 'L' || !unitL) say('"size.upTo" must be a length in L of src/data/settings.json, beside "size.setting"');
     else upTo = Math.max(1, row.value / unitL);
   }
+  // THE WORD OF THE CLOSER CUT (the lead's order of Dec 6, 2026, 1:56 AM MT, on the knight painter's proposal;
+  // PACK.md, The closer view): `"size": { ..., "closer": "field_zoom_start" }` names a start of the view, a plain
+  // number of src/data/settings.json above 0 and not over 1, read by name. The part is cut at the packer's size
+  // over that value, so the closest view draws it at its own pixels. A source that holds fewer pixels than
+  // that is refused by name: the packer never scales a picture up, and a part that asks must be able to give.
+  let closer = 1;
+  if (s?.closer !== undefined) {
+    const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
+    const row = typeof s.closer === 'string' ? settings[s.closer] : undefined;
+    if (!row || row.kind !== 'number' || row.unit !== undefined || typeof row.value !== 'number' || !(row.value > 0) || row.value > 1) say(`"size.closer" ${JSON.stringify(s.closer)} must name a start of the view: a plain number of src/data/settings.json above 0 and not over 1 (field_zoom_start)`);
+    else if (sizeL > 0 && s.px > 0) {
+      closer = 1 / row.value;
+      const asked = sharpest(root).pxPerL * upTo * closer, has = s.px / sizeL;
+      if (has < asked - 1e-9) say(`"size.closer" ${s.closer} (${row.raw ?? row.value}) asks a cut of ${round(asked)} px a L, and the source holds ${round(has)}: a picture is never scaled up; paint it larger or take the word out`);
+    }
+  }
   // the frames held back (pipeline/art/held.json): out of the part, with every look that shows one of them
   const held = [];
   let rows = [];
@@ -315,7 +315,7 @@ export function readPart(dir, root = ROOT) {
     }
   }
   if (!frames.length && rows.length) faults.push(`pipeline/art/held.json holds back every frame of ${name}`);
-  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, alpha: m.alpha ?? 'clean', ...(m.edge === BAKED ? { edge: BAKED } : {}), frames, looks, held, manifest: file }, faults };
+  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, closer, closerBy: typeof s?.closer === 'string' ? s.closer : null, alpha: m.alpha ?? 'clean', ...(m.edge === BAKED ? { edge: BAKED } : {}), frames, looks, held, manifest: file }, faults };
 }
 
 function anchorOf(rule, img, cell) {
@@ -327,12 +327,12 @@ function anchorOf(rule, img, cell) {
 }
 
 /** The frames of one part, cut, trimmed and scaled, with the sources' hashes. */
-export function buildPart(part, target, root = ROOT, times = 1) {
+export function buildPart(part, target, root = ROOT) {
   const frames = [];
   const sources = {};
   const warnings = [];
   const srcPxPerL = part.px / part.sizeL;
-  const want = cutOf(part, target, times);
+  const want = cutOf(part, target);
   const k = want / srcPxPerL;
   sources[posix(relative(root, part.manifest))] = sha256(readFileSync(part.manifest));
   const originals = {};
@@ -392,10 +392,6 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
     faults.push(...r.faults);
     if (!r.faults.length) parts.push(r.part);
   }
-  // the closer cut: the parts of pipeline/art/close.json are cut for the closest view, the rest for the view at 1.00
-  let near = [];
-  try { near = closeOf(root).map((r) => r.part); } catch (e) { faults.push(e.message); }
-  const times = near.length ? closeView(root).most.times : 1;
   const packs = new Map();
   // TOLD BY ITS SIZE: the played check (tests/doorways/picture-memory-check.mjs, land-held.mjs) tells a land's
   // sheets on the card by the sizes that are theirs and no other picture's. So a sheet laid here never takes
@@ -419,9 +415,9 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
     const groups = {};
     for (const part of parts.filter((p) => p.pack === name)) {
       let built;
-      try { built = buildPart(part, target.pxPerL, root, near.includes(part.name) ? times : 1); } catch (e) { faults.push(`${part.folder}: ${e.message}`); continue; }
+      try { built = buildPart(part, target.pxPerL, root); } catch (e) { faults.push(`${part.folder}: ${e.message}`); continue; }
       warnings.push(...built.warnings);
-      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL), ...(part.edge ? { edge: part.edge } : {}) };
+      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL), ...(part.closerBy ? { closer: part.closerBy } : {}), ...(part.edge ? { edge: part.edge } : {}) };
       json.looks.push(...part.looks);
       if (part.held.length) (json.held ??= []).push(...part.held);
       Object.assign(json.sources, built.sources);
@@ -552,15 +548,6 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
   try { passed = passedOf(root); } catch (e) { faults.push(e.message); }
   // a row that names no folder is stale (asked of the game's own folder alone: a scratch folder holds other parts)
   if (posix(relative(root, src)) === 'assets-src') for (const r of passed) if (!existsSync(join(src, r.part))) faults.push(`pipeline/art/held.json passes by assets-src/${r.part}, which is no folder: the row is stale`);
-  // a row of the closer cut that names no part of the game is stale, and one that is passed by is cut by no one
-  if (posix(relative(root, src)) === 'assets-src') {
-    try {
-      for (const r of closeOf(root)) {
-        if (!existsSync(join(src, r.part, 'part.json'))) faults.push(`pipeline/art/close.json cuts assets-src/${r.part} closer, which holds no part.json: the row is stale`);
-        else if (passed.some((p) => p.part === r.part)) faults.push(`pipeline/art/close.json cuts assets-src/${r.part} closer, which pipeline/art/held.json passes by whole`);
-      }
-    } catch (e) { faults.push(e.message); }
-  }
   const dirs = existsSync(src) ? readdirSync(src).sort().map((n) => join(src, n)).filter((d) => statSync(d).isDirectory()) : [];
   const parts = [];
   for (const d of dirs) {
