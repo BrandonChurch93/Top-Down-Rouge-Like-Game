@@ -12,6 +12,196 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE WAIT AFTER THE FIRST PRESS OF RIDE, AND THE BLACK PAGE BEFORE THE TITLE (the lead's mails of 8:37, 8:48 and 8:52 PM MT, Dec 5; the prober's of 8:40 PM; written 09:10 PM MT, clock read; 4097 working minutes since 12:53 AM Dec 3; df 1549 MB)
+
+A probe only: nothing of the game is changed, no rev. NOT RUN: npm test, tsc (no code of mine moved). Every figure is MEASURED by my probe unless it says STATED, and by the lead's rule stays STATED until a test holds it. The page: the plain build (npm run build, EXIT 0) of c95ca204, whose tree 97fc3d10 is main bb9f84f1's (read from GitHub); the page's own loop (no ?mode=capture), a fresh save, a real finger on RIDE (the prober's way: CDP touchStart and touchEnd on the centre of menu.title.ride), the first step = the first picture frame whose rules' tick is 1 or more. Browser: Chromium 156.0.8078.48 (/opt/pplx-chromium/chrome), software drawing. THE LINE is held by my probe's own server: one bucket of bytes a second shared by all connections, no added latency, megabytes of 10^6 bytes; it answers `cache-control: public, max-age=3600` (tools/browser.mjs serveDist answers `no-store`, under which no cache can be warmed). One ride a cell.
+
+### The table (the picture mailed: `Dusk Knight - the wait from the first press of RIDE to the first step, by line - 2400x874.png`)
+
+| window | line | the Title stands, s after the address (files, MB) | AS IT IS: the wait from the press to the first step, s (files, MB asked after the press) | WHAT IF the next level's 7 sheets (7.3 MB, fetched ahead, not needed) were not on the line before the first step: the wait, s (MB asked after the press) | WARMED, press 5 s after the Title stood: the wait, s (MB whole in the cache at the press; MB still asked after it) | WARMED, press 15 s after: the wait, s (MB whole at the press; MB still asked after it) |
+|---|---|---|---|---|---|---|
+| upright phone 1179x2556 | local | 2.2 (381, 39.7) | 3.0 (170, 28.7) | 2.5 (21.5) | 2.3 (28.7; 0.0) | 2.3 (28.7; 0.0) |
+| upright phone 1179x2556 | 20 MB/s | 2.6 (381, 39.7) | 3.2 (170, 28.7) | 2.8 (21.5) | 2.6 (28.7; 0.0) | 2.7 (28.7; 0.0) |
+| upright phone 1179x2556 | 5 MB/s | 7.5 (381, 39.7) | 7.0 (170, 28.7) | 5.6 (21.5) | 2.7 (20.8; 2.5) | 2.5 (28.7; 0.0) |
+| upright phone 1179x2556 | 1.5 MB/s | 24.7 (381, 39.7) | 20.1 (170, 28.7) | 15.6 (21.5) | 16.1 (2.6; 15.7) | 6.3 (12.8; 7.9) |
+| iPad 2048x1536 | local | 1.7 (381, 39.8) | 2.8 (170, 28.8) | 2.8 (21.6) | 2.2 (28.8; 0.0) | 2.8 (28.8; 0.0) |
+| iPad 2048x1536 | 20 MB/s | 2.3 (381, 39.8) | 3.2 (170, 28.8) | 2.7 (21.6) | 2.4 (28.8; 0.0) | 2.5 (28.8; 0.0) |
+| iPad 2048x1536 | 5 MB/s | 7.6 (381, 39.8) | 7.1 (170, 28.8) | 5.8 (21.6) | 2.5 (19.2; 4.6) | 2.4 (28.8; 0.0) |
+| iPad 2048x1536 | 1.5 MB/s | 24.5 (381, 39.8) | 20.2 (170, 28.8) | 15.9 (21.6) | 16.3 (2.7; 15.7) | 6.1 (12.9; 7.9) |
+
+### What the press asks for, and when (upright phone, 1.5 MB/s, as it is)
+
+| what | files | bytes | asked, ms after the press | came, ms after the press |
+|---|---|---|---|---|
+| pack.json | 1 | 921169 | 297 to 297 | 1880 to 1880 |
+| screen chunks (.js) | 110 | 1524338 | 301 to 1388 | 317 to 1535 |
+| sheets of level 1 | 10 | 16533366 | 1909 to 10631 | 2292 to 12903 |
+| sheets of level 2 (fetched ahead) | 7 | 7256886 | 13353 to 14010 | 14006 to 19803 |
+| item icons | 42 | 2486304 | 15896 to 19017 | 16086 to 19177 |
+| the Title left (to teach_captions) | | | 13418 | |
+| the first step | | | 19925 | |
+
+- THE RULE by which a level fetches its sheets: `groupsOf(json, level, shown)`, src/world/sheets/levels.ts l.164: the groups of the bodies the rosters name for the level (`needsOf`, l.97) joined to the bodies the scene lists (`levelLooks`, src/scenes/level/level-looks.ts l.26), asked by `loadPack` at src/world/index.ts l.254; the base group (every sheet with no group) always.
+- Of the 17 sheets asked after RIDE on LA1.1 (23,790,252 B on disk, of the land's 27 sheets and 33,614,430 B), 10 sheets of 16,533,366 B hold frames level 1 can draw: the base's 3 (la1-0, 1, 2: 8,520,064 B; floor, walls, props, the kegs' effect and Vane's pikes) and 7 of its bodies' groups (la1-4, 5, 12, 13, 15, 18, 22: 8,013,302 B; pipeline/art/LEVELS.tsv, the row LA1.1).
+- THE OTHER 7 sheets (la1-6, 7, 8, 16, 17, 19, 20: 7,256,886 B) are level 2's bodies, FETCHED AHEAD and not decoded: the door's `ahead` (src/world/index.ts l.428; `fetchAhead`, src/world/sheets/load.ts l.233; the lead's order of Dec 5, 3:51 AM MT), called by src/app/world.ts l.210 inside `begin` as soon as level 1's land answers. That is before the first step. The 42 item icons the first step waits for (src/app/game.ts l.298, `world.holds(kit, 'run', rideList)`) are asked only when the run begins, which is after the land stands; so the icons share the line (and a local server's six connections) with the seven sheets nothing waits for.
+- WHAT IF they were not there (the table's fifth column): my server refuses those seven with a 503 until the first step, the page as it is (the door's fetch keeps nothing and writes no fault). 4.3 to 4.5 s less at 1.5 MB/s, 1.3 to 1.4 s less at 5 MB/s.
+
+### My pick
+
+1. (a) `ahead` is called at the ride's first step, not at the land's answer. One line moved in src/app/world.ts, the app builder's; my door is unchanged. It costs nothing and is the only one of the three that helps a press made right after the Title.
+2. (b) The Title warms the browser's cache. My door gets one word that fetches a level's pack.json and its own sheets and keeps nothing (src/world/index.ts, src/world/sheets/load.ts: mine; `fetchAhead` already does it for a level's groups once the pack stands); the app calls it when the Title stands and fetches its own chunks and icons after it. Level 1's needs first, the next level's never before the first step.
+3. (c) The icons are asked at the press beside the land, not after it (the app builder's).
+4. With (a) and (b), a press 15 s after the Title at 1.5 MB/s would wait about 2.5 s (STATED: 22.5 MB come in 15 s and 21.5 MB are needed).
+5. WHAT (b) RIDES ON: a host that lets the browser keep the files. Under `no-store` nothing is kept and (b) is a second download. The `ahead` already in main rides on the same condition. The real host's headers are UNKNOWN: nothing is published.
+6. A press right after the Title on a slow line gains nothing from (b): the mark that the press was taken is needed whatever is built. The app builder builds it (his line of 9:08 PM) and asks my door for `coming?(level): { asked, come }`.
+
+### THE BLACK PAGE BEFORE THE TITLE (mailed to the lead at 9:08 PM MT as a fault of the first ten minutes)
+
+- Stills of the page at 3, 10 and 20 s after the address on the 1.5 MB/s line (upright phone) are one colour each, 0,0,0: no word, no mark. index.html and src/app/main.ts hold no loading mark (by reading: no "loading", "splash" or "boot" in them).
+- The Title stands 24.5 to 24.7 s after the address at 1.5 MB/s, 7.5 to 7.6 s at 5 MB/s, 2.3 to 2.6 s at 20 MB/s, 1.7 to 2.2 s local. THE FIRST LOAD'S BYTES: 381 files, 39,656,025 B on the upright phone (39,757,934 B on the iPad):
+
+| what the page asks before the Title stands | files | bytes | asked from, ms after the address | came by, ms |
+|---|---|---|---|---|
+| other: / | 1 | 2087 | 19 | 23 |
+| code chunks (.js) | 155 | 8528670 | 67 | 23719 |
+| the kit (assets/ui/) | 223 | 27346321 | 3337 | 24183 |
+| the shared pack (assets/common/) | 2 | 3778947 | 5794 | 26540 |
+
+- The files are the app's and the kit's (the shared pack's two are mine: 3,778,947 B). My pick, said to the lead: a mark in index.html itself, drawn by the page's own HTML before any script comes; the app builder's row.
+
+### LIMITS, NOT DONE
+
+- One ride a cell (the two local cells of the iPad's warmed columns show the spread: 2.2 and 2.8 s). No added latency: a real line adds a round trip a file (170 after the press, 381 before the Title). A local server speaks HTTP/1.1 (six connections a host); a host with HTTP/2 queues otherwise.
+- My server's bucket at 1.5 MB/s gives 20.1 s where the prober's browser throttle (CDP, 150 ms latency) gave 15.5 s on the review copy of trial/t49s: the two lines are not the same line.
+- Not measured: wide and the sideways phone; levels 2 to 10; a second visit; a real device (decode on a phone's chip is UNKNOWN; the floor here, 2.2 to 2.8 s, is this machine's in software drawing); whether the warm-up costs the Title's own frames.
+- A first what-if that HELD the seven sheets open (instead of refusing them) never reached the first step: seven held answers took all six connections of the local server, so the icons could not come. That is a fault of my probe's first shape, not of the game; said here because it shows how the seven sit in the icons' way.
+- TO KNOW for T50: the knight's painter's head moved to agent/vane-head e9a18f8bdf5e02ef462f5a9fd3ef980c8c00e53f (his mail of 8:56 PM: three of Vane's frames larger; main bb9f84f1 merged under it); the giants' painter's 46 further frames are NOT packed in T50 (the lead's ruling of 8:48 PM).
+
+### The probe (not in the tree; /tmp/ride/ride.mjs; `SHOWCASE_BROWSER=<chromium> node ride.mjs <window> <bytes a second, 0 = local> <asis|warm> <press, s after the Title stood> <out.json> [the list of files to warm, json] [paths to refuse until the first step, comma separated]`, from the repo with dist/ = the plain build; `SHOT=3,10,20` takes stills that many seconds after the address)
+
+```js
+// A probe (no test, nothing of the game changed): the wait from the first press of RIDE to the ride's first step on
+// the built page played as a player has it (its own loop, a real finger, fresh save), on a line held to a rate, as
+// it is and with the files the press asks for fetched into the browser's cache while the Title stands.
+// After the prober's net.mjs (8:40 PM MT, Dec 5). Where mine differs: the LINE is held by the server (one shared
+// bucket of bytes a second over all connections, no added latency), not by the browser's throttle; the server
+// answers `cache-control: public, max-age=3600` (tools/browser.mjs serveDist answers `no-store`, under which no
+// cache can be warmed); the build is the plain build of main bb9f84f1's tree, not the review copy.
+//   node ride.mjs <window> <bytes a second, 0 = local> <asis|warm|warmsheets> <press, s after the Title stood> <out.json> [list.json]
+import { createServer } from 'node:http';
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { extname, join, normalize, sep } from 'node:path';
+const R = '/home/user/workspace/dusk-knight/';
+const { launch } = await import(R + 'tools/browser.mjs');
+const { config } = await import(R + 'tools/lib.mjs');
+const [name, rateArg, mode, afterArg, out, listFile, holdArg] = process.argv.slice(2);
+// A what-if of the server alone: the files named are answered only once the ride's first step stood (the page is as it is).
+const hold = holdArg ? holdArg.split(',') : []; let released = hold.length === 0; const held = [];
+const rate = Number(rateArg); const after = Number(afterArg);
+const win = config().windows[name];
+const dir = R + 'dist';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
+
+// The line: one bucket for every answer. Each 5 ms the bucket gains rate * dt bytes and hands them out in slices, one answer after another.
+const log = []; const active = []; let budget = 0; let last = Date.now(); let turn = 0;
+const pump = () => {
+  const now = Date.now(); budget = Math.min(budget + (rate * (now - last)) / 1000, rate * 0.05); last = now;
+  while (budget >= 1 && active.length > 0) {
+    turn %= active.length; const a = active[turn];
+    const n = Math.min(8192, a.buf.length - a.off, Math.floor(budget));
+    a.res.write(a.buf.subarray(a.off, a.off + n)); a.off += n; budget -= n;
+    if (a.off >= a.buf.length) { a.res.end(); a.row.end = Date.now(); active.splice(turn, 1); } else turn += 1;
+  }
+};
+if (rate > 0) setInterval(pump, 5);
+const server = createServer((req, res) => {
+  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let file = normalize(join(dir, path));
+  if (!file.startsWith(dir + sep) && file !== dir) { res.writeHead(403).end(); return; }
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+  if (!existsSync(file)) { res.writeHead(404).end('not found'); log.push({ path, at: Date.now(), end: Date.now(), bytes: 0, status: 404 }); return; }
+  const buf = readFileSync(file);
+  const row = { path: req.url, at: Date.now(), end: null, bytes: buf.length, status: 200 };
+  log.push(row);
+  res.on('close', () => { if (row.end === null) { row.cut = true; const i = active.findIndex((a) => a.row === row); if (i >= 0) active.splice(i, 1); } });
+  if (!released && hold.some((h) => req.url.endsWith(h))) { row.held = true; row.bytes = 0; row.end = Date.now(); res.writeHead(503).end(); return; }
+  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'public, max-age=3600', 'content-length': buf.length });
+  const go = () => { if (rate > 0) active.push({ res, buf, off: 0, row }); else { res.end(buf); row.end = Date.now(); } };
+  // Refused at once (503) until the first step: the door's fetch ahead keeps nothing and nothing waits for it, so this is the ride with those bytes off the line.
+  go();
+});
+await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+const url = `http://127.0.0.1:${server.address().port}/`;
+
+const { browser, version } = await launch({});
+const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1, hasTouch: true });
+const page = await context.newPage();
+const cdp = await context.newCDPSession(page);
+const faults = []; page.on('pageerror', (e) => faults.push(String(e.message).slice(0, 200)));
+const navAt = Date.now();
+await page.goto(url);
+const hasP = page.evaluate(async () => {
+  for (let i = 0; i < 2400 && !(window.game && window.game.controls); i++) await new Promise((d) => setTimeout(d, 50));
+  try { await window.showcase?.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
+  for (let i = 0; i < 2400 && !window.game.controls().some((k) => k.id === 'menu.title.ride' && k.enabled); i++) await new Promise((d) => setTimeout(d, 50));
+  return { screen: window.game.screen(), layout: window.game.layout?.() ?? null };
+});
+const shots = [];
+if (process.env.SHOT) { let done = false; void hasP.then(() => { done = true; }); for (const sec of process.env.SHOT.split(',').map(Number)) { const w = navAt + sec * 1000 - Date.now(); if (w > 0) await page.waitForTimeout(w); if (done) break; const f = `${out.replace(/\.json$/, '')}-load-${sec}s.png`; await page.screenshot({ path: f }); shots.push(f); } }
+const has = await hasP;
+const titleAt = Date.now();
+const beforeTitle = log.filter((r) => r.at <= titleAt);
+// The warm-up: the files the press will ask for (from a ride as it is), fetched and their bytes let go at once; four at a time, in the page's own order.
+let warmed = null;
+if (mode !== 'asis') {
+  let list = JSON.parse(readFileSync(listFile, 'utf8'));
+  if (mode === 'warmsheets') list = list.filter((p) => /\/la\d+\/|\/common\//.test(p) || /pack\.json$/.test(p));
+  warmed = list.length;
+  await page.evaluate((files) => {
+    const w = window.__warm = { done: 0, bytes: 0, failed: 0, asked: 0, endedAt: null };
+    let next = 0;
+    const one = async () => {
+      while (next < files.length) {
+        const f = files[next++]; w.asked += 1;
+        try { const r = await fetch(f, { priority: 'low' }); const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; w.bytes += value.length; } w.done += 1; } catch { w.failed += 1; }
+      }
+      if (w.done + w.failed === files.length && w.endedAt === null) w.endedAt = performance.now();
+    };
+    for (let i = 0; i < 4; i++) void one();
+  }, list);
+}
+const wait = titleAt + after * 1000 - Date.now(); if (wait > 0) await page.waitForTimeout(wait);
+const ride = await page.evaluate(() => { const g = window.game; const c = g.controls().find((k) => k.id === 'menu.title.ride'); const cv = document.querySelector('canvas'); const r = cv.getBoundingClientRect(); return { x: r.left + ((c.x + c.width / 2) * r.width) / cv.width, y: r.top + ((c.y + c.height / 2) * r.height) / cv.height, screen: g.screen(), warm: window.__warm ? { ...window.__warm } : null }; });
+await page.evaluate(() => { window.__first = null; window.__left = null; const t0 = performance.now(); const f = () => { const g = window.game; const s = g.state?.(); const now = performance.now(); if (window.__left === null && g.screen()?.id !== 'title') window.__left = [now, g.screen()?.id]; if (s && s.clock.tick >= 1) { window.__first = [now, s.clock.tick, g.screen()?.id]; return; } if (now - t0 < 180000) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+const pressAt = Date.now();
+const pressPerf = await page.evaluate(() => performance.now());
+await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: Math.round(ride.x), y: Math.round(ride.y), id: 1 }] });
+await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+let first = null;
+for (let i = 0; i < 1800 && first === null; i++) { await page.waitForTimeout(100); first = await page.evaluate(() => window.__first); }
+released = true; for (const go of held) go();
+const end = await page.evaluate(() => ({ left: window.__left, warm: window.__warm ? { ...window.__warm } : null, screen: window.game.screen() }));
+const firstAt = first ? pressAt + (first[0] - pressPerf) : Date.now();
+const mid = log.filter((r) => r.at > titleAt && r.at <= pressAt);
+const afterPress = log.filter((r) => r.at > pressAt && r.at <= firstAt);
+const sum = (rows) => rows.reduce((s, r) => s + r.bytes, 0);
+const got = {
+  name, rate, mode, after, browser: version, url, faults, has,
+  titleMs: titleAt - navAt, beforeTitle: { files: beforeTitle.length, bytes: sum(beforeTitle), notEndedAtTitle: beforeTitle.filter((r) => r.end === null || r.end > titleAt).length },
+  beforeKinds: (() => { const kind = (p) => (/\/assets\/ui\//.test(p) ? 'the kit (assets/ui/)' : /\/assets\/common\//.test(p) ? 'the shared pack (assets/common/)' : /\/assets\/la\d+\//.test(p) ? 'a land pack' : /\/assets\/items\//.test(p) ? 'item icons' : /\/assets\/pictures\//.test(p) ? 'menu pictures' : /\.js$/.test(p) ? 'code chunks (.js)' : /\.(woff2?|ttf|otf)$/.test(p) ? 'typefaces' : /\.css$/.test(p) ? 'css' : /\.(mp3|ogg|wav|m4a)$/.test(p) ? 'sound' : 'other: ' + p.split('?')[0].split('/').slice(0, 3).join('/')); const g = {}; for (const r of beforeTitle) { const o = g[kind(r.path)] ??= { files: 0, bytes: 0, askedFromMs: 1e12, cameByMs: 0 }; o.files += 1; o.bytes += r.bytes; o.askedFromMs = Math.min(o.askedFromMs, r.at - navAt); o.cameByMs = Math.max(o.cameByMs, (r.end ?? titleAt) - navAt); } return g; })(), shots,
+  warmed, betweenTitleAndPress: { files: mid.length, bytes: sum(mid), endedByPress: mid.filter((r) => r.end !== null && r.end <= pressAt).length, bytesEndedByPress: sum(mid.filter((r) => r.end !== null && r.end <= pressAt)) },
+  warmAtPress: ride.warm, warmAtEnd: end.warm,
+  waitMs: first ? Math.round(first[0] - pressPerf) : null, leftTitleMs: end.left ? Math.round(end.left[0] - pressPerf) : null, leftTo: end.left?.[1] ?? null,
+  afterPress: { files: afterPress.length, bytes: sum(afterPress), lastEndMs: Math.max(0, ...afterPress.map((r) => (r.end ?? firstAt) - pressAt)) },
+  askedAfterPress: afterPress.map((r) => r.path),
+  rows: afterPress.map((r) => ({ path: r.path, bytes: r.bytes, askedMs: r.at - pressAt, endMs: r.end === null ? null : r.end - pressAt, held: r.held === true })), held: hold,
+};
+writeFileSync(out, JSON.stringify(got, null, 1));
+console.log(`ride ${name} line ${rate || 'local'} ${mode} press +${after}s: the Title stood ${got.titleMs} ms after the address (${got.beforeTitle.files} files, ${got.beforeTitle.bytes} B); the first step ${got.waitMs} ms after the press (left the Title ${got.leftTitleMs} ms, to ${got.leftTo}); asked of the net after the press ${got.afterPress.files} files ${got.afterPress.bytes} B; between ${got.betweenTitleAndPress.files} files ${got.betweenTitleAndPress.bytes} B (whole by the press ${got.betweenTitleAndPress.endedByPress}); warm ${JSON.stringify(got.warmAtPress)}; faults ${faults.length}`);
+await browser.close(); server.close();
+process.exit(0);
+```
+
 ## THE PICTURE MEMORY AT THE CLOSER VIEW: THE GROUND LOOKS' CAP, NOT THE WORDS (the lead's mails of 7:06, 7:09 and 7:33 PM MT, Dec 5; the prober's of 7:13 PM; written 08:18 PM MT, clock read; 4045 working minutes since 12:53 AM Dec 3; df 1551 MB)
 
 Nothing of mine is changed and nothing is built: the file is the scene builder's. No tracked file was edited. NOT RUN: npm test, tsc, the gate (no code of mine moved). Every figure below is MEASURED by my own probe on the page unless it says STATED; by the lead's rule a builder's probe is STATED until a test holds it, so the test named at the end is the first thing to build. Browser of every count: Chromium 156.0.8078.48 (/opt/pplx-chromium/chrome), software drawing. The page: the built review copy (VITE_REVIEW_COPY=1, npm run build, EXIT 0) of trial/t49c c95ca204 (the tree main bb9f84f1 landed), seed 20261202, level 1, the riders' test rider (bots.playRun), opened as the prober opens it (his mail of 7:13 PM), ridden to step 18200 (5:00) with a draw every 20 steps.
