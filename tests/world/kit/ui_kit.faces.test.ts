@@ -28,7 +28,7 @@ const READS_MS = 60_000;
 
 type Box = [number, number, number, number];
 type Face = { file: string; sha256: string; size: [number, number]; face: Box; air?: number; band?: Box };
-type Row = { file: string; size: [number, number]; kind: string; caps?: [number, number]; face?: Box; face_air?: number; band?: Box; words?: { name: Box } };
+type Row = { file: string; size: [number, number]; kind: string; caps?: [number, number]; face?: Box; face_air?: number; band?: Box; name_words?: { name: Box } };
 type Built = { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
 
 const SRC = 'assets-src/ui-kit';
@@ -102,13 +102,13 @@ describe('the painted faces of the label plates (KIT 53)', { timeout: READS_MS }
 
   it('holds the taller name plate\'s room of the name inside its face across', () => {
     const part = parts[TALL]!;
-    expect(part.words?.name, TALL).toBeDefined();
+    expect(part.name_words?.name, TALL).toBeDefined();
     // The name's room stands no nearer the picture's sides than the face's ends do (the studs' inner ends).
-    expect(part.words!.name[0], TALL).toBeGreaterThanOrEqual(part.face![0]);
-    expect(part.words!.name[2], TALL).toBeGreaterThanOrEqual(part.face![2]);
+    expect(part.name_words!.name[0], TALL).toBeGreaterThanOrEqual(part.face![0]);
+    expect(part.name_words!.name[2], TALL).toBeGreaterThanOrEqual(part.face![2]);
     // Up and down the room may reach the face's ends (two lines at the name's full size), never past them.
-    expect(part.words!.name[1], TALL).toBeGreaterThanOrEqual(part.face![1]);
-    expect(part.words!.name[3], TALL).toBeGreaterThanOrEqual(part.face![3]);
+    expect(part.name_words!.name[1], TALL).toBeGreaterThanOrEqual(part.face![1]);
+    expect(part.name_words!.name[3], TALL).toBeGreaterThanOrEqual(part.face![3]);
   });
 
   it('lays no face in a build given other pictures than the kit ships', () => {

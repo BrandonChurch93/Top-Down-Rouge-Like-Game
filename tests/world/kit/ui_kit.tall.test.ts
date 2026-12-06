@@ -280,7 +280,7 @@ describe('the two-line name plate of a boss, the kept plate made taller of its o
   it('is the kept plate\'s own px: every px a px of the same column of the kept plate, and the rims over and under the name\'s room the kept plate\'s as they stand', () => {
     const tall = picture(NAME_ROW);
     const take = kept();
-    const words = parts[NAME_ROW]!.words as unknown as NameWords;
+    const words = (parts[NAME_ROW] as unknown as { name_words: NameWords }).name_words;
     expect(tall.width).toBe(take.width);
     const px = (img: Img, x: number, y: number): number => new DataView(img.data.buffer, img.data.byteOffset, img.data.byteLength).getUint32((y * img.width + x) * BYTES);
     let strangers = 0;
@@ -297,7 +297,7 @@ describe('the two-line name plate of a boss, the kept plate made taller of its o
 
   it('names its rooms: two lines, the name\'s room, its two studs, and the height of the one-line plate at its scale', () => {
     const row = parts[NAME_ROW]!;
-    const words = row.words as unknown as NameWords;
+    const words = (row as unknown as { name_words: NameWords }).name_words;
     expect(words, `${NAME_ROW}: words`).toBeDefined();
     expect(Object.keys(words).sort()).toEqual([...NAME_WORDS].sort());
     expect(words.lines).toBe(2);
@@ -305,11 +305,13 @@ describe('the two-line name plate of a boss, the kept plate made taller of its o
     expect(words.studs.length).toBe(2);
     expect(words.one_line).toBe(kept().height);
     expect((parts[NAME_OF] as Row).words, `${NAME_OF}: a picture the kit makes smaller carries no px of rooms`).toBeUndefined();
+    // T51: the screens' reader of main 06f459f6 takes `words` only with a kind word's room: a plate with a name alone says `name_words`.
+    expect((row as Row).words, `${NAME_ROW}: no \`words\` without a kind word's room`).toBeUndefined();
   });
 
   it('lays each stud\'s box on a stud at the middle of its height, and the name\'s room half a stud clear of the studs', () => {
     const tall = picture(NAME_ROW);
-    const words = parts[NAME_ROW]!.words as unknown as NameWords;
+    const words = (parts[NAME_ROW] as unknown as { name_words: NameWords }).name_words;
     const [left, right] = [...words.studs].sort((a, b) => a[0] - b[0]) as [Box, Box];
     for (const [x, y, w, h] of [left, right]) {
       expect(Math.abs(y + h / 2 - tall.height / 2), 'a stud\'s middle off the middle of the height').toBeLessThanOrEqual(1);
@@ -324,7 +326,7 @@ describe('the two-line name plate of a boss, the kept plate made taller of its o
 
   it('holds a name of two lines in its room in every carried layout of the boss\'s bar that sets such a name inside the plate, at the one-line plate\'s scale there', () => {
     const row = parts[NAME_ROW]!;
-    const words = row.words as unknown as NameWords;
+    const words = (row as unknown as { name_words: NameWords }).name_words;
     const dir = join(ROOT, LAYOUTS, BAR);
     let judged = 0;
     for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {

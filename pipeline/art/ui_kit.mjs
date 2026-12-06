@@ -389,6 +389,8 @@ export const WORDS = 'tall/words.json';
 // `one_line`, the height in px of the one-line plate at the taller picture's own scale: the painter lays the taller
 // plate as high as the one-line plate's box times the taller picture's height over `one_line`.
 export const WORDS_KEYS = ['lines', 'name', 'kind', 'studs', 'taller', 'one_line'];
+/** The register's word for the rooms of a plate that holds a name and no kind word (see where it is laid). */
+export const NAME_WORDS = 'name_words';
 export function wordsOf(root = ROOT) {
   const path = join(root, SRC, WORDS);
   if (!existsSync(path)) return {};
@@ -1602,7 +1604,11 @@ export function build(root = ROOT, given = {}) {
     if (said) {
       if (narrow[row.original] || trim[pic.file] || redrawn[pic.file] || row.turned === true) faults.push(`${name}: ${SRC}/${WORDS} gives it words, px of its picture, and the kit trims, narrows, paints again or turns that picture`);
       if (said.taller !== undefined && !kit.rows[said.taller]) faults.push(`${name}: ${SRC}/${WORDS} names its taller plate ${said.taller}, and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`);
-      out.words = said;
+      // T51: the screens' reader as it landed on main 06f459f6 (src/ui/kit-register.ts `isPlateWords`) takes `words`
+      // only with a kind word's room, and says a fault of the row where there is none. A plate with a name alone
+      // (KIT 53: plate.boss_name.tall) lays its rooms under NAME_WORDS, which that reader does not read: the row is
+      // whole to him, and the rooms wait for the rule that lays a boss's name on two lines.
+      out[said.kind === undefined ? NAME_WORDS : 'words'] = said;
     }
     // The painted face (`facesOf`): px of the picture as the kit ships it, measured on that file.
     const face = faces[name];
