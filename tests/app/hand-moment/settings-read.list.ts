@@ -69,12 +69,6 @@ export interface Owed { what: string; settings: readonly string[]; owner: string
 
 export const OWED: readonly Owed[] = [
   {
-    what: WIRING,
-    settings: [],
-    owner: APPS,
-    rule: 'kit/addenda/037, rule 17, SECOND ROUND: "the moment (the cards and chests\' builder for its player beside the chest\'s, the apps builder for the wiring, the flight and the ring)"',
-  },
-  {
     what: 'the detail on demand: a finger\'s rest on a card or a tool before its full words open',
     settings: ['level_up_long_press_s'],
     owner: APPS,
