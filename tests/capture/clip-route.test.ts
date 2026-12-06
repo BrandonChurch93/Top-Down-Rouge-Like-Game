@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { SEAM } from '../../tools/playproof.mjs';
 import { CLIP, CLIP_ROUTES, viewLacks } from '../../tools/lib/views-read.mjs';
-import { routeSource, routeWords } from '../../tools/views.mjs';
+import { rideTakenWords, routeSource, routeWords, taken } from '../../tools/views.mjs';
 
 const WINDOWS = ['wide', 'phoneUpright'];
 /** The pictures a made-up menu is held, and the most presses a made-up route may take: the cases' own, no number of the game. */
@@ -246,5 +246,47 @@ describe('what a route\'s clip says of itself', () => {
     expect(words).toContain('L1');
     expect(words).toContain('seed 7');
     expect(words).toContain('steps 0 to 3');
+  });
+});
+
+describe('what the page took of a ride\'s tape', () => {
+  // A made-up tape and a made-up replay of the page: ticks and stick numbers of the cases' own.
+  const tape = {
+    timed: [{ type: 'steer', tick: 1, x: 5, y: 0 }, { type: 'steer', tick: 3, x: 0, y: 5 }, { type: 'steer', tick: 9, x: 1, y: 1 }, { type: 'dash', tick: 2 }],
+    picks: [{ tick: 4, position: 1 }, { tick: 9, position: 0 }],
+  };
+  const inputs = [{ type: 'steer', tick: 1, x: 5, y: 0 }, { type: 'steer', tick: 3, x: 0, y: 5 }, { type: 'pick', tick: 4, position: 1 }, { type: 'steer', tick: 9, x: 1, y: 1 }];
+
+  it('counts the tape\'s steerings and picks before the last step, and those the page\'s replay holds at the same tick, number for number', () => {
+    expect(taken(tape, { inputs }, 6)).toEqual({ steers: 2, steersTaken: 2, picks: 1, picksTaken: 1 });
+    // The last step is no step of the count: an input at it was given to no step the clip shows.
+    expect(taken(tape, { inputs }, 9)).toEqual({ steers: 2, steersTaken: 2, picks: 1, picksTaken: 1 });
+    expect(taken(tape, { inputs }, 10)).toEqual({ steers: 3, steersTaken: 3, picks: 2, picksTaken: 1 });
+  });
+
+  it('does not count a steering given a tick late, with another number, or a pick of another card', () => {
+    const late = inputs.map((i) => (i.type === 'steer' && i.tick === 3 ? { ...i, tick: 4 } : i));
+    expect(taken(tape, { inputs: late }, 6)).toMatchObject({ steers: 2, steersTaken: 1 });
+    const turned = inputs.map((i) => (i.type === 'steer' && i.tick === 1 ? { ...i, x: 4 } : i));
+    expect(taken(tape, { inputs: turned }, 6)).toMatchObject({ steers: 2, steersTaken: 1 });
+    const other = inputs.map((i) => (i.type === 'pick' ? { ...i, position: 0 } : i));
+    expect(taken(tape, { inputs: other }, 6)).toMatchObject({ picks: 1, picksTaken: 0 });
+    expect(taken(tape, { inputs: [] }, 6)).toEqual({ steers: 2, steersTaken: 0, picks: 1, picksTaken: 0 });
+  });
+
+  it('is said with its counts, with whether the last state is the ride\'s own and where the start differs, and with a ride not committed', () => {
+    const rideTaken = { steers: 8, steersTaken: 7, picks: 2, picksTaken: 1 };
+    const apart = rideTakenWords({ rideTaken, rideEqual: false, startApart: ['one_field', 'another_field'], rideCommitted: true });
+    expect(apart).toContain('7 of the tape\'s 8 steerings');
+    expect(apart).toContain('1 of its 2 picks');
+    expect(apart).toContain('NOT the ride\'s own');
+    expect(apart).toContain('one_field, another_field');
+    expect(apart).not.toContain('NOT committed');
+    const own = rideTakenWords({ rideTaken, rideEqual: true, startApart: [], rideCommitted: false });
+    expect(own).toContain('is the ride\'s own');
+    expect(own).not.toContain('NOT the ride');
+    expect(own).toContain('NOT committed');
+    // A clip that rode no tape says nothing of one.
+    expect(rideTakenWords({})).toBe('');
   });
 });

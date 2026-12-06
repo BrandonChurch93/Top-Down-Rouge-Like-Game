@@ -4,11 +4,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { PLAN, ROUTE_RULE, isRouteRule, isScreenRule, routeFault, routeOfRule, routeViews, routeWindowOf, viewsSet } from '../../tools/judged.mjs';
+import { FOLDER, PLAN, ROUTE_RULE, isRouteRule, isScreenRule, replaysNamed, routeFault, routeOfRule, routeRideOf, routeRideWords, routeViews, routeWindowOf, viewsSet } from '../../tools/judged.mjs';
 import { FINDERS } from '../../tools/lib/judged-find.mjs';
 import { judgedRows, rowCells } from '../../tools/lib/judged-list.mjs';
 import { CLIP, CLIP_ROUTES, configWindows, kindOf, viewLacks } from '../../tools/lib/views-read.mjs';
-import { SCREEN_LISTS } from '../../tools/lib/judged-ride.mjs';
+import { SCREEN_LISTS, replayName } from '../../tools/lib/judged-ride.mjs';
 
 /** The time a test of this file may take, in milliseconds: a number of this file's own; its tests read carried files. */
 const READ_LIMIT_MS = 60_000;
@@ -21,7 +21,7 @@ const real = (): Config => JSON.parse(readFileSync(join(ROOT, 'config/showcase.j
 const windows = configWindows(real()) as Record<string, { width: number; height: number }>;
 const names = Object.keys(windows);
 const [first, second] = names as [string, string];
-type Plan = { views: Record<string, string>; clipSeconds?: number; passes?: Record<string, string[]> };
+type Plan = { rider: string; views: Record<string, string>; clipSeconds?: number; passes?: Record<string, string[]> };
 const plan = PLAN as Record<string, Plan>;
 const routed = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => isRouteRule(rule)).map(([view, rule]) => ({ unit, view, rule, p })));
 const [one] = routed as [(typeof routed)[number]];
@@ -85,13 +85,14 @@ describe('a route\'s clip as the config holds it once set', () => {
 });
 
 describe('the check of a route\'s clip', () => {
-  type Row = { unit: string; view: string; rule: string; route: string | null; window: string | null; seed: number | null; lengthSeconds: number | null; passes: string[]; fault: string | null };
+  type Row = { unit: string; view: string; rule: string; route: string | null; window: string | null; seed: number | null; lengthSeconds: number | null; ride: string | null; passes: string[]; fault: string | null };
   const finger = (name: string) => name === second;
   const good: View = { window: second, shows: 'x', seed: 7, level: null, second: null, lengthSeconds: one.p.clipSeconds, replay: null, route: routeOfRule(one.rule) };
   const rowOf = (clip: View) => (routeViews(cfgOf([first, second], clip), finger) as Row[]).find((r) => r.unit === one.unit && r.view === one.view)!;
 
   it('lists the planned route with what the config holds, and no fault where the config holds what the rule gives', () => {
-    expect(rowOf(good)).toEqual({ unit: one.unit, view: one.view, rule: one.rule, route: routeOfRule(one.rule), window: second, seed: 7, lengthSeconds: one.p.clipSeconds, passes: one.p.passes![one.view], fault: null });
+    expect(rowOf(good)).toEqual({ unit: one.unit, view: one.view, rule: one.rule, route: routeOfRule(one.rule), window: second, seed: 7, lengthSeconds: one.p.clipSeconds, ride: null, passes: one.p.passes![one.view], fault: null });
+    expect(rowOf({ ...good, ride: 'a-folder/a-ride.json' }).ride).toBe('a-folder/a-ride.json');
   });
   it('names what the config lacks or where it parts from the plan', () => {
     expect(rowOf(open).fault).toMatch(/route/);
@@ -110,6 +111,73 @@ describe('the check of a route\'s clip', () => {
     expect(routeFault(row, { walked, level: null, seed: null })).toMatch(/no level/);
     expect(routeFault(row, { walked, level: 'A1.1', seed: 8 })).toMatch(/seed 8/);
   });
+  it('holds the ride against the rule: the ride a view names for the level the page enters, in the clip\'s window, on its seed', () => {
+    const passes = rowOf(good).passes;
+    const stands = { walked: [...passes], level: 'A1.1', seed: 7 };
+    const path = `a-folder/${replayName('A1.1', one.p.rider, 7, second)}`;
+    const elsewhere = `a-folder/${replayName('A1.2', one.p.rider, 7, second)}`;
+    // The config holds the ride the rule gives.
+    expect(routeFault(rowOf({ ...good, ride: path }), stands, [elsewhere, path])).toBeNull();
+    // No view of a ride names one, and the config holds none: nothing is steered, and that is whole.
+    expect(routeFault(rowOf(good), stands, [elsewhere])).toBeNull();
+    // The config holds none where a view names one.
+    const none = routeFault(rowOf(good), stands, [path]);
+    expect(none).toContain(path);
+    expect(none).toMatch(/no ride/);
+    // The config holds another ride than the rule gives.
+    const other = routeFault(rowOf({ ...good, ride: elsewhere }), stands, [elsewhere, path]);
+    expect(other).toContain(path);
+    expect(other).toContain(elsewhere);
+    // The config holds a ride that no view of a ride names any longer.
+    const gone = routeFault(rowOf({ ...good, ride: path }), stands, [elsewhere]);
+    expect(gone).toContain(path);
+    expect(gone).toMatch(/no view/);
+  });
+});
+
+describe('the ride of a route\'s level', () => {
+  // A level, a seed and folders of the cases' own: no number of the game.
+  const level = 'L9.9';
+  const row = { unit: one.unit, window: second, seed: 7 };
+  const name = replayName(level, one.p.rider, 7, second);
+
+  it('is the judged ride of the level the route enters, in the clip\'s window, on its seed, by the unit\'s rider, where a view of a ride names it; the first named wins', () => {
+    const named = [`a-folder/${replayName(level, one.p.rider, 8, second)}`, `a-folder/${name}`, `another-folder/${name}`];
+    expect(routeRideOf(row, level, named)).toBe(`a-folder/${name}`);
+    expect(routeRideOf(row, level, [...named].reverse())).toBe(`another-folder/${name}`);
+  });
+  it('is none where no view names a ride of that level, that window and that seed', () => {
+    expect(routeRideOf(row, level, [])).toBeNull();
+    expect(routeRideOf(row, level, [`a-folder/${replayName('L9.8', one.p.rider, 7, second)}`, `a-folder/${replayName(level, one.p.rider, 7, first)}`, `a-folder/${replayName(level, one.p.rider, 8, second)}`])).toBeNull();
+    // A file whose name only ends as the ride's does is not it.
+    expect(routeRideOf(row, level, [`a-folder/x${name}`])).toBeNull();
+  });
+  it('is written into the view by the set, and an earlier ride goes where the set finds none', () => {
+    const found = { window: second, rule: one.rule, route: routeOfRule(one.rule), seed: 7, lengthSeconds: one.p.clipSeconds, level, walked: [] };
+    const ride = `a-folder/${name}`;
+    const withRide = viewsSet(one.unit, cfgOf([first, second], open), { [one.view]: { ...found, ride } }, 'a-folder') as Record<string, Record<string, unknown>>;
+    expect(withRide[one.view]).toEqual({ window: second, shows: 'the table\'s words', seed: 7, level: null, second: null, lengthSeconds: one.p.clipSeconds, replay: null, route: routeOfRule(one.rule), ride });
+    expect(viewLacks({ name: one.view, kind: 'clip', view: withRide[one.view] }, names)).toEqual([]);
+    const earlier = cfgOf([first, second], { ...open, ride: 'a-folder/an-earlier-ride.json' });
+    const without = viewsSet(one.unit, earlier, { [one.view]: { ...found, ride: null } }, 'a-folder') as Record<string, Record<string, unknown>>;
+    expect(Object.hasOwn(without[one.view]!, 'ride')).toBe(false);
+  });
+  it('keeps its file in the folder: a ride a route names is a replay the config names', () => {
+    const cfg = cfgOf([first, second], { ...open, ride: `${FOLDER}/${name}` });
+    expect(replaysNamed(cfg, FOLDER)).toEqual([name]);
+    expect(replaysNamed(cfg, 'another-folder')).toEqual([]);
+  });
+  it('is said in the set\'s words: the ride by its path, or that nothing steers the level and why', () => {
+    const f = { window: second, seed: 7, level };
+    const ridden = routeRideWords({ ...f, ride: `a-folder/${name}` });
+    expect(ridden).toContain(`a-folder/${name}`);
+    expect(ridden).toContain(level);
+    const bare = routeRideWords({ ...f, ride: null });
+    expect(bare).toMatch(/no ride/);
+    expect(bare).toContain(level);
+    expect(bare).toContain(second);
+    expect(bare).toContain('seed 7');
+  });
 });
 
 describe('a route\'s clip in the list', () => {
@@ -119,5 +187,13 @@ describe('a route\'s clip in the list', () => {
     const row = list.rows.find((r: { view: string }) => r.view === one.view)!;
     expect(row).toMatchObject({ set: true, seed: 7, lengthSeconds: 20, level: null, second: null, replay: null });
     expect(rowCells(row).at(-1)).toBe(`no replay: the route ${CLIP_ROUTES[0]}, pressed on by a finger on the built page from seed 7, for 20 s`);
+  });
+  it('says the ride its level is ridden by, where the view names one', () => {
+    const ride = `${FOLDER}/a-ride.json`;
+    const clip = { window: second, shows: 'the menus', seed: 7, level: null, second: null, lengthSeconds: 20, replay: null, route: CLIP_ROUTES[0], ride };
+    const list = judgedRows(cfgOf([first, second], clip), { windows, files: [] });
+    const row = list.rows.find((r: { view: string }) => r.view === one.view)!;
+    expect(row).toMatchObject({ set: true, replay: null });
+    expect(rowCells(row).at(-1)).toBe(`no replay: the route ${CLIP_ROUTES[0]}, pressed on by a finger on the built page from seed 7, for 20 s, its level ridden by the tape of ${ride}`);
   });
 });
