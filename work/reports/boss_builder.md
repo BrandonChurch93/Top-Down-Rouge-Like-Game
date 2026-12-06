@@ -1,5 +1,64 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 66: THE MEASURE HOLDS THE TWO FIGURES AS A TEST (the lead's clause of 7:06 AM) (Dec 6, 2026, 7:37 AM MT)
+
+THE ORDER (the lead, 7:06 AM MT): "ONE CLAUSE INSTEAD, yours, in T52: your measure HOLDS the two figures as a
+test, so that a later change shows: (1) no strike that reaches the knight or passes within 1.0 L comes with a
+warning shorter than its tell; (2) the nearest mark with no part in the window lies farther from him than the
+reach of addendum 041 (read from the data when the data builder's row stands; 3.5 L until then, named, not
+typed twice). If (2) ever fails, THAT is the row for a marker." And the question of J 65, RULED: no row for
+the marks painter or the kit builder now.
+
+TESTS ALONE, NO src: one commit, d25e2e67e0b2f67c992ce8a6c2076a3cf502158b, on agent/boss-39 on top of J 65's
+report (9afa8633). This report is one commit on top and moves no code. src/data/MANIFEST.json,
+work/PICKS.md, tests/sound/owed.json: not touched.
+
+WHAT IT HOLDS:
+- marks-seen.ts, `owedFaults(count, reach)`: of one card's count, the faults in words: (1) a strike that
+  reached him or passed near with a warning shorter than its tell (a mark never seen, or no mark at all, is
+  such a warning: nothing); (2) a mark with no part in the window that lay within the reach of his body.
+  Held by marks-seen.test.ts on made-up hazards (the short warning is a fault; the unseen mark is one only
+  within the reach asked; the two-row card owes nothing).
+- marks-in-window.measure.test.ts: every ride's test gathers the faults of every card and ends
+  `expect(owed).toEqual([])` after its lines are printed, so that a red names the boss, the level, the
+  window, the seed and the card. (1) is held at the near length given at the asking (yours, 1.0 L; with none
+  given, of the strikes that reached him alone).
+- THE REACH is one named line, `MARKER_REACH_L = 3.5`, with your words above it: A STAND-IN BY YOUR WORD, A
+  NUMBER OF THE GAME TYPED IN A TEST until the data's row stands (no row of src/data says it on main or on
+  trial/t51c: I looked). It is measured from his body's rim, the harder reading (a mark within the reach of
+  his place is within it of his rim).
+
+WHAT THIS DOES NOT DO, SAID PLAINLY: the measure runs only when asked (BOSS_MARKS_MEASURE); it is skipped
+whole in `npm test`. So "a later change shows" WHEN THE MEASURE IS RIDDEN (about 18 minutes, two processes),
+not on every `npm test`. MY PICK, built on: it stays so (the whole ride in the folder would add its 18
+minutes to every run of the folder and of npm test). To undo: one line, the `describe.runIf`.
+
+MEASURED ON d25e2e67 (nothing else of mine beside each; niced):
+- `npx tsc --noEmit` exit 0 (7:27 AM).
+- THE FULL MEASURE WITH THE CLAUSE IN IT, 7:08 to 7:26 AM, two processes side by side (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways BOSS_MARKS_NEAR_L=1.0 BOSS_MARKS_CAP_WHATIF=1.35` and the
+  same with `ipad,wide`): 19 tests passed of 19 in each, 0 failed (1,095.38 s and 950.23 s; /tmp/g141a.log,
+  /tmp/g141b.log). So both figures hold on every ride of every window.
+- THE CLAUSE BITES: with the reach set by hand to 6 (in my tree alone, set back before the commit, the file's
+  sha256 the same as before), `BOSS_MARKS_MEASURE=LA1.7 BOSS_MARKS_WINDOWS=phone-upright BOSS_MARKS_NEAR_L=1.0`
+  ends RED, 1 failed and 1 passed of 2 (27.94 s; /tmp/g142.log), naming the Skylord's Swoop (5.68 L) and Cross
+  Swoop (5.63 L) on the upright phone, seed 20261202. At 3.5 the same ride is green in the full measure.
+- `npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`, 7:27 to 7:36 AM: 253 files passed, 1 skipped (254); 4,421 tests
+  passed, 0 failed, 22 skipped, 11 todo (4,454); 541.40 s; then `npm run build` exit 0 (/tmp/g143.log).
+- THE WHOLE npm test: NOT RUN on this sha (your word of 3:36 AM; no src moved). 3.4 GB free.
+- THE TABLES OF J 65 STAND: the tables made by the same script from this run and from J 65's
+  (/tmp/g138a/b.log) are the same to the last figure (`diff`: no line).
+
+PICKS: 3, none new and none dropped (tests/sim/boss/marks-in-window.measure.test.ts). The reach is your
+stand-in, not a pick of mine, and is named here so that it is not lost.
+
+NOT DONE:
+- The reach read from the data (no row yet; when the data builder's row stands, one line).
+- The whole npm test on this sha.
+- lookOf in the measure (not in main).
+- Pike Wall's 25.1 in 100 of unseen steps on the upright phone: named in J 65 as it is; no cure asked.
+
 ## J 65: WHETHER A WARNING CAN BE SEEN BEFORE ITS STRIKE: THE RING RULING'S TABLE (a), (b), THE LINE FOR (4), THE ZOOM (Dec 6, 2026, 6:58 AM MT)
 
 THE ORDER (the lead's ring ruling, 5:13 AM MT, and his word of 5:18 AM MT: "YOUR SEVEN READINGS: ALL YES ...
