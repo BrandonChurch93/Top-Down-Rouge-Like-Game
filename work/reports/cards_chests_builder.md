@@ -2,6 +2,27 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A: the six weapons with white stand-in outlines; the moment's folder and the card given. Dec 6, 2026, 12:28 AM MT
+- THE LEAD (11:56 PM MT, Dec 5, STATED): the ONE MAIL of addendum 037 rule 10 is READ, YES to the design in both names; the player of the moment lives in src/app/hand-moment/ with tests/app/hand-moment/, mine as src/app/chest-show/ is, no line of core.ts or flow.ts by me; the thirty settings level_up_* come with the pipeline's data row of T51.
+- THE LEAD (12:21 AM MT, Dec 6, STATED), Brandon's words of 12:18 AM: a third option, a hybrid, of the Level Up card's FACE; he chooses from pictures. For me: the moment's design stands; a card's content and size are GIVEN to the player and no size of a card is held inside the moment. And A ROW, no src moved: can a fresh save of the play copy be offered any of six weapons that show white stand-in outlines (Saint's Ray, Cathedral of Dawn, Storm Falcons, Rune Stones, Cinder Hatchets, the warning of the Iron Snares)? Then the red tests of the moment's player may begin on main where they need no setting of T50.
+- THE ANSWER, mailed 12:24 AM MT, on 457a3729efadca586a4f2dab6718c8d798f5faf9 (holds main 054cb0eab64119687111e5304adfd9751b198574): YES FOR TWO OF THE SIX, a fault of the first ten minutes in the play copy.
+
+| Weapon | Where first offered | Under what unlock | Fresh save of the play copy | How known |
+|---|---|---|---|---|
+| Rune Stones | hand 1 of LA1 level 8, the level's loan | none: the level open (the review door opens it) | YES | MEASURED: hand 1 after 474 steps = rune_stones, greatsword, blight_curse |
+| Cinder Hatchets | hand 1 of LA4 level 3, its loan | none: the level open | YES | MEASURED: hand 1 after 471 steps = cinder_hatchets, greatsword, blight_curse |
+| Iron Snares (and its warning) | hand 1 of LA2 level 3 | land 2's pack beside the page | NO: LA2 is not loaded | STATED |
+| Saint's Ray | hand 1 of LA6 level 3 | land 6's pack | NO: LA6 is not loaded | STATED |
+| Storm Falcons | hand 1 of LA7 level 3 | land 7's pack | NO: LA7 is not loaded | STATED |
+| Cathedral of Dawn | a chest's change, the fusion of Censer and Saint's Ray | Saint's Ray carried | NO: Saint's Ray is in no pool | STATED |
+
+  - THE RULE (STATED by reading): a hand's pool is the starter, the weapons open from run 1, what the save bought, and the level's loan (src/sim/cards/hand.ts l.36 to l.40); the loan is the first card of hand 1 where it is legal and new (l.123, exact-rules E2); the app lays it at every Ride from a screen (src/app/core.ts l.678, loanAt); the schedule is the weapons table's cell `Found, LA# level #` (src/sim/cards/pool.ts l.49 to l.68). A chest offers a rank of a carried item, gold, or a change (src/sim/chests/index.ts l.145 to l.167): no chest brings a weapon the build does not carry.
+  - LOADED (MEASURED by the scratch test's print): lands LA1, LA4, LA5 (src/world/sheets/packs.json: common, la1, la4, la5); not loaded LA2, LA3, LA6, LA7, LA8. Whether the play copy as built holds la5 is UNKNOWN to me.
+  - THE MEASURE, a figure of my own probe that no kept test holds: a scratch test (never committed, taken out after; 5 passed, 12:23 AM MT) on the app's own core under Node (createCore with the real modules, a fresh account in memory, the review door given, window wide, the seed of config/showcase.json), the screens' own controls pressed (MAIN MENU, LEVEL SELECT, the plaque, ENTER, the seal, START, RIDE OUT), the stick never touched, stepped until the hand opened. Not the built page in a browser; no replay kept. Each ride passed found_banner, teach_captions, hud, level_up.
+  - BESIDE THE SIX, the same measure: Pyre Nova is hand 1 of LA1 level 5 (537 steps); Rime Glaive hand 1 of LA5 level 3 (471 steps).
+  - HELD BY KEPT TESTS (STATED): tests/app/loan.test.ts (the app calls loanAt), tests/app/review-door.test.ts (every level of a loaded land takes START from a fresh save).
+- NEXT: the red tests of the moment's player in tests/app/hand-moment/, on main, with every length GIVEN to the player (no setting level_up_* stands on main: MEASURED 11:54 PM MT, Dec 5).
+
 ## SIGNS A: the player TAKEN for T50; addendum 037, the one mail with the apps builder agreed. Dec 5, 2026, 11:55 PM MT
 - TAKEN (the lead, 11:05 PM MT, STATED): 457a3729efadca586a4f2dab6718c8d798f5faf9 is my ONE sha for T50 in the place of 6e34c9e6; the four picks P1 to P4 stand as marked; the one red of the sparse clone is known and is no red of the round.
 - ADDENDUM 037, Level Up is a moment (origin lead/addenda-037 4e0866a547e811cc0d669a68be8fac2ce72d6033, READ): mine in its second round is the player of the moment beside the chest's (rule 17), after ONE mail with the apps builder on rules 9, 10 and 12.
