@@ -107,10 +107,10 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED (6c71b4e6, the block below): A GROUND LAID LIVE AT ONCE AND SENT AS A SHOT** (row 2's pick 5). A
   travelling mark of ground whose life begins on the tick it is laid is laid there as the first piece of
   its lane, live, a shot with its mouth and nought; a roll the same, its leading band. The pick is gone.
-- **OPEN: GROUND THAT STAYS, LAID WITH A TELL OF NO LENGTH**, is 'tell' on the tick it is laid and live on
-  the next (`layGround` lays it 'tell'; `pre` of that tick is past). Left as it was, by a pick in
-  `layGround`: I did not measure which built ground has a tell of no length after the first loop, so I did
-  not move it. UNKNOWN whether any does. The first builder whom the tick hurts owes the red test.
+- **CLOSED AS MEASURED (13ed57d0, the block below): GROUND THAT STAYS, LAID WITH A TELL OF NO LENGTH.** No
+  built ground is laid so: the six grounds laid with a tell have 54 ticks of it or more without the first
+  loop's extra, and the two laid with none are `told`, live at once. The PICK in `layGround` stands, with no
+  caller; `tests/sim/boss/beat-ground-tell.test.ts` turns red for the first signature that lays such ground.
 - **CLOSED (c2ba9348, the block below): THE MERGE FOR T51** (the lead's order of 2:12 AM MT, his landing mail
   of 3:29 AM MT). Origin main 06f459f6 (T50 landed) is merged into `agent/boss-2b`, clean, no conflict; the
   folder, the quick list, tsc and the build are MEASURED on the merged head.
@@ -127,10 +127,16 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   THROWS on its first tick (MEASURED, clause 6 of `beat-helpers-marks.test.ts`). No signature asks today
   (STATED, by a search of `src/sim/boss` for `helpers:`). The first caller names its places in `at`, or asks
   the seat for the role's `entryPoints`, red first.
-- **OPEN: A DEATH IN A BEAT'S TELL ON A ROLE OTHER THAN THE SKYLORD** leaves the beat's key until the frame
+- **OPEN, NARROWED BY READING (Dec 6, 2026, 9:07 AM MT, main fe55e8f6): A DEATH IN A BEAT'S TELL ON A ROLE OTHER
+  THAN THE SKYLORD.** READ, `src/sim/boss/index.ts`: `die` calls the role's `died` (l.3526) and then
+  `clearMade` (l.3532), which deletes `fight.entryMarks`, in the one call, on the tick of the death; `leave`
+  (a Runner gone, l.3423) calls `clearMade` too. So by reading no key outlives that tick through the frame.
+  TESTED through the frame for a giant's call alone (J's `entry-marks.test.ts`, "the giant's death in the
+  call takes the key off on that tick"); NOT TESTED for a role's beat: no signature asks `marks` on these
+  roles. What was written before this reading: such a death leaves the beat's key until the frame
   takes it off at the fight's end (`index.ts`, clearMade, J's 948f885c: in the tree since the merge
   c2ba9348, read at l.3380; that it clears a beat's key on these roles is NOT TESTED by the seat). The
-  Skylord's `died` deletes it (MEASURED, clause 3); the Warlord's will with its part; the other three roles
+  Skylord's `died` deletes it (MEASURED, clause 3); the Warlord's does since 50ed728b (clause 2 of its file); the other three roles
   have no `died` line for it and no caller. NOT TESTED on them. The first caller owes the red test.
 - **CLOSED BY THE LEAD'S RULING OF 2:37 AM MT: LAND 5's RUNNER'S CUT LOOSE** (`src/sim/boss/runner-la5.ts`
   l.111, two Snow Stalkers by a beat with `at` and no `marks`): "they stay as they are, no mark: they were in
@@ -139,6 +145,42 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED BY THE SAME RULING: THE BOMBARDIER'S LOOP-START HELPERS**: "no mark and no key: the plan names
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
+
+## J2b: FOR T53, TESTS ALONE: no built ground is laid 'tell' with its tell already over (Dec 6, 2026, 9:07 AM MT)
+
+Signed J2b. My own open row, named to the lead at 8:56 AM MT; on main fe55e8f6 (T51 landed), merged into
+`agent/boss-2b` (a fast-forward: the branch was an ancestor of it). No file of mine rode T52.
+
+- **13ed57d0**: `tests/sim/boss/beat-ground-tell.test.ts` (new, one clause). In every land and form of the
+  five roles as built (`rolesOn`), on the tick a mark of the beats' ground comes into the role's bag: laid
+  'tell', the tick its tell ends is ahead of the tick the state holds, and its tell without the first
+  loop's extra has a length too; laid otherwise, it is 'live' and that tick is its first. And each of the
+  eight grounds the signatures answer was laid in a ride, by its name. No line of the game's code moves.
+- **MEASURED, 8:59:41 to 8:59:58 AM MT, 1 of 1**, five loops a ride (the Runner's ride plays no loop in the
+  fixture and lays no ground: its signatures answer none, STATED by a search of `src/sim/boss` for `lifeS:`):
+
+| Ground | Where | Marks laid | Live at once | Shortest tell without the extra |
+| --- | --- | --- | --- | --- |
+| Slab Shard | Skylord, land 6 | 40 | 0 | 54 ticks |
+| Ember Rift | Warlord, land 6 | 16 | 0 | 54 ticks |
+| Wall-Shatter Ricochet | Marksman, land 5 | 260 | 0 | 54 ticks |
+| False Moorings | Bombardier, land 3 | 6 | 0 | 60 ticks |
+| Snag the Chain | Bombardier, land 8 | 10 | 0 | 54 ticks |
+| Chain Blast | Bombardier, land 4, stronger | 1 | 0 | 54 ticks |
+| Acid Backwash | Marksman, land 3 | 12 | 12 (`told`) | none |
+| Backdraft Bloom | Bombardier, land 2 | 6 | 6 (`told`) | none |
+
+- **IT BITES** (MEASURED, 9:00:09 AM MT): with `layGround`'s tell set to nought after the first loop (a
+  change of the test's time alone, set back, the tree clean after) it is red: "Skylord, land 6: Slab Shard
+  is laid 'tell' on tick 1104 and its tell ends on tick 1104".
+- **NOT HELD BY IT**: a ground a signature answers only where these rides do not go (the rider stands still
+  and every way-out check is answered yes). The search for `lifeS:` is the other half, and it is a reading.
+- MEASURED on 13ed57d0, alone: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss`, 9:00:26 to 9:06:45
+  AM MT, exit 0: 259 files passed and 1 skipped (260; the one skipped is `marks-in-window.measure.test.ts`,
+  not the seat's), 4,431 passed, 0 failed, 22 skipped, 11 todo, 377.47 s.
+- NOT RUN: the quick list, the build, the replay, the whole `npm test`, Chromium. Tests alone: no stored
+  ride can move by it (no file of `src` differs from main fe55e8f6).
+- PICKS: none new. The watch asks the eight names; a ninth ground is held by it only where a ride lays it.
 
 ## J2b: THE WARLORD'S CALL TO ARMS WRITES `BossFight.entryMarks`; a child over the T51 hand-in (Dec 6, 2026, 5:26 AM MT)
 
