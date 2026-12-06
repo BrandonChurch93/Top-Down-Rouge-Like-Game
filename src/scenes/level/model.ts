@@ -7,7 +7,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, isHoled, leftOf, markFamilyOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, hudOverGround, isHoled, leftOf, markFamilyOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -39,6 +39,8 @@ import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds,
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
 import { markOutsetL } from './in-mark';
+import { hasEntryChevron, hiddenMarker, hiddenReachL, hiddenShareLeast } from './hidden-mark';
+import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { aimAngle, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
@@ -651,6 +653,19 @@ export class SceneModel {
   private givesSolids: readonly Solid[] | undefined = undefined;
   /** The danger marks as painted at a tick, for decideGives alone: never a picture's list. */
   private readonly markItems: DrawItem[] = [];
+  /**
+   * The danger marks whose marker shows at the last tick (hiddenDangers; kit/addenda/041, hidden-mark.ts), the
+   * entries to use again, the marks of a tick listed aside for it, the rectangle shown and what is drawn over
+   * it on the ground, and the rectangles the app says its interface is drawn over, in shares of the window
+   * (setDrawnOver); null: not told.
+   */
+  private readonly hidden: HiddenDanger[] = [];
+  private readonly hiddenSpare: HiddenDanger[] = [];
+  private readonly hiddenItems: DrawItem[] = [];
+  private readonly hiddenWin: GroundRect = { x: 0, y: 0, w: 0, h: 0 };
+  private readonly hiddenCover: GroundRect[] = [];
+  private hiddenCovers = 0;
+  private drawnOver: readonly GroundRect[] | null = null;
   /** What is wanted of each column of the solid in hand (decideGives), and a list to work in. */
   private readonly wantLoss: number[] = [];
   private readonly wantOver: number[] = [];
@@ -714,6 +729,104 @@ export class SceneModel {
   }
 
   /**
+   * The danger marks whose marker shows on the step of the last tick() (kit/addenda/041, rule 4: "On every
+   * step on which the mark's hidden share is `hidden_hazard_marker_share` or more AND the nearest paint of
+   * the mark lies within `hidden_hazard_marker_reach_L` of the knight's place"), in the order of the rules'
+   * list of hazards; none before a first tick and after a reset. For each: the hazard's id, its maker (-1
+   * where no body laid it), the middle of its hidden paint on the ground, the share hidden and the gap to
+   * the knight. The marker is "always on" (rule 1): the Guide arrows' switch does not reach it. The list and
+   * its entries are the model's own and are used again by the next tick: copy what you keep. For the
+   * interface, which lays the marker at the HUD-safe edge "on the side where the hidden paint lies" (rule 5).
+   */
+  hiddenDangers(): readonly HiddenDanger[] {
+    return this.hidden;
+  }
+
+  /**
+   * Where the interface is DRAWN over the window (kit/addenda/041, rule 3: "the paint under a drawn piece of
+   * the interface (the top strip's pieces, counted piece by piece as they are drawn; the empty depth between
+   * them hides nothing)"): the rectangles of its drawn pieces, each in SHARES of the window (x and w of its
+   * width from its left side, y and h of its height from its top), or null for not told. The list is read
+   * at every tick and never kept in part: the app may write in it between ticks.
+   * PICK (the addendum names no door and no unit for the pieces; shares of the window stand at every view
+   * of the field, since the interface does not grow with the field's zoom). To undo: this door.
+   * Until it is told, the pieces the rules know (State.view.base.hudOver, the contract's hudOverGround) are
+   * the only ones counted, and the top strip's own are NOT: a need of the scene, said in its report.
+   */
+  setDrawnOver(rects: readonly GroundRect[] | null): void {
+    this.drawnOver = rects;
+  }
+
+  private letHiddenGo(): void {
+    for (const h of this.hidden) this.hiddenSpare.push(h);
+    this.hidden.length = 0;
+  }
+
+  /** One more rectangle of the ground a piece of the interface is drawn over at this tick. */
+  private coverAt(x: number, y: number, w: number, h: number): void {
+    let c = this.hiddenCover[this.hiddenCovers];
+    if (c === undefined) {
+      c = { x: 0, y: 0, w: 0, h: 0 };
+      this.hiddenCover.push(c);
+    }
+    c.x = x; c.y = y; c.w = w; c.h = h;
+    this.hiddenCovers++;
+  }
+
+  /**
+   * Which danger marks show their marker at this tick (hiddenDangers). Each ground mark of a strike that
+   * hurts, and of no family that has its own chevron, is listed aside as it is painted at the tick (as
+   * decideGives lists them: the last picture's list and its items are not touched) and asked of
+   * hidden-mark.ts with the rectangle the rules show (State.view: no jolt moves it) and the knight's place.
+   */
+  decideHidden(state: State): void {
+    this.letHiddenGo();
+    const hazards = state.hazards;
+    if (hazards.length === 0) return;
+    const now = state.clock.tick;
+    const least = hiddenShareLeast();
+    const reach = hiddenReachL();
+    const v = state.view;
+    const win = this.hiddenWin;
+    let ready = false;
+    const listed = this.out;
+    const used = this.used;
+    const marks = this.hiddenItems;
+    marks.length = 0;
+    this.out = marks;
+    for (const h of hazards) {
+      if (h.phase === 'spent' || isNeutralHazard(h) || !isGround(h, now) || hasEntryChevron(h)) continue;
+      if (!ready) {
+        // The window and what is drawn over it, once a tick and only where a mark asks.
+        ready = true;
+        this.clipsFor(state, now);
+        win.x = v.x - v.w / 2;
+        win.y = v.y - v.h / 2;
+        win.w = v.w;
+        win.h = v.h;
+        this.hiddenCovers = 0;
+        if (v.base.hudOver !== undefined) for (const p of hudOverGround(state)) this.coverAt(p.x, p.y, p.w, p.h);
+        if (this.drawnOver !== null) for (const p of this.drawnOver) this.coverAt(win.x + p.x * v.w, win.y + p.y * v.h, p.w * v.w, p.h * v.h);
+        this.hiddenCover.length = this.hiddenCovers;
+      }
+      const from = marks.length;
+      this.hazard(h, now, STANDS_AT, false, state.enemies);
+      const it = marks[from];
+      if (it === undefined || it.kind !== 'hazard') continue;
+      const entry = this.hiddenSpare.pop() ?? { id: 0, maker: -1, x: 0, y: 0, share: 0, gapL: 0 };
+      if (!hiddenMarker(it, state.rider.pos.x, state.rider.pos.y, win, this.hiddenCover, entry, least, reach, this.markOutset)) {
+        this.hiddenSpare.push(entry);
+        continue;
+      }
+      entry.id = h.id;
+      entry.maker = h.owner === 'enemies' && h.ownerId >= 0 ? h.ownerId : -1;
+      this.hidden.push(entry);
+    }
+    this.out = listed;
+    this.used = used;
+  }
+
+  /**
    * The ids of the elites whose own edge cue the pictures of the last tick() list: those going off, in the
    * order they were taken off (the id each had), then those coming on, in the order they began to come; none
    * before a first tick and after a reset. The list is the model's own and is used again by the next tick:
@@ -774,6 +887,7 @@ export class SceneModel {
   /** Forget everything of a run. */
   reset(): void {
     this.cued.length = 0;
+    this.letHiddenGo();
     this.roarGust.reset();
     this.worn.clear();
     this.numbersLetGo = 0;
@@ -1322,6 +1436,7 @@ export class SceneModel {
     // What each standing solid gives way to at this tick (give-way.ts): by ticks, so that every picture
     // rate and a replay draw the same.
     this.decideGives(state, false);
+    // The danger marks whose marker shows on this step (kit/addenda/041): by ticks too, for the same reason.
   }
 
   /**
