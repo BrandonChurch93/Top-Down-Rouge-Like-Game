@@ -162,15 +162,17 @@ function thingsUnderPlate(elements: readonly LayoutElement[], tool: LayoutElemen
 /**
  * Every row of words a thing holds, where the page shows it: an element that says something takes the rows
  * its words need in its width (src/ui/own-words.ts, `needOf`), each a line high, the rows together where the
- * composer sets them in its box (src/ui/compose.ts: at its top, at its foot, else in its middle). Before the
- * table of widths has come, the element's box is its one row.
+ * composer sets them in its box (src/ui/compose.ts: at its top, at its foot, else in its middle). Where that is
+ * not sure, the element's whole box stands for its words and is not cut: words beside an icon (the painter
+ * breaks them in the room the icon leaves), words that ask more than their box (the painter sets them
+ * smaller), and every word before the table of widths has come.
  */
 function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file']): Span[] {
   const own: Span[] = [];
   if (says(el)) {
     const whole = spanOf(el, x, y);
-    const need = needOf(el, file);
-    if (need === null || need.lines < 1) own.push(whole);
+    const need = el.icon === undefined ? needOf(el, file) : null;
+    if (need === null || need.lines < 1 || need.height > whole.foot - whole.top + HAIR) own.push(whole);
     else {
       const air = whole.foot - whole.top - need.height;
       const first = whole.top + (el.valign === 'top' ? 0 : el.valign === 'bottom' ? air : air / HALVES);
@@ -184,25 +186,27 @@ function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file
 /**
  * Where a tool's plate rests (the lead's ruling of Dec 6, 2026, 2:16 PM MT: "it rests as the sheet does, its
  * top on a border of a line of the card above"). Laid, it ends at `foot` (over its tool's top edge) and holds
- * `need` of lines, each `line` high. It may give by a line: its foot stands where it was laid or on a border of
- * a thing up to a line over that, its top where its lines ask or on a border up to a line over that, never off
- * the page. Of those places it takes the one whose top and foot cut the fewest things (none, where one cuts
- * none); of places that cut as little, the foot nearest its tool, then the top nearest its lines.
+ * `need`: its words, `words` high, and the air about them; a line of them is `line` high. It may give: its
+ * foot stands where it was laid or on a border of a thing up to a line over that, its top where its lines ask
+ * or on a border up to its words' height over that, never off the page. Of those places it takes the one
+ * whose top and foot cut the fewest things (none, where one cuts none); of places that cut as little, the foot
+ * nearest its tool, then the top nearest its lines.
  * PICK D8 (the ruling names the top; the foot cuts a row too where the plate is wider than its tool and lies
  * over what stands beside it): the foot rests too, and only upward: under it the finger rests on the tool.
  * PICK D9 (a sheet hides no line but the choice's; over the first tool of a column stand the title and the
  * ride's figures): a plate may hide a whole row of anything.
  * PICK D10 (the ruling names no bound; a plate over two cards, whose rows stand at different heights, or over
  * a column of tools, finds its nearest rest that cuts nothing far off: measured, more than twice its height, or
- * more than two tools from its own): it gives by a line of its own words at the most, so it is never barer
- * than a line and never farther than a line from its tool; within that it cuts as little as it may.
+ * more than two tools from its own): its foot gives by a line of its words at the most, so it stays by its
+ * tool; its top by the height of its words at the most, so its air is never more than its words; within that
+ * it cuts as little as it may.
  */
-function restOver(foot: number, need: number, line: number, page: Box, things: readonly Span[]): { y: number; tall: number } {
+function restOver(foot: number, need: number, line: number, words: number, page: Box, things: readonly Span[]): { y: number; tall: number } {
   const pageTop = page[Y];
   const cuts = (edge: number): number => things.filter((t) => t.top + HAIR < edge && edge < t.foot - HAIR).length;
   const edges = [pageTop, ...things.flatMap((t) => [t.top, t.foot])];
   const places = [foot, ...edges].filter((f) => f <= foot + HAIR && f >= foot - line - HAIR)
-    .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + HAIR && t >= f - need - line - HAIR && t >= pageTop - HAIR).map((t) => ({ t, f, cut: cuts(t) + cuts(f) })));
+    .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + HAIR && t >= f - need - words - HAIR && t >= pageTop - HAIR).map((t) => ({ t, f, cut: cuts(t) + cuts(f) })));
   if (places.length === 0) return { y: Math.max(pageTop, foot - need), tall: need };
   const best = places.reduce((a, b) => (b.cut < a.cut || (b.cut === a.cut && (b.f > a.f + HAIR || (Math.abs(b.f - a.f) <= HAIR && b.t > a.t))) ? b : a));
   return { y: best.t, tall: best.f - best.t };
@@ -340,8 +344,8 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
   const x = kept(tool.box[X]! + (tool.box[W]! - wide) / HALVES, wide, page[X], page[W]);
   // At rest on borders of what lies under it (`restOver`); where it grew for that, its words stand together in its middle.
   const about = thingsUnderPlate(elements, tool, page, file).filter((t) => t.left < x + wide - HAIR && x < t.right - HAIR);
-  const words = lines.flat()[0]!;
-  const { y, tall } = restOver(tool.box[Y]! - p.pad / HALVES, laid.height, words.box![H]! / (words.lines ?? 1), page, about);
+  const first = lines.flat()[0]!;
+  const { y, tall } = restOver(tool.box[Y]! - p.pad / HALVES, laid.height, first.box![H]! / (first.lines ?? 1), laid.height - p.pad * HALVES, page, about);
   for (const el of lines.flat()) el.box![Y] = el.box![Y]! + (tall - laid.height) / HALVES;
   return { name, box: [x, y, wide, tall], part: CAPTION.part, role: READ, children: lines.flat() };
 }
