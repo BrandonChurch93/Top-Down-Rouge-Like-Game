@@ -2,6 +2,173 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 9:44 AM MT: DV-T53b, THE WORDS OF THE PLAN THAT NO FILE OF THE GAME NAMES: a tool, its reader and the reader's own test; the list read on the joined head trial/t52. No data moves.
+
+BY THE LEAD'S MAILS of 9:34 AM (no row of mine in OWED rev 147 waits on nothing: O143, O819, O1074 not owed; O445 the lords' and the mapper's; O1254 handed in; O1448 on the bodies' ask; O397 and O375 ruled to stay) and 9:37 AM ("YES, your pick ... a list and no gate; over b389fd25. The exact count and the list to me when it stands").
+
+WHAT STANDS: `pipeline/words-unread.mjs` (the tool), `pipeline/lib/wordsunread.mjs` (the reader), `pipeline/tests/wordsunread.test.mjs` (6 node tests on made-up files and made-up keys: no line of another owner is read, so no change of the game's code turns it red), a paragraph of `pipeline/README.md`. RED FIRST: the test before the reader, 0 passed at 9:37:41 AM (the module was not there); the sixth test (a key's words in a file of the data) red at 9:39:19 AM before its rule.
+
+THE COUNT, MEASURED by the tool on trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (detached, 9:40:25 AM; the tool run from a copy with `--root`): 813 keys; 255 whole in the game's code; 304 whole in a carried file (a layout, a table) and in no code; 108 by a pattern of the code; 137 only through the data beside the text; 9 BY NO FILE. On my own branch (main fe55e8f6) the last figure is 13: T52's heads read four more (`menu.wait.land`, `run.result.damage_mount`, `run.result.damage_total_k`, `_m`).
+
+HOW TO READ IT (the limits, said once): it is a reading of letters. "Named" is not "shown". Of the 137 through the data: 72 are the Bestiary's lines whose WORDS a view carries (the Codex reads the view); 6 are the names of the land rules of lands 3 to 8 (`menu.codex.rule_la3` to `_la8`), whose words stand in the attack cards and whose keys no file names (a carried layout names `_la2` alone; MEASURED by `rg`: no file of the game's code names `rule_la` of the Codex); 37 stand whole in a view, a table or a card of the ranks (a binder may read them from there: not said by this list); and 22 stand whole ONLY in the plan's own composed screens (`src/data/ui/screens_*.json`) or the plan's tables (`src/data/plan-tables/`), which no file of the game's code names for words (MEASURED by `rg`: no file of src/ outside src/data names `screens_menus` or `screens_run`). THE CANDIDATES FOR WORDS NO SCREEN SHOWS ARE THEREFORE 37: the 9, the 22 and the 6. STATED, not measured: whether any of them is shown by other words of its screen.
+
+MEASURED, alone, on agent/data-views with these files (9:41 to 9:43 AM): `npm run data` 0 (239 node tests pass, 0 fail; 0 settings differ; data set de035cc1..., unchanged); data:check 0; plan-values 0; tsc 0; tests/data + quick list 77 files, 362 passed, 0 failed, 0 skipped; build 0. NOT RUN: whole npm test; any ride.
+
+THE LIST AS THE TOOL WROTE IT ON trial/t52 (its headings set one step lower):
+
+### The words of the plan that no file of the game names
+
+Made by `node pipeline/words-unread.mjs`. A reading of letters: "named" is not "shown", and a key put together in a way the reader's patterns do not see is listed though it is read. A list to order from; no test stands on it.
+
+Read: 813 keys of `src/data/text.json`; 4645 files under `src/` (718 of the game's code, 3853 carried, 74 of the data beside the text). Left unread: src/app/doorways/app-wordings.json (its own note: no build reads it).
+
+| How a key is named | Keys |
+|---|---|
+| whole in a file of the game's code | 255 |
+| whole in a file the game carries (a layout, a table), and in no code | 304 |
+| by a pattern of the game's code (a start, or a template with a hole) | 108 |
+| only through the data beside the text (a view, a card of the ranks) | 137 |
+| BY NO FILE | 9 |
+
+#### Named by no file: 9
+
+##### game-plan/GAME-PLAN-text.md: 12. Item cards: weapons, evolved forms, fusions (1)
+
+| Key | Line | Words | The plan's mark |
+|---|---|---|---|
+| `card.count.longbow` | game-plan/GAME-PLAN-text.md l.805 | {n, plural, one {+1 Arrow} other {+# Arrows}} | MEASURED UI3-1 (`+1 Arrow`) |
+
+##### game-plan/GAME-PLAN-text.md: 14. Mutation stage cards (1)
+
+| Key | Line | Words | The plan's mark |
+|---|---|---|---|
+| `card.mutation.stage` | game-plan/GAME-PLAN-text.md l.985 | Stage {n} of 3 | PROPOSAL |
+
+##### game-plan/GAME-PLAN-text.md: 10. Title, Main menu, Resume and save prompts (1)
+
+| Key | Line | Words | The plan's mark |
+|---|---|---|---|
+| `menu.common.close` | game-plan/GAME-PLAN-text.md l.362 | CLOSE | PROPOSAL |
+
+##### game-plan/GAME-PLAN-text.md: 11e. Settings (`GAME-PLAN-settings.md`, labels from the settings writer) (1)
+
+| Key | Line | Words | The plan's mark |
+|---|---|---|---|
+| `menu.settings.language.label` | game-plan/GAME-PLAN-text.md l.675 | Language | PROPOSAL (settings writer; hidden in the English browser build, LR36) |
+
+##### kit/addenda/038-level-up-keeps-one-margin.md: The words (1)
+
+| Key | Line | Words | The plan's mark |
+|---|---|---|---|
+| `run.card.hint_read_all` | kit/addenda/038-level-up-keeps-one-margin.md l.21 | Keep a finger on a card to read everything it does | PROPOSAL (the planning chat's plan of Dec 5, 2026, point 12; addendum 037, rule 15) |
+
+##### game-plan/GAME-PLAN-text.md: 5. Level-up cards and the short hand (Screens 4 and 20) (3)
+
+| Key | Line | Words | The plan's mark |
+|---|---|---|---|
+| `run.card.tool_dim_banish` | game-plan/GAME-PLAN-text.md l.170 | No item to banish | PROPOSAL (LR493 P2C-194 (i)) |
+| `run.card.tool_dim_hold` | game-plan/GAME-PLAN-text.md l.169 | No item to hold | PROPOSAL (LR493 P2C-194 (i)) |
+| `run.card.tool_dim_skip` | game-plan/GAME-PLAN-text.md l.171 | No item to skip | PROPOSAL (LR493 P2C-194 (i)) |
+
+##### pipeline/words.picks.tsv: pipeline/words.picks.tsv (1)
+
+| Key | Line | Words | The plan's mark |
+|---|---|---|---|
+| `run.pause.stalled` | pipeline/words.picks.tsv l.9 | The game stalled and paused itself. | PICK |
+
+#### Named only through the data beside the text: 137
+
+| By | In | Keys | The first of them |
+|---|---|---|---|
+| `whole` | src/data/ui/screens_menus.json | 9 | `achievement.progress` |
+| `its words` | src/data/views.json | 72 | `bestiary.enemy_la1_battlement_gargoyle.lore` |
+| `whole` | src/data/text.json (rankCards) | 6 | `card.count.cinder_hatchets` |
+| `whole` | src/data/tables.json | 18 | `card.mutation.mutation_blight_blight_veins.line` |
+| `whole` | src/data/views.json | 13 | `card.relic.barding.armour` |
+| `its words` | src/data/attack-cards.json | 6 | `menu.codex.rule_la3` |
+| `whole` | src/data/plan-tables/SCREENS-menus.json | 1 | `menu.land.found_named` |
+| `whole` | src/data/plan-tables/STORES.json | 7 | `menu.settings.privacy_choices` |
+| `whole` | src/data/ui/screens_run.json | 5 | `run.defeat.ring_heading_lord` |
+
+Each key that stands whole in a file of the data and in no file of the game:
+
+| Key | Line | Words | Named in |
+|---|---|---|---|
+| `achievement.progress` | game-plan/GAME-PLAN-text.md l.1029 | {done} of {count} | src/data/ui/screens_menus.json |
+| `card.count.cinder_hatchets` | game-plan/GAME-PLAN-text.md l.799 | {n, plural, one {+1 Hatchet} other {+# Hatchets}} | src/data/text.json (rankCards) |
+| `card.count.iron_snares` | game-plan/GAME-PLAN-text.md l.800 | {n, plural, one {+1 Snare} other {+# Snares}} | src/data/text.json (rankCards) |
+| `card.count.plague_mire` | game-plan/GAME-PLAN-text.md l.804 | {n, plural, one {+1 Pool} other {+# Pools}} | src/data/text.json (rankCards) |
+| `card.count.rune_stones` | game-plan/GAME-PLAN-text.md l.802 | {n, plural, one {+1 Stone} other {+# Stones}} | src/data/text.json (rankCards) |
+| `card.count.storm_falcons` | game-plan/GAME-PLAN-text.md l.803 | {n, plural, one {+1 Falcon} other {+# Falcons}} | src/data/text.json (rankCards) |
+| `card.count.thunder_bell` | game-plan/GAME-PLAN-text.md l.801 | {n, plural, one {+1 Bolt} other {+# Bolts}} | src/data/text.json (rankCards) |
+| `card.mutation.mutation_blight_blight_veins.line` | game-plan/GAME-PLAN-text.md l.1005 | Foes that touch your mount get Rot. | src/data/tables.json |
+| `card.mutation.mutation_blight_blightborn.line` | game-plan/GAME-PLAN-text.md l.1009 | Foes that die with Rot burst and spread it. | src/data/tables.json |
+| `card.mutation.mutation_blight_plague_hide.line` | game-plan/GAME-PLAN-text.md l.1007 | When you are hit, a puff of rot bursts out. | src/data/tables.json |
+| `card.mutation.mutation_fire_blazing_hooves.line` | game-plan/GAME-PLAN-text.md l.989 | A longer flame trail, with more Burn. | src/data/tables.json |
+| `card.mutation.mutation_fire_ember_hooves.line` | game-plan/GAME-PLAN-text.md l.987 | A short flame trail behind your mount Burns foes. | src/data/tables.json |
+| `card.mutation.mutation_fire_scorched_earth.line` | game-plan/GAME-PLAN-text.md l.991 | A wide trail of scorched ground that lasts longer. | src/data/tables.json |
+| `card.mutation.mutation_frost_frost_breath.line` | game-plan/GAME-PLAN-text.md l.1011 | Now and then your mount breathes a short cold cone that Chills. | src/data/tables.json |
+| `card.mutation.mutation_frost_rime_horns.line` | game-plan/GAME-PLAN-text.md l.1013 | A longer breath with stronger Chill. | src/data/tables.json |
+| `card.mutation.mutation_frost_winter_crown.line` | game-plan/GAME-PLAN-text.md l.1015 | A long freezing breath that Freezes small foes. | src/data/tables.json |
+| `card.mutation.mutation_holy_halo.line` | game-plan/GAME-PLAN-text.md l.1017 | Each kill heals you a little. | src/data/tables.json |
+| `card.mutation.mutation_holy_radiant_glory.line` | game-plan/GAME-PLAN-text.md l.1021 | Now and then a flash Smites the strongest foes on screen. | src/data/tables.json |
+| `card.mutation.mutation_holy_wings_of_light.line` | game-plan/GAME-PLAN-text.md l.1019 | A wing sweep beside your mount pushes small foes back. | src/data/tables.json |
+| `card.mutation.mutation_steel_forged_plate.line` | game-plan/GAME-PLAN-text.md l.999 | Foes your mount rams take Bleed. | src/data/tables.json |
+| `card.mutation.mutation_steel_ironclad.line` | game-plan/GAME-PLAN-text.md l.1003 | When you are hit, a pulse pushes foes back, then rests a while. | src/data/tables.json |
+| `card.mutation.mutation_steel_war_barding.line` | game-plan/GAME-PLAN-text.md l.1001 | Foes that touch your mount take damage. | src/data/tables.json |
+| `card.mutation.mutation_storm_living_lightning.line` | game-plan/GAME-PLAN-text.md l.997 | Mane and tail turn to lightning. Arcs chain between foes. | src/data/tables.json |
+| `card.mutation.mutation_storm_static_charge.line` | game-plan/GAME-PLAN-text.md l.993 | Foes close to you while you gallop take Shock. | src/data/tables.json |
+| `card.mutation.mutation_storm_stormcrest.line` | game-plan/GAME-PLAN-text.md l.995 | Now and then an arc leaps from the mane to a near foe. | src/data/tables.json |
+| `card.relic.barding.armour` | game-plan/GAME-PLAN-text.md l.953 | Armour +{n} | src/data/views.json |
+| `card.relic.fletching.pierce` | game-plan/GAME-PLAN-text.md l.967 | Pierce +{n} | src/data/views.json |
+| `card.relic.fletching.proj_speed` | game-plan/GAME-PLAN-text.md l.966 | Projectile speed +{pct}% | src/data/views.json |
+| `card.relic.gamblers_bones.chests` | game-plan/GAME-PLAN-text.md l.975 | Better chests | src/data/views.json |
+| `card.relic.gamblers_bones.crit` | game-plan/GAME-PLAN-text.md l.974 | Critical chance +{pct}% | src/data/views.json |
+| `card.relic.grimoire.area` | game-plan/GAME-PLAN-text.md l.962 | Area +{pct}% | src/data/views.json |
+| `card.relic.hourglass.attack_speed` | game-plan/GAME-PLAN-text.md l.960 | Attack speed +{pct}% | src/data/views.json |
+| `card.relic.lodestone.pickup` | game-plan/GAME-PLAN-text.md l.972 | Pickup range +{pct}% | src/data/views.json |
+| `card.relic.quiver.projectiles` | game-plan/GAME-PLAN-text.md l.958 | Projectiles +{n} | src/data/views.json |
+| `card.relic.reliquary.duration` | game-plan/GAME-PLAN-text.md l.964 | Duration +{pct}% | src/data/views.json |
+| `card.relic.scholars_crown.experience` | game-plan/GAME-PLAN-text.md l.977 | Experience +{pct}% | src/data/views.json |
+| `card.relic.trolls_heart.health` | game-plan/GAME-PLAN-text.md l.969 | Max health +{pct}% | src/data/views.json |
+| `card.relic.trolls_heart.mend` | game-plan/GAME-PLAN-text.md l.970 | Heal {s} health a second | src/data/views.json |
+| `menu.achievements.reward` | game-plan/GAME-PLAN-text.md l.625 | Reward: {look} | src/data/ui/screens_menus.json |
+| `menu.codex.hint_evolve` | game-plan/GAME-PLAN-text.md l.597 | A weapon at rank 5 and its relic, at a chest. | src/data/ui/screens_menus.json |
+| `menu.codex.lands` | game-plan/GAME-PLAN-text.md l.606 | Found in {land} | src/data/ui/screens_menus.json |
+| `menu.land.best_lord` | game-plan/GAME-PLAN-text.md l.428 | Best lord fight | src/data/ui/screens_menus.json, src/data/ui/screens_run.json |
+| `menu.land.event_ambush` | game-plan/GAME-PLAN-text.md l.445 | Ambush | src/data/ui/screens_menus.json |
+| `menu.land.event_lord` | game-plan/GAME-PLAN-text.md l.446 | The lord | src/data/ui/screens_menus.json |
+| `menu.land.event_stampede` | game-plan/GAME-PLAN-text.md l.442 | Stampede lane | src/data/ui/screens_menus.json |
+| `menu.land.found_named` | game-plan/GAME-PLAN-text.md l.431 | Found here: {weapon} | src/data/plan-tables/SCREENS-menus.json |
+| `menu.land.longest` | game-plan/GAME-PLAN-text.md l.424 | Longest survived {clock} | src/data/ui/screens_menus.json |
+| `menu.settings.privacy_choices` | game-plan/STORES.md l.666 | PRIVACY CHOICES | src/data/plan-tables/STORES.json |
+| `menu.settings.report_ad` | game-plan/STORES.md l.667 | REPORT AN AD | src/data/plan-tables/STORES.json |
+| `run.defeat.ring_heading_lord` | game-plan/GAME-PLAN-text.md l.325 | {boss}, Phase {phase} of {phases} | src/data/ui/screens_run.json |
+| `run.result.achievement_moved` | game-plan/GAME-PLAN-text.md l.318 | {achievement}: {done} of {count} | src/data/ui/screens_run.json |
+| `run.result.land_open` | game-plan/GAME-PLAN-text.md l.316 | {land} is open. | src/data/ui/screens_run.json |
+| `run.result.look_won` | game-plan/GAME-PLAN-text.md l.317 | Look won: {look} | src/data/ui/screens_run.json |
+| `run.result.mount_won` | game-plan/GAME-PLAN-text.md l.315 | Mount won: {mount} | src/data/ui/screens_run.json |
+| `run.revive.ad` | game-plan/STORES.md l.661 | WATCH AN AD TO RISE | src/data/plan-tables/STORES.json |
+| `run.revive.ad_mark` | game-plan/STORES.md l.662 | AD | src/data/plan-tables/STORES.json |
+| `run.revive.ad_none` | game-plan/STORES.md l.665 | No ad is ready right now. | src/data/plan-tables/STORES.json |
+| `run.revive.ad_subline` | game-plan/STORES.md l.663 | One ad, one rise with {pct}% health. Once a run. | src/data/plan-tables/STORES.json |
+| `run.revive.ad_wait` | game-plan/STORES.md l.664 | Getting an ad ready | src/data/plan-tables/STORES.json |
+
+#### Named by a pattern of the code alone: 108
+
+| By | In | Keys | The first of them |
+|---|---|---|---|
+| `card.<...>.desc` | src/ui/binders/codex_armoury.ts | 21 | `card.evolved.evolved_aegis_of_the_last_keep.desc` |
+| `card.mutation.<...>.name` | src/ui/words.ts | 18 | `card.mutation.mutation_blight_blight_veins.name` |
+| `card.relic.<...>.desc` | src/ui/binders/codex_armoury.ts | 11 | `card.relic.barding.desc` |
+| `card.stat.<...>` | src/ui/binders/level_up.ts | 19 | `card.stat.area` |
+| `card.weapon.<...>.desc` | src/ui/binders/chest.ts | 15 | `card.weapon.blight_curse.desc` |
+| `menu.main.<...>` | src/ui/binders/main_menu.ts | 1 | `menu.main.longest` |
+| `menu.settings.choice.<...>` | src/ui/binders/remap_keys.ts | 13 | `menu.settings.choice.all` |
+| `menu.stable.<...>` | src/ui/binders/stable.ts | 4 | `menu.stable.ninth` |
+| `menu.store.<...>` | src/ui/binders/store.ts | 1 | `menu.store.item_name` |
+| `menu.upgrades.<...>` | src/ui/binders/buy_confirm.ts | 5 | `menu.upgrades.up_area_desc` |
+
 ## Dec 6, 2026, 9:06 AM MT: DV-T53a, a test alone (no data moves): what fills a blank, against the value the plan names as its longest. And my own list on the joined head trial/t52.
 
 ON trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (detached, run alone, 8:56:33 to 8:59:24 AM), MEASURED: `npm run data` 0 (233 node tests pass, 0 settings differ, data set de035cc1..., src/data untouched by the run); data:check 0; plan-values 0; touch-wordings 0; tsc 0; tests/data + quick list 76 files, 358 passed, 0 failed, 0 skipped; build 0; the readers of my words (tests/ui/fit, fit-measure, doorways/app-wordings, sound/plan-budget, tests/tools) 33 files, 652 passed, 0 failed, 1 skipped. No red. My files on that head equal 9246b39c. No addendum after 041. Mailed to the lead at 9:00 AM.
