@@ -25,7 +25,7 @@ MEASURED: `npx vitest run` of 406 files (the 82 of tests/sim/weapons, and the 32
 - l.134 the Snares, "a line straight behind the knight": riding up or down the line lay to his SIDE, not on his trail (a fault a player meets). Evolved, "at 45, 135, 225 and 315 deg from the facing": the same four places on either side, so the turn could not be seen; it shows on a ride aslant.
 - The Cathedral (l.1129, l.1130; setting l.1626 "first on the facing", every 60 deg): half a turn is three steps, so the six beams were one set on both sides; "turned with the facing" was held by no test and could not be.
 - l.125 the Lance, "a straight lane on the facing", with l.193 (riding straight is by the HEADING inside 25 deg): a couch earned riding up thrust sideways.
-- l.126 the Flail and l.138 the Ray ("starts on the facing"), l.124 the Greatsword's sides and its round "starting on the facing", l.129 the Hatchets' fan, l.131 the Horn's cone, l.136 the Rune Stones: each now on any direction.
+- l.126 the Flail and l.139 the Ray ("starts on the facing"), l.124 the Greatsword's sides and its round "starting on the facing", l.129 the Hatchets' fan, l.131 the Horn's cone, l.136 the Rune Stones: each now on any direction.
 
 ### What the scene needs (STATED by reading src/scenes/level/model.ts and src/world/effects; the capture's clip is the measure)
 
