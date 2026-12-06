@@ -16,6 +16,8 @@
 //   l.33  a tell of the first pass is longer by a hold on its last wound-up pose, with no new key (LR79);
 //   l.38  a phase break: the three keys of its gate at their three times;
 //   l.43  the death: its six keys at their times, the last to the end;
+//         AND AFTER ITS END (the scene lists the dead body with `deadAt` and no step, src/scenes/level/model.ts,
+//         layDead): the last death key lies and fades over the boss's fall (lordPoseAt, the first lines);
 //   l.45  a tell's keys within the base tell; an impact key at a strike's onset; a plain recovery's keys at
 //         three shares of its time; an open one's exposed pose at onset, its second key, the pick-up to guard;
 //   l.840 the march: K1 and K2 a weight transfer each, the drawn step over his speed; K3 the ready pose.
@@ -27,6 +29,7 @@ import { lordKit, lordSection } from '../../sim/boss/lords/numbers';
 import { buildData } from '../../sim/contract/data';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../index';
+import { easeInOut } from './clip';
 import { noteBody } from './ice';
 import type { CodeMotion } from './plan';
 import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, hitLookOf, lineNumber, reducedHitTint } from './plan';
@@ -79,6 +82,8 @@ export interface LordTimes {
   /** The ticks from one key of a gate to the next (l.38), and of the death (l.43). */
   readonly gateKey: number;
   readonly deathKey: number;
+  /** The ticks his last death key takes to fade once he is dead (the item's `deadAt`). */
+  readonly deadFade: number;
   /** One weight transfer of the march at his walk: the drawn step over his speed (l.840). */
   readonly marchStep: number;
   /** The flinch, whole. */
@@ -134,6 +139,12 @@ export function lordBody(id: string, part: string, land: number): LordBody {
       openGuard: lineNumber('lord_open_guard_pct') / PER_CENT,
       gateKey: ticksOf(lineNumber('lord_gate_key_every_s')),
       deathKey: ticksOf(lineNumber('lord_death_key_every_s')),
+      // PICK (the lead's YES of Dec 5, 2026, 2:26 PM MT: "an item with deadAt shows the last death key faded over
+      // the fall"; game-plan/ENEMIES-lords.md l.43 names the death's keys and "cleanup" at its end, and no time
+      // of a fade): the fall of every boss, `boss_death_fall_s` (game-plan/ENEMIES-bosses.md l.231, "fall and
+      // fade"; the giants' painter fades a boss's last death key through it, big/big.ts). To undo: another
+      // setting's name here.
+      deadFade: ticksOf(settingNumber('boss_death_fall_s')),
       marchStep: ticksOf(kit.marchStepL / kit.walkLs),
       flinch: ticksOf(settingNumber('boss_flinch_s')),
       breath: HOLDS_A_BREATH * motion.holdTicks,
@@ -157,6 +168,8 @@ export interface LordMoment {
   readonly card?: string | undefined;
   readonly hitAt?: number | undefined;
   readonly speed?: number | undefined;
+  /** The tick the rules ended him (the scene's item of a dead body); absent while he lives, his death's six keys included. */
+  readonly deadAt?: number | undefined;
   /** He is open (the scene's flag `open`). */
   readonly open: boolean;
 }
@@ -166,7 +179,7 @@ export function lordMomentOf(item: WorldItem): LordMoment {
   return {
     id: item.id, state: item.state, phase: typeof picture === 'number' && picture >= 1 ? Math.floor(picture) : 1,
     stateSince: item.stateSince, until: item.until, card: item.card !== undefined && item.card !== '' ? item.card : undefined,
-    hitAt: item.hitAt, speed: item.speed, open: (item.flags & FLAG.open) !== 0,
+    hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt, open: (item.flags & FLAG.open) !== 0,
   };
 }
 
@@ -176,6 +189,8 @@ export interface LordPose {
   readonly frame: string;
   /** The height's change as a share of the height: the breath of a held key. Within the plan's limit. */
   readonly squash: number;
+  /** How much of him shows, 0 to 1; absent: all of him. Less than all only once he is dead. */
+  readonly alpha?: number;
 }
 
 /** How many keys a set holds, as the pack says it. */
@@ -197,6 +212,19 @@ export function lordPoseAt(body: LordBody, keys: KeysOf, at: LordMoment, now: nu
   const breath = body.motion.squashShare * BREATH_SHARE * Math.sin((TURN * (now + ((at.id * APART_SHARE) % 1) * T.breath)) / T.breath);
   const guard: LordPose = { frame: `${P}-guard-1`, squash: breath };
   const held = (set: string, key = 0): LordPose => (keys(set) > key ? { frame: `${set}-${key + 1}`, squash: breath } : guard);
+  // HE IS DEAD (the item's `deadAt`). The rules end him at the END of his death (src/sim/boss/lords/frame.ts,
+  // finish): the six keys have played while he was `dying`, and from that tick the scene lists his dead body
+  // with `deadAt` and no step (src/scenes/level/model.ts, layDead) for as long as it lists a dead body. Before
+  // this line that item fell through to the guard below, and he STOOD UP AGAIN in his guard, whole, for that
+  // time (MEASURED Dec 5, 2026, on a made item that says his third phase: `p3-guard-1` at alpha 1 on every tick
+  // of the listing; the scene's dead item says no phase, so in the game the first phase's guard, STATED by
+  // reading layDead). Now the last death key lies, without breath, and fades to nothing over `times.deadFade`;
+  // after it nothing of him is laid. A part without a death set lays nothing.
+  if (at.deadAt !== undefined) {
+    const n = keys('death'), u = Math.max(now - at.deadAt, 0);
+    const alpha = n <= 0 || T.deadFade <= 0 || u >= T.deadFade ? 0 : u <= 0 ? 1 : 1 - easeInOut(u / T.deadFade);
+    return { frame: `death-${Math.max(n, 1)}`, squash: 0, alpha };
+  }
   // the step's ticks, where the item says them
   const timed = at.stateSince !== undefined && at.until !== undefined && at.until > at.stateSince;
   const t = timed ? Math.min(Math.max(now - at.stateSince, 0), at.until - at.stateSince) : 0;
@@ -295,11 +323,14 @@ export function lordPainter(body: LordBody, frames: FrameBook): WorldPainter {
     const pose = lordPoseAt(body, keys, at, now);
     const name = `${body.part}/${pose.frame}`, f = frames(name);
     if (!f) return;
+    // a dead lord whose last key has faded out: nothing of him, no shadow, no box told
+    if (pose.alpha !== undefined && pose.alpha <= 0) return;
     // PICK (game-plan/ENEMIES-lords.md l.38 "the visible safe break", l.42 "A shield hatch and text cue signal
     // invulnerability in breaks"): a lord who is no target (his entrance, a break, his death) is drawn whole:
     // the keys of his gates and of his death are read there, and the HUD says the shield. A regular that is no
     // target is drawn at the contour's alpha (regular.ts); to undo, that line here.
-    const alpha = 1;
+    // Once he is dead his last key fades (lordPoseAt), and his shadow and his outline with it.
+    const alpha = pose.alpha ?? 1;
     const shadow = frames(SHADOW_FRAME);
     if (shadow) sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare, shadow.hL * body.shadowShare, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
     // the height alone takes the breath, about the feet

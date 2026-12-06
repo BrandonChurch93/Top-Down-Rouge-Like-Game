@@ -11,6 +11,7 @@ import { drawnHeightL } from '../scenes/level/bodies';
 import { enemyById } from '../sim/contract/index';
 import type { Hazard, State } from '../sim/contract/index';
 import { bossStands } from './bind';
+import { DIMMED_STATE } from './compose';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { TOP_PINS } from './hud-top';
 import { designBox, pinnedRect } from './window-rule';
@@ -334,6 +335,19 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
 // The danger marks (the boss's, the lanes' chevrons) stay as l.405 writes them.
 export const CHEST_MARKER = 'chest edge marker';
 export const ELITE_MARKER = 'elite edge marker';
+/** The child of the chest's marker that is its picture of a chest, as the composed file names it. */
+export const CHEST_MARK = 'chest mark';
+/**
+ * The kit's piece the chest's marker shows (the lead's order of Dec 5, 2026, 11:50 AM MT: "the chest's marker
+ * shows a chest (the painted chest of the kit or of the cards builder's show, whichever the tree holds)"). The
+ * composed file names `art/cache/chest_ordinary.webp`, a picture of the composing's own cache: no such file is in
+ * the site and it names no item, so the composer laid its stand-in, an empty plate.
+ * PICK (research/round7/compose/layouts/hud/hud_chest_arrow_upright_phone.json l.984, which names a picture and
+ * no part; the kit's register holds two pictures of a chest): `chest.front.closed`, KIT 24, the painted chest
+ * seen from the front, closed, held for the run (a working look, not approved); `icon.single.chest` is the
+ * Upgrades' single with its arrow and says another thing. Easiest to undo: one name.
+ */
+export const CHEST_PIECE = 'chest.front.closed';
 /** The composed file that holds the chest's marker. */
 export const CHEST_SOURCE = { id: 'hud', moment: 'hud_chest_arrow' } as const;
 export const chestMarkerForm = (file: LayoutFile): LayoutElement | null => file.elements.find((el) => el.name.startsWith(CHEST_MARKER)) ?? null;
@@ -358,14 +372,25 @@ export function inSight(view: State['view'], stripL: number = view.base.hudTop):
  * with none given, the view's own. `cued` names the elites whose coming cue the scene draws itself (the level's
  * view, cuedBodies; the manager's BUILD-37, point 3 (c)): none of those has an arrow here, so that one cue stands
  * where both would say it. A chest's arrow is no cue of the scene's.
+ * THE CHEST'S MARKER (the lead's order of Dec 5, 2026, 11:50 AM MT, a fault of the first ten minutes: "an empty
+ * translucent gold plate"; the cure: "the chest's marker shows a chest ..., on the composed picture's plate,
+ * dimmer than a threat's chevron"): its plate is laid whole, as composed, and its picture of a chest is the kit's
+ * piece where the kit has cut it (`cut`: the page's own question of the register); the plate stands in the
+ * styles' own `dimmed` state, whose filter darkens the picture and takes no strength off it.
+ * PICK (game-plan/BALANCE-feel.md l.128, "dimmer than threat chevrons so threats always win visual hierarchy",
+ * which names no measure of dimmer): the kit's own state of that name on the plate, no number typed; the chest
+ * in it keeps its own colours, as the composed picture shows it, since a chest darkened with its plate was seen
+ * not to read as a chest at the game's size (the still of Dec 5, 2026, 12:14 PM MT). The composer's `off`,
+ * which halved the plate's strength and left it a pane of glass, stays on the elite's marker alone (a row of
+ * art of the kit's builder). Easiest to undo: one line of `add`.
  */
-export function guideMarkers(forms: { chest: LayoutElement | null; elite: LayoutElement | null }, state: State, lay: WindowLayout, stripShare?: number, cued: readonly number[] = []): LayoutElement[] {
+export function guideMarkers(forms: { chest: LayoutElement | null; elite: LayoutElement | null }, state: State, lay: WindowLayout, stripShare?: number, cued: readonly number[] = [], cut?: (part: string) => boolean): LayoutElement[] {
   const view = state.view;
   const stripL = stripShare === undefined ? view.base.hudTop : stripShare * view.base.h;
   const safe = hudSafe(view, stripL);
   const shown = inSight(view, stripL);
   const out: LayoutElement[] = [];
-  const add = (form: LayoutElement | null, name: string, things: { pos: { x: number; y: number } }[], keep: (child: LayoutElement) => boolean): void => {
+  const add = (form: LayoutElement | null, name: string, things: { pos: { x: number; y: number } }[], keep: (child: LayoutElement) => boolean, dim: (marker: LayoutElement) => void): void => {
     if (form === null) return;
     for (const thing of things) {
       // On the screen, no arrow: also in the band between the border and the screen's edge.
@@ -373,12 +398,20 @@ export function guideMarkers(forms: { chest: LayoutElement | null; elite: Layout
       const pin = pinOnBorder(safe, thing.pos);
       if (pin === null) continue;
       const marker = place(form, `${name}, ${pin.side}`, pin, pin.side, view, lay, keep, safe);
-      marker.off = true;
+      dim(marker);
       out.push(marker);
     }
   };
-  add(forms.elite, ELITE_MARKER, elitesToFind(state).filter((e) => !cued.includes(e.id)), isChevronPart);
-  add(forms.chest, CHEST_MARKER, chestsToFind(state), () => true);
+  add(forms.elite, ELITE_MARKER, elitesToFind(state).filter((e) => !cued.includes(e.id)), isChevronPart, (marker) => { marker.off = true; });
+  add(forms.chest, CHEST_MARKER, chestsToFind(state), () => true, (marker) => {
+    for (const child of marker.children ?? []) {
+      if (child.name !== CHEST_MARK) { child.state = DIMMED_STATE; continue; }
+      if (child.part !== undefined || cut?.(CHEST_PIECE) !== true) continue;
+      child.part = CHEST_PIECE;
+      delete child.picture;
+      delete child.fit;
+    }
+  });
   return out;
 }
 

@@ -12,6 +12,13 @@
 // wall, the gates on it; the lead's yes of 4:59 AM MT), so the item here is the test's own, as the floors'
 // builder asked it of the contract's and the scene's builders (5:00 AM MT): what the arena's item carries
 // while the ring is locked or the fight is dead, and `gates`. No size of the game is typed here.
+// THE CUT FOOT (the lead's ruling of Dec 5, 2026, 9:15 AM MT; the contract's word `cutFoot`, the twelfth number
+// of `WorldSink.picture`, its T48: "the share of the whole frame's height that is NOT drawn, taken from the
+// frame's own lower edge ... What is left is drawn exactly where it lies when the frame is drawn whole"): the
+// faults of the twenty-ninth sheet ("the feet are as uneven as the tips"; "while it rises each stake is its
+// picture squashed from the foot") are put right by it: a stake is laid lower by what is hidden of it and
+// that much of its foot is cut, so every foot stands on the neat line and no picture is ever scaled. THE BOX
+// of a laid picture in these tests is therefore the box of what is DRAWN: the frame less its cut foot.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -38,13 +45,13 @@ const PIXEL_L = 1 / 80;
 const F = RING_WALL.frames;
 const name = (frame: string): string => `${WALLS_PART}/${frame}`;
 
-interface Laid { kind: 'picture' | 'shape'; what: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; ax: number; ay: number }
+interface Laid { kind: 'picture' | 'shape'; what: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; ax: number; ay: number; /** The share of the frame cut from its foot (`cutFoot`). */ cut: number }
 
 /** A sink that writes down what is laid; to ask it the moment is a fault (the wall moves by the item's share alone). */
 function sinkOf(laid: Laid[], pixelL = PIXEL_L): WorldSink {
   return {
-    add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, _colour: number, alpha: number) => { laid.push({ kind: 'shape', what: shape, x, y, sx, sy, rot, alpha, ax: 0.5, ay: 0.5 }); },
-    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, alpha: number, ax = 0.5, ay = 0.5) => { laid.push({ kind: 'picture', what: frame, x, y, sx, sy, rot, alpha, ax, ay }); },
+    add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, _colour: number, alpha: number) => { laid.push({ kind: 'shape', what: shape, x, y, sx, sy, rot, alpha, ax: 0.5, ay: 0.5, cut: 0 }); },
+    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, alpha: number, ax = 0.5, ay = 0.5, _add = false, cutFoot = 0) => { laid.push({ kind: 'picture', what: frame, x, y, sx, sy, rot, alpha, ax, ay, cut: cutFoot }); },
     get now(): number { throw new Error('the ring\'s wall reads no clock'); },
     pixelL,
   } as unknown as WorldSink;
@@ -65,14 +72,22 @@ function laidFor(item: WorldItem, pixelL = PIXEL_L): Laid[] {
   return laid;
 }
 
-/** The box a laid thing covers, in L: left, top, right, bottom (a shape's `sx`, `sy` are its half sizes: a disc). */
+/**
+ * The box a laid thing covers, in L: left, top, right, bottom (a shape's `sx`, `sy` are its half sizes: a disc).
+ * A picture's is the box of what is DRAWN: the whole frame less the share cut from its foot (no piece of the
+ * wall is mirrored or turned: a test below holds it).
+ */
 function boxOf(l: Laid): [number, number, number, number] {
   if (l.kind === 'shape') return [l.x - l.sx, l.y - l.sy, l.x + l.sx, l.y + l.sy];
   const w = Math.abs(l.sx), h = Math.abs(l.sy);
   const left = l.x - (l.sx > 0 ? l.ax : 1 - l.ax) * w;
   const top = l.y - (l.sy > 0 ? l.ay : 1 - l.ay) * h;
-  return [left, top, left + w, top + h];
+  return [left, top, left + w, top + h * (1 - l.cut)];
 }
+
+/** Where the foot of what is drawn of a picture lies down the screen, and how tall what is drawn is, in L. */
+const footOf = (l: Laid): number => boxOf(l)[3];
+const seenOf = (l: Laid): number => Math.abs(l.sy) * (1 - l.cut);
 
 /** How near the ring's middle a laid thing's box comes, in L. */
 function nearest(l: Laid, cx: number, cy: number): number {
@@ -81,7 +96,13 @@ function nearest(l: Laid, cx: number, cy: number): number {
 }
 
 const pictures = (laid: Laid[], start: string): Laid[] => laid.filter((l) => l.kind === 'picture' && l.what.startsWith(name(start)));
-const frameOf = (frame: string): { wL: number; hL: number } => (partPack().frames[name(frame)] as { wL: number; hL: number });
+const sizes = new Map<string, { wL: number; hL: number }>();
+/** A frame's own size in L, read from the part's pack once. */
+function frameOf(frame: string): { wL: number; hL: number } {
+  let f = sizes.get(frame);
+  if (f === undefined) { f = partPack().frames[name(frame)] as { wL: number; hL: number }; sizes.set(frame, f); }
+  return f;
+}
 
 describe('the wall of a boss\'s ring, land 1: its pieces', () => {
   it('the walls\' part holds twelve stakes, four blue banners, the gate barred and its two posts unbarred, and three pictures of a broken stake, each from its own take', { timeout: READ_MS }, () => {
@@ -154,9 +175,9 @@ describe('the wall of a boss\'s ring, land 1: how it is laid', () => {
     expect(new Set(laid.filter((l) => l.kind === 'shape').map((l) => l.what))).toEqual(new Set(['disc']));
   });
 
-  it('NO PART OF IT LIES INSIDE THE SOLID EDGE: a boss\'s ring and a Runner\'s, rising, standing and broken, by every laid thing\'s whole box', { timeout: SUMS_MS }, () => {
+  it('NO PART OF IT LIES INSIDE THE SOLID EDGE: a boss\'s ring and a Runner\'s, rising, standing and broken, by the box of what is drawn of every laid thing', { timeout: SUMS_MS }, () => {
     const cases: [string, WorldItem][] = [];
-    for (const t of [0, 0.2, 0.5, 0.8, 1]) {
+    for (const t of [0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 1]) {
       cases.push([`a boss's ring, locked, ${t}`, wallItem(R_BOSS, 'fight', t, true)]);
       cases.push([`a boss's ring, dead, ${t}`, wallItem(R_BOSS, 'dead', t, false)]);
       cases.push([`a Runner's ring, barred, ${t}`, wallItem(R_RUNNER, 'fight', t, true, runnerGates())]);
@@ -168,10 +189,13 @@ describe('the wall of a boss\'s ring, land 1: how it is laid', () => {
     for (const [what, item] of cases) {
       for (const l of laidFor(item)) {
         seen++;
+        expect(l.cut, `${what}: ${l.what}`).toBeGreaterThanOrEqual(0);
+        expect(l.cut, `${what}: ${l.what}`).toBeLessThan(1);
+        expect([l.rot, l.sx > 0, l.sy > 0], `${what}: ${l.what}`).toEqual([0, true, true]);
         expect(nearest(l, item.x, item.y), `${what}: ${l.what} at ${l.x}, ${l.y}`).toBeGreaterThanOrEqual(item.size - 1e-9);
       }
     }
-    expect(seen).toBeGreaterThan(1000);
+    expect(seen).toBeGreaterThan(2000);
   });
 
   it('THE PICKET IS UNEVEN BY A WHOLE-PIXEL SINK OF THE FOOT ALONE: no stake is scaled or turned, each foot stands a whole number of device px down the screen from the neat line, never more than the look\'s sink, and the same in every picture', { timeout: SUMS_MS }, () => {
@@ -202,6 +226,35 @@ describe('the wall of a boss\'s ring, land 1: how it is laid', () => {
       expect(Math.max(...sinks) * pixelL).toBeLessThanOrEqual(RING_WALL.sinkL + 1e-9);
       expect(Math.max(...sinks) * pixelL).toBeGreaterThan(RING_WALL.sinkL / 2);
       expect(laidFor(item, pixelL)).toEqual(laidFor(item, pixelL));
+    }
+  });
+
+  it('THE FEET STAND LEVEL (cutFoot): what a stake is sunk is cut from its foot, so the foot of what is drawn stands on the neat line under every stake while the tips stay uneven; a wall laid for a window with no px is cut nowhere', { timeout: SUMS_MS }, () => {
+    const item = wallItem(R_BOSS, 'fight', 1, true);
+    for (const pixelL of [PIXEL_L, 1 / 96.442]) {
+      const uneven = pictures(laidFor(item, pixelL), F.stake);
+      const neat = pictures(laidFor(item, 0), F.stake);
+      expect(neat.every((s) => s.cut === 0)).toBe(true);
+      expect(uneven).toHaveLength(neat.length);
+      // the painter walks the same places in the same order whatever the px: stake for stake
+      const tips = new Set<number>();
+      let cut = 0;
+      for (let k = 0; k < uneven.length; k++) {
+        const s = uneven[k]!, n = neat.find((q) => q.what === s.what && q.x === s.x && Math.abs(footOf(q) - footOf(s)) < 1e-9);
+        expect(n, `${s.what} at ${s.x}, ${s.y}: its foot ${footOf(s)} is on no neat foot`).toBeDefined();
+        // what is hidden is the sink, a whole number of device px, and the tip is lower by as much
+        const hidden = s.cut * s.sy / pixelL;
+        expect(Math.abs(hidden - Math.round(hidden)), `${s.what}: ${hidden} px hidden`).toBeLessThan(1e-6);
+        expect((s.y - n!.y) / pixelL, s.what).toBeCloseTo(hidden, 6);
+        tips.add(Math.round(hidden));
+        if (s.cut > 0) cut++;
+      }
+      expect(tips.size).toBeGreaterThan(3);
+      expect(cut).toBeGreaterThan(uneven.length / 2);
+      // the shade lies on the neat line too: every disc at a foot of the neat wall
+      const shades = laidFor(item, pixelL).filter((l) => l.kind === 'shape');
+      expect(shades).toHaveLength(uneven.length);
+      for (const d of shades) expect(neat.some((q) => q.x === d.x && Math.abs(q.y - d.y) < 1e-9), `a shade at ${d.x}, ${d.y}`).toBe(true);
     }
   });
 
@@ -244,17 +297,17 @@ describe('the wall of a boss\'s ring, land 1: how it is laid', () => {
 });
 
 describe('the wall of a boss\'s ring, land 1: the rise and the break', () => {
-  /** The height of every stake laid, by its place (its x and which half of the ring it stands on). */
-  const heights = (laid: Laid[], cy: number): Map<string, number> => new Map(pictures(laid, F.stake).map((s) => [`${s.what} ${s.x.toFixed(6)} ${s.y < cy}`, Math.abs(s.sy)]));
+  /** How tall what is drawn of every stake is, by its place (its x and where its drawn foot stands: neither moves while it rises). */
+  const heights = (laid: Laid[]): Map<string, number> => new Map(pictures(laid, F.stake).map((s) => [`${s.what} ${s.x.toFixed(6)} ${footOf(s).toFixed(6)}`, seenOf(s)]));
 
   it('THE RISE (the plan\'s rise at the end of the warning, by the item\'s share): nothing stands at its start, every stake stands whole at its end, none ever sinks back, the far side stands before the near one, and no stake is wider or taller than its picture', { timeout: SUMS_MS }, () => {
     const at = (t: number): Laid[] => laidFor(wallItem(R_BOSS, 'fight', t, true));
-    const whole = heights(at(1), -2);
-    expect([...heights(at(0), -2).values()].every((h) => h === 0) || pictures(at(0), F.stake).length === 0).toBe(true);
+    const whole = heights(at(1));
+    expect([...heights(at(0)).values()].every((h) => h === 0) || pictures(at(0), F.stake).length === 0).toBe(true);
     let before = new Map<string, number>();
     for (let k = 0; k <= 20; k++) {
       const laid = at(k / 20);
-      const now = heights(laid, -2);
+      const now = heights(laid);
       for (const [key, h] of now) {
         expect(h, `${key} at ${k / 20}`).toBeGreaterThanOrEqual((before.get(key) ?? 0) - 1e-9);
         expect(h, `${key} at ${k / 20}`).toBeLessThanOrEqual(whole.get(key)! + 1e-9);
@@ -266,18 +319,57 @@ describe('the wall of a boss\'s ring, land 1: the rise and the break', () => {
     expect(before).toEqual(whole);
     // half way: the stakes at the top of the screen stand taller than those at the bottom
     const mid = pictures(at(0.5), F.stake);
-    const share = (s: Laid): number => Math.abs(s.sy) / frameOf(s.what.slice(WALLS_PART.length + 1)).hL;
+    const share = (s: Laid): number => seenOf(s) / frameOf(s.what.slice(WALLS_PART.length + 1)).hL;
     const mean = (list: number[]): number => list.reduce((a, b) => a + b, 0) / Math.max(1, list.length);
-    const far = mean(mid.filter((s) => s.y < -2 - R_BOSS / 2).map(share));
-    const nearSide = mean(pictures(at(1), F.stake).filter((s) => s.y > -2 + R_BOSS / 2).map((s) => {
-      const m = mid.find((q) => q.what === s.what && q.x === s.x && q.y > -2);
+    const far = mean(mid.filter((s) => footOf(s) < -2 - R_BOSS / 2).map(share));
+    const nearSide = mean(pictures(at(1), F.stake).filter((s) => footOf(s) > -2 + R_BOSS / 2).map((s) => {
+      const m = mid.find((q) => q.what === s.what && q.x === s.x && Math.abs(footOf(q) - footOf(s)) < 1e-9);
       return m === undefined ? 0 : share(m);
     }));
     expect(far).toBeGreaterThan(nearSide);
     expect(far).toBeGreaterThan(0.5);
     // the banners hang whole at the end and not at the start
-    expect(pictures(at(0), F.blue).filter((b) => b.alpha > 0 && Math.abs(b.sy) > 0)).toEqual([]);
+    expect(pictures(at(0), F.blue).filter((b) => b.alpha > 0 && seenOf(b) > 0)).toEqual([]);
     expect(pictures(at(1), F.blue)).toHaveLength(RING_WALL.bannerAt.length);
+  });
+
+  it('THE RISE IS NO SQUASH (cutFoot): at every share of it each stake, banner and gate is its picture at its own size; a stake and a gate come up out of the ground, the foot of what is drawn where it stands at the end, what is hidden a whole number of device px; a banner unrolls from its spar where it hangs', { timeout: SUMS_MS }, () => {
+    for (const [r, gates] of [[R_BOSS, undefined], [R_RUNNER, runnerGates('top')]] as const) {
+      const at = (t: number): Laid[] => laidFor(wallItem(r, 'fight', t, true, gates));
+      const key = (l: Laid): string => `${l.what} ${l.x.toFixed(6)}`;
+      const end = at(1);
+      // where each piece's drawn foot stands at the end (a stake's x may stand on both halves: every foot of that key)
+      const feet = new Map<string, number[]>();
+      for (const l of end.filter((q) => q.kind === 'picture')) feet.set(key(l), [...(feet.get(key(l)) ?? []), footOf(l)]);
+      const hung = new Map(pictures(end, F.blue).map((b) => [key(b), b.y]));
+      let partStakes = 0, partBlues = 0, partGates = 0;
+      for (let k = 0; k <= 40; k++) {
+        const laid = at(k / 40);
+        for (const l of laid.filter((q) => q.kind === 'picture')) {
+          const f = frameOf(l.what.slice(WALLS_PART.length + 1));
+          // never scaled, never mirrored, never turned
+          expect([l.sx, l.sy, l.rot], `${l.what} at ${k / 40}`).toEqual([f.wL, f.hL, 0]);
+          const hidden = l.cut * f.hL / PIXEL_L;
+          expect(Math.abs(hidden - Math.round(hidden)), `${l.what} at ${k / 40}: ${hidden} px hidden`).toBeLessThan(1e-6);
+          if (l.what.startsWith(name(F.blue))) {
+            // a banner hangs where it hangs at the end and is shown from its spar down
+            expect(l.y, `${l.what} at ${k / 40}`).toBe(hung.get(key(l)));
+            if (l.cut > 0) partBlues++;
+          } else {
+            // a stake, a gate: the foot of what is drawn is where it stands at the end
+            expect(feet.get(key(l))?.some((y) => Math.abs(y - footOf(l)) < 1e-9), `${l.what} at ${k / 40}: its foot at ${footOf(l)}`).toBe(true);
+            if (l.what.startsWith(name(F.stake)) && seenOf(l) < f.hL / 2) partStakes++;
+            if (l.what.startsWith(name('ring_gate')) && l.cut > 0) partGates++;
+          }
+        }
+      }
+      // the rise is seen: stakes less than half up, banners part unrolled, and a Runner's gates part up
+      expect(partStakes).toBeGreaterThan(100);
+      expect(partBlues).toBeGreaterThan(8);
+      if (gates !== undefined) expect(partGates).toBeGreaterThan(4);
+      // the end is whole but for the sink of a stake's foot
+      for (const l of end.filter((q) => q.kind === 'picture' && !q.what.startsWith(name(F.stake)))) expect(l.cut, l.what).toBe(0);
+    }
   });
 
   it('THE BREAK (the boss dead; the item\'s share runs over the band\'s fade): the wall stands whole at its first picture, broken stakes lie at the feet on the way, and nothing is laid at its end', { timeout: SUMS_MS }, () => {

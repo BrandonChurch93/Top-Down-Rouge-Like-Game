@@ -125,13 +125,14 @@ describe('the tags over a card of a live hand', () => {
   const carried: HandCard = { ...item, rank: settingNumber('rank_cap'), isNew: false };
   const hand: HandCard[] = [{ ...item, held: true }, carried, { ...carried, held: true }];
   const want = [
-    [`run.card.badge_${item.kind}`, 'run.card.badge_new', 'run.card.badge_held'],
+    // A new item held: `Held` stands in the place of `New` (game-plan/GAME-PLAN-text.md l.145).
+    [`run.card.badge_${item.kind}`, 'run.card.badge_held'],
     [`run.card.badge_${item.kind}`],
     [`run.card.badge_${item.kind}`, 'run.card.badge_held'],
   ];
 
   for (const family of FAMILIES) for (const scale of textScales()) {
-    it(`${family} at ${scale}: what the card is, then New and Held where they hold, each once, one centred row`, () => {
+    it(`${family} at ${scale}: what the card is, then Held where it holds (never New beside it), each once, one centred row`, () => {
       setHand(state, hand);
       const file = layoutFile('level_up', HELD_MOMENT, family, scale);
       const cards = cardsOf(bound('level_up', file, state, ui, true).elements);
