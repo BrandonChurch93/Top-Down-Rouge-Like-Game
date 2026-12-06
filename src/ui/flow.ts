@@ -1,7 +1,7 @@
 // Which screen stands, by its id and moment in the composed lists (work/PHASE-1-MAP.md, 6.1), as a pure
 // function of the state of the rules and of the few things only the app knows.
 import { enemyById } from '../sim/contract/index';
-import type { State } from '../sim/contract/index';
+import type { ChestOverlay, State } from '../sim/contract/index';
 import { fusions } from '../data/weapons';
 import { bossStands } from './bind';
 import { redrawDim, showMoment, summaryForm } from './binders/chest';
@@ -17,7 +17,9 @@ import { lessonNow } from './binders/teach_captions';
 import type { LessonNow } from './binders/teach_captions';
 import { fightOf } from './binders/boss_warning';
 import { barKindOf, barMomentsOf } from './hud-top';
+import { hasLayout } from './layouts';
 import type { RunUiFacts } from './run-moments';
+import { FAMILIES, textScales } from './window-rule';
 
 export interface ScreenNow { id: string; moment: string | null }
 
@@ -151,6 +153,39 @@ export const RUN_SCREENS: readonly string[] = [
   'pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm', 'controller_lost', 'victory', 'defeat',
 ];
 
+/** The moving parts of the chest's show in the order they play (kit/addenda/030, rule 2); the calm frame stands by itself. */
+const SHOW_ORDER: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'peak'];
+/** Per cent: a unit, not a number of the game (a Text size is its scale in per cent: src/ui/layouts.ts, `layoutPath`). */
+const PER_CENT = 100;
+/** Whether a moment of the chest is carried whole, by its name: asked on a show's every picture, read once. */
+const showCarried = new Map<string, boolean>();
+function carriedWhole(moment: string): boolean {
+  let whole = showCarried.get(moment);
+  if (whole === undefined) {
+    whole = FAMILIES.every((family) => textScales().every((scale) => hasLayout('chest', moment, family, scale * PER_CENT)));
+    showCarried.set(moment, whole);
+  }
+  return whole;
+}
+/**
+ * The file a part of the chest's show stands on: its own (`showMoment`).
+ * PICK (the page stops by name on a screen whose file is not carried, src/app/game.ts; `chest_lock_in` is out
+ * of the carry by the lead's ruling of Dec 6, 2026, 4:21 AM MT; kit/addenda/030, rule 2, names a file for every
+ * moment and says nothing of one that is not carried): a part whose file is not carried in every family at
+ * every Text size stands on the file of the nearest part before it that is, so each lock stands on the burst's
+ * file with the app's figure counting on it. The day the file is carried again this lays it, with no change
+ * here. Where no part before it is carried either, the part's own name goes to the page, which says it.
+ */
+function showFile(part: ShowPart, overlay: ChestOverlay): string {
+  const own = showMoment(part, overlay);
+  if (carriedWhole(own)) return own;
+  for (let i = SHOW_ORDER.indexOf(part) - 1; i >= 0; i--) {
+    const before = showMoment(SHOW_ORDER[i]!, overlay);
+    if (carriedWhole(before)) return before;
+  }
+  return own;
+}
+
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */
 export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
@@ -202,7 +237,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     // their `summary` on the part after Not now (rules 6 and 7: "the summary and its buttons are not laid while
     // the show stands"); a choice has no show over it.
     const part = ui.chestShow?.part;
-    if (part !== undefined && overlay.stage !== 'choice') return at('chest', showMoment(part, overlay));
+    if (part !== undefined && overlay.stage !== 'choice') return at('chest', showFile(part, overlay));
     // exact-rules D7: the reveal plays before the first decision; its one press is Skip. With no word of the
     // app (a state laid by a test, a page that counts nothing) it is the show's first moment.
     if (overlay.stage === 'reveal') return at('chest', 'chest_lands');

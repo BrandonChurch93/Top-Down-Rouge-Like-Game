@@ -110,6 +110,15 @@ function notCarried(screen: { id: string; moment: string | null }): string[] {
   for (const family of FAMILIES) for (const scale of textScales()) if (!hasLayout(screen.id, screen.moment ?? screen.id, family, scale * PER_CENT)) out.push(`${screen.id}/${screen.moment ?? screen.id} for ${family} at ${scale * PER_CENT}%`);
   return out;
 }
+/**
+ * The file a part of the show stands on: its own (the binder's `showMoment`) where that is carried whole; else
+ * the file that stood before it (PICK W8, src/ui/flow.ts `showFile`: a lock stands on the burst's file while
+ * `chest_lock_in` is out of the carry). The first part's own file is carried, or the page would stop on it.
+ */
+function fileOf(name: Parameters<typeof showMoment>[0], overlay: ChestOverlay, before: string | null): string {
+  const own = showMoment(name, overlay);
+  return before === null || notCarried({ id: 'chest', moment: own }).length === 0 ? own : before;
+}
 const skipsSent = (core: Core): number => core.replay()!.inputs.filter((e) => e.type === 'skip').length;
 /** How often each cue the signals fire is fired by them, by the pairing of the sounds. */
 function tally(cues: readonly Cue[]): Record<string, number> {
@@ -143,6 +152,8 @@ function along(r: Ride, player: Player, how: { skip?: number; dead?: { at: numbe
   const whole = wholeGold(core);
   const cues: Cue[] = [];
   let p = player;
+  // The file that stood before the part's first asking: the show's own where the part is in mid way.
+  let before = given(core) !== null ? core.screen().moment : null;
   for (let n = 0; n < handLimit(); n++) {
     if (n === how.dead?.at) expect(core.act(how.dead.control), `${how.dead.control} pressed before step ${n}`).toBe('none');
     if (n === how.skip) { expect(core.act(SKIP), `Skip pressed before step ${n}`).not.toBe('none'); p = skipped(p); }
@@ -152,7 +163,8 @@ function along(r: Ride, player: Player, how: { skip?: number; dead?: { at: numbe
     cues.push(...answer.now.cues);
     if (answer.now.end !== null) { cues.push(...answer.now.end.cues); return { cues, end: answer.now.end, steps: n }; }
     expect(given(core), `the app's word on step ${n} of the part`).toEqual(shown(answer.now, places, whole));
-    expect(core.screen(), `the file laid on step ${n} of the part`).toEqual({ id: 'chest', moment: showMoment(answer.now.moment!.name, chest(core)) });
+    before = fileOf(answer.now.moment!.name, chest(core), before);
+    expect(core.screen(), `the file laid on step ${n} of the part`).toEqual({ id: 'chest', moment: before });
   }
   throw new Error('The part did not end');
 }
