@@ -10,7 +10,7 @@ import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
-  figureStrays, frontStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, shapeShowStrays, shotStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
+  figureStrays, frontStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, seenStrays, shapeShowStrays, shotStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -314,6 +314,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   for (const fault of pieceStrays(state.hazards)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
   // Hazard.figures: the figures a row shows are each a body's word and a place (figures.ts, figureStrays).
   for (const fault of figureStrays(state.hazards)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
+  // Hazard.seen: seen and hurting no more is a word of the two, on a hazard a hit spends (seen.ts, seenStrays).
+  for (const fault of seenStrays(state.hazards)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
   // T52, the word teeth: on a lane alone, and written by no maker but a lord's.
   for (const hazard of state.hazards) for (const fault of teethStrays(hazard, state.boss)) faults.push(`hazard ${hazard.id} (${hazard.attack}) at the world tick ${state.clock.tick}: ${fault}`);
   // T49, Barrier.from: a barrier was raised at or before this tick and before its own end.
