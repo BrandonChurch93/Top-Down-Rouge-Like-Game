@@ -22,9 +22,13 @@
 //      b. a window's last row at rest shows a third of its height or more, or nothing with the window's foot a
 //         whole row's foot (LR494 (2)(h): "the last row in the window at rest shows a third of its height or
 //         more, or nothing, with no bare band under the last whole row").
+//      c. the cards of a page keep their picture fields alike, as the composed files have them, also where the
+//         places bring ranks of unlike lists (5).
 //   4. The same on the summary as the app lays it before the binder (src/ui/chest-extras.ts `chestFile`): with
 //      Redraw owned on a file composed without it, and with the overflow's note under the rows of a chest one of
 //      whose places has no rank to give.
+//   5. Points 2 and 3 with places of unlike ranks: each row brings another rank of the data, so a card of many
+//      lines stands beside a card of few.
 // No number of the game is typed: every rank and item is read from src/data.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -139,6 +143,13 @@ function faults(b: Bound, file: LayoutFile): string[] {
     const faces = rank === null || !kids(row).includes(rank) ? [] : kids(row).filter((k) => k.hidden !== true && k.text_key === undefined && k.name_id === undefined && bottom(k) > bottom(rank) + NEAR);
     for (const el of stats) if (faces.length > 0 && bottom(el) > Math.max(...faces.map(bottom)) + NEAR) out.push(`${el.name} ends at ${bottom(el)} under its face's end ${Math.max(...faces.map(bottom))}`);
   }
+  // The cards keep their picture fields alike (a card's field: what holds its picture over its rank words).
+  const fields = b.rows.flatMap((row) => {
+    const rank = kids(row).find((el) => el.text_key === KEY_RANK);
+    const field = rank === undefined ? undefined : kids(row).find((k) => k.hidden !== true && k.text_key === undefined && find([k], (d) => d.picture !== undefined) !== null && bottom(k) <= box(rank)[Y]! + NEAR);
+    return field === undefined ? [] : [{ row, high: box(field)[H]! }];
+  });
+  for (const f of fields) if (Math.abs(f.high - fields[0]!.high) > NEAR) out.push(`${f.row.name}: its picture's field is ${f.high} high, ${fields[0]!.row.name}'s ${fields[0]!.high}`);
   // No row lies on another row of its frame, and a frame that is no window (it does not scroll) holds its rows.
   const holders = new Set(b.rows.map((row) => [...each(b.elements)].find((el) => kids(el).includes(row))));
   for (const holder of holders) {
@@ -179,6 +190,7 @@ function windowFaults(b: Bound, file: LayoutFile): string[] {
   }
   for (const pane of shownIn(b.elements)) {
     if (pane.clip !== 'y') continue;
+    if (box(pane)[X]! < -NEAR || right(pane) > page.width + NEAR || bottom(pane) > page.height + NEAR) out.push(`${pane.name}: [${box(pane).join(', ')}] leaves the window of ${page.width} by ${page.height}`);
     const rows = b.rows.filter((row) => kids(pane).includes(row)).sort((x, y) => box(x)[Y]! - box(y)[Y]!);
     const high = box(pane)[H]!;
     if (rows.length === 0 || Math.max(...rows.map(bottom)) <= high + NEAR) continue;
@@ -250,6 +262,40 @@ describe('the lines of a chest\'s card', () => {
     }
     expect(told.length, told.slice(0, 40).join('\n')).toBe(0);
     expect(cards).toBeGreaterThan(0);
+  });
+
+  it('places of unlike ranks, each row another rank of the data: the lines show and hold, none is set smaller, the cards keep their fields alike, what never scrolls stands where the file has it', () => {
+    const sim = firstChest();
+    const state = structuredClone(sim.state);
+    const overlay = chestOf(state)!;
+    const pattern = overlay.places.find((p) => p.kind === 'rank')!;
+    const all = pays();
+    const told: string[] = [];
+    let unlike = 0;
+    for (const { name, file, set } of summaries()) {
+      const rows = rewardRows(file.elements).length;
+      // Row i brings the rank that stands i shares of the list further on: the list's far ends meet on one page.
+      const stride = Math.max(FIRST, Math.floor(all.length / rows));
+      for (let k = 0; k < all.length; k++) {
+        const mix = Array.from({ length: rows }, (_, i) => all[(k + i * stride) % all.length]!);
+        overlay.places = mix.map((pay): ChestPlace => ({ ...pattern, item: pay.item, rank: pay.rank }));
+        overlay.count = overlay.places.length;
+        const b = bindNow(state, file);
+        expect(b.rows.length).toBe(rows);
+        const at = `${name}, from ${mix[0]!.item} to rank ${mix[0]!.rank}`;
+        if (new Set(mix.map((pay) => pay.lines.length)).size > FIRST) unlike += 1;
+        b.rows.forEach((row, i) => {
+          const stats = statsOf(row);
+          const got = stats.map(said);
+          if (JSON.stringify(got) !== JSON.stringify(mix[i]!.lines)) told.push(`${at}, ${row.name}: shows ${JSON.stringify(got)}, the rank brings ${JSON.stringify(mix[i]!.lines)}`);
+          const least = Math.min(...stats.map((el) => el.size ?? 0));
+          if (least < set - NEAR) told.push(`${at}, ${row.name}: a line is set at ${least.toFixed(2)}, the file sets ${set}`);
+        });
+        for (const fault of [...faults(b, file), ...windowFaults(b, file)]) told.push(`${at}: ${fault}`);
+      }
+    }
+    expect(told.length, told.slice(0, 40).join('\n')).toBe(0);
+    expect(unlike).toBeGreaterThan(0);
   });
 
   it('the same on the summary as the app lays it: Redraw owned on a file composed without it, and the overflow\'s note under the rows', () => {
