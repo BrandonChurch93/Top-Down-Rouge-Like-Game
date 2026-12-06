@@ -81,7 +81,7 @@ const kept = (at: number, size: number, from: number, room: number): number => M
 /** Less than this of a unit is the same place (the files write three decimals at the most). */
 const HAIR = 1e-3;
 /** A thing of the hand a sheet may hide whole and may not cut: across, and from its top to its foot. */
-interface Span { left: number; right: number; top: number; foot: number }
+interface Span { left: number; right: number; top: number; foot: number; line?: boolean }
 const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== undefined;
 const says = (el: LayoutElement): boolean => (el.text ?? '') !== '' || el.text_key !== undefined || el.name_id !== undefined;
 const holds = (outer: Box, inner: Box): boolean =>
@@ -101,8 +101,9 @@ const wordsIn = (el: LayoutElement, x: number, y: number): Span[] => [
 /**
  * What the hand lays where a sheet over `card` may come: every other card with its tags, every tool, every
  * group that is no ground of the card (the strip of the build), each whole; and every line of words of
- * anything else. What lies under the layer that dims the page (the last bare thing as large as the page) is
- * not read: the field and what stands on it.
+ * anything else (`line`: the title, the figures of the ride), which is not of the choice and is never hidden.
+ * What lies under the layer that dims the page (the last bare thing as large as the page) is not read: the
+ * field and what stands on it.
  */
 function thingsAbout(elements: readonly LayoutElement[], card: LayoutElement, page: Box): Span[] {
   let from = 0;
@@ -110,7 +111,7 @@ function thingsAbout(elements: readonly LayoutElement[], card: LayoutElement, pa
   return elements.slice(from).filter((el) => el !== card && shown(el)).flatMap((el) => {
     if (isCard(el)) return [cardSpan(el)];
     if (isTool(el) || (kids(el).some(shown) && !holds(el.box as Box, card.box as Box))) return [spanOf(el)];
-    return wordsIn(el, 0, 0);
+    return wordsIn(el, 0, 0).map((t) => ({ ...t, line: true }));
   });
 }
 
@@ -118,17 +119,20 @@ function thingsAbout(elements: readonly LayoutElement[], card: LayoutElement, pa
  * Where a sheet rests (the lead's fault (3) of Dec 6, 2026, 1:23 PM MT: "the sheet ends on a border of a card
  * or between two cards, never through a line of words"). It begins at `top` or higher, ends at `foot` or lower
  * (its card is whole under it), holds `need` of lines, stays on the page, and neither its top nor its foot
- * cuts a thing. Where the sheet as it is laid first (begun at its card, as tall as its lines) cuts nothing, it
- * stands so. PICK D7 (the lead's words name both a border and a place between two cards, and no line says
+ * cuts a thing; it hides whole only what is of the choice (a card, a tool, the strip of the build), never a
+ * `line` of anything else. Where the sheet as it is laid first (begun at its card, as tall as its lines) does
+ * so, it stands. PICK D7 (the lead's words name both a border and a place between two cards, and no line says
  * which): else of every such rest the SHORTEST stands, so the least is hidden and the least of the sheet is
  * bare; of two as short, the one nearest its card's top.
  */
 function rest(top: number, foot: number, need: number, page: Box, things: readonly Span[]): { y: number; tall: number } {
   const [pageTop, pageFoot] = [page[Y], page[Y] + page[H]];
   const cut = (edge: number): boolean => things.some((t) => t.top + HAIR < edge && edge < t.foot - HAIR);
+  const hides = (from: number, to: number): boolean => things.some((t) => t.line === true && t.top < to - HAIR && from < t.foot - HAIR);
+  const rests = (from: number, to: number): boolean => !cut(from) && !cut(to) && !hides(from, to);
   const tall = Math.max(need, foot - top);
   const first = kept(top, tall, pageTop, page[H]);
-  if (!cut(first) && !cut(first + tall)) return { y: first, tall };
+  if (rests(first, first + tall)) return { y: first, tall };
   const edges = [pageTop, pageFoot, ...things.flatMap((t) => [t.top, t.foot])];
   const tops = [top, ...edges].filter((t) => t <= top + HAIR);
   const feet = [foot, ...edges].filter((f) => f >= foot - HAIR);
@@ -136,7 +140,7 @@ function rest(top: number, foot: number, need: number, page: Box, things: readon
     ...tops.map((t): [number, number] => [t, Math.max(foot, t + need)]),
     ...feet.map((f): [number, number] => [Math.min(top, f - need), f]),
     ...tops.flatMap((t) => feet.map((f): [number, number] => [t, f])),
-  ].filter(([t, f]) => f - t >= need - HAIR && t >= pageTop - HAIR && f <= pageFoot + HAIR && !cut(t) && !cut(f));
+  ].filter(([t, f]) => f - t >= need - HAIR && t >= pageTop - HAIR && f <= pageFoot + HAIR && rests(t, f));
   if (pairs.length === 0) return { y: first, tall };
   const [y, end] = pairs.reduce((best, pair) => {
     const less = pair[1] - pair[0] - (best[1] - best[0]);

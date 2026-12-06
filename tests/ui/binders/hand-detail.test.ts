@@ -182,13 +182,14 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
           expect([at, cuts(top), cuts(foot)]).toEqual([at, [], []]);
           // It hides whole only what is of the choice (a card, a tool, the strip): no other line of words (the
           // title, the figures of the ride) lies under it.
-          expect([at, under.filter((t) => t.line === true && t.top < foot - DUST && top < t.foot - DUST).map((t) => t.name)]).toEqual([at, []]);
+          const hides = (a: number, b: number): string[] => under.filter((t) => t.line === true && t.top < b - DUST && a < t.foot - DUST).map((t) => t.name);
+          expect([at, hides(top, foot)]).toEqual([at, []]);
           // As tall as its lines: the air over the first is the air under the last.
           const lines = shownKids(sheet!);
           const need = Math.max(...lines.map((el) => el.box![Y]! + el.box![H]!)) + Math.min(...lines.map((el) => el.box![Y]!));
           const tall = Math.max(need, own.foot - own.top);
           const from = Math.max(h.page[Y]!, Math.min(own.top, h.page[Y]! + h.page[H]! - tall));
-          if (cuts(from).length === NONE && cuts(from + tall).length === NONE) {
+          if (cuts(from).length === NONE && cuts(from + tall).length === NONE && hides(from, from + tall).length === NONE) {
             stood += ONE;
             expect([at, Math.abs(top - from) < DUST, Math.abs(foot - from - tall) < DUST]).toEqual([at, true, true]);
           } else moved += ONE;
