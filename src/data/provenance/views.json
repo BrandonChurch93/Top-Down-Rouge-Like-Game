@@ -16047,6 +16047,12 @@
         "line": 49,
         "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
       },
+      "touch_stick_chase_beyond_radii": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"the anchor softly chases the thumb if dragged beyond `<n>x` radius\" (pipeline/views.where.tsv line 131)",
+        "line": 270,
+        "words": "the anchor softly chases the thumb if dragged beyond `1.35x` radius"
+      },
       "travelling_band_thick_L": {
         "file": "game-plan/ENEMIES-bosses.md",
         "how": "the plan's words \"Travelling bands are <n> L thick unless the card says otherwise\" (pipeline/views.where.tsv line 4)",

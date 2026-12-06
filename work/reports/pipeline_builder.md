@@ -2,6 +2,21 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 5:47 PM MT: DV66: the chase of the floating touch stick as a value of the prose (`touch_stick_chase_beyond_radii`), one child over DV65
+
+MOVES src/data/MANIFEST.json: data set 935d04c05f8abc43f229c342408f84e1187ce38062397a750dfaea64da2fe77d (DV65) to 649de8013197f27347f17d14a93a499d3dc5302326ee6bfc0334902f260072d5. One child over DV65 de0833ada12c9783b90a8f6e29762fb195bd8fa5, apart from the voice rows, by the lead's order of Dec 5, 2026, 5:44 PM MT; asked by the apps builder (5:09 PM MT).
+
+- THE VALUE (MEASURED in src/data/views.json, `prose`): `touch_stick_chase_beyond_radii` = 1.35, one number, unit "" (so many radii of the stick), raw "the anchor softly chases the thumb if dragged beyond `1.35x` radius"; provenance game-plan/BALANCE-feel.md line 270, by `pipeline/views.where.tsv` line 131. Read by `proseNumber('touch_stick_chase_beyond_radii')`; the name is in the type `ProseValueName` (one line more of src/data/views.ts).
+- THE NAME is the where file's, by the apps builder's pick: the plan gives the number no name in code marks. It opens with the two words of the plan's own setting on whose line it stands (`touch_stick_zone_pct`).
+- RED FIRST, MEASURED before the row: `tests/data/touch-chase.test.ts`: 1 failed ("touch_stick_chase_beyond_radii: no value of the prose has this name").
+- GREEN, MEASURED after the row: `npm run data` exit 0, 206 node tests pass, 0 fail, 0 settings that differ; ADDITIVE: the values of the prose 167 to 168, 1 added, 0 gone, 0 changed; no other view changed and the views' keys the same; settings.json byte for byte the same (1,295); data:check 0; plan-values 0; touch-wordings 0; tsc 0; measure-places 747 rows, 0 moved; assets-rows 834 rows, 0 twice.
+- THE TEST types no number: it reads the plan's line again by its own reading (the one number the line writes as times the radius, in code marks) and holds the data's value equal to it; the words the data kept stand whole in the plan's line; the line opens with a setting of the plan whose first two words the name shares; the value is more than one radius ("dragged beyond").
+- MY NARROW LIST, MEASURED 5:46:33 to 5:47:07 PM MT, nothing beside it (tests/tools, tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/ui/line-break.test.ts): 86 files, 85 passed, 1 failed; 774 tests passed, 1 failed, 1 skipped. The one red is the trial head's own (tests/tools/parts-painted.test.ts, as in DV65's block; STATED by the lead at 5:44 PM: its cure is the mapper's child 762d6c1c).
+- NO CODE of this tree reads the value (the apps builder's chase is on his branch; STATED by him: a marked stand-in in src/app/inputs/touch.ts until this name stands).
+- NOT RUN (UNKNOWN): the whole suite, the build, the host check.
+- NOT DONE, next, for T50: the nine voice-budget rows (game-plan/SOUND.md l.164 to l.170).
+- Free disk at this stamp: 7.1G of 25 GB.
+
 ## Dec 5, 2026, 5:42 PM MT: DV65: addenda 033 (a ring ends the close view; no setting) and 034 (the review copy opens closer; one setting) laid over the trial head of T49
 
 MOVES src/data/MANIFEST.json: data set 1943601256872e5c15c4c47221547eaa4970e78b344f5aab44fcad3179807db8 (DV64, the trial head's) to 935d04c05f8abc43f229c342408f84e1187ce38062397a750dfaea64da2fe77d, by addendum 034's one setting alone. One child over the trial head of T49, origin trial/t49 06dea629de9dc0b458430ffc3a456b318d511d94, which my branch holds by the merge 50dd087f5ca235a98367a7cefaea976c0c4822d0 (the trailer once), by the lead's order of Dec 5, 2026, 5:35 PM MT.
