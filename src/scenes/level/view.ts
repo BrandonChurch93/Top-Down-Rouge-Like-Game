@@ -582,6 +582,17 @@ export class LevelView implements LevelScene {
   }
 
   /**
+   * Whether a mark's line is cut at a map's walls in this view (model.ts, SceneModel.lineWallCut, which starts
+   * on): for a test and a dev page's measure with and without the cut; the game sets it nowhere.
+   */
+  get lineWallCut(): boolean {
+    return this.model.lineWallCut;
+  }
+  set lineWallCut(on: boolean) {
+    this.model.lineWallCut = on;
+  }
+
+  /**
    * The box on the ground, in L, about every picture the last draw() laid for the body with the id `id` (the
    * id of its item of the kind enemy, a body's own id of the rules), in the tick's picture; null where it
    * laid none for it (the body is gone, off the view, or a stand-in's shapes). What `sink.laidBox` answers a

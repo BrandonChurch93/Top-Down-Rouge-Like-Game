@@ -150,6 +150,38 @@ export function layoutsOf(ids: readonly string[], family: Family, textPct: numbe
   return out.sort((a, b) => (a[0] === b[0] ? (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0) : a[0] < b[0] ? -1 : 1));
 }
 
+/** The lists `layoutPathsOf` has made, by screen and head: a list is made once (the names of the carried files do not change while the page stands). */
+const pathLists = new Map<string, readonly string[]>();
+
+/**
+ * The carried files of a screen whose moment begins with `head`, of every family and Text size: their paths,
+ * sorted. Made once for a screen and a head and the same list after, which no one can change: it is asked on
+ * a ride's every picture (src/ui/hud-top.ts `twinCard`), and going through every carried file's name each time
+ * was a fault (tests/ui/bar-paths-once.test.ts).
+ */
+export function layoutPathsOf(id: string, head: string): readonly string[] {
+  const from = `./layouts/${id}/${head}`;
+  const made = pathLists.get(from);
+  if (made) return made;
+  const list = Object.freeze(Object.keys(files).filter((path) => path.startsWith(from)).sort());
+  pathLists.set(from, list);
+  return list;
+}
+
+/** The file of a path where it is held (`loadLayoutPath`), or null. */
+export const heldLayout = (path: string): LayoutFile | null => cache.get(path) ?? null;
+
+/** The file of a path (`layoutPath`, `layoutPathsOf`), asked of the site once and held. */
+export async function loadLayoutPath(path: string): Promise<LayoutFile> {
+  const held = cache.get(path);
+  if (held) return held;
+  const load = files[path];
+  if (!load) throw new Error(`There is no layout at "${path}".`);
+  const file = await load();
+  cache.set(path, file);
+  return file;
+}
+
 export function loadedLayout(id: string, moment: string, family: Family, textPct: number): LayoutFile | null {
   return cache.get(layoutPath(id, moment, family, textPct)) ?? null;
 }

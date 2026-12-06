@@ -43,12 +43,15 @@ describe('the words laid as marked picks', () => {
     for (const key of sentenceKeys) if (!prov[key]!.file.startsWith('game-plan/')) expect(rows.some((r) => r.split('\t')[0] === key && r.split('\t')[2]!.includes(rule.mark)), key).toBe(true);
   }, READS_CARRIED_FILES_MS);
 
-  it('are the only strings that are not the plan\'s own', () => {
+  it('are the only strings that are neither the plan\'s own nor a word an addendum of the kit lays', () => {
     const keys = new Set(rows.map((r) => r.split('\t')[0]));
     for (const [key, p] of Object.entries(prov)) {
       if (keys.has(key)) continue;
       expect(p!.source === 'pick' || p!.file === TABLE, key).toBe(false);
-      expect(p!.file.startsWith('game-plan/'), key).toBe(true);
+      // a word an addendum lays (pipeline/addenda-words.where.tsv; tests/data/addenda-words.test.ts holds each to
+      // its addendum's own row) is no pick: its source says so and its file is the addendum's
+      if (p!.source === 'addendum') expect(p!.file.startsWith('kit/addenda/'), key).toBe(true);
+      else expect(p!.file.startsWith('game-plan/'), key).toBe(true);
     }
   }, READS_CARRIED_FILES_MS);
 });

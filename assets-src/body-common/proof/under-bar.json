@@ -1,0 +1,519 @@
+{
+ "tree": "TREE: 1000904474225d023ce60d8e8052259c423dba2b, no uncommitted file of src/ or assets-src/",
+ "judgeTree": "TREE: 1000904474225d023ce60d8e8052259c423dba2b, no uncommitted file of src/ or assets-src/",
+ "gate": 2.0,
+ "planPxPerL": 96.44169222903548,
+ "tried": [
+  0.5,
+  1.0
+ ],
+ "rows": [
+  {
+   "body": "body-la1-gargoyle-hound.regular",
+   "window": "phoneSideways",
+   "where": "the open floor",
+   "still": "first",
+   "atPx": [
+    1536,
+    1024
+   ],
+   "pxPerL": 128.58892297204727,
+   "asItIs": 1.9841084661089974,
+   "underPlaces": 1,
+   "places": 546,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 2.218801593826473,
+   "edgeOnceMore": {
+    "0.5": 1.9841084661089974,
+    "1.0": 1.9841084661089974
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-boar-raider-elite.elite",
+   "window": "ipad",
+   "where": "the open floor",
+   "still": "first",
+   "atPx": [
+    1584,
+    1056
+   ],
+   "pxPerL": 131.37926125559483,
+   "asItIs": 1.9904878215396806,
+   "underPlaces": 2,
+   "places": 439,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 2.5037820119297667,
+   "edgeOnceMore": {
+    "0.5": 1.9904878215396806,
+    "1.0": 1.9904878215396806
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-gargoyle-hound.regular",
+   "window": "phoneUpright",
+   "where": "in front of the small solid 5",
+   "still": "over-small",
+   "atPx": [
+    613,
+    1271
+   ],
+   "pxPerL": 128.5889229720473,
+   "asItIs": 1.9034213201494272,
+   "underPlaces": 1,
+   "places": 68,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 1.9852180795525427,
+   "edgeOnceMore": {
+    "0.5": 1.8976931332388296,
+    "1.0": 1.8916313075251048
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-warhorn-herald.regular",
+   "window": "wide",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    1033,
+    449
+   ],
+   "pxPerL": 106.66666666666667,
+   "asItIs": 1.9167874612365572,
+   "underPlaces": 2,
+   "places": 50,
+   "reachPx": 2,
+   "reachAtViewPx": 2,
+   "readAtView": 1.9167874612365572,
+   "edgeOnceMore": {
+    "0.5": 1.9011163433673748,
+    "1.0": 1.8976947641814959
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-warhorn-herald.regular",
+   "window": "ipad",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    1078,
+    687
+   ],
+   "pxPerL": 131.37926125559483,
+   "asItIs": 1.817151622213807,
+   "underPlaces": 3,
+   "places": 46,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 1.901745040747296,
+   "edgeOnceMore": {
+    "0.5": 1.8153223341312814,
+    "1.0": 1.8050131516088925
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-warhorn-herald.regular",
+   "window": "phoneUpright",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    575,
+    1228
+   ],
+   "pxPerL": 128.5889229720473,
+   "asItIs": 1.8157793363672539,
+   "underPlaces": 4,
+   "places": 64,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 1.9264437808524368,
+   "edgeOnceMore": {
+    "0.5": 1.7816277660004047,
+    "1.0": 1.7942998672657444
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-warhorn-herald.regular",
+   "window": "phoneSideways",
+   "where": "in front of the small solid 5",
+   "still": "over-small",
+   "atPx": [
+    1268,
+    544
+   ],
+   "pxPerL": 128.58892297204727,
+   "asItIs": 1.8000121407495986,
+   "underPlaces": 5,
+   "places": 56,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 1.832993995661152,
+   "edgeOnceMore": {
+    "0.5": 1.8174848344121166,
+    "1.0": 1.8388215994918602
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-battering-rammer.regular",
+   "window": "ipad",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    937,
+    732
+   ],
+   "pxPerL": 131.37926125559483,
+   "asItIs": 1.9789064136037224,
+   "underPlaces": 1,
+   "places": 46,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 2.230721686636968,
+   "edgeOnceMore": {
+    "0.5": 1.9409248195136146,
+    "1.0": 1.9480592880842336
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-siege-sapper.regular",
+   "window": "wide",
+   "where": "in front of the small solid 5",
+   "still": "over-small",
+   "atPx": [
+    985,
+    504
+   ],
+   "pxPerL": 106.66666666666667,
+   "asItIs": 1.8224770997639257,
+   "underPlaces": 1,
+   "places": 50,
+   "reachPx": 2,
+   "reachAtViewPx": 2,
+   "readAtView": 1.8224770997639257,
+   "edgeOnceMore": {
+    "0.5": 1.8224770997639257,
+    "1.0": 1.8477233650937692
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-rookery-gargoyle.regular",
+   "window": "wide",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    870,
+    506
+   ],
+   "pxPerL": 106.66666666666667,
+   "asItIs": 1.922915146886793,
+   "underPlaces": 4,
+   "places": 50,
+   "reachPx": 2,
+   "reachAtViewPx": 2,
+   "readAtView": 1.922915146886793,
+   "edgeOnceMore": {
+    "0.5": 1.924509104634157,
+    "1.0": 1.9455177357375442
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-rookery-gargoyle.regular",
+   "window": "ipad",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    878,
+    723
+   ],
+   "pxPerL": 131.37926125559483,
+   "asItIs": 1.8889811041343354,
+   "underPlaces": 5,
+   "places": 46,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 2.175168257575778,
+   "edgeOnceMore": {
+    "0.5": 1.8678720018035349,
+    "1.0": 1.8611326088754268
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-rookery-gargoyle.regular",
+   "window": "phoneUpright",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    638,
+    1134
+   ],
+   "pxPerL": 128.5889229720473,
+   "asItIs": 1.6519535286679954,
+   "underPlaces": 7,
+   "places": 60,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 2.0186273740204674,
+   "edgeOnceMore": {
+    "0.5": 1.6456326593413664,
+    "1.0": 1.6423331843484834
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-rookery-gargoyle.regular",
+   "window": "phoneSideways",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    1166,
+    542
+   ],
+   "pxPerL": 128.58892297204727,
+   "asItIs": 1.810245131096223,
+   "underPlaces": 6,
+   "places": 56,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 2.0078207860476938,
+   "edgeOnceMore": {
+    "0.5": 1.7395982692738912,
+    "1.0": 1.7333721024515574
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-carrion-crow-swarm.regular",
+   "window": "wide",
+   "where": "in front of the small solid 5",
+   "still": "over-small",
+   "atPx": [
+    891,
+    528
+   ],
+   "pxPerL": 106.66666666666667,
+   "asItIs": 1.8011427735839443,
+   "underPlaces": 3,
+   "places": 49,
+   "reachPx": 2,
+   "reachAtViewPx": 2,
+   "readAtView": 1.8011427735839443,
+   "edgeOnceMore": {
+    "0.5": 1.758864677369931,
+    "1.0": 1.7632085617648736
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-carrion-crow-swarm.regular",
+   "window": "ipad",
+   "where": "in front of the small solid 5",
+   "still": "over-small",
+   "atPx": [
+    938,
+    752
+   ],
+   "pxPerL": 131.37926125559483,
+   "asItIs": 1.7460536987472304,
+   "underPlaces": 2,
+   "places": 43,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 1.7601427872106066,
+   "edgeOnceMore": {
+    "0.5": 1.748824090727274,
+    "1.0": 1.739778543826216
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-carrion-crow-swarm.regular",
+   "window": "phoneUpright",
+   "where": "in front of the long solid 7",
+   "still": "over-long",
+   "atPx": [
+    412,
+    114
+   ],
+   "pxPerL": 128.5889229720473,
+   "asItIs": 1.8310284175742462,
+   "underPlaces": 4,
+   "places": 62,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 1.8999736649904697,
+   "edgeOnceMore": {
+    "0.5": 1.7450455664351194,
+    "1.0": 1.6878701381483552
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "body-la1-carrion-crow-swarm.regular",
+   "window": "phoneSideways",
+   "where": "in front of the small solid 5",
+   "still": "over-small",
+   "atPx": [
+    1193,
+    572
+   ],
+   "pxPerL": 128.58892297204727,
+   "asItIs": 1.7271135749119213,
+   "underPlaces": 3,
+   "places": 52,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 1.7271135749119213,
+   "edgeOnceMore": {
+    "0.5": 1.7271135749119213,
+    "1.0": 1.7282524384258775
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "enemy_la1_siege_breaker_ogre.boss",
+   "window": "ipad",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    963,
+    659
+   ],
+   "pxPerL": 131.37926125559483,
+   "asItIs": 1.9053118073331194,
+   "underPlaces": 2,
+   "places": 63,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 1.9447675656664818,
+   "edgeOnceMore": {
+    "0.5": 1.905247628014406,
+    "1.0": 1.910467887736541
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "enemy_la1_siege_breaker_ogre.boss",
+   "window": "phoneUpright",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    526,
+    1168
+   ],
+   "pxPerL": 128.5889229720473,
+   "asItIs": 1.9697921985811886,
+   "underPlaces": 1,
+   "places": 69,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 2.101701161894434,
+   "edgeOnceMore": {
+    "0.5": 1.9502145634133607,
+    "1.0": 1.9440002281054554
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "enemy_la1_siege_breaker_ogre.boss",
+   "window": "phoneSideways",
+   "where": "in front of the long solid 3",
+   "still": "over-long",
+   "atPx": [
+    1215,
+    479
+   ],
+   "pxPerL": 128.58892297204727,
+   "asItIs": 1.9818028867712847,
+   "underPlaces": 2,
+   "places": 71,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 2.0242402570439992,
+   "edgeOnceMore": {
+    "0.5": 1.9636320803355805,
+    "1.0": 1.962921297314775
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "enemy_la1_brigand_quarrelmaster.boss",
+   "window": "ipad",
+   "where": "in front of the small solid 5",
+   "still": "over-small",
+   "atPx": [
+    708,
+    555
+   ],
+   "pxPerL": 131.37926125559483,
+   "asItIs": 1.9205902319672286,
+   "underPlaces": 2,
+   "places": 63,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 2.299563269205978,
+   "edgeOnceMore": {
+    "0.5": 1.9205902319672286,
+    "1.0": 1.9153250487438378
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "enemy_la1_brigand_quarrelmaster.boss",
+   "window": "phoneUpright",
+   "where": "in front of the small solid 5",
+   "still": "over-small",
+   "atPx": [
+    312,
+    1133
+   ],
+   "pxPerL": 128.5889229720473,
+   "asItIs": 1.753997528985932,
+   "underPlaces": 1,
+   "places": 69,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 1.8614574180076422,
+   "edgeOnceMore": {
+    "0.5": 1.7532780824265504,
+    "1.0": 1.7273194643796403
+   },
+   "edgeShareThatHolds": null
+  },
+  {
+   "body": "enemy_la1_brigand_quarrelmaster.boss",
+   "window": "phoneSideways",
+   "where": "in front of the small solid 5",
+   "still": "over-small",
+   "atPx": [
+    1001,
+    444
+   ],
+   "pxPerL": 128.58892297204727,
+   "asItIs": 1.7486992622055355,
+   "underPlaces": 1,
+   "places": 70,
+   "reachPx": 2,
+   "reachAtViewPx": 3,
+   "readAtView": 1.934060829783511,
+   "edgeOnceMore": {
+    "0.5": 1.7486992622055355,
+    "1.0": 1.760092863232223
+   },
+   "edgeShareThatHolds": null
+  }
+ ],
+ "sheet": "Dusk Knight - the bodies under the bar at the closer view, three cures (main 054cb0ea) - 2526x5424.jpg"
+}

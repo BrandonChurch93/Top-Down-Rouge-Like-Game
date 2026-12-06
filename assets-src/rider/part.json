@@ -4,6 +4,7 @@
   "size": {
     "px": 924.75,
     "L": 1,
+    "closer": "field_zoom_start",
     "pick": "game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; the knight stands 0.792 L from helm to foot on the approved KN1-1 (rig-marks.json, approved), which is 732 px on the tool's sheet, so 924.7 px are 1 L; measured by assets-src/rider/build-rig.py, which scales the cape to it."
   },
   "frames": [

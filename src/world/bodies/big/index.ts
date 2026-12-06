@@ -15,6 +15,7 @@ import type { BodyLine } from '../index';
 import type { FrameBook } from '../regular';
 import { deathTicks } from './big';
 import { CAPTAIN_PART, captainBody } from './captain';
+import { warchiefPainter } from './carried';
 import { GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
 import { BADGER_PART, badgerBody, strongerBadgerKey } from './badger';
@@ -158,7 +159,7 @@ export const LINES: readonly BodyLine[] = [
   { pack: RAM.pack, look: RAM.look, form: RAM.form, painter: (frames: FrameBook) => bigPainter(ramOnce(), frames) },
   { pack: QUARRELMASTER.pack, look: QUARRELMASTER.look, form: QUARRELMASTER.form, painter: (frames: FrameBook) => layeredPainter(quarrelmasterOnce(), frames) },
   { pack: BADGER.pack, look: BADGER.look, form: BADGER.form, painter: (frames: FrameBook) => bigPainter(badgerOnce(), frames) },
-  { pack: WARCHIEF.pack, look: WARCHIEF.look, form: WARCHIEF.form, painter: (frames: FrameBook) => bigPainter(warchiefOnce(), frames) },
+  { pack: WARCHIEF.pack, look: WARCHIEF.look, form: WARCHIEF.form, painter: (frames: FrameBook) => warchiefPainter(warchiefOnce(), standardOnce(), frames) },
   // his standard: a part of the boss, of his look under the rules' form `part`, laid as an item of its own (./standard.ts)
   { pack: STANDARD.pack, look: STANDARD.look, form: STANDARD.form, painter: (frames: FrameBook) => standardPainter(standardOnce(), frames) },
   // the Fox Plunder-Rider: the rider's layer over the galloping boar, and whole baked keys (./fox.ts; BigPose.over)
@@ -182,8 +183,8 @@ export interface WaitingLine { readonly look: string; readonly form: string; rea
 export const WAITING: readonly WaitingLine[] = [
   // the Brigand Quarrelmaster left this list on Dec 5, 2026: the pack la1 of main c2535c66 (T48) holds every frame of his part
   // the Skull-Banner Warchief and his standard left it on Dec 5, 2026: the pack la1 of the T49 trial (06dea629) holds every frame of both parts
-  { look: BADGER.look, form: BADGER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
-  { look: FOX.look, form: FOX.form, why: 'the pack la1 on disk was made before his laying code stood: it holds none of his frames' },
+  // the Powder-Badger left it on Dec 6, 2026: the pack la1 of agent/world-sheets-t51 f1b3788f (for T51) holds every frame of his part.json
+  // the Fox of the Plunder Riders left it on Dec 6, 2026, with him: the same pack holds every frame of his part
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
 
@@ -214,6 +215,7 @@ export const FURTHER: readonly FurtherFrames[] = [
   { look: QUARRELMASTER.look, form: QUARRELMASTER.form, is: isStrongerFrame, why: 'the frames of his stronger form (EN9-2, the doubled crossbow) stand in further.json, which the packer does not read, until a scene shows it' },
   { look: WARCHIEF.look, form: WARCHIEF.form, is: (frame) => strongerKey(keyOfFrame(frame)), why: 'the frames of his stronger form (EN10-2, the three-tier standard in his arrival and in the Muster Line) stand in further.json, which the packer does not read, until a scene shows it' },
   { look: STANDARD.look, form: STANDARD.form, is: (frame) => strongerStandardKey(keyOfFrame(frame)), why: 'the frames of the stronger form\'s standard (EN10-2, three crossbars and three banners) stand in further.json, which the packer does not read, until a scene shows it' },
+  { look: BADGER.look, form: BADGER.form, is: (frame) => strongerBadgerKey(keyOfFrame(frame)), why: 'the frames of his stronger form (EN9-3, the one great barrel in his arrival and in the Great Barrel) stand in further.json, which the packer does not read, until a scene shows it' },
 ];
 
 /** The lines the game names (src/world/bodies/index.ts reads this list): every line of LINES that does not wait. */
@@ -342,6 +344,7 @@ export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
 export { quarrelmasterBody, QUARRELMASTER_PART } from './quarrelmaster';
 export { warchiefBody, WARCHIEF_PART } from './warchief';
+export { warchiefPainter, carriedAt, carriedTopL, FIST, GRIP_PX } from './carried';
 export { foxBody, saddlesOf, saddleRiseL, FOX_PART } from './fox';
 export type { Saddles, SaddledPart } from './fox';
 export { standardBody, standardPainter, standardKeyAt, rippleOf, STANDARD_PART } from './standard';

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fusions, settings, weapons as weaponRows } from '../../../src/data/index';
 import { ZOOM_NONE, buildData, fieldZoomChoices, fieldZoomStart, firstRideStart, makeFixture, noteDeparture, stepSeconds, stubEnemies } from '../../../src/sim/contract/index';
 import type { EnemiesModule, Enemy, EnemyHit, Fixture, FixtureOptions, Slot, Vec } from '../../../src/sim/contract/index';
-import { facingDir } from '../../../src/sim/weapons/frame';
+import { wayForward } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 
 export const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -78,7 +78,7 @@ export function weaponFixture(weapon: string, rank: number, form: Form = 'base',
   fx.state.build.derived.critChancePct = 0;
   // THE PICTURE'S SIDE IS LAID AGAINST THE WAY FORWARD, by name: the side his picture shows (rider.facing;
   // BALANCE-feel.md l.263) is no direction of a weapon (game-plan/GAME-PLAN-systems.md l.92; frame.ts,
-  // facingDir), so on this bed it shows the side he has NOT ridden to. A test that lays a body ahead of him
+  // wayForward), so on this bed it shows the side he has NOT ridden to. A test that lays a body ahead of him
   // by the picture's side then lays it behind him and goes red: the body is laid by `forward(fx)`.
   // (A run's start shows the side of its way forward, state.ts: the bed turns that side about.)
   fx.state.rider.facing = -fx.state.rider.facing as 1 | -1;
@@ -98,8 +98,8 @@ export function ridden(fx: Fixture, x: number, y: number): void {
   fx.state.rider.dir = { x, y };
 }
 
-/** The way forward of the knight's weapons, as they read it (frame.ts, facingDir): for a test that lays bodies ahead of him. */
-export const forward = (fx: Fixture): Vec => facingDir(fx.state);
+/** The way forward of the knight's weapons, as they read it (frame.ts, wayForward): for a test that lays bodies ahead of him. */
+export const forward = (fx: Fixture): Vec => wayForward(fx.state);
 
 /** A still body that cannot die in a test, at an offset from the knight. */
 export function still(fx: Fixture, dx: number, dy: number, form: Enemy['form'] = 'regular'): Enemy {

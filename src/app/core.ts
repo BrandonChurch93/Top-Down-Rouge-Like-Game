@@ -1086,7 +1086,9 @@ export function createCore(options: CoreOptions): Core {
       return 'none';
     }
     if (ui.controllerLost) {
-      if (control === 'run.ctrl.lost_resume') { ui.controllerLost = false; return 'screen'; }
+      // I5: "Consume that action, flush steering": the press clears the prompt and nothing else, and what was
+      // steered or faced before it is not carried into the ride.
+      if (control === 'run.ctrl.lost_resume') { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; return 'screen'; }
       return 'none';
     }
     if (run.pause !== null) {
@@ -1316,6 +1318,14 @@ export function createCore(options: CoreOptions): Core {
     if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) held.push({ type: 'pause' });
   }
 
+  /** True in the one step of a page going out of sight or giving its profile away: it passes a lost controller's freeze. */
+  let passes = false;
+  function stepThrough(): void {
+    const was = passes;
+    passes = true;
+    try { step(); } finally { passes = was; }
+  }
+
   function step(): boolean {
     // The loop threw in a ride: the rules take no more steps on this page.
     if (halted) return false;
@@ -1338,6 +1348,12 @@ export function createCore(options: CoreOptions): Core {
         if (forms !== 'coming') { const spec = relay.spec; relay = null; applyWindow(spec, forms === 'held' ? undefined : lay.family); }
       }
     }
+    // CONTROLLER LOST (game-plan/GAME-PLAN-exact-rules.md l.193, I5: "A controller disconnect during a live ride
+    // or an in-run overlay freezes play and shows Controller lost. Reconnect alone does not resume."): while the
+    // prompt stands the rules take no step, by whoever asks; what was gathered waits for the first step after it.
+    // The one step that passes is the page's own that pauses the ride as it goes out of sight or gives its
+    // profile away (l.195, I6: "save and pause live play every time"; l.129, H6).
+    if (ui.controllerLost && !passes) return false;
     const tick = state.run.gateTick;
     const bodies: InputBody[] = [];
     const later: InputEvent[] = [];
@@ -1454,7 +1470,7 @@ export function createCore(options: CoreOptions): Core {
     held.push({ type: BACKGROUND });
     const kept: { why: string | null } = { why: null };
     leaving = kept;
-    try { step(); } finally { leaving = null; }
+    try { stepThrough(); } finally { leaving = null; }
     // The step ended the ride (its last tick): it is settled by its own road, and there is no ride to keep.
     if (sim === null || sim.state.run.end !== null || saves === null || !ours) return null;
     wentAway = { state: sim.saved(), why: kept.why ?? BACKGROUND };
@@ -1519,7 +1535,7 @@ export function createCore(options: CoreOptions): Core {
     // A halted page steps nothing and gives no checkpoint; the save lets the profile go by itself (saves.halt).
     if (halted) return;
     if (sim === null || !ours || sim.state.run.end !== null) return;
-    if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); step(); }
+    if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); stepThrough(); }
     if (event === ASKED && sim !== null) await saves.checkpoint(sim.saved(), PAUSED);
   });
 
@@ -1693,7 +1709,7 @@ export function createCore(options: CoreOptions): Core {
       // stall of a field that runs and say nothing of a screen that stands over it): what is read is the
       // contract's own `run.overlay` (a hand, a chest, the revive prompt) and the run's phases after the ride;
       // a Pause that already stands and a freeze are no such screen. Undone by this one condition.
-      if (f.stalled && !standsUnder(sim.state)) focusLost();
+      if (f.stalled && !standsUnder(sim.state) && !ui.controllerLost) focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
       for (let i = 0; i < ticks && sim !== null; i++) step();

@@ -77,7 +77,8 @@ describe('the part of the trail', () => {
     expect(trailPart.size.L).toBe(settingNumbers('mutation_fire_scorched_earth')[0]);
     expect(trailPart.size.L).toBe(BAND);
     expect(trailPart.size.px).toBe(trailPieces.bandPx);
-    expect(trailPart.frames.map((f) => f.name)).toEqual(['trail']);
+    // 'front': the second cut of the same kept picture, the seam and one side of its flame (cut_front.py), the Pyre Nova's ring
+    expect(trailPart.frames.map((f) => f.name)).toEqual(['trail', 'front']);
   });
   it('the band of fire lies on the middle of the frame its script cut, and the anchor of the part is that middle', () => {
     expect(trailPieces.frame[1]).toBe(trailPieces.bandPx / trailPieces.bandOfFrame);
