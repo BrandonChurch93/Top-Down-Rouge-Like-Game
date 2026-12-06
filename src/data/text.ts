@@ -775,6 +775,7 @@ export type TextKey =
   | "run.result.collected"
   | "run.result.damage_dps"
   | "run.result.damage_heading"
+  | "run.result.damage_mount"
   | "run.result.damage_total_k"
   | "run.result.damage_total_m"
   | "run.result.first_clear_bonus"

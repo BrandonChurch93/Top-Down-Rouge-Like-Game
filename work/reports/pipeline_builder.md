@@ -2,6 +2,30 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 7:57 AM MT: T52 HAND-IN, ONE COMMIT OVER eacd2e13: two words of the first minute (the lead's order of 7:48 AM MT). THE DATA SET MOVES ONCE MORE: d10f76ef becomes de035cc1.
+
+THE DATA SET: d10f76ef16d645f4412a596d6cdf10920dc55c6f5ce935c3576368d5e41b5135 (eacd2e13) becomes de035cc18080cfb57d9adc65008cc0a5c0430f35b69ea288c248c359568ff364. MEASURED. Moved: `src/data/text.json` (one string's words changed, one string added: 812 to 813 strings), `src/data/text.ts`, `src/data/provenance/text.json`, `src/data/MANIFEST.json`. No setting moved (1,350, 0 differing), no shape or kind of an entry, no export.
+
+(1) THE PAUSE THE GAME LAYS BY ITSELF. The plan has no words for it (MEASURED: no key of the plan's text names it). A PICK ALREADY STOOD under the key `run.pause.stalled`, row 9 of `pipeline/words.picks.tsv`, laid on Dec 4 by the lead's order to the screens' builder ("The picture stalled, so the ride was paused."). MEASURED: no file of src/ or tests/ outside src/data/ read that key at 7:49 AM. MY DECISION: no second key for one line. The key stands and takes the lead's working words of today, `The game stalled and paused itself.`; the row's source keeps both wordings and both orders. Why: two keys for the same line would leave one dead and the screen's builder guessing; the newer order is the lead's, and the older words were working words too. No blank; one sentence. Still a marked pick until Brandon's word.
+
+(2) THE MOUNT'S ROW IN "Damage by weapon". THE PLAN IS SILENT (MEASURED by reading): game-plan/SCREENS-run.md l.820 lists "each weapon carried with icon, final rank, total damage, and DPS"; game-plan/GAME-PLAN-systems.md l.563 says "damage per weapon"; no line names a row for the mount's damage, and no key `run.result.*` of the plan does. The bare element word shown today is a pick of `src/ui/words.ts` l.87 to 90 (the sim counts a line's damage under `mutation_<line>`, src/sim/weapons/mutation.ts l.33). The plan's table of blanks has no `{line}`; its blank for a line's name is `{element}` (game-plan/GAME-PLAN-text.md l.78, "Element word: Fire, Storm, Steel, Blight, Frost or Holy"), which `menu.stable.line_stage` (l.567) already uses in the same way. MY PICK: key `run.result.damage_mount` = `Mount: {element}`, row 12 of the table; "Mount" is the plan's own word (`menu.loadout.mount`) in mixed case. One key with the plan's blank, not six rows: the six words stay the plan's own `card.element.<line>`.
+
+A THING FOUND, FOR THE SCREENS: the plan's table names `Storm` as the longest value of `{element}`, and one word of its own list has a letter more. MEASURED by my test's first red (7:52 AM: the name filled with that word is 13 characters, with the plan's longest 12). So a fit held with the blank's longest value alone is one letter short: fill with each of the six. I hold no length in my test; the fit at real widths is the second helper's.
+
+RED FIRST: `tests/data/first-minute-words.test.ts` written before the rows: 2 failed of 2 at 7:50:41 AM (the pause line's source did not name the ruling; no row for the mount's key). Rows laid; `npm run data` 0 at 7:51:40. One clause of my own test was wrong (the length, above) and was taken out, not the row bent to it.
+
+MEASURED, alone (nothing beside it on this machine; two earlier starts were thrown away because a type check of a stopped run was still alive beside them: starts of 7:53:30 and 7:53:49), on the tree of this commit:
+- `npm run data:check` 0, `node tools/plan-values.mjs --check` 0, `npx tsc --noEmit` 0 (start 7:54:04 AM).
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 76 files, 358 passed, 0 failed, 0 skipped (7:54:18 to 7:54:34 AM).
+- `npm run build` 0, ended 7:55:01 AM; dist 3,785 files, 145,593,238 B.
+- `npm run data` 0 again after the README's paragraph: 233 node tests pass, 0 fail; 0 settings differ; the same hash.
+- `node src/app/doorways/touch-wordings.mjs --check` 0 (K1).
+- Other owners' tests of words, run to see I broke none (not mine to hand in): tests/ui/fit.test.ts, tests/ui/fit-measure.test.ts, tests/doorways/app-wordings.test.ts, tests/sound/plan-budget.test.ts, tests/tools: 32 files, 644 passed, 0 failed, 1 skipped (ended 7:56:32 AM).
+
+NOT RUN: the whole `npm test` (the lead's rule of 3:36 AM); no ride, no stored or judged ride, no look in a browser. UNKNOWN: whether either line fits its place at real widths (no place is laid yet; the second helper lays both).
+
+PICKS: 2 rows touched in `pipeline/words.picks.tsv` (11 rows now): `run.pause.stalled` (words changed), `run.result.damage_mount` (new).
+
 ## Dec 6, 2026, 7:41 AM MT: T52 HAND-IN, ITS LAST COMMIT: one word for the apps builder, `menu.wait.land`, a marked pick with the plan's own blank. THE DATA SET MOVES ONCE MORE IN THE SAME REV.
 
 By the apps builder's order of 7:35 AM MT (the lead's ruling of 7:23 AM MT, as that order carries it: "the wait carries a word ... a line of words under the bar (the data builder gives the word on your order; working wording 'Loading the land' with the share as a figure)"). One commit over 633f6052 (the block below). The hand-in for T52 is this commit: it holds the merge of main fe55e8f6, the rows of addenda 039 to 041 and this word, so the data set moves once for the round.
