@@ -2,6 +2,17 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 8:52 PM MT: the whole run alone on the T50 data child 00a9874b: 4 files red, the four expected (the rides and the riders' table owed anew once)
+
+DOES NOT MOVE src/data/MANIFEST.json: this commit is this report alone, a child of 00a9874b5c87d4f2f3b3703d08f652a8871ac3e6 (data set 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d; holds main bb9f84f1).
+
+- THE RUN, MEASURED: 7:43:15 PM to 8:52:37 PM MT, ALONE (nothing beside it on this machine but reads of plan lines and of its own state; no file of the tree changed; niced 10), the same sha 00a9874b at both ends.
+- data:check 0; tools/plan-values.mjs --check 0; touch-wordings --check 0; tsc 0; build 0 (0 paths not relative); hostcheck 0 (PASS).
+- npm test, MEASURED: 1,454 files, 1,450 passed, 4 failed; 23,469 tests passed, 28 failed, 104 skipped, 8 expected fails, 15 todo (23,624); vitest's own duration 4,091.31 s.
+- THE FOUR RED FILES, one cause: tests/capture/players-ride.test.ts (19 tests), tests/ui/ride-list.test.ts (4), tests/ui/words-made.test.ts (4), tests/bots/table-data.test.ts (1): the stored rides of judged/ and replays/ and the table bots/out/LA1.1.md are of data set 19436012 (main's) and this tree's is 19a839cb. Owed anew ONCE by their owners on the T50 trial (the lead's word of 7:45 PM MT); not my folders.
+- GREEN that was red on the trial head 06dea629: tests/tools/parts-painted.test.ts and tests/world/bodies/big/packed.test.ts (cured by main bb9f84f1). Rule 9's known file tests/world/kit/ui_kit.icon.test.ts passed, 8 of 8.
+- Free disk at this stamp: 7.1G of 25 GB.
+
 ## Dec 5, 2026, 7:42 PM MT: the T50 child of the data: main bb9f84f1 (T49 landed) merged into DV67 and its report; the data set does not move
 
 DOES NOT MOVE src/data/MANIFEST.json beyond DV67: the data set stays 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d (MEASURED: the file is byte for byte DV67's after `npm run data` on the merged tree). Against main bb9f84f1 (data set 19436012, DV64) the hand-in moves it by DV65, DV66 and DV67.
