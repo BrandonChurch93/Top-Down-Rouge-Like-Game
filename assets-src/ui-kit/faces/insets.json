@@ -8,6 +8,7 @@
     "section.pill",
     "stepper.plate",
     "plate.boss_name",
+    "plate.boss_name.tall",
     "pill.dark.plain",
     "pill.dark.plain.h160",
     "bar.escape.track",
@@ -118,6 +119,18 @@
       "inset": [
         39,
         38
+      ]
+    },
+    "plate.boss_name.tall": {
+      "file": "kit/plate.boss_name.tall.png",
+      "sha256": "40bc7239e94411fbbbd132644ba536fbeccbf8154be098db8b759d1c671dacca",
+      "size": [
+        1809,
+        195
+      ],
+      "inset": [
+        42,
+        41
       ]
     },
     "pill.dark.plain": {
