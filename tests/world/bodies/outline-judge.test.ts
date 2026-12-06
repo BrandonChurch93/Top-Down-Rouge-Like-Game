@@ -31,6 +31,8 @@ const MINE: [string, string][] = [
   // the two elites and the Siege Sapper of the hand-in of T48 (the lead's words of Dec 5, 2026, 4:45 AM and
   // 9:15 AM MT: "the outline judge with him (rule 7)", "the outline judge ... before he is packed")
   ['body-la1-ogre-knight-elite', 'elite'], ['body-la1-brigand-crossbowman-elite', 'elite'], ['body-la1-siege-sapper', 'regular'], ['body-la1-rookery-gargoyle', 'regular'], ['body-la1-camp-looter', 'regular'],
+  // the one crow of the Carrion Crow-Swarm (the lead's ruling of Dec 5, 2026, 4:05 PM MT): judged before it is packed
+  ['body-la1-carrion-crow-swarm', 'regular'],
 ];
 /** The bodies with a painter of their own that the bodies' painter hands in: the look, the form, the part. */
 const OWN: [string, string, string][] = [['enemy_la1_battlement_gargoyle', 'boss', 'body-la1-battlement-gargoyle']];

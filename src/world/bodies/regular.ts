@@ -7,7 +7,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
-import { clipsOf, frameOf, poseAt, sweepClipsOf } from './clip';
+import { APART_SHARE, clipsOf, frameOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
 import { glassStands, iceOverMark, iceVeil, layIce, noteBody } from './ice';
@@ -65,6 +65,25 @@ export interface RegularBody {
 export function headingOf(angle: number): { readonly facing: 1 | -1; readonly rot: number } {
   const x = Math.cos(angle), y = Math.sin(angle);
   return x < 0 ? { facing: -1, rot: Math.atan2(-y, -x) } : { facing: 1, rot: Math.atan2(y, x) };
+}
+
+/** A second share that never repeats, beside clip.ts's APART_SHARE: how far of its radius a loose body stands. The code's own, no number of the game. */
+const LOOSE_SHARE = Math.SQRT2 - 1;
+/** The part of `v` past its whole number, 0 to 1 (of a negative number too). */
+const past = (v: number): number => ((v % 1) + 1) % 1;
+
+/**
+ * How far off its place in a sweep the body `id` is drawn, in L, for a body of the radius `radius`: THE LEAD'S
+ * RULING of Dec 5, 2026, 4:05 PM MT, 3 (`DRAWN LOOSE BY THE ID: YES, a body radius at the most, the shadow with
+ * the body; no rule changes ... a bodys drawn place is a function of its id alone and never of the frame`). The
+ * rules form a sweep in ranks abreast (src/sim/director/sweep.ts), and drawn on their places the birds stand as
+ * a grid. The way is the id's share of a turn (the golden share, so neighbours part), the length the radius
+ * times the root of a second share (so the bodies fill their rounds evenly, not crowd the middle). Nothing of
+ * the tick, the state or the place is read: a body keeps its offset from its first tick to its last.
+ */
+export function looseOf(id: number, radius: number): readonly [number, number] {
+  const turn = TURN * past(id * APART_SHARE), far = Math.max(radius, 0) * Math.sqrt(past(id * LOOSE_SHARE));
+  return [far * Math.cos(turn), far * Math.sin(turn)];
 }
 
 /**
@@ -227,19 +246,24 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const scale = radiusL > 0 && item.size > 0 ? item.size / radiusL : 1;
     const gone = (item.flags & FLAG.untargetable) !== 0 ? look.contourAlpha : 1;
     const alpha = pose.alpha * gone;
+    // A sweep's bird is drawn loose off its place by its id, its shadow with it (looseOf): every picture below is
+    // laid from (gx, gy), the item's own place for any other body.
+    const loose = body.turned === true ? looseOf(item.id, item.size) : null;
+    const gx = loose ? item.x + loose[0] : item.x, gy = loose ? item.y + loose[1] : item.y;
     const shadow = frames(SHADOW_FRAME);
     if (shadow) {
       // A body ALOFT wears the plan's shot shadow's strength in place of the contact shadow's (the lead's ruling of
       // Dec 5, 2026, 1:52 PM MT, D; plan.ts, aloftShadowAlpha). PICK (the plan gives a landing no strength): from
       // the ground to its own drawn length the strength goes evenly from the one to the other by the pose's lift,
       // so the shadow does not jump the tick a Flier lands, leaves or falls dead.
-      const high = pose.lift === undefined ? 0 : Math.min(1, Math.max(0, pose.lift));
+      // (a body whose flight is not its own length high says its share of it: Pose.high, a sweep's bird)
+      const high = pose.high !== undefined ? Math.min(1, Math.max(0, pose.high)) : pose.lift === undefined ? 0 : Math.min(1, Math.max(0, pose.lift));
       const strength = look.shadowAlpha + (look.aloftShadowAlpha - look.shadowAlpha) * high;
-      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * shadowShare * scale, shadow.hL * shadowShare * scale, 0, look.shadowRgb, strength * alpha, shadow.ax, shadow.ay);
+      sink.picture(SHADOW_FRAME, gx, gy, shadow.wL * shadowShare * scale, shadow.hL * shadowShare * scale, 0, look.shadowRgb, strength * alpha, shadow.ax, shadow.ay);
     }
     // A Flier is drawn over its ground point by its pose's lift of its own drawn length (clip.ts, flightOf); the
     // shadow above stays on the ground. A body of the ground says no lift: `iy` is its ground point.
-    const iy = pose.lift === undefined ? item.y : item.y - pose.lift * body.drawnL * scale;
+    const iy = pose.lift === undefined ? gy : gy - pose.lift * body.drawnL * scale;
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     // a body turned to its heading faces and turns by the way of its act; any other by the item's facing
     const heading = body.turned === true ? headingOf(item.angle) : null;
@@ -274,7 +298,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // A frozen body that wears a rim stands IN its crystal (ice.ts, the lead's second hold): the crystal's
     // see-through half under the rim and the body, the veil and its other half over them, below.
     const [mx, my] = middleOf(f);
-    const bx = item.x + mx * scale * facing, by = iy + my * scale, bw = f.wL * scale, bh = f.hL * scale;
+    const bx = gx + mx * scale * facing, by = iy + my * scale, bw = f.wL * scale, bh = f.hL * scale;
     // Under the painted ice (ice.ts, GLASS: the pieces in this painter's book) every held body stands in it:
     // the cluster behind it, the wash over its own shape, the panes and the row before it.
     const within = frozen && (lines !== null || glassStands(frames));
@@ -299,28 +323,28 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
           // its whole width would stand as a black band wider than any line of the picture and then drop
           // at one tick (seen on the strips of Dec 3, 4:20 AM MT).
           const r = look.darkOutsideL * scale + (pixelL > 0 ? line.px * pixelL : line.l * scale) * (1 - dark);
-          for (const [dx, dy] of RIM_ROUND) lay('flash-', item.x + dx * r, iy + dy * r, rgb, 1);
+          for (const [dx, dy] of RIM_ROUND) lay('flash-', gx + dx * r, iy + dy * r, rgb, 1);
         }
       }
     }
     if (!shift) {
-      lay('', item.x, iy, WHITE, alpha);
-      lay('edge-', item.x, iy, WHITE, alpha);
+      lay('', gx, iy, WHITE, alpha);
+      lay('edge-', gx, iy, WHITE, alpha);
     } else {
       // what stays, then the head over it: each holds its own share of the outline pair (crest.py)
-      one(`nohead-${key}`, item.x, iy, WHITE, alpha);
-      one(`head-${key}`, item.x, iy, WHITE, alpha, shift[0], shift[1]);
+      one(`nohead-${key}`, gx, iy, WHITE, alpha);
+      one(`head-${key}`, gx, iy, WHITE, alpha, shift[0], shift[1]);
     }
     // The hit: the white shape; under the player's `flashing` (sink.flashing, the scene's) `reduced` the
     // same shape as a capped pulse in its place (on's colour at a capped opacity, laid over, not added), and
     // `off` nothing (plan.ts, hitLookOf, reducedHitTint).
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
-      if (hit === 'white') lay('flash-', item.x, iy, WHITE, alpha);
+      if (hit === 'white') lay('flash-', gx, iy, WHITE, alpha);
       else if (hit === 'tint') {
         // the tint's own time from the hit, where the item gives the hit's tick; else the flag's length
         const since = item.hitAt;
-        if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', item.x, iy, tint.rgb, tint.alpha * alpha);
+        if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', gx, iy, tint.rgb, tint.alpha * alpha);
       }
     }
     // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in.
@@ -334,7 +358,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
         // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
         const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
-        lay('flash-', item.x, iy, veil.rgb, veil.alpha * alpha);
+        lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
         layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }

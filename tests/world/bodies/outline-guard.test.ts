@@ -39,10 +39,6 @@ const strength = Number(settings['edge_ivory_strength']?.value);
 const NONE_ON_PURPOSE: Readonly<Record<string, string>> = {
   // Castellan Vane's pike wall (the knight's painter's part; the sheets' builder's ask of Dec 5, 2026, 9:12 AM MT,
   // its painter's yes of 9:16 AM MT, the lead's of 9:15 AM MT): kind `solid`, look `la1_castellan_vane_pikes`.
-  // NOT YET, and not for good (this test turns red the day either holds an outline frame and still stands here):
-  // keys cut for a sheet the lead has not ruled on (his mail of Dec 5, 2026, 1:52 PM MT: A, the crow's sheet for
-  // Brandon first; C, "I rule on the first key sheet"). Neither has a part.json: no pack holds a frame of them.
-  'body-la1-carrion-crow-swarm': 'NOT YET: three keys of the single crow cut for the sheet of sweeps Brandon sees; no part.json, in no pack',
   'body-la1-castellan-vane-pikes': 'a wall of pikes the floors\' builder lays (the scene\'s item solid, a barrier) and no body: no outline is baked on it, by its painter\'s choice',
 };
 

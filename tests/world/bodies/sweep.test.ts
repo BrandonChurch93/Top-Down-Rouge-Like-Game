@@ -3,13 +3,23 @@
 // card's counts of keys `5 / 3 / 3`, the lane's warning as its tell, the strike's loop at the card's pose rate),
 // the pose at each state the rules give a bird (src/sim/enemies/crow.ts: tell, strike, recover), its level
 // flight, and how a picture painted facing right is laid for each of the four headings of a sweep
-// (src/sim/director/sweep.ts). It has no picture yet: nothing here reads a pack.
+// (src/sim/director/sweep.ts).
+// THE LEAD'S RULINGS OF Dec 5, 2026, 4:05 PM MT, held below: (1) one crow a body; (2) the hang is half the drawn
+// length; (3) each body drawn loose off its place by its id, a body radius at the most, the shadow with the body,
+// "a bodys drawn place is a function of its id alone and never of the frame"; (4) keys 5 / 3 / 3, hit 2, death 3
+// of the one crow. Its part (assets-src/body-la1-carrion-crow-swarm/) is read as files; nothing here reads a pack.
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { attackCard, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { frameOf, keyAt, poseAt, sweepClipsOf } from '../../../src/world/bodies/clip';
-import { bodyOfPlan, drawnLengthL, flierClipTable, lineNumber, stepHz, sweepClipTable } from '../../../src/world/bodies/plan';
-import { headingOf, regularBody } from '../../../src/world/bodies/regular';
+import { LEVEL_HANG, clipsOf, frameOf, keyAt, poseAt, sweepClipsOf } from '../../../src/world/bodies/clip';
+import { bodyOfPlan, bodyRadiusL, drawnLengthL, flierClipTable, lineNumber, regularClipTable, stepHz, sweepClipTable } from '../../../src/world/bodies/plan';
+import { PAINTED } from '../../../src/world/bodies/index';
+import type { FrameBook } from '../../../src/world/bodies/regular';
+import { SHADOW_FRAME, headingOf, looseOf, regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import { BODY_TEST_LIMIT_MS } from './limit';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
@@ -119,15 +129,62 @@ describe('the clips of a sweep\'s bird', () => {
     }
   });
 
-  it('flies level at its own drawn length in every state and falls to the ground over its death', () => {
-    for (const state of ['tell', 'strike', 'recover'] as const) expect(poseAt(clips, { id: 0, state, until: 50 }, 40).lift).toBe(1);
-    expect(poseAt(clips, { id: 0 }, 3).lift).toBe(1);
+  // THE HANG (the lead's ruling of Dec 5, 2026, 4:05 PM MT, 2: "THE HANG: half the drawn length, YES"; before it
+  // the bird flew its whole drawn length up, as a Flier). `high` is its share of that flight, by which its shadow
+  // wears the shot shadow's strength (regular.ts; flier.test.ts holds the strength).
+  it('hangs half its own drawn length over its ground point in every state and falls to the ground over its death', () => {
+    expect(LEVEL_HANG).toBe(1 / 2);
+    for (const state of ['tell', 'strike', 'recover'] as const) {
+      const p = poseAt(clips, { id: 0, state, until: 50 }, 40);
+      expect(p.lift).toBe(LEVEL_HANG);
+      expect(p.high).toBe(1);
+    }
+    expect(poseAt(clips, { id: 0 }, 3).lift).toBe(LEVEL_HANG);
     const last = clips.death.starts[clips.death.starts.length - 1]!;
-    expect(poseAt(clips, { id: 0, deadAt: 100 }, 100).lift).toBe(1);
+    expect(poseAt(clips, { id: 0, deadAt: 100 }, 100).lift).toBe(LEVEL_HANG);
+    expect(poseAt(clips, { id: 0, deadAt: 100 }, 100).high).toBe(1);
     expect(poseAt(clips, { id: 0, deadAt: 100 }, 100 + last).lift).toBe(0);
+    expect(poseAt(clips, { id: 0, deadAt: 100 }, 100 + last).high).toBe(0);
     expect(poseAt(clips, { id: 0, deadAt: 100 }, 100 + clips.death.ticks).lift).toBe(0);
-    let before = 1;
+    let before = LEVEL_HANG;
     for (let now = 100; now <= 100 + clips.death.ticks; now++) { const l = poseAt(clips, { id: 0, deadAt: 100 }, now).lift!; expect(l).toBeLessThanOrEqual(before); before = l; }
+  });
+
+  // A bird's whole life is an act (src/sim/enemies/crow.ts: tell, strike, recover from the tick its flock forms),
+  // and the rules let it be struck in any of them (it is a plain body of Fodder health; nothing there makes it
+  // untargetable). PICK (the lead's ruling 4 gives it two keys of a hit; a body of the ground plays no hit over
+  // an act): a bird plays its hit's keys over whatever act it is in, for the hit's own time, and flies on.
+  it('recoils on its two hit keys over whatever act it is in, then flies on (red control: a body of the ground plays its act through a hit)', () => {
+    for (const state of ['tell', 'strike', 'recover'] as const) {
+      const seen: number[] = [];
+      for (let now = 100; now < 100 + clips.hit.ticks; now++) {
+        const p = poseAt(clips, { id: 0, state, until: 400, card: CROW.card, hitAt: 100 }, now);
+        expect(p.clip, state).toBe('hit');
+        expect(p.squash).toBe(0);
+        expect(p.lift).toBe(LEVEL_HANG);
+        if (seen[seen.length - 1] !== p.key) seen.push(p.key);
+      }
+      expect(seen).toEqual(Array.from({ length: t.hitKeys }, (_, k) => k));
+      expect(poseAt(clips, { id: 0, state, until: 400, card: CROW.card, hitAt: 100 }, 100 + clips.hit.ticks).clip).not.toBe('hit');
+    }
+    // a dead bird plays its death, not its hit
+    expect(poseAt(clips, { id: 0, state: 'strike', until: 400, hitAt: 100, deadAt: 100 }, 101).clip).toBe('death');
+    const boar = bodyOfPlan('enemy_la1_boar_raider'), ground = clipsOf(boar, regularClipTable());
+    expect(poseAt(ground, { id: 0, state: 'tell', until: 400, card: boar.cards[0], hitAt: 100 }, 101).clip).toBe('windup');
+  });
+
+  // The card paints a flock no arrival (5 / 3 / 3; the Flier's count stands in the table and no key of it is
+  // painted): a bird that has just come on screen is in its flight, never in a key its part does not hold.
+  it('plays no arrival: a bird just on screen, in an act or in none, is in a clip its part holds', () => {
+    const held = new Set(['windup', 'strike', 'recovery', 'hit', 'death']);
+    for (let now = 200; now < 200 + clips.arrival.ticks + 2; now++) {
+      for (const at of [{ id: 3, since: 200 }, { id: 3, since: 200, speed: 0 }, { id: 3, since: 200, state: 'strike' as const, until: 900 }, { id: 3, since: 200, hitAt: 200 }, { id: 3, since: 200, deadAt: 200 }]) {
+        expect(held.has(poseAt(clips, at, now).clip), JSON.stringify(at)).toBe(true);
+      }
+    }
+    // red control: a body of the ground does play its arrival
+    const boar = bodyOfPlan('enemy_la1_boar_raider');
+    expect(poseAt(clipsOf(boar, regularClipTable()), { id: 3, since: 200 }, 201).clip).toBe('arrival');
   });
 });
 
@@ -162,5 +219,172 @@ describe('a picture painted facing right, laid for a heading', () => {
     expect(regularBody(CROW.id, CROW.part).clips.level).toBe(true);
     expect(regularBody('enemy_la1_boar_raider', 'body-la1-boar-raider').turned).toBeUndefined();
     expect(() => regularBody(CROW.id, CROW.part, true)).toThrow();
+  });
+});
+
+// THE LEAD'S RULING OF Dec 5, 2026, 4:05 PM MT, 3: "DRAWN LOOSE BY THE ID: YES, a body radius at the most, the
+// shadow with the body; no rule changes; red first that a bodys drawn place is a function of its id alone and
+// never of the frame." The rules form a sweep in ranks abreast (src/sim/director/sweep.ts); drawn on their
+// places the birds stand as a grid.
+describe('a bird drawn loose off its place in its sweep', () => {
+  const RADIUS = bodyRadiusL(bodyOfPlan(CROW.id).className);
+  const frames: FrameBook = (name) => ({ wL: name === SHADOW_FRAME ? 1 : 2, hL: name === SHADOW_FRAME ? 1 / 2 : 1, ax: 1 / 2, ay: 1 / 2 });
+  /** Where the painter lays the shadow and every picture of the body for `item` at `now`. */
+  const laidOf = (painter: ReturnType<typeof regularPainter>, item: WorldItem, now: number): { shadow: [number, number][]; own: [number, number][] } => {
+    const shadow: [number, number][] = [], own: [number, number][] = [];
+    const put = (name: string, x: number, y: number): void => { (name === SHADOW_FRAME ? shadow : own).push([x, y]); };
+    painter(item, { now, picture: put, shapeOf: put } as unknown as WorldSink);
+    return { shadow, own };
+  };
+  const item = (id: number, more: object = {}): WorldItem => ({ kind: 'enemy', id, x: 10, y: 20, size: RADIUS, facing: 1, flags: 0, angle: 0, look: CROW.id, form: 'event', ...more }) as unknown as WorldItem;
+
+  it('has a body radius to be loose by', () => {
+    expect(RADIUS).toBeGreaterThan(0);
+  });
+
+  it('is moved by its id alone, never farther than the radius given, and not at all with no radius', () => {
+    const ways = new Set<string>();
+    for (let id = 0; id <= 400; id++) {
+      const [x, y] = looseOf(id, RADIUS);
+      expect(looseOf(id, RADIUS)).toEqual([x, y]);
+      expect(Math.hypot(x, y)).toBeLessThanOrEqual(RADIUS + 1e-12);
+      expect(looseOf(id, 0).map(Math.abs)).toEqual([0, 0]);
+      // a larger radius moves it the same way, farther by the same share
+      const [x2, y2] = looseOf(id, RADIUS * 2);
+      expect(x2).toBeCloseTo(x * 2, 12);
+      expect(y2).toBeCloseTo(y * 2, 12);
+      ways.add(`${x.toFixed(6)},${y.toFixed(6)}`);
+    }
+    // no two of them stand the same way off
+    expect(ways.size).toBe(401);
+  });
+
+  it('fills the round of its radius: the bodies of one sweep stand to every side and near and far (the largest sweep the rules form)', () => {
+    const size = (JSON.parse(readFileSync('src/data/settings.json', 'utf8')) as Record<string, { value: { from: number; to: number } }>)['ev_stampede_size']!.value.to;
+    expect(size).toBeGreaterThan(1);
+    for (const first of [1, 57, 1300]) {
+      const quarters = new Set<number>();
+      let near = 0, far = 0;
+      for (let id = first; id < first + size; id++) {
+        const [x, y] = looseOf(id, RADIUS);
+        quarters.add((x >= 0 ? 0 : 1) + (y >= 0 ? 0 : 2));
+        if (Math.hypot(x, y) < RADIUS / 2) near++; else far++;
+      }
+      expect(quarters.size).toBe(4);
+      expect(near).toBeGreaterThan(0);
+      expect(far).toBeGreaterThan(0);
+    }
+  });
+
+  it('is laid by the painter that far off its item, the shadow with the body, the same at every tick and in every state', () => {
+    const body = regularBody(CROW.id, CROW.part), painter = regularPainter(body, frames);
+    for (const id of [1, 2, 7, 19, 333]) {
+      const [lx, ly] = looseOf(id, RADIUS);
+      expect(Math.hypot(lx, ly)).toBeGreaterThan(0);
+      const moments = [
+        [item(id, { state: 'tell', until: 300, card: CROW.card }), 250], [item(id, { state: 'strike', until: 900, card: CROW.card }), 300],
+        [item(id, { state: 'strike', until: 900, card: CROW.card }), 301], [item(id, { state: 'strike', until: 900, card: CROW.card }), 640.5],
+        [item(id, { state: 'strike', until: 900, card: CROW.card, hitAt: 400 }), 401], [item(id, { state: 'recover', until: 950, card: CROW.card }), 930],
+        [item(id), 12], [item(id, { state: 'strike', until: 900, card: CROW.card, angle: QUARTER }), 300], [item(id, { state: 'strike', until: 900, card: CROW.card, angle: Math.PI }), 300],
+      ] as const;
+      for (const [it0, now] of moments) {
+        const { shadow, own } = laidOf(painter, it0, now);
+        const lift = poseAt(body.clips, { id, state: it0.state as 'tell', until: it0.until, card: it0.card, hitAt: it0.hitAt }, now).lift!;
+        expect(shadow).toHaveLength(1);
+        expect(shadow[0]![0]).toBeCloseTo(10 + lx, 12);
+        expect(shadow[0]![1]).toBeCloseTo(20 + ly, 12);
+        expect(own.length).toBeGreaterThan(0);
+        for (const [x, y] of own) {
+          expect(x).toBeCloseTo(10 + lx, 12);
+          expect(y).toBeCloseTo(20 + ly - lift * body.drawnL, 12);
+        }
+      }
+      // where the item moves, the drawn place moves with it and by no more
+      const moved = laidOf(painter, item(id, { x: 13, y: 24, state: 'strike', until: 900, card: CROW.card }), 300);
+      expect(moved.shadow[0]![0]).toBeCloseTo(13 + lx, 12);
+      expect(moved.shadow[0]![1]).toBeCloseTo(24 + ly, 12);
+    }
+  });
+
+  it('falls dead to its own loose place on the ground', () => {
+    const body = regularBody(CROW.id, CROW.part), painter = regularPainter(body, frames);
+    const [lx, ly] = looseOf(7, RADIUS), last = body.clips.death.starts[body.clips.death.starts.length - 1]!;
+    const { shadow, own } = laidOf(painter, item(7, { deadAt: 100 }), 100 + last);
+    expect(shadow[0]![0]).toBeCloseTo(10 + lx, 12);
+    for (const [x, y] of own) { expect(x).toBeCloseTo(10 + lx, 12); expect(y).toBeCloseTo(20 + ly, 12); }
+  });
+
+  it('is asked of a sweep\'s bird alone: a body of the ground and a Flier are laid on their items (red control)', () => {
+    for (const [id, part] of [['enemy_la1_boar_raider', 'body-la1-boar-raider'], ['enemy_la1_rookery_gargoyle', 'body-la1-rookery-gargoyle']] as const) {
+      const { shadow } = laidOf(regularPainter(regularBody(id, part), frames), item(7, { look: id, form: 'regular' }), 12);
+      expect(shadow).toEqual([[10, 20]]);
+    }
+  });
+});
+
+// THE PART (assets-src/body-la1-carrion-crow-swarm/): the one crow's keys by the card's counts and the lead's
+// ruling 4, at the Fodder's drawn length along the crow's own length, about the canvas' middle.
+describe('the one crow\'s part', () => {
+  const PART = `assets-src/${CROW.part}`;
+  const read = <T>(file: string): T => JSON.parse(readFileSync(join(PART, file), 'utf8')) as T;
+  const part = read<{ part: string; pack: string; size: { px: number; L: number }; anchor: [number, number]; frames: { name: string; file: string; from: string }[]; looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[] }>('part.json');
+  const index = read<{ canvas: { width: number; height: number }; sheets: Record<string, { sha256: string; lengthPx: number }>; keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; scaledAs?: string }> }>('keys/index.json');
+  const t = sweepClipTable(CROW.card);
+
+  it('is the line of the painted bodies for the Crow-Swarm, in land 1\'s pack', () => {
+    const line = PAINTED.find((b) => b.id === CROW.id);
+    expect(line).toMatchObject({ pack: 'la1', part: CROW.part });
+    expect(line!.forms).toContain('event');
+    expect(line!.elite ?? false).toBe(false);
+    expect(part.part).toBe(CROW.part);
+    expect(part.pack).toBe('la1');
+  });
+
+  it('holds the card\'s 5 / 3 / 3, two keys of a hit and three of a death, and no key of a walk, an idle or an arrival', () => {
+    expect(part.looks).toHaveLength(1);
+    const sets = part.looks[0]!.sets, named = (clip: string, n: number): string[] => Array.from({ length: n }, (_, k) => `${clip}-${k + 1}`);
+    expect(part.looks[0]).toMatchObject({ kind: 'enemy', look: CROW.id });
+    expect(sets).toEqual({ windup: named('windup', t.tellKeys), strike: named('strike', t.strikeKeys), recovery: named('recovery', t.recoveryKeys), hit: named('hit', t.hitKeys), death: named('death', t.deathKeys) });
+    const keys = Object.values(sets).flat();
+    expect(Object.keys(index.keys).sort()).toEqual(keys.slice().sort());
+    // each key and its outline frame, and no other frame; the flash is a file and a frame of no pack (flash.ts)
+    expect(part.frames.map((f) => f.name).sort()).toEqual([...keys, ...keys.map((k) => `edge-${k}`)].sort());
+    for (const f of part.frames) expect(existsSync(join(PART, f.file)), f.file).toBe(true);
+    for (const k of keys) expect(existsSync(join(PART, 'flash', `${k}.png`)), k).toBe(true);
+  });
+
+  it('is a clip of the painter\'s for every set, and every frame the painter can ask is a key of the part', () => {
+    const clips = sweepClipsOf(bodyOfPlan(CROW.id)), a = clips.attacks.get(CROW.card)!, sets = part.looks[0]!.sets;
+    expect(a.windup.starts).toHaveLength(sets['windup']!.length);
+    expect(a.strike.starts).toHaveLength(sets['strike']!.length);
+    expect(a.recovery.starts).toHaveLength(sets['recovery']!.length);
+    expect(clips.hit.starts).toHaveLength(sets['hit']!.length);
+    expect(clips.death.starts).toHaveLength(sets['death']!.length);
+    const keys = new Set(Object.values(sets).flat());
+    for (let now = 0; now < 400; now++) {
+      for (const at of [{ id: 5 }, { id: 5, since: 0 }, { id: 5, speed: 0 }, { id: 5, state: 'tell' as const, until: 399, card: CROW.card }, { id: 5, state: 'strike' as const, until: 399, card: CROW.card }, { id: 5, state: 'recover' as const, until: 399, card: CROW.card }, { id: 5, hitAt: 3, state: 'strike' as const, until: 399 }, { id: 5, deadAt: 10 }, { id: 5, held: true }]) {
+        expect(keys.has(frameOf(poseAt(clips, at, now))), `${JSON.stringify(at)} at ${now}`).toBe(true);
+      }
+    }
+  });
+
+  it('is drawn at the Fodder\'s length along the one crow\'s own length, every key at that one length, about the canvas\' middle', () => {
+    expect(part.size.L).toBe(drawnLengthL(bodyOfPlan(CROW.id).drawnClass));
+    expect(bodyOfPlan(CROW.id).drawnClass).toBe('Fodder');
+    for (const [name, sheet] of Object.entries(index.sheets)) expect(sheet.lengthPx, name).toBe(part.size.px);
+    expect(part.anchor).toEqual([index.canvas.width / 2, index.canvas.height / 2]);
+    // a key that flies straight is the one length long, beak to tail; no key is longer
+    for (const [k, key] of Object.entries(index.keys)) {
+      expect(key.box[2], k).toBeLessThanOrEqual(part.size.px + 2 * Math.ceil(part.size.px / 20));
+      if (key.scaledAs === undefined && !k.startsWith('hit') && !k.startsWith('death') && !k.startsWith('recovery')) expect(key.box[2], k).toBe(part.size.px);
+    }
+  });
+
+  it('names for every frame the tool\'s untouched file it was cut from, the file the index hashed', () => {
+    for (const f of part.frames) {
+      const key = index.keys[f.name.replace(/^edge-/, '')]!;
+      expect(f.from, f.name).toBe(key.sheet);
+      expect(createHash('sha256').update(readFileSync(join(PART, key.sheet))).digest('hex'), key.sheet).toBe(key.sheetSha256);
+    }
   });
 });

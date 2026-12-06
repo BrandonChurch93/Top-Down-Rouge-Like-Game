@@ -837,6 +837,21 @@ function fightBody(): { tick: number; card: string; fight: number; pose: string;
   };
 }
 
+/**
+ * The bodies of the look `look` as the rules hold them at this tick (a sweep's flock: crow-still.mjs), each where
+ * the window draws its ground point, with its act's word, the tick its flock formed and whether its ground point
+ * lies in the view. Nothing of the rules is touched.
+ */
+function flockOf(look: string): { tick: number; pxPerL: number; bodies: { id: number; state: string; until: number; formed: number; form: string; px: number; py: number; vx: number; vy: number; radius: number; inView: boolean }[] } {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  const bodies = st.enemies.filter((e) => e.body === look && !e.gone).map((e) => ({
+    id: e.id, state: e.act ? e.act.state : '', until: e.act ? e.act.until : -1, formed: e.spawnTick, form: e.form,
+    px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, vx: e.vel.x, vy: e.vel.y, radius: e.radius,
+    inView: Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2,
+  }));
+  return { tick: st.clock.tick, pxPerL: k, bodies };
+}
+
 function standIn(id: number | null): void { staged = id; }
 function pictured(): State {
   const state = need().state;
@@ -1683,7 +1698,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
+  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

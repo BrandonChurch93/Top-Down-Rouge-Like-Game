@@ -458,6 +458,14 @@ export function drawnLengthL(className: string): number {
   return v;
 }
 
+/** The body radius of a class in L, by the plan's own table (game-plan/BALANCE-feel.md l.233 to l.242, `Body radius (L)`). */
+export function bodyRadiusL(className: string): number {
+  const t = table('BALANCE-feel', ['Enemy class', 'Body radius (L)']);
+  const v = Number(cell(t, className, 'Body radius (L)'));
+  if (!(v > 0)) throw new Error(`The plan gives no body radius for the class ${className}`);
+  return v;
+}
+
 /**
  * A body of the data as its painter needs it: its class, its gait and the cards of its role. `elite`: the
  * cards of its role's elite first (`<card>, elite <role>`: its own tell, strike and recovery, as
