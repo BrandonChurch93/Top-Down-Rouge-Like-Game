@@ -52,7 +52,8 @@ for (const [p, w] of Object.entries(words)) {
 }
 
 // the page reads its packs from out/work/bodies/pack alone
-const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+// (`--packed`: the pack of a run before stands, where the sources are the same: a second lever on one tree)
+const packed = a.packed ? { status: 0 } : spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 if (packed.status !== 0) { process.stderr.write(packed.stdout + packed.stderr); process.exit(1); }
 const pack = JSON.parse(readFileSync(at('out/work/bodies/pack/la1/pack.json'), 'utf8'));
 const packFacts = Object.fromEntries(PARTS.map((p) => {

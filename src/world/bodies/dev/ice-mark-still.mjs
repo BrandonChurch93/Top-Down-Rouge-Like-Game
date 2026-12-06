@@ -148,6 +148,8 @@ try {
     await page.goto(`${base}/src/world/bodies/dev/index.html`);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
     await page.evaluate(() => window.bodiesDev.load());
+    // A PROBE (dev.ts, edgeDarkOn): `--dark <hit>,<veil>`, the page's trial of a wash that keeps a baked edge dark; absent, as the game lays it
+    if (typeof a.dark === 'string') await page.evaluate(([h, v]) => window.bodiesDev.edgeDarkOn(h, v), a.dark.split(',').map(Number));
     const cam = await page.evaluate(([s, row]) => { window.bodiesDev.ride('round'); window.bodiesDev.startRun(row, s, false); return window.bodiesDev.rideTo(0); }, [seed, pageRowOf(name)]);
     const win = { widthPx: width, heightPx: height, capRow: pageRowOf(name) };
     const still = (mode, px, under, more) => page.evaluate(([look, form, m, p, fl, w, mo]) => window.bodiesDev.iceStill(look, form, m, p, fl, w, 1, mo), [BOAR.look, BOAR.form, mode, px, under, win, more]);

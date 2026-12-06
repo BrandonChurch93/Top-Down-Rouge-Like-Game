@@ -261,32 +261,46 @@ function worded<S extends { picture: WorldSink['picture'] }>(sink: S): S & { sha
  */
 let edgeDark: { hit: number; veil: number } = { hit: 0, veil: 0 };
 function edgeDarkOn(hit: number, veil: number): { hit: number; veil: number } {
-  if (![hit, veil].every((n) => Number.isInteger(n) && n >= 0)) throw new Error('the trial of the dark edge is asked by two whole counts of adds, 0 for as built');
+  if (![hit, veil].every((n) => Number.isInteger(n) && n >= 0) || veil >= VEIL_WAYS.length) throw new Error('the trial of the dark edge is asked by two whole counts of adds, 0 for as built');
   edgeDark = { hit, veil };
   return edgeDark;
 }
-/** What the page lays for a picture under the trial: null as built; else the plain key and how many times it is added. */
-function darkEdged(name: string, tint: number): { t: Texture; times: number } | null {
+/**
+ * THE VEIL'S WAYS under the trial (`veil`), each the KEY in the wash's colour laid over the body in the place of the
+ * body's shape in that colour: 1, added once at the wash's own opacity; 2, LAID OVER whole (what a body drawn in the
+ * wash's colour as its tint would be: the colour times the key, so dark stays dark); 3, way 2 and then added at the
+ * wash's own opacity; 4, way 2 and then added whole. `whole`: the lay is at the whole strength and not at the wash's.
+ */
+const VEIL_WAYS: readonly (readonly { add: boolean; whole: boolean }[])[] = [
+  [],
+  [{ add: true, whole: false }],
+  [{ add: false, whole: true }],
+  [{ add: false, whole: true }, { add: true, whole: false }],
+  [{ add: false, whole: true }, { add: true, whole: true }],
+];
+/** What the page lays for a picture under the trial: null as built; else the plain key and its lays, in their order. */
+function darkEdged(name: string, tint: number): { t: Texture; lays: readonly { add: boolean; whole: boolean }[] } | null {
   const from = madeFrom(name);
   if (from === null) return null;
-  const times = tint === PLAIN_TINT ? edgeDark.hit : tint === iceVeil().rgb ? edgeDark.veil : 0;
-  if (times === 0 || frameInfo(from)?.baked !== true) return null;
+  const lays = tint === PLAIN_TINT ? Array.from({ length: edgeDark.hit }, () => ({ add: true, whole: false })) : tint === iceVeil().rgb ? VEIL_WAYS[edgeDark.veil]! : [];
+  if (lays.length === 0 || frameInfo(from)?.baked !== true) return null;
   const t = frame(from);
-  return t ? { t, times } : null;
+  return t ? { t, lays } : null;
 }
 /** One picture of a sink of the page as a sprite of `row`, at `px` pixels a L; `add`: the contract's blend (and the trial's, darkEdged). */
 function laySprite(row: Container, t: Texture, name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number, ay: number, px: number, add?: boolean): void {
   const dark = darkEdged(name, tint);
   const u = dark?.t ?? t;
-  for (let n = 0; n < (dark?.times ?? 1); n++) {
+  // `whole`: at the whole strength (a held body stands whole: the trial's stills hold no fading held body)
+  for (const lay of dark?.lays ?? [{ add: add === true, whole: false }]) {
     const s = new Sprite(u);
     s.anchor.set(ax, ay);
     s.position.set(x * px, y * px);
     s.scale.set((sx * px) / u.width, (sy * px) / u.height);
     s.rotation = rot;
     s.tint = tint;
-    s.alpha = alpha;
-    if (dark !== null || add === true) s.blendMode = 'add';
+    s.alpha = lay.whole ? 1 : alpha;
+    if (lay.add) s.blendMode = 'add';
     row.addChild(s);
   }
 }
