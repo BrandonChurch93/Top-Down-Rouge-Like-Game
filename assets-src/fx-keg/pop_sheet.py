@@ -40,7 +40,14 @@ WORDS = [
     'chain births delayed by 0.10 s per link to show cause',
     'Do not confuse this dry pop with a live fuse still ringing nearby.',
 ]
-WINDOWS = [('wide', 'computer', 'pop3_w_bare'), ('phoneUpright', 'upright phone', 'pop3_p_bare')]
+# DK_SAPPER=1: THE SECOND SHEET (the lead's find of Dec 6, 4:37 AM MT: "your stills held no Sapper; lay the pop on him
+# in the next sheet"): stills of the same level at the ticks named here, where Siege Sappers stand (the bodies
+# builder, 4:41 AM: the first comes at tick 3600), and the pop laid at a Sapper's own place.
+SAPPER = os.environ.get('DK_SAPPER', '') == '1'
+WINDOWS = ([('wide', 'computer', 'sap_w_bare', 4020), ('phoneUpright', 'upright phone', 'sap_p_bare', 4200)] if SAPPER
+           else [('wide', 'computer', 'pop3_w_bare', None), ('phoneUpright', 'upright phone', 'pop3_p_bare', None)])
+SAPPER_BODY = 'enemy_la1_siege_sapper'
+MEASURES = 'deadfuse-pop-on-a-sapper-measures.json' if SAPPER else 'deadfuse-pop-measures.json'
 LAND = 'level 3 of land 1 (where the Siege Sapper is first met: src/data/rosters.json, "First met")'
 
 # THE DRAFT'S PICKS (looks, none a number of the game)
@@ -91,6 +98,15 @@ def plan_words():
             S.die(f'{PLAN} does not hold the words quoted: {w[:50]}')
         out.append(f'{PLAN} l.{at[0]}: "{w}"')
     return out
+
+
+def bare_at(window, folder, tick):
+    """The bare still of `folder` at `tick` (the first of the folder when no tick is named), its facts and its ride."""
+    j = json.loads((WORK / folder / f'keys-{window}-bare.json').read_text())
+    s = j['stills'][0] if tick is None else next((s for s in j['stills'] if s['tick'] == tick), None)
+    if s is None:
+        S.die(f'{folder} holds no still of tick {tick}')
+    return s, np.array(Image.open(WORK / folder / Path(s['file']).name).convert('RGB')), (j.get('rideAs') or '').split(', cap row')[0]
 
 
 def frac(i, salt):
@@ -185,26 +201,40 @@ def main():
     def by(img, n):
         return np.asarray(Image.fromarray(img).resize((img.shape[1] * n, img.shape[0] * n), Image.NEAREST))
 
-    rows, measures, starts, sizes = [], [], {}, []
+    rows, measures, starts, sizes, ticks_of = [], [], {}, [], {}
+    # px a L at the level's start view, by window: as the page said it on the first sheet's stills (tick 1500 of the same level)
+    start_k = dict((m['window'], m['pxPerL']) for m in json.loads((HERE / 'proof' / 'deadfuse-pop-measures.json').read_text())['measures']) if SAPPER else {}
     rows.append(('THE KEPT PIECES, each at its own size on grey: no take was made', [
         (f'THE KEG\'S YOUNG PUFF (assets-src/fx-keg/pieces/puff-1.png, take 1 of fx-keg, cut.py): {puff.width}x{puff.height} px.', S.on_grey(puff)),
         (f'THE STEEL PART\'S GRIT (assets-src/fx-steel/pieces/grit.png), cut to its paint: {grit.width}x{grit.height} px, {g_len:.0f} px along its length.', S.on_grey(grit)),
         ('THE FLASH is no picture: flat discs of one warm white by code, ' + '#%02x%02x%02x' % WARM_WHITE + '.', np.full((120, 200, 3), WARM_WHITE, dtype=np.uint8)),
     ]))
-    for window, name, folder in WINDOWS:
-        s, a, ride = H.bare_of(window, folder)
+    for window, name, folder, tick in WINDOWS:
+        s, a, ride = bare_at(window, folder, tick)
         k = s['rider']['pxPerL']
         r = radius * k
         rider = s['rider']
         bodies = [(b['px'], b['py']) for b in s['bodies']]
-        # the place: the body nearest the knight that has a crowd about it (five bodies or more within the pop's radius)
-        crowd = [p for p in bodies if sum(1 for q in bodies if q != p and math.hypot(q[0] - p[0], q[1] - p[1]) <= r) >= 5]
-        if not crowd:
-            S.die(f'{window}: no body of the still stands in a crowd')
-        x, y = min(crowd, key=lambda p: math.hypot(p[0] - rider['px'], p[1] - rider['py']))
+        sappers = [b for b in s['bodies'] if b['body'] == SAPPER_BODY]
+        if SAPPER:
+            # the place: the Siege Sapper nearest the knight, as the page says where he stands (its bodies(), rounded to a pixel)
+            if not sappers:
+                S.die(f'{window}: no Siege Sapper stands in the still of tick {s["tick"]}')
+            him = min(sappers, key=lambda b: math.hypot(b['px'] - rider['px'], b['py'] - rider['py']))
+            x, y = him['px'], him['py']
+            links = sorted(((b['px'], b['py']) for b in sappers if b is not him), key=lambda q: math.hypot(q[0] - x, q[1] - y))[:2]
+        else:
+            # the place: the body nearest the knight that has a crowd about it (five bodies or more within the pop's radius)
+            crowd = [p for p in bodies if sum(1 for q in bodies if q != p and math.hypot(q[0] - p[0], q[1] - p[1]) <= r) >= 5]
+            if not crowd:
+                S.die(f'{window}: no body of the still stands in a crowd')
+            x, y = min(crowd, key=lambda p: math.hypot(p[0] - rider['px'], p[1] - rider['py']))
+            links = sorted((q for q in bodies if q != (x, y) and r * 0.45 <= math.hypot(q[0] - x, q[1] - y) <= r), key=lambda q: math.hypot(q[0] - x, q[1] - y))[-2:]
+            if len(links) < 2:
+                links = []
         within = sum(1 for q in bodies if math.hypot(q[0] - x, q[1] - y) <= r) - 1
-        links = sorted((q for q in bodies if q != (x, y) and r * 0.45 <= math.hypot(q[0] - x, q[1] - y) <= r), key=lambda q: math.hypot(q[0] - x, q[1] - y))[-2:]
         starts[window] = len(rows)
+        ticks_of[window] = s['tick']
         hw, hh = int(r * 1.25), int(r * 1.15)
 
         def shot(t, **kw):
@@ -233,18 +263,25 @@ def main():
         if max(abs(v) for v in flash_off) > 1:
             S.die(f'{window}: the flash is not at the place asked: {flash_off}')
         puff_px = round(r * PUFF_SIZE[2] * 1.15)
-        measures.append({'window': window, 'pxPerL': k, 'radiusPx': round(r, 1), 'placePx': [x, y], 'bodiesWithin': within, 'reachPx': round(reach, 1), 'flashPx': flash_px, 'flashAskedPx': [round(2 * r * FLASH_SHARE), round(2 * r * FLASH_SHARE * FLASH_FLAT)],
+        measures.append({'window': window, 'tick': s['tick'], 'sappersInTheStill': len(sappers), 'pxPerL': k, 'radiusPx': round(r, 1), 'placePx': [x, y], 'bodiesWithin': within, 'reachPx': round(reach, 1), 'flashPx': flash_px, 'flashAskedPx': [round(2 * r * FLASH_SHARE), round(2 * r * FLASH_SHARE * FLASH_FLAT)],
                          'flashOffPx': flash_off, 'movedPxByTick': moved_at, 'largestPuffPx': puff_px, 'puffFilePx': puff.width})
         sizes.append((name, s, measures[-1]))
 
         ticks = [0, 1, 2, strike, strike + recover // 3, strike + 2 * recover // 3, life - 2]
-        said = (f'{name.upper()} {s["width"]}x{s["height"]}, the closer view (the start value {zooms[1]} of field_zoom_start_choices), {k:.1f} px a L STATED by the page; {ride}, tick {s["tick"]}, {LAND}. NO SAPPER STANDS IN THIS STILL (none had come by this tick): '
-                f'the pop is laid at the place of the Boar Raider nearest the knight that has a crowd about it ({within} bodies within the pop\'s radius); that body stands for the Sapper and is not taken out, and the Sapper\'s death pose and the killing element\'s remnant (S3) are NOT SHOWN. '
-                f'Radius {radius} L (the card\'s Strike), strike {strike} ticks, recovery {recover} ticks.')
+        if SAPPER:
+            said = (f'{name.upper()} {s["width"]}x{s["height"]}, {k:.1f} px a L STATED by the page: the level began at the closer view (the start value {zooms[1]} of field_zoom_start_choices, {start_k[window]:.1f} px a L in this window) and its own clock has widened the view since; '
+                    f'{ride}, tick {s["tick"]}, {LAND}. {len(sappers)} SIEGE SAPPER{"S STAND" if len(sappers) != 1 else " STANDS"} IN THIS STILL: the pop is laid at the place of the one nearest the knight, as the page says where he stands (its bodies(), a whole pixel; '
+                    f'the SHEET\'S small circle on the bare still is his body\'s radius of {him["rPx"]} px about that place, to be judged by eye against his picture). {within} other bodies stand within the pop\'s radius. '
+                    f'HE STANDS ALIVE UNDER THE POP: the still was made of a live ride and no body is taken out; his death (the bodies builder\'s) and the killing element\'s remnant (S3) are NOT SHOWN. '
+                    f'Radius {radius} L (the card\'s Strike), strike {strike} ticks, recovery {recover} ticks.')
+        else:
+            said = (f'{name.upper()} {s["width"]}x{s["height"]}, the closer view (the start value {zooms[1]} of field_zoom_start_choices), {k:.1f} px a L STATED by the page; {ride}, tick {s["tick"]}, {LAND}. NO SAPPER STANDS IN THIS STILL (none had come by this tick): '
+                    f'the pop is laid at the place of the Boar Raider nearest the knight that has a crowd about it ({within} bodies within the pop\'s radius); that body stands for the Sapper and is not taken out, and the Sapper\'s death pose and the killing element\'s remnant (S3) are NOT SHOWN. '
+                    f'Radius {radius} L (the card\'s Strike), strike {strike} ticks, recovery {recover} ticks.')
         life_row = [(f'{t} ticks: ' + ('S1, the flash' if t < 1 else 'S1 to S2: the flash thins, the puffs and the grit leave the middle' if t < FLASH_TICKS else 'the strike\'s end: the puffs at their place' if t == strike else 'the recovery: the puffs thin, the grit lies' if t < life - 2 else 'the last of it')
                      + f'. {moved_at[t]} px differ from the bare still.', cut(shot(t), x, y, hw, hh)) for t in ticks]
         S.differ(life_row, window)
-        rows.append((f'THE DRAFT, ONE POP TICK BY TICK, 100 percent. {said}', [('THE BARE STILL, the pop\'s radius as the SHEET\'S thin line (never the game\'s).', cut(H.ring(a, x, y, r), x, y, hw, hh))] + life_row))
+        rows.append((f'THE DRAFT, ONE POP TICK BY TICK, 100 percent. {said}', [('THE BARE STILL, the pop\'s radius as the SHEET\'S thin line (never the game\'s)' + ('; the small circle: the Sapper\'s body.' if SAPPER else '.'), cut(H.ring(H.ring(a, x, y, him['rPx']), x, y, r) if SAPPER else H.ring(a, x, y, r), x, y, hw, hh))] + life_row))
         z = [(f'{t} ticks, 2 by 2.', by(cut(shot(t), x, y, int(r * 0.9), int(r * 0.8)), 2)) for t in (1, strike, strike + recover // 2)]
         S.differ(z, window + ' 2 by 2')
         rows.append((f'{name.upper()}: THREE MOMENTS, each pixel 2 by 2 (no smoothing)', z))
@@ -255,17 +292,26 @@ def main():
                  (f'UNDER REDUCED FLASHING, {t0 - 1} tick: the flash at {FLASH_REDUCED} of its paint, laid under the smoke (as the kegs\' blast was ruled).', by(cut(shot(1, reduced=True), x, y, int(r * 0.9), int(r * 0.8)), 2))]
         S.differ(parts, window + ' parts')
         rows.append((f'{name.upper()}: WHAT THE DRAFT IS MADE OF, 2 by 2. MEASURED on the stills: the pop\'s farthest paint stands {reach:.1f} px from its place, within its radius of {r:.1f} px; nothing of it stands at tick {life}.', parts))
-        if len(links) == 2:
+        if links:
             link = strike   # the plan's 0.10 s a link is the strike's own time (both 0.10 s in the card's words): read by the strike's name, not typed
             chain = []
-            cx, cy = (x + links[0][0] + links[1][0]) / 3, (y + links[0][1] + links[1][1]) / 3
-            for t in (1, link + 1, 2 * link + 1, 2 * link + strike):
+            pts = [(x, y)] + links
+            cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+            chw = min(a.shape[1] // 2, int(max(abs(p[0] - cx) for p in pts) + r * 1.15))
+            chh = min(a.shape[0] // 2, int(max(abs(p[1] - cy) for p in pts) + r * 1.1))
+            last = (len(pts) - 1) * link
+            for t in sorted({1, link + 1, last + 1, last + strike}):
                 f = a.astype(np.float64)
-                for n, (px, py) in enumerate([(x, y)] + links):
+                for n, (px, py) in enumerate(pts):
                     pop(f, k, px, py, t - n * link, n=n)
-                chain.append((f'{t} ticks after the first: ' + ', '.join(f'pop {n + 1} at {t - n * link} ticks' for n in range(3) if t - n * link >= 0) + '.', cut(u8(f), cx, cy, int(r * 1.9), int(r * 1.5))))
+                chain.append((f'{t} ticks after the first: ' + ', '.join(f'pop {n + 1} at {t - n * link} ticks' for n in range(len(pts)) if t - n * link >= 0) + '.', cut(u8(f), cx, cy, chw, chh)))
             S.differ(chain, window + ' chain')
-            rows.append((f'{name.upper()}: A CHAIN OF THREE, 100 percent: each link {link} ticks after the one before ("chain births delayed by 0.10 s per link"; the strike\'s own time by the data), at the places of two more bodies of the crowd; each pop turned by its own count, so no two are one picture', chain))
+            count = {2: 'TWO', 3: 'THREE'}[len(pts)]
+            apart = ', '.join(f'{math.hypot(q[0] - x, q[1] - y) / k:.2f} L' for q in links)
+            where = (f'at the places of the {len(links)} other Siege Sapper{"s" if len(links) > 1 else ""} of the still nearest the first ({apart} from him; whether one Sapper\'s blast reaches the next is the rules\' and is NOT SHOWN)' if SAPPER
+                     else 'at the places of two more bodies of the crowd')
+            rows.append((f'{name.upper()}: A CHAIN OF {count}, 100 percent: each link {link} ticks after the one before ("chain births delayed by 0.10 s per link"; the strike\'s own time by the data), {where}; each pop turned by its own count, so no two are one picture', chain))
+            measures[-1]['chainApartL'] = [round(math.hypot(q[0] - x, q[1] - y) / k, 2) for q in links]
 
     if S.LOOK:
         out = Path('/tmp/lvl/pop_look')
@@ -277,13 +323,21 @@ def main():
                 print(f'  row{i}-{j} {p.shape[1]}x{p.shape[0]}: {c[:200]}')
         print(json.dumps(measures)[:1500])
         return
-    faults_file = HERE / 'faults' / 'pop.txt'
+    faults_file = HERE / 'faults' / ('pop-on-a-sapper.txt' if SAPPER else 'pop.txt')
     if not faults_file.exists():
-        S.die('faults/pop.txt is not written: look at the rows first (DK_LOOK=1)')
+        S.die(f'faults/{faults_file.name} is not written: look at the rows first (DK_LOOK=1)')
     faults = [l for l in faults_file.read_text().split('\n') if l.strip()]
-    label = dict((w, nm) for w, nm, _ in WINDOWS)
-    head = ['THE LARGEST PUFF AS DRAWN beside its file\'s ' + f'{puff.width}x{puff.height} px (arithmetic at the closer view): ' + '; '.join(f'{name}: {m["largestPuffPx"]} px across' for name, _, m in sizes)
-            + '. The script refuses to lay any picture larger than its file. At the closest start view ' + f'{max(zooms)} the largest puff is ' + ', '.join(f'{m["largestPuffPx"] * max(zooms) / zooms[1]:.0f} px on the {name}' for name, _, m in sizes) + '.',
+    label = dict((w, nm) for w, nm, _, _ in WINDOWS)
+    # CORRECTED Dec 6, 2026 (found while making the second sheet): the first sheets' head said "at the closest start view 1"
+    # and grew the puff by 1 / 0.75. The closest start is the SMALLEST of field_zoom_start_choices (a window shows its px
+    # for 1 L divided by the start), so the largest puff is the drawn one times the still's start over the smallest choice.
+    def at_start(m, start):
+        base = start_k[m['window']] * zooms[1] if SAPPER else m['pxPerL'] * zooms[1]   # px a L at a view of 1
+        return m['largestPuffPx'] * (base / start) / m['pxPerL']
+    head = ['THE LARGEST PUFF AS DRAWN beside its file\'s ' + f'{puff.width}x{puff.height} px (arithmetic, at the view of each still): ' + '; '.join(f'{name}: {m["largestPuffPx"]} px across' for name, _, m in sizes)
+            + '. The script refuses to lay any picture larger than its file. At the level\'s start view ' + f'{S.setting("field_zoom_start")} the largest puff is ' + ', '.join(f'{at_start(m, S.setting("field_zoom_start")):.0f} px on the {name}' for name, _, m in sizes)
+            + f'; at the closest of the start choices ({min(zooms)}): ' + ', '.join(f'{at_start(m, min(zooms)):.0f} px on the {name}' for name, _, m in sizes) + '.'
+            + (' CORRECTION OF THE FIRST TWO SHEETS (mailed before 4:37 AM MT): their head said "at the closest start view 1" and gave 97 and 117 px; the closest start is the smallest choice, and the figures of this line are the right ones. All are under the piece\'s size and under the 143x143 px of the frame land 1\'s pack holds of it (STATED by the sheets builder, 4:47 AM MT).' if SAPPER else ''),
             S.LINE,
             f'Made by assets-src/fx-keg/pop_sheet.py on bare stills of the dev page of agent/world-effects (the main it holds: {S.MAIN}). THE DRAFT IS LAID BY THE SCRIPT, NOT BY THE GAME\'S PAINTER: no line of src/world/effects/ draws a Dead Fuse yet. NO TAKE. '
             f'The rules lay the pop as a hazard of the hand `sapper.dead` with the neutral mark `spark` over the pop\'s own disk (src/sim/enemies/sapper.ts); that mark is the marks painter\'s and is NOT DRAWN here. How the pop reaches my painter (an item of the scene) is NOT READ: asked with this sheet.',
@@ -291,7 +345,7 @@ def main():
             'MEASURED by this script before the sheet was written: every picture of a row differs from every other pixel for pixel; the pop\'s farthest paint stands within its radius ('
             + ', '.join(f'{m["reachPx"]} px of {m["radiusPx"]} on the {name}' for name, _, m in sizes) + '); the flash as drawn: '
             + ', '.join(f'{m["flashPx"][0]}x{m["flashPx"][1]} px of {m["flashAskedPx"][0]}x{m["flashAskedPx"][1]} asked, off its place by {m["flashOffPx"][0]:+} and {m["flashOffPx"][1]:+} px on the {name}' for name, _, m in sizes)
-            + ' (0 wanted); nothing of the pop stands at its last tick. All numbers: proof/deadfuse-pop-measures.json.']
+            + ' (0 wanted); nothing of the pop stands at its last tick. All numbers: proof/' + MEASURES + '.']
     sheets = []
     order = list(starts)
     for n, window in enumerate(order):
@@ -299,10 +353,14 @@ def main():
         if n == 0:
             mine = rows[:starts[window]] + mine
         other = ', '.join(label[w] for w in order if w != window)
-        im = S.build_sheet(f'DUSK KNIGHT. THE DEAD FUSE\'S POP: THE PLAN\'S WORDS AND A DRAFT LAID BY SCRIPT, BEFORE THE BUILD. THE {label[window].upper()} (the {other}: its own sheet, made by the same run)', head, mine, faults)
-        fname, size = S.save(im, f'Dusk Knight - Dead Fuse pop the plan\'s words and the draft laid by script from kept pieces, {label[window]} at the closer view - main {S.MAIN}')
+        if SAPPER:
+            im = S.build_sheet(f'DUSK KNIGHT. THE DEAD FUSE\'S POP LAID ON A SIEGE SAPPER: THE SAME DRAFT BY SCRIPT, BEFORE THE BUILD. THE {label[window].upper()} (the {other}: its own sheet, made by the same run)', head, mine, faults)
+            fname, size = S.save(im, f'Dusk Knight - Dead Fuse pop laid on a Siege Sapper, the draft by script from kept pieces, {label[window]} at tick {ticks_of[window]} of level 3 of land 1 - main {S.MAIN}')
+        else:
+            im = S.build_sheet(f'DUSK KNIGHT. THE DEAD FUSE\'S POP: THE PLAN\'S WORDS AND A DRAFT LAID BY SCRIPT, BEFORE THE BUILD. THE {label[window].upper()} (the {other}: its own sheet, made by the same run)', head, mine, faults)
+            fname, size = S.save(im, f'Dusk Knight - Dead Fuse pop the plan\'s words and the draft laid by script from kept pieces, {label[window]} at the closer view - main {S.MAIN}')
         sheets.append({'sheet': fname, 'bytes': size})
-    (S.OUT / 'deadfuse-pop-measures.json').write_text(json.dumps({'sheets': sheets, 'main': S.MAIN, 'radiusL': radius, 'strikeTicks': strike, 'recoveryTicks': recover, 'measures': measures}, indent=1) + '\n')
+    (S.OUT / MEASURES).write_text(json.dumps({'sheets': sheets, 'main': S.MAIN, 'radiusL': radius, 'strikeTicks': strike, 'recoveryTicks': recover, 'measures': measures}, indent=1) + '\n')
 
 
 if __name__ == '__main__':
