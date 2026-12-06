@@ -1,6 +1,6 @@
 {
  "made_by": "tests/world/floors/floor_pixels.py",
- "layouts_sha256": "86c8662e65f2a4ceddcdcab8d141b59ac2d67bd8da9c155cf47c0c9f4f670c7e",
+ "layouts_sha256": "aa382ed3c4aebf1cf24eee305267adaa317fcd111918cc31883001b61191d701",
  "frames_sha256": {
   "base.png": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
   "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
@@ -143,45 +143,45 @@
     {
      "axis": "x",
      "at": 294,
-     "fine": 2.38,
-     "fine_rank": 0.4054,
-     "fine_bound": 2.887,
-     "coarse": 0.392,
-     "coarse_rank": 0.7766,
-     "coarse_bound": 0.504,
+     "fine": 2.336,
+     "fine_rank": 0.2976,
+     "fine_bound": 2.866,
+     "coarse": 0.4,
+     "coarse_rank": 0.8034,
+     "coarse_bound": 0.474,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 2.525,
-     "fine_rank": 0.7124,
-     "fine_bound": 2.887,
-     "coarse": 0.313,
-     "coarse_rank": 0.3007,
-     "coarse_bound": 0.504,
+     "fine": 2.483,
+     "fine_rank": 0.6493,
+     "fine_bound": 2.866,
+     "coarse": 0.344,
+     "coarse_rank": 0.4543,
+     "coarse_bound": 0.474,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1626,
-     "fine": 2.5,
-     "fine_rank": 0.6661,
-     "fine_bound": 2.887,
+     "fine": 2.455,
+     "fine_rank": 0.5825,
+     "fine_bound": 2.866,
      "coarse": 0.313,
-     "coarse_rank": 0.3002,
-     "coarse_bound": 0.504,
+     "coarse_rank": 0.2813,
+     "coarse_bound": 0.474,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 2.573,
-     "fine_rank": 0.2298,
-     "fine_bound": 3.351,
-     "coarse": 0.33,
-     "coarse_rank": 0.1544,
-     "coarse_bound": 0.506,
+     "fine": 2.575,
+     "fine_rank": 0.2514,
+     "fine_bound": 3.264,
+     "coarse": 0.359,
+     "coarse_rank": 0.3032,
+     "coarse_bound": 0.516,
      "pass": true
     }
    ],
@@ -194,43 +194,43 @@
      "axis": "x",
      "at": 294,
      "read": true,
-     "step": 1.344,
-     "bound": 1.57,
-     "middle": 1.337,
-     "rank": 0.5408,
-     "columns_read": 0.985,
+     "step": 1.3,
+     "bound": 1.561,
+     "middle": 1.329,
+     "rank": 0.3766,
+     "columns_read": 0.962,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
      "read": true,
-     "step": 1.382,
-     "bound": 1.57,
-     "middle": 1.337,
-     "rank": 0.688,
-     "columns_read": 0.985,
+     "step": 1.352,
+     "bound": 1.561,
+     "middle": 1.329,
+     "rank": 0.5824,
+     "columns_read": 0.962,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1626,
      "read": true,
-     "step": 1.41,
-     "bound": 1.57,
-     "middle": 1.337,
-     "rank": 0.7744,
-     "columns_read": 0.985,
+     "step": 1.39,
+     "bound": 1.561,
+     "middle": 1.329,
+     "rank": 0.7254,
+     "columns_read": 0.962,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
      "read": true,
-     "step": 1.322,
-     "bound": 1.828,
-     "middle": 1.471,
-     "rank": 0.0602,
+     "step": 1.313,
+     "bound": 1.81,
+     "middle": 1.474,
+     "rank": 0.0423,
      "columns_read": 1.0,
      "pass": true
     }
@@ -244,20 +244,20 @@
      ],
      "second_strip_from_px": 666,
      "blade": {
-      "one_tile_apart": 0.419,
-      "any_other_two_most": 0.004,
+      "one_tile_apart": 0.427,
+      "any_other_two_most": 0.003,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.29,
-      "any_other_two_most": 0.02,
+      "one_tile_apart": 0.299,
+      "any_other_two_most": 0.018,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": -0.144,
-      "any_other_two_most": 0.053,
+      "one_tile_apart": -0.145,
+      "any_other_two_most": 0.058,
       "others": 18,
       "found": false
      }
@@ -269,20 +269,20 @@
      ],
      "second_strip_from_px": 666,
      "blade": {
-      "one_tile_apart": 0.4,
-      "any_other_two_most": 0.005,
+      "one_tile_apart": 0.416,
+      "any_other_two_most": 0.008,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.27,
-      "any_other_two_most": 0.032,
+      "one_tile_apart": 0.291,
+      "any_other_two_most": 0.031,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.119,
-      "any_other_two_most": 0.002,
+      "one_tile_apart": 0.147,
+      "any_other_two_most": 0.053,
       "others": 18,
       "found": true
      }
@@ -298,17 +298,17 @@
      "elsewhere": 12,
      "blade": {
       "folded_at_a_tile_line": 0.003,
-      "folded_anywhere_else_most": 0.026,
+      "folded_anywhere_else_most": 0.01,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.044,
-      "folded_anywhere_else_most": 0.21,
+      "folded_at_a_tile_line": 0.025,
+      "folded_anywhere_else_most": 0.158,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.075,
-      "folded_anywhere_else_most": 0.588,
+      "folded_at_a_tile_line": 0.141,
+      "folded_anywhere_else_most": 0.673,
       "found": false
      }
     },
@@ -318,18 +318,18 @@
      ],
      "elsewhere": 8,
      "blade": {
-      "folded_at_a_tile_line": 0.005,
+      "folded_at_a_tile_line": 0.003,
       "folded_anywhere_else_most": 0.013,
       "found": false
      },
      "tuft": {
       "folded_at_a_tile_line": 0.01,
-      "folded_anywhere_else_most": 0.035,
+      "folded_anywhere_else_most": 0.029,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.077,
-      "folded_anywhere_else_most": 0.344,
+      "folded_at_a_tile_line": 0.052,
+      "folded_anywhere_else_most": 0.324,
       "found": false
      }
     }
@@ -394,45 +394,45 @@
     {
      "axis": "x",
      "at": 294,
-     "fine": 2.361,
-     "fine_rank": 0.3701,
-     "fine_bound": 2.861,
-     "coarse": 0.332,
-     "coarse_rank": 0.6477,
-     "coarse_bound": 0.441,
+     "fine": 2.368,
+     "fine_rank": 0.3849,
+     "fine_bound": 2.872,
+     "coarse": 0.338,
+     "coarse_rank": 0.6977,
+     "coarse_bound": 0.451,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 2.499,
-     "fine_rank": 0.7029,
-     "fine_bound": 2.861,
-     "coarse": 0.245,
-     "coarse_rank": 0.1078,
-     "coarse_bound": 0.441,
+     "fine": 2.474,
+     "fine_rank": 0.6446,
+     "fine_bound": 2.872,
+     "coarse": 0.261,
+     "coarse_rank": 0.1856,
+     "coarse_bound": 0.451,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1626,
      "fine": 2.404,
-     "fine_rank": 0.4763,
-     "fine_bound": 2.861,
-     "coarse": 0.279,
-     "coarse_rank": 0.3286,
-     "coarse_bound": 0.441,
+     "fine_rank": 0.4884,
+     "fine_bound": 2.872,
+     "coarse": 0.265,
+     "coarse_rank": 0.2108,
+     "coarse_bound": 0.451,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 2.557,
-     "fine_rank": 0.2185,
-     "fine_bound": 3.261,
-     "coarse": 0.352,
-     "coarse_rank": 0.5734,
-     "coarse_bound": 0.47,
+     "fine": 2.559,
+     "fine_rank": 0.225,
+     "fine_bound": 3.25,
+     "coarse": 0.381,
+     "coarse_rank": 0.7618,
+     "coarse_bound": 0.443,
      "pass": true
     }
    ],
@@ -445,10 +445,10 @@
      "axis": "x",
      "at": 294,
      "read": true,
-     "step": 1.35,
-     "bound": 1.562,
-     "middle": 1.328,
-     "rank": 0.5877,
+     "step": 1.333,
+     "bound": 1.564,
+     "middle": 1.327,
+     "rank": 0.531,
      "columns_read": 1.0,
      "pass": true
     },
@@ -456,10 +456,10 @@
      "axis": "x",
      "at": 960,
      "read": true,
-     "step": 1.351,
-     "bound": 1.562,
-     "middle": 1.328,
-     "rank": 0.5966,
+     "step": 1.349,
+     "bound": 1.564,
+     "middle": 1.327,
+     "rank": 0.5882,
      "columns_read": 1.0,
      "pass": true
     },
@@ -468,9 +468,9 @@
      "at": 1626,
      "read": true,
      "step": 1.356,
-     "bound": 1.562,
-     "middle": 1.328,
-     "rank": 0.6229,
+     "bound": 1.564,
+     "middle": 1.327,
+     "rank": 0.6197,
      "columns_read": 1.0,
      "pass": true
     },
@@ -478,10 +478,10 @@
      "axis": "y",
      "at": 540,
      "read": true,
-     "step": 1.302,
-     "bound": 1.744,
-     "middle": 1.472,
-     "rank": 0.0273,
+     "step": 1.295,
+     "bound": 1.745,
+     "middle": 1.47,
+     "rank": 0.0197,
      "columns_read": 1.0,
      "pass": true
     }
@@ -547,44 +547,44 @@
      "axis": "x",
      "at": 294,
      "fine": 2.376,
-     "fine_rank": 0.4443,
-     "fine_bound": 2.781,
+     "fine_rank": 0.4422,
+     "fine_bound": 2.783,
      "coarse": 0.27,
-     "coarse_rank": 0.6267,
-     "coarse_bound": 0.404,
+     "coarse_rank": 0.6052,
+     "coarse_bound": 0.413,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 2.449,
-     "fine_rank": 0.6325,
-     "fine_bound": 2.781,
-     "coarse": 0.227,
-     "coarse_rank": 0.2871,
-     "coarse_bound": 0.404,
+     "fine": 2.431,
+     "fine_rank": 0.5747,
+     "fine_bound": 2.783,
+     "coarse": 0.243,
+     "coarse_rank": 0.3864,
+     "coarse_bound": 0.413,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1626,
      "fine": 2.322,
-     "fine_rank": 0.3102,
-     "fine_bound": 2.781,
+     "fine_rank": 0.307,
+     "fine_bound": 2.783,
      "coarse": 0.186,
-     "coarse_rank": 0.03,
-     "coarse_bound": 0.404,
+     "coarse_rank": 0.0331,
+     "coarse_bound": 0.413,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 2.446,
-     "fine_rank": 0.0669,
-     "fine_bound": 3.213,
-     "coarse": 0.288,
-     "coarse_rank": 0.3145,
-     "coarse_bound": 0.429,
+     "fine": 2.455,
+     "fine_rank": 0.0734,
+     "fine_bound": 3.222,
+     "coarse": 0.302,
+     "coarse_rank": 0.3917,
+     "coarse_bound": 0.436,
      "pass": true
     }
    ],
@@ -598,9 +598,9 @@
      "at": 294,
      "read": true,
      "step": 1.287,
-     "bound": 1.507,
+     "bound": 1.508,
      "middle": 1.319,
-     "rank": 0.3319,
+     "rank": 0.3367,
      "columns_read": 1.0,
      "pass": true
     },
@@ -609,9 +609,9 @@
      "at": 960,
      "read": true,
      "step": 1.321,
-     "bound": 1.507,
+     "bound": 1.508,
      "middle": 1.319,
-     "rank": 0.5226,
+     "rank": 0.511,
      "columns_read": 1.0,
      "pass": true
     },
@@ -620,9 +620,9 @@
      "at": 1626,
      "read": true,
      "step": 1.301,
-     "bound": 1.507,
+     "bound": 1.508,
      "middle": 1.319,
-     "rank": 0.4049,
+     "rank": 0.4007,
      "columns_read": 1.0,
      "pass": true
     },
@@ -630,8 +630,8 @@
      "axis": "y",
      "at": 540,
      "read": true,
-     "step": 1.233,
-     "bound": 1.731,
+     "step": 1.234,
+     "bound": 1.728,
      "middle": 1.463,
      "rank": 0.0019,
      "columns_read": 1.0,
@@ -709,56 +709,56 @@
     {
      "axis": "x",
      "at": 30,
-     "fine": 2.327,
-     "fine_rank": 0.3339,
-     "fine_bound": 2.896,
-     "coarse": 0.378,
-     "coarse_rank": 0.7072,
-     "coarse_bound": 0.471,
+     "fine": 2.319,
+     "fine_rank": 0.3181,
+     "fine_bound": 2.914,
+     "coarse": 0.405,
+     "coarse_rank": 0.877,
+     "coarse_bound": 0.499,
      "pass": true
     },
     {
      "axis": "x",
      "at": 696,
-     "fine": 2.608,
-     "fine_rank": 0.8701,
-     "fine_bound": 2.896,
-     "coarse": 0.392,
-     "coarse_rank": 0.7592,
-     "coarse_bound": 0.471,
+     "fine": 2.685,
+     "fine_rank": 0.9222,
+     "fine_bound": 2.914,
+     "coarse": 0.357,
+     "coarse_rank": 0.6115,
+     "coarse_bound": 0.499,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1362,
-     "fine": 2.508,
-     "fine_rank": 0.7229,
-     "fine_bound": 2.896,
-     "coarse": 0.405,
-     "coarse_rank": 0.8144,
-     "coarse_bound": 0.471,
+     "fine": 2.503,
+     "fine_rank": 0.7061,
+     "fine_bound": 2.914,
+     "coarse": 0.361,
+     "coarse_rank": 0.6388,
+     "coarse_bound": 0.499,
      "pass": true
     },
     {
      "axis": "y",
      "at": 202,
-     "fine": 2.363,
-     "fine_rank": 0.0386,
-     "fine_bound": 3.255,
-     "coarse": 0.4,
-     "coarse_rank": 0.7458,
-     "coarse_bound": 0.488,
+     "fine": 2.384,
+     "fine_rank": 0.0556,
+     "fine_bound": 3.235,
+     "coarse": 0.395,
+     "coarse_rank": 0.6902,
+     "coarse_bound": 0.491,
      "pass": true
     },
     {
      "axis": "y",
      "at": 868,
-     "fine": 2.667,
-     "fine_rank": 0.5075,
-     "fine_bound": 3.255,
-     "coarse": 0.352,
-     "coarse_rank": 0.29,
-     "coarse_bound": 0.488,
+     "fine": 2.647,
+     "fine_rank": 0.4661,
+     "fine_bound": 3.235,
+     "coarse": 0.339,
+     "coarse_rank": 0.21,
+     "coarse_bound": 0.491,
      "pass": true
     }
    ],
@@ -771,43 +771,43 @@
      "axis": "x",
      "at": 30,
      "read": true,
-     "step": 1.281,
-     "bound": 1.588,
-     "middle": 1.321,
-     "rank": 0.3284,
-     "columns_read": 0.993,
+     "step": 1.289,
+     "bound": 1.604,
+     "middle": 1.325,
+     "rank": 0.3661,
+     "columns_read": 1.0,
      "pass": true
     },
     {
      "axis": "x",
      "at": 696,
      "read": true,
-     "step": 1.393,
-     "bound": 1.588,
-     "middle": 1.321,
-     "rank": 0.7631,
-     "columns_read": 0.993,
+     "step": 1.414,
+     "bound": 1.604,
+     "middle": 1.325,
+     "rank": 0.8167,
+     "columns_read": 1.0,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1362,
      "read": true,
-     "step": 1.403,
-     "bound": 1.588,
-     "middle": 1.321,
-     "rank": 0.7943,
-     "columns_read": 0.993,
+     "step": 1.395,
+     "bound": 1.604,
+     "middle": 1.325,
+     "rank": 0.76,
+     "columns_read": 1.0,
      "pass": true
     },
     {
      "axis": "y",
      "at": 202,
      "read": true,
-     "step": 1.326,
-     "bound": 1.765,
-     "middle": 1.451,
-     "rank": 0.094,
+     "step": 1.31,
+     "bound": 1.747,
+     "middle": 1.455,
+     "rank": 0.0705,
      "columns_read": 1.0,
      "pass": true
     },
@@ -815,10 +815,10 @@
      "axis": "y",
      "at": 868,
      "read": true,
-     "step": 1.299,
-     "bound": 1.765,
-     "middle": 1.451,
-     "rank": 0.0461,
+     "step": 1.269,
+     "bound": 1.747,
+     "middle": 1.455,
+     "rank": 0.0244,
      "columns_read": 1.0,
      "pass": true
     }
@@ -832,22 +832,22 @@
      ],
      "second_strip_from_px": 666,
      "blade": {
-      "one_tile_apart": 0.379,
-      "any_other_two_most": 0.002,
+      "one_tile_apart": 0.401,
+      "any_other_two_most": 0.005,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.235,
-      "any_other_two_most": 0.019,
+      "one_tile_apart": 0.272,
+      "any_other_two_most": 0.022,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.061,
-      "any_other_two_most": 0.027,
+      "one_tile_apart": 0.074,
+      "any_other_two_most": 0.089,
       "others": 18,
-      "found": true
+      "found": false
      }
     },
     "y": {
@@ -857,20 +857,20 @@
      ],
      "second_strip_from_px": 666,
      "blade": {
-      "one_tile_apart": 0.4,
-      "any_other_two_most": 0.005,
+      "one_tile_apart": 0.406,
+      "any_other_two_most": 0.003,
       "others": 18,
       "found": true
      },
      "tuft": {
       "one_tile_apart": 0.267,
-      "any_other_two_most": 0.018,
+      "any_other_two_most": 0.034,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.059,
-      "any_other_two_most": 0.178,
+      "one_tile_apart": 0.038,
+      "any_other_two_most": 0.223,
       "others": 18,
       "found": false
      }
@@ -884,18 +884,18 @@
      ],
      "elsewhere": 13,
      "blade": {
-      "folded_at_a_tile_line": 0.002,
-      "folded_anywhere_else_most": 0.02,
+      "folded_at_a_tile_line": 0.006,
+      "folded_anywhere_else_most": 0.015,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.027,
-      "folded_anywhere_else_most": 0.045,
+      "folded_at_a_tile_line": 0.029,
+      "folded_anywhere_else_most": 0.105,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.015,
-      "folded_anywhere_else_most": 0.43,
+      "folded_at_a_tile_line": 0.045,
+      "folded_anywhere_else_most": 0.446,
       "found": false
      }
     },
@@ -907,17 +907,17 @@
      "elsewhere": 4,
      "blade": {
       "folded_at_a_tile_line": 0.001,
-      "folded_anywhere_else_most": 0.005,
+      "folded_anywhere_else_most": 0.003,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.039,
-      "folded_anywhere_else_most": 0.02,
+      "folded_at_a_tile_line": 0.035,
+      "folded_anywhere_else_most": 0.012,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.039,
-      "folded_anywhere_else_most": 0.136,
+      "folded_at_a_tile_line": 0.104,
+      "folded_anywhere_else_most": 0.128,
       "found": false
      }
     }
@@ -982,45 +982,45 @@
     {
      "axis": "x",
      "at": 204,
-     "fine": 2.495,
-     "fine_rank": 0.5635,
-     "fine_bound": 2.871,
-     "coarse": 0.407,
-     "coarse_rank": 0.7675,
-     "coarse_bound": 0.5,
+     "fine": 2.445,
+     "fine_rank": 0.4576,
+     "fine_bound": 2.857,
+     "coarse": 0.415,
+     "coarse_rank": 0.8108,
+     "coarse_bound": 0.475,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1024,
-     "fine": 2.667,
-     "fine_rank": 0.8739,
-     "fine_bound": 2.871,
-     "coarse": 0.382,
-     "coarse_rank": 0.5547,
-     "coarse_bound": 0.5,
+     "fine": 2.627,
+     "fine_rank": 0.8172,
+     "fine_bound": 2.857,
+     "coarse": 0.389,
+     "coarse_rank": 0.6064,
+     "coarse_bound": 0.475,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1844,
-     "fine": 2.697,
-     "fine_rank": 0.9044,
-     "fine_bound": 2.871,
-     "coarse": 0.328,
-     "coarse_rank": 0.197,
-     "coarse_bound": 0.5,
+     "fine": 2.648,
+     "fine_rank": 0.8369,
+     "fine_bound": 2.857,
+     "coarse": 0.333,
+     "coarse_rank": 0.2074,
+     "coarse_bound": 0.475,
      "pass": true
     },
     {
      "axis": "y",
      "at": 768,
-     "fine": 2.611,
-     "fine_rank": 0.3445,
-     "fine_bound": 3.235,
-     "coarse": 0.404,
-     "coarse_rank": 0.3538,
-     "coarse_bound": 0.552,
+     "fine": 2.595,
+     "fine_rank": 0.3024,
+     "fine_bound": 3.228,
+     "coarse": 0.414,
+     "coarse_rank": 0.4262,
+     "coarse_bound": 0.545,
      "pass": true
     }
    ],
@@ -1033,43 +1033,43 @@
      "axis": "x",
      "at": 204,
      "read": true,
-     "step": 1.369,
-     "bound": 1.564,
-     "middle": 1.344,
-     "rank": 0.6014,
-     "columns_read": 0.993,
+     "step": 1.357,
+     "bound": 1.563,
+     "middle": 1.343,
+     "rank": 0.5584,
+     "columns_read": 0.985,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1024,
      "read": true,
-     "step": 1.456,
-     "bound": 1.564,
-     "middle": 1.344,
-     "rank": 0.8701,
-     "columns_read": 0.993,
+     "step": 1.432,
+     "bound": 1.563,
+     "middle": 1.343,
+     "rank": 0.8222,
+     "columns_read": 0.985,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1844,
      "read": true,
-     "step": 1.459,
-     "bound": 1.564,
-     "middle": 1.344,
-     "rank": 0.882,
-     "columns_read": 0.993,
+     "step": 1.433,
+     "bound": 1.563,
+     "middle": 1.343,
+     "rank": 0.8282,
+     "columns_read": 0.985,
      "pass": true
     },
     {
      "axis": "y",
      "at": 768,
      "read": true,
-     "step": 1.389,
-     "bound": 1.758,
-     "middle": 1.456,
-     "rank": 0.2553,
+     "step": 1.375,
+     "bound": 1.757,
+     "middle": 1.452,
+     "rank": 0.2178,
      "columns_read": 1.0,
      "pass": true
     }
@@ -1083,20 +1083,20 @@
      ],
      "second_strip_from_px": 820,
      "blade": {
-      "one_tile_apart": 0.38,
-      "any_other_two_most": 0.006,
+      "one_tile_apart": 0.384,
+      "any_other_two_most": 0.005,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.288,
-      "any_other_two_most": 0.021,
+      "one_tile_apart": 0.289,
+      "any_other_two_most": 0.026,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": -0.209,
-      "any_other_two_most": 0.08,
+      "one_tile_apart": -0.19,
+      "any_other_two_most": 0.079,
       "others": 18,
       "found": false
      }
@@ -1108,20 +1108,20 @@
      ],
      "second_strip_from_px": 820,
      "blade": {
-      "one_tile_apart": 0.387,
-      "any_other_two_most": 0.005,
+      "one_tile_apart": 0.392,
+      "any_other_two_most": 0.006,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.304,
-      "any_other_two_most": 0.026,
+      "one_tile_apart": 0.309,
+      "any_other_two_most": 0.028,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.175,
-      "any_other_two_most": 0.04,
+      "one_tile_apart": 0.191,
+      "any_other_two_most": 0.087,
       "others": 18,
       "found": true
      }
@@ -1137,17 +1137,17 @@
      "elsewhere": 8,
      "blade": {
       "folded_at_a_tile_line": 0.003,
-      "folded_anywhere_else_most": 0.009,
+      "folded_anywhere_else_most": 0.007,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.061,
-      "folded_anywhere_else_most": 0.043,
-      "found": true
+      "folded_at_a_tile_line": 0.026,
+      "folded_anywhere_else_most": 0.048,
+      "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.243,
-      "folded_anywhere_else_most": 0.323,
+      "folded_at_a_tile_line": 0.289,
+      "folded_anywhere_else_most": 0.308,
       "found": false
      }
     },
@@ -1158,17 +1158,17 @@
      "elsewhere": 10,
      "blade": {
       "folded_at_a_tile_line": 0.003,
-      "folded_anywhere_else_most": 0.013,
+      "folded_anywhere_else_most": 0.009,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.006,
-      "folded_anywhere_else_most": 0.063,
+      "folded_at_a_tile_line": 0.018,
+      "folded_anywhere_else_most": 0.06,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.039,
-      "folded_anywhere_else_most": 0.397,
+      "folded_at_a_tile_line": 0.04,
+      "folded_anywhere_else_most": 0.42,
       "found": false
      }
     }
@@ -1233,45 +1233,45 @@
     {
      "axis": "x",
      "at": 699,
-     "fine": 2.58,
-     "fine_rank": 0.7798,
-     "fine_bound": 2.933,
-     "coarse": 0.363,
-     "coarse_rank": 0.4419,
-     "coarse_bound": 0.474,
+     "fine": 2.635,
+     "fine_rank": 0.8443,
+     "fine_bound": 2.912,
+     "coarse": 0.338,
+     "coarse_rank": 0.3015,
+     "coarse_bound": 0.464,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1519,
-     "fine": 2.601,
-     "fine_rank": 0.8158,
-     "fine_bound": 2.933,
-     "coarse": 0.417,
-     "coarse_rank": 0.7882,
-     "coarse_bound": 0.474,
+     "fine": 2.597,
+     "fine_rank": 0.8034,
+     "fine_bound": 2.912,
+     "coarse": 0.37,
+     "coarse_rank": 0.5256,
+     "coarse_bound": 0.464,
      "pass": true
     },
     {
      "axis": "y",
      "at": 351,
-     "fine": 2.533,
-     "fine_rank": 0.247,
-     "fine_bound": 3.244,
-     "coarse": 0.489,
-     "coarse_rank": 0.9051,
-     "coarse_bound": 0.55,
+     "fine": 2.577,
+     "fine_rank": 0.3498,
+     "fine_bound": 3.255,
+     "coarse": 0.463,
+     "coarse_rank": 0.7339,
+     "coarse_bound": 0.555,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1172,
-     "fine": 2.464,
-     "fine_rank": 0.1397,
-     "fine_bound": 3.244,
-     "coarse": 0.442,
-     "coarse_rank": 0.6199,
-     "coarse_bound": 0.55,
+     "fine": 2.469,
+     "fine_rank": 0.1364,
+     "fine_bound": 3.255,
+     "coarse": 0.378,
+     "coarse_rank": 0.1726,
+     "coarse_bound": 0.555,
      "pass": true
     }
    ],
@@ -1284,10 +1284,10 @@
      "axis": "x",
      "at": 699,
      "read": true,
-     "step": 1.425,
-     "bound": 1.599,
-     "middle": 1.337,
-     "rank": 0.8268,
+     "step": 1.454,
+     "bound": 1.61,
+     "middle": 1.336,
+     "rank": 0.8829,
      "columns_read": 1.0,
      "pass": true
     },
@@ -1295,10 +1295,10 @@
      "axis": "x",
      "at": 1519,
      "read": true,
-     "step": 1.431,
-     "bound": 1.599,
-     "middle": 1.337,
-     "rank": 0.846,
+     "step": 1.415,
+     "bound": 1.61,
+     "middle": 1.336,
+     "rank": 0.8017,
      "columns_read": 1.0,
      "pass": true
     },
@@ -1306,22 +1306,22 @@
      "axis": "y",
      "at": 351,
      "read": true,
-     "step": 1.325,
-     "bound": 1.765,
-     "middle": 1.433,
-     "rank": 0.1253,
-     "columns_read": 0.972,
+     "step": 1.284,
+     "bound": 1.769,
+     "middle": 1.437,
+     "rank": 0.0489,
+     "columns_read": 0.956,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1172,
      "read": true,
-     "step": 1.319,
-     "bound": 1.765,
-     "middle": 1.433,
-     "rank": 0.1104,
-     "columns_read": 0.972,
+     "step": 1.327,
+     "bound": 1.769,
+     "middle": 1.437,
+     "rank": 0.1163,
+     "columns_read": 0.956,
      "pass": true
     }
    ],
@@ -1334,20 +1334,20 @@
      ],
      "second_strip_from_px": 820,
      "blade": {
-      "one_tile_apart": 0.361,
+      "one_tile_apart": 0.375,
       "any_other_two_most": 0.004,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.243,
-      "any_other_two_most": 0.019,
+      "one_tile_apart": 0.272,
+      "any_other_two_most": 0.025,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.042,
-      "any_other_two_most": 0.043,
+      "one_tile_apart": 0.043,
+      "any_other_two_most": 0.093,
       "others": 18,
       "found": false
      }
@@ -1359,20 +1359,20 @@
      ],
      "second_strip_from_px": 820,
      "blade": {
-      "one_tile_apart": 0.374,
-      "any_other_two_most": 0.005,
+      "one_tile_apart": 0.382,
+      "any_other_two_most": 0.006,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.268,
-      "any_other_two_most": 0.013,
+      "one_tile_apart": 0.269,
+      "any_other_two_most": 0.021,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.137,
-      "any_other_two_most": 0.164,
+      "one_tile_apart": 0.106,
+      "any_other_two_most": 0.222,
       "others": 18,
       "found": false
      }
@@ -1386,18 +1386,18 @@
      ],
      "elsewhere": 11,
      "blade": {
-      "folded_at_a_tile_line": 0.002,
-      "folded_anywhere_else_most": 0.013,
+      "folded_at_a_tile_line": 0.007,
+      "folded_anywhere_else_most": 0.008,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.034,
-      "folded_anywhere_else_most": 0.065,
+      "folded_at_a_tile_line": 0.021,
+      "folded_anywhere_else_most": 0.097,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.037,
-      "folded_anywhere_else_most": 0.404,
+      "folded_at_a_tile_line": 0.024,
+      "folded_anywhere_else_most": 0.368,
       "found": false
      }
     },
@@ -1408,18 +1408,18 @@
      ],
      "elsewhere": 6,
      "blade": {
-      "folded_at_a_tile_line": -0.0,
+      "folded_at_a_tile_line": 0.001,
       "folded_anywhere_else_most": 0.011,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.017,
-      "folded_anywhere_else_most": 0.126,
+      "folded_at_a_tile_line": 0.034,
+      "folded_anywhere_else_most": 0.08,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.057,
-      "folded_anywhere_else_most": 0.409,
+      "folded_at_a_tile_line": 0.133,
+      "folded_anywhere_else_most": 0.359,
       "found": false
      }
     }
@@ -1484,45 +1484,45 @@
     {
      "axis": "x",
      "at": 590,
-     "fine": 2.55,
-     "fine_rank": 0.727,
-     "fine_bound": 2.839,
-     "coarse": 0.373,
-     "coarse_rank": 0.5504,
-     "coarse_bound": 0.458,
+     "fine": 2.566,
+     "fine_rank": 0.7804,
+     "fine_bound": 2.82,
+     "coarse": 0.385,
+     "coarse_rank": 0.7166,
+     "coarse_bound": 0.479,
      "pass": true
     },
     {
      "axis": "y",
      "at": 475,
-     "fine": 2.394,
-     "fine_rank": 0.0556,
-     "fine_bound": 3.212,
-     "coarse": 0.336,
-     "coarse_rank": 0.0981,
-     "coarse_bound": 0.597,
+     "fine": 2.481,
+     "fine_rank": 0.1221,
+     "fine_bound": 3.215,
+     "coarse": 0.334,
+     "coarse_rank": 0.1072,
+     "coarse_bound": 0.622,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1278,
-     "fine": 2.462,
-     "fine_rank": 0.1052,
-     "fine_bound": 3.212,
-     "coarse": 0.372,
-     "coarse_rank": 0.2486,
-     "coarse_bound": 0.597,
+     "fine": 2.461,
+     "fine_rank": 0.1005,
+     "fine_bound": 3.215,
+     "coarse": 0.357,
+     "coarse_rank": 0.197,
+     "coarse_bound": 0.622,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2081,
-     "fine": 2.513,
-     "fine_rank": 0.169,
-     "fine_bound": 3.212,
-     "coarse": 0.499,
-     "coarse_rank": 0.8861,
-     "coarse_bound": 0.597,
+     "fine": 2.38,
+     "fine_rank": 0.0493,
+     "fine_bound": 3.215,
+     "coarse": 0.495,
+     "coarse_rank": 0.8656,
+     "coarse_bound": 0.622,
      "pass": true
     }
    ],
@@ -1535,10 +1535,10 @@
      "axis": "x",
      "at": 590,
      "read": true,
-     "step": 1.458,
-     "bound": 1.536,
-     "middle": 1.338,
-     "rank": 0.9226,
+     "step": 1.454,
+     "bound": 1.537,
+     "middle": 1.336,
+     "rank": 0.9252,
      "columns_read": 1.0,
      "pass": true
     },
@@ -1546,33 +1546,33 @@
      "axis": "y",
      "at": 475,
      "read": true,
-     "step": 1.297,
-     "bound": 1.725,
-     "middle": 1.467,
-     "rank": 0.0604,
-     "columns_read": 0.991,
+     "step": 1.333,
+     "bound": 1.744,
+     "middle": 1.465,
+     "rank": 0.1095,
+     "columns_read": 1.0,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1278,
      "read": true,
-     "step": 1.331,
-     "bound": 1.725,
-     "middle": 1.467,
-     "rank": 0.1092,
-     "columns_read": 0.991,
+     "step": 1.329,
+     "bound": 1.744,
+     "middle": 1.465,
+     "rank": 0.0981,
+     "columns_read": 1.0,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2081,
      "read": true,
-     "step": 1.284,
-     "bound": 1.725,
-     "middle": 1.467,
-     "rank": 0.0481,
-     "columns_read": 0.991,
+     "step": 1.238,
+     "bound": 1.744,
+     "middle": 1.465,
+     "rank": 0.0161,
+     "columns_read": 1.0,
      "pass": true
     }
    ],
@@ -1585,20 +1585,20 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.431,
-      "any_other_two_most": 0.004,
+      "one_tile_apart": 0.433,
+      "any_other_two_most": 0.006,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.301,
-      "any_other_two_most": 0.016,
+      "one_tile_apart": 0.304,
+      "any_other_two_most": 0.031,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": -0.1,
-      "any_other_two_most": 0.037,
+      "one_tile_apart": -0.026,
+      "any_other_two_most": 0.072,
       "others": 18,
       "found": false
      }
@@ -1610,20 +1610,20 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.425,
-      "any_other_two_most": 0.004,
+      "one_tile_apart": 0.43,
+      "any_other_two_most": 0.006,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.296,
-      "any_other_two_most": 0.019,
+      "one_tile_apart": 0.302,
+      "any_other_two_most": 0.021,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.044,
-      "any_other_two_most": 0.09,
+      "one_tile_apart": 0.068,
+      "any_other_two_most": 0.097,
       "others": 18,
       "found": false
      }
@@ -1636,18 +1636,18 @@
      ],
      "elsewhere": 7,
      "blade": {
-      "folded_at_a_tile_line": 0.004,
+      "folded_at_a_tile_line": 0.003,
       "folded_anywhere_else_most": 0.011,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.018,
-      "folded_anywhere_else_most": 0.084,
+      "folded_at_a_tile_line": 0.027,
+      "folded_anywhere_else_most": 0.061,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.082,
-      "folded_anywhere_else_most": 0.318,
+      "folded_at_a_tile_line": 0.028,
+      "folded_anywhere_else_most": 0.24,
       "found": false
      }
     },
@@ -1659,18 +1659,18 @@
      ],
      "elsewhere": 13,
      "blade": {
-      "folded_at_a_tile_line": 0.008,
-      "folded_anywhere_else_most": 0.012,
-      "found": false
+      "folded_at_a_tile_line": 0.01,
+      "folded_anywhere_else_most": 0.009,
+      "found": true
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.045,
-      "folded_anywhere_else_most": 0.069,
+      "folded_at_a_tile_line": 0.036,
+      "folded_anywhere_else_most": 0.054,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.194,
-      "folded_anywhere_else_most": 0.761,
+      "folded_at_a_tile_line": 0.129,
+      "folded_anywhere_else_most": 0.774,
       "found": false
      }
     }
@@ -1757,67 +1757,67 @@
     {
      "axis": "x",
      "at": 271,
-     "fine": 2.512,
-     "fine_rank": 0.6615,
-     "fine_bound": 2.813,
-     "coarse": 0.368,
-     "coarse_rank": 0.5142,
-     "coarse_bound": 0.44,
+     "fine": 2.517,
+     "fine_rank": 0.6443,
+     "fine_bound": 2.818,
+     "coarse": 0.339,
+     "coarse_rank": 0.2541,
+     "coarse_bound": 0.448,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1074,
-     "fine": 2.54,
-     "fine_rank": 0.7209,
-     "fine_bound": 2.813,
-     "coarse": 0.359,
-     "coarse_rank": 0.4367,
-     "coarse_bound": 0.44,
+     "fine": 2.547,
+     "fine_rank": 0.733,
+     "fine_bound": 2.818,
+     "coarse": 0.336,
+     "coarse_rank": 0.2377,
+     "coarse_bound": 0.448,
      "pass": true
     },
     {
      "axis": "y",
      "at": 67,
-     "fine": 2.287,
-     "fine_rank": 0.024,
-     "fine_bound": 3.295,
-     "coarse": 0.451,
-     "coarse_rank": 0.6797,
-     "coarse_bound": 0.559,
+     "fine": 2.348,
+     "fine_rank": 0.0489,
+     "fine_bound": 3.366,
+     "coarse": 0.431,
+     "coarse_rank": 0.5788,
+     "coarse_bound": 0.573,
      "pass": true
     },
     {
      "axis": "y",
      "at": 870,
-     "fine": 2.464,
-     "fine_rank": 0.1292,
-     "fine_bound": 3.295,
-     "coarse": 0.434,
-     "coarse_rank": 0.5961,
-     "coarse_bound": 0.559,
+     "fine": 2.581,
+     "fine_rank": 0.2991,
+     "fine_bound": 3.366,
+     "coarse": 0.398,
+     "coarse_rank": 0.3913,
+     "coarse_bound": 0.573,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1673,
-     "fine": 2.706,
-     "fine_rank": 0.5398,
-     "fine_bound": 3.295,
-     "coarse": 0.458,
-     "coarse_rank": 0.7136,
-     "coarse_bound": 0.559,
+     "fine": 2.728,
+     "fine_rank": 0.5733,
+     "fine_bound": 3.366,
+     "coarse": 0.37,
+     "coarse_rank": 0.2222,
+     "coarse_bound": 0.573,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2476,
-     "fine": 2.561,
-     "fine_rank": 0.2671,
-     "fine_bound": 3.295,
-     "coarse": 0.321,
-     "coarse_rank": 0.0831,
-     "coarse_bound": 0.559,
+     "fine": 2.577,
+     "fine_rank": 0.2916,
+     "fine_bound": 3.366,
+     "coarse": 0.412,
+     "coarse_rank": 0.4649,
+     "coarse_bound": 0.573,
      "pass": true
     }
    ],
@@ -1830,10 +1830,10 @@
      "axis": "x",
      "at": 271,
      "read": true,
-     "step": 1.354,
-     "bound": 1.522,
-     "middle": 1.336,
-     "rank": 0.577,
+     "step": 1.366,
+     "bound": 1.534,
+     "middle": 1.341,
+     "rank": 0.644,
      "columns_read": 1.0,
      "pass": true
     },
@@ -1841,10 +1841,10 @@
      "axis": "x",
      "at": 1074,
      "read": true,
-     "step": 1.402,
-     "bound": 1.522,
-     "middle": 1.336,
-     "rank": 0.7971,
+     "step": 1.415,
+     "bound": 1.534,
+     "middle": 1.341,
+     "rank": 0.8246,
      "columns_read": 1.0,
      "pass": true
     },
@@ -1852,44 +1852,44 @@
      "axis": "y",
      "at": 67,
      "read": true,
-     "step": 1.138,
-     "bound": 1.796,
-     "middle": 1.453,
-     "rank": 0.0004,
-     "columns_read": 0.947,
+     "step": 1.205,
+     "bound": 1.831,
+     "middle": 1.457,
+     "rank": 0.0079,
+     "columns_read": 0.943,
      "pass": true
     },
     {
      "axis": "y",
      "at": 870,
      "read": true,
-     "step": 1.263,
-     "bound": 1.796,
-     "middle": 1.453,
-     "rank": 0.0316,
-     "columns_read": 0.947,
+     "step": 1.289,
+     "bound": 1.831,
+     "middle": 1.457,
+     "rank": 0.0593,
+     "columns_read": 0.943,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1673,
      "read": true,
-     "step": 1.342,
-     "bound": 1.796,
-     "middle": 1.453,
-     "rank": 0.1451,
-     "columns_read": 0.947,
+     "step": 1.348,
+     "bound": 1.831,
+     "middle": 1.457,
+     "rank": 0.1582,
+     "columns_read": 0.943,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2476,
      "read": true,
-     "step": 1.295,
-     "bound": 1.796,
-     "middle": 1.453,
-     "rank": 0.0632,
-     "columns_read": 0.947,
+     "step": 1.305,
+     "bound": 1.831,
+     "middle": 1.457,
+     "rank": 0.0785,
+     "columns_read": 0.943,
      "pass": true
     }
    ],
@@ -1902,20 +1902,20 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.43,
-      "any_other_two_most": 0.007,
+      "one_tile_apart": 0.422,
+      "any_other_two_most": 0.006,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.292,
-      "any_other_two_most": 0.017,
+      "one_tile_apart": 0.29,
+      "any_other_two_most": 0.019,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": -0.034,
-      "any_other_two_most": 0.104,
+      "one_tile_apart": -0.008,
+      "any_other_two_most": 0.055,
       "others": 18,
       "found": false
      }
@@ -1927,20 +1927,20 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.402,
-      "any_other_two_most": 0.003,
+      "one_tile_apart": 0.404,
+      "any_other_two_most": 0.004,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.254,
-      "any_other_two_most": 0.03,
+      "one_tile_apart": 0.258,
+      "any_other_two_most": 0.022,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.119,
-      "any_other_two_most": 0.056,
+      "one_tile_apart": 0.087,
+      "any_other_two_most": 0.063,
       "others": 18,
       "found": true
      }
@@ -1954,18 +1954,18 @@
      ],
      "elsewhere": 5,
      "blade": {
-      "folded_at_a_tile_line": 0.004,
+      "folded_at_a_tile_line": 0.005,
       "folded_anywhere_else_most": 0.009,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.093,
-      "folded_anywhere_else_most": 0.032,
+      "folded_at_a_tile_line": 0.081,
+      "folded_anywhere_else_most": 0.053,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.092,
-      "folded_anywhere_else_most": 0.188,
+      "folded_at_a_tile_line": 0.14,
+      "folded_anywhere_else_most": 0.296,
       "found": false
      }
     },
@@ -1976,18 +1976,18 @@
      ],
      "elsewhere": 13,
      "blade": {
-      "folded_at_a_tile_line": 0.003,
+      "folded_at_a_tile_line": -0.0,
       "folded_anywhere_else_most": 0.008,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.014,
+      "folded_at_a_tile_line": 0.026,
       "folded_anywhere_else_most": 0.049,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.048,
-      "folded_anywhere_else_most": 0.197,
+      "folded_at_a_tile_line": 0.038,
+      "folded_anywhere_else_most": 0.194,
       "found": false
      }
     }
@@ -2052,45 +2052,45 @@
     {
      "axis": "x",
      "at": 475,
-     "fine": 2.49,
-     "fine_rank": 0.5426,
-     "fine_bound": 2.894,
-     "coarse": 0.416,
-     "coarse_rank": 0.8069,
-     "coarse_bound": 0.496,
+     "fine": 2.479,
+     "fine_rank": 0.5268,
+     "fine_bound": 2.876,
+     "coarse": 0.433,
+     "coarse_rank": 0.8597,
+     "coarse_bound": 0.489,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1278,
-     "fine": 2.642,
-     "fine_rank": 0.8266,
-     "fine_bound": 2.894,
-     "coarse": 0.348,
-     "coarse_rank": 0.3944,
-     "coarse_bound": 0.496,
+     "fine": 2.588,
+     "fine_rank": 0.7474,
+     "fine_bound": 2.876,
+     "coarse": 0.351,
+     "coarse_rank": 0.4425,
+     "coarse_bound": 0.489,
      "pass": true
     },
     {
      "axis": "x",
      "at": 2081,
-     "fine": 2.658,
-     "fine_rank": 0.8487,
-     "fine_bound": 2.894,
-     "coarse": 0.307,
-     "coarse_rank": 0.1627,
-     "coarse_bound": 0.496,
+     "fine": 2.607,
+     "fine_rank": 0.7821,
+     "fine_bound": 2.876,
+     "coarse": 0.314,
+     "coarse_rank": 0.2057,
+     "coarse_bound": 0.489,
      "pass": true
     },
     {
      "axis": "y",
      "at": 590,
-     "fine": 2.323,
-     "fine_rank": 0.0198,
-     "fine_bound": 3.144,
-     "coarse": 0.395,
-     "coarse_rank": 0.3247,
-     "coarse_bound": 0.538,
+     "fine": 2.304,
+     "fine_rank": 0.0121,
+     "fine_bound": 3.186,
+     "coarse": 0.421,
+     "coarse_rank": 0.5642,
+     "coarse_bound": 0.507,
      "pass": true
     }
    ],
@@ -2103,10 +2103,10 @@
      "axis": "x",
      "at": 475,
      "read": true,
-     "step": 1.401,
-     "bound": 1.579,
-     "middle": 1.347,
-     "rank": 0.7121,
+     "step": 1.372,
+     "bound": 1.597,
+     "middle": 1.348,
+     "rank": 0.6025,
      "columns_read": 0.985,
      "pass": true
     },
@@ -2114,10 +2114,10 @@
      "axis": "x",
      "at": 1278,
      "read": true,
-     "step": 1.442,
-     "bound": 1.579,
-     "middle": 1.347,
-     "rank": 0.8441,
+     "step": 1.439,
+     "bound": 1.597,
+     "middle": 1.348,
+     "rank": 0.8438,
      "columns_read": 0.985,
      "pass": true
     },
@@ -2125,10 +2125,10 @@
      "axis": "x",
      "at": 2081,
      "read": true,
-     "step": 1.436,
-     "bound": 1.579,
-     "middle": 1.347,
-     "rank": 0.8261,
+     "step": 1.413,
+     "bound": 1.597,
+     "middle": 1.348,
+     "rank": 0.7563,
      "columns_read": 0.985,
      "pass": true
     },
@@ -2136,10 +2136,10 @@
      "axis": "y",
      "at": 590,
      "read": true,
-     "step": 1.245,
-     "bound": 1.746,
+     "step": 1.236,
+     "bound": 1.747,
      "middle": 1.457,
-     "rank": 0.0129,
+     "rank": 0.0112,
      "columns_read": 1.0,
      "pass": true
     }
@@ -2153,20 +2153,20 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.418,
+      "one_tile_apart": 0.425,
       "any_other_two_most": 0.004,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.28,
-      "any_other_two_most": 0.022,
+      "one_tile_apart": 0.286,
+      "any_other_two_most": 0.023,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": -0.151,
-      "any_other_two_most": 0.04,
+      "one_tile_apart": -0.16,
+      "any_other_two_most": 0.042,
       "others": 18,
       "found": false
      }
@@ -2178,20 +2178,20 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.393,
+      "one_tile_apart": 0.424,
       "any_other_two_most": 0.003,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.256,
-      "any_other_two_most": 0.037,
+      "one_tile_apart": 0.282,
+      "any_other_two_most": 0.027,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.062,
-      "any_other_two_most": 0.032,
+      "one_tile_apart": 0.102,
+      "any_other_two_most": 0.062,
       "others": 18,
       "found": true
      }
@@ -2206,18 +2206,18 @@
      ],
      "elsewhere": 13,
      "blade": {
-      "folded_at_a_tile_line": 0.007,
-      "folded_anywhere_else_most": 0.031,
+      "folded_at_a_tile_line": 0.005,
+      "folded_anywhere_else_most": 0.021,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.029,
-      "folded_anywhere_else_most": 0.076,
+      "folded_at_a_tile_line": 0.034,
+      "folded_anywhere_else_most": 0.062,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.01,
-      "folded_anywhere_else_most": 0.312,
+      "folded_at_a_tile_line": 0.022,
+      "folded_anywhere_else_most": 0.39,
       "found": false
      }
     },
@@ -2227,18 +2227,18 @@
      ],
      "elsewhere": 7,
      "blade": {
-      "folded_at_a_tile_line": 0.004,
-      "folded_anywhere_else_most": 0.009,
+      "folded_at_a_tile_line": 0.001,
+      "folded_anywhere_else_most": 0.01,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.008,
-      "folded_anywhere_else_most": 0.096,
+      "folded_at_a_tile_line": 0.006,
+      "folded_anywhere_else_most": 0.08,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.056,
-      "folded_anywhere_else_most": 0.371,
+      "folded_at_a_tile_line": 0.022,
+      "folded_anywhere_else_most": 0.462,
       "found": false
      }
     }
@@ -2314,56 +2314,56 @@
     {
      "axis": "x",
      "at": 157,
-     "fine": 2.529,
-     "fine_rank": 0.6678,
-     "fine_bound": 3.007,
-     "coarse": 0.388,
-     "coarse_rank": 0.647,
-     "coarse_bound": 0.491,
+     "fine": 2.509,
+     "fine_rank": 0.6214,
+     "fine_bound": 3.0,
+     "coarse": 0.408,
+     "coarse_rank": 0.7746,
+     "coarse_bound": 0.506,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 2.64,
-     "fine_rank": 0.8345,
-     "fine_bound": 3.007,
-     "coarse": 0.421,
-     "coarse_rank": 0.7987,
-     "coarse_bound": 0.491,
+     "fine": 2.704,
+     "fine_rank": 0.8972,
+     "fine_bound": 3.0,
+     "coarse": 0.38,
+     "coarse_rank": 0.6068,
+     "coarse_bound": 0.506,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1763,
-     "fine": 2.662,
-     "fine_rank": 0.8617,
-     "fine_bound": 3.007,
-     "coarse": 0.395,
-     "coarse_rank": 0.6883,
-     "coarse_bound": 0.491,
+     "fine": 2.667,
+     "fine_rank": 0.8633,
+     "fine_bound": 3.0,
+     "coarse": 0.333,
+     "coarse_rank": 0.3065,
+     "coarse_bound": 0.506,
      "pass": true
     },
     {
      "axis": "y",
      "at": 182,
-     "fine": 2.366,
-     "fine_rank": 0.0353,
-     "fine_bound": 3.178,
-     "coarse": 0.455,
-     "coarse_rank": 0.8363,
-     "coarse_bound": 0.529,
+     "fine": 2.35,
+     "fine_rank": 0.031,
+     "fine_bound": 3.143,
+     "coarse": 0.435,
+     "coarse_rank": 0.7003,
+     "coarse_bound": 0.536,
      "pass": true
     },
     {
      "axis": "y",
      "at": 985,
-     "fine": 2.547,
-     "fine_rank": 0.2558,
-     "fine_bound": 3.178,
-     "coarse": 0.397,
-     "coarse_rank": 0.3015,
-     "coarse_bound": 0.529,
+     "fine": 2.477,
+     "fine_rank": 0.1525,
+     "fine_bound": 3.143,
+     "coarse": 0.405,
+     "coarse_rank": 0.4289,
+     "coarse_bound": 0.536,
      "pass": true
     }
    ],
@@ -2376,10 +2376,10 @@
      "axis": "x",
      "at": 157,
      "read": true,
-     "step": 1.385,
-     "bound": 1.637,
-     "middle": 1.338,
-     "rank": 0.6837,
+     "step": 1.384,
+     "bound": 1.633,
+     "middle": 1.336,
+     "rank": 0.6704,
      "columns_read": 0.972,
      "pass": true
     },
@@ -2387,10 +2387,10 @@
      "axis": "x",
      "at": 960,
      "read": true,
-     "step": 1.454,
-     "bound": 1.637,
-     "middle": 1.338,
-     "rank": 0.8635,
+     "step": 1.485,
+     "bound": 1.633,
+     "middle": 1.336,
+     "rank": 0.9081,
      "columns_read": 0.972,
      "pass": true
     },
@@ -2398,10 +2398,10 @@
      "axis": "x",
      "at": 1763,
      "read": true,
-     "step": 1.491,
-     "bound": 1.637,
-     "middle": 1.338,
-     "rank": 0.9121,
+     "step": 1.486,
+     "bound": 1.633,
+     "middle": 1.336,
+     "rank": 0.9117,
      "columns_read": 0.972,
      "pass": true
     },
@@ -2409,10 +2409,10 @@
      "axis": "y",
      "at": 182,
      "read": true,
-     "step": 1.3,
-     "bound": 1.716,
-     "middle": 1.438,
-     "rank": 0.061,
+     "step": 1.284,
+     "bound": 1.725,
+     "middle": 1.435,
+     "rank": 0.0404,
      "columns_read": 1.0,
      "pass": true
     },
@@ -2420,10 +2420,10 @@
      "axis": "y",
      "at": 985,
      "read": true,
-     "step": 1.307,
-     "bound": 1.716,
-     "middle": 1.438,
-     "rank": 0.0662,
+     "step": 1.284,
+     "bound": 1.725,
+     "middle": 1.435,
+     "rank": 0.0439,
      "columns_read": 1.0,
      "pass": true
     }
@@ -2437,22 +2437,22 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.39,
-      "any_other_two_most": 0.004,
+      "one_tile_apart": 0.41,
+      "any_other_two_most": 0.006,
       "others": 18,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.242,
-      "any_other_two_most": 0.021,
+      "one_tile_apart": 0.276,
+      "any_other_two_most": 0.02,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.065,
-      "any_other_two_most": 0.053,
+      "one_tile_apart": 0.09,
+      "any_other_two_most": 0.115,
       "others": 18,
-      "found": true
+      "found": false
      }
     },
     "y": {
@@ -2462,20 +2462,20 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.411,
-      "any_other_two_most": 0.004,
+      "one_tile_apart": 0.412,
+      "any_other_two_most": 0.005,
       "others": 18,
       "found": true
      },
      "tuft": {
       "one_tile_apart": 0.276,
-      "any_other_two_most": 0.036,
+      "any_other_two_most": 0.052,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.072,
-      "any_other_two_most": 0.296,
+      "one_tile_apart": 0.05,
+      "any_other_two_most": 0.333,
       "others": 18,
       "found": false
      }
@@ -2490,18 +2490,18 @@
      ],
      "elsewhere": 15,
      "blade": {
-      "folded_at_a_tile_line": 0.012,
-      "folded_anywhere_else_most": 0.007,
-      "found": true
+      "folded_at_a_tile_line": 0.006,
+      "folded_anywhere_else_most": 0.016,
+      "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.048,
-      "folded_anywhere_else_most": 0.061,
+      "folded_at_a_tile_line": 0.069,
+      "folded_anywhere_else_most": 0.091,
       "found": false
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.445,
-      "folded_anywhere_else_most": 0.611,
+      "folded_at_a_tile_line": 0.433,
+      "folded_anywhere_else_most": 0.702,
       "found": false
      }
     },
@@ -2512,19 +2512,19 @@
      ],
      "elsewhere": 5,
      "blade": {
-      "folded_at_a_tile_line": 0.001,
-      "folded_anywhere_else_most": 0.009,
+      "folded_at_a_tile_line": 0.004,
+      "folded_anywhere_else_most": 0.004,
       "found": false
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.041,
-      "folded_anywhere_else_most": 0.035,
+      "folded_at_a_tile_line": 0.043,
+      "folded_anywhere_else_most": 0.019,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.123,
-      "folded_anywhere_else_most": 0.179,
-      "found": false
+      "folded_at_a_tile_line": 0.195,
+      "folded_anywhere_else_most": 0.168,
+      "found": true
      }
     }
    }
@@ -2638,22 +2638,22 @@
         "axis": "x",
         "at": 196,
         "read": true,
-        "step": 1.954,
-        "bound": 1.747,
-        "middle": 1.412,
-        "rank": 1.0,
-        "columns_read": 0.985,
+        "step": 1.899,
+        "bound": 1.707,
+        "middle": 1.409,
+        "rank": 0.9984,
+        "columns_read": 0.962,
         "pass": false
        },
        {
         "axis": "x",
         "at": 960,
         "read": true,
-        "step": 1.922,
-        "bound": 1.747,
-        "middle": 1.412,
-        "rank": 0.9984,
-        "columns_read": 0.985,
+        "step": 1.944,
+        "bound": 1.707,
+        "middle": 1.409,
+        "rank": 1.0,
+        "columns_read": 0.962,
         "pass": false
        }
       ]
@@ -2669,20 +2669,20 @@
         ],
         "second_strip_from_px": 764,
         "blade": {
-         "one_tile_apart": 0.43,
+         "one_tile_apart": 0.436,
          "any_other_two_most": 0.004,
          "others": 23,
          "found": true
         },
         "tuft": {
-         "one_tile_apart": 0.293,
-         "any_other_two_most": 0.032,
+         "one_tile_apart": 0.295,
+         "any_other_two_most": 0.024,
          "others": 23,
          "found": true
         },
         "landmark": {
-         "one_tile_apart": -0.1,
-         "any_other_two_most": 0.051,
+         "one_tile_apart": -0.112,
+         "any_other_two_most": 0.063,
          "others": 23,
          "found": false
         }
@@ -2694,20 +2694,20 @@
         ],
         "second_strip_from_px": 764,
         "blade": {
-         "one_tile_apart": 0.425,
-         "any_other_two_most": 0.006,
+         "one_tile_apart": 0.451,
+         "any_other_two_most": 0.009,
          "others": 23,
          "found": true
         },
         "tuft": {
-         "one_tile_apart": 0.282,
-         "any_other_two_most": 0.027,
+         "one_tile_apart": 0.303,
+         "any_other_two_most": 0.026,
          "others": 23,
          "found": true
         },
         "landmark": {
-         "one_tile_apart": 0.199,
-         "any_other_two_most": 0.074,
+         "one_tile_apart": 0.182,
+         "any_other_two_most": 0.078,
          "others": 23,
          "found": true
         }
@@ -2724,8 +2724,8 @@
         "step": 12.882,
         "bound": 1.665,
         "middle": 0.078,
-        "rank": 1.0,
-        "columns_read": 0.985,
+        "rank": 0.9984,
+        "columns_read": 0.962,
         "pass": false
        }
       ]
@@ -2739,22 +2739,22 @@
         "axis": "x",
         "at": 84,
         "read": true,
-        "step": 1.887,
-        "bound": 1.733,
+        "step": 1.85,
+        "bound": 1.702,
         "middle": 1.422,
         "rank": 0.997,
-        "columns_read": 0.993,
+        "columns_read": 0.985,
         "pass": false
        },
        {
         "axis": "x",
         "at": 1024,
         "read": true,
-        "step": 1.956,
-        "bound": 1.733,
+        "step": 1.974,
+        "bound": 1.702,
         "middle": 1.422,
         "rank": 1.0,
-        "columns_read": 0.993,
+        "columns_read": 0.985,
         "pass": false
        }
       ]
@@ -2770,20 +2770,20 @@
         ],
         "second_strip_from_px": 940,
         "blade": {
-         "one_tile_apart": 0.421,
+         "one_tile_apart": 0.423,
          "any_other_two_most": 0.004,
          "others": 22,
          "found": true
         },
         "tuft": {
-         "one_tile_apart": 0.286,
-         "any_other_two_most": 0.014,
+         "one_tile_apart": 0.281,
+         "any_other_two_most": 0.025,
          "others": 22,
          "found": true
         },
         "landmark": {
-         "one_tile_apart": -0.14,
-         "any_other_two_most": 0.056,
+         "one_tile_apart": -0.118,
+         "any_other_two_most": 0.077,
          "others": 22,
          "found": false
         }
@@ -2795,20 +2795,20 @@
         ],
         "second_strip_from_px": 940,
         "blade": {
-         "one_tile_apart": 0.417,
-         "any_other_two_most": 0.003,
+         "one_tile_apart": 0.422,
+         "any_other_two_most": 0.006,
          "others": 22,
          "found": true
         },
         "tuft": {
-         "one_tile_apart": 0.287,
-         "any_other_two_most": 0.026,
+         "one_tile_apart": 0.294,
+         "any_other_two_most": 0.03,
          "others": 22,
          "found": true
         },
         "landmark": {
-         "one_tile_apart": 0.185,
-         "any_other_two_most": 0.029,
+         "one_tile_apart": 0.205,
+         "any_other_two_most": 0.046,
          "others": 22,
          "found": true
         }
@@ -2823,10 +2823,10 @@
         "at": 204,
         "read": true,
         "step": 10.44,
-        "bound": 0.883,
+        "bound": 0.884,
         "middle": 0.075,
         "rank": 0.9985,
-        "columns_read": 0.993,
+        "columns_read": 0.985,
         "pass": false
        }
       ]
@@ -2840,9 +2840,9 @@
         "axis": "x",
         "at": 590,
         "read": true,
-        "step": 1.733,
-        "bound": 1.664,
-        "middle": 1.419,
+        "step": 1.719,
+        "bound": 1.656,
+        "middle": 1.416,
         "rank": 1.0,
         "columns_read": 1.0,
         "pass": false
@@ -2860,20 +2860,20 @@
         ],
         "second_strip_from_px": 921,
         "blade": {
-         "one_tile_apart": 0.437,
-         "any_other_two_most": 0.008,
+         "one_tile_apart": 0.426,
+         "any_other_two_most": 0.01,
          "others": 23,
          "found": true
         },
         "tuft": {
-         "one_tile_apart": 0.286,
-         "any_other_two_most": 0.033,
+         "one_tile_apart": 0.268,
+         "any_other_two_most": 0.03,
          "others": 23,
          "found": true
         },
         "landmark": {
-         "one_tile_apart": 0.03,
-         "any_other_two_most": 0.101,
+         "one_tile_apart": 0.013,
+         "any_other_two_most": 0.072,
          "others": 23,
          "found": false
         }
@@ -2885,22 +2885,22 @@
         ],
         "second_strip_from_px": 921,
         "blade": {
-         "one_tile_apart": 0.437,
-         "any_other_two_most": 0.005,
+         "one_tile_apart": 0.436,
+         "any_other_two_most": 0.004,
          "others": 23,
          "found": true
         },
         "tuft": {
-         "one_tile_apart": 0.297,
-         "any_other_two_most": 0.021,
+         "one_tile_apart": 0.305,
+         "any_other_two_most": 0.019,
          "others": 23,
          "found": true
         },
         "landmark": {
-         "one_tile_apart": 0.112,
-         "any_other_two_most": 0.109,
+         "one_tile_apart": 0.099,
+         "any_other_two_most": 0.133,
          "others": 23,
-         "found": true
+         "found": false
         }
        }
       }
@@ -2930,10 +2930,10 @@
         "axis": "x",
         "at": 357,
         "read": true,
-        "step": 1.899,
-        "bound": 1.764,
-        "middle": 1.428,
-        "rank": 0.9988,
+        "step": 1.861,
+        "bound": 1.713,
+        "middle": 1.427,
+        "rank": 0.9964,
         "columns_read": 0.985,
         "pass": false
        },
@@ -2941,9 +2941,9 @@
         "axis": "x",
         "at": 1278,
         "read": true,
-        "step": 2.026,
-        "bound": 1.764,
-        "middle": 1.428,
+        "step": 2.043,
+        "bound": 1.713,
+        "middle": 1.427,
         "rank": 1.0,
         "columns_read": 0.985,
         "pass": false
@@ -2961,20 +2961,20 @@
         ],
         "second_strip_from_px": 921,
         "blade": {
-         "one_tile_apart": 0.437,
-         "any_other_two_most": 0.004,
+         "one_tile_apart": 0.446,
+         "any_other_two_most": 0.003,
          "others": 23,
          "found": true
         },
         "tuft": {
-         "one_tile_apart": 0.294,
+         "one_tile_apart": 0.295,
          "any_other_two_most": 0.024,
          "others": 23,
          "found": true
         },
         "landmark": {
-         "one_tile_apart": -0.083,
-         "any_other_two_most": 0.059,
+         "one_tile_apart": -0.1,
+         "any_other_two_most": 0.065,
          "others": 23,
          "found": false
         }
@@ -2986,20 +2986,20 @@
         ],
         "second_strip_from_px": 921,
         "blade": {
-         "one_tile_apart": 0.43,
-         "any_other_two_most": 0.005,
+         "one_tile_apart": 0.461,
+         "any_other_two_most": 0.007,
          "others": 23,
          "found": true
         },
         "tuft": {
-         "one_tile_apart": 0.277,
-         "any_other_two_most": 0.045,
+         "one_tile_apart": 0.291,
+         "any_other_two_most": 0.034,
          "others": 23,
          "found": true
         },
         "landmark": {
-         "one_tile_apart": 0.184,
-         "any_other_two_most": 0.104,
+         "one_tile_apart": 0.145,
+         "any_other_two_most": 0.113,
          "others": 23,
          "found": true
         }
@@ -3040,23 +3040,23 @@
     {
      "axis": "x",
      "at": 196,
-     "fine": 3.403,
+     "fine": 3.291,
      "fine_rank": 0.9984,
-     "fine_bound": 3.139,
-     "coarse": 0.337,
-     "coarse_rank": 0.816,
-     "coarse_bound": 0.396,
+     "fine_bound": 3.126,
+     "coarse": 0.304,
+     "coarse_rank": 0.6572,
+     "coarse_bound": 0.395,
      "pass": false
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 3.209,
-     "fine_rank": 0.9916,
-     "fine_bound": 3.139,
-     "coarse": 0.28,
-     "coarse_rank": 0.4369,
-     "coarse_bound": 0.396,
+     "fine": 3.193,
+     "fine_rank": 0.9953,
+     "fine_bound": 3.126,
+     "coarse": 0.303,
+     "coarse_rank": 0.6446,
+     "coarse_bound": 0.395,
      "pass": false
     }
    ]
@@ -3073,42 +3073,42 @@
      "axis": "x",
      "at": 294,
      "read": true,
-     "step": 1.282,
-     "bound": 1.583,
-     "middle": 1.328,
-     "rank": 0.3259,
-     "columns_read": 0.985,
+     "step": 1.198,
+     "bound": 1.597,
+     "middle": 1.331,
+     "rank": 0.0802,
+     "columns_read": 0.962,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
      "read": true,
-     "step": 1.03,
-     "bound": 1.583,
-     "middle": 1.328,
-     "rank": 0.0037,
-     "columns_read": 0.985,
+     "step": 1.042,
+     "bound": 1.597,
+     "middle": 1.331,
+     "rank": 0.0011,
+     "columns_read": 0.962,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1626,
      "read": true,
-     "step": 1.086,
-     "bound": 1.583,
-     "middle": 1.328,
-     "rank": 0.0091,
-     "columns_read": 0.985,
+     "step": 1.075,
+     "bound": 1.597,
+     "middle": 1.331,
+     "rank": 0.0049,
+     "columns_read": 0.962,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
      "read": true,
-     "step": 0.962,
-     "bound": 1.755,
-     "middle": 1.471,
+     "step": 0.985,
+     "bound": 1.801,
+     "middle": 1.466,
      "rank": 0.0009,
      "columns_read": 1.0,
      "pass": true
@@ -3123,20 +3123,20 @@
      ],
      "second_strip_from_px": 666,
      "blade": {
-      "one_tile_apart": 0.002,
-      "any_other_two_most": 0.005,
+      "one_tile_apart": 0.001,
+      "any_other_two_most": 0.004,
       "others": 18,
       "found": false
      },
      "tuft": {
-      "one_tile_apart": -0.001,
-      "any_other_two_most": 0.02,
+      "one_tile_apart": 0.003,
+      "any_other_two_most": 0.019,
       "others": 18,
       "found": false
      },
      "landmark": {
-      "one_tile_apart": -0.159,
-      "any_other_two_most": 0.056,
+      "one_tile_apart": -0.162,
+      "any_other_two_most": 0.06,
       "others": 18,
       "found": false
      }
@@ -3148,20 +3148,20 @@
      ],
      "second_strip_from_px": 666,
      "blade": {
-      "one_tile_apart": 0.003,
+      "one_tile_apart": 0.005,
       "any_other_two_most": 0.005,
       "others": 18,
       "found": false
      },
      "tuft": {
-      "one_tile_apart": 0.006,
-      "any_other_two_most": 0.027,
+      "one_tile_apart": 0.013,
+      "any_other_two_most": 0.025,
       "others": 18,
       "found": false
      },
      "landmark": {
-      "one_tile_apart": 0.102,
-      "any_other_two_most": 0.017,
+      "one_tile_apart": 0.131,
+      "any_other_two_most": 0.069,
       "others": 18,
       "found": true
      }
@@ -3176,20 +3176,20 @@
      ],
      "second_strip_from_px": 1332,
      "blade": {
-      "one_tile_apart": 0.413,
+      "one_tile_apart": 0.414,
       "any_other_two_most": 0.009,
       "others": 51,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.291,
-      "any_other_two_most": 0.043,
+      "one_tile_apart": 0.284,
+      "any_other_two_most": 0.051,
       "others": 51,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": -0.047,
-      "any_other_two_most": 0.231,
+      "one_tile_apart": -0.067,
+      "any_other_two_most": 0.27,
       "others": 51,
       "found": false
      }
@@ -3204,18 +3204,18 @@
      ],
      "elsewhere": 12,
      "blade": {
-      "folded_at_a_tile_line": 0.431,
-      "folded_anywhere_else_most": 0.035,
+      "folded_at_a_tile_line": 0.439,
+      "folded_anywhere_else_most": 0.014,
       "found": true
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.326,
-      "folded_anywhere_else_most": 0.206,
+      "folded_at_a_tile_line": 0.315,
+      "folded_anywhere_else_most": 0.157,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.102,
-      "folded_anywhere_else_most": 0.588,
+      "folded_at_a_tile_line": 0.165,
+      "folded_anywhere_else_most": 0.678,
       "found": false
      }
     },
@@ -3225,18 +3225,18 @@
      ],
      "elsewhere": 8,
      "blade": {
-      "folded_at_a_tile_line": 0.433,
-      "folded_anywhere_else_most": 0.016,
+      "folded_at_a_tile_line": 0.435,
+      "folded_anywhere_else_most": 0.017,
       "found": true
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.299,
-      "folded_anywhere_else_most": 0.046,
+      "folded_at_a_tile_line": 0.302,
+      "folded_anywhere_else_most": 0.04,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.101,
-      "folded_anywhere_else_most": 0.355,
+      "folded_at_a_tile_line": 0.078,
+      "folded_anywhere_else_most": 0.315,
       "found": false
      }
     }
@@ -3252,42 +3252,42 @@
      "axis": "x",
      "at": 204,
      "read": true,
-     "step": 1.42,
-     "bound": 1.608,
-     "middle": 1.335,
-     "rank": 0.7809,
-     "columns_read": 0.993,
+     "step": 1.337,
+     "bound": 1.591,
+     "middle": 1.337,
+     "rank": 0.5015,
+     "columns_read": 0.985,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1024,
      "read": true,
-     "step": 1.056,
-     "bound": 1.608,
-     "middle": 1.335,
-     "rank": 0.002,
-     "columns_read": 0.993,
+     "step": 1.075,
+     "bound": 1.591,
+     "middle": 1.337,
+     "rank": 0.0015,
+     "columns_read": 0.985,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1844,
      "read": true,
-     "step": 1.237,
-     "bound": 1.608,
-     "middle": 1.335,
-     "rank": 0.1353,
-     "columns_read": 0.993,
+     "step": 1.221,
+     "bound": 1.591,
+     "middle": 1.337,
+     "rank": 0.0839,
+     "columns_read": 0.985,
      "pass": true
     },
     {
      "axis": "y",
      "at": 768,
      "read": true,
-     "step": 0.928,
-     "bound": 1.694,
-     "middle": 1.452,
+     "step": 0.945,
+     "bound": 1.707,
+     "middle": 1.449,
      "rank": 0.0007,
      "columns_read": 1.0,
      "pass": true
@@ -3302,20 +3302,20 @@
      ],
      "second_strip_from_px": 820,
      "blade": {
-      "one_tile_apart": 0.002,
+      "one_tile_apart": 0.003,
       "any_other_two_most": 0.005,
       "others": 18,
       "found": false
      },
      "tuft": {
-      "one_tile_apart": 0.003,
-      "any_other_two_most": 0.014,
+      "one_tile_apart": 0.009,
+      "any_other_two_most": 0.026,
       "others": 18,
       "found": false
      },
      "landmark": {
-      "one_tile_apart": -0.223,
-      "any_other_two_most": 0.081,
+      "one_tile_apart": -0.208,
+      "any_other_two_most": 0.08,
       "others": 18,
       "found": false
      }
@@ -3327,20 +3327,20 @@
      ],
      "second_strip_from_px": 820,
      "blade": {
-      "one_tile_apart": -0.0,
-      "any_other_two_most": 0.007,
+      "one_tile_apart": 0.002,
+      "any_other_two_most": 0.006,
       "others": 18,
       "found": false
      },
      "tuft": {
-      "one_tile_apart": 0.024,
-      "any_other_two_most": 0.026,
+      "one_tile_apart": 0.027,
+      "any_other_two_most": 0.031,
       "others": 18,
       "found": false
      },
      "landmark": {
-      "one_tile_apart": 0.16,
-      "any_other_two_most": 0.048,
+      "one_tile_apart": 0.176,
+      "any_other_two_most": 0.094,
       "others": 18,
       "found": true
      }
@@ -3356,19 +3356,19 @@
      "second_strip_from_px": 1641,
      "blade": {
       "one_tile_apart": 0.417,
-      "any_other_two_most": 0.009,
+      "any_other_two_most": 0.01,
       "others": 50,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.306,
-      "any_other_two_most": 0.052,
+      "one_tile_apart": 0.293,
+      "any_other_two_most": 0.049,
       "others": 50,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.069,
-      "any_other_two_most": 0.238,
+      "one_tile_apart": 0.049,
+      "any_other_two_most": 0.255,
       "others": 50,
       "found": false
      }
@@ -3383,18 +3383,18 @@
      ],
      "elsewhere": 8,
      "blade": {
-      "folded_at_a_tile_line": 0.424,
-      "folded_anywhere_else_most": 0.007,
+      "folded_at_a_tile_line": 0.426,
+      "folded_anywhere_else_most": 0.006,
       "found": true
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.34,
-      "folded_anywhere_else_most": 0.021,
+      "folded_at_a_tile_line": 0.338,
+      "folded_anywhere_else_most": 0.028,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.25,
-      "folded_anywhere_else_most": 0.314,
+      "folded_at_a_tile_line": 0.284,
+      "folded_anywhere_else_most": 0.305,
       "found": false
      }
     },
@@ -3404,18 +3404,18 @@
      ],
      "elsewhere": 10,
      "blade": {
-      "folded_at_a_tile_line": 0.422,
-      "folded_anywhere_else_most": 0.009,
+      "folded_at_a_tile_line": 0.423,
+      "folded_anywhere_else_most": 0.011,
       "found": true
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.292,
-      "folded_anywhere_else_most": 0.089,
+      "folded_at_a_tile_line": 0.302,
+      "folded_anywhere_else_most": 0.097,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.057,
-      "folded_anywhere_else_most": 0.41,
+      "folded_at_a_tile_line": 0.06,
+      "folded_anywhere_else_most": 0.422,
       "found": false
      }
     }
@@ -3431,10 +3431,10 @@
      "axis": "x",
      "at": 590,
      "read": true,
-     "step": 1.22,
-     "bound": 1.52,
+     "step": 1.228,
+     "bound": 1.524,
      "middle": 1.334,
-     "rank": 0.08,
+     "rank": 0.0989,
      "columns_read": 1.0,
      "pass": true
     },
@@ -3442,33 +3442,33 @@
      "axis": "y",
      "at": 475,
      "read": true,
-     "step": 1.136,
-     "bound": 1.827,
-     "middle": 1.467,
-     "rank": 0.002,
-     "columns_read": 0.991,
+     "step": 1.109,
+     "bound": 1.807,
+     "middle": 1.47,
+     "rank": 0.0008,
+     "columns_read": 1.0,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1278,
      "read": true,
-     "step": 1.007,
-     "bound": 1.827,
-     "middle": 1.467,
+     "step": 1.032,
+     "bound": 1.807,
+     "middle": 1.47,
      "rank": 0.0004,
-     "columns_read": 0.991,
+     "columns_read": 1.0,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2081,
      "read": true,
-     "step": 1.132,
-     "bound": 1.827,
-     "middle": 1.467,
-     "rank": 0.0016,
-     "columns_read": 0.991,
+     "step": 1.198,
+     "bound": 1.807,
+     "middle": 1.47,
+     "rank": 0.0083,
+     "columns_read": 1.0,
      "pass": true
     }
    ],
@@ -3481,20 +3481,20 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.001,
-      "any_other_two_most": 0.005,
+      "one_tile_apart": 0.004,
+      "any_other_two_most": 0.004,
       "others": 18,
       "found": false
      },
      "tuft": {
-      "one_tile_apart": 0.005,
-      "any_other_two_most": 0.028,
+      "one_tile_apart": 0.007,
+      "any_other_two_most": 0.042,
       "others": 18,
       "found": false
      },
      "landmark": {
-      "one_tile_apart": -0.107,
-      "any_other_two_most": 0.034,
+      "one_tile_apart": -0.041,
+      "any_other_two_most": 0.061,
       "others": 18,
       "found": false
      }
@@ -3506,20 +3506,20 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.004,
-      "any_other_two_most": 0.005,
+      "one_tile_apart": 0.006,
+      "any_other_two_most": 0.004,
       "others": 18,
-      "found": false
+      "found": true
      },
      "tuft": {
       "one_tile_apart": 0.03,
-      "any_other_two_most": 0.02,
+      "any_other_two_most": 0.019,
       "others": 18,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": 0.017,
-      "any_other_two_most": 0.091,
+      "one_tile_apart": 0.037,
+      "any_other_two_most": 0.098,
       "others": 18,
       "found": false
      }
@@ -3534,19 +3534,19 @@
      ],
      "second_strip_from_px": 1606,
      "blade": {
-      "one_tile_apart": 0.424,
-      "any_other_two_most": 0.007,
+      "one_tile_apart": 0.436,
+      "any_other_two_most": 0.005,
       "others": 51,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.271,
-      "any_other_two_most": 0.032,
+      "one_tile_apart": 0.294,
+      "any_other_two_most": 0.029,
       "others": 51,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": -0.052,
+      "one_tile_apart": -0.037,
       "any_other_two_most": 0.147,
       "others": 51,
       "found": false
@@ -3560,18 +3560,18 @@
      ],
      "elsewhere": 7,
      "blade": {
-      "folded_at_a_tile_line": 0.32,
-      "folded_anywhere_else_most": 0.013,
+      "folded_at_a_tile_line": 0.322,
+      "folded_anywhere_else_most": 0.011,
       "found": true
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.296,
-      "folded_anywhere_else_most": 0.082,
+      "folded_at_a_tile_line": 0.306,
+      "folded_anywhere_else_most": 0.06,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.104,
-      "folded_anywhere_else_most": 0.294,
+      "folded_at_a_tile_line": 0.054,
+      "folded_anywhere_else_most": 0.256,
       "found": false
      }
     },
@@ -3583,18 +3583,18 @@
      ],
      "elsewhere": 13,
      "blade": {
-      "folded_at_a_tile_line": 0.477,
-      "folded_anywhere_else_most": 0.008,
+      "folded_at_a_tile_line": 0.497,
+      "folded_anywhere_else_most": 0.006,
       "found": true
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.309,
-      "folded_anywhere_else_most": 0.056,
+      "folded_at_a_tile_line": 0.334,
+      "folded_anywhere_else_most": 0.066,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.182,
-      "folded_anywhere_else_most": 0.764,
+      "folded_at_a_tile_line": 0.121,
+      "folded_anywhere_else_most": 0.778,
       "found": false
      }
     }
@@ -3610,10 +3610,10 @@
      "axis": "x",
      "at": 475,
      "read": true,
-     "step": 1.258,
-     "bound": 1.609,
-     "middle": 1.345,
-     "rank": 0.1831,
+     "step": 1.195,
+     "bound": 1.616,
+     "middle": 1.348,
+     "rank": 0.0491,
      "columns_read": 0.985,
      "pass": true
     },
@@ -3621,9 +3621,9 @@
      "axis": "x",
      "at": 1278,
      "read": true,
-     "step": 1.091,
-     "bound": 1.609,
-     "middle": 1.345,
+     "step": 1.115,
+     "bound": 1.616,
+     "middle": 1.348,
      "rank": 0.006,
      "columns_read": 0.985,
      "pass": true
@@ -3632,10 +3632,10 @@
      "axis": "x",
      "at": 2081,
      "read": true,
-     "step": 1.069,
-     "bound": 1.609,
-     "middle": 1.345,
-     "rank": 0.0032,
+     "step": 1.049,
+     "bound": 1.616,
+     "middle": 1.348,
+     "rank": 0.0004,
      "columns_read": 0.985,
      "pass": true
     },
@@ -3643,9 +3643,9 @@
      "axis": "y",
      "at": 590,
      "read": true,
-     "step": 1.144,
-     "bound": 1.714,
-     "middle": 1.458,
+     "step": 1.167,
+     "bound": 1.773,
+     "middle": 1.455,
      "rank": 0.0017,
      "columns_read": 1.0,
      "pass": true
@@ -3666,14 +3666,14 @@
       "found": false
      },
      "tuft": {
-      "one_tile_apart": 0.001,
-      "any_other_two_most": 0.017,
+      "one_tile_apart": 0.004,
+      "any_other_two_most": 0.022,
       "others": 18,
       "found": false
      },
      "landmark": {
-      "one_tile_apart": -0.161,
-      "any_other_two_most": 0.047,
+      "one_tile_apart": -0.174,
+      "any_other_two_most": 0.045,
       "others": 18,
       "found": false
      }
@@ -3685,20 +3685,20 @@
      ],
      "second_strip_from_px": 803,
      "blade": {
-      "one_tile_apart": 0.002,
-      "any_other_two_most": 0.004,
+      "one_tile_apart": 0.005,
+      "any_other_two_most": 0.003,
       "others": 18,
-      "found": false
+      "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.005,
-      "any_other_two_most": 0.029,
+      "one_tile_apart": 0.01,
+      "any_other_two_most": 0.022,
       "others": 18,
       "found": false
      },
      "landmark": {
-      "one_tile_apart": 0.047,
-      "any_other_two_most": 0.043,
+      "one_tile_apart": 0.089,
+      "any_other_two_most": 0.072,
       "others": 18,
       "found": true
      }
@@ -3713,20 +3713,20 @@
      ],
      "second_strip_from_px": 1606,
      "blade": {
-      "one_tile_apart": 0.427,
-      "any_other_two_most": 0.007,
+      "one_tile_apart": 0.426,
+      "any_other_two_most": 0.006,
       "others": 51,
       "found": true
      },
      "tuft": {
-      "one_tile_apart": 0.286,
-      "any_other_two_most": 0.045,
+      "one_tile_apart": 0.275,
+      "any_other_two_most": 0.036,
       "others": 51,
       "found": true
      },
      "landmark": {
-      "one_tile_apart": -0.055,
-      "any_other_two_most": 0.231,
+      "one_tile_apart": -0.087,
+      "any_other_two_most": 0.251,
       "others": 51,
       "found": false
      }
@@ -3741,18 +3741,18 @@
      ],
      "elsewhere": 13,
      "blade": {
-      "folded_at_a_tile_line": 0.456,
-      "folded_anywhere_else_most": 0.03,
+      "folded_at_a_tile_line": 0.457,
+      "folded_anywhere_else_most": 0.02,
       "found": true
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.331,
-      "folded_anywhere_else_most": 0.072,
+      "folded_at_a_tile_line": 0.322,
+      "folded_anywhere_else_most": 0.062,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.038,
-      "folded_anywhere_else_most": 0.301,
+      "folded_at_a_tile_line": 0.042,
+      "folded_anywhere_else_most": 0.377,
       "found": false
      }
     },
@@ -3762,18 +3762,18 @@
      ],
      "elsewhere": 7,
      "blade": {
-      "folded_at_a_tile_line": 0.319,
-      "folded_anywhere_else_most": 0.007,
+      "folded_at_a_tile_line": 0.322,
+      "folded_anywhere_else_most": 0.008,
       "found": true
      },
      "tuft": {
-      "folded_at_a_tile_line": 0.301,
-      "folded_anywhere_else_most": 0.097,
+      "folded_at_a_tile_line": 0.304,
+      "folded_anywhere_else_most": 0.081,
       "found": true
      },
      "landmark": {
-      "folded_at_a_tile_line": 0.083,
-      "folded_anywhere_else_most": 0.366,
+      "folded_at_a_tile_line": 0.049,
+      "folded_anywhere_else_most": 0.448,
       "found": false
      }
     }

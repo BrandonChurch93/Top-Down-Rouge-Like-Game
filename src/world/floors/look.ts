@@ -120,7 +120,7 @@ export const LOT_BOUNDS = { least: 3, twins: 0.25 } as const;
 const WEAR_ALPHA = 0.7;
 
 /** The paving of the field (its picks: the comment over DECALS). */
-const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], lots: true, cellL: 2.3, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2, offFeet: true };
+const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], lots: true, cellL: 2.3, share: 0.65, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2, offFeet: true };
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
@@ -145,7 +145,9 @@ const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'pa
  * the slabs cover nearer today's share of the window ("a few more lots"; the thick and thin stretches as before);
  * a lot wider than a cell is kept apart from the cells two away as well (layout.ts). The same figure stands in
  * assets-src/floor-la1/pieces.py, where the row's order is searched for it (frames.json, lots.cellL): a test holds
- * the two equal.
+ * the two equal. `share` is, as before, what then lies and no hand on the lay (`tries` is): of the smaller cells the
+ * lots, kept apart box to box, fill 0.513 (MEASURED by tests/world/floors/floor.test.ts on the lay), which is 0.65
+ * times the stretches' 0.65 + 0.35 x 0.4, from 0.77 with the groups.
  */
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },

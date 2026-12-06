@@ -6,7 +6,7 @@ at the whole field on the wide window no more than a quarter of the lots wholly 
 make.py calls this file; no take is made and the six groups' own files are not touched.
 
 HOW A GROUP IS PARTED (cut): its slabs are found (the pale tops: light and warmer than green, opened by one px, each
-joined patch of at least SLAB px one slab); every px that holds paint goes to the slab nearest to it (so the line
+joined patch of at least SLAB px one top; a top of FULL px or more is counted as a slab, a smaller one is a chip); every px that holds paint goes to the slab nearest to it (so the line
 between two pieces runs in the joint between two slabs, never through a slab's face); the slabs are gathered into the
 group's number of pieces by their middles (the plain k-means, begun from slabs spread along the group's long way, the
 same every run: no random number). A piece is then grown by GROW px into its neighbours' px, so that two pieces laid
@@ -37,18 +37,24 @@ from scipy import ndimage as ndi
 # eye on the six at three times their size; here eight, seven, seven, six, four and three, so that the lots are many
 # enough for the lead's second bound: with the sheet's cut the lots were 45 and the same lot came again inside a
 # window; with six, six, six, five, three, three they were 76 and a place of the iPad's window showed 8 of 30 lots
-# with a twin, MEASURED by tests/world/floors/lots.test.ts; with this cut they are so many that the steps found let
-# the same lot come again in none of the four windows: `again_weight` of frames.json is 0).
+# with a twin, MEASURED by tests/world/floors/lots.test.ts; with this cut they are over a hundred and the steps found
+# let the same lot come again in a window hardly ever: `again_weight` of frames.json).
 # 'lum', 'warm': a slab's top is lighter than 'lum' of 255 and its red is more than its green by 'warm' (the joints,
-# the side faces and the moss are darker or greener). 'slab': the least px of a slab that may begin a piece.
+# the side faces and the moss are darker or greener). 'slab': the least px of a pale top that may begin a piece. 'full': the least px of
+# a pale top that is COUNTED AS A SLAB (the groups' pale tops fall in two heaps, MEASURED on the six files: chips of 40
+# to 158 px and slabs of 171 px and more; a first cut counted the chips too and laid lots of two slabs and three chips,
+# which the eye reads as the double slab the lead's first bound forbids: seen on the first stills, the count mended).
 # 'grow': px a piece is grown into its neighbours. 'touch': px by which a piece is grown to see whether it meets another.
-# 'least': the least slabs of a lot (the lead's bound is 3; five, so that a lot reads as a paved place and the slabs
-# cover nearer today's share of the window with fewer lots more). A group with no more slabs than that is one lot.
+# 'least': the least slabs of a lot, chips not counted (the lead's bound is 3; four, so that a lot reads as a paved
+# place and the slabs cover nearer today's share of the window with fewer lots more: with three the lots are 136 and
+# `again_weight` is 0, with four 116 and a little above 0, so a rare place of a window holds one lot twice; how rare
+# is MEASURED by tests/world/floors/lots.test.ts and held far under the lead's quarter). A group with no more slabs
+# than that is one lot.
 # 'alike': the share of their joined paint above which two lots of a group are one outline.
 # 'cell_l': the side of the paving's cell the order is searched for, in L (src/world/floors/look.ts, PAVING.cellL: a
 # test holds the two equal). 'shuffle': the salt of the row's shuffle.
 PICK = {'pieces': {'paving_a': 8, 'paving_b': 7, 'paving_c': 7, 'paving_d': 6, 'paving_e': 4, 'paving_f': 3},
-        'lum': 120, 'warm': 12, 'slab': 40, 'grow': 1, 'touch': 3, 'least': 5, 'alike': 0.8, 'cell_l': 2.3, 'shuffle': 977}
+        'lum': 120, 'warm': 12, 'slab': 40, 'full': 165, 'grow': 1, 'touch': 3, 'least': 4, 'alike': 0.8, 'cell_l': 2.3, 'shuffle': 977}
 # The packer's own cleaning of a see-through frame's alpha (pipeline/art/lib/image.mjs, cleanAlpha: lo = 12).
 CLEAN_LO = 12
 LUM = np.array([0.299, 0.587, 0.114])
@@ -97,8 +103,10 @@ def part_group(a, pieces):
     idx = ndi.distance_transform_edt(seeds == 0, return_distances=False, return_indices=True)
     piece = seeds[idx[0], idx[1]]
     piece[~paint] = 0
+    # only a slab of FULL px or more is counted as a slab; a smaller pale top is a chip between the slabs
     slabs = [0] * pieces
-    for i in range(len(keep)): slabs[number[int(own[i])] - 1] += 1
+    for i in range(len(keep)):
+        if wts[i] >= PICK['full']: slabs[number[int(own[i])] - 1] += 1
     return piece, paint, slabs
 
 
