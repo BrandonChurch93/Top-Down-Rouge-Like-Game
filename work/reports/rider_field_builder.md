@@ -2,7 +2,9 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 6, 2026, 1:45 AM MT: B T51 1: the bound of the loop, B PIKE 1, and THE BAND OF A RING IS CLEAR
+## Dec 6, 2026, 3:04 AM MT: B T51 1: the bound of the loop, B PIKE 1, and THE BAND OF A RING IS CLEAR
+
+(First written 1:44 AM, while the whole run rode; its figures and the last lines were set in at 3:04 AM.)
 
 Branch `agent/rider-field-pike`, over `agent/rider-field-075` 86c10528 (taken for T50) and so over main
 054cb0eab64119687111e5304adfd9751b198574. src/data untouched in every commit; src/data/MANIFEST.json not moved.
@@ -39,8 +41,9 @@ THE RULE (src/sim/field/index.ts, clearBand, called in `collect`, step 9, on eve
 - the gems and the coins stay; an opened chest stays; a ring in its warning and a field with no ring do nothing;
 - inside: on the thing's own line to the ring's middle, at ring.r less rider_body_radius_L from the centre (where
   his body can stand; the touch, pickup_collect_radius_L, reaches at least so far), and on along that way past a
-  solid by freePlaceAlong. No wall is read (the ring's is behind it; a map's is the caller's, and none is nearer
-  the middle than the ring's own floor);
+  solid by freePlaceAlong. No wall is read: the ring's is behind the place. STATED for a boss's ring: it is laid
+  with its band inside a map's walls (src/sim/boss/index.ts l.380 to l.382, ringSpot's wallRoom of r and the
+  band; addendum 007, rule 5), so the place inside is inside the map. UNKNOWN for a lord's ring (not read);
 - no new key of the state: the rule is read fresh each tick.
 PICKS (eight marks in the comment of clearBand; seven are the seven sent, the eighth is new and small):
   the band's two reaches; a prop by any part of its circle; breakProp with its original roll; straight to the
@@ -72,8 +75,14 @@ THE NARROW RUNS (MEASURED, first clone, alone, niced, GIT_NO_LAZY_FETCH=1):
   6 expected fail | 33 skipped | 4 todo (2,430); 887.32 s. With 0.75 laid, `tests/sim/rider tests/sim/field`,
   1:33:15 to 1:42:51 AM: 88 files passed; 1,890 passed | 6 expected fail (1,896); 573.95 s.
 
-THE WHOLE RUN OF 832499f9 (dk-run, alone, niced): began 1:43:12 AM; its figures are in the entry above this one
-when it has ended, or here.
+THE WHOLE RUN OF 832499f9 (MEASURED, dk-run, alone, niced, GIT_NO_LAZY_FETCH=1; nothing rode beside it; the union
+with THIS main: origin/main was 054cb0ea when it began and is 054cb0ea at 3:02 AM, and the branch holds it):
+START 1:43:12 AM; `npm test` ended 2:54:59 AM: plan-values ok, tsc ok, vitest 1,464 files: 1 failed | 1,463 passed;
+tests 1 failed | 23,729 passed | 10 expected fail | 103 skipped | 15 todo (23,858); 4,297.77 s. The one red is
+tests/world/kit/ui_kit.portraits.test.ts (the run clone's sparse checkout holds no references/: the clone's own,
+as in every whole run of mine before). `npm run build` EXIT 0 (2:55:14 AM). `node tools/replay.mjs replays/*.json
+judged/*.json`: "10 of 10 replays equal at every checkpoint and at the end" (3:02:32 AM). Free disk 2.1 GB.
+The commit after 832499f9 is this report alone (work/reports), no code.
 
 OWED FROM T50, FOR THE RECORD (MEASURED last night, not mailed in figures because green):
 - the whole run of 86c10528 (dk-run, alone, niced; a first try of 11:04:18 PM was killed 11:09:53 PM to ride a
@@ -93,8 +102,13 @@ OWED FROM T50, FOR THE RECORD (MEASURED last night, not mailed in figures becaus
   laid a 2.2 to 2.4 GB tmp_pack in .git/objects/pack and filled the disk. The cure: the tmp_pack removed; every
   run script and every git call beside a run carries GIT_NO_LAZY_FETCH=1 (now the lead's rule for all).
 
+MAIL READ AND NOT ANSWERED (none owed): the mapper's row O1701 of 2:19 AM (this rule; it is built here); the
+contract builder's line of 2:51 AM (the bed's rider looks a quarter of the view's narrower side on
+agent/contract-t51 220c1f14; four ride files of mine can move, none red by its probe; a red of mine on the round's
+tree is mine to mend over its sha).
+
 NOT DONE: the union with the main of T50 (T50 is not on main as this is written: origin/main is 054cb0ea at
-1:43 AM); the comments of src/sim/rider/field-zoom.ts and field-zoom-ridden.ts that still say the setting is
+3:02 AM), so nothing here is measured over rider.dir and the data of T50 but the two narrow runs with 0.75 laid; the comments of src/sim/rider/field-zoom.ts and field-zoom-ridden.ts that still say the setting is
 read guarded (true until T50's data lands); a bound on the other open loops of my tests (cleared, stand-part,
 grace, shove, barriers, walls), as hardening.
 NOT RUN: `npm run bots`, the play proof (no order asks them); the whole run at 0.75 (the 0.75 runs are narrow).
