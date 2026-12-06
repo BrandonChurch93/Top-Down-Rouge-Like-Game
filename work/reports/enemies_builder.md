@@ -1,5 +1,94 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 3:48 AM MT. D T51, a rider who stands gives the way forward; enemyHit says a tick of a status (agent/enemies-t51)
+
+THE HAND-IN is the child (this report alone) of f48716a0d1f485936765b8033436588f86e839d1. It holds, by merges
+(no rebase, no force): main 06f459f606e86668a4520d2e1f8d8023a53359e4 (round T50 landed), the contract's
+07facf730d531c23977046f0152289fd1a2c9d80 (agent/contract-t51: wayForward, hitKindTold), the mapper's
+777bfc508a3bd79cc0450b899e85b1ba945f0550 (one line of glamour.test.ts). src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS:
+1. ADDENDUM 036, RULE 6 (my picks taken by the lead, Dec 5, 10:57 PM MT). Against a rider who STANDS:
+   - src/sim/enemies/index.ts, riderLine: the Pack Flanker's line (its side of the approach, ENEMIES-behaviours.md
+     l.125; the half its first Cut-in locks from, l.129) is the way forward, no longer the side his picture
+     shows. A rider who moves gives his velocity as before.
+   - src/sim/director/index.ts, heading: the arc ahead (BALANCE.md l.338, `spawn_ahead_share`,
+     `spawn_ahead_arc_deg`) lies about the way forward. A rider who moves, as before.
+   - Both ask the contract's ONE function, wayForward(state) (rider.dir; the told side, level, while a side is
+     told; the told bearing where the telling carried one). My two stand-ins of the first commit are gone.
+   - KEPT on the side his picture shows, as picked: the push's tie (enemies index.ts, `state.rider.facing`
+     where the body stands on him) and nearestEdge's tie (director index.ts).
+   - RED FIRST, MEASURED, on the real loop (buildModules; the knight steered up the screen by inputs and let
+     stand, so the rider's own step writes rider.dir):
+     tests/sim/enemies/flank-way-forward.test.ts, NEW, 6 tests: 3 of 5 red before the mend ("expected false
+     to be true", "expected true to be false", "expected +0 to be close to -0.1856..."); the told side red
+     against a mend that read rider.dir alone; the told bearing red against my stand-in's rule.
+     tests/sim/director/heading-way-forward.test.ts, NEW, 3 tests: 1 of 2 red before ("place 4, drawn ahead:
+     expected 0.9965... to be close to -0.0829..."); the told side red against rider.dir alone; the told
+     bearing red against the stand-in's rule. The places drawn ahead are known from a twin of the stream
+     `spawn.place` (same seed, same name, as many draws given): no figure typed.
+   - THE OLDER READERS of rider.facing in my tests read the way forward: tests/sim/enemies/driver.ts (wayOf,
+     acrossLine, halfOfLine, besideLine; toItsSide), cut-in-when (the wall and the control at the bed's own
+     way AND at one made up the screen: 3 of 8 red with the mend taken out), post, flank-joint, the director's
+     lesson. control-grid reads the side for the push's tie, which keeps it.
+2. THE EVENT enemyHit SAYS A TICK OF A STATUS (the lead's YES of Dec 5, 10:05 PM; the contract's 07facf73):
+   src/sim/enemies/index.ts spreads `...hitKindTold(hit)` into the event of a body's hit and of a part's hit;
+   the body that hurts another with no request carries none. tests/sim/enemies/hit-kind.test.ts, NEW, 2 tests,
+   2 of 2 red before the two spreads. tests/sound/owed.json: no sender added or moved; the sound's tool not
+   run; tests/sound/owed.test.ts 6 of 6.
+
+MEASURED ON f48716a0 (the merge of main 06f459f6), alone, niced:
+- tsc --noEmit: exit 0. npm run build: exit 0 (3:45:39 to 3:45:59 AM MT).
+- MY FOLDERS AND THE QUICK LIST in one call (tests/sim/enemies, tests/sim/director, tests/sim/contract,
+  engine-math, no-clock, data/land-rule-targets, sound glamour, owed, pairing, ticks) with the readers of the
+  stored rides and tests/bots/lane-ride: 3:31:27 to 3:45:20 AM MT, 280 files: 274 passed, 6 failed; 6,280
+  tests: 6,259 passed, 20 failed, 1 skipped. As the data stands (field_zoom_start 0.75 by the data on this
+  main; no line laid).
+- THE 20 REDS, each read to its cause; none is a rule shown as failed, all are rides that move with rule 6:
+  (a) the stored rides, 18: tests/capture/players-ride.test.ts 10 (the four of replays/, six of judged/),
+      tests/ui/ride-list.test.ts 3, tests/ui/words-made.test.ts 3, tests/sim/integration/stored-rides.test.ts
+      1, tests/sim/director/walls-ride.test.ts 1 ("replays/la1-1-death.json: 13 of 43 checkpoints equal, the
+      end NOT equal"). The lead's word of 10:57 PM: "the stored rides that move with it are recorded anew once
+      in that round". They are the riders builder's files (replays/, judged/); I write none.
+  (b) tests/bots/lane-ride.test.ts, 2, both seed 3, both on the test's PREMISE (l.181 `fight.flown > 0`,
+      l.187 `fight.locked > 0`: "expected 0 to be greater than 0"). On the base b3531f06 the file is 9 of 9;
+      with either of my two readers put back to rider.facing (each alone, uncommitted, put back) the two are
+      green. STATED (a probe line, put back, no test holds it): seed 3 of LA7.7, rider all, now ends in a
+      death at tick 9160, run level 12, 820 kills, before the first boss's warning. Mailed to the riders
+      builder at 3:31 AM with the pick left to him (another seed, or the premise asked of the seeds that
+      reach the fight).
+- THE WHOLE npm test on f48716a0: NOT RUN (the lead's ruling of 3:31 AM).
+- A WHOLE RUN BEFORE THE RULING, ALONE, on 4a6bf27d (the same code over trial/t50 b3531f06, before main
+  landed): 2:00:58 to 3:25:04 AM MT, 1,587 files: 1,575 passed, 12 failed; 26,424 passed, 38 failed; build
+  exit 0. Its reds read: 30 of the trial head's stored rides and riders' table (another data set there:
+  players-ride 19, ride-list 4, words-made 4, marks-under-rider 2, bots/table-data 1; all recorded anew on
+  main since); lane-ride 2 (above); tests/ui/binders/results-line-row.test.ts 1 ("at the Clear: expected null
+  not to be null"), RED ON THE BASE b3531f06 TOO (run alone there, 3:27 AM), not of this rev;
+  tests/world/bodies/outline-judge.test.ts 1 ("baked after the judge's run; run the judge again"), not mine;
+  four TIME-LIMIT reds, NOT run again alone (no time before the cut): tests/sim/rider/field-zoom-ride.test.ts
+  (b) 240,000 ms, tests/world/marks/role-lanes.test.ts 240,000 ms, tests/world/bodies/big/flash.test.ts
+  180,000 ms, tests/world/kit/ui_kit.offered.test.ts 60,000 ms. Two earlier whole runs were stopped by me and
+  thrown away when the contract's shas came: 1:35:30 to 1:45:34 AM on 2ed8d90e, 1:48:13 to 1:58:20 AM on
+  7fac0bc3.
+- BEFORE main moved, on a264bfb1 with trial/t50 merged uncommitted (0.75 in the data): my rows 199 files,
+  199 passed, 5,695 tests passed, 1 skipped (1:24:12 to 1:34:01 AM). On 24f53372 over the old main with 0.75
+  LAID (committed nowhere, put back): 197 files, 185 passed, 12 failed: the eleven of the T50 report and the
+  mapper's glamour.test.ts line, cured since by his 777bfc50.
+- walls-ride on the trial head b3531f06 itself (the lead's row of 12:54 AM): 5 of 5, the stored clause
+  "REFUSED as a ride of another data set, NOT JUDGED" (12:56 to 12:58 AM). No sha of mine was owed: the file
+  is the riders builder's.
+- Disk free: 4.0 GB.
+
+PICKS: 182 in 24 files of mine under src. NEW: 2 (src/sim/enemies/index.ts riderLine; src/sim/director/index.ts
+heading: a rider who moves gives his velocity, one who stands the way forward; to undo, one term each).
+
+NOT DONE:
+- The stored rides and the seed of lane-ride (above): their owner's, in this round.
+- The four time-limit reds of the whole run on 4a6bf27d: not run again alone.
+- No test of rule 6 at a closer view: neither reader reads the view; the two new files lay the view of 1 by
+  name and were run as the data stands (0.75) and green.
+- Hazard.mouth and Hazard.flown on my shots; the Sprint bodies of lands 2 to 8; the older open rows below.
+
 ## Dec 6, 2026, 12:35 AM MT. D T50, the word chevrons on an elite's Cut-in lane; main 054cb0ea and contract f9681fcd merged (agent/enemies-t50)
 
 THE HAND-IN is the child (this report alone) of 0e971e348a6443798710a8d5c47d506ec912462c. It holds, by merges
