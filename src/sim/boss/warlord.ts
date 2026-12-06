@@ -1060,6 +1060,38 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
+   * T51, how the standard stands, in the contract's word (src/sim/contract/types.ts, Enemy.stand, PartStand;
+   * the lead's ruling of Dec 6, 2026, 12:27 AM MT; LA1-borderland-keep.md l.133 "the standard (its own
+   * layer, planted or carried)", l.148, l.149): the role made the part and writes its `facing`, so it
+   * writes this beside it, from its own bag: 'lie' while the bag says toppled; else 'planted' while its
+   * foot is in the ground; else 'held', in the Warlord's hands (the Roar and the Muster Line, l.501, l.523).
+   * `since` is the tick the word changed. `until`, on a lying standard alone: through the heave (the phase
+   * `raise`) the tick the heave ends, which is the tick it stands again: the role's step of that tick ends
+   * the heave before it writes the word, so the state of the tick `until` is the first that holds it
+   * 'planted', as the contract's sentence has it; a Freeze holds the heave (role.ts, `held`) and the word
+   * is written on a held tick too, so `until` moves with the heave's end. No `until` while he runs to it,
+   * and none through a stand a signature's stagger laid it down for.
+   * PICK (LA1 l.149 names the heave alone as the time it lies before it "stands again"; the contract's
+   * "Absent while its boss runs to it ... given through the heave"): a standard a stagger laid down (a
+   * land's signature, WarlordSeams.staggers, `toppled`) lies with no `until`: no heave raises it, it stands
+   * again where the stand ends. To undo: the stand's end is told there.
+   * A body that leaves the field (the Warlord died, the signature gives the standard up, another module
+   * removed it) keeps the word it had and loses its `until`: nothing raises it.
+   */
+  function sayStand(state: State, own: WarlordOwn, part: Enemy): void {
+    const tick = state.clock.tick;
+    const how = own.toppled ? 'lie' : own.planted ? 'planted' : 'held';
+    if (part.stand?.how !== how) part.stand = { how, since: tick };
+    if (how === 'lie' && own.phase === 'raise' && own.until > tick) part.stand.until = own.until;
+    else delete part.stand.until;
+  }
+
+  /** T51: a standard's body that leaves the field says no tick it stands again (`sayStand`). */
+  function standLeft(part: Enemy | undefined): void {
+    if (part?.stand) delete part.stand.until;
+  }
+
+  /**
    * The standard as a target (a land's signature, WarlordSeams.standard): its body is made the tick the
    * standard is first planted, stands at the pole's foot while it is planted and with the Warlord while it
    * is held up, and is a target while it is planted and stands. What its health lost since the last look
@@ -1086,6 +1118,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const spec = asked !== null && asked.full > 0 ? asked : null;
     let part = own.standard < 0 ? undefined : enemyById(state, own.standard);
     if (!spec) {
+      standLeft(part);
       if (part) fadePart(state, ctx, part);
       own.standard = -1;
       return;
@@ -1098,7 +1131,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         if (own.planted && !own.toppled && own.phase !== 'beat' && spec.takes) {
           own.standardHp = hp;
           const fall = seams?.struck?.(state, ctx, fight, body, dealt, hp) ?? null;
-          if (fall) topple(state, ctx, fight, fall.openS);
+          if (fall) {
+            topple(state, ctx, fight, fall.openS);
+            // T51: it lies from this tick, the hit's own (Enemy.stand).
+            sayStand(state, own, part);
+          }
         } else {
           part.hp = own.standardHp;
         }
@@ -1107,6 +1144,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     if (!place) return;
     const up = own.planted && !own.toppled && own.phase !== 'start';
     if (!part || part.gone) {
+      standLeft(part);
       if (!up) return;
       /**
        * PICK (BALANCE-build.md l.124 names what a Powder Keg does to an ordinary enemy and to "an elite, a
@@ -1152,6 +1190,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       part.facing = { x: way.x + 0, y: way.y + 0 };
     }
     part.ai['stands'] = stands;
+    // T51: how it stands, beside its way (Enemy.stand).
+    sayStand(state, own, part);
     // Planted, it stands at the pole's foot; held up (the Roar, the Muster Line), it is in the Warlord's hands.
     const at = own.planted ? own.banner : body.pos;
     part.prev.x = part.pos.x;
@@ -1566,6 +1606,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     died(state, ctx, fight) {
       const own = warlordOwn(fight);
       const part = own.standard < 0 ? undefined : enemyById(state, own.standard);
+      standLeft(part);
       if (part) fadePart(state, ctx, part);
       own.standard = -1;
       const clapper = own.clapper < 0 ? undefined : enemyById(state, own.clapper);
