@@ -1123,7 +1123,7 @@ export type HazardShape = AnyShape | HoledShape;
  * take the two words out; their maker writes 'cone' and 'ring' again.
  * PICK (the place in the list): the sweep's three right behind 'sweep.against' and 'cone.front' behind
  * them, the cone's kin together; 'ring.front' right behind 'ring'. No reader of src reads a word's place.
- * WRITER of 'sweep.beam': none yet (`kind: 'sweep.beam'`).
+ * WRITER of 'sweep.beam': `kind: 'sweep.beam'` in src/sim/boss/lords/sovereign.ts.
  * WRITER of 'sweep.head': `kind: 'sweep.head'` in src/sim/boss/lords/monarch.ts.
  * WRITER of 'sweep.against.head': none yet (`kind: 'sweep.against.head'`).
  * WRITER of 'cone.front': `kind: 'cone.front'` in src/sim/boss/lords/baron.ts, src/sim/boss/lords/sovereign.ts, src/sim/boss/lords/monarch.ts, src/sim/boss/lords/queen.ts.
