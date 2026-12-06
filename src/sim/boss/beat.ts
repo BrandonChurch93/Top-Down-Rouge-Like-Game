@@ -15,7 +15,7 @@
 //
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, EnemyHit, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, EnemyHit, Hazard, State, Tick, Vec } from '../contract/index';
 import { dist, flownPart, footingOf, freeSpot, holdInRing, isTick, leadingBand, lingering, rideToward, setOpen, stepToward, tellEntryMarks, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
@@ -728,6 +728,45 @@ export function beats(host: BeatHost) {
     return 'from' in travels ? [travels] : travels;
   }
 
+  /**
+   * One mark of ground on a tick of its clock (`pre`, first thing on every tick; and `layGround`, for a
+   * travelling mark laid live at once): spent at its end, live from its tell's end, and a mark that travels
+   * laid as the piece of its lane of this tick.
+   */
+  function keepGround(ctx: Ctx, h: Hazard, g: BeatsOwn['ground'][number], tick: Tick): void {
+    if (tick >= g.endAt) h.phase = 'spent';
+    else if (tick >= g.liveAt && h.phase === 'tell') h.phase = 'live';
+    if (g.travel?.shot === true && h.phase === 'live') {
+      // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): a mark sent along its lane as a
+      // shot (Ground.travels, `as: 'shot'`) is a travelling shot, and the beats are its maker: its mouth
+      // is its lane's first point, written once, on the first tick it is laid as a piece of its lane, as
+      // a point of the hazard's own; and the way behind it, a tick's step more on each tick it is laid
+      // again. A shot a hit has spent is laid no more and keeps both as they stood. A mark that rolls
+      // (no `as`, or 'roll') is no shot and says neither (the contract's builder's word of Dec 6, 2026,
+      // 1:41 AM MT: only a hazard laid each tick, live and once, as the capsule piece of its line owes
+      // them; a keg does not).
+      // PICK (src/sim/contract/types.ts l.1129 to 1131, "nought at the release, and its maker adds each
+      // tick's step on the tick it lays the shot again", does not say whether a tick's own step is
+      // behind the shot on that tick; game-plan/ENEMIES-bosses.md l.156): `flown` is the way to the near
+      // end of this tick's piece, `was` below, as the Runner's knives and the Marksman's bolts say it
+      // (runner.ts, `act`; marksman.ts, `clocks`); his word, the same mail: it stands. To undo: `is`.
+      // Ground laid live at once (`told`, or a tell of no length) is laid so on the tick it is laid
+      // (`layGround`): its mouth and nought there, as any release.
+      h.mouth ??= { x: g.travel.x0 + 0, y: g.travel.y0 + 0 };
+      h.flown = (g.travel.length * (tick - g.liveAt)) / Math.max(1, g.endAt - g.liveAt) + 0;
+    }
+    if (g.travel && g.travel.length > 0 && h.phase === 'live') {
+      // It hurts where it is on this tick (l.155, l.156), nothing of it past either end of its lane.
+      const t = g.travel;
+      const span = Math.max(1, g.endAt - g.liveAt);
+      const was = (t.length * (tick - g.liveAt)) / span;
+      const is = (t.length * Math.min(span, tick - g.liveAt + 1)) / span;
+      h.shape = t.shot
+        ? flownPart(t, t.wideL, was, is)
+        : leadingBand(t, t.wideL, Math.min(ctx.data.number('boss_leading_edge_L'), t.length), is);
+    }
+  }
+
   /** Ground is laid beside the loop: its hazards' ids and clock, or null when none is laid. */
   function layGround(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground): { ids: number[]; liveAt: Tick; endAt: Tick } | null {
     const own = host.bag(fight);
@@ -769,7 +808,16 @@ export function beats(host: BeatHost) {
     });
     laid.forEach((h, nth) => {
       const travel = travelOf(nth);
-      own.ground.push(travel ? { id: h.id, liveAt, endAt, travel } : { id: h.id, liveAt, endAt });
+      const kept = travel ? { id: h.id, liveAt, endAt, travel } : { id: h.id, liveAt, endAt };
+      own.ground.push(kept);
+      // A travelling mark laid live at once (`told`, or a tell of no length): this tick is the first of its
+      // life, and `pre` of this tick is past. It is laid now as the first piece of its lane, live, a shot
+      // with its mouth and nought (l.155, l.156: "it hurts only where it is on the tick"), not as its whole
+      // lane for a tick with the first step never laid. No built signature lays such ground today.
+      // PICK (no line of the plan): a mark of the same ground that does not travel keeps its tick: laid
+      // with a tell of no length it is 'tell' on this tick and live on the next, as before. To undo: every
+      // mark of ground whose tell is over on the tick it is laid is laid live.
+      if (travel && tick >= liveAt) keepGround(ctx, h, kept, tick);
     });
     return { ids: laid.map((h) => h.id), liveAt, endAt };
   }
@@ -798,39 +846,7 @@ export function beats(host: BeatHost) {
       for (const g of own.ground) {
         const h = state.hazards.find((x) => x.id === g.id);
         if (!h) continue;
-        if (tick >= g.endAt) h.phase = 'spent';
-        else if (tick >= g.liveAt && h.phase === 'tell') h.phase = 'live';
-        if (g.travel?.shot === true && h.phase === 'live') {
-          // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): a mark sent along its lane as a
-          // shot (Ground.travels, `as: 'shot'`) is a travelling shot, and the beats are its maker: its mouth
-          // is its lane's first point, written once, on the first tick it is laid as a piece of its lane, as
-          // a point of the hazard's own; and the way behind it, a tick's step more on each tick it is laid
-          // again. A shot a hit has spent is laid no more and keeps both as they stood. A mark that rolls
-          // (no `as`, or 'roll') is no shot and says neither (the contract's builder's word of Dec 6, 2026,
-          // 1:41 AM MT: only a hazard laid each tick, live and once, as the capsule piece of its line owes
-          // them; a keg does not).
-          // PICK (src/sim/contract/types.ts l.1129 to 1131, "nought at the release, and its maker adds each
-          // tick's step on the tick it lays the shot again", does not say whether a tick's own step is
-          // behind the shot on that tick; game-plan/ENEMIES-bosses.md l.156): `flown` is the way to the near
-          // end of this tick's piece, `was` below, as the Runner's knives and the Marksman's bolts say it
-          // (runner.ts, `act`; marksman.ts, `clocks`); his word, the same mail: it stands. To undo: `is`.
-          // PICK (no line of the plan; no signature asks it today): ground laid live at once (`told`, or a
-          // tell of no length) is first laid as a piece on the tick after, a step along its lane: its mouth
-          // is written then, and its flown is that step, so that mouth and flown give the piece's near end.
-          // To undo: `layGround` writes the mouth and nought on the tick it lays such a shot.
-          h.mouth ??= { x: g.travel.x0 + 0, y: g.travel.y0 + 0 };
-          h.flown = (g.travel.length * (tick - g.liveAt)) / Math.max(1, g.endAt - g.liveAt) + 0;
-        }
-        if (g.travel && g.travel.length > 0 && h.phase === 'live') {
-          // It hurts where it is on this tick (l.155, l.156), nothing of it past either end of its lane.
-          const t = g.travel;
-          const span = Math.max(1, g.endAt - g.liveAt);
-          const was = (t.length * (tick - g.liveAt)) / span;
-          const is = (t.length * Math.min(span, tick - g.liveAt + 1)) / span;
-          h.shape = t.shot
-            ? flownPart(t, t.wideL, was, is)
-            : leadingBand(t, t.wideL, Math.min(ctx.data.number('boss_leading_edge_L'), t.length), is);
-        }
+        keepGround(ctx, h, g, tick);
       }
       if (own.ground.some((g) => tick >= g.endAt)) own.ground = own.ground.filter((g) => tick < g.endAt);
     },

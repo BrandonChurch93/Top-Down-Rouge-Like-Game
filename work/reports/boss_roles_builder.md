@@ -97,7 +97,8 @@ strike to the tick the helpers step in, and go on the tick a hit, a `BeatEnd`, a
 the beat, with no helper. A beat that leaves the word out tells no mark, as before: its land's card must say
 so by name. On a role without `entryPoints` (the Bombardier, the Runner, the Marksman, the Warlord today)
 the beat names its places in `at`, or the beat throws on its first tick. The signature writes the one word
-and never the key. The Bombardier's own loop-start helpers write no key (asked of the lead, 2:23 AM MT).
+and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
+write no key (the lead's ruling of 2:37 AM MT).
 
 ## J2b: THE OPEN ROWS OF ROWS 2 AND 3 (kept by name; the lead's word of Dec 6, 2026, 2:12 AM MT; written 2:13 AM MT)
 
@@ -133,16 +134,13 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   takes it off at the fight's end (`index.ts`, clearMade, J's 948f885c: in main, NOT in this base). The
   Skylord's `died` deletes it (MEASURED, clause 3); the Warlord's will with its part; the other three roles
   have no `died` line for it and no caller. NOT TESTED on them. The first caller owes the red test.
-- **OPEN, NOT MINE TO RULE: LAND 5's RUNNER BRINGS TWO HELPERS BY A BEAT WITH NO MARK ASKED**
-  (`src/sim/boss/runner-la5.ts` l.111, Cut Loose: `helpers` with `at`, the sled's two sides, and no `marks`;
-  STATED by a search of `src/sim/boss` for `helpers:`, the only caller beside `skylord-la5.ts` l.118). The
-  ruling's general rule touches it unless the card says by name that it does not
-  (`boss-cards/LA5-frostpeak-pass.md` l.244: "the Snow Stalkers break free as the fight's 2 helpers"). My
-  pick, said and not built on: it stays without the word, the two were in sight in the traces and the beat's
-  neutral ring at the harness is their tell; they do not enter. If the lead rules the other way it is one
-  word in that file (its `at` stands, the Runner needs no `entryPoints`). Mailed to the lead with the hand-in.
-- **OPEN: THE BOMBARDIER'S LOOP-START HELPERS AND THE RULING OF 2:19 AM MT.** Asked of the lead at 2:23 AM MT
-  with the pick "they stay as the plan says, no mark" (l.362, l.107); no answer yet. Built: no mark.
+- **CLOSED BY THE LEAD'S RULING OF 2:37 AM MT: LAND 5's RUNNER'S CUT LOOSE** (`src/sim/boss/runner-la5.ts`
+  l.111, two Snow Stalkers by a beat with `at` and no `marks`): "they stay as they are, no mark: they were in
+  sight in the traces and the 0.9 s release ring is their tell." Nothing built; the ruling stands in
+  `role.ts` over `tellEntryMarks`.
+- **CLOSED BY THE SAME RULING: THE BOMBARDIER'S LOOP-START HELPERS**: "no mark and no key: the plan names
+  their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
+  Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
 ## J2b: A BEAT TELLS ITS HELPERS' ENTRY MARKS, `Beat.helpers.marks` (Dec 6, 2026, 2:35 AM MT)
 

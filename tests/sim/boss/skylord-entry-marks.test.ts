@@ -20,6 +20,14 @@
 // the same; the tick it ends is ahead of the tick the state holds (the contract's T50 sentence: "the state
 // of the tick `endAt` is the first without the key"); and the key never strays (entryMarksStray).
 //
+// A BEAT THAT TELLS ITS HELPERS' MARKS (the lead's ruling of Dec 6, 2026, 2:19 AM MT; src/sim/boss/beat.ts,
+// Beat.helpers.marks; tests/sim/boss/beat-helpers-marks.test.ts holds the beats' word itself): while the
+// bag's phase is 'beat' and its beat has told helpers still to come, in its tell or its strike, the key is
+// OWED and is the beat's: the points the bag keeps for those helpers, from the beat's first tick, with the
+// tick its tell ends and the tick its strike ends. `read` holds that too, so that a land's signature that
+// asks the word (SIGNS A's mail of 2:52 AM MT: land 5's Frost Breath, over this seat's word) rides clause 5
+// green, and a key anywhere else is still a stray. A beat whose helpers are not told owes none, as before.
+//
 // One clause, one test:
 //   1. the plain kit, both forms, through whole loops: the above on every tick; the key is written on the
 //      tick the call's tell starts and is gone on the tick the tell ends, the tick the Fliers step in at the
@@ -29,7 +37,8 @@
 //   3. a call the way-out check refuses (the plain attack is played in its place, l.144) writes no key;
 //   4. the key's marks are a copy: a reader that changes them changes nothing of the bag's, and the Fliers
 //      enter where the role laid its marks;
-//   5. in every land and form with the built signatures: the same held on every tick, and calls were told.
+//   5. in every land and form with the built signatures: the same held on every tick, and calls were told;
+//      a beat that tells its helpers' marks carries the key through its tell and its strike, and no other.
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
@@ -67,8 +76,14 @@ const telling = (f: F): boolean => own(f).phase === 'tell' && own(f).attack === 
 const copyOf = (marks: readonly Vec[]): Vec[] => marks.map((p) => ({ x: p.x, y: p.y }));
 
 /** What the watch keeps of a ride: the calls told, and of the call under way its points, its ticks and the helpers asked before it. */
-interface Watch { calls: number; ended: number; came: number; told: boolean; at: Vec[]; from: number; liveAt: number; helpers: number }
-const watchOf = (f: F): Watch => ({ calls: 0, ended: 0, came: 0, told: false, at: [], from: -1, liveAt: -1, helpers: f.calls.helpers.length });
+interface Watch { calls: number; ended: number; came: number; told: boolean; at: Vec[]; from: number; liveAt: number; helpers: number; beats: number; beat: boolean }
+const watchOf = (f: F): Watch => ({ calls: 0, ended: 0, came: 0, told: false, at: [], from: -1, liveAt: -1, helpers: f.calls.helpers.length, beats: 0, beat: false });
+/** The beat under way whose told helpers are still to come, in its tell or its strike (the header), or null. */
+const beatTold = (f: F) => {
+  const bag = own(f);
+  const it = bag.phase === 'beat' ? bag.inter : null;
+  return it && it.helpers && it.helpers.told === true && (it.part === 'tell' || it.part === 'strike') ? it : null;
+};
 
 /** One tick's reading, after the role's move: the header's words. */
 function read(f: F, w: Watch): void {
@@ -107,9 +122,37 @@ function read(f: F, w: Watch): void {
       expect(told.liveAt).toBe(w.liveAt);
     }
     w.told = true;
+    w.beat = false;
     return;
   }
-  // No call is told: the key is absent, not empty and not null.
+  const beat = beatTold(f);
+  if (beat) {
+    // A beat that tells its helpers' marks: the key is the beat's, the points its bag keeps for the helpers.
+    expect(key, `the key through a beat's ${beat.part} with told helpers, tick ${now} (the beat ${beat.name} began at ${beat.began})`).not.toBeNull();
+    const told = key!;
+    const at = beat.helpers!.at!;
+    expect(told.marks.length).toBeGreaterThan(0);
+    expect(told.marks).toEqual(at);
+    expect(told.marks).not.toBe(at);
+    told.marks.forEach((p, k) => expect(p).not.toBe(at[k]));
+    expect(JSON.parse(JSON.stringify(told))).toStrictEqual(told);
+    // The beat's ticks: its first, its tell's end, its strike's end; the end is ahead of this state's tick.
+    expect(told.from).toBe(beat.began);
+    expect(told.liveAt).toBe(beat.part === 'tell' ? bag.until : bag.from);
+    if (beat.part === 'strike') expect(told.endAt).toBe(bag.until);
+    expect(told.endAt).toBeGreaterThanOrEqual(told.liveAt);
+    expect(told.endAt).toBeGreaterThan(now);
+    // Written on the beat's first tick.
+    if (!w.beat) {
+      expect(now).toBe(told.from);
+      w.beats += 1;
+    }
+    w.beat = true;
+    w.told = false;
+    return;
+  }
+  w.beat = false;
+  // No call is told and no beat tells helpers: the key is absent, not empty and not null.
   expect('entryMarks' in f.fight, `no key outside a call's tell, tick ${now} (the bag: ${bag.phase} ${bag.attack})`).toBe(false);
   expect(key).toBeNull();
   if (w.told && bag.phase === 'strike' && bag.attack === 'call') {
@@ -248,7 +291,7 @@ describe('the Skylord\'s Rookery Call tells its entry marks in the contract\'s w
         const f = built(strong, land);
         const w = ride(f, LOOPS);
         calls += w.calls;
-        rows.push(`land ${land}${strong ? ' stronger' : ''}: ${w.calls} calls told in ${LOOPS} loops, ${w.ended} ended at the tick told, ${w.came} Fliers came at the points told, ${w.at.length} points`);
+        rows.push(`land ${land}${strong ? ' stronger' : ''}: ${w.calls} calls told in ${LOOPS} loops, ${w.ended} ended at the tick told, ${w.beats} beats told their helpers' marks, ${w.came} Fliers came at the points told, ${w.at.length} points`);
       }
     }
     console.info(`skylord-entry-marks, the built signatures:\n${rows.join('\n')}`);
