@@ -3,6 +3,44 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## THE BAR'S EASED LIFT (the lead's ruling of 4:21 AM MT, Dec 6), handed in 4:53 AM MT by my clock
+
+ONE sha: 1d9475c109ed3e36a1cf37237fbf2b5d72db4df2 on agent/scene-line-wall, a child of the T51 hand-in 8539ed56 (which holds main 06f459f6 and the contract's c0122670 by merges). Between the two: the Pyre Nova ring (red 87cd53e2, cure e30760d4), then the bar (red 1ebdce45, cure 1d9475c1). Draw only: no file of the rules, the data or the contract moved.
+
+WHAT IT HOLDS
+- (a) NO LIFT for a pose under the ruling's count (20 steps): the bar keeps its place and is drawn over the weapon.
+- (b) A pose of the count or more: the bar rises an eighth a step from the pose's first step, stands its gap over him as drawn in the middle, and comes down an eighth a step to the pose's last; at its rest on the step before and the step after.
+- A HOLD of the rules (Enemy.stunUntil: a stun, a Freeze) is a pose of its own, from the first tick the scene saw it (bodies.ts, heldSinceOf: new) to the rules' own end; the same count, the same ease.
+- Nothing kept from picture to picture: SceneModel.barRise asks the body's painter, with his own item, at the whole steps about the picture's moment, within the state of his card. The hold's first tick is the one memory, written in tick() like the Freeze's.
+- kinds.ts: BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS (the ruling's two counts, once each). bar-clip.mjs's other way (barHeldDev) is left as it was.
+- THE PYRE NOVA RING (the effects painter's ask of 2:18 AM): the weapon's shape of kind `ring` of pyre_nova is an item of kind `shape`, look `pyre_nova`, listed right after the floor's own rings and before the first hazard's fill: under every mark, every body and the knight. Test: tests/scenes/level/pyre-ring-ground.test.ts.
+
+MEASURED (each alone on this machine, niced; I wrote this report's draft in /tmp beside the first, nothing of the tree)
+- `npx tsc --noEmit -p .`: 0.
+- As the data stands (0.75), tests/scenes whole and the quick list in one run, 4:36:10 to 4:46:15: 387 files passed, 6,570 tests passed, 0 failed, 3 expected fail, 53 skipped, 602.63 s. Log out/work/scene/cap/bar-ease-075.log.
+- With field_zoom_start 1.00 laid over src/data/settings.json (committed nowhere, put back, `git status` clean after), tests/scenes whole, 4:46:23 to 4:51:03: 161 files, 849 passed, 0 failed, 277.71 s.
+- `npm run build`: 0; dist 3,734 files, 140,020,471 B, 0 paths not relative, 0 outside addresses that could be loaded.
+- RED FIRST, on 1ebdce45 (`npx vitest run tests/scenes/level/bar-eases.test.ts`): 2 failed of 2: "a raise of one step under the count, tick 88: the bar keeps its place: expected 2.0216 to be close to 1.7215"; "ironclad_captain, tick 5563: a pose of 6 steps moved the bar: expected 0.2436 to be less than 1e-9". Green on 1d9475c1.
+- THE HOLD'S ROW BITES: with the hold's share set to 0 in the working tree (not committed), the demo test failed "a hold of the count, step 1 of the raise: expected 0 to be greater than 0.0997"; put back.
+- ON THE STORED RIDE la1-1-none-seed-0 (BAR_SAY=1, bar-over-body.test.ts, on the cure): the Captain (body 292), 5,075 steps read: off its rest on 141 steps, the most 15.6 px (before the cure: 290 steps, 51.9 px); in his short poses his weapon stands up to 42.5 px over the bar's lower edge, the bar drawn over it. In his first 1,021 steps (bar-eases.test.ts): 3 whole poses at the bar's rest, 2 of them short and unmoved, 1 whole spell off the rest, 26 steps long.
+- PICKS of my folders: 211 (`node tools/picks.mjs`, then `git checkout -- work/PICKS.md`); 207 at the T51 hand-in.
+- Free disk: 3,467 MB.
+
+NOT RUN / NOT DONE
+- The whole `npm test`: NOT RUN (the lead's word of 3:36 AM). The page measure: NOT RUN.
+- No clip of the eased bar was made: what it looks like in motion is UNKNOWN until one is.
+- The cost of a picture: NOT MEASURED. STATED: a body drawn clear under its bar is asked once a picture as before; one drawn up to it is asked at most 41 times (the count of steps on either side), a held one at most 82.
+- A HELD BODY ON A REAL RIDE: not seen. On the ride as stored the Boar Raider (body 672) was read for 60 steps, none of them held, his bar at its rest in all. The hold's lift is held by the demo state's test alone. My line in the T51 hand-in that he was lifted 31.7 px "while frozen" I cannot show again on this ride: read it as UNKNOWN.
+- A raise that runs across two states of a card (a raised tell into a raised strike) is two poses, each counted alone: STATED from the code, not met on the ride.
+- Still owed, in the order of 3:15 AM: the Rune Stones' two lines, WeaponShape.show, Hazard.mouth and flown; then WorldItem.part (the contract's c58e5595) and the T52 row of 3:48 AM (the measure and the one sheet).
+
+PICKS IN THIS REV
+1. "A pose" is the steps he is drawn up to the bar's rest in, one after another, within ONE state of his card (model.ts, barRise).
+2. The ease lies INSIDE the pose: the bar is at its rest on the step before he rises and the step after he comes down, so no bar moves in the first steps of a strike; it lies on the weapon for part of the pose's first and last 8 steps.
+3. A pose longer than 20 steps is asked 20 steps on either side and no farther; a taller key coming into that reach raises the bar by an eighth a step at the most.
+4. The two counts are named in kinds.ts, not read from the data: I may not write src/data. ASKED: two settings (my pick of names: `bar_lift_pose_steps`, `bar_lift_ease_steps`).
+5. Pyre Nova: the ring lies over the Level Up ring and a line's splash, is not of the capped ground layer, and the fusion's ring is not moved.
+
 ## T51 HAND-IN: rev 3 over main 06f459f6 and the contract's c0122670; the numbers cut under a screen; the bar's clip both ways (Dec 6, 2026, 4:16 AM MT by my clock)
 
 Branch `agent/scene-line-wall`, HEAD `8539ed56f590dc9f90780f55663b13df029569a7`. It holds main 06f459f606e86668a4520d2e1f8d8023a53359e4 by the merge 247ffdac and the contract's T51 head c01226708c6fbcbedde59e87f0283aa4197ed1d3 by the merge 3e78fa30 (the lead's mails of 3:29 and 3:48 AM). MANIFEST moved by the merge of main alone, not by me.
