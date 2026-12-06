@@ -72,7 +72,12 @@
       "chest_summary_one",
       "chest_war_chest",
       "chest_peak_five",
-      "chest_overflow"
+      "chest_overflow",
+      "chest_open",
+      "chest_burst",
+      "chest_lock_in",
+      "chest_peak_one",
+      "chest_peak_three"
     ],
     "evolve_fuse_choice": [
       "choice_one_evolution",

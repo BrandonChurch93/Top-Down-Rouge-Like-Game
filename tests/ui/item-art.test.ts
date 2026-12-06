@@ -134,7 +134,9 @@ describe('an item\'s picture: what the painter draws', () => {
     ask: (address) => { asked.push(address); },
   });
 
-  for (const [what, width, height] of [['taller than wide', BOX.width / 4, BOX.height / 2], ['wider than tall', BOX.width * 2, BOX.height / 2], ['the box\'s own shape', BOX.width * 2, BOX.height * 2]] as const) {
+  // Each made-up file is at least its box on one side: a file smaller than its box is drawn at its own size and
+  // fills no side (the lead's ruling of Dec 6, 2026, 2:17 AM MT; tests/ui/art-size.test.ts holds that).
+  for (const [what, width, height] of [['taller than wide', BOX.width, BOX.height * 2], ['wider than tall', BOX.width * 2, BOX.height / 2], ['the box\'s own shape', BOX.width * 2, BOX.height * 2]] as const) {
     it(`a picture ${what}: whole in the box, its shape kept, in the middle, at the item's strength`, () => {
       const asked: string[] = [];
       const painter = new paint.ScreenPainter(kitWith(new Map([[ADDRESS, picture(width, height)]]), asked));
