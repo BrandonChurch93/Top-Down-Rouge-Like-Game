@@ -803,6 +803,25 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   if (gave.length > 0) growOwnWords(elements, file, (el) => gave.includes(el));
 }
 
+/**
+ * NO BARE BAND UNDER A LIST THAT HIDES A LINE (the lead's word of Dec 6, 2026, 4:12 PM MT, the second row of
+ * reader 6: "on the computer Defeat at 150 keeps Base pay 10 under the fold with about 60 bare rows beneath the
+ * list"). The record ends a window of the gold's lines on its last whole line and leaves what is left of the
+ * room bare over the sum; the line under the fold never has the room (it would stand there). The window takes
+ * that room, down to the block of the sum under it, and its lines stand apart alike in it (`restWhole`, LR494
+ * (2)(h): "the rows grow by the same amount till the window's foot is a whole row's foot").
+ * PICK (no line gives the room between the lines and the sum where the lines scroll): none over the block of
+ * the sum, whose own top keeps its rule's room, as the record's own closest files have it.
+ */
+function linesToTheSum(home: LayoutElement[], pane: LayoutElement): void {
+  if (!kids(pane).some((k) => kids(k).some(isLine))) return;
+  const sum = home.find((k) => SUM_BLOCK.test(k.name) && k.box !== undefined && k.hidden !== true);
+  if (sum?.box === undefined || !(sum.box[X]! < rightOf(pane) - HAIR && pane.box![X]! < rightOf(sum) - HAIR)) return;
+  const bare = sum.box[Y]! - footOf(pane);
+  if (bare <= HAIR || !thingsOf(pane).some((t) => t.foot > pane.box![H]! + HAIR)) return;
+  pane.box = [pane.box![X]!, pane.box![Y]!, pane.box![W]!, pane.box![H]! + bare];
+}
+
 /** The window of the damage's rows that the hint of the first buy made shorter: the composed one, or the one layRing made of a box made shorter. */
 const ofTheDamage = (pane: LayoutElement, shorter: ReadonlySet<LayoutElement>): boolean => pane.name === ROWS_WINDOW && (shorter.has(pane) || kids(pane).some((k) => shorter.has(k)));
 
@@ -816,6 +835,8 @@ function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' |
     // it shorter"): whole rows at its start and its end on every shape, where layRing alone lets its foot show a
     // third of a row (LR494 (2)(h)). It keeps its height: no row of it is given up for a bare band.
     const damage = ofTheDamage(pane, shorter);
+    const home = homes.find((l) => l.includes(pane))!;
+    linesToTheSum(home, pane);
     if (file.shape === SIDEWAYS || damage) restWhole(pane);
     // EVERY OTHER WINDOW (the lead's word of Dec 6, 2026, 4:12 PM MT, on two rows of reader 6: "by my rule of
     // 8:50 AM (what scrolls rests on whole rows) [...] on the upright phone the fold of the scrolling list cuts
@@ -833,7 +854,7 @@ function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' |
       const cut = thingsOf(pane, true).filter((t) => t.top < pane.box![H]! - HAIR && t.foot > pane.box![H]! + HAIR);
       if (cut.length > 0) pane.box = [pane.box![X]!, pane.box![Y]!, pane.box![W]!, Math.min(...cut.map((t) => t.top))];
     }
-    fadeAtFoot(homes.find((l) => l.includes(pane))!, pane, file);
+    fadeAtFoot(home, pane, file);
   }
 }
 
