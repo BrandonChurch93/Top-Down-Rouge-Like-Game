@@ -27,7 +27,7 @@
  *  - AN EDGE MARKER STOOD FOR IT: asked by the caller of the page's own functions (src/ui/edge-marker.ts,
  *    entryChevrons for that one hazard; bossMarker), counted apart.
  */
-import type { Hazard, SimEvent, State } from '../../../src/sim/index';
+import type { AnyShape, Hazard, SimEvent, State } from '../../../src/sim/index';
 import { gapTo, partIn, warningMark } from './marks-window';
 import type { Rect } from './marks-window';
 
@@ -45,8 +45,28 @@ interface Track {
   reached: boolean;
   /** It was seen live on a step. */
   live: boolean;
+  /** The last step of its tell on which it showed a mark: the step, the mark, the window, where he stood. */
+  last: { tick: number; mark: AnyShape; win: Rect; knight: { x: number; y: number } } | null;
+  /** The step it first reached or passed him: the window, where he stood, the gap, and whether the rules' word gave it (a hit said) and not the gap. */
+  near: { win: Rect; knight: { x: number; y: number }; gap: number; byWord: boolean } | null;
   /** The gap between its shape and his body on the last step it was seen from its live step on; none before. */
   gap: number;
+  /** Its shape as last seen in the state. */
+  shape: AnyShape;
+}
+
+/** A strike that reached the knight's body with no part of its mark seen before: the steps and the ground, to be looked at. */
+export interface Unwarned {
+  tellAt: number;
+  liveAt: number;
+  /** The step it reached him, the gap then, and whether the rules' word gave it. */
+  at: number;
+  gap: number;
+  byWord: boolean;
+  knight: { x: number; y: number };
+  win: Rect;
+  /** The last step of its tell on which it showed a mark, with the mark, the window and where he stood then. */
+  last: { tick: number; mark: AnyShape; win: Rect; knight: { x: number; y: number } } | null;
 }
 
 /** What is counted of one card's hazards in one fight. */
@@ -57,6 +77,9 @@ export interface AttackSeen {
   unseenChevron: number;
   unseenBoss: number;
   unseenNeither: number;
+  /** Of the steps with no part in the window: the least gap between the mark and his body; the same of those with neither marker. Infinity where there was none. */
+  unseenGap: number;
+  neitherGap: number;
   /** Of ALL its marks' steps, in the window or out: those on which an attack-entry chevron stood for it. */
   chevronSteps: number;
   /** The steps of its tells on which no mark showed at all (none written to show, or not yet). */
@@ -80,13 +103,14 @@ export interface AttackSeen {
   /** Of those: no part of its mark in the window on any step before it struck (and those of them that reached his body); no mark shown at all; a warning shorter than the tell. */
   never: number;
   neverReached: number;
+  unwarned: Unwarned[];
   bare: number;
   short: number;
 }
 
 const newAttack = (): AttackSeen => ({
-  markSteps: 0, unseen: 0, unseenChevron: 0, unseenBoss: 0, unseenNeither: 0, chevronSteps: 0, bareSteps: 0,
-  strikes: 0, lifted: 0, reached: 0, passed: 0, tellsAll: [], toLiveAll: [], shortAll: 0, neverAll: 0, bareAll: 0, tells: [], toLive: [], toNear: [], never: 0, neverReached: 0, bare: 0, short: 0,
+  markSteps: 0, unseen: 0, unseenChevron: 0, unseenBoss: 0, unseenNeither: 0, unseenGap: Infinity, neitherGap: Infinity, chevronSteps: 0, bareSteps: 0,
+  strikes: 0, lifted: 0, reached: 0, passed: 0, tellsAll: [], toLiveAll: [], shortAll: 0, neverAll: 0, bareAll: 0, tells: [], toLive: [], toNear: [], never: 0, neverReached: 0, unwarned: [], bare: 0, short: 0,
 });
 
 export class Seen {
@@ -114,17 +138,20 @@ export class Seen {
   step(state: State, tick: number, win: Rect, events: readonly SimEvent[], chevron: (h: Hazard) => boolean, bossMarked: () => boolean): void {
     const knight = state.rider.pos;
     const here = new Set<number>();
+    const telling = new Set<number>();
     let boss: boolean | null = null;
     for (const h of state.hazards) {
       if (h.owner !== 'boss' || h.effect !== undefined) continue;
       here.add(h.id);
       let t = this.open.get(h.id);
       if (t === undefined) {
-        t = { attack: h.attack, tellAt: h.tellAt ?? tick, liveAt: h.liveAt, seenAt: -1, markSteps: 0, nearAt: -1, reached: false, live: false, gap: Infinity };
+        t = { attack: h.attack, tellAt: h.tellAt ?? tick, liveAt: h.liveAt, seenAt: -1, markSteps: 0, nearAt: -1, reached: false, live: false, gap: Infinity, last: null, near: null, shape: h.shape };
         this.open.set(h.id, t);
       }
       const a = this.of(h.attack);
+      t.shape = h.shape;
       if (h.phase === 'tell') {
+        telling.add(h.id);
         t.liveAt = h.liveAt;
         t.tellAt = h.tellAt ?? t.tellAt;
         const mark = warningMark(h, tick);
@@ -134,6 +161,7 @@ export class Seen {
         }
         t.markSteps += 1;
         a.markSteps += 1;
+        t.last = { tick, mark, win, knight: { x: knight.x, y: knight.y } };
         const entry = chevron(h);
         if (entry) a.chevronSteps += 1;
         if (partIn(mark, win)) {
@@ -144,7 +172,12 @@ export class Seen {
         boss ??= bossMarked();
         if (entry) a.unseenChevron += 1;
         if (boss) a.unseenBoss += 1;
-        if (!entry && !boss) a.unseenNeither += 1;
+        const far = gapTo(mark, knight.x, knight.y) - this.bodyR;
+        if (far < a.unseenGap) a.unseenGap = far;
+        if (!entry && !boss) {
+          a.unseenNeither += 1;
+          if (far < a.neitherGap) a.neitherGap = far;
+        }
         continue;
       }
       // Spent in its tell: no strike of its own. From its live step on: where its shape stands against his
@@ -154,19 +187,34 @@ export class Seen {
       if (h.phase !== 'live') continue;
       t.live = true;
       if (t.gap <= 0) t.reached = true;
-      if (t.nearAt < 0 && (t.gap <= 0 || (this.nearL !== null && t.gap <= this.nearL))) t.nearAt = tick;
+      if (t.nearAt < 0 && (t.gap <= 0 || (this.nearL !== null && t.gap <= this.nearL))) {
+        t.nearAt = tick;
+        t.near = { win, knight: { x: knight.x, y: knight.y }, gap: t.gap, byWord: false };
+      }
     }
     // A hit the rules said: the strike of that attack that stood nearest him, seen live or gone on this step.
+    // A mark still in its tell cannot have hit. One gone from the state on this step (a lord's row is made
+    // live, lands and is swept away within one step, while its fellow row stands live far from him) is
+    // measured where it last stood, so that the hit is not given to its fellow.
     for (const e of events) {
       if (e.type !== 'riderHit') continue;
       let hit: Track | null = null;
-      for (const t of this.open.values()) {
-        if (t.attack !== e.attack || t.liveAt > tick) continue;
-        if (hit === null || t.gap < hit.gap) hit = t;
+      let least = Infinity;
+      for (const [id, t] of this.open) {
+        if (t.attack !== e.attack || t.liveAt > tick || telling.has(id)) continue;
+        const gap = here.has(id) ? t.gap : gapTo(t.shape, knight.x, knight.y) - this.bodyR;
+        if (hit === null || gap < least) {
+          hit = t;
+          least = gap;
+        }
       }
       if (hit === null) continue;
+      hit.gap = least;
       hit.reached = true;
-      if (hit.nearAt < 0) hit.nearAt = tick;
+      if (hit.nearAt < 0) {
+        hit.nearAt = tick;
+        hit.near = { win, knight: { x: knight.x, y: knight.y }, gap: hit.gap, byWord: true };
+      }
     }
     for (const [id, t] of this.open) {
       if (here.has(id)) continue;
@@ -207,7 +255,10 @@ export class Seen {
     if (t.markSteps === 0) a.bare += 1;
     else if (!seen) {
       a.never += 1;
-      if (t.reached) a.neverReached += 1;
+      if (t.reached) {
+        a.neverReached += 1;
+        if (t.near !== null) a.unwarned.push({ tellAt: t.tellAt, liveAt: t.liveAt, at: t.nearAt, gap: t.near.gap, byWord: t.near.byWord, knight: t.near.knight, win: t.near.win, last: t.last });
+      }
     }
     if (toLive < tell) a.short += 1;
   }

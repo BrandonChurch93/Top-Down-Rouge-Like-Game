@@ -68,6 +68,9 @@ describe('whether a warning can be seen before its strike', () => {
     expect(a.unseenBoss).toBe(1);
     expect(a.unseenNeither).toBe(0);
     expect(a.chevronSteps).toBe(1);
+    // The nearest such mark: its rim 19 from his place, 18 from his body; none stood with neither marker.
+    expect(a.unseenGap).toBe(18);
+    expect(a.neitherGap).toBe(Infinity);
   });
 
   it('a strike that passes him by: counted within the near length alone, and by its first such step', () => {
@@ -109,9 +112,17 @@ describe('whether a warning can be seen before its strike', () => {
     expect(far.toLive).toEqual([0]);
     expect(far.never).toBe(1);
     expect(far.neverReached).toBe(1);
+    // It is kept to be looked at: the step it reached him by the gap, and the last step its mark showed.
+    expect(far.unwarned).toHaveLength(1);
+    expect(far.unwarned[0]!.at).toBe(3);
+    expect(far.unwarned[0]!.byWord).toBe(false);
+    expect(far.unwarned[0]!.gap).toBeLessThanOrEqual(0);
+    expect(far.unwarned[0]!.last!.tick).toBe(2);
+    expect(far.unwarned[0]!.last!.mark).toBe(OUT);
     expect(far.bare).toBe(0);
     expect(far.unseen).toBe(2);
     expect(far.unseenNeither).toBe(2);
+    expect(far.neitherGap).toBe(18);
     const bare = all.get('Bare')!;
     expect(bare.reached).toBe(1);
     expect(bare.toLive).toEqual([0]);
@@ -134,6 +145,31 @@ describe('whether a warning can be seen before its strike', () => {
     expect(bolt.reached).toBe(1);
     expect(bolt.toLive).toEqual([2]);
     expect(bolt.toNear).toEqual([2]);
+  });
+
+  it('a card of two rows: the row that landed and was swept away on its live step takes the hit, not its fellow that stands live out of sight', () => {
+    // Row 1 lies on him, in the window; row 2 far off, never in the window. On the live step row 1 is gone (it landed) and row 2 stands live.
+    const row = (id: number, shape: AnyShape, phase: Hazard['phase']): Hazard => hazard({ id, attack: 'Wall', phase, shape, liveAt: 3, tellAt: 1 });
+    const both = [row(1, disc(0), 'tell'), row(2, OUT, 'tell')];
+    const a = walk([{ hazards: both }, { hazards: both }, { hazards: [row(2, OUT, 'live')], events: [hit('Wall', 3)] }]).get('Wall')!;
+    expect(a.strikes).toBe(2);
+    expect(a.lifted).toBe(0);
+    expect(a.reached).toBe(1);
+    expect(a.passed).toBe(0);
+    expect(a.tells).toEqual([2]);
+    expect(a.toLive).toEqual([2]);
+    expect(a.toNear).toEqual([2]);
+    expect(a.never).toBe(0);
+    expect(a.neverReached).toBe(0);
+    expect(a.unwarned).toEqual([]);
+    // Of all its strikes the far row gave no warning, and is counted so apart.
+    expect(a.neverAll).toBe(1);
+    // A row still in its tell on the step of the hit cannot have landed: the hit goes to the one gone, though the other lies nearer.
+    const two = [row(1, disc(6), 'tell'), row(2, disc(0), 'tell')];
+    const b = walk([{ hazards: two }, { hazards: two }, { hazards: [row(2, disc(0), 'tell')], events: [hit('Wall', 3)] }]).get('Wall')!;
+    expect(b.strikes).toBe(1);
+    expect(b.reached).toBe(1);
+    expect(b.lifted).toBe(1);
   });
 
   it('a mark spent in its tell, the cast\'s one hit landed, is no strike though it lies on him to its end', () => {

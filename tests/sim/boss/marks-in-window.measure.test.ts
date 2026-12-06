@@ -76,9 +76,11 @@
  * him are counted); of those, in seconds, least and middle: the tell as laid in the state, his warning to the
  * step the strike is live (from the first step any part of its mark's own shape lay in the window under the
  * strip), and to the step it reached or passed him; how many gave a warning shorter than the tell, how many
- * showed no part of the mark before they struck, how many showed no mark at all. (MEASURE-UNSEEN): the steps
+ * showed no part of the mark before they struck, how many showed no mark at all. (MEASURE-UNWARNED): each
+ * strike that reached his body with no part of its mark seen before, the first UNWARNED_SHOWN of a card: its
+ * steps, where he stood, the window, and the mark on the last step it showed. (MEASURE-UNSEEN): the steps
  * its marks showed, those with no part in the window, and of those on how many an attack-entry chevron stood
- * for that one hazard, the boss's own marker stood, neither stood (and of all its marks' steps, on how many
+ * for that one hazard, the boss's own marker stood, neither stood, and how near his body the nearest such mark lay (and of all its marks' steps, on how many
  * a chevron stood for it): asked of the page's own functions
  * (src/ui/edge-marker.ts, entryChevrons and bossMarker, as src/app/game.ts lays them while the boss's block
  * shows), on the window of config/showcase.json of the judged ride's name and its composed form.
@@ -116,7 +118,7 @@ import type { WindowLayout } from '../../../src/ui/window-rule';
 import { layoutFile } from '../../app/helpers';
 import { BED_SEEDS, EveryTickRider } from '../integration/bed';
 import { Seen } from './marks-seen';
-import type { AttackSeen } from './marks-seen';
+import type { AttackSeen, Unwarned } from './marks-seen';
 import { extentOf, holds, outBy, shown, warningMark, wayOut, windowUnderStrip, within, zoomToHold } from './marks-window';
 import type { Rect } from './marks-window';
 
@@ -477,6 +479,16 @@ const PLACES = 1 + 1;
 const seconds = (ticks: number): string => (ticks / ticksOf(1)).toFixed(PLACES);
 const leastOf = (list: readonly number[]): number => list.reduce((a, b) => (b < a ? b : a), Infinity);
 const mostOf = (list: readonly number[]): number => list.reduce((a, b) => (b > a ? b : a), -Infinity);
+const farOf = (gap: number): string => (Number.isFinite(gap) ? `${gap.toFixed(PLACES)} L` : 'none');
+/** How many of a card's strikes with no warning are printed step by step: the measure's own count. */
+const UNWARNED_SHOWN = 6;
+const rect = (r: Rect): string => `x ${r.left.toFixed(PLACES)} to ${r.right.toFixed(PLACES)}, y ${r.top.toFixed(PLACES)} to ${r.bottom.toFixed(PLACES)}`;
+const spot = (p: { x: number; y: number }): string => `(${p.x.toFixed(PLACES)}, ${p.y.toFixed(PLACES)})`;
+/** A strike that reached him with no part of its mark seen before, in words. */
+function unwarnedLine(u: Unwarned): string {
+  const last = u.last === null ? 'no step of a mark' : `the last step its mark showed, tick ${u.last.tick}: the mark's rectangle ${rect(extentOf(u.last.mark))}, the window ${rect(u.last.win)}, the knight at ${spot(u.last.knight)}`;
+  return `told at tick ${u.tellAt}, live at ${u.liveAt}, reached him at ${u.at} (${u.byWord ? 'by the rules\' word of a hit' : 'by the gap'}; the gap then ${Number.isFinite(u.gap) ? `${u.gap.toFixed(PLACES + 1)} L` : 'not seen'}), the knight at ${spot(u.knight)}, the window ${rect(u.win)} | ${last}`;
+}
 /** A card's strikes that reached the knight or passed near him, in words. */
 function strikeLine(a: AttackSeen): string {
   const counted = a.tells.length;
@@ -536,7 +548,8 @@ describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of 
         console.log(`MEASURE-OUTER ${where} | ring ${c.ringR.toFixed(PLACES)} L | ${c.fit === '' ? 'no ring locked' : c.fit} | steps locked ${c.ringSteps} | the whole outer ring in the window ${c.outerInside} (${percent(c.outerInside, c.ringSteps)}; at its worst out by ${c.outerWorst.toFixed(PLACES + 1)} L) | the zoom on those steps: ${stood.length === 0 ? 'none' : `least ${leastOf(stood).toFixed(PLACES + 1)}, middle ${middleOf(stood).toFixed(PLACES + 1)}, most ${mostOf(stood).toFixed(PLACES + 1)}`} | ${would}`);
         for (const [attack, a] of c.seen.attacks) {
           console.log(`MEASURE-STRIKE ${where} | ${attack} | ${strikeLine(a)}`);
-          console.log(`MEASURE-UNSEEN ${where} | ${attack} | its marks' steps ${a.markSteps} | no part of the mark in the window ${a.unseen} (${percent(a.unseen, a.markSteps)}) | of those: an attack-entry chevron stood for it ${a.unseenChevron}, the boss's marker stood ${a.unseenBoss}, neither ${a.unseenNeither} | of all its marks' steps an attack-entry chevron stood for it on ${a.chevronSteps} | steps of its tells with no mark shown ${a.bareSteps}`);
+          for (const u of a.unwarned.slice(0, UNWARNED_SHOWN)) console.log(`MEASURE-UNWARNED ${where} | ${attack} | ${unwarnedLine(u)}`);
+          console.log(`MEASURE-UNSEEN ${where} | ${attack} | its marks' steps ${a.markSteps} | no part of the mark in the window ${a.unseen} (${percent(a.unseen, a.markSteps)}) | of those: an attack-entry chevron stood for it ${a.unseenChevron}, the boss's marker stood ${a.unseenBoss}, neither ${a.unseenNeither} | the nearest such mark to his body ${farOf(a.unseenGap)}, with neither ${farOf(a.neitherGap)} | of all its marks' steps an attack-entry chevron stood for it on ${a.chevronSteps} | steps of its tells with no mark shown ${a.bareSteps}`);
         }
         for (const [attack, t] of c.tells) {
           const outs = t.out > 0
