@@ -5,7 +5,7 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
-## KIT 63: THREE RED ROWS OF THE LAY AND THE NAMED LENGTH OF A CUT LIST'S SOFT END (written 6:14 AM MT, Dec 6, 2026); HOLDS MAIN 06f459f606e86668a4520d2e1f8d8023a53359e4; a child of KIT 62 c7aba887
+## KIT 63: THREE RED ROWS OF THE LAY AND THE NAMED LENGTH OF A CUT LIST'S SOFT END (written 6:19 AM MT by the clock, Dec 6, 2026); HOLDS MAIN 06f459f606e86668a4520d2e1f8d8023a53359e4; a child of KIT 62 c7aba887
 
 FIRST: no test of `npm test` holds the base's table; its `--check` is in the 20 checks, run on this rev (below). No picture is made or changed in this rev: the pack's commit changes kit/register.json and pack.json alone.
 
