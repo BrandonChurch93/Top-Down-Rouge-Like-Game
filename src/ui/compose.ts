@@ -1201,7 +1201,13 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         // `taken`): none of it under an icon that stands over the words; not told where the page gives no width.
         const taken = mark !== null || beside === null || options.iconWidth === undefined ? undefined
           : beside.side === 'top' ? 0 : (options.iconWidth(beside.piece, beside.h) + beside.gap) / scale;
-        const told = mark !== null ? null : linesTold(el, file, words, taken);
+        const broken = mark !== null ? null : linesTold(el, file, words, taken);
+        // A word given fewer lines than its own (clearLines: a word under it starts inside its box) is not told the
+        // breaker's lines where they are more than stand clear: the breaker counts by the element's own `lines`,
+        // and the painter draws told lines as they are told, so the lines over lay on the word below (the lead's
+        // order of Dec 5, 2026, 6:56 PM MT: SIEGE-BREAKER / OGRE in the boss warning's banner, OGRE under the kind
+        // word). Untold, the painter sets the word on its clear lines, smaller (clearLines' own note).
+        const told = broken !== null && lines < (el.lines ?? 1) && broken.length > lines ? null : broken;
         if (mark !== null) items.push(...mark);
         else items.push({
           kind: 'text', rect: room, text: words, color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
