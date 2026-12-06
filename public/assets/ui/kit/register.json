@@ -7760,7 +7760,6 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/well.art.chosen.png",
       "asked_by": [
-        "chest",
         "abandon_confirm",
         "buy_confirm",
         "codex_armoury",
@@ -7769,7 +7768,7 @@
         "outfitter",
         "stable"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "well.art.field": {
       "file": "kit/well.art.png",
@@ -7842,7 +7841,7 @@
         "outfitter",
         "store"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "well.art.field.locked": {
       "file": "kit/well.art.locked.png",

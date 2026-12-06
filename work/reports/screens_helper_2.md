@@ -6,6 +6,77 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T51 WITHOUT THE LOCK: chest_lock_in out of the carry, the kit's pack as main has it (Dec 6, 2026, 4:42 AM MT)
+
+ASKED: the lead's question of 4:16 AM MT (ef260b7b moves ONE picture, assets/ui/kit/well.art.chosen.png, 564x540,
+1,218,240 B loaded, from the hold "menus" to the base, and the round's join passes his line by 967,616 B, the
+sheets builder's sum) and his ruling of 4:21 AM MT: "(b). The move of well.art.chosen WAITS A ROUND ... YOUR
+CHILD WITHOUT chest_lock_in IS T51's HAND-IN in the place of ef260b7b: pack.json, register.json AND
+assets-src/ui-kit/BASE-TABLE.md as main has them".
+Branch `agent/screens-2-chest-nolock`, a child of ef260b7b320a3f08f0fa69917580733aaaf3210e. The sha RUN is
+6d1e04998b8b9dd3b87c4d63ba8f61834ef9e737, and its child 328a57fdb2772c7f9204b7ee2d91d76b09116663 (one held count, below);
+the head adds this report alone.
+
+WHY THE PICTURE MOVED (READ, ef260b7b and main 06f459f6): the 12 carried files of the moment chest_lock_in name
+the part `well.art.chosen` three times each (the show's fourth moment, three gold-lit tiles). The kit's rule
+(tests/world/kit/ui_kit.hold.test.ts) holds a picture a ride's screen names as `run`, so the kit's pack made on
+the join (the loan, abcd7633) moved it. NO ROAD DRAWS THE MOMENT IN A RIDE: main has no such file and
+src/ui/flow.ts l.191 shows chest_lands through the whole reveal; nothing of src/app calls the binder's
+`showMoment`. So a player saw nothing of it, on main or on ef260b7b.
+
+WHAT 6d1e0499 HOLDS over ef260b7b:
+- src/ui/layouts/CARRY.json: the line "chest_lock_in" gone; the 12 files src/ui/layouts/chest/chest_lock_in_*.json
+  removed; src/ui/layouts/MANIFEST.json by `node src/ui/carry-layouts.mjs` (48 lines less; `--check`: 1044
+  layouts, 0 copies differ, MEASURED).
+- public/assets/ui/pack.json, public/assets/ui/kit/register.json, assets-src/ui-kit/BASE-TABLE.md: each
+  `git checkout 06f459f6 -- <file>`, byte for byte main's. No loan of the kit rides in them now.
+  assets-src/ui-kit/RECIPE.md and proof_levelup_forms.py (KIT 50's forms) ride as in ef260b7b.
+- pipeline/PICTURE-MEMORY.tsv by its maker, `node src/app/doorways/picture-memory.mjs`, nothing by hand. Its
+  print: "peak 295.4 MB of 300 MB (the base 72.3 MB ...)"; "played: ipad held 113.4 MB beside its land at
+  chest/chest_lands; with the heaviest land ... 256.9 MB of the tripwire of 290 MB"; PASS.
+- tests/ui/binders/chest-show.test.ts: the lock is no part of the test's lists while no file of chest_lock_in
+  is carried, and its two cases ("the locks: one tile for each place ...", "a place that pays gold locks as any
+  does ...") are skipped by `it.skipIf`, counted as skipped by the run. They hold again with no line changed the
+  day CARRY.json names the moment.
+- NOT CHANGED: src/ui/binders/chest.ts. `PARTS.lock` still names chest_lock_in and the binder still lays tiles
+  on a file that holds them; with the moment out of the carry `showMoment('lock', ...)` names a file that is not
+  there. Nothing calls it today. The apps builder must not wire the lock before the moment is carried again.
+
+MEASURED on 6d1e0499 (Dec 6, 2026, MT):
+- `npx tsc --noEmit`: exit 0.
+- The quick list (tests/world/sheets/items, lay, pictures; tests/doorways/picture-memory, picture-forecast,
+  over-let-go; tests/world/kit): 31 files passed; 277 passed, 0 failed, 1 expected fail; 4:24:02 to 4:26:03 AM.
+- `npm run build`: exit 0.
+- `npx vitest run tests/ui tests/app`: 262 files, 261 passed, 1 FAILED; 3,499 passed, 2 FAILED, 4 expected
+  fail, 4 skipped (2 of them the lock's cases); 4:26:33 to 4:42:23 AM. Both failures are
+  tests/ui/turned-pieces.test.ts, my own held count of turned elements (3755), which counted the lock's files.
+MEASURED on 328a57fd (the count held anew: 3719; the lock's twelve files held 36, none with children):
+- tests/ui/turned-pieces.test.ts and tests/ui/turned-groups.test.ts: 2 files passed; 106 passed, 0 failed;
+  4:42:29 to 4:42:42 AM.
+- NOT RUN on 328a57fd: tsc, the build, the whole of tests/ui and tests/app, the quick list. Its one change over
+  6d1e0499 is that constant and its comment in a test file.
+- The whole `npm test`: NOT RUN (the lead's word of 3:36 AM MT).
+
+FOR T52 (the lead: "chest_lock_in comes back in T52 with the road that draws it, and with the picture's room
+found first"): (1) the composer's 36 lines, `well.art` (kit/well.art.png, 564x540, of the base for Level Up and
+Pause) under the file's own `glow_gold_soft`: 0 B, the chosen picture's gold rim lost; the carried copies are
+held by sha, so the change is the composer's. (2) the picture loaded at half size, 282x270: 304,560 B, 913,680 B
+less (my sum, STATED; no test holds it), 53,936 B short of the 967,616 B the join was over.
+
+THE KIT'S TRIM CHECK (the lead's "one thing more", READ, nothing built): kit/chest.front.open.png at 1.2486 on
+chest/chest_burst_computer is the composed file's own size of the open chest (816 px across on a window of
+3840x2160 over a cut of 653): laid at its cut the chest would be a fifth smaller there, which is seen, and its
+size is the question of ONE CHEST, ONE SIZE. kit/section.strip.iron.webp at 1.2453 on
+chest/chest_peak_three_sideways_phone_t150 is a card's ribbon, a plate as high as its words at Text 150 (66
+units; 27.5 at Text 100): laid at its cut it would be lower than its words. Neither can be laid at its cut with
+no change a player sees.
+
+MY OWN FAULT, SAID: at 4:18 AM MT, turning to the lead's question, I ran `git checkout -- .` in the tree of
+`agent/screens-2-ringrows` and threw away the uncommitted cure of ROW 4 (the ring's damage rows) and its
+reworked test. Nothing pushed or mailed was touched. Before it, MEASURED in that tree at 4:14 AM: the new test
+6 of 6 passed, tests/ui/binders 72 files, 648 passed, 4 expected fail, tsc 0. The cure's block and its patch are
+kept outside the repo (/tmp/child2) and are laid again next; the test's reworked half is written again.
+
 ### G2 ROW 2 and the cards child: the five moments of the chest's show, and no line of a chest's card set smaller (Dec 6, 2026, 4:01 AM MT)
 
 ASKED: the lead's mail of Dec 5, 8:30 PM MT, ROW 2 ("Carry the five with their binders so that the chest's show

@@ -25,8 +25,10 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * The elements of the carried files that carry a turn (G2's count of Dec 5, 2026, held here by the lead's order).
  * Counted anew by G2 on Dec 6, 2026 with the carry of the five moments of the chest's show (the lead's ROW 2 of
  * Dec 5, 8:30 PM MT; src/ui/layouts/CARRY.json): their sixty files hold 216 more, 12 of them with children.
+ * Counted anew by G2 on Dec 6, 2026 with chest_lock_in out of the carry (the lead's ruling of 4:21 AM MT): its
+ * twelve files held 36 of them (the four corner tiles of the field in nine files), none with children.
  */
-const TURNED = 3755;
+const TURNED = 3719;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 
