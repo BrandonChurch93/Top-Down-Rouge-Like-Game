@@ -1,5 +1,5 @@
 {
- "tree": "TREE: b3531f0640d31f2642c75d8a277eb87457a5992a, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: b85f95182c11fc54aad9c153692b3889e4e48008, with 3 uncommitted file(s) of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -59,7 +59,7 @@
  "bodies": {
   "body-la1-boar-raider.regular": {
    "part": "body-la1-boar-raider",
-   "edges": "19385eb824b90790018fbf7aa5fd480f659cc5289682e5e982c1c90170b11ae4",
+   "edges": "a0cacf54750905793e28f4154d279c78e2930f7b40dcf81ad67661b4d57660ec",
    "frames": [
     "body-la1-boar-raider/move-1"
    ],
@@ -135,10 +135,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 49,
+      "worst": 2.1972290526627036,
+      "atPx": [
+       790,
+       501
+      ],
+      "solid": {
+       "id": 1,
+       "class": "medium",
+       "gapL": 0.041612484835747775,
+       "still": "over-medium"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.2603457071445825,
+        "atPx": [
+         889,
+         573
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.0504435706433822,
+         "still": "over-long"
+        },
+        "places": 14,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.1972290526627036,
+        "atPx": [
+         790,
+         501
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.041612484835747775,
+         "still": "over-medium"
+        },
+        "places": 18,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2021663646372156,
+        "atPx": [
+         1743,
+         666
+        ],
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.04501178768711218,
+         "still": "over-long"
+        },
+        "places": 17,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 1.8814897248767208,
+       "under": 1,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -213,10 +274,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 43,
+      "worst": 2.0686375484273043,
+      "atPx": [
+       935,
+       806
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.028672370858369826,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0686375484273043,
+        "atPx": [
+         935,
+         806
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.028672370858369826,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.3568868418771984,
+        "atPx": [
+         847,
+         784
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.04748195703947501,
+         "still": "over-medium"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2122965655420956,
+        "atPx": [
+         972,
+         777
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.0035435886444676644,
+         "still": "over-small"
+        },
+        "places": 11,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 46,
+       "worst": 2.0239735327376054,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -291,10 +413,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 64,
+      "worst": 2.1068150403327044,
+      "atPx": [
+       243,
+       2376
+      ],
+      "solid": {
+       "id": 8,
+       "class": "medium",
+       "gapL": 0.0012267483414784524,
+       "still": "over-medium"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.23636210984238,
+        "atPx": [
+         469,
+         1344
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13931427457083415,
+         "still": "over-long"
+        },
+        "places": 32,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.1068150403327044,
+        "atPx": [
+         243,
+         2376
+        ],
+        "solid": {
+         "id": 8,
+         "class": "medium",
+         "gapL": 0.0012267483414784524,
+         "still": "over-medium"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2408862680588593,
+        "atPx": [
+         634,
+         1253
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.13972096154945804,
+         "still": "over-small"
+        },
+        "places": 9,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 62,
+       "worst": 2.0316359428224677,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -369,10 +552,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 52,
+      "worst": 2.2681609340546975,
+      "atPx": [
+       1194,
+       597
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.03576623082737221,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.3050245052669713,
+        "atPx": [
+         1253,
+         592
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.01647702146572168,
+         "still": "over-long"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.623080993548881,
+        "atPx": [
+         1072,
+         539
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.04016735386170602,
+         "still": "over-medium"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2681609340546975,
+        "atPx": [
+         1194,
+         597
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03576623082737221,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.0921385664544467,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -381,7 +625,7 @@
   },
   "body-la1-gargoyle-hound.regular": {
    "part": "body-la1-gargoyle-hound",
-   "edges": "7792ed0a5050f9fd785567896eaa209545f624e0c079c2bb40f9062ddbc20232",
+   "edges": "4c92f464269c0578807b238c00a5cfb3fd78efdb14694c1f82047bd14fe169e7",
    "frames": [
     "body-la1-gargoyle-hound/move-1"
    ],
@@ -457,10 +701,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 50,
+      "worst": 2.112234217582007,
+      "atPx": [
+       847,
+       563
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.11375194501865386,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.25283351204265,
+        "atPx": [
+         926,
+         588
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.19699941597046447,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.479931048516347,
+        "atPx": [
+         772,
+         542
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.1128940334057949,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.112234217582007,
+        "atPx": [
+         847,
+         563
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.11375194501865386,
+         "still": "over-small"
+        },
+        "places": 15,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 53,
+       "worst": 1.9821469269167502,
+       "under": 1,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -535,10 +840,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 46,
+      "worst": 2.002583344790568,
+      "atPx": [
+       1050,
+       762
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.06293538428191142,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.209184299094681,
+        "atPx": [
+         782,
+         824
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.0946334640858416,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.4260614831254257,
+        "atPx": [
+         1024,
+         868
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.13246635395771078,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.002583344790568,
+        "atPx": [
+         1050,
+         762
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.06293538428191142,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 2.1445519927110537,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -613,12 +979,87 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 68,
+      "worst": 1.9034213201494272,
+      "atPx": [
+       613,
+       1271
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.03938814993808186,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.132143029551377,
+        "atPx": [
+         481,
+         1362
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.12941017388192,
+         "still": "over-long"
+        },
+        "places": 31,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.588716605707159,
+        "atPx": [
+         620,
+         1373
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.21306606588579965,
+         "still": "over-medium"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.9034213201494272,
+        "atPx": [
+         613,
+         1271
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03938814993808186,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 1
+       }
+      },
+      "behind": {
+       "places": 66,
+       "worst": 1.858160446051902,
+       "under": 2,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 1,
+      "underAt": [
+       {
+        "atPx": [
+         613,
+         1271
+        ],
+        "p10": 1.9034213201494272,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03938814993808186,
+         "still": "over-small"
+        }
+       }
+      ]
      }
     },
     "phoneSideways": {
@@ -704,10 +1145,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 56,
+      "worst": 2.0804141347250944,
+      "atPx": [
+       1169,
+       674
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.13124863028990308,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0804141347250944,
+        "atPx": [
+         1169,
+         674
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13124863028990308,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.417938782307338,
+        "atPx": [
+         1308,
+         685
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.21439731276650553,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.0892609105824342,
+        "atPx": [
+         1142,
+         614
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.09361639897866755,
+         "still": "over-small"
+        },
+        "places": 19,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.097610032905741,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -716,7 +1218,7 @@
   },
   "body-la1-ogre-knight.regular": {
    "part": "body-la1-ogre-knight",
-   "edges": "78d1613a4b75245f06c8bbd0818b48f45f55739ebb22923ef7a3b52407afa35f",
+   "edges": "8fdbeb20a2548d2c52fc48b953947b51b5c1240bc5a5a8d6cee268124f5190e7",
    "frames": [
     "body-la1-ogre-knight/move-1"
    ],
@@ -792,10 +1294,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 54,
+      "worst": 2.226469417185952,
+      "atPx": [
+       845,
+       509
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.07142899016255992,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.308367659243987,
+        "atPx": [
+         924,
+         507
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08887457330391436,
+         "still": "over-long"
+        },
+        "places": 18,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.5613477043261956,
+        "atPx": [
+         905,
+         569
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.11469673063666416,
+         "still": "over-medium"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.226469417185952,
+        "atPx": [
+         845,
+         509
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.07142899016255992,
+         "still": "over-small"
+        },
+        "places": 20,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.4779686514096664,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -870,10 +1433,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 47,
+      "worst": 2.105111478141092,
+      "atPx": [
+       882,
+       728
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.06059104903951104,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.1604065108180146,
+        "atPx": [
+         878,
+         790
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.16679961059154488,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.673966877468521,
+        "atPx": [
+         954,
+         800
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.08474335818893758,
+         "still": "over-medium"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.105111478141092,
+        "atPx": [
+         882,
+         728
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.06059104903951104,
+         "still": "over-small"
+        },
+        "places": 12,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 49,
+       "worst": 2.5068171606496814,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -948,10 +1572,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 63,
+      "worst": 2.230397654861681,
+      "atPx": [
+       477,
+       1295
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.22847867411940634,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.230397654861681,
+        "atPx": [
+         477,
+         1295
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.22847867411940634,
+         "still": "over-long"
+        },
+        "places": 30,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.578337013311169,
+        "atPx": [
+         520,
+         1306
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.0602684985668644,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2762507942896777,
+        "atPx": [
+         386,
+         1204
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.18305346053628954,
+         "still": "over-small"
+        },
+        "places": 12,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 70,
+       "worst": 2.400915517134019,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1026,10 +1711,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 58,
+      "worst": 2.1849140057044054,
+      "atPx": [
+       1138,
+       548
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.049382986962164345,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.208303871508261,
+        "atPx": [
+         1229,
+         543
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.023678784708305575,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.5933824681575297,
+        "atPx": [
+         1144,
+         618
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.09911868424956494,
+         "still": "over-medium"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.1849140057044054,
+        "atPx": [
+         1138,
+         548
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.049382986962164345,
+         "still": "over-small"
+        },
+        "places": 21,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 60,
+       "worst": 2.231764422988055,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1038,7 +1784,7 @@
   },
   "body-la1-boar-raider-elite.elite": {
    "part": "body-la1-boar-raider-elite",
-   "edges": "1f358f1baa2ffb890826df522746f8c495d6d24c715689d89ead64c4d172d229",
+   "edges": "34772ab9b3ea9d12165a9295524db875fa75318b5941e011132231af35e6b103",
    "frames": [
     "body-la1-boar-raider-elite/move-1"
    ],
@@ -1114,10 +1860,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 57,
+      "worst": 2.247568680393865,
+      "atPx": [
+       689,
+       382
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.18728731908349655,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.247568680393865,
+        "atPx": [
+         689,
+         382
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.18728731908349655,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.2784629121753754,
+        "atPx": [
+         1048,
+         390
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.17534385919341278,
+         "still": "over-medium"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.252316034516106,
+        "atPx": [
+         988,
+         384
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.06100499818684828,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.20910609899692,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1217,10 +2024,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 49,
+      "worst": 2.015129194616963,
+      "atPx": [
+       793,
+       576
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.0021556140021635494,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0338377320313583,
+        "atPx": [
+         690,
+         638
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13593190392601945,
+         "still": "over-long"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.042463658875719,
+        "atPx": [
+         1130,
+         583
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.15503133508171335,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.015129194616963,
+        "atPx": [
+         793,
+         576
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.0021556140021635494,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 51,
+       "worst": 2.008903015569713,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1295,10 +2163,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 67,
+      "worst": 2.0650388547726934,
+      "atPx": [
+       262,
+       1116
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.14295153170909305,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0650388547726934,
+        "atPx": [
+         262,
+         1116
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.14295153170909305,
+         "still": "over-long"
+        },
+        "places": 29,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.0689102395887207,
+        "atPx": [
+         305,
+         1095
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.00615294396686072,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.0704991121634495,
+        "atPx": [
+         619,
+         1088
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.027115216094134177,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 70,
+       "worst": 2.0471278517130234,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1373,10 +2302,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 63,
+      "worst": 2.0619862299280265,
+      "atPx": [
+       1314,
+       534
+      ],
+      "solid": {
+       "id": 1,
+       "class": "medium",
+       "gapL": 0.06297320648072138,
+       "still": "over-medium"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.091276950777239,
+        "atPx": [
+         951,
+         427
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13965149114590192,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.0619862299280265,
+        "atPx": [
+         1314,
+         534
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.06297320648072138,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.0808016912003366,
+        "atPx": [
+         1051,
+         400
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.007712277412997923,
+         "still": "over-small"
+        },
+        "places": 22,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 61,
+       "worst": 2.062433597236552,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1385,7 +2375,7 @@
   },
   "body-la1-gargoyle-hound-elite.elite": {
    "part": "body-la1-gargoyle-hound-elite",
-   "edges": "2907720b8c35bd2923793c7414ae62cc04f4b3d924d4ae82c133fc589f48312b",
+   "edges": "745a17c84bfb0e35665ee6e6b62df21396eb7842e31474f42c21a0fd9d4e5ca5",
    "frames": [
     "body-la1-gargoyle-hound-elite/move-1"
    ],
@@ -1461,10 +2451,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 57,
+      "worst": 2.224339162656244,
+      "atPx": [
+       980,
+       453
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.06100499818684828,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.2710907077697917,
+        "atPx": [
+         681,
+         478
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13176434785035296,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.301344891621732,
+        "atPx": [
+         1040,
+         459
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.17534385919341278,
+         "still": "over-medium"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.224339162656244,
+        "atPx": [
+         980,
+         453
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.06100499818684828,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.222080655836582,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1539,10 +2590,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 49,
+      "worst": 2.0714860990982054,
+      "atPx": [
+       845,
+       854
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.21162910558088638,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0714860990982054,
+        "atPx": [
+         845,
+         854
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.21162910558088638,
+         "still": "over-long"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.1112390134605885,
+        "atPx": [
+         955,
+         865
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.18667989974488647,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.0882078853771957,
+        "atPx": [
+         1047,
+         660
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.047813126125127586,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 51,
+       "worst": 2.0424168549678807,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1617,10 +2729,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 71,
+      "worst": 2.0749523910206427,
+      "atPx": [
+       353,
+       1171
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.0037857692837286764,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.080029637588569,
+        "atPx": [
+         284,
+         1327
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.2437830601001054,
+         "still": "over-long"
+        },
+        "places": 33,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.1309295253480998,
+        "atPx": [
+         679,
+         1242
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.21940263203866214,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.0749523910206427,
+        "atPx": [
+         353,
+         1171
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.0037857692837286764,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 70,
+       "worst": 2.0433594662153114,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1695,10 +2868,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 63,
+      "worst": 2.064713168030173,
+      "atPx": [
+       973,
+       638
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.23828513983587749,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.064713168030173,
+        "atPx": [
+         973,
+         638
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.23828513983587749,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.1106747967096493,
+        "atPx": [
+         1368,
+         489
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.12643714069959977,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.095268991054323,
+        "atPx": [
+         1041,
+         515
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.04142557004429235,
+         "still": "over-small"
+        },
+        "places": 22,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 61,
+       "worst": 2.0592728935427393,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1707,7 +2941,7 @@
   },
   "body-la1-ogre-knight-elite.elite": {
    "part": "body-la1-ogre-knight-elite",
-   "edges": "83c0515b32b1666920aba5c230bcd6c7c49a9542487aa6480e35f9a2f6ade86a",
+   "edges": "b6f0ede1c559003985e893d32402071926c1d349815259b059c3767fdbfdd047",
    "frames": [
     "body-la1-ogre-knight-elite/move-1"
    ],
@@ -1783,10 +3017,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 57,
+      "worst": 2.250943474242757,
+      "atPx": [
+       1009,
+       470
+      ],
+      "solid": {
+       "id": 1,
+       "class": "medium",
+       "gapL": 0.16198431603455196,
+       "still": "over-medium"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.2586074365126416,
+        "atPx": [
+         677,
+         408
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13176434785035296,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.250943474242757,
+        "atPx": [
+         1009,
+         470
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.16198431603455196,
+         "still": "over-medium"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.25461386750884,
+        "atPx": [
+         976,
+         383
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.06100499818684828,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.230618881126948,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1861,10 +3156,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 49,
+      "worst": 2.100153893807904,
+      "atPx": [
+       1116,
+       615
+      ],
+      "solid": {
+       "id": 1,
+       "class": "medium",
+       "gapL": 0.18667989974488647,
+       "still": "over-medium"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.13637202583151,
+        "atPx": [
+         709,
+         703
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08979060466986828,
+         "still": "over-long"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.100153893807904,
+        "atPx": [
+         1116,
+         615
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.18667989974488647,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.106037485296164,
+        "atPx": [
+         1010,
+         674
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.11796464056394418,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 51,
+       "worst": 2.053725294295747,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -1939,10 +3295,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 67,
+      "worst": 2.0857054767850283,
+      "atPx": [
+       249,
+       1115
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.14295153170909305,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0857054767850283,
+        "atPx": [
+         249,
+         1115
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.14295153170909305,
+         "still": "over-long"
+        },
+        "places": 29,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.099530912132137,
+        "atPx": [
+         676,
+         1126
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.1523331367239545,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.115597864338757,
+        "atPx": [
+         574,
+         1183
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.08955342808754231,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 70,
+       "worst": 2.049201095796786,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -2017,10 +3434,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 63,
+      "worst": 2.0904954340496413,
+      "atPx": [
+       1262,
+       495
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.08955342808754256,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0934710693103717,
+        "atPx": [
+         938,
+         426
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13965149114590192,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.099389627148733,
+        "atPx": [
+         1333,
+         533
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.24847932111658075,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.0904954340496413,
+        "atPx": [
+         1262,
+         495
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.08955342808754256,
+         "still": "over-small"
+        },
+        "places": 22,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 61,
+       "worst": 2.0280887059953017,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -2029,7 +3507,7 @@
   },
   "body-la1-brigand-crossbowman.regular": {
    "part": "body-la1-brigand-crossbowman",
-   "edges": "f44ed962de126d80e42b37761d18f681df1e185f5f5e72f0c2f29578744db8c4",
+   "edges": "f0a0cfc36e9773c22ed5d91a3c8b41968ccc4f245201959b52f5ff638e75d832",
    "frames": [
     "body-la1-brigand-crossbowman/move-1"
    ],
@@ -2105,10 +3583,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 50,
+      "worst": 2.163753426041321,
+      "atPx": [
+       815,
+       581
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.10152865383617912,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.163753426041321,
+        "atPx": [
+         815,
+         581
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.10152865383617912,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.6675382575602256,
+        "atPx": [
+         796,
+         535
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.0221480016721493,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2401140574046945,
+        "atPx": [
+         1722,
+         646
+        ],
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.03596813363119093,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 53,
+       "worst": 2.410572254532741,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -2183,10 +3722,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 46,
+      "worst": 2.270725885345727,
+      "atPx": [
+       849,
+       720
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.12772080989212495,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.462272670239613,
+        "atPx": [
+         944,
+         782
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.05493451835906823,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.3691772012191286,
+        "atPx": [
+         823,
+         760
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.013042618857092785,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.270725885345727,
+        "atPx": [
+         849,
+         720
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.12772080989212495,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 2.5988179368035227,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -2261,10 +3861,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 66,
+      "worst": 2.2004306869811807,
+      "atPx": [
+       424,
+       1300
+      ],
+      "solid": {
+       "id": 1,
+       "class": "medium",
+       "gapL": 0.001946018734375663,
+       "still": "over-medium"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.294449989684275,
+        "atPx": [
+         413,
+         1321
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.05316982126237357,
+         "still": "over-long"
+        },
+        "places": 29,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.2004306869811807,
+        "atPx": [
+         424,
+         1300
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.001946018734375663,
+         "still": "over-medium"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.495092775458603,
+        "atPx": [
+         449,
+         1262
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.09907497964345977,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 66,
+       "worst": 2.3252032195685572,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -2339,10 +4000,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 56,
+      "worst": 2.147057756780277,
+      "atPx": [
+       2197,
+       716
+      ],
+      "solid": {
+       "id": 10,
+       "class": "small",
+       "gapL": 0.029693386190969694,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.229920862867836,
+        "atPx": [
+         1037,
+         601
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08378384232937837,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.3819416062855807,
+        "atPx": [
+         1048,
+         548
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.10157429602848568,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.147057756780277,
+        "atPx": [
+         2197,
+         716
+        ],
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.029693386190969694,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.3028015322387096,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -2351,7 +4073,7 @@
   },
   "body-la1-brigand-crossbowman-elite.elite": {
    "part": "body-la1-brigand-crossbowman-elite",
-   "edges": "ad7267f8a278f4e3ce7305fb5ae196f3a3b243ff84cad7531840bb07c3384fe4",
+   "edges": "53117f3da6776ad5c2fb02229c0e2a701892cee5e1008cb0d52ac0af44934cd2",
    "frames": [
     "body-la1-brigand-crossbowman-elite/move-1"
    ],
@@ -2427,10 +4149,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 57,
+      "worst": 2.3007603084759287,
+      "atPx": [
+       940,
+       466
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.13369318036881223,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.3232653202391846,
+        "atPx": [
+         668,
+         437
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13512939993100534,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.330746242092712,
+        "atPx": [
+         1027,
+         391
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.17534385919341278,
+         "still": "over-medium"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.3007603084759287,
+        "atPx": [
+         940,
+         466
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.13369318036881223,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.2857346393582834,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -2505,10 +4288,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 49,
+      "worst": 2.0782621459527935,
+      "atPx": [
+       665,
+       672
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.19227394702838072,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0782621459527935,
+        "atPx": [
+         665,
+         672
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.19227394702838072,
+         "still": "over-long"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.096563139145638,
+        "atPx": [
+         1105,
+         584
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.15503133508171335,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.0919291378382043,
+        "atPx": [
+         999,
+         676
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.11796464056394418,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 51,
+       "worst": 2.066081026389747,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -2583,10 +4427,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 67,
+      "worst": 2.1064229473820295,
+      "atPx": [
+       238,
+       1182
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.18813433517919073,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.1064229473820295,
+        "atPx": [
+         238,
+         1182
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.18813433517919073,
+         "still": "over-long"
+        },
+        "places": 29,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.1230285514507155,
+        "atPx": [
+         281,
+         1129
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.038137771379441895,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.1142245425113217,
+        "atPx": [
+         595,
+         1090
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.027115216094134177,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 70,
+       "worst": 2.0884845566540524,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -2661,10 +4566,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 62,
+      "worst": 2.0940519370004624,
+      "atPx": [
+       927,
+       493
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.1832309567501153,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0940519370004624,
+        "atPx": [
+         927,
+         493
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.1832309567501153,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.1250536585414332,
+        "atPx": [
+         970,
+         440
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03351685515179754,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.1201553471174024,
+        "atPx": [
+         1187,
+         530
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.05926918307985702,
+         "still": "over-small"
+        },
+        "places": 21,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 60,
+       "worst": 2.095759125562159,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -2673,7 +4639,7 @@
   },
   "body-la1-warhorn-herald.regular": {
    "part": "body-la1-warhorn-herald",
-   "edges": "8619d57fbe08bbd2e3f9c7ab00253868aee0b2a8e06003c23602554360bed169",
+   "edges": "c6bc3f9dc322df67a42cd3b39e0374f158e7bcb30f24213692e5fca6de21c937",
    "frames": [
     "body-la1-warhorn-herald/move-1"
    ],
@@ -2749,12 +4715,100 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 50,
+      "worst": 1.9167874612365572,
+      "atPx": [
+       1033,
+       449
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.021336246074992137,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.9167874612365572,
+        "atPx": [
+         1033,
+         449
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.021336246074992137,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 1
+       },
+       "medium": {
+        "worst": 2.5195422013147333,
+        "atPx": [
+         798,
+         511
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.0221480016721493,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.9978031344214409,
+        "atPx": [
+         954,
+         505
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.07071486458931331,
+         "still": "over-small"
+        },
+        "places": 15,
+        "under": 1
+       }
+      },
+      "behind": {
+       "places": 53,
+       "worst": 2.3386018362092655,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 2,
+      "underAt": [
+       {
+        "atPx": [
+         1033,
+         449
+        ],
+        "p10": 1.9167874612365572,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.021336246074992137,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         954,
+         505
+        ],
+        "p10": 1.9978031344214409,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.07071486458931331,
+         "still": "over-small"
+        }
+       }
+      ]
      }
     },
     "ipad": {
@@ -2827,12 +4881,113 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 46,
+      "worst": 1.817151622213807,
+      "atPx": [
+       1078,
+       687
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.08202787034358378,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.817151622213807,
+        "atPx": [
+         1078,
+         687
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08202787034358378,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 3
+       },
+       "medium": {
+        "worst": 2.0478976110020213,
+        "atPx": [
+         1056,
+         764
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03722195385858271,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.1806686799402106,
+        "atPx": [
+         1016,
+         724
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.06293538428191142,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 2.4712860412483284,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 3,
+      "underAt": [
+       {
+        "atPx": [
+         1078,
+         687
+        ],
+        "p10": 1.817151622213807,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08202787034358378,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         913,
+         786
+        ],
+        "p10": 1.968801102191525,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.1599460362353308,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         979,
+         753
+        ],
+        "p10": 1.992884818903689,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.17265215655694602,
+         "still": "over-long"
+        }
+       }
+      ]
      }
     },
     "phoneUpright": {
@@ -2905,12 +5060,126 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 64,
+      "worst": 1.8157793363672539,
+      "atPx": [
+       575,
+       1228
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.038919830431955155,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.8157793363672539,
+        "atPx": [
+         575,
+         1228
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.038919830431955155,
+         "still": "over-long"
+        },
+        "places": 27,
+        "under": 3
+       },
+       "medium": {
+        "worst": 2.1365454136367648,
+        "atPx": [
+         554,
+         1303
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.029684937854624283,
+         "still": "over-medium"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.952824293639427,
+        "atPx": [
+         611,
+         1201
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03938814993808186,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 1
+       }
+      },
+      "behind": {
+       "places": 66,
+       "worst": 2.438880062810812,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 4,
+      "underAt": [
+       {
+        "atPx": [
+         575,
+         1228
+        ],
+        "p10": 1.8157793363672539,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.038919830431955155,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         423,
+         119
+        ],
+        "p10": 1.8327813978782261,
+        "solid": {
+         "id": 7,
+         "class": "long",
+         "gapL": 0.12718356373228895,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         611,
+         1201
+        ],
+        "p10": 1.952824293639427,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03938814993808186,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         639,
+         1196
+        ],
+        "p10": 1.9713778467116692,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.052341051770769004,
+         "still": "over-long"
+        }
+       }
+      ]
      }
     },
     "phoneSideways": {
@@ -2983,19 +5252,146 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 56,
+      "worst": 1.8000121407495986,
+      "atPx": [
+       1268,
+       544
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.03938814993808203,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.8732360964803028,
+        "atPx": [
+         1199,
+         572
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.027111206647557295,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 3
+       },
+       "medium": {
+        "worst": 2.2420927142006404,
+        "atPx": [
+         1242,
+         615
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.032729721709246026,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.8000121407495986,
+        "atPx": [
+         1268,
+         544
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03938814993808203,
+         "still": "over-small"
+        },
+        "places": 19,
+        "under": 2
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.2582196673647297,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 5,
+      "underAt": [
+       {
+        "atPx": [
+         1268,
+         544
+        ],
+        "p10": 1.8000121407495986,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03938814993808203,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         2359,
+         751
+        ],
+        "p10": 1.8246326024250887,
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.04442317863460321,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         1199,
+         572
+        ],
+        "p10": 1.8732360964803028,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.027111206647557295,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         1327,
+         508
+        ],
+        "p10": 1.9542943558428965,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.05395364932518809,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         1263,
+         540
+        ],
+        "p10": 1.9677937378413666,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.04053242798637313,
+         "still": "over-long"
+        }
+       }
+      ]
      }
     }
    }
   },
   "body-la1-battering-rammer.regular": {
    "part": "body-la1-battering-rammer",
-   "edges": "7b76175feb05e503898c41dedbb4de32ed80029eb3dde6c77a6fb21ad537b970",
+   "edges": "0a843d7e56deb47d0059ebce3c25354ffed136386dee2fa09391e6e985e75bb0",
    "frames": [
     "body-la1-battering-rammer/move-1"
    ],
@@ -3071,10 +5467,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 49,
+      "worst": 2.007827423602294,
+      "atPx": [
+       839,
+       488
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.11375194501865386,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.1813211886075106,
+        "atPx": [
+         810,
+         540
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.10152865383617912,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.464686234972028,
+        "atPx": [
+         818,
+         521
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.02964638900955394,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.007827423602294,
+        "atPx": [
+         839,
+         488
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.11375194501865386,
+         "still": "over-small"
+        },
+        "places": 14,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 52,
+       "worst": 2.3003908936881414,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -3149,12 +5606,87 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 46,
+      "worst": 1.9789064136037224,
+      "atPx": [
+       937,
+       732
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.05493451835906823,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.9789064136037224,
+        "atPx": [
+         937,
+         732
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.05493451835906823,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 1
+       },
+       "medium": {
+        "worst": 2.4391982545551585,
+        "atPx": [
+         948,
+         776
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.031220236910902883,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.042144410068919,
+        "atPx": [
+         875,
+         703
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.10664592409308882,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 2.4582224999547986,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 1,
+      "underAt": [
+       {
+        "atPx": [
+         937,
+         732
+        ],
+        "p10": 1.9789064136037224,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.05493451835906823,
+         "still": "over-long"
+        }
+       }
+      ]
      }
     },
     "phoneUpright": {
@@ -3227,10 +5759,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 64,
+      "worst": 2.085242033941058,
+      "atPx": [
+       443,
+       1213
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.09907497964345977,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.1892497367774486,
+        "atPx": [
+         407,
+         1272
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.05316982126237357,
+         "still": "over-long"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.4364556042551304,
+        "atPx": [
+         212,
+         2368
+        ],
+        "solid": {
+         "id": 8,
+         "class": "medium",
+         "gapL": 0.10337082648605898,
+         "still": "over-medium"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.085242033941058,
+        "atPx": [
+         443,
+         1213
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.09907497964345977,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 66,
+       "worst": 2.487330487406509,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -3305,10 +5898,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 56,
+      "worst": 2.0065614642531084,
+      "atPx": [
+       2191,
+       667
+      ],
+      "solid": {
+       "id": 10,
+       "class": "small",
+       "gapL": 0.029693386190969694,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.1293202517989966,
+        "atPx": [
+         1095,
+         584
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.057614595056800465,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.4472825519786308,
+        "atPx": [
+         1234,
+         595
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.032729721709246026,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.0065614642531084,
+        "atPx": [
+         2191,
+         667
+        ],
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.029693386190969694,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.363704056348045,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -3317,7 +5971,7 @@
   },
   "body-la1-siege-sapper.regular": {
    "part": "body-la1-siege-sapper",
-   "edges": "f20b62e4da637d5029cd45738845afba87cea45f61f53250e9c0004bc3e79af3",
+   "edges": "3ff0fd6b174da997643a4c5efaa93399a2a11cb5924c28175508370ba82c5922",
    "frames": [
     "body-la1-siege-sapper/move-1"
    ],
@@ -3393,12 +6047,87 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 50,
+      "worst": 1.8224770997639257,
+      "atPx": [
+       985,
+       504
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.07071486458931331,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.468172567680996,
+        "atPx": [
+         767,
+         556
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.10638850637190167,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.838615742929346,
+        "atPx": [
+         775,
+         483
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.036171336948922383,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.8224770997639257,
+        "atPx": [
+         985,
+         504
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.07071486458931331,
+         "still": "over-small"
+        },
+        "places": 15,
+        "under": 1
+       }
+      },
+      "behind": {
+       "places": 53,
+       "worst": 2.335645457596671,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 1,
+      "underAt": [
+       {
+        "atPx": [
+         985,
+         504
+        ],
+        "p10": 1.8224770997639257,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.07071486458931331,
+         "still": "over-small"
+        }
+       }
+      ]
      }
     },
     "ipad": {
@@ -3471,10 +6200,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 46,
+      "worst": 2.264125638979886,
+      "atPx": [
+       922,
+       789
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.2190115533551028,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.3779999196134747,
+        "atPx": [
+         885,
+         818
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.0837541514496259,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.273916948442947,
+        "atPx": [
+         1127,
+         730
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.13246635395771078,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.264125638979886,
+        "atPx": [
+         922,
+         789
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.2190115533551028,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 2.3773861597228305,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -3549,10 +6339,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 66,
+      "worst": 2.15734446404191,
+      "atPx": [
+       617,
+       1232
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.03938814993808186,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.201799926440435,
+        "atPx": [
+         549,
+         1291
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.14212607391471413,
+         "still": "over-long"
+        },
+        "places": 29,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.23346858492866,
+        "atPx": [
+         546,
+         2419
+        ],
+        "solid": {
+         "id": 8,
+         "class": "medium",
+         "gapL": 0.09792028326580986,
+         "still": "over-medium"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.15734446404191,
+        "atPx": [
+         617,
+         1232
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03938814993808186,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 66,
+       "worst": 2.459995696647421,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -3627,10 +6478,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 57,
+      "worst": 2.0383872643269427,
+      "atPx": [
+       1306,
+       543
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.040554019335595375,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.133525609843651,
+        "atPx": [
+         1237,
+         603
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.14373867146913158,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.4088701589110473,
+        "atPx": [
+         1312,
+         646
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.21439731276650553,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.0383872643269427,
+        "atPx": [
+         1306,
+         543
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.040554019335595375,
+         "still": "over-small"
+        },
+        "places": 20,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.05974022589742,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -3639,7 +6551,7 @@
   },
   "body-la1-rookery-gargoyle.regular": {
    "part": "body-la1-rookery-gargoyle",
-   "edges": "9df4cb6285c58441742f5ec457ae863d537d91e5726103e2012b26e822003455",
+   "edges": "4299567aee1963ee404d9f5c028ec0bc29493079ad02266b97b27d94fd0b3249",
    "frames": [
     "body-la1-rookery-gargoyle/move-1"
    ],
@@ -3715,12 +6627,126 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 50,
+      "worst": 1.922915146886793,
+      "atPx": [
+       870,
+       506
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.18421725043677192,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.922915146886793,
+        "atPx": [
+         870,
+         506
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.18421725043677192,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 1
+       },
+       "medium": {
+        "worst": 2.069271658083551,
+        "atPx": [
+         905,
+         514
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.04451185402276454,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.9331963725598322,
+        "atPx": [
+         899,
+         481
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.18572088734432654,
+         "still": "over-small"
+        },
+        "places": 15,
+        "under": 3
+       }
+      },
+      "behind": {
+       "places": 53,
+       "worst": 2.7734620931745786,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 4,
+      "underAt": [
+       {
+        "atPx": [
+         870,
+         506
+        ],
+        "p10": 1.922915146886793,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.18421725043677192,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         899,
+         481
+        ],
+        "p10": 1.9331963725598322,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.18572088734432654,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         926,
+         481
+        ],
+        "p10": 1.9449515001857394,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.2085585313966327,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         1777,
+         652
+        ],
+        "p10": 1.979120624084886,
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.22722840192506588,
+         "still": "over-long"
+        }
+       }
+      ]
      }
     },
     "ipad": {
@@ -3793,12 +6819,139 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 46,
+      "worst": 1.8889811041343354,
+      "atPx": [
+       878,
+       723
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.0837541514496259,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.8889811041343354,
+        "atPx": [
+         878,
+         723
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.0837541514496259,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 3
+       },
+       "medium": {
+        "worst": 2.0143755836727735,
+        "atPx": [
+         889,
+         734
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.12127654625095373,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.914294069513129,
+        "atPx": [
+         981,
+         694
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.1998821864685559,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 2
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 2.6900029969984955,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 5,
+      "underAt": [
+       {
+        "atPx": [
+         878,
+         723
+        ],
+        "p10": 1.8889811041343354,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.0837541514496259,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         911,
+         723
+        ],
+        "p10": 1.8961364020456046,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.1599460362353308,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         981,
+         694
+        ],
+        "p10": 1.914294069513129,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.1998821864685559,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         1043,
+         657
+        ],
+        "p10": 1.9887431694628062,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.18619883254920308,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         1014,
+         661
+        ],
+        "p10": 1.9890965021849512,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.06293538428191142,
+         "still": "over-small"
+        }
+       }
+      ]
      }
     },
     "phoneUpright": {
@@ -3871,12 +7024,165 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 60,
+      "worst": 1.6519535286679954,
+      "atPx": [
+       638,
+       1134
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.052341051770769004,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.6519535286679954,
+        "atPx": [
+         638,
+         1134
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.052341051770769004,
+         "still": "over-long"
+        },
+        "places": 23,
+        "under": 4
+       },
+       "medium": {
+        "worst": 2.0649915090859485,
+        "atPx": [
+         457,
+         1241
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.09868610534999324,
+         "still": "over-medium"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.799604749884768,
+        "atPx": [
+         482,
+         1203
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.2048807589044188,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 3
+       }
+      },
+      "behind": {
+       "places": 66,
+       "worst": 2.4734403030389913,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 7,
+      "underAt": [
+       {
+        "atPx": [
+         638,
+         1134
+        ],
+        "p10": 1.6519535286679954,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.052341051770769004,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         482,
+         1203
+        ],
+        "p10": 1.799604749884768,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.2048807589044188,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         510,
+         1198
+        ],
+        "p10": 1.8429555363664556,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.02549860909313987,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         578,
+         1171
+        ],
+        "p10": 1.9508854172712682,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.040554019335595194,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         478,
+         1230
+        ],
+        "p10": 1.951253079775046,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.12941017388192,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         670,
+         1134
+        ],
+        "p10": 1.976405172107463,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.16959938087261328,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         546,
+         1203
+        ],
+        "p10": 1.9957634835628724,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.17926289222350777,
+         "still": "over-small"
+        }
+       }
+      ]
      }
     },
     "phoneSideways": {
@@ -3949,19 +7255,159 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 56,
+      "worst": 1.810245131096223,
+      "atPx": [
+       1166,
+       542
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.13124863028990308,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.810245131096223,
+        "atPx": [
+         1166,
+         542
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13124863028990308,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 2
+       },
+       "medium": {
+        "worst": 1.977837094323464,
+        "atPx": [
+         1241,
+         553
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.032729721709246026,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 1
+       },
+       "small": {
+        "worst": 1.9227938954493926,
+        "atPx": [
+         2358,
+         689
+        ],
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.04442317863460321,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 3
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.5177250680535885,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 6,
+      "underAt": [
+       {
+        "atPx": [
+         1166,
+         542
+        ],
+        "p10": 1.810245131096223,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13124863028990308,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         1326,
+         446
+        ],
+        "p10": 1.8195657384090689,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.05395364932518809,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         2358,
+         689
+        ],
+        "p10": 1.9227938954493926,
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.04442317863460321,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         1171,
+         514
+        ],
+        "p10": 1.9542026663619618,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.20000573006131725,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         2326,
+         721
+        ],
+        "p10": 1.977531099728401,
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.18234020975899384,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         1241,
+         553
+        ],
+        "p10": 1.977837094323464,
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.032729721709246026,
+         "still": "over-medium"
+        }
+       }
+      ]
      }
     }
    }
   },
   "body-la1-camp-looter.regular": {
    "part": "body-la1-camp-looter",
-   "edges": "cce8d71f3ee08543610292046c337a9b395ad3d03d80005f7a4f279bcedd839f",
+   "edges": "70bf168ae50df774eed43be086af6e0efeb3523783826157df85fb7b41fd4445",
    "frames": [
     "body-la1-camp-looter/move-1"
    ],
@@ -4037,10 +7483,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 50,
+      "worst": 2.064406483260915,
+      "atPx": [
+       1039,
+       473
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.021336246074992137,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.064406483260915,
+        "atPx": [
+         1039,
+         473
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.021336246074992137,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.7103216417531124,
+        "atPx": [
+         831,
+         562
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.02964638900955394,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.1460638529725404,
+        "atPx": [
+         852,
+         529
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.11375194501865386,
+         "still": "over-small"
+        },
+        "places": 15,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 53,
+       "worst": 2.282275436512705,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -4115,10 +7622,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 46,
+      "worst": 2.1119938415328012,
+      "atPx": [
+       887,
+       816
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.0837541514496259,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.1119938415328012,
+        "atPx": [
+         887,
+         816
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.0837541514496259,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.6768865569140137,
+        "atPx": [
+         799,
+         728
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.10431720561530979,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.187092699326784,
+        "atPx": [
+         891,
+         754
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.10664592409308882,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 2.288094726110978,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -4193,10 +7761,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 66,
+      "worst": 2.134738960189867,
+      "atPx": [
+       619,
+       1230
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.03938814993808186,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.1944729257489644,
+        "atPx": [
+         455,
+         1321
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.05408273060673334,
+         "still": "over-long"
+        },
+        "places": 29,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.420375079619626,
+        "atPx": [
+         228,
+         2385
+        ],
+        "solid": {
+         "id": 8,
+         "class": "medium",
+         "gapL": 0.032070354146082745,
+         "still": "over-medium"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.134738960189867,
+        "atPx": [
+         619,
+         1230
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03938814993808186,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 66,
+       "worst": 2.1291046664120516,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -4271,10 +7900,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 57,
+      "worst": 2.2085934832225127,
+      "atPx": [
+       1079,
+       633
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.13208540295836066,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.2085934832225127,
+        "atPx": [
+         1079,
+         633
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13208540295836066,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.5870230093638162,
+        "atPx": [
+         1058,
+         484
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.004281214509228931,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2113850163707163,
+        "atPx": [
+         1276,
+         573
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03938814993808203,
+         "still": "over-small"
+        },
+        "places": 20,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.1966421859201106,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -4283,7 +7973,7 @@
   },
   "body-la1-carrion-crow-swarm.regular": {
    "part": "body-la1-carrion-crow-swarm",
-   "edges": "300cf3dc25d593275eb550ba203af9b7c687d1dcd3689b4d52ea58e9eebde6d6",
+   "edges": "3d1845f25e71c1d6b0d4a68bd283d454310bb31c7fb8976ca786194cebcf4719",
    "frames": [
     "body-la1-carrion-crow-swarm/strike-1"
    ],
@@ -4359,12 +8049,113 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 49,
+      "worst": 1.8011427735839443,
+      "atPx": [
+       891,
+       528
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.05646799378524625,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0638947908309206,
+        "atPx": [
+         861,
+         579
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.19068138069475615,
+         "still": "over-long"
+        },
+        "places": 14,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.466932843362441,
+        "atPx": [
+         1032,
+         507
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.020407526709828015,
+         "still": "over-medium"
+        },
+        "places": 18,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.8011427735839443,
+        "atPx": [
+         891,
+         528
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.05646799378524625,
+         "still": "over-small"
+        },
+        "places": 17,
+        "under": 3
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 2.5405260103743217,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 3,
+      "underAt": [
+       {
+        "atPx": [
+         891,
+         528
+        ],
+        "p10": 1.8011427735839443,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.05646799378524625,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         918,
+         528
+        ],
+        "p10": 1.898266149033022,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.018807162508908903,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         972,
+         528
+        ],
+        "p10": 1.926406205624728,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.17565960434978464,
+         "still": "over-small"
+        }
+       }
+      ]
      }
     },
     "ipad": {
@@ -4437,12 +8228,100 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 43,
+      "worst": 1.7460536987472304,
+      "atPx": [
+       938,
+       752
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.04430468544450363,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.9588544094591231,
+        "atPx": [
+         1000,
+         748
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.04221904685062635,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 1
+       },
+       "medium": {
+        "worst": 2.6970425121408295,
+        "atPx": [
+         1110,
+         759
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.13054185757170628,
+         "still": "over-medium"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.7460536987472304,
+        "atPx": [
+         938,
+         752
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.04430468544450363,
+         "still": "over-small"
+        },
+        "places": 11,
+        "under": 1
+       }
+      },
+      "behind": {
+       "places": 46,
+       "worst": 2.5564234256841645,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 2,
+      "underAt": [
+       {
+        "atPx": [
+         938,
+         752
+        ],
+        "p10": 1.7460536987472304,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.04430468544450363,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         1000,
+         748
+        ],
+        "p10": 1.9588544094591231,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.04221904685062635,
+         "still": "over-long"
+        }
+       }
+      ]
      }
     },
     "phoneUpright": {
@@ -4515,12 +8394,126 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 62,
+      "worst": 1.8310284175742462,
+      "atPx": [
+       412,
+       114
+      ],
+      "solid": {
+       "id": 7,
+       "class": "long",
+       "gapL": 0.005802465738906603,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.8310284175742462,
+        "atPx": [
+         412,
+         114
+        ],
+        "solid": {
+         "id": 7,
+         "class": "long",
+         "gapL": 0.005802465738906603,
+         "still": "over-long"
+        },
+        "places": 30,
+        "under": 2
+       },
+       "medium": {
+        "worst": 2.4870340254271857,
+        "atPx": [
+         415,
+         1266
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.034693538958861715,
+         "still": "over-medium"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.926228414781746,
+        "atPx": [
+         633,
+         1196
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03082486282229905,
+         "still": "over-small"
+        },
+        "places": 9,
+        "under": 2
+       }
+      },
+      "behind": {
+       "places": 62,
+       "worst": 1.944964079769212,
+       "under": 1,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 4,
+      "underAt": [
+       {
+        "atPx": [
+         412,
+         114
+        ],
+        "p10": 1.8310284175742462,
+        "solid": {
+         "id": 7,
+         "class": "long",
+         "gapL": 0.005802465738906603,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         404,
+         1319
+        ],
+        "p10": 1.9257753102950286,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.18696254165808263,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         633,
+         1196
+        ],
+        "p10": 1.926228414781746,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03082486282229905,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         505,
+         1260
+        ],
+        "p10": 1.9483792919991445,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03082486282229905,
+         "still": "over-small"
+        }
+       }
+      ]
      }
     },
     "phoneSideways": {
@@ -4593,19 +8586,120 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 52,
+      "worst": 1.7271135749119213,
+      "atPx": [
+       1193,
+       572
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.03576623082737221,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.8087366862073315,
+        "atPx": [
+         1188,
+         599
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.0030558001269066154,
+         "still": "over-long"
+        },
+        "places": 17,
+        "under": 2
+       },
+       "medium": {
+        "worst": 2.5285529543799696,
+        "atPx": [
+         1071,
+         546
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.12101838507333167,
+         "still": "over-medium"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.7271135749119213,
+        "atPx": [
+         1193,
+         572
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03576623082737221,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 1
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.1008850214515706,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 3,
+      "underAt": [
+       {
+        "atPx": [
+         1193,
+         572
+        ],
+        "p10": 1.7271135749119213,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03576623082737221,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         1188,
+         599
+        ],
+        "p10": 1.8087366862073315,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.0030558001269066154,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         1092,
+         631
+        ],
+        "p10": 1.8399693884202108,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.19202494526083874,
+         "still": "over-long"
+        }
+       }
+      ]
      }
     }
    }
   },
   "enemy_la1_giant_boar_raider.giant": {
    "part": "body-la1-giant-boar-raider",
-   "edges": "8cf19ad425bb202f4f3394566e6f3bec001ed571185ccb72be79ee2492b22ed9",
+   "edges": "9393f3eb30b0845787f8979a6aa060cf110d05ac83a5663317dd2bfae73351b5",
    "frames": [
     "body-la1-giant-boar-raider/move-1"
    ],
@@ -4681,10 +8775,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 60,
+      "worst": 2.1337373824567076,
+      "atPx": [
+       832,
+       472
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.0261534376315101,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.1337373824567076,
+        "atPx": [
+         832,
+         472
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.0261534376315101,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.4010272544200397,
+        "atPx": [
+         813,
+         507
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.12091908583756478,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2575145150148983,
+        "atPx": [
+         888,
+         447
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.032922922520736315,
+         "still": "over-small"
+        },
+        "places": 19,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 64,
+       "worst": 2.258527134487605,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -4759,10 +8914,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 63,
+      "worst": 2.1944384132715293,
+      "atPx": [
+       897,
+       681
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.11235398341184201,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.1944384132715293,
+        "atPx": [
+         897,
+         681
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.11235398341184201,
+         "still": "over-long"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.344373870278315,
+        "atPx": [
+         907,
+         724
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.06628664770554343,
+         "still": "over-medium"
+        },
+        "places": 22,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.253078669794068,
+        "atPx": [
+         933,
+         651
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.007881848192806726,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.2777223665144914,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -4837,10 +9053,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 69,
+      "worst": 2.0960890977302173,
+      "atPx": [
+       430,
+       1220
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.17810735333590869,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0960890977302173,
+        "atPx": [
+         430,
+         1220
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.17810735333590869,
+         "still": "over-long"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.199315670934204,
+        "atPx": [
+         473,
+         1231
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03877183398350148,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2471653191085856,
+        "atPx": [
+         467,
+         1193
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.19058218232648041,
+         "still": "over-small"
+        },
+        "places": 17,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 84,
+       "worst": 2.3862064907169125,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -4915,10 +9192,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 71,
+      "worst": 2.0791245636991587,
+      "atPx": [
+       1119,
+       531
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.1760967853348282,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0791245636991587,
+        "atPx": [
+         1119,
+         531
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.1760967853348282,
+         "still": "over-long"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.271363874714913,
+        "atPx": [
+         1162,
+         542
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03522520442808168,
+         "still": "over-medium"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.29466447971273,
+        "atPx": [
+         1156,
+         504
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.18696829008291693,
+         "still": "over-small"
+        },
+        "places": 27,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 68,
+       "worst": 2.3343886529469513,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -4927,7 +9265,7 @@
   },
   "enemy_la1_siege_breaker_ogre.boss": {
    "part": "body-la1-siege-breaker-ogre",
-   "edges": "abbc0472094be188fb0ccfd467c543f3ab468fd7c8a65696fc683e95e9c457e1",
+   "edges": "4dc3656ee3d14c12b4ac1e59d51c4b20c1a6556915b9dc291687163de0728b2e",
    "frames": [
     "body-la1-siege-breaker-ogre/move-1"
    ],
@@ -5003,10 +9341,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 60,
+      "worst": 2.125124480973263,
+      "atPx": [
+       886,
+       454
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.039804946630644975,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.125124480973263,
+        "atPx": [
+         886,
+         454
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.039804946630644975,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.2666715063364777,
+        "atPx": [
+         840,
+         516
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.08960805828600367,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.220450083421646,
+        "atPx": [
+         888,
+         456
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.032922922520736315,
+         "still": "over-small"
+        },
+        "places": 19,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 64,
+       "worst": 2.321114943506489,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -5081,12 +9480,100 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 63,
+      "worst": 1.9053118073331194,
+      "atPx": [
+       963,
+       659
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.12590065940409864,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.9053118073331194,
+        "atPx": [
+         963,
+         659
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.12590065940409864,
+         "still": "over-long"
+        },
+        "places": 23,
+        "under": 2
+       },
+       "medium": {
+        "worst": 2.174133087861783,
+        "atPx": [
+         907,
+         735
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.06628664770554343,
+         "still": "over-medium"
+        },
+        "places": 22,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.144169165809555,
+        "atPx": [
+         867,
+         695
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.2133816307734132,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.301878248107328,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 2,
+      "underAt": [
+       {
+        "atPx": [
+         963,
+         659
+        ],
+        "p10": 1.9053118073331194,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.12590065940409864,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         930,
+         659
+        ],
+        "p10": 1.9658932284621837,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.008183021206221944,
+         "still": "over-long"
+        }
+       }
+      ]
      }
     },
     "phoneUpright": {
@@ -5159,12 +9646,87 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 69,
+      "worst": 1.9697921985811886,
+      "atPx": [
+       526,
+       1168
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.08436834034393596,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.9697921985811886,
+        "atPx": [
+         526,
+         1168
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08436834034393596,
+         "still": "over-long"
+        },
+        "places": 27,
+        "under": 1
+       },
+       "medium": {
+        "worst": 2.150127663220594,
+        "atPx": [
+         473,
+         1243
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03877183398350148,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.1297329218205516,
+        "atPx": [
+         435,
+         1205
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.1970627563563668,
+         "still": "over-small"
+        },
+        "places": 17,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 84,
+       "worst": 2.332152933316378,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 1,
+      "underAt": [
+       {
+        "atPx": [
+         526,
+         1168
+        ],
+        "p10": 1.9697921985811886,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08436834034393596,
+         "still": "over-long"
+        }
+       }
+      ]
      }
     },
     "phoneSideways": {
@@ -5237,19 +9799,107 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 71,
+      "worst": 1.9818028867712847,
+      "atPx": [
+       1215,
+       479
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.08275574278951874,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.9818028867712847,
+        "atPx": [
+         1215,
+         479
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08275574278951874,
+         "still": "over-long"
+        },
+        "places": 21,
+        "under": 2
+       },
+       "medium": {
+        "worst": 2.0501882216309393,
+        "atPx": [
+         1162,
+         554
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03522520442808168,
+         "still": "over-medium"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.083446845497023,
+        "atPx": [
+         1124,
+         516
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.1927458489608612,
+         "still": "over-small"
+        },
+        "places": 27,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 68,
+       "worst": 2.365261410867631,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 2,
+      "underAt": [
+       {
+        "atPx": [
+         1215,
+         479
+        ],
+        "p10": 1.9818028867712847,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08275574278951874,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         1151,
+         511
+        ],
+        "p10": 1.9860729239448143,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.06933452145070355,
+         "still": "over-long"
+        }
+       }
+      ]
      }
     }
    }
   },
   "enemy_la1_ironclad_captain.namedElite": {
    "part": "body-la1-ironclad-captain",
-   "edges": "1d487a712094319ddc4fba341e0a5d51d59f05c4216fd72fa38c48e33822b1f3",
+   "edges": "1d22732b6877ac9523bd8d9b203582dd828e18dcb333e2bc95d599743022c3b1",
    "frames": [
     "body-la1-ironclad-captain/move-1",
     "body-la1-ironclad-captain/rim-move-1"
@@ -5326,10 +9976,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 57,
+      "worst": 2.7445973863638833,
+      "atPx": [
+       770,
+       385
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.0047767037506522,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.7704061545549616,
+        "atPx": [
+         687,
+         437
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13512939993100534,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.7629824257324995,
+        "atPx": [
+         1046,
+         391
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.17534385919341278,
+         "still": "over-medium"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.7445973863638833,
+        "atPx": [
+         770,
+         385
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.0047767037506522,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.6999444943863313,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -5404,10 +10115,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 49,
+      "worst": 2.730870697430371,
+      "atPx": [
+       688,
+       639
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.13593190392601945,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.730870697430371,
+        "atPx": [
+         688,
+         639
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13593190392601945,
+         "still": "over-long"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.806355956623971,
+        "atPx": [
+         732,
+         617
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03792473841250907,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.7430914753741114,
+        "atPx": [
+         1055,
+         610
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.08346748285121985,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 51,
+       "worst": 2.7006523487023055,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -5482,10 +10254,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 67,
+      "worst": 2.720631311285304,
+      "atPx": [
+       292,
+       1213
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.07926847113906986,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.720631311285304,
+        "atPx": [
+         292,
+         1213
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.07926847113906986,
+         "still": "over-long"
+        },
+        "places": 29,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.8058449053379997,
+        "atPx": [
+         687,
+         1160
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.21940263203866214,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.7606805271138444,
+        "atPx": [
+         361,
+         1089
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.0037857692837286764,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 70,
+       "worst": 2.697884649368574,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -5560,10 +10393,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 63,
+      "worst": 2.7451085860625324,
+      "atPx": [
+       1113,
+       529
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.13993537974800632,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.757357510637571,
+        "atPx": [
+         981,
+         524
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.07383346148430514,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.821455142779746,
+        "atPx": [
+         992,
+         439
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03351685515179754,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.7451085860625324,
+        "atPx": [
+         1113,
+         529
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.13993537974800632,
+         "still": "over-small"
+        },
+        "places": 22,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 61,
+       "worst": 2.698098514472006,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -5572,7 +10466,7 @@
   },
   "enemy_la1_giant_gargoyle_hound.giant": {
    "part": "body-la1-giant-gargoyle-hound",
-   "edges": "d9fbded1c920a830926baa9119dc354ba67830410032a93c8b7498737daed334",
+   "edges": "e263c282f9194f375ec4eb7316b702e50875bf7675a5006eafc78bf97cd6c40e",
    "frames": [
     "body-la1-giant-gargoyle-hound/pace-1"
    ],
@@ -5648,10 +10542,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 59,
+      "worst": 2.433770180952371,
+      "atPx": [
+       739,
+       503
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.10306265430943234,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.475340118854025,
+        "atPx": [
+         872,
+         528
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.039804946630644975,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.6654653553932297,
+        "atPx": [
+         988,
+         509
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.10846353670483704,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.433770180952371,
+        "atPx": [
+         739,
+         503
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.10306265430943234,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 63,
+       "worst": 2.4707924677452113,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -5726,10 +10681,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 63,
+      "worst": 2.3271648750499563,
+      "atPx": [
+       751,
+       720
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.09385419629571388,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.3504630534078768,
+        "atPx": [
+         913,
+         750
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.008183021206221944,
+         "still": "over-long"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.591563106577624,
+        "atPx": [
+         923,
+         826
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.10765287136651533,
+         "still": "over-medium"
+        },
+        "places": 22,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.3271648750499563,
+        "atPx": [
+         751,
+         720
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.09385419629571388,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.5325416959666467,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -5804,10 +10820,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 76,
+      "worst": 2.3202888480350414,
+      "atPx": [
+       574,
+       1225
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.09778956168275092,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.3202888480350414,
+        "atPx": [
+         574,
+         1225
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.09778956168275092,
+         "still": "over-long"
+        },
+        "places": 34,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.6821159339150924,
+        "atPx": [
+         617,
+         1236
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.040542273514475445,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.3729664800912826,
+        "atPx": [
+         323,
+         1230
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.08540356921108226,
+         "still": "over-small"
+        },
+        "places": 17,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 84,
+       "worst": 2.433417118669504,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -5882,10 +10959,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 70,
+      "worst": 2.3628272410235054,
+      "atPx": [
+       1199,
+       568
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.08275574278951874,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.3628272410235054,
+        "atPx": [
+         1199,
+         568
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08275574278951874,
+         "still": "over-long"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.646007270469384,
+        "atPx": [
+         1306,
+         547
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.04172150584124401,
+         "still": "over-medium"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.3795624183107846,
+        "atPx": [
+         1268,
+         541
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.2226791313075128,
+         "still": "over-small"
+        },
+        "places": 26,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 67,
+       "worst": 2.487108858279219,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -5894,7 +11032,7 @@
   },
   "enemy_la1_giant_battering_rammer.giant": {
    "part": "body-la1-giant-battering-rammer",
-   "edges": "78d93d9b1ddd08d2410cd9750edc1ad97da927a216ef7546613ab4b733c9ce07",
+   "edges": "848d8fb84a2ef074552bd4efb36cdec919f5860724cfb3b10f1d70fd46b97dab",
    "frames": [
     "body-la1-giant-battering-rammer/move-1"
    ],
@@ -5970,10 +11108,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 60,
+      "worst": 2.3461635335147433,
+      "atPx": [
+       886,
+       443
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.039804946630644975,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.3461635335147433,
+        "atPx": [
+         886,
+         443
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.039804946630644975,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.67524062034049,
+        "atPx": [
+         813,
+         505
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.12091908583756478,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.3481186348842122,
+        "atPx": [
+         942,
+         418
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.0830174496940423,
+         "still": "over-small"
+        },
+        "places": 19,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 64,
+       "worst": 2.5966896321509356,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -6048,10 +11247,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 63,
+      "worst": 2.25342645004616,
+      "atPx": [
+       930,
+       645
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.008183021206221944,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.25342645004616,
+        "atPx": [
+         930,
+         645
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.008183021206221944,
+         "still": "over-long"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.514235002637002,
+        "atPx": [
+         841,
+         721
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.09585638507044006,
+         "still": "over-medium"
+        },
+        "places": 22,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.3372826697480256,
+        "atPx": [
+         735,
+         582
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.153887858869654,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.5749866205561296,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -6126,10 +11386,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 69,
+      "worst": 2.3958942562067946,
+      "atPx": [
+       494,
+       1185
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.18757458382669495,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.3958942562067946,
+        "atPx": [
+         494,
+         1185
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.18757458382669495,
+         "still": "over-long"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.4638626815698883,
+        "atPx": [
+         505,
+         1228
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.07786668150456116,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.421478539278263,
+        "atPx": [
+         307,
+         1094
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.14729692697552282,
+         "still": "over-small"
+        },
+        "places": 17,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 84,
+       "worst": 2.5859660644674003,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -6204,10 +11525,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 71,
+      "worst": 2.364965508532301,
+      "atPx": [
+       1092,
+       469
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.007771784181518147,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.4560756577672587,
+        "atPx": [
+         1087,
+         528
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.09807415711733003,
+         "still": "over-long"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.406068480865999,
+        "atPx": [
+         1194,
+         539
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.07498066317767944,
+         "still": "over-medium"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.364965508532301,
+        "atPx": [
+         1092,
+         469
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.007771784181518147,
+         "still": "over-small"
+        },
+        "places": 27,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 68,
+       "worst": 2.597004386365586,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -6216,7 +11598,7 @@
   },
   "enemy_la1_houndmaster.namedElite": {
    "part": "body-la1-houndmaster",
-   "edges": "97227e2f1f40d149c9d740b9e8ddabf8244676ec74cea86a4721589ca28413c7",
+   "edges": "ca624741ae17632a52c6f16e8fb92e7afd5dffd8dc432df4fc84974f7ab3866a",
    "frames": [
     "body-la1-houndmaster/move-1",
     "body-la1-houndmaster/rim-move-1"
@@ -6293,10 +11675,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 57,
+      "worst": 2.8351062721539675,
+      "atPx": [
+       915,
+       487
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.18981068179855495,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.8505507713245954,
+        "atPx": [
+         724,
+         512
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.12457823989918024,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.8704521215054526,
+        "atPx": [
+         1029,
+         385
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.17534385919341278,
+         "still": "over-medium"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.8351062721539675,
+        "atPx": [
+         915,
+         487
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.18981068179855495,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.7890601432115023,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -6371,10 +11814,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 49,
+      "worst": 2.7995958743287455,
+      "atPx": [
+       968,
+       701
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.17399754704788237,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.8476826225161824,
+        "atPx": [
+         700,
+         697
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08979060466986828,
+         "still": "over-long"
+        },
+        "places": 17,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.879495049649037,
+        "atPx": [
+         1107,
+         576
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.15503133508171335,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.7995958743287455,
+        "atPx": [
+         968,
+         701
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.17399754704788237,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 51,
+       "worst": 2.817541193350133,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -6449,10 +11953,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 67,
+      "worst": 2.824985102297698,
+      "atPx": [
+       340,
+       1113
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.036677833070199485,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.8962020002237367,
+        "atPx": [
+         239,
+         1109
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.14295153170909305,
+         "still": "over-long"
+        },
+        "places": 29,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.86454051905852,
+        "atPx": [
+         666,
+         1088
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.12270245645724277,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.824985102297698,
+        "atPx": [
+         340,
+         1113
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.036677833070199485,
+         "still": "over-small"
+        },
+        "places": 13,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 70,
+       "worst": 2.794789331317699,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -6527,10 +12092,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 62,
+      "worst": 2.828720987290364,
+      "atPx": [
+       1028,
+       425
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.04142557004429235,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.8832547126615657,
+        "atPx": [
+         960,
+         548
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.23828513983587749,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.857441918523805,
+        "atPx": [
+         1355,
+         399
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.12643714069959977,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.828720987290364,
+        "atPx": [
+         1028,
+         425
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.04142557004429235,
+         "still": "over-small"
+        },
+        "places": 21,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 60,
+       "worst": 2.8284128247520477,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -6539,7 +12165,7 @@
   },
   "enemy_la1_brigand_quarrelmaster.boss": {
    "part": "body-la1-brigand-quarrelmaster",
-   "edges": "c977ff13d8ae9352367abc36ae6f54054db434bce5b248fccd20b3ba41bc80c9",
+   "edges": "8a3a71a9024ac44386b69d772a1dec74604dea6b0695b91fe2ed48f397c7fe40",
    "frames": [
     "body-la1-brigand-quarrelmaster/move-1",
     "body-la1-brigand-quarrelmaster/bow-1"
@@ -6616,10 +12242,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 59,
+      "worst": 2.2554433366436513,
+      "atPx": [
+       704,
+       369
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.0597019906778693,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.2581740292063164,
+        "atPx": [
+         783,
+         502
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.17206452653676685,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.3310794076512784,
+        "atPx": [
+         683,
+         456
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.19383710589897193,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2554433366436513,
+        "atPx": [
+         704,
+         369
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.0597019906778693,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 63,
+       "worst": 2.5700400784357695,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -6694,12 +12381,100 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 63,
+      "worst": 1.9205902319672286,
+      "atPx": [
+       708,
+       555
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.058775713389693396,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.213394637034673,
+        "atPx": [
+         903,
+         651
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.008183021206221944,
+         "still": "over-long"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.166982247004936,
+        "atPx": [
+         748,
+         694
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.04608488293229825,
+         "still": "over-medium"
+        },
+        "places": 22,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.9205902319672286,
+        "atPx": [
+         708,
+         555
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.058775713389693396,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 2
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.447626199389018,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 2,
+      "underAt": [
+       {
+        "atPx": [
+         708,
+         555
+        ],
+        "p10": 1.9205902319672286,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.058775713389693396,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         741,
+         621
+        ],
+        "p10": 1.9323169617456513,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.09385419629571388,
+         "still": "over-small"
+        }
+       }
+      ]
      }
     },
     "phoneUpright": {
@@ -6772,12 +12547,87 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 69,
+      "worst": 1.753997528985932,
+      "atPx": [
+       312,
+       1133
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.08540356921108226,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.185153610387178,
+        "atPx": [
+         252,
+         19
+        ],
+        "solid": {
+         "id": 7,
+         "class": "long",
+         "gapL": 0.10167746856534926,
+         "still": "over-long"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.4095226788181203,
+        "atPx": [
+         478,
+         1235
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.07786668150456116,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.753997528985932,
+        "atPx": [
+         312,
+         1133
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.08540356921108226,
+         "still": "over-small"
+        },
+        "places": 17,
+        "under": 1
+       }
+      },
+      "behind": {
+       "places": 84,
+       "worst": 2.3339217399746097,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 1,
+      "underAt": [
+       {
+        "atPx": [
+         312,
+         1133
+        ],
+        "p10": 1.753997528985932,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.08540356921108226,
+         "still": "over-small"
+        }
+       }
+      ]
      }
     },
     "phoneSideways": {
@@ -6850,19 +12700,94 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
-      "under": 0,
-      "underAt": []
+      "places": 70,
+      "worst": 1.7486992622055355,
+      "atPx": [
+       1001,
+       444
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.07990855285337986,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.3848149795836013,
+        "atPx": [
+         868,
+         439
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.2001546896916046,
+         "still": "over-long"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.37822989982392,
+        "atPx": [
+         1103,
+         546
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03285650505170505,
+         "still": "over-medium"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.7486992622055355,
+        "atPx": [
+         1001,
+         444
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.07990855285337986,
+         "still": "over-small"
+        },
+        "places": 26,
+        "under": 1
+       }
+      },
+      "behind": {
+       "places": 67,
+       "worst": 2.5068749484537127,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 1,
+      "underAt": [
+       {
+        "atPx": [
+         1001,
+         444
+        ],
+        "p10": 1.7486992622055355,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.07990855285337986,
+         "still": "over-small"
+        }
+       }
+      ]
      }
     }
    }
   },
   "enemy_la1_skull_banner_warchief.boss": {
    "part": "body-la1-skull-banner-warchief",
-   "edges": "0103d6a53465faefd47f117ece2aa5b2e6c2a461ab139b996921cf34630454e5",
+   "edges": "9c6c9a7ed5084e4f1608a0367853f7c04db728666f318860043536f99b6cc8c5",
    "frames": [
     "body-la1-skull-banner-warchief/move-1"
    ],
@@ -6938,10 +12863,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 60,
+      "worst": 2.287092812395159,
+      "atPx": [
+       670,
+       452
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.11593340715751167,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.287092812395159,
+        "atPx": [
+         670,
+         452
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.11593340715751167,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.4533023263869653,
+        "atPx": [
+         867,
+         514
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.09591651106415013,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.295528612079027,
+        "atPx": [
+         753,
+         427
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.10306265430943234,
+         "still": "over-small"
+        },
+        "places": 19,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 64,
+       "worst": 2.4168278238870453,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -7016,10 +13002,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 63,
+      "worst": 2.0747681701803606,
+      "atPx": [
+       1029,
+       623
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.1394473353963568,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.0747681701803606,
+        "atPx": [
+         1029,
+         623
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.1394473353963568,
+         "still": "over-long"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.3753562481576016,
+        "atPx": [
+         907,
+         732
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.06628664770554343,
+         "still": "over-medium"
+        },
+        "places": 22,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.1463919203535706,
+        "atPx": [
+         768,
+         626
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.09385419629571388,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.311236214522151,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -7094,10 +13141,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 69,
+      "worst": 2.066877405045588,
+      "atPx": [
+       473,
+       1239
+      ],
+      "solid": {
+       "id": 1,
+       "class": "medium",
+       "gapL": 0.03877183398350148,
+       "still": "over-medium"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.166699478510391,
+        "atPx": [
+         462,
+         1196
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.07094711900512211,
+         "still": "over-long"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.066877405045588,
+        "atPx": [
+         473,
+         1239
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03877183398350148,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.136342689151037,
+        "atPx": [
+         499,
+         1201
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.2297103881957,
+         "still": "over-small"
+        },
+        "places": 17,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 84,
+       "worst": 2.303809205108685,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -7172,10 +13280,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 71,
+      "worst": 2.0874672224778257,
+      "atPx": [
+       1162,
+       550
+      ],
+      "solid": {
+       "id": 1,
+       "class": "medium",
+       "gapL": 0.03522520442808168,
+       "still": "over-medium"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.2687892821703795,
+        "atPx": [
+         1215,
+         475
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08275574278951874,
+         "still": "over-long"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.0874672224778257,
+        "atPx": [
+         1162,
+         550
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03522520442808168,
+         "still": "over-medium"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.172763895193141,
+        "atPx": [
+         1188,
+         512
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.2269021941256167,
+         "still": "over-small"
+        },
+        "places": 27,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 68,
+       "worst": 2.3046284556218946,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -7184,7 +13353,7 @@
   },
   "enemy_la1_battlement_gargoyle.boss": {
    "part": "body-la1-battlement-gargoyle",
-   "edges": "a92d2a747a531095e2786ef0eefe63a72c3b63181809fa97879ef2e258da4ed1",
+   "edges": "c8a94d4f5423cc1391c6a28e942216e7a6050a134bef09c867213c6e59383606",
    "frames": [
     "body-la1-battlement-gargoyle/block",
     "body-la1-battlement-gargoyle/move-1"
@@ -7261,10 +13430,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 60,
+      "worst": 2.703130346789241,
+      "atPx": [
+       836,
+       308
+      ],
+      "solid": {
+       "id": 1,
+       "class": "medium",
+       "gapL": 0.08960805828600367,
+       "still": "over-medium"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.8317388685498637,
+        "atPx": [
+         909,
+         246
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.15843356062670846,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.703130346789241,
+        "atPx": [
+         836,
+         308
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.08960805828600367,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.9408670526622678,
+        "atPx": [
+         830,
+         275
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.23528116505278443,
+         "still": "over-small"
+        },
+        "places": 19,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 45,
+       "worst": 2.9349232784218224,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -7339,10 +13569,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 63,
+      "worst": 2.7604229858035905,
+      "atPx": [
+       892,
+       435
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.11235398341184201,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.7604229858035905,
+        "atPx": [
+         892,
+         435
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.11235398341184201,
+         "still": "over-long"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.7799593150979285,
+        "atPx": [
+         869,
+         478
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.06226593607072097,
+         "still": "over-medium"
+        },
+        "places": 22,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.9590971841645364,
+        "atPx": [
+         895,
+         438
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.20846469259589662,
+         "still": "over-small"
+        },
+        "places": 18,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 58,
+       "worst": 2.925302362019433,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -7417,10 +13708,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 62,
+      "worst": 2.8841225223051685,
+      "atPx": [
+       430,
+       953
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.1970627563563668,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.9483594572335026,
+        "atPx": [
+         521,
+         916
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08436834034393596,
+         "still": "over-long"
+        },
+        "places": 20,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.950134495850255,
+        "atPx": [
+         436,
+         991
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03699947969669637,
+         "still": "over-medium"
+        },
+        "places": 25,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.8841225223051685,
+        "atPx": [
+         430,
+         953
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.1970627563563668,
+         "still": "over-small"
+        },
+        "places": 17,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 84,
+       "worst": 2.9558387240765263,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -7495,10 +13847,71 @@
      },
      "touching": {
       "stepL": 0.25,
-      "places": 0,
-      "worst": null,
-      "atPx": null,
-      "solid": null,
+      "places": 71,
+      "worst": 2.7646902836841654,
+      "atPx": [
+       1210,
+       227
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.08275574278951874,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.7646902836841654,
+        "atPx": [
+         1210,
+         227
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08275574278951874,
+         "still": "over-long"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.8670771611135955,
+        "atPx": [
+         1125,
+         302
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.03285650505170505,
+         "still": "over-medium"
+        },
+        "places": 23,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.868298608280514,
+        "atPx": [
+         1119,
+         264
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.1927458489608612,
+         "still": "over-small"
+        },
+        "places": 27,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 30,
+       "worst": 3.038178150405557,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
       "under": 0,
       "underAt": []
      }
@@ -7708,6 +14121,512 @@
   "stepL": 0.5,
   "clearL": 2.0,
   "what": "every place of the grid over the whole still of the window's painted floor where the body's box lies inside the still and clear of its middle, and where the rules allow the body to stand (its ground point outside every solid of the level grown by the body's radius); the lowest is the window's number; the places the rules forbid are counted beside"
+ },
+ "walk": {
+  "wide": [
+   {
+    "still": "first",
+    "file": "out/work/bodies/floor-painted-wide.png",
+    "sha256": "4924b1627cc658dd9eea030f8005787f26568ee8eb5272c98d8a6c7de4eaf597",
+    "over": null,
+    "riderPx": [
+     960.0,
+     540.0
+    ],
+    "walked": [],
+    "solids": []
+   },
+   {
+    "still": "over-long",
+    "file": "out/work/bodies/floor-painted-wide-over-long.png",
+    "sha256": "bf56ca70c664a077427725f27fbb83354a938605dd40175ae2d84c132b80e15e",
+    "over": {
+     "id": 3,
+     "class": "long",
+     "x": 13.506239128462209,
+     "y": -0.7183707401509253,
+     "fromRiderL": 13.525330011334608
+    },
+    "riderPx": [
+     -480.6655070359691,
+     616.6262122827653
+    ],
+    "walked": [
+     3,
+     10
+    ],
+    "solids": [
+     {
+      "id": 3,
+      "class": "long",
+      "kind": "capsule",
+      "px": {
+       "x": 960,
+       "y": 540,
+       "hx": -75.38181275681448,
+       "hy": 39.99200024097747,
+       "r": 53.333333333333336
+      }
+     },
+     {
+      "id": 10,
+      "class": "small",
+      "kind": "circle",
+      "px": {
+       "x": 1865.0577347908766,
+       "y": 711.035516295613,
+       "hx": 0,
+       "hy": 0,
+       "r": 58.66666666666667
+      }
+     }
+    ]
+   },
+   {
+    "still": "over-medium",
+    "file": "out/work/bodies/floor-painted-wide-over-medium.png",
+    "sha256": "4cec66da62a69f9831ac9aad5e9b91562dbee03be955cd5dc1a2279eae1ca103",
+    "over": {
+     "id": 1,
+     "class": "medium",
+     "x": -13.480612378437229,
+     "y": 1.6058363944078422,
+     "fromRiderL": 13.57592061789107
+    },
+    "riderPx": [
+     2397.9319870333047,
+     368.71078459649686
+    ],
+    "walked": [
+     1
+    ],
+    "solids": [
+     {
+      "id": 1,
+      "class": "medium",
+      "kind": "circle",
+      "px": {
+       "x": 960,
+       "y": 540,
+       "hx": 0,
+       "hy": 0,
+       "r": 106.66666666666667
+      }
+     }
+    ]
+   },
+   {
+    "still": "over-small",
+    "file": "out/work/bodies/floor-painted-wide-over-small.png",
+    "sha256": "60eb2edd9bc723b8b38702d453c254442ea18d4eb99675da62676d69fadb5221",
+    "over": {
+     "id": 5,
+     "class": "small",
+     "x": 3.3696157742421216,
+     "y": 12.251630074497319,
+     "fromRiderL": 12.706563262674472
+    },
+    "riderPx": [
+     600.5743174141737,
+     -766.840541279714
+    ],
+    "walked": [
+     5
+    ],
+    "solids": [
+     {
+      "id": 5,
+      "class": "small",
+      "kind": "circle",
+      "px": {
+       "x": 960,
+       "y": 540,
+       "hx": 0,
+       "hy": 0,
+       "r": 58.66666666666667
+      }
+     }
+    ]
+   }
+  ],
+  "ipad": [
+   {
+    "still": "first",
+    "file": "out/work/bodies/floor-painted-ipad.png",
+    "sha256": "b07eb07349612e53681622de7fc1fe7e6da37cae04e7907c1a4ab22f578ca79d",
+    "over": null,
+    "riderPx": [
+     1024.0,
+     768.0
+    ],
+    "walked": [],
+    "solids": []
+   },
+   {
+    "still": "over-long",
+    "file": "out/work/bodies/floor-painted-ipad-over-long.png",
+    "sha256": "29c0974c2f92be7dd86a7b6be6214b4e9af75e8f285f67ef53a2f5d48a543a71",
+    "over": {
+     "id": 3,
+     "class": "long",
+     "x": 13.506239128462209,
+     "y": -0.7183707401509253,
+     "fromRiderL": 13.525330011334608
+    },
+    "riderPx": [
+     -750.439719038774,
+     862.3790171486635
+    ],
+    "walked": [
+     3
+    ],
+    "solids": [
+     {
+      "id": 3,
+      "class": "long",
+      "kind": "capsule",
+      "px": {
+       "x": 1024,
+       "y": 768,
+       "hx": -92.84631442591744,
+       "hy": 49.257369823061154,
+       "r": 65.68963062779741
+      }
+     }
+    ]
+   },
+   {
+    "still": "over-medium",
+    "file": "out/work/bodies/floor-painted-ipad-over-medium.png",
+    "sha256": "d8293c2e8b4c6960e96a646f54da2f92f13481095bcc89dd4fb198e85440de09",
+    "over": {
+     "id": 1,
+     "class": "medium",
+     "x": -13.480612378437229,
+     "y": 1.6058363944078422,
+     "fromRiderL": 13.57592061789107
+    },
+    "riderPx": [
+     2795.0728955521104,
+     557.0264008053497
+    ],
+    "walked": [
+     1
+    ],
+    "solids": [
+     {
+      "id": 1,
+      "class": "medium",
+      "kind": "circle",
+      "px": {
+       "x": 1024,
+       "y": 768,
+       "hx": 0,
+       "hy": 0,
+       "r": 131.37926125559483
+      }
+     }
+    ]
+   },
+   {
+    "still": "over-small",
+    "file": "out/work/bodies/floor-painted-ipad-over-small.png",
+    "sha256": "9069bd3d3fb282fc4cba4759ef4c7d30204cbafc6aa9e188911a9c3502c03e29",
+    "over": {
+     "id": 5,
+     "class": "small",
+     "x": 3.3696157742421216,
+     "y": 12.251630074497319,
+     "fromRiderL": 12.706563262674472
+    },
+    "riderPx": [
+     581.3023688648709,
+     -841.6101083642859
+    ],
+    "walked": [
+     5
+    ],
+    "solids": [
+     {
+      "id": 5,
+      "class": "small",
+      "kind": "circle",
+      "px": {
+       "x": 1024,
+       "y": 768,
+       "hx": 0,
+       "hy": 0,
+       "r": 72.25859369057716
+      }
+     }
+    ]
+   }
+  ],
+  "phoneUpright": [
+   {
+    "still": "first",
+    "file": "out/work/bodies/floor-painted-phoneUpright.png",
+    "sha256": "221c5e6d7ced26dcfc1f5d84766cb9d0bd8c48a14e2cd7097f1d88ba6f9f85db",
+    "over": null,
+    "riderPx": [
+     589.5,
+     1278.0
+    ],
+    "walked": [],
+    "solids": []
+   },
+   {
+    "still": "over-long",
+    "file": "out/work/bodies/floor-painted-phoneUpright-over-long.png",
+    "sha256": "e2335ea3be2b6ecaa3daa519ada5754fb8c3136d7cfb9c952406629a0f64f6b8",
+    "over": {
+     "id": 3,
+     "class": "long",
+     "x": 13.506239128462209,
+     "y": -0.7183707401509253,
+     "fromRiderL": 13.525330011334608
+    },
+    "riderPx": [
+     -1147.2527429318782,
+     1370.3745197706398
+    ],
+    "walked": [
+     3,
+     7
+    ],
+    "solids": [
+     {
+      "id": 3,
+      "class": "long",
+      "kind": "capsule",
+      "px": {
+       "x": 589.5,
+       "y": 1278,
+       "hx": -90.87436981949352,
+       "hy": 48.21120223579827,
+       "r": 64.29446148602365
+      }
+     },
+     {
+      "id": 7,
+      "class": "long",
+      "kind": "capsule",
+      "px": {
+       "x": 502.0867895349063,
+       "y": 39.91181512847356,
+       "hx": -4.501599360292676,
+       "hy": 102.77259709820768,
+       "r": 64.29446148602365
+      }
+     }
+    ]
+   },
+   {
+    "still": "over-medium",
+    "file": "out/work/bodies/floor-painted-phoneUpright-over-medium.png",
+    "sha256": "87b4dc6dfa5382c57768207836f3d850e8f2693b40800a82d59de1fbc1fd3ca1",
+    "over": {
+     "id": 1,
+     "class": "medium",
+     "x": -13.480612378437229,
+     "y": 1.6058363944078422,
+     "fromRiderL": 13.57592061789107
+    },
+    "riderPx": [
+     2322.9574267468925,
+     1071.5072275737798
+    ],
+    "walked": [
+     1,
+     8
+    ],
+    "solids": [
+     {
+      "id": 1,
+      "class": "medium",
+      "kind": "circle",
+      "px": {
+       "x": 589.5,
+       "y": 1278,
+       "hx": 0,
+       "hy": 0,
+       "r": 128.5889229720473
+      }
+     },
+     {
+      "id": 8,
+      "class": "medium",
+      "kind": "circle",
+      "px": {
+       "x": 448.37758166704157,
+       "y": 2458.8202537870284,
+       "hx": 0,
+       "hy": 0,
+       "r": 128.5889229720473
+      }
+     }
+    ]
+   },
+   {
+    "still": "over-small",
+    "file": "out/work/bodies/floor-painted-phoneUpright-over-small.png",
+    "sha256": "89df274df52ab373f5fd03cb080e992c3adb5268974677c48eee959a13faf5e7",
+    "over": {
+     "id": 5,
+     "class": "small",
+     "x": 3.3696157742421216,
+     "y": 12.251630074497319,
+     "fromRiderL": 12.706563262674472
+    },
+    "riderPx": [
+     156.2047367605843,
+     -297.4239159315539
+    ],
+    "walked": [
+     5
+    ],
+    "solids": [
+     {
+      "id": 5,
+      "class": "small",
+      "kind": "circle",
+      "px": {
+       "x": 589.5,
+       "y": 1278,
+       "hx": 0,
+       "hy": 0,
+       "r": 70.72390763462602
+      }
+     }
+    ]
+   }
+  ],
+  "phoneSideways": [
+   {
+    "still": "first",
+    "file": "out/work/bodies/floor-painted-phoneSideways.png",
+    "sha256": "ac3fe1a3e6e0b1a2e9abad0e280d15dffbfc668054dcca0db74478b75fe7bae3",
+    "over": null,
+    "riderPx": [
+     1278.0,
+     589.5
+    ],
+    "walked": [],
+    "solids": []
+   },
+   {
+    "still": "over-long",
+    "file": "out/work/bodies/floor-painted-phoneSideways-over-long.png",
+    "sha256": "27f921004f64242d2b91f810f931ae48c3dfc17c09aa24d4f0227c546d764bd6",
+    "over": {
+     "id": 3,
+     "class": "long",
+     "x": 13.506239128462209,
+     "y": -0.7183707401509253,
+     "fromRiderL": 13.525330011334608
+    },
+    "riderPx": [
+     -458.7527429318777,
+     681.87451977064
+    ],
+    "walked": [
+     3,
+     10
+    ],
+    "solids": [
+     {
+      "id": 3,
+      "class": "long",
+      "kind": "capsule",
+      "px": {
+       "x": 1278,
+       "y": 589.5,
+       "hx": -90.87436981949351,
+       "hy": 48.211202235798254,
+       "r": 64.29446148602364
+      }
+     },
+     {
+      "id": 10,
+      "class": "small",
+      "kind": "circle",
+      "px": {
+       "x": 2369.0662438526215,
+       "y": 795.686932785196,
+       "hx": 0,
+       "hy": 0,
+       "r": 70.723907634626
+      }
+     }
+    ]
+   },
+   {
+    "still": "over-medium",
+    "file": "out/work/bodies/floor-painted-phoneSideways-over-medium.png",
+    "sha256": "bea674d07ee277c3e44a42d10705f5e6172a2bc8658a83878d35ecf5d7e9c419",
+    "over": {
+     "id": 1,
+     "class": "medium",
+     "x": -13.480612378437229,
+     "y": 1.6058363944078422,
+     "fromRiderL": 13.57592061789107
+    },
+    "riderPx": [
+     3011.4574267468915,
+     383.00722757377986
+    ],
+    "walked": [
+     1
+    ],
+    "solids": [
+     {
+      "id": 1,
+      "class": "medium",
+      "kind": "circle",
+      "px": {
+       "x": 1278,
+       "y": 589.5,
+       "hx": 0,
+       "hy": 0,
+       "r": 128.58892297204727
+      }
+     }
+    ]
+   },
+   {
+    "still": "over-small",
+    "file": "out/work/bodies/floor-painted-phoneSideways-over-small.png",
+    "sha256": "363f587dd818862e93e293742259ae03609995665dabd16ec147388a7ff85707",
+    "over": {
+     "id": 5,
+     "class": "small",
+     "x": 3.3696157742421216,
+     "y": 12.251630074497319,
+     "fromRiderL": 12.706563262674472
+    },
+    "riderPx": [
+     844.7047367605844,
+     -985.9239159315534
+    ],
+    "walked": [
+     5
+    ],
+    "solids": [
+     {
+      "id": 5,
+      "class": "small",
+      "kind": "circle",
+      "px": {
+       "x": 1278,
+       "y": 589.5,
+       "hx": 0,
+       "hy": 0,
+       "r": 70.723907634626
+      }
+     }
+    ]
+   }
+  ]
  },
  "solids": {
   "wide": {
@@ -8730,9 +15649,33 @@
  ],
  "forbidden": 0,
  "forbiddenUnder": 0,
- "touches": 0,
- "underGateTouching": [],
+ "touches": 5410,
+ "underGateTouching": [
+  "body-la1-gargoyle-hound.regular, phoneUpright",
+  "body-la1-warhorn-herald.regular, wide",
+  "body-la1-warhorn-herald.regular, ipad",
+  "body-la1-warhorn-herald.regular, phoneUpright",
+  "body-la1-warhorn-herald.regular, phoneSideways",
+  "body-la1-battering-rammer.regular, ipad",
+  "body-la1-siege-sapper.regular, wide",
+  "body-la1-rookery-gargoyle.regular, wide",
+  "body-la1-rookery-gargoyle.regular, ipad",
+  "body-la1-rookery-gargoyle.regular, phoneUpright",
+  "body-la1-rookery-gargoyle.regular, phoneSideways",
+  "body-la1-carrion-crow-swarm.regular, wide",
+  "body-la1-carrion-crow-swarm.regular, ipad",
+  "body-la1-carrion-crow-swarm.regular, phoneUpright",
+  "body-la1-carrion-crow-swarm.regular, phoneSideways",
+  "enemy_la1_siege_breaker_ogre.boss, ipad",
+  "enemy_la1_siege_breaker_ogre.boss, phoneUpright",
+  "enemy_la1_siege_breaker_ogre.boss, phoneSideways",
+  "enemy_la1_brigand_quarrelmaster.boss, ipad",
+  "enemy_la1_brigand_quarrelmaster.boss, phoneUpright",
+  "enemy_la1_brigand_quarrelmaster.boss, phoneSideways"
+ ],
  "touchStepL": 0.25,
+ "behind": 5503,
+ "behindUnder": 5,
  "lowestBeside": {
   "worst": 2.0089201664517815,
   "body": "body-la1-boar-raider-elite.elite",

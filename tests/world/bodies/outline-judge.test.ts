@@ -8,7 +8,7 @@
 // after the judge's run is red until the judge has run again), of the data's strength, of the four windows and
 // both places of land 1's painted floor, and that no number of it is under the gate.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { BODY_TEST_LIMIT_MS } from './limit';
@@ -38,13 +38,14 @@ const MINE: [string, string][] = [
 const OWN: [string, string, string][] = [['enemy_la1_battlement_gargoyle', 'boss', 'body-la1-battlement-gargoyle']];
 interface Place { worst: number; best: number; patches: number[] }
 interface Cut { sidePx: number; sideL: number; midPx: number; placePx: [number, number] }
-interface At { atPx: [number, number]; p10: number; solid: { id: number; class: string; gapL: number } | null }
+interface At { atPx: [number, number]; p10: number; solid: { id: number; class: string; gapL: number; still?: string } | null }
 interface Whole { worst: number; atPx: [number, number]; places: number; under: number; underAt: At[]; forbidden: number; forbiddenUnder: number; forbiddenUnderAt: At[]; radiusL: number }
-interface Touching { places: number; worst: number | null; under: number; underAt: At[] }
+interface Touching { places: number; worst: number | null; under: number; underAt: At[]; behind: { places: number; worst: number | null; under: number }; byClass: Record<string, { worst: number; places: number; under: number }> }
 interface InWindow { pxPerL: number; palest: Place; darkest: Place; beside: Record<string, Record<string, number>>; whole: Whole; touching: Touching }
 interface Judge {
   strength: number; line: number; gate: number; patches: number; windows: string[]; floors: string[]; underGate: string[]; checkWorst: number;
-  underGateTouching: string[]; touches: number;
+  underGateTouching: string[]; touches: number; behind: number; behindUnder: number;
+  walk: Record<string, { still: string; file: string; sha256: string; over: { id: number; class: string } | null; walked: number[] }[]>;
   tick: number; besideL: number; cuts: Record<string, Record<string, Cut>>; underGateWhole: string[]; forbidden: number; forbiddenUnder: number;
   solids: Record<string, { tick: number; solids: { id: number; class: string; cleared: boolean }[] }>;
   cutsBeside: Record<string, Record<string, { sideL: number; sidePx: number; palest: [number, number]; darkest: [number, number] }>>;
@@ -79,21 +80,63 @@ const NAMED_WHOLE = [
  * the judge on 078e7468, Dec 5, 2026). Hung the half the lead ruled the same walk gave 2.06, but the judge STOPPED on
  * the bird at a cut of the open floor (1.95): assets-src/body-la1-carrion-crow-swarm/proof/hang-measures.json.
  */
-// AT T50'S CLOSER VIEW THE WALK MEASURES NOTHING (MEASURED by the judge on the trial's head b3531f06, Dec 6, 2026,
-// 1:58 AM MT; said to the lead by the mail of 1:59 AM MT): no solid of the level has its middle in or at a still of
-// the judge's tick (14 to 19 solids in the level, none in a still), so the two places named above are NOT MEASURED at
-// this view and the list is empty. WALK_MEASURED says so and is held: the day a still holds a solid again it is red
-// until the walk's findings are named anew. Owed for the next round: a still of the judge that holds a solid.
-const NAMED_TOUCHING: string[] = [];
-const WALK_MEASURED = false;
+// AT T50'S CLOSER VIEW, ON THE STILLS WITH THE VIEW OVER A SOLID (the lead's order of Dec 6, 2026, 1:59 AM MT: "a still that
+// holds a solid at the closer view, so that the walk measures the Sapper's and the Crow's named places again and
+// touches is held over zero by a test once more"). No solid of the level stands in the window of the judge's tick at this
+// view, so the floor's still-maker writes of the same tick a picture more for each class of solid the level holds, its
+// view set over the nearest such solid to the rider (still.mjs --floor painted, `over`; dev.ts viewOver: a copy of the
+// state is shown, the rules' own is not moved). The walk holds the places IN FRONT of a solid alone (the body's ground
+// point at or below the solid's middle: the scene draws a body lower on the screen over a standing solid,
+// src/scenes/level/kinds.ts l.730); a place behind is counted beside and held against nothing, since the game draws the
+// solid over the body there and this laying does not. MEASURED by the judge, Dec 6, 2026: 5410 places in front,
+// 21 (a body, a window) with one under the gate, the lowest 1.65 (body-la1-rookery-gargoyle.regular, phoneUpright); 5503 places behind.
+// NAMED to the lead with this rev's mail (rule 7 of kit/addenda/027-the-outlines-pale-line.md); the Siege Sapper and the
+// Carrion Crow-Swarm of the lists above are among them, at other windows than on Dec 5. The sheet of each body's lowest
+// place: assets-src/body-common/proof/under-bar.json names it. To be ruled; no picture is mended here.
+const NAMED_TOUCHING: string[] = [
+  'body-la1-gargoyle-hound.regular, phoneUpright',
+  'body-la1-warhorn-herald.regular, wide',
+  'body-la1-warhorn-herald.regular, ipad',
+  'body-la1-warhorn-herald.regular, phoneUpright',
+  'body-la1-warhorn-herald.regular, phoneSideways',
+  'body-la1-battering-rammer.regular, ipad',
+  'body-la1-siege-sapper.regular, wide',
+  'body-la1-rookery-gargoyle.regular, wide',
+  'body-la1-rookery-gargoyle.regular, ipad',
+  'body-la1-rookery-gargoyle.regular, phoneUpright',
+  'body-la1-rookery-gargoyle.regular, phoneSideways',
+  'body-la1-carrion-crow-swarm.regular, wide',
+  'body-la1-carrion-crow-swarm.regular, ipad',
+  'body-la1-carrion-crow-swarm.regular, phoneUpright',
+  'body-la1-carrion-crow-swarm.regular, phoneSideways',
+  'enemy_la1_siege_breaker_ogre.boss, ipad',
+  'enemy_la1_siege_breaker_ogre.boss, phoneUpright',
+  'enemy_la1_siege_breaker_ogre.boss, phoneSideways',
+  'enemy_la1_brigand_quarrelmaster.boss, ipad',
+  'enemy_la1_brigand_quarrelmaster.boss, phoneUpright',
+  'enemy_la1_brigand_quarrelmaster.boss, phoneSideways',
+];
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
 const config = JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const settings = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8')) as Record<string, { value: unknown }>;
 
+/**
+ * One sha256 over the files of a part that hold its outline AS THE GAME LAYS IT, by part.json alone (the lead, Dec 6, 2026,
+ * 1:50 AM MT: "the record's sum reads the edge files part.json names, so a further form's frame turns nothing red until it
+ * is packed, with the condition that the pack refuses a frame the judge has not measured"): the file of every frame named
+ * `edge-<key>`, and of a frame baked of two (`of`) the baked picture and the edge it was baked of; each file's path in its
+ * part and its bytes, by path (outline-judge.py, edge_files). THE CONDITION IS HELD HERE: the day part.json names a file
+ * more, this sum moves and the body is red below until the judge has run again.
+ */
 function edgesSha(part: string): string {
-  const folder = join(ROOT, 'assets-src', part, 'edge');
+  const said = JSON.parse(readFileSync(join(ROOT, 'assets-src', part, 'part.json'), 'utf8')) as { frames: { name: string; file: string; of?: [string, string] }[] };
+  const files = new Set<string>();
+  for (const f of said.frames) {
+    if (f.name.startsWith('edge-')) files.add(f.file);
+    else if (f.of !== undefined) { files.add(f.file); files.add(f.of[1]); }
+  }
   const h = createHash('sha256');
-  for (const name of readdirSync(folder).filter((n) => n.endsWith('.png')).sort()) { h.update(Buffer.from(name, 'utf8')); h.update(readFileSync(join(folder, name))); }
+  for (const name of [...files].sort()) { h.update(Buffer.from(name, 'utf8')); h.update(readFileSync(join(ROOT, 'assets-src', part, name))); }
   return h.digest('hex');
 }
 
@@ -198,18 +241,33 @@ describe('the judge of the outline as baked', () => {
 
   it('walks round every solid of the stills with every body, and names under the gate there no (body, window) but those named to the lead', () => {
     expect(judge!.underGateTouching).toEqual(NAMED_TOUCHING);
-    expect(judge!.touches > 0, WALK_MEASURED ? 'no solid of the level stands in any still: the walk measured nothing' : 'a solid stands in a still again: name what the walk finds and set WALK_MEASURED').toBe(WALK_MEASURED);
+    expect(judge!.touches, 'no solid of the level stands in any still: the walk measured nothing').toBeGreaterThan(0);
+    // every window has, beside its first still, a still of the same floor with the view over a solid of each class the
+    // level holds, and that solid is walked on it; every body is walked in front of a solid of each such class
+    for (const w of judge!.windows) {
+      const classes = [...new Set(judge!.solids[w]!.solids.filter((o) => !o.cleared).map((o) => o.class))].sort();
+      expect(classes.length, `${w}: the level holds no solid`).toBeGreaterThan(0);
+      expect(judge!.walk[w]![0]!.still).toBe('first');
+      expect(judge!.walk[w]!.slice(1).map((k) => k.over!.class).sort(), `${w}: a still over a solid of each class`).toEqual(classes);
+      for (const k of judge!.walk[w]!.slice(1)) expect(k.walked, `${w}, ${k.still}`).toContain(k.over!.id);
+      for (const [name, b] of Object.entries(judge!.bodies)) expect(Object.keys(b.windows[w]!.touching.byClass).sort(), `${name}, ${w}`).toEqual(classes);
+    }
     const found: string[] = [];
     let places = 0;
+    let behind = 0;
     for (const [name, b] of Object.entries(judge!.bodies)) for (const w of judge!.windows) {
       const t = b.windows[w]!.touching;
       places += t.places;
+      behind += t.behind.places;
+      // a named place is on a still the walk names, in front of a solid walked on that still
+      for (const at of t.underAt) expect(judge!.walk[w]!.find((k) => k.still === at.solid!.still)?.walked, `${name}, ${w}`).toContain(at.solid!.id);
       expect(t.underAt.length).toBe(t.under);
       // a place of the walk is outside the solid it is walked round, and no farther than the walk's step
       expect(t.underAt.every((at) => at.solid !== null && at.solid.gapL >= 0 && at.p10 < judge!.gate)).toBe(true);
       if (t.worst !== null && t.worst < judge!.gate) found.push(`${name}, ${w}`);
     }
     expect(places).toBe(judge!.touches);
+    expect(behind).toBe(judge!.behind);
     expect(found).toEqual(NAMED_TOUCHING);
   });
 
