@@ -2781,10 +2781,21 @@ try {
       const singles = [];
       page.on('request', (r) => { const m = /assets\/items\/([^/?]+)/.exec(r.url()); if (m) singles.push({ file: m[1], beside: holding }); });
       await page.route(landFile, (route) => { if (holding) held.push(route); else void route.continue(); });
+      // Every file the page fetches, with the page's own time of its asking (for row (a), below).
+      await page.addInitScript(() => {
+        window.__fetched = [];
+        new PerformanceObserver((list) => { for (const e of list.getEntries()) window.__fetched.push({ name: e.name, at: e.startTime }); }).observe({ type: 'resource', buffered: true });
+      });
       await page.goto(`${site.url}?mode=live`);
       await run(async () => { await window.showcase.ready; });
       const titled = await until((id) => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === id && c.enabled), TITLE_MS, RIDE);
       const atTitle = singles.length;
+      // The page's time of the ride's first step, written as the step is told and before anything it tells is done.
+      await run(() => {
+        const core = window.game.core;
+        const told = core.onStep;
+        core.onStep = (state, events) => { window.__firstStep ??= performance.now(); told?.(state, events); };
+      });
       const middle = await run((id) => {
         const c = document.getElementById('stage');
         const r = c.getBoundingClientRect();
@@ -2809,6 +2820,20 @@ try {
       const late = await run(() => window.game.lateAsks());
       say(stepped && after.length === 0 && Array.isArray(late) && late.length === 0,
         `${name}: press: the land let through, the ride takes its first step, and no single picture is asked for after the land: ${JSON.stringify({ stepped, beside, after: after.map((s) => s.file).slice(0, 8), afterCount: after.length, late })}`);
+      // THE LEVEL AFTER IS FETCHED AHEAD AT THE RIDE'S FIRST STEP, NOT AT THE LAND'S ANSWER (the same ruling, row
+      // (a): "ahead is called at the rides first step, not at the lands answer"; the sheets builder's measure:
+      // "of 17 sheets fetched after RIDE on level 1, 7 [...] are LEVEL 2's, fired [...] when level 1's land
+      // answers"). Read from the page's own record of its fetches: files of the land's pack are asked for at or
+      // after the first step (the level after's), where before every one of them was asked for before it.
+      const QUIET_MS = 3000; // the check's own patience for the fetches ahead to be written down
+      await page.waitForTimeout(QUIET_MS);
+      const ahead = await run((land) => {
+        const first = window.__firstStep ?? null;
+        const mine = window.__fetched.filter((f) => new RegExp(land).test(f.name));
+        return { first, before: mine.filter((f) => first !== null && f.at < first).length, after: mine.filter((f) => first !== null && f.at >= first).length };
+      }, landFile.source);
+      say(!ahead.fault && ahead.first !== null && ahead.before > 0 && ahead.after > 0,
+        `${name}: press: files of the land's pack are asked for at or after the ride's first step (the level after, fetched ahead), and the land's own before it: ${JSON.stringify(ahead)}`);
       say(faults.length === 0, `${name}: press: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
       await context.close();
     }

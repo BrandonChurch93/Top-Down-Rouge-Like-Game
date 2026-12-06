@@ -143,6 +143,8 @@ export class WorldBoot {
   private listing: Promise<void> | null = null;
   /** The land asked for has answered. */
   private entered = false;
+  /** The door was told to fetch ahead for the level that stands (`stepped`): once a beginning of a level. */
+  private toldAhead = false;
   /** The askings of a press that have not answered yet (R119): while one runs the land is not let go. */
   private asks = 0;
   /** The renderer's call that lays a sheet on the card (`card`); none in Node and in a test. */
@@ -176,8 +178,10 @@ export class WorldBoot {
 
   /**
    * THE LEVEL AFTER THE ONE PLAYED IS FETCHED AHEAD (the lead's order of Dec 5, 2026, 3:51 AM MT, for the
-   * level that loads its own bodies): the door's `ahead` is called ONCE a level that begins, when its land has
-   * answered and its sheets went to the card. Nothing waits for it: the word returns nothing, and what it
+   * level that loads its own bodies): the door's `ahead` is called ONCE a level that begins, AT THE RIDE'S FIRST
+   * STEP (`stepped`; the lead's ruling of Dec 5, 2026, 9:10 PM MT, row (a), on the sheets builder's measure
+   * that the next level's sheets came beside the first level's own files after RIDE: "ahead is called at the
+   * rides first step, not at the lands answer"). Nothing waits for it: the word returns nothing, and what it
    * fetches is decoded and sent to the card at that next level's own `enter` and `sheets`, not here (NO WAIT
    * INSIDE A RIDE). Nothing on a door without the word. A word that throws all the same stops nothing.
    * PICK (the order names the call and the settled word names "ONCE a level"; neither names a level that does
@@ -207,12 +211,23 @@ export class WorldBoot {
       this.entered = true;
       // What stands is sent to the card before this answers (`card`): the shared pack's sheets too where the land's do not stand.
       this.send(level);
-      this.ahead(level);
       return painted;
     });
     this.entered = false;
+    this.toldAhead = false;
     this.waiting = mine;
     return mine;
+  }
+
+  /**
+   * The ride has taken a step (the page says so at every step of a ride): at the FIRST step of a level whose
+   * land has answered the door is told to fetch ahead (`ahead`), once for that beginning of the level; a step
+   * before the answer, with no level, or after the first asks nothing.
+   */
+  stepped(): void {
+    if (this.level === null || !this.entered || this.toldAhead) return;
+    this.toldAhead = true;
+    this.ahead(this.level);
   }
 
   /**
@@ -251,6 +266,7 @@ export class WorldBoot {
     this.waiting = null;
     this.stands = false;
     this.entered = false;
+    this.toldAhead = false;
   }
 
   /** The level whose land is entered or asked for; null between levels. */
