@@ -169,7 +169,7 @@ const FIELD_KEEPS = 2 / 3; // eslint-disable-line @typescript-eslint/no-magic-nu
  * "the last row in the window at rest shows a third of its height or more, or nothing"). The plan's rule of a
  * page, no number of the game.
  */
-const LAST_ROW_SHOWS = 1 / 3; // eslint-disable-line @typescript-eslint/no-magic-numbers
+export const LAST_ROW_SHOWS = 1 / 3; // eslint-disable-line @typescript-eslint/no-magic-numbers
 /** The window of a page's cards, by the composed files' own name of it (chest_summary_no_redraw_upright_phone_t150). */
 const CARDS_WINDOW = 'the cards';
 /** The upright hairline between two tags of a list's line, by the files' own name of it. */

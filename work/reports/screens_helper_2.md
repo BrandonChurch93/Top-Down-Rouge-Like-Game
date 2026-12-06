@@ -6,6 +6,87 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 ROW 4, THE RING'S DAMAGE ROWS: a defeat inside a ring shows each weapon's picture and its damage a second (Dec 6, 2026, 5:29 AM MT)
+
+ASKED: the lead's ROW 4 of Dec 5 ("the ring damage rows of Defeat (child 2, red first): the ring's rows take the
+picture and the damage a second"); his word of 4:58 AM MT for the second cut: "a child ... is ONE sha over your
+T51 hand-in, in by 5:35 AM, red first, each run named with its count".
+Branch `agent/screens-2-rings`: 219e4d4d (the T51 hand-in) > 07ec053d (the red test) > 2bb2ac7d (the cure) > the
+head, this report alone.
+
+THE FAULT (READ and MEASURED by the red test): the twelve carried files of the moment `defeat_boss_ring` hold a
+row of a rule, a name and a dash, the picture's place empty. A ride lost in a ring showed its weapons with no
+picture and no damage a second (game-plan/SCREENS-run.md l.868, l.1357 ask both).
+RED FIRST, MEASURED on 07ec053d: tests/ui/binders/results-ring-rows.test.ts 2 failed, 3 passed of 5 ("every row
+shown holds its weapon's own picture and its damage a second ...", "no word of the damage ... is wider than its
+box ...").
+
+THE CURE (src/ui/binders/results.ts; src/ui/binders/chest.ts one word, `LAST_ROW_SHOWS` exported):
+- The form is the file of the same family and Text size of the moment `defeat_standard`, by
+  `BindContext.sibling` (the app gives it; with none at hand a row stays as the file has it, held by the
+  control case). Each shown row of the ring takes a copy of the form's picture and of its damage a second.
+- The rows are then laid about their own words. BESIDE: the damage a second as far from the row's right end as
+  the form has it, the damage before it, the name's box up to the damage; a name that asks another line makes
+  its row taller. UNDER, where the form lays the figures under the name (the upright phone's larger Text
+  sizes) or a name shown has not the room of its widest word beside them: the damage at the name's left and the
+  damage a second at its right end on one line under the name. The rows are restacked with the file's gaps.
+- Where the rows' foot then passes the box of their list and no composed window holds them, the list becomes a
+  window that scrolls (`clip: 'y'`, by the composed files' own name `damage rows list`), its rows narrower by
+  twice the family's bar (src/data/ui/rules.json, `scrollbar_w`, read by name), its last row at rest showing a
+  third or nothing (LR494 (2)(h), the chest's `LAST_ROW_SHOWS`).
+
+PICKS (3, all in src/ui/binders/results.ts at `layRing`): (1) beside or under, as above: no line of the plan
+lays the ring's row, and the ring's rows are narrower than the form's (STATED, my probe: the computer 614 units
+against 673.5; the iPad 364 against 379). (2) The damage a second's box is as wide as its own words, the
+longest of the rows shown, not the form's box. (3) THE WINDOW AT TEXT 100, against LR494 (2)(h) "At 100%
+nothing scrolls": the rows never shrink (LR363), so a full list of long names with long figures asks more than
+its list. MEASURED by the test (every weapon of the data, a list's worth at a time, a damage of 1 to 7 digits,
+the damage a second the plan's longest): of 252 lists, 210 stand in the file's own composed window, 22 stand
+whole in their box and 20 in a window the binder made: only the computer and the iPad at Text 100, with a
+damage of 4 digits in 1 list of 3 each and of 5, 6 and 7 digits in all 3 each.
+QUESTION for the lead, with my pick: may the ring's list scroll at Text 100 on the computer and the iPad where
+its rows ask more than its box? My pick: yes, as his ruling of Dec 5, 11:56 PM MT for a chest's cards; built so.
+The other way is the composer's (a taller list in the two files).
+
+MEASURED on 2bb2ac7d (Dec 6, 2026, MT):
+- `npx tsc --noEmit`: exit 0 (5:16:31 AM).
+- `npm run build`: exit 0 (5:16:43 AM).
+- `npx vitest run tests/ui tests/app` (5:16:57 to 5:29:00 AM): 263 files passed, 0 failed; 3,507 passed, 0 failed,
+  4 expected fail, 4 skipped. tests/ui/binders/results-ring-rows.test.ts is 6 of 6 in it.
+- NOT RUN on this head: the whole `npm test` (the lead's word: none now) and the quick list of tests/world and
+  tests/doorways (the child touches src/ui/binders/results.ts, one exported word of chest.ts and its own test).
+- THE LEAD'S WORD of 5:18 AM MT: in by 5:45 AM if green, one sha over 219e4d4d, else T52's first row.
+
+FINDING, STATED (my probe, no test holds it), NOT built: on main the Defeat OUTSIDE a ring lets a long name
+ask two lines in rows that cannot grow: the iPad at Text 100 with a damage of 5 digits, "Cinder Hatchets" (170
+units of name in a box of 161); the iPad at Text 125: Cinder Hatchets, Knight's Lance, Storm Falcons; the
+computer with 7 digits: Cinder Hatchets, Knight's Lance. tests/ui/binders/results-figures.test.ts lays only the
+ride's first weapon. PICK: the same laying of the rows could cure the standard rows; a row of its own.
+
+NO STILL is made yet (one heavy job at a time, the two runs came first). A before and after pair of a defeat
+inside a ring by the game's own painter is scripted outside the repo and follows if the lead wants it.
+
+THE HEAD OF T51, as asked at 4:58 AM MT: origin trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d, tree
+c01620155e5d6e0cff38b903f608abf34ac85bcb (read by `git rev-parse`), 219e4d4d an ancestor of it. MEASURED on it
+in my clone (main's modules, no npm ci):
+- `npx vitest run tests/ui tests/app` (4:59:28 to 5:10:41 AM): 275 files, 272 passed, 3 FAILED; 3,755 passed,
+  9 FAILED, 5 expected fail, 4 skipped. The reds by name, one cause (the four stored rides under replays/ are not
+  of the joined tree's data: the file's hash dda77d72c031..., the tree's 7cfd53aeee9e...; they were last recorded
+  by 9aeea9d5 on the trial head b3531f06):
+  1. tests/ui/ride-list.test.ts, 4: "la1-1-{all-seed-0, death-revive, death, none-seed-0}.json in the window ipad
+     > is of this tree's data and is played whole".
+  2. tests/ui/words-made.test.ts, 4: the same four rides, the same two hashes (l.106).
+  3. tests/ui/binders/results-line-row.test.ts, 1 (my test, K5): "the page, a ride that dealt damage by a
+     mutation line ...": "at the Clear: expected null not to be null" (l.68): the stored ride played on the
+     joined data does not reach its Clear. READ, not proven further: green on 219e4d4d alone; it waits on the
+     rides recorded anew. PICK: the test is not touched.
+- The quick list (tests/world/sheets items, lay, pictures; tests/doorways picture-memory, picture-forecast,
+  over-let-go; tests/world/kit), 5:10:41 to 5:16 AM: 33 files passed, 301 passed, 12 expected fail, 0 failed.
+  tests/world/kit/ui_kit.trim.test.ts 10 of 10: the trim red the lead named did not show in these runs.
+Also MEASURED on 219e4d4d itself after the hand-in's mail: tsc 0; build 0; tests/ui + tests/app 262 files
+passed, 3,501 passed, 0 failed, 4 expected fail, 4 skipped (4:43:46 to 4:55:44 AM); the quick list 31 files
+passed, 277 passed, 1 expected fail (4:55:44 to 4:56:59 AM).
+
 ### G2 T51 WITHOUT THE LOCK: chest_lock_in out of the carry, the kit's pack as main has it (Dec 6, 2026, 4:42 AM MT)
 
 ASKED: the lead's question of 4:16 AM MT (ef260b7b moves ONE picture, assets/ui/kit/well.art.chosen.png, 564x540,
