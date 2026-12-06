@@ -6,7 +6,7 @@
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { fieldZoomStep } from './field-zoom';
 import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
-import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
+import { hurts, isSpent, mayLand, ofSpentGroup, overlapClock, slowShare, spend, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
@@ -2128,10 +2128,12 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const hazards = state.hazards;
     for (let at = 0; at < hazards.length; at++) {
       const h = hazards[at]!;
-      if (h.phase === 'spent' || !hurts(h)) continue;
+      // (Spent by its phase, or seen and hurting no more: Hazard.seen, the contract's one reading; spend
+      // and isSpent of ./words.ts.)
+      if (isSpent(h) || !hurts(h)) continue;
       // A mark of a cast whose one hit has landed is spent from its first tick, in its tell too.
       if (ofSpentGroup(words, h)) {
-        h.phase = 'spent';
+        spend(h);
         continue;
       }
       if (h.phase !== 'live') continue;
@@ -2162,7 +2164,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
           const e = s.body!;
           // A body of the wave's strikes with the land's factor on (waveDamageMult); a boss's body without.
           land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass, e.owner), attack: 'contact', from: e.id, contact: true }, 'contact');
-        } else if (h.phase === 'live' && mayLand(words, h)) {
+        } else if (h.phase === 'live' && !isSpent(h) && mayLand(words, h)) {
           // (Its own words let it land: its clock of `again` has run, and no hit of its cast landed on
           // this tick before it. One they hold back is not met by his timers and is not counted.)
           const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
@@ -2170,14 +2172,15 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
           const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class, h.owner);
           const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
           if (result.landed) {
-            // A shot is spent by its first landed hit; a pool stays.
-            if (h.once) h.phase = 'spent';
+            // A shot is spent by its first landed hit; a pool stays. One its maker laid to be seen to its
+            // end is spent by the word and keeps its phase and its place in the list (spend, ./words.ts).
+            if (h.once) spend(h);
             wordsLanded(words, hazards, h, now);
             // The marks of its cast after it in the list are spent on this tick, in their tell too, as
             // they were when the list was walked once.
             for (let i = s.at + 1; i < hazards.length; i++) {
               const o = hazards[i]!;
-              if (o.phase !== 'spent' && hurts(o) && ofSpentGroup(words, o)) o.phase = 'spent';
+              if (!isSpent(o) && hurts(o) && ofSpentGroup(words, o)) spend(o);
             }
           }
         }
@@ -2260,6 +2263,11 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     r.hp = r.maxHp * ctx.data.number('revive_health');
     // Every enemy shot in flight and every tell or mark is cleared; a pool keeps its life and cannot hurt
     // him during the safety.
+    // PICK (game-plan/GAME-PLAN-exact-rules.md l.95, G2, "Clear every enemy projectile in flight and all
+    // active tells or marks", says nothing of a strike that is seen to its end; the lead's row of
+    // Dec 6, 2026, 4:06 PM MT names the hit alone): a `once` hazard its maker laid to be seen to its end is
+    // cleared with the others, by its phase, hurting or spent by the word: a rise is no hit of it. To undo:
+    // `&& h.seen === undefined` on the live ones here, and the rider's safety covers what stays.
     for (const h of state.hazards) if (h.phase === 'tell' || (h.phase === 'live' && h.once)) h.phase = 'spent';
     // Near enemies are pushed back (exact-rules G2, "reduced by the push rules in BALANCE-build.md ...
     // limited to legal space"). Revision 1 of the contract: the push is the enemies module's, which reduces

@@ -38,7 +38,7 @@
 //    a length (diskAt, diskCounts, paceAt: geometry.ts, shapeGap and shapeAway); the least ride out of a
 //    shape is the lesser of the ride out of the whole and the ride into the hole (rideClear). Only what a
 //    shape IS is read with the hole filled (wholeOf): a circle about it, its thickest, its centre.
-import { clipCentre, clipCuts, clipWalls, firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds, wholeOf } from '../contract/index';
+import { clipCentre, clipCuts, clipWalls, firstHit, placeFree, pushOut, seenSpent, solidCircle, solidGap, solidsOf, stepSeconds, wholeOf } from '../contract/index';
 import { WAY_OUT_OUTCOMES } from '../contract/index';
 import type { Bounds, Ctx, Hazard, HazardShape, LaidShape as Laid, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
 import { settingNumber } from '../../data/index';
@@ -312,7 +312,8 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
   const ridges: Ridge[] = [];
   for (const l of laid) if (l.to > now && l.to > l.from) damage.push(l);
   for (const h of state.hazards) {
-    if (h.phase === 'spent' || !(h.endAt > now)) continue;
+    // (Spent by its phase, or seen and hurting no more: Hazard.seen, read by the contract's one reading.)
+    if (h.phase === 'spent' || seenSpent(h) || !(h.endAt > now)) continue;
     const from = h.phase === 'live' ? now : h.liveAt;
     if (hurts(h)) {
       if (h.clip === undefined) damage.push({ shape: h.shape, from, to: h.endAt });
