@@ -7,6 +7,7 @@
 // picture's own size, no number of the game.
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { views } from '../../src/data/index';
 import { byKey } from '../../src/ui/bind';
 import { bind } from '../../src/ui/binders/boss_warning';
 import { freshRunUi } from '../../src/ui/flow';
@@ -228,6 +229,18 @@ describe('a plate that names the rooms of its words lays the name and the kind w
     for (const one of every) {
       const two = twoLines(one.name, wide);
       if (two !== null) expect(two.lines.join(' '), one.name).toBe(one.name);
+    }
+  }, PLATED_MS);
+
+  it('ends no line of the two on a little word where another space is to be had, and only then takes the widest line the least', () => {
+    // The lead's ruling of Dec 5, 2026, 8:58 PM MT: the game's own rule of little words holds here as everywhere.
+    const wide = (line: string): number => line.length;
+    for (const little of views.lineBreakRules.little) {
+      const word = little.toUpperCase();
+      // The space after the little word leaves the two lines nearest equal; the space before it is taken.
+      expect(twoLines(`AAAAAA ${word} BBB CCC`, wide)!.lines, word).toEqual(['AAAAAA', `${word} BBB CCC`]);
+      // No other space is to be had: the name is broken there all the same.
+      expect(twoLines(`${word} AAAA`, wide)!.lines, word).toEqual([word, 'AAAA']);
     }
   }, PLATED_MS);
 });

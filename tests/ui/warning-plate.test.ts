@@ -13,7 +13,7 @@
 // A line is judged by its whole line box, which is more than its ink: where a box stands clear, its ink does.
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { strings } from '../../src/data/index';
+import { strings, views } from '../../src/data/index';
 import { byKey } from '../../src/ui/bind';
 import { bind } from '../../src/ui/binders/boss_warning';
 import { freshRunUi } from '../../src/ui/flow';
@@ -27,6 +27,9 @@ import { WHOLE_PX, apart, blockOf, composed, everyName, holds, lineBoxes, linesO
 
 /** The time the walk may take, in ms: every name is composed in every carried file of the warning. A test's patience, not a number of the game. */
 const PLATE_MS = 240_000;
+/** The game's little words (the data's `views.lineBreakRules.little`): does a line end on one? */
+const LITTLE: ReadonlySet<string> = new Set(views.lineBreakRules.little);
+const endsOnLittle = (line: string): boolean => LITTLE.has(line.slice(line.lastIndexOf(' ') + 1).toLowerCase());
 const SCREEN = 'boss_warning';
 /** The text key of the banner's name (the binder's own, src/ui/binders/boss_warning.ts). */
 const NAME_KEY = 'run.boss.name_banner';
@@ -118,7 +121,7 @@ describe('the two-line warning plate, for every fight of every land', () => {
     expect(told(faults)).toEqual([]);
   }, PLATE_MS);
 
-  it('the two lines break at a space, never inside a hyphened word, and no other space leaves the widest line narrower', () => {
+  it('the two lines break at a space, never inside a hyphened word, and no other space the rule of little words leaves makes the widest line narrower', () => {
     const two = rows.filter((row) => row.lines.length === TWO);
     expect(two.length, 'names that stand on two lines').toBeGreaterThan(0);
     const faults: string[] = [];
@@ -127,9 +130,28 @@ describe('the two-line warning plate, for every fight of every land', () => {
       if (row.lines.join(' ') !== row.one.name) { faults.push(`${said(row)} is broken ${row.lines.join(' / ')}: not at a space`); continue; }
       const parts = row.one.name.split(' ');
       const ways = parts.slice(1).map((_, i) => [parts.slice(0, i + 1).join(' '), parts.slice(i + 1).join(' ')]);
-      const best = ways.reduce((a, b) => (wide(b) < wide(a) ? b : a));
+      // The lead's ruling of Dec 5, 2026, 8:58 PM MT: first no line ends on a little word where another space is
+      // to be had (the next test), then the widest line the least: so the ways judged are those the first leaves.
+      const kept = ways.filter((way) => !endsOnLittle(way[0]!));
+      const best = (kept.length > 0 ? kept : ways).reduce((a, b) => (wide(b) < wide(a) ? b : a));
       if (wide(row.lines) > wide(best) + WHOLE_PX) faults.push(`${said(row)} is broken ${row.lines.join(' / ')} (${Math.round(wide(row.lines))} px wide); ${best.join(' / ')} is ${Math.round(wide(best))} px`);
     }
+    expect(told(faults)).toEqual([]);
+  }, PLATE_MS);
+
+  it('no line of a two-line name ends on a little word where another space is to be had', () => {
+    const two = rows.filter((row) => row.lines.length === TWO);
+    expect(two.length, 'names that stand on two lines').toBeGreaterThan(0);
+    const faults: string[] = [];
+    let could = 0;
+    for (const row of two) {
+      const parts = row.one.name.split(' ');
+      const others = parts.slice(1).map((_, i) => parts.slice(0, i + 1).join(' ')).filter((first) => !endsOnLittle(first));
+      if (others.length > 0 && others.length < parts.length - 1) could += 1;
+      if (endsOnLittle(row.lines[0]!) && others.length > 0) faults.push(`${said(row)} is broken ${row.lines.join(' / ')}; ${others[0]} / ... ends no line on a little word`);
+    }
+    console.log(`the two-line plate: ${could} of ${two.length} two-line cases hold a space after a little word; ${faults.length} of them broken there`);
+    expect(could, 'two-line names with a space after a little word').toBeGreaterThan(0);
     expect(told(faults)).toEqual([]);
   }, PLATE_MS);
 
