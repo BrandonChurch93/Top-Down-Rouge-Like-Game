@@ -44,12 +44,13 @@ of the rules is 16.667 ms; a tenth of it 1.667 ms.
    | strike with the part | 1.8, 1.9 | 1.7, 1.7 | 2.9, 3.2 | 4.1, 3.0 |
 
    The scene's tick and draw alone (the list made, the shapes made), the middle: 0.2 to 0.3 before and 0.2
-   after for one cone; four at once 0.3 to 0.5 before and 0.4 to 0.6 after.
+   after for one cone; four at once 0.2 (the tell), 0.3 (the strike), 0.4 to 0.5 (the part) before and 0.2,
+   0.4, 0.4 to 0.6 after: a tenth of a millisecond more where the fill is made anew.
 3. 480x270, 11 rounds timed: the middle step 17.1 to 21.3 ms before and 17.2 to 23.8 ms after; two runs of
    ONE code stand up to 3.3 ms apart there, so this window says nothing either way.
 
-WHAT IT SAYS: one live Gate Sweep costs no more than it did (the middle step is the same or a tenth of a
-millisecond less in every ride). Four at once: the same in the tell and in the strike; in the strike with
+WHAT IT SAYS: one live Gate Sweep costs no more than it did (the middle step is the same or less in every
+ride, by no more than the runs stand apart). Four at once: the same in the tell and in the strike; in the strike with
 the part one run of two stands 0.9 to 1.2 ms over the before's and the other inside it: UNDER A TENTH OF A
 STEP in the worst run, and not shown in the other. So no cone costs more than it did by a tenth of a step,
 by this measure. UNKNOWN: a real GPU; the game's own page (the lay is a dev page's, no bodies, no lord); how
