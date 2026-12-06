@@ -1,9 +1,10 @@
 // The state at tick 0, and the small helpers every module uses to add a thing to it.
+import { hypot } from '../../core/math';
 import { buildData, parseLevelId } from './data';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
 import type { SimEventBody } from './events';
-import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize } from './types';
+import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
 
 /** The names of the player's options that reach the rules, in the order they are read. */
 export const OPTION_NAMES = ['reduceMotion', 'quickChests'] as const satisfies readonly (keyof PlayerOptions)[];
@@ -155,6 +156,23 @@ export function hudOverGround(state: State): HudRect[] {
 }
 
 /**
+ * How far from 1 the length of a written direction may stand: the rounding of two divisions and a root,
+ * a few steps of the number line at 1. A closeness of the float, not a number of the game.
+ */
+const DIR_HAIR = 8 * Number.EPSILON;
+
+/**
+ * T50, Rider.dir (game-plan/GAME-PLAN-systems.md l.92): true when the state's last direction ridden is not
+ * of length 1 (no length, another length, no number, no pair). The bed asks it of every state of every ride.
+ */
+export function riderDirStrays(state: State): boolean {
+  const d = state.rider.dir as Vec | undefined;
+  if (d === undefined) return true;
+  const len = hypot(d.x, d.y);
+  return !(len >= 1 - DIR_HAIR && len <= 1 + DIR_HAIR);
+}
+
+/**
  * R101 (types.ts, Rider.faceTold): the loop's write of the input `face`: the told side stands in
  * state.rider.faceTold; with no side the key is taken away, so a rider told none holds none.
  */
@@ -218,7 +236,7 @@ export function makeState(start: RunStart, seed: number, capRow: CapRow, options
     view: viewAtStart(start.view, fieldZoomStart(start, data)),
     options: optionsGiven(start.options),
     rider: {
-      pos: { x: 0, y: 0 }, prev: { x: 0, y: 0 }, vel: { x: 0, y: 0 }, facing: 1, steer: { x: 0, y: 0 },
+      pos: { x: 0, y: 0 }, prev: { x: 0, y: 0 }, vel: { x: 0, y: 0 }, facing: 1, dir: { x: 1, y: 0 }, steer: { x: 0, y: 0 },
       hp: health, maxHp: health, safetyUntil: 0, contactUntil: 0, reviveSafetyUntil: 0,
       reviveLeft: start.purchases.revive ? data.number('revive_charges') : 0,
       own: {},

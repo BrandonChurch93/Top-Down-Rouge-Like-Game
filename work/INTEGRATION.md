@@ -1344,3 +1344,7 @@ Every test of `tests/sim/contract`, `tests/sim/loop` and `tests/sim/integration`
 | `loop/gate` | a changed window asked of the view | the window is read from the base, the rectangle shown is its sides times the start read from the data |
 
 A loop in a test has a bound: three that rode a sim with none got one (`integration/settle-camera`, `loop/gate` the held clock, `contract/hazard-effect`). No fault of the RULES at 0.75 was found in these rows.
+
+### T50: the word `rider.dir` (the lead's mail of 10:05 PM MT (his ruling stamped 10:10 PM MT); written 10:08 PM MT)
+
+`Rider.dir: Vec`, the last direction ridden (`game-plan/GAME-PLAN-systems.md` l.92; addendum 036): of length 1, `(1, 0)` at a run's start, laid by `makeState`; the rider's step writes it (the rider field builder's rev), the forward weapons and the scene read it (theirs). `src/sim/contract/README.md`, its last section, says the whole of it. `riderDirStrays` is a row of the bed. The hash's rule 10 leaves the pair out while it is `(1, 0)` (a PICK), so no hash moved by this commit: the stored rides hold as they stood.

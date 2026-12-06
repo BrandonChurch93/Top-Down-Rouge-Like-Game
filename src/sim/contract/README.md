@@ -1083,3 +1083,13 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - `entryMarksStray(fight, tick?)` (`state.ts`): asked with the world's tick, true also when the marks' end is that tick or behind it. A state between two steps holds the tick last stepped (the loop moves the clock first), so the state of the tick `endAt` is the first without the key. The bed asks it so of every state of every ride (`tests/sim/integration/bed.ts`).
 - MEASURED Dec 5, 2026, 9:27 PM MT on a trial merge with the boss builder's `948f885c` (never pushed): on the real loop a giant's key stood in the states of the ticks `from` to `endAt - 1` and was gone in the state of the tick `endAt`, in all 56 calls of the two rides of `run-every-tick` and `run-away`. The helper as first written (`f1f36455`) judged one tick late; mended red first.
 - Nobody writes the key at this cut. Held by `tests/sim/contract/entry-marks.test.ts` (6 tests).
+
+### T50: `Rider.dir`, the last direction ridden (Dec 5, 2026, 10:08 PM MT; the lead's mail of 10:05 PM MT (his ruling stamped 10:10 PM MT) on the weapons builder's ask of 10:03 PM MT; addendum 036)
+
+- `Rider.dir: Vec` (`types.ts`): `game-plan/GAME-PLAN-systems.md` l.92, D3, "Facing is the last direction ridden; he keeps it while standing still. Forward weapons use it. Each run starts facing right". Of length 1, y down the screen; `makeState` lays `(1, 0)`.
+- WHO WRITES IT: the rider's step alone, on every tick he steers, from his own pair (`own.dirX`, `own.dirY` of `src/sim/rider/index.ts`), in his own rev, red first. Kept while he stands still and while he is carried. Nobody writes it at this cut: every state holds `(1, 0)`.
+- WHO READS IT: the forward weapons, the scene (the quiet mark on the ground, the Lance's beam), a bot. No reader reads the rider's own bag. A reader may go on reading the private pair until the write stands, and says so in its hand-in (the lead's order).
+- `facing` (1 or -1) stays the side his picture shows and the side an input `face` tells (`faceTold`, R101): `dir` is the way he rode, and no input but the steering moves it.
+- `riderDirStrays(state)` (`state.ts`): true when the pair is not of length 1, by the float's hair (`8 * Number.EPSILON`, a closeness of the float and no number of the game). The bed asks it of every state of every ride.
+- THE HASH, rule 10 (`hash.ts`): the pair is left out while it is `(1, 0)` and hashed whole when it is any other. PICK (the plan names no hash; the ruling says "It moves every hash; the rides are recorded anew in T50 anyway"): so the word alone moves no hash, and the hashes move in the one rev that writes it, the rider's. To undo: hash the rider as it stands.
+- Held by `tests/sim/contract/rider-dir.test.ts` (6 tests).

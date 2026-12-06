@@ -1,8 +1,8 @@
-// `Rider.dir` (T50; the weapons builder's ask of Dec 5, 2026, 10:03 PM MT on the lead's order of 10:01 PM
+// `Rider.dir` (T50; the weapons builder's ask of Dec 5, 2026, 10:03 PM MT on the lead's order of 10:02 PM
 // MT; game-plan/GAME-PLAN-systems.md l.92, D3: "Facing is the last direction ridden; he keeps it while
 // standing still. Forward weapons use it. Each run starts facing right"): the direction the knight last
 // rode, as a word of the contract, so that a forward weapon, the scene's mark on the ground and a bot read
-// it from the state and not from the rider module's own bag (the lead's ruling of 10:10 PM MT, addendum
+// it from the state and not from the rider module's own bag (the lead's mail of 10:05 PM MT, addendum
 // 036). The word, its guard and its rule of the hash are held here; the rider's step writes it and the
 // weapons and the scene read it, each in its own rev. No number of the
 // game is typed: the steers are the grid's own, the lengths the core's.

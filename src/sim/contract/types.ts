@@ -394,6 +394,23 @@ export interface Rider {
    * rider's step reads this key.
    */
   faceTold?: 1 | -1;
+  /**
+   * T50 (the lead's mail of Dec 5, 2026, 10:05 PM MT on the weapons builder's ask of 10:03 PM MT; addendum
+   * 036; game-plan/GAME-PLAN-systems.md l.92, D3: "Facing is the last direction ridden; he keeps it while
+   * standing still. Forward weapons use it." and "Each run starts facing right"): the direction the knight
+   * last rode, of length 1, y down the screen as every place of the state; (1, 0) at a run's start, laid by
+   * makeState. Written by the rider's step alone, on every tick he steers (his own bag's dirX, dirY told to
+   * the state), and kept while he stands still and while he is carried.
+   * `facing` stays the side his picture shows (BALANCE-feel.md l.263: one gallop facing, mirrored for left
+   * travel) and the side an input `face` tells (faceTold): this word is the way he rode, not the way he
+   * looks, and no input but the steering moves it.
+   * Readers: the forward weapons, the scene's quiet mark on the ground and the Lance's beam, a bot. No
+   * reader reads the rider's own bag for it. riderDirStrays(state) of state.ts says when the pair is not
+   * of length 1 (the bed asks it of every state of every ride).
+   * Hashed by rule 10 of hash.ts: left out while it stands at the start's (1, 0), so the word alone moves
+   * no hash; the rider's write moves the hash of every ride that steers another way than right.
+   */
+  dir: Vec;
   /** The steering of the last `steer` input, on the grid of STEER_GRID. */
   steer: Vec;
   hp: number;
