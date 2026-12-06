@@ -1413,7 +1413,8 @@ export interface Hazard {
    * roles' builder's word of 1:03 PM MT on his maker): where the pieces have two ends (a capsule, a box:
    * pieceEndsOf of pieces.ts) the first end of each piece lies on the last end of the piece before it, to
    * a rounding, while both are in their tell: the told thing is one unbroken middle line, and a length
-   * along it is a true length. From the tick a piece is live its maker may write its shape
+   * along it is a true length (piecePathOf of pieces.ts gives the raw list; the picture's seam carries
+   * the path, src/contracts/world.ts, WorldItem.path). From the tick a piece is live its maker may write its shape
    * anew each tick (the part flown on that tick), so a live piece is not asked.
    * PICK (the lead's mail of Dec 6, 2026, 12:29 PM MT, "a piece of the one drawn thing whose first piece
    * has this id, laid first piece first"; the plan is silent, game-plan/ENEMIES-lords.md l.31 asks only

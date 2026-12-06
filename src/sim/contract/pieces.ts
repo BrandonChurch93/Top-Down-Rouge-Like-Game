@@ -48,6 +48,25 @@ function toldShape(hazard: Hazard): AnyShape {
   return hazard.mark?.shape ?? hazard.shape;
 }
 
+/**
+ * The middle line of a thing as its pieces say it: x then y of the first end of the first piece, then of
+ * the last end of every piece (each joint once), as the shapes of the pieces handed in stand (piecesOf, in
+ * their tell: pieceStrays holds that they join then). Null where there are fewer than two pieces or one of
+ * them has no two ends. The raw list: a reader that wants the tips of round ends moves the two outer
+ * places out by half the breadth itself (the scene does, src/contracts/world.ts, WorldItem.path).
+ */
+export function piecePathOf(pieces: readonly Hazard[]): number[] | null {
+  const ends = pieces.map((hazard) => pieceEndsOf(toldShape(hazard)));
+  const first = ends[0];
+  if (first === undefined || first === null || ends.length === [first].length) return null;
+  const path = [first.x0, first.y0];
+  for (const e of ends) {
+    if (e === null) return null;
+    path.push(e.x1, e.y1);
+  }
+  return path;
+}
+
 /** The measure of a piece for the hair of a joint: its middle line's length and its half breadth. */
 function measureOf(shape: AnyShape, ends: PieceEnds): number {
   return hypot(ends.x1 - ends.x0, ends.y1 - ends.y0) + (shape.kind === 'capsule' ? shape.r : shape.kind === 'box' ? shape.w : 0);
