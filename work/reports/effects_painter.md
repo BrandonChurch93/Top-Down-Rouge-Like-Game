@@ -1,5 +1,25 @@
 # effects_painter: report (newest on top)
 
+## THE HAND-IN FOR T50: FX 41 + FX 45 + FX 46 IN ONE SHA, 169e5703e6189c8ee451561627dc227a6517f534, ON MAIN bb9f84f1 (written 9:34 PM MT, Dec 5, clock read)
+
+Start 2:32 AM MT, Dec 3; 4022 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHAT IT IS: `git merge origin/main` (main bb9f84f150ca31cc1bc0f703a460adb27c46fc08, T49 landed 7:31 PM MT by the lead's mail of 7:33 PM) into `agent/world-effects` at 8732f166: a merge, no rebase, no force; it merged clean by itself (ASSETS.md joined by git, no hand). The merge commit is 169e5703e6189c8ee451561627dc227a6517f534 (parents 8732f166 and bb9f84f1). It holds FX 41 (the stray coins, the knife's frame), FX 45 and FX 46 (the Great Barrel) as mailed, nothing new of mine.
+
+RAN on 169e5703, MEASURED:
+- Quick list in the clone, 8:14 PM MT: tsc no output; 29 files, 474 passed, 0 failed, 3 expected fail.
+- THE WHOLE RUN, alone and niced, in the thrown-away tree `/tmp/wr` at 169e5703 (`/tmp/whole2.sh`: `npm run art`, `npm test`, `npm run build`, `npm run marks`), 8:15:06 PM to 9:34:03 PM MT:
+  - `npm run art` exit 0. It moved two files of the tree, neither committed (Q1's alone): `public/assets/common/common-0.webp` and `public/assets/common/pack.json` (the knife's frame of `assets-src/fx-knife/`). The common pack it made: 233 frames, one sheet of 2048x1608, 13,172,736 B of picture memory, the same bytes as main's 232 frames (the sheet's size did not move). Land 1's pack: 1995 frames, 27 sheets, 176,413,840 B, not moved.
+  - `npm test` exit 0 (its script runs `plan-values --check`, `tsc --noEmit`, then vitest): 1456 files, 1456 passed, 0 failed; tests 23,537 passed, 0 failed, 10 expected fail, 102 skipped, 15 todo; 4457 s. The four ledger tests that were red on the old main (c2535c66) are green on this one.
+  - `npm run build` exit 0: dist 3727 files, 137,103,336 B; 0 paths that are not relative, 0 outside addresses that could be loaded.
+  - `npm run marks` exit 0: PASS, 916 pictures read.
+  - Free disk after it: 1367 MB (1600 MB before the tree was moved to the sha; no new tree was made, the rule of 3 GB allows none).
+- `src/data/MANIFEST.json`: not moved by this branch (`git diff origin/main 169e5703 -- src/data/MANIFEST.json public/assets src/world/sheets/packs.json` is empty); the run moved none of them but the two files of the common pack above.
+- THE ROOM: the sheets builder's count after the knife's frame, STATED by him at 3:56 PM MT: the common pack 233 frames in one sheet; MEASURED the same in this run's tree. Land 1's pack gets no frame of this hand-in.
+- Expected fails of mine that stay until the scene's items are on main: `tests/world/effects/great-order.test.ts`, `tests/world/effects/strays-order.test.ts`.
+
+NOT DONE in this sha: the clip of the Great Barrel's burst over the knight with the interface on (ruled for T50, by the capture's door); the pennant's line (owed at T50); `shotFactsOf`/`SHOTS_KEPT` still stand though `from` and `flown` are on main now (a later rev, red first).
+
 ## FOR T50, WORDS OF OTHERS KEPT: THE CLIP'S DOORS, THE SCENE'S KEG ITEMS, WHO DRAWS THE GREAT BARREL WHEN (written 6:05 PM MT, Dec 5, clock read; no file moved; main still c2535c66)
 
 Start 2:32 AM MT, Dec 3; 3813 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
