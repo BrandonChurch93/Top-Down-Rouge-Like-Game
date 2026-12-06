@@ -1255,7 +1255,7 @@ const effectsDev = {
     const kept = (st.shapes ?? []).filter((sh) => !(mine && (sh as unknown as { weapon: string }).weapon === 'censer'));
     scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, []);
     // the Pyre Nova's ring stands for the picture as the Censer's circle does: the scene reads the list of shapes anew at every draw
-    stood = mine || laid.some((l) => l.weapon === PYRE_LOOK || l.weapon === STONE_LOOK) ? { tick: now, shapes: [...kept, ...shapes] } : null;
+    stood = mine || laid.some((l) => l.weapon === PYRE_LOOK || l.weapon === STONE_LOOK || l.weapon === HATCHET_LOOK || l.weapon === GLAIVE_LOOK) ? { tick: now, shapes: [...kept, ...shapes] } : null;
     return laid;
   },
   /**
