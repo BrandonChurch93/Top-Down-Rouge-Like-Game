@@ -4,7 +4,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 
 WORKING pictures, not approved: what Brandon has not seen is not approved. NOTHING of this folder is in the game or in a pack: there is no `part.json` here (the packer takes a folder by its `part.json`), and no file of `src/` names it. The folder is the floors builder's by the lead's mail of Dec 6, 2026, 3:04 AM MT, (2) ("yours, a first sheet of the rim").
 
-## FIRST SHEET: A LOOK (made Dec 6, 2026, 3:15 to 3:25 AM MT)
+## FIRST SHEET: A LOOK (made Dec 6, 2026, 3:15 to 3:20 AM MT)
 
 WHAT THE RIM IS: layer (a) of the dusk by layers (the lead's rulings of Dec 6, 2:45, 3:04 and 3:17 AM MT): the edge of the wood where land 1 has its wall: trunks' bases, root flares, mossy stones. The ground under it (b) is the floor's; the mist, the shafts and the dark toward the window's edges are the scene's light.
 

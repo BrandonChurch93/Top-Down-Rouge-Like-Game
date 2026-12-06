@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## LAND 2, THE RIM OF TREES AND ROOTS, THE FIRST WORKING SHEET: A LOOK (the lead's mails of Dec 6, 2026, 3:04 and 3:17 AM MT; made 3:15 to 3:21 AM MT, before the closer sheet of land 1 because the landing mail of T50 had not come; no hand-in asked; nothing packed, nothing in src/)
+## LAND 2, THE RIM OF TREES AND ROOTS, THE FIRST WORKING SHEET: A LOOK (the lead's mails of Dec 6, 2026, 3:04 and 3:17 AM MT; made 3:15 to 3:20 AM MT, before the closer sheet of land 1 because the landing mail of T50 had not come; no hand-in asked; nothing packed, nothing in src/)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
