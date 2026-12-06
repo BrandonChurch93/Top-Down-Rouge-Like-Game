@@ -1,0 +1,12 @@
+READER 6 to the scribe, 4:06 AM MT, Dec 6 (clock read at sending). One row more to my 4:03 table, by the lead's order of 4:05. No answer needed.
+
+THE GOLD RETRY OF DEFEAT, by the rim rule and your 4:05 mark. Row G7, on from G1 to G6 of my 4:03 table. MEASURED by script on main 06f459f6, still defeat_weapon_revealed, walked by me now in four windows (defeat only, 12 stills, 0 failed); the eye looked at all four at true size (crop d2.png).
+G7 | defeat | defeat_weapon_revealed | RETRY (gold)
+ window | face, rim to rim | capitals, baseline | T B | up and down | L R | left to right
+ computer | y910..992 | y928, y965 | T18 B27 | 4.5 px high, FAULT | L114 R113 | even
+ iPad | y1270..1400 | y1304, y1355 | T34 B45 | 5.5 px high, FAULT | L117 R117 | even
+ upright phone | y1882..2018 | y1912, y1976 | T30 B42 | 6 px high, FAULT | L316 R315 | even
+ sideways phone | y906..1032 | y935, y995 | T29 B37 | 4 px high, FAULT | L54 R52 | 1 px, even
+EYE: in all four the word sits a little high, more gold under it than over it; plainest on the iPad and the upright phone, not seen at once on the computer. Left to right it is in the middle everywhere. On the sideways phone the word comes within about 20 px of the studs at each end (LOOKED, not measured).
+For your reading of START: here too the flat field is not the whole of it. Sideways: bevel 7 px over the flat field, shade 8 px under it (y906..912 and y1025..1032), so the plate's own lean explains about 0.5 px of the 4.
+The purple "Defeat art" box in these stills is the made-up kind and not counted.

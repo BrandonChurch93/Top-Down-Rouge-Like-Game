@@ -227,6 +227,192 @@ def held(name, row, of, im, found, more, lays, faults):
     return longest
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# KIT 53: THE TWO-LINE NAME PLATE OF A BOSS, `plate.boss_name.tall` (the lead's rule of Dec 6, 2026, 1:50 AM MT,
+# point 4: "No ink on a border: a name too long for its plate goes to a smaller size down to the kit's least size or
+# to a plate made for two lines, never over the rim"; the kit builder's table of 2:04 AM, row (a), and the lead's
+# word of 2:05 AM: "KIT 53's TABLE STANDS"). The kept plate `plate.boss_name` has ONE stud at each end, at the
+# middle of its height, and each stud's shade falls into the lower corner's bevel: no row under a stud is field
+# alone, so rows cannot be laid in under the studs as `taller` lays them. What is done instead (`taller_moved`),
+# NOTHING GENERATED, PAINTED OR STRETCHED, every px a px of the kept plate:
+#   1. rows of the plate's ONE row over the studs that is field and straight sides alone (`moved.row`) are laid in
+#      under that row, half of the rows asked; so the head stands as it stood and the row lies beside itself;
+#   2. the other half are laid in under the last row of the straight sides (`moved.foot`): that row, with the
+#      columns of each stud's shade (`moved.stud`, mirrored for the right end) taken from `moved.row`, where the
+#      field is clean; so the foot stands as it stood, lower by the rows laid in;
+#   3. each stud's shade under the foot row (`moved.shade`, rows of the lower bevel's corner) goes with its stud:
+#      its px are laid under the stud where they lay, and where they stood the same columns of `moved.row` stand.
+# So both studs stand at the middle of the taller plate's height with their whole shade, and the corner under each
+# is field. What is HELD (a fault, exit 1): every px of the taller picture outside the two shade boxes is the px of
+# the same column of a row of the kept plate; where a moved box meets the field laid beside it, no px differs from
+# its neighbour by more than SEAM levels (measured and printed); the studs are read at the middle of both heights;
+# and the name's room (words.json) holds two lines of the name at its full size on every carried layout of the
+# boss's bar where a name of that layout does not hold on one line of its box (the face's own advances).
+BAR_LAYOUTS = ROOT / 'src/ui/layouts/boss_bar'
+BAR_PLATE, BAR_NAME = 'boss name plate', 'boss name'
+# A seam: the most levels (of 255, any channel) a px laid in may differ from the px it comes to lie beside.
+SEAM = 12
+# Gold of a stud on the dark field: red well over blue, and light.
+STUD_RED_OVER_BLUE, STUD_LIGHT = 40, 45
+
+
+def studs_two(im):
+    """The two studs of a plate with one at each end: the gold things that stand free in the dark field."""
+    a = np.asarray(im).astype(int)
+    gold = (a[..., 3] > SOLID) & (a[..., 0] - a[..., 2] > STUD_RED_OVER_BLUE) & (a[..., :3].sum(2) / 3 > STUD_LIGHT)
+    labels, n = ndimage.label(gold)
+    found = []
+    for ys, xs in ndimage.find_objects(labels):
+        w, h = xs.stop - xs.start, ys.stop - ys.start
+        if w < im.height / 2 and h < im.height / 2 and w > im.height / 6 and h > im.height / 6 and w > 2 * h / 3 and h > 2 * w / 3 and im.height / 3 < (ys.start + ys.stop) / 2 < 2 * im.height / 3:
+            found.append([int(xs.start) - 1, int(ys.start) - 1, w + 2, h + 2])
+    if len(found) != 2: raise SystemExit(f'tall: the plate shows {len(found)} free studs, not two')
+    found.sort()
+    return found
+
+
+def zones_of(wide, moved):
+    """The columns of the three zones: the ends (each end's rim and bevel), the field far from the studs, and the
+    studs' own between them."""
+    x = np.arange(wide)
+    ends = (x < moved['ends']) | (x >= wide - moved['ends'])
+    far = (x >= moved['far']) & (x < wide - moved['far'])
+    return ends, far, ~ends & ~far
+
+
+def taller_moved(im, high, moved):
+    """The plate `high` px high with its two studs at the middle (see the head of this part). Returns the picture
+    and its measures: the rows laid in, the greatest seam, the picture before the shades were laid under the studs."""
+    a = np.asarray(im)
+    wide, more = im.width, high - im.height
+    if more <= 0 or more % 2: raise SystemExit(f'tall: {more} rows more are no even number of rows from 2')
+    half, row, side, foot = more // 2, moved['row'], moved['side'], moved['foot']
+    mirror = lambda b: [wide - b[0] - b[2], b[1], b[2], b[3]]
+    stud = [moved['stud'], mirror(moved['stud'])]
+    shade = [b for box in moved['shade'] for b in (box, mirror(box))]
+    if not row < side < foot: raise SystemExit('tall: the clean row, the first row of the straight sides and the foot row do not stand in that order')
+    for b in stud:
+        if b[1] != row + 1 or b[1] + b[3] - 1 != foot or b[0] != moved['ends'] and b[0] + b[2] != wide - moved['ends']: raise SystemExit('tall: a stud\'s box does not stand from under the clean row to the foot row, from the end\'s zone')
+    if moved['stud'][0] + moved['stud'][2] != moved['far']: raise SystemExit('tall: the stud\'s box does not end where the far field begins')
+    for b in shade:
+        if b[1] <= foot or b[0] < moved['ends'] or b[0] + b[2] > wide - moved['ends']: raise SystemExit('tall: a shade\'s box does not lie under the foot row, between the ends')
+    ends, far, near = zones_of(wide, moved)
+    # the far field's rows laid in: a walk up from the row and down again to it, so each lies beside its neighbour or itself
+    up = [row - k for k in range((half + 1) // 2)]
+    upper = (up + up[::-1])[:half] if half % 2 == 0 else (up + up[-2::-1])
+    down = [foot - k for k in range((half + 1) // 2)]
+    lower = (down + down[::-1])[:half] if half % 2 == 0 else (down + down[-2::-1])
+    if len(upper) != half or len(lower) != half: raise SystemExit('tall: the far field\'s walk is not half the rows asked')
+    out = np.zeros((high, wide, a.shape[2]), a.dtype)
+    # the ends: the head down to the first straight row, that row `half` times, on to the foot row, that row `half` times, the foot
+    rows_ends = list(range(0, side + 1)) + [side] * half + list(range(side + 1, foot + 1)) + [foot] * half + list(range(foot + 1, im.height))
+    out[:, ends] = a[rows_ends][:, ends]
+    # the far field: the head down to the clean row, the walk, on to the foot row, the walk, the foot
+    rows_far = list(range(0, row + 1)) + upper + list(range(row + 1, foot + 1)) + lower + list(range(foot + 1, im.height))
+    out[:, far] = a[rows_far][:, far]
+    # the studs' own: the head down to the clean row, that row `half` times, on to the foot row, the clean row
+    # `half` times, the foot with the clean row's px where the stud's shade stood
+    rows_near = list(range(0, row + 1)) + [row] * half + list(range(row + 1, foot + 1)) + [row] * half + list(range(foot + 1, im.height))
+    out[:, near] = a[rows_near][:, near]
+    for b in shade: out[b[1] + more:b[1] + more + b[3], b[0]:b[0] + b[2]] = a[row, b[0]:b[0] + b[2]][None]
+    plain = out.copy()                                  # before the shades are laid under their studs
+    for b in shade: out[b[1] + half:b[1] + half + b[3], b[0]:b[0] + b[2]] = a[b[1]:b[1] + b[3], b[0]:b[0] + b[2]]
+    # the seams, a px against the px it has come to lie beside: across, where two zones meet, in every row from the
+    # clean row down to the last row a shade stood in; and round every shade's box, where it lies and where it stood
+    o = out.astype(int)
+    last = max(b[1] + b[3] for b in shade) + more
+    seam = 0
+    for x in (moved['ends'], moved['far'], wide - moved['far'], wide - moved['ends']):
+        seam = max(seam, int(np.abs(o[row:last + 1, x - 1, :3] - o[row:last + 1, x, :3]).max() - np.abs(a[row:foot + 1, x - 1, :3].astype(int) - a[row:foot + 1, x, :3].astype(int)).max()))
+    def edge(x0, y0, x1, y1):
+        nonlocal seam
+        for ya, yb in ((y0 - 1, y0), (y1 - 1, y1)): seam = max(seam, int(np.abs(o[ya, x0:x1, :3] - o[yb, x0:x1, :3]).max()))
+        for xa, xb in ((x0 - 1, x0), (x1 - 1, x1)): seam = max(seam, int(np.abs(o[y0:y1, xa, :3] - o[y0:y1, xb, :3]).max()))
+    for b in shade: edge(b[0], b[1] + more, b[0] + b[2], b[1] + more + b[3])
+    under = max(b[1] + b[3] for b in shade) + half      # the row under the lowest shade where it lies now
+    for b in stud: seam = max(seam, int(np.abs(o[under - 1, b[0]:b[0] + b[2], :3] - o[under, b[0]:b[0] + b[2], :3]).max()))
+    return Image.fromarray(out), {'more': more, 'half': half, 'seam': seam, 'plain': plain, 'zones': (ends, far, near), 'walk': [upper[-1 if half % 2 else (half - 1) // 2], row]}
+
+
+def text_of(key, vars_):
+    def find(n):
+        if isinstance(n, dict):
+            if isinstance(n.get(key), str): return n[key]
+            for v in n.values():
+                got = find(v)
+                if got is not None: return got
+        return None
+    words = find(texts)
+    if words is None: raise SystemExit(f'tall: src/data/text.json holds no text {key}')
+    for k, v in (vars_ or {}).items(): words = words.replace('{' + k + '}', str(v))
+    return words
+
+
+def held_name(name, row, of, tall, found, faults):
+    """What is held of the taller name plate's words: the studs, the name's sides, and its room on the layouts."""
+    fault = lambda why: faults.append(f'{name}: {why}')
+    w = row['words']
+    if w['studs'] != found: fault(f'words.json says its studs are {w["studs"]}, and the picture reads {found}')
+    wide, high = tall.size
+    for b in found:
+        if abs(b[1] + b[3] / 2 - high / 2) > 1: fault(f'a stud\'s middle stands at {b[1] + b[3] / 2:g}, not at the middle of {high}')
+    left = max(b[0] + b[2] + b[2] / 2 for b in found if b[0] < wide / 2)
+    right = max(wide - b[0] + b[2] / 2 for b in found if b[0] > wide / 2)
+    if w['name'][0] < left or w['name'][2] < right: fault(f'its name\'s sides {w["name"][0]} and {w["name"][2]} are not half a stud clear of the studs ({left:g} and {right:g})')
+    room_px = high - w['name'][1] - w['name'][3]
+    tight, two = None, 0
+    for path in sorted(BAR_LAYOUTS.glob('*.json')):
+        lay = json.loads(path.read_text())
+        plates = [e for e in lay['elements'] if e.get('name') == BAR_PLATE and e.get('part') == of]
+        names = [e for e in lay['elements'] if e.get('name') == BAR_NAME]
+        if len(plates) != 1 or len(names) != 1: continue
+        plate, nm = plates[0], names[0]
+        lines = nm.get('lines', 1)
+        if lines < w['lines']: continue
+        words = text_of(nm['text_key'], nm.get('vars')) if 'text_key' in nm else nm.get('text', '')
+        if wide_of(words, nm['size'], nm['style']) <= nm['box'][2]: continue      # holds on one line of its box
+        two += 1
+        s = plate['box'][3] / (high - row['high'] + kit['rows'][of]['size'][1])   # units of the layout to a px: the one-line plate's scale
+        line = nm['box'][3] / lines
+        room = room_px * s
+        if room + ROUNDING < w['lines'] * line: fault(f'{path.name}: its name\'s room is {room:g} high for {w["lines"]} lines of {line:g}')
+        if tight is None or room - w['lines'] * line < tight[0]: tight = (room - w['lines'] * line, path.name, room, w['lines'] * line, words)
+    if two == 0: fault('no carried layout of the boss\'s bar holds a name that takes two lines')
+    return tight, two
+
+
+def main_moved(name, row, words, binds, check, faults):
+    of = row['of']
+    base = kit['rows'][of]
+    im = Image.open(SRC / base['original']).convert('RGBA')
+    if list(im.size) != base['size']: faults.append(f'{of}: its original is not of the size kit.json says')
+    one = studs_two(im)
+    tall, walk = taller_moved(im, row['high'], row['moved'])
+    a, t, plain = np.asarray(im), np.asarray(tall), walk['plain']
+    # every px outside the moved shades is the px of the same column of a row of the kept plate, but for the columns
+    # of the stud's and the shade's boxes in the rows laid in and where the shade stood, which are the clean row's
+    ends, far, near = walk['zones']
+    for zone, cols in (('the ends', ends), ('the far field', far)):
+        if not all(any((plain[y][cols] == a[k][cols]).all() for k in range(im.height)) for y in range(tall.height)): faults.append(f'{name}: in {zone} a row of the picture is no row of {base["original"]}')
+    clean = a[row['moved']['row']]
+    if not all(any(((plain[y][near] == a[k][near]) | (plain[y][near] == clean[near])).all() for k in range(im.height)) for y in range(tall.height)): faults.append(f'{name}: in the studs\' columns a px is neither its row\'s nor the clean row\'s')
+    if not (t == plain).all(-1)[:, ~near].all(): faults.append(f'{name}: a shade was laid outside the studs\' columns')
+    if walk['seam'] > SEAM: faults.append(f'{name}: a moved box meets the field with a step of {walk["seam"]} levels, over {SEAM}')
+    data = png(tall)
+    path = HERE / f'{name}.png'
+    if check:
+        if not path.exists() or path.read_bytes() != data: faults.append(f'{name}.png is not what {base["original"]} gives now')
+    else: path.write_bytes(data)
+    found = studs_two(tall)
+    if [[b[0], b[1] + walk['half'], b[2], b[3]] for b in one] != found: faults.append(f'{name}: its studs {found} are not the kept plate\'s {one}, lower by {walk["half"]}')
+    tight, two = held_name(name, row, of, tall, found, faults)
+    bind = binds.get(name)
+    if bind is not None and bind.get('caps') != base['caps']: faults.append(f'{name}: binds.json says its caps are {bind.get("caps")}, and {of}\'s are {base["caps"]}')
+    if row['words'].get('one_line') != im.height: faults.append(f'{name}: words.json says the one-line plate is {row["words"].get("one_line")} px high at this picture\'s scale, and it is {im.height}')
+    print(f'tall: {name}.png {tall.width} x {tall.height} from {base["original"]} ({im.width} x {im.height}): {walk["more"]} rows of its own laid in, {walk["half"]} under row {row["moved"]["row"]} (at the ends under row {row["moved"]["side"]}; in the far field a walk of the rows {walk["walk"][0]} to {walk["walk"][1]} and back) and {walk["half"]} under row {row["moved"]["foot"]}; the studs at {found}; the greatest seam {walk["seam"]} levels of 255 (at most {SEAM}); {len(data)} B')
+    if tight: print(f'tall: {name}: {row["words"]["lines"]} lines; name {row["words"]["name"]}; {two} carried layouts of the boss\'s bar hold a name that takes two lines; the room nearest its lines on {tight[1]} ("{tight[4]}"): {tight[2]:.2f} for {tight[3]:.2f}')
+
+
 def main():
     check = '--check' in sys.argv[1:]
     words = json.loads(WORDS.read_text())['rows']
@@ -236,6 +422,7 @@ def main():
     for name, row in words.items():
         of = row.get('of')
         if of is None: continue
+        if 'moved' in row: main_moved(name, row, words, binds, check, faults); made += 1; continue
         base = kit['rows'][of]
         if 'words' not in words.get(of, {}) or words[of]['words'].get('taller') != name: faults.append(f'{of}: words.json does not name {name} as its taller plate')
         im = Image.open(SRC / base['original']).convert('RGBA')

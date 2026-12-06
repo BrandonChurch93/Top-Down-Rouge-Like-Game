@@ -58,6 +58,10 @@ export interface ShapePainters {
   curse(settings: SettingsOf): WorldPainter;
   /** The Unbroken Charge's wave (unbroken.ts): it reads what is left of its shape's light itself. */
   unbrokenWave(settings: SettingsOf): WorldPainter;
+  /** The Pyre Nova's ring of flame (pyre.ts): it reads what is left of its shape's light itself. */
+  pyre(settings: SettingsOf): WorldPainter;
+  /** The Rune Stones' stone in flight (stones.ts): it reads what is left of its shape itself. */
+  stone(): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -209,6 +213,7 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * a mark (game-plan/BALANCE-weapons.md l.1206: "Greatsword (Crimson Oath circle), Knight's Lance (Sunderlance
  * line and burst), Fireball, Pyre Nova, Frost Horn, Iron Bulwark, Thunder Bell, ... Censer, ..."): seven looks,
  * eight pictures (the Lance's thrust and its Sunder burst are one look).
+ * AND THE PYRE NOVA, the same line's fourth name, since Dec 6, 2026 (pyre.ts): nine looks, ten pictures.
  * AND THE UNBROKEN CHARGE (the same line: "The six fusions do the same"; the lead's ruling of Dec 5, 2026, 2:05 AM MT
  * on the look's sheet, its Q4): its thrust and its wave, one look.
  * PICK (the same line): the Greatsword is listed WHOLE, every cut and every form, where the plan's words in
@@ -216,7 +221,7 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * arc across a mark is as bright a shape as the round. To undo: name the Greatsword's evolved form a painter of
  * its own in index.ts and say the word on that one alone.
  */
-export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge'];
+export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge'];
 
 /** The Unbroken Charge's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1206, so it is listed above). */
 export const UNBROKEN_CHARGE = 'unbroken_charge';
@@ -258,6 +263,14 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     { look: 'censer', painter: only('circle', whileListed(of.censer(settings))) },
     // a thread a strike, from where the curse leaves to the body struck, on the strike's one tick
     { look: 'blight_curse', painter: curseOf(of.curse(settings), facts) },
+    // THE PYRE NOVA (game-plan/BALANCE-weapons.md l.426: "A ring of flame grows from the knight and pushes."; the
+    // lead's order of Dec 6, 2026, 12:30 AM MT): a ring at the knight, its band the band that hits on this tick,
+    // for the ring's growth; then it goes out where it ended (pyre.ts). The rules lay no shape for its wind-up.
+    { look: 'pyre_nova', painter: notTell(only('ring', of.pyre(settings))) },
+    // THE RUNE STONES (game-plan/BALANCE-weapons.md l.703; the lead's order of Dec 6, 2026, 12:30 AM MT): a circle
+    // a stone in flight, for as long as the rules list it: the stone lifted over the shadow that is its hit
+    // (stones.ts). Not light, and not in the plan's list of what a danger mark holds down (l.1208).
+    { look: 'rune_stones', painter: only('circle', of.stone()) },
     // THE UNBROKEN CHARGE (the fusion of the Lance and the Bulwark; the mapper's row O961; the lead's rulings of
     // Dec 5, 2026, 2:05 AM MT on the look's sheet): a capsule a thrust, THE LANCE'S OWN, untinted; a circle the
     // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.
