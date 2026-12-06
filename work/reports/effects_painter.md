@@ -1,5 +1,32 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 8:12 AM MT: DEAD FUSE, THE BOULDERS: the keg's older, softer puff beside the built puff, A SHEET FIRST, NOTHING BUILT
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 8:12 AM MT (clock read 8:12 AM). Start 2:32 AM MT, Dec 3. Takes: 36 made in all (STATED from my own notes), none new, none in this work.
+
+THE ORDER (the lead, 7:53 AM MT): "at its brightest step the heap reads as a pile of dark boulders, not as smoke after a burst. So 0.6 is the cure of the mark; the boulders are a second fault that 0.6 only softens. ... ONE sheet first, nothing built: the keg's older, softer puff picture from land 1's pack laid in the heap at 0.6, beside the built puff at 0.6 and at 0.8, computer and upright phone, 100 percent, with a danger mark under each; name on it the cost in the pack (0 if the picture is already there)".
+
+WHAT WAS MADE (nothing the game loads moved; `src/world/effects/deadfuse.ts` is the build's, the trials stood in the working tree alone while the stills were made):
+- `assets-src/fx-keg/puff_sheet.py`, `faults/puff.txt`, `proof/puff-measures.json` and ONE sheet: `assets-src/fx-keg/proof/Dusk Knight - Dead Fuse heap, the keg's older softer puff beside the built puff at 0.6 and 0.8, a danger mark under each, computer and upright phone - main fe55e8f6 - 2430x3936.jpg` (2,456,113 B; jpg at quality 84 to stay under the 3,000,000 B; the stills are kept at their own pixels in `out/work/puff_<w|p>_<a|b|c|e|d>` and `lone_w_<a|c|e|d>`, not committed).
+- THE STATES: a the build (`fx-keg/puff-1`, peak 0.6); b the same at 0.8; c `fx-keg/puff-2` at 0.6, the picture as wide as the built puff's; e the same 1.2 times as wide; d the same at the size it has beside puff-1 in the keg's own part (1.40 times as wide), measured and NOT SHOWN. The widths of c, e and d are my own trials: the order named the picture and the peak, not the width.
+- THE STILLS: the dev page of this head (main fe55e8f6 in it), land 1 level 3, seed 20261202, the closer view, the computer at tick 6390 (19 pops) and the upright phone at tick 7088 (22 pops), a stand-in mark in its tell laid on the middle of the pops; a lone pop on the computer at tick 6377. NO INTERFACE.
+
+THE COST IN THE PACK: 0. `fx-keg/puff-2` is a frame of land 1's pack on main fe55e8f6 (201 by 217 px; read from `public/assets/la1/pack.json` of origin/main and from the pack the stills drew). Lands 2 to 8 hold neither puff. If the puff later rides the common pack: 174,468 B as pixels in memory against the built one's 81,796 B (width times height times four; the sheets builder's to count).
+
+MEASURED by the script before the sheet was written, on the kept pictures: in each window the pictures with no pop are equal pixel for pixel in every state (two states differ by the pop alone); the pictures set side by side differ pixel for pixel (the least: 43,078 px between two states); the heap's pixels and the edges' pixels under it counted by the script equal the page's; the stand-in mark read back from the drawn picture: its middle +3.2, -5.1 px from where the page laid it on the computer and +5.6, +4.4 px on the phone (0 wanted; a still drawn at the tick's start shows the view one tick late), radius 162.6 and 198.7 px.
+- The dark edge under the heap, computer then phone: a 37 and 34 percent; b 41 and 39; c 36 and 33; e 46 and 44; d 59 and 52.
+- The heap's share of the window with the mark under it: a 2.97 and 2.08 percent; b 3.02 and 2.12; c 2.78 and 1.95; e 3.37 and 2.28.
+- The lone pop (computer): a 5,171 px differ from the twin, c 4,456, e 6,015.
+STATED (the dev tool's own count on the same pictures; no test holds it yet): the pairs read through at 3:1: a 76 and 77 in 100; b 69 and 59; c 82 and 83; e 72 and 72; d 59 and 57. The marks' judge: PASS in all (it cannot fail a covered edge). STATED from the look's own shares: the built puff is drawn 31 to 49 px across on the computer and 38 to 59 on the phone at the strike's end, its file 143 px: no picture is drawn larger than its file in any state.
+
+MY FAULTS (the sheet's own text, `faults/puff.txt`, written after looking at 100 and 300 percent): 1 the build at 0.6 is still a pile of dark lumps (ONE THING READS AS ANOTHER), the lone pop two lumps of coal; 2 the older puff as wide: thin smoke lying low, the mark read best, but nearly gone on the lone pop (EMPTY) and its wisps read as grit (BLURRY); 3 a fifth wider: a soft bank of smoke, the nearest to smoke after a burst, but it costs the warning and turns olive over grass (FLAT); 4 all: one picture in one tone, the outlines cross as a net; 5 not cured by any: a third to a half of the warning's edge under the heap, the bar under the smoke; 6 not judged: motion, a clean lone pop (this ride has none: the marks painter's dashes lie over it), the other windows, the interface.
+
+MY PICK: the older puff as wide as the built one, at 0.6. If the lone pop must have more body, the width is one named pick between 1.0 and 1.2, each tenth costing the warning about 5 pairs in 100 by these two points alone. Built red first on the lead's word, not before.
+
+NOT DONE: a clean lone pop (a ride or a dev door for one Sapper alone); the film of the pick in motion; the iPad and the sideways phone.
+
 ## Dec 6, 2026, 7:56 AM MT: T52 CUT, THE SECOND SHA: the Dead Fuse's puffs peak at 0.6 (the lead's ruling of 7:53 AM MT), red first
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
