@@ -1,0 +1,450 @@
+{
+ "sheet": "Dusk Knight - Rime Glaive trace built today beside the sliver, palest floor of land 5 and darkest ground of land 1, computer and upright phone at 100 and 300 percent - main 06f459f6 - 3792x1925.png",
+ "bytes": 1111056,
+ "main": "06f459f6",
+ "seenFrom": 9,
+ "allowPx": 1.5,
+ "darker": 12,
+ "measures": {
+  "land 5 wide": {
+   "level": "5.3",
+   "tick": 616,
+   "key": "glaiveOt26R",
+   "pxDifferTodayFromSliver": 1606,
+   "pxDifferTodayFromBare": 3925,
+   "pxDifferSliverFromBare": 3997,
+   "today": {
+    "pxPerL": 106.667,
+    "glaiveGround": [
+     1325.49,
+     579.18
+    ],
+    "rowOfTheTrace": 558.92,
+    "seenPxInTheBand": 936,
+    "pxDarkerThanTheFloorAndTheDeepBlue": 60,
+    "rowsAcrossAll": 8,
+    "runsOnTheRow": 5
+   },
+   "sliver": {
+    "pxPerL": 106.667,
+    "glaiveGround": [
+     1325.49,
+     579.18
+    ],
+    "rowOfTheTrace": 558.92,
+    "seenPxInTheBand": 1033,
+    "pxDarkerThanTheFloorAndTheDeepBlue": 0,
+    "rowsAcrossAll": 10,
+    "sliversWantedWhole": 3,
+    "runsOnTheRow": 4,
+    "slivers": [
+     {
+      "n": 2,
+      "from": 1069.49,
+      "to": 1117.84,
+      "alpha": 0.189,
+      "seenFrom": 1071,
+      "seenTo": 1116,
+      "onePxAcrossFrom": 1071.76,
+      "onePxAcrossTo": 1115.57,
+      "middleOffPx": -0.16,
+      "longSeen": 45,
+      "longFromOnePxAcross": 43.82,
+      "longTipToTip": 48.35
+     },
+     {
+      "n": 3,
+      "from": 1126.37,
+      "to": 1174.73,
+      "alpha": 0.411,
+      "seenFrom": 1128,
+      "seenTo": 1173,
+      "onePxAcrossFrom": 1128.64,
+      "onePxAcrossTo": 1172.46,
+      "middleOffPx": -0.05,
+      "longSeen": 45,
+      "longFromOnePxAcross": 43.83,
+      "longTipToTip": 48.36
+     },
+     {
+      "n": 4,
+      "from": 1183.26,
+      "to": 1231.62,
+      "alpha": 0.633,
+      "seenFrom": 1185,
+      "seenTo": 1230,
+      "onePxAcrossFrom": 1185.53,
+      "onePxAcrossTo": 1229.35,
+      "middleOffPx": 0.06,
+      "longSeen": 45,
+      "longFromOnePxAcross": 43.83,
+      "longTipToTip": 48.36
+     }
+    ],
+    "worstMiddleOffPx": 0.16,
+    "strongest": {
+     "n": 4,
+     "alpha": 0.633,
+     "acrossAtTenths1_3_5_7_9": [
+      2,
+      6,
+      10,
+      6,
+      2
+     ],
+     "acrossWantedAtTheMiddle": 10.67,
+     "longSeen": 45,
+     "longWanted": 48.36,
+     "middleRowOff": 0.08,
+     "paintAtTheMiddle": [
+      190,
+      211,
+      225
+     ],
+     "paintBetweenHeartAndEdge": [
+      81,
+      135,
+      173
+     ],
+     "floorAtTheMiddle": [
+      188,
+      198,
+      213
+     ]
+    },
+    "stripOfTheFloorLum": 196.4
+   },
+   "rideAs": "NOT a stored ride: the page's own rider on level 5.3, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun), the field's zoom at the start 0.75"
+  },
+  "land 5 phoneUpright": {
+   "level": "5.3",
+   "tick": 616,
+   "key": "glaiveOt26R",
+   "pxDifferTodayFromSliver": 2356,
+   "pxDifferTodayFromBare": 5725,
+   "pxDifferSliverFromBare": 5783,
+   "today": {
+    "pxPerL": 128.589,
+    "glaiveGround": [
+     1030.1,
+     1196.48
+    ],
+    "rowOfTheTrace": 1172.05,
+    "seenPxInTheBand": 1390,
+    "pxDarkerThanTheFloorAndTheDeepBlue": 72,
+    "rowsAcrossAll": 10,
+    "runsOnTheRow": 5
+   },
+   "sliver": {
+    "pxPerL": 128.589,
+    "glaiveGround": [
+     1030.1,
+     1196.48
+    ],
+    "rowOfTheTrace": 1172.05,
+    "seenPxInTheBand": 1489,
+    "pxDarkerThanTheFloorAndTheDeepBlue": 0,
+    "rowsAcrossAll": 12,
+    "sliversWantedWhole": 3,
+    "runsOnTheRow": 4,
+    "slivers": [
+     {
+      "n": 2,
+      "from": 721.49,
+      "to": 779.78,
+      "alpha": 0.189,
+      "seenFrom": 723,
+      "seenTo": 778,
+      "onePxAcrossFrom": 723.76,
+      "onePxAcrossTo": 777.51,
+      "middleOffPx": -0.13,
+      "longSeen": 55,
+      "longFromOnePxAcross": 53.76,
+      "longTipToTip": 58.29
+     },
+     {
+      "n": 3,
+      "from": 790.07,
+      "to": 848.36,
+      "alpha": 0.411,
+      "seenFrom": 792,
+      "seenTo": 846,
+      "onePxAcrossFrom": 792.34,
+      "onePxAcrossTo": 846.09,
+      "middleOffPx": -0.22,
+      "longSeen": 54,
+      "longFromOnePxAcross": 53.76,
+      "longTipToTip": 58.29
+     },
+     {
+      "n": 4,
+      "from": 858.65,
+      "to": 916.94,
+      "alpha": 0.633,
+      "seenFrom": 861,
+      "seenTo": 915,
+      "onePxAcrossFrom": 860.92,
+      "onePxAcrossTo": 914.67,
+      "middleOffPx": 0.2,
+      "longSeen": 54,
+      "longFromOnePxAcross": 53.76,
+      "longTipToTip": 58.29
+     }
+    ],
+    "worstMiddleOffPx": 0.22,
+    "strongest": {
+     "n": 4,
+     "alpha": 0.633,
+     "acrossAtTenths1_3_5_7_9": [
+      2,
+      8,
+      12,
+      8,
+      2
+     ],
+     "acrossWantedAtTheMiddle": 12.86,
+     "longSeen": 54,
+     "longWanted": 58.29,
+     "middleRowOff": -0.05,
+     "paintAtTheMiddle": [
+      190,
+      211,
+      225
+     ],
+     "paintBetweenHeartAndEdge": [
+      81,
+      135,
+      173
+     ],
+     "floorAtTheMiddle": [
+      188,
+      198,
+      213
+     ]
+    },
+    "stripOfTheFloorLum": 196.4
+   },
+   "rideAs": "NOT a stored ride: the page's own rider on level 5.3, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun), the field's zoom at the start 0.75"
+  },
+  "land 1 wide": {
+   "level": "1.3",
+   "tick": 1200,
+   "key": "glaiveOt26L",
+   "pxDifferTodayFromSliver": 1713,
+   "pxDifferTodayFromBare": 4018,
+   "pxDifferSliverFromBare": 3943,
+   "today": {
+    "pxPerL": 106.667,
+    "glaiveGround": [
+     588.45,
+     577.6
+    ],
+    "rowOfTheTrace": 557.33,
+    "seenPxInTheBand": 1045,
+    "pxDarkerThanTheFloorAndTheDeepBlue": 152,
+    "rowsAcrossAll": 9,
+    "runsOnTheRow": 5
+   },
+   "sliver": {
+    "pxPerL": 106.667,
+    "glaiveGround": [
+     588.45,
+     577.6
+    ],
+    "rowOfTheTrace": 557.33,
+    "seenPxInTheBand": 1033,
+    "pxDarkerThanTheFloorAndTheDeepBlue": 0,
+    "rowsAcrossAll": 11,
+    "sliversWantedWhole": 3,
+    "runsOnTheRow": 4,
+    "slivers": [
+     {
+      "n": 2,
+      "from": 796.09,
+      "to": 844.45,
+      "alpha": 0.189,
+      "seenFrom": 797,
+      "seenTo": 844,
+      "onePxAcrossFrom": 798.36,
+      "onePxAcrossTo": 842.18,
+      "middleOffPx": 0.23,
+      "longSeen": 47,
+      "longFromOnePxAcross": 43.83,
+      "longTipToTip": 48.36
+     },
+     {
+      "n": 3,
+      "from": 739.2,
+      "to": 787.56,
+      "alpha": 0.411,
+      "seenFrom": 740,
+      "seenTo": 787,
+      "onePxAcrossFrom": 741.47,
+      "onePxAcrossTo": 785.29,
+      "middleOffPx": 0.12,
+      "longSeen": 47,
+      "longFromOnePxAcross": 43.83,
+      "longTipToTip": 48.36
+     },
+     {
+      "n": 4,
+      "from": 682.31,
+      "to": 730.67,
+      "alpha": 0.633,
+      "seenFrom": 683,
+      "seenTo": 730,
+      "onePxAcrossFrom": 684.58,
+      "onePxAcrossTo": 728.4,
+      "middleOffPx": 0.01,
+      "longSeen": 47,
+      "longFromOnePxAcross": 43.83,
+      "longTipToTip": 48.36
+     }
+    ],
+    "worstMiddleOffPx": 0.23,
+    "strongest": {
+     "n": 4,
+     "alpha": 0.633,
+     "acrossAtTenths1_3_5_7_9": [
+      2,
+      6,
+      11,
+      6,
+      2
+     ],
+     "acrossWantedAtTheMiddle": 10.67,
+     "longSeen": 47,
+     "longWanted": 48.36,
+     "middleRowOff": 0.17,
+     "paintAtTheMiddle": [
+      177,
+      196,
+      200
+     ],
+     "paintBetweenHeartAndEdge": [
+      68,
+      111,
+      110
+     ],
+     "floorAtTheMiddle": [
+      98,
+      86,
+      36
+     ]
+    },
+    "stripOfTheFloorLum": 116.6
+   },
+   "rideAs": "NOT a stored ride: the page's own rider on level 1.3, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun), the field's zoom at the start 0.75"
+  },
+  "land 1 phoneUpright": {
+   "level": "1.3",
+   "tick": 1200,
+   "key": "glaiveOt26L",
+   "pxDifferTodayFromSliver": 2355,
+   "pxDifferTodayFromBare": 5680,
+   "pxDifferSliverFromBare": 5711,
+   "today": {
+    "pxPerL": 128.579,
+    "glaiveGround": [
+     141.62,
+     1194.56
+    ],
+    "rowOfTheTrace": 1170.13,
+    "seenPxInTheBand": 1379,
+    "pxDarkerThanTheFloorAndTheDeepBlue": 178,
+    "rowsAcrossAll": 10,
+    "runsOnTheRow": 5
+   },
+   "sliver": {
+    "pxPerL": 128.579,
+    "glaiveGround": [
+     141.62,
+     1194.56
+    ],
+    "rowOfTheTrace": 1170.13,
+    "seenPxInTheBand": 1492,
+    "pxDarkerThanTheFloorAndTheDeepBlue": 0,
+    "rowsAcrossAll": 13,
+    "sliversWantedWhole": 3,
+    "runsOnTheRow": 4,
+    "slivers": [
+     {
+      "n": 2,
+      "from": 391.92,
+      "to": 450.21,
+      "alpha": 0.189,
+      "seenFrom": 394,
+      "seenTo": 448,
+      "onePxAcrossFrom": 394.19,
+      "onePxAcrossTo": 447.94,
+      "middleOffPx": -0.06,
+      "longSeen": 54,
+      "longFromOnePxAcross": 53.76,
+      "longTipToTip": 58.29
+     },
+     {
+      "n": 3,
+      "from": 323.34,
+      "to": 381.63,
+      "alpha": 0.411,
+      "seenFrom": 325,
+      "seenTo": 380,
+      "onePxAcrossFrom": 325.61,
+      "onePxAcrossTo": 379.36,
+      "middleOffPx": 0.01,
+      "longSeen": 55,
+      "longFromOnePxAcross": 53.76,
+      "longTipToTip": 58.29
+     },
+     {
+      "n": 4,
+      "from": 254.77,
+      "to": 313.06,
+      "alpha": 0.633,
+      "seenFrom": 256,
+      "seenTo": 311,
+      "onePxAcrossFrom": 257.04,
+      "onePxAcrossTo": 310.79,
+      "middleOffPx": -0.42,
+      "longSeen": 55,
+      "longFromOnePxAcross": 53.76,
+      "longTipToTip": 58.29
+     }
+    ],
+    "worstMiddleOffPx": 0.42,
+    "strongest": {
+     "n": 4,
+     "alpha": 0.633,
+     "acrossAtTenths1_3_5_7_9": [
+      2,
+      8,
+      12,
+      8,
+      2
+     ],
+     "acrossWantedAtTheMiddle": 12.86,
+     "longSeen": 55,
+     "longWanted": 58.29,
+     "middleRowOff": -0.13,
+     "paintAtTheMiddle": [
+      177,
+      196,
+      200
+     ],
+     "paintBetweenHeartAndEdge": [
+      58,
+      104,
+      106
+     ],
+     "floorAtTheMiddle": [
+      95,
+      86,
+      31
+     ]
+    },
+    "stripOfTheFloorLum": 116.4
+   },
+   "rideAs": "NOT a stored ride: the page's own rider on level 1.3, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun), the field's zoom at the start 0.75"
+  }
+ }
+}
