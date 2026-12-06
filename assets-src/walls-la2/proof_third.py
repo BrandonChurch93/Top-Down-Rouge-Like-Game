@@ -104,18 +104,10 @@ def lay(bare, bodies, make, pxl, along_x, along_y, line_x, line_y, what, above):
     return st.convert('RGB')
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True); p35.OUT = OUT
+def measure(make, which=None):
+    """The stills of `which` (STILLS), laid and PROVED: (stills, read, the data's start, the overscan)."""
     shown_at = os.path.join(ROOT, 'out/work/floors/rim-shown/RIM_SHOWN.json')
     shown = json.load(open(shown_at))
-    here = p25.git('rev-parse', 'HEAD').stdout.strip()
-    assert p25.git('merge-base', '--is-ancestor', MAIN, 'HEAD').returncode == 0
-    make = json.load(open(os.path.join(HERE, 'make.json')))
-    take_b = open(os.path.join(HERE, TAKE), 'rb').read()
-    assert make['left']['source']['sha256'] == p1.sh256(take_b), 'make.json is not of this take'
-    for d in (make, make['left']):
-        for p in d['pieces']:
-            for f, h in p['sha256'].items(): assert h == p1.sh256(open(os.path.join(HERE, f), 'rb').read()), (f, 'is not as make.py wrote it')
     start = p25.setting('field_zoom_start'); body = p25.setting('rider_body_radius_L'); over = p25.setting('camera_wall_overscan_L')
     assert shown['overscanL'] == over and start in shown['starts']
     pk, cut, tile, kit, appr, appr_sha = dm.ground()
@@ -123,7 +115,7 @@ def main():
     left = make['left']
     stills, read = {}, {}
     p1.BODIES = tuple((part, key, to) for (part, key, _), to in zip(p1.BODIES, BODIES_AT))
-    for win, name, at, seam_down, above in STILLS:
+    for win, name, at, seam_down, above in (which or STILLS):
         Wn, Hn = cfg[win]['width'], cfg[win]['height']
         row = next(r for r in shown['rows'] if r['shape'] == SHAPE and r['window'] == name and r['start'] == start and r['at'] == at)
         pxl = Wn / row['w']
@@ -175,6 +167,21 @@ def main():
                      'the_grounds_share_of_the_window_read_on_the_still': round(ground_read, 4), 'the_grounds_share_by_the_test': round(row['ground'], 4),
                      'share_of_px_that_differ_from_the_still_without_the_rim': round(float((np.abs(R - N).max(2) > 0).mean()), 3), 'the_knight_at_px': [round(v, 1) for v in knight],
                      'a_join_of_the_left_run_lies_under_the_knight_L': seam_down, 'the_piece_that_ends_at_it': left['pieces'][above]['name']}
+    return stills, read, start, over
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True); p35.OUT = OUT
+    here = p25.git('rev-parse', 'HEAD').stdout.strip()
+    assert p25.git('merge-base', '--is-ancestor', MAIN, 'HEAD').returncode == 0
+    make = json.load(open(os.path.join(HERE, 'make.json')))
+    take_b = open(os.path.join(HERE, TAKE), 'rb').read()
+    assert make['left']['source']['sha256'] == p1.sh256(take_b), 'make.json is not of this take'
+    for d in (make, make['left']):
+        for p in d['pieces']:
+            for f, h in p['sha256'].items(): assert h == p1.sh256(open(os.path.join(HERE, f), 'rb').read()), (f, 'is not as make.py wrote it')
+    stills, read, start, over = measure(make)
+    left = make['left']
     fault = open(FAULT).read().strip() if os.path.exists(FAULT) else 'NOT WRITTEN YET: a dry page.'
     take = Image.open(os.path.join(HERE, TAKE))
     numbers = {'made': 'python3 assets-src/walls-la2/proof_third.py', 'tree': here, 'main_in_it': MAIN, 'model': MODEL,
