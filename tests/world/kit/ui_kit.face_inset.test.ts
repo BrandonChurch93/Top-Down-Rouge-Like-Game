@@ -1,0 +1,186 @@
+// THE FLAT FACE OF A PLATE, UP AND DOWN: THE WORD `face_inset` OF THE REGISTER (KIT 65).
+//
+// The lead's order of Dec 6, 2026, 7:54 AM MT, on the third screens helper's table of plates on which a word sits
+// too low: "for each of the eight, measure the face's own middle (the flat field a word stands on, without rim,
+// shadow and tail) against the frame's middle in px at the cut size, and write it into the kit's table as the
+// face's inset (top, bottom), so that the screens centre a word on the FACE and not on the frame. A test that reads
+// the inset from the picture itself and fails when a face's middle lies more than 1 px from where the table says.
+// No picture is painted again for this; no take." His yes of 8:06 AM MT to the word: "your pick face_inset [top,
+// bottom] on the eight rows: YES" (a new word, because the composer reads a row's `face` today and a new `face`
+// would move words unmeasured).
+//
+// assets-src/ui-kit/faces/inset.py measures each asked plate on the picture the kit ships and writes
+// faces/insets.json; pipeline/art/ui_kit.mjs lays `face_inset` on the register's row: [top, bottom], px IN from the
+// shipped picture's top and bottom to the first and the last row of the flat face.
+//
+// THIS FILE READS THE PICTURES ITSELF, by its own walk and not the script's: the light of a row is the middle value
+// (the median) of the light of its px over the plate's run, between its caps; from the picture's middle row the
+// walk goes up and down while a row's light stays within FLAT levels of the mean of the WINDOW rows behind it. That
+// is the lead's reading of a lit flat face (6:41 AM MT: "a row counts as the lit flat face when its light is within
+// 4 of the face's own"), taken along a face whose light runs slowly from top to bottom: a rim, a line of shadow and
+// the dark under a rim step away and end it. Held: the eight plates of the order are asked; every asked row is
+// measured on the very bytes the kit ships; the register says what the table says; and the middle of the face this
+// file reads lies no more than 1 px from the middle the table says.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import * as facesScript from '../../../pipeline/art/ui_kit.faces.mjs';
+import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
+
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms
+ * (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or
+ * decodes pictures; none stands on vitest's own 5,000"). */
+const READS_MS = 60_000;
+const { ROOT, SRC, build } = kitScript;
+/** The table's place under assets-src/ui-kit/, as the kit's script names it (undefined until it does). */
+const INSETS = (kitScript as { INSETS?: string }).INSETS;
+const beforeInsets = (facesScript as unknown as { beforeInsets: (root: string) => unknown }).beforeInsets;
+
+/** The eight plates of the lead's order of 7:54 AM MT, by their rows' names. */
+const ORDERED = ['chip', 'pill.dark', 'section.pill', 'stepper.plate', 'plate.boss_name', 'pill.dark.plain', 'bar.escape.track', 'pill.pale'];
+/** The lead's 6:41 AM MT: a row is of the lit flat face when its light is within this many levels of the face's own. */
+const FLAT = 4;
+/** The rows behind the walk whose mean is "the face's own" light where the row stands (a face's light runs slowly from top to bottom). */
+const WINDOW = 12;
+/** The lead's 7:54 AM MT: "fails when a face's middle lies more than 1 px from where the table says". */
+const NEAR_PX = 1;
+/** RGBA: four bytes a px. The light of a px: the weights of Rec. 709 on its red, green and blue. */
+const BYTES = 4;
+const LIGHT = [0.2126, 0.7152, 0.0722] as const;
+/** The least share of a plate's height its flat face takes: a walk that ends about the middle row has read no face. */
+const LEAST_SHARE = 0.25;
+
+type Inset = { file: string; sha256: string; size: [number, number]; inset: [number, number] };
+type Row = { file: string; size: [number, number]; kind: string; caps?: [number, number]; face?: number[]; face_inset?: [number, number]; states?: Record<string, string>; default_state?: string };
+type Img = { width: number; height: number; data: Uint8Array };
+type Built = { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
+
+const made = build(ROOT) as Built;
+const parts = made.register.parts;
+const tablePath = INSETS === undefined ? undefined : join(ROOT, SRC, INSETS);
+const table = tablePath !== undefined && existsSync(tablePath) ? (JSON.parse(readFileSync(tablePath, 'utf8')) as { asked: string[]; rows: Record<string, Inset> }) : undefined;
+
+/** A shipped picture's px: a PNG by the kit's own reader, a WebP through Pillow (the build machine's, as pipeline/art/lib/webp.mjs uses it). */
+function picture(file: string, size: [number, number]): Img {
+  const bytes = Buffer.from(made.files.get(file)!);
+  if (file.endsWith('.png')) return decodePng(bytes, file) as Img;
+  const got = spawnSync('python3', ['-c', 'import sys, io\nfrom PIL import Image\nsys.stdout.buffer.write(Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGBA").tobytes())'], { input: bytes, maxBuffer: size[0] * size[1] * BYTES + 1 });
+  if (got.status !== 0) throw new Error(`${file}: python3 with Pillow did not read it: ${String(got.stderr)}`);
+  return { width: size[0], height: size[1], data: new Uint8Array(got.stdout) };
+}
+/** The light of each row: the median over the run between the caps. */
+function rowsLight(img: Img, caps: [number, number]): number[] {
+  const out: number[] = [];
+  for (let y = 0; y < img.height; y++) {
+    const row: number[] = [];
+    for (let x = caps[0]; x < img.width - caps[1]; x++) {
+      const at = (y * img.width + x) * BYTES;
+      row.push(LIGHT[0] * img.data[at]! + LIGHT[1] * img.data[at + 1]! + LIGHT[2] * img.data[at + 2]!);
+    }
+    row.sort((a, b) => a - b);
+    const half = row.length >> 1;
+    out.push(row.length % 2 === 1 ? row[half]! : (row[half - 1]! + row[half]!) / 2);
+  }
+  return out;
+}
+/** The last row of the flat face from `start`, walking by `step`. */
+function reach(light: number[], start: number, step: number): number {
+  const behind = [light[start]!];
+  let y = start;
+  while (y + step >= 0 && y + step < light.length) {
+    const own = behind.slice(-WINDOW);
+    const mean = own.reduce((a, b) => a + b, 0) / own.length;
+    if (Math.abs(light[y + step]! - mean) > FLAT) break;
+    y += step;
+    behind.push(light[y]!);
+  }
+  return y;
+}
+/** [first row, last row] of the flat face of a row's shipped picture, as this file reads it. */
+function flat(name: string): [number, number] {
+  const part = parts[name]!;
+  const light = rowsLight(picture(part.file, part.size), part.caps!);
+  const mid = part.size[1] >> 1;
+  return [reach(light, mid, -1), reach(light, mid, 1)];
+}
+
+describe('the flat face of a plate up and down, the word face_inset (KIT 65)', { timeout: READS_MS }, () => {
+  it('the kit names the table, and it asks the eight plates of the order, each a plate of the register', () => {
+    expect(INSETS, 'pipeline/art/ui_kit.mjs exports INSETS').toBeDefined();
+    expect(table, `${SRC}/${INSETS} (run python3 ${SRC}/faces/inset.py)`).toBeDefined();
+    expect(made.faults).toEqual([]);
+    for (const name of ORDERED) expect(table!.asked, name).toContain(name);
+    expect(Object.keys(table!.rows).sort()).toEqual([...table!.asked].sort());
+    for (const name of table!.asked) { expect(parts[name], name).toBeDefined(); expect(parts[name]!.kind, name).toBe('plate'); }
+  });
+
+  it('measured each on the very bytes the kit ships, and the register\'s row says what the table says', () => {
+    expect(table, `${SRC}/${INSETS}`).toBeDefined();
+    for (const [name, row] of Object.entries(table!.rows)) {
+      expect(row.file, name).toBe(parts[name]!.file);
+      expect(row.size, name).toEqual(parts[name]!.size);
+      expect(createHash('sha256').update(made.files.get(row.file)!).digest('hex'), `${name}: ${row.file} is not the picture its inset was measured on (run python3 ${SRC}/faces/inset.py)`).toBe(row.sha256);
+      expect(parts[name]!.face_inset, name).toEqual(row.inset);
+      const [top, bottom] = row.inset;
+      for (const n of row.inset) expect(Number.isInteger(n) && n > 0, `${name}: ${n}`).toBe(true);
+      expect(top + bottom, name).toBeLessThan(row.size[1]);
+    }
+    // No other row says the word, and none of these rows gains a `face` by it (the composer reads `face` today).
+    expect(Object.keys(parts).filter((n) => parts[n]!.face_inset !== undefined).sort()).toEqual(Object.keys(table!.rows).sort());
+    for (const name of ORDERED) expect(parts[name]!.face, name).toBeUndefined();
+  });
+
+  it('the middle of the flat face this file reads on the picture lies no more than 1 px from the middle the table says', () => {
+    expect(table, `${SRC}/${INSETS}`).toBeDefined();
+    for (const [name, row] of Object.entries(table!.rows)) {
+      const [first, last] = flat(name);
+      const read = (first + last) / 2;
+      const said = (row.inset[0] + (row.size[1] - 1 - row.inset[1])) / 2;
+      expect(Math.abs(read - said), `${name}: the face's middle read at row ${read} of ${row.file} (rows ${first} to ${last}), the table says ${said} (inset ${row.inset.join(', ')})`).toBeLessThanOrEqual(NEAR_PX);
+      // The face is the greater part of the plate's height between its rims: a walk that ends on the middle row has read no face.
+      expect(last - first, name).toBeGreaterThan(row.size[1] * LEAST_SHARE);
+    }
+  });
+
+  it('a table whose inset stands elsewhere than the picture\'s face fails the same reading', () => {
+    expect(table, `${SRC}/${INSETS}`).toBeDefined();
+    for (const [name, row] of Object.entries(table!.rows)) {
+      const [first, last] = flat(name);
+      // The top inset moved so far that the middle moves by twice the allowance and one px more.
+      const moved = (row.inset[0] + 2 * (2 * NEAR_PX + 1) + (row.size[1] - 1 - row.inset[1])) / 2;
+      expect(Math.abs((first + last) / 2 - moved), name).toBeGreaterThan(NEAR_PX);
+    }
+  });
+
+  // The lock of a picture cut again (tests/world/kit/ui_kit.faces.test.ts, T52) holds for this table as for the faces'.
+  it('refuses to ship a picture whose inset was measured at another size, and still gives the measure its pictures', () => {
+    expect(table, `${SRC}/${INSETS}`).toBeDefined();
+    const stale = structuredClone(table!.rows);
+    for (const row of Object.values(stale)) row.size = [row.size[0], row.size[1] + 1];
+    const locked = build(ROOT, { insets: stale }) as Built;
+    // One refusal a picture: a row of states (the chip) says its resting state's row, which is refused under its own name.
+    const own = table!.asked.filter((name) => parts[name]!.states === undefined);
+    expect(own.length).toBeGreaterThan(0);
+    expect(locked.faults.filter((f) => f.includes(INSETS!)).map((f) => f.slice(0, f.indexOf(': '))).sort(), locked.faults.join('; ')).toEqual([...own].sort());
+    for (const name of table!.asked) if (parts[name]!.states !== undefined) expect(own, name).toContain(`${name}.${parts[name]!.default_state}`);
+    const before = beforeInsets(ROOT) as { faults: string[]; parts: Record<string, { file: string; size: [number, number]; caps: [number, number] }>; files: Map<string, Uint8Array> };
+    expect(before.faults).toEqual([]);
+    expect(Object.keys(before.parts).sort()).toEqual([...table!.asked].sort());
+    for (const [asked, part] of Object.entries(before.parts)) {
+      expect(part.size, asked).toEqual(parts[asked]!.size);
+      expect(Buffer.from(before.files.get(part.file)!).equals(Buffer.from(made.files.get(part.file)!)), `${asked}: ${part.file}`).toBe(true);
+    }
+    // The measuring script reads them there, and no folder of the shipped pack.
+    const script = readFileSync(join(ROOT, SRC, 'faces/inset.py'), 'utf8');
+    expect(script).toContain('pipeline/art/ui_kit.faces.mjs');
+    expect(script).not.toMatch(/['"]public['"]/);
+  });
+
+  it('lays no inset in a build given other pictures than the kit ships', () => {
+    const other = build(ROOT, { trim: {} }) as Built;
+    expect(Object.keys(other.register.parts).filter((n) => other.register.parts[n]!.face_inset !== undefined)).toEqual([]);
+  });
+});

@@ -1,0 +1,150 @@
+{
+  "note": "THE FLAT FACE OF A PLATE, UP AND DOWN (KIT 65; the lead's order of Dec 6, 2026, 7:54 AM MT, his yes to the word at 8:06 AM MT). `asked` is written by hand: the eight plates of the order, the two states of the chip and the taller cut of the plain dark pill. `rows` is written by python3 assets-src/ui-kit/faces/inset.py and by nothing else: `inset` is [top, bottom], px IN from the shipped picture's top and bottom to the first and the last row of the flat face. pipeline/art/ui_kit.mjs lays it on the register's row as `face_inset`.",
+  "asked": [
+    "chip",
+    "chip.selected",
+    "chip.unselected",
+    "pill.dark",
+    "section.pill",
+    "stepper.plate",
+    "plate.boss_name",
+    "pill.dark.plain",
+    "pill.dark.plain.h160",
+    "bar.escape.track",
+    "pill.pale"
+  ],
+  "rows": {
+    "chip": {
+      "file": "kit/chip.unselected.png",
+      "sha256": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32",
+      "size": [
+        652,
+        156
+      ],
+      "inset": [
+        28,
+        29
+      ]
+    },
+    "chip.selected": {
+      "file": "kit/chip.selected.png",
+      "sha256": "5b6a5089ee215bf332c3e80b4df6c03be3d2eae3711386ae8afe8e200707928f",
+      "size": [
+        655,
+        156
+      ],
+      "inset": [
+        30,
+        29
+      ]
+    },
+    "chip.unselected": {
+      "file": "kit/chip.unselected.png",
+      "sha256": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32",
+      "size": [
+        652,
+        156
+      ],
+      "inset": [
+        28,
+        29
+      ]
+    },
+    "pill.dark": {
+      "file": "kit/pill.dark.png",
+      "sha256": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4",
+      "size": [
+        302,
+        90
+      ],
+      "inset": [
+        13,
+        13
+      ]
+    },
+    "section.pill": {
+      "file": "kit/section.pill.png",
+      "sha256": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+      "size": [
+        800,
+        120
+      ],
+      "inset": [
+        18,
+        18
+      ]
+    },
+    "stepper.plate": {
+      "file": "kit/stepper.plate.webp",
+      "sha256": "94f18f595d48895e750cddc2a6e071c3729bba31c3928c91e18b1d5aa0b0c4aa",
+      "size": [
+        1146,
+        132
+      ],
+      "inset": [
+        22,
+        14
+      ]
+    },
+    "plate.boss_name": {
+      "file": "kit/plate.boss_name.png",
+      "sha256": "9f24945acabbd387e3ade11cb6ec214fcd858b5c58afb365e16a5f6b8d742500",
+      "size": [
+        1674,
+        147
+      ],
+      "inset": [
+        35,
+        34
+      ]
+    },
+    "pill.dark.plain": {
+      "file": "kit/pill.dark.plain.png",
+      "sha256": "c7248a28fd2cbc5987e4c38493fb5150b5e97fb2f855c6cb26672fad7480491e",
+      "size": [
+        381,
+        72
+      ],
+      "inset": [
+        10,
+        10
+      ]
+    },
+    "pill.dark.plain.h160": {
+      "file": "kit/pill.dark.plain.h160.png",
+      "sha256": "6c8e74252fb38fefc84e1eb9602d99c440fb85848996aa2a995481bffa90d67f",
+      "size": [
+        847,
+        160
+      ],
+      "inset": [
+        22,
+        21
+      ]
+    },
+    "bar.escape.track": {
+      "file": "kit/bar.escape.track.png",
+      "sha256": "7503236a8aeef024d401a33243a071d0876ef89fd2179f6238f5144a7eb76d0a",
+      "size": [
+        1271,
+        80
+      ],
+      "inset": [
+        17,
+        14
+      ]
+    },
+    "pill.pale": {
+      "file": "kit/pill.pale.png",
+      "sha256": "1b96b0eec8c4dc39269cd8d784d79c67de2ccde4db955d25d2d1b7ca131d7674",
+      "size": [
+        206,
+        54
+      ],
+      "inset": [
+        8,
+        8
+      ]
+    }
+  }
+}
