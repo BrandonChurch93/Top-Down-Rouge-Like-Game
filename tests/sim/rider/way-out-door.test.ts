@@ -131,7 +131,7 @@ describe('O447, the plan\'s least open route between two solids (way_out_clear_L
     for (const r of [...sweep(), ...clearDoors()]) expect(r.half, r.name).toBeGreaterThanOrEqual(r.squares);
   });
 
-  it.fails('WANTED, NOT SO TODAY: a door as wide as the plan\'s least open route between two solids is found at every place, at both speeds', () => {
+  it('a door as wide as the plan\'s least open route between two solids is found at every place, at both speeds (the lead\'s ruling of Dec 6, 2026, 11:54 AM MT)', () => {
     for (const r of clearDoors()) expect(r.squares, r.name).toBe(PLACES);
   });
 });
