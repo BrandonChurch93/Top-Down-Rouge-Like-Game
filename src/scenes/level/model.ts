@@ -1042,6 +1042,9 @@ export class SceneModel {
       const blast = d.blast;
       if (blast) this.moments.blasted(d.enemyId, d.tick, d.pos.x, d.pos.y, blast.strikeUntil, blast.recoverUntil);
     }
+    // A boss's part that left with its killed boss (T51; bodies.ts, partsFell): kept as a dead body by the
+    // frame's record of its leaving, on the step of the kill, before the look below forgets the part.
+    this.moments.partsFell(state.departed);
     this.moments.tick(state);
     // The rider's turn: the tick his facing is another than at the tick before.
     const faces = state.rider.facing;
@@ -2919,6 +2922,8 @@ export class SceneModel {
       // A body that died aloft says so (bodies.ts, DEAD_ALOFT: the lead's row of Dec 5, 2026, 6:00 PM MT):
       // its painter lets it fall from its flight, and one with no word died on the ground.
       if (d.air) it.state = DEAD_ALOFT;
+      // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
+      it.stand = d.stand;
       it.picture = this.pictureOf(state, d.form, d.id, fight);
       const flashed = this.flashAt.get(d.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
@@ -3141,6 +3146,10 @@ export class SceneModel {
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
       it.form = e.form;
+      // HOW A PART STANDS (T51; src/sim/contract/types.ts, Enemy.stand; the lead's order of Dec 6, 2026, 12:48
+      // AM MT, "hand the word on to the painter"): the rules' own word on a part's item, and on no other
+      // body's (the contract: "absent on every body that is no part").
+      if (e.form === PART_FORM) it.stand = e.stand;
       // A body faces the way its owner tells (Enemy.facing, src/sim/contract/types.ts l.541 to l.545).
       // PICK (the same lines, "Absent = not told: a reader takes the way it moves"; no line says what a body
       // that stands and is not told faces): not told, it faces the way it moves; one that stands faces the rider.

@@ -8,7 +8,9 @@
 //  - THE DEATH: the boss's frame takes a part off with its boss and says no kill of it; what it leaves is its
 //    record of the leaving (state.departed, written by clearMade of src/sim/boss/index.ts on the step the
 //    boss is killed, with no credit). On that step the scene keeps the part as a dead body: its item with
-//    `deadAt` that tick, at the place the record says, for the time a dead body of its form is listed.
+//    `deadAt` that tick, at the place the record says, for the time its boss's dead body is listed (PICK of
+//    bodies.ts, partsFell), and in the order of the dead right before its boss where it stood inside his
+//    body circle, as it was laid alive (the lead's ruling of Dec 5, 2026, 6:19 PM MT).
 // The part is made as the rules make one (src/sim/boss/role.ts, addPart); the records are written by the
 // contract's own noteDeparture. Every tick and place expected is read from the state. No number of the game
 // is typed.
@@ -28,8 +30,9 @@ import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 const TEST_MS = 60_000;
 /** One L of the ground, the unit itself: how far off its boss the part stands. No number of the game. */
 const ONE_LENGTH = 1;
-/** The part's radius as a share of its boss's: the test's own. */
+/** The part's radius as a share of its boss's, and how far inside his circle's edge a part is stood: the test's own. */
 const PART_OF_RADIUS = 0.5;
+const INSIDE = 0.75;
 const PART = 'part';
 
 function part(state: State, boss: Enemy, more: Partial<Enemy> = {}): Enemy {
@@ -75,11 +78,11 @@ const itemsOf = (list: readonly DrawItem[], id: number): DrawItem[] => list.filt
 
 const painted: [look: string, form: string][] = [];
 /** A painter of a test's own for the part's body: a dead body is listed only where a painter answers for it (model.ts, the dead). */
-function paintThePart(boss: Enemy): void {
+function paintThePart(boss: Enemy, form: Enemy['form'] = PART): void {
   const nothing: WorldPainter = () => undefined;
   const look = bodyLook(boss.body).id;
-  register('enemy', look, PART, nothing);
-  painted.push([look, PART]);
+  register('enemy', look, form, nothing);
+  painted.push([look, form]);
 }
 afterEach(() => { for (const [look, form] of painted.splice(0)) unregister('enemy', look, form); });
 
@@ -115,7 +118,7 @@ describe('the word of how a part stands is handed on to its painter', () => {
 });
 
 describe('a boss\'s part dies with its boss: kept listed with deadAt by the frame\'s record on the step of the kill', () => {
-  it('on the step the boss is killed and the frame takes the part off: the part\'s item stays, with `deadAt` that tick, at the place of the record, its form, its look and its last word; it leaves the list when a dead body of its form does', () => {
+  it('on the step the boss is killed and the frame takes the part off: the part\'s item stays, with `deadAt` that tick, at the place of the record, its form, its look and its last word; it leaves the list when its boss\'s dead body does', () => {
     for (const window of PHASE_1_WINDOWS) {
       for (const how of PART_STANDS) {
         const b = bed(window);
@@ -138,11 +141,36 @@ describe('a boss\'s part dies with its boss: kept listed with deadAt by the fram
         // The record stays in the state for a tick more: read again, it keeps nothing more.
         expect(itemsOf(step(b), p.id).length, `${where}: a tick later`).toBe(1);
         b.state.departed = [];
-        // Listed to the last tick of a dead body of its form, and no longer.
-        const last = at + deadBodyListedTicks(PART) - 1;
+        // Listed to the last tick of its boss's dead body, and no longer.
+        const last = at + deadBodyListedTicks(b.boss.form) - 1;
         b.state.clock.tick = last - 1;
         expect(itemsOf(step(b), p.id).map((it) => it.deadAt), `${where}: its last tick`).toEqual([at]);
         expect(itemsOf(step(b), p.id), `${where}: the tick after`).toEqual([]);
+      }
+    }
+  }, TEST_MS);
+
+  it('in the order of the dead: a part that stood inside its boss\'s body circle lies right before him, as it did alive; one outside it after him', () => {
+    for (const window of PHASE_1_WINDOWS) {
+      for (const inside of [true, false]) {
+        const b = bed(window);
+        const p = part(b.state, b.boss);
+        if (inside) {
+          p.pos = { x: b.boss.pos.x, y: b.boss.pos.y + b.boss.radius * INSIDE };
+          p.prev = { ...p.pos };
+        } else expect(ONE_LENGTH).toBeGreaterThan(b.boss.radius);
+        paintThePart(b.boss);
+        paintThePart(b.boss, b.boss.form);
+        step(b);
+        b.state.clock.tick++;
+        // As the frame writes them: the part's record first (clearMade), the boss's after; the kill is told of the boss alone.
+        noteDeparture(b.state, p, false, null);
+        noteDeparture(b.state, b.boss, true, null);
+        b.state.enemies = [];
+        b.model.tick(b.state, [{ type: 'enemyKilled', tick: b.state.clock.tick, id: b.boss.id, body: b.boss.body, form: b.boss.form, weapon: null, credit: true, pos: { ...b.boss.pos } }]);
+        const dead = copy(b.model.list(b.state, 0)).filter((it: DrawItem) => it.kind === 'enemy' && it.deadAt !== undefined).map((it) => it.id);
+        expect(dead, `${window}, ${inside ? 'inside' : 'outside'}`).toEqual(inside ? [p.id, b.boss.id] : [b.boss.id, p.id]);
+        for (const [look, form] of painted.splice(0)) unregister('enemy', look, form);
       }
     }
   }, TEST_MS);
