@@ -2038,7 +2038,11 @@ export class SceneModel {
         // gives a painter no word for it): a RAISED solid with NO spine is the block, as the floors' painter
         // tells it. To undo: this line. The lasting word is asked of the contract's builder (a word the
         // look's painter says, as `dimInMark` is said).
-        const wholeInCrowd = row === 1 && sh.kind !== 'capsule';
+        // THE PAINTER'S OWN WORD (T49: src/contracts/world.ts, WorldPainter.wholeOverFoes, read off the
+        // answer of lookFor as `dimInMark` is): a picture whose painter says it is thinned for no foe. The
+        // reading of the raised round solid above stays beside it until the block's painter says the word
+        // (no painter of the world says it yet): then the second half of this line goes.
+        const wholeInCrowd = painter?.wholeOverFoes === true || (row === 1 && sh.kind !== 'capsule');
         if (!wholeInCrowd) for (const e of state.enemies) {
           if (e.gone || over(e, now) !== 0) continue;
           const y = e.pos.y;
