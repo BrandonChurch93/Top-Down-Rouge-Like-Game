@@ -10,7 +10,7 @@ import type { BossStage, Bounds, Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, G
 import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import { barriersStep, lowerBarrier, raiseBarrier } from './barriers';
+import { barriersStepTold, lowerBarrierTold, raiseBarrier } from './barriers';
 import { clearSolids, freePlace, freePlaceAlong, gatesNear, solidsNear, solidsWindow } from './solids';
 import { borderInside, boundsOf, gatesOf, nearestOnBorder, wallGap, wallsOf } from './maps';
 import type { Gate, Walls } from './maps';
@@ -901,7 +901,7 @@ export const field: BuiltField = {
   /** Step 15: the gem merge, and the schedules of the wave clock (the food opportunity, the standard prop). */
   cleanUp(state, ctx) {
     // Contract 3 (S1): a barrier is taken off at its `until`, whatever the run's phase.
-    barriersStep(state, ctx);
+    barriersStepTold(state, ctx);
     if (state.run.phase !== 'live') return;
     // A gem is merged where it is placed, so the ground never holds more than gem_merge_over. This pass
     // holds the same for a list another hand has filled: the newest gems join by the same rule.
@@ -1025,9 +1025,12 @@ export const field: BuiltField = {
     return raiseBarrier(state, ctx, ask);
   },
 
-  /** Contract 3 (S1): take a barrier off before its `until`. True when there was one of that id. */
-  lower(state, _ctx, id) {
-    return lowerBarrier(state, id);
+  /**
+   * Contract 3 (S1): take a barrier off before its `until`. True when there was one of that id.
+   * T49: the one taken off is told once (barrierEnded) by its owner's word, 'lowered' where it says none.
+   */
+  lower(state, ctx, id, how) {
+    return lowerBarrierTold(state, ctx, id, how);
   },
 
   /**

@@ -1,0 +1,130 @@
+{
+ "made_by": "rest-sheet.py",
+ "tree": "the working tree of agent/vane-head over b56c982f",
+ "window": "wide",
+ "pxPerL": 80.0,
+ "keyToGame": 0.289,
+ "was": "b56c982f35cba300acc8f3313bea7b0b4fd672cc",
+ "bound": 0.05,
+ "heads": {
+  "was": {
+   "box": [
+    951,
+    488,
+    1035,
+    586
+   ],
+   "broad": 24.28,
+   "tall": 28.32,
+   "paint": 26.3,
+   "broadOver": 1.18,
+   "tallOver": 1.05,
+   "paintOver": 1.21
+  },
+  "rest": {
+   "box": [
+    953,
+    494,
+    1027,
+    587
+   ],
+   "broad": 21.39,
+   "tall": 26.88,
+   "paint": 22.25,
+   "broadOver": 1.04,
+   "tallOver": 1.0,
+   "paintOver": 1.03
+  },
+  "walk1": {
+   "box": [
+    1082,
+    611,
+    1152,
+    704
+   ],
+   "broad": 20.23,
+   "tall": 26.88,
+   "paint": 21.39,
+   "broadOver": 0.99,
+   "tallOver": 1.0,
+   "paintOver": 0.99
+  },
+  "walk2": {
+   "box": [
+    1032,
+    607,
+    1104,
+    700
+   ],
+   "broad": 20.81,
+   "tall": 26.88,
+   "paint": 21.96,
+   "broadOver": 1.01,
+   "tallOver": 1.0,
+   "paintOver": 1.01
+  }
+ },
+ "walkMiddle": {
+  "broad": 20.52,
+  "tall": 26.88,
+  "paint": 21.67
+ },
+ "withinTheBound": true,
+ "readBy": "the boxes of heads.json, my eye: STATED; `paint` is the silhouette's own columns, read by this script",
+ "body": {
+  "size": 1.025,
+  "agrees": 0.815,
+  "figure1": 0.995,
+  "boxWas": [
+   838,
+   485,
+   439,
+   615
+  ],
+  "boxIs": [
+   837,
+   494,
+   431,
+   606
+  ]
+ },
+ "beside": [
+  {
+   "what": "was",
+   "drawnPx": [
+    128,
+    179
+   ]
+  },
+  {
+   "what": "rest",
+   "drawnPx": [
+    126,
+    176
+   ]
+  },
+  {
+   "what": "walk1",
+   "drawnPx": [
+    104,
+    143
+   ]
+  },
+  {
+   "what": "walk2",
+   "drawnPx": [
+    99,
+    144
+   ]
+  }
+ ],
+ "floor": {
+  "step": 59,
+  "seed": 0,
+  "level": "LA1.4"
+ },
+ "sheet": {
+  "file": "Dusk Knight - Castellan Vane Phase III, the rest's head retaken beside the rest as it was and the walk's two keys, the knight beside him, and the halt as it plays, wide window at 100 and 300 percent - 2744x3040.jpg",
+  "bytes": 2425130
+ }
+}

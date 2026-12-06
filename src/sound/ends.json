@@ -55,7 +55,7 @@
   "M002": [{"trigger":"riderMoved","key":"stopped"},{"trigger":"runEnded","key":"*"}],
   "M003": [{"trigger":"riderMoved","key":"stopped"},{"trigger":"runEnded","key":"*"}],
   "M010": [{"trigger":"runEnded","key":"*"}],
-  "R017": [{"trigger":"app.goldCount","key":"end"}],
+  "R017": [{"trigger":"app.goldCount","key":"end"},{"trigger":"app.chestShow","key":"skip"},{"trigger":"app.chestShow","key":"cut"}],
   "S001": [{"trigger":"ringLocked","key":"*"},{"trigger":"ringLocked.lord","key":"*"},{"trigger":"runEnded","key":"*"}],
   "S002": [{"trigger":"ringLocked","key":"*"},{"trigger":"ringLocked.lord","key":"*"},{"trigger":"runEnded","key":"*"}],
   "S003": [{"trigger":"ringLocked","key":"*"},{"trigger":"ringLocked.lord","key":"*"},{"trigger":"runEnded","key":"*"}],

@@ -3,6 +3,108 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AD: T49'S ONE CHILD ON THE RIDES HEAD: THE STORED RIDES AND THE TABLE ANEW, THE DEATH MOVED TO SEED 20 (Dec 5, 2026, 3:21 PM MT)
+
+ONE child of trial/t49-rides a3db69459291116aadddeae0b67a30c84bdf87d4 (tree c76aaba9; it holds main c2535c66, T48,
+by ancestry, read by me). src/data/MANIFEST.json does not move in this commit (the head's data set is 19436012,
+DV64's). It touches replays/ (four files and README.md), bots/out/LA1.1.md and this report: no code.
+
+THE FINDING OF THIS ROUND, mailed at 12:40 PM MT: on T49's rules the rider none of seed 3, who died at tick
+13,012 on T47 and T48, CLEARS (tick 38,865). So the stored death and the Revive ride had no seed: no seed of the
+table's twenty dies for none. By the lead's rulings of 12:42 and 1:19 PM MT the two rides are named for what they
+are for (la1-1-death.json, la1-1-death-revive.json; the two seed-3 files are removed) and carry the lowest seed
+of none that dies before the first boss: SEED 20, the only one of seeds 20 to 39 that dies. Nothing was mended in
+the bot. The way out alone turns seed 3 (one scratch ride on trial/t48 + 21f1a76b: clear at tick 38,783,
+1:15:30 to 1:17:28 PM MT); the ridge alone and the elites alone were not ridden.
+
+MEASURED, in this order, each alone on my machine but where said:
+- tsc on f9ef8c6b (the rides head before the barrier words), 2:01:24 to 2:01:45 PM MT: exit 0.
+- THE TABLE, on f9ef8c6b9f0766d6d649ce8a1c496adca9d84201, 2:01:52 to 2:39:50 PM MT: `node bots/run.mjs --level
+  LA1.1 --seeds 20 --out bots/out/LA1.1.md`: exit 0, 2,273.0 s, "bots: PASS  60 of 60 rides reached an end
+  without error". Its head says build f9ef8c6b9 and "holds main 1fe21cdc": it was made one commit before a3db6945
+  (the lead's word of 2:11 PM MT: the table goes on and stands), and my clone's origin/main was not yet fetched
+  (the tree holds c2535c66, MEASURED by ancestry). The table is as the tool printed it, no token typed.
+- SEEDS 20 TO 39 of the rider none, on f9ef8c6b, 2:40:01 to about 2:49:45 PM MT, four recorders beside each
+  other in scratch folders (a search, not a whole run): seed 20 death at tick 12,737; seeds 21 to 39 clear
+  (ticks 38,039 to 46,363).
+- THE RECORD, on a3db6945, 2:50:31 to 2:54:49 PM MT: `nice -n 10 node bots/run.mjs --record replays`: exit 0,
+  "4 of 4 replays recorded into replays/", 254.1 s. Made once more 3:04:47 to 3:08:56 PM MT (exit 0, 245.8 s)
+  after a fetch of origin/main, so that the README's last line names main c2535c66: the four files are byte for
+  byte the proven ones (sha256sum -c: 4 OK); the README's last line alone moved.
+- THE PROOF, on a3db6945, 2:54:57 to 3:04:39 PM MT: `nice -n 10 node tools/replay.mjs --twice --all-rates --json
+  /tmp/t49/rp.json` on the four: exit 0, 20 of 20 pass, "replay: PASS  4 of 4 replays equal at every checkpoint
+  and at the end, and at 30, 60, 120 pictures a second".
+- THAT LA1.1 DOES NOT MOVE BY THE BARRIER WORDS (a3db6945 over f9ef8c6b; the rule builder's measure, held here):
+  three ride files made on f9ef8c6b (the table's none seed 0 and all seed 0, the search's seed 20) played on
+  a3db6945, 3:09:04 to 3:10:50 PM MT: 287 of 287 checkpoints equal (118, 130, 39) and every end equal. So the
+  table made on f9ef8c6b is the table of a3db6945; `npm run bots -- --check` on a3db6945 was NOT run.
+- `npx vitest run tests/bots tests/engine-math.test.ts`, on a3db6945 with the rides and the table in place,
+  3:11:02 to 3:15:32 PM MT: 22 files, 310 passed, 0 failed, 0 skipped. `npx vitest run tests/ui/ride-list.test.ts
+  tests/world/effects/measure.test.ts` (the two tests that name the removed file), 3:15:32 to 3:21:01 PM MT:
+  2 files, 26 passed, 0 failed: both name it in a comment alone.
+- `npx tsc --noEmit -p .` on the same tree, 3:21 PM MT: exit 0.
+- The disk: 2.5 GB free of 25 (3.6 before the checkout of T48's new packs).
+
+THE FOUR STORED RIDES, T48's (main c2535c66) beside T49's, from the files:
+
+| ride | end | tick | kills | gold | steps | checkpoints | end hash now |
+|---|---|---|---|---|---|---|---|
+| la1-1-none-seed-0 | clear -> clear | 41,088 -> 41,076 | 3,578 -> 3,660 | 1,149 -> 1,132 | 41,837 -> 41,825 | 119 -> 118 | 43b3d8f42738eb03 |
+| la1-1-all-seed-0 | clear -> clear | 38,089 -> 38,434 | 5,800 -> 5,708 | 1,433 -> 1,429 | 39,019 -> 39,365 | 129 -> 130 | d82b1d4c2af30d8f |
+| la1-1-none-seed-3 -> la1-1-death (seed 20) | death -> death, of another seed | 13,012 -> 12,737 | 1,049 -> 900 | 224 -> 58 | 13,375 -> 12,957 | 45 -> 39 | b9ef9da68f7b3d17 |
+| la1-1-none-seed-3-revive -> la1-1-death-revive (seed 20) | death after 1 rise -> the same, of another seed | 13,929 -> 13,059 | 1,188 -> 946 | 225 -> 60 | 15,092 -> 14,059 | 51 -> 43 | f556a6a5091320b0 |
+
+Seed 3 itself on T49's rules (the record on 3a564dc9, 12:32:44 to 12:39:53 PM MT, exit 1; the same end in the
+table of f9ef8c6b): clear at tick 38,865, kills 6,841, gold 1,409, 39,797 steps; with the Revive bought he never
+falls (0 rises). OF MY FOUR: all four moved by their END (tick and kills); two of them by the ROUTE (seed 3:
+death to clear); none by checkpoints alone. The six judged rides are the capture's, not measured by me.
+
+THE SIXTY, T48 (trial/t48 98c31bf0, data d9acfedf; 11:58:16 AM to 12:31:55 PM MT, equal to main's table) beside
+T49 (f9ef8c6b, data 19436012), from the 60 ride files of each:
+
+| rider | clear, T48 | clear, T49 | deaths | median clear, T48 | median clear, T49 | median kills | median gold |
+|---|---|---|---|---|---|---|---|
+| none (and expected, the same runs) | 19 of 20 | 20 of 20 | seed 3 at tick 13,012 -> none | 11:12 (10:40 to 12:59) | 11:05 (10:35 to 12:44) | 5,391 -> 5,530.5 | 1,178 -> 1,189.5 |
+| all | 20 of 20 | 20 of 20 | none -> none | 10:33 (10:23 to 10:57) | 10:34 (10:21 to 10:56) | 6,537.5 -> 6,551.5 | 1,430 -> 1,426 |
+
+Every ride moved (0 of 20 a rider keep both end tick and kills). The table's own rows for none: health lost a
+minute (median) 8.6% -> 8.4%; the worst single minute 29.3% -> 29%; cards per clear 25 -> 25.5. THE LINE THE LEAD
+ASKED: the pieces moved THIS ONE SEED and did not make level 1 easier for the weakest rider by those rows; the
+deaths of none fall by one of twenty. Of forty seeds of none (0 to 39) on T49's rules one dies. The table against
+main's, hashes masked: 140 of 287 lines differ (one row more: the event barrierEnded, 0 in every column).
+The sixty on 3a564dc9 (the rides head of 12:14 PM, data d9acfedf; 12:40:12 to 1:14:35 PM MT, 2,058.9 s) end as
+those of f9ef8c6b do, ride for ride (60 of 60 the same end tick and kills): the data set's move, the enemies' T49
+child, the weapons' door, LORD 46 and the contract moved no end of LA1.1.
+
+THE RED-FIRST THE LEAD ASKED ONCE MORE (10:39 AM MT), tests/bots/table-data.test.ts: MEASURED 11:07:36 to
+11:07:39 AM MT on RIDERS-AC b3dca17a with bots/out/LA1.1.md replaced by the table of ea3e0a82 (data 0f26f690):
+`npx vitest run tests/bots/table-data.test.ts`: 1 failed, 1 passed ("bots/out/LA1.1.md names the data set of the
+tree it is committed in": expected 0f26f690... to be d9acfedf...); the table put back, the tree clean.
+
+ALSO DONE TODAY, for the record:
+- The sixty on trial/t48 98c31bf0 for T48's landing: EQUAL (exit 0, 2,014.1 s), mailed 12:32 PM MT.
+- The held record for the tools builder on main 1fe21cdc (tree 95ec2ed7), alone, 10:38:56 to 11:07:02 AM MT:
+  "npm run levels -- --holds status --out out/work/bots/held.md: exit code 0, 1684.8 s"; "gate-record: PASS  held
+  by riders_builder; record out/work/gate/record-held.json, 67247 bytes, sha256 260e4b24..."; 64 of 64 rides hold
+  their weapon and clear. Mailed with the file at 11:07 AM MT.
+
+THE READERS BY NAME of the removed file la1-1-none-seed-3 (their owners' to move): tests/ui/ride-list.test.ts and
+tests/world/effects/measure.test.ts (a comment alone in each; both pass, above), src/world/sheets/dev/tells.mjs
+(a dev tool that asks for the file by name), and proof records under pipeline/art/proof and assets-src. No reader derives a seed from a stored ride's name (MEASURED by grep).
+
+PICKS: none new marked in code (no code in this child). In the README: the sentence on the two names and their
+seed states the lead's rulings; the seconds of the Revive ride stand as marked in RIDERS-AC.
+
+FAULTS OF MINE, owned: (1) the mails of RIDERS-AC said 10:39 AM with the clock last read at 10:38:25; (2) my mail
+on the sixty of 3a564dc9 was stamped 1:17 PM without a clock read and left at about 1:15 PM; (3) the start of the
+sixty on trial/t48 I mailed as 11:58:04 died in a second on a word of mine (a timer my machine does not hold);
+the true start was 11:58:16. The lesson stands: the clock is read in the same call that sends.
+
+NOT DONE: `npm run bots -- --check` on this sha; the whole npm test and the build (no code in the child; the
+other owners' pins on the stored rides are red until they move them); the levels record (ruled 2:04 PM MT: once,
+on the first main where the programs check's guard is cured); the 320 level rides; the table at the closer start
+(to be ordered); the chaser (local branch riders-chase, not handed in); the second table (O1164).
+
 ## RIDERS-AC: MY T48 REV: THE TABLE'S DATA-SET TEST, THE RECORDER'S PAUSE AND REVIVE WORDS, A FOURTH STORED RIDE (Dec 5, 2026, 10:38 AM MT)
 
 It holds main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47, tree 95ec2ed7) by a merge (fce16984, the trailer on
