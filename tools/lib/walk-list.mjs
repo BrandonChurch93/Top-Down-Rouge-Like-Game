@@ -230,14 +230,18 @@ export function fileHolds(file) {
 }
 
 /**
- * The stills of a walk that equal another byte for byte, counted: all of them, and of them those whose file
- * holds each of FILE_HOLDS (a moment that shows nothing of its own); beside, how many stills' files hold each.
- * @param {{ sameAs?: string, holds?: string[] }[]} stills
+ * The stills of a walk that equal another byte for byte, counted: all of them; of them those whose own file
+ * holds each of FILE_HOLDS; `nothingOfItsOwn`, those where the still or the earlier still it equals holds one
+ * (two moments one of which moves a list or sets the focus, one picture: the mapper's row O1743); beside, how
+ * many stills' files hold each. A still is named by `still` (a line of the record's flat list) or by `file`.
+ * @param {{ still?: string, file?: string, sameAs?: string, holds?: string[] }[]} stills
  */
 export function sameAsCounts(stills) {
   const same = stills.filter((s) => typeof s.sameAs === 'string');
   const count = (list) => Object.fromEntries(Object.values(FILE_HOLDS).map((kind) => [kind, list.filter((s) => (s.holds ?? []).includes(kind)).length]));
-  return { stills: same.length, ofThemHolding: count(same), holding: count(stills) };
+  const byName = new Map(stills.map((s) => [s.still ?? s.file, s]));
+  const nothingOfItsOwn = same.filter((s) => (s.holds ?? []).length > 0 || (byName.get(s.sameAs)?.holds ?? []).length > 0).length;
+  return { stills: same.length, ofThemHolding: count(same), nothingOfItsOwn, holding: count(stills) };
 }
 
 /** The made-up kinds of a layout file of the tree (a path from the repo's root). */

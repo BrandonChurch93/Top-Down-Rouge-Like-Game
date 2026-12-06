@@ -76,7 +76,15 @@ describe('the walk\'s record of a moment that shows nothing of its own', () => {
     expect(counts.stills).toBe(stills.filter((s) => s.sameAs !== undefined).length);
     expect(counts.ofThemHolding).toEqual({ [FILE_HOLDS.scroll]: 1, [FILE_HOLDS.focus]: 1 });
     expect(counts.holding).toEqual({ [FILE_HOLDS.scroll]: 2, [FILE_HOLDS.focus]: 2 });
-    expect(sameAsCounts([])).toEqual({ stills: 0, ofThemHolding: { [FILE_HOLDS.scroll]: 0, [FILE_HOLDS.focus]: 0 }, holding: { [FILE_HOLDS.scroll]: 0, [FILE_HOLDS.focus]: 0 } });
+    // The two that hold one and equal the grid; the still that equals a file of no line here holds none and counts for nothing.
+    expect(counts.nothingOfItsOwn).toBe(2);
+    // The plain moment walked after the one that holds: it equals it, holds nothing itself, and shows nothing of its own all the same.
+    const cell = still('codex_bestiary', 'focus_cell', { holds: [FILE_HOLDS.focus] });
+    const after = [cell, still('codex_bestiary', 'grid', { holds: [], sameAs: cell.file })];
+    expect(sameAsCounts(after)).toMatchObject({ stills: 1, ofThemHolding: { [FILE_HOLDS.scroll]: 0, [FILE_HOLDS.focus]: 0 }, nothingOfItsOwn: 1 });
+    // The record's flat lines name a still by `still`.
+    expect(sameAsCounts(flatStills([{ window: windowA, stills: after }])).nothingOfItsOwn).toBe(1);
+    expect(sameAsCounts([])).toEqual({ stills: 0, ofThemHolding: { [FILE_HOLDS.scroll]: 0, [FILE_HOLDS.focus]: 0 }, nothingOfItsOwn: 0, holding: { [FILE_HOLDS.scroll]: 0, [FILE_HOLDS.focus]: 0 } });
   });
 
   it('says both under the still on the page, and neither under a still that has neither', () => {
