@@ -28,8 +28,7 @@
  * what stood. At a start of 1.00 no key was ever kept and this moves nothing (rule 6).
  *
  * WHAT IS KEPT, and only while the value is under 1.00: `field` (the value) and `crowd` (the smoothed count),
- * in the camera's own part, and beside them the camera's own `sides` (the window it last saw: index.ts,
- * camera, a turned window at the close view). At 1.00 the keys are gone and the rule does nothing more: a level whose start
+ * in the camera's own part. At 1.00 both keys are gone and the rule does nothing more: a level whose start
  * is 1.00 keeps neither from its first tick, and its state is that of a build without this rule, to the bit
  * (the lead's ruling: the rule lands with the start at 1.00 in the data and is proved to move nothing).
  *
@@ -61,19 +60,6 @@ export interface FieldZoomKept {
   field?: number;
   /** The smoothed count of the crowd. Absent: none counted yet. */
   crowd?: number;
-  /**
-   * The window's sides at 1.00 (state.view.base) as the camera's last step saw them: the camera's own key,
-   * kept by it beside the value and gone with it (index.ts, camera: a turned window at the close view).
-   */
-  sides?: { w: number; h: number };
-}
-
-/** The value has come to 1.00: what the rule kept goes, and the camera's key beside it. */
-function ended(kept: FieldZoomKept): number {
-  delete kept.field;
-  delete kept.crowd;
-  delete kept.sides;
-  return ZOOM_NONE;
 }
 
 /** The smooth step from the start value to 1.00 over a share of the way; 1.00 to the bit at the whole way. */
@@ -100,7 +86,11 @@ export function fieldZoomStep(state: State, ctx: Ctx, kept: FieldZoomKept, ringe
   const was = kept.field;
   if (was === undefined) return ZOOM_NONE;
   // A ring ends the close view (addendum 033, rules 1 and 2): free of the rate, and what was kept goes.
-  if (ringed) return ended(kept);
+  if (ringed) {
+    delete kept.field;
+    delete kept.crowd;
+    return ZOOM_NONE;
+  }
   const data = ctx.data;
   const start = fieldZoomStart(state.meta.start, data);
   const step = stepSeconds();
@@ -116,7 +106,11 @@ export function fieldZoomStep(state: State, ctx: Ctx, kept: FieldZoomKept, ringe
 
   const to = Math.max(floor, crowded);
   const now = Math.max(was, Math.min(to, was + data.number(RATE_PER_S) * step));
-  if (now >= ZOOM_NONE) return ended(kept);
+  if (now >= ZOOM_NONE) {
+    delete kept.field;
+    delete kept.crowd;
+    return ZOOM_NONE;
+  }
   kept.field = now;
   kept.crowd = crowd;
   return now;

@@ -19,11 +19,11 @@
 // THE TURN AT A CLOSER VIEW (the lead's order of Dec 5, 2026, 7:55 PM MT, on the scratch run at a start of 0.75:
 // "his paint 0.081 lengths under the trays new foot on a phones turn, level 3: a player turning his phone at the
 // closer view meets it"), at every row of the data's list field_zoom_start_choices, the ride giving the row:
-//  (8) at the top wall and in the open, no part of the painted knight is under the new foot on the turn's own
-//      step or on any step after it;
+//  (8) at the top wall and in the open, in the field and in the first steps of a ring's warning, no part of
+//      the painted knight is under the new foot on the turn's own step or on any step after it;
 //  (9) under 1.00 the field camera stands at the new window's rest place on the turn's own step: the
 //      rectangle is the one of a run begun in the new window;
-//  (10) the window's sides are kept only while the field's value is: at 1.00 no key of it stands.
+//  (10) the window's sides are kept only while the zoom shown is under 1.00: at 1.00 no key of it stands.
 // No number is typed: every foot is the layout's, every length a setting's.
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
@@ -149,6 +149,15 @@ function open(view: ViewSize, value: number, ride: boolean): Fixture {
   if (ride) rider.steer(f.state, f.ctx, { type: 'steer', x: STEER_GRID, y: STEER_GRID, tick: f.state.run.gateTick });
   for (let i = 0; i < STRETCH; i++) tick(f);
   return f;
+}
+/** A boss's warning begins about his place: the faint ring, not locked (it rides with him: the caller moves it). */
+function warn(f: Fixture): BossFight {
+  const fight: BossFight = {
+    fight: 0, last: false, card: 'test-card', enemyId: -1, stage: 'warning', warningUntil: f.state.clock.tick + ticksOf(settingNumber('boss_warning_s')),
+    ring: { x: f.state.rider.pos.x, y: f.state.rider.pos.y, r: settingNumber('boss_arena_radius_L'), locked: false }, open: false, openUntil: 0, own: {},
+  };
+  f.state.boss = fight;
+  return fight;
 }
 /** The loop's own write of an input `view` (src/sim/loop/sim.ts, case 'view'; the contract's setViewBase). */
 function tell(f: Fixture, view: ViewSize): void {
@@ -327,7 +336,41 @@ describe('the held edge eases to the strip\'s new foot (LA1.3, the showcase\'s w
     }
   }
 
-  it('(10) the window\'s sides are a key of the camera\'s part only while the field\'s value is kept: none at a start of 1.00, through a turn too; one at a closer start, gone with the value at a ring', () => {
+  // IN A RING'S WARNING the field's value is 1.00 from its first step (kit/addenda/033, rule 1) and the zoom
+  // shown goes up from the value it was by the ring's ease: for its first steps the view is still a close
+  // one, and a turned window is taken as in the field.
+  for (const value of VALUES.filter((v) => v < ZOOM_NONE)) {
+    for (const where of ['held at the top wall', 'in the open'] as const) {
+      it(`(8) a start of ${value}, ${where}, a ring's warning begun: from every window to every other, turned on any step of the ring's ease, no part of the painted knight is under the new foot on the turn's own step or after it`, () => {
+        let close = 0;
+        for (const a of WINDOWS) {
+          for (const b of WINDOWS) {
+            if (a === b) continue;
+            for (let wait = 0; wait < EASE; wait += WINDOWS.length + 1) {
+              const f = where === 'in the open' ? open(a.views[TOLD.start], value, false) : held(a.views[TOLD.start], undefined, value);
+              const fight = warn(f);
+              for (let i = 0; i < wait; i++) {
+                tick(f);
+                fight.ring!.x = f.state.rider.pos.x;
+                fight.ring!.y = f.state.rider.pos.y;
+              }
+              if (f.state.view.zoom < ZOOM_NONE) close += 1;
+              const foot = footOf(b.told[TOLD.start]);
+              tell(f, b.told[TOLD.start]);
+              for (let i = 0; i < EASE; i++) {
+                tick(f);
+                expect(under(f, REACH, foot), `${a.name} to ${b.name}, turned ${wait} steps into the warning, step ${i}: his paint under the new foot`).toBeGreaterThanOrEqual(-SMALL);
+              }
+            }
+          }
+        }
+        // Some of the turns met a view still closer than the window itself: the clause asked something.
+        expect(close).toBeGreaterThan(0);
+      });
+    }
+  }
+
+  it('(10) the window\'s sides are a key of the camera\'s part only while the zoom shown is under 1.00: none at a start of 1.00, through a turn and a ring too; one at a closer start, kept into a ring\'s warning while the view is close and gone on the first step it is not', () => {
     const camOf = (f: Fixture): Record<string, unknown> => (f.state.rider.own as { cam: Record<string, unknown> }).cam;
     const a = WINDOWS[0]!;
     const b = WINDOWS[WINDOWS.length - 1]!;
@@ -336,7 +379,12 @@ describe('the held edge eases to the strip\'s new foot (LA1.3, the showcase\'s w
     tell(plain, b.told[TOLD.start]);
     for (let i = 0; i < EASE; i++) tick(plain);
     expect(Object.keys(camOf(plain)).sort()).toEqual(before);
-    expect('field' in camOf(plain)).toBe(false);
+    warn(plain);
+    for (let i = 0; i < EASE + EASE; i++) {
+      tick(plain);
+      expect('sides' in camOf(plain), `a start of 1.00, step ${i} of a ring`).toBe(false);
+      expect('field' in camOf(plain)).toBe(false);
+    }
     for (const value of VALUES.filter((v) => v < ZOOM_NONE)) {
       const f = open(a.views[TOLD.start], value, false);
       expect('field' in camOf(f)).toBe(true);
@@ -345,15 +393,20 @@ describe('the held edge eases to the strip\'s new foot (LA1.3, the showcase\'s w
       tell(f, b.told[TOLD.start]);
       tick(f);
       expect(camOf(f).sides).toEqual({ w: f.state.view.base.w, h: f.state.view.base.h });
-      // A ring ends the close view (addendum 033): what the rule kept goes, the sides with it.
-      const fight: BossFight = {
-        fight: 0, last: false, card: 'test-card', enemyId: -1, stage: 'warning', warningUntil: f.state.clock.tick + ticksOf(settingNumber('boss_warning_s')),
-        ring: { x: f.state.rider.pos.x, y: f.state.rider.pos.y, r: settingNumber('boss_arena_radius_L'), locked: false }, open: false, openUntil: 0, own: {},
-      };
-      f.state.boss = fight;
-      tick(f);
-      expect('field' in camOf(f)).toBe(false);
-      expect('sides' in camOf(f)).toBe(false);
+      // A ring ends the field's value at once (addendum 033); the sides stay while the zoom shown is on its way up.
+      warn(f);
+      let kept = 0;
+      let gone = 0;
+      for (let i = 0; i < EASE + EASE; i++) {
+        tick(f);
+        expect('field' in camOf(f), `a start of ${value}, step ${i} of a ring`).toBe(false);
+        expect('sides' in camOf(f), `a start of ${value}, step ${i} of a ring, the zoom shown ${f.state.view.zoom}`).toBe(f.state.view.zoom < ZOOM_NONE);
+        if ('sides' in camOf(f)) kept += 1;
+        else gone += 1;
+      }
+      expect(kept).toBeGreaterThan(0);
+      expect(gone).toBeGreaterThan(0);
+      expect(Object.keys(camOf(f)).sort()).toEqual(Object.keys(camOf(plain)).sort());
     }
   });
 });
