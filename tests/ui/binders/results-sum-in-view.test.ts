@@ -56,6 +56,7 @@ function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui
 
 const isRow = (el: LayoutElement): boolean => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0;
 const isArt = (el: LayoutElement): boolean => /^damage art /.test(el.name) && el.picture !== undefined && el.box !== undefined;
+const isLine = (el: LayoutElement): boolean => /^line /.test(el.name) && !/ amount$/.test(el.name);
 const isPane = (el: LayoutElement): boolean => el.clip === 'y' || el.clip === true;
 const isSum = (el: LayoutElement): boolean => /^total gold: /.test(el.name);
 const isButton = (el: LayoutElement): boolean => el.role === 'primary' || el.role === 'secondary';
@@ -153,6 +154,31 @@ describe('the lists of Victory and of Defeat where they scroll', () => {
     expect(windows).toBeGreaterThan(0);
     // A list scrolls in every window: the computer, the iPad and both phones.
     expect([...families].sort()).toEqual([...FAMILIES].sort());
+    expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
+  }, G2_READS_FILES_MS);
+
+  // The lead's word of Dec 6, 2026, 4:12 PM MT, the second row of reader 6: "on the computer Defeat at 150 keeps
+  // Base pay 10 under the fold with about 60 bare rows beneath the list."
+  it('NO BARE BAND UNDER A LIST THAT HIDES A LINE: a window of the gold\'s lines that scrolls ends where the block of the sum under it begins', () => {
+    const faults: string[] = [];
+    let [windows, files] = [0, 0];
+    const families = new Set<string>();
+    for (const b of bound()) {
+      const sum = b.elements.find(isSum);
+      if (sum === undefined || NOT_BUILT.includes(b.at)) continue;
+      const mine = b.composed.scrolls.map((s) => paneOf(b, s.name)).filter((pane) => kids(pane).some((k) => kids(k).some(isLine)) && b.elements.includes(pane));
+      if (mine.length > 0) files++;
+      for (const pane of mine) {
+        const [its, under] = [boxOf(pane), boxOf(sum)];
+        if (!(under.x < its.x + its.w - HAIR && its.x < under.x + under.w - HAIR) || under.y < its.y) continue;
+        windows++;
+        families.add(b.family);
+        const bare = under.y - (its.y + its.h);
+        if (Math.abs(bare) > HAIR) faults.push(`${b.at}: ${pane.name} ends ${bare} over the sum's block`);
+      }
+    }
+    console.log(`no bare band under a list that hides a line: ${windows} windows of the gold's lines over a sum in ${files} files, ${[...families].join(', ')}; ${faults.length} with a bare band: ${faults.slice(0, 30).join(' | ')}`);
+    expect(windows).toBeGreaterThan(0);
     expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 
