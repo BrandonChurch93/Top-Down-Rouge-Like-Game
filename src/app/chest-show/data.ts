@@ -6,11 +6,10 @@ import { cuesOf } from '../../sound/pairing';
 import type { Cue, ShowData } from './index';
 
 /**
- * The two numbers the data does not hold yet (addendum 030 lands with the data's builder's child): the fade of
- * the calm frame, `chest_reduce_motion_fade_s`, and the most flashes of a light in one second (rule 11). Until
- * the data has them they are handed in, at one place, by the one that asks.
+ * STAND-IN, RED FIRST (the lead's word of Dec 5, 2026, 2:29 PM MT): nothing is handed in any more, and the two
+ * settings of the addendum are not read yet, so the fade and the most flashes are no number.
  */
-export interface Handed { fadeS: number; flashesMost: number }
+const NOT_READ = Number.NaN;
 
 /**
  * The one cue a sender's words fire.
@@ -31,7 +30,7 @@ function counts(): number[] {
   return Object.keys(value as Record<string, number>).map(Number).sort((a, b) => a - b);
 }
 
-export function showData(handed: Handed): ShowData {
+export function showData(): ShowData {
   return {
     counts: counts(),
     lengthS(cue) {
@@ -41,7 +40,7 @@ export function showData(handed: Handed): ShowData {
     },
     loops: (cue) => isLoop(cueOf(cue)),
     inputDelayS: settingNumber('card_input_delay_s'),
-    fadeS: handed.fadeS,
-    flashesMost: handed.flashesMost,
+    fadeS: NOT_READ,
+    flashesMost: NOT_READ,
   };
 }
