@@ -20,7 +20,7 @@ import type { BindContext, Binder } from '../bind';
 import { bodyLines, partnerLine } from '../card-lines';
 import type { Line } from '../card-lines';
 import type { LayoutElement } from '../layouts';
-import { needOf } from '../own-words';
+import { LINE_HEIGHT, needOf } from '../own-words';
 import { hasWords } from '../words';
 import { LINES } from './stable';
 
@@ -150,37 +150,40 @@ function rest(top: number, foot: number, need: number, page: Box, things: readon
 }
 
 /**
- * What the hand lays where a tool's plate may come: every other tool, whole, and every row of words of
- * anything else (a card's, the strip's, the title's, the ride's figures; `rowsIn`). Under the layer that dims the page
+ * What the hand lays where a tool's plate may come: every other tool, whole, and every row of words and every
+ * small picture of anything else (a card's, the strip's, the title's, the ride's figures; `rowsIn`). Under the layer that dims the page
  * nothing is read, as for a sheet.
  */
 function thingsUnderPlate(elements: readonly LayoutElement[], tool: LayoutElement, page: Box, file: BindContext['file']): Span[] {
   let from = 0;
   elements.forEach((el, n) => { if (shown(el) && kids(el).length === 0 && !says(el) && holds(el.box as Box, page)) from = n + 1; });
-  return elements.slice(from).filter((el) => el !== tool && shown(el)).flatMap((el) => (isTool(el) ? [spanOf(el)] : rowsIn(el, 0, 0, file)));
+  return elements.slice(from).filter((el) => el !== tool && shown(el)).flatMap((el) => (isTool(el) ? [spanOf(el)] : rowsIn(el, 0, 0, file, tool.box![H]!)));
 }
 /**
- * Every row of words a thing holds, where the page shows it: an element that says something takes the rows
- * its words need in its width (src/ui/own-words.ts, `needOf`), each a line high, the rows together where the
- * composer sets them in its box (src/ui/compose.ts: at its top, at its foot, else in its middle). Where that is
- * not sure, the element's whole box stands for its words and is not cut: words beside an icon (the painter
- * breaks them in the room the icon leaves), words that ask more than their box (the painter sets them
- * smaller), and every word before the table of widths has come.
+ * What a thing shows that an edge may not cut, where the page shows it. Its rows of words: an element that says
+ * something takes the rows its words need in its width (src/ui/own-words.ts, `needOf`), the rows together where
+ * the composer sets them in its box (src/ui/compose.ts: at its top, at its foot, else in its middle), each as
+ * high as its letters: the leading between two rows is air, and an edge may stand in it. Where the rows are not
+ * sure, the element's whole box stands for its words: words beside an icon (the painter breaks them in the
+ * room the icon leaves), words that ask more than their box (the painter sets them smaller), and every word
+ * before the table of widths has come. A small picture (a pip, a picture beside a line), whole: one no taller
+ * than `tall`, a tool's height.
  */
-function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file']): Span[] {
+function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file'], tall: number): Span[] {
   const own: Span[] = [];
+  const whole = spanOf(el, x, y);
   if (says(el)) {
-    const whole = spanOf(el, x, y);
     const need = el.icon === undefined ? needOf(el, file) : null;
     if (need === null || need.lines < 1 || need.height > whole.foot - whole.top + HAIR) own.push(whole);
     else {
       const air = whole.foot - whole.top - need.height;
       const first = whole.top + (el.valign === 'top' ? 0 : el.valign === 'bottom' ? air : air / HALVES);
       const high = need.height / need.lines;
-      for (let n = 0; n < need.lines; n++) own.push({ left: whole.left, right: whole.right, top: first + n * high, foot: first + (n + 1) * high });
+      const lead = Math.max(0, high - high / (el.line_height ?? LINE_HEIGHT)) / HALVES;
+      for (let n = 0; n < need.lines; n++) own.push({ left: whole.left, right: whole.right, top: first + n * high + lead, foot: first + (n + 1) * high - lead });
     }
-  }
-  return [...own, ...kids(el).filter(shown).flatMap((k) => rowsIn(k, x + el.box![X]!, y + el.box![Y]!, file))];
+  } else if (kids(el).filter(shown).length === 0 && (el.picture !== undefined || el.part !== undefined) && whole.foot - whole.top <= tall + HAIR) own.push(whole);
+  return [...own, ...kids(el).filter(shown).flatMap((k) => rowsIn(k, x + el.box![X]!, y + el.box![Y]!, file, tall))];
 }
 
 /**
