@@ -550,14 +550,15 @@ const barOf = (file: Pick<LayoutFile, 'shape'>): number => (rules.shapes as unkn
 
 /** A row of a window that scrolls: a row of the damage, a line of the gold, or another thing with words; `top` and `foot` from the window's top. */
 interface Thing { el: LayoutElement; holder: LayoutElement | null; top: number; foot: number }
-function thingsOf(pane: LayoutElement): Thing[] {
+function thingsOf(pane: LayoutElement, apart = false): Thing[] {
   const out: Thing[] = [];
   for (const k of kids(pane)) {
     if (k.hidden === true || k.box === undefined) continue;
     const shown = kids(k).filter((r) => r.hidden !== true && r.box !== undefined);
     const rows = shown.filter((r) => isRow(r) || isLine(r));
     // A plate of several lines of words and no row (the things won): each line is a thing, so the window rests between two.
-    const said = rows.length > 0 ? [] : shown.filter(saysWords);
+    // `apart`: so is each part of a block that says or holds words (the gold's sum: its plate, its note).
+    const said = rows.length > 0 ? [] : shown.filter(apart ? hasWords : saysWords);
     const inner = rows.length > 0 ? rows : said.length > 1 ? said : [];
     for (const r of inner) out.push({ el: r, holder: k, top: k.box[Y]! + r.box![Y]!, foot: k.box[Y]! + footOf(r) });
     if (inner.length === 0 && hasWords(k)) out.push({ el: k, holder: null, top: k.box[Y]!, foot: footOf(k) });
@@ -586,8 +587,8 @@ function tallerRow(row: LayoutElement, more: number): void {
  * row's top (a bare foot under the last row, at the list's end alone).
  * A window of two lists side by side is not rested (none is left on the sideways phone but the one not built).
  */
-function restWhole(pane: LayoutElement): void {
-  const things = thingsOf(pane);
+function restWhole(pane: LayoutElement, apart = false): void {
+  const things = thingsOf(pane, apart);
   if (things.some((t, i) => i > 0 && t.top < things[i - 1]!.foot - HAIR)) return;
   const room = pane.box![H]!;
   const cut = things.findIndex((t) => t.foot > room + HAIR);
@@ -622,7 +623,7 @@ function restWhole(pane: LayoutElement): void {
       holder.box = [holder.box![X]!, base + shifts[first]!, holder.box![W]!, holder.box![H]! + shifts[last]! + grows[last]! - shifts[first]!];
     }
   }
-  const laid = thingsOf(pane);
+  const laid = thingsOf(pane, apart);
   const over = Math.max(...laid.map((t) => t.foot)) - room;
   const cutAtEnd = laid.findIndex((t) => t.top < over - HAIR && t.foot > over + HAIR);
   const next = cutAtEnd < 0 ? undefined : laid[cutAtEnd + 1];
@@ -780,12 +781,23 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   if (gave.length > 0) growOwnWords(elements, file, (el) => gave.includes(el));
 }
 
-/** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest on the sideways phone (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
-function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
+/** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest on the sideways phone and in a window made `shorter` (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
+function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): void {
   sumOutside(elements, file);
   const homes = [elements, ...[...each(elements)].map(kids)];
   for (const pane of [...each(elements)].filter((el) => isWindow(el) && el.box !== undefined)) {
     if (file.shape === SIDEWAYS) restWhole(pane);
+    // A window the hint of the first buy made shorter than the composer laid it (lineOfTheForm) rests on whole
+    // things on every shape (the lead's row (2) of Dec 6, 2026, 8:51 AM MT: "NO ROW CUT THROUGH ITS WORDS at
+    // rest"), the plate of the gold's sum and its note each a thing: the plate stands whole where its note is cut.
+    else if (shorter.has(pane)) restWhole(pane, true);
+    // Where it cannot rest so (two lists side by side: the sideways phone's larger Text sizes, where the sum has
+    // no room outside the list), it ends on the top of the highest thing its foot would cut. PICK (no line rules
+    // a window of two lists that the hint made shorter): a bare band over the buttons rather than a line cut.
+    if (shorter.has(pane)) {
+      const cut = thingsOf(pane, true).filter((t) => t.top < pane.box![H]! - HAIR && t.foot > pane.box![H]! + HAIR);
+      if (cut.length > 0) pane.box = [pane.box![X]!, pane.box![Y]!, pane.box![W]!, Math.min(...cut.map((t) => t.top))];
+    }
     fadeAtFoot(homes.find((l) => l.includes(pane))!, pane, file);
   }
 }
@@ -851,19 +863,21 @@ const isButton = (el: LayoutElement): boolean => el.box !== undefined && el.text
  * of the page that ended in the room the buttons now take, or as near over them as the file keeps its lowest,
  * ends higher by what the buttons' top rose: a window that scrolls, a bare ground and the box of the damage's
  * rows are shorter by it (rows that pass their box make it a window, layRing); a block of words (the gold's sum)
- * stands higher by it, and a window over it that it would then meet ends on its top.
+ * stands higher by it, and a window over it that it would then meet ends on its top. Returns the windows made
+ * shorter: they rest on whole things (listsAtRest).
  * Nothing is done where the form holds no line, or the buttons of the two are not the same.
  */
-function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null): void {
+function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null): LayoutElement[] {
+  const shorter: LayoutElement[] = [];
   const line = like?.elements.find((el) => el.text_key === HINT && el.box !== undefined);
-  if (like === null || line?.box === undefined) return;
+  if (like === null || line?.box === undefined) return shorter;
   const own = elements.filter(isButton);
   const theirs = own.map((b) => like.elements.find((el) => isButton(el) && el.text_key === b.text_key));
-  if (own.length === 0 || theirs.includes(undefined) || like.elements.filter(isButton).length !== own.length) return;
+  if (own.length === 0 || theirs.includes(undefined) || like.elements.filter(isButton).length !== own.length) return shorter;
   // The plate the line stands under: the form's button over the line, the nearest to it.
   const overLine = theirs.filter((b) => b!.box![X]! < rightOf(line) - HAIR && line.box![X]! < rightOf(b!) - HAIR && footOf(b!) <= line.box![Y]! + HAIR);
   const plate = own[theirs.indexOf(overLine.sort((a, b) => footOf(b!) - footOf(a!))[0])];
-  if (plate === undefined) return;
+  if (plate === undefined) return shorter;
   const down = Math.max(...own.map(footOf)) - Math.max(footOf(line), ...theirs.map((b) => footOf(b!)));
   const wasTop = Math.min(...own.map((b) => b.box![Y]!));
   const top = Math.min(...theirs.map((b) => b!.box![Y]!)) + down;
@@ -874,12 +888,13 @@ function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null): void
     const band = over.filter((el) => footOf(el) > top - room + HAIR);
     for (const el of band) {
       const shrinks = el.box![H]! > give && (isWindow(el) || kids(el).length === 0 || kids(el).some(isRow));
-      if (shrinks) { el.box![H] = el.box![H]! - give; continue; }
+      // The damage's own window rests by its own rule (layRing: a third of its last row, or nothing).
+      if (shrinks) { el.box![H] = el.box![H]! - give; if (isWindow(el) && el.name !== ROWS_WINDOW) shorter.push(el); continue; }
       const was = el.box![Y]!;
       el.box![Y] = was - give;
       for (const o of over) {
         if (band.includes(o) || !isWindow(o) || footOf(o) > was + HAIR || footOf(o) <= el.box![Y]! + HAIR) continue;
-        if (o.box![X]! < rightOf(el) - HAIR && el.box![X]! < rightOf(o) - HAIR) o.box![H] = el.box![Y]! - o.box![Y]!;
+        if (o.box![X]! < rightOf(el) - HAIR && el.box![X]! < rightOf(o) - HAIR) { o.box![H] = el.box![Y]! - o.box![Y]!; shorter.push(o); }
       }
     }
   }
@@ -892,6 +907,7 @@ function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null): void
   laid.box = [line.box[X]!, line.box[Y]! + down, line.box[W]!, line.box[H]!];
   delete laid.hidden;
   elements.splice(elements.indexOf(plate) + 1, 0, laid);
+  return shorter;
 }
 
 function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>, like: LayoutFile | null): void {
@@ -899,7 +915,7 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   if (end === null) return;
   // The hint of the first buy: what it names, and its place in a file that holds none (a defeat inside a ring).
   const buy = firstBuyName(state, ui);
-  if (buy !== null && !elements.some((el) => el.text_key === HINT)) lineOfTheForm(elements, like);
+  const shorter = new Set(buy !== null && !elements.some((el) => el.text_key === HINT) ? lineOfTheForm(elements, like) : []);
   // TIME is the ride's own length, on Victory and Defeat alike (the lead's ruling of Dec 6, 2026, 7:25 AM MT, (b);
   // game-plan/SCREENS-run.md l.806: "`16:59` total run time ... with a `119 s` lord fight"; LR68): the tick of
   // the ride's end, not the wave clock, which stands still through a boss's warning and fight
@@ -993,7 +1009,7 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   // What it opens is the app's (src/app/core.ts): the mount's reveal on a first win, then the World Map.
   if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) el.text_key = CONTINUE;
   // The lists where they scroll: the sum outside them, whole rows at rest, the fade of a cut edge.
-  listsAtRest(elements, file);
+  listsAtRest(elements, file, shorter);
 }
 /** A ground of the layout whose painting is owed: the record's own plain floor and the placeholders laid on it. */
 const OWED_GROUND = /^(backdrop$|PLACEHOLDER )/;
