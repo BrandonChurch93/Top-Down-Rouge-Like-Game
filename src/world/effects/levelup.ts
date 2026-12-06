@@ -144,7 +144,13 @@ export const LEVEL_UP = {
     slant: 0.35,
     outside: 0.6,
     /** Its strongest corner; it comes up over `rise` of its run and goes over the last `fall` of it. */
-    light: 0.5,
+    light: 0.9,
+    /**
+     * PICK (the sweep's sheet of Dec 6, 2026): the sweep's own colour, this share of the way from the kit's gold to the
+     * pennant's bone (1: the bone itself, the palest colour the kit names). The palest of the rest of the paint is the letters' own gold, and a sweep laid in it changed a
+     * letter's face by next to nothing (MEASURED on the stills). It is the sweep's alone: light over the words, not beside them.
+     */
+    glint: 1,
     rise: 0.15,
     fall: 0.25,
     /** How far over and under the letters the band is drawn, in sizes of the letters (the layer cuts it to the letters). */
@@ -157,6 +163,8 @@ export const LEVEL_UP = {
 /** The kit's gold and the palest the paint goes (0xRRGGBB): the two colours a corner's `pale` runs between. */
 export const LEVEL_UP_GOLD = rgb(settingWord('elite_rim_gold_rgb'));
 export const LEVEL_UP_PALEST = mix(LEVEL_UP_GOLD, BONE, LEVEL_UP.palest);
+/** The sweep's own colour (0xRRGGBB): where the other lists' `pale` ends at the palest, the sweep's ends here. */
+export const LEVEL_UP_GLINT = mix(LEVEL_UP_GOLD, BONE, LEVEL_UP.sweep.glint);
 
 const TURN = Math.PI * 2;
 const QUARTER = Math.PI / 2;

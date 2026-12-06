@@ -13,6 +13,7 @@
 import { Application, Assets, Container, Sprite, Texture } from 'pixi.js';
 import { levelUpShow, levelUpShown } from '../../../app/level-up-show';
 import type { LevelUpPart, LevelUpShowFrame, LevelUpShowLayers } from '../../../app/level-up-show';
+import { LEVEL_UP, LEVEL_UP_GOLD, LEVEL_UP_GLINT, LEVEL_UP_PALEST } from '../levelup';
 
 interface Box { x: number; y: number; width: number; height: number }
 interface Places {
@@ -35,6 +36,8 @@ interface Ask {
   words?: boolean;
   /** true: the frame tells the words' rest and drop as well as their box. */
   rest?: boolean;
+  /** A box of the window (x, y, width, height): the picture given back is that box alone, pixel for pixel. */
+  crop?: [number, number, number, number];
 }
 
 const WHOLE = 1, HALF = 2, WHITE = 255;
@@ -66,6 +69,9 @@ function about(s: Sprite, at: Box, point: [number, number]): void {
 }
 
 const dev = {
+  /** The paint's own picks and its two colours, as the drawers hold them: a sheet reads them here and types none. */
+  picks(): { picks: typeof LEVEL_UP; gold: number; palest: number; glint: number } { return { picks: LEVEL_UP, gold: LEVEL_UP_GOLD, palest: LEVEL_UP_PALEST, glint: LEVEL_UP_GLINT }; },
+
   /** Load a window's field, stand-ins, places and the schedule's rows from a folder the server gives. */
   async load(dir: string, shares: string): Promise<{ window: { width: number; height: number }; rows: number }> {
     places = await (await fetch(`${dir}/places.json`)).json() as Places;
@@ -161,7 +167,15 @@ const dev = {
       held[name] = { corners: l.strength.length, triangles: l.indices.length / 3, box: [x0, y0, x1, y1], strongest: Math.max(...l.strength) };
     });
     const told = frame ? { window: frame.window, knight: frame.knight, words: frame.words, pip: frame.pip, flashing: frame.flashing, reduceMotion: frame.reduceMotion } : null;
-    return { url: (app.canvas as HTMLCanvasElement).toDataURL('image/png'), frame: told, held };
+    const whole = app.canvas as HTMLCanvasElement;
+    if (!ask.crop) return { url: whole.toDataURL('image/png'), frame: told, held };
+    const [x, y, cw, ch] = ask.crop;
+    const part = document.createElement('canvas');
+    part.width = cw; part.height = ch;
+    const c = part.getContext('2d')!;
+    c.imageSmoothingEnabled = false;
+    c.drawImage(whole, x, y, cw, ch, 0, 0, cw, ch);
+    return { url: part.toDataURL('image/png'), frame: told, held };
   },
 };
 

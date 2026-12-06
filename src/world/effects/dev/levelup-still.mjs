@@ -51,7 +51,7 @@ try {
   const loaded = await page.evaluate(([dir, shares]) => window.levelUpDev.load(dir, shares), [`/${a.page}/${name}`, `/${a.shares}`]);
   if (loaded.window.width !== own.width || loaded.window.height !== own.height) throw new Error('the page\'s folder is not of this window');
   const draw = (ask) => page.evaluate((q) => window.levelUpDev.draw(q), ask);
-  const facts = { window: name, width: own.width, height: own.height, browser: version, drawing, rows: loaded.rows, stills: [], films: [] };
+  const facts = { window: name, width: own.width, height: own.height, browser: version, drawing, rows: loaded.rows, paint: await page.evaluate(() => window.levelUpDev.picks()), stills: [], films: [] };
   for (const s of asks.stills ?? []) {
     const { file, ...ask } = s;
     const got = await draw(ask);

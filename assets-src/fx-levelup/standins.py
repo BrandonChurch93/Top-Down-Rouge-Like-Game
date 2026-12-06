@@ -7,7 +7,7 @@ real ones (a picture a thing; its light, its size and its place a frame) with th
 
   DK_FIELD_wide=<folder of a still> DK_FIELD_phoneUpright=<folder> [DK_STILL=knight_lance,none,3] python3 assets-src/fx-levelup/standins.py <out folder>
 
-For each window it writes into <out>/<window>/: field.png (the game's still, untouched), plate.png, words.png, mask.png (the letters, white: what the
+For each window it writes into <out>/<window>/: field.png (the game's still, untouched), plate.png, words.png, mask.png (the letters' own picture: what the
 layer masks the sweep's Container by), pill.png, card-0..2.png, pips-0..2.png, tools.png, and places.json: every picture's corner at rest, the words'
 box at rest, their drop, each card's height and newest pip's box, and THE KNIGHT'S PICTURE'S BOX READ BACK FROM THE DRAWN STILL (the dev page
 draws his picture with a pale outline: the box of that outline about his drawn place), never from the state.
@@ -127,9 +127,10 @@ def main():
         places['pictures']['words'] = {'x': wx, 'y': by + wy, 'width': wp.shape[1], 'height': wp.shape[0]}
         pp, px_, py_ = piece('pill', both[cut:])
         places['pictures']['pill'] = {'x': px_, 'y': by + cut + py_, 'width': pp.shape[1], 'height': pp.shape[0]}
-        # the mask: the letters' own picture, white (the layer masks the sweep's Container by the words' picture)
+        # the mask: the letters' own picture (the layer masks the sweep's Container by the words' picture)
+        # (the apps builder, Dec 6, 12:43 PM MT: "the mask is a sprite of the words' own picture"; Pixi weighs such a mask by the picture's red
+        # times its alpha, so the letters' dark rim lets little through and their gold faces most: the picture itself, not a white cut of it)
         mask = wp.copy()
-        mask[..., :3] = 255
         Image.fromarray(mask, 'RGBA').save(d / 'mask.png')
         places['pictures']['mask'] = places['pictures']['words']
         places['words'] = {'rest': {'x': g.cx - g.text_w / 2, 'y': g.cy - g.size / 2, 'width': g.text_w, 'height': g.size}, 'drop': SS.LOOK2['drop'] * g.size, 'middle': [g.cx, g.cy]}

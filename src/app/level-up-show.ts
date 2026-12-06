@@ -23,7 +23,7 @@ import { BufferImageSource, Container, Mesh, MeshGeometry, Texture } from 'pixi.
 import { settingNumbers, views } from '../data/index';
 import type { Rect } from '../ui/window-rule';
 import {
-  LEVEL_UP_GOLD, LEVEL_UP_PALEST, levelUpPip, levelUpRays, levelUpRing, levelUpSparks, levelUpSweep, raysLight, sweepShare,
+  LEVEL_UP_GLINT, LEVEL_UP_GOLD, LEVEL_UP_PALEST, levelUpPip, levelUpRays, levelUpRing, levelUpSparks, levelUpSweep, raysLight, sweepShare,
 } from '../world/effects/levelup';
 import type { Flashing, Lights, WordsPlace } from '../world/effects/levelup';
 
@@ -76,16 +76,21 @@ const WHOLE = 255;
 /** A dot's middle, as a share of the picture's side: a corner's strength (or how pale it is) runs from the first dot's middle to the last one's. */
 const dotAt = (share: number): number => (0.5 + share * (DOTS - 1)) / DOTS;
 
-/** The picture's bytes, each colour already times its light: no light and the whole light of the gold, then of the palest. */
-export function lightBytes(): Uint8Array {
+/** Which picture: the paint's (the gold, then the palest the paint goes) or the sweep's own (the gold, then its glint). */
+export type LightPicture = 'paint' | 'glint';
+
+/** The picture's bytes, each colour already times its light: no light and the whole light of the gold, then of the palest (the sweep's: of its glint). */
+export function lightBytes(which: LightPicture = 'paint'): Uint8Array {
   const row = (c: number): number[] => [0, 0, 0, 0, (c >> 16) & WHOLE, (c >> 8) & WHOLE, c & WHOLE, WHOLE];
-  return new Uint8Array([...row(LEVEL_UP_GOLD), ...row(LEVEL_UP_PALEST)]);
+  return new Uint8Array([...row(LEVEL_UP_GOLD), ...row(which === 'glint' ? LEVEL_UP_GLINT : LEVEL_UP_PALEST)]);
 }
 
-let picture: Texture | null = null;
-function lightPicture(): Texture {
-  if (picture === null) {
-    picture = new Texture({ source: new BufferImageSource({ resource: lightBytes(), width: DOTS, height: DOTS, alphaMode: 'premultiplied-alpha', scaleMode: 'linear', addressMode: 'clamp-to-edge' }) });
+const pictures = new Map<LightPicture, Texture>();
+function lightPicture(which: LightPicture): Texture {
+  let picture = pictures.get(which);
+  if (picture === undefined) {
+    picture = new Texture({ source: new BufferImageSource({ resource: lightBytes(which), width: DOTS, height: DOTS, alphaMode: 'premultiplied-alpha', scaleMode: 'linear', addressMode: 'clamp-to-edge' }) });
+    pictures.set(which, picture);
   }
   return picture;
 }
@@ -111,7 +116,7 @@ interface Kept {
 const kept = new WeakMap<LevelUpShowLayers, Kept>();
 
 function held(into: Container, name: LevelUpPart): Held {
-  const mesh = new Mesh({ geometry: new MeshGeometry({ positions: new Float32Array(0), uvs: new Float32Array(0), indices: new Uint32Array(0) }), texture: lightPicture() });
+  const mesh = new Mesh({ geometry: new MeshGeometry({ positions: new Float32Array(0), uvs: new Float32Array(0), indices: new Uint32Array(0) }), texture: lightPicture(name === 'sweep' ? 'glint' : 'paint') });
   mesh.label = name;
   mesh.blendMode = 'add';
   mesh.visible = false;
