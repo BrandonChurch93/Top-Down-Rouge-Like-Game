@@ -146,6 +146,57 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2b: FOR T53, TESTS ALONE: the Marksman and the Bombardier come to a wall of the walled way (O415, its third thing; Dec 6, 2026, 9:46 AM MT)
+
+Signed J2b. The lead's order of 9:29 AM MT ("the first open row of the mapper's list in the boss roles'
+area"): the mapper's `work/OWED.md` rev 147 on `agent/phase2-map` 2b65831a, section 2.1, names O415 first
+of the seat's twelve that wait on nothing. Named to the lead and to J2 at 9:30 AM MT; J2's word at 9:35 AM
+MT: not done anywhere by him, a new file of the seat, `role-solids.test.ts` left as it is.
+
+- **FOR THE MAPPER, O415 IS STALE ON TWO OF ITS THREE THINGS** (STATED, by reading main fe55e8f6): the
+  Warlord's run to its standard round a prop has tests of its own (`role-solids.test.ts` l.467,
+  `walk-wall-prop.test.ts` l.178), and so has a beat's body that comes round a prop by `BeatHost.round`
+  (`role-solids.test.ts` l.524, `walk-wall-prop.test.ts` l.258). Its third thing was open: "the Marksman and
+  the Bombardier on the walled way do not reach its walls in two loops" (ROLES SOLIDS, below). This block
+  closes that third, and with it the row.
+- **MEASURED FIRST, 9:30:45 to 9:31:09 AM MT** (a scratch file, not committed; that ride's rider and props
+  written again): chased through two loops on the walled way with its two props, the nearest the body's
+  edge came to a wall of the way was 1.6310 L (the Marksman), 1.5091 L (its stronger form), 1.6924 L (the
+  Bombardier); the stronger Bombardier alone came to it (883 ticks). Through eight loops the same three
+  come no nearer than 1.50 L, 1.49 L and 1.69 L. So that ride asks the way's walls of one body of four.
+- **710d4a90**: `tests/sim/boss/role-walled-way.test.ts` (new, 4 tests: the two roles, both forms). The
+  way and its props as that ride lays them; a rider of the test's own who presses the body at the way's
+  nearer wall: beside it on the side away from that wall, a third of the ring's radius off while it attacks
+  and at its edge in its rest. On every tick the body is over no prop, inside the ring's wall and through
+  no wall of the way; the ride goes on until the body has come to a wall (nearer it than one stride of its
+  own Run: `fleeStep`'s rule turns it along the wall inside the last stride), a whole loop after the loop
+  it came in is done, and two loops are. No line of the game's code moves.
+- **IT BITES, MEASURED 9:36 to 9:39 AM MT** (each a change of `role.ts` by hand, set back, the tree clean
+  after, `cmp` with the copy kept): with `footingOf` naming no wall of the map, 4 of 4 red (the Marksman
+  through the wall on tick 974, the Bombardier on tick 1711, the stronger forms on ticks 643 and 1292); with
+  `inBounds` holding nothing and `fleeStep` reading no wall together, 4 of 4 red.
+- **WHAT IT DOES NOT HOLD, MEASURED the same minutes**: any ONE of the three hands that keep a wall set
+  back alone leaves it 4 of 4 green (`inBounds` holding nothing; `fleeStep` reading no wall of the map;
+  `holdOnGround` holding in the ring alone). The others cover it: this watch tells a body through a wall,
+  not which hand kept it in. And it rides land 1's fights alone (the fixture's first of each role and form).
+- **TWO THINGS SEEN ON THE WAY, no fault claimed, told to J2**: (1) a rider who stays 1.8 L or nearer the
+  plain Bombardier of land 1 all the while has it caught by its own kegs at every joint: it stands open in
+  the place of every rest (a stand that names `next: 'blasted'`) and, moving in its rests alone
+  (`bombardier.ts`, `act`), does not move (MEASURED: eight loops at its edge, at 1.2 L and at 1.5 L, four
+  loops at 1.8 L; its edge never nearer a wall than the 2.4000 L it began at; two loops at its edge, no
+  tick on which its place changed). (2) a ride that stops on the tick the body
+  comes to the wall stays green for the plain Bombardier on a tree with no wall: hence the whole loop after.
+- MEASURED on 710d4a90, alone: `npx tsc --noEmit` exit 0; the file 4 of 4; `nice -n 15 npx vitest run
+  tests/sim/boss`, 9:39:24 to 9:45:32 AM MT, exit 0: 260 files passed and 1 skipped (261; the one skipped is
+  `marks-in-window.measure.test.ts`, not the seat's), 4,435 passed, 0 failed, 22 skipped, 11 todo, 365.81 s.
+- NOT RUN: the quick list, the build, the replay, the whole `npm test`, Chromium. Tests alone: no stored
+  ride can move by it (no file of `src` differs from main fe55e8f6).
+- PICKS: (1) "comes to the wall" is "nearer it than one stride of its own Run", not a touch: the fleeing
+  stride never closes the last part of a stride (undo: ask a touch, and the two Bombardiers go red by the
+  role's own rule). (2) The rider's third of the ring's radius is the test's own length, no number of the
+  game. (3) The ground's helpers are written again in the new file, as J2 asked: his file has one writer.
+- The two rows with no caller are held as they are (the open rows' block above).
+
 ## J2b: FOR T53, TESTS ALONE: no built ground is laid 'tell' with its tell already over (Dec 6, 2026, 9:07 AM MT)
 
 Signed J2b. My own open row, named to the lead at 8:56 AM MT; on main fe55e8f6 (T51 landed), merged into
