@@ -15933,6 +15933,66 @@
         "line": 41,
         "words": "rounded down in the smallest XP unit and never less than 1 (LR"
       },
+      "sound_attack_once_window_s": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"one play for an attack inside <n> s however many bodies it strikes\" (pipeline/views.where.tsv line 135)",
+        "line": 166,
+        "words": "one play for an attack inside 0.05 s however many bodies it strikes"
+      },
+      "sound_cleared_fade_ms": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"a tell sound whose attack is cleared fades out in about <n> ms and is not cut\" (pipeline/views.where.tsv line 136)",
+        "line": 167,
+        "words": "a tell sound whose attack is cleared fades out in about 80 ms and is not cut"
+      },
+      "sound_effect_voices_max": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"at most <n> effect voices beside the music and one ambience bed\" (pipeline/views.where.tsv line 132)",
+        "line": 164,
+        "words": "at most 16 effect voices beside the music and one ambience bed"
+      },
+      "sound_gem_ticks_per_s_max": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"the gem tick is held to about <w> a second\" (pipeline/views.where.tsv line 137)",
+        "line": 170,
+        "words": "the gem tick is held to about ten a second"
+      },
+      "sound_hit_row_voices_max": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"at most <n> voices for a hit row\" (pipeline/views.where.tsv line 134)",
+        "line": 166,
+        "words": "at most 3 voices for a hit row"
+      },
+      "sound_mount_effects_max": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"About <w> mount effects sound at once\" (pipeline/views.where.tsv line 138)",
+        "line": 170,
+        "words": "About three mount effects sound at once"
+      },
+      "sound_same_enemy_family_voices_max": {
+        "file": "game-plan/SOUND.md",
+        "how": "number 2 of 3 of the plan's words \"of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound\" (pipeline/views.where.tsv line 133)",
+        "line": 165,
+        "words": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound"
+      },
+      "sound_same_interface_voices_max": {
+        "file": "game-plan/SOUND.md",
+        "how": "number 3 of 3 of the plan's words \"of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound\" (pipeline/views.where.tsv line 133)",
+        "line": 165,
+        "words": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound"
+      },
+      "sound_same_weapon_voices_max": {
+        "file": "game-plan/SOUND.md",
+        "how": "number 1 of 3 of the plan's words \"of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound\" (pipeline/views.where.tsv line 133)",
+        "line": 165,
+        "words": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound"
+      },
+      "sound_skipped_fade_ms": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"the sounds of the Moments skipped fade out in about <n> ms and are not cut\" (pipeline/views.where.tsv line 139)",
+        "line": 1543,
+        "words": "the sounds of the Moments skipped fade out in about 80 ms and are not cut"
+      },
       "stampede_lane_wide_L": {
         "file": "game-plan/BALANCE.md",
         "how": "the plan's words \"Fodder or Light, lane <n> L wide\" (pipeline/views.where.tsv line 16)",
@@ -16046,6 +16106,90 @@
         "how": "number 4 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
         "line": 49,
         "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
+      },
+      "touch_knob_diameter_large_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 6 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_knob_diameter_medium_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 5 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_knob_diameter_small_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 4 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_knob_disc_pct": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 1 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_knob_of_ring_pct": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 3 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_knob_rim_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 2 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_ring_diameter_large_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 8 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_diameter_medium_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 7 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_diameter_small_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 6 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_inside_pct": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 5 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_line_pct": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 2 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_line_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 1 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_outer_line_pct": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 4 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_outer_line_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 3 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
       },
       "touch_stick_chase_beyond_radii": {
         "file": "game-plan/BALANCE-feel.md",

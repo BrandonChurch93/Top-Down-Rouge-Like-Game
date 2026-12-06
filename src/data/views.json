@@ -12371,6 +12371,66 @@
       "unit": "",
       "value": 1
     },
+    "sound_attack_once_window_s": {
+      "raw": "one play for an attack inside 0.05 s however many bodies it strikes",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.05
+    },
+    "sound_cleared_fade_ms": {
+      "raw": "a tell sound whose attack is cleared fades out in about 80 ms and is not cut",
+      "readFromProse": true,
+      "unit": "ms",
+      "value": 80
+    },
+    "sound_effect_voices_max": {
+      "raw": "at most 16 effect voices beside the music and one ambience bed",
+      "readFromProse": true,
+      "unit": "",
+      "value": 16
+    },
+    "sound_gem_ticks_per_s_max": {
+      "raw": "the gem tick is held to about ten a second",
+      "readFromProse": true,
+      "unit": "",
+      "value": 10
+    },
+    "sound_hit_row_voices_max": {
+      "raw": "at most 3 voices for a hit row",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
+    "sound_mount_effects_max": {
+      "raw": "About three mount effects sound at once",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
+    "sound_same_enemy_family_voices_max": {
+      "raw": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound",
+      "readFromProse": true,
+      "unit": "",
+      "value": 2
+    },
+    "sound_same_interface_voices_max": {
+      "raw": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
+    "sound_same_weapon_voices_max": {
+      "raw": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
+    "sound_skipped_fade_ms": {
+      "raw": "the sounds of the Moments skipped fade out in about 80 ms and are not cut",
+      "readFromProse": true,
+      "unit": "ms",
+      "value": 80
+    },
     "stampede_lane_wide_L": {
       "raw": "Fodder or Light, lane 2 L wide",
       "readFromProse": true,
@@ -12480,6 +12540,90 @@
       "raw": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)",
       "readFromProse": true,
       "unit": "",
+      "value": 1
+    },
+    "touch_knob_diameter_large_pt": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 70
+    },
+    "touch_knob_diameter_medium_pt": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 58
+    },
+    "touch_knob_diameter_small_pt": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 46
+    },
+    "touch_knob_disc_pct": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 75
+    },
+    "touch_knob_of_ring_pct": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 40
+    },
+    "touch_knob_rim_pt": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 2
+    },
+    "touch_ring_diameter_large_pt": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 174
+    },
+    "touch_ring_diameter_medium_pt": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 145
+    },
+    "touch_ring_diameter_small_pt": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 116
+    },
+    "touch_ring_inside_pct": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 10
+    },
+    "touch_ring_line_pct": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 65
+    },
+    "touch_ring_line_pt": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 3
+    },
+    "touch_ring_outer_line_pct": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 35
+    },
+    "touch_ring_outer_line_pt": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "pt",
       "value": 1
     },
     "touch_stick_chase_beyond_radii": {
