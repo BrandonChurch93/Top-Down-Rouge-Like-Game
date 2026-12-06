@@ -143,7 +143,7 @@ Every look value is a PICK of mine at the head of `assets-src/floor-la2/ground3.
 ### The sheet, by script: `proof_third.py`
 
 `python3 assets-src/floor-la2/proof_third.py` (it needs what `proof_second.py` needs: `out/work/marks-paint/ticks.json` and the marks' cells in `out/work/floors/la2/`). It writes into `proof/`, each name beginning `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, `, JPEG quality 92, each under 3 MB:
-- `third sheet page 1 of 3, the lifted bed, the roads and the clumps at the two views, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 1253x5144.jpg`;
+- `third sheet page 1 of 3, the lifted bed, the roads and the clumps at the far view, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 1253x5144.jpg`;
 - `third sheet page 1 of 3, the lifted bed, the roads and the clumps at the two views, the wide window, by script and not the game, the bodies as on main 054cb0ea - 2128x3207.jpg`;
 - `third sheet page 2 of 3, a danger mark's red, a ring and a lane, at the far view, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2302x3047.jpg`;
 - `third sheet page 2 of 3, a danger mark's red, a ring and a lane, at the far view, the wide window, by script and not the game, the bodies as on main 054cb0ea - 1920x3046.jpg`;
