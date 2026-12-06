@@ -5,8 +5,8 @@
 // state.field.barriers: at the raise, at the lowering, and in step 15 of each tick (barriersStep).
 // The contract's reader of the solids (solidsOf) and the field's solidsNear (solids.ts) give the live
 // barriers with the level's solids, so every body that a solid stops is stopped by a barrier too.
-import { RIDER_PASSING, solidGap } from '../contract/index';
-import type { Barrier, BarrierAsk, Ctx, State } from '../contract/index';
+import { RIDER_PASSING, barrierEnd, solidGap } from '../contract/index';
+import type { Barrier, BarrierAsk, BarrierLowerHow, Ctx, State } from '../contract/index';
 import { freePlace } from './solids';
 
 /** The field's own count of the barriers it laid in this level (state.field.own), so that no id is used twice. */
@@ -36,11 +36,14 @@ function under(b: Barrier, x: number, y: number, radius: number): boolean {
  * it go to the nearest free place (the field's own freePlace, which counts the new barrier with every
  * other solid and the walls), and with `passUntilClear` the bodies and the knight that overlap it are
  * noted as passing (Barrier.passing: enemy ids in the list's order, then RIDER_PASSING).
+ * T49 (src/sim/contract/types.ts, Barrier.from, Barrier.what): the barrier carries the tick of its raise,
+ * written here and never moved, and its maker's word of what it is where the ask says one.
  */
 export function raiseBarrier(state: State, ctx: Ctx, ask: BarrierAsk): number {
   const id = nextId(state);
-  const barrier: Barrier = { id, class: 'barrier', shape: { ...ask.shape }, until: ask.until, owner: ask.owner };
+  const barrier: Barrier = { id, class: 'barrier', shape: { ...ask.shape }, until: ask.until, owner: ask.owner, from: state.clock.tick };
   if (ask.ownerId !== undefined) barrier.ownerId = ask.ownerId;
+  if (ask.what !== undefined) barrier.what = ask.what;
   if (ask.stopsShots !== undefined) barrier.stopsShots = ask.stopsShots;
   if (ask.passUntilClear !== undefined) {
     barrier.passUntilClear = ask.passUntilClear;
@@ -66,6 +69,31 @@ export function lowerBarrier(state: State, id: number): boolean {
   if (barriers === undefined || !barriers.some((b) => b.id === id)) return false;
   state.field.barriers = barriers.filter((b) => b.id !== id);
   return true;
+}
+
+/**
+ * T49, the end's own word, at an early end (src/sim/contract/modules.ts, FieldModule.lower): the barrier of
+ * that id is told once (the event barrierEnded, made by the contract's barrierEnd from the barrier as it
+ * stood) by its owner's word, 'lowered' where the owner says none, and taken off. A lowering that finds
+ * none tells nothing. This is the field's door; lowerBarrier above is the taking off alone, kept for the
+ * callers that hold no context of a tick.
+ */
+export function lowerBarrierTold(state: State, ctx: Ctx, id: number, how?: BarrierLowerHow): boolean {
+  const lowered = state.field.barriers?.find((b) => b.id === id);
+  if (lowered === undefined) return false;
+  ctx.emit(barrierEnd(lowered, how ?? 'lowered'));
+  return lowerBarrier(state, id);
+}
+
+/**
+ * T49, the end's own word, at a barrier's own end: each barrier that step 15 takes off in this tick (the
+ * first tick at or past its `until`) is told once as spent, in the list's order, and then the step runs.
+ * A barrier that stands tells nothing. This is the field's door; barriersStep below is the step alone.
+ */
+export function barriersStepTold(state: State, ctx: Ctx): void {
+  const now = state.clock.tick;
+  for (const b of state.field.barriers ?? []) if (b.until <= now) ctx.emit(barrierEnd(b, 'spent'));
+  barriersStep(state, ctx);
 }
 
 /**

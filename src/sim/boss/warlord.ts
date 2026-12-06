@@ -1132,6 +1132,26 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       own.standardHp = part.hp;
       own.standardLay = false;
     }
+    /**
+     * The standard's way (the contract's Enemy.facing, E4; the giants painter's ask, ruled YES by the lead on
+     * Dec 5, 2026, 11:09 AM MT: "the standard keeps the side it had when it was planted"): the painted pole
+     * is drawn on the side its body faces, and a standing body told no way faces the rider, so the pole
+     * changed sides when the knight rode past. It is told the side the Warlord faces on that tick: his own
+     * `facing` where one is told, else the side the rider stands on from him (his aim where the two are one
+     * place). It is held on every other tick, in his hands and lying toppled too.
+     * PICK (the ruling's "when it was planted"; the ask names the tick the body is made and "a standard
+     * raised again takes the side he faces then", and the body lives on through the Roar, the Muster Line
+     * and a topple): it takes its side on the tick it comes to stand planted, each time: the tick its body
+     * is made, each planting after it was held up, and the tick it stands again after it lay. What the part
+     * keeps for it is one word in its own bag, `stands`.
+     */
+    const stands = own.planted && !own.toppled;
+    if (stands && part.ai['stands'] !== true) {
+      const told = body.facing;
+      const way = told ? { x: told.x, y: told.y } : unitOf(angleTo(body.pos, state.rider.pos, own.aim));
+      part.facing = { x: way.x + 0, y: way.y + 0 };
+    }
+    part.ai['stands'] = stands;
     // Planted, it stands at the pole's foot; held up (the Roar, the Muster Line), it is in the Warlord's hands.
     const at = own.planted ? own.banner : body.pos;
     part.prev.x = part.pos.x;

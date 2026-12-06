@@ -1062,6 +1062,12 @@
     "raw": "0",
     "value": 0
   },
+  "chest_flashes_most_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
   "chest_gold": {
     "kind": "list",
     "of": "number",
@@ -1096,6 +1102,13 @@
     "parsed": true,
     "raw": "1",
     "value": 1
+  },
+  "chest_reduce_motion_fade_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.20 s",
+    "unitInValue": "s",
+    "value": 0.2
   },
   "clear_bonus": {
     "cell": "150, 200",
@@ -2571,6 +2584,63 @@
     "raw": "1.0 s",
     "unitInValue": "s",
     "value": 1
+  },
+  "field_zoom_crowd_hi": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
+  },
+  "field_zoom_crowd_lo": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "value": 20
+  },
+  "field_zoom_crowd_smooth_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3 s",
+    "unitInValue": "s",
+    "value": 3
+  },
+  "field_zoom_full_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60",
+    "value": 0.6
+  },
+  "field_zoom_hold_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20 s",
+    "unitInValue": "s",
+    "value": 20
+  },
+  "field_zoom_rate_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.004",
+    "value": 0.004
+  },
+  "field_zoom_start": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.00",
+    "value": 1
+  },
+  "field_zoom_start_choices": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "0.67, 0.75, 0.83, 1.00",
+    "shape": "commas",
+    "value": [
+      0.67,
+      0.75,
+      0.83,
+      1
+    ]
   },
   "first_chest_rank_count": {
     "kind": "number",

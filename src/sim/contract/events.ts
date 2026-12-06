@@ -1,7 +1,7 @@
 // The events that come out of the rules (work/PHASE-1-MAP.md, 3.4): for the screens, the sound counts and
 // the riders. One tagged union; each event carries the world tick it happened on. The sound events of
 // game-plan/sound/cues.tsv are mapped from these outside the rules.
-import type { ChestPlace, ChestSource, CheckpointWhy, DamageClass, DataId, EndRoute, EnemyForm, HandCard, PickupKind, RiseSource, Slot, Tick, Vec } from './types';
+import type { BarrierEndHow, BarrierWhat, ChestPlace, ChestSource, CheckpointWhy, DamageClass, DataId, EndRoute, EnemyForm, HandCard, PickupKind, RiseSource, Slot, Tick, Vec } from './types';
 
 /** The tools of a hand (exact-rules C). */
 export type Tool = 'reroll' | 'banish' | 'hold';
@@ -256,6 +256,18 @@ export type SimEventBody =
   | { type: 'riderBumped'; into: 'small' | 'heavy' | 'ringWall' | 'boss'; id?: number }
   /** R7 (SOUND.md, P011): the field broke a prop. */
   | { type: 'propBroken'; pos: Vec }
+  /**
+   * T49 (the lead's yes of Dec 5, 2026, 11:11 AM MT, on the scene's ask of 8:41 AM MT, "the end's own word";
+   * the field's builder's words of 11:14 AM MT): a raised barrier was taken off, sent by the field in that
+   * tick, once for each: `id` the barrier's, `how` a word of BARRIER_ENDS ('spent' at its `until`; by
+   * field.lower 'lowered', or 'shattered' where its owner says so), `pos` the middle of its shape (it is off the list when the word is read), `what` its
+   * word where it had one. Made by barrierEnd of state.ts.
+   * PICK (types.ts, Field.barriers: a barrier that is taken off is dropped from the list; the scene's ask
+   * names "an event with the barrier's id and how it went, or the barrier kept in the list with the tick
+   * and the word"): an event, so that no reader of the solids moves and no state is kept for a picture.
+   * To undo: this row, its name in EVENT_TYPES, the field's two sendings.
+   */
+  | { type: 'barrierEnded'; id: number; how: BarrierEndHow; pos: Vec; what?: BarrierWhat }
   /** R7 (SOUND.md, P013): the field dropped a pickup. */
   | { type: 'itemDropped'; kind: PickupKind; pos: Vec }
   /** R7 (SOUND.md, P014): the Phial's freeze is over: one event, sent by the field phial_freeze_s after the touch. A body's own thaw is not told. */
@@ -281,6 +293,8 @@ export const EVENT_TYPES = [
   'landRuleMet',
   // The walls' seam (BUILD-40): a field event that could not be held.
   'eventNotHeld',
+  // T49: a raised barrier was taken off.
+  'barrierEnded',
 ] as const satisfies readonly SimEvent['type'][];
 
 /**

@@ -16,6 +16,7 @@ import { kitCardDurationS, kitCardNumber, settingNumber } from '../../../data/in
 import { addEnemy } from '../../../sim/contract/index';
 import type { BossFight, Enemy, Json, State, Vec } from '../../../sim/contract/index';
 import { WARLORD_KEY } from '../../../sim/boss/warlord';
+import { gustSettleStepOf } from '../gust';
 
 const WHO = { card: 'Skull-Banner Warchief', role: 'Warlord', standIn: 'enemy_la1_giant_boar_raider' } as const;
 
@@ -34,6 +35,16 @@ export interface RoarAsk {
   share: number;
   /** The Warlord's stand-in stands on the banner's foot. */
   body: boolean;
+  /**
+   * THE SETTLE BY HAND (PICK 58; the lead's yes of Dec 5, 2026, 11:29 AM MT; the scene's piece is NOT built):
+   * so many ticks after the strike's last the Roar is still laid in its strike, its front carried on past the
+   * card's reach by the named share of its own last step a tick (the lead's ruling of 12:11 PM MT: a third;
+   * src/world/marks/gust.ts, gustSettleStepOf). Left out or nought: the Roar as the role keeps it. The marks'
+   * painter lays nothing once the front is past gustSettleReachL() (src/world/marks/gust.ts).
+   */
+  past?: number;
+  /** Of `past` alone, a sheet's question: another share of its own last step the front is carried on by a tick. Left out: the named share. */
+  carry?: number;
 }
 
 export interface RoarLaid { ring: { x: number; y: number; r: number }; banner: Vec; front: number; reach: number; boss: Enemy }
@@ -55,9 +66,11 @@ export function layRoar(state: State, ask: RoarAsk): RoarLaid {
   const share = ask.share > 0 ? (ask.share < 1 ? ask.share : 1) : 0;
   const from = kitCardNumber('W2', 'Tell', 'from_L');
   const reach = kitCardNumber('W2', 'Tell', 'to_L');
-  const front = ask.live ? from + (reach - from) * share : 0;
   const run = Math.max(1, Math.round((ask.live ? kitCardDurationS('W2', 'Strike') : kitCardNumber('W2', 'Tell', 'time_s')) * hz));
-  const began = ask.tick - Math.round(run * share);
+  // Past the strike's last tick (the settle by hand): the whole strike is run and the front goes on a step a tick.
+  const past = ask.live && ask.past !== undefined && ask.past > 0 ? Math.round(ask.past) : 0;
+  const front = !ask.live ? 0 : past > 0 ? reach + ((reach - from) / run) * (ask.carry !== undefined && ask.carry > 0 ? ask.carry : gustSettleStepOf()) * past : from + (reach - from) * share;
+  const began = past > 0 ? ask.tick - run - past : ask.tick - Math.round(run * share);
   const fight: BossFight = {
     fight: 0, last: false, card: WHO.card, enemyId: boss.id, stage: 'fight', warningUntil: 0,
     ring: { ...ring, locked: true }, open: false, openUntil: 0,

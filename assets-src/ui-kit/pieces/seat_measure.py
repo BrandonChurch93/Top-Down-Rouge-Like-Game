@@ -13,10 +13,19 @@ gold columns on the row through the plate's middle; the rule's height on its bri
 piece (pieces/button.seat.png): the socket's flat face between the ring's two inner edges, of which the icon's box is
 the square that fits the round face (the face's width over the square root of 2). NOTHING HERE IS A NUMBER OF THE
 GAME: the thresholds are the reading's own, of 255.
+
+KIT 41, read on the same button: the plate's WIDTH, from its left tip to its right tip on the row through its middle
+(the first dark px from RIGHT_FROM on), of which the seat's width is `across_least` (UI5-1 paints one socket, one
+size and one place, down a column of plates of two heights: the seat is the column's, not each plate's height's);
+and the rule's EDGE, the dark columns that flank the rule: a column beside the rule's gold run is of the edge while
+its middle tone over the rule's rows (the median of its px) is darker than every column of the clear room's half
+nearer the seat. `rule_edge_thick` is the edge's run with the rule in it; `rule_edge` is the middle colour of its px
+that are not gold, written as the rule's own paint is written (clear at both ends).
 """
 import hashlib
 import json
 import math
+import statistics
 import sys
 from pathlib import Path
 from PIL import Image
@@ -31,6 +40,8 @@ APPROVED_SHA256 = '3cfe252075929c0ca75a82d82b5e4b7a8ab9d9a246b4a57d04f90a7441968
 BOX = (72, 477, 229, 594)
 # A column of the plate right of the rule, where the plate's two outlines are read.
 PLATE_AT = 300
+# A column right of the button's word, from which the plate's right tip is the first dark px of the middle row.
+RIGHT_FROM = 700
 # The reading's own thresholds, of 255: an outline is this dark at most; gold is this much redder than blue.
 DARK = 16
 GOLD = 70
@@ -38,7 +49,9 @@ GOLD = 70
 PLACES = 2
 THICK_PLACES = 3
 # The words the measure gives (`on` is the script's, pipeline/art/ui_kit.mjs SEATED; `rule_fill` a pick, said in `seat_why`).
-MEASURED = ['across', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'gap']
+MEASURED = ['across', 'across_least', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'rule_edge_thick', 'rule_edge', 'gap']
+# How the edge's paint is written: the rule's own form (`rule_fill`), clear at both ends, the measured colour between.
+EDGE_PAINT = 'linear-gradient(#0000,#{:02x}{:02x}{:02x},#0000)'
 
 
 def lum(p):
@@ -80,6 +93,20 @@ def measure(path):
         ys.append(ys[-1] + 1)
     tall = max(ys) - min(ys) + 1
     thick = sum(sum(1 for x in range(rule[0] - 2, rule[-1] + 3) if px[x, y][0] - px[x, y][2] >= GOLD) for y in ys) / len(ys)
+    # The plate's width: its right tip is the first dark px of the middle row from RIGHT_FROM on.
+    right_tip = next(x for x in range(RIGHT_FROM, im.width) if lum(px[x, mid]) <= DARK)
+    wide = right_tip - tip
+    # The rule's edge: the dark columns either side of the rule's gold run, by their middle tone over the rule's rows.
+    tone = lambda x: statistics.median(lum(px[x, y]) for y in ys)
+    room = range(right + 1, right + 1 + (rule[0] - right - 1) // 2)
+    face_tone = min(tone(x) for x in room)
+    flank = [rule[0], rule[-1]]
+    while tone(flank[0] - 1) < face_tone:
+        flank[0] -= 1
+    while tone(flank[1] + 1) < face_tone:
+        flank[1] += 1
+    dark = [px[x, y] for x in range(flank[0], flank[1] + 1) for y in ys if px[x, y][0] - px[x, y][2] < GOLD]
+    edge_rgb = [round(statistics.median(p[i] for p in dark)) for i in range(3)]
     # The kit's piece: the flat face between the ring's inner edges on its middle row (the ring is the bright px at each end).
     piece = Image.open(PIECE).convert('RGBA')
     pp = piece.load()
@@ -91,13 +118,17 @@ def measure(path):
     ring_r = min(x for x in range(half, piece.width) if bright[x] >= edge)
     face = (ring_r - ring_l - 1) / piece.width
     return {
-        'px': {'plate_high': high, 'tip': tip, 'seat': [left, right], 'rule': [rule[0], rule[-1]], 'rule_rows': [min(ys), max(ys)], 'face_of_piece': [ring_l, ring_r, piece.width]},
+        'px': {'plate_high': high, 'tip': tip, 'seat': [left, right], 'rule': [rule[0], rule[-1]], 'rule_rows': [min(ys), max(ys)], 'face_of_piece': [ring_l, ring_r, piece.width],
+               'right_tip': right_tip, 'plate_wide': wide, 'edge': flank, 'edge_face_tone': face_tone, 'edge_px': len(dark)},
         'across': round(across / high, PLACES),
+        'across_least': round(across / wide, THICK_PLACES),
         'in': round((seat_mid - tip) / high, PLACES),
         'icon': round(face / math.sqrt(2), PLACES),
         'rule_in': round((rule_mid - tip) / high, PLACES),
         'rule_tall': round(tall / high, PLACES),
         'rule_thick': round(thick / high, THICK_PLACES),
+        'rule_edge_thick': round((flank[1] - flank[0] + 1) / high, THICK_PLACES),
+        'rule_edge': EDGE_PAINT.format(*edge_rgb),
         # The clear room UI5-1 leaves between the seat and the rule: a word stands no nearer the rule than the seat does.
         'gap': round((rule[0] - right - 1) / high, PLACES),
     }
