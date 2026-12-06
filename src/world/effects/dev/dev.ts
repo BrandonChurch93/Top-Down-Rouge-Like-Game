@@ -85,7 +85,7 @@ import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
 import { planWord } from '../../../sim/weapons/plan_words';
 import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
 import { KEG_PUFFS } from '../kegs';
-import { deadFusePainter } from '../deadfuse';
+import { DEAD_FUSE_CARD, deadFusePainter } from '../deadfuse';
 import { deadFuseFacts, deadFuseLifeTicks } from '../index';
 import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
@@ -458,7 +458,7 @@ function withPops(st: State): State {
   const more: unknown[] = [];
   const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
   let n = 0;
-  for (const p of popsSeen.values()) {
+  for (const p of [...popsSeen.values(), ...(stoodPops && stoodPops.tick === now ? stoodPops.pops : [])]) {
     const ago = popAgo(p, now);
     if (ago < 0 || ago >= life) continue;
     // the smoke: a carrier among the shots in flight (the scene lays a shot over the bodies)
@@ -475,6 +475,14 @@ function withPops(st: State): State {
   }
   return more.length ? ({ ...st, hazards: [...st.hazards, ...more] } as unknown as State) : st;
 }
+
+/**
+ * `popHere`: STAND-IN pops for a still alone (the lead's order of Dec 6, 2026, 8:14 AM MT: "a clean lone pop at 100 and 300 percent on the palest
+ * and the darkest floor (a ride of your own making, the marks painter's dashes off), so that \"empty\" is judged on a picture"): pops no Sapper of
+ * the ride died for, shown to the scene's draw on the tick they were laid on alone, by the same two carriers as a pop of the ride whose hazard is
+ * spent (`withPops`), so that the marks' painter lays no spark on them. The rules' state is never written. Not of a ride: said in the still's facts.
+ */
+let stoodPops: { tick: number; pops: PopSeen[] } | null = null;
 
 /** `shotsHide`: the picture without an enemy's shot in flight (a sheet's bare still of a real ride): the live missiles are left out of the copy the scene is shown, the state itself untouched. */
 let shotsHidden = false;
@@ -2455,6 +2463,29 @@ const effectsDev = {
       if (p) smoke(popItem(p, need().state.clock.tick) as never, sink); else shotWas?.(it, sink);
     });
   },
+  /**
+   * A STAND-IN POP for a still alone (see `stoodPops`): a Dead Fuse's pop of the card's own radius (`elite`: the elite's), its middle `dxL`, `dyL`
+   * from the knight's place, gone off `ago` ticks before this tick, `id` its own count (which deals its puffs and its grit). Its hazard is written
+   * as the rules write a pop's (src/sim/enemies/sapper.ts, `died`) but for the neutral mark, which a stand-in has none of. Called after
+   * `tellDeadFuses`, on the tick of the still; `more` true lays it beside the stand-ins already laid on this tick. Returns its place as a point of
+   * this window and its radius in pixels.
+   */
+  popHere(dxL: number, dyL: number, ago: number, id = 0, elite = false, more = false): { id: number; ago: number; px: number; py: number; rPx: number; radiusL: number; lifeTicks: number } {
+    const st = need().state, now = st.clock.tick, life = deadFuseLifeTicks();
+    const r = behaviourAttackNumber(DEAD_FUSE_CARD, elite ? 'eliteRadius_L' : 'radius_L');
+    const x = st.rider.pos.x + dxL, y = st.rider.pos.y + dyL, at = now - ago;
+    const hazard = {
+      id, ownerId: -1, owner: 'enemies', attack: DEAD_FUSE_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'spent',
+      shape: { kind: 'circle', x, y, r }, liveAt: at, endAt: at, once: true, raw: 0, effect: 'none',
+      own: { hand: POP_HAND, stays: true, effect: 'none', at, waits: false },
+    } as unknown as State['hazards'][number];
+    const pop: PopSeen = { id, x, y, r, at, link: false, seen: now, hazard, view: { x: st.view.x, y: st.view.y, w: st.view.w, h: st.view.h } };
+    stoodPops = { tick: now, pops: more && stoodPops && stoodPops.tick === now ? [...stoodPops.pops, pop] : [pop] };
+    const k = Math.max(width / st.view.w, height / st.view.h);
+    return { id, ago, px: Math.round((width / 2 + (x - st.view.x) * k) * 100) / 100, py: Math.round((height / 2 + (y - st.view.y) * k) * 100) / 100, rPx: Math.round(r * k * 100) / 100, radiusL: r, lifeTicks: life };
+  },
+  /** Takes the stand-in pops out of the picture again. */
+  popsCleared(): void { stoodPops = null; },
   /** After `tellDeadFuses`: false shows the scene the state without the pops' items again (the twin of a still of the heap), true with them. */
   fusesShown(on: boolean): boolean { popsTold = on; return popsTold; },
   /** False: the scene is shown the state without the enemies' danger marks and shots, the pops' own kept (`dangerHidden`) or, with `popsToo`, left out as well; true: as it is. */

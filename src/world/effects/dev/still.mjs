@@ -1633,6 +1633,51 @@ try {
       }
       // --pops true: every pop of a Dead Fuse the page saw of the ride up to the tick (to find one, and a chain, for a film)
       if (a.pops) console.log(`effects still: ${name}: pops of a Dead Fuse up to tick ${tick}: ${JSON.stringify((await w.page.evaluate(() => window.effectsDev.pops())).map((p) => `${p.id} at ${p.at} seen ${p.seen}${p.link ? ' link' : ''} r ${p.r} px ${p.px},${p.py}${p.inView ? '' : ' out'}`))}`);
+      // --lonepop "dx,dy;dx,dy" [--lonepopagos 1,6,13] [--lonepopid 0]: A CLEAN LONE POP (the lead's order of Dec 6, 2026, 8:14 AM MT: "a clean lone pop at 100 and
+      // 300 percent on the palest and the darkest floor (a ride of your own making, the marks painter's dashes off), so that "empty" is judged on a picture"): at the
+      // tick, for each place (so many L from the knight) and each age in ticks, one picture with a STAND-IN pop (dev.ts, popHere: the game's own painter, the card's
+      // own radius, no Sapper of the ride and no spark of the marks' painter) and one picture of the same tick with none, both at the tick's END, where the picture
+      // stands on the state's own places. READ BACK FROM THE DRAWN PICTURES: the pixels that differ and their box; on the age the flash is at its largest, the middle
+      // of the pixels the pop made over FLASH_OVER lighter (the flash's own disc) against the place it was laid at (0 wanted); and the bare floor's mean lightness in
+      // the pop's disc. <out>/lone-<window>.json says all of it. Not of a ride: said there.
+      if (typeof a.lonepop === 'string') {
+        const { decodePng } = await import('../../../../tools/lib/png.mjs');
+        const places = a.lonepop.split(';').map((q) => q.split(',').map(Number));
+        const agos = (typeof a.lonepopagos === 'string' ? a.lonepopagos : '1,6,13').split(',').map(Number);
+        const popId = typeof a.lonepopid === 'string' ? Number(a.lonepopid) : 0;
+        const FLASH_OVER = 60;
+        const lum = (d, j) => 0.2126 * d[j] + 0.7152 * d[j + 1] + 0.0722 * d[j + 2];
+        await w.page.evaluate(() => { window.effectsDev.tellDeadFuses(); window.effectsDev.popsCleared(); });
+        const bareUrl = await w.page.evaluate(() => window.effectsDev.png(1));
+        const bareBytes = pngBytes(bareUrl), bare = decodePng(bareBytes).data;
+        const bareFile = `${OUT}/lone-${name}-t${tick}-bare.png`;
+        writeFileSync(at(bareFile), bareBytes);
+        const say = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick, pxPerL: got.pxPerL, by: 'the dev page: a stand-in pop in a copy of the state (dev.ts, popHere), painted by the game\'s painter; not of a ride', flashOver: FLASH_OVER, bare: { file: bareFile, sha256: createHash('sha256').update(bareBytes).digest('hex') }, places: [] };
+        for (let i = 0; i < places.length; i++) {
+          const [dx, dy] = places[i];
+          const row = { place: i, dxL: dx, dyL: dy, stills: [] };
+          for (const ago of agos) {
+            const shot = await w.page.evaluate(([dx, dy, ago, id]) => { const d = window.effectsDev; const laid = d.popHere(dx, dy, ago, id); const url = d.png(1); d.popsCleared(); return { laid, url }; }, [dx, dy, ago, popId]);
+            const bytes = pngBytes(shot.url), on = decodePng(bytes).data;
+            let differs = 0, x0 = w.width, y0 = w.height, x1 = -1, y1 = -1, n = 0, sx = 0, sy = 0, floor = 0, floorN = 0;
+            const { px: cx, py: cy, rPx } = shot.laid;
+            for (let p = 0, j = 0; p < w.width * w.height; p++, j += 4) {
+              const x = p % w.width, y = (p - x) / w.width;
+              if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= rPx * rPx) { floor += lum(bare, j); floorN++; }
+              if (on[j] === bare[j] && on[j + 1] === bare[j + 1] && on[j + 2] === bare[j + 2]) continue;
+              differs++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+              if (lum(on, j) - lum(bare, j) > FLASH_OVER) { n++; sx += x + 0.5; sy += y + 0.5; }
+            }
+            const file = `${OUT}/lone-${name}-t${tick}-p${i}-a${ago}.png`;
+            writeFileSync(at(file), bytes);
+            row.floorLightness = floorN ? Math.round((floor / floorN) * 100) / 100 : null;
+            row.stills.push({ ago, laid: shot.laid, file, sha256: createHash('sha256').update(bytes).digest('hex'), differsPx: differs, box: differs ? [x0, y0, x1, y1] : null, flashPx: n, flashMiddle: n ? [Math.round((sx / n) * 100) / 100, Math.round((sy / n) * 100) / 100] : null, flashOffLaidPx: n ? [Math.round((sx / n - cx) * 100) / 100, Math.round((sy / n - cy) * 100) / 100] : null });
+            console.log(`effects still: ${file}  a stand-in pop ${ago} ticks old at ${cx},${cy} r ${rPx} px; differs from the bare still on ${differs} px${n ? `; the flash's middle ${(sx / n - cx).toFixed(2)},${(sy / n - cy).toFixed(2)} px off the place laid (${n} px)` : ''}; the bare floor's lightness in its disc ${row.floorLightness}`);
+          }
+          say.places.push(row);
+        }
+        writeFileSync(at(`${OUT}/lone-${name}.json`), JSON.stringify(say, null, 1) + '\n');
+      }
       // --heap <ticks>: THE HEAP OF A CHAIN OF DEAD FUSES, MEASURED ON THE DRAWN PICTURES (the lead's order of Dec 6, 2026, 6:58 AM MT: "ONE still at the heap's
       // brightest step with the share of the window it covers MEASURED, and one where a danger mark in its tell lies under the heap ... say by the marks' own
       // judge whether the mark is still read"). On each of so many ticks from the tick, of ONE ride, four pictures of the same tick: with the pops and the
