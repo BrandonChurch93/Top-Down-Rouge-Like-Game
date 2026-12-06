@@ -40,6 +40,10 @@ LS = load('look_sheet', os.path.join(ROOT, 'assets-src/body-la1-warhorn-herald/l
 STILLS = 'out/work/bodies-q4/vane-singles'
 WINDOWS = {'wide': 'wide window', 'phoneUpright': 'upright phone'}
 NAME = "Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase"
+# ONCE THE KEYS ARE CUT (keys.json, `headOver`, `keys`: the lead's rulings of Dec 6, 2026, 3:17 AM MT) the sheets say so,
+# and the bare rows set each key AS IT WAS beside the key as it lies: `WAS` is the hand-in the lead looked at.
+NAME_CUT = "Dusk Knight - Castellan Vane, four single keys cut smaller by code to the guard's helm, the game's own stills beside the guard of their phase"
+WAS = 'cabd2998f49023946f96ae948e99c562b81051bc'
 # THE SHEET'S OWN (PICKS, none a number of the game): the floor kept about the figure's box and under his feet, in L;
 # the enlargement; the margins; the most bytes of a sheet
 PAD_L, BELOW_L, BIG = 0.2, 0.45, 3
@@ -68,17 +72,28 @@ def main():
     helm = {k: v for r in table['rows'] for k, v in r.get('each', {}).items()}
     line = table['caughtLine']
     single = say['single']
+    cut = {k: v for row in spec.get('headOver', {}).values() for k, v in row.get('keys', {}).items() if k in single}
+    if cut and sorted(cut) != sorted(single): stop(f'keys.json cuts {sorted(cut)} of the single keys, not all of them')
+    name_of = NAME_CUT if cut else NAME
+
+    def was(path):
+        r = subprocess.run(['git', 'show', f'{WAS}:assets-src/body-la1-castellan-vane/{path}'], cwd=ROOT, capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+        if r.returncode: stop(f'git holds no {path} at {WAS[:8]}')
+        return r.stdout
+    index_was = json.loads(was('keys/index.json')) if cut else index
     for k in single:
         if k not in helm: stop(f'the helm\'s table holds no factor of {k}')
         if helm[k] < line: stop(f'{k} stands at {helm[k]} in the helm\'s table, under its line {line}')
+    for k, v in cut.items():
+        if v != helm[k]: stop(f'{k} is cut by {v}, the table holds {helm[k]}')
     key_px_a_l = part['size']['px'] / part['size']['L']
     fx, fy = spec['canvas']['footX'], spec['canvas']['footY']
     tree = subprocess.run(['git', 'rev-parse', '--short=8', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     f_t, f_h, f_b, f_s = (ImageFont.truetype(LS.BOLD, 30), ImageFont.truetype(LS.BOLD, 20), ImageFont.truetype(LS.FONT, 18), ImageFont.truetype(LS.FONT, 15))
     probe = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
-    for old in glob.glob(os.path.join(out, NAME + '*')): os.remove(old)
-    record = dict(made_by='singles-sheet.py', stillsBy='clip-stills.mjs --clips singles.json', tree=tree, single=single, tablesLine=line, helmOverTheGuard={k: helm[k] for k in single}, windows={}, sheets=[])
+    for old in glob.glob(os.path.join(out, NAME + '*')) + glob.glob(os.path.join(out, NAME_CUT + '*')): os.remove(old)
+    record = dict(made_by='singles-sheet.py', stillsBy='clip-stills.mjs --clips singles.json', tree=tree, single=single, cutBy=cut, was=WAS if cut else None, tablesLine=line, helmOverTheGuard={k: helm[k] for k in single}, windows={}, sheets=[])
 
     def strip(cs, labels, times):
         """the cells side by side on one ground line, each with its words under it"""
@@ -117,7 +132,7 @@ def main():
             st = st[:1] + sorted(st[1:], key=lambda s: s['tick'])   # the guard, then the keys in the order they were played
             keys = [s['at']['key'] for s in st]
             if not keys or keys[0] != clip['guard'] or any(k not in keys for k in clip['keys']): stop(f"{window}: the stills of {clip['name']} are {keys}")
-            cells, labels, bare = [], [], []
+            cells, labels, bare, bare_was = [], [], [], []
             for s in st:
                 n = s['at']['key']
                 if n not in os.path.basename(s['file']): stop(f"{window}: {s['file']} holds the key {n}")
@@ -135,48 +150,69 @@ def main():
                 for other, o in zip(cells, keys):
                     if other.size == cell.size and not np.any(np.asarray(other) != np.asarray(cell)): stop(f'{window}: the cells of {o} and {n} are one picture')
                 cells.append(cell)
-                # the bare key in the same rectangle about the same feet
-                key = Image.open(os.path.join(HERE, 'keys', n + '.png')).convert('RGBA')
-                if key.size != (spec['canvas']['width'], spec['canvas']['height']): stop(f'{n}: the key is not the canvas')
-                if face < 0: key = key.transpose(Image.FLIP_LEFT_RIGHT); kfx = key.width - fx
-                else: kfx = fx
-                box = (kfx - (px - rect[0]) / f, fy - (py - rect[1]) / f, kfx + (rect[2] - px) / f, fy + (rect[3] - py) / f)
-                ox, oy = max(0, int(-box[0]) + 1), max(0, int(-box[1]) + 1)
-                wide_k, high_k = max(key.width + ox, int(box[2]) + ox + 2), max(key.height + oy, int(box[3]) + oy + 2)
-                room = Image.new('RGBA', (wide_k, high_k), (0, 0, 0, 0)); room.paste(key, (ox, oy))
-                small = room.resize(cell.size, Image.LANCZOS, box=(box[0] + ox, box[1] + oy, box[2] + ox, box[3] + oy))
+                # the bare key about the same feet: the rectangle that holds the key as it was and as it lies
+                def rect_of(box):
+                    x, y, w, h = box
+                    lft, rgt = fx - x, x + w - fx
+                    if face < 0: lft, rgt = rgt, lft
+                    return (px - lft * f - PAD_L * per, py - (fy - y) * f - PAD_L * per, px + rgt * f + PAD_L * per, py + BELOW_L * per)
+                ra, rb = rect_of(index['keys'][n]['box']), rect_of(index_was['keys'][n]['box'])
+                brect = (round(min(ra[0], rb[0])), round(min(ra[1], rb[1])), round(max(ra[2], rb[2])), round(max(ra[3], rb[3])))
                 ground = tuple(int(v) for v in np.asarray(cell).reshape(-1, 3).mean(axis=0))
-                b = Image.new('RGB', cell.size, ground); b.paste(small, (0, 0), small)
+
+                def lay(key):
+                    if key.size != (spec['canvas']['width'], spec['canvas']['height']): stop(f'{n}: the key is not the canvas')
+                    if face < 0: key = key.transpose(Image.FLIP_LEFT_RIGHT); kfx = key.width - fx
+                    else: kfx = fx
+                    box = (kfx - (px - brect[0]) / f, fy - (py - brect[1]) / f, kfx + (brect[2] - px) / f, fy + (brect[3] - py) / f)
+                    ox, oy = max(0, int(-box[0]) + 1), max(0, int(-box[1]) + 1)
+                    room = Image.new('RGBA', (max(key.width + ox, int(box[2]) + ox + 2), max(key.height + oy, int(box[3]) + oy + 2)), (0, 0, 0, 0)); room.paste(key, (ox, oy))
+                    small = room.resize((brect[2] - brect[0], brect[3] - brect[1]), Image.LANCZOS, box=(box[0] + ox, box[1] + oy, box[2] + ox, box[3] + oy))
+                    pic = Image.new('RGB', small.size, ground); pic.paste(small, (0, 0), small)
+                    return pic
+                b = lay(Image.open(os.path.join(HERE, 'keys', n + '.png')).convert('RGBA'))
+                b_was = lay(Image.open(io.BytesIO(was(f'keys/{n}.png'))).convert('RGBA')) if cut else b
+                same = not np.any(np.asarray(b_was) != np.asarray(b))
+                if cut and (n in cut) == same: stop(f"{window}: {n} as it was and as it lies are {'one picture' if same else 'two pictures'}")
                 for other, o in zip(bare, keys):
                     if other.size == b.size and not np.any(np.asarray(other) != np.asarray(b)): stop(f'{window}: the bare cells of {o} and {n} are one picture')
-                bare.append(b)
+                bare.append(b); bare_was.append(b_was)
                 is_single = n in single
-                lab = [('SINGLE KEY: ' if is_single else '') + word(n), n]
-                if n in helm: lab.append(f'helm {helm[n]:.3f} of the guard\'s')
+                lab = [('SINGLE KEY, CUT SMALLER: ' if n in cut else 'SINGLE KEY: ' if is_single else '') + word(n), n]
+                if n in cut: lab.append(f'helm was {helm[n]:.3f} of the guard\'s: cut by it')
+                elif n in helm: lab.append(f'helm {helm[n]:.3f} of the guard\'s')
                 labels.append(lab)
                 if is_single: seen.append(n)
-                facts.append(dict(clip=clip['name'], key=n, single=is_single, helmOverTheGuard=helm.get(n), tick=s['tick'], keyFirstTick=s['keyFirstTick'], feetPx=[round(px, 2), round(py, 2)],
+                facts.append(dict(clip=clip['name'], key=n, single=is_single, helmOverTheGuard=helm.get(n), **({'cutBy': cut[n]} if n in cut else {}), tick=s['tick'], keyFirstTick=s['keyFirstTick'], feetPx=[round(px, 2), round(py, 2)],
                                   pxPerL=round(per, 3), facing=face, state=s['at']['state'], cell=list(rect), cellMeetsTheWindowsEdge=clipped, file=s['file']))
-            rows.append((clip, cells, labels, bare))
+            rows.append((clip, cells, labels, bare, bare_was))
         if sorted(seen) != sorted(single): stop(f'{window}: stilled of the single keys: {seen}')
         W, H = ride['stills'][0]['width'], ride['stills'][0]['height']
         per = facts[0]['pxPerL']
         says = [f"The game's own page ({wword} {W}x{H}, the level {ride['level']}, the seed {ride['seed']}, {per:.2f} px a L where he stands), the real rules, the painted floor and marks, tree {tree}. "
-                "THE GAME: nothing is laid by the sheet's script: each cell is cut out of a still about his feet. No take, nothing cut: the keys as they lie. "
-                "The white figure is the scene's stand-in rider (the page's meeting rider, the one he thrusts at): it stands over him in the thrust's stills.",
-                "BARE: the same keys as the part holds them (keys/<key>.png), the same rectangle about the same feet, scaled by this sheet to the still's px a L "
-                "on a flat ground of the cell's mean colour: NOT the game's draw, there for the head's size alone.",
+                "THE GAME: nothing is laid by the sheet's script: each cell is cut out of a still about his feet. "
+                + ("No take: each single key is cut smaller BY CODE, alone on its sheet, by its helm's factor against the guard (keys.json, headOver; the lead's rulings of Dec 6, 2026, 3:17 AM MT). "
+                   if cut else "No take, nothing cut: the keys as they lie. ")
+                + "The white figure is the scene's stand-in rider (the page's meeting rider, the one he thrusts at): it stands over him in the thrust's stills.",
+                "BARE: the same keys as the part holds them (keys/<key>.png), a rectangle about the same feet, scaled by this sheet to the still's px a L "
+                "on a flat ground of the cell's mean colour: NOT the game's draw, there for the head's size alone."
+                + (f" AS THEY WERE is the hand-in {WAS[:8]}; the script stops unless each cut key's two pictures differ and every other key's are one." if cut else ''),
                 "Each row: the guard of the phase (stilled after the card, where he next stands in it), then the card's keys that were stilled in this playing, in the order they were played; "
-                f"the SINGLE KEY is the one whose helm the table measures at or over its line ({line} of the guard's) while the sheet it was cut from is not named "
+                f"the SINGLE KEY is the one whose helm the table {'measured' if cut else 'measures'} at or over its line ({line} of the guard's) while the sheet it was cut from is not named "
                 "(proof/helm-table.json; the factor under a cell is measured on the key's own pixels, not on the still)."]
         foot = [STATUS]
-        game = lambda t: [(clip['name'] + ': THE GAME', strip(cells, labels, t)) for clip, cells, labels, bare in rows]
-        bare_of = lambda t: [(clip['name'] + ': BARE, the keys as the part holds them, scaled by this sheet (not the game\'s draw)', strip(bare, [l[1:] for l in labels], t)) for clip, cells, labels, bare in rows]
+        game = lambda t: [(clip['name'] + ': THE GAME', strip(cells, labels, t)) for clip, cells, labels, bare, bare_was in rows]
+        lies = 'BARE, AS THEY LIE: the single keys cut smaller' if cut else 'BARE, the keys as the part holds them'
+        bare_of = lambda t: [bl for clip, cells, labels, bare, bare_was in rows for bl in
+                             ([(clip['name'] + f': BARE, AS THEY WERE (the hand-in {WAS[:8]}), scaled by this sheet (not the game\'s draw)', strip(bare_was, [l[1:2] + [f'helm {helm[l[1]]:.3f} of the guard\'s'] if l[1] in helm else l[1:2] for l in labels], t))] if cut else [])
+                             + [(clip['name'] + f': {lies}, scaled by this sheet (not the game\'s draw)', strip(bare, [l[1:] for l in labels], t))]]
         # one sheet at the game's size with both rows of each card; enlarged, the game's rows and the bare rows are a sheet each (under the most bytes)
-        for times, what, blocks in ((1, '', [b for pair in zip(game(1), bare_of(1)) for b in pair]), (BIG, ', the game', game(BIG)), (BIG, ', bare', bare_of(BIG))):
-            sheet = page(f'Castellan Vane, four single keys whose helm stands over the guard\'s: the game\'s own stills beside the guard, {wword} at {times * 100} percent{what}', says, blocks, foot)
+        n_bare = 2 if cut else 1
+        both = [b for c in range(len(rows)) for b in [game(1)[c]] + bare_of(1)[c * n_bare:(c + 1) * n_bare]]
+        for times, what, blocks in ((1, '', both), (BIG, ', the game', game(BIG)), (BIG, ', bare', bare_of(BIG))):
+            sheet = page(name_of.split(' - ', 1)[1].split(', the game')[0] + f': the game\'s own stills beside the guard, {wword} at {times * 100} percent{what}', says, blocks, foot)
             buf = io.BytesIO(); sheet.save(buf, 'JPEG', quality=LS.QUALITY, optimize=True, progressive=True)
-            name = f'{NAME}, {wword} at {times * 100} percent{what} - {sheet.width}x{sheet.height}.jpg'
+            name = f'{name_of}, {wword} at {times * 100} percent{what} - {sheet.width}x{sheet.height}.jpg'
             if len(buf.getvalue()) >= MOST: stop(f'{name} is {len(buf.getvalue())} bytes')
             open(os.path.join(out, name), 'wb').write(buf.getvalue())
             record['sheets'].append(dict(file='proof/' + name, bytes=len(buf.getvalue()), window=window, percent=times * 100, rows=what.strip(', ') or 'the game and bare'))

@@ -7,6 +7,11 @@ key stays`). It reads the keys and writes no key.
 
     python3 assets-src/body-la1-castellan-vane/body-table.py        (prints the table, writes proof/body-table.json)
 
+ONCE A KEY IS CUT (keys.json, `headOver`, `keys`: the lead's ruling on this table) the table of the keys as they lie
+is written to proof/body-table-cut.json and proof/body-table.json STANDS as the measure the cut was read from: a cut
+key's boot is measured anew on the smaller key, its clasp is the box as it was over the key's factor (no eye read
+it anew), and its helm is the table's factor over the same.
+
 THE LEAD'S MEASURE, feet to shoulder: the foot's line of the canvas down from the lowest point of the head's box
 (heads.json). It is given, and it is ruled by the posture: the guard crouches and the pikes' keys stand upright, so
 a key that stands reads tall at any scale. The shoulder's width is not taken: the guard is turned three quarters
@@ -53,8 +58,10 @@ def main():
     helm = {k: v for r in json.load(open(os.path.join(HERE, 'proof', 'helm-table.json'), encoding='utf8'))['rows'] for k, v in r.get('each', {}).items()}
     index = json.load(open(os.path.join(HERE, 'keys', 'index.json'), encoding='utf8'))['keys']
     foot_x, foot_y = spec['canvas']['footX'], spec['canvas']['footY']
+    cut = {k: v for row in spec.get('headOver', {}).values() for k, v in row.get('keys', {}).items()}
+    cut = {k: v for k, v in cut.items() if k in say['clasp']}
     g = say['guard']
-    clasp = lambda k: math.sqrt((say['clasp'][k][2] - say['clasp'][k][0]) * (say['clasp'][k][3] - say['clasp'][k][1]))
+    clasp = lambda k: math.sqrt((say['clasp'][k][2] - say['clasp'][k][0]) * (say['clasp'][k][3] - say['clasp'][k][1])) / cut.get(k, 1)
     shoulder = lambda k: foot_y - heads[k][3]
     rows = []
     for k in say['clasp']:
@@ -62,16 +69,18 @@ def main():
         f_clasp = clasp(k) / clasp(g)
         f_boot = None if b is None else b / boot(g, foot_x)
         body = f_clasp if f_boot is None else math.sqrt(f_clasp * f_boot)
-        rows.append(dict(key=k, sheet=os.path.basename(index[k]['sheet']), single=k in single, helmOverTheGuard=helm.get(k),
+        rows.append(dict(key=k, sheet=os.path.basename(index[k]['sheet']), single=k in single, **({'cutBy': cut[k]} if k in cut else {}),
+                         helmOverTheGuard=None if helm.get(k) is None else round(helm[k] / cut.get(k, 1), 3),
                          bootPx=b, bootOverTheGuard=None if f_boot is None else round(f_boot, 3), claspPx=round(clasp(k), 2), claspOverTheGuard=round(f_clasp, 3),
                          bodyOverTheGuard=round(body, 3), drawnLarger=bool(body >= LARGER),
                          feetToShoulderPx=shoulder(k), feetToShoulderOverTheGuard=round(shoulder(k) / shoulder(g), 3)))
     for r in rows:
         print(f"{r['key']:16s} {'SINGLE' if r['single'] else '      '} helm {r['helmOverTheGuard']}  boot {r['bootPx']} {r['bootOverTheGuard']}  clasp {r['claspPx']} {r['claspOverTheGuard']}  "
               f"BODY {r['bodyOverTheGuard']} {'LARGER' if r['drawnLarger'] else ''}  feet to shoulder {r['feetToShoulderPx']} {r['feetToShoulderOverTheGuard']}")
+    name = 'body-table-cut.json' if cut else 'body-table.json'
     out = dict(readBy='body-table.py: the keys (the boot), body.json (the clasp, by eye), heads.json, keys.json', guard=g, larger=LARGER,
-               largerSay="the lead's line of Dec 6, 2026, 3:17 AM MT", measure=__doc__.split('TWO PIECES')[1].split('What it cannot say')[0].strip(), rows=rows)
-    json.dump(out, open(os.path.join(HERE, 'proof', 'body-table.json'), 'w', encoding='utf8'), indent=1); open(os.path.join(HERE, 'proof', 'body-table.json'), 'a').write('\n')
+               largerSay="the lead's line of Dec 6, 2026, 3:17 AM MT", state='the keys as they lie, the single keys cut' if cut else 'before any cut', measure=__doc__.split('TWO PIECES')[1].split('What it cannot say')[0].strip(), rows=rows)
+    json.dump(out, open(os.path.join(HERE, 'proof', name), 'w', encoding='utf8'), indent=1); open(os.path.join(HERE, 'proof', name), 'a').write('\n')
 
 
 if __name__ == '__main__':
