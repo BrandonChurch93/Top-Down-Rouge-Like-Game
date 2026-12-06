@@ -4,6 +4,36 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 39 (A TEST, a T51 row): the pale line ends at a map's wall given among paintCut.boxes (Dec 6, 2026, 12:08 AM MT)
+
+The lead, 12:02 AM MT (the floors' builder's find on a still of land 1's level 3: a Demolition Sapper's fuse circle
+0.48 and 0.58 L past the upper wall's line, its pale line running on over the wall's face): "RULED: the pale line is
+cut at a maps wall as the paint is. A T51 row, red first; NOT T50, MARKS 37 e2cf0d99 stands." 12:04 AM MT: "the scene
+hands the map walls as boxes in WorldItem.paintCut.boxes on the LINES item alone (no paint moves) ... Yours: say in
+one line whether your lines painter is cut by paintCut.boxes today (READ or MEASURED, say which)".
+
+WHY IT SHOWS (READ, src/scenes/level/model.ts at the union): the map's walls are listed over every mark (R99), so the
+wall's picture hides the paint; the line is listed after the bodies (R123), over the wall. The scene writes no
+paintCut today (git grep of src/scenes: none), so nothing tells the line where the ground ends.
+
+ANSWER: YES. READ: paint.ts l.1050 and l.1062, lineOf reads the walls of its own item (cutsOf, wall-cut.ts wallsOf,
+boxes as capsules) and strokes the line through them. MEASURED: tests/world/marks/line.test.ts l.346, new, for the
+six shapes: a line's item with a long wall's capsule among paintCut.boxes lays nothing in the wall's body, the whole
+line's beside it (the habit of `held`: deep in the line and clear of it, the rim's slack left out), the whole line
+did run on there, and the line is the first listing's pale edge under the same word, part for part. Green at the
+writing, so NOT red first by the painter: the red is the scene's half. Proved to bite: with the cut taken out of
+lineOf by hand, 6 of the 6 new tests red (and the 6 of the ring wall); restored (git checkout), 104 passed.
+tsc exit 0. NOT RUN: the marks list, build, the whole npm test; no still.
+
+Told to the scene's builder: the box is the contract's capsule (world.ts l.483 to l.493: the spine's two ends and
+the radius), its spine half a depth outside the bound; only the body is cut. Told to the lead: world.ts l.530 to
+l.532 says the second item holds every field of the first, paintCut named; "on the line's item alone" asks a
+sentence there. OWED after the scene's rev: a sheet of the Sapper's circle at the upper wall, before and after.
+
+Also ruled 11:05 PM MT Dec 5 on MARKS 38: "YOUR PICK STANDS, no value moves tonight; the blade rides T50 as built
+with its switch on ... The stepped slanting sides at 300 percent: a row of yours for T51, your pick of the cure, a
+sheet first."
+
 ## MARKS 38 (SHEETS): the facing blade AS BUILT, in the game's own picture, the four windows (Dec 5, 2026, 11:03 PM MT)
 
 The lead, 10:01 PM MT: "A sheet of the BUILT mark in the game (not by hand): the four windows at 100 percent, riding
