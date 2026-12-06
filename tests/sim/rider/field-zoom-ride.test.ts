@@ -49,14 +49,14 @@ for (const t of TRIED) {
     const PAIRED = ticks(t.n.holdS) + ticks((1 - t.n.start) / t.n.ratePerS) + ticks(t.n.smoothS);
 
     for (const seed of BED_SEEDS) {
-      it(`(a) seed ${seed}: under a start of 1.00 every tick's hash is that of a data without the names`, () => {
+      it(`(a) seed ${seed}: under a start of 1.00 every tick's hash is that of a data without the rule's other six names`, () => {
         const off = rideOf(offOf(t), seed);
         const bare = rideOf(NAMELESS, seed);
         expect(hashState(off.sim.state)).toBe(hashState(bare.sim.state));
         for (let i = 0; i < PAIRED && off.sim.state.run.end === null; i++) {
           off.step();
           bare.step();
-          if (hashState(off.sim.state) !== hashState(bare.sim.state)) expect(`the hash at tick ${off.sim.state.clock.tick}`).toBe(`that of the data without the names at tick ${bare.sim.state.clock.tick}`);
+          if (hashState(off.sim.state) !== hashState(bare.sim.state)) expect(`the hash at tick ${off.sim.state.clock.tick}`).toBe(`that of the data without the other six names at tick ${bare.sim.state.clock.tick}`);
           expect(camOf(off.sim).field).toBeUndefined();
           expect(camOf(off.sim).crowd).toBeUndefined();
           if (off.sim.state.boss === null) expect(off.sim.state.view.zoom).toBe(ZOOM_NONE);

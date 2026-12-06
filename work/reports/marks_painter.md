@@ -3,6 +3,398 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+
+## MARKS 37 HAND-IN: THE QUIET MARK, the facing blade's painter on the data's eleven names (Dec 5, 2026, 10:55 PM MT)
+
+The lead, 10:01 PM MT: "THE QUIET MARK IS BUILT ... A THE BLADE, one slim sliver on the way he rides, CLEAR OF HIS
+PICTURE, in the tone of his contact shadow ..., still, no pulse, under every body and every danger mark, drawn by
+code. BUILD IT AS A PIECE OF THE GAME ... HAND-IN FOR T50 if it stands by the cut (tsc 0, your marks list, build 0;
+the whole npm test is the trials)". The lead, 10:44 PM MT: "YOUR HAND-IN FOR T50: name ONE sha once tsc is green on
+that data (the facing line 21eecec2 or what you say), holding MARKS 32." The data's builder, 10:53 PM MT: "DV70
+846db94d9c54cfe5725b3962e79ff6c6335fc046 on origin agent/data-views ... holds DV69 ... and addendum 036 ... with its
+eleven settings".
+
+THE HAND-IN IS ONE SHA: the head of agent/world-marks-facing that holds this report. It is a child of
+62bc24f4844c985969b425cab6b50f34b4a43225, THE MERGE of 21eecec27dac7c3dc4d9c073e0beab5e5f9164b1 (the facing line:
+MARKS 32 09a45a20, checked by git merge-base --is-ancestor, with the painter and its red tests) with DV70 846db94d
+(fetched right before the merge; automatic, no conflict; nothing of src/world/marks/ or tests/world/marks/ changed by
+it). DV70 brings main 054cb0ea (T49s landed), addenda 035 and 036 and the data made anew. The head differs from
+62bc24f4 by this report file alone. NOT in it: the scene's laying of the item (agent/scene-cap, its builder's); with
+the scene's switch absent the row is registered and nothing asks it.
+
+WHAT IT HOLDS (src/world/marks/, tests/world/marks/, nothing else of mine):
+- src/world/marks/facing.ts: the painter of the scene's item (kind warning, look facing). Two of the seam's `tri`,
+  the pale hair and the dark core over it, foot toward him, point along the item's angle. bladeFoot: the foot lies
+  facing_blade_clear_gap_L outside the oval about his picture (middle facing_blade_clear_up_L over his place, halves
+  facing_blade_clear_half_w_L and facing_blade_clear_half_h_L) and never nearer than facing_blade_near_L. No clock,
+  nothing kept: still, and the turn whole in the same picture. An item listed a second time as a pale line lays
+  nothing. The eleven names and contact_shadow_rgb are read by name; no number of the game is typed.
+- src/world/marks/index.ts: the row [warning, facing] under the guard (a throw stops no picture).
+- tests/world/marks/facing-blade.test.ts (15 tests, red first on 21eecec2's line: 5 red on the names, tsc 22 errors,
+  all the eleven names not in SettingName) and tests/world/marks/marks.test.ts (the row asked by its own look, the
+  scene's switch on or off).
+
+MEASURED on 62bc24f4, each alone on this machine, nothing beside it, niced (nice -n 15), gc off:
+- tsc (npx tsc --noEmit -p .), 10:53 PM MT: exit 0, no line printed (21eecec2 alone: exit 1, 22 errors).
+- the marks list (npx vitest run tests/world/marks tests/scenes/level/standins.test.ts
+  tests/sim/cards/outside-rides.test.ts), 10:53 to 10:54 PM MT, 63 s: 59 files passed of 59; 1,611 tests passed,
+  0 failed, 0 skipped. facing-blade.test.ts 15 passed.
+- npm run build, 10:54 PM MT: exit 0 (dist/ 3,727 files, 130.76 MiB; 0 paths not relative; 0 outside addresses).
+- git status clean after each. Disk 2.9 GB free (df); no new tree, clone or node_modules was made.
+NOT RUN: the whole npm test (the lead's row: "the whole npm test is the trials"); no browser, no still and no sheet
+on this sha (the sheet of the built mark is made on the union with the scene's laying, and the stills owed on the
+trial's head after the cut); no ride, no real phone.
+
+READ against addendum 036 (kit/addenda/036-forward-weapons-strike-the-way-he-rides.md at DV70): l.11 to l.21 the
+eleven names and values, l.23 what each is (the oval, the foot, the core's tone, the hair): as facing.ts reads them.
+Rule 7 (l.43): foot toward him, point along the way, clear of his picture on every way, farther riding up than down,
+by code, still: held by facing-blade.test.ts l.136, l.158, l.175, l.191, l.196. "no setting of Reduce Motion,
+Flashing or Effect brightness changes it": the painter reads none of them (STATED by reading; whether the scene's
+canvas dims it under Effect brightness is the scene's and UNKNOWN to me). Rule 8 (l.44): the item, the order, the
+switch and the bar's rule are the scene's; the painter draws at the item's place along its angle. Rule 9 (l.45): the
+hair at its start values.
+
+PICK 73 (the facing blade; each the look's own, no number of the game):
+- the shape is the seam's `tri`, a leaf with its broad end the foot (kit/addenda/036 l.43: "a slim sliver lying on
+  the ground, its foot toward him and its point along the way forward");
+- the hair is the same leaf grown by FACING.hairLong 4 and FACING.hairWide 2.6 widths of facing_blade_hair_L, so it
+  shows about as wide along the slanting sides as at the foot (036 l.23: "About the core lies one pale hair,
+  facing_blade_hair_L wide"; the two shares are typed in facing.ts l.24 and are the lead's to say no to);
+- a way that misses the oval (numbers no sheet has shown) takes the least reach facing_blade_near_L (036 l.23:
+  "never nearer his place than facing_blade_near_L");
+- a second listing as a pale line lays nothing (kit/addenda/029; 036 l.44: "under every danger mark, every body").
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+## MARKS 32 HAND-IN: MARKS 31 with main bb9f84f1 (T49 landed), for the T50 cut (Dec 5, 2026, 8:53 PM MT)
+
+The lead, 7:33 PM MT: "T49 LANDED 7:31 PM MT: main = bb9f84f150ca31cc1bc0f703a460adb27c46fc08 ... A hand-in for T50
+holds this main: git fetch, git merge origin/main (never rebase, never force), your checks, then ONE sha by mail.
+MARKS 31 e1babfbc CHECKED BY GIT ...: TAKEN FOR T50 in place of MARKS 28 plus child. PICK 69 stands. ... Merge this
+main once before the T50 cut and mail the one sha."
+
+THE HAND-IN IS ONE SHA: the head of agent/world-marks-crossing that holds this report. It is a child of
+bf3deb3387bfe0af211d2e04baa732aab1227d68, THE MERGE of e1babfbc (MARKS 31, handed; not touched) with origin/main
+bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (fetched right before the merge; the merge was automatic: no conflict, nothing of
+src/world/marks/ or tests/world/marks/ changed by it, package.json as main has it). The head differs from bf3deb33
+by this report file alone. No code of mine is new in it: it is MARKS 31's code on the new main.
+
+MEASURED on bf3deb33, each alone on this machine, nothing beside it, niced (nice -n 15), gc off, git beside the
+run with GIT_NO_LAZY_FETCH=1:
+- tsc (npx tsc --noEmit), before the run and again 8:53 PM MT after it: exit 0.
+- THE WHOLE npm test, 7:39:39 PM to 8:52 PM MT (4,346 s by the runner; MARKS 31's took 3,753 s on the old main):
+  1,462 files passed of 1,462; 23,707 tests passed, 0 failed, 8 expected fail, 102 skipped, 15 todo (23,832).
+  No red file, so none run again.
+- npm run build, 8:52 PM MT: exit 0 (dist/ 3,727 files, 130.74 MiB; 0 paths not relative; 0 outside addresses).
+- git status clean after both. Main fetched again 8:52 PM MT: still bb9f84f1 (git ls-remote), held by the head.
+- Disk: 3.2 GB free (df) at 8:52 PM MT; no new tree, clone or node_modules was made.
+NOT RUN: no browser, no ride of the game, no real phone; no still or sheet was made on this sha.
+
+STATED, for the scene's wiring at T50 (unchanged from MARKS 31): the train runs from the crossing row's first end
+to its second, so the row is handed with the herd's side first. PICK 69 (CHEVRON.onCrossing) unchanged.
+KEPT IN MIND: tests/world/marks/rim.test.ts l.120 to 121 is lent to the scene's builder (the count of rows of kind
+health skips the look `mount`); his line is NOT on main bb9f84f1 yet; I keep it when it comes.
+
+ASKED OF ME MEANWHILE, by mail, nothing built:
+- The contract's builder, 7:52 PM MT, asked what my painter reads for the lane's two. Answered 7:58 PM MT from the
+  files: the row's `mark` word `chevrons` (the scene hands HazardMark.kind as it stands, model.ts l.3038), on a lane
+  in its tell; no number; only the way A lanes of ENEMIES-behaviours.md l.48; "filled" has no plan line (the lead's
+  rulings); that a new word of `kind` leaves src/scenes/level/footprint.ts CUT_BEHIND to be widened by the scene.
+- The lead, 8:05 PM MT: a sheet of the Siege-Breaker Ogre's charge lane (ENEMIES-bosses.md l.260: the sweeping fill
+  WITH two chevrons), band as built beside band with two chevrons at its front, four moments, computer and upright
+  phone, palest and darkest floor, the Ogre standing in it; behind my rows in hand; nothing wired; in T50 it stays
+  way B.
+- The cards' builder, 8:15 PM MT: YES to the row for src/world/marks/dev/aid-lay.ts in
+  tests/sim/cards/outside-rides.list.ts (after block-lay.ts's row, by me, on the sheet line agent/world-marks-dense
+  alone; not in this sha, which holds no aid-lay.ts).
+
+NEXT, as ordered: the chevrons' clips and strips; the knight's bar sheet (red first; rows (a) and (b) of the 6:24 PM
+mail on it); the Bolt's track sheet; the Breaker's lane sheet.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+
+## MARKS 31 HAND-IN: the crossing's warning row wears the filled train in threes (Dec 5, 2026, 7:26 PM MT)
+
+The lead, 5:23 PM MT, on my question: "(a) YES (it is the fit ruled 5:15 PM): the threes on a warning row whose mark
+is stampede in its tell; a bosss Stampede lane of kind hazard keeps way B; red first, behind your lever, a child for
+the T50 join."
+
+THE LINE: a child of e923bb1f (MARKS 28, taken for T50), two commits and this report, on the branch
+`agent/world-marks-crossing`. It does NOT hold the facing aid's dev tools (MARKS 29, 30: sheet revs on
+`agent/world-marks-dense`), so the red of tests/sim/cards/outside-rides for aid-lay.ts is not in it. Main c2535c66
+is in it by MARKS 28's merge; main had not moved at 6:22 PM MT (fetched).
+- ddf3b879 RED: tests/world/marks/chevron-crossing.test.ts before the painter. MEASURED 6:21 PM MT, the file alone:
+  10 failed, 10 passed of 20 (the two of the words; lane for lane the two of the plain train).
+- c407e65a THE PAINTER: numbers.ts `CHEVRON.crossing` ('stampede', the contract's word) and `CHEVRON.onCrossing`
+  (true: THE LEVER, PICK 69); paint.ts `wayAOf`: a row of kind `warning` with that mark, a lane in its tell, wears
+  what the plain word `CHEVRON.train` wears: the filled train in threes, stepped with Reduce Motion's bit. A row of
+  kind `hazard` with the word keeps way B's band; the strike is the whole footprint as before; a warning row that is
+  no lane wears none. The file alone after: 20 passed of 20.
+
+MEASURED on c407e65a, ALONE (nothing beside it on the machine), niced, 6:23 to 7:25 PM MT: whole `npm test`: 1,389
+files passed, 0 failed; 22,645 tests passed, 0 failed, 6 expected fail, 101 skipped, 15 todo (22,767); 3,753 s. tsc
+exit 0 (6:22 PM, the same tree before the commit). `npm run build` exit 0 (7:26 PM; dist 3,720 files). Disk 3.7 GB
+free.
+
+PICK 69 (numbers.ts, by `CHEVRON`): a lever of its own, `onCrossing`, not `filled`'s and no new word: the ruling says
+"behind your lever" and names none; to undo: false (the test holds the band at false).
+
+STATED, NOT MEASURED: the chevrons run from the row's first end (x, y) to its second (x2, y2): the scene must hand
+the crossing's row with the side the herd comes from first. No picture of the game was read: the test reads the
+parts laid. NOT RUN: a browser, the game's own crossing (T50 wires the row), a real phone.
+work/PICKS.md is not written anew here (the lead, 5:23 PM: from T50 on the trial writes it on the joined tree).
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 3,716 working minutes at 7:26 PM MT.
+
+
+## MARKS 28 HAND-IN: the chevrons' reduced-motion step, the lever at filled in threes, work/PICKS.md (Dec 5, 2026, 5:17 PM MT)
+
+The lead, 4:02 PM MT, on MARKS 27: "(1) WAY (b), IN THREES WITH A GAP AS LONG AS A THREE: YES, the working pick ...
+(c) ... is OUT; (a) is OUT ... (2) CHEVRON.fillOf STAYS 0.55 ... NOW, in this order: the reduced-motion step red
+first (l.103, as you wrote it: the lead point stands at tell 0, 50 and 90 of 100, no slide, no strength change);
+the one REQUESTS line for the scene ...; PICKS 61, 62, 64, 65, 66 into work/PICKS.md with your hand-in, 63 named
+as out. The wiring is the scenes, T50, after your hand-in; the Bolts track after that, its sheet to me first."
+
+THE HAND-IN IS ONE SHA: the head of agent/world-marks-dense that holds this report. It holds main
+c2535c667522c30a533a7c697ab913909764f26d (by the merge 5e681017; main has not moved: fetched 4:13 PM MT). THE
+WHOLE RUN WAS MADE ON 4d7d5afb9d3c6b45c882b67183da82d69198dfae; the head differs from it by this report file alone.
+
+THE REVS over 969e5cc6 (MARKS 27), each red first where it is code:
+- 30937e3d THE BOLT'S TRACK, FIRST REV (built before the 4:02 PM mail came; behind its lever TRACK.inGame false,
+  asked by name alone; NOT RULED, NO SHEET YET, NOTHING WIRED): track.ts, laneTrack. RED 3:59 PM MT: 19 failed of
+  19 (the numbers not named); run again with the numbers named and the painter untouched, 4:00 PM MT: 16 failed, 3
+  passed (tests/world/marks/track.test.ts). PICK 67.
+- b1fef279 THE CHEVRONS' REDUCED-MOTION STEP (GAME-PLAN-settings.md l.103). A row that carries the contract's
+  Reduce Motion bit (4096; named once, numbers.ts REDUCE_MOTION_BIT) has its way A chevrons stand where they stand
+  at the last of the data's steps the tell has reached (`reduce_motion_mark_step1_pct`, `2`, `3`: 0, 50, 90, read
+  from src/data; numbers.ts chevronStep): no slide, no strength change; a train's count steps with its lead point.
+  The wash, the two edges, way B's band and the strike are as without the bit. RED 4:05 PM MT on 30937e3d's
+  painter: 28 failed, 11 passed of 39 (chevron-step.test.ts). RESTATED AND SAID IN ITS FILE: reduce-motion.test.ts's
+  last test ("no file of the marks reads the bit" is now "the bit is named once and read by the lane's chevrons
+  alone").
+- 7f9400ca THE LEVER AT FILLED, THE PLAIN TRAIN IN THREES. CHEVRON.filled is true; the plain word `chevronTrain`
+  asks the filled train in threes (way (b)); the plain word `chevrons` the filled two. RED 4:08 PM MT on b1fef279's
+  painter: 9 failed, 2 passed of 11 (chevron-lever.test.ts). RESTATED, EACH WITH ITS NOTE: chevron-look.test.ts
+  (the plain train's named twin is the threes), chevron-sharp.test.ts (the lever read true), chevrons.test.ts (the
+  open two asked by hand, where the test had read the lever).
+  PICK 68, MINE: ways (a) the whole filled train and (c) the lead three stay askable BY NAME for a dev page alone
+  until Brandon's word on the look is in; no plain word reaches them; out on the lead's no.
+- 507c2867 the picks' marks mended, a comment only: PICK 68 marked, PICK 63's note
+  one mark.
+- 4d7d5afb work/PICKS.md, A FRESH WRITING BY `npm run picks` (the file's head: "Do not edit this file by hand:
+  mend the comment and run the command"), so it is the whole tree's list as the tool finds it on this union: 2,231
+  picks in 473 files (held before: 703 in 176, written Dec 3). The marks' picks are under `src/world`: 61, 62, 64,
+  65, 66 listed; 63 reads "IS OUT"; 67 (the Bolt's track) and 68 read as not ruled. This commit holds that one
+  file and can be reverted alone. `npm run picks -- --check`: equal, MEASURED 4:13 PM MT.
+
+MEASURED, ALONE on the machine (nothing beside it; niced; gc off), on 4d7d5afb, begun 4:13:48 PM MT:
+- `npm test` (plan-values --check, tsc --noEmit, vitest run): exit 0 at 5:16:24 PM MT. 1,388 files passed of
+  1,388; 22,624 tests passed, 0 failed, 6 expected fail, 101 skipped, 15 todo (22,746); 3,746.71 s by vitest.
+  tsc 0 (within it). NO RED FILE.
+- `npm run build`: exit 0 at 5:16:39 PM MT.
+- Free space: 3.7 GB before and after (df).
+NOT RUN: no ride with the words wired (nothing hands them); the clips and the strips of the ruling's point (3)
+(they come after the facing-aid sheet the lead ordered at 4:54 PM MT, before my other rows).
+
+FOR kit/REQUESTS.md, ONE LINE (the scene's; the lead's 12:43 PM and 4:02 PM words): the lanes the plan's table
+(game-plan/ENEMIES-behaviours.md l.48) gives way A wear the filled chevrons: a Quick Cut-in of an elite, a giant, a
+boss or a lord the lane's two (`chevrons`), the Crow Sweep's crossing the train in threes; each such row carries
+the Reduce Motion bit while the setting is on; THE LEVER is CHEVRON.filled (src/world/marks/numbers.ts), one flag.
+HOW THE WAY REACHES THE PAINTER IS THE SCENE BUILDER'S QUESTION TO THE LEAD (his mail to me, 5:02 PM MT): the
+scene cannot write a second word into `mark` (the Crow Sweep's row already carries the rules' `stampede`, which
+the screen's edge marker reads). HIS PICK, AND MINE: (a) the painter gives the train in threes to a row of kind
+`warning` whose mark is `stampede`, in its tell (an event's crossing; a boss's Stampede lane, kind hazard, keeps
+way B as the table has it): I build it red first as the next rev, behind one lever of mine, NOT in this sha;
+(b) the lane's two where the RULES print Hazard.mark kind `chevrons` (the contract and the makers of the Cut-in):
+my painter reads that word today. The bit: he sets it on every hazard and warning row (his 5b1fd7ff, STATED by him).
+Also for the data, by name: `bolt_track_ghost_strength` (0.50; 0.65 on LA5) and `bolt_tie_paint` are not in
+src/data (the track holds the plan's two numbers by its line until they are); the Runner's Knife Flick hazards
+print no Hazard.mark (src/sim/boss/runner.ts, startFlick).
+
+KNOWN AND COMING (the scene builder, 5:08 PM MT; the lead, 5:15 PM MT): tests/world/marks/rim.test.ts l.120 to
+121 goes red once the knight's own health bar (kind health, look `mount`, id 0) is on main with this sha; the line
+is LENT to the scene builder for his T50 hand-in (the count skips the look `mount`); I keep his line at my next merge.
+
+PICKS: 61 (the train's step), 62 (the filled chevron's size, the lever), 64 (the sharp shape), 65 (the near two),
+66 (the threes' gap), 68 (the names of (a) and (c) kept for a dev page), all in src/world/marks/numbers.ts and in
+work/PICKS.md; 63 OUT; 67 (the Bolt's track) in the code behind its lever, not ruled.
+TAKES: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3; 3,587 working minutes at 5:17 PM MT, Dec 5.
+
+## THE LANE'S CHEVRONS, THE THIRD SHEET: the sharp shape, the crossing in three ways, the Cut-in's near two (Dec 5, 2026, 3:54 PM MT)
+
+The lead, 3:13 PM MT: "(4) YES: sharp and notched as the approved FX6-2 and FX6-4 show (a pointed tip, a notched
+tail, the arms ends cut, the lighter edge inside the fill), red first. The dark surround STAYS ... (2) D2: ... on a
+lane too short for the step the two stand as near as their surrounds let; say on the sheet from which lane length
+the full step holds, and show the Cut-in at tell 0, 50 and 100 ... (3) THE SWEPT WASH: NO, dropped ... PICK 63
+comes out with it. AND U2 ...: 17 pale arrows across the whole window is the brightest thing on the field ... THE
+THIRD SHEET lays on the crossing, in the sharp shape, the whole window and the 100 percent row, wide and upright:
+(a) the whole train as built, (b) the train in groups of three with a gap as long as a group, (c) the lead three
+alone ...; under each the count of pieces in the window and the lanes share of pixels. ... The reduced-motion step
+(settings l.103) as a line of words on that sheet (what you will build), no build."
+A SHEET TO THE LEAD FIRST: NOT a hand-in. NOTHING IS WIRED. THE LEVER (CHEVRON.filled) STANDS AT OPEN.
+
+OWNED: my mail of the estimate was stamped "3:21 PM MT" and sent before 3:19 PM by the clock: A STAMP AHEAD OF
+THE CLOCK. The estimate was 5:45 PM MT.
+
+WHAT IS BUILT, each red first, each a rev (branch agent/world-marks-dense, over fd6cb17a, the second sheet):
+- 58e9b9a2 THE SWEPT WASH IS OUT, PICK 63 with it (CHEVRON.sweptOf and its word gone). RED on fd6cb17a: 6 failed,
+  26 passed of 32 (tests/world/marks/chevron-look.test.ts).
+- 22cfbee7 THE SHARP SHAPE (PICK 64, the lead's ruling (4); the approved FX6-2, FX6-4): a filled chevron is two
+  straight arms that meet in a point, a notch behind, each arm's end cut along the lane; the body the bright at
+  CHEVRON.fillOf, a pale line of the rim's breadth at full strength inside the outline, the dark surround at the
+  weight it has today outside, mitred. No part is round. RED on 58e9b9a2: 33 failed, 1 passed of 34
+  (chevron-sharp.test.ts). The round shape's 16 tests were taken out of chevron-look.test.ts and its last two
+  written anew (said in its header): the round filled chevron of the second sheet is no longer built.
+- ea82c378 THE NEAR TWO (PICK 65, the ruling's (2)): a lane's filled two stand a step apart only where the lead
+  then still travels CHEVRON.runOf steps in the tell; on a shorter lane the second's surround's front stands on
+  the back of the first's. A train is not touched. RED on 22cfbee7: 7 failed, 4 passed of 11 (chevron-near.test.ts).
+- 670b49dc THE THREE WAYS BY NAME (PICK 66: what the gap measures; CHEVRON.groupOf, asThrees, asLead): (a) the
+  whole train, (b) threes: CHEVRON.groupOf a step apart, then bare lane as long as the group from its lead point
+  to its hindmost arm ends, (c) the lead groupOf alone. Names for the sheet's page only: the plain words and the
+  lever are not touched. RED on ea82c378: 11 failed, 4 passed of 15 (chevron-ways.test.ts). SAID: before the
+  painter was touched I added a `want.length > 0` check to that file, because its per-lane tests would have been
+  green for nothing on a lane that asked no chevron.
+- a7b5babe THE BODY REACHES UNDER ITS EDGE (CHEVRON.fillUnder), found on this sheet's first stills: at 8 times
+  single pixels of the floor showed between a chevron's body and its lighter edge, four or five to a chevron.
+  RED on 670b49dc: 13 failed of 13 (the number not yet named); with the number named and the painter untouched
+  12 failed, 1 passed (chevron-seam.test.ts; ONE tidying edit after the red, said in its header). On the re-shot
+  stills I find none at the same spot at 8 times. With it the tools: dev/chevron-still.mjs `--ways`,
+  dev/chevron3-sheet.py.
+- this commit: the sheets, dev/chevron3-fill.py (the strip of body strengths), the two lists of faults
+  (dev/chevron3-faults-crossing.txt, -cutin.txt), the sheet tool's titles and words.
+
+MEASURED on this commit's code (3:52 to 3:53 PM MT, alone on the machine, niced): tsc 0; the quick list (tests/world/marks, tests/scenes/level/standins.test.ts,
+tests/world/floors/walls.test.ts, tests/sim/cards/outside-rides.test.ts): 55 files, 1,524 passed, 0 failed, 0 skipped.
+THE WHOLE `npm test` AND `npm run build`: NOT RUN (a sheet, not a hand-in). The last whole run stands on 5e681017.
+A red a whole run would find outside the quick list is NOT EXCLUDED: src/world/marks/chevrons.ts, paint.ts and
+numbers.ts changed, and of the files that draw a lane only tests/world/marks and the three named beside it ran.
+
+THE SHEETS (assets-src/marks/proof/, each under 3 MB, each LOOKED AT by me whole before the mail):
+`Dusk Knight - Marks lane chevrons third sheet <what> on main c2535c66 - <W>x<H>.png`:
+crossing whole window wide 2254x2642 (2,512,153 B) and upright phone 1899x2642 (2,313,644 B); crossing 100
+percent row wide 2368x2642 (2,369,515 B) and upright phone 2498x2642 (1,882,072 B); Cut-in near two wide
+2869x1929 (1,399,206 B) and upright phone 2707x2022 (1,606,031 B); body strengths wide 2217x882 (246,930 B).
+The crossing is two sheets a window because one sheet of both rows was 4.1 MB (wide) and 3.4 MB (phone).
+EVERY PAIR SET SIDE BY SIDE DIFFERS, MEASURED by the sheet's script (differ.py; it refuses an equal pair):
+171 pairs on each wide crossing sheet, 210 on each phone one, 36 on each Cut-in sheet, 3 on the strip. The
+script REFUSED the first crossing sheets: at the entry the three ways are ONE picture pixel for pixel (wide to
+the tell 25, phone to the tell 20; (b) and (c) one picture at wide 30, phone 25 and 30). Those are shown ONCE and
+said so under the picture; that is fault X3, not a tool's slip. The figures: proof/chevron3-sheet-read.txt.
+
+READ FROM THE STILLS (the tool's figures: STATED, no test holds them): pieces in the window and the chevrons'
+share in 100 of the lane's pixels, at the tell 50 / 75 / 100 of 100:
+  wide   (a) 8, 7.8 / 12, 12.6 / 16, 15.9    (b) 5, 5.3 / 8, 7.8 / 9, 8.6     (c) 3, 3.2 / 3, 3.2 / 2, 1.9
+  phone  (a) 9, 8.1 / 14, 12.7 / 17, 16.1    (b) 6, 5.7 / 9, 8.5 / 10, 9.3    (c) 3, 2.9 / 3, 2.9 / 2, 1.7
+The lead point goes 26.6 px a tick on the wide window, 33.8 on the phone; the crossing's tell is 90 ticks.
+THE CUT-IN (1.50 L long): the lead point at 0.82, 1.36 and 1.86 L along at the tell 0, 50, 100: it travels 1.05 L,
+84 px on the wide window (1.9 px a tick), 101 px on the phone (2.4); the two are 16.3 in 100 of the lane's
+pixels; the tell is 43 ticks. THE FULL STEP HOLDS FROM A LANE 2.13 L LONG (a probe of the painter's law on a lane
+as broad as the Cut-in's: STATED; chevron-near.test.ts holds the law, not this figure); the Cut-in is the one
+Charge lane laid, so a lane's two a full step apart are on no sheet in the sharp shape.
+THE BODY'S STRENGTH (the strip, CHEVRON.fillOf set by hand for the stills and set back): 0.35 stands 71 levels of
+255 off its edge, 0.55 (as built) 49, 0.75 27.
+
+THE REDUCED-MOTION STEP (settings l.103), WORDS ONLY, NOT BUILT: the chevrons do not slide; the lead point stands
+at the place it has at 0 in 100 of the tell, then at 50, then at 90, each held until the next (the three numbers
+read from the settings by name), and at release the strike is the whole fill at the same event as with motion.
+No strength changes at a step. One law for the lane's two and for the train in whichever way is ruled. The word
+of reduced motion is the scene's to hand (one line for kit/REQUESTS.md).
+
+WHAT A FRESH EYE WOULD FAULT (no number, rule 6; the whole lists are on the sheets):
+crossing: X1 loud: (a) still a band of arrows right across the screen; (b) about half of it; (c) never more than
+three. X2 empty: (c) leaves the crossing bare behind its three for the last half of the tell, against l.115
+"moving chevrons cover the crossing". X3 the entry is the same sight in all three. X4 does not match the
+approved: FX6-4's edge is ivory with a red glow and no dark surround (the surround is ruled to stay). X5 NOT SEEN
+IN MOTION. X6 a chevron comes in whole at the attacker's end where that end is in the window: not shown.
+X7 stepped slanted lines at 300%. X8 bodies hide little, and the stand-ins are few. X9 cost (probe): a sharp
+filled chevron is 70 of the painter's parts; on a 24 L crossing at release (a) 1,050, (b) 630, (c) 210.
+Cut-in: N1 the travel is small (1.05 L in 43 ticks). N2 near one another the two read as ONE double arrow.
+N3 the full step is never worn in land 1. N4 the maker stands on the two at the tell's first tick. N5 loud on a
+lane 1.50 L long. N6 the edge against the approved. N7 the first half of the lane never wears a chevron's point.
+
+QUESTIONS, each with my pick: (i) which way on a crossing: MY PICK (b). (ii) CHEVRON.fillOf: MY PICK stays 0.55.
+(iii) a clip of (b) and (c) with the camera still, on the lead's word: none made.
+
+PICKS (in the code, each marked with its line; I list none in work/PICKS.md before the lead's word): 61 the
+train, 62 the filled size and the lever, 64 the sharp shape, 65 the near two, 66 what the threes' gap measures;
+CHEVRON.fillUnder is a named number of the same look. PICK 63 is OUT.
+NOT DONE: the reduced-motion step; the wiring (the way from the data's table, ENEMIES-behaviours.md l.48, handed
+by the scene: one line for kit/REQUESTS.md once the look is ruled); a clip; the Bolt's track (next, red first).
+Takes: 0 made, 0 kept (a code part). Start 2:32 AM MT, Dec 3; working minutes 3,504 at this writing.
+Free space after the stills were deleted: 4.1 GB (df).
+
+## THE LANE'S CHEVRONS, THE SECOND SHEET: the train, the two looks behind one lever, the swept wash (Dec 5, 2026, 3:08 PM MT)
+
+The lead, 12:43 PM MT: "QUESTION 1 YES: the train on a crossing ..., red first, the second Stampede sheet.
+QUESTION 2 ...: the second sheet lays BOTH beside one another at the game size, on the Charge lane and in the
+train: the thin open pair as built, and filled pale chevrons in the dark surround at about half the painted
+breadth ... My working pick is the FILLED ... Keep both behind the one lever until he has seen it. Also on that
+sheet ...: the Charge lane with the filled pair OVER a faint swept wash (way Bs fill at a named low strength, no
+pale head line), as a third column". A SHEET TO THE LEAD FIRST: NOT a hand-in. NOTHING IS WIRED.
+
+WHAT IS BUILT, each red first, each a rev (branch agent/world-marks-dense, over the handed 91b35be2):
+- e447c828 THE TRAIN (PICK 61, numbers.ts CHEVRON.train, stepOf, trainMost, hair): the lead unit runs as PICK 59
+  says, and a unit stands again at every stepOf of the painted breadth behind it while it stands whole inside
+  the lines at the attacker's end. RED on 91b35be2's painter, 2:33 PM MT: 7 failed, 18 passed of 25 (the 18
+  partly vacuous: said in the test's note); on the child 25 passed. tests/world/marks/chevron-train.test.ts,
+  chevron-read.ts (shared helpers).
+- 92511eb2 THE TWO LOOKS BEHIND ONE LEVER (PICK 62: CHEVRON.filled, fillBroadOf, fillLineOf) AND THE SWEPT WASH
+  (PICK 63: CHEVRON.sweptOf). RED on e447c828's painter, 2:35 PM MT: 27 failed, 5 passed of 32; on the child 31
+  passed, 1 failed: the test's own fault (it asked the filled chevron broader than the open one on a lane as
+  thin as a line), EDITED AFTER THE RED and marked; then 32 passed. chevron-train.test.ts and chevrons.test.ts
+  RESTATED to ask the open look by name (marked in each). With the lever set to filled BY HAND the three files
+  pass too (79 of 79, 2:36 PM MT); it is set back: THE LEVER STANDS AT OPEN.
+- 42b4bc2e the dev page hands a look by its name (dev/chevron-hand.ts, pack.ts, pack-state.ts), the stills'
+  `--looks` (dev/chevron-still.mjs) and the sheet's tool (dev/chevron2-sheet.py).
+- this commit: CHEVRON.sweptOf 0.35 to 0.5, TUNED BY EYE on the stills (at 0.35 I did not find the swept part at
+  100%); the tool reads the chevrons against the bare lane (its first way, a still against that look's other
+  shares, miscounted the filled two, which overlap from share to share: found on the first figures, mended
+  before any sheet was kept); the row of three strengths; the faults lists; the four sheets.
+
+MEASURED: the three chevron files 79 passed at sweptOf 0.5 (2:44 PM MT); tsc 0 and the quick list (tests/world/marks,
+standins, walls, outside-rides) 51 files, 1,463 passed, alone, 3:07 PM MT. NOT RUN on these revs: the whole
+`npm test`, `npm run build` (a sheet, not a hand-in). MEASURED by the sheet's tool: 496 pairs of stills a
+Charge sheet and 66 a Stampede sheet differ, each from each. Every other figure below is the tool's: STATED.
+
+THE FIGURES (wide window; the upright phone in brackets):
+- A CHARGE LANE (an elite Pack Flanker's Cut-in, 43 ticks). OPEN two: 957 px, 4.4 in 100 of the lane's, 39 in
+  100 of its breadth; lead point 0.25 to 1.87 L along; 3.0 (3.7) px a tick. FILLED two: 2,974 px, 13.8 in 100,
+  54 in 100 of the breadth; lead point 1.21 to 1.87 L: 0.66 L of travel, 1.2 (1.5) px a tick. A body covers at
+  the tell 0 and 50: open 645 of 957 and 523 of 955 (1,096 of 1,392; 1,016 of 1,388); filled 1,886 of 2,974 and
+  751 of 2,976 (3,181 of 4,325; 347 of 4,322). THE SWEPT WASH against the filled look without it: 12 (11)
+  levels of 255 on the mean at 0.5; 8 at 0.35; 19 (18) at 0.8; its front at the half 0.80 L along, the lead
+  chevron's point 1.55 L.
+- A STAMPEDE LANE (the Crow Sweep's crossing, 90 ticks). OPEN train at 25, 50, 100: 6, 16, 33 pieces, 0.8, 1.9,
+  3.9 in 100 of the lane's pixels, 24 in 100 of its breadth; 27.1 (34.4) px a tick. FILLED train: 3, 8, 17
+  chevrons, 2.7, 6.7, 13.9 in 100, 52 in 100 of the breadth; 26.9 (34.2) px a tick. At the tell 0 no chevron of
+  either look is in the window.
+
+WHAT A FRESH EYE WOULD FAULT (the lists on the sheets: dev/chevron2-faults-charge.txt D1 to D7,
+chevron2-faults-stampede.txt U1 to U8). The gravest by my eye:
+- D2: on the short Cut-in the filled two hardly travel (0.66 L in the tell): a weak clock alone.
+- D4, D5: the swept wash at a LOW strength is not found at a glance; where it is found (0.8) it begins to read
+  as way B's band; and its front runs between the two chevrons: two clocks in one lane.
+- D1, U1: round-pointed flat pale lines in a dark surround; the approved chevrons are sharp, notched, lighter
+  at the edge, with no dark surround.
+- U2: the filled train at release is 17 pale arrows right across the window, the brightest thing on the field.
+- U3: the open train stays thin: read as marks at 100%, nearly lost in the whole window.
+
+THE CLIPS (six, NOT committed; frames looked at, NOT SEEN AT SPEED): wide Charge filled and swept, wide Stampede
+open and filled, upright phone Charge filled and Stampede filled.
+
+PICKS for the lead to list (I do not edit work/PICKS.md): 61 the train's step and where its units come in
+(numbers.ts CHEVRON.stepOf; ENEMIES-behaviours.md l.115, the approved FX6-4); 62 the filled chevron's shape and
+the lever (CHEVRON.filled, fillBroadOf, fillLineOf; the ruling's "about half the painted breadth", settings
+l.137); 63 the swept wash's strength (CHEVRON.sweptOf 0.5; no line of the plan names it).
+
+QUESTIONS, each with my pick: (1) the lever: the lead's working pick is FILLED; mine too for a crossing (the
+train), and on a short lane only with D2 cured. (2) D2's cure: on a lane too short for the step the two stand
+as near as their surrounds let (my pick), or one alone. (3) the swept wash: my pick NO (D4, D5): the filled
+two alone, or way B stays on short lanes.
+
+NOT DONE: the reduced-motion step (settings l.103); the line for kit/REQUESTS.md (after the look is ruled);
+the Bolt's track (next, red first, a sheet first). Disk: 3.4 GB free at 3:00 PM MT (old stills and probes of
+mine deleted at 2:41 PM MT to stay over 3 GB). Takes: 0 made, 0 kept. Working minutes: 3,457 at 3:07 PM MT.
+
 ## THE GUST'S SETTLE: THE HAND-IN's whole run on the union with main c2535c66 (T48 landed) (Dec 5, 2026, 2:32 PM MT)
 
 The lead, 1:19 PM MT: "T48 LANDED at 1:14 PM MT: main = c2535c667522c30a533a7c697ab913909764f26d ... MERGE

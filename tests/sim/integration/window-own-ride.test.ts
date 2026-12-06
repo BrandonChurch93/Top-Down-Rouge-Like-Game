@@ -10,7 +10,7 @@
 // cap is the level's own length.
 import { describe, expect, it } from 'vitest';
 import { planTable } from '../../../src/data/index';
-import { buildModules, createSim, hashState, ticksOf, viewOf } from '../../../src/sim/index';
+import { ZOOM_NONE, buildModules, createSim, hashState, ticksOf, viewOf } from '../../../src/sim/index';
 import type { RunStart, Vec } from '../../../src/sim/index';
 import { BED_SEEDS, data, level, start } from './bed';
 import { rideLimit } from './limits';
@@ -31,18 +31,20 @@ const WINDOWS = table.rows.map((row) => {
 const CAP = ticksOf(level.lengthS);
 const SEED = BED_SEEDS[0];
 
-interface Ride { view: RunStart['view']; firstTick: number; hashes: string[]; places: Vec[][] }
+/** `shown` is the rectangle on the glass (state.view) as it stood after the last tick ridden: the window's sides times the zoom. */
+interface Ride { view: RunStart['view']; firstTick: number; hashes: string[]; places: Vec[][]; shown: { x: number; y: number; w: number; h: number } }
 
 /** Ride a window with no input until `until` ticks, or until the first body stands where `until` is not given. */
 function ride(w: (typeof WINDOWS)[number], until?: number): Ride {
   const view = viewOf(w.aspect, data, w.share);
   const sim = createSim({ ...start, view }, SEED, 'computer', buildModules());
-  const out: Ride = { view, firstTick: -1, hashes: [], places: [] };
+  const out: Ride = { view, firstTick: -1, hashes: [], places: [], shown: { x: sim.state.view.x, y: sim.state.view.y, w: sim.state.view.w, h: sim.state.view.h } };
   const end = until ?? CAP;
   while (sim.state.clock.tick < end && sim.state.run.end === null) {
     sim.step([]);
     out.hashes.push(hashState(sim.state));
     out.places.push(sim.state.enemies.map((e) => ({ x: e.pos.x, y: e.pos.y })));
+    out.shown = { x: sim.state.view.x, y: sim.state.view.y, w: sim.state.view.w, h: sim.state.view.h };
     if (out.firstTick < 0 && sim.state.enemies.length > 0) {
       out.firstTick = sim.state.clock.tick;
       if (until === undefined) break;
@@ -83,11 +85,23 @@ describe('each window rides its own ride (O1449): the plan\'s rule, not a fault'
     }
   });
 
-  it('every first body is laid outside its own window: nothing spawns inside the screen', () => {
+  // The screen is the rectangle shown (state.view): the window's sides times the zoom that stands, round the
+  // view's own middle. At a view of 1 it is the window itself; at a closer start value of the field (the
+  // data's `field_zoom_start`, or the row a player chose) it is smaller, and a body laid just past its edge
+  // stands inside the window at 1.00x and still off the glass.
+  it('every first body is laid outside the rectangle its own window shows: nothing spawns inside the screen', () => {
     for (const [i, r] of first.entries()) {
       const laid = r.places.at(-1)!;
-      const inside = laid.filter((p) => Math.abs(p.x) < r.view.w / 2 && Math.abs(p.y) < r.view.h / 2);
+      const inside = laid.filter((p) => Math.abs(p.x - r.shown.x) < r.shown.w / 2 && Math.abs(p.y - r.shown.y) < r.shown.h / 2);
       expect([WINDOWS[i]!.name, laid.length > 0, inside]).toEqual([WINDOWS[i]!.name, true, []]);
+    }
+  });
+
+  it('the rectangle shown at the first body is the window\'s sides times the zoom that stands, never wider than the window', () => {
+    for (const [i, r] of first.entries()) {
+      const zoom = r.shown.w / r.view.w;
+      expect([WINDOWS[i]!.name, zoom > 0 && zoom <= ZOOM_NONE]).toEqual([WINDOWS[i]!.name, true]);
+      expect(r.shown.h / r.view.h).toBeCloseTo(zoom);
     }
   });
 });

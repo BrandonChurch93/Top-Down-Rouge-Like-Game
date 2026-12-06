@@ -13,7 +13,7 @@ import { settingColumns, settingNumber, settingNumbers } from '../../../src/data
 import type { Enemy } from '../../../src/sim/contract/index';
 import { DEG, dist, facingAngle, LEFT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
-import { checkRows, checkTolerance, readPlan, rowSetting, run, settled, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, forward, readPlan, rowSetting, run, settled, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 const ID = 'cinder_hatchets';
@@ -119,7 +119,7 @@ describe('the Cinder Hatchets against the plan\'s check (check_weapons.py)', () 
   it('Rank 1: a still target dead ahead takes the One target column to its last digit', () => {
     const r = rows[0]!;
     const fx = weaponFixture(ID, r.rank, r.form);
-    still(fx, modelDistance() * fx.state.rider.facing, 0);
+    still(fx, modelDistance() * forward(fx).x, 0);
     expect(Math.abs(settled(fx, cooldown(r)) - r.one)).toBeLessThanOrEqual(r.unit);
   });
 });
@@ -185,9 +185,9 @@ describe('the Cinder Hatchets: the fan, the flight, pierce, Burn', () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       fx.state.build.derived.areaMult = mult;
       // Beside the middle hatchet's line, past its authored width and inside its width at the cap of Area.
-      const beside = still(fx, (range / 2) * fx.state.rider.facing, (radius + radius * area) / 2);
+      const beside = still(fx, (range / 2) * forward(fx).x, (radius + radius * area) / 2);
       // Dead ahead, past the range by more than the hatchet's width at the cap of Area.
-      still(fx, (range + radius * area + radius) * fx.state.rider.facing, 0);
+      still(fx, (range + radius * area + radius) * forward(fx).x, 0);
       run(fx, flight(fx));
       expect(fx.hits.every((h) => h.enemyId === beside.id)).toBe(true);
       return fx.hits.map((h) => h.enemyId);
@@ -231,7 +231,7 @@ describe('the Cinder Hatchets: Wildfire Volley\'s burst', () => {
 
   it('a hatchet that hit nothing bursts nowhere; the rows below the evolved burst never', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
-    still(fx, -range / 2 * fx.state.rider.facing, 0);
+    still(fx, -range / 2 * forward(fx).x, 0);
     run(fx, flight(fx));
     expect(fx.hits.length).toBe(0);
     const base = rows.at(-1 - 1)!;

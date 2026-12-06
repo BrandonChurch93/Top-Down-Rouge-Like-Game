@@ -14,7 +14,7 @@ import { FRAME } from '../../../src/sim/boss/index';
 import { laneAway, laneBox, laneKept, laneTold } from '../../../src/sim/boss/lane';
 import type { Lane } from '../../../src/sim/boss/lane';
 import { wholeOf } from '../../../src/sim/contract/index';
-import type { Hazard, HazardShape, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
+import type { DangerMarkKind, Hazard, HazardShape, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, hazard, inside, laneOf, own, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -105,9 +105,9 @@ function expectInCard(s: HazardShape, card: Lane, what: string): void {
 /**
  * The hazard's mark is the card's rectangle as the contract's box, for the paint, under its word: lane for a
  * lane that is told and run, patch for the ground a run leaves burning (the lead's ruling of Dec 5, 2026,
- * 9:09 AM MT).
+ * 9:09 AM MT), chevrons for a lane the plan gives way A (T50).
  */
-function expectBox(h: Hazard, card: Lane, what: string, word: 'lane' | 'patch' = 'lane'): void {
+function expectBox(h: Hazard, card: Lane, what: string, word: 'lane' | 'patch' | 'chevrons' = 'lane'): void {
   const m = h.mark;
   expect(m?.kind, what).toBe(word);
   const s = m!.shape;
@@ -215,6 +215,15 @@ describe('Cracked Step Plates: the crack hurts nowhere beyond the Charge\'s rect
   });
 });
 
+/** T50: the word of a lane whose tell is the plan's way A (the contract's DANGER_MARK_KINDS; tsc holds the name). */
+const CHEVRONS: DangerMarkKind = 'chevrons';
+/**
+ * The giant's lunges the plan gives way A, by the module's words for them: the Giant Cut-in (ENEMIES-behaviours.md
+ * l.48; LEAD-RULINGS.md LR270) and the Pounce Chain (ENEMIES-bosses.md l.638). The Giant Ram (ENEMIES-behaviours.md
+ * l.49, way B) and the Wall Breaker's lane (ENEMIES-bosses.md l.649, "both fill") are not.
+ */
+const WAY_A: readonly string[] = ['cutin', 'pounce'];
+
 describe('a giant\'s lunge a pillar cuts shorter than it is wide hurts nowhere beyond its lane (ENEMIES-bosses.md l.155; GAME-PLAN-settings.md l.133)', () => {
   for (const kind of ['Charger', 'Pack Flanker']) {
     it(`the giant ${kind}: the told shape and the body that hurts lie in the lane's rectangle on every tick`, () => {
@@ -244,12 +253,15 @@ describe('a giant\'s lunge a pillar cuts shorter than it is wide hurts nowhere b
         tick(f);
         if (own(f).phase === 'tell' && was !== 'tell') {
           const h = f.state.hazards.find((x) => x.id === own(f).hazard);
-          if (h?.mark?.kind === 'lane') {
+          const word = h?.mark?.kind;
+          if (h && (word === 'lane' || word === CHEVRONS)) {
+            // T50: a lunge of way A says chevrons, every other lunge says lane.
+            expect(word, `${own(f).attack} at tick ${f.state.clock.tick}`).toBe(WAY_A.includes(own(f).attack) ? CHEVRONS : 'lane');
             // The lane's rectangle: from the feet, the lunge's length long, as wide as its mark says.
             const half = laneOf(h).r;
             const to = at(feet, own(f).aim, own(f).lane);
             const card: Lane = { x0: feet.x, y0: feet.y, x1: to.x, y1: to.y, r: half };
-            expectBox(h, card, `${own(f).attack} at tick ${f.state.clock.tick}`);
+            expectBox(h, card, `${own(f).attack} at tick ${f.state.clock.tick}`, word);
             if (own(f).lane < half * 2) {
               watched.set(h.id, card);
               short += 1;

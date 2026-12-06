@@ -88,8 +88,9 @@ const posix = (p) => p.split('\\').join('/');
 /**
  * The most pixels a length of 1 L takes in any of the four judged windows: the windows of
  * config/showcase.json through the equal visible area rule (src/core/window.ts, visibleArea; the same sum
- * here, and tests/world/sheets/pack.test.ts holds the two together). The camera only ever zooms out
- * (boss_camera_max_zoom_out), so no picture is shown larger than this.
+ * here, and tests/world/sheets/pack.test.ts holds the two together). This is the density at a view of 1.00:
+ * a ring only widens the view (boss_camera_max_zoom_out), the field's close view (field_zoom_start, kit/addenda/031)
+ * draws the pack larger than it is cut, and closeView() below says by how much.
  */
 export function sharpest(root = ROOT) {
   const windows = JSON.parse(readFileSync(join(root, 'config/showcase.json'), 'utf8')).windows;
@@ -109,6 +110,32 @@ export function sharpest(root = ROOT) {
     if (pxPerL > best.pxPerL) best = { name, pxPerL };
   }
   return { ...best, windows: all };
+}
+
+/**
+ * What the field's closest view asks of the pack (kit/addenda/031, rule 15): a level starts at the zoom
+ * `field_zoom_start` (src/data/settings.json, read by name; `start` lets a table ask for another value), where a
+ * window shows its pixels for 1 L divided by that zoom. Gives for each judged window those pixels and `times`, how
+ * many times larger than cut the pack is drawn there (under 1: still scaled down), and the most of them. Nothing is
+ * cut by this sum: the pack's density is sharpest()'s.
+ * @param {string} [root]
+ * @param {number} [start]
+ * @returns {{ start: number, cut: number, windows: Record<string, { pxPerL: number, times: number }>, most: { name: string, times: number } }}
+ */
+export function closeView(root = ROOT, start) {
+  const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
+  const zoom = start ?? settings.field_zoom_start.value;
+  if (!(zoom > 0)) throw new Error(`closeView: a zoom of ${zoom} shows nothing`);
+  const cut = sharpest(root);
+  /** @type {Record<string, { pxPerL: number, times: number }>} */
+  const windows = {};
+  let most = { name: '', times: 0 };
+  for (const [name, px] of Object.entries(cut.windows)) {
+    const times = px / zoom / cut.pxPerL;
+    windows[name] = { pxPerL: px / zoom, times };
+    if (times > most.times) most = { name, times };
+  }
+  return { start: zoom, cut: cut.pxPerL, windows, most };
 }
 
 /** Read and judge one part's manifest. Gives `{ part, faults }`; a part with faults is not packed. */

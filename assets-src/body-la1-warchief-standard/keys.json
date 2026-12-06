@@ -18,12 +18,31 @@
    "stand-2",
    "stand-3",
    "lie-1"
+  ],
+  "t2_dreadstandard.png": [
+   "cal",
+   "dreadstand-1",
+   "dreadstand-2",
+   "dreadstand-3",
+   "dreadlie-1"
   ]
  },
  "stance": {
   "lie-1": [
    1190,
    1206
+  ],
+  "dreadlie-1": [
+   950,
+   966
   ]
+ },
+ "canvases": {
+  "dreadlie": {
+   "width": 1700,
+   "height": 1000,
+   "footX": 700,
+   "footY": 900
+  }
  }
 }

@@ -147,7 +147,9 @@ describe('(c) on the strip\'s side the hold is measured from the strip\'s lower 
     const tallest = [...WINDOWS].sort((a, b) => a.aspect - b.aspect)[0]!;
     // The tallest of the plan's windows, made taller by its own shape until its clear rectangle is taller than the map.
     let aspect = tallest.aspect;
-    const clearOf = (a: number): number => viewOf(a, undefined, tallest.share).h * (1 - tallest.share);
+    // The rectangle a run shows at its start is the window's times the start's zoom (the window itself, or closer).
+    const start = on(BRIDGE, tallest, aspect).state.view.zoom;
+    const clearOf = (a: number): number => viewOf(a, undefined, tallest.share).h * (1 - tallest.share) * start;
     while (clearOf(aspect) <= (BRIDGE_HALF + OVER) * TWO) aspect *= tallest.aspect;
     for (const side of [1, -1]) {
       const f = on(BRIDGE, tallest, aspect);

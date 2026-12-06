@@ -7,10 +7,10 @@
 // their tell, for the card's time), it hurts where the plan says (a live shape that covers the places named and
 // none of the places beside them), and it ends (the recovery, then the cooldown).
 import { expect } from 'vitest';
-import { catalogue, rosters, SOUND_KEY_ANY, SOUND_KEY_JOIN, soundTriggers } from '../../../../src/data/index';
+import { catalogue, rosters, settingNumber, SOUND_KEY_ANY, SOUND_KEY_JOIN, soundTriggers } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
-import { addEnemy, addHazard, makeFixture } from '../../../../src/sim/contract/index';
-import type { DamageClass, DataId, Enemy, Fixture, Hazard, NeutralMarkKind, SimEvent, Vec } from '../../../../src/sim/contract/index';
+import { addEnemy, addHazard, makeFixture, viewAtStart, ZOOM_NONE } from '../../../../src/sim/contract/index';
+import type { DamageClass, DataId, Enemy, Fixture, Hazard, NeutralMarkKind, SimEvent, State, Vec } from '../../../../src/sim/contract/index';
 import type { CardKeys, Gait, HandSays, Host, Laid } from '../../../../src/sim/enemies/frame';
 import { bagOf, cardsOfElite, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
@@ -184,11 +184,61 @@ function wayHolds(bed: EliteBed): void {
 }
 
 /**
+ * THE VIEW A BED STANDS ON, BY NAME (the lead's rule of Dec 5, 2026, 7:55 PM MT, ii: "A test that is not about
+ * the view lays its bed at a view of 1 BY NAME, so that it says which view it stands on"). The bed's window is
+ * the window itself, the contract's ZOOM_NONE (src/sim/contract/state.ts), whatever the data's
+ * `field_zoom_start` holds: the row the ride gives (RunStart.fieldZoomStart) goes before the setting. The bed
+ * lays its body at the ground's origin and its window about that origin, and its plays put the rider by the
+ * card's own ranges: a closer window about the origin cuts what a card lays by a rider who stands off it, which
+ * is the bed's doing and no rule's (in the game the camera rides with the rider). The rule that reads the view
+ * (../../../../src/sim/enemies/elites/play.ts, `shown`) is held at the closer view by ./cards-window.test.ts,
+ * with the window about the rider.
+ */
+export const WINDOW_ITSELF = { fieldZoomStart: ZOOM_NONE } as const;
+
+/**
+ * The same of a bed this folder does not make (../driver makeBed, the module's own): its window laid anew as
+ * the window itself, by the contract's own maker of a view, about the place it stood about. The driver's rider
+ * is a stub and writes no view, so it stands so to the test's end.
+ */
+export function atWindowItself<T extends { state: State }>(bed: T): T {
+  const v = bed.state.view;
+  bed.state.view = { ...viewAtStart({ ...v.base }, ZOOM_NONE), x: v.x, y: v.y };
+  return bed;
+}
+
+/**
+ * THE BOUND OF A LOOP (the same rule, iii: "A loop in a test has a bound"): a loop that steps a bed until a
+ * thing is seen steps no more ticks than a level is long (the data's `level_length_s`). No card, pool or wait
+ * of an elite is as long as a level; a loop that reaches the bound throws, and says of what.
+ */
+export function boundOf(bed: { ctx: { ticks: (s: number) => number } }): number {
+  return bed.ctx.ticks(settingNumber('level_length_s'));
+}
+
+/** The count of a loop's turns: call it once a turn; the turn past the bound throws, and says of what. */
+export function loopBound(bed: { ctx: { ticks: (s: number) => number } }, what: string): () => void {
+  let left = boundOf(bed);
+  return () => {
+    if (left-- <= 0) throw new Error(`${what}: not seen within the level's length, ${boundOf(bed)} ticks`);
+  };
+}
+
+/** Step while `going` holds, within the bound of a loop. */
+export function stepWhile(bed: { ctx: { ticks: (s: number) => number } }, going: () => boolean, step: () => void, what: string): void {
+  const turn = loopBound(bed, what);
+  while (going()) {
+    turn();
+    step();
+  }
+}
+
+/**
  * `veteran`: the bed's level is the first on which the elites wear their veteran trim (ENEMIES-elites.md l.24),
  * by the data's own name of it, and `cards` are the veteran's.
  */
 export function makeEliteBed(elite: string, takes = false, veteran = false): EliteBed {
-  const f = takes ? makeFixture({ modules: { rider: riderModule } }) : makeFixture();
+  const f = takes ? makeFixture({ start: WINDOW_ITSELF, modules: { rider: riderModule } }) : makeFixture({ start: WINDOW_ITSELF });
   const { state, ctx, data } = f;
   // The module's own line of a birth (src/sim/enemies/index.ts spawn; contract 3, E2, SpawnRequest.parent): the
   // body names the one that made it. The contract's stand-in leaves it out; a part is known by it.

@@ -25,7 +25,7 @@ import { describe, expect, it } from 'vitest';
 import type { InputEvent, ReplayFile } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { isKnight } from '../../../src/scenes/level/kinds';
+import { FACING_MARK_LOOK, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -129,7 +129,9 @@ describe('a danger mark is listed under the rider, never over him (ENEMIES-lords
         for (let i = 0; i < list.length; i++) {
           const it = list[i]!;
           if (isMark(it)) {
-            marks = true;
+            // The knight's own quiet mark (kit/addenda/036, rule 8) is listed at every step he is shown, where
+            // its painter is laid: it is held under him like every mark, and is no mark the ride put on the field.
+            if (it.look !== FACING_MARK_LOOK) marks = true;
             if (i > knight && faults.length < MOST_NAMED) faults.push(`step ${step + 1}: ${say(it)}`);
           } else if (i > knight) after[it.kind] = (after[it.kind] ?? 0) + 1;
         }

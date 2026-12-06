@@ -8,6 +8,7 @@ import * as buy_confirm from '../../../src/ui/binders/buy_confirm';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
 import { kept, keptOf } from '../../../src/ui/binders/g2/account';
 import { viewIn } from '../../../src/ui/binders/g2/view';
+import { walletRoom } from '../../../src/ui/binders/g2/wallet';
 import * as main_menu from '../../../src/ui/binders/main_menu';
 import * as mount_won from '../../../src/ui/binders/mount_won';
 import * as outfitter from '../../../src/ui/binders/outfitter';
@@ -43,9 +44,12 @@ function bound(screen: Screen, of: Carried, view?: unknown): LayoutElement[] {
   screen.bind(elements, { screen: screen.id, state: null, ui: freshRunUi(), file: { ...of.file, elements }, ...(view === undefined ? {} : { view }) } as BindContext);
   return elements;
 }
+/** What a binder shows of a view: its own showing, and the wallet's pill as wide as the gold shown (src/ui/binders/g2/wallet.ts; a screen with no wallet has none to fit). */
 function showing(screen: Screen, of: Carried): LayoutElement[] {
   const elements = structuredClone(of.file.elements);
+  const fit = walletRoom(elements, of.file);
   screen.show(elements, of);
+  fit();
   return elements;
 }
 
