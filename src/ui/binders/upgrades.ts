@@ -11,6 +11,7 @@ import type { LayoutElement } from '../layouts';
 import { hasWords } from '../words';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
 
@@ -243,7 +244,9 @@ export function newSaveView(): ForgeView {
   return { gold: null, ranks: {}, singles: [], selected: KINDS[0]?.id ?? '' };
 }
 
-export const bind: Binder = (elements, ctx) => show(elements, viewIn<ForgeView>(ctx) ?? newSaveView());
+const laid: Binder = (elements, ctx) => show(elements, viewIn<ForgeView>(ctx) ?? newSaveView());
+/** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
+export const bind: Binder = walleted(laid);
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

@@ -10,7 +10,7 @@
 // The page reads no clock and draws nothing of its own. No part of the built site.
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../../src/core/renderer';
-import { CAP_ROW_NAMES } from '../../../../src/sim/index';
+import { CAP_ROW_NAMES, ZOOM_NONE } from '../../../../src/sim/index';
 import type { CapRowName, Sim } from '../../../../src/sim/index';
 import { createLevelScene } from '../../../../src/scenes/level/index';
 import type { LevelView } from '../../../../src/scenes/level/view';
@@ -38,12 +38,18 @@ function need(): Sim {
 
 const courtyardDev = {
   width, height,
-  /** Start a run of the real rules at the first land's first Walled Courtyard, in this window's view. */
-  startRun(row: string, seed: number): { level: string; view: { w: number; h: number }; pillars: PillarAt[] } {
+  /**
+   * Start a run of the real rules at the first land's first Walled Courtyard, in this window's view. `view` is
+   * the start of the field (courtyard-ride.ts, StartView): 'one', the page's bed, the whole window by name;
+   * 'data', the setting's own start. `closer` says whether the field started closer than the whole window.
+   */
+  startRun(row: string, seed: number, view: string = 'one'): { level: string; view: { w: number; h: number; zoom: number }; closer: boolean; pillars: PillarAt[] } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
-    run = startCourtyard(width / height, seed, row as CapRowName);
+    if (view !== 'one' && view !== 'data') throw new Error(`There is no start of the field "${view}": it is 'one' or 'data'`);
+    run = startCourtyard(width / height, seed, row as CapRowName, view);
     scene.reset();
-    return { level: levelId(run.state.meta.level), view: { w: run.state.view.w, h: run.state.view.h }, pillars: courtyardDev.pillars() };
+    const v = run.state.view;
+    return { level: levelId(run.state.meta.level), view: { w: v.w, h: v.h, zoom: v.zoom }, closer: v.zoom < ZOOM_NONE, pillars: courtyardDev.pillars() };
   },
   /** The Courtyard's pillars where the plan pins them, and whether the rules hold each now (courtyard-ride.ts, pillarsOf). */
   pillars(): PillarAt[] {

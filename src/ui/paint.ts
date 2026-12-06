@@ -42,6 +42,7 @@ import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf,
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
+import { inkPlace, wordInk } from './strip-words';
 import type { Family, Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -1780,7 +1781,10 @@ export class ScreenPainter {
     const letters = text.width - (box.spare ?? 0) + spacing;
     const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, letters) : 1, many && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, box.height) : 1);
     text.scale.set(fit);
-    const at = wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
+    // A word set by its ink (a word of the run's top strip, src/ui/strip-words.ts): the middle of its letters'
+    // ink at the middle of its room, both ways, where the face's ink is told and the canvas's baseline is known.
+    const inked = item.ink === true && box.base !== undefined ? wordInk(drawn, item.sizePx, item.weight) : null;
+    const at = inked !== null ? inkPlace(item.rect, inked, text.width - (box.spare ?? 0), box.top + box.base!, fit) : wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
     text.position.set(at.x, at.y);
     text.alpha = item.alpha * item.color.alpha;
     return text;

@@ -5673,6 +5673,127 @@
     "source": "table",
     "tableLine": 1042
   },
+  "facing_blade_clear_gap_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 14,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_clear_half_h_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 17,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_clear_half_w_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 16,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_clear_up_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 15,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_hair_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 19,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_hair_rgb": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 20,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_hair_strength": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 21,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_length_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_near_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 13,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_strength": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 18,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_width_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
   "facing_flip_deadzone": {
     "columns": {
       "Differs by shape?": "No",
@@ -5835,14 +5956,14 @@
     }
   },
   "field_zoom_start": {
-    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
-    "heading": "## The settings",
+    "file": "kit/addenda/035-the-start-value-is-three-quarters.md",
+    "heading": "## The setting",
     "line": 11,
     "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
     "source": "addendum",
     "where": {
       "file": "pipeline/addenda.where.tsv",
-      "line": 7
+      "line": 10
     }
   },
   "field_zoom_start_choices": {

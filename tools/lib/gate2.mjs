@@ -51,14 +51,20 @@ export function testsNamed(tests, name) {
   return tests.filter((t) => t.titles.some((title) => re.test(title)));
 }
 
-/** The lines a measure's tests printed for the gate: every line of the output that begins with the id and a colon. */
+/**
+ * The lines a measure's tests printed for the gate: every line of the output that begins with the id and a colon,
+ * each once, in the order of their letters (by code unit: the same on every machine) and not in the order they
+ * were printed. The test files of npm test end in the order the workers end, which is of the run and not of the
+ * tree: on Dec 5, 2026 two gates of one tree (1fe21cdc) gave M9 the same seven sentences in two orders, and the
+ * proof of the gate by records read one difference by it.
+ */
 export function printedBy(output, id) {
   const seen = new Set();
   for (const line of String(output ?? '').split('\n')) {
     const l = line.trimEnd();
     if (l.startsWith(`${id}: `)) seen.add(l);
   }
-  return [...seen];
+  return [...seen].sort();
 }
 
 /**

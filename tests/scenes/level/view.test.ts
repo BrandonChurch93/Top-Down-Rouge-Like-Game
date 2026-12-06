@@ -92,7 +92,9 @@ describe('the view of a level\'s scene', () => {
 
   it('lays exactly the parts the table gives, in order, each at its place, size, turn, colour and alpha', () => {
     const px = windowPx('wide');
-    const dev = demoScene(aspectOf('wide'));
+    // Not about the view: the bed is laid at the window itself, by name (the lead's rule of Dec 5, 2026, 7:56 PM MT).
+    // A closer view lays the demo's marks across its solids, and the line's cut about a solid (stood-cut.ts) is no part the table gives.
+    const dev = demoScene(aspectOf('wide'), undefined, ZOOM_NONE);
     const scene = indexModule.createLevelScene();
     scene.resize(px.width, px.height);
     scene.tick(dev.state, dev.events);
@@ -110,7 +112,8 @@ describe('the view of a level\'s scene', () => {
 
   it('lays the flag colour over every stand-in in the `standins` view, and frames the canvas in it', () => {
     const px = windowPx('wide');
-    const dev = demoScene(aspectOf('wide'));
+    // Not about the view: the bed is laid at the window itself, by name (the lead's rule of Dec 5, 2026, 7:56 PM MT).
+    const dev = demoScene(aspectOf('wide'), undefined, ZOOM_NONE);
     const scene = indexModule.createLevelScene();
     scene.resize(px.width, px.height);
     scene.tick(dev.state, dev.events);

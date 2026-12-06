@@ -8,8 +8,8 @@ import { atan2 } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { AnyShape, Json } from '../contract/index';
 import {
-  animScale, beat, byNearThenOld, cycle, DEG, dist, foes, hit, inCapsule, inCircle, inWindow, num, ownList,
-  ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps, wrap,
+  animScale, beat, byNearThenOld, cycle, DEG, dist, facingDir, foes, hit, inCapsule, inCircle, inWindow, num, ownList,
+  ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps, toViewEdge, wrap,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -78,16 +78,19 @@ function tick(f: Fire): void {
   const live = inWindow(f, startAt, times.from * scale, times.to * scale);
   if (!live && f.now >= hitFrom) return;
 
+  // The facing (frame.ts, facingDir): the lane lies on the direction last ridden, not on one of two sides.
+  const way = facingDir(f.state);
   const sunder = couched && rowHas(f, 'burst_share');
   const half = sized(f, num('w_lance_lane_width_L')) / 2;
   let length = sized(f, row(f, couched ? 'couch_length_L' : 'jab_length_L'));
   if (sunder) {
     // Sunderlance's line is not scaled by Area; it ends where it leaves the view (w_lance_burst_at_evolved).
-    const edge = (f.state.view.x + (r.facing * f.state.view.w) / 2 - r.pos.x) * r.facing;
+    const edge = toViewEdge(f.state, r.pos, way);
     length = Math.max(0, Math.min(row(f, 'couch_length_L'), edge));
   }
-  const endX = r.pos.x + r.facing * length;
-  const lane: AnyShape = { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: endX, y1: r.pos.y, r: half };
+  const endX = r.pos.x + way.x * length;
+  const endY = r.pos.y + way.y * length;
+  const lane: AnyShape = { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: endX, y1: endY, r: half };
   if (!live) {
     // For the scene (contract 3, W1; src/sim/contract/types.ts, WeaponShape.phase: "'tell' before it can
     // hit"): the wind-up of this thrust, from the attack's start to the tick before its hit window opens.
@@ -102,8 +105,8 @@ function tick(f: Fire): void {
   // For the scene (contract 3, W1): the lane of this thrust for its window.
   show(f, `lane@${startAt}`, lane, { from: hitFrom, until: startAt + f.ctx.ticks(times.to * scale) - 1 });
   const taken = ownList<number>(f.own, 'hitIds');
-  const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, endX, r.pos.y, half)).sort(byNearThenOld(r.pos));
-  strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, endX, r.pos.y, half));
+  const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, endX, endY, half)).sort(byNearThenOld(r.pos));
+  strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, endX, endY, half));
   if (couched) {
     // The far part of Sunderlance's line starts "past 4.5 L from the knight" (WPN l.209), the data's view.
     const near = proseNumber('w_lance_far_past_L_evolved');

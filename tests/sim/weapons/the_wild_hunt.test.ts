@@ -9,7 +9,7 @@ import { fusions, settingNumber, settingNumbers } from '../../../src/data/index'
 import { stepSeconds } from '../../../src/sim/contract/index';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { DEG, PERCENT, TURN, wrap } from '../../../src/sim/weapons/frame';
-import { checkTolerance, crowdReads, dps, fusionRow, liftMarks, run, still, weaponFixture } from './helper';
+import { bound, checkTolerance, crowdReads, dps, fusionRow, liftMarks, run, runWhile, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
 
 const ID = 'the_wild_hunt';
@@ -166,17 +166,17 @@ describe('The Wild Hunt: the hold, the flock, the volley', () => {
   it('an arrow lays the row\'s Chill; a dive lays Shock, and the next hit on that body spends it', () => {
     const fx = hunt();
     const foe = ahead(fx, orbit / 2);
-    while (fx.hits.length === 0) run(fx, 1);
+    runWhile(fx, () => fx.hits.length === 0);
     // The first volley lands before the first dive: its arrows' stacks stand, below a Freeze or as one.
     expect(fx.hits.map((h) => h.amount)).toEqual(Array.from({ length: arrows }, () => arrow));
     const laid = arrows * chill;
     if (laid < settingNumber('status_chill_stacks_to_freeze')) expect((foe.status['chill'] as unknown[]).length).toBe(laid);
     else expect(foe.status['frozenUntil']).toBeDefined();
     expect(foe.status['shock']).toBeUndefined();
-    while (!fx.hits.some((h) => h.amount === dive)) run(fx, 1);
+    runWhile(fx, () => !fx.hits.some((h) => h.amount === dive));
     expect(foe.status['shock']).toBeDefined();
     const at = fx.hits.findIndex((h) => h.amount === dive);
-    while (fx.hits.length === at + 1) run(fx, 1);
+    runWhile(fx, () => fx.hits.length === at + 1);
     const after = fx.hits[at + 1]!;
     expect([arrow * shock, dive * shock].some((x) => Math.abs(after.amount - x) <= x / PERCENT / PERCENT)).toBe(true);
   });
@@ -193,13 +193,14 @@ describe('The Wild Hunt: the mark', () => {
 
   it(`a dive marks its target for ${markS} s on the tick it strikes; a later dive at it starts the time again`, () => {
     const { fx, near, elite } = field();
-    while (of(fx, elite).filter((h) => h.amount === dive).length === 0) {
+    const within = bound(fx);
+    while (of(fx, elite).filter((h) => h.amount === dive).length === 0 && within()) {
       expect(marks(fx)).toEqual([]);
       run(fx, 1, liftMarks);
     }
     const first = of(fx, elite).find((h) => h.amount === dive)!.tick;
     expect(marks(fx)).toEqual([[elite.id, first + fx.ctx.ticks(markS)]]);
-    while (of(fx, elite).filter((h) => h.amount === dive && h.tick > first + fx.ctx.ticks(settingNumber('w_falcons_hit_s'))).length === 0) run(fx, 1, liftMarks);
+    runWhile(fx, () => of(fx, elite).filter((h) => h.amount === dive && h.tick > first + fx.ctx.ticks(settingNumber('w_falcons_hit_s'))).length === 0, liftMarks);
     const second = of(fx, elite).filter((h) => h.amount === dive).at(-1)!.tick;
     expect(second).toBeGreaterThan(first);
     expect(marks(fx)).toEqual([[elite.id, second + fx.ctx.ticks(markS)]]);
@@ -233,7 +234,8 @@ describe('The Wild Hunt: the mark', () => {
       if (marks(fx).some((m) => m[0] === close.id)) close.hp = far.hp / 2;
       else far.hp = close.hp / 2;
     };
-    while (marks(fx).length <= 1) {
+    const within = bound(fx);
+    while (marks(fx).length <= 1 && within()) {
       stronger();
       run(fx, 1, liftMarks);
     }
@@ -250,11 +252,11 @@ describe('The Wild Hunt: the mark', () => {
 
   it('a mark ends at its time when no dive renews it, and with its foe; a marked foe out of reach is not aimed at', () => {
     const { fx, near, elite } = field();
-    while (marks(fx).length === 0) run(fx, 1, liftMarks);
+    runWhile(fx, () => marks(fx).length === 0, liftMarks);
     // The elite leaves reach: the falcons and the arrows turn to the foe that is left. The dives already on
     // the wing follow it and mark it again as they land.
     elite.pos.x -= fx.state.rider.facing * (reach + reach);
-    while ((flockOf(fx).dives ?? []).some((d) => d.target === elite.id)) run(fx, 1, liftMarks);
+    runWhile(fx, () => (flockOf(fx).dives ?? []).some((d) => d.target === elite.id), liftMarks);
     const until = marks(fx).find((m) => m[0] === elite.id)![1];
     const seen = loosed(fx, until - fx.state.clock.tick);
     expect(marks(fx).some((m) => m[0] === elite.id && m[1] === until)).toBe(true);
@@ -265,7 +267,7 @@ describe('The Wild Hunt: the mark', () => {
     expect(marks(fx).some((m) => m[0] === elite.id)).toBe(false);
 
     const gone = field();
-    while (marks(gone.fx).length === 0) run(gone.fx, 1, liftMarks);
+    runWhile(gone.fx, () => marks(gone.fx).length === 0, liftMarks);
     gone.elite.gone = true;
     gone.fx.state.enemies = gone.fx.state.enemies.filter((e) => e !== gone.elite);
     run(gone.fx, 1, liftMarks);
@@ -282,7 +284,8 @@ describe('The Wild Hunt: the homing', () => {
     expect(flying(fx).length).toBe(arrows);
     const turned: number[] = [];
     // The first volley's arrows, until they are spent: the foe rides off across their line.
-    while (flying(fx).some((a) => a.shot === 1)) {
+    const within = bound(fx);
+    while (flying(fx).some((a) => a.shot === 1) && within()) {
       const before = flying(fx).filter((a) => a.shot === 1).map((a) => a.heading);
       runner.pos.y += fx.state.build.derived.mountSpeed * stepSeconds();
       run(fx, 1, liftMarks);
@@ -313,7 +316,7 @@ describe('The Wild Hunt: the homing', () => {
     const fx = hunt();
     const foe = ahead(fx, orbit);
     run(fx, looseAt(fx) + 1, liftMarks);
-    while (of(fx, foe).filter((h) => h.amount === arrow).length === 0) run(fx, 1, liftMarks);
+    runWhile(fx, () => of(fx, foe).filter((h) => h.amount === arrow).length === 0, liftMarks);
     const headings = flying(fx).filter((a) => a.shot === 1).map((a) => a.heading);
     expect(headings.length).toBe(arrows);
     // The foe steps aside: the arrows that have hit it do not turn after it.

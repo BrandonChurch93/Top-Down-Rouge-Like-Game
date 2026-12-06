@@ -16107,6 +16107,90 @@
         "line": 49,
         "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
       },
+      "touch_knob_diameter_large_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 6 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_knob_diameter_medium_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 5 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_knob_diameter_small_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 4 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_knob_disc_pct": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 1 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_knob_of_ring_pct": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 3 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_knob_rim_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 2 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "line": 275,
+        "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
+      },
+      "touch_ring_diameter_large_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 8 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_diameter_medium_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 7 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_diameter_small_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 6 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_inside_pct": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 5 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_line_pct": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 2 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_line_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 1 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_outer_line_pct": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 4 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
+      "touch_ring_outer_line_pt": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 3 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "line": 274,
+        "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
+      },
       "touch_stick_chase_beyond_radii": {
         "file": "game-plan/BALANCE-feel.md",
         "how": "the plan's words \"the anchor softly chases the thumb if dragged beyond `<n>x` radius\" (pipeline/views.where.tsv line 131)",
