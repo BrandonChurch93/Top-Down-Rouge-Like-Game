@@ -9,6 +9,7 @@
   "seamRow": 170,
   "keep": 6,
   "fade": 12,
+  "featherColumns": 16,
   "seamHalfRows": [
     165,
     176

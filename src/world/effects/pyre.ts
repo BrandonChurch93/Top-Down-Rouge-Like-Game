@@ -24,16 +24,18 @@
  *  1. NO CHORD IS SQUEEZED PAST THE PICK (the sheet's fault 2, "stretched or smeared surface": the draft's 32
  *     chords, each as long as its side, stood as bristles in the first third of the growth). A chord's paint
  *     is never shorter than `squeeze.from` of the picture's own length at the height laid: on a small ring the
- *     chords lie over each other, which paint may. Its light is laid at the side's own length: light laid
- *     twice at a joint stood as a bead on every joint. And the paint is as much longer than its side as closes
+ *     chords lie over each other, which paint may. Its light is laid at the side's own length and the
+ *     feather of its two ends longer: light laid twice at a joint stood as a bead on every joint, and the
+ *     halves of two feathered ends add up to one light. And the paint is as much longer than its side as closes
  *     the wedge between two chords out in the flame. The count doubles where the chords of the last count
  *     would be longer than whole. TRIED AND SET ASIDE on the stills of the build: 16 chords on the small ring
  *     (the seam stood as a polygon and the flame as a cog).
  *  2. THE THINNING STOPS AT THE BAND'S WIDTH (fault 4, "one thing reads as another": on the last steps the
  *     draft painted 22 px of a band of 53 px that still hit): on every step the flame's body reaches from the
  *     band's inner edge to its outer edge, and its tongue tips past it.
- *  3. EVERY SECOND CHORD IS A LITTLE LOWER (fault 3 and the lead's "even scallop"): the flame's edge is
- *     tongues, not a rail.
+ *  3. THE CHORDS ARE OF FOUR HEIGHTS IN TURN AND THEIR ENDS ARE FEATHERED (fault 3 and the lead's "even
+ *     scallop"; the second sheet's fault 3, a straight line in the flame at every joint): the flame's edge
+ *     is tongues, not a rail, and no cut end of the picture stands in it.
  *  4. THE BIRTH: while the ring is smaller than its own flame is high the chords would stand as a fan over
  *     the knight; the Fireball's ring of embers stands for the ring until then.
  * And the ring does not vanish on the step the rules let it go (fault 5, "flicker or pop"): it stays where it
@@ -72,8 +74,18 @@ export const PYRE = {
   over: 1.06,
   /** And as much longer again as closes the wedge between two chords this share of the way from the seam to the flame's tips. */
   closed: 0.7,
-  /** Every second chord is this share as high as its neighbours. */
-  narrow: 0.9,
+  /**
+   * The chords' heights, in turn round the ring: the flame's edge is tongues, not a rail, and the same lumps do
+   * not come round on every second chord (the second sheet's fault 3). The highest is the whole of `tall`, so
+   * that no chord is squeezed past the pick; the lowest is held by the test: its
+   * flame's body still reaches the outer edge of the band that hits.
+   */
+  heights: [0.94, 0.85, 1, 0.89],
+  /**
+   * The share of the picture's length feathered at each end (assets-src/fx-trail/cut_front.py, FEATHER; held
+   * to pieces/front.json by the test): a chord is laid so much longer that the halves of two ends meet on the joint.
+   */
+  feather: 16 / 255,
   /** Of the ring's strength, the share laid as paint and the share laid as light. */
   body: 0.8,
   glow: 0.55,
@@ -83,7 +95,7 @@ export const PYRE = {
    * The picture is laid this many times as high as the trail's own band is for the band that hits: the one
    * side of flame fills the band and its tips lick past the outer edge, the way the ring travels.
    */
-  tall: 1.6,
+  tall: 1.7,
   /**
    * "thins and dies as it spreads" (cues.tsv l.40): the ring burns whole until `from` of its growth and on its
    * last step is `to` of its own height and `strength` of its own strength. `to` is held by
@@ -157,7 +169,8 @@ export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, e
     }
     if (!(born > 0)) return;
     // a chord's paint over its side: the ends lie over each other, and the wedge between two chords is closed out in the flame
-    const over = PYRE.over * (1 + (PYRE.closed * reach) / seam);
+    const whole = 1 / (1 - PYRE.feather);
+    const over = PYRE.over * (1 + (PYRE.closed * reach) / seam) * whole;
     const least = own * PYRE.squeeze.from;
     const sideOf = (n: number): number => 2 * seam * Math.tan(Math.PI / n);
     // how much of the ring each count carries: the first all of it, the next as its chords come to be whole; a count goes out as the next comes in
@@ -173,10 +186,11 @@ export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, e
         const th = turn + (i * TURN) / n;
         const x = item.x + Math.cos(th) * seam, y = item.y + Math.sin(th) * seam;
         const odd = i % 2 !== 0;
-        const flip = odd ? -1 : 1, tall = odd ? high * PYRE.narrow : high;
+        const flip = odd ? -1 : 1, tall = high * PYRE.heights[i % PYRE.heights.length]!;
         // the picture's length along the ring, its upper side (the flame) away from the knight
         sink.picture(FRONT, x, y, flip * long, tall, th + Math.PI / 2, WHITE, alpha * PYRE.body, f.ax, f.ay, false);
-        sink.picture(FRONT, x, y, flip * side, tall, th + Math.PI / 2, WHITE, alpha * PYRE.glow, f.ax, f.ay, true);
+        // the light: the halves of two feathered ends meet on the joint and add up to one whole light along it
+        sink.picture(FRONT, x, y, flip * side * whole, tall, th + Math.PI / 2, WHITE, alpha * PYRE.glow, f.ax, f.ay, true);
       }
     }
   };

@@ -84,6 +84,11 @@ describe('the one-sided cut of the trail (assets-src/fx-trail/cut_front.py)', ()
     expect(FRONT_FRAME.ay).toBeCloseTo(frontPiece.overOfFrame / (frontPiece.overOfFrame + frontPiece.underOfFrame), 2);
     expect(FRONT_FRAME.hL).toBeCloseTo((frontPiece.overOfFrame + frontPiece.underOfFrame) * (trailPieces.frame[1]! / trailPieces.bandPx) * trailBandL(), 2);
   });
+  it('its two ends are feathered (the second sheet\'s fault 3: a straight line stood in the flame at every joint of two chords), and the painter\'s share of it is the piece\'s own', () => {
+    expect(frontPiece.featherColumns).toBeGreaterThan(0);
+    expect(frontPiece.featherColumns).toBeLessThan(frontPiece.frame[0]! / 8);
+    expect(PYRE.feather).toBeCloseTo(frontPiece.featherColumns / frontPiece.frame[0]!, 4);
+  });
 });
 
 describe('the Pyre Nova in the weapons\' register', () => {
@@ -146,8 +151,13 @@ describe('the ring of flame on the rule\'s band', () => {
         const angles = cs.map((c) => Math.atan2(c.y - AT.y, c.x - AT.x)).sort((a, b) => a - b);
         for (let i = 1; i < angles.length; i++) expect(angles[i]! - angles[i - 1]!).toBeCloseTo((Math.PI * 2) / n, 9);
         expect(cs.filter((c) => c.sx < 0).length).toBe(n / 2);
+        // the heights of the pick come round in turn (the second sheet's fault 3: with two heights the same lumps came round 16 times)
+        const top = Math.max(...cs.map((c) => c.sy));
+        for (const h of PYRE.heights) expect(cs.filter((c) => Math.abs(c.sy / top - h / Math.max(...PYRE.heights)) < 1e-9).length, `${last} L, step ${into}: height ${h}`).toBe(n / PYRE.heights.length);
       }
     }
+    expect(new Set(PYRE.heights).size).toBe(4);
+    for (const n of PYRE.counts) expect(n % PYRE.heights.length).toBe(0);
   });
 
   it('no chord\'s paint is squeezed below the pick of the picture\'s own shape, on any step of any ring (the sheet\'s fault 2), and none is so long that its seam leaves the seam\'s circle', () => {
@@ -169,7 +179,7 @@ describe('the ring of flame on the rule\'s band', () => {
   });
 
   it('on every step the paint covers the band that hits, from its inner edge to its outer edge or past it, the lower chords too (the sheet\'s fault 4)', () => {
-    const whole = FRONT_FRAME.hL * (BAND_L / trailBandL()) * PYRE.tall;
+    const whole = FRONT_FRAME.hL * (BAND_L / trailBandL()) * PYRE.tall * Math.max(...PYRE.heights);
     for (const last of LASTS) for (const into of steps()) {
       const it = ringAt(last, into);
       const cs = chords(lay(it)).filter((c) => !c.add);
@@ -189,7 +199,7 @@ describe('the ring of flame on the rule\'s band', () => {
       }
     }
     expect(PYRE.thin.to).toBeLessThan(1);
-    expect(PYRE.narrow).toBeLessThan(1);
+    expect(Math.min(...PYRE.heights)).toBeLessThan(1);
   });
 
   it('at the birth the Fireball\'s embers stand for the ring, their paint\'s middle on the band\'s middle; they have handed over to the chords by the last step', () => {
@@ -269,7 +279,7 @@ describe('the ring of flame on the rule\'s band', () => {
     expect(lay({ ...end, endAt }, endAt + Math.ceil(span))).toEqual([]);
   });
 
-  it('a chord\'s paint closes the wedge to its neighbour out in the fringe, and its light is laid at the side\'s own length: no bead at a joint, no cog', () => {
+  it('a chord\'s paint closes the wedge to its neighbour out in the fringe, and its light is laid so that the half of its feathered ends meets its neighbour\'s on the joint: no bead at a joint, no notch, no cog', () => {
     for (const last of LASTS) for (const into of steps()) {
       const it = ringAt(last, into);
       const seam = seamOf(it);
@@ -279,10 +289,11 @@ describe('the ring of flame on the rule\'s band', () => {
       for (let i = 0; i < paint.length; i++) {
         const n = paint.filter((o) => Math.abs(Math.abs(o.sx) - Math.abs(paint[i]!.sx)) < 1e-9).length;
         const side = 2 * seam * Math.tan(Math.PI / n);
-        expect(Math.abs(light[i]!.sx)).toBeCloseTo(side, 9);
+        // two feathered ends that cross at their halves add up to one whole light along the joint
+        expect(Math.abs(light[i]!.sx)).toBeCloseTo(side / (1 - PYRE.feather), 9);
         // two chords' ends meet where the ring is the flame's reach wider than at the seam: the paint is at least that much longer than the side
         const widest = Math.max(...paint.map((c) => c.sy));
-        expect(Math.abs(paint[i]!.sx) / side).toBeGreaterThanOrEqual(1 + (PYRE.closed * widest * FRONT_FRAME.ay) / seam - 1e-9);
+        expect(Math.abs(paint[i]!.sx) / side).toBeGreaterThanOrEqual((1 + (PYRE.closed * (widest / Math.max(...PYRE.heights)) * FRONT_FRAME.ay) / seam) / (1 - PYRE.feather) - 1e-9);
       }
     }
     expect(PYRE.closed).toBeGreaterThan(0);
