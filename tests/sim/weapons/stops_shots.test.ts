@@ -12,7 +12,7 @@ import { solidCapsule, solidCircle } from '../../../src/sim/contract/index';
 import type { BarrierAsk, Enemy, SimEvent, SolidShape, WeaponShape } from '../../../src/sim/contract/index';
 import { TURN } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
-import { checkRows, fusionRow, rowSetting, still, weaponFixture } from './helper';
+import { checkRows, forward, fusionRow, rowSetting, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 type Fired = Extract<SimEvent, { type: 'weaponFired' }> & { tick: number };
@@ -54,8 +54,8 @@ const open = (fx: WeaponFixture, key: string) => (fx.slot.own[key] as unknown[])
 /** How far ahead of the knight a shape's leading place stands. */
 function ahead(fx: WeaponFixture, s: WeaponShape): number {
   const at = fx.state.rider.pos;
-  if (s.shape.kind === 'capsule') return (s.shape.x1 - at.x) * fx.state.rider.facing;
-  if (s.shape.kind === 'circle') return (s.shape.x - at.x) * fx.state.rider.facing;
+  if (s.shape.kind === 'capsule') return (s.shape.x1 - at.x) * forward(fx).x;
+  if (s.shape.kind === 'circle') return (s.shape.x - at.x) * forward(fx).x;
   throw new Error(`a shot's shape is a circle or a capsule, not ${s.shape.kind}`);
 }
 const farthest = (fx: WeaponFixture, seen: Seen) => Math.max(...seen.shapes.flat().filter((s) => s.flight === true).map((s) => ahead(fx, s)));
@@ -64,7 +64,7 @@ describe('rime_glaive: a barrier that stops shots ends the glaive at its near ed
   /** A foe before the barrier, a round barrier of the knight's own width on the throw, a foe behind it. */
   function thrown(r: CheckRow, stopsShots: boolean | undefined) {
     const fx = weaponFixture('rime_glaive', r.rank, r.form);
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     const out = rowSetting('w_glaive_throw_L', r);
     const quarter = half(half(out));
     const near = still(fx, quarter * facing, 0);
@@ -83,7 +83,7 @@ describe('rime_glaive: a barrier that stops shots ends the glaive at its near ed
   for (const r of [checkRows('rime_glaive')[0]!, checkRows('rime_glaive').at(-1)!]) {
     it(`${r.label}: the foe before it is hit, the foe behind it never; the glaive is gone at the edge, says \`end\` there and is not caught`, () => {
       const { fx, seen, edge, facts } = thrown(r, true);
-      const facing = fx.state.rider.facing;
+      const facing = forward(fx).x;
       expect(facts.thrown).toBeGreaterThan(0);
       expect(facts.near).toBeGreaterThan(0);
       expect(facts.far).toBe(0);
@@ -127,7 +127,7 @@ describe('rune_stones: a barrier that stops shots ends a stone at its near edge'
    */
   function cast(r: CheckRow, stopsShots: boolean | undefined) {
     const fx = weaponFixture('rune_stones', r.rank, r.form);
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     const wall = bounceReach;
     const near = still(fx, half(wall) * facing, 0);
     const far = still(fx, (wall + half(half(wall))) * facing, 0);
@@ -145,7 +145,7 @@ describe('rune_stones: a barrier that stops shots ends a stone at its near edge'
   for (const r of [checkRows('rune_stones')[0]!, checkRows('rune_stones').at(-1)!]) {
     it(`${r.label}: the foe before it is hit, the foe behind it never, though a stone turns to it; no stone is shown past the near edge`, () => {
       const { fx, seen, wall, facts } = cast(r, true);
-      const facing = fx.state.rider.facing;
+      const facing = forward(fx).x;
       expect(facts.thrown).toBeGreaterThan(0);
       expect(facts.near).toBeGreaterThan(0);
       expect(facts.far).toBe(0);
@@ -186,7 +186,7 @@ describe('rune_stones: a hit in the tick whose stretch reaches a barrier that st
    */
   function scene(mate: boolean) {
     const fx = weaponFixture('rune_stones', checkRows('rune_stones')[0]!.rank, checkRows('rune_stones')[0]!.form);
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     const stones = () => fx.slot.own['stones'] as unknown as Flying[];
     for (let i = span(fx); i > 0 && named(fx) === undefined; i--) watch(fx, 1);
     expect(stones().length).toBe(1);
@@ -235,7 +235,7 @@ describe('rune_stones: a hit in the tick whose stretch reaches a barrier that st
     const seen = watch(fx, steps + 1 + fx.ctx.ticks(proseNumber('rune_stone_jump_gap_s')) * stone.bounces);
     expect(named(fx)).toBe(1);
     expect(fx.hits.filter((h) => h.enemyId === first.id).length).toBe(1 + stone.bounces);
-    expect(farthest(fx, seen)).toBeLessThanOrEqual((edge - fx.state.rider.pos.x) * fx.state.rider.facing);
+    expect(farthest(fx, seen)).toBeLessThanOrEqual((edge - fx.state.rider.pos.x) * forward(fx).x);
   });
 });
 
@@ -251,7 +251,7 @@ describe('the_wild_hunt: the arrows are shots in flight for the scene, and a bar
    */
   function volley(stopsShots: boolean | undefined) {
     const fx = weaponFixture('the_wild_hunt', r.rank, r.form);
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     const beyond = half(strongest + range);
     expect(beyond).toBeGreaterThan(Math.max(strongest, reach));
     expect(beyond).toBeLessThan(range);
@@ -327,7 +327,7 @@ describe('storm_falcons: the Storm Eagles\' lightning is a shape for the scene',
   for (const r of [checkRows('storm_falcons')[0]!, checkRows('storm_falcons').at(-1)!]) {
     it(`${r.label}: ${r.form === 'evolved' ? 'one circle of the lightning\'s radius at every `land`, on that tick alone' : 'no lightning, so no such circle'}`, () => {
       const fx = weaponFixture('storm_falcons', r.rank, r.form);
-      still(fx, half(reach) * fx.state.rider.facing, 0);
+      still(fx, half(reach) * forward(fx).x, 0);
       const seen = watch(fx, span(fx));
       const lands = seen.fired.filter((b) => b.beat === 'land');
       expect(lands.length).toBeGreaterThan(0);
@@ -355,7 +355,7 @@ describe('what is no straight floor-level shot reads no barrier (l.564, "area sp
   /** A foe behind a wall across the facing, inside the weapon's reach; everything the weapon did to it. */
   function behind(id: string, r: CheckRow, stopsShots: boolean | undefined) {
     const fx = weaponFixture(id, r.rank, r.form);
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     const far = still(fx, half(reach) * facing, 0);
     raise(fx, solidCapsule(fx.state.rider.pos.x + half(half(reach)) * facing, fx.state.rider.pos.y, reach + reach, body + body, TURN / 4), stopsShots);
     const seen = watch(fx, span(fx));

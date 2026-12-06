@@ -2,6 +2,77 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 2:03 AM MT: THE CHECK'S MEND (b648e501) and ROW 3 OF THE 12:54 AM MAIL (the whole page check, alone)
+
+THE MEND OF MY CHECK'S BLINDNESS (the lead's yes of 1:25 AM), commit b648e501 over a06e3066 and the report 70a8ca8a:
+tests/doorways/land-held.mjs `heldOfFiles(snap, files, rows, asked)`: a picture the page never asked for is no
+texture of it, so its size hides no file of the list; without the list of files asked for the count is as before.
+tests/doorways/picture-memory-check.mjs: the level's page writes down the files it asks for, the level's line counts
+by them and names the files of the list not asked for and the land's others asked for. RED FIRST, MEASURED:
+tests/doorways/land-held.test.ts with the two new tests on the function as it stood: 2 failed, 3 passed; after the
+mend 5 passed. MEASURED after it: the quick list 33 files, 218 passed, 3 expected fail; tsc 0. MEASURED by a probe of
+the same calls on the built page of b3531f06 (ipad, LA1.10, two pages of one context, 565 asks each): the count as it
+stood tells 24 of 25 files, 23 textures, 140,846,224 B; the mended count tells 25 of 25, 24 textures, 141,886,608 B,
+the one file of the list not asked for assets/la1/la1-30.webp, none asked for beyond the list. NOT MEASURED: the
+check's own edited lines by a whole ride of the check (22 minutes); that is the ride on the joined head.
+THE FOUR GROUPS OF THE LEAD'S RUN OF THE CHECK ON b3531f06 (his mail of 1:37 AM): (c) the page's own textures of
+phoneSideways and (d) the heavy ride over the played row are the row ridden anew (a06e3066); (b) Next and Retry wait
+for the capture builder's 8d2f262a; (a) holds two files: la1-30.webp (not asked for: the apps builder's wiring,
+agent/screens-t50-looks 75896e81) and la1-15.webp (held, not counted: this mend).
+
+ROW 3: `node tests/app/page-check.mjs`, whole, no word after it, ALONE on the plain build of b3531f06, every line
+stamped by the machine's clock (/tmp/pc-whole.log): 1:24:41 to 2:00:28 AM, 35 minutes 47 seconds, exit 1.
+IT DID NOT STAND STILL, MEASURED: 744 lines; the longest wait between two lines 120 s (ipad's 280 screen moments,
+1:26:16 to 1:28:16), then 110 s and 109 s (the phones' screen moments) and 88 s (a line of net). The section fault
+ran 1:45:59 to 1:50:32 AM in all four windows, seven ways each; the tap case passed in each: wide 1:46:19, ipad
+1:47:41, phoneUpright 1:49:03, phoneSideways 1:50:31. So the stand of 11:04 PM is not met again on this head; its
+cause stays UNKNOWN.
+742 PASS, 1 FAIL: "phoneUpright: net: (2) with the net back the files come at the clock's next asking, the ride
+takes the family sideways_phone and goes on: pictures 221, family sideways_phone, ticks [935, 935], laid
+level_up/hand_standard". READ, not measured further: the family is taken and a screen is laid; the ride does not go
+on because a hand of Level Up stands at step 935 (the loop steps nothing under a hand), which the clause's 30 steps
+do not expect; the other window's same line passes on hud (955 to 985). The check is the apps builder's
+(tests/app/page-check.mjs l.2747 to 2759), not mended by me.
+WORKED BESIDE IT: nothing run; text written (this mend's files, a script of row 2 under /tmp), two mails.
+
+## Dec 6, 2026, 1:24 AM MT: ROW 1 OF THE 12:54 AM MAIL: the --write ride on the trial's head b3531f06 (branch agent/packs-t50-played, the child a06e3066)
+
+WHAT WAS RUN, alone, on the plain build of trial/t50 b3531f06 (build 0): `node tests/doorways/picture-memory-check.mjs
+--write`, 12:56:03 to 1:17:40 AM, then `node src/app/doorways/picture-memory.mjs` and `--check`. Nothing by hand.
+MEASURED: the ride wrote the row (played beside the land: wide 106.9 MB, ipad 113.4, phoneUpright 118.4,
+phoneSideways 115.2; before, at the start of 1.00: ipad 112.2); the ledger made again says PASS: 323 pictures, peak
+295.4 of 300 MB, LA1 by LA1.10 143.5 MB (whole 190.9), played ipad 113.4, with LA1.10 256.9 of the tripwire's 290.
+The quick list on the child: 33 files, 216 passed, 3 expected fail; the two files committed alone as a06e3066.
+THE RIDE'S OWN EXIT IS 1: 100 lines PASS, 6 lines FAIL, of two kinds, neither mended by me.
+
+(A) IN ALL FOUR WINDOWS: "the level the ledger counts of LA1 (LA1.10) holds of its land what the ledger counts and no
+sheet more" is red: of the land 141,886,608 B held, the table says 143,484,048. THE CAUSE, MEASURED by a probe of the
+files the page asks for (ipad, the check's own ride of LA1.10) and by the two readings of
+src/world/sheets/levels.ts `groupsOf` (with and without the scene's list): the page asks for every file of the
+level's list but ONE, assets/la1/la1-30.webp (512x780, 1,597,440 B, the group body-la1-warhorn-herald, the Herald's
+first picture). pipeline/art/LEVELS.tsv (made anew in 8ee4ac67 by pipeline/art/dev/levels.mjs) counts a level with
+the scene's list (`levelLooks`, the door's `enter(level, shown)`, WORLD T49b 9112b759); the app does not hand the
+list on: src/app/world.ts l.215 `this.door.enter(level)` and l.76 `door.enter(level)`. The one body the list adds in
+LA1 is the Warhorn Herald in the form `event` (levelLooks of LA1.10: `{look: enemy_la1_warhorn_herald, form: event}`),
+on LA1.6, LA1.7, LA1.8, LA1.9 and LA1.10, each by 1,597,440 B; LA1.1 to LA1.5 are the same by both readings. So what
+the seam was built to cure (a body of an event standing at the level's start) is not wired on the trial's head: on
+levels 6 to 10 the event's Herald has no sheet at the level's start. What he then shows (a stand-in, or a sheet that
+comes at first sight) is UNKNOWN, not ridden. Not of the first ten minutes (level 6 on). The ledger is on the safe
+side: it counts 1.6 MB the page does not hold.
+A BLINDNESS OF MY OWN CHECK, found beside it: the count is by the sizes of the textures held
+(tests/doorways/land-held.mjs, `heldOfFiles`: a file is told when no picture outside the list has its size). Since
+the pack was made anew la1-15.webp (the Castellan, of the level) and la1-7.webp (the Crossbowman's first picture, not
+of the level) are both 512x508: the level's count tells 24 of its 25 files, hence "23 textures of its 25" where the
+page in truth asked for 24. After the app's cure the line would stay red by that alone. MINE TO MEND, red first, a
+commit of its own: the land's other sheets of a shared size are told apart by the files the page asked for.
+
+(B) ipad: "the change of level by Next" and "by Retry" (judged/la1-1-none-seed-20261202-ipad.json) were not ridden:
+the stored ride is of the data set 19436012..., the tree's is dda77d72... (DV70). By the standing word I tell it and
+do not mend it: the lines ride again once that ride is recorded anew on the trial.
+
+NOT RUN: the whole run, tsc and the seams on the child (two rows of pipeline/ moved, no code); the draw cost; the
+hand-paint row was not ridden anew. Free disk 4.9 GB.
+
 ## Dec 5, 2026, 10:18 PM MT: main 054cb0ea merged (the T50 hand-in 2ced2aef), and THE COUNTED WORK OF A HAND'S FIRST PAINT (the lead's row of 10:05 PM)
 
 THE MERGE: main 054cb0ea (the stick round) merged into agent/packs-t50 as 2ced2aef, a merge commit, no conflict,
