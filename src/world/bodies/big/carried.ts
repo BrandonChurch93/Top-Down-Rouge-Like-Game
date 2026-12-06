@@ -29,7 +29,7 @@
 //    hitstop's end the part falls from the ground beside him (./standard.ts), a drop of the lift in one picture.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { FLAG } from '../../index';
-import { edgeAndShadow } from '../plan';
+import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigMoment, BigPose } from './big';
@@ -38,6 +38,7 @@ import type { BigBody } from './painter';
 import { bigPainter } from './painter';
 import type { PartName } from './plan';
 import { bigTimes, codeMotionOfBig, landOf, partKeys } from './plan';
+import { layShape } from './shape';
 import type { StandardBody } from './standard';
 import { STANDARD_PART, forgetCarried, plantedStandardKey, standardKeyAt, strongerStandardKey, tellCarried } from './standard';
 import { drawnTopL, partReach } from './top';
@@ -135,6 +136,19 @@ function layCarried(body: BigBody, standard: StandardBody, frames: FrameBook, ho
   sink.picture(`${standard.part}/${key}`, x, y, f.wL * scale * item.facing, f.hL * scale, turn, WHITE, alpha, f.ax, f.ay - grip / f.hL);
   const edge = frames(`${standard.part}/edge-${key}`);
   if (edge) sink.picture(`${standard.part}/edge-${key}`, x, y, edge.wL * scale * item.facing, edge.hL * scale, turn, WHITE, alpha, edge.ax, edge.ay - grip / edge.hL);
+  // THE HIT. PICK (no line of the plan names the standard in his fist under a hit; a body's weapon takes the
+  // hit's white with the body, ./layered.ts, "the flash of a hit over body and weapon"; before this the banner
+  // stood in full colour behind a figure gone white): while he holds it the standard shows the hit as he does
+  // (./painter.ts): its own key's white shape over it, behind his body, hung on the grip as its picture is;
+  // under the player's `flashing` reduced the bodies' tint for the tint's own time; under off nothing. The
+  // planted standard's own hits are its painter's (./standard.ts). To undo: these lines.
+  if ((item.flags & FLAG.flash) !== 0) {
+    const hit = hitLookOf(sink.flashing), tint = reducedHitTint();
+    const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
+    // (a frame the book answers hangs on the grip: the key's own for a sink that makes the shape, the stored shape's else)
+    const hung: FrameBook = (name) => { const g = frames(name); return g ? { ...g, ay: g.ay - grip / g.hL } : g; };
+    if (shown) layShape(sink, hung, standard.part, key, hung(`${standard.part}/${key}`)!, (g) => [g.wL * scale * item.facing, g.hL * scale], x, y, turn, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? alpha * tint.alpha : alpha);
+  }
   tellCarried(sink, item.look);
 }
 
