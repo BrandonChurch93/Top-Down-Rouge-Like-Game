@@ -126,6 +126,23 @@ export interface TakesQuality { setQuality?(word: string | null): void }
  */
 export interface TakesFlashing { setFlashing?(word: string | null): void }
 /**
+ * The part of a scene that takes the steps since the run's end (the level's view, src/scenes/level/view.ts
+ * `setSinceEnd`; the scene builder's mail of Dec 6, 2026, 7:40 AM MT: "0 on the picture of the ending step
+ * itself ... 1 after the first call of core.step that took no step of the rules, and so on ... `null` = not
+ * told: the scene then reads the gate as today ... call it through an optional member (a TakesSinceEnd of
+ * src/app/world.ts, as TakesFlashing)"). Absent on a scene that has none.
+ */
+export interface TakesSinceEnd { setSinceEnd?(steps: number | null): void }
+/**
+ * The steps since the run's end, told to the scene before each drawing (src/app/game.ts `paint`; the lead's
+ * ruling of Dec 6, 2026, 7:39 AM MT: the knight's fall did not play on the page, for the rules take no step
+ * after the end and the fall's age was read from the gate). The scene keeps the last word; a scene without
+ * the door is told nothing. The count is the loop's (src/app/core.ts `sinceEnd`).
+ */
+export function tellSinceEnd(scene: TakesSinceEnd, steps: number | null): void {
+  scene.setSinceEnd?.(steps);
+}
+/**
  * The part of a scene that takes the player's Guide arrows (the level's view, `setGuideArrows`; the scene agent's
  * mail of Dec 3, 2026, 11:11 PM MT: on until it is called, standing through reset(); the lead's order of 11:33 PM
  * MT, BUILD-37 point 3 (f)). Off, the scene lists no gold cue of an elite going off or coming on: the plan's

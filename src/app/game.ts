@@ -70,8 +70,8 @@ import { choicesOf } from './store';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
-import { cuedOf, failedPacks, timeOf, WorldBoot } from './world';
-import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, WorldReport } from './world';
+import { cuedOf, failedPacks, tellSinceEnd, timeOf, WorldBoot } from './world';
+import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
 export interface AppGame extends Game {
@@ -860,6 +860,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tellFlashing();
     tellArrows();
     tellDisplay();
+    // The steps since the run's end, for the knight's fall (the lead's ruling of Dec 6, 2026, 7:39 AM MT;
+    // src/app/core.ts `sinceEnd`): told before each drawing; null while the run lives or none stands.
+    tellSinceEnd(scene as TakesSinceEnd, core.sinceEnd());
     const shown = state !== null && !world.entering();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
