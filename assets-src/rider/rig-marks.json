@@ -336,25 +336,55 @@
    }
   },
   "play": {
-   "note": "how the death moment plays, the painter's eye, no number of the game: shares of death_moment_s (the setting gives the length). horse: from which share each key of the horse stands (halt = the first halt key). fly: the share at which the thrown knight has landed; he flies from the saddle's seat of rear-1 to `land` (in L from the rider's place on the ground, behind the horse for a rider looking right), lifted by `arc` L at the middle of the flight, turning from turn[0] to turn[1] radians.",
-   "horse": [
+   "note": "how the death moment plays, the painter's eye, no number of the game (the lead's rulings of Dec 6, 2026, 9:32 and 9:34 AM MT). Every share is a share of the FALL: death_moment_s (the setting gives the length) less flash_hit_pulse_s, for which horse and knight stay in the pose he was struck in. The horse is one turn of its body about its hind hooves: up to the full rear (the last rearing key's own turn) by `rise`, fast off the ground and slow into the top; standing reared to `hang`, giving `sway` of the rear and taking it again `swayBeats` times; down by `down`, slow at first and fast onto the ground; then the second standing key between each pair of shares of `dip` (the head dips, a hind hoof lifts) and mane and tail swinging out until `settle`, the tail's swing dying from the last dip on. keys: from which share of the full rear each key is laid (halt = the first standing key), turned by what is missing about its own hind hoof. hoof: that hoof of each key in L from the rider's place on the ground (MEASURED on assets-src/mount-destrier/keys/horse-<key>.png: the middle and the lowest paint of the rearmost hoof on the ground, by the frame's anchor in public/assets/common/pack.json). maneKeys, tailKeys: how many keys of the mane and of the tail are laid until they hang still; tailBeats, tailSwing: the tail's swings until then and their width as a multiple of the halt's. fly: the share at which the thrown knight has landed; he flies from the standing key's seat to `land` (in L from the rider's place on the ground, behind the horse for a rider looking right), lifted by `arc` L at the middle of the flight, turning from turn[0] to turn[1] radians.",
+   "rise": 0.2,
+   "hang": 0.46,
+   "down": 0.7,
+   "sway": 0.08,
+   "swayBeats": 2,
+   "dip": [
+    [
+     0.72,
+     0.82
+    ],
+    [
+     0.89,
+     0.95
+    ]
+   ],
+   "settle": 0.95,
+   "keys": [
     [
      0,
-     "rear-1"
+     "halt"
     ],
     [
      0.1,
-     "rear-2"
-    ],
-    [
-     0.6,
      "rear-1"
     ],
     [
-     0.72,
-     "halt"
+     0.76,
+     "rear-2"
     ]
    ],
+   "hoof": {
+    "halt-1": [
+     -0.4416,
+     0.0593
+    ],
+    "rear-1": [
+     -0.4716,
+     0.0682
+    ],
+    "rear-2": [
+     -0.4025,
+     0.0683
+    ]
+   },
+   "maneKeys": 16,
+   "tailKeys": 8,
+   "tailBeats": 5,
+   "tailSwing": 3,
    "fly": 0.3,
    "land": [
     -1.05,
