@@ -97,9 +97,22 @@ export interface StickNow {
 export const FIXED = 'fixed';
 
 /**
+ * THE FIXED STICK AT REST IS DRAWN AT HALF STRENGTH (the lead's ruling of Dec 5, 2026, 8:56 PM MT, on a sheet of
+ * the fixed stick at rest over a foe, where a foe under the knob was "a dark shape one can miss": "in the fixed
+ * mode, while NO finger is down, the whole stick (ring, its dark line, the inside, the knob and its rim) is
+ * drawn at half the plans strength; from the step a finger lands it is drawn at the plans strength, and at half
+ * again from the step the finger lifts; no easing. The floating stick is untouched").
+ * STAND-IN, A ROW OWED TO THE DATA (the same ruling: "The half is ONE named value in one place of your folder",
+ * "a row owed to the data, it goes into the sticks addendum with the rest"): the share of the plan's strength
+ * (BALANCE-feel.md l.274, l.275) each part is drawn at. To undo: 1.
+ */
+export const REST_STRENGTH = 0.5;
+
+/**
  * The stick as drawn now, or nothing (LR338). Floating: nothing until a finger is on it, then the ring where
  * the thumb landed (and where the chase has drawn it since). Fixed: the ring at rest at its place, the knob in
- * its middle, and the knob with the finger while one is on it.
+ * its middle, at `REST_STRENGTH` of the plan's strength; and at the plan's strength, the knob with the finger,
+ * while one is on it.
  * PICK (LR338 says when the ring appears and not when it goes): nothing is drawn while the ride takes no
  * steering (a hand, a pause, a menu), nor at rest in a window that is not a touch one. To undo: the first line.
  */
@@ -107,7 +120,11 @@ export function stickDrawn(now: StickNow): StickCircle[] {
   if (!now.riding) return [];
   if (now.middle !== null) return stickCircles(now.middle, now.finger, now.reachPx, now.pxPerPt);
   if (now.mode !== FIXED || !now.touch) return [];
-  return stickCircles(now.rest, null, now.reachPx, now.pxPerPt);
+  return stickCircles(now.rest, null, now.reachPx, now.pxPerPt).map((c) => ({
+    ...c,
+    ...(c.fill === undefined ? {} : { fill: { ...c.fill, alpha: c.fill.alpha * REST_STRENGTH } }),
+    ...(c.line === undefined ? {} : { line: { ...c.line, alpha: c.line.alpha * REST_STRENGTH } }),
+  }));
 }
 
 /**
