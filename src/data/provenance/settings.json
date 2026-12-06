@@ -8661,6 +8661,18 @@
     "source": "table",
     "tableLine": 256
   },
+  "lord_death_key_every_s": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 43,
+    "nameIsAPick": "PICK: the seconds from one key of a lord's death to the next, the time of the second of its six keys (game-plan/ENEMIES-lords.md l.43); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 161
+    },
+    "words": "play its six death keys at 0.00, 0.50, 1.00, 1.50, 2.00 and 2.50 s in"
+  },
   "lord_death_s": {
     "file": "game-plan/ENEMIES-lords.md",
     "line": 43,
@@ -8741,6 +8753,18 @@
     ],
     "source": "table",
     "tableLine": 281
+  },
+  "lord_gate_key_every_s": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 38,
+    "nameIsAPick": "PICK: the seconds from one key of a gate's break to the next, the time of the second of its three keys (game-plan/ENEMIES-lords.md l.38); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 160
+    },
+    "words": "Use the three per-gate keys below at 0.00, 0.85 and 1.70 s"
   },
   "lord_helper_clearance_L": {
     "file": "game-plan/ENEMIES-lords.md",
@@ -8919,6 +8943,30 @@
     "source": "table",
     "tableLine": 922
   },
+  "lord_open_guard_pct": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 45,
+    "nameIsAPick": "PICK: where an open recovery picks up toward guard, in hundredths of its duration (game-plan/ENEMIES-lords.md l.45); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 165
+    },
+    "words": "breathe through its second key at 55%, and pick up toward guard at 90%"
+  },
+  "lord_open_key_2_pct": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 45,
+    "nameIsAPick": "PICK: where the second key of an open recovery stands, in hundredths of its duration (game-plan/ENEMIES-lords.md l.45); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 164
+    },
+    "words": "breathe through its second key at 55%, and pick up toward guard at 90%"
+  },
   "lord_payout_levels": {
     "columns": {
       "What it changes": "A fight's one payment, in the rider's current level-ups (LR1). Helpers pay nothing."
@@ -8960,6 +9008,30 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "lord_recovery_key_2_pct": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 45,
+    "nameIsAPick": "PICK: where the second key of a plain recovery stands, in hundredths of its duration (game-plan/ENEMIES-lords.md l.45); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 162
+    },
+    "words": "For plain use keys at 0%, 50% and 90% of its duration"
+  },
+  "lord_recovery_key_3_pct": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 45,
+    "nameIsAPick": "PICK: where the third key of a plain recovery stands, in hundredths of its duration (game-plan/ENEMIES-lords.md l.45); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 163
+    },
+    "words": "For plain use keys at 0%, 50% and 90% of its duration"
   },
   "lord_wave_dmg_land_mult": {
     "also": [

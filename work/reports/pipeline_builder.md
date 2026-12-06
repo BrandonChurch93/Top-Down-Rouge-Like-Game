@@ -2,6 +2,27 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 3:02 AM MT: DV73, LOCAL, a child of DV72: six lines of the lords' plan that time a lord's keys, as settings (the mapper's row O1606); src/data/MANIFEST.json MOVES
+
+By the lead's mails of 2:52 AM (take a row while DV72 waits) and 2:55 AM MT ("YES, begin O1606's six names as settings, LOCAL, red first, a child of DV72, the bodies' builder told first; it rides no round before his yes and before I have read the row myself"). Not pushed. Not a hand-in.
+
+Before it (MEASURED by reading agent/phase2-map 24b2b0f9, work/OWED.md rev 142): no row of the data's was open under the lead's two conditions (O143, O819, O1074 not owed; O1254 my part on main; O1548 done; O445, O1448, O1606, O1308 wait on another or on the lead; O397 and O375 stay through the closing gate). The second thing asked, the 18 pictures of the mount's stages: no new row of src/data is needed, `tables.json` `mutations` names all 18 as `stages[]` (mailed to the sheets builder 2:56 AM; the stale note of pipeline/parts.mjs l.279 and row O454 went to the mapper).
+
+What it holds:
+- pipeline/settings.prose.tsv, six rows, each read from game-plan/ENEMIES-lords.md by the plan's own words, the other times of the sentence passed with `<any>`: `lord_gate_key_every_s` 0.85 (l.38), `lord_death_key_every_s` 0.50 (l.43), `lord_recovery_key_2_pct` 50, `lord_recovery_key_3_pct` 90, `lord_open_key_2_pct` 55, `lord_open_guard_pct` 90 (l.45). Kind number; no unit in the value (the name says it), as `tell_key_every_s` and `edge_contour_alpha_pct`.
+- PICK, six times, marked in each row's last column: the plan gives the six values no name in code marks; the names are the bodies' builder's working names (src/world/bodies/plan.ts l.35, `LINES_OF_PROSE`). His word of 2:59 AM MT (STATED): yes, "The six names stand as they read", his values agree.
+- tests/data/lord-key-lines.test.ts, 4 tests, each with a named limit of 60,000 ms: the names are read from the rows that cite the mapper's row and held to the asker's list (src/world/bodies/plan-lines.json, the lines of the lords' file); each stands in the data with the plan's file and line and its row; the keys of a gate and of a death stand one step apart from the first and end inside `lord_phase_break_s` and `lord_death_s`; a recovery's two keys rise and end under 100, plain and open from two sentences.
+- pipeline/README.md, one paragraph.
+
+MEASURED:
+- Red first: the test file 4 of 4 red on DV72 before a row stood (2:57 AM MT).
+- `npm run data`: 0 settings differ; node tests 220 passed, 0 failed; data set 95377c731f652d39a6bf7f155e70d2751fe211ea62d6a3bed3fdc7082145231a. data:check 0 (99 files), plan-values 0, touch-wordings 0, tsc 0.
+- Additive: settings 1,337 to 1,343, six added, none gone, none changed; views.json and text.json byte the same.
+- A list, niced, nothing beside it, 2:59:20 to 3:01:22 AM MT (tests/data, tests/tools, tests/world/bodies, engine-math, no-clock; not a whole run): 155 files, 153 passed, 2 red; 1,984 tests: 1,937 passed, 2 failed, 45 skipped. The reds: tests/data/word-overrides.test.ts (DV72's, by the lead's order, until the land view's binder fills {level}); tests/world/bodies/painter.test.ts l.398, "lord_gate_key_every_s is named by src/data now: move it to LINES_IN_DATA" (the bodies' builder's own alarm, as his test was written to do; his move of the six names cures it). tests/world/bodies/plan-names.test.ts passes.
+- Free disk 6.5 GB of 25.
+
+NOT DONE: no whole run (it is no hand-in). The bodies' move of the six names (his, on a tree that holds this row; he asks a pushed sha, which waits on the lead's word). His three other prose lines (crow_sweep_tell_keys, crow_sweep_strike_keys, crow_sweep_recovery_keys; game-plan/ENEMIES-behaviours.md l.119): not asked, not laid (my pick, told to the lead).
+
 ## Dec 6, 2026, 2:39 AM MT: DV72, a row of T51 over DV71: the words of the plan a ruling changed (pipeline/WORDS-OVERRIDES.tsv); the lock line names the level (src/data/MANIFEST.json MOVES)
 
 By the lead's mails of 2:12 AM (the finding B10 of the sixth reader: the lock line "Win the level before" reads as a sentence cut short; RULED: the line names the level) and 2:16 AM MT (my picks 5, 6, 7 stand; one stop more: the fit). Built over DV71 c973543a, local and not pushed until T50 is on main.

@@ -4039,6 +4039,12 @@
       "Land 8": 1
     }
   },
+  "lord_death_key_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
   "lord_death_s": {
     "kind": "number",
     "parsed": true,
@@ -4079,6 +4085,12 @@
     "parsed": true,
     "raw": "210",
     "value": 210
+  },
+  "lord_gate_key_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.85",
+    "value": 0.85
   },
   "lord_helper_clearance_L": {
     "kind": "number",
@@ -4205,6 +4217,18 @@
     "raw": "7",
     "value": 7
   },
+  "lord_open_guard_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
+  },
+  "lord_open_key_2_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "55",
+    "value": 55
+  },
   "lord_payout_levels": {
     "cell": "1.5, 1.0, 1.0",
     "kind": "number",
@@ -4224,6 +4248,18 @@
     "parsed": true,
     "raw": "3",
     "value": 3
+  },
+  "lord_recovery_key_2_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "50",
+    "value": 50
+  },
+  "lord_recovery_key_3_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
   },
   "lord_wave_dmg_land_mult": {
     "kind": "columns",
