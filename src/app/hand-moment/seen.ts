@@ -10,7 +10,20 @@ import type { Seen } from './index';
  * word that the controller is lost (the rules do not hold it); Pause and the window's freeze are the state's.
  */
 export function seenOf<C>(state: State, card: (card: HandCard, position: number) => C, lost = false): Seen<C> {
-  // A STAND-IN (RED FIRST): no hand is told. The build comes in the next rev.
-  void card;
-  return { hand: null, gateTick: state.run.gateTick, stopped: lost, hands: 0 };
+  const run = state.run;
+  const overlay = run.overlay;
+  return {
+    hand: overlay === null || overlay.kind !== 'hand' ? null : {
+      handNo: overlay.handNo,
+      op: overlay.op,
+      inputFrom: overlay.inputFrom,
+      cards: overlay.cards.map(card),
+      banishAsk: overlay.banishAsk,
+      // Exact-rules C1: a hand of fallbacks alone takes no Skip (src/sim/cards/index.ts, `skip`).
+      skips: overlay.cards.some((c) => c.item !== null),
+    },
+    gateTick: run.gateTick,
+    stopped: lost || run.pause !== null || run.frozen,
+    hands: state.xp.handQueue.length,
+  };
 }

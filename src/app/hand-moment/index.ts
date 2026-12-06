@@ -44,6 +44,7 @@
 // NO CHEST WAITS BEHIND AN OPEN HAND: what waits opens a touched chest first and then a hand
 // (src/sim/loop/sim.ts, `openRewards`; exact-rules F1, D8), and nothing is touched while a hand is open. So
 // what follows a hand is the ride or the next hand, and the player is told of no chest.
+import { ticksOf } from '../../sim/contract/index';
 import type { InputBody } from '../../sim/contract/index';
 
 /** The lengths the moment holds the rules by, in seconds, as the settings say them. GIVEN: none is read here. */
@@ -142,28 +143,217 @@ export type Moment<C> =
   /** `chosen` is null for a Skip. The ride goes on at its end. */
   | { name: 'choice'; step: number; steps: number; cards: readonly C[]; by: Cause; chosen: number | null };
 
-// A STAND-IN (RED FIRST): the door as its tests name it, with empty answers. The build comes in the next rev.
+const HAND_BODIES: readonly string[] = ['pick', 'reroll', 'skip', 'hold', 'banish', 'confirm', 'cancel'];
+const STICK_BODIES: readonly string[] = ['steer', 'face'];
+const PAUSE_PRESSES: readonly string[] = ['pause', 'resume'];
+const OUT_OF_SIGHT: readonly string[] = ['background', 'focusLost'];
+const ofHand = (body: InputBody): boolean => HAND_BODIES.includes(body.type);
+const ofStick = (body: InputBody): boolean => STICK_BODIES.includes(body.type);
 
-export function holds(_data: MomentData, _reduceMotion: boolean): { entrance: number; choice: number; swap: number } {
-  return { entrance: 0, choice: 0, swap: 0 };
+function stepsOf(seconds: number, what: string): number {
+  if (!Number.isFinite(seconds) || seconds < 0) throw new Error(`The Level Up moment's length ${what} is no length: ${seconds}`);
+  return ticksOf(seconds);
 }
 
+interface Steps { entrance: number; choice: number; swap: number; settle: number; guard: number }
+
+function stepsFor(data: MomentData, reduceMotion: boolean): Steps {
+  // PICK P6 (game-plan/GAME-PLAN-settings.md l.18: "Every setting takes effect immediately without restarting
+  // a run"; kit/addenda/037, rule 10, names the two lengths and not what a switch moved in mid entrance does):
+  // the length is read as Reduce Motion stands on each step, so the player keeps no word of it.
+  const calm = stepsOf(data.reduceMotionInputOpensS, 'level_up_reduce_motion_input_opens_s');
+  const whole = stepsOf(data.inputOpensS, 'level_up_input_opens_s');
+  return {
+    entrance: reduceMotion ? calm : whole,
+    choice: stepsOf(data.choiceS, 'level_up_choice_s'),
+    swap: stepsOf(data.chainSwapS, 'level_up_chain_swap_s'),
+    settle: stepsOf(data.chainInputOpensS, 'level_up_chain_input_opens_s'),
+    guard: stepsOf(data.guardS, 'card_input_delay_s'),
+  };
+}
+
+/** The steps a part holds from its first frame to the first press heard, by its own length. */
+const lengthOf = (part: 'entrance' | 'swap', steps: Steps): number => (part === 'entrance' ? steps.entrance : steps.swap + steps.settle);
+
+/** The page steps a part holds the rules: its length less the guard, never under 0 (the ONE MAIL, line 2). */
+const heldOf = (length: number, steps: Steps): number => Math.max(0, length - steps.guard);
+
+/**
+ * How many page steps each part adds to the rules' own: the steps it holds them. A ride of n rules' steps with
+ * one entrance and one choice takes n + entrance + choice page steps; the film counts by it.
+ */
+export function holds(data: MomentData, reduceMotion: boolean): { entrance: number; choice: number; swap: number } {
+  const steps = stepsFor(data, reduceMotion);
+  return { entrance: heldOf(lengthOf('entrance', steps), steps), choice: steps.choice, swap: heldOf(lengthOf('swap', steps), steps) };
+}
+
+/** A ride begun: no hand is known. */
 export function start<C>(): Player<C> {
   return { part: 'none', hand: null, count: 0, cards: [], cause: null, kept: [] };
 }
 
-export function atRest<C>(_seen: Seen<C>): Player<C> {
-  return start();
+/** A ride restored into a hand: the hand at rest, with no entrance (rule 9). With no hand open it is `start()`. */
+export function atRest<C>(seen: Seen<C>): Player<C> {
+  if (seen.hand === null) return start();
+  return { ...start<C>(), part: 'rest', hand: { handNo: seen.hand.handNo, op: seen.hand.op }, cards: seen.hand.cards };
 }
 
-export function shown<C>(_player: Player<C>, _seen: Seen<C>, _reduceMotion: boolean, _data: MomentData): Moment<C> | null {
-  return null;
+/** The player as the state told makes it: a hand it does not know begins a part at its step 0. */
+function sync<C>(player: Player<C>, seen: Seen<C>): Player<C> {
+  const hand = seen.hand;
+  // A choice left by a state that moved under it takes its kept press with it: it was a press of that hand.
+  const kept = player.part === 'choice' ? player.kept.filter((body) => !ofHand(body)) : player.kept;
+  if (hand === null) return player.part === 'none' ? player : { ...start<C>(), kept };
+  const known = player.hand;
+  const now = { handNo: hand.handNo, op: hand.op };
+  if (known !== null && known.handNo === hand.handNo && known.op === hand.op) return player;
+  const sent = player.part === 'rest' ? player.cause : null;
+  if (known !== null && known.handNo !== hand.handNo && sent !== null && (sent.by === 'pick' || sent.by === 'skip')) {
+    // A chain: the pick was sent at once and the next hand stands with no live step between (rule 13).
+    return { part: 'swap', hand: now, count: 0, cards: player.cards, cause: sent, kept };
+  }
+  if (known !== null && known.handNo === hand.handNo) {
+    // The same hand drew anew: a Reroll or a refill. Where no press of this player made it, it is told as a Reroll.
+    const cause = sent !== null && (sent.by === 'reroll' || sent.by === 'confirm') ? sent : { by: 'reroll' as const, chosen: null };
+    return { part: 'swap', hand: now, count: 0, cards: player.cards, cause, kept };
+  }
+  // PICK P2 (kit/addenda/037, rule 13, speaks of hands that wait as a choice is made; no line says what a hand
+  // does that the choice itself brings, a Skip's XP reaching the next level, exact-rules C5): it was not known
+  // as the choice began, the choice played whole and its dim lifted, so the new hand plays the entrance whole.
+  return { part: 'entrance', hand: now, count: 0, cards: [], cause: null, kept };
 }
 
-export function asked<C>(player: Player<C>, told: Told<C>, _data: MomentData): Answer<C> {
-  return { player, hold: false, send: [...told.bodies], open: false };
+/** The moment a frame draws, read AFTER the page step's rules' step (or its hold): null where no hand is open. */
+export function shown<C>(player: Player<C>, seen: Seen<C>, reduceMotion: boolean, data: MomentData): Moment<C> | null {
+  const p = sync(player, seen);
+  const steps = stepsFor(data, reduceMotion);
+  switch (p.part) {
+    case 'none':
+      return null;
+    case 'rest':
+      return { name: 'rest' };
+    case 'entrance':
+      return p.count < steps.entrance ? { name: 'entrance', step: p.count, steps: steps.entrance } : { name: 'rest' };
+    case 'swap': {
+      const cause = p.cause ?? { by: 'reroll' as const, chosen: null };
+      if (p.count < steps.swap) return { name: 'swap', step: p.count, steps: steps.swap, cards: p.cards, by: cause.by, chosen: cause.chosen };
+      return p.count < steps.swap + steps.settle ? { name: 'settle', step: p.count - steps.swap, steps: steps.settle } : { name: 'rest' };
+    }
+    case 'choice': {
+      const cause = p.cause ?? { by: 'pick' as const, chosen: null };
+      return { name: 'choice', step: p.count, steps: steps.choice, cards: p.cards, by: cause.by, chosen: cause.chosen };
+    }
+  }
 }
 
-export function shareOf(_step: number, _from: number, _steps: number): number {
-  return 0;
+const rested = <C>(hand: SeenHand<C>, cause: Player<C>['cause']): Player<C> =>
+  ({ part: 'rest', hand: { handNo: hand.handNo, op: hand.op }, count: 0, cards: hand.cards, cause, kept: [] });
+
+/** The hand at rest with its gate open: what a press does. */
+function pressed<C>(p: Player<C>, hand: SeenHand<C>, told: Told<C>, steps: Steps, open: boolean): Answer<C> {
+  const out: InputBody[] = [...p.kept];
+  let cause: Player<C>['cause'] = null;
+  let taken = false;
+  for (const [at, body] of told.bodies.entries()) {
+    if (!ofHand(body)) { out.push(body); continue; }
+    if (!open) continue;
+    // PICK P4 (exact-rules B5: "needs release plus a new press"; no line says what two presses of one page
+    // step do): on a live ride the first press of the hand in a page step is heard and the rest of that step
+    // dropped, so a press is never read against cards an earlier press of the same step changed.
+    if (taken && !told.stored) continue;
+    const first = !taken;
+    taken = true;
+    const picks = body.type === 'pick' && Number.isInteger(body.position) && body.position >= 0 && body.position < hand.cards.length;
+    // PICK P1 (kit/addenda/037, rule 12, speaks of "the chosen card"; no line says what a Skip plays): the
+    // choice, with no chosen card: the cards fall away and the ride goes on at the same length.
+    const closes = hand.banishAsk === null && (picks || (body.type === 'skip' && hand.skips));
+    if (closes && first) {
+      const made = { by: body.type as Cause, chosen: body.type === 'pick' ? body.position : null };
+      const rest = told.bodies.slice(at + 1);
+      if (told.seen.hands > 0) {
+        // A chain (the ONE MAIL, line 4): the pick is sent at once and the swap is drawn from the cards kept.
+        out.push(body);
+        cause = made;
+        continue;
+      }
+      // PICK P3 (the apps builder's line (b): "page out of sight in choice's hold: count stands, Pause laid
+      // after the pick"; exact-rules I6: "save and pause live play every time"): the press goes at once with
+      // what took the page out of sight behind it, and no choice plays.
+      const leaves = [...told.bodies.slice(0, at), ...rest].some((b) => OUT_OF_SIGHT.includes(b.type));
+      if (steps.choice > 0 && !leaves) {
+        // The choice (rule 12; the ONE MAIL, line 3): the rules are held BEFORE the pick, since a step of the
+        // rules takes its inputs and then runs a world tick in the same call where the gate is open.
+        const heard = told.stored ? rest : rest.filter((b) => !ofHand(b) && !PAUSE_PRESSES.includes(b.type));
+        return {
+          player: { part: 'choice', hand: { handNo: hand.handNo, op: hand.op }, count: 0, cards: hand.cards, cause: made, kept: [...out, body, ...heard] },
+          hold: true, send: [], open,
+        };
+      }
+      out.push(body);
+      continue;
+    }
+    out.push(body);
+    if (hand.banishAsk === null && body.type === 'reroll') cause = { by: 'reroll', chosen: null };
+    if (hand.banishAsk !== null && body.type === 'confirm') cause = { by: 'confirm', chosen: hand.banishAsk };
+  }
+  return { player: rested(hand, cause), hold: false, send: out, open };
+}
+
+/**
+ * One page step asked BEFORE its rules' step: hold or not, and the bodies to send now. Where it answers hold
+ * the app calls no step of the rules; where not, it calls one with `send`. A body told is told once.
+ */
+export function asked<C>(player: Player<C>, told: Told<C>, data: MomentData): Answer<C> {
+  const p = sync(player, told.seen);
+  const seen = told.seen;
+  const hand = seen.hand;
+  if (p.part === 'none' || hand === null) return { player: { ...p, kept: [] }, hold: false, send: [...p.kept, ...told.bodies], open: false };
+  const steps = stepsFor(data, told.reduceMotion);
+  const heard = told.stored ? [...told.bodies] : told.bodies.filter((body) => !ofHand(body));
+  // Pause, a lost controller or the freeze stands: the count stands and the rules are not held (rule 9). No
+  // press of the hand is heard; a kept press of a choice stays kept.
+  if (seen.stopped) {
+    if (p.part === 'choice') return { player: p, hold: false, send: heard, open: false };
+    const stands = p.part === 'rest' ? rested(hand, null) : { ...p, kept: [] };
+    return { player: stands, hold: false, send: [...p.kept, ...heard], open: false };
+  }
+  const guardDone = seen.gateTick >= hand.inputFrom;
+  if (p.part === 'choice') {
+    const step = p.count + 1;
+    // No other press is taken meanwhile (rule 12; the ONE MAIL, line 7: nothing is taken in the choice's hold).
+    const others = told.stored ? heard : heard.filter((body) => !PAUSE_PRESSES.includes(body.type));
+    const leaves = !told.stored && others.some((body) => OUT_OF_SIGHT.includes(body.type));
+    // PICK P3, as above: the page gone out of sight ends the moment there, the pick first and the Pause after.
+    if (leaves || step >= steps.choice) return { player: rested(hand, null), hold: false, send: [...p.kept, ...others], open: false };
+    if (told.stored) return { player: { ...p, count: step, kept: [...p.kept, ...others] }, hold: true, send: [], open: false };
+    // A body that is no press and no stick (the window, an option, the freeze) goes through at once: the hand
+    // is still open in the rules, so their step moves nothing of the field.
+    const through = others.filter((body) => !ofStick(body));
+    const kept = [...p.kept, ...others.filter(ofStick)];
+    return { player: { ...p, count: step, kept }, hold: through.length === 0, send: through, open: false };
+  }
+  if (p.part === 'entrance' || p.part === 'swap') {
+    const length = lengthOf(p.part, steps);
+    const step = p.count + 1;
+    // PICK P5 (rule 9: "no stored ride moves by it"; the ONE MAIL, line 6: a stored ride's rider presses no
+    // sooner than `inputFrom`, so its moment plays whole): nothing of a stored ride is dropped, so a press it
+    // holds before the app's count is reached cuts the wait and is sent, and the rules say what it does.
+    const cut = told.stored && told.bodies.some(ofHand);
+    if ((step >= length && guardDone) || cut) return pressed(p, hand, told, steps, guardDone || told.stored);
+    // The rules are held over the steps that bring them nothing but the stick; any other body goes through.
+    if (step <= heldOf(length, steps) && heard.every(ofStick)) return { player: { ...p, count: step, kept: [...p.kept, ...heard] }, hold: true, send: [], open: false };
+    return { player: { ...p, count: Math.min(step, length), kept: [] }, hold: false, send: [...p.kept, ...heard], open: false };
+  }
+  return pressed(p, hand, told, steps, guardDone || told.stored);
+}
+
+/**
+ * A part's share at a count: 0 before it begins, 1 from its end. A part of no length is whole from its first step.
+ * PICK P7 (kit/addenda/037, rule 11: "The easing between the three sizes is the apps builder's pick"; no line
+ * says how a share runs): evenly by the steps; an easing is laid over it by who draws.
+ */
+export function shareOf(step: number, from: number, steps: number): number {
+  if (step < from) return 0;
+  if (steps <= 0 || step >= from + steps) return 1;
+  return (step - from) / steps;
 }
