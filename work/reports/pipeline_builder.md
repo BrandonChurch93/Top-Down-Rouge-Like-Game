@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 12:13 PM MT: DV-T54a, THE WORDS READ BY HAND: every key of the text that no file of the game names has a row that is checked (146 of 146). No data moves. Over 93fd22f7, which stays the T53 sha.
+
+BY THE LEAD'S MAIL of 12:03 PM ("YOUR NEXT (the words read by hand ... into pipeline/words-unread.read.tsv, a list and no gate, red first, the data set not moving): YES. It is T54 unless I ask; 93fd22f7 stays your T53 sha.").
+
+WHAT STANDS: `pipeline/words-unread.read.tsv` (146 rows, heading `key kind file line words by note`); `pipeline/lib/readings.mjs` reads it with the words' own kinds (`WORD_KINDS`; the settings' kinds and rows are as they were); the section "Read by hand" at the end of `pipeline/words-unread.mjs`; `pipeline/tests/wordreadings.test.mjs` (5 node tests on made-up files and keys); a paragraph of `pipeline/README.md`. RED FIRST: the test before the reader's change, 0 passed at 12:06:40 PM (no export `WORD_KINDS`).
+
+ONE NEW SORT OF READING: `moment`. A key whose moment of the plan's composed screens the game does not carry stands on a file and words the file does NOT hold (`src/ui/layouts/CARRY.json` and the moment's name): the reading stands while no line of the file holds them, and the tool says "there", with the line, the day the moment is carried.
+
+THE COUNT, MEASURED by the tool on this head (12:12 PM): 813 keys; 255 whole in the code, 304 whole in a carried file, 108 by a pattern, 137 only through the data, 9 by no file. Of the 146 (137 + 9): 146 have a row, 146 rows stand.
+
+| What the reading found | Keys | Which |
+|---|---|---|
+| shown by the game, in a way the list does not see | 100 | 72 lore lines of the Bestiary (the view `bestiaryWords`, src/ui/binders/codex_bestiary.ts l.284); 13 tags of the relics' cards and 6 count lines of the weapons' rank cards (src/ui/card-lines.ts l.54, l.89); 6 names of the land rules of lands 3 to 8 (codex_bestiary.ts l.277); 3 featured events (src/ui/binders/land_view.ts l.35) |
+| its words shown under another key | 2 | `achievement.progress` (as `menu.achievements.progress`), `menu.achievements.reward` (the label and the prize's name apart) |
+| not shown, by the plan's own line | 9 | the 7 keys of the extra try by an ad (game-plan/STORES.md l.34: "Version 1.0 has no ad code"); `menu.settings.language.label` (text l.675: hidden in the English browser build); `card.count.longbow` (text l.805: kept for a later rank) |
+| its moment of the composed screens is not carried | 7 | Victory after a lord's first defeat: `run.result.land_open`, `run.result.mount_won` (victory_lord_unlocks); `run.result.look_won`, `run.result.achievement_moved` (victory_achievement_lines); a defeat in a lord's ring: `run.defeat.ring_heading_lord` (defeat_lord_ring; the game shows the lord's name with no phase); the land view: `menu.land.best_lord` (lord_level_best_bar), `menu.land.longest` (level_after_abandon) |
+| NOT BUILT | 28 | the mutation stage card: `card.mutation.stage` and the 18 stage lines (text l.981: "Each stage card shows the stage name and one line"; in no composed screen and no layout); `run.card.tool_dim_hold`, `_banish`, `_skip`; `run.card.hint_read_all` (addendum 038); `run.pause.stalled`; `menu.codex.hint_evolve`; `menu.codex.lands`; `menu.land.found_named`; `menu.common.close` |
+
+WHAT A PLAYER WOULD MEET (none in the first ten minutes, by my reading: STATED, no ride was run): a level won from a lord says nothing of the land it opens, the look won or the achievement that moved (the mount's reveal alone is carried); a defeat in a lord's ring names no phase; a dimmed Hold, Banish or Skip that still has a charge says no why; a mutation's card names the stage and never says what it does; a level's found weapon, once revealed, is not named on the land view; a body's page of the Bestiary names no land. Each is a row for its owner; the list orders nothing.
+
+WHAT THE READING IS NOT: "shown" is a reading of the code's line, not a look at a screen: no ride and no page check was run. Two rows say NOT READ of another seat's T53 head (`run.card.hint_read_all`, `run.pause.stalled`): on main 7e5612b0 no file names either. Whether `menu.codex.hint_evolve` is owed is the planner's word: the carried layouts are the plan's own composed files and they draw the form's name and recipe in that place.
+
+MEASURED, alone (nothing beside any run), 12:10 to 12:12 PM: `npm run data` 0 (259 node tests pass, 0 fail; 0 settings differ; data set 133022e5c3c785c4268157044180b2667a52f00a4d95a51affffc7837d3a38de, unchanged); data:check 0; plan-values 0; tsc 0; tests/data + engine-math + no-clock 80 files, 375 passed, 0 failed, 0 skipped; build 0. The settings' list by the changed reader: 132 of 132 rows stand, as before. NOT RUN: whole npm test; the page check; any ride.
+
+PICKS: 0 new. Every line number of the file was found by the words of its line (a scratch script), none typed.
+
 ## Dec 6, 2026, 11:59 AM MT: DV-T53m, THE FOUR SETTINGS OF ADDENDUM 044 (the Level Up paint keeps time), RED FIRST: two new, two of 037 set anew; THE DATA SET MOVES to 133022e5
 
 src/data/MANIFEST.json MOVED. Data set 133022e5c3c785c4268157044180b2667a52f00a4d95a51affffc7837d3a38de (before: 24c5e931…a6fe). Settings 1,355 (were 1,353); strings 813, unmoved. This sha replaces 36c2dbd8 as my one T53 sha (it holds it whole).
