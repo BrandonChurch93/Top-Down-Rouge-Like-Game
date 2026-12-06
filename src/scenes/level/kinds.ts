@@ -914,6 +914,8 @@ export const WEAPON_SHAPE_PHASES = ['tell', 'armed', 'live'] as const satisfies 
  *   read. A need of the weapons' rules, asked of the lead on Dec 5, 2026.
  */
 export const CHARGE_LOOK = 'unbroken_charge';
+/** The Knight's Lance: the look of its shapes, the weapon's id (src/sim/weapons/knight_lance.ts). */
+export const LANCE_LOOK = 'knight_lance';
 export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
 export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
 export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
@@ -1331,6 +1333,30 @@ export function isShapeUnderTheKnight(look: string, shape: string | undefined): 
   for (const [l, s] of SHAPES_UNDER_THE_KNIGHT) if (l === look && s === shape) return true;
   return false;
 }
+
+/**
+ * THE QUIET MARK OF HIS FACING (Brandon's word of Dec 5, 2026, 9:31 PM MT: "I have no way to know where my
+ * attack is coming from"; the lead's order of 10:01 PM MT, (c): "THE QUIET MARK: the marks painter builds the
+ * painter of the blade (clear of his picture, the tone of his contact shadow, still, under every body and
+ * danger mark; addendum 036) ... you lay it from the rules told facing"; ruled at 10:08 PM MT: "one item,
+ * kind warning, look facing, the knights shown place, the angle of rider.dir, his radius; under the first
+ * danger mark and every body; one switch FACING_MARK: YES").
+ * ONE item of the kind `warning` and the look FACING_MARK_LOOK, the form '': x, y the knight's shown place
+ * of that picture, `angle` the way his forward weapons go in radians (aim.ts: 0 to the right, a quarter turn
+ * down the screen), `size` his radius, the id FACING_MARK_ID, no flag, and nothing else. It is listed over
+ * the floor and what lies flat on it as a foot, and before the first danger mark, every warning of another
+ * look and everything that stands or lies loose (model.ts, list). A body's contact shadow is painted inside
+ * the body's own item, so the mark lies under those shadows.
+ * Listed ONLY where a painter of that very look answers (the marks' painter registers it by its own look):
+ * with none the picture is as it was, and no stand-in is drawn for it. As the roar's gust (roar-gust.ts) it
+ * is the scene's own item of the row `warning` and no look of WARNING_LOOKS: it is no danger mark, has no
+ * card, is never listed a second time as a line, and nothing of the dim, the cut or the cover reads it (each
+ * reads the kind `hazard`).
+ * FACING_MARK is the one switch: false lists none. To undo: false.
+ */
+export const FACING_MARK = true;
+export const FACING_MARK_LOOK = 'facing';
+export const FACING_MARK_ID = 0;
 
 /**
  * The most opacity the ground looks are drawn at, all of them together (kit/REQUESTS.md R70, the lead's

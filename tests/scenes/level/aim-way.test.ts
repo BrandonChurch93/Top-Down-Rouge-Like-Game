@@ -1,0 +1,318 @@
+// THE WAY THE KNIGHT'S FORWARD WEAPONS GO, in the scene (Brandon's word of Dec 5, 2026, 9:31 PM MT: "The
+// character can only face left and right, and so many moves just come out in front of you. So I have no way
+// to know where my attack is coming from"; the lead's order of 10:01 PM MT, (a), (b) and (c), and its ruling
+// of 10:10 PM MT: "State tells it as rider.dir, a Vec of length 1, the last direction ridden, kept at a
+// standstill, (1, 0) at a runs start"; game-plan/GAME-PLAN-systems.md l.92).
+//  (a) the Lance's beam is listed under the knight and over every enemy, whichever way it lies;
+//  (b) the places of the model that knew two sides read a direction of any angle: the sense a sweep turns
+//      in, the flash of the Charge's block, a blow and a hit that have no way of their own;
+//  (c) the quiet mark of his facing: one item, laid from the direction the state tells.
+// The state is the scene's demo state with shapes laid by hand. A direction is a pair of length 1 made of
+// 0, 1 and the root of a half: no number of the game. No number of the game is typed.
+import { afterEach, describe, expect, it } from 'vitest';
+import { atan2 } from '../../../src/core/math';
+import { settingNumber } from '../../../src/data/index';
+import { ticksOf } from '../../../src/sim/contract/index';
+import type { AnyShape, SimEvent, State, Vec, WeaponShape } from '../../../src/sim/contract/index';
+import { AIM_FROM_THE_PRIVATE_PAIR, aimAngle, aimWay, angleOfWay } from '../../../src/scenes/level/aim';
+import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import {
+  CHARGE_BLOCK, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, DAMAGE_CLASSES, FACING_MARK, FACING_MARK_LOOK, SHAPES_UNDER_THE_KNIGHT, isKnight,
+  isShapeUnderTheKnight, riderRadius,
+} from '../../../src/scenes/level/kinds';
+import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { ANY, register, unregister } from '../../../src/world/index';
+import type { WorldPainter } from '../../../src/contracts/world';
+import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+
+/** A made-up run that reads no file: the machine's time for it (the lead's rule of Dec 4, 2026, 1:22 AM MT). No number of the game. */
+const AIM_TEST_MS = 60_000;
+/** Places a picture is asked at between two ticks: no number of the game. */
+const ALPHAS = [0, 0.5, 1] as const;
+const R = riderRadius();
+/** The Lance's look: its id among the weapons (src/sim/weapons/knight_lance.ts). A name, no number. */
+const LANCE = 'knight_lance';
+const H = Math.SQRT1_2;
+/** The ways he rides: along the field's width, up, down, and the four aslant. Each of length 1. */
+const WAYS: readonly (readonly [name: string, way: Vec])[] = [
+  ['right', { x: 1, y: 0 }], ['left', { x: -1, y: 0 }], ['up', { x: 0, y: -1 }], ['down', { x: 0, y: 1 }],
+  ['up and right', { x: H, y: -H }], ['up and left', { x: -H, y: -H }], ['down and right', { x: H, y: H }], ['down and left', { x: -H, y: H }],
+];
+/** The ways that are not along the field's width: what two sides could not say. */
+const NOT_LEVEL = WAYS.filter(([, w]) => w.y !== 0);
+/** What the beam lies over: every body and the marks a body carries. */
+const UNDER_IT: readonly ItemKind[] = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'swing', 'health'];
+
+type Told = 'word' | 'pair' | 'both';
+/** The state told a direction as the rules tell it: by State's word, by the rider's private pair, or by both. His picture's side follows as the rider's step sets it. */
+function ride(state: State, way: Vec, how: Told = 'both'): void {
+  const r = state.rider as State['rider'] & { dir?: Vec };
+  if (how !== 'pair') r.dir = { ...way }; else delete r.dir;
+  if (how !== 'word') { r.own['dirX'] = way.x; r.own['dirY'] = way.y; } else { delete r.own['dirX']; delete r.own['dirY']; }
+  if (way.x !== 0) r.facing = way.x > 0 ? 1 : -1;
+  delete r.faceTold;
+}
+
+function laid(state: State, id: number, weapon: string, shape: AnyShape, phase: WeaponShape['phase'] = 'live'): void {
+  const tick = state.clock.tick;
+  state.shapes.push({ id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase, shape });
+}
+
+function begin(name: (typeof PHASE_1_WINDOWS)[number] = PHASE_1_WINDOWS[0]): { state: State; model: SceneModel; events: SimEvent[] } {
+  const dev = demoScene(aspectOf(name));
+  dev.state.shapes = [];
+  return { state: dev.state, model: new SceneModel(), events: dev.events };
+}
+
+const knightAt = (list: readonly DrawItem[]): number => list.findIndex(isKnight);
+const shapeAt = (list: readonly DrawItem[], id: number): number => list.findIndex((it) => it.kind === 'shape' && it.id === id);
+const marks = (list: readonly DrawItem[]): DrawItem[] => list.filter((it) => it.kind === 'warning' && it.look === FACING_MARK_LOOK);
+
+const painted: [kind: 'warning', look: string, form: string][] = [];
+/** A painter of a test's own for the quiet mark: the model lists the mark only where one of that very look answers. */
+function paintTheMark(): void {
+  const nothing: WorldPainter = () => undefined;
+  register('warning', FACING_MARK_LOOK, '', nothing);
+  painted.push(['warning', FACING_MARK_LOOK, '']);
+}
+afterEach(() => { for (const p of painted.splice(0)) unregister(...p); });
+
+describe('the direction the knight\'s forward weapons take, as the scene reads it (aim.ts)', () => {
+  it('reads State\'s word, the rider\'s private pair, and both; a side the player tells stands over them; with none, the side his picture shows', () => {
+    for (const [name, way] of WAYS) {
+      for (const how of ['word', 'pair', 'both'] as const) {
+        const { state } = begin();
+        ride(state, way, how);
+        expect(aimWay(state), `${name}, told by ${how}`).toEqual(way);
+        expect(aimAngle(state), `${name}, told by ${how}`).toBe(way.y === 0 ? (way.x > 0 ? 0 : Math.PI) : atan2(way.y, way.x));
+        // The player tells a side (R101): that side, whatever was ridden.
+        for (const side of [1, -1] as const) {
+          state.rider.faceTold = side;
+          state.rider.facing = side;
+          expect(aimWay(state), `${name}, the side ${side} told`).toEqual({ x: side, y: 0 });
+        }
+      }
+    }
+    // A state that tells no direction (no rider's step made it): the side.
+    for (const side of [1, -1] as const) {
+      const { state } = begin();
+      ride(state, { x: side, y: 0 });
+      delete (state.rider as { dir?: Vec }).dir;
+      delete state.rider.own['dirX'];
+      delete state.rider.own['dirY'];
+      expect(aimWay(state)).toEqual({ x: side, y: 0 });
+      expect(aimAngle(state)).toBe(side > 0 ? 0 : Math.PI);
+    }
+  }, AIM_TEST_MS);
+
+  it('where the word and the private pair differ (the write does not stand yet), the pair is read while the switch says so', () => {
+    const { state } = begin();
+    const [, up] = NOT_LEVEL[0]!;
+    ride(state, up, 'pair');
+    (state.rider as State['rider'] & { dir?: Vec }).dir = { x: 1, y: 0 };
+    expect(aimWay(state)).toEqual(AIM_FROM_THE_PRIVATE_PAIR ? up : { x: 1, y: 0 });
+  }, AIM_TEST_MS);
+});
+
+describe('(a) the Lance\'s beam is listed under the knight, whichever way it lies', () => {
+  const ID = { lance: 1, tell: 2, charge: 3, other: 4 } as const;
+  const UNDER_HIM = [ID.lance, ID.tell, ID.charge] as const;
+
+  function held(list: DrawItem[], where: string): void {
+    const knight = knightAt(list);
+    expect(knight, where).toBeGreaterThanOrEqual(0);
+    for (const kind of ['enemy', 'health'] as const) expect(list.some((it) => it.kind === kind), `${where}: ${kind}`).toBe(true);
+    expect(list.filter((it) => it.kind === 'shape').map((it) => it.id).sort(), where).toEqual(Object.values(ID).sort());
+    for (const id of UNDER_HIM) {
+      const at = shapeAt(list, id);
+      expect(at, `${where}: shape ${id} under the knight`).toBeLessThan(knight);
+      for (const kind of UNDER_IT) for (const it of list.filter((i) => i.kind === kind)) {
+        // The striking part of a body that winds up is laid over the knight (model.ts): it is no body under him.
+        if (it.windPart === true) continue;
+        expect(list.indexOf(it), `${where}: shape ${id} over ${kind} ${it.id}`).toBeLessThan(at);
+      }
+    }
+    // RED CONTROL: a capsule of another weapon stays over the knight.
+    expect(shapeAt(list, ID.other), `${where}: another weapon's capsule over the knight`).toBeGreaterThan(knight);
+  }
+
+  it('names the Lance\'s capsule and the Charge\'s capsule in the row, and not their circles', () => {
+    expect(isShapeUnderTheKnight(LANCE, 'capsule')).toBe(true);
+    expect(isShapeUnderTheKnight(CHARGE_LOOK, 'capsule')).toBe(true);
+    expect(SHAPES_UNDER_THE_KNIGHT.filter(([look]) => look === LANCE || look === CHARGE_LOOK).map(([look, shape]) => `${look} ${shape}`).sort()).toEqual([`${LANCE} capsule`, `${CHARGE_LOOK} capsule`].sort());
+    // The Sunder's burst at the line's far end and the Charge's wave are no beam through his picture.
+    expect(isShapeUnderTheKnight(LANCE, 'circle')).toBe(false);
+    expect(isShapeUnderTheKnight(CHARGE_LOOK, 'circle')).toBe(false);
+    expect(isShapeUnderTheKnight(CHARGE_LOOK, CHARGE_SHIELD_SHAPE)).toBe(false);
+  }, AIM_TEST_MS);
+
+  it('lists the beam LIVE and KEPT under the knight and over every enemy and its marks, riding every way, in every window of Phase 1', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      for (const [wayName, way] of WAYS) {
+        const { state, model, events } = begin(name);
+        ride(state, way);
+        const { x, y } = state.rider.pos;
+        // The lane as the rules lay it: from his place on the ground, along the way he rides.
+        const lane: AnyShape = { kind: 'capsule', x0: x, y0: y, x1: x + way.x * R * 4, y1: y + way.y * R * 4, r: R / 2 };
+        laid(state, ID.lance, LANCE, lane);
+        laid(state, ID.tell, LANCE, lane, 'tell');
+        laid(state, ID.charge, CHARGE_LOOK, lane);
+        laid(state, ID.other, state.meta.start.loadout.starter === LANCE ? 'longbow' : state.meta.start.loadout.starter, lane);
+        model.tick(state, events);
+        for (const alpha of ALPHAS) held(copy(model.list(state, alpha)), `${name}, riding ${wayName}, live, alpha ${alpha}`);
+        state.shapes = [];
+        state.clock.tick++;
+        state.run.gateTick++;
+        model.tick(state, []);
+        for (const alpha of ALPHAS) {
+          const list = copy(model.list(state, alpha));
+          const where = `${name}, riding ${wayName}, kept, alpha ${alpha}`;
+          // The Charge's armed capsule is not kept (kinds.ts, CHARGE_ARMED); every shape here is live or kept as its look has it.
+          for (const id of [ID.lance, ID.charge] as const) {
+            const at = shapeAt(list, id);
+            if (at < 0) continue;
+            expect(at, `${where}: shape ${id} under the knight`).toBeLessThan(knightAt(list));
+          }
+          expect(shapeAt(list, ID.lance), `${where}: the beam is kept on`).toBeGreaterThanOrEqual(0);
+        }
+      }
+    }
+  }, AIM_TEST_MS);
+});
+
+describe('(b) the places of the model that knew two sides read a direction of any angle', () => {
+  /** A sweep's half opening, and how far its middle lies to a side of the way he rides: shares of a turn, no number of the game. */
+  const HALF = Math.PI / 4;
+  const ASIDE = Math.PI / 3;
+
+  /** The sense the model gives a sector whose middle lies `turn` from the way he rides. */
+  function senseOf(way: Vec, turn: number): 1 | -1 {
+    const { state, model, events } = begin();
+    ride(state, way);
+    const { x, y } = state.rider.pos;
+    laid(state, 1, 'greatsword', { kind: 'sector', x, y, rInner: 0, rOuter: R * 3, dir: angleOfWay(way) + turn, halfAngle: HALF });
+    model.tick(state, events);
+    const live = copy(model.list(state, 0)).find((it) => it.kind === 'shape' && it.id === 1)!;
+    // Kept on after it left the rules' list, the sense is the one it had.
+    state.shapes = [];
+    state.clock.tick++;
+    state.run.gateTick++;
+    model.tick(state, []);
+    const kept = copy(model.list(state, 0)).find((it) => it.kind === 'shape' && it.id === 1);
+    if (kept) expect(kept.facing).toBe(live.facing);
+    return live.facing;
+  }
+
+  it('A SWEEP: a cut whose middle lies to one side of the way he rides turns one way, to the other side the other way, as riding to the right has it', () => {
+    const right = WAYS[0]![1];
+    const toOne = senseOf(right, ASIDE);
+    const toOther = senseOf(right, -ASIDE);
+    // RED CONTROL: riding to the right, the two sides turn two ways.
+    expect(toOne).not.toBe(toOther);
+    for (const [name, way] of WAYS) {
+      expect(senseOf(way, ASIDE), `riding ${name}, the cut to one side`).toBe(toOne);
+      expect(senseOf(way, -ASIDE), `riding ${name}, the cut to the other side`).toBe(toOther);
+    }
+  }, AIM_TEST_MS);
+
+  it('THE CHARGE\'S BLOCK: the flash\'s angle is the way he rides', () => {
+    for (const [name, way] of WAYS) {
+      const { state, model, events } = begin();
+      ride(state, way);
+      model.tick(state, events);
+      state.clock.tick++;
+      model.tick(state, [{ type: 'weaponFired', tick: state.clock.tick, slot: 1, weapon: CHARGE_LOOK, form: 'fusion', beat: CHARGE_BLOCK, pos: { ...state.rider.pos } }]);
+      const got = copy(model.list(state, 0)).filter((it) => it.kind === 'shape' && it.look === CHARGE_LOOK && it.shape === CHARGE_SHIELD_SHAPE);
+      expect(got.length, `riding ${name}`).toBe(1);
+      expect(got[0]!.state, `riding ${name}`).toBe(CHARGE_BLOCK);
+      expect(got[0]!.angle, `riding ${name}`).toBe(angleOfWay(way));
+    }
+  }, AIM_TEST_MS);
+
+  it('A BLOW THAT LANDED ON HIS OWN PLACE has the way he rides; A HIT NO BODY DEALT throws him against it', () => {
+    for (const [name, way] of WAYS) {
+      const { state, model, events } = begin();
+      ride(state, way);
+      model.tick(state, events);
+      state.clock.tick++;
+      const tick = state.clock.tick;
+      const body = state.enemies.find((e) => !e.gone)!;
+      model.tick(state, [
+        { type: 'enemyHit', tick, id: body.id, weapon: state.meta.start.loadout.starter, amount: 1, crit: false, pos: { ...state.rider.pos } },
+        { type: 'riderHit', tick, class: DAMAGE_CLASSES[0]!, raw: 1, taken: 1, attack: '', from: -1 },
+      ]);
+      const list = copy(model.list(state, 0));
+      const spark = list.find((it) => it.kind === 'spark' && it.x === state.rider.pos.x && it.y === state.rider.pos.y);
+      expect(spark, `riding ${name}: the spark`).toBeDefined();
+      expect(spark!.angle, `riding ${name}: the spark's way`).toBe(angleOfWay(way));
+      const knight = list[knightAt(list)]!;
+      expect(knight.hitAt, `riding ${name}`).toBe(tick);
+      expect(knight.angle, `riding ${name}: the hit's throw`).toBe(angleOfWay({ x: -way.x, y: -way.y }));
+    }
+  }, AIM_TEST_MS);
+});
+
+describe('(c) the quiet mark of his facing', () => {
+  it('is ONE item of kind warning and the look of its own, at the knight\'s shown place, its angle the way he rides, its size his radius; listed before the first danger mark and every body', () => {
+    expect(FACING_MARK).toBe(true);
+    paintTheMark();
+    for (const name of PHASE_1_WINDOWS) {
+      for (const [wayName, way] of WAYS) {
+        const { state, model, events } = begin(name);
+        ride(state, way);
+        model.tick(state, events);
+        for (const alpha of ALPHAS) {
+          const list = copy(model.list(state, alpha));
+          const where = `${name}, riding ${wayName}, alpha ${alpha}`;
+          const got = marks(list);
+          expect(got.length, where).toBe(1);
+          const mark = got[0]!;
+          const knight = list[knightAt(list)]!;
+          expect({ x: mark.x, y: mark.y, size: mark.size }, where).toEqual({ x: knight.x, y: knight.y, size: knight.size });
+          expect(mark.angle, where).toBe(angleOfWay(way));
+          expect({ id: mark.id, form: mark.form, facing: mark.facing, line: mark.line }, where).toEqual({ id: 0, form: '', facing: 1, line: undefined });
+          // Over the floor and what lies flat on it as a foot (a wall's foot, a barrier's foot, the shadow of
+          // a block that falls: each a solid with a form of its own); under every danger mark, every warning of
+          // another look and everything that stands or lies loose: a body, a solid, a prop, a ring, his own item.
+          const at = list.indexOf(mark);
+          for (const it of list) {
+            if (it === mark) continue;
+            const where2 = `${where}: ${it.kind} ${it.id} (${it.look}, ${it.form})`;
+            if (it.kind === 'ground') expect(list.indexOf(it), where2).toBeLessThan(at);
+            else if (it.kind === 'solid' && it.form !== '') continue;
+            else expect(list.indexOf(it), where2).toBeGreaterThan(at);
+          }
+          // The picture is a full one: danger marks and bodies stand in it.
+          for (const kind of ['hazard', 'enemy', 'rider'] as const) expect(list.some((i) => i.kind === kind), `${where}: ${kind}`).toBe(true);
+        }
+      }
+    }
+  }, AIM_TEST_MS);
+
+  it('stays with him at a standstill, and follows a side the player tells', () => {
+    paintTheMark();
+    const { state, model, events } = begin();
+    const [, up] = NOT_LEVEL[0]!;
+    ride(state, up);
+    state.rider.vel = { x: 0, y: 0 };
+    state.rider.prev = { ...state.rider.pos };
+    model.tick(state, events);
+    expect(marks(copy(model.list(state, 0)))[0]!.angle).toBe(angleOfWay(up));
+    state.rider.faceTold = -1;
+    state.rider.facing = -1;
+    expect(marks(copy(model.list(state, 0)))[0]!.angle).toBe(Math.PI);
+  }, AIM_TEST_MS);
+
+  it('RED CONTROL: is not listed where no painter of that very look answers', () => {
+    const { state, model, events } = begin();
+    ride(state, NOT_LEVEL[0]![1]);
+    model.tick(state, events);
+    expect(marks(copy(model.list(state, 0)))).toEqual([]);
+    // A painter of every look of the kind is not one of the mark's own.
+    const any: WorldPainter = () => undefined;
+    register('warning', ANY, ANY, any);
+    painted.push(['warning', ANY, ANY]);
+    expect(marks(copy(model.list(state, 0)))).toEqual([]);
+  }, AIM_TEST_MS);
+});
