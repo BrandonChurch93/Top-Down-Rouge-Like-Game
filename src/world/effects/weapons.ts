@@ -62,6 +62,10 @@ export interface ShapePainters {
   pyre(settings: SettingsOf): WorldPainter;
   /** The Rune Stones' stone in flight (stones.ts): it reads what is left of its shape itself. */
   stone(): WorldPainter;
+  /** The Cinder Hatchets' hatchet in flight (hatchets.ts): it reads what is left of its shape itself. */
+  hatchet(): WorldPainter;
+  /** The Rime Glaive in flight (glaive.ts): it reads what is left of its shape itself. */
+  glaive(): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -271,6 +275,15 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // a stone in flight, for as long as the rules list it: the stone lifted over the shadow that is its hit
     // (stones.ts). Not light, and not in the plan's list of what a danger mark holds down (l.1208).
     { look: 'rune_stones', painter: only('circle', of.stone()) },
+    // THE CINDER HATCHETS (game-plan/BALANCE-weapons.md l.379; the lead's ruling of Dec 6, 2026, 4:30 AM MT): a
+    // capsule a hatchet in flight, from where it was to where it is, for as long as the rules list it: the
+    // hatchet born at the saddle, its tongue and its sparks, over the shadow that is its hit (hatchets.ts). The
+    // evolved form's burst (a circle of one tick) is laid by no painter yet.
+    { look: 'cinder_hatchets', painter: only('capsule', of.hatchet()) },
+    // THE RIME GLAIVE (game-plan/BALANCE-weapons.md l.527; the lead's ruling of Dec 6, 2026, 4:30 AM MT): a circle
+    // the glaive in flight, out and back, over the shadow that is its hit; its trace out and its chips back where
+    // the scene tells its way (glaive.ts).
+    { look: 'rime_glaive', painter: only('circle', of.glaive()) },
     // THE UNBROKEN CHARGE (the fusion of the Lance and the Bulwark; the mapper's row O961; the lead's rulings of
     // Dec 5, 2026, 2:05 AM MT on the look's sheet): a capsule a thrust, THE LANCE'S OWN, untinted; a circle the
     // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.

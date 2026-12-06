@@ -1,0 +1,23 @@
+{
+ "made": "fx-keg/grit_axis.py; no take",
+ "from": "../fx-steel/pieces/grit.png",
+ "fromSha256": "ba1d5873828cdf27b0be1fde1bfd4d6d8d42306a2554197d2a48fec269e0ecc0",
+ "says": "the piece cut to its own paint (alpha over 0); on its paint of alpha 64 and over: the middle of that paint as shares of the cut piece, the way its longest axis lies (radians, clockwise on the screen from the right, its right half) and that axis's whole reach as a share of the cut piece's breadth",
+ "cutPx": [
+  392,
+  309
+ ],
+ "cutBox": [
+  439,
+  224,
+  831,
+  533
+ ],
+ "paintPx": 25050,
+ "mid": [
+  0.393641,
+  0.523119
+ ],
+ "rot": -0.688318,
+ "longOfWide": 1.185289
+}
