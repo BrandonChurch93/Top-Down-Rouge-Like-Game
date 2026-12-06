@@ -19,6 +19,13 @@
 //                    kept off the pillars' feet (courtyard.ts, pngBefore): the whole (...-before-whole) and the
 //                    bare field (...-before-bare), for the sheet of assets-src/floor-la1/proof_slabs.py. One
 //                    ride for the stills of both lays; the whole is drawn once more after them to the byte.
+//   --view data      without --crowd: the run is started at the data's own start of the field (the closer view);
+//                    absent, at the page's bed, the whole window by name. The stills' names say -at-data.
+//   --dense          THE BASE LAID DENSER, a dry look (courtyard.ts, pngDense): the same state drawn four times
+//                    more: the bare field as the game lays it (...-today-bare), the whole and the bare field
+//                    with the base tile laid at TILE_L times the data's start of the view (...-dense-whole,
+//                    -dense-bare), for the sheet of assets-src/floor-la1/proof_dense.py; then the whole once
+//                    more, which must be the still to the byte.
 // It packs assets-src/ into out/work/floors/assets/ first (never public/assets/). The stills go to
 // out/work/floors/courtyard/ (git ignores it), with FACTS.json: each file's sha256 and what it holds. For each
 // window: the level on its stand-ins (no pack), then through the door.
@@ -43,6 +50,8 @@ const CLOSER = a.crowd === 'closer';
 const wayAll = a.crowd ? JSON.parse(readFileSync(at(`tests/world/floors/dev/courtyard-crowd${CLOSER ? '-closer' : ''}.json`), 'utf8')) : null;
 /** The stills' word for the crowd's kind in a file's name. */
 const CROWD = CLOSER ? '-crowd-closer' : '-crowd';
+/** The stills' word for the start of the field asked by --view. */
+const AT = !a.crowd && typeof a.view === 'string' ? `-at-${a.view}` : '';
 const PACK_OUT = 'out/work/floors/assets';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/courtyard';
 const PAGE = '/tests/world/floors/dev/courtyard.html';
@@ -82,7 +91,7 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.courtyardDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the courtyard page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-    const started = await page.evaluate(([s, v]) => window.courtyardDev.startRun('computer', s, v), [seed, CLOSER ? 'data' : 'one']);
+    const started = await page.evaluate(([s, v]) => window.courtyardDev.startRun('computer', s, v), [seed, CLOSER || a.view === 'data' ? 'data' : 'one']);
     if (CLOSER && !started.closer) { failed = true; console.error(`courtyard still: ${name}: --crowd closer, but the data starts the field at the whole window (view ${started.view.zoom})`); }
     // The way as this window rides it: the ring the way names for the window where it names one (courtyard-ride.ts, wayIn).
     const way = wayAll && wayAll.rings && wayAll.rings[name] ? { ...wayAll, ring: wayAll.rings[name] } : wayAll;
@@ -105,7 +114,7 @@ try {
     if (before.counts.pictures || !after.counts.pictures) { failed = true; console.error(`courtyard still: ${name}: pictures before ${before.counts.pictures}, after ${after.counts.pictures}`); }
     for (const [kind, shot] of [['stand-ins', before], ['through the door', after]]) {
       const bytes = pngBytes(shot.url);
-      const file = `${OUT}/courtyard-${name}${way ? CROWD : ''}-${kind.replace(/ /g, '-')}.png`;
+      const file = `${OUT}/courtyard-${name}${way ? CROWD : AT}-${kind.replace(/ /g, '-')}.png`;
       writeFileSync(at(file), bytes);
       facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, crowd, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standInIds, door: kind === 'stand-ins' ? null : door, pillars: kind === 'stand-ins' ? null : after.pillars, sha256: createHash('sha256').update(bytes).digest('hex') });
       console.log(`courtyard still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, of them pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standInIds.join(' ')}${crowd ? `; about pillar ${crowd.pillar} within ${way.reachL} L: ${crowd.within} bodies (${crowd.left} left, ${crowd.right} right, ${crowd.over} lower on the screen, ${crowd.under} higher; the nearest ${crowd.nearestL.toFixed(2)} L), in view ${crowd.inView}` : ''}`);
@@ -135,6 +144,22 @@ try {
       const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
       if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after its parts is not the still (${again} against ${whole})`); }
       else console.log(`courtyard still: ${name}: the whole drawn again after its parts is the still to the byte`);
+    }
+    // The base laid denser, a dry look: the same state, the same alpha, through the same door.
+    if (a.dense) {
+      const id = way ? way.pillar : toward[0];
+      const tile = await page.evaluate(() => window.courtyardDev.tileL());
+      for (const [word, call, part] of [['today-bare', 'pngOf', 'bare'], ['dense-whole', 'pngDense', 'whole'], ['dense-bare', 'pngDense', 'bare']]) {
+        const bytes = pngBytes(await page.evaluate(([c, p, i]) => window.courtyardDev[c](0.5, p, i), [call, part, id]));
+        const file = `${OUT}/courtyard-${name}${way ? CROWD : AT}-${word}.png`;
+        writeFileSync(at(file), bytes);
+        facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, rider: { x: got.x, y: got.y }, view: got.view, zoom: started.view.zoom, tileL: tile, kind: `the base, a dry look: ${word}`, sha256: createHash('sha256').update(bytes).digest('hex') });
+        console.log(`courtyard still: ${file}  ${width}x${height}  "${word}" of tick ${got.tick}; the tile ${tile.today} L today, ${tile.dense} L laid denser`);
+      }
+      const again = createHash('sha256').update(pngBytes(await page.evaluate(() => window.courtyardDev.png(0.5)))).digest('hex');
+      const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
+      if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the denser lay is not the still (${again} against ${whole})`); }
+      else console.log(`courtyard still: ${name}: the whole drawn again after the denser lay is the still to the byte`);
     }
     console.log(`courtyard still: ${name}: pillars of the plan ${after.pillars.length}, of them in the field's window ${after.pillars.filter((p) => p.inField).length}; the door ${JSON.stringify(door)}`);
     if (errors.length) { failed = true; console.error(`courtyard still: errors of the page at ${name}: ${errors.join(' | ')}`); }
