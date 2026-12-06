@@ -19,11 +19,13 @@
 // inner end lies on the first one's side. The last test holds that as it stands. No case of this file's
 // cones of the game is one.
 import { describe, expect, it, vi } from 'vitest';
+import type { WorldSink } from '../../../src/contracts/world';
+import { cutSink, cutting, type Cutter } from '../../../src/world/marks/hole';
 import { fill, wedgeBuild, type Card, type Lay } from '../../../src/world/marks/index';
 import { paintNumbers } from '../../../src/world/marks/numbers';
-import { widths } from '../../../src/world/marks/paint';
+import { cardOf, paintDanger, widths } from '../../../src/world/marks/paint';
 import { READ_LIMIT_MS } from './limits';
-import { count, grid, lapOf, outside, recorder, SAME_END, sidesOf, type Part } from './raster';
+import { count, grid, item, lapOf, outside, recorder, SAME_END, sidesOf, type Part } from './raster';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
@@ -133,6 +135,60 @@ describe("a cone's fill: the parted pieces are the same paint", () => {
       expect(inside).toBeGreaterThan(1000);
     });
   }
+});
+
+// THROUGH A SINK THAT CUTS (a standing stone's hole, the walls: hole.ts, cutSink) a round piece is cut by angle
+// about its own middle, each piece on its own, so two that share an arc would be cut to different corners
+// along it (hole.test.ts, "the pieces of a cut where they meet", went red on the parted fill). There the
+// cone's own sector is laid whole, as before: THE JOIN'S SINGLE PIXELS ARE NOT CURED ON A CONE THAT IS CUT.
+describe("a cone's fill: whole where the sink cuts it", () => {
+  /** The test's own cutter: it meets a shape whose box holds its one place, and takes nothing. */
+  const at = (px: number, py: number): Cutter => ({
+    meets: (p) => {
+      const xs = p.filter((_, i) => i % 2 === 0);
+      const ys = p.filter((_, i) => i % 2 === 1);
+      return px >= Math.min(...xs) && px <= Math.max(...xs) && py >= Math.min(...ys) && py <= Math.max(...ys);
+    },
+    parts: (p) => [p],
+  });
+  const card = CONES['W2, a fan with a hole']!;
+  const own = (parts: Part[]): Part[] => parts.filter((p) => p.shape === 'sector' && Math.hypot(p.x - card.x, p.y - card.y) < SAME_END);
+
+  it('asked whole, the cone is one sector with its strips and corners, as before the parting', () => {
+    const { sink, parts } = recorder();
+    fill((shape, x, y, sx, sy, rot, p0, p1) => sink.add(shape, x, y, sx, sy, rot, 0xffffff, 1, p0, p1), card, under, true);
+    expect(own(parts)).toHaveLength(1);
+    expect(own(laid(card, under))).toHaveLength(3);
+    expect(parts.length).toBe(laid(card, under).length - 2);
+  });
+  it('a sink that cuts nothing is not cutting; one that cuts says so where its cutter reaches, and one laid on it remembers', () => {
+    const plain = recorder().sink;
+    const reach = card.r + under;
+    expect(cutting(plain, card.x, card.y, reach)).toBe(false);
+    const near = cutSink(plain, at(card.x + reach / 2, card.y), 0);
+    const far = cutSink(plain, at(card.x + reach * 3, card.y), 0);
+    expect(cutting(near, card.x, card.y, reach)).toBe(true);
+    expect(cutting(far, card.x, card.y, reach)).toBe(false);
+    expect(cutting(cutSink(near, at(card.x + reach * 3, card.y), 0), card.x, card.y, reach)).toBe(true);
+    // A reach that is no length: a sink that cuts says yes, one that does not says no.
+    expect(cutting(far, card.x, card.y, Number.NaN)).toBe(true);
+    expect(cutting(plain, card.x, card.y, Number.NaN)).toBe(false);
+  });
+  it('the painter lays a cone parted through a plain sink and through one that cuts far off, whole through one that cuts it', () => {
+    const it0 = item('hazard', { look: 'sector.Heavy', form: 'tell', t: 0.5, x: card.x, y: card.y, size: card.r, size2: card.hole, angle: card.dir, arc: card.half });
+    const washOf = (wrap: (s: WorldSink) => WorldSink): Part[] => {
+      const rec = recorder(POINT_L, 0);
+      const washes: Part[] = [];
+      const sink = rec.sink as { -readonly [K in keyof WorldSink]: WorldSink[K] };
+      sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
+      paintDanger(cardOf(it0), it0.t, false, wrap(sink));
+      return own(washes);
+    };
+    const reach = card.r + under;
+    expect(washOf((s) => s)).toHaveLength(3);
+    expect(washOf((s) => cutSink(s, at(card.x + reach * 3, card.y), 0))).toHaveLength(3);
+    expect(washOf((s) => cutSink(s, at(card.x, card.y), 0))).toHaveLength(1);
+  });
 });
 
 describe("a cone's fill: what is not asked", () => {

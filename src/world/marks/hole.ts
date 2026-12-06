@@ -609,9 +609,29 @@ export function holedSink(sink: WorldSink, hole: Hole, tol: number, lap = 0, mos
   return cutSink(sink, lessOf(sidesOf(hole)), tol, lap, most, bar);
 }
 
+/** What cuts the paint laid through a sink that cuts (`cutSink`): its own, and those of the sink it stands on. */
+const CUTTERS = new WeakMap<object, readonly Cutter[]>();
+/**
+ * Whether what is laid through this sink within `reach` of x, y is cut (`cutSink`, and its cutter meets
+ * the square about that place). A cone's fill is laid whole through such a one (shapes.ts, fill): a round
+ * piece is cut by angle about its own middle, each on its own, so two pieces that share an arc would be cut
+ * to different corners along it. A sink that cuts nothing so near lays the cone as a sink that cuts nothing
+ * does, number for number. A reach that is no length above 0: every sink that cuts says yes.
+ */
+export function cutting(sink: WorldSink, x: number, y: number, reach: number): boolean {
+  const by = CUTTERS.get(sink);
+  if (!by) return false;
+  if (!(reach > 0) || !Number.isFinite(reach) || !Number.isFinite(x) || !Number.isFinite(y)) return true;
+  const square: Poly = [x - reach, y - reach, x + reach, y - reach, x + reach, y + reach, x - reach, y + reach];
+  const least = reach * reach * 4 * NOTHING;
+  for (const c of by) if (c.meets(square, least)) return true;
+  return false;
+}
+
 /** A sink that lays every shape and every wash less what `cutter` takes, as `holedSink` does for a hole. */
 export function cutSink(sink: WorldSink, cutter: Cutter, tol: number, lap = 0, most = 0, bar = 0): WorldSink {
   const out = Object.create(sink) as { -readonly [K in keyof WorldSink]: WorldSink[K] };
+  CUTTERS.set(out, [cutter, ...(CUTTERS.get(sink) ?? [])]);
   out.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
     cut((s, px, py, psx, psy, prot, q0, q1) => sink.add(s, px, py, psx, psy, prot, colour, alpha, q0, q1), cutter, tol, shape, x, y, sx, sy, rot, p0, p1, alpha >= 1 ? lap : 0, most, bar);
   };

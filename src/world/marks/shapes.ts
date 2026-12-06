@@ -145,8 +145,12 @@ export function squareBand(lay: Lay, card: Extract<Card, { kind: 'lane' }>, g: n
   end(far, 1, Math.max(a, far), b);
 }
 
-/** The shape grown by `g`, in pieces that do not lie over one another. */
-export function fill(lay: Lay, card: Card, g: number): void {
+/**
+ * The shape grown by `g`, in pieces that do not lie over one another.
+ * `whole`: a cone's own sector is laid in one piece, not parted along its sides' strips: for a sink that
+ * cuts what is laid through it (hole.ts, cutting).
+ */
+export function fill(lay: Lay, card: Card, g: number, whole = false): void {
   if (card.kind === 'round') {
     const outer = card.r + g;
     if (outer <= 0) return;
@@ -178,9 +182,24 @@ export function fill(lay: Lay, card: Card, g: number): void {
     lay('annulus', card.x, card.y, outer, outer, 0, inner);
     return;
   }
-  lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
-  if (!(g > 0)) return;
+  if (!(g > 0)) {
+    lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
+    return;
+  }
   const from = build === 'band' ? card.hole : build === 'closing' ? closingFrom(card.half, g) : 0;
+  if (card.r > from && !whole) {
+    // PARTED where a side's strip begins and at the card's reach, so that the strip's box and its two round
+    // corners each share a whole side with one piece, end for end: no piece ends on the middle of another's
+    // side (tests/world/marks/fill-join.test.ts; the cause of single bare pixels along a side's join, as in
+    // sweep.ts, cure b). Every end is laid at its true share: a step of `share` would part the pieces from
+    // each other, and the innermost end from the round corner a side ends on the hole with.
+    if (from > 0) {
+      const low = Math.max(0, (card.hole - g) / from);
+      if (low < 1) lay('sector', card.x, card.y, from, from, card.dir, card.half, low);
+    }
+    lay('sector', card.x, card.y, card.r, card.r, card.dir, card.half, from / card.r);
+    lay('sector', card.x, card.y, outer, outer, card.dir, card.half, card.r / outer);
+  } else lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
   for (const side of [-1, 1] as const) {
     const e = card.dir + side * card.half;
     const ux = Math.cos(e);

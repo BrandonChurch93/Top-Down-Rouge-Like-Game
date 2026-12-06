@@ -15,7 +15,7 @@ import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
-import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
+import { allOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
@@ -45,6 +45,11 @@ function layer(sink: WorldSink, colour: number, alpha: number): Lay {
 function washLayer(sink: WorldSink, colour: number, alpha: number): Lay {
   if (!sink.wash) return layer(sink, colour, alpha);
   return (shape, x, y, sx, sy, rot, p0, p1) => sink.wash!(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+}
+
+/** Whether a cone's fill grown by `g` is cut by the sink it is laid through (hole.ts, cutting): it is then laid whole (shapes.ts, fill). */
+function cutsHere(sink: WorldSink, card: Card, g: number): boolean {
+  return card.kind === 'wedge' && cutting(sink, card.x, card.y, card.r + g);
 }
 
 /** The numbers of the paint for this picture: by the two settings the sink hands (kit/REQUESTS.md R30), or their starts. */
@@ -261,7 +266,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   const p = live ? 1 : t > 0 ? (t < 1 ? t : 1) : 0;
   // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
   const under = n.outsetL - w.dark - w.pale / 2;
-  fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
+  fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under, cutsHere(sink, card, under));
   // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
   if (shade) blockShade(card, shade, sink);
   front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth);
@@ -851,7 +856,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   const most = card.r + under;
   if (live) {
     // The strike: the whole footprint is filled.
-    fill(core, card, under);
+    fill(core, card, under, cutsHere(sink, card, under));
     return;
   }
   const hole = card.hole - under;
