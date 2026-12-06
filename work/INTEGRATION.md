@@ -1285,3 +1285,44 @@ The field zoom (the README's last section): `fieldZoomStart`, `fieldZoomChoices`
 
 PICKS new in this section: `events.ts`, `barrierEnded` an event and not the barrier kept in the list; `types.ts`, `BARRIER_ENDS` two words for an early end (`game-plan/boss-cards/LA1-borderland-keep.md` l.122); `state.ts`, `crowdInBase`'s rectangle is closed.
 
+
+## T49 handed in, and T50's first line: the scene's word `held` (`agent/contract-t50`; Dec 5, 2026, 3:14 PM MT)
+
+T49's ONE SHA, MEASURED: `agent/contract-t49` `35cd23093a178fa7da16fbd3c0ea55fcc4e3305d` (main `c2535c66` merged in; `src/data/MANIFEST.json` not moved). `npm test` whole, alone, in a tree of exactly that sha with node_modules by `npm ci`: 1:41:11 to 2:57:40 PM MT, exit 0; 1,384 files passed of 1,384; 22,539 tests: 22,416 passed, 0 failed, 6 expected fail, 102 skipped, 15 todo; 4,571.22 s. `npm run build` 2:57:49 to 2:58:13 PM MT, exit 0: 3,720 files, 133,501,735 bytes; outside addresses 0, the font's licence text aside (2 addresses, counted as the licence's). Taken by the lead at 3:01 PM MT. Its base is that sha, not the rides' head: no DV64 and no other builder's child of T49 rode in it.
+
+The start stays hashed (the lead's question of 1:35 PM MT, his yes of 2:00 PM MT; `kit/addenda/031`, rule 13): a ride that carries `ZOOM_NONE` and one that carries none, on data at `ZOOM_NONE`, are one ride but for the start they hold; MEASURED on the real modules, 9,000 calls (`tests/sim/integration/field-zoom-same.test.ts`).
+
+`LevelScene.held?(look, form): boolean` (`src/contracts/level-scene.ts`, the one line lent by name; the scene's words of 2:53 PM MT with its number of 3:08 PM MT, the lead's yes of 2:55 PM MT): whether the scene still holds a picture of a body of that look and form, said from its memory as of its last `tick()`; read by the caller that lets a fight's sheets go, after the scene's `tick()` and before its `draw()` of that tick; absent, the caller lets nothing go before the level's end. Held by `tests/sim/integration/level-scene-held.test.ts` (3 tests; red first by tsc, 8 lines): a scene without it is whole; asked by a look and a form it answers a flag, and a fight goes only where every look of it answers no; the sentence's eight bounds read from the file. STATED, not measured here: the scene's answer (`agent/scene-t50`), the caller (the sheets' door's).
+
+
+## T50: the four words of the player's settings on the scene (`agent/contract-t50`; Dec 5, 2026, 4:27 PM MT)
+
+Four optional lines of `LevelScene` (`src/contracts/level-scene.ts`, the one line lent by name; each in the scene's words, each red first by a test of `tests/sim/integration/`, the type's own line and the sentence beside it held):
+
+- `setDamageNumbers?(word: string | null)` (l.72): `game-plan/GAME-PLAN-settings.md` l.38, `damage_numbers` (`off`, `big_hits`, `all`). The scene's ask of 3:15 PM MT, the lead's yes of 3:13 PM MT. `level-scene-damage-numbers.test.ts`.
+- `setScreenShake?(pct: number | null)` (l.84): l.35, `screen_shake_pct`. That the whole is the setting's start is the scene's reading, marked in its file, not a PICK of the contract.
+- `setBrightness?(pct: number | null)` (l.93): l.34, `vfx_brightness_pct`; handed on by `PictureSink.brightnessPct` (`src/contracts/world.ts`, which stood already).
+- `setBlood?(on: boolean | null)` (l.101): l.33, `blood_effects`; handed on by `PictureSink.blood` (stood already). The three: the scene's ask of 3:42 PM MT, the lead's ruling of 3:17 PM MT. `level-scene-display-doors.test.ts`.
+
+One shape for the four: called once before the first picture and again at each change; null, or never called, is the setting's start; the word is the player's and stands through `reset()`; the caller is the screens' app with the stored setting; a scene that reads no such word leaves the line out, and its caller tells it through the optional call.
+
+MEASURED at `5039b984` (4:30 PM MT): `tsc --noEmit` exit 0; the four `level-scene-*` files of `tests/sim/integration/`, 12 tests passed. Red first: the type's lines absent, `tsc` with 8 errors (damage numbers) and with 22 (the three).
+
+STATED, not measured here: that the scene says the four (`agent/scene-t50`), that the app calls them with the stored setting (the apps builder's), and the ONE test of the three of us that sets each in Settings and reads it on the field (the lead's word of 3:17 PM MT): NOT BUILT at this line. `WorldItem.from` and `flown` (the effects painter's ask of 3:14 PM MT) stood already; nothing was added for them.
+
+
+## T50 over the main of T49: the guard's end and five rows more (`agent/contract-t50`; Dec 5, 2026, 9:15 PM MT)
+
+Main `bb9f84f150ca31cc1bc0f703a460adb27c46fc08` (T49 landed 7:31 PM MT) is merged in once (`18e4788a`). `src/data/MANIFEST.json` is not moved by a commit of mine.
+
+THE GUARD'S END (the lead's yes of 3:01 PM MT). `fieldZoomStart` reads `data.number('field_zoom_start')` and `fieldZoomChoices` the list `field_zoom_start_choices` plain: a data set that lacks either is refused where it is read. The tests' stand-ins are the data's own rows now (`tests/sim/contract/field-zoom-data.ts`). ONE TEST WENT WITH THE GUARD (the lead's ruling of 3:17 PM MT): the ride on a data set without the setting, of `tests/sim/integration/field-zoom-same.test.ts`. Once a data set without the setting is refused at the start its premise cannot be ridden, and what it held is held from then on by the stored rides played to their checkpoints. The commit that removes it says so (`253fed64`).
+
+FIVE ROWS MORE, each red first:
+
+- `chevrons`, the last word of `DANGER_MARK_KINDS` (`src/sim/contract/types.ts`; the lead's row of 5:15 PM MT, his yes of 8:05 PM MT; the marks' painter's line of 7:58 PM MT): a lane whose tell is the plan's way A. Written by its maker in his own rev (the enemies', the elites', the boss builder's rows from the lead), on no hazard here. `tests/sim/contract/mark-chevrons.test.ts` (5). The marks' painter's `tests/world/marks/footprints.test.ts` l.24 is red at tsc until his row `chevrons: true` stands: the hand-in stands on his sha that holds it. The scene owes `CUT_BEHIND` (`src/scenes/level/footprint.ts`) the word in the same round.
+- `LevelScene.setMountHealthBar?(on: boolean | null)` (`src/contracts/level-scene.ts`; the scene's words of 4:43 PM MT, the lead's ruling of 4:23 PM MT): `game-plan/GAME-PLAN-settings.md` l.32, `show_mount_health_bar`. `tests/sim/integration/level-scene-mount-bar.test.ts` (3). It is the fifth word of the player's settings on the scene.
+- `WorldItem.pose?` and `poseSince?` (`src/contracts/world.ts`, lent by the lead's row of 6:57 PM MT; the scene's ask of 7:08 PM MT): where a living body of the form `boss` is, in its owner's word, and since which tick. `pose` is a string as `state` is (the seam imports no type of the rules); the rules' `EnemyPose` fits it, held by tsc.
+- `WorldItem.state` on a dead body: the word `aloft` (the lead's row of 6:00 PM MT; the scene's ask of 6:06 PM MT). The sentence alone moved. Both in `tests/sim/contract/world-boss-pose.test.ts` (4).
+- `BossFight.entryMarks` goes in the step of the tick `endAt` (the boss roles' builder's question of 8:30 PM MT): the sentence, `entryMarksStray(fight, tick?)` and the bed's row. A PICK of the contract: the plan names no tick (`game-plan/ENEMIES-bosses.md` l.490, l.628).
+
+NOT BUILT at this line: the ONE test that sets each of the five in Settings and reads it on the field (mine by the lead's ruling of 4:32 PM MT, at the join where the scene's and the app's code stand in one tree); the bed's row for the zoom's rate; the nine rows of the lead's rule of 7:56 PM MT (every test at `field_zoom_start` 0.75 and at 1.00).

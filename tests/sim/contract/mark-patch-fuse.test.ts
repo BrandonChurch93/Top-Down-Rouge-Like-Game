@@ -46,10 +46,12 @@ describe('`patch` and `fuse`: two words of a hazard\'s printed footprint that it
     }
   });
 
-  it('the words that stood before stand where they stood: the new ones come after them in the danger list', () => {
-    const before = DANGER.filter((w) => !NEW.includes(w));
-    expect(DANGER.slice(0, before.length)).toEqual(before);
-    expect(DANGER.slice(before.length)).toEqual(NEW);
+  it('the words that stood before stand where they stood: the two come after them in the danger list, side by side (a later word comes after the two)', () => {
+    const at = DANGER.indexOf(NEW[0]!);
+    expect(at).toBeGreaterThan(-1);
+    expect(DANGER.slice(at, at + NEW.length)).toEqual(NEW);
+    expect(DANGER.slice(0, at).filter((w) => NEW.includes(w))).toEqual([]);
+    for (const before of ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede']) expect([before, DANGER.indexOf(before) < at]).toEqual([before, true]);
   });
 
   it('a patch that slows carries its word beside an effect and breaks no rule of the neutral marks; so does one that hurts', () => {
