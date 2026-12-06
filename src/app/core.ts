@@ -16,7 +16,8 @@ import type { Cue as ShowCue } from './chest-show/index';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
 import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
-import { lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
+import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
+import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments } from '../ui/layouts';
@@ -25,8 +26,9 @@ import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
 import { barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
-import { changeAsksPause, layoutWindow, layoutWindowAs } from '../ui/window-rule';
+import { changeAsksPause, layoutWindow, layoutWindowAs, textScales } from '../ui/window-rule';
 import type { Family } from '../ui/window-rule';
+import { pctOf } from '../ui/chest-extras';
 import type { FormsState } from './forms';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
@@ -556,6 +558,29 @@ export function createCore(options: CoreOptions): Core {
     lessonBefore = lessonShown(state) ?? (due === null || over.length > 0 ? null : lessonBefore);
   }
 
+  /** Whether the first chest's lesson stood on the step before (`chestLessonStep`). */
+  let chestLessonStood = false;
+  /**
+   * After a step: the first chest's lesson (kit/addenda/030, rule 13: "`run.teach.first_chest` stands through
+   * the moving moments of the first chest, where Skip is"). The binder lays its plate wherever
+   * `firstChestLesson` answers (src/ui/binders/chest.ts; the second screens helper's), on a file that carries
+   * one (`holdsFirstChestLesson`, LR497: a lesson with no plate is not marked as shown); the app marks it: on
+   * the step it stands no longer after having stood it was shown out, and is the account's (keepLessons), as
+   * a lesson of the ride is (lessonStep). Under Pause the show's count stands and the lesson with it.
+   * PICK (as lessonStep's: l.907 names no ride that ends under a lesson): a show cut short by the ride's end
+   * is not marked, and the lesson stands again on the next ride's first chest.
+   */
+  function chestLessonStep(state: State): void {
+    if (ui.lesson === undefined) return;
+    const scale = textScales().find((s) => pctOf(s) === store.textSizePct());
+    const stands = scale !== undefined && holdsFirstChestLesson({ shape: lay.family, text_scale: scale }) && firstChestLesson(state, ui) !== null;
+    if (chestLessonStood && !stands && state.run.end === null) {
+      keepLessons([FIRST_CHEST]);
+      ui.lessonsSeen = lessonsSeen();
+    }
+    chestLessonStood = stands;
+  }
+
   /** Whether the notice of the land's rule has stood on this run: the flow answered its screen after a step. */
   let ruleStood = false;
   /**
@@ -661,6 +686,7 @@ export function createCore(options: CoreOptions): Core {
     wanted = null; landAsked = false; plate = false;
     sinceEnd = null;
     riseSteps = null;
+    chestLessonStood = false;
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     ours = false;
     last = { start: structuredClone(start), capRow };
@@ -1653,6 +1679,7 @@ export function createCore(options: CoreOptions): Core {
     if ((ui.selfPause ?? null) !== null && (state.run.pause === null || state.run.end !== null)) ui.selfPause = null;
     if (sim !== null) revealLoan(state);
     if (sim !== null) lessonStep(state);
+    if (sim !== null) chestLessonStep(state);
     if (sim !== null) ruleStep(state, report.events);
     if (sim !== null) handShows(state);
     cues.note(state, report.events);
