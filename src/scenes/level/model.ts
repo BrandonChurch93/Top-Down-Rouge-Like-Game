@@ -11,7 +11,7 @@ import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, g
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -383,14 +383,40 @@ export class SceneModel {
    */
   private readonly shapesSeen = new Map<number, SeenShape>();
   private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
+  /** The longest whole life of a short show of the rules, in ticks (kinds.ts, shortShowTicks). */
+  private readonly shortShow = shortShowTicks();
   /**
    * How many ticks a shape that left the rules' list is listed on: the scene's short time (SHAPE_KEPT_S); a
    * mutation line's circle of one tick, a burst's life less its own tick, so that it is listed on the very
    * ticks the burst of a death of its tick is (kit/REQUESTS.md R91, the lead's ruling of Dec 4, 2026, 7:51 AM
    * MT, the effects' painter's ask: "the blight's stain on the floor lasts as long as the splash on the dying
-   * body"). Counted in the rules' ticks as every kept shape is: where the world stands at a gate the burst's
-   * life runs on by the gate's ticks (stoodFor) and the kept shape's does not.
+   * body"). Counted on the scene's own clock, as the burst's life is: where the world stands at a gate both
+   * run on by the gate's ticks (shapes, "a short show of the rules").
    */
+  /**
+   * True for a SHORT SHOW of the rules: a weapon's shape that the scene lets run out on its own clock where
+   * the world stands (the effects' painter's ask of Dec 6, 2026, 1:13 AM MT, on the knight's stroke caught on
+   * the step a level is earned and hung behind the cards for the whole hand; the lead's ruling of 1:12 AM MT:
+   * "the scene lets a short show of the rules run out on its own clock while the hand is open"). Its `t`
+   * goes on by the gate's ticks, it ends, it is kept its kept time and is listed no more; when the world goes
+   * on it does not come back, and one the hand closed on halfway goes on from where the picture left it.
+   * A show is one whose END THE RULES HAVE TOLD and whose whole life is short (kinds.ts, shortShowTicks):
+   *  - its `until` lies ahead of the world's tick, or it was such a show a tick ago and its `until` stands
+   *    (its last tick); or it is a mutation line's circle of one tick (isLineFlash, R91, a reading the scene
+   *    holds already);
+   *  - never a shot in flight, and never a shape whose `until` is the world's tick with no word before it: a
+   *    thing that stands in the world (a ball, a smoke, a waiting shield) is written so on every tick, and it
+   *    stands with the world.
+   * PICKS: (a) every stand of the world, not the hand's alone, as the scene's own marks run (Effect): a
+   * pause and a prompt let it run out too; to undo, ask the gate's kind here. (b) NOT TOLD APART, a need of
+   * the contract's and no guess of mine: a show of ONE tick that is no line's circle (a burst, a thread, a
+   * beam's flash) is written `from: now, until: now`, as a standing thing's first tick is, so one caught on
+   * the step the world stops stands for the whole stand still.
+   */
+  private isShortShow(sh: WeaponShape, it: DrawItem, now: number, wasOne: boolean): boolean {
+    if (sh.flight === true || sh.until - sh.from >= this.shortShow) return false;
+    return sh.until > now || wasOne || isLineFlash(it);
+  }
   private keptAfter(it: DrawItem): number {
     // The Charge's shield is not kept on (kinds.ts, CHARGE_ARMED): it ends on the first tick the rules list it no more.
     if (isChargeShield(it)) return 0;
@@ -1189,14 +1215,24 @@ export class SceneModel {
       let seen = this.shapesSeen.get(sh.id);
       const follows = seen !== undefined && seen.tick === now - 1;
       const again = seen !== undefined && seen.tick === now;
+      const fresh = seen === undefined;
       if (!seen) {
-        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem() };
+        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem(), until: sh.until, runs: false, base: 0, left: -1 };
         this.shapesSeen.set(sh.id, seen);
       }
       const it = seen.item;
       const px = it.x;
       const py = it.y;
       shapeInto(it, sh);
+      if (fresh || !again) {
+        // A short show of the rules (shapes): its end is told and its whole life is short. Its clock begins
+        // at what the world has stood by now; a shape whose end the rules move begins anew at each move.
+        const runs = this.isShortShow(sh, it, now, seen.runs && seen.until === sh.until);
+        if (!runs || !seen.runs || seen.until !== sh.until) seen.base = this.stoodBefore + this.stoodFor(state);
+        seen.runs = runs;
+        seen.until = sh.until;
+      }
+      seen.left = -1;
       seen.sense = sweepSense(sh, aimAngle(state));
       if (follows) {
         seen.dx = it.x - px;
@@ -1207,7 +1243,11 @@ export class SceneModel {
       }
       seen.tick = now;
     }
-    for (const [id, seen] of this.shapesSeen) if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) this.shapesSeen.delete(id);
+    for (const [id, seen] of this.shapesSeen) {
+      if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) this.shapesSeen.delete(id);
+      // What the world had stood when the shape left the rules' list: its kept time is counted from there.
+      else if (seen.tick < now && seen.left < 0) seen.left = this.stoodBefore;
+    }
 
     // Where each hazard's tell began: the tick it was first seen. One that left is forgotten.
     const hazards = state.hazards;
@@ -3626,11 +3666,20 @@ export class SceneModel {
     const block = this.chargeBlock;
     const blockAge = block.born >= 0 ? now + this.stoodBefore + this.stoodFor(state) - block.born : -1;
     const blocking = blockAge >= 0 && blockAge < this.life.spark;
+    // What the world has stood by this picture, in the gate's ticks: the scene's own clock is the world's
+    // tick and this (Effect, `born`).
+    const stood = this.stoodBefore + this.stoodFor(state);
     for (const sh of state.shapes ?? NO_SHAPES) {
       if (shapeLayer(sh.weapon, sh.shape.kind) !== layer) continue;
       if (blocking && sh.phase === CHARGE_ARMED && sh.weapon === CHARGE_LOOK && sh.shape.kind === CHARGE_SHIELD_SHAPE) continue;
       const seen = this.shapesSeen.get(sh.id);
       const kept = seen !== undefined && seen.tick === now;
+      // A short show of the rules runs on by the scene's own clock: `off` is what that clock is ahead of the
+      // world's tick for it. One that has run out and spent its kept time is listed no more, though the
+      // rules list it still.
+      const off = kept && seen.runs ? stood - seen.base : 0;
+      const ended = off > 0 && now > sh.until - off;
+      if (ended && now - (sh.until - off) > this.keptAfter(seen!.item)) continue;
       const it = this.item('shape', sh.id, 0, 0, 0);
       shapeInto(it, sh);
       if (kept) {
@@ -3649,20 +3698,43 @@ export class SceneModel {
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
       const span = sh.until - sh.from;
-      it.t = span > 0 ? clamp01((now + a - sh.from) / span) : 1;
+      if (off > 0) {
+        // Every tick the item says is the scene's clock's, laid back into the world's count: a painter reads
+        // `sink.now`, which stands with the world, against them and finds the age the scene's clock gives.
+        it.stateSince = sh.from - off;
+        it.until = sh.until - off;
+      }
+      if (ended) {
+        it.t = 1;
+        it.endAt = sh.until - off;
+        it.keptUntil = it.endAt + this.keptAfter(seen!.item);
+      } else {
+        it.t = span > 0 ? clamp01((now + a - (sh.from - off)) / span) : 1;
+      }
     }
     for (const [id, seen] of this.shapesSeen) {
       if (seen.tick >= now || shapeLayer(seen.item.look, seen.item.shape) !== layer) continue;
       const from = seen.item;
+      // What the world has stood since the shape left the rules' list, and what the scene's clock is ahead
+      // for it: a short show's since its clock began, any other's since it left. Its end by that clock, in
+      // the world's count: a short show's own last tick where that came first.
+      const since = seen.left >= 0 ? stood - seen.left : 0;
+      const off = seen.runs ? Math.max(since, stood - seen.base) : since;
+      const endAt = seen.runs ? Math.min(seen.until - off, seen.tick - since) : seen.tick - since;
+      const keptAfter = this.keptAfter(from);
+      if (now - endAt > keptAfter) continue;
       const it = this.item('shape', id, from.x, from.y, from.size);
       it.x2 = from.x2; it.y2 = from.y2; it.size2 = from.size2; it.angle = from.angle; it.arc = from.arc;
       it.look = from.look; it.form = from.form; it.value = from.value; it.shape = from.shape;
-      it.state = from.state; it.stateSince = from.stateSince; it.until = from.until;
+      it.state = from.state;
+      it.stateSince = from.stateSince === undefined ? undefined : from.stateSince - off;
+      it.until = from.until === undefined ? undefined : from.until - off;
       it.facing = seen.sense;
       it.t = 1;
-      it.endAt = seen.tick;
-      // The last tick it is listed (kit/REQUESTS.md R94): the tick tick() forgets it after (keptAfter).
-      it.keptUntil = seen.tick + this.keptAfter(from);
+      it.endAt = endAt;
+      // The last tick it is listed (kit/REQUESTS.md R94): the tick tick() forgets it after (keptAfter), or
+      // sooner by what the world has stood.
+      it.keptUntil = endAt + keptAfter;
       // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
@@ -4196,7 +4268,13 @@ function isLineFlash(it: DrawItem): boolean {
 }
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
-interface SeenShape { tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem }
+interface SeenShape {
+  tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
+  /** The rules' `until` of it at `tick`, and whether it is a short show of the rules (SceneModel.isShortShow). */
+  until: number; runs: boolean;
+  /** What the world had stood, in the gate's ticks, when its show's clock began; and when it left the rules' list, -1 while it is in it. */
+  base: number; left: number;
+}
 
 /** 1 for a regular or an elite in its tell or its strike (Enemy.act), 0 for every other body: the bodies' order (list). */
 /**
