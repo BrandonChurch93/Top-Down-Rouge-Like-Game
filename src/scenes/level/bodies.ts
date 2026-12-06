@@ -574,7 +574,14 @@ export class BodyMoments {
       // A part's word of how it stands, copied (the state's object is its maker's to write), and its holder.
       if (e.form === PART_FORM) {
         const stand = e.stand;
-        m.stand = stand === undefined ? undefined : stand.until === undefined ? { how: stand.how, since: stand.since } : { how: stand.how, since: stand.since, until: stand.until };
+        if (stand === undefined) m.stand = undefined;
+        else {
+          // Each key the maker wrote and no other (`until`, and `fall`, the side a lying part fell to: T55).
+          const kept: PartStand = { how: stand.how, since: stand.since };
+          if (stand.until !== undefined) kept.until = stand.until;
+          if (stand.fall !== undefined) kept.fall = stand.fall;
+          m.stand = kept;
+        }
         m.holder = e.parent ?? (state.boss ? state.boss.enemyId : undefined);
         if (m.holder === e.id) m.holder = undefined;
       }
