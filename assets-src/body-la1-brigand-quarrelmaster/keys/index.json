@@ -293,6 +293,96 @@
     419
    ],
    "stance": 198.0
+  },
+  "dreaddeath-1": {
+   "sheet": "original/t1_dread_death.png",
+   "sheetSha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3",
+   "sheetBox": [
+    447,
+    278,
+    853,
+    689
+   ],
+   "factor": 1.20188,
+   "box": [
+    510,
+    406,
+    488,
+    494
+   ],
+   "stance": 189.5
+  },
+  "dreaddeath-2": {
+   "sheet": "original/t1_dread_death.png",
+   "sheetSha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3",
+   "sheetBox": [
+    853,
+    376,
+    1225,
+    702
+   ],
+   "factor": 1.20188,
+   "box": [
+    475,
+    508,
+    447,
+    392
+   ],
+   "stance": 225.0
+  },
+  "dreaddeath-3": {
+   "sheet": "original/t1_dread_death.png",
+   "sheetSha256": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3",
+   "sheetBox": [
+    1232,
+    526,
+    1660,
+    701
+   ],
+   "factor": 1.20188,
+   "box": [
+    449,
+    690,
+    514,
+    210
+   ],
+   "stance": 251.0
+  },
+  "dreadopen-1": {
+   "sheet": "original/t1_dread_open.png",
+   "sheetSha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d",
+   "sheetBox": [
+    609,
+    222,
+    1123,
+    800
+   ],
+   "factor": 0.84488,
+   "box": [
+    486,
+    412,
+    434,
+    488
+   ],
+   "stance": 213.5
+  },
+  "dreadopen-2": {
+   "sheet": "original/t1_dread_open.png",
+   "sheetSha256": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d",
+   "sheetBox": [
+    1169,
+    312,
+    1663,
+    805
+   ],
+   "factor": 0.84488,
+   "box": [
+    496,
+    483,
+    417,
+    417
+   ],
+   "stance": 203.5
   }
  }
 }

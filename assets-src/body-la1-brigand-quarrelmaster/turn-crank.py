@@ -21,10 +21,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def main():
-    spec = json.load(open(os.path.join(HERE, 'layers.json')))['crank']
+    # the plain form's level layer, and his stronger form's (layers.json, `dreadCrank`, layers/dreadbow.png)
+    for key, layer in (('crank', 'bow'), ('dreadCrank', 'dreadbow')):
+        turn(key, layer)
+
+
+def turn(key, layer):
+    spec = json.load(open(os.path.join(HERE, 'layers.json'))).get(key)
+    if spec is None:
+        return
     index_path = os.path.join(HERE, 'layers', 'index.json')
     index = json.load(open(index_path))
-    bow = Image.open(os.path.join(HERE, 'layers', 'bow.png')).convert('RGBA')
+    bow = Image.open(os.path.join(HERE, 'layers', layer + '.png')).convert('RGBA')
     def lifted(outline):
         mask = Image.new('L', bow.size, 0)
         ImageDraw.Draw(mask).polygon([tuple(p) for p in outline], fill=255)
@@ -41,7 +49,7 @@ def main():
     u = np.array(spec['shaftTo'], float) - k
     u /= np.hypot(*u)
     n = np.array([-u[1], u[0]])
-    made = {'bow-1': {'file': 'layers/bow.png', 'across': spec['across'][0], 'differs': 0}}
+    made = {layer + '-1': {'file': f'layers/{layer}.png', 'across': spec['across'][0], 'differs': 0}}
     if spec['across'][0] != 1:
         raise SystemExit('the first picture of the turn is the layer as painted: across 1')
     base = np.array(bow)[..., :3].astype(int)
@@ -56,14 +64,14 @@ def main():
         out = Image.alpha_composite(Image.alpha_composite(bare, turned), moved)
         px = np.array(out)
         px[px[..., 3] == 0] = 0
-        Image.fromarray(px, 'RGBA').save(os.path.join(HERE, 'layers', f'bow-{i}.png'), optimize=True)
+        Image.fromarray(px, 'RGBA').save(os.path.join(HERE, 'layers', f'{layer}-{i}.png'), optimize=True)
         differs = int((np.abs(px[..., :3].astype(int) - base).max(axis=2) > 0).sum())
         if differs == 0:
-            raise SystemExit(f'bow-{i}: no pixel differs from the layer as painted')
-        made[f'bow-{i}'] = {'file': f'layers/bow-{i}.png', 'across': c, 'differs': differs}
-    index['crank'] = {'handlePixels': int((np.array(arm)[..., 3] > 0).sum() + (np.array(grip)[..., 3] > 0).sum()), 'shaftDeg': round(float(np.degrees(np.arctan2(u[1], u[0]))), 1), 'frames': made, 'turn': spec['turn']}
+            raise SystemExit(f'{layer}-{i}: no pixel differs from the layer as painted')
+        made[f'{layer}-{i}'] = {'file': f'layers/{layer}-{i}.png', 'across': c, 'differs': differs}
+    index[key] = {'handlePixels': int((np.array(arm)[..., 3] > 0).sum() + (np.array(grip)[..., 3] > 0).sum()), 'shaftDeg': round(float(np.degrees(np.arctan2(u[1], u[0]))), 1), 'frames': made, 'turn': spec['turn']}
     json.dump(index, open(index_path, 'w'), indent=1)
-    print(json.dumps(index['crank']))
+    print(json.dumps(index[key]))
 
 
 if __name__ == '__main__':
