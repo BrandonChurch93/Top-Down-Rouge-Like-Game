@@ -116,6 +116,23 @@ export const MEASURED_AS_CUT = {};
  * each cap and its run made by itself), to its widest draw of every window.
  */
 export const BESIDE_THE_BASE = ['kit/badge.iron.png'];
+/**
+ * THE PICTURES SHIPPED WITH A SHORT RUN (the megabytes of the base; the lead's ruling of Dec 6, 2026, 5:18 AM MT:
+ * "yours by way (a), one picture a commit, red first, each after ONE sheet with the short cut beside the whole in
+ * the four windows and the script's count of pixels that differ: card.frame.default first; then the three other
+ * card frames ONLY if the first shows 0 pixels differing at the four windows; then panel.frame with a 256 px
+ * middle (the grain decides: I look before it rides); then the tall plate short. box.block and the iron strip stay
+ * whole. THE BOUND: a short cut rides only where the pixels that differ are 0, or I have looked and said yes").
+ * A frame or a plate is two ends and a run between them, and the painter stretches the run along every box it lays
+ * (src/ui/paint.ts, a nine-slice): no drawing of the game shows a run at its painted length. A file named here
+ * ships with its ends as the plan lays them and the stretch between its two ends, across (and of a frame down as
+ * well), at this many px of the made file and no more. The memory a picture takes is its width times its height
+ * times four (pipeline/PICTURE-MEMORY.tsv), so the run is what a long picture costs.
+ * PICK (mine, in the megabytes' line to the lead of Dec 6, 2026, about 5:14 AM MT, which the ruling above orders
+ * by): 64 px of a card's frame; 256 is the lead's own of the page's frame. A figure of the pipeline, in px of a
+ * file: no size of the game.
+ */
+export const SHORT = { 'kit/card.frame.default.png': 64 };
 const NOTE = 'Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut, and the pictures outside the base that BESIDE_THE_BASE names (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file\'s px. `recut`: the pieces made again from their takes, each with the height of its widest draw. `redrawn`: the pictures painted again larger, by the file each ships as: the kept take it is made of (`take`), the record\'s picture it stands for (`of`, `from`), the largest scale a judged window draws that picture at and where (`scale`, `widest`), the record\'s cut lines and where each comes to lie, the made size, and the numbers of each row in the made file\'s px. Read by assets-src/ui-kit/trim/make.py, assets-src/ui-kit/pieces/make.py and assets-src/ui-kit/redrawn/make.py.';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -131,7 +148,7 @@ const at = (lines, v) => {
 };
 
 /** The plan of one file: null where nothing of it would be smaller. `rows` are the register's rows (no trim) that draw it. */
-export function planOf(W, H, rows, scale, { larger = false } = {}) {
+export function planOf(W, H, rows, scale, { larger = false, short } = {}) {
   const frames = rows.filter(([, r]) => r.kind === 'frame' && r.slice);
   const plates = rows.filter(([, r]) => r.kind === 'plate' && Array.isArray(r.caps));
   const xs = new Set([0, W]), ys = new Set([0, H]);
@@ -145,20 +162,27 @@ export function planOf(W, H, rows, scale, { larger = false } = {}) {
   const [by, of] = frames.length > 0 ? ['the top slice of a frame', frames[0][1].slice.top] : plates.length > 0 ? ['the height of a plate', H] : ['the longer side of a whole picture', Math.max(W, H)];
   // (A whole picture painted again larger is taken by its height: see the head, REDRAWN.)
   const whole1 = frames.length === 0 && plates.length === 0;
-  const k = larger && whole1 ? whole(H * scale) / H : whole(of * scale) / of;
-  if (larger ? !(k > 1) : !(k < 1)) return null;
+  // (A picture with a short run is planned where no window draws its ends smaller too: its ends then stay as cut.)
+  const k1 = larger && whole1 ? whole(H * scale) / H : whole(of * scale) / of;
+  const k = short !== undefined ? Math.min(k1, 1) : k1;
+  if (short === undefined && (larger ? !(k > 1) : !(k < 1))) return null;
+  if (short !== undefined && (larger || !Number.isInteger(short) || short < 1 || xs.size !== 4 || (frames.length > 0 && ys.size !== 4))) throw new Error('a picture with a short run is a frame or a plate with two ends and one run between them, made no larger, its run a whole px');
   // A whole picture painted again larger: its width is the whole px nearest the record's proportions, and never
   // under its widest draw. A line of words lays an icon by its width to its height, so the word beside it stays
   // where it stood (MEASURED on the stills of KIT 34: the coin made a px wider than its proportions moved the
   // price beside it; assets-src/ui-kit/RECIPE.md, KIT 34).
   const across = (v) => { const n = Math.max(1, Math.round(v)); return larger && whole1 && n >= W * scale - HAIR ? n : whole(v); };
-  const lines = (set, step) => {
+  // (`run`: the most px the stretch between the two ends is given, SHORT; it is never given more than its scale asks.)
+  const lines = (set, step, run) => {
     const places = [...set].sort((a, b) => a - b);
     const out = [[0, 0]];
-    for (let i = 1; i < places.length; i++) out.push([places[i], out[i - 1][1] + step((places[i] - places[i - 1]) * k)]);
+    for (let i = 1; i < places.length; i++) {
+      const asked = step((places[i] - places[i - 1]) * k);
+      out.push([places[i], out[i - 1][1] + (run !== undefined && places.length === 4 && i === 2 ? Math.min(asked, run) : asked)]);
+    }
     return out;
   };
-  const x = lines(xs, across), y = lines(ys, whole);
+  const x = lines(xs, across, short), y = lines(ys, whole, frames.length > 0 ? short : undefined);
   const [W2, H2] = [x[x.length - 1][1], y[y.length - 1][1]];
   if (!larger && W2 >= W && H2 >= H) return null;
   const X = (v) => at(x, v), Y = (v) => at(y, v);
@@ -179,7 +203,8 @@ export function planOf(W, H, rows, scale, { larger = false } = {}) {
     const ends = Array.isArray(r.caps) ? r.caps : r.slice ? [r.slice.left, r.slice.right] : null;
     const ends2 = n.caps ?? (n.slice ? [n.slice.left, n.slice.right] : null);
     if (typeof r.run === 'number') n.run = ends && r.run === W - ends[0] - ends[1] ? W2 - ends2[0] - ends2[1] : near((r.run * W2) / W);
-    else if (Array.isArray(r.run)) n.run = [ends && r.run[0] === W - ends[0] - ends[1] ? W2 - ends2[0] - ends2[1] : near((r.run[0] * W2) / W), ...r.run.slice(1).map((v) => near((v * H2) / H))];
+    // (Of a frame with a short run the note down is the made file's by its own ends too, where it was the file less its ends: no proportion of the whole holds there.)
+    else if (Array.isArray(r.run)) n.run = [ends && r.run[0] === W - ends[0] - ends[1] ? W2 - ends2[0] - ends2[1] : near((r.run[0] * W2) / W), ...r.run.slice(1).map((v) => (short !== undefined && r.slice && v === H - r.slice.top - r.slice.bottom ? H2 - n.slice.top - n.slice.bottom : near((v * H2) / H)))];
     for (const v of [...Object.values(n.slice ?? {}), ...(n.caps ?? []), ...(n.middle ?? [])]) if (!Number.isInteger(v)) throw new Error(`${name}: a cut comes to lie at ${v} px, no whole px`);
     numbers[name] = n;
   }
@@ -235,6 +260,7 @@ export async function planOfKit(root = ROOT) {
     const takeBytes = readFileSync(join(root, SRC, take));
     redrawn[row.file] = { take, take_sha256: sha256(takeBytes), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
   }
+  for (const file of Object.keys(SHORT)) if (!of.has(file) || !draws.get(file)) throw new Error(`${file}: named with a short run (SHORT), and the kit ships no picture of that name that the page draws`);
   const rows = {};
   const left = [];
   for (const [file, f] of [...of].sort(([a], [b]) => (a < b ? -1 : 1))) {
@@ -242,15 +268,17 @@ export async function planOfKit(root = ROOT) {
     const d = draws.get(file);
     if (!d) continue;
     const scale = d.all.scale;
-    if (!(scale < 1 - HAIR)) continue;
+    const short = Object.hasOwn(SHORT, file) ? SHORT[file] : undefined;
+    if (!(scale < 1 - HAIR) && short === undefined) continue;
     const why = Object.hasOwn(MEASURED_AS_CUT, file) ? MEASURED_AS_CUT[file] : f.rows.some(([, r]) => typeof r.well_mask === 'string') ? MASKED : f.rows.some(([, r]) => r.turned === true) ? 'the record marks it turned' : f.rows.some(([, r]) => typeof r.px_per_pt === 'number') ? 'a floor, laid as its row lays it' : f.rows.some(([, r]) => r.unit !== undefined) ? 'a plate laid in units' : null;
+    if (why !== null && short !== undefined) throw new Error(`${file}: named with a short run (SHORT), and left as it is: ${why}`);
     if (why !== null) { left.push({ file, why }); continue; }
     const from = made.sources.get(file);
     const bytes = made.files.get(file);
     const [W, H] = sizeOf(bytes, file);
-    const plan = planOf(W, H, f.rows, scale);
+    const plan = planOf(W, H, f.rows, scale, { short });
     if (plan === null) continue;
-    const row = { of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
+    const row = { of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, ...(short !== undefined ? { short } : {}), rows: plan.rows };
     rows[file] = row;
   }
   return { asked: { note: NOTE, windows: windows.map((w) => w.name), recut, redrawn, rows, ...(left.length > 0 ? { left } : {}) }, made };

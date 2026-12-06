@@ -512,6 +512,84 @@
       "file": "trim/card.frame.dark.png",
       "sha256": "ed96b5a6aa196be3a5b3b3c06a8adec3bed5e12db360148273def54a497389a8"
     },
+    "kit/card.frame.default.png": {
+      "of": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",
+      "of_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+      "from": [
+        1075,
+        374
+      ],
+      "scale": 1.7058666666666666,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "banish_confirm/banish_carried_computer",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          43,
+          43
+        ],
+        [
+          1036,
+          107
+        ],
+        [
+          1075,
+          146
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          341,
+          94
+        ],
+        [
+          374,
+          127
+        ]
+      ],
+      "size": [
+        146,
+        127
+      ],
+      "short": 64,
+      "rows": {
+        "card.frame.default": {
+          "slice": {
+            "left": 43,
+            "top": 30,
+            "right": 39,
+            "bottom": 33
+          },
+          "band_px": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "run": [
+            64,
+            64
+          ]
+        }
+      },
+      "file": "trim/card.frame.default.png",
+      "sha256": "36160b4fd7e81900d24238cdb5a8d342721a1c67e1c80373d7b78debe6393973"
+    },
     "kit/card.frame.evolved.webp": {
       "of": "assets-src/ui-kit/original/redraw/card.frame.evolved.frame_t5.webp",
       "of_sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",

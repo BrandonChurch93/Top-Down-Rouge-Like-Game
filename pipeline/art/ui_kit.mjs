@@ -734,6 +734,8 @@ const REDRAWN_SAYS = 'painted again from a kept take at the largest size a judge
 export const REDRAWN_STATUS = 'not approved';
 /** What a trimmed row says of itself, after its numbers. */
 const TRIMMED_SAYS = 'made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original';
+/** What a row shipped with a short run says of itself, after its numbers (the lead's ruling of Dec 6, 2026, 5:18 AM MT; pipeline/art/ui_kit.trim.mjs `SHORT`). */
+const SHORT_SAYS = (px) => `its ends as the trim lays them, each by itself so that no cut moves, and the run between them made ${px} px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original`;
 /** The numbers of a row that are px of its picture: of a trimmed row each is given in the made file's px, and what it was stands under `trimmed.before`. */
 export const TRIM_PX = ['slice', 'caps', 'well', 'well_record', 'band_px', 'run', 'clear_from', 'middle'];
 
@@ -1662,7 +1664,8 @@ export function build(root = ROOT, given = {}) {
           before[k] = out[k];
           out[k] = mine[k];
         }
-        out.trimmed = { from: t.from, of: t.of, scale: t.scale, widest: t.widest, before, says: `made of ${t.from.join(' x ')} px at ${t.size.join(' x ')}: ${TRIMMED_SAYS}` };
+        // (A picture shipped with a short run, pipeline/art/ui_kit.trim.mjs `SHORT`: the row says how many px its run holds.)
+        out.trimmed = { from: t.from, of: t.of, scale: t.scale, widest: t.widest, ...(t.short !== undefined ? { short: t.short } : {}), before, says: `made of ${t.from.join(' x ')} px at ${t.size.join(' x ')}: ${t.short !== undefined ? SHORT_SAYS(t.short) : TRIMMED_SAYS}` };
       }
     }
     // A row whose picture is painted again larger (REDRAWN): every px of its picture in the made file's px, the

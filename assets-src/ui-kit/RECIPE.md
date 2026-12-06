@@ -1605,6 +1605,12 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 62: card.frame.default SHIPPED WITH A SHORT RUN; nothing generated, no take, no model: the kit's own picture made of its original by the trim's make
+
+- THE ORDER: the lead, Dec 6, 2026, 5:18 AM MT (the megabytes; pipeline/art/ui_kit.trim.mjs `SHORT` holds its words). NOT APPROVED: a working picture, and it rides only with the lead's yes.
+- THE PICTURE: `assets-src/ui-kit/trim/card.frame.default.png`, 146 x 127 px, made of `assets-src/ui-kit/original/redraw/card.frame.default.frame.png` (1075 x 374, untouched) by `node pipeline/art/ui_kit.trim.mjs` (the plan: the two ends px for px, the run between them 64 px across and down) and `python3 assets-src/ui-kit/trim/make.py` (each block by itself, Pillow's Lanczos on colour multiplied by its alpha). Its sha256 stands in trim/trim.json. It ships as `public/assets/ui/kit/card.frame.default.png` by `node pipeline/art/ui_kit.mjs`.
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - the card frame card.frame.default short beside whole, level_up hand_standard, the four windows, not approved, main 06f459f6 - 1880x2038.png`, by `python3 assets-src/ui-kit/proof_short.py card.frame.default level_up/hand_standard 06f459f6 assets-src/ui-kit/original/redraw/card.frame.default.frame.png` from two folders of stills (`node tests/world/kit/stills.mjs --source --without "damage number,mount health bar" --out out/work/short/whole level_up/hand_standard` on the tree before the plan was made; the same with `out/work/short/short` after the pack was written). The counts it printed stand in work/reports/kit_builder.md, KIT 62.
+
 ## KIT 61: LEVEL UP, THE HEADING GIVES WAY FIRST AT TEXT 125 AND 150; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
 
 Written Dec 6, 2026, 4:59 AM MT. A measure and a look (the lead, 4:34 AM MT). How the sheet is made, on main 06f459f6:
