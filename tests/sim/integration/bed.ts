@@ -669,9 +669,23 @@ class Answers {
   }
 }
 
-/** How far the bed's rider looks: a quarter of the view's width (the reading before the lead's ruling of Dec 6, 2026, 1:58 AM MT). */
+/** The share of the view's narrower side the bed's rider looks: one part in so many, a count of the bed. */
+const LOOK_PARTS = 4;
+
+/**
+ * HOW FAR THE BED'S RIDER LOOKS, in L: a quarter of the NARROWER side of the view as the state holds it,
+ * after the zoom (the lead's ruling of Dec 6, 2026, 1:58 AM MT on the boss builder's finding). The one
+ * function of that share: the kiter turns from the bodies within it (EveryTickRider) and looks that far
+ * round a solid (clearSteer); a test or a probe that needs the share reads it here and keeps no copy.
+ * Before the ruling it was a quarter of the view's WIDTH. On the bed's own start that is the same length
+ * (the view is a square, firstRideStart), and on a view taller than wide; on a window wider than tall it
+ * reached past the screen's top and foot (on a sideways phone in a ring a quarter of the width is more
+ * than half the height), so the rider turned from bodies the screen does not show and stood off a boss
+ * beyond his own reach. It reads the view after the zoom, as a player reads the screen: at a closer start
+ * he looks less far, in a ring farther.
+ */
 export function lookOf(state: State): number {
-  return state.view.w / 4;
+  return Math.min(state.view.w, state.view.h) / LOOK_PARTS;
 }
 
 /** The steers a rider who looks for a way weighs: sixteen, even round the compass. */
@@ -720,8 +734,8 @@ export function rideOn(state: State, about: readonly Solid[], cx: number, cy: nu
  * and he goes round a solid by the side that keeps most of his way.
  */
 export function clearSteer(state: State, x: number, y: number): readonly [number, number] | null {
-  // A look: a quarter of the view's width, as far as the kiter sees the bodies he turns from.
-  const look = state.view.w / 4;
+  // A look: as far as the kiter sees the bodies he turns from (lookOf).
+  const look = lookOf(state);
   const about = solidsAbout(state, look);
   if (about.length === 0) return null;
   const p = state.rider.pos;
@@ -789,8 +803,8 @@ export class EveryTickRider implements BedRider {
     let tilt = this.stream.next();
     let x = cos(this.heading);
     let y = sin(this.heading);
-    // Away from every body within a quarter of the view's width, the nearer the stronger.
-    const near = state.view.w / 4;
+    // Away from every body within a look (lookOf: a quarter of the view's narrower side), the nearer the stronger.
+    const near = lookOf(state);
     let awayX = 0;
     let awayY = 0;
     for (const enemy of state.enemies) {
