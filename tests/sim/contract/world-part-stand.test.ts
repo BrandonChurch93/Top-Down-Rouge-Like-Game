@@ -51,6 +51,8 @@ describe('WorldItem.stand: the item of a boss\'s part says how the part stands',
     expect(words).toMatch(/Absent/);
     expect(words).toMatch(/as it did before the word/);
     expect(words).toMatch(/keeps no memory/);
+    // A dead part says none: its death is drawn from `deadAt`, as before the word.
+    expect(words).toMatch(/a dead part's item carries no stand/);
   });
 
   it('the three words of the item are the rules\' own list, PART_STANDS, word for word (both ways, held by tsc)', () => {

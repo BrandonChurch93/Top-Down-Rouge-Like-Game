@@ -1137,3 +1137,11 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - THE GUARD (`state.ts`): `fieldZoomRateStrays(was, now, data)` is true when the view's zoom of one world tick lies under the zoom of the tick before, or over it and one tick of the rate, summed as the rule sums it (the value and the rate times `stepSeconds()`), or when either is no number. The rate is read from the data by its name; no hair is laid on it.
 - THE BED'S ROW (`tests/sim/integration/bed.ts`, `stateFaults`): asked of every world tick of every ride before the ride's first fight, where the view's zoom is the field's value itself. From the first fight on the row rests: the ease into a ring and back goes by the camera's own time and is the rider and field builder's to hold.
 - Held by `tests/sim/contract/field-zoom-rate.test.ts` (6 tests: every row of the data's list) and `tests/sim/integration/field-zoom-rate.test.ts` (5 tests: a ride of the real modules to the first quarter mark at every row of the list a ride may carry, the closest row among them). Red first: 10 of 11 and tsc 2 lines.
+
+### T51: `WorldItem.stand`, the item of a part says how the part stands (Dec 6, 2026, 1:05 AM MT; `src/contracts/world.ts` lent by the lead at 12:48 AM MT for this one word)
+
+- THE WORD (`src/contracts/world.ts`, after `pose`): `stand?: { how: 'planted' | 'held' | 'lie'; since; until? }` on an item of kind enemy and the form `part`: the rules' `Enemy.stand`, handed on by the scene as the state holds it, changed in nothing. Absent = as before the word.
+- A painter shows the part by the word and by `sink.now` against the two ticks, keeps no memory and reads no rule from it.
+- PICK (`world.ts`, at the key; LA1-borderland-keep.md l.138): a dead part's item carries no `stand`; its death is drawn from `deadAt` as before. To undo: the scene keeps the last word on the dead item.
+- Who: the scene's builder hands it on; the giants' painter reads it. No type but this key moved.
+- Held by `tests/sim/contract/world-part-stand.test.ts` (5 tests; red first: 1 of 5 and tsc 14 lines).

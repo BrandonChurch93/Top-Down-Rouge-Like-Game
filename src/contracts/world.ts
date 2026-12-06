@@ -323,6 +323,25 @@ export interface WorldItem {
   readonly pose?: string | undefined;
   readonly poseSince?: number | undefined;
   /**
+   * HOW A BOSS'S PART STANDS (kind enemy, the form `part`; T51, the lead's ruling of Dec 6, 2026, 12:48 AM MT
+   * on the giants' painter's finding of Dec 5, 11:02 PM MT: the rules held the Warchief's standard toppled
+   * and its picture stood upright, no word saying how the part stands). It is the rules' word, Enemy.stand
+   * (src/sim/contract/types.ts, PartStand), handed on by the scene as the state holds it in the picture's
+   * later tick, changed in nothing: `how` is 'planted' (it stands in the ground by itself), 'held' (the body
+   * that holds it carries it or holds it up) or 'lie' (it is toppled and lies on the ground); `since` the
+   * tick it came to stand so; `until`, on a lying part alone and only once the rules know it, the tick it
+   * stands again: the state of that tick is the first that holds it planted. A painter shows the part by
+   * the word and by `sink.now` against the two ticks, keeps no memory of how it stood, and reads no rule
+   * from it: whether the part is a target is the rules' own.
+   * Absent: on a part whose maker says nothing, which a painter shows as it did before the word; on a dead
+   * body; and on every other form and kind.
+   * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.138, the Warchief's death: "the standard tilts and
+   * falls with it", names the fall and no word of a dead part): a dead part's item carries no `stand`, so
+   * its painter draws its death as before the word, from `deadAt`. To undo: the scene keeps the last word
+   * on the dead item, as it keeps `since` and `hitAt`, and this line says so.
+   */
+  readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined } | undefined;
+  /**
    * kind shape (kit/REQUESTS.md R24): one of the rules' `state.shapes`, the place a weapon of the knight's
    * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.
    * `id` the shape's own; `look` the weapon's id of the data (`mutation_<line>` for a mutation's);
