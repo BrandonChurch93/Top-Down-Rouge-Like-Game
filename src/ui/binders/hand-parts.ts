@@ -3,12 +3,16 @@
 // in a file of your own ...: told the laid elements of the hand and the shares ..., it moves a card's or a
 // tool's place, size and light by its share and reads NO setting").
 //
-// WHAT IT IS. `handParts(elements, shares)`: the hand as the hand's binder laid it (src/ui/binders/level_up.ts),
-// and the shares of one frame as the moment's schedule says them (src/app/hand-moment/parts.ts, `Parts`: its
-// `cards`, `tools` and `swap`; the other parts of a frame are other drawers'). It gives the hand of that frame.
-// It keeps nothing from a call to the next, reads no clock, no file of the data and no file of the app, and
+// WHAT IT IS. `handParts(elements, shares, steady, stage)`: the hand as the hand's binder laid it
+// (src/ui/binders/level_up.ts), and the shares of one frame as the moment's schedule says them
+// (src/app/hand-moment/parts.ts, `Parts`: its `cards`, `tools` and `swap`; src/app/hand-moment/stage.ts,
+// `Stage`: the words LEVEL UP and the strip's centre; the other parts of a frame are other drawers'). It gives
+// the hand of that frame. It keeps nothing from a call to the next, reads no clock and no file of the app, and
 // changes nothing it is given: what a share moves is a copy, everything else is the element it was. With every
 // share whole it gives back the very list it was given, so the hand at rest is the binder's hand to the pixel.
+// ONE setting is read, by its name, and no length: `level_up_heading_scales`, the sizes the words pass through
+// (the lead's order of Dec 6, 2026, 12:16 PM MT: "THE DROP OF THE WORDS: in hand-parts.ts, by the share words
+// and the settings of addendum 037 ..., read from the data, no number written in your file").
 //
 // THE SHARES are the schedule's, each from none to the whole, running evenly by the steps; the easing is laid
 // over them here and stays inside those two:
@@ -24,6 +28,14 @@
 //   `swap`             null outside a swap. Through a swap's first half the cards laid are the cards before
 //                      it, going out; from its half on they are the new hand's, coming in at rest
 //                      (`laysNew`): the one who lays the hand lays those cards on those frames.
+//   the words' `fall`  none: they stand as far over their rest as there is room under the strip (`roomOver`);
+//                      the whole: at rest. They come down fast and settle (`wordsEased`).
+//   the words' `scale` their size as a share of their size at rest; the schedule runs it evenly through the
+//                      sizes of `level_up_heading_scales`, and the easing bends each leg (`wordsEased`): up to
+//                      the most fast and settling, down to their own soft at both ends. They grow about
+//                      their own middle, box and letters alike.
+//   the words' `light` under the whole they are drawn so much fainter; no words (null), they are not there.
+//   `centre`           the light of every piece pinned to the top's middle: none, it is not there.
 // A part that is not there is `hidden`: it is not drawn and takes no press.
 // NO FRAME (null or absent: no hand, or no moment counted, as on a still's page): the hand given, unchanged.
 //
@@ -47,6 +59,21 @@
 //      first half and the new cards in over its second, by light alone, on every kind of swap; in a chain the
 //      chosen card's pulse and the others' fall, as the schedule says them, play under the going out.
 //  H5. (the lead: "a share of none, the part is not there") a card the schedule says nothing of is not there.
+//  W1. (037, point 13: "The easing between the three scale steps" is left to the build) `wordsEased`: the fall
+//      comes down fast and settles; each leg of the sizes but the last runs fast and settles on its size, and
+//      the last leaves and lands softly, so the words rush up to their most, hang there and ease to their own.
+//      It keeps the schedule's P7: a share from none to the whole, a size between the least and the most.
+//  W2. (rule 11: "drop in at the top centre", and no line says from where; the schedule's P8) the fall is the
+//      room between the words at the most of their sizes and the lowest piece of the strip that stays over
+//      them (a pinned piece that is not of the centre), or the top of what the file lays where none does.
+//      Counted in the file's own units: exact in the four windows the files are drawn for (LR515).
+//  W3. (rule 11 names the words alone) only the element that says `run.card.title` drops; the plate, the
+//      crest and the counter beside it stand as laid.
+//  W4. (rule 7: "the centre of the top strip ... fades out under the heading"; the lead, Dec 6, 2026, 1:12 AM
+//      MT: "at no step of the moment do the words stand over a piece of the top strip that is above a quarter
+//      of its strength") the strip's centre is every piece pinned `top`; it is drawn by `centre` in the same
+//      call, so that the words never fall across a clock that still stands.
+import { settingNumbers } from '../../data/index';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 
@@ -69,11 +96,17 @@ export interface CardShare { light: number; rise: number; pulse: number | null; 
  * those three moves there, the call no longer compiles.
  */
 export interface HandShares { cards: readonly CardShare[]; tools: number; swap: number | null }
+/** The words LEVEL UP on a frame: the schedule's `Words` (src/ui/hand-moment.ts, `HandWords`), name for name. */
+export interface WordsShare { light: number; fall: number; scale: number }
+/** The words, or null where none stand, and the light of the top strip's centre: the schedule's `Stage` (`HandStage`). */
+export interface StageShares { words: WordsShare | null; centre: number }
 
 /** Shares: none, the whole and the half. Units, not numbers of the game. */
 const NONE = 0;
 const WHOLE = 1;
 const HALF = WHOLE / 2;
+/** Two halves make a whole: a unit. */
+const HALVES = 2;
 /** PICK H1, H2: how far under its rest a rise begins and a fall ends, as a share of the card's own height. */
 const RISE_FROM = 1 / 4;
 const FALL_TO = 1 / 4;
@@ -87,10 +120,19 @@ const Y = 1;
 const WIDTH = 2;
 const HEIGHT = 3;
 
+/** The key of the words LEVEL UP (game-plan/GAME-PLAN-text.md, `run.card.title`). */
+const TITLE = 'run.card.title';
+/** PICK W4: the pin of a piece of the top strip's centre (src/ui/window-rule.ts `PINS`). */
+const CENTRE_PIN = 'top';
+/** The sizes the words pass through, the last their own (kit/addenda/037, `level_up_heading_scales`). */
+const wordSizes = (): readonly number[] => settingNumbers('level_up_heading_scales');
+
 /** Fast, then settling. */
 const settling = (share: number): number => WHOLE - (WHOLE - share) ** BEND;
 /** Slow, then fast. */
 const gathering = (share: number): number => share ** BEND;
+/** Soft at both ends: slow, fast, slow. */
+const soft = (share: number): number => share * share * (BEND - (BEND - WHOLE) * share);
 /** Out and back: none at the start and at the end, the whole in the middle. */
 const outAndBack = (share: number): number => Math.sin(Math.PI * share);
 
@@ -120,6 +162,27 @@ export function handTools(elements: readonly LayoutElement[]): LayoutElement[] {
   }
   return found;
 }
+/** The words LEVEL UP a laid hand shows: the elements that say the title. */
+export function handHeading(elements: readonly LayoutElement[]): LayoutElement[] {
+  return [...all(elements)].filter((el) => el.text_key === TITLE && shown(el));
+}
+/**
+ * PICK W1, THE EASING OF THE WORDS: the schedule's even words, bent. `sizes` are the sizes the words pass
+ * through (the data's, where none are given). The fall comes down fast and settles; each leg of the sizes
+ * settles on its size, and the last is soft at both ends. At the fall's end the words are the schedule's own.
+ */
+export function wordsEased(words: WordsShare, sizes: readonly number[] = wordSizes()): WordsShare {
+  if (words.fall >= WHOLE) return words;
+  const fall = Math.max(NONE, words.fall);
+  const legs = sizes.length - WHOLE;
+  if (legs <= NONE) return { ...words, fall: settling(fall) };
+  const leg = Math.min(Math.floor(fall * legs), legs - WHOLE);
+  const along = fall * legs - leg;
+  const from = sizes[leg]!, to = sizes[leg + WHOLE]!;
+  const bent = leg > NONE && leg === legs - WHOLE ? soft(along) : settling(along);
+  return { light: words.light, fall: settling(fall), scale: from + (to - from) * bent };
+}
+
 /** PICK H4: whether a frame of a swap lays the hand's new cards; before it, the cards before the swap. */
 export function laysNew(shares: HandShares | null | undefined): boolean {
   return shares !== null && shares !== undefined && shares.swap !== null && shares.swap >= HALF;
@@ -155,6 +218,55 @@ function drawn(card: LayoutElement, said: CardShare, over: number, steady: boole
   return moved;
 }
 
+/** Where an element stands in the file: its own box in the place of every element it lies in; null where it has no box or is not there. */
+function placeOf(elements: readonly LayoutElement[], el: LayoutElement, left = NONE, top = NONE): number[] | null {
+  for (const other of elements) {
+    const box = other.box;
+    if (other === el) return box === undefined ? null : [left + box[X]!, top + box[Y]!, box[WIDTH]!, box[HEIGHT]!];
+    const found = placeOf(kidsOf(other), el, left + (box?.[X] ?? NONE), top + (box?.[Y] ?? NONE));
+    if (found !== null) return found;
+  }
+  return null;
+}
+
+/**
+ * PICK W2: how far over their rest the words begin their fall, in the file's units: the room between the
+ * words at the most of their sizes and the lowest piece of the strip that stays over them, or the top of what
+ * the file lays where none does. So the whole fall lies under what stays, and where there is no room there
+ * is no fall (the schedule's P8, src/app/hand-moment/stage.ts `dropOf`).
+ */
+function roomOver(elements: readonly LayoutElement[], word: LayoutElement): number {
+  const rest = placeOf(elements, word);
+  if (rest === null) return NONE;
+  const most = Math.max(...wordSizes());
+  const left = rest[X]! + rest[WIDTH]! / HALVES - (rest[WIDTH]! * most) / HALVES;
+  const right = left + rest[WIDTH]! * most;
+  const top = rest[Y]! + rest[HEIGHT]! / HALVES - (rest[HEIGHT]! * most) / HALVES;
+  const laid = elements.filter((el) => shown(el) && el.box !== undefined);
+  let ceiling = Math.min(top, ...laid.map((el) => el.box![Y]!));
+  for (const el of laid) {
+    if (el.pin === undefined || el.pin === CENTRE_PIN) continue;
+    const box = el.box!;
+    const bottom = box[Y]! + box[HEIGHT]!;
+    if (box[X]! < right && left < box[X]! + box[WIDTH]! && bottom <= top && bottom > ceiling) ceiling = bottom;
+  }
+  return Math.max(NONE, top - ceiling);
+}
+
+/** The words on a frame: their light as said, their size and their box grown about their middle, lifted by the fall still to go. */
+function dropped(word: LayoutElement, said: WordsShare, room: number): LayoutElement {
+  const faint = lit(word, said.light);
+  const rest = word.box;
+  if (faint.hidden === true || rest === undefined) return faint;
+  const eased = wordsEased(said);
+  const lift = (WHOLE - eased.fall) * room;
+  if (lift === NONE && eased.scale === WHOLE) return faint;
+  const [x, y, width, height] = [rest[X]!, rest[Y]!, rest[WIDTH]!, rest[HEIGHT]!];
+  const moved: LayoutElement = { ...faint, box: [x + width / HALVES - (width * eased.scale) / HALVES, y + height / HALVES - (height * eased.scale) / HALVES - lift, width * eased.scale, height * eased.scale] };
+  if (word.size !== undefined) moved.size = word.size * eased.scale;
+  return moved;
+}
+
 /** The list with each element that changed in its place; the very list where none did. */
 function remade(list: LayoutElement[], made: Map<LayoutElement, LayoutElement>): LayoutElement[] {
   let changed = false;
@@ -174,10 +286,11 @@ const RESTING: CardShare = { light: WHOLE, rise: WHOLE, pulse: null, fall: NONE 
 
 /**
  * The hand of a frame. `elements` is the hand as laid, never changed; `shares` the frame's shares; `steady`
- * is said by who calls where Flashing is reduced or off. Gives the list to draw: the list given where every
- * share is whole.
+ * is said by who calls where Flashing is reduced or off; `stage` the frame's words and the light of the
+ * strip's centre (null or absent: the words and the centre stand as laid). Gives the list to draw: the list
+ * given where every share is whole.
  */
-export function handParts(elements: LayoutElement[], shares: HandShares | null | undefined, steady = false): LayoutElement[] {
+export function handParts(elements: LayoutElement[], shares: HandShares | null | undefined, steady = false, stage?: StageShares | null): LayoutElement[] {
   // No frame: no moment is counted (a still's page, a core of a test), and an open hand is drawn at rest as laid.
   if (shares === null || shares === undefined) return elements;
   shares.cards.forEach((card, at) => {
@@ -198,5 +311,18 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
     made.set(card, said === undefined ? lit(card, NONE) : drawn(card, said, over, steady));
   });
   for (const tool of handTools(elements)) made.set(tool, lit(tool, shares.tools));
+  if (stage !== null && stage !== undefined) {
+    const words = stage.words;
+    if (words !== null) {
+      held('words.light', words.light, 'number');
+      held('words.fall', words.fall, 'number');
+      if (!(Number.isFinite(words.scale) && words.scale > NONE)) throw new Error(`The hand's share words.scale is no size: ${words.scale}`);
+    }
+    held('centre', stage.centre, 'number');
+    // PICK W3: the words alone drop. No words: they are not there.
+    for (const word of handHeading(elements)) made.set(word, words === null ? lit(word, NONE) : dropped(word, words, roomOver(elements, word)));
+    // PICK W4: the strip's centre, by its light.
+    for (const el of elements) if (el.pin === CENTRE_PIN && shown(el)) made.set(el, lit(el, stage.centre));
+  }
   return remade(elements, made);
 }
