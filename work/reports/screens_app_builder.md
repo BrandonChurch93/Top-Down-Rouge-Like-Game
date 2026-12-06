@@ -1,3 +1,103 @@
+## T50, ROW 1: THE REVIEW DOOR OPENS AT `field_zoom_review_start` (addendum 034; the lead's order of Dec 5, 7:49 PM MT and his word of 7:55 PM, "as you built it STANDS"). Written 8:41 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json MOVES ONLY AS THE DATA'S DV65 AND DV66 DO (agent/data-views 0b5f1a50, merged at 97eb571c under c0b922f1); no line of mine touches it. No layout, kit part or style moves: no sha owed to the sheets' painter.
+
+RED FIRST, said before the rest:
+- TWO FILES ARE RED ON THIS HEAD AND NOT BY A LINE OF MINE: tests/ui/ride-list.test.ts (4 tests) and tests/ui/words-made.test.ts (4 tests), every one at "is of this tree's data": the stored rides of replays/ (la1-1-all-seed-0, la1-1-death-revive, la1-1-death, la1-1-none-seed-0) say dataHash 1943601256872e5c... and this tree's data is 649de8013197f273... The data moved by DV65 and DV66 (addenda 033 and 034's row, the chase's prose value), which main bb9f84f1 does not hold; the stick round took 57c0bc2f, before that merge, so it is green there. MEASURED the other way round: the same two files passed on da22e0e2 (main's data; 237 files, 0 failed). replays/ is not mine: THE RIDES ARE RECORDED ANEW BY THE CAPTURE BUILDER WHEN THE DATA'S T50 CHILD LANDS, as the lead's word of 7:55 PM has it ("recorded anew when the data moves"). tests/ui/binders/results-line-row.test.ts, the third he named, is GREEN here.
+- MY OWN FAULT: the cure e1050f26 turned one test of mine red, tests/app/review-door.test.ts (3) "the first press of RIDE rides level 1 as without the word", and I had pushed it having run tests/app/review-zoom.test.ts alone. The narrow list found it. It asked addendum 032's rule 4 as it stood (none chosen) of a copy that now opens with a row chosen. cb81cb0e moves it to 034: with the row let go the ride is the plain game's whole (same start, same state, same bytes kept); with no row pressed the start is the plain start and the row, nothing else, and every entry the store keeps is the plain page's to the byte but the ride kept.
+
+THE LINE on agent/screens-t50 (never rebased, never forced), over agent/screens-t49-child c0b922f17e3b04559f0b00d811b6d44ffc212d15:
+1. cf44388fe1d3271dda593453307d72d8fd07666c: the merge of main bb9f84f150ca31cc1bc0f703a460adb27c46fc08.
+2. cb948a0bfd18ff011014f58aacf26f62a2695fb5: RED, tests/app/review-zoom.test.ts. MEASURED on cf44388f's src: 5 failed, 26 passed of 31.
+3. e1050f269056ed5e66370c5719427790434f8356: the cure, src/app/review-door.ts alone. 31 of 31.
+4. cb81cb0ec162a91b07dbb830da8fbb96615f7d1d: tests/app/review-door.test.ts (above).
+5. 245b6aa991c0e2a75a0c83a66dbfe737d94ddbf5: tests/app/page-check.mjs, the review case plays 034.
+6. this report.
+
+WHAT IT HOLDS (src/app/review-door.ts): `REVIEW_START = 'field_zoom_review_start'`; the door's `chosen` opens at that setting's value where it is a number, a row of the list (`fieldZoomChoices`) and a row a test has ridden (`fieldZoomRidden`); else it opens with none chosen, as before (034 rule 1). A press is as before (rule 2). The plain build holds none of it (rule 3: the page check's line of dist's scripts still passes). No word is added (rule 4).
+
+MEASURED ON 245b6aa9 (8:25 PM to 8:40 PM MT, each run alone, niced; nothing beside any but file writing and reads of under a second):
+- `npx tsc --noEmit`: 0. `npm run build`: 0. `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- `npx vitest run tests/ui tests/app` on 245b6aa9's src with review-door.test.ts as it stood at e1050f26: 238 files, 3 failed, 235 passed; 3,106 tests, 9 failed, 3,097 passed (the 8 of the stored rides and the 1 of mine above). After cb81cb0e, `npx vitest run tests/app/review-door.test.ts tests/app/review-zoom.test.ts`: 2 files, 57 passed of 57. The whole narrow list was NOT run again after cb81cb0e (one test file moved; src untouched since the run).
+- `node tests/app/page-check.mjs only=review` on the built page: 35 PASS, 0 FAIL, "page-check: all passed". The new line, in the four windows: "the copy opens with the row 0.75 chosen (addendum 034): its first ride carries it and its field stands at it with no row pressed, the plain page's carries none; that row pressed on a copy opened anew is let go, the Title stays, and RIDE's start carries none".
+- THE WHOLE PAGE CHECK joins the landing's proofs: MEASURED whole on c8f36946 (the stick round, 7:51 to 8:23 PM): 670 PASS, 0 FAIL. On THIS head only the review case was run; the whole check on this head is NOT run.
+NOT MEASURED: the whole npm test; the page check's new line against the src before the cure (its red is the unit test's, 2 above).
+Free disk: 4.9 G of 25 G.
+
+PICKS: none new. The door's pick 5 of addendum 032 stands as written there.
+
+A TIME I DID NOT READ: my mail to the data's builder about the stick's look said "7:56 PM (clock read)"; the clock was not read at that instant and read 7:53 PM just after. My fault; said here.
+
+NOT DONE, my rows in the lead's order (8:37 and 8:39 PM): ROW B the stick drawn (stills to the lead first); ROW A the mark that RIDE was taken (red first; "stands on the first frame after the press and never goes backward"); ROW C the chest's show wired when the cards builder's sha comes; the sideways card with ROW D (Knight's Lance's two-line name against its tags on the iPad); O1687; tests/ui/marker-foot.test.ts at the closer view; the two-line warning plate; the sideways Title's "Field view" line; the wallet's own line; the five CARRY lines of the chest moments when the second helper names them.
+
+## THE STICK CHASE AND THE FOUR ROWS OF CONTROLS (agent/screens-t49-child c0b922f1; the stick round took its 57c0bc2f). The report owed since 6:30 PM, laid here whole; written with the section above.
+
+src/data/MANIFEST.json: the stick's own shas (to f5ffc137, and the capture builder's 57c0bc2f over it) do NOT move it. The head moves it ONLY AS the data's DV65 and DV66 do (agent/data-views 0b5f1a50, merged), no line of mine. No layout, kit part or style moves: no sha owed to the sheets' painter.
+
+THE LINE, a plain line over trial/t49 06dea629de9dc0b458430ffc3a456b318d511d94 (never rebased, never forced):
+1. 619e17d33d7858033574379a22cecf91c648d96c: tests/app/page-check.mjs alone, the cherry-pick of 972cabe0 (the review case plays Restart from Pause; the lead's YES of 4:01 PM; it is NOT in the T49 trial head and rides here, by the lead's word of 5:35 PM).
+2. 00c0d54d2697301cae2f4ccae27c39775ec570ea: RED, tests/app/touch-chase.test.ts.
+3. 5df81580ede360f2fee583294adfb353787792a9: THE CHASE (first sha the lead may cut after). src/app/inputs/touch.ts, src/app/game.ts.
+4. 337e1f2aeaec8eaa24c03f62ac0b84d038655ec3: RED, tests/app/touch-rows.test.ts and the page check's case only=stick.
+5. a4bc1e8cef9a6104b9075150b04817d932394377: THE FOUR ROWS OF CONTROLS (second sha). src/app/inputs/touch.ts, src/app/open.ts, src/app/game.ts.
+6. f5ffc13736a291bd218fef4dc0671771752582cd: tests/app/page-check.mjs alone (my fault in the page case of 4, see below). THE WHOLE PAGE CHECK WAS MEASURED ON THIS SHA.
+7. 57c0bc2faf51198dbdcdafb72e30f531f86acf8f: the capture builder's own commit over 6 (READ by its message: the proof's finger moves the stick's own reach over its sensitivity, read at the page's door as it lands, and its point is not rounded to a whole pixel). THE STICK ROUND (trial/t49s c8f36946) TOOK THIS SHA: it holds the chase's number typed once as a marked stand-in, and NOT 8 and 9 below, which come with T50 on agent/screens-t50.
+8. 97eb571c1969b84235eadd1c546acdf1a8dbb53b: the merge of the data's DV66 (agent/data-views 0b5f1a50a41141398737c7489da72d489703569f, which holds DV65 de0833ad).
+9. c0b922f17e3b04559f0b00d811b6d44ffc212d15: the stand-in goes: CHASE_BEYOND_RADII = proseNumber('touch_stick_chase_beyond_radii'). src/app/inputs/touch.ts alone.
+10. this report.
+WHERE THE LEAD MAY CUT: after 3 (the chase alone, the stick reads the player's MODE), after 6 or 7 (both cures, the number typed once as a marked stand-in), or the head (no number typed).
+
+RED FIRST, MEASURED:
+- 00c0d54d on 06dea629's src, `npx vitest run tests/app/touch-chase.test.ts`: 9 failed, 2 passed of 11. (The two that pass are the drags of 1 and 2 radii asked of a stick that names no distance: they hold the old travel. The red tree asks drags of 1 and 2 radii, the cure's 1 to 4: the list of drags is reckoned from the cure's own distance. STATED so that the count of tests, 11 red and 13 green, does not surprise.) On 5df81580: 13 passed of 13.
+- 337e1f2a on 5df81580's src, `npx vitest run tests/app/touch-rows.test.ts`: 8 failed, 2 passed of 10 (the two of the mode, cured with the chase). On a4bc1e8c: 10 passed of 10.
+- 337e1f2a on the BUILT page of 5df81580, `node tests/app/page-check.mjs only=stick`: 2 FAIL. A WEAK RED, said plainly: it fails because the page has no door window.game.stick() to read the stick by, not by a wrong number.
+- MY FAULT in the page case of 337e1f2a: it pressed a `:more` control of every row, but the dead zone and the sensitivity are laid as sliders, for which the list lays none. On the built page of a4bc1e8c its first line FAILED on that ("laid": true, true, false, false) while the stick's own line passed. f5ffc137 taps each row by a finger on its control as laid (a stepper's next choice; a slider's groove three quarters along). On f5ffc137: 2 PASS.
+
+WHAT IT HOLDS:
+- THE CHASE (src/app/inputs/touch.ts `move`): in floating mode a finger farther from the stick's middle than the plan's distance draws the middle after it on the line between them, to that distance exactly, on the same move. Fixed, the middle does not move. `middle()` says where it stands. A new finger begins where it lands.
+- THE ROWS: the app's stick is `playerStick(read)` on the store's reader (src/app/game.ts): the placement is read as a finger lands, the dead zone and the sensitivity at each reading of the steer, the size at each `fit` (as the window is laid, and again as a finger lands, so a size set since counts). `window.game.stick()` (AppGame, mine) says the radius, the middle and the steer for the page check.
+
+MEASURED ON f5ffc137 (4:59 PM to 6:13 PM MT, each run alone, nothing of mine beside it but file writing and reads of under a second):
+- `npx tsc --noEmit`: 0. `npm run build`: 0.
+- `npx vitest run tests/app` (the narrow list): 69 files passed, 929 tests passed, 0 failed, 0 skipped; 2 min 6 s.
+- `node tests/app/page-check.mjs`, whole, the four windows: 670 PASS, 0 FAIL, "page-check: all passed", exit 0; 33 minutes (5:40 to 6:13 PM). The two of only=stick are among them; Restart from Pause PASS in the four windows; the touch rides of `devices` PASS ("the finger on the stick through a hand", "a finger that went down on a control never becomes the stick").
+- Before it, on 06dea629 + 619e17d3 (mailed 5:33 PM): 668 PASS, 0 FAIL, 33 minutes.
+MEASURED ON THE HEAD (after the merge of DV66 and the swap): on c0b922f1 (mailed 7:45 PM): `node tests/app/page-check.mjs` whole, alone: 670 PASS, 0 FAIL (wide 165, ipad 142, phoneUpright 150, phoneSideways 150, 63 of no window); tests/app/touch-chase.test.ts 13 of 13, tests/app/touch-rows.test.ts 10 of 10. tsc 0 was measured on the merge of main over it (cf44388f), not on c0b922f1 itself. The tests/ui list was NOT run on c0b922f1; see the section above for what it would have shown (the stored rides).
+NOT MEASURED: the whole npm test; hostcheck; the whole page check on the head (it was measured on f5ffc137: what came after is the capture builder's tool and test, the data's two commits and one line of src/app/inputs/touch.ts that reads the same number from the data).
+Free disk: 4.9 G of 25 G (read 8:40 PM).
+
+THE LEAD'S (4), THE FINGER'S TRAVEL THAT TURNS THE KNIGHT. MEASURED by a script (/tmp/chase/zz-chase-measure.test.ts, not committed; its numbers in out/work/chase/measure.json): the stick of 06dea629 (copied out of git) beside the child's, each at a radius of 1,000 units, the finger moved a unit a move; the drag to one side, then back until the lean to the other side is the facing's own flip (`facing_flip_deadzone` 0.15 of a full lean; the first steer to the other side comes 0.01 radius earlier, at the dead zone 0.14). At the data's start (sensitivity 1.0, dead zone 0.14):
+
+| drag, radii | before, radii | after, radii | medium (12.0 mm), mm | small (9.6 mm), mm | large (14.4 mm), mm |
+|---|---|---|---|---|---|
+| 1 | 1.15 | 1.15 | 13.80 -> 13.80 | 11.04 -> 11.04 | 16.56 -> 16.56 |
+| 2 | 2.15 | 1.50 | 25.80 -> 18.00 | 20.64 -> 14.40 | 30.96 -> 21.60 |
+| 3 | 3.15 | 1.50 | 37.80 -> 18.00 | 30.24 -> 14.40 | 45.36 -> 21.60 |
+| 4 | 4.15 | 1.50 | 49.80 -> 18.00 | 39.84 -> 14.40 | 59.76 -> 21.60 |
+- A PATH INSIDE THE DISTANCE: 200,001 reads of a spiral that stays inside 1.35 radii, the two sticks side by side: 200,001 the same, number for number; the child's middle stayed where the finger landed.
+- ON THE BUILT PAGE, a finger dragged 3 radii to the right and then 2 back (/tmp/chase/drive.mjs), upright phone and iPad alike: BEFORE the rules' last steer stays x 1000 and the knight faces right; AFTER it is x -650 and he faces left.
+- WHAT THE NUMBER DOES NOT CURE, said plainly: after the chase a reversal still costs 1.5 radii of travel, 18.0 mm at medium. That is the plan's 1.35 as written and not loosened. Whether 18 mm reads as responsive to Brandon is UNKNOWN. A shorter leash is a change of the plan's number, his word; so is the size of the stick (small: 14.4 mm).
+
+THE LEAD'S (3): NO LINE OF src DRAWS THE STICK (READ by a search of src: no base, no knob; the plan's look LR245 is a PROPOSAL, "drawn by code", and src/data/ui/screens_run.json says of it "has no picture yet"). So there is no drawn base to ease "softly", and no owner to mail. The sheet marks the finger, the place it landed and the stick's middle and radius BY SCRIPT and says so on its face.
+
+THE LEAD'S (5), FINGER PATHS: no stored ride holds a finger; they hold steer. tools/playproof.mjs drove a finger 2.35 radii from its landing on the upright phone and reckoned every offset from the landing: with the chase its steer would skew. The capture builder cured his own file (his word of 5:04 and 5:57 PM): 57c0bc2f, READ by its message only, not run by me. tests/app/page-check.mjs `devices` leans its finger from a quarter to three quarters of the width, past the distance, and reads only "right" and "none": MEASURED unchanged (PASS). tests/app/inputs, tap and store-seams drive a stick inside one radius: MEASURED green.
+
+THE SHEET FOR BRANDON (not committed; made by /tmp/chase/sheet.py, which PROVES the stills differ):
+- /tmp/chase/out/stick-chase-before-after--trial-t49-06dea629-phoneUpright.jpg (1,242,482 B) and ...-ipad.jpg (1,396,599 B); the proof beside them (...-proof.json). Stills by window.showcase.gamePng() at 100 percent, the lower part of the window; JPEG, because the PNG of the painted field weighed 6.9 MB, over the 3,000,000 B a proof may weigh.
+- MEASURED by the script: the stills before and after differ (upright phone 2,847,742 px, iPad 2,894,743 px); the knight's facing differs (right before, left after); the marked middles differ (upright phone 353.7 px -> 712.1 px across, iPad 614.4 -> 853.3). "Before" is the dist of 06dea629's src, "after" the dist of a4bc1e8c's.
+
+PICKS, each marked `PICK` or `STAND-IN` in the code:
+1. src/app/inputs/touch.ts `move`: the STEERING middle follows at once (the lead's lean); "softly" is left for a drawn base, and none is drawn. (BALANCE-feel.md l.270 gives no rate.)
+2. src/app/inputs/touch.ts `chaseRadii`: at a sensitivity under 0.85 / 1.35 (the row's lowest step, 0.6) the distance is the full gallop's travel, 0.85 / sensitivity radii (1.42 at 0.6), so that a far drag still reaches the full gallop; at every other step it is the plan's 1.35. (l.270 against l.273 and l.261.) QUESTION to the lead with this pick.
+3. The stand-in of 5df81580 to 57c0bc2f (the number typed once) is gone at the head.
+4. tests/app/page-check.mjs only=stick: the window is the first judged window that has touch (ipad); a slider is tapped three quarters along its groove.
+
+NOT DONE, and what I saw beside the work:
+- THE FIXED STICK'S PLACE IS NOT THE DATA'S. src/app/game.ts rests it at the middle of the stick's zone (on the iPad 1024, 1228.8 of 2048 x 1536). The data holds the plan's place (`touchStickPlace(family)`: 103 pt inside the bottom edge; left on the iPad and the sideways phone, middle on the upright phone). With the mode now live, a player who picks `fixed` gets a stick that is drawn nowhere and stands where the plan does not put it. Owed, red first, for T50; my pick: `touchStickPlace`.
+- The stick is not drawn (above). Until it is, `fixed` cannot be found by eye.
+- Addendum 034's row (the review door opens with `field_zoom_review_start` chosen): my pick is T50 as a child of its own with its own page check, begun as soon as this is handed in; it is not in this child.
+- Two mails of mine carried a time I had not read from the clock at that instant (to the capture builder "5:06 PM", to the data builder "5:09 PM"; the clock read 5:07 PM after both). My fault; every time since is read.
+
 ## THE VIEW'S CHOICE ON THE REVIEW DOOR (addendum 032; the lead's ruling of Dec 5, 3:01 PM MT), over the field rule's 031e0cc6. Written 3:45 PM MT, Dec 5, 2026 (clock read before this line was written).
 
 src/data/MANIFEST.json MOVES ONLY AS 031e0cc6's (no line of mine touches it). No layout, kit part or style moves by my lines: no sha owed to the sheets' painter.
