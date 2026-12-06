@@ -146,6 +146,108 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE JOIN OF THE LURE BOLTS on the seat's head, its one red cured; the measure of ab543e55; my line on J2b's three shas (the lead's words of Dec 6, 2026, 1:23 and 2:14 PM MT; written 2:22 PM MT)
+
+Signed J2. The code head of this block is `ca0de0f7cde8bebba12b27c2103414aded4ce812`; the commit that
+carries this block differs from it by this file alone.
+
+### What the head holds over ab543e55
+
+| sha | whose | what |
+|---|---|---|
+| `a3887bcdc28c2e485c54da3a845147b6c6e2e8c7` | J2b | O734: the print of a Warchief's ride that reaches no fight names the fight that holds it (tests/sim/boss/warlord-ride.ts, a test's helper) |
+| `dc52ceb3b008bad142cbd642929ca74c734731fd` | J2b | his merge of ab543e55 |
+| `d40a3d1ad36706c67e296dfcc9ebf46d9a0c9c9a` | J2b | O790: tests/sim/boss/role-corners.measure.test.ts, run only with LANE_CORNERS=1 |
+| `119aa86f9002a0214235d7f15499fb7f73093cc8` | SIGNS B | the join (holds his 7e0136bf, red first): src/sim/boss/marksman-la7.ts `lines: lureLines` |
+| `10fe49d1b0bd9a7958dff1216763372b58623b49` | J2 | the merge of 119aa86f |
+| `b8ef3d3db6c214f9e801cf089ccb56e4b38e2f2b` | J2 | the cure of the reader: tests/sim/boss/marksman-shot-mouth.test.ts alone |
+| `ca0de0f7cde8bebba12b27c2103414aded4ce812` | J2 | the todo made a test: tests/sim/boss/marksman-la7-lure.test.ts alone |
+
+No file of src moved by my hand in this block. src/data/MANIFEST.json: NOT MOVED (MEASURED,
+`git diff --stat 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee HEAD -- src/data/MANIFEST.json` prints nothing).
+
+### The red, and its cure
+
+- THE RED, MEASURED 2:11 PM MT on the merge 10fe49d1, three files (marksman-shot-mouth, marksman-la7,
+  marksman-la7-lure): 1 failed, 73 passed, 1 todo. The one: marksman-shot-mouth clause 3, "a bolt's flown,
+  burst, tick 1 of 2: expected 0.6949599800649666 to be close to 0.5212199850487258", as SIGNS B found it.
+- WHY: the reader took every entry of the bag as a straight bolt of its own. A bent bolt is pieces, and by
+  the contract's T49 each piece says the BOLT's mouth ("the place it left its maker") and the BOLT's way
+  ("from its mouth along the path it flew (not the straight line, where it turns)"). The role was right; the
+  reader was the fault, and it is my file.
+- THE CURE (b8ef3d3d): the reader puts the lines that locked on a tick together as the contract reads them
+  (`thingOf`): the pieces of one thing are one bolt from its first piece's first point; a piece's flown is the
+  bolt's way on that tick, held to the piece's own stretch; only the first piece says nought at its release.
+  Clause 3 also holds that pieces of bent bolts flew and were read in each form, so the reading is not empty.
+  No check taken away: every expect of the straight bolt stands as it stood.
+- MEASURED 2:12 to 2:13 PM MT: the file 3 passed of 3 (land 7: 19 bent bolts of 181 pieces; the stronger
+  form 12 of 115); tsc 0. It bites, by mutation of src, each set back, 1 failed of 3 each: a piece's flown
+  its own way alone; a piece's mouth its own first point; the join's line taken out.
+- THE TODO MADE A TEST (ca0de0f7): on the Marksman as the table builds it (`rolesOn`) in her land, both
+  forms, the burst locks as bent bolts, as many as the kit's count, each one thing by the contract's word,
+  the contract's guard finds no fault on any tick of the showing, and the lines are, piece for piece, those
+  the arc alone lays in the same scene. MEASURED 2:14 PM MT: the file 27 passed, 1 todo of 28; tsc 0. It
+  bites: with the join's line taken out, 2 failed ("expected 1 to be greater than 1"); set back.
+- ONE TODO STAYS, named: the real loop's part, a ride of her fight by the riders.
+
+### MEASURED on ca0de0f7 itself
+
+- tsc --noEmit: exit 0.
+- `nice -n 10 npx vitest run tests/sim/boss`, alone (beside it: one push, reads of files, one mail), 2:14:26
+  to 2:21:11 PM MT: exit 0; 277 files (273 passed, 4 skipped); 4,656 passed, 0 failed, 37 skipped, 12 todo.
+  Beside ab543e55's folder: one file more (J2b's measure, skipped without its word), 3 tests more passed,
+  6 more skipped (his measure's six), the todos 12 as before (one made a test, one named anew).
+- The quick list, `npm run replay` and `npm run build` on the head that carries this block: in the block
+  above this one when they are run; until then NOT RUN on the join.
+
+### What the join still waits for (not mine to give)
+
+- THE SCENE'S ROW: agent/scene-t54 `2533cafeda95cd9b1946114f33879a1d1d53b931` (STATED by the scene builder,
+  1:38 PM MT: bolt-pieces.test.ts 6 passed; it reads Hazard.pieceOf by thingOf and piecesOf). Not fetched,
+  not run by me. My word to him: the live shape is as he says, with the one edge of `bandOn`'s short
+  capsule across the line at the bolt's own two ends.
+- THE CONTRACT'S CLAUSE "joints meet": agent/contract-t54 `1a9e8d1228b3ef900d915cc3861203cbecbe1b04`
+  (STATED by the contract builder; asked of two pieces both in the phase 'tell', my pick). By a probe of
+  mine, never committed, with his three files of 93401743 laid over ab543e55: the lure file 25 passed,
+  1 todo; with the role's reach to the joint taken out, 1,935 faults. STATED until his sha is merged here.
+- THE RIDERS' RIDE of the Courtier's fight: asked 2:15 PM MT on ca0de0f7; queued behind the lead's two
+  orders, to about 3:20 PM MT (STATED by the riders, their mail, stamped 2:21 PM MT by them). How the way-out reader
+  weighs ten thin capsules is UNKNOWN until then.
+- SIGNS B hands the join in, together with the scene's row (the lead's word of 12:29 PM MT).
+
+### THE MEASURE OF ab543e55 (TAKEN FOR T54 by the lead, 2:14 PM MT; as mailed 2:08 PM MT)
+
+Each run alone, one at a time, on ab543e55ea1def06c9566581097ae6192d1cf4ee itself.
+
+| what | when (PM MT) | result |
+|---|---|---|
+| tsc --noEmit | before 1:08 | exit 0 |
+| tests/sim/boss | 1:08:32 to 1:15:16 | exit 0; 276 files (273 passed, 3 skipped); 4,653 passed, 0 failed, 31 skipped, 12 todo |
+| the quick list (work/INTEGRATION.md) | 1:15:53 to 1:27:36 | exit 0; 158 files; 1,370 passed, 0 failed, 37 skipped, 4 todo |
+| npm run replay | 1:27:54 to 2:07:31 | PASS 14 of 14 |
+| npm run build | 2:07:38 to 2:08:08 | exit 0; dist 3,785 files, 145,965,052 B |
+
+Free disk after them 3.5 GB. NOT RUN: the whole `npm test` (the lead's word of 3:36 AM MT). The three reds
+of the marks' list on MARKS 67 (ring-fence-wired 2, sweep-beam-wired 1) are STATED by the marks painter to
+wait for the scene's wiring; they are outside the folder and the quick list and were not run by me.
+Between the folder and the quick list, in a gap, a probe of 3 s (the contract's clause, above).
+
+### My line on J2b's a3887bcd, dc52ceb3 and d40a3d1a: READ AND RUN
+
+- READ, each diff whole: a test's helper and a measure only; no file of src; no expect moved or taken away.
+- RUN by me, alone, on d40a3d1a: tsc 0.
+- `LANE_CORNERS=1`, 2:09:31 to 2:09:38 PM MT: 6 passed of 6. His figures as the run printed them: S1 and S4,
+  a rider on the farthest corner NOT hit by 0.053 L; W4's told side of radius 10.600 L, 15.542 to 19.970 L
+  beyond the wall; 0 hazards of the card told on a tick a row hurts.
+- `WARCHIEF_RIDES=1 ... -t "plain, away, straight"`, 2:09:45 to 2:10:56 PM MT: 1 failed, as he says
+  ("expected -1 to be greater than 0"; "held in fight 2 of the level (Brigand Quarrelmaster), stage fight,
+  named at tick 27362, 1098.97 s before the ride's last tick 93300, its body at 99.1%").
+- The same with `WARCHIEF_UNKEPT=1`, 2:10:56 to 2:11:06 PM MT: 1 passed ("the run ended before the fight
+  (death) at 117.12 s ...; in no fight").
+- NOT RUN by me: his figure over the four files; the other nine rides of the ten.
+- The lead's ruling of 1:23 PM MT on O790 (the corners no cure; W4's mark follows the plan, LR105) is J2b's
+  next work in warlord.ts, red first, through me. warlord.ts is under his hand from 1:33 PM MT.
+
 ## J2b: A MEASURE, NO CURE (O790): W4's told sides beside the ring's wall, and the STAND-IN's four corners beside the paint's box (Dec 6, 2026, 1:18 PM MT)
 
 Signed J2b. The lead's YES of 1:12 PM MT: "a measure first on the code of today, no cure before the numbers are with

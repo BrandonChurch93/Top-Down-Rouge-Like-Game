@@ -23,6 +23,7 @@ import { PIECE_OF, beatsBegin, sayMarks } from '../../../src/sim/boss/beats';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Flown, MarksmanKit, MarksmanSeams, Shot } from '../../../src/sim/boss/marksman';
 import { LINE_SHAPE, lureArc, lureLines, lurePieces } from '../../../src/sim/boss/marksman-la7-lure';
+import { rolesOn } from '../../../src/sim/boss/roles';
 import { mayLand, ofSpentGroup, wordsBegin, wordsLanded } from '../../../src/sim/rider/words';
 import type { WordsOwn } from '../../../src/sim/rider/words';
 import { at, fightOf, hazardById, inside, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
@@ -703,6 +704,39 @@ describe('where the arc of the plan cannot be laid the kit\'s straight line is t
   });
 });
 
+describe('the table of roles hands the Courtier the arc (roles.ts, rolesOn; marksman-la7.ts, the signs\' builder\'s one line, `lines: lureLines`, in the seams of Follow Her Through)', () => {
+  /** The Marksman as it is built, with every land's signature, in its fight of her land. */
+  const built = (strong: boolean): F => roleFixture((frame) => rolesOn(frame).Marksman!, 'Marksman', strong, LAND) as unknown as F;
+
+  for (const strong of [false, true]) {
+    it(`${strong ? 'the stronger form' : 'the plain form'}: on the role as it is built, with every seam of her signature, her burst locks as bent bolts, as many as the kit's count, each one thing by the contract's word, and they are the very lines the arc alone lays in the same scene`, () => {
+      const f = built(strong);
+      const faults: string[] = [];
+      show(f, apart(f), () => {
+        for (const fault of pieceStrays(f.state.hazards)) faults.push(`tick ${f.state.clock.tick}: ${fault}`);
+      });
+      const all = bolts(f);
+      expect(all).toHaveLength(f.kit.burst.count);
+      for (const pieces of all) {
+        expect(pieces.length).toBeGreaterThan(1);
+        const head = pieces[0]!.hazard;
+        for (const [i, p] of pieces.entries()) {
+          expect(p.hazard.pieceOf, `piece ${i} of the bolt of hazard ${head.id}`).toBe(i === 0 ? undefined : head.id);
+          expect(thingOf(p.hazard)).toBe(head.id);
+          // One bolt: each piece begins where the one before it ends.
+          if (i > 0) expect(first(p.shot)).toEqual(last(pieces[i - 1]!.shot));
+        }
+      }
+      expect(faults).toEqual([]);
+      // The arc alone, in the same scene: the same lines, piece for piece.
+      const alone = fixture(strong);
+      show(alone, apart(alone));
+      const lines = (x: F) => bolts(x).map((pieces) => pieces.map((p) => [p.shot.x0, p.shot.y0, p.shot.x1, p.shot.y1]));
+      expect(lines(f)).toEqual(lines(alone));
+    });
+  }
+});
+
 describe('what waits for another hand', () => {
-  it.todo('the table of roles hands the Courtier the arc with her signature, and on the real loop her burst is three bent bolts (roles.ts and marksman-la7.ts are the signs\' builder\'s: his one line, `lines: lureLines`)');
+  it.todo('on the real loop, in her fight of a level, her burst is bent bolts (a ride of the Courtier\'s fight by the riders: the lead\'s word of Dec 6, 2026, 12:19 PM MT; asked of the riders\' builder)');
 });
