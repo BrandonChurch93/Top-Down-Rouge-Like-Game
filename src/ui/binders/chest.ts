@@ -664,6 +664,12 @@ export function chestCounts(): number[] {
 const PEAKS = ['chest_peak_one', 'chest_peak_three', 'chest_peak_five'] as const;
 const PARTS: Record<Exclude<ShowPart, 'peak'>, string> = { lands: 'chest_lands', lid: 'chest_open', calm: 'chest_open', rise: 'chest_burst', lock: 'chest_lock_in' };
 
+/** The peak composed for a chest of the overlay's count of places; none for a count the data does not name. */
+function peakOf(overlay: ChestOverlay): string | undefined {
+  const counts = chestCounts();
+  return counts.length === PEAKS.length ? PEAKS[counts.indexOf(overlay.count)] : undefined;
+}
+
 /**
  * The composed moment of a part of the show (SCREENS-run.md l.447 to l.450: the chest lands, `Open`, the light
  * bursts, each item locks in; addendum 030, rule 10: "The chest stands as the calm open-chest frame"). A peak
@@ -672,7 +678,7 @@ const PARTS: Record<Exclude<ShowPart, 'peak'>, string> = { lands: 'chest_lands',
 export function showMoment(part: ShowPart, overlay: ChestOverlay): string {
   if (part !== 'peak') return PARTS[part];
   const counts = chestCounts();
-  const peak = counts.length === PEAKS.length ? PEAKS[counts.indexOf(overlay.count)] : undefined;
+  const peak = peakOf(overlay);
   if (peak === undefined) throw new Error(`No peak is composed for a chest of ${overlay.count} places: the data names ${counts.join(', ')}`);
   return peak;
 }
@@ -898,9 +904,9 @@ function oneChest(elements: LayoutElement[], file: LayoutFile, sibling: ((moment
 /**
  * The opened chest is drawn whole and clear, or not at all (research/round7/compose/look/chest/RULES.md l.125,
  * rule 21: "it is never drawn half hidden"). The cards may lie over the open top (the ruling's way B).
- * PICK (no line says how much of the chest a card may cover): the chest is half hidden where the half of its
- * box or more lies under what is drawn after it with words of the text table (a card, the cards' window, the
- * note, the gold, a button). A stand-in for a painting the build does not hold says words of its own and none
+ * The chest is half hidden where more than the half of its box lies under what is drawn after it with words of
+ * the text table (a card, the cards' window, the note, the gold, a button): the lead's rule of Dec 6, 2026,
+ * 8:25 AM MT, "a chest of which the cards cover more than half". A stand-in for a painting the build does not hold says words of its own and none
  * of the table: it hides no chest.
  */
 function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
@@ -918,7 +924,7 @@ function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
       if (y1 > at) { under += (y1 - Math.max(y0, at)) * (to - from); at = y1; }
     }
   });
-  return under * HALF >= wide * high - HAIR;
+  return under * HALF > wide * high + HAIR;
 }
 
 /**
@@ -935,34 +941,47 @@ export function summaryMoment(state: State, overlay: ChestOverlay): string {
   return one ? SUMMARY_ONE : PAIR_FILE;
 }
 
+/** The parts of a showing in the order they come; the summary the flow names ends it. */
+const SHOW_ORDER: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'calm', 'peak'];
+
 /**
- * A CHEST IS DRAWN THROUGH ITS WHOLE SHOWING OR NOT AT ALL (the lead's ruling of Dec 6, 2026, 7:23 AM MT: "A
- * chest that stands on the calm frame and the summary and is gone at its peak reads as a flicker ...; rule 21
- * and way B are kept, they are judged once a showing and not a frame. ... the chest KEEPS ITS CALM BOX through
- * the peak (the burst plays at that box, nothing grows); only if the calm box itself lies half or more under
- * the cards is the chest not drawn, and then on no frame of that showing").
- * The chest has one box from its landing to COLLECT (`oneChest`), so the calm box is the peak's and the
- * summary's too.
- * PICK (the ruling names no frame to judge on; under a peak's cards the one box lies half hidden in 4 files of
- * 204, and on a landing nothing lies over it): the showing is judged where the chest rests under its cards, on
- * the summary the flow names for it, this file's own where it is the summary. The chest is drawn on every file
- * of the showing that holds one where the summary's file holds none, or has not come yet (the page lays the
- * screen again when it has).
+ * THE CHEST LEAVES ONCE (the lead's ruling of Dec 6, 2026, 8:38 AM MT, which changes his of 7:23 and 8:25 AM:
+ * "(1) THE LANDING AND THE OPENING ALWAYS DRAW THE CHEST; no rule takes it off a file on which no card covers
+ * it. (2) THE RULE READS FORWARD ONLY: from the first file of a showing on which the cards cover MORE than half
+ * of the chest, it is drawn no more in that showing; it leaves once and does not come back").
+ * A showing is the files from the landing to the summary the flow names (`showMoment`, `summaryMoment`), in
+ * the order the show plays them (addendum 030, rule 5), each bound as this state binds it. The chest has one
+ * box through them (`oneChest`). It is not drawn where more than the half of that box lies under what is drawn
+ * over it on this file, or on a file before it; nor on a file that comes after one that holds no chest. A file
+ * that has not come yet on the page says nothing (the page lays the screen again when it has).
+ * IN ONE STEP ("If the binder holds the moment the cards arrive, the chest leaves with them by a fade no longer
+ * than their own move; if it does not, in one step"): what the app gives of the show is the count of the locks
+ * and the gold's share (`ShowAt`), not the cards' move, so the chest is drawn on a file or it is not.
+ * PICK (the ruling names the show's order; a file of the screen that is not of this state's showing, as a test
+ * may bind one, has no place in it): it is judged as the last, after every file of the showing.
  */
-function hiddenAtRest(elements: LayoutElement[], stand: LayoutElement, ctx: BindContext): boolean {
-  if (find(ctx.file.elements, (el) => el.text_key === KEY_COLLECT) !== null) return halfHidden(elements, stand);
+function goneThisShowing(elements: LayoutElement[], stand: LayoutElement, ctx: BindContext): boolean {
+  if (halfHidden(elements, stand)) return true;
   const overlay = ctx.state === null ? null : chestOf(ctx.state);
-  const end = overlay === null ? null : ctx.sibling?.(summaryMoment(ctx.state!, overlay)) ?? null;
-  if (end === null) return false;
-  const rest = structuredClone(end.elements);
-  const chest = lay(rest, { ...ctx, file: end });
-  return chest !== null && halfHidden(rest, chest);
+  if (overlay === null || ctx.sibling === undefined) return false;
+  // A chest of a count the data does not name has no peak composed: its showing holds none.
+  const parts = SHOW_ORDER.filter((part) => part !== 'peak' || peakOf(overlay) !== undefined);
+  const moments = [...new Set([...parts.map((part) => showMoment(part, overlay)), summaryMoment(ctx.state!, overlay)])];
+  for (const moment of moments) {
+    const other = ctx.sibling(moment);
+    if (other === null) continue;
+    if (other.screen === ctx.file.screen) return false;
+    const rest = structuredClone(other.elements);
+    const chest = lay(rest, { ...ctx, file: other });
+    if (chest === null || halfHidden(rest, chest)) return true;
+  }
+  return false;
 }
 
 export const bind: Binder = (elements, ctx) => {
   const stand = lay(elements, ctx);
   // Said last, when everything over the chest stands.
-  if (stand !== null) stand.hidden = hiddenAtRest(elements, stand, ctx);
+  if (stand !== null) stand.hidden = goneThisShowing(elements, stand, ctx);
 };
 
 /** The file bound, all but whether its chest is drawn; the chest it holds, or null. */

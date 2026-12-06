@@ -240,15 +240,16 @@ describe('Victory and Defeat: a weapon\'s total written short from ten thousand 
     expect(got.faults).toEqual([]);
   });
 
-  // OPEN, the lead's (mailed Dec 6, 2026, with the figures; his order of 7:14 AM MT: "do not shrink the letters
-  // and do not build round it; mail me the figures"): in the iPad's window at Text 100 a total of seven or of
-  // eight digits reads five characters with the wider letter of the millions' key; beside it the longest name of
-  // the data lacks room on one line, takes a second, its row grows and the list of six scrolls. By the plan's
-  // model no total of a won level reaches seven digits (addendum 040, The fact). The clause is written as it
-  // must hold and fails till the lead rules the millions' form or the row.
-  it.fails('NOTHING SCROLLS AT TEXT 100 at seven digits in the iPad\'s window (OPEN: the longest name beside a total of the millions with a full stop)', () => {
+  // RULED by the lead, Dec 6, 2026, 8:25 AM MT ("the expected fail, iPad Text 100 at 7 and 8 digits: YOUR PICK,
+  // leave it, with its reason in the test's own line"; his order of 7:14 AM MT before it: "do not shrink the
+  // letters and do not build round it; mail me the figures"). LEFT AS IT IS, and the reason: by the plan's model
+  // no total of a won level reaches seven digits (addendum 040, The fact). In the iPad's window at Text 100 a
+  // total of seven or of eight digits reads five characters with the wider letter of the millions' key; beside
+  // it the longest name of the data lacks room on one line, takes a second, its row grows and the list of six
+  // scrolls. The clause is written as it would hold and is expected to fail.
+  it.fails('NOTHING SCROLLS AT TEXT 100 at seven digits in the iPad\'s window (RULED Dec 6, 2026, 8:25 AM MT: left as it is, no total of a won level reaches seven digits by the plan\'s model)', () => {
     const got = scrolling(FAMILIES.slice(1, 2), SCROLL_DIGITS.slice(2));
-    console.log(`short total: Text 100, the iPad's, seven digits (OPEN): ${said(got)}`);
+    console.log(`short total: Text 100, the iPad's, seven digits (RULED, left): ${said(got)}`);
     expect(got.lists).toBeGreaterThan(0);
     expect(got.faults).toEqual([]);
   });
