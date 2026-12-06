@@ -7,15 +7,19 @@ nothing cut: the keys as they lie in this tree.
          --windows wide --out out/work/bodies-q4/vane-singles/wide            (and --nopack --windows phoneUpright .../phoneUpright)
     python3 assets-src/body-la1-castellan-vane/singles-sheet.py
 
-THIS SCRIPT LAYS NO FIGURE: it cuts a rectangle out of each still about the place the page itself gives for his feet
-(where(), px and py) and sets a card's stills beside its phase's guard on one ground line. Under each cell: the key,
+THE GAME'S ROW: this script lays no figure in it: it cuts a rectangle out of each still about the place the page itself
+gives for his feet (where(), px and py) and sets a card's stills beside its phase's guard on one ground line.
+THE BARE ROW under it (the scene's stand-in rider stands over him in the thrust's stills, the meeting rider being the
+one he thrusts at): the same keys as the part holds them (keys/<key>.png), the same rectangle about the same feet,
+scaled BY THIS SHEET to the still's px a L (Lanczos) on a flat ground of the game cell's mean colour. It is NOT the
+game's draw and is named so on the sheet; it is there for the head's size alone. Under each cell: the key,
 and for a key the helm's table counts (proof/helm-table.json) its helm against the guard's on the key's own pixels.
 IT PROVES BEFORE IT WRITES, and stops with `NOT PROVEN` where one does not hold:
   - each still is the window's size and the key the page says it laid is the key the still is named for;
   - every single key singles.json names is stilled in every window, each after its phase's guard;
   - a cell holds the whole figure (the key's box of keys/index.json, turned by his facing, at the still's px a L),
     or its record says that it meets the window's edge;
-  - no two cells of a row are one picture.
+  - no two cells of a row are one picture, in the game's row and in the bare row.
 JPEG at the kit's quality; a sheet of 3 MB or more is not written.
 """
 import glob, importlib.util, io, json, os, subprocess, sys
@@ -60,10 +64,13 @@ def main():
     spec = json.load(open(os.path.join(HERE, 'keys.json'), encoding='utf8'))
     say = json.load(open(os.path.join(HERE, 'singles.json'), encoding='utf8'))
     index = json.load(open(os.path.join(HERE, 'keys', 'index.json'), encoding='utf8'))
-    helm = {k: v for r in json.load(open(os.path.join(HERE, 'proof', 'helm-table.json'), encoding='utf8'))['rows'] for k, v in r['each'].items()}
+    table = json.load(open(os.path.join(HERE, 'proof', 'helm-table.json'), encoding='utf8'))
+    helm = {k: v for r in table['rows'] for k, v in r.get('each', {}).items()}
+    line = table['caughtLine']
     single = say['single']
     for k in single:
         if k not in helm: stop(f'the helm\'s table holds no factor of {k}')
+        if helm[k] < line: stop(f'{k} stands at {helm[k]} in the helm\'s table, under its line {line}')
     key_px_a_l = part['size']['px'] / part['size']['L']
     fx, fy = spec['canvas']['footX'], spec['canvas']['footY']
     tree = subprocess.run(['git', 'rev-parse', '--short=8', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -71,7 +78,7 @@ def main():
     probe = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
     for old in glob.glob(os.path.join(out, NAME + '*')): os.remove(old)
-    record = dict(made_by='singles-sheet.py', stillsBy='clip-stills.mjs --clips singles.json', tree=tree, single=single, helmOverTheGuard={k: helm[k] for k in single}, windows={}, sheets=[])
+    record = dict(made_by='singles-sheet.py', stillsBy='clip-stills.mjs --clips singles.json', tree=tree, single=single, tablesLine=line, helmOverTheGuard={k: helm[k] for k in single}, windows={}, sheets=[])
 
     def strip(cs, labels, times):
         """the cells side by side on one ground line, each with its words under it"""
@@ -107,9 +114,10 @@ def main():
         rows, facts, seen = [], [], []
         for clip in say['clips']:
             st = [s for s in ride['stills'] if s['clip'] == clip['name']]
+            st = st[:1] + sorted(st[1:], key=lambda s: s['tick'])   # the guard, then the keys in the order they were played
             keys = [s['at']['key'] for s in st]
             if not keys or keys[0] != clip['guard'] or any(k not in keys for k in clip['keys']): stop(f"{window}: the stills of {clip['name']} are {keys}")
-            cells, labels = [], []
+            cells, labels, bare = [], [], []
             for s in st:
                 n = s['at']['key']
                 if n not in os.path.basename(s['file']): stop(f"{window}: {s['file']} holds the key {n}")
@@ -127,6 +135,21 @@ def main():
                 for other, o in zip(cells, keys):
                     if other.size == cell.size and not np.any(np.asarray(other) != np.asarray(cell)): stop(f'{window}: the cells of {o} and {n} are one picture')
                 cells.append(cell)
+                # the bare key in the same rectangle about the same feet
+                key = Image.open(os.path.join(HERE, 'keys', n + '.png')).convert('RGBA')
+                if key.size != (spec['canvas']['width'], spec['canvas']['height']): stop(f'{n}: the key is not the canvas')
+                if face < 0: key = key.transpose(Image.FLIP_LEFT_RIGHT); kfx = key.width - fx
+                else: kfx = fx
+                box = (kfx - (px - rect[0]) / f, fy - (py - rect[1]) / f, kfx + (rect[2] - px) / f, fy + (rect[3] - py) / f)
+                ox, oy = max(0, int(-box[0]) + 1), max(0, int(-box[1]) + 1)
+                wide_k, high_k = max(key.width + ox, int(box[2]) + ox + 2), max(key.height + oy, int(box[3]) + oy + 2)
+                room = Image.new('RGBA', (wide_k, high_k), (0, 0, 0, 0)); room.paste(key, (ox, oy))
+                small = room.resize(cell.size, Image.LANCZOS, box=(box[0] + ox, box[1] + oy, box[2] + ox, box[3] + oy))
+                ground = tuple(int(v) for v in np.asarray(cell).reshape(-1, 3).mean(axis=0))
+                b = Image.new('RGB', cell.size, ground); b.paste(small, (0, 0), small)
+                for other, o in zip(bare, keys):
+                    if other.size == b.size and not np.any(np.asarray(other) != np.asarray(b)): stop(f'{window}: the bare cells of {o} and {n} are one picture')
+                bare.append(b)
                 is_single = n in single
                 lab = [('SINGLE KEY: ' if is_single else '') + word(n), n]
                 if n in helm: lab.append(f'helm {helm[n]:.3f} of the guard\'s')
@@ -134,23 +157,29 @@ def main():
                 if is_single: seen.append(n)
                 facts.append(dict(clip=clip['name'], key=n, single=is_single, helmOverTheGuard=helm.get(n), tick=s['tick'], keyFirstTick=s['keyFirstTick'], feetPx=[round(px, 2), round(py, 2)],
                                   pxPerL=round(per, 3), facing=face, state=s['at']['state'], cell=list(rect), cellMeetsTheWindowsEdge=clipped, file=s['file']))
-            rows.append((clip, cells, labels))
+            rows.append((clip, cells, labels, bare))
         if sorted(seen) != sorted(single): stop(f'{window}: stilled of the single keys: {seen}')
         W, H = ride['stills'][0]['width'], ride['stills'][0]['height']
         per = facts[0]['pxPerL']
         says = [f"The game's own page ({wword} {W}x{H}, the level {ride['level']}, the seed {ride['seed']}, {per:.2f} px a L where he stands), the real rules, the painted floor and marks, tree {tree}. "
-                "Nothing is laid by the sheet's script: each cell is cut out of a still about his feet. No take, nothing cut: the keys as they lie.",
-                "Each row: the guard of the phase, then the card's keys that were stilled in this playing, in the order of play; the SINGLE KEY is the one whose helm the table "
-                "measures a tenth or near it over the guard's while its sheet's other keys are not (proof/helm-table.json; the factor under a cell is measured on the key's own pixels, not on the still)."]
+                "THE GAME: nothing is laid by the sheet's script: each cell is cut out of a still about his feet. No take, nothing cut: the keys as they lie. "
+                "The white figure is the scene's stand-in rider (the page's meeting rider, the one he thrusts at): it stands over him in the thrust's stills.",
+                "BARE: the same keys as the part holds them (keys/<key>.png), the same rectangle about the same feet, scaled by this sheet to the still's px a L "
+                "on a flat ground of the cell's mean colour: NOT the game's draw, there for the head's size alone.",
+                "Each row: the guard of the phase (stilled after the card, where he next stands in it), then the card's keys that were stilled in this playing, in the order they were played; "
+                f"the SINGLE KEY is the one whose helm the table measures at or over its line ({line} of the guard's) while the sheet it was cut from is not named "
+                "(proof/helm-table.json; the factor under a cell is measured on the key's own pixels, not on the still)."]
         foot = [STATUS]
-        for times in (1, BIG):
-            blocks = [(clip['name'], strip(cells, labels, times)) for clip, cells, labels in rows]
-            sheet = page(f'Castellan Vane, four single keys whose helm stands over the guard\'s: the game\'s own stills beside the guard, {wword} at {times * 100} percent', says, blocks, foot)
+        game = lambda t: [(clip['name'] + ': THE GAME', strip(cells, labels, t)) for clip, cells, labels, bare in rows]
+        bare_of = lambda t: [(clip['name'] + ': BARE, the keys as the part holds them, scaled by this sheet (not the game\'s draw)', strip(bare, [l[1:] for l in labels], t)) for clip, cells, labels, bare in rows]
+        # one sheet at the game's size with both rows of each card; enlarged, the game's rows and the bare rows are a sheet each (under the most bytes)
+        for times, what, blocks in ((1, '', [b for pair in zip(game(1), bare_of(1)) for b in pair]), (BIG, ', the game', game(BIG)), (BIG, ', bare', bare_of(BIG))):
+            sheet = page(f'Castellan Vane, four single keys whose helm stands over the guard\'s: the game\'s own stills beside the guard, {wword} at {times * 100} percent{what}', says, blocks, foot)
             buf = io.BytesIO(); sheet.save(buf, 'JPEG', quality=LS.QUALITY, optimize=True, progressive=True)
-            name = f'{NAME}, {wword} at {times * 100} percent - {sheet.width}x{sheet.height}.jpg'
+            name = f'{NAME}, {wword} at {times * 100} percent{what} - {sheet.width}x{sheet.height}.jpg'
             if len(buf.getvalue()) >= MOST: stop(f'{name} is {len(buf.getvalue())} bytes')
             open(os.path.join(out, name), 'wb').write(buf.getvalue())
-            record['sheets'].append(dict(file='proof/' + name, bytes=len(buf.getvalue()), window=window, percent=times * 100))
+            record['sheets'].append(dict(file='proof/' + name, bytes=len(buf.getvalue()), window=window, percent=times * 100, rows=what.strip(', ') or 'the game and bare'))
             print(name, len(buf.getvalue()))
         record['windows'][window] = dict(width=W, height=H, level=ride['level'], seed=ride['seed'], browser=ride['browser'], drawing=ride['drawing'], stills=facts)
     json.dump(record, open(os.path.join(out, 'singles-sheet.json'), 'w', encoding='utf8'), indent=1); open(os.path.join(out, 'singles-sheet.json'), 'a').write('\n')
