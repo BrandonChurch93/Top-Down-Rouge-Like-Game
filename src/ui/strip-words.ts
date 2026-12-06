@@ -198,7 +198,12 @@ export function stripWords<F extends { elements: LayoutElement[] }>(file: F, cle
           const dy = isPiece ? (top + foot) / HALF - (other.box[1] + (its.paint?.top ?? 0) + other.box[1] + other.box[3] - (its.paint?.foot ?? 0)) / HALF : 0;
           const painted = end - (its?.paintAt?.(...rows(other.box[1] + dy)).right ?? its?.paint?.right ?? 0);
           if (isPiece) {
-            if (painted >= left) { left = painted; gap = Math.max(0, own[0] - painted); }
+            // The gap the word keeps at its longest is the file's own: from the piece's BOX to the word's (not from
+            // where the piece's paint ends, which lies inside its box: counted from there the room was narrower
+            // than the file's by twice that inset, and a figure of five digits with its comma was under half a
+            // pixel short of room on the computer, the iPad and the sideways phone: O1688, tests/ui/kills-room.test.ts
+            // and tests/ui/binders/hud-figures.test.ts).
+            if (painted >= left) { left = painted; gap = Math.max(0, own[0] - end); }
             if (dy !== 0) { laid ??= file.elements.slice(); laid[other.index] = { ...laid[other.index]!, box: [other.box[0], other.box[1] + dy, other.box[2], other.box[3]] }; }
           } else if (its?.kind === 'plate' && other.index > on.index && painted >= left) { left = painted; gap = 0; }
         }
