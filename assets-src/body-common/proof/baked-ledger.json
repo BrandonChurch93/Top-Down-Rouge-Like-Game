@@ -157,18 +157,18 @@
  },
  "what": "The megabytes of the baked edge, MEASURED by the pack and the picture ledger (python3 assets-src/body-common/baked-proof.py ledger <two|baked>, after npm run art, pipeline/art/dev/levels.mjs --write and src/app/doorways/picture-memory.mjs): `two` is the tree named with every listed part's edge a frame of its own again (bake.py --undo, in the working tree alone), `baked` the tree as committed. A part's bytes are its own sheets' as the pack says them (groups.<part>.memoryBytes).",
  "baked": {
-  "tree": "e766d338013872687e71fb59c1d9dff74e88af25",
+  "tree": "f3dc091767c228d0998b8d19822b09e71eaf0b14",
   "changedInTheWorkingTree": 1,
-  "la1Bytes": 179239056,
-  "peakMB": 285.0,
+  "la1Bytes": 179665040,
+  "peakMB": 286.4,
   "peakOf": "of 300 MB",
   "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10"
  },
  "two": {
-  "tree": "e766d338013872687e71fb59c1d9dff74e88af25",
-  "changedInTheWorkingTree": 308,
-  "la1Bytes": 190481552,
-  "peakMB": 294.0,
+  "tree": "f3dc091767c228d0998b8d19822b09e71eaf0b14",
+  "changedInTheWorkingTree": 298,
+  "la1Bytes": 190907536,
+  "peakMB": 295.4,
   "peakOf": "of 300 MB",
   "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10"
  }
