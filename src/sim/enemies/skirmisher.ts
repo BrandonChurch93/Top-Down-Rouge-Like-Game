@@ -237,6 +237,11 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
       liveAt: state.clock.tick, endAt: state.clock.tick + ticks, once: true, raw: host.raw(cls),
       // Contract 3 (H9): the shot's place one tick before, for the picture between two ticks.
       prev: { x: e.pos.x, y: e.pos.y },
+      // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): the place the shot left its shooter,
+      // a point of its own written here once, and the way behind it, nought at the release (this tick's
+      // piece runs from the mouth).
+      mouth: { x: e.pos.x, y: e.pos.y },
+      flown: 0,
       // "Shooter death does not cancel a warned released glob" (l.269).
       // `by` and `rises` are for the word of its end: its shooter's body (a glob may outlive its Toad) and
       // the rises of the run at its release (a rise clears the shots in flight).
@@ -422,7 +427,7 @@ export const skirmisher: Hand = {
         h.own[END] = 'cast';
         continue;
       }
-      const { x1, y1, r } = h.shape;
+      const { x0, y0, x1, y1, r } = h.shape;
       const vx = h.own['vx'] as number;
       const vy = h.own['vy'] as number;
       // The share of this tick's step that is open: the whole of it, or as far as the first wall or ridge
@@ -433,6 +438,9 @@ export const skirmisher: Hand = {
       if (hit) h.own[STOPPED] = true;
       h.shape = { kind: 'capsule', x0: x1, y0: y1, x1: x1 + vx * share, y1: y1 + vy * share, r };
       h.prev = { x: x1, y: y1 };
+      // T49, T51 (Hazard.flown): the way from the mouth to the first end of the piece laid on this tick, so
+      // the piece of the tick before is added now. The mouth is never moved.
+      h.flown = (h.flown ?? 0) + hypot(x1 - x0, y1 - y0);
     }
     poolsFollow(state, ctx, host);
   },
