@@ -484,10 +484,12 @@ export function beats(host: BeatHost) {
    * it is taken off. Called wherever that changes: a beat or a stand is laid, the tell ends, the helpers
    * come, the beat is ended early or is over.
    * PICK (the lead's ruling of Dec 6, 2026, 2:19 AM MT, "the kit's edge markers STAND through her 1.0 s
-   * inhale", names the tell; a beat's helpers come at its strike's end, Beat.helpers): the marks stand to
-   * the tick the helpers step in, as a giant's call's stand to its strike's end (types.ts, EntryMarks:
-   * "`endAt` the tick the marks are over"), so no helper enters where no mark stands. To undo: `endAt` is
-   * `liveAt` here and the key is taken off where the tell ends.
+   * inhale", names the tell; game-plan/ENEMIES-bosses.md l.453 "Edge markers show where the helpers will
+   * enter"; game-plan/boss-cards/LA5-frostpeak-pass.md l.109 "never calls helpers if her breath was
+   * interrupted", l.107 the helpers called after the 0.4 s breath; a beat's helpers come at its strike's
+   * end, Beat.helpers): the marks stand to the tick the helpers step in, as a giant's call's stand to its
+   * strike's end (types.ts, EntryMarks: "`endAt` the tick the marks are over"), so no helper enters where
+   * no mark stands. To undo: `endAt` is `liveAt` here and the key is taken off where the tell ends.
    */
   function keepTold(ctx: Ctx, fight: BossFight): void {
     const own = host.bag(fight);
