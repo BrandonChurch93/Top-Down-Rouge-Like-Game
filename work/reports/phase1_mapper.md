@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 144, PREPARED AND NOT PUSHED (3:27 AM MT, Dec 6, 2026): it is the landing rev of T50 by the lead's word of 3:02 AM MT; T50 not landed
+
+- `src/data/MANIFEST.json`: NOT MOVED by me. No merge, no fetch and no whole run since rev 143; nothing of this block is in `work/OWED.md` yet.
+- BY `git ls-remote` at 3:26 AM MT (MEASURED): main 054cb0ea, `trial/t50` b3531f06; at 3:25 AM MT a second head stands, `trial/t50b` 9bf279aa, which is not in my clone. No landing mail is held.
+- THE REV AS IT STANDS IN MY SCRIPT (MEASURED by the script's run, which ended with exit 0; every count may move before the push): 946 open of 1,747 ids; 12 closed, 15 new, 2 under another wait than in rev 143. By wait: nothing 379, the lead 230, another owner 190, not owed 63, Brandon 58, UNKNOWN 16, CONTRACT 4 8, the data 2.
+- THIRTEEN MAILS LAID, each kept as a file and quoted: floor reader 1's (2:56 AM, 3:10 AM, 3:20 AM), the data's builder's (2:57 AM), floor reader 2's (2:58 AM), the floors' builder's (3:01 AM, 3:18 AM), the lead's two of 3:02 AM, the elites' builder's (3:07 AM), floor reader 3's (3:16 AM by his clock, with his second table of 43 rows; 3:20 AM).
+- THE ELEVEN ROWS OF ROW O1731, each read whole and measured on main 054cb0ea: ten closed by RULE G2, O1175 mended and kept under the lead, two new rows for what stays named NOT DONE, O1731 closed.
+- MEASURED BY ME for the new rows, by the files and the lines, nothing run: 1,685 layout files of 23 screens hold an element named `PLACEHOLDER`, the same count on main 054cb0ea and on `trial/t50` b3531f06; of 3,365 layout files 653 of 15 screens hold a figure of `scroll` and 827 of 38 screens a `focus` true, and `src/ui/compose.ts` takes a list's scroll from its caller, not from the file.
+- PICKS (each marked on its row): the owner of land 2's mist and shafts is the scene's builder with the floors' builder; the owner of a walked moment's scroll and focus is the capture's builder; a list cut at its window's foot and the blank weapon art on the sideways phone are the apps' builder's; no contract row for an aura's colour before the lead's look; the red bar of the made-up field is said on the dim numbers' row and the rule stays as the lead wrote it.
+- FAULTS OF MINE: a low mail of mine to the apps' builder was stamped 3:05 AM MT when the clock read 3:03 AM (the stamp was written without a read of the clock); and two pieces of the script laid the reveal's stand-in boxes on the World Map's row, found and mended before any push.
+- NOT DONE: the push of rev 144, the merge of the landed main into `agent/parts` and its one sha, the seventh cut of `work/LAND1.md`: all at T50's landing. Reader 3's rows 48 to 72 are not read row by row. No still is looked at by me.
+
 ## OWED rev 143, a plain rev between landings, HANDED IN (2:58 AM MT, Dec 6, 2026): main 054cb0ea, no fetch; 2 rows closed, 16 new; T50 cut and not landed
 
 - `src/data/MANIFEST.json`: NOT MOVED by me. No merge and no fetch for this rev.
