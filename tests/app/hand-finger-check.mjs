@@ -147,6 +147,8 @@ try {
       const before = await read();
       const plain = await still(`${word}-before`);
       if (!await finger('pointerdown', id)) return { before, fault: `the page lays no control ${id}` };
+      // Read a picture after the landing, so a press taken at the landing shows as the choice it began.
+      await pictures(1);
       const landed = await read();
       // The wait ends too where the hand did not stay as it was: a Pause, a choice, another hand, none.
       const stood = await until(`the detail of ${id}`, (hand) => {

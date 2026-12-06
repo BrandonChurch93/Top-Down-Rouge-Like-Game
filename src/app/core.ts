@@ -1768,8 +1768,8 @@ export function createCore(options: CoreOptions): Core {
    * too acts at the lift of a tap and never by a long press.
    */
   function handRest(control: { id: string; name: string }): boolean {
-    resting = null;
-    ui.handDetail = null;
+    // A finger that lands anew ends the rest of the one before it.
+    if (resting !== null) { resting = null; ui.handDetail = null; }
     if (!restable(sim === null ? null : sim.state)) return false;
     const card = HAND_CARD.exec(control.id);
     const on = card !== null ? { card: Number(card[1]) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;

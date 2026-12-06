@@ -305,6 +305,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let laidAs = '';
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
+  /**
+   * The finger held back on a card or a tool of the open hand (`Core.handRest`; kit/addenda/037, rule 4): its
+   * pointer. Null: none is.
+   */
+  let rest: number | null = null;
   /** A finger's press on a control inside a list that scrolls, held until it lifts or drags (src/app/inputs/tap.ts). */
   const taps = new TapWatch();
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
@@ -1077,13 +1082,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   /** The screen that stands, as one word: a press held back acts only on the screen it was made on. */
   const screenKey = (): string => { const on = core.screen(); return `${on.id}/${on.moment}`; };
-  function controlAt(p: { x: number; y: number }): Composed['controls'][number] | null {
+  /**
+   * The control under a point. `dimmed`: one that takes no press counts too, for the finger that rests on a
+   * dimmed tool of the open hand (kit/addenda/037, rule 5: "A tool with no charge left and a tool that cannot
+   * act keep today's dimmed states, their reason on demand").
+   */
+  function controlAt(p: { x: number; y: number }, dimmed = false): Composed['controls'][number] | null {
     refresh();
     const list = controlsNow();
     // The inner control wins where two lie over each other: the later in the layout.
     for (let i = list.length - 1; i >= 0; i--) {
       const c = list[i]!;
-      if (c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
+      if ((c.enabled || dimmed) && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
     }
     return null;
   }
@@ -1121,6 +1131,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // of the list (the lead's ruling of Dec 5, 2026, 4:14 AM MT; src/app/inputs/tap.ts). The press waits for
     // the lift; the list is the finger's once it leaves its landing. With a mouse, and on a control of no list or
     // of a list that is whole in its window, the press acts here as it did.
+    // A FINGER ON A CARD OR A TOOL OF THE OPEN HAND does not act at the press either (kit/addenda/037, rule 4:
+    // "the sheet over the card, wherever a finger rests on a card for `level_up_long_press_s`, on every shape.
+    // A long press never chooses, and lifting the finger closes the sheet"): the core counts the rest, and the
+    // lift says whether it was a tap, which acts then, or a read, which chooses nothing. The mouse, the keys
+    // and the controller press as they did: their detail is the focus's (rule 4: "Computer: when a card has focus").
+    // A dimmed tool takes the rest too, for its reason (rule 5); its tap acts on nothing, as it did.
+    const under = byMouse || bar ? null : hit ?? controlAt(p, true);
+    if (under !== null && core.handRest({ id: under.id, name: under.name })) {
+      taps.begin({ pointer: e.pointerId, id: under.id, screen: screenKey(), x: p.x, y: p.y, along });
+      rest = e.pointerId;
+      e.preventDefault();
+      return;
+    }
     const within = hit === null || byMouse || hit.list === undefined ? undefined : composed?.scrolls.find((sc) => sc.name === hit.list);
     if (hit !== null && within !== undefined && keptUnder(within).over > 0) {
       taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
@@ -1148,6 +1171,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   const onPointerMove = (e: PointerEvent): void => {
     if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; }
+    if (rest === e.pointerId) {
+      // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
+      // that slides): a finger that leaves its landing, by the stick's dead zone as a tap in a list is told,
+      // chooses nothing at its lift; the rest is still counted and the sheet stands until the lift, which alone
+      // closes it as the rule says.
+      const p = toCanvas(e);
+      taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
+      return;
+    }
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
       // A finger still inside the stick's dead zone of its landing on a control has not begun to drag: nothing moves.
@@ -1175,6 +1207,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   const onPointerUp = (e: PointerEvent): void => {
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
+    if (rest === e.pointerId) {
+      rest = null;
+      // The finger of the open hand lifted: a tap acts now, on the control under the landing if it is still the
+      // one pressed on the screen that stood then; a rest that showed the detail chooses nothing, and neither
+      // does a finger that left its landing or a touch the browser took away (pointercancel).
+      const how = core.handLift();
+      const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
+      taps.drop();
+      if (how === 'tap' && tap !== null && core.pressed() && tap.screen === screenKey()) {
+        const hit = controlAt(tap);
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+      }
+      return;
+    }
     if (drag !== null && drag.pointer === e.pointerId) {
       drag = null;
       // The finger lifted where it landed: a tap. The control under the landing acts now, if it is still the one
@@ -1197,6 +1243,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (stick.pointer !== null) stick.end();
     drag = null;
     taps.drop();
+    if (rest !== null) { rest = null; core.handLift(); }
     mouse.held = false;
     core.steer(0, 0);
   };
