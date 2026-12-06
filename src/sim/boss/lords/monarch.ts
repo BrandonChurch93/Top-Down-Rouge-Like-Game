@@ -180,8 +180,18 @@ function bellowsClose(code: string, heading: string): LordCard {
       const of = c.ctx.ticks(strikeS);
       // PICK (l.497 "Use arena center and the gate axis" gives the rings no gap and no side): two whole rings
       // about the arena's middle; the gate axis turns his picture and no shape.
-      lay(c, this, { kind: 'ring', x: ring.x, y: ring.y, rInner: outerTo, rOuter: outerFrom }, strikeAt, of).own['part'] = 'outer';
-      lay(c, this, { kind: 'ring', x: ring.x, y: ring.y, rInner: innerTo, rOuter: innerFrom }, strikeAt, of).own['part'] = 'inner';
+      const outer = lay(c, this, { kind: 'ring', x: ring.x, y: ring.y, rInner: outerTo, rOuter: outerFrom }, strikeAt, of);
+      outer.own['part'] = 'outer';
+      const inner = lay(c, this, { kind: 'ring', x: ring.x, y: ring.y, rInner: innerTo, rOuter: innerFrom }, strikeAt, of);
+      inner.own['part'] = 'inner';
+      // Each band is PRINTED, whole, from this tick to its front's last live tick (l.28 "Marks never track
+      // after lock"; l.31 "Marks that outlast the wind-up remain as an active outline until the last damaging
+      // frame"; l.498 "the unfilled middle band is visible"; the lead's ruling of Dec 6, 2026, 10:16 AM MT):
+      // the strike rewrites each hazard's own shape into its closing front (close, above), and a hazard with
+      // no printed footprint is drawn from the shape that hurts, so the told bands left the ground the tick
+      // their fronts began (LORD 59, MEASURED). The word is the contract's of a ring whose front travels
+      // inside it (T53, DANGER_MARK_KINDS).
+      for (const h of [outer, inner]) h.mark = { kind: 'ring.front', shape: { ...h.shape }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {
