@@ -177,11 +177,11 @@ describe('the tighter lay: a sheet is laid by every way of LAYS and the fewest p
     expect(LAYS.length).toBeGreaterThan(1);
     let tighter = 0;
     for (const seed of [20261202, 20261203, 20261204]) {
-      const items = made(90, seed);
-      const best = tightest(items, PAD, 1024) as Laid;
-      const old = layBy(items, PAD, 1024, 1024, LAYS[0]) as Laid | null;
-      for (const width of widthsOf(1024)) for (const by of LAYS) {
-        const one = layBy(items, PAD, width, 1024, by) as Laid | null;
+      const items = made(200, seed);
+      const best = tightest(items, PAD, MAX_SIDE) as Laid;
+      const old = layBy(items, PAD, MAX_SIDE, MAX_SIDE, LAYS[0]) as Laid | null;
+      for (const width of widthsOf(MAX_SIDE)) for (const by of LAYS) {
+        const one = layBy(items, PAD, width, MAX_SIDE, by) as Laid | null;
         if (one) expect(pixels(best), `seed ${seed}: ${by} at ${width}`).toBeLessThanOrEqual(pixels(one));
       }
       if (old && pixels(best) < pixels(old)) tighter += 1;
@@ -195,7 +195,7 @@ describe('the tighter lay: a sheet is laid by every way of LAYS and the fewest p
         expect(p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h, `${p.key} over ${q.key}`).toBe(false);
       }
       // the same frames handed in another order land in the same places
-      const again = tightest([...items].reverse(), PAD, 1024) as Laid;
+      const again = tightest([...items].reverse(), PAD, MAX_SIDE) as Laid;
       expect([...again.at].sort()).toEqual([...best.at].sort());
       expect([again.width, again.height]).toEqual([best.width, best.height]);
     }
