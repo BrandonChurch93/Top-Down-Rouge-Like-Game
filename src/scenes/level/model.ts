@@ -1977,21 +1977,34 @@ export class SceneModel {
       const top = drawnTopOver(painter, own, m, pixelL);
       return top > edge ? Math.max(0, paintedHealthBarLiftOver(top, e.radius) - rest) : 0;
     };
-    const here = need(p);
-    if (e.stunUntil <= now) return here > 0 ? barPoseRise(need, here, p, e.act) : 0;
-    // Held: the hold as a pose of its own, and the pose it stopped, asked with the hold's bit off.
-    const since = this.moments.heldSinceOf(e.id) ?? now;
-    const hold = e.stunUntil - since >= BAR_LIFT_POSE_STEPS ? here * clamp01(Math.min((p - since + 1) / BAR_LIFT_EASE_STEPS, (e.stunUntil - p) / BAR_LIFT_EASE_STEPS)) : 0;
-    const flags = own.flags;
-    own.flags &= ~FLAG.stunned;
-    let pose = 0;
+    // THE POSE IS ASKED WITH THE HIT OFF HIS ITEM (the lead's yes of Dec 6, 2026, 6:30 AM MT, on the fault
+    // found on the four stored rides: the Captain's raised tell stands a hair over the mark's edge, a hit's
+    // recoil draws him under it for some steps, and the pose that was foreseen with the last hit on his item
+    // ended unforeseen at the next: the mark fell 10 to 16 px in one step in 22 of 35 raised tells). A hit
+    // cannot be foreseen and nothing is kept from picture to picture, so a recoil neither ends nor begins a
+    // pose: the mark stands where the pose of his card stands, and he is drawn a little under it while he
+    // recoils. His item is handed back as it was.
+    const hitAt = own.hitAt;
+    own.hitAt = undefined;
     try {
-      const free = need(p);
-      if (free > 0) pose = barPoseRise(need, free, p, e.act);
+      const here = need(p);
+      if (e.stunUntil <= now) return here > 0 ? barPoseRise(need, here, p, e.act) : 0;
+      // Held: the hold as a pose of its own, and the pose it stopped, asked with the hold's bit off.
+      const since = this.moments.heldSinceOf(e.id) ?? now;
+      const hold = e.stunUntil - since >= BAR_LIFT_POSE_STEPS ? here * clamp01(Math.min((p - since + 1) / BAR_LIFT_EASE_STEPS, (e.stunUntil - p) / BAR_LIFT_EASE_STEPS)) : 0;
+      const flags = own.flags;
+      own.flags &= ~FLAG.stunned;
+      let pose = 0;
+      try {
+        const free = need(p);
+        if (free > 0) pose = barPoseRise(need, free, p, e.act);
+      } finally {
+        own.flags = flags;
+      }
+      return Math.max(hold, pose);
     } finally {
-      own.flags = flags;
+      own.hitAt = hitAt;
     }
-    return Math.max(hold, pose);
   }
 
   // -------------------------------------------------------------------------------------------------
