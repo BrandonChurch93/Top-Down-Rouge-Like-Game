@@ -19,11 +19,19 @@
 //   - it is drawn WHOLE while it is no target (the flag `untargetable`): the big bodies' painter fades such a
 //     body to the contour's strength (./painter.ts), and the standard is no target for most of a fight (held
 //     up, toppled, after it fell in this loop), so that reading would show a pale standard the fight long.
+// HIS STRONGER FORM'S STANDARD (the card, l.131: "Stronger form EN10-2, drawn: the standard with three crossbars
+// and three banners one above the other"): the part holds it planted, key for key the plain standard's ripple
+// (`dreadstand`), and toppled (`dreadlie`, shown by no state of the game today, as `lie`). It shows where the
+// item says the stronger picture (src/contracts/world.ts, WorldItem.picture; ./big.ts, STRONGER_PICTURE) and
+// the book holds the key; else the plain standard, key by key ("A painter that has no further picture of a
+// body draws its first"). The scene gives a part no picture today (src/scenes/level/model.ts, pictureOf: "a
+// child and a part say nothing"): asked of the lead with the stronger form's own asking.
 // It keeps no memory and reads no clock but the sink's: the same run gives the same pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { buildData } from '../../../sim/contract/data';
 import { FLAG } from '../../index';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
+import { STRONGER_PICTURE } from './big';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { PartName } from './plan';
@@ -33,8 +41,16 @@ import { layShape } from './shape';
 /** The part of assets-src/ that holds its keys. Its pack, look and form are the part's own (keys.json). */
 export const STANDARD_PART: PartName = 'body-la1-warchief-standard';
 
-/** The clip of the planted standard, as the part names it. */
+/** The clip of the planted standard, as the part names it, and the stronger form's (the three-tier standard). */
 const STAND = 'stand';
+const STRONGER_STAND = 'dreadstand';
+/** What every key of the stronger form's standard wears before its name (`dreadstand-1`, `dreadlie-1`). */
+const STRONGER_KEY = 'dread';
+
+/** A key of the part that the stronger form alone shows: no key of the plain standard. */
+export function strongerStandardKey(key: string): boolean {
+  return key.startsWith(STRONGER_KEY);
+}
 
 export interface StandardBody {
   /** The boss's id in the data: the item's `look` (a part is drawn by its boss's body, role.ts). */
@@ -48,6 +64,8 @@ export interface StandardBody {
   readonly hold: number;
   /** The share of the shared shadow's frame it wears. */
   readonly shadowShare: number;
+  /** The part holds the stronger form's planted standard, key for key the plain one's. */
+  readonly stronger: boolean;
 }
 
 /**
@@ -75,6 +93,8 @@ export function rippleOf(keys: number): readonly number[] {
 export function standardBody(part: PartName): StandardBody {
   const keys = partKeys(part);
   const radiusL = buildData().number('warchief.standard_radius_L');
+  const further = keys.clips[STRONGER_STAND];
+  if (further !== undefined && further !== keys.clips[STAND]) throw new Error(`The part ${part} holds ${further} keys of the clip ${STRONGER_STAND}; the stronger form's standard ripples through the plain one's ${keys.clips[STAND] ?? 0} of ${STAND}`);
   return {
     id: keys.look,
     part,
@@ -82,15 +102,19 @@ export function standardBody(part: PartName): StandardBody {
     ripple: rippleOf(keys.clips[STAND] ?? 0),
     hold: bigTimes(landOf(keys.look)).hold,
     shadowShare: (2 * radiusL) / edgeAndShadow().shadowWL,
+    stronger: further !== undefined,
   };
 }
 
-/** The key the standard shows at the moment `now`: `stand-<n>`; null where the part holds no planted key. */
-export function standardKeyAt(body: StandardBody, now: number): string | null {
+/**
+ * The key the standard shows at the moment `now`: `stand-<n>`, or `dreadstand-<n>` of the same ripple where
+ * `strong` asks the stronger form's standard and the part holds it; null where the part holds no planted key.
+ */
+export function standardKeyAt(body: StandardBody, now: number, strong = false): string | null {
   const n = body.ripple.length;
   if (n === 0) return null;
   const step = body.hold > 0 ? Math.floor(Math.max(0, now) / body.hold) : 0;
-  return `${STAND}-${body.ripple[step % n]!}`;
+  return `${strong && body.stronger ? STRONGER_STAND : STAND}-${body.ripple[step % n]!}`;
 }
 
 const WHITE = 0xffffff;
@@ -112,8 +136,11 @@ export function standardPainter(body: StandardBody, frames: FrameBook): WorldPai
   const look = edgeAndShadow(), tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
     const now = sink.now ?? 0;
-    const key = standardKeyAt(body, now);
-    if (key === null) return;
+    const plain = standardKeyAt(body, now);
+    if (plain === null) return;
+    // the stronger form's standard where the item says the stronger picture and the book holds its key: else the plain one's key
+    const further = item.picture === STRONGER_PICTURE ? standardKeyAt(body, now, true) : null;
+    const key = further !== null && frames(`${body.part}/${further}`) ? further : plain;
     const f = frames(`${body.part}/${key}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;

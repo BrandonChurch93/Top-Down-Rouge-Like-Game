@@ -15,6 +15,18 @@
  *    `field_zoom_crowd_hi` or more gives 1.00, the smooth step between.
  * It moves no faster than `field_zoom_rate_per_s`.
  *
+ * A RING ENDS THE CLOSE VIEW (kit/addenda/033-a-ring-ends-the-close-view.md; the lead's ruling C of Dec 5,
+ * 2026, 5:35 PM MT). Rule 1: "On the first tick of the warning of a level's first ring fight (the tick on
+ * which the camera's ease to the ring begins; a giant's, a boss's and a lord's ring alike) the field value
+ * becomes 1.00. By rule 2 of addendum 031 it never falls, so it is 1.00 to the level's end." Rule 2: "That
+ * step is free of the rate ... what the rule kept (the value and the crowd's smoothed count) goes, as it
+ * goes today when the value reaches 1.00." So the camera says on each tick whether it stands on a ring
+ * (`ringed`: the one condition by which its ease to the ring begins), and on the first such tick with a
+ * value kept both keys go and the value is 1.00: no floor, no crowd and no rate are read on that tick or on
+ * any after it in the level, since without the key the step returns at its first line. A retry and the next
+ * level are new states and start at the start value; a rise after a death keeps the camera's part, and so
+ * what stood. At a start of 1.00 no key was ever kept and this moves nothing (rule 6).
+ *
  * WHAT IS KEPT, and only while the value is under 1.00: `field` (the value) and `crowd` (the smoothed count),
  * in the camera's own part. At 1.00 both keys are gone and the rule does nothing more: a level whose start
  * is 1.00 keeps neither from its first tick, and its state is that of a build without this rule, to the bit
@@ -68,11 +80,17 @@ function shareOf(at: number, lo: number, hi: number): number {
 /**
  * The field's value of this tick: one step of the rule, on what `kept` holds. Called once a tick, by the
  * camera, before it writes the view: the rectangle the crowd is counted in stands about the centre the last
- * tick showed.
+ * tick showed. `ringed`: the camera stands on a ring this tick (a warning's ring or a fight's).
  */
-export function fieldZoomStep(state: State, ctx: Ctx, kept: FieldZoomKept): number {
+export function fieldZoomStep(state: State, ctx: Ctx, kept: FieldZoomKept, ringed: boolean): number {
   const was = kept.field;
   if (was === undefined) return ZOOM_NONE;
+  // A ring ends the close view (addendum 033, rules 1 and 2): free of the rate, and what was kept goes.
+  if (ringed) {
+    delete kept.field;
+    delete kept.crowd;
+    return ZOOM_NONE;
+  }
   const data = ctx.data;
   const start = fieldZoomStart(state.meta.start, data);
   const step = stepSeconds();

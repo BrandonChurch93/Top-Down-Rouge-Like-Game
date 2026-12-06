@@ -92,12 +92,22 @@ export interface DevScene {
 }
 
 /**
+ * The start a made state is laid with: the window's view, and, where `zoom` is given, the zoom its field
+ * starts at (RunStart.fieldZoomStart, a row of the data's field_zoom_start_choices). With none the field starts
+ * where the data's field_zoom_start says, as a ride does. A test that is not about the view lays its bed at
+ * the window itself by name, ZOOM_NONE (the lead's rule of Dec 5, 2026, 7:56 PM MT; kit/addenda/035, rule 3).
+ */
+function startOf(aspect: number, zoom: number | undefined): { view: ReturnType<typeof viewOf>; fieldZoomStart?: number } {
+  return zoom === undefined ? { view: viewOf(aspect) } : { view: viewOf(aspect), fieldZoomStart: zoom };
+}
+
+/**
  * Everything the scene can draw, laid out to be looked at: the seven bodies of Phase 1 in a row, a small
  * crowd, each hazard shape as a tell and as a strike, the arena ring, gems by tier, gold, the four pickups,
  * chests, props, and the events that start the scene's own marks.
  */
-export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevScene {
-  const { state } = makeFixture({ start: { view: viewOf(aspect) }, capRow });
+export function demoScene(aspect: number, capRow: CapRowName = 'computer', zoom?: number): DevScene {
+  const { state } = makeFixture({ start: startOf(aspect, zoom), capRow });
   const w = state.view.w;
   const h = state.view.h;
   const short = Math.min(w, h);
@@ -232,8 +242,8 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
  * The crowd at the event cap of a row (the settings cap_event_<row>, read from the data), all on screen,
  * with a gem for each body, hazards and hits: the load the draw is timed at.
  */
-export function capScene(aspect: number, capRow: CapRowName): DevScene {
-  const { state } = makeFixture({ start: { view: viewOf(aspect) }, capRow });
+export function capScene(aspect: number, capRow: CapRowName, zoom?: number): DevScene {
+  const { state } = makeFixture({ start: startOf(aspect, zoom), capRow });
   const cap = capRowOf(capRow).event;
   const w = state.view.w;
   const h = state.view.h;

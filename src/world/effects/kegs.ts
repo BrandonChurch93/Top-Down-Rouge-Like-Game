@@ -151,7 +151,7 @@ export function kegLobAt(k: KegLob): { x: number; y: number; height: number; rot
   return { x: mix(k.from.x, k.to.x, t), y: mix(k.from.y, k.to.y, t) - height, height, rot: side * KEGS.turns * TURN * t, scale: 1 + KEGS.nearer * arc };
 }
 
-function softDisc(sink: WorldSink, x: number, y: number, w: number, h: number, colour: number, alpha: number): void {
+export function softDisc(sink: WorldSink, x: number, y: number, w: number, h: number, colour: number, alpha: number): void {
   const each = 1 - Math.pow(1 - clamp01(alpha), 1 / KEGS.shadowDiscs);
   for (let i = 0; i < KEGS.shadowDiscs; i++) {
     const g = 1 + KEGS.shadowSoft * (0.5 - i / (KEGS.shadowDiscs - 1));

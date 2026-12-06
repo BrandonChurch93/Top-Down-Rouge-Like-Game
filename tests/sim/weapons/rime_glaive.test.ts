@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber, settingNumbers, weapons as weaponRows } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import { PERCENT } from '../../../src/sim/weapons/frame';
-import { checkRows, checkTolerance, crowdReads, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, rowSetting, run, runWhile, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 import type { Enemy } from '../../../src/sim/contract/index';
 
@@ -118,7 +118,7 @@ describe('the Rime Glaive: the throw, the two legs', () => {
     it(`${r.label}: ${chills(r) ? 'every hit lays a stack of Chill' : 'no Chill'}`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       const foe = ahead(fx, r, 1 / 2);
-      while (fx.hits.length === 0) run(fx, 1);
+      runWhile(fx, () => fx.hits.length === 0);
       const stacks = ((foe.status['chill'] as unknown[] | undefined) ?? []).length;
       expect(stacks).toBe(chills(r) ? fx.hits.length : 0);
     });

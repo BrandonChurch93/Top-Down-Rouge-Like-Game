@@ -41,7 +41,12 @@
 //      much cut from the foot, so the foot of what is drawn never moves; a banner hangs where it hangs and is
 //      shown from its spar down, the rest cut. What is hidden is a whole number of device px. A sink that
 //      leaves `cutFoot` unread draws the frame whole (the contract's word): the scene's sink of the draw
-//      reads it from its T48 on.
+//      reads it from its T48 on. IN THE BREAK A BANNER FALLS WITH ITS STAKES (the lead's ruling of Dec 5, 2026,
+//      5:23 PM MT, on the forty-first sheet's fault "the banners thin in place, they do not fall"): from a
+//      moment of its own it comes down from where it hung, faster as it goes, at its whole strength: laid
+//      lower by what has come down and that much cut from its foot (whole device px), so its lower edge
+//      never passes where it hung to and no px of it comes inside the solid edge; all are down by the share
+//      the last stake breaks by.
 // It reads the item and the sink's px, asks no clock, changes nothing and keeps nothing between two pictures.
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { mix32 } from '../../core/rng';
@@ -133,9 +138,8 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   const startOf = (a: number): number => ((1 + Math.sin(a)) / 2) * (1 - rise.each);
   const eased = (p: number): number => 1 - (1 - p) * (1 - p);
   const risen = (a: number): number => (dead ? 1 : eased(clamp01((t - startOf(a)) / rise.each)));
-  // THE BREAK: what lies and the gates fade from `fadeFrom` on; the banners by `by`.
+  // THE BREAK: what lies and the gates fade from `fadeFrom` on; a banner falls with its stakes, all down by `by`.
   const lying = dead ? 1 - clamp01((t - fall.fadeFrom) / (1 - fall.fadeFrom)) : 1;
-  const hung = dead ? 1 - clamp01(t / fall.by) : 1;
 
   // The sink of a stake: whole device px, as many steps as lie in the look's sink.
   const px = sink.pixelL !== undefined && sink.pixelL > 0 ? sink.pixelL : 0;
@@ -180,7 +184,7 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   }
   // The banners: each with its spar on the tips' line at its place, laid after the stakes it hangs on; it
   // unrolls from the spar once its stakes are half up: it hangs where it hangs, what has not unrolled cut.
-  for (let b = 0; hung > 0 && b < RING_WALL.bannerAt.length; b++) {
+  for (let b = 0; b < RING_WALL.bannerAt.length; b++) {
     const frame = named(`${F.blue}${b % RING_WALL.blues}`);
     const f = frameInfo(frame);
     if (f === null) continue;
@@ -193,10 +197,19 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     const keep = lower ? low : r + bandL * RING_WALL.bannerInBand;
     const reach = Math.sqrt(Math.max(0, keep * keep - near * near));
     const y = lower ? Math.max(at.y - tall, cy + reach) : Math.min(at.y - tall, cy - reach - f.hL);
+    if (dead) {
+      // THE FALL: its own number of the hash (as a stake's, past the stakes' own) says when it lets go, so that
+      // it is down by `by`; it comes down over `fall.banner` of the share, faster as it goes.
+      const v = ((mix32(count + b + 1) >>> 16) & 0xff) / 0xff;
+      const p = clamp01((t - v * (fall.by - fall.banner)) / fall.banner);
+      const fallen = px > 0 ? Math.round((p * p * f.hL) / px) * px : p * p * f.hL;
+      if (p < 1 && fallen < f.hL) pieces.push({ frame, f, x: at.x, y: y + fallen, key: at.y + f.wL, cut: fallen / f.hL, alpha: 1, shade: false, shadeY: y, up: 1 });
+      continue;
+    }
     const from = Math.min(startOf(a) + rise.each / 2, 1 - rise.banner);
-    const up = dead ? 1 : eased(clamp01((t - from) / rise.banner));
+    const up = eased(clamp01((t - from) / rise.banner));
     const rolled = hiddenOf(f.hL, up, 0);
-    if (up > 0 && rolled < f.hL) pieces.push({ frame, f, x: at.x, y, key: at.y + f.wL, cut: rolled / f.hL, alpha: hung, shade: false, shadeY: y, up });
+    if (up > 0 && rolled < f.hL) pieces.push({ frame, f, x: at.x, y, key: at.y + f.wL, cut: rolled / f.hL, alpha: 1, shade: false, shadeY: y, up });
   }
   // The gates of a Runner's ring (LR277): they rise with the wall at their place and fade with what lies.
   for (const [gate, top] of [[gateTop, true], [gateBottom, false]] as const) {

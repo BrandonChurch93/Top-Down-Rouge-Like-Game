@@ -9,14 +9,15 @@ import { burstOf, fleeWay, gaitAt, playOf, plunderer } from '../../../src/sim/en
 import { classOf, has, marked, num } from '../../../src/sim/enemies/reads';
 import { RIDE_LIMIT_MS, makeHandBed, spendBurst } from './handbed';
 import type { HandBed } from './handbed';
+import { VIEW_OF_ONE, closerViews } from './driver';
 
 const KICK = 'Back Kick, Plunderer';
 const LAND = 'LA1';
 const BODY = 'Camp Looter';
 
 /** A Plunderer at the view's centre, the rider `back` L behind it on the x axis (it flees to the right). */
-function bedWith(back: number, form: 'regular' | 'elite' = 'regular'): { bed: HandBed; e: Enemy } {
-  const bed = makeHandBed([plunderer]);
+function bedWith(back: number, form: 'regular' | 'elite' = 'regular', view?: number): { bed: HandBed; e: Enemy } {
+  const bed = makeHandBed([plunderer], undefined, view);
   bed.rider({ x: 0 - back, y: 0 });
   return { bed, e: bed.put(LAND, BODY, form, { x: 0, y: 0 }) };
 }
@@ -33,6 +34,9 @@ function kickBed(back: number, form: 'regular' | 'elite' = 'regular'): { bed: Ha
 }
 
 const far = (): number => num(KICK, 'range_L') + num(KICK, 'reach_L');
+/** The view of 1 and every closer view the data names: the views the rule of the camera's edge is asked at. */
+const VIEWS: readonly number[] = [VIEW_OF_ONE, ...closerViews(makeHandBed([plunderer]).data)];
+const zoomOf = (bed: HandBed): number => bed.state.view.zoom;
 const runStep = (bed: HandBed, e: Enemy): number => bed.host.stride(e, 'Run');
 
 describe('the Plunderer', () => {
@@ -86,8 +90,11 @@ describe('the Plunderer', () => {
     expect(e.pos.x).toBeLessThanOrEqual(x);
   });
 
-  it('runs along the camera\'s edge while its clock runs, and escapes off the camera when it is over, with no kill', () => {
-    const { bed, e } = bedWith(far());
+  // The rule reads the view, so it is asked at the view of 1 and at every closer view the data names (the
+  // lead's rule of Dec 5, 2026, 7:55 PM MT, (ii): "add ONE test of that rule at the closer view").
+  it.each(VIEWS)('at a view of %s: runs along the camera\'s edge while its clock runs, and escapes off the camera when it is over, with no kill', (view) => {
+    const { bed, e } = bedWith(far(), 'regular', view);
+    expect(zoomOf(bed)).toBe(view);
     const { state, ctx, data } = bed;
     const edge = state.view.w / 2;
     const off = (): number => Math.max(Math.abs(e.pos.x - state.view.x) - state.view.w / 2, Math.abs(e.pos.y - state.view.y) - state.view.h / 2);
@@ -177,7 +184,10 @@ describe('the Plunderer', () => {
   });
 
   it('bursts before it kicks where the data names a burst, kicks in its rest and bursts again when the rest is over; kicks at once where it names none', () => {
-    const { bed, e } = bedWith(num(KICK, 'range_L') / 2);
+    // The view of 1 by name: the body runs straight on for its burst, its kick and its whole rest, and the
+    // test asks a full stride of it on each tick; on a closer view it comes to the camera's edge within the
+    // rest and turns along it (the rule of the edge has its own test below, at every view).
+    const { bed, e } = bedWith(num(KICK, 'range_L') / 2, 'regular', VIEW_OF_ONE);
     const { state, ctx } = bed;
     const trail = (): void => bed.rider({ x: e.pos.x - num(KICK, 'range_L') / 2, y: 0 });
     const burst = burstOf(state, ctx);

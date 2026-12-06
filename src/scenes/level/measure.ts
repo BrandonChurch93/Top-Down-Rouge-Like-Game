@@ -83,13 +83,18 @@ class Laid implements PictureSink {
   pointL = 0;
   numbersPt?: { readonly big: number; readonly plain: number };
 
-  add(shape: WorldShape, x: number, y: number, sx: number, sy: number): void {
+  /** The strongest a part was laid with (its opacity), 0 where none was. */
+  strongest = 0;
+
+  add(shape: WorldShape, x: number, y: number, sx: number, sy: number, _rot: number, _colour: number, alpha: number): void {
     const rx = Math.abs(sx) * over(shape);
     const ry = Math.abs(sy) * over(shape);
+    if (alpha > this.strongest) this.strongest = alpha;
     this.reach(x - rx, y - ry, x + rx, y + ry);
   }
 
-  picture(_frame: string, x: number, y: number, sx: number, sy: number, _rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, _rot: number, _tint: number, alpha: number, ax?: number, ay?: number): void {
+    if (alpha > this.strongest) this.strongest = alpha;
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
     const left = x - Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
@@ -125,6 +130,7 @@ export function laidBoxOf(it: DrawItem, pointL: number, numbersPt: { readonly bi
   it.x = 0;
   it.y = 0;
   laid.any = false;
+  laid.strongest = 0;
   laid.pointL = pointL;
   if (numbersPt) laid.numbersPt = numbersPt;
   else delete laid.numbersPt;
@@ -137,6 +143,15 @@ export function laidBoxOf(it: DrawItem, pointL: number, numbersPt: { readonly bi
   if (!laid.any) return null;
   into.x0 = laid.box.x0; into.y0 = laid.box.y0; into.x1 = laid.box.x1; into.y1 = laid.box.y1;
   return into;
+}
+
+/**
+ * The strongest (the opacity) a part of the item measured last by laidBoxOf was laid with; 0 where nothing
+ * was laid. How far a damage figure has faded is read from this, never from a painter's sums (model.ts,
+ * stackNumbers: "a number not yet half faded").
+ */
+export function laidStrongest(): number {
+  return laid.strongest;
 }
 
 /**
@@ -214,6 +229,8 @@ export interface TurnedBox extends PictureBox { rot: number; pictures: number }
 
 class Turned implements WorldSink {
   any = false;
+  /** Whether every picture the painter lays stands (turnedBoxOf, `all`). */
+  all = false;
   px = 0;
   py = 0;
   cos = 1;
@@ -225,12 +242,15 @@ class Turned implements WorldSink {
   }
 
   picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
-    // Each picture anew: the box is the last one's alone (turnedBoxOf).
-    this.any = false;
     this.box.pictures++;
-    this.box.rot = rot;
-    this.cos = Math.cos(rot);
-    this.sin = Math.sin(rot);
+    if (!this.all || this.box.pictures === 1) {
+      // Each picture anew: the box is the last one's alone (turnedBoxOf). Where all of them stand, the box
+      // holds them all, in the frame of the first one's turn.
+      this.any = false;
+      this.box.rot = rot;
+      this.cos = Math.cos(rot);
+      this.sin = Math.sin(rot);
+    }
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
     const left = -Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
@@ -274,9 +294,13 @@ const turned = new Turned();
  * the painter of the solids lays a painted shadow first and the solid after it, src/world/floors/solids.ts,
  * painterOf): of the pictures a painter lays for a solid the LAST is the solid, and every one before it lies
  * on the ground under it. To undo: a word of the contract for a picture that lies flat, read here.
+ * `all`: EVERY picture the painter lays stands, and the box holds them all, in the frame of the first one's
+ * turn (the caller's to say: model.ts, decideGives, for a raised row, which the floors' painter lays as one
+ * picture a clump of pikes and nothing flat under them; the lead's word of Dec 5, 2026, 7:45 PM MT).
  */
-export function turnedBoxOf(painter: WorldPainter, it: DrawItem): TurnedBox | null {
+export function turnedBoxOf(painter: WorldPainter, it: DrawItem, all = false): TurnedBox | null {
   turned.any = false;
+  turned.all = all;
   turned.box.pictures = 0;
   turned.px = it.x;
   turned.py = it.y;

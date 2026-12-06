@@ -390,15 +390,25 @@ function stoppedKey(cast: number, group: number): string {
  *  - a shot: 'boltLine' ("Bolt lines", l.141, l.284, l.339, l.405, l.484; the Jarl's "frost-ray lanes" of
  *    l.309 fly as shots and are ruled with the six, BUILD-28, 2d);
  *  - a rush: 'lane' ("Charge lane", l.109, l.175, l.241, l.373, l.440, l.508);
- *  - a lash: 'lane' ("Charge lane FX6-2 ... anchored at his boots", l.86; "a second 3.20 L by 0.55 L lane",
- *    l.92): the chain's head is the hurt shape that runs down a lane printed on the ground, as a rush's box;
+ *  - a lash: 'chevrons' ("Charge lane FX6-2 ... anchored at his boots; travelling chevrons race down the
+ *    narrow lane", l.86): the chain's head is the hurt shape that runs down a lane printed on the ground, as
+ *    a rush's box, and the lane says the way it is told, the plan's way A (ENEMIES-behaviours.md l.48), by
+ *    the contract's word of T50 (types.ts, DANGER_MARK_KINDS: "Its maker writes it in place of 'lane', on
+ *    the lanes the plan gives way A alone ... the elite's Charge lane of ENEMIES-elites.md l.86"; the lead's
+ *    row of Dec 5, 2026, 8:05 PM MT). The shape and the tick are a lane's as before; only the word differs.
+ *    PICK (l.92, the veteran's Cross-Snap: "he locks a second 3.20 L by 0.55 L lane angled 30 degrees toward
+ *    the rider's side on a fresh 0.78 s tell"; the line names the lane and not its way): the second lane is
+ *    the same chain down the same lane of the same card, so it prints the same word. To undo: ask here
+ *    whether the mark is the trim's and hand it 'lane'.
+ *    The rushes the plan also gives FX6-2 (l.109, l.115, l.440) keep 'lane': the lead's row names l.86 alone;
  *  - a strip: 'fissure' ("Fissure strip", l.252; "four perpendicular crimson Fissure-style arms", l.519).
  * The shape printed is the mark as it was laid (a lane or a strip as far as its wall, a shot's line as far
  * as its disk flies); the tick is the one its tell began on.
  */
 function printedOf(form: Mark['form'], motion: Motion): NonNullable<Hazard['mark']>['kind'] | null {
   if (form === 'shot') return motion.k === 'sweep' && motion.disk === true ? 'boltLine' : null;
-  if (form === 'rush' || form === 'lash') return 'lane';
+  if (form === 'lash') return 'chevrons';
+  if (form === 'rush') return 'lane';
   if (form === 'strip') return 'fissure';
   return null;
 }
