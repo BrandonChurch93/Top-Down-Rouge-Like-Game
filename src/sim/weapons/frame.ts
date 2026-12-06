@@ -383,14 +383,18 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
 }
 
 /**
- * A PROOF, NOT A HAND-IN (the lead's order of Dec 5, 2026, 4:46 PM MT; Brandon's word of 4:36 PM MT): the
- * direction the knight's forward weapons take, of length 1. GAME-PLAN-systems.md l.92: "Facing is the last
- * direction ridden; he keeps it while standing still. Forward weapons use it." Until this proof it was one
- * of two sides (rider.facing, the side his PICTURE shows: BALANCE-feel.md l.263).
- *  - Where the player tells a side (rider.faceTold, R101; SYS l.93), that side, as before.
- *  - Else the direction last ridden, as the rider keeps it: rider.own.dirX and dirY. THIS IS THE DOOR OF THE
- *    PROOF ALONE: those two are the rider module's private state and no word of the contract; a hand-in
- *    asks the contract for the word.
+ * THE FACING (GAME-PLAN-systems.md l.92: "Facing is the last direction ridden; he keeps it while standing
+ * still. Forward weapons use it. Each run starts facing right"): the direction the knight's forward weapons
+ * take, of length 1. The lead's order of Dec 5, 2026, 10:01 PM MT (Brandon's words of 9:31 PM MT, after
+ * playing: "I have no way to know where my attack is coming from"); proven on the lead's order of 4:46 PM MT.
+ * Until then it was one of two sides (rider.facing, the side his PICTURE shows: BALANCE-feel.md l.263; that
+ * word is the picture's still, and no weapon reads it but through this door).
+ *  - Where the player tells a side (rider.faceTold, R101; SYS l.93), that side, as before. SYS l.93 is built
+ *    as a told SIDE alone; a told direction of any angle is not built.
+ *  - Else the direction last ridden, as the rider keeps it: rider.own.dirX and dirY, the rider module's own
+ *    pair. THE ONE PLACE of the weapons that reads the pair. RULED by the lead, Dec 5, 2026, 10:10 PM MT: the
+ *    contract's word is rider.dir (a Vec of length 1), written by the rider's step from this pair; "a reader
+ *    may go on reading the private pair until the write stands". The switch is this function alone.
  *  - Where the rider keeps none (a state no rider module made), the side as before.
  * At a run's start the rider keeps (1, 0): to the right.
  */
@@ -404,7 +408,7 @@ export function facingDir(state: State): Vec {
   return { x: r.facing, y: 0 };
 }
 
-/** The knight's facing as an angle: of facingDir. A direction along the field's width is 0 or half a turn, bit for bit as before the proof. */
+/** The knight's facing as an angle: of facingDir. A direction along the field's width is 0 or half a turn, bit for bit as when the facing was a side. */
 export function facingAngle(state: State): number {
   const d = facingDir(state);
   if (d.y === 0) return d.x > 0 ? 0 : Math.PI;
@@ -412,7 +416,7 @@ export function facingAngle(state: State): number {
 }
 
 /**
- * How far from a place, along a direction of length 1, the view's rectangle ends (the proof: the Sunderlance's
+ * How far from a place, along a direction of length 1, the view's rectangle ends (the Sunderlance's
  * line "ends where it leaves the view", on any facing). Along the field's width it is the sum it was.
  */
 export function toViewEdge(state: State, from: Vec, d: Vec): number {

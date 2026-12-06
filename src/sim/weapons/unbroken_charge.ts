@@ -28,7 +28,7 @@ function rideClock(f: Fire, couchFrom: number): number {
 
 function tick(f: Fire): void {
   const r = f.state.rider;
-  // THE PROOF (frame.ts, facingDir): the lanes lie on the direction last ridden, not on one of two sides.
+  // The facing (frame.ts, facingDir): the lanes lie on the direction last ridden, not on one of two sides.
   const way = facingDir(f.state);
   const couch = couchClock(f);
   rideClock(f, couch.from);

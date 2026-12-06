@@ -81,6 +81,18 @@ export function weaponFixture(weapon: string, rank: number, form: Form = 'base',
   return { ...fx, hits, slot: fx.state.build.weapons[0]! };
 }
 
+/**
+ * The knight has last ridden along (x, y), a direction of length 1, and stands: what the rider's step keeps
+ * (src/sim/rider/index.ts: the direction last ridden, kept at a standstill), laid by the test's hand on a
+ * fixture no rider module made. THE ONE PLACE of the tests that knows where the direction is kept: until the
+ * contract holds a word for it, the rider module's own bag, rider.own.dirX and dirY (frame.ts, facingDir).
+ * The side his PICTURE shows (rider.facing) is not touched: it is the picture's (BALANCE-feel.md l.263).
+ */
+export function ridden(fx: Fixture, x: number, y: number): void {
+  fx.state.rider.own['dirX'] = x;
+  fx.state.rider.own['dirY'] = y;
+}
+
 /** A still body that cannot die in a test, at an offset from the knight. */
 export function still(fx: Fixture, dx: number, dy: number, form: Enemy['form'] = 'regular'): Enemy {
   const at = fx.state.rider.pos;

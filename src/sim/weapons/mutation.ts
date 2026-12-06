@@ -431,7 +431,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
   const at = m.state.rider.pos;
   // The gallop: forward travel at the threshold or over, unbroken for gallopS.
   const r = m.state.rider;
-  // THE PROOF (frame.ts, facingDir): forward is along the direction last ridden, not along one of two sides.
+  // The facing (frame.ts, facingDir): forward is along the direction last ridden, not along one of two sides.
   const way = facingDir(m.state);
   const forward = ((r.pos.x - r.prev.x) * way.x + (r.pos.y - r.prev.y) * way.y) / stepSeconds();
   if (forward < minSpeed!) delete own['gallopFrom'];

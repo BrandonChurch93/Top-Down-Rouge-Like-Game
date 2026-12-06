@@ -78,7 +78,7 @@ function tick(f: Fire): void {
   const live = inWindow(f, startAt, times.from * scale, times.to * scale);
   if (!live && f.now >= hitFrom) return;
 
-  // THE PROOF (frame.ts, facingDir): the lane lies on the direction last ridden, not on one of two sides.
+  // The facing (frame.ts, facingDir): the lane lies on the direction last ridden, not on one of two sides.
   const way = facingDir(f.state);
   const sunder = couched && rowHas(f, 'burst_share');
   const half = sized(f, num('w_lance_lane_width_L')) / 2;

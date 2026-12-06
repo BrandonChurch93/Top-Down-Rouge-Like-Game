@@ -1,8 +1,11 @@
-// A PROOF, NOT A HAND-IN (the lead's order of Dec 5, 2026, 4:46 PM MT, on Brandon's word of 4:36 PM MT: "the
-// rider only ever faces left and right ... some of the weapons come straight out in front of him").
+// THE FACING ON THE REAL LOOP (the lead's order of Dec 5, 2026, 10:01 PM MT, a hand-in for T50; proven on his
+// order of 4:46 PM MT, on Brandon's word of 4:36 PM MT: "the rider only ever faces left and right ... some of
+// the weapons come straight out in front of him"; his words of 9:31 PM MT after playing: "I have no way to
+// know where my attack is coming from").
 // GAME-PLAN-systems.md l.92: "Facing is the last direction ridden; he keeps it while standing still. Forward
-// weapons use it." The proof (src/sim/weapons/frame.ts, facingDir): a forward weapon lies on the direction
+// weapons use it." The rule (src/sim/weapons/frame.ts, facingDir): a forward weapon lies on the direction
 // last ridden, any direction; the knight's PICTURE keeps its two sides (rider.facing; BALANCE-feel.md l.263).
+// Every weapon that takes the facing, row by row and on a fixture: ./facing_turned.test.ts.
 // ON THE REAL LOOP (./made_loop.ts: every real module but the director): the knight carries one weapon and is
 // handed one steering input. What a ride shows is set beside the same ride to the right.
 // No number of the game is typed here.
