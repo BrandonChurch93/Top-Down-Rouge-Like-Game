@@ -776,7 +776,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     const stop = card.r + n.outsetL - n.coneInsetL;
     // A swept edge (sweep.ts): the edge crosses the cone from the side the blade enters at; where the cone
     // cannot hold it, the crescent as every cone without the word wears it.
-    if (sweep && !live && sweepFront(card, p, core, dark, pale, stop, under, w, sweep)) return;
+    if (sweep && !live && sweepFront(card, p, core, dark, pale, under, w, sweep)) return;
     const r = coneShare(p) * stop;
     const half = card.half - n.coneSideRad;
     if (half <= 0) return;

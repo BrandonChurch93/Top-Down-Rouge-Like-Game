@@ -12,21 +12,39 @@
 // full strength, with the dark surround ... All of it lies inside the two edge lines. The order of painting
 // is wash, fill, surround, pale lines, dark edge, pale edge").
 //
+// THE LEAD'S THREE CURES (Dec 6, 2026, 3:15 AM MT): "(a) the edge runs over the PAINTED fan, from its painted
+// entering side to its painted far side: at 0 no fill, at the tell's end the whole painted fan filled, no
+// pale band left at the far side. (b) the single pixels along the entering side's join: none. (c) the early
+// fill is not fainter than today's fill at the same moment."
+//
+// THE EDGE'S WAY. The painted sides lie `under` outside the card's sides and beside them, so no one turn
+// about the apex joins them. The edge SLIDES in from the painted entering side to the card's side, TURNS
+// about the apex across the card's angle, and SLIDES out to the painted far side, at ONE speed measured at
+// the card's reach: each slide takes the share `under` of the whole way `2 under + (the card's angle) r`
+// (V1: about a fifteenth of the tell each). PICK (no line says how an edge crosses a strip beside the angle).
+// While it slides it is the chord of the painted outline beside the side; while it turns it runs from the
+// apex out to under the rim's pale line.
+//
 // WHAT IT LAYS, in that order, after the cone's wash and before its two edges:
-//   THE FILL (where asked): the core's colour at the core's strength, once on every place, from the side
-//     the blade enters at to the edge: slices of the static shape `tri` about the apex, each from the apex
-//     to the circle under the rim's two lines, every one but the last standing where it stands at every
-//     share of the tell (two neighbours share one whole side, corner for corner: no piece ends on the
-//     middle of another's side but where the cone's own wash does); the last slice ends on the edge's middle,
-//     under its surround. Outside the entering side, the grown strip the wash wears there: the side's box, the
-//     round corner at its far end and the half of the round apex on that side, from the first frame. The strip
-//     outside the far side is not filled: the edge crosses the card's angle and ends on the card's far side
-//     (a cone's strike lays no fill of the core: paint.ts, front; so the fill is the tell's alone).
-//   THE EDGE: one straight pale line of the rim's pale breadth in its dark surround, from the apex to the
-//     cone's stopping place, at the tell's share of the card's angle from the entering side.
-// It makes no shape that changes as the tell runs: the two made shapes it lays (the round corner and the
-// half apex) are those of the first frame. It reads no clock: where the edge stands is the tell's share
-// alone. It never throws.
+//   THE FILL (where asked): the core's colour at the core's whole strength, once on every place the edge
+//     has crossed, none at the first frame:
+//     - while the edge slides in, the part of the entering side's grown strip it has crossed (a `box`);
+//     - once it is within the share `hideOf` of half its own breadth of the card's side, that strip whole,
+//       its round corner and its half of the round apex (the wash's own three pieces of that side);
+//     - while it turns, every whole slice of the card's angle behind it, each of TWO made shapes that never
+//       change (a `sector` from the apex to the card's reach and a `sector` from there to under the rim),
+//       and the part of the slice it stands in: the right triangle from the apex to the card's reach under
+//       the edge (two `tri`s about the middle of its long side) and a `box` beyond it to under the rim,
+//       whose short corner lies under the edge's own surround;
+//     - while it slides out, the part of the far strip it has crossed, and once it is that near the painted
+//       far side the far strip whole with its corner and its half of the apex.
+//     NO PIECE ENDS ON THE MIDDLE OF ANOTHER'S SIDE (cure b; the cause of the bare pixels, STATED: the slice
+//     of fd02c0e7 ran from the apex to under the rim along the entering side's box AND its corner, one line
+//     with three ends): every piece is parted at the card's reach, so two that lie on one line share it end
+//     for end, but under the rim's lines or the edge's surround, which are laid over it at full strength.
+//   THE EDGE: one straight pale line of the rim's pale breadth in its dark surround.
+// It makes no shape of its own for a frame: the made shapes of a whole tell are four (the corner, the half
+// apex, a slice's two). It reads no clock: where the edge stands is the tell's share alone. It never throws.
 import { SWEEP, chevronStep } from './numbers';
 import type { Card, Lay } from './shapes';
 
@@ -66,54 +84,124 @@ export function sweepAsk(mark: string | undefined, stepped: boolean): SweepAsk |
   return { turn, filled, stepped };
 }
 
+/** Where the edge stands: how far outside the entering side (`lam`), the angle crossed (`span`), how far outside the far side (`mu`). */
+interface Stand { readonly lam: number; readonly span: number; readonly mu: number }
+
+/** Where the edge stands at the share `p` of the tell: one speed at the card's reach (the head of this file). */
+function standAt(r: number, half: number, under: number, p: number): Stand {
+  const whole = 2 * half;
+  const slide = under > NOTHING ? under / (2 * under + whole * r) : 0;
+  if (p < slide) return { lam: under * (1 - p / slide), span: 0, mu: 0 };
+  if (p > 1 - slide) return { lam: 0, span: whole, mu: Math.min(under, (under * (p - (1 - slide))) / slide) };
+  return { lam: 0, span: slide < 0.5 ? (whole * (p - slide)) / (1 - 2 * slide) : whole, mu: 0 };
+}
+
+/** The frame of one side of a cone: `a` along the side from the apex, `b` across it, away from the card. */
+interface Side { readonly line: number; readonly out: number; readonly ux: number; readonly uy: number; readonly nx: number; readonly ny: number }
+function sideOf(line: number, out: number): Side {
+  return { line, out, ux: Math.cos(line), uy: Math.sin(line), nx: Math.cos(out), ny: Math.sin(out) };
+}
+
 /**
- * The swept edge of a cone's tell at the share `p`, and its fill where asked. `stop`: how far from the apex
- * the edge reaches (the cone's own stopping place). `under`: how far outside the card what is translucent
- * ends (under the middle of the rim's pale line). Says whether it laid the edge: false of a cone it cannot
- * be laid on (no angle, no reach, a number that is none), which then wears its crescent.
+ * The grown strip outside one side of the card, out to `to` of its breadth `under`; whole, with its round
+ * corner and its half of the round apex (shapes.ts, fill: the wash's own three pieces of a side).
  */
-export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, core: Lay, dark: Lay, pale: Lay, stop: number, under: number, w: Lines, ask: SweepAsk): boolean {
-  const { x, y, half, dir } = card;
-  if (!(half > 0) || !(half <= HALF) || !(stop > 0) || !Number.isFinite(x + y + dir + card.r + under)) return false;
-  const share = ask.stepped ? chevronStep(p) : p > 0 ? (p < 1 ? p : 1) : 0;
-  // The side the edge starts from, and the angle it has crossed.
-  const from = dir - ask.turn * half;
-  const span = 2 * half * share;
-  const head = from + ask.turn * span;
-  if (ask.filled) {
-    const most = card.r + under;
-    if (most > 0) {
-      const count = Math.max(1, Math.ceil((2 * half) / SWEEP.sliceRad));
-      const each = (2 * half) / count;
-      const whole = Math.min(count, Math.floor(span / each + NOTHING));
-      const slice = (a: number, b: number): void => {
-        const mid = from + ask.turn * ((a + b) / 2);
-        const high = most * Math.cos((b - a) / 2);
-        core('tri', x + Math.cos(mid) * (high / 2), y + Math.sin(mid) * (high / 2), high, 2 * most * Math.sin((b - a) / 2), mid + Math.PI);
-      };
-      for (let i = 0; i < whole; i++) slice(i * each, (i + 1) * each);
-      if (span - whole * each > NOTHING) slice(whole * each, span);
-    }
-    if (under > NOTHING) {
-      // The grown strip outside the entering side (shapes.ts, fill: the same three pieces, of one side).
-      const side = -ask.turn;
-      const ux = Math.cos(from);
-      const uy = Math.sin(from);
-      const nx = Math.cos(from + side * HALF);
-      const ny = Math.sin(from + side * HALF);
-      if (card.r > 0) {
-        core('box', x + ux * (card.r / 2) + nx * (under / 2), y + uy * (card.r / 2) + ny * (under / 2), card.r, under, from);
-        core('sector', x + ux * card.r, y + uy * card.r, under, under, from + side * QUARTER, QUARTER, 0);
-      }
-      const back = (HALF - half) / 2;
-      if (back > NOTHING) core('sector', x, y, under, under, from + side * (HALF + back), back, 0);
-    }
+function strip(core: Lay, x: number, y: number, r: number, half: number, under: number, s: Side, from: number, to: number, whole: boolean, way: 1 | -1): void {
+  if (!(to - from > NOTHING)) return;
+  const mid = (from + to) / 2;
+  core('box', x + s.ux * (r / 2) + s.nx * mid, y + s.uy * (r / 2) + s.ny * mid, r, to - from, s.line);
+  if (!whole) return;
+  core('sector', x + s.ux * r, y + s.uy * r, under, under, s.line + way * QUARTER, QUARTER, 0);
+  const back = (HALF - half) / 2;
+  if (back > NOTHING) core('sector', x, y, under, under, s.line + way * (HALF + back), back, 0);
+}
+
+/**
+ * The fill of a swept cone from its entering side: the entering strip from `lam` outward (whole where `lam`
+ * is 0), the card's angle to `span`, the far strip out to `mu`. `hide`: how near a side the edge must be for
+ * that side's corner and half apex to be laid (they are laid whole). `each`: a slice's angle.
+ */
+function fillTo(core: Lay, card: Extract<Card, { kind: 'wedge' }>, under: number, turn: 1 | -1, st: Stand, hide: number, each: number, count: number): void {
+  const { x, y, r, half, dir } = card;
+  const from = dir - turn * half;
+  const enter = sideOf(from, from - turn * HALF);
+  if (under > NOTHING) {
+    if (st.lam <= hide) strip(core, x, y, r, half, under, enter, 0, under, true, -turn as 1 | -1);
+    else strip(core, x, y, r, half, under, enter, st.lam, under, false, -turn as 1 | -1);
   }
-  const line = w.pale;
-  const around = line + w.surround * 2;
-  const mx = x + Math.cos(head) * (stop / 2);
-  const my = y + Math.sin(head) * (stop / 2);
-  dark('box', mx, my, stop + w.surround * 2, around, head);
-  pale('box', mx, my, stop, line, head);
+  if (st.lam > 0) return;
+  const most = r + under;
+  const inner = r / most;
+  const whole = Math.min(count, Math.floor(st.span / each + 1e-7));
+  for (let i = 0; i < whole; i++) {
+    const mid = from + turn * (i + 0.5) * each;
+    core('sector', x, y, r, r, mid, each / 2, 0);
+    if (under > NOTHING) core('sector', x, y, most, most, mid, each / 2, inner);
+  }
+  const rest = st.span - whole * each;
+  if (whole < count && rest > 1e-7) {
+    // The slice the edge stands in: the right triangle apex, the card's reach on the slice's first side,
+    // and the place beside it under the edge, as two `tri`s about the middle of its long side; and a
+    // `box` beyond the card's reach, as broad as the triangle's short side.
+    const at = from + turn * whole * each;
+    const s = sideOf(at, at + turn * HALF);
+    const rise = r * Math.tan(rest);
+    core('tri', x + s.ux * (r / 2) + s.nx * (rise / 4), y + s.uy * (r / 2) + s.ny * (rise / 4), rise / 2, r, s.out);
+    core('tri', x + s.ux * (r * 0.75) + s.nx * (rise / 2), y + s.uy * (r * 0.75) + s.ny * (rise / 2), r / 2, rise, at + Math.PI);
+    if (under > NOTHING) core('box', x + s.ux * (r + under / 2) + s.nx * (rise / 2), y + s.uy * (r + under / 2) + s.ny * (rise / 2), under, rise, at);
+  }
+  if (!(st.mu > 0) || !(under > NOTHING)) return;
+  const end = dir + turn * half;
+  const far = sideOf(end, end + turn * HALF);
+  if (st.mu >= under - hide) strip(core, x, y, r, half, under, far, 0, under, true, turn);
+  else strip(core, x, y, r, half, under, far, 0, st.mu, false, turn);
+}
+
+/** A slice's angle and how many make the card's: no wider than the look's, nor than the lines over its box's short and long corner hide. */
+function slices(r: number, half: number, under: number, hide: number, cover: number): { each: number; count: number } {
+  let most = SWEEP.sliceRad;
+  if (under > NOTHING) most = Math.min(most, Math.atan(hide / under), Math.atan(Math.sqrt(2 * cover * (r + under)) / r));
+  const count = Math.max(1, Math.ceil((2 * half) / (most > NOTHING ? most : SWEEP.sliceRad)));
+  return { each: (2 * half) / count, count };
+}
+
+/**
+ * The swept edge of a cone's tell at the share `p`, and its fill where asked. `under`: how far outside the
+ * card what is translucent ends (under the middle of the rim's pale line). Says whether it laid the edge:
+ * false of a cone it cannot be laid on (no angle, no reach, a number that is none), which then wears its
+ * crescent.
+ */
+export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, core: Lay, dark: Lay, pale: Lay, under: number, w: Lines, ask: SweepAsk): boolean {
+  const { x, y, r, half, dir } = card;
+  if (!(half > 0) || !(half <= HALF) || !(r > 0) || !Number.isFinite(x + y + dir + r + under) || !(under >= 0)) return false;
+  const share = ask.stepped ? chevronStep(p) : p > 0 ? (p < 1 ? p : 1) : 0;
+  const st = standAt(r, half, under, share);
+  const band = w.pale / 2 + w.surround;
+  if (ask.filled) {
+    const hide = SWEEP.hideOf * band;
+    const { each, count } = slices(r, half, under, hide, SWEEP.hideOf * (w.pale / 2));
+    fillTo(core, card, under, ask.turn, st, hide, each, count);
+  }
+  // The edge: beside a side, the chord of the painted outline there; turning, from the apex to under the rim.
+  let side: Side;
+  let off = 0;
+  let near = 0;
+  let far = r + under;
+  if (st.lam > 0 || st.mu > 0) {
+    const way = st.lam > 0 ? -ask.turn : ask.turn;
+    const line = dir + way * half;
+    side = sideOf(line, line + way * HALF);
+    off = st.lam > 0 ? st.lam : st.mu;
+    const round = Math.sqrt(Math.max(0, under * under - off * off));
+    near = -Math.min(round, half < HALF ? off / Math.tan(half) : 0);
+    far = r + round;
+  } else {
+    const head = dir - ask.turn * half + ask.turn * st.span;
+    side = sideOf(head, head + HALF);
+  }
+  const mx = x + side.ux * ((near + far) / 2) + side.nx * off;
+  const my = y + side.uy * ((near + far) / 2) + side.ny * off;
+  dark('box', mx, my, far - near + w.surround * 2, w.pale + w.surround * 2, side.line);
+  pale('box', mx, my, far - near, w.pale, side.line);
   return true;
 }

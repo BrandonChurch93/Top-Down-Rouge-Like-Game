@@ -1182,19 +1182,21 @@ export function trackGhost(land?: string): number {
 //   `word`: the word of an item's `mark` that asks the swept edge in the tell of a cone with no hole. The
 //     edge crosses WITH the state's growing angle (clockwise on the screen), as the lord's own pick has V1's
 //     blade (src/sim/boss/lords/vane.ts, the PICK over its card V1); with `asAgainst` after it, against it (V5).
-//   The edge: ONE straight pale line of the rim's pale breadth in its dark surround, from the apex (the
-//     attacker's front foot) out to the cone's own stopping place (`cone_front_inset_L` short of the painted
-//     rim), at the card's entering side at the tell's first frame and at its far side at release: the tell's
-//     share of the CARD's angle ("an angle is not changed"). It takes the crescent's place: one front, one clock.
-//   `filled`: the lever of the fill behind the edge. True: from the entering side to the edge the footprint is
-//     filled at the core's strength, laid once on every place, out to under the rim's two lines, with the
-//     grown strip outside the entering side filled from the first frame (the side the blade comes from reads
-//     in ONE still, and in greyscale); the strip outside the far side is never filled (the edge ends on the card's far side). False: the edge
-//     alone. `asBare` and `asFilled` ask a look by its name whatever the lever says (the sheet's two).
-//   `sliceRad`: the fill is laid in slices of the static shape `tri` no wider than this about the apex (a
-//     slice's chord lies off the rim's circle by about a fifth of a pixel at 3 L and 129 px an L, under the
-//     rim's pale line), so a fill
-//     that moves makes no shape of its own (shapes.ts, arcLine: the same care).
+//   The edge: ONE straight pale line of the rim's pale breadth in its dark surround, out to under the rim.
+//     RULED Dec 6, 2026, 3:15 AM MT (the lead, on the first sheets): "WITH the fill. Your pick stands";
+//     "the edge runs over the PAINTED fan, from its painted entering side to its painted far side: at 0 no
+//     fill, at the tell's end the whole painted fan filled, no pale band left at the far side". So it lies on
+//     the painted entering side at the tell's first frame, slides in to the card's side, turns about the
+//     apex (the attacker's front foot) across the card's angle and slides out to the painted far side, at
+//     one speed measured at the card's reach (sweep.ts; PICK, no line says how an edge crosses the grown
+//     strip beside the angle). It takes the crescent's place: one front, one clock.
+//   `filled`: the lever of the fill behind the edge. True: the painted fan is filled at the core's strength
+//     wherever the edge has crossed it, laid once on every place, out to under the rim's pale line: none
+//     at the first frame, the whole painted fan at the end. False: the edge alone. `asBare` and `asFilled`
+//     ask a look by its name whatever the lever says (the sheet's two).
+//   `sliceRad`: the card's angle is filled in slices no wider than this about the apex: the whole ones of
+//     two made shapes that never change, the one the edge stands in of the static shapes `tri` and `box`,
+//     so a fill that moves makes no shape of its own (shapes.ts, arcLine: the same care).
 //   `hideOf`: PICK (no line of the plan says how much of a line's breadth may hide a seam; the lead's cure
 //     (b) of Dec 6, 2026, 3:15 AM MT: "the single pixels along the entering side's join: none"): the share of
 //     half the edge's breadth with its surround, and of half the rim's pale line, under which a piece of
