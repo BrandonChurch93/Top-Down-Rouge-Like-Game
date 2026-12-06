@@ -6,6 +6,39 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53, the two files of a weapon revealed at the sideways phone's largest Text size (Dec 6, 2026, 11:10 AM MT)
+
+The lead's word of 10:44 AM MT, question 2: "at sideways_phone_t150 those two files drop to the sum beside the
+list with the things won inside the list; a T53 row after the rise". Branch `agent/screens-2-t53-revealed`, over
+796c8b8e (the knight's box). Two reds, each before its cure: 95567b81 (the two files taken off the test's list
+of what is not built: 2 of 3 failed) and e5b7070f (a weapon the Store sells, so both lines of the things won
+stand: 1 of 3 failed, the window's foot cut the price's line, 86 to 136.5 in a window of 105). Files:
+`src/ui/binders/results.ts`, `tests/ui/binders/results-sum-in-view.test.ts`, this file.
+
+THE CURE, in `sumOutside`: where what stands across the two boxes leaves the sum no room (the three stats and
+the things won), the first row across (the stats) stays on the page and what lies under it (the things won)
+heads the list at the list's width; its words give way as far as the list is narrower and the plate grows
+where they ask a line more (`growOwnWords`, as the gold lines). The sum stands beside the list, as the other
+files of that size. In `thingsOf`: a plate of several lines of words and no row is rested line by line, so the
+window's foot falls between the name's line and the price's.
+
+THE TEST now binds a file of a weapon revealed to a ride that revealed one the Store sells (the first of
+`ITEMS` of src/ui/binders/store.ts with a price) and measures the words as the page does (`widths()` before
+all); its list of files not built is empty.
+
+MEASURED: results-sum-in-view 3 of 3, results-amounts 1 of 1; `npx vitest run tests/ui/binders
+tests/app/defeat-art.test.ts tests/app/results.test.ts`: 86 files passed, 709 passed, 0 failed, 5 expected
+fail, 2 skipped; tsc exit 0; plan-values --check exit 0; npm run build exit 0. The whole `npm test` was not run
+(the lead's disk rule).
+MEASURED on the page (Defeat, sideways phone 2556x1179, Text size 150, a ride of four weapons, the weapon
+revealed given to the page's facts by a probe, since no ride of a few seconds reveals one): before, the stats,
+the things won and the buttons stood and no sum was in view; after, the sum plate stands at the left, the list
+at the right rests on the name's two lines, and at its end on the last row whole. Sheet of three stills made by
+a script that proves each two differ (not committed; mailed).
+STATED, not seen on a page: Victory's file of the same size (the test holds it; no ride reaches Victory with a
+weapon revealed in a probe's time).
+PICKS 0. NOT DONE: nothing of this row.
+
 ### G2 T53, the painted knight's box on the iPad and the sideways phone (Dec 6, 2026, 10:59 AM MT)
 
 The lead's row of 9:59 AM MT: "measure on stills whether the piece's cut side stands inside the window there

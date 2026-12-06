@@ -529,7 +529,9 @@ const mountLineOf = (item: string): string | undefined => (ITEM_IDS.has(item) ? 
 const isWindow = (el: LayoutElement): boolean => el.clip === 'y';
 const footOf = (el: LayoutElement): number => el.box![Y]! + el.box![H]!;
 const rightOf = (el: LayoutElement): number => el.box![X]! + el.box![W]!;
-const hasWords = (el: LayoutElement): boolean => el.text_key !== undefined || el.text !== undefined || el.name_id !== undefined || kids(el).some(hasWords);
+/** A thing that says words itself, and a thing that says or holds some. */
+const saysWords = (el: LayoutElement): boolean => el.text_key !== undefined || el.text !== undefined || el.name_id !== undefined;
+const hasWords = (el: LayoutElement): boolean => saysWords(el) || kids(el).some(hasWords);
 const isLine = (el: LayoutElement): boolean => /^line /.test(el.name) && !isAmount(el);
 /** The gold's sum plate with its note, and the hairline over it, by the composed files' own names. */
 const SUM_BLOCK = /^total gold: /;
@@ -551,7 +553,11 @@ function thingsOf(pane: LayoutElement): Thing[] {
   const out: Thing[] = [];
   for (const k of kids(pane)) {
     if (k.hidden === true || k.box === undefined) continue;
-    const inner = kids(k).filter((r) => r.hidden !== true && r.box !== undefined && (isRow(r) || isLine(r)));
+    const shown = kids(k).filter((r) => r.hidden !== true && r.box !== undefined);
+    const rows = shown.filter((r) => isRow(r) || isLine(r));
+    // A plate of several lines of words and no row (the things won): each line is a thing, so the window rests between two.
+    const said = rows.length > 0 ? [] : shown.filter(saysWords);
+    const inner = rows.length > 0 ? rows : said.length > 1 ? said : [];
     for (const r of inner) out.push({ el: r, holder: k, top: k.box[Y]! + r.box![Y]!, foot: k.box[Y]! + footOf(r) });
     if (inner.length === 0 && hasWords(k)) out.push({ el: k, holder: null, top: k.box[Y]!, foot: footOf(k) });
   }
