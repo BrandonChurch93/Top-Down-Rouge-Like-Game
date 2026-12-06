@@ -2,6 +2,22 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## THE T53 HAND-IN: ELITES 44 and 45 over main 7e5612b0, one sha (Dec 6, 2026, 11:23 AM MT)
+
+THE CODE SHA: agent/elites a34f89fb6909c0b3e7419912a55f1692a6cd6d71 = my head 62ba7afe with main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (round T52, the lead's landing notice of 11:16 AM) merged in: a merge, no rebase, no force, no clash. This block's commit comes over it and changes this file alone.
+WHAT IT HOLDS OVER MAIN (MEASURED by `git diff --stat origin/main a34f89fb`): three files, 542 lines added, none taken: tests/sim/enemies/elites/glyph-loop.test.ts (ELITES 44, 3 tests), tests/sim/enemies/elites/sixteen-loop.test.ts (ELITES 45, 33 tests), and this report. No file of src/; no hash moves; MANIFEST not moved (equal to main's).
+
+MEASURED alone on exactly a34f89fb, 11:17 to 11:23 AM, nothing beside any run:
+- tsc --noEmit: exit 0 (12 s).
+- tests/sim/enemies/elites at the data's field_zoom_start 0.75: 52 files, 2,586 passed, 0 failed, 1 skipped (29 s); with the start laid 1.00 (overlay put back, tree clean): 52 files, 2,584 / 0 / 1 (28 s).
+- the quick list (tests/sim/enemies, tests/sim/contract, tests/sim/rider/walls-clip.test.ts, tests/sim/boss/elites-t0.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts): 247 files, 5,846 passed, 0 failed, 1 skipped (223 s).
+- npm run build: exit 0.
+NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture, the stored rides; the two new files each alone on this head (they rode in the folder at both views); a second seed of the sixteen.
+PICKS: 1 new since T52, in sixteen-loop.test.ts: the test's rider on a circle (the lead's YES of 9:58 AM). Nothing of work/PICKS.md written.
+CLOSED SINCE ELITES 45: the plain Scarab-Guard against a knight who stands (the block below; the lead, 10:03 AM: "CLOSED, no rule broken"); `eliteArrived.veteran` is the enemies builder's row for T53 (the lead, 10:03 AM), nothing of it here: sixteen-loop.test.ts holds no expectation of that word either way, so his cure turns nothing of mine.
+I wrote the number 042 for the rise of the results screens nowhere (searched my folders and this report).
+Disk 5.1 GB free; gc.auto 0 and maintenance.auto false in my clone.
+
 ## What took the plain Scarab-Guard off against a knight who stands (Dec 6, 2026, 9:59 AM MT)
 
 Asked by the lead at 9:58 AM ("MEASURE what took him off (one seed is enough), one line; a cure only if a rule is broken"). MEASURED in scratch on 38822155's tree (a probe file beside sixteen-loop.test.ts with its knight made to stand, removed, tree clean; one seed, BED_SEEDS[0]; LA4.1; no test holds it):
