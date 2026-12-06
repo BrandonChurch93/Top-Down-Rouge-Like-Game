@@ -45,6 +45,7 @@ import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
+import { readRegularMovePoseRate, RegularMovePoseRateError } from './regularmoveposerate.mjs';
 import { readLawful, checkLawful } from './lawful.mjs';
 import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
@@ -498,6 +499,20 @@ export function buildData(root, opt = {}) {
     } catch (e) { if (e instanceof HitFlashMostError) throw new BuildError(`view hitFlashMostPerS: ${e.message}`); throw e; }
     views.values.hitFlashMostPerS = r.value;
     views.provenance.hitFlashMostPerS = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // The poses a second of a regular's walk, by its gait (views.regularMovePoseRate): the plan's own name in code
+  // marks in a cell of its table of clips, by the row of pipeline/regular-move-pose-rate.where.tsv.
+  const regularMovePoseRate = (() => {
+    const rateWhere = 'pipeline/regular-move-pose-rate.where.tsv';
+    let r;
+    try {
+      r = readRegularMovePoseRate({ path: rateWhere, text: fs.readFileSync(path.join(root, rateWhere), 'utf8') }, planDir, (file) => firstRun.byPath.get(file)?.lines);
+    } catch (e) { if (e instanceof RegularMovePoseRateError) throw new BuildError(`view regularMovePoseRate: ${e.message}`); throw e; }
+    views.values.regularMovePoseRate = r.value;
+    views.provenance.regularMovePoseRate = r.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
     return r;
@@ -987,6 +1002,7 @@ export function buildData(root, opt = {}) {
   counts.roleCaps = roleCaps.counts;
   counts.touchStickPlace = touchStickPlace.counts;
   counts.hitFlashMost = hitFlashMost.counts;
+  counts.regularMovePoseRate = regularMovePoseRate.counts;
   const wordOverrideRows = wordOverrides.map((key) => ({ key, ...words.provenance[key].overridden, plan_file: words.provenance[key].file, plan_line: words.provenance[key].line }));
   return { files, manifest, counts, notParsed, overrides, wordOverrideRows, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, lawfulCards: { path: lawfulCardsName, rows: lawfulCardRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

@@ -16397,6 +16397,15 @@
     "how": "the setting's text; clocks in seconds; the length of a list is twice its middle mark, checked against the rule the text opens with and against the minutes of the label where it names them",
     "line": 1009
   },
+  "regularMovePoseRate": {
+    "column": "Regular",
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the cell of the row \"Move\" under the heading \"Regular\": the name in code marks, then a rate with its unit and a gait, then a rate and a gait each, to the full stop; the gaits are the cell's own words",
+    "line": 624,
+    "row": "Move",
+    "where": "pipeline/regular-move-pose-rate.where.tsv",
+    "words": "`regular_move_pose_rate_per_s` 6 frames/s Slow, 8 Walk, 11 Run, 14 Sprint."
+  },
   "relicCardLines": {
     "file": "game-plan/GAME-PLAN-text.md",
     "how": "the keys of the text file whose second and third parts are a relic's setting name, in the order of the plan's rows: the first row of a relic is its description, the rest its tag lines; the line of each stands under relics",

@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 1:13 PM MT: DV-T54g, `regularMovePoseRate` (row O1448; the lead's "O1448: yes, go on" of 1:07 PM). src/data/MANIFEST.json MOVES AND THE DATA SET MOVES: 133022e5... to 47095e6e1c8dd455c60a81505890485d0c22de49d726d041f12c29681fdc8ccc.
+
+WHAT THE PLAN GIVES (MEASURED by reading). One line holds the name: game-plan/ENEMIES-behaviours.md l.624, the row Move of the table of clips, the cell under the heading Regular: "`regular_move_pose_rate_per_s` 6 frames/s Slow, 8 Walk, 11 Run, 14 Sprint." No row of a settings table holds it, so it is NO entry of src/data/settings.json and no entry was made (a setting holds one value; this is four by gait).
+
+MY PICK (PICK: a view, not a setting; why: the name is the plan's own in code marks, so it earns a name of the data; four numbers by gait fit a view, as `hitFlashMostPerS` by word does; file pipeline/lib/regularmoveposerate.mjs).
+
+WHAT IS NEW.
+- `views.regularMovePoseRate`: `name` (the plan's name; NOT `setting`, the word the views keep for an entry of settings.json: pipeline/tests/views.test.mjs went red on that field at 1:09:06 PM and the field was renamed), `unit` "frames/s", `row` "Move", `column` "Regular", `order` Slow, Walk, Run, Sprint, `perS` 6, 8, 11, 14. Reader `regularMovePoseRatePerS(gait)`, type `MoveGait`; it throws on a gait the cell does not name.
+- provenance/views.json under `regularMovePoseRate`: file, line 624, the where table, row, column, the words read and how.
+- pipeline/regular-move-pose-rate.where.tsv: one row, the name and the plan file. No number and no gait is typed there or in the reader: the gaits are the words the cell writes after its rates.
+- The reader stops by name (`view regularMovePoseRate: ...`): the name on no line or on two; the line no row of a table under a heading; the cell no longer "name, rate, unit, gait, then rate and gait each, full stop"; a unit that is none a second; one gait alone; a gait twice; a rate not above 0. 16 stops held by pipeline/tests/regularmoveposerate.test.mjs (2 tests).
+- tests/data/regular-move-pose-rate.test.ts (3 tests, 60,000 ms each): the line, the words of the record, a rate before each gait; every gait is a speed word of the Bestiary's entries (views.bestiaryClasses) and the other way; the rates do not fall from the slowest gait; the reader throws on a strange gait.
+- pipeline/README.md: one paragraph after the one of `hitFlashMostPerS`.
+
+RED FIRST (MEASURED): 1:07:04 PM tests/data/regular-move-pose-rate.test.ts 2 failed (no view); 1:09:06 PM `npm run data` exit 1, 262 pass, 2 fail (the field `setting`); 1:09:24 to 1:09:59 PM `npm run data` exit 0, 264 pass, 0 fail, 0 settings differ.
+
+MEASURED alone (nothing beside it): 1:10:15 to 1:11:15 PM data:check 0; plan-values 0; tsc 0; vitest (tests/data + engine-math + no-clock) 83 files, 382 passed, 0 failed, 0 skipped; build 0. The print: "Slow 6, Walk 8, Run 11, Sprint 14 frames/s (game-plan/ENEMIES-behaviours.md line 624, row Move, column Regular)".
+
+ADDITIVE: views.json gains one entry (54 to 55 views); no entry already there changes; no export renamed; settings 1,355 and strings 813 as before.
+
+WHO READS IT. No one yet. The bodies read the same cell by a pattern of their own (src/world/bodies/plan.ts, `regularClipTable`, the four gaits typed there as `GAITS`); the rider and the giants take it from the bodies. STATED, not held by a test of mine: the bodies' four numbers are these four (read by eye in his pattern and my print). The bodies' builder was told the name by one low line; moving his read is his.
+
+MY PICK FOR THE ROUND: this rev moves the data set, so it is NOT for the round after T53 on its own; ed0c103e stays my head there, and this rev rides the round the data next moves, with the measure for the tile of the chest's reward card (the lead, 1:07 PM) when the second helper sends his line.
+
+NOT RUN: the whole npm test; the page check. NOT DONE: the chest tile's measure (waits on the second helper's line); a clause holding the bodies' read equal to the view (it would lean on another owner's lines).
+
 ## Dec 6, 2026, 1:05 PM MT: DV-T54f, `nameInSentence` of src/data/views.ts (the lead's ruling of 1:00 PM). src/data/MANIFEST.json MOVES by the hash of views.ts alone; THE DATA SET DOES NOT MOVE (133022e5...).
 
 THE LEAD, 1:00 PM: mixed case YES by game-plan/GAME-PLAN-text.md l.79; "A ROW OF YOURS, red first, with no new text key and the data set not moved: one named function beside your views that gives the mixed-case name of a kind of upgrade or of a starter from the name the data holds (word by word, the first letter a capital, the rest small, an apostrophe kept ...), with a short list of exceptions in the same file if a name reads wrong by the rule; a test prints all 13 results and holds each by name, so that an eye reads them once." And 1:02 PM: the hint is carried into defeat_boss_ring too, the second helper's; "when his layouts stand your fit test reads them too".

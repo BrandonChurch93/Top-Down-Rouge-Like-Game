@@ -12853,6 +12853,24 @@
     ],
     "setting": "quarter_bonus_marks"
   },
+  "regularMovePoseRate": {
+    "column": "Regular",
+    "name": "regular_move_pose_rate_per_s",
+    "order": [
+      "Slow",
+      "Walk",
+      "Run",
+      "Sprint"
+    ],
+    "perS": {
+      "Run": 11,
+      "Slow": 6,
+      "Sprint": 14,
+      "Walk": 8
+    },
+    "row": "Move",
+    "unit": "frames/s"
+  },
   "relicCardLines": {
     "order": [
       "relic_whetstone",
