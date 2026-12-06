@@ -2,6 +2,126 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 7:51 PM MT: THE SCRATCH WHOLE RUN AT field_zoom_start 0.75 (the lead's order 5 of 5:35 PM MT; NOT a hand-in), and two loops that do not end there
+
+WHAT WAS RUN (MEASURED). In the whole-run clone (art whole), detached at 2870092f (rule C over trial/t49 06dea629; NOT
+this main), with ONE line laid over the data and committed nowhere: `src/data/settings.json`, field_zoom_start, raw
+"0.75", value 0.75 (MANIFEST untouched; the file put back by `git checkout --` at 7:48 PM, `git status --short`
+empty). `nice -n 15 npx vitest run`, 6:30:41 PM to 7:48:13 PM MT, 4,651.80 s. Beside it on the machine: only reading,
+git, and four short calls of the node inspector into two workers that did not end (below); no test, tsc or build.
+The plan-values check and tsc were not part of it (vitest alone). Free disk 2.2 GB of 25.
+
+FIGURES (MEASURED): test files 1,455: 1,393 passed, 60 failed, 2 NOT ENDED (killed by me; vitest counts them as
+2 errors). Tests 23,329: 23,038 passed, 142 failed, 8 expected fail, 106 skipped, 15 todo.
+
+THE TWO THAT DID NOT END (MEASURED by stopping each worker in its loop: SIGUSR1, the node inspector, the stack and
+the values of its frames):
+
+- `tests/scenes/level/stood-cut.test.ts` (2.3 s at 1.00; killed at 1,581 s): NOT the test's loop and not the rules':
+  `src/scenes/level/model.ts`, markUnder (l.252 to 266), called from decideGives l.1571. The fourth column of the solid
+  `long` of the demo scene is cut to x0 = -5.91, x1 = -5.909999999999999 (g.left -7.41, g.width 0.5, g.footRight
+  -5.909999999999999: the foot ends one rounding step past the column's edge), so w = 8.88e-16, h = 2.0,
+  half = 4.44e-16 and n = ceil(max(w, h) / (2 x half)) = 2,251,799,813,685,249 rounds; i stood at 13.7 thousand
+  million. In the page: scene.tick never returns, a frozen tab. Not a thing of 0.75 in itself: the demo scene lays its
+  solid by the view (18 L wide at 0.75), and there it lands on such a place; any raised solid whose foot ends one
+  rounding step past a column edge, with a danger mark under it, does the same at any zoom. Mailed 7:15 PM MT; the
+  lead ordered the sweep and the cure to the scene builder at 7:17 PM MT. Nothing of it is built by me.
+- `tests/sim/enemies/glamour.hold.test.ts` (0.1 s at 1.00; killed at 425 s): the TEST's own loop, l.122
+  (`while (e.onScreenTick < 0 || ...) step(bed, e)`): its body is laid at x = 7.05 with no speed, the view at 0.75 is
+  13.5 L wide (half 6.75), so it is never on the screen: onScreenTick -1 at tick 25,749,056. A test that lays a view
+  of 1; no fault of the rules.
+
+OF MINE, NONE FAILED TO END. `tests/sim/rider/camera.test.ts`, whose loop at l.649 I named at 1:22 PM MT under rule A,
+ENDS under C (869 ms, 19 of 111 red): the ring puts the value at 1.00 and the way back comes to ZOOM_NONE. One more
+file ended only by its limit: `tests/sim/director/lesson-late-tell.test.ts`, a hook at 240,000 ms (78 s at 1.00).
+
+THE REDS, BY FILE, BY OWNER, BY KIND. The owner is STATED by folder (and by the subjects of the folder's commits). The
+kind is STATED from the first line of each failure, NOT from reading each test through: S = a stored ride, recorded
+anew at step 2; V = a test that lays a view of 1 (its bed, its place or its expect is worked at 1.00); V? = the same
+by my reading, with a doubt named, for its owner to read; R = a fault of the rules; A = the scratch's own (the data
+no longer says what the addendum's list says); T = not of 0.75 at all (this tree's or this clone's own red).
+
+| file | owner | kind | what the failure says |
+|---|---|---|---|
+| `tests/capture/judged-ride.test.ts` | riders | V | the run's first view expected at the window's own size (13.5 got, 18 asked) |
+| `tests/capture/players-ride.test.ts` | riders | S | the 10 stored rides and one cut ride: the guard finds a step that parts |
+| `tests/data/addenda-settings.test.ts` | pipeline | A | the scratch's own: the data says 0.75, the addendum's list says 1 |
+| `tests/data/field-zoom-settings.test.ts` | pipeline | A | the scratch's own: the same line |
+| `tests/scenes/level/coming.test.ts` | scene | V | a place on the view's edge asked for at a view of 1 (10.469 got, 10.509 asked) |
+| `tests/scenes/level/ground-layer.test.ts` | scene | V | a count of parts in the picture (560 got, 540 asked) |
+| `tests/scenes/level/map-walls.test.ts` | scene | V | a window larger than the map: none larger at 0.75 |
+| `tests/scenes/level/marks-under-rider.test.ts` | scene | S | two stored rides |
+| `tests/scenes/level/model.test.ts` | scene | V? | sizes read at a view of 1; AND the shake's roll over the test's bound (0.01036 over 0.00785): the model scales the shake's place by min(1, zoom) and not its roll; the scene's own question, its owner reads |
+| `tests/scenes/level/seam.test.ts` | scene | V | a count of parts (438 got, 418 asked) |
+| `tests/scenes/level/view.test.ts` | scene | V | a count of parts (568 got, 548 asked) |
+| `tests/scenes/level/stood-cut.test.ts` | scene | NOT ENDED | NOT ENDED: the scene's loop of markUnder (the fault mailed 7:15 PM); killed at 1,581 s |
+| `tests/sim/contract/crowd-in-base.test.ts` | contract | V | lays a closer data set beside the data as it stands and asks it narrower (14.4 against 13.5) |
+| `tests/sim/contract/field-zoom.test.ts` | contract | V | a hash asked equal to the hash of a state with no setting |
+| `tests/sim/contract/hud-over.test.ts` | contract | V | zoom asked 1 on the ground |
+| `tests/sim/contract/state.test.ts` | contract | V | the view starts at 1.00 on the window; a hash at rest |
+| `tests/sim/integration/bed-riders.test.ts` | contract | V? | the bed's rider steers ([1, 0] got, null asked) toward a ring's wall: UNKNOWN whether the bed or the test's place; its owner reads |
+| `tests/sim/integration/field-zoom-same.test.ts` | contract | V | a ride on the data as it stands against one at 1: they part at call 0, as they must at 0.75 |
+| `tests/sim/integration/stored-rides.test.ts` | contract | S | replays/la1-1-death.json: 15 checkpoints against 39 (the knight dies sooner) |
+| `tests/sim/integration/window-own-ride.test.ts` | contract | V | first bodies judged against the window at 1 (four inside it) |
+| `tests/sim/loop/gate.test.ts` | contract | V | a changed window written to the view (20.25 got, 27 asked; zoom 0.75 got, 1 asked) |
+| `tests/sim/director/file.test.ts` | enemies (director) | V | a file's first place by the view (1.101 got, 1.15 asked) |
+| `tests/sim/director/lesson-late-tell.test.ts` | enemies (director) | V? | a hook of the director's own run ended by its limit of 240,000 ms (78 s at 1.00): its ride does not come to its mark at 0.75; UNKNOWN why, its owner reads |
+| `tests/sim/director/stampede-ring.test.ts` | enemies (director) | V | 8 tests: a lane from just off the screen, the screen taken at 1 |
+| `tests/sim/director/walls-ride.test.ts` | enemies (director) | S | replays/la1-1-death.json parts at checkpoint 0 |
+| `tests/sim/enemies/briar-snags.test.ts` | enemies | V | its bed never came to the stop |
+| `tests/sim/enemies/formation.share.test.ts` | enemies | V | a minute's sample holds no file (0 got) |
+| `tests/sim/enemies/glamour.hold.test.ts` | enemies | NOT ENDED | NOT ENDED: the TEST's own loop (l.122): a body laid at x 7.05 with no speed is never on a screen 13.5 L wide; killed at 425 s, tick 25,749,056 |
+| `tests/sim/enemies/glamour.hounds.test.ts` | enemies | V | a cap counted on bodies laid by a view of 1 (2 got, 3 asked) |
+| `tests/sim/enemies/glamour.test.ts` | enemies | V | 7 tests: places by a view of 1; no whole copy |
+| `tests/sim/enemies/land-rules-ride.test.ts` | enemies | V | a ride of the real loop: no arrow stopped by a crest (0 got) |
+| `tests/sim/enemies/plunderer.test.ts` | enemies | V | a kick asked at a place the body does not reach |
+| `tests/sim/enemies/elites/bile-belly-troll.test.ts` | elites | V | the card does not begin (-1): its bed lays by a view of 1 |
+| `tests/sim/enemies/elites/cards-window.test.ts` | elites | V | the file throws while it is gathered (Mire Grasp begins in the open: false): 0 tests ran |
+| `tests/sim/enemies/elites/finality-clear.test.ts` | elites | V | 5 tests: the ring is not shown |
+| `tests/sim/enemies/elites/mire-rings.test.ts` | elites | V | the veteran's third ring |
+| `tests/sim/enemies/elites/module.test.ts` | elites | V | 5 tests: Ashen Finality's ring is not shown |
+| `tests/sim/enemies/elites/obsidian-scarab-guard.test.ts` | elites | V | the card does not begin (-1) |
+| `tests/sim/enemies/elites/trims-marks.test.ts` | elites | V | Mire Grasp does not begin (-1) |
+| `tests/sim/enemies/elites/walls-clip.test.ts` | elites | V | Mire Grasp does not begin (-1) |
+| `tests/sim/enemies/elites/way-out.test.ts` | elites | V | Mire Grasp does not begin (-1) |
+| `tests/sim/field/ground.test.ts` | rider and field (mine) | V | 4 tests: gems laid at view-made places (13.5, 13.5) |
+| `tests/sim/field/tactical.test.ts` | rider and field (mine) | V | 1 test: the same bed |
+| `tests/sim/rider/camera-clear-hold.test.ts` | rider and field (mine) | V | a window asked taller than a map (24.58 got, over 25 asked) |
+| `tests/sim/rider/camera-foot-ease.test.ts` | rider and field (mine) | R | l.233: his paint under the tray's new foot by 0.081 L on a phone's turn (LA1.3): the small fault named in the 1:22 PM list, still there under C |
+| `tests/sim/rider/camera-held.test.ts` | rider and field (mine) | V | 7 tests, l.329: a closeness of 5e-10 missed by 6.9e-10 (a test's closeness worked at a view of 1) |
+| `tests/sim/rider/camera-knight-clear.test.ts` | rider and field (mine) | V? | l.485: the window's middle moves 0.0405 against a bound of 0.0354 through the warning and the lock on the iPad; UNKNOWN whether the bound or the rule; mine to read at step 2 |
+| `tests/sim/rider/camera-tray-windows.test.ts` | rider and field (mine) | V | 6 tests: corners of a walled map worked at a view of 1 |
+| `tests/sim/rider/camera-tray.test.ts` | rider and field (mine) | V | 9 tests: the same; and a window asked taller than the Bridge |
+| `tests/sim/rider/camera-walls.test.ts` | rider and field (mine) | V | a window asked wider than the Courtyard (34.43 got, over 39 asked) |
+| `tests/sim/rider/camera.test.ts` | rider and field (mine) | V | 19 tests: "in the field the rectangle is the window at ZOOM_NONE"; zoom asked never under 1 in a ring's ease; the lead at a view of 1. It ENDS under C (869 ms): the loop of l.649 named at 1:22 PM is gone |
+| `tests/sim/weapons/made_7e_grid.test.ts` | weapons | V | 3 tests: a stretch no weapon was brought to on the real loop |
+| `tests/sim/weapons/steel_pulse_loop.test.ts` | weapons | V | 1 test: the wall's own bed on the real loop (0 got) |
+| `tests/sound/glamour.test.ts` | sound | V | 2 tests: no whole copy (the same bed as the enemies' glamour) |
+| `tests/tools/parts-painted.test.ts` | pipeline | T | not of 0.75: two bodies painted in a pack and counted stand-ins on this tree (parts/PARTS.json moved on main bb9f84f1) |
+| `tests/ui/binders/results-line-row.test.ts` | screens and app | S | a ride of the page that does not come to the Clear |
+| `tests/ui/marker-foot.test.ts` | screens and app | V? | 2 tests (wide, teach_first_boss and _alt): no marker comes over the lesson's plate to be moved (0 got): UNKNOWN whether only the bed; its owner reads |
+| `tests/ui/ride-list.test.ts` | screens and app | S | two stored rides end sooner (6,241 steps against 12,957; 8,892 against 41,825) |
+| `tests/ui/words-made.test.ts` | screens and app | S | the same two rides |
+| `tests/world/bodies/big/packed.test.ts` | lords or painter | T | not of 0.75: WAITING holds two lines whose packs are whole (src/world/bodies/big moved on main bb9f84f1) |
+| `tests/world/floors/courtyard.test.ts` | scene (floors) | V | a ride of the still of a pillar on the sideways phone (15 got, 19 asked) |
+| `tests/world/kit/ui_kit.portraits.test.ts` | pipeline or painter | T | not of 0.75: the clone holds no references/approved/MANIFEST.sha256 (red in the whole run at 1.00 too) |
+
+COUNTS: S 7 files; V 42; V? 5; R 1; A 2; T 3; NOT ENDED 2 (one the scene's loop, one a test's). By owner: mine 10,
+contract 9, elites 9, enemies 7 and the director's 4, scene 8 and the floors' 1, screens and app 4, pipeline 3 (2 of
+them A), riders 2, weapons 2, sound 1, lords or painter 1, pipeline or painter 1.
+
+THE ONE FAULT OF THE RULES I CAN NAME (kind R; STATED from the 1:22 PM list and seen again here):
+`tests/sim/rider/camera-foot-ease.test.ts` l.233: on a turn of the phone from upright to sideways on LA1.3 at 0.75,
+the knight's paint stands under the tray's new foot by 0.081 L (two ticks by the 1:22 PM probe). Mine, to cure at
+step 2. Against the 1:22 PM list (rule A): the same ten files of mine are red; camera.test.ts no longer hangs.
+
+WHAT STEP 2 COSTS, BY THIS RUN (STATED): the stored rides are recorded anew (7 files hold them); about 47 files lay
+or ask a view of 1 and are moved by their owners (to read the start from the data, or to lay their bed's data at 1
+where the test is not about the view); two loops are cured first (the scene's is a fault at any zoom).
+
+NOT DONE: no 1.00 whole run on 2870092f beside this one (the three T rows are told by their messages and by what main
+bb9f84f1 moved, not by a second run); no red read through to its cause but the two loops; no build.
+
 ## Dec 5, 2026, 6:29 PM MT: B RING C 1: A RING ENDS THE CLOSE VIEW (kit/addenda/033; the lead's ruling C and order of 5:35 PM MT), built red first over trial/t49 06dea629; narrow runs only, NO whole run stands behind it
 
 WHAT IS BUILT (two files of src/sim/rider/, no setting, no file of another owner):
