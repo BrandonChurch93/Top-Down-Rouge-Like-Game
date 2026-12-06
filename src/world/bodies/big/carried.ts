@@ -139,7 +139,7 @@ function layCarried(body: BigBody, standard: StandardBody, frames: FrameBook, ho
 }
 
 /** The Warchief's painter: the big bodies' own, with his standard laid behind his body where his key holds it. */
-export function warchiefPainter(body: BigBody, standard: StandardBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open)): WorldPainter {
+export function warchiefPainter(body: BigBody, standard: StandardBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
   const hold = bigTimes(landOf(partKeys(body.part as PartName).look)).hold;
   return bigPainter(body, frames, moment, (item, sink, pose, scale, alpha) => layCarried(body, standard, frames, hold, item, sink, pose, scale, alpha));
 }

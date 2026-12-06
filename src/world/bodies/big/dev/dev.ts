@@ -137,13 +137,32 @@ function own(): { enemyId: number; stage: string; phase: string; until: number; 
   return { enemyId: fight.enemyId, stage: fight.stage, phase: o.phase ?? '', until: o.until ?? 0, attack: o.attack ?? '', loop: o.loop ?? 0, step: o.step ?? 0, rose: o.rose === true };
 }
 
-/** The moment of the fight's body as the rules say it: what the scene's item is asked to carry. */
+/**
+ * Whether the page hands the painter the hold's word (the item's bit of a stun). `hold(false)`: a held body is
+ * drawn as before the ruling of Dec 6, 2026, 7:48 AM MT ("A HELD GIANT HOLDS HIS KEY"), for a sheet of before
+ * beside after. The game's own painter always reads the bit.
+ */
+let HOLD = true;
+function hold(on: boolean): boolean {
+  HOLD = on;
+  return HOLD;
+}
+
+/**
+ * The moment of the fight's body as the rules say it. The scene's item carries its state, the tick it ends, its
+ * card and the tick it began: where the item says a word, that word is handed on as the game's own painter reads
+ * it; the fight's own bag says a word only where the item says none. MEASURED before this (Dec 6, 2026, the
+ * Ogre's keys record against dev/flinch-count.mjs): the page handed the bag's `earned` where the scene's item
+ * says `wrongFoot`, and 108 steps of that state showed another key on the page than in the game. `first` (the
+ * first loop's longer tell) is said only where the item says no first tick of its state: the scene says none,
+ * "the painter's to reckon" (src/contracts/world.ts).
+ */
 function fromRules(item: WorldItem): BigMoment {
-  const at = bigMomentOf(item, FLAG.open), f = own();
+  const said = bigMomentOf(item, FLAG.open, FLAG.stunned), at = HOLD ? said : { ...said, held: false }, f = own();
   // a layered body reads the scene's own item (state, since, until, card): the page adds the aim alone (aimFromRules)
   if (layered(GIANT)) return at;
   if (f === null || f.stage !== 'fight' || f.enemyId !== item.id || item.deadAt !== undefined) return at;
-  return { ...at, state: f.phase, until: f.until, card: f.attack === '' ? undefined : f.attack, first: f.loop === 0 && !f.rose };
+  return { ...at, state: at.state ?? f.phase, until: at.until ?? f.until, card: at.card ?? (f.attack === '' ? undefined : f.attack), first: at.stateSince === undefined && f.loop === 0 && !f.rose };
 }
 
 /**
@@ -526,7 +545,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, pick, info, painted, flashing, calm, statuses, beside, besideEnter,
+  load, says, fight, elite, where, strip, moments, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

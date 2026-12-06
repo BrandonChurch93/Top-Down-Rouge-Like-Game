@@ -201,7 +201,7 @@ export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): Bi
  * The painter of a layered body: the shadow, the body's key and its dark edge, the weapon and its dark edge,
  * the hood, the flash of a hit over body and weapon, as bigPainter lays a whole key (painter.ts).
  */
-export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open)): WorldPainter {
+export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint(), margin = aimMarginRad(), l = body.layers;
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
