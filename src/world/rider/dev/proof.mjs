@@ -52,7 +52,7 @@
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
 //     --floor ... --place ... --gallop          each piece once more with his item made to say the whole riding speed by the page's hand (gallop-<i>.png)
 //     --floor ... --place ... --ways            each piece six times more, at the gallop by the page's hand, riding up, down and the four aslant, with the
-//                                               blade on the ground along the way, and the blade alone (level.ts, `pose`, `way`); for assets-src/rider/lance-sheet.py
+//                                               blade on the ground along the way, and the blade alone (level.ts, `pose`, `way`); for assets-src/rider/lance-turn-sheet.py
 //     --floor ... --place ... --sides           each piece twice more, at the gallop by the page's hand, looking right and looking left (level.ts, `pose`):
 //                                               right-<i>.png, left-<i>.png: HIS TWO PAINTED SIDES on one piece of the floor
 //     --zoom <row>                              with any of the others: MY OWN RIDE WHOSE FIELD STARTS AT THAT ZOOM (a row of the setting
