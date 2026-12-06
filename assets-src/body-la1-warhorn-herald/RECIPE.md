@@ -145,6 +145,20 @@ MEASURED by `cut-keys.py` (the first figure's soldier, helm to boots, on each sh
 
 The lead's ruling as the sheets builder quotes it: `the other regulars in the order they are met (Ogre-Knight, Brigand Crossbowman, Siege Sapper, Battering Rammer, Warhorn Herald, Rookery Gargoyle, Crow Sweep, Camp Looter)` are cut for the closer view, `each only where the tool's peak stays under 300 MB`. `part.json`, `size`: `"closer": "field_zoom_start"`, by hand (no script of this folder writes `size`; `derive.py` reads the file and writes it back whole, so the word stays). No key moved and no take. The word packs nothing by itself: the sheets builder holds the part back by a row of his `pipeline/art/held.json` (`closer_waits`) until the tool's peak reads the room. MEASURED after `node pipeline/art/pack.mjs` on my tree (which holds no such row): the part cut at 131.379261 px a L (the pack's 98.534446 over the start of the level's view); the source holds 464.10 px a L, nothing scaled up. The test: `tests/world/rider/closer-regulars.test.ts` (red first, 1 of 3). The `-tougher` folder says no word (not in the ruling's list).
 
+## The bake: the dark edge in the key (the lead's word of Dec 6, 2026, 8:59 AM MT; the bodies builder's script, not this folder's)
+
+The lead's ruling of Dec 6, 2026, 12:49 AM MT bakes a body's dark edge into its key; his word of 8:59 AM MT orders it for the four folders of the knight's painter. The script is the bodies builder's `assets-src/body-common/bake.py` as it stands at his `agent/world-bodies-flier` f659d808 (sha256 of the file begins `e64d377a17812326`); it is NOT committed by the knight's painter and this folder's bake lands after that sha. Run from the repo's root:
+
+`python3 assets-src/body-common/bake.py body-la1-warhorn-herald`
+
+It lays `edge/<key>.png` over `keys/<key>.png` on the key's own canvas into `baked/<key>.png` (23 files), rewrites `part.json` (the word `"edge": "baked"`; each key's frame names `baked/<key>.png` and, under `of`, the two files it is made of; the 23 `edge-` frames are dropped; the word `closer` of `size` stays) and adds the baked files to `marks.json`. `keys/`, `edge/` and `flash/` stay as they are. No take and no key moved.
+
+THE ORDER, when this folder's keys are made anew: `cut-keys.py`, `derive.py` (it keeps the word and leaves `baked/` stale), then `python3 assets-src/body-common/bake.py --again body-la1-warhorn-herald`. If the bodies builder's script moves, the same call bakes again on what lands.
+
+HELD BY `tests/world/rider/bodies-baked.test.ts` (the part says the word; a frame a key and no `edge-` frame; every baked file is its edge over its key, pixel for pixel; where the edge holds no ink the baked file is the key byte for byte; marks.json names each baked file) and by the lines of `bodies-part.test.ts`.
+
+The proof sheets of the bake of all four folders lie in `assets-src/body-la1-brigand-crossbowman/proof/` (its RECIPE.md, the bake).
+
 ## The prompts, whole
 
 ### `original/t1_move.png`
