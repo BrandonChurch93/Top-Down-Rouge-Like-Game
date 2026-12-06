@@ -1,0 +1,91 @@
+// What the walk's record says of a moment whose layout file moves a list or sets the focus (the mapper's row
+// O1743 of OWED rev 144, Dec 6, 2026: such a moment's still was found byte for byte the still of its plain
+// moment). `holds` is read from the still's layout file, `sameAs` is the walk's own measure of the pictures.
+// No browser here: the files of src/ui/layouts/ as they stand, and the record's lines from rows made for the test.
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { FILE_HOLDS, FOCUS_KEY, LAYOUTS, SCROLL_KEYS, fileHolds, fileHoldsOf, layoutFile, layoutNames, sameAsCounts } from '../../tools/lib/walk-list.mjs';
+import { contactSheet, flatStills, stateWords } from '../../tools/walk.mjs';
+import { windowNames } from '../../tools/lib/game-page.mjs';
+import { at } from '../../tools/lib.mjs';
+
+const names = layoutNames();
+const [firstPct] = names.textPcts;
+const [windowA] = windowNames() as [string];
+
+/** Every layout file of the tree, as text: [path from the repo's root, the text]. */
+const files: [string, string][] = readdirSync(at(LAYOUTS)).sort()
+  .filter((id) => statSync(at(LAYOUTS, id)).isDirectory())
+  .flatMap((id) => readdirSync(at(LAYOUTS, id)).sort().filter((f) => f.endsWith('.json')).map((f): [string, string] => [`${LAYOUTS}/${id}/${f}`, readFileSync(at(LAYOUTS, id, f), 'utf8')]));
+
+describe('what a layout file holds of a list\'s place and of the focus', () => {
+  it('names a list moved and a focus by the file\'s own keys, at any depth, in one order, and none where the file holds none', () => {
+    const [down, across] = SCROLL_KEYS as [string, string];
+    expect(fileHoldsOf({})).toEqual([]);
+    expect(fileHoldsOf({ elements: [{ name: 'a list', clip: 'y' }] })).toEqual([]);
+    expect(fileHoldsOf({ elements: [{ name: 'a list', [down]: 1 }] })).toEqual([FILE_HOLDS.scroll]);
+    expect(fileHoldsOf({ elements: [{ name: 'a row', [across]: 1 }] })).toEqual([FILE_HOLDS.scroll]);
+    // A list at its top is not moved; a word is not a figure.
+    expect(fileHoldsOf({ elements: [{ name: 'a list', [down]: 0, [across]: 0 }] })).toEqual([]);
+    expect(fileHoldsOf({ elements: [{ name: 'a list', [down]: 'far' }] })).toEqual([]);
+    expect(fileHoldsOf({ elements: [{ name: 'a tile', [FOCUS_KEY]: true }] })).toEqual([FILE_HOLDS.focus]);
+    expect(fileHoldsOf({ elements: [{ name: 'a tile', [FOCUS_KEY]: false }] })).toEqual([]);
+    const deep = { elements: [{ name: 'page', children: [{ name: 'tiles', rows: [{ name: 'a tile', [FOCUS_KEY]: true }] }, { name: 'a list', [down]: 1 }] }] };
+    expect(fileHoldsOf(deep)).toEqual(Object.values(FILE_HOLDS));
+    expect(Object.values(FILE_HOLDS)).toEqual([FILE_HOLDS.scroll, FILE_HOLDS.focus]);
+  });
+
+  it('says so of every file of the tree whose text holds the key with a value, and of no other', () => {
+    // A second reading, of the text and not of the parsed file: the key, then a figure that is not nothing, or true.
+    const moved = new RegExp(`"(?:${SCROLL_KEYS.join('|')})":\\s*(?!0(?:\\.0+)?\\s*[,}\\n])-?[0-9]`);
+    const lit = new RegExp(`"${FOCUS_KEY}":\\s*true`);
+    const byText = (re: RegExp): string[] => files.filter(([, text]) => re.test(text)).map(([file]) => file);
+    const byFile = (kind: string): string[] => files.filter(([file]) => fileHolds(file).includes(kind)).map(([file]) => file);
+    expect(byText(moved).length).toBeGreaterThan(0);
+    expect(byText(lit).length).toBeGreaterThan(0);
+    expect(byFile(FILE_HOLDS.scroll)).toEqual(byText(moved));
+    expect(byFile(FILE_HOLDS.focus)).toEqual(byText(lit));
+    expect(files.some(([file]) => fileHolds(file).length === 0)).toBe(true);
+  });
+
+  // The row's own three moments: the Bestiary's grid, the grid scrolled, a cell in focus.
+  it('names the Bestiary\'s scrolled grid as a list moved, its focused cell as a focus, and its plain grid as neither', () => {
+    const of = (moment: string): string[] => names.families.map((family: string) => layoutFile('codex_bestiary', moment, family, firstPct!, names)).filter((file: string) => existsSync(at(file)));
+    const [grid, scrolled, cell] = [of('grid'), of('grid_scrolled'), of('focus_cell')];
+    for (const list of [grid, scrolled, cell]) expect(list.length).toBeGreaterThan(0);
+    for (const file of grid) expect(fileHolds(file), file).toEqual([]);
+    for (const file of scrolled) expect(fileHolds(file), file).toEqual([FILE_HOLDS.scroll]);
+    for (const file of cell) expect(fileHolds(file), file).toContain(FILE_HOLDS.focus);
+  });
+});
+
+describe('the walk\'s record of a moment that shows nothing of its own', () => {
+  type Line = { screen: string; moment: string; textPct: number; file: string; sha256: string; holds?: string[]; sameAs?: string };
+  const still = (screen: string, moment: string, more: { holds?: string[]; sameAs?: string } = {}): Line => ({ screen, moment, textPct: firstPct!, file: `${windowA}/${screen}--${moment}.png`, sha256: `${screen}/${moment}`, ...more });
+  const grid = still('codex_bestiary', 'grid', { holds: [] });
+  const stills = [grid, still('codex_bestiary', 'grid_scrolled', { holds: [FILE_HOLDS.scroll], sameAs: grid.file }), still('codex_bestiary', 'focus_cell', { holds: [FILE_HOLDS.focus], sameAs: grid.file }), still('store', 'list', { holds: [FILE_HOLDS.scroll, FILE_HOLDS.focus] }), still('pause', 'open', { sameAs: 'another' })];
+
+  it('carries holds and sameAs onto a still\'s line where there is one, and neither where there is none', () => {
+    const flat = flatStills([{ window: windowA, stills }]);
+    expect(flat.map((s) => [s.holds, s.sameAs])).toEqual([[undefined, undefined], [[FILE_HOLDS.scroll], grid.file], [[FILE_HOLDS.focus], grid.file], [[FILE_HOLDS.scroll, FILE_HOLDS.focus], undefined], [undefined, 'another']]);
+    expect(Object.hasOwn(flat[0]!, 'holds') || Object.hasOwn(flat[0]!, 'sameAs')).toBe(false);
+  });
+
+  it('counts the stills that equal another, those of them whose file holds each, and all whose file holds each', () => {
+    const counts = sameAsCounts(stills);
+    expect(counts.stills).toBe(stills.filter((s) => s.sameAs !== undefined).length);
+    expect(counts.ofThemHolding).toEqual({ [FILE_HOLDS.scroll]: 1, [FILE_HOLDS.focus]: 1 });
+    expect(counts.holding).toEqual({ [FILE_HOLDS.scroll]: 2, [FILE_HOLDS.focus]: 2 });
+    expect(sameAsCounts([])).toEqual({ stills: 0, ofThemHolding: { [FILE_HOLDS.scroll]: 0, [FILE_HOLDS.focus]: 0 }, holding: { [FILE_HOLDS.scroll]: 0, [FILE_HOLDS.focus]: 0 } });
+  });
+
+  it('says both under the still on the page, and neither under a still that has neither', () => {
+    expect(stateWords({ madeUp: [], fixed: true, holds: [FILE_HOLDS.scroll], sameAs: grid.file })).toBe(`made up: no kind named by its layout file. a fixed moment. Its layout file holds ${FILE_HOLDS.scroll}. THE SAME PICTURE, byte for byte, as ${grid.file}`);
+    expect(stateWords({ madeUp: [], fixed: true, holds: [FILE_HOLDS.scroll, FILE_HOLDS.focus] })).toBe(`made up: no kind named by its layout file. a fixed moment. Its layout file holds ${FILE_HOLDS.scroll} and ${FILE_HOLDS.focus}`);
+    expect(stateWords({ madeUp: [], fixed: true, holds: [] })).toBe('made up: no kind named by its layout file. a fixed moment');
+    const walk = { made: 'now', commit: 'abc', dirty: false, textPcts: [firstPct], stillsAre: 'a word', windows: [{ window: windowA, width: 4, height: 3, family: names.families[0], stills, failed: [] }] };
+    const page = contactSheet(walk);
+    expect(page).toContain(`codex_bestiary / grid_scrolled<br>made up: no kind named by its layout file. the page did not say whether fixed. Its layout file holds ${FILE_HOLDS.scroll}. THE SAME PICTURE, byte for byte, as ${grid.file}`);
+    expect(page).toContain('codex_bestiary / grid<br>made up: no kind named by its layout file. the page did not say whether fixed</figcaption>');
+  });
+});

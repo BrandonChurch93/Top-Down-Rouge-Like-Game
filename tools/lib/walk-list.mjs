@@ -200,6 +200,46 @@ export function madeUpOf(layout, notInPlan = false) {
   return Object.keys(MADE_UP).filter((kind) => found.has(kind)).map((kind) => MADE_UP[kind]);
 }
 
+/**
+ * What a layout file says of a list's place and of the focus (the mapper's row O1743 of OWED rev 144, Dec 6,
+ * 2026): an element's `scroll` or `scroll_x` other than nothing (src/ui/layouts.ts, the lists that scroll), an
+ * element's `focus` true. Read from the file, never judged from the picture. READ Dec 6, 2026 on main 06f459f6:
+ * the page takes neither from the file (src/ui/compose.ts takes a list's place from its caller, `scroll`;
+ * src/app/game.ts gives it the app's own; the focus is the app's, src/app/inputs/intents.ts), so a moment
+ * whose one difference from another is one of these two draws the other's picture. The walk says of each still
+ * what its file holds (`holds`) and, measured, which earlier still of its window and text size it equals byte
+ * for byte (`sameAs`): the two together name a moment that shows nothing of its own.
+ */
+export const FILE_HOLDS = Object.freeze({ scroll: 'a list moved', focus: 'a focus' });
+export const SCROLL_KEYS = Object.freeze(['scroll', 'scroll_x']);
+export const FOCUS_KEY = 'focus';
+
+/** What a layout holds of FILE_HOLDS, in its order. @param {{ elements?: unknown }} layout a layout file, read */
+export function fileHoldsOf(layout) {
+  const found = new Set();
+  eachElement(layout?.elements, (element) => {
+    if (SCROLL_KEYS.some((key) => typeof element[key] === 'number' && element[key] !== 0)) found.add('scroll');
+    if (element[FOCUS_KEY] === true) found.add('focus');
+  });
+  return Object.keys(FILE_HOLDS).filter((kind) => found.has(kind)).map((kind) => FILE_HOLDS[kind]);
+}
+
+/** What a layout file of the tree holds of FILE_HOLDS (a path from the repo's root). */
+export function fileHolds(file) {
+  return fileHoldsOf(readJson(file));
+}
+
+/**
+ * The stills of a walk that equal another byte for byte, counted: all of them, and of them those whose file
+ * holds each of FILE_HOLDS (a moment that shows nothing of its own); beside, how many stills' files hold each.
+ * @param {{ sameAs?: string, holds?: string[] }[]} stills
+ */
+export function sameAsCounts(stills) {
+  const same = stills.filter((s) => typeof s.sameAs === 'string');
+  const count = (list) => Object.fromEntries(Object.values(FILE_HOLDS).map((kind) => [kind, list.filter((s) => (s.holds ?? []).includes(kind)).length]));
+  return { stills: same.length, ofThemHolding: count(same), holding: count(stills) };
+}
+
 /** The made-up kinds of a layout file of the tree (a path from the repo's root). */
 export function madeUpKinds(file, notInPlan = false) {
   return madeUpOf(readJson(file), notInPlan);
