@@ -146,7 +146,7 @@ describe('`sweep` and `sweep.against`: the words of a cone whose tell a bright e
       'does not move mark.shape in the strike',
       'the part that hurts on a live tick stays Hazard.shape',
       'sweepWordOf',
-      'Nobody writes them in this cut',
+      'WRITER of \'sweep\' and \'sweep.against\':',
     ]) expect(said, bound).toContain(bound);
   });
 });

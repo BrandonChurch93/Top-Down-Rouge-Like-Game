@@ -984,8 +984,11 @@ export type HazardShape = AnyShape | HoledShape;
  *    that joins such a cast's discs for a painter is not cut: a need, when a painter asks it.
  *  - 'fuse': the Great Barrel's Landing ring (ENEMIES-bosses.md l.409), a round mark whose tell a painter
  *    shows as three fuses burning down.
- * Nobody writes either word in this cut: each is written by its hazard's maker, in the maker's own rev,
- * and the hash moves with it there (a mark is state).
+ * Each is written by its hazard's maker, and the hash moves with it (a mark is state). Who writes a word
+ * is said in ONE form, a writer and not every writer, and read against the tree by
+ * tests/sim/contract/writers-named.test.ts (T53):
+ * WRITER of 'patch': `kind: 'patch'` in src/sim/enemies/skirmisher.ts, src/sim/enemies/landrule.ts.
+ * WRITER of 'fuse': `kind: 'fuse'` in src/sim/boss/bombardier.ts.
  * PICK (ENEMIES-bosses.md l.409 and the patches' cards name the looks and no list of them; R71 above leaves
  * "a danger word on it is not ruled here" for a hazard with an effect): both words stand in THIS list, at
  * its end, and a patch that slows (an effect) carries 'patch' all the same, the one word for the footprint
@@ -1004,7 +1007,8 @@ export type HazardShape = AnyShape | HoledShape;
  *    lead's ruling of 8:05 PM MT). The shape is a lane's and the strike is the whole footprint, as every
  *    lane's. A reader that asks a mark whether it is a lane takes 'chevrons' with 'lane'
  *    (src/scenes/level/footprint.ts, CUT_BEHIND): the scene's line, in the round the word rides.
- * Nobody writes it in this cut: each maker writes it in his own rev, and the hash moves with it there.
+ * Each maker writes it, and the hash moves with it.
+ * WRITER of 'chevrons': `'chevrons'` in src/sim/enemies/index.ts, src/sim/enemies/elites/play.ts, src/sim/boss/index.ts.
  * T52 (the lead's ruling of Dec 6, 2026, 3:15 AM MT on the swept cone and his word of 3:29 AM MT; the marks'
  * painter's lines of 3:24 and 3:48 AM MT, written as sent):
  *  - 'sweep' and 'sweep.against': a cone whose tell a bright edge crosses (game-plan/ENEMIES-lords.md l.64,
@@ -1021,8 +1025,9 @@ export type HazardShape = AnyShape | HoledShape;
  *    WorldItem.part). The second word is the first, a point and one word more: a painter splits it there.
  *    The two stand right behind 'cone', whose swept kind they are, and 'chevrons' stays the list's last word:
  *    no reader of src reads a word's place, and three tests read 'chevrons' at the end.
- * Nobody writes them in this cut: the maker writes them in his own rev (src/sim/boss/lords/cards.ts,
- * fanCard), and the hash moves with it there.
+ * The lords' builder writes them on the fans whose tell shows the edge (fanCard, `edge`: V1 and V5), and
+ * the hash of a ride that holds such a fan moves with them.
+ * WRITER of 'sweep' and 'sweep.against': `kind: sweepWordOf(` in src/sim/boss/lords/cards.ts.
  * T52, the teeth (the lead's row of Dec 6, 2026, 5:23 AM MT, ruled on the marks' painter's sheets, MARKS
  * 47b: "a lane hazard may say that teeth stand in it while its tell runs"; the painter's line of 5:24 AM
  * MT):
@@ -1046,8 +1051,9 @@ export type HazardShape = AnyShape | HoledShape;
  * and no field of its own on the mark. To undo: take the word out; its maker writes 'stampede' again.
  * Not ruled here, and no part of the word: the plan names teeth in two tells that are no lanes
  * (ENEMIES-lords.md l.231, a ring's "Foam teeth advance inward"; l.442, an arc's "FX6-8 teeth run inward").
- * Nobody writes it in this cut: the lords' builder writes it in his own rev (src/sim/boss/lords/vane.ts),
- * and the hash moves with it there.
+ * The lords' builder writes it on the Pike Wall's two rows, and the hash of a ride that holds one moves
+ * with it.
+ * WRITER of 'teeth': `'teeth'` in src/sim/boss/lords/vane.ts.
  * T52, the glyph (the mapper's row O1728; the elites' builder's finding of Dec 6, 2026, 2:39 AM MT: the
  * glyph and the snags both said 'patch' and were painted alike):
  *  - 'patch.cross': a patch laid as a crossed X (game-plan/ENEMIES-elites.md l.143, the Elder Briar Witch's
@@ -1062,8 +1068,9 @@ export type HazardShape = AnyShape | HoledShape;
  * PICK (ENEMIES-elites.md l.143 says the glyph is distinct and names no word for it): a word of this list,
  * in a patch's family, behind 'fuse' (so 'patch' and 'fuse' stand side by side as their test reads them and
  * 'chevrons' stays the last). To undo: take the word out; its maker writes 'patch' again.
- * Nobody writes it in this cut: its maker writes it in his own rev, after the painter and the scene read the
- * family, and the hash moves with it there.
+ * The elites' builder writes it as the glyph's card's own word (Patch.word), and the hash of a ride that
+ * holds the glyph moves with it.
+ * WRITER of 'patch.cross': `'patch.cross'` in src/sim/enemies/elites/cards.ts.
  */
 export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
