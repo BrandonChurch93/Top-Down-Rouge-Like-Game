@@ -9,8 +9,8 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, fieldZoomStart, firstHit, firstRideStart, hashState, killKind, moveRound,
-  resumeSim, riderDirStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
+  partStandStrays, resumeSim, riderDirStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -244,10 +244,13 @@ interface Watch {
   tick: number;
   wave: number;
   gateTick: number;
+  /** The view's zoom after the last call, and whether a fight has stood in the ride. */
+  zoom: number;
+  fought: boolean;
 }
 
 function newWatch(state: State): Watch {
-  return { far: new Map(), nextId: { ...state.nextId }, kills: state.stats.kills, tick: state.clock.tick, wave: state.clock.wave, gateTick: state.run.gateTick };
+  return { far: new Map(), nextId: { ...state.nextId }, kills: state.stats.kills, tick: state.clock.tick, wave: state.clock.wave, gateTick: state.run.gateTick, zoom: state.view.zoom, fought: state.boss !== null };
 }
 
 /** Every fault of the state after one call of step(). */
@@ -308,6 +311,10 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   if (entryMarksStray(state.boss, state.clock.tick)) faults.push(`the fight's entry marks stray: ${state.boss!.entryMarks!.marks.length} points, from ${state.boss!.entryMarks!.from}, live at ${state.boss!.entryMarks!.liveAt}, end at ${state.boss!.entryMarks!.endAt}, at the world tick ${state.clock.tick}`);
   // T50, Rider.dir: the last direction ridden is a pair of length 1 in every state (GAME-PLAN-systems.md l.92).
   if (riderDirStrays(state)) faults.push(`the rider's last direction ridden is no pair of length 1: ${JSON.stringify(state.rider.dir)}`);
+  // T51, Rider.faceToldDir: a told direction stands only beside a told side and is of length 1.
+  if (faceToldStrays(state)) faults.push(`the rider's told direction strays: ${JSON.stringify(state.rider.faceToldDir)} beside the told side ${String(state.rider.faceTold)}`);
+  // T51, Enemy.stand: a part alone says how it stands, by a word of the three, since a tick not ahead; a lying one alone says when it stands again, a tick ahead.
+  if (partStandStrays(state)) faults.push(`a body's word of how it stands strays at the world tick ${state.clock.tick}: ${JSON.stringify(state.enemies.filter((body) => body.stand !== undefined).map((body) => ({ id: body.id, form: body.form, stand: body.stand })))}`);
   // The contract's revision 1: state.departed holds the last tick's leavings and this one's, in the order they left.
   let leftAt = state.clock.tick - 1;
   for (const d of state.departed) {
@@ -332,6 +339,12 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
     faults.push(`the view is ${state.view.w} by ${state.view.h}, not its base ${state.view.base.w} by ${state.view.base.h} times its zoom ${state.view.zoom}`);
   }
   if (state.view.zoom < fieldZoomStart(state.meta.start, data)) faults.push(`the view's zoom ${state.view.zoom} is closer than the ride's start value ${fieldZoomStart(state.meta.start, data)}`);
+  // T51, the field zoom's rate (addendum 031, rules 1 and 5): before the ride's first fight the view's zoom is
+  // the field's value itself: from one world tick to the next it never falls and rises by no more than one
+  // tick of the rate. From the first fight on the row rests: the ease into a ring and back goes by the camera's own time.
+  if (state.boss !== null) watch.fought = true;
+  if (worldTick && !watch.fought && fieldZoomRateStrays(watch.zoom, state.view.zoom, data)) faults.push(`the view's zoom went from ${watch.zoom} to ${state.view.zoom} in one world tick before any fight: it fell, or rose faster than the rate`);
+  watch.zoom = state.view.zoom;
 
   // No ordinary body farther outside the field than the plan allows.
   if (worldTick && live) {
@@ -365,6 +378,8 @@ export function eventFaults(events: readonly SimEvent[], state: State): string[]
     if (!whole(event.tick) || event.tick > state.clock.tick) faults.push(`the event ${event.type} carries the tick ${event.tick} at the world tick ${state.clock.tick}`);
     const plain = notPlain(event, `event ${event.type}`, []);
     if (plain !== null) faults.push(`not plain data: ${plain}`);
+    // T51: a hit's event says `kind` for a tick of a status alone; a blow's word on it is a sender's fault.
+    if (hitKindStrays(event)) faults.push(`enemyHit of enemy ${String((event as { id?: number }).id)} carries a kind that is not 'status'`);
     // T49, the end's own word: a barrier that is told as ended stands in the list no longer.
     if (event.type === 'barrierEnded' && event.tick === state.clock.tick && (state.field.barriers ?? []).some((b) => b.id === event.id)) faults.push(`barrierEnded (${event.how}) names barrier ${event.id}, which still stands`);
   }

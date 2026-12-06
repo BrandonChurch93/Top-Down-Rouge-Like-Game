@@ -390,10 +390,27 @@ export interface Rider {
    * `facing`; the key is absent where none is told (a run that never tells holds none, and is hashed as
    * before the word). Written by the loop alone, at once, under a closed gate too (setFaceTold of state.ts).
    * R102, the rider's: its step 5 sets `facing` to this side where it stands, and to the riding direction
-   * as before where it is absent. `facing` stays the one facing every reader reads: no reader but the
-   * rider's step reads this key.
+   * as before where it is absent. `facing` stays the side his picture shows.
+   * Addendum 036, rule 5 (T50): two readers more read this key, each beside `dir`, for THE WAY FORWARD
+   * (the told side level while one is told, else `dir`): the weapons' one function (facingDir) and one
+   * line of the scene. No other reader reads it.
    */
   faceTold?: 1 | -1;
+  /**
+   * T51 (kit/addenda/036, rule 5; game-plan/GAME-PLAN-systems.md l.93, "the mouse or right stick sets the
+   * facing for forward weapons only"): the direction the player's last input `face` told beside its side,
+   * of length 1, y down the screen: the pointer's bearing from the knight, the right stick's own bearing.
+   * The key is absent where no side is told and where the telling carried no bearing. Written by the loop
+   * alone, with `faceTold` (setFaceTold of state.ts). While it stands it is the way forward
+   * (wayForward of state.ts); `faceTold` stays the side his picture shows (R102) and `dir` is not moved.
+   * No reader but wayForward reads this key. faceToldStrays(state) says when it stands with no told side
+   * or is not of length 1 (the bed asks it of every state of every ride).
+   * PICK (addendum 036 rule 5 names the direction and no shape of a state or of an input): a key of its
+   * own beside the side, so that a replay and a page of before the word (a side alone) mean what they
+   * meant, and the picture's side is told by the page as it was. To undo: drop the key and the input's
+   * two parts.
+   */
+  faceToldDir?: Vec;
   /**
    * T50 (the lead's mail of Dec 5, 2026, 10:05 PM MT on the weapons builder's ask of 10:03 PM MT; addendum
    * 036; game-plan/GAME-PLAN-systems.md l.92, D3: "Facing is the last direction ridden; he keeps it while
@@ -674,6 +691,23 @@ export interface EnemyPost {
   clear: boolean;
 }
 
+/**
+ * T51, the words of how a part stands (Enemy.stand):
+ *  - 'planted': it stands in the ground by itself (the Warchief's planted standard).
+ *  - 'held': the body that holds it carries it or holds it up (the standard shaken overhead, or carried).
+ *  - 'lie': it is toppled and lies on the ground.
+ */
+export const PART_STANDS = ['planted', 'held', 'lie'] as const;
+
+/** T51: how a part stands, and since when (Enemy.stand). */
+export interface PartStand {
+  how: (typeof PART_STANDS)[number];
+  /** The tick it came to stand so. */
+  since: Tick;
+  /** On a lying part alone, once known: the tick it stands again. */
+  until?: Tick;
+}
+
 /** One body on the field. Kept in state.enemies in id order (ids rise in spawn order). */
 export interface Enemy {
   id: number;
@@ -780,6 +814,30 @@ export interface Enemy {
   shown?: ShownStatus[];
   /** E15: what its attack card does now; absent = 'move'. Its owner copies it once a tick, after every body has thought. */
   act?: EnemyAct;
+  /**
+   * T51: HOW A PART STANDS (EnemyForm, 'part'), for the scene and the part's painter (the giants' painter's
+   * finding of Dec 5, 2026, 11:02 PM MT: the rules held the Warchief's standard toppled and its picture
+   * stood upright, no word saying how the part stands; the lead's ruling of Dec 6, 12:27 AM MT on the boss
+   * builder's lines, whose shape this is). The plan: game-plan/boss-cards/LA1-borderland-keep.md l.133
+   * ("the standard (its own layer, planted or carried)"), l.148 ("the planted standard is a target") and
+   * l.149 ("it topples ... the Warchief breaks off what it was doing to run and raise it").
+   * `how` is a word of PART_STANDS: 'planted', 'held' or 'lie'. `since` is the tick it came to stand so.
+   * `until` stands on a lying part alone: the tick it stands again. Absent while its boss runs to it (the
+   * tick is not known before the heave begins), given through the heave; a planted and a held part say none.
+   * Absent on every body that is no part, and on a part whose maker says nothing (a reader then shows the
+   * part as it did before the word). Written by the part's maker alone (the role or the hand that made the
+   * part and writes its `facing`), on the tick the part comes to stand so, with `since` that tick; no other
+   * hand writes it and no event and no call go with it. What the word changes of the rules (whether the
+   * part is a target, a guard's glow) stays its maker's own: a reader shows the part by the word and reads
+   * no rule from it. Hashed where given (rule 5 of hash.ts: an absent key is not hashed, so a ride with no
+   * such part hashes as before the word).
+   * partStandStrays(state) of state.ts names what a state breaks of this form; the bed holds it on every ride.
+   * PICK (LA1-borderland-keep.md l.149 names the heave's length and no tick of a state; the boss builder's
+   * line 3: "the step it stands again"): the state of the tick `until` is the first that holds it 'planted',
+   * with `since` that tick, as the state of a fight's entryMarks.endAt is the first without the marks. To
+   * undo: the one comparison of partStandStrays.
+   */
+  stand?: PartStand;
 }
 
 /** A push asked of a body (revision 1): the whole displacement in L, and the world tick it was asked on. */
@@ -1161,6 +1219,15 @@ export interface Hazard {
    * T49 (the same): the length of the way behind a travelling shot, in L, from its mouth along the path it
    * flew (not the straight line, where it turns): nought at the release, and its maker adds each tick's step
    * on the tick it lays the shot again. Never under nought (shotStrays of state.ts). Absent as `mouth` is.
+   * T51 (the second boss roles' builder's question of Dec 6, 2026, 1:36 AM MT, which end): a shot is laid
+   * each tick as the piece of its line flown in that tick, and `flown` is the way from the mouth to the
+   * first end of the piece laid on that tick (the place of `prev`), not to the shot's place now. So it is
+   * nought on the tick of the release, whose piece runs from the mouth; on the last tick it is the line's
+   * length less the last step; and the mouth and `flown` along the path are the piece's first end on every
+   * tick. It is the count the scene kept in the word's place (src/scenes/level/shot-flights.ts), which adds
+   * the share of the tick's piece for the head in a picture.
+   * Who owes the two words: a travelling shot alone, a hazard laid live and once as such a piece. A mark on
+   * the ground with a clock (a thrown or a rolling keg) owes neither.
    */
   flown?: number;
   /**
