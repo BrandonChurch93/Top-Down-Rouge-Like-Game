@@ -593,8 +593,8 @@
     },
     {
       "file": "kit/card.frame.gold.png",
-      "bytes": 69412,
-      "sha256": "db95a863bdca006c81449cd567b940d9c1d113e0a40f6169e5c10b1e952e053a",
+      "bytes": 17371,
+      "sha256": "dc8a9799f8a789c3331288c29b9bdcc77e12361dcc81fe84d1539dc292d3d093",
       "hold": "run"
     },
     {
@@ -1457,8 +1457,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 278072,
-      "sha256": "292f906bca258a99b9b3ac400e53a6aae5122bc0e6e0208f00c91c2ab78931b5"
+      "bytes": 278183,
+      "sha256": "9cc6ea67bf94a51ab25312d236c0da42c437154c62a26c6cced29711d8c73581"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -2276,8 +2276,8 @@
       "sheet": 64,
       "x": 0,
       "y": 0,
-      "w": 941,
-      "h": 420,
+      "w": 126,
+      "h": 124,
       "from": [
         "assets-src/ui-kit/original/redraw/card.frame.gold.frame.png"
       ]

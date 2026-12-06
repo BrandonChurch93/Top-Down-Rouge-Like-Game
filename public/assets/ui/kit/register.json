@@ -2263,14 +2263,14 @@
     "card.frame.gold": {
       "file": "kit/card.frame.gold.png",
       "size": [
-        941,
-        420
+        126,
+        124
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 941,
-        "h": 420
+        "w": 126,
+        "h": 124
       },
       "kind": "frame",
       "slice": {
@@ -2284,8 +2284,8 @@
       "floor_inset_pt": 3.6,
       "inner_shadow_pt": 8.1,
       "run": [
-        879,
-        361
+        64,
+        64
       ],
       "status": "not judged",
       "band_pt": [
@@ -2313,6 +2313,7 @@
           "layout": "evolve_fuse_choice/choice_one_evolution_upright_phone",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "slice": {
             "left": 39,
@@ -2331,7 +2332,7 @@
             456
           ]
         },
-        "says": "made of 1191 x 531 px at 941 x 420: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1191 x 531 px at 126 x 124: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/card.frame.gold.frame.png",
       "asked_by": [
