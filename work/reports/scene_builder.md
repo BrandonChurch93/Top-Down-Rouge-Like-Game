@@ -1,3 +1,132 @@
+## T54, THE SHORT ROUND AFTER T53: agent/scene-t54 at 3751345ab3b13f9958abbd73e1e77995f29742a3 (Dec 6, 2026, 2:24 PM MT by my clock)
+
+Branch scene-t54, pushed as agent/scene-t54. Under it: the T53 one sha d297c198 (main 7e5612b0), the contract's
+1a9e8d12 (Hazard.pieceOf, src/sim/contract/pieces.ts, WorldItem.boltPath, the stricter frontStrays of sweep.beam;
+it holds the lords' ed565ac6 and the marks painter's a9b6bdc1), the effects painter's 6e89ab3c (the Lance's line
+reads the state; the Level Up show).
+
+### What it holds, a line a thing
+
+1. THE BAR'S REST UNDER THE CHEST'S PANEL (the lead's 1:00 PM, point 1). Red d7eedb96, cure 1aacf11d. The small
+   bar of a body and the facing mark rest (are not listed) under every stage of the chest's overlay.
+   PICK: under every stage of that overlay, not the panel's open stage alone.
+2. THE LANCE'S KEPT BAND ON THE GROUND (the lead's 12:16 PM). Red 47407ae1, cure e4a4f23a. The Lance's capsule is
+   listed twice: on the ground, under the bodies and under the danger marks, with the state `reach` (the pale band,
+   kept over the steps of shape_kept_s), and as before over the bodies (the live thrust). The effects painter's
+   6e89ab3c paints the band for the first and the thrust for the second alone; both stand on this sha.
+   PICK: the fusion's lane (the Unbroken Charge) is not in this row.
+3. A BOLT OF SEVERAL PIECES IS ONE SHOT, AND ITS PIECES CARRY ONE LIST (the lead's 12:29 and 1:00 PM, point 5).
+   Red b25b35dd, cure 2533cafe. New: src/scenes/level/bolt-paths.ts; src/scenes/level/model.ts (shots, boltShot);
+   kinds.ts (DrawItem.boltPath). Test: tests/scenes/level/bolt-pieces.test.ts (6 tests, a made bolt of 4 pieces
+   over 6 ticks at four alphas; pieceStrays of the contract finds nothing in the bed).
+   - What is read: Hazard.pieceOf through thingOf and piecesOf, piecePathOf, Hazard.mouth, Hazard.flown and the
+     shapes. Nothing of a hazard's bag.
+   - On the ground: every piece in its tell is listed as before, an item a piece; each carries `boltPath`, the same
+     array on all of them and on the shot: the mouth, each joint once, the tip (the two outer places moved out by
+     the half breadth).
+   - In flight: ONE item `shot` under the thing's id (the first piece's) for the whole flight. Its head runs over
+     all the pieces live on the tick by their lengths (no leap at a joint); `angle` is the way of the piece the head
+     is on; `x2,y2` the place at the tick's first moment; `from` the mouth; `flown` the way along the bent line.
+   - PICKS: (a) the head's share of a tick is laid over ALL the live pieces of the thing; (b) the line is read on
+     every tick on which all the thing's standing pieces are in their tell, into one array, frozen from the first
+     live tick; a bolt never seen told has no list; (c) pieces the bolt has not come to stay listed on the ground
+     during the flight (the marks painter said yes, 1:40 PM); (d) the tell stays n items, each with the list, so a
+     painter that does not read the list still paints the whole danger.
+   - LIMITS (STATED): `liveAt` and `endAt` of the one shot are the head piece's; a bolt whose maker writes no mouth
+     and that the scene never saw told says the first-seen end of its piece; at the bolt's own two ends J2's maker
+     lays what is left shorter than the breadth as a short capsule ACROSS the line (his word of 1:38 PM, the same
+     as every straight bolt today): on that one tick `angle` is read from that shape; the ground's marks are listed
+     by mark_draw_order, so the pieces of one thing come far piece first and another thing's mark can stand between.
+   - J2's maker with the word itself is agent/boss-2 ab543e55 (his word, STATED); it is not in this tree, so no
+     picture of the real Lure Bolt is made here.
+4. THE MADE BEAM OF tests/scenes/level/mark-fronts.test.ts (3dabbe04): turned to the contract's frontStrays of
+   1a9e8d12 (a beam's fan begins at its point; the live beam begins half its breadth from it). The two reds the
+   lords builder met on his join 82e4c854 (1:41 PM). No line of src.
+
+### MEASURED
+
+- 2533cafe (before the effects painter's merge), alone on my machine: view 0.75, 1:37:34 to 1:51:07 PM, the 20
+  paths of my union list: 512 files passed, 0 failed; 8,173 passed, 5 expected fail, 56 skipped. View 1.00 (one
+  line laid over src/data/settings.json, committed nowhere, put back), 1:51:07 to 1:58:56 PM, tests/scenes,
+  tests/no-clock.test.ts, tests/world/marks, tests/world/effects: 280 files passed, 0 failed; 3,561 passed, 5
+  expected fail, 3 skipped. npm run build exit 0 (1:58:56 to 1:59:11 PM).
+- 3751345a (with 6e89ab3c): tsc exit 0. View 0.75, 2:00:23 to 2:11:42 PM, tests/scenes, tests/no-clock.test.ts,
+  tests/world/effects, tests/world/marks, tests/app: 369 files passed, 0 failed; 5,085 passed, 5 expected fail, 3
+  skipped, 1 todo. Beside it: one mail written and files read, nothing run.
+  View 1.00 and the build: view 1.00 (laid, put back), 2:12:34 to 2:23:19 PM, the same five paths: 369 files passed, 0 failed;
+  5,085 passed, 5 expected fail, 3 skipped, 1 todo. npm run build exit 0 (2:23:19 to 2:23:35 PM). Alone but for files read
+  and a report drafted outside the tree.
+- NOT RUN: the whole npm test (the standing rule: no owner runs it before handing in). The union list was not run
+  again on 3751345a: what 6e89ab3c moves outside tests/scenes, tests/world/effects and tests/app is assets-src and
+  his report.
+- Free disk: 1,709 MB (df -m /, 2:23 PM): under 3 GB, said; no new clone or tree; I stop under 0.5 GB.
+
+### THE STILL (out/work/scene/aim/t54-3751345a/, git ignores it)
+
+"Dusk Knight - the Lance striking, riding up, down, aslant up right, aslant down left, wide - main 7e5612b0
+scene-t54 3751345a - 1048x1048.png" (2,426,329 B), made by src/scenes/level/dev/aim-stills.mjs (the dev page's own
+door png(1), the real rules, the knight with the Lance alone, tick 10 of each ride). MEASURED by the script before
+the sheet was written: every pair of the four panels differs, the least by 269,115 pixels of 270,400.
+What I see: in each panel the Lance's fire runs from the knight the way he rides (up, down, up right, down left),
+bright at its far tip. Under it lies a pale, faint band of the lane's breadth from the knight to the tip; in the
+panel riding down it reads clearly as a pale strip under the fire from his feet on; riding up it shows at the two
+sides of the fire above his head; aslant it shows beside the horse's legs and runs under the horse. One fire and
+one band a panel: nothing is painted twice that I can see. FAULTS: no enemy stands in any panel (tick 10 of a
+ride: 0 bodies), so "under the bodies" is shown under the knight and his horse alone; the band is faint on the
+bright grass and a reader may miss it in the panels up and aslant; the knight's held lance points to the side
+while the thrust goes up or down (the knight's picture, not this row).
+
+### PICKS (MEASURED: node tools/picks.mjs, then work/PICKS.md put back)
+
+2,650 in 570 files on 3751345a; mine (src/scenes/level, tests/scenes/level) 249 lines in 44 files. New in this
+round: bolt-paths.ts and model.ts (the pieces row, (a) to (d) above), the bar's rest, the Lance's band.
+
+### THE LEAD'S TWO QUESTIONS OF 2:14 PM ON THE CAPTURE BUILDER'S CLIP (STATED: read, nothing run, the clip not seen)
+
+The scene has no camera: it draws state.view as the rules write it and adds the shake alone. The camera is
+src/sim/rider/index.ts (the rider field builder's).
+- (2) IN A RING ON THE UPRIGHT PHONE. The ring does not fit the width at the cap (1.00), so by the plan's l.176
+  and that file's l.255 to l.256 the rectangle is the field camera's with no pull of the ring: his rest 0.47 down
+  the WHOLE window (restOffset, l.627), the lead of l.173 kept (it goes to nothing only as the rectangle comes to
+  stand on a ring: `leadY * (1 - onY)`, and onY is 0 there), the catch-up. At 1.00 the window is 26.5 L tall
+  (12.23 L wide by the plan's l.137; 2556 over 1179): the lead's cap of 1.20 L is 4.5 percent of it, the lead at
+  the base speed 1.00 L is 3.8 percent. So 44 is NOT the rest; it is the rest less the lead while he rides DOWN the
+  screen (47 less up to 4.5), and it would be a fault only if he stood still or rode upward in that frame. The
+  bare lower third is the plan's geometry: the ring's outer span is 12.8 L of 26.5 L, and under a knight at 47
+  percent lie 14 L of window; standing at the ring's middle he has 6.4 L of ring and about 7.6 L (29 percent)
+  of ground beyond the wall under it.
+- (3) THE TOP WALL UNDER THE STRIP AND THE TRAY. The hold of l.175 (heldAtEdge, l.546) DOES count the band the
+  interface covers: on the top side the wall's inner face stops camera_wall_overscan_L under the lower of the
+  strip's foot and the tray's (hudFoot; R96). But it holds at a wall of the MAP alone (state.field.bounds). A
+  RING's wall is held by nothing on the upright phone: with the knight more than about 1.8 L under the ring's
+  middle its top wall is under the strip (12.46 L above him to the window's top, 4.24 L of strip at 16 percent,
+  6.4 L to the wall). If the wall in the clip is a ring's, that is the plan as written (l.137, l.176: normal
+  follow, markers for what is beyond). If it is the top wall of a walled MAP, it is a fault of the hold and I
+  need the clip's level and tick to say more.
+  WHAT IT COSTS TO HOLD A RING'S TOP WALL UNDER THE TRAY ON THE UPRIGHT PHONE: a hold of the up-and-down axis in
+  src/sim/rider/index.ts as addendum 019's rule 2 has for the other windows (the ring's 12.8 L fit the 22.3 L
+  under the strip): not the scene's, a change of the plan's camera (Brandon's word first), and the knight then
+  leaves his rest place near the ring's lower wall. My pick: say it to the rider field builder as a question
+  for Brandon; nothing of the scene moves.
+
+### NOT DONE
+
+- The whole npm test. A still of the bent Lure Bolt (J2's ab543e55 is not in my tree; the painters' halves of
+  boltPath are not built: the marks painter joins the pieces in a row of his own, the effects painter has it behind
+  the Greatsword's sheet).
+- THE FOX'S DUST TRAIL (the lead's 1:47 PM, for the round after): not started. Cost said at 1:59 PM: about 1 hour.
+- Carried: steel_blood_fade_s (HOLD until "go 30"); 041's sideways-phone sheet; the cut of a beam, a swing and a
+  falcon at a map wall's inner face; weaponFired.way; the dead fuse's pop (R195); Hung Chain A6; the pennant's
+  size; O1693; the lords' bolt still; the Skylord's block row; land 2's rows O1737, O1741, O1742.
+
+### QUESTIONS, each with my pick (built on unless the lead says no)
+
+- A damage figure on a lifted bar: later. The first picture of a hold shows two eighths: leave.
+- A word that tells a told piece of a bolt that its neighbour toward the mouth is gone (the marks painter's ask
+  to the lead): my pick is none; he joins always, and the share left unpainted at that one joint lies where the
+  bolt's own body is drawn.
+
+
 # Agent F (scene_builder): reports, newest on top
 
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
