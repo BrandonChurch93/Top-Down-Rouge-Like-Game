@@ -984,6 +984,20 @@ export function shortShowTicks(): number {
 }
 
 /**
+ * WHEN A SMALL HEALTH BAR IS LIFTED OVER A RAISED POSE, AND HOW (the lead's ruling of Dec 6, 2026, 4:21 AM MT,
+ * on the clip of the Ironclad Captain's strike: "a lift that lasts a tenth of a second is a twitch at the
+ * very instant the eye should be on the weapon; the tip over the bar for six frames is no fault. So: (a) NO
+ * LIFT for a pose that stands fewer than 20 steps: the bar keeps its place and is drawn over the weapon. (b)
+ * A lift for a pose of 20 steps or more is kept (the Ogre's raised club was the fault it cures), and it
+ * EASES: up over 8 steps, down over 8 steps, never in one step; the frozen body's lift the same").
+ * The two counts are the ruling's own, in steps of the rules; they are no row of the plan and no setting of
+ * the data yet (asked of the lead by mail: two settings to read them from). PICK until then: named here,
+ * once each. To undo: read them from the data.
+ */
+export const BAR_LIFT_POSE_STEPS = 20;
+export const BAR_LIFT_EASE_STEPS = 8;
+
+/**
  * The role word of a lord's fight (src/sim/contract/types.ts, BossFight.role: "a lord fills 'lord'"; the
  * events bossWarning and ringLocked carry it): a word of the rules' contract, which names it in prose alone.
  */
