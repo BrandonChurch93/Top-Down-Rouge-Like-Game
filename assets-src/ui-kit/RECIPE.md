@@ -1605,6 +1605,13 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 70: the matte of Defeat's two cuts, the tall name plate's face_inset, three red rows; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made.
+- The matte: `python3 assets-src/ui-kit/pieces/make.py` (the two rows of PIECES with `matte`; `MATTE`, an eighth of the shorter side; the alpha alone, a smooth step from nothing at the outermost px), then `node pipeline/art/ui_kit.mjs --take` (kit.json's two sha256) and `node pipeline/art/ui_kit.mjs` (the pack). `--check` of each holds it.
+- The tall name plate's face_inset: `plate.boss_name.tall` added by hand to `asked` of `assets-src/ui-kit/faces/insets.json`, then `python3 assets-src/ui-kit/faces/inset.py` and `node pipeline/art/ui_kit.mjs`.
+- The red rows: the stills by `node tests/world/kit/stills.mjs --source` (with their words and `--wordless`; the four moments of TEXT_MOMENTS again with `--text 150`), read by `node tests/world/kit/lay_measure.mjs --from out/work/tests/lay`.
+
 ## KIT 69: a sheet of the boss's name plate as it stands and as the tall plate; nothing generated, no take, no model
 
 - No picture was generated; no call of a picture tool was made. plate.boss_name.tall is the kit's own (KIT 53, assets-src/ui-kit/tall/make.py).
