@@ -179,12 +179,14 @@ with no standard as a body says the word on no body (clause 6).
 - tsc: exit 0, no error line (after the quick list). Build: npm run build EXIT 0 at 4:09:31 AM.
 - NOT RUN: npm test whole (the lead's rule of 3:36 AM MT: no owner runs it for T51), the replay on this sha,
   Chromium, the page check.
-- STATED, not measured: the stored rides that move. The word is hashed where given, so every stored ride
-  in which the Warchief's standard has a body ends on another hash from the tick the body is made. By the
-  lines of the replay on 9d7d8858 (the main before T50) the two death rides end at ticks 12,737 and 13,059
-  and the eight others clear at tick 37,869 or later: I take the eight to reach the fight and the two not
-  to, and have not run it on this main. The replay on
-  this sha is the measure and is run after the hand-in.
+- THE STORED RIDES DO NOT MOVE, MEASURED after the hand-in: replay on eb0af9a3, 4:10:37 to 4:45:06 AM, alone
+  (beside it only log reads, one fetch of agent/boss-2b and a merge-tree at 4:12 AM): EXIT 0, 10 of 10
+  replays equal at every checkpoint and at the end, at 30, 60, 120.
+  A WRONG LINE OF MINE: this block as handed in (eb0af9a3) and my hand-in mail STATED that the eight rides
+  that clear would end on another hash. They do not. MEASURED by reading src/data/levels.json: land 1,
+  level 1 fights the Giant Boar Raider and the Siege-Breaker Ogre and no Warlord, so none of the ten rides
+  holds a standard's body. Told to the lead at 4:41 and 4:46 AM. A ride that does hold a Warchief's
+  standard ends on another hash; which stored rides outside replays/ and judged/ those are is UNKNOWN to me.
 - Free disk at the hand-in: 4.7G free of 25G.
 
 ### 3. The paused run on f59701bc (the lead's rulings of 1:37 and 2:47 AM MT)
@@ -204,8 +206,17 @@ The reds, every one a time limit, none in tests/sim/boss:
 | tests/sim/weapons/cinder_hatchets.real.test.ts | "its replay" | 240,000 ms |
 
 Build after it: EXIT 0 at 2:10:21 AM. Replay after it, 2:10:21 to 2:45:30 AM: EXIT 0, 10 of 10 equal.
-The four red files run again ALONE: NOT YET RUN at this block's writing; they run after the replay of row 4 and come in a
-mail with both times.
+The four red files run again ALONE, MEASURED 4:45:20 to 4:47:41 AM on eb0af9a3 (the landed main with
+row 4, not f59701bc itself): EXIT 0, 4 files of 4, 29 passed, 4 skipped (33), 137.62 s. Both times:
+
+| file | in the paused run | alone |
+| --- | --- | --- |
+| tests/capture/rates.test.ts | beforeAll over 10,000 ms | the file 3,147 ms |
+| tests/sim/integration/run-wide.test.ts | a hook over 600,000 ms | the file 135,854 ms |
+| tests/sim/weapons/censer.real.test.ts, "the ride" (rank 1) | over 240,000 ms | 23,272 ms |
+| tests/sim/weapons/cinder_hatchets.real.test.ts, "its replay" (rank 1) | over 240,000 ms | 23,936 ms |
+
+None is a fault alone: the reds were the paused, shared machine's.
 
 ### 4. Slips of mine, said plainly
 
