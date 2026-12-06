@@ -291,6 +291,23 @@ function underMarks(h: Hazard): number {
   return isPlainNeutral(h) ? 1 : 0;
 }
 
+/**
+ * True while a screen stands that halts the field: the field's own numbers are cut at the step it opens
+ * (the lead's ruling of Dec 6, 2026, 2:51 AM MT, and his order of 3:02 AM MT, row 2; the red was a number
+ * of a hit listed under the Level Up hand, a chest's reveal, its evolve or fuse choice and its summary on
+ * the stored ride of land 1, for what was left of its life: tests/scenes/level/numbers-cut.test.ts).
+ * PICK (game-plan/systems/exact-rules.md l.193, I5 names the screens that halt the ride; the plan has no
+ * line for a number under one): every screen of the rules (state.run.overlay: the Level Up hand with its
+ * Banish prompt, the chest in every stage, the Revive prompt) and Pause (state.run.pause) are such a
+ * screen; the window rule's freeze is not (no screen stands over the field there). A number cut does not
+ * come back when the field goes on. The lost-controller prompt and the evolution's reveal are the app's
+ * own layers and the state carries no word of them: the scene cannot see them (a need, named to the lead).
+ * To undo: this function gives false.
+ */
+export function numbersCut(state: State): boolean {
+  return state.run.overlay !== null || state.run.pause !== null;
+}
+
 export class SceneModel {
   /**
    * The most the field's zoom moves in one tick (kinds.ts, fieldDriftPerTick; kit/addenda/031, rule 8): a change
@@ -1201,7 +1218,10 @@ export class SceneModel {
     // Marks whose life is spent, flashes that ended.
     let kept = 0;
     const markTick = flashTick + this.stoodFor(state);
-    for (const fx of this.effects) if (markTick - fx.born < fx.life) this.effects[kept++] = fx;
+    // The field's own numbers are cut at the step a screen opens that halts the field (numbersCut): those
+    // of the steps before and those of the opening step's own hits. Every other mark runs its length.
+    const cut = numbersCut(state);
+    for (const fx of this.effects) if (markTick - fx.born < fx.life && !(cut && fx.kind === 'number')) this.effects[kept++] = fx;
     this.effects.length = kept;
     for (const [id, at] of this.flashAt) if (flashTick - at >= this.flashEveryLongest) this.flashAt.delete(id);
 
@@ -3688,8 +3708,10 @@ export class SceneModel {
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
     for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
+    const cutNumbers = numbersCut(state);
     for (const fx of this.effects) {
-      if (fx.kind !== 'number') continue;
+      if (fx.kind !== 'number' || cutNumbers) continue;
       const it = this.effect(fx, flashNow, a, rx, ry);
       if (!it) continue;
       // Where the stack laid it at its birth (stackNumbers), before the strip's push.
