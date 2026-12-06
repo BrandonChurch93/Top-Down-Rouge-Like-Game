@@ -115,7 +115,7 @@ describe('the game\'s own build', () => {
   it('3. the seams hold: the world asks nothing of the game, the library nothing but the library, a script of lists no script of code', () => {
     const named = (name: string): string[] => files.filter((f) => bare(f) === name || bare(f).startsWith(`${name}~`));
     const [world, game, library, data] = [named('world'), named('game'), named('library'), named('data')];
-    expect(world).toHaveLength(1);
+    expect(world.length).toBeGreaterThan(0);
     expect(game).toHaveLength(1);
     expect(library.length).toBeGreaterThan(0);
     expect(data.length).toBeGreaterThan(1);
@@ -126,9 +126,24 @@ describe('the game\'s own build', () => {
     const OWN = ['rolldown-runtime', 'preload-helper'];
     const runtime = (f: string): boolean => OWN.includes(bare(f));
     for (const f of files.filter(runtime)) expect(asks(f), `${f} (the bundler's own) asks for a script`).toEqual([]);
-    expect(asks(world[0]!).filter((f) => game.includes(f)), 'the world\'s script asks for the game\'s').toEqual([]);
+    for (const f of world) expect(asks(f).filter((a) => game.includes(a)), `${f} (the world) asks for the game's script`).toEqual([]);
     for (const f of library) expect(asks(f).filter((a) => !library.includes(a) && !runtime(a)), `${f} asks outside the library`).toEqual([]);
     for (const f of data) expect(asks(f).filter((a) => !data.includes(a) && !runtime(a)), `${f} (lists) asks for code`).toEqual([]);
+  });
+
+  it('5. the mark watches early: what the page\'s own script asks for before its first line runs is no more than one script may be', () => {
+    // A script's first line runs when every script its first lines ask for has come, and theirs: until then the
+    // mark is not watched and its fill stands, as it stands while one script comes. MEASURED Dec 6, 2026, 9:33 AM MT
+    // (tests/page/boot-mark-check.mjs, 1,000,000 bytes a second) on a cut that laid the whole world in one script:
+    // the page's script asked for 41 scripts of 6,899,272 B, and the fill stood 6.9 s at the page's share.
+    const page = readFileSync(join(BUILT, 'index.html'), 'utf8');
+    const entry = /<script type="module"[^>]* src="\.?\/?assets\/([^"]+\.js)"/.exec(page)?.[1];
+    expect(entry, 'the page\'s own script').toBeDefined();
+    const all = new Set<string>();
+    const walk = (f: string): void => { if (all.has(f)) return; all.add(f); for (const a of asks(f)) walk(a); };
+    walk(entry!);
+    const bytes = [...all].reduce((n, f) => n + statSync(join(BUILT, 'assets', f)).size, 0);
+    expect(bytes, `${all.size} scripts before the page's first line: ${[...all].join(', ')}`).toBeLessThanOrEqual(SCRIPT_MOST);
   });
 
   it('4. the page\'s list names every script its first lines load, each by its bytes, and none of them is a layout\'s', () => {
