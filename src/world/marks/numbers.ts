@@ -1229,6 +1229,22 @@ export function trackGhost(land?: string): number {
 //     and its surround lose their strength evenly, to none at the tell's end, where no edge is laid; the
 //     fill is not touched. With Reduce Motion the edge stands at the data's steps, the last of them at the
 //     share where the fade begins, so at full strength. To undo: take `fadeOf` and its lines of sweep.ts out.
+//   `asSoft`, `asSofter`, `stripeOf`: THE STRIPE OF A BEAM'S TELL AT TWO LOWER STRENGTHS, FOR A SHEET (the
+//     lead's look at MARKS 65, Dec 6, 2026, 12:03 PM MT: "the live beam must be the strongest thing in the
+//     fan from its first step; on your sheet the tell s bright edge outshouts it. On the BUILT sheet show
+//     today beside the edge at two lower strengths; the beam is not brightened beyond its bound"). Two looks
+//     asked by name after the beam's word, as `bare` and `filled` are asked of a swept edge: no builder
+//     writes them and the game's look is not moved (the beam's word alone: full strength, as `asBeam` above).
+//     With one of them the stripe AND its dark surround are laid at that share of their strength (the two
+//     together, as `fadeOf` lowers an edge's: a surround at full strength about a faint stripe would itself
+//     be the strongest line in the fan). The strike is not touched.
+//     PICK of the two shares (no line gives them; mine until the lead has looked): STATED, a tool's figures
+//     of four stills of today on the dev page (software drawing), the difference in colour (CIE76) from the
+//     fan's wash beside it: the stripe at full strength 26.1 on the palest floor (land 5) and 43.0 on the
+//     darkest (land 2), the live beam 17.3 and 15.2. If the difference falls evenly with the strength, the
+//     stripe stands under the beam on the palest floor below 0.66 and on the darkest below 0.35: `soft` is
+//     under the first alone, `softer` under both. What they are on drawn pictures is the sheet's to say.
+//     To undo: take the three names and their lines of sweep.ts and paint.ts out.
 export const SWEEP = {
   word: 'sweep',
   asAgainst: 'against',
@@ -1236,6 +1252,9 @@ export const SWEEP = {
   asFilled: 'filled',
   asBeam: 'beam',
   asHead: 'head',
+  asSoft: 'soft',
+  asSofter: 'softer',
+  stripeOf: { soft: 0.6, softer: 0.3 },
   filled: true as boolean,
   sliceRad: Math.PI / 48,
   hideOf: 0.6,

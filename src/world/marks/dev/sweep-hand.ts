@@ -12,8 +12,8 @@ import type { WorldItem, WorldPainter } from '../../../contracts/world';
 import { ORDER_NOTCH, REDUCE_MOTION_BIT, SWEEP } from '../numbers';
 import { overOwnMark } from './own-mark';
 
-/** The looks a sheet asks by name. */
-export type SweepLook = 'bare' | 'filled';
+/** The looks a sheet asks by name: of a swept edge `bare` or `filled`; of a beam's stripe `soft` or `softer` (numbers.ts, SWEEP.stripeOf). */
+export type SweepLook = 'bare' | 'filled' | 'soft' | 'softer';
 
 let word: string | null = null;
 /** The cone's whole angle, where its strike is handed as the whole fan with the part crossed beside it; else 0. */
@@ -92,10 +92,14 @@ export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?:
   turned = turn;
   const parts: string[] = [SWEEP.word];
   if (turn === -1) parts.push(SWEEP.asAgainst);
-  if (beam) parts.push(SWEEP.asBeam);
-  else if (look === 'bare') parts.push(SWEEP.asBare);
+  if (beam) {
+    // A beam's word, and after it the look of its stripe where one of the two softer is asked (any other: the game's, full strength).
+    parts.push(SWEEP.asBeam);
+    if (look === 'soft') parts.push(SWEEP.asSoft);
+    else if (look === 'softer') parts.push(SWEEP.asSofter);
+  } else if (look === 'bare') parts.push(SWEEP.asBare);
   else if (look === 'filled') parts.push(SWEEP.asFilled);
-  else if (look !== undefined) throw new Error(`There is no look of the sweep named "${String(look)}": bare, filled`);
+  else if (look !== undefined) throw new Error(`There is no look of the swept edge named "${String(look)}": bare, filled`);
   // `more.head` (A6): the word of the head; `more.notches`: its disk and its cone are handed their notches.
   if (headed) parts.push(SWEEP.asHead);
   word = parts.join('.');

@@ -4,6 +4,130 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 71: THE STRIPE OF A BEAM'S TELL AT TWO LOWER STRENGTHS, A SHEET (Dec 6, 2026; written 1:53 PM MT, clock read)
+
+Branch `agent/world-marks-stripe`, from MARKS 68 206e89e8e14684ff189fedce77db5930c73b4aab. A sheet for the
+lead's look, no round. The row is the lead's of 1:38 PM ("YOUR NEXT ROW YES: the bound of 12:03 PM on the
+stripe of the beam, a sheet"); the bound, 12:03 PM (b): "the live beam must be the strongest thing in the fan
+from its first step; on your sheet the tell s bright edge outshouts it. On the BUILT sheet show today beside
+the edge at two lower strengths; the beam is not brightened beyond its bound."
+THE SECTION MARKS 70 (the eight fronts, hand-set) is not in this file on this branch: it lives on
+`agent/world-marks-front` at 9ec10e37af9cce769e90db40fd9c2f911052b63f, which waits the lead's look.
+
+- RED FIRST: 3077b283fe2775f227da1105441014b96d27a261, tests/world/marks/sweep-beam-stripe.test.ts, MEASURED
+  1:44:16 to 1:44:20 PM, the file alone: 25 failed, 1 passed (the guard against a green for nothing: under
+  the beam's word alone the stripe and its surround are at full strength, as today); tsc 0.
+- WHAT THE CURE HOLDS
+  - src/world/marks/numbers.ts: SWEEP.asSoft `soft`, SWEEP.asSofter `softer`, SWEEP.stripeOf (0.6 and 0.3).
+  - src/world/marks/sweep.ts: `SweepAsk.stripe`; the two words read after the beam's word.
+  - src/world/marks/paint.ts, front(): in the TELL the stripe and its dark surround are laid at that share
+    of their strength when it is under 1. The strike is not touched: the beam is not brightened.
+  - NO BUILDER WRITES THE TWO WORDS AND THE GAME'S LOOK IS NOT MOVED: they are asked by name on the dev page
+    alone, as `bare` and `filled` are asked of a swept edge.
+  - The dev lay: dev/sweep-hand.ts and dev/pack-state.ts (the look's two words), dev/sweep-still.mjs (the
+    set `stripe`: floor, the tell at 50 and 100 of 100 today, soft, softer, the strike at 0 and 50),
+    dev/stripe-sheet.py (the sheet; rows.py proves every two pictures differ before it writes).
+- PICKS
+  - The two shares 0.6 and 0.3 (no line gives them; mine until the lead has looked). Basis, STATED, a
+    tool's figures of four stills of today: the stripe's difference in colour from the wash 26.1 (palest)
+    and 43.0 (darkest), the live beam's 17.3 and 15.2; my guess that the difference falls evenly with the
+    strength put the stripe under the beam below 0.66 and below 0.35. THE DRAWN PICTURES DO NOT BEAR THE
+    GUESS OUT ON THE PALEST FLOOR IN LIGHT (below).
+  - The stripe and its surround are lowered together, as `fadeOf` lowers a swept edge's (numbers.ts, the
+    comment at SWEEP): a surround at full strength about a faint stripe would itself be the strongest line.
+- MEASURED
+  - tsc --noEmit -p . : 0, 1:49:41 to 1:49:52 PM, alone.
+  - The stripe's file alone after the cure, about 1:45 PM: 26 passed, 0 failed.
+  - THE LIST (tests/world/marks, standins, outside-rides, tests/sim/contract, aura-clear-of-bar, no-clock,
+    engine-math), alone, niced, 1:49:58 to 1:51:58 PM: 157 files, 156 passed and 1 failed; 2,738 passed,
+    2 failed, 0 skipped, 3 expected fail. THE TWO REDS: tests/world/marks/ring-fence-wired.test.ts, "at
+    every tick a boss's mark passes the face the scene's item of it carries paintCut.ring" and "at every
+    tick the painter lays on the scene's item of every mark of the boss nothing beyond the face": both
+    wait on the scene's wiring, as on MARKS 68; no line of this rev. The three expected fail are those of
+    sweep-beam-wired.test.ts on a tree without the lords' join.
+  - The stills: 18 a land (9 a window), 1:46:29 to 1:47:42 PM, alone, niced, exit 0 twice; each of the 16
+    tells and strikes a land says "1 handed". Drawn in software (SwiftShader), browser 159.0.8154.6. A REAL
+    GPU IS UNKNOWN.
+  - Every two pictures of each of the four sheets proved different before the sheet was written (rows.py).
+  - Free space 16,965 MB after the list.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM); npm run build; any ride of the rules (the page
+  hands the word by hand); a phone or a real GPU.
+- THE FOUR SHEETS (assets-src/marks/proof/, each under 3 MB, true size, nothing made larger; looked at whole
+  and in pieces at 100 percent):
+  - Dusk Knight - beam stripe palest floor computer - 3644x2476.png
+  - Dusk Knight - beam stripe darkest floor computer - 3644x2476.png
+  - Dusk Knight - beam stripe palest floor upright phone - 4740x2440.png
+  - Dusk Knight - beam stripe darkest floor upright phone - 4740x2440.png
+  Two rows each: the tell half run today | soft | softer | the strike half run; the tell's last step today
+  | soft | softer | the strike's first tick. On land 2 the lord is not drawn (the Sovereign stands on his
+  own land 5 alone).
+- THE FIGURES ON THE SHEETS (STATED: this tool's, the middle colour along the stripe's or the beam's middle
+  line against the wash 1.75 breadths beside it; light is the mean of the three channels of 255, colour is
+  CIE76; computer, half run; the upright phone's are within 0.2 of these, the last step's within 3.2):
+
+  | floor | what | light | colour |
+  | --- | --- | --- | --- |
+  | palest | stripe today | 38.3 | 26.1 |
+  | palest | soft (0.6) | 10.7 | 14.5 |
+  | palest | softer (0.3) | 17.7 | 9.4 |
+  | palest | LIVE BEAM | 17.0 | 17.3 |
+  | darkest | stripe today | 108.7 | 43.0 |
+  | darkest | soft (0.6) | 49.0 | 20.4 |
+  | darkest | softer (0.3) | 18.0 | 7.8 |
+  | darkest | LIVE BEAM | 4.0 | 15.2 |
+
+- WHAT THE FIGURES SAY OF THE BOUND (STATED)
+  - IN COLOUR the live beam is the stronger at `softer` on both floors and in both windows; at `soft` on the
+    palest floor alone (on the darkest the stripe stands 20.4, the beam 15.2).
+  - IN LIGHT THE BOUND IS MET BY NEITHER STRENGTH ON THE DARKEST FLOOR: the live beam's fill there is
+    within 4.0 of 255 of the wash beside it (it stands by its redder colour and its pale line), the stripe
+    49.0 and 18.0. Lowering the stripe alone does not reach it short of a stripe nearly gone, and the beam
+    is not brightened beyond its bound, so I built nothing on the beam.
+  - ON THE PALEST FLOOR THE LOWERED STRIPE TURNS DARKER THAN THE WASH, not paler: the dark surround lies
+    under the whole stripe, so at 0.3 the middle draws (171,116,139) on a wash of (178,136,165), and its
+    difference in light (17.7) is that of the live beam (17.0). The even fall I guessed does not hold there.
+  - The read takes the beam's fill, not its pale line: a measure that counts the line is not built.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md)
+  - one thing reads as another: on the palest floor the lowered stripe is a dull, dark-rimmed slot, no
+    longer a light; at `softer` it and the live beam differ from the wash by the same light and tell apart
+    by hue and the beam's pale line alone.
+  - one thing reads as another: on the darkest floor at `soft` the tell's stripe is still plainly brighter
+    than the live beam that follows it.
+  - visible seam or edge: at both lower strengths the stripe's dark rim stays the crispest line inside the
+    fan on the darkest floor.
+  - does not match the approved picture: none is approved; the swept cone is a working look (10:16 AM).
+  - the strike's first tick wears the rim accent on the whole rim, for that tick the strongest thing in the
+    picture (kept by the lead's yes of 1:38 PM (c)).
+  - upright phone: the fan's two sides leave the window where the page sets it; the lord's body covers the
+    first part of the stripe and of the beam on land 5.
+- QUESTIONS, EACH WITH MY PICK
+  - Which strength: `softer` (0.3), the one under the beam in colour on both floors.
+  - The surround: lowered with the stripe as built; a trial of the pale stripe with no dark under it (so it
+    stays a light on the palest floor) is a row of its own if the lead asks.
+  - The darkest floor in light: judged by colour and the beam's pale line (the lead's (a) of 12:03 PM, "the
+    line alone is enough"); nothing built on the beam.
+- NOT DONE: the two words wired to anything of the game; a test that holds the figures (they stay STATED);
+  the bolt of several pieces as one line; the first row with `over` in dev/screens.json; the cast of
+  `it.path` in trail.ts; the look at the lords builder's three phone stills; the rules-ride sheet for V1 and
+  V5; T-joins; the closing wedge with an open hole.
+- WORDS GIVEN TO OTHER SEATS SINCE 1:34 PM (no file of theirs touched)
+  - tools builder: yes to `over` in tools/mark-floor.mjs --check borrowing dev/read-through.mjs (blob
+    82bf19209ef235e5a229512bd0b56a4852eb3a7e, the same at 045f06f6, 53f92b12 and a9b6bdc1); readThroughOf
+    throws on stills of two sizes; my first row with `over` follows his handed sha (his 52ae7775 is pushed,
+    not yet handed in).
+  - scene builder: the bolt of several pieces (agent/scene-t54 2533cafe): my half is a row of its own, red
+    first on hand-made items: items whose `boltPath` is ONE array (===) painted as one line; yes to his pick
+    3; by his answer of 1:43 PM the pieces come BACKWARD in the list and another mark may stand between, so
+    I do not build on pieces standing side by side. I build on no trial's branch until the lead names a sha.
+  - contract builder: read; `WorldItem.path` typed at 3b210862; trail.ts's cast goes when that is under me.
+- A SLIP OF MINE, 1:42 PM, cured at once, nothing lost: a checkout to an older head with GIT_NO_LAZY_FETCH=1
+  stopped half-way ("could not fetch ... from promisor remote") and left working files removed; `git
+  checkout -- .` brought them back and the checkout went through without the variable, nothing running
+  beside it. In a partial clone a checkout of another head needs the lazy fetch: I make it when no run is
+  beside it.
+- Takes: 0 made, 0 kept.
+
+
 ## MARKS 68: THE PRINT OF A BEAM'S FAN (sweep.beam), OVER THE CONTRACT'S 6b6c6664, FOR T54 (Dec 6, 2026; written 12:42 PM MT, clock read)
 
 Branch `agent/world-marks-vane`. Under it: MARKS 67 53f92b12b37a737718528bb884295e61abe4da33 and the
