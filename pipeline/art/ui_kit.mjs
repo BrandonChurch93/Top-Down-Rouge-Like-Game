@@ -644,6 +644,30 @@ export const picturesOf = (row) => [row.file, row.well_mask, ...RIM_FILES.map(([
  * condition of 8:07 AM MT: the swap and the dropping ride one round). A row without a rim keeps its `well_mask`.
  */
 export const MASK_BESIDE_RIM = false;
+/**
+ * THE SOFT END OF A LIST THAT IS CUT (KIT 63). The first reader's rows P24 and P25 of Dec 6, 2026, 4:22 AM MT (on
+ * the phone held sideways the Remap list is "cut through its binding buttons by the well's foot, no fade", the
+ * Store's stock "cut by the window's foot through the picture, no fade"), the mapper's O1752, and the lead's
+ * ruling of 4:27 AM MT: "a rule of the painter, drawn by code as the dim layers are (the third helper's), the kit
+ * gives the 24 by name in kit.json with the red row". The kit paints nothing of it and ships no picture for it: it
+ * NAMES the length, here once, and carries it to kit.json (`rules.list_fade`, written by --take) and to the
+ * register (`list_fade`, beside `over_screens`), where the painter reads it. The red row is (l) of
+ * tests/world/kit/lay_measure.mjs, on the painted still.
+ * The figure 24 is the lead's (his ruling above). PICK (the unit; a question to the lead with KIT 63): `pt`, the
+ * layout's own unit, as `slice_pt` of a row and every box of a carried layout are (src/ui/layouts: the phone held
+ * sideways is 852 wide and drawn at three px a unit), so the soft end is as long beside a key cap on every
+ * window: 24 px on the computer, 72 px of the phones' stills.
+ */
+export const LIST_FADE = {
+  pt: 24,
+  says: 'the length of the soft end of a list that is cut (the layout\'s `clip`), in the layout\'s unit: over this length, at the cut edge, what the list holds goes over into the ground behind it, none of it standing on the list\'s last row. A rule of the painter, drawn by code: the kit ships no picture for it and names the length alone (the lead\'s ruling of Dec 6, 2026, 4:27 AM MT)',
+};
+/** What a build says of a kit.json whose rules hold another soft end than the one named here, or none; null where they are one. */
+export function listFadeFault(rules) {
+  const held = rules?.list_fade;
+  if (held === undefined) return `${SRC}/kit.json names no soft end of a cut list (rules.list_fade): run --take`;
+  return JSON.stringify(held) === JSON.stringify(LIST_FADE) ? null : `${SRC}/kit.json holds another soft end of a cut list (rules.list_fade) than this script names: run --take`;
+}
 /** The words of a painted face on a row of the register (KIT 53): laid, as a rim's, only where the build ships the kit's own pictures. */
 export const FACE_WORDS = ['face', 'face_air', 'band', 'face_point'];
 /**
@@ -1227,6 +1251,8 @@ export function take(root = ROOT, rev = 'origin/main') {
     screens: SCREENS,
     fonts: { [FACE.role]: { source: FACE.from, file: `fonts/${name(FACE.from)}`, sha256: sha256(face), licence_source: FACE.licence, licence: `fonts/${name(FACE.licence)}`, licence_sha256: sha256(licence) } },
     ...(Object.keys(awaited).length ? { awaited } : {}),
+    // What the kit names and paints no picture of (LIST_FADE).
+    rules: { list_fade: LIST_FADE },
     rows,
   };
   const dir = join(root, SRC);
@@ -1842,6 +1868,8 @@ export function build(root = ROOT, given = {}) {
   for (const row of Object.values(parts)) if (row.file) row.hold = held.holds.get(row.file);
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));
+  // The soft end of a cut list is the one this script names, in kit.json as here.
+  { const fault = listFadeFault(kit.rules); if (fault) faults.push(fault); }
   const register = {
     version: VERSION,
     note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`; of a frame `band_pt`, how far its painted band reaches in from the left, the top, the right and the bottom edge in pt at its `slice_pt`, as drawn), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
@@ -1854,6 +1882,8 @@ export function build(root = ROOT, given = {}) {
     lacking,
     // The screens that ask the state `over` (asksOver), for the game, which cannot read this script.
     over_screens: [...RIDE_OVER, ...OVER_A_RUN.map((o) => o.screen)].filter((id, i, a) => a.indexOf(id) === i && asksOver(id)).sort(),
+    // The soft end of a list that is cut: the length the kit names for the painter's rule (LIST_FADE).
+    list_fade: LIST_FADE,
   };
   files.set('kit/register.json', Buffer.from(json(register)));
   // THE GUARD: no picture that ships has a side over the most (SIDE_MOST); each that has is named.

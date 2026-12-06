@@ -78,6 +78,12 @@
       "as": "icon"
     }
   },
+  "rules": {
+    "list_fade": {
+      "pt": 24,
+      "says": "the length of the soft end of a list that is cut (the layout's `clip`), in the layout's unit: over this length, at the cut edge, what the list holds goes over into the ground behind it, none of it standing on the list's last row. A rule of the painter, drawn by code: the kit ships no picture for it and names the length alone (the lead's ruling of Dec 6, 2026, 4:27 AM MT)"
+    }
+  },
   "rows": {
     "badge": {
       "states": {

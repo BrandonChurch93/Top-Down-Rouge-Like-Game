@@ -33,6 +33,9 @@
 // (n), KIT 63: the first reader's row 44 (the lead, 3:23 AM MT: "ROW 44: yes, the one-line name on the box's
 // middle, a red row in the next rev"): the armoury's entry name, one line in a box cut for three and laid at its
 // foot. Both MEASURED Dec 6, 2026, 5:46 AM MT, on a child of main 06f459f6.
+// (l), KIT 63: the first reader's P24 (the Remap list cut through its binding buttons, the phone held sideways)
+// and the lead's ruling of 4:27 AM MT on the soft end of a cut list: the painter's rule, the kit names the length
+// (the register's `list_fade`, tests/world/kit/ui_kit.fade.test.ts) and holds this row. MEASURED 5:59 AM MT.
 //
 // A BROWSER STANDS BEHIND THIS FILE. Before its tests the stills tool (tests/world/kit/stills.mjs --source) draws
 // the rows' moments in the four windows at Text 100, with their words and without (--wordless), and the level
@@ -105,6 +108,7 @@ const TODAY: Record<string, string> = {
   p: 'with the pill the title stands 79.5 px (wide) and 107 (iPad) left of the window\'s middle; without it 1 and 2',
   q: 'on the upright phone the heading stands 132 px left of the window\'s middle with the pill and 1.5 without; on the phone held sideways, in the right rail, 863.5 px right of it with the pill and 864 without',
   n: 'the capitals stand under the middle of the name\'s box: 27 px (wide), 39.5 (iPad), 78.3 (upright phone), 34 (sideways phone)',
+  l: 'on the phone held sideways 29 px of the binding button\'s rims stand on the Remap list\'s last row, in each of the three moments: a hard cut, no soft end',
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
 };
 
