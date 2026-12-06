@@ -186,4 +186,70 @@ describe('the pack: a pursuing crowd keeps the separation\'s room', () => {
     // The same again: nothing of chance in it.
     expect(stride()).toEqual(held);
   });
+
+  it('heavy weight pushes light weight: a heavy body is not held by a lighter one in its way, and a body of the lighter one\'s own weight in the same place is', { timeout: RIDE_LIMIT_MS }, () => {
+    // ENEMIES-behaviours.md l.26: "Heavy weight pushes light weight, never the other way around."
+    const land = probe.data.tables.rosters.find((l) => l.code === LAND)!;
+    const heavyId = bodyId(probe.data, LAND, land.bodies.find((b) => b.fields['Behaviour']?.raw === 'Heavy Shieldbearer')!.name);
+    const heavyDef = bodyDef(probe.data, heavyId, 'regular');
+    expect(heavyDef.radius).toBeGreaterThan(settingNumber('enemy_medium_body_radius_L'));
+    const went: number[] = [];
+    for (const body of [heavyId, SWARMER]) {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      const def = bodyDef(probe.data, body, 'regular');
+      const stride = gaitSpeed(probe.data, def.gait) / probe.data.stepHz;
+      // A light body stands on the walker's line, far from the rider; the walker one stride outside its distance.
+      const far = bed.state.view.w;
+      const light = planted(bed, { x: rider.x + far, y: rider.y });
+      const walker = bed.put(body, 'regular', { x: light.pos.x + (def.radius + R) * FACTOR + stride, y: rider.y });
+      const from = walker.pos.x;
+      // The first stride ends at the distance; each one after it would come under it.
+      bed.step(ticksFor(R + R), () => expect(moving(walker)).toBe(true));
+      went.push(from - walker.pos.x);
+      // Neither is turned off the line.
+      expect(walker.pos.y).toBe(rider.y);
+      if (body === SWARMER) expect(light.pos).toEqual({ x: rider.x + far, y: rider.y });
+      else expect(light.pos.x).toBeLessThan(rider.x + far);
+    }
+    // The heavy went on past the place a body of the light one's weight is held at, and pushed the light one before it.
+    const heavyStride = gaitSpeed(probe.data, heavyDef.gait) / probe.data.stepHz;
+    expect(went[1]).toBeCloseTo(STRIDE);
+    expect(went[0]).toBeGreaterThan(heavyStride + heavyStride);
+  });
+
+  it('heavy weight pushes light weight in the parting too: of an overlapping pair the lighter body takes the whole parting, the heavier none; a pair of one weight shares it', { timeout: RIDE_LIMIT_MS }, () => {
+    // ENEMIES-behaviours.md l.26: "Heavy weight pushes light weight, never the other way around."
+    const land = probe.data.tables.rosters.find((l) => l.code === LAND)!;
+    const heavyId = bodyId(probe.data, LAND, land.bodies.find((b) => b.fields['Behaviour']?.raw === 'Heavy Shieldbearer')!.name);
+    const heavyR = bodyDef(probe.data, heavyId, 'regular').radius;
+    expect(heavyR).toBeGreaterThan(settingNumber('enemy_medium_body_radius_L'));
+    // The most the separation moves a body in a tick (BALANCE-feel.md l.248); the pair overlaps by half of it.
+    const most = settingNumber('enemy_sep_push_L_s') / probe.data.stepHz;
+    const over = most / 2;
+    for (const body of [heavyId, SWARMER]) {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      const far = bed.state.view.w;
+      const want = (bodyDef(probe.data, body, 'regular').radius + R) * FACTOR;
+      // Neither walks (a slow takes its speed whole): what moves them is the separation alone.
+      const first = bed.put(body, 'regular', { x: rider.x + far, y: rider.y });
+      first.slowMult = 0;
+      const light = planted(bed, { x: rider.x + far + want - over, y: rider.y });
+      const at = { first: first.pos.x, light: light.pos.x };
+      bed.step(1);
+      expect(moving(first) && moving(light)).toBe(true);
+      expect(first.pos.y).toBe(rider.y);
+      expect(light.pos.y).toBe(rider.y);
+      if (body === heavyId) {
+        // The heavy stands; the light one goes the whole overlap.
+        expect(first.pos.x).toBe(at.first);
+        expect(light.pos.x - at.light).toBeCloseTo(over);
+      } else {
+        // One weight: half each, as before.
+        expect(at.first - first.pos.x).toBeCloseTo(over / 2);
+        expect(light.pos.x - at.light).toBeCloseTo(over / 2);
+      }
+    }
+  });
 });

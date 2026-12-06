@@ -1,0 +1,446 @@
+{
+ "tree": "TREE: 92b1798b9e02b2b8f797b6496173bf3b63beded2, no uncommitted file of src/ or assets-src/",
+ "main": "1fe21cdc",
+ "hits": {
+  "greatsword": {
+   "starter": null,
+   "level": "LA1.4",
+   "seed": 20261202,
+   "rider": "meet",
+   "browser": "159.0.8154.6",
+   "windows": {
+    "wide": {
+     "pxPerL": 80,
+     "tick": 11064,
+     "body": 256,
+     "key": "hit-1",
+     "state": null,
+     "groundPointPx": [
+      1320.1,
+      206.0
+     ],
+     "knightPx": [
+      983.8,
+      578.3
+     ],
+     "knightToGroundPointL": 6.27,
+     "liftL": 0.7029328250404521,
+     "liftPx": 56.2,
+     "shotLiftL": 0.38,
+     "shotLiftPx": 30.4,
+     "painters": {
+      "effects": 35,
+      "rider": 1,
+      "big": 18,
+      "painted": {
+       "rider": true,
+       "spark": true,
+       "trace": true
+      }
+     },
+     "otherFlashes": 0,
+     "flashPx": 663,
+     "flashBox": [
+      1301,
+      111,
+      1341,
+      148
+     ],
+     "bodyTopOverGroundPx": 95.0,
+     "bodyLowestOverGroundPx": 58.0,
+     "sparkHeartPx": 147,
+     "sparkAt": [
+      1314.3,
+      188.1
+     ],
+     "sparkOverGroundPx": 17.9,
+     "sparkBesideGroundPx": -5.7,
+     "sparkTopOverGroundPx": 33.0,
+     "sparkHeartUnderBodyPx": 40.1,
+     "sparkTopUnderBodyPx": 25.0
+    },
+    "ipad": {
+     "pxPerL": 98.53444594169613,
+     "tick": 11031,
+     "body": 263,
+     "key": "hit-1",
+     "state": null,
+     "groundPointPx": [
+      1294.5,
+      240.9
+     ],
+     "knightPx": [
+      1048.9,
+      812.9
+     ],
+     "knightToGroundPointL": 6.32,
+     "liftL": 0.7279724485862432,
+     "liftPx": 71.7,
+     "shotLiftL": 0.38,
+     "shotLiftPx": 37.4,
+     "painters": {
+      "effects": 35,
+      "rider": 1,
+      "big": 18,
+      "painted": {
+       "rider": true,
+       "spark": true,
+       "trace": true
+      }
+     },
+     "otherFlashes": 0,
+     "flashPx": 992,
+     "flashBox": [
+      1271,
+      126,
+      1319,
+      171
+     ],
+     "bodyTopOverGroundPx": 114.9,
+     "bodyLowestOverGroundPx": 69.9,
+     "sparkHeartPx": 233,
+     "sparkAt": [
+      1287.9,
+      221.4
+     ],
+     "sparkOverGroundPx": 19.5,
+     "sparkBesideGroundPx": -6.6,
+     "sparkTopOverGroundPx": 37.9,
+     "sparkHeartUnderBodyPx": 50.4,
+     "sparkTopUnderBodyPx": 32.0
+    },
+    "phoneUpright": {
+     "pxPerL": 96.44169222903548,
+     "tick": 10995,
+     "body": 272,
+     "key": "hit-1",
+     "state": null,
+     "groundPointPx": [
+      621.4,
+      566.3
+     ],
+     "knightPx": [
+      605.2,
+      1176.6
+     ],
+     "knightToGroundPointL": 6.33,
+     "liftL": 0.6828045734035627,
+     "liftPx": 65.9,
+     "shotLiftL": 0.38,
+     "shotLiftPx": 36.6,
+     "painters": {
+      "effects": 35,
+      "rider": 1,
+      "big": 18,
+      "painted": {
+       "rider": true,
+       "spark": true,
+       "trace": true
+      }
+     },
+     "otherFlashes": 0,
+     "flashPx": 960,
+     "flashBox": [
+      598,
+      455,
+      645,
+      500
+     ],
+     "bodyTopOverGroundPx": 111.3,
+     "bodyLowestOverGroundPx": 66.3,
+     "sparkHeartPx": 293,
+     "sparkAt": [
+      616.5,
+      549.2
+     ],
+     "sparkOverGroundPx": 17.1,
+     "sparkBesideGroundPx": -4.8,
+     "sparkTopOverGroundPx": 35.3,
+     "sparkHeartUnderBodyPx": 49.2,
+     "sparkTopUnderBodyPx": 31.0
+    },
+    "phoneSideways": {
+     "pxPerL": 96.44169222903547,
+     "tick": 11414,
+     "body": 285,
+     "key": "hit-1",
+     "state": null,
+     "groundPointPx": [
+      633.6,
+      732.9
+     ],
+     "knightPx": [
+      1256.2,
+      617.2
+     ],
+     "knightToGroundPointL": 6.57,
+     "liftL": 0.6826510789782949,
+     "liftPx": 65.8,
+     "shotLiftL": 0.38,
+     "shotLiftPx": 36.6,
+     "painters": {
+      "effects": 35,
+      "rider": 1,
+      "big": 18,
+      "painted": {
+       "rider": true,
+       "spark": true,
+       "trace": true
+      }
+     },
+     "otherFlashes": 0,
+     "flashPx": 940,
+     "flashBox": [
+      606,
+      628,
+      651,
+      672
+     ],
+     "bodyTopOverGroundPx": 104.9,
+     "bodyLowestOverGroundPx": 60.9,
+     "sparkHeartPx": 165,
+     "sparkAt": [
+      636.4,
+      715.9
+     ],
+     "sparkOverGroundPx": 17.0,
+     "sparkBesideGroundPx": 2.8,
+     "sparkTopOverGroundPx": 36.9,
+     "sparkHeartUnderBodyPx": 43.9,
+     "sparkTopUnderBodyPx": 24.0
+    }
+   }
+  },
+  "longbow": {
+   "starter": "longbow",
+   "level": "LA1.4",
+   "seed": 20261202,
+   "rider": "meet",
+   "browser": "159.0.8154.6",
+   "windows": {
+    "wide": {
+     "pxPerL": 80,
+     "tick": 11130,
+     "body": 448,
+     "key": "hit-1",
+     "state": null,
+     "groundPointPx": [
+      1219.3,
+      572.2
+     ],
+     "knightPx": [
+      980.5,
+      596.2
+     ],
+     "knightToGroundPointL": 3.0,
+     "liftL": 0.6807337675625004,
+     "liftPx": 54.5,
+     "shotLiftL": 0.38,
+     "shotLiftPx": 30.4,
+     "painters": {
+      "effects": 35,
+      "rider": 1,
+      "big": 18,
+      "painted": {
+       "rider": true,
+       "spark": true,
+       "trace": true
+      }
+     },
+     "otherFlashes": 1,
+     "flashPx": 640,
+     "flashBox": [
+      1205,
+      476,
+      1242,
+      513
+     ],
+     "bodyTopOverGroundPx": 96.2,
+     "bodyLowestOverGroundPx": 59.2,
+     "sparkHeartPx": 637,
+     "sparkAt": [
+      1197.5,
+      553.5
+     ],
+     "sparkOverGroundPx": 18.7,
+     "sparkBesideGroundPx": -21.8,
+     "sparkTopOverGroundPx": 35.2,
+     "sparkHeartUnderBodyPx": 40.5,
+     "sparkTopUnderBodyPx": 24.0
+    },
+    "ipad": {
+     "pxPerL": 98.53444594169613,
+     "tick": 11202,
+     "body": 396,
+     "key": "hit-1",
+     "state": null,
+     "groundPointPx": [
+      814.3,
+      745.4
+     ],
+     "knightPx": [
+      1029.0,
+      858.9
+     ],
+     "knightToGroundPointL": 2.46,
+     "liftL": 0.7217371368498587,
+     "liftPx": 71.1,
+     "shotLiftL": 0.38,
+     "shotLiftPx": 37.4,
+     "painters": {
+      "effects": 35,
+      "rider": 1,
+      "big": 18,
+      "painted": {
+       "rider": true,
+       "spark": true,
+       "trace": true
+      }
+     },
+     "otherFlashes": 0,
+     "flashPx": 1011,
+     "flashBox": [
+      790,
+      628,
+      838,
+      674
+     ],
+     "bodyTopOverGroundPx": 117.4,
+     "bodyLowestOverGroundPx": 71.4,
+     "sparkHeartPx": 265,
+     "sparkAt": [
+      813.7,
+      716.3
+     ],
+     "sparkOverGroundPx": 29.1,
+     "sparkBesideGroundPx": -0.6,
+     "sparkTopOverGroundPx": 45.4,
+     "sparkHeartUnderBodyPx": 42.3,
+     "sparkTopUnderBodyPx": 26.0
+    },
+    "phoneUpright": {
+     "pxPerL": 96.44169222903548,
+     "tick": 11376,
+     "body": 409,
+     "key": "hit-1",
+     "state": null,
+     "groundPointPx": [
+      704.0,
+      1442.7
+     ],
+     "knightPx": [
+      561.5,
+      1193.1
+     ],
+     "knightToGroundPointL": 2.98,
+     "liftL": 0.6957765343239016,
+     "liftPx": 67.1,
+     "shotLiftL": 0.38,
+     "shotLiftPx": 36.6,
+     "painters": {
+      "effects": 35,
+      "rider": 1,
+      "big": 18,
+      "painted": {
+       "rider": true,
+       "spark": true,
+       "trace": true
+      }
+     },
+     "otherFlashes": 0,
+     "flashPx": 970,
+     "flashBox": [
+      688,
+      1330,
+      734,
+      1375
+     ],
+     "bodyTopOverGroundPx": 112.7,
+     "bodyLowestOverGroundPx": 67.7,
+     "sparkHeartPx": 289,
+     "sparkAt": [
+      709.4,
+      1423.6
+     ],
+     "sparkOverGroundPx": 19.1,
+     "sparkBesideGroundPx": 5.4,
+     "sparkTopOverGroundPx": 36.7,
+     "sparkHeartUnderBodyPx": 48.6,
+     "sparkTopUnderBodyPx": 31.0
+    },
+    "phoneSideways": {
+     "pxPerL": 96.44169222903547,
+     "tick": 11227,
+     "body": 424,
+     "key": "hit-1",
+     "state": null,
+     "groundPointPx": [
+      1083.2,
+      448.5
+     ],
+     "knightPx": [
+      1274.4,
+      665.7
+     ],
+     "knightToGroundPointL": 3.0,
+     "liftL": 0.7275124282796034,
+     "liftPx": 70.2,
+     "shotLiftL": 0.38,
+     "shotLiftPx": 36.6,
+     "painters": {
+      "effects": 35,
+      "rider": 1,
+      "big": 18,
+      "painted": {
+       "rider": true,
+       "spark": true,
+       "trace": true
+      }
+     },
+     "otherFlashes": 0,
+     "flashPx": 969,
+     "flashBox": [
+      1055,
+      337,
+      1103,
+      381
+     ],
+     "bodyTopOverGroundPx": 111.5,
+     "bodyLowestOverGroundPx": 67.5,
+     "sparkHeartPx": 204,
+     "sparkAt": [
+      1084.6,
+      419.8
+     ],
+     "sparkOverGroundPx": 28.7,
+     "sparkBesideGroundPx": 1.4,
+     "sparkTopOverGroundPx": 43.5,
+     "sparkHeartUnderBodyPx": 38.8,
+     "sparkTopUnderBodyPx": 24.0
+    }
+   }
+  }
+ },
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Rookery Gargoyle hit by the knight in its flight, the game's own stills of LA1.4 (main 1fe21cdc), part 1 of 5, greatsword, four windows at 100 percent - 2542x4025.jpg",
+   "bytes": 2726556
+  },
+  {
+   "sheet": "Dusk Knight - Rookery Gargoyle hit by the knight in its flight, the game's own stills of LA1.4 (main 1fe21cdc), part 2 of 5, longbow, four windows at 100 percent - 2656x2981.jpg",
+   "bytes": 2792993
+  },
+  {
+   "sheet": "Dusk Knight - Rookery Gargoyle hit by the knight in its flight, the game's own stills of LA1.4 (main 1fe21cdc), part 3 of 5, wide and upright phone at 300 percent - 2918x2437.jpg",
+   "bytes": 2052870
+  },
+  {
+   "sheet": "Dusk Knight - Rookery Gargoyle hit by the knight in its flight, the game's own stills of LA1.4 (main 1fe21cdc), part 4 of 5, wide and upright phone at 300 percent - 3652x1860.jpg",
+   "bytes": 2180787
+  },
+  {
+   "sheet": "Dusk Knight - Rookery Gargoyle hit by the knight in its flight, the game's own stills of LA1.4 (main 1fe21cdc), part 5 of 5, wide and upright phone at 300 percent - 4354x2199.jpg",
+   "bytes": 2478689
+  }
+ ]
+}

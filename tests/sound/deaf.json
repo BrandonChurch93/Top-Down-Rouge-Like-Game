@@ -14,13 +14,11 @@
     "statusLaid 1 root",
     "attackBeat 2 Buck the Downdraft",
     "attackBeat 2 Cracked Step Plates",
+    "attackBeat 2 Cut Loose",
     "attackBeat 2 Slab Shard",
-    "attackBeat 2 Two-Head Quarrel",
     "attackBeat 3 preview",
-    "enemyBeat 2 split",
     "hazardEnded.owner 2 Cracked Step Plates",
-    "hazardEnded.owner 2 Slab Shard",
-    "hazardEnded.owner 2 Two-Head Quarrel"
+    "hazardEnded.owner 2 Slab Shard"
   ],
   "cards": [
     "Split, Splitter on death",
