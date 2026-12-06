@@ -6,6 +6,44 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53: Pause says why when the game paused itself (Dec 6, 2026, 8:57 AM MT)
+
+The lead's row of 7:54 AM MT. Red 33109ceb (MEASURED: 2 failed, 1 passed; the line said in 0 of 60 files), cure
+6cfa7bc4, over 1b7b35df. Files: `src/ui/binders/pause.ts`, `tests/ui/binders/pause-stalled.test.ts`.
+
+- THE FACT: `ui.selfPause` (the apps builder's `RunFacts.selfPause` of his 24a41113, not merged here), read by its
+  type in the binder (`selfPauseOf`) because `RunUi` (flow.ts, not mine) does not name it on this branch. Absent
+  or null: the file is bound exactly as before (the test's first clause: bound equals plain).
+- THE ELEMENT: name `Pause stalled line`, `text_key` `run.pause.stalled` (the data builder's key), the style,
+  size and `scales` of the file's small label (`run.pause.stat_time`), `lines` set; a top-level element laid
+  right after `Pause panel`. No carried file is edited: the binder adds it. It is laid on Pause and on the three
+  prompts over it (60 files).
+- PICK (the row: "one line under the head PAUSED"): under the head stand the plate and the tabs 8 to 11 units
+  below the head's rule in every file, and both phones' panels stand on the window's own margin, so a line
+  there moves what is composed. BESIDE THE HEAD, at its right, in the head's own band, where the words stand
+  whole there: computer, iPad, sideways phone (18 of 24 files of Pause): NOTHING composed moves. UNDER THE HEAD
+  where they do not: the upright phone (6 files): the plate, the tabs and the list's head move down by the line
+  and the head's own gap, and the list (which scrolls) gives that room; no button moves.
+- MEASURED (the test's table): computer 2 lines [1183.5,197,338.5,63] / T125 78 high / T150 94 high; iPad 2
+  lines [672,148,214,39] / 48 / 58; sideways 1 line [514.5,66.25,259.5,14.5] / 1 line 18 / T150 2 lines 44;
+  upright 1 line across the panel [35,235.5,323,14.5] / 18 / 22.
+- MEASURED (a probe, not held by a test: STATED until one does): the upright lists give 22.5 / 26 / 30 units at
+  Text 100 / 125 / 150: build list 287 to 264.5, 286 to 260, 218 to 188 (at Text 150 the one weapon's row is
+  218 high, so with the line it scrolls by 30 units); stats list 315.5 to 293, 282.5 to 256.5, 211.5 to 181.5
+  (it scrolls at every size without the line too: its rows are 317 / 470 / 639 high).
+- THE TEST (3 clauses): absent on a player's pause (fact absent and null); present once in 60 of 60 files on the
+  game's; on the 24 files of Pause the line is inside the panel, its words whole in its box by `lineCount`,
+  over nothing drawn in front of the panel, no button moved, nothing drawn lost. Changed with the cure: it
+  waits for the table of widths (`widths()`), and judges only what is drawn over the panel (the field under
+  it is not a thing the line covers).
+- LOOKED AT (stills of a built page of 6cfa7bc4 with the fact set by hand on the page, 5 files: computer T100,
+  iPad T100, sideways T100 and T150, upright T100 and T150): the line reads whole, beside the head or under
+  it, over nothing. Sheet mailed, not committed.
+- MEASURED on 6cfa7bc4: tsc 0; tests/ui/binders 79 files, 674 passed, 0 failed, 5 expected fail, 2 skipped;
+  `npm run build` 0. NOT RUN: tests/ui + tests/app, the whole npm test.
+- NOT DONE: the review copy's figure (the apps builder's, on this sha); a still made by the app's own stall
+  (the fact is not on this branch).
+
 ### G2 T53 (1)+(2): the landing and the opening always draw the chest; it leaves once (Dec 6, 2026, 8:43 AM MT)
 
 The lead's ruling of 8:38 AM MT, which changes his of 8:25 AM (570afe09 below is not taken as built). Red
