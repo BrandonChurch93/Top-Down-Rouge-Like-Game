@@ -20,10 +20,12 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container, Shader, Texture } from 'pixi.js';
+import { ticksOf } from '../../../src/sim/contract/index';
 import type { InputBody, ReplayFile, State } from '../../../src/sim/contract/index';
+import { settingNumber } from '../../../src/data/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { PHASE_1_BODIES, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { ELITE_FORMS, bodyLook } from '../../../src/scenes/level/kinds';
+import { ELITE_FORMS, GROUND_SHAPE_LOOKS, bodyLook, isMutationLine } from '../../../src/scenes/level/kinds';
 import type { PictureSink } from '../../../src/scenes/level/table';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { lookFor, register, unregister } from '../../../src/world/index';
@@ -240,8 +242,19 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
       else unregister('enemy', look, spec.form);
     }
   }, PACK_MS);
+  // THE RIDE OF THIS TEST IS BEGUN ANEW AND NOT PLAYED FROM THE STORED ONE'S INPUTS (the lead's ruling of Dec
+  // 5, 2026, 11:55 PM MT: "the ground look by a made state"). Until then it played replays/la1-1-all-seed-0.json
+  // to its first ground look, and stood on that ride's fortune: on the tree of the T50 trial (the forward
+  // weapons strike the way he rides, the closer view) the stored inputs play another ride, which shows no
+  // ground look in its steps (MEASURED on Dec 5 and 6, 2026: `expected null not to be null`; it stops at a
+  // hand of cards no stored input answers). Now: the stored ride's start, seed and cap row, with the first
+  // weapon of the ground looks (kinds.ts, GROUND_SHAPE_LOOKS: one that is no mutation line) carried from the
+  // start, stepped by the real rules with no input. Its ground look is the rules' own, and no fortune's.
   it('the ground cap: before a ride\'s first step one pixel of the canvas stands under a filter of the engine\'s cap class that lays nothing (the cap of the picture before a cut); from the first step on it is not shown, and the ride\'s first ground look stands under no filter at all: it is shown by one picture of the scene\'s own kind, drawn by the batch', () => {
-    const sim = createSim(file.start, file.seed, file.capRow, buildModules());
+    const carried = GROUND_SHAPE_LOOKS.find((look) => !isMutationLine(look));
+    expect(carried, 'a ground look that is a weapon\'s').toBeDefined();
+    const start = { ...file.start, loadout: { ...file.start.loadout, starter: carried! } };
+    const sim = createSim(start, file.seed, file.capRow, buildModules());
     const px = windowOf(file.start.view);
     const scene = new viewModule.LevelView();
     scene.resize(px.width, px.height);
@@ -265,17 +278,13 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
     expect(b.width > 0 && b.height > 0 && b.minX >= 0 && b.minY >= 0 && b.maxX <= px.width && b.maxY <= px.height, `the box under the filter at ${b.minX}, ${b.minY} to ${b.maxX}, ${b.maxY} on a canvas of ${px.width} by ${px.height}`).toBe(true);
     // The ride, to its first ground look: no box stands under a filter, then or before (ground-cap.ts: the
     // tick's own picture is drawn into the scene's own texture and shown by a picture, with no filter and
-    // so no program of its own to be made inside the ride).
-    const byTick = new Map<number, InputBody[]>();
-    for (const input of file.inputs) {
-      const list = byTick.get(input.tick);
-      if (list) list.push(input as unknown as InputBody);
-      else byTick.set(input.tick, [input as unknown as InputBody]);
-    }
+    // so no program of its own to be made inside the ride). No input: the knight stands. The loop's bound is
+    // the stored ride's count of steps, a number of that file and none of the game.
+    const still: InputBody[] = [];
     let cap: Container | null = null;
     let steps = 0;
     for (let step = 0; step < file.steps && cap === null; step++) {
-      const report = sim.step(byTick.get(sim.state.run.gateTick) ?? []);
+      const report = sim.step(still);
       scene.tick(sim.state, report.events);
       scene.draw(sim.state, 1);
       steps++;
@@ -285,7 +294,7 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
       if (layer) cap = capShownOf(box, layer);
     }
     // The test stands on a ground look: the ride showed one, after its first step.
-    expect(cap).not.toBeNull();
+    expect(cap, `the ride that carries "${carried}" from its start showed no ground look in ${steps} steps`).not.toBeNull();
     expect(steps).toBeGreaterThan(0);
     // The picture that shows it is one of the scene's own kind: handed to the batch by the scene's pipe, whose
     // program stands from the scene's first picture (the test above), and it is no shape in one colour.
@@ -294,6 +303,15 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
     expect((cap as Picture).renderPipeId).toBe(flat.FLAT_PIPE);
     expect((cap as Picture).flat).toBe(false);
     expect(scene.groundTexture().now).not.toBeNull();
+    // And on: for the time of the data's `arrival_grace_s` after its first ground look the ride holds no box
+    // under a filter (the stored ride rode some hundreds of steps to its look; this one's stands at once).
+    for (let step = 0; step < ticksOf(settingNumber('arrival_grace_s')); step++) {
+      const report = sim.step(still);
+      scene.tick(sim.state, report.events);
+      scene.draw(sim.state, 1);
+      steps++;
+      expect(filtered(scene.root).map((n) => n.label), `step ${steps}`).toEqual([]);
+    }
     // A new ride: it stands again before the first step.
     scene.reset();
     scene.draw(sim.state, 0);
