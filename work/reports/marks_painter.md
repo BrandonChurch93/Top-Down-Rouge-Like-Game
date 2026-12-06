@@ -4,6 +4,137 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 70: THE SHEETS OF THE LIVE FRONT (cone.front, ring.front), HAND-SET, TO THE LEAD FIRST; THE FRESH CLONE; MARKS 69 (Dec 6, 2026; written 1:37 PM MT, clock read)
+
+Branch `agent/world-marks-front`, a child of MARKS 68 206e89e8e14684ff189fedce77db5930c73b4aab. NOT A HAND-IN
+FOR A ROUND: the lead's ruling of Dec 5, 3:56 AM ("TO ME FIRST, each: I look before one is wired into the
+game") and of Dec 6, 3:29 AM ("A thing I said waits on a look of mine does not ride before that look").
+
+### The front (red first, then green)
+- RED 90a845a7ba82c61960059eff50bfe11198d99abb, GREEN b7ce0bffe5ca67faa7daaa84ee9bee2b1d65a1ec.
+  src/world/marks/front.ts (new), paint.ts (`frontOf`, the band), tests/world/marks/front-band.test.ts (41).
+- THE LOOK (PICKS, each at the head of front.ts with its line): the CORE once on the front's own shape GROWN
+  as every mark is (game-plan/GAME-PLAN-settings.md l.132 to l.133; game-plan/ENEMIES-lords.md l.28); the
+  PALE LINE of a live mark inward from that grown outline; NO dark line; NOT the cone's crescent in the
+  strike (one front); a part that cannot be read or strays outside the mark is no front and the mark is
+  laid as without it; it never throws. "Spent ground disappears behind the edge" (ENEMIES-lords.md l.567,
+  G1) is NOT BUILT: the whole mark stands to its last live tick, as the contract says it.
+- MEASURED on b7ce0bff in the old clone: front-band 41 passed, 0 failed; the list 12:55:02 to 12:57:12 PM:
+  157 files, 2,753 passed, 2 failed, 0 skipped, 3 expected fail; tsc 0.
+
+### The dev lay and the eight sheets (this commit)
+- src/world/marks/dev/front-lay.ts (four cards, one of each kind of front the contract names: G1 Thorn
+  Courtesy, a band running OUT in a fan; A2 Iron Thurible, a wedge CROSSING a fan; A3 Bellows Close, two
+  rings closing INWARD, the outer then the inner; B2 Bog Gates, a wall closing INWARD on a path with a gap),
+  front-hand.ts (hands `part` by hand: the scene's wiring is not under it), pack-state.ts and pack.ts (the
+  lay `front`), front-still.mjs (the stills), front-sheet.py (the sheets; proves the stills differ).
+  No number of the game is typed: the cards' measures are read by name as the cards' own files read them.
+  The lords builder's facts of 12:58 and 1:07 PM (the eight fronts' ways) were read against it.
+- THE STILLS: 176, made 1:21:42 to about 1:23:05 PM, alone, niced: lands 5 (palest) and 2 (darkest), the
+  computer (1920x1080 at 106.67 px a L) and the upright phone (1179x2556 at 128.59 px a L), four cards;
+  52 of them with a front handed. Drawn in software (SwiftShader), browser 159.0.8154.6; the real GPU is
+  UNKNOWN. Only la1, la4, la5 have packs: land 2's and land 5's floors here are what the page lays.
+- THE SHEETS, assets-src/marks/proof/ (outside my sparse checkout, added with git add --sparse), one a
+  card and a window, both lands on each, at the game's own size, nothing made larger; one picture a land
+  is the whole window made smaller by three, and says so:
+  "Dusk Knight - live front G1 Thorn Courtesy computer - 2008x4832.png" (866,460 B),
+  "... G1 Thorn Courtesy upright phone - 2556x4652.png" (1,002,163 B),
+  "... A2 Iron Thurible computer - 2137x5194.png" (897,869 B),
+  "... A2 Iron Thurible upright phone - 2901x4860.png" (1,049,151 B),
+  "... A3 Bellows Close computer - 3140x4866.png" (1,116,965 B),
+  "... A3 Bellows Close upright phone - 3052x6384.png" (1,390,259 B),
+  "... B2 Bog Gates computer - 2524x4978.png" (789,980 B),
+  "... B2 Bog Gates upright phone - 2688x5512.png" (960,177 B).
+  Rows a land: the tell at three moments; the strike AS THE SCENE HANDS IT TODAY (the mark whole and live,
+  no part); the strike BUILT (the front handed beside the mark), at three moments (A3 at five).
+- MEASURED by the script before each sheet was written: every two pictures of a sheet differ: 120 pairs on
+  each G1 sheet, 153 on each A2 and B2 sheet, 276 on each A3 sheet; the least difference 7,798 px (B2,
+  computer). Pictures that were EQUAL pixel for pixel are shown once and named as such on the sheet: on the
+  fans, today's strike after its first tick is the tell's last step (so today a player sees no front at
+  all in those strikes); on A3 the built strike half run equals today's (no front is live between the
+  outer ring's end and the inner ring's start).
+- STATED (a tool's figures read from the stills; no test holds them): middle light of 255, the front's
+  fill 121.9 beside the mark's wash 143.9 on the palest floor (22.0 apart; bare floor 168.7); 79.5 beside
+  81.6 on the darkest (2.1 apart; bare floor 73.5). The same on all four cards. These are the two figures
+  a live lane has from its own tell at the tell's last step (MARKS 64/65, STATED there too): on the darkest
+  floor the front tells apart from the wash by its colour and its pale line, hardly by its light.
+- MEASURED on this tree, each alone, niced, nothing beside it: tsc 0 (1:32:08 to 1:32:20 PM); the list
+  1:32:29 to 1:34:40 PM: 157 files, 2,753 passed, 2 failed, 0 skipped, 3 expected fail. The two reds, both
+  tests/world/marks/ring-fence-wired.test.ts, wait the scene's wiring of `paintCut.ring`: "at every tick a
+  boss's mark passes the face the scene's item of it carries paintCut.ring, the fight's own ring"; "at
+  every tick the painter lays on the scene's item of every mark of the boss nothing beyond the face". The
+  three expected fails are sweep-beam-wired.test.ts's (plain and green on my child a9b6bdc1). Free space
+  17,016 MB before the list. NOT RUN: the whole npm test, the build.
+- WHAT A FRESH EYE WOULD FAULT (by kit/FAULTS.md):
+  1. ONE THING READS AS ANOTHER, A3: while the outer ring's front closes, the inner ring, still in its
+     tell at its last step, stands filled in the same full colour as the live front, so two things on the
+     ground look like "this hurts now" and one does not. As the dev lay hands it (phase tell, the tell's
+     share whole); what the rules hand in play is the lords builder's. PICK: the inner ring's tell is timed
+     to its own start (its share climbs while the outer closes), or it carries a word; not mine to build.
+  2. ONE THING READS AS ANOTHER, B2 and A3: a tell's fill grows OUTWARD from the hole and then the front
+     runs INWARD: the tell points the wrong way. The word carries no way. PICK: a later row (a word of the
+     way), no build now.
+  3. FLICKER OR POP: on the strike's first tick the plan's rim accent lights the whole rim (one tick,
+     game-plan/ENEMIES-animation.md l.86, l.112) while the front is small. PICK: stays, the plan's line.
+  4. EMPTY OR UNFINISHED AREA: on the fans the front's first ticks lie under the
+     lord's body at the point (G1, A2); nothing of it shows until it leaves the body.
+  5. DOES NOT MATCH: "Spent ground disappears behind the edge" is not built (above).
+  6. On the rounds the mark is larger than either window (A3 12 L across, B2 11 L; the computer shows
+     18 by 10.1 L, the upright phone 9.17 by 19.9 L): no still shows a whole ring at the game's size. The
+     page's view is hand-set; the camera of play is UNKNOWN.
+  7. BLURRY / SEAM: a strike's still of a Heavy card stands a part of a pixel off the floor's still
+     (known of F1; the cause is UNKNOWN), so a strike and a tell are not registered to the pixel.
+  8. The front is drawn wider than the part that hurts by the mark's growth on each side (the PICK above):
+     on a thin front (A3's 0.6 L) the painted band is more than twice the rules' own.
+- NOT DONE: the scene's wiring of `part`; the bound of 12:03 PM (the tell's bright stripe at two lower
+  strengths beside today's) is for the beam, on its first BUILT sheet, and is still owed; the lords
+  builder's three phone stills are not looked at yet; the rules-ride sheet of V1/V5; T-joins; the closing
+  wedge with an open hole; the four other fronts (F6, A7, B5, G8) are of the same four kinds and not laid.
+
+### The fresh clone (the lead's order of 1:02 PM, step by step; MEASURED)
+1. NOTHING MINE ALONE: status 0 lines, stash 0; 19 commits not on the remote, all on eight `scratch/*`
+   branches; their two real commits cc3f14b59 and b17ba67c7 are patch-equal to commits of
+   agent/world-marks-t53; the eight branches deleted: 0 unpushed. Scratch pictures and the dev lay's
+   uncommitted files copied to /dev/shm/marks-scratch (20 MB). Free then: 890 MB.
+2. /dev/shm: 3,969 MB free (more than the 2.5 GB asked).
+3. 1:12:02 to 1:12:04 PM: clone with the blob filter, no checkout, one branch, into /dev/shm/dusk-knight;
+   the user's name and mail as before, gc.auto 0, maintenance.auto false; the sparse folders as before
+   WITHOUT assets-src/marks/proof/. MY PICK BEYOND THE ORDER, said here and in the mail: the pictures
+   under assets-src/ (png, jpg, webp, mp4) are left out too (no test of my list reads one; public/assets
+   is whole, the la1 pictures with it). Checkout 1:12:13 to 1:12:24 PM at b7ce0bff, status clean. npm ci
+   exit 0 (node_modules a real folder, 214 MB). tsc 0 (1:12:43 to 1:12:59 PM). Two test files of mine
+   (front-band.test.ts, marks.test.ts): 227 passed, 0 failed (to 1:13:41 PM).
+4. 1:14:00 PM: the old clone removed, the fresh one copied to its place (HEAD b7ce0bff, status 0 lines,
+   the file counts equal), the copy in /dev/shm removed 1:15:24 PM.
+   THE THREE FIGURES: 827 MB free before, 17,075 MB after, the new .git 241 MB (2 packs).
+- THE DISK'S STORY: the old .git was 12.3 GB in 2,355 packs (no gc, by rule); the fetch of the lords' join
+  d37d88cc by its sha wrote a pack of 465 MB and its checkout about 350 MB.
+- A WRONG OF MINE, CURED: at 12:52 PM, making room, I removed out/phase0 and out/psnr, which are files of
+  the repo; restored from the head at 12:57 PM, status clean after. Nothing was committed between.
+- The fresh clone tracks one branch; another head is fetched by its full sha when it must be merged, and a
+  file of another head is read by gh api with no pack (the lead's 12:32 PM).
+
+### MARKS 69 (taken 1:12 PM)
+- `agent/world-marks-beam-plain` a9b6bdc1c318f1de2c4740cd1acd23741a8ddc1d: my child of the lords' join
+  d37d88cc, in which the three sentences of sweep-beam-wired.test.ts are plain and green. TAKEN by the lead
+  at 1:12 PM for the join of the lords builder for the round after T53. Its one red (writers-named) is the
+  contract builder's line, by the lead's word. The pictures of la1 were on the disk then: none skipped.
+  Its counts are in my mail of MARKS 69; they were not copied into this file before the old clone went,
+  and I do not type them from memory.
+
+### Words given to other seats
+- The contract builder (1:13, 1:17 PM): his typed `WorldItem.path` broke tsc at my dust.test.ts l.72 and
+  trail.test.ts l.94; he renamed his to `boltPath` (1a9e8d1228b3ef900d915cc3861203cbecbe1b04). My YES on
+  his shape for a later typed `path` (`readonly { readonly x: number; readonly y: number }[] | undefined`,
+  nearest first), with the sentence: row `warning`, look `trail`: the places the Runner will stand on, in
+  L, nearest first; absent or fewer than two: nothing laid. A SLIP OF MINE: that mail was stamped 1:19 PM
+  without reading the clock; it went at about 1:18 PM.
+- The tools builder (1:34 PM), on `over` in tools/mark-floor.mjs --check: YES to his three points; the
+  sha to name is 53f92b12 (the file's blob 82bf1920 is the same at 045f06f6, 53f92b12 and here, MEASURED);
+  a path or a list; I add the first row with `over` after his has a sha; readThroughOf THROWS on stills of
+  two sizes (l.59 to l.61), which his check should turn into the row's fault.
+
+
 ## MARKS 68: THE PRINT OF A BEAM'S FAN (sweep.beam), OVER THE CONTRACT'S 6b6c6664, FOR T54 (Dec 6, 2026; written 12:42 PM MT, clock read)
 
 Branch `agent/world-marks-vane`. Under it: MARKS 67 53f92b12b37a737718528bb884295e61abe4da33 and the

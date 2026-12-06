@@ -40,6 +40,10 @@ import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
 import { sparkCard } from './spark-lay';
+import { frontsHanded, frontsOver } from './front-hand';
+import { frontCardOf } from './front-lay';
+import type { FrontWhich } from './front-lay';
+import { ticksAtRate } from '../../../sim/contract/index';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -92,6 +96,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
+  // The front of a kept mark by hand (dev/front-hand.ts): asked of the lay `front` alone, and not with `word` false.
+  frontsOver(asked.lay === 'front' && asked.word !== false ? state : null);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -194,6 +200,14 @@ const packDev = {
   sparkCard(): { name: string; radius: number; hz: number; delay: number; strike: number } {
     const card = sparkCard();
     return { name: card.name, radius: card.radiusL, hz: card.hz, delay: card.delayTicks, strike: card.strikeTicks };
+  },
+  /** How many live marks the page handed the painter with a front beside them since it began (dev/front-hand.ts). */
+  frontsHanded,
+  /** Of the lay `front` (dev/front-lay.ts): the card's name, whether it lies about a middle, its reach in L, the rules' ticks in a second, and how many its tell and its strike last. */
+  frontCard(which: FrontWhich): { name: string; round: boolean; reach: number; hz: number; tell: number; strike: number } {
+    const hz = settingNumber('sim_step_hz');
+    const card = frontCardOf(which);
+    return { name: card.name, round: card.round, reach: card.reach, hz, tell: Math.max(1, ticksAtRate(card.tellS, hz)), strike: Math.max(1, ticksAtRate(card.strikeS, hz)) };
   },
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,

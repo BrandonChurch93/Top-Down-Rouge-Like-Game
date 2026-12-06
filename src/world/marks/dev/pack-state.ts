@@ -22,6 +22,8 @@ import { backOf, beamLine, headAt, layLord, laySweep, sweepCardOf } from './swee
 import type { SweepWhich } from './sweep-lay';
 import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
+import { frontCardOf, layFront } from './front-lay';
+import type { FrontWhich } from './front-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -93,7 +95,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'front';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -246,6 +248,17 @@ export interface Asked {
    */
   end?: boolean;
   wired?: boolean;
+  /**
+   * Of the lay `front` alone (dev/front-lay.ts: one card of a lord whose mark is kept whole while its front
+   * travels inside it, G1, A2, A3 or B2, with nothing else of danger; `marks` 'tell' at the `share` of its
+   * tell run, or 'live': its strike with `spent` of the strike's time run). A fan (G1, A2) lies as the lay
+   * `sweep` lays one: its point up the aim from the rider, who stands inside it; `lord` true, the land's
+   * lord stands with his front foot at the point. A card about a middle (A3, B2) lies with its middle in the
+   * window's middle and the rider where the card's own answer puts him, down the window's long side.
+   * Read by the page and not the state (dev/front-hand.ts): with `word` false a live mark is handed as the
+   * scene under this page hands it (whole, live, no part); else with the front that hurts beside it.
+   */
+  front?: FrontWhich;
 }
 
 /**
@@ -561,6 +574,33 @@ export function packState(asked: Asked, aspect: number): PackState {
     const point = { x: apex.x - u.x * back, y: apex.y - u.y * back };
     const end = (a: number): { x: number; y: number } => ({ x: point.x + Math.cos(a) * (card.reach + back), y: point.y + Math.sin(a) * (card.reach + back) });
     return { state, tick, at: [point, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
+  } else if (asked.lay === 'front') {
+    const card = frontCardOf(asked.front ?? 'G1');
+    const tall = v.w < v.h;
+    const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
+    const ask = { tick, live: asked.marks === 'live', share: asked.share ?? 0, spent: asked.spent ?? 0 };
+    if (card.round) {
+      // The rider stays where the fixture put him; the middle lies up the window's long side from him, and
+      // the window looks at it. A path's gap (B2) lies toward the rider: he stands in it.
+      const aim = tall ? Math.PI / 2 : 0;
+      const u = { x: Math.cos(aim), y: Math.sin(aim) };
+      const middle = { x: rider.x - u.x * card.stand, y: rider.y - u.y * card.stand };
+      state.view.x = middle.x;
+      state.view.y = middle.y;
+      if (asked.marks !== 'none') layFront(state, card, { at: middle, aim, ...ask });
+      // The middle, the rider's place, then the far end of the card's reach down the long side and across it.
+      return { state, tick, at: [middle, rider, { x: middle.x + u.x * card.reach, y: middle.y + u.y * card.reach }, { x: middle.x - u.y * card.reach, y: middle.y + u.x * card.reach }] };
+    }
+    // A fan: as the lay `sweep` lays one, by that lay's own shares.
+    const aim = sweepAim(0, tall);
+    const u = { x: Math.cos(aim), y: Math.sin(aim) };
+    const apex = { x: rider.x - u.x * card.reach * SWEEP_LAY.rider + u.y * card.reach * SWEEP_LAY.aside, y: rider.y - u.y * card.reach * SWEEP_LAY.rider - u.x * card.reach * SWEEP_LAY.aside };
+    state.view.x = apex.x + u.x * card.reach * SWEEP_LAY.look;
+    state.view.y = apex.y + u.y * card.reach * SWEEP_LAY.look;
+    if (asked.marks !== 'none') layFront(state, card, { at: apex, aim, ...ask });
+    if (asked.lord === true) layLord(state, data, apex, aim);
+    // The point, the rider's place, then the far end of the fan's middle line.
+    return { state, tick, at: [apex, rider, { x: apex.x + u.x * card.reach, y: apex.y + u.y * card.reach }] };
   } else if (asked.lay === 'spark') {
     const card = sparkCard();
     const mid = asked.place ?? { x: 0, y: 0 };
