@@ -74,7 +74,9 @@ interface Part {
   part: string;
   size: { px: number; L: number; pick: string };
   anchor: [number, number];
-  frames: { name: string; file: string }[];
+  /** THE BAKED EDGE (the lead's ruling of Dec 6, 2026, 12:49 AM MT; bake.py): `baked` where each key holds its dark edge and the part names no `edge-` frame. */
+  edge?: string;
+  frames: { name: string; file: string; of?: string[] }[];
   looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[];
 }
 interface Index {
@@ -130,15 +132,26 @@ describe(`the ${B.name}'s keys`, () => {
     const whole = part.frames.filter((f) => !f.file.startsWith('crest/')).map((f) => f.name);
     const keys = whole.filter((n) => !n.startsWith('edge-'));
     expect(keys.slice().sort()).toEqual(Object.keys(index.keys).sort());
+    // THE BAKED EDGE: a part with the word names ONE frame a key, the file bake.py lays of the plain key and its
+    // edge (both still files of the part: derive.py writes them as before); any other part names the pair
+    const baked = part.edge === 'baked';
+    expect(part.edge === undefined || baked, `"edge": ${JSON.stringify(part.edge)}`).toBe(true);
     for (const k of keys) {
-      expect(whole, k).toContain(`edge-${k}`);
+      if (baked) {
+        expect(whole, k).not.toContain(`edge-${k}`);
+        const f = part.frames.find((x) => x.name === k)!;
+        expect([f.file, f.of], k).toEqual([`baked/${k}.png`, [`keys/${k}.png`, `edge/${k}.png`]]);
+        for (const file of f.of!) expect(existsSync(join(PART, file)), file).toBe(true);
+      } else {
+        expect(whole, k).toContain(`edge-${k}`);
+      }
       // THE FLASH of a whole key is a FILE of assets-src/ (derive.py writes flash/ as before) and a frame of NO
       // pack: the draw makes it from the key's own frame (src/world/bodies/flash.ts; the lead's ruling of
       // Dec 4, 2026, 11:12 PM MT; flash-out.test.ts holds the packs to it, flash-made.test.ts the file to the rule)
       expect(whole, k).not.toContain(`flash-${k}`);
       expect(existsSync(join(PART, 'flash', `${k}.png`)), `flash/${k}.png`).toBe(true);
     }
-    expect(whole).toHaveLength(keys.length * 2);
+    expect(whole).toHaveLength(keys.length * (baked ? 1 : 2));
     if (B.of === '') expect(names).toHaveLength(whole.length);
   });
 

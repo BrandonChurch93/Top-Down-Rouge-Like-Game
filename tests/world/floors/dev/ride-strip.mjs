@@ -66,6 +66,8 @@ const RIDE = ([sx, sy, untilS, grid, hz]) => {
   return {
     end, tick: s.clock.tick, clockS: s.clock.tick / hz, hp: s.rider.hp, enemies: s.enemies.length, overlay: s.run.overlay === null ? null : s.run.overlay.kind,
     rider: { x: s.rider.pos.x, y: s.rider.pos.y }, view: { x: s.view.x, y: s.view.y, w: s.view.w, h: s.view.h, zoom: s.view.zoom }, bounds: { ...s.field.bounds },
+    // where each body stands, as the rules hold it (STATED, as the rest): for a proof that seeks the bodies over a thing of the floor
+    bodies: s.enemies.map((e) => [e.pos.x, e.pos.y]),
   };
 };
 

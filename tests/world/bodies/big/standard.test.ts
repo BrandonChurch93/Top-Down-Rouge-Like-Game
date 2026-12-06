@@ -209,7 +209,8 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     expect(layItem({ stand: { how: 'lie', since: 0 } }, 40 * quick)).toEqual(down(0));
     expect(layItem({ state: 'lie', stateSince: 0 }, 40 * quick)).toEqual(layItem({}, 40 * quick));
     expect(layItem({ stand: { how: 'planted', since: 0 } }, 40)).toEqual(layItem({}, 40));
-    expect(layItem({ stand: { how: 'held', since: 0 } }, 40)).toEqual(layItem({}, 40));
+    // in his hands it is his to lay (src/world/bodies/big/carried.ts): the part lays nothing by its own word
+    expect(layItem({ stand: { how: 'held', since: 0 } }, 40)).toEqual([]);
   });
 
   it('lies in the painted toppled key where the item says `lie` and no more: no shadow under a thing that lies, the key and its edge on the pole\'s foot', () => {
@@ -222,8 +223,9 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     expect(down(7 * body.hold + 3)).toEqual(down(0));
     // every key it shows is a file of the part
     for (const key of ['lie-1']) expect(existsSync(join(ROOT, 'assets-src', P, 'keys', `${key}.png`)), key).toBe(true);
-    // held up, planted, or a word it does not know: as it stands today
-    for (const state of ['held', 'stand', 'planted', '']) expect(lay({ state, stateSince: 5 }, 40), state).toEqual(lay({}, 40));
+    // planted, or a word it does not know: as it stands with no word; held up: nothing, he lays it (./carried.test.ts)
+    for (const state of ['stand', 'planted', '']) expect(lay({ state, stateSince: 5 }, 40), state).toEqual(lay({}, 40));
+    expect(lay({ state: 'held', stateSince: 5 }, 40)).toEqual([]);
   });
 
   it('tips over about its foot toward the side it faces from the tick the item says it fell, through the time of a flinch; then it lies, the skull bouncing once', () => {

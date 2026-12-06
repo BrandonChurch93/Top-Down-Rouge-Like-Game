@@ -56,6 +56,8 @@ from PIL import Image, ImageFont
 from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import ribbon  # noqa: E402  (this folder's: the tall chest ribbon, KIT 71)
 SRC = HERE.parent
 ROOT = SRC.parents[1]
 WORDS = HERE / 'words.json'
@@ -445,6 +447,8 @@ def main():
         if one['name'][:3] != two['name'][:3] or [one['kind'][0], one['kind'][2]] != [two['kind'][0], two['kind'][2]]: faults.append(f'{name}: its rooms have not the sides and the head of {of}\'s')
         bind = binds.get(name)
         if bind is not None and bind.get('caps') != base['caps']: faults.append(f'{name}: binds.json says its caps are {bind.get("caps")}, and {of}\'s are {base["caps"]}')
+    # KIT 71: the tall chest ribbon (ribbon.py, ribbon.json), made of the kept ribbon's own px by pieces moved and cut.
+    made += ribbon.main(check, faults, binds)
     for f in faults: print(f'tall: FAULT {f}')
     print(f'tall: {made} {"checked" if check else "made"}, {len(faults)} faults')
     sys.exit(1 if faults else 0)

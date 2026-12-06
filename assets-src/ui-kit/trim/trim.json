@@ -1595,11 +1595,11 @@
         ],
         [
           1315,
-          1264
+          632
         ],
         [
           1439,
-          1384
+          752
         ]
       ],
       "y": [
@@ -1613,17 +1613,18 @@
         ],
         [
           821,
-          789
+          608
         ],
         [
           917,
-          882
+          701
         ]
       ],
       "size": [
-        1384,
-        882
+        752,
+        701
       ],
+      "short": 512,
       "rows": {
         "panel.frame": {
           "slice": {
@@ -1639,13 +1640,13 @@
             46
           ],
           "run": [
-            1144,
-            693
+            512,
+            512
           ]
         }
       },
       "file": "trim/panel.frame.webp",
-      "sha256": "91821834795410a394ae7a585a4690f917fbd474d8ad0eb4c4dbba47a47ddebb"
+      "sha256": "6daa3abf3580953704f6b394b3184d55deb83a069fd172bd443bc394f2dede2a"
     },
     "kit/pips.diamond.empty.png": {
       "of": "assets-src/ui-kit/original/redraw/pips.diamond.empty.png",
