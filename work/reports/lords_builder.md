@@ -3,6 +3,197 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 59, FOR T53: F1's cure (the word cone), and THE LIST of the nine cards and B4's line
+
+Written 10:13 AM MT, Dec 6 (clock read). The lead's order of 9:34 AM MT. Over b201e94b (LORD 58); main is
+fe55e8f6 still, T52's second head ccf2bd12 is on the lead's trial and is not merged here. IT RIDES NO ROUND
+before the lead's word on R-SWEEP-3.
+
+- THE CURE (e58657db7e48861c59b0cd929d23718d23229fc2), src/sim/boss/lords/sovereign.ts alone: Boreal Sweep's
+  tell prints the whole fan as laid at the lock, from the tell's first tick, under the word 'cone'; the
+  strike rewrites Hazard.shape (the beam that hurts) and never the mark. beam-mark.test.ts: 6 of 7 red
+  before, 7 of 7 green after, MEASURED.
+  PICK 1 (game-plan/ENEMIES-lords.md l.32 "Cone marks V1/V5/W2/F1 ..."; the lead's yes of 9:34 AM MT): the
+  word 'cone' until R-SWEEP-3 is ruled. To undo: the one line of the mark in borealSweep's tell.
+- THE MEASURE (50239250f001c167c6ffdc79b9c13449d2647660), tests/sim/boss/lords/live-shape.measure.test.ts:
+  beside the rules' side it now asks the scene's own list (SceneModel, read and not written) on every tick
+  of the same rides and prints a line "LORD LIVE SEEN" a part. It runs only when asked
+  (LORD_LIVE_SHAPE=all) and holds no rule: ITS FIGURES ARE OF MY OWN PROBE, held by no test, so STATED by
+  the lead's rule; run twice, 8 passed each, 59 + 35 lines equal both times. Of the old 59 lines one moved:
+  F1 "prints no mark ... MISSILE on 637 of 637 live ticks" is now "prints cone ... read live as ground".
+
+MEASURED, each alone (I read source files of my own folder while the rides ran, no other job):
+- tsc --noEmit: exit 0 (on 50239250's tree).
+- my folders and the quick list on 50239250, 9:56 to 9:58 AM: 90 files passed, 1 skipped (the measure,
+  unasked), 1378 passed, 0 failed, 19 skipped, 131.36 s.
+- the four whole rides on e58657db, 9:38 to 9:51 AM: 63 passed, 0 failed, 14 skipped, 771.10 s; 84 of 84
+  lines equal to the joined head 797e7172's: no ride of mine moved a step or an end.
+- the readers of a mark on 50239250, 9:59 to 10:13 AM: 338 files, 3416 passed, 0 failed, 37 skipped, 4
+  todo, 807.34 s.
+- npm run build on e58657db: exit 0, dist 3785 files, 145592348 bytes (src is the same tree in 50239250:
+  the commit over it moves one test file).
+NOT RUN: the whole npm test; no picture filmed, no pixel read. UNKNOWN: which stored or judged rides of
+other seats reach the Winter Sovereign's fight (the hazard there now carries a mark: state moves in land
+5's fight wherever F1 is played; my four rides' lines did not move).
+
+### THE LIST: the nine cards (no build on any; W2 untouched)
+
+What is read: the scene's LIST (model.ts: every hazard not spent that is ground is listed as the kind
+`hazard`, from its printed footprint where it carries one, else from the shape that hurts). "A mark" below
+means: the list holds a ground mark under the hazard's own id, form live, lying exactly on the shape that
+hurts. FOR ALL NINE, on every live tick of every ride: a ground mark on the shape that hurts; a missile on
+0; nothing on 0; the hurt inside the shape the card was told with. So by the lead's test (a hurt from a
+place where nothing at all is drawn) NONE OF THE NINE IS A FAULT AS F1 WAS, at the list. What a painter
+lays for such an item is not read (UNKNOWN: no pixels); body and effect pictures over it are not read.
+
+| card | where the hurt stands on a live tick (my folder's code) | the list there | live ticks | told shape still listed |
+|---|---|---|---|---|
+| W2 Crooked Axe (untouched) | the part of the fan the blade has crossed, from its entry edge; the whole fan on the last tick | a mark, sector.Hit | 189 of 189 | 9 of 189 (each strike's last tick) |
+| B2 Bog Gates | a wall as deep as wide_L of the gapped ring, its inner edge running from the outer radius in | a mark, sector.Heavy | 755 of 755 | 0 |
+| B5 The Toll Returns | a band deep_L deep out from the seal to the reach, then back in; in the drop between, the whole told mark stands again (phase tell) | a mark, sector.Crushing | 552 of 552 | 0 |
+| F6 Avalanche Gate | a front in each of the two banks, from the outer radius to the inner | a mark, sector.Heavy | 973 of 973 | 0 |
+| A2 Iron Thurible | a wedge from his foot to the fan's reach, crossing the fan edge to edge | a mark, sector.Heavy | 384 of 384 | 0 |
+| A3 Bellows Close | a front closing the outer ring, then one closing the inner; the ring not yet live stands told whole | a mark, ring.Heavy | 300 of 300 outer, 270 of 270 inner | 0 |
+| A7 Last Draught | a front running each funnel inward, the first, then the second (which stands told whole till then) | a mark, sector.Crushing | 607 of 607, 561 of 561 | 0 |
+| G1 Thorn Courtesy | a band deep_L deep running from her foot out to the fan's reach, the fan's whole width | a mark, sector.Hit | 612 of 612 | 0 |
+| G8 Last Court | a front running each sector outward from the refuge, the first, then the second (told whole till then) | a mark, sector.Crushing | 472 of 472, 450 of 450 | 0 |
+
+THE OTHER THING THE LIST SHOWS (no fault by the lead's test, a question of the plan): for the eight that
+are not W2, from the strike's first tick the told footprint is no longer listed at all: only the front is.
+The floor AHEAD of the front, where the hurt will come, carries nothing on the list through the strike
+(for W2: the fan ahead of the blade). The plan: l.28 "Mark the world-space footprint that the active area
+will traverse"; l.31 "Marks that outlast the wind-up remain as an active outline until the last damaging
+frame"; l.32 names their moving parts ("moving indicators for ... B2/B5/F6/F7/A3 (FX6-8)", "moving fill
+for V3/A7/R3", "A2/G1/G8/R6/R8, use a crescent").
+
+In part, same lines of the measure (not of the nine, no build): A6's sweep (510 of 510 a mark on the hurt,
+told shape 0), R6 part first (436 of 436, told 16). W6 and A1 move only in a part that prints its own lane
+(fissure, lane); their parts with no mark gave no line: the shape did not move and the list held a ground
+mark on every live tick.
+
+### B4 Undertow Mooring's moving mark: one line
+
+NOT ITS PREVIEW AND NOT A TRACKING MARK: its printed box (stampede) is not the first printed on 1561 live
+ticks and on 0 ticks of the tell; on 1561 of 1561 of them it holds the first printed box whole, along the
+same line and no narrower; at the most 15.74 percent wider. It is the piece's own rectangle grown to hold
+the front while that piece carries it (baron.ts, printOf: "the paint at no time shows less than what
+hurts"; printLane sets no `preview`); pieces ahead of the front stand as told. No fault by l.28; whether
+the edge that swells by up to that share reads well is a look, not filmed.
+
+QUESTION, with my pick: the told footprint that leaves the list in the strike (the eight, and W2 when its
+card is ruled). MY PICK: no build now; when R-SWEEP-3 is ruled, the same cure as F1 and V1 (the mark keeps
+the whole told footprint to the last live tick, Hazard.shape stays the front), each card red first, and the
+word for a front that travels inside a kept mark asked of the contract builder, since with a printed mark
+the list shows the mark's shape and no longer the front.
+
+## LORD 58, FOR T53, THE RED BEFORE THE CURE: the Boreal Sweep's live beam is read as a missile
+
+Written 9:34 AM MT, Dec 6 (clock read). Over my T52 cut b3375da730e3eeb0698d3b05a40c12956b892d22 (main is
+fe55e8f6 still; T52's joined head trial/t52 797e7172 is not main yet). The lead's rulings of 8:41 and 8:56
+AM MT ("the red that needs no word (through tell and strike that hazard carries a mark, and its shape does
+not move through the strike), in tests/sim/boss/lords alone; the sweep of the other lords' cards that turn a
+laid fan into another shape, listed in the red's mail"); the marks painter's finding of 7:25 AM MT.
+
+ON T52's JOINED HEAD first (797e71729274bd59c1f731250efa93e05b2f2d06, tree
+810cb2678973854ca7ef8126934790d49d2be636), MEASURED, each alone, mailed at 9:14 and 9:28 AM MT: tsc 0; my
+folders and the quick list, 8:58 to 9:00 AM: 89 files, 1371 passed, 0 failed, 11 skipped, 137.72 s; the four
+whole rides, 9:00 to 9:13 AM: 63 passed, 0 failed, 14 skipped, 789.96 s, all four clear, 84 of 84 lines equal
+to 2f2c7799's (no ride of mine moved); the readers of a mark, 9:14 to 9:28 AM: 347 files, 3629 passed, 0
+failed, 41 skipped, 4 todo, 860.70 s. NOT RUN there: the whole npm test; the build.
+
+- THE RED (1eb7b0280bb955302ed358f24164adc27a340517): tests/sim/boss/lords/beam-mark.test.ts, 7 tests, 6
+  red, 1 green, MEASURED. The plan: game-plan/ENEMIES-lords.md l.387 (the Tell's cone), l.389 ("sweeps the
+  marked angle ...; only the beam hurts"), l.392 ("Leave the marked fan"), l.31 ("Every card marks its exact
+  reachable danger"), l.28 ("Marks never track after lock").
+  RED: at the lock the hazard carries a mark of a danger family (undefined); the mark's shape is the whole
+  fan as laid at the lock (undefined); the mark is from the tell's first tick (undefined); through the tell
+  it stands unmoved (no mark on 99 of 99 ticks); through the strike it stands unmoved (no mark on 45 of 45
+  ticks); on no live tick is the hazard a capsule spent by its first hit that prints nothing (it is on 45 of
+  45).
+  GREEN before the cure: on every live tick Hazard.shape is the beam, a capsule, rewritten tick by tick.
+  NO WORD is held: the test asks a word of DANGER_MARK_KINDS, not which.
+- THE SWEEP, MEASURED (a6918fe73ce9220ea81f3dc6853d36fe0de1af05:
+  tests/sim/boss/lords/live-shape.measure.test.ts, a measure that holds no rule and runs only when asked:
+  LORD_LIVE_SHAPE=all; unasked its 8 lands are 8 skipped tests). Every lord on the real loop, three rides a
+  lord with the close rider's hands at one, two and four times V1's reach, each phase's loop four times; 8
+  passed, about 15 s; ridden twice, the 59 lines equal. Of 55 rows of cards seen:
+  READ AS A MISSILE: F1 Boreal Sweep ALONE (637 of 637 live ticks, 15 hazards).
+  THE SHAPE MOVES IN THE STRIKE AND NOTHING IS PRINTED (read as ground by the moving part alone, the told
+  shape gone from the ground): W2 Crooked Axe, B2 Bog Gates, B5 The Toll Returns, F6 Avalanche Gate, A2 Iron
+  Thurible, A3 Bellows Close (a ring), A7 Last Draught, G1 Thorn Courtesy, G8 Last Court; and in part (a card
+  of more than one hazard, the row does not say which of them moves): W6 Crown in the Oak (fissure and no
+  mark), A1 Furnace Lance (lane and no mark), A6 Hung Chain, R6 First Light (cone and no mark).
+  A MARK THAT MOVES: B4 Undertow Mooring (prints stampede). Not read further: UNKNOWN whether by its
+  preview's key or a fault.
+  No danger hazard seen (a neutral card, or not played): V6, W4, F3, G4.
+  THE LINES WHOLE:
+  land 1 Castellan Vane, V1 (Gate Sweep): told sector; hurts sector; its shape moves in the strike YES; prints sweep; once true; read live as ground; 8 hazards
+  land 1 Castellan Vane, V2 (Gate Thrust): told capsule; hurts capsule; its shape moves in the strike YES; prints lane; once true; read live as ground; 60 hazards
+  land 1 Castellan Vane, V3 (Pike Wall): told capsule; hurts capsule; its shape moves in the strike no; prints teeth; once true; read live as ground; 30 hazards
+  land 1 Castellan Vane, V4 (Last Gate): told capsule; hurts capsule; its shape moves in the strike YES; prints lane; once true; read live as ground; 12 hazards
+  land 1 Castellan Vane, V5 (Banner Reversal): told sector; hurts sector; its shape moves in the strike YES; prints sweep.against; once true; read live as ground; 5 hazards
+  land 1 Castellan Vane, cards with no danger hazard seen (NOT PLAYED, or a card that lays none): V6
+  land 2 The Horned Warden, W1 (Antler Rush): told capsule; hurts capsule; its shape moves in the strike YES; prints lane; once true; read live as ground; 135 hazards
+  land 2 The Horned Warden, W2 (Crooked Axe): told sector; hurts sector; its shape moves in the strike YES; prints no mark; once true; read live as ground; 9 hazards
+  land 2 The Horned Warden, W3 (Root Snare): told circle; hurts circle; its shape moves in the strike no; prints no mark; once true; read live as ground; 12 hazards
+  land 2 The Horned Warden, W5 (Cut Down the Trail): told capsule; hurts capsule; its shape moves in the strike YES; prints boltLine; once true; read live as ground; 24 hazards
+  land 2 The Horned Warden, W6 (Crown in the Oak): told capsule+circle; hurts capsule+circle; its shape moves in the strike YES; prints fissure+no mark; once true; read live as ground; 36 hazards
+  land 2 The Horned Warden, cards with no danger hazard seen (NOT PLAYED, or a card that lays none): W4
+  land 3 The Drowned Baron, B1 (Anchor Fall): told circle; hurts circle; its shape moves in the strike no; prints no mark; once true; read live as ground; 17 hazards
+  land 3 The Drowned Baron, B2 (Bog Gates): told sector; hurts sector; its shape moves in the strike YES; prints no mark; once true; read live as ground; 12 hazards
+  land 3 The Drowned Baron, B3 (Mire Breath): told circle; hurts circle; its shape moves in the strike no; prints no mark; once true; read live as ground; 71 hazards
+  land 3 The Drowned Baron, B4 (Undertow Mooring): told capsule; hurts capsule; its shape moves in the strike YES; prints stampede (THE MARK MOVES); once true; read live as ground; 240 hazards
+  land 3 The Drowned Baron, B5 (The Toll Returns): told sector; hurts sector; its shape moves in the strike YES; prints no mark; once true; read live as ground; 12 hazards
+  land 3 The Drowned Baron, B6 (Empty Basin): told capsule; hurts capsule; its shape moves in the strike no; prints boltLine; once true; read live as ground; 45 hazards
+  land 3 The Drowned Baron, cards with no danger hazard seen (NOT PLAYED, or a card that lays none): none
+  land 4 Pharaoh of Dust, D1 (Twin Pillar Sight): told capsule; hurts capsule; its shape moves in the strike no; prints boltLine; once true; read live as ground; 52 hazards
+  land 4 Pharaoh of Dust, D2 (Sandstorm Wall): told capsule; hurts capsule; its shape moves in the strike YES; prints stampede; once true; read live as ground; 12 hazards
+  land 4 Pharaoh of Dust, D3 (Beneath the Crown): told circle; hurts circle; its shape moves in the strike no; prints no mark; once true; read live as ground; 15 hazards
+  land 4 Pharaoh of Dust, D4 (Sarcophagus Mouth): told circle; hurts circle; its shape moves in the strike no; prints no mark; once true; read live as ground; 36 hazards
+  land 4 Pharaoh of Dust, D5 (Crossed Horizons): told capsule; hurts capsule; its shape moves in the strike no; prints boltLine; once true; read live as ground; 30 hazards
+  land 4 Pharaoh of Dust, D6 (The Two Sand Glasses): told circle; hurts circle; its shape moves in the strike no; prints no mark; once true; read live as ground; 33 hazards
+  land 4 Pharaoh of Dust, D7 (Pillars of the Last Door): told capsule; hurts capsule; its shape moves in the strike no; prints boltLine; once true; read live as ground; 42 hazards
+  land 4 Pharaoh of Dust, cards with no danger hazard seen (NOT PLAYED, or a card that lays none): none
+  land 5 The Winter Sovereign, F1 (Boreal Sweep): told sector; hurts capsule; its shape moves in the strike YES; prints no mark; once true; read live as MISSILE on 637 of 637 live ticks; 15 hazards
+  land 5 The Winter Sovereign, F2 (Needles in the Snow): told circle; hurts circle; its shape moves in the strike no; prints no mark; once true; read live as ground; 85 hazards
+  land 5 The Winter Sovereign, F4 (Low Diamonds): told capsule; hurts capsule; its shape moves in the strike YES; prints lane; once true; read live as ground; 72 hazards
+  land 5 The Winter Sovereign, F5 (Glass Faults): told capsule; hurts capsule; its shape moves in the strike no; prints boltLine; once true; read live as ground; 30 hazards
+  land 5 The Winter Sovereign, F6 (Avalanche Gate): told sector; hurts sector; its shape moves in the strike YES; prints no mark; once true; read live as ground; 24 hazards
+  land 5 The Winter Sovereign, F7 (Crown of Rime): told sector; hurts sector; its shape moves in the strike no; prints no mark; once true; read live as ground; 24 hazards
+  land 5 The Winter Sovereign, cards with no danger hazard seen (NOT PLAYED, or a card that lays none): F3
+  land 6 The Ashen Monarch, A1 (Furnace Lance): told capsule+sector; hurts capsule+sector; its shape moves in the strike YES; prints lane+no mark; once true; read live as ground; 30 hazards
+  land 6 The Ashen Monarch, A2 (Iron Thurible): told sector; hurts sector; its shape moves in the strike YES; prints no mark; once true; read live as ground; 16 hazards
+  land 6 The Ashen Monarch, A3 (Bellows Close): told ring; hurts ring; its shape moves in the strike YES; prints no mark; once true; read live as ground; 24 hazards
+  land 6 The Ashen Monarch, A4 (Rake the Furnace): told capsule; hurts capsule; its shape moves in the strike YES; prints boltLine; once true; read live as ground; 44 hazards
+  land 6 The Ashen Monarch, A5 (Ember Litany): told circle; hurts circle; its shape moves in the strike no; prints no mark; once true; read live as ground; 49 hazards
+  land 6 The Ashen Monarch, A6 (Hung Chain): told circle+sector; hurts circle+sector; its shape moves in the strike YES; prints no mark; once true; read live as ground; 54 hazards
+  land 6 The Ashen Monarch, A7 (Last Draught): told sector; hurts sector; its shape moves in the strike YES; prints no mark; once true; read live as ground; 24 hazards
+  land 6 The Ashen Monarch, cards with no danger hazard seen (NOT PLAYED, or a card that lays none): none
+  land 7 The Gloaming Queen, G1 (Thorn Courtesy): told sector; hurts sector; its shape moves in the strike YES; prints no mark; once true; read live as ground; 12 hazards
+  land 7 The Gloaming Queen, G2 (Mirror Court): told capsule; hurts capsule; its shape moves in the strike YES; prints boltLine; once true; read live as ground; 24 hazards
+  land 7 The Gloaming Queen, G3 (Bad Ground for Dancing): told sector; hurts sector; its shape moves in the strike no; prints no mark; once true; read live as ground; 36 hazards
+  land 7 The Gloaming Queen, G5 (Kindly Lie): told circle; hurts circle; its shape moves in the strike no; prints no mark; once true; read live as ground; 12 hazards
+  land 7 The Gloaming Queen, G6 (Thorn Through Glass): told capsule; hurts capsule; its shape moves in the strike no; prints boltLine; once true; read live as ground; 12 hazards
+  land 7 The Gloaming Queen, G7 (Silver Footfall): told circle; hurts circle; its shape moves in the strike no; prints no mark; once true; read live as ground; 15 hazards
+  land 7 The Gloaming Queen, G8 (Last Court): told sector; hurts sector; its shape moves in the strike YES; prints no mark; once true; read live as ground; 24 hazards
+  land 7 The Gloaming Queen, cards with no danger hazard seen (NOT PLAYED, or a card that lays none): G4
+  land 8 The Dawn Archon, R1 (Justiciar Point): told capsule; hurts capsule; its shape moves in the strike YES; prints boltLine; once true; read live as ground; 15 hazards
+  land 8 The Dawn Archon, R2 (Divide the Terrace): told capsule; hurts capsule; its shape moves in the strike no; prints boltLine; once true; read live as ground; 96 hazards
+  land 8 The Dawn Archon, R3 (Procession of Blades): told capsule; hurts capsule; its shape moves in the strike YES; prints stampede; once true; read live as ground; 48 hazards
+  land 8 The Dawn Archon, R4 (Marble Sentence): told box; hurts box; its shape moves in the strike no; prints no mark; once true; read live as ground; 60 hazards
+  land 8 The Dawn Archon, R5 (The Three Edicts): told capsule; hurts capsule; its shape moves in the strike no; prints boltLine; once true; read live as ground; 36 hazards
+  land 8 The Dawn Archon, R6 (First Light): told sector; hurts sector; its shape moves in the strike YES; prints cone+no mark; once true; read live as ground; 48 hazards
+  land 8 The Dawn Archon, R7 (Hinge Line): told capsule; hurts capsule; its shape moves in the strike YES; prints boltLine; once true; read live as ground; 36 hazards
+  land 8 The Dawn Archon, R8 (A Terrace Apart): told sector; hurts sector; its shape moves in the strike no; prints no mark; once true; read live as ground; 30 hazards
+  land 8 The Dawn Archon, cards with no danger hazard seen (NOT PLAYED, or a card that lays none): none
+- MEASURED on a6918fe7: tsc --noEmit exit 0; beam-mark.test.ts 6 failed, 1 passed; the measure unasked 8
+  skipped, asked 8 passed. NOT RUN on it: my folders whole, the quick list, the build, the four rides, the
+  whole npm test (a red stands in the folder by design until the cure).
+- THE CURE I BUILD NEXT (my pick, said in the mail): in sovereign.ts alone, F1's tell prints
+  Hazard.mark = { kind, the whole fan as laid, from the tell's first tick } and the strike leaves it. THE
+  WORD until the contract builder's own is ruled: 'cone' (l.32, "Cone marks V1/V5/W2/F1 ... use a crescent";
+  R6 First Light prints it already), one word to change.
+
 ## LORD 57, THE T52 CUT: LORD 54, 55 and 56 as one head over main fe55e8f6 and the contract's 62420992
 
 Written 8:23 AM MT, Dec 6 (clock read). The lead's mail of 7:49 AM MT (the cut of T52 at 8:45 AM MT; one mail
