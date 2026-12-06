@@ -1,5 +1,105 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 4:58 PM MT (clock read). D T55 (for the round after T54): THE SHIELD SHOVE READ; a helper's and an event body's act held by a test
+
+THE HAND-IN is one commit over main d76bc4f5fa369c3bba11f42389b0def180772ee1 (T53 as landed; the branch
+agent/enemies-t55 is made at it, so no merge was needed and none was made; no rebase, no force). It holds
+tests/sim/enemies/act.test.ts and this report, nothing else. No file of src moves. src/data/MANIFEST.json
+does not move. No ride's hash moves and no stored ride is made anew. No file outside my folders is touched.
+It lands alone. THE FIGURES OF ITS MEASURE are in the hand-in mail (the measure is run on the commit that
+holds this entry, so that the handed sha is the measured one).
+
+THE LEAD'S FINDING (4:46 PM MT): "THE SHIELD SHOVE CANNOT BE READ": the Ogre-Knight who helps the Warchief
+(the riders' tape seed 9 of LA1.10 on eea2d7e7, shoves at world ticks 18700 to 18751 and 19438 to 19489)
+stands in one pose through the 0.85 s of the wind-up, no mark on the ground, nothing that grows or counts.
+
+THE READ, each labelled.
+- THE PLAN (STATED, read): ENEMIES-behaviours.md l.168 "No ground mark for a regular (LR467 (1)). The
+  wind-up is the warning, 0.85 s. Sound: plate rasp, low grunt."; l.170 three keys (W1 heels wide, the
+  shield dropped to show the eyes or visor; W2 the upper edge forward, rocked onto the back heel; W3 the chin
+  low behind the shield, the weapon arm hanging); l.36 "the body stays planted for the tell and the aim stays
+  locked from its first frame; no red is added to the body (LR467 (2))"; l.169 the Cone as a mark only "when
+  an elite, a giant, a boss or a lord uses this move". A helper is held to the same: ENEMIES-bosses.md l.110
+  "Helpers use their regular moves and tells, never shorter; a helper acting on its own plain card gets a
+  ground mark only where the regular rule gives one (LR467 (6))"; ENEMIES-lords.md l.31 the same of a lord's.
+  ENEMIES-rosters.md l.61 "Wind-up braces his iron-bound tower shield back tight against his chest while his
+  spiked morningstar hangs low". ENEMIES-animation.md l.46 to l.50: n = max(3, ceil(T/0.35)) keys, the last
+  reached at 0.8 T and held, "the code squash and tilt carry the motion between". So by the plan nothing
+  lies on the ground and nothing counts down: three painted keys, a lean, a sound.
+- THE RULES (mine: src/sim/enemies/index.ts setAct and sendBeat; bodies.ts, CardDef.mark; the contract's
+  types.ts l.682 EnemyAct): the scene is given Enemy.act { state 'tell', since, until = since + the card's
+  tell (51 ticks), card 'Shield Shove, Heavy Shieldbearer', dir locked } and the event attackBeat 'tell'
+  with liveAt; no hazard and no mark in the tell, the sector with the mark kind 'none' at the strike; the
+  contract holds no other pose word. MEASURED for the form regular before this rev (act.test.ts,
+  mark-none.test.ts). For the forms helper and event it was STATED by a scratch probe at 4:53 PM; IT IS
+  MEASURED BY THIS REV (below).
+- THE PICTURE (STATED by reading and by a scratch probe of the painter's own poseAt, not by the game's
+  screen; none of it is my folder): src/scenes/level/model.ts l.3362 to l.3368 copies act to the item for
+  every form; the Ogre-Knight is painted as a helper too (src/world/bodies/index.ts l.46); clip.ts
+  attackPose l.323 plays the wind-up keys 1, 2, 3 from ticks 0, 20.4 and 40.8 of 51, with a lean back that
+  grows to 8 degrees and a sink to about 6 percent (the settings enemy_facing_tilt_deg and
+  enemy_squash_height_share). The three painted keys (assets-src/body-la1-ogre-knight/keys/windup-1..3.png,
+  laid side by side with idle-1 and looked at by me): one stance, the shield a little more tilted and the
+  body a little lower key by key; the shield is not drawn back to the chest as the roster's l.61 says.
+  UNKNOWN to me: whether the lean shows on the capture builder's sheets (I have not seen them).
+- WHOSE: the attack's rules are mine and give what the plan names. The picture is the bodies' painter's
+  (/root/bodies_builder: src/world/bodies/, assets-src/body-la1-ogre-knight). The lead's finding went to him
+  from me at 4:54 PM MT with these lines.
+- THE CURE, as the lead ruled it at 4:55 PM MT: (a) YES, the three wind-up keys painted anew to the roster's
+  words, ordered of the bodies' builder, a sheet first; (b) NO CHANGE BY US: a cue for a regular that is no
+  ground mark and no red is a new rule of LR467, it goes to Brandon as a finding; (c) YES, this rev.
+
+WHAT THIS REV HOLDS: tests/sim/enemies/act.test.ts widened (25 tests, 10 before).
+- The one play of a card is now a function `play(heading, form, row, view)`; the regular's seven cases call
+  it as they stood (the bed on the data's view).
+- NEW, 14 tests: each of the seven cards whose Tell opens "No ground mark", played by the same roster body
+  as a helper and as a body of an event, on a view of 1 by name (not a test of the view): act says tell
+  from the tell's first tick for the card's whole tell with since, until, the card's heading and a bearing
+  of length 1; the strike is live on the tick the tell ends and on none before; then strike, recover,
+  nothing.
+- NEW in every play, the regular's too: one attackBeat 'tell' of the body, on the tick the tell began, of
+  the attack, with liveAt = the tick the strike is live. For a card of the module's own code (Hook, Cut-in,
+  Shield Shove): no hazard of the card lies on the field on any tick of the tell, and the bearing act says
+  on the tell's first tick is the one it says at the strike (l.36).
+- NEW, 1 test: the body of the Shield Shove here is LA1's Ogre-Knight, and the module reads that card for a
+  helper and for a body of an event with `mark` false.
+- GREEN AS BUILT: no rule is broken, so no red-first commit exists. ITS TEETH, shown by two probe edits of
+  src, each put back (git status clean of src after each): (1) bodies.ts, a helper's card read as no
+  regular's (`!elite && form !== 'helper'`): 4 red, the helper's Hook, Cut-in and Shield Shove and the
+  Ogre-Knight's test; (2) index.ts sendBeat, liveAt left off for an event's body: 7 red, every card as an
+  event. MEASURED, the file alone: 25 passed with src as it is.
+- Loops: the play's loop is bounded by the grace and the level's length as before; every time limit is the
+  driver's RIDE_LIMIT_MS (240,000).
+
+PICKS: none new. 188 marks in 24 files of src under my folders, as after row (5) (STATED: counted by git
+grep on this head).
+
+NOT DONE, and what is not mine in it: the picture (the bodies' builder's, ordered by the lead); a test that
+the scene's item carries act for a helper (the scene builder's folder; STATED by reading only). The older
+rows stand as in the entry below. Whether a body of the form 'giant' with a behaviour of the module's own
+would lay its mark (l.169 names the giant among the forms that keep it) is UNKNOWN: bodyDef reads every form
+that is no elite as a regular; I found no giant that is spawned through it (the giants are the boss's and
+the elites builder's), and I built nothing on it.
+
+OWED FROM THE LAST STRETCH, said here once.
+- SLIP: my line to the lead of 11:55 AM MT was stamped without a clock read.
+- SLIP: at about 11:59 AM MT a `git grep` of a rev over the whole tree fetched blobs lazily in this partial
+  clone (free disk 3.1 to 2.5 GB). Killed. Not done again: `rg` on the worktree.
+- The machine was paused from about 12:25 PM to 4:46 PM MT (recorded with the platform; said to the lead at
+  about 12:45, 1:45, 2:25 and 4:47 PM). My own measure of 94feaed4 stands for one run alone: own folders at
+  0.75, 12:05:02 to 12:15:03 PM, 209 files, 5,847 passed, 0 failed, 1 skipped (MEASURED). The run at 1.00
+  was caught by the pause and is thrown away; the list and the build of 94feaed4 were never run by me (the
+  elites builder measured them, his mail of 1:28 PM; it rode T53).
+- ROW (5)'s pick (PICK at src/sim/enemies/index.ts spawnChild: ENEMIES-elites.md l.77 "Fodder" read as the
+  health class alone) and the briar snag at a wall were written by the elites builder on agent/elites-briar
+  8520c454 for T54, with an entry on top of this file there. THIS ENTRY WILL MEET HIS at the top of the file
+  when both land: after T54 lands I merge the new main into this branch and set his entry under mine (a
+  merge, no rebase), and measure again.
+- DISK: free space was 2.5 GB at 4:47 PM. I took assets-src/*/proof (films and stills, 2.5 GB) out of my
+  worktree's sparse checkout at 4:54 PM: 5.0 GB free after it. No file of the repo changes by it and nothing
+  of it is in a commit; no test of my folders or of the list reads a proof (STATED by rg; held by the
+  measure of this rev if it is green).
+
 ## Dec 6, 2026, 11:47 AM MT (clock read). D T53: the shots' mouth and way flown; the Sprint bodies of lands 2 to 8; a map's wall cuts a blast, a strip and a ring (O32); the veteran's word; a test of mine made whole for addendum 042 (agent/enemies-t53)
 
 THE HAND-IN is this report alone over the code sha 1ed1a89150e58f476df51c68b452f1dd11fc4f40 (main 7e5612b0, T52 as landed, merged in by ca4eb757, a merge and no rebase). No rebase, no force. src/data/MANIFEST.json does
