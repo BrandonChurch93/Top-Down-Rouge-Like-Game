@@ -84,7 +84,10 @@ describe('the game\'s own build', () => {
   beforeAll(async () => {
     const env = { ...process.env };
     delete env.NODE_ENV;
-    await run(process.execPath, [join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', BUILT, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+    // `--bypass-lock`: vite refuses a build beside a build of the same project ("Found another Vite build process"), and
+    // tests/page/icon.test.ts builds too; with the word this build neither looks for a lock nor leaves one (MEASURED Dec 6,
+    // 12:16 PM MT: that file refused beside this one in one run of the list). Each build has an outDir of its own.
+    await run(process.execPath, [join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'), 'build', '--bypass-lock', '--outDir', BUILT, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
     files = readdirSync(join(BUILT, 'assets')).filter((f) => f.endsWith('.js'));
     for (const file of files) code.set(file, readFileSync(join(BUILT, 'assets', file), 'utf8'));
   }, BUILD_MS);
