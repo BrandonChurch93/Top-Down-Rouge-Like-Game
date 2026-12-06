@@ -1,5 +1,18 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 5, 2026, 6:59 PM MT (clock read 6:58 PM before this was written): THE WHOLE RUN OF VANE CURE 1 51cb4b49, and the pack's memory line; NO TAKE
+
+### THE WHOLE RUN OF VANE CURE 1 51cb4b49d6385294333688f8ef4da952493cbb98 (`agent/vane-head`), MEASURED, alone on this machine (nothing beside it but reads of its own logs), 5:53:09 to 6:56:52 PM MT, in a thrown-away tree after `npm run art`
+- npm test 1378 files, 1370 passed, 8 failed; 22518 tests, 22386 passed, 10 failed, 101 skipped, 15 todo, 6 expected fail; tsc 0; build 0; the plan-values check 0; `git status` after: `public/assets/` and `packs.json` alone (20 lines, none other); free 5.2 GB after it (5.7 GB before).
+- AGAINST 696a8146's RUN: one file and four tests more, all green (`tests/world/rider/vane-cure1.test.ts`, 4 of 4). THE 10 REDS are 696a8146's 10, test for test (the two lists compared by name): 6 the sheets' builder's records, 1 the picture forecast's plan list (the prober's), 3 the bodies' builder's (bodies/keys, the outline judge twice). None new from the cut.
+- ONE RED'S WORDS MOVED WITH THE CUT, the test the same: `tests/doorways/picture-memory.test.ts` M12.8 said of `pipeline/art/LEVELS.tsv` `173849744 bytes there and 176503952 bytes by this ledger's rows`; it now says `173849744 bytes there and 175733904`. The table is the sheets' builder's; its maker is to be run again there, not by me.
+- (c) THE PACK'S MEMORY LINE, MEASURED in the two runs' `npm run art`: 696a8146 `la1: 1930 frames, 26 sheets, 31504418 bytes in files, 176503952 bytes of picture memory once loaded`; 51cb4b49 `la1: 1930 frames, 26 sheets, 31466626 bytes in files, 175733904 bytes of picture memory once loaded`. It fell: 770,048 bytes of picture memory less, 37,792 bytes of files less; the frames and sheets the same count.
+- THE PACKER'S SHEETS, MEASURED in the two art logs: three of LA1's sheets came with another size and hash (`la1-10` 2048x2020 to 2048x2016, `la1-11` 2048x1936 to 2048x1920, `la1-12` 2048x484 to 1024x820); the others' lines are the same. That agrees with my reading of the one level of 255 in the guard's and the strike's stills (frames laid at other places); it does not prove it, the reading stays STATED.
+- (d) MEASURED: `git diff --name-only 696a8146 51cb4b49 -- src` gave 0 lines. No file under `src/` moved, `src/sim` with it.
+- THIS ENTRY rides a child of 51cb4b49 that changes this report alone; the measured sha is 51cb4b49.
+- TAKES: none (Vane 51 made, 37 kept). Working minutes on pictures: 0.
+- Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
 ## Dec 5, 2026, 5:52 PM MT (clock read 5:51:26 PM before this was written): VANE CURE 1, CUT: Phase I's sweep tell cut smaller by code, shown by the game's own stills; the helms' table; NO TAKE
 
 ### VANE CURE 1, `agent/vane-head` (a child of the cure's sheet e5f5abc5, itself a child of KNIGHT T50a 696a8146, which stays untouched and stays the T50 piece)
