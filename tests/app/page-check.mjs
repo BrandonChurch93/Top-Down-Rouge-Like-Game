@@ -740,6 +740,7 @@ try {
         return { riding: g.screen().id, canvas: [c.width, c.height], lay: { ...g.core.layout(), deviceScale: g.core.window().deviceScale }, rest: g.stick() };
       }, { row: MODE, fixed: place.mode });
       let one = null;
+      let half = null;
       if (!rode.fault && rode.riding === 'hud') {
         const across = place.across[rode.lay.family] ?? null;
         const k = rode.lay.scale * rode.lay.deviceScale;
@@ -747,13 +748,32 @@ try {
         // The finger lands three quarters across the stick's zone: not on the stick's place in any family.
         const land = { x: (rode.canvas[0] * 3) / 4, y: (rode.canvas[1] * 9) / 10 };
         const down = await finger('pointerdown', land);
+        const held = await run(async () => { const g = window.game; await g.draw(); return g.stick(); });
         await finger('pointerup', land);
+        const lifted = await run(async () => { const g = window.game; await g.draw(); return g.stick(); });
         const ring = (rode.rest.drawn ?? []).find((c) => c.part === 'line') ?? null;
         one = { family: rode.lay.family, planned, drawn: ring === null ? null : { x: ring.x, y: ring.y }, steersFrom: down.middle ?? null, land };
+        // HALF STRENGTH AT REST (the lead's ruling of Dec 5, 2026, 8:56 PM MT: "in the fixed mode, while NO
+        // finger is down, the whole stick ... is drawn at half the plans strength; from the step a finger lands
+        // it is drawn at the plans strength, and at half again from the step the finger lifts; no easing"). The
+        // plan's strengths are read from its two lines (BALANCE-feel.md l.274, l.275); the rim's is the disc's.
+        const strengths = (s) => Object.fromEntries((s.drawn ?? []).map((c) => [c.part, (c.fill ?? c.line).alpha]));
+        const plan = readFileSync(at('game-plan', 'BALANCE-feel.md'), 'utf8').split('\n');
+        const pct = (starts, re) => { const m = re.exec(plan.find((l) => l.startsWith(starts)) ?? ''); return m === null ? null : Number(m[1]) / 100; };
+        const RING = '- Look of the stick, ring', KNOB = '- Look of the stick, knob';
+        const disc = pct(KNOB, /disc at about (\d+)%/);
+        const planned5 = { inside: pct(RING, /inside black at (\d+)%/), line: pct(RING, /cream line \d+ pt wide at about (\d+)%/), outer: pct(RING, /dark line \d+ pt wide outside it at about (\d+)%/), disc, rim: disc };
+        half = { plan: planned5, rest: strengths(rode.rest), held: strengths(held), lifted: strengths(lifted) };
+        const close = (a, b) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) < 1e-9;
+        half.ok = Object.values(planned5).every((v) => v !== null && v > 0)
+          && Object.entries(planned5).every(([p, v]) => close(half.held[p], v) && close(half.rest[p] + half.rest[p], v) && close(half.lifted[p], half.rest[p]))
+          && Object.keys(half.rest).length === Object.keys(planned5).length;
       }
       const same = (a, b) => a !== null && b !== null && Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6;
       say(one !== null && faults.length === 0 && same(one.drawn, one.planned) && same(one.steersFrom, one.planned) && !same(one.land, one.planned),
         `${n}: stick: fixed, the ring is drawn at rest and the stick steers from one place, the plan's for the family (LR338): ${JSON.stringify(one === null ? { rode } : { ...one, faults }).slice(0, 600)}`);
+      say(half !== null && half.ok === true && faults.length === 0,
+        `${n}: stick: fixed, no finger: the whole stick at half the plan's strength; a finger down: the plan's; lifted: half again: ${JSON.stringify(half === null ? { rode } : { ...half, faults }).slice(0, 600)}`);
     }
     await context.close();
   }

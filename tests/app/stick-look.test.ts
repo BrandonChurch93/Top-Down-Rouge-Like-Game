@@ -29,6 +29,7 @@ interface Look {
   stickCircles(middle: Point, finger: Point | null, reachPx: number, pxPerPt: number): Circle[];
   stickDrawn(now: Now): Circle[];
   stickRest(win: { width: number; height: number; deviceScale: number }, lay: WindowLayout): Point;
+  REST_STRENGTH: number;
 }
 /** The file of the look, asked for by its path so that this test compiles before it stands (red first). */
 const LOOK_FILE = '../../src/app/stick-look';
@@ -184,6 +185,38 @@ describe('the touch stick drawn: when (LR338)', () => {
     const held = stickDrawn({ ...base, mode: FIXED, middle: REST, finger });
     expect([part(held, 'line').x, part(held, 'line').y]).toEqual([REST.x, REST.y]);
     expect([part(held, 'disc').x, part(held, 'disc').y]).toEqual([finger.x, finger.y]);
+  }, READS_FILES_MS);
+
+  // THE FIXED STICK AT REST IS DRAWN AT HALF STRENGTH (the lead's ruling of Dec 5, 2026, 8:56 PM MT, on a sheet of
+  // the fixed stick at rest over a foe: "in the fixed mode, while NO finger is down, the whole stick (ring, its
+  // dark line, the inside, the knob and its rim) is drawn at half the plans strength; from the step a finger
+  // lands it is drawn at the plans strength, and at half again from the step the finger lifts; no easing. The
+  // floating stick is untouched"; "The half is ONE named value in one place of your folder").
+  it('fixed, no finger: every part is drawn at half the plan\'s strength, one named value; with a finger at the plan\'s; lifted, at half again; nothing else of it moves', async () => {
+    const { stickDrawn, stickCircles, REST_STRENGTH } = await look();
+    // Half: two of it make the whole.
+    expect(REST_STRENGTH + REST_STRENGTH).toBe(1);
+    const strength = (c: Circle): number => (c.fill ?? c.line)!.alpha;
+    const plan = stickCircles(REST, null, reach, K);
+    const rest = stickDrawn({ ...base, mode: FIXED });
+    expect(rest.map((c) => c.part)).toEqual(plan.map((c) => c.part));
+    for (const [i, c] of rest.entries()) {
+      expect(strength(c), c.part).toBeCloseTo(strength(plan[i]!) * REST_STRENGTH, NEAR);
+      expect(strength(c), c.part).toBeLessThan(strength(plan[i]!));
+      // Only the strength: the place, the size, the colour and a line's width are the plan's.
+      const bare = (x: Circle): unknown => ({ ...x, fill: x.fill && { ...x.fill, alpha: 0 }, line: x.line && { ...x.line, alpha: 0 } });
+      expect(bare(c), c.part).toEqual(bare(plan[i]!));
+    }
+    // The step a finger lands: the plan's strength, the same picture as the plan's with the knob at the finger.
+    const held = stickDrawn({ ...base, mode: FIXED, middle: REST, finger: REST });
+    expect(held).toEqual(plan);
+    // The step the finger lifts: half again, with no step between.
+    expect(stickDrawn({ ...base, mode: FIXED, middle: null, finger: null })).toEqual(rest);
+  }, READS_FILES_MS);
+
+  it('floating is untouched: with a finger every part is at the plan\'s strength', async () => {
+    const { stickDrawn, stickCircles } = await look();
+    expect(stickDrawn({ ...base, middle: AT, finger: AT })).toEqual(stickCircles(AT, AT, reach, K));
   }, READS_FILES_MS);
 
   it('nothing is drawn while the ride takes no steering, in either mode, finger or none', async () => {
