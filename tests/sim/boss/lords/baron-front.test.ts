@@ -11,3 +11,4 @@ const LAND = 3;
 
 // His order (baron.ts): II: B4, B3, B2. III: B6, B3, B5.
 frontMarkSuite({ name: 'B2 Bog Gates', land: LAND, card: 'B2', phase: 2, word: 'cone.front', prints: (f) => hazards(f) });
+frontMarkSuite({ name: 'B5 The Toll Returns', land: LAND, card: 'B5', phase: 3, word: 'cone.front', prints: (f) => hazards(f) });
