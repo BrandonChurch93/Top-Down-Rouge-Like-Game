@@ -4,7 +4,7 @@
 // Every drawer is a pure function: a share of the schedule (src/app/hand-moment/parts.ts) and the places in
 // window pixels in, a list of added lights out. It reads no clock and no setting.
 import { describe, expect, it, vi } from 'vitest';
-import { LEVEL_UP, levelUpPip, levelUpRays, levelUpRing, levelUpSparks, levelUpSweep, raysLight, ringRadius, sweepShare } from '../../../src/world/effects/levelup';
+import { LEVEL_UP, LEVEL_UP_GLINT, LEVEL_UP_GOLD, LEVEL_UP_PALEST, levelUpPip, levelUpRays, levelUpRing, levelUpSparks, levelUpSweep, raysLight, ringRadius, sweepShare } from '../../../src/world/effects/levelup';
 import type { Lights, PipPlace, RingPlace, WordsPlace } from '../../../src/world/effects/levelup';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
@@ -281,6 +281,22 @@ describe('the sweep of light over the letters (037 rule 11: "one sweep of light 
       expect(levelUpSweep(null, 0, WORDS, word)).toBeNull();
       expect(most(levelUpSweep(null, 1, WORDS, word))).toBeLessThan(most(levelUpSweep(0.5, 1, WORDS, 'on')));
     }
+  });
+});
+
+// THE SWEEP'S OWN COLOUR. MEASURED on the stills of the dev page, Dec 6, 2026 (assets-src/fx-levelup/sweep_sheet.py, the
+// first build): laid in the paint's palest gold the sweep changed a letter's FACE by next to nothing (the face is that
+// gold already) and lit its dark rim instead. A sweep of light over gold letters is a glint: paler than the palest the
+// rest of the paint goes, toward the pennant's bone, and it is the sweep's alone (the ring, the rays, the sparks and
+// the halo keep the ruled palest, "so it stays under the words").
+describe('the sweep\'s glint', () => {
+  const ch = (c: number): number[] => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
+  it('is paler than the palest of the rest of the paint, channel by channel, and no paler than the bone it runs toward', () => {
+    expect(LEVEL_UP.sweep.glint).toBeGreaterThan(LEVEL_UP.palest);
+    expect(LEVEL_UP.sweep.glint).toBeLessThanOrEqual(1);
+    const glint = ch(LEVEL_UP_GLINT), palest = ch(LEVEL_UP_PALEST), gold = ch(LEVEL_UP_GOLD);
+    glint.forEach((v, i) => expect(v).toBeGreaterThan(palest[i]!));
+    palest.forEach((v, i) => expect(v).toBeGreaterThanOrEqual(gold[i]!));
   });
 });
 

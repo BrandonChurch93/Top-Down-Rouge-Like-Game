@@ -12,7 +12,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { LevelUpShowFrame, LevelUpShowLayers } from '../../src/app/level-up-show';
 import { wordsBox } from '../../src/app/hand-moment/stage';
 import { settingNumbers, views } from '../../src/data/index';
-import { LEVEL_UP_GOLD, LEVEL_UP_PALEST, levelUpPip, levelUpRays, levelUpRing, levelUpSparks, levelUpSweep, raysLight, sweepShare } from '../../src/world/effects/levelup';
+import { LEVEL_UP_GLINT, LEVEL_UP_GOLD, LEVEL_UP_PALEST, levelUpPip, levelUpRays, levelUpRing, levelUpSparks, levelUpSweep, raysLight, sweepShare } from '../../src/world/effects/levelup';
 import type { Lights } from '../../src/world/effects/levelup';
 
 // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none (as tests/ui/paint-clip.test.ts).
@@ -82,6 +82,8 @@ describe('the picture the lights are drawn with', () => {
   it('is four dots: no light and the whole light, of the kit\'s gold and of the palest the paint goes, each colour times its light', () => {
     const ch = (c: number): number[] => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
     expect([...lightBytes()]).toEqual([0, 0, 0, 0, ...ch(LEVEL_UP_GOLD), 255, 0, 0, 0, 0, ...ch(LEVEL_UP_PALEST), 255]);
+    // the sweep's own picture: the same gold, and the glint where the others have the palest
+    expect([...lightBytes('glint')]).toEqual([0, 0, 0, 0, ...ch(LEVEL_UP_GOLD), 255, 0, 0, 0, 0, ...ch(LEVEL_UP_GLINT), 255]);
   });
   it('gives a corner its place in that picture: its strength across from dot\'s middle to dot\'s middle, how pale it is down', () => {
     const l: Lights = { positions: [10, 20, 30, 40, 50, 60], strength: [0, 1, 0.5], pale: [0, 1, 0.25], indices: [0, 1, 2] };
@@ -205,6 +207,10 @@ describe('the Level Up moment\'s paint, laid in the four Containers', () => {
     const first = Object.values(layers).flatMap(meshes);
     expect(first.map((m) => m.label).sort()).toEqual(['pip', 'rays', 'ring', 'sparks', 'sweep']);
     for (const m of first) expect(m.blendMode).toBe('add');
+    // the sweep alone is drawn with the glint's picture; the four others share the one picture of the paint
+    const pictureOf = (label: string) => first.find((m) => m.label === label)!.texture;
+    for (const label of ['rays', 'sparks', 'pip']) expect(pictureOf(label)).toBe(pictureOf('ring'));
+    expect(pictureOf('sweep')).not.toBe(pictureOf('ring'));
     for (let i = 0; i < 5; i++) levelUpShow(layers, frame({ fall: 0.5 + i / 10, parts: { ring: i / 5 } }));
     levelUpShow(layers, null);
     levelUpShow(layers, frame());
