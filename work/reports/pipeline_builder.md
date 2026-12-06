@@ -2,6 +2,178 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 7:35 AM MT: T52 HAND-IN: main fe55e8f6 merged once (round T51 landed), and the rows of addenda 039, 040 and 041, red first. THE DATA SET MOVES.
+
+By the lead's mails of 6:06, 6:26 and 7:14 AM MT, the scene builder's of 6:00 AM and the second screens helper's of 7:06 AM. Two commits over 60447015 on agent/data-views: the merge 74dfcb9f (main fe55e8f662cc799016622cd89effe24964f967b4, tree b992b34f) and the rows.
+
+THE DATA SET: 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57 becomes 87946a4e710b8dd457faaae3e738ef37dc2f3c5774f13075947736c0548b16ee. `src/data/MANIFEST.json` moves. MEASURED by `git diff --numstat -- src/data`: settings.json +25 -0, text.json +2 -0, settings.ts +4 -0, text.ts +2 -0, the two provenance files +44 -0 and +42 -0: additive only, no entry there before changes its shape or kind, no export is renamed. Settings 1,350 (69 from addenda), strings 811 (3 from addenda).
+
+THE ADDENDA OF THIS MERGE, read from the landed main (kit/addenda/039, 040, 041; 040 is the one mended at its line 16):
+- 039, "## The settings": `bar_lift_pose_steps` = 20 (line 11), `bar_lift_ease_steps` = 8 (line 12): two numbers with no unit, read with `settingNumber('bar_lift_pose_steps')` and `settingNumber('bar_lift_ease_steps')` of `src/data/index`. Row 15 of `pipeline/addenda.where.tsv`.
+- 041, "## The settings": `hidden_hazard_marker_share` = 0.33 (line 11), `hidden_hazard_marker_reach_L` = 3.5 L (line 12, the unit in the value: `unitInValue` "L", the number 3.5 by `settingNumber`). Row 16 of the same file. No `sound_` name in any of the three.
+- 040, "## The words": `run.result.damage_total_k` = `{n}K` (line 13), `run.result.damage_total_m` = `{n}M` (line 14), strings of `src/data/text.json`, Room 51/16/1 as the cells write it, source "addendum". Row 3 of `pipeline/addenda-words.where.tsv`. The reader judges no fit (the lead's ruling of 7:14 AM MT).
+
+THE FAULT OF ADDENDUM 040's LINE 16, found before it landed (mailed 7:11 AM MT, mended by the lead at 7:15 AM MT, b63abb2b): MEASURED with `pipeline/lib/wordoverrides.mjs` (`readLengthModel`, `atLongest`, `fitOf`, which is `game-plan/model/check_text.py` line 93): `99.9K` and `99.9M` are strings in capitals by that check (k 0.66), so 51/16, 69/22 and 106/34 each hold 4 characters by the model, and `9,999` (k 0.52) holds at 5. Five characters with the letter need 56 wide at 16, or size 14 at 51 wide. The mended line says so; the fit on real widths is the second screens helper's test.
+
+RED FIRST: on a scratch of trial/t51e at 7:12:42 AM MT (11 failed), and again on the merge of the landed main at 7:32:05 AM MT: `tests/data/bar-lift-and-marker-settings.test.ts` and `tests/data/damage-total-words.test.ts`, 2 files failed, 12 tests failed ("the one row of pipeline/addenda.where.tsv that names addendum 039: expected [] to have a length of 1"); then the three rows, `npm run data`, green.
+
+THE TESTS (no name, word or number of an addendum is typed; each is read from its list, table and rules):
+- `tests/data/bar-lift-and-marker-settings.test.ts`, 7 clauses. 039: the list at the line's writing and the count the addendum says ("Two, both new"); whole counts above nought with no unit, each named by a rule; the addendum's own sentence ("`sim_step_hz` says how many stand in a second: 60 today, so 20 steps ... and 8 steps") against the plan's setting and the list; an ease of more than one step (rule 3). 041: the list; one share above nought and no more than 1 and one length in L whose name ends _L, both in the rule "When it shows."; the reach equal to the fact's start value and no shorter than the farthest paint the fact names (3.155 L, read from the line).
+- `tests/data/damage-total-words.test.ts`, 5 clauses: each row a string of the data from the addendum's file and line, the count the addendum says ("Two rows, new"); one blank and one capital letter with no space, the two letters apart; the longest (the row's own "Longest:") within rule 6's count of characters and the blank within the figures the row says; each key in one rule, and `run.result.damage_dps` (rule 1) a word of the plan; the two counts of characters of line 16 (five with no letter, four with its letter) against the text file's model (its line 30) for each row's Room.
+- `tests/data/addendum-list.ts`: the shared reading of an addendum's list, taken out of `tests/data/level-up-settings.test.ts` (its 6 clauses unchanged and green; the count's word now also reads "both new").
+- `tests/data/addenda-words.test.ts` and `tests/data/addenda-settings.test.ts` hold the new rows as they hold every row, unchanged.
+
+MEASURED on the merge with the rows, nothing beside it on this machine, 7:32 to 7:35 AM MT:
+- `npm run data`: exit 0; node tests 233 passed, 0 failed; settings that differ from the plan plus the overrides: 0.
+- `npm run data:check` 0; `node tools/plan-values.mjs --check` 0; `node src/app/doorways/touch-wordings.mjs --check` 0 ("app-wordings.json is current", K1); `npx tsc --noEmit` 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 75 files, 355 passed, 0 failed, 0 skipped (the red of `tests/data/word-overrides.test.ts` on 60447015 is gone with main).
+- `npm run build`: exit 0; dist/ 3,785 files, 145,593,158 B.
+- Other owners' tests that read the words and the settings, run once to see the new entries harm none: `tests/ui/fit.test.ts`, `tests/ui/fit-measure.test.ts`, `tests/doorways/app-wordings.test.ts`, `tests/sound/plan-budget.test.ts`, `tests/tools`: 32 files, 644 passed, 0 failed, 1 skipped.
+- The whole `npm test`: NOT RUN (the lead's rule of 3:36 AM MT).
+
+ALSO MEASURED this hour, not ordered: trial/t51d 0df73e11 (tree e1da0f32), alone, 7:07 to 7:08 AM MT: data 0 (220 node tests), check 0, plan-values 0, touch 0, tsc 0, 73 files and 343 tests passed.
+
+NOT DONE:
+- `pipeline/DRAWN-OVER-CUT.md` is not made anew on fe55e8f6: it says what it said from ebe45feb (made 6:14 AM MT). UNKNOWN whether a pack moved between ebe45feb and the landing; the file names its tree.
+- No code reads the six new entries yet: the scene builder's two counts (039), the results' binder's two keys (040), and nothing of 041 is built.
+- Older rows, none asked: addendum 022's `censer_smoke_alpha_max_outside_mark` (ruled to wait for R87 and R88), `regular_move_pose_rate_per_s`, lawful lines for 030 to 038.
+
+PICKS: none new.
+
+## Dec 6, 2026, 6:19 AM MT: T52 ROW, THE SUMS FOR THE REGULARS OF THE FIRST 300 S AND THE COMMON EFFECTS: section (e) of pipeline/DRAWN-OVER-CUT.md; and T51's THIRD HEAD ebe45feb GREEN in my folders (src/data/MANIFEST.json does NOT move)
+
+By the lead's mails of 6:06 and 6:07 AM MT. One commit over fc121744 on agent/data-views. Not a hand-in. The data set stays 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57.
+
+T51's THIRD HEAD, origin trial/t51c ebe45feb9a429af5d879d4f8982cd0c675acf792, tree d01f2a86cc81c353ff029bbb73a707a4fc19a144 (read back equal). MEASURED 6:08 to 6:10 AM MT on a detached checkout, nothing else of mine beside: npm run data 0 (pipeline node tests 220 passed, 0 failed; 0 differing settings; the data set as above); npm run data:check 0 (99 files); tools/plan-values.mjs --check 0; src/app/doorways/touch-wordings.mjs --check 0; npx tsc --noEmit 0; npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts: 73 files passed, 0 failed, 0 skipped; 343 tests passed, 0 failed, 0 skipped. Mailed 6:13 AM. The run begun on the second head f009e439 was stopped at the lead's 6:07 word and thrown away. NOT RUN on that head: the whole npm test, the build.
+
+THE FILE: `pipeline/DRAWN-OVER-CUT.md`, made anew 6:14 AM MT from the tree of ebe45feb (sections (a) to (d) say what they said from 586bae19: the same figures), with a section (e), made by
+`node pipeline/drawn-over-cut.mjs --root <tree> --at "<clock>" --first-s 300 --first-kinds "effects" --before <a folder holding main's public/assets/*/pack.json> --before-said "main 06f459f6…"`.
+
+HOW (e) IS READ: who is met, and when, is ASKED OF THE DIRECTOR'S OWN CODE on that tree (loaded by the tree's vite, nothing copied): the rows of the minute plan (`rowsOfLevel`, `minutePlan`), the events at their first second (`EVENT_KINDS`, `ev_<kind>_first_s`, `eventBody` by every outcome of its draw; the Crow Sweep in the stampede's place, `sweepBody`), the gold runner (`goldRunner`, `goldTimesS`). The plan's seconds, no ride: an event may come later than its first second, never sooner. This also answers the two things my 5:52 block left NOT READ: the second a regular first comes, and the gold runner's body (the land's Plunderer by the roster: Camp Looter, from level 6, at 135 s; 180 s in LA1.10).
+
+WHAT IT SAYS (summed by the script; THE DATA BUILDER'S SUMS, no lay; no test holds a figure of the table):
+- THE REGULARS MET IN THE FIRST 300 S: LA1.1 Boar Raider 0 s, Gargoyle Hound 60 s. LA1.2 adds Ogre-Knight 60 s, Brigand Crossbowman 180 s. LA1.3 Siege Sapper 60 s, Battering Rammer 180 s. LA1.4 Warhorn Herald 60 s, Rookery Gargoyle 180 s. From LA1.5 the Crow Sweep's flock 120 s; from LA1.6 the gold runner Camp Looter 135 s and the Crossbowman's tougher picture. A body the plan first sends at 240 s in LA1.3 to 9 comes after the ring of 210 s (marked in the table); each of those is met inside the close view in another level, so the set of parts does not change.
+- THE PARTS CUT (a pack is cut once for all its levels): 11 of the 12 regular parts; the one left is `body-la1-warhorn-herald-tougher` (the Herald is in the first 300 s of level 4 alone).
+- MORE, LEVEL BY LEVEL (the cut regulars the level loads + the common effects 7.3 MB = in all): LA1.1 1.0 + 7.3 = 8.3 MB; LA1.2 4.1 + 7.3 = 11.5; LA1.3 6.4 + 7.3 = 13.7; LA1.4 8.2 + 7.3 = 15.6; LA1.5 8.6 + 7.3 = 15.9; LA1.6 to LA1.10 9.2 + 7.3 = 16.5 MB each.
+- Were only a level's OWN first-300-s regulars cut: LA1.1 1.0, LA1.2 4.1, LA1.3 4.0, LA1.4 3.7, LA1.5 2.6, LA1.6 to 9 3.2, LA1.10 5.1 MB.
+- PART BY PART, MB more: Ogre-Knight 2.4, Battering Rammer 1.8, Warhorn Herald 1.2, Brigand Crossbowman 0.8, its tougher 0.8, Camp Looter 0.7, Rookery Gargoyle 0.6, Gargoyle Hound 0.5, Siege Sapper 0.5, Boar Raider 0.4, the Crow-Swarm 0.3.
+- AGAINST THE LEDGER (quoted in the file from that tree, not summed by me): the peak 298.4 of 300 MB by LA1.10, so 1.6 MB free. LA1.10 with these sums: +16.5 MB. The common effects alone (+7.3) do not fit; the regulars alone (+9.2) do not. What does fit by my sums: the two regulars of level 1's first 300 s, Boar Raider + Gargoyle Hound, met by 120 s in every one of the ten levels: +1.0 MB (LA1.1's own sum; 0.44 + 0.53 by the part table).
+- WHAT THE KNIGHT'S OWN DENSER CUT ALREADY TOOK (that tree's packs beside main 06f459f6's): the common pack's sheets whole 13,172,736 B on main, 14,843,904 B now: +1,671,168 B (1.7 MB), MEASURED from the two pack.json. By shares of the sheets: `rider` 676,431 to 1,208,667 B (+0.5 MB), `mount-destrier` 1,258,115 to 2,250,941 B (+1.0 MB), both from 98.534446 to 131.379261 px to one L. (The land's pack is 22.3 MB larger than main's, but no part's px to one L differs there: that is not a denser cut.)
+
+UNKNOWN, and whose:
+- What a body bears is not in the list (a Summoner's raise, a Splitter's children): bodies of the same regulars.
+- The seconds are the plan's: when a ride's cap, its budget or an event's gap lets a body in was not ridden.
+- The sheets builder's lay would give other bytes than my shares (his 1.7788 against my 1.7778 on the bodies).
+- The effects' scale at the draw stays NOT READ painter by painter (as in the 5:37 block).
+
+MEASURED here (Dec 6, MT, on this commit's tree): red first 6:10:09 AM (pipeline/tests/drawn-over-cut.test.mjs: "does not provide an export named 'metIn'"), green 6:10:34 AM (13 passed, 0 failed); npm run data 0 (node tests 233 passed, 0 failed; 0 differing settings; the data set as before); npm run data:check 0; tools/plan-values.mjs --check 0; npx tsc --noEmit 0; tests/data + engine-math + no-clock, 6:18 to 6:19 AM: 73 files, 72 passed, 1 failed; 343 tests, 342 passed, 1 failed, 0 skipped (the one known red of my branch, tests/data/word-overrides.test.ts, green on T51's head as measured above); npm run build 0 (dist/ 3,734 files, 140,017,251 B). Beside the lead's order, on ebe45feb: tests/bots/table-data.test.ts and tests/capture/players-ride.test.ts, 2 files passed, 24 tests passed, 6:10 to 6:17 AM (451 s; the table was made beside that ride once, 3 s of one core: said, the ride passed). The whole npm test: NOT RUN.
+
+NOT DONE: no hand-in (my merge of main once T51 lands, with addendum 039's row red first; the scene builder then gets the two names and their reader, his mail of 6:00 AM).
+
+## Dec 6, 2026, 5:52 AM MT: T52 ROW, ONE MORE COLUMN: CAN IT STAND IN THE WINDOW WHILE THE CLOSE VIEW HOLDS: section (d) of pipeline/DRAWN-OVER-CUT.md, by the same script, no ride (src/data/MANIFEST.json does NOT move)
+
+By the lead's mail of 5:41 AM MT ("ONE MORE COLUMN owed for that ruling, by the same script, no ride: for each kind, CAN IT STAND IN THE WINDOW WHILE THE CLOSE VIEW HOLDS ... say it by file and line ... and the MB at the peak for only the kinds that can. By 7:30 AM"). One commit over 8e1be62f on agent/data-views. Not a hand-in. Nothing of src/, src/data/ or public/ moves; the data set stays 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57.
+
+THE FILE: `pipeline/DRAWN-OVER-CUT.md`, made anew 5:49 AM MT from the tree of origin/trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d (tree c01620155e5d6e0cff38b903f608abf34ac85bcb; no second head stood at 5:48 AM). Sections (a), (b), (c) say what they said at 5:38 AM, with one row more: THE WALLS OF A RING FIGHT (the frames `ring_*` of `walls-la1`, named by src/world/floors/look.ts RING_WALL) now stand apart from the land's walls: 0.4 MB of the walls' 14.1.
+
+THE RULES, each by file and line (the script holds each line to its words and stops by name when it no longer reads so):
+- A RING ENDS THE CLOSE VIEW: kit/addenda/033-a-ring-ends-the-close-view.md l.17 ("a giant's, a boss's and a lord's ring alike"). So a giant, a boss, the lord, what a boss carries (the Warchief's standard), a boss's own solids (Vane's pikes) and the ring's wall: NO, in every level and every window. Nothing new comes by the waves in a warning or a fight (src/sim/director/index.ts, the line "During a boss warning and a fight the spawn queue stands").
+- AN ELITE comes at its slot's second: the body of a slot by the plan's two tables (game-plan/ENEMIES-behaviours.md l.678 and l.686, read from the made `src/data/plan-tables/ENEMIES-behaviours.json` by the cells of those two header lines); the second by the view `eliteTimes` of `elite_times_s` (game-plan/BALANCE.md l.927); due on the tick the clock stands at it (src/sim/loop/sim.ts l.358); held back within `elite_clear_before_boss_s` = 30 s before a fight (BALANCE.md l.928; src/sim/director/plan-of-level.ts).
+- A REGULAR from the level its roster row first meets it (`src/data/rosters.json`; plan-of-level.ts l.48), its further picture from `tier2_from_level` = 6 (BALANCE.md l.958; src/world/sheets/levels.ts l.110).
+- "Can" is of the PART and the LAND: a pack is cut once for all its levels, so a part can where in at least one level it comes while that window's view is still closer than the part's cut.
+
+WHAT IT SAYS (summed by the script on that tree; the rule of each row is STATED from its line; no test holds a figure of the table, the sums are held on made-up data by 3 new tests):
+- THE LEVELS: the first ring fight stands at 300 s in LA1.1, LA1.2 and LA1.10 and at 210 s in LA1.3 to LA1.9. So the close view (a part at 98.53 laid at its own size) lasts: wide 130 s (LA1.10: 189 s), iPad 300 / 210 s, phones 299 / 210 s (LA1.10: 300 s).
+- ELITES, the slots that fall inside it on the iPad: LA1.1 Ironclad Captain 90 s, Boar Raider 180 s; LA1.2 Houndmaster 90 s, Boar Raider 180 s; LA1.3 to 5 Boar Raider 90 s, Ironclad Captain 165 s; LA1.6 to 9 Gargoyle Hound 90 s, Houndmaster 165 s; LA1.10 Ogre-Knight 120 s, Ironclad Captain 240 s. So BOTH NAMED ELITES CAN, and 3 OF THE 4 ELITE FORMS CAN (Boar Raider, Gargoyle Hound, Ogre-Knight); the Brigand Crossbowman's elite CANNOT (its slots: 300 s in LA1.6 to 9, 510 and 525 s before), in any window. On the wide screen the same three and both named can (their 90 s and 120 s slots stand before 130 / 189 s).
+- REGULARS: every one of the 12 parts is in the waves of some level (first met 1 to 6; the two tougher parts from level 6): YES, STATED, its first second not read.
+- GIANTS (3 parts), BOSSES AND THE LORD (7 parts), the standard, the pikes, the ring's wall: NO.
+- The ground, the walls, the props, the pickups, the keg's effects, the shadow, the ice, the marks, the common effects: YES (there from the start). The knight and the mount: at their cut on T51's head (131.38), the question does not arise.
+- THE MB AT THE PEAK, LA1.10 (THE DATA BUILDER'S SUMS, no lay): every part cut for the start +119.6 MB; ONLY THE PARTS THAT CAN +74.5 MB. The 45.1 MB that fall away: bosses and the lord 43.9, the standard 0.7, the ring's wall 0.4, the pikes 0.1. What stays, MB: elite forms 18.1, named elites 14.6, the walls 13.7, regulars 10.3, the ground 9.0, the common effects 7.3, the ice 0.6, the props 0.3, the keg's effects 0.3, pickups 0.1, the two marks 0.1 each.
+- In LA1.1: +65.4 MB every part, +49.5 MB only the parts that can (giants 7.1, bosses 8.3 and the small ring rows fall away). The land whole: +173.9 MB every part, +75.6 MB only the parts that can.
+- WITH THE SHEETS BUILDER'S WORD (his, STATED by him at 5:37 AM: the ground and the walls cannot be cut closer, their sources hold 98.53 px a L): of LA1.10's 74.5 MB the ground's 9.0 and the walls' 13.7 are not to be had without a repaint; what is left to cut is the bodies that can (elite forms 18.1 + named elites 14.6 + regulars 10.3 = 43.0 MB by my sums, before his lay) and the small rows (8.8 MB).
+- AGAINST THE LEDGER (quoted in the file, not summed by me): the peak stands at 298.4 of the 300 MB. Neither 74.5 nor 43.0 MB fits under that line as the packs are laid today.
+
+UNKNOWN, and whose:
+- THE SECOND A REGULAR FIRST COMES in a level (the minute plan, the lessons, the events: the director's): not read; each regular is counted from the level's start. The event body Carrion Crow-Swarm is counted with the regulars (roster, first met 5); its clock is not read.
+- Which body the gold runner draws (its times, the view `goldRunnerTimes`: 135 s of a 10 minute level stands inside the close view) was NOT READ; if it is a regular's part, that part is already counted YES.
+- AN ELITE THAT LIVES ON: an elite risen at 90 s that is still alive after the ring ends the close view is then drawn at 1.00 or wider; the column asks only whether it can be seen closer, and it can.
+- Whether a slot's elite is always risen INSIDE the window's sight (it comes at the edge by the director's ring): not read; "can" is of the level's clock.
+- No ride was made; nothing is measured at the canvas.
+
+MEASURED here (Dec 6, MT, on this commit's tree): red first 5:45:15 AM (pipeline/tests/drawn-over-cut.test.mjs: "does not provide an export named 'holdsLevel'"), green 5:46:22 AM (11 passed, 0 failed); npm run data 0 at 5:51 AM (node tests 231 passed, 0 failed; 0 differing settings; data set 7cfd53ae… as before); npm run data:check 0 (99 files equal a fresh build).
+- Own folders and the quick list on this tree, 5:51 to 5:52 AM MT (the list beside nothing else of mine): tools/plan-values.mjs --check 0; npx tsc --noEmit 0; npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts: 73 files, 72 passed, 1 failed; 343 tests, 342 passed, 1 failed, 0 skipped: the one known red, tests/data/word-overrides.test.ts ("show no blank left open on any carried layout that names them, laid by the screen's own binder"), cured on trial/t51 by the screens builder's binder and not mine to cure here; npm run build 0 (dist/ 3,734 files, 140,017,251 B). The whole npm test: NOT RUN (the lead's order of 3:36 AM).
+
+NOT DONE: no hand-in (the T52 hand-in is my merge of main once T51 lands, with addendum 039's row red first); the second head of T51 had not come at 5:52 AM.
+
+## Dec 6, 2026, 5:37 AM MT: T52 ROW: WHAT IS DRAWN ABOVE ITS CUT AT THE CLOSER START: the table is the file pipeline/DRAWN-OVER-CUT.md, made by the script pipeline/drawn-over-cut.mjs (src/data/MANIFEST.json does NOT move)
+
+By the lead's mail of 5:18 AM MT ("A T52 ROW, a TABLE BY SCRIPT, nothing built, no src ... Due as a file in your report by 8:30 AM MT"). One commit over 8a786ef0 on agent/data-views. Nothing of src/, src/data/ or public/ moves; the data set stays 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57.
+
+THE FILE: `pipeline/DRAWN-OVER-CUT.md`, made 5:38 AM MT from the tree of origin/trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d (tree c01620155e5d6e0cff38b903f608abf34ac85bcb, THE FIRST HEAD OF T51: it holds the knight's sharper cut; my own branch's packs are older). 20 rows; the four windows; (a), (b), (c); part by part; what is in no row; the painter's line of each row; every read. It is made anew on any head by `node pipeline/drawn-over-cut.mjs --at "<the clock>" --write pipeline/DRAWN-OVER-CUT.md`.
+
+WHAT IT SAYS (each figure MEASURED = summed by the script on that tree; no test holds a figure of the table itself, so by the rule of the builder's own probe read them as STATED until one does; the sums are held on made-up packs by pipeline/tests/drawn-over-cut.test.mjs):
+- THE WINDOWS, px to one L at 1.00 / at the start 0.75: wide 80.00 / 106.67; iPad 98.53 / 131.38; both phones 96.44 / 128.59. The packs are cut at 98.534446: the iPad's own px to one L at 1.00.
+- (a) EVERY KIND LAID AT ITS OWN SIZE AND CUT AT 98.53 (the ground, the walls, the props, the pickups, every body family, the keg's effects, the shadow, the ice, the digits, the common effects): at the start / at 1.00: wide 1.08 / 0.81, iPad 1.33 / 1.00, phones 1.31 / 0.98. The knight and the mount (131.379261, `closer: field_zoom_start`): iPad 1.00 / 0.75, wide 0.81, phones 0.98. The health mark under the knight: iPad 0.61 / 0.46 (the lead's 0.61). The health mark under an enemy: iPad 0.44 to 1.60 at the start, to 1.20 at 1.00 (laid at the body's radius over the part's unit 0.6: over its cut for every body wider than the unit, at every zoom). fx-steel is cut at 211.85: 0.62 on the iPad.
+- THE FLOORS BUILDER'S 1.28 on the iPad: the table gives 1.33 at the start value itself; 1.28 is what the same part gives at a zoom of about 0.78 (my reading of his figure, STATED: I did not see his ride).
+- (b) THE SECONDS HANG ON THE CLOCK AND ON THE CROWD, and on the first ring fight. By the clock's floor (the most): wide 130 s (the floor comes to 0.812; or sooner once the crowd's smoothed count stands at 43), phones 299 s (0.979; crowd 77), iPad 300 s: the floor would be whole at 360 s, but LA1.1's first ring fight "5:00 Giant S" sets 1.00 at 300 s (the floor stands at 0.979 there). The knight and the mount: 0 s in every window. The enemy's health mark on a body wider than the unit: the whole level on the iPad and the phones. How large LA1.1's crowd is second by second is UNKNOWN (no file holds it): it can only shorten these.
+- (c) THE BYTES (the frames' sums and the sheets' are MEASURED from pack.json; the share of a sheet a kind holds, and "if cut" = bytes times the square of the iPad's 1.333 = 1.778, are THE DATA BUILDER'S SUMS; no lay): in LA1.1's ride the rows hold 88,591,504 B of sheets today (LA1.1's 73,747,600 of the land + common 14,843,904) and 154,021,662 B if every kind were cut for the start: 65.4 MB more. In the land's heaviest level LA1.10 (the one the ledger's peak counts): 158.2 MB today, 277.8 MB if cut: 119.6 MB more. The land whole: 228.1 to 402.0 MB.
+- THE LARGEST ROWS in LA1.1, MB more if cut: the walls 14.1; the elite forms 10.4; the ground 9.0; bosses 8.3; the common effects 7.3; giants 7.1; named elites 6.7; regulars 1.0; all others under 1 each. In LA1.10: bosses and the lord 43.9; elite forms 18.1; named elites 14.6; the walls 14.1; regulars 10.3; the ground 9.0; effects 7.3.
+- AGAINST THE LEDGER (pipeline/PICTURE-MEMORY.tsv on that tree, quoted): the peak is 298.4 MB of the danger line's 300 MB. So by these sums no body family's closer cut fits under the line as the packs are laid today (1.6 MB are free; the smallest family in LA1.10, the regulars, asks 10.3 MB); the props alone do (the sheets builder's +1.3 MB with his tighter lay, below). The ground and the walls are not a matter of megabytes first: their sources do not hold the pixels (below).
+- WERE ONE WINDOW ALONE TO DECIDE a part at 98.53 would grow by: wide 1.172, iPad 1.778, phones 1.703.
+
+UNKNOWN, and whose:
+- THE SHEETS BUILDER'S FIGURES came at 5:37 AM MT (his mail, STATED by him "until a real pack holds them": a dry pack in a scratch folder with his tighter lay, agent/world-sheets-lay f9275d26, not handed in; so his "today" is that tree: land 1 whole 206,103,696 B, its base 29,494,416 B, its 29 groups of bodies 176,609,280 B). THEY CHANGE TWO ROWS OF MY SUM:
+  THE GROUND AND THE WALLS CANNOT BE CUT CLOSER: "The packer refuses it: the word asks 131.379261 px a L and the source holds 98.534449; a picture is never scaled up" (floor-la1), "the same refusal: the source holds 98.527778 px a L" (walls-la1). So my 9.0 MB and 14.1 MB are of pictures that do not exist: a repaint (the floors builder's two-part floor, T52), its bytes UNKNOWN (the floors builder's).
+  props-la1 with fx-keg at the closer cut: the base +1,605,632 B (his); props-la1 alone +1,343,488 B; fx-keg 262,144 B more. (My sums for the props, the pickups and the keg: 0.3 + 0.1 + 0.3 MB of shares; his is the lay.)
+  THE BODIES of land 1, all 30 parts ("every source holds it"): the 29 groups 314,159,104 B against 176,609,280 B: +137,549,824 B, 1.7788 times ("your 1.7778 squared-ratio is right to the third place; the lay adds the rest"). LA1.10's twenty groups: 196,927,488 against 110,008,320: +86,919,168 B at the peak. (My sum for the six body families of LA1.10 on trial/t51's lay: +87.6 MB; his, on his tighter lay, +86.9: within 1 MB on two different lays.) The largest groups at the cut, his: Castellan Vane 61,014,016; Fox 21,397,504; Warchief 20,185,088; Houndmaster 18,399,232; Siege-Breaker Ogre 18,128,896; Powder Badger 17,596,416; giant Battering Rammer 17,342,464; Battlement Gargoyle 17,272,832; Ogre Knight elite 17,268,736; giant Boar Raider 15,466,496; Ironclad Captain 14,843,904; Boar Raider elite 13,795,328.
+  WHAT closer_waits HOLDS, his (MEASURED by him on T51 at 3:47 AM, the old lay): props-la1 at the closer cut read a peak of 297,177,696 B, with the row 296,981,088 B: 196,608 B; with the tighter lay the same row is worth 1,343,488 B: "the row's price is not a constant". Already at the closer cut on main after T51: rider and mount-destrier.
+- The scale at the draw of the effects (each painter scales its own pieces; src/world/effects/steel.ts lays the big death's spray at the body's radius over the unit, over 1 for a large body), of the keg's effects, the shadow, the ice and the digits: NOT READ one by one; the table shows them at the part's own size and says so in each row.
+- The items' pack and the kit's (the HUD, the cards): in NO row. They are laid in points, the same device pixels at every zoom (kit/addenda/031 l.42), so the closer start draws them no larger and (b) is 0 s. Their drawn over cut (points times px to a point over the picture's px) is UNKNOWN here.
+- The danger marks are shapes by code: no picture, no cut (STATED, read, not pinned).
+- No ride was made: nothing here is measured at the canvas. The painter's scale of every STATED row is a line the script holds to its words, not a run of the painter.
+
+THE THREE RULES OF A VIEW: every setting by its name and every rule by its file and line in `pipeline/drawn-over-cut.reads.tsv` (9 settings, 11 lines); the kinds in `pipeline/drawn-over-cut.where.tsv` (23 rows: the pack, the parts, the frames, the painter's file and the words of its line, the scale). A line that no longer reads so stops the script with `CutError` and no number stands in (MEASURED: one word changed in a pinned line: exit 1, "FAULT, a line no longer reads so: src/sim/rider/field-zoom.ts holds no line with the words ...", no file written). The pins held on trial/t51's tree and on my branch's.
+
+PICKS (mine, in this report; no PICK in a file):
+1. The script under pipeline/ (the lead: "under pipeline/ or tools/ as you pick"): tools/ is not mine.
+2. The table is a file of its own, `pipeline/DRAWN-OVER-CUT.md` (39,000 characters), named here, not laid into this report.
+3. `AT_CUT` = one part in a thousand: a part cut within that of a window's px to one L counts as drawn at its cut (the walls are cut at 98.527778, a hair under the iPad's 98.534458; without it the table said "the whole level" for the walls). `LEAST_SIDE_PX` = 24: frames under 24 px a side are left out of "the worst picture" (one px of rounding is too large a share). Both are measures of the table, no number of the game.
+4. The windows are config/showcase.json's four; the level of the seconds is LA1.1 (the lead's row); the heaviest level is read from pipeline/art/LEVELS.tsv.
+5. MB is a million bytes, as the ledger writes it.
+
+MEASURED on this rev (my branch: 8a786ef0 plus the commit; 5:27 to 5:37 AM MT; no whole run, by the ruling of 3:36 AM: NOT RUN):
+- RED FIRST 5:27:43 AM: `node --test pipeline/tests/drawn-over-cut.test.mjs`: fail 1 (ERR_MODULE_NOT_FOUND); then pass 8. The two tolerances red first too (5:34:28 AM: pass 7, fail 1; then pass 8).
+- `npm run data`: exit 0; node tests 228 passed, 0 failed (220 before); 0 settings differ; the data set unchanged. `npm run data:check` 0. `node tools/plan-values.mjs --check` 0. `npx tsc --noEmit` 0. `npm run build` 0 (3,734 files, 140,017,251 B).
+- tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts: 73 files, 72 passed, 1 red; 343 tests, 342 passed, 1 failed. THE RED IS THE KNOWN ONE OF MY BRANCH ALONE, not of this rev: tests/data/word-overrides.test.ts l.138 (the lock line's {level}, filled by the apps builder's binder, which is on trial/t51 and not on main 06f459f6; MEASURED green on the first head of T51 at 5:01 AM). So this sha is NOT a hand-in: the hand-in is the merge of main once T51 has landed.
+
+NOT DONE: the scene builder's two settings (`bar_lift_pose_steps`, `bar_lift_ease_steps`): his line has not come, and no line of game-plan/ or kit/addenda/ (my tree and trial/t51's, searched 5:36 AM) names either. My pick: they come by an addendum that names them with their values; the row is then written red first. A probe ride to measure the painters' scales at the canvas. The effects' scales painter by painter.
+
+## Dec 6, 2026, 3:50 AM MT: T51 HAND-IN: DV71 to DV74 over the landed main 06f459f6, ONE sha 3a1bf3650820c20f0a34add9ac33b3f648632b0f; src/data/MANIFEST.json MOVES
+
+By the lead's landing mail of T50 (3:29 AM MT: main = 06f459f606e86668a4520d2e1f8d8023a53359e4; "ONE sha DV71 to DV74 over the landed main"; hand-ins by 4:45 AM) and his ruling of 3:31 AM MT, mailed 3:36 AM ("NO OWNER RUNS THE WHOLE npm test BEFORE HANDING IN, AND A WHOLE RUN ALREADY BEGUN FOR IT IS STOPPED NOW"). This block is a child of the handed-in sha and changes this file alone.
+
+The sha: 3a1bf3650820c20f0a34add9ac33b3f648632b0f, a merge of main 06f459f6 into DV74 5d013fd1, the trailer once, pushed 3:33 AM MT. Data set 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57 (main's is dda77d72...).
+
+How the merge was made (MEASURED): while I waited for the landing I had begun a whole run on my union with trial/t50b 9bf279aa in the working tree (detached, an uncommitted merge; tree 86afc0b9). When the landing mail came the run stood in the tree, so the merge with main was made without touching the tree: `git merge-tree --write-tree` (tree f65cb4c8b3b352377ee3b59b19a73079c04d5d74) and `git commit-tree` with the two parents. By `git diff-tree`: that tree differs from the run's tree in work/PICKS.md alone (the lead's, written anew at the landing; no test reads it), and from main's tree only in pipeline/, src/data/, tests/data/, this report and kit/addenda/037, 038 and README.md (the lead's own files, from lead/addenda-038 7f9f5434; they are not on main). After the run was stopped the branch was checked out at the merge and measured there.
+
+ADDENDA at this merge: main ends at 036; no new file: none.
+
+MEASURED on the checked-out merge, alone, niced, 3:39:26 to 3:49:07 AM MT:
+- `npm run data`: 0 settings differ; node tests 220 passed, 0 failed. data:check 0; plan-values 0; touch-wordings 0; tsc 0; build 0 (ended 3:43:43 AM).
+- The list (tests/data, tests/tools, tests/world/bodies, tests/engine-math.test.ts, tests/no-clock.test.ts), 3:40:25 to 3:43:08 AM: 162 files, 160 passed, 2 red; 2,152 tests: 2,096 passed, 2 failed, 54 skipped.
+- Red 1: tests/data/word-overrides.test.ts l.138, twelve layouts src/ui/layouts/land_view/level_locked_* show `{level}` unfilled. By the lead's order (2:41 AM MT) the row and the binder ride one round; the cure is the change of src/ui/binders/land_view.ts (the apps' builder, mailed 2:44 and 3:34 AM MT).
+- Red 2: tests/world/bodies/painter.test.ts l.398, "lord_gate_key_every_s is named by src/data now: move it to LINES_IN_DATA". The bodies' builder's own alarm; his move of nine names cures it (he has the sha, 3:34 AM MT); one round or none (the lead, 3:02 AM MT).
+- The reds of the data set's move, three files run alone 3:43:43 to 3:49:07 AM: tests/bots/table-data.test.ts (1 of 2: bots/out/LA1.1.md names dda77d72...), tests/capture/players-ride.test.ts (19 of 22: `ReplayDataSetError` on the rides of replays/ and judged/, and the tests that stand on one), tests/ui/ride-list.test.ts (4 of 20, the same refusal). The cure is the owners': the riders' table and the stored rides are made anew on the cut (row O1370).
+- Free disk 6.1 GB of 25.
+
+NOT MEASURED: the whole npm test. The one begun at 3:15:13 AM on the union with trial/t50b was stopped at 3:38:33 AM by the ruling and is thrown away: 57 files had ended, four of them red, the four named above (word-overrides, table-data, ride-list, players-ride). 35 test files name replays/ or judged/ (by rg); which others are red on this data set is not measured. hostcheck was not run.
+
+STATED, of my own probes before the landing: the same list on the union with trial/t50b, 3:11:24 to 3:13:53 AM MT, gave the same two reds and the same counts; `npm run data` there gave the same data set.
+
+PICKS: 10 marked rows: the last nine of pipeline/settings.prose.tsv (the lords' six, the crows' three), one of pipeline/WORDS-OVERRIDES.tsv.
+
+NOT DONE: addendum 022's row (ruled NO until its trial); the line to the mapper on a fixed view's blanks (after T51, by the lead's order).
+
 ## Dec 6, 2026, 3:09 AM MT: DV74, LOCAL, a child of DV73: the three counts of the key poses of the Crow Sweep's flock, as settings; src/data/MANIFEST.json MOVES
 
 By the lead's mail of 3:02 AM MT ("The three of the crows (crow_sweep_tell_keys, _strike_keys, _recovery_keys): your pick stands, a row of their own after this one, the same way"). The bodies' builder was told first; his word of 3:05 AM MT (STATED): yes to the three names as they read, his values agree (5, 3, 3; game-plan/ENEMIES-behaviours.md l.119). Not pushed. Not a hand-in: it rides with DV71, DV72 and DV73 as ONE sha after the lead's landing mail of T50.

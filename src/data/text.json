@@ -2933,6 +2933,8 @@
     "run.result.collected": "Collected",
     "run.result.damage_dps": "{dps} DPS",
     "run.result.damage_heading": "Damage by weapon",
+    "run.result.damage_total_k": "{n}K",
+    "run.result.damage_total_m": "{n}M",
     "run.result.first_clear_bonus": "First clear bonus",
     "run.result.gold": "GOLD",
     "run.result.gold_kept": "Gold kept",

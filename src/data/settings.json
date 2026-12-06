@@ -272,6 +272,18 @@
     "unitInValue": "s",
     "value": 0.6
   },
+  "bar_lift_ease_steps": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "value": 8
+  },
+  "bar_lift_pose_steps": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "value": 20
+  },
   "behemoth.armour_break_open_s": {
     "kind": "number",
     "parsed": true,
@@ -3305,6 +3317,19 @@
     "raw": "2.0 s",
     "unitInValue": "s",
     "value": 2
+  },
+  "hidden_hazard_marker_reach_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.5 L",
+    "unitInValue": "L",
+    "value": 3.5
+  },
+  "hidden_hazard_marker_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.33",
+    "value": 0.33
   },
   "hierarch.align_every_s": {
     "kind": "number",
