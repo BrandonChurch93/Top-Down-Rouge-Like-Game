@@ -2,6 +2,32 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE LATE TELL'S RIDE AT THE CLOSER VIEW: its beds name the view of 1, its loop counts its steps (Dec 5, 2026, 8:41 PM MT)
+
+Ordered by the lead (mail of 8:06 PM MT; the rule ruled 7:54 PM). Test only: ONE file moved over main bb9f84f1, `tests/sim/director/lesson-late-tell.test.ts`. No src, no data; src/data/MANIFEST.json is main's. The one line `field_zoom_start` raw "0.75", value 0.75 was laid over `src/data/settings.json` in the working tree for the runs named so, committed nowhere and put back each time by `git checkout -- src/data/settings.json` (`git diff --quiet HEAD -- src/data/settings.json`, exit 0, at 8:40 PM).
+
+WHICH, AND WHY (one line): the test is NOT about the view: it asks what the director's bag notes after a lesson's beat has ended, and the view only makes the bed's crowd; so every bed of the file names the view of 1 in its start (`fieldZoomStart: ZOOM_NONE`, a row of `field_zoom_start_choices`) and the setting does not reach it.
+
+THE CAUSE, READ (MEASURED by me, one seed, the bed's own; it agrees with the enemies builder's words of 8:06 PM, which are STATED):
+- As the data stands (1.00), the file as it stood on main: 3 of 3 green, 71.4 s. LA4.5, the Splitter's beat tick 3,600 to 4,680, 14 arrived, none told in it; the first tell after it at tick 16,689; ridden 17,769 ticks, held 0. The level is 36,000 ticks long.
+- At 0.75, the file as it stood: 3 of 3 red, 233.4 s (under the hook's limit this time: the three failed by their expects, `late` -1). Run again with the step count in (a scratch copy of the mended file with the named view taken out, deleted after): the hook ended by its limit (242.1 s), "first tell after it tick -1, ticks of a tell after it 0, ticks ridden 36000, held 1, steps 36000 of a bound of 36000". So at 0.75 in this bed no Splitter tells from the beat's end to the level's end, and the ride runs the whole level: about 4 minutes on this machine, on one side or the other of 240,000 ms.
+- The loop was never without an end where no fight holds the wave clock (`clock.wave < length`); it had none where one does. That is the bound it lacked.
+
+THE MEND, RED FIRST (two commits):
+- 61300653 RED FIRST: one more test, the control of the loop: the wave clock held from before the first step (as a fight holds it; driver.ts, bossDouble). MEASURED on 61300653, the data as it stands: the hook's ride printed its line (steps 17769 of a bound of 36000), then the control never ended: its worker was still at work 232 s after the start (4:53 of processor time) and I killed it at 8:19:31 PM.
+- 8e94c526 the mend: `bedAt` (the director's bed with `fieldZoomStart: ZOOM_NONE` in its start) in the place of all three `makeBed` calls of the file; the loop counts its steps and takes no more than the level's wave is long (`ctx.ticks(level.lengthS)`: no number typed). Two more expects on the ride: its steps are its ticks, and fewer than the bound (its own mark ended it). The control now ends: "steps 36000 of a bound of 36000, ticks held 36000, the wave clock from 0 to 0, beats begun 0", 466 ms.
+- The bound does not shorten a ride that finds no late tell: with no hold it is the wave clock's own end. What keeps the ride from the level's end at 0.75 is the named view. A bound nearer than the level's length I did not find without typing a number (the tell at 1.00 comes at tick 16,689 of 36,000).
+
+MEASURED on 8e94c526 (`npx vitest run tests/sim/director`, two workers, nothing beside either run but my reading):
+- As the data stands: 35 files passed of 35, 484 tests passed of 484, 491.1 s, exit 0 (8:21:27 to 8:29:40 PM). The late tell's file: 4 tests, the same ride as before the mend (first tell after the beat tick 16,689, ridden 17,769, held 0).
+- With 0.75 laid over: 32 files passed, 3 failed; 474 tests passed, 10 failed; 395.3 s, exit 1 (8:29:40 to 8:36:17 PM). The late tell's file: 4 of 4 green, 73.1 s, the SAME ride to the tick (16,689; 17,769; held 0). The three red files are the director's other three rows of the rider and field builder's table and none of this file: `file.test.ts` 1 of 12 (l.317: 1.1012 got, 1.15 asked), `stampede-ring.test.ts` 8 of 48 (l.168: the window's clear half against the row's, off by 1.32 to 1.74), `walls-ride.test.ts` 1 of 5 (l.284: the stored ride replays/la1-1-death.json parts at checkpoint 0).
+- `npx tsc --noEmit` exit 0 (on 61300653, on 8e94c526 before the runs and again after them, 8:40 PM). `npm run build` exit 0 (8:41 PM).
+- NOT RUN: the whole `npm test` on this sha. The last whole run of mine is on 55913a9a (T47's main), before T48 and T49 landed.
+
+PICKS: none new. The view of 1 is named by the contract's ZOOM_NONE; the bound is read from the level's length.
+
+THE DIRECTOR'S OTHER THREE ROWS (the lead's order, the same mail): see the next section when it is written; the split is mailed.
+
 ## THE SECOND EYE ON THE FIRST RIDES: every still of the two rides by touch, looked at (Dec 5, 2026, 11:53 AM MT)
 
 Ordered by the lead (mails of 11:10 and 11:29 AM MT). No file of anyone changed; no picture generated; nothing committed but this section.
