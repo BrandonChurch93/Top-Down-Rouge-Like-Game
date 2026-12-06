@@ -319,7 +319,7 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     const sim = opened();
     const all = carried(SCREEN);
     const most = Math.max(...counts());
-    const [covered, faults, lifted] = [[] as string[], [] as string[], [] as string[]];
+    const [covered, faults, lifted, rides] = [[] as string[], [] as string[], [] as string[], [] as string[]];
     let [showings, peaks] = [0, 0];
     const rect = (el: LayoutElement) => ({ x0: box(el)[X]!, y0: box(el)[Y]!, x1: right(el), y1: bottom(el) });
     const meet = (a: LayoutElement, b: LayoutElement): boolean => across(a, b) && box(a)[Y]! < bottom(b) - NEAR && box(b)[Y]! < bottom(a) - NEAR;
@@ -367,6 +367,21 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
             const [now, then] = [sizes(card).split('; '), new Set(sizes(was).split('; '))];
             for (const word of now) if (was !== null && find([was], (d) => d.name === word.replace(/ [^ ]*$/, '')) !== null && !then.has(word)) faults.push(`${at}: ${card.name}: ${word} is not the size its file writes`);
             const stood = was === null ? 0 : box(elements.find((el) => find([el], (d) => d === card) !== null)!)[Y]! - box(c.file.elements.find((el) => find([el], (d) => d === was) !== null)!)[Y]!;
+            // What stands out over a card's own box (its seal) may touch the foot of what stands over it; where the binder
+            // moved the card it rides over that foot by the half of itself at the most (a card that stands as its file has it is the composer's).
+            for (const k of top.children ?? []) {
+              const out = -box(k)[Y]!;
+              if (k.hidden === true || k.box === undefined || out <= NEAR) continue;
+              const [x0, y0, x1] = [box(top)[X]! + box(k)[X]!, box(top)[Y]! - out, box(top)[X]! + box(k)[X]! + box(k)[W]!];
+              for (const other of elements) {
+                if (other === top || other === chest || other.hidden === true || other.box === undefined) continue;
+                if (box(other)[W]! >= box(field)[W]! - NEAR && box(other)[H]! >= box(field)[H]! - NEAR) continue;
+                const over = bottom(other) - y0;
+                if (!(box(other)[X]! < x1 - NEAR && right(other) > x0 + NEAR && box(other)[Y]! < y0 && over > NEAR)) continue;
+                rides.push(`${family}${size || ' at Text 100'} ${c.moment}: ${k.name} over ${other.name} by ${over} of ${out}`);
+                if (Math.abs(stood) > NEAR && over > out * HALF + NEAR) faults.push(`${at}: ${k.name} rides over ${other.name} by ${over}, more than the half of the ${out} it stands out of its card`);
+              }
+            }
             if (Math.abs(stood) > NEAR) lifted.push(`${family}${size || ' at Text 100'} ${c.moment} ${top.name}: ${stood}`);
           });
         }
@@ -376,6 +391,7 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     const once = (list: string[]): string[] => [...new Set(list)];
     console.log(`clear of the chest: ${showings} showings, ${peaks} peaks bound; more than the half of the chest under the cards in ${covered.length} showings\n  ${covered.join('\n  ')}`);
     console.log(`clear of the chest: cards that stand higher or lower than their file has them (${once(lifted).length}):\n  ${once(lifted).join('\n  ')}`);
+    console.log(`clear of the chest: what stands out of a card and rides over the foot of what stands over it (${once(rides).length}):\n  ${once(rides).join('\n  ')}`);
     console.log(`clear of the chest: ${once(faults).length} faults of the cards\n  ${once(faults).slice(0, 12).join('\n  ')}`);
     expect(covered, covered.slice(0, 8).join('\n')).toEqual([]);
     expect(once(faults), once(faults).slice(0, 8).join('\n')).toEqual([]);
