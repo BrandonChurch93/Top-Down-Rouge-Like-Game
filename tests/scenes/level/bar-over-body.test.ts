@@ -80,7 +80,8 @@ function laid(item: DrawItem, now: number, pixelL: number): { top: number; low: 
 
 /** One step of one elite: how far over his feet the bar's middle is, how far the mark's lower edge is over his body as drawn, and the picture's pixel. */
 interface Seen { lift: number; over: number; half: number; pixelL: number; walks: boolean; step: number; tick: number }
-interface Elite { form: string; look: string; radius: number; steps: Seen[]; acts: Set<string> }
+/** `still`: the steps he walked (no act, no stun). */
+interface Elite { form: string; look: string; radius: number; steps: Seen[]; acts: Set<string>; still: number }
 
 describe('the small health bar over a painted body', () => {
   beforeAll(() => {
@@ -106,7 +107,9 @@ describe('the small health bar over a painted body', () => {
     /** The ride may stop: an elite of every form with a bar has walked a second under it, and one has told, struck and recovered. */
     const enough = (): boolean => {
       const all = [...elites.values()];
-      const walked = (form: string): boolean => all.some((e) => e.form === form && e.steps.filter((s) => s.walks).length >= WALKED);
+      // A second of his walk. The stored ride begins at the data's closer start and its view widens step by step for a
+      // long while (field_zoom_rate): the bar's rest is one length of the ground at every view, so every step is read.
+      const walked = (form: string): boolean => all.some((e) => e.form === form && e.still >= WALKED);
       return ELITE_FORMS.every(walked) && all.some((e) => ['tell', 'strike', 'recover'].every((state) => e.acts.has(state)));
     };
     // The loop is bound by the ride's own length.
@@ -131,15 +134,21 @@ describe('the small health bar over a painted body', () => {
         expect(drawn.pictures, `${look}, step ${n}: the body lays pictures`).toBeGreaterThan(0);
         expect(mark.pictures, `${look}, step ${n}: the mark lays pictures`).toBeGreaterThan(0);
         let elite = elites.get(e.id);
-        if (!elite) { elite = { form: e.form, look, radius: e.radius, steps: [], acts: new Set() }; elites.set(e.id, elite); }
+        if (!elite) { elite = { form: e.form, look, radius: e.radius, steps: [], acts: new Set(), still: 0 }; elites.set(e.id, elite); }
         const act = e.act ? e.act.state : '';
         elite.acts.add(act);
         // y runs down: the mark's lower edge is over the body's top by the body's top less the edge.
-        elite.steps.push({ lift: body.y - bar.y, over: drawn.top - mark.low, half: mark.low - bar.y, pixelL, walks: act === '' || act === 'move', step: sim.state.run.gateTick, tick: sim.state.clock.tick });
+        // He walks: no act of his card, and not held by a stun (a frozen body is a stunned one, and the ice of a
+        // Freeze is drawn over him: MEASURED on this ride, the Boar Raider's bar stood 31.7 px higher over his ice).
+        const walks = (act === '' || act === 'move') && e.stunUntil <= sim.state.clock.tick;
+        elite.steps.push({ lift: body.y - bar.y, over: drawn.top - mark.low, half: mark.low - bar.y, pixelL, walks, step: sim.state.run.gateTick, tick: sim.state.clock.tick });
+        if (walks) elite.still++;
       }
     }
-    expect(enough(), 'the ride holds an elite of every form walking under a bar, and one that tells, strikes and recovers').toBe(true);
+    expect(enough(), 'the ride holds an elite of every form walking a second under a bar, and one that tells, strikes and recovers').toBe(true);
     const said: string[] = [];
+    /** The forms whose bar was read for holding still (a second of a walk). */
+    const heldStill = new Set<string>();
     for (const [id, elite] of elites) {
       const name = `${elite.look} (${elite.form})`;
       const half = elite.steps[0]!.half;
@@ -163,14 +172,11 @@ describe('the small health bar over a painted body', () => {
       const least = walking.reduce((a, b) => (b.over < a.over ? b : a));
       expect(least.over, `${name}: the least the mark stands over him as he walks`).toBeLessThan(half * 2);
       expect(least.over / least.pixelL, `${name}: the least the mark stands over him as he walks, in device pixels`).toBeGreaterThan(1);
-      // It holds still: among the pictures of one pixel (one view) the bar is at its rest, or right over a body drawn up to it.
-      const views = new Map<number, Seen[]>();
-      for (const s of elite.steps) views.set(s.pixelL, [...(views.get(s.pixelL) ?? []), s]);
-      const most = [...views.values()].reduce((a, b) => (b.length > a.length ? b : a));
-      expect(most.filter((s) => s.walks).length, `${name}: steps walked at one view`).toBeGreaterThan(1);
+      // It holds still: over the whole ride, at every view it passes (the rest is one length of the ground), the bar is at its rest, or right over a body drawn up to it.
+      if (elite.still >= WALKED) heldStill.add(elite.form);
       let pushed = 0;
       let highest: Seen | undefined;
-      for (const steps of views.values()) {
+      for (const steps of [elite.steps]) {
         const rest = Math.min(...steps.map((s) => s.lift));
         for (const s of steps) {
           if (s.lift - rest <= SAME) continue;
@@ -184,9 +190,10 @@ describe('the small health bar over a painted body', () => {
       if (process.env['BAR_SAY']) {
         const px = (l: number, s: Seen): string => (l / s.pixelL).toFixed(1);
         const far = walking.reduce((a, b) => (b.over > a.over ? b : a)), near = walking.reduce((a, b) => (b.over < a.over ? b : a));
-        said.push(`${name}: radius ${elite.radius} L, ${elite.steps.length} steps (${walking.length} walking, acts ${[...elite.acts].join('/')}), ${views.size} views; gap ${gap.toFixed(3)} L; walking the mark stands ${px(near.over, near)} to ${px(far.over, far)} px over him (the body ${id}; steps ${near.step} and ${far.step}, the world's ticks ${near.tick} and ${far.tick}); nearest of all steps ${px(Math.min(...elite.steps.map((s) => s.over)), near)} px; pushed off its rest on ${pushed} steps${highest ? `, the most ${px(highest.lift - Math.min(...elite.steps.map((s) => s.lift)), highest)} px at step ${highest.step}, the world's tick ${highest.tick}` : ''}`);
+        said.push(`${name}: radius ${elite.radius} L, ${elite.steps.length} steps (${walking.length} walking, acts ${[...elite.acts].join('/')}), gap ${gap.toFixed(3)} L; walking the mark stands ${px(near.over, near)} to ${px(far.over, far)} px over him (the body ${id}; steps ${near.step} and ${far.step}, the world's ticks ${near.tick} and ${far.tick}); nearest of all steps ${px(Math.min(...elite.steps.map((s) => s.over)), near)} px; pushed off its rest on ${pushed} steps${highest ? `, the most ${px(highest.lift - Math.min(...elite.steps.map((s) => s.lift)), highest)} px at step ${highest.step}, the world's tick ${highest.tick}` : ''}`);
       }
     }
+    expect([...heldStill].sort(), 'every form with a bar was read for holding still').toEqual([...ELITE_FORMS].sort());
     if (said.length > 0) console.log(said.join('\n'));
   }, RIDE_MS);
 
