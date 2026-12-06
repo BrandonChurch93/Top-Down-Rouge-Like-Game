@@ -37,7 +37,12 @@ STATED:
 - The lords' builder, 2:20 AM: the lords' sender carries the key on LORD 52 7fced692 (agent/lords-held, over
   the contract's 07facf73), 48 of 48 ticks on Vane with kind 'status'. I read the mail; I did not run it.
 - When the key is on some senders and not all, the judge names every ride of the ten whose ticks do not all
-  say so (held on made counts by SOUND 38's tests; not yet seen on real rides).
+  say so (held on made counts by SOUND 38's tests).
+- A probe after the hand-in, held by no test (a scratch union of c4c46f8b, the contract's 07facf73 and the
+  lords' 7fced692; a local branch, never pushed, deleted), 2:34 to 2:35 AM: tsc 0; tests/sound/ticks.test.ts 1
+  failed, 10 passed: the lords' 24 ticks say they are ticks and are silent, and the judge names the other
+  eight rides (enemies, part, unseen, boss; 862 ticks heard as blows). So a head that holds one sender's key
+  and not the others' is red in that file by its design, until the enemies' and the boss's stand in it too.
 
 PICKS: none new (47 lines stand).
 
