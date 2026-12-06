@@ -327,7 +327,9 @@ describe('the hand\'s parts on a frame of the Level Up moment, by shares alone',
     // The data is read for ONE thing (the lead's order of Dec 6, 2026, 12:16 PM MT: the drop of the words "by the
     // share words and the settings of addendum 037 ..., read from the data, no number written in your file"):
     // the sizes the words pass through, by their name; no length and no other setting.
-    expect(from.filter((path) => !['../bind', '../layouts', '../../data/index'].includes(path))).toEqual([]);
+    // Beside it: the kit's ring of a thing in focus (styles.json, for the lit slot), the list of the weapons (which
+    // side of the strip an item's slot lies on) and the id of a fallback's picture (src/ui/item-art.ts).
+    expect(from.filter((path) => !['../bind', '../layouts', '../../data/index', '../../data/ui/styles.json', '../item-art'].includes(path))).toEqual([]);
     const code = source.replace(/^\s*(\/\/|\*|\/\*).*$/gm, '');
     expect(/\b(Date|performance|settingNumber|setting)\b/.test(code)).toBe(false);
     expect([...code.matchAll(/\bsetting[A-Za-z]*\(([^)]*)\)/g)].map((m) => m[1])).toEqual([`'${WORD_SIZES}'`]);
