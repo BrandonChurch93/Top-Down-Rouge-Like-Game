@@ -7,7 +7,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error the packer is a plain module of the build
 import { closeView, sharpest } from '../../../pipeline/art/pack.mjs';
 
 const ROOT = join(__dirname, '../../..');

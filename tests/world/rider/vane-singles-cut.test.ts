@@ -106,6 +106,7 @@ describe('Castellan Vane: the four single keys cut smaller by code, each to the 
       expect([p.width, p.height], k).toEqual([spec.canvas.width, spec.canvas.height]);
       const [bx, by, bw, bh] = ix.keys[k]!.box;
       expect(by + bh, k).toBe(spec.canvas.footY);
+      expect(bx + bw, `${k}: the box inside the canvas`).toBeLessThanOrEqual(spec.canvas.width);
       expect(spec.canvas.footY - 1 - p.box[3], `${k}: the lowest paint under the foot's line`).toBeGreaterThanOrEqual(0);
       expect(spec.canvas.footY - 1 - p.box[3], `${k}: the lowest paint over the foot's line`).toBeLessThanOrEqual(BOX_SLACK_PX);
       expect(Math.abs(bx + ix.keys[k]!.stance - spec.canvas.footX), `${k}: the stance's middle`).toBeLessThanOrEqual(1);
