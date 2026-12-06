@@ -4,6 +4,102 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 54: THE JUDGE'S SECOND COUNT, THE SHARE OF A MARK'S EDGE READ THROUGH WHAT LIES OVER IT; THE MEASURE AND THE FLOOR (Dec 6, 2026; written 8:29 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's order of 7:53 AM MT: "YOUR JUDGE CANNOT FAIL A COVERED EDGE. It
+counts only what is still of the mark's two colours ... Widen it, red first: a second count, the share of the
+edge's pairs read through (as his sheet counts it), with a floor as ONE named pick that you propose from a
+measure over your own cases and his heap."
+
+- THE RED 82139efd51ea7015c451ec758522f76348b2b7f2: tests/world/marks/read-through.test.ts, 13 of 15 red at
+  8:20 AM MT, the two guards green; one of them holds THE FAULT AS IT STANDS: the judge of today (screenOf)
+  passes a ring with four tenths of its edge under a cover in one piece.
+- A CURE OF A RED OF MINE 5172a2c7379a8ea9be4eadfcf08b7698efc781ed: tests/world/marks/limits.test.ts
+  knew a ride only by the roles' helper and asked sweep-beam-wired.test.ts (the red 6861cee4, MARKS 53) the
+  reader's limit; that file rides the lords' fixture and names the ride's limit, as it must. THE FAULT WAS
+  MINE: at 6861cee4 I ran the one file and tsc, not the list, so the handed red held FIVE reds in the list
+  and I said four. The limits' test now knows a ride by the lords' fixture too.
+- THE GREEN 17b3da3971a7068e64a392d730179e0de17de3be: src/world/marks/dev/read-through.mjs (the count, pure:
+  three pictures in, numbers and faults in words out), read-through-of.mjs (the count of three files in one
+  line, ends with 1 where it fails), read-through-measure.mjs (the measure below). The test file: 18 of 18,
+  three of them new and green from the first (the two tools over the judge's own pairs).
+  MEASURED 8:26 to 8:28 AM MT, alone, niced, nothing beside: tsc 0; the marks' list 146 files, 2,547 passed,
+  4 failed, 0 skipped; the four are tests/world/marks/sweep-beam-wired.test.ts, the clauses "no missile for
+  the beam", "one mark on the ground ... the rules' breadth and the beam's own way", "the painter lays the
+  core once on every place the rules' beam hurts at" and "at every tick of the tell ... the breadth": the red
+  of MARKS 53 that waits for the three wirings of T53's first hour. NOT RUN: the whole npm test, the build,
+  any still of the game. Free disk 1.6 GB (under 3 GB, said before; no new clone or tree).
+
+THE COUNT (read-through.mjs, as the effects painter's still.mjs l.1688 to l.1723 makes it; his mail of 8:15 AM):
+of three stills of one tick, `off` (the mark alone), `offBare` (neither), `on` (the mark with the thing over
+it): a PAIR is a pixel of the dark edge as painted with its nearest pale pixel within the plan's distance; a
+pair is READ where the two places on `on` stand at the plan's ratio; THE SHARE is read over pairs; THE LONGEST
+UNREAD RUN: the pairs set round their middle in stretches of equal angle, a stretch unread where under a named
+share of its pairs is read, the most pairs in unread stretches side by side over all the pairs. The plan's
+distance and ratio are read as the judge reads them (lawOf); none is typed.
+
+THE MEASURE (node src/world/marks/dev/read-through-measure.mjs --heap <his eight cuts>; run 8:22 AM MT):
+- A. HIS HEAP AS DRAWN (the Dead Fuse's puffs at peak 0.6, a stand-in mark under 19 pops on the computer and
+  22 on the upright phone; agent/world-effects fc046bb7, assets-src/fx-keg/proof/for-marks/, the eight files'
+  sha256 as his for-marks.json says). STATED (his cuts are not in my tree, so no test of mine holds them):
+  computer 3,557 of 4,660 pairs, 76.3 in 100, longest unread run 9.5 in 100; phone 4,649 of 6,032, 77.1 in
+  100, run 5.9. HIS COUNT IS MET PAIR FOR PAIR on both. With no heap: 100 and 100, run 0.
+- B. THE SAME HEAP MADE WEAKER AND STRONGER, A MODEL (every pixel moved from `off` by the peak asked over
+  the peak drawn; layers over each other are not quite a straight line, so it is a model). STATED. Share / run,
+  computer then phone:
+  peak 0.40: 96.7 / 0.8, 97.6 / 0.0;  0.50: 87.7 / 7.9, 89.5 / 2.9;  0.55: 82.7 / 7.9, 85.2 / 2.9;
+  0.60: 76.3 / 9.5, 77.1 / 5.9;  0.65: 73.2 / 9.5, 67.9 / 5.9;  0.70: 71.6 / 9.5, 63.0 / 10.2;
+  0.80: 68.5 / 9.5, 59.3 / 10.2;  1.00: 59.7 / 8.0, 56.1 / 10.2.
+  The model at 0.8 stands within a point of his own count of the heap drawn at 0.8 (69 and 59).
+- C. THE JUDGE'S OWN PAIRS (screens.json; LA1 1920x1080, land 2, land 8), nothing over them: 6,558 of 6,558,
+  8,664 of 8,664, 8,632 of 8,632: 100 in 100 each. HELD BY A TEST (the count is whole and passes; under a flat
+  veil it turns over in one step, never a share between). Under a flat veil of the heap's own colour as drawn
+  (79, 73, 70): read whole at a strength of 0.5, not at all at 0.6 (STATED; the test holds the same on a grey).
+  By the two colours alone (a scratch, not kept; STATED): the default palette is read up to a veil of 0.57
+  of that colour (0.46 under near white, 0.52 under near black); red_green 0.63; blue_yellow 0.65.
+- D. EVERY PALETTE of the plan's table, dark rim against bright line with nothing over: default 9.66 to 1,
+  red_green 13.37, blue_yellow 13.93 (the plan asks 3). HELD BY A TEST as "over the plan's ratio".
+- E. THE FINENESS OF THE RUN (a scratch, not kept; STATED), his heap, computer and phone: 36 stretches 8.8 and
+  4.6; 72 (as built) 9.5 and 5.9; 144: 7.2 and 4.9; a stretch unread under a quarter read: 6.4 and 4.0; under
+  three quarters: 20.1 and 7.4. The share does not move with any of them.
+
+PICKS (4; none has a line of the plan: its screen, game-plan/GAME-PLAN-settings.md `Paint dimensions and
+checks`, asks "at least 95% paired samples" of a mark with nothing over it and says nothing of a thing over it):
+1. THE FLOOR, the ONE named pick: READ_THROUGH.floor = 0.75 of the pairs read, on any one still. WHY: it fails
+   what the lead's order names the fault (69 and 59 at peak 0.8) and the keg's older puff made wider (72 and
+   72, the effects painter's count, not mine); it holds the keg's older puff at 0.6 that rides in T53 (82 and
+   83, his count) by 7 and 8 points. It holds the Dead Fuse at 0.6 by 1.3 and 2.1 points only: THIN, and said. NOT
+   70: 70 would pass the model's computer heap up to peak 0.75 and stands one point over the 69 the order
+   names. To undo: READ_THROUGH.floor, or `how.floor` at a call.
+2. THE RUN'S MOST: READ_THROUGH.run = 0.25 (the effects painter's "a quarter"). WHAT THE MEASURE SAYS: nothing
+   to move it. A heap of puffs never comes near it (5.9 to 10.2 in 100 at every strength of the model); it
+   fails by the share long before. The clause bites on ONE thing over ONE side (the test: three tenths of the
+   turn in one piece with six tenths of its pairs hidden: the share holds, the run fails). UNKNOWN: no still
+   of the game with such a cover was measured (a lord's body, a wall of an effect); an eighth would stand
+   3 points over the heap's own 9.5 and was not picked for that.
+3. `stretches` = 72 (five degrees each) and 4. `stretchRead` = 0.5: how a run is counted, a fineness. E above:
+   the run moves by 2 points between 36 and 144 stretches; at three quarters it doubles on the computer.
+WHAT THE COUNT DOES NOT KNOW (STATED, in its head): the run is counted round ONE middle, so of a still with
+several marks, or of a cross of two lanes, it says less than of one mark; the share does not suffer from it.
+
+A RULE THAT CANNOT BE BUILT AS WRITTEN: "Widen it" (the judge). The judge is tools/lib/mark-floor.mjs and
+tools/mark-floor.mjs, the tools' and not the marks' folder (rule 47). So the count lives in
+src/world/marks/dev/read-through.mjs beside it, and `npm run mark-floor` does not read it yet.
+ONE LINE FOR kit/REQUESTS.md: "tools/mark-floor.mjs --check: a row of src/world/marks/dev/screens.json that
+names `over` (a still of the same tick and window with the thing over the mark) is also counted by
+readThroughOf of src/world/marks/dev/read-through.mjs (on = over, off = marked, offBare = bare) and fails on
+its faults, said in the judge's own lines; a row with no `over` is judged as today."
+Until then a seat holds its own stills by importing readThroughOf in its own test (the effects painter's
+puffs: his test, his stills; the lead's word of 7:53 AM: "Until it lands his puffs' peak of 0.6 rides on his
+own test").
+
+NOT DONE (the rows after this one, in the lead's order): the fill() cure (red first, a rev of its own; the GPU
+UNKNOWN); the Dead Fuse spark sheet (as built beside one or two cures, 100 and 300 percent, palest and darkest
+floor, nothing wired); the rim's straight pieces on large fans; the endless-parts guard; after T52 lands the
+sheet from a ride of the rules for V1 and V5. Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3; 4,499 working
+minutes at 8:29 AM MT.
+
+
 ## MARKS 53: F1'S BEAM IN A RIDE OF THE RULES, THE RED; THE T52 HEAD MERGED INTO THE VANE BRANCH (Dec 6, 2026; written 8:15 AM MT, clock read)
 
 Branch `agent/world-marks-vane`. The lead's order of 7:53 AM MT: "THE CURE IS ORDERED, red first: a test that at
