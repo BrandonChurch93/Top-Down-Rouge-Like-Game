@@ -4,6 +4,74 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 56: WHAT THE PARTED FILL COSTS A STEP, MEASURED; MY LIST ON THE TRIAL OF T52 (Dec 6, 2026; written 9:13 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's order of 8:52 AM MT: "the time of a drawn step with one
+such live cone (Vane's Gate Sweep) and with four at once, before and after, on software drawing, by the
+game's own counter if it has one; if a cone whose reach changes costs more than it did by a tenth of a
+step's time, say so and offer the way to keep the three pieces from being made anew each step."
+
+- THE TOOL d45c18b751ad2c362ff6431652b11ab266e01d42: src/world/marks/dev/sweep-cost.mjs (new), the page's
+  ride() in dev/pack.ts (the states of a ride stepped and drawn with no new load between them; the clock is
+  handed by the measure, the page reads none), `fans` in dev/pack-state.ts (the cone laid four times about
+  one apex, each a quarter turn on and one tick further run, so that no two are one made shape). Dev files
+  alone; no file of the game changed.
+  MEASURED alone, niced, nothing beside: tsc 0 (9:01 AM MT); the marks' list 147 files, 2,573 passed, 4
+  failed, 0 skipped (9:11 to 9:13 AM MT), the four of tests/world/marks/sweep-beam-wired.test.ts as before.
+  NOT RUN: the whole npm test, the build.
+- THE GAME HAS NO COUNTER of a step's time (tools/measure-scene.mjs times a captured frame of the built
+  site); the measure's clock is the browser's own, in steps of a tenth of a millisecond.
+- WHICH CONE MAKES ANEW (STATED, read from the code): the Gate Sweep's tell stands (its reach and its angle
+  do not change: the three pieces are made once and kept); its STRIKE, as the rules hold the live fan, grows
+  its angle each tick, so every tick its fill is made anew: before one made sector a call of fill(), after
+  three. The measure rides both, and the strike handed with the part crossed (`part`).
+
+THE FIGURES (STATED: a tool's, held by no test; SwiftShader, browser 159.0.8154.6; V1 on LA1; the tell 75
+pictures a round, the strike 21; the first round left out; before = shapes.ts of the RED 68ae42c4 (sha256
+736a0752958764cb), after = of the GREEN 3db07e26 (e8a27ae82949828f); two runs each, taken in turns). A step
+of the rules is 16.667 ms; a tenth of it 1.667 ms.
+
+1. THE COMPUTER'S WINDOW, 1920x1080 (one run, after alone, 3 rounds timed): a step is 223 to 249 ms in the
+   middle, its 95th of 100 265 to 298 ms: the card's work on the pixels. Software drawing is fourteen
+   times too slow for a step here whatever the fill does, and nothing of a tenth of a step can be told in it.
+2. A WINDOW OF THE MEASURE'S OWN, 96x54 (no window of the game; the card's work falls with the pixels, the
+   making does not), 29 rounds timed, the middle step in ms, before | after:
+
+   | ride | one cone, before | one cone, after | four at once, before | four at once, after |
+   |---|---|---|---|---|
+   | tell (stands) | 1.7, 1.8 | 1.6, 1.6 | 2.0, 2.3 | 2.0, 2.0 |
+   | strike (made anew each tick) | 1.9, 2.2 | 1.9, 1.9 | 2.5, 2.6 | 2.5, 2.5 |
+   | strike with the part | 1.8, 1.9 | 1.7, 1.7 | 2.9, 3.2 | 4.1, 3.0 |
+
+   The scene's tick and draw alone (the list made, the shapes made), the middle: 0.2 to 0.3 before and 0.2
+   after for one cone; four at once 0.3 to 0.5 before and 0.4 to 0.6 after.
+3. 480x270, 11 rounds timed: the middle step 17.1 to 21.3 ms before and 17.2 to 23.8 ms after; two runs of
+   ONE code stand up to 3.3 ms apart there, so this window says nothing either way.
+
+WHAT IT SAYS: one live Gate Sweep costs no more than it did (the middle step is the same or a tenth of a
+millisecond less in every ride). Four at once: the same in the tell and in the strike; in the strike with
+the part one run of two stands 0.9 to 1.2 ms over the before's and the other inside it: UNDER A TENTH OF A
+STEP in the worst run, and not shown in the other. So no cone costs more than it did by a tenth of a step,
+by this measure. UNKNOWN: a real GPU; the game's own page (the lay is a dev page's, no bodies, no lord); how
+many shapes were made (the page has no count of them: STATED from the code alone).
+THE WAY, if it is ever wanted (not owed by the measure, not built): the fan's body laid as sectors of a
+fixed step of angle, whose keys come again, and one small piece for what is left over, so that a growing
+fan makes one small shape a tick; a rev of its own, red first.
+
+MY LIST ON trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (the lead's order of 8:56 AM MT; mailed 9:04 AM
+MT): run once, alone, niced, 9:02 to 9:04 AM MT: 142 files; 2,391 passed, 1 failed, 0 skipped. THE RED, not
+mine: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the players' way,
+or sets a state by hand, is listed": pipeline/drawn-over-cut.mjs has no row in
+tests/sim/cards/outside-rides.list.ts (the cards and chests builder's list). Every file of tests/world/marks
+is green on that head.
+
+THE DISK: the trial's checkout took it to 950 MB (under the stop); I threw away my own dist and my old stills
+of landed rounds (out/work, nothing of the repo, nothing another seat reads): 1.2 GB free at this writing.
+
+PICKS: none new. TAKES: 0 made, 0 kept.
+NEXT: the Dead Fuse spark sheet, to the lead first, nothing wired; then the cut cone's cure, red first.
+
+
 ## MARKS 55: THE CURE OF fill(), A CONE'S FILL PARTED WHERE ITS SIDES' STRIPS BEGIN AND END; WHAT IS NOT CURED; MY COUNT ON THE OLDER PUFF (Dec 6, 2026; written 8:49 AM MT, clock read; set right 8:50 AM MT: the first stamp said 8:52, a guess of mine, not the clock)
 
 Branch `agent/world-marks-vane` (T53). The lead's word of 6:58 AM MT: the fill() cure YES, red first, a rev of
