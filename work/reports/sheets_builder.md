@@ -12,6 +12,34 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## T53 ROW C ON LANDED MAIN: agent/world-sheets-chunks 4dc96d9de8eadee58ee8b8989b4b2ccbda845c07 (the lead's landing notice of 11:16 AM and his word of 9:58 AM MT, Dec 6; written 11:33 AM MT)
+
+**4dc96d9de** = ff64c3b71 (row C on the land's bytes, the section below) + a merge of main 7e5612b0 (round T52). No clash; no file of mine changed by the merge beyond what T52 took of me. BEFORE below is landed main 7e5612b0 itself, checked out and built; AFTER is 4dc96d9de. Chromium 156.0.8078.48, software drawing; every build in /dev/shm.
+
+- The list: 264 files passed, 4,008 passed, 0 failed, 53 skipped, 8 expected fail, 1 todo (tests/page tests/doorways tests/world/sheets tests/world/bodies tests/world/rider tests/world/effects tests/data/assets-rows.test.ts tests/scenes/level/no-wait.test.ts tests/app). tsc 0.
+- The build: scripts 3,436 to 593 (546 layouts' scripts); the largest script 2,236,676 B (game) to 800,784 B (`data~rules~game`, src/data/sound.json alone); game 437,683, world 484,372 + 15,991, the map 704,494, rules 738,145. index.html 16,951 to 18,850 B; the page's own script waits for 11 scripts of 572,209 B before, 15 of 574,914 B after. The list: 42 first files, 8,564,076 B.
+- Boot check, 1,000,000 B/s, four windows (wide, iPad, upright, sideways): BEFORE 58 PASS 0 FAIL, the fill's longest stand 2.3 to 2.5 s at 9.1 in 100, the Title after 10.6, 10.4, 10.2, 10.2 s. AFTER 58 PASS 0 FAIL, the longest stand 1.0 to 1.2 s at 30.3 in 100, the Title after 10.9, 10.8, 10.4, 10.5 s: 0.2 to 0.4 s LATER, one run each.
+- The same with each answer 100 ms before its first byte (`rtt=100`): the Title BEFORE after 11.1, 10.7, 10.6, 10.6 s; AFTER 11.1, 11.0, 10.7, 10.9 s: 0.0 to 0.3 s later; the longest stand 2.3 to 2.4 s before, 0.8 to 1.1 s after. WHY LATER (STATED, not measured apart): twice the scripts are brought three at a time, so more round trips; `AT_ONCE` of src/app/boot-mark.ts is the word to move if the price is not taken.
+- A FAULT OF MY CHECK, on main, with rtt=100 alone: 3 FAIL of 58 rows ("the fill moves by bytes, two moments a file apart": iPad and both phones): the file between the two stills was 2,521 B, 0.03 in 100 of the bar, under a pixel, so the stills count the same pixels. The fill's own width did move (6.0846 to 6.1116 in 100). The row is mine to cure (take the second still a pixel's share later); not cured in this rev. Without rtt the check is whole on both builds.
+- hostcheck --dir: BEFORE PASS, 3,781 files, 145,203,654 B, 3,506 paths; AFTER PASS, 938 files, 145,387,252 B, 4,022 paths.
+- What the played page asks for, beside the apps builder's `world.warm` at the Title (now on main), files and bytes with scripts and lists gzip'd, one run a window:
+
+| stretch | wide before | wide after | upright phone before | upright phone after |
+|---|---|---|---|---|
+| to the Title | 65, 5,096,769 | 82, 4,963,042 | 71, 4,949,257 | 79, 4,794,501 |
+| of them scripts | 41, 1,997,472 | 62, 2,026,897 | 47, 2,007,012 | 59, 2,015,408 |
+| while the Title stands | 331, 46,238,711 | 228, 46,195,588 | 325, 46,229,165 | 231, 46,206,940 |
+| of them scripts | 115, 235,350 | 8, 28,694 | 109, 225,804 | 11, 40,046 |
+| RIDE to the first step | 156, 7,761,054 | 70, 7,779,728 | 161, 7,748,759 | 70, 7,774,273 |
+| of them scripts | 108, 346,500 | 23, 147,896 | 113, 334,205 | 23, 142,441 |
+| scripts, all stretches | 264, 2,579,322 | 93, 2,203,487 | 269, 2,567,021 | 93, 2,197,895 |
+
+  The warming is seen: 216 to 220 pictures, 46.0 to 46.2 MB, come while the Title stands, and RIDE to the first step asks 7.8 MB (19.4 MB before the warming was on main). A stretch's edge moves a few files between runs (pictures before the Title 20 or 16; in the wide run of main the level's last 7 pictures, 7,268,702 B, came after the probe's quiet and are in no row), so read the scripts' rows.
+- A FINDING, not of this rev: the largest file the page asks for before the Title is now assets/la1/pack.json, 1,129,345 B as it lies (206,456 B gzip'd), asked by the warming. It is a list, not a script; the ruling C names scripts. The boot check's NOTE names it.
+- THE ONE TEST OF THE COUNT: mine, tests/page/boot-mark-scripts.test.ts test 2 (said to the apps builder at 9:59 AM; he answered nothing against it; his test of tests/app over `layoutScript` holds what the app owes, not the count).
+
+NOT RUN: the iPad and the sideways phone by the files probe; a second run a window; the whole page check; a real device or host; `npm run build` to dist/ on disk (every build here went to /dev/shm by the same vite command). Free disk 312 MB.
+
 ## T53 ROW C: THE BUILD'S SCRIPTS CUT BY THE FOLDERS' SEAMS; THE LAYOUTS ONE SCRIPT A FAMILY, TEXT SIZE AND SCREEN (the lead's rulings of 6:58 AM C, 8:52 AM and 9:29 AM MT, Dec 6; the apps builder's proposal of 8:43 AM; written 09:50 AM MT)
 
 **agent/world-sheets-chunks ff64c3b71993aaf6087edb461435861d7b68aa5f** (pushed) = agent/world-sheets-bytes 4869b55a1 (pushed with it: the land's bytes for the bar under RIDE, the row below) + RED df016705c + GREEN ebd09309f + RED c1a299e1d + GREEN ff64c3b71. Main was still fe55e8f6 when this was written (T52 not landed): NOTHING here is measured on landed main yet; every before and after below is the same base with and without the rule.
