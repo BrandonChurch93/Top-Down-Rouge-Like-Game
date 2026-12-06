@@ -155,6 +155,8 @@ export function markFrontOf(kind: string): MarkFront | null {
  * Not a number of the game.
  */
 const BEAM_HAIR = Math.sqrt(Number.EPSILON);
+/** The two sides of a beam's middle line: its breadth is the two halves. Not a number of the game. */
+const BEAM_SIDES = ['left', 'right'].length;
 
 /** Whether a sector's middle and half angle lie between the two sides of a whole fan, the angles read round the circle. */
 function pastSide(dir: number, halfAngle: number, whole: { dir: number; halfAngle: number }, hair: number): boolean {
@@ -177,8 +179,12 @@ function pastSide(dir: number, halfAngle: number, whole: { dir: number; halfAngl
  *    fan's too of a half angle over nought between the fan's two sides;
  *    a head: a sector with the mark's `x`, `y`, `rInner`, `rOuter`, of a half angle over nought between the
  *    fan's two sides;
- *    a beam: a capsule from the fan's point (`x0`, `y0`), of a length over nought and no more than the
- *    fan's `rOuter`, its middle line between the fan's two sides, and twice its `r` the mark's `wide`.
+ *    a beam: the rules' lane from the fan's point, a capsule drawn in at both ends by half the mark's
+ *    `wide` (the lords' geometry.ts, lane; the lead's rule of Dec 3, 2026, 5:27 PM MT): `x0`, `y0` half
+ *    the breadth from the fan's point on the beam's own middle line, so that the round end begins AT the
+ *    point and hurts nothing behind it; of a length over nought; `x1`, `y1` no farther from the point
+ *    than the fan's `rOuter` less half the breadth, so that the far round end reaches no farther than
+ *    the rim; its middle line between the fan's two sides; and twice its `r` the mark's `wide`.
  * In the tell the shape is not asked. The bed asks this of every hazard of every ride.
  */
 export function frontStrays(hazard: Hazard): string[] {
@@ -196,13 +202,21 @@ export function frontStrays(hazard: Hazard): string[] {
   const front = hazard.shape;
   if (row.front === 'beam') {
     if (front.kind !== 'capsule' || whole.kind !== 'sector') return [...faults, `the mark says ${mark.kind} and the live shape is a ${front.kind}, not a beam (a capsule)`];
-    if (front.x0 !== whole.x || front.y0 !== whole.y) faults.push(`the live beam begins at (${front.x0}, ${front.y0}), not at the fan's point (${whole.x}, ${whole.y})`);
+    // Half the breadth the mark says: how far the lane's two ends are drawn in (the capsule's own r where the mark says none, a fault named above).
+    const half = mark.wide !== undefined && mark.wide > 0 ? mark.wide / BEAM_SIDES : front.r;
+    const sx = front.x0 - whole.x;
+    const sy = front.y0 - whole.y;
+    const start = hypot(sx, sy);
+    const begins = Math.abs(start - half) <= half * BEAM_HAIR;
+    if (!begins) faults.push(`the live beam begins ${start} from the fan's point (${whole.x}, ${whole.y}), not half its breadth (${half}): its round end reaches behind the point or stands off it`);
     const dx = front.x1 - front.x0;
     const dy = front.y1 - front.y0;
     const long = hypot(dx, dy);
     if (!(long > 0)) faults.push('the live beam has no length');
     else {
-      if (long > whole.rOuter * (1 + BEAM_HAIR)) faults.push(`the live beam is ${long} long, past the fan's rim (${whole.rOuter})`);
+      if (begins && (Math.abs(sx * dy - sy * dx) > start * long * BEAM_HAIR || sx * dx + sy * dy <= 0)) faults.push(`the live beam's middle line passes the fan's point (${whole.x}, ${whole.y}) by`);
+      const far = hypot(front.x1 - whole.x, front.y1 - whole.y) + half;
+      if (far > whole.rOuter * (1 + BEAM_HAIR)) faults.push(`the live beam reaches ${far} from the fan's point, past the fan's rim (${whole.rOuter})`);
       if (pastSide(atan2(dy, dx), 0, whole, BEAM_HAIR)) faults.push(`the live beam's middle line (${atan2(dy, dx)}) leaves the whole fan (middle ${whole.dir}, half angle ${whole.halfAngle})`);
     }
     if (mark.wide !== undefined && front.r + front.r !== mark.wide) faults.push(`the live beam is ${front.r + front.r} broad, the mark says ${mark.wide}`);

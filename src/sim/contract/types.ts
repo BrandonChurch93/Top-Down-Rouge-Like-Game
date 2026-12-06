@@ -1083,9 +1083,12 @@ export type HazardShape = AnyShape | HoledShape;
  *    Sweep; the fault the lead took at 7:53 AM MT: the strike was a missile over bare ground and a player
  *    could not see where it hurt). The mark carries mark.wide the beam's whole breadth in L, from the lock
  *    (HazardMark.wide), so that a reader has it from the tell's first tick. On a live tick Hazard.shape is
- *    the beam: a capsule from the fan's point (x0, y0 the mark's x, y) to a far end no farther from it than
- *    the fan's rOuter, its middle line between the fan's two sides, its r half of mark.wide. The word says
- *    no turn: which way the beam crosses is read from the state, tick by tick.
+ *    the beam, the rules' own lane from the fan's point (R198: "what hurts stays the rules' lane"): a
+ *    capsule drawn in at both ends by half of mark.wide, so that its round ends reach neither behind the
+ *    fan's point nor past the fan's rOuter (x0, y0 half the breadth from the mark's x, y on the beam's
+ *    middle line; x1, y1 no farther from them than rOuter less half the breadth), its middle line
+ *    between the fan's two sides, its r half of mark.wide. The word says no turn: which way the beam
+ *    crosses is read from the state, tick by tick.
  *  - 'sweep.head' and 'sweep.against.head': a cone across which a narrow head turns (ENEMIES-lords.md, A6
  *    Hung Chain), with the state's growing angle or against it, as 'sweep' and 'sweep.against' say it: the
  *    words are those two, a point and one word more. On a live tick Hazard.shape is the head: a sector from
@@ -1116,7 +1119,7 @@ export type HazardShape = AnyShape | HoledShape;
  * PICK (the place in the list): the sweep's three right behind 'sweep.against' and 'cone.front' behind
  * them, the cone's kin together; 'ring.front' right behind 'ring'. No reader of src reads a word's place.
  * WRITER of 'sweep.beam': none yet (`kind: 'sweep.beam'`).
- * WRITER of 'sweep.head': none yet (`kind: 'sweep.head'`).
+ * WRITER of 'sweep.head': `kind: 'sweep.head'` in src/sim/boss/lords/monarch.ts.
  * WRITER of 'sweep.against.head': none yet (`kind: 'sweep.against.head'`).
  * WRITER of 'cone.front': none yet (`kind: 'cone.front'`).
  * WRITER of 'ring.front': none yet (`kind: 'ring.front'`).

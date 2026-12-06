@@ -74,9 +74,15 @@ function lay(state: State, word: string, whole: Sector | Ring, wide?: number): H
   h.mark = { kind: word as HazardMarkKind, shape: { ...whole }, from: tick, ...(wide === undefined ? {} : { wide }) } as Hazard['mark'] & object;
   return h;
 }
-/** A beam a body broad from the fan's point to its rim, down a bearing. */
+/**
+ * A beam a body broad from the fan's point to its rim, down a bearing, as the rules' lane lays it (the lords'
+ * builder's mail of Dec 6, 2026, 11:51 AM MT; src/sim/boss/lords/geometry.ts, lane; the lead's rule of Dec 3,
+ * 2026, 5:27 PM MT: "a capsule as wide as the lane, drawn in at both ends"): the capsule's two ends stand half
+ * the breadth inside the stretch from the point to the rim, so that its round ends reach past neither.
+ */
 function beam(whole: Sector, bearing: number): Capsule {
-  return { kind: 'capsule', x0: whole.x, y0: whole.y, x1: whole.x + cos(bearing) * whole.rOuter, y1: whole.y + sin(bearing) * whole.rOuter, r: BODY / SIDES.length };
+  const r = BODY / SIDES.length;
+  return { kind: 'capsule', x0: whole.x + cos(bearing) * r, y0: whole.y + sin(bearing) * r, x1: whole.x + cos(bearing) * (whole.rOuter - r), y1: whole.y + sin(bearing) * (whole.rOuter - r), r };
 }
 /** The aims of this file: four a quarter turn apart, each a little off the axis. */
 const AIMS = [0, 1, 2, 3].map((quarter) => quarter * FULL + FULL / PI);
@@ -178,7 +184,7 @@ describe('R-SWEEP-3, `sweep.beam`: the mark carries the beam\'s breadth, and the
     }
   });
 
-  it('a live shape that is no capsule strays; so does a beam from another point, one whose middle line leaves the fan, one that reaches past the rim, one of no length, and one of another breadth', () => {
+  it('a live shape that is no capsule strays; so does a beam from another point, one that begins on the fan\'s point itself (its round end hurts half a breadth behind the point), one whose middle line passes the point by, one whose middle line leaves the fan, one whose round end reaches past the rim, one of no length, and one of another breadth', () => {
     const { state } = makeFixture();
     const h = lay(state, BEAM, fan(state, AIMS[0]!), BODY);
     const whole = h.mark!.shape as Sector;
@@ -188,11 +194,16 @@ describe('R-SWEEP-3, `sweep.beam`: the mark carries the beam\'s breadth, and the
     expect(frontStrays(h).length).toBe(1);
     h.shape = { ...good, x0: good.x0 + BODY };
     expect(frontStrays(h).length).toBeGreaterThan(0);
+    h.shape = { ...good, x0: whole.x, y0: whole.y };
+    expect(frontStrays(h).length).toBe(1);
+    // The start a half breadth from the point, a quarter turn off the bearing: the middle line passes the point by.
+    h.shape = { ...good, x0: whole.x + cos(AIMS[0]! + FULL) * good.r, y0: whole.y + sin(AIMS[0]! + FULL) * good.r };
+    expect(frontStrays(h).length).toBe(1);
     for (const side of SIDES) {
       h.shape = beam(whole, AIMS[0]! + side * FULL);
       expect([side, frontStrays(h).length]).toEqual([side, 1]);
     }
-    h.shape = { ...good, x1: good.x0 + (good.x1 - good.x0) * SIDES.length, y1: good.y0 + (good.y1 - good.y0) * SIDES.length };
+    h.shape = { ...good, x1: whole.x + cos(AIMS[0]!) * whole.rOuter, y1: whole.y + sin(AIMS[0]!) * whole.rOuter };
     expect(frontStrays(h).length).toBe(1);
     h.shape = { ...good, x1: good.x0, y1: good.y0 };
     expect(frontStrays(h).length).toBe(1);
@@ -324,7 +335,8 @@ describe('the sentences of the three rows, and an item that says each form of `p
       'T53 (kit/REQUESTS.md R198 and R199, the marks\' painter\'s R-SWEEP-3 and R-SWEEP-4, ruled by the lead Dec 6, 2026, 7:53 AM MT and ordered 10:16 AM MT',
       '\'sweep.beam\': a cone whose strike is a beam turning across it',
       'mark.wide the beam\'s whole breadth in L',
-      'a capsule from the fan\'s point',
+      'the rules\' own lane from the fan\'s point',
+      'a capsule drawn in at both ends by half of mark.wide',
       '\'sweep.head\' and \'sweep.against.head\': a cone across which a narrow head turns',
       'a sector from the fan\'s point between its two radii, anywhere inside the fan',
       '\'cone.front\' and \'ring.front\': a footprint that stays marked whole to its last live tick while the front that hurts travels inside it',
