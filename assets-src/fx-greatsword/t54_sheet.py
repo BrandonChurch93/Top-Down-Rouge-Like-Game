@@ -3,7 +3,8 @@
 
   1. THE LANCE'S BAND, BEFORE BESIDE AFTER, on the palest paving and the darkest floor, the computer: the band at the
      fill's strength of before (0.32) beside the band as built (0.5), each beside the same step with no band; the last
-     live step and four steps on (held, fading).
+     live step and four steps on (held, fading). The script found the band BEFORE outside the rules' lane at the two
+     corners of its far end; as built it is not (it dies on a pixel).
   2. THE GREATSWORD'S TWO SIDES NEAR HIM, the palest paving, the computer: the fill at 0.5 as on the sheet of 2:00 PM
      (the softening by an angle alone, 0.06), a TRIAL not built (the same softening widened to 0.3), and AS BUILT (the
      layers' points set forward, REACH.softNear): near him at 300 percent, and the whole wedge at 100 percent at the
@@ -139,9 +140,9 @@ def band_page(main_sha, sha, alpha, look, pages_dir):
             grid.append((f'{says}. Step {age}: {note} (tick {x["tick"]}). Before reads {x["before"]["strength_read"]}, after {x["after"]["strength_read"]}', tiles))
             if x['after']['strength_read'] > alpha + 0.03 and age == BAND_AGES[0][0]:
                 S.die(f'band {floor} step {age}: the band reads {x["after"]["strength_read"]}, stronger than the fill\'s {alpha}')
-            for k in ('before', 'after'):
-                if x[k]['band_seen_outside_the_rules_lane_px'] > 0:
-                    S.die(f'band {floor} step {age}: {x[k]["band_seen_outside_the_rules_lane_px"]} px of the band {k} outside the rules\' lane')
+            # BEFORE laid its widest layers as boxes as long as the whole hit: their corners pass the lane's round end (found by this script; cured red first)
+            if x['after']['band_seen_outside_the_rules_lane_px'] > 0:
+                S.die(f'band {floor} step {age}: {x["after"]["band_seen_outside_the_rules_lane_px"]} px of the band after outside the rules\' lane')
     cols = ['NO BAND (the game of this tree: no item of the state reach is listed)', 'BEFORE: the band at the fill\'s 0.32 (the tree of 550b367f\'s reach.ts)', f'AFTER, AS BUILT: the band at the fill\'s {alpha}']
     p13, d13, p17, d17 = M['pale'][13], M['dark'][13], M['pale'][17], M['dark'][17]
     head = [
@@ -155,7 +156,8 @@ def band_page(main_sha, sha, alpha, look, pages_dir):
         f'THE DARKEST FLOOR, the last live step: the floor {d13["after"]["floor_without_band_brightness"]}; the band lifts it by {d13["before"]["rise_of_brightness"]} before and {d13["after"]["rise_of_brightness"]} after ({d13["before"]["rise_rgb"]} and {d13["after"]["rise_rgb"]}); '
         f'four steps on: {d17["before"]["rise_of_brightness"]} and {d17["after"]["rise_of_brightness"]} (it reads {d17["before"]["strength_read"]} and {d17["after"]["strength_read"]}).',
         f'THE LANE on the still: {p13["the_lane_long_px"]} px long, {p13["the_lane_half_wide_px"]} px half wide; the band is seen out to {p13["after"]["half_width_seen_px"]} px from its middle line (paving) and {d13["after"]["half_width_seen_px"]} px (dark floor); '
-        f'px of band outside the rules\' lane: 0 in every still (the script dies on one). The stills differ: after from before on {p13["px_that_differ"]["after_from_before"]} px (paving) and {d13["px_that_differ"]["after_from_before"]} px (dark floor) at the last live step.',
+        f'PX OF BAND OUTSIDE THE RULES\' LANE (the capsule of the item, 1 px of grace): BEFORE {p13["before"]["band_seen_outside_the_rules_lane_px"]} (paving) and {d13["before"]["band_seen_outside_the_rules_lane_px"]} (dark floor) at the last live step, at the two corners of its far end '
+        f'(the widest layers were boxes as long as the whole hit; the lane ends round); AFTER 0 in every still (the script dies on one): the layers now stand inside the round end, red first. The stills differ: after from before on {p13["px_that_differ"]["after_from_before"]} px (paving) and {d13["px_that_differ"]["after_from_before"]} px (dark floor) at the last live step.',
     ]
     im = R.page('The Lance\'s band, before beside after: the palest paving and the darkest floor, computer', head, cols, cell[0], grid, [], faults)
     stem = f'Dusk Knight - Lance band before 0.32 beside after 0.5, the palest paving and the darkest floor, the last live step and four steps on, computer - main {main_sha}'

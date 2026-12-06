@@ -64,7 +64,11 @@ export const REACH = {
   band: 1,
   /** The band's layers (none stronger than a thirtieth, as the fill's; 12 before the fill stood at 0.5). */
   bandLayers: 24,
-  /** The band's two sides and its far end: the layers go evenly from the lane's whole width down to this share less of it, and each is shorter at the far end by the same share of the lane's half width. */
+  /**
+   * The band's two sides and its far end: the layers go evenly from the lane's whole width down to this share less of it, and each is shorter at the
+   * far end by the same share of the lane's half width, and no longer than the lane's round end allows at its width (MEASURED on the drawn stills of
+   * Dec 6, 2026, 2:40 PM MT: 378 and 335 px of the band lay outside the rules' lane at the two corners of its far end; 0 since).
+   */
   bandSoft: 0.5,
 } as const;
 
@@ -181,7 +185,9 @@ export function lanceBand(ready: () => boolean): WorldPainter {
     const rot = Math.atan2(dy, dx);
     for (let i = 0; i < n; i++) {
       const less = n > 1 ? (REACH.bandSoft * i) / (n - 1) : 0;
-      const long = out - item.size * less;
+      // no paint outside the rules' lane: the lane ends round, so a layer's far corners stand on the round end or before it
+      const wide = 1 - less;
+      const long = Math.min(out - item.size * less, lane + item.size * Math.sqrt(Math.max(0, 1 - wide * wide)));
       if (!(long > 0)) continue;
       sink.add('box', item.x + (ux * long) / 2, item.y + (uy * long) / 2, long, item.size * 2 * (1 - less), rot, REACH.colour, a);
     }
