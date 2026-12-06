@@ -109,8 +109,9 @@ function ride(land: number): { rows: Map<string, Seen>; notes: string[] } {
   return { rows, notes };
 }
 
-describe.skipIf(lands.length === 0)('a measure: what every lord\'s danger hazard is told with, hurts with and prints', () => {
-  for (const land of lands) {
+// Unasked, the lands are still named, each a skipped test, so that the file's count says what was not ridden.
+describe.runIf(lands.length > 0)('a measure: what every lord\'s danger hazard is told with, hurts with and prints', () => {
+  for (const land of lands.length > 0 ? lands : LANDS) {
     it(`land ${land}: ${lordSection(data, land).name}`, () => {
       const section = lordSection(data, land);
       const { rows, notes } = ride(land);
