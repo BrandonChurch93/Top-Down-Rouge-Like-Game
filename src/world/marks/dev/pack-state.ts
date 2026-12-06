@@ -203,6 +203,12 @@ export interface Asked {
    * the rules hold it today); `reduce` true, the tell is handed with Reduce Motion's bit.
    */
   lord?: boolean;
+  /**
+   * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
+   * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
+   * last and one tick of the strike (or of the tell) further run, so that no two are one shape. 1 where left out.
+   */
+  fans?: number;
   /** Of the lay `sweep`, read by the page (dev/sweep-hand.ts): `notch` false, a card with notches (A6) is handed without them. */
   notch?: boolean;
   part?: boolean;
@@ -516,7 +522,14 @@ export function packState(asked: Asked, aspect: number): PackState {
     const apex = { x: rider.x - u.x * card.reach * SWEEP_LAY.rider + u.y * card.reach * SWEEP_LAY.aside, y: rider.y - u.y * card.reach * SWEEP_LAY.rider - u.x * card.reach * SWEEP_LAY.aside };
     state.view.x = apex.x + u.x * card.reach * SWEEP_LAY.look;
     state.view.y = apex.y + u.y * card.reach * SWEEP_LAY.look;
-    if (asked.marks !== 'none') laySweep(state, card, { at: apex, aim, tick, live: asked.marks === 'live', share: asked.share ?? 0, spent: asked.spent ?? 0, whole: asked.part === true && asked.word !== false });
+    if (asked.marks !== 'none') {
+      const live = asked.marks === 'live';
+      // One tick of the strike, or of the tell, as a share of it (the rules' ticks in a second: `tick`).
+      const one = 1 / Math.max(1, Math.round((live ? card.strikeS : card.tellS) * tick));
+      for (let k = 0; k < Math.max(1, Math.round(asked.fans ?? 1)); k++) {
+        laySweep(state, card, { at: apex, aim: aim + (k * Math.PI) / 2, tick, live, share: (asked.share ?? 0) + (live ? 0 : k * one), spent: (asked.spent ?? 0) + (live ? k * one : 0), whole: asked.part === true && asked.word !== false });
+      }
+    }
     if (asked.lord === true) layLord(state, data, apex, aim);
     // The apex, the rider's place, then the far end of the fan's middle line and of its two sides (the side
     // the blade enters at first): the sheet reads the picture there.
