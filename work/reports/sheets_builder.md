@@ -12,6 +12,57 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE THIRD HEAD TESTED; THE LAY MEASURED BESIDE IT; THE CUE'S 18 GREEN ON A BRANCH; THE CLOSER CUT A BODY; THE BAR BY BYTES RULED (the lead's mails of 6:06, 6:07 and 6:26 AM MT, Dec 6; the apps builder's of 5:50, the bodies builder's of 6:39; written 6:39 AM MT, 4,666 working minutes, df 826 MB)
+
+**The third head of T51, trial/t51c ebe45feb, tree d01f2a86 (MEASURED 6:08 to 6:17 AM, mailed 6:17).** `pack --check`: 65 parts, 4 packs, 41 sheets, 3,077 frames, 51,806,808 B, whole; items 56, 3,476,308 B; menus' pictures 2, 879,436 B. The ledger's peak 298,392,108 B of 300 MB, PASS, the committed TSV the tool's own; iPad played 256.8 MB. tests/page/boot-mark.test.ts 10 passed. My list: 156 files, 2,421 passed, 0 failed, 18 skipped, 3 expected fail, 341 s; tsc clean. NOT RUN: build (df under 1 GB), the boot check, the whole npm test.
+
+**The lead's boot check on that head's build (his lines, 6:26 AM; STATED here):** 39 PASS, 1 FAIL. The count is cured (45 in each window). The FAIL: wide, the fill the same in the stills at 2 s and 6 s (set 24.4444% then 35.5556%); the Title stood after 15.7, 13.0, 14.6, 12.6 s. Ruled: it does not hold T51. T52 ROW: THE BAR MOVES BY BYTES (each file's size from a list made at the build; fill = bytes come / bytes of the list; a file in transit counted where the page can read it), above 0 from the first file, red first; the check reads the fill at two moments a file apart, not at two typed seconds.
+
+**The tighter lay beside the third head (LOCAL branch local/lay-on-t51c, never pushed; MEASURED 6:18 to 6:35 AM).** f9275d26 merged with ebe45feb: one conflict, pipeline/PICTURE-MEMORY.tsv (made anew by the tool). `npm run art` on the merged tree wrote the SAME bytes as f9275d26 holds: no file of public/assets/, packs.json or LEVELS.tsv differs. `pack --check` whole (65 parts, 41 sheets, 3,077 frames, 51,760,884 B). THE PEAK 294,476,332 B of 300 MB: 3,915,776 B under the head's 298,392,108, as summed before. iPad played 252.9 MB. My list on that tree: 156 files, 2,424 passed, 0 failed, 18 skipped, 3 expected fail, 313 s; tsc clean. PACK.md carries the measured lines and the line on the power of two (no reader needs it); the proof sheet lies under pipeline/art/proof/. When main lands with the tree d01f2a86, agent/world-sheets-lay merged with main and these files gives this same tree, read back by its hash before the hand-in.
+
+**The mount cue's 18 stages, GREEN (agent/world-sheets-cue-green e69388be, pushed, NOT handed in: it adds to the peak and rides after the lay).** Over the lay f9275d26 and the red b43c668c (cherry-picked 5bdda2af). 18 approved copies under assets-src/items/original/ (16,192,556 B; all 18 blobs were in the clone); 18 recipe rows by the data's ids with a `size` of their own, 144 by 108 each (the phones' evolve_fuse_choice asks 144 by 112.5 px); `pipeline/art/items.mjs` learns `size` (`sizeFault`: never up, never over the long side, the shape kept); `--check` holds each file to its row. MEASURED: 18 files, 106,056 B; 1,119,744 B if all are held; the folder 74 files, 3,582,364 B, 37,461,364 B if all are held. THE PEAK on that tree 294,291,112 B (293,065,312 before: +1,225,800 = the pictures and their kept bytes). items.test.ts + cue.test.ts: 27 passed; the wide list before the last edit of items.test.ts: 153 files, 2,242 passed, 2 failed (the items' clause since cured; tests/world/bodies/big/packed.test.ts's WAITING line, which the third head cures). Proof: assets-src/items/proof/Dusk Knight - the mount cue's 18 stages at their size and three times - 2704x1524.jpg, LOOKED AT: each whole, the six lines in the data's order.
+- CHANGED in items.test.ts, said so nothing is loosened in silence: the 18 carry the index's `passed` (the 56 stay working picks; ASSETS.md says PASSED, NOT A FINAL APPROVAL of each of the 18 originals); the cap "no layout draws an item larger than its file" is held for the 56 as before and for the 18 by cue.test.ts; only 6 of the 18 stand in a layout (the layouts are composed states), so "asked by a layout" is held for the 56 and "a stage a layout names is one of the 18" for the stages.
+- NOT BOUND: src/ui/item-art.ts (the screens') names no mutation's id; no screen asks for the 18 until it does.
+- FOUND WHILE THERE, not of this sha (UNKNOWN whether a player sees it; mailed to the lead with the lay): the layouts name a larger cut by a tail, `<id>_1280.webp`; items.test.ts never read those 31 asks. Six of them, on the upright phone alone (evolution and fusion, the picture of the evolved or fused weapon), ask a box of 762 by 588 px of a file of 432 by 432: drawn 588 px it is 1.36 times its file; by the cap of 2:17 AM it stands 432 px in a box of 588.
+
+**The closer cut, a line a body (MEASURED dry 6:10 AM on the lay's tree: all 30 bodies of land 1 with the word, built in memory, nothing written; every source holds 131.38 px a L).** Bytes loaded today, at the closer cut, more; * = in LA1.10 (the peak's level):
+| group | today | closer | more |
+|---|---|---|---|
+| * castellan-vane | 33,349,632 | 61,014,016 | 27,664,384 |
+| fox-plunder-rider | 11,730,944 | 21,397,504 | 9,666,560 |
+| * skull-banner-warchief | 11,501,568 | 20,185,088 | 8,683,520 |
+| * houndmaster | 10,158,080 | 18,399,232 | 8,241,152 |
+| * siege-breaker-ogre | 9,895,936 | 18,128,896 | 8,232,960 |
+| giant-battering-rammer | 9,666,560 | 17,342,464 | 7,675,904 |
+| * ogre-knight-elite | 9,797,632 | 17,268,736 | 7,471,104 |
+| powder-badger | 10,125,312 | 17,596,416 | 7,471,104 |
+| battlement-gargoyle | 10,125,312 | 17,272,832 | 7,147,520 |
+| * ironclad-captain | 8,273,920 | 14,843,904 | 6,569,984 |
+| giant-boar-raider | 8,912,896 | 15,466,496 | 6,553,600 |
+| * boar-raider-elite | 7,798,784 | 13,795,328 | 5,996,544 |
+| giant-gargoyle-hound | 6,356,992 | 11,206,656 | 4,849,664 |
+| * gargoyle-hound-elite | 5,488,640 | 9,535,488 | 4,046,848 |
+| brigand-quarrelmaster | 4,358,144 | 7,634,944 | 3,276,800 |
+| brigand-crossbowman-elite | 4,341,760 | 7,569,408 | 3,227,648 |
+| * ogre-knight | 2,867,200 | 5,013,504 | 2,146,304 |
+| * battering-rammer | 2,260,992 | 3,964,928 | 1,703,936 |
+| * warhorn-herald-tougher | 1,392,640 | 2,482,176 | 1,089,536 |
+| * warhorn-herald | 1,441,792 | 2,523,136 | 1,081,344 |
+| brigand-crossbowman | 983,040 | 1,744,896 | 761,856 |
+| * brigand-crossbowman-tougher | 966,656 | 1,638,400 | 671,744 |
+| * camp-looter | 876,544 | 1,507,328 | 630,784 |
+| * rookery-gargoyle | 786,432 | 1,351,680 | 565,248 |
+| * warchief-standard | 933,888 | 1,425,408 | 491,520 |
+| * siege-sapper | 606,208 | 1,081,344 | 475,136 |
+| * gargoyle-hound | 638,976 | 1,097,728 | 458,752 |
+| * boar-raider | 561,152 | 942,080 | 380,928 |
+| * carrion-crow-swarm | 411,648 | 729,088 | 317,440 |
+LA1.10's twenty: 110,008,320 today, 86,919,168 more; all: 137,549,824 more. The lead's ten regulars (6:26 AM): 8,521,728 B more in all, 7,759,872 of it at the peak (the plain crossbowman is not in LA1.10).
+- THE WORD IS THE FOLDER'S OWNER'S: asked 6:37 and 6:38 AM. The bodies builder: YES for his seven, one sha over his baked head; a closer cut reds tests/world/bodies/outline-judge.test.ts ("measured every body at the cut the game's pack holds it at") until he runs the judge on my packed sha and hands a child over it (about 20 minutes of machine). The knight's painter (crossbowman, herald) and the giants' painter (rammer): asked, not yet answered.
+- THE SUM AHEAD (a sum, not a measure): 294,476,332 after the lay; + Boar Raider and Hound 839,680; + the cue's 18 1,225,800; + land 1's props closer 1,343,488 = 297,885,300; the other eight regulars 7,682,048 more (6,920,192 at the peak). The second step of the lay (widths in steps of 32, dry 3,473,408 B back) is what makes the room.
+
+**The apps builder's YES (5:50 AM)** to one optional word on createAppGame's third argument, `first?: (files: number) => void`, called once at the first `takes()` that finds the first screen lacking; a T52 row of his on the landed main. With the lead's ruling of 6:26 the word must carry bytes or addresses; asked of him anew when the list's shape stands.
+
 ## T52 FIRST ROW IN THE MAKING: THE TIGHTER LAY BUILT AND PACKED ON MY TREE (NOT HANDED IN: IT WAITS FOR THE LANDED MAIN); THE SECOND CUT'S ONE ATTRIBUTE 3f74c1af (the lead's mails of 5:09 and 5:18 AM MT, Dec 6; the effects painter's of 5:09, the bodies builder's of 5:20, the data builder's of 5:25 AM; written 05:38 AM MT, clock read; 4605 working minutes since 12:53 AM Dec 3; df 851 MB)
 
 **The second cut.** agent/world-sheets-t51 3f74c1afc1afaf5946ea80f4200287f419447411, ONE sha over fd29068b: index.html, `data-files="380"` to `"45"` and nothing else (`git diff --stat`: 1 file, 1 insertion, 1 deletion). The 45 is the LEAD's count on trial/t51 586bae19's build (his boot check, 5:03 and 5:06 AM, four windows); STATED by me. MEASURED on it: tests/page/boot-mark.test.ts and tests/doorways/rights.test.ts, 2 files, 15 passed. NOT RUN: tsc, the build, the boot check. Taken by the lead at 5:18 AM for the cut of 6:00 AM.
