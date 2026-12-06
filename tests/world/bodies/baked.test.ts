@@ -14,6 +14,7 @@ import { FLAG } from '../../../src/world/index';
 import { PAINTED } from '../../../src/world/bodies/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import { regularBody, regularPainter, SHADOW_FRAME } from '../../../src/world/bodies/regular';
+import { GLASS, ICE, glassStands, iceVeil } from '../../../src/world/bodies/ice';
 import type { FrameBook, FrameFacts } from '../../../src/world/bodies/regular';
 import { BODY_TEST_LIMIT_MS } from './limit';
 import { withWord } from './made';
@@ -21,6 +22,8 @@ import { readPng } from './png';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
+/** The tint that leaves a picture as it is (the contract's plain tint). */
+const WHITE = 0xffffff;
 const BOAR = PAINTED[0]!;
 const ELITE = PAINTED.find((b) => b.elite === true)!;
 const item = (look: string, form: string, over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: 0, ...over });
@@ -65,6 +68,44 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     regularPainter(body, baked)(item(BOAR.id, 'regular', { flags: FLAG.untargetable }), s.sink);
     expect(s.laid.map((l) => l.frame)).toEqual([SHADOW_FRAME, `${BOAR.part}/move-1`]);
     expect(s.laid[1]!.alpha).toBe(edgeAndShadow().contourAlpha);
+  });
+
+  it('THE VEIL OF A BAKED BODY HELD IN ITS ICE (the lead\'s ruling of Dec 6, 2026, 6:58 AM MT: "the veil laid so that the edge stays dark"): its key drawn in the ice\'s colour, and no wash laid over it', () => {
+    const ice = iceVeil().rgb;
+    const heldOf = (book: FrameBook, form: 'regular' | 'elite' = 'regular', over: Partial<WorldItem> = {}): Laid[] => {
+      const s = sink(0);
+      const of = form === 'elite' ? regularBody(ELITE.id, ELITE.part, true) : body;
+      regularPainter(of, book)(item(of.id, form, { flags: FLAG.stunned, ...over }), s.sink);
+      return s.laid.filter((l) => l.frame.startsWith(`${of.part}/`));
+    };
+    const keyOf = (laid: Laid[]): Laid[] => laid.filter((l) => !l.frame.includes('/flash-') && !l.frame.includes('/edge-'));
+    const washOf = (laid: Laid[]): Laid[] => laid.filter((l) => l.frame.includes('/flash-') && l.tint === ice);
+    // the painted ice stands in both books: every held body is within it
+    expect([glassStands(two), glassStands(baked)]).toEqual([true, true]);
+    // RED CONTROL: a body whose edge is a frame of its own, as before: its key plain, its edge, and the wash over them
+    const a = heldOf(two);
+    expect(keyOf(a).map((l) => l.tint)).toEqual([WHITE]);
+    expect(a.filter((l) => l.frame.includes('/edge-'))).toHaveLength(1);
+    expect(washOf(a).map((l) => l.alpha)).toEqual([ICE.fill * GLASS.wash]);
+    // the baked body: ONE picture of the body, in the ice's colour (the colour times the key: a dark edge stays dark), whole
+    for (const book of [baked, bakedWithEdges]) {
+      const b = heldOf(book);
+      expect(b).toHaveLength(1);
+      expect(keyOf(b).map((l) => [l.tint, l.alpha])).toEqual([[ice, 1]]);
+      expect(b[0]!.frame).toBe(keyOf(a)[0]!.frame);
+    }
+    // a baked elite: its lines by code as they are, its key in the ice's colour, and no wash
+    const e = heldOf(baked, 'elite');
+    expect(keyOf(e).map((l) => l.tint)).toEqual([ice]);
+    expect(washOf(e)).toHaveLength(0);
+    expect(e.filter((l) => l.frame.includes('/flash-')).length).toBeGreaterThan(0);
+    // a baked body that is not held is drawn plain
+    const s = sink(0);
+    regularPainter(body, baked)(item(BOAR.id, 'regular'), s.sink);
+    expect(s.laid.filter((l) => l.frame.startsWith(`${BOAR.part}/`)).map((l) => l.tint)).toEqual([WHITE]);
+    // a held baked body at a hit: the hit's white shape over the key in the ice's colour, and still no wash
+    const h = heldOf(baked, 'regular', { flags: FLAG.stunned | FLAG.flash });
+    expect(h.map((l) => [l.frame.includes('/flash-'), l.tint])).toEqual([[false, ice], [true, WHITE]]);
   });
 
   it('THE LINES BY CODE ROUND A BAKED ELITE stand where they stood: each reaches the dark edge\'s outer strip less far from its key\'s shape, which holds that strip now', () => {
