@@ -2,7 +2,7 @@
 // screens, and the three devices. `clock`: the page's own loop steps the rules by the accumulator and draws.
 // `driven`: nothing moves and nothing is drawn until the caller asks.
 import config from 'virtual:showcase-config';
-import { Container } from 'pixi.js';
+import { Container, Graphics } from 'pixi.js';
 import type { ControlBox, CreateGame, Game, GameWindowAsk } from '../contracts/game';
 import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
@@ -56,7 +56,9 @@ import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
-import { playerStick, stickZoneTop } from './inputs/touch';
+import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
+import { stickDrawn } from './stick-look';
+import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
 import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
@@ -106,7 +108,7 @@ export interface AppGame extends Game {
    * The touch stick as it stands, for a check on the built page: its radius in the canvas's px (the player's
    * size of it), its middle (null with no finger on it) and the steer it reads.
    */
-  stick(): { reachPx: number; middle: { x: number; y: number } | null; steer: { x: number; y: number } };
+  stick(): { reachPx: number; middle: { x: number; y: number } | null; steer: { x: number; y: number }; drawn: StickCircle[] };
   /**
    * For a check that rides a fight of each kind of the boss's bar (src/ui/hud-top.ts, `BarKind`): the first fight
    * of the plan's levels that shows the kind, in the data's order, as the level's id, the fight's place in the
@@ -220,7 +222,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const iconWide = (piece: Piece, h: number): number => iconWidth(kit.register, piece, h);
   const painter = new ScreenPainter(kit);
   const root = new Container();
-  root.addChild(scene.root, painter.root);
+  // The touch stick's ring and knob, drawn by code (src/app/stick-look.ts): over the field, under every screen.
+  const stickFace = new Graphics();
+  root.addChild(scene.root, stickFace, painter.root);
   /** The composing's key of the plate of a loop that threw. */
   const RIDE_STOPPED_KEY = 'ride stopped';
   const focus = new Focus();
@@ -619,7 +623,41 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
     const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
     painter.show(composed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+    showStick();
     stage.renderer.render(root);
+  }
+
+  /** Where the fixed stick stands at rest, in the canvas's px: the middle of the stick's zone. One reading for the finger's landing and for the ring drawn at rest. */
+  function stickRest(): { x: number; y: number } {
+    const win = core.window();
+    return { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 };
+  }
+  /** The stick as it is drawn now (LR338; src/app/stick-look.ts): nothing off the ride, nothing floating with no finger on it. */
+  function stickNow(): StickCircle[] {
+    const win = core.window();
+    const pxPerPt = core.layout().scale * win.deviceScale;
+    // With no finger on it the stick is as large as the player's row says now: the ring at rest is that size.
+    if (stick.pointer === null) stick.fit(pxPerPt);
+    return stickDrawn({
+      riding: core.state() !== null && ground() === 'ride', touch: win.touch, mode: String(core.store.setting(STICK_MODE)),
+      middle: stick.middle(), finger: stick.finger(), rest: stickRest(), reachPx: stick.reach(), pxPerPt,
+    });
+  }
+  /** What the Graphics holds, and the same as a word: it is drawn anew only when the stick moved. */
+  let stickShown: StickCircle[] = [];
+  let stickHeld = JSON.stringify(stickShown);
+  function showStick(): void {
+    const circles = stickNow();
+    const word = JSON.stringify(circles);
+    if (word === stickHeld) return;
+    stickHeld = word;
+    stickShown = circles;
+    stickFace.clear();
+    for (const c of circles) {
+      stickFace.circle(c.x, c.y, c.r);
+      if (c.fill !== undefined) stickFace.fill({ color: c.fill.color, alpha: c.fill.alpha });
+      if (c.line !== undefined) stickFace.stroke({ color: c.line.color, alpha: c.line.alpha, width: c.line.width });
+    }
   }
 
   function ground(): KeyGround {
@@ -798,7 +836,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
       // The size is the one that stands as the finger lands: a row of Controls set since the window was last fitted counts.
       stick.fit(core.layout().scale * win.deviceScale);
-      stick.begin(e.pointerId, p.x, p.y, { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 });
+      stick.begin(e.pointerId, p.x, p.y, stickRest());
       core.steer(0, 0);
     }
   };
@@ -1050,7 +1088,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
-    stick: () => ({ reachPx: stick.reach(), middle: stick.middle(), steer: stick.steer() }),
+    stick: () => ({ reachPx: stick.reach(), middle: stick.middle(), steer: stick.steer(), drawn: stickShown }),
     ruleLands() {
       return core.data.tables.levels.filter((land) => hasRule(land.number)).map((land) => ({
         land: land.number, level: levelId({ land: land.number, level: land.levels[0]!.level }), moment: ruleMoment(land.number), key: ruleKey(land.number), stay: ruleStayTicks(),

@@ -14,6 +14,8 @@ export function stickZoneTop(heightPx: number): number {
 }
 
 const MODE = 'touch_stick_mode', SIZE = 'touch_stick_size', SENSITIVITY = 'touch_stick_sensitivity', DEAD_ZONE = 'touch_stick_deadzone';
+/** The name of the setting of the stick's mode, for the page that draws the stick (src/app/game.ts). */
+export const STICK_MODE = MODE;
 
 /**
  * The player's value of a setting of the stick, by its name: the app hands the store's (src/app/game.ts), so
@@ -42,6 +44,8 @@ export const CHASE_BEYOND_RADII = proseNumber('touch_stick_chase_beyond_radii');
  * against the other): the travel of the full gallop where that is longer, so that a far drag never rides
  * slower than it did. At the data's start and at every step above the lowest it is the plan's distance as
  * written. To undo: return CHASE_BEYOND_RADII alone.
+ * PICK, kept by the lead's word of Dec 5, 2026, 7:49 PM MT ("your pick stands"): the chase's reach is the larger
+ * of the plan's radii (l.270) and `steer_full_tilt` over the sensitivity (l.261, l.273).
  */
 export function chaseRadii(read: ReadSetting = atStart): number {
   return Math.max(CHASE_BEYOND_RADII, settingNumber('steer_full_tilt') / Number(read(SENSITIVITY)));
@@ -88,6 +92,8 @@ export class TouchStick {
   end(): void { this.pointer = null; this.origin = null; }
   /** The stick's middle as it stands, in the px the finger is told in; null with no finger on it. For a drawn base and for the tests. */
   middle(): { x: number; y: number } | null { return this.origin === null ? null : { ...this.origin }; }
+  /** Where the finger on the stick is, in the same px; null with none on it. For the drawn knob (src/app/stick-look.ts). */
+  finger(): { x: number; y: number } | null { return this.origin === null ? null : { ...this.at }; }
   /** The lean of a finger this far from the stick's middle: shares of a full lean, times the sensitivity. */
   private lean(dx: number, dy: number): { x: number; y: number; len: number } {
     const sensitivity = Number(this.read(SENSITIVITY));

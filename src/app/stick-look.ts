@@ -1,0 +1,108 @@
+// The touch stick as it is drawn: a ring and a knob, by code, nothing painted.
+// game-plan/BALANCE-feel.md l.274: "Look of the stick, ring (LR245, PROPOSAL): drawn by code, nothing painted. A
+// pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at
+// 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`."
+// l.275: "Look of the stick, knob (LR245, PROPOSAL): a dark iron disc at about 75% with a pale cream rim 2 pt wide,
+// 40% of the ring's diameter (46, 58 and 70 pt). No red (the danger colour is reserved) and no gold. How strong it
+// is and how it moves is a `build check`."
+// game-plan/LEAD-RULINGS.md LR338: "Default `floating`: nothing is drawn until the first touch, and the ring
+// appears where the thumb lands. `fixed`: the ring is drawn at rest."
+// The lead's order of Dec 5, 2026, 7:49 PM MT (a row of the first ten minutes for a player by touch).
+//
+// This file says WHAT is drawn, as circles in the canvas's px; src/app/game.ts draws them. It holds no state.
+import styles from '../data/ui/styles.json';
+
+/**
+ * STAND-IN (the data holds no row for these numbers: they stand in the plan's two sentences alone; asked of the
+ * data's builder, Dec 5, 2026, as values read from those lines): typed here once, each held to the plan's own
+ * line by tests/app/stick-look.test.ts, which reads the file. To undo: read the data's values here.
+ * The ring's diameters are NOT typed: the ring is as wide as the stick reaches (BALANCE-feel.md l.271: the
+ * radius of the size, src/app/open.ts `touchStickRadiusPt`), which the test holds to l.274's three diameters.
+ */
+export const RING_LOOK = { linePt: 3, lineShare: 0.65, outerPt: 1, outerShare: 0.35, insideShare: 0.1 } as const;
+export const KNOB_LOOK = { discShare: 0.75, rimPt: 2, ofRing: 0.4 } as const;
+
+/**
+ * The colours, by the plan's words. PICKS (BALANCE-feel.md l.274 and l.275 name colours in words and no value;
+ * each is the kit's own colour nearest the word, src/data/ui/styles.json; to undo: change the row read here):
+ * "pale cream" is the kit's light ink of an icon; the "dark line" outside is the focus ring's own dark line
+ * (the same build: a line with a dark line outside it); "dark iron" is the kit's dark ink of an icon, since the
+ * kit names no iron colour by a value; "black" is black.
+ */
+export const STICK_INK = { cream: styles.icon_colors.light, dark: styles.focus_ring.dark, iron: styles.icon_colors.dark, black: 'black' } as const;
+
+/** One circle of the stick: its middle and radius in px; a face, a line, or both. A line's `width` lies half on each side of the radius. */
+export interface StickCircle {
+  part: 'inside' | 'line' | 'outer' | 'disc' | 'rim';
+  x: number; y: number; r: number;
+  fill?: { color: string; alpha: number };
+  line?: { color: string; alpha: number; width: number };
+}
+
+const HALF = 2;
+
+/**
+ * The circles of a stick whose middle stands at `middle`, of radius `reachPx`, with the finger at `finger`
+ * (null: no finger, the knob rests in the middle); `pxPerPt` turns the plan's pt into the canvas's px.
+ * PICKS (the plan gives the widths and the diameters and not which edge a diameter is measured at, nor how the
+ * knob moves: "how it moves is a `build check`"):
+ * (a) the ring's diameter is the cream line's OUTER edge, the stick's own reach, so the dark line lies wholly
+ *     outside the reach and the cream line wholly inside it;
+ * (b) the knob's diameter is its rim's outer edge; the rim reads at the knob's own share;
+ * (c) the knob's middle is where the finger is, and never farther from the ring's middle than the reach: at the
+ *     reach it stands on the ring's line;
+ * (d) the ring is drawn where the STEERING middle stands, at once: in the chase (src/app/inputs/touch.ts) it
+ *     comes after the finger on the same move, with no easing, since the plan gives no rate.
+ * To undo any of them: this one function.
+ */
+export function stickCircles(middle: { x: number; y: number }, finger: { x: number; y: number } | null, reachPx: number, pxPerPt: number): StickCircle[] {
+  const ring = RING_LOOK, knob = KNOB_LOOK;
+  const line = ring.linePt * pxPerPt, outer = ring.outerPt * pxPerPt, rim = knob.rimPt * pxPerPt;
+  const dx = finger === null ? 0 : finger.x - middle.x, dy = finger === null ? 0 : finger.y - middle.y;
+  const far = Math.sqrt(dx * dx + dy * dy);
+  const k = far > reachPx ? reachPx / far : 1;
+  const at = { x: middle.x + dx * k, y: middle.y + dy * k };
+  const disc = reachPx * knob.ofRing;
+  return [
+    { part: 'inside', x: middle.x, y: middle.y, r: reachPx, fill: { color: STICK_INK.black, alpha: ring.insideShare } },
+    { part: 'line', x: middle.x, y: middle.y, r: reachPx - line / HALF, line: { color: STICK_INK.cream, alpha: ring.lineShare, width: line } },
+    { part: 'outer', x: middle.x, y: middle.y, r: reachPx + outer / HALF, line: { color: STICK_INK.dark, alpha: ring.outerShare, width: outer } },
+    { part: 'disc', x: at.x, y: at.y, r: disc, fill: { color: STICK_INK.iron, alpha: knob.discShare } },
+    { part: 'rim', x: at.x, y: at.y, r: disc - rim / HALF, line: { color: STICK_INK.cream, alpha: knob.discShare, width: rim } },
+  ];
+}
+
+/** What the page knows of the stick at a drawing. */
+export interface StickNow {
+  /** The ride takes steering (no hand, no pause, no menu over it). */
+  riding: boolean;
+  /** The window is a touch one. */
+  touch: boolean;
+  /** The player's `touch_stick_mode`, as the settings' word. */
+  mode: string;
+  /** The stick's middle while a finger is on it, else null (TouchStick.middle). */
+  middle: { x: number; y: number } | null;
+  /** Where that finger is, else null. */
+  finger: { x: number; y: number } | null;
+  /** Where the fixed stick stands at rest. */
+  rest: { x: number; y: number };
+  reachPx: number;
+  pxPerPt: number;
+}
+
+/** The word of the mode whose ring is drawn at rest (LR338). */
+export const FIXED = 'fixed';
+
+/**
+ * The stick as drawn now, or nothing (LR338). Floating: nothing until a finger is on it, then the ring where
+ * the thumb landed (and where the chase has drawn it since). Fixed: the ring at rest at its place, the knob in
+ * its middle, and the knob with the finger while one is on it.
+ * PICK (LR338 says when the ring appears and not when it goes): nothing is drawn while the ride takes no
+ * steering (a hand, a pause, a menu), nor at rest in a window that is not a touch one. To undo: the first line.
+ */
+export function stickDrawn(now: StickNow): StickCircle[] {
+  if (!now.riding) return [];
+  if (now.middle !== null) return stickCircles(now.middle, now.finger, now.reachPx, now.pxPerPt);
+  if (now.mode !== FIXED || !now.touch) return [];
+  return stickCircles(now.rest, null, now.reachPx, now.pxPerPt);
+}
