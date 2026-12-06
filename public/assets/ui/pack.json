@@ -823,37 +823,37 @@
       "file": "kit/icon.element.blight.png",
       "bytes": 27852,
       "sha256": "0231c0367cf0f91b2fe0cdf4a204df4f679d091ce514c33fddfafe7244efd3b8",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.element.fire.png",
       "bytes": 27168,
       "sha256": "460b0e977e7f21969be9345ed6d2107fb8c8627f21cc84b8c3779ecbe3426766",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.element.frost.png",
       "bytes": 42688,
       "sha256": "c8d27e79835c03ed2a3f9eac68ac20cd5ccf3f8e26ade4ef0e35cecd13ee227e",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.element.holy.png",
       "bytes": 42323,
       "sha256": "46325fcd282798f595fa9e2a208cf2333adbb0a08a5dbeb2c6e7583ff552ea48",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.element.steel.png",
       "bytes": 54200,
       "sha256": "7aa1e80995431a452aa1f5534f59dbb3cca5d7e6f80c25120a83a0ba930d2384",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.element.storm.png",
       "bytes": 16295,
       "sha256": "984a548e669868081d810ffbd6b33624587a77a8c75535a522448a3f024b6294",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.gate.png",
@@ -1457,8 +1457,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 278432,
-      "sha256": "de4557ea7333d14b7b6a8fccd27953fa680d7fc8dc1eea0d85bbf032372407ad"
+      "bytes": 278828,
+      "sha256": "9db28fe2127529570d90b258fc3d04acd03e12b3615b72e21b3737af281ad2b9"
     },
     {
       "file": "kit/ring.medallion.png",

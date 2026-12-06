@@ -3523,7 +3523,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.fire": {
       "file": "kit/icon.element.fire.png",
@@ -3543,7 +3547,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.frost": {
       "file": "kit/icon.element.frost.png",
@@ -3563,7 +3571,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.holy": {
       "file": "kit/icon.element.holy.png",
@@ -3583,7 +3595,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.steel": {
       "file": "kit/icon.element.steel.png",
@@ -3603,7 +3619,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.storm": {
       "file": "kit/icon.element.storm.png",
@@ -3623,7 +3643,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.gate": {
       "file": "kit/icon.gate.png",
