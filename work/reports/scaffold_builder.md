@@ -1,5 +1,49 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 1:06 PM MT, Dec 6: TWO WHOLE GATES TO THEIR END, BOTH PASS (0 red of 40 lines): main bb9f84f1 (T49) and main 06f459f6 (T50); the saves' field for G landed in T50
+
+Every count below is MEASURED on this machine (4 cores, 7,957 MB of memory, no graphics card, one disk of 25,189 MB of its own, Chromium alone) unless it says STATED or UNKNOWN. One clone, blobless and sparse, detached and clean on the named sha; node_modules by npm ci; the blobs fetched before and proven with GIT_NO_LAZY_FETCH=1, which stayed set for each run; gc.auto 0 (and maintenance.auto false since 10:13 AM, Dec 6). No file of the tree was mended by me in a run. The launch words were the same both times: `export GIT_NO_LAZY_FETCH=1` (nothing else exported, the environment whole), then `nice -n 5 npm run build`, `nice -n 5 node tools/walk.mjs`, `nice -n 5 node tools/playproof.mjs --lands`, `nice -n 5 npm run gate -- --phase 2 --play-record /tmp/g/play.json`.
+
+### 1. THE GATE ON main 06f459f606e86668a4520d2e1f8d8023a53359e4 (T50's landing, tree 39d414a0), by the lead's order of 3:59 AM
+
+- Before it: 0 status lines before and after npm ci (exit 0); 16,659 blobs named, 0 missing; 17,804 files of the sparse list, 0 not on disk; Python 3.14.8, uharfbuzz 0.57.0, fontTools 4.69.1; the gh command read the host (exit 0); free disk 5,566 MB after 280 MB of my own old temp files were thrown away.
+- Hours (Dec 6): launched 4:11:27 AM; build to 4:11:47 AM (exit 0); walk to 4:23:10 AM (exit 0, 1,117 stills, 0 failed); lands to 4:35:34 AM (exit 0, 8 of 8); the gate's own command 4:35:34 AM to 1:03:59 PM MT (8 h 28 min 25 s), EXIT 0. Tree clean before and after, HEAD the same.
+- THE LAST LINE: "PASS (0 red of 40 lines); fail: none; not built: none; not green: none; pass: M1, DEEP, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12.1 to M12.14, M12.16, M12.17, M13, M15, LEVELS, HELD, WALK, PLAY, LANDS, JUDGED, MARKS, FLOOR, PROGRAMS; not due: M12.15 ... 39 lines ridden or read by the gate itself, 1 held by a record made elsewhere (PLAY by play)" (shortened here in the list of M12 alone; word for word in my mail of 1:04 PM and in the gate's log).
+- The lines' own figures: M1 npm test exit 0 in 4,768.1 s, "26410 tests passed" (the tests' record: 1,578 files, 26,553 tests, 26,427 passed, 0 failed, 111 pending, 15 todo); DEEP the sound's 1,135.7 s (10 of 10) and the lords' 828.5 s (63 passed, 0 failed, 14 not run); M3 35.3 s, settings read 1306, 208 of 208; M4 10 committed replays, the same end at 30, 60, 120; M5 60 rides, 60 reached an end (58 clear, 2 death), 60 of 60 replays exact, data dda77d72c031; LEVELS 80 of 80; HELD 64 of 64; WALK 182 of 182; PLAY 12 of 12; LANDS 8 of 8; MARKS 991 pictures read, 813 of 813 blocks whole, 333 of 333 shipped files traced; FLOOR 3 of 3; PROGRAMS `--window=all` exit 0 in 5,070.3 s.
+- PLAY read the capture builder's record of this build (came 4:19 AM, laid 4:20 AM, before the gate's own command began): 68,721 B, sha256 44c4c33aff10ddf6e1be3dc08e5bf068072b0a0784a71a4422531556cd4572be; its dist sum equal to my fresh build's by tools/lib/dist-sum.mjs (3,734 files, 140,013,261 B, sha256 6596bbf371f4fafd8bfa4296f8f17b4bbfbb676cc376c7f9f63d9c44dfe666eb).
+- The git reads line: "no blob was read by name that the first minutes did not hold (4082 blobs)". The first minutes name 16 files the code names by path that this sparse clone did not write out; the one blob of them I do not hold, research/round7/compose/KNOWN.tsv, is read by no test and no step (tools/lib/git-hold.mjs l.414). Nothing was fetched in the run.
+- Alone the whole way but for seconds of reads niced 19 (word searches for the lead and the data builder, one dist sum, one git config). Lowest free disk 1,267 MB (one reading; else 1,314 MB or more; the lead's line for this run was 1.0 GB); lowest memory available 4,071 MB.
+- A hiccup of the machine at 4:20 AM: one shell command of mine was ended from outside (exit 143) and a watcher was lost; the gate's processes were not touched; the copy of the play record was made again and proven by its hash.
+- Records kept outside the tree (/tmp/g/t50-06f459f6/): phase-2.json 29,775 B, sha256 060ceb752eea04983bd6c948434ec523deae1e282320d74a130f401a00c4c1af; phase-2.log 6,530,598 B, sha256 fdeb36be07bc1f117373583cabe2ce788f369e97679037e94c48d9f6e8695614. Both and the play record sent to the tools builder at the end with the launch words (the whole-length side of his proof of the gate by records). Nothing of out/work is committed.
+
+### 2. THE GATE ON main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49's landing, tree 97fc3d10), by the lead's order of 7:33 PM, Dec 5
+
+- Before it: 0 status lines; npm ci exit 0; 15,516 blobs named, 0 missing; 16,655 files of the sparse list, 0 not on disk; free disk 6,213 MB.
+- Hours: launched 7:36:56 PM Dec 5; build to 7:37:13 PM; walk to 7:47:55 PM (1,117 stills, 0 failed); lands to 8:00:40 PM (8 of 8); the gate's own command 8:00:40 PM to 4:09:43 AM MT Dec 6 (8 h 9 min 3 s), EXIT 0. Tree clean before and after.
+- THE LAST LINE: "PASS (0 red of 40 lines)", the same list as above, M12.15 not due.
+- Against the gate on 1fe21cdc (2 red): MARKS now PASS (914 pictures read, 736 of 736 blocks whole, 326 of 326 traced); PROGRAMS now PASS (`--window=all` exit 0, 5,080.9 s; the iPad is ridden now, hence 85 min where it took 32). M1 npm test exit 0 in 4,254.4 s, "23494 tests passed"; PLAY 12 of 12 on the capture's record of that build (67,662 B, sha256 536ebb8c4aea46dde91ac42f4aaeb66c8303498dcad8b7965f55fa4da3a08958; dist 3,727 files, 137,089,225 B, equal).
+- A NOTE of that gate, not a line: 2 git reads off its list, HEAD:research/round7/compose/art/art_index.json and blob a014e721 (research/round7/compose/compose.py), both by npm test, both in the clone. My first minutes name both paths since; the gate on 06f459f6 reads none off the list.
+- Lowest free disk 1,967 MB; lowest memory available 3,857 MB. Records kept (/tmp/g/t49-bb9f84f1/): phase-2.json 30,220 B, sha256 9173645c0e1f00a7b9a1ec2b13fae20da0ed654c02c58ec83e76be598324755a; phase-2.log 6,146,477 B, sha256 f947b084164a14d30a3216b09aee7e9a3b0a9067f7ba2d7006c3f22e246e0ef6; sent to the tools builder at 4:10 AM.
+
+### 3. MINE THAT LANDED IN T50 (main 06f459f6)
+
+- aa43ba98 (breaker-la6: the crack's Graze spaced by `lingering_ground_every_s`; whole npm test alone 5:54:38 to 6:56:58 PM Dec 5 on main c2535c66: 1,374 files, 22,366 passed, 0 failed) and O1130, the field for G: `retry(): Promise<Retried>`, `Retried = { saved: true } | { saved: false; why: RetryWhy }`, `RetryWhy = 'shut' | 'moved' | 'held'` in src/app/save/saves.ts; red first 53434003 (tests/app/save/retry-why.test.ts), mend c66e9686 (tsc 0; retry-why 11 of 11; the saves' folder and quick list 248 passed).
+- NOT MEASURED BY ME on the head that landed: my whole run of c66e9686 (began 7:01:42 PM Dec 5) was ended by hand at 7:35:48 PM for the gate and thrown away. The lead took 698240cf (c66e9686 with main 054cb0ea merged by git merge-tree in the object store, no working tree touched, 0 conflicts, NOTHING run on it by me) on the trial's run at 10:14 PM; the trial and the four quarters were green (the lead's landing mail of 3:29 AM) and the gate of section 1 is the whole measure after the fact.
+
+### 4. TWO FAULTS OF MINE IN THESE HOURS
+
+- Two mails to the tools builder carried an hour I had typed and not read from the clock: the one headed 4:12 AM (sent between 4:10 and 4:11 AM; said to him at 4:12 AM) and the one headed 1:05 PM (sent in the minute of 1:04 PM). No count in either depends on it.
+
+### 5. LENGTHS FOR THE NEXT RUNNER (this machine, T50's main)
+
+- npm test 79 min; the deep rides 33 min; PROGRAMS 85 min (the gate's own seconds). Read from the minutes at which I saw a step begin, so STATED to a few minutes: M4 about 54 min; the levels' ride and HELD together 2 h 18 min; M5 and M6 to FLOOR together about 1 h 36 min. Whole: 8 h 28 min after 24 min of build, walk and lands.
+- The walk's stills take 3.75 GB and the run about 0.4 GB more; the clone's packs grow by about 0.9 GB a landing (7.3 GB of .git now, gc off by order). With 5.57 GB free at the start the worst minute stood at 1.27 GB: the next gate needs disk freed first or it ends under 1 GB.
+
+### 6. NEXT
+
+- The join of the Lure Bolts' arc for J2 (src/sim/boss/marksman-la7.ts: `lines: lureLines`), red first, on agent/signs-b-b319 with his 90bbd257 merged; T54 at the earliest by the lead's word of 12:19 PM (it waits on a ride of the Courtier's fight and on the scene builder's word).
+- Then warlord-la6's todo row (a test only), warlord-la8.ts taken back after J2's child; O1360 waits on the lead's word.
+
 ## 5:53 PM MT, Dec 5: THE CLOSING GATE OF PHASE 2, ridden three times (a rehearsal, a gate ended by hand, a gate to its end); none closes the phase
 
 Every count below is MEASURED on this machine (4 cores, 7,957 MB of memory, no graphics card, one disk of 25,189 MB of its own, Chromium alone) unless it says STATED or UNKNOWN. One clone, blobless and sparse, detached and clean on the named sha; node_modules by npm ci; the blobs fetched before and proven with GIT_NO_LAZY_FETCH=1, which stayed set for each run. No file of the tree was mended by me in a run; no rev of mine is in this entry beside two merges of main.
