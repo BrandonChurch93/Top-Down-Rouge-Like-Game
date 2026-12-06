@@ -2,6 +2,50 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE WORD `show`: a show of one step says it (WeaponShape.show; T51, a second sha over the hand-in; Dec 6, 2026)
+
+Written at 04:34 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. ONE sha over the T51 hand-in f6b02d8d: origin agent/weapons-show, code 6b9c4d45618571f0f6f1450bb316af64973d8fa9 and this report on it. It holds by merge f6b02d8d (so main 06f459f6 and the contract's head c0122670).
+
+### What it does
+
+- The lead's rulings of 2:10 and 2:34 AM MT, the contract builder's key of 3:01 AM MT (src/sim/contract/types.ts, WeaponShape.show; README, "the weapons builder fills it for his shapes that are a show of one step"). THE FAULT A PLAYER MEETS: while the world stands (a Level Up hand, a pause, a chest) a burst, a thread or a beam's flash hung on the screen through the whole stand.
+- src/sim/weapons/frame.ts: `flash(f, name, shape)`, a shape live on this tick alone (from and until the tick), `show: true`. `show(...)` stays for everything that stands and says nothing. No rule reads the word; no hit, no event and no number moves.
+- THE SHOWS (15, each one call moved from `show` to `flash`): knight_lance `burst`; cinder_hatchets `burst`; blight_curse `thread`; storm_falcons `bolt` and cathedral_of_dawn `beam` (the helper's paths, his YES of 3:31 AM MT); the mount's lines in mutation.ts: steel `pulse`, `pushed`; storm `sparks`, `arc`, `jump`; frost `breath`; holy `wing`, `glory`; blight `puff`, `spread`.
+- WHAT STANDS and says nothing: every tell and armed shape; every shot in flight (arrows, hatchets, stones, the glaive, the dives); the smoke of the Censer and of the Cathedral; the Flail's balls; the snares; the pools; the Fire line's trail pieces; and every strike's window of more steps than one (the Greatsword's cut, the lanes, the Horn's cone, the waves, the rings, the bolts of the Bell and of the Stormward Snares, the Ray's turning beams, a Fireball's blast).
+
+### Red first, MEASURED
+
+- tests/sim/weapons/shape_show.test.ts (new, 52 tests; a named limit of 120,000 ms): on the code before the fill 13 of 52 red (every named show, "a show of one step says `show`: expected false to be true"); after it 52 of 52. It rides every weapon at its first rank and evolved, every fusion, every line at every stage, and asks: (1) a shape listed on one step, one tick for from and until, no flight, says the word; (2) a shape that says it is such a shape; (3) the contract's guard shapeShowStrays never names a stray; (4) the shows seen are the 15 named and no other; and the things that stand were seen as well.
+
+### MEASURED on the code 6b9c4d45 (each run ALONE on its machine)
+
+| what | the data | by | began to ended (MT) | files (red) | tests | passed | failed | skipped |
+|---|---|---|---|---|---|---|---|---|
+| tests/sim/weapons | as it stands, 0.75 | me | 04:04:01 to 04:26:16 (one run with the row below) | 92 (0) | 2,778 | 2,777 | 0 | 1 |
+| tests/sim/weapons and 35 files outside it (the shapes' readers in tests/scenes and tests/sim, and five files of stored rides) | 0.75 | me | 04:04:01 to 04:26:16 | 127 (2) | 3,234 | 3,222 | 11 | 1 |
+| tests/sim/weapons | the ONE line 1.00 laid over settings.json, committed nowhere, put back | the weapons helper, his machine (his mail of 4:19 AM) | 04:04:46 to 04:19:37 | 92 (0) | 2,778 | 2,777 | 0 | 1 |
+
+- `npx tsc --noEmit`: exit 0.
+- `npm run build`: exit 0, 04:34:12 to 04:34:38, alone.
+- THE OTHER READERS OF A STORED RIDE, 45 test files outside the lists above (every test file that names replays/, judged/ or a stored ride: `rg -l`), as the data stands, by me, alone, 04:26:42 to 04:34:08: 45 files (1 red), 804 tests, 802 passed, 1 failed, 1 todo. The red: tests/sim/director/walls-ride.test.ts 1 of 5 ("WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays equal at every checkpoint", checkpoint index 25).
+- So, outside my folder, of 80 test files run: 12 red tests in 3 files, every one a stored or judged ride played against its recorded checkpoints.
+- Free disk: 2.8 GB of 25 on my machine (under 3 GB, said); 5.8 GB on the helper's.
+
+### THE COST, as the contract builder said it (the lead: the word stays in the hash)
+
+state.shapes is hashed whole, so the end hash and every checkpoint after the first one-step show of a ride move. THE 12 REDS ARE THIS REV'S, by their words (a stored ride's checkpoints and guard): tests/capture/players-ride.test.ts 10 of 22 ("passes the guard, played whole": replays/la1-1-all-seed-0, la1-1-death-revive, la1-1-death, la1-1-none-seed-0; judged/la1-1-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide, 20261203-phone-upright, -wide) tests/sim/integration/stored-rides.test.ts 1 of 2 ("the shortest stored ride ... meets every checkpoint", replays/la1-1-death.json) and tests/sim/director/walls-ride.test.ts 1 of 5 (the same ride, checkpoint index 25). STATED, not measured against the hand-in's src in this hour: that they are green without the fill (the landing mail: 0 red on the landed head). They go green when the stored and judged rides are recorded anew on the cut.
+
+### PICKS
+
+- A show is a shape of ONE step alone (the README's own words). A strike's window of more steps than one stays a thing that stands: it still hits after a stand ends, so the scene must not run it out. Easiest to undo: say the word on more shapes.
+- `flash` takes no ticks: it cannot be said with a later until.
+
+### NOT DONE, NOT RUN
+
+- The whole npm test: NOT RUN (the lead's ruling of 3:31 AM MT). What it could find and this did not: a test outside my lists that holds a hash or a line of a ride.
+- The stored and judged rides are not recorded anew by me (their owners', on the cut).
+- `npm run bots`, the play proof: not ordered, not run.
+
 ## THE WAY FORWARD HAS ONE DOOR, THE CONTRACT'S: facingDir is gone, the weapons read wayForward (the second row, T51; Dec 6, 2026)
 
 Written at 04:02 MT (24-hour clock, read at the writing; first written 03:21 before the landing). src/data/MANIFEST.json: NOT MOVED BY ME (the merges of main and of the contract's head bring what they bring). THE T51 HAND-IN: origin agent/weapons-t51, code 104ef4a9e0d371b7ad43e33daa395ad338548e46 and this report on it. It holds by merge, never rebased or forced: the landed main 06f459f606e86668a4520d2e1f8d8023a53359e4, the contract's T51 head c01226708c6fbcbedde59e87f0283aa4197ed1d3, and the row as it stood before the landing (af223624, code 74b9a8a9). No line of src or of a test moved between 74b9a8a9 and 104ef4a9 but by the two merges.
