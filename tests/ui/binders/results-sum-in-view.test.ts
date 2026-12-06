@@ -20,6 +20,7 @@ import { each, kids } from '../../../src/ui/bind';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { Composed } from '../../../src/ui/compose';
 import { widths } from '../../../src/ui/own-words';
+import { ITEMS } from '../../../src/ui/binders/store';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
 import { carried, composedOf, FAMILIES, G2_READS_FILES_MS } from './g2-kit';
@@ -59,6 +60,8 @@ const isSum = (el: LayoutElement): boolean => /^total gold: /.test(el.name);
 const isButton = (el: LayoutElement): boolean => el.role === 'primary' || el.role === 'secondary';
 const worded = (el: LayoutElement): boolean => el.text_key !== undefined || el.text !== undefined || el.name_id !== undefined;
 const IDS = Object.keys(weapons).sort();
+/** A weapon the Store sells at a price: the first of the Store's own list (src/ui/binders/store.ts). */
+const SOLD = ITEMS.find((i) => i.price !== null && IDS.includes(i.id))!.id;
 interface Box { x: number; y: number; w: number; h: number }
 const boxOf = (el: LayoutElement, dx = 0, dy = 0): Box => ({ x: (el.box?.[0] ?? 0) + dx, y: (el.box?.[1] ?? 0) + dy, w: el.box?.[2] ?? 0, h: el.box?.[3] ?? 0 });
 const laps = (a: Box, b: Box): boolean => a.x < b.x + b.w - HAIR && b.x < a.x + a.w - HAIR && a.y < b.y + b.h - HAIR && b.y < a.y + a.h - HAIR;
@@ -89,8 +92,9 @@ function boundAll(): Bound[] {
     own.build.weapons = IDS.slice(0, most).map((id) => ({ ...structuredClone(slot), item: id, since: end.tick - HELD_S * stepHz() }));
     const elements = structuredClone(c.file.elements);
     const form = c.moment === RING ? formOf(c.family, c.size) : null;
-    // A file of a weapon revealed is bound to a ride that revealed one, as the page asks for it (src/ui/flow.ts).
-    const told = REVEALED.test(c.moment) ? { ...ui, revealedNow: IDS[0]! } : ui;
+    // A file of a weapon revealed is bound to a ride that revealed one the Store sells, as the page asks for it
+    // (src/ui/flow.ts): both lines of the things won stand, the name and the price.
+    const told = REVEALED.test(c.moment) ? { ...ui, revealedNow: SOLD } : ui;
     bindResults(elements, { screen: c.screen, state: own, ui: told, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
     return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements) };
   });
