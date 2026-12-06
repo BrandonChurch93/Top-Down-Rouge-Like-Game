@@ -1,5 +1,115 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 36, on main bb9f84f1 (T49 landed), for T50: a loop ends by a ramp, and the voice budget of game-plan/SOUND.md 5.4, every number read from the data by name (Dec 5, 2026; written 8:56 PM MT)
+
+The order. The lead, 2:30 PM MT: "(1) A loop ends by a ramp: YES, for T50 (your SOUND 36), red first, the ramps
+length a setting read by name. (2) The voice budget of game-plan/SOUND.md 5.4 (l.164 to l.170): YES, built
+after SOUND 35, every number read from the data by name, none typed in code. ... No call to ElevenLabs: the
+budget stays 0." The lead, 7:33 PM MT: "A hand-in for T50 holds this main: git fetch, git merge origin/main
+(never rebase, never force), your checks, then ONE sha by mail." The data's builder, 5:58 PM MT: the rows stand
+on DV67 59bb3979 as values of the prose, read by proseNumber(name); the fade in ms; two fades, two names.
+
+Commits over the section below (55021a4a): b44bc27d (RED, the ramp), ab8f8533 (GREEN, the ramp), 94b62d72 (RED,
+the budget on made numbers), 7bbe3bc4 (GREEN), 8ca3753b (no budget, nothing asked), 21c2776e (merge of DV67
+59bb3979, which holds the T49 trial head 06dea629), 8c1df7e4 (RED, the plan's budget by name), c0848caa (GREEN),
+5467536c (merge of main bb9f84f1), and this report.
+
+WHAT IT HOLDS (all in src/sound and tests/sound; no file of another owner; src/data/MANIFEST.json not moved by me):
+- THE RAMP (src/sound/engine.ts). A loop's voice sounds through a volume of its own into the effects' volume.
+  When its end comes the volume runs in a straight line from where it stands to nothing over the ramp's length,
+  on the audio context's own time, and the voice stops at the ramp's end. A browser whose volume knows no ramp or
+  whose context tells no time ends the loop at once, as before. A cue played once and a cue a moment cuts short
+  stop at once, as before (cuts.json: "stopped at once"). The engine reads the context's time on ONE line
+  (tests/sound/engine.test.ts holds that no other file of src/sound names it).
+- WHAT A CUE IS TO THE BUDGET (src/sound/budget.ts, new; it types no number but the milliseconds of a second,
+  held by a test). From the list and the pairing, never by a cue's id: its group of priority of the plan's seven
+  (l.171); the kind it is capped as "of the same sound" (weapon, enemy family, interface, hit row); the hurt
+  sound (a line told from a hit on the knight: M011, M012); a gem tick (P001, P002); a mount effect (16 cues);
+  an effect voice (every voice but the music's and an ambience loop's). A cue of a group the table does not
+  hold is thrown, not placed in silence.
+- THE BUDGET IN THE ENGINE. Of the same sound at once at most the cap of its kind, a new play replaces the
+  oldest, which stops at once (l.165, l.166). One play of a cue inside the window (l.166). A gem tick held to
+  the ticks a second (l.170). The mount effects' cap, the oldest gives way (l.170). All effect voices under the
+  cap (l.164): a new voice takes the oldest voice of the lowest group that sounds, never one of a higher group
+  than its own ("A lower group never takes a voice from a higher one": its play starts no voice), never the
+  hurt sound's ("The hurt sound always wins"), never a loop's; the music and an ambience bed are beside the
+  count. A voice that played out, was cut or was taken holds no place.
+- THE PLAN'S NUMBERS BY NAME. planBudget() reads nine values by proseNumber(name) (BUDGET_NAMES):
+  sound_effect_voices_max, sound_same_weapon_voices_max, sound_same_enemy_family_voices_max,
+  sound_same_interface_voices_max, sound_hit_row_voices_max, sound_attack_once_window_s,
+  sound_gem_ticks_per_s_max, sound_mount_effects_max, and the ramp from sound_cleared_fade_ms, turned to
+  seconds. An engine that is handed no budget holds the plan's. A tenth value, sound_skipped_fade_ms, is named as
+  one that waits (BUDGET_WAITS); a test holds that every value of the data whose name begins sound_ is read or
+  named as waiting, so a new row cannot go unread in silence.
+- Tests: tests/sound/ramp.test.ts (11), budget.test.ts (31, on made numbers that differ from the plan's),
+  plan-budget.test.ts (7, the plan's numbers by name, none typed); engine.test.ts and cuts.test.ts follow the
+  loop's own volume and the kept voice. No line of the pairing, no end and no list moved.
+
+MEASURED (this machine, niced, one at a time, each run alone: nothing beside it on my machine):
+- RED b44bc27d: tsc 0; ramp.test.ts 6 failed, 5 passed of 11. GREEN ab8f8533: tsc 0; 5 files 60 passed.
+- RED 94b62d72: tsc 0; budget.test.ts 17 failed, 14 passed of 31. GREEN 7bbe3bc4: tsc 0; budget, ramp, engine,
+  cuts: 4 files, 71 passed. 8ca3753b: tsc 0; those and session, count, elite: 7 files, 102 passed, 0 failed.
+- RED 8c1df7e4: tsc 0; plan-budget.test.ts 5 failed, 2 passed of 7. GREEN c0848caa: tsc 0; 8 files, 109 passed.
+- THE DEEP FILE (SOUND_DEEP=1 tests/sound/deaf.test.ts) on c0848caa: 10 passed, 0 failed, 1,063.00 s (7:29:02 to
+  7:46:47 PM); 64 rides, 13 words on the rides, the list unmoved at 18 words. Before DV67, on 8ca3753b: 10
+  passed, 1,076.34 s (5:47:37 to 6:05:35 PM). The merge of main after it moves 8 files, none of src/sound,
+  tests/sound, src/sim or src/data (MEASURED, diff by name c0848caa to 5467536c).
+- THE WHOLE RUN on 5467536c (this main by a merge), ALONE, 7:47:35 to 8:55:29 PM: npm test 1,453 files passed,
+  4 FAILED (1,457); 23,519 tests passed, 28 FAILED, 8 expected fail, 104 skipped, 15 todo (23,674); 4,036.48 s;
+  exit 1. npm run build exit 0 ("built in 6.04s"). tsc exit 0. In it the sound's list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts): 23 files, 219 tests, none failed.
+  THE FOUR RED FILES, none the sound's: tests/bots/table-data.test.ts (1), tests/capture/players-ride.test.ts
+  (19), tests/ui/ride-list.test.ts (4), tests/ui/words-made.test.ts (4). Each says the same: the stored rides
+  and the riders' table are of the data set 19436012..., the tree's is 19a839cb... ("It is refused and not
+  played"). That is DV67's move of the data (the ten sound rows and addenda 033, 034), under my rev because the
+  names live there; the rides and the table are the riders' to make anew. MEASURED on DV67 59bb3979 itself,
+  none of SOUND 36 on it (7:23:21 to 7:28:47 PM): the same files red, 30 failed and 28 passed of 58 in six
+  files (the two more, tests/tools/parts-painted.test.ts and tests/world/bodies/big/packed.test.ts, are cured by
+  main bb9f84f1: green in the whole run above).
+- EARLIER WHOLE RUNS, alone, kept for the record: on 8ca3753b (before DV67 and the trial's cut), 4:36:34 to
+  5:38:27 PM: 1,399 files passed, 2 failed (1,401), 22,688 passed, 7 failed, 3,672.93 s; build 0; tsc 0. On
+  c0848caa (DV67, before main's merge), 6:13:02 to 7:22:58 PM: 1,451 passed, 6 failed (1,457), 23,515 passed,
+  30 failed, 4,137.54 s; build 0; tsc 0. No file of tests/sound red in either.
+- A FAULT OF MY MACHINE, cured on it: tests/world/kit/ui_kit.portraits.test.ts reads
+  references/approved/MANIFEST.sha256 and my sparse clone held no file of references/ (1 failed in the run on
+  8ca3753b). I added that ONE file (25,923 bytes) to my sparse checkout; 6 of 6 passed after, and it is green in
+  both later whole runs. No file of the repo moved by it.
+- FOR THE T49 TRIAL (the lead's order of 4:52 PM), on 06dea629 alone, 5:39:30 to 5:46:53 PM: tsc 0; the sound's
+  list 20 files, 169 passed, 0 failed, 414.71 s; mailed 5:47 PM.
+- Free disk: 7.2 GB before the first whole run, 6.9 GB after the last.
+
+NOT RUN: the kept rides (SOUND_KEPT=1) and the tool of deaf.json: this rev moves no line of the pairing and not
+the list (the lead, 11:19 AM). The seven tools of the lists: no list can move by this rev. No sound was played:
+no file, no call; ElevenLabs is 0. The budget on a real phone: the plan calls its numbers "starting values, to
+be tuned on a real phone at the second play review".
+
+STATED, not measured: the engine is constructed nowhere in src/app or src/scenes (rg "new SoundEngine(" finds
+tests alone), so no player hears the ramp or the budget until the app builds the engine; it needs no argument
+for either.
+
+PICKS: 8 new; with the 38 counted at SOUND 35, 46 stand. src/sound/engine.ts: (1) the ramp is a straight line on the audio context's own time;
+(2) the window of one play holds every cue played once, not the hit and status rows alone (l.166); (3) each of
+the two gem ticks is held by itself (l.170); (4) the voice taken is the oldest of the lowest group, a loop of
+the effects counts and is never taken, a new voice that would need more places than it may take takes none
+(l.164, l.171). src/sound/budget.ts: (5) the list's groups M and X stand with the knight's weapons, U with the
+rewards (l.171 names seven groups, the list has twelve); (6) a weapon is a row of W, an enemy family of E, an
+interface sound of U (l.165); (7) a hit row, the hurt sound, a gem tick and a mount effect are read from the
+cue's own lines and group (l.166, l.170); (8) the ramp of every loop reads sound_cleared_fade_ms (the lead's
+yes names "a setting"; the plan writes the fade twice, l.167 and l.1543, and for a loop in neither).
+
+NOT DONE:
+- l.167, "a tell sound whose attack is cleared fades out in about 80 ms and is not cut": held for loops alone.
+  A tell that is a cue played once is not faded when its attack is cleared: no line of the pairing tells the
+  engine of a cleared attack.
+- l.1543, the sounds of skipped Moments fade (sound_skipped_fade_ms): read by nothing. The engine is told of an
+  end or a cut, not of a skip; the three cues of cuts.json stop at once, as their rows say.
+- l.166, "a status sound only when the status takes hold; no sound for a tick of damage", and l.170, "a flood
+  of gems is one sound": held by the pairing's lines as they stand, by no rule of the budget.
+- The Draugr Sled-Robber's Cut Loose (attackBeat 2, src/sim/boss/runner-la5.ts): the word stands in deaf.json;
+  the plan's list has no row for a sound on that beat. My pick: no cue on it, the list holds the word until the
+  plan has a row.
+- O361, O362 and the gate's SOUND_DEEP step stand as they stood.
+
 ## SOUND 35, on main c2535c66 (T48 landed), for T49: the split's two cues, B221 and R017's ends move with the data's DV64, over the riders' child 35ad3c59 (Dec 5, 2026; written 4:11 PM MT)
 
 The order. The lead, 1:19 PM MT: "the three data lines ride the next round by your one child over the datas
