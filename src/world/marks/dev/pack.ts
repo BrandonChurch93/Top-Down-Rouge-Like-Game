@@ -10,7 +10,7 @@
 // The bodies are la1's (the only land with a pack), so the page enters la1 whatever floor is asked: the
 // floor is the state's own land's (the scene's stand-in by code for the lands that have no pack yet).
 // The state it lays is dev/pack-state.ts's (no pixi there), so that the rides' measure can read under Node
-// the very state these stills draw (dev/rides-cover.mjs --dense). It reads no clock (the measure's ride is handed one).
+// the very state these stills draw (dev/rides-cover.mjs --dense). It reads no clock and is handed none (the measure times its calls from its own side).
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { kitCardDurationS, kitCardNumber, levels, settingNumber } from '../../../data/index';
@@ -51,6 +51,8 @@ const scene = createLevelScene();
 top.addChild(scene.root);
 scene.resize(width, height);
 let shown: State | null = null;
+/** The states of the measure's ride (rideLoad), in their order. */
+let ridden: State[] = [];
 
 // The world's door, as the app calls it: the shared pack and la1's (the pack's bodies are la1's).
 const door = install('/assets/');
@@ -214,44 +216,40 @@ const packDev = {
     for (let i = 0; i < n; i++) scene.draw(shown, 0.5);
   },
   /**
-   * A ride for the measure of a step's time (dev/sweep-cost.mjs): the states of `asks` in their order, `rounds`
-   * times over, each stepped and drawn to its end on the card as the game does a step (the scene's tick, its
-   * draw, the card's), with no new load between them: what a mark makes anew from one step to the next is in
-   * the time. The first ask is loaded as every still's is (the page's hands are set by it and stay). Said: the
-   * time of each step by the clock `now` the measure hands it (the page reads none of its own), round by round:
-   * `step` the whole of it, `list` the scene's tick and draw alone (the list made and laid, the shapes made;
-   * nothing asked of the card yet).
+   * A ride for the measure of a step's time (dev/sweep-cost.mjs): the states of `asks` in their order, each
+   * stepped and drawn to its end on the card as the game does a step (the scene's tick, its draw, the card's),
+   * with no new load between them: what a mark makes anew from one step to the next is in the time. The first
+   * ask is loaded as every still's is (the page's hands are set by it and stay). The page reads no clock and
+   * is handed none (tests/no-clock.test.ts: no file of src/ names one): the measure times each call from its
+   * own side, so a step is two calls, `rideList` (the scene's tick and draw alone: the list made and laid, the
+   * shapes made; nothing asked of the card yet) and `rideCard` (the card's work to its end), and what a call
+   * costs by itself is `nothing`'s. Said: how many states the ride holds.
    */
-  ride(asks: Asked[], rounds: number, now: () => number): { step: number[][]; list: number[][] } {
-    if (asks.length === 0) return { step: [], list: [] };
+  rideLoad(asks: Asked[]): number {
+    ridden = [];
+    if (asks.length === 0) return 0;
     load(asks[0]!);
-    const states = asks.map((ask) => {
+    ridden = asks.map((ask) => {
       const { state, tick } = packState(ask, width / height);
       state.clock.tick = tick;
       state.clock.wave = tick;
       state.run.gateTick = tick;
       return state;
     });
-    const step: number[][] = [];
-    const list: number[][] = [];
-    for (let r = 0; r < rounds; r++) {
-      const whole: number[] = [];
-      const made: number[] = [];
-      for (const state of states) {
-        const t0 = now();
-        scene.tick(state, []);
-        scene.draw(state, 0.5);
-        const t1 = now();
-        stage.renderer.render(top);
-        finish(stage);
-        whole.push(now() - t0);
-        made.push(t1 - t0);
-      }
-      step.push(whole);
-      list.push(made);
-    }
-    shown = states[states.length - 1]!;
-    return { step, list };
+    return ridden.length;
+  },
+  /** The scene's tick and its draw of the ride's state `i`: the first half of a step. */
+  rideList(i: number): void {
+    const state = ridden[i];
+    if (!state) throw new Error(`The ride holds no state ${i}: call packDev.rideLoad first`);
+    scene.tick(state, []);
+    scene.draw(state, 0.5);
+    shown = state;
+  },
+  /** The card's work on what was last laid, to its end: the second half of a step. */
+  rideCard(): void {
+    stage.renderer.render(top);
+    finish(stage);
   },
   /** Nothing: what a call into the page costs by itself. */
   nothing(): number { return 0; },

@@ -270,7 +270,10 @@ describe("a swept cone's head: the strike", () => {
         const core = parts.filter(isCore);
         expect(core.length, `share ${share}`).toBeGreaterThan(0);
         for (const p of core) expect(Math.abs(p.alpha - n.coreStrength)).toBeLessThan(EPS);
-        expect(parts.filter((p) => !isCore(p)).map(key), `share ${share}: the rim`).toEqual(rim);
+        // but for the live wedge's own pale lines (the clause below), which the whole fan's strike does not lay
+        const rest = parts.filter((p) => !isCore(p)).map(key);
+        for (const k of own(live(c, HEAD_WORD, { angle: mid, arc: wedge / 2 }), live(c, SWEEP.word, { angle: c.dir, arc: c.half })).filter((p) => !isCore(p)).map(key)) rest.splice(rest.indexOf(k), 1);
+        expect(rest, `share ${share}: the rim`).toEqual(rim);
         for (let i = 0; i <= 60; i++) {
           const a = c.dir - c.half - 0.1 + ((2 * c.half + 0.2) * i) / 60;
           for (let j = 1; j <= 30; j++) {
@@ -283,6 +286,46 @@ describe("a swept cone's head: the strike", () => {
             expect(count(core, c.x + Math.cos(a) * r, c.y + Math.sin(a) * r), `share ${share}, angle ${a.toFixed(3)}, radius ${r.toFixed(3)}`).toBe(across < 0 && beyond < 0 ? 1 : 0);
           }
         }
+      }
+    });
+    // THE BOUND (the lead's ruling of Dec 6, 2026, 10:16 AM MT: "THE PART THAT HURTS NOW is the strongest thing
+    // in the mark ... in the strike the live part wears the live look a lane has when it strikes (its fill and
+    // its pale line)"). The wedge's rim is the fan's own pale edge already; its two sides wear the line.
+    it(`${name}: the live wedge wears a live lane's pale line on its two sides: the rim's pale breadth inward from each, at full strength, over the core, from where the two fit side by side to under the rim, and nothing else of its own`, () => {
+      const whole = live(c, SWEEP.word, { angle: c.dir, arc: c.half });
+      const arc = wedge / 2;
+      const from = w.pale / Math.tan(arc);
+      const to = c.r + under;
+      expect(to).toBeGreaterThan(from * 2);
+      for (const share of [0, 0.25, 0.5, 0.8, 1]) {
+        const mid = midAt(c, share);
+        const it0 = live(c, HEAD_WORD, { angle: mid, arc });
+        const all = laid(it0);
+        const mine = own(it0, whole).filter((p) => !isCore(p));
+        expect(mine.length, `share ${share}: the wedge's own lines`).toBeGreaterThan(0);
+        for (const p of mine) expect(isPale(p), `share ${share}: ${key(p)}`).toBe(true);
+        const names = new Set(mine.map(key));
+        expect(all.findIndex((p) => names.has(key(p))), `share ${share}`).toBeGreaterThan(all.map(isCore).lastIndexOf(true));
+        let on = 0;
+        for (const side of [-1, 1]) {
+          const e = mid + side * arc;
+          for (let i = 0; i <= 120; i++) {
+            const along = ((to + 0.1) * i) / 120;
+            if (Math.abs(along - from) < AWAY || Math.abs(along - to) < AWAY) continue;
+            // across: from a little outside the side to the wedge's middle line
+            const most = along * Math.tan(arc);
+            for (let j = 0; j <= 60; j++) {
+              const d = -0.03 + ((most + 0.03) * j) / 60;
+              if (Math.abs(d) < AWAY / 4 || Math.abs(d - w.pale) < AWAY / 4) continue;
+              const x = c.x + Math.cos(e) * along + Math.cos(e - side * (Math.PI / 2)) * d;
+              const y = c.y + Math.sin(e) * along + Math.sin(e - side * (Math.PI / 2)) * d;
+              const is = count(mine, x, y) > 0;
+              expect(is, `share ${share}, side ${side}, ${along.toFixed(3)} along, ${d.toFixed(4)} across`).toBe(d > 0 && d < w.pale && along > from && along < to);
+              if (is) on++;
+            }
+          }
+        }
+        expect(on, `share ${share}: places on the lines`).toBeGreaterThan(0);
       }
     });
     it(`${name}: a wedge that reaches outside the card's angle, or no wedge handed: the strike as without the word`, () => {
