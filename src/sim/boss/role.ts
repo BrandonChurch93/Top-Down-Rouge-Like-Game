@@ -321,11 +321,11 @@ export function spend(state: State, id: number): void {
  * The lead's ruling of Dec 6, 2026, 2:19 AM MT: "a helper that enters during a fight enters on a mark that
  * was told through the beat's tell, unless the land's card says by name that it does not": a signature's
  * beat that brings helpers asks the beats' word.
- * PICK (the ruling speaks of a beat; l.362 "called at the start of each loop in through the ring wall" gives
- * the Bombardier's helpers no beat and no tell of their own; l.107 "through the ring wall or on an entry
- * mark"): the Bombardier's helpers write no key, there is no tick of a tell to write it on (bombardier.ts,
- * loopStart). Asked of the lead Dec 6, 2026, 2:23 AM MT. Undo: a tell of their own before each loop's
- * start, and this word on its first tick.
+ * The lead's ruling of Dec 6, 2026, 2:37 AM MT, on the seat's two questions: the Bombardier's loop-start
+ * helpers have no mark and no key, the plan names their way in (l.362 "called at the start of each loop in
+ * through the ring wall"; bombardier.ts, loopStart); and land 5's Runner's two Snow Stalkers of Cut Loose
+ * (runner-la5.ts) stay as they are, no mark: they were in sight in the traces and the 0.9 s release ring is
+ * their tell.
  */
 export function tellEntryMarks(fight: BossFight, marks: readonly Vec[], from: Tick, liveAt: Tick, endAt: Tick = liveAt): void {
   if (marks.length === 0) {
