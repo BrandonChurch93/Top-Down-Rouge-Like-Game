@@ -1676,11 +1676,25 @@ function lungeBody(card: LungeLane, l: LungeTold, s0: number, s1: number): Shape
 }
 
 /**
+ * T50, the word a lunge's lane prints (the contract's DANGER_MARK_KINDS): 'chevrons' for a lane whose tell is
+ * the plan's way A, travelling chevrons, FX6-2: the Giant Cut-in (game-plan/ENEMIES-behaviours.md l.48, "Quick
+ * Cut-in when an elite, a giant, a boss or a lord uses it ... A: travelling chevrons"; LEAD-RULINGS.md LR270,
+ * "The Giant Cut-in is FX6-2 too") and the three lanes of the Pounce Chain (ENEMIES-bosses.md l.638, "three
+ * Charge lanes (FX6-2, way A)"). 'lane' for a lane of way B: the Giant Ram (ENEMIES-behaviours.md l.49, "Heavy
+ * Ram ... B: sweeping band") and the Wall Breaker's lane (ENEMIES-bosses.md l.649, "both fill together").
+ * The word says the way of the tell alone: the shape, the strike and the hurt are a lane's under either.
+ */
+type LungeWord = 'lane' | 'chevrons';
+const WAY_A: LungeWord = 'chevrons';
+const WAY_B: LungeWord = 'lane';
+
+/**
  * A lane of a lunge is told: its mark is laid for the tell and its lunge follows. The hazard is spent by its
  * first landed hit ("Hit once on overlap during travel"; card G2 "Hit each"), and carries the lane as the
- * plan draws it, square-ended from the feet to the lunge's end, as its printed footprint.
+ * plan draws it, square-ended from the feet to the lunge's end, as its printed footprint, under the word of
+ * its way (LungeWord).
  */
-function layLunge(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, l: { x: number; y: number; aim: number; travel: number }, tellS: number): LungeTold {
+function layLunge(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, l: { x: number; y: number; aim: number; travel: number }, tellS: number, word: LungeWord): LungeTold {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
   const liveAt = tick + ctx.ticks(tellS);
@@ -1688,7 +1702,7 @@ function layLunge(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: A
   const hazard = addHazard(state, {
     ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape: lungeTold(card, l),
     liveAt, endAt: liveAt + lungeTicks(ctx, card, l.travel), once: true, raw: rawOf(state, ctx, card.class), own: {},
-    tellAt: tick, mark: { kind: 'lane', shape: shapeBox(l.x, l.y, end.x, end.y, card.wideL / 2), from: tick },
+    tellAt: tick, mark: { kind: word, shape: shapeBox(l.x, l.y, end.x, end.y, card.wideL / 2), from: tick },
   });
   const told: LungeTold = { ...l, hazard: hazard.id, liveAt };
   own.chain.push(told);
@@ -1696,13 +1710,13 @@ function layLunge(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: A
 }
 
 /** A giant's lunges begin: the first lane is told and the body winds up along it. */
-function startLunges(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, l: { x: number; y: number; aim: number; travel: number }, tellS: number): void {
+function startLunges(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, l: { x: number; y: number; aim: number; travel: number }, tellS: number, word: LungeWord): void {
   const own = bossOwn(fight);
   own.chain = [];
   own.chainAt = state.clock.tick;
   own.chainOff = false;
   own.run = 0;
-  const told = layLunge(state, ctx, fight, boss, card, l, tellS);
+  const told = layLunge(state, ctx, fight, boss, card, l, tellS, word);
   own.hazard = told.hazard;
   own.lane = told.travel;
   own.phase = 'tell';
@@ -2091,7 +2105,7 @@ function showNextLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): vo
     own.chainOff = true;
     return;
   }
-  layLunge(state, ctx, fight, boss, p, l, tellS);
+  layLunge(state, ctx, fight, boss, p, l, tellS, WAY_A);
 }
 
 /**
@@ -2218,7 +2232,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // and the giant rests. A lunge of an inherited slot comes here checked, on this tick and for this lane
       // (inheritedHolds).
       if (l === null || (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(c, l))))) return restInstead(state, ctx, fight);
-      return startLunges(state, ctx, fight, boss, c, l, tellS);
+      return startLunges(state, ctx, fight, boss, c, l, tellS, attack === 'cutin' ? WAY_A : WAY_B);
     }
     case 'pounce': {
       const p = kit.giant.pounce;
@@ -2228,7 +2242,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // PICK (LR29 names a mark that leaves no way out, and no line a first lane that the wall or a solid
       // leaves no run of): the same, the plain attack in its place.
       if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l)))) return startTell(state, ctx, fight, boss, plainOf(own));
-      return startLunges(state, ctx, fight, boss, p, l, tellS);
+      return startLunges(state, ctx, fight, boss, p, l, tellS, WAY_A);
     }
     case 'wallbreaker': {
       const w = kit.giant.wallbreaker;
@@ -2237,7 +2251,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // and the giant plays its plain attack, which is checked in its turn.
       // PICK (as for card G2's first lane): a lane that the wall or a solid leaves no run of is the same.
       if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, marksAsOne([laneMark(lungeLane(w, l)), shapeMark(endRingOf(kit, l))], true))) return startTell(state, ctx, fight, boss, plainOf(own));
-      startLunges(state, ctx, fight, boss, w, l, tellS);
+      startLunges(state, ctx, fight, boss, w, l, tellS, WAY_B);
       return layEndRing(state, ctx, fight, boss, own.chain[0]!);
     }
     case 'bulwark': {
