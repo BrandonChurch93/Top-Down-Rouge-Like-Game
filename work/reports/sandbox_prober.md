@@ -51,8 +51,8 @@ textures 13.3, 16.0, 10.5.
 
 What it says:
 
-- The task is ONE CALL of the loop: the screen of the hand shown the first time. Six tenths of it is the painter's
-  laying (src/ui/paint.ts): the fading grounds of the cards, each a picture of 256 by 256 dots worked out dot by dot
+- The task is ONE CALL of the loop: the screen of the hand shown the first time. About half of it (47 to 59 in a hundred) is the
+  painter's laying (src/ui/paint.ts): the fading grounds of the cards, each a picture of 256 by 256 dots worked out dot by dot
   in script (`washBytes`, `GLOW_SIDE`), and the measuring of the words; the rest is the words' textures made at
   PixiJS's draw (a canvas made, measured, laid on the card) and, one ride in three, the garbage collector.
 - PAID MOSTLY ONCE, NOT WHOLLY: the second hand costs 53 to 77 ms (four rides), the third under 50 ms in one ride
