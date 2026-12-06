@@ -1605,6 +1605,16 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 54: LEVEL UP, OPTION E WITH THE MOUNT'S CHANGE SAID IN FULL, ON THE TWO PHONES; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+No take, no call. A LOOK (the lead's order of Dec 6, 2026, 2:11 AM MT: "E WITH THE MOUNT'S CHANGE SAID IN FULL, both phones, same hand and worst hand, the game's own words, by the same rule of fit ... at Text 100 and 125"; and of 3:02 AM MT: the drawing "is made without the two numbers (hide the pieces in your script; say so on the sheet's foot)").
+
+- `proof_levelup_mount_full.py`: option E's lay of `proof_levelup_options.py` with the stage's own sentence (src/data/text.json) as a plain line right under the gold band; the plain lines give way from the last by E's rule, here at Text 100 too. It takes every piece named "damage number ..." (4 a lay) out of the lay, PROVES before the sheet is written that every two stills of a window differ, and prints the count. `proof_levelup_options.py` holds the one line more behind a word (`full`) that no option of KIT 52 sets: its own sheets are made as before.
+- The third column of the sheet is drawn with the CARDS' letters as at Text 125 (the stills tool draws a trial lay at Text 100: the HUD, the heading and the tools stand as at 100).
+- The sheet (assets-src/ui-kit/proof/, WebP, quality 92): `Dusk Knight - Level Up option E with the mount change said in full on the two phones, not approved, nothing cut, main 054cb0ea - 3970x4215.webp` (2,632,610 B).
+
+NOT APPROVED, NOTHING CUT: a working look; no file of the kit, of the pack or of src/ moved.
+
 ## KIT 53: A WORD IN ITS BOX. `plate.boss_name.tall`, the painted faces of twelve label plates on the register, the red tests of the page's faults of lay; nothing generated, no take, no model
 
 No take, no call. The lead's rule of Dec 6, 2026, 1:50 AM MT (a word in its box, six points), his rule of 2:02 AM (a fault of lay in a file the planning drew is cured by a rule of the composer; the kit's are "the red test in tests/world/kit that measures the painted still and the rows of the painted faces"), his word of 2:05 AM ("KIT 53's TABLE STANDS: all eight by (i)") and of 2:23 AM (3a, 3b).

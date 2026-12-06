@@ -523,6 +523,13 @@ class Opt(F.Lay):
             kids += got
             used += u
             y += hh
+            if getattr(self, 'full', False):      # THE MOUNT'S CHANGE SAID IN FULL (the lead, 2:11 AM): what the stage does, right under the gold band, in the card's plain letters
+                y += ITEM_GAP
+                got, hh, u, _ = self.column(f'{card["word"]} mount says', [card['sentence']], px, y, full, 'left')
+                kids += got
+                used += u
+                self.note.setdefault('sentence', {})[card['word']] = [u, round(hh + ITEM_GAP, 1), card['sentence']['said']]
+                y += hh
         if off:                    # the card's LAST line (the lead, 1:19 AM)
             more = MORE_WORDS.replace('{n}', str(off))
             y += ITEM_GAP if card['mutation'] is not None else 0
@@ -582,7 +589,7 @@ class Opt(F.Lay):
                 tall = [f[1] for f in faces]
                 room = self.tools_top(None) - F.BADGE_OUT * self.t - self.p['pill'][1] - 2 * F.STRIP_CLEAR - RIBBON_UP * self.s
                 can = [i for i, card in enumerate(self.hand) if offs[i] < len(card['desc']) + len(card['stats'])]
-                if self.z == 1 or sum(tall) + 2 * between <= room + 0.05 or not can:
+                if (self.z == 1 and not getattr(self, 'full', False)) or sum(tall) + 2 * between <= room + 0.05 or not can:
                     break
                 offs[max(can, key=lambda i: tall[i])] += 1
             top = self.place(sum(tall) + 2 * between, False, RIBBON_UP * self.s, self.edge)
@@ -595,7 +602,7 @@ class Opt(F.Lay):
             room = None
             if kept_rows:
                 room = self.tools_top(None if self.touch else 'keys') - F.BADGE_OUT * self.t - (self.rows_bottom + GUARD + RIBBON_UP * self.s)
-            elif self.z > 1:
+            elif self.z > 1 or getattr(self, 'full', False):
                 over = self.p['pill'][1] + F.STRIP_CLEAR if (self.rows_fade or x0 >= self.rows_right + GUARD) else self.rows_bottom + GUARD
                 room = self.tools_top(None if self.touch else 'keys') - F.BADGE_OUT * self.t - over - RIBBON_UP * self.s
             faces = [self.face_E(card, w, room) for card in self.hand]
