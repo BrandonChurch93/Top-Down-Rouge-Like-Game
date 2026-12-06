@@ -40,7 +40,7 @@ const REST = rect(500, 150, 600, 100);
 const DROP = 90;
 const PIP = rect(1000, 700, 16, 16);
 type Parts = LevelUpShowFrame['moment']['parts'];
-const PARTS: Parts = { ring: 0.4, sparks: { share: 0.3, most: 24 }, rays: 'turning', raysTurn: 0.2, pipBreath: 0.35 };
+const PARTS = { ring: 0.4, sparks: { share: 0.3, most: 24 }, rays: 'turning', raysTurn: 0.2, pipBreath: 0.35 } satisfies Parts;
 const NO_PARTS: Parts = { ring: null, sparks: null, rays: null, raysTurn: null, pipBreath: null };
 /** The words `fall` of their way down, as the stage draws them: their box at rest grown and lifted (src/app/hand-moment/stage.ts). */
 function drawn(fall: number, scale: number): ReturnType<typeof rect> {

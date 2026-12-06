@@ -59,9 +59,11 @@ try {
     writeFileSync(at(`${OUT}/${file}`), bytes);
     facts.stills.push({ file, ask, sha256: createHash('sha256').update(bytes).digest('hex'), frame: got.frame, held: got.held });
   }
+  // The film's coder takes even sides alone: a window of an odd side (the upright phone, 1179 wide) gets one black column or row more, at the right or the foot, said in the facts.
+  const even = (n) => n + (n % 2);
   for (const f of asks.films ?? []) {
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '60', '-c:v', 'png', '-i', '-',
-      '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p',
+      '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0:black,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p',
       '-c:v', 'libx264', '-crf', String(f.crf ?? 20), '-preset', 'slow', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
       '-movflags', '+faststart', at(`${OUT}/${f.file}`)], { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = new Promise((ok) => ff.on('close', ok));
@@ -77,7 +79,7 @@ try {
     const code = await done;
     if (code !== 0) throw new Error(`ffmpeg left with ${code} on ${f.file}`);
     const bytes = readFileSync(at(`${OUT}/${f.file}`));
-    facts.films.push({ ...f, pictures, seconds: pictures / 60, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
+    facts.films.push({ ...f, width: even(own.width), height: even(own.height), padded: [even(own.width) - own.width, even(own.height) - own.height], pictures, seconds: pictures / 60, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
     console.log(`level up film: ${OUT}/${f.file}  ${pictures} pictures  ${bytes.length} B`);
   }
   facts.outside = outside; facts.errors = errors;

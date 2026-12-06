@@ -35,8 +35,9 @@ export interface LevelUpShowParts {
   ring: number | null;
   sparks: { share: number; most: number } | null;
   rays: 'turning' | 'still' | null;
-  raysTurn: number | null;
-  pipBreath: number | null;
+  /** The two shares that go round (addendum 044). A seam that does not carry them yet leaves them out: absent is null (the apps builder, Dec 6, 2026, 12:43 PM MT). */
+  raysTurn?: number | null;
+  pipBreath?: number | null;
 }
 
 /** What is read of the moment now (src/ui/hand-moment.ts, `HandMomentNow`, has these and more): the schedule's parts and the stage's words. */
@@ -59,6 +60,11 @@ export interface LevelUpShowFrame {
   words: { box: Rect; light: number; rest?: Rect; drop?: number } | null;
   /** The newest pip's box; null: none drawn. */
   pip: Rect | null;
+  /**
+   * Every card's newest pip, in the order seen (the apps builder, Dec 6, 2026, 12:43 PM MT: "`pip` stays as the
+   * first of them"). Where told, each has its halo and `pip` is not read; where not, `pip` alone.
+   */
+  pips?: readonly Rect[];
   /** The player's word of Flashing, one of views.hitFlashMostPerS.order (the first: on). */
   flashing: string;
   reduceMotion: boolean;
@@ -176,6 +182,20 @@ function atTheStrike(rest: Rect, drop: number, scales: readonly number[]): Words
   return { x: rest.x + rest.width / HALF - w / HALF, y: rest.y + rest.height / HALF - h / HALF - (1 - fall) * drop, w, h };
 }
 
+/** Lists of lights as one list, in their order; null where none of them holds a light. */
+function together(lists: readonly (Lights | null)[]): Lights | null {
+  const all: Lights = { positions: [], strength: [], pale: [], indices: [] };
+  for (const l of lists) {
+    if (l === null) continue;
+    const before = all.strength.length;
+    all.positions.push(...l.positions);
+    all.strength.push(...l.strength);
+    all.pale.push(...l.pale);
+    for (const i of l.indices) all.indices.push(i + before);
+  }
+  return all.indices.length === 0 ? null : all;
+}
+
 /**
  * Fill the four Containers for one drawn picture. `frame` null (no hand, or no moment counted): all four are
  * left with nothing shown.
@@ -204,7 +224,7 @@ export function levelUpShow(layers: LevelUpShowLayers, frame: LevelUpShowFrame |
   else {
     const at = middle(words.box);
     const w = words.box.width / stage.words.scale, h = words.box.height / stage.words.scale;
-    set(k.parts.rays, levelUpRays(parts.rays, parts.raysTurn, raysLight({ light: words.light, fall: stage.words.fall }), { x: at.x - w / HALF, y: at.y - h / HALF, w, h }));
+    set(k.parts.rays, levelUpRays(parts.rays, parts.raysTurn ?? null, raysLight({ light: words.light, fall: stage.words.fall }), { x: at.x - w / HALF, y: at.y - h / HALF, w, h }));
   }
 
   // THE SPARKS: struck from the words where they stood at the strike; they fly from there and do not ride down with the words.
@@ -228,6 +248,6 @@ export function levelUpShow(layers: LevelUpShowLayers, frame: LevelUpShowFrame |
   }
 
   // THE NEWEST PIP'S HALO: about its middle, by its breadth.
-  if (frame.pip === null) set(k.parts.pip, null);
-  else set(k.parts.pip, levelUpPip(parts.pipBreath, { ...middle(frame.pip), size: frame.pip.width }, flashing));
+  const pips = frame.pips ?? (frame.pip === null ? [] : [frame.pip]);
+  set(k.parts.pip, together(pips.map((pip) => levelUpPip(parts.pipBreath ?? null, { ...middle(pip), size: pip.width }, flashing))));
 }
