@@ -161,7 +161,9 @@ const harmOf = (bed: EliteBed, heading: string): Hazard[] => bed.hazards().filte
  */
 interface Mask { cols: number; rows: string[] }
 const MASK_FILE = 'out/work/scene/t52/hud-mask.json';
-const MASKS: Record<string, Mask> = SAY && existsSync(MASK_FILE) ? (JSON.parse(readFileSync(MASK_FILE, 'utf8')) as { windows: Record<string, Mask> }).windows : {};
+/** Two masks a window: the strip of a wave, and the strip with a giant's bar standing (the script's words). */
+type Masks = { wave: Mask; giant: Mask };
+const MASKS: Record<string, Masks> = SAY && existsSync(MASK_FILE) ? (JSON.parse(readFileSync(MASK_FILE, 'utf8')) as { windows: Record<string, Masks> }).windows : {};
 /** The window of config/showcase.json a cap row's ride is drawn in (the stored rides name the row). */
 const WINDOW_OF_ROW: Record<string, string> = { computer: 'wide' };
 /** True where a piece of the interface is drawn at the share (fx, fy) of the window from its upper left corner. */
@@ -170,8 +172,8 @@ function drawnOver(mask: Mask, fx: number, fy: number): boolean {
   return row.charAt(Math.min(mask.cols - 1, Math.max(0, Math.floor(fx * mask.cols)))) === '1';
 }
 
-/** The share of a painted shape (grown by `grow`) that lies outside the window, under the strip's depth inside it, and of that under a drawn piece (`piece`, with a mask); counted on the grid. */
-function hidden(shape: HazardShape, grow: number, v: State['view'], from?: { x: number; y: number }, mask?: Mask): { out: number; strip: number; gap: number; piece: number } {
+/** The share of a painted shape (grown by `grow`) that lies outside the window, under the strip's depth inside it, and inside it under a drawn piece (`piece` in a wave, `pieceBar` with a giant's bar standing; with masks); counted on the grid. */
+function hidden(shape: HazardShape, grow: number, v: State['view'], from?: { x: number; y: number }, mask?: Masks): { out: number; strip: number; gap: number; piece: number; pieceBar: number } {
   const s = wholeOf(shape);
   let x0: number; let y0: number; let x1: number; let y1: number;
   if (s.kind === 'circle') { x0 = s.x - s.r; x1 = s.x + s.r; y0 = s.y - s.r; y1 = s.y + s.r; }
@@ -184,7 +186,7 @@ function hidden(shape: HazardShape, grow: number, v: State['view'], from?: { x: 
   const top = v.y - v.h / 2;
   const foot = v.y + v.h / 2;
   const stripFoot = top + v.base.hudTop * v.zoom;
-  let all = 0; let out = 0; let strip = 0; let piece = 0; let gap = Number.POSITIVE_INFINITY;
+  let all = 0; let out = 0; let strip = 0; let piece = 0; let pieceBar = 0; let gap = Number.POSITIVE_INFINITY;
   for (let i = 0; i < GRID; i++) {
     for (let j = 0; j < GRID; j++) {
       const p = { x: x0 + ((i + 0.5) / GRID) * (x1 - x0), y: y0 + ((j + 0.5) / GRID) * (y1 - y0) };
@@ -192,10 +194,15 @@ function hidden(shape: HazardShape, grow: number, v: State['view'], from?: { x: 
       all++;
       if (from !== undefined) gap = Math.min(gap, Math.hypot(p.x - from.x, p.y - from.y));
       if (p.x < left || p.x > right || p.y < top || p.y > foot) out++;
-      else if (p.y < stripFoot) { strip++; if (mask !== undefined && drawnOver(mask, (p.x - left) / v.w, (p.y - top) / v.h)) piece++; }
+      else {
+        if (p.y < stripFoot) strip++;
+        // A drawn piece is counted wherever it stands in the window (a giant's bar reaches under the strip's depth).
+        if (mask !== undefined && drawnOver(mask.wave, (p.x - left) / v.w, (p.y - top) / v.h)) piece++;
+        if (mask !== undefined && drawnOver(mask.giant, (p.x - left) / v.w, (p.y - top) / v.h)) pieceBar++;
+      }
     }
   }
-  return all === 0 ? { out: 0, strip: 0, gap, piece: 0 } : { out: out / all, strip: strip / all, gap, piece: piece / all };
+  return all === 0 ? { out: 0, strip: 0, gap, piece: 0, pieceBar: 0 } : { out: out / all, strip: strip / all, gap, piece: piece / all, pieceBar: pieceBar / all };
 }
 
 interface Row {
@@ -204,8 +211,8 @@ interface Row {
   steps: number;
   /** Of the painted warning, at that tick: outside the window, under the strip, both. */
   out: number; strip: number; hid: number;
-  /** Of the painted warning: in the strip's depth AND under a drawn piece of the interface (0 with no mask); the body's likewise. */
-  piece: number; bodyPiece: number;
+  /** Of the painted warning: inside the window under a drawn piece of the interface, in a wave and with a giant's bar standing (0 with no mask); the body's likewise. */
+  piece: number; pieceBar: number; bodyPiece: number; bodyPieceBar: number;
   /** Of the elite's body, the same. */
   bodyHid: number;
   /** The view's zoom at that tick (the field's view may widen while the tell runs). */
@@ -248,7 +255,7 @@ function measure(win: Win, view: number, p: Play, side: Side, way: Way, share: n
   }, `${p.heading}: a shape that hurts, or the card's end`);
   const hurting = live();
   if (hurting.length === 0) return null;
-  let worst = { out: 0, strip: 0, gap: Number.POSITIVE_INFINITY, piece: 0 };
+  let worst = { out: 0, strip: 0, gap: Number.POSITIVE_INFINITY, piece: 0, pieceBar: 0 };
   let lasts = 0;
   for (const h of hurting) {
     const got = hidden(h.shape, PAINT, bed.state.view, bed.state.rider.pos, MASKS[win.name]);
@@ -258,7 +265,7 @@ function measure(win: Win, view: number, p: Play, side: Side, way: Way, share: n
   const before = path.at(k - 1);
   const stride = Math.hypot(last.rider.x - before.rider.x, last.rider.y - before.rider.y);
   const body = hidden({ kind: 'circle', x: bed.e.pos.x, y: bed.e.pos.y, r: bed.e.radius }, 0, bed.state.view, undefined, MASKS[win.name]);
-  return { window: win.name, view, card: p.heading, side: side.name, way, share, steps: k, out: worst.out, strip: worst.strip, hid: worst.out + worst.strip, piece: worst.piece, bodyHid: body.out + body.strip, bodyPiece: body.piece, zoomThen: bed.state.view.zoom, gap: worst.gap, lasts, stride };
+  return { window: win.name, view, card: p.heading, side: side.name, way, share, steps: k, out: worst.out, strip: worst.strip, hid: worst.out + worst.strip, piece: worst.piece, pieceBar: worst.pieceBar, bodyHid: body.out + body.strip, bodyPiece: body.piece, bodyPieceBar: body.pieceBar, zoomThen: bed.state.view.zoom, gap: worst.gap, lasts, stride };
 }
 
 function all(windows: readonly Win[], views: readonly number[], sides: readonly Side[], ways: readonly Way[], shares: readonly number[]): { rows: Row[]; begun: number; asked: number } {
@@ -315,7 +322,7 @@ describe('how much of an elite\'s warning can be hidden at the step it begins to
   }, RIDE_MS);
 
   it.runIf(SAY)('MET ON THE STORED RIDES, written out: every mark of an elite, a named elite or a boss at the step it begins to hurt, as the ride was recorded', () => {
-    const met: { ride: string; step: number; tick: number; window: string; view: number; attack: string; card: string | undefined; body: string; form: string; out: number; strip: number; piece: number; hid: number; bodyHid: number; gap: number; lasts: number; shape: Hazard['shape']; at: { x: number; y: number; w: number; h: number; strip: number }; knight: { x: number; y: number }; by: { x: number; y: number; r: number } }[] = [];
+    const met: { ride: string; step: number; tick: number; window: string; view: number; attack: string; card: string | undefined; body: string; form: string; out: number; strip: number; piece: number; pieceBar: number; hid: number; bodyHid: number; gap: number; lasts: number; shape: Hazard['shape']; at: { x: number; y: number; w: number; h: number; strip: number }; knight: { x: number; y: number }; by: { x: number; y: number; r: number } }[] = [];
     let marks = 0;
     for (const name of readdirSync('replays').filter((f) => f.endsWith('.json')).sort()) {
       const { file, sim, inputsAt } = storedRide(`replays/${name}`);
@@ -332,7 +339,7 @@ describe('how much of an elite\'s warning can be hidden at the step it begins to
           marks++;
           const got = hidden(h.shape, PAINT, st.view, st.rider.pos, MASKS[WINDOW_OF_ROW[file.capRow] ?? '']);
           const body = hidden({ kind: 'circle', x: by.pos.x, y: by.pos.y, r: by.radius }, 0, st.view);
-          met.push({ ride: name, step: st.run.gateTick, tick: st.clock.tick, window: file.capRow, view: st.view.zoom, attack: h.attack, card: h.card, body: by.body, form: by.form, out: got.out, strip: got.strip, piece: got.piece, hid: got.out + got.strip, bodyHid: body.out + body.strip, gap: got.gap, lasts: h.endAt - h.liveAt, shape: h.shape, at: { x: st.view.x, y: st.view.y, w: st.view.w, h: st.view.h, strip: st.view.base.hudTop * st.view.zoom }, knight: { x: st.rider.pos.x, y: st.rider.pos.y }, by: { x: by.pos.x, y: by.pos.y, r: by.radius } });
+          met.push({ ride: name, step: st.run.gateTick, tick: st.clock.tick, window: file.capRow, view: st.view.zoom, attack: h.attack, card: h.card, body: by.body, form: by.form, out: got.out, strip: got.strip, piece: got.piece, pieceBar: got.pieceBar, hid: got.out + got.strip, bodyHid: body.out + body.strip, gap: got.gap, lasts: h.endAt - h.liveAt, shape: h.shape, at: { x: st.view.x, y: st.view.y, w: st.view.w, h: st.view.h, strip: st.view.base.hudTop * st.view.zoom }, knight: { x: st.rider.pos.x, y: st.rider.pos.y }, by: { x: by.pos.x, y: by.pos.y, r: by.radius } });
         }
       }
     }

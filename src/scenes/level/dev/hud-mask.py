@@ -1,11 +1,11 @@
 # WHERE THE INTERFACE IS DRAWN OVER THE FIELD, window by window, READ FROM THE GAME'S OWN STILLS (the lead's
 # order of Dec 6, 2026, 5:45 AM MT: "the same measure in the three other windows with the strip's DRAWN pieces
 # counted"). A still with the interface against the same step without it (tools/view.mjs, and --interface off):
-# a pixel that differs is under a drawn piece. The mask of a window is the UNION over the steps given, so a
-# piece that happens to be the ground's colour at one step is still found; it is written in cells of CELL px
+# a pixel that differs is under a drawn piece. A mask a step, each under the word given with it (the strip of a
+# wave; the strip with a giant's bar standing); it is written in cells of CELL px
 # (a cell is covered where half of its pixels or more are) for tests/scenes/level/warning-seen.test.ts.
 #
-#   python3 src/scenes/level/dev/hud-mask.py --ride la1-1-none-seed-0 --steps 6816,20000
+#   python3 src/scenes/level/dev/hud-mask.py --ride la1-1-none-seed-0 --steps 6816:wave,20000:giant
 # In: out/work/scene/t52/on/<ride>-s<step>-<window>.png and off/<...>-plain.png. Out: out/work/scene/t52/hud-mask.json.
 import argparse
 import json
@@ -29,9 +29,8 @@ masks = {}
 for name, win in windows.items():
     if not isinstance(win, dict) or 'width' not in win:
         continue
-    union = None
-    each = []
-    for step in a.steps.split(','):
+    masks[name] = {}
+    for step, word in [pair.split(':') for pair in a.steps.split(',')]:
         stem = f"{a.ride}-s{step}-{name}"
         p_on, p_off = os.path.join(OUT, 'on', stem + '.png'), os.path.join(OUT, 'off', stem + '-plain.png')
         if not (os.path.exists(p_on) and os.path.exists(p_off)):
@@ -46,11 +45,9 @@ for name, win in windows.items():
         if m.sum() == 0:
             print('STOP: ' + stem + ': the interface covers nothing: the two stills are one')
             sys.exit(1)
-        each.append(int(m.sum()))
-        union = m if union is None else (union | m)
-    h, w = union.shape
-    rows_n, cols_n = h // CELL, w // CELL
-    cells = union[: rows_n * CELL, : cols_n * CELL].reshape(rows_n, CELL, cols_n, CELL).mean(axis=(1, 3)) >= 0.5
-    masks[name] = {'w': w, 'h': h, 'cell': CELL, 'cols': cols_n, 'rows': [''.join('1' if c else '0' for c in row) for row in cells]}
-    print(f"{name} {w}x{h}: covered px by step {each}, the union {int(union.sum())} ({union.mean() * 100:.2f}% of the window), cells {int(cells.sum())} of {cells.size}")
+        h, w = m.shape
+        rows_n, cols_n = h // CELL, w // CELL
+        cells = m[: rows_n * CELL, : cols_n * CELL].reshape(rows_n, CELL, cols_n, CELL).mean(axis=(1, 3)) >= 0.5
+        masks[name][word] = {'w': w, 'h': h, 'cell': CELL, 'cols': cols_n, 'step': int(step), 'rows': [''.join('1' if c else '0' for c in row) for row in cells]}
+        print(f"{name} {w}x{h}, step {step} ({word}): {int(m.sum())} px under a drawn piece ({m.mean() * 100:.2f}% of the window), cells {int(cells.sum())} of {cells.size}")
 json.dump({'ride': a.ride, 'steps': a.steps, 'windows': masks}, open(os.path.join(OUT, 'hud-mask.json'), 'w'))
