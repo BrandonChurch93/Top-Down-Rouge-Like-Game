@@ -146,8 +146,9 @@ export function listInto(html, first, beyond) {
   const fill = '<i></i>';
   const from = html.indexOf(mark);
   if (html.indexOf(fill, from) === -1) throw new Error('boot-list: the mark holds no fill');
-  const typed = (page) => {
-    const list = JSON.stringify({ page, first, beyond }).replaceAll('&', '&amp;').replaceAll("'", '&#39;');
+  /** The page that says `page` bytes of itself, with so many spaces after its list (the watch reads the list past them). */
+  const typed = (page, spaces = 0) => {
+    const list = JSON.stringify({ page, first, beyond }).replaceAll('&', '&amp;').replaceAll("'", '&#39;') + ' '.repeat(spaces);
     const head = html.slice(0, from) + mark.replace(word, ` ${LIST_WORD}='${list}'`);
     return head + html.slice(from + mark.length).replace(fill, `<i style="width:${widthOf(page, first, beyond)}"></i>`);
   };
@@ -157,6 +158,14 @@ export function listInto(html, first, beyond) {
     const bytes = Buffer.byteLength(made);
     if (bytes === page) return made;
     page = bytes;
+  }
+  // THE BYTES CHASE EACH OTHER (found Dec 6, 2026, 8:46 AM MT; a build stopped here): the fill's width is made of
+  // the page's bytes and has as many letters as its number has digits, so a page of N bytes may say a width that
+  // makes it N + 1 bytes and one of N + 1 a width that makes it N. Then the page is made to say a few bytes more
+  // than it would hold, and spaces after the list fill it to the bytes it says: the first such page is taken.
+  for (let more = 0; more < 64; more += 1) {
+    const bare = Buffer.byteLength(typed(page + more));
+    if (bare <= page + more) return typed(page + more, page + more - bare);
   }
   throw new Error('boot-list: the page\'s own bytes did not settle');
 }

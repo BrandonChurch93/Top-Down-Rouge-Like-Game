@@ -516,6 +516,32 @@ describe('the list made at the build', () => {
     for (const none of [-1, Number.NaN, undefined]) expect(() => listInto(typed, first, none as number)).toThrow();
   });
 
+  // A FAULT OF THE FIRST REV, found Dec 6, 2026, 8:46 AM MT: a build stopped with "the page's own bytes did not
+  // settle". The page says its own bytes and the fill's width is made of them; the width's letters are as many as
+  // the number has digits, so for some lists a page of N bytes says a width that makes it N + 1 bytes, and one of
+  // N + 1 bytes a width that makes it N: the two chase each other and neither is the page's own. MEASURED on the
+  // page below: 607 of 3,000 lists stopped. Which build meets it depends on its files' sizes alone, so every size is asked.
+  it('types the list whatever the files\' sizes: the page says its own bytes for every one of 3,000 lists', () => {
+    const typed = `<body><div id="${MARK}" aria-hidden="true" ${LIST_WORD}=""><svg></svg><div><i></i></div></div><script type="module" src="./assets/entry.js"></script></body>`;
+    const stopped: number[] = [];
+    let padded = 0;
+    for (let n = 1; n <= 3000; n += 1) {
+      const first = { 'assets/entry.js': 40 + n };
+      let made: string;
+      try { made = listInto(typed, first, 25); } catch { stopped.push(n); continue; }
+      const word = new RegExp(` ${LIST_WORD}='([^']*)'`).exec(made)![1]!;
+      const list = listOf(word);
+      // the page's bytes are its own, the width is the watch's own, and nothing else of the page is touched
+      expect(list, `list ${n}`).toEqual({ page: Buffer.byteLength(made), first, beyond: 25 });
+      expect(made, `list ${n}`).toContain(`<i style="width:${bootShare(list!.page, list!.page + 40 + n + 25 + list!.page) * 100}%"></i>`);
+      expect(made.replace(/ data-list='[^']*'/, ` ${LIST_WORD}=""`).replace(/<i style="[^"]*">/, '<i>'), `list ${n}`).toBe(typed);
+      if (word !== word.trimEnd()) padded += 1;
+    }
+    expect(stopped, 'lists that stopped the build').toEqual([]);
+    // the cure is met here: some of these lists are the ones that chased, and they are typed with spaces after them
+    expect(padded).toBeGreaterThan(0);
+  });
+
   it('foresees the bytes beyond the list from the kit\'s register: the first screen\'s pictures, each once, by the window that weighs most', () => {
     // the real tree: some row is asked by the first screen as it is named here, and the bytes are the files' own
     const register = json<{ parts: Record<string, { file: string; asked_by?: string[]; window?: string | string[] }> }>('public', 'assets', 'ui', 'kit', 'register.json');
