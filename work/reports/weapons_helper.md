@@ -2,6 +2,48 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T53 HAND-IN ON THE LANDED MAIN: THE WALL ROWS AND THE RUNE STONES, MEASURED AGAIN (Dec 6, 2026, 11:58 AM MT)
+
+THE ONE SHA: the head of agent/helper-ring, this report's commit, whose one parent is the measured merge
+220b549cb5506ca1a321c029d853a91a7f5d0984 = e0bba928 (taken for T53, 11:16 AM) merged with origin/main
+7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52 landed). A git merge, no rebase, no force; the trailer once on
+every commit. The merge was automatic (frame.ts and rune_stones.ts merged by text, no clash; the weapons
+builder's `beatWay` and my `wallStop` both stand in frame.ts). The head differs from 220b549c by this file alone.
+
+WHAT IT HOLDS OVER MAIN (a row a line; `git diff --name-only origin/main HEAD`: 17 files, all in
+src/sim/weapons/, tests/sim/weapons/ and this report)
+- Rune Stones: a ring turns no stone at a map's wall, the stone turns with its rim on the face (taken before as
+  6baa1857): rune_stones.ts, rune_stones_box.test.ts.
+- A map's wall and the player's shots and snares, the ruling of 9:58 AM (the section below): frame.ts
+  (wallStop), longbow.ts, the_wild_hunt.ts, cinder_hatchets.ts, rime_glaive.ts, iron_snares.ts; the bed
+  wall_bed.ts and six test files; foe_at_wall.test.ts (the measure of bound (1) held).
+- The three picks stand by the lead's word of 11:16 AM (a shot ends where its middle meets the face; a snare's
+  trigger rim on the face; places past one face stack).
+
+MEASURED ON 220b549c (alone on this machine each time, nothing beside a folder run)
+- tsc (`npx tsc --noEmit -p .`), 11:12 AM: exit 0.
+- Weapons folder at field_zoom_start 0.75 (the data's), 11:12 to 11:28 AM, `nice npx vitest run
+  tests/sim/weapons --reporter=json`: exit 0; 101 files, 3,139 tests, 3,138 passed, 0 failed, 1 skipped.
+- Build (`npm run build`), 11:29 AM: exit 0.
+- My eight files (the seven wall files and rune_stones_box), 11:29 AM: at 0.75: 8 files, 313 passed of 313; at
+  1.00 (the start laid back in the working tree): 8 files, 313 passed of 313.
+- Weapons folder at 1.00 (the start laid back in the working tree, undone after), 11:29 to 11:45 AM, the same
+  command: exit 0; 101 files, 3,139 tests, 3,138 passed, 0 failed, 1 skipped.
+- The lead's quick list (work/INTEGRATION.md l.1059: tests/sim/contract, tests/sim/integration, tests/sim/loop,
+  tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/bots/replays.test.ts,
+  tests/sim/rider/walls-clip.test.ts), niced, alone, at 0.75, 11:46 to 11:58 AM: exit 0; 153 files; 1,362
+  tests: 1,321 passed, 0 failed, 37 skipped, 4 todo. In it tests/bots/replays.test.ts: 10 passed of 10.
+NOT RUN: the whole npm test; the quick list at 1.00; `npm run replay` (the stored rides by the tool); the page
+check; any look at the picture.
+KNOWN RED: none of mine. The one skipped test is tests/sim/weapons/blight_curse.real (OWED, not mine, as before).
+MANIFEST: src/data/MANIFEST.json is main's own (no difference to origin/main); I move no data file.
+RIDES' HASHES: can move on walled levels as listed in (5) below (STATED). MEASURED: the stored rides that
+tests/bots/replays.test.ts reads did not go red on this head (10 of 10); which of them ride a walled level with
+one of these weapons I did not read (UNKNOWN), so this is no proof that none moves.
+LANDS TOGETHER WITH: the contract builder's words at SOLID_STOPS (agent/contract-t53, his to hand in); without
+them solids.ts still says a weapon of the player is stopped by none.
+FILES OUTSIDE MY FOLDERS: none.
+
 ## A MAP'S WALL AND THE PLAYER'S SHOTS AND SNARES: THE LEAD'S RULING OF 9:58 AM, BUILT (Dec 6, 2026, 11:05 AM MT)
 
 The lead's ruling of 9:58 AM MT on the list below (the plan silent): (a) a snare past a wall laid at the face;
