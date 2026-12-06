@@ -15,7 +15,7 @@ WHAT THE NEW FILE HOLDS, of each of the sixteen, plain and in his veteran's trim
 It does NOT hold: how often a card begins, how it reads on the page, a whole level's ride, a second seed, his children after him, a knight who stands, or the director's word `eliteArrived.veteran`.
 
 MEASURED alone, 9:37 to 9:52 AM:
-- the file alone on 38822155's tree: 33 passed, 0 failed (10.5 s). THAT IT BITES: with the knight made to stand (scratch edit of the test's `inputs`, put back, tree clean): 2 failed, 31 passed (the plain Scarab-Guard on LA4.1: Horn-Toss Fissure had not begun when the time was up; the plain Brimstone Warlock on LA6.2: nothing of his live after both told).
+- the file alone on 38822155's tree: 33 passed, 0 failed (10.5 s). THAT IT BITES: with the knight made to stand (scratch edit of the test's `inputs`, put back, tree clean): 2 failed, 31 passed (the plain Scarab-Guard on LA4.1: he was off the field at tick 2440 with Obsidian Lance-Charge and Sand Ridges begun and Horn-Toss Fissure not; the plain Brimstone Warlock on LA6.2: nothing of his live on the ground after both told). Run twice, 9:44 and 9:54 AM, the same two reds.
 - on exactly 38822155: tsc exit 0; tests/sim/enemies/elites at 0.75: 52 files, 2,586 passed, 0 failed, 1 skipped (32 s); at 1.00 (overlay put back): 52 files, 2,584 / 0 / 1 (31 s); the quick list: 246 files, 5,828 / 0 / 1 (272 s); npm run build exit 0.
 - NO CARD FAILED TO BEGIN under the rider who rides: 32 of 32 cases, both cards each, one seed (BED_SEEDS[0]), the data's 0.75 view.
 NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture; the new file on trial/t52's head; the new file alone at 1.00 (it rode in the folder there).
@@ -23,7 +23,7 @@ STATED (my scratch probes, no test holds them): the levels the test finds are, p
 
 KNOWN, NOT MINE, said and not cured:
 - the director sends no `eliteArrived.veteran` (src/sim/director/index.ts l.972; the mapper's rows O450 and O651): absent on all 16 veteran arrivals of this file's rides (MEASURED in scratch; the file holds no expectation of it, either way). The hand reads the trim off the level's number, so the veteran's cards are his all the same (held).
-- against a knight who STANDS (row O681, ruled) the plain Scarab-Guard's Horn-Toss Fissure does not begin within his slot's time (the bite above; one seed).
+- against a knight who STANDS (row O681, ruled) the plain Scarab-Guard is off the field (tick 2440) before his Horn-Toss Fissure has begun (the bite above; one seed). UNKNOWN: what took him off (I did not read it; the knight's own weapon strikes while he stands).
 
 PICKS: 1 new, in the test: the rider (a circle through his start as wide as the longest range of the elite's two cards, as soak.test.ts rides on its bed; no plan line names a test's rider). Undo: `inputs` of the file.
 Disk 5.2 GB free.
