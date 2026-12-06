@@ -15,6 +15,7 @@
 // sets a marked word by `inkPlace` (src/ui/paint.ts). No Pixi here: plain data and sums.
 import ink from './face-ink.json';
 import edges from './part-edges.json';
+import type { Item } from './compose';
 import type { LayoutElement } from './layouts';
 import type { Rect } from './window-rule';
 
@@ -423,4 +424,50 @@ export function inkRow(room: Rect, caps: number, baseline: number, fit: number):
 export function inkPlace(room: Rect, of: WordInk, letters: number, baseline: number, fit: number): { x: number; y: number } {
   const x = room.x + room.width / HALF - ((of.left + letters - of.right) / HALF) * fit;
   return { x: Math.round(x), y: inkRow(room, of.caps, baseline, fit) };
+}
+
+/** The letters with a tail (the lead's ruling of Dec 6, 2026, 4:09 AM MT: "a tail (g, y, p, q, j) may not touch a rim"). */
+export const TAILS = /[gypqj]/u;
+
+/**
+ * WHICH WORDS ARE SET UP AND DOWN BY THEIR CAPITALS (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT: "the
+ * ink shift moves only words that stand on a plate, a heading with no plate keeps main's baseline to the
+ * pixel"): of the words the composer marks `caps`, the mark stays only on a word that stands ALONE in the
+ * MIDDLE of a PLATE of the kit and holds no letter with a tail; every other loses it and is drawn on main's
+ * baseline. Read from what is drawn, after everything is laid, so one rule holds for a label of its own part,
+ * a word laid on a part, and a word in a part's children:
+ * - what a word stands on: the last thing drawn before it, no word, that is a piece of the kit or a filled
+ *   shape (a shade, a panel) and holds the word's middle;
+ * - it is a plate (`isPlate`: the register's word for a button, a tab, a pill, a strip) and its middle row is
+ *   the word's, within half a point: a heading over a rule and a diamond stands on a panel or on nothing (the
+ *   seventh reader's row 139), the words of a card or a box on a frame (rows 84 and 70);
+ * - no other word that is seen stands on the same plate: a name over its kind word on one banner keep the
+ *   file's own lines (row 100);
+ * - no tail (`TAILS`): a pill made for capitals is too low for a tail under capitals in its middle (row 141);
+ *   the rule that lifts such a word clear of the rim by 2 px is not laid yet, so it keeps main's baseline.
+ * The marks are taken out of `items` in place.
+ */
+export function capsOnPlates(items: Item[], isPlate: (item: Item) => boolean): void {
+  const midOf = (r: Rect): { x: number; y: number } => ({ x: r.x + r.width / HALF, y: r.y + r.height / HALF });
+  const under = (n: number): number => {
+    const mid = midOf(items[n]!.rect);
+    for (let i = n - 1; i >= 0; i -= 1) {
+      const it = items[i]!;
+      if (it.kind === 'text' || (it.piece === undefined && it.fill === null)) continue;
+      if (mid.x >= it.rect.x && mid.x <= it.rect.x + it.rect.width && mid.y >= it.rect.y && mid.y <= it.rect.y + it.rect.height) return i;
+    }
+    return -1;
+  };
+  if (!items.some((item) => item.kind === 'text' && item.caps === true)) return;
+  const stands = items.map((item, n) => (item.kind === 'text' && item.alpha > 0 ? under(n) : -1));
+  const count = new Map<number, number>();
+  for (const on of stands) if (on >= 0) count.set(on, (count.get(on) ?? 0) + 1);
+  items.forEach((item, n) => {
+    if (item.kind !== 'text' || item.caps !== true) return;
+    const on = item.alpha > 0 ? stands[n]! : under(n);
+    const plate = on >= 0 ? items[on]! : null;
+    const alone = plate !== null && (count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0);
+    const middle = plate !== null && Math.abs(midOf(plate.rect).y - midOf(item.rect).y) <= (item.unit ?? 1) / HALF;
+    if (plate === null || !isPlate(plate) || !alone || !middle || TAILS.test(item.text)) delete item.caps;
+  });
 }

@@ -202,9 +202,11 @@ describe('a word in the middle of its plate stands there by its ink', () => {
     expect(left.unmeasured).toBe(0);
   }, INK_MS);
 
-  // NOT LAID FOR T51 (the lead's order of Dec 6, 2026, 4:09 AM MT: the up-and-down cure waits for T52; the composer
-  // marks no word now, src/ui/compose.ts): the clause stands as an expected fail until the rule of T52 is laid.
-  it.fails('up and down: the middle of the capitals\' height of a one-line word is within half a point of the middle of its plate. TODAY: not laid, T52', () => {
+  // LAID IN PART (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT): the composer keeps the mark on a word that
+  // stands alone in the middle of a plate of the kit and holds no tail (src/ui/strip-words.ts `capsOnPlates`,
+  // tests/ui/caps-on-plates.test.ts); a word with a tail, two words on one plate and a word on a seated plate keep
+  // main's baseline. The clause, which reads every word on a plate, stands as an expected fail until T52's rule.
+  it.fails('up and down: the middle of the capitals\' height of a one-line word is within half a point of the middle of its plate. TODAY: laid for a word alone on a plate with no tail; the rest T52', () => {
     const faults = read.filter((r) => Math.abs(r.offY) > HALF_PT * r.unit + HAIR_PX).sort((a, b) => Math.abs(b.offY / b.unit) - Math.abs(a.offY / a.unit))
       .map((r) => `${r.file}: "${r.text}" on ${r.plate}: ${pt(r.offY, r.unit)} off the middle`);
     expect(told(faults)).toEqual(told([]));

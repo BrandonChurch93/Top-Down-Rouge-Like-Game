@@ -10,11 +10,11 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { capsOf, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { capsOf, capsOnPlates, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
 import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
-import { clearOf, COMMITTED, lay as layPart, plateRooms } from './kit-register';
+import { clearOf, COMMITTED, lay as layPart, plateRooms, rowOf } from './kit-register';
 import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
 
@@ -1261,6 +1261,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           // sets it up and down by its capitals' height, not by its line (the lead's ruling of Dec 5, 2026,
           // 11:52 PM MT, (1); src/ui/strip-words.ts `inkRow`). Not a word told more lines than one, and not a
           // word under its own icon: the two are placed as one group.
+          // The mark stays only on a word alone in the middle of a plate (`capsOnPlates`, after everything is laid).
           ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') ? { caps: true as const } : {}),
           // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
           ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
@@ -1421,5 +1422,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
+  // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit
+  // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`).
+  capsOnPlates(items, (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate');
   return { items, controls, scrolls };
 }
