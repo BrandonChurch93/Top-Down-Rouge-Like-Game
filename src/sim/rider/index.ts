@@ -307,10 +307,19 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   // stood on it then (zoomTo outside a ring; zoomFrom at a level's start and on the way into a ring) is an
   // end "at the field", and it goes on with the value, so that a drift of the field starts no ease anew and
   // an ease from the field or to it ends on the value of its last tick, to the bit. The way back from a ring
-  // (the lead's ruling of Dec 5, 2026, 12:45 PM MT) so goes to the field's value, not to 1.00. Where the
-  // field's value is 1.00 (always, under a start of 1.00) all of this is the camera of before the rule.
+  // (the lead's ruling of Dec 5, 2026, 12:45 PM MT) so goes to the field's value, which a level's first
+  // ring has put at 1.00 (addendum 033, below). Where the field's value is 1.00 (always, under a start of
+  // 1.00) all of this is the camera of before the rule.
+  // A RING ENDS THE CLOSE VIEW (kit/addenda/033-a-ring-ends-the-close-view.md; the lead's ruling C of Dec 5,
+  // 2026, 5:35 PM MT): on the first tick this camera stands on a ring the field's value becomes 1.00 for the
+  // rest of the level (field-zoom.ts). Rule 3: "Nothing jumps. The view shown does not step with the field
+  // value: the ease into the ring starts from the zoom shown on the tick before the warning". That is kept
+  // by the ring's block below as it stood: while a value is kept, the end the camera goes to is that value,
+  // under 1.00, and a ring's zoom is never under 1.00 (ringFit), so the ring's first tick always finds a new
+  // end and starts the ease from cam.zoom, the zoom the tick before showed, whatever this line made of
+  // zoomFrom. The way back then finds 1.00 (rule 4), by the lines that were here before.
   const wasField = cam.field ?? ZOOM_NONE;
-  const fieldZoom = fieldZoomStep(state, ctx, cam);
+  const fieldZoom = fieldZoomStep(state, ctx, cam, ring !== null);
   if (cam.zoomFrom === wasField) cam.zoomFrom = fieldZoom;
   if (ring === null && cam.zoomTo === wasField) cam.zoomTo = fieldZoom;
   let zoomTo = fieldZoom;
@@ -416,14 +425,22 @@ function camera(state: State, ctx: Ctx, rides = true): void {
 
   // The field camera: his rest place, the lead ahead of him, the catch-up.
   const rest = restOffset(ctx, base, w, h);
-  // The lead and its cap are multiplied by the FIELD's value, so that their share of the window in the
-  // field stays; not by this tick's zoom, so that a ring's picture is the one of before the rule (the
-  // lead's ruling of Dec 5, 2026, 12:45 PM MT).
-  const leadS = !rides || still ? 0 : ctx.data.number('camera_lead_s') * fieldZoom;
+  // The lead and its cap are multiplied by the lesser of 1.00 and this tick's zoom. In the field that is
+  // the FIELD's value to the bit (the zoom shown there is the value), so that their share of the window in
+  // the field stays (kit/addenda/031, rule 7); at a ring's zoom and on the way back from it, which are
+  // never under 1.00 once a ring has ended the close view, it is 1.00, so that a ring's picture is the one
+  // of before the rule (the lead's ruling of Dec 5, 2026, 12:45 PM MT). And on the tick a ring ends the
+  // close view, where the field's value steps to 1.00 free of the rate, the lead does not step with it
+  // (kit/addenda/033, rule 3: "What else reads the field value (the lead of rule 7 of addendum 031) does not
+  // move the rectangle shown by a jump on that tick; how that is kept is the rider field builder's"): it
+  // grows with the view through the ring's ease, by the ease's own curve, while the ring's weight takes it
+  // away as before. At a start of 1.00 the factor is 1.00 on every tick, as it was.
+  const leadZoom = Math.min(ZOOM_NONE, zoom);
+  const leadS = !rides || still ? 0 : ctx.data.number('camera_lead_s') * leadZoom;
   let leadX = r.vel.x * leadS;
   let leadY = r.vel.y * leadS;
   const lead = Math.sqrt(leadX * leadX + leadY * leadY);
-  const leadMost = ctx.data.number('camera_lead_max_L') * fieldZoom;
+  const leadMost = ctx.data.number('camera_lead_max_L') * leadZoom;
   if (lead > leadMost) {
     leadX *= leadMost / lead;
     leadY *= leadMost / lead;
