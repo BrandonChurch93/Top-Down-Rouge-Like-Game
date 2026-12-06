@@ -3,6 +3,52 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T51 rev 2: a short show runs out where the world stands, the Level Up ring on the ground, level.ground named a fallback (Dec 6, 2026, 2:07 AM MT by my clock)
+
+Branch `agent/scene-line-wall`, HEAD `a2024e62f607eada13ef4641bc0d187d3a30b495`, over rev 1 (220e9ff7). It holds main 054cb0ea and `agent/contract-t51` 6b6654e5, as rev 1 did; no merge in this rev. `src/data/MANIFEST.json` not moved.
+
+### What it holds, a row a thing (each red first)
+
+1. A SHORT SHOW OF THE RULES RUNS OUT ON THE SCENE'S OWN CLOCK WHERE THE WORLD STANDS (the effects painter's ask 2, the lead's ruling of 1:12 AM). Red 9736f73d, cure 81df072a. `kinds.ts` `shortShowTicks()`; `model.ts` `isShortShow`, and in `shapes()` the count of ticks the world has stood. A shape of a weapon that is no flight, whose told life is under the short time, and that has its end still ahead (or was a short show one tick ago with the same end, or is a mutation line's flash) is a short show. While the world stands its item's `stateSince`, `until`, `endAt` and `keptUntil` are given earlier by what the world has stood since the show was first seen, so a painter that reads `sink.now` (which stands with the world) reads the scene's clock. Past its end it is listed kept for the kept time, then no more, though the rules still list it. A kept shape's kept time runs out during a stand the same way.
+2. THE LEVEL UP RING LIES ON THE GROUND (the effects painter's ask 1, the lead's ruling of 1:12 AM). Red e93300b2, cure 4263ba80, and a2024e62 for `model.test.ts`. `kinds.ts` `RINGS_UNDER_THE_MARKS = ['level']`; `model.ts` `isRingUnderMarks`: the item (kind `ring`, look `level`, as before) is listed after the floor and a line's splash and before the first mark's fill, so under every hazard's fill and every body; it follows the knight as before. A LIST ANOTHER PART'S TEST MAY READ MOVED: `level` left the rings listed over the knight (`take-rings.test.ts`, OVER_HIM).
+3. level.ground IS NAMED A FALLBACK (the lead's row of 1:04 AM). Red fba3f848, cure 25bf03ce, 5f36becf. `standins.ts` `FALLBACK_WORD = 'FALLBACK'`, `FALLBACKS = ['level.ground']`; the line's `endsWhen` begins with the word. `STAND-INS.md` made anew by its tool (a section "Fallbacks"). `tests/scenes/level/fallbacks.test.ts` (bed at ZOOM_NONE by name).
+
+### MEASURED
+
+- `npx tsc --noEmit -p .` on a2024e62: exit 0.
+- `nice -n 15 npx vitest run tests/scenes` whole on a2024e62 at a view of 1.00: 156 files passed, 838 tests passed, 0 failed, 0 skipped (1:51:55 to 1:55:30 AM). Beside it I read files (rg, sed) and nothing else.
+- The same with `field_zoom_start` 0.75 laid over `src/data/settings.json` (committed nowhere, put back, `git status --short` empty): 155 files passed, 1 failed; 836 passed, 2 failed (1:55:30 to 1:58:00 AM). The two reds are the known ones: `marks-under-rider.test.ts`, the stored rides la1-1-death.json and la1-1-death-revive.json, which wait for the rides stored anew (addendum 036, rule 10).
+- The quick list on a2024e62 (the list of rev 1 and `tests/tools/parts.test.ts`, `tests/sim/contract/world-kept-until.test.ts`): 354 files passed; 4894 passed, 1 expected fail, 44 skipped, 0 failed (1:58:14 to 2:06:19 AM). Beside it I read files and looked at two stills; nothing else ran.
+- `npm run build` on a2024e62: exit 0; dist/ 3727 files, 137,122,706 B; paths not relative 0; outside addresses that could be loaded 0.
+- The real ride `tests/replays/la1-1-none-seed-0.json` in `show-runs-out.test.ts`: the level is earned at step 3672 (tick 3592) with the greatsword's stroke living from 3589 to 3597; by a print of mine (not held by the test as figures) the stroke is gone at the 12th held step of a hand of 20 and never comes back. What the test holds: it is listed at the hand's first step and at no step past the short time and the kept time.
+- `fallbacks.test.ts`: with `registerFloors()` the floors' painter lays the ground of every Phase 1 window and the stand-in lays nothing of it; `standInIdsLeft(FIRST_LAND)` loses exactly `FALLBACKS`; with no painter the stand-in lays it.
+- PICKS of `src/scenes/level` and `tests/scenes/level` by `node tools/picks.mjs`: 202 (199 before this rev). `work/PICKS.md` put back.
+- Free disk: 3,244 MB (`df -m /home/user`, 2:06 AM).
+
+### STATED
+
+- `src/world/index.ts` l.239: "A pack that does not load throws: the stand-ins go on showing". So level.ground is drawn only where the pack la1 does not stand: on no page a player reaches with the pack loaded.
+- The mapper's tool reads `standins.ts` by a line that begins `{ id: '`: the lines of `FALLBACKS` do not match it, so its count is as before until it reads the new list.
+
+### PICKS (new, 3)
+
+- `kinds.ts` `shortShowTicks`: the ruling says "short" and names no length; I took `card_input_delay_s` of the data (game-plan/BALANCE-feel.md l.537), the data's start value and never the player's own setting.
+- `model.ts` `isShortShow`: (a) a show is told by its told life alone; (b) every stand lets it run out (the hand, the pause, a chest), not the hand alone.
+- `model.ts`, the list: the ring over a line's splash (the ruling names no order between the two).
+
+### NOT RUN
+
+- The whole `npm test`: NOT RUN (the lead's gate ruling for T50, taken as the model for T51).
+- The page (`line-wall.mjs`): not run again; no line of the pale line or the wall's cut moved.
+- No still of this rev: the ring's third look is the effects painter's to send.
+
+### NOT DONE, and needs
+
+- A show of ONE tick that is no mutation line's flash (a burst, a thread, a beam's flash: `from` and `until` both the tick it is made) cannot be told from a standing thing's first tick by the contract, so it still hangs through a stand. NEED: a word on the weapon's shape that tells a show from a standing thing.
+- Long told things (snares, pools, paths, bolts) stand with the world, by design.
+- `src/contracts/world.ts`: the words for `endAt`, `keptUntil`, `stateSince`, `until` want one sentence: after a stand they are earlier by what the world stood.
+- The elite's health bar a few px over his drawn body (the elites builder's sighting of 1:36 AM): not begun in this rev; next.
+
 ## T51 rev 1: the pale line cut at a map's wall, the Frost Horn's cone under the knight, the way forward by the contract's word, a boss's part (Dec 6, 2026, 1:26 AM MT by my clock)
 
 Branch `agent/scene-line-wall`, HEAD `220e9ff73f949fc4e8f3ab679d64d168af674c16`. Base: `agent/scene-cap` 6161514b (T50, taken). It holds main 054cb0ea (MEASURED: `git merge-base --is-ancestor origin/main HEAD`, yes, 1:00 AM) and `agent/contract-t51` 6b6654e5 by three merges (2f517e2d, a11d416a, 6b6654e5), each with the trailer. It does NOT hold trial/t50 b3531f06 (a trial branch: read only).
