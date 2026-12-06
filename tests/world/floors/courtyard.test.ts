@@ -22,7 +22,7 @@ import { drop, hold } from '../../../src/world/sheets/pack';
 import { aspectOf } from '../../scenes/level/run';
 import crowdRide from './dev/courtyard-crowd.json';
 import { PARTS, crowdAbout, crowdStands, partOf, pillarsOf, rideToCrowd, startCourtyard } from './dev/courtyard-ride';
-import type { CrowdWay } from './dev/courtyard-ride';
+import type { CrowdWay, StartView } from './dev/courtyard-ride';
 import { READ_MS, RIDE_MS } from './limits';
 
 const DEV = join(import.meta.dirname, 'dev');
@@ -107,9 +107,11 @@ describe('the Walled Courtyard\'s pillars from the rules to the painter', () => 
 // number of the game is typed.
 describe('the still of a pillar against a crowd: its ride', () => {
   const way: CrowdWay = crowdRide;
+  /** The bed of the still's ride: the view of 1.00 by name (dev/courtyard-ride.ts, StartView), whatever the data's start is. */
+  const BED: StartView = 'one';
   /** The still's ride in a window: toward the pillar, then the ring until the crowd stands about it. */
   const ride = (window: string) => {
-    const run = startCourtyard(aspectOf(window), SEED, 'computer');
+    const run = startCourtyard(aspectOf(window), SEED, 'computer', BED);
     return { run, ...rideToCrowd(run, way) };
   };
 
@@ -131,11 +133,19 @@ describe('the still of a pillar against a crowd: its ride', () => {
       expect(crowd.over + crowd.under).toBe(crowd.within);
       expect(crowd.left + crowd.right).toBe(crowd.within);
       expect(crowd.inView).toBeGreaterThanOrEqual(crowd.within);
+      // the whole crowd about the pillar stands inside the view: the still shows every body its legend counts
+      expect(crowd.seen).toBe(crowd.within);
       // no body's middle stands inside the pillar: the rules keep them out of it
       expect(crowd.nearestL).toBeGreaterThan(p.r);
     });
   }
 
+  // THE BED IS THE VIEW OF 1.00 BY NAME (dev/courtyard-ride.ts, StartView 'one'): this is a test of a still's
+  // ride and not of the view, so it holds whatever the setting `field_zoom_start` holds. WHY: the ring the rider
+  // rides is the bed's; from a closer start the window is lower than that ring and part of the crowd about the
+  // pillar stands off the view (MEASURED with the closer choices laid over the data, committed nowhere: no tick
+  // within the way's cap held the whole crowd in the wide window and in the sideways phone). A still of a pillar
+  // against a crowd at a closer view needs a way of its own.
   it('the same ride ridden twice comes to the same state: the rider, the view and every body where they were', { timeout: RIDE_MS }, () => {
     const a = ride(JUDGED[0]!);
     const b = ride(JUDGED[0]!);
@@ -156,7 +166,7 @@ describe('the still of a pillar against a crowd: its ride', () => {
   });
 
   it('a field with no body has no crowd: the measure is not met by the pillar alone', { timeout: RIDE_MS }, () => {
-    const run = startCourtyard(aspectOf(JUDGED[0]!), SEED, 'computer');
+    const run = startCourtyard(aspectOf(JUDGED[0]!), SEED, 'computer', BED);
     expect(run.state.enemies).toHaveLength(0);
     expect(crowdStands(run.state, way)).toBe(false);
     expect(crowdAbout(run.state, way.pillar, way.reachL)).toMatchObject({ within: 0, left: 0, right: 0, over: 0, under: 0 });
