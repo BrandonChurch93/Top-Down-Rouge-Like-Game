@@ -13,7 +13,8 @@
 // picture), named <window>-<set>-<floor>-<pose>-<bar look>-<share>-<aid look>-<way>.png:
 //   bar     he stands; a plain wolf lies under the horse where the bar lies, an elite stands beside with its own
 //           mark; the bar as the enemy mark (`enemy`), the look of its own as long as the scene's bar (`mount`)
-//           and as long as the plan's HUD layout draws it (`layout`), and no bar (`nobar`), at three shares
+//           and as long as the plan's HUD layout draws it (`layout`), the painter's pick by hand (`pick`: the
+//           scene's length, the computer layout's heights against the world), and no bar (`nobar`), at three shares
 //   blade   he stands alone; the facing aid's blade (clear of his picture, the shadow's tone) at 20 and 155
 //           degrees, and no aid, with each bar and with none
 //   up      he rides straight up, standing and at the gallop: the blade clear of his picture and with its far
@@ -37,7 +38,7 @@ const LAND = 'LA1';
 // The sheet's own, no number of the game (dev/aid-still.mjs, PLACES: the pale and the dark piece of land 1's floor).
 const PLACES = { pale: { x: 2.2, y: -2.4 }, dark: { x: -1.0, y: 4.2 } };
 const SHARES = { 100: 1, 50: 0.5, 10: 0.1 };
-const BARS = ['enemy', 'mount', 'layout'];
+const BARS = ['enemy', 'mount', 'layout', 'pick'];
 // The share the bar shows beside the blade (dev/aid-still.mjs, BAR).
 const BESIDE = 0.7;
 const BLADE = { look: 'blade', orbit: 'clear', tone: 'shadow' };

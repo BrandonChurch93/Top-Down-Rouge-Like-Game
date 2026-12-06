@@ -25,19 +25,48 @@ import { overOwnMark } from './own-mark';
 import hudComputer from '../../../ui/layouts/hud/hud_chest_arrow_computer.json';
 import hudUpright from '../../../ui/layouts/hud/hud_chest_arrow_upright_phone.json';
 
-/** The length of the track of the bar under the mount in a HUD layout, in the layout's own units. */
-function trackOf(layout: unknown): number {
+/** A side of a part of the bar under the mount in a HUD layout (`track` or `fill`), in the layout's own units: its length (2) or its height (3). */
+function partOf(layout: unknown, part: 'track' | 'fill', side: 2 | 3): number {
   let long = 0;
   const walk = (o: unknown): void => {
     if (Array.isArray(o)) { o.forEach(walk); return; }
     if (o === null || typeof o !== 'object') return;
     const at = o as { name?: string; box?: number[] };
-    if (at.name === 'mount health bar track' && at.box) long = at.box[2]!;
+    if (at.name === 'mount health bar ' + part && at.box) long = at.box[side]!;
     Object.values(o).forEach(walk);
   };
   walk(layout);
-  if (!(long > 0)) throw new Error('The HUD layout holds no track of the bar under the mount');
+  if (!(long > 0)) throw new Error('The HUD layout holds no ' + part + ' of the bar under the mount');
   return long;
+}
+const trackOf = (layout: unknown): number => partOf(layout, 'track', 2);
+/** A window with more than one px to a point is the upright phone's (its layout's units are points), another the computer's (px of its 1920). */
+const onComputer = (sink: WorldSink): boolean => !((sink.pointL ?? 0) > (sink.pixelL ?? 0) * 1.5);
+/**
+ * THE COMPUTER LAYOUT'S HEIGHTS, BY HAND (the sheet's own looks; no painter of the game draws them): the
+ * track and the red as high AGAINST THE WORLD as the computer's HUD layout draws them (a track 84 by 7 of its
+ * px, a fill 5 high: a unit of that layout is the window's own layout's track over 84, since both layouts
+ * draw one track, 1.05 L long), in the painter's own tones, whole px high (the edge one at least), the red
+ * from the left inside the edge. On the computer that is the layout's heights to the px. The painter
+ * (field.ts, mountBar) draws the phone layouts' 3 pt of red and 1 pt of edge on every window: 5 px high on
+ * the computer, 15 on a phone of 3 px a point. The sheet shows both.
+ */
+function computerBar(sink: WorldSink, x: number, y: number, half: number, share: number): boolean {
+  const px = sink.pixelL ?? 0;
+  if (!(px > 0) || !(half > 0)) return false;
+  const B = MOUNT_BAR;
+  const unit = (2 * layoutHalf(sink)) / partOf(hudComputer, 'track', 2);
+  const whole = (high: number): number => Math.max(1, Math.round(high / px)) * px;
+  const fill = whole(partOf(hudComputer, 'fill', 3) * unit);
+  const edge = whole(((partOf(hudComputer, 'track', 3) - partOf(hudComputer, 'fill', 3)) / 2) * unit);
+  sink.add('box', x, y, 2 * half, fill + 2 * edge, 0, B.groove, B.grooveStrength);
+  const long = (2 * half - 2 * edge) * Math.min(1, Math.max(0, share));
+  if (!(long > 0)) return true;
+  const upper = Math.round((fill * B.split) / px) * px;
+  const mid = x - half + edge + long / 2;
+  sink.add('box', mid, y - fill / 2 + upper / 2, long, upper, 0, B.top, 1);
+  sink.add('box', mid, y - fill / 2 + upper + (fill - upper) / 2, long, fill - upper, 0, B.bottom, 1);
+  return true;
 }
 /**
  * Half the plan's bar in L on this screen: a window with more than one px to a point is the upright phone's
@@ -90,8 +119,10 @@ const BAR = { down: 0.188, radius: 0.2743 } as const;
  * `layout`: the same look as long as the plan's HUD layout draws the bar's track (src/ui/layouts/hud/
  * hud_chest_arrow_<family>.json, "mount health bar track": 84 units of the computer's 1920, 33.5 points of
  * the upright phone), read from the layout of the window's family.
+ * On the computer `layout` is also as high as its layout (computerBar). `pick`: as long as the scene's bar,
+ * as high against the world as the computer's layout on every window (computerBar): the painter's pick.
  */
-export type BarLook = 'enemy' | 'mount' | 'layout';
+export type BarLook = 'enemy' | 'mount' | 'layout' | 'pick';
 
 /** Where the look sits, and its tone. */
 export type AidOrbit = 'feet' | 'clear';
@@ -191,8 +222,11 @@ const overKnight: WorldPainter = (it: WorldItem, sink) => {
   if (set !== null && set.bar !== null) {
     const look = set.barLook ?? 'enemy';
     // The look of its own is asked BY HAND (MOUNT_BAR.inGame is false: nothing is wired).
-    const half = look === 'mount' ? settingNumber('contact_shadow_w_L') / 2 : look === 'layout' ? layoutHalf(sink) : BAR.radius;
-    if (look === 'enemy' ? paintHealth(sink, it.x, it.y + BAR.down, half, set.bar) : paintHealth(sink, it.x, it.y + BAR.down, half, set.bar, 1, MOUNT_BAR.look)) { bars++; barHalf = half; }
+    const half = look === 'mount' || look === 'pick' ? settingNumber('contact_shadow_w_L') / 2 : look === 'layout' ? layoutHalf(sink) : BAR.radius;
+    const done = look === 'enemy' ? paintHealth(sink, it.x, it.y + BAR.down, half, set.bar)
+      : look === 'pick' || (look === 'layout' && onComputer(sink)) ? computerBar(sink, it.x, it.y + BAR.down, half, set.bar)
+      : paintHealth(sink, it.x, it.y + BAR.down, half, set.bar, 1, MOUNT_BAR.look);
+    if (done) { bars++; barHalf = half; }
   }
   if (knight !== null) knight(it, sink);
 };

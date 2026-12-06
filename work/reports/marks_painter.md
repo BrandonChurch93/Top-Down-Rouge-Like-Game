@@ -4,6 +4,113 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 34 (SHEETS): the knight's own bar under his mount, a look of its own; rows (a) and (b) of the facing blade (Dec 5, 2026, 9:50 PM MT)
+
+The lead, 4:23 PM MT: "WANTED: a flag of paintHealth for the knights bar with a look of its own: plain ends, no gold
+points, the red on a dark groove emptying from the right, no number; whether its edge is dark or pale is your pick.
+THE SHEET: the bar as the enemy mark beside your one or two looks, at 100, 50 and 10 of health, over a wolf and beside
+an ELITES own mark in the same cell, wide and upright phone at 100 and 300 percent, palest and darkest floor; say
+whether its red equals the HUDs health red (measure it)." And 6:24 PM MT, rows (a) and (b). Branch
+agent/world-marks-dense (the sheet line; it holds main bb9f84f150ca31cc1bc0f703a460adb27c46fc08). NOTHING IS WIRED.
+
+WHAT IS BUILT (red first, each a commit):
+- 798efec9: RED, tests/world/marks/mount-bar.test.ts: 15 failed of 16 before the painter.
+- 972007ee: the painter: numbers.ts `MOUNT_BAR` (PICK 70), field.ts `mountBar`, `paintHealth(..., look?)`,
+  `paintHealthRow(it, sink, mount = MOUNT_BAR.inGame)`. THE LEVER `MOUNT_BAR.inGame` IS FALSE: the game's row of kind
+  `health` with the look `mount` is laid as an enemy's mark, as today. 16 of 16.
+- 775be6f0, 3574e2f7 and this commit: dev tools only (dev/aid-hand.ts, aid-lay.ts, pack-state.ts, pack.ts,
+  bar-still.mjs, bar-sheet.py).
+
+PICK 70 (stands, built behind the lever): the edge DARK (src/data/ui/kit_parts.json l.424, `made_by_code`: "About 3 pt
+high: a red rectangle with a dark edge"); the red the HUD's `bar.fill.red` (public/assets/ui/kit/register.json,
+`by_code`), not the layout's #c8262a, which no code of the game draws; heights 3 pt of red and 1 pt of edge
+(src/ui/layouts/hud/hud_chest_arrow_upright_phone.json, "mount health bar track" 33.5 by 5, "fill" 3 high).
+
+THE SHEETS (committed under assets-src/marks/proof/, each read by eye before the mail; every cell the marks' dev page
+of a pack on this tree, the bar, the wolf, the elite and the blade laid by hand):
+- "... four bars at 100 50 and 10, wide, on main bb9f84f1 - 3560x2382.png" (1,779,288 B)
+- "... four bars at 100 50 and 10, upright phone, on main bb9f84f1 - 4264x2760.png" (2,392,223 B)
+- "... row a beside the facing blade at 20 and 155 degrees, wide, on main bb9f84f1 - 3560x1415.png" (899,022 B)
+- "... row a beside the facing blade at 20 and 155 degrees, upright phone, on main bb9f84f1 - 4264x1647.png" (1,199,266 B)
+- "... row b riding straight up the blade's reach over his plume, wide and upright phone, on main bb9f84f1 -
+  2444x1837.png" (994,906 B)
+  (each name begins "Dusk Knight - the knight's own bar under his mount by hand,").
+The four bars: (1) as today, an enemy's mark; (2) the look as built, as long as the scene lays it (0.75 L, the data's
+`contact_shadow_w_L`); (3) as the plan's HUD layout draws it, its length and its height (on the computer by hand: the
+painter draws the phones' heights on every window); (4) MY PICK, by hand: the scene's length, as high against the
+world as the computer's layout.
+
+MEASURED by the sheet tool from the drawn stills (dev/bar-sheet.py; it writes no sheet where two cells are one
+picture; a tool's figures are STATED until a test holds them):
+- The cells differ, each from each: 276 pairs on each bars sheet, 120 on each row (a) sheet, 120 on row (b).
+- The bar as drawn (its box against the same still with no bar; the red: px of #E00C08 or #B00806 to the level),
+  at 100 of 100:
+  wide (80 px a L): enemy 60 x 11 px, red 50 x 4; as built 60 x 5, red 58 x 3; layout 84 x 7, red 82 x 5; pick 60 x 7,
+  red 58 x 5.
+  upright phone (96.44 px a L): enemy 73 x 13, red 61 x 5; as built 73 x 15, red 67 x 9; layout 101 x 15, red 95 x 9;
+  pick 73 x 8, red 71 x 6.
+  At 50 and 10 the red is half and a tenth as long (wide, as built: 29 and 6 px; phone: 33 and 7 px); it empties
+  from the right. Pale and dark floor: the same figures.
+- THE RED EQUALS THE HUD'S: yes, to the level. The bar's red px are #E00C08 over #B00806; the HUD's health bar in a
+  still of the built game ("Dusk Knight - Marks still LA1.1 stored ride all seed 0 of main f7c9f80a step 14882 Ring
+  wide window - 1920x1080.png", an OLDER main: no game still of bb9f84f1 was made) is 18 rows of #E00C08 over 18 rows
+  of #B00806 from (225, 60). The enemy's mark is filled with the same two: the three reds are one. By test
+  (mount-bar.test.ts): MOUNT_BAR's top and bottom equal register.json's `bar.fill.red`.
+- ROW (a), the least gap of bar and blade (blade: clear of his picture, the contact shadow's tone; more than 8 of
+  255 levels), at 20 / 155 degrees, the same on both floors:
+  wide: enemy 5.4 / 5.0 px; as built 4.5 / 4.1; pick 4.1 / 3.6; layout 0 / 0: BAR AND BLADE TOUCH, the bar hides up
+  to 33 of the blade's 340 px.
+  upright phone: enemy 5.8 / 5.8 px; as built 5.0 / 2.8; pick 5.1 / 4.5; layout 0 / 0, hides up to 55 of 493 px.
+  So: at the scene's length the plain look keeps bar and blade apart, by about a px less than today's pointed mark;
+  at the plan layout's length (1.05 L) they touch.
+- ROW (b), riding straight up, palest floor: the top of his picture stands 1.375 L over his feet standing (wide;
+  1.379 phone), 1.296 at the gallop (1.298). `seen`, the shadow's tone (steel within a point of it):
+  the blade CLEAR (1.50 to 1.98 L): 100 percent, both poses, both windows;
+  its FAR end at the plume's top (0.90 to 1.38 L): 5.7 percent standing, 21.4 at the gallop (wide); 5.8 and 21.2
+  (phone): NO, far under 86: the blade lies under his own picture;
+  its NEAR end at the plume's top (1.38 to 1.86 L, 0.12 L nearer than `clear`): 96.4 standing, 100 at the gallop
+  (wide); 96.1 and 100 (phone): yes.
+
+WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md):
+1. one thing reads as another: as built, on the upright phone the bar is 15 px high, a black slab heavier than the
+   elite's own mark (13 px); at 10 of 100 it is a black strip across the wolf's back.
+2. empty or unfinished area: as built, on the wide window the bar is 5 px high, a hair; at 10 of 100 its 6 px of red
+   are easy to miss and the empty groove sinks into the wolf's dark back.
+3. one thing reads as another: the plain look cures the shape, not the colour: its red is the enemy mark's red (and
+   the HUD's). Lying on a wolf's back it is still a red bar on a wolf.
+4. parts pass through each other: at the layout's length bar and blade touch at 20 and 155 degrees; every bar lies
+   across the wolf (the lead's ruling: over the bodies).
+5. visible seam or edge: the groove has no pale edge; on a dark body the empty part's far end is not seen, so at 10
+   one cannot read how long the whole bar is. (The pick asked was dark or pale: dark is the kit's word.)
+6. does not match the approved picture: the plan's layouts draw the bar 1.05 L long (84 units on the computer, 33.5
+   pt on the phone) and 7 units high on the computer with a fill of #c8262a; the scene lays 0.75 L; the painter draws
+   the HUD's red.
+
+QUESTIONS, each with my pick:
+- HEIGHT: in points as built (5 px wide, 15 px phone), or against the world as the computer's layout (7 px wide, 8 px
+  phone: the fourth column)? MY PICK: against the world (PICK 71, not built in the painter: by hand on the sheet). It
+  leaves kit_parts.json l.424's "about 3 pt" on phones (6 px of red is 2 pt). With a yes: red first, a rev.
+- LENGTH: the scene's 0.75 L or the layout's 1.05 L? MY PICK: 0.75 L (the longer touches the blade).
+- ROW (b): MY PICK: keep the blade clear (1.50 to 1.98 L); if a shorter reach is wanted, its NEAR end at the plume's
+  top, never its far end.
+ONE LINE FOR kit/REQUESTS.md (only with the lever on): the scene's row of kind `health`, look `mount`, hands HALF THE
+BAR'S LENGTH as `size` (today paintHealth's radius 0.2743 L).
+
+A FAULT OF MY DEV PAGE, MENDED (3574e2f7): dev/pack.ts handed the scene 1 px a point on every window; the game hands
+the window's own (src/app/game.ts l.368). So every earlier upright-phone sheet off the pack page drew point-sized
+parts a third as large as the game does (STATED from the numbers, not measured again: the dark line, the pale line,
+Highlight's widening). No rule and no painter was wrong; the sheets of the pale line on the phone understate it.
+NOT MENDED: dev/cut.ts l.29 still hands 1.
+
+RAN, alone, niced: tsc exit 0; `npx vitest run tests/world/marks tests/scenes/level/standins.test.ts
+tests/sim/cards/outside-rides.test.ts`: 59 files, 1,612 passed, 0 failed, 0 skipped (67.5 s). NOT RUN: the whole
+npm test, npm run build (a sheet, no hand-in; the painter sits behind a lever that is off). No game still of main
+bb9f84f1 was made. Disk: 3.1 GB free. Takes: 0 made, 0 kept.
+
+ALSO: agent/world-marks-word = 2f0fd331e39adb3e431f9c2642b6649f6f496deb (two test-only commits on main bb9f84f1:
+footprints.test.ts takes `chevrons` and the dress words; marks.test.ts l.954 reads the scene's CUT_BEHIND) rides with
+the contract's and the scene's hand-in; it is not in this branch.
+
 ## MARKS 33 (SHEETS): the chevrons' strips and clips, moving and with Reduce Motion; and the word's row for the contract (Dec 5, 2026, 9:18 PM MT)
 
 The lead, 4:02 PM MT: "(3) A CLIP: YES, with the reduced-motion build ...: (b) on the crossing and the Cut-ins two,
