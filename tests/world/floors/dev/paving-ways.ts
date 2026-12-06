@@ -202,6 +202,9 @@ function yards(cx: number, cy: number, w: number, h: number, keep: number, out: 
     if (offYard(s.x, s.y) < YARDS.clearL + Math.hypot(s.wide, s.high) / 2) return;
     putToday(s, ix, iy, to);
   });
+  // A yard's worn earth lies under ALL of its slabs: the earth of every group first, then the groups (laid group by
+  // group, the earth of a nearer group would lie over the slabs of a farther one).
+  const slabs: Laid[] = [];
   for (let iy = y0; iy <= y1; iy++) {
     const bond = (iy & 1) !== 0 ? c / 2 : 0;
     for (let ix = x0; ix <= x1; ix++) {
@@ -217,9 +220,10 @@ function yards(cx: number, cy: number, w: number, h: number, keep: number, out: 
       if (x + reach < cx - w / 2 || x - reach > cx + w / 2 || y + reach < cy - h / 2 || y - reach > cy + h / 2) continue;
       if (feet !== undefined && kind.offFeet && byFoot(feet, x, y, size.wL, size.hL)) continue;
       under(kind, n, m, x, y, YARDS.underShare, out);
-      group(kind, name, n, x, y, 0, out);
+      group(kind, name, n, x, y, 0, slabs);
     }
   }
+  out.push(...slabs);
 }
 
 // ---- WAY B: pieces ----

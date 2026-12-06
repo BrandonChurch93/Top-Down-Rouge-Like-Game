@@ -65,6 +65,14 @@ describe('the dev page\'s paving ways', () => {
     expect(lone.length).toBeGreaterThan(0);
     expect(inYard.length + lone.length).toBe(groups.length);
   });
+  it('way A lays a yard\'s worn earth under its slabs: no earth of a yard after the first group of a yard', () => {
+    const [cx, cy, w, h] = BOXES[0]!;
+    const all = pavingOf('yards', cx, cy, w, h, 1, undefined);
+    const ofYard = all.filter((p) => offYard(p.x, p.y) < YARDS.jitterL + YARDS.colL);
+    const first = ofYard.findIndex((p) => p.frame.includes('paving_'));
+    expect(first).toBeGreaterThan(0);
+    expect(ofYard.slice(first).filter((p) => !p.frame.includes('paving_'))).toEqual([]);
+  });
   it('way B lays today\'s groups at today\'s places, each whole or as some of its pieces, never all and never none', () => {
     const [cx, cy, w, h] = BOXES[0]!;
     const today = pavingOf('today', cx, cy, w, h, 1, FEET).filter((p) => p.frame.includes('paving_'));
