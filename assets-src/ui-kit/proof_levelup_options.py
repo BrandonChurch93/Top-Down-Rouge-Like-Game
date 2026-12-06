@@ -555,8 +555,10 @@ class Opt(F.Lay):
                 used += u
                 self.note.setdefault('sentence', {})[card['word']] = [u, round(hh + ITEM_GAP, 1), card['sentence']['said']]
                 y += hh
-        if off:                    # the card's LAST line (the lead, 1:19 AM)
-            more = MORE_WORDS.replace('{n}', str(off))
+        # the card's LAST line (the lead, 1:19 AM). "N more" counts the mount's sentence too where it gave way (the lead, Dec 6, 4:34 AM MT, working)
+        count = off + (1 if getattr(self, 'full', False) and not sentence and card['mutation'] is not None else 0)
+        if count:
+            more = MORE_WORDS.replace('{n}', str(count))
             y += ITEM_GAP if card['mutation'] is not None else 0
             kids.append(self.el(f'{card["word"]} more', px, y, full, lh, style='ink_text', size=size, scales=True, align='left', line_height=LINE_H, text=more))
             used += 1
@@ -621,7 +623,7 @@ class Opt(F.Lay):
             body = [self.card_el(card, self.edge, top + sum(tall[:i]) + i * between, w, tall[i], f[0] + self.ribbon(card, w, left=self.inx)) for i, (card, f) in enumerate(zip(self.hand, faces))]
             self.note['card'] = [round(w, 1)] + [round(t, 1) for t in tall]
         else:
-            self.rows_fade = self.shape == 'phoneSideways' and not kept_rows
+            self.rows_fade = (self.shape == 'phoneSideways' or getattr(self, 'fade_rows', False)) and not kept_rows      # fade_rows: a measure's alone (proof_levelup_order.py), not ruled
             w = min((self.W - 2 * self.edge - 2 * gap) / 3, 1.35 * cw)
             x0 = self.row_x(w, gap)
             room = None

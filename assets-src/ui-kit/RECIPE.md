@@ -1605,6 +1605,16 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 61: LEVEL UP, THE HEADING GIVES WAY FIRST AT TEXT 125 AND 150; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+Written Dec 6, 2026, 4:59 AM MT. A measure and a look (the lead, 4:34 AM MT). How the sheet is made, on main 06f459f6:
+
+    python3 assets-src/ui-kit/proof_levelup_order.py head-make
+    nice node tests/world/kit/stills.mjs --source --trial out/work/levelup/trial.json --lay out/work/levelup/head_lay.json --windows <phoneUpright | phoneSideways | wide> --out out/work/levelup/head level_up/hand_fallback_only level_up/hand_held_card
+    python3 assets-src/ui-kit/proof_levelup_order.py head-sheet 06f459f6
+
+The sheet's script proves the two stills of each window differ before it writes. The stand-in field's two numbers and its mount health bar are hidden in the script. Proof: `proof/Dusk Knight - Level Up the heading gives way first at Text 125 and 150, the worst case of each window, not approved, nothing cut, main 06f459f6 - 3928x2702.webp`.
+
 ## KIT 60: LEVEL UP, THE ORDER OF GIVING WAY ON A CARD AT TEXT 125 AND 150; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
 
 - WHAT: the lead's working rule of 3:38 AM is now the order of `proof_levelup_options.py` (`KEPT_PLAIN`, `Opt.steps`, `Opt.gives`: the plain lines from the last up to the third, then the mount's sentence, the first two plain lines and the gold band never). `proof_levelup_order.py` (new): `make` (option E in full on the four windows, the two hands, Text 100, 125 and 150; where the rule does not fit, the same hand again with the builder's fourth step), the stills tool with `--source --lay out/work/levelup/order_lay.json` (windows phoneSideways and phoneUpright), `sheet 06f459f6`.

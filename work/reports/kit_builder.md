@@ -5,6 +5,21 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 61: LEVEL UP, THE HEADING GIVES WAY FIRST, measured on a sheet (written 4:59 AM MT, Dec 6, 2026); HOLDS MAIN 06f459f606e86668a4520d2e1f8d8023a53359e4; a child of T52 part 1 616f9842
+
+FIRST: no test of `npm test` holds the base's table; its `--check` is in the 20 checks, run on this rev (below). NOT APPROVED, NOTHING CUT, nothing built: two proof scripts and one sheet; no take, no file of the game, no test moved.
+
+- ASKED (the lead, 4:34 AM): before the fourth step, the heading takes its compact form (the sideways phone's) and the gap over the first card closes to the kit's least; how many of KIT 60's cases does that close alone, and what is left.
+- THE ANSWER (STATED, the script's measure of its own lay): NONE of the six cases. Upright phone: the foot of the heading rises 1.3 pt (letters 47 to 44): Text 125 same hand short 6.4 to 5.1; 150 same hand 76.3 to 75.0; 150 worst hand 56.7 to 55.4. Sideways phone: 0 (it has the form): 33.4 both hands. Computer worst hand at 150: 0 (heading 58 to 44 pt, but the cards stand under the HUD's build rows): 28.6. The gap over the first card is the least (2 pt) already on both phones. The fourth step fits all six after it, taking what it took.
+- MEASURES ALONE (STATED; not asked, not drawn): no heading at all: upright 125 fits with nothing given, upright 150 worst hand fits by the rule, upright 150 same hand short by 6.8, sideways 150 short by 28.9 (both hands), computer 28.6 still. The compact heading with the HUD's build rows faded (as ruled for the sideways phone alone): the computer's worst hand at 150 fits by the rule, 11.1 pt clear; nothing gained on the phones.
+- "N MORE" COUNTS THE MOUNT'S SENTENCE TOO (ruled 4:34 AM, working): `face_E_of` of `proof_levelup_options.py`. No figure of a lay moved by it (the 30 notes of this sheet compared before and after: equal). KIT 60's sheet, made before, counts the plain lines alone and is not made again.
+- CODE: `proof_levelup_order.py` gains `Compact`, `CompactFourth`, `Gone`, `Faded`, `head-make`, `head-sheet <main short>`; `proof_levelup_options.py` takes `fade_rows` of a subclass (a measure's alone) and the count.
+- PROOF: `assets-src/ui-kit/proof/Dusk Knight - Level Up the heading gives way first at Text 125 and 150, the worst case of each window, not approved, nothing cut, main 06f459f6 - 3928x2702.webp` (2,213,310 B). MEASURED by the script before the sheet was written: 3 pairs of stills differ, none equal; the least 547,351 px of 3,013,524 (the sideways phone).
+- LOOKED AT (true size crops of the upright phone and the computer; the whole sheet small): the counts read 3, 5, 6 where the sentence gave way; by the rule alone the tools stand over the third card (upright) and the Lance's last line (computer), as measured.
+- MY PICK, a question to the lead, nothing built: at a Text size where the cards do not fit, the upright phone's heading leaves its row and the computer's build rows fade; then the rule; then the fourth step.
+- RECEIVED, not yet worked: the mapper's O1752 (the kit's share of the 24 px fade; ruled 4:27 AM: the painter's rule, the kit names the 24 in kit.json with a red row) and O1755 (32 icons of references/kit/kit_parts.json with no row of register.json: one row under me; 5 status marks to the marks' painter, Roast Haunch to the items' painter), 4:52 AM.
+- RUNS: see the hand-in's lines below (written after the run).
+
 ## T52, PART 1: THE LOCK'S CURE IN CODE, red first (written 4:52 AM MT, Dec 6, 2026); HOLDS MAIN 06f459f606e86668a4520d2e1f8d8023a53359e4; a child of KIT 60 dbed9454
 
 FIRST: no test of `npm test` holds the base's table; its `--check` is in the 20 checks, run on this rev (below). The two cuts themselves are NOT in this rev: their plan is read from the carried layouts, and the chest's lays are not on main 06f459f6.
