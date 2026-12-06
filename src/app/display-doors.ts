@@ -1,0 +1,77 @@
+// THE FIVE DISPLAY DOORS: the player's Damage numbers, Screen shake, Effect brightness, Blood and Health bar
+// under mount, handed to the level's scene as the Settings store them (the lead's order of Dec 5, 2026,
+// 11:56 PM MT, the first row of T51: "a player who turns Screen shake, Blood, Brightness, Damage numbers or the
+// Health bar under the mount in Settings sees no change on the field. WANTED: the app's call of the five").
+// The doors are the contract's five optional members (src/contracts/level-scene.ts: "Called once before the
+// first picture and again at each change [...] Its caller is the screens' app (src/app/), with the stored
+// setting. Absent on a scene that reads no such word"); the settings are the plan's rows
+// (game-plan/GAME-PLAN-settings.md l.32 to l.38). No rule is worked out here: what Reduce Motion does to the
+// shake is the scene's own (the contract: "under Reduce motion the plan's own share stands whatever is handed").
+import type { LevelScene } from '../contracts/level-scene';
+import { choiceValue, flagWords, settingRow } from '../ui/settings-rows';
+
+/** The part of a scene that takes the five (the level's view; each absent on a scene that has none). */
+export type TakesDisplay = Pick<LevelScene, 'setDamageNumbers' | 'setScreenShake' | 'setBrightness' | 'setBlood' | 'setMountHealthBar'>;
+/** A setting as its door takes it: a word, a number as the setting writes it, or a flag as on or off. */
+export type Told = string | number | boolean;
+
+interface Door {
+  /** The plan's name of the setting (game-plan/GAME-PLAN-settings.md, the master table). */
+  setting: string;
+  /** The contract's member that takes it. */
+  member: keyof TakesDisplay;
+  /** The stored value in the form the member takes. */
+  form(stored: string | number): Told;
+  /** Hands the value to the scene's member; false where the scene has no such part. */
+  hand(scene: TakesDisplay, value: Told): boolean;
+}
+
+const word = (stored: string | number): Told => String(stored);
+const number = (stored: string | number): Told => Number(stored);
+/** A flag is on where its stored word is the plan's first word of a flag (src/ui/settings-rows.ts, flagWords). */
+const flag = (stored: string | number): Told => stored === flagWords()[0];
+
+/** The five, in the order they are told: each setting of the plan with the member of the contract that takes it. */
+export const DISPLAY_DOORS: readonly Door[] = [
+  { setting: 'damage_numbers', member: 'setDamageNumbers', form: word, hand: (scene, value) => { if (scene.setDamageNumbers === undefined) return false; scene.setDamageNumbers(value as string); return true; } },
+  { setting: 'screen_shake_pct', member: 'setScreenShake', form: number, hand: (scene, value) => { if (scene.setScreenShake === undefined) return false; scene.setScreenShake(value as number); return true; } },
+  { setting: 'vfx_brightness_pct', member: 'setBrightness', form: number, hand: (scene, value) => { if (scene.setBrightness === undefined) return false; scene.setBrightness(value as number); return true; } },
+  { setting: 'blood_effects', member: 'setBlood', form: flag, hand: (scene, value) => { if (scene.setBlood === undefined) return false; scene.setBlood(value as boolean); return true; } },
+  { setting: 'show_mount_health_bar', member: 'setMountHealthBar', form: flag, hand: (scene, value) => { if (scene.setMountHealthBar === undefined) return false; scene.setMountHealthBar(value as boolean); return true; } },
+];
+
+/** One door as a check reads it: what the scene took last (null: nothing, or it has no such part) and what the Settings hold now, in the door's form. */
+export interface DoorTold { setting: string; member: keyof TakesDisplay; told: Told | null; stored: Told }
+
+/**
+ * The values the row of a setting can take, as the Settings store them: every choice of a stepper or a toggle,
+ * the two ends of a slider. For a check that turns each and reads the field (tests/app/display-doors.test.ts,
+ * tests/app/page-check.mjs).
+ */
+export function valuesOf(setting: string): (string | number)[] {
+  const row = settingRow(setting);
+  if (row === null || row.kind === 'other') return [];
+  return row.kind === 'range' ? [row.least, row.most] : row.choices.map(choiceValue);
+}
+
+/**
+ * The teller of the five: each is handed to the scene at the first telling and at each change of its setting,
+ * and not between (as the quality, the flashing and the Guide arrows are: src/app/world.ts). What the scene took
+ * is kept: a part the scene does not have is told nothing and tried again at the next telling (a scene made
+ * anew may have it), and a word the scene refuses is not kept as told.
+ */
+export class DisplayDoors {
+  private readonly took = new Map<string, Told>();
+
+  tell(scene: TakesDisplay, read: (setting: string) => string | number): void {
+    for (const door of DISPLAY_DOORS) {
+      const value = door.form(read(door.setting));
+      if (this.took.get(door.setting) === value) continue;
+      if (door.hand(scene, value)) this.took.set(door.setting, value);
+    }
+  }
+
+  report(read: (setting: string) => string | number): DoorTold[] {
+    return DISPLAY_DOORS.map((door) => ({ setting: door.setting, member: door.member, told: this.took.get(door.setting) ?? null, stored: door.form(read(door.setting)) }));
+  }
+}

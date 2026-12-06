@@ -34,6 +34,14 @@
 //   plan-tables) is its health class; where its size tier names one class alone and that class is drawn
 //   longer, the longer stands (a forecast errs to the heavier).
 // - The lord, of whose kind no pack holds a body, is forecast from the bosses at the lord's drawn length.
+// - (Dec 5, 2026; the lead's mail of 3:31 PM MT, and the knight's painter's yes of 3:39 PM MT to the word.) A
+//   regular's tougher form is a body of a kind of its own: every regular whose row of the roster holds the line
+//   of the tougher tier (game-plan/GAME-PLAN-systems.md l.453: "the tougher tier from level 6. The roster file
+//   owns which"); a named elite's line of that name is "paint only" and gives none. It is drawn as long as its
+//   regular. A pack holds it as the regular's look and form in a picture further than the plain row's
+//   (pipeline/art/PACK.md l.150: "the pack carries the word"); where no pack holds one it is forecast from the
+//   regulars. It stands in the land's own pack beside the plain form (PACK.md l.150: both "in the land whole";
+//   a level shows one of the two, so the land's sum errs to the heavier).
 // - A frame is of the flash when its name in its part begins with "flash".
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -49,11 +57,15 @@ export const UNKNOWN = 'UNKNOWN';
  * of a boss (the sheets' builder's mail of Dec 5, 2026, 9:26 AM MT: Castellan Vane's row reads `boss`; "the lord
  * is then found by his look, as the Siege-Breaker Ogre is"): his look's name is his own, so no boss is taken for him.
  */
-export const KINDS = { regular: 'regular', eliteForm: 'elite', namedElite: 'namedElite', giant: 'giant', boss: 'boss', lord: 'boss' };
+export const KINDS = { regular: 'regular', eliteForm: 'elite', tougherForm: 'regular', namedElite: 'namedElite', giant: 'giant', boss: 'boss', lord: 'boss' };
+/** The kinds whose row in a pack is the look and form of another kind in a picture further than that kind's own row. */
+const FURTHER = ['tougherForm'];
+/** How the roster's line of a regular's tougher tier begins (src/data/rosters.json, a body's `lines`). */
+export const TOUGHER_LINE = 'Tougher tier';
 /** The kinds that are a pack of their own, loaded with a level. */
 export const BY_LEVEL = ['giant', 'boss', 'lord'];
 /** The kind a kind is forecast from where a pack holds none of its own. */
-const LIKE = { lord: 'boss' };
+const LIKE = { lord: 'boss', tougherForm: 'regular' };
 const FLASH = 'flash';
 // The plan's own names: the classes of game-plan/BALANCE-feel.md's table and its columns.
 const CLASS = { eliteForm: 'Elite', namedElite: 'Elite', giant: 'Giant', boss: 'Boss', lord: 'Lord' };
@@ -102,7 +114,7 @@ export function planOfLand(code, { rosters, levels, table, slots }) {
   const land = levels.lands.find((l) => l.code === code);
   if (!roster || !land) throw new Error(`The carried data holds no land ${code}.`);
   const body = (name, kind, lengthL) => ({ name, kind, lengthL, look: lookOf(code, name) });
-  const bodies = [], forms = [];
+  const bodies = [], forms = [], tougher = [];
   const formed = eliteFormNames(code, slots);
   for (const b of roster.bodies) {
     const health = b.fields?.Stats?.classes?.health?.class;
@@ -110,6 +122,7 @@ export function planOfLand(code, { rosters, levels, table, slots }) {
     const ofTier = classes.filter((c) => c.tier === b.fields?.Size?.times);
     const lengthL = Math.max(drawn(health), ofTier.length === 1 ? ofTier[0].drawn : 0);
     bodies.push(body(b.name, 'regular', lengthL));
+    if (Object.keys(b.lines ?? {}).some((line) => line.startsWith(TOUGHER_LINE))) tougher.push(body(b.name, 'tougherForm', lengthL));
     if (formed.includes(b.name)) forms.push(body(b.name, 'eliteForm', drawn(CLASS.eliteForm)));
   }
   for (const name of formed) if (!forms.some((f) => f.name === name)) throw new Error(`The plan's elite slots of ${code} name "${name}", and its roster holds no regular of that name.`);
@@ -127,7 +140,7 @@ export function planOfLand(code, { rosters, levels, table, slots }) {
     return { level: l.level, big: names };
   });
   const bigOf = (kind) => [...big.values()].filter((b) => b.kind === kind);
-  return { code, bodies: [...regulars, ...forms, ...named, ...BY_LEVEL.flatMap(bigOf)], levels: byLevel };
+  return { code, bodies: [...regulars, ...forms, ...tougher, ...named, ...BY_LEVEL.flatMap(bigOf)], levels: byLevel };
 }
 
 const span = (low, high) => ({ low, high });
@@ -152,10 +165,19 @@ export function forecastOfLand(pack, plan) {
   const looks = pack.looks.filter((l) => l.kind === 'enemy');
   const square = (lengthL, name) => (lengthL * (pack.parts[name]?.pxPerL ?? pack.pxPerL)) ** 2 * pixel;
 
-  // The bodies the pack holds, each by its look and form.
+  // The bodies the pack holds, each by its look and form. Where a look and form has more rows than one, they
+  // are told apart by the word `picture`: the plain row is the one without the word, or with the least; a kind
+  // of a further picture is the first row after it that carries a picture further than the plain row's.
+  const wordless = (l) => l.picture === undefined || l.picture === null;
+  const byPicture = (a, b) => (wordless(a) ? (wordless(b) ? 0 : -1) : wordless(b) ? 1 : a.picture - b.picture);
+  const rowOf = (b) => {
+    const rows = looks.filter((l) => l.look === b.look && l.form === KINDS[b.kind]).sort(byPicture);
+    if (!FURTHER.includes(b.kind)) return rows[0];
+    return rows.find((l, i) => i > 0 && !wordless(l) && (wordless(rows[0]) || l.picture > rows[0].picture));
+  };
   const taken = new Set();
   const bodies = plan.bodies.map((b) => {
-    const look = looks.find((l) => l.look === b.look && l.form === KINDS[b.kind]);
+    const look = rowOf(b);
     const part = look ? parts.get(look.part) : undefined;
     if (!part) return { ...b };
     taken.add(part.name);
@@ -228,7 +250,7 @@ export function forecastLines(f, { besideBytes, dangerMb, played = null }) {
   }
   const lacking = f.unknown.length > 0 ? `\t${UNKNOWN} and in no sum: ${f.unknown.join(', ')}` : '';
   out.push(`${head}\t${FORECAST}\twhole\tthe frames ${words(f.whole.frames)} MB, ${mb(f.whole.measured)} MB of them ${MEASURED}\tas sheets ${words(f.whole.sheets)} MB${lacking}`);
-  out.push(`${head}\t${FORECAST}\tthe land's own pack\tthe ground, the regulars, the elite forms and the named elites\tas sheets ${words(f.land.sheets)} MB`);
+  out.push(`${head}\t${FORECAST}\tthe land's own pack\tthe ground, the regulars, their elite forms and tougher forms, and the named elites\tas sheets ${words(f.land.sheets)} MB`);
   for (const l of f.levels) out.push(`${head}\t${FORECAST}\tlevel ${l.level}\tthe land's own pack and ${l.big.join(', ')}\tas sheets ${words(l.sheets)} MB\twith the flash made at the draw ${words(l.noFlash)} MB${l.unknown.length > 0 ? `\t${UNKNOWN} and in no sum: ${l.unknown.join(', ')}` : ''}`);
   if (f.heaviest) out.push(`${head}\t${FORECAST}\tthe heaviest level, ${f.heaviest.level}, beside the ${mb(besideBytes)} MB this ledger counts beside a land\t${words(f.heaviest.sheets, besideBytes)} MB of ${dangerMb} MB\twith the flash made at the draw ${words(f.heaviest.noFlash, besideBytes)} MB of ${dangerMb} MB`);
   // Beside what a ride was MEASURED to hold beside its land (the played row of the ledger), of that row's tripwire.

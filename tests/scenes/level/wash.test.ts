@@ -18,7 +18,7 @@ import type { WorldPainter } from '../../../src/contracts/world';
 import { StoodPictures, standsWhole } from '../../../src/scenes/level/stood-cut';
 import { WashGate, WASH_TURN, washDepth } from '../../../src/scenes/level/wash';
 import type { WashGl } from '../../../src/scenes/level/wash';
-import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, ofTheCap, recorder, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 let viewModule: ViewModule;
@@ -332,7 +332,8 @@ describe('the view\'s turns of the wash\'s gate (R28)', () => {
   function drawn(scene: InstanceType<ViewModule['LevelView']>, px: Pixels, r: ReturnType<typeof renderer>): { open: boolean; depth: number; laid: boolean }[] {
     const out: { open: boolean; depth: number; laid: boolean }[] = [];
     for (const c of (scene.root.children[0] as Container).children as Container[]) {
-      if (!c.visible) continue;
+      // The ground cap's own turns and its picture (ground-cap.ts) are no parts of the list and no turns of the gate.
+      if (!c.visible || ofTheCap(c)) continue;
       if (c.label === WASH_TURN) (c as unknown as { render(renderer: unknown): void }).render(r.it);
       // The ground looks' layer (view.ts, GROUND_LAYER; R70) is no part: its parts are drawn in its place.
       else if (c.label === viewModule.GROUND_LAYER) for (const g of c.children as Container[]) { if (g.visible) out.push({ open: px.testsOn > 0, depth: px.rangeNow[0]!, laid: px.fragment(0) }); }
@@ -436,7 +437,8 @@ describe('the view\'s turns of the wash\'s gate (R28)', () => {
     // the gate open, and this test's judge says so.
     const box = scene.root.children[0] as Container;
     const layer = (box.children as Container[]).find((c) => c.label === viewModule.GROUND_LAYER)!;
-    const turn = box.children[box.getChildIndex(layer) - 1] as Container;
+    // Right before the layer, with the cap's own turn between the two (ground-cap.ts).
+    const turn = (box.children as Container[]).slice(0, box.getChildIndex(layer)).filter((c) => !ofTheCap(c)).pop()!;
     expect(turn.label).toBe(WASH_TURN);
     expect(turn.visible).toBe(true);
     turn.visible = false;
@@ -570,7 +572,7 @@ describe('the view\'s turns of the wash\'s gate (R28)', () => {
           want.parts.forEach((w, i) => { if (w.wash && !first.has(castOf(w.item))) first.set(castOf(w.item), i); });
           expect(got.map((g) => g.laid)).toEqual(want.parts.map((w, i) => !w.wash || first.get(castOf(w.item)) === i));
           // No turn of the gate stands between two wash parts of one cast that follow each other.
-          const kids = ((scene.root.children[0] as Container).children as Container[]).filter((c) => c.visible);
+          const kids = ((scene.root.children[0] as Container).children as Container[]).filter((c) => c.visible && !ofTheCap(c));
           let k = -1;
           let before: { wash: boolean; item: number } | undefined;
           let turned = false;

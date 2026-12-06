@@ -17,6 +17,7 @@ import { weapons } from '../../../src/sim/weapons/index';
 import { factsOf, readyIn } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { relicHeld } from '../../../src/sim/weapons/stats';
+import { BED_VIEW } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
 // least 60,000 for a test that reads the data's files; none stands on vitest's own 5,000). No number of the game.
@@ -43,7 +44,7 @@ function below(ranks: number[]): number {
 
 /** A build that carries one weapon at the cap and, where a rank is given, its relic at that rank. */
 function build(weapon: string, relicRank: number | undefined): Build {
-  const fx = makeFixture({ modules: { weapons } });
+  const fx = makeFixture({ start: { fieldZoomStart: BED_VIEW }, modules: { weapons } });
   const since = fx.state.clock.tick;
   fx.state.build.weapons = [{ item: weapon, rank: cap, form: 'base', since, own: {} }];
   fx.state.build.relics = relicRank === undefined ? [] : [{ item: factsOf(weapon)!.relic, rank: relicRank, form: 'base', since, own: {} }];

@@ -1,0 +1,146 @@
+{
+ "made_by": "assets-src/body-la1-battlement-gargoyle/make-part.py, from keys.json, keys/index.json and grip.json; never edited by hand",
+ "part": "body-la1-battlement-gargoyle",
+ "pack": "la1",
+ "look": "enemy_la1_battlement_gargoyle",
+ "form": "boss",
+ "sizePx": 632,
+ "sizeL": 1.85,
+ "clips": {
+  "move": 4,
+  "rest": 2,
+  "entry": 2,
+  "flinch": 3,
+  "death": 4,
+  "swoop-tell": 2,
+  "swoop-strike": 2,
+  "call-tell": 3,
+  "call-strike": 1,
+  "perch": 3,
+  "call-recovery": 3,
+  "open": 2,
+  "drop-tell": 1,
+  "drop-strike": 1,
+  "drop-recovery": 2,
+  "crash": 4
+ },
+ "block": {
+  "frame": "block",
+  "carried": {
+   "move-1": [
+    -76.0,
+    150
+   ],
+   "move-2": [
+    -74.4,
+    148
+   ],
+   "move-3": [
+    -74.8,
+    148
+   ],
+   "move-4": [
+    -73.8,
+    149
+   ],
+   "rest-1": [
+    -66.9,
+    157
+   ],
+   "rest-2": [
+    -52.5,
+    150
+   ],
+   "entry-1": [
+    21.6,
+    229
+   ],
+   "entry-2": [
+    -25.0,
+    159
+   ],
+   "flinch-1": [
+    12.7,
+    99
+   ],
+   "flinch-2": [
+    197.5,
+    -58
+   ],
+   "flinch-3": [
+    14.7,
+    152
+   ],
+   "death-1": [
+    -67.5,
+    110
+   ],
+   "swoop-tell-1": [
+    7.5,
+    75
+   ],
+   "swoop-tell-2": [
+    -127.5,
+    10
+   ],
+   "call-recovery-3": [
+    -135.5,
+    22
+   ],
+   "drop-tell-1": [
+    15.5,
+    67
+   ],
+   "drop-recovery-2": [
+    100.5,
+    5
+   ]
+  },
+  "stood": {
+   "perch-1": [
+    -393.0,
+    -30
+   ],
+   "perch-2": [
+    -393.0,
+    -30
+   ],
+   "perch-3": [
+    -393.0,
+    -30
+   ],
+   "call-tell-1": [
+    -393.0,
+    -30
+   ],
+   "call-tell-2": [
+    -393.0,
+    -30
+   ],
+   "call-tell-3": [
+    -393.0,
+    -30
+   ],
+   "call-strike-1": [
+    -393.0,
+    -30
+   ],
+   "call-recovery-1": [
+    -393.0,
+    -30
+   ],
+   "call-recovery-2": [
+    -393.0,
+    -30
+   ],
+   "open-1": [
+    -393.0,
+    -31
+   ],
+   "open-2": [
+    -393.0,
+    -30
+   ]
+  }
+ }
+}
