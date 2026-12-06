@@ -22,11 +22,14 @@
 //     that stops a body is never unseen.
 // THE FALLEN BLOCK (look.ts, FALLEN_BLOCK; the walls' part): one picture over the plan's contact shadow, as every
 // solid of this painter (solids.ts), its ground pivot on the place the rules hold: whole, and cracked from the
-// tick a lane first ended at it (`lanedAt`, the item's own word from the scene's T49 on; without it the block
+// tick a lane first ended at it (`lanedAt`, the contract's word; without it the block
 // stays whole). Gone (the scene's kept item, flat under every mark and body): a heap with its middle on the
 // place, by the share of the show that is spent, no shadow. WHILE IT FALLS (the item of the form and state
 // `falling`, laid by a painter of its own over every body): the whole block coming down over its place by the
-// share of the fall the scene hands, its shadow growing on the ground under it; never a block that stands.
+// share of the fall the scene hands, whole from its first tick; never a block that stands. ITS SHADOW is not
+// that item's: it lies on the ground under every body (the scene's item of the form `foot` and the state
+// `falling`, listed from the tell's first tick to the landing; the lead's ruling of Dec 5, 2026, 4:11 PM MT) and
+// grows to the lying block's own by the share of that whole stretch the scene hands.
 // It reads the item and the moment of the rules (the sink's `now`) and changes nothing; it keeps nothing
 // between two pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
@@ -149,11 +152,6 @@ function row(item: WorldItem, sink: WorldSink): void {
   pikes(sink, clumps, now, left);
 }
 
-/** The tick a lane first ended at a block, where the scene hands it (`WorldItem.lanedAt`, a word of the contract from T49 on: the cast goes with it). */
-function lanedAt(item: WorldItem): number | undefined {
-  return (item as WorldItem & { readonly lanedAt?: number | undefined }).lanedAt;
-}
-
 function blockOf(item: WorldItem, sink: WorldSink): void {
   const now = sink.now ?? 0;
   if (item.brokenAt !== undefined) {
@@ -168,7 +166,8 @@ function blockOf(item: WorldItem, sink: WorldSink): void {
     sink.picture(frame, item.x, item.y, f.wL, f.hL, 0, WHITE, alpha, f.ax, f.ay);
     return;
   }
-  const laned = lanedAt(item);
+  // The tick a lane first ended at the block, where the scene hands it (the contract's word `lanedAt`, src/contracts/world.ts).
+  const laned = item.lanedAt;
   const frame = named(FALLEN_BLOCK.part, laned !== undefined && now >= laned ? FALLEN_BLOCK.cracked : FALLEN_BLOCK.whole);
   const f = frameInfo(frame);
   if (!f) {
@@ -190,28 +189,25 @@ const falls = (item: WorldItem): boolean => item.form === RAISED.falling || item
 
 /**
  * THE FALLING BLOCK (look.ts, FALLEN_BLOCK.fall): the whole block straight over the place it will lie, by the
- * share of the fall the scene hands (`t`, held to 0 and 1) and by nothing else; under it, on the ground, its
- * shadow growing to the lying block's own, so that nothing jumps at the tick it lands. A long one lays nothing:
- * land 1 has none, and a row of pikes never falls (another land's long block is owed with that land's wall).
+ * share of the fall the scene hands (`t`, held to 0 and 1) and by nothing else, whole from the first tick. Its
+ * shadow is the foot's (paintRaisedFoot). A long one lays nothing: land 1 has none, and a row of pikes never
+ * falls (another land's long block is owed with that land's wall).
  */
 export const paintRaisedFalling: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   if (long(item)) return;
   const fall = FALLEN_BLOCK.fall;
   const t = Math.min(1, Math.max(0, item.t));
   const up = fall.fromL * (1 - t * t);
-  const grown = fall.shadowFrom + (1 - fall.shadowFrom) * t;
-  const alpha = t >= fall.fadeIn ? 1 : fall.faint + (1 - fall.faint) * t / fall.fadeIn;
-  shadowOf(sink, item.x, item.y, (item.size + item.size) * grown, SOLID_SHADOW.wide, 0, grown);
   const frame = named(FALLEN_BLOCK.part, FALLEN_BLOCK.whole);
   const f = frameInfo(frame);
   if (!f) {
     // No picture of it in the pack: the plain round of a block that lies, over its place.
     const p = WALL_LOOK.plain;
-    sink.add('disc', item.x, item.y - up, item.size, item.size, 0, p.edge, alpha);
-    sink.add('disc', item.x, item.y - up, item.size * (1 - p.edgeShare), item.size * (1 - p.edgeShare), 0, p.colour, alpha);
+    sink.add('disc', item.x, item.y - up, item.size, item.size, 0, p.edge, 1);
+    sink.add('disc', item.x, item.y - up, item.size * (1 - p.edgeShare), item.size * (1 - p.edgeShare), 0, p.colour, 1);
     return;
   }
-  sink.picture(frame, item.x, item.y - up, f.wL, f.hL, 0, WHITE, alpha, f.ax, f.ay);
+  sink.picture(frame, item.x, item.y - up, f.wL, f.hL, 0, WHITE, 1, f.ax, f.ay);
 };
 
 /** A raised solid where it stands among the bodies, and where it lies once it is gone. The foot's item is not its own. */
@@ -220,9 +216,23 @@ export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): voi
   if (long(item)) row(item, sink); else blockOf(item, sink);
 };
 
-/** A raised solid's foot, under every body: a row's band. A block has none (its heaps are its kept item). */
+/**
+ * A raised solid's foot, under every body: a row's band; and THE FALLING BLOCK'S SHADOW (the item of the form
+ * `foot` and the state `falling`, round): the lying block's own contact shadow at its place, in width and in
+ * darkness from the look's share at the tell's first tick evenly to the whole at the landing, by the share of
+ * that stretch the scene hands (`t`, held to 0 and 1) and by nothing else, so that nothing jumps at the tick
+ * the block lands. A block that lies has no foot (its heaps are its kept item).
+ */
 export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
-  if (!long(item) || falls(item) || item.brokenAt !== undefined || !pikesHeld()) return;
+  if (item.brokenAt !== undefined) return;
+  if (!long(item)) {
+    if (item.form !== RAISED.foot || item.state !== RAISED.falling) return;
+    const from = FALLEN_BLOCK.fall.shadowFrom;
+    const grown = from + (1 - from) * Math.min(1, Math.max(0, item.t));
+    shadowOf(sink, item.x, item.y, (item.size + item.size) * grown, SOLID_SHADOW.wide, 0, grown);
+    return;
+  }
+  if (falls(item) || !pikesHeld()) return;
   const now = sink.now ?? 0;
   const left = leftOf(item, now);
   if (left !== undefined && left <= 0) return;

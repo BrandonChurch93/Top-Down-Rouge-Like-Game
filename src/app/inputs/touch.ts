@@ -2,7 +2,7 @@
 // that lands in the lower part of the window and on no control is the stick: floating, it is centred where
 // the finger landed and comes after a finger dragged far (the chase, below). Its lean, past the dead zone and
 // times the sensitivity, is the steering.
-import { settingNumber, settingWord } from '../../data/index';
+import { proseNumber, settingNumber, settingWord } from '../../data/index';
 import { touchStickRadiusPt } from '../open';
 import { STEER_GRID } from '../../sim/contract/index';
 
@@ -14,6 +14,8 @@ export function stickZoneTop(heightPx: number): number {
 }
 
 const MODE = 'touch_stick_mode', SIZE = 'touch_stick_size', SENSITIVITY = 'touch_stick_sensitivity', DEAD_ZONE = 'touch_stick_deadzone';
+/** The name of the setting of the stick's mode, for the page that draws the stick (src/app/game.ts). */
+export const STICK_MODE = MODE;
 
 /**
  * The player's value of a setting of the stick, by its name: the app hands the store's (src/app/game.ts), so
@@ -29,11 +31,10 @@ const atStart: ReadSetting = (name) => (name === MODE ? settingWord(MODE) : name
  * 4:36 PM MT, of his play on a touch screen: "you have to ... really move far to the left or the right for him
  * to change his direction"; the lead's order of 4:46 PM MT). The radii the stick's middle may be left behind
  * the finger.
- * STAND-IN (the data holds no name for this number: it stands in the plan's sentence alone; asked of the data's
- * builder as a value read from that line): typed here once, and held to the plan's own line by
- * tests/app/touch-chase.test.ts, which reads the file. To undo: read the data's value here.
+ * The number is the data's, read from that line of the plan (the value of the prose
+ * `touch_stick_chase_beyond_radii`, the data's DV66); tests/app/touch-chase.test.ts holds it to the plan's line too.
  */
-export const CHASE_BEYOND_RADII = 1.35;
+export const CHASE_BEYOND_RADII = proseNumber('touch_stick_chase_beyond_radii');
 
 /**
  * How far behind the finger the floating stick's middle may be left, in radii: the plan's distance.
@@ -43,6 +44,8 @@ export const CHASE_BEYOND_RADII = 1.35;
  * against the other): the travel of the full gallop where that is longer, so that a far drag never rides
  * slower than it did. At the data's start and at every step above the lowest it is the plan's distance as
  * written. To undo: return CHASE_BEYOND_RADII alone.
+ * PICK, kept by the lead's word of Dec 5, 2026, 7:49 PM MT ("your pick stands"): the chase's reach is the larger
+ * of the plan's radii (l.270) and `steer_full_tilt` over the sensitivity (l.261, l.273).
  */
 export function chaseRadii(read: ReadSetting = atStart): number {
   return Math.max(CHASE_BEYOND_RADII, settingNumber('steer_full_tilt') / Number(read(SENSITIVITY)));
@@ -89,6 +92,8 @@ export class TouchStick {
   end(): void { this.pointer = null; this.origin = null; }
   /** The stick's middle as it stands, in the px the finger is told in; null with no finger on it. For a drawn base and for the tests. */
   middle(): { x: number; y: number } | null { return this.origin === null ? null : { ...this.origin }; }
+  /** Where the finger on the stick is, in the same px; null with none on it. For the drawn knob (src/app/stick-look.ts). */
+  finger(): { x: number; y: number } | null { return this.origin === null ? null : { ...this.at }; }
   /** The lean of a finger this far from the stick's middle: shares of a full lean, times the sensitivity. */
   private lean(dx: number, dy: number): { x: number; y: number; len: number } {
     const sensitivity = Number(this.read(SENSITIVITY));

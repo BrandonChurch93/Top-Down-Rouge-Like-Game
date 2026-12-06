@@ -14,7 +14,7 @@ import { keysOf } from '../../../src/sim/enemies/hand';
 import { carries, ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads';
 import { onRuleLand } from '../../../src/sim/enemies/ruleland';
-import { bodiesOf, makeBed } from './driver';
+import { VIEW_OF_ONE, bodiesOf, makeBed } from './driver';
 import type { Bed } from './driver';
 
 /**
@@ -76,7 +76,7 @@ function wayDouble(bed: Bed): { open: boolean; asks: number[] } {
 
 /** A bed on LA7 at the first level where the rule's own cap holds (l.523: levels 4 to 10), or at the first level. */
 function bedAt(later = true): Bed {
-  const bed = makeBed();
+  const bed = makeBed(undefined, VIEW_OF_ONE);
   const land = Number(LAND.replace(/\D/g, ''));
   bed.state.meta.level = { ...bed.state.meta.level, land, level: 1 };
   if (!later) return bed;
@@ -215,7 +215,7 @@ describe('Fae Glamour: what the rule reads', () => {
   it('names the three carriers of the plan\'s table, each a body of LA7, and no body of the first Ride (l.514, l.517)', () => {
     const bed = bedAt();
     for (const name of GLAMOUR_CARRIERS) expect(carriesGlamour(bed.ctx, put(bed, name)), name).toBe(true);
-    const first = makeBed();
+    const first = makeBed(undefined, VIEW_OF_ONE);
     for (const b of bodiesOf(first)) expect(carriesGlamour(first.ctx, first.put(b.body, b.form, { x: 0, y: 0 })), b.name).toBe(false);
   });
 
@@ -227,7 +227,7 @@ describe('Fae Glamour: what the rule reads', () => {
     const bed = bedAt();
     const forms: readonly EnemyForm[] = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event', 'child', 'part'];
     const owners: readonly Enemy['owner'][] = ['boss', 'enemies'];
-    const bodies = [...GLAMOUR_CARRIERS.map((name) => put(bed, name)), bed.put(bodiesOf(makeBed())[0]!.body, 'regular', { x: 0, y: 0 })];
+    const bodies = [...GLAMOUR_CARRIERS.map((name) => put(bed, name)), bed.put(bodiesOf(makeBed(undefined, VIEW_OF_ONE))[0]!.body, 'regular', { x: 0, y: 0 })];
     const asks: Enemy[] = [];
     for (const b of bodies) for (const owner of owners) for (const form of forms) asks.push({ ...b, owner, form });
     let yes = 0;
@@ -257,7 +257,7 @@ describe('Fae Glamour: what the rule reads', () => {
 
   it('asks the land first: on a level of a land the rule is not of, no call of the rule asks anything of a body (ruleland.ts; l.514, l.517)', () => {
     // The first Ride: its own bodies and a carrier of each name, each handed to the rule behind a glass.
-    const far = makeBed();
+    const far = makeBed(undefined, VIEW_OF_ONE);
     expect(onRuleLand(far.state, far.ctx, GLAMOUR_CARRIERS)).toBe(false);
     for (const name of GLAMOUR_CARRIERS) put(far, name);
     for (const b of bodiesOf(far)) far.put(b.body, b.form, { x: 0, y: 0 });
@@ -273,7 +273,7 @@ describe('Fae Glamour: what the rule reads', () => {
     // The control: on the rule's land each of the three calls asks a body, one that carries nothing too.
     const near = bedAt();
     expect(onRuleLand(near.state, near.ctx, GLAMOUR_CARRIERS)).toBe(true);
-    near.put(bodiesOf(makeBed())[0]!.body, 'regular', { x: 0, y: 0 });
+    near.put(bodiesOf(makeBed(undefined, VIEW_OF_ONE))[0]!.body, 'regular', { x: 0, y: 0 });
     const there = hostOf(near.state, near.ctx);
     const heard = watch(near);
     const e = near.state.enemies[0]!;
@@ -289,7 +289,7 @@ describe('Fae Glamour: what the rule reads', () => {
 
   it('a carrier on a level of another land keeps its plain attack: no copy beside it; on its own land, one (ruleland.ts, the PICK; l.517)', () => {
     const ticks = (bed: Bed): number => graceTicks(bed) + appearTicks(bed) + 1;
-    const far = makeBed();
+    const far = makeBed(undefined, VIEW_OF_ONE);
     const stray = put(far, HOUND);
     far.step(ticks(far));
     expect(copies(far, stray)).toEqual([]);
@@ -913,7 +913,7 @@ describe('Fae Glamour: the card\'s attempt', () => {
   // that last case is told is the land rules' agent's marked pick, with a test of a carrier pressed to the
   // knight and one of a carrier at a solid."
   it('ends the copy at the first asking where the point is too far with the carrier pressed to the knight: the card is not held and the plain attack is the feet\'s (l.595; Shell Snap, "Rider at most" its range)', () => {
-    const riderR = makeBed().data.number('rider_body_radius_L');
+    const riderR = makeBed(undefined, VIEW_OF_ONE).data.number('rider_body_radius_L');
     const { e, h, rider, hi, offset, ready, ask } = heldAt(CHANGELING, (_lo, top, body) => (body.radius + riderR + top) / 2);
     // Body to body with the knight its copy would stand farther than the card reaches.
     const pressed = Math.hypot(e.radius + riderR, offset);

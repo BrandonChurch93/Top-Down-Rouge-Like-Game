@@ -6,6 +6,7 @@
 import config from 'virtual:showcase-config';
 import { installFrameInterface } from '../capture/frame-interface';
 import type { ReplayFile } from '../sim/contract/index';
+import { bootPage, watchBoot } from './boot-mark';
 import type { AppGame } from './game';
 import type { SaveDoor, Saves } from './save/index';
 import { parseAddress, parseGameAsk } from './mode';
@@ -80,6 +81,11 @@ async function startGame(canvas: HTMLCanvasElement, address: Address, ask: GameA
   }
 }
 
+// THE BOOT MARK (src/app/boot-mark.ts; the lead's ruling of Dec 5, 2026, 9:09 PM MT): index.html draws it before
+// this file comes. From here it fills as the page's files come, and it goes at the step the page stands (the
+// Title drawn, or the capture's scene ready) or fails: the fault's own box is then what shows.
+const boot = watchBoot(bootPage());
+
 try {
   const canvas = document.getElementById('stage');
   if (!(canvas instanceof HTMLCanvasElement)) throw new Error('The page has no canvas.');
@@ -88,11 +94,17 @@ try {
   document.documentElement.dataset.mode = address.mode;
   if (ask.game) {
     const ready = startGame(canvas, address, ask);
+    void ready.then(boot.stood, boot.stood);
     ready.catch(fault);
     // Until the game is made, a helper that waits for `ready` waits for this.
     (window as unknown as { showcase: { ready: Promise<void> } }).showcase = { ready };
-  } else installFrameInterface(canvas, address).ready.catch(fault);
+  } else {
+    const ready = installFrameInterface(canvas, address).ready;
+    void ready.then(boot.stood, boot.stood);
+    ready.catch(fault);
+  }
 } catch (error) {
+  boot.stood();
   fault(error);
   // A helper command that waits for `ready` gets the fault, not a silent hang.
   const failed = Promise.reject(error instanceof Error ? error : new Error(String(error)));

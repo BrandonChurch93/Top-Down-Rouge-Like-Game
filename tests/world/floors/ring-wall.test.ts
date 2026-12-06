@@ -391,6 +391,50 @@ describe('the wall of a boss\'s ring, land 1: the rise and the break', () => {
     expect(pictures(runner, 'ring_gate').every((g) => g.alpha < 1)).toBe(true);
     expect(laidFor(wallItem(R_RUNNER, 'dead', 1, false, runnerGates('top')))).toEqual([]);
   });
+
+  it('THE BANNERS FALL WITH THEIR STAKES (the lead\'s ruling of Dec 5, 2026, 5:23 PM MT: "the banners fall with their stakes instead of thinning in place"): through the break no banner is laid thinner than whole; each comes down from where it hung, laid lower share by share and that much cut from its foot, so the lower edge of what is drawn never passes where it hung to; each at a moment of its own, and all are down by the share the last stake breaks by', { timeout: SUMS_MS }, () => {
+    for (const [r, gates] of [[R_BOSS, undefined], [R_RUNNER, runnerGates('top')]] as const) {
+      const at = (t: number): Laid[] => pictures(laidFor(wallItem(r, 'dead', t, false, gates)), F.blue);
+      const key = (l: Laid): string => `${l.what} ${l.x.toFixed(6)} ${footOf(l).toFixed(6)}`;
+      const hung = pictures(laidFor(wallItem(r, 'fight', 1, true, gates)), F.blue);
+      expect(hung.length).toBeGreaterThan(0);
+      // at the break's first picture every banner hangs as it hung
+      expect(at(0)).toEqual(hung);
+      const top = new Map(hung.map((b) => [key(b), b.y]));
+      expect(top.size).toBe(hung.length);
+      const STEPS = 80;
+      const last = new Map<string, number>();
+      const whole = new Set<number>();
+      let part = 0;
+      for (let k = 0; k <= STEPS; k++) {
+        const t = (k / STEPS) * RING_WALL.fall.by;
+        const laid = at(t);
+        whole.add(laid.filter((b) => b.cut === 0).length);
+        for (const b of laid) {
+          const f = frameOf(b.what.slice(WALLS_PART.length + 1));
+          // never thinner than whole, never scaled, never turned
+          expect([b.alpha, b.sx, b.sy, b.rot], `${b.what} at ${t}`).toEqual([1, f.wL, f.hL, 0]);
+          // its lower edge stays where it hung to (the key holds it): it is one of the banners that hung
+          const hungAt = top.get(key(b));
+          expect(hungAt, `${b.what} at ${t}: its lower edge at ${footOf(b)}`).not.toBeUndefined();
+          // laid lower by what is cut from its foot, a whole number of device px, and never higher than before
+          const down = b.y - hungAt!;
+          expect(Math.abs(down - b.cut * f.hL), `${b.what} at ${t}`).toBeLessThan(1e-9);
+          expect(Math.abs(down / PIXEL_L - Math.round(down / PIXEL_L)), `${b.what} at ${t}: ${down / PIXEL_L} px down`).toBeLessThan(1e-6);
+          expect(down, `${b.what} at ${t}`).toBeGreaterThanOrEqual((last.get(key(b)) ?? 0) - 1e-9);
+          last.set(key(b), down);
+          if (b.cut > 0) part++;
+        }
+      }
+      // the fall is seen: banners part down at many shares; and not all at one moment
+      expect(part).toBeGreaterThan(hung.length * 3);
+      expect(whole.size).toBeGreaterThan(3);
+      // every banner came down, and none is laid from the share the last stake breaks by
+      for (const b of hung) expect(last.get(key(b)) ?? 0, key(b)).toBeGreaterThan(frameOf(b.what.slice(WALLS_PART.length + 1)).hL / 2);
+      expect(at(RING_WALL.fall.by)).toEqual([]);
+      expect(at((1 + RING_WALL.fall.by) / 2)).toEqual([]);
+    }
+  });
 });
 
 describe('the wall of a boss\'s ring, land 1: who paints it', () => {
