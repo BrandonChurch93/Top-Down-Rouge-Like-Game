@@ -17,7 +17,7 @@ import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
 import { COPY, carriesGlamour, copyOf, copyOffset, formed, glamourMeasures, glamourStage } from '../../../../src/sim/enemies/glamour';
 import { makeBed } from '../driver';
 import type { Bed } from '../driver';
-import { NEVER, idByName } from './bed';
+import { atWindowItself, idByName, NEVER } from './bed';
 
 /** The time limit of each test of this file, its own: a bed of the real enemies module is stepped. */
 const LIMIT_MS = 240_000;
@@ -28,7 +28,7 @@ const n = (key: string): number => eliteNumber(VAULT, key);
 
 /** A bed on the Huntsman's own land, at the level where the elites' veterans begin (past every lesson). */
 function bedAt(): Bed {
-  const bed = makeBed();
+  const bed = atWindowItself(makeBed());
   const land = Number(idByName(ELITE).land.replace(/\D/g, ''));
   bed.state.meta.level = { ...bed.state.meta.level, land, level: bed.data.number('elite_veteran_from_level') };
   return bed;

@@ -16,8 +16,12 @@ import type { Kept } from './g2/account';
 import { LANDS_KEPT, clearsOf, levelName, openLevel } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 
 export const screens = ['land_view'] as const;
+
+/** The words of the lock line, shown in START's place on a locked level (game-plan/SCREENS-menus.md l.581). */
+export const LOCK = 'menu.land.level_lock';
 
 /**
  * The level the panel shows. PICK (work/PHASE-1-MAP.md 6.1, "Level Select opens the level panel of LA1 level
@@ -169,6 +173,15 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
   if (land !== undefined) setVars(elements, 'menu.map.land_name', { land_caps: land.name.toUpperCase() });
   setText(named(elements, 'wallet'), wallet);
   setVars(elements, 'menu.land.level', { level: level.level });
+  // The lock line names the level to win (the lead's rulings of Dec 6, 2026, 2:12, 2:16 and 2:41 AM MT, by the
+  // data builder's mails of 2:40 and 2:44 AM: the blank `level` of `menu.land.level_lock`, game-plan/
+  // GAME-PLAN-text.md l.42, is "THE LEVEL BEFORE THE LOCKED ONE in the same land (locked 5 shows 4), not the
+  // level picked"). Today's words name no blank and are not changed by it (src/ui/words.ts `fill`).
+  // PICK (the rulings say nothing of a land's first level, which the game never locks; a file of the locked
+  // moment laid with no view shows it, the first ride's level): it is named itself, so no brace is left open.
+  // To undo: lay the level after the first ride's on such a file.
+  const order = (land?.levels ?? []).map((l) => l.level);
+  setVars(elements, LOCK, { level: order[order.indexOf(level.level) - 1] ?? level.level });
 
   const featured = featuredKey(level);
   for (const el of each(elements)) {
@@ -237,7 +250,7 @@ export function show(elements: LayoutElement[], view: LandView): void {
   lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view));
 }
 
-export const bind: Binder = (elements, ctx) => {
+const laid: Binder = (elements, ctx) => {
   const view = viewIn<LandView>(ctx);
   if (view !== undefined) { show(elements, view); return; }
   // No view of the road: the level of the first ride, with no wallet kept (the layouts' mark of no value).
@@ -246,6 +259,8 @@ export const bind: Binder = (elements, ctx) => {
   const cleared = byKey(elements, 'menu.land.cleared').length > 0;
   lay(elements, level, NO_VALUE, cleared ? level.level + 1 : level.level);
 };
+/** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
+export const bind: Binder = walleted(laid);
 
 /**
  * The view of an account. The opener names the land (`with: { land }`, its code: the World Map's ENTER); a

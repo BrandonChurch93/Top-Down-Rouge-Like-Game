@@ -37,7 +37,9 @@ describe('the bed: the settling after a Clear on the real modules', () => {
       const log: string[] = [];
       const sim: Sim = createSim(start, seed, 'computer', modules(log));
       expect(typeof buildModules().rider.settleCamera).toBe('function');
-      while (sim.state.run.phase === 'live' && sim.state.run.end === null) sim.step([]);
+      // The bound of this loop: the Clear is said at the world tick CLEAR, so a settling that has not come
+      // after a settling's own length of calls is a fault and no wait.
+      for (let calls = 0; sim.state.run.phase === 'live' && sim.state.run.end === null && calls < CLEAR + SETTLE; calls++) sim.step([]);
       expect(sim.state.run.phase).toBe('settling');
       const cleared = sim.state.clock.tick;
       const rider = { ...sim.state.rider.pos };

@@ -1,0 +1,388 @@
+{
+ "made_by": "cure1-game-sheet.py",
+ "stillsBy": "sweep-stills.mjs",
+ "tree": "696a8146",
+ "was": "696a8146e183e48a2d729847bc1691c6387a35e4",
+ "clip": [
+  "p1-guard-1",
+  "p1-v1-tell-1",
+  "p1-v1-tell-2",
+  "p1-v1-tell-3",
+  "p1-v1-tell-4",
+  "p1-v1-strike-1"
+ ],
+ "tell": [
+  "p1-v1-tell-1",
+  "p1-v1-tell-2",
+  "p1-v1-tell-3",
+  "p1-v1-tell-4"
+ ],
+ "windows": {
+  "wide": {
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "seed": 1,
+   "level": "LA1.10",
+   "drawing": "software (SwiftShader)",
+   "stills": [
+    {
+     "key": "p1-guard-1",
+     "tick": 60654,
+     "keyFirstTick": 60654,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "approach",
+     "cell": [
+      891,
+      122,
+      1025,
+      315
+     ],
+     "cellsEqualButForALevel": true,
+     "pxOfTheWholeStillThatDiffer": 25,
+     "mostLevelsApart": 1,
+     "pxOfTheCellOverALevelApart": 0,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-wide/sweep-wide-1-p1-guard-1.png",
+      "out/work/bodies-q4/vane-cure1/cut-wide/sweep-wide-1-p1-guard-1.png"
+     ]
+    },
+    {
+     "key": "p1-v1-tell-1",
+     "tick": 60669,
+     "keyFirstTick": 60668,
+     "ticksPassedForAFlash": 1,
+     "feetPx": [
+      960,
+      319.68
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      879,
+      137,
+      1012,
+      348
+     ],
+     "cellsEqualButForALevel": false,
+     "pxOfTheWholeStillThatDiffer": 11101,
+     "mostLevelsApart": 246,
+     "pxOfTheCellOverALevelApart": 10694,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-wide/sweep-wide-2-p1-v1-tell-1.png",
+      "out/work/bodies-q4/vane-cure1/cut-wide/sweep-wide-2-p1-v1-tell-1.png"
+     ]
+    },
+    {
+     "key": "p1-v1-tell-2",
+     "tick": 60689,
+     "keyFirstTick": 60688,
+     "ticksPassedForAFlash": 1,
+     "feetPx": [
+      960,
+      319.68
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      832,
+      173,
+      1024,
+      348
+     ],
+     "cellsEqualButForALevel": false,
+     "pxOfTheWholeStillThatDiffer": 10610,
+     "mostLevelsApart": 243,
+     "pxOfTheCellOverALevelApart": 10091,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-wide/sweep-wide-3-p1-v1-tell-2.png",
+      "out/work/bodies-q4/vane-cure1/cut-wide/sweep-wide-3-p1-v1-tell-2.png"
+     ]
+    },
+    {
+     "key": "p1-v1-tell-3",
+     "tick": 60708,
+     "keyFirstTick": 60708,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      960,
+      319.68
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      841,
+      157,
+      1012,
+      348
+     ],
+     "cellsEqualButForALevel": false,
+     "pxOfTheWholeStillThatDiffer": 11356,
+     "mostLevelsApart": 216,
+     "pxOfTheCellOverALevelApart": 10978,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-wide/sweep-wide-4-p1-v1-tell-3.png",
+      "out/work/bodies-q4/vane-cure1/cut-wide/sweep-wide-4-p1-v1-tell-3.png"
+     ]
+    },
+    {
+     "key": "p1-v1-tell-4",
+     "tick": 60728,
+     "keyFirstTick": 60728,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      960,
+      319.68
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      820,
+      180,
+      1023,
+      348
+     ],
+     "cellsEqualButForALevel": false,
+     "pxOfTheWholeStillThatDiffer": 10295,
+     "mostLevelsApart": 226,
+     "pxOfTheCellOverALevelApart": 9917,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-wide/sweep-wide-5-p1-v1-tell-4.png",
+      "out/work/bodies-q4/vane-cure1/cut-wide/sweep-wide-5-p1-v1-tell-4.png"
+     ]
+    },
+    {
+     "key": "p1-v1-strike-1",
+     "tick": 60756,
+     "keyFirstTick": 60755,
+     "ticksPassedForAFlash": 1,
+     "feetPx": [
+      960,
+      319.68
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "strike",
+     "cell": [
+      884,
+      164,
+      1068,
+      348
+     ],
+     "cellsEqualButForALevel": true,
+     "pxOfTheWholeStillThatDiffer": 69,
+     "mostLevelsApart": 1,
+     "pxOfTheCellOverALevelApart": 0,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-wide/sweep-wide-6-p1-v1-strike-1.png",
+      "out/work/bodies-q4/vane-cure1/cut-wide/sweep-wide-6-p1-v1-strike-1.png"
+     ]
+    }
+   ],
+   "sheets": [
+    {
+     "file": "Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, wide window at 100 percent - 1500x1018.jpg",
+     "bytes": 485968
+    },
+    {
+     "file": "Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, wide window at 300 percent - 3137x1688.jpg",
+     "bytes": 1438333
+    }
+   ]
+  },
+  "phoneUpright": {
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 96.442,
+   "zoom": 1,
+   "seed": 1,
+   "level": "LA1.10",
+   "drawing": "software (SwiftShader)",
+   "stills": [
+    {
+     "key": "p1-guard-1",
+     "tick": 60579,
+     "keyFirstTick": 60579,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      589.5,
+      845.02
+     ],
+     "pxPerL": 96.442,
+     "facing": -1,
+     "state": "approach",
+     "cell": [
+      491,
+      597,
+      694,
+      888
+     ],
+     "cellsEqualButForALevel": true,
+     "pxOfTheWholeStillThatDiffer": 61,
+     "mostLevelsApart": 1,
+     "pxOfTheCellOverALevelApart": 0,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-phoneUpright/sweep-phoneUpright-1-p1-guard-1.png",
+      "out/work/bodies-q4/vane-cure1/cut-phoneUpright/sweep-phoneUpright-1-p1-guard-1.png"
+     ]
+    },
+    {
+     "key": "p1-v1-tell-1",
+     "tick": 60593,
+     "keyFirstTick": 60593,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      589.5,
+      985.18
+     ],
+     "pxPerL": 96.442,
+     "facing": -1,
+     "state": "tell",
+     "cell": [
+      511,
+      710,
+      711,
+      1029
+     ],
+     "cellsEqualButForALevel": false,
+     "pxOfTheWholeStillThatDiffer": 25812,
+     "mostLevelsApart": 234,
+     "pxOfTheCellOverALevelApart": 24815,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-phoneUpright/sweep-phoneUpright-2-p1-v1-tell-1.png",
+      "out/work/bodies-q4/vane-cure1/cut-phoneUpright/sweep-phoneUpright-2-p1-v1-tell-1.png"
+     ]
+    },
+    {
+     "key": "p1-v1-tell-2",
+     "tick": 60614,
+     "keyFirstTick": 60613,
+     "ticksPassedForAFlash": 1,
+     "feetPx": [
+      589.5,
+      1120.2
+     ],
+     "pxPerL": 96.442,
+     "facing": -1,
+     "state": "tell",
+     "cell": [
+      493,
+      899,
+      783,
+      1164
+     ],
+     "cellsEqualButForALevel": false,
+     "pxOfTheWholeStillThatDiffer": 24436,
+     "mostLevelsApart": 235,
+     "pxOfTheCellOverALevelApart": 23553,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-phoneUpright/sweep-phoneUpright-3-p1-v1-tell-2.png",
+      "out/work/bodies-q4/vane-cure1/cut-phoneUpright/sweep-phoneUpright-3-p1-v1-tell-2.png"
+     ]
+    },
+    {
+     "key": "p1-v1-tell-3",
+     "tick": 60636,
+     "keyFirstTick": 60633,
+     "ticksPassedForAFlash": 3,
+     "feetPx": [
+      589.5,
+      1101.46
+     ],
+     "pxPerL": 96.442,
+     "facing": -1,
+     "state": "tell",
+     "cell": [
+      511,
+      856,
+      768,
+      1145
+     ],
+     "cellsEqualButForALevel": false,
+     "pxOfTheWholeStillThatDiffer": 25132,
+     "mostLevelsApart": 213,
+     "pxOfTheCellOverALevelApart": 24310,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-phoneUpright/sweep-phoneUpright-4-p1-v1-tell-3.png",
+      "out/work/bodies-q4/vane-cure1/cut-phoneUpright/sweep-phoneUpright-4-p1-v1-tell-3.png"
+     ]
+    },
+    {
+     "key": "p1-v1-tell-4",
+     "tick": 60653,
+     "keyFirstTick": 60653,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      589.5,
+      1098.07
+     ],
+     "pxPerL": 96.442,
+     "facing": -1,
+     "state": "tell",
+     "cell": [
+      495,
+      888,
+      800,
+      1141
+     ],
+     "cellsEqualButForALevel": false,
+     "pxOfTheWholeStillThatDiffer": 23790,
+     "mostLevelsApart": 230,
+     "pxOfTheCellOverALevelApart": 22922,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-phoneUpright/sweep-phoneUpright-5-p1-v1-tell-4.png",
+      "out/work/bodies-q4/vane-cure1/cut-phoneUpright/sweep-phoneUpright-5-p1-v1-tell-4.png"
+     ]
+    },
+    {
+     "key": "p1-v1-strike-1",
+     "tick": 60680,
+     "keyFirstTick": 60680,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      589.5,
+      1097.24
+     ],
+     "pxPerL": 96.442,
+     "facing": -1,
+     "state": "strike",
+     "cell": [
+      427,
+      863,
+      704,
+      1141
+     ],
+     "cellsEqualButForALevel": true,
+     "pxOfTheWholeStillThatDiffer": 75,
+     "mostLevelsApart": 1,
+     "pxOfTheCellOverALevelApart": 0,
+     "files": [
+      "out/work/bodies-q4/vane-cure1/asis-phoneUpright/sweep-phoneUpright-6-p1-v1-strike-1.png",
+      "out/work/bodies-q4/vane-cure1/cut-phoneUpright/sweep-phoneUpright-6-p1-v1-strike-1.png"
+     ]
+    }
+   ],
+   "sheets": [
+    {
+     "file": "Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, upright phone at 100 percent - 1618x1234.jpg",
+     "bytes": 658479
+    },
+    {
+     "file": "Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, upright phone at 300 percent - 4682x2288.jpg",
+     "bytes": 2482495
+    }
+   ]
+  }
+ }
+}

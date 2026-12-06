@@ -9,7 +9,7 @@
 import * as world from '../index';
 import * as bodies from '../bodies/index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
-import { behaviourAttackNumber, enemyAttackNumber, kitCardNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { behaviourAttackNumber, enemyAttackNumber, enemyCardNumber, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
 import type { BehaviourAttackCard, EnemyAttackCard } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
@@ -31,8 +31,18 @@ import { SWING_KIND, hookSwing } from './swing';
 import type { HookLook, SwingFacts } from './swing';
 import { RALLY_LOOK, rallyAura } from './banner';
 import { KEGS, KEG_KIND, KEG_LOOKS, kegBlastLife, kegPainter } from './kegs';
+import { DEAD_FUSE_CARD, DEAD_FUSE_KIND, DEAD_FUSE_LOOKS, deadFuseLife, deadFusePainter } from './deadfuse';
+import type { DeadFuseFacts } from './deadfuse';
+import { STRAY_KIND, STRAY_LOOKS, coinDropTicks, coinLifeTicks, strayPainter } from './strays';
+import { GREAT_KIND, GREAT_LOOKS, greatBurstLife, greatPainter } from './great';
+import type { GreatFacts } from './great';
+import type { StrayFacts } from './strays';
 import type { KegFacts } from './kegs';
 import { shotPainter } from './shots';
+import { pyreRing } from './pyre';
+import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
+import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
+import { STONE_PART_SETTING, runeStone } from './stones';
 import { unbrokenWave } from './unbroken';
 import { shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
@@ -252,6 +262,14 @@ export function shapeFacts(): ShapeFacts {
  * The painters of the knight's weapons for the scene's kind `shape` (kit/REQUESTS.md R24), a line a weapon:
  * look = the weapon's id of the data, in every form.
  */
+/**
+ * THE LOOKS THAT WAIT ON THE LEAD'S LOOK: built and tested (their lines stand in `weaponLines`, their tests run
+ * on them, the dev page draws them for a sheet), and NOT handed to the game's register, by the lead's words of
+ * Dec 6, 2026: 2:27 AM MT, the Pyre Nova, "No hand-in before a look of mine at the sheets"; 3:29 AM MT, "A thing
+ * I said waits on a look of mine does not ride before that look". A name leaves this list when the lead has
+ * looked; until then the game draws that look as it did before the painter was written.
+ */
+export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova'];
 export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
@@ -267,6 +285,10 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     censer: (s) => censerSmoke(book, s, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber('weapon_ground_alpha_max')),
     curse: (s) => curseVine(book, s, settingNumber(CURSE_PART_SETTING)),
     unbrokenWave: (s) => unbrokenWave(book, s, settingNumber(BULWARK_PART_SETTING), proseNumber('w_bulwark_wave_from_L')),
+    pyre: (s) => pyreRing(book, s, trailBandL(), settingNumber(FIREBALL_PART_SETTING)),
+    stone: () => runeStone(book, settingNumber(STONE_PART_SETTING), ticksOf(1)),
+    hatchet: () => cinderHatchet(book, settingNumber(HATCHET_PART_SETTING), ticksOf(1), settingNumber('w_hatchets_speed_L_s') / ticksOf(1)),
+    glaive: () => rimeGlaive(book, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL()),
   }, effects, shapeFacts());
 }
 
@@ -402,6 +424,65 @@ export function kegBlastLifeTicks(): number {
   return kegBlastLife(kegFacts().strikeTicks);
 }
 
+/**
+ * What the Dead Fuse's pop needs of the game's numbers (deadfuse.ts, DeadFuseFacts), each read by name from the card
+ * (game-plan/ENEMIES-behaviours.md l.305, Strike, and l.307, Recovery: "0.35 s visual only").
+ */
+export function deadFuseFacts(): DeadFuseFacts {
+  return {
+    strikeTicks: Math.max(1, ticksOf(behaviourAttackNumber(DEAD_FUSE_CARD as BehaviourAttackCard, 'strike_s'))),
+    recoverTicks: Math.max(1, ticksOf(enemyCardNumber(DEAD_FUSE_CARD, 'Recovery', 'time_s'))),
+  };
+}
+
+/** The ticks the scene lists a Dead Fuse's pop for, on both of its looks (their `t` is the share of them that is spent, counted from the tick the pop goes off). */
+export function deadFuseLifeTicks(): number {
+  return deadFuseLife(deadFuseFacts());
+}
+
+/**
+ * What the Great Barrel's painters need of the game's numbers (great.ts, GreatFacts), each read by name: the plan's
+ * shadow of a shot; the ticks of the Great Barrel's strike (game-plan/ENEMIES-bosses.md l.411, Card Bo4 Strike).
+ */
+export function greatFacts(): GreatFacts {
+  return { shadowAlpha: settingNumber('shot_shadow_alpha'), strikeTicks: Math.max(1, ticksOf(kitCardDurationS('Bo4', 'Strike'))) };
+}
+
+/** The ticks the scene lists the Great Barrel's burst for (the look `great_burst`; its `t` is the share of them that is spent). */
+export function greatBurstLifeTicks(): number {
+  return greatBurstLife(greatFacts().strikeTicks);
+}
+
+/**
+ * What the leg of the Runner's knives reads by name: how many knives a flick throws (kit card R2, Tell, count), the
+ * height a shot flies at (the data's `shot_flight_height_L`).
+ */
+export function strayFacts(): StrayFacts {
+  return { knives: kitNumber('R2', 'Tell', 'count'), flightL: settingNumber('shot_flight_height_L') };
+}
+
+/**
+ * The ticks the scene lists the leg of the Runner's knives for, the last ticks of the tell (the look `flick_leg`;
+ * its `t` is the share of them that is spent, 1 on the release tick): the Strike time of kit card R2 (the lead's
+ * ruling of Dec 5, 2026, 3:14 PM MT: "the legs length is the cards Strike time, 15 ticks").
+ */
+export function flickLegTicks(): number {
+  return Math.max(1, ticksOf(kitCardDurationS('R2', 'Strike')));
+}
+
+/** The ticks of a Camp Looter's Sprint burst (the data's `plunderer_burst_s`). */
+const looterBurstTicks = (): number => ticksOf(settingNumber('plunderer_burst_s'));
+
+/** The ticks of a Sprint burst (0 its first) on which the scene drops a stray coin (the look `coin_stray`). */
+export function strayCoinDropTicks(): number[] {
+  return coinDropTicks(looterBurstTicks());
+}
+
+/** The ticks the scene lists a stray coin for (its `t` is the share of them that is spent). */
+export function strayCoinLifeTicks(): number {
+  return coinLifeTicks(looterBurstTicks());
+}
+
 /** What the sheets give (src/world/index.ts): read where it stands, so this file builds before and after. */
 interface Sheets {
   paint?(pack: string, kind: WorldKind, look: string, form: string, painter: WorldPainter): void;
@@ -430,7 +511,8 @@ export function installEffects(register: Sheets = world as Sheets): number {
   paint(PACK, 'spark', SMITE, any, smiteSpark(frameInfo, effects, paintedForL()));
   // The knight's weapons, each on the shapes the rules lay for it (R24): in every form.
   // and what his mutations leave on the ground and in the air (kit/03-METHOD.md l.103), on their shapes.
-  const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)];
+  // A look that waits on the lead's look is not handed over (WAITS_ON_A_LOOK).
+  const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
   for (const l of lines) paint(PACK, 'shape', l.look, any, l.painter);
   // The scene's line from the knight to each hit stood "for every weapon's swing, shot and area, which the
   // frozen contract gives the scene no way to see" (src/scenes/level/STAND-INS.md l.25). The scene sees them
@@ -446,6 +528,22 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and lays nothing, and the rules' own ring and lane stand as the scene draws them. The blast alone reads the
   // player's Effect brightness (kegs.ts, PICK K10); every keg reads the word of `flashing` off the sink itself.
   for (const look of KEG_LOOKS) paint(PACK, KEG_KIND, look, any, kegPainter(look, frameInfo, kegFacts, false, effects) as WorldPainter);
+  // The Dead Fuse's pop (deadfuse.ts; the lead's ruling of Dec 6, 2026, 5:39 AM MT: the flash and the grit under the
+  // bodies' feet, the puffs over the bodies). The two looks are the scene's when it lists them (kit/REQUESTS.md): on a
+  // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares, as the
+  // kegs' lines are and for the same reason: the grit is the shared pack's, and where a land's pack holds no puff
+  // (lands 2 to 8 on this main) the smoke's painter lays nothing and the flash and the grit stand alone.
+  for (const look of DEAD_FUSE_LOOKS) paint(PACK, DEAD_FUSE_KIND, look, any, deadFusePainter(look, frameInfo, deadFuseFacts, effects) as WorldPainter);
+  // The Camp Looter's stray coins and the leg of the Runner's knives from the hand to the root (strays.ts; the
+  // lead's rulings of Dec 5, 2026, 3:14 PM and 3:36 PM MT). The two looks are the scene's from its T50 on: on a
+  // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares: the
+  // coin is the code's own paint, the knife the shared pack's own (fx-knife) and, where a pack holds none, its quarrel.
+  for (const look of STRAY_LOOKS) paint(PACK, STRAY_KIND, look, any, strayPainter(look, frameInfo, strayFacts) as WorldPainter);
+  // The Great Barrel standing on its spot and its burst (great.ts; the lead's rulings of Dec 5, 2026, 4:07 PM MT).
+  // The two looks are the scene's when it lists them (kit/REQUESTS.md): on a tree before it no item carries them
+  // and the lines answer nothing. Named for the pack every land shares, as the kegs' lines are and for the same
+  // reason; where a land's pack holds no puff the burst lays nothing, where it holds no barrel the keg stands in.
+  for (const look of GREAT_LOOKS) paint(PACK, GREAT_KIND, look, any, greatPainter(look, frameInfo, greatFacts, effects) as WorldPainter);
   // The three marks of a body the scene laid by its own code (R62). The kind is a word of the contract from
   // SCENE 29 on; on a tree before it no item of the kind is listed and the lines answer nothing.
   for (const look of STATUS_LOOKS) paint(PACK, STATUS_KIND as WorldKind, look, any, statusPainter(look, frameInfo));
@@ -464,7 +562,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
 }
 
 export { PART };

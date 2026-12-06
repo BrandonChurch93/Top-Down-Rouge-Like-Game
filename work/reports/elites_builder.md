@@ -2,6 +2,565 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 43 over the contract's hand-in 62420992: the head for the T52 cut (Dec 6, 2026, 7:58 AM MT)
+
+The contract builder named his head for the cut at 7:58 AM: origin agent/contract-t52 62420992ce1b7cccd53c4ffcb503878b03b1719c (2d41bd8e + a merge of the marks painter's 2b9ccc01: the KINDS row 'patch.cross', his two readers of the family, his patch.test.ts). Merged into agent/elites over 87923390 with no conflict; it touches no file of mine (src/world/marks/paint.ts, src/world/marks/dev/patch-cast.ts, tests/world/marks/footprints.test.ts, tests/world/marks/patch.test.ts). The head for the cut is this block's commit over that merge: it differs from the merge by this file alone.
+The measures on exactly that head (tsc, my folder at 0.75 and 1.00, the quick list, the build) are run after this commit, so they stand in my T52 CUT mail to the lead and in the next block above this one, not here.
+What the rev holds, what it moves and what it must land with: the block below (ELITES 43).
+
+## ELITES 43, the Hex-Cross Root Glyph prints 'patch.cross' (Dec 6, 2026, 7:56 AM MT), branch agent/elites, code rev 7dc866b96d64d08e9c7f1bfff4be42e3286e99ae; NOT YET A HAND-IN (waits on the contract builder's hand-in sha)
+
+Ordered by the contract builder's mail of 7:43 AM (the lead's yes of 7:41 AM): "the word on the Hex-Cross Root Glyph ALONE (src/sim/enemies/elites/play.ts l.1597, mark.kind 'patch.cross' in place of 'patch' where the patch is the Witch's own glyph and no rule; the Briar Snags and the Troll Bile Pools keep 'patch'), red first, over my hand-in's sha which I name to you when tsc is 0 on it." It closes my own finding of 2:39 AM (the mapper's row O1728: the glyph and the Wolf's snag both said 'patch' and were painted alike; ENEMIES-elites.md l.143 says "distinct crossed-X ... visually distinct from regular circular LA2 `Briar Snags`").
+
+THE COMMITS, in order, over e0362d54:
+- 9b5e46ff: merge of origin/main fe55e8f662cc799016622cd89effe24964f967b4 (round T51 landed). No conflict; no file of mine touched.
+- df240584: merge of origin/agent/contract-t52 2d41bd8e0e0c8d50ef1ec12f0b846e454df64e60 (the word 'patch.cross' in DANGER_MARK_KINDS, markFamilyOf). No conflict. Built on before the contract builder named his hand-in, so that the work was ready for the cut; his hand-in's sha is merged over this when he names it.
+- 650071e7, RED: tests/sim/enemies/elites/glyph-word.test.ts (new, 8 tests) and one expectation of tests/sim/enemies/elites/patches.test.ts (proveSlow takes the word its patch prints: the snag 'patch', the glyph 'patch.cross'). MEASURED red on this commit: 5 failed, 21 passed of the two files (4 of the new file, 1 of patches), each by "expected 'patch' to be 'patch.cross'".
+- 7dc866b9, the code: src/sim/enemies/elites/cards.ts `Patch.word` (a word of the contract's danger marks, 'patch' or 'patch.cross'), given by `patchOf` to the Briar Snag as 'patch' and to the Hex-Cross Root Glyph as 'patch.cross'; src/sim/enemies/elites/play.ts `seedPatch` writes `patch.word` as the mark's kind. The Troll's pools (play.ts, 'patch') are not touched. Two lines of patches.test.ts hold the card's word.
+
+WHAT THE WORD MOVES AND WHAT IT DOES NOT: the mark's kind on the glyph's hazard, and so the hash of a ride that holds the glyph. Not moved: the circle (Hazard.shape and mark.shape), its tell and life, its cap, its site, its slow, its beat, own.patch, own.form. No place of src/sim/enemies/elites compares a mark's word with 'patch' (READ: rg over the folder; `h.own['patch']` is the hand's own bag), so no reader of mine needed markFamilyOf; the tests ask it.
+
+WHAT THE TESTS HOLD (glyph-word.test.ts): the glyph prints the word, plain and veteran, on a copy of the disc of the card's own width, from the tick its tell began, and slows as before; the word is a danger mark of the patch's family; the Wolf's snag and the Troll's pools keep 'patch'; across the 32 cards, plain and veteran, the word stands on no other hazard and every mark of the patch's family lies on a patch or a pool; the cards whose Strike says "crossed-X" in the data are this one alone.
+
+MEASURED alone on 7dc866b9, 7:48 to 7:54 AM:
+- tests/sim/enemies/elites at the data's field_zoom_start 0.75: 50 files, 2,550 passed, 0 failed, 1 skipped, 30 s; with the start laid 1.00 (overlay put back, tree clean): 50 files, 2,548 passed, 0 failed, 1 skipped, 28 s.
+- the quick list: 244 files, 5,792 passed, 0 failed, 1 skipped, 256 s.
+- tests/sim/integration/stored-rides.test.ts: 1 file, 2 passed.
+- tsc --noEmit: exit 1 with ONE error, tests/world/marks/footprints.test.ts l.39 ('patch.cross' missing in KINDS), the contract builder's red by design, the marks painter's to cure. No error of a file of mine.
+NOT RUN: the build, the whole npm test, plan-values --check, the page check, any ride of land 2 on the real page, a still of the glyph.
+
+THE RIDES: the ten stored and judged rides (replays/ 4, judged/ 6) are all of LA1.1 and hold no Witch (READ by their names; the Elder Briar Witch is land 2's second named elite). STATED, not measured on this head: a ride that holds the glyph changes its hash from the first checkpoint after the glyph is laid, with the same steps and the same end, as ELITES 42's word did.
+WHAT IT MUST LAND WITH (READ on this tree): the painter's reader src/world/marks/paint.ts l.679 asks `it.mark === PATCH.word` and the scene's src/scenes/level/model.ts l.4818 asks `m.kind === MARK_PATCH`; until both ask the family, a glyph that says 'patch.cross' is not read as a patch by either. So this rev lands only with the contract's hand-in, the marks painter's reader and the scene builder's reader.
+PICKS: none new (the word is ruled). 83 lines of the folder say PICK, as at the T51 hand-in (cards.ts 24, play.ts 57, reads.ts 1, way.ts 1). MANIFEST not moved. Disk 5.7 GB free.
+
+## T51's second and third heads, my folder's tests on them: green (Dec 6, 2026, 6:14 AM MT); no code of mine changed, no rev
+
+Asked by the lead at 6:06 AM (second head) and 6:07 AM (third head: stop, begin again). Each head laid detached in my own clone, then my branch laid back; each run alone. My folder's files on both heads are those of 59e286af (git diff, 0 lines).
+
+THIRD HEAD origin trial/t51c ebe45feb9a429af5d879d4f8982cd0c675acf792, tree d01f2a86cc81c353ff029bbb73a707a4fc19a144 (MEASURED by git rev-parse; two files differ from the second head, src/ui/binders/results.ts and tests/ui/binders/results-ring-rows.test.ts). MEASURED 6:08 to 6:14 AM:
+- tests/sim/enemies/elites at the data's field_zoom_start 0.75: 49 files, 2,542 passed, 0 failed, 1 skipped, 29 s.
+- the same with the start laid 1.00 over src/data/settings.json (committed nowhere, put back, tree clean): 49 files, 2,540 passed, 0 failed, 1 skipped, 28 s.
+- the quick list (as on the first head): 236 files, 5,722 passed, 0 failed, 1 skipped, 271 s under a limit of 295 s of my own shell.
+
+SECOND HEAD origin trial/t51b f009e439cdb2571cb7eb4a32e594b95fdc5c91ea, tree fdac4e90e8b1ab469b68b13f68a6e339fa6c15d2. MEASURED 6:06 to 6:07 AM: the folder 2,542 passed, 0 failed, 1 skipped at 0.75 and 2,540 passed, 0 failed, 1 skipped at 1.00. Its quick list was stopped unfinished at 6:08 AM by the lead's word and is thrown away.
+
+NOT RUN on either head: tsc, the build, the whole npm test, the stored rides, plan-values --check. Disk 5.7 GB free after.
+
+## The Chime Caller's thread: where the two places are read, mailed to the effects painter (Dec 6, 2026, 5:08 AM MT); no code changed, no new field of the contract needed
+
+By the lead's ruling of 5:06 AM (ENEMIES-elites.md l.541 is the effects painter's row, Phase 3 look list; I change nothing). Mailed to /root/effects_painter, low, 5:08 AM:
+- the staff is a body of state.enemies with form 'part' (contract 3A3), owner 'enemies', body 'enemy_la8_chime_caller', `parent` the Caller's id, `pos` the staff's foot; made by src/sim/enemies/elites/play.ts plant() on the tell's first tick and never moved.
+- the Caller is the Enemy whose id is that `parent` (form 'namedElite'), her `pos` her place.
+- the staff leaves by Host.escape at the card's recovery or at her death; broken, the Caller sends enemyBeat 'staffBroken'.
+- READ on the trial's head 586bae19: the scene reads Enemy.parent already (src/scenes/level/model.ts l.3103, bodies.ts l.523).
+- MEASURED by a scratch probe on one kept ride (LA8.2, ipad, step 5699): part id 287, parent 283, the two 1.80 L apart, targetable true in the tell. She is the one card of mine with a `prop` (cards.ts, one line).
+NOT RUN: any test for this block.
+
+## T51's first head, my folder's tests on it: green (Dec 6, 2026, 5:04 AM MT); no code of mine changed, no rev
+
+Asked by the lead at 4:58 AM. Head origin trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d, tree c01620155e5d6e0cff38b903f608abf34ac85bcb (MEASURED by git rev-parse), laid detached in my own clone (no new clone), then my branch laid back. My T51 hand-in 59e286af is an ancestor of it and my folder's files on it are those of 59e286af (git diff, 0 lines). Each run alone, 4:58 to 5:04 AM.
+
+MEASURED:
+- tests/sim/enemies/elites at the data's field_zoom_start 0.75: 49 files, 2,542 passed, 0 failed, 1 skipped, 28 s.
+- the same with the start laid 1.00 over src/data/settings.json (raw and value, committed nowhere, put back, tree clean): 49 files, 2,540 passed, 0 failed, 1 skipped, 26 s.
+- the quick list (tests/sim/enemies, tests/sim/contract, tests/sim/rider/walls-clip.test.ts, tests/sim/boss/elites-t0.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts): 236 files, 5,722 passed, 0 failed, 1 skipped, 255 s under a limit of 290 s of my own shell.
+NOT RUN: tsc, the build, the whole npm test, the stored rides, plan-values --check. Disk 5.7 GB free after.
+
+Passed on to the lead with my pick (the effects painter's row, Phase 3 look list): the thread from the Chime-Staff to the Caller of ENEMIES-elites.md l.541 is seen nowhere in land 8's stills and the marks painter says it is not his (his mail of 4:36 AM).
+
+## The elites of land 8 looked at in the four windows; lands 1 to 8 done (Dec 6, 2026, 4:22 AM MT), branch agent/elites, rides on the tree of 22781b29bd5a49e42a914bab4e386a8524e309c8
+
+By the lead's yes of 4:06 AM MT. Judicator of the Gate (LA8.1, ENEMIES-elites.md l.496) and Chime Caller (LA8.2, l.529), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides and stills ran 4:13 to 4:20 AM on the tree of 22781b29 (the T51 hand-in 59e286af and three report commits). No code of mine changed.
+
+MEASURED: 8 of 8 rides end clear; 32 of 32 stills PASS.
+MEASURED by my probe on the kept rides: the March's mark (LA8.1 ipad, step 5779) says 'lane' on a box 3.40 L by 1.15 L along one axis of the ground (l.508, FX6-3); the Halberd-Cross's four marks (LA8.1 wide, step 7551) say 'fissure' on boxes 2.60 L by 0.65 L pointing up, down, left and right from his boots (l.519); the Chime-Staff's shape (LA8.2 ipad, step 5699) is a sector of 2.60 L with a half angle of 120 degrees, so 240 degrees filled and 120 open (l.541).
+
+STATED (my probe's counts over the 8 rides, no test holds them):
+- hurting cards, 227 tells (Cardinal Bastion March 101, Judgement Halberd-Cross 33, Resonant Chime-Staff 93): on the step the tell begins the elite's middle is off the window 0 times, under the top strip 0, his top under the strip 0. Least view at a tell 0.781.
+- Harmonic Cadence (hurts nothing, l.552 "No red danger mark"), 105 tells: middle off the window 8, middle under the strip 8, top under the strip 16 (the sideways phone holds 6, 3 and 8 of them). No fault of a rule by the lead's yes on ENEMIES-behaviours.md l.37.
+
+SEEN (the sheet out/work/elites-lands/la8/elites-la8-sheet.jpg, 1950 by 3316, read in four parts):
+- Cardinal Bastion March: one broad lane straight up, down or sideways with the band way's cross line.
+- Judgement Halberd-Cross: four arms as a cross about him, the four corners between them clear, each arm with lines across it.
+- Resonant Chime-Staff: a filled round about the planted staff with an open wedge; the staff stands as a small grey body with its own bar. On one live still (upright phone, step 5640) no mark is left and the staff is struck: the rider broke it in the tell and the arc is gone, the card's first outcome (l.543).
+- Harmonic Cadence: a round of broken pale dashes about her, no red.
+- Both elites are the grey stand-in body with the gold ring, flag and bar.
+- 7 of the 32 stills carry my sheet's flag (the elite's middle past the window's edge or under the strip on the still's step): three of the March (one tell still 28 steps in, wide, under the strip; two live), four of the Cadence. As in land 7 the count holds him inside on the step each hurting tell began.
+
+READINGS FOR THE MARKS PAINTER (his row, one low line mailed): the Cadence's aura is a round of dashes where l.552 says "octagonal broken bone-gold aura"; the Halberd-Cross's arms carry lines across them where l.519 says "lengthwise faults race outward" (land 4's reading of the Fissure again); no thread from the staff to the Caller is seen where l.541 names "a thin neutral bone-gold harmonic thread" (I did not look for which seat's row that is).
+
+THE ROW, WHOLE: lands 1 to 8, the sixteen named elites, each ridden in the four windows and looked at (land 1 with the bot `none`, lands 2 to 8 with the kept-alive rider; one seed). Lands 2 to 8: no fault of a rule of mine seen. Land 1 (the block of 12:55 AM below): its fault 1, the strip over an elite in his tell or strike, went to the strip's owner by the lead's answer of 12:49 AM. What stands for a look of the lead: land 3's Toll "most times seems to do nothing" (ruled, Phase 3 look list); land 7's Huntsman and land 8's Judicator are carried past the window's edge or under the strip within half a second of a tell that began in sight, the same kind of sight as land 1's fault 1.
+NOT RUN: any test for this block. Disk: 6.0 GB free.
+
+## The elites of land 7 looked at in the four windows; the Huntsman's chevrons seen (Dec 6, 2026, 4:14 AM MT), branch agent/elites, rides on the tree of 0a3cf0c08a514d992b6a9cd42fc30205ba47fe68
+
+By the lead's yes of 4:06 AM MT ("lands 7 and 8 the same way, reports only, no code"). Huntsman of the Glade (LA7.1, ENEMIES-elites.md l.428) and Armillary Countess (LA7.2, l.461), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides and stills ran 4:05 to 4:12 AM on the tree of 0a3cf0c0 (the T51 hand-in 59e286af and two report commits). No code of mine changed.
+
+MEASURED: 8 of 8 rides end clear; 32 of 32 stills PASS (the first tell, 28 steps in, and the first live tick of each of the four cards per window).
+MEASURED by my probe on the kept rides: the Glamour Spear-Vault's mark (LA7.1 wide, step 5850) says kind 'chevrons' on a box 4.20 L long and 0.60 L wide (l.440); the Ring-Volley's four marks (LA7.2 ipad, step 5742) are 'boltLine' capsules of r 0.11 L (l.486, "0.22 L Hit disks").
+
+STATED (my probe's counts over the 8 rides, no test holds them): 440 hurting tells (Glamour Spear-Vault 138, Chain-Snare Orbit 80, Fairy Ring Snare 99, Armillary Ring-Volley 123): at the step the tell begins the elite's middle is off the window 0 times, under the top strip 0, his top under the strip 0. Least view at a tell 0.778.
+
+SEEN (the sheet out/work/elites-lands/la7/elites-la7-sheet.jpg, 1950 by 3316, read in four parts):
+- Glamour Spear-Vault: the lane from his boots with two arrowheads along it, pointing away from him, in all four windows: way A as ordered at 3:04 AM, seen in the game for the first time. At the live tick the lane is filled and he is in it.
+- Chain-Snare Orbit: a ring band about him with the middle clear, tell and live.
+- Fairy Ring Snare: a round mark with a smaller filled round inside it and three broken circles in it at the tell; at the live tick the whole round is filled and the Redcaps stand where the circles were.
+- Armillary Ring-Volley: bands to both sides of an open way toward the rider; at the release four darts leave her.
+- Both elites are the grey stand-in body with the gold ring, flag and bar.
+- 8 of the 32 stills carry my sheet's flag that the elite's middle is past the window's edge or under the strip ON THE STILL'S STEP: 6 of the Spear-Vault's 8 (two tell stills, 28 steps after the tell began, on the two phones; four live stills), one live still each of the Snare and the Volley. On each the mark is in the window and the edge marker stands where the window cuts him. The count above holds him inside the window on the step each tell BEGAN. He begins in sight and the rider's ride carries the window off him within half a second: no fault of a rule as I read ENEMIES-behaviours.md l.37, and the land where it is seen most.
+
+READINGS FOR THE MARKS PAINTER (his row, land 5's again, no new line mailed): the Ring-Volley's Bolt lines are bands far wider than the 0.22 L shape, so the two lines of a pair run into one band and the open way of l.484 ("44-degree open central archway") looks narrower than it is; the shots are darts where l.486 says disks.
+
+NO FAULT OF A RULE OF MINE seen in land 7. NOT RUN: any test for this block; land 8 (next). Disk: 6.1 GB free.
+
+## The elites of land 6 looked at in the four windows (Dec 6, 2026, 4:05 AM MT), branch agent/elites, rides on the T51 hand-in's tree 59e286afc10da3949532a037ff998bb0f8116afe
+
+The row I named, its last land of the six: Dread Champion (LA6.1, ENEMIES-elites.md l.362) and Brimstone Warlock (LA6.2, l.394), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides and their stills ran 3:57 to 4:03 AM on the tree of 67f0a92e (the hand-in 59e286af and one report commit: ELITES 42's code over main 06f459f6). No code of mine changed for this block.
+
+MEASURED: 8 of 8 rides end clear; 32 of 32 stills PASS (the first tell and the first live tick of each of the four cards per window).
+
+STATED (my probe's counts over the 8 rides, no test holds them):
+- hurting cards, 379 tells (Twin-Blade Rush 127, X-Cleave Finish 74, Tri-Orb Barrage 178): the elite's middle off the window 0, under the top strip 0, his top under the strip 0. Least view at a tell 0.778.
+- Cinder Muster (hurts nothing, l.416 "No red danger mark"), 85 tells: middle off the window 1, middle under the strip 7, top under the strip 12 (the sideways phone holds 5 and 6 of them). No fault of a rule by the lead's yes on ENEMIES-behaviours.md l.37.
+- one live still of X-Cleave Finish (wide, step 7048) shows him at the window's lower edge; its tell began in the window.
+
+SEEN (the sheet out/work/elites-lands/la6/elites-la6-sheet.jpg, 1950 by 3316, read in four parts):
+- Twin-Blade Rush: one lane from his boots with the cross line of the band way (the card is FX6-3, so 'lane', not chevrons); at the live tick he stands in it.
+- X-Cleave Finish: two cones to his left front and right front with a narrow notch between them before his nose, the ground behind him clear (wide, step 7018 shows both whole), as l.384 words it.
+- Tri-Orb Barrage: one band from her toward the rider at each tell; at the release one dart leaves her along it.
+- Cinder Muster: two or three broken grey circles beside her, no red; the Thralls stand there after.
+- Both elites are the grey stand-in body with the gold ring, flag and bar.
+
+READINGS FOR THE MARKS PAINTER (his row, the same two as land 5, no new line mailed): the Bolt line of the Tri-Orb Barrage is a band far wider than the rule's shape (MEASURED by my probe, LA6.2 ipad step 5580: a capsule of r 0.12 L, the 0.24 L disk of l.407); the orb is a dart where l.407 says "0.24 L Hit disk".
+
+NO FAULT OF A RULE OF MINE in lands 1 to 6 as looked at; the row I named is done. Lands 7 and 8 are not ridden.
+NOT RUN: any test for this block. Disk: 6.1 GB free.
+
+## The elites of land 5 looked at in the four windows (Dec 6, 2026, 3:57 AM MT), branch agent/elites, rides on code rev 61c04c81deed928a17e2169db0e49f372b8eedfb
+
+The row I named: Frost Giant Jarl (LA5.1, ENEMIES-elites.md l.296) and Blizzard Caller (LA5.2, l.328), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides ran 3:26 to 3:33 AM on a65cf3c2 (ELITES 42, before the merge of main 06f459f6); the stills were painted from those rides. No code of mine changed for this block.
+
+MEASURED: 8 of 8 rides end clear; 30 of 30 stills PASS (the first tell and the first live tick of each card per window; Frost-Wake Drag was not played in the sideways phone's rides, so it has 6 stills, the other three cards 8 each). One more still made after the merge, on 59e286af: LA5.1 wide step 6000 (the Jarl's splinters told).
+
+STATED (my probe's counts over the 8 rides, no test holds them):
+- hurting cards, 155 tells (Glacial Cleave 91, Frost-Wake Drag 17, Crystal Hail Fan 47): the elite's middle off the window 0, under the top strip 0, his top under the strip 0. Least view at a tell 0.778.
+- Drift Summon (hurts nothing, l.350 "No red danger mark"), 76 tells: middle off the window 2, middle under the strip 5, top under the strip 7 (the sideways phone holds 4 and 5 of them). By the lead's yes on ENEMIES-behaviours.md l.37 a card that hurts nothing begins wherever she stands: no fault of a rule.
+- one live still of the fan (upright phone, step 6465) shows her at the window's edge; its tell began in the window.
+
+SEEN (the sheet out/work/elites-lands/la5/elites-la5-sheet.jpg, 1950 by 3316, read in four parts, and two stills at full size):
+- Glacial Cleave: a filled middle and a ring about it at the tell, on the spot ahead of his boots; the ring band at the live tick. One live still (wide, step 5913) stands under the level-up hand, which was open on that step.
+- The Jarl's splinters (wide, step 6000): three bands from him, the middle one at the rider, the others to its sides.
+- Frost-Wake Drag: a cone before him, tell and live.
+- Crystal Hail Fan: five bands over a half circle, the middle one toward the rider; at the release five darts leave her.
+- Drift Summon: three broken grey circles beside her, no red; the Draugr stand there after.
+- Both elites are the grey stand-in body with the gold ring, flag and bar; the Draugr are grey stand-ins too.
+
+MEASURED, the rule's shape of a Bolt line (my scratch probe plays the kept ride to the step and prints the elite's hazards): the fan's five marks (LA5.2 ipad, step 5725) and the Jarl's three (LA5.1 wide, step 6000) are 'boltLine' capsules of r 0.09 L, 5.2 L and 2.3 L long, as the cards give (l.339 "each 5.20 L long", l.341 "0.18 L diameter", l.309 "3 narrow 2.30 L ... lines").
+
+READINGS FOR THE MARKS PAINTER (his row, mailed in one line, no fault of a rule):
+- (a) a Bolt line's tell is painted as a band about 1 L wide (by my reading of the stills against the window's L) where the rule's shape is 0.18 L wide; l.309 says "narrow", l.339 "Bolt lines". The fan's five bands meet near her and the wedges between them look narrower than they are. His numbers.ts names the Bolt's track as not wired yet.
+- (b) the Jarl's splinters are plain bands; l.309 says "double-notched crimson frost-ray lines ... distinct from regular Shatter Shards narrow Bolt lines".
+- (c) the fan's shots are darts; l.341 says "crystal shard disks".
+
+NOT RUN: any test for this block; land 6.
+Disk: 6.1 GB free.
+
+## T51 HAND-IN: ELITES 42 over the landed main 06f459f6; ELITES 41 moves one judged ride (Dec 6, 2026, 3:53 AM MT), branch agent/elites, merge 2eb0b60edc1f82a66de697b9208105d423cae4d7
+
+The lead's landing mail of 3:29 AM MT and the ruling of 3:31 AM ("your own folders, the quick list, tsc and the build MEASURED on the merge of main 06f459f6, and name the whole run NOT RUN"). The merge 2eb0b60e has the parents a65cf3c2 (ELITES 42) and 06f459f6 (main, T50 landed); no conflict; the tree differs from main's in my folder, my tests and this file alone (READ: git diff --stat origin/main HEAD, 9 paths). src/data/MANIFEST.json not moved.
+
+MEASURED on 2eb0b60e, nothing else running on my machine, by my clock:
+- my folder, tests/sim/enemies/elites, start 0.75 by the data: 49 files, 2,542 passed, 1 skipped, 0 failed (3:34:02 to 3:34:30 AM).
+- my folder at start 1.00 (overlay on src/data/settings.json, committed nowhere, put back): 49 files, 2,540 passed, 1 skipped, 0 failed (to 3:35:01 AM).
+- the quick list: 227 files, 5,664 passed, 1 skipped, 0 failed, 183 s (3:35:05 to 3:38:09 AM).
+- tsc --noEmit: exit 0 (3:38:13 to 3:38:26 AM).
+- npm run build (niced): exit 0 (3:38:31 to 3:38:56 AM).
+- tests/sim/integration/stored-rides.test.ts: 1 file, 2 passed (on this tree it plays the shortest stored ride; it does not skip any more).
+- NOT RUN: the whole npm test (the 3:31 AM ruling), plan-values --check, the page check, the gate, judged --check, tests/capture.
+Disk: 6.1 GB free.
+
+A STORED RIDE MOVES, AND MY WORD OF 3:26 AM WAS WRONG. In the ELITES 42 mail I wrote "none of the ten moves, READ not MEASURED". On the merged tree the ten are of this tree's data set (main made them anew for T50), so I played all ten with tools/replay.mjs (3:40:39 to 3:48:20 AM, one at a time):
+- 9 of 10 PASS at every checkpoint and the end: replays/ all four; judged/ 20261202 in the four windows; judged/ 20261203 wide.
+- 1 FAIL: judged/la1-1-none-seed-20261203-phone-upright.json, checkpoint 31 of 124 (step 9722, world tick 9542): recorded 7f2a10e0176d2986, played 2e72ecfc1e093bb5. The play has the same 38,886 steps and the same end (clear at tick 37995, gold 1158, level 31, kills 6251); the tool prints the end hash 66cfa7a721cd5f58, which is the file's last checkpoint.
+- WHICH REV: not the three rushes. MEASURED, the same ride played on this tree with my folder's files laid as another rev holds them, then put back: main's files (ELITES 40) PASS 124 of 124; ELITES 41's code (0b587f56) FAIL at the same checkpoint with the same two hashes. So it is ELITES 41, the lead's ruling of 11:20 PM Dec 5 ("rider.dir alone, the way he last rode"), already taken for T51.
+- WHY, by reading (not measured to the field): `lockOn` (play.ts) writes the rider's way into every card's lock, and the lock is kept in the elite's bag (`e.ai.elite.lock`), which the hash reads. For a rider who stands the way was (facing, 0) and is now rider.dir. On LA1.1 no card reads that way (only the Mire Grasp's clamp does, land 3), so the play is the same and the state's words differ while such a lock is held. That fits the equal end; I did not print the two states side by side.
+- WHAT IT MEANS: the ride was recorded on b3531f06 (its buildCommit), before ELITES 41. A cut with ELITES 41 in it needs that one judged ride made anew, as the six were for T49 and T50. A ride of land 2 or land 7 moves by ELITES 42 as said in the block below.
+
+LAND 5: ridden in the four windows at 3:26 to 3:33 AM on a65cf3c2 (before the merge): 8 rides clear, 30 of 30 stills PASS. The sheet is not made and not looked at yet.
+
+PICKS: 83 (play.ts 57, cards.ts 24, reads.ts 1, way.ts 1).
+
+## ELITES 42: the three rushes the plan gives FX6-2 print 'chevrons' (Dec 6, 2026, 3:26 AM MT), branch agent/elites, code rev 61c04c81deed928a17e2169db0e49f372b8eedfb
+
+The lead's order of 3:04 AM MT: "where the plan's line gives the card FX6-2 it prints 'chevrons' as the Houndmaster's lash does. ORDERED: red first by the line of tests/sim/enemies/elites/lane-chevrons.test.ts that moves with them, the three cards, one sha for the round after tonight's". Built on ELITES 41 (4aaf6b36) and the three report commits over it; origin/main 054cb0ea is in this head; src/data/MANIFEST.json not moved.
+
+WHAT CHANGED
+- The three: ENEMIES-elites.md l.109 Triple Briar Lunge, Alpha Dire Wolf (each of his three lunges); l.115 the veteran's Fourth Snapping Lunge of the same card; l.440 Glamour Spear-Vault, Huntsman of the Glade. Each prints `Hazard.mark.kind` 'chevrons' where it printed 'lane'. The shape (the card's rectangle, the contract's box), the tick it is told from, the hurt and every time are as they were.
+- HOW THE RULE KNOWS: a rush's mark carries `chevrons` (cards.ts, `Mark.chevrons`) when the line that gives it its lane names a code of the plan's way A; `printedOf` (play.ts) prints the word for it. The read is the new file src/sim/enemies/elites/way.ts, `eliteLaneChevrons(heading, field)`: the codes of the row of the plan's table of the two ways that names "travelling chevrons" (ENEMIES-behaviours.md l.48, "FX6-2/4"), looked for among the words of the card's Tell (the card's own lanes) or its Changes (the lane its veteran trim adds). No card's name and no number is typed in src/. PICK (one, new, in way.ts): no view of the data names a lane's FX code, so the code is found among the card's words, as the enemies' module finds a regular's (src/sim/enemies/bodies.ts, `laneWay`). To undo: return false.
+- WHY A NEW FILE: tests/sim/enemies/elites/reads.test.ts holds that reads.ts asks the views alone ("no card's words"). MEASURED: with the read in reads.ts that test went red (1 failed). I did not loosen it; the one read by words stands in its own file and says so.
+- Every other rush keeps 'lane': Acid Stampede (l.175, FX6-3), Obsidian Lance-Charge (l.241, FX6-3) and its veteran's Turnback Lance (l.247, "FX6-3 lane", read from its Changes), the rush of l.373 and the rush of l.508 (both FX6-3). The Houndmaster's lash and its Cross-Snap are untouched.
+
+RED FIRST: 30643a3014bc205f9e35f5d52c92911a747a64f5 (the test alone). MEASURED on it: tests/sim/enemies/elites/lane-chevrons.test.ts 4 failed, 6 passed; each of the four at "expected 'lane' to be 'chevrons'". On 61c04c81 the file is 10 passed.
+
+TESTS
+- lane-chevrons.test.ts, 5 new: the cards of way A, found by the code their Tell names, are the lash and the two rush cards the file names (a plan that gives another card the code turns it red); the Wolf below the veteran's level lays as many rushes as his Tell counts (the data's count of the mark) and each prints 'chevrons' on a box from the tick its tell began; the veteran lays one more and all print it; the Huntsman, plain and veteran, lays one, on the card's rectangle from his boots. The two older "no other card" tests now skip the three and hold 'lane' for every other rush.
+- lanes.test.ts moved with them: a rush of the two cards is expected to print the lash's word. MEASURED (the file as it stood at 30643a30 on the code of 61c04c81, 3:26 AM, then put back): 2 failed, 22 passed ("expected 'chevrons' to be 'lane'": Triple Briar Lunge, Glamour Spear-Vault), so that file was the second line that moves.
+
+MEASURED on 61c04c81 (nothing else running on my machine; times by my clock)
+- The folder, tests/sim/enemies/elites, start 0.75: 49 files, 2,542 passed, 1 skipped, 0 failed. At start 1.00 (an overlay on src/data/settings.json, committed nowhere, put back): 49 files, 2,540 passed, 1 skipped, 0 failed.
+- The quick list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock): 227 files, 5,664 passed, 1 skipped, 0 failed.
+- tsc --noEmit: exit 0.
+- NOT RUN: the whole npm test, npm run build (the lead's word of 1:37 AM; I run both alone if asked). Disk 6.2 GB free.
+
+DOES A STORED RIDE MOVE
+- The ten stored rides (replays/ 4, judged/ 6) are all LA1.1 (READ: each file's level). The Wolf is of land 2, the Huntsman of land 7: none of the ten holds either card. Played they were not: tests/sim/integration/stored-rides.test.ts SKIPS its play on this tree (the rides are of another data set; MEASURED with warlord-stored-rides beside it: 2 files, 5 passed, 1 skipped), so "none moves" is READ, not MEASURED.
+- A ride that holds the Wolf DOES move, by the word alone. MEASURED with my own kept ride of LA2.1 (wide, made on 0b587f56, 126 checkpoints) played on 61c04c81 by tools/replay.mjs: the first checkpoint that differs is 23 of 126 (step 6173); the play has the same 39,092 steps and the same end (clear at tick 38182, gold 1583, level 33, kills 5767). The word is in the state's hash; nothing else of the ride differs that the end shows. My kept ride of LA4.1 (no card of the three) plays equal at 127 of 127 checkpoints and the end. So: any ride of land 2 or land 7 stored or held by hash after this lands is made anew; none is stored today.
+
+SEEN, one still (wide, LA2.1, step 5812, the first lunge's tell, the same ride before and after): before, the lane with a line across it; after, the same lane with two arrowheads along it. The two pictures differ inside a box of 151 by 217 px about the lane and nowhere else.
+
+READERS OF THE WORD (READ on this tree, not mine): src/scenes/level/footprint.ts `CUT_BEHIND` lists 'chevrons' beside 'lane' and 'stampede' (the scene builder's 3:09 AM mail: on his branch since 1ea9539d; main 054cb0ea reads ['lane', 'stampede'] by his word, STATED). src/sim/enemies/formation.ts `downAxis` asks `mark.kind === 'lane'` (l.202); by my reading it is asked of no elite's lane, and I did not run it against one. src/world/marks/numbers.ts holds the painter's row for the word. I found no bot that reads it (rg over src and tools for `mark.kind`).
+
+PICKS: 83 (play.ts 57, cards.ts 24, reads.ts 1, way.ts 1), one more than ELITES 41.
+NOT DONE: lands 5 and 6 of the looking row (next); the whole run; a still of the Huntsman's lane (land 7 not ridden).
+
+## The elites of land 4 looked at in the four windows (Dec 6, 2026, 3:09 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
+
+The same row, the same way as lands 2 and 3 below. No code and no test changed. The sheet lies under out/work/elites-lands/la4/ on my machine (untracked): elites-la4-sheet.jpg (1.6 MB, 10 rows, four windows across).
+
+HOW (head 4aaf6b36 with this file over it, the trial's data, field_zoom_start 0.75):
+- Own rides of LA4.1 (Obsidian Scarab-Guard, slot 0) and LA4.2 (Sun-Priestess, slot 0; a Scarab-Guard comes second) in the four windows, four at a time; bot `none`, rider kept alive, seed 20261202. MEASURED: 8 rides, each ends `clear`, none thrown, none run twice.
+- Stills: MEASURED 40 asked, 40 PASS lines, 40 files, no FAIL line.
+- NOT RUN: npm test, the folder's tests, tsc, build. The start of 1.00 was not ridden for this land. Disk 6.2 GB free.
+
+THE VIEW AT THE CARDS (STATED): 0.778 to 0.85 at the first cards (steps 5551 to 7474); 1.00 at the second elite of LA4.2 (from step 25668).
+
+SEEN, in all four windows unless said:
+- Rim, pennant and bar as on lands 1 to 3; the Guard's gold bar at his side (his guard) in every still of him.
+- Obsidian Lance-Charge: the lane as a rose box with a line that crosses it and travels, deeper when live; he rides out of three of the four crops in his strike (3.80 L), in the window all the same.
+- Horn-Toss Fissure: a rose box with a crossing line, as the lane is; deeper when live.
+- Sand Ridges: dark grey broken brackets beside him for the tell, the grey ridge after it (the wide still at step 5873 shows none: that ridge was not laid).
+- Sunburst Split-Orb: one wide rose band from her to its end with a crossing line; when live a small dart with a pink edge and a shadow flies in it. The upright phone's stills (steps 5578, 5608) show the band whole with her just off the left edge and an arrow badge of the scene at the window's edge: she stood in the window when the tell began and the rider rode on.
+- Solar Standard: an off-white broken ring with dark edges about her, in tell and live; bodies in it flash.
+
+FAULTS AND READINGS BY OWNER
+- MINE, no fault of a rule seen. STATED: of 300 tells of the three cards that hurt (Obsidian Lance-Charge 99, Horn-Toss Fissure 53, Sunburst Split-Orb 148), 0 begin with the top of the body under the strip and 1 with her middle off the window: a Split-Orb's SECOND stage (upright phone, step 5643, the rider 7.56 L from her), whose two lines stand at the orb's stop 3.00 L from her and not at her (l.284); the rule asks the hurt shapes, and both were told. Of 140 tells that hurt nothing (Sand Ridges 94, Solar Standard 46): middle off the window 4 (Ridges 2, upright; Standard 2, iPad and sideways), middle under the strip 10 (Ridges 6, Standard 4). The pick of land 2 stands (the lead's yes, 2:39 AM).
+- THE STRIP (T51's row, nothing new): the wide still of Horn-Toss Fissure live (step 6061) has the Guard's head under the XP bar and the slots; the tell began clear of them and the view moved with the rider.
+- THE MARKS' PAINTER, readings for his look list, no round named: (a) the Fissure is painted as the lane is, with a line that CROSSES it; the card says "bright lengthwise fault races from brow to far tip" (l.252) against the Lance-Charge's "sweeping band races from horn tip to far rim" (l.241). (b) The Solar Standard's ring is the same off-white broken ring as the Toll's aura and the Wolf's howl; the card says "Broken warm bone-gold sunburst ring" (l.273). (c) The ridge's brackets are dark grey; the card says "neutral broken tan bracket" (l.243, l.254). (d) The orb in flight is the small dart of any shot; the card says a "single glowing crimson orb" (l.283).
+- Nothing new for the scene or the screens.
+
+## The elites of land 3 looked at in the four windows (Dec 6, 2026, 3:00 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
+
+The same row, the same way as land 2 below. No code and no test changed. The sheet lies under out/work/elites-lands/la3/ on my machine (untracked): elites-la3-sheet.jpg (1.8 MB, 11 rows, four windows across).
+
+HOW (head 4aaf6b36 with this file over it, the trial's data, field_zoom_start 0.75):
+- Own rides of LA3.1 (Bile-Belly Troll, slot 0) and LA3.2 (Coven Mire-Witch, slot 0) in the four windows; bot `none`, rider kept alive, seed 20261202. MEASURED: 8 rides, each ends `clear`, none thrown. ONE RIDE DIED THE FIRST TIME (LA3.1 ipad: no line written, no error, when eight rides ran at once on 8 GB); run again alone it ended clear. I call it my machine's memory, UNKNOWN beyond that; rides now go four at a time.
+- Stills: MEASURED 44 asked, 44 files written, no FAIL line.
+- NOT RUN: npm test, the folder's tests, tsc, build. The start of 1.00 was not ridden for this land.
+
+THE VIEW AT THE CARDS (STATED): 0.778 to 0.80 at the first cards (steps 5585 to 6094); 1.00 by the second elite of LA3.2 (step 24532).
+
+SEEN, in all four windows unless said:
+- Rim, pennant and bar as on lands 1 and 2.
+- Acid Stampede: the lane as a rose box, deeper when live; the acid pools as crimson striped discs with a pale draining line, rose in their tell, drawn under bodies and whole round the Troll where he lays one under himself.
+- Belly Belch: a wide crimson band round him with a clear middle, in tell and live.
+- Drowned Toll: the broken ring of the aura and two or three broken spots by her raft; the drowned rise at the strike.
+- Mire Grasp: two crimson discs that fill from the middle, laid ahead of the rider the way his picture faces (the cure of ELITES 41 is on this head).
+- The iPad still at step 6506 shows the level-up panel over the field: the ride's own level-up, no fault.
+
+FAULTS AND READINGS BY OWNER
+- MINE, no fault of a rule seen. STATED: of 171 tells of the three cards that hurt (Acid Stampede 72, Belly Belch 23, Mire Grasp 76), 0 begin with her or his middle off the window or the top of the body under the strip. Of 57 tells of Drowned Toll (hurts nothing): middle under the strip 4 (wide 2, sideways 2), none off the window; the lead's word of 2:39 AM holds it.
+- MINE, a reading, then probed (3:02 AM): the first Drowned Toll rallied no body in any of the four windows, the second one body in three of them (STATED, the places my probe wrote). A second probe of the wide ride of LA3.2 (scratch, committed nowhere; it ran beside land 4's rides) wrote, at each of her first 8 Tolls going live, every body inside the aura by body, gait of the roster, born of another or not, linked or not. STATED: bodies inside 4, 30, 35, 45, 46, 47, 49, 19; of them Mire Trolls (gait Slow) 2, 27, 32, 42, 39, 39, 39, 14; Bog Drowned that are her own children 2, 3, 3, 3, 5, 6, 4, 2; Marsh Leeches (gait Run) 0, 0, 0, 0, 0, 2, 5, 3; Bog Drowned of the level itself (gait Walk, born of no other) 0, 0, 0, 0, 2, 0, 1, 0, and each of those three was linked. No body that walks, is a regular and came of no other stood unlinked inside the aura at any of the 8. So the rule does what its lines say: the card tolls when "at least one unlinked mire regular is inside 3.00 L" (ENEMIES-elites.md l.206, any gait) and links "walking regulars" (l.206, l.209; gait Walk, cards.ts `WALKERS`), not "children" (l.42). WHAT A PLAYER MEETS ON LA3.2: the bell tolls and the aura stands about a crowd of Mire Trolls, and most times no pennant comes up, since a Mire Troll's gait is Slow. A reading of the plan for the lead, my pick: it stands as the plan words it; no rule changed.
+- THE MARKS' PAINTER, a reading for his look list: the aura of Drowned Toll is the same off-white broken ring as the Wolf's howl ring; the card says "broken bone-green aura circle" (l.207), the Wolf's "warm-ivory" (l.120).
+- Nothing new for the scene or the screens.
+
+## The elites of land 2 looked at in the four windows (Dec 6, 2026, 2:38 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
+
+The row I named at 2:12 AM MT: lands 2 to 6 the way land 1 was. No code and no test changed; nothing committed but this file. The sheet and the stills lie under out/work/elites-lands/la2/ on my machine (untracked): elites-la2-sheet.jpg (2.3 MB, 16 rows, four windows across) and la2-patch-crops.png.
+
+HOW (all on head 4aaf6b36, the trial's data, field_zoom_start 0.75; scratch tools under /tmp/el, committed nowhere):
+- Own rides of LA2.1 (Alpha Dire Wolf, slot 0) and LA2.2 (Elder Briar Witch, slot 0) in wide, ipad, phoneUpright, phoneSideways; bot `none`, rider kept alive, seed 20261202. MEASURED: 8 rides, each ends `clear`, none thrown. The rides were made twice; the replays of the two I compared (LA2.1 wide, LA2.2 ipad) are the same file byte for byte.
+- Stills by `npm run view` at each card's first tell (its middle), three steps past its first live tick, and for each first patch at its tell, live and 45 steps on: MEASURED 64 asked, 64 PASS. Three were taken at a time; none failed.
+- NOT RUN: npm test, the folder's tests, tsc, build (no file of the game changed). The view's start of 1.00 was not ridden for this land.
+
+THE VIEW AT THE CARDS (STATED, my probe): 0.778 to 0.789 at the first cards (steps 5552 to 5974, about 1:32 on the clock); 1.00 by the time the second elite of LA2.2 stands (slot 3, step 24385).
+
+SEEN, in all four windows unless said:
+- Rim whole and over the crowd; pennant on the elite; his bar far over his head on iPad and the phones (the scene's row of T51, nothing new).
+- Triple Briar Lunge: the lane as a rose box in its tell, deeper when live, from his body along the locked way.
+- Crossed Hex-Wands: two lines from left and right of her that cross; two bolts fly.
+- Pack Snarl: the broken ivory ring, whole on wide, iPad and upright; small white flags over the hasted bodies after the strike. On phoneSideways the wolf stood off the top of the window for this card (below).
+- Briar Ring Call: three spots on wide, two in the other three windows (the card: "1 to 3", clamped by sites 1.50 L from the rider); thralls rise.
+
+FAULTS AND READINGS BY OWNER
+- MINE, no fault of a rule seen. STATED (probe, whole rides): of 148 tells of the two cards that hurt (Lunge 68, Hex-Wands 80), 0 begin with the elite's middle off the window or the top of his body under the strip.
+- MINE, a reading with my pick: the cards that hurt nothing begin wherever he stands. STATED, of 146 such tells (Briar Snags 48, Pack Snarl 51, Briar Ring Call 47): his middle off the window 4 (Pack Snarl: iPad 1, upright 1, sideways 2); his middle under the strip 15 (Briar Snags 6 on sideways; Pack Snarl 4 iPad, 1 upright, 2 sideways; Ring Call 2 sideways). `shown` (play.ts) asks the shapes that hurt, as ENEMIES-behaviours.md l.37 words it ("the full hurt shape"; "No regular attack may start with its source off screen"). PICK: it stands; the strip going see-through over an elite in his tell (the lead's ruling of 12:57 AM, T51) answers the strip. To undo: hold a call until his body is whole on the window and below the strip.
+- THE MARKS' PAINTER and THE CONTRACT: the Briar Snags and the Hex-Cross Root Glyph are painted alike, a broken ring of three off-white pieces with a graphite edge: no amber, no crossed X (ENEMIES-elites.md l.111 "warned neutral amber root patch"; l.143 "distinct crossed-X neutral broken thorn-amber root glyph, visually distinct from regular circular LA2 Briar Snags"). READ: both carry the one word 'patch' (the lead's ruling of Dec 5, 7:52 AM), and src/scenes, src/world and src/contracts hold no word of the glyph, so the painter cannot tell them apart today. The spot of Briar Ring Call is a broken off-white ring too (0.35 L against 0.45 L).
+- THE PLAN'S, a reading: the wolf's Briar Snags lies under his own body and rim for its whole tell (0.90 L across under a body 0.86 L across, laid "at the final completed lunge stop", l.111); the first a player sees of it is when he steps off. SEEN in all four windows.
+- THE SCENE'S, readings: a patch is ground and lies under bodies; the Witch's glyph was hidden whole by a crowd on phoneUpright (steps 5734, 5776), and lay under the clock on wide (5687) and under the strip on phoneSideways (5645).
+- NOT A FAULT, READ: the Witch's tell is sent once a hazard (two on one step for the wands, two or three for the call), as play.ts says of its beats; src/sound/count.ts fires a cue that two signals of one moment name once.
+
+## ELITES 41, Mire Grasp reads rider.dir for a rider who stands; the trial head of T50 merged (Dec 6, 2026, 1:42 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
+
+On the lead's mail of 1:37 AM MT ("begin it at once on the trial head trial/t50 b3531f06"). Over ELITES 40 (84498ee0), in the order of the branch:
+- 74ba8c43: tests/sim/enemies/elites/cleave-window.test.ts lays its view by name (ZOOM_NONE), the lead's yes of 11:20 PM, Dec 5.
+- c173ef10: the report of the sheet at the closer view (no code).
+- 71e3ea40: merge of origin/trial/t50 b3531f0640d31f2642c75d8a277eb87457a5992a (it holds ELITES 40 and the contract's f9681fcd, Rider.dir). No conflict.
+- RED FIRST, tests/sim/enemies/elites/mire-bearing.test.ts (new): MEASURED on the merged head before the cure: 16 failed, 3 passed.
+- THE CURE, src/sim/enemies/elites/play.ts, lockOn: a rider who stands gives his way as rider.dir (ENEMIES-elites.md l.218, "the rider's last facing bearing"; GAME-PLAN-systems.md l.92; addendum 036 rule 6; the lead's yes: "rider.dir alone, the way he last rode, and not the told side"). The old PICK there is gone, the ruling stands in its place.
+
+MEASURED on 0b587f56db849bbb74a55cab951ceddb88243ab9, the data as the trial head holds it (field_zoom_start 0.75):
+- mire-bearing.test.ts: 19 passed.
+- my folder, tests/sim/enemies/elites: 49 files passed, 2,537 passed, 1 skipped, 0 failed.
+- my folder with field_zoom_start laid 1.00 (overlay, put back, git status empty): 49 files passed, 2,535 passed, 1 skipped, 0 failed.
+- the quick list (tests/sim/enemies, tests/sim/contract, tests/sim/rider/walls-clip.test.ts, tests/sim/boss/elites-t0.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts): 227 files passed, 5,659 passed, 1 skipped, 0 failed, 224 s.
+- tsc --noEmit: exit 0.
+- NOT RUN, by the lead's word ("No whole npm test by you"): the whole npm test, plan-values --check, npm run build.
+
+PICKS: 82 (play.ts 57, cards.ts 24, reads.ts 1), one fewer than ELITES 40 (the fallback's pick became the ruling). MANIFEST not moved. Disk: 7.2 GB free.
+
+## THE ELITES AT THE CLOSER VIEW, a sheet and its faults (Dec 6, 2026, 12:55 AM MT), branch agent/elites, tree 74ba8c43998f6d412853556bbd414b8fff4e396d; no code of mine changed, no rev
+
+Asked by the lead at 12:21 AM: "your elites at the closer view of three quarters (rim, ring, pennant, chevrons in the four windows on your own tree with field_zoom_start laid at 0.75, not committed), a sheet with your faults."
+
+WHAT WAS DONE (all of it scratch; nothing but this block is committed):
+- field_zoom_start laid 0.75 over src/data/settings.json (its raw and its value, two lines), and put back; `git status --short` empty after (MEASURED).
+- Eight rides of my own probe through bots/levels-ride.ts (levelRide, the bot `none`, seed 20261202): LA1.1 (the Ironclad Captain is its first elite, arrives at step 5500) and LA1.2 (the Houndmaster is its first elite, step 5500), each recorded in its own window (wide, ipad, phoneUpright, phoneSideways). Every ride ended `clear`.
+- 46 stills by `npm run view` (the game's own page, the real level, software drawn) at steps my probe named: arrival, each card's tell at its middle, the cleave live, the Rally 25 steps after it struck, the lash at its tell's middle, late and live.
+- One sheet, 4 windows across, 6 rows down (rim, ring, pennant, cleave, chevrons twice), crops of 560 x 420 px of the window's own picture about the elite: out/work/elites-075/sheets/elites-075-sheet.jpg (1.5 MB; untracked, mailed to the lead as an attachment; the four contact sheets of the whole pictures lie beside it).
+- NOT RUN: no test, no whole run, no build other than the view's own. Lands 2 to 6 not looked at. One seed, one bot. A figure below marked STATED is my probe's and no test holds it.
+
+WHAT THE VIEW IS WHEN AN ELITE OF MINE ACTS (STATED, my probe): never three quarters. The first named elite arrives near 1:30 of the level and the view then stands at 0.778 to 0.787 (the clock's floor has left the start after field_zoom_hold_s); the least view at any card's tell in the eight rides is 0.778. By the fourth elite slot (LA1.3 and LA1.4, the Houndmaster at step 26,801 and 33,184) the view is 1.00 at every card. So the sheet shows 0.78 to 0.80, the closest an elite of mine is seen with the start at 0.75.
+
+SEEN, what holds in all four windows:
+- RIM: the gold rim stands whole round the Captain and the Houndmaster, and is drawn over a crowd that stands before him (sideways phone, the Houndmaster inside a block of shield men: his rim and his shape show through them).
+- RING: the Rally's broken ring (bone segments with a dark edge) lies whole in the window at the tell's middle in all four; it is a ground mark, so bodies and a prop stand over parts of it (sideways phone).
+- KENNEL CALL: three small broken circles at the spawn spots, in all four.
+- PENNANT: stands over each linked body 25 steps after the Rally (wide 2 linked, ipad 6, upright phone 5, sideways phone 6 by the state's Enemy.rallyUntil; a pennant seen over each in the crops).
+- CHEVRONS: the lash's lane wears two open chevrons that point away from the Houndmaster and stand near the far rim late in the tell (wide, upright phone, sideways phone seen; ipad see fault 5). The scene of this tree draws the word `chevrons` (src/world/marks/chevrons.ts).
+
+FAULTS AND READINGS, the first the one a player meets in the first ten minutes:
+1. THE STRIP OVER AN ELITE IN HIS TELL OR HIS STRIKE (mailed 12:48 AM; the lead's answer 12:49 AM: my pick stands, the row goes to the strip's owner). SEEN: LA1.1, sideways phone, 1:32, the Captain winds and swings his Heavy Cleave with his head behind the clock and his bar under the XP bar (row CLEAVE, last column). WHAT THE STRIP DOES TODAY OVER THE MARK OF HIS CLEAVE: nothing. SEEN: the clock's digits, its two stars, the XP bar and the slots are drawn whole and opaque over the sector's fill, its outline and the Captain; between the strip's parts the field shows with no plate, so the mark reads there and is cut by each part. READ: src/ui/binders/hud.ts holds no word of a mark, a hazard, a danger or an alpha, and in src/ui and src/app the one reader of state.hazards is edge-marker.ts (the edge chevrons); I found no rule that thins the strip. UNKNOWN beyond those files.
+   STATED (probe, one ride a window, LA1.1): cards of the Captain with his body's middle above the strip's foot (the line shown() reads) on a step of tell or live: wide 15 of 54 with the start at 0.75 and 20 of 72 as the data stands (1.00); ipad 17 of 81 and 11 of 64; upright phone 8 of 129 and 7 of 62; sideways phone 21 of 69 and 17 of 65. On over half the card's steps: wide 13 and 14, ipad 14 and 8, upright 6 and 4, sideways 15 and 11. His body outside the window on a step of the card: wide 18 and 18, ipad 22 and 8, upright 27 and 16, sideways 14 and 12. It is not the closer view's doing; it is there at 1.00. My rule holds the BEGIN alone (ENEMIES-behaviours.md l.37); the rider rides on and the camera carries the strip over a body that stands planted in its tell. PICK: no rule of mine changes.
+2. THE PENNANT IS A FLECK. SEEN: about 15 to 20 px across on the 1920 x 1080 picture and no larger on the phones; in a crowd of hounds and shield men it reads as a white speck, and its bone-gold (ENEMIES-elites.md l.45, "a ragged bone-gold pennant above their shoulders") is not told from white at that size. Owner: the scene (src/world/effects/status.ts). No rule of mine.
+3. THE ELITE'S BAR STANDS FAR OVER HIS HEAD. SEEN: about a body's height above the head (some 90 px at 1920 x 1080, some 140 px on the phones), so in a crowd it lies over other bodies and reads as theirs (row PENNANT, upright phone: the bar over the hounds). Owner: the scene. No rule of mine.
+4. A BLOCK OF SHIELD MEN OVER THE LANE. SEEN: LA1.2 near 1:35, the Houndmaster stands inside a block of some forty shield men; his lash's lane runs under them and the two chevrons are hidden at the tell's middle (sideways phone); the lane's outline and its far end still read. The mark is a ground mark; the bodies are D's. A reading, no fault of a rule.
+5. IPAD, THE CHEVRONS UNDER A BODY. SEEN: at the tell's middle and late a struck shield man and a burst stand where the chevrons are; neither chevron is seen in either still. Same cause as 4.
+6. CUT_BEHIND AND THE NEW WORD (READ, then MEASURED once): src/scenes/level/footprint.ts lists `lane` and `stampede`, not `chevrons`, on this tree and on origin/agent/scene-t50. I laid the word in as scratch and took the same still of the lash live (wide, step 5773): the picture's sha256 is the same with and without (f2f490bd297b), so at that step nothing is cut either way. One step of one ride; UNKNOWN for the rest of the sweep. A question for the scene's builder, with my pick: list `chevrons` beside `lane`, since the lash is a lane whose head sweeps.
+7. NOT A FAULT, said so nobody hunts it: the Heavy Cleave's hazard carries no HazardMark (kind absent) and is drawn from its shape, a sector with its travelling arc; the Kennel Call tells three `attackBeat` tells on one step, one a spot.
+
+## ELITES 40, the lash's lane prints chevrons; main 054cb0ea and the contract's word merged (Dec 5, 2026, 11:19 PM MT), branch agent/elites, code rev dd798aee18e461e20ffb6e2d21fdf839ace1e6d2
+
+What it holds over ELITES 39 (3331076e): two merges and two commits.
+- 1e60a11c: main 054cb0eab64119687111e5304adfd9751b198574 (the stick round) merged.
+- b2f5e6e5: the contract's agent/contract-t50 10c65460a97ab2999dfce0fccde1b0cc4c2e8ae3 merged (the sha the
+  contract builder mailed at 9:23 PM; the word 'chevrons', last of DANGER_MARK_KINDS). His branch moved on after
+  it (f9681fcd at 11:16 PM: rider.dir, the rider's seam); nothing after 10c65460 is in this rev.
+- c11501d3 RED, then dd798aee: `printedOf` of src/sim/enemies/elites/play.ts hands 'chevrons' for a lash in place
+  of 'lane'. The one lash of the hand is the Houndmaster's Chain-Collar lane (ENEMIES-elites.md l.86: "Charge lane
+  FX6-2 ... travelling chevrons race down the narrow lane"). The shape (the card's rectangle from his boots) and
+  the tick are as before. The hash moves where a Houndmaster lashes: the stored rides are the owners', on the trial.
+- PICK 83 (play.ts 58, cards.ts 24, reads.ts 1), one new, marked at `printedOf` (l.92): the veteran's Cross-Snap,
+  "a second 3.20 L by 0.55 L lane ... on a fresh 0.78 s tell", names the lane and not its way; it is the same
+  chain down the same card's lane, so it prints the same word. To undo: hand the trim's mark 'lane'.
+- The rushes keep 'lane'. The plan gives way A (FX6-2) to three more lanes of this hand: l.109 (the Alpha's three
+  lunges), l.115 (the veteran's fourth), l.440 (the Huntsman's long lane). The lead's word of 10:05 PM: l.86 alone,
+  now. tests/sim/enemies/elites/lane-chevrons.test.ts holds that no other card prints the word; it is the line
+  to move with them.
+- The contract builder's mail named src/sim/enemies/charger.ts l.98 as the lane; that is D's file and is not
+  touched. D and the contract builder were told at 10:02 PM.
+
+RED FIRST, MEASURED: tests/sim/enemies/elites/lane-chevrons.test.ts (new, 5 tests) and the lash's row of
+lanes.test.ts, before the maker's change: 2 files failed; 3 tests failed ("expected 'lane' to be 'chevrons'"),
+26 passed. After: 2 files, 29 passed.
+
+MEASURED on dd798aee's tree, each alone:
+- my folder with the 0.75 lines over src/data/settings.json (put back; `git status` clean after), 9:57 PM:
+  48 files, 48 passed; tests 2,518 passed, 1 skipped, 0 failed.
+- my folder as the data stands, 9:57 PM: 48 files, 48 passed; tests 2,516 passed, 1 skipped, 0 failed.
+- the quick list with tests/world/marks added, 10:01 PM: 268 files, 268 passed; tests 6,892 passed, 1 skipped,
+  0 failed (207.84 s). tsc 0.
+
+### WHOLE RUN 49 on dd798aee, MEASURED, alone on this machine
+
+Nothing beside it but the wait, the clock and two mails written (no file read, nothing run). 10:01:46 PM to
+11:15:26 PM MT, niced, as the data stands:
+- npm test exit 1: plan-values --check and tsc passed (vitest ran); vitest 1,467 files, 1,463 passed, 4 FAILED;
+  tests 24,813 passed, 16 FAILED, 10 expected fail, 102 skipped, 15 todo (24,956); 4,385.64 s.
+- npm run build exit 0. Free disk after: 7.5 G of 25 G.
+- The 4 files, none of mine: tests/sim/rider/field-zoom.test.ts 8, tests/sim/rider/field-zoom-ride.test.ts 4,
+  tests/sim/rider/field-zoom-ridden.test.ts 1, tests/app/review-zoom.test.ts 3. Their words: "the data holds no
+  setting field_zoom_start"; "expected [ 0.67, 0.75, 0.83, 1 ] to deeply equal []". No time-limit red among them.
+- MEASURED, 11:16 to 11:18 PM, alone: the same four files with src/sim/enemies/elites/play.ts as it stood before
+  the chevrons (b2f5e6e5's, a scratch checkout put back): 4 files failed, 16 failed, 183 passed. So the reds are
+  not of the lash's word.
+- READ, the cause: the contract's d4bd7ae3 inside 10c65460 ("The field zoom's two settings read plain: a data set
+  that lacks one is refused") meets tests of main 054cb0ea that hand a data without the names. The contract's
+  branch carries a seam for the three rider files after 10c65460 (a12f05e9, merged at f9681fcd); a seam for
+  tests/app/review-zoom.test.ts: UNKNOWN. Neither is in this rev, and no test of another owner was touched.
+- In run 48 (on 490bfbc0, over main bb9f84f1, without the contract's branch) all 1,453 files passed; that the
+  three stored-ride files of run 47 were green there is MEASURED, its cause not read by me (a correction of the
+  line in the block below).
+NOT RUN: a whole run with the 0.75 lines; the nine by tools/replay.mjs; anything over the contract's f9681fcd.
+
+FOUND AFTER THE RUN, NOT IN THIS REV (the lead's ask of 10:05 PM):
+- tests/sim/enemies/elites/cleave-window.test.ts l.51 lays its window with `v.zoom = 1` typed. It passes at both
+  starts (it lays the whole window itself). My pick: the contract's ZOOM_NONE by name, in ELITES 41 (T51); it is
+  a test's change the whole run 49 did not run, so it is not put on this sha.
+- No test of mine reads the side he faces to know where a forward weapon strikes (rg facing, faceTold over the
+  folder: only an elite's own facing, in words).
+- Addendum 036, rule 6: src/sim/enemies/elites/play.ts `lockOn` reads rider.facing for a rider who stands
+  (ENEMIES-elites.md l.218, Mire Grasp: "falls back to the rider's last facing bearing"). My pick: rider.dir, the
+  last direction ridden (GAME-PLAN-systems.md l.92), and NOT the told side: l.93 says the option "sets the facing
+  for forward weapons only", and a Witch's rings are no forward weapon. Red first, in ELITES 41 for T51: rider.dir
+  is not on main, and a whole run after it would end past the cut of 12:45 AM.
+
+## ELITES 39, the closer view, the loops bounded and the ridge raised whole (Dec 5, 2026, 9:53 PM MT), branch agent/elites, code rev 490bfbc0392619255dbe07c63e542c1e6aaf23d4
+
+The lead's rule of the closer view (Dec 5, 2026, 7:55 PM MT), the ruling of 8:13 PM and the row of the ridge.
+Over main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49), merged at 8f5d46f7; the code rev is one commit of
+tests on it. No file of src/ is changed; src/data/MANIFEST.json not moved; PICKS 82 unchanged (play.ts 57,
+cards.ts 24, reads.ts 1).
+
+### The nine rows read to their cause (READ in the tests and the hand; no fault of the rules found)
+
+The one rule of the hand that reads the view is `shown` (src/sim/enemies/elites/play.ts): a tell begins whole in
+the open (State.view less the top strip and the HUD's parts on the ground) or not at all (ENEMIES-behaviours.md
+l.37). It has four readers: a card's beginning, a later tell of a card, a Troll's pool, the ring of Ashen Finality.
+Every one of the nine rows is a bed that laid its window where no camera lays it, and then met that rule:
+- way-out (Mire Grasp, veteran), walls-clip (every card played once, as a veteran), trims-marks (a veteran lays
+  three rings), mire-rings (the veteran's third ring clamped): the elites' bed took the fixture's window, a square
+  about the ELITE at the origin (the square root of view_area_L2 a side at a view of 1, three quarters of it at
+  0.75), with the rider at mid range. The third ring of a veteran Witch lies past the rider; its paint went over
+  the closer window's side, so the card did not begin. The window of the game is about the rider.
+- bile-belly-troll (the cap counts the pools pending or live) and obsidian-scarab-guard (a field that holds no
+  raise is asked nothing): the body had travelled (a Stampede, a Lance-Charge) and the test put the rider by the
+  body's new place while the bed's window stayed about the origin; the next tell fell outside it.
+- finality-clear (5) and module (5, Ashen Finality): the enemies' driver bed stands at the data's start, with the
+  Champion put two rush ranges from the middle; his ring went over the closer window's side.
+- cards-window (threw at gathering): it laid its own window with `zoom = 1` typed and reckoned its figures from
+  it; at 0.75 its chosen places fell outside the bed.
+
+### What was mended (tests only)
+
+- (ii) tests/sim/enemies/elites/bed.ts lays the window at the window itself BY NAME (`WINDOW_ITSELF`, the
+  contract's ZOOM_NONE); `atWindowItself(bed)` does the same for a bed made by the enemies' driver or the ridges'
+  bed. Eleven files of mine stand on such a bed and are wrapped: act, bands, finality-clear, glamour-pair,
+  links-snap, module, rallies, raw-land, ridge-way-out, soak, summon-cap. D's files are not touched.
+- (i) and the ruling of 8:13 PM: cards-window reads the views from the data (the window itself, the data's start,
+  every row of field_zoom_start_choices: 0.67, 0.75, 0.83, 1.00) and lays the window about the RIDER as the real
+  rider module lays it at tick 0 of that start (its size, its zoom, its offset from the rider). The strip and the
+  HUD parts are divided by the view's own zoom; no `zoom = 1` is left. Held at every view: a card begins if and
+  only if the paint of every shape it is told with lies whole in the open, plain and veteran; the later tells,
+  the pools and the ring of Ashen Finality (the window about the place he fell). Held at every view from the
+  data's start outward: every card of the hand begins with the rider at the play's place.
+- (iii) every loop of the folder that had no bound has one, read from level_length_s (`boundOf`, `loopBound`,
+  `stepWhile` of bed.ts): bile-belly-troll (5), chime-caller, field-cleared (the longest land of the data),
+  module, obsidian-scarab-guard, places, trims-marks, walls-clip. Loops that compare a clock or count a guard
+  already had one and stand.
+- (v) nothing of a stored ride is touched.
+
+### MEASURED on this tree (the content of the code rev), each alone
+
+- (vi) tests/sim/enemies/elites with the ONE line field_zoom_start 0.75 laid over src/data/settings.json
+  (committed nowhere, put back, `git status -- src` empty after), 8:30 PM: 47 files, 47 passed; tests 2,513
+  passed, 1 skipped, 0 failed (23.96 s).
+- the same as the data stands, 8:31 PM: 47 files, 47 passed; tests 2,511 passed, 1 skipped, 0 failed (23.82 s).
+  The two tests more at 0.75 are "every card begins" at the two views the closer start adds.
+- the quick list (tests/sim/enemies, tests/sim/contract, the rider's walls-clip, the boss's elites-t0,
+  engine-math, no-clock) as the data stands, 8:34 PM: 219 files, 5,542 passed, 1 skipped, 0 failed (152.09 s).
+- tsc 0.
+- BEFORE the mends, the folder with the 0.75 line, 8:10 PM: 46 files, 9 failed, 37 passed; tests 16 failed, 852
+  passed, 1 skipped (cards-window threw at gathering, so its tests are not in the count). After bed.ts alone,
+  8:16 PM: 2 files failed (module 5, finality-clear 5), 44 passed; tests 10 failed, 1,254 passed, 1 skipped.
+- CONTROLS, each a scratch change of src/sim/enemies/elites/play.ts put back (`git diff --stat -- src` empty):
+  `shown` with the strip not on the ground (hudTop without the zoom): cards-window 173 failed, 1,404 passed; the
+  reds 57 at 0.67, 58 at 0.75, 58 at 0.83, none at the window itself. So the test fails for a rule that would
+  read the view as 1.
+  The word left out of the ridge's ask: ridge-whole 32 failed, 34 passed. The crest packed with no depth:
+  ridge-whole 32 failed, 34 passed (the other 32).
+
+### The row of the ridge (8:13 PM): tests/sim/enemies/elites/ridge-whole.test.ts, new, 66 tests
+
+Both ridge cards of the Obsidian Scarab-Guard on sixteen bearings, on the field's own raiseBarrier, lowerBarrier
+and barriersStep under a bed of the hand: one ask a crest; the barrier's shape is the ask's; its depth is the
+card's ridgeDeep_L and its length the card's ridgeLong_L; no side (along, across, the box's width and height) is
+under the card's depth. And the word and the tick (the yes of 3:43 PM): `what` 'ridge', `from` the tick it rose,
+which is the mark's liveAt; `until` its end; the owner the elite.
+- It was NOT red before it was written: READ, no rule of the hand raises a sliver (seedRidge makes the footprint
+  of the card's length and depth alone about a middle; a site not whole on open floor is not seeded; packRidges
+  asks that shape and the field copies it). Its controls are the two scratch changes above.
+- PICK of the test, not of the game: it does not read 1/1024. MARK_SLIVER_L lives in src/scenes/level/
+  mark-under.ts on the scene's branch (834eeabf), not on main, and is no rule's number; the test holds the
+  stronger thing with no number typed (every side at least the card's depth, which is over zero).
+- It stands on the field's raise under a bed, not on a ride of the real loop. `from` is the field's write.
+- UNKNOWN: whether another owner's rule (a wall of a land, a boss) raises a sliver; not mine to read.
+
+### Findings a reader should know
+
+- At 0.67 (a row of field_zoom_start_choices closer than 0.75), in the fixture's square window about the rider,
+  Crystal Hail Fan of the Blizzard Caller does not begin with the rider at the play's place: its paint is not
+  whole in the open. The if-and-only-if test holds it as the rule's own answer. At 0.75, 0.83 and 1.00 every
+  card, plain and veteran, begins. MEASURED by the test on the square bed; on a real screen's shape: UNKNOWN.
+- STATED (my probes of 8:00 to 8:22 PM, no test holds them): card beginnings on LA1.1, rider none, seed
+  20261202, at 1.00 | at a start of 0.75: wide 72 | 54, iPad 64 | 81, sideways phone 65 | 69, upright phone
+  62 | 70. LA3.3 and LA4.3 kept alive (wide and upright, both starts): every card of both elites began. LA3.6
+  kept alive: sideways 14 | 18, upright 13 | 18. LA6.6 kept alive: sideways 35 | 24, upright 25 | 15; the Dread
+  Champion began 9 | 0 on the upright phone, and the trace shows he lived 750 ticks, all at a zoom of 1.00, and
+  was killed before a card: no fault of the view. No tell of Ashen Finality was counted in any ride (the probe's
+  filter may miss it: UNKNOWN).
+- The chevrons of the 8:05 PM row: NOT DONE; the contract's word was not on agent/contract-t50 (89a461ce) at
+  8:30 PM.
+
+### WHOLE RUN 48 on the code rev 490bfbc0, MEASURED, alone on this machine
+
+Nothing beside it but the wait and the clock (the contract builder's mail of 9:23 PM was read and left until the
+run ended). 8:36:08 PM to 9:52:18 PM MT, niced, as the data stands:
+- npm test exit 0: plan-values --check, tsc 0, vitest 1,453 files, 1,453 passed, 0 failed; tests 24,741 passed,
+  0 failed, 8 expected fail, 102 skipped, 15 todo (24,866); 4,534.02 s.
+- npm run build exit 0.
+- Free disk after: 7.5 G of 25 G.
+- The three stored-ride files red in run 47 are green here: main bb9f84f1 holds the rides made anew at T49.
+NOT RUN: a whole npm test with the 0.75 line (only my folder was, as the rule asks); the nine by
+tools/replay.mjs; anything over main 054cb0ea (landed 9:27 PM, read at 9:52 PM after the run) or over the
+contract's agent/contract-t50.
+
+## ON THE DRY JOIN: trial/t49-dry d9953bac with the riders' child 35ad3c59 (Dec 5, 2026, 3:39 PM MT), no rev of mine, nothing pushed
+
+The lead's ask of 3:27 PM. A scratch join 04ae434c on my machine alone (trial/t49-dry
+d9953bacfd6e4d44cd5cc7eb2373034e7e095be8, which holds the rides head a3db6945 and ELITES 38 49375849, merged with
+agent/riders-t49-rides 35ad3c594cdc8426ab7ce3409e14b966de6d5f93; a clean merge; the packs checked out; free disk
+7.7 G of 25 G). MEASURED alone, 3:28 to 3:39 PM MT:
+- tsc 0.
+- The three files red in run 47: 3 of 3 passed, 29 tests passed, 0 failed, 449.32 s: tests/capture/players-ride.test.ts
+  22 (the ten stored files played whole: replays/ all-seed-0, death-revive, death, none-seed-0 and the six of
+  judged/), tests/sim/director/walls-ride.test.ts 5, tests/sim/integration/stored-rides.test.ts 2.
+- tests/sim/enemies/elites: 46 files, 1,264 passed, 1 skipped, 0 failed.
+- The quick list: 218 files, 4,295 passed, 1 skipped, 0 failed (151.32 s).
+STATED, my own probe and no test: a print in ridge-way-out.test.ts (which rides the field's real barriers), taken
+out again: both crests of the Scarab-Guard read what 'ridge' and from = the tick of the raise (from 136 read at tick
+137; from 108 read at 109). A test of my folder that holds it can be green only over the field's 646feb69; my pick,
+asked of the lead: red first as a child after T49 lands.
+Before the lead's mail, also MEASURED alone on a scratch join 9be22078 (the rides head a3db6945 with 49375849),
+3:24 to 3:27 PM MT: tsc 0; my folder 46 files, 1,264 passed, 1 skipped; the quick list 217 files, 4,292 passed,
+1 skipped, 0 failed.
+NOT RUN on either join: whole npm test, build, the nine by tools/replay.mjs.
+
+## WHOLE RUN 47 on ELITES 38 4937584916c3f0427a727a25f26c819c1fdfb63e (Dec 5, 2026, 3:23 PM MT), branch agent/elites, code rev 776bfe264cc6988bd717f07477d5063fe7e127e4
+
+The base it stood on: main c2535c66 (T48) with the contract's T49 words 35cd2309 merged, my own head; NOT the rides
+head (a3db6945), nothing of DV64, nothing of the field's 646feb69.
+MEASURED, alone on this machine (nothing beside it but the wait and the clock), 2:14:24 PM to 3:23:10 PM MT:
+- npm test: plan-values --check passed, tsc 0, vitest 1,385 files: 1,382 passed, 3 failed; tests 22,438 passed,
+  11 failed, 6 expected fail, 101 skipped, 15 todo (22,571); 4,080.62 s. Exit 1.
+- npm run build: exit 0.
+- Free disk after it: 8.1 G of 25 G.
+The three red files are the same three of runs 44 and 45, each a stored ride's middle checkpoints (the cause READ
+before: ELITES 34's neutral aura hazard on the list during a Strike; every end hash equal, 52 of 1,009 middle
+checkpoints differ, measured on 43177d56 and ff3d30ae): tests/capture/players-ride.test.ts 9 (the nine la1-1
+files), tests/sim/director/walls-ride.test.ts 1, tests/sim/integration/stored-rides.test.ts 1. They stand until the
+riders record anew. No time-limit red, no ENOSPC.
+NOT RUN on this sha: the nine by tools/replay.mjs (the three files above play them), anything on the rides head.
+
 ## ELITES 38, the word ridge in the ask, a child for T49 (Dec 5, 2026, 2:14 PM MT), branch agent/elites-ridge-what (also agent/elites), code rev 776bfe264cc6988bd717f07477d5063fe7e127e4
 
 Over 61772215 (ELITES 37 9003a4bd with main c2535c66 merged): be47be6d the merge of the contract's T49 words

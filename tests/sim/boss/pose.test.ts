@@ -218,6 +218,28 @@ describe('the fight\'s pose and its body\'s act (CONTRACT 3, B11 and E15)', () =
     }
   });
 
+  it('a role\'s bag that says a pose of its own (role.ts, LoopOwn.pose): the fight shows that word in the phase\'s place, the body\'s act stays the phase\'s; the word gone, the phase again', () => {
+    // A word of the test, said by no role: the frame hands on whatever the bag says.
+    const WORD = 'a pose of the test';
+    const where = fightOf('Marksman', false);
+    const f = bossFixture({ level: where.level });
+    const b = enter(f, where.fight);
+    const role = rolesOn(FRAME)['Marksman']!;
+    until(f, () => own(f).phase === 'role', 'the entry\'s end');
+    const bag = ownOf<LoopOwn>(f.state.boss!, role.key);
+    expect('pose' in bag).toBe(false);
+    expect(f.state.boss!.pose).toBe(bag.phase);
+    bag.pose = WORD;
+    tick(f);
+    expect(ownOf<LoopOwn>(f.state.boss!, role.key).pose).toBe(WORD);
+    expect(f.state.boss!.pose).toBe(WORD);
+    expect(b.act).toMatchObject({ state: stateOf(bag.phase), since: bag.from, until: bag.until });
+    delete bag.pose;
+    tick(f);
+    expect(f.state.boss!.pose).toBe(bag.phase);
+    expect(b.act).toMatchObject({ state: stateOf(bag.phase), since: bag.from, until: bag.until });
+  });
+
   it('at the last boss\'s death the pose is none', () => {
     const f = bossFixture();
     const b = enter(f, 1);

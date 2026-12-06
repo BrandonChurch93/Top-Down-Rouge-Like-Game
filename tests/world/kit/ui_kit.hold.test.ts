@@ -15,7 +15,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, PLACED, RIDE_OVER, ROOT, SRC, asksOver, build, holdsOf, picturesOf } from '../../../pipeline/art/ui_kit.mjs';
+import { AWAITED, HALVES, HOLDS, LAID_BY_CODE, LAYOUTS, OFFERED, OVER_A_RUN, PLACED, RIDE_OVER, ROOT, SRC, asksOver, build, holdsOf, picturesOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -34,6 +34,8 @@ const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) a
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
 const PICTURE = /\.(png|webp)$/;
 const [RUN, OVER, MENUS] = HOLDS as [string, string, string];
+/** The words of a hold from the weakest to the strongest: a file named by more than one row takes the strongest any of them asks. */
+const RISING = [MENUS, OVER, RUN];
 /** A row of OVER_A_RUN: a screen of the menus half that can stand over a loaded land; `in_a_ride`, the plan's line by which it can stand over a ride that stands still, so that its pictures stay of a run. */
 type OverRow = { screen: string; moments?: string[]; by?: string; app?: string; in_a_ride?: string };
 const OVER_ROWS = OVER_A_RUN as OverRow[];
@@ -193,8 +195,17 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
       if (waits.length > 0) {
         awaited += 1;
         // (KIT 24: but where the row lays another row's picture, `copy_of`: the one file is that row's too, and a layout may name that one.)
-        if (row.copy_of === undefined) expect(held.askedBy.has(row.file), `${name}: awaited and named by a carried layout`).toBe(false);
-        expect(row.hold, name).toBe(waits.some((s) => ride.has(s)) ? RUN : waits.some((s) => whole.has(s)) ? OVER : MENUS);
+        // KIT 64: a row may be asked by the carried layouts of one screen and laid by a binder's code on others (the
+        // elements' marks: the Stable names them, the results' binder lays them): no screen that WAITS for it names it.
+        if (row.copy_of === undefined) for (const s of waits) expect((held.askedBy.get(row.file) ?? []).includes(s), `${name}: awaited by ${s}, whose carried layout names it`).toBe(false);
+        const byWaiters = waits.some((s) => ride.has(s)) ? RUN : waits.some((s) => whole.has(s)) ? OVER : MENUS;
+        // KIT 51 (the chest's lock-in names `well.art.chosen` on its tiles; `well.art.field.chosen` lays that ONE file and is awaited by menus alone):
+        // a file has one word. Where a carried layout names the file through the row it is a copy of, the row holds as that row does,
+        // and never weaker than its own waiters ask: the word of a file only rises (menus, over, run).
+        if (row.copy_of !== undefined && held.askedBy.has(row.file)) {
+          expect(row.hold, `${name}: holds as ${row.copy_of}, whose file it lays`).toBe(parts[row.copy_of]!.hold);
+          expect(RISING.indexOf(row.hold!), `${name}: no weaker than its waiters ask (${byWaiters})`).toBeGreaterThanOrEqual(RISING.indexOf(byWaiters));
+        } else expect(row.hold, name).toBe(byWaiters);
       } else if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
     }
     // Every awaited name of the script has a row that says so, or a carried layout names it by now.
@@ -219,7 +230,8 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
       expect(row, name).toBeDefined();
       expect((row!.awaited_by ?? []).length > 0 || (row!.asked_by ?? []).length > 0, name).toBe(true);
     }
-    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length + Object.keys(OFFERED).length + Object.keys(PLACED).length);
+    // (KIT 64: and the names a binder lays by code, LAID_BY_CODE, which say who waits for them the same way.)
+    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length + Object.keys(OFFERED).length + Object.keys(PLACED).length + Object.keys(LAID_BY_CODE).length);
   });
 });
 

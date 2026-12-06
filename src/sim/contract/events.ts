@@ -100,8 +100,17 @@ export type SimEventBody =
    * and on every hit whose source is not an enemy, whatever its request holds: there the blow's way is from
    * the knight, as before, so no event of the knight's hits moves. The scene makes the spark's way from it
    * (atan2 of `pos` less `from`).
+   * T51 (the lead's yes of Dec 5, 2026, 10:05 PM MT to the sound builder's ask, and its order of Dec 6,
+   * 1:48 AM MT; game-plan/SOUND.md l.166: "a status sound only when the status takes hold; no sound for a
+   * tick of damage"): `kind` is the request's own word (EnemyHit.kind, modules.ts), copied by whoever lands
+   * the hit only where it says 'status': a tick of a status (a Bleed, a Burn) that has landed. It is absent
+   * on every blow, whatever kind the request says or leaves unsaid; there is no other word. Every sender
+   * spreads hitKindTold(hit) of hits.ts into its event and writes the key in no other way, so the three
+   * (the enemies, the boss, the lords) say it alike; a hit landed with no request carries none. A reader
+   * that gives a cue for a blow gives none where the key stands. An event is logged and not hashed: no
+   * state and no stored ride moves by it. hitKindStrays (hits.ts) names an event that carries another word.
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec }
+  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec; kind?: 'status' }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field
@@ -244,8 +253,18 @@ export type SimEventBody =
    * W3, V8: a named moment of a weapon. `slot` is its index in build.weapons, -1 for a mutation line, whose
    * `weapon` is then `mutation_<line>`; `pos` is where it happens. `last` is written only on the beat
    * 'end': true when none of that weapon's things is open on the field after it. The geometry is state.shapes.
+   * T52 (the scene's builder's need of Dec 6, 2026, 5:14 AM MT, for the effects' painter's ring of a stone
+   * that bounced, src/contracts/world.ts, `look`): `way`: the way the weapon's thing goes AFTER the beat,
+   * in radians as a sector's `dir` (Math.atan2(y, x) of its step in the state's own axes), from -PI to PI.
+   * Its MAKER writes it on a beat that turns a thing, where `pos` alone tells a reader no way: the Rune
+   * Stones' beat 'bounce' (game-plan/SOUND.md l.313, "turns to the next ... or turns at the edge of the
+   * 10 L box round the knight"), the stone's NEW way. Absent: no way is told, and a reader makes none up
+   * (the scene lays the ring with `size2` 0). The bed names a way that is no number of that span.
+   * PICK (SOUND.md l.313 names the beat and no way): one optional number on this event, no second event
+   * and no word of state. To undo: take the key out; nothing is hashed with it.
+   * Nobody writes it in this cut: the weapons' builder writes it in his own rev.
    */
-  | { type: 'weaponFired'; slot: number; weapon: DataId; form: Slot['form']; beat: WeaponBeat; pos: Vec; last?: boolean }
+  | { type: 'weaponFired'; slot: number; weapon: DataId; form: Slot['form']; beat: WeaponBeat; pos: Vec; last?: boolean; way?: number }
   /** W4: a status was laid on a body that did not hold it; sent on that tick only, by the weapons. `weapon` is what laid it. */
   | { type: 'statusLaid'; id: number; status: LaidStatus; weapon: DataId }
   /** R6 (SOUND.md, section 6, M001 to M009): the knight started or stopped moving; sent on the change only. */

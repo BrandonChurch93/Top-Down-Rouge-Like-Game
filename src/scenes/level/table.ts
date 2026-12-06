@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { BARRIER, FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { BARRIER, FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, RING_STONE_BOUNCE, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -1226,6 +1226,13 @@ function burst(it: DrawItem, s: PartSink): void {
 
 function ring(it: DrawItem, s: PartSink): void {
   if (it.look === RING_GOING || it.look === RING_COMING) return goingCue(it, s);
+  // A Rune Stone's bounce (kinds.ts, RING_STONE_BOUNCE): a harmless ring of dashes in a spark's own white.
+  // PICK (the effects' painter's ask names the item and no stand-in): no new colour and no new length.
+  if (it.look === RING_STONE_BOUNCE) {
+    const r = it.size * (RATIO.ringFrom + (RATIO.ringTo - RATIO.ringFrom) * it.t);
+    s.add('dash', it.x, it.y, r, r, 0, COLOUR.spark, 1 - it.t);
+    return;
+  }
   const colour = COLOUR.ring[it.look as RingLook];
   if (colour === undefined) throw new Error(`The scene has no row for the ring look "${it.look}"`);
   // PICK (the lead's order of Dec 3, 2026, 1:52 PM MT, splits a revive in two items, its paint on the floor
@@ -1411,7 +1418,8 @@ function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: nu
 
 /**
  * The sink `s` for a standing solid that gives way: the picture that stands, the last its painter lays
- * (GiveWay.pictures; measure.ts, turnedBoxOf), is cut by `g` (layCut), and nothing else of it is changed (the
+ * (GiveWay.pictures; measure.ts, turnedBoxOf), or every picture of a solid all of whose pictures stand
+ * (GiveWay.flat: a raised row), is cut by `g` (layCut), and nothing else of it is changed (the
  * moment, the sizes and the settings are read through to `s`). What lies on the ground under it, the shapes
  * a painter lays and the pictures before the last (a solid's shadow, coded or painted, lies on the ground
  * whatever stands on it), stays as it is in the solid's own place, and is not laid a second time with the
@@ -1430,7 +1438,7 @@ function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
     // and with every piece of it: a picture that sinks (the floors' pike row) sinks where it gives way too.
     sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
       made.seen++;
-      if (made.seen >= made.give.pictures) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+      if (made.seen > made.give.flat) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
       else if (made.part !== 'over') s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
     };
     made.sink = sink as PictureSink;
@@ -1566,7 +1574,7 @@ export function casesOf(kind: ItemKind, land?: string): [string, string][] {
     case 'trace': return pairs(traceLooks(), ['']);
     case 'spark': return pairs(SPARK_LOOKS, ['']);
     case 'burst': return bodyCases(land, everyForm);
-    case 'ring': return [...pairs(RING_LOOKS, ['']), ...pairs([RING_GOING, RING_COMING], ELITE_FORMS)];
+    case 'ring': return [...pairs(RING_LOOKS, ['']), ...pairs([RING_STONE_BOUNCE], ['']), ...pairs([RING_GOING, RING_COMING], ELITE_FORMS)];
     case 'number': return [['', '']];
   }
 }

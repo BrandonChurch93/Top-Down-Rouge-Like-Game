@@ -33,15 +33,25 @@ export interface BigBody {
 const WHITE = 0xffffff;
 
 /**
- * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `moment`, where given,
- * says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test).
+ * What a body lays BEHIND its key, over its shadow: a thing it holds that is painted apart and drawn by code
+ * (./carried.ts: the Warchief's standard in his fist). It is handed the pose as it is shown (the plain form's
+ * key where the book holds no further picture), the body's scale and its strength.
  */
-export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open)): WorldPainter {
+export type Behind = (item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number) => void;
+
+/**
+ * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `moment`, where given,
+ * says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test);
+ * `behind`, where given, lays what the body holds behind it.
+ */
+export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open), behind?: Behind): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
-    const pose = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
-    if (pose.alpha <= 0) return;
+    const asked = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
+    if (asked.alpha <= 0) return;
+    // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
+    const pose = asked.plain !== undefined && !frames(`${body.part}/${asked.frame}`) ? { ...asked, frame: asked.plain } : asked;
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
@@ -51,6 +61,7 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     if (shadow) {
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
     }
+    if (behind) behind(item, sink, pose, scale, alpha);
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
     sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);

@@ -4,12 +4,22 @@
 // (Redraw on a chest of five, the note) is laid before the binder runs, by src/ui/chest-extras.ts. See src/ui/bind.ts for a binder's shape. Everything is read from the open ChestOverlay and the
 // build as it stands: nothing of a chest takes effect before Collect (exact-rules D5).
 import { relics, settingNumber, settings } from '../../data/index';
+import rules from '../../data/ui/rules.json';
 import { isRankTarget } from '../../sim/cards/hand';
 import type { ChestOverlay, DataId, State } from '../../sim/contract/index';
 import { bindHud, byKey, count, each, find, kids, setText } from '../bind';
-import type { Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
-import { nameOf } from '../words';
+import type { BindContext, Binder } from '../bind';
+import { bodyLines, relicTags } from '../card-lines';
+import type { Line } from '../card-lines';
+import type { RunUi } from '../flow';
+import { standInPart } from '../compose';
+import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
+import { COMMITTED } from '../kit-register';
+import type { LayoutElement, LayoutFile } from '../layouts';
+import { lineCount, wordWidth } from '../own-words';
+import { sizeAt } from '../text-size';
+import { designBox, ownMargin } from '../window-rule';
+import { nameOf, words as said } from '../words';
 
 export const screens = ['chest'] as const;
 
@@ -128,35 +138,858 @@ export function rewardRows(elements: LayoutElement[]): LayoutElement[] {
   return [...each(elements)].filter((el) => kids(el).some((k) => k.name_id !== undefined) && find(kids(el), (k) => k.text_key === KEY_RANK) !== null);
 }
 
-function bindRow(row: LayoutElement, reward: Reward): void {
-  const name = kids(row).find((k) => k.name_id !== undefined)!;
-  const words = find(kids(row), (k) => k.text_key === KEY_RANK)!;
-  const art = find(kids(row), (k) => k.picture !== undefined);
-  // STAND-IN (ui.chest-lines): the lines of a rank (src/ui/card-lines.ts) are not yet put on a chest's row, so the
-  // sample's stat lines, and the marks between them, are taken off rather than shown as this chest's.
-  for (const el of each(kids(row))) {
-    if (el !== words && el.text_key !== undefined) el.hidden = true;
-    if (/ tag line$/.test(el.name)) el.hidden = true;
+/**
+ * The lines a row's reward brings, as a level-up card of that rank tells them (src/ui/card-lines.ts): a weapon's
+ * rank card, a relic's stat tags of the rank. A chosen change (Evolution, Fusion) names its kind on the row and
+ * brings no rank's lines.
+ * PICK (game-plan/SCREENS-run.md l.472, DR-10: "Rank change ... and exact stat-tag lines on each item tile";
+ * the composed sample's relic, Gilded Spurs, holds its rank change and its one tag): a relic's row shows its
+ * stat tags and not its description, which a level-up card holds over them.
+ */
+export function rewardLines(reward: Reward, land: number): Line[] {
+  if (reward.kind !== 'rank') return [];
+  if ((relics.items as Record<string, unknown>)[reward.item] !== undefined) return relicTags(reward.item, reward.to);
+  const desc = `card.weapon.${reward.item}.desc`;
+  return bodyLines('weapon', reward.item, reward.to, land).filter((line) => line.key !== desc);
+}
+
+const [X, Y, W, H] = [0, 1, 2, 3] as const;
+/** Less than this of a unit is the same place (the files write three decimals at the most). */
+const HAIR = 1e-3;
+/** The composed boxes stand on halves of a unit of the layout. */
+const HALF = 2;
+/**
+ * What a summary's picture field keeps where its card's lines ask more room than the file gave them
+ * (research/round7/compose/look/chest/RULES.md l.111, rule 22: "the picture's field down to two thirds of its
+ * painted share and no further"). The composer's rule, no number of the game.
+ * PICK (the painted share is not carried into the build, only the file's field is): two thirds of the field as
+ * the file has it.
+ */
+const FIELD_KEEPS = 2 / 3; // eslint-disable-line @typescript-eslint/no-magic-numbers
+/**
+ * The least a window's last row shows at rest, of its height (game-plan/LEAD-RULINGS.md l.653, LR494 (2)(h):
+ * "the last row in the window at rest shows a third of its height or more, or nothing"). The plan's rule of a
+ * page, no number of the game.
+ */
+export const LAST_ROW_SHOWS = 1 / 3; // eslint-disable-line @typescript-eslint/no-magic-numbers
+/** The window of a page's cards, by the composed files' own name of it (chest_summary_no_redraw_upright_phone_t150). */
+const CARDS_WINDOW = 'the cards';
+/** The upright hairline between two tags of a list's line, by the files' own name of it. */
+const TAG_MARK = / tag line$/;
+const boxOf = (el: LayoutElement): number[] => el.box ?? [0, 0, 0, 0];
+const bottom = (el: LayoutElement): number => boxOf(el)[Y]! + boxOf(el)[H]!;
+const right = (el: LayoutElement): number => boxOf(el)[X]! + boxOf(el)[W]!;
+const isPane = (el: LayoutElement | undefined): boolean => el !== undefined && el.clip !== undefined && el.clip !== false;
+const holds = (el: LayoutElement, d: LayoutElement): boolean => find([el], (k) => k === d) !== null;
+
+/** The rank words of a row. */
+const rankWords = (row: LayoutElement): LayoutElement | null => find(kids(row), (k) => k.text_key === KEY_RANK);
+/** The stat lines a row holds as composed: its words by a key, the rank change's aside. */
+const statsOf = (row: LayoutElement): LayoutElement[] => [...each(kids(row))].filter((el) => el.text_key !== undefined && el.text_key !== KEY_RANK);
+/** The faces of a card that reach under its rank words: the parchment its lines stand on. */
+const facesOf = (row: LayoutElement, words: LayoutElement): LayoutElement[] => kids(row).filter((k) => k.text_key === undefined && k.name_id === undefined && bottom(k) > bottom(words) + HAIR);
+
+/**
+ * How the rows of a file hold their stat lines, read from the file as composed (no form is drawn here):
+ * - a card (the rank words stand on the card itself): the lines one under the other from the rank words' foot,
+ *   each as high as the file's line; `pad` is the least the file keeps between a card's last line and the end
+ *   of its parchment;
+ * - a line of the list (the rank words stand on a pill): the tags side by side from `left` at `top`, an upright
+ *   hairline between two as the file has it (`mark`), a second row under the first where two do not hold
+ *   (RULES.md l.128, rule 39); a file that composed no two tags side by side stands each on a row of its own.
+ */
+interface RowForm {
+  list: boolean;
+  pattern: LayoutElement;
+  pad: number;
+  left: number;
+  top: number;
+  least: number;
+  mark: { el: LayoutElement; before: number; after: number; down: number } | null;
+}
+function formOf(rows: LayoutElement[]): RowForm | null {
+  const stats = rows.flatMap(statsOf);
+  if (stats.length === 0) return null;
+  const pattern = stats.find((el) => (el.lines ?? 1) <= 1) ?? stats[0]!;
+  const list = rows.some((row) => { const words = rankWords(row); return words !== null && !kids(row).includes(words); });
+  let pad = Infinity;
+  for (const row of rows) {
+    const words = rankWords(row);
+    if (words === null) continue;
+    const faces = facesOf(row, words);
+    if (faces.length > 0) pad = Math.min(pad, Math.max(...faces.map(bottom)) - Math.max(bottom(words), ...statsOf(row).map(bottom)));
   }
+  let mark: RowForm['mark'] = null;
+  for (const row of rows) {
+    const el = kids(row).find((k) => TAG_MARK.test(k.name));
+    if (el === undefined || mark !== null) continue;
+    const before = statsOf(row).filter((k) => right(k) <= boxOf(el)[X]! + HAIR && boxOf(k)[Y]! <= boxOf(el)[Y]! && bottom(k) >= bottom(el)).sort((a, b) => right(b) - right(a))[0];
+    const after = statsOf(row).filter((k) => boxOf(k)[X]! >= right(el) - HAIR && boxOf(k)[Y]! <= boxOf(el)[Y]! && bottom(k) >= bottom(el)).sort((a, b) => boxOf(a)[X]! - boxOf(b)[X]!)[0];
+    if (before !== undefined && after !== undefined) mark = { el, before: boxOf(el)[X]! - right(before), after: boxOf(after)[X]! - right(el), down: boxOf(el)[Y]! - boxOf(before)[Y]! };
+  }
+  return {
+    list, pattern, mark,
+    pad: Number.isFinite(pad) ? Math.max(0, pad) : 0,
+    left: Math.min(...stats.map((el) => boxOf(el)[X]!)),
+    top: Math.min(...stats.map((el) => boxOf(el)[Y]!)),
+    least: Math.min(...rows.map((row) => boxOf(row)[H]!)),
+  };
+}
+
+/** A card made higher by `by`: its frame, and the faces that reach under its rank words (the parchment its lines stand on). */
+function taller(row: LayoutElement, by: number): void {
+  const words = rankWords(row);
+  if (words !== null) for (const k of facesOf(row, words)) k.box = [boxOf(k)[X]!, boxOf(k)[Y]!, boxOf(k)[W]!, boxOf(k)[H]! + by];
+  row.box = [boxOf(row)[X]!, boxOf(row)[Y]!, boxOf(row)[W]!, boxOf(row)[H]! + by];
+}
+
+/** The picture's field of a card: what holds its picture over its rank words. */
+const fieldOf = (row: LayoutElement, words: LayoutElement): LayoutElement | undefined =>
+  kids(row).find((k) => k.text_key === undefined && find([k], (d) => d.picture !== undefined) !== null && bottom(k) <= boxOf(words)[Y]! + HAIR);
+
+/** A card's picture field lower by `give`: what stands under the field in the card goes up by it, and the faces under the rank words reach as far down as they did. */
+function fieldGives(row: LayoutElement, words: LayoutElement, tile: LayoutElement, give: number): void {
+  const faces = facesOf(row, words);
+  const line = bottom(tile);
+  for (const k of kids(row)) {
+    if (k === tile || boxOf(k)[Y]! < line - HAIR) continue;
+    k.box = [boxOf(k)[X]!, boxOf(k)[Y]! - give, boxOf(k)[W]!, boxOf(k)[H]! + (faces.includes(k) ? give : 0)];
+  }
+  tile.box = [boxOf(tile)[X]!, boxOf(tile)[Y]!, boxOf(tile)[W]!, boxOf(tile)[H]! - give];
+  for (const d of kids(tile)) if (d.box !== undefined) d.box = [d.box[X]!, d.box[Y]!, d.box[W]!, d.box[H]! - give];
+}
+
+/**
+ * The cards of a file keep their picture fields alike, as the composed files have them (READ: in each of the
+ * 70 files of src/ui/layouts/chest with more than one card of stat lines, every card's picture tile is as high
+ * as the others'; research/round7/compose/look/chest/RULES.md l.111, rule 22, gives the field's step for the
+ * page, not for a card: "the picture's field down to two thirds of its painted share and no further"): where a
+ * card's field gave room for its lines, every card's gives as much, no further than its own two thirds, so the
+ * names of a row stand on one line.
+ */
+function evenFields(cards: LayoutElement[], gave: Map<LayoutElement, number>): void {
+  const most = Math.max(0, ...cards.map((card) => gave.get(card) ?? 0));
+  if (most <= HAIR) return;
+  for (const card of cards) {
+    const words = rankWords(card);
+    const tile = words === null ? undefined : fieldOf(card, words);
+    if (words === null || tile === undefined) continue;
+    const own = gave.get(card) ?? 0;
+    const more = Math.min(most, (boxOf(tile)[H]! + own) * (1 - FIELD_KEEPS)) - own;
+    if (more > HAIR) fieldGives(card, words, tile, more);
+  }
+}
+
+/** A line of the rank as an element set as the file sets a stat line. */
+function lineAs(pattern: LayoutElement, line: Line, name: string): LayoutElement {
+  const copy = structuredClone(pattern);
+  copy.name = name;
+  copy.text_key = line.key;
+  copy.vars = line.vars;
+  delete copy.text;
+  delete copy.lines;
+  delete copy.hidden;
+  return copy;
+}
+
+/**
+ * The lines of a card: one under the other from the foot of its rank words, each as wide as the rank words and
+ * as high as the lines its own words take at the file's pitch. Where they end under the card's parchment the
+ * card gives way in the composer's order for a summary (RULES.md l.111, rule 22), as far as a binder can go
+ * with one file: a card of a window that scrolls grows (the window scrolls by its rows' new end); a card of
+ * the page first takes room from its picture's field, down to two thirds of it, and grows for what is still
+ * missing (game-plan/GAME-PLAN-text.md l.34: "A screen answers in this order: a row or card grows in height
+ * ... never smaller type"). No line is set smaller than the file sets it. What a card that grew asks of its
+ * page is `stackCards`'.
+ * Returns what the card grew by.
+ */
+function layCard(row: LayoutElement, words: LayoutElement, lines: Line[], form: RowForm, file: LayoutFile, grows: boolean, gave: Map<LayoutElement, number>): number {
+  const sample = kids(row).filter((k) => k !== words && k.text_key !== undefined);
+  const rest = kids(row).filter((k) => !sample.includes(k));
+  const faces = facesOf(row, words);
+  const [x, , width] = boxOf(words) as [number, number, number, number];
+  const pitch = boxOf(form.pattern)[H]! / Math.max(1, form.pattern.lines ?? 1);
+  const stem = words.name.replace(/\d+$/, '');
+  const first = Number(/\d+$/.exec(words.name)?.[0] ?? 1) + 1;
+  const lay = (): { made: LayoutElement[]; end: number } => {
+    let y = bottom(words);
+    const made = lines.map((line, i) => {
+      const copy = lineAs(form.pattern, line, `${stem}${first + i}`);
+      const takes = lineCount(said(line.key, line.vars), copy.style, sizeAt(copy, file), width) ?? 1;
+      copy.box = [x, y, width, pitch * takes];
+      if (takes > 1) copy.lines = takes;
+      y += pitch * takes;
+      return copy;
+    });
+    return { made, end: y };
+  };
+  let { made, end } = lay();
+  const foot = (): number => (faces.length === 0 ? boxOf(row)[H]! : Math.max(...faces.map(bottom)));
+  let grew = 0;
+  if (lines.length > 0 && end + form.pad > foot() + HAIR) {
+    if (!grows) {
+      const tile = fieldOf(row, words);
+      if (tile !== undefined) {
+        const give = Math.min(end + form.pad - foot(), boxOf(tile)[H]! * (1 - FIELD_KEEPS));
+        fieldGives(row, words, tile, give);
+        gave.set(row, give);
+        ({ made, end } = lay());
+      }
+    }
+    if (end + form.pad > foot() + HAIR) {
+      grew = end + form.pad - foot();
+      taller(row, grew);
+    }
+  }
+  row.children = [...rest, ...made];
+  return grew;
+}
+
+/**
+ * The tags of a list's line: side by side from the file's place, the file's hairline between two, a new row
+ * where the next does not hold in the line's width (the tags stand under the pill of the rank change, so the
+ * whole line is their room; beside the pill, the room left of it). The line is as high as its rows of tags ask,
+ * never lower than the file's lowest line, and its picture stands at its middle. Returns what the line grew by
+ * (less than nothing where it closed).
+ */
+function layLine(row: LayoutElement, words: LayoutElement, lines: Line[], form: RowForm, file: LayoutFile): number {
+  const rest = kids(row).filter((k) => k.text_key === undefined && !TAG_MARK.test(k.name));
+  const pill = rest.find((k) => holds(k, words));
+  const tall = boxOf(form.pattern)[H]!;
+  // The tags begin where this line's own sample began (a line whose name takes two lines sets them lower).
+  const own = kids(row).filter((k) => k.text_key !== undefined);
+  const top = own.length === 0 ? form.top : Math.min(...own.map((k) => boxOf(k)[Y]!));
+  const room = (pill === undefined || top >= bottom(pill) - HAIR ? boxOf(row)[W]! : boxOf(pill)[X]!) - form.left;
+  const made: LayoutElement[] = [];
+  let [x, y] = [form.left, top];
+  lines.forEach((line, i) => {
+    const copy = lineAs(form.pattern, line, `${row.name} ${line.key}`);
+    const wide = Math.min(room, Math.ceil((wordWidth(copy, file) ?? boxOf(form.pattern)[W]!) * HALF - HAIR) / HALF);
+    if (i > 0) {
+      const lead = form.mark === null ? Infinity : form.mark.before + boxOf(form.mark.el)[W]! + form.mark.after;
+      if (x + lead + wide > form.left + room + HAIR) { x = form.left; y += tall; }
+      else {
+        const mark = form.mark!;
+        made.push({ ...structuredClone(mark.el), name: `${row.name} tag line`, box: [x + mark.before, y + mark.down, boxOf(mark.el)[W]!, boxOf(mark.el)[H]!] });
+        x += lead;
+      }
+    }
+    copy.box = [x, y, wide, tall];
+    x += wide;
+    made.push(copy);
+  });
+  const high = Math.max(form.least, lines.length === 0 ? 0 : y + tall);
+  const grew = high - boxOf(row)[H]!;
+  if (Math.abs(grew) >= HAIR) lineHigh(row, high);
+  row.children = [...rest, ...made];
+  return grew;
+}
+
+/** A list's line as high as `high`, its picture at its middle. */
+function lineHigh(row: LayoutElement, high: number): void {
+  const words = rankWords(row);
+  const rest = kids(row).filter((k) => k.text_key === undefined && !TAG_MARK.test(k.name));
+  const pill = words === null ? undefined : rest.find((k) => holds(k, words));
+  row.box = [boxOf(row)[X]!, boxOf(row)[Y]!, boxOf(row)[W]!, high];
+  const tile = rest.find((k) => k !== pill && find([k], (d) => d.picture !== undefined) !== null);
+  if (tile !== undefined) tile.box = [boxOf(tile)[X]!, Math.floor((high - boxOf(tile)[H]!) / HALF * HALF) / HALF, boxOf(tile)[W]!, boxOf(tile)[H]!];
+}
+
+const lowered = (el: LayoutElement, by: number): void => { el.box = [boxOf(el)[X]!, boxOf(el)[Y]! + by, boxOf(el)[W]!, boxOf(el)[H]!]; };
+
+/**
+ * A list's window at rest (game-plan/LEAD-RULINGS.md l.653, LR494 (2)(h): "the last row in the window at rest
+ * shows a third of its height or more, or nothing, with no bare band under the last whole row: the rows grow
+ * by the same amount till the window's foot is a whole row's foot"): the lines over the one the window's foot
+ * cuts grow alike, and what stands under each in the window (its hairline, the lines after it) goes down with
+ * it. A window lower than its first line cuts that line, which shows more than a third of itself.
+ */
+function restList(pane: LayoutElement, rows: LayoutElement[]): void {
+  const lines = rows.filter((row) => row.hidden !== true && kids(pane).includes(row)).sort((a, b) => boxOf(a)[Y]! - boxOf(b)[Y]!);
+  const room = boxOf(pane)[H]!;
+  const cut = lines.findIndex((row) => bottom(row) > room + HAIR);
+  if (cut <= 0) return;
+  if (room - boxOf(lines[cut]!)[Y]! >= boxOf(lines[cut]!)[H]! * LAST_ROW_SHOWS - HAIR) return;
+  const more = (room - bottom(lines[cut - 1]!)) / cut;
+  if (more <= HAIR) return;
+  // From the lowest up, so that each line's foot is still where it stood.
+  for (const line of lines.slice(0, cut).reverse()) {
+    const at = bottom(line);
+    for (const k of kids(pane)) if (k !== line && boxOf(k)[Y]! >= at - HAIR) lowered(k, more);
+    lineHigh(line, boxOf(line)[H]! + more);
+  }
+}
+
+/**
+ * The rows that grew or closed, taken up by what holds them: what stands under a row in its frame moves by what
+ * the row changed, from the frame's foot up, and a frame that is no window ends with its rows as it did. A
+ * frame that grew may reach down to what stands under it with words of its own (the foot's buttons, the gold,
+ * the note), less the room its rows keep to its own edge; a picture it reaches is not drawn (RULES.md l.111:
+ * "then the chest is not drawn ... what the player won comes first"). Returns what a frame still asks beyond
+ * that (a list of the phone's largest Text sizes and a chest of five).
+ */
+function restack(elements: LayoutElement[], rows: LayoutElement[], grew: Map<LayoutElement, number>, stood: Map<LayoutElement, number>): number {
+  let asks = 0;
+  const holders = new Set<LayoutElement | undefined>([...grew.keys()].map((row) => [...each(elements)].find((el) => kids(el).includes(row))));
+  for (const holder of holders) {
+    if (holder === undefined) continue;
+    const was = bottom(holder);
+    let all = 0;
+    for (const row of [...grew.keys()].filter((r) => kids(holder).includes(r)).sort((a, b) => stood.get(b)! - stood.get(a)!)) {
+      const by = grew.get(row)!;
+      const at = stood.get(row)!;
+      for (const k of kids(holder)) if (k !== row && boxOf(k)[Y]! >= at - HAIR) k.box = [boxOf(k)[X]!, boxOf(k)[Y]! + by, boxOf(k)[W]!, boxOf(k)[H]!];
+      all += by;
+    }
+    if (isPane(holder)) restList(holder, rows);
+    if (isPane(holder) || Math.abs(all) < HAIR || !elements.includes(holder)) continue;
+    holder.box = [boxOf(holder)[X]!, boxOf(holder)[Y]!, boxOf(holder)[W]!, boxOf(holder)[H]! + all];
+    const under = elements.filter((el) => el !== holder && el.hidden !== true && boxOf(el)[Y]! >= was - HAIR && boxOf(el)[X]! < right(holder) && right(el) > boxOf(holder)[X]!);
+    // The overflow's note stands under the last row (RULES.md, P2C-60 (e): "the overflow note stands S.gap under
+    // the last row"): it goes with the frame's foot, up or down, and keeps under it what it kept over it.
+    const notes = under.filter((el) => find([el], (d) => d.text_key === KEY_OVERFLOW) !== null);
+    const worded = under.filter((el) => !notes.includes(el) && find([el], (d) => d.text_key !== undefined || d.name_id !== undefined || d.text !== undefined) !== null);
+    const inset = Math.min(...kids(holder).map((k) => boxOf(k)[X]!));
+    const noteRoom = notes.reduce((sum, n) => sum + boxOf(n)[H]! + (boxOf(n)[Y]! - was), 0);
+    const page = Math.max(was, ...elements.filter((el) => el.hidden !== true && !(boxOf(el)[Y]! <= boxOf(holder)[Y]! && bottom(el) >= was && boxOf(el)[X]! <= boxOf(holder)[X]! && right(el) >= right(holder))).map(bottom));
+    const limit = Math.max(Math.min(was, bottom(holder)), (worded.length > 0 ? Math.min(...worded.map((el) => boxOf(el)[Y]!)) - inset : page) - noteRoom);
+    const over = bottom(holder) - limit;
+    if (over > HAIR) {
+      // The list asks more than the page has under it: it is a window that scrolls, as the composer lays the
+      // same list at the largest Text size (chest_war_chest_upright_phone_t150: the frame, and over it a window
+      // cut at its top and foot that holds the lines). PICK (the composed window keeps the bar's width free of
+      // its lines; the lines here keep the width the file gave them): the window is as wide as the frame, so the
+      // bar stands on the frame's own edge, beside the lines and on none.
+      const top = Math.min(...kids(holder).map((k) => boxOf(k)[Y]!));
+      const pane: LayoutElement = { name: holder.name, clip: 'y', box: [boxOf(holder)[X]!, boxOf(holder)[Y]! + top, boxOf(holder)[W]!, limit - boxOf(holder)[Y]! - top - inset], children: kids(holder) };
+      for (const k of kids(pane)) k.box = [boxOf(k)[X]!, boxOf(k)[Y]! - top, boxOf(k)[W]!, boxOf(k)[H]!];
+      holder.children = [];
+      holder.box = [boxOf(holder)[X]!, boxOf(holder)[Y]!, boxOf(holder)[W]!, limit - boxOf(holder)[Y]!];
+      elements.splice(elements.indexOf(holder) + 1, 0, pane);
+      restList(pane, rows);
+    }
+    for (const n of notes) n.box = [boxOf(n)[X]!, boxOf(n)[Y]! + bottom(holder) - was, boxOf(n)[W]!, boxOf(n)[H]!];
+    for (const el of under) if (!worded.includes(el) && !notes.includes(el) && boxOf(el)[Y]! < bottom(holder) - HAIR) el.hidden = true;
+    asks = Math.max(asks, over);
+  }
+  return asks;
+}
+
+/** The rows of cards as they stand: from the top, each from the left. */
+function cardRows(cards: LayoutElement[]): LayoutElement[][] {
+  const groups: LayoutElement[][] = [];
+  for (const card of [...cards].sort((a, b) => boxOf(a)[Y]! - boxOf(b)[Y]! || boxOf(a)[X]! - boxOf(b)[X]!)) {
+    const last = groups.at(-1);
+    if (last !== undefined && Math.abs(boxOf(last[0]!)[Y]! - boxOf(card)[Y]!) < HAIR) last.push(card); else groups.push([card]);
+  }
+  return groups;
+}
+/**
+ * A window's last row at rest (game-plan/LEAD-RULINGS.md l.653, LR494 (2)(h): "the last row in the window at
+ * rest shows a third of its height or more, or nothing, with no bare band under the last whole row: the rows
+ * grow by the same amount till the window's foot is a whole row's foot"). `room`, the window's height; `after`,
+ * what stands under the cards in the window and goes down with them. A window lower than its first row cuts
+ * that row, which shows more than a third of itself.
+ */
+function restRows(groups: LayoutElement[][], room: number, after: LayoutElement[]): void {
+  const cut = groups.findIndex((group) => Math.max(...group.map(bottom)) > room + HAIR);
+  if (cut <= 0) return;
+  const row = groups[cut]!;
+  const shows = room - boxOf(row[0]!)[Y]!;
+  if (shows >= Math.max(...row.map((c) => boxOf(c)[H]!)) * LAST_ROW_SHOWS - HAIR) return;
+  const more = (room - Math.max(...groups[cut - 1]!.map(bottom))) / cut;
+  if (more <= HAIR) return;
+  let lower = 0;
+  groups.forEach((group, i) => {
+    for (const card of group) {
+      if (lower > 0) lowered(card, lower);
+      if (i < cut) taller(card, more);
+    }
+    if (i < cut) lower += more;
+  });
+  for (const el of after) lowered(el, lower);
+}
+
+/**
+ * The cards of a file, where a card grew for the lines of its rank (game-plan/GAME-PLAN-text.md l.34: "A
+ * screen answers in this order: a row or card grows in height ... never smaller type"). The cards of a row are
+ * as high as its highest, as the files lay them, and the rows under it go down by what it grew, once.
+ *
+ * In a window the composer laid (the phones' and the largest Text sizes' `the cards`) that is all, with the
+ * rule of the window's last row at rest (`restRows`).
+ *
+ * On the page itself: what stands under the cards with words of its own (the gold, `COLLECT`, `Redraw`, its
+ * reason, `Skip`) does not move (game-plan/LEAD-RULINGS.md l.653, LR494 (2)(h): "`COLLECT`, `Redraw` and
+ * `Skip` never scroll"); the overflow's note goes with the cards' foot (RULES.md, P2C-60 (e): "the overflow
+ * note stands S.gap under the last row"); a picture the cards reach is not drawn
+ * (research/round7/compose/look/chest/RULES.md l.111, rule 22: "then the chest is not drawn ... what the
+ * player won comes first"). Where the cards then ask more than the page has over its foot, they stand in a
+ * window that scrolls between the head and the foot (rule 22: "the cards scroll between the head and the foot
+ * row, which do not move"; the composed chest_summary_no_redraw_upright_phone_t150 lays that window).
+ * PICK (LR494 (2)(h) says "At 100% nothing scrolls", MEASURED there on the composed samples; a rank of the
+ * data brings more lines than a sample's; the lead's working pick of Dec 5, 2026, 11:56 PM MT: "a chest's
+ * cards may scroll at 100 percent where a rank of the data brings more lines than the page holds; COLLECT,
+ * Redraw, Skip and the gold never scroll; no type goes smaller"): the window stands at every Text size where
+ * the cards ask it.
+ * PICK (the room between the window's foot and what stands under it is ruled nowhere for a page the binder
+ * lays): the least room the file keeps about its cards: between two of them, over them to the head, and under
+ * them to the foot.
+ * PICK (the composed window keeps the bar's width free of its cards, which are composed narrower for it, about
+ * twice the bar; a card of the page keeps the width the file gave it): the window reaches right of the cards
+ * by twice the family's bar (src/data/ui/rules.json `scrollbar_w`), as far as the family's design box and its
+ * own margin beside it go (LR515 (c): the margin is the family's own on every window), so the bar stands beside
+ * the cards; where the page has no such room it stands on the last card's edge, as the list's does on its
+ * frame's (`restack`).
+ * The cards of a file keep their picture fields alike (`evenFields`).
+ */
+function stackCards(elements: LayoutElement[], rows: LayoutElement[], grew: Map<LayoutElement, number>, gave: Map<LayoutElement, number>, stood: Map<LayoutElement, number>, file: LayoutFile): void {
+  const cards = rows.filter((row) => row.hidden !== true);
+  evenFields(cards, gave);
+  if (!cards.some((row) => (grew.get(row) ?? 0) > HAIR)) return;
+  const holder = [...each(elements)].find((el) => kids(el).includes(cards[0]!));
+  const beside = holder === undefined ? elements : kids(holder);
+  const was = Math.max(...cards.map((row) => stood.get(row)!));
+  const groups = cardRows(cards);
+  // The least gap the file keeps between two cards, across or down.
+  const gaps: number[] = [];
+  groups.forEach((group, i) => {
+    group.forEach((card, j) => { if (j > 0) gaps.push(boxOf(card)[X]! - right(group[j - 1]!)); });
+    if (i > 0) gaps.push(boxOf(group[0]!)[Y]! - Math.max(...groups[i - 1]!.map((c) => stood.get(c)!)));
+  });
+  // Each row as high as its highest card; the rows under it lower by what it grew.
+  let moved = 0;
+  for (const group of groups) {
+    const by = Math.max(0, ...group.map((c) => grew.get(c) ?? 0));
+    for (const card of group) {
+      const own = grew.get(card) ?? 0;
+      if (by - own > HAIR) taller(card, by - own);
+      if (moved > 0) lowered(card, moved);
+    }
+    moved += by;
+  }
+  if (holder !== undefined) {
+    // In a window: what stands under the cards in it goes down with them.
+    const after = beside.filter((el) => !rows.includes(el) && boxOf(el)[Y]! >= was - HAIR);
+    for (const el of after) lowered(el, moved);
+    if (isPane(holder)) restRows(groups, boxOf(holder)[H]!, after);
+    return;
+  }
+  const left = Math.min(...cards.map((c) => boxOf(c)[X]!));
+  const wide = Math.max(...cards.map(right)) - left;
+  const top = Math.min(...cards.map((c) => boxOf(c)[Y]!));
+  const across = (el: LayoutElement): boolean => boxOf(el)[X]! < left + wide && right(el) > left;
+  const under = elements.filter((el) => !rows.includes(el) && el.hidden !== true && el.pin === undefined && boxOf(el)[Y]! >= was - HAIR && across(el));
+  const notes = under.filter((el) => find([el], (d) => d.text_key === KEY_OVERFLOW) !== null);
+  const worded = under.filter((el) => !notes.includes(el) && find([el], (d) => d.text_key !== undefined || d.name_id !== undefined || d.text !== undefined) !== null);
+  for (const n of notes) lowered(n, moved);
+  const end = Math.max(...cards.map(bottom), ...notes.map(bottom));
+  // A picture the cards reach is not drawn.
+  for (const el of under) if (!worded.includes(el) && !notes.includes(el) && boxOf(el)[Y]! < end - HAIR) el.hidden = true;
+  // The page's foot for the cards: the first worded thing under them, less the room the file keeps about its
+  // cards; the foot of the family's design box where nothing stands under them.
+  const design = designBox(file.shape);
+  const first = worded.length > 0 ? Math.min(...worded.map((el) => boxOf(el)[Y]!)) : design.y + design.height;
+  const stoodEnd = Math.max(was, ...notes.map((n) => bottom(n) - moved));
+  const over = elements.filter((el) => !rows.includes(el) && el.hidden !== true && el.pin === undefined && across(el) && bottom(el) <= top + HAIR).map((el) => top - bottom(el));
+  const keep = worded.length > 0 ? Math.max(0, Math.min(first - stoodEnd, ...gaps, ...over)) : 0;
+  const foot = first - keep;
+  if (end <= foot + HAIR) return;
+  // The cards ask more than the page has over its foot: a window that scrolls, from the cards' top to that foot.
+  const inside = elements.filter((el) => cards.includes(el) || notes.includes(el));
+  const bar = (rules.shapes as unknown as Record<string, { scrollbar_w: number }>)[file.shape]!.scrollbar_w;
+  const reach = Math.max(0, Math.min(bar + bar, design.x + design.width + (file.shape === 'computer' ? 0 : ownMargin(file.shape).right) - (left + wide)));
+  const pane: LayoutElement = { name: CARDS_WINDOW, clip: 'y', box: [left, top, wide + reach, foot - top], children: inside };
+  elements.splice(elements.indexOf(inside[0]!), 0, pane);
+  for (const k of inside) {
+    k.box = [boxOf(k)[X]! - left, boxOf(k)[Y]! - top, boxOf(k)[W]!, boxOf(k)[H]!];
+    elements.splice(elements.indexOf(k), 1);
+  }
+  restRows(cardRows(cards), foot - top, notes);
+}
+
+/** A row with its reward: the name, the picture, the rank change (or the kind of a chosen change), and the lines of the rank. Returns what the row grew by; `gave` takes what a card's picture field gave. */
+function bindRow(row: LayoutElement, reward: Reward, lines: Line[], form: RowForm | null, file: LayoutFile, grows: boolean, gave: Map<LayoutElement, number>): number {
+  const name = kids(row).find((k) => k.name_id !== undefined)!;
+  const words = rankWords(row)!;
+  const art = find(kids(row), (k) => k.picture !== undefined);
   setText(name, itemName(reward.item));
   // The picture of the item, by the file's own way of naming it.
   if (art?.picture !== undefined) art.picture = art.picture.replace(/[^/]+(?=\.\w+$)/, reward.item);
   if (reward.kind === 'rank') words.vars = { from: reward.from, to: reward.to };
   else { words.text_key = `run.chest.choice_badge_${reward.kind}`; delete words.vars; }
+  // A file whose rows hold no stat line (a peak's small card: "the foot one line, the rank change", RULES.md l.113) shows none.
+  if (form === null) return 0;
+  return form.list ? layLine(row, words, lines, form, file) : layCard(row, words, lines, form, file, grows, gave);
 }
 
-export const bind: Binder = (elements, { state }) => {
-  if (state === null) return;
+// ---------------------------------------------------------------------------------------------------------------
+// THE SHOW (kit/addenda/030-the-chests-show.md): the moving moments before the summary, each a composed file of
+// its own. The app counts the show (rule 1: "The show is the app's") and says which part stands; the binder
+// draws that part's file from the open chest: its items as risers (chest_burst), as tiles (chest_lock_in), as
+// cards (the peaks), and the gold figure.
+
+/** The parts of the show by the schedule's own words (src/app/chest-show `MomentName`; src/ui does not import src/app). */
+export type ShowPart = 'lands' | 'lid' | 'rise' | 'lock' | 'peak' | 'calm';
+
+/**
+ * What the binder cannot read from the rules' state: where the app's count of the show stands.
+ * Absent, a file shows its moment at its end: every place locked; the figure whole on the locks and the peaks.
+ */
+export interface ShowAt {
+  /** How many of the chest's places have begun to lock, in the places' order (addendum 030, rule 2). */
+  locked: number;
+  /**
+   * The share of the chest's whole gold the figure shows, 0 to 1 (rule 3: "The figure counts from 0 through
+   * moment 4 and stands at the chest's whole gold ... at the last lock's end"); null before the count begins.
+   * PICK (game-plan/SCREENS-run.md l.447 to l.449, moments 1 to 3: "coin counter reads `+0`", and the composed
+   * files of those moments hold the plate with that figure): before the count the plate stands with the figure
+   * of nothing counted, so null and 0 draw the same.
+   */
+  gold: number | null;
+}
+
+/**
+ * Where the app's count stands, as the app gives it on the run's own words.
+ * PICK (the field is the app's to give, src/ui/flow.ts `RunUi`, the apps builder's file): it is read as
+ * `chestShow`, by its type here, until `RunUi` names it.
+ */
+export const showAt = (ui: RunUi): ShowAt | null => (ui as RunUi & { chestShow?: ShowAt }).chestShow ?? null;
+
+/** The counts of places a chest may hold, rising (the counts of `chest_odds`). */
+export function chestCounts(): number[] {
+  return Object.keys(settings.chest_odds.value as Record<string, number>).map(Number).sort((a, b) => a - b);
+}
+
+/** The peaks' files, in the order of the counts (game-plan/SCREENS-run.md, Screens 6, 7 and 8: one item, three, five). */
+const PEAKS = ['chest_peak_one', 'chest_peak_three', 'chest_peak_five'] as const;
+const PARTS: Record<Exclude<ShowPart, 'peak'>, string> = { lands: 'chest_lands', lid: 'chest_open', calm: 'chest_open', rise: 'chest_burst', lock: 'chest_lock_in' };
+
+/**
+ * The composed moment of a part of the show (SCREENS-run.md l.447 to l.450: the chest lands, `Open`, the light
+ * bursts, each item locks in; addendum 030, rule 10: "The chest stands as the calm open-chest frame"). A peak
+ * is its count's, by the count's place among the data's counts, so no count is typed.
+ */
+export function showMoment(part: ShowPart, overlay: ChestOverlay): string {
+  if (part !== 'peak') return PARTS[part];
+  const counts = chestCounts();
+  const peak = counts.length === PEAKS.length ? PEAKS[counts.indexOf(overlay.count)] : undefined;
+  if (peak === undefined) throw new Error(`No peak is composed for a chest of ${overlay.count} places: the data names ${counts.join(', ')}`);
+  return peak;
+}
+
+/** The item a picture shows, or null. */
+const itemAt = (el: LayoutElement): string | null => {
+  const id = el.picture === undefined ? null : pictureItem(el.picture);
+  return id !== null && ITEM_IDS.has(id) ? id : null;
+};
+
+/** A place of the show's items in a file: the element that stands there and the picture it holds. */
+interface ShowPlace { el: LayoutElement; art: LayoutElement }
+/**
+ * The places a file of the show holds for the chest's items, in the file's order: an item's picture standing
+ * by itself on the page (a riser of chest_burst), or a frame that holds nothing but one (a tile of
+ * chest_lock_in). A card has a name and is a row (rewardRows); a slot of the HUD is pinned to the window.
+ */
+function showPlaces(elements: LayoutElement[]): ShowPlace[] {
+  const out: ShowPlace[] = [];
+  for (const el of elements) {
+    if (el.pin !== undefined) continue;
+    if (itemAt(el) !== null) { out.push({ el, art: el }); continue; }
+    const inside = kids(el);
+    if (inside.length === 1 && itemAt(inside[0]!) !== null) out.push({ el, art: inside[0]! });
+  }
+  return out;
+}
+
+const midX = (el: LayoutElement): number => boxOf(el)[X]! + boxOf(el)[W]! / HALF;
+const midY = (el: LayoutElement): number => boxOf(el)[Y]! + boxOf(el)[H]! / HALF;
+const onHalf = (n: number): number => Math.round(n * HALF) / HALF;
+/** A value on the file's own line through its places: between two of them, and past the outer ones by the outer step. */
+function along(at: number, values: number[]): number {
+  if (values.length === 1) return values[0]!;
+  const last = values.length - 1;
+  const from = Math.max(0, Math.min(last - 1, Math.floor(at)));
+  return values[from]! + (at - from) * (values[from + 1]! - values[from]!);
+}
+function scaleBoxes(list: LayoutElement[], by: number): void {
+  for (const el of list) {
+    if (el.box !== undefined) el.box = el.box.map((n) => n * by);
+    scaleBoxes(kids(el), by);
+  }
+}
+
+/**
+ * The file's places made the places of `n` items. The files compose three (RULES.md l.29: "`burst`: three
+ * items in a fan, the outer two turned 8 degrees. `lock_in`: three tiles ... the middle one 10 higher"), and a
+ * chest holds one, three or five places, of which some may pay gold and show no item.
+ * PICK (no file composes the fan or the tiles of another count; RULES.md l.119, rule 30: "the fan of `burst`
+ * with `rotate` at the painted spread", the tiles "as high as the piece's own proportion gives"): `n` items
+ * stand about the file's middle place on the file's own steps (its step across, its drop and its turn from one
+ * place to the next, each side its own), so three stand as composed, one in the middle and five reach two steps
+ * out; where they would pass the page's side margin (`Skip`'s left edge, mirrored about the middle) they are
+ * made smaller together about the middle, places and pictures alike, until they hold.
+ * Returns the places, in order; a file's place that is not needed is not shown.
+ */
+function spread(elements: LayoutElement[], places: ShowPlace[], n: number): ShowPlace[] {
+  const file = places.length;
+  if (file === 0) return [];
+  for (const p of places.slice(n)) p.el.hidden = true;
+  if (n === 0) return [];
+  const xs = places.map((p) => midX(p.el));
+  const ys = places.map((p) => midY(p.el));
+  const turns = places.map((p) => p.el.rotate ?? 0);
+  const [, , w, h] = boxOf(places[0]!.el) as [number, number, number, number];
+  const mid = (file - 1) / HALF;
+  // The place of the i-th of n on the file's line: the file's middle is the middle of the n.
+  const at = (i: number): number => mid + i - (n - 1) / HALF;
+  const cx = along(mid, xs);
+  const cy = along(mid, ys);
+  const skip = byKey(elements, KEY_SKIP)[0];
+  const margin = skip === undefined ? null : boxOf(skip)[X]!;
+  let by = 1;
+  if (margin !== null && cx > margin) {
+    const reach = Math.max(cx - (along(at(0), xs) - w / HALF), along(at(n - 1), xs) + w / HALF - cx);
+    if (reach > cx - margin + HAIR) by = (cx - margin) / reach;
+  }
+  const last = places[file - 1]!;
+  const out: ShowPlace[] = [];
+  const made: LayoutElement[] = [];
+  for (let i = 0; i < n; i++) {
+    let place = places[i];
+    if (place === undefined) {
+      // One more than the file composed: a copy of its last place, named by its number among the places.
+      const el = structuredClone(last.el);
+      const number = i + 1;
+      el.name = `${last.el.name} ${number}`;
+      for (const k of each(kids(el))) k.name = `${k.name} ${number}`;
+      place = { el, art: last.art === last.el ? el : kids(el)[0]! };
+      made.push(el);
+    }
+    const { el } = place;
+    if (Math.abs(by - 1) > HAIR) scaleBoxes(kids(el), by);
+    const x = cx + (along(at(i), xs) - cx) * by;
+    const y = cy + (along(at(i), ys) - cy) * by;
+    el.box = [onHalf(x - (w * by) / HALF), onHalf(y - (h * by) / HALF), w * by, h * by];
+    const turn = along(at(i), turns);
+    if (Math.abs(turn) > HAIR) el.rotate = turn; else delete el.rotate;
+    delete el.hidden;
+    out.push(place);
+  }
+  if (made.length > 0) elements.splice(elements.indexOf(last.el) + 1, 0, ...made);
+  return out;
+}
+
+/**
+ * The show's items on a file that holds places for them: each rank the chest brings, in the places' order, as
+ * its item's picture. A place that has not begun to lock stands unframed where its tile will stand
+ * (SCREENS-run.md l.449 and l.450: "three unframed item icons ... rising", then "Three framed item tiles");
+ * PICK (no line says what a place shows between the stream and its own lock): its picture, without the frame. A chest with a change ready has no place before the choice and shows no item (addendum 030,
+ * rule 6: "the items are not drawn until the choice is made").
+ */
+function bindShowItems(elements: LayoutElement[], overlay: ChestOverlay, rewards: Reward[], at: ShowAt | null): boolean {
+  const places = showPlaces(elements);
+  if (places.length === 0) return false;
+  const framed = places.some((p) => p.art !== p.el);
+  // The place of the chest each row stands for: a place that pays gold locks as any does and shows no item.
+  const of = overlay.places.map((p, i) => (p.kind === 'gold' || p.item === null ? -1 : i)).filter((i) => i >= 0);
+  const locked = at?.locked ?? overlay.places.length;
+  spread(elements, places, rewards.length).forEach((place, i) => {
+    showItem(place.art, rewards[i]!.item);
+    if (place.art !== place.el && (of[i] ?? i) >= locked) delete place.el.part;
+  });
+  return framed;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// ONE CHEST, ONE SIZE (the lead's ruling of Dec 6, 2026, 2:52 AM MT, on the sixth reader's O1496: "ONE CHEST,
+// ONE SIZE: the open chest's body is drawn at the closed chest's width in every window, its base where the
+// closed one's stood, the lid rising above it; the buttons stand clear under its foot by the kit's own gap;
+// ... nothing is laid over it"; as he ruled it on the sheet of the three ways, 4:31 AM MT: way B, the landing's
+// size kept, the cards over the open top, the buttons clear by the pair's gap, and no chest on a file that
+// holds none).
+//
+// READ: the composed files give the chest a box of its own in every moment (the computer's: 430 wide as it
+// lands, 301 under a peak of one, 344 under a summary of one), and the painter lays the kit's piece whole in
+// that box, as large as the box holds (src/ui/compose.ts `standInPart`; src/ui/kit-register.ts `lay`). The
+// kit's two pieces are painted on one canvas width, the body at one scale and one place of it, the foot on the
+// foot (tests/world/kit/ui_kit.offered.test.ts: "the two chests are of one width ..."), and each is made
+// smaller once, whole, to its own widest draw (the register's `trimmed`). Two boxes of ONE WIDTH, each of its
+// piece's own shape, on one foot line, are therefore one chest: the body as wide, the lid rising over it.
+
+/** The summaries' files (src/ui/flow.ts `runScreen` names the one that stands). */
+const [SUMMARY_ONE, SUMMARY_PLAIN, SUMMARY_DIM, SUMMARY_PAYS, SUMMARY_MOST] = ['chest_summary_one', 'chest_summary_no_redraw', 'chest_summary_redraw_0', 'chest_overflow', 'chest_war_chest'] as const;
+/** The composed file whose foot holds two buttons side by side: its gap is the gap under the chest's foot. */
+const PAIR_FILE = 'chest_summary_redraw_1';
+const SUMMARIES = [SUMMARY_ONE, SUMMARY_PLAIN, SUMMARY_DIM, PAIR_FILE, SUMMARY_PAYS, SUMMARY_MOST] as const;
+/** Every composed moment a chest may stand on, from its landing to COLLECT. */
+const CHEST_MOMENTS: readonly string[] = [...new Set([...Object.values(PARTS), ...PEAKS, ...SUMMARIES])];
+const LANDING = PARTS.lands;
+
+/** The chest on a file: the element at its top whose picture stands in for a piece the kit has cut, with that piece's size as cut. */
+interface ChestStand { el: LayoutElement; wide: number; high: number }
+const isCut = (part: string): boolean => COMMITTED.parts[part] !== undefined;
+function chestOn(elements: LayoutElement[]): ChestStand | null {
+  for (const el of elements) {
+    if (el.pin !== undefined || el.box === undefined || el.part !== undefined) continue;
+    const part = standInPart(el.picture, isCut);
+    if (part === undefined) continue;
+    const [wide, high] = COMMITTED.parts[part]!.size;
+    return { el, wide, high };
+  }
+  return null;
+}
+
+const besideX = (a: number[], b: number[]): boolean => a[X]! < b[X]! + b[W]! - HAIR && b[X]! < a[X]! + a[W]! - HAIR;
+const hasTableWords = (el: LayoutElement): boolean => find([el], (d) => d.text_key !== undefined || d.name_id !== undefined) !== null;
+
+/**
+ * The gap under the chest's foot.
+ * PICK (the ruling says "by the kit's own gap"; src/data names no gap, and the composer's `gap` is not carried
+ * into the build): the room the same family's composed pair of `Redraw` and `COLLECT` keeps between its two
+ * buttons: across where they stand side by side, down where one stands over the other. None where no such
+ * pair is to hand.
+ */
+function footGap(elements: LayoutElement[] | undefined): number {
+  const pair = (elements ?? []).filter((el) => el.text_key === KEY_COLLECT || el.text_key === KEY_REDRAW);
+  if (pair.length <= 1) return 0;
+  const [left, next] = [...pair].sort((a, b) => boxOf(a)[X]! - boxOf(b)[X]!) as [LayoutElement, LayoutElement];
+  if (boxOf(next)[X]! >= right(left) - HAIR) return boxOf(next)[X]! - right(left);
+  const [upper, lower] = [...pair].sort((a, b) => boxOf(a)[Y]! - boxOf(b)[Y]!) as [LayoutElement, LayoutElement];
+  return boxOf(lower)[Y]! >= bottom(upper) - HAIR ? boxOf(lower)[Y]! - bottom(upper) : 0;
+}
+
+/**
+ * Where a file lets the chest end: the foot of the chest's own box in it, lifted until every button of the
+ * file that stands under the chest's top, across the landing's span, is `gap` clear of it.
+ */
+function footOn(elements: LayoutElement[], chest: LayoutElement, span: number[], gap: number): number {
+  const buttons = elements.filter((el) => el.pin === undefined && (el.text_key === KEY_COLLECT || el.text_key === KEY_REDRAW || el.text_key === KEY_SKIP));
+  return Math.min(bottom(chest), ...buttons.filter((b) => besideX(boxOf(b), span) && boxOf(b)[Y]! > boxOf(chest)[Y]!).map((b) => boxOf(b)[Y]! - gap));
+}
+
+/**
+ * The chest of this file as wide as the landing's and where the landing's stands across, of its piece's own
+ * shape, on the one foot line of its window and Text size: the lowest line every file that holds a chest
+ * lets it end on (`footOn`). So the closed chest and the open one are one chest from the landing to COLLECT,
+ * whatever the chest holds.
+ * PICK (the ruling: "its base where the closed one's stood"; the files stand the chest on unlike lines, the
+ * upright phone's summary higher than its show, and a button of the computer's and the iPad's summaries lies
+ * over the composed foot): one line for all the files of a window at one Text size, the highest of theirs.
+ * A file that holds no chest is given none. With no file but its own to hand (a test that binds by hand; the
+ * page asks for the others and lays the screen when they have come) the chest keeps its own file's width.
+ */
+function oneChest(elements: LayoutElement[], file: LayoutFile, sibling: ((moment: string) => LayoutFile | null) | undefined): LayoutElement | null {
+  const own = chestOn(elements);
+  if (own === null) return null;
+  const lists = sibling === undefined ? [] : CHEST_MOMENTS.map((moment) => sibling(moment)?.elements).filter((list): list is LayoutElement[] => list !== undefined);
+  const landing = chestOn(sibling?.(LANDING)?.elements ?? []);
+  const span = boxOf((landing ?? own).el);
+  const gap = footGap(sibling?.(PAIR_FILE)?.elements ?? file.elements);
+  let foot = footOn(file.elements, chestOn(file.elements)?.el ?? own.el, span, gap);
+  for (const list of lists) {
+    const stand = chestOn(list);
+    if (stand !== null) foot = Math.min(foot, footOn(list, stand.el, span, gap));
+  }
+  const high = span[W]! * (own.high / own.wide);
+  own.el.box = [span[X]!, foot - high, span[W]!, high];
+  return own.el;
+}
+
+/**
+ * The opened chest is drawn whole and clear, or not at all (research/round7/compose/look/chest/RULES.md l.125,
+ * rule 21: "it is never drawn half hidden"). The cards may lie over the open top (the ruling's way B).
+ * PICK (no line says how much of the chest a card may cover): the chest is half hidden where the half of its
+ * box or more lies under what is drawn after it with words of the text table (a card, the cards' window, the
+ * note, the gold, a button). A stand-in for a painting the build does not hold says words of its own and none
+ * of the table: it hides no chest.
+ */
+function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
+  const [left, top, wide, high] = boxOf(chest) as [number, number, number, number];
+  if (!(wide > 0 && high > 0)) return true;
+  const over = elements.slice(elements.indexOf(chest) + 1).filter((el) => el.hidden !== true && el.pin === undefined && hasTableWords(el))
+    .map((el) => [Math.max(left, boxOf(el)[X]!), Math.max(top, boxOf(el)[Y]!), Math.min(left + wide, right(el)), Math.min(top + high, bottom(el))] as const).filter(([x0, y0, x1, y1]) => x1 > x0 && y1 > y0);
+  // What they cover together: strip by strip across, the lengths down that any of them covers.
+  const cuts = [...new Set(over.flatMap(([x0, , x1]) => [x0, x1]))].sort((a, b) => a - b);
+  let under = 0;
+  cuts.slice(1).forEach((to, i) => {
+    const from = cuts[i]!;
+    let at = top;
+    for (const [, y0, , y1] of over.filter(([x0, , x1]) => x0 <= from && x1 >= to).sort((a, b) => a[1] - b[1])) {
+      if (y1 > at) { under += (y1 - Math.max(y0, at)) * (to - from); at = y1; }
+    }
+  });
+  return under * HALF >= wide * high - HAIR;
+}
+
+/**
+ * The summary a chest's showing ends on, by the words the flow names it with (src/ui/flow.ts `runScreen`, which
+ * is not this builder's file: tests/ui/binders/chest-one-size.test.ts holds the two equal).
+ */
+export function summaryMoment(state: State, overlay: ChestOverlay): string {
+  const form = summaryForm(state, overlay);
+  if (form === 'five') return SUMMARY_MOST;
+  if (form === 'overflow') return SUMMARY_PAYS;
+  const one = overlay.places.length <= 1;
+  if (!state.meta.start.purchases.chestRedraw) return one ? SUMMARY_ONE : SUMMARY_PLAIN;
+  if (redrawDim(state, overlay) !== null) return SUMMARY_DIM;
+  return one ? SUMMARY_ONE : PAIR_FILE;
+}
+
+/**
+ * A CHEST IS DRAWN THROUGH ITS WHOLE SHOWING OR NOT AT ALL (the lead's ruling of Dec 6, 2026, 7:23 AM MT: "A
+ * chest that stands on the calm frame and the summary and is gone at its peak reads as a flicker ...; rule 21
+ * and way B are kept, they are judged once a showing and not a frame. ... the chest KEEPS ITS CALM BOX through
+ * the peak (the burst plays at that box, nothing grows); only if the calm box itself lies half or more under
+ * the cards is the chest not drawn, and then on no frame of that showing").
+ * The chest has one box from its landing to COLLECT (`oneChest`), so the calm box is the peak's and the
+ * summary's too.
+ * PICK (the ruling names no frame to judge on; under a peak's cards the one box lies half hidden in 4 files of
+ * 204, and on a landing nothing lies over it): the showing is judged where the chest rests under its cards, on
+ * the summary the flow names for it, this file's own where it is the summary. The chest is drawn on every file
+ * of the showing that holds one where the summary's file holds none, or has not come yet (the page lays the
+ * screen again when it has).
+ */
+function hiddenAtRest(elements: LayoutElement[], stand: LayoutElement, ctx: BindContext): boolean {
+  if (find(ctx.file.elements, (el) => el.text_key === KEY_COLLECT) !== null) return halfHidden(elements, stand);
+  const overlay = ctx.state === null ? null : chestOf(ctx.state);
+  const end = overlay === null ? null : ctx.sibling?.(summaryMoment(ctx.state!, overlay)) ?? null;
+  if (end === null) return false;
+  const rest = structuredClone(end.elements);
+  const chest = lay(rest, { ...ctx, file: end });
+  return chest !== null && halfHidden(rest, chest);
+}
+
+export const bind: Binder = (elements, ctx) => {
+  const stand = lay(elements, ctx);
+  // Said last, when everything over the chest stands.
+  if (stand !== null) stand.hidden = hiddenAtRest(elements, stand, ctx);
+};
+
+/** The file bound, all but whether its chest is drawn; the chest it holds, or null. */
+function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContext): LayoutElement | null {
+  if (state === null) return null;
   bindHud(elements, state);
   const overlay = chestOf(state);
-  if (overlay === null) return;
+  if (overlay === null) return null;
+  // The chest at its one size and on its one foot line, before the cards are laid over it.
+  const stand = oneChest(elements, file, sibling);
   const chest = state.field.chests.find((c) => c.id === overlay.chestId);
-  // The reveal (the file with Skip) counts the gold up itself: its plate is left as the file has it.
-  const landing = byKey(elements, KEY_SKIP).length > 0;
   // The gold block: the chest's own gold and the gold of the places with no rank to give, each as Collect credits
   // its line (the composed chest_overflow: 175 beside a note of 25 on a chest of 150).
   const spare = spareGold(overlay);
-  if (chest && !landing) for (const el of byKey(elements, KEY_GOLD)) el.vars = { amount: count(credited(state, chest.baseGold) + (spare > 0 ? credited(state, spare) : 0)) };
+  // The ranks the chest brings: the summary's cards, and the show's risers, tiles and cards. A chest with a change
+  // ready has no place before the choice, so it brings none yet (addendum 030, rule 6).
+  const rewards = rewardsOf(state, overlay);
+  const rows = rewardRows(elements);
+  // The show's items, on a file that holds places for them (chest_burst, chest_lock_in).
+  const show = showAt(ui);
+  const tiles = bindShowItems(elements, overlay, rewards, show);
+  // The figure. On the summary it is the chest's whole gold. On a file of the show (a file with Skip) it is the
+  // share the app's count gives (addendum 030, rule 3); with no word of the app the file shows its moment at its
+  // end: the whole where the items stand locked or as cards (chest_lock_in, the peaks), nothing counted before.
+  const moving = byKey(elements, KEY_SKIP).length > 0;
+  const part = !moving ? 1 : show !== null ? (show.gold ?? 0) : tiles || rows.length > 0 ? 1 : 0;
+  if (chest) for (const el of byKey(elements, KEY_GOLD)) el.vars = { amount: count((credited(state, chest.baseGold) + (spare > 0 ? credited(state, spare) : 0)) * part) };
 
   // The war chest's own gold (exact-rules D1: war_chest_gold is added to its base gold), on the files that hold its pill.
   for (const pill of [...each(elements)].filter((el) => find(kids(el), (k) => k.text_key === KEY_WAR) !== null && !kids(el).some((k) => find([k], (d) => d.text_key === KEY_GOLD) !== null))) {
@@ -164,15 +997,27 @@ export const bind: Binder = (elements, { state }) => {
   }
   for (const el of byKey(elements, KEY_WAR)) el.vars = { amount: count(credited(state, settingNumber('war_chest_gold'))) };
 
-  const rewards = overlay.stage === 'summary' ? rewardsOf(state, overlay) : [];
-  const rows = rewardRows(elements);
   // The overflow's note, told once (SCREENS-run.md l.590): the sum of the gold of the positions with no rank to
   // give, as Collect credits it; with no such position the note and its plate are not shown.
   const notes = byKey(elements, KEY_OVERFLOW).filter((el) => !rows.some((row) => find([row], (d) => d === el) !== null));
   for (const note of notes) {
     if (spare <= 0) { note.hidden = true; for (const el of each(elements)) if (kids(el).includes(note)) el.hidden = true; } else note.vars = { amount: count(credited(state, spare)) };
   }
-  rows.forEach((row, i) => { const reward = rewards[i]; if (reward === undefined) row.hidden = true; else bindRow(row, reward); });
+  // The rows, each with the lines of the rank it brings; then the rows that changed their height are taken up.
+  const form = formOf(rows);
+  const land = state.meta.level.land;
+  const stood = new Map(rows.map((row) => [row, bottom(row)] as const));
+  const grew = new Map<LayoutElement, number>();
+  const gave = new Map<LayoutElement, number>();
+  rows.forEach((row, i) => {
+    const reward = rewards[i];
+    if (reward === undefined) { row.hidden = true; return; }
+    const holder = [...each(elements)].find((el) => kids(el).includes(row));
+    const by = bindRow(row, reward, rewardLines(reward, land), form, file, isPane(holder), gave);
+    if (Math.abs(by) >= HAIR) grew.set(row, by);
+  });
+  // A list's lines are taken up in their frame; a file's cards by their rows.
+  if (form !== null && !form.list) stackCards(elements, rows, grew, gave, stood, file); else restack(elements, rows, grew, stood);
   // The hairline under a row that is not shown goes with it.
   for (const el of each(elements)) {
     const m = /^hairline (\d+)$/.exec(el.name);
@@ -190,4 +1035,5 @@ export const bind: Binder = (elements, { state }) => {
   for (const el of [...byKey(elements, REDRAW_DIM_USED), ...byKey(elements, REDRAW_DIM_NONE)]) {
     if (dim === null) el.hidden = true; else el.text_key = dim;
   }
-};
+  return stand;
+}

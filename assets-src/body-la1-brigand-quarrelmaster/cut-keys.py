@@ -67,6 +67,17 @@ def upper(pa):
     return (int(xs[0]) + int(xs[-1]) + 1) / 2
 
 
+def hood_top(spec, sheet, alpha):
+    """How far below the top of a scale figure's paint its hood's top stands: 0 on the sheets of his plain form (the
+    hood is the top of EN4-2); on a sheet keys.json names in `hoodScale` (his stronger form: the doubled bow's upper
+    limb stands above his hood on EN9-2) the first row of paint in the figure's left `share`."""
+    scale = spec.get('hoodScale')
+    if not scale or sheet not in scale['sheets']:
+        return 0
+    left = alpha[:, :int(alpha.shape[1] * scale['share'])] > ALPHA_MIN
+    return int(np.where(left.any(axis=1))[0][0])
+
+
 def main():
     spec = json.load(open(os.path.join(HERE, 'keys.json')))
     cv = spec['canvas']
@@ -108,10 +119,21 @@ def main():
                 lab, n = ndimage.label(a > firm)
                 sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
                 bodies = [i + 1 for i in range(n) if sizes[i] > BODY_MIN]
+                # a thing painted apart from the pose that holds it (keys.json, `joins`): no body of its own
+                held, objs = {}, ndimage.find_objects(lab)
+                for j in spec.get('joins', {}).get(sheet, []):
+                    bx0, by0, bx1, by1 = j['box']
+                    for i in list(bodies):
+                        sy, sx = objs[i - 1]
+                        if sx.start >= bx0 and sy.start >= by0 and sx.stop <= bx1 and sy.stop <= by1:
+                            bodies.remove(i)
+                            held[i] = names.index(j['to'])
                 if len(bodies) == len(names):
                     bodies.sort(key=lambda i: ndimage.center_of_mass(lab == i)[1])
                     core = np.zeros(a.shape, dtype=int)
                     for k, i in enumerate(bodies):
+                        core[lab == i] = k + 1
+                    for i, k in held.items():
                         core[lab == i] = k + 1
                     _, (iy, ix) = ndimage.distance_transform_edt(core == 0, return_indices=True)
                     own = np.where(a > ALPHA_MIN, core[iy, ix] - 1, -1)
@@ -129,7 +151,7 @@ def main():
                 parts.append((box, Image.fromarray(px, 'RGBA')))
         boxes = [p[0] for p in parts]
         cal = boxes[names.index('cal')]
-        factor = ref_h / (cal[3] - cal[1])
+        factor = ref_h / (cal[3] - cal[1] - hood_top(spec, sheet, np.array(parts[names.index('cal')][1])[:, :, 3]))
         for name, ((x0, y0, x1, y1), part) in zip(names, parts):
             if name == 'cal' or name == 'unused':
                 continue

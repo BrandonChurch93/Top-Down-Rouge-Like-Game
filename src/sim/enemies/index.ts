@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hudOverGround, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wholeOf } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -1095,11 +1095,20 @@ function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
   return state.meta.level.level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
 }
 
-/** The rider's line: his heading, or his facing when he stands still. */
+/**
+ * The rider's line: his heading, or the way forward when he stands still (ENEMIES-behaviours.md l.125, "With
+ * the rider still, use its last facing to pick sides"; GAME-PLAN-systems.md l.92, "Facing is the last
+ * direction ridden; he keeps it while standing still"; addendum 036, rule 6: a rule outside the weapons that
+ * reads the facing where the plan's words mean it reads the way forward).
+ * PICK (addendum 036, rule 6 names the reader and leaves the reading to its owner; the lead took this one on
+ * Dec 5, 2026, 10:57 PM MT): a rider who moves gives his velocity as before; one who stands gives the way
+ * forward, the contract's one function of it (rider.dir, or what is told while a side is told).
+ * To undo: the last term back to `{ x: rider.facing, y: 0 }`.
+ */
 function riderLine(state: State): Vec {
   const rider = state.rider;
   const speed = hypot(rider.vel.x, rider.vel.y);
-  return speed > 0 ? { x: rider.vel.x / speed, y: rider.vel.y / speed } : { x: rider.facing, y: 0 };
+  return speed > 0 ? { x: rider.vel.x / speed, y: rider.vel.y / speed } : wayForward(state);
 }
 
 /** Where a body in pursuit heads. */
@@ -1204,8 +1213,11 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
     liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
     // A card that lays no mark for this body (CardDef.mark, the data's): its blow says so to the picture.
     // A lane that lays its mark carries its card's rectangle as the mark (laneMark); a fan's mark is its shape.
+    // The word of a lane's mark is the way of its tell (the contract's T50, DANGER_MARK_KINDS): 'chevrons' on
+    // a lane the plan gives way A (the Cut-in an elite uses and the Crossing Pair, ENEMIES-behaviours.md l.48,
+    // l.131, l.142; CardDef.chevrons), 'lane' on any other. The shape is a lane's either way.
     ...(card.mark
-      ? (card.kind === 'lane' ? { mark: { kind: 'lane' as const, shape: laneMark({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL), from: state.clock.tick } } : {})
+      ? (card.kind === 'lane' ? { mark: { kind: card.chevrons ? 'chevrons' as const : 'lane' as const, shape: laneMark({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL), from: state.clock.tick } } : {})
       : { mark: { kind: 'none' as const, shape, from: state.clock.tick } }),
   });
   ai.hz = hazard.id;
@@ -2394,6 +2406,8 @@ export const enemies: EnemiesModule = {
         ...(hit.smite === true ? { smite: true } : {}), ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
         ...(hit.source === undefined ? {} : { source: hit.source }),
         ...fromOf(hit),
+        // T51 (events.ts, enemyHit.kind; SOUND.md l.166): a tick of a status says so, by the contract's one reading.
+        ...hitKindTold(hit),
       });
       return { dealt: landed, killed: false };
     }
@@ -2438,6 +2452,9 @@ export const enemies: EnemiesModule = {
       // weapon of the rider dealt says so on the event as on the request; absent when the request has none.
       ...(hit.source === undefined ? {} : { source: hit.source }),
       ...fromOf(hit),
+      // T51 (events.ts, enemyHit.kind; SOUND.md l.166, "no sound for a tick of damage"): the request's kind is
+      // told only where it says 'status', by the contract's one reading; absent on every blow.
+      ...hitKindTold(hit),
     });
     const killed = e.hp <= 0;
     if (killed) enemies.kill(state, ctx, e.id, hit.weapon);

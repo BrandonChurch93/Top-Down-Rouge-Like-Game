@@ -11,10 +11,12 @@
 //     drop) carried to the place by the test and armed at once; what springs it, its snap, its bites, its
 //     pull and its root are the weapon's own tick in the loop's step 7 (`laySnare`); the knight's own
 //     drops on his cooldown are held (`holdDrops`), so that no other snare lies on the field.
+// THE VIEW: the bed stands on the view of 1 by name (helper.ts, BED_VIEW; the lead's rule of Dec 5, 2026,
+// 7:55 PM MT, (ii)): a case that puts a body by the view's width, or times a ride by it, says which view.
 // No number of the game is typed here.
 import { rosters } from '../../../src/data/index';
-import { stubModules } from '../../../src/sim/contract/index';
-import type { DataId, Enemy, InputBody, LevelId, SimEvent, Slot, Vec } from '../../../src/sim/contract/index';
+import { stubModules, ticksOf } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, InputBody, LevelId, RunStart, SimEvent, Slot, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import type { Modules, Sim } from '../../../src/sim/index';
 import { bodyId } from '../../../src/sim/enemies/index';
@@ -23,11 +25,17 @@ import { drop } from '../../../src/sim/weapons/iron_snares';
 import type { Snare } from '../../../src/sim/weapons/iron_snares';
 import { weaponOf } from '../../../src/sim/weapons/registry';
 import { BED_SEEDS, data, start } from '../integration/bed';
+import { BED_VIEW } from './helper';
 import type { Form } from './helper';
 
 /** The time limit of a test that rides this bed, in milliseconds: it steps the real loop. No number of the game. */
 export const LOOP_MS = 240_000;
 export const SEED = BED_SEEDS[0];
+
+/** The length of a level in ticks (the data's): the bound of a test's loop that counts ticks of a ride on it. */
+export function levelTicks(level: LevelId): number {
+  return ticksOf(data.level(level).lengthS);
+}
 
 /** A spawn's own words, not numbers of the game: the health unscaled, and no slot of the director's. */
 const WHOLE = 1;
@@ -58,10 +66,14 @@ export interface Made {
   put: Enemy[];
 }
 
-/** The loop on a level: every real module but the director; the knight carries `weapon` alone, or nothing. */
-export function made(level: LevelId, weapon: { id: DataId; rank: number; form: Form } | null): Made {
+/**
+ * The loop on a level: every real module but the director; the knight carries `weapon` alone, or nothing.
+ * `over` is a case's own words of the start, laid over the bed's (a test about the view gives its window and
+ * its view: `view`, `fieldZoomStart`); a case that gives none stands on the view of 1 by name.
+ */
+export function made(level: LevelId, weapon: { id: DataId; rank: number; form: Form } | null, over: Partial<RunStart> = {}): Made {
   const modules: Modules = { ...buildModules(), director: stubModules().director };
-  const sim = createSim({ ...start, level, firstRun: false }, SEED, 'computer', modules);
+  const sim = createSim({ ...start, level, firstRun: false, fieldZoomStart: BED_VIEW, ...over }, SEED, 'computer', modules);
   const { state, ctx } = sim;
   const slot: Slot | null = weapon === null ? null : { item: weapon.id, rank: weapon.rank, form: weapon.form, since: state.clock.tick, own: {} };
   state.build.weapons = slot === null ? [] : [slot];

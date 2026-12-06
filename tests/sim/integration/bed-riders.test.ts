@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { buildModules, createSim, solidCircle, solidGap, solidsOf } from '../../../src/sim/index';
 import type { Solid, State } from '../../../src/sim/index';
-import { BED_SEEDS, BODY_L, EveryTickRider, clearSteer, data, rideOn, start } from './bed';
+import { BED_SEEDS, BODY_L, EveryTickRider, clearSteer, data, lookOf, rideOn, start } from './bed';
 import { rideLimit } from './limits';
 
 rideLimit();
@@ -29,14 +29,16 @@ function round(state: State, x: number, y: number, gap: number, id = 1): Solid {
   return { id, class: 'medium', shape: solidCircle(state.rider.pos.x + x * d, state.rider.pos.y + y * d, r) };
 }
 
-const lookOf = (state: State): number => state.view.w / 4;
-
 describe('the bed\'s riders among the solids', () => {
   it('with no solid within a look the steer is left as it is, toward a ring\'s wall too', () => {
     expect(clearSteer(among([]), 1, 0)).toBe(null);
     expect(clearSteer(among([], true), 1, 0)).toBe(null);
+    // A solid clearly beyond a look: its edge a look and a body's breadth from the knight's body. With its
+    // edge at the look itself the sum stands on a tangent of two rounded lengths, and which side it falls
+    // on turns with the view's width (null at a view 18 L wide, the wanted steer at one 13.5 L wide: the
+    // lead's row of Dec 5, 2026, 7:56 PM MT); that was this test's place and no rule.
     const far = among([]);
-    far.field.solids = [round(far, 1, 0, lookOf(far))];
+    far.field.solids = [round(far, 1, 0, lookOf(far) + BODY_L)];
     expect(clearSteer(far, 1, 0)).toBe(null);
   });
 

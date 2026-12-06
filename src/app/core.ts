@@ -30,6 +30,7 @@ import { buildModules, createSim, frame, frameRules } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
 import { createEliteCues } from './elite-cue';
+import { createSlotsUnder } from './slots-under';
 import type { Leaving } from '../ui/edge-marker';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { inputOf as reviveInput } from '../ui/binders/revive_prompt';
@@ -247,6 +248,8 @@ export interface Core {
   packThings(): readonly string[];
   /** The elites that withdrew at the boss's warning that stands, for their edge cue (src/app/elite-cue.ts); none outside a run. */
   leaving(): readonly Leaving[];
+  /** How strongly each row of slots is drawn, by its part's name, while a big body stands under it (src/app/slots-under.ts); every row whole from a run's begin. */
+  slotsUnder(): Readonly<Record<string, number>>;
   stateHash(): string | null;
   replay(): ReplayFile | null;
   soundCounts(): Record<string, number>;
@@ -257,19 +260,36 @@ export interface Core {
   /** Called when a run starts: the scene is reset. */
   onRun: (() => void) | null;
   /**
-   * Called at the press that starts a level, with the level, where the page asks the door for its land before
+   * Called at the press that starts a level, with the level and the control pressed, where the page asks the door for its land before
    * the ride (R119, the lead's ruling of Dec 4, 2026, 2:58 PM MT: "every pack that level draws from ... must
    * stand"). The page answers by `landAnswer`. Null: no page asks, and the press rides at once (Node, a tool).
    */
-  onLandAsk: ((level: string) => void) | null;
+  onLandAsk: ((level: string, control: string | null) => void) | null;
   /** True from that press until the page has answered: the screen before (or the plate) stays and takes no press. */
   asking(): boolean;
+  /**
+   * THE STEPS SINCE THE RUN'S END, for the scene (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the app tells
+   * the scene the steps since the end (its own count beside deathMomentLeft, counting on under Defeat) by one
+   * door of the scene's view; no rule, hash or replay changes"; the scene builder's meaning, his mail of
+   * 7:40 AM MT): 0 from the step that ended the run, one more for each call of the loop's step after it, which
+   * takes no step of the rules; it counts on under the results, with no cap, on every route of an end alike.
+   * Null while the run lives, where no run stands, and for a run whose ending step this loop did not take
+   * (the scene then reads the gate, as before). Nothing of the state is read into it or written by it.
+   */
+  sinceEnd(): number | null;
   /** The level whose land did not load while the plate of it stands (src/ui/land-refused.ts); null else. */
   refused(): string | null;
   /** The screen the press came from, where the view's BACK leads: `screen()` as it is with no view of a land that did not load. */
   under(): ScreenNow;
   /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
   landAnswer(stands: boolean): void;
+  /**
+   * The start of the ride a press waits to begin, as the ride would have it now; null where no press waits
+   * (none asked, the ride begun, the way back taken). The page asks for the ride's own pictures by it at the
+   * press, beside the land (the lead's ruling of Dec 5, 2026, 9:10 PM MT: "the icons are asked at the press
+   * beside the land"; src/app/ride-list.ts `startPictures`). Nothing is begun, counted or kept by reading it.
+   */
+  wantedStart(): RunStart | null;
   /**
    * The page's loop has thrown in a ride (src/app/ride-fault.ts; the manager's BUILD-55, point 2, l.14 to l.17 of
    * work/manager/BUILD-55.md; the lead's order of Dec 4, 2026, 9:11 PM MT). From this call on, for good:
@@ -347,6 +367,7 @@ export function createCore(options: CoreOptions): Core {
   const store: Store = savedSettings ?? createStore();
   const sounds = new SoundSession();
   const cues = createEliteCues();
+  const rowsUnder = createSlotsUnder();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
   const modules = options.modules ?? ((): Modules => withStandInXp(buildModules()));
   const rules: FrameRules = frameRules(data, frameStallPauseS());
@@ -412,6 +433,8 @@ export function createCore(options: CoreOptions): Core {
   let facing: 1 | -1 | undefined;
   let faceSent: 1 | -1 | undefined;
   let carry = 0;
+  /** The calls of `step` since the step that ended the run (`Core.sinceEnd`); null while no run of this loop has ended. */
+  let sinceEnd: number | null = null;
   let oneSeed: number | null = null;
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
   /** How a family's layouts stand at the Text size (CoreOptions.forms); with no page asked, held. */
@@ -590,6 +613,7 @@ export function createCore(options: CoreOptions): Core {
     endPacksRun();
     // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
     wanted = null; landAsked = false; plate = false;
+    sinceEnd = null;
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     ours = false;
     last = { start: structuredClone(start), capRow };
@@ -607,6 +631,7 @@ export function createCore(options: CoreOptions): Core {
     skipOwed = false;
     bar = barMemoAtStart(data.level(start.level).fights);
     cues.reset();
+    rowsUnder.reset();
     store.countRun();
     sounds.runBegins(start);
     core.onRun?.();
@@ -624,16 +649,18 @@ export function createCore(options: CoreOptions): Core {
   //    proof, a check and a record are made by them, and they name their own start).
   // 2. Pause's Restart is not asked: the same level begins again, and its land stood for the ride it leaves.
   /** The ride a press began and the land it waits for; null where none waits and no plate stands. */
-  let wanted: { level: string; go: () => void } | null = null;
+  let wanted: { level: string; go: () => void; start: () => RunStart } | null = null;
   let landAsked = false;
   /** The plate stands: the door answered no, and until the land stands or the player goes back. */
   let plate = false;
-  function atPress(level: string, go: () => void): void {
+  /** The control whose press is being taken (`act`); null outside a press. The page marks the press by it (src/ui/press-taken.ts). */
+  let acting: string | null = null;
+  function atPress(level: string, go: () => void, start: () => RunStart): void {
     const ask = core.onLandAsk;
     if (ask === null) { go(); return; }
-    wanted = { level, go };
+    wanted = { level, go, start };
     landAsked = true;
-    ask(level);
+    ask(level, acting);
   }
   /**
    * The view's two actions: the door asked again, and the way back. No control of another screen is one of its own.
@@ -647,7 +674,7 @@ export function createCore(options: CoreOptions): Core {
       const ask = core.onLandAsk;
       if (ask === null) { const go = wanted.go; wanted = null; plate = false; go(); return 'screen'; }
       landAsked = true;
-      ask(wanted.level);
+      ask(wanted.level, control);
       return 'screen';
     }
     if (control !== BACK) return 'none';
@@ -660,6 +687,18 @@ export function createCore(options: CoreOptions): Core {
   function ride(first: boolean, asked?: Deed, keptAlive = false): void {
     const seed = oneSeed ?? (begun() === 0 ? options.seed : mix32(options.seed + begun()));
     oneSeed = null;
+    begin(startOf(first, asked, keptAlive), seed, capRowOfWindow());
+    // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
+    // yet (RunStart has no place for a pack's thing: the contract's).
+    if (packs !== null) packThings = packs.runStarts();
+    keepRide();
+  }
+  /**
+   * The start of a run a screen begins, as it stands now: read from the screen's deed, the account, the options
+   * and the window, and nothing is begun, counted or written by it (`ride` begins with it; `wantedStart` reads
+   * it at the press, before the land stands).
+   */
+  function startOf(first: boolean, asked?: Deed, keptAlive = false): RunStart {
     // Ruling O1: the level's id is text. The screen names the level, the starter and the mount (the deed `ride`,
     // src/ui/binders/g2/ride.ts); a ride asked with none (Retry of the first ride's results) is the first ride's.
     const base = firstRideStart(data);
@@ -687,11 +726,7 @@ export function createCore(options: CoreOptions): Core {
     review?.atStart(start);
     // Whether the level was won before is the save's to say (the first-clear bonus reads it, exact-rules G3).
     if (saves !== null) start.clearedBefore = clearedBefore(String(start.level));
-    begin(start, seed, capRowOfWindow());
-    // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
-    // yet (RunStart has no place for a pack's thing: the contract's).
-    if (packs !== null) packThings = packs.runStarts();
-    keepRide();
+    return start;
   }
   /** Whether the account holds the level as cleared, by the level as the rules name it. */
   function clearedBefore(level: string): boolean {
@@ -949,7 +984,7 @@ export function createCore(options: CoreOptions): Core {
         if (step.deed.type === DEED.ride) {
           if (readsOnly()) return 'none';
           const deed = step.deed, first = id === 'title';
-          atPress(String(deed.level), () => ride(first, deed));
+          atPress(String(deed.level), () => ride(first, deed), () => startOf(first, deed));
           return 'screen';
         }
         if (!done(step.deed)) return 'none';
@@ -1031,7 +1066,7 @@ export function createCore(options: CoreOptions): Core {
       // only starts no ride (l.129, H6). Where this window's family holds no Loadout, today's road: the ride at once.
       if (control === 'run.result.retry') {
         if (readsOnly()) return 'none';
-        if (land === null || !toLoadout(land, level)) atPress(firstRideStart(data).level, () => { store.setHasSave(true); ride(false); });
+        if (land === null || !toLoadout(land, level)) atPress(firstRideStart(data).level, () => { store.setHasSave(true); ride(false); }, () => startOf(false));
         return 'screen';
       }
       // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6).
@@ -1064,7 +1099,9 @@ export function createCore(options: CoreOptions): Core {
       return 'none';
     }
     if (ui.controllerLost) {
-      if (control === 'run.ctrl.lost_resume') { ui.controllerLost = false; return 'screen'; }
+      // I5: "Consume that action, flush steering": the press clears the prompt and nothing else, and what was
+      // steered or faced before it is not carried into the ride.
+      if (control === 'run.ctrl.lost_resume') { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; return 'screen'; }
       return 'none';
     }
     if (run.pause !== null) {
@@ -1294,6 +1331,14 @@ export function createCore(options: CoreOptions): Core {
     if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) held.push({ type: 'pause' });
   }
 
+  /** True in the one step of a page going out of sight or giving its profile away: it passes a lost controller's freeze. */
+  let passes = false;
+  function stepThrough(): void {
+    const was = passes;
+    passes = true;
+    try { step(); } finally { passes = was; }
+  }
+
   function step(): boolean {
     // The loop threw in a ride: the rules take no more steps on this page.
     if (halted) return false;
@@ -1303,6 +1348,8 @@ export function createCore(options: CoreOptions): Core {
     // steps the loop would have taken (kit/addenda/012 rule 4): one a call, as the gate counts one a step.
     if (state.run.end !== null) {
       if ((ui.deathMomentLeft ?? 0) > 0) ui.deathMomentLeft = ui.deathMomentLeft! - 1;
+      // The scene's count (`Core.sinceEnd`): one a call, as the moment's, and on under the results.
+      if (sinceEnd !== null) sinceEnd += 1;
       return false;
     }
     if (relay !== null) {
@@ -1316,6 +1363,12 @@ export function createCore(options: CoreOptions): Core {
         if (forms !== 'coming') { const spec = relay.spec; relay = null; applyWindow(spec, forms === 'held' ? undefined : lay.family); }
       }
     }
+    // CONTROLLER LOST (game-plan/GAME-PLAN-exact-rules.md l.193, I5: "A controller disconnect during a live ride
+    // or an in-run overlay freezes play and shows Controller lost. Reconnect alone does not resume."): while the
+    // prompt stands the rules take no step, by whoever asks; what was gathered waits for the first step after it.
+    // The one step that passes is the page's own that pauses the ride as it goes out of sight or gives its
+    // profile away (l.195, I6: "save and pause live play every time"; l.129, H6).
+    if (ui.controllerLost && !passes) return false;
     const tick = state.run.gateTick;
     const bodies: InputBody[] = [];
     const later: InputEvent[] = [];
@@ -1373,6 +1426,8 @@ export function createCore(options: CoreOptions): Core {
     for (const event of report.events) {
       sounds.event(event);
       if (event.type === 'runEnded') {
+        // The step that ended the run: the scene's count begins here, on every route (`Core.sinceEnd`).
+        sinceEnd = 0;
         settle(state);
         afterEnd(event.route);
         // The death moment (kit/addenda/012 rule 4) lasts `death_moment_s` from the tick of the lethal hit with no
@@ -1388,6 +1443,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) lessonStep(state);
     if (sim !== null) ruleStep(state, report.events);
     cues.note(state, report.events);
+    rowsUnder.note(state, optionsNow().reduceMotion);
     core.onStep?.(state, report.events);
     return true;
   }
@@ -1431,7 +1487,7 @@ export function createCore(options: CoreOptions): Core {
     held.push({ type: BACKGROUND });
     const kept: { why: string | null } = { why: null };
     leaving = kept;
-    try { step(); } finally { leaving = null; }
+    try { stepThrough(); } finally { leaving = null; }
     // The step ended the ride (its last tick): it is settled by its own road, and there is no ride to keep.
     if (sim === null || sim.state.run.end !== null || saves === null || !ours) return null;
     wentAway = { state: sim.saved(), why: kept.why ?? BACKGROUND };
@@ -1449,6 +1505,12 @@ export function createCore(options: CoreOptions): Core {
     if (sim === null || sim.state.run.end !== null || playback) return;
     if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return;
     held.push({ type: 'focusLost' });
+  }
+
+  /** True while a hand, a chest or a prompt stands over the run, or the ride is over: no field runs that a stalled frame could cost. */
+  function standsUnder(state: State): boolean {
+    const run = state.run;
+    return run.overlay !== null || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
   }
 
   /** The ended ride's one receipt: the wallet, the level cleared and no ride under way, in one commit (exact-rules l.127, H5). */
@@ -1490,7 +1552,7 @@ export function createCore(options: CoreOptions): Core {
     // A halted page steps nothing and gives no checkpoint; the save lets the profile go by itself (saves.halt).
     if (halted) return;
     if (sim === null || !ours || sim.state.run.end !== null) return;
-    if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); step(); }
+    if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); stepThrough(); }
     if (event === ASKED && sim !== null) await saves.checkpoint(sim.saved(), PAUSED);
   });
 
@@ -1509,8 +1571,10 @@ export function createCore(options: CoreOptions): Core {
     onRun: null,
     onLandAsk: null,
     asking: () => landAsked,
+    sinceEnd: () => (sim !== null && sim.state.run.end !== null ? sinceEnd : null),
     refused: () => (wanted !== null && plate ? wanted.level : null),
     under: () => beneath(),
+    wantedStart: () => (wanted === null ? null : wanted.start()),
     landAnswer(stands) {
       if (!landAsked || wanted === null) return;
       landAsked = false;
@@ -1627,11 +1691,28 @@ export function createCore(options: CoreOptions): Core {
         return 'screen';
       }
       if (fixed !== null) return 'none';
-      // The land is asked for: nothing takes a press. The plate stands: its two actions, and nothing under it.
-      if (landAsked) return 'none';
+      // The land is asked for: nothing takes a press but the way back. The plate stands: its two actions, and nothing under it.
+      // THE WAIT HAS A WAY BACK (the lead's ruling of Dec 6, 2026, 7:23 AM MT, on the floor reader's finding that
+      // in the wait "NO press does anything (the cog, RIDE again, Escape, Enter)": "the wait carries a word and a
+      // way back ... Escape or the back control returning to the Title with the load going on behind"): the way
+      // back lets the press go. The screen the press came from stands as it stood and takes presses again;
+      // nothing of a ride was begun, counted or written; the answer that comes afterwards begins nothing and
+      // raises no plate (`landAnswer`); the same press asks again. What the page had asked for goes on coming.
+      // PICK (the ruling names the wait after RIDE; the plate's own asking, Try again, waits the same way and is
+      // not named): the way back out of that asking is the plate's own BACK, to the screen the press came from.
+      // To undo: `&& !plate` here, and the plate takes no press while it asks, as before.
+      if (landAsked) {
+        if (control !== BACK) return 'none';
+        wanted = null;
+        landAsked = false;
+        plate = false;
+        return 'screen';
+      }
       if (wanted !== null) return actOnPlate(control);
       if (playback && sim !== null) return 'none';
-      return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along);
+      // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
+      acting = control;
+      try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; }
     },
     setAttached(now) { attached = { ...attached, ...now }; },
     exported(made) {
@@ -1655,7 +1736,13 @@ export function createCore(options: CoreOptions): Core {
       carry = f.carry;
       // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the
       // player's switch, and the checkpoint `pause`. The page out of sight is `away`'s, not this.
-      if (f.stalled) focusLost();
+      // NOT UNDER A HAND (the lead's row of Dec 5, 2026, 9:05 PM MT, after Brandon's play: "a single frame stall
+      // over 0.50 s while the run already stands under a hand, a chest, a prompt or a results screen raises no
+      // Pause; a stall in a running field pauses as built"). PICK (BALANCE-feel.md l.412 and l.536 name the
+      // stall of a field that runs and say nothing of a screen that stands over it): what is read is the
+      // contract's own `run.overlay` (a hand, a chest, the revive prompt) and the run's phases after the ride;
+      // a Pause that already stands and a freeze are no such screen. Undone by this one condition.
+      if (f.stalled && !standsUnder(sim.state) && !ui.controllerLost) focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
       for (let i = 0; i < ticks && sim !== null; i++) step();
@@ -1666,6 +1753,7 @@ export function createCore(options: CoreOptions): Core {
     state: () => (sim === null ? null : sim.state),
     packThings: () => packThings ?? [],
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
+    slotsUnder: () => rowsUnder.strengths(),
     stateHash: () => (sim === null ? null : sim.hash()),
     replay: () => (sim === null ? null : sim.replay()),
     soundCounts: () => sounds.counts(),

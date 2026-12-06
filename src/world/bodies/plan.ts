@@ -24,18 +24,22 @@ export const LINES_IN_DATA = [
   'elite_rim_proof_desktop_px', 'elite_rim_proof_phone_px',
   'veteran_ring_light_px', 'veteran_ring_light_rgb', 'veteran_ring_dark_px', 'veteran_ring_dark_rgb',
   'veteran_ring_phone_width_px', 'ice_rgb',
+  // the times and shares of a lord's keys (game-plan/ENEMIES-lords.md l.38, l.43, l.45) and the keys of a sweep's
+  // flock (game-plan/ENEMIES-behaviours.md l.119): settings since DV74 (the data's painter, agent/data-views
+  // 3a1bf365, Dec 6, 2026, 3:33 AM MT), under the names they were asked by
+  'lord_gate_key_every_s', 'lord_death_key_every_s', 'lord_recovery_key_2_pct', 'lord_recovery_key_3_pct',
+  'lord_open_key_2_pct', 'lord_open_guard_pct',
+  'crow_sweep_tell_keys', 'crow_sweep_strike_keys', 'crow_sweep_recovery_keys',
 ] as const satisfies readonly (LineName & SettingName)[];
 /**
  * The lines the data does NOT name yet, read from the plan's prose (plan-lines.mjs says each one's file and line):
- * the times and shares of a lord's keys (game-plan/ENEMIES-lords.md l.38, l.43, l.45), added Dec 5, 2026 for
- * Castellan Vane's painter (lord.ts) and asked of the data's painter under these names. On the day the data names
- * one, `lineNumber` reads it there with no edit here, and tests/world/bodies/painter.test.ts goes red until the
- * name is moved to the list above.
+ * NONE today. The lords' six and the crows' three stood here from Dec 5, 2026 until the data named them (DV74; the
+ * list above). A line added to plan-lines.json before the data names it goes here: `lineNumber` reads it from
+ * the prose, and on the day the data names it tests/world/bodies/painter.test.ts goes red until the name is moved
+ * to the list above.
+ * Typed as a list of line names, not as the empty tuple: a loop over it reads a `LineName`, never `never`.
  */
-export const LINES_OF_PROSE = [
-  'lord_gate_key_every_s', 'lord_death_key_every_s', 'lord_recovery_key_2_pct', 'lord_recovery_key_3_pct',
-  'lord_open_key_2_pct', 'lord_open_guard_pct',
-] as const satisfies readonly LineName[];
+export const LINES_OF_PROSE: readonly LineName[] = [];
 /**
  * Whether src/data holds a line under its own name (O173): then the code reads it there, with no edit of this
  * file on the day the data names another (the rim's, the ring's and the ice's lines are asked of the data's
@@ -251,6 +255,38 @@ export function flierClipTable(): ClipTable {
   return flierClips;
 }
 
+/**
+ * The keys and times of a sweep's flock (game-plan/ENEMIES-behaviours.md l.112 to l.121, the Crow Sweep), each
+ * read by its name: the counts `5 / 3 / 3` of its `Frames to draw` (l.119; plan-lines.json), the tell's time
+ * `ev_stampede_warn_s` (l.115), the strike's loop `crow_sweep_pose_rate_per_s` (l.117), the recovery's time off
+ * the card (l.118).
+ * PICK (the card names no key of a hit or of a death, and the clip table's columns name no event's flock,
+ * l.622 to l.629): a bird that is hit or dies in the air plays the Flier's column of those two rows and of the
+ * arrival (`flight does not suddenly touch ground`, `wings close on the drop`).
+ */
+export interface SweepClips {
+  card: string;
+  tellKeys: number; tellS: number;
+  strikeKeys: number; strikePoseRate: number;
+  recoveryKeys: number; recoveryS: number;
+  arrivalKeys: number; arrivalS: number;
+  hitKeys: number; hitS: number;
+  deathKeys: number; deathS: number;
+}
+export function sweepClipTable(card: string): SweepClips {
+  const recoveryS = attackCardsOf(BEHAVIOURS).find((x) => x.card === card)?.recovery_s;
+  if (recoveryS === undefined) throw new Error(`The card "${card}" gives no recovery in seconds`);
+  const flier = flierClipTable();
+  return {
+    card,
+    tellKeys: lineNumber('crow_sweep_tell_keys'), tellS: settingNumber('ev_stampede_warn_s'),
+    strikeKeys: lineNumber('crow_sweep_strike_keys'), strikePoseRate: settingNumber('crow_sweep_pose_rate_per_s'),
+    recoveryKeys: lineNumber('crow_sweep_recovery_keys'), recoveryS,
+    arrivalKeys: flier.arrivalKeys, arrivalS: flier.arrivalS,
+    hitKeys: flier.hitKeys, hitS: flier.hitS, deathKeys: flier.deathKeys, deathS: flier.deathS,
+  };
+}
+
 /** What code drives on a regular (ENEMIES-animation.md, section 3, the row Regular; sections 4 and 5; BALANCE-feel.md). */
 export interface CodeMotion {
   /** enemy_squash_height_share, as a share of the height. */
@@ -292,6 +328,12 @@ export interface EdgeAndShadow {
   ivoryRgb: number; ivoryL: number;
   contourAlpha: number;
   shadowRgb: number; shadowWL: number; shadowHL: number; shadowAlpha: number; shadowFeatherL: number;
+  /**
+   * The strength of the shadow of a body ALOFT (a Flier, a sweep's bird): the plan's own shot shadow's,
+   * `shot_shadow_alpha` (GAME-PLAN-settings; the shadow of a thing in the air over the floor), in place of the
+   * contact shadow's. The lead's ruling of Dec 5, 2026, 1:52 PM MT, D: no new number.
+   */
+  aloftShadowAlpha: number;
 }
 export function edgeAndShadow(): EdgeAndShadow {
   return {
@@ -303,6 +345,7 @@ export function edgeAndShadow(): EdgeAndShadow {
     shadowRgb: lineColour('contact_shadow_rgb'),
     shadowWL: lineNumber('enemy_contact_shadow_w_L'), shadowHL: lineNumber('contact_shadow_h_L'),
     shadowAlpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT, shadowFeatherL: lineNumber('contact_shadow_feather_L'),
+    aloftShadowAlpha: settingNumber('shot_shadow_alpha'),
   };
 }
 
@@ -417,6 +460,14 @@ export function drawnLengthL(className: string): number {
   return v;
 }
 
+/** The body radius of a class in L, by the plan's own table (game-plan/BALANCE-feel.md l.233 to l.242, `Body radius (L)`). */
+export function bodyRadiusL(className: string): number {
+  const t = table('BALANCE-feel', ['Enemy class', 'Body radius (L)']);
+  const v = Number(cell(t, className, 'Body radius (L)'));
+  if (!(v > 0)) throw new Error(`The plan gives no body radius for the class ${className}`);
+  return v;
+}
+
 /**
  * A body of the data as its painter needs it: its class, its gait and the cards of its role. `elite`: the
  * cards of its role's elite first (`<card>, elite <role>`: its own tell, strike and recovery, as
@@ -429,6 +480,17 @@ export interface BodyOfPlan {
   /** Its health class (ENEMIES-rosters.md, Stats). */
   className: string;
   gait: Gait;
+  /**
+   * The gait of its bursts, where the roster writes one after its speed (`Run speed (Sprint bursts when
+   * chased)`: the Plunderers, game-plan/ENEMIES-rosters.md l.115). Absent: it has one gait.
+   */
+  burst?: Gait;
+  /**
+   * The card of the event it is the body of, where it has no card of a role (the Carrion Crow-Swarm, `Regular:
+   * Swarmer (event)`: `Crow Sweep, Carrion Crow-Swarm event only`, game-plan/ENEMIES-behaviours.md l.112). Its
+   * painter plays that card's own keys (clip.ts, sweepClipsOf). Absent: it is no event's own body.
+   */
+  sweep?: string;
   /** The headings of its role's cards as the plan writes them (ENEMIES-behaviours.md). */
   cards: string[];
   /** Its roster Size as the plan writes it (`1x`, `1.4x`). */
@@ -463,6 +525,9 @@ export function bodyOfPlan(id: string, elite = false): BodyOfPlan {
     // distance and time (the Battering Rammer: `Walk gait (Ram uses card travel distance and time)`): O1143
     const pace = classes?.['speed']?.class ?? classes?.['gait']?.class;
     const gait = GAITS.find((g) => g === pace);
+    // the note after the speed, as the data keeps it: `(<gait> bursts ...)` names the gait of its bursts
+    const burstWord = classes?.['speed']?.note?.match(/^\((\w+) bursts\b/)?.[1];
+    const burst = GAITS.find((g) => g === burstWord && g !== gait);
     const size = body?.fields['Size']?.raw;
     if (!body || !role || !className || !gait || !size) break;
     // the roster's Size may carry a note after the tier (`1x per flock unit`): its first word is the tier
@@ -472,7 +537,9 @@ export function bodyOfPlan(id: string, elite = false): BodyOfPlan {
     const all = attackCardsOf(BEHAVIOURS).map((c) => c.card);
     const own = all.filter((h) => h.endsWith(`, ${role}`) && !h.endsWith(`, elite ${role}`));
     const cards = elite ? [...all.filter((h) => h.endsWith(`, elite ${role}`)), ...own] : own;
-    return { id, name: body.name, role, className, gait, cards, size, heavy, flier: role === FLIER_CLASS, drawnClass: heavy ? HEAVY_CLASS : className };
+    // a card written for this one body's event alone names the body, not a role: `<attack>, <the body> event only`
+    const sweep = all.find((h) => h.endsWith(`, ${body.name} event only`));
+    return { id, name: body.name, role, className, gait, ...(burst ? { burst } : {}), ...(sweep !== undefined ? { sweep } : {}), cards, size, heavy, flier: role === FLIER_CLASS, drawnClass: heavy ? HEAVY_CLASS : className };
   }
   throw new Error(`The data holds no roster body with a role, a class and a gait for the id "${id}"`);
 }
@@ -519,6 +586,14 @@ export function cardCooldownS(card: string): number {
  */
 export function cardCooldownOrNoneS(card: string): number | undefined {
   return Object.hasOwn(views.enemyAttacks.cards, card) ? enemyAttackNumber(card as EnemyAttackCard, 'cooldown_s') : attackCardsOf(BEHAVIOURS).find((x) => x.card === card)?.cooldown_s;
+}
+
+/**
+ * The speed of a gait in L a second: its share of the knight's riding speed (game-plan/BALANCE.md, the speed
+ * classes), both read by name, as the rules read them (src/sim/enemies/bodies.ts, gaitSpeed).
+ */
+export function gaitSpeedL(gait: Gait): number {
+  return settingNumber(`speed_${gait.toLowerCase()}` as SettingName) * settingNumber('knight_ride_speed_L_s');
 }
 
 /** The step rate of the rules, ticks a second. */

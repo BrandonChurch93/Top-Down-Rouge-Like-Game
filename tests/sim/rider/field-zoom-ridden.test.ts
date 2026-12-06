@@ -10,7 +10,7 @@ import type { SimData } from '../../../src/sim/contract/index';
 import { fieldZoomRidden } from '../../../src/sim/rider/field-zoom-ridden';
 import { CHOICES, OFF_THE_LIST, withFieldZoom } from '../contract/field-zoom-data';
 import { MADE, WINDOWS } from './field-zoom-bed';
-import { JUDGED, LIST_IS_MADE, RIDDEN_WINDOWS, VALUES } from './field-zoom-level';
+import { JUDGED, JUDGED_LEVEL, LIST_IS_MADE, RIDDEN_WINDOWS, VALUES } from './field-zoom-level';
 import { TEST_LIMIT_MS } from './ride-limit';
 
 // The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts): the
@@ -18,11 +18,8 @@ import { TEST_LIMIT_MS } from './ride-limit';
 vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const NAME = 'field_zoom_start_choices';
-/** The made data less its list. */
-const LISTLESS: SimData = {
-  ...MADE,
-  tables: { ...MADE.tables, settings: Object.fromEntries(Object.entries(MADE.tables.settings).filter(([name]) => name !== NAME)) as SimData['tables']['settings'] },
-};
+/** The made data less its list, at both of the data's doors (the settings' table and the reader of a list). */
+const LISTLESS: SimData = withFieldZoom({ lacking: [NAME] }, MADE);
 const made = fieldZoomChoices(MADE);
 
 describe('the values a ride may be offered: the door\'s one fact is held to what the level files ride (addendum 032, rule 7)', () => {
@@ -38,6 +35,10 @@ describe('the values a ride may be offered: the door\'s one fact is held to what
     expect([...RIDDEN_WINDOWS].sort()).toEqual(JUDGED.map((j) => j.name).sort());
     expect(JUDGED.length).toBe(WINDOWS.length);
     expect(new Set(JUDGED.map((j) => j.name)).size).toBe(WINDOWS.length);
+    // ONE ride a window, and it is of the level the level files mean, whatever other judged levels the repo
+    // carries (the lead's order of Dec 6, 2026, 9:08 AM MT; field-zoom-level.ts, JUDGED_LEVEL).
+    for (const j of JUDGED) expect(j.start.level, j.file).toBe(JUDGED_LEVEL);
+    expect([...new Set(JUDGED.map((j) => j.seed))]).toEqual([JUDGED[0]!.seed]);
   });
 
   it('where the made data holds a list, the window itself is given (the door still offers today\'s view) and a closer row with it', () => {
@@ -49,9 +50,10 @@ describe('the values a ride may be offered: the door\'s one fact is held to what
     expect(fieldZoomRidden(MADE).some((row) => row < ZOOM_NONE)).toBe(true);
   });
 
-  it('a data that holds no list gives nothing', () => {
-    expect(fieldZoomChoices(LISTLESS)).toEqual([]);
-    expect(fieldZoomRidden(LISTLESS)).toEqual([]);
+  it('a data that holds no list is refused where the list is read, by the contract\'s reader and so by the door\'s fact: no list stands in for it', () => {
+    expect(NAME in LISTLESS.tables.settings).toBe(false);
+    expect(() => fieldZoomChoices(LISTLESS)).toThrow(NAME);
+    expect(() => fieldZoomRidden(LISTLESS)).toThrow(NAME);
   });
 
   it('a list laid over the data: a row the made list does not hold is not given, a row it holds is, in the laid list\'s order', () => {

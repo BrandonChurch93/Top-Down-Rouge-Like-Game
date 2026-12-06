@@ -35,7 +35,7 @@ type Sides = { left: number; top: number; right: number; bottom: number };
 type Numbers = { slice?: Sides; caps?: [number, number]; well?: number[] };
 type Line = [number, number];
 type Larger = { row: string; own: { size: [number, number]; caps: [number, number]; original: string; sha256: string } };
-type Asked = { of: string; of_sha256: string; from: [number, number]; scale: number; x: Line[]; y: Line[]; size: [number, number]; rows?: Record<string, Numbers> };
+type Asked = { of: string; of_sha256: string; from: [number, number]; scale: number; x: Line[]; y: Line[]; size: [number, number]; short?: number; rows?: Record<string, Numbers> };
 type Made = Asked & { file: string; sha256: string; well?: number[] };
 type Part = { file: string; kind: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; slice?: Sides; slice_pt?: number; caps?: [number, number]; well?: number[]; well_mask?: string; from?: string; status?: string; trimmed?: { from: [number, number]; of: string; scale: number; before: Numbers; says: string }; narrowed?: unknown; hold?: string };
 
@@ -80,13 +80,19 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
 
   it('no stretch of a picture between two of its cuts holds fewer px than its widest draw, every cut on a whole px, and none grows', () => {
     for (const [file, a] of Object.entries(asked!.rows)) {
-      expect(a.scale, `${file}: drawn smaller than cut`).toBeLessThan(1);
+      // A picture shipped with a short run (pipeline/art/ui_kit.trim.mjs `SHORT`; the lead's ruling of Dec 6, 2026,
+      // 5:18 AM MT) is of the plan where no window draws its ends smaller too, and the stretch between its two ends
+      // is held to its named px, not to its draw: the painter stretches a run along every box
+      // (tests/world/kit/ui_kit.short.test.ts holds it). Its ends hold their draw as every stretch does.
+      if (a.short === undefined) expect(a.scale, `${file}: drawn smaller than cut`).toBeLessThan(1);
+      const k = Math.min(1, a.scale);
       for (const lines of [a.x, a.y]) {
         expect(lines[0]).toEqual([0, 0]);
         for (let i = 1; i < lines.length; i += 1) {
           const [was, now] = [lines[i]![0] - lines[i - 1]![0], lines[i]![1] - lines[i - 1]![1]];
           expect(Number.isInteger(lines[i]![1]) && now >= 1, `${file}: a cut on a whole px`).toBe(true);
-          expect(now, `${file}: a stretch of ${was} px drawn at ${a.scale} holds its draw`).toBeGreaterThanOrEqual(whole(was * a.scale));
+          if (a.short !== undefined && lines.length === 4 && i === 2) expect(now, `${file}: its run of ${was} px is short`).toBeLessThanOrEqual(a.short);
+          else expect(now, `${file}: a stretch of ${was} px drawn at ${a.scale} holds its draw`).toBeGreaterThanOrEqual(whole(was * k));
           expect(now, `${file}: a stretch of ${was} px does not grow`).toBeLessThanOrEqual(was);
         }
       }
@@ -115,7 +121,9 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
       // original, its status, its kind, a number in pt (slice_pt, band_pt), who asks it or what it stands for.
       const PX = ['size', 'frame', 'trimmed', ...(TRIM_PX as string[])];
       const rest = (r: Part): Record<string, unknown> => Object.fromEntries(Object.entries(r).filter(([k]) => !PX.includes(k)));
-      expect(rest(row), `${name}: but for its px, the row it was`).toEqual(rest(before));
+      // (and but for the words of its painted face, KIT 53: a face is measured on the picture as shipped, so the
+      // build without the trim lays none)
+      expect(rest(withoutRim(row) as Part), `${name}: but for its px, the row it was`).toEqual(rest(before));
       for (const k of TRIM_PX as string[]) {
         const was = (before as unknown as Record<string, unknown>)[k];
         // A word in a number's place (a middle the record calls its `own`) is no px: it stays as it is.

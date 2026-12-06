@@ -14,7 +14,7 @@ import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { attackOf, deathShares } from '../../../../src/world/bodies/big/big';
 import type { BigMoment, BigPose } from '../../../../src/world/bodies/big/big';
 import { FOX_PART, foxBody, saddleRiseL, saddlesOf } from '../../../../src/world/bodies/big/fox';
-import { BODIES, LINES, TOPS, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, FURTHER, LINES, TOPS, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
 import { read as readSaddles } from '../../../../src/world/bodies/big/saddles.mjs';
@@ -223,10 +223,29 @@ describe('the baked clips', () => {
     }
     expect(pose(at({ state: 'gone', stateSince: T0, until: T0 }), T0).frame).toBe(`escape-${keys.escape}`);
   });
-  it('flinches by its three baked keys where he rides or rests, and by the code\'s recoil alone in a tell', () => {
-    for (const word of ['run', 'rest', 'spilled', 'start']) {
-      expect(shown(state(word, times.rest, { hitAt: T0 }), T0, T0 + clips.flinch.ticks)).toEqual(named('flinch'));
-      expect(pose(state(word, times.rest, { hitAt: T0 }), T0 + clips.flinch.ticks).clip).not.toBe('flinch');
+  it('flinches by its three baked keys only where he stands, and by the code\'s recoil alone where he rides, in a tell and over the spill\'s keys', () => {
+    // the spill's strike and recovery keep their keys through a hit (ENEMIES-bosses.md l.228; fox.ts, `spilled`)
+    const spilt = state('spilled', times.rest);
+    expect(shown({ ...spilt, hitAt: T0 }, T0, T0 + times.rest, true)).toEqual(shown(spilt, T0, T0 + times.rest, true));
+    for (let now = T0; now < T0 + clips.flinch.ticks; now++) expect(pose({ ...spilt, hitAt: T0 }, now).clip).not.toBe('flinch');
+    expect(pose({ ...spilt, hitAt: T0 }, T0 + 1).tilt).toBeLessThan(pose(spilt, T0 + 1).tilt);
+    expect(pose({ ...spilt, hitAt: T0 }, T0 + 1).squash).toBeLessThan(pose(spilt, T0 + 1).squash);
+    // RULED Dec 6, 2026 (the lead, 4:58 AM MT; working, a rendering choice): where he RIDES (the run, and a rest
+    // ridden at the gallop) a hit recoils the rider's key as on spilled and the boar's gallop keys go on; the
+    // flinch's three baked keys (the boar thrown up) play only where he STANDS (the item's speed 0, or none said).
+    for (const word of ['run', 'rest', 'start']) {
+      const ridden = state(word, times.rest), struck = { ...ridden, hitAt: T0 };
+      expect(ridden.speed).toBeGreaterThan(0);
+      expect(shown(struck, T0, T0 + clips.flinch.ticks), word).toEqual(shown(ridden, T0, T0 + clips.flinch.ticks));
+      expect(shown(struck, T0, T0 + clips.flinch.ticks, true), word).toEqual(shown(ridden, T0, T0 + clips.flinch.ticks, true));
+      for (let now = T0; now < T0 + clips.flinch.ticks; now++) expect(pose(struck, now).clip, word).not.toBe('flinch');
+      expect(pose(struck, T0 + 1).tilt, word).toBeLessThan(pose(ridden, T0 + 1).tilt);
+      expect(pose(struck, T0 + 1).squash, word).toBeLessThan(pose(ridden, T0 + 1).squash);
+      expect(pose(struck, T0 + clips.flinch.ticks), word).toEqual(pose(ridden, T0 + clips.flinch.ticks));
+      for (const stood of [state(word, times.rest, { speed: 0, hitAt: T0 }), state(word, times.rest, { speed: undefined, hitAt: T0 })]) {
+        expect(shown(stood, T0, T0 + clips.flinch.ticks), word).toEqual(named('flinch'));
+        expect(pose(stood, T0 + clips.flinch.ticks).clip, word).not.toBe('flinch');
+      }
     }
     const tell = state('tell', flick.tell.ticks, { card: 'R2' });
     const plain = pose(tell, T0 + 1), hit = pose({ ...tell, hitAt: T0 }, T0 + 1);
@@ -292,6 +311,13 @@ describe('the Fox Plunder-Rider\'s painter', () => {
       expect(lay(it, now), `${word} ${card} at ${now}`).toBe(p.over ? 7 : 4);
       if (word === 'gored' || word === 'shied' || word === 'spilled') { waiting.add(p.frame); if (p.over) waiting.add(p.over.frame); }
     }
+    // every state above is ridden (the item's speed the run's): no key of the flinch is asked in it, hit or not
+    expect([...asked].filter((name) => name.startsWith(`${P}/flinch-`))).toEqual([]);
+    // where he stands, a hit lays the flinch's own keys: one layer, the shadow, the key, its edge, its shape
+    for (const word of ['run', 'rest', 'start']) for (let now = T0; now < T0 + clips.flinch.ticks; now++) {
+      expect(lay(item({ state: word, stateSince: T0, until: T0 + times.rest, hitAt: T0, speed: 0 }), now), `${word} stood at ${now}`).toBe(4);
+    }
+    expect([...asked].filter((name) => name.startsWith(`${P}/flinch-`)).sort()).toEqual(named('flinch').map((k) => `${P}/${k}`));
     for (let now = 0; now < times.deathHitstop + times.deathFall; now++) expect(lay(item({ deadAt: 0 }), now)).toBeGreaterThanOrEqual(4);
     expect(lay(item({ deadAt: 0 }), times.deathHitstop + times.deathFall)).toBe(0);
     for (const name of asked) expect(held.has(name), name).toBe(true);
@@ -353,13 +379,23 @@ describe('the Fox Plunder-Rider\'s painter', () => {
 });
 
 describe('his line, and his top', () => {
-  it('has a line with a painter, and waits for the pack that holds his frames', () => {
+  // The pack la1 of agent/world-sheets-t51 f1b3788f (Dec 6, 2026, for T51) holds his part: he is the game's, and he
+  // waits no more. His part holds no further picture: the pack owes every frame of it.
+  it('is the game\'s: the pack on disk holds every frame of his part, his line is one of BODIES and of TOPS, and he does not wait', () => {
     const k = partKeys(P);
-    expect(LINES.filter((l) => l.look === k.look && l.form === k.form)).toHaveLength(1);
-    expect(WAITING.some((w) => w.look === k.look && w.form === k.form)).toBe(true);
-    expect(BODIES.some((l) => l.look === k.look && l.form === k.form)).toBe(false);
-    expect(TOPS.some((t) => t.look === k.look && t.form === k.form)).toBe(false);
-    expect(bigTopL(k.look, k.form)).toBeUndefined();
+    const line = LINES.filter((l) => l.look === k.look && l.form === k.form);
+    expect(line).toHaveLength(1);
+    expect((JSON.parse(readFileSync('src/world/sheets/packs.json', 'utf8')) as { packs: string[] }).packs).toContain(line[0]!.pack);
+    const held = new Set(Object.keys((JSON.parse(readFileSync(`public/assets/${line[0]!.pack}/pack.json`, 'utf8')) as { frames: Record<string, unknown> }).frames));
+    const part = (JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
+    expect(part.length).toBeGreaterThan(0);
+    expect(part.filter((f) => !held.has(f))).toEqual([]);
+    expect(FURTHER.some((f) => f.look === k.look && f.form === k.form)).toBe(false);
+    expect(WAITING.some((w) => w.look === k.look && w.form === k.form)).toBe(false);
+    expect(BODIES.filter((l) => l.look === k.look && l.form === k.form)).toHaveLength(1);
+    expect(TOPS.filter((t) => t.look === k.look && t.form === k.form)).toHaveLength(1);
+    // the top the scene asks: every key with both limits whole and the saddle's highest rise over it (./index.ts, TOP_LINES)
+    expect(bigTopL(k.look, k.form)).toBe(partWholeTopL(P) + saddleRiseL(P) * (1 + codeMotionOfBig().squashShare));
   });
   it('stands no higher than every key with both limits whole and the saddle\'s highest rise over it', () => {
     expect(saddleRiseL(P)).toBeGreaterThan(0);

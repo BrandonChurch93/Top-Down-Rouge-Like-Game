@@ -49,6 +49,7 @@ import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt, poseAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
+import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
 import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
@@ -57,8 +58,19 @@ import { FLASH, flashFrom, flashOf } from '../flash';
 import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
-import { BODIES as BIG_LINES } from '../big/index';
+import { BODIES as GIANT_LINES } from '../big/index';
+import { BATTLEMENT, battlementPainter } from '../battlement';
 import { LORDS as LORD_ROWS, LORD_FORM, lordBody, lordPainter } from '../lord';
+
+/**
+ * The bodies with a painter of their own that the page lays as it lays a big one (by look and form, from the
+ * register's own line): the giants' painter's (../big/index.ts) and the boss that flies (../battlement.ts), so
+ * the outline judge and the ice read him as they read the others.
+ */
+const BIG_LINES: readonly BodyLine[] = [
+  ...GIANT_LINES,
+  { pack: BATTLEMENT.pack, look: BATTLEMENT.id, form: BATTLEMENT.form, painter: (frames) => battlementPainter(frames) },
+];
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
 const PACK_BASE = '/out/work/bodies/pack/';
@@ -767,6 +779,8 @@ function rideToTell(seconds: number, into: number, want: 'elite' | 'danger'): { 
  * hold no Freeze there. `null` ends it (standIn). What a proof says of such a picture it reads from the picture.
  */
 let staged: number | null = null;
+/** The middle of the page's own view over a solid, in L (viewOver); null: the rules' view as it stands. */
+let over: { x: number; y: number } | null = null;
 /**
  * Ride on, a tick at a time, from where the run stands, until THE FIGHT'S BODY (state.boss, its `enemyId`) stands
  * in another step of its fight than it stood in (BossFight.pose, the word the scene hands a painter as the
@@ -803,11 +817,52 @@ function rideToPose(seconds: number, more: number): { pose: string; phase: numbe
   return null;
 }
 
+/**
+ * THE FIGHT'S BODY AS THE RULES HOLD IT at the tick the run stands at (state.boss and its `enemyId`): the fight's
+ * card and pose, the body's place in L and in px of the window's picture, its own word of where it is
+ * (Enemy.pose: 'air', 'out', or none on the ground), whether a weapon reaches it, its act, and of the bag of a
+ * role of the kit what a still's legend says (the attack, the dive, a crash). Read, never written: for the stills
+ * of a boss that flies (battlement-still.mjs). null where no fight stands or its body is gone.
+ */
+function fightBody(): { tick: number; card: string; fight: number; pose: string; id: number; x: number; y: number; px: number; py: number; pxPerL: number; air: string; targetable: boolean; hp: number; act: { state: string; since: number; until: number; card: string } | null; attack: string; from: number; until: number; loop: number; dive: number; crashed: boolean } | null {
+  const sim = need(), f = sim.state.boss;
+  if (!f) return null;
+  const e = sim.state.enemies.find((x) => x.id === f.enemyId);
+  if (!e || e.gone) return null;
+  const v = sim.state.view, k = Math.max(width / v.w, height / v.h);
+  const bag = Object.values(f.own as Record<string, unknown>).find((o): o is Record<string, unknown> => typeof o === 'object' && o !== null && 'attack' in o && 'air' in o) ?? {};
+  const act = e.act ? { state: e.act.state, since: e.act.since, until: e.act.until, card: e.act.card ?? '' } : null;
+  return {
+    tick: sim.state.clock.tick, card: f.card, fight: f.fight, pose: f.pose ?? '', id: e.id, x: e.pos.x, y: e.pos.y, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k,
+    air: e.pose ?? '', targetable: e.targetable !== false, hp: e.hp, act,
+    attack: typeof bag['attack'] === 'string' ? bag['attack'] : '', from: typeof bag['from'] === 'number' ? bag['from'] : -1, until: typeof bag['until'] === 'number' ? bag['until'] : -1, loop: typeof bag['loop'] === 'number' ? bag['loop'] : 0, dive: typeof bag['dive'] === 'number' ? bag['dive'] : 0, crashed: bag['crashed'] === true,
+  };
+}
+
+/**
+ * The bodies of the look `look` as the rules hold them at this tick (a sweep's flock: crow-still.mjs), each where
+ * the window draws its ground point, with its act's word, the tick its flock formed and whether its ground point
+ * lies in the view. Nothing of the rules is touched.
+ */
+function flockOf(look: string): { tick: number; pxPerL: number; bodies: { id: number; state: string; until: number; formed: number; form: string; px: number; py: number; vx: number; vy: number; radius: number; inView: boolean }[] } {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  const bodies = st.enemies.filter((e) => e.body === look && !e.gone).map((e) => ({
+    id: e.id, state: e.act ? e.act.state : '', until: e.act ? e.act.until : -1, formed: e.spawnTick, form: e.form,
+    px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, vx: e.vel.x, vy: e.vel.y, radius: e.radius,
+    inView: Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2,
+  }));
+  return { tick: st.clock.tick, pxPerL: k, bodies };
+}
+
 function standIn(id: number | null): void { staged = id; }
 function pictured(): State {
   const state = need().state;
-  if (staged === null) return state;
+  if (staged === null && over === null) return state;
   const copy = structuredClone(state);
+  // the page's view over a solid: the copy's rectangle is moved, the rules' own is not (the scene shows a state
+  // "shown by hand" at its view as it stands, src/scenes/level/model.ts cameraAt)
+  if (over !== null) { copy.view.x = over.x; copy.view.y = over.y; }
+  if (staged === null) return copy;
   const e = copy.enemies.find((x) => x.id === staged);
   if (!e) throw new Error(`the page staged a Freeze on body ${staged}, which the rules do not hold`);
   e.shown = [...(e.shown ?? []).filter((w) => w !== FROZEN_ITEM.look), FROZEN_ITEM.look] as typeof e.shown;
@@ -845,15 +900,36 @@ function where(id: number): { x: number; y: number; px: number; py: number; pxPe
  * inside a solid grown by the body's radius is a place the rules forbid (game-plan/BALANCE-feel.md l.326), and no number
  * of the judge is held against it. A solid a lord's ring cleared (`cleared`) stops no body and is said so.
  */
-function solids(): { tick: number; pxPerL: number; solids: { id: number; class: string; cleared: boolean; shape: NonNullable<State['field']['solids']>[number]['shape']; px: { x: number; y: number; hx: number; hy: number; r: number } }[] } {
-  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+function solids(): { tick: number; pxPerL: number; over: { x: number; y: number } | null; rider: { px: number; py: number }; solids: { id: number; class: string; cleared: boolean; shape: NonNullable<State['field']['solids']>[number]['shape']; px: { x: number; y: number; hx: number; hy: number; r: number } }[] } {
+  const st = need().state, v = over === null ? st.view : { ...st.view, x: over.x, y: over.y }, k = Math.max(width / v.w, height / v.h);
   return {
-    tick: st.clock.tick, pxPerL: k,
+    tick: st.clock.tick, pxPerL: k, over,
+    rider: { px: width / 2 + (st.rider.pos.x - v.x) * k, py: height / 2 + (st.rider.pos.y - v.y) * k },
     solids: (st.field.solids ?? []).map((o) => ({
       id: o.id, class: o.class, cleared: o.clearedAt !== undefined, shape: o.shape,
       px: { x: width / 2 + (o.shape.x - v.x) * k, y: height / 2 + (o.shape.y - v.y) * k, hx: o.shape.kind === 'capsule' ? o.shape.hx * k : 0, hy: o.shape.kind === 'capsule' ? o.shape.hy * k : 0, r: o.shape.r * k },
     })),
   };
+}
+/**
+ * THE PAGE'S VIEW OVER A SOLID (the lead, Dec 6, 2026, 1:59 AM MT: "a still that holds a solid at the closer view"): at the
+ * closer view no solid of the level stands in the window of the run's first tick (MEASURED by the judge on b3531f06), so
+ * the walk round the solids had nothing to walk. This sets the PICTURE's view, same size, with its middle on the middle of
+ * the level's solid of the id asked; the rules' state is read and not written (a copy is shown), the tick stays, and
+ * `solids` says every place in px of that picture. null: the rules' view again. A view that would cross a wall of the
+ * level (state.field.bounds), which the rules' own view may never show so, is refused.
+ */
+function viewOver(id: number | null): { id: number; class: string; x: number; y: number; fromRiderL: number } | null {
+  if (id === null) { over = null; return null; }
+  const st = need().state, v = st.view;
+  const o = (st.field.solids ?? []).find((x) => x.id === id);
+  if (!o) throw new Error(`the level holds no solid ${id}`);
+  const b = st.field.bounds;
+  if (b !== undefined && ((b.x0 !== null && o.shape.x - v.w / 2 < b.x0) || (b.x1 !== null && o.shape.x + v.w / 2 > b.x1) || (b.y0 !== null && o.shape.y - v.h / 2 < b.y0) || (b.y1 !== null && o.shape.y + v.h / 2 > b.y1))) {
+    throw new Error(`a view over solid ${id} would cross a wall of the level`);
+  }
+  over = { x: o.shape.x, y: o.shape.y };
+  return { id: o.id, class: o.class, x: o.shape.x, y: o.shape.y, fromRiderL: Math.hypot(o.shape.x - st.rider.pos.x, o.shape.y - st.rider.pos.y) };
 }
 /**
  * The radius in L the rules stop a ground body of the data's id and form at (the same the rules give it: bodyDef of
@@ -888,7 +964,7 @@ let app: Application | null = null;
 const row = new Container();
 
 /** One moment of the strip: a tick of the Hook from its tell's start, or a named moment of another clip. */
-type StripMoment = ({ hook: number } | { walk: number } | { idle: number } | { arrival: number } | { hit: number } | { death: number }) & {
+type StripMoment = ({ hook: number } | { walk: number } | { burst: number } | { idle: number } | { arrival: number } | { hit: number } | { death: number }) & {
   /** The body is frozen at this moment (the item carries `stunned`); the word of the player's `flashing` handed with it. */
   frozen?: boolean; flashing?: string;
 };
@@ -931,6 +1007,8 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
   const base = 1000 * b.cycle;
   if ('hook' in m) { const a = attackAt(hook, m.hook); return { at: a.state === 'move' ? {} : { state: a.state, until: base + m.hook + a.left, card: hook.card }, now: base + m.hook, flash: false }; }
   if ('walk' in m) return { at: {}, now: m.walk, flash: false };
+  // a body that bursts (the Camp Looter's Sprint): the same walk at the burst gait's own speed of the plan
+  if ('burst' in m) return { at: { speed: body.clips.burst ? body.clips.burst.speedL : 0 }, now: m.burst, flash: false };
   if ('idle' in m) return { at: { speed: 0 }, now: m.idle, flash: false };
   if ('arrival' in m) return { at: { since: base }, now: base + m.arrival, flash: false };
   if ('hit' in m) return { at: { hitAt: base }, now: base + m.hit, flash: m.hit < body.clips.motion.flashTicks };
@@ -1647,11 +1725,11 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, standIn, where, show, png,
+  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
-    clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts], moveStarts: [...body.clips.move.starts], idleStarts: [...body.clips.idle.starts], arrivalStarts: [...body.clips.arrival.starts], hitStarts: [...body.clips.hit.starts] },
+    clips: { burst: body.clips.burst ? body.clips.burst.clip.ticks : 0, move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts], moveStarts: [...body.clips.move.starts], idleStarts: [...body.clips.idle.starts], arrivalStarts: [...body.clips.arrival.starts], hitStarts: [...body.clips.hit.starts] },
   })),
   /** The body radius of a Light body in L, by its name in the data (a pack of the marks' painter stands by it: src/world/marks/dev/pack-places.ts, packRadius). */
   /** The big bodies of the giants' painter, by look and form (../big/index.ts). */

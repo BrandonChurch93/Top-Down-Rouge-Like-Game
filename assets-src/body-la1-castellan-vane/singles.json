@@ -1,0 +1,11 @@
+{
+ "say": "THE FOUR SINGLE KEYS AT THE LINE, STILLED IN THE GAME BESIDE THE GUARD OF THEIR PHASE (the mapper's row O1705; the lead's order of Dec 6, 2026, 2:39 AM MT to begin a row of my own that waits on nothing). No take, nothing cut: the keys as they lie. The four are the keys proof/helm-table.json names `aKeyCaught` on a sheet that is not itself caught: a helm a tenth or near it over the guard's on one key alone. `clips` are the stills clip-stills.mjs takes with `--clips`; a clip's `keys` must be stilled, its `maybe` are the card's other keys, stilled where the game lays them, so that the single key is seen between its neighbours.",
+ "single": ["p2-v2-tell-3", "p2-v3-tell-1", "p2-v3-strike-1", "p3-v2-rec-1"],
+ "body": ["p2-v3-tell-2"],
+ "sayOfBody": "A key over the lead's line of the body's table (proof/body-table.json, 1.05 of the guard's) whose head is turned, so that the helm's table holds no factor of it: cut smaller by code by its BODY's factor (keys.json, `headOver`, `keys`). After the pikes' tell 1 and strike 1 were cut it read the largest key of its clip (my pick of Dec 6, 2026, 4:21 AM MT in the T51 hand-in; the lead, 4:23 AM MT: `yes, cut by code by its body's factor in T52`).",
+ "clips": [
+  {"name": "Phase II, the thrust", "guard": "p2-guard-1", "card": "p2-v2-", "keys": ["p2-v2-tell-3"], "maybe": ["p2-v2-tell-2", "p2-v2-strike-1"]},
+  {"name": "Phase II, the pikes", "guard": "p2-guard-1", "card": "p2-v3-", "keys": ["p2-v3-tell-1", "p2-v3-tell-2", "p2-v3-strike-1"], "maybe": ["p2-v3-rec-1"]},
+  {"name": "Phase III, the thrust", "guard": "p3-guard-1", "card": "p3-v2-", "keys": ["p3-v2-rec-1"], "maybe": ["p3-v2-strike-2", "p3-v2-recopen-1"]}
+ ]
+}

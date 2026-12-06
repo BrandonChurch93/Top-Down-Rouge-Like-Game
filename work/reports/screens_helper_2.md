@@ -6,6 +6,967 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T52 CUT: the whole showing, the short total, TIME, the mount's name (Dec 6, 2026, 8:08 AM MT)
+
+The head carries main fe55e8f6 (merge 8d41ab40) and the data builder's T52 sha 9246b39c (merges 0158d3cf,
+c4cc2c3e, 19e4ca4d: the keys of addendum 040 and `run.result.damage_mount`). src/data/MANIFEST.json and the data
+set move by HIS commits, not by a file of mine. Every figure below is MEASURED by the named test unless it says
+STATED, READ or NOT RUN. The measure of the head itself (tsc, tests, build, the hours) is in the cut mail: this
+file is part of the head and cannot hold it.
+
+1. ROW 4, THE WHOLE SHOWING (the lead's ruling of 7:23 AM MT: "a chest is drawn through its WHOLE showing or not
+   at all"). Red `2b1f696d` (tests/ui/binders/chest-one-size.test.ts, clause 3: 1 failed of 5, 12 faults: the 4
+   peak files in 12 showings), cure `e5bad738` (src/ui/binders/chest.ts: `summaryMoment`, `hiddenAtRest`).
+   - 5 passed of 5: 120 showings to 6 of 6 summaries, 509 chests held, 509 drawn, 0 showings draw none.
+   - The 4 files that lost their chest at the peak keep it at their calm box, half or more under the peak's
+     cards: iPad chest_peak_five Text 100 58%, Text 125 58%; iPad chest_peak_one Text 150 55%; upright phone
+     chest_peak_five Text 100 73%. Nothing grows; no riser and no burst was moved.
+   - PICK (the ruling names no frame): the showing is judged ONCE, on its summary: the file that stands longest.
+   - FACT, printed by the test and not held: 72 carried files hold no chest at all (ruling (i)). In 68 of 120
+     showings the chest leaves at a file that holds none and stays away; in 6 it leaves and COMES BACK (sideways
+     phone, Text 125 and 150, a chest of one: chest_peak_one holds no chest, the summaries hold one). QUESTION
+     in the mail.
+   - SHEET (scratch, not committed): the 4 peaks before and after, the pairs differ by 58,597, 58,602, 61,593
+     and 46,317 px (proven by the script). The page of this branch walks no show: each peak's carried file was
+     served by hand, so the stills are of the file and the binder, not of a walked show.
+   - THE LEAD'S LOOK (7:59 AM MT), OWED, not built: on the sideways phone the summary's cards run off both edges
+     with no sign that the row moves; the upright landing's "+0" coin plate beside Skip.
+
+2. ROW 3, A WEAPON'S TOTAL WRITTEN SHORT (kit/addenda/040). Red `d7df9f65` (tests/ui/binders/
+   results-short-total.test.ts: 2 failed, 2 passed of 4: the form 2,160 faults in 72 files; nothing scrolls 24
+   faults), cure `f2acc461` (src/ui/binders/results.ts, `totalText`). Lands WITH row 2 (`677b0551`), one head.
+   - THE FORM: 72 files, 360 lists, 792 totals whole and 1,080 short, 0 faults: whole under 10,000; three
+     figures and the key's letter from there; cut, never rounded up; five characters at most; each total by its
+     own size; the damage a second whole; 260 lists with the totals at one right edge, whole and short alike.
+     The test reckons the form from the digits alone (tests/ui/binders/g2-kit.ts, `totalReads`), by no division.
+   - PICK (rules 5 and 6 name no fraction of a point): the total is first the whole number the list wrote till
+     now (the nearest), then cut: 9,999.6 reads "10.0K", not "10,000" of six characters.
+   - REAL WIDTHS at Text 100 (the lead's order of 7:14 AM MT). The figures of the face are of ONE width (the
+     test sorts the ten digits by width and finds none wider), so `1.00M` is as wide as `9.99M`. The narrowest
+     box of a total, in the files whose rows hold a damage a second (a defeat inside a ring takes its form's
+     boxes by the binder):
+
+     | window | box, units | box, px | widest form | its width, px | left, px |
+     | --- | --- | --- | --- | --- | --- |
+     | computer (size 34, 1 px a unit) | 106 | 106.0 | 1.00M, 10.0M | 98.6 | 7.4 |
+     | iPad (size 22, 2 px a unit) | 69 | 138.0 | 1.00M, 10.0M | 127.6 | 10.4 |
+     | upright phone (size 16, 3 px a unit) | 51 | 153.0 | 1.00M, 10.0M | 139.2 | 13.8 |
+     | sideways phone (size 16, 3 px a unit) | 51 | 153.0 | 1.00M, 10.0M | 139.2 | 13.8 |
+
+     The other forms, px (computer / iPad / phones): 10.0K 90.4 / 117.0 / 127.6; 100M 88.9 / 115.1 / 125.6;
+     1,000 84.6 / 109.5 / 119.5; 100K 80.7 / 104.5 / 114.0. NO form fails its box in any window.
+   - NOTHING SCROLLS AT TEXT 100: the computer's and the iPad's, five and six digits of the widest digit (wider
+     than 269,276): 72 lists of six, 0 scroll, no name on a second line. The computer's at seven digits: 18
+     lists, 0 scroll.
+   - OPEN, an expected fail in the test, the lead's: THE iPAD AT SEVEN AND EIGHT DIGITS. Beside `1.00M` or
+     `10.0M` (63.80 units) "Cinder Hatchets" asks 169.57 units and has 168 (it lacks 1.57 units, 3.1 px): it
+     takes a second line, its row grows by 7 units and the list of six scrolls, in 3 files (defeat_boss_ring,
+     defeat_standard, defeat_weapon_revealed of the iPad). `100M` (57.55) closes. By the plan's model no total
+     of a won level reaches seven digits (STATED, addendum 040). Not built round, nothing made smaller.
+   - THE TABLE the lead asked: of the 216 lists (72 files, three lists of every weapon), in a window the binder
+     made, at figures of mixed lengths / at six digits throughout:
+
+     | window | Text 100 | Text 125 | Text 150 |
+     | --- | --- | --- | --- |
+     | computer | 0 / 0 | 0 / 0 | 2 / 2 |
+     | iPad | 0 / 0 | 8 / 4 | 4 / 6 |
+     | upright phone | 0 / 0 | 0 / 0 | 0 / 0 |
+     | sideways phone | 0 / 0 | 0 / 0 | 0 / 0 |
+
+     Before the short form (the red's run): computer 0/0, 0/1, 6/6; iPad 6/6, 12/15, 6/6. The lists that stay
+     are of the larger Text sizes, where LR494 (2)(h) lets a list scroll: computer Text 150; iPad Text 125 and
+     150 (the names of two lines in rows composed for one).
+   - results-figures: the clause that read a total whole reads it whole or by its first figures.
+
+3. (b) TIME (the lead's ruling of 7:25 AM MT). Red `b29c24c9` (tests/ui/binders/results-time.test.ts: 1 failed,
+   1 passed of 2: 72 faults in 72 files), cure `33e24e8c`: TIME is the tick of the ride's end over the step
+   rate, on Victory and Defeat alike (it was the wave clock, which stands through a boss's warning and fight).
+   - WHAT THE TICKS COUNT: under Pause none (MEASURED: a second of steps under Pause, the ticks stand at 61).
+     Under Level up and a chest: READ, src/sim/contract/types.ts l.203, "A tick under a hand, a chest, Pause, a
+     prompt or a freeze is no tick at all"; NOT MEASURED by a test of mine (STATED by the contract).
+   - A LEND: tests/app/flow.test.ts l.347 and l.393 (the apps builder's file, his YES of 8:03 AM MT): the two
+     expectations of TIME read `state.run.end!.tick`. Without them his test is red by one second ("expected
+     '10:01' to be '10:00'": a won level ends a second past its length).
+
+4. ROW (2), THE MOUNT'S ROW, THE NAME ALONE. Red `ee7c60ac` (tests/ui/binders/results-mount-row.test.ts: 1
+   failed of 1, 432 faults in 72 files), cure `25e8db57`: the row of a mutation line reads the words of
+   `run.result.damage_mount` with the word of the line's element. 432 rows of all 6 lines in 72 files, 0 faults,
+   0 names on a second line (all six words held, not the longest alone).
+   - NOT BUILT: the element's mark in the picture's place (the kit's carry row `c7ec222c` first); the picture's
+     place stays empty (K5).
+   - THE DAMAGE A SECOND of a line: READ, src/sim/contract/types.ts l.497 to l.498: the rules' state holds the
+     mount's stage by element and no tick at which a line was taken. So the figure stays hidden, as ruled.
+
+NOT BUILT, the lead's row (1) of 7:54 AM MT: the Pause screen's line of a pause the game laid (the apps
+builder's door `RunFacts.selfPause` is not built: his mail of 8:03 AM MT). Row 4's remainder (the PLACEHOLDER
+parts of a chest, chest_lock_in with its road, PARTS.lock) and Level Up: T53.
+
+PICKS (3; none in work/PICKS.md): the showing judged on its summary; the total rounded to the whole number
+before the cut; the mount's line found by the data's lines after the rules' own head of the id.
+
+### G2 T52 row 4: ONE CHEST, ONE SIZE (way B), red first (Dec 6, 2026, 7:18 AM MT)
+
+RULED (the lead, Dec 6, 2:52 AM MT, on O1496): "ONE CHEST, ONE SIZE: the open chest's body is drawn at the closed
+chest's width in every window, its base where the closed one's stood, the lid rising above it; the buttons stand
+clear under its foot by the kit's own gap". On the sheet of the three ways he ruled B ("the landing size kept,
+the cards over the open top, the buttons clear by the pair's gap") and (i) for the upright phone with three items.
+
+Commits over 5261607b (row 2):
+- c76f6e277d RED FIRST: tests/ui/binders/chest-one-size.test.ts alone. MEASURED: 2 failed, 3 passed of 5 (ONE
+  WIDTH 204 faults of 204 chests; ONE FOOT 47 faults).
+- 9c191b9ff3 THE CURE: src/ui/binders/chest.ts. MEASURED: 5 passed of 5.
+
+THE CAUSE (READ). The kit's two pieces are painted on one canvas width with the body at one scale and are each
+made smaller once to their own widest draw (closed 860 x 537, open 653 x 539). The painter lays a piece whole in
+the file's box, as large as the box holds. The composed boxes are 430 x 286.5 closed and 430 x 336.5 open on the
+computer: the open piece is held by the box's height and is drawn 407.7 wide, so the body shrank as the lid
+opened; under a peak and a summary the box is smaller again (301, 344).
+
+WHAT THE BINDER DOES NOW (`oneChest`, `halfHidden`). The chest of every file is laid as wide as the landing's
+and where the landing's stands across, its box of its piece's own shape, on ONE foot line for the window and the
+Text size: the lowest line every file that holds a chest lets it end on, a button under the chest standing the
+pair's gap clear of it. Said last, when the cards are laid: the chest is not drawn where the half of its box or
+more lies under a card, the note, the gold or a button. The binder asks the page for the screen's other files
+(`BindContext.sibling`), as the results' and the store's binders do; the page waits for them as it does for those.
+
+MEASURED by the test (36 shows = 4 windows x 3 Text sizes x the data's 3 counts; 276 files bound):
+- foot lines: computer 919 at every Text size (COLLECT's top 930 less the pair's 11); iPad 641 (649 less 8);
+  upright phone 661 / 682 / 652.5 at Text 100 / 125 / 150; sideways phone 369.
+- 204 chests held, 200 drawn, 4 NOT DRAWN: iPad chest_peak_five at Text 100 and at 125 (58 in 100 of the box
+  under the cards), iPad chest_peak_one at Text 150 (55), upright phone chest_peak_five at Text 100 (73).
+- 72 files hold no chest and are given none ((i): the upright phone with three items among them).
+- tsc 0; build 0; tests/ui/binders 75 files, 663 passed, 0 failed, 4 expected fail, 2 skipped;
+  tests/ui + tests/app 266 files, 3,524 passed, 0 failed, 4 expected fail, 4 skipped (732 s).
+  No clause of an older test amended.
+
+SEEN (two sheets, before above and after below, mailed and not committed; stills of the built page, a ride of
+seed 1, its first chest; each pair PROVEN different by the script, in pixels): the landing, the summary of three
+and the summary of one, in the four windows. Computer and iPad: the chest keeps the landing's size on the
+summary, the cards lie over the open lid, COLLECT stands clear. Upright phone: three items draw no chest, before
+and after (0 px differ); the landing's chest stands 59 units higher than before and the summary of one's 21
+(reckoned from the boxes and the piece's shape, not measured on the stills). Sideways phone: its summaries hold
+no chest (0 px differ); the landing's chest stands 3.5 units lower (reckoned likewise: its box had room over and
+under the piece). The computer's landing stands 14 units higher (reckoned likewise).
+NOT SEEN ON A PAGE: the open lid, the burst and the peaks. This branch's page goes from the landing to the summary
+at Skip; the show's own clock is not wired here. Those files are held by the test alone.
+
+PICKS (4):
+1. ONE FOOT LINE FOR A WINDOW AT ONE TEXT SIZE, WHATEVER THE CHEST HOLDS (the ruling: "its base where the closed
+   one's stood"; the files stand the chest on unlike lines). So the upright phone at Text 100 stands every chest
+   on 661, the war chest's line, not on the 682 of my sheet of the three ways. A line for each count would give
+   682 to a chest of one and of three.
+2. HALF: the chest is not drawn where half of its box or more is covered (RULES.md rule 21: "it is never drawn
+   half hidden"; no line gives the share). The four files above lose it. On the iPad at Text 150 a chest of one
+   is therefore gone at its peak and back on the calm frame and the summary.
+3. THE GAP UNDER THE FOOT is the room the same family's composed pair of Redraw and COLLECT keeps (computer 11,
+   iPad 8); src/data names no gap.
+4. NOTHING ELSE MOVES: the risers and the burst's stand-in keep the file's places; the stand-in's own words
+   ("ART light burst") hide no chest.
+
+NOT DONE: the stand-ins named PLACEHOLDER still drawn (next, red first); chest_lock_in not carried, PARTS.lock
+names it still (next); row 3 (the short form) waits on the data builder's row of addendum 040.
+
+### G2 T52 row 2: THE STANDARD'S ROWS LAID ABOUT THEIR OWN WORDS, red first; the hairline cure under it (Dec 6, 2026, 6:46 AM MT)
+
+ORDERED (the lead, Dec 6, 5:45 AM MT): "(2) the standard's rows laid about their own words as the ring's (the
+iPad's name box narrower than "Cinder Hatchets")". CONDITION (the lead, 6:06 AM MT): "within one list the totals
+share ONE right edge and the damage a second shares one right edge (the widest figure of that list sets the
+column), in every file of Victory and of Defeat; no row's figures stand ragged against its neighbours."
+
+Commits over 163533ea (row 1):
+- d1a8c5594e RED FIRST: tests/ui/binders/results-own-rows.test.ts alone. MEASURED on 163533ea's code: 3 failed,
+  2 passed of 5 (548 rows in 27 files narrower than their words; 109 faults of the window in 12 files; 804
+  faults of "as the ring's").
+- 693c8447db the merge of agent/screens-2-hairline (a1d7bb35 red test, b688db7c cure; the same cure the lead
+  joined into trial/t51c): one conflict, in `layRing`'s line of the row's grounds, both rules kept.
+- 677b0551c1 THE CURE: src/ui/binders/results.ts, and the test's sixth case ONE COLUMN. MEASURED: 6 passed of 6.
+
+THE HAIRLINE (my own fault of 034351b2, mailed 6:02 AM MT, cured 6:05 AM MT). In `layRing` every ground of a
+row grew by what the row grew, so the hairline over a row became a band where a name took two lines. The cure
+(PICK 1): a ground that ends over the row's middle keeps its height and its place from the top; one that spans
+the middle grows with the row; one that begins under the middle keeps its place from the foot. Held by the
+seventh case of tests/ui/binders/results-ring-rows.test.ts.
+
+WHAT ROW 2 DOES. A row that holds its own picture and damage a second (every Victory's, a defeat's outside a
+ring) is now laid by `layRing` too, about its own form (`rowForm` of the file itself): the name's box runs to
+the row's own total and takes the lines its words ask, the row growing by them; the totals of a list end at one
+right edge and the damage a second at a second one, as wide as the widest of the list; where the list no longer
+fits its box the binder makes the window the ring's lists have. Where the file lays the figures under the name
+(upright phone at Text 125 and 150, iPad and sideways phone at Text 150) they keep that line: the name takes its
+own lines over them, the totals begin at one LEFT edge (PICK 2) and the damage a second ends at one right edge,
+never meeting the total (a damage a second past the plan's longest is drawn smaller in what is left).
+
+MEASURED by tests/ui/binders/results-own-rows.test.ts (60 files, 1,260 lists, 7,560 rows):
+- 0 rows narrower than their words (548 before); 0 parts out of place; 546 names on more lines than one;
+- ONE COLUMN, all 72 files of Victory and Defeat (the ring's with the form): 216 lists of figures of 6 lengths,
+  155 with the totals beside the name and 61 under it, 0 faults;
+- as the ring's: 42 pairs of lists, 252 rows, 0 faults;
+- 346 lists whole in their box, 95 in a window the binder made. AT TEXT 100 (LR494 (2)(h), "At 100% nothing
+  scrolls"), every weapon of a list dealt the same and the damage a second the plan's longest: the computer's
+  4 lists at 7 digits; the iPad's 2 at 5 digits, 4 at 6, 6 at 7. NOT CLOSED BY THIS ROW: they are the short
+  form's (row 3, after addendum 040).
+
+THREE CLAUSES OF OLDER TESTS AMENDED (each in the commit's own words):
+- results-figures: "the edge it is aligned to stands" (against the carried file) is now "the totals of a list
+  stand at one edge" (the lead's condition);
+- results-line-row: a mutation line's rule, name and total are compared with the weapon's row of the same list
+  (K5: "the row's rule, name and total stand where the others' do"), no longer with the carried boxes;
+- results-ring-wide, case 4: the ring's list scrolls or a row of it grows only where the form's own BOUND rows
+  grow or scroll too (it asked before whether the form's carried box held the name on one line).
+
+PICKS (3; none in work/PICKS.md):
+1. WHICH GROUNDS GROW WITH A ROW: by the row's middle, as above (the lead, 6:07 AM MT: "stands").
+2. FIGURES UNDER THE NAME: the lead's condition names a right edge; where the file lays the total under the
+   name, left aligned at the name's left edge, the totals of the list share that LEFT edge and the damage a
+   second its right one. No line of the plan lays it; the composer's files do.
+3. A ROW THAT HOLDS ONE OF THE TWO PARTS (a picture and no damage a second, or the other way; no carried file
+   has one): left as the file has it.
+
+SEEN, AND SAID PLAINLY (two sheets by mail, not committed: /tmp/std/own-rows-wide.jpg 336,557 B,
+/tmp/std/own-rows-ipad.jpg 512,503 B; before above = 693c8447's binder, after below = 677b0551's).
+/tmp/std/stills.mjs rides seed 1 in the built game and ends the run from the pause (the standard defeat); the
+damage table is SET BY THE SCRIPT to six weapons at the six totals of the ONE TABLE, each held 600 seconds (the
+script's choice): the stills show the laying, not a ride's own figures. /tmp/std/sheet.py PROVES the two differ
+before it writes (STATED by its own line, no test holds it: wide 32,959 px differ in the box (1171, 417, 1713,
+859); iPad 196,095 px in (1184, 624, 1945, 1218)).
+- the computer's: before, "Cinder Hatchets" on two lines reaching out of its row; after, on one line, the
+  totals and the damage a second in two columns, the list whole.
+- the iPad's: before, "Cinder Hatchets" on two lines reaching out of its row (two lines ask 53 units in a row
+  of 46), the list whole; after, the row grown about its two lines, and THE LIST SCROLLS: the grown row no
+  longer fits the list's box, the bar takes its width of every row, and "Storm Falcons" then takes two lines
+  too. So ROW 2 ALONE TRADES A NAME REACHING OUT OF ITS ROW FOR A LIST THAT SCROLLS on the iPad at Text 100
+  from 5-digit totals with a long name in the list. My pick: row 2 lands WITH row 3 (the short form), not
+  before it; whether the short form closes every such list at the plan's longest damage a second is row 3's
+  red test to say (UNKNOWN until it runs; at 4 digits, the nearest this test lays, no iPad list at Text 100
+  scrolls).
+
+MEASURED on 677b0551c1 (this clone, Dec 6, 6:26 to 6:41 AM MT): `npx tsc --noEmit` 0; `npm run build` 0;
+`npx vitest run tests/ui/binders` 74 files passed, 658 passed, 0 failed, 4 expected fail, 2 skipped;
+`npx vitest run tests/ui tests/app` 265 files passed, 3,519 passed, 0 failed, 4 expected fail, 4 skipped
+(726 s). The whole `npm test` NOT RUN (the lead's rule of the disk).
+
+NOT DONE: row 3 (the short form; addendum 040 is not on main: origin/main is 06f459f6 at this fetch); row 4
+(ONE CHEST (i), chest_lock_in with its road, PLACEHOLDER parts hidden); Defeat's knight (the kit's cut);
+Level Up (the lead's plan first).
+
+### G2 T52 row 1: THE WIDER ROWS BY THE BINDER, red first (Dec 6, 2026, 5:59 AM MT)
+
+RULED (the lead, Dec 6, 2026, 5:37 AM MT): "THE WIDER ROWS BY THE BINDER (the ring's two boxes take their left
+edge and width from the standard file of the same family and Text size), red first, T52; no file of the composer."
+
+Commits over 2d520126 (the table's report on 034351b2):
+- abc1205a7e RED FIRST: tests/ui/binders/results-ring-wide.test.ts alone. MEASURED on 2d520126's code: 3 failed,
+  2 passed of 5 (294 parts not at the form's left edge and width in 42 lists; 80 out of place, the first a
+  hairline reaching out of its row in a window; 20 of 42 lists in a window the binder made, 10 faults of the
+  case "only where the form's own rows ask a name another line too").
+- fb6d3cba3e THE CURE: src/ui/binders/results.ts alone (`boxesOfTheForm`, called at the head of `bindResults`;
+  one line of `layRing`). MEASURED: 5 passed of 5.
+
+WHAT IT DOES. Where a file of the ring composes no window about a part of its two boxes (the computer's and the
+iPad's at Text 100: READ by the test, 2 files, 42 lists of 252) and its form's file (defeat_standard of the same
+family and Text size) holds the same parts in the same shapes with no window either: the gold box, its strip,
+its lines, its total, the damage box and its head take the left edge and the width of the form's part, down to
+their last part, and keep their top and height; the rows' list takes the form's left edge and width, and each
+row grows as wide (its name's box by what the row grew, its damage moved right by it, the lit line and the
+hairline as wide; the rule stays). The panel, the stats and the buttons stand as the ring's file has them.
+READ in the two files: the computer's rows 614 to 673.5 units wide, its gold box 636.5 to 577; the iPad's rows
+364 to 379, its gold box 380 to 365.
+
+MEASURED by the two tests (tests/ui/binders/results-ring-wide + results-ring-rows, 11 passed of 11):
+- the lists of the ring in a window the binder made: 20 of 252 before, 8 of 252 now, all at Text 100: the
+  computer's at 7 digits 2; the iPad's at 5 digits 1, at 6 digits 2, at 7 digits 3. These are the 8 of the ONE
+  TABLE below: the short form (c), ruled 5:45 AM MT, is their cure (T52 row 3, not built: addendum 040 first).
+- 0 parts out of place; 0 lists scroll where the form's own rows ask no name another line;
+- CONTROL: the 10 files of the ring that compose a window (210 lists, 1,071 parts): 0 moved.
+
+PICKS (3; none in work/PICKS.md, the lead writes it at the landing):
+1. WHICH FILES (the ruling names none): a file of the ring that composes no window about a part of its two
+   boxes, whose form composes none either and holds every part in the same shapes. LR494 (2)(h) "At 100% nothing
+   scrolls" is the ruling's ground; above Text 100 the composer's windows are laid for the file's own widths
+   (the iPad's at Text 125 holds its gold lines in a window): those 10 files stay as composed.
+2. THE ROW IN THE WIDER LIST (no line of the plan lays it): the name's box takes all the row grew, the damage
+   moves right by it, the row's grounds that span it grow as wide, the rule stays; `layRing` then lays the row
+   about its own words as before.
+3. A HAIRLINE IN A WINDOW (found by the red test: the row's hairline kept its width where the row gave the bar
+   its room, and reached out of its row): a ground that spans the row is narrower by what the row is; the rule
+   is none (one line of `layRing`).
+
+THE STILLS (not committed: two sheets by mail, 323,560 B and 505,601 B). /tmp/ring/stills.mjs rides seed 1 to
+the defeat inside the first boss's ring in the built game, in the computer's and the iPad's windows; before is
+the build of 2d520126's code, after of fb6d3cba. /tmp/wide/sheet.py PROVES the two differ before it writes
+(STATED by its own line, no test holds it: wide 473,070 px differ in the box (556, 465, 1839, 897); iPad
+762,407 px in (422, 651, 1950, 1250)). SEEN on both sheets: the gold box narrower, the damage box wider and
+further left, its rows, lit line and figures to the same right edge; the buttons and the stats where they were.
+
+MEASURED on fb6d3cba3e (this clone, Dec 6, 5:47 to 5:59 AM MT): `npx tsc --noEmit` 0; `npm run build` 0;
+`npx vitest run tests/ui tests/app`: 264 files passed, 3,512 passed, 0 failed, 4 expected fail, 4 skipped
+(715 s). The whole `npm test` NOT RUN (the lead's rule of the disk).
+
+NOT DONE: the short form (row 3, after addendum 040); the standard's rows laid as the ring's (row 2, next, red
+first); ONE CHEST (i) (row 4). C's move between two sizes of the chest is dropped, not owed (the lead, 4:31 AM MT).
+
+### G2 ONE TABLE for the lead: the short form of a weapon's total, by script, NOT BUILT (Dec 6, 2026, 5:41 AM MT)
+
+ASKED (the lead, 5:37 AM MT): for each of the 8 lists the wider rows leave and both windows, does it close (a) with
+the total written short from 1,000,000 up ("1.2M"), (b) from 100,000 up ("123K"), (c) from 10,000 up ("12.3K"),
+and what the longest name then leaves in px; and first what the plan's model gives as the largest total of one
+weapon in a won level of land 1 and of land 8.
+
+EVERY FIGURE HERE IS STATED: two scratch scripts outside the repo, no test holds them, nothing is built.
+
+1. THE PLAN'S MODEL. READ, game-plan/BALANCE.md l.705 to l.724 (its printed samples, land 1 alone): level 1
+   clear, no upgrades, the largest total of one weapon 38,077; level 10 clear, the expected rider, 100,025; the two
+   defeats 13,913 and 98,708. The plan prints no such total for land 8.
+   RUN by me (game-plan/model/balance_model.py imported where it stands, `run_level(land, level, rider, seed,
+   True, True)`, seeds 0 to 99, nothing written): the largest total of one weapon in a WON level:
+
+   | level | rider | won of 100 | median | most |
+   | --- | --- | --- | --- | --- |
+   | land 1 level 1 | no upgrades | 99 | 37,642 | 59,699 |
+   | land 1 level 10 | all upgrades | 100 | 151,968 | 194,121 |
+   | land 8 level 1 | all upgrades | 99 | 96,686 | 138,897 |
+   | land 8 level 10 | all upgrades | 50 | 189,886 | 269,276 (a lost one: 282,795) |
+
+   The "expected" rider is left out: in my run it won 0 of 100 on land 8 where the plan's table says 100%, so my
+   call does not stand as the plan's for that rider (UNKNOWN why; the plan's own run sets it up otherwise).
+   SO: by the model a player sees totals of 5 and 6 digits and never of 7. Form (a) alone would never be shown.
+
+2. THE TABLE. The ring's rows at the standard's widths (the cure by width, simulated: the rows of the carried
+   ring file widened to the form's, the binder of 034351b2 laying them; the total's words swapped by a mock of
+   `count`), Text 100, the three lists of six of every weapon of the data in the order of their ids, the total
+   the widest of its digits (`10,000`, `100,000`, `1,000,000`), the damage a second `9,999`. Short forms as
+   laid: `10.0K` from 10,000, `100K` from 100,000, `1.0M` from 1,000,000. A cell: does every name of the list
+   stand on one line (CLOSES), and what the tightest name of the list leaves or lacks, in px of the window (the
+   computer 1920x1080, the iPad 2048x1536). The tightest names: Cinder Hatchets (list 1), Knight's Lance (list
+   2), Storm Falcons (list 3). The 8 lists the width leaves are the cells marked OPEN under "as now".
+
+   | window | digits | form | list 1 | list 2 | list 3 |
+   | --- | --- | --- | --- | --- | --- |
+   | computer | 5 | as now, (a), (b) | closes, 20 | closes, 47 | closes, 57 |
+   | computer | 5 | (c) `10.0K` | closes, 33 | closes, 60 | closes, 70 |
+   | computer | 6 | as now, (a) | closes, 1 | closes, 28 | closes, 38 |
+   | computer | 6 | (b), (c) `100K` | closes, 43 | closes, 70 | closes, 79 |
+   | computer | 7 | as now | OPEN, lacks 27 | OPEN, lacks 0 (under a half) | closes, 9 |
+   | computer | 7 | (a), (b), (c) `1.0M` | closes, 44 | closes, 71 | closes, 80 |
+   | iPad | 5 | as now, (a), (b) | OPEN, lacks 9 | closes, 19 | closes, 29 |
+   | iPad | 5 | (c) `10.0K` | closes, 8 | closes, 36 | closes, 46 |
+   | iPad | 6 | as now, (a) | OPEN, lacks 33 | OPEN, lacks 5 | closes, 5 |
+   | iPad | 6 | (b), (c) `100K` | closes, 20 | closes, 48 | closes, 58 |
+   | iPad | 7 | as now | OPEN, lacks 70 | OPEN, lacks 42 | OPEN, lacks 32 |
+   | iPad | 7 | (a), (b), (c) `1.0M` | closes, 21 | closes, 49 | closes, 59 |
+
+   BY FORM: (a) closes 5 of the 8 (the five of 7 digits, which the model never reaches) and leaves the iPad's
+   three of 5 and 6 digits; (b) closes 7 of the 8 and leaves one, the iPad at 5 digits with Cinder Hatchets (9 px
+   short); (c) closes all 8, the tightest the iPad at 5 digits, Cinder Hatchets, 8 px to spare.
+
+3. OUTSIDE A RING (the standard file as it stands on main: its rows cannot grow, the name's box is the file's):
+   the computer: 6 digits, Cinder Hatchets lacks 1 px; 7 digits, Cinder Hatchets lacks 30 and Knight's Lance 3;
+   (b) closes the first and (a) the second, each then leaving 15 px. The iPad: Cinder Hatchets lacks 17 px at
+   EVERY form and every count of digits, 5 and up (the file's box for the name, 161 units, is narrower than the
+   name whatever the total; Knight's Lance lacks 9 at 6 digits and closes with (b), leaving 11). So no short
+   form alone closes the iPad's standard list: it closes when the standard's rows are laid about their own
+   words as the ring's are (the T52 row of its own), and then stands as the ring's cells above.
+
+NOT DONE: nothing of this is built; no key of game-plan/GAME-PLAN-text.md holds a short form, and the words
+`K` and `M` would be the plan's to give.
+
+### G2 ROW 4, THE RING'S DAMAGE ROWS: a defeat inside a ring shows each weapon's picture and its damage a second (Dec 6, 2026, 5:29 AM MT)
+
+ASKED: the lead's ROW 4 of Dec 5 ("the ring damage rows of Defeat (child 2, red first): the ring's rows take the
+picture and the damage a second"); his word of 4:58 AM MT for the second cut: "a child ... is ONE sha over your
+T51 hand-in, in by 5:35 AM, red first, each run named with its count".
+Branch `agent/screens-2-rings`: 219e4d4d (the T51 hand-in) > 07ec053d (the red test) > 2bb2ac7d (the cure) > the
+head, this report alone.
+
+THE FAULT (READ and MEASURED by the red test): the twelve carried files of the moment `defeat_boss_ring` hold a
+row of a rule, a name and a dash, the picture's place empty. A ride lost in a ring showed its weapons with no
+picture and no damage a second (game-plan/SCREENS-run.md l.868, l.1357 ask both).
+RED FIRST, MEASURED on 07ec053d: tests/ui/binders/results-ring-rows.test.ts 2 failed, 3 passed of 5 ("every row
+shown holds its weapon's own picture and its damage a second ...", "no word of the damage ... is wider than its
+box ...").
+
+THE CURE (src/ui/binders/results.ts; src/ui/binders/chest.ts one word, `LAST_ROW_SHOWS` exported):
+- The form is the file of the same family and Text size of the moment `defeat_standard`, by
+  `BindContext.sibling` (the app gives it; with none at hand a row stays as the file has it, held by the
+  control case). Each shown row of the ring takes a copy of the form's picture and of its damage a second.
+- The rows are then laid about their own words. BESIDE: the damage a second as far from the row's right end as
+  the form has it, the damage before it, the name's box up to the damage; a name that asks another line makes
+  its row taller. UNDER, where the form lays the figures under the name (the upright phone's larger Text
+  sizes) or a name shown has not the room of its widest word beside them: the damage at the name's left and the
+  damage a second at its right end on one line under the name. The rows are restacked with the file's gaps.
+- Where the rows' foot then passes the box of their list and no composed window holds them, the list becomes a
+  window that scrolls (`clip: 'y'`, by the composed files' own name `damage rows list`), its rows narrower by
+  twice the family's bar (src/data/ui/rules.json, `scrollbar_w`, read by name), its last row at rest showing a
+  third or nothing (LR494 (2)(h), the chest's `LAST_ROW_SHOWS`).
+
+PICKS (3, all in src/ui/binders/results.ts at `layRing`): (1) beside or under, as above: no line of the plan
+lays the ring's row, and the ring's rows are narrower than the form's (STATED, my probe: the computer 614 units
+against 673.5; the iPad 364 against 379). (2) The damage a second's box is as wide as its own words, the
+longest of the rows shown, not the form's box. (3) THE WINDOW AT TEXT 100, against LR494 (2)(h) "At 100%
+nothing scrolls": the rows never shrink (LR363), so a full list of long names with long figures asks more than
+its list. MEASURED by the test (every weapon of the data, a list's worth at a time, a damage of 1 to 7 digits,
+the damage a second the plan's longest): of 252 lists, 210 stand in the file's own composed window, 22 stand
+whole in their box and 20 in a window the binder made: only the computer and the iPad at Text 100, with a
+damage of 4 digits in 1 list of 3 each and of 5, 6 and 7 digits in all 3 each.
+QUESTION for the lead, with my pick: may the ring's list scroll at Text 100 on the computer and the iPad where
+its rows ask more than its box? My pick: yes, as his ruling of Dec 5, 11:56 PM MT for a chest's cards; built so.
+The other way is the composer's (a taller list in the two files).
+
+MEASURED on 2bb2ac7d (Dec 6, 2026, MT):
+- `npx tsc --noEmit`: exit 0 (5:16:31 AM).
+- `npm run build`: exit 0 (5:16:43 AM).
+- `npx vitest run tests/ui tests/app` (5:16:57 to 5:29:00 AM): 263 files passed, 0 failed; 3,507 passed, 0 failed,
+  4 expected fail, 4 skipped. tests/ui/binders/results-ring-rows.test.ts is 6 of 6 in it.
+- NOT RUN on this head: the whole `npm test` (the lead's word: none now) and the quick list of tests/world and
+  tests/doorways (the child touches src/ui/binders/results.ts, one exported word of chest.ts and its own test).
+- THE LEAD'S WORD of 5:18 AM MT: in by 5:45 AM if green, one sha over 219e4d4d, else T52's first row.
+
+FINDING, STATED (my probe, no test holds it), NOT built: on main the Defeat OUTSIDE a ring lets a long name
+ask two lines in rows that cannot grow: the iPad at Text 100 with a damage of 5 digits, "Cinder Hatchets" (170
+units of name in a box of 161); the iPad at Text 125: Cinder Hatchets, Knight's Lance, Storm Falcons; the
+computer with 7 digits: Cinder Hatchets, Knight's Lance. tests/ui/binders/results-figures.test.ts lays only the
+ride's first weapon. PICK: the same laying of the rows could cure the standard rows; a row of its own.
+
+NO STILL is made yet (one heavy job at a time, the two runs came first). A before and after pair of a defeat
+inside a ring by the game's own painter is scripted outside the repo and follows if the lead wants it.
+
+THE HEAD OF T51, as asked at 4:58 AM MT: origin trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d, tree
+c01620155e5d6e0cff38b903f608abf34ac85bcb (read by `git rev-parse`), 219e4d4d an ancestor of it. MEASURED on it
+in my clone (main's modules, no npm ci):
+- `npx vitest run tests/ui tests/app` (4:59:28 to 5:10:41 AM): 275 files, 272 passed, 3 FAILED; 3,755 passed,
+  9 FAILED, 5 expected fail, 4 skipped. The reds by name, one cause (the four stored rides under replays/ are not
+  of the joined tree's data: the file's hash dda77d72c031..., the tree's 7cfd53aeee9e...; they were last recorded
+  by 9aeea9d5 on the trial head b3531f06):
+  1. tests/ui/ride-list.test.ts, 4: "la1-1-{all-seed-0, death-revive, death, none-seed-0}.json in the window ipad
+     > is of this tree's data and is played whole".
+  2. tests/ui/words-made.test.ts, 4: the same four rides, the same two hashes (l.106).
+  3. tests/ui/binders/results-line-row.test.ts, 1 (my test, K5): "the page, a ride that dealt damage by a
+     mutation line ...": "at the Clear: expected null not to be null" (l.68): the stored ride played on the
+     joined data does not reach its Clear. READ, not proven further: green on 219e4d4d alone; it waits on the
+     rides recorded anew. PICK: the test is not touched.
+- The quick list (tests/world/sheets items, lay, pictures; tests/doorways picture-memory, picture-forecast,
+  over-let-go; tests/world/kit), 5:10:41 to 5:16 AM: 33 files passed, 301 passed, 12 expected fail, 0 failed.
+  tests/world/kit/ui_kit.trim.test.ts 10 of 10: the trim red the lead named did not show in these runs.
+Also MEASURED on 219e4d4d itself after the hand-in's mail: tsc 0; build 0; tests/ui + tests/app 262 files
+passed, 3,501 passed, 0 failed, 4 expected fail, 4 skipped (4:43:46 to 4:55:44 AM); the quick list 31 files
+passed, 277 passed, 1 expected fail (4:55:44 to 4:56:59 AM).
+
+### G2 T51 WITHOUT THE LOCK: chest_lock_in out of the carry, the kit's pack as main has it (Dec 6, 2026, 4:42 AM MT)
+
+ASKED: the lead's question of 4:16 AM MT (ef260b7b moves ONE picture, assets/ui/kit/well.art.chosen.png, 564x540,
+1,218,240 B loaded, from the hold "menus" to the base, and the round's join passes his line by 967,616 B, the
+sheets builder's sum) and his ruling of 4:21 AM MT: "(b). The move of well.art.chosen WAITS A ROUND ... YOUR
+CHILD WITHOUT chest_lock_in IS T51's HAND-IN in the place of ef260b7b: pack.json, register.json AND
+assets-src/ui-kit/BASE-TABLE.md as main has them".
+Branch `agent/screens-2-chest-nolock`, a child of ef260b7b320a3f08f0fa69917580733aaaf3210e. The sha RUN is
+6d1e04998b8b9dd3b87c4d63ba8f61834ef9e737, and its child 328a57fdb2772c7f9204b7ee2d91d76b09116663 (one held count, below);
+the head adds this report alone.
+
+WHY THE PICTURE MOVED (READ, ef260b7b and main 06f459f6): the 12 carried files of the moment chest_lock_in name
+the part `well.art.chosen` three times each (the show's fourth moment, three gold-lit tiles). The kit's rule
+(tests/world/kit/ui_kit.hold.test.ts) holds a picture a ride's screen names as `run`, so the kit's pack made on
+the join (the loan, abcd7633) moved it. NO ROAD DRAWS THE MOMENT IN A RIDE: main has no such file and
+src/ui/flow.ts l.191 shows chest_lands through the whole reveal; nothing of src/app calls the binder's
+`showMoment`. So a player saw nothing of it, on main or on ef260b7b.
+
+WHAT 6d1e0499 HOLDS over ef260b7b:
+- src/ui/layouts/CARRY.json: the line "chest_lock_in" gone; the 12 files src/ui/layouts/chest/chest_lock_in_*.json
+  removed; src/ui/layouts/MANIFEST.json by `node src/ui/carry-layouts.mjs` (48 lines less; `--check`: 1044
+  layouts, 0 copies differ, MEASURED).
+- public/assets/ui/pack.json, public/assets/ui/kit/register.json, assets-src/ui-kit/BASE-TABLE.md: each
+  `git checkout 06f459f6 -- <file>`, byte for byte main's. No loan of the kit rides in them now.
+  assets-src/ui-kit/RECIPE.md and proof_levelup_forms.py (KIT 50's forms) ride as in ef260b7b.
+- pipeline/PICTURE-MEMORY.tsv by its maker, `node src/app/doorways/picture-memory.mjs`, nothing by hand. Its
+  print: "peak 295.4 MB of 300 MB (the base 72.3 MB ...)"; "played: ipad held 113.4 MB beside its land at
+  chest/chest_lands; with the heaviest land ... 256.9 MB of the tripwire of 290 MB"; PASS.
+- tests/ui/binders/chest-show.test.ts: the lock is no part of the test's lists while no file of chest_lock_in
+  is carried, and its two cases ("the locks: one tile for each place ...", "a place that pays gold locks as any
+  does ...") are skipped by `it.skipIf`, counted as skipped by the run. They hold again with no line changed the
+  day CARRY.json names the moment.
+- NOT CHANGED: src/ui/binders/chest.ts. `PARTS.lock` still names chest_lock_in and the binder still lays tiles
+  on a file that holds them; with the moment out of the carry `showMoment('lock', ...)` names a file that is not
+  there. Nothing calls it today. The apps builder must not wire the lock before the moment is carried again.
+
+MEASURED on 6d1e0499 (Dec 6, 2026, MT):
+- `npx tsc --noEmit`: exit 0.
+- The quick list (tests/world/sheets/items, lay, pictures; tests/doorways/picture-memory, picture-forecast,
+  over-let-go; tests/world/kit): 31 files passed; 277 passed, 0 failed, 1 expected fail; 4:24:02 to 4:26:03 AM.
+- `npm run build`: exit 0.
+- `npx vitest run tests/ui tests/app`: 262 files, 261 passed, 1 FAILED; 3,499 passed, 2 FAILED, 4 expected
+  fail, 4 skipped (2 of them the lock's cases); 4:26:33 to 4:42:23 AM. Both failures are
+  tests/ui/turned-pieces.test.ts, my own held count of turned elements (3755), which counted the lock's files.
+MEASURED on 328a57fd (the count held anew: 3719; the lock's twelve files held 36, none with children):
+- tests/ui/turned-pieces.test.ts and tests/ui/turned-groups.test.ts: 2 files passed; 106 passed, 0 failed;
+  4:42:29 to 4:42:42 AM.
+- NOT RUN on 328a57fd: tsc, the build, the whole of tests/ui and tests/app, the quick list. Its one change over
+  6d1e0499 is that constant and its comment in a test file.
+- The whole `npm test`: NOT RUN (the lead's word of 3:36 AM MT).
+
+FOR T52 (the lead: "chest_lock_in comes back in T52 with the road that draws it, and with the picture's room
+found first"): (1) the composer's 36 lines, `well.art` (kit/well.art.png, 564x540, of the base for Level Up and
+Pause) under the file's own `glow_gold_soft`: 0 B, the chosen picture's gold rim lost; the carried copies are
+held by sha, so the change is the composer's. (2) the picture loaded at half size, 282x270: 304,560 B, 913,680 B
+less (my sum, STATED; no test holds it), 53,936 B short of the 967,616 B the join was over.
+
+THE KIT'S TRIM CHECK (the lead's "one thing more", READ, nothing built): kit/chest.front.open.png at 1.2486 on
+chest/chest_burst_computer is the composed file's own size of the open chest (816 px across on a window of
+3840x2160 over a cut of 653): laid at its cut the chest would be a fifth smaller there, which is seen, and its
+size is the question of ONE CHEST, ONE SIZE. kit/section.strip.iron.webp at 1.2453 on
+chest/chest_peak_three_sideways_phone_t150 is a card's ribbon, a plate as high as its words at Text 150 (66
+units; 27.5 at Text 100): laid at its cut it would be lower than its words. Neither can be laid at its cut with
+no change a player sees.
+
+MY OWN FAULT, SAID: at 4:18 AM MT, turning to the lead's question, I ran `git checkout -- .` in the tree of
+`agent/screens-2-ringrows` and threw away the uncommitted cure of ROW 4 (the ring's damage rows) and its
+reworked test. Nothing pushed or mailed was touched. Before it, MEASURED in that tree at 4:14 AM: the new test
+6 of 6 passed, tests/ui/binders 72 files, 648 passed, 4 expected fail, tsc 0. The cure's block and its patch are
+kept outside the repo (/tmp/child2) and are laid again next; the test's reworked half is written again.
+
+### G2 ROW 2 and the cards child: the five moments of the chest's show, and no line of a chest's card set smaller (Dec 6, 2026, 4:01 AM MT)
+
+ASKED: the lead's mail of Dec 5, 8:30 PM MT, ROW 2 ("Carry the five with their binders so that the chest's show
+can be drawn": chest_open, chest_burst, chest_lock_in, chest_peak_one, chest_peak_three; "the lesson
+teach_first_chest_reveal STAYS held back"); his words of 9:14 PM and 11:56 PM MT on the child ("no line is set
+smaller"; "COLLECT stays in sight without a scroll, and a card cut by the fold shows that more is below"; "a
+chest's cards may scroll at 100 percent where a rank of the data brings more lines than the page holds;
+COLLECT, Redraw, Skip and the gold never scroll; no type goes smaller. Bring one still of the worst list of
+five on the upright phone with the child").
+Branch `agent/screens-2-chest`, over ROW 1 (20b1765e, landed with T50). The sha RUN is
+726745c5e500559ea7ea0e0df9f624f4a6aef636: my join 5f757517 (46bfe34e with the kit's loan agent/world-kit-chest
+32f88f14, the cap, the sheets builder's test) merged with main 06f459f606e86668a4520d2e1f8d8023a53359e4 (d0788d0d;
+the one conflict, pipeline/PICTURE-MEMORY.tsv, taken as main has it), the tell's src/ui half joined so that one
+sha is handed in (ca33e1c4: agent/screens-2-tell e28df582), and the ledger made by its maker (726745c5). The head
+adds this file only.
+
+`src/ui/layouts/MANIFEST.json` and `src/ui/layouts/CARRY.json` MOVED in d308e843 (five lines of CARRY.json, 60
+files under src/ui/layouts/chest/); src/data/MANIFEST.json did not move. public/assets/ui/kit/register.json and
+public/assets/ui/pack.json moved with them, made by the kit builder in his abcd7633 (not by me).
+
+THE CAP (the lead's ruling of Dec 6, 2:17 AM MT, "a picture is never drawn larger than its file; where a carried
+layout's box is larger than the file, the picture is drawn at its file's size in the middle of its box"): the
+first whole run of the join (67968f6b, 1:00 to 2:15 AM MT) was RED by four: tests/world/sheets/items.test.ts (the
+burst on the upright phone lays its rising items in boxes of 447 px over files of 432) and three of the ledger
+(pipeline/PICTURE-MEMORY.tsv behind the kit's loan by 2 rows). Ruled: the files are not raised; the cap is in the
+draw; the ledger is made by its maker as one commit apart.
+- No cap stood in the common drawer (READ): `art()` of src/ui/paint.ts laid by min(box / file) with no ceiling.
+- New: `src/ui/art-size.ts`, `artSize(box, file)` (the sheets builder's shape: scale = min(1, box.width /
+  file.width, box.height / file.height), device px). `art()` lays by it (the import and the one call, lent by the
+  apps builder at 2:25 AM MT; nothing else of paint.ts). One made-up file of tests/ui/item-art.test.ts (the apps
+  builder's) was a quarter of its box and is made its box's width; told to him and to the lead.
+- RED FIRST, MEASURED: c2ac8d92 (tests/ui/art-size.test.ts): 4 failed, 3 passed, 9 not run of 16; 3ad8a913: 16
+  passed.
+- The sheets builder's test reads the drawn size by `artSize` from his own sha, joined here (5f757517 of origin agent/world-sheets-items-drawn).
+THE LEDGER: 50b0c27b (on the old main) and 726745c5 (on the merge of main 06f459f6) are each
+`node src/app/doorways/picture-memory.mjs` and nothing by hand (the lead's mail of 2:18 AM MT: the proof that the
+join is green and nothing more). As the maker printed on the merge: 323 pictures, peak 296.4 MB of 300 MB (the
+lead's trial of main alone: 295.4); LA1's heaviest level, 10, FORECAST 313.0 to 314.9 MB of 300 MB as sheets,
+307.3 to 309.2 MB with the flash made at the draw (pipeline/PICTURE-MEMORY.tsv l.417).
+THE TELL (the lead's row of Dec 6, 12:57 AM MT, (3); his word of 2:17 AM: "yes"): `src/ui/slots-thin.ts` names the
+pieces of the top strip an elite in his tell stands under and what is thinned (to UNDER_BODY_SHARE, eased over
+the six steps, at once under Reduce motion, live play only, never under a panel). RED FIRST, MEASURED: d757cf3c
+(tests/ui/strip-thin.test.ts) 25 failed of 25; e28df582 green. PICKS 2 (in slots-thin.ts). NOT DONE: the page
+thins nothing until the apps builder's wire stands (his mail of 2:25 AM MT: three lines over e28df582).
+THE WHOLE RUN: NOT RUN. Whole run 3 (begun 2:41 AM MT on 5f757517) was STOPPED at 3:37 AM MT by the lead's ruling
+of 3:31 AM; nothing red stood among what had run, which is no measure.
+MY TREE (disk): the fetch and the merge of main took the free disk to 0.45 GB; I threw away my own old stills and
+left `assets-src/*/proof/` out of my sparse checkout (2.2 GB; no file of the repo changes by it). A test that
+reads a proof sheet is NOT RUN by me.
+STAMPS RECKONED, NOT READ: my mails to the lead "2:18 AM" and to the kit builder "2:20 AM" and "2:21 AM" (the
+clock read 2:19 AM after them; disclosed to the lead at 2:22 AM MT), and my mail to the lead on the disk, stamped
+"3:41 AM" (the clock read 3:38 AM after it).
+
+THE CHILD'S FIRST LINE, what the plan says of a page that asks more than its window (READ):
+game-plan/GAME-PLAN-text.md l.34, "A screen answers in this order: a row or card grows in height ... never
+smaller type"; game-plan/LEAD-RULINGS.md l.653, LR494 (2)(h), "At 100% nothing scrolls" and "the last row in
+the window at rest shows a third of its height or more, or nothing, with no bare band under the last whole
+row"; the lead's working pick of Dec 5, 11:56 PM MT changes (2)(h) in the one point that a chest's cards may
+scroll at 100 percent.
+
+WHAT A PLAYER SEES
+- ROW 2: the binder can draw the chest's show on the five moments (the lid, the burst, the lock of each place,
+  the peak of one and of three) for a chest of one, three or five, with the gold as the app hands it. Nothing
+  of it shows in the game until the cards builder's player and the apps builder's wiring stand.
+- The child: no line of a chest's card is drawn smaller than the file sets it. A card of the page first gives
+  its picture's field down to two thirds, all cards of the page alike, then grows; the rows of cards stay equal
+  high. Where the cards then ask more than the room over COLLECT, Redraw and the gold, they stand in a window
+  that scrolls; its last card at rest shows a third or more, the bar beside the cards. COLLECT, Redraw, Skip
+  and the gold stand where the file has them.
+- The first chest of a first ride on the upright phone no longer shows cards with unlike picture fields.
+
+RED FIRST, MEASURED
+- ROW 2: d308e843 (the five carried, tests/ui/binders/chest-show.test.ts): 7 failed of 8; faf16ee0: 8 passed.
+- The child: dbd81e58 (tests/ui/binders/chest-lines.test.ts rewritten, tests/ui/binders/chest-lines-smaller.json
+  taken away): 2 failed of 3 (559 and 762 faults named); with the cure 3 passed. The fourth test (places of
+  unlike ranks) and the check of the fields alike, with `evenFields` switched off: 4 failed of 4 (321 and 938
+  faults named); 46bfe34e: 4 passed.
+- The count of ROW 1 (375 cards set smaller) is 0 now and is held as none (the test fails on any line smaller).
+
+WHERE A WINDOW ARISES (STATED: a probe of mine in /tmp, every place the same rank; the test holds the rule, not
+these counts): at 100 percent on the summary of the upright phone (23 of the 120 ranks the data pays), the
+summary of one on the sideways phone (6), the war chest on the sideways phone (3); at the larger Text sizes
+also the overflow (computer 150: 2; upright 125 and 150: 2 each), the summary on the iPad at 150 (1), the war
+chest (computer 125: 2; iPad 125: 1) and the peak of one on the sideways phone at 150 (19).
+The worst ranks: knight_lance to 3 and to 4 (5 lines), knight_lance to 5, greatsword to 3 and to 5,
+cinder_hatchets to 5 (4 lines).
+
+STILLS (by the game's own painter in a real ride to its first chest, the places set by the script; MEASURED,
+looked at by me, all eight): the worst list of five (knight_lance 3, 4, 5, greatsword 3, 5) and the worst three
+(knight_lance 3, 4, 5) in the four windows at 100 percent on 46bfe34e's build; the two of the upright phone made again on 726745c5's
+build. Sent with the mail: the list of five on the upright
+phone (all five rows whole, no scroll, the gold and COLLECT in sight) and the three on the upright phone (two
+cards across, the third cut by the fold with more than a third showing, the bar beside the cards). Not
+committed (scratch).
+
+PICKS, ROW 2 (5, src/ui/binders/chest.ts, each marked there with its line)
+1. The fan and the tiles of a chest of one and of five stand on the file's own steps, made smaller together
+   where they pass the side margin (upright phone, five: 0.826 of the burst, 0.713 of the lock; STATED, a probe).
+2. A place not yet locked shows its picture without the frame.
+3. A gold of null draws +0 (game-plan/SCREENS-run.md l.447 to l.449).
+4. `chestShow` is read from RunUi by a typed intersection (`showAt(ui)`), the field being the apps builder's.
+5. At rest a file shows its moment's end.
+PICKS, the child (4, the same file)
+1. The window at every Text size (the lead's working pick, which changes LR494 (2)(h)).
+2. The room kept under the window is the least the file keeps about its cards.
+3. The window reaches right of the cards by twice the family's bar where the design box and the family's own
+   margin have the room (LR515 (c)), else the bar stands on the last card's edge.
+4. Two thirds of the picture's field as the file has it (the painted share is not carried), and every card of
+   the page gives as much as the one that gave most.
+
+EXPORTS for the cards builder and the apps builder (src/ui/binders/chest.ts): `ShowPart`, `ShowAt { locked,
+gold: number | null }`, `showAt`, `showMoment(part, overlay)`, `chestCounts`.
+
+NOT DONE
+- ROW 2: the peak's cards beyond the rewards are hidden, not recentred. chest_burst shows the file's
+  PLACEHOLDER "ART light burst" as laid. The player and the wiring are the cards builder's and the apps
+  builder's. teach_first_chest_reveal stays held back.
+- The child: a window can stand on a peak (chest_peak_one, sideways phone, Text 150: 19 of 120 ranks, STATED):
+  left, the summary follows. `src/ui/chest-extras.ts` `lower` still says in its words that the lines are not
+  shown (not my file). On the computer and the iPad the composed rule over the rank words is 11 and 8 high, so
+  its diamond stands half under the first line: as the files have it, not touched.
+- ONE CHEST, ONE SIZE (the lead's row of 2:52 AM and his word of 3:15 AM MT): not in this sha; the sheet of the
+  three ways went to him first, nothing is built before his look.
+- The kit's pieces laid by `lay` of src/ui/kit-register.ts (contain, no ceiling; not my file) are not capped by
+  `artSize`: left to its owner as a row.
+- The ring rows of Defeat (the lead's ROW 4) and Defeat's knight (his row of 12:57 AM MT, (1); the kit's cut has
+  not come): drafts in scratch, nothing committed.
+
+DISCLOSED (mailed to the lead and the kit builder at 12:17 AM MT): I ran `node pipeline/art/ui_kit.mjs` once
+without `--check` in my tree; it wrote register.json and pack.json, not my files; restored at once by git
+checkout, nothing of it committed.
+
+MEASURED on 726745c5, niced, alone on the machine
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0. `node tools/plan-values.mjs --check`: OK.
+- `npx vitest run tests/ui tests/app`: 262 files passed; 3,503 passed, 0 failed, 4 expected fail, 2 skipped;
+  3:43:01 to 3:55:18 AM MT.
+- The quick list (tests/world/sheets/items, lay, pictures; tests/doorways/picture-memory, picture-forecast,
+  over-let-go; tests/world/kit): 31 files passed; 277 passed, 0 failed, 1 expected fail; 3:57:41 to 3:58:57 AM MT.
+- The whole `npm test`: NOT RUN (above).
+
+### G2 T50, the sweep's tests: the HUD, the words with gold, the figures that fit (Dec 5, 2026, 8:56 PM MT)
+
+Three children over the wallet's head `1b6ec5c2`, each a test alone (no file of src/ is touched), by the lead's
+order of the sweep (4:48 PM MT: "each is a child with its red test first"; 7:06 PM MT: "the T50 sweep as
+ordered"). The ring child (the results' damage, TIME, KILLS and LEVEL) is on its own branch, the section under
+this one.
+
+1. `0f9b68c6a` tests/ui/binders/hud-figures.test.ts: THE HUD's level, gold and kills, on the HUD's own binding
+   (`bindHud`), in every carried file that holds the three keys. MEASURED: 570 files of 19 screens, 8,550
+   figures laid. RED as first written (a level of one digit up to three, gold and kills up to six): 4,560
+   tellings, every one at the last digit (level 1,140, gold 1,710, kills 1,710; a telling is a figure as laid
+   or as composed, and gold and kills of one text are told for each other too); on the computer a level of
+   three digits stands at 0.87 of its size, gold and kills of six at 0.85. With a level of one digit or two and
+   gold and kills of up to five: 0 narrower, 0 edges moved, 0 new meetings. As committed: 2 passed, 1 expected
+   fail named OWED (the one digit more).
+   NOT CURED, AND WHY: the cure by the gold lines' way would stand in `bindHud` (src/ui/bind.ts), a file that
+   is not mine (the frame's), called by the binders of 19 screens. No ride seen reaches the digit: the first
+   level ridden to its Clear by a knight no one steers ends at level 30 or 31 with 6,290 to 6,981 kills (the
+   ring child's stills, MEASURED on those rides); gold of six digits in one ride is not reached by the data
+   (STATED). QUESTION to the lead, MY PICK: it stays OWED and is a row for the frame's owner only if a ride of
+   a later land shows a level of three digits.
+2. `7c5021fea` tests/ui/binders/words-with-gold.test.ts: THE WORDS THAT WRAP AND HOLD GOLD (the red test the
+   lead asked before any cure): `menu.abandon.body`, `run.pause.leave_end_desc`, `run.pause.restart_desc`,
+   `menu.upgrades.refund_body`, `menu.upgrades.short`, on the carried files' own boxes (no binder of theirs lays
+   a box anew). MEASURED: 156 files, 1,092 words laid. RED as first written (a figure of one digit up to the
+   seven of `wallet_gold_max`): 94 words in 94 files ask a second line and would be drawn at about half their
+   size, every one with a figure of seven digits and none with fewer (abandon's body 21, end and leave 11,
+   restart 7, "short by" 55; the refund's body 0). As committed: 2 passed, 1 expected fail named OWED (the
+   seventh digit).
+   NO CURE PROPOSED: a ride's kept gold of a million is not reached, and the gold a price is short by is under
+   the largest price of src/data (STATED). MY PICK: it stays OWED.
+3. `be7d67300` tests/ui/binders/sweep-held.test.ts: THE FIGURES THAT FIT, HELD (a guard, green as written).
+   MEASURED: Pause's Gold so far, Kills and Hits taken hold every count of digits up to the wallet's seven (72
+   files, 1,512 figures laid, 0 narrower); the HUD's health holds three digits each side (737 places), the
+   chest's gold four (108 places), the results' total gold five (60 places): 2,943 figures laid, 0 narrower.
+   STATED by a scratch probe of the same shape (not committed): one digit more is drawn smaller: the health
+   of four digits on the upright phone alone (0.79), the chest's gold of five (0.86 to 0.88), the total of six
+   (0.88 to 0.89); the war chest's gold holds six.
+
+MEASURED before the hand-in, on `ff7fcf9beb77727a474a054461a81e1bf19c3868` (clean tree, niced, alone):
+- merged first: origin/main `bb9f84f150ca31cc1bc0f703a460adb27c46fc08` (T49, landed 7:31 PM MT) into `be7d6730`
+  by `git merge` (no rebase, no force); the merge is `ff7fcf9beb77727a474a054461a81e1bf19c3868`, the sha RUN.
+- `npm test` (plan-values --check, tsc --noEmit, vitest), 7:37:23 PM to 8:55:18 PM MT: exit 0. Test files
+  1,456 passed of 1,456, 0 failed. Tests 23,504 passed, 0 failed, 11 expected fail, 102 skipped, 15 todo
+  (23,632). Duration 4,660.69 s. tsc: no error (the run's own step).
+- `npm run build`: exit 0; dist/ holds 3,727 files, 137,091,524 bytes; 0 paths not relative; 0 outside
+  addresses that could be loaded.
+- MY FAULT, said here: one stamp in my low mail to the mapper (about 8:10 PM MT) was typed and not read from
+  the clock; no time of that mail is to be leaned on.
+
+THE 67 WALLETS THAT MEET A NEIGHBOUR (the lead's YES of 7:06 PM MT to the wallet on a line of its own): the list
+by file went to the screens app builder at 7:07 PM MT (42 files: Main on the sideways phone, 9 files, the pill
+on `lettering word` from 6 digits at Text size 100 and from 5 at the larger two; Upgrades on the upright phone,
+33 files, the pill on `screen title`, from 7 digits mostly, from 4 in short_none_bought_not_approved at the
+largest Text size). MEASURED by the walk of tests/ui/binders/wallet-room.test.ts.
+
+### G2 the ring child and the wallet's whole run (Dec 5, 2026, 6:53 PM MT)
+
+THE WALLET'S WHOLE RUN, MEASURED on `a6caed278db67eb168b0b6c39cdb42aa0c7279ce` (the wallet child, the section
+under this one), `nice -n 15 npm test`, ended 6:17 PM MT: 1,378 test files passed of 1,378; 22,373 tests passed,
+0 failed, 7 expected fail, 101 skipped, 15 todo; 4,168.70 s; exit 0. This file is the only thing the head adds
+over that sha.
+
+THE RING CHILD, on a branch of its own, `agent/screens-2-ring`: ONE child
+`e1160a232fcfa724c04cd9130860c0f7b13524aa` over the trial's head `06dea629de9dc0b458430ffc3a456b318d511d94`
+(the lead's ruling of 5:15 PM MT; a branch of its own is my pick, since the wallet child is not under the trial's
+head). It is NOT under this branch's head. Two files: `tests/ui/binders/results-figures.test.ts` (new) and
+`src/ui/binders/results.ts`. `src/ui/paint.ts`, `src/ui/own-words.ts` and the layouts are not touched.
+
+THE FAULT (mailed 5:13 PM MT; a first-ten-minutes fault by the lead's ruling: the Giant Boar Raider's ring stands
+at 5:00 of the first level of land 1). The moment of a defeat inside a boss's ring (`defeat_boss_ring`, 12
+carried files) is composed with one dash for every figure, so each figure's box is one dash wide and the painter
+drew a ride's TIME, KILLS, LEVEL and each weapon's damage far smaller than composed. Outside the ring a figure
+stood whole unless it had more digits than the files' samples.
+
+RED FIRST, MEASURED at `06dea629` with the test alone: 2 failed, 1 expected fail. Damage: 1,808 of 3,024 figures
+laid narrower than their words, 672 of them in the ring. Stats: 819 tellings over 1,080 values, 332 in the ring.
+The ring's first: the computer, a damage of 10 asks 37.40 units in a box of 22.
+
+OUTSIDE THE RING before the cure, at Text size 100, MEASURED from 1,493 printed lines of that red listing (the
+share is the box over the words; 1.00 is whole): a damage whole up to 99,999, KILLS whole up to 9,999, LEVEL
+whole up to 99, TIME always whole. A damage of six digits at 0.87 (computer, iPad) and 0.89 (phones); of seven
+at 0.70 to 0.72; KILLS of five digits at 0.84, 0.85, 0.86; LEVEL of three digits at 0.70, 0.73, 0.74 and whole on
+the upright phone.
+
+THE CURE, by the gold lines' way (`roomForAmounts`): a figure wider than its box is given the room of its own
+words; a figure its box holds stays as the file has it (so a Victory of ordinary figures is drawn dot for dot as
+before).
+- PICK `roomForDamage` (no line of the plan lays the box; LR363, GAME-PLAN-text.md l.34): a damage after the
+  name on its line, aligned right, grows at its left on halves of a unit, its right edge standing; the name's box
+  gives way by what the file's own gap cannot take and its words then stand on their own lines
+  (`growOwnWords`). A damage under the name, aligned left, grows at its right, to the damage a second at most.
+- PICK `roomForStat` (the carried files): a label and its value on one line keep their middle as a pair; the
+  pair comes no nearer the plate's rule or its right edge than the smaller of the room the file leaves at the
+  rule and half the room it leaves between label and value; what one side cannot take the other takes. A value
+  under its label (the upright phone) grows at its right with its label's box.
+
+GREEN, MEASURED with the test alone on the cure: 2 passed, 1 expected fail. Damage: 0 of 3,024 narrower, 0 edges
+moved, 0 meetings with the name or the damage a second. Stats: 8 tellings left, all of the OWED case.
+MEASURED `nice -n 15 npx vitest run tests/ui tests/app` on the committed files: 237 files passed of 237; 3,075
+tests passed, 0 failed, 1 expected fail, 2 skipped; 661.92 s; exit 0. `npx tsc --noEmit` exit 0.
+`npm run build` exit 0 (3,727 files, 137,091,397 bytes). No whole run of this child (the lead: the round's
+whole run holds it).
+
+OWED:
+- an expected fail in the test: KILLS of five digits on one line at the largest Text size, in the iPad's and the
+  sideways phone's files (the plate has not the room): the composers', the value under its label, T50 (the
+  lead's ruling of 5:15 PM MT);
+- counted in the test's printed line, NOT asserted: 28 cases of a name of one word (Greatsword, Longbow), which
+  no line can break, beside a damage of six or seven digits at the two larger Text sizes; its box gives way and
+  the name is drawn a little smaller (the first: the iPad at the largest Text size, 178.17 units in 175.5). My
+  pick: the composers' (the damage under the name), T50.
+
+THE SHEET (scratch, mailed, not committed: 2,648,324 bytes): before beside after, the four windows at Text size
+100, by the game's own painter in the built page. Defeat inside the ring: land 1's first level, seed 1, a knight
+no one steers kept alive by the rules' test switch until the ring stood, the switch then turned off IN THE STATE
+BY THE SCRIPT (a script's ride, not a player's); on the computer he fell at step 18,762 with TIME 05:00, 1,939
+kills, level 11. Victory: the same ride kept alive to the Clear (`victory_unopened_chests`). PROOF by the sheet's
+script, MEASURED: the ring's pairs differ by 10,483 dots (computer), 20,001 (iPad), 24,014 (sideways phone); on
+the upright phone 0 dots in the first view (its values stand under their labels in a box as wide as the label
+and were whole; its damage rows are under the fold of its list) and 10,152 with the list turned to its end.
+The Victory's pairs: 0 dots differ in each of the four windows.
+
+NOT DONE: no still of a Defeat outside the ring after the cure; no still at the larger Text sizes; the moment's
+damage rows hold no weapon picture and no damage a second (the lead: a row for the app's builder at T50).
+
+### G2 the wallet: its gold never drawn smaller than its row (the lead's ruling of 3:38 PM MT), ONE child over 395c7979 (Dec 5, 2026, 5:07 PM MT)
+
+THE FAULT (a fault of the first ten minutes; mailed 3:38 PM MT as STATED, MEASURED now by the red test): every
+carried file gives the wallet a pill as wide as its sample's gold. The sample is 0 in Main with no ride saved,
+in the Store's short-of-gold moments and in Upgrades' short_none_bought; the binders laid the account's gold in
+that pill and moved no box, and the painter draws words wider than their room smaller (src/ui/paint.ts, `fit`).
+RED, MEASURED on the tree before the cure (the test's final shape, the binders as they stood): 3 failed, 2
+passed. 2,718 of 4,886 wallets composed narrower than their words in Main, the Store and Upgrades (each moment,
+four families, three Text sizes, 1 to 7 digits); the first: Main, computer, 100 at 0.35 of its size, 1,000 at
+0.23 (my line of 3:38 PM said 0.58 and 0.38 by reckoning: the reckoning left the coin and the gap in the room;
+the test's sum is the painter's own, src/ui/beside.ts `wordsRoom`). With the most a wallet keeps
+(`wallet_gold_max`), by each of my ten binders' own view of an account: 1,423 of 1,423 narrower.
+
+THE CURE, by the seat's own tool as ordered (src/ui/own-words.ts `pillPads` and `fitPills`; that file is not
+touched, paint.ts is not touched):
+- NEW src/ui/binders/g2/wallet.ts: `walletRoom` reads each wallet's padding as composed before a binder lays the
+  gold and, after, gives the pill the width of its gold; `walleted` wraps a binder so. PICK (the carried files:
+  the pill's right edge is one place whatever its sample): the pill keeps its RIGHT edge and grows to the left.
+- On the upright phone, where Back, the title and the wallet share the header's line, the title and the rule
+  under it are laid again for the pill's width by the rule the carried files stand on. PICK (read from the
+  carried files; the record names the line, not its sum: RULES.md l.18, l.31): the room is what lies between
+  Back and the pill less the file's own margin; the title stands on the plate's middle while it lies in the
+  room, else on the room's middle; the rule is as wide as the room. HELD against the files themselves: 2,548
+  pairs of moments in 8 screens, file A laid with file B's gold against B's header: 1,717 box for box, the
+  rest within one unit (the composing measured the words its own way; `fitPills` lays up to the next half).
+- The ten binders of mine that lay a wallet call it (main_menu, store, upgrades, buy_confirm, refund_confirm,
+  world_map, land_view, loadout, stable, outfitter): each file's `bind` is now `walleted(laid)`, `laid` being
+  the binder as it was, not a line of it changed.
+GREEN, MEASURED: tests/ui/binders/wallet-room.test.ts 4 passed, 1 expected fail (5). 0 of 4,886 narrower, 0
+right edges moved; with the most a wallet keeps, 0 of 1,423 narrower in the ten screens, four families each.
+
+WHAT THE CURE DOES NOT HOLD (67 of the 4,886 meet what stands beside the pill; held as ONE expected fail,
+"OWED: the grown pill meets no word and no control at all", and a green test holds that it meets nothing
+anywhere else):
+1. Upgrades, upright phone: the title "UPGRADES" is wider than what is left between Back and the pill from 7
+   digits at Text 100, 6 at Text 125, 6 at Text 150; and from 4 digits in short_none_bought at Text 150, where
+   the file's title is at its full size (the other moments' files hold a smaller title: the KNOWN fault of
+   RULES.md l.180). The Store's and the Stable's titles are shorter and are not met.
+2. Main, sideways phone, the moments where a banner stands over a ride saved (cannot_save_saved): the pill
+   meets the lettering (the stand-in of a painting owed) from 6 digits at Text 100, 5 at Text 125 and 150.
+QUESTION to the lead, MY PICK: the record's ruling 62 (research/round7/compose/look/upgrades/RULES.md l.103 and
+l.180: "where a head and what stands beside it do not hold one line, what stands beside it takes a line of its
+own"): the wallet on a line of its own under the header's plate, at the right. A PROPOSAL of the record, not
+drawn; NOT built: it moves what stands under the header in every file of the upright phone.
+NOT HELD BY A TEST (STATED): the same meeting on the other seven screens of mine (the test of the ten holds
+size and edge, not neighbours); world_map on the upright phone, whose header plate stands between Back and the
+pill (5 digits and more would lap the plate, by reckoning); a file composed with a large gold and shown with a
+small one keeps its smaller title (as on main today).
+NOT MINE, the same fault: the third helper's binders that lay a wallet (codex_armoury, codex_bestiary,
+codex_achievements, resume_panel, save_notices, abandon_confirm); `walleted` is theirs to call.
+ON THE PAGE (STATED, read in the code): before the table of widths has come `fitPills` measures nothing and the
+pill stands as composed; the app lays the screen again when it has (`widthsOwed`).
+
+MEASURED before the hand-in:
+- tests/ui and tests/tools (niced, alone): 187 files passed of 187; 2,529 tests passed, 0 failed, 1 expected fail (the OWED
+  above), 2 skipped; 516.61 s. The first such run was RED (3 failed in tests/ui/binders/g2-view.test.ts: it held
+  that `bind` lays what `show` lays, box for box); that test of mine now holds `show` with the wallet's room
+  about it, which is what `bind` is.
+- tsc --noEmit: 0 faults. `npm run build`: exit 0; dist 3,720 files, 133,504,838 bytes.
+- the whole `npm test`: run alone on this commit after it is pushed; its figures stand in the section above this
+  one when it has ended, and no sha is mailed before.
+No still: NOT DONE (no door of the capture gives a wallet its gold; the whole run's page tests bind the screens).
+PICKS 2 (both in src/ui/binders/g2/wallet.ts). MANIFEST not moved. No number of the game typed.
+
+### G2 T49 second hand-in, the whole run, and THE SWEEP's list (Dec 5, 2026, 4:40 PM MT)
+
+THE WHOLE RUN, MEASURED, alone on 62143f7b6403d79dea16c5d59d835990c6722a29 (clean tree, niced, started 3:29:55 PM MT):
+1,377 files passed of 1,377; 22,369 tests passed, 0 failed, 6 expected fail, 101 skipped, 15 todo (22,491);
+4,226.26 s; exit 0 (plan-values --check, tsc --noEmit and vitest; ended 4:40 PM MT).
+tsc --noEmit: 0 faults (in the run). `npm run build` before the run: exit 0; dist 3,720 files, 133,502,539 bytes.
+The sha that was RUN is 62143f7b; the head handed in is its child and adds this section alone (no file of the
+game or of a test differs).
+
+THE SWEEP (the lead's order of 3:10 PM MT, point 3: "every layout of the screens and the HUD where a number that
+can grow sits in a box no wider than its sample's text, with the largest value the game can put there").
+HOW: a scratch test of mine (not committed) read every carried file of every screen (the four families, the
+three Text sizes), took each text that holds a digit (22,049 texts), and measured the room of its box (less its
+pad) against its words by the page's own table of widths (src/ui/own-words.ts); 151 groups of one-line numbers
+came of it, 38 with less than one digit to spare. The figures of scale below are RECKONED from those widths and
+are STATED until a test holds them; a tabular digit is one width, a comma about half of one. The sweep's spare
+does not take off an icon beside the words (the wallet's coin is taken off by hand below).
+"Largest" is from src/data by name where a bound is there, else what a stored ride shows, else UNKNOWN.
+
+1. THE WALLET (16 screens, 1,770 texts): the pill is as wide as its sample (pad, coin, gap, words). A wallet of
+   more digits than the file's sample shrinks. Sample 0 in 17 moments (Main with no ride saved and its tips and
+   banners; the Store's short-of-gold moments; Upgrades short_none_bought); 461 in 4; the others 4 or 5 digits.
+   Largest: `wallet_gold_max` 9,999,999 (game-plan/GAME-PLAN-exact-rules.md l.137, H10: "seven digits ... the
+   longest {gold}"). On Main, computer, with no ride saved: 100 at 0.58 of its size or under, 1,000 at 0.38.
+   A FAULT OF THE FIRST TEN MINUTES; mailed at 3:38 PM MT; ruled mine at 3:38 PM MT; the next child.
+2. THE RESULTS (Victory, Defeat):
+   - the gold lines' amounts: CURED in 62143f7b (tests/ui/binders/results-amounts.test.ts).
+   - stat KILLS value: holds 4 digits; 10,000 at 0.83 to 0.85. A stored ride of main (la1-1-all-seed-0) ends
+     with 5,800 kills (STATED); 10,000 in a lord's level of 900 s is UNKNOWN.
+   - damage of a weapon: holds 5 digits; 100,000 at 0.86 to 0.87. The sample is 38,077 at the first level; the
+     later lands' health stands up to about 3.7 times it (`land_hp_step`, `level_hp_step`): six digits are
+     likely, UNKNOWN till ridden.
+   - stat LEVEL value: holds 2 digits; 100 at 0.70. No cap in src/data; 33 to 36 seen: not expected.
+   - damage a second: holds 4 digits. Total gold: holds 5 digits. stat TIME: mm:ss, fixed.
+3. THE HUD (and under the 19 to 22 screens laid over it):
+   - level: holds 2 digits; 100 at 0.87 (no cap in src/data).
+   - gold and kills: hold 5 digits; 100,000 at 0.85.
+   - the clock: mm:ss, fixed (the longest level is 900 s). Health: fits to 999 / 999 (the most is 200 / 200 by
+     `knight_health` and `max_health_mult_cap`, STATED). Level-ups waiting: holds 3 digits.
+   - the "damage number" elements are the stand-in field's samples, not the live field's.
+4. THE CHEST: the chest's gold holds 4 digits (the largest about +1,072 by `war_chest_gold`, `land_gold_step`,
+   `gold_gain_mult_cap`: fits, STATED).
+5. PAUSE and its prompts: the values of Kills and Gold so far (two lines, an icon beside: not reckoned with the
+   icon); Time fixed; ranks one digit (`rank_cap`).
+6. BOUNDED BY THE DATA, fit as composed: the prices of ranks (the most 7,000; REVIVE's 15,000 has its own box),
+   the Store's prices (the most 1,500), percents (the most +50%), a land's counts n/10, the bosses' clocks, the
+   Codex's counts, the Settings' values, key caps.
+7. NOT MEASURED (UNKNOWN): words that wrap and hold a number that grows (the refund's body, "You keep N gold"
+   of abandon, end, restart and leave, "Need N more gold", a weapon's price line, the saved ride's time): a
+   longer number can cost a line, and the painter also shrinks by height. PICK: a red test of the same shape
+   as the gold lines' before any cure.
+MY PICK OF THE ORDER: 1 (the wallet, in hand); then 2's damage and kills with 3's gold, kills and level by the
+gold lines' way (the box as wide as its row allows, laid from the edge it is aligned to); then 7's red test.
+### G2 ROW 1: a chest's card shows the lines of the rank it brings (Dec 5, 2026, 11:55 PM MT)
+
+ASKED: the lead's mail of 8:30 PM MT, ROW 1 ("a chest's card shows the lines of the rank it brings, as a
+level-up card does; stills of a first chest's summary in the four windows to me before the hand-in, and the
+count of cards whose lines are set smaller than their size"), and the lead's word of 9:14 PM MT on the stills
+("nothing against it ... this hand-in goes as it stands, ONE sha after your whole run; the child that lays a
+page's cards so that no line is set smaller comes after it").
+Branch `agent/screens-2-chest`, from main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49); it holds main
+054cb0eab64119687111e5304adfd9751b198574 (the stick round, the lead's mail of 10:05 PM MT) by a merge with no
+conflict. The sha RUN is 9746ee7766295f8c91664c71d0bcadf9cbfae224 (the cure 310d0a47 and that merge); the head
+adds this file only.
+
+WHAT A PLAYER SEES
+- On a chest's summary each card shows, under its rank change, the lines of the rank it brings: a weapon's rank
+  card lines (src/data, `rankCards`, by src/ui/card-lines.ts `bodyLines`), a relic's tags (`relicTags`). Before,
+  the binder took the sample's stat lines off and showed the rank change alone (the stand-in the file named).
+- A card grows by the lines it holds; what stands under a card that grew moves down; a list of five on a phone
+  whose frame then asks more than its page becomes a window as wide as its frame, and the overflow's note goes
+  with the frame's foot.
+
+RED FIRST, MEASURED: 89da7fc37 holds tests/ui/binders/chest-lines.test.ts alone: 2 failed of 2. With the cure
+(310d0a47): 2 passed.
+
+THE COUNT THE LEAD ASKED FOR, MEASURED by the test and held by it (tests/ui/binders/chest-lines-smaller.json, by
+file; the test fails when a count moves): of every rank the data can pay (120) on every row of every carried
+file whose rows hold stat lines (72 files), 375 cards have their lines set smaller than the file sets them.
+The lowest share met is 0.40 of the size (chest_overflow, upright phone, Text size 150); on a first chest's
+summary of three on the upright phone a low third card stands at 0.47 (STATED: a probe's figures of mine,
+/tmp, no test holds the shares; the test holds the counts).
+
+PICKS (4, all in src/ui/binders/chest.ts, each marked there with its line)
+1. A relic's row shows its tags, not its description (game-plan/SCREENS-run.md l.472, DR-10).
+2. The picture's field keeps two thirds of its share before a line is set smaller (the composer's RULES.md of
+   the chest, l.111, rule 22).
+3. A card's stat lines are set smaller together, as level_up's are (the composer's RULES.md of level_up, l.70).
+4. A list that asks more than its page becomes a window as wide as its frame.
+
+tests/ui/binders/chest.test.ts: `rowsShown` changed (a row now holds its lines; 6 lines of the test).
+
+NOT DONE
+- The 375 cards set smaller: the child that lays a page's cards so that no line is set smaller comes after this
+  hand-in (the lead, 9:14 PM MT).
+- A card that `lower()` cuts low shows no lines; the rows of an evolution or a fusion show no lines.
+- The registry's entry 'ui.chest-lines' is G's to reword (his mail of 9:11 PM MT).
+
+MEASURED on 9746ee77 (the merged head), niced, alone on the machine
+- tsc --noEmit exit 0; the chest's tests (tests/ui/binders/chest*.test.ts): 5 files, 50 passed (10.96 s).
+- The whole `npm test` (plan-values --check, tsc --noEmit, vitest), begun 10:39 PM MT: ended 11:54 PM MT, exit 0; 1,460 files passed (1,460);
+  23,554 passed, 0 failed, 10 expected fail, 102 skipped, 15 todo (23,681); 4,505.68 s.
+- `npm run build`: exit 0; dist/ holds 3,727 files, 137,099,930 bytes.
+- origin/main at the hand-in: 054cb0eab64119687111e5304adfd9751b198574 (fetched after the run; not moved).
+
+MEASURED before the merge, on 310d0a47 (the cure alone, on main bb9f84f1), niced
+- tests/ui and tests/app: 237 files passed, 3,075 passed, 2 skipped, 0 failed (666.88 s).
+- The whole `npm test`, 9:21 PM to 10:37 PM MT: exit 0; 1,453 files passed; 23,496 passed, 0 failed, 8 expected
+  fail, 102 skipped, 15 todo (23,621); 4,526.03 s. `npm run build`: exit 0; dist/ 3,727 files, 137,094,848 bytes.
+
+THE LEAD'S TWO QUESTIONS OF 10:05 PM MT (READ: a grep of tests/ui, where my tests stand): no test of
+mine lays a view of 1.00 by a typed number; none reads the side the rider faces to know where a forward weapon
+strikes (tests/ui/withdraw-cue.test.ts reads `rider.facing` for the side of a cue only).
+
+
 ### G2 T49 second hand-in: the boss warning's pulse (O1661) and the results' amounts that stood smaller (Dec 5, 2026, 3:29 PM MT)
 
 ASKED: the mapper's row O1661 (the lead's yes of 2:26 PM MT; the lead's mail of 2:49 PM MT, "On with the pulse

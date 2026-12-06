@@ -125,8 +125,12 @@ async function open(name) {
     await page.evaluate(([t]) => window.effectsDev.halt(t), [haltAt]);
     // --level 1.4: the page's own rider on land 1's level 4, kept alive by the contract's test switch (dev.ts, startRun): not a ride of a stored replay
     const lvl = typeof a.level === 'string' ? a.level.split('.').map(Number) : null;
-    await page.evaluate(([s, f, l]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined), [seed, field ? field.width / field.height : null, lvl]);
-    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)`;
+    // --zoom 0.75: the ride starts at that row of `field_zoom_start_choices` (RunStart.fieldZoomStart): the closer view
+    const zoom = typeof a.zoom === 'string' ? Number(a.zoom) : null;
+    // --starter rime_glaive: the ride begins with that weapon in the place of the first ride's (dev.ts, startRun)
+    const starter = typeof a.starter === 'string' ? a.starter : null;
+    await page.evaluate(([s, f, l, z, st]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined, st ?? undefined), [seed, field ? field.width / field.height : null, lvl, zoom, starter]);
+    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}`;
   }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
@@ -968,6 +972,173 @@ try {
       await w.context.close();
     }
   }
+  // THE GREAT BARREL'S BURST, A DRAFT FOR A SHEET, NOTHING OF IT IN THE GAME (the lead, Dec 5, 2026, 2:40 PM MT; dev/great.ts; dev.ts,
+  // kegsHere: `greats`, `bursts`). --great 450 makes the stills of that tick. Nothing of the rules' state is written.
+  if (typeof a.great === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.great.split(',').map(Number).sort((x, y) => x - y);
+    const by = 'the dev page: stand-ins shown to the scene in a copy of the state (the ring of kit card Bo4); the burst laid by dev/great.ts on a stand-in item of the scene; nothing of the rules\' state is written';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(() => window.effectsDev.kegsAs('game'));
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const shoot = async (what, opts) => {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.kegsHere(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts]);
+          const file = save(`great-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        // one ring in the window's middle; the knight stands in it (the sheet says so)
+        const mid = { dx: 0, dy: 0 };
+        // THE TELL: the ring alone at the middle of each third and on its last tick (the barrel's key is laid by the sheet's script)
+        for (const share of [0.17, 0.5, 0.83, 0.99]) await shoot(`tell-s${share}`, { greats: [{ ...mid, share }] });
+        // THE BURST'S LIFE in the three looks, each against the ring alone of the same tick (the ring's fill and its end are of the tick)
+        const shares = [0, 0.08, 0.2, 0.4, 0.65, 0.9];
+        for (const share of shares) {
+          await shoot(`life-s${share}-ring`, { bursts: [{ ...mid, share, id: 41 }], kegs: false });
+          for (const look of ['great', 'thrown', 'larger']) await shoot(`life-s${share}-${look}`, { bursts: [{ ...mid, share, id: 41, look }] });
+        }
+        // TWO IDS on one spot at two shares (never the same picture)
+        for (const share of [0.2, 0.65]) await shoot(`same-42-s${share}`, { bursts: [{ ...mid, share, id: 42 }] });
+        // THE PLAYER'S TWO SETTINGS on the strike's first tick and a third into the strike: `flashing` on, reduced and off; Effect brightness 50
+        for (const share of [0, 0.06]) for (const [word, pct] of [['reduced', 100], ['off', 100], ['on', 50]]) {
+          await w.page.evaluate(([b, p, q, f]) => { window.effectsDev.set(b, p, q); window.effectsDev.sceneMotion(false, f === 'on' ? null : f); }, [blood, pct, quality, word]);
+          await shoot(`set-s${share}-${word}-b${pct}`, { bursts: [{ ...mid, share, id: 41 }] });
+        }
+        await w.page.evaluate(([b, p, q]) => { window.effectsDev.set(b, p, q); window.effectsDev.sceneMotion(false, null); }, [blood, brightness, quality]);
+        // A KEG'S BLAST IN A KEG'S OWN RING, the same shares of its own life (the size of the one against the other)
+        for (const share of [0.08, 0.4]) {
+          await shoot(`keg-s${share}-ring`, { blasts: [{ ...mid, share, id: 41 }], kegs: false });
+          await shoot(`keg-s${share}`, { blasts: [{ ...mid, share, id: 41 }] });
+        }
+        await w.page.evaluate(() => window.effectsDev.kegsHere(null));
+      }
+      writeFileSync(`${OUT}/great-${name}.json`, JSON.stringify(facts));
+      await w.page.evaluate(() => window.effectsDev.kegsAs('draft'));
+      await w.context.close();
+    }
+  }
+  // THE GREAT BARREL AS BUILT (the lead's ruling of Dec 5, 2026, 4:07 PM MT; src/world/effects/great.ts): --greatbuilt 450 makes the stills
+  // of that tick: the standing barrel in the three thirds of the tell, and the burst tick by tick from the strike on, each tick three
+  // times: whole over the knight, and its smoke alone over a black and over a white panel of the page (the smoke's cover is read from
+  // that pair by the sheet's script). Nothing of the rules' state is written.
+  if (typeof a.greatbuilt === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.greatbuilt.split(',').map(Number).sort((x, y) => x - y);
+    const agos = (typeof a.greatagos === 'string' ? a.greatagos : '0,4,8,11,12,13,15,18,24,36,48,60').split(',').map(Number);
+    const by = 'the dev page: stand-ins shown to the scene in a copy of the state (the ring of kit card Bo4); the game\'s own burst and standing barrel (great.ts) laid on a stand-in item of the scene; nothing of the rules\' state is written';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(() => window.effectsDev.kegsAs('game'));
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const shoot = async (what, opts) => {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.kegsHere(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts]);
+          const file = save(`greatbuilt-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        // the burst's middle on the knight's own ground point (the worst place: he stands where the barrel stood), read from the page
+        const kn = facts[facts.length - 1].knight;
+        const mid = { dx: (kn.px - w.width / 2) / got.pxPerL, dy: (kn.py - w.height / 2) / got.pxPerL };
+        // the barrel set beside the knight (a length and a half to his right), so that both are seen whole
+        const beside = { dx: mid.dx + 1.5, dy: mid.dy };
+        for (const share of [0.17, 0.5, 0.83]) {
+          await shoot(`tell-s${share}-ring`, { greats: [{ ...beside, share }] });
+          await shoot(`tell-s${share}`, { greats: [{ ...beside, share, barrel: true }] });
+        }
+        // the page's panel alone, black and white: where the pair differs the panel is seen (the script's mask and its scale)
+        for (const [word, panel] of [['black', 0x000000], ['white', 0xffffff]]) await shoot(`panel-${word}`, { bursts: [{ ...mid, share: 0, ago: -1, id: 41, ring: false, panel }], rings: false });
+        for (const ago of agos) {
+          await shoot(`ago${ago}-ring`, { bursts: [{ ...mid, share: 0, ago, id: 41 }], kegs: false });
+          await shoot(`ago${ago}-whole`, { bursts: [{ ...mid, share: 0, ago, id: 41 }] });
+          for (const [word, panel] of [['black', 0x000000], ['white', 0xffffff]]) await shoot(`ago${ago}-smoke-${word}`, { bursts: [{ ...mid, share: 0, ago, id: 41, ring: false, only: 'smoke', panel }], rings: false });
+        }
+        await w.page.evaluate(() => window.effectsDev.kegsHere(null));
+      }
+      writeFileSync(`${OUT}/greatbuilt-${name}.json`, JSON.stringify(facts));
+      await w.page.evaluate(() => window.effectsDev.kegsAs('draft'));
+      await w.context.close();
+    }
+  }
+  // THE RUNNER'S KNIVES ON THEIR LEG AND THE CAMP LOOTER'S STRAY COINS, TWO DRAFTS FOR A SHEET EACH, NOTHING OF THEM IN THE GAME (the lead,
+  // Dec 5, 2026, 2:30 PM and 2:40 PM MT; dev/strays.ts; dev.ts, kegsHere: `legs`, `coins`, `trails`, `gold`). --strays 450 makes the stills
+  // of that tick; --strayspart leg | coins makes one of the two alone. Nothing of the rules' state is written.
+  if (typeof a.strays === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.strays.split(',').map(Number).sort((x, y) => x - y);
+    const by = 'the dev page: stand-ins shown to the scene in a copy of the state (tell lanes of kit card R2, coins of the field); each draft laid by dev/strays.ts on a stand-in item of the scene; nothing of the rules\' state is written';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(() => window.effectsDev.kegsAs('game'));
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const halfW = w.width / got.pxPerL / 2, halfH = w.height / got.pxPerL / 2, tall = w.height > w.width;
+        const at = (fx, fy) => ({ dx: fx * halfW, dy: fy * halfH });
+        const shoot = async (what, opts) => {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.kegsHere(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts]);
+          const file = save(`strays-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        if (a.strayspart !== 'coins') {
+          // --legpiece <part/frame>: another frame of the pack for the knife (the stand-in or a trial named outright; default what the game lays: the knife where the pack holds it, else the quarrel)
+          // THE LEG: the root, the aim into the window's long side; the Fox fled straight away (`straight`) or a radian off it (`turned`)
+          const aim = tall ? Math.PI / 2 : 0;
+          const root = tall ? at(0, -0.15) : at(-0.15, 0);
+          for (const [word, flee] of [['straight', 0], ['turned', -1]]) {
+            for (const share of [0.2, 0.5, 0.8, 1]) {
+              // the lanes alone at this share (their fill is of the tick): what the knives' own pixels are cut against
+              await shoot(`leg-${word}-s${share}-lanes`, { legs: [{ root, aim, flee, share }], kegs: false });
+              for (const look of word === 'straight' ? ['both', 'pieces', 'streak'] : ['both']) await shoot(`leg-${word}-s${share}-${look}`, { legs: [{ root, aim, flee, share, look, ...(typeof a.legpiece === 'string' ? { piece: a.legpiece } : {}) }] });
+            }
+          }
+        }
+        if (a.strayspart !== 'leg') {
+          // THE COIN'S LIFE: two ids, ten shares each, he ran to the right
+          const shares = [0, 0.1, 0.2, 0.28, 0.37, 0.46, 0.6, 0.72, 0.86, 0.95];
+          const life = [];
+          [7, 8].forEach((id, r) => shares.forEach((share, i) => life.push({ ...(tall ? at(r ? 0.55 : -0.35, -0.8 + 0.17 * i) : at(-0.8 + 0.17 * i, r ? 0.35 : -0.35)), way: 0, share, id })));
+          await shoot('coins-life-none', { coins: life, kegs: false });
+          await shoot('coins-life', { coins: life });
+          // FOUR TRAILS on four ways, the burst just spent (four coins each) and half spent (two)
+          const heads = tall ? [at(0.7, -0.7), at(-0.7, -0.3), at(-0.3, 0.75), at(0.45, 0.2)] : [at(0.75, -0.55), at(-0.75, -0.1), at(-0.2, 0.75), at(0.4, 0.1)];
+          const ways = [0, Math.PI, (3 * Math.PI) / 4, -Math.PI / 2];
+          for (const spent of [1, 0.5]) {
+            const trails = heads.map((h, i) => ({ ...h, way: ways[i], spent, id: 100 * (i + 1) }));
+            await shoot(`coins-trail-${spent}-none`, { trails, kegs: false });
+            await shoot(`coins-trail-${spent}`, { trails });
+          }
+          // A STRAY COIN LYING BESIDE THE RULES' OWN COIN (land 1's pickup, drawn by the scene's own painter)
+          const golds = tall ? [at(-0.5, 0.12), at(0.1, 0.12), at(-0.2, 0.2)] : [at(-0.45, 0.05), at(-0.2, 0.05), at(0.3, 0.05)];
+          const coins = golds.map((g, i) => ({ dx: g.dx + 0.9, dy: g.dy, way: 0, share: 0.6, id: 21 + i }));
+          await shoot('coins-gold-none', { coins, kegs: false });
+          await shoot('coins-gold-alone', { gold: golds });
+          await shoot('coins-gold', { gold: golds, coins });
+        }
+        await w.page.evaluate(() => window.effectsDev.kegsHere(null));
+      }
+      writeFileSync(`${OUT}/strays-${name}.json`, JSON.stringify(facts));
+      await w.page.evaluate(() => window.effectsDev.kegsAs('draft'));
+      await w.context.close();
+    }
+  }
   // THE KEGS OF A REAL FIGHT, THE KEGS' SHEET 2, NOTHING OF THEM IN THE GAME (the lead's ruling of Dec 5, 2026, 8:21 AM MT and his word of
   // 8:25 AM MT: the Powder-Badger is called on land 1's level 5, first fight; dev.ts, watchKegs, kegsRide; dev/kegs.ts, draft 2).
   // --kegsride scan:<to> rides to that tick and writes every ring and rolling keg the page saw of his bag (kegsride-scan-<window>.json);
@@ -1278,10 +1449,15 @@ try {
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      // --pyre band|embers|rule: whose painter lays the Pyre Nova's ring (dev.ts, pyreAs; dev/pyre.ts, drafts); --pyrewords '{"stamps":32}': picks of the look to try
+      if (typeof a.pyre === 'string') await w.page.evaluate(([by, words]) => window.effectsDev.pyreAs(by, words), [a.pyre, typeof a.pyrewords === 'string' ? JSON.parse(a.pyrewords) : {}]);
       const said = [];
       for (const l of lays) {
         const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick]);
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${l.tick} was not reached (${got.end})`); break; }
+        // a ride goes on and never back: a key asked for a tick the ride has passed (a key after one with after-ticks of its own) would be made
+        // where the ride stands and still be named for its own tick (seen Dec 6, 2026, 2:07 AM MT on a bare twin). It is refused.
+        if (got.tick !== l.tick) { failed = true; console.error(`effects still: ${name}: the key ${l.tick}:${l.what} is asked after the ride passed its tick (the ride stands at ${got.tick}): name the keys with after-ticks last`); break; }
         const at0 = await w.page.evaluate(() => window.effectsDev.riderNow());
         let laid = null;
         // THE BARE STILL IS SHOWN ITS TICK A SECOND TIME TOO, with nothing laid (flashHere of no word): the scene's shake loses a tick's part at every showing
@@ -1448,15 +1624,179 @@ try {
         facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, ...(shot.ground ? { ground: shot.ground } : {}), blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), ...(typeof a.rot === 'string' ? { rot: { mode: a.rot, deaths: shot.rot, by: 'the dev page, not a ride: the Blightborn spread stood in at every death of the ride, in a copy of the list of shapes; with `whole` the word on the burst that the scene will lay itself' } } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
       }
-      if (clipS > 0 && name === 'wide') {
-        const dir = `${OUT}/clip`;
+      // --carried: what the page's rider carries at the tick and the last ticks at which a shape of each weapon began (to find a throw for a clip)
+      if (a.carried) {
+        const g = await w.page.evaluate(() => window.effectsDev.shapes());
+        const last = {};
+        for (const x of g.begun) (last[x.weapon] ??= []).push(x.tick);
+        console.log(`effects still: ${name}: carried ${JSON.stringify(g.build)}; shapes begun, the last ticks by weapon: ${JSON.stringify(Object.fromEntries(Object.entries(last).map(([k, v]) => [k, [...new Set(v)].slice(-8)])))}`);
+      }
+      // --pops true: every pop of a Dead Fuse the page saw of the ride up to the tick (to find one, and a chain, for a film)
+      if (a.pops) console.log(`effects still: ${name}: pops of a Dead Fuse up to tick ${tick}: ${JSON.stringify((await w.page.evaluate(() => window.effectsDev.pops())).map((p) => `${p.id} at ${p.at} seen ${p.seen}${p.link ? ' link' : ''} r ${p.r} px ${p.px},${p.py}${p.inView ? '' : ' out'}`))}`);
+      // --heap <ticks>: THE HEAP OF A CHAIN OF DEAD FUSES, MEASURED ON THE DRAWN PICTURES (the lead's order of Dec 6, 2026, 6:58 AM MT: "ONE still at the heap's
+      // brightest step with the share of the window it covers MEASURED, and one where a danger mark in its tell lies under the heap ... say by the marks' own
+      // judge whether the mark is still read"). On each of so many ticks from the tick, of ONE ride, four pictures of the same tick: with the pops and the
+      // marks (`on`), without the pops (`off`), and each of the two without the enemies' danger marks and shots (`onBare`, `offBare`; dev.ts, dangerShown).
+      // THE HEAP is the pixels of `on` that differ from `off` by over HEAP_OVER (the three colours' differences added, of 765); its share of the window is
+      // said for every tick, and the tick of the largest share is kept as "the brightest step" (PICK of this script: the step on which the heap covers most).
+      // THE MARKS UNDER IT: the pixels of `off` that differ from `offBare` (the marks' own paint) and lie in the heap; the tick with the most of them is kept.
+      // For that tick the marks' own screen (tools/lib/mark-floor.mjs, screenOf, with the plan's numbers and the palette in use, as tools/mark-floor.mjs
+      // reads them) is run on (`on`, `onBare`) and on (`off`, `offBare`), and of the dark edge's pixels under the heap those still of the edge's colour
+      // in `on` are counted. <out>/heap-<window>.json says every tick; the pictures of the two kept ticks are written beside it.
+      // --heapmarkat <tick> [--heapmark circle] [--heapmarkshare 0.5]: on that tick four pictures more with a STAND-IN mark (dev.ts, markHere: a copy of the
+      // ride's last danger mark of that shape, that share of its tell spent) laid with its middle on the middle of the pops going on: the worst place a
+      // warning can lie. It is read back from the DRAWN pictures alone (the same screen, the same counts). Not of a ride: said in the json (`standInUnder`).
+      // --heapnone <tick>: on that tick one picture more with the pops' own hazards left out too (whose picture a thing at a pop is).
+      if (typeof a.heap === 'string') {
+        const { decodePng } = await import('../../../../tools/lib/png.mjs');
+        const markFloor = await import('../../../../tools/lib/mark-floor.mjs');
+        const { screenOf, lineOf, COLOUR_NEAR } = markFloor;
+        const { howOf } = await import('../../../../tools/mark-floor.mjs');
+        const how = howOf(ROOT);
+        const HEAP_OVER = 24;
+        const px = w.width * w.height;
+        const markAt = typeof a.heapmarkat === 'string' ? Number(a.heapmarkat) : -1;
+        const markKind = typeof a.heapmark === 'string' ? a.heapmark : 'circle';
+        const markShare = typeof a.heapmarkshare === 'string' ? Number(a.heapmarkshare) : 0.5;
+        const noneAt = typeof a.heapnone === 'string' ? Number(a.heapnone) : -1;
+        const near = (d, j, c) => Math.abs(d[j] - c[0]) <= COLOUR_NEAR && Math.abs(d[j + 1] - c[1]) <= COLOUR_NEAR && Math.abs(d[j + 2] - c[2]) <= COLOUR_NEAR;
+        const sums = (bytes) => {
+          const on = decodePng(bytes.on).data, off = decodePng(bytes.off).data, offBare = decodePng(bytes.offBare).data;
+          let heap = 0, any = 0, marks = 0, both = 0, x0 = w.width, y0 = w.height, x1 = -1, y1 = -1;
+          for (let p = 0, j = 0; p < px; p++, j += 4) {
+            const dd = Math.abs(on[j] - off[j]) + Math.abs(on[j + 1] - off[j + 1]) + Math.abs(on[j + 2] - off[j + 2]);
+            const inHeap = dd > HEAP_OVER;
+            if (dd > 0) any++;
+            const mark = off[j] !== offBare[j] || off[j + 1] !== offBare[j + 1] || off[j + 2] !== offBare[j + 2];
+            if (mark) marks++;
+            if (inHeap) { heap++; const x = p % w.width, y = (p - x) / w.width; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (mark) both++; }
+          }
+          return { heapPx: heap, heapShare: heap / px, differsPx: any, differsShare: any / px, heapBox: heap ? [x0, y0, x1, y1] : null, marksPx: marks, marksUnderHeapPx: both };
+        };
+        // the marks' own screen on the pair with the heap and on the pair without it, and the edges' pixels under the heap counted on the drawn pictures
+        const judged = (bytes, words) => {
+          const pic = (n) => decodePng(bytes[n]);
+          const on = pic('on'), onBare = pic('onBare'), off = pic('off'), offBare = pic('offBare');
+          const withHeap = screenOf(on, onBare, how), withNone = screenOf(off, offBare, how);
+          let edge = 0, edgeUnder = 0, edgeRead = 0, edgeUnderRead = 0, pale = 0, paleUnder = 0, paleRead = 0, paleUnderRead = 0;
+          for (let p = 0, j = 0; p < px; p++, j += 4) {
+            if (off.data[j] === offBare.data[j] && off.data[j + 1] === offBare.data[j + 1] && off.data[j + 2] === offBare.data[j + 2]) continue;
+            const dd = Math.abs(on.data[j] - off.data[j]) + Math.abs(on.data[j + 1] - off.data[j + 1]) + Math.abs(on.data[j + 2] - off.data[j + 2]);
+            if (near(off.data, j, how.rim)) { edge++; const read = near(on.data, j, how.rim); if (read) edgeRead++; if (dd > HEAP_OVER) { edgeUnder++; if (read) edgeUnderRead++; } }
+            if (near(off.data, j, how.bright)) { pale++; const read = near(on.data, j, how.bright); if (read) paleRead++; if (dd > HEAP_OVER) { paleUnder++; if (read) paleUnderRead++; } }
+          }
+          // READ THROUGH THE HEAP (PICK of this script; the screen itself counts only pixels still of the mark's two colours, so a covered edge falls out of it
+          // and cannot fail it): every pixel of the dark edge as the marks painted it (`off`) with its nearest pixel of the pale edge within the plan's
+          // distance; the two are read again at the same two places on the picture WITH the heap, and the pair counts as read where their contrast there
+          // (the screen's own luminance and ratio) is at least the plan's least.
+          const { luminance, ratioOf } = markFloor;
+          const reach = Math.floor(how.law.near), limit = how.law.near * how.law.near;
+          const paleAt = new Uint8Array(px);
+          const darks = [];
+          for (let p = 0, j = 0; p < px; p++, j += 4) {
+            if (off.data[j] === offBare.data[j] && off.data[j + 1] === offBare.data[j + 1] && off.data[j + 2] === offBare.data[j + 2]) continue;
+            if (near(off.data, j, how.bright)) paleAt[p] = 1;
+            if (near(off.data, j, how.rim)) darks.push(p);
+          }
+          let pairs = 0, readOff = 0, readOn = 0, pairsUnder = 0, readOnUnder = 0;
+          const lum = (d, p) => luminance(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]);
+          for (const p of darks) {
+            const x = p % w.width, y = (p - x) / w.width;
+            let best = -1, bestD = Infinity;
+            for (let dy = -reach; dy <= reach; dy++) {
+              const yy = y + dy; if (yy < 0 || yy >= w.height) continue;
+              for (let dx = -reach; dx <= reach; dx++) {
+                const xx = x + dx; if (xx < 0 || xx >= w.width) continue;
+                const dd = dx * dx + dy * dy;
+                if (dd > limit || dd >= bestD || !paleAt[yy * w.width + xx]) continue;
+                bestD = dd; best = yy * w.width + xx;
+              }
+            }
+            if (best < 0) continue;
+            pairs++;
+            if (ratioOf(lum(off.data, p), lum(off.data, best)) >= how.law.least) readOff++;
+            const ok = ratioOf(lum(on.data, p), lum(on.data, best)) >= how.law.least;
+            if (ok) readOn++;
+            const j = p * 4;
+            if (Math.abs(on.data[j] - off.data[j]) + Math.abs(on.data[j + 1] - off.data[j + 1]) + Math.abs(on.data[j + 2] - off.data[j + 2]) > HEAP_OVER) { pairsUnder++; if (ok) readOnUnder++; }
+          }
+          const readThrough = { pairs, least: how.law.least, readWithNoHeap: readOff, readWithTheHeap: readOn, shareWithTheHeap: pairs ? readOn / pairs : 0, pairsUnderTheHeap: pairsUnder, readUnderTheHeap: readOnUnder };
+          return {
+            judgeWithTheHeap: { line: lineOf(`${words}, the heap over the marks`, how.palette, how.rim, how.law, withHeap), ...withHeap },
+            judgeWithNoHeap: { line: lineOf(`${words}, no heap`, how.palette, how.rim, how.law, withNone), ...withNone },
+            darkEdge: { px: edge, stillOfItsColourPx: edgeRead, underTheHeapPx: edgeUnder, underTheHeapStillOfItsColourPx: edgeUnderRead },
+            paleEdge: { px: pale, stillOfItsColourPx: paleRead, underTheHeapPx: paleUnder, underTheHeapStillOfItsColourPx: paleUnderRead },
+            readThrough,
+          };
+        };
+        const keep = (which, t, bytes, names) => {
+          const files = {};
+          for (const n of names) { const f = `${OUT}/heap-${name}-${which}-t${t}-${n}.png`; writeFileSync(at(f), bytes[n]); files[n] = { file: f, sha256: createHash('sha256').update(bytes[n]).digest('hex') }; }
+          return files;
+        };
+        const four = ['on', 'onBare', 'off', 'offBare'];
+        await w.page.evaluate(() => window.effectsDev.tellDeadFuses());
+        const rows = [];
+        let brightest = null, under = null, standIn = null, none = null;
+        for (let i = 0; i < Number(a.heap); i++) {
+          const t = tick + i + 1;
+          const got4 = await w.page.evaluate(([t, markAt, markKind, markShare, noneAt, k]) => {
+            const d = window.effectsDev; d.rideToTick(t);
+            const take = () => {
+              d.fusesShown(true); d.dangerShown(true); const on = d.png(0);
+              d.fusesShown(false); const off = d.png(0);
+              d.dangerShown(false); const offBare = d.png(0);
+              d.fusesShown(true); const onBare = d.png(0);
+              d.dangerShown(true);
+              return { on, off, offBare, onBare };
+            };
+            const out = { ...take(), pops: d.popsNow() };
+            if (t === noneAt) { d.fusesShown(false); d.dangerShown(false, true); out.offNone = d.png(0); d.dangerShown(true); d.fusesShown(true); }
+            if (t === markAt && out.pops.length) {
+              // a STAND-IN mark (dev.ts, markHere: a copy of the ride's last danger mark of that shape) with its middle on the middle of the pops going on
+              const at0 = d.markHere(markKind, 0, 0, markShare);
+              const mx = out.pops.reduce((s, p) => s + p.px, 0) / out.pops.length, my = out.pops.reduce((s, p) => s + p.py, 0) / out.pops.length;
+              out.mark = d.markHere(markKind, (mx - at0.px[0]) / k, (my - at0.px[1]) / k, markShare);
+              out.markAsked = [mx, my];
+              out.standIn = take();
+              d.markShown(false);
+            }
+            return out;
+          }, [t, markAt, markKind, markShare, noneAt, got.pxPerL]);
+          const bytes = Object.fromEntries(four.map((n) => [n, pngBytes(got4[n])]));
+          const row = { tick: t, pops: got4.pops.length, popsAt: got4.pops, ...sums(bytes) };
+          rows.push(row);
+          if (!brightest || row.heapPx > brightest.row.heapPx) brightest = { row, bytes };
+          if (!under || row.marksUnderHeapPx > under.row.marksUnderHeapPx) under = { row, bytes };
+          if (got4.standIn) { const b = Object.fromEntries(four.map((n) => [n, pngBytes(got4.standIn[n])])); standIn = { row: { tick: t, pops: got4.pops.length, mark: got4.mark, markAskedPx: got4.markAsked, ...sums(b) }, bytes: b }; }
+          if (got4.offNone) none = { tick: t, bytes: { ...bytes, offNone: pngBytes(got4.offNone) } };
+        }
+        const say = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, fromTick: tick, ticks: Number(a.heap), pxPerL: got.pxPerL, heapOver: HEAP_OVER, palette: how.palette, rows };
+        if (brightest) say.brightest = { ...brightest.row, files: keep('brightest', brightest.row.tick, brightest.bytes, ['on', 'off']) };
+        if (under && under.row.marksUnderHeapPx > 0) say.marksUnder = { ...under.row, files: keep('mark', under.row.tick, under.bytes, four), ...judged(under.bytes, `${name} tick ${under.row.tick}, the ride's own marks`) };
+        if (standIn) say.standInUnder = { ...standIn.row, files: keep('standin', standIn.row.tick, standIn.bytes, four), ...judged(standIn.bytes, `${name} tick ${standIn.row.tick}, a STAND-IN mark laid on the heap's middle`) };
+        if (none) say.none = { tick: none.tick, files: keep('none', none.tick, none.bytes, ['on', 'off', 'offBare', 'offNone']) };
+        writeFileSync(at(`${OUT}/heap-${name}.json`), JSON.stringify(say, null, 1) + '\n');
+        console.log(`effects still: ${name}: the heap over ${rows.length} ticks from ${tick}: the largest share ${brightest ? (brightest.row.heapShare * 100).toFixed(2) : 'none'} percent of the window at tick ${brightest?.row.tick}; the most of the marks' paint under it ${under?.row.marksUnderHeapPx} px at tick ${under?.row.tick}`);
+        for (const m of [say.marksUnder, say.standInUnder]) if (m) { console.log(`effects still: ${m.judgeWithTheHeap.line}`); console.log(`effects still: ${m.judgeWithNoHeap.line}`); console.log(`effects still: dark edge ${JSON.stringify(m.darkEdge)}, pale edge ${JSON.stringify(m.paleEdge)}, read through ${JSON.stringify(m.readThrough)}`); }
+      }
+      // --clip 4 [--ways t52]: the frames of that many seconds from the tick in every window asked (<out>/clip-<window>/), one a tick; --ways t52: the page tells
+      // the game's painter the way of the ride's glaives as the scene's T52 rev will (dev.ts, tellGlaiveWays). No film is committed.
+      if (clipS > 0) {
+        if (a.ways === 't52') await w.page.evaluate(() => window.effectsDev.tellGlaiveWays());
+        // --fuses true: the page shows the scene the Dead Fuse's pops of the ride as the scene will list them (dev.ts, tellDeadFuses)
+        if (a.fuses) await w.page.evaluate(() => window.effectsDev.tellDeadFuses());
+        const dir = `${OUT}/clip-${name}`;
         rmSync(at(dir), { recursive: true, force: true });
         mkdirSync(at(dir), { recursive: true });
         for (let i = 0; i < clipS * got.hz; i++) {
           const url = await w.page.evaluate(([t]) => { window.effectsDev.rideToTick(t); return window.effectsDev.png(0); }, [tick + i + 1]);
           writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(url));
         }
-        facts.push({ clip: dir, window: name, width: w.width, height: w.height, frames: clipS * got.hz, perSecond: got.hz, fromTick: tick });
+        const carried = await w.page.evaluate(() => { const g = window.effectsDev.shapes(); return { build: g.build, begun: g.begun }; });
+        const begunIn = carried.begun.filter((x) => x.tick > tick && x.tick <= tick + clipS * got.hz);
+        facts.push({ clip: dir, window: name, width: w.width, height: w.height, frames: clipS * got.hz, perSecond: got.hz, fromTick: tick, want, ways: a.ways === 't52' ? 'told by the dev page as the scene\'s T52 rev will' : 'as the scene of this main tells them', build: carried.build, begunInTheClip: begunIn });
+        console.log(`effects still: ${name}: carried ${JSON.stringify(carried.build)}; shapes begun in the clip: ${JSON.stringify(begunIn.map((x) => `${x.tick} ${x.weapon} ${x.kind}`))}`);
         console.log(`effects still: ${dir}: ${clipS * got.hz} frames, one a tick, from tick ${tick}`);
       }
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }

@@ -31,6 +31,7 @@ import { readRunnerStrongerSpill, RunnerStrongerSpillError } from './runnerstron
 import { readUnlocks, UnlockError } from './unlocks.mjs';
 import { readPicks, PickError } from './picks.mjs';
 import { readWordPicks, WordPickError } from './wordpicks.mjs';
+import { readWordOverrides, applyWordOverrides, readLengthModel, WordOverrideError } from './wordoverrides.mjs';
 import { readBossSignatures, BossSignatureError } from './bosssignatures.mjs';
 import { readCardOverrides, CardOverrideError } from './cardoverrides.mjs';
 import { readRelics } from './relics.mjs';
@@ -51,6 +52,7 @@ import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
+import { readAddendaWords, AddendumWordError } from './addendawords.mjs';
 import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
 import { readSoundEnds, SoundEndError, triggersThatWait } from './soundends.mjs';
@@ -171,16 +173,39 @@ export function buildData(root, opt = {}) {
     for (const n of o.notParsed) notParsed.push({ what: 'words', ...n });
   }
   for (const n of words.notParsed) notParsed.push({ what: 'words', ...n });
+  // The words of the plan that a ruling changed (pipeline/WORDS-OVERRIDES.tsv, the sister of the settings' table):
+  // laid over the text file's own words AFTER the plan's other files were read against them, so what another file
+  // of the plan says of a key is still held to the plan's own words. The plan's file and line stay the source.
+  const wordOverridesWhere = 'pipeline/WORDS-OVERRIDES.tsv';
+  let wordOverrides;
+  try {
+    wordOverrides = applyWordOverrides(words.strings, words.provenance, readWordOverrides({ path: wordOverridesWhere, text: fs.readFileSync(path.join(root, wordOverridesWhere), 'utf8') }),
+      words.placeholders, otherWords.strings, wordOverridesWhere, () => readLengthModel(textPath, readSource(textPath)));
+  } catch (e) { if (e instanceof WordOverrideError) throw new BuildError(e.message); throw e; }
   // The words no line of the plan gives, laid by a ruling as marked picks (pipeline/words.picks.tsv): strings
   // beside the plan's, each with its row as its source. A key the plan holds stops the build.
   const wordPicksWhere = 'pipeline/words.picks.tsv';
   let wordPicks;
   try {
-    wordPicks = readWordPicks({ path: wordPicksWhere, text: fs.readFileSync(path.join(root, wordPicksWhere), 'utf8') }, { ...words.strings, ...otherWords.strings }, new Set(Object.keys(words.rankCards)));
+    // the plan's own blanks that the game's strings fill (the pack list's blank is the packs' alone, as below)
+    const planBlanks = Object.fromEntries(Object.entries(words.placeholders)
+      .filter(([n]) => !String(words.provenance[`{${n}}`]?.filledFrom ?? '').includes(PACK_LIST_WORDS))
+      .map(([n, v]) => [n, { longest: v.longest, file: words.provenance[`{${n}}`].file, line: words.provenance[`{${n}}`].line }]));
+    wordPicks = readWordPicks({ path: wordPicksWhere, text: fs.readFileSync(path.join(root, wordPicksWhere), 'utf8') }, { ...words.strings, ...otherWords.strings }, new Set(Object.keys(words.rankCards)), planBlanks);
   } catch (e) { if (e instanceof WordPickError) throw new BuildError(e.message); throw e; }
-  // Every string of the data and its source: the text file's, the other plan files', the picks'.
-  const allStrings = { ...words.strings, ...otherWords.strings, ...wordPicks.strings };
-  const allStringsProv = { ...words.provenance, ...otherWords.provenance, ...wordPicks.provenance };
+  // The words an addendum of the kit lays (pipeline/addenda-words.where.tsv): one table in the text file's own form
+  // under a heading of the addendum, read by the plan's own reader of a table of words. A key the plan or a pick
+  // holds stops the build. An addendum that is read is a source of the manifest beside the plan's files.
+  const addendaWordsWhere = 'pipeline/addenda-words.where.tsv';
+  let addendaWords;
+  try {
+    addendaWords = readAddendaWords((p) => (fs.existsSync(path.join(root, p)) ? readSource(p) : null), config.paths.addenda.replace(/\/$/, ''),
+      { ...words.strings, ...otherWords.strings }, new Set(Object.keys(words.rankCards)), wordPicks.strings,
+      { path: addendaWordsWhere, text: fs.readFileSync(path.join(root, addendaWordsWhere), 'utf8') });
+  } catch (e) { if (e instanceof AddendumWordError) throw new BuildError(e.message); throw e; }
+  // Every string of the data and its source: the text file's, the other plan files', the picks', the addenda's.
+  const allStrings = { ...words.strings, ...otherWords.strings, ...wordPicks.strings, ...addendaWords.strings };
+  const allStringsProv = { ...words.provenance, ...otherWords.provenance, ...wordPicks.provenance, ...addendaWords.provenance };
   for (const d of words.double) notParsed.push({ what: 'words', name: d.key, file: d.file, line: d.line, why: 'the key is in the text file twice; the first stands' });
 
   // 4. The sound events and the list of music.
@@ -867,6 +892,7 @@ export function buildData(root, opt = {}) {
     settingsFromProse: proseSettings.count,
     settingsFromAddenda: addendaSettings.count,
     addendaRead: addendaSettings.files,
+    addendaSetAnew: addendaSettings.setAnew,
     ownTables: ownTables.counts,
     attackCards: attackCards.counts,
     soundTriggers: soundTriggers.counts,
@@ -883,8 +909,12 @@ export function buildData(root, opt = {}) {
     stringsInTextFile: Object.keys(words.strings).length,
     stringsInOtherFiles: Object.keys(otherWords.strings).length,
     stringsLaidAsPicks: wordPicks.order.length,
+    stringsFromAddenda: addendaWords.order.length,
+    addendaWordsRead: addendaWords.files,
+    addendaWordsSetAnew: addendaWords.setAnew,
     rankCards: Object.keys(words.rankCards).length,
     placeholders: Object.keys(words.placeholders).length,
+    wordOverrideRows: wordOverrides.length,
     soundCues: cues.order.length,
     music: music.order.length,
     planTables: planTables.count,
@@ -956,5 +986,6 @@ export function buildData(root, opt = {}) {
   counts.roleCaps = roleCaps.counts;
   counts.touchStickPlace = touchStickPlace.counts;
   counts.hitFlashMost = hitFlashMost.counts;
-  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, lawfulCards: { path: lawfulCardsName, rows: lawfulCardRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
+  const wordOverrideRows = wordOverrides.map((key) => ({ key, ...words.provenance[key].overridden, plan_file: words.provenance[key].file, plan_line: words.provenance[key].line }));
+  return { files, manifest, counts, notParsed, overrides, wordOverrideRows, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, lawfulCards: { path: lawfulCardsName, rows: lawfulCardRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

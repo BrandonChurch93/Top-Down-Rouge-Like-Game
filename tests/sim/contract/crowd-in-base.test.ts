@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { ZOOM_NONE, addEnemy, crowdInBase, makeFixture, setViewBase, viewOf } from '../../../src/sim/contract/index';
 import type { Enemy, State } from '../../../src/sim/contract/index';
-import { CLOSE, withFieldZoom } from './field-zoom-data';
+import { CHOICES, atViewOfOne, withFieldZoom } from './field-zoom-data';
 import { readLimit } from '../integration/limits';
 
 readLimit();
@@ -70,17 +70,24 @@ describe('crowdInBase: the bodies in the window at 1.00x about a place', () => {
     expect(crowdInBase(state, 0, 0)).toBe(forms.length);
   });
 
-  it('does not feed on the zoom: the same bodies give the same count at a closer view', () => {
-    const wide = fresh();
-    const close = makeFixture({ init: false, data: withFieldZoom({ start: CLOSE }) }).state;
-    expect(close.view.w).toBeLessThan(wide.view.w);
-    expect(close.view.base).toEqual(wide.view.base);
+  it('does not feed on the zoom: the same bodies give the same count at the window itself and at every closer row of the list', () => {
+    // The wide bed is laid at a view of 1 by name: the data's own start value may be a closer row.
+    const wide = makeFixture({ init: false, data: atViewOfOne() }).state;
+    expect(wide.view.zoom).toBe(ZOOM_NONE);
     const { w, h } = half(wide);
-    // One body inside the close rectangle, one between the close one and the base, one outside the base.
-    const places = [[0, 0], [w * (CLOSE + ZOOM_NONE) / 2, h * (CLOSE + ZOOM_NONE) / 2], [w + w, 0]] as const;
-    for (const state of [wide, close]) for (const [x, y] of places) addEnemy(state, body(x, y));
-    expect(crowdInBase(close, 0, 0)).toBe(crowdInBase(wide, 0, 0));
-    expect(crowdInBase(close, 0, 0)).toBe(2);
+    const closer = CHOICES.filter((row) => row < ZOOM_NONE);
+    expect(closer.length).toBeGreaterThan(0);
+    for (const row of closer) {
+      const close = makeFixture({ init: false, data: withFieldZoom({ start: row }) }).state;
+      expect([row, close.view.w < wide.view.w]).toEqual([row, true]);
+      expect(close.view.base).toEqual(wide.view.base);
+      // One body inside the close rectangle, one between the close one and the base, one outside the base.
+      const places = [[0, 0], [w * (row + ZOOM_NONE) / 2, h * (row + ZOOM_NONE) / 2], [w + w, 0]] as const;
+      const plain = makeFixture({ init: false, data: atViewOfOne() }).state;
+      for (const state of [plain, close]) for (const [x, y] of places) addEnemy(state, body(x, y));
+      expect([row, crowdInBase(close, 0, 0)]).toEqual([row, crowdInBase(plain, 0, 0)]);
+      expect([row, crowdInBase(close, 0, 0)]).toEqual([row, 2]);
+    }
   });
 
   it('takes the top strip off nothing: a body in the strip\'s ground counts', () => {

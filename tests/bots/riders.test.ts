@@ -24,7 +24,7 @@ describe('the three riders', () => {
     expect(ranksCell('expected')).toBe(ranksCell('none'));
     expect(expectedRanks(0, data)).toEqual({});
     expect(data.number('upgrade_spend_share')).toBeGreaterThan(0);
-    expect(() => expectedRanks(1 / data.number('upgrade_spend_share'), data)).toThrow(/not built in Phase 1/);
+    expect(() => expectedRanks(1 / data.number('upgrade_spend_share'), data)).toThrow(/buy order/);
   }, PACK_MS);
 
   it('gives the all-upgrades rider every rank of every kind and the Revive, as the model does', () => {

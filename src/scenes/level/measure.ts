@@ -20,9 +20,12 @@ const DIGIT = /^d[0-9]$/;
 
 class Top implements WorldSink {
   top = 0;
+  /** How far under the place the lowest part reaches (lowUnder). */
+  low = 0;
 
   add(shape: WorldShape, _x: number, y: number, _sx: number, sy: number): void {
     this.reach(y - Math.abs(sy) * over(shape));
+    this.reach(y + Math.abs(sy) * over(shape));
   }
 
   picture(_frame: string, _x: number, y: number, _sx: number, sy: number, _rot: number, _tint: number, _alpha: number, _ax?: number, ay?: number): void {
@@ -30,11 +33,13 @@ class Top implements WorldSink {
     // negative height), the rest of it does. With no anchor handed the middle is taken.
     const share = ay ?? 0.5;
     this.reach(y - Math.abs(sy) * (sy < 0 ? 1 - share : share));
+    this.reach(y + Math.abs(sy) * (sy < 0 ? share : 1 - share));
   }
 
   private reach(y: number): void {
-    // y runs down the screen: the highest part has the least y.
+    // y runs down the screen: the highest part has the least y, the lowest the greatest.
     if (-y > this.top) this.top = -y;
+    if (y > this.low) this.low = y;
   }
 }
 
@@ -83,13 +88,18 @@ class Laid implements PictureSink {
   pointL = 0;
   numbersPt?: { readonly big: number; readonly plain: number };
 
-  add(shape: WorldShape, x: number, y: number, sx: number, sy: number): void {
+  /** The strongest a part was laid with (its opacity), 0 where none was. */
+  strongest = 0;
+
+  add(shape: WorldShape, x: number, y: number, sx: number, sy: number, _rot: number, _colour: number, alpha: number): void {
     const rx = Math.abs(sx) * over(shape);
     const ry = Math.abs(sy) * over(shape);
+    if (alpha > this.strongest) this.strongest = alpha;
     this.reach(x - rx, y - ry, x + rx, y + ry);
   }
 
-  picture(_frame: string, x: number, y: number, sx: number, sy: number, _rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, _rot: number, _tint: number, alpha: number, ax?: number, ay?: number): void {
+    if (alpha > this.strongest) this.strongest = alpha;
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
     const left = x - Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
@@ -125,6 +135,7 @@ export function laidBoxOf(it: DrawItem, pointL: number, numbersPt: { readonly bi
   it.x = 0;
   it.y = 0;
   laid.any = false;
+  laid.strongest = 0;
   laid.pointL = pointL;
   if (numbersPt) laid.numbersPt = numbersPt;
   else delete laid.numbersPt;
@@ -140,6 +151,15 @@ export function laidBoxOf(it: DrawItem, pointL: number, numbersPt: { readonly bi
 }
 
 /**
+ * The strongest (the opacity) a part of the item measured last by laidBoxOf was laid with; 0 where nothing
+ * was laid. How far a damage figure has faded is read from this, never from a painter's sums (model.ts,
+ * stackNumbers: "a number not yet half faded").
+ */
+export function laidStrongest(): number {
+  return laid.strongest;
+}
+
+/**
  * How far over the item's place the highest part reaches that `painter` lays for it, in L; 0 where it lays
  * nothing, or nothing over the place. The item is laid at (0, 0) and is the caller's to fill (kind, look,
  * form, size, value). A turned part is measured as if it were not turned.
@@ -150,6 +170,93 @@ export function topOver(painter: WorldPainter, it: DrawItem): number {
   sink.top = 0;
   painter(asWorldItem(it), sink);
   return sink.top;
+}
+
+/**
+ * How far UNDER the item's place the lowest part reaches that `painter` lays for it, in L; 0 where it lays
+ * nothing, or nothing under the place. As topOver: the item is laid at (0, 0) and is the caller's to fill; a
+ * turned part is measured as if it were not turned. For a health mark's lower edge (model.ts).
+ */
+export function lowUnder(painter: WorldPainter, it: DrawItem): number {
+  it.x = 0;
+  it.y = 0;
+  sink.low = 0;
+  painter(asWorldItem(it), sink);
+  return sink.low;
+}
+
+/**
+ * A sink that keeps no part and reads how high a painter's parts reach at a moment of a picture: it carries
+ * the moment (`now`) and the pixel (`pixelL`) the picture's own sink carries, so the painter lays the key it
+ * lays in that picture. A picture is measured TURNED about its anchor (a body leans); a shape as it lies.
+ * It gives no `shapeOf`: a line the draw makes round a body (an elite's rim, a hit's white) is not laid into
+ * it (src/contracts/world.ts, WorldSink.shapeOf: "Absent: this sink cannot make it (a sink that measures"),
+ * so the top is the body's own dark edge.
+ */
+class Drawn implements WorldSink {
+  now = 0;
+  pixelL = 0;
+  top = 0;
+
+  add(shape: WorldShape, _x: number, y: number, _sx: number, sy: number): void {
+    this.reach(y - Math.abs(sy) * over(shape));
+  }
+
+  picture(_frame: string, _x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+    const shareX = ax ?? 0.5;
+    const shareY = ay ?? 0.5;
+    const left = -Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
+    const up = -Math.abs(sy) * (sy < 0 ? 1 - shareY : shareY);
+    const right = left + Math.abs(sx);
+    const down = up + Math.abs(sy);
+    const c = Math.cos(rot);
+    const s = Math.sin(rot);
+    // The frame's four corners turned about its anchor: the highest of them.
+    this.reach(y + left * s + up * c);
+    this.reach(y + right * s + up * c);
+    this.reach(y + left * s + down * c);
+    this.reach(y + right * s + down * c);
+  }
+
+  private reach(y: number): void {
+    // y runs down the screen: the highest part has the least y.
+    if (-y > this.top) this.top = -y;
+  }
+}
+
+const drawn = new Drawn();
+
+/**
+ * Whether a sink is the one a body's top is measured into (drawnTopOver): a painter is asked with it OUTSIDE
+ * the draw, with a moment that may not be the picture's and, for a body's rest, an item that is no body of
+ * the state. For a test whose painter counts or keeps what it is asked: the askings of the draw are those
+ * for which this says false.
+ */
+export function measuresTop(sink: WorldSink): boolean {
+  return sink === drawn;
+}
+
+/**
+ * How far over the item's place the highest part reaches that `painter` lays for it AT THE MOMENT `now` of a
+ * picture whose device pixel is `pixelL` long (0 for no screen), in L; 0 where it lays nothing, or nothing
+ * over the place. For a body: its top as drawn in that picture, the key and the pose the painter gives it
+ * there (model.ts, the health mark's lift). The item is laid at (0, 0) and left as it was handed.
+ */
+export function drawnTopOver(painter: WorldPainter, it: DrawItem, now: number, pixelL: number): number {
+  const x = it.x;
+  const y = it.y;
+  it.x = 0;
+  it.y = 0;
+  drawn.top = 0;
+  drawn.now = now;
+  drawn.pixelL = pixelL;
+  try {
+    painter(asWorldItem(it), drawn);
+  } finally {
+    it.x = x;
+    it.y = y;
+  }
+  return drawn.top;
 }
 
 /** The box of the pictures a painter lays: L on the ground, y down the screen. */
@@ -214,6 +321,8 @@ export interface TurnedBox extends PictureBox { rot: number; pictures: number }
 
 class Turned implements WorldSink {
   any = false;
+  /** Whether every picture the painter lays stands (turnedBoxOf, `all`). */
+  all = false;
   px = 0;
   py = 0;
   cos = 1;
@@ -225,12 +334,15 @@ class Turned implements WorldSink {
   }
 
   picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
-    // Each picture anew: the box is the last one's alone (turnedBoxOf).
-    this.any = false;
     this.box.pictures++;
-    this.box.rot = rot;
-    this.cos = Math.cos(rot);
-    this.sin = Math.sin(rot);
+    if (!this.all || this.box.pictures === 1) {
+      // Each picture anew: the box is the last one's alone (turnedBoxOf). Where all of them stand, the box
+      // holds them all, in the frame of the first one's turn.
+      this.any = false;
+      this.box.rot = rot;
+      this.cos = Math.cos(rot);
+      this.sin = Math.sin(rot);
+    }
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
     const left = -Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
@@ -274,9 +386,13 @@ const turned = new Turned();
  * the painter of the solids lays a painted shadow first and the solid after it, src/world/floors/solids.ts,
  * painterOf): of the pictures a painter lays for a solid the LAST is the solid, and every one before it lies
  * on the ground under it. To undo: a word of the contract for a picture that lies flat, read here.
+ * `all`: EVERY picture the painter lays stands, and the box holds them all, in the frame of the first one's
+ * turn (the caller's to say: model.ts, decideGives, for a raised row, which the floors' painter lays as one
+ * picture a clump of pikes and nothing flat under them; the lead's word of Dec 5, 2026, 7:45 PM MT).
  */
-export function turnedBoxOf(painter: WorldPainter, it: DrawItem): TurnedBox | null {
+export function turnedBoxOf(painter: WorldPainter, it: DrawItem, all = false): TurnedBox | null {
   turned.any = false;
+  turned.all = all;
   turned.box.pictures = 0;
   turned.px = it.x;
   turned.py = it.y;

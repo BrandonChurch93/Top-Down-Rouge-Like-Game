@@ -12,7 +12,7 @@ import type { WorldItem } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { ELITE_FORMS, FORMS_WITH_HEALTH, RING_COMING, RING_GOING, eliteComingFromL, eliteComingS } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
-import { SceneModel } from '../../../src/scenes/level/model';
+import { STANDS_AT, SceneModel, shareOf } from '../../../src/scenes/level/model';
 import { COLOUR, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { layItem, rowOf } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
@@ -386,7 +386,10 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       const e = state.enemies.find((o) => o.id === id);
       expect(e, `the elite ${id} stands at tick ${now}`).toBeDefined();
       const own = got.filter((c) => c.id === id);
-      const spent = e!.onScreenTick < 0 ? 0 : (now - e!.onScreenTick) / grace;
+      // The picture's own moment: the tick's start while the world runs, the tick itself while it stands under a
+      // hand (model.ts, shareOf: a world that stands is drawn at alpha 1).
+      const at = shareOf(state, 0);
+      const spent = e!.onScreenTick < 0 ? 0 : (now + at - e!.onScreenTick) / grace;
       if (spent >= 1) {
         expect(own).toEqual([]);
         done = true;
@@ -396,9 +399,14 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       const c = own[0]!;
       const v = state.view;
       expect([c.form, c.size, c.flags]).toEqual([e!.form, e!.radius, 0]);
-      expect([c.x, c.y]).toEqual([e!.prev.x, e!.prev.y]);
+      // His place at the picture's own moment.
+      const drawn = at === STANDS_AT ? e!.pos : e!.prev;
+      expect([c.x, c.y]).toEqual([drawn.x, drawn.y]);
       expect(c.t).toBeCloseTo(spent, 12);
-      expect([c.x2, c.y2]).toEqual([clamp(c.x, v.x - v.w / 2, v.x + v.w / 2), clamp(c.y, v.y - v.h / 2, v.y + v.h / 2)]);
+      // Held to the view of THIS picture (the model's camera at the picture's own moment: a field that starts
+      // closer drifts between two ticks), under the top strip the rules hold.
+      const cam = model.camera;
+      expect([c.x2, c.y2]).toEqual([clamp(c.x, cam.x - cam.w / 2, cam.x + cam.w / 2), clamp(c.y, cam.y - cam.h / 2 + v.base.hudTop * v.zoom, cam.y + cam.h / 2)]);
       // The way he comes is into the view, along one of its two axes.
       expect(Math.abs(Math.cos(c.angle)) + Math.abs(Math.sin(c.angle))).toBeCloseTo(1, 12);
       // The stand-in's points lie inside the view at every tick of the cue.
