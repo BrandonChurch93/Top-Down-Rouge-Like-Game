@@ -10,6 +10,9 @@
 // live in the Splitter's beat alone, in six rides; the first of them in the lands' order with one beat is
 // ridden here. The Heavy Shieldbearer's beat of every land's second level sees no tell at all in the bed.
 // Every expected number is read from the data; the level is found by the plan's own rows.
+// RED FIRST (the lead's rule of Dec 5, 2026, 7:54 PM MT: "a loop in a test has a bound"): the last test is
+// the control of the ride's loop, a ride whose wave clock stands. The loop as it stands here has no bound of
+// its own beside the wave clock, so that ride never ends.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { proseNumber } from '../../../src/data/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
@@ -60,6 +63,11 @@ interface Ride {
   end: Note;
   endTick: number;
   held: number;
+  /** The loop: the steps it took, the most it may take (the level's wave in ticks), and the wave clock before it and after. */
+  steps: number;
+  bound: number;
+  waveFrom: number;
+  waveTo: number;
 }
 
 /** The first level, in the lands' order, whose rows hold one minute with a lesson's beat, the late role's. */
@@ -82,7 +90,11 @@ function lateLevel(): string | null {
   return null;
 }
 
-function ride(id: string): Ride {
+/**
+ * The ride of a level in the bed. `clockStands` is the control of the loop's bound alone: the wave clock is
+ * held from before the first step, as a fight holds it (driver.ts, bossDouble), and nothing of the bed lets it go.
+ */
+function ride(id: string, clockStands = false): Ride {
   const first = makeBed();
   type LevelId = Parameters<typeof first.sim.data.level>[0];
   const bed = makeBed({ seed: RIDE_SEED, start: { level: id as LevelId } });
@@ -94,8 +106,9 @@ function ride(id: string): Ride {
     id, minutes, beatTicks, role: minutePlan(data, level, minutes[0]!).lessonRole,
     begins: [], minuteAt: -1, minuteBefore: -1, atFrom: { lessonUntil: 0 }, before: { lessonUntil: 0 },
     arrived: 0, most: 0, tellsInBeat: 0, late: -1, lateTells: 0, noted: [], stray: [], afterLate: null,
-    end: { lessonUntil: 0 }, endTick: 0, held: 0,
+    end: { lessonUntil: 0 }, endTick: 0, held: 0, steps: 0, bound: 0, waveFrom: 0, waveTo: 0,
   };
+  if (clockStands) bed.state.clock.held = 'fight';
   let last = noteOf(bagOf(bed.state));
   let lastMinute = bed.state.clock.minute;
   const each = (state: State, events: SimEvent[]): void => {
@@ -136,7 +149,13 @@ function ride(id: string): Ride {
   // The ride, once: on until a body of the role has stood in a tell after the beat and the beat's length
   // again has run past it, or the level's wave is over.
   const length = bed.sim.ctx.ticks(level.lengthS);
-  while (bed.state.run.end === null && bed.state.clock.wave < length && !(out.late >= 0 && bed.state.clock.tick >= out.late + beatTicks)) bed.steps(1, each);
+  out.bound = length;
+  out.waveFrom = bed.state.clock.wave;
+  while (bed.state.run.end === null && bed.state.clock.wave < length && !(out.late >= 0 && bed.state.clock.tick >= out.late + beatTicks)) {
+    bed.steps(1, each);
+    out.steps += 1;
+  }
+  out.waveTo = bed.state.clock.wave;
   out.end = noteOf(bagOf(bed.state));
   out.endTick = bed.state.clock.tick;
   return out;
@@ -147,7 +166,7 @@ describe('a lesson\'s beat that ends with no tell of its role, in the director\'
   let r: Ride;
   beforeAll(() => {
     r = ride(id!);
-    console.log(`LESSON, A LATE TELL, ${r.id}, seed ${RIDE_SEED}: the beat of ${r.atFrom.lessonRole} from tick ${r.begins[0]} to ${r.atFrom.lessonUntil}, ${r.arrived} of the role arrived in it, most at once ${r.most}, ticks of a tell in it ${r.tellsInBeat}; first tell after it tick ${r.late}, ticks of a tell after it ${r.lateTells}; ticks the bag held a note ${r.noted.length}; ticks ridden ${r.endTick}, held ${r.held}`);
+    console.log(`LESSON, A LATE TELL, ${r.id}, seed ${RIDE_SEED}: the beat of ${r.atFrom.lessonRole} from tick ${r.begins[0]} to ${r.atFrom.lessonUntil}, ${r.arrived} of the role arrived in it, most at once ${r.most}, ticks of a tell in it ${r.tellsInBeat}; first tell after it tick ${r.late}, ticks of a tell after it ${r.lateTells}; ticks the bag held a note ${r.noted.length}; ticks ridden ${r.endTick}, held ${r.held}; steps ${r.steps} of a bound of ${r.bound}`);
   }, RIDE_LIMIT_MS);
 
   it('a level whose one lesson is the late role\'s stands in the rows, and its beat begins on the first tick of its minute with its role, its end and no note', () => {
@@ -169,6 +188,9 @@ describe('a lesson\'s beat that ends with no tell of its role, in the director\'
     expect(r.late).toBeGreaterThanOrEqual(r.atFrom.lessonUntil);
     expect(r.lateTells).toBeGreaterThan(0);
     expect(r.endTick).toBe(r.late + r.beatTicks);
+    // The ride came to its mark: its own end stopped it, not the bound of its loop.
+    expect(r.steps).toBe(r.endTick);
+    expect(r.steps).toBeLessThan(r.bound);
   });
 
   it('the late tell is noted by nothing: the bag holds no note on any tick of the ride, and stands from the beat\'s begin to the ride\'s end as the begin wrote it', () => {
@@ -178,4 +200,14 @@ describe('a lesson\'s beat that ends with no tell of its role, in the director\'
     expect(r.afterLate).toEqual(r.atFrom);
     expect(r.end).toEqual(r.atFrom);
   });
+
+  it('the ride\'s loop has a bound: with the wave clock held from the first step it ends after as many steps as the level\'s wave is long', () => {
+    const c = ride(id!, true);
+    console.log(`LESSON, A LATE TELL, THE LOOP'S BOUND, ${c.id}: the wave clock held, steps ${c.steps} of a bound of ${c.bound}, ticks held ${c.held}, the wave clock from ${c.waveFrom} to ${c.waveTo}, beats begun ${c.begins.length}`);
+    expect(c.bound).toBeGreaterThan(c.beatTicks);
+    expect(c.steps).toBe(c.bound);
+    expect(c.held).toBe(c.steps);
+    expect(c.waveTo).toBe(c.waveFrom);
+    expect(c.begins).toEqual([]);
+  }, RIDE_LIMIT_MS);
 });
