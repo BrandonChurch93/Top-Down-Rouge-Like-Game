@@ -115,17 +115,25 @@ const NAMED_WHOLE: string[] = [
 // phoneSideways 1.72 to 1.95; siege_breaker_ogre.boss, ipad 1.94 to 2.00; brigand_quarrelmaster.boss, phoneUpright 1.86
 // to 1.93. WHY they moved is not separated by a measure (STATED: the Herald is baked now; the rest is the trial's tree
 // under the same judge).
+// ON THE SHEETS BUILDER'S CLOSER TRIAL (agent/world-sheets-closer 17a8a7a7 with the bodies' T53 head 14b3fded merged in;
+// the judge's run of Dec 6, 2026, 1:45 to 1:59 PM MT on c9a0d19e, the pack that trial commits: the Boar-Raider and the
+// Gargoyle Hound cut closer, and land 1's floor of that head): 15. Neither of the two bodies cut closer is on the list.
+// Left it: carrion-crow-swarm.regular, phoneSideways (was 1.95); siege_breaker_ogre.boss, ipad (was 2.00);
+// fox_plunder_rider.boss, wide (was 1.89). Entered it: brigand_quarrelmaster.boss, phoneSideways (1.95). Of the rest the
+// figures that moved: warhorn-herald.regular, ipad 1.82 to 1.84; warhorn-herald.regular, phoneUpright 1.94 to 1.96;
+// warhorn-herald.regular, phoneSideways 1.95 to 1.88; brigand_quarrelmaster.boss, phoneUpright 1.93 to 1.84. WHY the
+// others moved is not separated by a measure (STATED: the floor's pictures of that head are not main's; the record's
+// floorPictures differ).
 const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid: string; still: string }[] = [
   { at: 'body-la1-warhorn-herald.regular, wide', p10: '1.92', px: [1033, 449], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.82', px: [946, 753], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.94', px: [575, 1228], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.95', px: [1199, 572], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.84', px: [946, 753], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.96', px: [575, 1228], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.88', px: [1199, 572], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-rookery-gargoyle.regular, wide', p10: '1.95', px: [899, 481], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-camp-looter.regular, wide', p10: '1.96', px: [1039, 473], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.80', px: [972, 528], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.89', px: [938, 752], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.94', px: [412, 114], solid: 'long 7', still: 'over-long' },
-  { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.95', px: [1188, 599], solid: 'long 3', still: 'over-long' },
   // named to the lead Dec 6, 2026, with the hand-in of T53 on main 7e5612b0: the Herald's tougher form (the knight
   // painter's part, judged since the further picture is laid: src/world/bodies/further.ts), in front of a solid alone as
   // the first Herald is; its open floor and its whole floor are over the gate in every window.
@@ -133,12 +141,10 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   { at: 'body-la1-warhorn-herald-tougher.regular, ipad', p10: '1.90', px: [1044, 721], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald-tougher.regular, phoneUpright', p10: '1.83', px: [542, 1260], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald-tougher.regular, phoneSideways', p10: '1.92', px: [2326, 783], solid: 'small 10', still: 'over-long' },
-  { at: 'enemy_la1_siege_breaker_ogre.boss, ipad', p10: '2.00', px: [963, 659], solid: 'long 3', still: 'over-long' },
-  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.93', px: [312, 1133], solid: 'small 5', still: 'over-small' },
-  // named to the lead Dec 6, 2026, on T51's first head (586bae19: the Fox Plunder-Rider and the Powder-Badger are counted
-  // built there, and the judge measures them): the giants' painter's body, in front of a solid alone; its open floor and
-  // its whole floor are over the gate in every window.
-  { at: 'enemy_la1_fox_plunder_rider.boss, wide', p10: '1.89', px: [859, 473], solid: 'long 3', still: 'over-long' },
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.84', px: [312, 1133], solid: 'small 5', still: 'over-small' },
+  // named to the lead and to the sheets builder Dec 6, 2026, on the closer trial (17a8a7a7): in front of a solid alone; its
+  // open floor and its whole floor are over the gate in every window.
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.95', px: [1001, 444], solid: 'small 5', still: 'over-small' },
 ];
 const NAMED_TOUCHING: string[] = NAMED_TOUCHING_AT.map((n) => n.at);
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;

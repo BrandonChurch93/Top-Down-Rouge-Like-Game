@@ -3,6 +3,96 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AO: THE TABLE OF LA1.1 AND THE FIVE STORED RIDES ANEW FOR T53'S FIRST HEAD (Dec 6, 2026, 3:19 PM MT)
+
+The head: trial/t53 = 1d69962390fcda9e4e4d4a4ccc46800800ee3726, tree 6a9e82bf1178665a216b400b76bf7c0f443b0833
+(MEASURED 3:06 PM: `git fetch origin 1d699623…`, `git rev-parse FETCH_HEAD FETCH_HEAD^{tree}` gave both). This commit
+is its child and changes bots/out/LA1.1.md, the five files of replays/, replays/README.md and this report, and no
+other file.
+
+### Where they were ridden, and why that stands (the lead's mails of 2:11, 2:41 and 2:43 PM)
+
+They were ridden on the cut fe7c362f4a9d12272744e780a427185e1958f40b (tree 97793933…), an ancestor of the head, by
+the lead's order of 2:11 PM, each run alone; the build label in the six files names fe7c362f4. The head differs from
+the cut in 21 paths (MEASURED 2:42 PM by GitHub's compare of the two shas, no fetch: ASSETS.md, assets-src/ui-kit/…,
+parts/SCREENS.md, pipeline/PICTURE-MEMORY.tsv, public/assets/ui/…, work/reports/kit_builder.md). A ride reads
+src/sim, src/data, src/core, bots, src/ui/hud-top.ts, window-rule.ts and layouts.ts, src/scenes/level/bodies.ts and
+the model's files of game-plan (STATED, by the imports of those files): none of the 21. The lead ruled at 2:43 PM
+that they are not ridden again for the label alone. The tests below ran on the head itself with the files laid over.
+
+### Why they are made anew
+
+The data set of the round moved: de035cc18080… to 133022e5c3c785c4268157044180b2667a52f00a4d95a51affffc7837d3a38de
+(the word every recorded line prints). A stored ride names its data set and is refused on another.
+
+### What moved and what did not
+
+- The table of sixty: NO CELL MOVED against T52's table (MEASURED: my compare /tmp/t51/cmp.mjs of the table before and
+  after: "cells with an interval: 0 moved inside both intervals, 0 outside one; words moved: 0; other cells that
+  differ: 0"; `git diff` of the file: 2 lines, the data word with the build label and the modules' last commits).
+  Clears: none 19 of 20, expected 19 of 20, all 20 of 20; the one death is seed 1 of none and of expected (13,039
+  steps). Words: 15 met, 10 not met, 1 at the edge, as before.
+- A WRONG WORD IN THE TABLE'S HEAD, not mended by hand: it says "The tree holds main fe55e8f6". The command reads
+  that from `git merge-base HEAD origin/main`, and my clone's origin/main is old because I fetch by full sha only (the
+  disk rule). The tree holds main 7e5612b0 (MEASURED: `git merge-base --is-ancestor 7e5612b0 HEAD`, exit 0). The
+  line is true (it holds fe55e8f6 too) and not the newest; no test reads it. NOT DONE: make the command read the
+  newest main it holds without a fetch.
+- The four stored rides of LA1.1: steps and ends equal to T52's (41,266 clear at 40497; 39,142 clear at 38212; 13,039
+  death at 12799; 14,652 death at 13612, 1 rise). The death still dies; no seed swapped.
+- THE FIFTH RIDE MOVED: replays/la1-5-all-seed-0.json is now 42,119 steps, 140 checkpoints, clear at tick 41086,
+  280,968 characters (on de035cc1: 41,938 steps, clear at 40906). It still clears and still holds what it is stored
+  for. MEASURED 3:05:11 to 3:06:13 PM by a play of the file (scratch /tmp/t53j/block.mjs over tools/lib/replay-run.mjs):
+  the Bombardier's fight begins at step 13100, the Skylord's at step 28375, the Breaker's at step 40906; ONE barrier
+  in the whole ride, what "block", owner boss, raised at step 28516 (second 475.27) and ended, how "lowered", at step
+  28876 (second 481.27), counting the first step as 0. The capture builder's figures on the old data, counted from 1:
+  raised 28517, ended 28698. So the block is raised at the same step and now stands 360 steps where it stood 181:
+  that is what this ride shows of the round's move; I did not look for its cause. STATED (the lead's mail of 3:19 PM,
+  the rider field builder's bisect, not run by me): the old file plays to no end on the head, and the ride parts at
+  the merge of the elites 0a0ed6c9, a rule moved by design. All five files are RIDDEN anew from their seeds by
+  `node bots/run.mjs --record replays` (bots/record.ts plays each ride through the rules and writes the checkpoints
+  it met); none is an old file under a new stamp. The README line's words of proof now name this measure, not the
+  capture builder's of 10:09 AM.
+
+### MEASURED, by my clock (Mountain Time), each run alone
+
+- A, on fe7c362f, 2:12:06 to 2:44:12 PM (1,926 s): `GIT_NO_LAZY_FETCH=1 node bots/run.mjs --level LA1.1 --seeds 20
+  --out bots/out/LA1.1.md`, exit 0, "bots: PASS  60 of 60 rides reached an end without error".
+- B, on fe7c362f, 2:44:12 to 2:50:22 PM (370 s): `node bots/run.mjs --record replays`, exit 0, "5 of 5 replays
+  recorded". 2:50:22 to 3:05:04 PM (882 s): `node tools/replay.mjs --twice --all-rates` on the five, exit 0, "PASS  5
+  of 5 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second".
+  Beside A and B I read files, wrote scratch text under /tmp, sent mail, and ran three small reads (a compare of two
+  tables, a `git diff` of one file, GitHub's compare); no ride, no test, no build.
+- The tests, ALONE, on 1d699623 with the six files laid over, 3:06:36 to 3:18:41 PM (725 s): `NO_COLOR=1 npx vitest
+  run tests/bots tests/capture/players-ride.test.ts tests/sim/cards/outside-rides.test.ts
+  tests/sim/integration/stored-rides.test.ts tests/sim/boss/skylord-block-what.test.ts
+  tests/sim/boss/runner-wall-what.test.ts tests/sim/boss/warlord-stored-rides.test.ts
+  tests/sim/director/walls-ride.test.ts tests/ui/ride-list.test.ts tests/ui/words-made.test.ts`: exit 1; 37 files, 36
+  passed, 1 failed; 491 tests, 477 passed, 10 failed, 4 skipped (the 4 are of tests/sim/boss/skylord-block-what.test.ts,
+  its plays of the stored rides of a level with a Skylord that are of another data set: the four judged rides of
+  LA1.5, STATED by the test's own skipIf; its play of replays/la1-5-all-seed-0.json ran and is green).
+  THE 10 RED ARE NOT MINE AND NOT OF THESE RIDES: tests/capture/players-ride.test.ts, the ten files of judged/
+  (la1-1-none-seed-20261202 in four windows, seed 20261203 in two, la1-5-none-seed-20261202 in four), each "refused
+  (ReplayDataSetError): This replay was made on the data set de035cc1…; the data set here is 133022e5…". They are the
+  judged rides, recorded anew for the second head by their owner (the lead's mail of 2:41 PM). In the same file the
+  five of replays/ pass the guard, played whole. Green with the five: all of tests/bots (27 files), outside-rides,
+  stored-rides, the four tests of other owners that read every stored ride, and tests/ui/ride-list.test.ts and
+  tests/ui/words-made.test.ts, the two the lead named red on the old rides.
+- 3:18:41 to 3:18:53 PM: `npx tsc --noEmit -p .`, exit 0, no line.
+- 3:18:53 to 3:19:16 PM: `npm run build`, exit 0: "dist/replays/ holds 5 replays, 1032122 bytes", "paths in
+  dist/index.html that are not relative: 0", "outside addresses in dist/: 0 that could be loaded".
+- Disk, 3:06 PM: 4,840 MB free of 25,189; the two heads were fetched by their full shas.
+
+### NOT RUN on this sha, by name
+
+- The whole `npm test` (the lead's rule), the page check, the gate records, `node bots/run.mjs --check`,
+  `node bots/levels.mjs` and the held levels.
+- The rides on the head 1d699623 itself (ridden on its ancestor fe7c362f; why that stands is above).
+- The campaign of land 1 on the new data set: its figures (RIDERS-AN) are of de035cc1. LA1.5 moved by one ride's
+  measure above, so the campaign's rows of LA1.4, LA1.5, LA1.7 and LA1.9 (levels with a Skylord) may move: UNKNOWN.
+- The table of LA1.10 by fight (the lead's order of 2:11 PM) and the ride of the Lantern Courtier (the boss roles
+  builder's ask of 2:15 PM): next, in that order.
+- My disk pick stands (the pictures and films of assets-src out of my working tree).
+
 ## RIDERS-AN: THE CAMPAIGN OF LAND 1 ON THE T52 DATA, AND THE BOMBARDIER OF LA1.5 (Dec 6, 2026, 1:45 PM MT); the T53 hand-in
 
 ### 1. The campaign of land 1 from its start (the lead's order of 8:28 AM and 9:37 AM)

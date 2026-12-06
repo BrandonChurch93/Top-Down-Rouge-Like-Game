@@ -8,7 +8,8 @@
 // into src/ui/binders/g2/first-chest-lesson.json, with the sha256 of the file each was read from.
 // The whole still is not carried: src/ui/layouts/CARRY.json holds it back (`heldBack`), and nothing draws it.
 // The source is read from the working tree where research/ is checked out, and from the commit on hand
-// (git cat-file) where it is not, as src/ui/carry-screen.mjs reads its own.
+// (git cat-file) where it is not, as src/ui/carry-screen.mjs reads its own; a file the clone does not hold is
+// not fetched: the script says which and stops.
 // --check writes nothing and exits 1 when the record differs from what the source gives.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -35,10 +36,21 @@ const shared = JSON.parse(readFileSync(join(here, 'layouts', 'CARRY.json'), 'utf
 const [PLAIN] = shared.textSizes;
 const names = shared.families.flatMap((family) => shared.textSizes.map((size) => `${MOMENT}_${family}${size === PLAIN ? '' : `_t${size}`}.json`));
 
+/**
+ * Git is asked for what the clone holds and for nothing more: no blob is fetched by the way (tools/lib/git-hold.mjs,
+ * "the named paths alone, no lazy fetch"; the lead's order of Dec 6, 2026, 3:07 PM MT: "the same guard as the
+ * test"). A partial clone that lacks a file of the source is told so by the file's name; nothing asks the remote.
+ */
+const NO_FETCH = { ...process.env, GIT_NO_LAZY_FETCH: '1' };
+
 function read(name) {
   const path = `${SOURCE}/${name}`;
   if (existsSync(join(root, path))) return readFileSync(join(root, path));
-  return execFileSync('git', ['cat-file', 'blob', `HEAD:${path}`], { cwd: root, maxBuffer: MOST_BYTES });
+  try {
+    return execFileSync('git', ['cat-file', 'blob', `HEAD:${path}`], { cwd: root, maxBuffer: MOST_BYTES, env: NO_FETCH, stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch {
+    throw new Error(`${path}: the tree does not hold it and the clone does not hold it at HEAD. Nothing is fetched here (GIT_NO_LAZY_FETCH): check the folder out, or fetch the file by its name, and run again.`);
+  }
 }
 function* each(elements) {
   for (const el of elements) { yield el; if (el.children) yield* each(el.children); }
