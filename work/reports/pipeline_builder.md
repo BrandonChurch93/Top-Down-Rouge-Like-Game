@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 3:50 AM MT: T51 HAND-IN: DV71 to DV74 over the landed main 06f459f6, ONE sha 3a1bf3650820c20f0a34add9ac33b3f648632b0f; src/data/MANIFEST.json MOVES
+
+By the lead's landing mail of T50 (3:29 AM MT: main = 06f459f606e86668a4520d2e1f8d8023a53359e4; "ONE sha DV71 to DV74 over the landed main"; hand-ins by 4:45 AM) and his ruling of 3:31 AM MT, mailed 3:36 AM ("NO OWNER RUNS THE WHOLE npm test BEFORE HANDING IN, AND A WHOLE RUN ALREADY BEGUN FOR IT IS STOPPED NOW"). This block is a child of the handed-in sha and changes this file alone.
+
+The sha: 3a1bf3650820c20f0a34add9ac33b3f648632b0f, a merge of main 06f459f6 into DV74 5d013fd1, the trailer once, pushed 3:33 AM MT. Data set 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57 (main's is dda77d72...).
+
+How the merge was made (MEASURED): while I waited for the landing I had begun a whole run on my union with trial/t50b 9bf279aa in the working tree (detached, an uncommitted merge; tree 86afc0b9). When the landing mail came the run stood in the tree, so the merge with main was made without touching the tree: `git merge-tree --write-tree` (tree f65cb4c8b3b352377ee3b59b19a73079c04d5d74) and `git commit-tree` with the two parents. By `git diff-tree`: that tree differs from the run's tree in work/PICKS.md alone (the lead's, written anew at the landing; no test reads it), and from main's tree only in pipeline/, src/data/, tests/data/, this report and kit/addenda/037, 038 and README.md (the lead's own files, from lead/addenda-038 7f9f5434; they are not on main). After the run was stopped the branch was checked out at the merge and measured there.
+
+ADDENDA at this merge: main ends at 036; no new file: none.
+
+MEASURED on the checked-out merge, alone, niced, 3:39:26 to 3:49:07 AM MT:
+- `npm run data`: 0 settings differ; node tests 220 passed, 0 failed. data:check 0; plan-values 0; touch-wordings 0; tsc 0; build 0 (ended 3:43:43 AM).
+- The list (tests/data, tests/tools, tests/world/bodies, tests/engine-math.test.ts, tests/no-clock.test.ts), 3:40:25 to 3:43:08 AM: 162 files, 160 passed, 2 red; 2,152 tests: 2,096 passed, 2 failed, 54 skipped.
+- Red 1: tests/data/word-overrides.test.ts l.138, twelve layouts src/ui/layouts/land_view/level_locked_* show `{level}` unfilled. By the lead's order (2:41 AM MT) the row and the binder ride one round; the cure is the change of src/ui/binders/land_view.ts (the apps' builder, mailed 2:44 and 3:34 AM MT).
+- Red 2: tests/world/bodies/painter.test.ts l.398, "lord_gate_key_every_s is named by src/data now: move it to LINES_IN_DATA". The bodies' builder's own alarm; his move of nine names cures it (he has the sha, 3:34 AM MT); one round or none (the lead, 3:02 AM MT).
+- The reds of the data set's move, three files run alone 3:43:43 to 3:49:07 AM: tests/bots/table-data.test.ts (1 of 2: bots/out/LA1.1.md names dda77d72...), tests/capture/players-ride.test.ts (19 of 22: `ReplayDataSetError` on the rides of replays/ and judged/, and the tests that stand on one), tests/ui/ride-list.test.ts (4 of 20, the same refusal). The cure is the owners': the riders' table and the stored rides are made anew on the cut (row O1370).
+- Free disk 6.1 GB of 25.
+
+NOT MEASURED: the whole npm test. The one begun at 3:15:13 AM on the union with trial/t50b was stopped at 3:38:33 AM by the ruling and is thrown away: 57 files had ended, four of them red, the four named above (word-overrides, table-data, ride-list, players-ride). 35 test files name replays/ or judged/ (by rg); which others are red on this data set is not measured. hostcheck was not run.
+
+STATED, of my own probes before the landing: the same list on the union with trial/t50b, 3:11:24 to 3:13:53 AM MT, gave the same two reds and the same counts; `npm run data` there gave the same data set.
+
+PICKS: 10 marked rows: the last nine of pipeline/settings.prose.tsv (the lords' six, the crows' three), one of pipeline/WORDS-OVERRIDES.tsv.
+
+NOT DONE: addendum 022's row (ruled NO until its trial); the line to the mapper on a fixed view's blanks (after T51, by the lead's order).
+
 ## Dec 6, 2026, 3:09 AM MT: DV74, LOCAL, a child of DV73: the three counts of the key poses of the Crow Sweep's flock, as settings; src/data/MANIFEST.json MOVES
 
 By the lead's mail of 3:02 AM MT ("The three of the crows (crow_sweep_tell_keys, _strike_keys, _recovery_keys): your pick stands, a row of their own after this one, the same way"). The bodies' builder was told first; his word of 3:05 AM MT (STATED): yes to the three names as they read, his values agree (5, 3, 3; game-plan/ENEMIES-behaviours.md l.119). Not pushed. Not a hand-in: it rides with DV71, DV72 and DV73 as ONE sha after the lead's landing mail of T50.
