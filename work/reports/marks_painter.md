@@ -4,6 +4,69 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 64: THE LIVE PART AGAINST A TELL AT ITS LAST STEP, ON THE PALEST AND THE DARKEST FLOOR, A HAND SHEET FOR EACH WINDOW (Dec 6, 2026; written 11:53 AM MT, clock read)
+
+Branch `agent/world-marks-vane`, over MARKS 63 25065972 (handed, taken for T53 at 11:42 AM; not merged into).
+A sheet and its tool; no file of the game, no test changed. The lead's ruling of 11:42 AM MT on MARKS 62's
+question: "YES, your pick: the fill of the live part is judged against the tell of a lane at the LAST step
+of the tell, where the tell stands fullest and nearest the fill; the two must tell apart there at 100
+percent on the palest and the darkest floor, upright phone and computer." My next row, named by me (no
+other row given; the BUILT sheet still waits the wirings): that measure, hand-set, now.
+
+- THE SHEETS (dev/apart-sheet.py, new; the stills by dev/chevron-still.mjs `--lanes charge` and
+  dev/sweep-still.mjs `--set look --cards F1 --only filled-100,strike-50`, lands LA5 and LA2, windows wide
+  and phoneUpright; drawn in software, SwiftShader, browser 159.0.8154.6; the palest and the darkest floor
+  are those MEASURED for the sheets under ice, LA5 and LA2): at the game's own size, nothing made larger, on
+  each floor: a Cut-in's lane at its tell's last step | the same lane live | F1 Boreal Sweep's fan at its
+  tell's last step | its strike half run.
+  assets-src/marks/proof/"Dusk Knight - live part against a tell at its last step, palest and darkest floor,
+  computer - 2670x1812.png" (423,709 B) and "... upright phone - 2028x2834.png" (464,410 B). Looked at by
+  me, both, whole.
+- MEASURED by the script before each sheet was written: every picture of a sheet differs from every other
+  (rows.py, refuse_equal); the lane's pair differs in 36,122 px on the computer and 52,490 on the upright
+  phone (each floor); the cone's pair in 274,858 and 338,539 px (computer, LA5 and LA2) and 377,897 and
+  491,107 (upright phone).
+- THE FIGURES, STATED (the tool's read of the drawn pictures; no test holds them; the same to the tenth in
+  both windows). Light is of 255; "colour" is how far two middle colours stand apart by CIE76 (the distance
+  in L*a*b*; about 2.3 is the least a trained eye tells on flat fields side by side):
+  LA5, the palest (bare floor 168.7): a lane's tell at its last step 143.9, the lane live 121.9: 22.0 of
+  light, 17.4 of colour. The fan at its tell's last step where the beam will lie 143.9; the live beam's fill
+  121.9: 22.0 and 17.4 from the fan's tell, from the lane's tell and from the fan's wash beside it alike;
+  its pale line 180.3.
+  LA2, the darkest (bare floor 73.5): a lane's tell 81.6, live 79.5: 2.1 of light, 15.1 of colour. The live
+  beam's fill 79.5: 2.1 and 15.1 from the fan's tell, the lane's tell and the wash alike; its line 180.3.
+  SO: the live part's fill stands exactly as far from the fan's wash as a live lane's from its own tell at
+  its last step (the bound's "no less than": equal, the same layers); on the darkest floor the two are
+  told apart by redness and by the line, NOT by light (2.1 of 255). This corrects MARKS 62, which set a
+  lane's tell "fill" at 124.0 on land 5: that was the swept fill of a tell half run on another lay, not the
+  wash a tell stands at on its last step here (143.9).
+- DO THE TWO TELL APART AT THE GAME'S SIZE, by my look at both sheets: YES on both floors and in both
+  windows, the lane and the cone: the tell wears a dark outline and (the lane) chevrons, the live part a
+  pale outline and a redder, deeper fill. Not settled by me: the lead's look.
+- A fresh eye would fault, by kit/FAULTS.md: (1) ONE THING READS AS ANOTHER: at the tell's last step the
+  swept edge is a bright pale-rose bar in a dark outline, by far the strongest thing on the screen; a tick
+  later the bar that HURTS is a dull deeper rose with a thin pale line, the weaker of the two: the warning
+  outshouts the strike (the bound's "the part that hurts now is the strongest thing in the mark" is met
+  inside the strike's own picture only against the wash, not against the picture a tick before); (2) on
+  the palest floor the live beam's fill and the fan's wash are both dull rose and the thin line carries
+  the difference (flat); (3) on both, the fan's dark outline is still the heaviest stroke of the strike;
+  (4) the lord's dark cloud hides the near end of both bars (parts pass through each other: the mark under
+  a body, as ruled, said only).
+- QUESTION to the lead (fault 1), my pick: leave it for the BUILT sheet's look, no build now (the edge's
+  bright fill is the tell's look he took as working at 10:16 AM; the live part wears a live lane's look as
+  he ordered). The way if he wants the strike the stronger: the live part's fill laid at the edge's own
+  pale strength under the lane's pale line, red first.
+- MENDS OF MARKS 63's WORDS (below): it says "FOUR HANDED SHAS" and lists five: FIVE; the free disk after
+  the stills were thrown away was 1.5 GB MEASURED, not 1.4.
+- MEASURED on the final tree, each alone, nothing beside it: my list (tests/world/marks, standins,
+  outside-rides, tests/sim/contract, the scene's aura file, no-clock, engine-math) 11:50:08 to 11:51:54 AM:
+  151 files, 2,639 passed, 6 failed, 0 skipped (the six named: sweep-beam-wired 4, ring-fence-wired 2);
+  tsc 0 (11:52:06).
+- NOT RUN: the whole npm test; the build; a real GPU (UNKNOWN); the iPad and the wide phone; a ride of the
+  rules (hand-set stills alone). NOT DONE: the BUILT sheet; A6's head on these two floors; the lane at
+  Text or Marks settings other than the page's own.
+- Free disk 1.5 GB. Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,703 working minutes at 11:53 AM MT.
+
 ## MARKS 63: T53 HAND-IN OVER THE LANDED MAIN 7e5612b0, AND THE CURE OF A RED OF MINE IN tests/no-clock.test.ts (Dec 6, 2026; written 11:23 AM MT, clock read)
 
 Branch `agent/world-marks-vane`. The lead's landing notice of 11:16 AM MT (round T52 on main 7e5612b0);
