@@ -111,6 +111,24 @@ export function wordInk(text: string, sizePx: number, weight: number): WordInk |
   return { left: a[0] * sizePx, right: b[1] * sizePx, caps: face.caps * sizePx };
 }
 
+/** How high the capitals and figures of the face stand over the baseline at a size and weight, in px; null where the table has no such weight. */
+export function capsOf(sizePx: number, weight: number): number | null {
+  const face = FACES[String(weight)];
+  return face === undefined ? null : face.caps * sizePx;
+}
+
+/**
+ * The row a word's canvas is put on so that the middle of its capitals' height stands at the middle of its
+ * room, up and down (the lead's ruling of Dec 5, 2026, 11:52 PM MT, on Brandon's word of 9:31 PM: "the composer
+ * marks every one-line word that stands in the middle of its box and the painter sets it by its ink (the
+ * strip's inkPlace, the capitals' height)"). `caps`: the capitals' height, in px of the canvas; `baseline`: the
+ * row of the canvas its letters stand on; `fit`: the scale the canvas is drawn at. A whole pixel, as the canvas
+ * draws its letters on whole rows: the ink's middle is within half a pixel of the room's.
+ */
+export function inkRow(room: Rect, caps: number, baseline: number, fit: number): number {
+  return Math.round(room.y + room.height / HALF - (Math.round(baseline) - caps / HALF) * fit);
+}
+
 /**
  * Where a word's canvas is put so that the middle of its ink stands at the middle of its room, both ways.
  * `letters`: the width of the word's letters in the canvas (its advance, with no room after the last letter);
@@ -119,6 +137,5 @@ export function wordInk(text: string, sizePx: number, weight: number): WordInk |
  */
 export function inkPlace(room: Rect, of: WordInk, letters: number, baseline: number, fit: number): { x: number; y: number } {
   const x = room.x + room.width / HALF - ((of.left + letters - of.right) / HALF) * fit;
-  const y = room.y + room.height / HALF - (Math.round(baseline) - of.caps / HALF) * fit;
-  return { x: Math.round(x), y: Math.round(y) };
+  return { x: Math.round(x), y: inkRow(room, of.caps, baseline, fit) };
 }
