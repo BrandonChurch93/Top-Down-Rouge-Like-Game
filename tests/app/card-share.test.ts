@@ -25,8 +25,8 @@
 import '../ui/fit/limit-loop';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { rankCards, relics, settingNumber, weapons } from '../../src/data/index';
-import { fallbackCard } from '../../src/sim/cards/hand';
-import { cardTold } from '../../src/sim/cards/told';
+import { fallbackCard, itemCard, place } from '../../src/sim/cards/hand';
+import { cardTold, copyOf } from '../../src/sim/cards/told';
 import type { CardTold } from '../../src/sim/cards/told';
 import type { HandCard, State } from '../../src/sim/contract/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
@@ -54,6 +54,8 @@ const MOMENTS = ['hand_standard', 'hand_pick_hold', 'hand_pick_banish', 'hand_to
 const SUPPLIES_MOMENT = 'hand_fallback_only';
 /** The whole of a line's size. */
 const WHOLE = 1;
+/** The hands of a fresh save the lead asked of (his mail of Dec 5, 2026, 7:07 PM MT: "the first three hands"): a count of hands, not a value of the game. */
+const HANDS = 3;
 /** A share judged with the foot rule risen as far as it may. */
 const RISEN = true;
 /** The time each of the walks below may take, in ms: each lays every card in every place of every moment, and the first rides the real loop to its hand. */
@@ -159,6 +161,56 @@ describe('where a card\'s lines are set smaller, they are set at the largest sha
       expect(found.length, found.slice(0, MOMENTS.length).join('\n')).toBe(0);
     }, WALK_MS);
   }
+
+  // The lead's question of 7:07 PM MT, printed: on the upright phone at the first Text size, is any card the
+  // rules can deal in the first hands of a fresh save still set smaller, and which. The builds are the ride's
+  // own at its first hand and every build a pick or two of any item leaves (the rules' own `place`; legality
+  // is not asked, so the cards walked are at the least those the rules can deal); each card is the rules' own
+  // against its build (`itemCard`) with the rules' own telling (`cardTold`).
+  it('printed: the cards of the first hands of a fresh save that are still set smaller on the upright phone at the first Text size', () => {
+    const family = FAMILIES.find((name) => /upright/.test(name))!;
+    const scale = textScales()[0]!;
+    const items = [...Object.keys(weapons), ...relics.order];
+    const picksBefore = HANDS - WHOLE;
+    let builds: State[] = [copyOf(state)];
+    const dealt = new Map<string, { card: HandCard; told: CardTold }>();
+    const known = new Set<string>();
+    for (let picks = 0; picks <= picksBefore; picks++) {
+      const next: State[] = [];
+      for (const build of builds) {
+        for (const id of items) {
+          const card = itemCard(build, id, false, false);
+          if (card.rank > settingNumber('rank_cap')) continue;
+          const told = cardTold(build, card);
+          dealt.set(`${id} rank ${card.rank}${told.mount === null ? '' : ` with the mount's stage ${told.mount.stage}`}`, { card, told });
+          if (picks === picksBefore) continue;
+          const after = copyOf(build);
+          place(after, id);
+          const key = JSON.stringify([after.build.weapons, after.build.relics].map((row) => row.map((slot) => [slot.item, slot.rank]).sort()));
+          if (!known.has(key)) { known.add(key); next.push(after); }
+        }
+      }
+      builds = next;
+    }
+    expect(dealt.size).toBeGreaterThan(items.length);
+    const overlay = state.run.overlay;
+    if (overlay === null || overlay.kind !== 'hand') throw new Error('The overlay is not a hand.');
+    const still: string[] = [];
+    for (const [what, { card, told }] of dealt) {
+      let least = WHOLE;
+      let where = '';
+      for (const moment of MOMENTS) {
+        const file = layoutFile('level_up', moment, family, scale);
+        overlay.cards = [card, card, card];
+        const copy = { ...file, elements: structuredClone(file.elements) };
+        door.handFits!(copy.elements, { screen: 'level_up', state, ui, file: copy }, () => told).forEach((fit, place) => {
+          if (fit.share < least) { least = fit.share; where = `place ${place + WHOLE}`; }
+        });
+      }
+      if (least < WHOLE) still.push(`${what} (${least.toFixed(3)}, ${where})`);
+    }
+    console.log(`card-share: ${family} at ${scale}, the first ${HANDS} hands of a fresh save: ${dealt.size} cards the rules can deal (an item, its rank, what its pick tells); ${still.length} still set smaller${still.length === 0 ? '' : `: ${still.join('; ')}`}`);
+  }, WALK_MS);
 
   afterAll(() => {
     for (const [where, t] of Object.entries(smaller)) {
