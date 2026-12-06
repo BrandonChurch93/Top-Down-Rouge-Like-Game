@@ -465,6 +465,10 @@
         "original": "original/redraw/badge.iron.png",
         "sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a"
       },
+      "face_inset": [
+        5,
+        5
+      ],
       "trimmed": {
         "from": [
           1151,
@@ -527,6 +531,10 @@
         29
       ],
       "status": "not judged",
+      "face_inset": [
+        9,
+        11
+      ],
       "from": "assets-src/ui-kit/original/redraw/badge.gold.png",
       "hold": "run"
     },
@@ -565,6 +573,10 @@
         "original": "original/redraw/badge.iron.png",
         "sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a"
       },
+      "face_inset": [
+        5,
+        5
+      ],
       "trimmed": {
         "from": [
           1151,
@@ -752,6 +764,10 @@
         14
       ],
       "status": "not judged",
+      "face_inset": [
+        14,
+        14
+      ],
       "from": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
       "asked_by": [
         "main_menu",
@@ -979,6 +995,10 @@
         29
       ],
       "status": "not approved",
+      "face_inset": [
+        20,
+        14
+      ],
       "words_tall": 2,
       "rim": "kit/bar.escape.track.rim.png",
       "well_under": "kit/bar.escape.track.well.under.png",
@@ -1484,6 +1504,10 @@
         36
       ],
       "face_air": 0.25,
+      "face_inset": [
+        39,
+        37
+      ],
       "from": "assets-src/ui-kit/original/redraw/button.gold.normal.png",
       "asked_by": [
         "chest",
@@ -1641,6 +1665,10 @@
         19
       ],
       "face_air": 0.25,
+      "face_inset": [
+        29,
+        30
+      ],
       "from": "assets-src/ui-kit/original/redraw/button.iron.normal.png",
       "asked_by": [
         "victory",
@@ -1752,6 +1780,10 @@
         17
       ],
       "status": "not judged",
+      "face_inset": [
+        19,
+        19
+      ],
       "from": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
       "states": {
         "gold": "button.small.gold",
@@ -1840,6 +1872,10 @@
         17
       ],
       "status": "not judged",
+      "face_inset": [
+        19,
+        19
+      ],
       "from": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
       "asked_by": [
         "level_up"
@@ -1876,6 +1912,10 @@
         19
       ],
       "face_air": 0.25,
+      "face_inset": [
+        29,
+        30
+      ],
       "from": "assets-src/ui-kit/original/redraw/button.iron.normal.png",
       "copy_of": "button.iron",
       "asked_by": [
@@ -2443,6 +2483,10 @@
         24
       ],
       "status": "not judged",
+      "face_inset": [
+        28,
+        29
+      ],
       "from": "assets-src/ui-kit/original/redraw/chip.unselected.png",
       "states": {
         "selected": "chip.selected",
@@ -2478,6 +2522,10 @@
         25
       ],
       "status": "not judged",
+      "face_inset": [
+        30,
+        29
+      ],
       "from": "assets-src/ui-kit/original/redraw/chip.selected.png",
       "hold": "menus"
     },
@@ -2504,6 +2552,10 @@
         24
       ],
       "status": "not judged",
+      "face_inset": [
+        28,
+        29
+      ],
       "from": "assets-src/ui-kit/original/redraw/chip.unselected.png",
       "hold": "menus"
     },
@@ -2886,6 +2938,10 @@
         34,
         1237,
         171
+      ],
+      "face_inset": [
+        34,
+        35
       ],
       "from": "assets-src/ui-kit/original/redraw/header.plate.plate.png",
       "asked_by": [
@@ -4838,6 +4894,10 @@
         10
       ],
       "status": "passed",
+      "face_inset": [
+        22,
+        21
+      ],
       "trimmed": {
         "from": [
           924,
@@ -5121,14 +5181,14 @@
     "panel.frame": {
       "file": "kit/panel.frame.webp",
       "size": [
-        1384,
-        882
+        752,
+        701
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1384,
-        "h": 882
+        "w": 752,
+        "h": 701
       },
       "kind": "frame",
       "slice": {
@@ -5142,8 +5202,8 @@
       "floor_inset_pt": 10.5,
       "inner_shadow_pt": 31.5,
       "run": [
-        1144,
-        693
+        512,
+        512
       ],
       "status": "fault",
       "band_pt": [
@@ -5171,6 +5231,7 @@
           "layout": "abandon_confirm/abandon_and_ride_upright_phone",
           "how": "composed"
         },
+        "short": 512,
         "before": {
           "slice": {
             "left": 124,
@@ -5189,7 +5250,7 @@
             721
           ]
         },
-        "says": "made of 1439 x 917 px at 1384 x 882: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1439 x 917 px at 752 x 701: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 512 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/panel.frame.frame.webp",
       "asked_by": [
@@ -5598,6 +5659,10 @@
         37
       ],
       "status": "not judged",
+      "face_inset": [
+        13,
+        13
+      ],
       "from": "assets-src/ui-kit/original/redraw/pill.dark.pill.png",
       "asked_by": [
         "level_up",
@@ -5630,6 +5695,10 @@
         9
       ],
       "status": "not judged",
+      "face_inset": [
+        10,
+        10
+      ],
       "caps_record": [
         44,
         165
@@ -5667,6 +5736,10 @@
         20
       ],
       "status": "not judged",
+      "face_inset": [
+        22,
+        21
+      ],
       "caps_record": [
         98,
         367
@@ -5702,6 +5775,10 @@
         67
       ],
       "status": "not judged",
+      "face_inset": [
+        22,
+        21
+      ],
       "from": "assets-src/ui-kit/original/redraw/pill.dark.riveted.png",
       "asked_by": [
         "chest",
@@ -5733,6 +5810,10 @@
         4
       ],
       "status": "not judged",
+      "face_inset": [
+        9,
+        8
+      ],
       "from": "assets-src/ui-kit/original/redraw/pill.pale.pill.png",
       "asked_by": [
         "level_up"
@@ -6014,6 +6095,10 @@
         69
       ],
       "status": "not judged",
+      "face_inset": [
+        39,
+        38
+      ],
       "trimmed": {
         "from": [
           1809,
@@ -6094,6 +6179,10 @@
         25,
         75,
         28
+      ],
+      "face_inset": [
+        42,
+        41
       ],
       "from": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
       "asked_by": [],
@@ -6202,6 +6291,10 @@
         15
       ],
       "face_point": 18,
+      "face_inset": [
+        21,
+        18
+      ],
       "trimmed": {
         "from": [
           1017,
@@ -6289,6 +6382,10 @@
         6
       ],
       "status": "not judged",
+      "face_inset": [
+        6,
+        9
+      ],
       "from": "assets-src/ui-kit/original/redraw/plate.note.plate.png",
       "asked_by": [
         "chest"
@@ -6438,6 +6535,10 @@
         22
       ],
       "status": "passed",
+      "face_inset": [
+        37,
+        38
+      ],
       "narrowed": {
         "from": [
           2078,
@@ -6479,6 +6580,10 @@
         48
       ],
       "status": "not judged",
+      "face_inset": [
+        18,
+        16
+      ],
       "from": "assets-src/ui-kit/original/redraw/plate.wallet.plate.png",
       "asked_by": [
         "abandon_confirm",
@@ -7088,6 +7193,10 @@
         48
       ],
       "status": "not judged",
+      "face_inset": [
+        18,
+        18
+      ],
       "from": "assets-src/ui-kit/original/redraw/section.pill.pill.png",
       "asked_by": [
         "hud",
@@ -7125,6 +7234,10 @@
         22,
         97,
         24
+      ],
+      "face_inset": [
+        38,
+        39
       ],
       "narrowed": {
         "from": [
@@ -7236,6 +7349,10 @@
         97,
         24
       ],
+      "face_inset": [
+        38,
+        39
+      ],
       "narrowed": {
         "from": [
           2078,
@@ -7271,6 +7388,43 @@
         "says": "made of 2048 x 214 px at 1896 x 198: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
+      "hold": "run"
+    },
+    "section.strip.iron.tall": {
+      "file": "kit/section.strip.iron.tall.webp",
+      "size": [
+        1896,
+        230
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1896,
+        "h": 230
+      },
+      "kind": "plate",
+      "caps": [
+        153,
+        153
+      ],
+      "status": "not approved",
+      "bound": "KIT 71. THE TALL CHEST RIBBON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:17 AM MT: \"EVERY CHEST RIBBON IS TOO LOW FOR A NAME WITH A TAIL ... THE FACE GROWS, THE WORD DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both sides in the four windows at Text 100 and 150\"; his word of 10:42 AM MT: \"Q1 THE TALL CHEST RIBBON WHOLE: YES, build it now, the kept ribbon staying until the third helper has wired every place ... lay the rows un-mirrored from another stretch of the same ribbon ... no wiring before I have looked. Q2 the name section.strip.iron.tall, a working picture NOT APPROVED, bound like plate.boss_name.tall: YES\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the kept ribbon as the kit ships it (`trim/section.strip.iron.webp`, 1896 x 198, the trimmed copy of its `take` here, the kit's own picture under original/, which stays as it came) made 32 rows higher by assets-src/ui-kit/tall/ribbon.py (run by tall/make.py): every px is one px of the kept ribbon moved whole rows down and whole columns along, the pieces joined along the cut on which they differ least; the head and the foot are the kept ribbon's own where they stood, both studs stand with their shade as far from the middle row as they stood, and the rows laid in are the field of another stretch of the same ribbon; its caps are the kept ribbon's (held by the make). No layout names it and no code lays it yet: the kept ribbon stays in every place until the third screens helper has wired it, and nothing is wired before the lead has looked (his word above). It is to be laid in the place of `section.strip.iron` at the kept ribbon's own scale (its box as high as the kept ribbon's box times 230 over 198), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`).",
+      "take": "original/section.strip.iron.webp",
+      "face": [
+        97,
+        22,
+        97,
+        24
+      ],
+      "face_inset": [
+        38,
+        37
+      ],
+      "from": "assets-src/ui-kit/original/section.strip.iron.webp",
+      "asked_by": [],
+      "awaited_by": [
+        "chest"
+      ],
       "hold": "run"
     },
     "slot": {
@@ -7407,6 +7561,10 @@
         12
       ],
       "status": "passed",
+      "face_inset": [
+        23,
+        19
+      ],
       "narrowed": {
         "from": [
           2080,
@@ -7471,6 +7629,10 @@
         6
       ],
       "status": "not judged",
+      "face_inset": [
+        8,
+        8
+      ],
       "from": "assets-src/ui-kit/original/redraw/strip.parchment.strip.png",
       "asked_by": [
         "chest"
@@ -7507,6 +7669,10 @@
         29
       ],
       "face_air": 0.25,
+      "face_inset": [
+        29,
+        30
+      ],
       "trimmed": {
         "from": [
           671,
@@ -7588,6 +7754,10 @@
         29
       ],
       "face_air": 0.25,
+      "face_inset": [
+        29,
+        30
+      ],
       "trimmed": {
         "from": [
           677,
@@ -7646,6 +7816,10 @@
         29
       ],
       "face_air": 0.25,
+      "face_inset": [
+        29,
+        30
+      ],
       "trimmed": {
         "from": [
           671,
@@ -7697,6 +7871,10 @@
         26
       ],
       "status": "not judged",
+      "face_inset": [
+        11,
+        11
+      ],
       "from": "assets-src/ui-kit/original/redraw/tag.new.tag.png",
       "asked_by": [
         "abandon_confirm",
