@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { DANGER_MARK_KINDS, NEUTRAL_MARK_KINDS, shapeBox } from '../../../src/sim/index';
 import type { AnyShape, Hazard, State } from '../../../src/sim/index';
 import { bossFixture } from './helpers';
-import { WHOLE_TURN, extentOf, holds, outBy, shown, warningMark, wayOut, windowUnderStrip, zoomToHold } from './marks-window';
+import { WHOLE_TURN, extentOf, gapTo, holds, outBy, partIn, shown, warningMark, wayOut, windowUnderStrip, zoomToHold } from './marks-window';
 
 const CLOSE = 9;
 const near = (got: { left: number; right: number; top: number; bottom: number }, want: [number, number, number, number]): void => {
@@ -180,6 +180,94 @@ describe('a point in a shape, and the nearest clear ground', () => {
     const round = wayOut({ kind: 'circle', x: 0, y: 0, r: 3 }, 0, 0)!;
     expect(round.d).toBeGreaterThan(3);
     expect(round.d).toBeLessThan(3 + 1 / 10);
+  });
+});
+
+describe('whether any part of a shape lies in a window, and how far a point lies from a shape', () => {
+  // A made-up ground: one of each shape of the contract, a sector under and over a quarter turn each way, and a whole one.
+  const shapes: AnyShape[] = [
+    { kind: 'circle', x: 1, y: -1, r: 2 },
+    { kind: 'ring', x: 0, y: 0, rInner: 4, rOuter: 5 },
+    { kind: 'capsule', x0: -4, y0: -3, x1: 5, y1: 2, r: 0.5 },
+    shapeBox(-5, 4, 4, -3, 0.4),
+    { kind: 'sector', x: -1, y: 1, rInner: 1, rOuter: 5, dir: 0.3, halfAngle: 0.5 },
+    { kind: 'sector', x: 0, y: 0, rInner: 2, rOuter: 4.5, dir: 2, halfAngle: 2.4 },
+    { kind: 'sector', x: 0, y: 0, rInner: 3, rOuter: 4, dir: 0, halfAngle: Math.PI },
+  ];
+  // A small window slid over the ground, and a lattice of points in it that holds its four sides.
+  const W = 2;
+  const H = 1.5;
+  const CELLS = 10;
+  const SLIDE = 0.7;
+  const REACH = 8;
+  const lattice = (win: { left: number; right: number; top: number; bottom: number }): [number, number][] => {
+    const out: [number, number][] = [];
+    for (let i = 0; i <= CELLS; i++) for (let k = 0; k <= CELLS; k++) out.push([win.left + (i * W) / CELLS, win.top + (k * H) / CELLS]);
+    return out;
+  };
+  // No point of the window is further from a point of the lattice than half a cell's corner to corner.
+  const CELL = Math.hypot(W / CELLS, H / CELLS) / (1 + 1);
+
+  it('a point of the shape in the window says a part is in; a part said in has a point of the window within a cell of the shape', () => {
+    let saidIn = 0;
+    let saidOut = 0;
+    for (const s of shapes) {
+      for (let x = -REACH; x <= REACH; x += SLIDE) {
+        for (let y = -REACH; y <= REACH; y += SLIDE) {
+          const win = { left: x, right: x + W, top: y, bottom: y + H };
+          const points = lattice(win);
+          const said = partIn(s, win);
+          if (points.some(([px, py]) => holds(s, px, py))) expect(said, `${s.kind} at ${x.toFixed(1)}, ${y.toFixed(1)}`).toBe(true);
+          if (said) {
+            saidIn += 1;
+            expect(Math.min(...points.map(([px, py]) => gapTo(s, px, py))), `${s.kind} at ${x.toFixed(1)}, ${y.toFixed(1)}`).toBeLessThanOrEqual(CELL + 1 / 10 ** CLOSE);
+          } else saidOut += 1;
+        }
+      }
+    }
+    // Both answers were given, many times each.
+    expect(saidIn).toBeGreaterThan(shapes.length);
+    expect(saidOut).toBeGreaterThan(shapes.length);
+  });
+
+  it('a lane askew past a window\'s corner has no part in it, though its upright rectangle has; a window in a ring\'s hole holds no part of the ring', () => {
+    const lane = shapeBox(0, 0, 10, 10, 0.5);
+    const corner = { left: 6, right: 9, top: 0, bottom: 3 };
+    expect(outBy(extentOf(lane), { left: -1, right: 11, top: -1, bottom: 11 })).toBe(0);
+    expect(shown(extentOf(lane), corner).share).toBeGreaterThan(0);
+    expect(partIn(lane, corner)).toBe(false);
+    expect(partIn({ kind: 'capsule', x0: 0, y0: 0, x1: 10, y1: 10, r: 0.5 }, corner)).toBe(false);
+    expect(partIn(lane, { left: 4, right: 9, top: 0, bottom: 5 })).toBe(true);
+    const ring: AnyShape = { kind: 'ring', x: 0, y: 0, rInner: 4, rOuter: 5 };
+    expect(partIn(ring, { left: -1, right: 1, top: -1, bottom: 1 })).toBe(false);
+    expect(partIn(ring, { left: -1, right: 4, top: -1, bottom: 1 })).toBe(true);
+    expect(partIn(ring, { left: 6, right: 8, top: -1, bottom: 1 })).toBe(false);
+    // A sector's arc through a window none of whose corners it holds and neither of whose straight sides it meets.
+    const fan: AnyShape = { kind: 'sector', x: 0, y: 0, rInner: 0, rOuter: 5, dir: 0, halfAngle: 1 };
+    expect(partIn(fan, { left: 4.5, right: 7, top: -0.5, bottom: 0.5 })).toBe(true);
+    expect(partIn(fan, { left: 5.5, right: 7, top: -0.5, bottom: 0.5 })).toBe(false);
+  });
+
+  it('how far a point lies from a shape: nothing where the shape holds it, else to its nearest rim', () => {
+    expect(gapTo({ kind: 'circle', x: 0, y: 0, r: 2 }, 5, 0)).toBeCloseTo(3, CLOSE);
+    expect(gapTo({ kind: 'circle', x: 0, y: 0, r: 2 }, 1, 1)).toBe(0);
+    expect(gapTo({ kind: 'ring', x: 0, y: 0, rInner: 4, rOuter: 5 }, 1, 0)).toBeCloseTo(3, CLOSE);
+    expect(gapTo({ kind: 'ring', x: 0, y: 0, rInner: 4, rOuter: 5 }, 0, 7)).toBeCloseTo(2, CLOSE);
+    expect(gapTo({ kind: 'capsule', x0: 0, y0: 0, x1: 6, y1: 0, r: 1 }, 3, 4)).toBeCloseTo(3, CLOSE);
+    expect(gapTo({ kind: 'capsule', x0: 0, y0: 0, x1: 6, y1: 0, r: 1 }, 9, 4)).toBeCloseTo(4, CLOSE);
+    // A box from (0, 0) to (8, 0), a half width of 1: beside it, beyond its end, off its corner.
+    expect(gapTo(shapeBox(0, 0, 8, 0, 1), 4, 3)).toBeCloseTo(2, CLOSE);
+    expect(gapTo(shapeBox(0, 0, 8, 0, 1), 10, 0)).toBeCloseTo(2, CLOSE);
+    expect(gapTo(shapeBox(0, 0, 8, 0, 1), 11, 5)).toBeCloseTo(5, CLOSE);
+    // A sector to the right, a quarter turn wide in all: beyond its arc, in its hole, and beside a straight side.
+    const fan: AnyShape = { kind: 'sector', x: 0, y: 0, rInner: 1, rOuter: 5, dir: 0, halfAngle: Math.PI / 4 };
+    expect(gapTo(fan, 7, 0)).toBeCloseTo(2, CLOSE);
+    expect(gapTo(fan, 0.25, 0)).toBeCloseTo(0.75, CLOSE);
+    expect(gapTo(fan, 0, 3)).toBeCloseTo(3 * Math.SQRT1_2, CLOSE);
+    expect(gapTo(fan, -3, 0)).toBeCloseTo(Math.hypot(-3 - Math.SQRT1_2, Math.SQRT1_2), CLOSE);
+    for (const s of shapes) {
+      for (let x = -REACH; x <= REACH; x += SLIDE) for (let y = -REACH; y <= REACH; y += SLIDE) expect(gapTo(s, x, y) === 0, `${s.kind} at ${x.toFixed(1)}, ${y.toFixed(1)}`).toBe(holds(s, x, y));
+    }
   });
 });
 

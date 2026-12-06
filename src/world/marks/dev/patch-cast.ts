@@ -18,6 +18,7 @@
 import type { WorldItem, WorldPainter } from '../../../contracts/world';
 import type { State } from '../../../sim/contract/index';
 import { PATCH } from '../numbers';
+import { patchWord } from '../paint';
 import { overOwnMark } from './own-mark';
 
 /** A disc of the cast, as the scene's builder said yes to it: the card's, not grown. */
@@ -27,7 +28,7 @@ let cast: Disc[] | null = null;
 let built: WorldPainter | null = null;
 
 const overMark: WorldPainter = (it, sink) => {
-  if (cast === null || cast.length < 2 || it.mark !== PATCH.word || it.form !== 'live') { built!(it, sink); return; }
+  if (cast === null || cast.length < 2 || !patchWord(it.mark) || it.form !== 'live') { built!(it, sink); return; }
   built!({ ...it, cast } as WorldItem, sink);
 };
 

@@ -1,0 +1,196 @@
+// THE BOOT LIST: the list the boot mark's fill is measured by, made at the build and typed into the built
+// index.html (the lead's rulings of Dec 6, 2026, 5:18 and 6:26 AM MT: "the count is not typed; the page takes
+// it from its own list"; "each file's size from the list made at the build; fill = bytes come / bytes of the
+// list", "above 0 from the first file"). src/app/boot-mark.ts reads it (`listOf`) and fills the mark by it;
+// tests/page/boot-mark.test.ts holds both by the build of a small made page (the lead's YES of 7:05 AM: the
+// test makes no whole build); the real tree's list is held by tests/page/boot-mark-check.mjs on the built tree.
+//
+// What the list holds, and no number of it is typed:
+//   page    the bytes of the built index.html itself, the list in it (the first file: it has come when its
+//           mark is drawn, so the fill begins at its share);
+//   first   each file the entry's own lines load, by the bundle's own graph and in its order (a file after the
+//           files it imports): the entry's chunk with every chunk it imports, then the same of each chunk the
+//           entry asks for later (`import()` in src/app/main.ts: the game, the save, the capture's calls);
+//           and the face of the words;
+//   beyond  the bytes the build foresees beyond those files before the first screen stands (below).
+// What it does NOT hold: the files a screen asks for when it is laid (its layout, its pictures of the kit).
+// Which they are is the window's family, the Text size and the save, known when the game's code has come.
+// The page counts each of them when it has come.
+//
+// THE BYTES FORESEEN BEYOND THE LIST (the lead's rulings of Dec 6, 2026, 6:58 and 7:05 AM MT: the fill "may NOT
+// stand full while files still come"; "the held share fills BY BYTES, the bytes foreseen from the kit's
+// register"). PICK, taken by the lead at 7:05 AM: the pictures of the kit's rows that the first screen asks
+// (`asked_by` holds its name), each file once, by the window whose rows weigh most (`window`: a row of another
+// window is never loaded). The first screen's name is typed here once (`FIRST`; src/app/core.ts l.374, the
+// screen the page begins at): a name, no number. A foresight, not the list: MEASURED Dec 6, 2026, 7:02 AM MT
+// in the wide window, 1,227,631 bytes foreseen against 1,366,261 that came beyond the list (the Title's own
+// pictures are others than the rows say, and its layouts and the engine's late scripts are in no register).
+// The apps builder's made list of the first screen's files by family (the lead's row D) replaces it when it stands.
+//
+// PICK (src/ui/paint.ts l.420 to l.430: the kit takes the words' face with any first screen's pictures and
+// the screen waits for it; the ruling names "the list made at the build" and not each file of it): the face
+// is in the list, by the kit's own register (public/assets/ui/kit/register.json, `fonts.display.file`, an
+// address under the kit's folder, src/ui/kit-register.ts l.224 `PACK`). To undo: `faceOf` and its one call.
+//
+// The plugin runs at the build alone (`apply: 'build'`): the dev server's page carries the word empty and its
+// fill is left alone (no share is claimed that is not known).
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+/** The mark's word that carries the list (src/app/boot-mark.ts `BOOT_LIST`). */
+export const LIST_WORD = 'data-list';
+/** The kit's folder under the page's, and its register in it (src/ui/kit-register.ts `PACK`, `REGISTER`). */
+const KIT = 'assets/ui/';
+const REGISTER = 'kit/register.json';
+/** The screen the page begins at (src/app/core.ts l.374), as the register's rows name who asks for them. */
+export const FIRST = 'title';
+/** The built page. */
+const PAGE = 'index.html';
+
+/** The bytes of a file of the bundle by its own text (a made-up bundle's; the build's files are weighed as written). */
+function codeBytes(file) {
+  if (file.type === 'chunk') return Buffer.byteLength(file.code);
+  return typeof file.source === 'string' ? Buffer.byteLength(file.source) : file.source.length;
+}
+
+/**
+ * The files the entry's own lines load, each with its bytes: the entry's chunk and every chunk it imports,
+ * then each chunk the entry asks for later with every chunk that one imports. A file stands after the files
+ * it imports (the order the browser runs them in), and once.
+ * @param {{ fileName: string, imports: string[], dynamicImports: string[] }} entry the page's entry chunk
+ * @param {Record<string, { type: string, fileName: string, code?: string, source?: string | Uint8Array, imports?: string[] }>} bundle
+ * @param {(file: { type: string, fileName: string, code?: string, source?: string | Uint8Array }) => number} [bytesOf] a file's bytes; the plugin weighs the written file
+ * @returns {Record<string, number>}
+ */
+export function firstOf(entry, bundle, bytesOf = codeBytes) {
+  /** @type {Record<string, number>} */
+  const first = {};
+  const seen = new Set();
+  const walk = (name, from) => {
+    if (seen.has(name)) return;
+    seen.add(name);
+    const file = bundle[name];
+    if (file === undefined) throw new Error(`boot-list: ${from} imports ${name}, which is no file of the bundle`);
+    for (const i of file.imports ?? []) walk(i, name);
+    first[name] = bytesOf(file);
+  };
+  seen.add(entry.fileName);
+  for (const i of entry.imports) walk(i, entry.fileName);
+  first[entry.fileName] = bytesOf(bundle[entry.fileName] ?? { type: 'chunk', ...entry });
+  for (const later of entry.dynamicImports) walk(later, entry.fileName);
+  return first;
+}
+
+/**
+ * The face of the words as the kit's register names it: its address from the page's folder and its bytes.
+ * @param {string} publicDir the folder the build copies whole beside the page
+ * @returns {Record<string, number>}
+ */
+export function faceOf(publicDir) {
+  const register = join(publicDir, KIT, REGISTER);
+  if (!existsSync(register)) throw new Error(`boot-list: the kit's register is not at ${register}`);
+  const file = JSON.parse(readFileSync(register, 'utf8'))?.fonts?.display?.file;
+  if (typeof file !== 'string' || file === '') throw new Error(`boot-list: ${register} names no face (fonts.display.file)`);
+  const at = join(publicDir, KIT, file);
+  if (!existsSync(at)) throw new Error(`boot-list: the face ${KIT}${file} of the kit's register is not in ${publicDir}`);
+  return { [`${KIT}${file}`]: statSync(at).size };
+}
+
+/**
+ * The bytes foreseen beyond the list: the pictures of the register's rows that the first screen asks, each
+ * file once, for the window whose rows weigh most.
+ * @param {string} publicDir the folder the build copies whole beside the page
+ * @returns {number}
+ */
+export function beyondOf(publicDir) {
+  const register = join(publicDir, KIT, REGISTER);
+  if (!existsSync(register)) throw new Error(`boot-list: the kit's register is not at ${register}`);
+  const rows = Object.values(JSON.parse(readFileSync(register, 'utf8'))?.parts ?? {}).filter((row) => Array.isArray(row?.asked_by) && row.asked_by.includes(FIRST) && typeof row.file === 'string');
+  if (rows.length === 0) throw new Error(`boot-list: no row of ${register} is asked by the screen "${FIRST}"; the bytes beyond the list cannot be foreseen`);
+  const windowsOf = (row) => (row.window === undefined ? [] : [row.window].flat());
+  /** Every window a row names; one window of no name where none names any. */
+  const windows = [...new Set(rows.flatMap(windowsOf))];
+  const weigh = (window) => {
+    const files = new Set(rows.filter((row) => row.window === undefined || windowsOf(row).includes(window)).map((row) => row.file));
+    let bytes = 0;
+    for (const file of files) {
+      const at = join(publicDir, KIT, file);
+      if (!existsSync(at)) throw new Error(`boot-list: the picture ${KIT}${file} of the kit's register is not in ${publicDir}`);
+      bytes += statSync(at).size;
+    }
+    return bytes;
+  };
+  return Math.max(...(windows.length === 0 ? [null] : windows).map(weigh));
+}
+
+/**
+ * The share of the whole the page itself is, as src/app/boot-mark.ts `watchBoot` says it and its fill writes it:
+ * the whole is the page, the list, the bytes foreseen, and the standing itself (as many bytes as the page's own).
+ */
+const widthOf = (page, first, beyond) => `${Math.min(1, page / (page + Object.values(first).reduce((n, b) => n + b, 0) + beyond + page)) * 100}%`;
+
+/**
+ * The page with the list typed into its mark and the fill begun at the page's own share. The page's bytes
+ * are the made page's: the list is typed, the page weighed, and typed again until the bytes it says are its own.
+ * @param {string} html the page as the build has it
+ * @param {Record<string, number>} first
+ * @param {number} beyond the bytes foreseen beyond the list
+ * @returns {string}
+ */
+export function listInto(html, first, beyond) {
+  const word = ` ${LIST_WORD}=""`;
+  const mark = /<div id="boot"[^>]*>/.exec(html)?.[0];
+  if (mark === undefined || mark.split(word).length !== 2) throw new Error(`boot-list: the page holds no mark with the word${word} once`);
+  if (Object.keys(first).length === 0) throw new Error('boot-list: the list names no file');
+  if (!Number.isFinite(beyond) || beyond < 0) throw new Error('boot-list: the bytes foreseen beyond the list are no bytes');
+  const fill = '<i></i>';
+  const from = html.indexOf(mark);
+  if (html.indexOf(fill, from) === -1) throw new Error('boot-list: the mark holds no fill');
+  /** The page that says `page` bytes of itself, with so many spaces after its list (the watch reads the list past them). */
+  const typed = (page, spaces = 0) => {
+    const list = JSON.stringify({ page, first, beyond }).replaceAll('&', '&amp;').replaceAll("'", '&#39;') + ' '.repeat(spaces);
+    const head = html.slice(0, from) + mark.replace(word, ` ${LIST_WORD}='${list}'`);
+    return head + html.slice(from + mark.length).replace(fill, `<i style="width:${widthOf(page, first, beyond)}"></i>`);
+  };
+  let page = Buffer.byteLength(html);
+  for (let tries = 0; tries < 8; tries += 1) {
+    const made = typed(page);
+    const bytes = Buffer.byteLength(made);
+    if (bytes === page) return made;
+    page = bytes;
+  }
+  // THE BYTES CHASE EACH OTHER (found Dec 6, 2026, 8:46 AM MT; a build stopped here): the fill's width is made of
+  // the page's bytes and has as many letters as its number has digits, so a page of N bytes may say a width that
+  // makes it N + 1 bytes and one of N + 1 a width that makes it N. Then the page is made to say a few bytes more
+  // than it would hold, and spaces after the list fill it to the bytes it says: the first such page is taken.
+  for (let more = 0; more < 64; more += 1) {
+    const bare = Buffer.byteLength(typed(page + more));
+    if (bare <= page + more) return typed(page + more, page + more - bare);
+  }
+  throw new Error('boot-list: the page\'s own bytes did not settle');
+}
+
+/**
+ * Vite's plugin: at the build, the list into the built index.html.
+ * When every file is written (`writeBundle`), not before: MEASURED Dec 6, 2026, 6:57 AM MT, three scripts of the
+ * first list (the entry, the game's, the engine's) are not yet at their last bytes when the page is made
+ * (`transformIndexHtml`): the bundler types the lists of what each `import()` brings after it. So each file
+ * is weighed where it lies, and the page is typed again in its place.
+ */
+export function bootList() {
+  let publicDir = '';
+  return {
+    name: 'boot-list',
+    apply: 'build',
+    configResolved(config) { publicDir = config.publicDir; },
+    writeBundle(options, bundle) {
+      const dir = options.dir;
+      const entries = Object.values(bundle).filter((file) => file.type === 'chunk' && file.isEntry);
+      if (dir === undefined || entries.length !== 1) throw new Error(`boot-list: the build has ${entries.length} entries${dir === undefined ? ' and no folder' : ''}; the list is made for one page`);
+      const page = join(dir, PAGE);
+      if (!existsSync(page)) throw new Error(`boot-list: the build wrote no ${PAGE} into ${dir}`);
+      const first = firstOf(entries[0], bundle, (file) => statSync(join(dir, file.fileName)).size);
+      writeFileSync(page, listInto(readFileSync(page, 'utf8'), { ...first, ...faceOf(publicDir) }, beyondOf(publicDir)));
+    },
+  };
+}

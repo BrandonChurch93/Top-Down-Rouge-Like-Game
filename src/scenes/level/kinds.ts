@@ -984,6 +984,27 @@ export function shortShowTicks(): number {
 }
 
 /**
+ * THE RUNE STONES' TWO LINES (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, in the scene's order by
+ * the lead's mail of 3:15 AM MT):
+ * (A) "On the rules' event `weaponFired` whose weapon is `rune_stones` and beat `bounce` ...: one item `ring`
+ *     of a new look `stoneBounce` at e.pos for the scene's spark life, with the stone's new way as `angle`
+ *     if at hand."
+ * (B) "For a weapon's shape with `flight` whose shape is a circle: ... `angle` = atan2(dy, dx) and `size2` =
+ *     the step's length in L (0 = not told)."
+ * PICKS: (1) the look is NOT one of RING_LOOKS (the effects' own list is held equal to that one by
+ * tests/world/effects/rings.test.ts, and a word added on one side alone turns it red): it is a look of its
+ * own on the kind `ring`, as RING_GOING and RING_COMING are; a painter is named for it by
+ * ('ring', RING_STONE_BOUNCE). To undo: the word into RING_LOOK_WORDS on the day the effects' list has it.
+ * (2) The stone's new way is NOT at hand: the event carries a place and no way (src/sim/contract/events.ts,
+ * weaponFired), and the scene does not guess which of the stones in flight bounced; `angle` is 0. A need of
+ * the contract, listed in the report. (3) It is listed among the scene's own marks, where every ring that
+ * is no take's is (over the knight). (4) Its size is the scene's loose length, a spark's.
+ */
+export const RUNE_STONES_LOOK = 'rune_stones';
+export const RUNE_STONES_BOUNCE = 'bounce' satisfies WeaponBeat;
+export const RING_STONE_BOUNCE = 'stoneBounce';
+
+/**
  * WHEN A SMALL HEALTH BAR IS LIFTED OVER A RAISED POSE, AND HOW (the lead's ruling of Dec 6, 2026, 4:21 AM MT,
  * on the clip of the Ironclad Captain's strike: "a lift that lasts a tenth of a second is a twitch at the
  * very instant the eye should be on the weapon; the tip over the bar for six frames is no fault. So: (a) NO
