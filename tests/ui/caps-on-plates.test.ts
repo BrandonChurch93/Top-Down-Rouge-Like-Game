@@ -26,6 +26,9 @@ import type { LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
 import { composed, holds, ready, type Word } from './warning-walk';
 
+/** The painter's own placing of a word's line (src/ui/paint.ts), loaded after the browser's name is made (`ready`). */
+let paint: typeof import('../../src/ui/paint');
+
 /** The limit of each test here, its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT): every carried file is read and composed. */
 const CAPS_MS = 240_000;
 /** How many faults a red test shows of all it found. */
@@ -41,6 +44,7 @@ const CLEAR_PX = 2;
 const WHOLE_PX = 1;
 /** The faint row the canvas draws under an outline's last (a letter's edge is soft): a reader counts it as ink. */
 const SOFT_PX = 1;
+const LINE = ink as unknown as { rise: number; fall: number };
 const FACES = (ink as unknown as { weights: Record<string, { caps: number; tails: Record<string, number> } | undefined> }).weights;
 const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: [number, number, number, number]; flat?: [number, number] } | undefined> }).parts;
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
@@ -90,11 +94,13 @@ const short = new Map<string, number>();
 const farthest = new Map<string, number>();
 let tails = 0;
 /** A marked word alone on its plate, as its row is judged: its baseline's row after its lift; of a word with a tail, the rows clear under it, and how far its capitals stand under the face's top and its tail over the foot. */
-interface InRow { told: string; part: string; base: number; lift: number; tail: { clear: number; over: number; below: number } | null }
+interface InRow { told: string; part: string; base: number; /** The baseline's row on the line main draws the word on (the painter's `lineBox` and `wordPlace`, the face's rise and fall). */ main: number; lift: number; tail: { clear: number; over: number; below: number } | null }
 const rowsOf = new Map<string, InRow[]>();
 /** The rows of two words or more, counted; and those whose baselines are not one row. */
 let evenRows = 0;
 const uneven: string[] = [];
+/** The words short of 2 clear rows under their tail that stand lower than main draws them. */
+const lower: string[] = [];
 /** The files the sixth reader named for it (his ninth table: the names of a chest's cards, the chips of a hand), by their own names; and those of them a row was judged in. */
 const NAMED = ['chest/chest_summary_no_redraw_computer.json', 'chest/chest_summary_no_redraw_ipad.json', 'chest/chest_overflow_computer.json', 'chest/chest_overflow_ipad.json', 'level_up/hand_standard_computer.json', 'level_up/hand_standard_ipad.json'];
 const named = new Set<string>();
@@ -106,6 +112,7 @@ let files = 0;
 
 beforeAll(async () => {
   await ready();
+  paint = await import('../../src/ui/paint');
   for (const screen of readdirSync(LAYOUTS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {
     const dir = new URL(`${screen}/`, LAYOUTS);
     for (const name of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
@@ -152,7 +159,11 @@ beforeAll(async () => {
         const key = `${screen}/${name} ${[plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ')}`;
         const row = rowsOf.get(key) ?? [];
         rowsOf.set(key, row);
-        const word: InRow = { told, part: plate.piece.part, base, lift, tail: null };
+        // MAIN'S LINE: the word's one line in the middle of its box, its baseline on a whole point, as the painter places a word that is not marked.
+        const unit = item.unit ?? 1;
+        const line = item.sizePx * Math.max(item.lineHeight, 1);
+        const main = paint.wordPlace(item.rect, 'center', 'middle', 0, paint.lineBox(line, 1, { ascent: 0, content: line }, { rise: (LINE.rise * item.sizePx) / unit, fall: (LINE.fall * item.sizePx) / unit, unit }), fit).y;
+        const word: InRow = { told, part: plate.piece.part, base, main, lift, tail: null };
         row.push(word);
         const edge = laid.kind === 'slices' || laid.kind === 'whole' ? EDGES[laid.part] : undefined;
         const deep = [...item.text].map((ch) => face.tails[ch]).filter((d): d is number => d !== undefined);
@@ -187,11 +198,13 @@ beforeAll(async () => {
         const middled = Math.abs(nearest.tail.over - nearest.tail.below) <= WHOLE_PX + HAIR;
         for (const w of tailed) {
           if (w.tail.clear >= CLEAR_PX) continue;
-          if (middled) short.set(w.part, (short.get(w.part) ?? 0) + 1);
+          // NOTHING WORSE THAN MAIN: a tail short of its 2 rows hangs no lower than on main's line.
+          if (w.base > w.main + HAIR) lower.push(`${w.told} on ${w.part}: ${w.tail.clear} clear rows under its tail, its baseline at y ${w.base}, on main's line at y ${w.main}`);
+          if (middled || nearest.base <= nearest.main + HAIR) short.set(w.part, (short.get(w.part) ?? 0) + 1);
           else low.push(`${w.told} on ${w.part}: ${w.tail.clear} clear rows under its tail (lift ${w.lift}; the capitals ${w.tail.over.toFixed(1)} px under the face's top, the tail ${w.tail.below.toFixed(1)} px over its foot)`);
         }
         if (nearest.lift > 0 && nearest.tail.clear > CLEAR_PX) high.push(`${nearest.told} on ${nearest.part}: lifted ${nearest.lift} px, ${nearest.tail.clear} clear rows under its tail`);
-        if (nearest.lift > 0 && nearest.tail.over < nearest.tail.below - WHOLE_PX - HAIR) high.push(`${nearest.told} on ${nearest.part}: lifted ${nearest.lift} px past the middle: the capitals ${nearest.tail.over.toFixed(1)} px under the face's top, the tail ${nearest.tail.below.toFixed(1)} px over its foot`);
+        if (nearest.lift > 0 && nearest.tail.over < nearest.tail.below - WHOLE_PX - HAIR && nearest.base < nearest.main - HAIR) high.push(`${nearest.told} on ${nearest.part}: lifted ${nearest.lift} px past the middle and past main's line (y ${nearest.main}): the capitals ${nearest.tail.over.toFixed(1)} px under the face's top, the tail ${nearest.tail.below.toFixed(1)} px over its foot`);
       }
       rowsOf.clear();
     }
@@ -236,6 +249,10 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect(evenRows).toBeGreaterThan(shapes.size);
     expect([...named].sort()).toEqual([...NAMED].sort());
     expect(told(uneven)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('NOTHING WORSE THAN MAIN on a plate too low for its letters: a tail short of its 2 clear rows hangs no lower than on the line main draws the word on', () => {
+    expect(told(lower)).toEqual(told([]));
   }, CAPS_MS);
 
   it('a word with no letter and no figure (a dash) is not marked: it has no capital to stand by, and keeps the file\'s own line', () => {
