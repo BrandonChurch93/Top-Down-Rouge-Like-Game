@@ -2,6 +2,56 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T52 CUT: THE WALL WITH MAIN fe55e8f6 MERGED (Dec 6, 2026, 8:05 AM MT)
+
+The lead's mails of 7:39 AM and 7:49 AM MT. Branch agent/helper-wall = ce53c9b6 (the wall, the section below) +
+the merge of origin main fe55e8f662cc799016622cd89effe24964f967b4 (T51 landed) = 0edf5f73, + this report.
+Merged, never rebased; no conflict.
+
+- MEASURED: the merge touched no file of mine. `git rev-parse ce53c9b6:<f> 0edf5f73:<f>` gives one blob each
+  for src/sim/weapons/rune_stones.ts (d082802c), and `git diff --stat ce53c9b6 0edf5f73 --
+  src/sim/weapons/rune_stones.ts tests/sim/weapons/rune_stones_box.test.ts tests/sim/weapons/made_loop.ts
+  work/reports/weapons_helper.md` prints nothing. Main's own rune_stones.ts is the T51 hand-in's
+  (fe55e8f6 and 024496d9: one blob, 6000a01f): the wall is the whole of the file's difference from main.
+- MEASURED: against main, the head moves three files and no other (`git diff --stat fe55e8f6 0edf5f73`):
+  src/sim/weapons/rune_stones.ts, tests/sim/weapons/rune_stones_box.test.ts, work/reports/weapons_helper.md.
+  src/data/MANIFEST.json does not move.
+- MEASURED: the trailer stands once on each of the five commits over main
+  (`git log --format=%B fe55e8f6..0edf5f73 | rg -c "Co-authored-by: Perplexity"` = 5).
+
+MEASURED on 0edf5f73 (the head but for this file), alone on the machine, two cores:
+- `npx tsc --noEmit -p .` at 7:47 AM: exit 0, no line.
+- `npx vitest run tests/sim/weapons/rune_stones_box.test.ts tests/sim/weapons/rune_stones.test.ts` at
+  field_zoom_start 0.75 (the data's): 233 of 233; and with 1.00 laid over the data's start (undone after,
+  `git status` clean): 233 of 233. 7:47:15 to 7:47:51 AM.
+- `nice npx vitest run tests/sim/weapons` at 0.75, 7:47:56 to 8:03:21 AM: 93 files, 2,948 tests, 2,947
+  passed, 0 failed, 1 skipped (tests/sim/weapons/blight_curse.real.test.ts, its OWED case, skipped by its
+  own word, not mine).
+- `nice npm run build`, 8:03:29 to 8:03:56 AM: exit 0.
+- The same four on the head that holds this file: in the "T52 CUT" mail, since a file cannot hold the
+  measure of its own commit.
+- NOT RUN: the whole npm test (the lead's rule of 3:31 AM), the weapons folder at 1.00 on the merge (it
+  was run at 1.00 on no wall head; the two files of the stone were), judged --check, any page, any stored ride.
+- A KNOWN RED: none in what was run.
+
+WHAT MOVES AT THE JOIN:
+- STATED: a ride's hash moves where a Rune Stone reaches a map wall's inner face: every stored or judged
+  ride that carries Rune Stones on a land with walls (state.field.bounds set). UNKNOWN which by name: I ran
+  none. A ride on the Open Field does not move by this rev (no bounds, the three-edge box is the two-edge
+  box of T51; held by the 82 cases from before the wall, MEASURED green above).
+- LANDS TOGETHER WITH: nothing. It reads state.field.bounds, which is on main (the rider and field
+  builder's yes of 4:49 AM). The weapons builder's head for T52 has ce53c9b6 merged beneath his change of
+  two beats in rune_stones.ts (my yes of 7:47 AM: the way of a turn in weaponFired); his must not land
+  without this, and holds it.
+- FILES OUTSIDE MY FOLDERS: none. rune_stones.ts and its box test are the row's own, in the weapons folders.
+
+STILL OWED OF MY PART, most needed first:
+- The ring: a ring's wall turns no stone (the lead's ruling of 5:29 AM stands); the probe's figures below are
+  STATED, no test holds them.
+- A gate of a walled land is not read: a stone turns at a gate's place as at the wall beside it (kept as
+  built, the lead's word of 6:06 AM).
+- O1048 and the other rows of the owed list that wait on another's hand: unchanged.
+
 ## THE WALL, FOR T52: A RUNE STONE TURNS AT A MAP WALL'S INNER FACE; and what a turning ring would add (Dec 6, 2026, 6:00 AM MT)
 
 Branch agent/helper-wall = the T51 hand-in 024496d9 (main 06f459f6 + the box) + the report commit fde5ffdf +
