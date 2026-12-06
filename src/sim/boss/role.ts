@@ -307,27 +307,32 @@ export function spend(state: State, id: number): void {
 }
 
 /**
- * T49, a role's call in the contract's word (src/sim/contract/types.ts, BossFight.entryMarks; card S3,
+ * T49, a call in the contract's word (src/sim/contract/types.ts, BossFight.entryMarks; card S3,
  * game-plan/ENEMIES-bosses.md l.453 "Edge markers show where the helpers will enter", and the Warlord's W1,
  * l.490): the role calls this on the tick its call's tell starts, with the marks its bag keeps, the tick
  * and the tick the tell ends. The key's marks are a list and points of its own, in the bag's order, the
  * order the helpers take them; a role's call has no strike of its own (the helpers step in as the tell
- * ends), so the marks' end is the tell's. No marks: no key ("never empty").
+ * ends), so the marks' end is the tell's: `endAt` is left out. The beats call it for a beat that tells its
+ * helpers' marks (beat.ts, Beat.helpers.marks, keepTold), whose helpers come at its strike's end: `endAt`
+ * is that tick. No marks: no key ("never empty").
  * The frame writes a giant's call and takes every fight's key off at the fight's end (index.ts, keepMarks,
- * clearMade); a role's is the role's own to write and to take off (`keepEntryMarks`).
- * PICK (types.ts, BossFight.entryMarks: "written ... on the tick the call's tell starts"; l.107 "through the
- * ring wall or on an entry mark" lets helpers come with no mark): helpers that come with no tell of their
- * own write no key, there is no tick to write it on. Those are the Bombardier's, "called at the start of
- * each loop in through the ring wall" (l.362; bombardier.ts, loopStart), and a signature's beat that brings
- * helpers at its strike's end (Beat.helpers; skylord-la5.ts, the breath in place of S3, which lays one
- * danger mark, the cone, and no entry mark). Undo: call this where such a tell begins, with its points.
+ * clearMade); a role's is the role's own to write and to take off (`keepEntryMarks`), and while the role's
+ * phase is 'beat' the key is the beats' to keep.
+ * The lead's ruling of Dec 6, 2026, 2:19 AM MT: "a helper that enters during a fight enters on a mark that
+ * was told through the beat's tell, unless the land's card says by name that it does not": a signature's
+ * beat that brings helpers asks the beats' word.
+ * PICK (the ruling speaks of a beat; l.362 "called at the start of each loop in through the ring wall" gives
+ * the Bombardier's helpers no beat and no tell of their own; l.107 "through the ring wall or on an entry
+ * mark"): the Bombardier's helpers write no key, there is no tick of a tell to write it on (bombardier.ts,
+ * loopStart). Asked of the lead Dec 6, 2026, 2:23 AM MT. Undo: a tell of their own before each loop's
+ * start, and this word on its first tick.
  */
-export function tellEntryMarks(fight: BossFight, marks: readonly Vec[], from: Tick, liveAt: Tick): void {
+export function tellEntryMarks(fight: BossFight, marks: readonly Vec[], from: Tick, liveAt: Tick, endAt: Tick = liveAt): void {
   if (marks.length === 0) {
     delete fight.entryMarks;
     return;
   }
-  fight.entryMarks = { marks: marks.map((p) => ({ x: p.x + 0, y: p.y + 0 })), from, liveAt, endAt: liveAt };
+  fight.entryMarks = { marks: marks.map((p) => ({ x: p.x + 0, y: p.y + 0 })), from, liveAt, endAt: endAt < liveAt ? liveAt : endAt };
 }
 
 /**
@@ -337,6 +342,8 @@ export function tellEntryMarks(fight: BossFight, marks: readonly Vec[], from: Ti
  * helpers step in ("A role's call ... loses it on the tick its helpers step in": the state of the tick
  * `endAt` is the first without it, entryMarksStray of state.ts asked with the tick), and at once where the
  * tell was broken off (a stagger, a beat, a stand); while the tell runs the key keeps the tell's end.
+ * Not called while the role's phase is 'beat': the key is then the beats' own (beat.ts, keepTold), which
+ * take a call's off where a beat or a stand is laid.
  */
 export function keepEntryMarks(fight: BossFight, telling: boolean, liveAt: Tick, tick: Tick): void {
   const told = fight.entryMarks;

@@ -891,6 +891,11 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       startDrop(state, ctx, fight, body);
       return true;
     },
+    entryPoints(_state, _ctx, fight, _body, count) {
+      // A beat that tells its helpers' marks (Beat.helpers.marks): as the Rookery Call lays its own, evenly
+      // round the ring wall from the way it faces on the beat's first tick (the pick at startCall).
+      return entryMarks(fight, skylordOwn(fight).aim, count);
+    },
     helpers(state, ctx, fight, _body, behaviour, count, at) {
       const own = skylordOwn(fight);
       let live = 0;
@@ -1619,8 +1624,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         act(state, ctx, fight, body);
       });
       // T49: last on every tick, a held one too: the key of a Rookery Call stands while the bag says its tell
-      // is under way, and is gone on the tick the tell ends or is broken off (role.ts, keepEntryMarks).
-      keepEntryMarks(fight, own.phase === 'tell' && own.attack === 'call', own.until, tick);
+      // is under way, and is gone on the tick the tell ends or is broken off (role.ts, keepEntryMarks). In a
+      // beat or a stand the key is the beats' own: a beat that tells its helpers' marks (beat.ts, keepTold).
+      if (own.phase !== 'beat') keepEntryMarks(fight, own.phase === 'tell' && own.attack === 'call', own.until, tick);
     },
 
     /**
