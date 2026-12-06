@@ -7,7 +7,7 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
-## THE RECORD OF THE TWELVE FOR main bb9f84f1 (T49's landing), sent to the gates builder and the lead 8:56 PM MT; written Dec 5, 2026, 8:57 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+## THE RECORD OF THE TWELVE FOR main bb9f84f1 (T49's landing), sent to the gates builder and the lead 8:56 PM MT; written Dec 5, 2026, 8:56 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 Order: the gates builder's ask of 7:38 PM and the lead's row of the same minute (by 1:00 AM; after the stick round's checks).
 
