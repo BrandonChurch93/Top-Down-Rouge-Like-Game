@@ -190,6 +190,10 @@ export class WorldBoot {
   private asks = 0;
   /** The renderer's call that lays a sheet on the card (`card`); none in Node and in a test. */
   private toCard: ToCard | null = null;
+  /** The level a ride began on (`begin`): its land may go to the card. A land asked for at a press (`ask`) is none until its ride begins. */
+  private ridden: string | null = null;
+  /** The land that stands was sent to the card (`lay`): once a load. */
+  private laid = false;
 
   /**
    * Boot: the one install, once. `looks`: the bodies a level can show, handed to the door at each `begin`
@@ -215,11 +219,25 @@ export class WorldBoot {
    * (`WorldDoor.sheets`) when the door has answered and before its own promise settles: the page waits for
    * that promise before the scene shows and before the rules step, so the wait holds the sending. Nothing is
    * sent on a door without the word, and nothing where no call was given (Node, a test).
+   * A LAND ASKED FOR AT A PRESS IS SENT WHEN THE MENUS ARE LET GO (`lay`; the lead's YES of Dec 6, 2026, 5:52
+   * AM MT, finding (1) of the stand-in red: by R119 the press asks the land while the menu stands, and a land
+   * sent at the door's answer was on the card with the menus' pictures until the ride began; row O619: the
+   * ledger's peak is the base and the HEAVIER of the menus and a land, never both). So `ask` sends nothing,
+   * and the land goes to the card when its ride begins (`begin`) and, where the kit was told the ride with its
+   * list, when the kit has answered that telling (`holds`): the menus' pictures are let go then. The page
+   * waits for both before the scene shows and before the rules step (`entering`), so the wait still holds the
+   * sending. A ride begun by no press is sent as before: at the door's answer, or at the kit's where it is later.
    */
   card(send: ToCard): void {
     this.toCard = send;
-    // A land that answered before the page had its renderer is sent now.
-    if (this.entered && this.level !== null) this.send(this.level);
+    // A land that was due on the card before the page had its renderer is sent now.
+    if (this.laid && this.level !== null) this.send(this.level);
+  }
+  /** The land that stands goes to the card, once a load: when it has answered, its ride has begun and the kit has answered the ride's telling. */
+  private lay(): void {
+    if (this.laid || this.level === null || !this.entered || this.ridden !== this.level || this.listing !== null) return;
+    this.laid = true;
+    this.send(this.level);
   }
   /** Every sheet the door names for the level, in the door's order; a sheet that cannot be sent goes to the card at its first drawing, as before. */
   private send(level: string): void {
@@ -253,17 +271,26 @@ export class WorldBoot {
    * before first. The promise answers when the scene may be shown: true painted, false on stand-ins.
    */
   begin(level: string): Promise<boolean> {
+    this.ridden = level;
+    const mine = this.enter(level);
+    // A land asked for at the press that has answered already goes to the card now, or when the kit has answered (`lay`).
+    this.lay();
+    return mine;
+  }
+  /** The door is asked for a level's land, by a ride that begins (`begin`) or by a press (`ask`); the same level again asks nothing. */
+  private enter(level: string): Promise<boolean> {
     if (this.level === level && this.waiting !== null) return this.waiting;
     if (this.level !== null) this.door.leave(this.level);
     this.level = level;
     this.stands = false;
+    this.laid = false;
     const mine: Promise<boolean> = this.door.enter(level, this.looks(level)).then((painted) => {
       // An answer that comes after the level was left, or after another began, is no answer for what shows.
       if (this.waiting !== mine) return false;
       this.stands = painted;
       this.entered = true;
-      // What stands is sent to the card before this answers (`card`): the shared pack's sheets too where the land's do not stand.
-      this.send(level);
+      // What stands is sent to the card before this answers where its ride has begun (`lay`): the shared pack's sheets too where the land's do not stand.
+      this.lay();
       return painted;
     });
     this.entered = false;
@@ -294,10 +321,10 @@ export class WorldBoot {
     const refused = (): boolean => (this.door.missing?.(level).length ?? 0) > 0;
     this.asks += 1;
     try {
-      await this.begin(level);
+      await this.enter(level);
       if (!refused()) return true;
       this.drop();
-      await this.begin(level);
+      await this.enter(level);
       if (!refused()) return true;
       this.drop();
       return false;
@@ -320,6 +347,8 @@ export class WorldBoot {
     this.stands = false;
     this.entered = false;
     this.toldAhead = false;
+    this.ridden = null;
+    this.laid = false;
   }
 
   /** The level whose land is entered or asked for; null between levels. */
@@ -409,14 +438,17 @@ export class WorldBoot {
     const told = kit.hold?.(word, word === 'run' ? asked : undefined);
     this.coming = null;
     this.listing = null;
-    if (told === undefined) return null;
+    // No telling is waited for: a land that waited for the one before goes to the card (`lay`).
+    if (told === undefined) { if (word === 'run') this.lay(); return null; }
     const settled: Promise<void> = told.catch(() => undefined).then(() => {
       if (this.coming === settled) this.coming = null;
       if (this.listing === settled) this.listing = null;
+      // The kit has answered the ride's telling: the menus are let go, and a land that waited for it goes to the card (`lay`).
+      this.lay();
     });
     if (word !== 'run') { this.coming = settled; return settled; }
     // The ride's list: waited for where the ride begins (from the menus) or its list is new; told and gone on with otherwise.
-    if (list === null || (from === 'over' && !fresh)) return null;
+    if (list === null || (from === 'over' && !fresh)) { this.lay(); return null; }
     this.listing = settled;
     return settled;
   }
