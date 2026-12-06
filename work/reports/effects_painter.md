@@ -1,5 +1,28 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 2:36 AM MT: PYRE NOVA, THE SECOND SHEET'S FAULT 3 CURED WITHOUT A TAKE (two sheets; NOT a hand-in)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 2:27 AM MT: "YOUR PICK STANDS: (d) as shown goes on, fault 3 next with no take, then Rune Stones' sheet. ... No hand-in before a look of mine at the sheets; I say so by mail."
+
+- WHAT MOVED (commit 6d13bb642a8ae99b04fd213327b9062b9ef4951c, pushed): `assets-src/fx-trail/cut_front.py` FEATHER 16 (the picture's two ends rise by a half cosine over 16 of 255 columns; `pieces/front.png`, `pieces/front.json` featherColumns); `src/world/effects/pyre.ts` PICKS `feather: 16 / 255` (held to front.json by the test), `heights: [0.94, 0.85, 1, 0.89]` in turn round the ring in place of `narrow`, `tall` 1.6 to 1.7 (the highest chord is the whole of `tall`, so that no chord is squeezed past the pick; the lowest still reaches the outer edge, held by the test); a chord's paint and its light are laid 1 / (1 - feather) longer, so the halves of two ends meet on the joint.
+- RED FIRST: 4 of 17 red before the painter moved, then green; 5 mutations by hand, all caught (heights by i % 2; the light without the feather's length; the pick of the feather off the piece's; the paint without the feather's length; a lowest height of 0.8).
+- MEASURED 2:29 AM MT on that tree: quick list (`nice npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`) 30 files, 491 passed, 0 failed, 3 expected fails; tsc clean. No whole run.
+- THE FRAME'S SIZE DID NOT MOVE (MEASURED by pipeline/art/pack.mjs readPart and buildPart: wL 1.5, hL 0.941176, anchor 0.5, 0.8875; the painted bounds of front.png are columns 0 to 254 and rows 28 to 187, as on 57f1e578): the sheets builder's dry figures of 2:20 AM stand.
+- THE SHEETS, by `assets-src/fx-pyre/sheet_joints.py`, numbers in `assets-src/fx-pyre/proof/pyre-joints-measures.json`:
+  - `assets-src/fx-pyre/proof/Dusk Knight - Pyre Nova the joints of the ring, the ends feathered and four heights beside the build of cure d, computer at the closer view - main 054cb0ea - 2074x4999.png` (2,845,715 B, sha256 46be125e91810f2ac9dbc523f34dfc08cb2dccec004e31cbfb52c31ae3f34436)
+  - the same name with `upright phone` `- 1938x5401.jpg` (2,817,183 B, sha256 b674e5f2ca30bebb2d48fcc159a192e8a03f0e3af18d1b28497b8d02e452f2d7)
+  - Stills: `out/work/pyreb_<w|p>_e` with twins `_ebare` of the same ride, tick and pack; the second sheet's build from `pyreb_<w|p>_d` with its own twins.
+- MEASURED by the script before the sheets were written: every still differs from its twin (the least by 12,893 px); the two builds differ pixel for pixel at every step shown. RADIAL EDGES on the band that hits (the ring unrolled round its middle; the paint's step along the ring as a mean over the band's radii, of 765; a place counts over 30), the second sheet's build then this one:
+  - computer step 12: strongest 41.0 then 46.3, places 25 then 32 of 894; step 20: 47.3 then 50.8, 83 then 80 of 1,267; step 36: 57.1 then 37.2, 35 then 7 of 2,011.
+  - upright phone step 12: 44.8 then 43.6, 15 then 19 of 1,078; step 20: 44.8 then 42.4, 45 then 43 of 1,527; step 36: 48.7 then 33.1, 23 then 5 of 2,425.
+  - SAID PLAINLY: the measure falls on the last step only. On steps 12 and 20 it counts the flame's own tongues, which stand along the spokes, and it does not tell the two builds apart; my eye at three times the size says the same.
+- MY FAULTS (the sheet's own text, `assets-src/fx-pyre/faults/joints.txt`): 1 a faint pale streak still at some joints on the last step; 2 NEW TO THE LIST, the white seam's inner edge is a many-sided line on steps 16 to 24 (it stood on the second sheet too and I did not write it there); 3 the same tall tongue comes round with every chord; the second sheet's faults 1, 2, 4, 5, 6, 7 stand.
+- MY PICK: this build goes on; a small gain. Rune Stones' sheet next.
+- A STAMP OF MINE THAT RAN AHEAD: my mail to the mapper is headed 2:35 AM MT; the clock read 2:33:52 just after it. Read before each stamp from here on.
+- TWO MAILS ANSWERED on the revive's flat rectangle (floor reader 2, 2:29 AM; the mapper, 2:33 AM): none of it is of `src/world/effects/`; the game's own gold at a revive is rings.ts `revive` and `reviveFloor` and the knight painter's `safetyRing`; whether the app lays the layout's aura over the game is UNKNOWN to me; my pick: not drawn where the game stands under the screen.
+
 ## Dec 6, 2026, 2:25 AM MT: PYRE NOVA BUILT, CURE (d) SHOWN BESIDE THE DRAFT (two sheets; NOT a hand-in; no take)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
