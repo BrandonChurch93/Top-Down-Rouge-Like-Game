@@ -130,6 +130,26 @@ builder's. The gate now says what it can read of each, in NOTES (`tools/lib/gate
 `tests/tools/gate-host.test.ts`). A note is no line: it changes no PASS and no FAIL, it is never read by
 `node tools/gate-record.mjs equal`, and whatever goes wrong in making one is said and costs the gate nothing.
 
+ONE BOUND (the lead, Dec 6, 2026, 3:48 AM MT: "an unfit host never turns a step green. A step the host cannot
+measure truthfully is printed NOT MEASURED ON THIS HOST and counts as not passed in a closing gate; nothing is
+skipped silently; the host notes stand in the record's last lines"):
+
+- THE STEP IT NAMES TODAY: M1, and DEEP by the same reading. A test that does not run where the clone does
+  not hold what it reads is `skipped` in the report, the run's exit code stays 0, and the line read PASS: both
+  gates of 06f459f6 passed M1 over two tests of `tests/ui/carry.test.ts`, "(skipped where research/ is not
+  checked out)". Now a PASS of M1 or DEEP over a skipped test whose own words say so ("skipped where ...",
+  "skipped without ...", "not checked out") reads `NOT MEASURED ON THIS HOST`, by name. It is red in every
+  phase's last line, named apart (`not measured on this host: M1`), and the exit code is 1.
+- NOTHING SILENT: M1's line says how many tests did not run (skipped, todo) whatever its state; the log names
+  each. The gate cannot read why a test was skipped where the test does not say: a test that skips for the
+  host and names no reason is counted and not found.
+- THE RECORD'S LAST LINES: `host` is the last key of `phase-N.json`, and its `words` are the three notes of
+  the first minutes, the kind of each red run, the disk at the end and the bound's own line (the lines that
+  read NOT MEASURED ON THIS HOST, or that none does). The same words are the last lines of `phase-N.log`.
+- The other notes (a disk under the rule, `gc.auto`, work beside the gate, the kind of a red) can only make a
+  step red, never green (STATED, read in the code: a full disk and a slow host fail a run or pass its time
+  limit; no reader takes a record that was not written for a pass). They stay notes.
+
 | Note | When | What it says |
 |---|---|---|
 | `gate: (first minutes, <clock>) the host: ...`, three of them | before the build, in every phase | the free disk at the repo's folder, loud (`UNDER`) below 3,072 MB; `gc.auto`, loud when it is not 0; the work that rides beside the gate (`NOT ALONE`, with pid, share of a core, age and words), and the load of the last minute |
@@ -148,7 +168,9 @@ file is red): it stands as "with no words in the report", and the print's count 
 
 The same is written into the gate's record, `out/work/gate/phase-N.json`, under `host` (`first`, `least`,
 `end`, `reds`). In a gate by records the kinds are read from the record's report and print as from a run; the
-host is the host of the gate, not of the record's maker.
+host is the host of the gate, not of the record's maker. The bound is read from the report all the same: a
+record of the tests made in a clone that skipped a test for want of a folder carries that skip, and M1 held by
+it reads NOT MEASURED ON THIS HOST as it would in the maker's clone.
 
 Not read: a file that was not written and says no more than that; the disk while a step runs (only after
 it); what rode beside the gate after its first minutes.

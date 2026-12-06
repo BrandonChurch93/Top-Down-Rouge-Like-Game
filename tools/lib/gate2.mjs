@@ -7,6 +7,7 @@
 //
 // No number of the game is typed here: the caps, the levels, the cues, the seams, the names of the packs'
 // tests and the units are read from src/data/, game-plan/ and config/showcase.json by the run.
+import { NOT_MEASURED } from './gate-host.mjs';
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const list = (items, most = 6) => (items.length > most ? `${items.slice(0, most).join(', ')} and ${items.length - most} more` : items.join(', '));
@@ -1465,7 +1466,7 @@ export function keysIn(text, names = null) {
 
 /**
  * The last line of the Phase 2 gate and its exit code: 0 only when no line is red. PASS and NOT DUE are not
- * red; FAIL, NOT BUILT, NOT GREEN and NOT CHECKED are, and each kind is listed by name.
+ * red; FAIL, NOT BUILT, NOT GREEN, NOT CHECKED and NOT MEASURED ON THIS HOST are, and each kind is listed by name.
  * @param {{ id: string, state: string }[]} lines @param {{ checks: string, rest: string }} words
  */
 export function summary2(lines, words) {
@@ -1476,10 +1477,13 @@ export function summary2(lines, words) {
   const notDue = ids('NOT DUE');
   // Not run on this main (PLAY, whose proof another makes): red, and named apart.
   const notRun = ids('NOT RUN');
-  const red = failed.length + notBuilt.length + notGreen.length + notRun.length;
-  const line = `gate: phase 2, ${words.checks}: ${failed.length ? 'FAIL' : notBuilt.length ? 'NOT BUILT' : notGreen.length || notRun.length ? 'NOT GREEN' : 'PASS'}` +
+  // A line this host could not measure truthfully (tools/lib/gate-host.mjs, the lead's ruling of Dec 6, 2026,
+  // 3:48 AM MT): red, and named apart.
+  const unfit = ids(NOT_MEASURED);
+  const red = failed.length + notBuilt.length + notGreen.length + notRun.length + unfit.length;
+  const line = `gate: phase 2, ${words.checks}: ${failed.length ? 'FAIL' : notBuilt.length ? 'NOT BUILT' : notGreen.length || notRun.length || unfit.length ? 'NOT GREEN' : 'PASS'}` +
     ` (${red} red of ${lines.length} lines)` +
-    `; fail: ${failed.join(', ') || 'none'}; not built: ${notBuilt.join(', ') || 'none'}; not green: ${notGreen.join(', ') || 'none'}${notRun.length ? `; not run: ${notRun.join(', ')}` : ''}` +
+    `; fail: ${failed.join(', ') || 'none'}; not built: ${notBuilt.join(', ') || 'none'}; not green: ${notGreen.join(', ') || 'none'}${unfit.length ? `; not measured on this host: ${unfit.join(', ')}` : ''}${notRun.length ? `; not run: ${notRun.join(', ')}` : ''}` +
     `; pass: ${ids('PASS').join(', ') || 'none'}${notDue.length ? `; not due: ${notDue.join(', ')}` : ''}; ${words.rest}`;
   return { line, code: red ? 1 : 0 };
 }
