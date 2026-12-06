@@ -2,6 +2,138 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE WAY FORWARD: the forward weapons take the last direction ridden (the aim proof handed in for T50; Dec 5 to 6, 2026)
+
+Written at 23:36 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The orders: the lead's mails of 10:01 PM, 10:05 PM and 10:44 PM MT (addendum 036). Brandon's words of 9:31 PM MT: "I have no way to know where my attack is coming from". The plan's own line: GAME-PLAN-systems.md l.92, "Facing is the last direction ridden; he keeps it while standing still. Forward weapons use it. Each run starts facing right".
+
+THE SHA: the head of agent/weapons, named in my mail to the lead. The code measured is `e31796fcf61f7ee3d382051f9bf4668bd7667dd6`; the sha handed in is its child and adds this report alone (no line of src or tests). It holds, each by a merge (never rebased, never forced; the trailer on every merge commit of mine): main `054cb0eab64119687111e5304adfd9751b198574`, the aim proof `c6b6d5ce321809124206c828ad8329ebd89d6322`, the helper's `f98e4aebf7254c8f199fb2cdee40134f49d922a5` (fast forward), the contract's `f9681fcd742a84ca6edf30c5265322b5468d5497` (Rider.dir) and the rider's `f8ab88035a60cc5f78e7ba4847dc473c26dbd195` (his step writes it).
+
+### The rule (STATED from the code; each clause held by the tests of the table below)
+
+- ONE DOOR, `facingDir(state)` of src/sim/weapons/frame.ts (l.398): the told side, level, while `rider.faceTold` stands (SYS l.93, R101); else `rider.dir`, the contract's word: the last direction ridden, of length 1, kept at a standstill, (1, 0) at a run's start. `facingAngle` is its angle.
+- No weapon reads the side his PICTURE shows (`rider.facing`; BALANCE-feel.md l.263: the picture's flip alone). MEASURED: `rg -n "\.facing\b|dirX|dirY" src/sim/weapons/` gives one line, a comment (frame.ts l.394).
+- No weapon reads the rider module's own pair (rider.own.dirX, dirY): the proof's door is closed.
+- THE LEAD'S QUESTION, is the fall back to the side still needed where makeState lays (1, 0): NO, and it is taken out. A state no rider rides says (1, 0), a run's start, and at a run's start the side is the right as well. What it cost: five of my tests laid the picture's side by hand to turn a weapon (frost_horn 1, ground 4) and one of the helper's (saints_ray 1); each now lays the direction by `ridden(fx, x, y)` of helper.ts, the one place of the tests that lays `rider.dir`. No expect of them moved.
+- SYS l.93 (the option: mouse or right stick sets the facing): BUILT AS A TOLD SIDE ALONE (rider.faceTold 1 | -1), untouched; a told direction of any angle is NOT built. Named, not built here.
+- A PLACE FOUND AT THE TABLE AND MENDED, red first: the Wings of Light (mutation.ts `holy`, stage 2; BALANCE-build.md l.159, "each lateral box's reach and front-to-back width") lay along the field's height whatever he rode: the one place of the weapons that knew two sides without reading one. Its two boxes now lie across the way forward and sweep outward from his way.
+- Two places that take the facing only for a foe standing on the knight himself: the Longbow (longbow.ts l.40, mine, mended red first) and the Rime Glaive (rime_glaive.ts l.45, the helper's, mended red first by him).
+
+### The table: every line of the plan that says Facing, on the facing, ahead, in front or behind the knight, beside the code that reads the way forward and the test that holds it
+
+`turned` is tests/sim/weapons/facing_turned.test.ts: the knight stands on a field of 96 still bodies and has last ridden to the right; beside it the same knight on the same field, both turned by one angle (to the left, along the height both ways, aslant both ways). Every shape the weapon lists on every tick for two of the data's longest cooldowns is the first field's, turned, and every body takes the same hits on the same ticks. `loop` is tests/sim/weapons/aim_proof.test.ts (the real loop, a steering input ridden). `lines` is tests/sim/weapons/facing_lines.test.ts and `glaive` tests/sim/weapons/rime_glaive_facing.test.ts (the helper's), `wings` tests/sim/weapons/facing_wings.test.ts.
+
+| the plan | what it says | the code | held by |
+|---|---|---|---|
+| SYS l.92, l.731 (D3) | the last direction ridden, kept standing, right at a start | frame.ts l.398 facingDir; src/sim/rider/index.ts l.1738, l.1808 (the rider's write) | turned (the start's field is the field ridden to the right; every row); loop (kept at a standstill; the picture keeps two sides); tests/sim/rider/dir.test.ts and tests/sim/contract/rider-dir.test.ts (their owners') |
+| SYS l.93, l.732 (D4) | the option sets the facing | frame.ts l.400 (faceTold) | turned ("a told side stands over the direction ridden, level") |
+| WPN l.120 | angles from the facing, positive to the knight's left | frame.ts LEFT (l.33), facingAngle l.405 | ground.test.ts (the left and right hand, facing either way); turned (the left of a turned facing is the left of the turned field) |
+| SYS l.144; WPN l.124, l.172 | Greatsword: cuts left then right across the front | greatsword.ts l.44 | turned, rank 1 and evolved; loop |
+| SYS l.145; WPN l.125, l.221 | Lance: a straight lane on the facing | knight_lance.ts l.82 | turned (the Jab: the knight stands); loop (ridden: the first shape turned; a body on the told lane is struck); knight_lance.test.ts (the Sunderlance's end at the view) |
+| WPN l.126 | Flail: the ball starts on the facing | spiked_flail.ts l.24 (and the beat `pass`, l.40) | turned; ground.test.ts |
+| SYS l.149; WPN l.129, l.379, l.405 | Hatchets: the fan centred on the facing | cinder_hatchets.ts l.55 | turned; loop |
+| SYS l.151; WPN l.131, l.471, l.494 | Horn: the cone opens on the facing | frost_horn.ts l.23 | turned; frost_horn.test.ts ("turns with the knight") |
+| SYS l.154; WPN l.134, l.607, l.637 | Snares: a line straight behind the knight; evolved at 45, 135, 225, 315 deg from the facing | iron_snares.ts l.33 | turned, rank 1 and evolved |
+| SYS l.224; WPN l.1018, l.1106, l.1108, l.1595 | Stormward Snares: in a line behind the knight | stormward_snares.ts l.139 through iron_snares.ts dropOnCooldown | turned |
+| SYS l.156; WPN l.136, l.703, l.734 | Rune Stones leave on the facing | rune_stones.ts l.76 | turned, rank 1 and evolved |
+| storm_falcons.ts l.87 (the code's own clause; WPN l.137 names no facing) | Falcons: each falcon's place on the circle is counted from the facing | storm_falcons.ts l.87 | turned; the Wild Hunt: turned |
+| SYS l.159; WPN l.139, l.847 | Ray: the beam appears on the facing | saints_ray.ts l.60 | turned; saints_ray.test.ts l.117 |
+| WPN l.345, l.1286 | Hellfire: a plus turned to the facing | fireball.ts l.32 | turned (the plus round the spot, one body, no field turned; aslant too, and that the plus is seen to turn) |
+| SYS l.223; WPN l.1099, l.1101 | Unbroken Charge: jab and couched thrust on the facing | unbroken_charge.ts l.32 | turned; loop |
+| SYS l.227; WPN l.1070, l.1129, l.1130, l.1626 | Cathedral: one beam on the facing, the star turned with the facing | cathedral_of_dawn.ts l.53 | turned |
+| WPN l.1134 to l.1139 | Comet Flail: keeps the Flail's ball | spiked_flail.ts l.24 (swing) | turned, the quarter turns (its hurled fireball aims by the field's grid: PICK 2) |
+| BLD l.159 | Wings of Light: each lateral box, front-to-back width | mutation.ts l.547 to l.560 | wings (7 tests) |
+| the Frost line's breath (mutation.ts `frost`) | the cone on the facing | mutation.ts l.484 | lines (12) |
+| the Storm line's gallop (mutation.ts `storm`) | forward travel | mutation.ts l.435 | lines (5) |
+| longbow.ts l.39, rime_glaive.ts l.44, the_wild_hunt.ts l.75 (the code's own clause, no line of the plan: a foe on the knight himself) | the shot leaves on the facing | longbow.ts l.40; rime_glaive.ts l.45; the_wild_hunt.ts l.75 | turned (Longbow, 5); glaive (15); the Wild Hunt's: NOT HELD off the width (see NOT DONE) |
+| WPN l.74 | Facing weapons fire on every cooldown with no foe near | no direction in it | not of this rule |
+| WPN l.174 | "no longer has to keep foes in front" | prose of play, no rule | not of this rule |
+
+### Red first (MEASURED this evening, each at the rev it names; each `npx vitest run <the file>`)
+
+- facing_turned.test.ts on main's weapons (git checkout origin/main -- src/sim/weapons, run, put back; main 054cb0ea; the direction laid in the rider's pair as the proof read it then): 115 tests, 114 red, 1 green (the start is the right). Of the 114, the 23 rows "ridden to the left" are red there only because the bed lays the direction and not the picture's side; under main's real rider a ride to the left turns the side with it.
+- The Longbow's five rows: 5 of 5 red before longbow.ts l.40 was changed.
+- The door moved onto rider.dir: with `ridden` laying the contract's word and the rule not yet reading it, facing_turned + rime_glaive_facing + facing_lines: 152 tests, 145 red, 7 green; after the door 152 green.
+- The three door tests (the picture's side turns no weapon; the rider's pair turns none; a told side stands over the direction): 3 of 3 red on the door before (git stash of frame.ts, run, put back).
+- facing_wings.test.ts before the mend of mutation.ts: 7 tests, 4 red (along the height both ways, aslant both ways), 3 green (the start, to the right, to the left: the same two boxes).
+- By the helper (MEASURED by him, his mail of 10:36 PM MT): rime_glaive_facing 10 of 15 red before his mend; facing_lines 16 of 17 red on main's weapons.
+
+### The counts (MEASURED)
+
+Each whole run ALONE on its machine: nothing beside it but the wait (mine: I wrote this report's frame before it began and waited; the helper says the same of his). The list is PICK 6: `npx vitest run tests/sim/weapons <the 326 files outside it> --reporter=json`, on the code `e31796fc`.
+
+| the data | by | began to ended (MT) | files (red) | tests | passed | failed | pending | todo |
+|---|---|---|---|---|---|---|---|---|
+| as it stands (field_zoom_start 1.00) | me | 22:55:55 to 23:31:33 | 415 (8) | 9,454 | 9,398 | 22 | 31 | 3 |
+| the ONE line 0.75 laid over settings.json, committed nowhere, put back | the weapons helper, his machine (his mail of 11:30 PM) | 22:56:34 to 23:29:18 | 415 (16) | 9,454 | 9,380 | 40 | 31 | 3 |
+
+tests/sim/weapons alone, in both runs: 89 files, 0 red; 2,714 tests, 2,713 passed, 0 failed, 1 skipped (the one that was skipped before this rev). No red of either run is a time limit.
+
+- `npx tsc --noEmit`: exit 0 on e31796fc.
+- `npm run build`: exit 0, 23:32:06 to 23:32:28 MT, alone.
+- The five files of this rule alone, `npx vitest run` on e31796fc: facing_turned 128 of 128, aim_proof 14 of 14, facing_lines 17 of 17, rime_glaive_facing 15 of 15, facing_wings 7 of 7.
+- The whole `npm test`: NOT RUN (the order: it is the trial's). What a whole run could find and this did not look at: every test file outside the 415.
+- Free disk after the runs: 3.7 GB of 25 (mine), 6.7 GB (the helper's).
+
+THE 22 REDS AS THE DATA STANDS, by file, line and words (all outside my folder):
+
+| file | red | line | words | what it is |
+|---|---|---|---|---|
+| tests/capture/players-ride.test.ts | 11 | l.58, l.185 | expected [ Array(1) ] to deeply equal [] | stored and judged rides played on new rules |
+| tests/ui/ride-list.test.ts | 2 | l.180 | expected 6589 to be 12957; 9635 to be 41825 | stored rides |
+| tests/ui/words-made.test.ts | 2 | l.107 | the same two | stored rides |
+| tests/scenes/level/marks-under-rider.test.ts | 2 | l.141 | expected 0 to be greater than 0 | stored rides |
+| tests/sim/director/walls-ride.test.ts | 1 | l.284 | expected { index: 1, ... } to be null | a stored ride |
+| tests/sim/integration/stored-rides.test.ts | 1 | l.103 | checkpoints: expected 18 to deeply equal 39 | a stored ride |
+| tests/ui/binders/results-line-row.test.ts | 1 | l.217 (l.68) | at the Clear: expected null not to be null | a stored ride; its owner: stays red for the trial |
+| tests/sim/boss/elites-t0.test.ts | 2 | l.178, l.208 | expected -1 to be 180; 'warning' to be 'fight' | a witness, CURED by its owner (below) |
+
+The first 19 are the stored rides of the order's clause 4: not mine to cure, recorded anew once on the trial of T50 (the rule and rider.dir move every hash). STATED, not MEASURED: that nothing else hides behind a stored ride's red until it is recorded anew.
+
+THE 40 REDS AT 0.75 (the helper's run; his list by file, line and words is his mail of 11:30 PM): the 20 of the stored rides and results-line-row above (elites-t0 is green at 0.75), and 20 that are red at 0.75 alone: sim/enemies/glamour 7, sim/enemies/elites/module 5, sim/enemies/elites/trims-marks 1, scenes/level/model 2, coming 1, seam 1, no-wait 1, capture/judged-ride 1, world/floors/courtyard 1.
+
+WHOSE ARE THOSE 20: MEASURED by me, 23:32:36 to 23:34:40 MT, alone: main `054cb0ea` itself (detached; no line of mine), the one line 0.75 laid over, those nine files and elites-t0: 220 tests, 201 passed, 19 red. The 19 are the same tests with the same words (glamour 7, module 5, trims-marks 1, model 2, coming 1, seam 1, judged-ride 1, courtyard 1): THE VIEW'S ON MAIN, not this rev's; their owners' closer-view cures are not in main 054cb0ea. Two things differ:
+- tests/world/floors/courtyard.test.ts, phoneSideways: red on main at 0.75 at l.133 (expected 15 to be greater than or equal to 19), red on this sha at 0.75 at l.127 (4.688 to be less than 4.621): one red test either way, a ride's fact moved.
+- tests/scenes/level/no-wait.test.ts l.286 ("the ground cap": expected null not to be null): GREEN on main at 0.75, RED on this sha at 0.75 (run again alone by me, 23:34:50 to 23:35:48: 1 failed, 4 passed), green on this sha at 1.00. It plays the stored ride replays/la1-1-all-seed-0.json and waits for the ride's first ground look; on the rule and the closer view that stored ride shows none. A stored ride's fact, the same file results-line-row plays; told to the scenes builder.
+
+### The witnesses that moved (rides' facts; no rule read as failed)
+
+| the witness | its owner | what stands |
+|---|---|---|
+| tests/sim/boss/elites-t0.test.ts l.178, l.208 (2) | the bosses builder | CURED by him: agent/boss-39 `e36a51a2` (the cure 5726f6c8, his file alone; the two tests rode a warning by a count of steps, now to a tick of the world's clock). MEASURED by him: 2 of 5 red with the proof, 5 of 5 after. NOT in this sha (not ordered into it): red here until his branch is merged on the trial. |
+| tests/sim/enemies/keg-staff.test.ts (1) | the rider field builder | GREEN in my run of this sha. Cured in his test besides: agent/rider-field-075 `3786732d`. |
+| tests/sim/enemies/sapper-boss-ride.test.ts (1) | the enemies builder | GREEN in my run of this sha (17 of 17 by him too): no case of the test since his cure in main bb9f84f1. |
+| tests/ui/binders/results-line-row.test.ts l.217 (1) | the screens app builder | STAYS RED FOR THE TRIAL by his word: it plays replays/la1-1-all-seed-0.json; cured when the stored rides are recorded anew. |
+| tests/sim/weapons/steel_pulse_loop.test.ts l.399 (1), found by me | me | RING_LAND 7 to 5 (PICK 5), no expect moved: green. |
+| tests/scenes/level/no-wait.test.ts l.286, at 0.75 alone (1), found by the helper's run | the scenes builder | told at this hand-in; a stored ride's fact. |
+
+### What the rule hands others (one line each, sent 10:15 PM MT)
+
+- The riders builder (bots/policy.ts l.726): a bot that wants its forward weapons on a foe rides TOWARD it, any angle; the side is the picture's alone.
+- The scenes builder (the four places of src/scenes/level/model.ts that know two sides; the Lance's beam; the quiet mark): a WeaponShape tells its own lie, draw from the shape; the direction is rider.dir.
+
+### PICKS (each the reading easiest to undo)
+
+1. THE FIELD OF `turned` (no line of the plan; a bed): 48 bodies on a winding line round the knight, each a step farther out and a spoke farther round, so no two are equally near (an aim at the nearest has no tie for a turn's rounding to break); 48 on a lane ahead of and behind him, a hair off his line; all inside the shorter half of the view, so the aim's own view rule passes every body on any turn. The rounding bound 1e-9 is the arithmetic's. To undo: the four counts at the head of the file.
+2. A WEAPON THAT ALSO AIMS BY THE FIELD'S OWN GRID (frame.ts densestSpot: the Comet Flail's hurled fireball; the Fireball's spot) is held on the quarter turns, which lay the grid on itself; the Hellfire's plus is held round its spot with one body and no field turned. To undo: `grid` in the list.
+3. THE WINGS' PUSH (BLD l.159 names no point the push comes from): from the body's own foot on the line of his way, so outward is straight away from his way; on a way along the width it is the push it was. `across` is a quarter turn from the way; ridden to the left the two boxes keep their places and trade their names (wing1, wing-1). To undo: mutation.ts l.547 to l.560.
+4. THE TOLD SIDE is read from rider.faceTold itself, level, not from the picture's side the rider sets from it. To undo: frame.ts l.400.
+5. THE STEEL PULSE'S RING RIDE (tests/sim/weapons/steel_pulse_loop.test.ts, RING_LAND): picked again, 7 to 5. The rule moved that ride as the file's own note foresaw (the air lost its one body; the red "a body in the air", 0). Ridden again on the rule, the last level of each of the eight lands with the bed's first seed; capsules; in a locked ring; in the air (a probe's figures, STATED; the file's own ride holds land 5): LA1.10 55; 5; 0. LA2.10 52; 5; 2. LA3.10 12; 8; 1. LA4.10 66; 25; 0. LA5.10 109; 4; 6. LA6.10 76; 1; 1. LA7.10 69; 26; 0. LA8.10 74; 6; 0. With main's weapons land 7 gave 110; 19; 1. To undo: the one number.
+6. "THE NARROW LIST": tests/sim/weapons whole, and the 324 files outside it that name sim/weapons, facing, buildModules, createSim or replay (the proof's list of 16:51 MT), plus the two new tests of the word (tests/sim/rider/dir.test.ts, tests/sim/contract/rider-dir.test.ts).
+
+### Faults of the plan or the data
+
+None new found. SYS l.93 names "the mouse or right stick sets the facing"; what is built is a told side (R101): a told direction of any angle is a row not yet built by anyone.
+
+### NOT DONE
+
+- THE WILD HUNT'S CLAUSE (the_wild_hunt.ts l.75: a target standing on the knight himself takes the facing) is held by no committed test off the width. The code reads the door (facingAngle). The helper wrote the test (the_wild_hunt_facing.test.ts, 8 of 8 green on a65947e3 by his mail), not committed, kept outside the tree: a row for T51.
+- 28 files of tests/sim/weapons still name `rider.facing` (MEASURED: `rg -l "\.facing\b" tests/sim/weapons/*.ts | wc -l`), to lay a body ahead of a knight at a run's start, where the picture's side and the way forward are the same; none turns a weapon by it. They are not moved onto `forward(fx)` in this rev (the crest tests are).
+- SYS l.93 as a told direction of any angle: not built (a told side alone).
+- The 19 reds of the stored rides, results-line-row and no-wait at 0.75: the trial's recording. elites-t0: its owner's branch, not merged here.
+- The 19 reds of main at 0.75 in other owners' files: not mine; named above.
+- The whole npm test: not run. `npm run bots` and the play proof: not ordered, not run.
+- The lead's word on a dying lord (weapons that still fire through his death): no row yet; nothing built.
+
 ## THE RULE OF THE CLOSER VIEW: the weapons' tests hold at field_zoom_start 0.75 and at 1.00 (Dec 5, 2026)
 
 Written at 21:17 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The order: the lead's mail of 7:55 PM MT. Over main `bb9f84f150ca31cc1bc0f703a460adb27c46fc08` by a merge (ddf6716b, the trailer on it). NO FILE OF src IS TOUCHED: tests only, all under tests/sim/weapons/. No expect of any test is moved or cut.
