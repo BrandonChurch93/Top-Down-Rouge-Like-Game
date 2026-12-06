@@ -19,7 +19,7 @@ import { shotClearL } from '../../../src/scenes/level/in-mark';
 import { GROUND_SHAPE_LOOKS, riderRadius } from '../../../src/scenes/level/kinds';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, ofTheCap, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 let viewModule: ViewModule;
@@ -96,7 +96,7 @@ const boxOf = (scene: { root: Container }): Container => scene.root.children[0] 
 const isDim = (c: Container): boolean => typeof c.label === 'string' && c.label.startsWith(DIM_TURN);
 const modeOf = (c: Container): string => c.label.slice(DIM_TURN.length + 1);
 /** The visible children of a box in order, the wash's turns left out: the dim's turns by their word, a part as itself. */
-const orderOf = (box: Container): Container[] => (box.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN);
+const orderOf = (box: Container): Container[] => (box.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN && !ofTheCap(c));
 /** The words of the dim's turns of a box, in the picture's order. */
 const turnsOf = (box: Container): string[] => orderOf(box).filter(isDim).map(modeOf);
 /** The parts between the turn `from` (its `nth`) and the next turn after it. */

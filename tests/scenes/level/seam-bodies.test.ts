@@ -180,11 +180,24 @@ describe('the moment of a body on the scene\'s item', () => {
     // Two models ride one run, tick for tick. `late` is ticked with no painter of a body registered (a page
     // stepped with no picture between, its packs not yet in); `early` with one. Then each picture is taken
     // with the same painters for both: the two lists must be one list, the dead and the bursts with them.
+    // THE NUMBERS' STACK IS OUT OF THIS TEST (numbersAsBefore, the switch the stack's sheet is made with): a
+    // damage number is laid clear of the others ONCE, on the tick it is born, by the boxes the painters of
+    // THAT tick lay (the lead's ruling of Dec 5, 2026, 2:55 PM MT; model.ts, stackNumbers: how high a number
+    // starts over its body is its painter's, kit/REQUESTS.md R39), so that the stack is the ticks' and never
+    // the pictures' pace. A number born while a body's painter was not yet in keeps the room it was born
+    // with, and the one the cap let go stays gone: where two models are ticked under two sets of painters
+    // their stacks are two, and with them the ids of the effects born after (a hit summed into a number of
+    // one stack is a new number in the other). MEASURED with the stack in, Dec 5, 2026: places of numbers up
+    // to 1.61 L apart from step 1, the ids one apart from step 17. The law of this test is the deaths'.
+    // PICK (no line of the plan speaks of a pack that comes in during a ride; the app holds its packs before
+    // the first tick, STATED): the stack is not laid again when a painter comes in. To undo: lay it at the picture.
     const painter: WorldPainter = (item, s) => { s.picture('test/body', item.x, item.y, item.size, item.size, 0, 0xffffff, 1); };
     const run = madeRun();
     const state = run.dev.state;
     const late = new SceneModel();
     const early = new SceneModel();
+    late.numbersAsBefore = true;
+    early.numbersAsBefore = true;
     const seen = { deadPainted: 0, burstsPainted: 0, deadBare: 0, burstsBare: 0 };
     for (let n = 0; n < STEPS; n++) {
       const events = run.step();
