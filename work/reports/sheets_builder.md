@@ -53,7 +53,7 @@
 2. `node pipeline/art/dev/levels.mjs --write`: seconds. Writes pipeline/art/LEVELS.tsv (cures tests/world/sheets/groups.test.ts).
 3. `node src/app/doorways/picture-memory.mjs`: seconds. Writes pipeline/PICTURE-MEMORY.tsv, prints the peak and PASS or FAIL beside 300 MB.
 4. `node pipeline/assets-rows.mjs --write`: seconds. Writes my rows of ASSETS.md.
-5. THE PROOF: `node pipeline/art/pack.mjs --check` (must end "whole": it packs again in memory and compares every file's hash, about 3 minutes) and `npx vitest run tests/world/sheets tests/data/assets-rows.test.ts tests/doorways/rights.test.ts`.
+5. THE PROOF: `node pipeline/art/pack.mjs --check` (must end "whole": it packs again in memory and compares every file's hash; 43 s on four cores, MEASURED at 8:26 AM on 926d1607, after the cut mail, which said "minutes, not timed") and `npx vitest run tests/world/sheets tests/data/assets-rows.test.ts tests/doorways/rights.test.ts`.
 Committed together: public/assets/ (but ui/), src/world/sheets/packs.json, pipeline/art/LEVELS.tsv, pipeline/PICTURE-MEMORY.tsv, ASSETS.md. Python 3 with Pillow and the WebP tools of the kit are needed as on my machine; nothing is installed by the scripts.
 
 **(4) src/data/MANIFEST.json:** does not move (MEASURED: `git diff --stat fe55e8f6 926d1607 -- src/data` is empty: no file of src/data differs from main). A RIDE'S HASH: NOT RUN by me. My own files move pictures, the page before the Title and one awaited line of src/app/main.ts before the game's code is asked for; no rule of the game. Whether a stored ride moves by the painters' code is theirs to say.
