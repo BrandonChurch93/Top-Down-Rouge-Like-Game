@@ -7,6 +7,16 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## T53, THE SECOND HEAD bb603347: MY 59 FILES ON IT, ONE RED OF THE HEAD ITSELF (a sheet tool with no row in the register); written Dec 6, 2026, 3:44 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+Order: the lead's mail of 3:35 PM ("THE SECOND HEAD OF T53 IS PUSHED at 3:33 PM: trial/t53 bb6033471442e706363891b0ad43d649b8ea8364 ... YOUR 59 FILES on it, alone, one line"). Mailed 3:44 PM. I changed nothing on this head: no sha of mine.
+
+- MEASURED: fetched by its full sha (free disk 3,711 MB before, 3,433 MB after the checkout); tree 4b9d53e4bfbeec79f16ad2867fa94b7484c1cf8c; 173f684a is an ancestor; `judged/`, `config/showcase.json` and `src/data/MANIFEST.json` are equal to 173f684a's (git diff --stat: only the five of `replays/` and its README moved between them, the riders builder's).
+- MEASURED, alone, nothing beside it: `npm run build` exit 0 (3:34:04 to 3:34:18 PM); `tsc` 0 (to 3:34:28 PM); my 59 files 3:34:28 to 3:43:52 PM: 58 files passed, 1 failed; 1,125 cases passed, 1 skipped, 1 failed.
+- THE RED (mailed at once): tests/tools/git-reads.test.ts, "finds no file that calls and has no row": "src/world/sheets/dev/closer.py calls git for an object by name (l.44 show, l.46 show) and has no row in GIT_READERS (tools/lib/git-hold.mjs)". The file is the sheets builder's (commit d28459a93); the row is the tools builder's. No red of a time limit. The two rows of ee2905c9 cured the red of the first head (the chest lesson's two files).
+- GREEN: tests/capture/players-ride.test.ts whole (the five stored rides recorded anew); every judged ride "passes the guard, played whole".
+- The whole `npm test`: NOT RUN. Free disk after the run: 3,438 MB.
+
 ## T53, THE FIRST HEAD: 173f684a OVER trial/t53 1d699623: THE TEN RIDES OF judged/ PLAYED ANEW ON THE DATA SET 133022e5c3c7, EVERY VIEW WHERE IT STOOD; written Dec 6, 2026, 3:22 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 Order: the lead's mail of 2:41 PM ("trial/t53 = 1d69962390fcda9e4e4d4a4ccc46800800ee3726 ... YOUR ORDER: on this head the build, node tools/judged.mjs --set all, then --check, your tests, and ONE sha over it (a child of the pushed head) for the second head; name your sha to the sandbox prober too; then your stills anew on it, the still of the bare chest among them. Nothing under replays/ in your commit") and of 3:19 PM ("every ride of yours is PLAYED anew on the head, none stamped"). Handed 3:20 PM; the prober named it 3:20 PM; three stills mailed 3:21 PM.
