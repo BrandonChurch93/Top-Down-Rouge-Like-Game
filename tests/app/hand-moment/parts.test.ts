@@ -39,13 +39,16 @@ const SHAPES: readonly { word: string; data: PartsData }[] = [
   { word: 'the same lengths doubled', data: doubled(partsData()) },
 ];
 
-/** A length of the data in steps, and the steps a whole entrance is drawn through: past every part's end. */
+/** A time of the data in steps. A part that begins after a wait: the step it begins on and the steps it takes (PICK P18). */
 const steps = (seconds: number): number => ticksOf(seconds);
-const lastCardRests = (d: PartsData, cards: number): number => steps(d.cardsFromS) + (cards - WHOLE) * steps(d.cardGapS) + steps(d.cardRiseS);
+const span = (waitS: number, lengthS: number): { from: number; length: number } => ({ from: steps(waitS), length: steps(waitS + lengthS) - steps(waitS) });
+const riseOf = (d: PartsData, position: number): { from: number; length: number } => span(d.cardsFromS + position * d.cardGapS, d.cardRiseS);
+const ends = (part: { from: number; length: number }): number => part.from + part.length;
+/** The steps a whole part is drawn through: past every part's end. */
 const long = (d: PartsData): number => Math.max(
-  steps(d.dimS), steps(d.ringS), steps(d.xpPulseS), steps(d.sparksFromS) + steps(d.sparksS), steps(d.numberRollFromS) + steps(d.numberRollS),
-  lastCardRests(d, HAND.length), steps(d.toolsFromS) + steps(d.toolsFadeS), steps(d.headingFromS) + steps(d.reduceMotionFadeS),
-  steps(d.choiceFlyFromS) + steps(d.choiceFlyS), steps(d.choiceLiftFromS) + steps(d.choiceLiftS), steps(d.choicePulseS), steps(d.choiceFallS),
+  steps(d.dimS), steps(d.ringS), steps(d.xpPulseS), ends(span(d.sparksFromS, d.sparksS)), ends(span(d.numberRollFromS, d.numberRollS)),
+  ends(riseOf(d, HAND.length - WHOLE)), ends(span(d.toolsFromS, d.toolsFadeS)), steps(d.headingFromS) + steps(d.reduceMotionFadeS),
+  ends(span(d.choiceFlyFromS, d.choiceFlyS)), steps(d.choiceLiftFromS) + steps(d.choiceLiftS), steps(d.choicePulseS), steps(d.choiceFallS),
 ) + ONE_STEP;
 
 const entrance = (step: number, d: PartsData): Moment<Card> => ({ name: 'entrance', step, steps: long(d) });
@@ -122,30 +125,32 @@ describe.each(SHAPES)('the parts of the moment on $word', ({ data: d }) => {
   });
 
   it('lights the sparks for their life, never more than the setting\'s most, with the rays turning from their first step', () => {
-    const from = steps(d.sparksFromS), life = steps(d.sparksS);
+    const { from, length: life } = span(d.sparksFromS, d.sparksS);
     runs((step) => at(entrance(step, d), d).sparks?.share ?? null, from, life);
     for (let step = from; step < from + life; step += ONE_STEP) expect(at(entrance(step, d), d).sparks!.most).toBe(d.sparksMost);
     for (let step = NONE; step < long(d); step += ONE_STEP) expect(at(entrance(step, d), d).rays).toBe(step < from ? null : 'turning');
   });
 
   it('rolls the level\'s figure from its step over its length', () => {
-    fills((step) => at(entrance(step, d), d).roll, steps(d.numberRollFromS), steps(d.numberRollS), d);
+    const roll = span(d.numberRollFromS, d.numberRollS);
+    fills((step) => at(entrance(step, d), d).roll, roll.from, roll.length, d);
   });
 
   it.each(HANDS)('raises the cards one after another by the gap, each unseen before its step and whole in light from it: %j', (...hand) => {
     for (const [position] of hand.entries()) {
-      const begins = steps(d.cardsFromS) + position * steps(d.cardGapS);
+      const { from: begins, length: rise } = riseOf(d, position);
       const card = (step: number): CardPart => at(entrance(step, d), d, false, hand.length).cards[position]!;
       expect(at(entrance(begins, d), d, false, hand.length).cards.length).toBe(hand.length);
       expect(card(begins - ONE_STEP)).toEqual(UNSEEN);
       expect(card(begins)).toEqual({ ...RESTING, rise: NONE });
-      fills((step) => card(step).rise, begins, steps(d.cardRiseS), d);
-      expect(card(begins + steps(d.cardRiseS))).toEqual(RESTING);
+      fills((step) => card(step).rise, begins, rise, d);
+      expect(card(begins + rise)).toEqual(RESTING);
     }
   });
 
   it('fades the tools in from their step over their length', () => {
-    fills((step) => at(entrance(step, d), d).tools, steps(d.toolsFromS), steps(d.toolsFadeS), d);
+    const tools = span(d.toolsFromS, d.toolsFadeS);
+    fills((step) => at(entrance(step, d), d).tools, tools.from, tools.length, d);
   });
 
   it('flies, lights and swaps nothing in an entrance', () => {
@@ -183,7 +188,8 @@ describe.each(SHAPES)('the parts of the moment on $word', ({ data: d }) => {
   it.each(HAND.map((_, position) => position))('on a choice pulses the chosen card %i, drops the others and flies its icon', (chosen) => {
     const card = (step: number, position: number): CardPart => at(choice(step, d, chosen), d).cards[position]!;
     runs((step) => card(step, chosen).pulse, NONE, steps(d.choicePulseS));
-    runs((step) => at(choice(step, d, chosen), d).flight, steps(d.choiceFlyFromS), steps(d.choiceFlyS));
+    const flight = span(d.choiceFlyFromS, d.choiceFlyS);
+    runs((step) => at(choice(step, d, chosen), d).flight, flight.from, flight.length);
     for (const [position] of HAND.entries()) {
       if (position === chosen) continue;
       fills((step) => card(step, position).fall, NONE, steps(d.choiceFallS), d);
@@ -269,7 +275,7 @@ describe.each(SHAPES)('the parts of the moment on $word', ({ data: d }) => {
   });
 
   it('refuses a length that is none and a light that is no share', () => {
-    expect(() => at(entrance(NONE, { ...d, dimS: -d.dimS }), { ...d, dimS: -d.dimS })).toThrow(/level_up_dim_s/);
+    expect(() => at({ name: 'rest' }, { ...d, dimS: -d.dimS })).toThrow(/level_up_dim_s/);
     expect(() => at({ name: 'rest' }, { ...d, cardGapS: Number.NaN })).toThrow(/level_up_card_gap_s/);
     expect(() => at({ name: 'rest' }, { ...d, fieldLight: WHOLE + d.fieldLight })).toThrow(/level_up_field_light/);
     expect(() => at({ name: 'rest' }, { ...d, sparksMost: -d.sparksMost })).toThrow(/level_up_sparks_most/);
@@ -281,13 +287,13 @@ describe('the lengths of the game, as the parts need them', () => {
   const gate = steps(moment.inputOpensS);
 
   it('has the field dimmed, the ring run, the pulse given, the sparks out and the figure rolled by the step the gate opens', () => {
-    for (const ends of [steps(d.dimS), steps(d.ringS), steps(d.xpPulseS), steps(d.sparksFromS) + steps(d.sparksS), steps(d.numberRollFromS) + steps(d.numberRollS)]) {
-      expect(ends).toBeLessThanOrEqual(gate);
+    for (const end of [steps(d.dimS), steps(d.ringS), steps(d.xpPulseS), ends(span(d.sparksFromS, d.sparksS)), ends(span(d.numberRollFromS, d.numberRollS))]) {
+      expect(end).toBeLessThanOrEqual(gate);
     }
   });
 
-  it('has the last of the plan\'s three cards at rest by the step the gate opens', () => {
-    expect(lastCardRests(d, HAND.length)).toBeLessThanOrEqual(gate);
+  it('has the last of the plan\'s three cards at rest on the step the gate opens, not after it (PICK P18)', () => {
+    expect(ends(riseOf(d, HAND.length - WHOLE))).toBeLessThanOrEqual(gate);
   });
 
   it('has the cards and the tools whole under Reduce Motion by the step its gate opens', () => {
@@ -295,8 +301,8 @@ describe('the lengths of the game, as the parts need them', () => {
   });
 
   it('ends the chosen card\'s pulse, the others\' fall and the icon\'s flight by the step the ride goes on', () => {
-    for (const ends of [steps(d.choicePulseS), steps(d.choiceFallS), steps(d.choiceFlyFromS) + steps(d.choiceFlyS)]) {
-      expect(ends).toBeLessThanOrEqual(steps(moment.choiceS));
+    for (const end of [steps(d.choicePulseS), steps(d.choiceFallS), ends(span(d.choiceFlyFromS, d.choiceFlyS))]) {
+      expect(end).toBeLessThanOrEqual(steps(moment.choiceS));
     }
   });
 
