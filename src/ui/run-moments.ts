@@ -41,6 +41,15 @@ export interface RunFacts {
    * Whether the first hand holds the tools' plate is the file's own (the binder reads it) and may be left out.
    */
   lesson?: Omit<LessonFacts, 'seen' | 'firstHandHoldsTools'> & { firstHandHoldsTools?: boolean };
+  /**
+   * THE PAUSE THAT SAYS WHY (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the loop hands the cause and the
+   * figure to the screen"): the Pause that stands was laid by the game itself for a frame longer than the
+   * plan's stall (game-plan/BALANCE-feel.md l.412), not by the player's press, nor by the window's focus.
+   * `seconds` is that frame's own length as the loop was handed it; `tick` the world's tick it stalled at.
+   * The app's alone (src/app/core.ts `frame`): no state of the rules. Null or absent: the Pause, if one
+   * stands, is not the game's own.
+   */
+  selfPause?: { seconds: number; tick: Tick } | null;
 }
 export type RunUiFacts = RunUi & RunFacts;
 
