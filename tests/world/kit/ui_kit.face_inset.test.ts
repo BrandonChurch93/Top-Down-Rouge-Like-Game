@@ -13,14 +13,19 @@
 // faces/insets.json; pipeline/art/ui_kit.mjs lays `face_inset` on the register's row: [top, bottom], px IN from the
 // shipped picture's top and bottom to the first and the last row of the flat face.
 //
-// THIS FILE READS THE PICTURES ITSELF, by its own walk and not the script's: the light of a row is the middle value
-// (the median) of the light of its px over the plate's run, between its caps; from the picture's middle row the
-// walk goes up and down while a row's light stays within FLAT levels of the mean of the WINDOW rows behind it. That
-// is the lead's reading of a lit flat face (6:41 AM MT: "a row counts as the lit flat face when its light is within
-// 4 of the face's own"), taken along a face whose light runs slowly from top to bottom: a rim, a line of shadow and
-// the dark under a rim step away and end it. Held: the eight plates of the order are asked; every asked row is
-// measured on the very bytes the kit ships; the register says what the table says; and the middle of the face this
-// file reads lies no more than 1 px from the middle the table says.
+// THIS FILE READS THE PICTURES ITSELF, by its own walk and not the script's. The light of a row is the middle value
+// (the median) of the light of its px over the plate's run, between its caps. A word stands in the middle third of a
+// plate's rows, and the face's own light is the straight line fitted to the rows' light over that third.
+//  - A flat face (the line changes by no more than FLAT over the third): the lead's bound of 8:08 AM MT, as both
+//    readers count it: "the face's last row is the last row whose light is within 4 levels of the face's light
+//    beside the word's foot". Beside the foot: the line's value at the third's last row; beside the head: at its
+//    first. A walk goes out from each while a row stays within FLAT of that light.
+//  - A shaded face (the line changes by more: the chip, the dark pill, the gold button): a row is held to the mean of
+//    the WINDOW rows behind the walk, the face's own light where the row stands (the third screens helper's pick of
+//    8:18 AM MT that an even shade is followed and only the fade at the rim ends it; the lead's to rule).
+// Held: the eight plates of the order are asked; every asked row is measured on the very bytes the kit ships; the
+// register says what the table says; and the middle of the face this file reads lies no more than 1 px from the
+// middle the table says.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -41,14 +46,18 @@ const beforeInsets = (facesScript as unknown as { beforeInsets: (root: string) =
 
 /** The eight plates of the lead's order of 7:54 AM MT, by their rows' names. */
 const ORDERED = ['chip', 'pill.dark', 'section.pill', 'stepper.plate', 'plate.boss_name', 'pill.dark.plain', 'bar.escape.track', 'pill.pale'];
-/** The lead's 6:41 AM MT: a row is of the lit flat face when its light is within this many levels of the face's own. */
+/** The lead's 6:41 AM and 8:08 AM MT: a row is of the lit flat face when its light is within this many levels of the face's own. */
 const FLAT = 4;
-/** The rows behind the walk whose mean is "the face's own" light where the row stands (a face's light runs slowly from top to bottom). */
+/** A word stands in the middle third of a plate's rows: the face's own light is read there. */
+const THIRD = 3;
+/** The rows behind the walk whose mean is a shaded face's own light where the row stands. */
 const WINDOW = 12;
 /** The lead's 7:54 AM MT: "fails when a face's middle lies more than 1 px from where the table says". */
 const NEAR_PX = 1;
 /** RGBA: four bytes a px. The light of a px: the weights of Rec. 709 on its red, green and blue. */
 const BYTES = 4;
+/** A plate has two caps. */
+const ENDS = 2;
 const LIGHT = [0.2126, 0.7152, 0.0722] as const;
 /** The least share of a plate's height its flat face takes: a walk that ends about the middle row has read no face. */
 const LEAST_SHARE = 0.25;
@@ -86,25 +95,37 @@ function rowsLight(img: Img, caps: [number, number]): number[] {
   }
   return out;
 }
-/** The last row of the flat face from `start`, walking by `step`. */
-function reach(light: number[], start: number, step: number): number {
-  const behind = [light[start]!];
-  let y = start;
-  while (y + step >= 0 && y + step < light.length) {
-    const own = behind.slice(-WINDOW);
-    const mean = own.reduce((a, b) => a + b, 0) / own.length;
-    if (Math.abs(light[y + step]! - mean) > FLAT) break;
-    y += step;
-    behind.push(light[y]!);
-  }
-  return y;
+/** The straight line of least squares through `ys` over the rows `from` to `to`: [its rise a row, its value at row 0]. */
+function line(ys: number[], from: number, to: number): [number, number] {
+  let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let x = from; x <= to; x++) { n++; sx += x; sy += ys[x]!; sxx += x * x; sxy += x * ys[x]!; }
+  const rise = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+  return [rise, (sy - rise * sx) / n];
 }
 /** [first row, last row] of the flat face of a row's shipped picture, as this file reads it. */
 function flat(name: string): [number, number] {
   const part = parts[name]!;
   const light = rowsLight(picture(part.file, part.size), part.caps!);
-  const mid = part.size[1] >> 1;
-  return [reach(light, mid, -1), reach(light, mid, 1)];
+  const h = light.length;
+  const head = Math.floor(h / THIRD);
+  const foot = h - Math.floor(h / THIRD) - 1;
+  const [rise, at0] = line(light, head, foot);
+  const shaded = Math.abs(rise * (foot - head)) > FLAT;
+  const reach = (start: number, step: number): number => {
+    const beside = rise * start + at0;
+    // The rows of the third behind the walk, the nearest last.
+    const behind = step > 0 ? light.slice(head, foot + 1) : light.slice(head, foot + 1).reverse();
+    let y = start;
+    while (y + step >= 0 && y + step < h) {
+      const last = behind.slice(-WINDOW);
+      const own = shaded ? last.reduce((a, b) => a + b, 0) / last.length : beside;
+      if (Math.abs(light[y + step]! - own) > FLAT) break;
+      y += step;
+      behind.push(light[y]!);
+    }
+    return y;
+  };
+  return [reach(head, -1), reach(foot, 1)];
 }
 
 describe('the flat face of a plate up and down, the word face_inset (KIT 65)', { timeout: READS_MS }, () => {
@@ -114,7 +135,8 @@ describe('the flat face of a plate up and down, the word face_inset (KIT 65)', {
     expect(made.faults).toEqual([]);
     for (const name of ORDERED) expect(table!.asked, name).toContain(name);
     expect(Object.keys(table!.rows).sort()).toEqual([...table!.asked].sort());
-    for (const name of table!.asked) { expect(parts[name], name).toBeDefined(); expect(parts[name]!.kind, name).toBe('plate'); }
+    // Each a row of the register with two caps and a run between them (a plate, or a key or a badge laid as one).
+    for (const name of table!.asked) { expect(parts[name], name).toBeDefined(); expect(parts[name]!.caps?.length, name).toBe(ENDS); }
   });
 
   it('measured each on the very bytes the kit ships, and the register\'s row says what the table says', () => {
@@ -128,8 +150,14 @@ describe('the flat face of a plate up and down, the word face_inset (KIT 65)', {
       for (const n of row.inset) expect(Number.isInteger(n) && n > 0, `${name}: ${n}`).toBe(true);
       expect(top + bottom, name).toBeLessThan(row.size[1]);
     }
-    // No other row says the word, and none of these rows gains a `face` by it (the composer reads `face` today).
-    expect(Object.keys(parts).filter((n) => parts[n]!.face_inset !== undefined).sort()).toEqual(Object.keys(table!.rows).sort());
+    // No other picture says the word: a row that says it and is not asked says an asked row's picture and its inset
+    // (a name laid on another's picture). None of the eight gains a `face` by it (the composer reads `face` today).
+    for (const [name, part] of Object.entries(parts)) {
+      if (part.face_inset === undefined || table!.rows[name] !== undefined) continue;
+      const same = Object.values(table!.rows).filter((row) => row.file === part.file);
+      expect(same.length, `${name}: ${part.file}`).toBeGreaterThan(0);
+      expect(part.face_inset, name).toEqual(same[0]!.inset);
+    }
     for (const name of ORDERED) expect(parts[name]!.face, name).toBeUndefined();
   });
 
@@ -161,10 +189,10 @@ describe('the flat face of a plate up and down, the word face_inset (KIT 65)', {
     const stale = structuredClone(table!.rows);
     for (const row of Object.values(stale)) row.size = [row.size[0], row.size[1] + 1];
     const locked = build(ROOT, { insets: stale }) as Built;
-    // One refusal a picture: a row of states (the chip) says its resting state's row, which is refused under its own name.
+    // Every picture is refused under its own row's name: a row of states (the chip) says its resting state's row, which is refused under its own name.
     const own = table!.asked.filter((name) => parts[name]!.states === undefined);
     expect(own.length).toBeGreaterThan(0);
-    expect(locked.faults.filter((f) => f.includes(INSETS!)).map((f) => f.slice(0, f.indexOf(': '))).sort(), locked.faults.join('; ')).toEqual([...own].sort());
+    expect([...new Set(locked.faults.filter((f) => f.includes(INSETS!)).map((f) => f.slice(0, f.indexOf(': '))))].sort(), locked.faults.join('; ')).toEqual([...own].sort());
     for (const name of table!.asked) if (parts[name]!.states !== undefined) expect(own, name).toContain(`${name}.${parts[name]!.default_state}`);
     const before = beforeInsets(ROOT) as { faults: string[]; parts: Record<string, { file: string; size: [number, number]; caps: [number, number] }>; files: Map<string, Uint8Array> };
     expect(before.faults).toEqual([]);
