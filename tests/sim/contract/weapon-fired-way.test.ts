@@ -86,7 +86,7 @@ describe('weaponFired.way: the way a weapon\'s thing goes after the beat', () =>
       'the Rune Stones\' beat \'bounce\'',
       'the stone\'s NEW way',
       'Absent: no way is told, and a reader makes none up',
-      'Nobody writes it in this cut',
+      'WRITER of weaponFired.way:',
     ]) expect(said, bound).toContain(bound);
   });
 });

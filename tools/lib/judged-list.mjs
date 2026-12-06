@@ -69,7 +69,7 @@ export function judgedRows(cfg, env) {
       const row = {
         unit, view: entry.name, viewWord: viewWord(entry.name), kind: entry.kind, shows: typeof view.shows === 'string' ? view.shows : NONE,
         window: windowName, windowWord: windowName === null ? NONE : (cfg.windows?.[windowName]?.name ?? windowName),
-        seed: null, level: null, second: null, lengthSeconds: null, screen: null, moment: null, replay: null, end: null, endMoment: null, limit: null,
+        seed: null, level: null, second: null, lengthSeconds: null, screen: null, moment: null, replay: null, end: null, endMoment: null, scroll: null, afterEnd: null, limit: null,
         // The phase that first builds the unit, as the config holds it; a unit that names none says none.
         phase: Number.isInteger(u?.builtInPhase) ? u.builtInPhase : null,
         set: false, state: NONE,
@@ -96,6 +96,10 @@ export function judgedRows(cfg, env) {
       if (typeof view.end === 'string' && view.end.trim() !== '') row.end = view.end.trim();
       // A view of an end whose rule asks one moment of that screen names it too (tools/judged.mjs writes it: `endMoment`).
       if (row.end !== null && typeof view.endMoment === 'string' && view.endMoment.trim() !== '') row.endMoment = view.endMoment.trim();
+      // A still whose list is turned says so (`scroll`, the config's word, kept by tools/judged.mjs), and a still
+      // some calls of the loop after the ride's end says how many (`afterEnd`, written by tools/judged.mjs).
+      if (typeof view.scroll === 'string') row.scroll = view.scroll;
+      if (Number.isInteger(view.afterEnd)) row.afterEnd = view.afterEnd;
       // A view whose ride shows less than the table's words says so (tools/judged.mjs writes it: `limit`).
       if (typeof view.limit === 'string' && view.limit.trim() !== '') row.limit = view.limit.trim();
       if (entry.kind === 'clip') row.lengthSeconds = view.lengthSeconds;
@@ -126,6 +130,10 @@ export function judgedRows(cfg, env) {
 const cell = (text) => String(text).replace(/\|/g, '/').replace(/\s*\n\s*/g, ' ').trim();
 const code = (text) => `\`${text}\``;
 
+/** What a row says of a still whose list is turned: by what, where, and how far (tools/lib/game-page.mjs, turnToEnd). */
+export const scrollWords = (word) => `The list under the window's middle is turned to its ${word} by the wheel, as a player turns it.`;
+/** What a row says of a still some calls of the loop after the ride's last step: the death moment, before the end's screen stands. */
+export const afterEndWords = (calls) => `The still is ${calls} ${calls === 1 ? 'call' : 'calls'} of the loop after the ride's last step, in the death moment, before the end's screen stands.`;
 /**
  * What a row of a ride's end says of the end, after the table's own words: the screen, and its moment where the view holds one.
  * @param {string} end @param {string | null} [moment]
@@ -141,7 +149,7 @@ export function rowCells(row) {
   // screen's name, "so that a reader of the judged list sees it without opening the picture".
   // The lead's rulings of Dec 3, 2026, 10:42 and 11:13 PM MT: a view whose ride shows less than the kit's words
   // says the limit in its row.
-  const after = [row.end === null ? null : endWords(row.end, row.endMoment ?? null), row.limit ?? null].filter((words) => words !== null);
+  const after = [row.end === null ? null : endWords(row.end, row.endMoment ?? null), (row.scroll ?? null) === null ? null : scrollWords(row.scroll), (row.afterEnd ?? null) === null ? null : afterEndWords(row.afterEnd), row.limit ?? null].filter((words) => words !== null);
   const shows = after.length === 0 ? row.shows : `${row.shows}${row.shows === NONE ? '' : '. '}${after.join(' ')}`;
   const phase = row.phase === null || row.phase === undefined ? NONE : String(row.phase);
   return [code(row.unit), row.viewWord, shows, row.seed === null ? NONE : String(row.seed), row.level ?? NONE, second, window, phase, replay].map(cell);

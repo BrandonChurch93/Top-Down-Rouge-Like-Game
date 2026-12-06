@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { CLOCKS, DIAGNOSTICS, FLASHINGS, OUT, askOf, fileNames } from '../../tools/view.mjs';
 import { headlessHashes } from '../../tools/views.mjs';
-import { windowNames } from '../../tools/lib/game-page.mjs';
+import { SCROLLS, afterEndSaid, windowNames } from '../../tools/lib/game-page.mjs';
 import type { SceneDiagnostic } from '../../src/contracts/level-scene';
 import type { TickClock } from '../../src/capture/game-interface';
 import { settingRow } from '../../src/ui/settings-rows';
@@ -73,9 +73,37 @@ describe('what npm run view is asked', () => {
     expect(() => ask({ tick: '0', flashing: 'bright' })).toThrow(new RegExp(`no Flashing "bright".*${FLASHINGS.join(', ')}`));
     expect(() => ask({ tick: '0', flashing: true })).toThrow(/no Flashing/);
   });
+
+  it('takes the word of a list turned to its end, for the still alone', () => {
+    expect(ask({ tick: '0' }).scroll).toBeNull();
+    for (const word of SCROLLS) expect(ask({ tick: '0', scroll: word }).scroll).toBe(word);
+    expect(() => ask({ tick: '0', scroll: 'middle' })).toThrow(new RegExp(`--scroll takes ${SCROLLS.join(', ')}`));
+    expect(() => ask({ tick: '0', scroll: true })).toThrow(/--scroll takes/);
+    // A clip is the ride as it runs: the wheel is no part of it, and the word without a still asks nothing.
+    expect(() => ask({ tick: '0', scroll: SCROLLS[0], clip: '1', 'no-still': true })).toThrow(/--scroll is of the still/);
+  });
 });
 
 describe('the names of the files', () => {
+  it('say a list turned to its end in the still\'s name and not in the clip\'s', () => {
+    const turned = ask({ tick: '7', scroll: SCROLLS[0], clip: '5' });
+    expect(fileNames('la.json', turned.place, firstWindow, turned)).toEqual({ still: `la-s7-${firstWindow}-scroll-${SCROLLS[0]}.png`, clip: `la-s7-${firstWindow}-5s.mp4` });
+  });
+
+  it('takes --after-end as a whole number of calls of the loop after the ride\'s last step, of the still alone and never with --scroll or a clip, and names the still by it', () => {
+    expect(ask({ tick: '0' }).afterEnd).toBeNull();
+    expect(ask({ tick: '9', 'after-end': '0' }).afterEnd).toBe(0);
+    expect(ask({ tick: '9', 'after-end': '12' }).afterEnd).toBe(12);
+    for (const bad of ['-1', '1.5', 'soon', true]) expect(() => ask({ tick: '9', 'after-end': bad }), String(bad)).toThrow(/--after-end takes a whole number/);
+    expect(() => ask({ tick: '9', 'after-end': '3', scroll: SCROLLS[0] })).toThrow(/--after-end and --scroll/);
+    expect(() => ask({ tick: '9', 'after-end': '3', clip: '2' })).toThrow(/--after-end and --clip/);
+    const after = ask({ tick: '9', 'after-end': '12' });
+    expect(fileNames('la.json', after.place, firstWindow, after).still).toBe(`la-s9-${firstWindow}-after-end-12.png`);
+    expect(afterEndSaid({ afterEnd: 12, endSha256: 'abcdef0123456789' })).toBe('; 12 calls of the loop after the ride\'s last step, in the death moment (the picture of the step itself is another: sha256 abcdef012345)');
+    expect(afterEndSaid({ afterEnd: 1 })).toBe('; 1 call of the loop after the ride\'s last step, in the death moment');
+    expect(afterEndSaid({})).toBe('');
+  });
+
   it('hold the replay, the place, the window, and what differs from the plain picture', () => {
     const still = fileNames('replays/la.json', ask({ tick: '7' }).place, firstWindow, ask({ tick: '7' }));
     expect(still).toEqual({ still: `la-s7-${firstWindow}.png`, clip: null });

@@ -47,6 +47,77 @@ export const FIRST = 'title';
 /** The built page. */
 const PAGE = 'index.html';
 
+/**
+ * THE MOST A SCRIPT OF THE BUILD MAY BE, in bytes (the lead's ruling of Dec 6, 2026, 6:58 AM MT, C: "no script
+ * over 1,000,000 B"): the mark fills a file at a time, so its longest stand is the largest first file coming.
+ * A number of the build, no number of the game.
+ */
+export const SCRIPT_MOST = 1_000_000;
+/**
+ * A piece of the lists is cut near this many bytes of source.
+ * PICK (the ruling names the most, not the cut): 700,000. The bundler cuts "close to" its figure and weighs the
+ * source, not the script it writes, and one file is never cut: MEASURED on the T52 cut, the largest piece is one
+ * file alone of 800,784 B (src/data/sound.json) and every other is under the pick. Easiest to undo: this line.
+ */
+const PIECE = 700_000;
+/** The families of the layouts, the longest name first (a name may end as a shorter one does): the kit's rules name them. */
+const FAMILIES = Object.keys(JSON.parse(readFileSync(new URL('../../src/data/ui/rules.json', import.meta.url), 'utf8')).shapes).sort((a, b) => b.length - a.length);
+/** A layout of the tree: src/ui/layouts/<screen>/<moment>_<family>[_tNNN].json (src/ui/layouts.ts `layoutPath`). */
+const LAYOUT = new RegExp(`[\\\\/]src[\\\\/]ui[\\\\/]layouts[\\\\/]([^\\\\/]+)[\\\\/][^\\\\/]+_(${FAMILIES.join('|')})(_t\\d+)?\\.json$`);
+
+/**
+ * The script a layout lies in: one for each family, Text size and screen (the lead's ruling of Dec 6, 2026,
+ * 9:29 AM MT: "BY SCREEN [...] one for each family, Text size and screen"), `layouts-<family>[_tNNN]-<screen>`.
+ * Null for a file that is no layout.
+ * WHY NOT ONE A FAMILY AND SIZE (the first ruling, 8:52 AM, 24 files): the app holds every bar of every family
+ * and Text size (src/app/game.ts `everyBar`), so each family's whole file, 3.7 to 4.5 MB, was asked for by the
+ * time the Title's line was quiet: 49 MB (MEASURED, pipeline/art/dev/files-asked-probe.mjs).
+ * @param {string} id the file's whole path
+ * @returns {string | null}
+ */
+export function layoutScript(id) {
+  const m = LAYOUT.exec(id);
+  return m === null ? null : `layouts-${m[2]}${m[3] ?? ''}-${m[1]}`;
+}
+
+/**
+ * THE BUILD'S SCRIPTS, CUT BY THE FOLDERS' SEAMS: what vite.config.ts gives the bundler as
+ * `build.rollupOptions.output` (the lend of that word, the lead's mail of Dec 6, 2026, 8:28 AM MT). Without it
+ * the bundler writes one script for each file a line asks for later (3,411 layouts, one each) and one for all
+ * that the game's first lines share (2,235,442 B on T52's joined head 797e7172). The groups, the first that takes a file has it:
+ *   layouts   each layout, by `layoutScript`;
+ *   library   the engine and what else comes from node_modules, kept apart by which entries ask for it (what a
+ *             line asks for later stays later), each part with the files it asks for (the bundler's own way:
+ *             MEASURED without it, the engine's first script asked at once for the parts that are for later);
+ *   layouts   src/ui/layouts.ts, the map of every layout to its script and the largest file of code, with the
+ *             one file of code it reads (src/ui/window-rule.ts, which reads a list alone): so the map asks for
+ *             nothing of the game's script, which asks for the map;
+ *   world     the painted world and the scenes (src/world, src/scenes), kept apart the same way: the page's own
+ *             script reads a few files of them, and a script's first line waits for every script its first
+ *             lines ask for. MEASURED with the world in one script: the page's script waited for 41 scripts of
+ *             6,899,272 B and the mark's fill stood 6.9 s at 1,000,000 bytes a second before it was watched;
+ *   data      every other list (.json), kept apart as the library is, in pieces near `PIECE`.
+ * What is in no group lies where the bundler lays it: the game's script (the screens and the app), the rules'.
+ * WHY BY SEAMS: a script runs after the scripts its first lines ask for, so a cut is safe where the files of one
+ * side never ask for the other's: a list asks for nothing, the library for the library alone, the world for
+ * nothing of the screens or the app. MEASURED: a cut by size alone, across the folders, stopped the page at its
+ * start ("Cannot read properties of undefined"). tests/page/boot-mark-scripts.test.ts holds the seams on the build.
+ * @returns {{ codeSplitting: { groups: { name: string | ((id: string) => string | null), test?: RegExp, priority: number, entriesAware?: boolean, includeDependenciesRecursively?: boolean, maxSize?: number }[] } }}
+ */
+export function scripts() {
+  return {
+    codeSplitting: {
+      groups: [
+        { name: layoutScript, priority: 5 },
+        { name: 'library', test: /[\\/]node_modules[\\/]/, priority: 4, entriesAware: true },
+        { name: 'layouts', test: /[\\/]src[\\/]ui[\\/](?:layouts|window-rule)\.ts$/, priority: 3, includeDependenciesRecursively: false },
+        { name: 'world', test: /[\\/]src[\\/](?:world|scenes)[\\/].*\.ts$/, priority: 3, entriesAware: true, includeDependenciesRecursively: false },
+        { name: 'data', test: /\.json$/, priority: 1, entriesAware: true, maxSize: PIECE },
+      ],
+    },
+  };
+}
+
 /** The bytes of a file of the bundle by its own text (a made-up bundle's; the build's files are weighed as written). */
 function codeBytes(file) {
   if (file.type === 'chunk') return Buffer.byteLength(file.code);

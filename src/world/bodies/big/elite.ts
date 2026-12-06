@@ -64,6 +64,11 @@ export interface EliteMoment {
   readonly hitAt?: number | undefined;
   readonly speed?: number | undefined;
   readonly deadAt?: number | undefined;
+  /**
+   * The rules hold him (the item's bit of a stun: a Freeze, game-plan/GAME-PLAN-systems.md l.175, "it cannot move
+   * or attack"; src/sim/enemies/index.ts, `standStill`): he stands as a regular does (`alive`, below). Absent: free.
+   */
+  readonly held?: boolean | undefined;
 }
 
 export function eliteMomentOf(item: WorldItem): EliteMoment {
@@ -74,6 +79,8 @@ export function eliteMomentOf(item: WorldItem): EliteMoment {
     until: typeof more.until === 'number' ? more.until : undefined,
     card: typeof more.card === 'string' || typeof more.card === 'number' ? more.card : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
+    // as a regular's (src/world/bodies/regular.ts, frozenOf): the bit of a stun, and never of a dead body
+    held: item.deadAt === undefined && (item.flags & FLAG.stunned) !== 0,
   };
 }
 
@@ -154,9 +161,16 @@ function attackPose(a: EliteAttack, state: 'tell' | 'strike' | 'recover', left: 
 }
 
 /** The pose of a living elite, without its rim. */
-function alive(clips: EliteClips, at: EliteMoment, now: number): Bare {
+function alive(clips: EliteClips, at: EliteMoment, asked: number): Bare {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad;
-  const hit = at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks ? now - at.hitAt : -1;
+  // HELD (the lead's ruling of Dec 6, 2026, 7:48 AM MT, "A HELD GIANT HOLDS HIS KEY as a regular does"; PICK: an
+  // elite the same, src/world/bodies/clip.ts, "held in ice it stands in the first key of its idle ... with no
+  // breath, no lean and no recoil from a hit (the hit's flash still shows). An attack it was in stands still by
+  // its own clock"): no hit is read, an attack's clock is read at the whole tick (the rules move its end on by
+  // one each held tick, `standStill`; the share between two ticks would shake it), and where he does not attack
+  // he stands in his idle's first key. To undo: `held` false in eliteMomentOf.
+  const held = at.held === true, now = held ? Math.floor(asked) : asked;
+  const hit = !held && at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks ? now - at.hitAt : -1;
   if ((at.state === 'tell' || at.state === 'strike' || at.state === 'recover') && at.until !== undefined) {
     const a = eliteAttackOf(clips, at.card);
     if (a) {
@@ -174,6 +188,7 @@ function alive(clips: EliteClips, at: EliteMoment, now: number): Bare {
     const c = clips.hit, key = keyAt(c, hit), back = 1 - easeOut(hit / c.ticks);
     return { frame: `hit-${key + 1}`, clip: 'hit', key, t: hit, squash: -sq * back, tilt: -tilt * back, alpha: 1 };
   }
+  if (held) return { frame: 'idle-1', clip: 'idle', key: 0, t: 0, squash: 0, tilt: 0, alpha: 1 };
   if (at.since !== undefined && now - at.since >= 0 && now - at.since < clips.arrival.ticks) {
     const c = clips.arrival, t = now - at.since, key = keyAt(c, t), share = t / c.ticks;
     // he lands tall and settles: the stretch is gone by the clip's end
@@ -202,7 +217,8 @@ function rimIn(clips: EliteClips, at: EliteMoment, now: number): number {
 
 /** The pose of an elite at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function elitePoseAt(clips: EliteClips, at: EliteMoment, now: number): ElitePose {
-  if (at.deadAt === undefined) return { ...alive(clips, at, now), rim: rimIn(clips, at, now), rimDark: 0 };
+  // (a held elite's rim is whole: he stands ready in his idle's key, whatever of his arrival was left)
+  if (at.deadAt === undefined) return { ...alive(clips, at, now), rim: at.held === true ? 1 : rimIn(clips, at, now), rimDark: 0 };
   const c = clips.death, t = clamp(now - at.deadAt, 0, c.ticks), key = keyAt(c, t), last = c.starts[c.starts.length - 1]!;
   // PICK (the column Elite, Death: "impact, crest/shape breaks stance, weight goes down, slow rim goes dark"):
   // through the last key the rim goes dark, and the body lies and goes with it, as a regular's last key does
