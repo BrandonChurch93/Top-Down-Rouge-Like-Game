@@ -86,8 +86,18 @@ and a keg say neither.
 `BossFight.entryMarks` (the contract's T49) is written by a role that tells a call since J2b's ROW 3, below:
 the Skylord's Rookery Call today (`skylord.ts`, `startCall`, `move`), the Warlord's Call to Arms when its part
 lands, by the two words `tellEntryMarks` and `keepEntryMarks` of `role.ts`. A signature never writes or
-deletes the key. Helpers a signature's beat brings (`Beat.helpers`) and the Bombardier's come with no tell of
-their own and write no key; a signature whose card tells entry marks of its own asks the seat for it.
+deletes the key.
+
+**A BEAT THAT BRINGS HELPERS TELLS THEIR ENTRY MARKS BY ONE WORD: `helpers: { ..., marks: true }`** (J2b's
+block of Dec 6, 2:35 AM MT, below; the lead's ruling of 2:19 AM MT: "a helper that enters during a fight
+enters on a mark that was told through the beat's tell, unless the land's card says by name that it does
+not"). The points are fixed on the beat's first tick (the beat's own `at`, or the role's:
+`BeatHost.entryPoints`, the Skylord's alone today), stand as `BossFight.entryMarks` through the tell and the
+strike to the tick the helpers step in, and go on the tick a hit, a `BeatEnd`, a stand or a Rise again ends
+the beat, with no helper. A beat that leaves the word out tells no mark, as before: its land's card must say
+so by name. On a role without `entryPoints` (the Bombardier, the Runner, the Marksman, the Warlord today)
+the beat names its places in `at`, or the beat throws on its first tick. The signature writes the one word
+and never the key. The Bombardier's own loop-start helpers write no key (asked of the lead, 2:23 AM MT).
 
 ## J2b: THE OPEN ROWS OF ROWS 2 AND 3 (kept by name; the lead's word of Dec 6, 2026, 2:12 AM MT; written 2:13 AM MT)
 
@@ -111,8 +121,106 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   row 4 sha (`warlord.ts`, one writer at a time); red first in `tests/sim/boss/warlord-entry-marks.test.ts`.
 - **OPEN: `entryMarksStray(fight, tick)`** (the contract's c365001c) is asked by no test of the seat: not in
   this base. After the merge `skylord-entry-marks.test.ts` asks it with the tick.
-- **OPEN, NOT MINE TO RULE: LAND 5's FLIERS COME WITH NO ENTRY MARK TOLD** (row 3's pick 2, MEASURED). The
-  lead's and SIGNS A's to say; mailed to J2 at 2:13 AM MT.
+- **CLOSED ON THE SEAT'S SIDE (d3c43276, the block below): LAND 5's FLIERS COME WITH NO ENTRY MARK TOLD**
+  (row 3's pick 2, MEASURED). Ruled by the lead at 2:19 AM MT; the beats have the word. OPEN FOR SIGNS A: the
+  one line `marks: true` in `src/sim/boss/skylord-la5.ts` l.118, over the seat's sha, with their test.
+- **OPEN: A ROLE WITH NO ENTRY POINTS OF ITS OWN** (`BeatHost.entryPoints`): the Bombardier, the Runner, the
+  Marksman and, until its part lands, the Warlord. A beat of theirs that asks `marks: true` with no `at`
+  THROWS on its first tick (MEASURED, clause 6 of `beat-helpers-marks.test.ts`). No signature asks today
+  (STATED, by a search of `src/sim/boss` for `helpers:`). The first caller names its places in `at`, or asks
+  the seat for the role's `entryPoints`, red first.
+- **OPEN: A DEATH IN A BEAT'S TELL ON A ROLE OTHER THAN THE SKYLORD** leaves the beat's key until the frame
+  takes it off at the fight's end (`index.ts`, clearMade, J's 948f885c: in main, NOT in this base). The
+  Skylord's `died` deletes it (MEASURED, clause 3); the Warlord's will with its part; the other three roles
+  have no `died` line for it and no caller. NOT TESTED on them. The first caller owes the red test.
+- **OPEN, NOT MINE TO RULE: LAND 5's RUNNER BRINGS TWO HELPERS BY A BEAT WITH NO MARK ASKED**
+  (`src/sim/boss/runner-la5.ts` l.111, Cut Loose: `helpers` with `at`, the sled's two sides, and no `marks`;
+  STATED by a search of `src/sim/boss` for `helpers:`, the only caller beside `skylord-la5.ts` l.118). The
+  ruling's general rule touches it unless the card says by name that it does not
+  (`boss-cards/LA5-frostpeak-pass.md` l.244: "the Snow Stalkers break free as the fight's 2 helpers"). My
+  pick, said and not built on: it stays without the word, the two were in sight in the traces and the beat's
+  neutral ring at the harness is their tell; they do not enter. If the lead rules the other way it is one
+  word in that file (its `at` stands, the Runner needs no `entryPoints`). Mailed to the lead with the hand-in.
+- **OPEN: THE BOMBARDIER'S LOOP-START HELPERS AND THE RULING OF 2:19 AM MT.** Asked of the lead at 2:23 AM MT
+  with the pick "they stay as the plan says, no mark" (l.362, l.107); no answer yet. Built: no mark.
+
+## J2b: A BEAT TELLS ITS HELPERS' ENTRY MARKS, `Beat.helpers.marks` (Dec 6, 2026, 2:35 AM MT)
+
+Signed J2b. Branch `agent/boss-2b`, over row 3's db05b3a7; two commits and this block: 9e50e565 (the red
+test alone), d3c43276 (the cure). The lead's ruling of 2:19 AM MT on land 5's Skylord, and its general rule.
+
+**What moved.**
+
+- `src/sim/boss/beat.ts`: `Beat.helpers` gains `marks?: true`; `Interlude.helpers` gains `told?: true`
+  (written only where a beat asks: the bag of every beat built today is as it was); `BeatHost` gains the
+  optional `entryPoints(state, ctx, fight, body, count)`; one inner function `keepTold` keeps the key, called
+  where a beat or a stand is laid, the tell ends, the helpers come, the beat is ended early or is over;
+  `clear` (a Rise again) takes the key off.
+- `src/sim/boss/role.ts`: `tellEntryMarks(fight, marks, from, liveAt, endAt = liveAt)`; the PICK over it
+  rewritten (J2's word of 2:21 AM MT: the old one, "a signature's beat that brings helpers ... writes no
+  key", is overtaken). What is left of it: the Bombardier's loop-start helpers.
+- `src/sim/boss/skylord.ts`: the host's `entryPoints` (round the wall from the way she faces on the beat's
+  first tick, `entryMarks(fight, aim, count)`, as her call's); in `move` the role's own keep line runs only
+  while the phase is not 'beat' (in a beat the key is the beats').
+- `tests/sim/boss/beat-helpers-marks.test.ts`, new, six clauses.
+
+**The rule built.** A beat with `helpers.marks` fixes its points on its first tick, at most `count` of them,
+copies. The key: `from` the beat's first tick, `liveAt` the tick its tell ends, `endAt` the tick its strike
+ends, on which the helpers step in, each at a point told, in order, as many as the cap leaves room for; the
+state of that tick is the first without the key. A hit that cuts the beat, a `BeatEnd`, a stand, a Rise
+again: the key is gone on that tick and no helper comes. A beat or a stand laid over a role's call in its
+tell takes the call's key off, as the role's line did.
+
+**DOES THE SCENE DRAW IT (the lead's question).** MEASURED by reading, two answers. On this branch's base
+(bb9f84f1) NO: `src/scenes/level/model.ts` `wallMarks` (l.2870) reads the role's bag (`phase` 'tell',
+`attack` 'call') and the giant's, never the key, so a beat's marks are not drawn there. On tonight's trial
+(origin/trial/t50 b3531f06) YES: `wallMarks` (l.3588 to l.3603) reads `entryMarksOf(fight)` first, draws
+every point as `ENTRY_TELL` before `liveAt` and `ENTRY_LIVE` from `liveAt`, "for as long as the fight
+carries the word". So once T50 has landed the marks painter and the scene builder are owed nothing new: a
+beat's marks are drawn as a tell through the tell and as live through the strike. NOT RUN: no scene test
+over a beat's key (the scene is not my path, and the base's scene does not read it).
+
+**RED FIRST, MEASURED** (db05b3a7 with the test alone, Dec 6, 2:25:20 to 2:25:22 AM MT, `npx vitest run
+tests/sim/boss/beat-helpers-marks.test.ts`): 5 failed, 1 passed of 6 (clause 5, a beat that does not ask,
+is green before and after by its nature). First assertion: "the key through the beat's tell, tick 400 (the
+beat began at 400; the bag's part from 400 to 466): expected null not to be null".
+
+**MEASURED, the code as built (d3c43276).**
+
+- The file and `skylord-entry-marks.test.ts`, 2:26:30 to 2:26:34 AM MT: 6 of 6 and 5 of 5.
+- Mutations of the cure, each put back (2:26:34 to 2:26:57 AM MT; the file restored, `cmp` equal): no
+  take-off at a cut, clause 2 red; none at the strike's end, clauses 1, 3, 4, 6 red; none in `clear`,
+  clause 6 red; no re-stamp where the tell ends, 6 of 6: it writes the values the tell's stamp wrote, an
+  equal mutant under these clauses, NOT CAUGHT by any test.
+- `npx tsc --noEmit`: exit 0, nothing printed.
+- `nice -n 15 npx vitest run tests/sim/boss`, alone on the machine (reads beside it only), 2:28:02 to
+  2:33:24 AM MT: exit 0, 243 of 243 files, 4,334 passed, 21 skipped, 11 todo (4,366), 320.92 s. Row 3's run
+  was 242 files and 4,328 passed: the one new file and its six.
+- `tests/sim/contract/entry-marks.test.ts` and `tests/scenes/level/entry-mark.test.ts`, 2:33:29 to 2:33:32
+  AM MT: 6 of 6.
+- `node tools/picks.mjs`: "2323 picks in 495 files" (row 3: 2322); `work/PICKS.md` put back, not committed.
+
+**NOT RUN.** `npm test` whole (the lead's word of 1:37 AM MT), `npm run build`, the replay of the stored
+rides, the Chromium suites, any land-5 ride with the word asked (`skylord-la5.ts` is SIGNS A's and does not
+ask it yet). Which stored rides move: none, STATED by reading: no built beat asks the word, and a beat that
+does not ask writes nothing new into the bag or the fight (clause 5, MEASURED on one beat).
+
+**PICKS.**
+
+1. The marks stand to the tick the helpers step in, the strike's end, not only to the tell's end. The ruling
+   names the tell ("STAND through her 1.0 s inhale"); a beat's helpers come at its strike's end, and a mark
+   gone before its helper enters tells nothing. As a giant's call's. Undo: `endAt` is `liveAt` in
+   `keepTold` and the key goes where the tell ends.
+2. Every point of `count` is told whatever room the cap leaves; the helpers that come take the first
+   points. Undo: tell only the points the cap leaves room for on the first tick.
+3. The word is opt-in: a beat built today tells nothing new until its builder writes `marks: true`. The
+   ruling's "unless the land's card says by name" is then the builder's to answer, beat by beat. Undo: the
+   word's sense turned, `marks: false` to leave them out.
+4. A beat that asks with no points at all throws, it does not come silent. Undo: no mark and the helpers
+   as before.
+5. The points are the role's as its own call lays them (the Skylord: round the wall from her facing on the
+   beat's first tick), fixed there; the helpers then enter at those points and not at ones laid anew at the
+   strike's end. Undo: none short of the ruling's.
 
 ## J2b: ROW 3, THE SKYLORD'S PART: the Rookery Call writes `BossFight.entryMarks` (Dec 6, 2026, 2:12 AM MT)
 
