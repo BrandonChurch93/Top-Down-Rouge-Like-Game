@@ -26,8 +26,9 @@
 //    ground but what his card left there to outlive him (`own.stays`: a snag, the glyph, a pool, a ridge, the
 //    veteran Dread Champion's last ring; ENEMIES-behaviours.md l.517, "Drop pending or live land effects on an
 //    arena boundary or stage end, not merely because their source gets hit").
-// What it does NOT hold: how often a card begins, how it reads on the page, a ride of a whole level, a second
-// seed, his children after him, what a knight who STANDS meets (row O681 of the mapper's list, ruled:
+// Each case rides on each seed of the integration bed (BED_SEEDS), every one a ride of its own.
+// What it does NOT hold: how often a card begins, how it reads on the page, a ride of a whole level, a seed
+// beyond the bed's, his children after him, what a knight who STANDS meets (row O681 of the mapper's list, ruled:
 // against him some cards begin once and no more; ./module.test.ts holds the switch), or the director's word
 // `eliteArrived.veteran` (the contract's V5; the director sends none today: rows O450 and O651, not mine).
 //
@@ -64,7 +65,6 @@ import { atWindowItself, idByName, rulesOf } from './bed';
 const REAL_LOOP_MS = 240_000;
 
 const data = buildData();
-const SEED = BED_SEEDS[0];
 /** The first level on which the elites wear their veteran's trim, by the data's own name of it. */
 const VETERAN_FROM = data.number('elite_veteran_from_level');
 /** The cards as the hand reads them, plain: their names, their headings and the keys of their numbers. */
@@ -97,9 +97,9 @@ function levelsOf(land: string, from: number): LevelId[] {
 /**
  * A ride of a level whose elite of that slot arrives on its first ticks: the slot is named due once, before
  * the director's first step, and the director brings him as it brings every elite, and everybody after him.
- * `far`: how wide the knight's circle is, in L. Null when no elite arrived within a second.
+ * `far`: how wide the knight's circle is, in L; `seed`: the ride's seed. Null when no elite arrived within a second.
  */
-function rideOf(level: LevelId, slot: number, far: number): Ride | null {
+function rideOf(level: LevelId, slot: number, far: number, seed: number): Ride | null {
   const start: RunStart = { ...firstRideStart(data), level, firstRun: false };
   const built = buildModules();
   let told = false;
@@ -116,9 +116,9 @@ function rideOf(level: LevelId, slot: number, far: number): Ride | null {
       },
     },
   };
-  const sim = createSim(start, SEED, 'computer', modules);
+  const sim = createSim(start, seed, 'computer', modules);
   const state = sim.state;
-  const answers = new EveryTickRider(SEED);
+  const answers = new EveryTickRider(seed);
   /** The middle of the knight's circle: `far` beside the place he starts on, so that the circle goes through it. */
   const mid = { x: state.rider.pos.x + far, y: state.rider.pos.y };
   /**
@@ -157,12 +157,12 @@ function rideOf(level: LevelId, slot: number, far: number): Ride | null {
 }
 
 /** The ride of the first level of the elite's own land, from that level on, that brings him, and of its first slot that does. */
-function rideTo(name: string, from: number, far: number): { ride: Ride; level: LevelId } {
+function rideTo(name: string, from: number, far: number, seed: number): { ride: Ride; level: LevelId } {
   const who = idByName(name);
   for (const level of levelsOf(who.land, from)) {
     const slots = data.level(level).eliteTimesS.length;
     for (let slot = 0; slot < slots; slot++) {
-      const ride = rideOf(level, slot, far);
+      const ride = rideOf(level, slot, far, seed);
       if (ride && ride.body === who.id) return { ride, level };
     }
   }
@@ -185,14 +185,14 @@ describe('the sixteen named elites on the real loop: each plays both of his card
   });
 
   for (const name of names) {
-    for (const veteran of [false, true]) {
-      it(`${name}${veteran ? ', a veteran' : ''}: brought by the director, he begins both of his cards against a knight who rides, lays nothing that is not theirs, and killed he leaves only what a card left to the ground`, { timeout: REAL_LOOP_MS }, () => {
+    for (const veteran of [false, true]) for (const seed of BED_SEEDS) {
+      it(`${name}${veteran ? ', a veteran' : ''}, seed ${seed}: brought by the director, he begins both of his cards against a knight who rides, lays nothing that is not theirs, and killed he leaves only what a card left to the ground`, { timeout: REAL_LOOP_MS }, () => {
         const cards = cardsOfElite((s) => probe.ctx.ticks(s), probe.data.stepHz, name, veteran);
         const headings = cards.map((c) => c.heading);
         /** The land's rules his cards lay or follow: the module holds their rest, and the Glamour's copy, under his number. */
         const rules = [...rulesOf(cards), ...(cards.some((c) => c.glamour) ? [GLAMOUR_RULE] : [])];
         const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-        const { ride, level } = rideTo(name, veteran ? VETERAN_FROM : 1, far);
+        const { ride, level } = rideTo(name, veteran ? VETERAN_FROM : 1, far, seed);
         const { sim, state } = ride;
         expect(cards.length, 'his cards in this trim').toBe(all.filter((c) => c.elite === name).length);
         expect(state.meta.level.level >= VETERAN_FROM, `${level}: the level's trim, as the hand reads it`).toBe(veteran);
