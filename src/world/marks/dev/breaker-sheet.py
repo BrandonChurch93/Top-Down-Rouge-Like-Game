@@ -153,7 +153,7 @@ def sheet(st, window, floor, pair, pair_word, main, out):
     m0 = grid[0][2]
     title = f"DUSK KNIGHT  ·  THE SIEGE-BREAKER OGRE'S CHARGE LANE, {pair_word} of its tell  ·  the band as built beside the band with two chevrons  ·  {WINDOW_WORDS[window]} {f0['width']}x{f0['height']} at 100%, {FLOOR_WORDS[floor]}"
     notes = [
-        f"NOTHING WIRED: the marks' dev page on main {main}. The lane is the fight's own ({m0['long']:.1f} L long, as wide as his body, its tell {m0['tell']} ticks of {m0['hz']} a second); the Ogre stands at its first end in his charge's tell, his picture main {main}'s. Left: the game as built. Right: the same tick with two filled chevrons laid by hand tight behind the head's line, by the marks' child bandChevrons, which no painter calls; laid over the whole picture, so a body or a wall in the lane would not cover them here.",
+        f"NOTHING WIRED, HAND-SET: the marks' dev page on main {main}; the lane, the Ogre and the rider are laid into its state by hand, no rules run. The lane as the fight lays it ({m0['long']:.1f} L long, as wide as his body, its tell {m0['tell']} ticks of {m0['hz']} a second), the Ogre at its first end in his charge's tell, his picture main {main}'s. Left: the game's painter as built. Right: the same tick with two filled chevrons laid by hand tight behind the head's line, by the marks' child bandChevrons, which no painter calls; laid over the whole picture, so a body or a wall in the lane would not cover them here.",
     ]
     head = head_of(w, title, notes, small, mid, bold, big)
     body = Image.new("RGB", (w, len(grid) * (ch + CAP + FOOT + GAP)), PAPER)

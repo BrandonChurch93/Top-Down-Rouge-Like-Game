@@ -89,8 +89,8 @@ export const ROWS: readonly Row[] = [
     reason: 'The lay of the sheet of the Rallying Roar\'s gust (card W2): it lays the Warlord\'s fight with the Roar in the role\'s bag by hand and places the rider in the ring.',
   },
   {
-    file: 'src/world/marks/dev/pack-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare'],
-    reason: 'The state of the dev page of a pack under ice: two packs and two marks beside the rider, from the rules\' own fixture.',
+    file: 'src/world/marks/dev/pack-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare', 'place'],
+    reason: 'The state of the dev page of a pack under ice: two packs and two marks beside the rider, from the rules\' own fixture; for the sheet of the Breaker\'s charge lane it places the rider beside the lane\'s far end by hand.',
   },
   {
     file: 'src/world/marks/dev/pack.ts', owner: 'the marks\' painter (Q6)', sets: ['wave'],

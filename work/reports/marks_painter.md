@@ -13,6 +13,15 @@ Breakers lane stays way B and carries no word; I rule by eye after your sheet." 
 sheet line; it holds main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 and the facing blade's row f13b9832, whose eleven
 names the data does not hold yet). NOTHING IS WIRED: no painter calls the child.
 
+REMADE 10:31 PM MT (the sheets mailed at 10:26 PM MT did not say it): THE SHEETS ARE HAND-SET, and each now says
+so in its head: the lane, the Ogre and the rider are laid into the page's state by hand, no rules run; the left
+column is the game's painter on that state. The cells are the same stills; the head's words alone changed (and
+with them each sheet's height and name). SIGNS A's word (cards_chests_builder, 10:29 PM MT): "change the row of
+src/world/marks/dev/pack-state.ts in tests/sim/cards/outside-rides.list.ts IN YOUR OWN COMMIT ...: `sets: ['bare',
+'place']` and your reason line as you wrote it, that one row alone ... a sheet made of it is HAND-SET and says so."
+That one row is changed in this commit; MEASURED 10:29 PM MT, alone: outside-rides.test.ts 1 file, 44 passed, 0
+failed. Not run again after it: tsc, the marks' list, the build (the figures below are of ebd1933b).
+
 WHAT IS BUILT (red first, each a commit):
 - c84730b8: RED, tests/world/marks/band-chevrons.test.ts: 6 failed of 6 (chevrons.ts had no bandChevrons).
 - 6ec1b980: chevrons.ts `bandChevrons(card, head, dark, pale, outsetL, w, fill)`: two filled chevrons tight behind
@@ -30,14 +39,14 @@ on every moment. The plan's own word stands behind it.
 THE SHEETS (committed under assets-src/marks/proof/, each read by eye before the mail; every cell a part of the
 drawn window of the marks' dev page on this tree; the Ogre's picture is main bb9f84f1's; each name begins "Dusk
 Knight - the Breaker's charge lane as built and with two chevrons by hand,"):
-- "... computer, pale floor, a quarter and a half, on main bb9f84f1 - 1738x1218.png" (1,469,169 B)
-- "... computer, pale floor, three quarters and the last step, on main bb9f84f1 - 1738x1218.png" (1,442,538 B)
-- "... computer, dark floor, a quarter and a half, on main bb9f84f1 - 1738x1218.png" (1,492,813 B)
-- "... computer, dark floor, three quarters and the last step, on main bb9f84f1 - 1738x1218.png" (1,466,056 B)
-- "... upright phone, pale floor, a quarter and a half, on main bb9f84f1 - 1028x2678.png" (2,003,513 B)
-- "... upright phone, pale floor, three quarters and the last step, on main bb9f84f1 - 1028x2678.png" (1,967,529 B)
-- "... upright phone, dark floor, a quarter and a half, on main bb9f84f1 - 1028x2678.png" (2,004,054 B)
-- "... upright phone, dark floor, three quarters and the last step, on main bb9f84f1 - 1028x2678.png" (1,964,386 B)
+- "... computer, pale floor, a quarter and a half, on main bb9f84f1 - 1738x1237.png" (1,474,205 B)
+- "... computer, pale floor, three quarters and the last step, on main bb9f84f1 - 1738x1237.png" (1,445,789 B)
+- "... computer, dark floor, a quarter and a half, on main bb9f84f1 - 1738x1237.png" (1,497,808 B)
+- "... computer, dark floor, three quarters and the last step, on main bb9f84f1 - 1738x1237.png" (1,470,432 B)
+- "... upright phone, pale floor, a quarter and a half, on main bb9f84f1 - 1028x2697.png" (2,005,876 B)
+- "... upright phone, pale floor, three quarters and the last step, on main bb9f84f1 - 1028x2697.png" (1,969,695 B)
+- "... upright phone, dark floor, a quarter and a half, on main bb9f84f1 - 1028x2697.png" (2,005,467 B)
+- "... upright phone, dark floor, three quarters and the last step, on main bb9f84f1 - 1028x2697.png" (1,966,588 B)
 
 MEASURED by the sheet tool from the drawn stills (dev/breaker-sheet.py; it writes no sheet where two cells are one
 picture; a tool's figures are STATED until a test holds them):
