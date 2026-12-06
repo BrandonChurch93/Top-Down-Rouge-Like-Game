@@ -2,6 +2,44 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 1:24 AM MT: ROW 1 OF THE 12:54 AM MAIL: the --write ride on the trial's head b3531f06 (branch agent/packs-t50-played, the child a06e3066)
+
+WHAT WAS RUN, alone, on the plain build of trial/t50 b3531f06 (build 0): `node tests/doorways/picture-memory-check.mjs
+--write`, 12:56:03 to 1:17:40 AM, then `node src/app/doorways/picture-memory.mjs` and `--check`. Nothing by hand.
+MEASURED: the ride wrote the row (played beside the land: wide 106.9 MB, ipad 113.4, phoneUpright 118.4,
+phoneSideways 115.2; before, at the start of 1.00: ipad 112.2); the ledger made again says PASS: 323 pictures, peak
+295.4 of 300 MB, LA1 by LA1.10 143.5 MB (whole 190.9), played ipad 113.4, with LA1.10 256.9 of the tripwire's 290.
+The quick list on the child: 33 files, 216 passed, 3 expected fail; the two files committed alone as a06e3066.
+THE RIDE'S OWN EXIT IS 1: 100 lines PASS, 6 lines FAIL, of two kinds, neither mended by me.
+
+(A) IN ALL FOUR WINDOWS: "the level the ledger counts of LA1 (LA1.10) holds of its land what the ledger counts and no
+sheet more" is red: of the land 141,886,608 B held, the table says 143,484,048. THE CAUSE, MEASURED by a probe of the
+files the page asks for (ipad, the check's own ride of LA1.10) and by the two readings of
+src/world/sheets/levels.ts `groupsOf` (with and without the scene's list): the page asks for every file of the
+level's list but ONE, assets/la1/la1-30.webp (512x780, 1,597,440 B, the group body-la1-warhorn-herald, the Herald's
+first picture). pipeline/art/LEVELS.tsv (made anew in 8ee4ac67 by pipeline/art/dev/levels.mjs) counts a level with
+the scene's list (`levelLooks`, the door's `enter(level, shown)`, WORLD T49b 9112b759); the app does not hand the
+list on: src/app/world.ts l.215 `this.door.enter(level)` and l.76 `door.enter(level)`. The one body the list adds in
+LA1 is the Warhorn Herald in the form `event` (levelLooks of LA1.10: `{look: enemy_la1_warhorn_herald, form: event}`),
+on LA1.6, LA1.7, LA1.8, LA1.9 and LA1.10, each by 1,597,440 B; LA1.1 to LA1.5 are the same by both readings. So what
+the seam was built to cure (a body of an event standing at the level's start) is not wired on the trial's head: on
+levels 6 to 10 the event's Herald has no sheet at the level's start. What he then shows (a stand-in, or a sheet that
+comes at first sight) is UNKNOWN, not ridden. Not of the first ten minutes (level 6 on). The ledger is on the safe
+side: it counts 1.6 MB the page does not hold.
+A BLINDNESS OF MY OWN CHECK, found beside it: the count is by the sizes of the textures held
+(tests/doorways/land-held.mjs, `heldOfFiles`: a file is told when no picture outside the list has its size). Since
+the pack was made anew la1-15.webp (the Castellan, of the level) and la1-7.webp (the Crossbowman's first picture, not
+of the level) are both 512x508: the level's count tells 24 of its 25 files, hence "23 textures of its 25" where the
+page in truth asked for 24. After the app's cure the line would stay red by that alone. MINE TO MEND, red first, a
+commit of its own: the land's other sheets of a shared size are told apart by the files the page asked for.
+
+(B) ipad: "the change of level by Next" and "by Retry" (judged/la1-1-none-seed-20261202-ipad.json) were not ridden:
+the stored ride is of the data set 19436012..., the tree's is dda77d72... (DV70). By the standing word I tell it and
+do not mend it: the lines ride again once that ride is recorded anew on the trial.
+
+NOT RUN: the whole run, tsc and the seams on the child (two rows of pipeline/ moved, no code); the draw cost; the
+hand-paint row was not ridden anew. Free disk 4.9 GB.
+
 ## Dec 5, 2026, 10:18 PM MT: main 054cb0ea merged (the T50 hand-in 2ced2aef), and THE COUNTED WORK OF A HAND'S FIRST PAINT (the lead's row of 10:05 PM)
 
 THE MERGE: main 054cb0ea (the stick round) merged into agent/packs-t50 as 2ced2aef, a merge commit, no conflict,
