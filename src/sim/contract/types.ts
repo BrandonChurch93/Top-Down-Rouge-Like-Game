@@ -1126,8 +1126,8 @@ export type HazardShape = AnyShape | HoledShape;
  * WRITER of 'sweep.beam': none yet (`kind: 'sweep.beam'`).
  * WRITER of 'sweep.head': `kind: 'sweep.head'` in src/sim/boss/lords/monarch.ts.
  * WRITER of 'sweep.against.head': none yet (`kind: 'sweep.against.head'`).
- * WRITER of 'cone.front': none yet (`kind: 'cone.front'`).
- * WRITER of 'ring.front': none yet (`kind: 'ring.front'`).
+ * WRITER of 'cone.front': `kind: 'cone.front'` in src/sim/boss/lords/baron.ts, src/sim/boss/lords/sovereign.ts, src/sim/boss/lords/monarch.ts, src/sim/boss/lords/queen.ts.
+ * WRITER of 'ring.front': `kind: 'ring.front'` in src/sim/boss/lords/monarch.ts.
  */
 export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
