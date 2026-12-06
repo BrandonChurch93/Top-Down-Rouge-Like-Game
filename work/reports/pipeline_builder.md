@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 7:41 AM MT: T52 HAND-IN, ITS LAST COMMIT: one word for the apps builder, `menu.wait.land`, a marked pick with the plan's own blank. THE DATA SET MOVES ONCE MORE IN THE SAME REV.
+
+By the apps builder's order of 7:35 AM MT (the lead's ruling of 7:23 AM MT, as that order carries it: "the wait carries a word ... a line of words under the bar (the data builder gives the word on your order; working wording 'Loading the land' with the share as a figure)"). One commit over 633f6052 (the block below). The hand-in for T52 is this commit: it holds the merge of main fe55e8f6, the rows of addenda 039 to 041 and this word, so the data set moves once for the round.
+
+THE DATA SET: 87946a4e710b8dd457faaae3e738ef37dc2f3c5774f13075947736c0548b16ee (633f6052) becomes d10f76ef16d645f4412a596d6cdf10920dc55c6f5ce935c3576368d5e41b5135. From main's 7cfd53ae to d10f76ef in all. MEASURED by `git diff --numstat -- src/data`: text.json +1 -0, text.ts +1 -0, provenance/text.json +19 -0, MANIFEST.json 7 lines: additive only.
+
+THE WORD: `menu.wait.land` = `Loading the land {pct}%`, row 11 of `pipeline/words.picks.tsv`, source "pick", status PICK. The key and the blank are the apps builder's; the words are the lead's working wording with the figure. `{pct}` is the plan's own blank (`game-plan/GAME-PLAN-text.md` line 54: "A whole percent", longest `100`); the string's record carries `blanks: [{ name: "pct", longest: "100", file, line }]`.
+
+A CHANGE OF THE READER, mine (`pipeline/lib/wordpicks.mjs`): until now a pick's words held no blank ("what fills a blank is the plan's to say") and the build stopped on one. Now a pick may hold a blank that the text file's table of blanks names (the game's blanks, not the pack list's), in the plain form `{name}` alone, and the row's cell `fills` must name the blank in code marks. Stops by name: a blank the plan's table does not name; a bracket that is not a plain blank (a plural form, a bracket left open); a cell `fills` that does not name the blank. The nine older picks read as before, their records unchanged (no `blanks` key). `pipeline/lib/build.mjs` hands the reader the plan's blanks.
+
+RED FIRST: 7:37:16 AM MT, the row laid: `npm run data` stopped "pipeline/words.picks.tsv:11: the words of menu.wait.land holds a blank; what fills a blank is the plan's to say". 7:37:59 AM MT, the tests written: `node --test pipeline/tests/wordpicks.test.mjs` 2 failed of 3. Then the reader, green 7:38:41 AM MT.
+
+THE TESTS: `pipeline/tests/wordpicks.test.mjs` (each blank of a row against the plan's blanks and the cell `fills`; the reader's new stops on made rows, and a row without a blank carries no `blanks`); `tests/data/word-picks.test.ts`, one new clause (each blank of a pick's words is a row of the plan's table of blanks at its file and line, with the plan's longest value, named by the cell `fills`; no bracket outside a plain blank). No key and no word is typed in either.
+
+MEASURED on this commit's tree, nothing beside it on this machine, 7:38 to 7:41 AM MT:
+- `npm run data`: exit 0; node tests 233 passed, 0 failed; settings that differ: 0.
+- `npm run data:check` 0; `node tools/plan-values.mjs --check` 0; `node src/app/doorways/touch-wordings.mjs --check` 0 (K1); `npx tsc --noEmit` 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 75 files, 356 passed, 0 failed, 0 skipped.
+- `npm run build`: exit 0; dist/ 3,785 files, 145,593,202 B.
+- `tests/ui/fit.test.ts`, `tests/ui/fit-measure.test.ts`, `tests/doorways/app-wordings.test.ts`, `tests/sound/plan-budget.test.ts`, `tests/tools`: 32 files, 644 passed, 0 failed, 1 skipped.
+- The whole `npm test`: NOT RUN (the lead's rule of 3:36 AM MT).
+
+PICKS: 1 new, `pipeline/words.picks.tsv` row 11 (the words of `menu.wait.land`; working words until Brandon's word).
+
+UNKNOWN: whether the line fits its box under the bar in the four windows. A pick has no Room (no line of the plan states one) and no test of mine judges its fit; the apps builder's layout holds it.
+
 ## Dec 6, 2026, 7:35 AM MT: T52 HAND-IN: main fe55e8f6 merged once (round T51 landed), and the rows of addenda 039, 040 and 041, red first. THE DATA SET MOVES.
 
 By the lead's mails of 6:06, 6:26 and 7:14 AM MT, the scene builder's of 6:00 AM and the second screens helper's of 7:06 AM. Two commits over 60447015 on agent/data-views: the merge 74dfcb9f (main fe55e8f662cc799016622cd89effe24964f967b4, tree b992b34f) and the rows.

@@ -2774,6 +2774,7 @@
     "menu.upgrades.value_armour": "+{s}",
     "menu.upgrades.value_healing": "+{s} a second",
     "menu.upgrades.value_pct": "+{pct}%",
+    "menu.wait.land": "Loading the land {pct}%",
     "run.boss.bar_name": "{boss}",
     "run.boss.dread_name": "Dread {base_boss}",
     "run.boss.escape": "Escaping",

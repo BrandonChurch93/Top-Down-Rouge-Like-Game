@@ -615,6 +615,7 @@ export type TextKey =
   | "menu.upgrades.value_armour"
   | "menu.upgrades.value_healing"
   | "menu.upgrades.value_pct"
+  | "menu.wait.land"
   | "run.boss.bar_name"
   | "run.boss.dread_name"
   | "run.boss.escape"

@@ -10167,6 +10167,25 @@
     ],
     "status": "PROPOSAL"
   },
+  "menu.wait.land": {
+    "blanks": [
+      {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 54,
+        "longest": "100",
+        "name": "pct"
+      }
+    ],
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The line of words under the bar of the wait, which stands under the pressed RIDE while a level's files come; one line. `{pct}`: the share of the level's files that have come, a whole percent from 0 to 100",
+    "line": 11,
+    "pick": "PICK: the line of words under the bar of the wait for a level's files. No line of the plan gives these words. They are the lead's working wording, in its ruling of Dec 6, 2026, 7:23 AM MT to the apps builder, as the apps builder's order of Dec 6, 2026, 7:35 AM MT carries it: \"the wait carries a word ... a line of words under the bar (the data builder gives the word on your order; working wording 'Loading the land' with the share as a figure)\". The key's name and the blank are the apps builder's pick in that order (\"with the placeholder `{pct}` as the card lines have it (a whole number, 0 to 100)\"). The blank is the plan's own, a row of the text file's table of blanks (a whole percent); the first pick whose words hold a blank. Working words until Brandon's word",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "run.boss.bar_name": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Boss bar name, centred above the bar",
