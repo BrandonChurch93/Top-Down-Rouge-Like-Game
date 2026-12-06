@@ -10,6 +10,7 @@ import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DevScene } from '../../../src/scenes/level/dev/demo-state';
 import { CAP_SHOWN, CAP_TURN } from '../../../src/scenes/level/ground-step';
+import { SHAPE_REACH } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { rowOf } from '../../../src/scenes/level/table';
 import type { PictureSink, ShapeName } from '../../../src/scenes/level/table';
@@ -89,6 +90,15 @@ export function rideLevel(state: State, side: 1 | -1): void {
 /** A copy of a list of the model: the model uses its items again at the next call. */
 export function copy(list: readonly DrawItem[]): DrawItem[] {
   return list.map((it) => ({ ...it }));
+}
+
+/**
+ * A list without a weapon's shape listed ONCE MORE as its reach on the ground (kinds.ts,
+ * SHAPES_REACH_UNDER_THE_MARKS: the Greatsword's sector, the starter's): what is left is every thing's first
+ * listing, for a test that is about that one. sword-reach-ground.test.ts holds the second listing itself.
+ */
+export function firsts<T extends { kind: DrawItem['kind']; state?: DrawItem['state'] }>(list: readonly T[]): T[] {
+  return list.filter((it) => !(it.kind === 'shape' && it.state === SHAPE_REACH));
 }
 
 export interface MadeRun {

@@ -23,7 +23,7 @@ export { ANY, FLAG } from './sheets/words';
 import { ANY } from './sheets/words';
 import { groupsOf, levelAfter } from './sheets/levels';
 import type { Shown } from './sheets/levels';
-import { ASSETS, PACKS, canLoad, fetchAhead, loadPack, warmPack, type LoadedPack, type Tally } from './sheets/load';
+import { ASSETS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, warmPack, type LoadedPack, type Tally } from './sheets/load';
 import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
 import { installEffects } from './effects/index';
@@ -256,7 +256,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
   if (!canLoad()) return Promise.resolve(false);
   let run = coming.get(pack);
   if (!run) {
-    const count: Tally = tally ?? { asked: 0, come: 0 };
+    const count: Tally = tally ?? countBytes();
     const over = (): void => { if (loading.get(pack) === count) loading.delete(pack); };
     run = loadPack(pack, base, mipmaps, level === null ? null : (json) => groupsOf(json, level, shown), count).then((loaded) => {
       over();
@@ -423,8 +423,24 @@ export interface WorldDoor {
    * An enter that joins a load on its way counts what of that load had not answered when it began.
    * {0, 0} under Node, where the enter asked for nothing (the same level again, a land with no pack), for a
    * level that is not the one entered last, and after `leave`. A file is one, whatever its size; no clock is read.
+   * THE BYTES (the lead's order of Dec 6, 2026, 7:54 AM MT; src/world/sheets/load.ts, Bytes): `askedBytes`, the
+   * bytes the packs' own lists name of the sheets the enter asks for; `comeBytes`, how many of them have come.
+   * A sheet's bytes come piece by piece, as the net brings them, where the level was warmed (`warm`, `ahead`:
+   * the door reads those answers itself); a sheet no one asked for ahead is told by the engine's loader only
+   * when it has answered, and its bytes come whole then. Whole numbers, `comeBytes` never above `askedBytes`,
+   * neither smaller than it was within one enter; `askedBytes` grows as `asked` does. BOTH NULL while a list
+   * of the enter has yet to answer (its sheets are not known) and where a list names no bytes of a sheet (a
+   * list of another hand): hold the bar by the files then. A list's own bytes are in neither.
+   * EVERY BYTE MAY HAVE COME WHILE A FILE HAS YET TO ANSWER (the pictures are decoded after their last byte,
+   * and a file asked for ahead long ago may have left the browser's store): the load is whole when `come` is
+   * `asked`, not before; a bar is full then alone.
+   * FROM THE WARMING ON: after `warm(level)` and before that level's `enter`, `asked` and `come` are 0 and the
+   * two sums say the bytes of the sheets the warming asked for and what has come of them (null until the
+   * warming's list answers); the enter then counts anew from what has come (null until its own list answers,
+   * and where a file's line fell ahead of the load, less than was said: draw no share smaller than was drawn).
+   * 0 of 0 where the enter asked for nothing; null and null for a level neither entered last nor warmed last.
    */
-  coming?(level: string): { asked: number; come: number };
+  coming?(level: string): { asked: number; come: number; askedBytes: number | null; comeBytes: number | null };
   /**
    * THE WARMING (the lead's YES of Dec 5, 2026, 9:10 PM MT): for the one who knows a level before it is
    * entered (the Title, before RIDE is pressed). The land's pack.json and the sheets `enter(level, shown)`
@@ -463,20 +479,25 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     });
   /** The packs a level draws from: the shared one, then its land's (once where the level names the shared pack). */
   const of = (level: string): readonly string[] => { const land = packOf(level); return land === SHARED ? [SHARED] : [SHARED, land]; };
+  /** A count of an enter, with the files of it that had answered and the bytes of it that had come when that enter began. */
+  interface Part { tally: Tally; from: number; fromBytes: number }
   /** The counts of the level entered last: each with what of it had answered when that enter began (`coming`). */
-  let asking: { level: string; parts: { tally: Tally; from: number }[] } | null = null;
+  let asking: { level: string; parts: Part[] } | null = null;
   /** A count for this enter's asking of a pack; a load of the pack on its way from before is read from where it stands now. */
-  const countOf = (pack: string, parts: { tally: Tally; from: number }[]): Tally | null => {
+  const countOf = (pack: string, parts: Part[]): Tally | null => {
     if (!packs.includes(pack)) return null;
     const on = coming.has(pack) ? loading.get(pack) : undefined;
-    if (on) parts.push({ tally: on, from: on.come });
-    const mine: Tally = { asked: 0, come: 0 };
-    parts.push({ tally: mine, from: 0 });
+    if (on) parts.push({ tally: on, from: on.come, fromBytes: on.bytes?.come ?? 0 });
+    const mine: Tally = countBytes();
+    parts.push({ tally: mine, from: 0, fromBytes: 0 });
     return mine;
   };
   /** The files asked of the net ahead of their load (`warm`, `ahead`), and the packs' lists `warm` asked for, by the pack's folder. */
   const fetched = new Set<string>();
   const lists = new Map<string, Promise<PackJson | null>>();
+  /** The level warmed last and not entered since: the sheets its warming asked for (null until its list answers), and the most bytes said of them. */
+  interface Warmed { level: string; files: { url: string; bytes: number | null }[] | null; said: number }
+  let warmed: Warmed | null = null;
   /** The first asking of the shared pack (`ready`), and whether the field's numbers are named. */
   let first: Promise<boolean> | null = null;
   let field = false;
@@ -499,8 +520,10 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     common: () => shared(),
     enter: (level, shown) => {
       const land = packOf(level);
-      const parts: { tally: Tally; from: number }[] = [];
+      const parts: Part[] = [];
       asking = { level, parts };
+      // the enter's own count says the bytes from here on
+      warmed = null;
       // the land's own load asks for its list now: the warming's is let go
       lists.delete(`${base}${land}/`);
       const common = entered(SHARED) ? true : shared(countOf(SHARED, parts));
@@ -509,6 +532,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     leave: (level) => {
       const pack = packOf(level);
       if (asking !== null && packOf(asking.level) === pack) asking = null;
+      if (warmed !== null && packOf(warmed.level) === pack) warmed = null;
       if (pack !== SHARED) leave(pack);
     },
     faults: () => failed,
@@ -523,19 +547,53 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       if (want !== null) fetchAhead(pack, here.loaded.json, want.filter((g) => !here.loaded.has(g)), base, fetched);
     },
     coming: (level) => {
-      let asked = 0;
-      let come = 0;
-      if (asking !== null && asking.level === level) for (const p of asking.parts) { asked += p.tally.asked - p.from; come += p.tally.come - p.from; }
-      return { asked, come };
+      if (asking !== null && asking.level === level) {
+        let asked = 0;
+        let come = 0;
+        let askedBytes = 0;
+        let comeBytes = 0;
+        let blind = false;
+        for (const p of asking.parts) {
+          asked += p.tally.asked - p.from;
+          come += p.tally.come - p.from;
+          const b = p.tally.bytes;
+          if (!b || b.blind > 0) { blind = true; continue; }
+          askedBytes += b.asked - p.fromBytes;
+          comeBytes += b.come - p.fromBytes;
+        }
+        return blind ? { asked, come, askedBytes: null, comeBytes: null } : { asked, come, askedBytes, comeBytes };
+      }
+      // warmed and not yet entered: the bytes of the files the warming asked for, as they come
+      if (warmed !== null && warmed.level === level && warmed.files !== null && warmed.files.every((f) => f.bytes !== null)) {
+        let askedBytes = 0;
+        let now = 0;
+        for (const f of warmed.files) { askedBytes += f.bytes!; now += Math.min(cameAhead(f.url), f.bytes!); }
+        warmed.said = Math.max(warmed.said, now);
+        return { asked: 0, come: 0, askedBytes, comeBytes: warmed.said };
+      }
+      return { asked: 0, come: 0, askedBytes: null, comeBytes: null };
     },
     warm: (level, shown) => {
       const pack = packOf(level);
       if (pack === SHARED || !packs.includes(pack) || !canLoad() || coming.has(pack)) return;
       const here = standing.get(pack);
-      if (!here) { warmPack(pack, (json) => groupsOf(json, level, shown ?? null), base, fetched, lists); return; }
+      const mine: Warmed = { level, files: null, said: 0 };
+      // the sheets this warming asks for, with the bytes their list names (null where it names none)
+      const note = (json: PackJson, of: (group: string | undefined) => boolean): void => {
+        mine.files = json.sheets.filter((s) => of(s.group)).map((s) => ({ url: `${base}${pack}/${s.file}`, bytes: typeof (s.bytes as unknown) === 'number' && Number.isInteger(s.bytes) && s.bytes > 0 ? s.bytes : null }));
+      };
+      if (!here) {
+        warmed = mine;
+        warmPack(pack, (json) => { const groups = groupsOf(json, level, shown ?? null); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists);
+        return;
+      }
       if (typeof here.loaded.has !== 'function') return;
       const want = groupsOf(here.loaded.json, level, shown ?? null);
-      if (want !== null) fetchAhead(pack, here.loaded.json, want.filter((g) => !here.loaded.has(g)), base, fetched);
+      if (want === null) return;
+      const lacking = want.filter((g) => !here.loaded.has(g));
+      warmed = mine;
+      note(here.loaded.json, (g) => g !== undefined && lacking.includes(g));
+      fetchAhead(pack, here.loaded.json, lacking, base, fetched);
     },
   };
 }

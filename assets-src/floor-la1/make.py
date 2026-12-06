@@ -26,6 +26,7 @@ sys.path.insert(0, HERE)
 from solids import WAITING, build_solids  # noqa: E402 (the three solid props: solids.py beside this file)
 from ground import quilt, wear, cast, stone, quiet  # noqa: E402 (the base that repeats by itself; the worn paths; the colour moves)
 from stand import stands, STAND  # noqa: E402 (the top of what stands, by column: stand.py beside this file)
+import pieces as lots_of_pieces  # noqa: E402 (the paving's groups cut into pieces and gathered into lots: pieces.py beside this file)
 
 # THE DECK'S QUIET TWINS (the lead's ruling of Dec 4, 2026, 4:00 PM MT, on the sixteenth sheet: "MEND 2 ALONE,
 # at the share shown (each px of the six paving pieces half the way to its piece's own middle colour, alpha
@@ -237,6 +238,8 @@ def build():
     # leaves room under the group for its lowest slabs' faces.
     im, groups = groups_of(orig('floor_decals_t6.png'), 6, 3)
     quiets = {}
+    parted = []
+    window_px = {n: w for n, w in json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))['windows'].items() if n in windows}
     slab6_px_per_l = SLAB_PX_SHEET_6 / SLAB_L
     SLAB_FACE_PX = int(math.ceil(SLAB_LOOK.get('face_l', 0.0) * slab6_px_per_l))
     grass_mean = np.asarray(base).reshape(-1, 3).mean(0)
@@ -248,6 +251,13 @@ def build():
         twin, read = quiet(out, QUIET, QUIET_BODY, QUIET_FINE_PX)
         quiets[name + QUIET_SUFFIX] = {'of': name, **read}; came[name + QUIET_SUFFIX] = came[name]
         files[name + QUIET_SUFFIX + '.png'] = png_bytes(Image.fromarray(twin, 'RGBA')); sizes[name + QUIET_SUFFIX] = [out.width, out.height]
+        # its pieces, for the lots the field lays in the groups' place (pieces.py)
+        parted.append(lots_of_pieces.cut(name, np.asarray(out), out.width / px_per_l, out.height / px_per_l, px_per_l))
+        for row in parted[-1]['pieces']:
+            piece = Image.fromarray(row.pop('px'), 'RGBA'); came[row['frame']] = came[name]
+            files[row['frame'] + '.png'] = png_bytes(piece); sizes[row['frame']] = [piece.width, piece.height]
+    # The lots and their order (pieces.py): the windows' sizes in L with the whole field in view, from the same data as the sharpest window's.
+    lot_row, lot_step, lot_weight = lots_of_pieces.order(lots_of_pieces.lots(parted), [[w['width'] / windows[n], w['height'] / windows[n]] for n, w in window_px.items()])
     # The wear: five broad worn paths, each a box of the seventh take of the worn earth (one even field of
     # worn ground) at its own pixels, with an alpha written by ground.py and its colour by one gain a channel.
     tex = np.asarray(Image.open(orig('floor_earth_t7.png')).convert('RGB'))
@@ -281,6 +291,11 @@ def build():
         'originals': originals,
         # the deck's quiet twins: the share of the large, the blur that parts the fine from it, the alpha of a piece's body, and what was read of each
         'quiet': {'share': QUIET, 'fine_px': QUIET_FINE_PX, 'suffix': QUIET_SUFFIX, 'body_alpha': QUIET_BODY, 'pieces': quiets},
+        # the paving's lots (pieces.py): the picks, each group's pieces (their slabs, which touch), the lots in their row and the row's two steps a cell
+        'lots': {'pick': lots_of_pieces.PICK, 'cellL': lots_of_pieces.PICK['cell_l'], 'step': lot_step, 'again_weight': round(lot_weight, 6),
+                 'groups': {g['group']: {'slabs': g['slabs'], 'touch': g['touch'], 'pieces': [{'frame': p['frame'], 'slabs': p['slabs'], 'paint_px': p['paint_px']} for p in g['pieces']]} for g in parted},
+                 'row': [{'group': l['group'], 'pieces': l['pieces'], 'slabs': l['slabs'], 'paintL2': round(l['paint_l2'], 6), 'wL': round(l['wL'], 6), 'hL': round(l['hL'], 6),
+                          'parts': [{'frame': q['frame'], 'wL': round(q['wL'], 6), 'hL': round(q['hL'], 6), 'xL': round(q['xL'], 6), 'yL': round(q['yL'], 6)} for q in l['parts']]} for l in lot_row]},
         'source_px_per_L': {'flowers': round(flowers_px_per_l, 3), 'stones of sheet 2': round(slab2_px_per_l, 3), 'paving of sheet 6': round(slab6_px_per_l, 3), 'wear (the worn ground at its own pixels)': round(px_per_l, 3)},
         # The base's two joins, for the test that reads the step across them (tests/world/floors/floor_pixels.py).
         'base_join': {'overlap_px': BASE_OVERLAP_PX, 'cols': join_cols, 'rows': join_rows},

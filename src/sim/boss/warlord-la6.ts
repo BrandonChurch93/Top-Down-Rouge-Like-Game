@@ -35,7 +35,9 @@
 //   living guards"): numbers the card writes with no name. They wait no more: the data names them since
 //   its DV16 (main 4d7e88cd). A data set that holds none of a name: no rift is laid, the banner never goes out.
 // - "never triggers Cinder Fall when any called guard dies" (l.135): the land's rule on a helper's death is
-//   the enemies' and the frame's (CONTRACT 3), no part of the role's seams.
+//   the enemies' and the frame's (CONTRACT 3), no part of the role's seams. It waits no more: the enemies'
+//   rule gives a helper no rule of a land (src/sim/enemies/landrule.ts, `carries`), and the clause is proved
+//   on the Marshal's own guards in the real loop (tests/sim/boss/warlord-la6.test.ts).
 import type { BossFight, Json } from '../contract/index';
 import { sayMoment } from './beats';
 import { dist, laySignOwn, namedOrNull, signOwn } from './role';

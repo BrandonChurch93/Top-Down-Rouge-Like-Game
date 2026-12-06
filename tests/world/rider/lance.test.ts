@@ -140,8 +140,9 @@ describe('the lance\'s point of the knight', () => {
     expect(lanceAt(item(hit), later)).toEqual(lanceAt(item(), later));
   });
 
-  it('is nothing in the death moment, when the knight is out of the saddle and his key with the lance is not laid', () => {
-    for (let since = 0; since <= plan.deathTicks; since++) {
+  it('is nothing in the death moment once the knight is out of the saddle and his key with the lance is not laid; for the white\'s length before it he sits as he was struck, the point as on that tick', () => {
+    for (let since = 0; since < plan.flashTicks; since++) expect(lanceAt(item(fallen()), 300, since), `${since} ticks after the end`).toEqual(lanceAt(item(), 300));
+    for (let since = plan.flashTicks; since <= plan.deathTicks; since++) {
       const it = item(fallen());
       expect(knight(it, 300, since), `${since} ticks after the end`).toBeUndefined();
       expect(lanceAt(it, 300, since), `${since} ticks after the end`).toBeNull();

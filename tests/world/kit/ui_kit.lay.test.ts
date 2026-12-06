@@ -61,7 +61,7 @@
 // day every cell of the row holds: the rule has landed, and the row's letter goes into CURED (below), which makes
 // it a plain test. A rule that cures some cells and not all leaves it an expected fail: the test asks every cell.
 //
-// NOT HELD HERE: the Text sizes 125 and 150 for every row but (r) (the measure reads them on stills drawn with --text:
+// NOT HELD HERE: the Text sizes 125 and 150 for every row but (r), (v) and (w), which are asked at 150 (the measure reads them on stills drawn with --text:
 // `node tests/world/kit/lay_measure.mjs --from <dir> --text 125,150`; the kit's report says the figures), and a
 // value of every length but the level's two. No size of the game is typed: see lay_measure.mjs.
 import { spawn } from 'node:child_process';
@@ -69,15 +69,18 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
-import { AT_TEXT, LEVEL_ONE, MOMENTS, ROOT, ROWS, levelOneLay, measureRow } from './lay_measure.mjs';
+import { AT_TEXT, LEVEL_ONE, MOMENTS, ROOT, ROWS, TEXT_MOMENTS, levelOneLay, measureRow } from './lay_measure.mjs';
 
 /** Every test of this file decodes pictures: a named limit of its own in ms (the lead's rule of Dec 4, 2026,
  * 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes pictures; none stands on
  * vitest's own 5,000"). */
 const READS_MS = 60_000;
 /** The drawing before the tests rides the page in a browser (the same rule: "at least 240,000 for a test that
- * rides the real loop"): four runs of the stills tool, two at a time. MEASURED Dec 6, 2026: see the kit's report. */
-const DRAWS_MS = 600_000;
+ * rides the real loop"): six runs of the stills tool, two at a time. MEASURED Dec 6, 2026, 10:23 AM MT, with rows
+ * (u), (v) and (w) and their four moments at the largest Text size: this file whole in 530,285 ms beside the 40
+ * other files of the kit's list (it was about 400,000 before them). Twice that and more, so a slower machine or a
+ * whole run beside it is no red of time. */
+const DRAWS_MS = 1_200_000;
 
 /** The browser the stills tool would ride; null where none is found (the tests are then skipped by name). */
 const browser = (() => { try { return findBrowser() as { path: string; from: string }; } catch { return null; } })();
@@ -85,7 +88,7 @@ const browser = (() => { try { return findBrowser() as { path: string; from: str
 const DIR = join(ROOT, 'out', 'work', 'tests', 'lay');
 const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
 
-type Cell = { moment: string; window: string; variant?: string; off: number; least?: boolean; holds: boolean; fault: number; says: string };
+type Cell = { moment: string; window: string; variant?: string; name?: string; off: number; least?: boolean; holds: boolean; fault: number; says: string };
 type Measured = { cells: Cell[]; worst: Cell; holds: boolean };
 type Row = { row: string; what: string; rule: string; cells: { moment: string; window: string }[] };
 
@@ -104,7 +107,7 @@ const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) =>
  * They are words of a name, held by no test: the row's own assertion is the rule's.
  */
 const TODAY: Record<string, string> = {
-  h: 'at one figure L and R stand 14 px apart (wide), 19 (iPad), 21 (upright phone) and 22.5 (sideways phone), the word left; at two figures 2, 3, 2 and 0.5',
+  h: 'read to the root of the point, L and R stood 6 px apart (wide), 7 (iPad), 3 (upright phone) and 3.5 (sideways phone) at one figure, and 4, 7, 4 and 2.5 at two, the word right; on the capitals\' rows 1, 2, 0 and 0.5, and 1, 2, 1 and 0.5',
   b: 'on the upright phone the head stands 113.5 px (the land\'s name), 84 (UPGRADES) and 82.5 (LOADOUT) left of what it crowns',
   c: 'L and R stand apart, Victory: 168 px (wide), 44 (iPad), 511 (upright phone), 145 (sideways phone); Defeat: 9, 4, 475, 5; the word left',
   e: 'L and R stand 23 px apart (wide), 38 (upright phone), 75 (sideways phone), the group left; on the iPad 1',
@@ -118,6 +121,12 @@ const TODAY: Record<string, string> = {
   n: 'the capitals stand under the middle of the name\'s box: 27 px (wide), 39.5 (iPad), 78.3 (upright phone), 34 (sideways phone)',
   l: 'on the phone held sideways 29 px of the binding button\'s rims stand on the Remap list\'s last row, in each of the three moments: a hard cut, no soft end',
   r: 'the letters of "Escaping" stand 2 rows over the lit flat face\'s top (wide), 1 (iPad), 5 (upright phone) and 5 (sideways phone); under the tail 0, 1, 3 and 0 rows are clear; the same at the largest Text size',
+  // (u), (v), (w): MEASURED Dec 6, 2026, 10:04 AM MT, on agent/world-kit 9d9f7194, which holds T52's joined head 797e7172.
+  u: 'the face is too low for the name in every cell: by 11 rows on the computer (13 for Dread Hollow Sentinel), 14 on the iPad (16), 15 on the upright phone on one line, 15 on the sideways phone (16), and by 45 on the upright phone where the name takes two lines (the giant and Dread Hollow Sentinel); 5 to 8 rows of the capital stand over the face\'s top on one line, 22 on two',
+  v: 'on the computer the face is 2 rows too low at Text 100 (1 row clear over the capital, 1 under the tail) and 3 at Text 150 (1 for the word with no tail); on the iPad it holds at Text 100; in the ten other cells the face is high enough and the word stands off its line, 0 or 1 rows clear under a tail\'s room',
+  w: 'the one-item chest: the face is 7 rows too low (wide), 7 (iPad), 3 (upright phone), 2 (sideways phone) at Text 100 and 9, 9, 7, 7 at Text 150; the middle card of three: 7 (wide) and 4 (iPad) at Text 100, 9, 7 and 3 (upright phone) at Text 150, and it holds on the sideways phone at Text 150; the first card of three on the phones: high enough at Text 100 with the name off its line, 3 too low at Text 150 (upright) and 32 on the sideways phone, where the name takes two lines; KIT 73, the Treasure summary and the chest that overflows (MEASURED Dec 6, 2026, 12:07 PM MT, over agent/world-kit 1adf5a5a, which holds main 7e5612b0), two names each: 6 or 7 rows too low on the computer and 3 to 5 on the iPad at Text 100, 9 or 10 and 8 to 10 at Text 150, 3 or 4 on the upright phone at Text 150; on the upright phone at Text 100 the plate holds its word; on the sideways phone at Text 100 the face is high enough and the name stands off its line (at Text 150 the layout lays lines with no ribbon)',
+  // (x): MEASURED Dec 6, 2026, 11:15 AM MT, on agent/world-kit 30c07055, which holds T52's first joined head 797e7172.
+  x: 'the face is 3 rows too low on the computer and 4 on the sideways phone, for each of the four words (1 and 2 rows of the capital over the face\'s top, 2 clear under a tail\'s room); on the iPad and on the upright phone, where the pill is the plain dark one, it holds (3 or 4 rows clear over, 2 under)',
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
 };
 
@@ -127,7 +136,15 @@ const TODAY: Record<string, string> = {
 // (c) and (e), Dec 6, 2026, 9:12 AM MT: on the joined head of T52 (trial/t52 797e7172) both rows hold in every
 // cell: the composer's rules that rode that round lay the word between a strip's two studs and the group on its
 // face's middle. The red that said so: assets-src/ui-kit/red/, KIT 67.
-const CURED: string[] = ['c', 'e'];
+// (r), Dec 6, 2026, 11:10 AM MT (the builder of the composer's rule, G3, by the lead's word of 3:36 AM MT that the
+// letter is added in the curing commit): the strip "Escaping" stands 2 times its word's size high (the register's
+// `words_tall` on bar.escape.track, read by the composer: src/ui/strip-words.ts `tallPlates`, commit 446d9fc13), and
+// the row holds in every cell at Text 100 and 150. The red that said so: tests/ui/words-tall.test.ts.
+// (h), Dec 6, 2026, 11:40 AM MT: held by THE MEASURE, not by a rule of the composer. The lead ruled (3:23 AM MT)
+// that the level plate's room is read at the plate's edge over the capitals' rows; the row read it to the root of
+// the point until KIT 73 (lay_measure.mjs, `acrossCapitals`). On the stills of eb582fea (holds main 7e5612b0) every
+// cell holds by that reading. The red that said so: assets-src/ui-kit/red/, KIT 73.
+const CURED: string[] = ['c', 'e', 'h', 'r'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();
@@ -138,7 +155,9 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
     measured.set(row.row, m);
     return m;
   };
-  const table = (m: Measured): string => m.cells.map((c) => `${c.holds ? 'holds' : 'FAULT'} ${c.moment}${c.variant ?? ''} ${c.window}: ${c.says}`).join('\n');
+  /** A cell by name: its moment, its stills' variant, the word where the row asks more than one, and the window. */
+  const label = (c: Cell): string => `${c.moment}${c.variant ?? ''}${c.name ? ` "${c.name}"` : ''} ${c.window}`;
+  const table = (m: Measured): string => m.cells.map((c) => `${c.holds ? 'holds' : 'FAULT'} ${label(c)}: ${c.says}`).join('\n');
 
   beforeAll(async () => {
     if (!browser) return;
@@ -149,8 +168,8 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
     // Two runs at a time: the moments with their words and without; then the level plate at one figure, both ways.
     await Promise.all([draw(['--out', join(DIR, 'words'), ...MOMENTS]), draw(['--wordless', '--out', join(DIR, 'bare'), ...MOMENTS])]);
     await Promise.all([draw(['--lay', lay, '--out', join(DIR, `words${LEVEL_ONE.variant}`), LEVEL_ONE.moment]), draw(['--wordless', '--lay', lay, '--out', join(DIR, `bare${LEVEL_ONE.variant}`), LEVEL_ONE.moment])]);
-    // The gate clock's word at the largest Text size (row r), both ways.
-    await Promise.all([draw(['--text', AT_TEXT.text, '--out', join(DIR, `words${AT_TEXT.variant}`), AT_TEXT.moment]), draw(['--wordless', '--text', AT_TEXT.text, '--out', join(DIR, `bare${AT_TEXT.variant}`), AT_TEXT.moment])]);
+    // The moments asked at the largest Text size as well (rows r, v and w), both ways.
+    await Promise.all([draw(['--text', AT_TEXT.text, '--out', join(DIR, `words${AT_TEXT.variant}`), ...(TEXT_MOMENTS as string[])]), draw(['--wordless', '--text', AT_TEXT.text, '--out', join(DIR, `bare${AT_TEXT.variant}`), ...(TEXT_MOMENTS as string[])])]);
   }, DRAWS_MS);
 
   it('names a figure of today for every row of the table, and no other', () => {
@@ -172,7 +191,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
     (browser ? (held ? it : it.fails) : it.skip)(`(${row.row}) ${row.rule}: holds in every cell. ${held ? 'CURED; before the rule' : 'TODAY'}: ${TODAY[row.row]}`, () => {
       // Nothing here can fail but the rule: the measure is green in the test above, on the same stills.
       const m = measureOf(row);
-      expect(m.cells.filter((c) => !c.holds).map((c) => `${c.moment}${c.variant ?? ''} ${c.window}`), table(m)).toEqual([]);
+      expect(m.cells.filter((c) => !c.holds).map(label), table(m)).toEqual([]);
     });
   }
 });
