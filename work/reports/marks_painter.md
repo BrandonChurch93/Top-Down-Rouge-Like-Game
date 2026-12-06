@@ -4,6 +4,102 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 49: W2 CROOKED AXE, THE SWEPT CONE WITH THE HOLE, ON A DEV LAY (Dec 6, 2026; written 6:55 AM MT)
+
+NOTHING WIRED: the rules print no mark on W2 (the lords builder, 6:02 AM: "W2 prints no mark"); every sheet is
+HAND-SET on the marks' dev page. The lead's order (4:36 AM): "W2 Crooked Axe: SWEPT, a build of its own for the
+cone with the hole (the pocket under the haft stays unfilled), red first", "a sheet first ... nothing wired
+before my look at it".
+
+- THE REVS, on agent/world-marks-vane, each a child of the one before (the base is the report's df614f6c, over
+  the T52 hand-in 4ddb6096, which is not touched):
+  - RED 6ac46a5a5ef89e512689b6c2469b7b6fdcdf668b: tests/world/marks/sweep.test.ts with W2's cone (reach 2.5 L,
+    half 50 degrees, hole 1.05 L: game-plan/ENEMIES-lords.md l.153) and a far one; 26 of 149 failed.
+  - GREEN 4f35e069b968f3d95b422e51fd7ae17b608eedae: src/world/marks/sweep.ts (the band's build) and paint.ts
+    (the band's branch of the front); 149 of 149. Three clauses of the test were mended after the red, said
+    here: the read of the fill takes every part, the sector's corners take the inner rim, Reduce Motion reads
+    the front's parts.
+  - 59ae009caa367cad7a8f57e56aad21fa85e1486c and 188e2a6d947c0632d74248c492bcda8156388cdc: the dev lay only
+    (src/world/marks/dev/: sweep-lay.ts W2 by hand, pack.ts, pack-state.ts, sweep-still.mjs, sweep-look-sheet.py);
+    no file of the painter.
+- HOW IT IS BUILT (STATED, held by the test where the test says so): the swept edge runs from under the hole's
+  pale line to the reach; the fill behind it is laid in slices parted at the hole and at the reach, so no
+  slice lies in the pocket; the corners sit on the hole's rim; the edge turns at the same one speed at the
+  reach as V1's. No number of the game typed: the reach, the angle and the hole are the card's reads (the dev
+  lay reads src/sim/boss/lords/warden.ts, card W2: Tell angle_deg, Tell to_L, the Tell's first L, Strike
+  duration_s); the painter's levers are SWEEP's of numbers.ts, none new. The edge crosses from the lord's left
+  to his right (l.153: "A wedge moves left to right through the edge"): TURN_OF W2 = 1 in the dev lay, READ
+  FROM THE DRAWN PICTURE on both windows.
+- MEASURED on tree 188e2a6d, alone on this machine (nothing beside it), niced, 6:51 to 6:53 AM MT: tsc 0;
+  npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts
+  tests/sim/contract: 138 files, 2,403 passed, 0 failed, 0 skipped. The same figures on 4f35e069, 6:39 to 6:41 AM.
+  NOT RUN: the whole npm test (the lead's ruling of 3:36 AM), npm run build, the gate, any ride of the rules.
+  Free disk 1.27 GB (under 3 GB, said before; no new clone or tree; own old stills thrown away).
+- THE FOUR SHEETS (assets-src/marks/proof/, each under 3 MB, made by src/world/marks/dev/sweep-look-sheet.py
+  from stills of sweep-still.mjs, drawn in software (SwiftShader); cells at 1 of the game's size; all four
+  LOOKED AT by me before mailing):
+  - Dusk Knight - swept cone tell W2 wide - 4329x2539.png
+  - Dusk Knight - swept cone strike W2 wide - 1861x2837.png
+  - Dusk Knight - swept cone tell W2 phoneUpright - 4798x3349.png
+  - Dusk Knight - swept cone strike W2 phoneUpright - 2062x3898.png
+  MEASURED by the sheet's script on the stills: the cells differ, each from each of its row and of the row it
+  is set against: 45 pairs on each tell sheet, 30 on each strike sheet. The least of the tell: 97 of 100 against
+  100 of 100, 9,056 of 376,340 px (computer), 14,118 of 599,860 px (phone). The least of the strike: today's
+  last tick against the hand-set last tick, 5 px (computer), 9 px (phone): by design the same picture, the whole
+  band filled; the few px are the finding below.
+  THE POCKET (the script's figure on the stills, STATED until a test holds it; the test holds that no part of
+  the fill lies inside the hole): the nearest px the mark changed lies 61.0 px from the apex on the computer
+  (the hole at 112.0 px, 106.7 px to 1 L) and 73.5 px on the phone (the hole at 135.0 px, 128.6 px to 1 L): the
+  rim's own lines only, no fill.
+  sweep-holes.py on the stills of --set sheet, both windows: land 2's stand-in floor, 10 stills, holes 0,
+  doubles 0; land 1's painted floor, 10 stills, holes 0, doubles 0 (the tool's figures, STATED).
+- READ FROM THE DRAWN PICTURE: on this dev page land 2's floor is a STAND-IN (grey with tufts) and the lord is
+  a STAND-IN (the violet body with the club and the bar over it); MEASURED by ls: public/assets holds la1, la4
+  and la5, no pack of land 2. The tell sheets carry a row of the same cone on land 1's PAINTED floor with no
+  lord (the Warden is not of land 1). The knight is the painted one. The lord runs no rules on this page.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds):
+  - one thing reads as another: at 95 of 100 the moving edge's line runs a few px beside the far side's rim,
+    two pale lines side by side, which reads for those ticks as a doubled rim (both windows; V1 has the same).
+  - one thing reads as another: today's row (the fill from the hole outward) reads as a ring that grows; the
+    hand-set reads as a blade's travel. That is the point of the row, said so on the sheet.
+  - parts pass through each other: the stand-in lord's club lies over the pocket and the cone's upper corner
+    (a stand-in; the painted Warden's haft is not in this tree, so how the hole reads under it is UNKNOWN).
+  - flat or plastic material: on the stand-in's grey floor and on land 1's brown soil the crossed part and the
+    part not yet crossed differ modestly (as V1's on paving); on grass they part well.
+  - empty or unfinished area: the strike's first tick of TODAY's row shows only the small live piece the rules
+    hold at that tick, away from the knight; the hand-set row shows the whole fan with the crossed part.
+  - on the upright phone the knight at the hole's rim covers the inner rim's line for about his width; the
+    hole still reads by the two corners beside him.
+- A FINDING OF TODAY'S GAME, NOT OF THIS BUILD (MEASURED on the dev page's stills, SwiftShader; on a GPU
+  UNKNOWN): the wash and the strike of EVERY wedge as the game draws them today leave single bare px along a
+  side's join (src/world/marks/shapes.ts fill(): the one sector's straight side runs from under the hole to
+  past the reach against the side's box and the two corners). W2, computer: 5 px of bare floor (72,74,73) on
+  the entering side at (1086,355), (1049,375), (1012,395), (975,415), (938,435), in the wash at every share and
+  in today's strike; the hand-set tell and strike cover them. Phone: today's strike has 9 doubled px along both
+  sides, the hand-set none. V1's wash at share 0, computer: 4 bare px; V5's: 2; on the phone none bare.
+  Not judged a fault of the first ten minutes (single px, the mark's shape whole). MY PICK, put to the lead:
+  cure fill() by parting its sector at the hole and at the reach as the sweep's fill is parted (the cure (b)
+  of 3:15 AM: "the single pixels along the entering side's join: none"), red first, a rev of its own, AFTER
+  the three cards, since single px of every cone's wash and strike change.
+- PICKS (design, no number): the swept edge begins under the hole's pale line and not at the apex (l.153:
+  "the unfilled pocket under the haft"; the lead, 4:36 AM); the hole's corners rounded as the outer ones are
+  (the mark's one outline); wider cones than a half turn and cones without a hole are laid as before.
+- NEXT: F1 Boreal Sweep (a stripe 0.75 L broad in the thin edge's place, no fill behind: l.387 to 389) and A6
+  Hung Chain (swept, the two notches kept: l.531 to 533), each red first on the dev lay, a sheet first. A1 keeps
+  the crescent. Owed after T52's landing: the sheet from a ride of the rules.
+
+## THE LORDS BUILDER'S CLOSE RIDER (Dec 6, 2026, his mail of 6:29 AM MT, low; logged 6:55 AM MT)
+
+- agent/lords-held 68d496c69c8a66d1fb69707a945cc75c983f2f95 (tests only): `import { closeRide } from
+  tests/sim/boss/lords/close-ride.ts; const c = closeRide(1, reach)` (reach from the plan by name, see
+  close-ride.test.ts l.28); `c.step()` once a tick; `c.ride.state`; `c.ride.strike()` takes Vane to his next
+  gate; `c.told[]` holds each tell (tick, phase, asked, card, fallback, away). The real loop, SEED 20261204,
+  'computer'.
+- HIS FIGURES (STATED, not run by me): V1's tells begin at ticks 196, 402, 822, 1016, 1412, 1606, 2002, 2196,
+  2592, 2786, 3182, 3376; V5's at 8171, 8783, 9395, 10007, 10619, 11231, 11843.
+- His word of the lead's 6:29 AM: the swept cone's look is a working look until seen at play from a ride of the
+  rules, not hand-set. USED BY ME FOR: the sheet owed after T52's landing. NOT YET FETCHED, NOT YET RUN.
+
 ## THE LEAD'S LOOK AT THE SWEPT CONE (Dec 6, 2026, 6:29 AM MT; logged 6:30 AM MT)
 
 - LOOKED AT by him: the sheets of 4:35 AM: the tell V1 wide whole at 45 percent, the strike and Reduce Motion V1
