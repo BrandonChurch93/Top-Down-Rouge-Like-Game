@@ -1,7 +1,7 @@
 // The binder of Victory and Defeat: every line of the results (work/PHASE-1-MAP.md 1.9). See src/ui/bind.ts for a binder's shape.
 import type { State } from '../../sim/contract/index';
-import { stepHz } from '../../sim/contract/ticks';
-import { dataTableIds } from '../../data/index';
+import { stepHz, ticksOf } from '../../sim/contract/ticks';
+import { bossTimesS, dataTableIds, levels, nameInSentence } from '../../data/index';
 import rules from '../../data/ui/rules.json';
 import styles from '../../data/ui/styles.json';
 import { receiptOf } from '../../sim/field/index';
@@ -13,7 +13,7 @@ import { ITEM_IDS, showItem, shownItem } from '../item-art';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { LINE_HEIGHT, growOwnWords, needOf, over, panesOf, widestPiece, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
-import { nameOf, words } from '../words';
+import { hasWords as hasKey, nameOf, words } from '../words';
 import { LAST_ROW_SHOWS } from './chest';
 import { ITEMS } from './store';
 
@@ -790,9 +790,116 @@ function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' |
   }
 }
 
+/**
+ * What the first defeat's gold can buy (LEAD-RULINGS.md LR58: "The first defeat's results point to what the gold
+ * can buy (a rank, or a starter weapon)"). The app's alone, of the save and the data (the apps builder's pure
+ * read `walletCovers(save)`; the lead's yes of Dec 6, 2026, 1:23 PM MT to the fact and its name): whether the
+ * save held no defeat before this one, and the things the wallet covers as it stands on this screen, in the
+ * order Upgrades lists them: a kind of upgrade by its id (the last part of `menu.upgrades.up_<kind>`), a starter
+ * gold buys by its weapon's id. Absent on a ride played back or a file bound by hand: the line is not shown.
+ */
+export interface FirstBuy { firstDefeat: boolean; covers: readonly string[] }
+/** The name of a kind of upgrade, by the key's beginning (game-plan/GAME-PLAN-text.md, `menu.upgrades.up_<kind>`), and the blank of the hint. */
+const KIND_NAME = 'menu.upgrades.up_';
+const HINT_BLANK = 'upgrade';
+/**
+ * The thing the hint of the first buy names, as it stands in the sentence; null where the hint is not shown.
+ * Shown (game-plan/SCREENS-run.md l.1358: "on a player's first defeat on Borderland Keep level 1 at or after the
+ * first boss time"; game-plan/GAME-PLAN-text.md l.326: "First defeat only ... the build names a rank or a
+ * starter the wallet really covers"): a defeat, the save's first, on the first level of the first land of the
+ * data, the wave clock at or after the level's first boss time (the plan's times are the wave clock's, which
+ * reaches a boss's time on the tick its warning falls due and stands there through the fight,
+ * src/sim/loop/sim.ts), with a wallet that covers a thing.
+ * PICK (LR58 and LR318 name no one of several the wallet covers; the lead's word of Dec 6, 2026, 12:56 PM MT:
+ * "mine would be the one the shop lists first among those covered, so that the player finds it where the line
+ * says"): the first the fact lists.
+ * The name stands inside a sentence, in mixed case (game-plan/GAME-PLAN-text.md l.79; the lead's word of 1:02 PM
+ * MT): a kind's by the data's `nameInSentence`, a starter's shown name as it stands.
+ */
+export function firstBuyName(state: State, ui: RunUi): string | null {
+  const end = state.run.end;
+  const fact = (ui as RunUi & { firstBuy?: FirstBuy }).firstBuy;
+  if (end === null || end.route === 'clear' || fact === undefined || !fact.firstDefeat) return null;
+  const land = levels[0];
+  const { level } = state.meta.level;
+  if (land === undefined || state.meta.level.land !== land.number || level !== land.levels[0]?.level) return null;
+  const bossAt = bossTimesS(level)[0];
+  if (bossAt === undefined || state.clock.wave < ticksOf(bossAt)) return null;
+  const id = fact.covers[0];
+  if (id === undefined) return null;
+  if (hasKey(KIND_NAME + id)) return nameInSentence(words(KIND_NAME + id));
+  return ITEM_IDS.has(id) ? nameOf(id) : null;
+}
+
+/** A button of the results' foot: a main or a second action that says its words by a key. */
+const isButton = (el: LayoutElement): boolean => el.box !== undefined && el.text_key !== undefined && (el.role === 'primary' || el.role === 'secondary');
+/**
+ * The hint of the first buy in a file that holds none: a defeat inside a ring (the lead's word of Dec 6, 2026,
+ * 1:02 PM MT: "RULED: the hint is carried into defeat_boss_ring too, under the plate of UPGRADES as in
+ * defeat_standard (SCREENS-run.md l.1358 names the time of the defeat, not the layout)"; his yes of 1:23 PM MT:
+ * "The laying of the three buttons of defeat_boss_ring as defeat_standard lays them, with the list ending that
+ * much higher: YES").
+ * The ring's files lay their buttons with no room for the line (on the upright phone 8 units stand between
+ * UPGRADES and MAIN MENU and the line asks 17; in the rows of the others the plates end 6 units over the
+ * group's foot). So the buttons stand as the form of the same family and Text size lays them, in its boxes and
+ * at its sizes, with the form's line under the plate of UPGRADES (LR489: the plate is as wide as the line asks,
+ * and the two together take the room of a `second2`); the data builder's fit of every fill in the form's box
+ * (tests/data/first-buy-hint-fit.test.ts) holds here, the box being the form's.
+ * PICK (the form's panel is not the ring's at one Text size of the sideways phone): the foot of the group stands
+ * where the foot of the ring's own buttons stood.
+ * PICK (what the things over the buttons give is ruled by "the list ending that much higher" alone): everything
+ * of the page that ended in the room the buttons now take, or as near over them as the file keeps its lowest,
+ * ends higher by what the buttons' top rose: a window that scrolls, a bare ground and the box of the damage's
+ * rows are shorter by it (rows that pass their box make it a window, layRing); a block of words (the gold's sum)
+ * stands higher by it, and a window over it that it would then meet ends on its top.
+ * Nothing is done where the form holds no line, or the buttons of the two are not the same.
+ */
+function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null): void {
+  const line = like?.elements.find((el) => el.text_key === HINT && el.box !== undefined);
+  if (like === null || line?.box === undefined) return;
+  const own = elements.filter(isButton);
+  const theirs = own.map((b) => like.elements.find((el) => isButton(el) && el.text_key === b.text_key));
+  if (own.length === 0 || theirs.includes(undefined) || like.elements.filter(isButton).length !== own.length) return;
+  // The plate the line stands under: the form's button over the line, the nearest to it.
+  const overLine = theirs.filter((b) => b!.box![X]! < rightOf(line) - HAIR && line.box![X]! < rightOf(b!) - HAIR && footOf(b!) <= line.box![Y]! + HAIR);
+  const plate = own[theirs.indexOf(overLine.sort((a, b) => footOf(b!) - footOf(a!))[0])];
+  if (plate === undefined) return;
+  const down = Math.max(...own.map(footOf)) - Math.max(footOf(line), ...theirs.map((b) => footOf(b!)));
+  const wasTop = Math.min(...own.map((b) => b.box![Y]!));
+  const top = Math.min(...theirs.map((b) => b!.box![Y]!)) + down;
+  const give = wasTop - top;
+  if (give > HAIR) {
+    const over = elements.filter((el) => el.box !== undefined && !own.includes(el) && footOf(el) <= wasTop + HAIR);
+    const room = wasTop - Math.max(...over.map(footOf));
+    const band = over.filter((el) => footOf(el) > top - room + HAIR);
+    for (const el of band) {
+      const shrinks = el.box![H]! > give && (isWindow(el) || kids(el).length === 0 || kids(el).some(isRow));
+      if (shrinks) { el.box![H] = el.box![H]! - give; continue; }
+      const was = el.box![Y]!;
+      el.box![Y] = was - give;
+      for (const o of over) {
+        if (band.includes(o) || !isWindow(o) || footOf(o) > was + HAIR || footOf(o) <= el.box![Y]! + HAIR) continue;
+        if (o.box![X]! < rightOf(el) - HAIR && el.box![X]! < rightOf(o) - HAIR) o.box![H] = el.box![Y]! - o.box![Y]!;
+      }
+    }
+  }
+  own.forEach((b, i) => {
+    const form = theirs[i]!;
+    b.box = [form.box![X]!, form.box![Y]! + down, form.box![W]!, form.box![H]!];
+    if (form.size !== undefined) b.size = form.size;
+  });
+  const laid = structuredClone(line);
+  laid.box = [line.box[X]!, line.box[Y]! + down, line.box[W]!, line.box[H]!];
+  delete laid.hidden;
+  elements.splice(elements.indexOf(plate) + 1, 0, laid);
+}
+
 function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>, like: LayoutFile | null): void {
   const end = state.run.end;
   if (end === null) return;
+  // The hint of the first buy: what it names, and its place in a file that holds none (a defeat inside a ring).
+  const buy = firstBuyName(state, ui);
+  if (buy !== null && !elements.some((el) => el.text_key === HINT)) lineOfTheForm(elements, like);
   // TIME is the ride's own length, on Victory and Defeat alike (the lead's ruling of Dec 6, 2026, 7:25 AM MT, (b);
   // game-plan/SCREENS-run.md l.806: "`16:59` total run time ... with a `119 s` lord fight"; LR68): the tick of
   // the ride's end, not the wave clock, which stands still through a boss's warning and fight
@@ -877,8 +984,8 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   const price = found === undefined ? null : ITEMS.find((i) => i.id === found)?.price ?? null;
   for (const el of byKey(elements, REVEALED)) { if (found === undefined) el.hidden = true; else el.vars = { weapon: nameOf(found) }; }
   for (const el of byKey(elements, REVEALED_PRICE)) { if (found === undefined || price === null) el.hidden = true; else el.vars = { price: count(price) }; }
-  // The hint of the first buy names an upgrade of the shop: no shop in Phase 1, no hint.
-  for (const el of byKey(elements, 'run.defeat.first_buy_hint')) el.hidden = true;
+  // The hint of the first buy: shown on the first defeat alone, naming a thing the wallet covers (firstBuyName).
+  for (const el of byKey(elements, HINT)) { if (buy === null) el.hidden = true; else { delete el.hidden; el.vars = { [HINT_BLANK]: buy }; } }
   // NEXT LEVEL and UPGRADES are live, as composed (game-plan/SCREENS-run.md l.823, l.1358): the app opens the
   // next level's Loadout and the Upgrades (src/app/core.ts; game-plan/GAME-PLAN-exact-rules.md l.89, F6; l.174).
   // A lord's level (contract 3, B4: the state holds the lord whose victory locked, stats.lordKilled): the main

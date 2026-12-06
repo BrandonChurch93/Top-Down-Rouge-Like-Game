@@ -23,7 +23,8 @@
 //   the form's box; the three buttons stand in the form's boxes at the form's sizes, their foot and the line's
 //   where the ring's own buttons had theirs; the line stands under the plate of UPGRADES, of its width, outside
 //   it, and meets nothing; nothing that stood over the buttons meets them, and every window that scrolls over
-//   them still holds a row's worth of room; with the line not shown, or no form at hand, the ring's file is
+//   them still holds a row's worth of room, with the build of the ride and with one of as many weapons as the
+//   file has rows; with the line not shown, or no form at hand, the ring's file is
 //   bound as it was;
 //   a ride on the first level holds no loan, so no weapon is revealed on it and the moment of a weapon revealed
 //   never meets the line (src/ui/flow.ts, runScreen; src/app/core.ts, revealLoan).
@@ -61,6 +62,8 @@ const KIND_KEY = /^menu\.upgrades\.(up_([a-z_]+))$/;
 const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
+/** A row of Damage by weapon, by the composed files' own name of it. */
+const ROW = /^damage row [^,]*$/;
 
 type FirstBuy = { firstDefeat: boolean; covers: readonly string[] };
 type Ui = RunUi & { firstBuy?: FirstBuy };
@@ -163,7 +166,15 @@ describe('The hint of the first defeat', () => {
     const { state, ui } = fallen();
     const files = filesOf(RING);
     expect(files.length).toBeGreaterThan(0);
-    for (const c of files) for (const id of [KINDS[0]![0], STARTERS[0]!]) {
+    const slot = state.build.weapons[0]!;
+    for (const c of files) for (const [n, id] of [KINDS[0]![0], STARTERS[0]!].entries()) {
+      // The build of the ride as it ended, and one of as many weapons as the file has rows (each its own damage, the test's own count).
+      if (n > 0) {
+        const ids = Object.keys(weapons).sort().slice(0, [...each(c.file.elements)].filter((el) => ROW.test(el.name) && kids(el).length > 0).length);
+        expect(ids.length, c.name).toBeGreaterThan(1);
+        state.stats.damageByWeapon = Object.fromEntries(ids.map((w, i) => [w, ids.length - i]));
+        state.build.weapons = ids.map((w) => ({ ...structuredClone(slot), item: w }));
+      }
       const form = formOf(c)!;
       expect(form, c.name).not.toBeNull();
       expect(byKey(c.file.elements, HINT).length, `${c.name}: the ring's file holds no line of its own`).toBe(0);
