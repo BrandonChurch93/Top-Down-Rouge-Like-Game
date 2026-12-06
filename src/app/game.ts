@@ -444,7 +444,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
       ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list, kit: kit.tally?.().come ?? 0 } : null;
-    const asked = Promise.all([world.ask(level), formed, pictured]).then(([stands, held]) => core.landAnswer(stands && held));
+    // THE DOOR INTO A RIDE WAITS FOR THE REST OF THE KIT (the lead's order of Dec 6, 2026, 5:32 AM MT: "the door
+    // into a ride waits until the menus' fetch is whole or is stopped, so that no menus' file is asked from a
+    // ride's beginning on and no frame holds both; the loading bar tells the wait"; MEASURED by the trial of T51,
+    // tests/doorways/stand-in-check.mjs, the four windows, the first ride: 73 files of the menus asked from the
+    // ride's beginning on, and the menus' pictures held with the land's for 406 to 874 ms). The rest of a kit in
+    // two parts is asked when the first screen stands (`kitHolds`), a few files at once, and a press on RIDE can
+    // come before it has; the ride's telling to the kit stands in its queue behind the rest (src/ui/paint.ts
+    // `Kit.rest`), so a ride begun before the kit was whole held the menus until the rest had come. So the
+    // answer waits for the rest with the land: the ride begins on a whole kit, as it does from every menu after
+    // the first. `rest` told again is the same coming, and on a kit not in two parts it is the kit's `ready`.
+    // The wait is on the bar already (`takenParts`, the kit's line). A picture that failed has answered.
+    const whole = twoParts ? (kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : Promise.resolve();
+    const asked = Promise.all([world.ask(level), formed, pictured, whole]).then(([stands, held]) => core.landAnswer(stands && held));
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
   };
