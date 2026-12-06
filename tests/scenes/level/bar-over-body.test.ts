@@ -296,6 +296,8 @@ describe('the small health bar over a painted body', () => {
         real(item, sink);
       });
       const model = new SceneModel();
+      // The game lifts the bar where a pose is drawn up into it: the other way is the dev page's clip's alone (dev/bar-clip.mjs).
+      expect(model.barHeldDev).toBe(false);
       model.setScreen(win.width, win.height);
       model.tick(dev.state, dev.events);
       const alike = dev.state.enemies.filter((e) => !e.gone && e.form === elite.form && bodyLook(e.body).id === look);

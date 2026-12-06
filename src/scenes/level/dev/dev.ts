@@ -1449,6 +1449,57 @@ function windStep(): Record<string, number | string | boolean> {
 }
 
 /**
+ * THE BAR'S CLIP (dev/bar-clip.mjs; the lead's order of Dec 6, 2026, 3:15 AM MT, point 2): the run in hand
+ * ridden on by the dev rider, from `seconds` of the clock, to the first tick of a tell of the body `body`
+ * (its data id) whose card's name holds `card`, the body standing inside the window by `edge` of its radii.
+ * The body is then the one followed (windNow). The rules' own acts alone: no stand-in act is laid.
+ */
+function barClipTo(body: string, card: string, seconds: number, edge: number): Record<string, number | string | boolean> {
+  if (!run) throw new Error('barClipTo: no run is started');
+  const hz = settingNumber('sim_step_hz');
+  const most = 2 * hz * firstLevelLengthS();
+  let found = -1;
+  const until = (state: State): boolean => {
+    if (state.clock.tick < seconds * hz || state.run.overlay !== null) return false;
+    const px = Math.max(width / state.view.w, height / state.view.h);
+    for (const e of state.enemies) {
+      const act = e.act;
+      if (!act || e.gone || e.body !== body || act.state !== 'tell' || !act.card.includes(card) || state.clock.tick - act.since > 1) continue;
+      const x = width / 2 + (e.pos.x - state.view.x) * px;
+      const y = height / 2 + (e.pos.y - state.view.y) * px;
+      const room = edge * e.radius * px;
+      if (x <= room || x >= width - room || y <= room || y >= height - room) continue;
+      found = e.id;
+      return true;
+    }
+    return false;
+  };
+  const out = rideUntil(run, hz, most, until, (state, events) => scene.tick(state, events));
+  if (found < 0) return { end: out.end === 'reached' ? 'stepCap' : out.end, steps: out.steps, tick: run.state.clock.tick, gone: true };
+  windId = found;
+  return { end: out.end, steps: out.steps, id: found, ...windNow(run.state), ...turnFacts(run.state) };
+}
+
+/** One more tick of the bar's clip (the dev rider, the rules' own acts, the scene ticked), then the followed body. */
+function barClipStep(): Record<string, number | string | boolean> {
+  if (!run) throw new Error('barClipStep: no run is started');
+  rideUntil(run, settingNumber('sim_step_hz'), 1, () => false, (state, events) => scene.tick(state, events));
+  return { ...windNow(run.state), ...turnFacts(run.state) };
+}
+
+/** The body the bar's clip follows from here on, by its id (a second ride of the same seed, begun before its tell). */
+function barClipFollow(id: number): void {
+  windId = id;
+}
+
+/** The other way of a bar over a body on this page's model (model.ts, barHeldDev): held at its rest in every pose, or the game's. */
+function barHeld(on: boolean): boolean {
+  const model = (scene as unknown as { model: { barHeldDev: boolean } }).model;
+  model.barHeldDev = on;
+  return model.barHeldDev;
+}
+
+/**
  * `n` more ticks of the run in hand, the dev rider riding (ride.ts) and the scene ticked with each step's
  * events as the app ticks it; no picture is drawn. For the times of a real ride step by step (flash-ride.mjs):
  * what stood after them.
@@ -2029,6 +2080,10 @@ const sceneDev = {
   },
   rideTo,
   rideSteps,
+  barClipTo,
+  barClipStep,
+  barClipFollow,
+  barHeld,
   /** The body whose wind-up `rideTo('windUp', ...)` waits for, by its data id; '' for any. */
   windUpOf(body: string, first = false, unhurt = false): void {
     windBody = body;

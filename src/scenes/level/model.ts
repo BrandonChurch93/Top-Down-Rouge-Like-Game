@@ -567,6 +567,13 @@ export class SceneModel {
    * Null, the game: over the bodies. A word of neither throws at the picture.
    */
   mountBarDev: string | null = null;
+  /**
+   * THE OTHER WAY OF A BAR OVER A BODY, for the dev page's clip alone (dev/bar-clip.mjs; the lead's order of
+   * Dec 6, 2026, 3:15 AM MT, point 2: "your pick beside the other way (never lifted, the sword crosses the
+   * bar)"): true, the bar holds its rest in every pose and is lifted for no picture. False, the game: lifted
+   * where a pose is drawn up into it (list, the health marks). Nothing of the game sets it.
+   */
+  barHeldDev = false;
   /** Whether the player shows the health bar under the mount (setMountHealthBar); the setting's start until it is handed. */
   private mountBarOn = mountBarAtStart();
   /** How many numbers the stack's cap let go since reset() (stackNumbers; the ruling's (b) and (d)). */
@@ -3391,7 +3398,7 @@ export class SceneModel {
       const own = this.barBodies.get(e.id);
       const painter = own ? lookFor('enemy', look, e.form) : null;
       let lift = healthLift(look, e.form, e.radius);
-      if (own && painter) {
+      if (own && painter && !this.barHeldDev) {
         const top = drawnTopOver(painter, own, now + a, pixelL);
         if (top > lift - healthLow(look, e.form, e.radius) - paintedHealthBarRim(e.radius)) lift = paintedHealthBarLiftOver(top, e.radius);
       }
