@@ -3,6 +3,31 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 53, THE T51 HAND-IN: LORD 51 and LORD 52 on main 06f459f6 (T50 landed), no new line of code
+
+Written 3:52 AM MT, Dec 6 (clock read). The merge 303f1f1e of main 06f459f606e86668a4520d2e1f8d8023a53359e4 into
+agent/lords-held over LORD 52 7fced692ce8e042b1ac358d8d57c10a096ceb930 (no conflict; the trailer once); this
+report's block is the one thing over it.
+
+- WHAT IT HOLDS: LORD 51 (frame.ts, holdProps: the pike rows of a held lord stand with his recovery;
+  pikes-held-recovery.test.ts; barrier-sides.test.ts clause 1), LORD 52 (frame.ts, emitHit: hitKindTold;
+  hit-kind-told.test.ts) with the contract's agent/contract-t51 07facf73 under it, and main.
+- MEASURED on the merge, each alone: tsc --noEmit exit 0; my folder with the ridges' and shards' tests (my
+  quick list), 3:36 to 3:38 AM MT: 86 files, 1350 passed, 0 failed, 11 skipped, 128.91 s; the four whole
+  rides, 3:38 to 3:51 AM MT: 63 passed, 14 skipped, 0 failed, 751 s; npm run build exit 0, dist 3734 files,
+  140013883 bytes.
+- THE WHOLE RIDES AT THE CLOSER START (field_zoom_start 0.75 by the data of this main, and the weapons by
+  rider.dir), MEASURED for the first time: all four windows end 'clear', "faults none" and "steps off the
+  boss's bar 0" in each, by play and short. 37 of 84 lines moved against LORD 52's (the played level before
+  him runs otherwise: the lock comes at tick 60072 wide, 60881 ipad, 60894 phone sideways, 60861 phone
+  upright; zoom at the lock 1.25, 1.25, 1.25, 1). The lines are in /tmp/scratch/ride53.lines, not the repo.
+- THE WHOLE RUN OF LORD 52 (7fced692, before this merge), ALONE, 2:20:58 to 3:34:44 AM MT: npm test exit 0,
+  1480 files passed, 0 failed; 23681 passed, 10 expected fail, 102 skipped, 15 todo (23808); 4414.92 s;
+  npm run build exit 0, dist 3727 files, 137094880 bytes.
+- NOT RUN on this sha: the whole `npm test` (the lead's rule of 3:31 AM MT: the cut's head is run in
+  quarters); tests/sound/ticks.test.ts (not on this branch); a browser; the scene.
+- PICKS: 1 in all (LORD 51, src/sim/boss/lords/frame.ts, holdProps).
+
 ## LORD 52, ONE LINE (frame.ts, emitHit) AND ITS TEST: a hit on a lord says when it is a tick of a status
 
 Written 2:20 AM MT, Dec 6 (clock read). Over LORD 51 eb405745644b0aa991a62e1509d1b3ab3c7340d2 and the contract's
