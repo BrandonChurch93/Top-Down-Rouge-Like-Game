@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, bossSignature, kitCards, levels, soundCues, soundEnds, soundTriggers } from '../../../src/data/index';
 import * as beatsFile from '../../../src/sim/boss/beats';
-import { beatsBegin, kitNameOf, laysNoMark, sayAct, sayBeat, sayMarks, sayMoment } from '../../../src/sim/boss/beats';
+import { PIECE_OF, beatsBegin, keyedBeat, kitNameOf, laysNoMark, sayAct, sayBeat, sayKeyedBeat, sayMarks, sayMoment } from '../../../src/sim/boss/beats';
 import type { BeatsOwn, Playing } from '../../../src/sim/boss/beats';
 import { boss } from '../../../src/sim/boss/index';
 import { bodyIdOf } from '../../../src/sim/boss/kit';
@@ -16,7 +16,8 @@ import { placeOf } from '../../../src/sim/boss/lords/beats';
 import { addPart } from '../../../src/sim/boss/role';
 import type { LoopOwn } from '../../../src/sim/boss/role';
 import { addHazard, wholeOf } from '../../../src/sim/contract/index';
-import type { Ctx, DataId, Hazard, LevelId, SimEvent } from '../../../src/sim/contract/index';
+import { ATTACK_BEATS } from '../../../src/sim/contract/index';
+import type { AttackBeat, Ctx, DataId, Hazard, LevelId, SimEvent } from '../../../src/sim/contract/index';
 import { NEAR, bossBody, bossFixture, enter, hit, own, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 import { enter as lordEnter, lordFixture } from './lords/helpers';
@@ -45,6 +46,27 @@ function standing(f: BossFixture): Hazard[] {
   return f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent' && !pieces.includes(h.id));
 }
 
+/** A mark that stands, by what the state holds: the first of its pieces that stands, and whether any of them is live. */
+interface Stood { id: number; first: Hazard; live: boolean }
+
+/** The mark a hazard is a piece of (Hazard.own under PIECE_OF, the number of the mark's first hazard); its own with no such word. */
+function markOf(h: Hazard): number {
+  const of = h.own[PIECE_OF];
+  return typeof of === 'number' ? of : h.id;
+}
+
+/** The marks that stand, each once, by its number: the pieces of one mark are one mark (beats.ts, PIECE_OF). */
+function stoodMarks(f: BossFixture): Map<number, Stood> {
+  const out = new Map<number, Stood>();
+  for (const h of standing(f)) {
+    const id = markOf(h);
+    const m = out.get(id);
+    if (!m) out.set(id, { id, first: h, live: h.phase === 'live' });
+    else if (h.phase === 'live') m.live = true;
+  }
+  return out;
+}
+
 /** What a watch saw of one mark, off the state alone, and what was said of it. */
 interface Seen {
   attack: string;
@@ -67,27 +89,28 @@ function watch(f: BossFixture, stop: () => boolean): { marks: Map<number, Seen>;
   const bare: { beat: Beat; tick: number }[] = [];
   const body = bossBody(f);
   const limit = f.ctx.ticks(f.data.number('level_length_s'));
-  let was = new Map<number, Hazard>(standing(f).map((h) => [h.id, h]));
+  let was = stoodMarks(f);
   let at = f.ctx.events.length;
   for (let i = 0; i < limit && !stop(); i++) {
     tick(f);
     const now = f.state.clock.tick;
     const said = saidSince(f, at);
     at = f.ctx.events.length;
-    const stands = new Map<number, Hazard>(standing(f).map((h) => [h.id, h]));
-    for (const h of stands.values()) {
-      let seen = marks.get(h.id);
+    const stands = stoodMarks(f);
+    for (const m of stands.values()) {
+      const h = m.first;
+      let seen = marks.get(m.id);
       if (!seen) {
-        seen = { attack: h.attack, first: now, laid: h.phase === 'live' ? 'live' : h.mark?.preview === true ? 'preview' : 'tell', filled: null, live: null, gone: null, said: [] };
-        marks.set(h.id, seen);
+        seen = { attack: h.attack, first: now, laid: m.live ? 'live' : h.mark?.preview === true ? 'preview' : 'tell', filled: null, live: null, gone: null, said: [] };
+        marks.set(m.id, seen);
       }
-      if (seen.laid === 'preview' && seen.filled === null && h.phase === 'tell' && h.mark?.preview !== true) seen.filled = now;
-      if (seen.live === null && h.phase === 'live') seen.live = now;
+      if (seen.laid === 'preview' && seen.filled === null && !m.live && h.mark?.preview !== true) seen.filled = now;
+      if (seen.live === null && m.live) seen.live = now;
     }
     const went: string[] = [];
-    for (const [id, h] of was) {
+    for (const [id, m] of was) {
       if (stands.has(id)) continue;
-      went.push(h.attack);
+      went.push(m.first.attack);
       const seen = marks.get(id);
       if (seen) seen.gone = now;
     }
@@ -102,7 +125,9 @@ function watch(f: BossFixture, stop: () => boolean): { marks: Map<number, Seen>;
         bare.push({ beat: e, tick: now });
         continue;
       }
-      const h = stands.get(e.hazard);
+      // The hazard a beat names is the first standing piece of its mark (the hazard itself where the mark is one hazard).
+      const mark = [...stands.values()].find((m) => m.first.id === e.hazard);
+      const h = mark?.first;
       // A beat of a hazard is said while the hazard stands, under the name, the class and the place it holds.
       expect(h).toBeDefined();
       expect(e.attack).toBe(h!.attack);
@@ -110,7 +135,7 @@ function watch(f: BossFixture, stop: () => boolean): { marks: Map<number, Seen>;
       expect(e.pos).toEqual(placeOf(wholeOf(h!.shape)));
       // "On a 'tell' whose sender knows it": the tick the hazard's strike goes live.
       expect(e.liveAt).toBe(e.beat === 'tell' || e.beat === 'preview' ? h!.liveAt : undefined);
-      marks.get(e.hazard)!.said.push({ beat: e.beat, tick: now });
+      marks.get(mark!.id)!.said.push({ beat: e.beat, tick: now });
     }
     was = stands;
   }
@@ -129,6 +154,183 @@ function owed(seen: Seen): { beat: string; tick: number }[] {
 function holdsMarks(marks: Map<number, Seen>): void {
   for (const seen of marks.values()) expect(seen.said).toEqual(owed(seen));
 }
+
+describe('keyedBeat and sayKeyedBeat: a beat that is sent only where the data keys it (events.ts l.14: "\'lock\' and \'end\' are sent only by a card whose cue needs them")', () => {
+  /** The data's lines under attackBeat, those that start a cue and those that end a loop, each in its three parts. */
+  const lines = [...Object.values(soundTriggers.cues), ...Object.values(soundEnds.ends)].flat()
+    .filter((l) => l.trigger === 'attackBeat')
+    .map((l) => {
+      const [body, attack, beat] = l.key.split(SOUND_KEY_JOIN);
+      return { body: body!, attack: attack!, beat: beat! as AttackBeat };
+    });
+  const stranger = 'no-body-of-the-data' as DataId;
+  /** The two beats the contract says are sent only where a cue needs them. */
+  const NEEDED: readonly AttackBeat[] = ['lock', 'end'];
+
+  it('the data holds such lines, of beats the contract names, and of each of the two beats sent only on need', () => {
+    expect(lines.length).toBeGreaterThan(0);
+    for (const l of lines) expect(ATTACK_BEATS).toContain(l.beat);
+    for (const beat of NEEDED) expect(lines.some((l) => l.beat === beat), beat).toBe(true);
+  });
+
+  it('every line of the data is keyed for its own body; a line of every body is keyed for any', () => {
+    for (const l of lines) {
+      if (l.body === SOUND_KEY_ANY) expect(keyedBeat(stranger, l.attack, l.beat), `${l.attack} ${l.beat}`).toBe(true);
+      else expect(keyedBeat(l.body, l.attack, l.beat), `${l.body} ${l.attack} ${l.beat}`).toBe(true);
+    }
+  });
+
+  it('a beat sent only on need is keyed for no body, card or beat but those of its lines', () => {
+    const key = (body: string, attack: string, beat: string): string => [body, attack, beat].join(SOUND_KEY_JOIN);
+    const held = new Set(lines.map((l) => key(l.body, l.attack, l.beat)));
+    const bodies = [...new Set(lines.map((l) => l.body))].filter((b) => b !== SOUND_KEY_ANY);
+    const needed = lines.filter((l) => NEEDED.includes(l.beat));
+    for (const l of needed) {
+      // A body the data does not hold; and every body of the data's lines that has no line of this card and beat.
+      expect(keyedBeat(stranger, l.attack, l.beat), `${l.attack} ${l.beat}`).toBe(held.has(key(SOUND_KEY_ANY, l.attack, l.beat)));
+      for (const b of bodies) {
+        const want = held.has(key(b, l.attack, l.beat)) || held.has(key(SOUND_KEY_ANY, l.attack, l.beat)) || held.has(key(b, SOUND_KEY_ANY, l.beat)) || held.has(key(SOUND_KEY_ANY, SOUND_KEY_ANY, l.beat));
+        expect(keyedBeat(b, l.attack, l.beat), `${b} ${l.attack} ${l.beat}`).toBe(want);
+      }
+      // The same body and card, the other beat sent only on need: keyed only where a line of its own says so.
+      for (const other of NEEDED) {
+        if (other === l.beat) continue;
+        const want = held.has(key(l.body, l.attack, other)) || held.has(key(SOUND_KEY_ANY, l.attack, other)) || held.has(key(l.body, SOUND_KEY_ANY, other)) || held.has(key(SOUND_KEY_ANY, SOUND_KEY_ANY, other));
+        expect(keyedBeat(l.body, l.attack, other), `${l.body} ${l.attack} ${other}`).toBe(want);
+      }
+      // A card of no line.
+      expect(keyedBeat(l.body, l.attack + l.attack, l.beat)).toBe(false);
+    }
+  });
+
+  it('sayKeyedBeat says the beat as sayBeat does where the data keys it, and says so; it says nothing where it does not', () => {
+    const needed = lines.filter((l) => NEEDED.includes(l.beat) && l.body !== SOUND_KEY_ANY);
+    expect(needed.length).toBeGreaterThan(0);
+    for (const l of needed) {
+      const { ctx, events } = bareCtx();
+      const said = bareCtx();
+      expect(sayKeyedBeat(ctx, { id: 3, body: l.body }, l.attack, 'none', l.beat, { x: 4, y: 5 })).toBe(true);
+      expect(sayKeyedBeat(ctx, { id: 3, body: l.body }, l.attack, 'Heavy', l.beat, { x: 4, y: 5 }, 9)).toBe(true);
+      sayBeat(said.ctx, { id: 3, body: l.body }, l.attack, 'none', l.beat, { x: 4, y: 5 });
+      sayBeat(said.ctx, { id: 3, body: l.body }, l.attack, 'Heavy', l.beat, { x: 4, y: 5 }, 9);
+      expect(events).toEqual(said.events);
+      expect(events).toHaveLength(1 + 1);
+      expect(sayKeyedBeat(ctx, { id: 4, body: stranger }, l.attack, 'none', l.beat, { x: 4, y: 5 })).toBe(false);
+      expect(sayKeyedBeat(ctx, { id: 3, body: l.body }, l.attack + l.attack, 'none', l.beat, { x: 4, y: 5 })).toBe(false);
+      expect(events).toHaveLength(1 + 1);
+    }
+  });
+});
+
+describe('a mark laid as several hazards is ONE mark to the look (Hazard.own under PIECE_OF: the number of the mark\'s first hazard)', () => {
+  /** A fight in a tell, a look taken so that the memory holds what stands, and a hazard of its own to copy. */
+  function begun(): { f: BossFixture; ctx: Ctx; events: SimEvent[]; mem: BeatsOwn; like: Omit<Hazard, 'id'>; who: { id: number; body: DataId } } {
+    const f = bossFixture();
+    const body = enter(f, 1);
+    untilPhase(f, 'tell');
+    const { id: _, ...like } = f.state.hazards.find((x) => x.id === own(f).hazard)!;
+    const { ctx, events } = bareCtx();
+    const who = { id: body.id, body: body.body };
+    const mem = { ...beatsBegin(), who };
+    sayMarks(f.state, ctx, mem, [], false);
+    events.length = 0;
+    return { f, ctx, events, mem, like, who };
+  }
+  /** Lays a mark of `n` hazards in their tell: the first carries no word, each further one the first's number. */
+  function lay(s: ReturnType<typeof begun>, n: number): Hazard[] {
+    const first = addHazard(s.f.state, { ...s.like, shape: { ...s.like.shape }, phase: 'tell', own: {} });
+    const out = [first];
+    for (let i = 1; i < n; i++) out.push(addHazard(s.f.state, { ...s.like, shape: { ...s.like.shape }, phase: 'tell', own: { [PIECE_OF]: first.id } }));
+    return out;
+  }
+  const look = (s: ReturnType<typeof begun>, hit = false): SimEvent[] => {
+    s.events.length = 0;
+    sayMarks(s.f.state, s.ctx, s.mem, [], hit);
+    return [...s.events];
+  };
+  /** A first, a middle and a last: the fewest that holds every case below. No number of the game. */
+  const PIECES = 1 + 1 + 1;
+
+  it('one tell for the whole mark, under its first hazard, with the tick that hazard goes live; the memory holds one mark', () => {
+    const s = begun();
+    const stood = s.mem.marks.length;
+    const pieces = lay(s, PIECES);
+    const said = look(s);
+    expect(beatsOf(said).map((e) => [e.hazard, e.beat, e.liveAt])).toEqual([[pieces[0]!.id, 'tell', pieces[0]!.liveAt]]);
+    expect(endsOf(said)).toEqual([]);
+    expect(s.mem.marks).toHaveLength(stood + 1);
+    expect(s.mem.marks.at(-1)).toEqual({ id: pieces[0]!.id, attack: s.like.attack, phase: 'tell', preview: false });
+    expect(JSON.parse(JSON.stringify(s.mem))).toEqual(s.mem);
+  });
+
+  it('one strike, on the look that finds the first of its hazards live, and none as the others go live after it', () => {
+    const s = begun();
+    const pieces = lay(s, PIECES);
+    look(s);
+    pieces[0]!.phase = 'live';
+    expect(beatsOf(look(s)).map((e) => [e.hazard, e.beat])).toEqual([[pieces[0]!.id, 'strike']]);
+    for (const p of pieces.slice(1)) {
+      p.phase = 'live';
+      expect(look(s)).toEqual([]);
+    }
+  });
+
+  it('a further piece that goes live before the first says the mark\'s one strike', () => {
+    const s = begun();
+    const pieces = lay(s, PIECES);
+    look(s);
+    pieces.at(-1)!.phase = 'live';
+    expect(beatsOf(look(s)).map((e) => e.beat)).toEqual(['strike']);
+    pieces[0]!.phase = 'live';
+    expect(look(s)).toEqual([]);
+  });
+
+  it('no end while a piece stands, and no second strike when a piece still in its tell goes live after the first is gone; ONE end when the last is gone, as hit or not as the look is told', () => {
+    for (const hit of [false, true]) {
+      const s = begun();
+      const pieces = lay(s, PIECES);
+      look(s);
+      pieces[0]!.phase = 'live';
+      look(s);
+      pieces[0]!.phase = 'spent';
+      expect(look(s, hit)).toEqual([]);
+      for (const p of pieces.slice(1)) {
+        p.phase = 'live';
+        expect(look(s, hit)).toEqual([]);
+      }
+      for (const p of pieces.slice(1, -1)) {
+        p.phase = 'spent';
+        expect(look(s, hit)).toEqual([]);
+      }
+      pieces.at(-1)!.phase = 'spent';
+      expect(look(s, hit)).toEqual([{ type: 'hazardEnded', attack: s.like.attack, hit, id: s.who.id, body: s.who.body }]);
+      expect(look(s, hit)).toEqual([]);
+    }
+  });
+
+  it('two marks of pieces laid at one look are two marks; a hazard that carries no number under the word is a mark of its own', () => {
+    const s = begun();
+    const one = lay(s, PIECES);
+    const two = lay(s, PIECES);
+    const lone = addHazard(s.f.state, { ...s.like, shape: { ...s.like.shape }, phase: 'tell', own: { [PIECE_OF]: null } });
+    expect(beatsOf(look(s)).map((e) => [e.hazard, e.beat])).toEqual([[one[0]!.id, 'tell'], [two[0]!.id, 'tell'], [lone.id, 'tell']]);
+    for (const p of [...one, ...two, lone]) p.phase = 'spent';
+    expect(endsOf(look(s))).toHaveLength(1 + 1 + 1);
+  });
+
+  it('a piece in `silent` (the frame\'s own pieces of a band) says nothing and holds no mark up', () => {
+    const s = begun();
+    const pieces = lay(s, PIECES);
+    const hush = pieces.slice(1).map((p) => p.id);
+    s.events.length = 0;
+    sayMarks(s.f.state, s.ctx, s.mem, hush, false);
+    expect(beatsOf(s.events).map((e) => [e.hazard, e.beat])).toEqual([[pieces[0]!.id, 'tell']]);
+    pieces[0]!.phase = 'spent';
+    s.events.length = 0;
+    sayMarks(s.f.state, s.ctx, s.mem, hush, false);
+    expect(endsOf(s.events)).toHaveLength(1);
+  });
+});
 
 /** A ctx that only keeps what is emitted, for the sender's calls that read nothing else. */
 function bareCtx(): { ctx: Ctx; events: SimEvent[] } {
