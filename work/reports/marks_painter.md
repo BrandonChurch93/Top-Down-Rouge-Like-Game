@@ -4,6 +4,82 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 76: THE FIRST ROWS WITH A THING OVER A MARK, TWO LANDS UNDER THE DEAD FUSE'S HEAP (Dec 6, 2026; written 3:31 PM MT, clock read)
+
+Branch `agent/world-marks-over`, from MARKS 73 1630f1c01fddcaccb9109167b1236f28eebbc6ee (taken for the round
+after T53). The order, the lead's of 2:35 PM MT: "YOUR NEXT ROW (the first row with over in dev/screens.json
+and its still): YES". Working minutes at the writing: start 2:32 AM MT Dec 3; 4,850 at 2:20 PM MT Dec 6 and
+one a clock minute since. Takes 0 made, 0 kept: no picture is generated.
+NOT UNDER THIS SHA: MARKS 74 0ca64773 and MARKS 75 fcf947f4 (the sheets of F1 and V1 by the rules) live on
+`agent/world-marks-lord-beam` with their sections of this file; MARKS 69, 70, 72 as said under MARKS 73.
+
+- RED FIRST: cc1a9d94730db50a7425b41ee405a4b8c77ff579. tests/world/marks/screens.test.ts, two new clauses:
+  the list names a thing over a mark at least once, each such still a file of the repo of its pair's size;
+  a row of copies (`lay`) names each still's source and blob, the copy IS that blob, and the source is still
+  that blob where the tree holds it (silent where the tree holds no such path: this line does not hold the
+  effects' painter's folder; T53's head does, and there the clause ran live and passed). MEASURED: 1 failed
+  ("no row of the list names `over`") / 3 passed; tsc 0.
+- THE CURE: affecaafec0b2c22e17fc7cea560a53293e3da42.
+  - src/world/marks/dev/screens.json: TWO ROWS, "LA1 under the Dead Fuse's heap, computer" (430 x 294, the
+    heap of 19 pops, his tick 6390) and "..., upright phone" (302 x 526, 22 pops, his tick 7088). Each:
+    `marked` (the mark, no heap), `bare` (neither), `over` a list of two (the heap as built at peak 0.6; the
+    older softer puff at 0.6), `lay` (whose page, and each still's source path and blob).
+  - tests/world/marks/screens/: the eight stills, COPIES BYTE FOR BYTE of the effects' painter's cuts
+    (assets-src/fx-keg/proof/for-marks/ on trial/t53 1d699623; read by the raw header, no pack). MEASURED by
+    the script that copied them: git hash-object of each copy is the blob of its source in that tree.
+  - tests/world/marks/read-through.test.ts l.235: the name of a land is read up to its colon. My first run
+    of the list showed ONE RED OF MY OWN MAKING here (the clause read a land's name as one word; the new
+    lands hold spaces): the tool was right, the clause's reader was narrow; the measure it holds is unchanged.
+  - MEASURED 3:24 to 3:26 PM MT, alone, niced: the list with tests/tools/mark-floor.test.ts, 158 files,
+    2,758 passed / 2 failed / 0 skipped, 3 expected fail; tsc 0. The 2 reds:
+    tests/world/marks/ring-fence-wired.test.ts, "at every tick a boss's mark passes the face the scene's item
+    of it carries paintCut.ring" and "at every tick the painter lays on the scene's item ... nothing beyond
+    the face" (waiting on the scene's wiring, known, listed by the lead at 2:35 PM).
+  - MEASURED here: node tools/mark-floor.mjs --check: 5 pairs, 5 measured, 5 passed (the tools of this line
+    read no `over`; the two new pairs: 10th percentile 3.68:1 colour / 3.67:1 grey, 99.4% paired, computer;
+    3.58 / 3.57, 100.0%, upright phone).
+  - MEASURED ON T53'S FIRST HEAD 1d699623 (detached, my five paths laid in the working tree, NOT COMMITTED
+    THERE, removed after), 3:26 PM MT: node tools/mark-floor.mjs --check: 5 pairs, 5 passed, 0 faults, and
+    the second count on each `over`: computer, as built 3557 of 4660 pairs read through at 3:1, 76.3%, the
+    longest unread run 9.5%; the older puff 3808 of 4660, 81.7%, run 4.7%; upright phone, as built 4649 of
+    6032, 77.1%, run 5.9%; the older puff 4979 of 6032, 82.5%, run 5.2% (the floor 75.0%, a run at most
+    25.0%). tests/world/marks/screens.test.ts, read-through.test.ts and tests/tools/mark-floor.test.ts there:
+    3 files, 49 passed, 0 failed.
+- THE SHEET (a rev of its own, with this section): src/world/marks/dev/over-sheet.py lays every row with
+  `over` at its own pixels and PROVES first that every two pictures of a line differ (differ.py,
+  refuse_equal): MEASURED 12 pairs, the least 51,344 of 158,852 px. The counts under the pictures are STATED
+  by dev/read-through-of.mjs. Proof: assets-src/marks/proof/Dusk Knight - a thing over a mark the rows of
+  the screen list - 1790x1125.png (1,378,914 B). Seen by me whole at about three quarters.
+- PICKS (each with its line):
+  1. TWO NEW ROWS, not an `over` on the pair of LA1: tools/mark-floor.mjs (checkOf, tools' a6987370) asks an
+     `over` still of its pair's size and tick, and the judge's pair of LA1 is a still of the game with no
+     heap; kit/REQUESTS.md R200 as the tools' builder laid it.
+  2. COPIES OF ANOTHER SEAT'S STILLS, named with source and blob, not stills of the game: the scene of T53
+     tells no pop of the Dead Fuse (STATED by the effects' painter's for-marks.json: his page tells them),
+     and his folder is not mine to read from in a test of this line (rule 47): so the copy, and a guard by
+     blob that turns red by name when he cuts anew.
+  3. BOTH his looks listed (as built, and the older puff): the judge counts whatever a row names; which look
+     stands is his and the lead's.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds), on the sheet:
+  - one thing reads as another: under the heap as built the puffs are nearly as dark as the mark's dark rim:
+    on the computer the rim's upper left arc is lost among them for a stretch (the count's 9.5% run), and
+    the fill under the smoke turns brown, so the danger's colour reads weaker than beside it.
+  - the heap as built passes THIN: 1.3 points over the floor on the computer, 2.1 on the upright phone.
+  - does not match the approved picture: the mark is a STAND-IN laid by a dev page, of one size and one
+    moment of its tell; no still of the game shows a mark under a heap yet.
+  - empty or unfinished: on the upright phone a pale patch under the lower middle of the heap washes the
+    inner ring's lower arc (the effects' own flash, STATED from the look, not measured).
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM); the build (no code of the game changed).
+  UNKNOWN: a real GPU. NOT DONE: an `over` still of the game itself; the other things that may lie over a
+  mark (an aura, a shadow, a body's burst).
+- OWNED: my low mail to the lords' builder about V1 and V5 wore the stamp "3:14 PM MT" with no clock read
+  at its writing (the last read was 3:13 PM). The rule stands: the clock is read in the command that writes.
+- CLOSED BY THE LEAD at 3:30 PM MT for MARKS 75: (A) the stripe at the stop edge on the tell's last step is
+  the plan as written, no fault; (B) the mark gone after the 8th tick of 21 is a fault of the rider's rule,
+  a row for the round after the next (the look of a spent strike: mine, a sheet first when the word
+  stands); (C) Vane white at tick 399 is the hit flash. The lords' builder at 3:29 PM: V5 is a card of
+  phase III alone, the rider within 2.5 L on its slot: a probe must ride by play to phase 3 (STATED by him).
+
 ## MARKS 73: THE SOFTER STRIPE IS THE LOOK OF THE GAME FOR THE TELL OF EVERY BEAM (Dec 6, 2026; written 2:33 PM MT, clock read)
 
 Branch `agent/world-marks-stripe-game`, from MARKS 71 e4581aa6ee7d158829888bbe0758ddbef06a5688 (which stands
