@@ -50,7 +50,7 @@ try {
     for (const i of replay.inputs) { if (!by.has(i.tick)) by.set(i.tick, []); by.get(i.tick).push(i); }
     const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit });
     const hitAt = new Map(), looks = new Map(), before = new Map(), seen = new Set();
-    const count = { elites: 0, steps: 0, held: 0, heldByState: {}, firstHeldSteps: [] };
+    const count = { elites: 0, stepsOfAnEliteAlive: 0, held: 0, heldByState: {}, firstHeldSteps: [] };
     for (const way of WAYS) count[way] = { hitKey: 0, changedFromTheHeldStepBefore: 0, anotherLaterInTheTick: 0, keys: {} };
     for (let s = 1; s <= replay.steps; s++) {
       const sent = run.step(by.get(s - 1) ?? []).events;
@@ -62,7 +62,7 @@ try {
         const body = BODIES.get(looks.get(e.body));
         if (!body) continue;
         if (!seen.has(e.id)) { seen.add(e.id); count.elites += 1; }
-        count.steps += 1;
+        count.stepsOfAnEliteAlive += 1;
         if (!(e.stunUntil > now)) continue;
         count.held += 1;
         const act = e.act ?? null, state = act && typeof act.state === 'string' ? act.state : undefined;
@@ -82,7 +82,7 @@ try {
       }
     }
     all.push({ ride, steps: replay.steps, level: replay.level ?? null, seed: replay.seed, playsAgainEqual: true, ...count });
-    console.log(`elite held count: ${ride}: ${replay.steps} steps, plays again equal; ${count.elites} elites, ${count.steps} steps of an elite alive, held by the rules in ${count.held} ${JSON.stringify(count.heldByState)}`);
+    console.log(`elite held count: ${ride}: ${replay.steps} steps, plays again equal; ${count.elites} elites, ${count.stepsOfAnEliteAlive} steps of an elite alive, held by the rules in ${count.held} ${JSON.stringify(count.heldByState)}`);
     for (const way of WAYS) { const c = count[way]; console.log(`  ${way}: a hit key in ${c.hitKey}; another pose than the held step before in ${c.changedFromTheHeldStepBefore}; another at ${LATER_SHARE} of the tick in ${c.anotherLaterInTheTick}; keys ${JSON.stringify(c.keys)}`); }
   }
 } finally {
