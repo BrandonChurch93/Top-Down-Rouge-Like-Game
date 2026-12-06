@@ -147,6 +147,12 @@ function tableIds(d, name) {
   if (!table?.order?.length) throw new Error(`src/data/tables.json holds no table "${name}"; the register needs it`);
   return table.order;
 }
+/** The stages of one line of the mutations, by the data's ids, in the plan's order (the table `mutations`). */
+function mutationStages(d, line) {
+  const stages = d.tables.tables.mutations.rows?.[line]?.stages;
+  if (!stages?.length) throw new Error(`src/data/tables.json, the table "mutations": the line "${line}" holds no stage; the register needs them`);
+  return stages.map((s) => s.id);
+}
 
 /**
  * The scene's stand-ins, each in its row and unit. PICK list (kit/03-METHOD.md, the table): the first line that
@@ -279,8 +285,8 @@ export const KINDS = [
     parts: (d) => tableIds(d, 'statuses').map((id) => ({ id, unit: 'arsenal' })) },
   { kind: 'mount', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Stable"',
     parts: (d) => items(d, 'Stable').map((id) => ({ id, unit: 'rider' })) },
-  { kind: 'mutation_stage', on: true, row: 'mutations', from: 'src/data/text.json, strings "card.mutation.<id>.name" (the data holds no table of the stages)',
-    parts: (d) => Object.keys(d.text.strings).map((k) => /^card\.mutation\.(.+)\.name$/.exec(k)?.[1]).filter(Boolean).map((id) => ({ id, unit: 'rider' })) },
+  { kind: 'mutation_stage', on: true, row: 'mutations', from: 'src/data/tables.json, the table `mutations`: a line a row, a stage a part, by the data\'s ids',
+    parts: (d) => tableIds(d, 'mutations').flatMap((line) => mutationStages(d, line).map((id) => ({ id, unit: 'rider' }))) },
   { kind: 'armour', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Store and Outfitter / Armour"',
     parts: (d) => items(d, 'Store and Outfitter / Armour').map((id) => ({ id, unit: 'rider' })) },
   { kind: 'dye', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Store and Outfitter / Dyes"',
