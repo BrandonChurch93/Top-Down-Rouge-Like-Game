@@ -2784,6 +2784,42 @@
     },
     "words": "at `crow_sweep_pose_rate_per_s` 11 painted frames/s"
   },
+  "crow_sweep_recovery_keys": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 119,
+    "nameIsAPick": "PICK: the count of the flock's key poses of the Recovery of the Crow Sweep, the third of the three counts of its card's line Frames to draw (game-plan/ENEMIES-behaviours.md l.119); the plan gives the count no name; the name is in the manner of the plan's own names of the card (`crow_sweep_pose_rate_per_s`); asked by the owner of the painted bodies for the Carrion Crow-Swarm's painter, whose working name it is (the keys of the sweep's flock)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 168
+    },
+    "words": "5 / 3 / 3 flock key poses"
+  },
+  "crow_sweep_strike_keys": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 119,
+    "nameIsAPick": "PICK: the count of the flock's key poses of the Strike of the Crow Sweep, the second of the three counts of its card's line Frames to draw (game-plan/ENEMIES-behaviours.md l.119); the plan gives the count no name; the name is in the manner of the plan's own names of the card (`crow_sweep_pose_rate_per_s`); asked by the owner of the painted bodies for the Carrion Crow-Swarm's painter, whose working name it is (the keys of the sweep's flock)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 167
+    },
+    "words": "5 / 3 / 3 flock key poses"
+  },
+  "crow_sweep_tell_keys": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 119,
+    "nameIsAPick": "PICK: the count of the flock's key poses of the Wind-up of the Crow Sweep, the first of the three counts of its card's line Frames to draw (game-plan/ENEMIES-behaviours.md l.119); the plan gives the count no name; the name is in the manner of the plan's own names of the card (`crow_sweep_pose_rate_per_s`); asked by the owner of the painted bodies for the Carrion Crow-Swarm's painter, whose working name it is (the keys of the sweep's flock)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 166
+    },
+    "words": "5 / 3 / 3 flock key poses"
+  },
   "crowd_eff": {
     "columns": {
       "What it changes": "Model only: share of a build's damage that lands."

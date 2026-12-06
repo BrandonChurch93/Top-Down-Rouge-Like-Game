@@ -2,6 +2,25 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 3:09 AM MT: DV74, LOCAL, a child of DV73: the three counts of the key poses of the Crow Sweep's flock, as settings; src/data/MANIFEST.json MOVES
+
+By the lead's mail of 3:02 AM MT ("The three of the crows (crow_sweep_tell_keys, _strike_keys, _recovery_keys): your pick stands, a row of their own after this one, the same way"). The bodies' builder was told first; his word of 3:05 AM MT (STATED): yes to the three names as they read, his values agree (5, 3, 3; game-plan/ENEMIES-behaviours.md l.119). Not pushed. Not a hand-in: it rides with DV71, DV72 and DV73 as ONE sha after the lead's landing mail of T50.
+
+What it holds:
+- pipeline/settings.prose.tsv, three rows, each read from the one line of the card of the Crow Sweep ("Frames to draw", game-plan/ENEMIES-behaviours.md l.119) by the plan's own words, each its own place of the three counts, the two others passed with `<any>`: `crow_sweep_tell_keys` 5, `crow_sweep_strike_keys` 3, `crow_sweep_recovery_keys` 3. Kind number.
+- PICK, three times, marked in each row's last column: the plan gives the counts no name in code marks; the names are the bodies' builder's working names, in the manner of the plan's own name of the same card (`crow_sweep_pose_rate_per_s`).
+- tests/data/crow-sweep-keys.test.ts, 3 tests, each with a named limit of 60,000 ms: the rows read the same words, a row a place and none twice, on the one card whose line opens with those words, in the order of the plan's clip table (Wind-up / Strike / Recovery); each stands in the data as a whole count with the plan's file, line and its row, the wind-up's no fewer than `tell_keys_min`; wherever the asker's list (src/world/bodies/plan-lines.json) names them it says the same value, file and line (on my base it is silent of them: that third test holds nothing until T50 lands; STATED by reading trial/t50b 9bf279aa, where the list names the three).
+- pipeline/README.md, one paragraph.
+
+MEASURED:
+- Red first: the test file 3 of 3 red on DV73 before a row stood (3:05 AM MT).
+- `npm run data`: 0 settings differ; node tests 220 passed, 0 failed; data set 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57. data:check 0, plan-values 0, touch-wordings 0.
+- Additive: settings 1,343 to 1,346, three added, none gone, none changed; views.json and text.json byte the same.
+- A list, niced, nothing beside it, 3:06:21 to 3:08:23 AM MT (tests/data, tests/tools, tests/world/bodies, engine-math, no-clock; not a whole run): 156 files, 154 passed, 2 red; 1,987 tests: 1,940 passed, 2 failed, 45 skipped. The reds are DV73's two, unchanged: tests/data/word-overrides.test.ts (DV72's, by the lead's order, until the land view's binder fills {level}); tests/world/bodies/painter.test.ts l.398 (the bodies' builder's own alarm for the lords' six; his move cures it).
+- A fault of mine, found and mended before the commit: tsc was 1 on the first write of the test (l.32, `indexOf` on a union of a match and an empty list, TS2345); the line reads the places by `matchAll` now; tsc 0; the two tests of the rows run again, 7 of 7 green.
+
+NOT DONE: no whole run (it is no hand-in). The bodies' move of nine names (his, on the union with my pushed sha). On a tree that holds T50 the bodies' alarm will name the crows' three as well (STATED by reading his branch in trial/t50b; not run).
+
 ## Dec 6, 2026, 3:02 AM MT: DV73, LOCAL, a child of DV72: six lines of the lords' plan that time a lord's keys, as settings (the mapper's row O1606); src/data/MANIFEST.json MOVES
 
 By the lead's mails of 2:52 AM (take a row while DV72 waits) and 2:55 AM MT ("YES, begin O1606's six names as settings, LOCAL, red first, a child of DV72, the bodies' builder told first; it rides no round before his yes and before I have read the row myself"). Not pushed. Not a hand-in.

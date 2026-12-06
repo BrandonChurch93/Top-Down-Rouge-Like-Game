@@ -1330,6 +1330,24 @@
     "raw": "11",
     "value": 11
   },
+  "crow_sweep_recovery_keys": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "crow_sweep_strike_keys": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "crow_sweep_tell_keys": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
   "crowd_eff": {
     "cell": "0.70, 0.80, 0.55",
     "kind": "number",
