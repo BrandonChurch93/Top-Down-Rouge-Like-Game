@@ -62,6 +62,18 @@ only: no file of src/ touched, src/data/MANIFEST.json does not move.
   that a found thing is no key); the reading of plain words (plainWords: the ruling does not say how the
   code tells a random run from words; the narrowest is taken).
 
+### A red of mine, met on the merged tree and mended before the hand-in (Dec 6, 3:35 AM MT)
+
+- tests/tools on the first merged sha dd280619: 24 files, 1 failed; 560 tests, 559 passed, 1 failed (37.9
+  s). The red: tests/tools/git-reads.test.ts, THE WALK: tools/lib/gate-keys.mjs and
+  tests/tools/gate-keys.test.ts call git for an object by name (cat-file) and had no row in GIT_READERS.
+  The walk landed with T50 (91d6ba1d); M15's revs were made beside it on a branch that did not hold it, so
+  no run of 881627a4 could meet it. dd280619 was pushed and never mailed.
+- The mend: two rows in tools/lib/git-hold.mjs, each saying why it reads no blob a clone can lack: the
+  search asks git which blobs the clone holds and reads those alone (GIT_NO_LAZY_FETCH=1), and what the
+  clone lacks is fetched by name in the first minutes or said NOT SEARCHED; the test calls git in repos of
+  its own making. The walk was the red first.
+
 ### Not done, and said so
 
 - No whole-length gate has ridden with this M15 or with the host notes: phase 0 alone, by a probe with a
