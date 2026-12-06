@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 6, 2026, 4:04 AM MT: T51 HAND-IN, on the merge of main 06f459f6
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE TREE MEASURED: 528ac151b14d81fd0d231e0685eb30cef9f88816 (branch agent/world-floors; main 06f459f606e86668a4520d2e1f8d8023a53359e4 merged at 16bfca14). The hand-in's sha is this block's commit over it: the report alone differs.
+- MEASURED, each alone, niced, nothing beside it on this machine: `npx tsc --noEmit -p .` exit 0 (3:50:15 to 3:50:27 AM MT); my own folder and my rule's file, `npx vitest run tests/world/floors tests/sim/cards/outside-rides.test.ts`: 14 files passed, 366 tests passed, 0 failed, 0 skipped (3:50:27 to 3:50:55); `npm run build` exit 0: dist/ 3,734 files, 140,013,261 B; 0 paths not relative; 0 outside addresses that could be loaded (3:50:55 to 3:51:11); THE QUICK LIST (`tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts`, work/INTEGRATION.md l.1059): exit 0, 132 files passed, 1,176 tests: 1,139 passed, 0 failed, 33 skipped, 4 todo (3:51:24 to 4:03:34 AM MT).
+- THE WHOLE npm test: NOT RUN (the lead's ruling of 3:36 AM MT). `npm run art -- --check`: NOT RUN on my sha: the pack is the sheets builder's alone and he says it is red on my sha until he packs over it.
+- ON THE PACKED SHA of the sheets builder (agent/world-sheets-t51 0b458d654c3c17d0312ad5795fa59d1e1d74cc6e, checked out and left again, 4:04:10 to 4:04:16 AM MT): `tests/world/floors/props.test.ts` and `stand.test.ts`: 2 files, 15 passed, 0 failed. STATED by him: land 1's props are NOT cut closer in T51 (a row "closer_waits" of his held.json; the peak with them 297,177,696 B, over the lead's 297.0 line); my word `size.closer` stays in `assets-src/props-la1/part.json`. No test of mine holds the props to the closer size on disk.
+- WHAT RIDES since the last landed rev of mine: the word of the closer cut on land 1's props (6fa3e5e3); `tests/world/floors/rim-shown.test.ts` (dd33dee9); land 1's closer sheet (6060cadd); land 2's working sheets and their scripts, takes and ASSETS.md rows (in no pack, nothing in src/); the reports. NOTHING of `src/` differs from main 06f459f6: `git diff --stat 06f459f6 HEAD -- src` is empty (MEASURED 4:04 AM MT); all that differs lies in `assets-src/floor-la1`, `floor-la2`, `props-la1`, `walls-la1`, `walls-la2`, `tests/world/floors`, `ASSETS.md` (rows at its end) and this report.
+- NO FRAME MORE for land 1's pack or the common pack: no count asked of the sheets builder.
+- FREE DISK: 3.1 GB at 4:04 AM MT (3.5 GB before the build).
+- NOT DONE: sheets 43 and 46 again (next); row (c) of the ring wall; T52's row of the closer floor (megabytes, the sheets builder's measure, one true-size sheet); the side rims of land 2.
+
 ## Dec 6, 2026, 3:49 AM MT: LAND 2, THE RIM'S SECOND SHEET: the upper run cut low from one take, laid by script as a mock at the upper wall; THE DEPTH said
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
