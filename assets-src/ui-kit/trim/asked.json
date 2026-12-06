@@ -789,11 +789,11 @@
         ],
         [
           1129,
-          640
+          81
         ],
         [
           1160,
-          658
+          99
         ]
       ],
       "y": [
@@ -807,17 +807,18 @@
         ],
         [
           417,
-          237
+          81
         ],
         [
           447,
-          254
+          98
         ]
       ],
       "size": [
-        658,
-        254
+        99,
+        98
       ],
+      "short": 64,
       "rows": {
         "card.frame.dark": {
           "slice": {
@@ -833,8 +834,84 @@
             7
           ],
           "run": [
-            623,
-            220
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "kit/card.frame.default.png": {
+      "of": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",
+      "of_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+      "from": [
+        1075,
+        374
+      ],
+      "scale": 1.7058666666666666,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "banish_confirm/banish_carried_computer",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          43,
+          43
+        ],
+        [
+          1036,
+          107
+        ],
+        [
+          1075,
+          146
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          341,
+          94
+        ],
+        [
+          374,
+          127
+        ]
+      ],
+      "size": [
+        146,
+        127
+      ],
+      "short": 64,
+      "rows": {
+        "card.frame.default": {
+          "slice": {
+            "left": 43,
+            "top": 30,
+            "right": 39,
+            "bottom": 33
+          },
+          "band_px": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "run": [
+            64,
+            64
           ]
         }
       }
@@ -864,11 +941,11 @@
         ],
         [
           1773,
-          1124
+          237
         ],
         [
           2046,
-          1297
+          410
         ]
       ],
       "y": [
@@ -890,9 +967,10 @@
         ]
       ],
       "size": [
-        1297,
+        410,
         382
       ],
+      "short": 64,
       "rows": {
         "card.frame.evolved": {
           "slice": {
@@ -908,7 +986,7 @@
             51
           ],
           "run": [
-            951,
+            64,
             36
           ]
         }
@@ -939,11 +1017,11 @@
         ],
         [
           1152,
-          910
+          95
         ],
         [
           1191,
-          941
+          126
         ]
       ],
       "y": [
@@ -957,17 +1035,18 @@
         ],
         [
           494,
-          390
+          94
         ],
         [
           531,
-          420
+          124
         ]
       ],
       "size": [
-        941,
-        420
+        126,
+        124
       ],
+      "short": 64,
       "rows": {
         "card.frame.gold": {
           "slice": {
@@ -983,8 +1062,8 @@
             17
           ],
           "run": [
-            879,
-            361
+            64,
+            64
           ]
         }
       }
@@ -1038,10 +1117,10 @@
         1098,
         906
       ],
-      "scale": 0.5938189845474614,
+      "scale": 0.7428256070640177,
       "widest": {
         "window": "3840 x 2160",
-        "layout": "chest/chest_summary_one_computer",
+        "layout": "chest/chest_burst_computer",
         "how": "composed"
       },
       "by": "the longer side of a whole picture",
@@ -1052,7 +1131,7 @@
         ],
         [
           1098,
-          653
+          816
         ]
       ],
       "y": [
@@ -1062,12 +1141,12 @@
         ],
         [
           906,
-          539
+          674
         ]
       ],
       "size": [
-        653,
-        539
+        816,
+        674
       ],
       "rows": {
         "chest.front.open": {}
@@ -2300,10 +2379,10 @@
         2048,
         214
       ],
-      "scale": 0.7429906542056075,
+      "scale": 0.9252336448598131,
       "widest": {
-        "window": "3840 x 2160",
-        "layout": "chest/chest_overflow_computer_t150",
+        "window": "2556 x 1179",
+        "layout": "chest/chest_peak_three_sideways_phone_t150",
         "how": "composed"
       },
       "by": "the height of a plate",
@@ -2314,15 +2393,15 @@
         ],
         [
           165,
-          123
+          153
         ],
         [
           1883,
-          1400
+          1743
         ],
         [
           2048,
-          1523
+          1896
         ]
       ],
       "y": [
@@ -2332,35 +2411,35 @@
         ],
         [
           214,
-          159
+          198
         ]
       ],
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "rows": {
         "section.strip": {
           "caps": [
-            123,
-            123
+            153,
+            153
           ],
           "clear_from": [
-            81,
-            80
+            100,
+            99
           ],
-          "run": 1277
+          "run": 1590
         },
         "section.strip.iron": {
           "caps": [
-            123,
-            123
+            153,
+            153
           ],
           "clear_from": [
-            81,
-            80
+            100,
+            99
           ],
-          "run": 1277
+          "run": 1590
         }
       }
     },

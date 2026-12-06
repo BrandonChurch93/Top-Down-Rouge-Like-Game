@@ -1605,6 +1605,44 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 64: three card frames short, the two cuts of the trim check, `words_tall`, the carry row of the elements' marks; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made. Every picture of this rev is the kit's own, made of its original by script.
+- The short runs: `pipeline/art/ui_kit.trim.mjs` (its SHORT list: the four card frames, a run of 64 px) writes the plan, `python3 assets-src/ui-kit/trim/make.py` makes the pictures (card.frame.gold 126x124, card.frame.evolved 410x382, card.frame.dark 99x98), `node pipeline/art/ui_kit.mjs` ships them, `node pipeline/art/ui_kit.base_table.mjs` writes the base's table. One picture a commit, its pack a commit of its own. The sheets: `python3 assets-src/ui-kit/proof_short.py` (short beside whole in the four windows; `--count` prints the px that differ by more than 64 levels and those on a word, a picture or a pip).
+- panel.frame was tried at a middle of 256 and of 512 px for two sheets and taken back each time: it ships whole.
+- The two cuts on the landed main of T51: the same four commands; chest.front.open 816x674, section.strip.iron 1896x198, the strip's face read again by `python3 assets-src/ui-kit/faces/make.py`.
+- `words_tall` and the carry rows are words of pipeline/art/ui_kit.mjs (WORDS_TALL, LAID_BY_CODE): `node pipeline/art/ui_kit.mjs --take` writes kit.json, `node pipeline/art/ui_kit.mjs` the register.
+- The Escaping sheet: `python3 assets-src/ui-kit/proof_escape.py lay`, `line`, then `sheet <main's sha>`: stills of the game's own painter (tests/world/kit/stills.mjs, `--lay` a trial of the carried layout written under out/work/, never into src/ui/layouts), the strip cut out of each, and the script's count that the two states differ before it writes.
+- The reds' outputs, each written before its cure: assets-src/ui-kit/red/.
+
+## KIT 62: card.frame.default SHIPPED WITH A SHORT RUN; nothing generated, no take, no model: the kit's own picture made of its original by the trim's make
+
+- THE ORDER: the lead, Dec 6, 2026, 5:18 AM MT (the megabytes; pipeline/art/ui_kit.trim.mjs `SHORT` holds its words). NOT APPROVED: a working picture, and it rides only with the lead's yes.
+- THE PICTURE: `assets-src/ui-kit/trim/card.frame.default.png`, 146 x 127 px, made of `assets-src/ui-kit/original/redraw/card.frame.default.frame.png` (1075 x 374, untouched) by `node pipeline/art/ui_kit.trim.mjs` (the plan: the two ends px for px, the run between them 64 px across and down) and `python3 assets-src/ui-kit/trim/make.py` (each block by itself, Pillow's Lanczos on colour multiplied by its alpha). Its sha256 stands in trim/trim.json. It ships as `public/assets/ui/kit/card.frame.default.png` by `node pipeline/art/ui_kit.mjs`.
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - the card frame card.frame.default short beside whole, level_up hand_standard, the four windows, not approved, main 06f459f6 - 1880x2038.png`, by `python3 assets-src/ui-kit/proof_short.py card.frame.default level_up/hand_standard 06f459f6 assets-src/ui-kit/original/redraw/card.frame.default.frame.png` from two folders of stills (`node tests/world/kit/stills.mjs --source --without "damage number,mount health bar" --out out/work/short/whole level_up/hand_standard` on the tree before the plan was made; the same with `out/work/short/short` after the pack was written). The counts it printed stand in work/reports/kit_builder.md, KIT 62.
+
+## KIT 61: LEVEL UP, THE HEADING GIVES WAY FIRST AT TEXT 125 AND 150; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+Written Dec 6, 2026, 4:59 AM MT. A measure and a look (the lead, 4:34 AM MT). How the sheet is made, on main 06f459f6:
+
+    python3 assets-src/ui-kit/proof_levelup_order.py head-make
+    nice node tests/world/kit/stills.mjs --source --trial out/work/levelup/trial.json --lay out/work/levelup/head_lay.json --windows <phoneUpright | phoneSideways | wide> --out out/work/levelup/head level_up/hand_fallback_only level_up/hand_held_card
+    python3 assets-src/ui-kit/proof_levelup_order.py head-sheet 06f459f6
+
+The sheet's script proves the two stills of each window differ before it writes. The stand-in field's two numbers and its mount health bar are hidden in the script. Proof: `proof/Dusk Knight - Level Up the heading gives way first at Text 125 and 150, the worst case of each window, not approved, nothing cut, main 06f459f6 - 3928x2702.webp`.
+
+## KIT 60: LEVEL UP, THE ORDER OF GIVING WAY ON A CARD AT TEXT 125 AND 150; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+- WHAT: the lead's working rule of 3:38 AM is now the order of `proof_levelup_options.py` (`KEPT_PLAIN`, `Opt.steps`, `Opt.gives`: the plain lines from the last up to the third, then the mount's sentence, the first two plain lines and the gold band never). `proof_levelup_order.py` (new): `make` (option E in full on the four windows, the two hands, Text 100, 125 and 150; where the rule does not fit, the same hand again with the builder's fourth step), the stills tool with `--source --lay out/work/levelup/order_lay.json` (windows phoneSideways and phoneUpright), `sheet 06f459f6`.
+- Thirteen stills: the sideways phone six, the upright phone seven. The cards' letters alone are at 125 and 150.
+- Every still without the stand-in field's two numbers and its mount health bar.
+
+## KIT 59: LEVEL UP, THE POP-UP OF THE ROUND TOOLS BY THE LEAD'S SEVEN RULINGS, THE BUILDERS' SHEET; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+- WHAT: `proof_levelup_toolpop_ruled.py` (new) over `proof_levelup_toolpop.py` (a Pop with `ruled` set now also draws: a used-up tool with "None left this run." in the help's place and ONE button CLOSE; the focus as a ring in the kit's dark ink or as the kit's state `ready`; the computer's sheet grown by the caps). `make`, the stills tool with `--lay out/work/levelup/ruled_lay.json` (windows wide and phoneUpright), `sheet 06f459f6`.
+- Seven stills: the computer's Reroll with the focus two ways, Banish, a used-up Hold; the upright phone's Reroll, Banish, a used-up Hold. Three crops of the computer's at true size.
+- Every still without the stand-in field's two numbers and its mount health bar.
+
 ## KIT 57: LEVEL UP, THE OPTIONS OF THE CARD'S FACE ON THE iPAD AND THE COMPUTER; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
 
 - WHAT: `proof_levelup_options.py make ipad wide`, then the stills tool with `--trial out/work/levelup/trial.json` and `--lay out/work/levelup/opt_lay_1.json`, `opt_lay_2.json` and `opt_lay_today.json` (windows wide,ipad), then `sheet 06f459f6 ipad wide`. Today's hand and the options A to E, the same hand and the worst hand, Text 100, on the tree of main 06f459f6 merged.

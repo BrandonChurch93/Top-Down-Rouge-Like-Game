@@ -235,30 +235,35 @@ try {
     }
     if (keysS !== 0) {
       // --keys: every step of the fight from its warning, drawn (no picture kept) so that the painter is handed its item, and the key the body's code named in it
+      // (with the word and the speed its code was told, and whether the item said `stunned`: a Freeze or a stun holds it)
       // the fight's body is picked as the stills pick it (from the first step it stands), its painter told by the rules, and the ride goes to the warning's step again
       const stands = await until(page, info.steps, (f) => f !== null && !!f.body);
       if (stands === null) { failed = true; console.error(`big still: ${name}: fight ${FIGHT} of ${REPLAY} never has a body`); await context.close(); continue; }
       await page.evaluate(([id, s]) => { window.bigDev.pick(id); window.bigDev.says('rules'); window.showcase.toTick(s); }, [stands.body.id, warning.step]);
       const rows = [], most = keysS > 0 ? Math.round(keysS * 60) : info.steps;
-      let over = false;
+      let over = false, last = false;
       while (!over && rows.length < most) {
         const part = await page.evaluate(async ([n, says]) => {
           const out = [];
           for (let i = 0; i < n; i++) {
+            // the ride's last step: a fight that stands to the ride's end (the level's last) ends there
+            const was = window.showcase.run().step;
             window.showcase.advance(1);
+            if (window.showcase.run().step === was) return { out, over: true, last: true };
             const f = window.bigDev[says]();
             if (f === null) return { out, over: true };
             await window.showcase.renderGame({ alpha: 1, interface: false });
             const l = window.bigDev.painted();
-            out.push({ step: window.showcase.run().step, says: `${f.stage} ${f.phase} ${f.attack}`.trim(), key: l && l.key ? (l.over ? `${l.key} + ${l.over}` : l.key) : null, now: l ? l.now : null, hitAt: l ? l.hitAt : null, word: l ? l.word : null, speed: l ? l.speed : null });
+            out.push({ step: window.showcase.run().step, says: `${f.stage} ${f.phase} ${f.attack}`.trim(), key: l && l.key ? (l.over ? `${l.key} + ${l.over}` : l.key) : null, now: l ? l.now : null, hitAt: l ? l.hitAt : null, word: l ? l.word : null, speed: l ? l.speed : null, stunned: l ? l.stunned : null });
           }
           return { out, over: false };
         }, [Math.min(600, most - rows.length), SAYS]);
         rows.push(...part.out);
         over = part.over;
+        if (part.last) last = true;
       }
-      writeFileSync(at(`${OUT}/KEYS-${TAG}-${name}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, fight: FIGHT, window: name, warningStep: warning.step, steps: rows.length, toTheFightsEnd: over, rows }));
-      console.log(`big still: ${name}: fight ${FIGHT}: ${rows.length} steps from the warning${over ? ', to the step no fight stands' : ''}; the key named in each: ${OUT}/KEYS-${TAG}-${name}.json`);
+      writeFileSync(at(`${OUT}/KEYS-${TAG}-${name}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, fight: FIGHT, window: name, warningStep: warning.step, steps: rows.length, toTheFightsEnd: over && !last, toTheRidesLastStep: last, rows }));
+      console.log(`big still: ${name}: fight ${FIGHT}: ${rows.length} steps from the warning${last ? ', to the last step of the ride' : over ? ', to the step no fight stands' : ''}; the key named in each: ${OUT}/KEYS-${TAG}-${name}.json`);
       await context.close();
       continue;
     }

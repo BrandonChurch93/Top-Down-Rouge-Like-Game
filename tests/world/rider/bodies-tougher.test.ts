@@ -27,7 +27,7 @@ const REGULARS = ['body-la1-brigand-crossbowman', 'body-la1-warhorn-herald'] as 
 /** A pixel counts as paint above this alpha: make.py's own line (`paint`), a unit of the picture, not of the game. */
 const PAINT_ALPHA = 24;
 
-interface Frame { name: string; file: string; from?: string }
+interface Frame { name: string; file: string; from?: string; of?: string[] }
 interface Look { kind: string; look: string; form: string; picture?: number; sets: Record<string, string[]> }
 interface Part { part: string; pack: string; size: { px: number; L: number }; anchor: number[]; frames: Frame[]; looks: Look[] }
 interface Gate { pairGreyPct: number; floorSepPct: number; taller: number; sha256: string; regularSha256: string; passes: boolean }
@@ -54,7 +54,8 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
   const first = (): Part => json<Part>(join(plain, 'part.json'));
   const gates = (): Gates => json<Gates>(join(dir, 'gates.json'));
   const own = (): Own => json<Own>(join(dir, 'own.json'));
-  const keys = (p: Part): string[] => p.frames.filter((f) => f.file.startsWith('keys/')).map((f) => f.name).sort();
+  // since the bake (tests/world/rider/bodies-baked.test.ts) a key's frame names its baked picture, made of its key and its edge
+  const keys = (p: Part): string[] => p.frames.filter((f) => f.of?.[0] === `keys/${f.name}.png`).map((f) => f.name).sort();
 
   it('is a part of its own name in the regular\'s pack', () => {
     expect(part().part).toBe(`${regular}-tougher`);
@@ -86,18 +87,22 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
     expect(part().anchor).toEqual(first().anchor);
   });
 
-  it('names the regular\'s frames, a key and its dark edge each, on pictures that lie in its own folder', () => {
-    expect(part().frames.map((f) => [f.name, f.file])).toEqual(first().frames.map((f) => [f.name, f.file]));
+  it('names the regular\'s frames, a key with its dark edge baked in each, on pictures that lie in its own folder', () => {
+    expect(keys(part()).length).toBeGreaterThan(0);
+    expect(part().frames.map((f) => [f.name, f.file, f.of])).toEqual(first().frames.map((f) => [f.name, f.file, f.of]));
     for (const f of part().frames) {
       expect(existsSync(join(ROOT, dir, f.file)), f.file).toBe(true);
+      for (const of of f.of ?? ['no file it is made of']) expect(existsSync(join(ROOT, dir, of)), `${f.name}: ${of}`).toBe(true);
       expect(existsSync(join(ROOT, dir, f.from ?? 'no sheet')), `${f.name}: ${f.from}`).toBe(true);
     }
   });
 
-  it('lays every key and its edge on the regular\'s canvas', () => {
+  it('lays every key, its edge and the two baked on the regular\'s canvas', () => {
     for (const f of part().frames) {
-      const mine = paint(join(dir, f.file)), theirs = paint(join(plain, f.file));
-      expect([mine.width, mine.height], f.name).toEqual([theirs.width, theirs.height]);
+      for (const file of [f.file, ...(f.of ?? ['no file it is made of'])]) {
+        const mine = paint(join(dir, file)), theirs = paint(join(plain, file));
+        expect([mine.width, mine.height], `${f.name}: ${file}`).toEqual([theirs.width, theirs.height]);
+      }
     }
   });
 
