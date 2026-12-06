@@ -7,7 +7,8 @@
 // Stillwater Phial (src/sim/field/index.ts: every ordinary body on screen is asked the Freeze once), touched in a
 // STORED RIDE of the repo that the page plays step for step (dev.ts, startReplay, replayTo). Nothing is written.
 //   node src/world/bodies/dev/ice-phial.mjs [--cases wide,phoneUpright,cap] [--into 12] [--pictures 120] [--out out/work/bodies/phial]
-// WHICH RIDES (CASES, below). MEASURED Dec 6, 2026, 8:37 AM MT on main fe55e8f6 by playing every committed ride with
+// WHICH RIDES (CASES, below; THE STEPS ARE FOUND AT EACH RUN, phial-scan.mjs, and those named here are of that
+// morning's rides). MEASURED Dec 6, 2026, 8:37 AM MT on main fe55e8f6 by playing every committed ride with
 // the rules alone (each step: the Phials on the field and the bodies held, before and after): the fullest Freeze a
 // committed ride gives is, on the computer, 103 held in view of 103 (replays/la1-1-none-seed-0.json, step 35200); on
 // the upright phone 52 of 52 (judged/la1-1-none-seed-20261202-phone-upright.json, step 40992). The judged ride of the
@@ -32,25 +33,45 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
+import { openRules } from '../../../../tools/lib/replay-run.mjs';
+import { fullestFreeze, scanRide } from './phial-scan.mjs';
 
 const a = args();
 const cfg = config();
 const num = (v, d) => (typeof v === 'string' ? Number(v) : d);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies/phial';
 /**
- * The cases: a window, a stored ride of the repo, the step at which the rules hold the bodies (the step after which a
- * Phial fewer lies on the field and the bodies are held: see above), and whether the Freeze is the page's stand-in.
+ * The cases: a window, a stored ride of the repo, and whether the Freeze is the page's stand-in. THE STEP IS TYPED
+ * NOWHERE: it is found at each run by playing the ride with the rules alone (phial-scan.mjs, scanRide), so that a
+ * ride made anew moves it with no edit here: of a real Freeze the step after which a Phial fewer lies on the field and
+ * the most bodies in view are held (fullestFreeze); of the stand-in the step of the ride's fullest view.
  */
 const CASES = {
-  wide: { window: 'wide', ride: 'replays/la1-1-none-seed-0.json', step: 35200, standIn: false },
-  phoneUpright: { window: 'phoneUpright', ride: 'judged/la1-1-none-seed-20261202-phone-upright.json', step: 40992, standIn: false },
-  cap: { window: 'wide', ride: 'judged/la1-1-none-seed-20261202-wide.json', step: 41166, standIn: true },
+  wide: { window: 'wide', ride: 'replays/la1-1-none-seed-0.json', standIn: false },
+  phoneUpright: { window: 'phoneUpright', ride: 'judged/la1-1-none-seed-20261202-phone-upright.json', standIn: false },
+  cap: { window: 'wide', ride: 'judged/la1-1-none-seed-20261202-wide.json', standIn: true },
 };
 const NAMES = typeof a.cases === 'string' ? a.cases.split(',') : Object.keys(CASES);
 const INTO = num(a.into, 12), PICTURES = num(a.pictures, 120);
 /** How many pictures of one way are timed before the next way's turn. The page's own, no number of the game. */
 const TURN = 10;
 const WAYS = ['game', 'built', 'tint', 'all', 'shape'];
+
+// THE STEPS, FOUND (the rules alone, before any page is opened)
+for (const name of NAMES) if (!CASES[name]) throw new Error(`there is no case "${name}" (${Object.keys(CASES).join(', ')})`);
+{
+  const rules = await openRules();
+  try {
+    for (const name of NAMES) {
+      const c = CASES[name];
+      const scan = scanRide(rules, c.ride);
+      const f = c.standIn ? null : fullestFreeze(scan);
+      if (!c.standIn && f === null) throw new Error(`${c.ride} touches no Stillwater Phial: the case "${name}" needs another ride (node src/world/bodies/dev/phial-scan.mjs)`);
+      c.step = c.standIn ? scan.most.step : f.step;
+      console.log(`bodies ice phial: ${name}: FOUND by the rules alone in ${c.ride}: step ${c.step}, ${c.standIn ? `the ride's fullest view, ${scan.most.n} bodies` : `the fullest Freeze by a Phial, ${f.heldInView} held in view of ${f.inView}`}`);
+    }
+  } finally { await rules.close(); }
+}
 
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
