@@ -2,7 +2,7 @@
 // that lands in the lower part of the window and on no control is the stick: floating, it is centred where
 // the finger landed and comes after a finger dragged far (the chase, below). Its lean, past the dead zone and
 // times the sensitivity, is the steering.
-import { settingNumber, settingWord } from '../../data/index';
+import { proseNumber, settingNumber, settingWord } from '../../data/index';
 import { touchStickRadiusPt } from '../open';
 import { STEER_GRID } from '../../sim/contract/index';
 
@@ -29,11 +29,10 @@ const atStart: ReadSetting = (name) => (name === MODE ? settingWord(MODE) : name
  * 4:36 PM MT, of his play on a touch screen: "you have to ... really move far to the left or the right for him
  * to change his direction"; the lead's order of 4:46 PM MT). The radii the stick's middle may be left behind
  * the finger.
- * STAND-IN (the data holds no name for this number: it stands in the plan's sentence alone; asked of the data's
- * builder as a value read from that line): typed here once, and held to the plan's own line by
- * tests/app/touch-chase.test.ts, which reads the file. To undo: read the data's value here.
+ * The number is the data's, read from that line of the plan (the value of the prose
+ * `touch_stick_chase_beyond_radii`, the data's DV66); tests/app/touch-chase.test.ts holds it to the plan's line too.
  */
-export const CHASE_BEYOND_RADII = 1.35;
+export const CHASE_BEYOND_RADII = proseNumber('touch_stick_chase_beyond_radii');
 
 /**
  * How far behind the finger the floating stick's middle may be left, in radii: the plan's distance.
