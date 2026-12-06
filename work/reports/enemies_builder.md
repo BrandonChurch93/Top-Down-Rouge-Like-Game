@@ -1,5 +1,62 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 8:24 AM MT (clock read). D T52, the Pack Flankers weighed (agent/enemies-t52)
+
+THE HAND-IN is this report alone over 850408fe19b1c4e4b548e5151073ea8a0eb853de (the test) over
+113a114469b8ff8571ab6caa639935e61e144eac (the merge of main fe55e8f662cc799016622cd89effe24964f967b4, round T51
+landed, into my T51 hand-in 9a23aed0; no conflict, no file of mine touched by the merge). No rebase, no force.
+No file of src/ moves; src/data/MANIFEST.json does not move; no ride's hash moves.
+
+THE ROW (the lead, Dec 6, 4:11 AM MT): "weigh the Pack Flankers (the 110 hits against 83 and the 1,104 taken
+against 998, over more seeds and a second level, HELD BY A TEST) before any number of theirs is touched."
+
+WHAT IS BUILT: tests/sim/enemies/flanker-weight.test.ts, 18 tests, about 137 s alone. It rides the rider `all`
+with his own start through the real loop to the first fight's warning or to his end, on LA7.7 (the finding's
+level) and LA1.1 (PICK, in the test: the lead's row names no second level; the first level of the game), on
+the finding's seeds 0 to 3, each ride once. HELD on each level: the Flankers do land on him; more than half
+of the seeds come to the first fight; fewer of the Flankers' hits fall on a tick he stands on than on one he
+rides on. PRINTED, a line a level ("FLANKERS WEIGHED"): hits, taken, the Flankers' share, by seed.
+FLANKER_WEIGH_SEEDS=<count> rides that many seeds from 0 (the wider weighing). NO RED FIRST: it is a guard
+and a measure, not a mend; no rule moved.
+
+MEASURED BY THE TEST'S OWN PRINT on 850408fe (8:10:41 to 8:13:00 AM, alone, 18 of 18):
+- LA7.7, 4 seeds: came to the first fight 3; hits 63, taken 545; of a Pack Flanker 52 hits (0 while he
+  stood), taken 467; seed 3 his end at tick 9160 (26 of 31 hits, 264 of 299 taken).
+- LA1.1, 4 seeds: came 4; hits 13, taken 42; of a Pack Flanker 10 hits (0 while he stood), taken 25.
+
+NOT HELD, AND WHY: a bound on the weight itself. The plan gives none (ENEMIES-behaviours.md l.123 to l.137
+give the Flanker's cards, no share of the hits), and the with-and-without comparison cannot be made by a test
+without a switch in src/: since T51 the contract's wayForward is asked by the forward weapons too, so a test
+that puts it back for my two readers puts it back for them as well.
+
+STATED, BY PROBES OF MINE (held by no test; on main fe55e8f6 merged, 16 seeds 0 to 15 a level, each ride to
+the warning or his end; two probes side by side on two cores, 7:51:33 to 8:01:37 AM and 8:04:37 to 8:10:00 AM;
+no times are read from them):
+(A) MY TWO READERS ALONE put back to the picture's side (src edited for the probe and restored; the rest as
+landed):
+- LA7.7: Flankers' hits 144 as built against 114; taken from them 1,197 against 887; all hits 174 against
+  158; all taken 1,458 against 1,318; up on 11 seeds, down on 5; one death (seed 3) against none.
+- LA1.1: Flankers' hits 34 against 29; taken from them 85 against 77; all hits 43 against 38; all taken 165
+  against 167; up on 6 seeds, down on 7, level on 3; no death either way.
+(B) THE WHOLE of addendum 036 put back (wayForward gives the picture's side to every asker: mine, the forward
+weapons, the scene's aim):
+- LA7.7: Flankers' hits 144 against 152; taken from them 1,197 against 1,157; all hits 174 against 197; all
+  taken 1,458 against 1,543; one death against none.
+- LA1.1: Flankers' hits 34 against 38; taken from them 85 against 95; all hits 43 against 46.
+READING: on LA7.7 rule 6 alone makes the Flankers about a quarter heavier in hits and a third in health
+taken (16 seeds; 11 up, 5 down: a lean, not a proof); on LA1.1 no lean. The addendum as a whole is level:
+what the Flankers gain by flanking the line he rides, the forward weapons pay back by striking the way he
+rides. The 110 against 83 of 3:59 AM (seeds 0 to 10, tree 9a23aed0) stands as it was said: STATED.
+UNKNOWN: a third level; more than 16 seeds; any rider but `all`; a human's ride.
+
+MEASURED on 850408fe, alone (0.75 by the data): tsc 0; tests/sim/enemies + tests/sim/director
+8:13:09 to 8:23:59 AM:
+201 files, 201 passed, 0 failed; 5,734 passed, 0 failed, 1 skipped; build 0 (8:23:59 to 8:24:25 AM).
+NOT RUN: the whole npm test; the quick list beyond my folders; the stored rides' other readers;
+tests/bots/lane-ride. Disk 3.4 GB free.
+PICKS: 182 in 24 files of src (none new); 1 new in the test (the second level).
+NOT DONE: Hazard.mouth and Hazard.flown on my shots; the Sprint bodies of lands 2 to 8; the older rows.
+
 ## Dec 6, 2026, 3:47 AM MT (clock read). D T51, a rider who stands gives the way forward; enemyHit says a tick of a status (agent/enemies-t51)
 
 THE HAND-IN is the report alone (two commits, the second mends this stamp) over f48716a0d1f485936765b8033436588f86e839d1. It holds, by merges

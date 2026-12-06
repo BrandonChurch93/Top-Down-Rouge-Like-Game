@@ -5,8 +5,8 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST_SCREEN, FOLDER, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
-import { FINDERS } from '../../tools/lib/judged-find.mjs';
+import { FIRST_SCREEN, FOLDER, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FINDERS, RING_DEFEAT, findMoment } from '../../tools/lib/judged-find.mjs';
 import { FINAL_STAGE, SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
@@ -17,6 +17,7 @@ import * as dataIndex from '../../src/data/index';
 import * as flow from '../../src/ui/flow';
 import { CAP_ROW, WINDOW_NAME } from '../../bots/command';
 import { RIDER_NAMES } from '../../bots/plan';
+import { everyLevel } from '../../bots/levels-ride';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -34,7 +35,7 @@ const windows = configWindows(real()) as Record<string, { width: number; height:
 const windowNames = Object.keys(windows);
 const data = sim.buildData();
 const level = sim.firstRideStart(data).level;
-const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number; apart?: Record<string, { rider: string; ask?: Record<string, unknown> }>; apartSaid?: string; ruled?: Record<string, { said: string; moved: string }> }>;
+const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number; apart?: Record<string, { rider: string; ask?: Record<string, unknown> }>; apartSaid?: string; level?: Record<string, string>; ruled?: Record<string, { said: string; moved: string }> }>;
 
 /** The units the command sets whole: every view of the config, the one clip among them. */
 const WHOLE = ['sample', 'game', 'arsenal', 'screens-run'];
@@ -45,6 +46,7 @@ const WHOLE = ['sample', 'game', 'arsenal', 'screens-run'];
 const WAITS: Record<string, string[]> = {
   rider: ['still4'],
   'screens-menus': [CLIP],
+  'land-1': ['still1', 'still3', 'still4', CLIP],
 };
 
 describe('the plan of the units this command sets', () => {
@@ -133,6 +135,71 @@ describe('the plan of the units this command sets', () => {
   });
 });
 
+describe('the level a planned view rides', () => {
+  const all = everyLevel(data) as string[];
+  const land = landOf(data, everyLevel, level) as string[];
+
+  it('is the data\'s first level where the plan gives the view no word', () => {
+    expect(levelOfWord(undefined, level, land)).toBe(level);
+    expect(levelWordOf(Object.keys(plan)[0]!, 'no_such_view')).toBeUndefined();
+  });
+
+  it('takes a land\'s levels from the data in the data\'s order, by the riders\' own naming, and says so of a level in no land', () => {
+    expect(land).toContain(level);
+    // The land's levels lie together in the data's order, and no level of another land is among them.
+    const from = all.indexOf(land[0]!);
+    expect(from).toBeGreaterThanOrEqual(0);
+    expect(all.slice(from, from + land.length)).toEqual(land);
+    expect(new Set(land).size).toBe(land.length);
+    expect(land.length).toBeLessThan(all.length);
+    expect(() => landOf(data, everyLevel, 'no such level')).toThrow(/No land of the data holds the level no such level/);
+  });
+
+  it('is, for the plan\'s word, the middle level of the first land: the earlier of the two where the count is even', () => {
+    // Made-up lands of one to four levels: the counts are this file's own.
+    expect(levelOfWord(MIDDLE_OF_LAND, 'a', ['a'])).toBe('a');
+    expect(levelOfWord(MIDDLE_OF_LAND, 'a', ['a', 'b'])).toBe('a');
+    expect(levelOfWord(MIDDLE_OF_LAND, 'a', ['a', 'b', 'c'])).toBe('b');
+    expect(levelOfWord(MIDDLE_OF_LAND, 'a', ['a', 'b', 'c', 'd'])).toBe('b');
+    // On the data: a level of the first land, as many levels before it as after it, or one fewer before.
+    const middle = levelOfWord(MIDDLE_OF_LAND, level, land) as string;
+    const before = land.indexOf(middle);
+    const after = land.length - 1 - before;
+    expect(before).toBeGreaterThanOrEqual(0);
+    expect([0, 1]).toContain(after - before);
+  });
+
+  it('refuses a word it does not know and a land that does not hold the first level', () => {
+    expect(() => levelOfWord('someLevel', level, land)).toThrow(/names a level by the word "someLevel"/);
+    expect(() => levelOfWord(MIDDLE_OF_LAND, 'elsewhere', land)).toThrow(/do not hold the data's first level elsewhere/);
+  });
+
+  it('gives a word to planned views alone, and the word is the one there is', () => {
+    let worded = 0;
+    for (const [unit, p] of Object.entries(plan)) {
+      for (const [view, word] of Object.entries(p.level ?? {})) {
+        worded += 1;
+        expect(Object.keys(p.views), `${unit}.${view}`).toContain(view);
+        expect(word, `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
+        expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(word);
+        // A view of a screen rides nothing, and a view that rides apart rides the first level's seeds: neither takes a word.
+        expect(isScreenRule(p.views[view]!), `${unit}.${view}`).toBe(false);
+        expect(apartOf(unit, view), `${unit}.${view}`).toBeNull();
+      }
+    }
+    expect(worded).toBeGreaterThan(0);
+  });
+
+  it('plans the Defeat inside a ring once a window, in every window of the config', () => {
+    const cfg = real();
+    const inRing = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => rule === 'defeatInRing').map(([view]) => ({ unit, view })));
+    const theirs = inRing.map(({ unit, view }) => (windowsOfUnit(unit, cfg) as Record<string, string>)[view]!);
+    expect([...theirs].sort()).toEqual([...windowNames].sort());
+    // Each rides the level the word names, so that the four are rides of one level.
+    for (const { unit, view } of inRing) expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
+  });
+});
+
 describe('a unit\'s views once set', () => {
   const [unit] = Object.keys(plan) as [string];
   const cfg = real();
@@ -206,6 +273,19 @@ describe('a unit\'s views once set', () => {
     const again = viewsSet(unit, next, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>;
     expect(Object.hasOwn(again[first]!, 'end')).toBe(false);
     for (const view of Object.values(set)) expect(Object.hasOwn(view, 'end')).toBe(false);
+  });
+
+  it('writes the end\'s moment on a view whose rule asks one, and takes an earlier ride\'s moment off a view that asks none now', () => {
+    const [first] = Object.keys(found).filter((n) => found[n]!.rule !== FIRST_SCREEN) as [string];
+    const withMoment = viewsSet(unit, cfg, { [first]: { ...found[first]!, end: 'Defeat', endMoment: RING_DEFEAT } }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect([withMoment[first]!.end, withMoment[first]!.endMoment]).toEqual(['Defeat', RING_DEFEAT]);
+    const next: Config = structuredClone(cfg);
+    next.units[unit]!.views = withMoment;
+    const again = viewsSet(unit, next, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(Object.hasOwn(again[first]!, 'endMoment')).toBe(false);
+    for (const view of Object.values(set)) expect(Object.hasOwn(view, 'endMoment')).toBe(false);
+    // A moment that moved between two settings is said as every other field that moves.
+    expect(MOVING).toContain('endMoment');
   });
 
   it('names the replays of the folder that the config\'s views name, each once', () => {
@@ -286,14 +366,17 @@ describe('the views that ride apart from the one seed', () => {
     for (const [unit, p] of Object.entries(plan)) {
       for (const [name, rule] of Object.entries(p.views)) {
         if (isScreenRule(rule)) continue;
-        const view = cfg.units[unit]!.views[name] as { seed: number; window: string; replay: string };
+        const view = cfg.units[unit]!.views[name] as { seed: number; level: string; window: string; replay: string };
         const line = p.apart?.[name];
+        // The level the view rides: the data's first, or the one the plan's word names (levelOfWord).
+        const ridden = levelOfWord(p.level?.[name], level, landOf(data, everyLevel, level)) as string;
+        expect(view.level, `${unit}.${name}`).toBe(ridden);
         if (line === undefined) {
           expect(view.seed, `${unit}.${name}`).toBe(cfg.seed);
-          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(level, p.rider, cfg.seed, view.window)}`);
+          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(ridden, p.rider, cfg.seed, view.window)}`);
         } else {
           expect(view.seed, `${unit}.${name}`).toBeGreaterThan(cfg.seed);
-          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(level, line.rider, view.seed, view.window)}`);
+          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(ridden, line.rider, view.seed, view.window)}`);
           expect(cfg.units[unit]!.viewsNote, `${unit}.${name}`).toContain(`${name} (seed ${view.seed}, rider ${line.rider})`);
           expect(cfg.units[unit]!.viewsNote, `${unit}.${name}`).toContain(p.apartSaid!);
         }
@@ -517,6 +600,19 @@ describe('the screen a ride ends on', () => {
 
   it('refuses a ride that is not over', async () => {
     await expect(endScreen(rules, io, { run: { end: null } })).rejects.toThrow(/is not over/);
+  });
+
+  it('the moment the Defeat inside a ring asks is a moment of the death\'s screen in the plan\'s list, and not the one a death with no boss ends at', async () => {
+    const end = await endScreen(rules, io, ended('death'));
+    const screen = (SCREEN_LISTS as string[]).flatMap((file) => (JSON.parse(io.read(file)) as { screens: { id: string; moments?: { id: string }[] }[] }).screens).find((s) => s.id === end.id)!;
+    expect((screen.moments ?? []).map((m) => m.id)).toContain(RING_DEFEAT);
+    expect(end.moment).not.toBe(RING_DEFEAT);
+    // The rule asks that moment at the ride's last step, and says so of a ride with no end.
+    const trace = [{ step: 0, ended: false }, { step: 1, ended: true }];
+    expect(findMoment('defeatInRing', trace)).toMatchObject({ step: 1, atEnd: true, endMoment: RING_DEFEAT });
+    expect(() => findMoment('defeatInRing', trace.slice(0, 1))).toThrow(/reaches no end/);
+    // "the Results" asks no moment: its ride ends as it ends.
+    expect(Object.hasOwn(findMoment('results', trace), 'endMoment')).toBe(false);
   });
 });
 
