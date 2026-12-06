@@ -132,7 +132,16 @@ describe('Fae Glamour, a held carrier and its outline (BALANCE-build.md l.94, LR
     const e = put(bed, name, form);
     // Through the grace at its zero speed (a hold inside the grace would keep the grace from ending: the
     // enemies' index.ts, `graceOver`), then held from the first tick after it.
-    while (e.onScreenTick < 0 || bed.state.clock.tick + 1 < e.onScreenTick + graceTicks(bed)) step(bed, e);
+    // THE LOOP IS BOUNDED (the lead's order of Dec 5, 2026, 10:05 PM MT): a body laid in the view is on
+    // screen at the end of its first tick, so the grace and one tick are steps enough, as `begun` counts
+    // them. A body laid past the view's edge stands there at its zero speed for ever: this loop then waited
+    // without end and no limit of the clock could stop it, for it never gave the hand back (MEASURED Dec 5,
+    // 2026, with the data's field_zoom_start at a closer row and no view laid by name: the file did not
+    // end and was stopped by hand). Now it throws.
+    for (let i = 0; e.onScreenTick < 0 || bed.state.clock.tick + 1 < e.onScreenTick + graceTicks(bed); i++) {
+      if (i > graceTicks(bed) + 1) throw new Error(`the body's grace did not end in the grace and one tick: on screen at tick ${e.onScreenTick}, now tick ${bed.state.clock.tick}`);
+      step(bed, e);
+    }
     expect(copyOf(bed.state, e)).toBeUndefined();
     const hold = graceTicks(bed) + appearTicks(bed) + 1;
     e.stunUntil = bed.state.clock.tick + 1 + hold;
