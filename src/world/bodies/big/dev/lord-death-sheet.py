@@ -166,7 +166,7 @@ def main(facts_path, frames_dir, view_path, part, told, large, seen):
         f'PROVED from the rules\' steps: he stands in one place through his death; the death lasts his {keys} keys at the plan\'s pace ({kill - dying} steps); the fall over which his last key fades ends at step {kill + fall}, '
         f'before the clip\'s last picture. How much of him is left in a picture is for the eye: not measured.',
         seen,
-        f'THE GAME\'S OWN FRAMES: tools/view.mjs, unedited, the game built from this tree and the ride played again in its page, {clip["width"]}x{clip["height"]} (wide window), the interface off; the pack is the committed la1. '
+        f'THE GAME\'S OWN FRAMES: tools/view.mjs, unedited, the game built from the tree of commit {view["commit"]}{" with uncommitted files" if view.get("dirty") else ", no uncommitted file"} and the ride played again in its page, {clip["width"]}x{clip["height"]} (wide window), the interface off; the pack is the committed la1. '
         f'The lord\'s place in a frame is followed by the floor\'s own shift from the one place told by eye (frame {t}: {tx}, {ty}). This tree was made from {main_}.',
     ]
     out = S.legend(stacked(parts), f'Dusk Knight - WORK IN PROGRESS - {body}: {what}', legend)
@@ -177,7 +177,7 @@ def main(facts_path, frames_dir, view_path, part, told, large, seen):
                'level': f['level'], 'rider': f['rider'], 'seed': f['seed'], 'steps': f['steps'], 'end': f['end'], 'dying': f['dying'], 'kill': f['kill'],
                'deathKeys': keys, 'deathKeyTicks': key_ticks, 'fallTicks': fall, 'clip': {'from': first, 'to': last, 'pictures': n, 'every': every},
                'told': {'frame': t, 'x': tx, 'y': ty, 'how': 'read by eye in the frame'}, 'shift': [{'frame': i, 'x': at[i][0], 'y': at[i][1], 'peak': peaks[i]} for i in range(n)],
-               'framesAt300': large, 'factsSha256': sha(facts_path), 'viewSha256': sha(view_path)},
+               'framesAt300': large, 'framesMadeOn': view['commit'], 'factsSha256': sha(facts_path), 'viewSha256': sha(view_path)},
               open(os.path.join(PROOF, 'lord-death-sheet.json'), 'w'), indent=1)
     print(title, size)
     print('MEASURED the weakest peak of a shift:', min(p for p in peaks if p is not None))
