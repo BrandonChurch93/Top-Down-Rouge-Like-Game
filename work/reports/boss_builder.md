@@ -1,5 +1,149 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 62: A RIDE INTO THE BREAKER OF LAND 1 ON THE REAL LOOP; A MEASURE OF THE BOSSES' WARNING MARKS IN THE WINDOW UNDER THE TOP STRIP (Dec 6, 2026, 1:39 AM MT)
+
+HEAD OF THE CODE: agent/boss-39 62a1714fd85b792e5a5e71247a8190bcaa85b902, one commit over J 61's 380f6bf6. It
+holds main 054cb0eab64119687111e5304adfd9751b198574 as J 61 did (main had not moved at 1:38 AM, MEASURED, git
+fetch origin main). IT DOES NOT HOLD THE TRIAL'S HEAD of T50 (origin trial/t50 b3531f06): nobody builds on a
+trial's branch. This report is one commit on top and moves no code. NO RULE MOVES: `git diff --quiet e36a51a2
+62a1714f -- src`, exit 0 (MEASURED 1:38 AM). src/data/MANIFEST.json not moved by me. Four new files, all of
+tests/sim/boss/. No whole run: no file of src moved since my last.
+
+THE LEAD'S ROW (mail of 12:59 AM MT Dec 6): "the real-loop ride of the charge of the Breaker of land 1 (way B,
+lane kept); and with it, in the same ride, ONE measure at the closer view the tree now lays (0.75 at a level
+start, easing out): for each boss and giant of land 1, on the upright phone and the sideways phone, the share
+of the steps of its tells on which the whole of its warning mark lies inside the window under the top strip,
+and the worst step named; a number a boss, MEASURED, no cure."
+
+(a) tests/sim/boss/breaker-ride.test.ts, 2 tests (the bed's two seeds):
+- The level is found in the data: the level of the first land that has the Breaker earliest in its list (the
+  least place, then the least level). It is ridden from its first step on every real module (createSim on
+  buildModules) by the bed's every-tick rider. ONE SWITCH OF A TEST, said in the file: RunStart.keptAlive, the
+  contract's own. MEASURED 1:10 AM without it: the first seed came to the fight and was green, the second
+  seed's rider died in the field at tick 11121 before the Breaker's warning (the test red for "never came to
+  the fight"). A ride that hangs on how long a bot lives would go red for the field and not for the boss.
+- HELD on every step of the fight: every hazard whose attack is the kit's name of the Breaker's Charge says
+  'lane'; no hazard of the boss's says 'chevrons'; the bed's eventFaults finds nothing. HELD at the end: the
+  ride came to the fight, not before the tick of the fight's atS; at least one Charge was told.
+- NOT HELD: that the Breaker dies; a count of the Charges; the Twin Charge (the stronger form is not in this
+  fight); the bed's faults of the state.
+- MEASURED 1:11 AM, `nice -n 10 npx vitest run tests/sim/boss/breaker-ride.test.ts`: 2 passed
+  (/tmp/g106-green.log). SHOWN RED with the word of layTell (src/sim/boss/index.ts) turned to 'chevrons',
+  uncommitted: 2 failed of 2, "tick 12840: hazard 150 (Breaker Charge) says chevrons" (seed 20261202),
+  "tick 12840: hazard 169 (Breaker Charge) says chevrons" (seed 20261203) (/tmp/g106-red.log); the line was
+  then restored by git checkout. MEASURED again 1:37 to 1:38 AM with the two files below, on my tree: 2 files
+  passed, 1 skipped; 11 tests passed, 1 skipped (/tmp/g111.log); over the trial's head b3531f06 (the narrow
+  tree /tmp/wedge/t50, the files copied in, uncommitted): the same, 11 passed, 1 skipped (/tmp/g110.log).
+
+(b) THE MEASURE. tests/sim/boss/marks-window.ts (the method: the least upright rectangle about a shape, the
+window under the strip, how far out, which mark a hazard shows on a tick of its tell) with marks-window.test.ts
+(9 tests that hold the method), and tests/sim/boss/marks-in-window.measure.test.ts, which is SKIPPED unless
+asked: `BOSS_MARKS_MEASURE=all npx vitest run tests/sim/boss/marks-in-window.measure.test.ts` (or a level's
+id for `all`). It prints; it pins no figure. So every figure below is MEASURED by the command named and HELD
+BY NO TEST: the tests hold the method alone.
+- WHAT IS RIDDEN: each boss of the first land (a role, or the giant of an enemy) at the first fight of the
+  land that has it; the level from its first step on the real modules, the bed's rider, kept alive (the same
+  switch), on the window of the judged ride of that name (judged/*-phone-upright.json, *-phone-sideways.json:
+  its view with the strip, its cap row, its seed 20261202). Where the first seed leaves a boss unmet or with
+  no step of a tell, the bed's other seed is ridden too and both are printed. A ride ends when its last fight
+  is over or at the bed's cap (twice the level's length).
+- WHAT IS COUNTED: on each step a fight stands, the hazards the boss's module owns that are in their tell and
+  show a warning mark (Hazard.mark's shape from its `from`; where a hazard has no mark, its shape, as the
+  contract says of H7, "absent = as before, the shape itself, from the tell"; a mark of kind 'none' or of a
+  neutral kind is none). A step is WHOLE INSIDE when the rectangle about each such mark lies in the view
+  shown less base.hudTop times the zoom under its top.
+- PICK (1, in the file's header): the strip is base.hudTop, the block as it stands in a ring fight, on every
+  step a fight stands. The lead's words name "the top strip" and no foot. To undo: one line of
+  windowUnderStrip.
+- NOT COUNTED: the entry marks of a giant's call (BossFight.entryMarks: no hazard); the HUD's parts that lie
+  over the field under the strip; the hazards of the guards and of the bodies a boss calls (owner 'enemies');
+  a capsule's rounded ends (it is taken by its rectangle, so a mark is never said inside when it is not).
+  LA1.10 fight 2 names no role and no giant (the lord's): not measured.
+
+THE FIGURES, MEASURED 1:29 to 1:37 AM, two runs side by side, each niced, no whole run beside them of mine:
+`BOSS_MARKS_MEASURE=all nice -n 10 npx vitest run tests/sim/boss/marks-in-window.measure.test.ts`, in the
+narrow tree at the trial's head b3531f06 (1 file; 16 passed, 1 failed: see the Giant Charger) and on my own
+tree with the files as committed in 62a1714f (16 passed, 1 failed, the same one).
+
+OVER THE TRIAL'S HEAD (field_zoom_start 0.75), /tmp/g108.log:
+- Giant Swarmer, LA1.1 fight 0, upright, seed 20261202: tell steps 996, whole inside 747, share 75.0 %; worst: tick 18644, Warcry Rally, out by 1.966 L at zoom 1.000; killed at tick 25492
+- Giant Swarmer, LA1.1 fight 0, sideways, seed 20261202: tell steps 946, whole inside 946, share 100.0 %; worst: none lies out; killed at tick 23925
+- Breaker, LA1.3 fight 0, upright, seed 20261202: tell steps 870, whole inside 543, share 62.4 %; worst: tick 15411, Quake Stomp, out by 4.519 L at zoom 1.000; killed at tick 16057
+- Breaker, LA1.3 fight 0, sideways, seed 20261202: tell steps 1764, whole inside 1212, share 68.7 %; worst: tick 15500, Quake Stomp, out by 5.637 L at zoom 1.250; killed at tick 19610
+- Giant Pack Flanker, LA1.2 fight 0, upright, seed 20261202: tell steps 510, whole inside 509, share 99.8 %; worst: tick 20513, Pounce Chain, out by 0.004 L at zoom 1.000; killed at tick 21072
+- Giant Pack Flanker, LA1.2 fight 0, sideways, seed 20261202: tell steps 1266, whole inside 1266, share 100.0 %; worst: none lies out; killed at tick 23537
+- Marksman, LA1.4 fight 0, upright, seed 20261202: tell steps 3528, whole inside 3067, share 86.9 %; worst: tick 13250, Tracking Burst, out by 3.485 L at zoom 1.000; killed at tick 21176
+- Giant Charger, LA1.4 fight 1, upright, seed 20261202: tell steps 1498, whole inside 1475, share 98.5 %; worst: tick 34793, Giant Ram, out by 0.349 L at zoom 1.000; killed at tick 38894
+- Marksman, LA1.4 fight 0, sideways, seed 20261202: tell steps 28476, whole inside 28412, share 99.8 %; worst: tick 32495, Tracking Burst, out by 0.100 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Giant Charger, LA1.4 fight 1, sideways, seed 20261202: NOT MET: the ride ended at the cap of 72000 steps after 72000 steps
+- Marksman, LA1.4 fight 0, sideways, seed 20261203: tell steps 28534, whole inside 28512, share 99.9 %; worst: tick 17189, Tracking Burst, out by 0.025 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Giant Charger, LA1.4 fight 1, sideways, seed 20261203: NOT MET: the ride ended at the cap of 72000 steps after 72000 steps
+- Runner, LA1.6 fight 0, upright, seed 20261202: tell steps 66, whole inside 66, share 100.0 %; worst: none lies out; not killed, the fight over at tick 14890
+- Runner, LA1.6 fight 0, sideways, seed 20261202: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14788
+- Runner, LA1.6 fight 0, sideways, seed 20261203: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14789
+- Bombardier, LA1.5 fight 0, upright, seed 20261202: tell steps 2673, whole inside 2020, share 75.6 %; worst: tick 13378, Powder Ring, out by 4.342 L at zoom 1.000; killed at tick 17929
+- Bombardier, LA1.5 fight 0, sideways, seed 20261202: tell steps 3053, whole inside 2602, share 85.2 %; worst: tick 16171, Fuse Roll, out by 2.821 L at zoom 1.250; killed at tick 18564
+- Skylord, LA1.7 fight 0, upright, seed 20261202: tell steps 5108, whole inside 2059, share 40.3 %; worst: tick 23854, Rookery Call, out by 6.981 L at zoom 1.000; killed at tick 27469
+- Skylord, LA1.7 fight 0, sideways, seed 20261202: tell steps 21052, whole inside 9675, share 46.0 %; worst: tick 70003, Rookery Call, out by 3.597 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Warlord, LA1.8 fight 0, upright, seed 20261202: tell steps 0, whole inside 0, share no step of a tell; worst: none; killed at tick 37354
+- Warlord, LA1.8 fight 0, upright, seed 20261203: tell steps 162, whole inside 162, share 100.0 %; worst: none lies out; killed at tick 38755
+- Warlord, LA1.8 fight 0, sideways, seed 20261202: tell steps 162, whole inside 162, share 100.0 %; worst: none lies out; not killed in 72000 steps (the cap 72000)
+
+ON MY OWN TREE (field_zoom_start 1), /tmp/g109.log:
+- Giant Swarmer, LA1.1 fight 0, upright, seed 20261202: tell steps 734, whole inside 607, share 82.7 %; worst: tick 18566, Warcry Rally, out by 1.505 L at zoom 1.000; killed at tick 24159
+- Giant Swarmer, LA1.1 fight 0, sideways, seed 20261202: tell steps 2964, whole inside 2964, share 100.0 %; worst: none lies out; killed at tick 33396
+- Breaker, LA1.3 fight 0, upright, seed 20261202: tell steps 726, whole inside 479, share 66.0 %; worst: tick 13228, Quake Stomp, out by 5.940 L at zoom 1.000; killed at tick 15684
+- Breaker, LA1.3 fight 0, sideways, seed 20261202: tell steps 1362, whole inside 930, share 68.3 %; worst: tick 13926, Quake Stomp, out by 4.073 L at zoom 1.250; killed at tick 18007
+- Giant Pack Flanker, LA1.2 fight 0, upright, seed 20261202: tell steps 1212, whole inside 1212, share 100.0 %; worst: none lies out; killed at tick 23633
+- Giant Pack Flanker, LA1.2 fight 0, sideways, seed 20261202: tell steps 1644, whole inside 1644, share 100.0 %; worst: none lies out; killed at tick 24514
+- Marksman, LA1.4 fight 0, upright, seed 20261202: tell steps 25579, whole inside 20221, share 79.1 %; worst: tick 53054, Tracking Burst, out by 3.992 L at zoom 1.000; not killed in 72000 steps (the cap 72000)
+- Giant Charger, LA1.4 fight 1, upright, seed 20261202: NOT MET: the ride ended at the cap of 72000 steps after 72000 steps
+- Marksman, LA1.4 fight 0, upright, seed 20261203: tell steps 14471, whole inside 10491, share 72.5 %; worst: tick 13046, Tracking Burst, out by 3.815 L at zoom 1.000; killed at tick 46772
+- Giant Charger, LA1.4 fight 1, upright, seed 20261203: tell steps 3459, whole inside 3378, share 97.7 %; worst: tick 64596, Wall Breaker, out by 3.476 L at zoom 1.000; not killed in 72000 steps (the cap 72000)
+- Marksman, LA1.4 fight 0, sideways, seed 20261202: tell steps 28514, whole inside 28503, share 100.0 %; worst: tick 14805, Tracking Burst, out by 0.038 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Giant Charger, LA1.4 fight 1, sideways, seed 20261202: NOT MET: the ride ended at the cap of 72000 steps after 72000 steps
+- Marksman, LA1.4 fight 0, sideways, seed 20261203: tell steps 28514, whole inside 28471, share 99.8 %; worst: tick 51566, Tracking Burst, out by 0.051 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Giant Charger, LA1.4 fight 1, sideways, seed 20261203: NOT MET: the ride ended at the cap of 72000 steps after 72000 steps
+- Runner, LA1.6 fight 0, upright, seed 20261202: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14884
+- Runner, LA1.6 fight 0, upright, seed 20261203: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14902
+- Runner, LA1.6 fight 0, sideways, seed 20261202: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14921
+- Runner, LA1.6 fight 0, sideways, seed 20261203: tell steps 0, whole inside 0, share no step of a tell; worst: none; not killed, the fight over at tick 14913
+- Bombardier, LA1.5 fight 0, upright, seed 20261202: tell steps 3997, whole inside 3047, share 76.2 %; worst: tick 13378, Powder Ring, out by 4.236 L at zoom 1.000; killed at tick 20478
+- Bombardier, LA1.5 fight 0, sideways, seed 20261202: tell steps 2916, whole inside 2261, share 77.5 %; worst: tick 16153, Fuse Roll, out by 2.037 L at zoom 1.250; killed at tick 18286
+- Skylord, LA1.7 fight 0, upright, seed 20261202: tell steps 5707, whole inside 2598, share 45.5 %; worst: tick 22513, Rookery Call, out by 6.584 L at zoom 1.000; killed at tick 28958
+- Skylord, LA1.7 fight 0, sideways, seed 20261202: tell steps 21152, whole inside 11524, share 54.5 %; worst: tick 41046, Rookery Call, out by 3.199 L at zoom 1.250; not killed in 72000 steps (the cap 72000)
+- Warlord, LA1.8 fight 0, upright, seed 20261202: tell steps 271, whole inside 271, share 100.0 %; worst: none lies out; killed at tick 71083
+- Warlord, LA1.8 fight 0, sideways, seed 20261202: tell steps 54, whole inside 54, share 100.0 %; worst: none lies out; not killed in 72000 steps (the cap 72000)
+
+WHAT THE MEASURE SAYS, each line read from the prints above:
+1. THE CLOSER VIEW REACHES NO TELL OF A BOSS. Over the trial's head, of every step of a tell counted (22 lines
+   of the print), the count "of them under a closer view" is 0 on each: the view shown was never narrower
+   than the window itself on a step of a boss's tell. The zoom on those steps was 1.000 on the upright phone
+   and 1.250 on the sideways phone on every line, with the start at 0.75 and with the start at 1 alike. So
+   the shares are those of the ring's view, not of the closer start; the two tables differ as two rides differ
+   (the closer start moves the field before the fight, and with it everything after).
+2. THE MARKS THAT LIE OUT are the wide ones, at the ring's own view: the Skylord's Rookery Call (the least
+   share, upright and sideways), the Breaker's Quake Stomp, the Bombardier's Powder Ring and Fuse Roll, the
+   Marksman's Tracking Burst on the upright phone, the Giant Swarmer's Warcry Rally on the upright phone.
+3. NO NUMBER for two cells. The Giant Charger on the sideways phone: NOT MET on either seed, since the
+   Marksman ahead of it in LA1.4 was not killed by the kept-alive rider in the cap of 72000 steps (on the
+   upright phone it was, and the Giant Charger has its number there). The Runner on the sideways phone: its
+   fight was over (not by a kill) near tick 14790 on both seeds with no step of a tell of a boss's hazard.
+4. SEEN BESIDE THE MEASURE, not mine and not chased: on the sideways phone the bed's kept-alive rider killed
+   none of the Marksman, the Skylord and the Warlord within the cap; on the upright phone it killed all
+   three (trial's head). STATED as what the prints say; whether a player would meet it is UNKNOWN (a kept-alive
+   bot at 1 health is no player). And the Warlord on the upright phone, seed 20261202, laid no telling hazard
+   of its own in a fight of 24754 ticks to its death (37354 less 12600); the other seed laid 162 steps.
+
+PICKS: 1 (above), in tests/sim/boss/marks-in-window.measure.test.ts.
+MEASURED besides: tsc --noEmit 0 on my tree (1:37 AM); `node tools/plan-values.mjs --check` exit 0 (1:38 AM).
+Free disk 4.5 GB (1:38 AM, df).
+NOT RUN on 62a1714f: npm test whole, npm run build, the folder tests/sim/boss whole (last whole at ff4d32d7:
+238 files passed, 4,311 tests passed, 0 failed, 21 skipped; this sha adds test files alone). tsc over the
+trial's head is not measurable in the narrow tree (pipeline/ and assets-src/ left out).
+NOT DONE: no cure (none was asked); the entry marks' share; the measure on the tablet and the computer
+windows; a number for the two cells of line 3; the lord of LA1.10.
+
 ## J 61: TWO TESTS OF THE FRAME FOR T51: A RIDE INTO THE GIANT PACK FLANKER ON THE REAL LOOP; A BOSS'S PART LEAVES WITH ITS BOSS (Dec 6, 2026, 12:57 AM MT)
 
 HEAD OF THE CODE: agent/boss-39 ff4d32d75e8bb6714f32be6f76d2fcf8c0b9a128. It holds main
