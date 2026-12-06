@@ -59,7 +59,7 @@ moments and the strike at three, at true size."
     stripe stands at the fan's far side at the tell's last tick while the live beam enters at the other
     side the next tick.
 - THE RED, AND WHY THE TOOLS ARE NOT ON THIS BRANCH: with lord-beam-still.mjs in src/world/marks/dev/ my
-  list, 2:54:40 to 2:56:40 PM, alone and niced: 157 files, 2,739 passed, 3 failed, 0 skipped, 3 expected
+  list, begun after the tsc of 2:54:26 PM and ended 2:56:40 PM, alone and niced: 157 files, 2,739 passed, 3 failed, 0 skipped, 3 expected
   fail. The new red: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the
   players' way, or sets a state by hand, is listed: a new one is red until it is": "lord-beam-still.mjs:
   fights: a ride outside the players' way with no row in tests/sim/cards/outside-rides.list.ts". The list
