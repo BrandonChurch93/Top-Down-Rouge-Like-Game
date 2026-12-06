@@ -34,7 +34,7 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
-import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { AURA_BAR_GAP_L, AURA_MARK, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -629,6 +629,10 @@ export class SceneModel {
   /** The boxes of a number and of its body's health mark as they are laid, measured anew at each use (keepUnder). */
   private readonly figureBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
   private readonly markBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  /** The box of a body's health mark as laid, for an aura's beginning (auraBegins): used again at every call. */
+  private readonly auraBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  /** The auras of this picture that stand about the body that made them, two numbers each: the hazard's id, its maker's (hazard, auraBegins). */
+  private readonly auras: number[] = [];
   private readonly beforeSolid: { dead: boolean; blast?: true; at: number; solid: number }[] = [];
   private readonly markOutset = markOutsetL();
   /** The share a standing solid's part over its foot is seen through at: behind it a mark or a body, and the knight. */
@@ -1984,6 +1988,43 @@ export class SceneModel {
    * either side and no farther, so a body is asked at most twice the count and one a picture, and only while
    * it is drawn up to the mark. To undo (2): ease on the scene's own memory of the pose's end.
    */
+  /**
+   * WHERE AN AURA'S LINE BEGINS, CLEAR OF THE SMALL BAR OF THE BODY IT STANDS ABOUT (the lead's rulings of
+   * Dec 6, 2026, 9:58 AM MT: "the Rally's aura rim begins clear of the boss's bar by a named gap; the bar
+   * stays", and of 10:23 AM MT on the sheet of both ways: "the scene writes the radius the line must stand
+   * CLEAR OF (the bar's far corner plus the gap) and the painter lays his line wholly outside it, adding his
+   * own width"; src/contracts/world.ts, WorldItem.size2 on a circle whose mark is `aura`): on every listing
+   * of an aura of this picture, the farthest corner of its maker's health mark from the aura's middle, and
+   * the scene's gap (kinds.ts, AURA_BAR_GAP_L). The mark is the one this picture lists for that body, where
+   * it lies in this picture (its lift over a raised pose with it), its box read off what its painter lays
+   * (measure.ts, laidBoxOf): no size of a painter is copied and nothing is kept from picture to picture, so
+   * one state listed twice says one radius. No bar listed for him (no elite, his bar at the top, the Revive
+   * prompt up, out of the view): nothing told, 0, and the painter begins where it began before the word.
+   * PICK (the word says "Never more than `size`" and no ruling says what is told where the bar does not lie
+   * within the aura's whole reach, a body that walked off a planted aura): nothing is told there, 0: the
+   * aura's whole rim crosses that bar whatever the line does, and a rim told to begin at its whole size
+   * would not grow at all. To undo: `Math.min(o.size, clear)`.
+   */
+  private auraBegins(pointL: number): void {
+    const auras = this.auras;
+    // Bound: the auras of this picture, two numbers each (the hazard, its maker).
+    for (let i = 0; i + 1 < auras.length; i += 2) {
+      const id = auras[i]!;
+      const maker = auras[i + 1]!;
+      let bar: DrawItem | undefined;
+      for (const o of this.out) if (o.kind === 'health' && o.id === maker) { bar = o; break; }
+      const box = bar ? laidBoxOf(bar, pointL, this.figuresPt, this.auraBox) : null;
+      if (!bar || !box) continue;
+      for (const o of this.out) {
+        if (o.id !== id || o.mark !== AURA_MARK || (o.kind !== 'warning' && o.kind !== 'hazard')) continue;
+        const dx = Math.max(Math.abs(bar.x + box.x0 - o.x), Math.abs(bar.x + box.x1 - o.x));
+        const dy = Math.max(Math.abs(bar.y + box.y0 - o.y), Math.abs(bar.y + box.y1 - o.y));
+        const clear = Math.hypot(dx, dy) + AURA_BAR_GAP_L;
+        o.size2 = clear <= o.size ? clear : 0;
+      }
+    }
+  }
+
   private barRise(painter: WorldPainter, own: DrawItem, e: Enemy, now: number, p: number, pixelL: number, rest: number, edge: number): number {
     const need = (m: number): number => {
       const top = drawnTopOver(painter, own, m, pixelL);
@@ -2598,6 +2639,7 @@ export class SceneModel {
     this.used = 0;
     this.partsUsed = 0;
     this.out.length = 0;
+    this.auras.length = 0;
     this.barBodies.clear();
     this.fightNow = state.boss;
     this.breaths.length = 0;
@@ -3532,6 +3574,7 @@ export class SceneModel {
       it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
       if (!e.targetable) it.flags |= FLAG.untargetable;
     }
+    this.auraBegins(this.pointLOf(cam));
 
     // The rings of a take (a gem's, a pickup's), under the knight and over every enemy and its marks, in the
     // order they began (the lead's ruling of Dec 4, 2026, 2:15 AM MT: "THE RINGS gem AND pickup ARE LISTED
@@ -4217,6 +4260,9 @@ export class SceneModel {
     if (!shot) it.hole = holeOf(h.shape);
     it.form = h.phase;
     if (printed) it.mark = printed.kind;
+    // An aura about the body that made it (kinds.ts, AURA_MARK): where its line begins is said once his small
+    // bar is listed (auraBegins), so the hazard and its maker are kept for this picture alone.
+    if (printed && printed.kind === AURA_MARK && s.kind === 'circle' && h.owner === 'enemies' && h.ownerId >= 0) this.auras.push(h.id, h.ownerId);
     // A swept fan's part that hurts (kinds.ts, DrawItem.part; src/contracts/world.ts, WorldItem.part, T52): on
     // a live fan whose printed word is of the sweep, the middle and the half angle of the rules' own live
     // shape, copied; the item's places and sizes stay the printed fan's (`s` above).
