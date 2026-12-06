@@ -24,6 +24,12 @@ POUNCE_TELL = 'Tell 3 for the first lane: drops low; hind legs bunched; ears lai
 POUNCE_STRIKE = 'Strike 3 per bound, the Cut-in set: drive; travel; landing crouch'
 POUNCE_RECOVERY = 'Recovery 3: it lands sprawled; flanks heaving; ears drooping, open (`open_bonus_giant`)'
 
+AGAIN = ("Mind this above all, since the last try got it wrong: the last try's nose touched the right edge of "
+                     "the picture. The whole hound, from the tip of its nose to its tail and from the tips of both ears "
+                     "to the claws of all four paws, stands inside the picture with a clear empty margin on every side, "
+                     "and the widest margin is on the right, in front of the nose. Draw the hound a little smaller if "
+                     "that is what it takes.")
+
 # LAND 7 HAS NO APPROVED SHEET OF ITS BODIES: the approved pictures of the land are the land's own painting, LA7, alone.
 # The plan's Round 5 drew this giant (EN32-4, `references/SHEETS-PLAN.md` l.1215), a WORKING picture of the plan that
 # Brandon has not seen by itself (`kit/06-ASSETS.md` l.309). So the picture cut and passed first is the clean original
@@ -51,6 +57,11 @@ BODY = {
     'counts': [(226, 'Tell 3', 'cutin-tell'), (226, 'Strike 3', 'cutin-strike'), (226, 'Recovery 3', 'cutin-recovery'),
                (228, 'Tell 3', 'pounce-tell'), (228, 'Recovery 3', 'pounce-recovery')],
     'maxFigures': 4,
+    # The first take's nose touched the right edge of the tool's canvas (29 px of paint on it); a second take, by the
+    # lead's ruling of Dec 6, 2026, 4:50 PM MT: "a second take of the Hound (the nose off the edge)".
+    # THE SECOND TAKE CAME EMPTY (the tool's file holds no paint at all: every pixel's alpha is 0), so the same
+    # words are asked once more as take 3.
+    'lookAgain': {2: AGAIN, 3: AGAIN},
     'words': {
         'who': ("a huge, lean, long-legged fae hound built like a hare-eared wolf, with shaggy ivory-bone fur along its "
                 "back, neck and legs and slate blue-grey fur on its flanks and belly, the ribs faint under the fur, two "

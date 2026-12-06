@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "IN TAKES: 2 made, of look; no key is cut and no part.json stands",
  "id": "enemy_la7_giant_blackthorn_knight",
  "name": "Giant Blackthorn Knight",
  "land": 7,
@@ -67,24 +67,24 @@
  "drawn": false,
  "look": {
   "file": "passed-in/look-giant-blackthorn-knight-crop.png",
-  "of": "original/t1_look.png",
-  "ofSha256": "0de12b41ed5e33694aed1dffc3c2d8cdbfc9824c00a7b4ed723c2b835ad479a3",
+  "of": "original/t2_look.png",
+  "ofSha256": "2cc95952762ecf3fb1c7e97a1f34cf656cf38b524fb4b0a2d19575aa1306667d",
   "box": [
-   173,
-   11,
-   1102,
-   1254
+   88,
+   15,
+   1053,
+   1231
   ],
-  "w": 977,
-  "h": 1291,
-  "bytes": 1360813,
-  "sha256": "0e032b9945fc1ac1ba8a1bffd67f9f20f6c9e854337a2c85cbd75b498275c093",
+  "w": 1013,
+  "h": 1264,
+  "bytes": 1207867,
+  "sha256": "f62fbb7b32258467e4654602c5053e80cb94530ac999046f38d94e8c8adff178",
   "margin": 24,
   "paintOnEdge": {
    "left": 0,
    "right": 0,
    "top": 0,
-   "bottom": 12
+   "bottom": 0
   }
  },
  "gait": {
@@ -551,6 +551,14 @@
    "background": "transparent"
   }
  ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try lifted the glaive high over the head with its blade pointing forward, like the wind-up of a blow. The knight is AT REST and threatens nothing. The near arm is DOWN: its elbow hangs beside the ribs and its hand is closed round the lower end of the shaft in front of the near side of the chest, no higher than the collarbone. The shaft LIES ON the near shoulder like a soldier's shouldered pike and slopes up and BACK behind the head, toward the left of the picture, so that the barbed blade stands behind and above the back of the helm, pointing up and to the left, away from the shield. No hand is above the shoulder and the blade is not in front of the helm. Both boots stand whole inside the picture, with a clear empty margin under them and on every side."
+  }
+ ],
  "made": [
   {
    "file": "t1_look",
@@ -573,8 +581,32 @@
    "h": 1254,
    "bytes": 1683711,
    "sha256": "0de12b41ed5e33694aed1dffc3c2d8cdbfc9824c00a7b4ed723c2b835ad479a3",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 6, 2026, 4:52 PM MT (it was kept as the first look and stands so on the sheet of 4:45 PM MT, beside the plan's painting EN32-5): its glaive is raised over the head with the blade forward, which reads as the wind-up of a blow and not as a body at rest, and the toe of its far boot touches the bottom edge of the canvas (MEASURED: 12 px of paint on the bottom row). The lead, Dec 6, 2026, 4:50 PM MT: a second take \"of the Knight (the glaive at rest)\". MEASURED: the tool gave 1254x1254; 4 islands of paint above alpha 24."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 6, 2026, 4:52 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN32-5-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1497236,
+   "sha256": "2cc95952762ecf3fb1c7e97a1f34cf656cf38b524fb4b0a2d19575aa1306667d",
    "kept": true,
-   "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN32-5 of Round 5: the same knight in bronze bark-plate wound with flowering blackthorn vines, with ragged green leaf tassets. STATED, my eye: the helm is a closed bark visor under a thorn crest and no face shows; the slab is grey stone with ONE spiral where EN32-5 carves about three, held forward on the far arm; it stands on both boots where EN32-5 strides; the glaive is raised in the near hand above the shoulder with one blade at its upper end, and crosses neither leg nor boot, where EN32-5 carries it across both legs; vines with flowers lie across the face of the slab, which was not asked. A FAULT, MEASURED: the toe of the far boot touches the bottom edge of the canvas (12 px of paint on the bottom row; none on the other three edges). MEASURED: the tool gave 1254x1254; 4 islands of paint above alpha 24, the largest holds the share 0.99999."
+   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the same knight in bronze bark-plate wound with flowering blackthorn vines, the closed bark visor under the thorn crest, the grey slab with ONE spiral held forward on the far arm. STATED, my eye: it is AT REST: the glaive lies on the near shoulder and slopes up and back behind the head, its one blade behind and above the helm, the near hand closed on the shaft in front of the chest, no hand above the shoulder; the shaft crosses the chest and neither leg nor boot; both boots stand whole; no vine lies across the face of the slab. MEASURED: the tool gave 1254x1254; 2 islands of paint above alpha 24, the largest holds the share 1.0 to five places; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

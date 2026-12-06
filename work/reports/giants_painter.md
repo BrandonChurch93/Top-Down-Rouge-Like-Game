@@ -1,3 +1,25 @@
+## Dec 6, 2026, LAND 7: THE SECOND TAKES OF THE HOUND AND THE KNIGHT, AND THE SHEET OF THE KEPT LOOKS; NO KEY IS CUT (branch agent/world-giants, over 08f4402d)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:56 PM MT of Dec 6 (5,184 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move by a file of mine. NO FILE UNDER AN `edge/` IS ADDED OR CHANGED. NOTHING IS PACKED AND NOTHING IS IN THE GAME. No code of the game and no test changed. LOOKS AND A SHEET RIDE IN NO ROUND.
+- WHY: the lead, Dec 6, 2026, 4:50 PM MT, on 08f4402d: "(1) a take stands as the look (a body at rest, the weapon clear of the legs, the tail short); (2) a second take of the Hound (the nose off the edge) and of the Knight (the glaive at rest), one each, before any keys; (3) the Redcaps soft cap kept." My finding (lands 7 and 8 have no approved sheet of their bodies) goes to Brandon by him; until Brandon's word my pick stands as a working value.
+- TAKES, each with `model: "gpt_image_2_6_flare"` named in the call, transparent, 1:1 asked, the words of take 1 and more words after them (`lookAgain` of each `make-prompts.py`):
+  - KNIGHT, take 2, 4:52 PM MT: KEPT. MEASURED: 1254x1254, outline 965x1216, 1,497,236 B, sha256 `2cc95952762ecf3fb1c7e97a1f34cf656cf38b524fb4b0a2d19575aa1306667d`, no solid pixel on a canvas edge. STATED: at rest, the glaive on the near shoulder sloping back behind the helm, no hand above the shoulder, clear of both legs; ONE spiral; no vine across the slab's face.
+  - HOUND, take 2, 4:52 PM MT: NOT KEPT, THE TOOL GAVE AN EMPTY PICTURE. MEASURED: 1254x1254, 57,418 B, sha256 `cb76330e8da176b26d9f123958c4e700f1eed37cdc87ddd6a63509788f541645`, every pixel's alpha 0. Kept as it came under `original/`, booked.
+  - HOUND, take 3, 4:53 PM MT, the same words: KEPT. MEASURED: 1254x1254, outline 1087x963, 1,240,181 B, sha256 `65e19cd13228f727592b387ebd44befc75acc707fe060aa5afdc29a7206f4bd7`, no solid pixel on a canvas edge. STATED: the whole hound inside the picture, the nose well off the edge, the tail low.
+  - The lead's word was one second take each: the Hound has had two calls after the first, since one came empty. Made and kept of the looks now: Redcap 1 and 1; Hound 3 and 1; Knight 2 and 1. Take 1 of the Hound and of the Knight are booked NOT KEPT from now, with why; their rows of ASSETS.md stay as written.
+  - Each file's own `caBX` block names `gpt-image-2.6-flare` (the empty one too).
+- Two rows at the END of table Pictures of ASSETS.md (Hound take 3, Knight take 2).
+- THE SHEET OF THE KEPT LOOKS: `assets-src/body-la7-giant-redcap-cutthroat/proof/Dusk Knight - Work In Progress - Land 7 giants, the plan's painting and the kept look of each, on the approved Gloaming Glade, a reference ground, 100 percent and 200 - 2070x3280.jpg` (2,617,838 B, JPEG quality 92, sha256 `55aad2b60ae36c2fececfa1dd1e3776764eb0a1ead42e8fbbf9dbb71599c76bd`), by `own-ground.py kept` of that folder, with `kept-looks-measures.json`. The first sheet stays beside it, unchanged (sha256 `aa4aba5d630a930a7d4479784a4fabf1a8c5ce3523de68b9925fc5e867ab048b`). MADE ON 08f4402d2b13fe1df92654fe5bd11263ac998963 (main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee under it) with the files of this entry uncommitted. LAID BY THE PAGE, NOT BY THE GAME.
+  - THE PAINTER'S ROUGH MEASURE with the dark edge, on the moss, the tenth part / the middle: Redcap 1.94 / 2.81; Hound take 3, 1.95 / 2.78; Knight take 2, 1.99 / 3.04. On the path of stones: 1.73 / 2.60; 1.81 / 2.63; 1.91 / 2.80.
+  - SEEN by me (STATED; its three parts looked at): the Hound reads best; the Knight at rest is still the nearest to the ground to the eye, and on the path of stones its slab sits near the grey stones; the Knight's blade behind the head makes the top of its outline wide to the left.
+- NOT DONE: no sheet of keys of land 7 (13, 14 and 13 takes planned); land 8.
+- DISK: 1,442 MB free when this was written.
+- The measure of the sha that holds this is run alone and stands in the mail of the hand-in. The whole npm test: NOT RUN.
+
 ## Dec 6, 2026, LAND 7'S THREE GIANTS: PREPARED, AND THE FIRST LOOKS, ONE TAKE EACH, BESIDE THE PLAN'S OWN PAINTINGS, ON THE APPROVED GLOAMING GLADE; NO KEY IS CUT (branch agent/world-giants, over 7ab115f7)
 
 Start: 2:32 AM MT of Dec 3. Written at 4:45 PM MT of Dec 6 (5,173 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.

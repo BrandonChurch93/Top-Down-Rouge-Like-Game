@@ -3,7 +3,8 @@
 PLAN'S OWN PAINTING OF EACH (the lead, Dec 6, 2026, 4:06 PM MT, of land 6: "prepared and FIRST LOOKS, one take each,
 ONE SHEET TO ME BEFORE ANY KEY IS CUT"; land 7 is the painter's own next row, named in the hand-in of 4:25 PM MT).
 
-  python3 assets-src/body-la7-giant-redcap-cutthroat/own-ground.py
+  python3 assets-src/body-la7-giant-redcap-cutthroat/own-ground.py          the first sheet: the plan's painting and take 1 of each look
+  python3 assets-src/body-la7-giant-redcap-cutthroat/own-ground.py kept     a later sheet: the plan's painting and the KEPT look of each by its book
 
 LAND 7 HAS NO APPROVED SHEET OF ITS BODIES. The plan's Round 5 painted each giant (EN32-3, EN32-4, EN32-5): WORKING
 pictures of the plan (kit/06-ASSETS.md l.309), which Brandon has not seen one by one. So the sheet shows, for each
@@ -54,9 +55,9 @@ PAD = 10
 CELL_UP, CELL_DOWN = 178, 24
 
 
-KEPT = False
-if len(sys.argv) > 1:
-    sys.exit('own-ground.py takes no word')
+KEPT = len(sys.argv) > 1 and sys.argv[1] == 'kept'
+if len(sys.argv) > 1 and not KEPT:
+    sys.exit('own-ground.py takes no word, or the word kept')
 
 
 def read_look(path, name, model):
@@ -79,11 +80,13 @@ def main():
         folder = f'assets-src/body-{LAND}-giant-{b}'
         book = [m for m in json.load(open(os.path.join(ROOT, folder, 'takes.json'), encoding='utf8')) if m['piece'] == 'look']
         short = ' '.join(x.capitalize() for x in b.split('-'))
-        if len(book) != 1 or book[0]['file'] != 't1_look':
-            sys.exit(f'STOPPED: {b}: the book holds {len(book)} takes of the look, this sheet is of ONE take of each')
+        pick = [m for m in book if (m['kept'] if KEPT else m['take'] == 1)]
+        if len(pick) != 1:
+            sys.exit(f'STOPPED: {b}: the book holds {len(pick)} such takes of the look, this sheet is of ONE take of each')
+        m = pick[0]
         # the plan's own painting, as its clean original paints it (the cut by its alpha), then the take
         looks.append(read_look(f'{folder}/passed-in/{key}-{b}-cut.png', f"{short}: the plan's {key}", None))
-        looks.append(read_look(f'{folder}/original/t1_look.png', f'{short}: THE TAKE', book[0]['model']))
+        looks.append(read_look(f'{folder}/original/{m["file"]}.png', f'{short}: KEPT, take {m["take"]} of {len(book)}' if KEPT else f'{short}: THE TAKE', m['model']))
     for l in looks + again:
         l['taken'] = OG.to_size(l['im'], longer)
         l['edged'] = OG.to_size(OG.dark_edge(l['im'], l['own'] / L), longer)
@@ -153,7 +156,8 @@ def main():
         f'A REFERENCE GROUND, NOT THE GAME\'S FLOOR: two cuts of the approved picture LA7 ({OG.APPROVED}, sha256 {sha[:16]}..., equal to the approved set\'s list), at its own pixels: '
         + '; '.join(f'{r["ground"]} {tuple(r["patch"])}' for r in rows[:len(GROUNDS)]) + '. The game\'s floors of land 7 are not painted.',
         'LAND 7 HAS NO APPROVED SHEET OF ITS BODIES. FOR EACH GIANT, TWO PICTURES: first THE PLAN\'S OWN PAINTING (' + ', '.join(k for _, k in BODIES) + ' of Round 5, WORKING pictures of the plan, kit/06-ASSETS.md l.309; the cut of the clean original by its alpha, no colour changed), '
-        'then THE TAKE painted anew from it, ONE take each (' + ', '.join(sorted({l['model'] for l in looks if l['model']})) + '), the tool\'s file as it came. WHICH OF THE TWO STANDS AS THE LOOK is the lead\'s to say.',
+        + ('then THE KEPT TAKE painted anew from it, by its book (' if KEPT else 'then THE TAKE painted anew from it, ONE take each (') + ', '.join(sorted({l['model'] for l in looks if l['model']})) + '), the tool\'s file as it came. '
+        + ('RULED by the lead, Dec 6, 2026, 4:50 PM MT: a take stands as the look; the plan\'s painting is shown beside it for the eye.' if KEPT else 'WHICH OF THE TWO STANDS AS THE LOOK is the lead\'s to say.'),
         f'THE PAGE LAYS THEM, NOT THE GAME: each picture is brought by one resampling to the game\'s size: its longer side the class Giant\'s drawn length, {L:g} L '
         f'(game-plan/BALANCE-feel.md l.240), at {px:g} px a L, the wide window\'s of land 4\'s first sheet. They face right, as painted. No contact shadow is laid.',
         'LEFT: as painted. RIGHT: with the dark edge as build.py lays it on a key (the plan\'s widths and colour, read) and NO PALE LINE, by the lead\'s ruling of 2:47 PM MT. BELOW each ground: every picture, both ways, '
@@ -165,9 +169,9 @@ def main():
     ] + [f'THE PAINTER\'S OWN FAULTS {i + 1}: {t}' for i, t in enumerate(FAULTS_KEPT if KEPT else FAULTS)] + [
         'WORKING PICTURES, all six, not approved: what Brandon has not seen is not approved. NOT in the game: no key is cut, no part.json stands. ' + FL.STATUS,
     ]
-    title = ('Land 7\'s three giants: THE PLAN\'S OWN PAINTING of each and A FIRST LOOK painted anew from it, ONE TAKE EACH, on THEIR OWN LAND\'S GROUND as the approved picture of the Gloaming Glade paints it: a REFERENCE GROUND, not the game\'s floor. ')
+    title = ('Land 7\'s three giants: THE PLAN\'S OWN PAINTING of each and ' + ('THE KEPT LOOK painted anew from it' if KEPT else 'A FIRST LOOK painted anew from it, ONE TAKE EACH') + ', on THEIR OWN LAND\'S GROUND as the approved picture of the Gloaming Glade paints it: a REFERENCE GROUND, not the game\'s floor. ')
     sheet_im = S.legend(out, title + 'Laid by the page at the game\'s size; no key is cut.', lines)
-    head = 'Dusk Knight - Work In Progress - Land 7 giants, the plan\'s painting and a first look of each, on the approved Gloaming Glade'
+    head = 'Dusk Knight - Work In Progress - Land 7 giants, the plan\'s painting and ' + ('the kept look' if KEPT else 'a first look') + ' of each, on the approved Gloaming Glade'
     name = f'{head}, a reference ground, 100 percent and {ZOOM * 100} - {sheet_im.width}x{sheet_im.height}.jpg'
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
     for old in os.listdir(os.path.join(HERE, 'proof')):
@@ -193,7 +197,15 @@ FAULTS = [
     "Vines and flowers lie across the face of the take's slab, which the card does not name; the take's glaive has one blade, the plan's a barbed head and a small spike at the butt.",
     'The tool gave 1254x1254, 1272x1237 and 1254x1254 where 1:1 was asked.',
 ]
-FAULTS_KEPT = FAULTS
+
+# The later sheet's (the kept looks): written after it is looked at.
+FAULTS_KEPT = [
+    "ALL SIX are laid by the page with no rim and no shadow, so they lie flat on the ground: a fault of how a look is laid, not of the paint. The ground is a painting's, not the game's floor: how they read on the game's floor of land 7 is UNKNOWN. The plan's three are WORKING pictures too: not one of the six is approved.",
+    "GIANT REDCAP CUTTHROAT, take 1 of 1, as on the first sheet: the plan's painting again, standing where the plan's lunges, the sickle off the front knee; the cap soft (kept by the lead's ruling). The rust-brown body sits nearer the ground on the path of stones than on the moss.",
+    "GIANT GLOAM HOUND, take 3 of 3 (take 1's nose touched the canvas's edge; take 2 came from the tool EMPTY, no paint at all): the whole hound stands inside its canvas now, the nose clear. It is laid a little longer and lower than take 1 was, and still far larger than the plan's, whose longer side is its streaming tail. TO THE EYE it reads best of the three on both grounds. The collar's leaves are a few green pixels at 100 percent.",
+    "GIANT BLACKTHORN KNIGHT, take 2 of 2: AT REST now, the glaive on the near shoulder sloping back behind the helm, clear of both legs; the shaft crosses the chest. The blade behind the head makes the top of the outline wide to the left. TO THE EYE still the nearest to the ground of the three, dark bronze-brown and green on green moss, carried by the pale slab; on the path of stones the slab itself sits near the grey stones. The take is narrow, so it is laid tall and thin beside the plan's.",
+    "The plan's Knight carries about three spirals on its slab and its glaive across both legs; the take the card's ONE spiral.",
+]
 
 if __name__ == '__main__':
     main()

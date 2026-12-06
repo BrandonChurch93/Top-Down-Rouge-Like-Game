@@ -54,6 +54,18 @@ BODY = {
     'counts': [(240, 'Tell 3', 'shove-tell'), (240, 'Strike 3', 'shove-strike'), (240, 'Recovery 3', 'shove-recovery'),
                (241, 'Tell 3', 'slam-tell'), (241, 'Strike 1', 'slam-strike'), (241, 'Recovery 3', 'slam-recovery')],
     'maxFigures': 4,
+    # The first take raised the glaive over the head, blade forward: the wind-up of a blow, not a body at rest, and
+    # the toe of a boot touched the bottom edge of the tool's canvas (12 px of paint on it). A second take, by the
+    # lead's ruling of Dec 6, 2026, 4:50 PM MT: "of the Knight (the glaive at rest)".
+    'lookAgain': {2: "Mind this above all, since the last try got it wrong: the last try lifted the glaive high over the "
+                     "head with its blade pointing forward, like the wind-up of a blow. The knight is AT REST and "
+                     "threatens nothing. The near arm is DOWN: its elbow hangs beside the ribs and its hand is closed "
+                     "round the lower end of the shaft in front of the near side of the chest, no higher than the "
+                     "collarbone. The shaft LIES ON the near shoulder like a soldier's shouldered pike and slopes up and "
+                     "BACK behind the head, toward the left of the picture, so that the barbed blade stands behind and "
+                     "above the back of the helm, pointing up and to the left, away from the shield. No hand is above "
+                     "the shoulder and the blade is not in front of the helm. Both boots stand whole inside the "
+                     "picture, with a clear empty margin under them and on every side."},
     'words': {
         'who': ("a towering fae knight in heavy blackened-bronze armour made of plates shaped like rough bark, wound all "
                 "over with thorny blackthorn vines that carry small white five-petalled flowers, with a closed bark "

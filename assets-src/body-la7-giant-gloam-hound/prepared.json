@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "IN TAKES: 3 made, of look; no key is cut and no part.json stands",
  "id": "enemy_la7_giant_gloam_hound",
  "name": "Giant Gloam Hound",
  "land": 7,
@@ -67,22 +67,22 @@
  "drawn": false,
  "look": {
   "file": "passed-in/look-giant-gloam-hound-crop.png",
-  "of": "original/t1_look.png",
-  "ofSha256": "06c47038548607840b559b714c0bff0e7ed0d44cb0b7c5bf349bf5e5c12f3062",
+  "of": "original/t3_look.png",
+  "ofSha256": "65e19cd13228f727592b387ebd44befc75acc707fe060aa5afdc29a7206f4bd7",
   "box": [
-   71,
-   12,
-   1272,
-   1205
+   147,
+   181,
+   1234,
+   1144
   ],
-  "w": 1249,
-  "h": 1241,
-  "bytes": 1324187,
-  "sha256": "d17ec6668e4d9874783bea03a3b2167295bf6d2ea8a6a5c4c4a3a193657b105d",
+  "w": 1135,
+  "h": 1011,
+  "bytes": 1015829,
+  "sha256": "7d4c9c1cb674e35bbeda991d6158d6da2908e062225cdd2dc61346a9709ede27",
   "margin": 24,
   "paintOnEdge": {
    "left": 0,
-   "right": 29,
+   "right": 0,
    "top": 0,
    "bottom": 0
   }
@@ -575,6 +575,20 @@
    "background": "transparent"
   }
  ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try's nose touched the right edge of the picture. The whole hound, from the tip of its nose to its tail and from the tips of both ears to the claws of all four paws, stands inside the picture with a clear empty margin on every side, and the widest margin is on the right, in front of the nose. Draw the hound a little smaller if that is what it takes."
+  },
+  {
+   "file": "t3_look",
+   "piece": "look",
+   "take": 3,
+   "adds": "Mind this above all, since the last try got it wrong: the last try's nose touched the right edge of the picture. The whole hound, from the tip of its nose to its tail and from the tips of both ears to the claws of all four paws, stands inside the picture with a clear empty margin on every side, and the widest margin is on the right, in front of the nose. Draw the hound a little smaller if that is what it takes."
+  }
+ ],
  "made": [
   {
    "file": "t1_look",
@@ -597,8 +611,56 @@
    "h": 1237,
    "bytes": 1591813,
    "sha256": "06c47038548607840b559b714c0bff0e7ed0d44cb0b7c5bf349bf5e5c12f3062",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 6, 2026, 4:54 PM MT (it was kept as the first look and stands so on the sheet of 4:45 PM MT, beside the plan's painting EN32-4): the tip of its nose touches the right edge of the canvas (MEASURED: 29 px of paint on the right column), so the muzzle may be cut short there. The lead, Dec 6, 2026, 4:50 PM MT: \"a second take of the Hound (the nose off the edge)\". MEASURED: the tool gave 1272x1237 where 1:1 was asked; 1 island of paint above alpha 24."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 6, 2026, 4:52 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN32-4-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 57418,
+   "sha256": "cb76330e8da176b26d9f123958c4e700f1eed37cdc87ddd6a63509788f541645",
+   "kept": false,
+   "why": "NOT KEPT: THE TOOL GAVE AN EMPTY PICTURE. MEASURED: 1254x1254, 57,418 bytes, and every pixel's alpha is 0: no paint at all. The file is kept as it came, as every take is. The same words were asked once more as take 3."
+  },
+  {
+   "file": "t3_look",
+   "piece": "look",
+   "take": 3,
+   "at": "Dec 6, 2026, 4:53 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN32-4-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t3_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1240181,
+   "sha256": "65e19cd13228f727592b387ebd44befc75acc707fe060aa5afdc29a7206f4bd7",
    "kept": true,
-   "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN32-4 of Round 5: the same lean hare-eared hound in ivory-bone fur with slate flanks, amber eyes and the spiked birch-root collar with green leaves on it. STATED, my eye: it stands in a low stalk on all four paws where EN32-4 runs; the ribs show faintly on the flank; both ears stand longer than the head; the tail hangs low and close behind the hind legs, so the body fills the picture. A FAULT, MEASURED: the tip of the nose touches the right edge of the canvas (29 px of paint on the right column; none on the other three edges), so the muzzle may be cut short there: a second take is owed before any key is cut from it. MEASURED: the tool gave 1272x1237 where 1:1 was asked; 1 island of paint above alpha 24."
+   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys, asked in the words of take 2: the same lean hare-eared hound in ivory-bone fur with slate flanks and belly, amber eyes and the spiked birch-root collar with green leaves on it. STATED, my eye: it stands in the low stalk on all four paws, the ribs faint on the flank, both ears longer than the head and leaning back, the tail low and close behind the hind legs; the whole hound stands inside the picture with a clear margin on every side, the nose well off the right edge. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
   }
  ],
  "keys": [
