@@ -54,7 +54,7 @@ const LETTER = /[\p{L}\p{N}]/u;
 const CLEAR_PX = 2;
 /** A whole pixel: a word is put on whole rows. */
 const WHOLE_PX = 1;
-/** The share of a row that must be the lit flat face for the row to count as the face's (the lead's ruling of 6:41 AM MT: "its light within 4 of the face's own"; by the readers' rows a last row of which 0.43 is the face's counts, one of 0.33 does not). */
+/** The share of a row that must be the lit flat face for the row to count as the face's (the lead's ruling of 6:41 AM MT: "its light within 4 of the face's own"; by the readers' rows a last row of which 0.43 is the face's counts, one of 0.33 does not; and MORE than the share: the upright phone's "Escaping" on T52's joined head 797e7172, whose plate's last row holds the share itself, light 26 beside the face's 31, is no row of the face, the seventh reader's count and the lead's order of 9:11 AM MT (a)). */
 const ROW_SHARE = 0.4;
 /** Under so many px a plate's line stands apart at two moments, against the plate's top: the plate's own rows fall on the grid by where it is laid, and the line is counted in whole rows of them. */
 const MOMENT_PX = 2;
@@ -275,14 +275,14 @@ beforeAll(async () => {
         const deepest = Math.max(...Object.values(face.tails)) * item.sizePx * fit;
         const tailRow = base + Math.round(deepest) - WHOLE_PX;
         // THE LIT FLAT FACE as laid (the lead's rulings of 4:09, 5:37 and 6:41 AM MT): from the first whole row
-        // under the top's shade and highlight to the last row of which `ROW_SHARE` is the face's (`flat`; the
+        // under the top's shade and highlight to the last row of which more than `ROW_SHARE` is the face's (`flat`; the
         // face where the table tells no such rows).
         if (edge.flat === undefined && own) unflat.add(laid.part);
         const [topIn, footIn] = edge.flat ?? [edge.face[1], edge.face[3]];
         const scale = laid.kind === 'slices' ? laid.scale : laid.height / edge.size[1];
         const top = Math.max(plate.rect.y, laid.y) + topIn * scale;
         const foot = Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - footIn * scale;
-        word.line = { clear: Math.floor(foot + (WHOLE_PX - ROW_SHARE)) - WHOLE_PX - tailRow, over: base - Math.round(caps) - Math.ceil(top - HAIR) };
+        word.line = { clear: Math.ceil(foot - ROW_SHARE - HAIR) - WHOLE_PX - tailRow, over: base - Math.round(caps) - Math.ceil(top - HAIR) };
       }
       // A LIT PLATE AND ITS EMPTY TWIN: a word on a piece that is no plate, of the size and in the box of a marked word on a plate of the kit of that size, is marked and stands on that word's line.
       for (const { item, plate, told } of offPlates) {
