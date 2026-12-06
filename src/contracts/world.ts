@@ -349,20 +349,25 @@ export interface WorldItem {
    * later tick, changed in nothing: `how` is 'planted' (it stands in the ground by itself), 'held' (the body
    * that holds it carries it or holds it up) or 'lie' (it is toppled and lies on the ground); `since` the
    * tick it came to stand so; `until`, on a lying part alone and only once the rules know it, the tick it
-   * stands again: the state of that tick is the first that holds it planted. A painter shows the part by
+   * stands again: the state of that tick is the first that holds it planted; `fall`, on a lying part alone
+   * and only where its maker names one, the side it fell to, 1 to the right and -1 to the left as `facing`
+   * names its sides, yet a sign of its own, not the item's `facing` (PartStand.fall; the lead's ruling of
+   * Dec 6, 2026, 3:05 PM MT; the plan, game-plan/boss-cards/LA1-borderland-keep.md l.151: "a toppled
+   * standard never falls on the rider"; which side keeps that line is the rules' own). A painter shows the part by
    * the word and by `sink.now` against the two ticks, keeps no memory of how it stood, and reads no rule
    * from it: whether the part is a target is the rules' own.
    * Absent: on a part whose maker says nothing, which a painter shows as it did before the word; and on
-   * every other form and kind.
+   * every other form and kind. And `fall` by itself. Absent on a lying part whose maker names no side,
+   * which a painter lays as it did before the key; and on every part that stands or is held.
    * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.138, the Warchief's death: "the standard tilts and
    * falls with it", names the fall and no word of a dead part; the scene's builder's no of Dec 6, 2026,
    * 1:08 AM MT to the first reading, which gave a dead part none): a dead part's item keeps the word of its
-   * last living tick, `how`, `since` and `until` as they stood, as it keeps `since` and `hitAt`; the tick
+   * last living tick, `how`, `since`, `until` and `fall` as they stood, as it keeps `since` and `hitAt`; the tick
    * `until` may lie past its `deadAt` and is not mended. So a standard that lay when its boss was killed is
    * a dead item that lies, and is not drawn standing to fall a second time. To undo: one line of the scene
    * (src/scenes/level/model.ts, layDead) and this sentence.
    */
-  readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined } | undefined;
+  readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined; readonly fall?: 1 | -1 | undefined } | undefined;
   /**
    * kind shape (kit/REQUESTS.md R24): one of the rules' `state.shapes`, the place a weapon of the knight's
    * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.
@@ -726,9 +731,38 @@ export interface WorldItem {
    * its two outer places out by the half breadth along the outer pieces' own ways, to the mouth and to
    * the tip: a capsule's round ends reach half its breadth past its middle line's ends, and the rules'
    * Hazard.flown counts from the mouth.
-   * The name: not `path`, which is the fox's dust trail's word, another list (the next word).
+   * The name: not `path`, which is the fox's dust trail's word, another list (typed below, after the
+   * bolt's two numbers).
    */
   readonly boltPath?: readonly number[] | undefined;
+  /**
+   * The tell of a bolt of several pieces, run as ONE (the marks painter's R-BOLT-1 of MARKS 72; the lead's
+   * yes of Dec 6, 2026, 2:25 PM MT, and the file lent by name at 2:51 PM MT for this number and the next;
+   * the scene builder's mail of 2:47 PM MT). On an item that carries `boltPath` alone: how far the tell of
+   * the thing's FIRST piece has run, a share from 0 to 1, as `t` is of an item's own tell; 1 from the tick
+   * that piece is live, and after it is over and out of the state. The same number on every item of the
+   * thing in one picture, whichever piece the item is of; the item's own `t` stays its own piece's. With
+   * it a painter lays ONE fill along the whole line of `boltPath` and one head line, so that no edge of a
+   * fill lies on a cut between two pieces. Written by the scene, which keeps the first piece's two ticks
+   * from the tell as it keeps the list; a reader reads it and never writes it.
+   * Absent: an item with no `boltPath`, and an item of a scene that does not write the number yet, on
+   * which a painter fills each piece by its own `t` as before the number.
+   */
+  readonly boltTold?: number | undefined;
+  /**
+   * The pieces of a bolt that are over (the marks painter's R-BOLT-2 of MARKS 72; the same yes, lend and
+   * mail as `boltTold`). On the same items: how many of the first places of `boltPath` lie behind pieces
+   * that are over: the count of the thing's pieces, from its first and with no piece skipped, that are
+   * over and out of the state; a whole number from 0 to the list's places less one. 0 while the first
+   * piece stands. A piece over before one that comes earlier in the list is not counted until those
+   * before it are over. The same number on every item of the thing in one picture. With it a painter
+   * closes the end toward the mouth round, with its outline, as a capsule's: the line it lays begins at
+   * the place of `boltPath` that the number names, and the places before it are laid no more. Written by
+   * the scene; a reader reads it and never writes it.
+   * Absent: an item with no `boltPath`, and an item of a scene that does not write the number yet, on
+   * which a painter lays each piece's own ends as before the number.
+   */
+  readonly boltOver?: number | undefined;
   /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
