@@ -46,6 +46,11 @@ const beforeInsets = (facesScript as unknown as { beforeInsets: (root: string) =
 
 /** The eight plates of the lead's order of 7:54 AM MT, by their rows' names. */
 const ORDERED = ['chip', 'pill.dark', 'section.pill', 'stepper.plate', 'plate.boss_name', 'pill.dark.plain', 'bar.escape.track', 'pill.pale'];
+/** KIT 70: the boss's name plate and its taller cut, the first thing to try for the five names too high for the
+ * short plate (the lead's word of Dec 6, 2026, 8:45 AM MT; his word of 9:58 AM MT: "the face_inset row of the tall
+ * plate in the register, red first, its own pack commit"). */
+const NAME_PLATE = 'plate.boss_name';
+const TALL_NAME_PLATE = 'plate.boss_name.tall';
 /** The lead's 6:41 AM and 8:08 AM MT: a row is of the lit flat face when its light is within this many levels of the face's own. */
 const FLAT = 4;
 /** A word stands in the middle third of a plate's rows: the face's own light is read there. */
@@ -137,6 +142,19 @@ describe('the flat face of a plate up and down, the word face_inset (KIT 65)', {
     expect(Object.keys(table!.rows).sort()).toEqual([...table!.asked].sort());
     // Each a row of the register with two caps and a run between them (a plate, or a key or a badge laid as one).
     for (const name of table!.asked) { expect(parts[name], name).toBeDefined(); expect(parts[name]!.caps?.length, name).toBe(ENDS); }
+  });
+
+  it('asks the tall name plate of a boss as well, and at one width its flat face is higher than the short plate\'s', () => {
+    expect(table).toBeDefined();
+    expect(table!.asked).toContain(TALL_NAME_PLATE);
+    // The flat face's rows as a share of the picture's width: what a plate drawn at one width gives its word.
+    const share = (name: string): number => {
+      const row = parts[name]!;
+      expect(row.face_inset, name).toBeDefined();
+      const [top, bottom] = row.face_inset!;
+      return (row.size[1] - top - bottom) / row.size[0];
+    };
+    expect(share(TALL_NAME_PLATE)).toBeGreaterThan(share(NAME_PLATE));
   });
 
   it('measured each on the very bytes the kit ships, and the register\'s row says what the table says', () => {
