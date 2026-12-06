@@ -2777,9 +2777,17 @@ try {
           await g.draw();
           return { riding: g.state() !== null, tick: g.state()?.clock.tick ?? null, family: g.layout().family };
         }, RIDE);
-        const came = (await Promise.all(got.splice(0))).filter((r) => r !== null && r.phase === 'start');
+        const all = (await Promise.all(got.splice(0))).filter((r) => r !== null);
+        const came = all.filter((r) => r.phase === 'start');
         const forms = came.filter((r) => layoutFile.test(r.url));
-        return { begun, files: came.length, bytes: came.reduce((sum, r) => sum + r.bytes, 0), forms: forms.length, formBytes: forms.reduce((sum, r) => sum + r.bytes, 0), table: came.filter((r) => /face-table[^/]*\.js$/.test(r.url)).length, kinds: kindsOf(came.filter((r) => !layoutFile.test(r.url))) };
+        // THE WIDTHS' TABLE HAS COME BEFORE THE RIDE'S FIRST STEP, ONCE (K1's whole run on T52's second head,
+        // Dec 6, 2026, 11:10 AM MT: four lines "and the widths' table (0)"). What a player needs is the table
+        // on the page before the net can go, asked no more than once: since T52 the Title's own words are
+        // measured by it (src/ui/compose.ts, the one-line words), so it is asked at the Title and no more at
+        // the press. The count is of every answer from the page's opening to the first step, and the line says
+        // where it was asked.
+        const tables = all.filter((r) => /face-table[^/]*\.js$/.test(r.url));
+        return { begun, files: came.length, bytes: came.reduce((sum, r) => sum + r.bytes, 0), forms: forms.length, formBytes: forms.reduce((sum, r) => sum + r.bytes, 0), table: tables.length, tableAt: tables.map((r) => r.phase), kinds: kindsOf(came.filter((r) => !layoutFile.test(r.url))) };
       };
       /** What stands, drawn: the screen, what is laid, the controls that take a press. */
       const stands = () => run(async () => {
@@ -2824,7 +2832,7 @@ try {
       const p = await open(name);
       const start = await p.begin();
       say(start.begun.riding === true && start.forms > 0 && start.table === 1,
-        `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table (${start.table}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step (the files that are no layouts, [files, bytes] by kind: ${JSON.stringify(start.kinds)}): ${JSON.stringify(start.begun)}`);
+        `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table has come once from the page's opening on (${start.table}, asked at ${JSON.stringify(start.tableAt)}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step (the files that are no layouts, [files, bytes] by kind: ${JSON.stringify(start.kinds)}): ${JSON.stringify(start.begun)}`);
       // THE RIDE'S FIRST STEP IS TAKEN WITH THE NET THERE. At it the level after is fetched ahead (row (a), the
       // lead's ruling of Dec 5, 2026, 9:10 PM MT: "ahead is called at the rides first step, not at the lands
       // answer"), so those files are asked for after the press BY DESIGN; before the ruling they were asked for
