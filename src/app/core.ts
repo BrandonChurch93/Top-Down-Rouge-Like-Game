@@ -267,6 +267,13 @@ export interface Core {
    */
   handLift(): 'tap' | 'read' | 'none';
   /**
+   * WHAT HAS THE FOCUS ON THE OPEN HAND (kit/addenda/037, rule 4: "the detail strip, wherever a card or a tool
+   * has the focus of a mouse, keys or a controller, on every shape"): the page tells the control its mouse is
+   * over, or its keys' or its controller's focus is on; null for none. `RunFacts.handFocus` says it where the
+   * control is a card or a tool of a hand that takes presses, and nothing else. It presses nothing.
+   */
+  handFocus(control: { id: string; name: string } | null): void;
+  /**
    * The device that last steered, as the ride's lesson draws it (game-plan/SCREENS-run.md l.889: "the icon of
    * the device last used ... it changes at once when the player changes device"). The page tells it; until it
    * has, the window's own touch says which (deviceNow).
@@ -2100,6 +2107,7 @@ export function createCore(options: CoreOptions): Core {
     setRideDevice(device) { deviceTold = device; },
     handRest,
     handLift,
+    handFocus() { /* told to no one yet */ },
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
       ui.controllerLost = lost;

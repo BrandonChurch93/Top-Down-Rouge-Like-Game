@@ -78,6 +78,15 @@ export interface RunFacts {
    * rests long enough, or none is down. Drawn by src/ui/binders/hand-detail.ts (the second screens helper's).
    */
   handDetail?: { card: number } | { tool: string } | null;
+  /**
+   * THE FOCUS ON THE OPEN HAND (kit/addenda/037, rule 4: "On demand is: the detail strip, wherever a card or a
+   * tool has the focus of a mouse, keys or a controller, on every shape"): what the mouse is over, or the keys'
+   * or the controller's focus is on, in the kinds of `handDetail`. The page tells it (src/app/game.ts), the
+   * core keeps it while the hand takes a press (src/app/core.ts `handFocus`). The app's alone: no state of
+   * the rules, in no save. Null or absent: nothing of the hand has the focus. The strip is drawn by the second
+   * screens helper's binder.
+   */
+  handFocus?: { card: number } | { tool: string } | null;
 }
 export type RunUiFacts = RunUi & RunFacts;
 
