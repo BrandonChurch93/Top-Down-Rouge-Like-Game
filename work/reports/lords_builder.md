@@ -3,6 +3,46 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 55, FOR T52: the Pike Wall's two rows say the word teeth
+
+Written 6:02 AM MT, Dec 6 (clock read). Over LORD 54 f1fa006273efde3a6017dd18d77f535715978478 and the
+contract's agent/contract-t52 1fb0a78ebea24c9f2b8d8db5f5e4559410544e8f (merge 312cb425, no conflict; the trailer
+once). main is 06f459f606e86668a4520d2e1f8d8023a53359e4 still by ls-remote (T51 not landed; trial/t51 586bae19).
+
+THE ROW: the lead's mail of 5:23 AM MT ("Castellan Vane's Pike Wall lanes say the word teeth while their tell
+runs ... the contract builder names the word and its place first and sends you his sha; you write it for the
+Pike Wall alone, red first, and say if any stored ride moves by it"); the contract builder's mail of 5:33 AM
+MT. The plan: game-plan/ENEMIES-lords.md l.86 ("The fill slides from the wide gap outward to the rim, with
+short iron teeth ticking upward inside it").
+
+- WHAT IT HOLDS: src/sim/boss/lords/vane.ts, one word of code: the Pike Wall's two rows are laid with the
+  mark's kind 'teeth' in place of 'stampede' (layLane). Same box, same ticks, same hurt.
+- RED FIRST (a1ba485c):
+  tests/sim/boss/lords/teeth-word.test.ts, 3 of 6 red ('stampede' where 'teeth' is asked; no hazard says the
+  word). The 3 green before the cure: the plan's Tell names the teeth; each row's box runs from the gap (its
+  first end, the middle less the half vector, at half the plan's gap from the ring's middle) to the rim; the
+  bounds teethStrays (asked of nothing that says the word before the cure, of both rows on every tick after
+  it). GREEN after the cure (c9da7a38): 6 of 6.
+- MY OWN TEST MOVED: tests/sim/boss/lords/lane-marks.test.ts read a lane's family by the plan's word
+  ("Stampede" gives 'stampede'); it now gives 'teeth' where the plan's Tell names teeth, and a new test holds
+  that of the lanes of lands 1 to 4 the plan names them in the Pike Wall's alone. No test of another owner
+  touched.
+- MEASURED on c9da7a38, each alone: tsc --noEmit exit 0; my quick list, 5:35 to 5:37 AM MT: 88 files, 1367
+  passed, 0 failed, 11 skipped, 126.20 s; the readers of a mark (tests/sim/contract, tests/sim/integration,
+  tests/scenes/level, tests/world/marks, tests/ui/edge-marker.test.ts, edge-marker-inside.test.ts,
+  edge.test.ts), 5:37 to 5:49 AM MT: exit 0, 322 files, 3321 passed, 0 failed, 37 skipped, 4 todo, 689.11 s;
+  the four whole rides, 5:49 to 6:01 AM MT: 63 passed, 14 skipped, 0 failed, 742.49 s, 84 of 84 lines equal
+  to LORD 54's; npm run build exit 0, dist 3734 files, 140014103 bytes.
+- DOES A STORED RIDE MOVE: none in what I ran (all green, my ride lines equal; they hold no hash of the
+  state). The state itself moves: every state that holds a Pike Wall's row holds the word 'teeth' where it
+  held 'stampede'. UNKNOWN for a stored ride or hash outside the folders named above.
+- STATED by the contract builder, not run by me: a reader of 'stampede' loses nothing a player sees on these
+  two rows; the marks painter reads 'teeth' on agent/world-marks-vane 06d4710d (not on this branch).
+- NOT RUN on this sha: the whole `npm test`; a browser; the picture of the rows.
+- PICKS: none new (1 in all, LORD 51).
+- NEXT (the lead's mail of 5:34 AM MT): a test rider that stays within V1's reach for one ride of Castellan
+  Vane, and the count of his cards with that rider.
+
 ## LORD 54, FOR T52: V1 and V5 print the swept cone's mark; W2 prints none
 
 Written 5:32 AM MT, Dec 6 (clock read). Over the T51 hand-in 54cb8cf3c591fd02d57227a32aa9241a2c7efea5 and the
