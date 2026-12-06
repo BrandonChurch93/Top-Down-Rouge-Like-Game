@@ -2,6 +2,54 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE WAY FORWARD HAS ONE DOOR, THE CONTRACT'S: facingDir is gone, the weapons read wayForward (the second row, T51; Dec 6, 2026)
+
+Written at 03:21 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. THIS IS THE ROW BEFORE THE LANDING: origin agent/weapons-t51 (code 74b9a8a92f769bb8fcb4ab0d568fa4681c5979c0), NOT HANDED IN. It holds by merge the T50 child 0c536d6e (so the trial head b3531f06) and the contract's T51 branch at 6b6654e58b3ff7ca7f362ac1cdbada96622773c6. The lead's word of 1:48 AM MT: the row is handed in as its own sha cut from the main the round lands as, after his landing mail; main stood at 054cb0ea when this was written. What is owed then is named under NOT DONE.
+
+### What it does
+
+- The contract builder's want of 12:24 AM MT ("facingDir goes and every forward weapon reads wayForward(state); nothing of yours then reads rider.faceTold or rider.dir") and the lead's yes of 1:07 AM and 1:48 AM MT.
+- src/sim/weapons/frame.ts: `facingDir` is deleted; the frame imports the contract's `wayForward` (src/sim/contract/state.ts) and hands it on under its own name; `facingAngle` reads it. No copy of the rule stands in the folder.
+- The readers, one word each: knight_lance.ts, longbow.ts, mutation.ts (the Storm line's gallop, the Wings of Light's flanks), unbroken_charge.ts, and the helper's rime_glaive.ts (his YES of 1:46 AM MT). Through `facingAngle`: the Greatsword, the Frost Horn, the Wild Hunt's clause, the crests.
+- What moves in the game: SYS l.93 as a told DIRECTION of any angle (the contract's `rider.faceToldDir`, T51) now turns the forward weapons; until this rev a told side alone did. With no direction told, nothing moves: the same side level, else the direction last ridden.
+- Tests: tests/sim/weapons/helper.ts `forward(fx)` and the helper's made_7e_grid.test.ts (his YES) read wayForward; no expected value moved.
+
+### Red first, MEASURED
+
+- tests/sim/weapons/facing_turned.test.ts, "a told DIRECTION stands over the told side and the direction ridden": 1 of 1 red before the weapons read wayForward (the field stayed level by the told side); green after.
+- tests/sim/weapons/facing_door.test.ts (new, 3 tests; it reads the folder's code, a named limit of 60,000 ms): on the T50 child's src (0c536d6e) 2 of 3 red, 15 lines of code named (frame.ts l.398 to l.406 and the five readers); on this rev 3 of 3. `rg -n "facingDir|faceTold|\.dir\b" src/sim/weapons`: two lines, both comments of frame.ts.
+
+### MEASURED
+
+All on 74b9a8a9, as the data stands (field_zoom_start 0.75), each run ALONE on my machine (beside the whole run: three mails written, and two reads of src/sim/weapons/rune_stones.ts and the plan by rg for the lead's ask of 2:48 AM, under a second each; I name them and do not call the run thrown away, the lead may).
+
+| what | began to ended (MT) | files (red) | tests | passed | failed | skipped | todo |
+|---|---|---|---|---|---|---|---|
+| tests/sim/weapons and the 11 test files outside it that name the way forward (/tmp/way.list less the stored rides) | 01:45:49 to 02:00:37 | 102 (0) | 2,811 | 2,810 | 0 | 1 | 0 |
+| of that, tests/sim/weapons | the same run | 91 (0) | 2,726 | 2,725 | 0 | 1 | 0 |
+| THE WHOLE `npm test` (plan-values, tsc, vitest) | 02:01:11 to 03:16:55 | 1,585 (7) | 26,597 | 26,436 | 32 | 113 | 15 |
+| the 7 red files again, src/sim/weapons laid back to the T50 child's (0c536d6e), put back after, committed nowhere | 03:17:14 to 03:20:25 | 7 (7) | 78 | 46 | 32 | 0 | 0 |
+
+- THE 32 REDS ARE NOT THIS REV'S, MEASURED: the same 32 by file and by name stand with the weapons' src of the T50 child under them (the two lists compared by a script: equal). None is in tests/sim/weapons. By file: tests/capture/players-ride.test.ts 19 of 22; tests/ui/ride-list.test.ts 4 of 20; tests/ui/words-made.test.ts 4 of 4; tests/scenes/level/marks-under-rider.test.ts 2 of 7; tests/bots/table-data.test.ts 1 of 2; tests/world/bodies/outline-judge.test.ts 1 of 21; tests/ui/binders/results-line-row.test.ts 1 of 2. STATED (read from their words, not run down): the stored and judged rides, the bots' table and the judge's bake are of the data set before DV70 ("is of another data set than src/data", ReplayDataSetError, "baked after the judge's run"): the trial's recording, their owners'.
+- `npx tsc --noEmit`: exit 0 (alone, and again inside the whole run).
+- The folder with the ONE line 1.00 laid over: NOT RUN on this sha (owed on the final one; the helper has said yes).
+- `npm run build`: NOT RUN on this sha.
+- Free disk: 2.8 GB of 25 (under the floor of 3 GB; no new tree was started; dist and the old JSONs of /tmp were cleared before).
+- A stamp of mine at fault, owned: my line to the lead on the Rune Stones' box said 2:59 AM; it was written near 2:50 (the clock read 02:51:01 just after). It was reckoned, not read.
+
+### PICKS
+
+- frame.ts hands the contract's function on by a re-export (`export { wayForward }`), so a weapon keeps one import line, the frame's. Easiest to undo: each weapon imports from the contract.
+- facing_door.test.ts forbids the words `.dir`, `.faceTold`, `.faceToldDir`, `.facing` in any line of CODE of the folder, whatever stands before the dot: a later field of a weapon's own named `dir` would go red and take another name.
+
+### NOT DONE, NOT RUN
+
+- THE HAND-IN: after the lead's landing mail, the landed main and the contract's newest T51 head (03962d7b by his mail of 3:01 AM) are merged in, then tsc, the folder at 0.75 and at 1.00, a whole run alone, the build, ONE sha.
+- The whole run's 32 reds: not mine, not cured here (above).
+- THE WORD `show` on WeaponShape (the contract builder's mail of 3:01 AM, the lead's of 2:10 AM): the row after this one; nothing built.
+- THE RUNE STONES' BOX on the upright phone (the lead's ask of 2:48 AM; RULED at 2:51 AM: the smaller of the plan's box and the view on each axis, in the helper's file): answered STATED; nothing built by me.
+- `npm run bots`, the play proof: not ordered, not run.
+
 ## THE TESTS LAY BODIES BY THE WAY FORWARD; the Wild Hunt's clause held (the child of the T50 rev; Dec 6, 2026)
 
 Written at 01:41 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME (the merge of the trial head brings the data builder's DV70: field_zoom_start now stands at 0.75). NO LINE OF src IN THIS REV: tests/sim/weapons alone, and this report. The order: the lead's mails of 12:21 AM and 1:07 AM MT ("begin now the first item of your own NOT DONE list"; "your ONE sha over the trial head b3531f06").
