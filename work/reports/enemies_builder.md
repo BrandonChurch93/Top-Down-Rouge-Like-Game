@@ -1,8 +1,8 @@
 # Report of /root/enemies_builder (D), newest on top
 
-## Dec 6, 2026, 3:48 AM MT. D T51, a rider who stands gives the way forward; enemyHit says a tick of a status (agent/enemies-t51)
+## Dec 6, 2026, 3:47 AM MT (clock read). D T51, a rider who stands gives the way forward; enemyHit says a tick of a status (agent/enemies-t51)
 
-THE HAND-IN is the child (this report alone) of f48716a0d1f485936765b8033436588f86e839d1. It holds, by merges
+THE HAND-IN is the report alone (two commits, the second mends this stamp) over f48716a0d1f485936765b8033436588f86e839d1. It holds, by merges
 (no rebase, no force): main 06f459f606e86668a4520d2e1f8d8023a53359e4 (round T50 landed), the contract's
 07facf730d531c23977046f0152289fd1a2c9d80 (agent/contract-t51: wayForward, hitKindTold), the mapper's
 777bfc508a3bd79cc0450b899e85b1ba945f0550 (one line of glamour.test.ts). src/data/MANIFEST.json does not move.
