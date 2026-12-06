@@ -9,7 +9,7 @@
 // knight's radii, and are no number of the game.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { addHazard } from '../../../src/sim/contract/index';
+import { DANGER_MARK_KINDS, addHazard, markFamilyOf } from '../../../src/sim/contract/index';
 import type { Hazard, HazardMark, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { MARK_PATCH } from '../../../src/scenes/level/kinds';
@@ -122,6 +122,27 @@ describe('a patch says its cast (DrawItem.cast; the word `patch`)', () => {
         expect(item.cast?.length).toBe(mixed.patches.length - 1);
         const s = told.mark!.shape as { x: number; y: number; r: number };
         expect(item.cast).not.toContainEqual({ x: s.x, y: s.y, r: s.r });
+      }
+    }
+  }, TEST_MS);
+
+  it('a word of the family `patch` is a patch (T52, the glyph\'s ruling: markFamilyOf): a cast of its live discs carries the whole word and the discs, as the plain word does', () => {
+    // The pointed words of the family, read from the contract's own list: none typed here.
+    const pointed = DANGER_MARK_KINDS.filter((k) => k !== MARK_PATCH && markFamilyOf(k) === MARK_PATCH);
+    expect(pointed.length, 'the contract names a pointed word of the family').toBeGreaterThan(0);
+    for (const word of pointed) {
+      const m = made(PLACES.length, { word });
+      const list = m.model.list(m.state, 0);
+      const byId = [...m.patches].sort((p, q) => p.id - q.id);
+      const want = byId.map((h) => { const c = h.mark!.shape as { x: number; y: number; r: number }; return { x: c.x, y: c.y, r: c.r }; });
+      for (const h of m.patches) {
+        const items = itemsOf(list, h);
+        expect(items.length, word).toBeGreaterThan(0);
+        for (const item of items) {
+          // The whole word is handed on, not its family's.
+          expect(item.mark, word).toBe(word);
+          expect(item.cast, word).toEqual(want);
+        }
       }
     }
   }, TEST_MS);

@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -260,6 +260,14 @@ export interface DrawItem {
    */
   paintCut: WorldItem['paintCut'];
   /**
+   * kind hazard, a LIVE item whose printed mark is a word of the sweep (src/contracts/world.ts, WorldItem.part,
+   * T52; src/sim/contract/marks.ts, sweepTurnOf): the part of the printed fan that hurts on this tick, `angle`
+   * its middle and `arc` its half angle, copied from the hazard's own live shape (a sector: `dir`,
+   * `halfAngle`); nothing reckoned, nothing laid between two ticks. Undefined in the tell, on every other
+   * mark and on every other kind. The object is the model's own, used again at the next picture.
+   */
+  part: WorldItem['part'];
+  /**
    * kind enemy, ON A BOSS'S PART ALONE (the form `part`), living or dead: HOW THE PART STANDS, as the rules
    * say it (src/sim/contract/types.ts, Enemy.stand, T51: `how` one of 'planted', 'held', 'lie'; `since` the
    * tick it came to stand so; `until`, on a lying part alone and once known, the tick it stands again). The
@@ -397,7 +405,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
   };
 }
 
@@ -984,6 +992,27 @@ export function shortShowTicks(): number {
 }
 
 /**
+ * THE RUNE STONES' TWO LINES (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, in the scene's order by
+ * the lead's mail of 3:15 AM MT):
+ * (A) "On the rules' event `weaponFired` whose weapon is `rune_stones` and beat `bounce` ...: one item `ring`
+ *     of a new look `stoneBounce` at e.pos for the scene's spark life, with the stone's new way as `angle`
+ *     if at hand."
+ * (B) "For a weapon's shape with `flight` whose shape is a circle: ... `angle` = atan2(dy, dx) and `size2` =
+ *     the step's length in L (0 = not told)."
+ * PICKS: (1) the look is NOT one of RING_LOOKS (the effects' own list is held equal to that one by
+ * tests/world/effects/rings.test.ts, and a word added on one side alone turns it red): it is a look of its
+ * own on the kind `ring`, as RING_GOING and RING_COMING are; a painter is named for it by
+ * ('ring', RING_STONE_BOUNCE). To undo: the word into RING_LOOK_WORDS on the day the effects' list has it.
+ * (2) The stone's new way is NOT at hand: the event carries a place and no way (src/sim/contract/events.ts,
+ * weaponFired), and the scene does not guess which of the stones in flight bounced; `angle` is 0. A need of
+ * the contract, listed in the report. (3) It is listed among the scene's own marks, where every ring that
+ * is no take's is (over the knight). (4) Its size is the scene's loose length, a spark's.
+ */
+export const RUNE_STONES_LOOK = 'rune_stones';
+export const RUNE_STONES_BOUNCE = 'bounce' satisfies WeaponBeat;
+export const RING_STONE_BOUNCE = 'stoneBounce';
+
+/**
  * WHEN A SMALL HEALTH BAR IS LIFTED OVER A RAISED POSE, AND HOW (the lead's ruling of Dec 6, 2026, 4:21 AM MT,
  * on the clip of the Ironclad Captain's strike: "a lift that lasts a tenth of a second is a twitch at the
  * very instant the eye should be on the weapon; the tip over the bar for six frames is no fault. So: (a) NO
@@ -1072,6 +1101,24 @@ export const WARNING_SOLID = 'solid';
  * `neutral` is one look for all of them, as before.
  */
 export const WARNING_NEUTRAL = 'neutral';
+
+/** The contract's word of a broken neutral aura about a body (src/sim/contract/types.ts, NEUTRAL_MARK_KINDS), as the item's `mark` carries it. */
+export const AURA_MARK = 'aura' satisfies NeutralMarkKind;
+
+/**
+ * THE GAP BETWEEN AN AURA'S LINE, WHERE IT BEGINS, AND THE SMALL BAR OF THE BODY IT STANDS ABOUT, in L (the
+ * lead's rulings of Dec 6, 2026, 9:58 AM MT: "the Rally's aura rim begins clear of the boss's bar by a named
+ * gap; the bar stays", and of 10:23 AM MT on the sheet of both ways: "THE GAP 0.10 L: YOUR PICK YES, as a
+ * NAMED value of the scene's in one place with its PICK line (not typed where it is used), the same in L in
+ * every window"). The scene writes the bar's farthest corner from the aura's middle and this gap as the
+ * item's `size2` (model.ts, auraBegins; src/contracts/world.ts, WorldItem.size2 on an aura: the radius the
+ * whole of the line stands outside when it begins); the line's breadth is the painter's alone.
+ * PICK (no line of the plan names a gap between a harmless cue and a body's bar; game-plan/ENEMIES-elites.md
+ * l.43 gives the aura its radius and its time alone): a tenth of a L, the gap of way A on that sheet (MEASURED
+ * there from the drawn pictures: 9, 10 and 13 px on the computer, the upright phone and the iPad). To undo:
+ * this one value; 0 lays the line against the bar's corner.
+ */
+export const AURA_BAR_GAP_L = 0.1;
 
 /**
  * Every look of the row `warning`: the four shapes of an event's mark, the entry mark, a solid's mark, the
