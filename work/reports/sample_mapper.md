@@ -6,6 +6,25 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## UPDATE 31 laid as the lead's scribe: the lead's rulings and faults of 12:52 to 3:52 AM, handed in (Dec 6, 2026, 4:08 AM MT)
+
+`f8b4d9215627730bd69265d9535aa4e277668d7c` on `agent/lead-u31`, one child of the landing child
+0c75bb0d1bc8a3d08d8bdd7e11b250b4da78ee0d; pushed fast-forward and read back (MEASURED). Two paths:
+`kit/PROGRESS.md` and `work/lead/ledger-dec5-e.txt`. Docs only. Mailed to the lead 4:08 AM MT.
+
+- Decision 295: the lead's rulings of the stretch, 121 lines (a) to (dq), from the ledger's 39 blocks of
+  1:05 to 3:50 AM and the lead's mails of 1:12, 2:39, 3:36 and 3:50 AM; the last 9 lines from the 3:50 mail alone.
+- Decision 296: the lead's own faults of the stretch, 17 lines.
+- The ledger's file carried on by 39 blocks to 126 (the attachment held 40 lines, the first already laid).
+- Status (last status 78, the copy for play renewed from 06f459f6, addenda 037 and 038 by the data's
+  hand-in 3a1bf365, STATED); the pictures of statuses 77 and 78 as the blocks name them; Brandon's words of
+  12:18 AM as the block of 2:13 AM quotes them; Open items 183; For Brandon to decide; Running jobs.
+- MEASURED: `npx vitest run tests/tools` with both files laid: 21 files, 481 passed, exit 0.
+- NOT RUN: tsc, the build, the whole `npm test`, any other folder.
+- NOT LAID: no row of `kit/REQUESTS.md`; the texts of statuses 77 to 79 (not in my hand); the floor reader
+  6's two mails of 4:03 and 4:06 AM (no order of the lead's for them in my hand).
+- NEXT: the landing of T51 as a further child, on the lead's landing mail (addenda 037 and 038 MEASURED then).
+
 ## T51 HAND-IN 1c1d942e, and the landing of T50 written into PROGRESS (Dec 6, 2026, 3:46 AM MT)
 
 `src/data/MANIFEST.json` not moved by me. Both mailed 3:45 AM MT.
