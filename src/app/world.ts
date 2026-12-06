@@ -316,11 +316,15 @@ export class WorldBoot {
    * does not stand the level does not start". True: the level may begin, and its own `begin` loads nothing
    * again. False: the land is left; another asking asks the door anew, twice again.
    * A pack that does not stand because there is none is no refusal (R119 (c)): its pictures are owed.
+   * `beside`: what the press asks with the land and waits for before the ride begins (the layouts, the ride's
+   * pictures: src/app/game.ts `asksLand`). A land that stands is the press's until that has answered too, well
+   * or not, and the asking answers then: no picture painted meanwhile lets it go (`end`), so the ride's
+   * beginning finds it entered and loads nothing again (the lead's YES of Dec 6, 2026, 5:52 AM MT, finding
+   * (2); MEASURED 5:41 AM MT: a land that answered first was let go by the next picture and entered twice).
    */
-  async ask(level: string): Promise<boolean> {
+  async ask(level: string, beside?: Promise<unknown>): Promise<boolean> {
     const refused = (): boolean => (this.door.missing?.(level).length ?? 0) > 0;
-    this.asks += 1;
-    try {
+    const stood = async (): Promise<boolean> => {
       await this.enter(level);
       if (!refused()) return true;
       this.drop();
@@ -328,6 +332,12 @@ export class WorldBoot {
       if (!refused()) return true;
       this.drop();
       return false;
+    };
+    this.asks += 1;
+    try {
+      const stands = await stood();
+      if (stands && beside !== undefined) await beside.then(() => undefined, () => undefined);
+      return stands;
     } finally {
       this.asks -= 1;
     }

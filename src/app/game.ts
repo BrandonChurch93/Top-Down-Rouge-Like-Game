@@ -460,7 +460,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // the ride's rows go and a land's sheets are not on their way into the card together. Where the kit is
     // whole, as at every press after the first screens, the land is asked in the press's own step, as before.
     const whole = twoParts && kit.whole?.() === false ? (kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
-    const land = whole === null ? world.ask(level) : whole.then(() => world.ask(level));
+    // The land is the press's until the layouts and the ride's pictures have answered too (src/app/world.ts
+    // `ask`, `beside`): a land that answers first is not let go by the pictures painted meanwhile (`paint`:
+    // no ride stands) and is entered once (the lead's YES of Dec 6, 2026, 5:52 AM MT, finding (2)).
+    const beside = Promise.all([formed, pictured]);
+    const land = whole === null ? world.ask(level, beside) : whole.then(() => world.ask(level, beside));
     const asked = Promise.all([land, formed, pictured]).then(([stands, held]) => core.landAnswer(stands && held));
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
