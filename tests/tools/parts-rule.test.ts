@@ -27,7 +27,7 @@ import { MOUNT, PACK as RIDER_PACK, installRider } from '../../src/world/rider/i
 import RIG from '../../src/world/rider/rig.json';
 
 // The script is plain .mjs: its shapes are read here as they come.
-const { KINDS, REGISTER_FILE, PACKS_DIR, RULED, notRuled, stateCommand } = script as any;
+const { KINDS, REGISTER_FILE, PACKS_DIR, RULED, WAITS, notRuled, stateCommand, waiting } = script as any;
 
 const root = join(import.meta.dirname, '..', '..');
 type Part = { id: string; kind: string; state: string; gone?: true };
@@ -200,7 +200,9 @@ describe('the parts register and the one rule', () => {
       expect(s.parts).toBe(live.filter((p) => p.kind === 'icon' && p.id.startsWith(`${s.of}.`)).length);
     }
     const ruled = live.filter((p) => ruledKinds.has(p.kind) && !(p.kind === 'icon' && iconLine?.classes?.[p.id.slice(0, p.id.indexOf('.'))] === undefined)).length;
-    expect(ruled + silent.reduce((n, s) => n + s.parts, 0)).toBe(live.length);
+    // a kind that waits on Brandon is neither: it stands under its own heading (the next test)
+    const held = ((waiting?.(register) ?? []) as { parts: number }[]).reduce((n, w) => n + w.parts, 0);
+    expect(ruled + silent.reduce((n, s) => n + s.parts, 0) + held).toBe(live.length);
     // no part of a kind no rule holds is counted built
     const notRuledKinds = new Set(whole.map((s) => s.kind));
     expect(live.filter((p) => notRuledKinds.has(p.kind) && p.state === 'built').map((p) => `${p.kind}:${p.id}`)).toEqual([]);
@@ -208,5 +210,45 @@ describe('the parts register and the one rule', () => {
     const printed = execFileSync('node', ['pipeline/parts.mjs', '--count'], { cwd: root, encoding: 'utf8' });
     expect(printed).toContain('NOT RULED');
     for (const s of silent) expect(printed, `${s.kind}${s.of ? ` ${s.of}` : ''} ${s.parts}`).toContain(`${s.of ?? s.kind} ${s.parts}`);
+  });
+
+  // The lead's ruling of Dec 6, 2026, 4:23 AM MT, on the mapper's pick F: "F (sound cues and the film under a
+  // heading of their own, waiting on Brandon)". Neither is a kind a builder owes a rule for: the sound waits on
+  // his audio and his credits, the film on his word for its final render (the lead's mail to the builders of
+  // Dec 4, 2026, 10:32 PM MT, point 2). So the count says them apart from the kinds no rule holds yet.
+  it('the sound cues and the film stand under a heading of their own, waiting on Brandon: not ruled, not said "not ruled", none built', () => {
+    expect(Array.isArray(WAITS), 'pipeline/parts.mjs exports WAITS').toBe(true);
+    const waits = WAITS as { kind: string; on: string; what: string }[];
+    expect(waits.map((w) => w.kind).sort()).toEqual(['film', 'sound_cue']);
+    const on = new Set((KINDS as { kind: string; on: boolean }[]).filter((k) => k.on).map((k) => k.kind));
+    const ruledKinds = new Set((RULED as { kind: string }[]).map((r) => r.kind));
+    for (const w of waits) {
+      expect(on.has(w.kind), `${w.kind} is a kind of the register`).toBe(true);
+      expect(ruledKinds.has(w.kind), `${w.kind} waits and is ruled`).toBe(false);
+      expect(w.on).toBe('Brandon');
+      expect(w.what.length, `${w.kind} says what it waits on`).toBeGreaterThan(0);
+    }
+    // by number, each: the live lines of the kind
+    expect(typeof waiting, 'pipeline/parts.mjs exports waiting').toBe('function');
+    const held = waiting(register) as { kind: string; on: string; what: string; parts: number }[];
+    expect(held.map((h) => h.kind)).toEqual(waits.map((w) => w.kind));
+    for (const h of held) {
+      expect(h.parts).toBe(live.filter((p) => p.kind === h.kind).length);
+      expect(h.parts).toBeGreaterThan(0);
+    }
+    // the list of the kinds no rule holds yet names neither
+    const silent = (notRuled(register) as { kind: string }[]).map((s) => s.kind);
+    for (const w of waits) expect(silent, `${w.kind} is said not ruled`).not.toContain(w.kind);
+    // none is counted built: nothing of the game makes one yet
+    const kinds = new Set(waits.map((w) => w.kind));
+    expect(live.filter((p) => kinds.has(p.kind) && p.state === 'built').map((p) => `${p.kind}:${p.id}`)).toEqual([]);
+    // the printed head of the count: a line of its own, each kind with its number, and the line of the not ruled without them
+    const printed = execFileSync('node', ['pipeline/parts.mjs', '--count'], { cwd: root, encoding: 'utf8' }).split('\n');
+    const own = printed.filter((l) => l.includes('WAITS ON BRANDON'));
+    expect(own.length, 'one line WAITS ON BRANDON').toBe(1);
+    for (const h of held) expect(own[0], `${h.kind} ${h.parts}`).toContain(`${h.kind} ${h.parts}`);
+    const not = printed.filter((l) => l.includes('NOT RULED YET'));
+    expect(not.length).toBe(1);
+    for (const h of held) expect(not[0], `${h.kind} in the line of the not ruled`).not.toContain(`${h.kind} ${h.parts}`);
   });
 });
