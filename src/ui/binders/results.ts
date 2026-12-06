@@ -346,7 +346,7 @@ function layRing(elements: LayoutElement[], ring: Ring, file: Pick<LayoutFile, '
       // The rule and the row's own grounds keep what they kept to the row's top and foot, and to its sides.
       for (const [el, box] of r.was) {
         if (el === r.row || el === r.name || el === r.damage) continue;
-        el.box = [box[X]!, box[Y]!, box[X]! <= HAIR && box[W]! >= rowWas[W]! - HAIR ? box[W]! - less : box[W]!, box[H]! + grew];
+        el.box = [box[X]!, box[Y]!, !isRule(el) && rowWas[W]! - (box[X]! + box[W]!) <= box[X]! + HAIR ? box[W]! - less : box[W]!, box[H]! + grew];
       }
       r.row.box = [rowWas[X]!, top, wide, high];
       const next = rows[i + 1];
@@ -385,6 +385,59 @@ function layRing(elements: LayoutElement[], ring: Ring, file: Pick<LayoutFile, '
   holder.box = [holder.box[X]!, holder.box[Y]!, holder.box[W]!, foot];
 }
 
+/** The parts of the two boxes under the stats, by the composed files' own names of them: the gold's box, strip, lines and total; the damage's box and head. */
+const BOX_PARTS = [/^gold box /, /^strip GOLD$/, /^gold lines$/, /^total gold: /, /^damage box /, /^head Damage by weapon$/];
+
+/**
+ * The two boxes of a defeat inside a ring at the widths of a defeat outside one (the lead's ruling of Dec 6,
+ * 2026, 5:37 AM MT: "THE WIDER ROWS BY THE BINDER (the ring's two boxes take their left edge and width from the
+ * standard file of the same family and Text size)"; LR494 (2)(h): "At 100% nothing scrolls"). The ring's files
+ * were composed on a sample of dashes, their two boxes of one width; the form's file gives the gold box its
+ * least and the rows the rest (P2C-105 (a), the file's own proposal). In the ring's narrower rows a name asked
+ * a line more than the same weapons ask outside a ring, and the list scrolled at Text 100.
+ * Where a file of the ring composes no window about a part of its two boxes (so nothing of them may scroll as
+ * composed; above Text 100 the composer's windows are laid for the file's own widths and stay), and the form's
+ * file holds the same parts in the same places with no window either: every part takes the left edge and the
+ * width of the form's part, down to its last part, and keeps its top and its height; the list of the rows
+ * takes the form's left edge and width, and each row grows as wide: its name's box by what the row grew, its
+ * damage moved right by it, its grounds that span the row (the lit line, the hairline) as wide; the rule stays.
+ * The panel, the stats and the buttons stand as the ring's file has them (the file's proposal: "no loss may
+ * move a button"). A file whose parts do not stand as the form's stays as composed.
+ */
+function boxesOfTheForm(elements: LayoutElement[], rows: LayoutElement[], like: LayoutFile): void {
+  const [first, formFirst] = [rows[0], [...each(like.elements)].find(isRow)];
+  if (first === undefined || formFirst === undefined) return;
+  const [holder, formHolder] = [elements.find((el) => kids(el).includes(first)), like.elements.find((el) => kids(el).includes(formFirst))];
+  if (holder?.box === undefined || formHolder?.box === undefined || kids(holder).length !== kids(formHolder).length) return;
+  const pairs: [LayoutElement, LayoutElement][] = [];
+  for (const part of BOX_PARTS) {
+    const [mine, forms] = [elements.find((el) => part.test(el.name)), like.elements.find((el) => part.test(el.name))];
+    if (mine === undefined || forms === undefined) return;
+    pairs.push([mine, forms]);
+  }
+  const windowed = (all: LayoutElement[], parts: LayoutElement[]): boolean => panesOf(all).some((p) => parts.some((el) => p === el || holdsIt(kids(p), el) || holdsIt(kids(el), p)));
+  if (windowed(elements, [holder, ...pairs.map(([mine]) => mine)]) || windowed(like.elements, [formHolder, ...pairs.map(([, forms]) => forms)])) return;
+  const alike = (a: LayoutElement, b: LayoutElement): boolean => a.box !== undefined && b.box !== undefined && isAmount(a) === isAmount(b) && kids(a).length === kids(b).length && kids(a).every((k, i) => alike(k, kids(b)[i]!));
+  if (!pairs.every(([mine, forms]) => alike(mine, forms))) return;
+  const take = (a: LayoutElement, b: LayoutElement): void => {
+    a.box = [b.box![X]!, a.box![Y]!, b.box![W]!, a.box![H]!];
+    kids(a).forEach((k, i) => take(k, kids(b)[i]!));
+  };
+  for (const [mine, forms] of pairs) take(mine, forms);
+  const more = formHolder.box[W]! - holder.box[W]!;
+  holder.box = [formHolder.box[X]!, holder.box[Y]!, formHolder.box[W]!, holder.box[H]!];
+  for (const row of kids(holder)) {
+    if (row.box === undefined) continue;
+    const was = row.box[W]!;
+    row.box = [row.box[X]!, row.box[Y]!, was + more, row.box[H]!];
+    for (const k of kids(row)) {
+      if (k.box === undefined || isRule(k)) continue;
+      if (isDamage(k)) k.box = [k.box[X]! + more, k.box[Y]!, k.box[W]!, k.box[H]!];
+      else if (isName(k) || was - (k.box[X]! + k.box[W]!) <= k.box[X]! + HAIR) k.box = [k.box[X]!, k.box[Y]!, k.box[W]! + more, k.box[H]!];
+    }
+  }
+}
+
 function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>, like: LayoutFile | null): void {
   const end = state.run.end;
   if (end === null) return;
@@ -393,6 +446,12 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   setText(named(elements, 'stat LEVEL value'), count(end.runLevel));
   // Each stat's value has the room of its own words (roomForStat).
   for (const plate of each(elements)) for (const value of kids(plate)) if (/^stat .* value$/.test(value.name)) roomForStat(plate, value, file);
+  // Damage by weapon: the sample's rows are the places, the run's weapons fill them, the most damage first.
+  // A place is the row itself, which holds its parts: its plate (`damage row plate <name>`) is named alike and is
+  // no place of its own (counted as one, every second weapon was handed to a plate and never shown).
+  const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0);
+  // A file whose rows hold no picture and no damage a second (a defeat inside a ring) stands at the widths of its form (boxesOfTheForm).
+  if (like !== null && rowForm(like) !== null && rows.every((row) => !kids(row).some(isArt) && !kids(row).some(isRate))) boxesOfTheForm(elements, rows, like);
   const receipt = receiptOf(state);
   const lines = goldLines(state) ?? {};
   const gave = new Set<LayoutElement>();
@@ -410,10 +469,7 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   }
   const total = named(elements, 'total gold amount');
   if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
-  // Damage by weapon: the sample's rows are the places, the run's weapons fill them, the most damage first.
-  // A place is the row itself, which holds its parts: its plate (`damage row plate <name>`) is named alike and is
-  // no place of its own (counted as one, every second weapon was handed to a plate and never shown).
-  const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0);
+  // The run's weapons fill the rows, the most damage first.
   const dealt = Object.entries(state.stats.damageByWeapon).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   // A file whose rows hold no picture and no damage a second (a defeat inside a ring) takes them of the form.
   const ring = ringParts(rows, dealt.length, like);
