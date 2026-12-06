@@ -12,6 +12,64 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## T51 IN THE MAKING: THE PRESS-TAKEN SHEETS, THE BAKED EDGE, THE NAME OVER THE BAR, door.common(), THE WORD OF THE CLOSER CUT, THE BADGER AND THE FOX DRY (the lead's mails of 12:49, 12:54, 12:57, 1:04, 1:12, 1:56 and 2:03 AM MT, Dec 6; written 02:14 AM MT, clock read; 4401 working minutes since 12:53 AM Dec 3; df 1499 MB)
+
+Branch `agent/world-sheets-t51`, tip `1dbae34f049dd723d56fe5ca45f426feb5b28209`, over the T50 sha 0dd4339a. PUSHED, NOT HANDED IN: it does not yet sit over the main T50 lands as, no pack is written on it, and the whole `npm test` and `npm run build` are NOT RUN on any commit of it. The browser of every check: Chromium 156.0.8078.48 (`/opt/pplx-chromium/chrome`, software drawing, SwiftShader).
+
+### A FAULT OF MINE
+
+The mail to the apps builder on the door's word was stamped 12:57 AM without the clock read; it was sent at about 12:51 AM. Told to the lead and to him at 1:08 AM. The rule stands: the clock is read by command before every stamp.
+
+### What stands on the branch, a commit a row, each red first
+
+| Commit | What | MEASURED |
+| --- | --- | --- |
+| bbc990e6, 8fcb1e90 | The sheet of the mark after the press of RIDE, on the apps builder's d53d7c1d and then on the T50 trial's head (the build of 35453b95), each of the land's files held and let through one by one (`pipeline/art/dev/press-taken-sheet.mjs`, facts `pipeline/art/proof/press-taken-sheet-trial.json`) | four windows alike: 9 shares; about 7% at the press, 94% when the land's list comes (the largest step, 87%), each of the land's 10 sheets about 0.6%, to 99.4%; 11 land files held; 0 live controls; 0 faults. RULED 1:12 AM: the size of the steps is the apps builder's T51 row. |
+| 35453b95 (branch `agent/world-sheets-t50-late`, handed 1:05 AM) | T50's late row: `data-files="381"` on the trial's joined tree | the page's count on that build |
+| 8cc62dc2, 293bc20a | THE WORD OF THE BAKED EDGE: part.json `"edge": "baked"`; the packer carries it to `parts{}.edge`, refuses another word and a frame `edge-...` on such a part; `frameInfo(name).baked` | `tests/world/sheets/baked.test.ts` 7 passed (red: 5 failed of 7); mailed to the bodies builder 1:19 AM, who packs his proof on his own tree and commits no public/assets |
+| 78a31dc0, e1b0223a | THE NAME OVER THE BAR: `index.html` draws DUSK KNIGHT over the boot mark's bar by the outlines of the page's own type (`pipeline/art/boot-name.json`, made by `pipeline/art/dev/boot-name.py`), in the bar's gold (`bar.fill.gold` of the kit's register), one bar's height over the bar | `tests/page/boot-mark.test.ts` 10 passed (red: 2 failed of 10); the boot check 40 rows PASS at 1.5 MB/s; name over bar: wide 796x72.5 over 796x11; iPad 456x41.5 over 8; upright 331x30.1; sideways 303x27.6; the Title after 25.0 to 25.4 s, 381 files asked (39.68 to 39.83 MB). THE FIRST LOAD: index.html 3,173 to 15,263 B (6,214 gzipped): +12,090 B before any script. |
+| 2de068bf, 0513263f | `door.common()`: `install()` asks nothing of the net; `common()` asks for the shared pack once (true or false, never throws; a pack that did not come is named once and asked anew by the next call); a READ of `ready` asks, so every page that awaits it after install waits as before; `enter(level)` asks where no one has, waits and counts its files | `tests/world/sheets/coming.test.ts` 22 passed (red: 7 failed of 22); tsc 0; 138 files, 1916 passed, 0 failed, 18 skipped |
+| 1a8e15b1, eab90dfe, 326e7280, 1dbae34f | THE WORD OF THE CLOSER CUT: `"size": { ..., "closer": "field_zoom_start" }` of part.json on the one sum `cutOf()` (first built as a list of mine, `close.json`, which left by the lead's ruling of 2:03 AM) | `tests/world/sheets/close.test.ts` 5 passed (red: 5 failed of 5); `node pipeline/art/pack.mjs --check` whole, so no byte of a pack moved; tsc 0; 139 files, 1921 passed, 0 failed, 18 skipped |
+
+PICK, the name's gap (to be said in the hand-in): ONE bar's height between the name and the bar. The offer sheet showed three, a number I had typed; the data holds none; the apps builder's bar stands one bar's height under RIDE in all four windows (MEASURED). Undo: the one `margin-bottom` line of `#boot svg`.
+
+THE ONE THING THE APPS BUILDER MUST CHANGE for the Title not to wait for the shared pack (mailed 1:52 AM): `src/app/world.ts` copies `ready: door.ready` at boot, and a read of it asks. While that line stands the pack is asked at boot as today and nothing changes.
+
+### The Badger and the Fox, DRY (mailed 1:36 AM; the lead's line of 1:04 AM: pack both if the dry peak stays at or under 297 MB and the iPad's under 290)
+
+On the trial head b3531f06, land 1 packed in memory three times, 0 faults: the Badger 90 frames, one sheet 2048x1252, 10,256,384 B loaded, 1,906,206 B the file, on levels 3, 5, 7, 9; the Fox 108 frames, one sheet 2048x1488, 12,189,696 B loaded, 2,245,792 B, on levels 3, 6, 7. LA1.10 stays the heaviest at 143.5 MB; the peak does not move, 295.2 of 300; the iPad's played 255.7 of 290 (STATED: the ledger's sum); the land whole 190.9 to 213.4 MB. Both are packed in the T51 sha.
+
+### The closer cut, MEASURED on a scratch join (never pushed, thrown away)
+
+The trial head b3531f06 joined with eab90dfe, `npm run art` whole, `levels.mjs --write`, `picture-memory.mjs`; the Badger and the Fox packed; five parts at 131.38 px a L:
+
+| Part | More, loaded |
+| --- | --- |
+| the knight and his mount (common: one sheet 2048x1608 to 2048x1804; the base 72.3 to 73.9 MB) | +1.61 MB |
+| Boar Raider (group 565,248 to 950,272 B) | +0.39 MB |
+| Gargoyle Hound (679,936 to 1,114,112 B) | +0.43 MB |
+| land 1's props | +0.20 MB |
+
+The ledger's peak 297.8 MB of 300 (room 2.2); LA1.10 144.5 MB; the iPad's played 256.7 of 290. On that tree: 8 files, 73 passed, among them the floors builder's `tests/world/floors/props.test.ts` and `stand.test.ts` and `tests/doorways/picture-memory.test.ts`. By steps: the Badger and the Fox alone 295.2; with the knight and the mount 296.8; with the props 297.0; with the Boar Raider and the Hound 297.8.
+
+RULED 2:03 AM: the knight and the mount (the knight painter writes the word), land 1's props (the floors builder); the Boar Raider and the Gargoyle Hound the round after the baked-edge proof; "the packs checker's tool on the built tree is the measure".
+
+THE WORD ON EVERY REGULAR DOES NOT FIT, STATED by the packer's sum (the group bytes of the trial's la1 pack times 7/9): land 1's 13 regular groups hold 24.66 MB (Rammer 2.26, Battlement Gargoyle 10.32, Boar Raider 0.57, Crossbowman 1.04 and tougher 0.97, Camp Looter 0.88, Crow Swarm 0.41, Hound 0.68, Ogre-Knight 3.03, Rookery 0.81, Sapper 0.61, Herald 1.60 and tougher 1.48); +19.2 MB whole; on LA1.10, 11 of them, 13.30 MB, +10.35 MB: near 307 of 300.
+
+### One frame more in the common pack (the effects painter's question of 1:56 AM, answered 2:03 AM)
+
+`fx-trail/front`: about 148 x 116 px after the cut, 0.07 MB; the common sheet grows by rows, so at most about 1.0 MB more if it finds no gap (STATED, not packed). I measure it when his part names it in a sha.
+
+### The disk
+
+df fell to 942 MB at 12:55 AM (a `dist` of a build beside the trial's tree); told to the lead, his answer "go on". Since then every `dist` is removed after its check; df 1499 MB at 2:14 AM.
+
+### NOT DONE
+
+- T51 over the landed main: the merge, ONE pack (the Badger, the Fox, and the word where its owners have written it), `levels.mjs`, `picture-memory.mjs`, the boot count typed anew, the whole run alone and niced, the build.
+- The Title's wait before and after on the held line in the four windows: it needs the apps builder's sha with the kit in two parts and his call of `door.common?.()`.
+- The bodies builder's baked-edge proof packed over his sha.
+
 ## BEFORE THE TITLE: WHAT IS ASKED AND BY WHAT, MY PICK FOR T51, AND THE GAME'S NAME OVER THE BAR AS AN OFFER (the lead's mails of 9:14 PM Dec 5 row (2) and 12:32 AM Dec 6 MT; written 12:42 AM, Dec 6 MT, clock read; 4309 working minutes since 12:53 AM Dec 3; df 1458 MB)
 
 NOTHING OF THE GAME IS BUILT HERE. One commit on `agent/world-sheets-t51`, 403669be0ec8055325dcf035c3ac457798ffaf81 (over the T50 sha 0dd4339a; NOT a rev, no whole run rode on it): the offer sheet, its facts and its maker under `pipeline/art/`. RAN on it: `npx vitest run tests/data/assets-rows.test.ts tests/page tests/doorways/rights.test.ts tests/world/sheets`: 19 files, 185 passed, 0 failed. NOT RUN: the whole `npm test`, tsc, any check on a held line (the probe below has no line limit).
