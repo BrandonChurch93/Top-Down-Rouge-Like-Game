@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "83357c64caff06529552a39366f66abfae2c35befc837d9b055da9337921b4d5"
+    "assets-src/ui-kit/kit.json": "6e3097eb016bf0389481a2c6ece2d7000dd979b5fd98f70328cb5eb53700c763"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -265,8 +265,8 @@
     },
     {
       "file": "kit/art.defeat.knight.png",
-      "bytes": 129454,
-      "sha256": "ceff4c52973b2fb25d182815e8b2b7b3bbf90a1939c28d7d00c3074857e50a92",
+      "bytes": 79582,
+      "sha256": "303c931336e3f97be492bb1bf7336c88dbbfb2eaa4a7e6735068dccaaf715205",
       "hold": "over"
     },
     {
@@ -1457,8 +1457,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 285704,
-      "sha256": "894dbc2a723ef5e2450fc5ef166a09a2e526402137eb25e2bf13b7b44712d606"
+      "bytes": 286921,
+      "sha256": "01a6061620ef0755a59730d714c951ed15a26ca375f083b2dbb92dc846e20913"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1737,7 +1737,7 @@
       "x": 0,
       "y": 0,
       "w": 410,
-      "h": 141,
+      "h": 153,
       "from": [
         "assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png"
       ]
