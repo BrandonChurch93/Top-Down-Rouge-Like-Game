@@ -158,7 +158,7 @@ def main():
             if nearest is None:
                 raise SystemExit("sweep look sheet: no hand-set still of the tell differs from the floor's along any line from the apex")
             measures.append(f"MEASURED on the stills: THE POCKET STAYS BARE. In the {len(TELL) + len(STEPS)} hand-set stills of the tell, read along 21 lines from the apex across the fan's angle and a little beside it ({read} lines read), "
-                            f"the nearest px the mark changed lies {nearest:.1f} px from the apex; the card's hole is {hole * reach_px:.1f} px from it there ({px:.1f} px to one L), so the paint begins {hole * reach_px - nearest:.1f} px inside the hole's own line: the rim's breadth, no fill.")
+                            f"the nearest px the mark changed lies {nearest:.1f} px from the apex; the card's hole is {hole * reach_px:.1f} px from it there ({px:.1f} px to one L), so the paint begins {hole * reach_px - nearest:.1f} px inside the hole's own line: the rim's two lines stand there (that no fill lies nearer the apex than the hole's pale line is the law of tests/world/marks/sweep.test.ts, not read here).")
         grid.append(("HAND-SET: the tell, the swept edge with its fill", cells))
         if a.also:
             more = json.load(open(os.path.join(a.also, "FACTS.json")))
