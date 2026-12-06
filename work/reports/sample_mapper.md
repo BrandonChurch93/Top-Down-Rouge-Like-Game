@@ -6,6 +6,35 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## UPDATE 29 of kit/PROGRESS.md laid as the lead's scribe, handed in (Dec 5, 2026, 5:49 PM MT)
+
+`src/data/MANIFEST.json` not moved by me. Not land-rules work: the lead's order of 5:13 PM MT (with his word
+of 5:16 PM MT) lent his pen for `kit/PROGRESS.md`, `kit/REQUESTS.md` and `work/lead/` only, as ONE commit on a
+branch of its own. `agent/lead-u29` = cdc5e3d75e67cb59e1a225edf859cd14f663c0fb, one parent, the trial head of
+T49 06dea629de9dc0b458430ffc3a456b318d511d94; pushed plain, read back by ls-remote (MEASURED). Identity
+Brandon Church, the trailer once (MEASURED). Mailed 5:49 PM MT.
+
+- PATHS, 21 (2 M + 19 A; nothing outside the three places, MEASURED by git diff): kit/PROGRESS.md,
+  kit/REQUESTS.md, work/lead/ledger-dec5-b.txt, -c.txt, -d.txt (86, 82 and 88 blocks, 12:51 AM to 5:09 PM;
+  the three bodies joined are byte-equal to the 256 blocks of the archive), work/lead/statuses-dec5/
+  status-53.md to status-68.md (byte-equal to the archive). work/lead/ledger-dec5.txt not touched.
+- WHAT PROGRESS HOLDS: Status (T45 to T48 landed, main c2535c66; T49 on trial and NOT landed); the pictures
+  of the statuses 53 to 68 (65 bullets; those of 53 to 58 named from the Attached lines, sha256 UNKNOWN);
+  Decisions 282 to 284 as the lead's draft has them, 285 (180 letters, (a) to (fx)), 286 (23 fault lines and
+  one line of five slips), 287 (the rounds); Notes from Brandon (his two messages byte-equal to the archive);
+  Open items 179; For Brandon to decide (one open decision, the forward weapons, the lead's pick YES);
+  Running jobs, Push log, Session log.
+- REQUESTS: rows R134 to R169 (36). PICKS said in the mail: R135 laid as a line that says the number is not
+  used; the marks' six asks as five rows; six lines left out as not owed or not yet given by the ledger;
+  rows whose own words the ledger does not give say UNKNOWN.
+- TESTS (MEASURED, with the two new files in place and then restored; vitest's default time limit):
+  tests/tools/status.test.ts, review.test.ts, gate2.test.ts, gate.test.ts, keep.test.ts: 5 files, 173 passed.
+  NOT RUN: the whole npm test, tsc, npm run build, any ride. No test reads kit/REQUESTS.md as a file.
+- STATED, not held by a test: each sentence of the new blocks was read against the ledger or a status by my
+  own check script, not by a second reader. The ancestry of the shas the blocks cite is MEASURED by git.
+- The scripts (up29.py with asserts on the three base blobs, lay_u29.sh) are under /tmp/u29 on my machine,
+  not in the commit. Next: O1506, then O1509.
+
 ## LANDRULES rev 29, handed in for T49: Fae Glamour asks the contract's shapeHits which weapon shape hits (Dec 5, 2026, 2:52 PM MT)
 
 `src/data/MANIFEST.json` not moved by me. ONE sha, pushed: agent/land-rules-door
