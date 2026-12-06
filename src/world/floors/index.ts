@@ -4,7 +4,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingWord } from '../../data/settings';
 import { ANY, paint, register, unregister } from '../index';
-import { PACK, TILE_L, UNDER, deckOf, floor, type Deck } from './layout';
+import { PACK, TILE_L, UNDER, deckOf, feetOf, floor, type Deck, type Foot } from './layout';
 import { paintRaisedSolids } from './raised';
 import { paintRingWalls } from './ring-wall';
 import { paintSolids } from './solids';
@@ -30,6 +30,11 @@ function deckOfGround(item: WorldItem): Deck | undefined {
   return deckOf((item as WorldItem & { readonly bounds?: Parameters<typeof deckOf>[0] }).bounds);
 }
 
+/** The feet of a Courtyard's pillars about which the paving keeps off (layout.ts, feetOf), told as the deck is: by the legal ground the ground's item carries. */
+function feetOfGround(item: WorldItem): readonly Foot[] | undefined {
+  return feetOf((item as WorldItem & { readonly bounds?: Parameters<typeof feetOf>[0] }).bounds);
+}
+
 /** The field: one box in the base's mean colour, the base laid plainly side by side in its one layer, then the land's decals. */
 export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   const w = item.x2;
@@ -40,7 +45,8 @@ export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): voi
   // then the word the data starts with.
   const quality = sink.quality ?? settingWord('graphics_quality');
   // A Bridge's deck (look.ts, DECK): told by the legal ground the item carries, where the scene hands it one.
-  for (const p of floor(item.x, item.y, w, h, quality, deckOfGround(item))) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
+  // A Courtyard's pillars (look.ts, offFeet): told the same way; no loose paving by a pillar's foot.
+  for (const p of floor(item.x, item.y, w, h, quality, deckOfGround(item), feetOfGround(item))) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
 };
 
 /**

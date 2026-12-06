@@ -11,6 +11,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
@@ -18,6 +19,8 @@ import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, 
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
+import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
+import { sweepAsk, sweepFront, sweepPart, sweepStrike, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
 import { trail } from './trail';
 import { wallsOf } from './wall-cut';
@@ -245,8 +248,11 @@ function formOf(it: WorldItem, card: Card): Form {
  * `shade`: the falling block's shadow (shadeOf), laid on the wash and under the front and the edges.
  * `wayA`: a lane's tell wears travelling chevrons in place of the band, asked so (wayAOf; chevrons.ts).
  * `track`: a Bolt line's tell wears its track in place of the band, asked so (trackOf; track.ts).
+ * `sweep`: a cone's tell wears a swept edge in place of the crescent, and its strike the fill of the part
+ * its blade has crossed, asked so (sweepOf; sweep.ts).
+ * `teeth`: a lane's tell wears teeth over its fill, asked so (teethOf; teeth.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -257,7 +263,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
   // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
   if (shade) blockShade(card, shade, sink);
-  front(card, p, live, sink, n, w, under, wayA, track);
+  front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
@@ -671,12 +677,23 @@ function middleOf(discs: readonly Disc[]): { x: number; y: number } {
 }
 
 /**
- * Whether an item is a striped patch: a whole round mark in its strike that carries the word of lingering
- * ground (numbers.ts, PATCH.word). Its tell is the mark's own (card M3, ENEMIES-bosses.md l.336: "four
+ * Whether an item is a striped patch: a whole round mark in its strike that carries a word of lingering
+ * ground (numbers.ts, PATCH.word, or a word of its family: patchWord below). Its tell is the mark's own (card M3, ENEMIES-bosses.md l.336: "four
  * Landing rings (FX6-7, way B)"), and a ring, a cone and a lane are never one.
  */
 function patchOf(it: WorldItem, card: Card): card is Extract<Card, { kind: 'round' }> {
-  return it.mark === PATCH.word && it.form === 'live' && card.kind === 'round' && !(card.hole > 0);
+  return patchWord(it.mark) && it.form === 'live' && card.kind === 'round' && !(card.hole > 0);
+}
+
+/**
+ * Whether a mark's word is of the patch's FAMILY (src/sim/contract/marks.ts, markFamilyOf: the word before
+ * its first point): `patch`, and from T52 `patch.cross`, the Elder Briar Witch's Hex-Cross Root Glyph (the
+ * lead's ruling of Dec 6, 2026, 7:41 AM MT, as the contract builder mailed it at 7:43 AM MT). No pointed
+ * word is asked by name: until the glyph's own X is painted it is laid as a patch, and a word a later round
+ * lays in the family is a patch from its first tick. A mark that is no word is none (it never throws).
+ */
+export function patchWord(mark: unknown): boolean {
+  return typeof mark === 'string' && markFamilyOf(mark) === PATCH.word;
 }
 
 /** The word that asks a Bolt line's track by name, whatever the lever says (numbers.ts, TRACK). */
@@ -730,6 +747,34 @@ function wayAOf(it: WorldItem, card: Card): WayA | null {
 }
 
 /**
+ * How an item wears a swept edge (sweep.ts), or null where it wears none: it is a cone and carries the word
+ * of one (numbers.ts, SWEEP), in its tell, or in its strike with the part its blade has crossed handed beside
+ * the whole fan. Whether the cone has no hole is the front's to say.
+ */
+function sweepOf(it: WorldItem, card: Card): Sweep | null {
+  if (card.kind !== 'wedge' || it.mark === undefined) return null;
+  const ask = sweepAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
+  if (ask === null) return null;
+  if (it.form !== 'live') return { ask, part: null };
+  // The strike: only where the part the blade has crossed is handed beside the whole fan (sweep.ts, sweepStrike).
+  const part = sweepPart(it);
+  return part === null ? null : { ask, part };
+}
+
+/**
+ * How an item's tell wears a lane's teeth (teeth.ts), or null where it wears none: it is a lane, in its tell,
+ * and carries the word of them (numbers.ts, TEETH). The strike of such a lane is the whole footprint filled,
+ * as every lane's.
+ */
+function teethOf(it: WorldItem, card: Card): TeethAsk | null {
+  if (it.form === 'live' || card.kind !== 'lane') return null;
+  return teethAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
+}
+
+/** A cone's swept edge as asked, and in its strike the part its blade has crossed. */
+export interface Sweep { readonly ask: SweepAsk; readonly part: SweepPart | null }
+
+/**
  * The share of a live mark's time that is spent (src/contracts/world.ts, WorldItem.liveAt: "the share of its
  * live time that is spent is that over `endAt - liveAt`"). PICK (no line says what a patch wears where its
  * item or its sink says no clock): 0, the arc whole, so a patch never tells less time than is left.
@@ -741,7 +786,7 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   const pale = layer(sink, n.palette.bright, 1);
@@ -756,6 +801,9 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     if (track && !live && laneTrack(card, p, layer(sink, n.palette.bright, trackGhost()), dark, pale, trackSurroundL())) return;
     laneFront(card, p, live, core, dark, pale, w, under);
     if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
+    // The teeth (teeth.ts): over the fill and its head, under the two edge lines; where the lane can hold
+    // none it wears the fill alone.
+    if (teeth && !live) laneTeeth(card, p, dark, pale, under, card.r + n.outsetL - w.dark, w.surround, w.pale + w.surround, teeth, { sink, dark: n.edge, pale: n.palette.bright });
     return;
   }
   const build = card.kind === 'wedge' ? wedgeBuild(card, under) : 'round';
@@ -763,6 +811,9 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     // A Cone: one thin arc about the apex, short of the card's angle at each side, on its way to a stopping
     // place short of the far rim (GAME-PLAN-settings.md l.135).
     const stop = card.r + n.outsetL - n.coneInsetL;
+    // A swept edge (sweep.ts): the edge crosses the cone from the side the blade enters at; where the cone
+    // cannot hold it, the crescent as every cone without the word wears it.
+    if (sweep && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, (strength) => ({ dark: layer(sink, n.edge, strength), pale: layer(sink, n.palette.bright, strength) })))) return;
     const r = coneShare(p) * stop;
     const half = card.half - n.coneSideRad;
     if (half <= 0) return;
@@ -1002,7 +1053,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const about = cast ? middleOf(cast.discs) : null;
   const paint = (into: WorldSink): void => {
     if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card));
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {

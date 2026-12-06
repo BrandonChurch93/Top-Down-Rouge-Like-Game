@@ -1,0 +1,260 @@
+{
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Cinder Hatchets A as mailed beside the head 1.3 times as large and the fan born at the saddle, laid by script, computer at the closer view - main 06f459f6 - 2542x3945.png",
+   "bytes": 1050175
+  },
+  {
+   "sheet": "Dusk Knight - Cinder Hatchets A as mailed beside the head 1.3 times as large and the fan born at the saddle, laid by script, upright phone at the closer view - main 06f459f6 - 2542x4359.png",
+   "bytes": 1039381
+  }
+ ],
+ "main": "06f459f6",
+ "takenOutPx": 147.78143057542832,
+ "lengthPx": 557.3230660936258,
+ "circlePx": [
+  [
+   271.0,
+   187.0
+  ],
+  205.32048119951403
+ ],
+ "measures": [
+  {
+   "boxPx": [
+    44,
+    43
+   ],
+   "paintPx": 614,
+   "farthestPx": 27.4,
+   "offPx": [
+    -0.06,
+    -0.5
+   ],
+   "window": "wide",
+   "column": "A",
+   "hitRadiusPx": 26.6,
+   "headBoxPx": [
+    25,
+    27
+   ],
+   "headPaintPx": 367,
+   "largestPx": [
+    81.2,
+    78.5
+   ]
+  },
+  {
+   "boxPx": [
+    46,
+    40
+   ],
+   "paintPx": 824,
+   "farthestPx": 25.6,
+   "offPx": [
+    -0.13,
+    -0.23
+   ],
+   "window": "wide",
+   "column": "N",
+   "hitRadiusPx": 26.6,
+   "headBoxPx": [
+    33,
+    34
+   ],
+   "headPaintPx": 585,
+   "largestPx": [
+    105.5,
+    102.1
+   ]
+  },
+  {
+   "window": "wide",
+   "headTimesByBox": 1.29,
+   "headTimesByPaint": 1.263
+  },
+  {
+   "window": "wide",
+   "birthAskedPx": [
+    974.7,
+    510.0
+   ],
+   "birthOffPx": [
+    -0.2,
+    0.11
+   ],
+   "riderPx": [
+    963.6,
+    587.9
+   ],
+   "seatAboveTheGroundPx": 77.9,
+   "easeTicks": 6.0
+  },
+  {
+   "window": "wide",
+   "column": "A",
+   "tick": 0,
+   "movedPx": 2844
+  },
+  {
+   "window": "wide",
+   "column": "N",
+   "tick": 0,
+   "movedPx": 2196
+  },
+  {
+   "window": "wide",
+   "column": "A",
+   "tick": 2,
+   "movedPx": 3558
+  },
+  {
+   "window": "wide",
+   "column": "N",
+   "tick": 2,
+   "movedPx": 5041
+  },
+  {
+   "window": "wide",
+   "column": "A",
+   "tick": 4,
+   "movedPx": 4284
+  },
+  {
+   "window": "wide",
+   "column": "N",
+   "tick": 4,
+   "movedPx": 5039
+  },
+  {
+   "window": "wide",
+   "column": "A",
+   "tick": 6,
+   "movedPx": 5070
+  },
+  {
+   "window": "wide",
+   "column": "N",
+   "tick": 6,
+   "movedPx": 5287
+  },
+  {
+   "boxPx": [
+    53,
+    51
+   ],
+   "paintPx": 856,
+   "farthestPx": 32.5,
+   "offPx": [
+    0.1,
+    -0.47
+   ],
+   "window": "phoneUpright",
+   "column": "A",
+   "hitRadiusPx": 32.1,
+   "headBoxPx": [
+    31,
+    32
+   ],
+   "headPaintPx": 514,
+   "largestPx": [
+    97.9,
+    94.7
+   ]
+  },
+  {
+   "boxPx": [
+    56,
+    49
+   ],
+   "paintPx": 1204,
+   "farthestPx": 31.5,
+   "offPx": [
+    -0.48,
+    0.45
+   ],
+   "window": "phoneUpright",
+   "column": "N",
+   "hitRadiusPx": 32.1,
+   "headBoxPx": [
+    40,
+    42
+   ],
+   "headPaintPx": 855,
+   "largestPx": [
+    127.2,
+    123.1
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "headTimesByBox": 1.301,
+   "headTimesByPaint": 1.29
+  },
+  {
+   "window": "phoneUpright",
+   "birthAskedPx": [
+    607.2,
+    1113.1
+   ],
+   "birthOffPx": [
+    0.17,
+    0.14
+   ],
+   "riderPx": [
+    593.9,
+    1207.0
+   ],
+   "seatAboveTheGroundPx": 93.9,
+   "easeTicks": 6.0
+  },
+  {
+   "window": "phoneUpright",
+   "column": "A",
+   "tick": 0,
+   "movedPx": 4024
+  },
+  {
+   "window": "phoneUpright",
+   "column": "N",
+   "tick": 0,
+   "movedPx": 3178
+  },
+  {
+   "window": "phoneUpright",
+   "column": "A",
+   "tick": 2,
+   "movedPx": 5079
+  },
+  {
+   "window": "phoneUpright",
+   "column": "N",
+   "tick": 2,
+   "movedPx": 7271
+  },
+  {
+   "window": "phoneUpright",
+   "column": "A",
+   "tick": 4,
+   "movedPx": 6174
+  },
+  {
+   "window": "phoneUpright",
+   "column": "N",
+   "tick": 4,
+   "movedPx": 7260
+  },
+  {
+   "window": "phoneUpright",
+   "column": "A",
+   "tick": 6,
+   "movedPx": 7271
+  },
+  {
+   "window": "phoneUpright",
+   "column": "N",
+   "tick": 6,
+   "movedPx": 7581
+  }
+ ]
+}

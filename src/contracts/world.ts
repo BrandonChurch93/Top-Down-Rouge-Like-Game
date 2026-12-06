@@ -109,7 +109,8 @@ export interface WorldItem {
   readonly size: number;
   /**
    * The inner radius of a ring or a sector; the half length of the rider's mount; half the length of a
-   * hazard's square lane (see `mark`).
+   * hazard's square lane (see `mark`). On a ring of the look `stoneBounce` (see `look`) and on a flown circle
+   * (see `shape`) it says whether `angle` tells a way, and is read before it.
    */
   readonly size2: number;
   /**
@@ -143,6 +144,14 @@ export interface WorldItem {
    * namedElite), `x`, `y` his shown place in the same picture, `size` his radius, `angle` the way he goes,
    * `facing` his, `t` the share of his going that is spent (0 at the tick he was taken off, towards 1 at the
    * warning's end), `flags` 0. The scene lays nothing of the cue over a painted body.
+   * ring, the look `stoneBounce` (T52; the effects' painter's line (A) of Dec 6, 2026, 3:04 AM MT, by the
+   * lead's ruling of 3:02 AM MT): the mark of a stone that bounced, an item of its own laid at the `pos` of
+   * a `weaponFired` of the weapon `rune_stones` whose beat is `bounce` (src/sim/contract/events.ts), `x`,
+   * `y` that place, listed for the scene's life of a spark from that tick: `stateSince` the bounce's tick.
+   * `angle` the stone's NEW way, in radians as atan2(dy, dx) on the state's ground (0 to the right, a
+   * quarter turn down the screen), where the scene can reckon it: `size2` 1 where `angle` is told, `size2`
+   * 0 and `angle` 0 where it is not. So a painter reads `size2` before `angle`: a way straight to the
+   * right and no way told read the same in `angle`.
    */
   readonly look: string;
   /**
@@ -356,6 +365,11 @@ export interface WorldItem {
    * `size2`. capsule: `x`, `y` and `x2`, `y2` its two ends, `size` = r. box: `x`, `y` its middle, `x2`, `y2`
    * the middle of one short side (the middle plus its half length), `size` its half width, `angle` the way
    * of its long side.
+   * A flown circle, one whose rules' shape says `flight` (WeaponShape.flight of src/sim/contract/types.ts;
+   * T52, the effects' painter's line (B) of Dec 6, 2026, 3:04 AM MT, by the lead's ruling of 3:02 AM MT):
+   * `angle` the way of its last move, in radians as atan2(dy, dx) on the state's ground, and `size2` that
+   * step's length in L; `size2` 0: not told, and `angle` is then 0, so a painter reads `size2` before
+   * `angle`. A circle of no flight carries 0 in both, as before the words.
    * `t` = (now less `from`) over (`until` less `from`), 0 to 1, between two ticks; `state` its phase (tell,
    * armed, live); `stateSince` = `from` and `until` = `until`, the rules' ticks.
    * `facing`: the sense of a sector's sweep, 1 = clockwise as the player sees it, -1 = against the clock
@@ -431,8 +445,28 @@ export interface WorldItem {
    * burning down while `t` runs through its third (1/3 of the tell each: bombardier.barrel.tell_s over
    * three), wherever on the rim the painter sets them. No second item; nothing of the barrel's own picture
    * is in it.
+   * `sweep` and `sweep.against` (T52; the lead's ruling of Dec 6, 2026, 3:15 AM MT and his word of 3:29 AM
+   * MT; the marks' painter's lines of 3:24 and 3:48 AM MT): a word the MAKER of a hazard writes on a cone
+   * whose tell a bright edge crosses, with the state's growing angle (`sweep`) or against it
+   * (`sweep.against`); the scene writes it on no hazard of its own choosing. The item is the printed fan's
+   * own, whole, in the tell and in the strike (Hazard.mark.shape, a sector: `x`, `y` its apex, `size` the
+   * outer radius, `size2` the inner, `angle` its middle, `arc` its half angle), `t` the share of the tell
+   * that is spent, 1 from the strike on; what of the fan hurts on a live tick: see `part`.
    */
   readonly mark?: string | undefined;
+  /**
+   * kind hazard, on a LIVE item whose printed mark is `sweep` or `sweep.against` (see `mark`; T52, the marks'
+   * painter's line of Dec 6, 2026, 3:48 AM MT): the part of the fan the blade has already crossed in the
+   * strike, which is what hurts on this tick: `angle` its middle and `arc` its half angle, in radians as
+   * atan2 on the state's ground, about the item's own apex. The scene copies them from the hazard's shape
+   * that hurts as the rules hold it on that tick (Hazard.shape of src/sim/contract/types.ts, a sector: its
+   * `dir` and its `halfAngle`), while the item's places and sizes stay the printed fan's. Nothing is
+   * reckoned from ticks and nothing is laid between two ticks: the part shown is the part that hurts.
+   * Absent in the tell, on a hazard of any other mark and on every other kind; where it is absent on a live
+   * item of the two words a painter lays the strike as before the word. The object is the scene's own, used
+   * again at the next picture: read it, do not keep it.
+   */
+  readonly part?: { readonly angle: number; readonly arc: number } | undefined;
   /**
    * kind hazard, on a mark whose shape is a circle, a ring or a sector and whose hazard carries the walls'
    * clip (src/sim/contract/types.ts, Hazard.clip; src/sim/contract/clip.ts): what the walls leave of the mark,
@@ -890,6 +924,13 @@ export interface LaidBox {
 /**
  * Lays the parts of one thing. The same shape as a row of the scene's draw table: a function, and a bare
  * function is a painter as before.
+ * OUTSIDE THE DRAW (T52; the scene's builder's words of Dec 6, 2026, 5:14 AM MT): A painter may be asked
+ * OUTSIDE the draw, into a sink that keeps nothing and only measures what is laid (the scene's,
+ * src/scenes/level/measure.ts): with an item that is no body of the state (an id the state does not hold,
+ * or a body's own item moved), and at a moment that is not the picture's (whole steps before and after it,
+ * within the body's act). So a painter keeps no memory between askings and reads nothing but its item and
+ * its sink; an asking need not be of a body that stands. Such a sink has no `shapeOf` and no `laidBox`, and
+ * may leave `cutFoot` unread.
  */
 export interface WorldPainter {
   (item: WorldItem, sink: WorldSink): void;

@@ -10,7 +10,7 @@ import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { shapeBox } from '../../contract/index';
-import type { AnyShape, BoxShape, DamageClass, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
+import type { AnyShape, BoxShape, DamageClass, DangerMarkKind, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
 import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
 import { eliteLaneChevrons } from './way';
@@ -290,6 +290,15 @@ export interface Patch {
   of: string;
   /** The land's rule it is, whose warning it sounds (SOUND.md, A055); false for a thing of the elite's own. */
   rule: boolean;
+  /**
+   * The word its footprint prints (Hazard.mark.kind; the contract's types.ts, DANGER_MARK_KINDS): 'patch', a
+   * disc, or 'patch.cross' for the one patch the plan lays as a crossed X (l.143, the Hex-Cross Root Glyph:
+   * "distinct crossed-X neutral broken thorn-amber root glyph, visually distinct from regular circular LA2
+   * `Briar Snags`"; the contract's T52: "Its MAKER writes it in place of 'patch', on the Hex-Cross Root Glyph
+   * alone"; the lead's yes of Dec 6, 2026, 7:41 AM MT). The word says the footprint's form and nothing else of
+   * the patch: its circle, its times, its cap and what it does are the same under either word.
+   */
+  word: Extract<DangerMarkKind, 'patch' | 'patch.cross'>;
   /**
    * Where and when it is attempted: 'stop', at the body's feet once the card's last strike is done (l.111,
    * "at the final completed lunge stop"); 'cross', where the two shots of the card's first cast cross, as
@@ -612,8 +621,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
    * A slow patch by its card's own names: `k` is the word the card's keys begin with ('snag', 'glyph') and
    * `size` the key of its width. Both cards name the one setting of its slow (l.111, l.143).
    */
-  const patchOf = (h: string, k: string, size: string, beat: Patch['beat'], of: string, rule: boolean, at: Patch['at']): Patch => ({
-    beat, of, rule, at, r: eliteNumber(h, size) / 2, tell: ticks(eliteNumber(h, `${k}Tell_s`)), live: ticks(eliteNumber(h, `${k}Live_s`)),
+  const patchOf = (h: string, k: string, size: string, beat: Patch['beat'], of: string, rule: boolean, at: Patch['at'], word: Patch['word']): Patch => ({
+    beat, of, rule, word, at, r: eliteNumber(h, size) / 2, tell: ticks(eliteNumber(h, `${k}Tell_s`)), live: ticks(eliteNumber(h, `${k}Live_s`)),
     rest: ticks(eliteNumber(h, `${k}SiteRest_s`)), cap: eliteNumber(h, `${k}Cap`), capLater: eliteNumber(h, `${k}CapLater`), laterFrom: eliteNumber(h, `${k}CapLaterFromLevel`),
     toSolid: eliteNumber(h, `${k}ToSolid_L`), toDamage: eliteNumber(h, `${k}ToDamage_L`), share: 'BriarSpeedShare',
   });
@@ -808,7 +817,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: h, line: 106, form: 'rush', forms: 'rush x3, linked + Briar Snag', rest: ticks(n('pivot_s')), ...(t ? { trim: t.name } : {}),
       waits: ['the snag\'s fade (ENEMIES-behaviours.md l.543): the scene\'s, a hazard holds no phase after live'],
       // "Attempts one exact LA2 Briar Snags warned neutral amber root patch" (l.111): the land's rule, by its name.
-      patch: patchOf(h, 'snag', 'snagDiameter_L', 'snag', 'Briar Snags', true, 'stop'),
+      patch: patchOf(h, 'snag', 'snagDiameter_L', 'snag', 'Briar Snags', true, 'stop', 'patch'),
       acts: [rushAct(h, 'tell_s'), rushAct(h, 'tell2_s'), rushAct(h, 'tell3_s'), ...fourth],
       when: (look) => (inRange(h, look) ? look.lock() : null),
       again: (look) => (look.d <= n('again_L') ? look.lock() : null),
@@ -853,7 +862,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // PICK (l.143 "distinct crossed-X ... root glyph ... 0.90 L across" gives one size and no width of an
       // arm; ENEMIES-behaviours.md l.542 "acts when the rider's ground pivot is inside the painted shape"): the
       // glyph slows inside the circle 0.90 L across that holds its X. To undo: the shape in play.ts `seedPatch`.
-      patch: patchOf(h, 'glyph', 'glyphAcross_L', 'glyph', 'Hex-Cross Root Glyph', false, 'cross'),
+      // Its footprint's word is the crossed patch's (l.143 "distinct crossed-X ... visually distinct from regular
+      // circular LA2 `Briar Snags`"; the contract's T52 word, `Patch.word` above): the circle it slows in stays.
+      patch: patchOf(h, 'glyph', 'glyphAcross_L', 'glyph', 'Hex-Cross Root Glyph', false, 'cross', 'patch.cross'),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: wand(side, n('side_L')) })),
