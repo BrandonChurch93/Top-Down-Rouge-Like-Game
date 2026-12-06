@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "a0fa0532419fb2759a93ebbc584f5fbdfcc9c9759d2bc4a8b1041a31a636b841"
+    "assets-src/ui-kit/kit.json": "6911b5fdcc8b1ba6b1d4d8ed04842be9b33a28fef3acf9aee4ab605ece8c5ddf"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -575,26 +575,26 @@
     },
     {
       "file": "kit/card.frame.dark.png",
-      "bytes": 35686,
-      "sha256": "ed96b5a6aa196be3a5b3b3c06a8adec3bed5e12db360148273def54a497389a8",
+      "bytes": 8868,
+      "sha256": "9a9f6ba36e7f53dbffc0ce17ee2c683d517fbd8200f5cfeccf08f8b4e7fe6ef6",
       "hold": "run"
     },
     {
       "file": "kit/card.frame.default.png",
-      "bytes": 49035,
-      "sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+      "bytes": 13312,
+      "sha256": "36160b4fd7e81900d24238cdb5a8d342721a1c67e1c80373d7b78debe6393973",
       "hold": "run"
     },
     {
       "file": "kit/card.frame.evolved.webp",
-      "bytes": 125596,
-      "sha256": "205f5a3e6c01e1c54f32495e12a355d6852b605265e368bf418f7cbdc0d8eaec",
+      "bytes": 73118,
+      "sha256": "b86f2cdcb721f3da05d78721c5ce50a17943ee1ec8ee004d0d9d9de912fdcf61",
       "hold": "run"
     },
     {
       "file": "kit/card.frame.gold.png",
-      "bytes": 69412,
-      "sha256": "db95a863bdca006c81449cd567b940d9c1d113e0a40f6169e5c10b1e952e053a",
+      "bytes": 17371,
+      "sha256": "dc8a9799f8a789c3331288c29b9bdcc77e12361dcc81fe84d1539dc292d3d093",
       "hold": "run"
     },
     {
@@ -605,8 +605,8 @@
     },
     {
       "file": "kit/chest.front.open.png",
-      "bytes": 666971,
-      "sha256": "71fc412b739789123347047c45e72baade1d1ba07090b2a6de38b2b3f30af7c9",
+      "bytes": 1008172,
+      "sha256": "bb79b77032b60b4ee0671f3d7ec35bf514c6c27315a7c3f512e0c928e06c7abc",
       "hold": "run"
     },
     {
@@ -823,37 +823,37 @@
       "file": "kit/icon.element.blight.png",
       "bytes": 27852,
       "sha256": "0231c0367cf0f91b2fe0cdf4a204df4f679d091ce514c33fddfafe7244efd3b8",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.element.fire.png",
       "bytes": 27168,
       "sha256": "460b0e977e7f21969be9345ed6d2107fb8c8627f21cc84b8c3779ecbe3426766",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.element.frost.png",
       "bytes": 42688,
       "sha256": "c8d27e79835c03ed2a3f9eac68ac20cd5ccf3f8e26ade4ef0e35cecd13ee227e",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.element.holy.png",
       "bytes": 42323,
       "sha256": "46325fcd282798f595fa9e2a208cf2333adbb0a08a5dbeb2c6e7583ff552ea48",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.element.steel.png",
       "bytes": 54200,
       "sha256": "7aa1e80995431a452aa1f5534f59dbb3cca5d7e6f80c25120a83a0ba930d2384",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.element.storm.png",
       "bytes": 16295,
       "sha256": "984a548e669868081d810ffbd6b33624587a77a8c75535a522448a3f024b6294",
-      "hold": "menus"
+      "hold": "over"
     },
     {
       "file": "kit/icon.gate.png",
@@ -1457,8 +1457,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 276572,
-      "sha256": "bd11f67b93e6649bf9ce6e1e3529aae074d1b3fe15d6180bd9453b17fc7575b2"
+      "bytes": 278828,
+      "sha256": "9db28fe2127529570d90b258fc3d04acd03e12b3615b72e21b3737af281ad2b9"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1528,8 +1528,8 @@
     },
     {
       "file": "kit/section.strip.iron.webp",
-      "bytes": 281438,
-      "sha256": "88f150898d11d26433c76b752bbad91849f2b95ca9f68d3c1ad8b54873e76a5e",
+      "bytes": 425648,
+      "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16",
       "hold": "run"
     },
     {
@@ -2246,8 +2246,8 @@
       "sheet": 61,
       "x": 0,
       "y": 0,
-      "w": 658,
-      "h": 254,
+      "w": 99,
+      "h": 98,
       "from": [
         "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png"
       ]
@@ -2256,8 +2256,8 @@
       "sheet": 62,
       "x": 0,
       "y": 0,
-      "w": 1075,
-      "h": 374,
+      "w": 146,
+      "h": 127,
       "from": [
         "assets-src/ui-kit/original/redraw/card.frame.default.frame.png"
       ]
@@ -2266,7 +2266,7 @@
       "sheet": 63,
       "x": 0,
       "y": 0,
-      "w": 1297,
+      "w": 410,
       "h": 382,
       "from": [
         "assets-src/ui-kit/original/redraw/card.frame.evolved.frame_t5.webp"
@@ -2276,8 +2276,8 @@
       "sheet": 64,
       "x": 0,
       "y": 0,
-      "w": 941,
-      "h": 420,
+      "w": 126,
+      "h": 124,
       "from": [
         "assets-src/ui-kit/original/redraw/card.frame.gold.frame.png"
       ]
@@ -2296,8 +2296,8 @@
       "sheet": 66,
       "x": 0,
       "y": 0,
-      "w": 653,
-      "h": 539,
+      "w": 816,
+      "h": 674,
       "from": [
         "assets-src/ui-kit/original/takes/chest_open_t1.png"
       ]
@@ -3829,8 +3829,8 @@
       "sheet": 220,
       "x": 0,
       "y": 0,
-      "w": 1523,
-      "h": 159,
+      "w": 1896,
+      "h": 198,
       "from": [
         "assets-src/ui-kit/original/section.strip.iron.webp"
       ]

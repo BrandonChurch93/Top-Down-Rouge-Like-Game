@@ -18,9 +18,9 @@
 // script fails and writes no clip where the halves never differ.
 // The view is the data's own (`field_zoom_start` as src/data/settings.json stands when the page is served).
 //
-//   node src/scenes/level/dev/bar-clip.mjs --window wide --main <sha> [--seed 1] [--from 60] [--lead 90] [--tail 90] [--body <id>] [--card <part of its name>] [--edge 9] [--name <word>]
+//   node src/scenes/level/dev/bar-clip.mjs --window wide --main <sha> [--seed 1] [--from 60] [--lead 90] [--tail 90] [--body <id>] [--card <part of its name>] [--edge 9] [--name <word>] [--keep]
 // Out: out/work/scene/bar/bar-clip-<window>[-name]-main-<sha>.mp4 and -FACTS.json (git ignores out/). The
-// frames are encoded by the machine's ffmpeg and deleted. The page is served by the pinned Vite from the
+// frames are encoded by the machine's ffmpeg and deleted (kept with --keep, for tests/scenes/level/dev/bar-strip.py). The page is served by the pinned Vite from the
 // source, with no build; the browser is the machine's own Chromium through playwright-core, headless.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -175,6 +175,9 @@ try {
       const lifts = facts.frames.filter((f) => f.barTopGame >= 0 && f.barTopHeld >= 0).map((f) => ({ tick: f.tick, state: f.state, px: f.barTopHeld - f.barTopGame }));
       const most = lifts.reduce((m, l) => (l.px > m.px ? l : m), { tick: -1, state: '', px: 0 });
       facts.proof = { frames: facts.frames.length, framesThatDiffer: differing.length, firstDiffers: differing.length ? differing[0].tick : null, lastDiffers: differing.length ? differing[differing.length - 1].tick : null, framesOfNoActThatDiffer: idleDiffer.length, barReadInBoth: lifts.length, mostLiftPx: most.px, mostLiftTick: most.tick, mostLiftState: most.state, framesLifted: lifts.filter((l) => l.px > 0).length };
+      // --keep: what was read of every frame is written for bar-strip.py BEFORE the clip's own proof, so a
+      // ride in which the bar is never lifted (a short pose) can still be laid out step by step.
+      if (a.keep) writeFileSync(at(`${OUT}/${name}-STRIP-FACTS.json`), JSON.stringify(facts, null, 2) + '\n');
       if (differing.length === 0) fail('the two halves are one in every frame: the clip would show nothing');
       if (lifts.length === 0) fail('the bar was read in no frame of both halves');
     }
@@ -207,7 +210,8 @@ try {
 } catch (e) {
   fail(String(e && e.message ? e.message : e));
 } finally {
-  rmSync(at(frames), { recursive: true, force: true });
+  // --keep: the frames stay beside the clip (bar-strip.py lays them out step by step); else they are deleted.
+  if (!a.keep) rmSync(at(frames), { recursive: true, force: true });
   await browser.close();
   await server.close();
 }

@@ -5,11 +5,17 @@
 // The base tile repeats by itself (assets-src/floor-la1/ground.py joins the painting's far edges to its
 // near ones along a line of least difference): it is laid plainly side by side in one layer, never
 // mirrored, never stretched (LR330 point 1), one crisp picture and each pixel of the view filled once by
-// it (floor pass 3; before, two mirrored layers, the second half clear). Over it lie the land's decals,
+// it (floor pass 3; before, two mirrored layers, the second half clear). It is laid DENSER than it was painted
+// (look.ts, BASE_LAY; the lead's ruling of Dec 6, 2026, 7:23 AM MT): its pixels meet the screen's where the field
+// starts closer, and are drawn smaller than painted with the whole field in view. Over it lie the land's decals,
 // each in a cell of its own kind's grid, so that no group of paving repeats with the tile.
 import { mix32 } from '../../core/rng';
+import { settingNumber } from '../../data/settings';
+import { courtyardPillars } from '../../data/views';
+import { planPoint } from '../../sim/contract/ground';
 import meta from './frames.json';
-import { DECALS, DECK, KEEP, type DecalKind } from './look';
+import { BASE_LAY, DECALS, DECK, KEEP, type DecalKind } from './look';
+import made from './solids.json';
 
 /** One picture to lay: the words of `WorldSink.picture`. */
 export interface FloorPart {
@@ -26,8 +32,10 @@ export interface FloorPart {
 export const PART = meta.part;
 /** The pack its frames go to (assets-src/floor-la1/part.json). */
 export const PACK = meta.pack;
-/** The side of the base tile in L: its pixels at the sharpest window's pixels a L (frames.json). */
-export const TILE_L = meta.tileL;
+/** The side the base tile was painted for, in L: its pixels at the sharpest window's pixels a L with the whole field in view (frames.json). */
+export const PAINTED_L = meta.tileL;
+/** The side of the base tile as it is laid, in L: the painted side by the lay's one figure (look.ts, BASE_LAY). */
+export const TILE_L = PAINTED_L * BASE_LAY.side;
 /** The mean colour of the base, laid as one box under the tiles. */
 export const UNDER = parseInt(meta.under.slice(1), 16);
 const SIZES = meta.frames as Readonly<Record<string, { readonly wL: number; readonly hL: number }>>;
@@ -44,9 +52,12 @@ const share8 = (n: number, bit: number): number => ((n >>> bit) & 0xff) / 256;
 /** The layers of the base: where each one's grid starts, in L, and its alpha. One, whole. */
 export const LAYERS: readonly { readonly ox: number; readonly oy: number; readonly alpha: number }[] = [{ ox: 0, oy: 0, alpha: 1 }];
 
-/** The base tiles that cover the box of centre (cx, cy), width w and height h, in L: plain, side by side. */
-export function tiles(cx: number, cy: number, w: number, h: number, out: FloorPart[] = []): FloorPart[] {
-  const t = TILE_L;
+/**
+ * The base tiles that cover the box of centre (cx, cy), width w and height h, in L: plain, side by side.
+ * `side`: the tile's side in L; the game gives none and lays it at TILE_L (a record of an older lay gives its own).
+ */
+export function tiles(cx: number, cy: number, w: number, h: number, out: FloorPart[] = [], side: number = TILE_L): FloorPart[] {
+  const t = side;
   const frame = frameName('base');
   for (const layer of LAYERS) {
     const x0 = Math.floor((cx - w / 2 - layer.ox) / t);
@@ -75,6 +86,12 @@ const NEXT = spot();
 
 /** A Bridge's deck: the legal ground's two walls along x, the lesser y and the greater, in L (look.ts, DECK). */
 export interface Deck { readonly y0: number; readonly y1: number }
+
+/**
+ * The foot of a solid that stands on the ground where the plan pins it, as the lay knows it: its place, in L,
+ * and how near a kind marked `offFeet` (look.ts) may lie to it, box to foot: the solid's own painted height.
+ */
+export interface Foot { readonly x: number; readonly y: number; readonly r: number }
 
 /** The kinds as they lie on a deck (look.ts, DECK): the deck's own row where one is named, else the field's own (the same object). */
 const ON_DECK: readonly DecalKind[] = DECALS.map((kind) => DECK[kind.name] ?? kind);
@@ -125,23 +142,36 @@ function spotOf(kind: DecalKind, k: number, ix: number, iy: number, s: Spot): vo
  * `deck` (a Bridge's): a kind that has a row of its own on a deck (look.ts, DECK) lies by that row in the
  * cells whose middle lies between the deck's two walls; its field's row lies only where its box keeps
  * wholly off the deck. Every other kind lies as on the field.
+ * `feet` (a Walled Courtyard's pillars, feetOf): a decal of a kind marked `offFeet` whose box lies nearer a
+ * foot than the foot's `r` is not laid, nor what lies under it. As with the player's word, that only takes
+ * decals away: which of two too near each other lies is settled before it, so none moves and none is brought.
  */
-export function decals(cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[] = [], deck?: Deck): FloorPart[] {
+export function decals(cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[] = [], deck?: Deck, feet?: readonly Foot[]): FloorPart[] {
   for (let k = 0; k < DECALS.length; k++) {
     const field = DECALS[k]!;
     const split = deck !== undefined && ON_DECK[k] !== field;
-    if (deck === undefined) { lay(field, k, cx, cy, w, h, keep, out, undefined, false); continue; }
-    if (!split) { lay(field, k, cx, cy, w, h, keep, out, undefined, false); continue; }
-    lay(ON_DECK[k]!, k, cx, cy, w, h, keep, out, deck, true);
+    if (deck === undefined) { lay(field, k, cx, cy, w, h, keep, out, undefined, false, feet); continue; }
+    if (!split) { lay(field, k, cx, cy, w, h, keep, out, undefined, false, feet); continue; }
+    lay(ON_DECK[k]!, k, cx, cy, w, h, keep, out, deck, true, feet);
     // The deck's outermost rows of cells reach half a cell past its walls (under the wall's picture): the field's row keeps off them too.
     const past = cellH(ON_DECK[k]!) / 2;
-    lay(field, k, cx, cy, w, h, keep, out, { y0: deck.y0 - past, y1: deck.y1 + past }, false);
+    lay(field, k, cx, cy, w, h, keep, out, { y0: deck.y0 - past, y1: deck.y1 + past }, false, feet);
   }
   return out;
 }
 
+/** True where a box (its middle and its two sides, in L) lies nearer one of the feet than that foot's `r`. */
+function byFoot(feet: readonly Foot[], x: number, y: number, wide: number, high: number): boolean {
+  for (const f of feet) {
+    const dx = Math.max(Math.abs(f.x - x) - wide / 2, 0);
+    const dy = Math.max(Math.abs(f.y - y) - high / 2, 0);
+    if (Math.hypot(dx, dy) < f.r) return true;
+  }
+  return false;
+}
+
 /** One kind's decals that touch the box. With `deck`: `on` true, the cells whose middle lies on the deck alone; false, the decals whose box keeps off it. */
-function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[], deck: Deck | undefined, on: boolean): void {
+function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[], deck: Deck | undefined, on: boolean, feet?: readonly Foot[]): void {
   const c = kind.cellL;
   const ch = cellH(kind);
   let reach = 0;
@@ -163,6 +193,7 @@ function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: n
       if (share8(m, 0) >= keep) continue;
       if (x + reach < cx - w / 2 || x - reach > cx + w / 2 || y + reach < cy - h / 2 || y - reach > cy + h / 2) continue;
       if (deck !== undefined && !on && y + MINE.high / 2 > deck.y0 && y - MINE.high / 2 < deck.y1) continue;
+      if (feet !== undefined && kind.offFeet && byFoot(feet, x, y, MINE.wide, MINE.high)) continue;
       if (kind.apartL !== undefined) {
         // Its eight neighbours' cells: a neighbour that lies too near and has the larger number takes the place.
         let taken = false;
@@ -190,9 +221,9 @@ function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: n
   }
 }
 
-/** All of the floor for a box: the base tiles, then the decals a word of `graphics_quality` keeps (on a Bridge's `deck`, as its deck holds them). */
-export function floor(cx: number, cy: number, w: number, h: number, quality: string, deck?: Deck): FloorPart[] {
-  return decals(cx, cy, w, h, keepShare(quality), tiles(cx, cy, w, h), deck);
+/** All of the floor for a box: the base tiles, then the decals a word of `graphics_quality` keeps (on a Bridge's `deck`, as its deck holds them; about a Courtyard's `feet`, as they let them lie). */
+export function floor(cx: number, cy: number, w: number, h: number, quality: string, deck?: Deck, feet?: readonly Foot[]): FloorPart[] {
+  return decals(cx, cy, w, h, keepShare(quality), tiles(cx, cy, w, h), deck, feet);
 }
 
 /**
@@ -203,4 +234,31 @@ export function floor(cx: number, cy: number, w: number, h: number, quality: str
 export function deckOf(bounds: { readonly x0: number | null; readonly y0: number | null; readonly x1: number | null; readonly y1: number | null } | null | undefined): Deck | undefined {
   if (!bounds || bounds.x0 !== null || bounds.x1 !== null || bounds.y0 === null || bounds.y1 === null) return undefined;
   return { y0: bounds.y0, y1: bounds.y1 };
+}
+
+/** The contract's class of a Courtyard's pillar (src/sim/contract/types.ts, SolidClass; src/sim/field/solids.ts, courtyardSolids). */
+const PILLAR_CLASS = 'pillar';
+let FEET: readonly Foot[] | undefined;
+
+/**
+ * The feet of a Walled Courtyard's pillars, read from the legal ground an item carries, or none.
+ * The Courtyard's pillars are pinned by the plan (BALANCE-feel.md l.305: the data's courtyardPillars) and
+ * "No seed moves them: every Courtyard of every run has the same eight" (src/sim/field/solids.ts): the rules
+ * lay pillar number id at planPoint of the plan's pair number id, and so does this, with no word of the state.
+ * A ground is a Courtyard's where it is walled on all four sides at the plan's own walls, half of
+ * courtyard_size_L each way about the start (BALANCE-feel.md l.304; src/sim/field/maps.ts, wallsOf); a ground
+ * walled otherwise has no pillars the lay knows, and none are guessed.
+ * A foot's `r` is the painted height of the frame the solids' painter gives that pillar (solids.ts, painterOf:
+ * the row of its class at its id), as make.py cut it: the frame's px over the px of one L (solids.json).
+ * A pillar the rules have taken from the field keeps its foot here: the ground does not change under a run.
+ */
+export function feetOf(bounds: { readonly x0: number | null; readonly y0: number | null; readonly x1: number | null; readonly y1: number | null } | null | undefined): readonly Foot[] | undefined {
+  if (!bounds) return undefined;
+  const half = settingNumber('courtyard_size_L') / 2;
+  if (bounds.x0 !== 0 - half || bounds.x1 !== half || bounds.y0 !== 0 - half || bounds.y1 !== half) return undefined;
+  if (FEET === undefined) {
+    const rows = made.solids.filter((s) => s.class === PILLAR_CLASS);
+    FEET = courtyardPillars().map((p, id) => ({ ...planPoint(p.x_L, p.y_L), r: rows[id % rows.length]!.px[1]! / made.pxPerL }));
+  }
+  return FEET;
 }

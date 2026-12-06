@@ -415,9 +415,9 @@
   },
   "t2_p2piketell.png": {
    "keys": {
-    "p2-v3-tell-1": 1.086
+    "p2-v3-tell-1": 1.086, "p2-v3-tell-2": 1.057
    },
-   "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `measure the BODY beside the helm ... Where the body is over the guard's by a like share (1.05 or more), the whole key was drawn larger: cut it by code to the guard's helm`. body-table.py (proof/body-table.json, read before this cut): the body of p2-v3-tell-1 stood 1.122 over the guard's (its front boot 1.073, its cloak's clasp 1.173). The key ALONE is cut, by the helm's factor against the guard of Phase II as proof/helm-table.json held it before this cut (1.086); the sheet's other keys stay."
+   "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `measure the BODY beside the helm ... Where the body is over the guard's by a like share (1.05 or more), the whole key was drawn larger: cut it by code to the guard's helm`. body-table.py (proof/body-table.json, read before this cut): the body of p2-v3-tell-1 stood 1.122 over the guard's (its front boot 1.073, its cloak's clasp 1.173). The key is cut by the helm's factor against the guard of Phase II as proof/helm-table.json held it before this cut (1.086). p2-v3-tell-2, the key after it (my pick of Dec 6, 2026, 4:21 AM MT in the T51 hand-in; the lead, 4:23 AM MT: `yes, cut by code by its body's factor in T52`): its head is turned and the helm's table holds no factor of it; the same body's table read it 1.057 over the guard's (its front boot 1.036, its cloak's clasp 1.078), over the lead's line, and after the two keys about it were cut it read the largest of its clip: it is cut by its BODY's factor (1.057). The sheet's other keys stay."
   },
   "t2_p2pike.png": {
    "keys": {

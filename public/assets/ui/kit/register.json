@@ -979,6 +979,7 @@
         29
       ],
       "status": "not approved",
+      "words_tall": 2,
       "rim": "kit/bar.escape.track.rim.png",
       "well_under": "kit/bar.escape.track.well.under.png",
       "under": 2,
@@ -2024,14 +2025,14 @@
     "card.frame.dark": {
       "file": "kit/card.frame.dark.png",
       "size": [
-        658,
-        254
+        99,
+        98
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 658,
-        "h": 254
+        "w": 99,
+        "h": 98
       },
       "kind": "frame",
       "slice": {
@@ -2045,8 +2046,8 @@
       "floor_inset_pt": 2.5,
       "inner_shadow_pt": 4.5,
       "run": [
-        623,
-        220
+        64,
+        64
       ],
       "status": "not judged",
       "band_pt": [
@@ -2074,6 +2075,7 @@
           "layout": "buy_confirm/focus_trap_upright_phone",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "slice": {
             "left": 30,
@@ -2092,7 +2094,7 @@
             387
           ]
         },
-        "says": "made of 1160 x 447 px at 658 x 254: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1160 x 447 px at 99 x 98: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png",
       "asked_by": [
@@ -2103,14 +2105,14 @@
     "card.frame.default": {
       "file": "kit/card.frame.default.png",
       "size": [
-        1075,
-        374
+        146,
+        127
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1075,
-        "h": 374
+        "w": 146,
+        "h": 127
       },
       "kind": "frame",
       "slice": {
@@ -2124,8 +2126,8 @@
       "floor_inset_pt": 3.3,
       "inner_shadow_pt": 9.9,
       "run": [
-        993,
-        311
+        64,
+        64
       ],
       "status": "not judged",
       "band_pt": [
@@ -2141,6 +2143,39 @@
         17
       ],
       "band_from": "picture",
+      "trimmed": {
+        "from": [
+          1075,
+          374
+        ],
+        "of": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",
+        "scale": 1.7058666666666666,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "banish_confirm/banish_carried_computer",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "slice": {
+            "left": 43,
+            "top": 30,
+            "right": 39,
+            "bottom": 33
+          },
+          "band_px": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "run": [
+            993,
+            311
+          ]
+        },
+        "says": "made of 1075 x 374 px at 146 x 127: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",
       "asked_by": [
         "level_up"
@@ -2150,13 +2185,13 @@
     "card.frame.evolved": {
       "file": "kit/card.frame.evolved.webp",
       "size": [
-        1297,
+        410,
         382
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1297,
+        "w": 410,
         "h": 382
       },
       "kind": "frame",
@@ -2171,7 +2206,7 @@
       "floor_inset_pt": 4.4,
       "inner_shadow_pt": 9.9,
       "run": [
-        951,
+        64,
         36
       ],
       "status": "fault",
@@ -2200,6 +2235,7 @@
           "layout": "evolution/evolution_m3_upright_phone",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "slice": {
             "left": 273,
@@ -2218,7 +2254,7 @@
             56
           ]
         },
-        "says": "made of 2046 x 602 px at 1297 x 382: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 2046 x 602 px at 410 x 382: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/card.frame.evolved.frame_t5.webp",
       "asked_by": [
@@ -2230,14 +2266,14 @@
     "card.frame.gold": {
       "file": "kit/card.frame.gold.png",
       "size": [
-        941,
-        420
+        126,
+        124
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 941,
-        "h": 420
+        "w": 126,
+        "h": 124
       },
       "kind": "frame",
       "slice": {
@@ -2251,8 +2287,8 @@
       "floor_inset_pt": 3.6,
       "inner_shadow_pt": 8.1,
       "run": [
-        879,
-        361
+        64,
+        64
       ],
       "status": "not judged",
       "band_pt": [
@@ -2280,6 +2316,7 @@
           "layout": "evolve_fuse_choice/choice_one_evolution_upright_phone",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "slice": {
             "left": 39,
@@ -2298,7 +2335,7 @@
             456
           ]
         },
-        "says": "made of 1191 x 531 px at 941 x 420: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1191 x 531 px at 126 x 124: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/card.frame.gold.frame.png",
       "asked_by": [
@@ -2347,14 +2384,14 @@
     "chest.front.open": {
       "file": "kit/chest.front.open.png",
       "size": [
-        653,
-        539
+        816,
+        674
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 653,
-        "h": 539
+        "w": 816,
+        "h": 674
       },
       "kind": "piece",
       "status": "not approved",
@@ -2366,14 +2403,14 @@
           906
         ],
         "of": "assets-src/ui-kit/pieces/chest.front.open.png",
-        "scale": 0.5938189845474614,
+        "scale": 0.7428256070640177,
         "widest": {
           "window": "3840 x 2160",
-          "layout": "chest/chest_summary_one_computer",
+          "layout": "chest/chest_burst_computer",
           "how": "composed"
         },
         "before": {},
-        "says": "made of 1098 x 906 px at 653 x 539: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1098 x 906 px at 816 x 674: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/takes/chest_open_t1.png",
       "asked_by": [],
@@ -3486,7 +3523,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.fire": {
       "file": "kit/icon.element.fire.png",
@@ -3506,7 +3547,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.frost": {
       "file": "kit/icon.element.frost.png",
@@ -3526,7 +3571,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.holy": {
       "file": "kit/icon.element.holy.png",
@@ -3546,7 +3595,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.steel": {
       "file": "kit/icon.element.steel.png",
@@ -3566,7 +3619,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.storm": {
       "file": "kit/icon.element.storm.png",
@@ -3586,7 +3643,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.gate": {
       "file": "kit/icon.gate.png",
@@ -7038,32 +7099,32 @@
     "section.strip": {
       "file": "kit/section.strip.iron.webp",
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1523,
-        "h": 159
+        "w": 1896,
+        "h": 198
       },
       "kind": "plate",
       "caps": [
-        123,
-        123
+        153,
+        153
       ],
-      "run": 1277,
+      "run": 1590,
       "way": 1,
       "clear_from": [
-        81,
-        80
+        100,
+        99
       ],
       "status": "not judged",
       "face": [
-        78,
-        18,
-        78,
-        19
+        97,
+        22,
+        97,
+        24
       ],
       "narrowed": {
         "from": [
@@ -7080,10 +7141,10 @@
           214
         ],
         "of": "assets-src/ui-kit/narrow/section.strip.iron.webp",
-        "scale": 0.7429906542056075,
+        "scale": 0.9252336448598131,
         "widest": {
-          "window": "3840 x 2160",
-          "layout": "chest/chest_overflow_computer_t150",
+          "window": "2556 x 1179",
+          "layout": "chest/chest_peak_three_sideways_phone_t150",
           "how": "composed"
         },
         "before": {
@@ -7097,7 +7158,7 @@
             107
           ]
         },
-        "says": "made of 2048 x 214 px at 1523 x 159: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 2048 x 214 px at 1896 x 198: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "states": {
@@ -7148,32 +7209,32 @@
     "section.strip.iron": {
       "file": "kit/section.strip.iron.webp",
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1523,
-        "h": 159
+        "w": 1896,
+        "h": 198
       },
       "kind": "plate",
       "caps": [
-        123,
-        123
+        153,
+        153
       ],
-      "run": 1277,
+      "run": 1590,
       "way": 1,
       "clear_from": [
-        81,
-        80
+        100,
+        99
       ],
       "status": "not judged",
       "face": [
-        78,
-        18,
-        78,
-        19
+        97,
+        22,
+        97,
+        24
       ],
       "narrowed": {
         "from": [
@@ -7190,10 +7251,10 @@
           214
         ],
         "of": "assets-src/ui-kit/narrow/section.strip.iron.webp",
-        "scale": 0.7429906542056075,
+        "scale": 0.9252336448598131,
         "widest": {
-          "window": "3840 x 2160",
-          "layout": "chest/chest_overflow_computer_t150",
+          "window": "2556 x 1179",
+          "layout": "chest/chest_peak_three_sideways_phone_t150",
           "how": "composed"
         },
         "before": {
@@ -7207,7 +7268,7 @@
             107
           ]
         },
-        "says": "made of 2048 x 214 px at 1523 x 159: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 2048 x 214 px at 1896 x 198: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "hold": "run"
@@ -8172,5 +8233,9 @@
     "settings",
     "upgrades",
     "victory"
-  ]
+  ],
+  "list_fade": {
+    "pt": 24,
+    "says": "the length of the soft end of a list that is cut (the layout's `clip`), in the layout's unit: over this length, at the cut edge, what the list holds goes over into the ground behind it, none of it standing on the list's last row. A rule of the painter, drawn by code: the kit ships no picture for it and names the length alone (the lead's ruling of Dec 6, 2026, 4:27 AM MT)"
+  }
 }

@@ -1,5 +1,93 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 42, T52 CUT, on the merge of the landed main fe55e8f6: O362, every level of the data has a ride by a knight kept alive, under a switch of its own, and what those rides found; isTick reads the contract's key (Dec 6, 2026; written 8:15 AM MT)
+
+The order. The lead, 2:36 AM MT (the first OPEN row of the mapper's rev 142 that names a sound); my line in the
+T51 hand-in, 4:05 AM: "NEXT, begun now: ... O362's remainder: the 48 other levels by a knight kept alive, under
+a switch of their own". The lead, 5:29 AM: "SOUND 42's long run: start it again now, it is T52's".
+
+The lead, 7:39 and 7:49 AM: merge main fe55e8f6 (T51 landed); "T52 CUT" by 8:45 AM, one head.
+
+Commits over 84d0aba2: 8203c97a (RED: 1 of 12 fails by a seam, tsc 0), 429fea34 (GREEN), ea0526c1 (the note the
+tool writes names the rides as they are), 397e346d (the merge of origin main
+fe55e8f662cc799016622cd89effe24964f967b4, no conflict, no file of the sounds moved by it), 6171e223 (isTick),
+and this report. tests/sound/deaf.test.ts and src/sound/signals.ts only: no file of another owner;
+src/data/MANIFEST.json is main's, not moved by me; no list of the sounds moved; deaf.json unmoved.
+
+WHAT IT HOLDS:
+- KEPT_REST_LEVELS: every level the kept rides do not ride: the first of each land and the 48 others, 56 (a
+  PICK). Each is ridden once by a knight kept alive (RunStart.keptAlive), by the rider who rides at the nearest
+  body (KEPT_WAYS), for its whole length, ONLY under SOUND_REST_KEPT=1 (and by the tool, which rides all).
+  Judged by the same rule as every ride: no kind goes unheard by a word no line names that deaf.json does not
+  list; a kept knight does not fall.
+- A test of its own, in every npm test: the two lists of the kept rides (24 sampled, 56 others) are every level
+  of the data, 80, none twice.
+- The first levels are in the list by my reading: their two riders fall or keep away, and the first level of
+  the first land is the player's first ten minutes.
+- The file's print line names the fourth switch.
+- isTick (src/sound/signals.ts) reads `event.kind` of the contract's own enemyHit (`kind?: 'status'`, on main
+  since T51): the cast and its PICK are gone. No red before it: no behaviour moves, tests/sound/ticks.test.ts
+  holds it as it did, and tsc proves the key is typed.
+
+MEASURED (each run alone on this machine, niced; nothing beside it but my own wait):
+- RED 8203c97a, 4:25:22 to 4:31:04 AM: `npx vitest run tests/sound/deaf.test.ts`: 1 failed, 11 passed (12);
+  340.02 s; tsc 0.
+- GREEN 429fea34 (before the merge), one chain 5:36:54 to 6:01:59 AM: tsc 0; the quick list 24 files passed,
+  239 tests passed, 0 failed, 0 skipped, 401.39 s; npm run build 0; the deep file (SOUND_DEEP=1) 12 passed, 64
+  rides, 1,067.20 s (1,208 kinds, 786 heard, 422 deaf, as before); free disk 5.7 GB; git status clean.
+- THE HANDED TREE 6171e223 (main fe55e8f6 merged, isTick), one chain 7:49:57 to 8:14:34 AM: tsc 0; the quick
+  list 24 files passed, 239 tests passed, 0 failed, 0 skipped, 349.78 s; npm run build 0; the deep file 12
+  passed, 0 failed, 64 rides, 1,080.70 s (1,204 kinds, 782 heard, 422 deaf); the ten rides of the ticks 886 of
+  886 said as ticks, 0 heard as blows; free disk 5.4 GB; git status clean.
+- THE LONG RUN, SOUND_REST_KEPT=1 on 429fea34 (before the merge), 6:20:17 to 7:37:10 AM: 1 FAILED, 11 passed
+  (12); 4,609.72 s; 72 rides, 56 of them by a knight kept alive, all 56 for the level's whole length, none
+  fell; 2,452 kinds, 1,561 heard, 891 deaf.
+
+A KNOWN RED UNDER THE NEW SWITCH (no part of npm test, of the gate or of any other switch), word for word:
+"no word outside the list is strange: no sender says a thing the sound has no name for":
+  attackBeat 2 Ember Rift
+  attackBeat 2 Platform Crew
+  hazardEnded.owner 2 Ember Rift
+  hazardEnded.owner 2 Platform Crew
+WHAT IT IS (STATED, read in the code, not ridden apart): the names of two Warlords' signatures, land 5
+(src/sim/boss/warlord-la5.ts, PLATFORM_CREW) and land 6 (src/sim/boss/warlord-la6.ts, EMBER_RIFT). Their cues
+are asked by the body's own moment, by the cue's code (B236, B237 for Platform Crew; B263, B264 in the land 6
+file), so a sound is asked for; the beat of the attack and the end of its hazard carry a name no line names.
+They are of the kind deaf.json lists already (Cut Loose, Slab Shard, Buck the Downdraft, Cracked Step Plates:
+each a boss role's signature). No ride of the sounds before this one reached them: they come on levels no
+kept ride rode. Which levels: UNKNOWN (the run prints counts a ride, not the words a ride).
+WHAT I DO WITH IT: the list is the tool's to make, never by hand; the tool rides every switch (STATED from
+the runs above: about two and a half hours). It is begun after this hand-in and is SOUND 43, for T53. Until
+then the new switch is red by these four lines and no other.
+
+THROWN AWAY, both times named: the long run begun 4:31:56 AM was stopped at 5:01:34 AM for the lead's order of
+4:58 AM (my folder's tests on the first head of T51); begun again 5:26:56 AM, stopped by me at 5:36:52 AM to
+put the checks before the second head. Neither gave a number.
+
+ALSO THROWN AWAY: the tool begun 7:38:54 AM on the tree before the merge, stopped at 7:48:53 AM on the lead's
+landing mail: a list made on the old main would be a day behind. deaf.json was put back by git checkout.
+
+ALSO MEASURED, the third head of T51 (trial/t51c ebe45feb, tree d01f2a86; mailed 6:20 AM), 6:12:35 to 6:19:49
+AM: the quick list 24 files, 238 passed, 0 failed, 419.95 s; tsc 0; 886 of 886 ticks said as ticks.
+
+ALSO MEASURED, the first head of T51 (trial/t51 586bae19, tree c0162015; mailed 5:26 AM), one chain 5:01:58 to
+5:26:19 AM: tsc 0; the quick list 24 files, 238 passed, 342.87 s; the deep file 11 passed, 64 rides, 1,087.30 s
+(1,204 kinds, 782 heard, 422 deaf). THE TEN RIDES with the key and its three senders on one head: 886 of 886
+ticks say they are ticks, 0 heard as blows.
+
+NOT RUN: npm test whole. SOUND_REST_KEPT=1 on the merged tree (it ran on 429fea34). SOUND_REST=1 and
+SOUND_KEPT=1 on this rev. The lists' tools.
+
+PICKS: 1 new, KEPT_REST_LEVELS (tests/sound/deaf.test.ts; the plan names no rider and no levels for the
+sound's rides). 1 gone: isTick's (src/sound/signals.ts), the contract carries the key. 49 PICK lines by the
+grep (49 on 84d0aba2).
+
+NOT DONE:
+- O362's last part: a second seed, and the rider who keeps away kept alive. Not begun.
+- SOUND 43: deaf.json made anew by the tool on this tree, with the four lines above and the new note.
+- No Level Up cue (the lead's word).
+- Standing: O361, the gate's SOUND_DEEP step, the engine constructed nowhere in src.
+
 ## T51 HAND-IN, on the merge of the landed main 06f459f6: SOUND 39, 40 and 41 over it; the ten rides of the ticks ridden there (Dec 6, 2026; written 4:04 AM MT)
 
 The order. The lead's landing mail of round T50, 3:29 AM MT: "(1) fetch and MERGE origin main 06f459f6 into
