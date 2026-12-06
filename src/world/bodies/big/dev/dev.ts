@@ -33,6 +33,8 @@
 //                 picture of bodies the rules do not place there (a land's giants seen together). No rule reads it.
 //                 A look no code of the big bodies names (a FIRST LOOK, packed as a part of one frame into a
 //                 further pack) is drawn by the painter the game's own door stands for it (`lookFor`), state `look`.
+//   besideEnter() the bodies beside brought into the picture memory: the door loads of a pack only the groups the
+//                 level's bodies lie in, so a body beside that the level played never shows was drawn as nothing.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, ColorMatrixFilter, Container, Sprite } from 'pixi.js';
 import { createGame } from '../../../../app/game';
@@ -42,6 +44,7 @@ import type { GameCalls } from '../../../../capture/game-interface';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../contracts/world';
 import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
+import { levelLooks } from '../../../../scenes/level/level-looks';
 import { packsToEnter } from './packs';
 import { LINES as BODIES, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
@@ -215,6 +218,24 @@ function beside(list: readonly Beside[]): string[] {
     return { ...(body ? { body } : {}), ...(elite && !body ? { elite } : {}), ...(plain ? { plain } : {}), id: b.look, dx: b.dx, dy: b.dy, state: b.state, card: b.card ?? 0, share: b.share ?? 0 };
   });
   return BESIDE.map((b) => `${b.id} ${b.plain ? 'the pack\'s plain look' : b.state}${b.elite ? ` card ${b.card} at ${b.share}` : ''}`);
+}
+
+/**
+ * The bodies drawn beside, brought into the picture memory. The door loads of a pack only the groups a level's
+ * bodies lie in (src/world/sheets/levels.ts, groupsOf; src/world/index.ts, `bring`), so a body the level played
+ * never shows was drawn as nothing beside the shown one (SEEN Dec 6, 2026: the Siege-Breaker Ogre and the
+ * Powder-Badger beside the Warchief on LA1.6, with a pack that holds both). The page asks the door for the level
+ * again with the scene's own list (src/scenes/level/level-looks.ts) and the bodies beside after it: by the door's
+ * rule the list takes nothing away, so nothing the level shows departs. Answers what it asked for. The page's own:
+ * no rule and no scene reads it; a body of a pack that is not entered is passed by (`pick` names such a pack).
+ */
+async function besideEnter(): Promise<string[]> {
+  const level = calls.gameState()?.meta.start.level;
+  if (!level) throw new Error('No run stands: a replay is loaded before the bodies beside are brought');
+  const lines = BESIDE.flatMap((b) => BODIES.filter((l) => l.look === b.id && entered(l.pack)));
+  const shown = [...levelLooks(level), ...lines.map((l) => ({ look: l.look, form: l.form }))];
+  for (const pack of new Set(lines.map((l) => l.pack))) await enter(pack, undefined, false, level, shown);
+  return lines.map((l) => `${l.look} (${l.form}) of ${l.pack}`);
 }
 
 /** The moment of an elite drawn beside: its state held at a share of its clip, counted from the sink's own tick. */
@@ -493,7 +514,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, pick, info, painted, flashing, statuses, beside,
+  load, says, fight, elite, where, strip, moments, pick, info, painted, flashing, statuses, beside, besideEnter,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

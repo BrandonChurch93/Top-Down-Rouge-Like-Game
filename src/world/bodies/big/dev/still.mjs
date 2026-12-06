@@ -275,6 +275,8 @@ try {
     const got = await page.evaluate(([says]) => ({ ...window.bigDev[says](), run: window.showcase.run() }), [SAYS]);
     const pxPerL = Math.max(width / got.view.w, height / got.view.h);
     if (BESIDE.length) console.log(`big still: ${name}: drawn beside the fight's body by the page, not placed by the rules: ${(await page.evaluate(([l]) => window.bigDev.beside(l), [BESIDE])).join(', ')}`);
+    // the door loads of a pack only the groups the level's bodies lie in: the bodies beside are asked for by name
+    if (BESIDE.length) console.log(`big still: ${name}: brought into the picture memory for it: ${(await page.evaluate(() => window.bigDev.besideEnter())).join(', ')}`);
     for (const mode of ['off', 'item', 'rules']) {
       const url = await page.evaluate(async ([m]) => { window.bigDev.says(m); return window.showcase.gamePng({ alpha: 1 }); }, [mode]);
       const out = `${OUT}/${TAG}-${name}-${mode}.png`;
