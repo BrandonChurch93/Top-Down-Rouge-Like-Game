@@ -2,6 +2,21 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:08 AM MT: DV-T53e, THE 17 PLAYER-FACING NAMES OF THE RECORD READ BY HAND: 14 struck, 1 not read with no effect, 2 UNKNOWN. A report and no code.
+
+By my NEXT of the 10:06 AM mail. Read on agent/data-views 96acd4f5 (main fe55e8f6 under it; not on trial/t52). Each line MEASURED by reading the file named, unless it says otherwise.
+
+STRUCK, the plan's own words say no frame reads it (3): `lord_attack_every_s`, `lord_attack_every_s_land8` (game-plan/BALANCE.md l.981, "Model only: how often a boss or lord attack can land"), `lord_no_damage_s` (l.1039, "Model only").
+STRUCK, read under another name (11):
+- `summoner_raise_every_s` (6): src/sim/enemies/summoner.ts l.237 reads `num(heading, 'cooldown_s')` off the card; the card "Raise, Summoner" of enemy-card-measures.json holds `cooldown_s` 6.
+- `w_greatsword_windup_s` (0.12): src/sim/weapons/greatsword.ts l.25 to l.27 and l.49 read the cuts' own windows (`w_greatsword_cut1_hit_from_s` and on, of views.json, from the plan's row "greatsword | 0.12 | 0.15 | 0.65").
+- `runner_chest_min` (3): src/sim/chests/index.ts l.85 to l.89 reads `war_chest_odds` ("three places or five and never one") and `runner.dread_chest`.
+- `price_banner`, `price_card_frame`, `price_dye`, `price_finish_dye`, `price_horse_cloth`, `price_starter_weapon`: the shop reads each item's own `Price (gold)` of catalogue.json (src/ui/binders/store.ts l.137, buy_confirm.ts l.47). The catalogue's rows agree with the six: banners 12 at 200, card frames 6 at 400, dyes 10 at 250 and 10 at 400, horse cloths 5 at 300, three weapons at 200.
+- `key_remap_enabled` (on): by the plan's own words a mirror of `key_bindings` (BALANCE-feel.md l.527), which src/app/inputs/intents.ts, src/app/roads.ts and src/app/save/setting-rules.ts name.
+- `rider_hit_push_L` (0.00): the plan's value is zero ("zero preserves safe routes"); nothing to read. NOT MEASURED: that no code pushes the rider on a hit.
+NOT READ, no effect a player can meet (1): `w_mire_anim_s` (0.25): src/sim/weapons/plague_mire.ts reads `w_mire_windup_s` (l.62) and never scales by the animation's end; the plan scales "only when the period is shorter", and the mire's period is 3 s at every rank (STATED by that reasoning; an attack speed that cuts 3 s under 0.25 s is not in the plan as far as I read).
+UNKNOWN (2), for their owners to say in a line: `hud_status_chip_pt` (16 pt, BALANCE-feel.md l.452, "Fixed screen-space size of HUD status chips"): no file of src/ui or src/scenes/level sizes a status chip by a word I could find; `steel_blood_fade_s` (0.50 s, ENEMIES-behaviours.md l.63): src/world/effects/steel.ts paints the spray by shares of the death's life (`fadeFrom: 0.55`); where the life's length comes from I did not find.
+
 ## Dec 6, 2026, 10:05 AM MT: DV-T53d, THE SETTINGS LIST SPLIT TO ONE NUMBER: templates, a weapon's row by its pieces, the view apart from the plan's record, the code outside src/; and the four limits the lead asked of. No data moves.
 
 BY THE LEAD'S MAIL of 9:58 AM ("YOUR NEXT (the split of the 324 into reached by a view and the plan's record alone, one true unread number): YES ... say in your next list which tool holds each number by its name or by a typed figure (a typed figure is a row)").
