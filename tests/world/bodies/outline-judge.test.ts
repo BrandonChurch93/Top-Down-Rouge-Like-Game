@@ -41,7 +41,7 @@ interface Place { worst: number; best: number; patches: number[]; at2px: { worst
 interface Cut { sidePx: number; sideL: number; midPx: number; placePx: [number, number] }
 interface At { atPx: [number, number]; p10: number; solid: { id: number; class: string; gapL: number; still?: string } | null }
 interface Whole { at2px: { worst: number; under: number }; worst: number; atPx: [number, number]; places: number; under: number; underAt: At[]; forbidden: number; forbiddenUnder: number; forbiddenUnderAt: At[]; radiusL: number }
-interface Touching { at2px: { worst: number | null; under: number }; places: number; worst: number | null; under: number; underAt: At[]; behind: { places: number; worst: number | null; under: number }; byClass: Record<string, { worst: number; places: number; under: number }> }
+interface Touching { at2px: { worst: number | null; under: number }; atPx: [number, number] | null; solid: At['solid']; places: number; worst: number | null; under: number; underAt: At[]; behind: { places: number; worst: number | null; under: number }; byClass: Record<string, { worst: number; places: number; under: number }> }
 interface InWindow { pxPerL: number; palest: Place; darkest: Place; beside: Record<string, Record<string, number>>; beside2px: Record<string, Record<string, number>>; whole: Whole; touching: Touching }
 interface Judge {
   strength: number; line: number; gate: number; patches: number; windows: string[]; floors: string[]; underGate: string[]; checkWorst: number;
@@ -67,9 +67,9 @@ interface Judge {
 // by the mail of 1:59 AM MT): the three named on Dec 5 (the Boar Raider on the computer, the Warhorn Herald on both
 // phones) hold the gate, and two others stand under it at places the rules allow: the Gargoyle Hound on the sideways
 // phone (1.98, one place) and the Boar Raider's elite on the iPad (1.99, two places).
-const NAMED_WHOLE = [
-  'body-la1-gargoyle-hound.regular, phoneSideways',
-  'body-la1-boar-raider-elite.elite, ipad',
+// BY THE BAR'S READING IN LENGTHS (the lead's ruling of Dec 6, 2026, 2:37 AM MT): MEASURED by the judge, 0 (a body, a window) under the
+// gate on the whole floor; by the old reading of 2 px: body-la1-gargoyle-hound.regular, phoneSideways (1.98, now 2.19), body-la1-boar-raider-elite.elite, ipad (1.99, now 2.45).
+const NAMED_WHOLE: string[] = [
 ];
 /**
  * The same of a body pressed against a solid of the level from every side (the judge's walk round each solid).
@@ -96,29 +96,27 @@ const NAMED_WHOLE = [
 // NAMED to the lead with this rev's mail (rule 7 of kit/addenda/027-the-outlines-pale-line.md); the Siege Sapper and the
 // Carrion Crow-Swarm of the lists above are among them, at other windows than on Dec 5. The sheet of each body's lowest
 // place: assets-src/body-common/proof/under-bar.json names it. To be ruled; no picture is mended here.
-const NAMED_TOUCHING: string[] = [
-  'body-la1-gargoyle-hound.regular, phoneUpright',
-  'body-la1-warhorn-herald.regular, wide',
-  'body-la1-warhorn-herald.regular, ipad',
-  'body-la1-warhorn-herald.regular, phoneUpright',
-  'body-la1-warhorn-herald.regular, phoneSideways',
-  'body-la1-battering-rammer.regular, ipad',
-  'body-la1-siege-sapper.regular, wide',
-  'body-la1-rookery-gargoyle.regular, wide',
-  'body-la1-rookery-gargoyle.regular, ipad',
-  'body-la1-rookery-gargoyle.regular, phoneUpright',
-  'body-la1-rookery-gargoyle.regular, phoneSideways',
-  'body-la1-carrion-crow-swarm.regular, wide',
-  'body-la1-carrion-crow-swarm.regular, ipad',
-  'body-la1-carrion-crow-swarm.regular, phoneUpright',
-  'body-la1-carrion-crow-swarm.regular, phoneSideways',
-  'enemy_la1_siege_breaker_ogre.boss, ipad',
-  'enemy_la1_siege_breaker_ogre.boss, phoneUpright',
-  'enemy_la1_siege_breaker_ogre.boss, phoneSideways',
-  'enemy_la1_brigand_quarrelmaster.boss, ipad',
-  'enemy_la1_brigand_quarrelmaster.boss, phoneUpright',
-  'enemy_la1_brigand_quarrelmaster.boss, phoneSideways',
+// BY THE BAR'S READING IN LENGTHS (the lead's ruling of Dec 6, 2026, 2:37 AM MT, condition 3: "THE 14 that stay under 2.0 in
+// front of a solid stay named in the test's list, each with its place and figure; they are a row of the Phase 3 look
+// list; no picture is mended now"): each with the lowest figure of its walk (`p10`, to two places), the same by the old
+// reading of 2 px (`was`), the corner of the body's box on the still (`px`), the solid it stands in front of and the still.
+const NAMED_TOUCHING_AT: { at: string; p10: string; was: string; px: [number, number]; solid: string; still: string }[] = [
+  { at: 'body-la1-gargoyle-hound.regular, phoneUpright', p10: '1.99', was: '1.90', px: [613, 1271], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-warhorn-herald.regular, wide', p10: '1.92', was: '1.92', px: [1033, 449], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.90', was: '1.82', px: [1078, 687], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.93', was: '1.82', px: [575, 1228], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.83', was: '1.80', px: [1268, 544], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-siege-sapper.regular, wide', p10: '1.82', was: '1.82', px: [985, 504], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-rookery-gargoyle.regular, wide', p10: '1.92', was: '1.92', px: [870, 506], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.80', was: '1.80', px: [891, 528], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.76', was: '1.75', px: [938, 752], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.90', was: '1.83', px: [412, 114], solid: 'long 7', still: 'over-long' },
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.73', was: '1.73', px: [1193, 572], solid: 'small 5', still: 'over-small' },
+  { at: 'enemy_la1_siege_breaker_ogre.boss, ipad', p10: '1.94', was: '1.91', px: [963, 659], solid: 'long 3', still: 'over-long' },
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.86', was: '1.75', px: [312, 1133], solid: 'small 5', still: 'over-small' },
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.93', was: '1.75', px: [1001, 444], solid: 'small 5', still: 'over-small' },
 ];
+const NAMED_TOUCHING: string[] = NAMED_TOUCHING_AT.map((n) => n.at);
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
 const config = JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const settings = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8')) as Record<string, { value: unknown }>;
@@ -318,6 +316,12 @@ describe('the judge of the outline as baked', () => {
     expect(places).toBe(judge!.touches);
     expect(behind).toBe(judge!.behind);
     expect(found).toEqual(NAMED_TOUCHING);
+    // each named one's place and figure, as the judge found them
+    for (const n of NAMED_TOUCHING_AT) {
+      const [name, w] = n.at.split(', ') as [string, string];
+      const t = judge!.bodies[name]!.windows[w]!.touching;
+      expect({ at: n.at, p10: t.worst!.toFixed(2), was: t.at2px.worst!.toFixed(2), px: t.atPx, solid: `${t.solid!.class} ${t.solid!.id}`, still: t.solid!.still }).toEqual(n);
+    }
   });
 
   it('names no body under the gate, the giants\' painter\'s among them, and measured each one\'s edge frames as they lie', () => {
