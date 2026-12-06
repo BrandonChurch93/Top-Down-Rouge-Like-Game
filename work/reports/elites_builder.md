@@ -2,6 +2,116 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 39, the closer view, the loops bounded and the ridge raised whole (Dec 5, 2026, 9:53 PM MT), branch agent/elites, code rev 490bfbc0392619255dbe07c63e542c1e6aaf23d4
+
+The lead's rule of the closer view (Dec 5, 2026, 7:55 PM MT), the ruling of 8:13 PM and the row of the ridge.
+Over main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49), merged at 8f5d46f7; the code rev is one commit of
+tests on it. No file of src/ is changed; src/data/MANIFEST.json not moved; PICKS 82 unchanged (play.ts 57,
+cards.ts 24, reads.ts 1).
+
+### The nine rows read to their cause (READ in the tests and the hand; no fault of the rules found)
+
+The one rule of the hand that reads the view is `shown` (src/sim/enemies/elites/play.ts): a tell begins whole in
+the open (State.view less the top strip and the HUD's parts on the ground) or not at all (ENEMIES-behaviours.md
+l.37). It has four readers: a card's beginning, a later tell of a card, a Troll's pool, the ring of Ashen Finality.
+Every one of the nine rows is a bed that laid its window where no camera lays it, and then met that rule:
+- way-out (Mire Grasp, veteran), walls-clip (every card played once, as a veteran), trims-marks (a veteran lays
+  three rings), mire-rings (the veteran's third ring clamped): the elites' bed took the fixture's window, a square
+  about the ELITE at the origin (the square root of view_area_L2 a side at a view of 1, three quarters of it at
+  0.75), with the rider at mid range. The third ring of a veteran Witch lies past the rider; its paint went over
+  the closer window's side, so the card did not begin. The window of the game is about the rider.
+- bile-belly-troll (the cap counts the pools pending or live) and obsidian-scarab-guard (a field that holds no
+  raise is asked nothing): the body had travelled (a Stampede, a Lance-Charge) and the test put the rider by the
+  body's new place while the bed's window stayed about the origin; the next tell fell outside it.
+- finality-clear (5) and module (5, Ashen Finality): the enemies' driver bed stands at the data's start, with the
+  Champion put two rush ranges from the middle; his ring went over the closer window's side.
+- cards-window (threw at gathering): it laid its own window with `zoom = 1` typed and reckoned its figures from
+  it; at 0.75 its chosen places fell outside the bed.
+
+### What was mended (tests only)
+
+- (ii) tests/sim/enemies/elites/bed.ts lays the window at the window itself BY NAME (`WINDOW_ITSELF`, the
+  contract's ZOOM_NONE); `atWindowItself(bed)` does the same for a bed made by the enemies' driver or the ridges'
+  bed. Eleven files of mine stand on such a bed and are wrapped: act, bands, finality-clear, glamour-pair,
+  links-snap, module, rallies, raw-land, ridge-way-out, soak, summon-cap. D's files are not touched.
+- (i) and the ruling of 8:13 PM: cards-window reads the views from the data (the window itself, the data's start,
+  every row of field_zoom_start_choices: 0.67, 0.75, 0.83, 1.00) and lays the window about the RIDER as the real
+  rider module lays it at tick 0 of that start (its size, its zoom, its offset from the rider). The strip and the
+  HUD parts are divided by the view's own zoom; no `zoom = 1` is left. Held at every view: a card begins if and
+  only if the paint of every shape it is told with lies whole in the open, plain and veteran; the later tells,
+  the pools and the ring of Ashen Finality (the window about the place he fell). Held at every view from the
+  data's start outward: every card of the hand begins with the rider at the play's place.
+- (iii) every loop of the folder that had no bound has one, read from level_length_s (`boundOf`, `loopBound`,
+  `stepWhile` of bed.ts): bile-belly-troll (5), chime-caller, field-cleared (the longest land of the data),
+  module, obsidian-scarab-guard, places, trims-marks, walls-clip. Loops that compare a clock or count a guard
+  already had one and stand.
+- (v) nothing of a stored ride is touched.
+
+### MEASURED on this tree (the content of the code rev), each alone
+
+- (vi) tests/sim/enemies/elites with the ONE line field_zoom_start 0.75 laid over src/data/settings.json
+  (committed nowhere, put back, `git status -- src` empty after), 8:30 PM: 47 files, 47 passed; tests 2,513
+  passed, 1 skipped, 0 failed (23.96 s).
+- the same as the data stands, 8:31 PM: 47 files, 47 passed; tests 2,511 passed, 1 skipped, 0 failed (23.82 s).
+  The two tests more at 0.75 are "every card begins" at the two views the closer start adds.
+- the quick list (tests/sim/enemies, tests/sim/contract, the rider's walls-clip, the boss's elites-t0,
+  engine-math, no-clock) as the data stands, 8:34 PM: 219 files, 5,542 passed, 1 skipped, 0 failed (152.09 s).
+- tsc 0.
+- BEFORE the mends, the folder with the 0.75 line, 8:10 PM: 46 files, 9 failed, 37 passed; tests 16 failed, 852
+  passed, 1 skipped (cards-window threw at gathering, so its tests are not in the count). After bed.ts alone,
+  8:16 PM: 2 files failed (module 5, finality-clear 5), 44 passed; tests 10 failed, 1,254 passed, 1 skipped.
+- CONTROLS, each a scratch change of src/sim/enemies/elites/play.ts put back (`git diff --stat -- src` empty):
+  `shown` with the strip not on the ground (hudTop without the zoom): cards-window 173 failed, 1,404 passed; the
+  reds 57 at 0.67, 58 at 0.75, 58 at 0.83, none at the window itself. So the test fails for a rule that would
+  read the view as 1.
+  The word left out of the ridge's ask: ridge-whole 32 failed, 34 passed. The crest packed with no depth:
+  ridge-whole 32 failed, 34 passed (the other 32).
+
+### The row of the ridge (8:13 PM): tests/sim/enemies/elites/ridge-whole.test.ts, new, 66 tests
+
+Both ridge cards of the Obsidian Scarab-Guard on sixteen bearings, on the field's own raiseBarrier, lowerBarrier
+and barriersStep under a bed of the hand: one ask a crest; the barrier's shape is the ask's; its depth is the
+card's ridgeDeep_L and its length the card's ridgeLong_L; no side (along, across, the box's width and height) is
+under the card's depth. And the word and the tick (the yes of 3:43 PM): `what` 'ridge', `from` the tick it rose,
+which is the mark's liveAt; `until` its end; the owner the elite.
+- It was NOT red before it was written: READ, no rule of the hand raises a sliver (seedRidge makes the footprint
+  of the card's length and depth alone about a middle; a site not whole on open floor is not seeded; packRidges
+  asks that shape and the field copies it). Its controls are the two scratch changes above.
+- PICK of the test, not of the game: it does not read 1/1024. MARK_SLIVER_L lives in src/scenes/level/
+  mark-under.ts on the scene's branch (834eeabf), not on main, and is no rule's number; the test holds the
+  stronger thing with no number typed (every side at least the card's depth, which is over zero).
+- It stands on the field's raise under a bed, not on a ride of the real loop. `from` is the field's write.
+- UNKNOWN: whether another owner's rule (a wall of a land, a boss) raises a sliver; not mine to read.
+
+### Findings a reader should know
+
+- At 0.67 (a row of field_zoom_start_choices closer than 0.75), in the fixture's square window about the rider,
+  Crystal Hail Fan of the Blizzard Caller does not begin with the rider at the play's place: its paint is not
+  whole in the open. The if-and-only-if test holds it as the rule's own answer. At 0.75, 0.83 and 1.00 every
+  card, plain and veteran, begins. MEASURED by the test on the square bed; on a real screen's shape: UNKNOWN.
+- STATED (my probes of 8:00 to 8:22 PM, no test holds them): card beginnings on LA1.1, rider none, seed
+  20261202, at 1.00 | at a start of 0.75: wide 72 | 54, iPad 64 | 81, sideways phone 65 | 69, upright phone
+  62 | 70. LA3.3 and LA4.3 kept alive (wide and upright, both starts): every card of both elites began. LA3.6
+  kept alive: sideways 14 | 18, upright 13 | 18. LA6.6 kept alive: sideways 35 | 24, upright 25 | 15; the Dread
+  Champion began 9 | 0 on the upright phone, and the trace shows he lived 750 ticks, all at a zoom of 1.00, and
+  was killed before a card: no fault of the view. No tell of Ashen Finality was counted in any ride (the probe's
+  filter may miss it: UNKNOWN).
+- The chevrons of the 8:05 PM row: NOT DONE; the contract's word was not on agent/contract-t50 (89a461ce) at
+  8:30 PM.
+
+### WHOLE RUN 48 on the code rev 490bfbc0, MEASURED, alone on this machine
+
+Nothing beside it but the wait and the clock (the contract builder's mail of 9:23 PM was read and left until the
+run ended). 8:36:08 PM to 9:52:18 PM MT, niced, as the data stands:
+- npm test exit 0: plan-values --check, tsc 0, vitest 1,453 files, 1,453 passed, 0 failed; tests 24,741 passed,
+  0 failed, 8 expected fail, 102 skipped, 15 todo (24,866); 4,534.02 s.
+- npm run build exit 0.
+- Free disk after: 7.5 G of 25 G.
+- The three stored-ride files red in run 47 are green here: main bb9f84f1 holds the rides made anew at T49.
+NOT RUN: a whole npm test with the 0.75 line (only my folder was, as the rule asks); the nine by
+tools/replay.mjs; anything over main 054cb0ea (landed 9:27 PM, read at 9:52 PM after the run) or over the
+contract's agent/contract-t50.
+
 ## ON THE DRY JOIN: trial/t49-dry d9953bac with the riders' child 35ad3c59 (Dec 5, 2026, 3:39 PM MT), no rev of mine, nothing pushed
 
 The lead's ask of 3:27 PM. A scratch join 04ae434c on my machine alone (trial/t49-dry
