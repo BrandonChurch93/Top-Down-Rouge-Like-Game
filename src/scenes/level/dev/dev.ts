@@ -27,6 +27,7 @@ import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
 import { aimAngle } from '../aim';
+import { musterAttack, musterRowOf } from '../muster-band';
 import { foxTrailOf } from '../fox-trail';
 import { laidBoxOf, laidStrongest } from '../measure';
 import { MOUNT_BAR_ID, mountBar } from '../mount-bar';
@@ -1723,6 +1724,96 @@ function foxTrailProof(): { differ: number; x0: number; y0: number; x1: number; 
   return out;
 }
 
+/**
+ * The demo state with a Muster Line laid on it by hand, as the Warlord's role lays one (src/sim/boss/warlord.ts,
+ * startMuster, rowOf, sideMark; card W4, game-plan/ENEMIES-bosses.md l.519 to l.528): for the builder's own
+ * look at the row's band (dev/muster-still.mjs; muster-band.ts). It is NO ride of the rules and no still of
+ * the game: the band is the scene's stand-in and is never shown as art (the lead's ruling of Dec 6, 2026,
+ * 3:19 PM MT). The march runs to the right across the demo's ring; `share` under 0: the tell, half run (the
+ * way-out lanes, the marks from the start wall); else the strike, the row's front that share of the way
+ * across. The aisle's place and breadth and the row's depth are the page's own, in shares of the ring's
+ * radius, no number of the game. Gives the two bands' box in px of the canvas.
+ */
+function loadMuster(row: string, share: number): Record<string, number | string> {
+  load('demo', row, 0);
+  const state = need();
+  const ring = state.boss?.ring;
+  if (!ring) throw new Error('the demo state has no ring');
+  const MUSTER = { aisleAt: -1 / 6, aisle: 1 / 6, deep: 1 / 10 };
+  state.hazards = [];
+  const tick = state.clock.tick;
+  const span = devMarkTicks();
+  const live = share >= 0;
+  const front = -ring.r + ring.r * 2 * Math.max(0, Math.min(1, share));
+  const deep = ring.r * MUSTER.deep;
+  const to = Math.min(Math.max(front, -ring.r), ring.r);
+  const from = Math.min(Math.max(front - deep, -ring.r), to);
+  const r = (to - from) / 2;
+  const along = to - r;
+  const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  for (const side of [-1, 1]) {
+    // Across the march, counted outward on this side: the aisle's edge.
+    const edge = side * ring.r * MUSTER.aisleAt + (ring.r * MUSTER.aisle) / 2;
+    const far = Math.sqrt(Math.max(0, (ring.r - r) * (ring.r - r) - along * along));
+    const wide = ring.r - edge;
+    const across = side * (ring.r - wide / 2);
+    const back = live ? from : -ring.r;
+    const rowShape = { kind: 'capsule' as const, x0: ring.x + along, y0: ring.y + side * (edge + r), x1: ring.x + along, y1: ring.y + side * far, r };
+    const lane = { kind: 'capsule' as const, x0: ring.x - ring.r, y0: ring.y + side * (edge + ring.r), x1: ring.x + ring.r, y1: ring.y + side * (edge + ring.r), r: ring.r };
+    addHazard(state, {
+      ownerId: state.boss!.enemyId, owner: 'boss', attack: musterAttack(), class: 'Hit', phase: live ? 'live' : 'tell',
+      shape: live ? rowShape : lane, liveAt: live ? tick - span : tick + span, endAt: tick + span * 2, once: false, own: {},
+      tellAt: live ? tick - span * 3 : tick - span,
+      mark: { kind: 'stampede', shape: { kind: 'box', x: ring.x + (back + ring.r) / 2, y: ring.y + across, hx: (ring.r - back) / 2, hy: 0, w: wide / 2 }, from: live ? tick - span * 3 : tick - span },
+    });
+    box.x0 = Math.min(box.x0, rowShape.x0 - r); box.x1 = Math.max(box.x1, rowShape.x0 + r);
+    box.y0 = Math.min(box.y0, rowShape.y0, rowShape.y1); box.y1 = Math.max(box.y1, rowShape.y0, rowShape.y1);
+  }
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / state.view.w, height / state.view.h);
+  const sx = (v: number): number => width / 2 + (v - state.view.x) * px;
+  const sy = (v: number): number => height / 2 + (v - state.view.y) * px;
+  return { phase: live ? 'live' : 'tell', share, x0: sx(box.x0), x1: sx(box.x1), y0: sy(box.y0 - r), y1: sy(box.y1 + r), halfPx: r * px, pxPerL: px, ringX: sx(ring.x), ringY: sy(ring.y), ringPx: ring.r * px, tick: state.clock.tick };
+}
+
+/**
+ * THE PROOF THAT THE BAND IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
+ * the state): the picture in hand at alpha 0 is read from the graphics card twice, as the state stands and
+ * with the row's hazards under another name for that one picture (the page's own doing, put back before it
+ * answers), so that the scene lists their marks and no band; the pixels that differ are counted, with the
+ * box they lie in. No live row in the state: the count is -1.
+ */
+function musterProof(): { differ: number; x0: number; y0: number; x1: number; y1: number } {
+  const state = need();
+  const rows = state.hazards.filter((h) => musterRowOf(h) !== null);
+  if (rows.length === 0) return { differ: -1, x0: 0, y0: 0, x1: 0, y1: 0 };
+  const read = (): Uint8Array => {
+    sceneDev.show(0, 'none');
+    const px = new Uint8Array(width * height * 4);
+    stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const withBand = read();
+  const name = rows[0]!.attack;
+  for (const h of rows) h.attack = '';
+  const without = read();
+  for (const h of rows) h.attack = name;
+  const out = { differ: 0, x0: width, y0: height, x1: -1, y1: -1 };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (withBand[i] === without[i] && withBand[i + 1] === without[i + 1] && withBand[i + 2] === without[i + 2]) continue;
+      // The graphics card counts the rows from the bottom.
+      const at = height - 1 - y;
+      out.differ++;
+      out.x0 = Math.min(out.x0, x); out.x1 = Math.max(out.x1, x); out.y0 = Math.min(out.y0, at); out.y1 = Math.max(out.y1, at);
+    }
+  }
+  sceneDev.show(0, 'none');
+  return out;
+}
+
 /** What the last step of the ash's ride heard of a clearing: the event's own counts, and the tick; null where none was heard. */
 let ashHeard: { tick: number; left: number; removed: number } | null = null;
 
@@ -2169,6 +2260,8 @@ const sceneDev = {
   loadGoing,
   loadCleared,
   loadLane,
+  loadMuster,
+  musterProof,
   loadNeutral,
   loadPoint,
   loadClip,
