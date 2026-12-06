@@ -42,7 +42,7 @@ WAYS = {'today': 'TODAY', 'yards': 'WAY A, YARDS', 'pieces': 'WAY B, PIECES'}
 MODELS = {'the base tile of the grass': 'gpt_image_2_6_sunburst', 'the paving, the worn earth and the pillar': 'gpt_image_2_6_flare'}
 TAKES = 'floor reference 2 made, 1 in use; base 10, 1; decals 6, 3; earth 7, 1; drifts 2, 0; pillar reference 1, 1; pillar sheet 2, 1; none approved'
 # The script's own frames and bounds: none a number of the game.
-DIAGRAM = 1.1             # the cut's diagram against the files' px
+DIAGRAM = 0.9             # the cut's diagram against the files' px
 SHARE = {'ipad': 0.277, 'phoneUpright': 0.2, 'wide': 0.277}   # a whole window scaled down, three side by side on a page
 CUT = (568, 380)          # the iPad's panel at 100 percent
 SLAB_STEP = 12            # a px is a slab's where the bare field and the field without slabs differ by more than this of 255
