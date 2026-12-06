@@ -384,8 +384,6 @@ export function statWords<F extends { elements: LayoutElement[] }>(file: F, clea
 export interface WordInk { left: number; right: number; caps: number }
 interface FaceInk { caps: number; sides: Record<string, [number, number] | undefined>; tails?: Record<string, number | undefined> }
 const FACES = (ink as unknown as { weights: Record<string, FaceInk | undefined> }).weights;
-/** The face's own line over and under the baseline, in em (the font's `hhea`): what a word set by its LINE is centred by. */
-const LINE = ink as unknown as { rise: number; fall: number };
 
 /** The ink of a word on one line at a size and weight; null where the table has no such weight or lacks the word's first or last letter. */
 export function wordInk(text: string, sizePx: number, weight: number): WordInk | null {
@@ -430,6 +428,10 @@ export function inkPlace(room: Rect, of: WordInk, letters: number, baseline: num
 
 /** How far a tail keeps from the foot of its plate's face, in the window's own pixels (the lead's ruling of Dec 6, 2026, 4:09 AM MT: "nearer than 2 px to the inner rim"). */
 export const TAIL_CLEAR_PX = 2;
+/** What a sum of laid lengths may add, in px: far under a pixel. */
+const FILL_HAIR_PX = 1e-6;
+/** A letter or a figure: what a word must hold to have a capital's height to stand by. */
+const LETTER = /[\p{L}\p{N}]/u;
 
 /** How far the deepest tail of a word's letters reaches under the baseline at a size and weight, in px; null where the word holds no letter with a tail or the table has no such weight. */
 export function tailOf(text: string, sizePx: number, weight: number): number | null {
@@ -439,15 +441,33 @@ export function tailOf(text: string, sizePx: number, weight: number): number | n
   return deep.length === 0 ? null : Math.max(...deep) * sizePx;
 }
 
-/** The foot of a plate's LIT FLAT FACE as the part is laid on `box` (src/ui/part-edges.json `face`; the lead's ruling of 4:09 AM: "the bound is its LIT FLAT FACE"), a row of the window; null where the table does not tell the part's face. */
-export function faceFoot(drawn: Drawn, box: Rect): number | null {
+/** The faint row the canvas draws under an outline's last (a letter's edge is drawn soft): a reader of the still counts it as the tail's ink. */
+export const TAIL_SOFT_PX = 1;
+
+/**
+ * The LIT FLAT FACE of a plate as the part is laid on `box`, up and down (src/ui/part-edges.json `face`; the
+ * lead's ruling of 4:09 AM: "the bound is its LIT FLAT FACE: from the first row under the top's shade and
+ * highlight to the last row above the bottom's hairline or shade"): where it begins and where it ends, in the
+ * window's pixels; null where the table does not tell the part's face.
+ */
+export function faceRows(drawn: Drawn, box: Rect): { top: number; foot: number } | null {
   if (!('part' in drawn)) return null;
   const row = EDGES[drawn.part];
   if (row?.face === undefined) return null;
   const whole = drawn.kind === 'whole';
   const sy = whole ? drawn.height / row.size[1] : (drawn as { scale: number }).scale;
   const high = whole ? drawn.height : drawn.height * sy;
-  return Math.min(box.y + box.height, drawn.y + high) - row.face[3] * sy;
+  return { top: Math.max(box.y, drawn.y) + row.face[1] * sy, foot: Math.min(box.y + box.height, drawn.y + high) - row.face[3] * sy };
+}
+
+/** What `capsOnPlates` asks of the kit about a thing that is drawn. */
+export interface PlateWords {
+  /** A plate of the kit: a button, a tab, a pill, a strip, a bar's track (the register's own word). */
+  plate(item: Item): boolean;
+  /** A plate with a well: a bar's track, whose fill is laid in it. */
+  well(item: Item): boolean;
+  /** The plate's lit flat face as laid, up and down; null where the table does not tell it. */
+  face(item: Item): { top: number; foot: number } | null;
 }
 
 /**
@@ -464,24 +484,38 @@ export function faceFoot(drawn: Drawn, box: Rect): number | null {
  *   seventh reader's row 139), the words of a card or a box on a frame (rows 84 and 70);
  * - no other word that is seen stands on the same plate: a name over its kind word on one banner keep the
  *   file's own lines (row 100).
+ * A BAR'S FILL IS NO SECOND PLATE: where the thing a word stands on is no plate and lies inside a plate with a
+ * well drawn before it that holds the word's middle too (the fill in its track), the word stands on that
+ * plate: a figure on a bar keeps its mark whatever share the fill shows.
+ * A DASH IS NOT MARKED: a word with no letter and no figure has no capital to stand by, and set by a capital's
+ * height it lands where a hyphen sits, under the middle (the sixth and seventh readers, on 870c50b92).
  * THE TAIL RULE (the same ruling: "a tail (g, y, p, q, j) may not touch a rim; where capitals in the middle put
- * a tail nearer than 2 px to the inner rim, the word is lifted just enough to clear 2 px"; row 141): a marked
- * word whose deepest tail (`tailOf`), with its capitals in the middle of its box, would end nearer than
- * `TAIL_CLEAR_PX` to the foot of its plate's face (`footOf`) carries a `lift`, in whole pixels: the painter
- * sets it that much higher, and never higher than a word set by its line stands (main's baseline): a plate too
- * low for its letters keeps main's place. A plate whose face the table does not tell lifts nothing.
+ * a tail nearer than 2 px to the inner rim, the word is lifted just enough to clear 2 px"; row 141), COUNTED IN
+ * WHOLE ROWS as a reader counts them on the still: the baseline's row is the painter's (`inkRow`: the
+ * capitals' middle at the box's middle, on a whole pixel); the tail's last row is its outline's deepest
+ * (`tailOf`) and one faint row more (`TAIL_SOFT_PX`); the face's last row is the last whole one over its foot
+ * (`face`). A marked word with fewer than `TAIL_CLEAR_PX` rows clear under its tail carries a `lift`, in whole
+ * pixels, that leaves just so many. ON A PLATE TOO LOW FOR ITS LETTERS (the capitals and the tail and 2 rows
+ * each way are more than the face holds) the lift ends where the word's ink, capitals' top to tail's end,
+ * stands in the middle of the face: the capitals are not pushed on the plate's top to clear its foot. Such a
+ * row is the kit's (the plate is too low). A plate whose face the table does not tell lifts nothing. A word
+ * made smaller to fit its room is counted at its whole size (the composer does not know the fit).
  * The marks are changed in `items` in place.
  */
-export function capsOnPlates(items: Item[], isPlate: (item: Item) => boolean, footOf: (item: Item) => number | null): void {
+export function capsOnPlates(items: Item[], kit: PlateWords): void {
   const midOf = (r: Rect): { x: number; y: number } => ({ x: r.x + r.width / HALF, y: r.y + r.height / HALF });
+  const inside = (inner: Rect, outer: Rect): boolean => inner.x >= outer.x - FILL_HAIR_PX && inner.y >= outer.y - FILL_HAIR_PX && inner.x + inner.width <= outer.x + outer.width + FILL_HAIR_PX && inner.y + inner.height <= outer.y + outer.height + FILL_HAIR_PX;
   const under = (n: number): number => {
     const mid = midOf(items[n]!.rect);
+    let first = -1;
     for (let i = n - 1; i >= 0; i -= 1) {
       const it = items[i]!;
       if (it.kind === 'text' || (it.piece === undefined && it.fill === null)) continue;
-      if (mid.x >= it.rect.x && mid.x <= it.rect.x + it.rect.width && mid.y >= it.rect.y && mid.y <= it.rect.y + it.rect.height) return i;
+      if (!(mid.x >= it.rect.x && mid.x <= it.rect.x + it.rect.width && mid.y >= it.rect.y && mid.y <= it.rect.y + it.rect.height)) continue;
+      if (first < 0) { if (kit.plate(it)) return i; first = i; continue; }
+      if (kit.well(it) && inside(items[first]!.rect, it.rect)) return i;
     }
-    return -1;
+    return first;
   };
   if (!items.some((item) => item.kind === 'text' && item.caps === true)) return;
   const stands = items.map((item, n) => (item.kind === 'text' && item.alpha > 0 ? under(n) : -1));
@@ -493,17 +527,18 @@ export function capsOnPlates(items: Item[], isPlate: (item: Item) => boolean, fo
     const plate = on >= 0 ? items[on]! : null;
     const alone = plate !== null && (count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0);
     const middle = plate !== null && Math.abs(midOf(plate.rect).y - midOf(item.rect).y) <= (item.unit ?? 1) / HALF;
-    if (plate === null || !isPlate(plate) || !alone || !middle) { delete item.caps; return; }
+    if (plate === null || !kit.plate(plate) || !alone || !middle || !LETTER.test(item.text)) { delete item.caps; return; }
     const tail = tailOf(item.text, item.sizePx, item.weight);
     const caps = capsOf(item.sizePx, item.weight);
-    const foot = tail === null || caps === null ? null : footOf(plate);
-    if (tail === null || caps === null || foot === null) return;
-    const over = midOf(item.rect).y + caps / HALF + tail - (foot - TAIL_CLEAR_PX);
-    // Never higher than main's baseline (the word set by its line: the line's middle at the box's middle): a
-    // plate too low for its letters ("Escaping" on the escape bar's pill) keeps main's place, and its capitals
-    // are not pushed onto the plate's top to clear its foot. Such a row is the kit's (the plate is too low).
-    const most = Math.max(0, Math.floor(caps / HALF - ((LINE.rise - LINE.fall) * item.sizePx) / HALF));
-    if (over > 0) item.lift = Math.min(Math.ceil(over), most);
-    if (item.lift === 0) delete item.lift;
+    const face = tail === null || caps === null ? null : kit.face(plate);
+    if (tail === null || caps === null || face === null) return;
+    // The baseline's row with the capitals in the middle of the box, as the painter rounds it.
+    const base = Math.round(midOf(item.rect).y + caps / HALF);
+    const need = base + Math.ceil(tail) - 1 + TAIL_SOFT_PX + TAIL_CLEAR_PX - (Math.floor(face.foot) - 1);
+    if (need <= 0) return;
+    // Where the ink stands in the middle of the face: the capitals' top as far under the face's top as the tail's end over its foot.
+    const centred = Math.max(0, Math.round(base - (face.top + face.foot + caps - tail) / HALF));
+    const lift = Math.min(need, centred);
+    if (lift > 0) item.lift = lift;
   });
 }

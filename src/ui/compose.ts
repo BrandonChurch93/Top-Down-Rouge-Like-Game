@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { capsOf, capsOnPlates, faceFoot, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { capsOf, capsOnPlates, faceRows, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
 import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -1425,10 +1425,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit
   // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`), and a word
   // with a tail is lifted clear of the foot of its plate's lit face (the tail rule of the same ruling).
-  capsOnPlates(
-    items,
-    (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
-    (item) => (item.kind !== 'text' && item.piece !== undefined ? faceFoot(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
-  );
+  capsOnPlates(items, {
+    plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
+    well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
+    face: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+  });
   return { items, controls, scrolls };
 }
