@@ -178,9 +178,10 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
       // A description that stands alone has the whole room of the sample's lines, and every line it may take.
       const alone = isDesc && lines.length === 1;
       // Risen, it gives up the room of the sample's lines its own words do not fill (as the face measures them
-      // where its widths have come, else as the stand-in face tells), and no more of it than the rise.
-      const own = !alone || rise <= 0 ? 0 : Math.max(lineH * takes, form.need({ ...copy, box: [x, y, width, lineH * takes], lines: may, size, text: undefined, text_key: line.key, vars: line.vars })?.height ?? 0);
-      const h = alone ? Math.max(lineH * takes, sampleEnd - top - rise, own) : lineH * takes;
+      // where its widths have come, else as the stand-in face tells), and no more of it than the rise. Where the
+      // feet stand beside the body (the sideways phone's row) no rule rises, and it keeps the whole of it.
+      const own = !alone || rise <= 0 || !footsUnderBody(p) ? 0 : Math.max(lineH * takes, form.need({ ...copy, box: [x, y, width, lineH * takes], lines: may, size, text: undefined, text_key: line.key, vars: line.vars })?.height ?? 0);
+      const h = alone ? Math.max(lineH * takes, sampleEnd - top - (footsUnderBody(p) ? rise : 0), own) : lineH * takes;
       copy.box = [x, y, width, h];
       copy.lines = alone ? may : takes;
       if (copy.size !== undefined) copy.size = size;
