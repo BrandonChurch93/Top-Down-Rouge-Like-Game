@@ -498,6 +498,21 @@ function totalText(total: number): string {
 }
 
 /**
+ * A weapon's damage a second (the lead's row (5) of Dec 6, 2026, 8:51 AM MT: "a weapon whose total is above 0
+ * never reads 0: under 1 a second it is written with one decimal place and never less than 0.1"). From one a
+ * second up it reads whole, as the list wrote it till now (`count`, the nearest).
+ * PICK (the row names no rounding; the total beside it is "CUT, NEVER ROUNDED UP", addendum 040): the tenth is
+ * cut, so that no rate under one reads 1.0. A total of nought reads 0, as before.
+ */
+const RATE_PLACES = 1; // "one decimal place"
+function rateText(total: number, heldS: number): string {
+  const rate = total / heldS;
+  if (!(total > 0) || rate >= 1) return count(rate);
+  const tenth = TEN ** RATE_PLACES;
+  return (Math.max(1, Math.floor((total * tenth) / heldS)) / tenth).toFixed(RATE_PLACES);
+}
+
+/**
  * The mount's row of the list Damage by weapon (the lead's order of Dec 6, 2026, 7:54 AM MT, row (2), and his
  * ruling of 7:25 AM MT, (a): the row's name "should say it is the mount's"): the words of the data builder's key
  * with the word of the line's element in its blank, both by their keys. The rules count a mutation line's damage
@@ -561,7 +576,7 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
     const line = mountLineOf(item);
     for (const k of kids(row)) {
       if (/^damage name /.test(k.name)) setText(k, line === undefined ? nameOf(item) : words(MOUNT_ROW, { element: words(`card.element.${line}`) }));
-      else if (k.text_key === 'run.result.damage_dps') { if (heldS > 0) k.vars = { dps: count(damage / heldS) }; else k.hidden = true; }
+      else if (k.text_key === 'run.result.damage_dps') { if (heldS > 0) k.vars = { dps: rateText(damage, heldS) }; else k.hidden = true; }
       else if (/^damage (?!art |row )/.test(k.name) && k.text !== undefined) setText(k, totalText(damage));
       // PICK (K5, the lead's ruling of Dec 5, 2026, 5:35 AM MT: "On a results row with no picture of its own
       // (a mutation's line) the picture's place is left EMPTY: no dark box, no plate, no ring; the row's rule,
