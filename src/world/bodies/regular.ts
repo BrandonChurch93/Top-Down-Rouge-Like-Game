@@ -288,13 +288,14 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // asked of the sink by the plain frame's own numbers (flash.ts: a made flash's box, size and anchor are its
     // plain frame's), in the flash's place of the order. A SINK WITHOUT THE WORD LAYS NO SUCH FLASH: there is no
     // stored frame to lay in its stead. The layers of FLASH.stored are laid by `picture`, as before.
-    const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0): void => {
+    const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0, add = false): void => {
       const frame = `${body.part}/${name}`;
       const from = name.startsWith(FLASH.prefix) ? madeOf(frame) : null;
       const p = frames(from ?? frame);
       if (!p) return;
       const w = p.wL * scale * facing, h = p.hL * scale * (1 + pose.squash), ax = p.ax - sx / p.wL, ay = p.ay - sy / p.hL;
-      if (from === null) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
+      if (from === null && add) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay, true);
+      else if (from === null) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
       else if (sink.shapeOf !== undefined) sink.shapeOf(from, x, y, w, h, rot, rgb, a, ax, ay);
     };
     // One layer of the key (`kind` empty, `edge-` or `flash-`): the whole key's, or, while the head travels,
@@ -344,7 +345,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // dark"): a wash laid over a key that holds its dark edge pales the edge with the body, and a held body without an
     // edge over a danger mark is the fault the ice's allowance forbids. Such a body held in its ice is DRAWN IN THE
     // ICE'S COLOUR (ice.ts, iceTint: the colour times the key, so a dark pixel stays dark) and no wash is laid on it
-    // below. The trial and its measures: assets-src/body-common/proof/edge-dark.json.
+    // below; it is laid once more there, added (the fifth way). The trial and its measures: assets-src/body-common/proof/edge-dark.json.
     const tinted = baked && !shift && within;
     if (!shift) {
       lay('', gx, iy, tinted ? iceTint() : WHITE, alpha);
@@ -376,11 +377,15 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       if (within) {
         // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
         // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
-        // (a baked body wears its veil as its own colour, above: no wash, and nothing of it to ask of the marks)
-        if (!tinted) {
-          const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
-          lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
-        }
+        const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
+        if (!tinted) lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
+        // THE FIFTH WAY of the trial (the lead's order of Dec 6, 2026, 7:53 AM MT: "the tint AND the key added at the
+        // wash's opacity"): a baked body wears its veil as its own colour, above, and no wash; the colour alone reads
+        // as shaded, not iced. So it is laid ONCE MORE, ADDED, in the same colour at the opacity its wash had (at half
+        // clear of a mark, whole over one, where its cluster gives way: ice.ts, iceVeil): frost on its lit parts, and
+        // a dark pixel added to itself stays dark. It ends a batch before and after it: up to two draw calls a held
+        // baked body, none for any other.
+        else one(key, gx, iy, iceTint(), veil.alpha * alpha, 0, 0, true);
         layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }

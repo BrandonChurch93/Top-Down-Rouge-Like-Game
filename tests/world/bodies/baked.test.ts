@@ -96,7 +96,7 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     }
     // a baked elite: its lines by code as they are, its key in the ice's colour, and no wash
     const e = heldOf(baked, 'elite');
-    expect(keyOf(e).map((l) => l.tint)).toEqual([ice]);
+    expect(keyOf(e).map((l) => [l.tint, l.add])).toEqual([[ice, false], [ice, true]]);
     expect(washOf(e)).toHaveLength(0);
     expect(e.filter((l) => l.frame.includes('/flash-')).length).toBeGreaterThan(0);
     // a baked body that is not held is drawn plain
