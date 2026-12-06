@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 6, 2026, 4:45 PM MT: THE RIM'S EIGHTH SHEET (land 2): three takes of leaves alone for the feet and a second figure for the right wall (the lead's ruling of 9:45 AM MT). A sheet, nothing cut, nothing packed
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHAT IT IS: takes 7 and 8 (two calls of one prompt: two upright strips of ivy alone for a side's foot) and take 9 (two lying strips for the upper run's foot), model `gpt_image_2_6_sunburst` named in each call, written 4:28 PM MT, bytes untouched; 3 made, 3 kept as working pictures, 0 approved. `assets-src/walls-la2/proof_eighth.py` lays takes 7 and 8 in memory as the left wall's foot, builds a second figure for the right wall's spread of light and dark in memory, and makes the page. No file of `make.py` moves; nothing is in a pack or in `src/`; the rim rides nothing.
+- THE PAGE: `assets-src/walls-la2/proof/Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, eighth sheet, three takes of leaves alone for the feet and a second figure for the right wall, the bodies as on main 7e5612b0 - 1338x6083.jpg` (JPEG of quality 92, 2,511,109 B) and `proof/eighth-sheet.json`. Six stills on the upright phone, 100 percent: the left wall with today's foot, with take 7's, with take 8's; the right wall as cut now, with the second figure, with the figure and take 7's leaves turned over.
+- MEASURED by the script on the drawn stills before the page is written: every two stills set side by side differ px for px; a take's foot changes the left wall's still on the ground's side of the line alone (146578 px take 7, 148374 px take 8); the foot's reach inside the line as drawn, most: today 0.389 L, take 7 1.221 L, take 8 1.065 L.
+- A FAULT OF MINE NOT BORNE OUT (MEASURED on the pieces by the script): the seventh sheet said the right side's take holds less of light and dark. The spread of the lit part's lightness is left 32.36, right 30.87 of 255: nearly alike already. The second figure (the power 1.0637) brings it to 32.37 and the eye reads no change at 100 percent. What reads flat on the right is larger, plainer leaves and no moss yellow; a figure does not cure that.
+- WHAT A FRESH EYE WOULD FAULT (whole in `eighth-sheet-faults.txt` and on the page), worst first: the leaves begin on one straight upright line where the wall's picture ends (the right wall top to bottom; the left where a bare trunk comes to the line); the ivy is one cold blue green plant and hides the wall's own ferns, flowers and roots' toes; a body at the line stands in ivy that reaches as far as 1.2 L; the tongues come evenly, as teeth; the second figure is not seen.
+- MY PICK: none of the three is cut for the feet as they are. Of the two, take 8 reads less toothed. If leaves are wanted: take 8 at a reach held to today's (about 0.4 L left, 0.7 L right) and lapped a few px over the wall so the line is hidden, shown on a ninth sheet first. The second figure is dropped; a new take of the right side is the cure of what reads flat there.
+- RUN (said as run): `python3 assets-src/walls-la2/proof_eighth.py` twice (exit 0; 3 min 52 s and 3 min 46 s), alone; `RIM_SHOWN_OUT=out/work/floors/rim-shown npx vitest run tests/world/floors/rim-shown.test.ts` (1 file, 160 passed). No whole run, no build on this commit: a sheet rides in no round.
+- NOT DONE: take 9 laid on the upper run; the corners; the lower rim; the other three windows.
+
 ## Dec 6, 2026, 4:25 PM MT: PACKET 3 OF THE BLIND READING, the denser lay on the iPad and the sideways phone (the lead's orders of 8:30 AM and 3:44 PM MT). Made, not yet read by anyone
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
