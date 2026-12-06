@@ -67,6 +67,8 @@ export class GroundCap {
     this.begin.label = CAP_TURN;
     this.end.label = CAP_TURN;
     this.shown.label = CAP_SHOWN;
+    // Laid plainly over what stands under it, as the engine's filter laid its picture, whatever its parents say.
+    this.shown.blendMode = 'normal';
     this.hide();
   }
 

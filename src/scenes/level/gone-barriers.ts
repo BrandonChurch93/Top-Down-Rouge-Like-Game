@@ -49,8 +49,14 @@ export type BarrierEnd = (typeof BARRIER_END)[keyof typeof BARRIER_END];
  * word, the lords' pike rows (src/sim/boss/lords/frame.ts) and the Gargoyle's crash (src/sim/boss/skylord.ts)
  * among them, so today every early end is told 'lowered'. Read as spent, the pike rows would sink no more
  * and the lead's ruling of Dec 5, 2026, 9:29 AM MT, (4), would be undone): while this is false a barrier
- * told 'lowered' is read as before the word, by the two ticks (early: shattered) and, for a Skylord's block,
- * by its fight's word. To undo, the day the owners say their words: true, one line.
+ * told 'lowered' is read as ended before its time (shattered: a row sinks) and, for a Skylord's block, by
+ * its fight's word. To undo, the day the owners say their words: true, one line.
+ * WHENEVER IT WENT: the field tells 'spent' of a barrier it takes off at its until, so one told 'lowered'
+ * was taken off by its owner, also where that falls on the very tick of its until. MEASURED by the lords
+ * builder on the real loop (Dec 5, 2026, 9:35 PM MT, his tests/sim/boss/lords/pikes-end-tick.test.ts, not
+ * yet on main): Vane's first Pike Wall of LA1.10, rows raised at tick 388 with until 455, 'lowered' told ON
+ * tick 455. Read by the two ticks that was spent, and the rows were gone in one step at every plain end of
+ * a Pike Wall. The two ticks are asked only where no event tells the end.
  */
 export const LOWERED_IS_SPENT: boolean = false;
 
@@ -184,7 +190,10 @@ export class GoneBarriers {
         // The end's own word where the tick's events say it (LOWERED_IS_SPENT, above); else the two ticks.
         const how = this.ended.get(id);
         const told = how === 'shattered' || how === 'spent' || (how === 'lowered' && LOWERED_IS_SPENT);
-        const state: BarrierEnd = told ? (how === 'shattered' ? BARRIER_END.shattered : BARRIER_END.spent) : now >= was.until ? BARRIER_END.spent : BARRIER_END.shattered;
+        // Told 'lowered' its owner took it off: it ended before its time WHENEVER it went, also on the very
+        // tick of its until, where the two ticks alone would say spent (a Pike Wall's rows at every plain end).
+        const early = how === 'lowered' || now < was.until;
+        const state: BarrierEnd = told ? (how === 'shattered' ? BARRIER_END.shattered : BARRIER_END.spent) : early ? BARRIER_END.shattered : BARRIER_END.spent;
         this.gone.push({ id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state, told, what: was.what, solid });
       }
     }

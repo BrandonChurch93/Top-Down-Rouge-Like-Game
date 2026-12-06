@@ -169,7 +169,7 @@ describe('the ground looks as one layer at the most opacity of a ground effect (
       expect(shown(layer).length).toBe(want.ground.length);
       expect(shown(box).length).toBe(want.before.length + want.after.length);
       if (want.ground.length === 0) return;
-      const under = (box.children as Container[]).slice(0, box.getChildIndex(layer)).filter((c) => c.visible && c.label !== WASH_TURN);
+      const under = (box.children as Container[]).slice(0, box.getChildIndex(layer)).filter((c) => c.visible && c.label !== WASH_TURN && !ofTheCap(c));
       expect(under.length).toBe(want.before.length);
     };
     // Fewer things before the ground looks: no hazard, so no mark.
