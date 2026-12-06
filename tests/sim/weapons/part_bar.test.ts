@@ -18,7 +18,7 @@ import { noteDeparture, stubRider } from '../../../src/sim/contract/index';
 import type { EnemiesModule, Enemy, RiderModule } from '../../../src/sim/contract/index';
 import { killEffects, killsNoted, send, stepped, takeKills } from '../../../src/sim/weapons/frame';
 import type { Fire } from '../../../src/sim/weapons/frame';
-import { checkRows, liftMarks, rowSetting, run, still, testEnemies, weaponFixture } from './helper';
+import { checkRows, forward, liftMarks, rowSetting, run, still, testEnemies, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
 
 const share = settingNumber('boss_kill_proc_every_share');
@@ -71,8 +71,8 @@ function scene(shared: boolean, weapon = STRIKER, row: CheckRow = strikerRow, ri
   const hits: Landed[] = [];
   const fx = weaponFixture(weapon, row.rank, row.form, { modules: { enemies: barEnemies(hits), ...(rider ? { rider } : {}) } });
   const far = Math.max(fx.state.view.w, fx.state.view.h);
-  const boss = still(fx, -fx.state.rider.facing * far, 0, 'boss');
-  const part = still(fx, -fx.state.rider.facing * far, 0, 'part');
+  const boss = still(fx, -forward(fx).x * far, 0, 'boss');
+  const part = still(fx, -forward(fx).x * far, 0, 'part');
   part.owner = 'boss';
   for (const e of [boss, part]) {
     e.maxHp = BAR;
