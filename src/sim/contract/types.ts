@@ -1219,6 +1219,15 @@ export interface Hazard {
    * T49 (the same): the length of the way behind a travelling shot, in L, from its mouth along the path it
    * flew (not the straight line, where it turns): nought at the release, and its maker adds each tick's step
    * on the tick it lays the shot again. Never under nought (shotStrays of state.ts). Absent as `mouth` is.
+   * T51 (the second boss roles' builder's question of Dec 6, 2026, 1:36 AM MT, which end): a shot is laid
+   * each tick as the piece of its line flown in that tick, and `flown` is the way from the mouth to the
+   * first end of the piece laid on that tick (the place of `prev`), not to the shot's place now. So it is
+   * nought on the tick of the release, whose piece runs from the mouth; on the last tick it is the line's
+   * length less the last step; and the mouth and `flown` along the path are the piece's first end on every
+   * tick. It is the count the scene kept in the word's place (src/scenes/level/shot-flights.ts), which adds
+   * the share of the tick's piece for the head in a picture.
+   * Who owes the two words: a travelling shot alone, a hazard laid live and once as such a piece. A mark on
+   * the ground with a clock (a thrown or a rolling keg) owes neither.
    */
   flown?: number;
   /**

@@ -1145,3 +1145,9 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - PICK (`world.ts`, at the key; LA1-borderland-keep.md l.138): a dead part's item keeps the word of its last living tick, as it stood. The first reading gave a dead part none; the scene's builder said no at 1:08 AM MT: a standard that lay when its boss was killed would be drawn standing, to fall a second time. To undo: one line of the scene (`model.ts`, `layDead`) and the sentence.
 - Who: the scene's builder hands it on; the giants' painter reads it. No type but this key moved.
 - Held by `tests/sim/contract/world-part-stand.test.ts` (6 tests; red first: 1 of 5 and tsc 14 lines, then 1 of 6 for the dead part's word).
+
+### T51: `Hazard.flown`, which end (Dec 6, 2026, 1:47 AM MT; the second boss roles' builder's question of 1:36 AM MT, answered at 1:41 AM MT)
+
+- The sentence over `flown` (`types.ts`) says it now in so many words: the way from the mouth to the FIRST end of the piece laid on that tick (the place of `prev`), nought on the tick of the release, whose piece runs from the mouth; the line's length less the last step on the last tick. It is the count the scene kept in the word's place (`src/scenes/level/shot-flights.ts`), which adds the share of the tick's piece for the head in a picture.
+- Who owes `mouth` and `flown`: a travelling shot alone. A mark on the ground with a clock (a thrown or a rolling keg) owes neither.
+- Words alone: no type moved and `shotStrays` is as it was. Held by `tests/sim/contract/shot-mouth-flown.test.ts` (6 tests; red first: 1 of 6).
