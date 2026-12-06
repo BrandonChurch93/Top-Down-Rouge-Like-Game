@@ -24,8 +24,8 @@ const TOUCH = settingNumber('pickup_collect_radius_L');
 /** The regulars marked to carry food, of the field's own part. */
 const foodCarriers = (f: FieldFixture): number[] => (f.state.field.own as unknown as { foodCarriers: number[] }).foodCarriers;
 const sumXp = (f: FieldFixture) => f.state.field.gems.reduce((n, g) => n + g.xp, 0);
-/** A place out of the rider's reach and out of the view, the i-th of a row. */
-const farPlace = (f: FieldFixture, i: number) => ({ x: f.state.view.w + i, y: f.state.view.h });
+/** A place out of the rider's reach and out of the view, the i-th of a row: past the window itself (view.base), so past whatever the field shows of it. */
+const farPlace = (f: FieldFixture, i: number) => ({ x: f.state.view.base.w + i, y: f.state.view.base.h });
 
 describe('the gem merge (BALANCE-build.md l.134)', () => {
   it('gem_merge_over + 1 gems leave gem_merge_over objects, and no experience is lost', () => {
@@ -128,7 +128,8 @@ describe('collection (BALANCE-build.md l.118)', () => {
 
   it('a pulled gem flies each tick by the speed of its own flight: a long flight is taken sooner than at the first speed', () => {
     const f = fieldFixture();
-    const far = f.state.view.w / 2;
+    // The flight's length: half the window itself (view.base), whatever zoom the field shows, so the flight outlasts the ticks read.
+    const far = f.state.view.base.w / 2;
     f.state.build.derived.pickupRadius = far;
     field.place(f.state, f.ctx, { kind: 'gem', pos: { x: far, y: 0 }, xp: settingNumber('xp_fodder') });
     // A second gem comes into reach later: its flight starts at the first speed again.
