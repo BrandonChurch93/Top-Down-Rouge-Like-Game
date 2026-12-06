@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, capsOf, capsOnPlates, faceRows, headWords, lineGroups, pairWords, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { besideInk, capsOf, capsOnPlates, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -1005,11 +1005,13 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
   // a copy of the file's top row, in the file's own units, before anything is laid. Every other file is as carried.
   const roomsOf = options.rooms ?? ((piece: Piece, rect: Rect): PlateRooms | null => plateRooms(COMMITTED, piece, rect));
+  // Before anything else: where a card or its seal would lie on a slot of the top strip, no slot of the strip is laid
+  // (the lead's order of Dec 6, 2026, 10:06 AM MT; src/ui/strip-words.ts `slotsClear`): the carry's own way at that window's other Text sizes.
   // Then the words of the run's top strip take the clear rooms of their plates and are set by their ink (the
   // lead's rule of Dec 5, 2026, 10:01 PM MT; src/ui/strip-words.ts `stripWords`): the plates' inner edges are
   // the committed register's (`clearOf`), as the rooms above; a file with no word of the strip is as it was.
   const plated = platedWords(
-    carried,
+    slotsClear(carried),
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
     (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
   );

@@ -231,9 +231,44 @@ export const SLOT_PART = 'slot.hud';
 /** What a card shows over the strip's row: its frame and its wax seal, by the parts their files name (a part, or one of its family). */
 export const CARD_PARTS: readonly string[] = ['card.frame', 'seal'];
 
-/** THE CARDS WITH THEIR SEALS STAY CLEAR OF THE SLOTS: not yet built (the red test stands first: tests/ui/cards-clear-of-slots.test.ts). */
+/**
+ * THE CARDS WITH THEIR SEALS STAY CLEAR OF THE SLOTS (the lead's order of Dec 6, 2026, 10:06 AM MT, on the second
+ * screens builder's found fault: the sideways phone at Text 125, the chest's peak of three cards, a card's seal
+ * over relic slots 5 and 6 of the top strip). The carried files are not moved; the cure is the carry's OWN way:
+ * on that same window the files of Text 100 and Text 150 lay no slot at that peak, the cards take the room. So:
+ * where a card's frame or a wax seal (`CARD_PARTS`), laid after a slot of the strip, lies on it, the file is
+ * given back with no slot of the strip, and with none of the pieces the file lays on a slot (its ready frame and
+ * star). A slot of the strip is a part `SLOT_PART` of the file's top row that is pinned to the window; a card's
+ * own slots (a fusion's two weapons) stand inside the card and are not the strip's; a slot under a panel is not
+ * seen and nothing lies on it. A file whose cards are clear is given back itself.
+ */
 export function slotsClear<F extends { elements: LayoutElement[] }>(file: F): F {
-  return file;
+  const slots = file.elements.map((el, at) => ({ el, at, box: boxOf(el) })).filter((s): s is { el: LayoutElement; at: number; box: Box } => s.box !== null && s.el.part === SLOT_PART && s.el.pin !== undefined && s.el.hidden !== true);
+  if (slots.length === 0) return file;
+  const first = slots[0]!.at;
+  const meet = (a: Box, b: Box): boolean => Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]) > 0 && Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]) > 0;
+  const isCard = (el: LayoutElement): boolean => el.part !== undefined && CARD_PARTS.some((card) => el.part === card || el.part!.startsWith(`${card}.`));
+  // A slot that a later, larger part of the top row holds whole is not seen (the Settings' panel over a paused run): nothing lies ON it.
+  const seen = slots.filter((s) => !file.elements.some((el, at) => {
+    const own = boxOf(el);
+    return at > s.at && own !== null && el.part !== undefined && !isCard(el) && own[2] * own[3] > s.box[2] * s.box[3] && own[0] <= s.box[0] && own[1] <= s.box[1] && own[0] + own[2] >= s.box[0] + s.box[2] && own[1] + own[3] >= s.box[1] + s.box[3];
+  }));
+  // A card's pieces lie in its own row of the file, each box told from its holder's corner.
+  const over = (els: readonly LayoutElement[], dx: number, dy: number): boolean => els.some((el) => {
+    const own = boxOf(el);
+    if (own === null || el.hidden === true) return false;
+    const at: Box = [own[0] + dx, own[1] + dy, own[2], own[3]];
+    return (isCard(el) && seen.some((s) => meet(at, s.box))) || over(el.children ?? [], at[0], at[1]);
+  });
+  if (seen.length === 0 || !over(file.elements.slice(first + 1).filter((el) => el.part !== SLOT_PART), 0, 0)) return file;
+  const gone = new Set(slots.map((s) => s.at));
+  // What the file lays on a slot, in its top row and pinned as the slot is: the slot's own (a ready frame and its star).
+  file.elements.forEach((el, at) => {
+    const own = boxOf(el);
+    if (own === null || gone.has(at) || at < first || el.pin === undefined || isCard(el)) return;
+    if (slots.some((s) => s.el.pin === el.pin && own[0] >= s.box[0] && own[1] >= s.box[1] && own[0] + own[2] <= s.box[0] + s.box[2] && own[1] + own[3] <= s.box[1] + s.box[3])) gone.add(at);
+  });
+  return { ...file, elements: file.elements.filter((_, at) => !gone.has(at)) };
 }
 
 /** A boxed control of the strip: the part its files name for the Pause box, and any of its family. */
