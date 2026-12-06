@@ -369,4 +369,5 @@ def main():
     print(f'least moved {least} px; worst middle off {worst} px')
 
 
-main()
+if __name__ == '__main__':
+    main()

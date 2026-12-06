@@ -37,6 +37,7 @@ import type { GreatFacts } from './great';
 import type { StrayFacts } from './strays';
 import type { KegFacts } from './kegs';
 import { shotPainter } from './shots';
+import { pyreRing } from './pyre';
 import { unbrokenWave } from './unbroken';
 import { shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
@@ -271,6 +272,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     censer: (s) => censerSmoke(book, s, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber('weapon_ground_alpha_max')),
     curse: (s) => curseVine(book, s, settingNumber(CURSE_PART_SETTING)),
     unbrokenWave: (s) => unbrokenWave(book, s, settingNumber(BULWARK_PART_SETTING), proseNumber('w_bulwark_wave_from_L')),
+    pyre: (s) => pyreRing(book, s, trailBandL(), settingNumber(FIREBALL_PART_SETTING)),
   }, effects, shapeFacts());
 }
 

@@ -75,6 +75,7 @@ import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt,
 import type { LegLook } from './strays';
 import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
+import { pyreRing } from '../pyre';
 import { FIREBALL_PART_SETTING } from '../open';
 import type { PyreWords } from './pyre';
 import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
@@ -334,7 +335,9 @@ let kegged: Kegged | null = null;
 let kegsBy: 'draft' | 'game' = 'draft';
 /** The picks of the Pyre Nova's draft (dev/pyre.ts) the page's painters read, and the naming of its painter (`pyreAs`; a word of `flashHere`). */
 let pyreWords: PyreWords = PYRE_WORDS;
-function pyreBy(by: 'band' | 'embers' | 'rule'): void {
+function pyreBy(by: 'band' | 'embers' | 'rule' | 'built'): void {
+  // `built`: the game's own painter (src/world/effects/pyre.ts), named as index.ts names it
+  if (by === 'built') { register('shape', PYRE_LOOK, ANY, pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING))); return; }
   if (by === 'band') register('shape', PYRE_LOOK, ANY, pyreBand(frameInfo, effects, () => pyreWords, trailBandL(), settingNumber(FIREBALL_PART_SETTING)));
   else if (by === 'embers') register('shape', PYRE_LOOK, ANY, pyreEmbers(frameInfo, effects, () => pyreWords));
   else unregister('shape', PYRE_LOOK, ANY);
@@ -1142,10 +1145,11 @@ const effectsDev = {
       // THE PYRE NOVA'S RING (dev/pyre.ts, a draft): `pyre1g20` the ring of the first rank on tick 20 of its growth, `pyreEg32` the evolved row's rings on tick 32 of the
       // first's growth (the second starts `w_pyre_second_ring_after_s` after it), as the rules lay them (src/sim/weapons/pyre_nova.ts: bandAt, the life of the growth),
       // the last radius the row's own with no Area, under the weapon's cap; the page's switch `pyreAs` names the painter
-      // a word's last letter names another painter for it: `pyre1g20e` the embers, `pyre1g20r` none (the rule's ring as the game shows it today)
-      const pyre = /^pyre([1-9E])g(\d+)([er]?)$/.exec(what);
+      // a word's last letter names another painter for it: `pyre1g20e` the embers, `pyre1g20r` none (the rule's ring as the game showed it before the build),
+      // `pyre1g20b` THE BUILT ONE (src/world/effects/pyre.ts)
+      const pyre = /^pyre([1-9E])g(\d+)([erb]?)$/.exec(what);
       if (pyre) {
-        pyreBy(pyre[3] === 'e' ? 'embers' : pyre[3] === 'r' ? 'rule' : 'band');
+        pyreBy(pyre[3] === 'e' ? 'embers' : pyre[3] === 'r' ? 'rule' : pyre[3] === 'b' ? 'built' : 'band');
         const evolved = pyre[1] === 'E';
         const radius = evolved ? settingNumber('w_pyre_radius_L_evolved') : settingNumbers('w_pyre_radius_L')[Number(pyre[1]) - 1] ?? 0;
         const last = Math.min(radius, settingNumber('w_pyre_radius_cap_L'));
@@ -1603,7 +1607,7 @@ const effectsDev = {
    * By whose painter the Pyre Nova's ring is laid from the next call on (dev/pyre.ts, drafts): `band` the fire trail's band in chords, `embers` the Fireball's ring of
    * embers scaled, `rule` no painter named (as the game shows the ring today). `words`: picks of the look to try, over PYRE_WORDS.
    */
-  pyreAs(by: 'band' | 'embers' | 'rule', words: Partial<PyreWords> = {}): string {
+  pyreAs(by: 'band' | 'embers' | 'rule' | 'built', words: Partial<PyreWords> = {}): string {
     pyreWords = { ...PYRE_WORDS, ...words };
     pyreBy(by);
     return by;
