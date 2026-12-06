@@ -124,7 +124,10 @@ const TODAY: Record<string, string> = {
 // THE ROWS A RULE HAS CURED. When a rule of the composer lands and every cell of a row holds, the row's expected
 // fail goes red: the row's letter is written here IN THE COMMIT THAT CURES IT, and the row is a plain test from
 // then on, red the day a cell falls back. A letter written here before every cell holds is red too.
-const CURED: string[] = [];
+// (c) and (e), Dec 6, 2026, 9:12 AM MT: on the joined head of T52 (trial/t52 797e7172) both rows hold in every
+// cell: the composer's rules that rode that round lay the word between a strip's two studs and the group on its
+// face's middle. The red that said so: assets-src/ui-kit/red/, KIT 67.
+const CURED: string[] = ['c', 'e'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();
