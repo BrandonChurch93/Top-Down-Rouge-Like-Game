@@ -1559,6 +1559,18 @@ export class SceneModel {
   }
 
   /**
+   * Where the state hides the health bar under the mount: in the death moment (the run ended by death, and no
+   * health left) and while the Revive prompt is up (mount-bar.ts, the PICKS on the two panels: a level-up
+   * hand hides nothing). ONE rule for the bar and for the quiet mark of his facing (kit/addenda/036, rule 8:
+   * "shown where the bar under his mount is shown and hidden where that bar is hidden, by the scene's rule
+   * for that bar and by no rule of its own").
+   */
+  private mountBarHidden(state: State): boolean {
+    if (!(state.rider.hp > 0) || riderWord(state) === RIDER_STATE.down) return true;
+    return state.run.overlay !== null && state.run.overlay.kind === OVERLAY_REVIVE;
+  }
+
+  /**
    * The health bar under the mount (mount-bar.ts): one `health` item of the look MOUNT_BAR_LOOK under the
    * knight's shown place, with the share of his health left. None where the player shows none, where the
    * pack held has no health mark, in the death moment (the run ended by death, and no health left), and
@@ -1566,9 +1578,8 @@ export class SceneModel {
    */
   private mountBarItem(state: State, rx: number, ry: number): void {
     if (!this.mountBarOn) return;
+    if (this.mountBarHidden(state)) return;
     const rider = state.rider;
-    if (!(rider.hp > 0) || riderWord(state) === RIDER_STATE.down) return;
-    if (state.run.overlay !== null && state.run.overlay.kind === OVERLAY_REVIVE) return;
     const bar = mountBar();
     if (!bar) return;
     const it = this.item('health', MOUNT_BAR_ID, rx, ry + bar.below, bar.radius);
@@ -2440,7 +2451,13 @@ export class SceneModel {
     // own things; no plan line): right after the feet and before the solids that lie flat, the props and a
     // boss's ring, so that nothing with a height is under it; a ground look (the Censer's smoke) lies over it.
     // To undo: move these lines.
-    if (FACING_MARK) {
+    // WHERE IT IS SHOWN (kit/addenda/036, rule 8): where the state shows the bar under his mount, by that
+    // bar's own rule (mountBarHidden). PICK (rule 8: "hidden where that bar is hidden, by the scene's rule
+    // for that bar", and in the same rule "No setting for the player is added"; it does not say whether the
+    // player's Health bar under mount, turned off, takes the mark too, nor a pack that holds no health mark):
+    // those two do NOT take it. They say whether there is a bar at all, not where; and rule 7 has the mark
+    // "always" point where the forward weapons strike. To undo: `this.mountBarOn &&` before the rule's call.
+    if (FACING_MARK && !this.mountBarHidden(state)) {
       const facingPainter = lookFor('warning', FACING_MARK_LOOK, '');
       if (facingPainter !== null && facingPainter !== lookFor('warning', '', '')) {
         const it = this.item('warning', FACING_MARK_ID, rx, ry, this.riderR);
