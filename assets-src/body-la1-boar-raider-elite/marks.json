@@ -3,7 +3,8 @@
   "make.py",
   "assets-src/body-la1-boar-raider/cut-keys.py",
   "assets-src/body-la1-boar-raider/derive.py",
-  "crest.py"
+  "crest.py",
+  "../body-common/bake.py"
  ],
  "files": {
   "assets-src/body-la1-boar-raider-elite/keys/arrival-1.png": {
@@ -811,6 +812,130 @@
    "sha256": "e85cb7bd8c5c63f03d8e347b4e5e0cc1e23caabe5434bd1f5de5769e427a47d2"
   },
   "assets-src/body-la1-boar-raider-elite/crest/flash-head/death-3.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e2_death.png",
+   "sha256": "e85cb7bd8c5c63f03d8e347b4e5e0cc1e23caabe5434bd1f5de5769e427a47d2"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/move-1.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_move.png",
+   "sha256": "12382193a5417ce3cf7ca737d7a3cea82c5b3d060aa9b9f21f38ea734727b8a5"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/move-2.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_move.png",
+   "sha256": "12382193a5417ce3cf7ca737d7a3cea82c5b3d060aa9b9f21f38ea734727b8a5"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/move-3.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_move.png",
+   "sha256": "12382193a5417ce3cf7ca737d7a3cea82c5b3d060aa9b9f21f38ea734727b8a5"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/move-4.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_move.png",
+   "sha256": "12382193a5417ce3cf7ca737d7a3cea82c5b3d060aa9b9f21f38ea734727b8a5"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/move-5.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_move.png",
+   "sha256": "12382193a5417ce3cf7ca737d7a3cea82c5b3d060aa9b9f21f38ea734727b8a5"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/move-6.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_move.png",
+   "sha256": "12382193a5417ce3cf7ca737d7a3cea82c5b3d060aa9b9f21f38ea734727b8a5"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/idle-1.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_idlehit.png",
+   "sha256": "adbcf8581d393387aa081502c35873896fbba1f803bb97c709ca4c31966309a7"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/idle-2.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_idlehit.png",
+   "sha256": "adbcf8581d393387aa081502c35873896fbba1f803bb97c709ca4c31966309a7"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/idle-3.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_idlehit.png",
+   "sha256": "adbcf8581d393387aa081502c35873896fbba1f803bb97c709ca4c31966309a7"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/hit-1.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_idlehit.png",
+   "sha256": "adbcf8581d393387aa081502c35873896fbba1f803bb97c709ca4c31966309a7"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/hit-2.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_idlehit.png",
+   "sha256": "adbcf8581d393387aa081502c35873896fbba1f803bb97c709ca4c31966309a7"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/hit-3.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_idlehit.png",
+   "sha256": "adbcf8581d393387aa081502c35873896fbba1f803bb97c709ca4c31966309a7"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/arrival-1.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_arrival.png",
+   "sha256": "5fd653a578cc142efef1ed4667bf46de4136b56025178776f875185f4399791a"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/arrival-2.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_arrival.png",
+   "sha256": "5fd653a578cc142efef1ed4667bf46de4136b56025178776f875185f4399791a"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/arrival-3.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_arrival.png",
+   "sha256": "5fd653a578cc142efef1ed4667bf46de4136b56025178776f875185f4399791a"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/arrival-4.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_arrival.png",
+   "sha256": "5fd653a578cc142efef1ed4667bf46de4136b56025178776f875185f4399791a"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/windup-1.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_windup.png",
+   "sha256": "13c63341f23077582817569ff41e5b8d1c930f65cd93065e2fb80689c3ebac2f"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/windup-2.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_windup.png",
+   "sha256": "13c63341f23077582817569ff41e5b8d1c930f65cd93065e2fb80689c3ebac2f"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/windup-3.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_windup.png",
+   "sha256": "13c63341f23077582817569ff41e5b8d1c930f65cd93065e2fb80689c3ebac2f"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/windup-4.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_windup.png",
+   "sha256": "13c63341f23077582817569ff41e5b8d1c930f65cd93065e2fb80689c3ebac2f"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/strike-1.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_strike.png",
+   "sha256": "6646577bdc40258816de20fd80dc49a509d99912a024a0dc5f8966aa5cd7d3a2"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/strike-2.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_strike.png",
+   "sha256": "6646577bdc40258816de20fd80dc49a509d99912a024a0dc5f8966aa5cd7d3a2"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/strike-3.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_strike.png",
+   "sha256": "6646577bdc40258816de20fd80dc49a509d99912a024a0dc5f8966aa5cd7d3a2"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/strike-4.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_strike.png",
+   "sha256": "6646577bdc40258816de20fd80dc49a509d99912a024a0dc5f8966aa5cd7d3a2"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/recovery-1.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/t2_recovery.png",
+   "sha256": "e741e042d17696f6c8b9529173d0880de67ef04473257eda94420b29847f4d1f"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/recovery-2.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/t2_recovery.png",
+   "sha256": "e741e042d17696f6c8b9529173d0880de67ef04473257eda94420b29847f4d1f"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/recovery-3.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/t2_recovery.png",
+   "sha256": "e741e042d17696f6c8b9529173d0880de67ef04473257eda94420b29847f4d1f"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/death-1.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e2_death.png",
+   "sha256": "e85cb7bd8c5c63f03d8e347b4e5e0cc1e23caabe5434bd1f5de5769e427a47d2"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/death-2.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e2_death.png",
+   "sha256": "e85cb7bd8c5c63f03d8e347b4e5e0cc1e23caabe5434bd1f5de5769e427a47d2"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/death-3.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e2_death.png",
+   "sha256": "e85cb7bd8c5c63f03d8e347b4e5e0cc1e23caabe5434bd1f5de5769e427a47d2"
+  },
+  "assets-src/body-la1-boar-raider-elite/baked/death-4.png": {
    "original": "assets-src/body-la1-boar-raider-elite/original/e2_death.png",
    "sha256": "e85cb7bd8c5c63f03d8e347b4e5e0cc1e23caabe5434bd1f5de5769e427a47d2"
   }

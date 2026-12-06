@@ -1,0 +1,128 @@
+// THE BAKED EDGE (the lead's ruling of Dec 6, 2026, 12:49 AM MT: "the dark edge baked into the key ... behind one
+// word of the pack that says whether the edge of a body is baked or a frame of its own, so every other body draws as
+// today ... Red first where a test can hold it (... a baked body lays one picture)").
+// The word is the pack's (`parts[<part>].edge = 'baked'`, the sheets builder's packer); the sheets' frameInfo says
+// `baked` of every frame of such a part, and the painter reads it there (src/world/bodies/regular.ts, FrameFacts).
+// This file holds: what the painter lays of a baked body and of any other; where the lines by code stand round a
+// baked elite; and, on the sources, that a part with the word names no `edge-` frame and that each of its keys is
+// its edge laid over its plain key (assets-src/body-common/bake.py), pixel for pixel.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { FLAG } from '../../../src/world/index';
+import { PAINTED } from '../../../src/world/bodies/index';
+import { edgeAndShadow } from '../../../src/world/bodies/plan';
+import { regularBody, regularPainter, SHADOW_FRAME } from '../../../src/world/bodies/regular';
+import type { FrameBook, FrameFacts } from '../../../src/world/bodies/regular';
+import { BODY_TEST_LIMIT_MS } from './limit';
+import { withWord } from './made';
+import { readPng } from './png';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
+
+const BOAR = PAINTED[0]!;
+const ELITE = PAINTED.find((b) => b.elite === true)!;
+const item = (look: string, form: string, over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: 0, ...over });
+type Laid = { frame: string; x: number; y: number; tint: number; alpha: number };
+function sink(now: number): { laid: Laid[]; sink: WorldSink } {
+  const laid: Laid[] = [];
+  return { laid, sink: withWord({ now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame, x, y, _sx, _sy, _rot, tint, alpha) => { laid.push({ frame, x, y, tint, alpha }); } } as WorldSink) };
+}
+/** The test's own frames (a picture's size and anchor, none of the game's): a book of a part with the edge a frame of its own, and one of a part with the word. */
+const FACTS: FrameFacts = { wL: 1, hL: 2, ax: 0.5, ay: 0.9 };
+const two: FrameBook = () => FACTS;
+/** A baked part's book as the sheets give it: `baked` on every frame, and no `edge-` frame. */
+const baked: FrameBook = (name) => (name.includes('/edge-') ? null : { ...FACTS, baked: true });
+/** A book that says the word and yet holds `edge-` frames (the packer refuses such a part: the painter is held apart from it). */
+const bakedWithEdges: FrameBook = () => ({ ...FACTS, baked: true });
+
+describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', () => {
+  const body = regularBody(BOAR.id, BOAR.part);
+
+  it('a body whose edge is a frame of its own lays its key and its edge, as before', () => {
+    const s = sink(0);
+    regularPainter(body, two)(item(BOAR.id, 'regular'), s.sink);
+    expect(s.laid.map((l) => l.frame)).toEqual([SHADOW_FRAME, `${BOAR.part}/move-1`, `${BOAR.part}/edge-move-1`]);
+  });
+
+  it('A BAKED BODY LAYS ONE PICTURE: its shadow and its key, and no frame named edge-, even where a book holds one', () => {
+    for (const book of [baked, bakedWithEdges]) {
+      const s = sink(0);
+      regularPainter(body, book)(item(BOAR.id, 'regular'), s.sink);
+      expect(s.laid.map((l) => l.frame)).toEqual([SHADOW_FRAME, `${BOAR.part}/move-1`]);
+    }
+  });
+
+  it('a baked body at a hit lays its key and the white shape of that key, and nothing else', () => {
+    const s = sink(0);
+    regularPainter(body, bakedWithEdges)(item(BOAR.id, 'regular', { flags: FLAG.flash }), s.sink);
+    expect(s.laid.map((l) => l.frame)).toEqual([SHADOW_FRAME, `${BOAR.part}/move-1`, `${BOAR.part}/flash-move-1`]);
+  });
+
+  it('a baked body that fades lays its one picture at the fade\'s opacity', () => {
+    const s = sink(0);
+    regularPainter(body, baked)(item(BOAR.id, 'regular', { flags: FLAG.untargetable }), s.sink);
+    expect(s.laid.map((l) => l.frame)).toEqual([SHADOW_FRAME, `${BOAR.part}/move-1`]);
+    expect(s.laid[1]!.alpha).toBe(edgeAndShadow().contourAlpha);
+  });
+
+  it('THE LINES BY CODE ROUND A BAKED ELITE stand where they stood: each reaches the dark edge\'s outer strip less far from its key\'s shape, which holds that strip now', () => {
+    const elite = regularBody(ELITE.id, ELITE.part, true);
+    // a still key of the elite (the head does not travel: the lines are the whole key's shape)
+    const still = (book: FrameBook): Laid[] => {
+      const s = sink(0);
+      // a book with no layer of a head: the painter lays the whole key
+      const whole: FrameBook = (name) => (/\/(?:flash-)?(?:no)?head-/.test(name) ? null : book(name));
+      regularPainter(elite, whole)(item(ELITE.id, 'elite'), s.sink);
+      return s.laid.filter((l) => l.frame.includes('/flash-'));
+    };
+    const a = still(two), b = still(baked);
+    expect(a.length).toBeGreaterThan(0);
+    expect(b).toHaveLength(a.length);
+    const outside = edgeAndShadow().darkOutsideL;
+    expect(outside).toBeGreaterThan(0);
+    for (let n = 0; n < a.length; n++) {
+      const ra = Math.hypot(a[n]!.x - 3, a[n]!.y - 4), rb = Math.hypot(b[n]!.x - 3, b[n]!.y - 4);
+      expect(ra).toBeGreaterThan(outside);
+      expect(rb).toBeCloseTo(ra - outside, 9);
+      expect(b[n]!.tint).toBe(a[n]!.tint);
+    }
+  });
+});
+
+describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
+  const SRC = resolve('assets-src');
+  type Frame = { name: string; file: string; of?: [string, string] };
+  const parts = readdirSync(SRC).filter((d) => existsSync(join(SRC, d, 'part.json'))).map((d) => ({ dir: d, json: JSON.parse(readFileSync(join(SRC, d, 'part.json'), 'utf8')) as { part: string; edge?: string; frames: Frame[] } }));
+  const withWordOf = parts.filter((p) => p.json.edge !== undefined);
+
+  it('the word is `baked` or it is not there', () => {
+    for (const p of withWordOf) expect(`${p.dir} ${p.json.edge}`).toBe(`${p.dir} baked`);
+  });
+
+  for (const p of withWordOf) {
+    it(`${p.dir}: no frame named edge-, every whole key names the two files it is made of, and is the second laid over the first, pixel for pixel`, () => {
+      expect(p.json.frames.filter((f) => f.name.startsWith('edge-')).map((f) => f.name)).toEqual([]);
+      const keys = p.json.frames.filter((f) => f.of !== undefined);
+      expect(keys.length).toBeGreaterThan(0);
+      // a frame that is no layer is a whole key, and every whole key is baked
+      const LAYERS = ['flash-', 'rim-', 'head-', 'nohead-'];
+      for (const f of p.json.frames) if (!LAYERS.some((l) => f.name.startsWith(l))) expect(`${f.name} ${f.of !== undefined}`).toBe(`${f.name} true`);
+      const FULL = 255;
+      for (const f of keys) {
+        expect(f.file).toBe(`baked/${f.name}.png`);
+        const made = readPng(join(SRC, p.dir, f.file)), key = readPng(join(SRC, p.dir, f.of![0])), edge = readPng(join(SRC, p.dir, f.of![1]));
+        expect([made.width, made.height, key.width, key.height]).toEqual([edge.width, edge.height, edge.width, edge.height]);
+        let most = 0;
+        for (let i = 0; i < made.rgba.length; i += 4) {
+          const ea = edge.rgba[i + 3]! / FULL, ka = key.rgba[i + 3]! / FULL, out = ea + ka * (1 - ea);
+          most = Math.max(most, Math.abs(made.rgba[i + 3]! - out * FULL));
+          if (out > 0) for (let c = 0; c < 3; c++) most = Math.max(most, Math.abs(made.rgba[i + c]! - (edge.rgba[i + c]! * ea + key.rgba[i + c]! * ka * (1 - ea)) / out));
+        }
+        // within the rounding to 8 bits
+        expect(`${f.name} ${most <= 0.5 + 1e-9}`).toBe(`${f.name} true`);
+      }
+    });
+  }
+});

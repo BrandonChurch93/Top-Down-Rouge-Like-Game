@@ -35,7 +35,7 @@ import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { paintFloors } from '../../floors/index';
 import { bodyTopL } from '../top';
-import type { FrameBook } from '../regular';
+import type { FrameBook, FrameFacts } from '../regular';
 import { catalogue, enemyAttackNumber } from '../../../data/index';
 import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
@@ -106,6 +106,11 @@ async function load(base: string = PACK_BASE): Promise<{ named: number; entered:
   // draw can make put back, beside the packs as the source names them)
   const named = installBodies();
   for (const name of PACKS) await enter(name, base);
+  // the stand-in for the pack's word (BAKED_PARTS): each body's own part.json, as the page's server gives it
+  for (const b of BODIES) {
+    const said = await fetch(`/assets-src/${b.part}/part.json`);
+    if (said.ok && ((await said.json()) as { edge?: string }).edge === 'baked') BAKED_PARTS.add(b.part);
+  }
   const json = (await (await fetch(`${base}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number; frames: Record<string, unknown> };
   // how many flash frames the draw can make this pack holds for the bodies of this page (0 since the lead's ruling of Dec 4, 2026, 11:12 PM MT)
   const flashFrames = Object.keys(json.frames).filter((n) => BODIES.some((b) => n.startsWith(`${b.part}/`)) && isFlashFrame(n) && flashFrom(n) !== null).length;
@@ -115,17 +120,29 @@ async function load(base: string = PACK_BASE): Promise<{ named: number; entered:
 /** The page's own: how far apart two bodies of neighbouring ids begin their attack, as a share of the cycle. */
 const APART = 0.381966;
 
+/**
+ * THE PAGE'S STAND-IN FOR THE PACK'S WORD of a baked edge (the lead's ruling of Dec 6, 2026, 12:49 AM MT), until the
+ * sheets' frameInfo says `baked` of a frame itself (the sheets builder's agent/world-sheets-t51): the parts whose
+ * part.json says `"edge": "baked"` (read at `load`), and the frame book that says it of their frames. Where the
+ * sheets say the word themselves this adds nothing.
+ */
+const BAKED_PARTS = new Set<string>();
+const pageBook: FrameBook = (name) => {
+  const f: FrameFacts | null = frameInfo(name);
+  return f !== null && f.baked !== true && BAKED_PARTS.has(name.slice(0, name.indexOf('/'))) ? { ...f, baked: true } : f;
+};
+
 /** One painted body as the page holds it: the game's painter, the first attack of its card, and the page's cycle. */
 function pageBody(b: (typeof PAINTED)[number]) {
   const body = regularBody(b.id, b.part, b.elite === true);
-  const real = regularPainter(body, frameInfo);
+  const real = regularPainter(body, pageBook);
   const bare = regularPainter(body, bareFrames);
   /** The same body with the ice of code, whatever the page's packs hold (the sheets set it beside the painted ice). */
   const code = regularPainter(body, codeFrames);
   /** The same body with the third take's pieces standing for the clusters (takeFrames): a sheet's alone, nothing cut. */
   const take = regularPainter(body, takeFrames);
   /** The same body as a veteran (LR202), for the strip of the veteran ring: no line of the register is one yet. */
-  const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), frameInfo) : null;
+  const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), pageBook) : null;
   // the body's own first card: a regular's Hook or Cut-in, an elite's own (its role's elite card stands first)
   const hook = body.clips.attacks.values().next().value!;
   /**
