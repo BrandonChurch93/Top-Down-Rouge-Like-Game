@@ -7,7 +7,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, isHoled, leftOf, markFamilyOf, parseLevelId, stepHz, stepSeconds, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -4857,12 +4857,15 @@ function gatesKept(seen: { id: number; gates: readonly RingGate[] | undefined } 
 }
 
 /**
- * A disc of a cast (kinds.ts, DrawItem.cast): a live hazard whose printed footprint is a circle of the kind
+ * A disc of a cast (kinds.ts, DrawItem.cast): a live hazard whose printed footprint is a circle of the family
  * `patch`. A patch in its tell is none: its place may still move, and it is drawn as it stands.
+ * THE FAMILY, not the word (T52, the glyph's ruling of Dec 6, 2026, 7:41 AM MT; src/sim/contract/marks.ts,
+ * markFamilyOf): a pointed word of the family (`patch.cross`, the Hex-Cross Root Glyph) is a patch here from
+ * the tick its maker writes it; the item's `mark` hands the whole word on.
  */
 function isCastDisc(h: Hazard): boolean {
   const m = h.mark;
-  return h.phase === 'live' && m !== undefined && m.kind === MARK_PATCH && m.shape.kind === 'circle';
+  return h.phase === 'live' && m !== undefined && markFamilyOf(m.kind) === MARK_PATCH && m.shape.kind === 'circle';
 }
 
 /** The living body that owns a hazard (Hazard.ownerId: "the enemy that made it (its id), or -1"), or null. */
