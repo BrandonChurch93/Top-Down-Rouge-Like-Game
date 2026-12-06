@@ -79,19 +79,21 @@
 //     the same cone drawn from a point behind the foot". So the foot the beam turns about lies half the
 //     breadth over the sine of the fan's half angle up the fan's middle from its apex, and the beam is as
 //     long as the fan's reach less that way;
-//   - THE TELL: one stripe in the thin edge's place, the beam's own box (its breadth, its length, from the
-//     foot, square ended as the rules' beam is), `Bright interior motion` at full strength in the front's
-//     dark surround (GAME-PLAN-settings.md l.137; l.154, the Bolt's own narrow beam; l.146 "Do not widen the
-//     hitbox": the card's breadth, not grown). Its middle line turns about the foot from the card's entering
+//   - THE TELL: one stripe in the thin edge's place, in the shape the rules' beam hurts in (its breadth,
+//     from the foot to its length, round at both ends inside that length: src/sim/boss/lords/geometry.ts,
+//     lane, READ; GAME-PLAN-settings.md l.154, the Bolt's track: "two ends are round, a half circle of the
+//     track's width, and the surround follows round them"), `Bright interior motion` at full strength in the
+//     front's dark surround (l.137; l.146 "Do not widen the hitbox": the card's breadth, not grown), each
+//     laid once on every place (shapes.ts, fill). Its middle line turns about the foot from the card's entering
 //     side's to its far side's at a steady pace (no slide: its outer side lies on the card's side at the
 //     first frame and at the end, inside the painted fan). NO fill is laid behind it;
 //   - THE STRIKE: the whole fan's wash and rim (the mark's own painter) and the core at its whole strength
-//     once on the beam's box where the rules hold it (`part.angle`, its middle line): only the beam hurts.
+//     once on the beam's own shape where the rules hold it (`part.angle`, its middle line): only the beam hurts.
 //     PICK (no line says what the live beam's ground wears): the strike's look of the thin edge's, on the
 //     beam alone.
-// Two static boxes in the tell, one in the strike: no made shape at all.
+// Static shapes alone (a box and two halves of a disc, for the surround, the stripe and the core each): no made shape at all.
 import { SWEEP, chevronStep } from './numbers';
-import type { Card, Lay } from './shapes';
+import { fill, type Card, type Lay } from './shapes';
 
 /** The widths of a mark's paint that the edge reads, in L (paint.ts, Widths). */
 interface Lines { readonly pale: number; readonly surround: number }
@@ -347,14 +349,22 @@ export function beamPart(it: unknown): BeamPart | null {
   return { wide, angle: typeof angle === 'number' && Number.isFinite(angle) ? angle : null };
 }
 
-/** The foot a beam turns about and its length, in a fan the rules laid about its whole sweep; null where the fan can hold none. */
+/** The foot a beam turns about and its length, in a fan the rules laid about its whole sweep; null where the fan can hold none (nor a beam shorter than it is broad). */
 function beamIn(card: Extract<Card, { kind: 'wedge' }>, wide: number): { fx: number; fy: number; long: number } | null {
   const { x, y, r, half, dir } = card;
   if (!(half > 0) || !(half < HALF) || !(r > 0) || !(wide > 0) || !Number.isFinite(x + y + dir + r + wide)) return null;
   const back = wide / 2 / Math.sin(half);
   const long = r - back;
-  if (!(long > NOTHING)) return null;
+  if (!(long > wide)) return null;
   return { fx: x + Math.cos(dir) * back, fy: y + Math.sin(dir) * back, long };
+}
+
+/** The beam at a middle line as a lane's card: the capsule whose round ends lie inside its length (geometry.ts, lane). */
+function capsule(beam: { fx: number; fy: number; long: number }, line: number, wide: number): Extract<Card, { kind: 'lane' }> {
+  const r = wide / 2;
+  const ux = Math.cos(line);
+  const uy = Math.sin(line);
+  return { kind: 'lane', x: beam.fx + ux * r, y: beam.fy + uy * r, x2: beam.fx + ux * (beam.long - r), y2: beam.fy + uy * (beam.long - r), r };
 }
 
 /**
@@ -366,10 +376,9 @@ export function beamFront(card: Extract<Card, { kind: 'wedge' }>, p: number, dar
   if (beam === null) return false;
   const share = ask.stepped ? chevronStep(p) : p > 0 ? (p < 1 ? p : 1) : 0;
   const line = card.dir - ask.turn * card.half + ask.turn * 2 * card.half * share;
-  const mx = beam.fx + (Math.cos(line) * beam.long) / 2;
-  const my = beam.fy + (Math.sin(line) * beam.long) / 2;
-  dark('box', mx, my, beam.long + w.surround * 2, wide + w.surround * 2, line);
-  pale('box', mx, my, beam.long, wide, line);
+  const stripe = capsule(beam, line, wide);
+  fill(dark, stripe, w.surround);
+  fill(pale, stripe, 0);
   return true;
 }
 
@@ -384,6 +393,6 @@ export function beamStrike(card: Extract<Card, { kind: 'wedge' }>, angle: number
   let off = angle - card.dir;
   off -= Math.round(off / (Math.PI * 2)) * Math.PI * 2;
   if (Math.abs(off) > card.half + BEGINS) return false;
-  core('box', beam.fx + (Math.cos(angle) * beam.long) / 2, beam.fy + (Math.sin(angle) * beam.long) / 2, beam.long, wide, angle);
+  fill(core, capsule(beam, angle, wide), 0);
   return true;
 }
