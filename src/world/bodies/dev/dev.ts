@@ -39,7 +39,7 @@ import type { FrameBook, FrameFacts } from '../regular';
 import { catalogue, enemyAttackNumber } from '../../../data/index';
 import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
-import { ANY, enter, entered, frame, frameInfo, lookFor, paint, register, unregister } from '../../index';
+import { ANY, enter, entered, frame, frameInfo, lookFor, paint as worldPaint, register, unregister } from '../../index';
 import { installField, installMarks } from '../../marks/index';
 import { installEffects } from '../../effects/index';
 import { installRider } from '../../rider/index';
@@ -108,7 +108,7 @@ async function load(base: string = PACK_BASE): Promise<{ named: number; entered:
   // a painter named with the sheets' own book took a baked key for a plain one (seen Dec 6, 2026, 4:50 AM MT on the
   // level's stills of the baked edge's proof: an elite's rim laid as round a plain key). With the word in the sheets
   // the page's book adds nothing, and this is `installBodies()` again.
-  const named = installBodies({ paint, frameInfo: pageBook });
+  const named = installBodies({ paint: worldPaint, frameInfo: pageBook });
   for (const name of PACKS) await enter(name, base);
   // the stand-in for the pack's word (BAKED_PARTS): each body's own part.json, as the page's server gives it
   for (const b of BODIES) {

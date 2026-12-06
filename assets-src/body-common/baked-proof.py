@@ -319,13 +319,20 @@ def level(args):
                 d = np.abs(np.asarray(cut['two']).astype(int) - np.asarray(cut['baked']).astype(int)).max(-1)
                 if not d.any():
                     same += 1
-                pairs.append({'dark': dark_of(np.asarray(cut['two']), np.asarray(cut['baked'])), 'window': window, 'want': want, 'what': what, 'part': a['part'], 'form': a['form'], 'id': a['id'], 'tick': a['tick'], 'clockS': a['clockS'], 'pxPerL': a['at']['pxPerL'],
+                pairs.append({'key': a['at'].get('key'), 'dark': dark_of(np.asarray(cut['two']), np.asarray(cut['baked'])), 'window': window, 'want': want, 'what': what, 'part': a['part'], 'form': a['form'], 'id': a['id'], 'tick': a['tick'], 'clockS': a['clockS'], 'pxPerL': a['at']['pxPerL'],
                               'marks': [t['attack'] for t in a.get('tells', [])], 'box': list(box), 'px': int(d.size), 'pxDiffer': int((d > 0).sum()), 'pxOver15': int((d > 15).sum()), 'most': int(d.max()), 'cut': cut})
     if not pairs:
         raise SystemExit('no pair was read')
-    if same:
-        raise SystemExit(f'THE CUTS OF THE TWO WAYS DO NOT DIFFER in {same} of {len(pairs)} pairs: nothing is proved by setting those side by side')
-    print(f'PROVED: the cuts of the two ways differ in all {len(pairs)} pairs')
+    if same == len(pairs):
+        raise SystemExit(f'THE CUTS OF THE TWO WAYS DO NOT DIFFER in any of the {len(pairs)} pairs: nothing is proved by setting them side by side')
+    # A pair the same to the pixel is shown and SAID on the picture, in its place, where the pack gives the cause: the key
+    # holds a stored pair of layers (`nohead-<key>`), which the painter lays in the key's stead while the head travels.
+    for p in pairs:
+        if p['pxDiffer'] == 0:
+            frames = json.load(open(os.path.join(opt['two'], 'pack', said['two'].get('pack', 'la1'), 'pack.json')))['frames']
+            if f'{p["part"]}/nohead-{p["key"]}' not in frames:
+                raise SystemExit(f'{p["window"]}, {p["want"]}, {p["what"]}: the cuts of the two ways are the same to the pixel and the key {p["key"]} holds no stored pair of layers: nothing explains it')
+    print(f'PROVED: the cuts of the two ways differ in {len(pairs) - same} of {len(pairs)} pairs' + (': THE SAME TO THE PIXEL: ' + '; '.join(f'{p["window"]}, {p["want"]}, {p["what"]}, key {p["key"]}' for p in pairs if p['pxDiffer'] == 0) if same else ''))
 
     font, small, head = ImageFont.load_default(size=15), ImageFont.load_default(size=13), ImageFont.load_default(size=20)
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
@@ -359,6 +366,7 @@ def level(args):
             f'EACH PAIR: left the body as today (its key, then its dark edge, a frame of its own), right the same body at the same tick with the edge baked into its key (one frame). Cut about the body, {2 * LEVEL_HALF_L:g} lengths of the level a side, at {WINDOW_WORDS.get(window, window)}, at the px a L of the level\'s own view at that tick (said over each row; the view opens from its closer start as the run goes on). Above at {Z * 100} percent (this script\'s enlargement, nearest pixel), under it the same at 100 percent.',
             ('THE KNIGHT, his weapons, the effects and the great bodies are laid by the game\'s own painters (the app\'s door, named as the app names it).' if said['two'].get('game') else 'THE KNIGHT AND HIS MOUNT, where a cut shows them, are the page\'s own pale stand-in shapes: this page installs the bodies\' painters alone, the game draws the knight\'s own pictures there.'),
             'THE FREEZE IS A STAND-IN: the rules froze no such body well inside the view on this seed, so the page shows the body frozen in a COPY of the state at a tick the rules gave; the run is not touched. The floor, the marks, the rim, the health mark and the veil are the game\'s own drawing.',
+            *(['A PAIR SAID TO BE THE SAME TO THE PIXEL is no slip of the sheet: the key shown there holds a stored pair of layers (the head, and what stays: held by this script on the pack), which the painter lays in the key\'s stead while the head travels (regular.ts). The two layers hold their own outline and the bake does not touch them: both ways draw the same two frames there (STATED, by the code read).'] if any(p['pxDiffer'] == 0 for p in ps) else []),
             f'MEASURED, the differences in each cut at 100 percent, WORST FIRST: ' + '; '.join(f'{body(p["part"])}{" (elite)" if p["form"] == "elite" else ""}, {LEVEL_WANT[p["want"]].lower()}, {"frozen" if p["what"] == "game" else "not frozen"}: {p["pxDiffer"]} of {p["px"]} px differ, {p["pxOver15"]} over 15, the most {p["most"]}' for p in sorted(ps, key=lambda p: (-p['pxOver15'], -p['most'], -p['pxDiffer']))) + '.',
             'The pictures are generated working pictures, NOT APPROVED. ' + STATUS,
         ]
@@ -381,7 +389,10 @@ def level(args):
                 big = {k: v.resize((v.width * Z, v.height * Z), Image.NEAREST) for k, v in p['cut'].items()}
                 sheet.paste(big['two'], (x, y)); sheet.paste(big['baked'], (x + big['two'].width + GAP, y))
                 d.text((x, y + hmax * Z + 4), LEVEL_WHAT[p['what']], font=small, fill=INK)
-                d.text((x, y + hmax * Z + 20), f'{p["pxDiffer"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}; the dark of the whole cut {p["dark"][1]} to {p["dark"][2]} (mean level of the pixels dark two-layered, and of the same baked)', font=small, fill=(170, 170, 160))
+                if p['pxDiffer'] == 0:
+                    d.text((x, y + hmax * Z + 20), 'THE SAME TO THE PIXEL in this cut: the head travels, and its two stored layers are laid in both ways (see below)', font=small, fill=(230, 180, 90))
+                else:
+                    d.text((x, y + hmax * Z + 20), f'{p["pxDiffer"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}; the dark of the whole cut {p["dark"][1]} to {p["dark"][2]} (mean level of the pixels dark two-layered, and of the same baked)', font=small, fill=(170, 170, 160))
                 sheet.paste(p['cut']['two'], (x, y + hmax * Z + 44)); sheet.paste(p['cut']['baked'], (x + p['cut']['two'].width + GAP, y + hmax * Z + 44))
                 x += 2 * big['two'].width + GAP + 2 * GAP
             y += hmax * (Z + 1) + 44 + 2 * GAP
