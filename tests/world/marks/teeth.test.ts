@@ -120,6 +120,11 @@ function fromLine(l: Lane, x: number, y: number): number {
 
 interface Tooth { pale: Part; dark: Part; along: number; high: number }
 
+const breadth = (l: Lane): number => l.half * 2;
+const step = (l: Lane): number => TEETH.stepOf * breadth(l);
+const count = (l: Lane): number => Math.floor(l.len / step(l) + EPS);
+const whole = (l: Lane): number => TEETH.highOf * breadth(l);
+
 /** The teeth of a lane at a share: the pale triangles the word adds, each with the dark one laid before it. */
 function teeth(l: Lane, t: number, more: Partial<WorldItem> = {}): { teeth: Tooth[]; other: Part[]; lost: number } {
   const { more: parts, lost } = own(row(l, t, TEETH.word, more), row(l, t, undefined, more));
@@ -129,16 +134,14 @@ function teeth(l: Lane, t: number, more: Partial<WorldItem> = {}): { teeth: Toot
     const p = parts[i]!;
     if (p.shape === 'tri' && isDark(p) && parts[i + 1] && parts[i + 1]!.shape === 'tri' && isPale(parts[i + 1]!)) {
       const pale = parts[++i]!;
-      out.push({ pale, dark: p, along: (pale.x - l.x) * Math.cos(l.way) + (pale.y - l.y) * Math.sin(l.way), high: pale.sx });
+      // Its place on the lane is where the WHOLE tooth's middle stands: half a whole height above its foot.
+      // (A tooth coming up has its own middle below that, off the line of a lane that runs up the screen.)
+      const midY = pale.y + pale.sx / 2 - whole(l) / 2;
+      out.push({ pale, dark: p, along: (pale.x - l.x) * Math.cos(l.way) + (midY - l.y) * Math.sin(l.way), high: pale.sx });
     } else other.push(p);
   }
   return { teeth: out, other, lost };
 }
-
-const breadth = (l: Lane): number => l.half * 2;
-const step = (l: Lane): number => TEETH.stepOf * breadth(l);
-const count = (l: Lane): number => Math.floor(l.len / step(l) + EPS);
-const whole = (l: Lane): number => TEETH.highOf * breadth(l);
 
 describe('a lane\'s teeth: the words (numbers.ts, TEETH; PICK 76)', () => {
   it('the word, and numbers that can be built', () => {
@@ -182,6 +185,7 @@ for (const [name, l] of Object.entries(LANES)) {
           const lineY = l.y + Math.sin(l.way) * tooth.along;
           expect(foot).toBeCloseTo(lineY + whole(l) / 2, 6);
           expect(tooth.pale.x).toBeCloseTo(l.x + Math.cos(l.way) * tooth.along, 6);
+          expect(fromLine(l, tooth.pale.x, foot - whole(l) / 2)).toBeLessThan(1e-6);
           // The dark one's base lies the surround below the pale one's, and every pale corner is inside it.
           const darkFoot = tooth.dark.y + tooth.dark.sx / 2;
           expect(darkFoot - foot).toBeCloseTo(w.surround, 6);
