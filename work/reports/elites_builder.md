@@ -2,6 +2,22 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## THE T53 HAND-IN, SECOND SHA: the sixteen ride each seed of the bed (Dec 6, 2026, 11:31 AM MT)
+
+WHY A SECOND SHA: the first hand-in (33f5752f, code a34f89fb, the block below) said of the sixteen "one seed"; my named next pick in that mail was the second seed. A file of mine changed, so a new sha: this one REPLACES a34f89fb for T53 and holds all of it.
+THE CODE SHA: agent/elites fdcecfda45112bdacb8a20769098b0d45a7f36aa = 33f5752f and one commit that changes tests/sim/enemies/elites/sixteen-loop.test.ts alone (12 lines in, 12 out): each of the 32 cases now rides on every seed of the integration bed (BED_SEEDS, two of them, read by name), 64 rides and the data's case, 65 tests. No file of src/; no hash moves; MANIFEST not moved. This block's commit comes over it and changes this file alone.
+
+MEASURED alone on exactly fdcecfda, 11:25 to 11:31 AM, nothing beside any run:
+- the file alone: 65 passed, 0 failed (17 s). NO CARD FAILED TO BEGIN: 64 of 64 rides, both cards each.
+- THAT IT BITES on both seeds: the knight made to stand (scratch, put back, tree clean): 4 failed, 61 passed (the plain Scarab-Guard off the field with Horn-Toss Fissure not begun, on tick 2440 on the first seed and on tick 4422 on the second; the plain Brimstone Warlock with nothing of his live after both told, on both seeds).
+- tsc --noEmit: exit 0.
+- tests/sim/enemies/elites at 0.75: 52 files, 2,618 passed, 0 failed, 1 skipped (30 s); at 1.00 (overlay put back): 52 files, 2,616 / 0 / 1 (31 s).
+- the quick list: 247 files, 5,878 passed, 0 failed, 1 skipped (224 s).
+- npm run build: exit 0.
+NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture, the stored rides; a seed beyond the bed's two.
+PICKS: as the first sha (the test's rider on a circle); none new.
+Disk 5.0 GB free.
+
 ## THE T53 HAND-IN: ELITES 44 and 45 over main 7e5612b0, one sha (Dec 6, 2026, 11:23 AM MT)
 
 THE CODE SHA: agent/elites a34f89fb6909c0b3e7419912a55f1692a6cd6d71 = my head 62ba7afe with main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (round T52, the lead's landing notice of 11:16 AM) merged in: a merge, no rebase, no force, no clash. This block's commit comes over it and changes this file alone.
