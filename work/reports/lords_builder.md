@@ -66,8 +66,10 @@ will traverse"; l.31 "Marks that outlast the wind-up remain as an active outline
 frame"; l.32 names their moving parts ("moving indicators for ... B2/B5/F6/F7/A3 (FX6-8)", "moving fill
 for V3/A7/R3", "A2/G1/G8/R6/R8, use a crescent").
 
-In part, same lines of the measure (not of the nine, no build): W6, A1's cone, A6's sweep (510 of 510 a
-mark on the hurt, told shape 0), R6 part first (436 of 436, told 16).
+In part, same lines of the measure (not of the nine, no build): A6's sweep (510 of 510 a mark on the hurt,
+told shape 0), R6 part first (436 of 436, told 16). W6 and A1 move only in a part that prints its own lane
+(fissure, lane); their parts with no mark gave no line: the shape did not move and the list held a ground
+mark on every live tick.
 
 ### B4 Undertow Mooring's moving mark: one line
 
