@@ -14,11 +14,12 @@
 //
 // A dev tool: no file of the game reads it.
 import { levels, settingNumber } from '../../../data/index';
-import { addHazard } from '../../../sim/contract/index';
-import type { DamageClass, Hazard, Shape, State, Vec } from '../../../sim/contract/index';
+import { addEnemy, addHazard, parseLevelId } from '../../../sim/contract/index';
+import type { DamageClass, Enemy, Hazard, Shape, SimData, State, Vec } from '../../../sim/contract/index';
+import { bodyIdOf } from '../../../sim/boss/kit';
 import { classOf, nameOf } from '../../../sim/boss/lords/cards';
 import { fan, rad } from '../../../sim/boss/lords/geometry';
-import { named } from '../../../sim/boss/lords/numbers';
+import { lordHealth, lordKit, lordSection, named } from '../../../sim/boss/lords/numbers';
 
 export type SweepWhich = 'V1' | 'V5';
 
@@ -92,5 +93,26 @@ export function laySweep(state: State, card: SweepCard, ask: SweepAsk): Hazard {
   return addHazard(state, {
     ownerId: -1, owner: 'boss', attack: card.name, class: card.cls, phase: ask.live ? 'live' : 'tell',
     shape, tellAt: liveAt - run, liveAt, endAt: liveAt + of, once: true, own: { card: card.code },
+  });
+}
+
+/**
+ * The lord whose cone it is, standing with his front foot at the apex (the lead, Dec 6, 2026, 3:15 AM MT:
+ * "with the lord's body (stand-in or painted) at the apex"): the body the rules bring to the gate
+ * (src/sim/boss/lords/frame.ts, lordWarning, mirrored here line for line: his id by the catalogue, his two
+ * radii and his health by the data), set where frame.ts frontFoot puts the foot of a body that aims so: his
+ * hurt radius back down the aim. He runs no rules here, aims at nobody and hurts nobody.
+ */
+export function layLord(state: State, data: SimData, foot: Vec, aim: number): Enemy {
+  const { land, level } = parseLevelId(state.meta.start.level);
+  const kit = lordKit(data, land);
+  const pos = { x: foot.x - Math.cos(aim) * kit.hurtR, y: foot.y - Math.sin(aim) * kit.hurtR };
+  const hp = lordHealth(data, land, level);
+  return addEnemy(state, {
+    body: bodyIdOf(data, land, lordSection(data, land).name), role: 'the lord', hpClass: 'Lord', form: 'boss', owner: 'boss',
+    pos, prev: { ...pos }, vel: { x: 0, y: 0 }, radius: kit.bodyR, hurtRadius: kit.hurtR, hp, maxHp: hp,
+    spawnTick: 0, onScreenTick: 0, targetable: false, contact: false, contactClass: 'Hit',
+    slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
+    facing: { x: Math.cos(aim), y: Math.sin(aim) },
   });
 }

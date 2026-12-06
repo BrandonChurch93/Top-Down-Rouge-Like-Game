@@ -77,7 +77,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The lane's chevrons by hand (dev/chevron-hand.ts): asked of the lay `lane` alone, and not with `word` false.
   chevronsOver(asked.lay === 'lane' && asked.word !== false, asked.chevrons);
   // A swept cone's edge by hand (dev/sweep-hand.ts): asked of the lay `sweep` alone, and not with `word` false.
-  sweepsOver(asked.lay === 'sweep' && asked.word !== false ? sweepCardOf(asked.sweep ?? 'V1').turn : null, asked.edge);
+  const swept = asked.lay === 'sweep' && asked.word !== false ? sweepCardOf(asked.sweep ?? 'V1') : null;
+  sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true } : {});
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -160,11 +161,11 @@ const packDev = {
   },
   /** How many cones the page handed the painter with the word of the sweep since it began (dev/sweep-hand.ts). */
   sweepsHanded,
-  /** Of the lay `sweep` (dev/sweep-lay.ts): the card's name, and how many ticks of the rules its tell and its strike last. */
-  sweepCard(which: SweepWhich): { name: string; tell: number; strike: number; turn: number } {
+  /** Of the lay `sweep` (dev/sweep-lay.ts): the card's name, the rules' ticks in a second, and how many its tell and its strike last. */
+  sweepCard(which: SweepWhich): { name: string; hz: number; tell: number; strike: number; turn: number } {
     const hz = settingNumber('sim_step_hz');
     const card = sweepCardOf(which);
-    return { name: card.name, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)), turn: card.turn };
+    return { name: card.name, hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)), turn: card.turn };
   },
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,

@@ -18,7 +18,7 @@ import type { EntryHow } from './entry-hand';
 import { layRoar } from './gust-lay';
 import { laneCardOf, layLane } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
-import { laySweep, sweepCardOf } from './sweep-lay';
+import { layLord, laySweep, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 
 /**
@@ -192,6 +192,15 @@ export interface Asked {
    */
   sweep?: SweepWhich;
   edge?: 'bare' | 'filled';
+  /**
+   * Of the lay `sweep`: `lord` true, the lord whose cone it is stands with his front foot at the apex
+   * (dev/sweep-lay.ts, layLord). Read by the page and not the state (dev/sweep-hand.ts): `part` true, the
+   * strike is handed as the whole fan with the word and the part crossed beside it; `reduce` true, the tell
+   * is handed with Reduce Motion's bit.
+   */
+  lord?: boolean;
+  part?: boolean;
+  reduce?: boolean;
 }
 
 /**
@@ -238,7 +247,7 @@ export interface PackState { state: State; tick: number; at: { x: number; y: num
 /** The state of a still: `aspect` is the window's width over its height. */
 export function packState(asked: Asked, aspect: number): PackState {
   if (!levels.some((l) => l.code === asked.land)) throw new Error(`There is no land "${asked.land}": the lands are ${levels.map((l) => l.code).join(', ')}`);
-  const { state } = makeFixture({ start: { view: viewOf(aspect) } });
+  const { state, data } = makeFixture({ start: { view: viewOf(aspect) } });
   const start = state.meta.start;
   start.level = start.level.replace(landCodeOf(parseLevelId(start.level).land), asked.land) as typeof start.level;
   // The moment of the still: one second of the rules in; the marks' tells began at tick 0 and are half run.
@@ -444,6 +453,7 @@ export function packState(asked: Asked, aspect: number): PackState {
     state.view.x = apex.x + u.x * card.reach * SWEEP_LAY.look;
     state.view.y = apex.y + u.y * card.reach * SWEEP_LAY.look;
     if (asked.marks !== 'none') laySweep(state, card, { at: apex, aim, tick, live: asked.marks === 'live', share: asked.share ?? 0, spent: asked.spent ?? 0 });
+    if (asked.lord === true) layLord(state, data, apex, aim);
     // The apex, the rider's place, then the far end of the fan's middle line and of its two sides (the side
     // the blade enters at first): the sheet reads the picture there.
     const end = (a: number): { x: number; y: number } => ({ x: apex.x + Math.cos(a) * card.reach, y: apex.y + Math.sin(a) * card.reach });
