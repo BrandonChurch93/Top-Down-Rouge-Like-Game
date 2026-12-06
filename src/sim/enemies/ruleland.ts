@@ -9,7 +9,7 @@
 // a level's bodies from its own land's roster, so no ride of the game holds such a body. To undo: let every
 // call pass (onRuleLand true).
 import { solidsOf } from '../contract/index';
-import type { Ctx, Enemy, State } from '../contract/index';
+import type { Ctx, Enemy, Hazard, State } from '../contract/index';
 import { clipShare } from './clip';
 
 /** For each list of carriers, by the data it was read from: the answer by the land's number. Nothing of a run stands here. */
@@ -77,7 +77,12 @@ export function giantName(ctx: Ctx, e: Enemy): string {
  * no other module reads): the hazards are the contract's. To undo: a word of the seam that says it.
  */
 export function giantInCard(state: State, e: Enemy, since = -1): boolean {
-  return state.hazards.some((h) => h.owner === 'boss' && h.ownerId === e.id && h.phase !== 'spent' && h.effect === undefined && (since < 0 || (h.tellAt ?? since) >= since));
+  return state.hazards.some((h) => giantCard(h, e, since));
+}
+
+/** One hazard as giantInCard reads it: the boss's, for this body, one that hurts and still stands, told no earlier than `since`. */
+export function giantCard(h: Hazard, e: Enemy, since = -1): boolean {
+  return h.owner === 'boss' && h.ownerId === e.id && h.phase !== 'spent' && h.effect === undefined && (since < 0 || (h.tellAt ?? since) >= since);
 }
 
 /**
