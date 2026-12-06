@@ -281,7 +281,8 @@ export interface WorldItem {
    * 'tell', 'strike', 'recovery', 'rest', 'opening' ... : each owner lists the words of its roles); else
    * the body's own `act.state` ('move', 'tell', 'strike', 'recover'). `stateSince` and `until`: the first
    * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
-   * plays none. Each is absent where the rules do not write it, on a dead body and on one going off, and
+   * plays none. Each is absent where the rules do not write it, on a dead body but for the one word 'aloft'
+   * (below) and on one going off, and
    * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
    * and `until`, status (R104, the last paragraph here), and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
    * (rider.reviveSafetyUntil is not 0), with `until` that tick and `stateSince` the tick of the rise where
@@ -302,11 +303,25 @@ export interface WorldItem {
    * any status item; `stateSince` and `until` are absent on every other look of status.
    * On a raised solid (kind solid, the look `barrier`): `state` 'passing', 'shattered', 'spent' or
    * 'falling', with `stateSince` and `until` as the sentence at `lanedAt` says them for each listing.
+   * On a dead body (an item with `deadAt`; the scene's ask of Dec 5, 2026, 6:06 PM MT, the lead's row of
+   * 6:00 PM MT): `state` 'aloft' where its owner said the body aloft (Enemy.pose 'air') at the last tick
+   * the scene saw it alive, with no `stateSince`, `until` or `card`; a body that died on the ground says no
+   * state, as before. The word is the scene's own (src/scenes/level/bodies.ts, DEAD_ALOFT).
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
   readonly until?: number | undefined;
   readonly card?: string | undefined;
+  /**
+   * Where a living body of the form `boss` is (kind enemy; the scene's ask of Dec 5, 2026, 7:08 PM MT for
+   * the bodies' builder, the lead's row of 6:57 PM MT), in the body's own word as its owner wrote it
+   * (src/sim/contract/types.ts, Enemy.pose, EnemyPose): `pose` 'air', 'out' or 'under'; absent on the ground
+   * (the word 'ground' and no word are one). `poseSince`: the first tick the scene saw the body with the
+   * word it has now, the ground's too; absent in a state the scene was not ticked with. Both are absent on
+   * every other form and kind, and on a dead body.
+   */
+  readonly pose?: string | undefined;
+  readonly poseSince?: number | undefined;
   /**
    * kind shape (kit/REQUESTS.md R24): one of the rules' `state.shapes`, the place a weapon of the knight's
    * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.
