@@ -127,7 +127,7 @@ def main():
     first = unlike(still("teeth-00"), still("today-00"))
     measures.append("MEASURED: at the tell's first tick the still with the word and TODAY's are one picture, px for px (no tooth)." if first is None else f"MEASURED: at the tell's first tick the still with the word is NOT today's: {first}.")
     # The far end.
-    ends = [(f"HAND-SET, {s} of 100: {said_of(f'end-teeth-{s:02d}', f'end-today-{s:02d}', end_box)}", cut(still(f"end-teeth-{s:02d}"), end_box)) for s in ENDS]
+    ends = [(f"{s} of 100: {said_of(f'end-teeth-{s:02d}', f'end-today-{s:02d}', end_box).split(' in this cell')[0]}", cut(still(f"end-teeth-{s:02d}"), end_box)) for s in ENDS]
     said += refuse_equal([(f"end {s}", c[1]) for s, c in zip(ENDS, ends)], "teeth sheet")
     live = cut(still("live"), box)
     said += refuse_equal([("the tick the rows hurt", live), ("hand-set 100", cut(still("teeth-100"), box))], "teeth sheet")

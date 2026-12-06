@@ -791,7 +791,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
     // The teeth (teeth.ts): over the fill and its head, under the two edge lines; where the lane can hold
     // none it wears the fill alone.
-    if (teeth && !live) laneTeeth(card, p, dark, pale, under, card.r + n.outsetL - w.dark, w.surround, teeth);
+    if (teeth && !live) laneTeeth(card, p, dark, pale, under, card.r + n.outsetL - w.dark, w.surround, w.pale + w.surround, teeth);
     return;
   }
   const build = card.kind === 'wedge' ? wedgeBuild(card, under) : 'round';

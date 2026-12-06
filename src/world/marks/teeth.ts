@@ -12,9 +12,11 @@
 // that holds it with the surround's breadth about it on every side (the pale one grown as a true offset: the
 // same triangle about the same inner middle, larger by the surround over its inner radius). Whole, its
 // middle stands on the lane's middle line. It comes up from its foot, its proportions kept, while the
-// fill's head runs TEETH.riseOf of a step past its place: so the teeth tick up one after another behind the
-// head, none ahead of it, and all stand whole at the tell's end (the head ends beyond the lane's far end,
-// and the last tooth stands half a step short of it).
+// fill's head runs TEETH.riseOf of a step on, from the moment the head's line and its surround are past the
+// whole tooth and its surround (no tooth stands on the head's line: the first sheet's close showed one as a
+// dark speck on it): so the teeth tick up one after another behind the head, none ahead of it, and all
+// stand whole at the tell's end (the head ends beyond the lane's far end, and the last tooth stands half a
+// step short of it; where a lane's paint ends too near its far end for both, the teeth come up sooner).
 // It reads no clock: the head stands at the tell's share alone, where paint.ts, laneFront lays the fill's.
 // It never throws.
 import { TEETH, chevronStep } from './numbers';
@@ -42,14 +44,15 @@ function fromLine(x: number, y: number, ux: number, uy: number, len: number): nu
  * A lane's teeth at the share `p` of its tell (0 to 1), laid through `dark` (the dark rim's colour at full
  * strength) and `pale` (the bright colour at full strength). `under`: how far the lane's fill is grown past
  * the card (paint.ts, laneFront: the head's travel is read with it); `inside`: how far from the lane's
- * middle line the paint inside its two edge lines reaches; `surround`: the dark's breadth about a tooth.
+ * middle line the paint inside its two edge lines reaches; `surround`: the dark's breadth about a tooth;
+ * `behind`: how far behind the head the rear of its line's surround lies.
  * False, and nothing laid, where the lane can hold no teeth: no breadth, no whole step, a place that is no
  * number, or a whole tooth with its surround that would not lie inside the two edge lines.
  */
-export function laneTeeth(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, under: number, inside: number, surround: number, ask: TeethAsk): boolean {
+export function laneTeeth(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, under: number, inside: number, surround: number, behind: number, ask: TeethAsk): boolean {
   const { x, y, x2, y2, r } = card;
   if (!(r > 0) || !Number.isFinite(r) || !Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(x2) || !Number.isFinite(y2)) return false;
-  if (!(surround >= 0) || !Number.isFinite(under) || !Number.isFinite(inside)) return false;
+  if (!(surround >= 0) || !(behind >= 0) || !Number.isFinite(under) || !Number.isFinite(inside)) return false;
   const { len, turn, reach } = laneFrame(card);
   const breadth = r * 2;
   const step = TEETH.stepOf * breadth;
@@ -72,21 +75,29 @@ export function laneTeeth(card: Extract<Card, { kind: 'lane' }>, p: number, dark
   const tipY = whole / 2 + surround - whole * k;
   const footY = whole / 2 + surround;
   const halfBase = (whole * base * k) / 2;
+  const corners = [[0, tipY], [-halfBase, footY], [halfBase, footY]] as const;
   for (const at of [step / 2, step * (count - 0.5)]) {
     const cx = ux * at;
     const cy = uy * at;
-    for (const [dx, dy] of [[0, tipY], [-halfBase, footY], [halfBase, footY]] as const) {
+    for (const [dx, dy] of corners) {
       if (!(fromLine(cx + dx, cy + dy, ux, uy, len) <= inside)) return false;
     }
   }
+  // How far down the lane's way a whole tooth with its surround reaches from its place (a tooth coming up
+  // lies inside the whole one's surround: the same foot, the same shape, smaller).
+  let ahead = 0;
+  for (const [dx, dy] of corners) ahead = Math.max(ahead, dx * ux + dy * uy);
   // The head of the fill, along the lane from its first end (paint.ts, laneFront): from the painted back end
   // to the painted far end. Reduce Motion: where it stands at the step the tell has reached.
   const share = p > 0 ? (p < 1 ? p : 1) : 0;
   const out = reach + under;
   const head = -out + (ask.stepped ? chevronStep(share) : share) * (len + out * 2);
+  // A tooth begins once the head's line with its surround is past the whole tooth with its own; sooner
+  // where the head's travel past the last tooth is too short for that and the rise: all stand whole at the end.
+  const lag = Math.max(0, Math.min(behind + ahead, len + out - step * (count - 0.5) - rise));
   for (let i = 0; i < count; i++) {
     const at = step * (i + 0.5);
-    const up = (head - at) / rise;
+    const up = (head - lag - at) / rise;
     if (!(up > 0)) break;
     const high = whole * (up < 1 ? up : 1);
     const scale = grown(high);

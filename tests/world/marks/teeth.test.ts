@@ -224,7 +224,7 @@ for (const [name, l] of Object.entries(LANES)) {
       expect(grew).toBeGreaterThan(2);
     });
 
-    // ADDED Dec 6, 2026, 4:50 AM MT, from the first sheet's close: a tooth just come up stood as a dark speck ON
+    // ADDED Dec 6, 2026, 4:49 AM MT, from the first sheet's close: a tooth just come up stood as a dark speck ON
     // the head's line (kit/FAULTS.md: visible seam or edge).
     it('no tooth stands on the fill\'s head: every tooth with its surround lies behind the head\'s line and its surround', () => {
       const ux = Math.cos(l.way);
