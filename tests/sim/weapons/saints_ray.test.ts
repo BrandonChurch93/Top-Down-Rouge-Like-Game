@@ -7,7 +7,7 @@ import { cos, sin } from '../../../src/core/math';
 import { settingNumber, weapons as weaponRows } from '../../../src/data/index';
 import { rightOf, stepSeconds } from '../../../src/sim/contract/index';
 import { TURN, facingAngle } from '../../../src/sim/weapons/frame';
-import { checkRows, checkTolerance, crowdReads, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, forward, ridden, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 import type { Enemy } from '../../../src/sim/contract/index';
 
@@ -118,7 +118,8 @@ describe('Saint\'s Ray: the beam, its turn, its pass', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
     const quarter = at(fx, r, 1 / 2, 1 / 4);
     run(fx, fx.ctx.ticks(windup) + 1);
-    fx.state.rider.facing = fx.state.rider.facing === 1 ? -1 : 1;
+    const was = forward(fx);
+    ridden(fx, -was.x, -was.y);
     run(fx, fx.ctx.ticks(cooldown(r)) - fx.ctx.ticks(windup) - 1);
     const mine = fx.hits.filter((h) => h.enemyId === quarter.id);
     expect(mine.length).toBe(1);

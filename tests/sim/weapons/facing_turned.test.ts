@@ -16,8 +16,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber, settings } from '../../../src/data/index';
 import type { AnyShape, Vec } from '../../../src/sim/contract/index';
-import { checkRows, fusionRow, ridden, run, still, weaponFixture } from './helper';
-import type { CheckRow } from './helper';
+import { checkRows, forward, fusionRow, ridden, run, still, weaponFixture } from './helper';
+import type { CheckRow, WeaponFixture } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: none
 // stands on vitest's own). No number of the game. The bed is weaponFixture's: the view of 1 by name (BED_VIEW,
@@ -118,24 +118,26 @@ interface Seen {
  * of the tick's shapes (the Hellfire's spot, which no facing moves) and turned back round it. `on`: one body,
  * on the knight himself (a weapon aimed at the nearest has no way to it but the facing).
  */
-function watch(id: string, r: CheckRow, d: Vec | null, field: 'turned' | 'one' | 'on' = 'turned'): Seen {
+function watch(id: string, r: CheckRow, d: Vec | null, field: 'turned' | 'one' | 'on' = 'turned', lay?: (fx: WeaponFixture) => void): Seen {
   const one = field === 'one';
   const fx = weaponFixture(id, r.rank, r.form);
-  const way = d ?? { x: fx.state.rider.facing, y: 0 };
+  // A run's start: the way the state itself starts with (makeState lays the contract's word to the right).
+  const way = d ?? forward(fx);
   if (d !== null) ridden(fx, d.x, d.y);
+  lay?.(fx);
   const knight = { ...fx.state.rider.pos };
   // Every body stands inside the shown view on any turn (the aim's own rule reads the view: frame.ts, aimable).
   const reach = Math.min(settingNumber('aim_reach_nearest_L'), fx.state.view.w / 2, fx.state.view.h / 2);
   const ids: number[] = [];
-  const lay = (angle: number, far: number): void => {
+  const put = (angle: number, far: number): void => {
     const at = one ? { x: Math.cos(angle) * far, y: Math.sin(angle) * far } : turned({ x: Math.cos(angle) * far, y: Math.sin(angle) * far }, way);
     ids.push(still(fx, at.x, at.y).id);
   };
-  if (one) lay((OFF * TURN) / SPOKES, reach * OFF);
-  else if (field === 'on') lay(0, 0);
+  if (one) put((OFF * TURN) / SPOKES, reach * OFF);
+  else if (field === 'on') put(0, 0);
   else {
-    for (let i = 0; i < BODIES; i++) lay(((i + OFF) * TURN) / SPOKES, (reach * (i + 1)) / BODIES);
-    for (let i = 0; i < BODIES; i++) lay((i % 2) * (TURN / 2) + HAIR * TURN, (reach * (i + OFF)) / BODIES);
+    for (let i = 0; i < BODIES; i++) put(((i + OFF) * TURN) / SPOKES, (reach * (i + 1)) / BODIES);
+    for (let i = 0; i < BODIES; i++) put((i % 2) * (TURN / 2) + HAIR * TURN, (reach * (i + OFF)) / BODIES);
   }
   const out: Seen = { shapes: [], hits: [] };
   const ticks = fx.ctx.ticks(longest) * (1 + 1);
@@ -179,6 +181,27 @@ describe('a weapon that takes the facing is the same weapon on any direction las
   it('the direction of a run\'s start is to the right, and the field of a start is the field ridden to the right', () => {
     const r = checkRows(WEAPONS[0]!.id)[0]!;
     expectSame(watch(WEAPONS[0]!.id, r, unit(1, 0)), watch(WEAPONS[0]!.id, r, null));
+  });
+
+  // THE ONE DOOR (frame.ts, facingDir; kit/addenda/036): the way forward is the contract's word rider.dir, or
+  // the told side, level, while rider.faceTold stands. Each on the first weapon of the list, at its first rank.
+  it('the side his PICTURE shows turns no weapon: the picture laid to the left, the direction not ridden, the field is the start\'s', () => {
+    const r = checkRows(WEAPONS[0]!.id)[0]!;
+    const first = watch(WEAPONS[0]!.id, r, null);
+    expectSame(watch(WEAPONS[0]!.id, r, null, 'turned', (fx) => { fx.state.rider.facing = -fx.state.rider.facing as 1 | -1; }), first);
+  });
+  it('the rider module\'s own pair turns no weapon: the pair laid along the height, the word not, the field is the start\'s', () => {
+    const r = checkRows(WEAPONS[0]!.id)[0]!;
+    const up = QUARTERS[1]!.d;
+    const first = watch(WEAPONS[0]!.id, r, null);
+    expectSame(watch(WEAPONS[0]!.id, r, null, 'turned', (fx) => { fx.state.rider.own['dirX'] = up.x; fx.state.rider.own['dirY'] = up.y; }), first);
+  });
+  it('a told side stands over the direction ridden, level (SYS l.93, rider.faceTold): ridden along the height and told the left, the field is the start\'s turned to the left', () => {
+    const r = checkRows(WEAPONS[0]!.id)[0]!;
+    const left = QUARTERS[0]!.d;
+    const up = QUARTERS[1]!.d;
+    const first = watch(WEAPONS[0]!.id, r, null);
+    expectSame(watch(WEAPONS[0]!.id, r, left, 'turned', (fx) => { ridden(fx, up.x, up.y); fx.state.rider.faceTold = Math.sign(left.x) as 1 | -1; }), first);
   });
 
   for (const w of WEAPONS) {

@@ -7,7 +7,7 @@ import { settingNumber } from '../../../src/data/index';
 import { addHazard } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { DEG } from '../../../src/sim/weapons/frame';
-import { checkRows, checkTolerance, crowdReads, dataView, rowSetting, run, settled, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, dataView, ridden, rowSetting, run, settled, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 const ID = 'frost_horn';
@@ -98,7 +98,7 @@ describe('the Frost Horn: the cone, the gust, Area', () => {
   it('turns with the knight: facing left, the gust takes the foe on the left', () => {
     const r = rows[0]!;
     const fx = weaponFixture(ID, r.rank, r.form);
-    fx.state.rider.facing = -1;
+    ridden(fx, -1, 0);
     still(fx, length(r) / 2, 0);
     const left = still(fx, -length(r) / 2, 0);
     attack(fx, r);

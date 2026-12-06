@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fusions, settings, weapons as weaponRows } from '../../../src/data/index';
 import { ZOOM_NONE, buildData, fieldZoomChoices, fieldZoomStart, firstRideStart, makeFixture, noteDeparture, stepSeconds, stubEnemies } from '../../../src/sim/contract/index';
-import type { EnemiesModule, Enemy, EnemyHit, Fixture, FixtureOptions, Slot } from '../../../src/sim/contract/index';
+import type { EnemiesModule, Enemy, EnemyHit, Fixture, FixtureOptions, Slot, Vec } from '../../../src/sim/contract/index';
+import { facingDir } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 
 export const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -82,16 +83,17 @@ export function weaponFixture(weapon: string, rank: number, form: Form = 'base',
 }
 
 /**
- * The knight has last ridden along (x, y), a direction of length 1, and stands: what the rider's step keeps
- * (src/sim/rider/index.ts: the direction last ridden, kept at a standstill), laid by the test's hand on a
- * fixture no rider module made. THE ONE PLACE of the tests that knows where the direction is kept: until the
- * contract holds a word for it, the rider module's own bag, rider.own.dirX and dirY (frame.ts, facingDir).
- * The side his PICTURE shows (rider.facing) is not touched: it is the picture's (BALANCE-feel.md l.263).
+ * The knight has last ridden along (x, y), a direction of length 1, and stands: the contract's word rider.dir
+ * (types.ts: "the last direction ridden, kept at a standstill"; the rider's step writes it), laid by the test's
+ * hand on a fixture no rider module rides. THE ONE PLACE of these tests that lays it. The side his PICTURE
+ * shows (rider.facing) is not touched: it is the picture's (BALANCE-feel.md l.263) and no weapon reads it.
  */
 export function ridden(fx: Fixture, x: number, y: number): void {
-  fx.state.rider.own['dirX'] = x;
-  fx.state.rider.own['dirY'] = y;
+  fx.state.rider.dir = { x, y };
 }
+
+/** The way forward of the knight's weapons, as they read it (frame.ts, facingDir): for a test that lays bodies ahead of him. */
+export const forward = (fx: Fixture): Vec => facingDir(fx.state);
 
 /** A still body that cannot die in a test, at an offset from the knight. */
 export function still(fx: Fixture, dx: number, dy: number, form: Enemy['form'] = 'regular'): Enemy {

@@ -383,29 +383,22 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
 }
 
 /**
- * THE FACING (GAME-PLAN-systems.md l.92: "Facing is the last direction ridden; he keeps it while standing
- * still. Forward weapons use it. Each run starts facing right"): the direction the knight's forward weapons
- * take, of length 1. The lead's order of Dec 5, 2026, 10:01 PM MT (Brandon's words of 9:31 PM MT, after
- * playing: "I have no way to know where my attack is coming from"); proven on the lead's order of 4:46 PM MT.
- * Until then it was one of two sides (rider.facing, the side his PICTURE shows: BALANCE-feel.md l.263; that
- * word is the picture's still, and no weapon reads it but through this door).
- *  - Where the player tells a side (rider.faceTold, R101; SYS l.93), that side, as before. SYS l.93 is built
- *    as a told SIDE alone; a told direction of any angle is not built.
- *  - Else the direction last ridden, as the rider keeps it: rider.own.dirX and dirY, the rider module's own
- *    pair. THE ONE PLACE of the weapons that reads the pair. RULED by the lead, Dec 5, 2026, 10:10 PM MT: the
- *    contract's word is rider.dir (a Vec of length 1), written by the rider's step from this pair; "a reader
- *    may go on reading the private pair until the write stands". The switch is this function alone.
- *  - Where the rider keeps none (a state no rider module made), the side as before.
- * At a run's start the rider keeps (1, 0): to the right.
+ * THE WAY FORWARD (GAME-PLAN-systems.md l.92: "Facing is the last direction ridden; he keeps it while standing
+ * still. Forward weapons use it. Each run starts facing right"; kit/addenda/036): the direction the knight's
+ * forward weapons take, of length 1. The lead's order of Dec 5, 2026, 10:01 PM MT (Brandon's words of 9:31 PM
+ * MT, after playing: "I have no way to know where my attack is coming from"); proven on his order of 4:46 PM.
+ *  - While the player tells a side (rider.faceTold, R101; SYS l.93), that side, level. SYS l.93 is built as a
+ *    told SIDE alone; a told direction of any angle is not built.
+ *  - Else rider.dir, the contract's word (types.ts, Rider.dir): the last direction ridden, kept at a
+ *    standstill, (1, 0) at a run's start; the rider's step writes it.
+ * THE ONE DOOR: no weapon reads the side his PICTURE shows (rider.facing; BALANCE-feel.md l.263) for a
+ * direction, and none reads the rider module's own pair. No fall back to the side stands: makeState lays
+ * (1, 0), a run's start, where the side is the right as well. A fresh Vec is handed out: a weapon may keep it.
  */
 export function facingDir(state: State): Vec {
   const r = state.rider;
-  if (r.faceTold === undefined) {
-    const x = r.own['dirX'];
-    const y = r.own['dirY'];
-    if (typeof x === 'number' && typeof y === 'number' && (x !== 0 || y !== 0)) return { x, y };
-  }
-  return { x: r.facing, y: 0 };
+  if (r.faceTold !== undefined) return { x: r.faceTold, y: 0 };
+  return { x: r.dir.x, y: r.dir.y };
 }
 
 /** The knight's facing as an angle: of facingDir. A direction along the field's width is 0 or half a turn, bit for bit as when the facing was a side. */
