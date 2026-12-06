@@ -20,6 +20,7 @@ import * as sim from '../../src/sim/index';
 import type { InputEvent, ReplayFile, RunStart, ViewSize } from '../../src/sim/contract/index';
 import * as hudTop from '../../src/ui/hud-top';
 import * as windowRule from '../../src/ui/window-rule';
+import { withFieldZoom } from '../sim/contract/field-zoom-data';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -136,7 +137,9 @@ describe('what the recorder hands the riders, by doubles', () => {
   });
 
   // The same at every start value a ride may stand on (the data's own list `field_zoom_start_choices`), each
-  // laid as the data's start value beside the data as it stands: the recorder hands the riders' view to the
+  // laid as the data's start value beside the data as it stands (tests/sim/contract/field-zoom-data.ts,
+  // withFieldZoom: the rules read the start through the data's reader, so a row put in the table alone is
+  // not met; the lead's mail of Dec 5, 2026, 11:55 PM MT): the recorder hands the riders' view to the
   // rules untouched, and the rules show it at the data's value (the lead's rule of the same mail: where a
   // rule reads the view, one more test of it at the closer view). No value is typed: the rows are the data's.
   it('at every start value of the field zoom the data lists, the run stands on the riders\' view shown at that value', async () => {
@@ -145,8 +148,8 @@ describe('what the recorder hands the riders, by doubles', () => {
     expect(rows.some((row) => row < sim.ZOOM_NONE)).toBe(true);
     const sizes = new Set<number>();
     for (const row of rows) {
-      const settings = { ...data.tables.settings, field_zoom_start: { kind: 'number', value: row } } as unknown as typeof data.tables.settings;
-      const laid = { ...data, tables: { ...data.tables, settings } };
+      // Laid through both of the data's doors (the contract's own helper: the reader `number` and the table).
+      const laid = withFieldZoom({ start: row }, data);
       expect(sim.fieldZoomStart({} as RunStart, laid), String(row)).toBe(row);
       const d = doubled(() => () => null, laid);
       await recordRide(d.rules, io, ask);
