@@ -51,6 +51,7 @@ import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { entriesOf, gitReadList, holdBlobs, layBlobs, offTheList, tracedReads } from './lib/git-hold.mjs';
+import { BINARY_NAME, TEXT_LIMIT_BYTES, holdUnheld, searchUnheld, trackedOf, unheldWords } from './lib/gate-keys.mjs';
 import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
@@ -289,11 +290,15 @@ export function probeCommand(kind, m) {
  * them, unless the gate was told not to ask (--no-remote), which the line says in its own words (the lead's
  * ruling of Dec 5, 2026, 2:05 AM MT: "FAIL where the host's listing could not be read, unless --no-remote
  * was given").
- * @param {{ limitOk: boolean, over: number, hits: number, present: number, absent: number, noRemote: boolean, listingFault: string | null }} m
+ * The text files among them are searched for a key from the clone's objects (tools/lib/gate-keys.mjs): where
+ * some could not be searched the line is FAIL by the same reading, since a key was then not looked for in a
+ * tracked file, unless the gate was told not to ask the remote.
+ * @param {{ limitOk: boolean, over: number, hits: number, present: number, absent: number, noRemote: boolean, listingFault: string | null, unsearched?: number }} m
  */
 export function m15State(m) {
   if (!m.limitOk || m.over > 0 || m.hits > 0 || m.present <= 0) return 'FAIL';
   if (m.absent > 0 && !m.noRemote && m.listingFault) return 'FAIL';
+  if (m.absent > 0 && !m.noRemote && m.unsearched > 0) return 'FAIL';
   return 'PASS';
 }
 
@@ -1090,7 +1095,7 @@ for (const kind of RECORD_KINDS) {
 // out, are fetched by name; and the host's listing of the tree is read for M15. Each is said in a note
 // before the lines (no line of its own: the gate's lines are the plan's), and each line then reads what was
 // got here. (The lead's ruling of Dec 5, 2026, 1:06 AM MT, (a).)
-const first = { m7: null, marks: null, listing: null, reads: /** @type {any[]} */ ([]) };
+const first = { m7: null, marks: null, listing: null, keys: /** @type {ReturnType<typeof holdUnheld> | null} */ (null), reads: /** @type {any[]} */ ([]) };
 {
   const note = (text) => { console.log(`gate: (first minutes, ${mt()}) ${text}`); log.push(`===== first minutes, ${mt()}: ${text}`); };
   if (two) {
@@ -1109,6 +1114,17 @@ const first = { m7: null, marks: null, listing: null, reads: /** @type {any[]} *
   if (absent && !a['no-remote']) {
     try { first.listing = remoteSizes(); } catch (e) { first.listing = { fault: String(e.message ?? e).split('\n')[0] }; }
     note(`the host's listing of the tree, for M15: ${first.listing.fault ? `NOT READ: ${first.listing.fault}` : `${first.listing.sizes.size} files of commit ${first.listing.commit}`} (${absent} tracked files are not checked out in this clone)`);
+  }
+  // The text files this clone did not check out, for M15's search for a key: their blobs are held now, by
+  // name (tools/lib/gate-keys.mjs). With --no-remote, or where the listing gave no sizes, nothing is fetched,
+  // and M15 searches what the clone happens to hold and says the rest.
+  if (absent) {
+    const tracked = trackedOf(at('.'));
+    const sizes = first.listing && !first.listing.fault ? first.listing.sizes : null;
+    first.keys = tracked.fault ? null : holdUnheld({ root: at('.'), entries: tracked.entries, checkedOut: (path) => existsSync(at(path)), sizes, fetch: !a['no-remote'] && sizes !== null });
+    note(`the text files not checked out, for M15's search: ${first.keys === null ? `NOT LISTED: ${tracked.fault}` : `${first.keys.text.length} of ${first.keys.absent} are text by name and no larger than ${TEXT_LIMIT_BYTES / 1024 / 1024} MiB by the host's listing` +
+      `${first.keys.unsized.length ? ` (${first.keys.unsized.length} more have no size there and are not fetched)` : ''}; ${first.keys.missing} of their ${first.keys.asked} blobs were not in this clone, ${first.keys.fetched} fetched by name` +
+      `${a['no-remote'] ? ' (--no-remote: nothing is asked of the remote)' : ''}${first.keys.fault ? `; NOT HELD: ${first.keys.fault}` : ''}`}`);
   }
 }
 
@@ -1500,7 +1516,8 @@ if (two) {
   const hits = [];
   // The names of the data's settings: a quoted value that is one of them is no secret (tools/lib/gate2.mjs, keysIn).
   const names = existsSync(at(PHASE2.settings)) ? new Set(Object.keys(JSON.parse(readFileSync(at(PHASE2.settings), 'utf8')))) : null;
-  const binary = /\.(png|jpe?g|webp|gif|avif|ico|mp4|mov|webm|mp3|wav|ogg|flac|m4a|pdf|zip|gz|woff2?|ttf|otf|psd|glb|bin|ktx2|basis)$/i;
+  // The two rules of the search (tools/lib/gate-keys.mjs): not binary by name, no larger than the limit.
+  const binary = BINARY_NAME;
   for (const path of tracked) {
     const file = at(path);
     if (!existsSync(file)) { absent++; continue; }
@@ -1509,7 +1526,7 @@ if (two) {
     present++;
     if (st.size > largest.bytes) largest = { path, bytes: st.size };
     if (limitMb && st.size >= limitMb * 1024 * 1024) over.push(path);
-    if (binary.test(path) || st.size > 8 * 1024 * 1024) { skippedBinary++; continue; }
+    if (binary.test(path) || st.size > TEXT_LIMIT_BYTES) { skippedBinary++; continue; }
     const text = readFileSync(file, 'latin1');
     searched++;
     for (const h of keysIn(text, names)) hits.push({ path, line: h.line, what: h.what });
@@ -1527,14 +1544,25 @@ if (two) {
       }
     }
   }
+  // The text files that are not checked out: searched from the clone's objects, which the first minutes
+  // held by name. Nothing is fetched here. What could not be searched is said, and is red unless --no-remote.
+  let unheld = null;
+  if (absent) {
+    const want = first.keys?.want ?? null;
+    const found = want === null ? null : searchUnheld({ root: at('.'), want, names });
+    unheld = { held: first.keys, found, fault: want === null ? 'the tracked files were not listed in the gate\'s first minutes' : null };
+    if (found) for (const h of found.hits) hits.push(h);
+  }
+  const unsearched = unheld === null ? 0 : unheld.found === null ? absent : unheld.found.notHeld;
   const mb = (b) => (b / 1024 / 1024).toFixed(3);
-  const state15 = m15State({ limitOk: Number.isFinite(limitMb), over: over.length, hits: hits.length, present, absent, noRemote: Boolean(a['no-remote']), listingFault: remote?.fault ?? null });
-  log.push(`===== M15, ${mt()}`, JSON.stringify({ limitMb, tracked: tracked.length, present, absent, searched, skippedBinary, largest, over, hits, remote: remote ? (remote.fault ? remote : { commit: remote.commit, files: remote.sizes.size, missing: remote.missing }) : null }, null, 2));
+  const state15 = m15State({ limitOk: Number.isFinite(limitMb), over: over.length, hits: hits.length, present, absent, noRemote: Boolean(a['no-remote']), listingFault: remote?.fault ?? null, unsearched });
+  log.push(`===== M15, ${mt()}`, JSON.stringify({ limitMb, tracked: tracked.length, present, absent, searched, skippedBinary, largest, over, hits, remote: remote ? (remote.fault ? remote : { commit: remote.commit, files: remote.sizes.size, missing: remote.missing }) : null,
+    unheld: unheld === null ? null : { fault: unheld.fault, held: unheld.held && { absent: unheld.held.absent, text: unheld.held.text.length, binary: unheld.held.binary, large: unheld.held.large, unsized: unheld.held.unsized.length, asked: unheld.held.asked, missing: unheld.held.missing, fetched: unheld.held.fetched, fault: unheld.held.fault }, found: unheld.found && { ...unheld.found, hits: unheld.found.hits.length } } }, null, 2));
   say('M15', state15,
     `largest tracked file ${largest.path} at ${mb(largest.bytes)} MiB against repo.maxFileMb ${limitMb}${over.length ? `; ${over.length} at or over the limit: ${over.slice(0, 5).join(', ')}` : ''}` +
     `; ${present} of ${tracked.length} tracked files are checked out and were sized` +
     `${absent ? ` (${absent} are not checked out in this sparse clone: ${remote && !remote.fault ? `the sizes of ${remote.sizes.size} files of commit ${remote.commit} were read from the host's tree listing, ${remote.missing} of the tracked files are not in it` : `their sizes are NOT MEASURED here${remote?.fault ? ` (the host's listing could not be read: ${remote.fault}; that is red here: with --no-remote the gate does not ask and says so)` : a['no-remote'] ? ' (--no-remote was given: the host was not asked)' : ''}`})` : ''}` +
-    `; search for keys and passwords in ${searched} text files (${skippedBinary} pictures, sounds and other binary files not searched${absent ? `; the ${absent} files not checked out are NOT SEARCHED here` : ''}): ${hits.length} found` +
+    `; search for keys and passwords in ${searched} text files (${skippedBinary} pictures, sounds and other binary files not searched${unheld === null ? '' : `; ${unheld.found && unheld.held ? unheldWords({ held: unheld.held, found: unheld.found, noRemote: Boolean(a['no-remote']) }) : `the ${absent} files not checked out are NOT SEARCHED: ${unheld.fault}`}`}): ${hits.length} found` +
     `${hits.length ? `: ${hits.slice(0, 8).map((h) => `${h.path}:${h.line} (${h.what})`).join(', ')}` : ''}`);
 }
 
