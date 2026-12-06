@@ -189,11 +189,11 @@ function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file
 /**
  * Where a tool's plate rests (the lead's ruling of Dec 6, 2026, 2:16 PM MT: "it rests as the sheet does, its
  * top on a border of a line of the card above"). Laid, it ends at `foot` (over its tool's top edge) and holds
- * `need`: its words, `words` high, and the air about them; a line of them is `line` high. It may give: its
- * foot stands where it was laid or on a border of a thing up to a line over that, its top where its lines ask
- * or on a border up to its words' height over that, never off the page. Of those places it takes the one
- * whose top and foot cut the fewest things (none, where one cuts none); of places that cut as little, the foot
- * nearest its tool, then the top nearest its lines.
+ * `need`: its words, `words` high, and the air about them, `air` on a side; a line of them is `line` high. It
+ * may give: its foot stands where it was laid or on a border of a thing up to a line over that; its top where
+ * its lines ask, or on a border up to its words' height over that or half the air of a side under it; never off
+ * the page. Of those places it takes the one whose top and foot cut the fewest things (none, where one cuts
+ * none); of places that cut as little, the foot nearest its tool, then the top nearest where its lines ask it.
  * PICK D8 (the ruling names the top; the foot cuts a row too where the plate is wider than its tool and lies
  * over what stands beside it): the foot rests too, and only upward: under it the finger rests on the tool.
  * PICK D9 (a sheet hides no line but the choice's; over the first tool of a column stand the title and the
@@ -203,15 +203,23 @@ function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file
  * more than two tools from its own): its foot gives by a line of its words at the most, so it stays by its
  * tool; its top by the height of its words at the most, so its air is never more than its words; within that
  * it cuts as little as it may.
+ * PICK D11 (the same ruling; a plate that would cut a thing by a hair grew over whole rows to clear it): the
+ * plate may stand tighter about its words by half the air of a side, never more.
  */
-function restOver(foot: number, need: number, line: number, words: number, page: Box, things: readonly Span[]): { y: number; tall: number } {
+function restOver(foot: number, need: number, line: number, words: number, air: number, page: Box, things: readonly Span[]): { y: number; tall: number } {
   const pageTop = page[Y];
   const cuts = (edge: number): number => things.filter((t) => t.top + HAIR < edge && edge < t.foot - HAIR).length;
   const edges = [pageTop, ...things.flatMap((t) => [t.top, t.foot])];
   const places = [foot, ...edges].filter((f) => f <= foot + HAIR && f >= foot - line - HAIR)
-    .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + HAIR && t >= f - need - words - HAIR && t >= pageTop - HAIR).map((t) => ({ t, f, cut: cuts(t) + cuts(f) })));
+    .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + air / HALVES + HAIR && t >= f - need - words - HAIR && t >= pageTop - HAIR).map((t) => ({ t, f, cut: cuts(t) + cuts(f), off: Math.abs(t - (f - need)) })));
   if (places.length === 0) return { y: Math.max(pageTop, foot - need), tall: need };
-  const best = places.reduce((a, b) => (b.cut < a.cut || (b.cut === a.cut && (b.f > a.f + HAIR || (Math.abs(b.f - a.f) <= HAIR && b.t > a.t))) ? b : a));
+  const better = (a: typeof places[number], b: typeof places[number]): boolean => {
+    if (b.cut !== a.cut) return b.cut < a.cut;
+    if (Math.abs(b.f - a.f) > HAIR) return b.f > a.f;
+    if (Math.abs(b.off - a.off) > HAIR) return b.off < a.off;
+    return b.t < a.t - HAIR;
+  };
+  const best = places.reduce((a, b) => (better(a, b) ? b : a));
   return { y: best.t, tall: best.f - best.t };
 }
 
@@ -348,7 +356,7 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
   // At rest on borders of what lies under it (`restOver`); where it grew for that, its words stand together in its middle.
   const about = thingsUnderPlate(elements, tool, page, file).filter((t) => t.left < x + wide - HAIR && x < t.right - HAIR);
   const first = lines.flat()[0]!;
-  const { y, tall } = restOver(tool.box[Y]! - p.pad / HALVES, laid.height, first.box![H]! / (first.lines ?? 1), laid.height - p.pad * HALVES, page, about);
+  const { y, tall } = restOver(tool.box[Y]! - p.pad / HALVES, laid.height, first.box![H]! / (first.lines ?? 1), laid.height - p.pad * HALVES, p.pad, page, about);
   for (const el of lines.flat()) el.box![Y] = el.box![Y]! + (tall - laid.height) / HALVES;
   return { name, box: [x, y, wide, tall], part: CAPTION.part, role: READ, children: lines.flat() };
 }
