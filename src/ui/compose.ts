@@ -679,6 +679,8 @@ export const SLIDER_FILL = 'bar.fill.gold';
 export const ROUND_KNOB = 'knob.round';
 type RoledSizes = { toggle: { knob: number }; slider: { groove: number; knob: number } };
 const roledSizes = (family: Family): RoledSizes => (rules.shapes as unknown as Record<string, { sizes: RoledSizes }>)[family]!.sizes;
+/** How high the kit's groove is drawn in a family, in the layout's own units (rules.json shapes.<family>.sizes.slider.groove). */
+export const grooveHigh = (family: Family): number => roledSizes(family).slider.groove;
 /**
  * The pieces of a switch or a slider in its box, in the order they are drawn; none for another role. `fills`: the
  * piece is the fill of the piece before it, given here as that track's box as far as the fill reaches; the

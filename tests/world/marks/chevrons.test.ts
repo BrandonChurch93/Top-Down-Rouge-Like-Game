@@ -26,6 +26,12 @@ import { CHEVRON } from '../../../src/world/marks/numbers';
 import { item, outline, reader, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
+// RESTATED with the second child (the two looks behind one lever, chevron-look.test.ts; Dec 5, 2026, 2:36 PM
+// MT): this file's law is the OPEN look's, the fixture's thin two, so its items ask the open look by its
+// name, whatever the lever (numbers.ts, CHEVRON.filled) says. Before, they carried the plain word, which
+// wears the open look while the lever stands at open: the same paint, part for part (held there).
+const OPEN_TWO = `${CHEVRON.word}.${CHEVRON.asOpen}`;
+
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
@@ -61,7 +67,7 @@ function rowOf(r: Rect, more: Partial<WorldItem> = {}): WorldItem {
   const uy = Math.sin(r.way);
   return {
     ...item('hazard', { look: 'capsule.Hit', form: 'tell', t: 0.5, x: r.x - ux * inner, y: r.y - uy * inner, x2: r.x + ux * inner, y2: r.y + uy * inner, size: r.w, size2: r.half, angle: r.way }),
-    mark: CHEVRON.word, ...more,
+    mark: OPEN_TWO, ...more,
   } as WorldItem;
 }
 
@@ -81,7 +87,7 @@ function frontOf(r: Rect, t: number, word: string): Part[] {
   const mine = laid(rowOf(r, { t, mark: word }));
   // The same lane with the word and without it at another share of the tell: what the two have alike at
   // their two ends is neither's front.
-  const other = laid(rowOf(r, { t, mark: word === 'lane' ? CHEVRON.word : 'lane' }));
+  const other = laid(rowOf(r, { t, mark: word === 'lane' ? OPEN_TWO : 'lane' }));
   let head = 0;
   while (head < mine.length && head < other.length && same(mine[head]!, other[head]!)) head++;
   let tail = 0;
@@ -148,7 +154,7 @@ describe('the lane\'s way A: two travelling chevrons on the tell of a lane that 
   for (const [name, r] of Object.entries(LANES)) {
     it(`${name}: the tell wears the chevrons and no advancing fill; without the word it wears the band as before`, () => {
       for (const t of SHARES) {
-        const a = frontOf(r, t, CHEVRON.word);
+        const a = frontOf(r, t, OPEN_TWO);
         const b = frontOf(r, t, 'lane');
         expect(a.length).toBeGreaterThan(0);
         // Way B's band is the core colour at the core's strength; of way A nothing is.
@@ -170,7 +176,7 @@ describe('the lane\'s way A: two travelling chevrons on the tell of a lane that 
       const s = armOf(r);
       const long = longOf(r);
       for (const t of SHARES) {
-        const pale = reader(frontOf(r, t, CHEVRON.word).filter((p) => p.colour === n.palette.bright));
+        const pale = reader(frontOf(r, t, OPEN_TWO).filter((p) => p.colour === n.palette.bright));
         const tip = pointAt(r, t);
         for (let k = 0; k < CHEVRON.count; k++) {
           const point = tip - CHEVRON.gapL * k;
@@ -190,7 +196,7 @@ describe('the lane\'s way A: two travelling chevrons on the tell of a lane that 
     it(`${name}: every part lies inside the two edge lines at every share of the tell, and at release the point touches the far rim's`, () => {
       const edges = o - w.dark - w.pale;
       for (const t of SHARES) {
-        const parts = frontOf(r, t, CHEVRON.word);
+        const parts = frontOf(r, t, OPEN_TWO);
         for (const p of parts) {
           for (const q of outline(p, 64)) expect(inside(r, edges, q.x, q.y), `${name} t ${t} a ${p.shape}`).toBeGreaterThan(-EPS);
         }
@@ -214,7 +220,7 @@ describe('the lane\'s way A: two travelling chevrons on the tell of a lane that 
     let before = -Infinity;
     for (let i = 0; i <= 40; i++) {
       const t = i / 40;
-      const far = farOf(r, frontOf(r, t, CHEVRON.word));
+      const far = farOf(r, frontOf(r, t, OPEN_TWO));
       expect(far).toBeGreaterThan(before);
       expect(far).toBeCloseTo(pointAt(r, t) + h + w.surround, 5);
       before = far;
@@ -262,7 +268,9 @@ describe('the lane\'s way A: two travelling chevrons on the tell of a lane that 
     for (const t of SHARES) {
       const rec = recorder(POINT_L, 0);
       const lay = (colour: number): Lay => (shape, x, y, sx, sy, rot) => rec.sink.add(shape, x, y, sx, sy, rot, colour, 1);
-      expect(laneChevrons(c, t, lay(n.edge), lay(n.palette.bright), o, w)).toBe(true);
+      // RESTATED Dec 5, 2026, 4:10 PM MT (before: no ask handed, so the child read the lever; red when the
+      // lever went to filled, which lays no disc): this test is the OPEN two's, and asks them by hand.
+      expect(laneChevrons(c, t, lay(n.edge), lay(n.palette.bright), o, w, { train: false, filled: false })).toBe(true);
       let far = -Infinity;
       for (const p of rec.parts) {
         for (const q of outline(p, 64)) {
@@ -278,7 +286,7 @@ describe('the lane\'s way A: two travelling chevrons on the tell of a lane that 
 
   it('the word on a mark that is no lane changes nothing and is never thrown for', () => {
     const ring = (mark: string | undefined): Part[] => laid({ ...item('hazard', { look: 'circle.Heavy', form: 'tell', x: 1, y: 2, size: 1.4, t: 0.5 }), mark } as WorldItem);
-    const a = ring(CHEVRON.word);
+    const a = ring(OPEN_TWO);
     const b = ring(undefined);
     expect(a.length).toBe(b.length);
     expect(a.every((p, i) => same(p, b[i]!))).toBe(true);

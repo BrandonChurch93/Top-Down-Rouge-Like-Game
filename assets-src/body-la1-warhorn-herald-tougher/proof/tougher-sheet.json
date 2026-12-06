@@ -1,0 +1,142 @@
+{
+ "window": "wide",
+ "pxPerL": 80.0,
+ "still": "herald-wide-s59-wide.png",
+ "step": 59,
+ "seed": 0,
+ "level": "LA1.4",
+ "patchPx": [
+  678,
+  256
+ ],
+ "factor": 0.17238,
+ "floorMeanL": 53.5,
+ "places": {
+  "palest": {
+   "at": [
+    176,
+    539
+   ],
+   "meanL": 55.3,
+   "figures": [
+    {
+     "key": "move-1",
+     "plainPx": 74,
+     "tougherPx": 73,
+     "pxThatDiffer": 2214
+    },
+    {
+     "key": "idle-1",
+     "plainPx": 76,
+     "tougherPx": 75,
+     "pxThatDiffer": 1829
+    },
+    {
+     "key": "hit-1",
+     "plainPx": 73,
+     "tougherPx": 73,
+     "pxThatDiffer": 1947
+    },
+    {
+     "key": "arrival-2",
+     "plainPx": 73,
+     "tougherPx": 73,
+     "pxThatDiffer": 1792
+    },
+    {
+     "key": "windup-2",
+     "plainPx": 82,
+     "tougherPx": 83,
+     "pxThatDiffer": 2668
+    },
+    {
+     "key": "strike-2",
+     "plainPx": 85,
+     "tougherPx": 84,
+     "pxThatDiffer": 2337
+    },
+    {
+     "key": "recovery-2",
+     "plainPx": 77,
+     "tougherPx": 76,
+     "pxThatDiffer": 1906
+    },
+    {
+     "key": "death-2",
+     "plainPx": 60,
+     "tougherPx": 58,
+     "pxThatDiffer": 1725
+    }
+   ]
+  },
+  "darkest": {
+   "at": [
+    908,
+    707
+   ],
+   "meanL": 52.1,
+   "figures": [
+    {
+     "key": "move-1",
+     "plainPx": 74,
+     "tougherPx": 73,
+     "pxThatDiffer": 2061
+    },
+    {
+     "key": "idle-1",
+     "plainPx": 76,
+     "tougherPx": 75,
+     "pxThatDiffer": 1834
+    },
+    {
+     "key": "hit-1",
+     "plainPx": 73,
+     "tougherPx": 73,
+     "pxThatDiffer": 1909
+    },
+    {
+     "key": "arrival-2",
+     "plainPx": 73,
+     "tougherPx": 73,
+     "pxThatDiffer": 1699
+    },
+    {
+     "key": "windup-2",
+     "plainPx": 82,
+     "tougherPx": 83,
+     "pxThatDiffer": 2610
+    },
+    {
+     "key": "strike-2",
+     "plainPx": 85,
+     "tougherPx": 84,
+     "pxThatDiffer": 2408
+    },
+    {
+     "key": "recovery-2",
+     "plainPx": 77,
+     "tougherPx": 76,
+     "pxThatDiffer": 1844
+    },
+    {
+     "key": "death-2",
+     "plainPx": 60,
+     "tougherPx": 58,
+     "pxThatDiffer": 1677
+    }
+   ]
+  }
+ },
+ "keys": [
+  "move-1",
+  "idle-1",
+  "hit-1",
+  "arrival-2",
+  "windup-2",
+  "strike-2",
+  "recovery-2",
+  "death-2"
+ ],
+ "file": "Dusk Knight - Warhorn Herald tougher form beside the plain form on the palest and the darkest floor - 2082x2615.jpg",
+ "bytes": 1583659
+}

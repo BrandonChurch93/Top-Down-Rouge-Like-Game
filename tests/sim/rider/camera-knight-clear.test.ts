@@ -457,12 +457,18 @@ describe('the lock at the cap (BUILD-41A (ii)): the flatter window', () => {
   // The room comes in with the ease and by no jump: the spot the window stands on rises only as the zoom
   // gives height over the outer ring. The smoothstep's steepest share of a tick is THREE halves of a tick's
   // even share; no step of the window's middle is more than that share of its whole way and of the
-  // half-height the zoom adds to the clear rectangle.
+  // half-height the zoom adds to the clear rectangle. The zoom adds from the one the field showed before the
+  // ring (the lead's order of Dec 5, 2026, 7:55 PM MT: l.485 read to its cause, "the bound or the rule"): it
+  // was the bound. The sum took that zoom as the window itself, which it is at a start of 1.00; from a closer
+  // start the ease goes from the field's value (kit/addenda/033, rule 3) and the way of the zoom is longer by
+  // the difference. Read from the view, the same law holds at every start, and no step is a jump.
   for (const w of [...WINDOWS.filter((x) => fitsIn(x)), FLAT]) {
     it(`${w.name}: through the warning and the lock the window's middle moves by no jump, and stands still once the ease is over`, () => {
       const f = on(OPEN_FIELD, w);
       put(f, Infinity, 0, 0);
       const from = f.state.view.y;
+      /** The zoom the field showed on the tick before the ring: the ease's first end. */
+      const before = f.state.view.zoom;
       const fight: BossFight = {
         fight: 0, last: false, card: 'test-card', enemyId: -1, stage: 'warning', warningUntil: f.state.clock.tick + WARNING,
         ring: { x: 0, y: 0, r: RING_R, locked: true }, open: false, openUntil: 0, own: {},
@@ -479,7 +485,9 @@ describe('the lock at the cap (BUILD-41A (ii)): the flatter window', () => {
         else after = Math.max(after, step);
       }
       const fit = fitOf(w);
-      const way = Math.abs(last - from) + clearHOf(w) * (fit.zoom - ZOOM_NONE) / TWO;
+      expect(before).toBeLessThanOrEqual(ZOOM_NONE);
+      expect(f.state.view.zoom).toBe(fit.zoom);
+      const way = Math.abs(last - from) + clearHOf(w) * (fit.zoom - before) / TWO;
       const THREE = TWO + 1;
       expect(most).toBeGreaterThan(0);
       expect(most).toBeLessThanOrEqual((THREE / TWO) * way / EASE + SMALL);

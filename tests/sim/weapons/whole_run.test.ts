@@ -14,7 +14,7 @@ import { weapons } from '../../../src/sim/weapons/index';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { weaponOf } from '../../../src/sim/weapons/registry';
-import { testEnemies } from './helper';
+import { BED_VIEW, testEnemies } from './helper';
 
 /** A whole number that is only the seed of a test. */
 const SEED = 20261202;
@@ -78,7 +78,7 @@ function modulesOf(slots: Slot[]): Modules {
 }
 
 function ride(slots: Slot[]): Sim {
-  const sim = createSim(firstRideStart(), SEED, 'computer', modulesOf(slots));
+  const sim = createSim({ ...firstRideStart(), fieldZoomStart: BED_VIEW }, SEED, 'computer', modulesOf(slots));
   const ticks = sim.ctx.ticks(SECONDS);
   // A hand or a chest that opens closes the gate: the gate is stepped until the world has gone its ticks.
   for (let i = 0; sim.state.clock.tick < ticks && i < ticks * SLOTS; i++) sim.step();
@@ -171,7 +171,7 @@ function answers(state: State): InputBody[] {
 
 function firstRide(): Sim {
   const data = buildData();
-  const start = firstRideStart(data);
+  const start = { ...firstRideStart(data), fieldZoomStart: BED_VIEW };
   const sim = createSim(start, SEED, 'computer', rideModules());
   // Up to the first elite's time: the ring is the only thing on the field.
   const ticks = sim.ctx.ticks(data.level(start.level).eliteTimesS[0]!);

@@ -67,13 +67,15 @@ export interface LordRide {
  * `share` is the share of his whole health the knight is set to before every tick (1: he never falls; less:
  * what mends by time shows as a health above it after the tick). `ranks` are permanent upgrades of the start.
  * `upTo` 'entrance' stops the ride on the first tick his body is on the field, in his entrance, no target yet.
+ * `more` is laid over the ride's start, last (the field zoom's start value of a ride: pikes-ground-step.test.ts);
+ * with none the start is as it was, key for key.
  */
-export function lordRide(land: number, share: number, ranks: Record<string, number> = {}, upTo: 'lock' | 'entrance' = 'lock'): LordRide {
+export function lordRide(land: number, share: number, ranks: Record<string, number> = {}, upTo: 'lock' | 'entrance' = 'lock', more: Partial<ReturnType<typeof firstRideStart>> = {}): LordRide {
   const id = `LA${land}.10` as LevelId;
   const level = data.level(id);
   const lordAt = level.fights.findIndex((x) => x.row.lord === true);
   const first = firstRideStart(data);
-  const sim = createSim({ ...first, permanentRanks: { ...first.permanentRanks, ...ranks }, level: id, firstRun: false }, SEED, 'computer', buildModules());
+  const sim = createSim({ ...first, permanentRanks: { ...first.permanentRanks, ...ranks }, level: id, firstRun: false, ...more }, SEED, 'computer', buildModules());
   const { state, ctx } = sim;
   state.fightsDone = level.fights.map((_, i) => i).filter((i) => i < lordAt);
   state.clock.wave = ctx.ticks(level.fights[lordAt]!.atS) - 1;

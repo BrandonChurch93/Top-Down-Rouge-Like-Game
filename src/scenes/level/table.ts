@@ -1411,7 +1411,8 @@ function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: nu
 
 /**
  * The sink `s` for a standing solid that gives way: the picture that stands, the last its painter lays
- * (GiveWay.pictures; measure.ts, turnedBoxOf), is cut by `g` (layCut), and nothing else of it is changed (the
+ * (GiveWay.pictures; measure.ts, turnedBoxOf), or every picture of a solid all of whose pictures stand
+ * (GiveWay.flat: a raised row), is cut by `g` (layCut), and nothing else of it is changed (the
  * moment, the sizes and the settings are read through to `s`). What lies on the ground under it, the shapes
  * a painter lays and the pictures before the last (a solid's shadow, coded or painted, lies on the ground
  * whatever stands on it), stays as it is in the solid's own place, and is not laid a second time with the
@@ -1430,7 +1431,7 @@ function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
     // and with every piece of it: a picture that sinks (the floors' pike row) sinks where it gives way too.
     sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
       made.seen++;
-      if (made.seen >= made.give.pictures) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+      if (made.seen > made.give.flat) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
       else if (made.part !== 'over') s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
     };
     made.sink = sink as PictureSink;

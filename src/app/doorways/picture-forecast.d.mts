@@ -16,6 +16,7 @@ export const MEASURED: string;
 export const FORECAST: string;
 export const UNKNOWN: string;
 export const KINDS: Record<string, string>;
+export const TOUGHER_LINE: string;
 export const BY_LEVEL: string[];
 export function lookOf(code: string, name: string): string;
 export function eliteFormNames(code: string, slots: unknown): string[];

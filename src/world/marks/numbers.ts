@@ -369,7 +369,118 @@ export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, 
 // so the two are whole and inside the lines at every share of the tell and the point is at the far rim at
 // release. A lane too short or too thin to hold the two whole wears way B's band: never a tell without a
 // front. To undo: the fixture's share in paint.ts, laneChevrons.
-export const CHEVRON = { word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55 } as const;
+// THE TRAIN ON A CROSSING (the lead's ruling of Dec 5, 2026, 12:43 PM MT: "the train on a crossing (l.115
+// moving chevrons cover the crossing; FX6-4 shows one, two, three), red first").
+//   `train`: the item's `mark` that says a lane's tell wears the train. MINE UNTIL RULED, as `word` is: no
+//     builder writes it. The Cut-in keeps `word` and its two (l.131: "two chevrons slide down the line").
+//   `stepOf`: from one unit of the train to the next along the lane, as a share of the painted breadth.
+//   `trainMost`: a train is never more than so many units (a lane without end is never thrown for nor
+//     painted without end; a crossing as long as a wide window holds far fewer).
+//   `hair`: how near a whole step a length counts as one (a length in L; no size of the game).
+// PICK 61 (no line of the plan says how far the train's chevrons stand apart nor where they come from; the
+// approved FX6-4 at its three moments shows one, two, three, the newer nearer the attacker, about seven
+// tenths of the lane's painted breadth from point to point, read by eye: STATED): the lead unit runs as
+// PICK 59 says, and a unit stands again at every `stepOf` of the painted breadth behind it for as long as
+// it stands whole inside the two edge lines at the attacker's end. So the train is one unit at the tell's
+// first frame, grows by one each time the lead has run a step, never shrinks, and at release covers the
+// lane from the far rim back to within a step of the attacker's end. To undo: take `train` out of
+// paint.ts, wayAOf.
+// THE TWO LOOKS BEHIND ONE LEVER (the lead's ruling of Dec 5, 2026, 12:43 PM MT: "settings l.136 itself
+// calls the fixtures chevrons a proposal, not yet a judged look, and the only chevrons Brandons eye has
+// passed are the FILLED ones of FX6-2 and FX6-4, more than half the lane broad. So the second sheet lays
+// BOTH beside one another ...: the thin open pair as built, and filled pale chevrons in the dark surround at
+// about half the painted breadth (a filled chevron is a pale line grown broad: l.137 holds, all of it
+// inside the two edge lines). My working pick is the FILLED ... Keep both behind the one lever until he has
+// seen it").
+//   `filled`: THE LEVER, Brandon's: what a lane of the plain words (`word`, `train`) wears. false: the
+//     fixture's thin open two, as built. true: the filled look, the train in threes. AT TRUE since the lead's
+//     ruling of Dec 5, 2026, 4:02 PM MT on the third sheet ("WAY (b), IN THREES WITH A GAP AS LONG AS A
+//     THREE: YES, the working pick ... It goes to Brandon once, in a status, as a working pick; his word
+//     replaces it"; and of 3:13 PM MT: "FILLED stays the working pick for both lanes once the shape is
+//     sharp"). Nothing of the game carries the words yet: the wiring is the scene's.
+//   `fillBroadOf`: a filled chevron is so broad, from the outside of one arm's end to the outside of the
+//     other's, as a share of the painted breadth (the ruling's "about half").
+//   `fillLineOf`: a filled chevron's pale line is so broad, as a share of the chevron's breadth.
+//   `asOpen`, `asFilled`: the names by which a look is asked whatever the lever says, for the sheet that
+//     sets them side by side: `word` or `train`, a point, `asOpen` or `asFilled`.
+//   `fillOf`: what a filled chevron's lighter edge holds in is `Bright interior motion` at so much strength.
+//   `fillUnder`: the body reaches so far of the edge's breadth under its edge, which is laid after it at full
+//     strength: the third sheet's stills showed single pixels of the floor between a body and an edge that
+//     ended on one line (tests/world/marks/chevron-seam.test.ts). No look of its own: nothing of it shows.
+// PICK 62 (the filled chevron's size; no line of the plan sizes it, and the approved pictures are read by
+// eye: STATED): the chevron is `fillBroadOf` of the painted breadth broad from the outside of one arm's end
+// to the outside of the other's, an arm `fillLineOf` of that breadth across itself, the arms the fixture's
+// lean; one chevron a unit; a lane's two stand the train's step apart, both whole inside the lines at the
+// tell's first frame.
+// PICK 64 (THE SHARP SHAPE; the lead's ruling of Dec 5, 2026, 3:13 PM MT on the second sheet, point (4):
+// "sharp and notched as the approved FX6-2 and FX6-4 show (a pointed tip, a notched tail, the arms ends cut,
+// the lighter edge inside the fill), red first. The dark surround STAYS: settings l.137 is the plans word
+// ...; the plan rules, the surround at the weight it has today"; no line of the plan draws a filled
+// chevron, and the approved ones are read by eye: STATED):
+//   the arms meet in a point and are notched behind it; an arm's end is cut ALONG THE LANE (the approved
+//     FX6-4's are; so a chevron's outside is a straight line beside the lane's edge);
+//   the lighter edge is a line of the rim's own pale line's breadth inside the outline, all round, in
+//     `Bright interior motion` at full strength (settings l.137: "Every pale line is Bright interior motion
+//     at full strength"; l.136: "every line weight" is the mark's);
+//   what it holds in is the same colour at `fillOf`, laid once: the lane shows through it, as it does
+//     through the approved chevrons' bodies (0.55: tuned by eye on the third sheet's stills);
+//   the dark surround lies outside the outline, all round, with sharp corners, the front's surround's own
+//     breadth: so its point stands that breadth over the lean's sine ahead of the pale point, and it is
+//     that point which touches the far rim's lines at release (PICK 59 of the sharp shape).
+// The round filled chevron of the second sheet (one broad pale line, round at the point and at the ends) is
+// no longer built.
+//   `runOf`: a lane's filled two stand a step apart where the lead one then still travels so many steps
+//     from the tell's first frame to release.
+// PICK 65 (the second sheet's fault D2, "the filled two hardly travel"; the lead's ruling of 3:13 PM MT,
+// point (2): "your pick: on a lane too short for the step the two stand as near as their surrounds let";
+// no line of the plan says when a lane is too short): too short is a lane on which the lead, with the two a
+// step apart, would travel less than `runOf` steps (1: it travels at least as far as the two stand apart).
+// There the second's surround's front lies on the back of the first's: from point to point an arm's breadth
+// along the lane and the surround twice over the lean's sine. On a lane as broad as an elite's Cut-in
+// (0.52 L, game-plan/ENEMIES-behaviours.md l.132) the full step holds from a length of about 2.05 L (a
+// reckoning from the numbers above: STATED until a sheet reads it); the Cut-in is 1.50 L.
+// THE CROSSING'S TRAIN IN THREE WAYS, FOR THE THIRD SHEET (the second sheet's fault U2; the lead's ruling of
+// Dec 5, 2026, 3:13 PM MT: "17 pale arrows across the whole window is the brightest thing on the field and
+// the approved shows one, two, three and no more. THE THIRD SHEET lays on the crossing, in the sharp shape
+// ...: (a) the whole train as built, (b) the train in groups of three with a gap as long as a group, (c) the
+// lead three alone, which grow one, two, three at the entry and travel to the far rim ... My lean is (b) or
+// (c); no pick until seen").
+//   `groupOf`: so many chevrons to a group.
+//   `asThrees`, `asLead`: the names by which (b) and (c) are asked of the filled train, after `asFilled` and
+//     a point; (a) is the filled train with no name after it. Names for the sheet: no word of the game.
+//     RULED Dec 5, 2026, 4:02 PM MT: (b) is the working pick and is what the plain `train` wears while the
+//     lever stands at filled (paint.ts, WAYS_A); (a) and (c) are OUT of the game.
+//     PICK 68 (the ruling puts (a) and (c) out and does not say whether their names go; mine): both stay
+//     askable by name, for a dev page alone, until Brandon's word on the look is in; no plain word reaches
+//     them, and both come out on the lead's no.
+// PICK 66 (what "a gap as long as a group" measures; the ruling's own words, read by me): a group is as long
+// as from its lead point to its hindmost chevron's arm ends, and the next group's lead point stands twice
+// that behind this group's: the bare lane between two groups is as long as a group. In every way a chevron
+// stands only where it is whole inside the lines at the attacker's end, so (b) and (c) grow there one by
+// one as (a) does.
+// THE CROSSING'S WARNING ROW (the lead's ruling of Dec 5, 2026, 5:23 PM MT: "(a) YES (it is the fit ruled 5:15
+// PM): the threes on a warning row whose mark is stampede in its tell; a bosss Stampede lane of kind hazard
+// keeps way B; red first, behind your lever"). The scene writes no word of way A into a row's `mark` (its
+// builder, 5:02 PM MT): the level's crossing comes as a row of kind `warning`, a bare capsule, with the
+// contract's own word of its footprint.
+//   `crossing`: that word (src/sim/contract/types.ts, DANGER_MARK_KINDS: `stampede`), the contract's, not mine.
+//   `onCrossing`: THE LEVER. True: such a row's tell wears what the plain word `train` wears (so, `filled`
+//     true, the filled train in threes; with Reduce Motion's bit the same stepped). False: way B's band, as
+//     before. A row of kind `hazard` with the word keeps way B whatever the lever says.
+// PICK 69 (a lever of its own, not `filled`'s nor a new word: the ruling says "behind your lever" and names
+// none; a lever of its own takes the crossing back to way B without touching a dev page's looks). To undo:
+// `onCrossing` false; tests/world/marks/chevron-crossing.test.ts holds both.
+// PICK 63 IS OUT (the lead's ruling of Dec 5, 2026, 3:13 PM MT on the second sheet: "THE SWEPT WASH: NO,
+// dropped, as you read D4 and D5 (two clocks in one lane)", and the number 63 with it by the same ruling): no
+// faint swept wash lies under the chevrons, its number and its name are gone, and the word that asked it is
+// no word of way A.
+export const CHEVRON = {
+  word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55,
+  train: 'chevronTrain', stepOf: 0.7, trainMost: 64, hair: 1e-6,
+  filled: true as boolean, fillBroadOf: 0.5, fillLineOf: 0.22, fillOf: 0.55, fillUnder: 0.5, runOf: 1, asOpen: 'open', asFilled: 'filled',
+  groupOf: 3, asThrees: 'threes', asLead: 'lead',
+  crossing: 'stampede', onCrossing: true as boolean,
+} as const;
 
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;
 // the outline and stripes hold"; GAME-PLAN-settings.md l.136: the fixtures "are those of
@@ -991,3 +1102,58 @@ export const COMING = { clearInLines: 1 } as const;
 // PICK (mark_paint.py, fixture FX9-1: inward ticks "range(0, 360, 12 if stage > 0 else 20)" from 0.10 L to
 // 0.32 L outside the wall, 4 px wide: two thirds of the dark edge): the ticks of the ring's band.
 export const ARENA_TICKS = { stepDegWarning: 20, stepDeg: 12, fromL: 0.1, toL: 0.32, widthInDarks: 2 / 3 } as const;
+
+// THE CHEVRONS' REDUCED-MOTION STEP (game-plan/GAME-PLAN-settings.md l.103: "a steady positional step at 0%,
+// 50% and 90% of the authored tell can replace smooth travel, with the endpoint reached at the same release
+// event"; the lead's ruling of Dec 5, 2026, 4:02 PM MT: "the lead point stands at tell 0, 50 and 90 of 100,
+// no slide, no strength change"). The three steps are the data's (`reduce_motion_mark_step1_pct`, `2`, `3`),
+// read once. A row says Reduce Motion by the contract's bit (src/contracts/world.ts, WorldFlags.reduceMotion).
+export const REDUCE_MOTION_BIT = 4096;
+let chevronSteps: readonly number[] | undefined;
+/** The share of the tell at which a lane's chevrons stand with Reduce Motion on: the last of the data's steps the tell has reached. */
+export function chevronStep(p: number): number {
+  chevronSteps ??= [proseNumber('reduce_motion_mark_step1_pct'), proseNumber('reduce_motion_mark_step2_pct'), proseNumber('reduce_motion_mark_step3_pct')].map((v) => v / 100).sort((a, b) => a - b);
+  let at = chevronSteps[0]!;
+  for (const step of chevronSteps) if (p >= step) at = step;
+  return at;
+}
+
+// THE BOLT'S TRACK (game-plan/GAME-PLAN-settings.md l.150 to l.159, "The Bolt's track"; the picture Brandon
+// chose, "the warning line of a shot": "It shows the whole path at once. The bright part runs out from the
+// shooter; when it reaches the far end, the shot flies. Chosen: the bright part has a thin dark edge"; the
+// lead's word of Dec 5, 2026, 1:19 PM MT: "the Bolts track red first, a sheet to me first"). track.ts.
+// The surround's width is the data's `bolt_lit_surround_L`, read by its name where it is laid.
+// PICK 67 (mine until ruled; a sheet to the lead first, NOTHING IS WIRED):
+//   `word`: the footprint's word the rules say of a Bolt line (src/sim/contract/types.ts, DANGER_MARK_KINDS).
+//   `asTrack`, `inGame`: THE LEVER. While `inGame` is false a Bolt line by its plain word wears today's band
+//     (way B's, as every lane), and the track is asked by its name alone, `word.asTrack` (the sheet's page
+//     hands it by hand; no builder writes it). Set true, every Bolt line's tell wears the track.
+//   `ghost`, `ghostOf`: the faint stretch's strength, l.155: "`bolt_track_ghost_strength`, a start value for
+//     each land: 0.50 on LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5". THE DATA DOES NOT HOLD THE
+//     NAME (src/data/settings.json has `bolt_lit_surround_L` and no `bolt_track_ghost_strength`): the plan's
+//     two numbers stand here once, by the plan's line, until the data names them (one line for
+//     kit/REQUESTS.md). No item and no sink names the land to a mark's painter today (see LAND_DUST above):
+//     the painter asks with no land and lays `ghost`; LA5's 0.65 is held and laid nowhere yet.
+//   The lit stretch at the tell's first frame: none (the chosen picture: "The first moment, before any part
+//     is bright"); from then on it is the capsule from the shooter's end to the tell's share of the track's
+//     length, so its first sight is a disk of the track's width at the shooter's end (l.154: "lit at full
+//     strength from the shooter to the travelling tip"; no line says how the first disk comes in).
+export const TRACK = {
+  word: 'boltLine',
+  asTrack: 'track',
+  inGame: false,
+  ghost: 0.5,
+  ghostOf: { LA5: 0.65 } as Readonly<Record<string, number>>,
+} as const;
+
+let trackSurround: number | undefined;
+/** How far the dark surround lies beside the lit stretch, in L: the data's `bolt_lit_surround_L` (l.156), read once. */
+export function trackSurroundL(): number {
+  return (trackSurround ??= settingNumber('bolt_lit_surround_L'));
+}
+
+/** The faint stretch's strength on a land (`LA1` to `LA8`): its own where the plan names one, else `TRACK.ghost`. Never a throw. */
+export function trackGhost(land?: string): number {
+  const own = typeof land === 'string' && Object.prototype.hasOwnProperty.call(TRACK.ghostOf, land) ? TRACK.ghostOf[land] : undefined;
+  return typeof own === 'number' && own > 0 && own <= 1 ? own : TRACK.ghost;
+}

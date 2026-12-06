@@ -18,13 +18,13 @@ import { eliteCards, eliteNumber } from '../../../../src/sim/enemies/elites/inde
 import type { Card } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
-import { half, idByName, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
+import { atWindowItself, half, idByName, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
 /** A test that rides the real loop has its own limit (the lead's three rules of Dec 4, 2026, 1:22 AM MT). */
 const LIMIT_MS = 240_000;
 
-const probe = makeBed();
+const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
 const SUMMONS = all.filter((c) => c.summon !== null);
 
@@ -44,7 +44,7 @@ const whereOf = (card: Card): { x: number; y: number } => PLAYS.find((p) => p.he
 /** The card's elite with the rider where the card's "When" has him. */
 const field = (card: Card): { bed: Bed; e: Enemy; at: number } => {
   const where = whereOf(card);
-  const bed = makeBed();
+  const bed = atWindowItself(makeBed());
   const rider = bed.state.rider.pos;
   const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x - where.x, y: rider.y - where.y });
   return { bed, e, at: all.filter((c) => c.elite === card.elite).indexOf(card) };

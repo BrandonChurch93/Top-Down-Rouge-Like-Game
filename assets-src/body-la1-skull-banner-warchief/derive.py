@@ -103,12 +103,18 @@ def trail(names):
             raise SystemExit(f'{name}: {sheet} is not the file keys/index.json names (sha256 differs)')
         for sub in ('keys', 'edge', 'flash'):
             marks[f'{part_dir}/{sub}/{name}.png'] = {'original': f'{part_dir}/{sheet}', 'sha256': sha}
-    for frame in PART['frames']:
-        key = os.path.basename(frame['file'])[:-4]
-        frame['from'] = index[key]['sheet']
-    with open(os.path.join(HERE, 'part.json'), 'w') as f:
-        json.dump(PART, f, indent=2)
-        f.write('\n')
+    # part.json, and further.json where the part holds one (the stronger form's frames, which the packer does not read)
+    for manifest in ('part.json', 'further.json'):
+        path = os.path.join(HERE, manifest)
+        if not os.path.exists(path):
+            continue
+        held = PART if manifest == 'part.json' else json.load(open(path))
+        for frame in held['frames']:
+            key = os.path.basename(frame['file'])[:-4]
+            frame['from'] = index[key]['sheet']
+        with open(path, 'w') as f:
+            json.dump(held, f, indent=2)
+            f.write('\n')
     with open(os.path.join(HERE, 'marks.json'), 'w') as f:
         json.dump({'made_by': ['cut-keys.py', 'derive.py'], 'files': marks}, f, indent=1)
         f.write('\n')
