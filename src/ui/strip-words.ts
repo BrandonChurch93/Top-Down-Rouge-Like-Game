@@ -14,6 +14,7 @@
 // and is marked to be set by its ink (`ink`); the composer lays the copy (src/ui/compose.ts) and the painter
 // sets a marked word by `inkPlace` (src/ui/paint.ts). No Pixi here: plain data and sums.
 import ink from './face-ink.json';
+import edges from './part-edges.json';
 import type { LayoutElement } from './layouts';
 import type { Rect } from './window-rule';
 
@@ -28,35 +29,141 @@ export type Inked = LayoutElement & { ink?: true };
  * left and its right end its own art stops in the rows its content stands in, in the box's units. A piece (a
  * seal, an icon): the whole picture, which is no room across of its own.
  */
-export type Clear = { kind: 'plate'; left: number; right: number } | { kind: 'piece' };
+export type Clear = { kind: 'plate'; left: number; right: number; face?: Sides; paint?: Sides; faceAt?: Ends; paintAt?: Ends } | { kind: 'piece'; paint?: Sides; paintAt?: Ends };
+
+/**
+ * The left and right of a part's paint (`paintAt`) or of a plate's face (`faceAt`) AT THE ROWS a word stands in:
+ * `from` and `to` are measured down from the top of the box the part is drawn in, in the box's units. A round
+ * seal, a stack of coins and a chevron's point do not end at one place in every row.
+ */
+export type Ends = (from: number, to: number) => { left: number; right: number };
+
+/**
+ * How far in from each side of the box a part is drawn in something of its picture stands, in the box's units:
+ * `paint`, where its paint begins (a seal's or an icon's own shape inside its picture; a plate's outer edge);
+ * `face`, where a plate's flat face begins inside its rim, its bevel and what is painted on it.
+ */
+export interface Sides { left: number; top: number; right: number; foot: number }
+
+type Four = [number, number, number, number];
+type Bands = [number, number][];
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; paint?: Four; paint_rows?: Bands; lit?: Four; lit_rows?: Bands; lit_on?: Record<string, { lit: Four; lit_rows?: Bands } | undefined>; face?: Four; face_rows?: Bands } | undefined> }).parts;
+/** The rows of a word a shape's ends are read at: an odd count, so the middle one is one of them. */
+const SAMPLES = 45;
+const middleOf = (list: number[]): number => [...list].sort((a, b) => a - b)[Math.floor(list.length / HALF)]!;
+
+/** How a part is laid on a box, as the register's `lay` tells it (src/ui/kit-register.ts): a whole picture, or a plate in slices at one scale. */
+export type Drawn =
+  | { kind: 'whole'; part: string; x: number; y: number; width: number; height: number }
+  | { kind: 'slices'; part: string; x: number; y: number; width: number; height: number; scale: number; cut: { left: number; right: number } }
+  | { kind: string };
+
+/**
+ * What a part leaves clear, BY ITS PAINT (the lead's rule of Dec 6, 2026, 1:48 and 1:50 AM MT: a word stands
+ * in the middle of the room the eye sees, and "the room's ends are the PAINTED edges at the word's rows, read
+ * from the kit's pictures by a script into a carried table"): the register's word of it (`clear`), with where
+ * its paint and its face stand as the table tells them of its picture (src/ui/part-edges.json, made by
+ * tests/ui/fit/part-edges.py), at the scale the part is drawn on `box`. A plate's face ends are its room's ends
+ * where the table tells them and they lie in the plate's own ends (which are drawn at one scale; its run is
+ * stretched). A part the table does not hold, or one not drawn as a picture, is as the register tells it.
+ */
+export function paintedClear(drawn: Drawn, box: Rect, clear: Clear | null, on?: string): Clear | null {
+  if (clear === null || !('part' in drawn)) return clear;
+  const row = EDGES[drawn.part];
+  if (row === undefined) return clear;
+  const whole = drawn.kind === 'whole';
+  const [sx, sy] = whole ? [drawn.width / row.size[0], drawn.height / row.size[1]] : [(drawn as { scale: number }).scale, (drawn as { scale: number }).scale];
+  const [wide, high] = whole ? [drawn.width, drawn.height] : [drawn.width * sx, drawn.height * sy];
+  const sides = (of: Four): Sides => ({
+    left: drawn.x - box.x + of[0] * sx,
+    top: drawn.y - box.y + of[1] * sy,
+    right: box.x + box.width - (drawn.x + wide) + of[2] * sx,
+    foot: box.y + box.height - (drawn.y + high) + of[3] * sy,
+  });
+  // The ends at a word's rows: the middle one of the ends at SAMPLES rows spread evenly through them, each read
+  // between the middles of the table's runs of rows (which tell a shape from its top to its foot), so a slanted
+  // end (a chevron's point, a round seal) is told as a reader's eye takes it over the word's rows.
+  const endsAt = (of: Four, bands: Bands | undefined, within: { left: number; right: number } | null): Ends => {
+    const all = sides(of);
+    return (from, to) => {
+      const high = box.height - all.top - all.foot;
+      if (bands === undefined || !(high > 0) || !(to > from)) return { left: all.left, right: all.right };
+      const run = high / bands.length;
+      const read = (row: number, side: 0 | 1): number => {
+        const at = Math.min(bands.length - 1, Math.max(0, (row - all.top) / run - 1 / HALF));
+        const [a, b] = [bands[Math.floor(at)]!, bands[Math.min(bands.length - 1, Math.floor(at) + 1)]!];
+        return a[side] + (b[side] - a[side]) * (at - Math.floor(at));
+      };
+      const rows = Array.from({ length: SAMPLES }, (_, k) => from + ((to - from) * (k + 1 / HALF)) / SAMPLES);
+      const [left, right] = [middleOf(rows.map((row) => read(row, 0))), middleOf(rows.map((row) => read(row, 1)))];
+      if (within !== null && (left > within.left || right > within.right)) return { left: all.left, right: all.right };
+      const at = sides([left, of[1], right, of[3]]);
+      return { left: at.left, right: at.right };
+    };
+  };
+  const cut = whole ? null : (drawn as { cut: { left: number; right: number } }).cut;
+  const paint = row.paint !== undefined ? { paint: sides(row.paint), paintAt: endsAt(row.paint, row.paint_rows, cut) } : {};
+  // A piece's ends at a word's rows are those of its LIT paint where the table tells it apart: the strip's
+  // plates are dark, and a seal's rim in its own shade is not where the eye ends the seal on them.
+  // `on`: the plate the piece lies on, where the table tells its lit paint on that plate's ground apart.
+  const lit = (on !== undefined ? row.lit_on?.[on] : undefined) ?? (row.lit !== undefined ? { lit: row.lit, lit_rows: row.lit_rows } : undefined);
+  if (clear.kind === 'piece') return !whole ? clear : lit !== undefined ? { ...clear, ...paint, paintAt: endsAt(lit.lit, lit.lit_rows, null) } : { ...clear, ...paint };
+  if (cut === null) return clear;
+  if (row.face === undefined || row.face[0] > cut.left || row.face[2] > cut.right) return { ...clear, ...paint };
+  const face = sides(row.face);
+  return { ...clear, ...paint, left: face.left, right: face.right, face, faceAt: endsAt(row.face, row.face_rows, cut) };
+}
 
 type Box = [number, number, number, number];
 const boxOf = (el: LayoutElement): Box | null => (el.box !== undefined && el.hidden !== true && el.box[2]! > 0 && el.box[3]! > 0 ? (el.box as Box) : null);
 const HALF = 2;
+const THIRD = 3;
 const midX = (b: Box): number => b[0] + b[2] / HALF;
 const midY = (b: Box): number => b[1] + b[3] / HALF;
 const holds = (b: Box, x: number, y: number): boolean => x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3];
 const rowsMeet = (a: Box, b: Box): boolean => a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+/**
+ * The parts of a file a word of the strip can stand on or beside. A BACKDROP IS NEVER ONE (the lead's order of
+ * Dec 6, 2026, 2:27 AM MT: outside a ride the Title's painting is given a part of the kit, src/app/title-art.ts,
+ * and it was then "the last part before the clock that holds its middle", so the whole window became the clock's
+ * room): what lies behind everything (its box holds every box of the file: a field, a painting), and a layer
+ * of art (it carries a `picture`: the rider), whatever part it is drawn as.
+ */
+function stripParts(elements: readonly LayoutElement[]): { el: LayoutElement; index: number; box: Box }[] {
+  const boxes = elements.map(boxOf).filter((b): b is Box => b !== null);
+  const [left, top] = [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1]))];
+  const [right, foot] = [Math.max(...boxes.map((b) => b[0] + b[2])), Math.max(...boxes.map((b) => b[1] + b[3]))];
+  const behindAll = (b: Box): boolean => b[0] <= left && b[1] <= top && b[0] + b[2] >= right && b[1] + b[3] >= foot;
+  return elements.map((el, index) => ({ el, index, box: boxOf(el) }))
+    .filter((p): p is { el: LayoutElement; index: number; box: Box } => p.el.part !== undefined && p.box !== null && p.el.picture === undefined && !behindAll(p.box));
+}
+
 const isStripWord = (el: LayoutElement): boolean => el.text_key !== undefined && el.text_key.startsWith(STRIP_KEYS) && (el.lines ?? 1) === 1;
 
 /**
  * A file's top row with the strip's words in their clear rooms. A word of the strip stands on the last part
  * laid before it that holds its middle:
- *  on a plate: its room runs, up and down, the plate's height; across, from the plate's inner left edge, or
- *    from what stands on the plate before the word where that is further in (a seal or an icon laid on the
- *    plate before the word: the word's own carried left edge, which is that piece's end and the file's gap after
- *    it; a plate laid OVER this one's head, as the level's plate lies over the health bar's: that plate's end),
- *    to the plate's inner right edge;
+ *  on a plate: its room runs, up and down, the plate's height;
+ *    across, from the plate's inner left edge, or from what stands on the plate before the word where that
+ *    is further in (a seal or an icon laid on the plate before the word: where that piece's PAINT ends; a plate
+ *    laid OVER this one's head, as the level's plate lies over the health bar's: where that plate's paint ends),
+ *    to the plate's inner right edge. THE ROOM THE EYE SEES (the lead's rule of Dec 6, 2026, 1:48 AM MT: "from
+ *    the ink to the nearest other thing at each side"): the gap the file leaves after a seal or an icon was
+ *    counted at the left alone until then, and every figure stood right of the middle by half of it. The word
+ *    still keeps that gap from the piece at its longest: its box is the room less the gap at BOTH ends, so its
+ *    middle is the room's;
  *  on a piece (the count of level-ups waiting, on the seal): the piece's box;
  *  on nothing (the clock): its own box.
- * The icon or seal before a word on its plate is laid with its middle at the plate's middle, up and down.
+ * The icon or seal before a word on its plate is laid with the middle of its paint at the plate's middle, up and down.
+ * A boxed control that stands on the row of the strip's plates (Pause) takes their middle line: `onTheRow`.
+ * A backdrop is no part of the strip (`stripParts`): a word that stands on nothing but a field or a painting stands on nothing.
  * A word on a part the register does not tell of (`clearOf` null: no picture, a stand-in) is left as carried.
  * The file is given back itself where it holds no word of the strip.
  */
-export function stripWords<F extends { elements: LayoutElement[] }>(file: F, clearOf: (part: LayoutElement, box: Rect) => Clear | null): F {
+export function stripWords<F extends { elements: LayoutElement[] }>(file: F, clearOf: (part: LayoutElement, box: Rect, on?: string) => Clear | null, capsOf?: (word: LayoutElement) => number | null): F {
   let laid: LayoutElement[] | null = null;
-  const parts = file.elements.map((el, index) => ({ el, index, box: boxOf(el) })).filter((p): p is { el: LayoutElement; index: number; box: Box } => p.el.part !== undefined && p.box !== null);
-  const clear = (p: { el: LayoutElement; box: Box }): Clear | null => clearOf(p.el, { x: 0, y: 0, width: p.box[2], height: p.box[3] });
+  const parts = stripParts(file.elements);
+  const clear = (p: { el: LayoutElement; box: Box }, on?: { el: LayoutElement }): Clear | null => clearOf(p.el, { x: 0, y: 0, width: p.box[2], height: p.box[3] }, on?.el.part);
   file.elements.forEach((word, at) => {
     const own = boxOf(word);
     if (own === null || !isStripWord(word)) return;
@@ -69,27 +176,73 @@ export function stripWords<F extends { elements: LayoutElement[] }>(file: F, cle
       if (of === null) return;
       if (of.kind === 'piece') room = on.box;
       else {
-        let left = on.box[0] + of.left;
-        const right = on.box[0] + on.box[2] - of.right;
+        // Up and down the room is the plate's box: the strip's plates have their faces in the middle of their
+        // boxes to less than a pixel as drawn (the table tells them; `face`), and a whole pixel is all a word can move by.
+        const top = on.box[1];
+        const foot = on.box[1] + on.box[3];
+        // The word's rows: its capitals' height about the face's middle (a third of the face where that height is not told).
+        const half = (capsOf?.(word) ?? (foot - top) / THIRD) / HALF;
+        const rows = (from: number): [number, number] => [(top + foot) / HALF - half - from, (top + foot) / HALF + half - from];
+        const face = of.faceAt?.(...rows(on.box[1])) ?? of;
+        let left = on.box[0] + face.left;
+        const right = on.box[0] + on.box[2] - face.right;
+        let gap = 0;
         for (const other of parts) {
           if (other === on || !rowsMeet(other.box, on.box)) continue;
           const end = other.box[0] + other.box[2];
           // Before the word, and reaching into the plate.
           if (!(midX(other.box) < x && end > on.box[0] && other.box[0] < on.box[0] + on.box[2])) continue;
-          const kind = clear(other)?.kind;
-          if (kind === 'piece' && other.index > on.index && other.index < at) {
-            left = Math.max(left, end, own[0]);
-            // The piece itself: its middle at the plate's, up and down.
-            const dy = midY(on.box) - midY(other.box);
+          const its = clear(other, on);
+          const isPiece = its?.kind === 'piece' && other.index > on.index && other.index < at;
+          // The piece itself: the middle of its paint at the plate's middle, up and down.
+          const dy = isPiece ? (top + foot) / HALF - (other.box[1] + (its.paint?.top ?? 0) + other.box[1] + other.box[3] - (its.paint?.foot ?? 0)) / HALF : 0;
+          const painted = end - (its?.paintAt?.(...rows(other.box[1] + dy)).right ?? its?.paint?.right ?? 0);
+          if (isPiece) {
+            if (painted >= left) { left = painted; gap = Math.max(0, own[0] - painted); }
             if (dy !== 0) { laid ??= file.elements.slice(); laid[other.index] = { ...laid[other.index]!, box: [other.box[0], other.box[1] + dy, other.box[2], other.box[3]] }; }
-          } else if (kind === 'plate' && other.index > on.index) left = Math.max(left, end);
+          } else if (its?.kind === 'plate' && other.index > on.index && painted >= left) { left = painted; gap = 0; }
         }
-        if (right > left) room = [left, on.box[1], right - left, on.box[3]];
+        if (right - gap > left + gap) room = [left + gap, top, right - left - gap - gap, foot - top];
+        else if (right > left) room = [left, top, right - left, foot - top];
       }
     }
     laid ??= file.elements.slice();
     const set: Inked = { ...laid[at]!, box: room, align: 'center', ink: true };
     laid[at] = set;
+  });
+  return onTheRow(laid === null ? file : { ...file, elements: laid });
+}
+
+/** A boxed control of the strip: the part its files name for the Pause box, and any of its family. */
+export const BOXED_CONTROL = 'button.iconbox.';
+
+/**
+ * A boxed control on the row of the strip's plates shares their middle line (the lead's order of Dec 6, 2026,
+ * 1:48 AM MT: "the Pause box and the pills of its row share one middle line, or the row is laid so that it
+ * reads meant"). The plates of its row: every plate that holds a word of the strip and whose rows meet the
+ * control's. Where they all stand on ONE line (the wide window, the iPad, the sideways phone), the control's box
+ * is moved up or down so its middle is theirs; where they stand on two (the upright phone: the gold's pill over
+ * the kills'), the control is the corner's block beside both and is left as the file lays it.
+ */
+function onTheRow<F extends { elements: LayoutElement[] }>(file: F): F {
+  const plates: Box[] = [];
+  const parts = stripParts(file.elements);
+  file.elements.forEach((word, at) => {
+    const own = boxOf(word);
+    if (own === null || !isStripWord(word)) return;
+    const under = parts.filter((p) => p.index < at && !p.el.part!.startsWith(BOXED_CONTROL) && holds(p.box, midX(own), midY(own)));
+    const on = under.find((p) => p.box[2] >= own[2]);
+    if (on !== undefined) plates.push(on.box);
+  });
+  let laid: LayoutElement[] | null = null;
+  file.elements.forEach((el, at) => {
+    const own = boxOf(el);
+    if (own === null || el.part === undefined || !el.part.startsWith(BOXED_CONTROL)) return;
+    const row = plates.filter((p) => rowsMeet(p, own));
+    const first = row[0];
+    if (first === undefined || row.some((p) => midY(p) !== midY(first)) || midY(first) === midY(own)) return;
+    laid ??= file.elements.slice();
+    laid[at] = { ...el, box: [own[0], midY(first) - own[3] / HALF, own[2], own[3]] };
   });
   return laid === null ? file : { ...file, elements: laid };
 }

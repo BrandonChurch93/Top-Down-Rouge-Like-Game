@@ -10,11 +10,11 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { capsOf, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
 import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
-import { clearOf, COMMITTED, plateRooms } from './kit-register';
+import { clearOf, COMMITTED, lay as layPart, plateRooms } from './kit-register';
 import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
 
@@ -967,7 +967,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
   );
   const clearIn = (el: LayoutElement, box: Rect) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box);
-  const stripped = stripWords(plated, clearIn);
+  // The strip's rooms end where the PAINT ends (the lead's rule of Dec 6, 2026, 1:48 AM MT; `paintedClear`): the part as the register lays it on its box.
+  const paintedIn = (el: LayoutElement, box: Rect, on?: string) => paintedClear(layPart(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box), box, clearIn(el, box), on);
+  const stripped = stripWords(plated, paintedIn, (el) => (el.size === undefined ? null : capsOf(sizeAt(el, plated), textPaint(el.style).weight)));
   // Then the label and the figure of a stat's plate stand, as one, in the middle of the room right of its icon
   // (the lead's ruling of Dec 5, 2026, 11:52 PM MT, (2); `statWords`): by their ink, in the file's own units.
   const file = statWords(stripped, clearIn, (el) => {

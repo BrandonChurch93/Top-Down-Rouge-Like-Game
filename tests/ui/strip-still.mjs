@@ -52,6 +52,10 @@ const SHADE = 30;
 const EDGE = 30;
 /** A letter's own dark line about it (its outline, its shadow): so many rows next to the ink are not asked. */
 const OUTLINE = 2;
+/** The same as a share of the capitals' height, where that is more (the line grows with the letters). */
+const OUTLINE_SHARE = 0.15;
+/** A pixel is a letter's own from this share of the letter's colour over the ground. */
+const HALF_COVERED = 0.5;
 /** The ink of a word is pale: every channel at least this. */
 const PALE = [150, 140, 100];
 /** The rows the columns are read in: this much of a plate's height about its middle. */
@@ -60,6 +64,8 @@ const BAND = 0.4;
 const ONE_WORD = 0.45;
 /** A group is the word where this much of what it holds is ink. */
 const INK_SHARE = 0.5;
+/** A row has a second ground where this share of it is of one other colour. */
+const SECOND_SHARE = 0.12;
 /** A row is of the capitals' height where it holds this share of a common row's ink. */
 const HEAD_SHARE = 0.25;
 
@@ -70,14 +76,19 @@ function measure(still, plate) {
   const y0 = Math.max(0, Math.round(plate.y));
   const y1 = Math.min(still.height - 1, Math.round(plate.y + plate.height) - 1);
   const px = (x, y) => { const i = (y * width + x) * CHANNELS; return [data[i], data[i + 1], data[i + 2]]; };
-  // The ground of a row: the colour most of its pixels share (to a sixteenth of a channel).
+  // The ground of a row: the colour most of its pixels share (to a sixteenth of a channel); and a second one
+  // where a fair share of the row has it (a bar's fill and its empty well are both the bar's ground).
   const ground = new Map();
+  const second = new Map();
+  const mean = (b) => [b[1] / b[0], b[2] / b[0], b[3] / b[0]];
   for (let y = y0; y <= y1; y += 1) {
     const seen = new Map();
-    for (let x = x0; x <= x1; x += 1) { const [r, g, b] = px(x, y); if (r >= PALE[0] && g >= PALE[1] && b >= PALE[2]) continue; const k = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4); const s = seen.get(k) ?? [0, 0, 0, 0]; s[0] += 1; s[1] += r; s[2] += g; s[3] += b; seen.set(k, s); }
-    let best = null;
-    for (const s of seen.values()) if (best === null || s[0] > best[0]) best = s;
-    ground.set(y, best === null ? [0, 0, 0] : [best[1] / best[0], best[2] / best[0], best[3] / best[0]]);
+    let all = 0;
+    for (let x = x0; x <= x1; x += 1) { const [r, g, b] = px(x, y); if (r >= PALE[0] && g >= PALE[1] && b >= PALE[2]) continue; const k = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4); const b4 = seen.get(k) ?? [0, 0, 0, 0]; b4[0] += 1; b4[1] += r; b4[2] += g; b4[3] += b; seen.set(k, b4); all += 1; }
+    const bins = [...seen.values()].sort((a, b) => b[0] - a[0]);
+    ground.set(y, bins[0] === undefined ? [0, 0, 0] : mean(bins[0]));
+    const far = bins.find((b) => b !== bins[0] && Math.max(...mean(b).map((v, c) => Math.abs(v - ground.get(y)[c]))) > NOT_GROUND);
+    if (far !== undefined && far[0] >= all * SECOND_SHARE) second.set(y, mean(far));
   }
   // Something stands on the ground here: a colour off the row's ground and no shadow of it.
   const off = (x, y) => { const g = ground.get(y); const p = px(x, y); return Math.max(Math.abs(p[0] - g[0]), Math.abs(p[1] - g[1]), Math.abs(p[2] - g[2])) > NOT_GROUND && (p[0] + p[1] + p[2]) - (g[0] + g[1] + g[2]) > -SHADE; };
@@ -109,8 +120,14 @@ function measure(still, plate) {
   if (process.env.STRIP_STILL_GROUPS) console.log(JSON.stringify(groups.map((g) => [g.from, g.to, Math.round((g.inked / g.some) * 100)])));
   if (words.length === 0) return null;
   const word = words.reduce((a, b) => (b.inked > a.inked ? b : a));
-  // Its rows: from the band outward while a row holds ink in the word's columns.
-  const rowInk = (y) => { for (let x = word.from; x <= word.to; x += 1) if (ink(x, y)) return true; return false; };
+  // Its rows: from the band outward while a row holds ink in the word's columns. A pixel is the letter's where it
+  // is at least half the letter's colour (a row a letter's edge only brushes is painted faintly: it is not the
+  // letter's top or foot, as a geometric edge runs through the half-covered pixel).
+  const sum = (p) => p[0] + p[1] + p[2];
+  let peak = 0;
+  for (let y = b0; y <= b1; y += 1) for (let x = word.from; x <= word.to; x += 1) if (ink(x, y)) peak = Math.max(peak, sum(px(x, y)));
+  const solid = (x, y) => ink(x, y) && sum(px(x, y)) - sum(ground.get(y)) >= (peak - sum(ground.get(y))) * HALF_COVERED;
+  const rowInk = (y) => { for (let x = word.from; x <= word.to; x += 1) if (solid(x, y)) return true; return false; };
   let top = b0; while (top <= b1 && !rowInk(top)) top += 1;
   while (top - 1 >= y0 && rowInk(top - 1)) top -= 1;
   let foot = Math.max(top, b0); while (foot + 1 <= y1 && rowInk(foot + 1)) foot += 1;
@@ -118,25 +135,35 @@ function measure(still, plate) {
   const ends = new Map();
   for (let x = word.from; x <= word.to; x += 1) {
     let low = -1;
-    for (let y = top; y <= foot; y += 1) if (ink(x, y)) low = y;
+    for (let y = top; y <= foot; y += 1) if (solid(x, y)) low = y;
     if (low >= 0) ends.set(low, (ends.get(low) ?? 0) + 1);
   }
   let base = top; let most = 0;
   for (const [y, n] of ends) if (n > most || (n === most && y > base)) { base = y; most = n; }
+  // Round figures reach a little under the line they stand on, as they reach over the capitals' top: the foot
+  // is told as the top is, by the last row that holds a fair share of a common row's ink at or under that line.
+  const share = (y) => { let n = 0; for (let x = word.from; x <= word.to; x += 1) if (solid(x, y)) n += 1; return n; };
+  const usual = [...Array(base - top + 1).keys()].map((i) => share(top + i)).sort((a, b) => a - b)[Math.floor((base - top + 1) / 2)];
+  while (base < foot && share(base + 1) >= usual * HEAD_SHARE) base += 1;
   const median = (list) => { const s = [...list].sort((a, b) => a - b); return s.length === 0 ? null : s[Math.floor(s.length / 2)]; };
   // The capitals' top: the first row that holds a fair share of a common row's ink (a slash or a bracket that
   // stands higher than the figures is a few pixels wide and is not counted, as a tail is not).
-  const inked = (y) => { let n = 0; for (let x = word.from; x <= word.to; x += 1) if (ink(x, y)) n += 1; return n; };
+  const inked = (y) => { let n = 0; for (let x = word.from; x <= word.to; x += 1) if (solid(x, y)) n += 1; return n; };
   const common = median(Array.from({ length: base - top + 1 }, (_, i) => inked(top + i)));
   while (top < base && inked(top) < common * HEAD_SHARE) top += 1;
   const [left, right, over, under] = [[], [], [], []];
+  const outline = Math.max(OUTLINE, Math.round((base - top + 1) * OUTLINE_SHARE));
+  // Sideways, past the letters' own dark line, the first pixel that is not the row's ground is a thing, dark or
+  // light (a plate's dark rim on a bright fill is the plate's end as much as a gold one is).
+  const farFrom = (p, g) => Math.max(Math.abs(p[0] - g[0]), Math.abs(p[1] - g[1]), Math.abs(p[2] - g[2])) > NOT_GROUND;
+  const other = (x, y) => farFrom(px(x, y), ground.get(y)) && (!second.has(y) || farFrom(px(x, y), second.get(y)));
   for (let y = top; y <= base; y += 1) {
-    let x = word.from - 1; while (x >= x0 && !off(x, y)) x -= 1; left.push(word.from - 1 - x);
-    x = word.to + 1; while (x <= x1 && !off(x, y)) x += 1; right.push(x - word.to - 1);
+    let x = word.from - 1 - outline; while (x >= x0 && !other(x, y)) x -= 1; left.push(word.from - 1 - x);
+    x = word.to + 1 + outline; while (x <= x1 && !other(x, y)) x += 1; right.push(x - word.to - 1);
   }
   for (let x = word.from; x <= word.to; x += 1) {
-    let y = top - 2 - OUTLINE; while (y >= y0 && step(x, y, y + 1) <= EDGE) y -= 1; over.push(top - 1 - y);
-    y = base + 2 + OUTLINE; while (y <= y1 && step(x, y, y - 1) <= EDGE) y += 1; under.push(y - base - 1);
+    let y = top - 2 - outline; while (y >= y0 && step(x, y, y + 1) <= EDGE) y -= 1; over.push(top - 1 - y);
+    y = base + 2 + outline; while (y <= y1 && step(x, y, y - 1) <= EDGE) y += 1; under.push(y - base - 1);
   }
   const [L, R, T, B] = [median(left), median(right), median(over), median(under)];
   return { ink: [word.from, top, word.to, base], L, R, T, B, middle: (top + base) / 2 };

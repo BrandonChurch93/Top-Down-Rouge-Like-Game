@@ -1793,7 +1793,7 @@ export class ScreenPainter {
     // A word set by its ink (a word of the run's top strip, src/ui/strip-words.ts): the middle of its letters'
     // ink at the middle of its room, both ways, where the face's ink is told and the canvas's baseline is known.
     const inked = item.ink === true && box.base !== undefined ? wordInk(drawn, item.sizePx, item.weight) : null;
-    const at = inked !== null ? inkPlace(item.rect, inked, text.width - (box.spare ?? 0), box.top + box.base!, fit) : wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
+    const at = inked !== null ? inkPlace(item.rect, inked, letters - spacing, box.top + box.base!, fit) : wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
     // A word in the middle of its box (the composer's mark, `caps`) that is drawn on one line: up and down, the middle of its
     // capitals' height at the middle of its box, where the canvas's baseline is known (the same ruling, (1)).
     const caps = inked === null && !byLine && item.caps === true && this.oneLine.has(text) && box.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
