@@ -382,10 +382,10 @@
    612
   ],
   "p2-v3-tell-2": [
-   1052,
-   503,
-   1116,
-   607
+   1050,
+   535,
+   1111,
+   634
   ],
   "p2-v3-tell-3": [
    1027,
@@ -788,7 +788,8 @@
    "p2-v2-tell-3",
    "p2-v3-tell-1",
    "p2-v3-strike-1",
-   "p3-v2-rec-1"
+   "p3-v2-rec-1",
+   "p2-v3-tell-2"
   ],
   "before": {
    "p2-v2-tell-3": [
@@ -814,7 +815,14 @@
     592,
     1149,
     697
+   ],
+   "p2-v3-tell-2": [
+    1052,
+    503,
+    1116,
+    607
    ]
-  }
+  },
+  "sayOfBody": "p2-v3-tell-2 is cut smaller by cut-keys.py by its BODY's factor (keys.json, `headOver`, `keys`; singles.json, `body`; my pick in the T51 hand-in, the lead's yes of Dec 6, 2026, 4:23 AM MT): its head is turned and the helm's table holds no factor of it. Its box here is the box as it stood on the key before the cut, CARRIED by code as the four above were (the same rule, keys/index.json before and after); the box before stands in `before` and in the hand-in d4409d1b."
  }
 }
