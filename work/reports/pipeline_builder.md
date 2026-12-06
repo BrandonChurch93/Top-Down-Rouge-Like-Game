@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 9:51 AM MT: DV-T53c, THE SETTINGS OF THE PLAN THAT NO FILE OF THE GAME NAMES: the second half of the words' tool; the list read on the joined head trial/t52. No data moves.
+
+BY THE LEAD'S MAIL of 9:45 AM ("NEXT: YES, your pick, the same list for the 1,350 settings; then the merge of main at T52's landing").
+
+WHAT STANDS: `pipeline/settings-unread.mjs` (the tool, the same three switches as the words' list), two new parts of `pipeline/lib/wordsunread.mjs` (`standsAsName`, `howNamed`: the ways code, carried, parts, data, none) and the walker of the tree moved into the reader (`readTree`) so both tools read the same files; `pipeline/words-unread.mjs` now uses it (its list on trial/t52 is byte for byte the list of 9:40 AM, MEASURED by diff). `pipeline/tests/wordsunread.test.mjs` holds 9 node tests (3 new, on made-up files and made-up names; laid red first at 9:45:16 AM: "does not provide an export named 'howNamed'"). A paragraph of `pipeline/README.md`. No test stands on the list.
+
+THE COUNT, MEASURED by the tool on trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (detached; the tool run from a copy with `--root`): 1,350 settings; 953 named in the game's code; 22 in a carried file and in no code; 9 by their two parts in one file of the code; 324 only in a file of the data beside the settings; 42 BY NO FILE. On agent/data-views (main fe55e8f6 under it) the same tool says 943 / 22 / 9 / 328 / 48: T52 names ten more in its code.
+
+THE 42 BY NO FILE on trial/t52, by the file they are read from:
+- kit/addenda/037 (19 of its 30 `level_up_*`): `level_up_dim_s`, `level_up_field_light`, `level_up_ring_s`, `level_up_xp_pulse_s`, `level_up_sparks_from_s`, `level_up_sparks_s`, `level_up_sparks_most`, `level_up_number_roll_from_s`, `level_up_number_roll_s`, `level_up_cards_from_s`, `level_up_card_rise_s`, `level_up_card_gap_s`, `level_up_tools_from_s`, `level_up_tools_fade_s`, `level_up_choice_pulse_s`, `level_up_choice_fall_s`, `level_up_choice_fly_from_s`, `level_up_choice_fly_s`, `level_up_long_press_s`. The other 11 are read by src/app/hand-moment/data.ts on trial/t52 (MEASURED by reading the file: 5 for the player, 6 for the words and the strip's centre). Whether the dim, the ring, the sparks, the roll of the number, the rise of the cards and the flight of the chosen card are drawn with other numbers or are not drawn yet is NOT MEASURED: the list reads letters, not frames. A level up is met in the first minute, so this row is the one to order first.
+- game-plan/ENEMIES-lords.md (5): `lord_approach_max_s`, `lord_arena_radius_L`, `lord_arena_rider_inside_L`, `lord_field_clearing_at_s`, `lord_first_loop_tell_bonus_s` (the lords read their cards by place, ruled to stay through the closing gate; these five rows were laid at the lords' owner's ask and no file names them yet).
+- game-plan/LEAD-RULINGS.md (4): `RUN_REACH`, `cone_arc_surround_L`, `mark_preview_dash_L`, `mark_preview_gap_L`.
+- game-plan/STORES.md (3): `build_total_size_under_MB`, `picture_memory_danger_MB`, `sprite_sheet_side_max_px` (limits a tool outside src/ may hold; the tool reads src/ only).
+- game-plan/BALANCE-feel.md (2): `edge_ivory_strength` (the plan writes 0), `sim_max_steps_per_frame`.
+- game-plan/GAME-PLAN-settings.md (2): `CURRENT_ACCOUNT_SCHEMA_VERSION`, `CURRENT_RUN_SCHEMA_VERSION`.
+- kit/addenda/039 (2): `bar_lift_pose_steps`, `bar_lift_ease_steps`; kit/addenda/041 (2): `hidden_hazard_marker_share`, `hidden_hazard_marker_reach_L` (rows of T52: their readers are not in T52).
+- game-plan/ENEMIES-bosses.md (1): `warlord.guards_per_kind`; kit/addenda/028 (1): `shipped_picture_side_max_px`; kit/addenda/038 (1): `touch_stick_rest_strength`.
+
+THE 324 ONLY IN THE DATA, by the file of the data that names them first (trial/t52): plan-tables/BALANCE-weapons.json 141, first-run.json 103, plan-tables/BALANCE.json 45, boss-cards.json 22, plan-tables/BALANCE-feel.json 7, catalogue.json 2, plan-tables/BALANCE-build.json 2, attack-cards.json 1, enemy-cards.json 1. HOW TO READ IT: most of these are a weapon's or an enemy's numbers that reach the game through a view under another name (a form of a weapon, a card), which the list cannot see; first-run.json and the plan-tables are the plan's record and name every row they hold. So the 324 are not 324 faults; the 42 are the ones no file of any kind names. The full list by file of the plan is written by the tool (`--write`).
+
+THE 9 BY PARTS: src/sim/boss/runner.ts (7: the spills of `fox`, `hart`, `smuggler` and `fox.unreachable_max_s`), src/scenes/level/model.ts (`runner.gates`), src/sim/boss/runner-la4.ts (`goldthief.unreachable_max_s`). THE 22 CARRIED: 11 names of the shop's rows in a layout of buy_confirm, 9 `mutation_*` in src/sound/stages.json, `gamepad_vibration` and `audio_mute_background` in layouts of the settings: these are names that are also keys of a screen; whether the VALUE is read is not said by the list.
+
+MEASURED, alone (nothing beside it; `ps` read empty before), on agent/data-views with these files, 9:48 to 9:50 AM: `npm run data` 0 (242 node tests pass, 0 fail; 0 settings differ; data set de035cc18080cfb57d9adc65008cc0a5c0430f35b69ea288c248c359568ff364, unchanged); data:check 0; plan-values 0; tsc 0; tests/data + the quick list 77 files, 362 passed, 0 failed; build 0. NOT RUN: the whole npm test (the lead's rule of 3:36 AM). src/data/MANIFEST.json does not move; no ride's hash moves; no file outside pipeline/ and this report.
+
+NOT DONE: no gate on either list (by the order: a list and no gate); the list does not read tools/, bots/ or tests/ (a limit held only there shows as unread).
+
 ## Dec 6, 2026, 9:44 AM MT: DV-T53b, THE WORDS OF THE PLAN THAT NO FILE OF THE GAME NAMES: a tool, its reader and the reader's own test; the list read on the joined head trial/t52. No data moves.
 
 BY THE LEAD'S MAILS of 9:34 AM (no row of mine in OWED rev 147 waits on nothing: O143, O819, O1074 not owed; O445 the lords' and the mapper's; O1254 handed in; O1448 on the bodies' ask; O397 and O375 ruled to stay) and 9:37 AM ("YES, your pick ... a list and no gate; over b389fd25. The exact count and the list to me when it stands").

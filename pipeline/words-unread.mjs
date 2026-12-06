@@ -18,7 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HOW, howRead } from './lib/wordsunread.mjs';
+import { HOW, howRead, readTree } from './lib/wordsunread.mjs';
 
 const argv = process.argv.slice(2);
 const arg = (name) => { const i = argv.indexOf(name); return i === -1 ? undefined : argv[i + 1]; };
@@ -26,34 +26,19 @@ const ROOT = path.resolve(arg('--root') ?? path.join(path.dirname(fileURLToPath(
 const stop = (msg) => { console.error(`words-unread: ${msg}`); process.exit(1); };
 
 const TEXT = 'src/data/text.json', PROV = 'src/data/provenance/text.json';
-// Not read: the text and its typed list of keys (they hold every key), the records of the data's sources, and one
-// carried file that by its own note no build reads.
-const NOT_READ = [TEXT, 'src/data/text.ts'];
-const NOT_READ_UNDER = ['src/data/provenance/'];
-const NOTE_OF_NO_READER = /no build made today reads this file/;
-const CODE = /\.(ts|mjs|js|html|css)$/, CARRIED = /\.(json|tsv)$/, TEST = /\.test\.(ts|mjs|js)$/;
-const MOST_BYTES = 8_000_000;
-
-const read = (rel) => { try { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); } catch { stop(`${rel} is not in the tree ${ROOT}`); } };
+// Not read: the text and its typed list of keys (they hold every key), the records of the data's sources, the
+// tests, and a carried file that by its own note no build reads (readTree of the reader).
+const io = {
+  readdir: (rel) => fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true }).map((e) => ({ name: e.name, dir: e.isDirectory() })),
+  read: (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8'),
+  size: (rel) => fs.statSync(path.join(ROOT, rel)).size,
+};
+const read = (rel) => { try { return io.read(rel); } catch { stop(`${rel} is not in the tree ${ROOT}`); } };
 const text = JSON.parse(read(TEXT)), prov = JSON.parse(read(PROV));
 if (!text.strings || typeof text.strings !== 'object') stop(`${TEXT} holds no \`strings\``);
 const keys = Object.keys(text.strings);
 
-const files = [], left = [];
-(function walk(rel) {
-  for (const e of fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true })) {
-    const p = `${rel}/${e.name}`;
-    if (e.isDirectory()) { if (e.name !== 'node_modules') walk(p); continue; }
-    if (NOT_READ.includes(p) || NOT_READ_UNDER.some((d) => p.startsWith(d)) || TEST.test(p)) continue;
-    const inData = p.startsWith('src/data/');
-    const kind = inData ? (CODE.test(p) || CARRIED.test(p) ? 'data' : undefined) : CODE.test(p) ? 'code' : CARRIED.test(p) ? 'carried' : undefined;
-    if (kind === undefined) continue;
-    if (fs.statSync(path.join(ROOT, p)).size > MOST_BYTES) { left.push(`${p} (over ${MOST_BYTES} bytes)`); continue; }
-    const t = fs.readFileSync(path.join(ROOT, p), 'utf8');
-    if (kind === 'carried' && NOTE_OF_NO_READER.test(t.slice(0, 600))) { left.push(`${p} (its own note: no build reads it)`); continue; }
-    files.push({ path: p, text: t, kind });
-  }
-})('src');
+const { files, left } = readTree(io, { notRead: [TEXT, 'src/data/text.ts'], notReadUnder: ['src/data/provenance/'] });
 // the cards of the ranks stand inside the text's own file: the lines they name are carried on by the data
 if (text.rankCards) files.push({ path: `${TEXT} (rankCards)`, text: JSON.stringify(text.rankCards), kind: 'data' });
 
