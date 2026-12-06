@@ -111,6 +111,12 @@ export interface KitPart {
   seat?: SeatWord;
   /** THE WORDS' ROOMS of a plate that holds a name and its kind word (`PlateWords`). */
   words?: PlateWords;
+  /**
+   * A plate's inner edges (the slicing record's `clear_from`, research/round7/compose/SCHEMA.md l.541: "where the
+   * art of the plate's two ends stops in the rows its content stands in"): how far in from the picture's left
+   * and from its right, in the picture's pixels. Read by `clearOf`.
+   */
+  clear_from?: [number, number];
   /** The state the picture is already painted in (the slicing record's `painted_as`: a dead plate): that state's filter is not laid on it a second time. */
   painted_as?: string;
   turned?: boolean;
@@ -669,6 +675,26 @@ export function wellOf(register: KitRegister, piece: Piece | undefined, rect: Re
   const [width, height] = laid.kind === 'slices' ? [laid.width * scale, laid.height * scale] : [laid.width, laid.height];
   const inner = { x: laid.x + left * scale, y: laid.y + top * scale, width: width - (left + right) * scale, height: height - (top + bottom) * scale };
   return inner.width > 0 && inner.height > 0 ? inner : rect;
+}
+
+/**
+ * What a part leaves clear across, in the units of the rect it is drawn in (src/ui/strip-words.ts `Clear`; the
+ * lead's rule of Dec 5, 2026, 10:01 PM MT: a word of the run's top strip stands centred in "the room the plate
+ * leaves between its own inner edges"). A plate whose row names its inner edges (`clear_from`): how far in from
+ * the rect's left and from its right its art stops, at the scale the plate is drawn at (the scale of its
+ * height, as `plateRooms` lays a room). A piece (a seal, an icon): a piece, which has no room across of its own.
+ * Null for a part the register does not hold, a plate whose row names no inner edges, and every other kind.
+ */
+export function clearOf(register: KitRegister, piece: Piece | undefined, rect: Rect): { kind: 'plate'; left: number; right: number } | { kind: 'piece' } | null {
+  if (piece === undefined) return null;
+  const row = rowOf(register, piece)?.row;
+  if (row === undefined) return null;
+  if (row.kind === 'piece') return { kind: 'piece' };
+  const laid = lay(register, piece, rect);
+  const edges = row.clear_from;
+  if (row.kind !== 'plate' || laid.kind !== 'slices' || !Array.isArray(edges) || edges.length !== [rect.x, rect.width].length || !edges.every((v) => typeof v === 'number' && v >= 0)) return null;
+  const s = laid.scale;
+  return { kind: 'plate', left: laid.x - rect.x + edges[0] * s, right: rect.x + rect.width - (laid.x + laid.width * s) + edges[1] * s };
 }
 
 /**
