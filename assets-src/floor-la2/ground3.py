@@ -131,9 +131,13 @@ def _far(points, lines):
     return best
 
 
-def figures(slab_take, slab_rgb, px_per_l):
+def figures(slab_take, slab_rgb, px_per_l, kinds=None, solid=False, ids=False):
     """The sixteen road figures as RGBA pictures at `px_per_l`, and what each is in numbers. `slab_take`: the slab
-    take as the tool gave it (the slabs are read from it); `slab_rgb`: the same gained as the bed is (uint8; what is laid)."""
+    take as the tool gave it (the slabs are read from it); `slab_rgb`: the same gained as the bed is (uint8; what is laid).
+    FOR THE SHEETS AFTER THE THIRD (the third sheet's call leaves them as they are): `kinds`: the figures' kinds in place of
+    KINDS; `solid`: a slab stays only where two of the road's slabs beside it lie beside each other (no file of slabs);
+    `ids`: each figure's facts keep its slabs' numbers, and the third thing returned holds the slabs as read
+    (`lab`, `mids`, `cell`, `beside`, `take_px_l`)."""
     lab, mids = slabs_of(slab_take)
     take_px_l = px_per_l / SLAB_SCALE                       # the take's px to one L as it is laid
     h, w = lab.shape
@@ -164,6 +168,11 @@ def figures(slab_take, slab_rgb, px_per_l):
             few = [n for n in np.nonzero(live)[0] if sum(1 for q in beside[n] if live[q]) < NEIGHBOURS_LEAST]
             if not few: break
             live[few] = False
+        if solid:
+            for _ in range(NEIGHBOUR_ROUNDS + 1):
+                loose = [n for n in np.nonzero(live)[0] if not any(live[a] and live[b] and b in beside[a] for a in beside[n] for b in beside[n] if a < b)]
+                if not loose: break
+                live[loose] = False
         chosen, gone = live, np.zeros_like(live)
         body = np.isin(cell, 1 + np.nonzero(chosen & ~gone)[0])
         groups, n = ndimage.label(body)
@@ -202,7 +211,7 @@ def figures(slab_take, slab_rgb, px_per_l):
 
     # A ROAD IS ONE PIECE AND BROAD: where the ruin breaks a figure in two or leaves its median under ACROSS_LEAST slabs,
     # the figure is laid again with less ruin, at the last with none.
-    for i, kind in enumerate(KINDS[:FIGURES]):
+    for i, kind in enumerate((kinds or KINDS)[:FIGURES]):
         for drop in DROPS:
             pic, fact = lay(i, kind, drop)
             if len(fact['groups_of_slabs']) == 1 and fact['slabs_across_least_median_most'][1] >= ACROSS_LEAST: break
@@ -212,7 +221,10 @@ def figures(slab_take, slab_rgb, px_per_l):
     whole = {'slabs_read_in_the_take': int(len(mids)), 'a_slabs_px_median': float(np.median(area)), 'a_slabs_area_L2_median_as_laid': round(float(np.median(area)) / take_px_l ** 2, 3),
              'the_field_L_as_laid': [round(v, 2) for v in field_l], 'slabs_used_by_the_figures': len(every), 'every_used_slabs_cell_once_as_a_frame_B': once_b,
              'the_figures_as_one_frame_each_B': sum(f['as_one_frame_B'] for f in facts)}
-    for f in facts: del f['slab_ids']
+    if ids:
+        whole = dict(whole, read={'lab': lab, 'mids': mids, 'cell': cell, 'beside': beside, 'take_px_l': take_px_l})
+    else:
+        for f in facts: del f['slab_ids']
     return out, facts, whole
 
 
@@ -285,9 +297,12 @@ def kit_of(slab_take, slab_rgb, bits_rgba, roots_rgba, moss_rgb, px_per_l):
     return kit, sizes
 
 
-def compose(tile, box, px_per_l, kit, layers=('beds', 'roads', 'leaves', 'growth', 'roots'), tally=None):
+def compose(tile, box, px_per_l, kit, layers=('beds', 'roads', 'leaves', 'growth', 'roots'), tally=None, families=None, roads=None):
     """The ground in `box` (L) at the tile's own px: the bed tiled from the world's origin and the lay over it.
-    RGB picture. `tally`: a dict that is given what was laid within the box (counts by kind and size)."""
+    RGB picture. `tally`: a dict that is given what was laid within the box (counts by kind and size).
+    `families` (the sheets after the third): the plants' families in place of FAMILIES; `roads`: what gives the figures
+    near a box in place of roads_in."""
+    FAMILIES = families or globals()['FAMILIES']
     x0, y0, x1, y1 = box
     t = tile.shape[0]
     w, h = round((x1 - x0) * px_per_l), round((y1 - y0) * px_per_l)
@@ -310,7 +325,7 @@ def compose(tile, box, px_per_l, kit, layers=('beds', 'roads', 'leaves', 'growth
         canvas.alpha_composite(pic, (max(0, left + pad), max(0, top + pad)), (max(0, -(left + pad)), max(0, -(top + pad))))
     count = {'figures': [], 'growth_by_size': [0] * len(SIZES), 'growth': 0, 'growth_at': [], 'roots': 0}
     if 'roads' in layers:
-        for f, cx, cy in roads_in(bx):
+        for f, cx, cy in (roads or roads_in)(bx):
             if put(kit['figures'][f], cx, cy): count['figures'].append(f)
             put(kit['figures'][f], cx, cy, road)
     on_road = np.asarray(road)
