@@ -3,12 +3,16 @@
 // in a file of your own ...: told the laid elements of the hand and the shares ..., it moves a card's or a
 // tool's place, size and light by its share and reads NO setting").
 //
-// WHAT IT IS. `handParts(elements, shares)`: the hand as the hand's binder laid it (src/ui/binders/level_up.ts),
-// and the shares of one frame as the moment's schedule says them (src/app/hand-moment/parts.ts, `Parts`: its
-// `cards`, `tools` and `swap`; the other parts of a frame are other drawers'). It gives the hand of that frame.
-// It keeps nothing from a call to the next, reads no clock, no file of the data and no file of the app, and
+// WHAT IT IS. `handParts(elements, shares, steady, stage)`: the hand as the hand's binder laid it
+// (src/ui/binders/level_up.ts), and the shares of one frame as the moment's schedule says them
+// (src/app/hand-moment/parts.ts, `Parts`: its `cards`, `tools` and `swap`; src/app/hand-moment/stage.ts,
+// `Stage`: the words LEVEL UP and the strip's centre; the other parts of a frame are other drawers'). It gives
+// the hand of that frame. It keeps nothing from a call to the next, reads no clock and no file of the app, and
 // changes nothing it is given: what a share moves is a copy, everything else is the element it was. With every
 // share whole it gives back the very list it was given, so the hand at rest is the binder's hand to the pixel.
+// ONE setting is read, by its name, and no length: `level_up_heading_scales`, the sizes the words pass through
+// (the lead's order of Dec 6, 2026, 12:16 PM MT: "THE DROP OF THE WORDS: in hand-parts.ts, by the share words
+// and the settings of addendum 037 ..., read from the data, no number written in your file").
 //
 // THE SHARES are the schedule's, each from none to the whole, running evenly by the steps; the easing is laid
 // over them here and stays inside those two:
@@ -24,6 +28,22 @@
 //   `swap`             null outside a swap. Through a swap's first half the cards laid are the cards before
 //                      it, going out; from its half on they are the new hand's, coming in at rest
 //                      (`laysNew`): the one who lays the hand lays those cards on those frames.
+//   the words' `fall`  none: they stand as far over their rest as there is room under the strip (`roomOver`);
+//                      the whole: at rest. They come down fast and settle (`wordsEased`).
+//   the words' `scale` their size as a share of their size at rest; the schedule runs it evenly through the
+//                      sizes of `level_up_heading_scales`, and the easing bends each leg (`wordsEased`): up to
+//                      the most fast and settling, down to their own soft at both ends. They grow about
+//                      their own middle, box and letters alike.
+//   the words' `light` under the whole they are drawn so much fainter; no words (null), they are not there.
+//   `centre`           the light of every piece pinned to the top's middle: none, it is not there.
+//   `flight`           null: no flight. From none toward the whole the chosen card's picture, one picture more
+//                      over the hand, goes from its place on the card to its slot (rule 6), its size going
+//                      from the one to the other; soft at both ends.
+//   `slotLit`          Reduce Motion's choice: the slot the chosen card fills stands in the kit's gold ring.
+// WHO WAS CHOSEN. The frame tells it (`HandFrame`: the moment's `chosen` and `before`, as the app gives them on
+// `RunFacts.handMoment`). Told the shares alone, a flight still finds its card where the cards laid are the
+// cards before (the one card in its pulse, or the one that has not fallen); in a chain, where the new cards
+// are laid from the swap's half, and for a lit slot, the frame must tell it, or nothing is drawn.
 // A part that is not there is `hidden`: it is not drawn and takes no press.
 // NO FRAME (null or absent: no hand, or no moment counted, as on a still's page): the hand given, unchanged.
 //
@@ -47,7 +67,36 @@
 //      first half and the new cards in over its second, by light alone, on every kind of swap; in a chain the
 //      chosen card's pulse and the others' fall, as the schedule says them, play under the going out.
 //  H5. (the lead: "a share of none, the part is not there") a card the schedule says nothing of is not there.
+//  F1. (rule 6: "The chosen card's icon flies to its slot there: to the slot it fills, or to the item's slot
+//      when it gains a rank. A fallback card (Heal, Gold) flies to the health bar or the gold figure") the slot
+//      is the strip's slot that holds the item; where none does, the first empty slot of its side (a weapon's
+//      left of the strip's rule, a relic's right). In a slot the picture lands where the slot's own picture
+//      lies; on the bar and the figure, in a square as high as they are, about their middle. Where the file
+//      lays no such place (a hand whose words grew lays no strip), nothing flies and nothing is lit.
+//  F2. (rule 12: "its icon flies", and no line says how) the flight is a straight way, soft at both ends.
+//  F3. (the same) what flies is a copy of the card's picture; the card keeps its own and goes out with its
+//      light as the schedule says. A drawer of shares keeps nothing from frame to frame, and a picture taken
+//      off the card for the flight would stand on it again on the frames after the flight's end.
+//  F4. (rule 14: "the slot is lit") the lit slot is the kit's gold ring of a thing in focus
+//      (src/data/ui/styles.json `focus_ring`), about the slot, the bar or the figure: steady, gold, small.
+//  W1. (037, point 13: "The easing between the three scale steps" is left to the build) `wordsEased`: the fall
+//      comes down fast and settles; each leg of the sizes but the last runs fast and settles on its size, and
+//      the last leaves and lands softly, so the words rush up to their most, hang there and ease to their own.
+//      It keeps the schedule's P7: a share from none to the whole, a size between the least and the most.
+//  W2. (rule 11: "drop in at the top centre", and no line says from where; the schedule's P8) the fall is the
+//      room between the words at the most of their sizes and the lowest piece of the strip that stays over
+//      them (a pinned piece that is not of the centre), or the top of what the file lays where none does.
+//      Counted in the file's own units: exact in the four windows the files are drawn for (LR515).
+//  W3. (rule 11 names the words alone) only the element that says `run.card.title` drops; the plate, the
+//      crest and the counter beside it stand as laid.
+//  W4. (rule 7: "the centre of the top strip ... fades out under the heading"; the lead, Dec 6, 2026, 1:12 AM
+//      MT: "at no step of the moment do the words stand over a piece of the top strip that is above a quarter
+//      of its strength") the strip's centre is every piece pinned `top`; it is drawn by `centre` in the same
+//      call, so that the words never fall across a clock that still stands.
+import { settingNumbers, weapons } from '../../data/index';
+import styles from '../../data/ui/styles.json';
 import type { Binder } from '../bind';
+import { supplyOf } from '../item-art';
 import type { LayoutElement } from '../layouts';
 
 /**
@@ -68,12 +117,27 @@ export interface CardShare { light: number; rise: number; pulse: number | null; 
  * `Parts` (src/ui/hand-moment.ts, `HandParts`). A `HandParts` is given as it is: where a name or a kind of
  * those three moves there, the call no longer compiles.
  */
-export interface HandShares { cards: readonly CardShare[]; tools: number; swap: number | null }
+export interface HandShares { cards: readonly CardShare[]; tools: number; swap: number | null; flight?: number | null; slotLit?: boolean }
+/** The words LEVEL UP on a frame: the schedule's `Words` (src/ui/hand-moment.ts, `HandWords`), name for name. */
+export interface WordsShare { light: number; fall: number; scale: number }
+/** The words, or null where none stand, and the light of the top strip's centre: the schedule's `Stage` (`HandStage`). */
+export interface StageShares { words: WordsShare | null; centre: number }
+
+/** A card as the rules name it, as far as a flight asks: its kind and its item (src/sim/contract, `HandCard`). */
+export interface CardNamed { kind: string; item: string | null }
+/**
+ * What of the moment a frame is drawn by beside its parts (src/ui/hand-moment.ts, `HandMomentNow`, which is
+ * given as it is): the `stage`, the visible position of the card `chosen` (null for a Skip) and the cards
+ * `before` the choice. Each may be absent: what it would draw then stands as laid, or is found by the shares.
+ */
+export interface HandFrame { stage?: StageShares | null; chosen?: number | null; before?: readonly CardNamed[] | null }
 
 /** Shares: none, the whole and the half. Units, not numbers of the game. */
 const NONE = 0;
 const WHOLE = 1;
 const HALF = WHOLE / 2;
+/** Two halves make a whole: a unit. */
+const HALVES = 2;
 /** PICK H1, H2: how far under its rest a rise begins and a fall ends, as a share of the card's own height. */
 const RISE_FROM = 1 / 4;
 const FALL_TO = 1 / 4;
@@ -87,10 +151,33 @@ const Y = 1;
 const WIDTH = 2;
 const HEIGHT = 3;
 
+/** The key of the words LEVEL UP (game-plan/GAME-PLAN-text.md, `run.card.title`). */
+const TITLE = 'run.card.title';
+/** PICK W4: the pin of a piece of the top strip's centre (src/ui/window-rule.ts `PINS`). */
+const CENTRE_PIN = 'top';
+/** The names the hand's files give the build's strip, its rule and its slots (src/ui/binders/level_up.ts `bindBuildStrip`). */
+const STRIP = 'build strip';
+const STRIP_RULE = 'build strip rule';
+const STRIP_SLOT = /^build strip slot \d+/;
+/** A card's own picture is named so in every file of the hand. */
+const ART = ' art';
+/** PICK F1: where a fallback card's picture lands: the health bar's track and the gold figure. */
+const HEALTH = 'bar.health.track';
+const GOLD = 'run.hud.gold';
+const FALLBACKS = ['heal', 'gold'] as const;
+/** The name of a picture's file without its folder and its ending: the id of the thing it shows (src/ui/item-art.ts). */
+const STEM = /[^/]+(?=\.[^./]+$)/;
+/** PICK F4: the kit's gold ring of a thing in focus. */
+const RING = styles.focus_ring;
+/** The sizes the words pass through, the last their own (kit/addenda/037, `level_up_heading_scales`). */
+const wordSizes = (): readonly number[] => settingNumbers('level_up_heading_scales');
+
 /** Fast, then settling. */
 const settling = (share: number): number => WHOLE - (WHOLE - share) ** BEND;
 /** Slow, then fast. */
 const gathering = (share: number): number => share ** BEND;
+/** Soft at both ends: slow, fast, slow. */
+const soft = (share: number): number => share * share * (BEND - (BEND - WHOLE) * share);
 /** Out and back: none at the start and at the end, the whole in the middle. */
 const outAndBack = (share: number): number => Math.sin(Math.PI * share);
 
@@ -120,6 +207,27 @@ export function handTools(elements: readonly LayoutElement[]): LayoutElement[] {
   }
   return found;
 }
+/** The words LEVEL UP a laid hand shows: the elements that say the title. */
+export function handHeading(elements: readonly LayoutElement[]): LayoutElement[] {
+  return [...all(elements)].filter((el) => el.text_key === TITLE && shown(el));
+}
+/**
+ * PICK W1, THE EASING OF THE WORDS: the schedule's even words, bent. `sizes` are the sizes the words pass
+ * through (the data's, where none are given). The fall comes down fast and settles; each leg of the sizes
+ * settles on its size, and the last is soft at both ends. At the fall's end the words are the schedule's own.
+ */
+export function wordsEased(words: WordsShare, sizes: readonly number[] = wordSizes()): WordsShare {
+  if (words.fall >= WHOLE) return words;
+  const fall = Math.max(NONE, words.fall);
+  const legs = sizes.length - WHOLE;
+  if (legs <= NONE) return { ...words, fall: settling(fall) };
+  const leg = Math.min(Math.floor(fall * legs), legs - WHOLE);
+  const along = fall * legs - leg;
+  const from = sizes[leg]!, to = sizes[leg + WHOLE]!;
+  const bent = leg > NONE && leg === legs - WHOLE ? soft(along) : settling(along);
+  return { light: words.light, fall: settling(fall), scale: from + (to - from) * bent };
+}
+
 /** PICK H4: whether a frame of a swap lays the hand's new cards; before it, the cards before the swap. */
 export function laysNew(shares: HandShares | null | undefined): boolean {
   return shares !== null && shares !== undefined && shares.swap !== null && shares.swap >= HALF;
@@ -155,6 +263,114 @@ function drawn(card: LayoutElement, said: CardShare, over: number, steady: boole
   return moved;
 }
 
+/** Where an element stands in the file: its own box in the place of every element it lies in; null where it has no box or is not there. */
+function placeOf(elements: readonly LayoutElement[], el: LayoutElement, left = NONE, top = NONE): number[] | null {
+  for (const other of elements) {
+    const box = other.box;
+    if (other === el) return box === undefined ? null : [left + box[X]!, top + box[Y]!, box[WIDTH]!, box[HEIGHT]!];
+    const found = placeOf(kidsOf(other), el, left + (box?.[X] ?? NONE), top + (box?.[Y] ?? NONE));
+    if (found !== null) return found;
+  }
+  return null;
+}
+
+/**
+ * PICK W2: how far over their rest the words begin their fall, in the file's units: the room between the
+ * words at the most of their sizes and the lowest piece of the strip that stays over them, or the top of what
+ * the file lays where none does. So the whole fall lies under what stays, and where there is no room there
+ * is no fall (the schedule's P8, src/app/hand-moment/stage.ts `dropOf`).
+ */
+function roomOver(elements: readonly LayoutElement[], word: LayoutElement): number {
+  const rest = placeOf(elements, word);
+  if (rest === null) return NONE;
+  const most = Math.max(...wordSizes());
+  const left = rest[X]! + rest[WIDTH]! / HALVES - (rest[WIDTH]! * most) / HALVES;
+  const right = left + rest[WIDTH]! * most;
+  const top = rest[Y]! + rest[HEIGHT]! / HALVES - (rest[HEIGHT]! * most) / HALVES;
+  const laid = elements.filter((el) => shown(el) && el.box !== undefined);
+  let ceiling = Math.min(top, ...laid.map((el) => el.box![Y]!));
+  for (const el of laid) {
+    if (el.pin === undefined || el.pin === CENTRE_PIN) continue;
+    const box = el.box!;
+    const bottom = box[Y]! + box[HEIGHT]!;
+    if (box[X]! < right && left < box[X]! + box[WIDTH]! && bottom <= top && bottom > ceiling) ceiling = bottom;
+  }
+  return Math.max(NONE, top - ceiling);
+}
+
+/** The words on a frame: their light as said, their size and their box grown about their middle, lifted by the fall still to go. */
+function dropped(word: LayoutElement, said: WordsShare, room: number): LayoutElement {
+  const faint = lit(word, said.light);
+  const rest = word.box;
+  if (faint.hidden === true || rest === undefined) return faint;
+  const eased = wordsEased(said);
+  const lift = (WHOLE - eased.fall) * room;
+  if (lift === NONE && eased.scale === WHOLE) return faint;
+  const [x, y, width, height] = [rest[X]!, rest[Y]!, rest[WIDTH]!, rest[HEIGHT]!];
+  const moved: LayoutElement = { ...faint, box: [x + width / HALVES - (width * eased.scale) / HALVES, y + height / HALVES - (height * eased.scale) / HALVES - lift, width * eased.scale, height * eased.scale] };
+  if (word.size !== undefined) moved.size = word.size * eased.scale;
+  return moved;
+}
+
+/** The card chosen on a frame, by its visible position: as the frame tells it, else as the shares show it; null where none is known. */
+function chosenOf(shares: HandShares, frame: HandFrame | null | undefined): number | null {
+  if (frame?.chosen !== undefined) return frame.chosen;
+  // The shares are said of the cards before; from a swap's half the cards laid are the new ones.
+  if (laysNew(shares)) return null;
+  const pulsing = shares.cards.flatMap((card, at) => (card.pulse === null ? [] : [at]));
+  if (pulsing.length === WHOLE) return pulsing[NONE]!;
+  const standing = shares.cards.flatMap((card, at) => (card.fall === NONE ? [at] : []));
+  const falling = shares.cards.length - standing.length;
+  return pulsing.length === NONE && standing.length === WHOLE && (falling > NONE || shares.cards.length === WHOLE) ? standing[NONE]! : null;
+}
+
+/** What a flight is drawn by: the picture that flies, where it leaves, where it lands, and what the lit ring stands about. */
+interface Way { picture: LayoutElement; from: number[]; to: number[]; about: number[] }
+
+/** PICK F1: the way of the chosen card's picture; null where the card, its picture or its landing is not laid. */
+function wayOf(elements: readonly LayoutElement[], shares: HandShares, frame: HandFrame | null | undefined): Way | null {
+  const chosen = chosenOf(shares, frame);
+  if (chosen === null) return null;
+  const card = [...all(elements)].filter(isCard)[chosen];
+  const art = card === undefined ? undefined : kidsOf(card).find((kid) => kid.picture !== undefined && kid.name.endsWith(ART));
+  if (art?.picture === undefined) return null;
+  const from = placeOf(elements, art);
+  // What the picture shows: the card's that was chosen, as the frame names it; told no card, the laid card's own.
+  const named = frame?.before?.[chosen];
+  const fallback = FALLBACKS.find((kind) => (named === undefined ? STEM.exec(art.picture!)?.[NONE] === supplyOf(kind) : named.kind === kind));
+  const id = fallback !== undefined ? supplyOf(fallback) : named === undefined ? STEM.exec(art.picture)?.[NONE] : named.item ?? undefined;
+  if (from === null || id === undefined || (named === undefined && laysNew(shares))) return null;
+  const picture: LayoutElement = { ...art, picture: art.picture.replace(STEM, id) };
+  const laid = [...all(elements)].filter(shown);
+  if (fallback !== undefined) {
+    const at = laid.find((el) => (fallback === FALLBACKS[NONE] ? el.part === HEALTH : el.text_key === GOLD));
+    const about = at === undefined ? null : placeOf(elements, at);
+    if (about === null) return null;
+    const side = about[HEIGHT]!;
+    return { picture, from, to: [about[X]! + about[WIDTH]! / HALVES - side / HALVES, about[Y]!, side, side], about };
+  }
+  const strip = laid.find((el) => el.name === STRIP);
+  if (strip === undefined) return null;
+  const slots = kidsOf(strip).filter((el) => STRIP_SLOT.test(el.name) && el.box !== undefined);
+  const rule = kidsOf(strip).find((el) => el.name === STRIP_RULE)?.box?.[X];
+  const left = weapons[id] !== undefined;
+  const slot = slots.find((el) => el.name.endsWith(`, ${id}`) || kidsOf(el).some((kid) => kid.picture !== undefined && STEM.exec(kid.picture)?.[NONE] === id))
+    ?? slots.find((el) => kidsOf(el).length === NONE && rule !== undefined && (el.box![X]! < rule) === left);
+  const about = slot === undefined ? null : placeOf(elements, slot);
+  if (slot === undefined || about === null) return null;
+  return { picture, from, to: placeOf(elements, kidsOf(slot).find((kid) => kid.picture !== undefined) ?? slot) ?? about, about };
+}
+
+/** PICK F2, F3: the picture in flight, one element more over the hand: from its place on the card to its landing, soft at both ends. */
+function flown(way: Way, share: number): LayoutElement {
+  const gone = soft(share);
+  const { children: _none, ...picture } = way.picture;
+  return { ...picture, name: `${way.picture.name} in flight`, box: way.from.map((at, i) => at + (way.to[i]! - at) * gone) };
+}
+
+/** PICK F4: the lit slot: the kit's gold ring about it. */
+const ring = (way: Way): LayoutElement => ({ name: `${way.picture.name} slot lit`, box: [...way.about], stroke: RING.gold, stroke_w: RING.gold_w });
+
 /** The list with each element that changed in its place; the very list where none did. */
 function remade(list: LayoutElement[], made: Map<LayoutElement, LayoutElement>): LayoutElement[] {
   let changed = false;
@@ -174,10 +390,11 @@ const RESTING: CardShare = { light: WHOLE, rise: WHOLE, pulse: null, fall: NONE 
 
 /**
  * The hand of a frame. `elements` is the hand as laid, never changed; `shares` the frame's shares; `steady`
- * is said by who calls where Flashing is reduced or off. Gives the list to draw: the list given where every
- * share is whole.
+ * is said by who calls where Flashing is reduced or off; `frame` what else of the moment the frame is drawn
+ * by (`HandFrame`: the words and the light of the strip's centre, who was chosen; null or absent: the words
+ * and the centre stand as laid). Gives the list to draw: the list given where every share is whole.
  */
-export function handParts(elements: LayoutElement[], shares: HandShares | null | undefined, steady = false): LayoutElement[] {
+export function handParts(elements: LayoutElement[], shares: HandShares | null | undefined, steady = false, frame?: HandFrame | null): LayoutElement[] {
   // No frame: no moment is counted (a still's page, a core of a test), and an open hand is drawn at rest as laid.
   if (shares === null || shares === undefined) return elements;
   shares.cards.forEach((card, at) => {
@@ -188,6 +405,8 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
   });
   held('tools', shares.tools, 'number');
   held('swap', shares.swap, 'null');
+  held('flight', shares.flight ?? null, 'null');
+  const stage = frame?.stage;
   // PICK H4: the light a swap leaves the cards laid: going out to its half, coming in from it.
   const fresh = laysNew(shares);
   const over = shares.swap === null ? WHOLE : fresh ? (shares.swap - HALF) / HALF : WHOLE - shares.swap / HALF;
@@ -198,5 +417,24 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
     made.set(card, said === undefined ? lit(card, NONE) : drawn(card, said, over, steady));
   });
   for (const tool of handTools(elements)) made.set(tool, lit(tool, shares.tools));
-  return remade(elements, made);
+  if (stage !== null && stage !== undefined) {
+    const words = stage.words;
+    if (words !== null) {
+      held('words.light', words.light, 'number');
+      held('words.fall', words.fall, 'number');
+      if (!(Number.isFinite(words.scale) && words.scale > NONE)) throw new Error(`The hand's share words.scale is no size: ${words.scale}`);
+    }
+    held('centre', stage.centre, 'number');
+    // PICK W3: the words alone drop. No words: they are not there.
+    for (const word of handHeading(elements)) made.set(word, words === null ? lit(word, NONE) : dropped(word, words, roomOver(elements, word)));
+    // PICK W4: the strip's centre, by its light.
+    for (const el of elements) if (el.pin === CENTRE_PIN && shown(el)) made.set(el, lit(el, stage.centre));
+  }
+  const hand = remade(elements, made);
+  // The flight and the lit slot: one element more over the hand, found on the hand as laid.
+  const flight = shares.flight ?? null;
+  if (flight === null && shares.slotLit !== true) return hand;
+  const way = wayOf(elements, shares, frame);
+  if (way === null) return hand;
+  return [...hand, ...(shares.slotLit === true ? [ring(way)] : []), ...(flight === null ? [] : [flown(way, flight)])];
 }

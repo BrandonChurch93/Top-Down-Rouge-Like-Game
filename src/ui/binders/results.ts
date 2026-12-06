@@ -7,6 +7,7 @@ import styles from '../../data/ui/styles.json';
 import { receiptOf } from '../../sim/field/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars, share } from '../bind';
 import type { Binder } from '../bind';
+import { FADE_OF } from '../compose';
 import type { RunUi } from '../flow';
 import { ITEM_IDS, showItem, shownItem } from '../item-art';
 import type { LayoutElement, LayoutFile } from '../layouts';
@@ -636,11 +637,13 @@ function restWhole(pane: LayoutElement): void {
  * the cut edge fades softly so the eye knows more is there"; (3): the upright phone "ACCEPTED as built, with rule
  * (2)'s fade at the lower edge"): a band over the window's foot, beside its bar, that fades from the record's
  * shadow at the foot to nothing (the composer draws such a fill as a fade, src/ui/compose.ts, `edgeBands`).
+ * The band is named for its window by the composer's own word (`FADE_OF`), so the composer spends it where no
+ * row lies under the window: the band follows the scroll.
  * PICK (no line gives the band's depth): a third of the lowest row the window's foot holds or cuts
  * (`LAST_ROW_SHOWS`, the share of a row LR494 (2)(h) lets a window's foot show).
  * NOT BUILT, the composer's and the app's (how far a list has been moved is theirs, src/ui/compose.ts,
- * `options.scroll`; a binder is not told it): the band stands at the foot wherever the list stands, at its end
- * too, and no band stands at the window's top when rows lie out of sight above it.
+ * `options.scroll`; a binder is not told it): no band stands at the window's top when rows lie out of sight
+ * above it.
  */
 function fadeAtFoot(home: LayoutElement[], pane: LayoutElement, file: Pick<LayoutFile, 'shape'>): void {
   const room = pane.box![H]!;
@@ -657,7 +660,7 @@ function fadeAtFoot(home: LayoutElement[], pane: LayoutElement, file: Pick<Layou
   if (lowest === undefined) return;
   const deep = upHalf((lowest.foot - lowest.top) * LAST_ROW_SHOWS);
   const [x, y, w] = [pane.box![X]!, pane.box![Y]!, pane.box![W]!];
-  home.splice(home.indexOf(pane) + 1, 0, { name: `${pane.name} fade`, box: [x, y + room - deep, w - barOf(file), deep], fill: `linear-gradient(to top, ${SHADE}, ${NO_SHADE} ${deep}px)` });
+  home.splice(home.indexOf(pane) + 1, 0, { name: `${pane.name}${FADE_OF}`, box: [x, y + room - deep, w - barOf(file), deep], fill: `linear-gradient(to top, ${SHADE}, ${NO_SHADE} ${deep}px)` });
 }
 
 /**
