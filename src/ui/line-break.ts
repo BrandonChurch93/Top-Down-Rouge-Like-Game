@@ -781,6 +781,7 @@ export function twoLines(name: string, wide: (line: string) => number): { lines:
  *    line more: the same top, as much taller as that picture is at the same scale (so its ends and studs are
  *    the size of the file's plate's), about the same middle, and wider only where the wider of the two lines
  *    needs more than the file's width gives (PICK: no wider than the name asks; the lead's "at least" of 8:05 PM MT);
+ *  - what hangs under the plate from the same side of the window moves down by as much as the plate has grown;
  *  - the kind word stands in the room the record names for it, in a box as wide as the word at its full size
  *    (never narrower than the file's), so every kind word is one size; the rules beside it keep their length
  *    and their gap to that box, and move with it.
@@ -856,6 +857,17 @@ export function platedWords<F extends Pick<LayoutFile, 'shape' | 'text_scale'> &
       if (rx + rw <= kx) out[index] = { ...rule, box: [kindBox[0]! - (kx - rx), ry + down, rw, rh] };
       else if (rx >= kx + kw) out[index] = { ...rule, box: [kindBox[0]! + kindBox[2]! + (rx - kx - kw), ry + down, rw, rh] };
     });
+    // What hangs under the plate from the same side of the window (a lesson's plate under the banner on the upright
+    // phone) keeps the gap the file gives it: it moves down by as much as the plate has grown, its children with it.
+    const more = box.height - ph;
+    if (more > 0) {
+      file.elements.forEach((under, index) => {
+        if (index <= at || out[index] !== under || under.box === undefined || under.hidden === true || under.pin !== plate.pin) return;
+        const [ux, uy, uw, uh] = under.box as [number, number, number, number];
+        if (uy < py + ph || ux >= box.x + box.width || ux + uw <= box.x) return;
+        out[index] = { ...under, box: [ux, uy + more, uw, uh] };
+      });
+    }
   });
   return laid === null ? file : { ...file, elements: laid };
 }

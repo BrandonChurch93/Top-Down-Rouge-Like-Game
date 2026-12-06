@@ -52,7 +52,7 @@ function standIn(taller: boolean): KitRegister {
   return read.register;
 }
 
-interface Laid { held: Held; one: Named; name: Word; kind: Word; lines: string[]; nameEl: LayoutElement; kindEl: LayoutElement; plate: { rect: Rect; piece: Piece }; rules: Rect[]; share: number; unit: number }
+interface Laid { held: Held; one: Named; /** The plates the file draws after the banner's words that are not the banner: the lesson's own. */ others: Rect[]; name: Word; kind: Word; lines: string[]; nameEl: LayoutElement; kindEl: LayoutElement; plate: { rect: Rect; piece: Piece }; rules: Rect[]; share: number; unit: number }
 
 describe('a plate that names the rooms of its words lays the name and the kind word by them', () => {
   let kit: KitRegister;
@@ -80,7 +80,8 @@ describe('a plate that names the rooms of its words lays the name and the kind w
     const room = register === null ? 0 : plateRooms(register, { part: BANNER, pt: 1 }, { x: 0, y: 0, width: banner.box![2]! * unit, height: banner.box![3]! * unit })!.name.width;
     // The rules: the plain faces drawn after the plate that stand level with the kind word.
     const rules = items.slice(plateAt + 1).filter((item) => item.kind !== 'text' && item.rect.height <= WHOLE_PX * unit && holds(plate.rect, item.rect)).map((item) => item.rect);
-    return { held, one, name, kind, lines: linesOf(name, nameEl, file), nameEl, kindEl, plate: { rect: plate.rect, piece: (plate as { piece: Piece }).piece }, rules, share: room > 0 ? Math.min(1, room / oneLineWidth(name, nameEl)) : 1, unit };
+    const others = items.slice(plateAt + 1).filter((item) => item.kind !== 'text' && item.piece !== undefined && !item.piece.part.startsWith(BANNER) && item.rect.width > plate.rect.width / 2).map((item) => item.rect);
+    return { held, one, others, name, kind, lines: linesOf(name, nameEl, file), nameEl, kindEl, plate: { rect: plate.rect, piece: (plate as { piece: Piece }).piece }, rules, share: room > 0 ? Math.min(1, room / oneLineWidth(name, nameEl)) : 1, unit };
   }
 
   beforeAll(async () => {
@@ -175,6 +176,34 @@ describe('a plate that names the rooms of its words lays the name and the kind w
       }
       expect([...sizes], held.name).toHaveLength(1);
     }
+  }, PLATED_MS);
+
+  it('the lesson of the first boss, which stands over the same banner, is laid as the warning is, and its own plate stays clear of the taller banner', () => {
+    const lessons = layoutsOf('teach_captions').filter((held) => held.file.elements.some((el) => el.part === BANNER));
+    expect(lessons.length).toBeGreaterThan(0);
+    let tall = 0;
+    let below = 0;
+    for (const held of lessons) {
+      for (const one of every) {
+        const laid = lay(held, one, kit);
+        const said = `${held.name}: ${one.name}`;
+        expect(laid.plate.piece.part, said).toBe(laid.share < LEAST_SHARE ? TALL : BANNER);
+        expect(laid.lines.length, said).toBe(laid.share < LEAST_SHARE ? 2 : 1);
+        expect(within(blockOf(laid.name, laid.nameEl, laid.lines).rect, laid.plate.rect), `${said} in its plate`).toBe(true);
+        if (laid.share < LEAST_SHARE) tall += 1;
+        // A piece under the banner keeps the gap the file gives it; one that stands elsewhere stays where it stood.
+        const was = lay(held, one, null);
+        expect(laid.others.length, said).toBe(was.others.length);
+        laid.others.forEach((other, i) => {
+          expect(meets(other, laid.plate.rect), `${said}: a piece of the file's meets the banner`).toBe(false);
+          const under = was.others[i]!.y >= bottom(was.plate.rect) && was.others[i]!.y < bottom(laid.plate.rect) + WHOLE_PX;
+          expect(other.y - (under ? bottom(laid.plate.rect) : 0), `${said}: the piece under the banner`).toBeCloseTo(was.others[i]!.y - (under ? bottom(was.plate.rect) : 0), 3);
+          if (under) below += 1;
+        });
+      }
+    }
+    expect(tall).toBeGreaterThan(0);
+    expect(below, 'a lesson that hangs under the banner').toBeGreaterThan(0);
   }, PLATED_MS);
 
   it('a banner with rooms and no taller plate keeps every name on one line of the file\'s own plate', () => {
