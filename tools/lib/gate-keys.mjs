@@ -20,7 +20,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { FETCH_BY_NAME, missingOf } from './git-hold.mjs';
-import { KEY_PATTERNS, keysIn } from './gate2.mjs';
+import { KEY_PATTERNS, KEY_SET_TO_VALUE, keysIn } from './gate2.mjs';
 
 /** A file that is binary by its name: a picture, a sound, a film, a font, an archive. It is sized and not searched. */
 export const BINARY_NAME = /\.(png|jpe?g|webp|gif|avif|ico|mp4|mov|webm|mp3|wav|ogg|flac|m4a|pdf|zip|gz|woff2?|ttf|otf|psd|glb|bin|ktx2|basis)$/i;
@@ -183,6 +183,21 @@ export function unheldWords({ held, found, noRemote, limitBytes = TEXT_LIMIT_BYT
 /** The list of the things the search found that were read and named no secret: a row a thing. */
 export const KEYS_READ = 'tools/KEYS-READ.json';
 
+/**
+ * The reader of every row of the list. The lead's ruling of Dec 6, 2026, 3:20 AM MT, on the list, in four
+ * rules that this file and its test hold:
+ *   (a) a row is only for a thing that is plainly no credential by its own words (a placeholder, an example
+ *       of a public page). A thing with the shape of a live credential (a vendor's prefix, a long random
+ *       run, a private key block) is NEVER listed: it is said to the lead at once, and goes to the owner of
+ *       the repository, whose it is to change. Held by keysReadOf (the kind) and standingOf (the value);
+ *   (b) the reader of a row is the lead. A row whose reader is anyone else is not whole, and the line is
+ *       FAIL. Held by keysReadOf and by M15's state (tools/gate.mjs, m15State);
+ *   (c) the line prints every row used, in full, every time. Held by readWords;
+ *   (d) every row is said once to the owner of the repository in a status: the lead's to do, not the code's.
+ * An agent writes a row only from the lead's own mail, with the lead's hour and reason.
+ */
+export const KEYS_READER = 'the lead';
+
 /** The name git gives the blob of a file's bytes (SHA-1 of `blob <length>`, a zero byte and the bytes). */
 export function gitBlobOf(bytes) {
   return createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
@@ -210,13 +225,17 @@ export function keysReadOf(text) {
   try { list = JSON.parse(text); } catch { return { rows: [], faults: ['the file is no JSON'] }; }
   if (!Array.isArray(list?.read)) return { rows: [], faults: ['its `read` is no list'] };
   const kinds = new Set(KEY_PATTERNS.map(([what]) => what));
+  // Rule (a): the one kind a row may be for is a name set to a quoted value, whose value may be plain words.
+  // Every other kind is the shape of a live credential (a vendor's prefix, a private key block, an address
+  // with its password) and is never listed. Rule (b): the reader is the lead.
   const word = (v) => typeof v === 'string' && v.trim().length > 0;
   const rows = [];
   const faults = [];
   list.read.forEach((r, i) => {
     const lacks = r === null || typeof r !== 'object' ? 'no row'
       : !word(r.path) ? 'path' : !(typeof r.blob === 'string' && /^[0-9a-f]{40}$/.test(r.blob)) ? 'blob' : !(Number.isInteger(r.line) && r.line > 0) ? 'line'
-        : !kinds.has(r.what) ? 'what' : !word(r.by) ? 'by' : !word(r.at) ? 'at' : !word(r.why) ? 'why' : null;
+        : !kinds.has(r.what) ? 'what' : r.what !== KEY_SET_TO_VALUE ? 'what: a thing of this kind is never listed'
+          : r.by !== KEYS_READER ? `by: the reader of a row is ${KEYS_READER}` : !word(r.at) ? 'at' : !word(r.why) ? 'why' : null;
     if (lacks) faults.push(`row ${i + 1} (${lacks})`);
     else rows.push({ path: r.path, blob: r.blob, line: r.line, what: r.what, by: r.by, at: r.at, why: r.why });
   });
@@ -224,34 +243,104 @@ export function keysReadOf(text) {
 }
 
 /**
- * The things found that stand, those a row of the list takes out, and the rows that name nothing found now.
- * A row takes a thing out only where the file, the line and the kind are its own and the file's blob is the
- * one that was read.
- * @param {{ hits: { path: string, line: number, what: string }[], rows: ReturnType<typeof keysReadOf>['rows'], blobOf: (path: string) => string | null }} m
+ * Whether a value reads as plain words: two words or more of letters alone, each of one case, joined by a
+ * hyphen, an underscore or a dot (`your-app-shared-secret`, `CHANGE_ME_PLEASE`). No digit, no word of mixed
+ * case, no single run of letters.
+ *
+ * PICK (kit/07-QUALITY-BAR.md l.47, M15: "No key or password is tracked"; the lead's ruling of Dec 6, 2026,
+ * 3:20 AM MT, (a): "a thing with the shape of a live credential (a vendor's prefix, a long random run, a
+ * private key block) is NEVER listed"; neither says how the code tells a random run from words). The
+ * narrowest reading is taken: a value is listable only where it is words. A random run has digits, mixed
+ * case or no joint, and is refused whatever the row says; the thing then stands and M15 is red. This is a
+ * floor under the lead's reading, never in its place. Undone by widening the pattern.
+ * @param {unknown} value
  */
-export function standingOf({ hits, rows, blobOf }) {
+export function plainWords(value) {
+  return typeof value === 'string' && /^(?:[a-z]+|[A-Z]+)(?:[-_.](?:[a-z]+|[A-Z]+))+$/.test(value);
+}
+
+/**
+ * The quoted value of the thing the search found on one line of a text (the kind KEY_SET_TO_VALUE): the
+ * first of that line that is no name of the data, as keysIn reads. Null where the line holds none. The value
+ * is judged (plainWords) and never printed.
+ * @param {string} text @param {number} line counted from one @param {Set<string> | null} [names]
+ * @returns {string | null}
+ */
+export function valueAt(text, line, names = null) {
+  const own = String(text ?? '').split('\n')[line - 1];
+  const re = KEY_PATTERNS.find(([what]) => what === KEY_SET_TO_VALUE)?.[1];
+  if (own === undefined || !(re instanceof RegExp)) return null;
+  for (const m of own.matchAll(new RegExp(re.source, `${re.flags.replace('g', '')}g`))) {
+    if (names && names.has(m[1])) continue;
+    return m[1];
+  }
+  return null;
+}
+
+/**
+ * The text of one blob the clone holds, read by `git cat-file --batch`: nothing is fetched. Null where the
+ * clone does not hold it.
+ * @param {string} root @param {string} sha @returns {string | null}
+ */
+export function blobText(root, sha) {
+  const r = spawnSync('git', ['cat-file', '--batch'], { cwd: root, input: `${sha}\n`, maxBuffer: BUFFER, env: quiet() });
+  if (r.status !== 0) return null;
+  /** @type {Buffer} */
+  const all = r.stdout;
+  const end = all.indexOf(0x0a);
+  const head = end < 0 ? null : /^([0-9a-f]+) blob (\d+)$/.exec(all.subarray(0, end).toString('utf8'));
+  return head ? all.subarray(end + 1, end + 1 + Number(head[2])).toString('latin1') : null;
+}
+
+/**
+ * The things found that stand, those a row of the list takes out, the rows that name nothing found now, and
+ * the rows that are refused. A row takes a thing out only where the file, the line and the kind are its own,
+ * the file's blob is the one that was read, and the value found there reads as plain words (rule (a)): a
+ * row for a thing that does not is refused, and the thing stands.
+ * @param {{ hits: { path: string, line: number, what: string }[], rows: ReturnType<typeof keysReadOf>['rows'], blobOf: (path: string) => string | null, valueOf: (hit: { path: string, line: number, what: string }) => string | null }} m
+ */
+export function standingOf({ hits, rows, blobOf, valueOf }) {
   const used = new Set();
   const stand = [];
   const read = [];
+  const refused = [];
   for (const hit of hits) {
     const row = rows.find((r) => r.path === hit.path && r.line === hit.line && r.what === hit.what && r.blob === blobOf(hit.path));
-    if (row) { read.push({ hit, row }); used.add(row); } else stand.push(hit);
+    if (!row) { stand.push(hit); continue; }
+    used.add(row);
+    if (plainWords(valueOf(hit))) read.push({ hit, row });
+    else { stand.push(hit); refused.push(row); }
   }
-  return { stand, read, stale: rows.filter((r) => !used.has(r)) };
+  return { stand, read, stale: rows.filter((r) => !used.has(r)), refused };
 }
 
 /** How many things a note of the line says before it says `...`: a count of words, none of the game's. */
 const NAMED_AT_MOST = 8;
 
 /**
- * M15's words for the list: each thing found that a row took out, with who read it, when and why; the rows
- * that name nothing found now; the rows that are not whole.
- * @param {{ read: { hit: { path: string, line: number }, row: { by: string, at: string, why: string } }[], stale: { path: string, line: number }[], faults: string[] }} m
+ * M15's words for the list: every thing found that a row took out, in full, with who read it, when and why
+ * (rule (c): none is cut, however many); the rows that name nothing found now; the rows refused; the rows
+ * that are not whole.
+ * @param {{ read: { hit: { path: string, line: number }, row: { by: string, at: string, why: string } }[], stale: { path: string, line: number }[], refused: { path: string, line: number }[], faults: string[] }} m
  */
-export function readWords({ read, stale, faults }) {
+export function readWords({ read, stale, refused, faults }) {
   const some = (list, one) => `${list.slice(0, NAMED_AT_MOST).map(one).join(', ')}${list.length > NAMED_AT_MOST ? ', ...' : ''}`;
-  return (read.length ? `; ${read.length} more ${read.length === 1 ? 'thing found was read and is' : 'things found were read and are'} named no secret in ${KEYS_READ}, held to ${read.length === 1 ? 'its file\'s blob' : 'their files\' blobs'}: ` +
-      some(read, ({ hit, row }) => `${hit.path}:${hit.line} (read by ${row.by}, ${row.at}: ${row.why})`) : '') +
-    (stale.length ? `; ${stale.length} ${stale.length === 1 ? 'row' : 'rows'} of ${KEYS_READ} ${stale.length === 1 ? 'names' : 'name'} nothing found now (${some(stale, (r) => `${r.path}:${r.line}`)})` : '') +
-    (faults.length ? `; ${faults.length} ${faults.length === 1 ? 'row' : 'rows'} of ${read.length || stale.length ? 'it' : KEYS_READ} ${faults.length === 1 ? 'is' : 'are'} not whole and ${faults.length === 1 ? 'takes' : 'take'} nothing out: ${some(faults, (f) => f)}` : '');
+  let said = false;
+  const of = () => { const w = said ? 'it' : KEYS_READ; said = true; return w; };
+  const rows = (n) => `${n} ${n === 1 ? 'row' : 'rows'}`;
+  return (read.length ? `; ${read.length} more ${read.length === 1 ? 'thing found was read and is' : 'things found were read and are'} named no secret in ${of()}, held to ${read.length === 1 ? 'its file\'s blob' : 'their files\' blobs'}: ` +
+      read.map(({ hit, row }) => `${hit.path}:${hit.line} (read by ${row.by}, ${row.at}: ${row.why})`).join(', ') : '') +
+    (stale.length ? `; ${rows(stale.length)} of ${of()} ${stale.length === 1 ? 'names' : 'name'} nothing found now (${some(stale, (r) => `${r.path}:${r.line}`)})` : '') +
+    (refused.length ? `; ${rows(refused.length)} of ${of()} ${refused.length === 1 ? 'is' : 'are'} REFUSED and ${refused.length === 1 ? 'takes' : 'take'} nothing out: what was found there does not read as plain words, and a thing with the shape of a live credential is never listed: it goes to ${KEYS_READER} at once (${some(refused, (r) => `${r.path}:${r.line}`)})` : '') +
+    (faults.length ? `; ${rows(faults.length)} of ${of()} ${faults.length === 1 ? 'is' : 'are'} NOT WHOLE and ${faults.length === 1 ? 'takes' : 'take'} nothing out: ${some(faults, (f) => f)}` : '');
+}
+
+/**
+ * The words a gate that was told not to ask the remote ends its last line with (the lead's ruling of Dec 6,
+ * 2026, 3:20 AM MT: "a gate run with --no-remote says in its LAST line, in capitals, that it is NOT A WHOLE
+ * GATE and why ... such a run is never a phase's gate"). Nothing for a gate that may ask.
+ * @param {{ noRemote: boolean }} m
+ */
+export function notWholeWords({ noRemote }) {
+  return noRemote ? '; NOT A WHOLE GATE: --no-remote was given, so nothing was asked of the remote: the tracked files this clone did not check out were not sized, and those of them it does not hold were not searched for a key or a password (M15 says how many). SUCH A RUN IS NEVER A PHASE\'S GATE' : '';
 }

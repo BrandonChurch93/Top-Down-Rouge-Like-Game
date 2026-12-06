@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { BINARY_NAME, KEYS_READ, TEXT_LIMIT_BYTES, gitBlobOf, holdUnheld, keysReadOf, readWords, searchUnheld, standingOf, trackedOf, unheldOf, unheldWords } from '../../tools/lib/gate-keys.mjs';
+import { BINARY_NAME, KEYS_READ, KEYS_READER, TEXT_LIMIT_BYTES, gitBlobOf, holdUnheld, keysReadOf, notWholeWords, plainWords, readWords, searchUnheld, standingOf, trackedOf, unheldOf, unheldWords, valueAt } from '../../tools/lib/gate-keys.mjs';
 import { m15State } from '../../tools/gate.mjs';
 import { KEY_PATTERNS, KEY_SET_TO_VALUE, keysIn } from '../../tools/lib/gate2.mjs';
 
@@ -240,11 +240,15 @@ describe('M15\'s words and state for the files not checked out', () => {
 });
 
 describe('the things the search found that were read and named no secret', () => {
+  // The lead's ruling of Dec 6, 2026, 3:20 AM MT: the list stands under four rules that the code and its test hold.
   const ROOT = join(import.meta.dirname, '..', '..');
   const BLOB = 'a'.repeat(40);
+  const PLAIN = 'your-own-value-here';
   const hit = { path: 'research/page.txt', line: 7, what: KEY_SET_TO_VALUE };
-  const row = { path: hit.path, blob: BLOB, line: hit.line, what: hit.what, by: 'the gate\'s builder', at: 'Dec 6, 2026, 3:10 AM MT', why: 'a sample of a saved page' };
+  const row = { path: hit.path, blob: BLOB, line: hit.line, what: hit.what, by: KEYS_READER, at: 'Dec 6, 2026, 3:18 AM MT', why: 'a sample of a saved page' };
   const list = (rows: unknown[]) => JSON.stringify({ about: 'a list', read: rows });
+  const blobOf = () => BLOB;
+  const valueOf = () => PLAIN;
 
   it('gives a text the name git gives its blob', () => {
     const c = clone('blob-name');
@@ -261,35 +265,102 @@ describe('the things the search found that were read and named no secret', () =>
     expect(keysReadOf('{"read": 3}').faults).toEqual(['its `read` is no list']);
   });
 
+  it('rule (b): the reader of a row is the lead, and a row read by anyone else is not whole', () => {
+    expect(KEYS_READER).toBe('the lead');
+    for (const by of ['the gate\'s builder (T1)', 'the lead and the gate\'s builder', 'The Lead', '']) {
+      expect(keysReadOf(list([{ ...row, by }])), by).toEqual({ rows: [], faults: ['row 1 (by: the reader of a row is the lead)'] });
+    }
+  });
+
+  it('rule (a): a row is never for a kind with the shape of a live credential: a vendor\'s prefix, a private key block, an address', () => {
+    for (const [what] of KEY_PATTERNS) {
+      if (what === KEY_SET_TO_VALUE) continue;
+      expect(keysReadOf(list([{ ...row, what }])), String(what)).toEqual({ rows: [], faults: ['row 1 (what: a thing of this kind is never listed)'] });
+    }
+  });
+
+  it('rule (a): reads a value as plain words only where it is words of letters, joined', () => {
+    for (const plain of [PLAIN, 'your_app_shared_value', 'CHANGE-ME-PLEASE', 'example.value.here']) expect(plainWords(plain), plain).toBe(true);
+    // A long random run, a run with digits, mixed case within a word, one word alone, nothing.
+    for (const run of ['q7'.repeat(8), 'aGVsbG8td29ybGQh', 'kXv-PqL-mNzRt', 'abcdefghijklmnop', 'abc-def-123', '', null]) expect(plainWords(run), String(run)).toBe(false);
+  });
+
+  it('reads the value of a thing found from its own line, and never from another', () => {
+    const named = ['pass', 'word: \'', PLAIN, '\' // where a real one comes from'].join('');
+    const text = `a page\n${named}\nits end\n`;
+    expect(keysIn(text, null)).toEqual([{ what: KEY_SET_TO_VALUE, line: 2 }]);
+    expect(valueAt(text, 2)).toBe(PLAIN);
+    expect(valueAt(text, 1)).toBeNull();
+    expect(valueAt(text, 9)).toBeNull();
+    // The value keysIn stopped at is the first of the line that is no name of the data.
+    const two = `${['pass', 'word: \'', 'courtier.arch_pass_s', '\''].join('')}; ${named}\n`;
+    expect(valueAt(two, 1, new Set(['courtier.arch_pass_s']))).toBe(PLAIN);
+  });
+
   it('takes a thing found out of the count only where the file, its blob, the line and the kind are the row\'s', () => {
-    const blobOf = () => BLOB;
-    expect(standingOf({ hits: [hit], rows: [row], blobOf })).toEqual({ stand: [], read: [{ hit, row }], stale: [] });
+    const none = { stand: [], read: [], stale: [], refused: [] };
+    expect(standingOf({ hits: [hit], rows: [row], blobOf, valueOf })).toEqual({ ...none, read: [{ hit, row }] });
     // Another line, another kind, another file: the thing found stands, and the row names nothing found now.
     for (const other of [{ ...hit, line: 8 }, { ...hit, what: String(KEY_PATTERNS[0][0]) }, { ...hit, path: 'research/other.txt' }]) {
-      expect(standingOf({ hits: [other], rows: [row], blobOf })).toEqual({ stand: [other], read: [], stale: [row] });
+      expect(standingOf({ hits: [other], rows: [row], blobOf, valueOf })).toEqual({ ...none, stand: [other], stale: [row] });
     }
     // The file changed since it was read: its blob is another, and the row lapses.
-    expect(standingOf({ hits: [hit], rows: [row], blobOf: () => 'b'.repeat(40) })).toEqual({ stand: [hit], read: [], stale: [row] });
-    expect(standingOf({ hits: [hit], rows: [row], blobOf: () => null })).toEqual({ stand: [hit], read: [], stale: [row] });
+    expect(standingOf({ hits: [hit], rows: [row], blobOf: () => 'b'.repeat(40), valueOf })).toEqual({ ...none, stand: [hit], stale: [row] });
+    expect(standingOf({ hits: [hit], rows: [row], blobOf: () => null, valueOf })).toEqual({ ...none, stand: [hit], stale: [row] });
     // A second thing found in the same file stands beside the one that was read.
     const second = { ...hit, line: 9 };
-    expect(standingOf({ hits: [hit, second], rows: [row], blobOf })).toEqual({ stand: [second], read: [{ hit, row }], stale: [] });
-    expect(standingOf({ hits: [], rows: [], blobOf })).toEqual({ stand: [], read: [], stale: [] });
+    expect(standingOf({ hits: [hit, second], rows: [row], blobOf, valueOf })).toEqual({ ...none, stand: [second], read: [{ hit, row }] });
+    expect(standingOf({ hits: [], rows: [], blobOf, valueOf })).toEqual(none);
   });
 
-  it('says in the line what was taken out, by whom and when, and what of the list is stale or not whole', () => {
-    expect(readWords({ read: [], stale: [], faults: [] })).toBe('');
-    expect(readWords({ read: [{ hit, row }], stale: [], faults: [] })).toBe(
-      `; 1 more thing found was read and is named no secret in ${KEYS_READ}, held to its file's blob: research/page.txt:7 (read by the gate's builder, Dec 6, 2026, 3:10 AM MT: a sample of a saved page)`);
-    expect(readWords({ read: [], stale: [row], faults: ['row 2 (blob)'] })).toBe(
-      `; 1 row of ${KEYS_READ} names nothing found now (research/page.txt:7); 1 row of it is not whole and takes nothing out: row 2 (blob)`);
+  it('rule (a): a row takes nothing out where the value found does not read as plain words, and the thing stands', () => {
+    for (const value of ['q7'.repeat(8), null]) {
+      expect(standingOf({ hits: [hit], rows: [row], blobOf, valueOf: () => value })).toEqual({ stand: [hit], read: [], stale: [], refused: [row] });
+    }
   });
 
-  it('keeps a list whose every row is whole, and neither the list nor its tool holds a thing the search finds', () => {
+  it('rule (c): says in the line every row used, in full, however many, and what of the list is stale, refused or not whole', () => {
+    expect(readWords({ read: [], stale: [], refused: [], faults: [] })).toBe('');
+    expect(readWords({ read: [{ hit, row }], stale: [], refused: [], faults: [] })).toBe(
+      `; 1 more thing found was read and is named no secret in ${KEYS_READ}, held to its file's blob: research/page.txt:7 (read by the lead, Dec 6, 2026, 3:18 AM MT: a sample of a saved page)`);
+    const many = Array.from({ length: 12 }, (_, i) => ({ hit: { ...hit, line: i + 1 }, row: { ...row, line: i + 1 } }));
+    const words = readWords({ read: many, stale: [], refused: [], faults: [] });
+    expect(words).toContain(`; 12 more things found were read and are named no secret in ${KEYS_READ}, held to their files' blobs: `);
+    for (const { hit: h } of many) expect(words).toContain(`research/page.txt:${h.line} (read by the lead, Dec 6, 2026, 3:18 AM MT: a sample of a saved page)`);
+    expect(words).not.toContain('...');
+    expect(readWords({ read: [], stale: [row], refused: [], faults: ['row 2 (blob)'] })).toBe(
+      `; 1 row of ${KEYS_READ} names nothing found now (research/page.txt:7); 1 row of it is NOT WHOLE and takes nothing out: row 2 (blob)`);
+    expect(readWords({ read: [], stale: [], refused: [row], faults: [] })).toBe(
+      `; 1 row of ${KEYS_READ} is REFUSED and takes nothing out: what was found there does not read as plain words, and a thing with the shape of a live credential is never listed: it goes to the lead at once (research/page.txt:7)`);
+    expect(readWords({ read: [], stale: [], refused: [], faults: ['row 1 (by: the reader of a row is the lead)'] })).toBe(
+      `; 1 row of ${KEYS_READ} is NOT WHOLE and takes nothing out: row 1 (by: the reader of a row is the lead)`);
+  });
+
+  it('rule (b): a list with a row that is not whole is red, whatever was found and whatever the gate may ask', () => {
+    const m = { limitOk: true, over: 0, hits: 0, present: 13000, absent: 53928, noRemote: false, listingFault: null as string | null, unsearched: 0, listFaults: 0 };
+    expect(m15State(m)).toBe('PASS');
+    expect(m15State({ ...m, listFaults: 1 })).toBe('FAIL');
+    expect(m15State({ ...m, listFaults: 1, noRemote: true })).toBe('FAIL');
+    expect(m15State({ ...m, listFaults: 1, absent: 0 })).toBe('FAIL');
+  });
+
+  it('keeps a list whose every row is whole and read by the lead, and neither the list nor its tool holds a thing the search finds', () => {
     const text = readFileSync(join(ROOT, KEYS_READ), 'utf8');
     const read = keysReadOf(text);
     expect(read.faults).toEqual([]);
     expect(read.rows.length).toBeGreaterThan(0);
+    for (const r of read.rows) expect(r.by, `${r.path}:${r.line}`).toBe(KEYS_READER);
+    expect(JSON.parse(text).read).toHaveLength(read.rows.length);
     for (const file of [KEYS_READ, 'tools/lib/gate-keys.mjs', 'tests/tools/gate-keys.test.ts']) expect(keysIn(readFileSync(join(ROOT, file), 'latin1'), null), file).toEqual([]);
+  });
+});
+
+describe('a gate that was told not to ask the remote', () => {
+  it('says in its last line, in capitals, that it is not a whole gate and why; a gate that may ask says nothing', () => {
+    expect(notWholeWords({ noRemote: false })).toBe('');
+    const words = notWholeWords({ noRemote: true });
+    expect(words).toMatch(/^; NOT A WHOLE GATE: --no-remote was given, /);
+    expect(words).toContain('M15');
+    expect(words).toMatch(/NEVER A PHASE'S GATE$/);
   });
 });

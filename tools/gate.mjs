@@ -54,7 +54,7 @@ import { entriesOf, gitReadList, holdBlobs, layBlobs, offTheList, tracedReads } 
 import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
-import { BINARY_NAME, KEYS_READ, TEXT_LIMIT_BYTES, gitBlobOf, holdUnheld, keysReadOf, readWords, searchUnheld, standingOf, trackedOf, unheldWords } from './lib/gate-keys.mjs';
+import { BINARY_NAME, KEYS_READ, TEXT_LIMIT_BYTES, blobText, gitBlobOf, holdUnheld, keysReadOf, notWholeWords, readWords, searchUnheld, standingOf, trackedOf, unheldWords, valueAt } from './lib/gate-keys.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
   CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, keysIn, levelsOfData, packTests, printedBy, readGroundMarks, readHeld, readJudged, readLands, screenViews,
@@ -293,12 +293,15 @@ export function probeCommand(kind, m) {
  * The text files among them are searched for a key from the clone's objects (tools/lib/gate-keys.mjs): where
  * some could not be searched the line is FAIL by the same reading, since a key was then not looked for in a
  * tracked file, unless the gate was told not to ask the remote.
- * @param {{ limitOk: boolean, over: number, hits: number, present: number, absent: number, noRemote: boolean, listingFault: string | null, unsearched?: number }} m
+ * A row of the list of the things read and named no secret (tools/KEYS-READ.json) that is not whole, as one
+ * whose reader is not the lead, is FAIL whatever was found (the lead's ruling of Dec 6, 2026, 3:20 AM MT, (b)).
+ * @param {{ limitOk: boolean, over: number, hits: number, present: number, absent: number, noRemote: boolean, listingFault: string | null, unsearched?: number, listFaults?: number }} m
  */
 export function m15State(m) {
   if (!m.limitOk || m.over > 0 || m.hits > 0 || m.present <= 0) return 'FAIL';
   if (m.absent > 0 && !m.noRemote && m.listingFault) return 'FAIL';
   if (m.absent > 0 && !m.noRemote && m.unsearched > 0) return 'FAIL';
+  if (m.listFaults > 0) return 'FAIL';
   return 'PASS';
 }
 
@@ -1569,13 +1572,18 @@ if (two) {
     index ??= new Map(trackedOf(at('.')).entries.map((e) => [e.path, e.sha]));
     return index.get(path) ?? null;
   };
-  const standing = standingOf({ hits: found, rows: list.rows, blobOf });
+  // The value found, for rule (a) of the list (judged, never printed): from the file, or from the clone's objects.
+  const valueOf = (hit) => {
+    const text = existsSync(at(hit.path)) ? readFileSync(at(hit.path), 'latin1') : blobText(at('.'), blobOf(hit.path) ?? '');
+    return text === null ? null : valueAt(text, hit.line, names);
+  };
+  const standing = standingOf({ hits: found, rows: list.rows, blobOf, valueOf });
   hits.length = 0;
   hits.push(...standing.stand);
   const mb = (b) => (b / 1024 / 1024).toFixed(3);
-  const state15 = m15State({ limitOk: Number.isFinite(limitMb), over: over.length, hits: hits.length, present, absent, noRemote: Boolean(a['no-remote']), listingFault: remote?.fault ?? null, unsearched });
+  const state15 = m15State({ limitOk: Number.isFinite(limitMb), over: over.length, hits: hits.length, present, absent, noRemote: Boolean(a['no-remote']), listingFault: remote?.fault ?? null, unsearched, listFaults: list.faults.length });
   log.push(`===== M15, ${mt()}`, JSON.stringify({ limitMb, tracked: tracked.length, present, absent, searched, skippedBinary, largest, over, hits, remote: remote ? (remote.fault ? remote : { commit: remote.commit, files: remote.sizes.size, missing: remote.missing }) : null,
-    keysRead: { file: KEYS_READ, rows: list.rows.length, faults: list.faults, found: found.length, read: standing.read, stale: standing.stale },
+    keysRead: { file: KEYS_READ, rows: list.rows.length, faults: list.faults, found: found.length, read: standing.read, stale: standing.stale, refused: standing.refused },
     unheld: unheld === null ? null : { fault: unheld.fault, held: unheld.held && { absent: unheld.held.absent, text: unheld.held.text.length, binary: unheld.held.binary, large: unheld.held.large, unsized: unheld.held.unsized.length, asked: unheld.held.asked, missing: unheld.held.missing, fetched: unheld.held.fetched, fault: unheld.held.fault }, found: unheld.found && { ...unheld.found, hits: unheld.found.hits.length } } }, null, 2));
   say('M15', state15,
     `largest tracked file ${largest.path} at ${mb(largest.bytes)} MiB against repo.maxFileMb ${limitMb}${over.length ? `; ${over.length} at or over the limit: ${over.slice(0, 5).join(', ')}` : ''}` +
@@ -1583,7 +1591,7 @@ if (two) {
     `${absent ? ` (${absent} are not checked out in this sparse clone: ${remote && !remote.fault ? `the sizes of ${remote.sizes.size} files of commit ${remote.commit} were read from the host's tree listing, ${remote.missing} of the tracked files are not in it` : `their sizes are NOT MEASURED here${remote?.fault ? ` (the host's listing could not be read: ${remote.fault}; that is red here: with --no-remote the gate does not ask and says so)` : a['no-remote'] ? ' (--no-remote was given: the host was not asked)' : ''}`})` : ''}` +
     `; search for keys and passwords in ${searched} text files (${skippedBinary} pictures, sounds and other binary files not searched${unheld === null ? '' : `; ${unheld.found && unheld.held ? unheldWords({ held: unheld.held, found: unheld.found, noRemote: Boolean(a['no-remote']) }) : `the ${absent} files not checked out are NOT SEARCHED: ${unheld.fault}`}`}): ${hits.length} found` +
     `${hits.length ? `: ${hits.slice(0, 8).map((h) => `${h.path}:${h.line} (${h.what})`).join(', ')}` : ''}` +
-    readWords({ read: standing.read, stale: standing.stale, faults: list.faults }));
+    readWords({ read: standing.read, stale: standing.stale, refused: standing.refused, faults: list.faults }));
 }
 
 // Sizes of every file of HEAD's tree from the host, walking down where a listing is cut short.
@@ -1760,6 +1768,8 @@ writeFileSync(at(`out/work/gate/phase-${phase}.json`), JSON.stringify(record({ m
 const end = two ? summary2(lines, PHASE_WORDS[phase]) : summary(phase, lines);
 // The last line of phase 2 counts the lines the gate rode or read itself and the lines it held by a record.
 if (two) end.line = `${end.line}; ${countsWords(lines)}`;
+// A gate that was told not to ask the remote says in its last line that it is no whole gate (tools/lib/gate-keys.mjs).
+end.line = `${end.line}${notWholeWords({ noRemote: Boolean(a['no-remote']) })}`;
 console.log(end.line);
 return end.code;
 }
