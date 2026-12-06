@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { fusions, settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { curseLifeTicks, installEffects, mutationLines, shapeFacts, weaponLines } from '../../../src/world/effects/index';
+import { curseLifeTicks, installEffects, mutationLines, shapeFacts, WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { AFTER, DIM_IN_MARK, TELL, lightLeft, listed, shapeLines } from '../../../src/world/effects/weapons';
 import type { ShapePainters } from '../../../src/world/effects/weapons';
@@ -223,7 +223,14 @@ describe('R88: the looks that are held down inside a danger mark say so on their
       if (kind === 'shape') { shapes++; expect(painter.dimInMark, key).toBe(DIM_IN_MARK.includes(look) || look.startsWith('mutation_') ? true : undefined); }
       else expect('dimInMark' in painter, key).toBe(false);
     }
-    expect(shapes).toBe(weaponLines(none).length + mutationLines(none).length);
+    expect(shapes).toBe(weaponLines(none).length + mutationLines(none).length - WAITS_ON_A_LOOK.length);
+  });
+  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova); every other line is', () => {
+    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova']);
+    const got = named();
+    for (const l of [...weaponLines(none), ...mutationLines(none)]) expect(got.has(`shape|${l.look}`), l.look).toBe(!WAITS_ON_A_LOOK.includes(l.look));
+    expect(got.has('shape|rune_stones')).toBe(true);
+    for (const look of WAITS_ON_A_LOOK) expect(weaponLines(none).filter((l) => l.look === look).length, look).toBe(1);
   });
   it('`listed` says the word and changes nothing the painter lays; nothing of this folder dims a picture by the word (the scene\'s sink does, to the pixel: the lead, Dec 4, 2026, 4:46 AM MT)', () => {
     const laid: unknown[][] = [];

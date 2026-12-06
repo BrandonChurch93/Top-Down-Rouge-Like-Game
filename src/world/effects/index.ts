@@ -258,6 +258,14 @@ export function shapeFacts(): ShapeFacts {
  * The painters of the knight's weapons for the scene's kind `shape` (kit/REQUESTS.md R24), a line a weapon:
  * look = the weapon's id of the data, in every form.
  */
+/**
+ * THE LOOKS THAT WAIT ON THE LEAD'S LOOK: built and tested (their lines stand in `weaponLines`, their tests run
+ * on them, the dev page draws them for a sheet), and NOT handed to the game's register, by the lead's words of
+ * Dec 6, 2026: 2:27 AM MT, the Pyre Nova, "No hand-in before a look of mine at the sheets"; 3:29 AM MT, "A thing
+ * I said waits on a look of mine does not ride before that look". A name leaves this list when the lead has
+ * looked; until then the game draws that look as it did before the painter was written.
+ */
+export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova'];
 export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
@@ -481,7 +489,8 @@ export function installEffects(register: Sheets = world as Sheets): number {
   paint(PACK, 'spark', SMITE, any, smiteSpark(frameInfo, effects, paintedForL()));
   // The knight's weapons, each on the shapes the rules lay for it (R24): in every form.
   // and what his mutations leave on the ground and in the air (kit/03-METHOD.md l.103), on their shapes.
-  const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)];
+  // A look that waits on the lead's look is not handed over (WAITS_ON_A_LOOK).
+  const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
   for (const l of lines) paint(PACK, 'shape', l.look, any, l.painter);
   // The scene's line from the knight to each hit stood "for every weapon's swing, shot and area, which the
   // frozen contract gives the scene no way to see" (src/scenes/level/STAND-INS.md l.25). The scene sees them
