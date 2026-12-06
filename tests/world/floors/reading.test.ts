@@ -12,12 +12,12 @@
 // a HARD seam planted in it: "a straight cut where the picture does not carry on (a shift of part of a tile, not
 // a soft step of tone) ... keep every planted seam at least a quarter of the window from its edges".
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
 import { settingNumber } from '../../../src/data/settings';
-import { LAYERS, PAINTED_L, decals, keepShare, lotsIn, tiles } from '../../../src/world/floors/layout';
+import { LAYERS, PAINTED_L, TILE_L, decals, keepShare, lotsIn, tiles } from '../../../src/world/floors/layout';
 import { READ_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -26,9 +26,10 @@ const sha = (file: string): string => createHash('sha256').update(readFileSync(f
 const windows = (JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'utf8')) as { windows: Record<string, { width: number; height: number }> }).windows;
 const rule = { areaL2: settingNumber('view_area_L2'), minAspect: settingNumber('view_min_aspect'), maxAspect: settingNumber('view_max_aspect') };
 const round = (v: number): number => Math.round(v * 1e6) / 1e6;
-const FRAMES = JSON.parse(readFileSync(join(ROOT, 'src', 'world', 'floors', 'frames.json'), 'utf8')) as { pxPerL: number; frames: Record<string, { px: [number, number]; box: [number, number, number, number] }> };
+const FRAMES = JSON.parse(readFileSync(join(ROOT, 'src', 'world', 'floors', 'frames.json'), 'utf8')) as { pxPerL: number; frames: Record<string, { px: [number, number]; box: [number, number, number, number] }>; lots: { row: { group: string; parts: { frame: string }[] }[] } };
 
-interface Place { readonly lay: 'plain' | 'mirrored' | 'dummy'; readonly window: string; readonly cx: number; readonly cy: number; readonly part?: { readonly at: readonly [number, number] } }
+/** `view`: 'start' is the field's view as a level starts (the data's `field_zoom_start`); none, the whole view. */
+interface Place { readonly lay: 'plain' | 'mirrored' | 'dummy'; readonly window: string; readonly cx: number; readonly cy: number; readonly part?: { readonly at: readonly [number, number] }; readonly view?: 'start' }
 
 // The eight pictures the lead ordered: which lay, which window, and where the camera stands. The places are
 // PICKS of the packet alone (no number of the game; the Open Field of LA1.1 is endless, GAME-PLAN-systems.md
@@ -57,6 +58,28 @@ const SECOND: readonly Place[] = [
   { lay: 'dummy', window: 'wide', cx: -17, cy: -28.4, part: { at: [0.56, 0.5] } },
   { lay: 'dummy', window: 'phoneUpright', cx: -28.6, cy: -24.8, part: { at: [0.5, 0.57] } },
 ];
+// THE THIRD PACKET (the lead's order of Dec 6, 2026, 8:30 AM MT: "a blind reading of the denser lay on the iPad
+// and the sideways phone"; in his order of rows again at 3:44 PM MT): THE FLOOR AS THE GAME LAYS IT TODAY, which no
+// reader has read: the base laid denser (look.ts, BASE_LAY; TILE_L), the paving as lots of its groups' pieces
+// (way B), every decal at the sides it was painted (the mend of the stretch). Eight pictures in the two windows
+// the order names: in each, two places in the whole view, one in the view a level starts in (`view: 'start'`:
+// the data's own `field_zoom_start`), and one dummy, the floor itself with a hard seam planted as in packet 2.
+// No mirrored lay: the order asks for the lay of the game. The places are PICKS of the packet alone, every two
+// far apart, so that no two pictures show the same ground; the two dummies' places were chosen among 1,200 tried
+// a window (none with a tile line within 100 px of a side of the part) for how much of the part's sides the
+// decals' boxes leave bare.
+const THIRD: readonly Place[] = [
+  { lay: 'plain', window: 'ipad', cx: -37.3, cy: 14.6 },
+  { lay: 'plain', window: 'ipad', cx: 41.9, cy: -52.4 },
+  { lay: 'plain', window: 'phoneSideways', cx: 63.2, cy: 33.7 },
+  { lay: 'plain', window: 'phoneSideways', cx: -71.6, cy: -44.1 },
+  { lay: 'plain', window: 'ipad', cx: 5.4, cy: 71.3, view: 'start' },
+  { lay: 'plain', window: 'phoneSideways', cx: -48.7, cy: 83.9, view: 'start' },
+  { lay: 'dummy', window: 'ipad', cx: 10, cy: 28.49, part: { at: [0.44, 0.5] } },
+  { lay: 'dummy', window: 'phoneSideways', cx: -25.45, cy: -28.84, part: { at: [0.5, 0.5] } },
+];
+/** The third packet's files. */
+const PACKET_3 = { number: 3, pictures: THIRD, layouts: 'reading_layouts_3.json', key: 'reading-3-key.json', names: 'reading-3-' } as const;
 // PICKS of the second packet's dummy (the lead's order of 8:14 PM MT asks for "a shift of part of a tile"): the
 // part is a square of this share of a tile's side, and the ground in it is the ground as it lies this share of
 // a tile away, each way (whole pixels of the window, so the part is the very picture, moved).
@@ -84,19 +107,31 @@ const PACKETS = [
 ] as const;
 const BUILD_SEED = (JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'utf8')) as { seed: number }).seed;
 
-function layouts(pictures: readonly Place[]): unknown {
+/**
+ * The view a place is read in: the whole view of its window, or (`view: 'start'`) the field's view as a level starts,
+ * nearer by the data's own `field_zoom_start` (read here by name: no figure of a view is typed).
+ */
+function viewOf(p: Place): { pxPerL: number; widthL: number; heightL: number } {
+  const w = windows[p.window]!;
+  const v = visibleArea(w.width, w.height, rule);
+  const zoom = p.view === 'start' ? settingNumber('field_zoom_start') : 1;
+  return { pxPerL: v.pxPerL / zoom, widthL: v.widthL * zoom, heightL: v.heightL * zoom };
+}
+
+/** The layouts of a packet's pictures: `tileL` the base's side as the readers read it (READ_L for the two records, the game's own for the third). */
+function layouts(pictures: readonly Place[], tileL: number = READ_L): unknown {
   return {
     made_by: 'tests/world/floors/reading.test.ts (FLOORS_WRITE=1 npx vitest run tests/world/floors/reading.test.ts)',
     pictures: pictures.map((p) => {
       const w = windows[p.window]!;
-      const v = visibleArea(w.width, w.height, rule);
-      const side = Math.round(PART_SIDE_TILES * READ_L * v.pxPerL);
+      const v = viewOf(p);
+      const side = Math.round(PART_SIDE_TILES * tileL * v.pxPerL);
       const x0 = Math.round(p.part ? p.part.at[0] * w.width - side / 2 : 0), y0 = Math.round(p.part ? p.part.at[1] * w.height - side / 2 : 0);
       return {
-        lay: p.lay, window: p.window, width: w.width, height: w.height, pxPerL: round(v.pxPerL), cx: p.cx, cy: p.cy, tileL: READ_L, mirrored: false, quality: 'high',
-        ...(p.part ? { planted: { x0, y0, x1: x0 + side, y1: y0 + side, shift_px: PART_SHIFT_TILES.map((t) => Math.round(t * READ_L * v.pxPerL)) } } : {}),
+        lay: p.lay, window: p.window, ...(p.view ? { view: p.view } : {}), width: w.width, height: w.height, pxPerL: round(v.pxPerL), cx: p.cx, cy: p.cy, tileL, mirrored: false, quality: 'high',
+        ...(p.part ? { planted: { x0, y0, x1: x0 + side, y1: y0 + side, shift_px: PART_SHIFT_TILES.map((t) => Math.round(t * tileL * v.pxPerL)) } } : {}),
         layers: LAYERS.map((l) => ({ ox: round(l.ox), oy: round(l.oy), alpha: l.alpha })),
-        parts: decals(p.cx, p.cy, v.widthL, v.heightL, keepShare('high'), tiles(p.cx, p.cy, v.widthL, v.heightL, [], READ_L)).map((q) => ({ frame: q.frame, x: round(q.x), y: round(q.y), sx: round(q.sx), sy: round(q.sy), rot: round(q.rot), alpha: q.alpha })),
+        parts: decals(p.cx, p.cy, v.widthL, v.heightL, keepShare('high'), tiles(p.cx, p.cy, v.widthL, v.heightL, [], tileL)).map((q) => ({ frame: q.frame, x: round(q.x), y: round(q.y), sx: round(q.sx), sy: round(q.sy), rot: round(q.rot), alpha: q.alpha })),
       };
     }),
   };
@@ -262,6 +297,128 @@ describe('packet 2 of the blind reading: the mended floor (the lead\'s order of 
         expect(Math.abs(lines[1]! - lines[0]! - PART_SIDE_TILES * r.tile_px), r.name).toBeLessThanOrEqual(1);
       }
       // the decals lie whole over the seam, as they would in the game: enough of every side shows the bare base
+      const bare = [...(r.bare_x ?? []), ...(r.bare_y ?? [])];
+      expect(bare, r.name).toHaveLength(4);
+      for (const share of bare) expect(share, r.name).toBeGreaterThanOrEqual(BARE_EACH);
+      expect(bare.reduce((a, b) => a + b, 0) / bare.length, r.name).toBeGreaterThanOrEqual(BARE_ALL);
+    }
+  });
+});
+
+
+describe('packet 3 of the blind reading: the floor as the game lays it today, on the iPad and the sideways phone (the lead\'s order of Dec 6, 2026, 8:30 AM MT)', () => {
+  const file = join(HERE, PACKET_3.layouts);
+  const keyFile = join(ROOT, 'assets-src', 'floor-la1', 'proof', PACKET_3.key);
+  type Part = { frame: string; x: number; y: number; sx: number; sy: number };
+  type Picture = { lay: string; window: string; view?: string; pxPerL: number; tileL: number; parts: Part[] };
+  const today = (): { pictures: Picture[] } => layouts(THIRD, TILE_L) as { pictures: Picture[] };
+
+  it(`${PACKET_3.layouts} is what the layout gives today, the base at the game's own side`, { timeout: READ_MS }, () => {
+    const text = JSON.stringify(today(), null, 1) + '\n';
+    if (process.env.FLOORS_WRITE) writeFileSync(file, text);
+    expect(existsSync(file), `${PACKET_3.layouts}: FLOORS_WRITE=1 npx vitest run tests/world/floors/reading.test.ts`).toBe(true);
+    expect(readFileSync(file, 'utf8')).toBe(text);
+  });
+
+  it('holds eight pictures in the two windows the order names: in each two in the whole view, one in the view a level starts in, one dummy; no two show the same ground', { timeout: READ_MS }, () => {
+    expect(THIRD).toHaveLength(8);
+    expect(new Set(THIRD.map((p) => p.window))).toEqual(new Set(['ipad', 'phoneSideways']));
+    for (const w of ['ipad', 'phoneSideways']) {
+      expect(THIRD.filter((p) => p.window === w && p.lay === 'plain' && p.view === undefined), w).toHaveLength(2);
+      expect(THIRD.filter((p) => p.window === w && p.lay === 'plain' && p.view === 'start'), w).toHaveLength(1);
+      expect(THIRD.filter((p) => p.window === w && p.lay === 'dummy' && p.view === undefined && p.part !== undefined), w).toHaveLength(1);
+    }
+    // the start's view is the whole view nearer by the data's own start, whatever it holds: the same window, fewer L
+    const start = settingNumber('field_zoom_start');
+    for (const p of THIRD) {
+      const w = windows[p.window]!, whole = visibleArea(w.width, w.height, rule), v = viewOf(p);
+      expect(v.pxPerL * (p.view === 'start' ? start : 1), `${p.cx},${p.cy}`).toBeCloseTo(whole.pxPerL, 9);
+      expect(v.widthL * v.pxPerL, `${p.cx},${p.cy}`).toBeCloseTo(w.width, 6);
+      expect(v.heightL * v.pxPerL, `${p.cx},${p.cy}`).toBeCloseTo(w.height, 6);
+    }
+    // no two pictures show the same ground: the boxes of what two show never meet (the decals lie by the place)
+    for (const [i, a] of THIRD.entries()) for (const b of THIRD.slice(i + 1)) {
+      const va = viewOf(a), vb = viewOf(b);
+      expect(Math.abs(a.cx - b.cx) > (va.widthL + vb.widthL) / 2 || Math.abs(a.cy - b.cy) > (va.heightL + vb.heightL) / 2, `${a.cx},${a.cy} and ${b.cx},${b.cy}`).toBe(true);
+    }
+    // nor a place of the two records, to a whole number of today's tiles
+    for (const a of THIRD) for (const b of PACKETS.flatMap((q) => [...q.pictures])) {
+      const off = (d: number): number => Math.abs(d / TILE_L - Math.round(d / TILE_L));
+      expect(off(a.cx - b.cx) > 0.01 || off(a.cy - b.cy) > 0.01, `${a.cx},${a.cy} and ${b.cx},${b.cy}`).toBe(true);
+    }
+  });
+
+  it('shows the lay of today: the base denser than it was read, the paving as lots of its groups\' pieces (a whole group only where a lot of the row is one), every decal at the sides it was painted', { timeout: READ_MS }, () => {
+    expect(TILE_L).toBeLessThan(READ_L);
+    let pieces = 0, wholes = 0, decalsSeen = 0;
+    for (const [i, picture] of today().pictures.entries()) {
+      expect(picture.tileL).toBe(TILE_L);
+      const v = viewOf(THIRD[i]!);
+      const lots = lotsIn(THIRD[i]!.cx, THIRD[i]!.cy, v.widthL, v.heightL, 'high');
+      for (const q of picture.parts) {
+        const name = q.frame.split('/')[1]!;
+        if (name === 'base') { expect([q.sx, q.sy]).toEqual([round(TILE_L), round(TILE_L)]); continue; }
+        // a whole group of the paving lies only where a lot of the row is its whole group (one lot a group)
+        if (/\/paving_[a-z]$/.test(q.frame)) {
+          const lot = lots.find((l) => round(l.x) === q.x && round(l.y) === q.y);
+          expect(lot, `${q.frame} at ${q.x},${q.y}`).toBeDefined();
+          expect(FRAMES.lots.row[lot!.lot]!.parts.map((part) => part.frame), q.frame).toEqual([name]);
+          wholes++;
+        } else if (q.frame.includes('/paving_')) pieces++;
+        const f = FRAMES.frames[name]!;
+        const [wL, hL] = [(f.box[2] - f.box[0]) / FRAMES.pxPerL, (f.box[3] - f.box[1]) / FRAMES.pxPerL];
+        // as painted, or smaller alike both ways (what lies under a lot is laid smaller as the lot is smaller than its group): never stretched
+        expect(Math.abs(q.sx), q.frame).toBeLessThanOrEqual(wL + 1e-5);
+        expect(Math.abs(q.sx) / wL, q.frame).toBeCloseTo(q.sy / hL, 4);
+        decalsSeen++;
+      }
+    }
+    expect(pieces).toBeGreaterThan(100);
+    expect(wholes).toBeLessThan(pieces / 10);
+    expect(decalsSeen).toBeGreaterThan(pieces);
+  });
+
+  it('the key was made from these layouts by the third seed, names eight shuffled pictures, says where every line lies, and its dummies\' seams are hard, well inside the window and mostly bare', { timeout: READ_MS }, () => {
+    expect(existsSync(keyFile), `${PACKET_3.key}: python3 assets-src/floor-la1/reading_packet.py --packet 3`).toBe(true);
+    const k = JSON.parse(readFileSync(keyFile, 'utf8')) as Key;
+    expect(k.packet).toBe(3);
+    expect(k.base_repeat).toBe(true);
+    expect(k.layouts_sha256).toBe(sha(file));
+    expect(k.seed).toBe(BUILD_SEED + PACKET_3.number - 1);
+    expect(k.pictures.map((r) => r.name)).toEqual(THIRD.map((_, i) => `${PACKET_3.names}${String(i + 1).padStart(2, '0')}.png`));
+    const want = THIRD.map((p) => `${p.lay} ${p.window} ${p.cx} ${p.cy}`);
+    const got = k.pictures.map((r) => `${r.lay} ${r.window} ${r.cx} ${r.cy}`);
+    expect([...got].sort()).toEqual([...want].sort());
+    expect(got).not.toEqual(want);
+    for (const r of k.pictures) {
+      expect([r.width, r.height], r.name).toEqual([windows[r.window]!.width, windows[r.window]!.height]);
+      expect(r.sha256, r.name).toMatch(/^[0-9a-f]{64}$/);
+      const place = THIRD.find((p) => p.cx === r.cx && p.cy === r.cy)!;
+      // a tile's side in the picture's own px: today's side at the place's view
+      expect(r.tile_px, r.name).toBe(Math.round(TILE_L * viewOf(place).pxPerL));
+      expect(r.lines_x_px.length + r.lines_y_px.length, r.name).toBeGreaterThan(0);
+      for (const [lines, most] of [[r.lines_x_px, r.width], [r.lines_y_px, r.height]] as const) {
+        for (const at of lines) { expect(at, r.name).toBeGreaterThan(0); expect(at, r.name).toBeLessThan(most); }
+        if (r.lay !== 'dummy') for (let i = 1; i < lines.length; i++) expect(Math.abs(lines[i]! - lines[i - 1]! - r.tile_px), r.name).toBeLessThanOrEqual(1);
+      }
+      expect([r.steps_x.length, r.steps_y.length], r.name).toEqual([r.lines_x_px.length, r.lines_y_px.length]);
+    }
+    // checked on the pictures' own pixels: across every planted seam the colour steps more than across any tile line of the floor
+    const steps = (lay: string): number[] => k.pictures.filter((r) => r.lay === lay).flatMap((r) => [...r.steps_x, ...r.steps_y]);
+    expect(steps('plain').length).toBeGreaterThan(0);
+    expect(Math.min(...steps('dummy'))).toBeGreaterThan(Math.max(...steps('plain')));
+    const dummies = k.pictures.filter((r) => r.lay === 'dummy');
+    expect(dummies).toHaveLength(2);
+    for (const r of dummies) {
+      expect([r.lines_x_px.length, r.lines_y_px.length], r.name).toEqual([2, 2]);
+      for (const [lines, most, own] of [[r.lines_x_px, r.width, r.floor_lines_x_px ?? []], [r.lines_y_px, r.height, r.floor_lines_y_px ?? []]] as const) {
+        for (const at of lines) {
+          expect(at, r.name).toBeGreaterThanOrEqual(FROM_EDGE * most);
+          expect(at, r.name).toBeLessThanOrEqual((1 - FROM_EDGE) * most);
+          for (const line of own) expect(Math.abs(at - line), `${r.name} ${at} ${line}`).toBeGreaterThan(2 * MARK_PX);
+        }
+        expect(Math.abs(lines[1]! - lines[0]! - PART_SIDE_TILES * r.tile_px), r.name).toBeLessThanOrEqual(1);
+      }
       const bare = [...(r.bare_x ?? []), ...(r.bare_y ?? [])];
       expect(bare, r.name).toHaveLength(4);
       for (const share of bare) expect(share, r.name).toBeGreaterThanOrEqual(BARE_EACH);
