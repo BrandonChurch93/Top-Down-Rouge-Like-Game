@@ -11,6 +11,10 @@
 // select, Enter, Start, Ride out) on a whole kit. At every frame the page paints a row is kept, as the
 // stand-in check keeps it (the page's own count, TALLY_SCRIPT of src/app/doorways/picture-memory.mjs; the
 // judging is tests/doorways/held-together.mjs, held by its own test).
+// Before the first press, in every window: when the Title stands on a fresh save, the first land's list has
+// been asked of the net no later than a rest after it (the lead's ruling of Dec 6, 2026, 6:58 AM MT: "the
+// land is asked as soon as the Title stands ... on a fresh save the land's files are asked no later than
+// the step after the Title is laid"; src/app/game.ts `kitHolds`, src/app/world.ts `warm`).
 // The proof holds when, in every window and for each ride:
 //   1. the pointer's press began the ride: its state stands and the rules took their first step;
 //   2. no painted frame from that press to the first step holds pictures of the menus and of a land together
@@ -63,6 +67,8 @@ const BOTH_SCRIPT = `(() => {
     };
   }
 })()`;
+// The first land's pack: its code in small letters (src/world/index.ts `packOf`).
+const FIRST_PACK = String(landCodes()[0]).toLowerCase();
 const only = process.argv.find((a) => a.startsWith('--window='))?.slice('--window='.length) ?? null;
 const rides = Number(process.argv.find((a) => a.startsWith('rides='))?.slice('rides='.length) ?? INTO.length);
 
@@ -91,7 +97,13 @@ try {
     page.on('pageerror', (e) => faults.push(String(e.message).slice(0, 200)));
     let riding = false;
     const late = [];
-    page.on('request', (r) => { if (riding && ofMenus(r.url())) late.push(r.url().split('/').pop()); });
+    /** The files of the first land's pack asked of the server so far, by their names. */
+    const ofLand = [];
+    page.on('request', (r) => {
+      if (riding && ofMenus(r.url())) late.push(r.url().split('/').pop());
+      const path = decodeURIComponent(new URL(r.url()).pathname);
+      if (path.includes(`/assets/${FIRST_PACK}/`)) ofLand.push(path.split('/').pop());
+    });
     await page.goto(`${site.url}?mode=live&window=${name}`);
     const up = await page.evaluate(({ own, land }) => {
       const P = (window.__pointerRide = { rows: [], faults: [] });
@@ -148,6 +160,11 @@ try {
       }
       return null;
     };
+
+    // The Title stands on a fresh save: a rest later the first land's list has been asked.
+    const titled = await until(() => { const g = window.game; return !!g && String(g.laid ? g.laid() : g.screen().id).startsWith('title/') && g.controls().some((b) => b.id === 'menu.title.ride' && b.enabled !== false); });
+    await page.waitForTimeout(REST_MS);
+    say(titled && ofLand.includes('pack.json'), `${name}: a rest after the Title stood the first land's list is asked of the net (assets/${FIRST_PACK}/: ${ofLand.length} files asked${ofLand.length ? `, ${ofLand.slice(0, 3).join(', ')}` : ''})`);
 
     for (let ride = 1; ride <= Math.min(rides, INTO.length); ride++) {
       const road = INTO[ride - 1];
