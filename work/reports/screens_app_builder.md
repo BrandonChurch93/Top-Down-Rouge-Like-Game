@@ -43,3 +43,299 @@ Free disk: 4.7 G of 25 G.
 
 NOT DONE / OWED BY OTHERS: the data's row for the half strength at rest; the Phase 3 look sample's rows (the lead's to write).
 
+## T50, ROW 1: THE REVIEW DOOR OPENS AT `field_zoom_review_start` (addendum 034; the lead's order of Dec 5, 7:49 PM MT and his word of 7:55 PM, "as you built it STANDS"). Written 8:41 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json MOVES ONLY AS THE DATA'S DV65 AND DV66 DO (agent/data-views 0b5f1a50, merged at 97eb571c under c0b922f1); no line of mine touches it. No layout, kit part or style moves: no sha owed to the sheets' painter.
+
+RED FIRST, said before the rest:
+- TWO FILES ARE RED ON THIS HEAD AND NOT BY A LINE OF MINE: tests/ui/ride-list.test.ts (4 tests) and tests/ui/words-made.test.ts (4 tests), every one at "is of this tree's data": the stored rides of replays/ (la1-1-all-seed-0, la1-1-death-revive, la1-1-death, la1-1-none-seed-0) say dataHash 1943601256872e5c... and this tree's data is 649de8013197f273... The data moved by DV65 and DV66 (addenda 033 and 034's row, the chase's prose value), which main bb9f84f1 does not hold; the stick round took 57c0bc2f, before that merge, so it is green there. MEASURED the other way round: the same two files passed on da22e0e2 (main's data; 237 files, 0 failed). replays/ is not mine: THE RIDES ARE RECORDED ANEW BY THE CAPTURE BUILDER WHEN THE DATA'S T50 CHILD LANDS, as the lead's word of 7:55 PM has it ("recorded anew when the data moves"). tests/ui/binders/results-line-row.test.ts, the third he named, is GREEN here.
+- MY OWN FAULT: the cure e1050f26 turned one test of mine red, tests/app/review-door.test.ts (3) "the first press of RIDE rides level 1 as without the word", and I had pushed it having run tests/app/review-zoom.test.ts alone. The narrow list found it. It asked addendum 032's rule 4 as it stood (none chosen) of a copy that now opens with a row chosen. cb81cb0e moves it to 034: with the row let go the ride is the plain game's whole (same start, same state, same bytes kept); with no row pressed the start is the plain start and the row, nothing else, and every entry the store keeps is the plain page's to the byte but the ride kept.
+
+THE LINE on agent/screens-t50 (never rebased, never forced), over agent/screens-t49-child c0b922f17e3b04559f0b00d811b6d44ffc212d15:
+1. cf44388fe1d3271dda593453307d72d8fd07666c: the merge of main bb9f84f150ca31cc1bc0f703a460adb27c46fc08.
+2. cb948a0bfd18ff011014f58aacf26f62a2695fb5: RED, tests/app/review-zoom.test.ts. MEASURED on cf44388f's src: 5 failed, 26 passed of 31.
+3. e1050f269056ed5e66370c5719427790434f8356: the cure, src/app/review-door.ts alone. 31 of 31.
+4. cb81cb0ec162a91b07dbb830da8fbb96615f7d1d: tests/app/review-door.test.ts (above).
+5. 245b6aa991c0e2a75a0c83a66dbfe737d94ddbf5: tests/app/page-check.mjs, the review case plays 034.
+6. this report.
+
+WHAT IT HOLDS (src/app/review-door.ts): `REVIEW_START = 'field_zoom_review_start'`; the door's `chosen` opens at that setting's value where it is a number, a row of the list (`fieldZoomChoices`) and a row a test has ridden (`fieldZoomRidden`); else it opens with none chosen, as before (034 rule 1). A press is as before (rule 2). The plain build holds none of it (rule 3: the page check's line of dist's scripts still passes). No word is added (rule 4).
+
+MEASURED ON 245b6aa9 (8:25 PM to 8:40 PM MT, each run alone, niced; nothing beside any but file writing and reads of under a second):
+- `npx tsc --noEmit`: 0. `npm run build`: 0. `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- `npx vitest run tests/ui tests/app` on 245b6aa9's src with review-door.test.ts as it stood at e1050f26: 238 files, 3 failed, 235 passed; 3,106 tests, 9 failed, 3,097 passed (the 8 of the stored rides and the 1 of mine above). After cb81cb0e, `npx vitest run tests/app/review-door.test.ts tests/app/review-zoom.test.ts`: 2 files, 57 passed of 57. The whole narrow list was NOT run again after cb81cb0e (one test file moved; src untouched since the run).
+- `node tests/app/page-check.mjs only=review` on the built page: 35 PASS, 0 FAIL, "page-check: all passed". The new line, in the four windows: "the copy opens with the row 0.75 chosen (addendum 034): its first ride carries it and its field stands at it with no row pressed, the plain page's carries none; that row pressed on a copy opened anew is let go, the Title stays, and RIDE's start carries none".
+- THE WHOLE PAGE CHECK joins the landing's proofs: MEASURED whole on c8f36946 (the stick round, 7:51 to 8:23 PM): 670 PASS, 0 FAIL. On THIS head only the review case was run; the whole check on this head is NOT run.
+NOT MEASURED: the whole npm test; the page check's new line against the src before the cure (its red is the unit test's, 2 above).
+Free disk: 4.9 G of 25 G.
+
+PICKS: none new. The door's pick 5 of addendum 032 stands as written there.
+
+A TIME I DID NOT READ: my mail to the data's builder about the stick's look said "7:56 PM (clock read)"; the clock was not read at that instant and read 7:53 PM just after. My fault; said here.
+
+NOT DONE, my rows in the lead's order (8:37 and 8:39 PM): ROW B the stick drawn (stills to the lead first); ROW A the mark that RIDE was taken (red first; "stands on the first frame after the press and never goes backward"); ROW C the chest's show wired when the cards builder's sha comes; the sideways card with ROW D (Knight's Lance's two-line name against its tags on the iPad); O1687; tests/ui/marker-foot.test.ts at the closer view; the two-line warning plate; the sideways Title's "Field view" line; the wallet's own line; the five CARRY lines of the chest moments when the second helper names them.
+
+## THE STICK CHASE AND THE FOUR ROWS OF CONTROLS (agent/screens-t49-child c0b922f1; the stick round took its 57c0bc2f). The report owed since 6:30 PM, laid here whole; written with the section above.
+
+src/data/MANIFEST.json: the stick's own shas (to f5ffc137, and the capture builder's 57c0bc2f over it) do NOT move it. The head moves it ONLY AS the data's DV65 and DV66 do (agent/data-views 0b5f1a50, merged), no line of mine. No layout, kit part or style moves: no sha owed to the sheets' painter.
+
+THE LINE, a plain line over trial/t49 06dea629de9dc0b458430ffc3a456b318d511d94 (never rebased, never forced):
+1. 619e17d33d7858033574379a22cecf91c648d96c: tests/app/page-check.mjs alone, the cherry-pick of 972cabe0 (the review case plays Restart from Pause; the lead's YES of 4:01 PM; it is NOT in the T49 trial head and rides here, by the lead's word of 5:35 PM).
+2. 00c0d54d2697301cae2f4ccae27c39775ec570ea: RED, tests/app/touch-chase.test.ts.
+3. 5df81580ede360f2fee583294adfb353787792a9: THE CHASE (first sha the lead may cut after). src/app/inputs/touch.ts, src/app/game.ts.
+4. 337e1f2aeaec8eaa24c03f62ac0b84d038655ec3: RED, tests/app/touch-rows.test.ts and the page check's case only=stick.
+5. a4bc1e8cef9a6104b9075150b04817d932394377: THE FOUR ROWS OF CONTROLS (second sha). src/app/inputs/touch.ts, src/app/open.ts, src/app/game.ts.
+6. f5ffc13736a291bd218fef4dc0671771752582cd: tests/app/page-check.mjs alone (my fault in the page case of 4, see below). THE WHOLE PAGE CHECK WAS MEASURED ON THIS SHA.
+7. 57c0bc2faf51198dbdcdafb72e30f531f86acf8f: the capture builder's own commit over 6 (READ by its message: the proof's finger moves the stick's own reach over its sensitivity, read at the page's door as it lands, and its point is not rounded to a whole pixel). THE STICK ROUND (trial/t49s c8f36946) TOOK THIS SHA: it holds the chase's number typed once as a marked stand-in, and NOT 8 and 9 below, which come with T50 on agent/screens-t50.
+8. 97eb571c1969b84235eadd1c546acdf1a8dbb53b: the merge of the data's DV66 (agent/data-views 0b5f1a50a41141398737c7489da72d489703569f, which holds DV65 de0833ad).
+9. c0b922f17e3b04559f0b00d811b6d44ffc212d15: the stand-in goes: CHASE_BEYOND_RADII = proseNumber('touch_stick_chase_beyond_radii'). src/app/inputs/touch.ts alone.
+10. this report.
+WHERE THE LEAD MAY CUT: after 3 (the chase alone, the stick reads the player's MODE), after 6 or 7 (both cures, the number typed once as a marked stand-in), or the head (no number typed).
+
+RED FIRST, MEASURED:
+- 00c0d54d on 06dea629's src, `npx vitest run tests/app/touch-chase.test.ts`: 9 failed, 2 passed of 11. (The two that pass are the drags of 1 and 2 radii asked of a stick that names no distance: they hold the old travel. The red tree asks drags of 1 and 2 radii, the cure's 1 to 4: the list of drags is reckoned from the cure's own distance. STATED so that the count of tests, 11 red and 13 green, does not surprise.) On 5df81580: 13 passed of 13.
+- 337e1f2a on 5df81580's src, `npx vitest run tests/app/touch-rows.test.ts`: 8 failed, 2 passed of 10 (the two of the mode, cured with the chase). On a4bc1e8c: 10 passed of 10.
+- 337e1f2a on the BUILT page of 5df81580, `node tests/app/page-check.mjs only=stick`: 2 FAIL. A WEAK RED, said plainly: it fails because the page has no door window.game.stick() to read the stick by, not by a wrong number.
+- MY FAULT in the page case of 337e1f2a: it pressed a `:more` control of every row, but the dead zone and the sensitivity are laid as sliders, for which the list lays none. On the built page of a4bc1e8c its first line FAILED on that ("laid": true, true, false, false) while the stick's own line passed. f5ffc137 taps each row by a finger on its control as laid (a stepper's next choice; a slider's groove three quarters along). On f5ffc137: 2 PASS.
+
+WHAT IT HOLDS:
+- THE CHASE (src/app/inputs/touch.ts `move`): in floating mode a finger farther from the stick's middle than the plan's distance draws the middle after it on the line between them, to that distance exactly, on the same move. Fixed, the middle does not move. `middle()` says where it stands. A new finger begins where it lands.
+- THE ROWS: the app's stick is `playerStick(read)` on the store's reader (src/app/game.ts): the placement is read as a finger lands, the dead zone and the sensitivity at each reading of the steer, the size at each `fit` (as the window is laid, and again as a finger lands, so a size set since counts). `window.game.stick()` (AppGame, mine) says the radius, the middle and the steer for the page check.
+
+MEASURED ON f5ffc137 (4:59 PM to 6:13 PM MT, each run alone, nothing of mine beside it but file writing and reads of under a second):
+- `npx tsc --noEmit`: 0. `npm run build`: 0.
+- `npx vitest run tests/app` (the narrow list): 69 files passed, 929 tests passed, 0 failed, 0 skipped; 2 min 6 s.
+- `node tests/app/page-check.mjs`, whole, the four windows: 670 PASS, 0 FAIL, "page-check: all passed", exit 0; 33 minutes (5:40 to 6:13 PM). The two of only=stick are among them; Restart from Pause PASS in the four windows; the touch rides of `devices` PASS ("the finger on the stick through a hand", "a finger that went down on a control never becomes the stick").
+- Before it, on 06dea629 + 619e17d3 (mailed 5:33 PM): 668 PASS, 0 FAIL, 33 minutes.
+MEASURED ON THE HEAD (after the merge of DV66 and the swap): on c0b922f1 (mailed 7:45 PM): `node tests/app/page-check.mjs` whole, alone: 670 PASS, 0 FAIL (wide 165, ipad 142, phoneUpright 150, phoneSideways 150, 63 of no window); tests/app/touch-chase.test.ts 13 of 13, tests/app/touch-rows.test.ts 10 of 10. tsc 0 was measured on the merge of main over it (cf44388f), not on c0b922f1 itself. The tests/ui list was NOT run on c0b922f1; see the section above for what it would have shown (the stored rides).
+NOT MEASURED: the whole npm test; hostcheck; the whole page check on the head (it was measured on f5ffc137: what came after is the capture builder's tool and test, the data's two commits and one line of src/app/inputs/touch.ts that reads the same number from the data).
+Free disk: 4.9 G of 25 G (read 8:40 PM).
+
+THE LEAD'S (4), THE FINGER'S TRAVEL THAT TURNS THE KNIGHT. MEASURED by a script (/tmp/chase/zz-chase-measure.test.ts, not committed; its numbers in out/work/chase/measure.json): the stick of 06dea629 (copied out of git) beside the child's, each at a radius of 1,000 units, the finger moved a unit a move; the drag to one side, then back until the lean to the other side is the facing's own flip (`facing_flip_deadzone` 0.15 of a full lean; the first steer to the other side comes 0.01 radius earlier, at the dead zone 0.14). At the data's start (sensitivity 1.0, dead zone 0.14):
+
+| drag, radii | before, radii | after, radii | medium (12.0 mm), mm | small (9.6 mm), mm | large (14.4 mm), mm |
+|---|---|---|---|---|---|
+| 1 | 1.15 | 1.15 | 13.80 -> 13.80 | 11.04 -> 11.04 | 16.56 -> 16.56 |
+| 2 | 2.15 | 1.50 | 25.80 -> 18.00 | 20.64 -> 14.40 | 30.96 -> 21.60 |
+| 3 | 3.15 | 1.50 | 37.80 -> 18.00 | 30.24 -> 14.40 | 45.36 -> 21.60 |
+| 4 | 4.15 | 1.50 | 49.80 -> 18.00 | 39.84 -> 14.40 | 59.76 -> 21.60 |
+- A PATH INSIDE THE DISTANCE: 200,001 reads of a spiral that stays inside 1.35 radii, the two sticks side by side: 200,001 the same, number for number; the child's middle stayed where the finger landed.
+- ON THE BUILT PAGE, a finger dragged 3 radii to the right and then 2 back (/tmp/chase/drive.mjs), upright phone and iPad alike: BEFORE the rules' last steer stays x 1000 and the knight faces right; AFTER it is x -650 and he faces left.
+- WHAT THE NUMBER DOES NOT CURE, said plainly: after the chase a reversal still costs 1.5 radii of travel, 18.0 mm at medium. That is the plan's 1.35 as written and not loosened. Whether 18 mm reads as responsive to Brandon is UNKNOWN. A shorter leash is a change of the plan's number, his word; so is the size of the stick (small: 14.4 mm).
+
+THE LEAD'S (3): NO LINE OF src DRAWS THE STICK (READ by a search of src: no base, no knob; the plan's look LR245 is a PROPOSAL, "drawn by code", and src/data/ui/screens_run.json says of it "has no picture yet"). So there is no drawn base to ease "softly", and no owner to mail. The sheet marks the finger, the place it landed and the stick's middle and radius BY SCRIPT and says so on its face.
+
+THE LEAD'S (5), FINGER PATHS: no stored ride holds a finger; they hold steer. tools/playproof.mjs drove a finger 2.35 radii from its landing on the upright phone and reckoned every offset from the landing: with the chase its steer would skew. The capture builder cured his own file (his word of 5:04 and 5:57 PM): 57c0bc2f, READ by its message only, not run by me. tests/app/page-check.mjs `devices` leans its finger from a quarter to three quarters of the width, past the distance, and reads only "right" and "none": MEASURED unchanged (PASS). tests/app/inputs, tap and store-seams drive a stick inside one radius: MEASURED green.
+
+THE SHEET FOR BRANDON (not committed; made by /tmp/chase/sheet.py, which PROVES the stills differ):
+- /tmp/chase/out/stick-chase-before-after--trial-t49-06dea629-phoneUpright.jpg (1,242,482 B) and ...-ipad.jpg (1,396,599 B); the proof beside them (...-proof.json). Stills by window.showcase.gamePng() at 100 percent, the lower part of the window; JPEG, because the PNG of the painted field weighed 6.9 MB, over the 3,000,000 B a proof may weigh.
+- MEASURED by the script: the stills before and after differ (upright phone 2,847,742 px, iPad 2,894,743 px); the knight's facing differs (right before, left after); the marked middles differ (upright phone 353.7 px -> 712.1 px across, iPad 614.4 -> 853.3). "Before" is the dist of 06dea629's src, "after" the dist of a4bc1e8c's.
+
+PICKS, each marked `PICK` or `STAND-IN` in the code:
+1. src/app/inputs/touch.ts `move`: the STEERING middle follows at once (the lead's lean); "softly" is left for a drawn base, and none is drawn. (BALANCE-feel.md l.270 gives no rate.)
+2. src/app/inputs/touch.ts `chaseRadii`: at a sensitivity under 0.85 / 1.35 (the row's lowest step, 0.6) the distance is the full gallop's travel, 0.85 / sensitivity radii (1.42 at 0.6), so that a far drag still reaches the full gallop; at every other step it is the plan's 1.35. (l.270 against l.273 and l.261.) QUESTION to the lead with this pick.
+3. The stand-in of 5df81580 to 57c0bc2f (the number typed once) is gone at the head.
+4. tests/app/page-check.mjs only=stick: the window is the first judged window that has touch (ipad); a slider is tapped three quarters along its groove.
+
+NOT DONE, and what I saw beside the work:
+- THE FIXED STICK'S PLACE IS NOT THE DATA'S. src/app/game.ts rests it at the middle of the stick's zone (on the iPad 1024, 1228.8 of 2048 x 1536). The data holds the plan's place (`touchStickPlace(family)`: 103 pt inside the bottom edge; left on the iPad and the sideways phone, middle on the upright phone). With the mode now live, a player who picks `fixed` gets a stick that is drawn nowhere and stands where the plan does not put it. Owed, red first, for T50; my pick: `touchStickPlace`.
+- The stick is not drawn (above). Until it is, `fixed` cannot be found by eye.
+- Addendum 034's row (the review door opens with `field_zoom_review_start` chosen): my pick is T50 as a child of its own with its own page check, begun as soon as this is handed in; it is not in this child.
+- Two mails of mine carried a time I had not read from the clock at that instant (to the capture builder "5:06 PM", to the data builder "5:09 PM"; the clock read 5:07 PM after both). My fault; every time since is read.
+
+## THE HAND'S CARD CURE (the lead's first-ten-minutes order of 6:56 PM MT, amended 7:07 PM MT), over trial/t49c c95ca204 = the tree of main bb9f84f1. Written 7:44 PM MT, Dec 5, 2026 (clock read before this line was written)
+
+src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves: no sha owed to the sheets' painter. Code and tests alone: src/ui/binders/level_up.ts and tests/app/card-share.test.ts, nothing else.
+
+THE HAND-IN: da22e0e27e002333f8effc8c7b16dbde010660dd, the head of agent/screens-hand-share, a plain line of seven commits over c95ca20446fd6522cb96f7d7aa1019deab13071d (no merge: main bb9f84f1's tree is c95ca204's by the lead's word; I did not compare the two trees).
+
+THE COMMITS, each cure behind its own failing test:
+- e3677fbaeda3c8871a4327a74976a603c1186d14 RED 1. tests/app/card-share.test.ts and the door it reads (`handFits`, `FIT_STEP` = one hundredth, in the binder; no rule changed). MEASURED: 7 failed, 7 passed of 14.
+- 98f107f762039c7049fd9baf141a1b332174e449 THE SEARCH. The share is found by halving between the last that failed and the first that held, to within one hundredth: the largest that holds; the step named is FIT_STEP, and the test holds that the lines one step larger do not hold and that no card whose lines hold at full size is set smaller. MEASURED: 14 of 14. Alone it made the upright phone WORSE (smallest 0.397 to 0.219: the still's middle card holds at no share from 1.00 down to 0.30), which is why it is not the cure by itself.
+- 5c5cf329289b486a1a7282ac56ed08a340962885 RED 2. The test judges "holds" with the foot rule risen. MEASURED: 5 failed, 9 passed of 14.
+- 32e8fcde6674215738fbd0c0c4104ff4b9c3419c THE RISE (the lead's YES of 7:07 PM MT; PICK marked in `bindCard`, game-plan/GAME-PLAN-text.md l.34; undo: `rise` stays 0). Before any line is set smaller the foot rule comes up into the room the body leaves empty, no higher than the body's own measured end and the file's own gap, only as far as the feet need; lines are set smaller only under a rule risen all the way. MEASURED: 14 of 14.
+- 55da85ed39769d88c4ef98c8a4a62da8aa720239 the test prints the first-three-hands line. 15 tests.
+- 655e44ef40438e1533f49ed5b8c948af25f794a8 RED 3, MY OWN FAULT in the rise, SEEN on the sideways phone's still at 7:28 PM MT: there the feet stand BESIDE the body, the rule has nowhere to rise to, yet a lone description gave up its box and moved to the card's top (SEEN: Blight Curse's two lines stood higher than the trial's, for nothing). MEASURED: 1 failed, 15 passed of 16.
+- da22e0e27e002333f8effc8c7b16dbde010660dd its cure: a lone description gives up room only where the rule lies under the body. MEASURED: 16 of 16.
+
+THE CAUSE, MEASURED (upright phone, the middle place, Blight Curse with the mount's line): the card's room is 121 pt (card 129, pad 8). The description kept the sample's 62 pt box though its words fill two lines; the rule stood at the sample's 103 pt; the mount's line, the partner's picture (13.5 pt, never set smaller) and the gaps end at 136.5 pt. The old loop made eight passes, ended at 0.438 and still did not hold. It was not "one share too small by a step": the room was spent on an empty box.
+
+MEASURED ON da22e0e27e002333f8effc8c7b16dbde010660dd (narrow checks only, as ordered; nothing of mine beside the run but file writing):
+- `npx tsc --noEmit`: 0.
+- `npx vitest run tests/ui tests/app`: 237 files passed, 0 failed; 3,091 tests passed, 0 failed, 0 skipped (619 s; out/work/chase/hand-narrow2.log).
+- `npm run build`: 0; 0 outside addresses that could be loaded.
+NOT RUN: the whole npm test, hostcheck, the page check (the order said narrow only; the rounds trial is its whole run).
+
+CARDS SET SMALLER AND THE SMALLEST SHARE, printed by the test (`card-share: ` lines), of 7,652 cards laid per window and Text size (every item, every rank, with and without the mount's line, with and without the partner's, in every place of every file of the hand). Before = the trial's binder behind the same door.
+
+| window, Text | before: set smaller (smallest) | after: set smaller (smallest) | the smallest after is |
+|---|---|---|---|
+| computer 100 | 1,605 (0.878) | 165 (0.954) | hand_standard place 1, knight_lance rank 3, mount's stage 2 |
+| computer 125 | 1,185 (0.878) | 150 (0.977) | the same |
+| computer 150 | 3,630 (0.733) | 750 (0.835) | hand_standard place 1, cinder_hatchets rank 5, mount's stage 2 |
+| iPad 100 | 90 (0.839) | 90 (0.839) | hand_standard place 1, knight_lance rank 3, mount's stage 1 |
+| iPad 125 | 3,630 (0.740) | 870 (0.845) | hand_standard place 1, cinder_hatchets rank 5, mount's stage 2 |
+| iPad 150 | 0 | 0 | |
+| upright phone 100 | 3,387 (0.397) | 582 (0.676) | hand_standard place 3, knight_lance rank 3, mount's stage 1 |
+| upright phone 125 | 42 (0.837) | 42 (0.837) | hand_standard place 1, knight_lance rank 3, mount's stage 1 |
+| upright phone 150 | 30 (0.873) | 30 (0.968) | hand_standard place 1, knight_lance rank 3, mount's stage 2 |
+| sideways phone 100 | 3,213 (0.585) | 3,213 (0.689) | hand_pick_hold place 2, rune_stones rank 1, mount's stage 3 |
+| sideways phone 125 | 0 | 0 | |
+| sideways phone 150 | 0 | 0 | |
+
+THE LEAD'S ONE LINE: on the upright phone at Text 100, of the 105 cards the rules can deal in the first three hands of a fresh save (an item, its rank, what its pick tells; I did not ask whether each is LEGAL in a given hand, so the count errs high), 53 were set smaller before and 15 are after, ALL in place 3 (the lowest card): relic_fletching, relic_trolls_heart, relic_gamblers_bones at ranks 1, 2 and 3 (0.993; rank 2 of fletching holds whole); blight_curse, iron_bulwark, rime_glaive, spiked_flail rank 3 with the mount's stage 2 (0.991); fireball rank 3 stage 2 (0.972); greatsword rank 3 stage 2 (0.803); knight_lance rank 3 stage 2 (0.676). No rank 1 weapon is set smaller in any place: the FIRST hand a player meets has no weapon's lines set smaller; a relic in place 3 stands at 0.993.
+
+UNDER THREE QUARTERS AFTER (the T50 row: arrival, pictures, padding, strip):
+- upright phone, Text 100: knight_lance rank 3 with the mount's line, place 3, 0.676.
+- sideways phone, Text 100: rune_stones rank 1 with the mount's stage 3, place 2 of hand_pick_hold, 0.689.
+Only the smallest of each window is known: the full list of cards under 0.75 is NOT computed.
+
+THE SIDEWAYS PHONE IS NOT CURED TONIGHT, said plainly. Its feet stand beside the body, so the rise does nothing there; the search alone lifted its smallest share from 0.585 to 0.689 and left its count at 3,213. MEASURED: the still of its first hand of the same ride (tick 603; Knight's Lance, Blight Curse, Troll's Heart) is BYTE FOR BYTE the trial's (`cmp`: equal). MEASURED by the door (`handFits`): its middle card, Blight Curse rank 1 with the mount's stage 1, stands at 0.716, its lowest at 0.867, its first whole; Knight's Lance the same by place. SEEN there: Blight Curse's description and feet are still smaller than its neighbours'. The cause READ in the binder: one share is laid on every line of a card, so a foot that is too wide for its column makes the description small too, though the description has room. That is a rule of its own (set smaller only the lines that do not hold) and is not built: my pick for T50, with the lead's four (arrival, pictures, padding, strip).
+
+THE STILLS (not committed; made by /tmp/hand/drive.mjs through `window.showcase.gamePng()` at 100 percent on the built pages, a fresh save, the page's own seed 20261202, Title, RIDE OUT, stepped until the hand's gate has passed):
+- upright phone: tick 473 (the prober's step 447 is the hand's arrival; the gate ends 26 steps on), the cards knight_lance rank 1, blight_curse rank 1, relic_trolls_heart rank 1. Sheet /tmp/hand/final/hand-first-before-after--main-bb9f84f1-tree-c95ca204-phoneUpright.jpg (1,655,931 B, 2394 x 2650; a JPEG because two whole stills as a PNG weigh more than 3,000,000 B), made by /tmp/hand/sheet.py which PROVES both stills are one hand and that they differ: MEASURED 33,761 px differ, rows 1358 to 1588, columns 432 to 1043 (the middle card alone); the after still of da22e0e2 is byte for byte that of 55da85ed (`cmp`: equal).
+- sideways phone: tick 603, the same three cards; before and after EQUAL byte for byte, so no sheet sets two states side by side: the one still is /tmp/hand/fin/before-phoneSideways.png; the script lays it twice in /tmp/hand/final/hand-first-before-after--main-bb9f84f1-tree-c95ca204-phoneSideways.jpg and its proof says 0 px differ.
+SEEN on the upright sheet: before, Blight Curse's description and both feet are tiny over an empty middle; after, the description stands on two lines at its neighbours' size, both feet at full size, the rule risen under the words.
+
+PICKS (1): src/ui/binders/level_up.ts, `bindCard`: the foot rule rises before a line is set smaller (GAME-PLAN-text.md l.34; the lead's YES of 7:07 PM MT).
+
+NOT DONE, NOT MEASURED:
+- The T50 question (which of arrival, pictures, padding, strip the build can do on the upright phone so that no card needs a smaller line at Text 100, with a count): NOT measured.
+- The sideways phone, as above.
+- The full list under three quarters.
+- The whole npm test, hostcheck, the page check on this sha.
+- The first-three-hands count takes every item at ranks 1 to 3, not only what a fresh save's first three hands can legally deal.
+
+Free space: 4.9G free of 25 G.
+
+## THE VIEW'S CHOICE ON THE REVIEW DOOR (addendum 032; the lead's ruling of Dec 5, 3:01 PM MT), over the field rule's 031e0cc6. Written 3:45 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json MOVES ONLY AS 031e0cc6's (no line of mine touches it). No layout, kit part or style moves by my lines: no sha owed to the sheets' painter.
+
+TWO SHAS, the lead takes one:
+- THE CHOICE ALONE over 031e0cc6304cf13cb5b1e1ded2713bc7dfb46b83: 5f6e0b33a9cbcf42019b24fce0fb2a767192f385 (the red 31cddc96af07916decea22012ea8bc83df10a4c6, then the cure). It holds no line of this report.
+- THE HAND-IN: the head of agent/screens-zoom, which is 5f6e0b33 and the held child ba34075ef3b300cb22b346191f12b416c31e4a54 (taken for T49) by the merge c9c3f91d7ffc2f5e5f31ab8d243ec69c04ec943e (a merge, no rebase, no force, no conflict, the trailer on it), then this report alone. WHY THE MERGE, SAID AS IT IS: the held child rewrote the top of this report, so a report written on 5f6e0b33 would have met it in a conflict at the cut; the merge brings nothing the lead has not already taken, and the tests below were run again on it.
+
+RED FIRST: 31cddc96a, tests/app/review-zoom.test.ts alone. MEASURED on 031e0cc6's src (`npx vitest run tests/app/review-zoom.test.ts`): 23 failed, 2 passed of 25. On the cure: 25 passed of 25.
+
+WHAT IT HOLDS (5f6e0b33; src/app/review-door.ts, src/app/core.ts, tests/app/page-check.mjs):
+- ONE choice on the door, under its line on the Title and on Main: the caption `Field view at a level start` and the rows of the data's list by the contract's `fieldZoomChoices(data)`, shown as hundredths: 67, 75, 83, 100 (today). No value is typed: the rows are the list's, `(today)` marks the row a start that carries none takes (`fieldZoomStart` of an empty start).
+- Rule 7: a row `fieldZoomRidden(data)` does not give is dim and takes no press. Today it gives all four (MEASURED in the built review pages: four rows, each enabled, in each of the four windows).
+- Rule 4: the door opens with none chosen and then no start carries one (MEASURED in the built pages: `'fieldZoomStart' in state.meta.start` is false on the plain page's ride and on the review page's). A row pressed is chosen; every start the core makes then carries it: `ride()` (first start, retry, next level, a level of Level Select) and the Restart of a ride ended or paused. 1.00 chosen is sent as 1.00. MEASURED in the built pages, each of the four windows: 67 pressed on the fresh Title, the Title stays, RIDE's start carries 0.67 and `state.view.zoom` is 0.67 at tick 0.
+- Rule 5: the choice is a field of the door's own object, in memory; the account's record is not touched (the test reads the account before and after). A ride given from outside (`startRun`: a replay, a stored ride) is not touched: it keeps what its start carried.
+- Rule 3: all of it lives in src/app/review-door.ts, which the page asks for only behind `VITE_REVIEW_COPY=1`. The page check's case `review` now also holds that no script of the plain dist holds the caption's name or the rows' control, and that the review dist holds both (MEASURED: 0 in dist/, both in review-door-*.js).
+- Rule 8: the words are constants of the door's file, no row of the plan's text.
+
+MEASURED ON 5f6e0b33 (the choice alone), 3:08 PM to 3:23 PM MT, alone as to runs (no test, build or browser of mine beside it; I read files and git objects):
+- `npx tsc --noEmit`: 0.
+- `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts tests/sim/contract tests/sim/rider/field-zoom-start.test.ts tests/sim/rider/field-zoom-ridden.test.ts tests/sim/integration/field-zoom-same.test.ts tests/sim/loop/field-zoom.test.ts tests/data/literal-reads.test.ts`: 525 files, 521 passed, 4 failed; 7,278 tests: 7,205 passed, 28 failed, 2 expected fail, 43 skipped; 899.71 s.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`: 0, `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- `node tests/app/page-check.mjs only=review stills`: exit 0, `page-check: all passed`, 27 PASS, 0 FAIL.
+
+MEASURED ON THE MERGE c9c3f91d (the hand-in's tree), 3:28 PM to 3:44 PM MT, alone as to runs: tsc 0; the same vitest line: 528 files, 524 passed, 4 failed; 7,356 tests: 7,283 passed, 28 failed, 2 expected fail, 43 skipped; 855.81 s; build 0 (built in 4.10 s); hostcheck PASS (the same last line); page check `only=review`: all passed, 27 PASS, 0 FAIL. Free space after: 2.6 G of 25 G.
+
+THE FOUR RED FILES ARE THE BASE'S, NOT THE CHOICE'S. MEASURED on 031e0cc6 itself (`npx vitest run` of the four files, 3:24 PM to 3:27 PM MT): 4 files failed, 28 tests failed, 20 passed; the list of the 28 failed tests is line for line the child's and the merge's (`diff` of the sorted FAIL lines: none).
+- tests/capture/players-ride.test.ts (19), tests/ui/ride-list.test.ts (4), tests/ui/words-made.test.ts (4): `ReplayDataSetError: This replay was made on the data set d9acfedf...; the data set here is 19436012...`. The data moved on the base (addenda 031 and 032: the settings of the field's view) and the stored rides under replays/ are not yet recorded anew on that line. The captures builder's, at the round that records the rides anew.
+- tests/ui/binders/results-line-row.test.ts (1): `at the Clear: expected null not to be null`: its ride played to the Clear does not end on the base's data. Not read further by me: UNKNOWN whose; it is red on 031e0cc6 without a line of mine.
+
+PICKS (5; each the reading easiest to undo, marked in src/app/review-door.ts's head, pick 5, and at the lines):
+1. The rows are words alone, of the kit's own text styles (small; chosen small_gold; not ridden small_dim), on no plate: no new form is drawn (kit/addenda/032 l.31).
+2. The choice is laid as one block under the door's line where that holds it, else in the first of the line's bands that does; where none holds it, it is not laid and the line stands without it (l.31).
+3. A Restart is a start and carries what the door says at that press, not what the ride before carried (l.27: "every level started in that copy carries it"; l.28 keeps a ride RESUMED as it was, and a resumed ride is not touched).
+4. `(today)` marks the row a start that carries none takes, read from the contract, so it moves with `field_zoom_start` (l.31).
+5. A chosen row pressed again is let go (back to none chosen), and the caption says which: `none chosen` or `67 chosen` (l.27: "The door opens with no value chosen").
+
+NOT DONE, said as it is:
+- WHERE THE CHOICE IS NOT LAID. MEASURED by the test's own log: of the Title's files it is laid in 58 and no band holds it in 38; of Main's it is laid in 87 and not in 105. On the fresh Title, the door's first screen, it stands at Text size 100 percent in all four windows; at 125 and 150 percent it does not stand on the two phones (wide and iPad: all sizes); on the phones' cannot-save Titles it does not stand. A reviewer on a phone at a larger Text size has the line and no choice.
+- No whole run (the lead's ruling: the trial's stands for it). My whole page check runs on the trial head when the lead names it.
+- The Restart from Pause is not played through the page in a test: the test asks `atStart` on a copied start and a ride begun by the core.
+- No still sheet of the choice was made for a mail; the page check's stills of it lie under out/work/screens/review--<window>--field-view.png on my machine (not committed). SEEN by me: wide and upright phone, the caption and four rows under the line, 67 in gold.
+
+NAMED TO ME FOR T50 while this ran, not started: the four display doors on LevelView (damage numbers, screen shake, brightness, blood: scene 7953e4b0, contract 0176a20f), the calls from Settings and at a ride's start and the one test in tests/app.
+
+## THE HELD CHILD ON MAIN c2535c66 (T48): THE WHOLE RUN AND THE PAGE CHECK. Written 2:58 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json MOVES ONLY AS MAIN's (the merge brings main's; no line of mine touches it). No layout, kit part or style moves by my lines: no sha owed to the sheets' painter.
+
+HOLDS: the held child 06f75aa19b01cb56d45dd713416a4e80cd192335 and main c2535c667522c30a533a7c697ab913909764f26d by the merge a77dc24d2e7b2c782d9a199d00b49ae89dac7130 (a merge, no rebase, no force; the trailer on it), then this report alone. One conflict, src/ui/compose.ts, the push of a shape: main's `line` and my `rect: laidIn` and `turn: turnBy` are both kept.
+
+THE WHOLE RUN, on a77dc24d, niced, one chain (npm test, npm run build, npm run hostcheck -- --no-build, node tests/app/page-check.mjs), 1:22:29 PM to 2:57:24 PM MT. ALONE AS TO RUNS: no test, no build and no browser of mine ran beside it. SAID AS IT IS: beside it I read files with git show, fetched twice, pushed once and wrote mails.
+- MEASURED `npm test`: exit 1. The plan's values and tsc passed (vitest ran after them). vitest: 1,377 files, 1,376 passed, 1 failed; 22,562 tests: 22,440 passed, 1 failed, 6 expected fail, 100 skipped, 15 todo; 3,669.44 s.
+- THE ONE RED FILE: tests/world/kit/ui_kit.portraits.test.ts (the kit's, new on main), 1 of its 6 tests: `ENOENT ... references/approved/MANIFEST.sha256`. My sparse clone did not hold that file (the standing rule: never all of references/). It is a fault of my clone, not of the tree: with that ONE file checked out (one line added to .git/info/sparse-checkout) MEASURED `npx vitest run tests/world/kit/ui_kit.portraits.test.ts` alone on the same tree: 1 file passed, 6 of 6 tests.
+- MEASURED `npm run build`: exit 0 (built in 4.25 s).
+- MEASURED `npm run hostcheck -- --no-build`: exit 0; its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- MEASURED the whole page check (`node tests/app/page-check.mjs`, every case): exit 0, `page-check: all passed`, 659 lines PASS, 0 FAIL, 2:24:05 PM to 2:57:24 PM MT.
+- MEASURED free space after it: 2.7 G of 25 G (`df -h /home/user`).
+
+PICK, named again (1): the loan's `Found` stays beside `Held` (src/ui/binders/level_up.ts `tagsOf`; game-plan/GAME-PLAN-text.md l.145).
+
+NOT DONE: the before and after crop was made on main 1fe21cdc and is not made anew on c2535c66. Not run: the whole run a second time with the one file in place (the one file was run alone).
+
+## THE HELD CHILD: A HELD CARD WEARS `Held` IN THE PLACE OF `New` (the lead's ruling of Dec 5, 12:46 PM MT; game-plan/GAME-PLAN-text.md l.145), over agent/screens-t49 64aff6bb. Written 1:14 PM MT, Dec 5 (clock read).
+
+src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves (the one src file is src/ui/binders/level_up.ts): no sha owed to the sheets' painter.
+
+HOLDS: 64aff6bb (taken for T49: the second child and the chest's marker on main 1fe21cdc), then two commits: the red f844b1cd2014d4c17d7f2ceda07bc6d705cd953a and the cure 03c536f79621675a64ce02e8709a9c3a2a7cb0ed, then this report. No merge of a newer main (none named).
+
+RED FIRST: f844b1cd2, tests/app/held-tag.test.ts. MEASURED on 64aff6bb's src: 13 failed of 13 (`npx vitest run tests/app/held-tag.test.ts`). The card picked by Hold in this hand is held through the app's own controls (`run.card.tool_hold`, then the card, one step); the card kept from the last hand is the rules' own (`itemCard`, held). A new weapon the door tells nothing more of wore `Weapon, New, Held`.
+
+THE CURE: 03c536f79.
+- src/ui/binders/level_up.ts `tagsOf`: on a held card the tag `New` is not worn, whatever room the card has. The rank words under the name still read `New` (`run.card.rank_new`; the binder's line of them is not touched and the test asks it).
+- tests/app/card-fit.test.ts: its row of a new held card is the kind and `Held` (it asked for `New` between them, the fault).
+- tests/app/hand-told.test.ts: `New` is not counted on a held card. Its last line asked that some card of its made builds would bear MORE than the count; since the cure none does (the door tells no stage and Evolve Ready of one pick in these builds), so that line is gone and the yield is asked of `tagsOf` itself in tests/app/held-tag.test.ts with a stage the door tells (5 tests more: 18 in the file).
+
+PICK (1, marked in src/ui/binders/level_up.ts `tagsOf`): the plan's row names `run.card.badge_new` alone, and l.142 (`Found`) says nothing of a held card: the loan's `Found` is NOT taken off a held card; it stays beside `Held` where the card has room and yields first where it has none. To undo: `held && fresh !== null` in the one line. UNKNOWN whether the rules can hold the loan at all (hand.ts l.179 pins it on the first hand; not followed further).
+
+MEASURED on the cure's tree (the working tree of 03c536f79, before the commit; nothing of src or tests changed after):
+- `npx tsc --noEmit`: 0 lines.
+- THE QUICK LIST (`npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`, niced, 12:56:22 to 1:12:28 PM): 418 files passed, 0 failed; 5,941 tests passed, 0 failed, 2 expected fail, 32 skipped; 965.11 s. Beside it on this machine: file reads, two mails and the writing of two scripts under /tmp; no page, no build, no other test.
+- `npm run build`: exit 0, "outside addresses in dist/: 0 that could be loaded". `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT MEASURED: the whole npm test and the page check on this sha (owed on T48's main with the rest of the T49 line). Free space 3.0 G of 25 G.
+
+THE CROP (attached to the mail, not committed; /tmp/held/crop.mjs proves, /tmp/held/crop.py lays out): the first hand of a first ride by the road in the four windows at Text size 100 percent, its new relic (Troll's Heart) held by the page's own controls after ONE Hold was lent to the state (a first ride begins with none), before (the build of 64aff6bb) and after, through `window.showcase.gamePng()`. MEASURED: 4 pairs proven different, the same hand in each pair, 8,539 / 15,072 / 24,502 / 24,550 points differ (wide, iPad, upright phone, sideways phone), each in one box over the held card. SEEN: before `Relic, New, Held`; after `Relic, Held`; the rank line reads `New` in both.
+
+NOT DONE: nothing of this child. The rows of the second child's NOT DONE stand as they were.
+
+## THE SECOND CHILD: THE HAND, THE HUD'S SLOT, THE FUSION'S STRIP AND THE ARMOURY READ THE RULES' OWN DOOR (the lead's ruling of Dec 5, 9:46 AM MT, "the binder works out NO rule"; O1576), WITH THE CHEST'S MARKER UNDER IT BY A MERGE: branch agent/screens-t49
+
+src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat be04b5f0 HEAD -- src/data/MANIFEST.json src/ui/layouts src/data/ui assets-src/ui-kit`: nothing). No layout, kit part or style moves: nothing for the sheets' painter. Written 12:43 PM MT, Dec 5 (clock read).
+
+HOLDS: main 1fe21cdc (T47) by a merge; the marker-foot child be04b5f0 (taken for T48), which holds the element child 14d5dfc0; the door agent/signs-a-door cc77c88c49087aa0c4d15bc4f9d2fea63492c9df by the merge d596aceb4; the second child's red c32a6404d8b9badb375d48ef6fef469f84caeabe and cure d5bdb7ba49df4cb03b7cfd214a98392a500604e4 (branch agent/screens-hand-told); the chest's marker e4700ed3b4cda3e3598a15f1242b975212f672ff (agent/screens-chest-marker, the entry under this one) by the merge 190c4b7e8, so that the two reports do not meet in a conflict; and one guard more of the chest's marker, the corners (below).
+
+IT HOLDS NO WHOLE RUN OF ITS OWN. The whole npm test is owed on T48's main once it lands (the lead, 12:32 PM).
+
+RED FIRST: c32a6404d, tests/app/hand-told.test.ts. MEASURED on the door's merge before the cure: 26 of 27 red. Made hands and a made HUD against src/sim/cards/told.ts and src/sim/chests/after.ts, four families at the three Text sizes: `Mutation` and the mount's line with the stage's name, `Evolve Ready`, neither, as the door says; never more tags than the binder's count; the ready frame and star of a ready slot and of no other; a fusion that is not ready leaves the strip as the build stands; the Armoury's material of every weapon is the element the rules hold.
+
+THE CURE: d5bdb7ba4.
+- THE HAND (src/ui/binders/level_up.ts): each card is bound with `cardTold(state, card)` of src/sim/cards/told.ts. `Mutation` where the door tells a stage, `Evolve Ready` where it tells ready; the mount's line "Your mount gains {stage}." (run.card.mutation_line) with the stage's name over the partner's line, in the file's own room between the feet. The binder counts nothing: no element, rank or partner is read to guess a stage or a ready state.
+- NEVER MORE THAN THREE TAGS (GAME-PLAN-text.md l.145; RULES.md l.60): `MOST_TAGS`, `tagsOf`.
+- THE HUD (src/ui/bind.ts): the ready frame and star of a weapon's slot are shown where `slotReady(state, item)` says so and hidden everywhere else; a ready slot the file drew no pair on takes copies of the file's own pair of another slot, moved by as much as the two slots stand apart (`layReady`). No new form.
+- THE FUSION'S STRIP (src/ui/binders/fusion.ts): `weaponsAfter` is the door's row (src/sim/chests/after.ts); the binder's own making of the change is gone.
+- THE ARMOURY (src/ui/binders/codex_armoury.ts): `materialKey` reads `factsOf(id).element`; the reading of the plan's table by the shown name is gone.
+- THE STAND-INS' LIST (src/app/game.ts): the sentence "On a card of the hand the mount's line is not shown" is taken off: it is shown now.
+
+evolve_fuse_choice.ts l.63 (`closesLine`) AND pause.ts l.99 STAY AS BUILT (READ): neither asks whether a thing is ready or which stage a pick shows; both read a slot's form as the state holds it. If the lead wants them behind a door too, it is a door of the chests' builder first (what a change closes).
+
+PICKS OF THE SECOND CHILD (2, marked):
+- `MOST_TAGS = 3` in src/ui/binders/level_up.ts: the plan's count (GAME-PLAN-text.md l.145) is in no table of the data; written once with the plan's line beside it.
+- `tagsOf`: over the count `New` (or `Found`) yields first, then `Mutation`; what the card is, `Evolve Ready` and `Held` never yield (RULES.md l.160, the proposal the plan has not ruled; l.60).
+QUESTION, with my pick: RULES.md l.60 says "`Held` stands in the place of `New`, always"; the build shows `New` and `Held` together (tests/app/card-fit.test.ts l.128) and so did T47. MY PICK: left as built; `New` yields only over the count. To undo: one line of `tagsOf`.
+
+THE CHEST'S MARKER AT A CORNER (the lead, 12:32 PM: "which way the plate turns at a corner and that the test holds it"): the plate is pinned on ONE of the corner's two sides (the side l.405's pin lands on) and points off that very side. MEASURED by the guard added here (tests/ui/chest-marker.test.ts, 16 cases, four corners in four windows, green from the start, no src moves): on the computer, the iPad and the sideways phone every corner pins on the left or right border and the plate points left (turn 180) or right (turn 0); on the upright phone every corner pins on the top or bottom border and the plate points up (turn 270) or down (turn 90). The sheet's corner crops show the same.
+
+MEASURED:
+- On d5bdb7ba alone (a chain of 11:52:09 AM to 12:09:25 PM; a throwaway test and a page's scan of mine ran beside its tail, said plainly): `npx tsc --noEmit` 0 lines; tests/ui and tests/app whole: 218 files, 2,548 passed, 0 failed, 522.71 s, exit 0; the rest of the quick list (tests/packs, tests/doorways, tests/capture, tests/world, engine-math, no-clock): 198 files, 3,342 passed, 2 expected fail, 32 skipped, 0 failed, 482.66 s, exit 0; build 0; hostcheck "PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- On the join 190c4b7e8 (the chest's marker merged under it; a page's stills of mine ran beside it for under a minute, said plainly): `npx tsc --noEmit` 0 lines; tests/ui and tests/app whole: 219 files, 2,566 passed, 0 failed, 525.67 s, exit 0; `npm run build` 0; hostcheck "PASS: no outside address, every loaded path relative and in the site, no size line failed." The chain 12:33:04 to 12:42:07 PM, 543 s. The rest of the quick list was NOT run again on the join.
+- On this sha: the guard and this report alone over the join, no src: `npx tsc --noEmit` 0 lines; tests/ui/chest-marker.test.ts 34 passed.
+- NOT MEASURED: the whole npm test and the page check on this sha.
+
+THE SHEET (attached to the mail, not committed; /tmp/second/sheet.mjs proves, /tmp/second/compose.py lays out): the first hand of a first ride by the road (Title, Ride, the ride's own steps to its first Level Up), four windows at Text size 100%, before (a build of the tree before the second child: be04b5f0) and after (a build of d5bdb7ba), and the card that tells a stage at the still's own points. PROVEN BY THE SCRIPT (the same hand in both; the stills' sha256 differ; the points that differ): wide 42,587 points in the box [295,411,875,393] of 1920x1080; iPad 66,613 in [122,603,1169,573] of 2048x1536; upright phone 106,427 in [291,677,697,912] of 1179x2556; sideways phone 112,168 in [406,180,1411,593] of 2556x1179. SEEN: the tag `Mutation` with its horseshoe and the line "Your mount gains Halo." (Knight's Lance) and "Your mount gains Blight Veins." (Blight Curse) over the partner's line.
+
+NOT DONE:
+- `run.hud.ready` READ OUT: no door of the page reads a word out; the frame and star are shown, the word is not drawn (GAME-PLAN-text.md l.113) and not yet said.
+- The Level up's build strip (`build strip slot N ready ...`): not bound by `slotReady` in this child.
+- THE MOUNT'S LINE IS NOT SHOWN where the place's file holds no partner's foot: the sideways phone at the two larger Text sizes (the pane, its own row, the next child) and the collapsed rows; the tag still says Mutation there.
+- On the phones a place the file composed for one foot sets its lines smaller to hold two instead of the row growing.
+- `cardTold` copies the build for every card at every bind: UNKNOWN cost on a phone, not measured.
+- The fusion strip's test on a READY build and the Armoury's test were green before the cure (guards, not reds).
+
