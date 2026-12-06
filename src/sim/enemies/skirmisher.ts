@@ -4,10 +4,12 @@
 // The LA8 Cantor's cardinal ray (l.603) and the land rules that hang on a Bolt's end (l.537, l.570, l.592)
 // are not built: a body whose card they are plays the plain card of its form.
 // A shot ends at the first wall and at a standing Sand Ridge (shotStops, openLen: l.246, l.257, l.268, l.564).
-// The pool's ring is "clipped against solid terrain" (l.266) by the contract's key of the walls (poolsFollow).
-// NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39);
-// "A boss boundary cancels both"
-// (l.269); "A regular reveal teaches one pool before mixing it" (l.272). The other two carriers of the
+// Of the pool: its ring is "clipped against solid terrain" (l.266) by the contract's key of the walls, and
+// "Recheck the safe route at that lock" (l.266) is the way out asked for the ring where the glob stopped
+// (poolsFollow); "A boss boundary cancels both" (l.269) is the warning's clearing (shotsCleared). "A regular
+// reveal teaches one pool before mixing it with other announced attacks" (l.272) is held of this hand's own
+// attacks alone: in a lesson the cap is one and a pool holds that place to its last live tick (heldByPools);
+// no rule of this hand holds another role's attack back. The other two carriers of the
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse) are landrule.ts's; the three share one cap.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard, firstHit, solidsOf, stopsShot } from '../contract/index';
