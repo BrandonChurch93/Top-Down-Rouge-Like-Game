@@ -2651,6 +2651,21 @@ try {
       const start = await p.begin();
       say(start.begun.riding === true && start.forms > 0 && start.table === 1,
         `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table (${start.table}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step (the files that are no layouts, [files, bytes] by kind: ${JSON.stringify(start.kinds)}): ${JSON.stringify(start.begun)}`);
+      // THE RIDE'S FIRST STEP IS TAKEN WITH THE NET THERE. At it the level after is fetched ahead (row (a), the
+      // lead's ruling of Dec 5, 2026, 9:10 PM MT: "ahead is called at the rides first step, not at the lands
+      // answer"), so those files are asked for after the press BY DESIGN; before the ruling they were asked for
+      // at the land's answer, before `begin` came back. The cut is made when they have come, and from it on the
+      // page asks nothing, as before. MEASURED red on 25ac052b, where the cut came before that step: "(1) from
+      // the cut on the page asks the site for nothing: 7 asks: assets/la1/la1-6.webp, [...]" in all four windows.
+      // NOT HELD HERE: a net that goes between the press and the first step.
+      p.phase('ahead');
+      await p.run(async () => { window.game.advance(1); await window.game.draw(); });
+      await p.page.waitForLoadState('networkidle');
+      const NOT_A_LAND = ['ui', 'common', 'items', 'pictures'];
+      const ofALand = (url) => packs.some((pack) => !NOT_A_LAND.includes(pack) && url.includes(`assets/${pack}/`));
+      const ahead = p.asks.filter((a) => a.phase === 'ahead');
+      say(ahead.every((a) => ofALand(a.url)) && p.faults.length === 0,
+        `${name}: net: at the ride's first step, the net there, the page asks for ${ahead.length} files, each of a land's pack (the level after, fetched ahead), and no other: ${JSON.stringify(ahead.filter((a) => !ofALand(a.url)).map((a) => a.url)).slice(0, 300)}`);
       p.phase('ride');
       const reached = await p.cut(true);
       say(reached === false, `${name}: net: the net is cut inside the ride (a file of the site asked by the page comes: ${JSON.stringify(reached)})`);
