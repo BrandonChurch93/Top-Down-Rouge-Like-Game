@@ -4,6 +4,39 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 31 HAND-IN: the crossing's warning row wears the filled train in threes (Dec 5, 2026, 7:26 PM MT)
+
+The lead, 5:23 PM MT, on my question: "(a) YES (it is the fit ruled 5:15 PM): the threes on a warning row whose mark
+is stampede in its tell; a bosss Stampede lane of kind hazard keeps way B; red first, behind your lever, a child for
+the T50 join."
+
+THE LINE: a child of e923bb1f (MARKS 28, taken for T50), two commits and this report, on the branch
+`agent/world-marks-crossing`. It does NOT hold the facing aid's dev tools (MARKS 29, 30: sheet revs on
+`agent/world-marks-dense`), so the red of tests/sim/cards/outside-rides for aid-lay.ts is not in it. Main c2535c66
+is in it by MARKS 28's merge; main had not moved at 6:22 PM MT (fetched).
+- ddf3b879 RED: tests/world/marks/chevron-crossing.test.ts before the painter. MEASURED 6:21 PM MT, the file alone:
+  10 failed, 10 passed of 20 (the two of the words; lane for lane the two of the plain train).
+- c407e65a THE PAINTER: numbers.ts `CHEVRON.crossing` ('stampede', the contract's word) and `CHEVRON.onCrossing`
+  (true: THE LEVER, PICK 69); paint.ts `wayAOf`: a row of kind `warning` with that mark, a lane in its tell, wears
+  what the plain word `CHEVRON.train` wears: the filled train in threes, stepped with Reduce Motion's bit. A row of
+  kind `hazard` with the word keeps way B's band; the strike is the whole footprint as before; a warning row that is
+  no lane wears none. The file alone after: 20 passed of 20.
+
+MEASURED on c407e65a, ALONE (nothing beside it on the machine), niced, 6:23 to 7:25 PM MT: whole `npm test`: 1,389
+files passed, 0 failed; 22,645 tests passed, 0 failed, 6 expected fail, 101 skipped, 15 todo (22,767); 3,753 s. tsc
+exit 0 (6:22 PM, the same tree before the commit). `npm run build` exit 0 (7:26 PM; dist 3,720 files). Disk 3.7 GB
+free.
+
+PICK 69 (numbers.ts, by `CHEVRON`): a lever of its own, `onCrossing`, not `filled`'s and no new word: the ruling says
+"behind your lever" and names none; to undo: false (the test holds the band at false).
+
+STATED, NOT MEASURED: the chevrons run from the row's first end (x, y) to its second (x2, y2): the scene must hand
+the crossing's row with the side the herd comes from first. No picture of the game was read: the test reads the
+parts laid. NOT RUN: a browser, the game's own crossing (T50 wires the row), a real phone.
+work/PICKS.md is not written anew here (the lead, 5:23 PM: from T50 on the trial writes it on the joined tree).
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 3,716 working minutes at 7:26 PM MT.
+
+
 ## MARKS 28 HAND-IN: the chevrons' reduced-motion step, the lever at filled in threes, work/PICKS.md (Dec 5, 2026, 5:17 PM MT)
 
 The lead, 4:02 PM MT, on MARKS 27: "(1) WAY (b), IN THREES WITH A GAP AS LONG AS A THREE: YES, the working pick ...
