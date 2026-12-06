@@ -6,6 +6,77 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T54: THE HINT OF THE FIRST DEFEAT (Dec 6, 2026, 1:51 PM MT)
+
+The lead's row of 12:56 PM MT ("THE FIRST DEFEAT HINT IS HIDDEN ALWAYS"), his rulings of 1:02 PM (carried into
+defeat_boss_ring under the plate of UPGRADES; the name in mixed case) and of 1:23 PM (the ring's three buttons
+laid as defeat_standard lays them, the list ending that much higher; the fact `RunFacts.firstBuy { firstDefeat,
+covers }` from `walletCovers(save)`, the line naming `covers[0]`). Branch `agent/screens-2-t54-first-buy-hint`,
+over f5f5cd5e, with the data builder's ed0c103e (`nameInSentence`, tests/data/first-buy-fills.ts) and my own
+424979d5 merged. Files of mine: `src/ui/binders/results.ts`, `tests/ui/binders/results-first-buy.test.ts`, this
+file. No carried layout, no line of flow.ts, compose.ts or src/app was written.
+
+RED d0c999f8 (3 failed, 4 passed), CURE 8ca31591; RED 217f0e59 (1 failed, 6 passed), CURE 465c1992.
+WHAT HOLDS. `firstBuyName(state, ui)`: the name the line says, or null. It is said where the ride ended in a
+defeat (not a Victory), the fact says first defeat, the level is the first of the data (`levels[0]`), the wave
+clock is at or after the level's first boss time (`ticksOf(bossTimesS(level)[0])`), and `covers[0]` is a kind of
+upgrade (`menu.upgrades.up_<id>`, said by `nameInSentence`: "Might") or an item (its shown name: "Knight's
+Lance"). In every other case the line is hidden as before. IN A RING (`lineOfTheForm`): the ring's files hold no
+line; where the line shows, the three buttons take the boxes and sizes of defeat_standard of the same shape and
+Text size, the form's line under UPGRADES, the group's foot where the ring's own buttons' foot stood; what stood
+over the buttons gives that much (a window, a bare ground, a row's box grows shorter; the block of the gold's sum
+moves up, a window over it ends on its top). A window made shorter rests on whole things (the plate of the sum
+and its note each one); where it cannot, it ends on the top of the highest thing its foot would cut. With the
+line not shown the ring's file is bound as it was (held by a test against the file bound without the cure's path).
+
+ANSWER, defeat_weapon_revealed: a first defeat on level 1 of land 1 cannot show it. STATED by the code: a weapon
+is revealed only where the level holds a loan (`loanAt`), and `loanAt` of the first level is null (MEASURED, the
+seventh test), so `ui.revealedNow` is never written there (src/app/core.ts, revealLoan; src/ui/flow.ts,
+runScreen). Not carried there.
+
+MEASURED on cada06f2 (the code; the commit over it holds this file only): `npx vitest run tests/ui/binders`: 90
+files passed; 735 passed, 5 expected fail, 2 skipped, 0 failed. tests/data first-buy-hint-fit, name-in-sentence,
+blank-fills and tests/app/defeat-art: 4 files, 10 passed. `npx tsc --noEmit`: exit 0. `node tools/plan-values.mjs
+--check`: exit 0. `npm run build`: exit 0. NOT RUN: the whole `npm test` (the lead's rule of the disk).
+
+PICKS (4). (1) The line names the FIRST thing the fact lists (LR58 and LR318 name none; the lead's pick of
+12:56 PM). (2) "At or after the first boss time" (SCREENS-run.md l.1358) is read on the wave clock,
+`state.clock.wave`, which reaches the boss time on the tick of the warning (src/sim/loop/sim.ts l.347 to 357).
+(3) The group's foot stays where the ring's own buttons' foot stood (the lead's yes of 1:23 PM says "the list
+ending that much higher"). (4) A window the line made shorter that cannot rest on a whole thing ends on the top
+of the thing its foot would cut: a bare band rather than a line cut (no line of the plan rules it).
+
+THE STILLS (scratch, mailed, not committed): a sheet a window of five stills of the built page (the build of
+cada06f2): the defeat outside a ring with the line hidden, naming Might, naming Knight's Lance; inside a ring
+before and after. The script PROVES each still with the line differs from its still without. STATED, not a
+player's ride: the fact `firstBuy` is set by the probe's hand (the apps builder's `walletCovers` is not on this
+head); outside a ring the wave clock is set by hand; the ride is ended by End the run, not by a death.
+
+MY LIST OF FAULTS (looked at on the four sheets).
+(a) CURED before this hand-in: on the upright phone inside a ring the list ended through "Already in your purse".
+    Now the plate of the sum stands whole and its note is under the fold (by a scroll).
+(b) Sideways phone, in a ring, after: the list over the buttons shows the sum and two gold lines only (Gold
+    kept, Gold lost); before, three lines and the sum.
+(c) Sideways phone, outside a ring: showing the line changes the page's whole form (the sum beside the list in
+    place of two boxes and lowered buttons: the rule of `sumOutside`, which lowers the buttons only where the
+    line is hidden). 21 percent of the still's pixels differ between hidden and shown. As composed; not moved.
+(d) LARGER TEXT SIZES IN A RING, held by the test only, NOT SHOT: the lists grow short. With the line shown the
+    window shows: computer T150 two gold lines (three before); iPad T125 two (three), iPad T150 one (two);
+    upright T125 the strip GOLD and one line (two), upright T150 the three stats and no GOLD strip (the strip
+    and one line before); sideways T125 and T150 ONLY the strip GOLD and the head "Damage by weapon", a window of
+    43 and 38.5 units (110 and 98.5 before). The last two are poor: a player sees two heads and no figure until
+    a scroll. MY PICK if it is to be cured: on the sideways phone at T125 and T150 the ring keeps its own
+    buttons and the line stands under its own UPGRADES plate, a row for a ruling.
+(e) In the probe's ride the gold was +117 to +126 (ended by hand at 5:03), under the cheapest rank: the true
+    fact would be empty there. Whether a death at the first boss time pays for a rank is BALANCE's and
+    `walletCovers`'s: UNKNOWN here.
+(f) Not this row, seen again: the knight's picture is a small cut strip at the panel's left on the computer, the
+    iPad and the sideways phone.
+(g) The line is the form's own: 14 px `small` on the phones (LR318 speaks of Noto Sans under 12 pt): as composed.
+
+NOT DONE: the type of the fact is a cast in results.ts (`RunUi & { firstBuy?: FirstBuy }`) until the apps
+builder's `RunFacts.firstBuy` is under this head; stills at T125 and T150; a still of a true first death.
+
 ### G2 LENT ROWS OF THE LEVEL UP MOMENT: the drop of the words, the flight, the detail on demand (Dec 6, 2026, 1:16 PM MT)
 
 The lead's order of 12:16 PM MT ("LENT TO YOU BY THE APPS BUILDER [...] Red first, each alone, one sha when all
