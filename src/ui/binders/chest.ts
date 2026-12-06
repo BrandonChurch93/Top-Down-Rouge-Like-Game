@@ -475,3 +475,8 @@ export const bind: Binder = (elements, { state, file }) => {
     if (dim === null) el.hidden = true; else el.text_key = dim;
   }
 };
+
+// THE SHOW (kit/addenda/030-the-chests-show.md): the names its test reads, before the binder is built (the red rev).
+export type ShowPart = 'lands' | 'lid' | 'rise' | 'lock' | 'peak' | 'calm';
+export interface ShowAt { locked: number; gold: number | null }
+export function showMoment(part: ShowPart, overlay: ChestOverlay): string { throw new Error(`The show's moment ${part} of a chest of ${overlay.count} is not built`); }
