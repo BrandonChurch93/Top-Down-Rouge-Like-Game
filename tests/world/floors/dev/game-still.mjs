@@ -143,6 +143,8 @@ const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS, sideWall, markAt,
   const s = show.gameState();
   return {
     end, goal, mark, nearest, hp: s.rider.hp, runEnd: s.run.end === null ? null : s.run.end.route, tick: s.clock.tick, step: s.run.gateTick, clockS: s.clock.tick / hz, enemies: s.enemies.length, overlay: s.run.overlay === null ? null : s.run.overlay.kind,
+    // The two timers of a hit (src/sim/rider/index.ts, ruling O13), so that a still can say whether its tick lies inside the safety of a hit.
+    safetyUntil: s.rider.safetyUntil ?? null, contactUntil: s.rider.contactUntil ?? null,
     rider: { x: s.rider.pos.x, y: s.rider.pos.y }, view: { x: s.view.x, y: s.view.y, w: s.view.w, h: s.view.h, zoom: s.view.zoom, hudTop: s.view.base.hudTop }, bounds: { ...s.field.bounds },
     gates: (s.field.solids ?? []).filter((q) => q.class === 'gate').map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y })),
     gems: s.field.gems.map((q) => ({ id: q.id, x: q.pos.x, y: q.pos.y, tier: q.tier })),

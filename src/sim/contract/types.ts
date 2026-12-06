@@ -719,6 +719,22 @@ export interface PartStand {
   since: Tick;
   /** On a lying part alone, once known: the tick it stands again. */
   until?: Tick;
+  /**
+   * On a lying part alone: the side it fell to, 1 to the right and -1 to the left on the state's ground (the
+   * two sides `facing` names). A SIGN OF ITS OWN, not the part's facing (the lead's ruling of Dec 6, 2026,
+   * 3:05 PM MT to the second boss roles' builder, whose proposal this key is: a part's `facing` stays what
+   * its maker lays it by, and the side it lies to is said here alone). The plan:
+   * game-plan/boss-cards/LA1-borderland-keep.md l.151, Never: "a toppled standard never falls on the rider".
+   * Which side keeps the plan's line is the maker's own rule: a reader lays the part to the side said and
+   * reads no rule from it.
+   * Written by the part's maker on the tick `how` becomes 'lie', with `since` that tick, and kept as it is
+   * as long as `how` is 'lie' (through its boss's run to it and the heave, to `until`). Absent on a part
+   * that stands or is held, and on a lying part whose maker names no side: a reader then shows it as it did
+   * before the key. Hashed where given (rule 5 of hash.ts: an absent key is not hashed, so a ride whose
+   * parts name no side hashes as before the key). partStandStrays(state) of state.ts holds the form: a side
+   * on a part that does not lie, or a side that is neither 1 nor -1, strays.
+   */
+  fall?: 1 | -1;
 }
 
 /** One body on the field. Kept in state.enemies in id order (ids rise in spawn order). */
@@ -837,6 +853,8 @@ export interface Enemy {
    * `how` is a word of PART_STANDS: 'planted', 'held' or 'lie'. `since` is the tick it came to stand so.
    * `until` stands on a lying part alone: the tick it stands again. Absent while its boss runs to it (the
    * tick is not known before the heave begins), given through the heave; a planted and a held part say none.
+   * `fall` stands on a lying part alone, where its maker names one: the side it fell to, a sign of its own
+   * (the sentence at PartStand.fall).
    * Absent on every body that is no part, and on a part whose maker says nothing (a reader then shows the
    * part as it did before the word). Written by the part's maker alone (the role or the hand that made the
    * part and writes its `facing`), on the tick the part comes to stand so, with `since` that tick; no other
@@ -984,8 +1002,11 @@ export type HazardShape = AnyShape | HoledShape;
  *    that joins such a cast's discs for a painter is not cut: a need, when a painter asks it.
  *  - 'fuse': the Great Barrel's Landing ring (ENEMIES-bosses.md l.409), a round mark whose tell a painter
  *    shows as three fuses burning down.
- * Nobody writes either word in this cut: each is written by its hazard's maker, in the maker's own rev,
- * and the hash moves with it there (a mark is state).
+ * Each is written by its hazard's maker, and the hash moves with it (a mark is state). Who writes a word
+ * is said in ONE form, a writer and not every writer, and read against the tree by
+ * tests/sim/contract/writers-named.test.ts (T53):
+ * WRITER of 'patch': `kind: 'patch'` in src/sim/enemies/skirmisher.ts, src/sim/enemies/landrule.ts.
+ * WRITER of 'fuse': `kind: 'fuse'` in src/sim/boss/bombardier.ts.
  * PICK (ENEMIES-bosses.md l.409 and the patches' cards name the looks and no list of them; R71 above leaves
  * "a danger word on it is not ruled here" for a hazard with an effect): both words stand in THIS list, at
  * its end, and a patch that slows (an effect) carries 'patch' all the same, the one word for the footprint
@@ -1004,7 +1025,8 @@ export type HazardShape = AnyShape | HoledShape;
  *    lead's ruling of 8:05 PM MT). The shape is a lane's and the strike is the whole footprint, as every
  *    lane's. A reader that asks a mark whether it is a lane takes 'chevrons' with 'lane'
  *    (src/scenes/level/footprint.ts, CUT_BEHIND): the scene's line, in the round the word rides.
- * Nobody writes it in this cut: each maker writes it in his own rev, and the hash moves with it there.
+ * Each maker writes it, and the hash moves with it.
+ * WRITER of 'chevrons': `'chevrons'` in src/sim/enemies/index.ts, src/sim/enemies/elites/play.ts, src/sim/boss/index.ts.
  * T52 (the lead's ruling of Dec 6, 2026, 3:15 AM MT on the swept cone and his word of 3:29 AM MT; the marks'
  * painter's lines of 3:24 and 3:48 AM MT, written as sent):
  *  - 'sweep' and 'sweep.against': a cone whose tell a bright edge crosses (game-plan/ENEMIES-lords.md l.64,
@@ -1021,8 +1043,9 @@ export type HazardShape = AnyShape | HoledShape;
  *    WorldItem.part). The second word is the first, a point and one word more: a painter splits it there.
  *    The two stand right behind 'cone', whose swept kind they are, and 'chevrons' stays the list's last word:
  *    no reader of src reads a word's place, and three tests read 'chevrons' at the end.
- * Nobody writes them in this cut: the maker writes them in his own rev (src/sim/boss/lords/cards.ts,
- * fanCard), and the hash moves with it there.
+ * The lords' builder writes them on the fans whose tell shows the edge (fanCard, `edge`: V1 and V5), and
+ * the hash of a ride that holds such a fan moves with them.
+ * WRITER of 'sweep' and 'sweep.against': `kind: sweepWordOf(` in src/sim/boss/lords/cards.ts.
  * T52, the teeth (the lead's row of Dec 6, 2026, 5:23 AM MT, ruled on the marks' painter's sheets, MARKS
  * 47b: "a lane hazard may say that teeth stand in it while its tell runs"; the painter's line of 5:24 AM
  * MT):
@@ -1046,8 +1069,9 @@ export type HazardShape = AnyShape | HoledShape;
  * and no field of its own on the mark. To undo: take the word out; its maker writes 'stampede' again.
  * Not ruled here, and no part of the word: the plan names teeth in two tells that are no lanes
  * (ENEMIES-lords.md l.231, a ring's "Foam teeth advance inward"; l.442, an arc's "FX6-8 teeth run inward").
- * Nobody writes it in this cut: the lords' builder writes it in his own rev (src/sim/boss/lords/vane.ts),
- * and the hash moves with it there.
+ * The lords' builder writes it on the Pike Wall's two rows, and the hash of a ride that holds one moves
+ * with it.
+ * WRITER of 'teeth': `'teeth'` in src/sim/boss/lords/vane.ts.
  * T52, the glyph (the mapper's row O1728; the elites' builder's finding of Dec 6, 2026, 2:39 AM MT: the
  * glyph and the snags both said 'patch' and were painted alike):
  *  - 'patch.cross': a patch laid as a crossed X (game-plan/ENEMIES-elites.md l.143, the Elder Briar Witch's
@@ -1062,10 +1086,68 @@ export type HazardShape = AnyShape | HoledShape;
  * PICK (ENEMIES-elites.md l.143 says the glyph is distinct and names no word for it): a word of this list,
  * in a patch's family, behind 'fuse' (so 'patch' and 'fuse' stand side by side as their test reads them and
  * 'chevrons' stays the last). To undo: take the word out; its maker writes 'patch' again.
- * Nobody writes it in this cut: its maker writes it in his own rev, after the painter and the scene read the
- * family, and the hash moves with it there.
+ * The elites' builder writes it as the glyph's card's own word (Patch.word), and the hash of a ride that
+ * holds the glyph moves with it.
+ * WRITER of 'patch.cross': `'patch.cross'` in src/sim/enemies/elites/cards.ts.
+ * T53 (kit/REQUESTS.md R198 and R199, the marks' painter's R-SWEEP-3 and R-SWEEP-4, ruled by the lead Dec 6,
+ * 2026, 7:53 AM MT and ordered 10:16 AM MT; and, by the same order, the word the lords' builder asked for a
+ * front travelling inside a kept mark, his LORD 59): five words of a mark that is KEPT WHOLE while what
+ * hurts moves inside it. For all five the MAKER writes mark.shape the WHOLE footprint as laid at the lock
+ * and mark.from the tell's tick; he does not move mark.shape, in the tell or in the strike, to the hazard's
+ * last tick, and what hurts on a live tick stays Hazard.shape, rewritten by him each live tick. In the tell
+ * Hazard.shape is not ruled (the whole footprint, or what he likes: nothing hurts). The picture's seam shows
+ * the whole mark in every phase and hands what hurts on beside it (src/contracts/world.ts, WorldItem.part).
+ *  - 'sweep.beam': a cone whose strike is a beam turning across it (game-plan/ENEMIES-lords.md, F1 Boreal
+ *    Sweep; the fault the lead took at 7:53 AM MT: the strike was a missile over bare ground and a player
+ *    could not see where it hurt). The mark carries mark.wide the beam's whole breadth in L, from the lock
+ *    (HazardMark.wide), so that a reader has it from the tell's first tick. On a live tick Hazard.shape is
+ *    the beam, the rules' own lane from the fan's point (R198: "what hurts stays the rules' lane"): a
+ *    capsule drawn in at both ends by half of mark.wide, so that its round ends reach neither behind the
+ *    fan's point nor past the fan's rOuter (x0, y0 half the breadth from the mark's x, y on the beam's
+ *    middle line; x1, y1 no farther from them than rOuter less half the breadth), its middle line
+ *    between the fan's two sides, its r half of mark.wide. The word says no turn: which way the beam
+ *    crosses is read from the state, tick by tick. THE PRINT IS WIDER THAN THE SHAPE (the lead's
+ *    principle of Dec 6, 2026, 11:54 AM MT: "what the tell prints covers every place the live beam
+ *    hurts"): mark.shape is the plan's cone as its card states it, from its point (rInner nought), and
+ *    the tell prints every place within half of mark.wide of it and no farther from its point than
+ *    rOuter (marks.ts, markPadOf and inBeamPrint), because the beam's middle line turns from side to
+ *    side of the cone and half of the beam hurts outside it.
+ *  - 'sweep.head' and 'sweep.against.head': a cone across which a narrow head turns (ENEMIES-lords.md, A6
+ *    Hung Chain), with the state's growing angle or against it, as 'sweep' and 'sweep.against' say it: the
+ *    words are those two, a point and one word more. On a live tick Hazard.shape is the head: a sector from
+ *    the fan's point between its two radii, anywhere inside the fan (x, y, rInner and rOuter the mark's, a
+ *    half angle over nought, neither side past a side of the fan).
+ *  - 'cone.front' and 'ring.front': a footprint that stays marked whole to its last live tick while the
+ *    front that hurts travels inside it (game-plan/ENEMIES-lords.md l.31, "Every card marks its exact
+ *    reachable danger"; before the words the told footprint left the scene's list at the strike's first
+ *    tick and the moving front alone was listed, MEASURED by the lords' builder on eight cards). The mark is
+ *    a sector ('cone.front') or a ring ('ring.front'). On a live tick Hazard.shape is the front: a shape of
+ *    the mark's own form about its x, y, its rInner under its rOuter and both inside the mark's; a fan's
+ *    front too of a half angle over nought, neither side past a side of the fan. So a band that moves in or
+ *    out, a wedge that crosses, and the whole footprint itself are fronts.
+ *  Each is its family's word, a point and more: a reader that knows the family alone (markFamilyOf of
+ *  marks.ts) shows the cone, the ring or the sweep it showed before, whole to the last live tick. What the
+ *  front of a word is, a reader asks markFrontOf of marks.ts ('band', 'head', 'beam'; null of every other
+ *  word) and compares no pointed word by name. The rule above is a function, frontStrays of marks.ts, asked
+ *  by the bed of every hazard of every ride. sweepTurnOf says a turn of 'sweep' and 'sweep.against' alone,
+ *  as before, and sweepStrays is asked of those two alone.
+ * PICK (R198 names `wide` on the picture's part "from the tell's first tick" and no place of the state the
+ * scene reads it from): HazardMark.wide, written by the maker with the mark. To undo: take the field out;
+ * the scene reads the breadth of the live capsule and the tell says none.
+ * PICK (the order names "the word for a front travelling inside a kept mark" and no word): two words, one
+ * in each family that has such a card today, and none for a lane (a lane's run is cut behind what hurts
+ * by the scene, 'chevrons'). No word is added for the dress of a tell (the plan's FX6-8 and FX6-5 on four of
+ * the eight cards): teeth in an arc are not ruled (see 'teeth'), and those cards say 'cone.front'. To undo:
+ * take the two words out; their maker writes 'cone' and 'ring' again.
+ * PICK (the place in the list): the sweep's three right behind 'sweep.against' and 'cone.front' behind
+ * them, the cone's kin together; 'ring.front' right behind 'ring'. No reader of src reads a word's place.
+ * WRITER of 'sweep.beam': `kind: 'sweep.beam'` in src/sim/boss/lords/sovereign.ts.
+ * WRITER of 'sweep.head': `kind: 'sweep.head'` in src/sim/boss/lords/monarch.ts.
+ * WRITER of 'sweep.against.head': none yet (`kind: 'sweep.against.head'`).
+ * WRITER of 'cone.front': `kind: 'cone.front'` in src/sim/boss/lords/baron.ts, src/sim/boss/lords/sovereign.ts, src/sim/boss/lords/monarch.ts, src/sim/boss/lords/queen.ts.
+ * WRITER of 'ring.front': `kind: 'ring.front'` in src/sim/boss/lords/monarch.ts.
  */
-export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
@@ -1113,6 +1195,20 @@ export interface HazardMark {
   shape: AnyShape;
   from: Tick;
   preview?: boolean;
+  /**
+   * T53 (kit/REQUESTS.md R198; DANGER_MARK_KINDS, 'sweep.beam'): on a mark that says 'sweep.beam' alone, the
+   * beam's whole breadth in L (twice the r of the capsule that hurts in the strike), over nought, written by
+   * the maker with the mark at the lock and not moved after. The scene hands it on from the tell's first
+   * tick (src/contracts/world.ts, WorldItem.part, `wide`). Absent on every other mark: frontStrays of
+   * marks.ts names a beam's mark without it and another word's mark with it.
+   * The fan that can hold a beam (the marks' painter's guard, his MARKS 68; the lead's row of Dec 6, 2026,
+   * 12:49 PM MT): the breadth is under the fan's rOuter (a beam is longer than it is broad), and the fan
+   * is narrower than a half turn (a half angle over nought and under a quarter turn) and begins at its
+   * point. Where one of the three fails the painter paints the cone as without the word, which would not
+   * cover the print, so frontStrays names such a mark from the tell's first tick: no card may carry the
+   * word there.
+   */
+  wide?: number;
 }
 
 /**
@@ -1192,6 +1288,23 @@ export type HazardEffect = (typeof HAZARD_EFFECTS)[number];
  */
 export const HAZARD_CLIPS = ['walls'] as const;
 export type HazardClip = (typeof HAZARD_CLIPS)[number];
+
+/**
+ * The words of a hazard that is seen to the end of its strike (Hazard.seen):
+ *  - 'hurting': its maker laid it to be seen to its end; its hit has not landed.
+ *  - 'spent': its hit landed, or its group's: it is seen and hurts no more.
+ */
+export const HAZARD_SEENS = ['hurting', 'spent'] as const;
+export type HazardSeen = (typeof HAZARD_SEENS)[number];
+
+/** One figure of a row a hazard lays (Hazard.figures): whose walk it wears, and where it stands. */
+export interface HazardFigure {
+  /** The catalogue's id of the enemy whose walk the figure wears (as Enemy.body), never a shown name. */
+  body: DataId;
+  /** Its ground point in the world, in L. */
+  x: number;
+  y: number;
+}
 
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
 export interface Hazard {
@@ -1321,6 +1434,84 @@ export interface Hazard {
    * the guard of the key is clipStrays there.
    */
   clip?: HazardClip;
+  /**
+   * The round after T53 (the lead's ruling of Dec 6, 2026, 12:29 PM MT, asked by the second boss roles'
+   * builder with the scene builder): a piece of the one drawn thing whose first piece has this id, laid
+   * first piece first. A maker that lays ONE thing of the picture as several hazards (a bent mark laid in
+   * straight pieces) writes on each piece the id of the piece it laid first, and lays them in the order
+   * they join, the first piece first; the list keeps that order (addHazard: the list stays in id order).
+   * Absent = as before: the hazard is a thing of its own. No reader of the rules reads it: every piece
+   * hurts, is told, is spent and ends as a hazard of its own (`group`, `again`, `clip` and `mark` say what
+   * they said). It is for the picture alone: the scene and the painters may draw the pieces as one thing.
+   * The ONE reading is thingOf and piecesOf of pieces.ts; the guard is pieceStrays there.
+   * THE JOINTS (the scene builder's ask of 1:00 PM MT, the lead's yes of 1:04 PM MT; the second boss
+   * roles' builder's word of 1:03 PM MT on his maker): where the pieces have two ends (a capsule, a box:
+   * pieceEndsOf of pieces.ts) the first end of each piece lies on the last end of the piece before it, to
+   * a rounding, while both are in their tell: the told thing is one unbroken middle line, and a length
+   * along it is a true length (piecePathOf of pieces.ts gives the raw list; the picture's seam carries
+   * the path, src/contracts/world.ts, WorldItem.boltPath). From the tick a piece is live its maker may
+   * write its shape anew each tick (the part flown on that tick), so a live piece is not asked.
+   * PICK (the lead's mail of Dec 6, 2026, 12:29 PM MT, "a piece of the one drawn thing whose first piece
+   * has this id, laid first piece first"; the plan is silent, game-plan/ENEMIES-lords.md l.31 asks only
+   * that a card marks its danger): the first piece may say its own id or say none, and reads the same;
+   * and the first piece may be over and out of the list before the rest, which name its id still, so a
+   * reader puts the pieces together by the number and never looks the first piece up. To undo: one
+   * clause more in pieceStrays.
+   */
+  pieceOf?: number;
+  /**
+   * THE FIGURES OF A ROW (the round after the round after T53; the lead's yes of Dec 6, 2026, 3:19 PM MT
+   * to the scene builder's muster row: "for each guard that shows, the data id of its look and its
+   * place"; the scene builder's key, with `body` for his `look`; the second boss roles' builder's yes of
+   * 3:23 PM MT). The plan, game-plan/ENEMIES-bosses.md: l.522, the Tell ("Six spectral guards form side
+   * by side in one straight row along the wall behind the Warlord"); l.524, the Strike ("where the
+   * round wall cuts the row short, those beyond the wall do not show" and "They are a formation effect,
+   * not helpers"); l.526 ("the spectral guards are the guards' own walk poses with a pale wash").
+   * On a hazard that lays a row of figures alone (today W4 Muster Line, each side's hazard its own
+   * guards): the figures that SHOW on this tick, in their order along the row from the aisle outward;
+   * those beyond the round wall are left out. Each says `body`, the catalogue's id of the enemy whose
+   * walk the figure wears (as Enemy.body, never a shown name), and `x`, `y`, its ground point in the
+   * world, in L. Given from the tick the tell begins to the hazard's end (the second boss roles'
+   * builder's pick: the row forms at the start wall in the tell, l.522), and written anew by its maker on
+   * each tick the row moves. A figure says no way: the march's way is the mark's own.
+   * Absent on every other hazard: a reader then draws the band alone, as before the key. No reader of
+   * the rules reads it: a figure hurts nothing and is no body, no helper and no count toward a cap; the
+   * hazard hurts by its shape as it did. It is for the picture alone: the scene lays each figure as a
+   * body of that look and washes it. Hashed where given (rule 5 of hash.ts: an absent key is not hashed),
+   * the list in the order it stands (rule 3: a figure has no id). The guard is figureStrays of
+   * figures.ts; the bed asks it of every ride.
+   * PICK (game-plan/ENEMIES-bosses.md l.524, "those beyond the wall do not show", names no row of
+   * which none shows): an empty list is let stand, no figure shows on this tick, and a reader draws the
+   * band alone as where the key is absent. To undo: one clause more in figureStrays.
+   */
+  figures?: HazardFigure[];
+  /**
+   * SEEN AND HURTING NO MORE (the lead's order of Dec 6, 2026, 3:30 PM MT on the lords builder's finding
+   * of 3:28 PM MT: the rider spends a `once` hazard at its landed hit and a spent hazard leaves the
+   * lists, so the fan of V1 Gate Sweep and the beam of F1 left the floor bare for the rest of their
+   * strike). The plan, game-plan/ENEMIES-lords.md: l.34 ("One damage event per card, even if more than
+   * one patch overlaps the rider or the rider re-enters"); l.389 ("sweeps the marked angle at steady
+   * pace; only the beam hurts"): the hit is one, and the strike goes on to its end before his eyes.
+   * A word of HAZARD_SEENS, on a `once` hazard alone:
+   *  - 'hurting': written by its maker when it lays the hazard: it is to be seen to the end of its
+   *    strike, whether its hit lands or not. Until the hit it is a hazard as any other.
+   *  - 'spent': written by the rider's rule, and by no other hand, in the place of the phase 'spent', on
+   *    the tick its hit lands or its group is spent (H2, `group`): it is seen and hurts no more. Its phase
+   *    stays what it was and goes on as its maker moves it; it keeps its id, its mark and its place in
+   *    the list; its maker goes on writing its shape; and it ends as it ended before the key, at `endAt`
+   *    or when its maker ends it. The word never goes back to 'hurting'.
+   * Who reads what: whoever asks whether a hazard can hurt (the rider's hurt, the spending of a group, a
+   * rider's way out, a bot) reads 'spent' as a hazard that is spent, by seenSpent of seen.ts, the ONE
+   * reading; the scene and the painters read it as ground that is live still, and may show that its
+   * hurt is spent. sweepStrays, frontStrays and every other guard go on being asked of it.
+   * Absent = as before: a `once` hazard is spent by its landed hit and leaves the lists at the clean-up.
+   * Hashed where given (rule 5 of hash.ts: an absent key is not hashed). The guard is seenStrays of
+   * seen.ts; the bed asks it of every ride.
+   * PICK (game-plan/ENEMIES-lords.md l.34 names the one damage event and nothing of the mark after
+   * it): the key says no tick of the hit; a painter that must know since when asks one key more. To
+   * undo: nothing of this key; a key beside it.
+   */
+  seen?: HazardSeen;
 }
 
 // ---------------------------------------------------------------------------------------------------

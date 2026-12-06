@@ -326,24 +326,54 @@
   "fall-2"
  ],
  "fallPlay": {
-  "horse": [
+  "rise": 0.2,
+  "hang": 0.46,
+  "down": 0.7,
+  "sway": 0.08,
+  "swayBeats": 2,
+  "dip": [
+   [
+    0.72,
+    0.82
+   ],
+   [
+    0.89,
+    0.95
+   ]
+  ],
+  "settle": 0.95,
+  "keys": [
    [
     0,
-    "rear-1"
+    "halt"
    ],
    [
     0.1,
-    "rear-2"
-   ],
-   [
-    0.6,
     "rear-1"
    ],
    [
-    0.72,
-    "halt"
+    0.76,
+    "rear-2"
    ]
   ],
+  "hoof": {
+   "halt-1": [
+    -0.4416,
+    0.0593
+   ],
+   "rear-1": [
+    -0.4716,
+    0.0682
+   ],
+   "rear-2": [
+    -0.4025,
+    0.0683
+   ]
+  },
+  "maneKeys": 16,
+  "tailKeys": 8,
+  "tailBeats": 5,
+  "tailSwing": 3,
   "fly": 0.3,
   "land": [
    -1.05,

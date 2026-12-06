@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
-import { bootList } from './pipeline/art/boot-list.mjs';
+import { bootList, scripts } from './pipeline/art/boot-list.mjs';
 import { runtimeView } from './src/core/config.mjs';
 import { loadConfig, printResult } from './tools/config-env.mjs';
 import { at } from './tools/lib.mjs';
@@ -64,6 +64,7 @@ export default defineConfig({
     sourcemap: false,
     modulePreload: { polyfill: false },
     chunkSizeWarningLimit: 2000,
+    rollupOptions: { output: scripts() },
   },
   server: { host: '127.0.0.1' },
   test: {
