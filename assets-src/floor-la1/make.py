@@ -258,6 +258,8 @@ def build():
             files[row['frame'] + '.png'] = png_bytes(piece); sizes[row['frame']] = [piece.width, piece.height]
     # The lots and their order (pieces.py): the windows' sizes in L with the whole field in view, from the same data as the sharpest window's.
     lot_row, lot_step, lot_weight = lots_of_pieces.order(lots_of_pieces.lots(parted), [[w['width'] / windows[n], w['height'] / windows[n]] for n, w in window_px.items()])
+    # Which lots are of one outline to the eye, at the four windows' px a L with the whole field in view (pieces.py, outlines).
+    lot_like, lot_outline = lots_of_pieces.outlines(lot_row, parted, sorted({windows[n] for n in window_px}))
     # The wear: five broad worn paths, each a box of the seventh take of the worn earth (one even field of
     # worn ground) at its own pixels, with an alpha written by ground.py and its colour by one gain a channel.
     tex = np.asarray(Image.open(orig('floor_earth_t7.png')).convert('RGB'))
@@ -292,10 +294,10 @@ def build():
         # the deck's quiet twins: the share of the large, the blur that parts the fine from it, the alpha of a piece's body, and what was read of each
         'quiet': {'share': QUIET, 'fine_px': QUIET_FINE_PX, 'suffix': QUIET_SUFFIX, 'body_alpha': QUIET_BODY, 'pieces': quiets},
         # the paving's lots (pieces.py): the picks, each group's pieces (their slabs, which touch), the lots in their row and the row's two steps a cell
-        'lots': {'pick': lots_of_pieces.PICK, 'cellL': lots_of_pieces.PICK['cell_l'], 'step': lot_step, 'again_weight': round(lot_weight, 6),
+        'lots': {'pick': lots_of_pieces.PICK, 'cellL': lots_of_pieces.PICK['cell_l'], 'step': lot_step, 'again_weight': round(lot_weight, 6), 'outline': lot_outline,
                  'groups': {g['group']: {'slabs': g['slabs'], 'touch': g['touch'], 'pieces': [{'frame': p['frame'], 'slabs': p['slabs'], 'paint_px': p['paint_px']} for p in g['pieces']]} for g in parted},
                  'row': [{'group': l['group'], 'pieces': l['pieces'], 'slabs': l['slabs'], 'paintL2': round(l['paint_l2'], 6), 'wL': round(l['wL'], 6), 'hL': round(l['hL'], 6),
-                          'parts': [{'frame': q['frame'], 'wL': round(q['wL'], 6), 'hL': round(q['hL'], 6), 'xL': round(q['xL'], 6), 'yL': round(q['yL'], 6)} for q in l['parts']]} for l in lot_row]},
+                          'like': lot_like[i], 'parts': [{'frame': q['frame'], 'wL': round(q['wL'], 6), 'hL': round(q['hL'], 6), 'xL': round(q['xL'], 6), 'yL': round(q['yL'], 6)} for q in l['parts']]} for i, l in enumerate(lot_row)]},
         'source_px_per_L': {'flowers': round(flowers_px_per_l, 3), 'stones of sheet 2': round(slab2_px_per_l, 3), 'paving of sheet 6': round(slab6_px_per_l, 3), 'wear (the worn ground at its own pixels)': round(px_per_l, 3)},
         # The base's two joins, for the test that reads the step across them (tests/world/floors/floor_pixels.py).
         'base_join': {'overlap_px': BASE_OVERLAP_PX, 'cols': join_cols, 'rows': join_rows},

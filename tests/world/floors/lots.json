@@ -5,6 +5,20 @@
   "twins": 0.25
  },
  "lots_in_the_row": 116,
+ "pairs_of_one_outline_in_the_row": [
+  [
+   12,
+   18
+  ],
+  [
+   22,
+   34
+  ],
+  [
+   26,
+   56
+  ]
+ ],
  "windows": {
   "wide": {
    "the_view_L": [
@@ -16,6 +30,11 @@
    "the_least_slabs_of_a_lot_laid": 4,
    "with_a_twin_of_all": 0,
    "the_worst_place_share_with_a_twin": 0,
+   "by_the_outline": {
+    "with_a_twin_of_all": 0.0175,
+    "the_worst_place_share_with_a_twin": 0.16,
+    "the_courtyard_about_its_middle_with_a_twin": 0
+   },
    "the_courtyard_about_its_middle": {
     "lots_wholly_in_view": 26,
     "with_a_twin": 0,
@@ -32,6 +51,11 @@
    "the_least_slabs_of_a_lot_laid": 4,
    "with_a_twin_of_all": 0,
    "the_worst_place_share_with_a_twin": 0,
+   "by_the_outline": {
+    "with_a_twin_of_all": 0.0144,
+    "the_worst_place_share_with_a_twin": 0.16,
+    "the_courtyard_about_its_middle_with_a_twin": 0
+   },
    "the_courtyard_about_its_middle": {
     "lots_wholly_in_view": 21,
     "with_a_twin": 0,
@@ -48,6 +72,11 @@
    "the_least_slabs_of_a_lot_laid": 4,
    "with_a_twin_of_all": 0,
    "the_worst_place_share_with_a_twin": 0,
+   "by_the_outline": {
+    "with_a_twin_of_all": 0.0121,
+    "the_worst_place_share_with_a_twin": 0.1481,
+    "the_courtyard_about_its_middle_with_a_twin": 0
+   },
    "the_courtyard_about_its_middle": {
     "lots_wholly_in_view": 26,
     "with_a_twin": 0,
@@ -64,6 +93,11 @@
    "the_least_slabs_of_a_lot_laid": 4,
    "with_a_twin_of_all": 0,
    "the_worst_place_share_with_a_twin": 0,
+   "by_the_outline": {
+    "with_a_twin_of_all": 0.019,
+    "the_worst_place_share_with_a_twin": 0.1875,
+    "the_courtyard_about_its_middle_with_a_twin": 0
+   },
    "the_courtyard_about_its_middle": {
     "lots_wholly_in_view": 27,
     "with_a_twin": 0,
