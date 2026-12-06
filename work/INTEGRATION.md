@@ -1309,3 +1309,20 @@ One shape for the four: called once before the first picture and again at each c
 MEASURED at `5039b984` (4:30 PM MT): `tsc --noEmit` exit 0; the four `level-scene-*` files of `tests/sim/integration/`, 12 tests passed. Red first: the type's lines absent, `tsc` with 8 errors (damage numbers) and with 22 (the three).
 
 STATED, not measured here: that the scene says the four (`agent/scene-t50`), that the app calls them with the stored setting (the apps builder's), and the ONE test of the three of us that sets each in Settings and reads it on the field (the lead's word of 3:17 PM MT): NOT BUILT at this line. `WorldItem.from` and `flown` (the effects painter's ask of 3:14 PM MT) stood already; nothing was added for them.
+
+
+## T50 over the main of T49: the guard's end and five rows more (`agent/contract-t50`; Dec 5, 2026, 9:15 PM MT)
+
+Main `bb9f84f150ca31cc1bc0f703a460adb27c46fc08` (T49 landed 7:31 PM MT) is merged in once (`18e4788a`). `src/data/MANIFEST.json` is not moved by a commit of mine.
+
+THE GUARD'S END (the lead's yes of 3:01 PM MT). `fieldZoomStart` reads `data.number('field_zoom_start')` and `fieldZoomChoices` the list `field_zoom_start_choices` plain: a data set that lacks either is refused where it is read. The tests' stand-ins are the data's own rows now (`tests/sim/contract/field-zoom-data.ts`). ONE TEST WENT WITH THE GUARD (the lead's ruling of 3:17 PM MT): the ride on a data set without the setting, of `tests/sim/integration/field-zoom-same.test.ts`. Once a data set without the setting is refused at the start its premise cannot be ridden, and what it held is held from then on by the stored rides played to their checkpoints. The commit that removes it says so (`253fed64`).
+
+FIVE ROWS MORE, each red first:
+
+- `chevrons`, the last word of `DANGER_MARK_KINDS` (`src/sim/contract/types.ts`; the lead's row of 5:15 PM MT, his yes of 8:05 PM MT; the marks' painter's line of 7:58 PM MT): a lane whose tell is the plan's way A. Written by its maker in his own rev (the enemies', the elites', the boss builder's rows from the lead), on no hazard here. `tests/sim/contract/mark-chevrons.test.ts` (5). The marks' painter's `tests/world/marks/footprints.test.ts` l.24 is red at tsc until his row `chevrons: true` stands: the hand-in stands on his sha that holds it. The scene owes `CUT_BEHIND` (`src/scenes/level/footprint.ts`) the word in the same round.
+- `LevelScene.setMountHealthBar?(on: boolean | null)` (`src/contracts/level-scene.ts`; the scene's words of 4:43 PM MT, the lead's ruling of 4:23 PM MT): `game-plan/GAME-PLAN-settings.md` l.32, `show_mount_health_bar`. `tests/sim/integration/level-scene-mount-bar.test.ts` (3). It is the fifth word of the player's settings on the scene.
+- `WorldItem.pose?` and `poseSince?` (`src/contracts/world.ts`, lent by the lead's row of 6:57 PM MT; the scene's ask of 7:08 PM MT): where a living body of the form `boss` is, in its owner's word, and since which tick. `pose` is a string as `state` is (the seam imports no type of the rules); the rules' `EnemyPose` fits it, held by tsc.
+- `WorldItem.state` on a dead body: the word `aloft` (the lead's row of 6:00 PM MT; the scene's ask of 6:06 PM MT). The sentence alone moved. Both in `tests/sim/contract/world-boss-pose.test.ts` (4).
+- `BossFight.entryMarks` goes in the step of the tick `endAt` (the boss roles' builder's question of 8:30 PM MT): the sentence, `entryMarksStray(fight, tick?)` and the bed's row. A PICK of the contract: the plan names no tick (`game-plan/ENEMIES-bosses.md` l.490, l.628).
+
+NOT BUILT at this line: the ONE test that sets each of the five in Settings and reads it on the field (mine by the lead's ruling of 4:32 PM MT, at the join where the scene's and the app's code stand in one tree); the bed's row for the zoom's rate; the nine rows of the lead's rule of 7:56 PM MT (every test at `field_zoom_start` 0.75 and at 1.00).
