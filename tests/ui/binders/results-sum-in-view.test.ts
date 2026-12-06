@@ -34,11 +34,11 @@ const HELD_S = TEN * TEN * TEN;
 const HAIR = 1e-3;
 const PIXEL = 1;
 /**
- * NOT BUILT, held here by name so that the day one is built the test says so: the two files whose list holds the
- * three stats and the things won over its two boxes (the sideways phone at the largest Text size with a weapon
- * revealed, of Victory and of Defeat): no room is left in the window for the sum to stand outside what scrolls.
+ * No file is left out: the two that were (the sideways phone at the largest Text size with a weapon revealed, of
+ * Victory and of Defeat, whose list holds the three stats and the things won over its two boxes) stand with the
+ * sum beside the list and the things won inside the list (the lead's word of Dec 6, 2026, 10:44 AM MT, question 2).
  */
-const NOT_BUILT = ['victory victory_weapon_revealed sideways_phone_t150', 'defeat defeat_weapon_revealed sideways_phone_t150'];
+const NOT_BUILT: string[] = [];
 
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
   const core = makeCore(WINDOW_NAMES[0]!);
