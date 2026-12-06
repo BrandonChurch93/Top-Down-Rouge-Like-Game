@@ -190,28 +190,28 @@
    693
   ],
   "p1-v1-tell-1": [
-   1035,
-   550,
-   1109,
-   646
+   1032,
+   605,
+   1099,
+   691
   ],
   "p1-v1-tell-2": [
-   1011,
-   585,
-   1095,
-   680
+   1010,
+   636,
+   1086,
+   722
   ],
   "p1-v1-tell-3": [
-   1041,
-   512,
-   1130,
-   598
+   1039,
+   560,
+   1120,
+   639
   ],
   "p1-v1-tell-4": [
-   1027,
-   616,
-   1113,
-   715
+   1024,
+   664,
+   1102,
+   753
   ],
   "p1-v1-strike-1": [
    1024,
@@ -718,5 +718,40 @@
    "p2-v6-tell-2",
    "p2-v6-strike-1"
   ]
+ },
+ "cure1": {
+  "say": "The four keys of Phase I's sweep tell are cut smaller by cut-keys.py (keys.json, `headOver`, the lead's ruling of Dec 5, 2026, 5:05 PM MT). Their boxes here are the boxes as my eye read them on the keys before the cut, CARRIED by code into the smaller key: a point keeps its place counted from the left of the key's box and from the foot's line (keys/index.json before and after), times the key's factor after over its factor before; rounded to whole px. No eye read them anew and no fit was run anew; a carried box is a rounding (half a px a side) coarser than a read one. The boxes before the cut stand in the hand-in 696a8146.",
+  "keys": [
+   "p1-v1-tell-1",
+   "p1-v1-tell-2",
+   "p1-v1-tell-3",
+   "p1-v1-tell-4"
+  ],
+  "before": {
+   "p1-v1-tell-1": [
+    1035,
+    550,
+    1109,
+    646
+   ],
+   "p1-v1-tell-2": [
+    1011,
+    585,
+    1095,
+    680
+   ],
+   "p1-v1-tell-3": [
+    1041,
+    512,
+    1130,
+    598
+   ],
+   "p1-v1-tell-4": [
+    1027,
+    616,
+    1113,
+    715
+   ]
+  }
  }
 }

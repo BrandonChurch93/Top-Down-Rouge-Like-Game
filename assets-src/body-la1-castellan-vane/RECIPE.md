@@ -4,6 +4,8 @@ Kept by knight_painter (Q4), by the lead's order of Dec 5, 2026, 3:44 AM MT (O11
 
 Every picture of `original/` but `approved-EN6.png` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
+STATE (Dec 5, 2026, 5:52 PM MT): PHASE I'S SWEEP TELL CUT SMALLER BY CODE, no take (the lead's YES of 5:05 PM MT; `Phase I's sweep tell CUT smaller by code` below): `p1-v1-tell-1` to `-4` are cut by two rows more of `keys.json`, `headOver` (1.111 and 1.088), each with its edge and its flash made anew; the 89 other keys, edges and flashes are byte for byte KNIGHT T50a 696a8146's, `part.json` and `marks.json` unmoved; four boxes of `heads.json` carried by code. 51 takes made, 37 kept, none new. What stood before:
+
 STATE (Dec 5, 2026, 1:49 PM MT): THE HEADS OF PHASE II'S THREE KEYS RETAKEN (the lead's word of 1:04 PM MT; `Phase II's three heads` below): 51 takes made (37 kept, 14 thrown away or no key any more); `p2-v2-tell-1` is cut from `t2_p2heads.png`, `p2-v6-tell-2` from `t1_p2heads.png`, `p2-v6-strike-1` from `t3_p2heads.png`, each with its edge and its flash; no other key, edge or flash moved by a byte and `part.json` moved in the `from` of those keys' six frames alone. What stood before:
 
 STATE (Dec 5, 2026, 1:16 PM MT): THE GATE THRUST'S OPEN RECOVERY RETAKEN FOR ITS HEAD (the lead's word of 1:04 PM MT; `The thrust's open recovery, its head retaken` below): 48 takes made (34 kept, 14 thrown away or no key any more); `p3-v2-recopen-1` is cut from `t3_p3recopenhead.png`, with its edge and its flash; no other key, edge or flash moved by a byte and `part.json` moved in the `from` of that key's two frames alone. What stood before:
@@ -164,6 +166,78 @@ STATE (Dec 5, 2026, 8:52 AM MT): THE PART AS THE LEAD RULED IT (Dec 5, 2026, 8:1
 - WHAT A FRESH EYE WOULD FAULT (my eye on the sheet at full size; STATED). FLICKER OR POP, NOT THIS CURE'S AND OLDER THAN IT, seen on this sheet for the first time because it sets the banner's clip in a row: THE HALBERD CHANGES SIDES from cell to cell: on our right in tell 1, on our left in tell 2, on our right in tells 3 and 4, on our left in the strike, the banner swapping with it. Two takes of the morning painted him the two ways (`t1_p2banner.png`: tell 2 and the strike; `t1_p2bannertell.png`: tells 1, 3 and 4); these retakes kept each body as it was. THE CURE, not made (it needs the lead's word: the takes past 25 are allowed for the heads alone): tell 2 and the strike asked anew with tell 4 passed in beside them, the halberd on our right. FLICKER OR POP: the banner's tell 2 is inside the bound but the smallest head of its clip, 20.8 px between tell 1 at 22.0 and tell 3 at 22.8; the strike 21.1 after tell 4 at 22.5. DOES NOT MATCH THE APPROVED PICTURE: the three bodies are painted anew, close but not stroke for stroke; the thrust's tell 1 lost the rust flecks its helm had and wears the walk's cleaner helm; the black tuft of tell 2 came fuller. BLURRY WHERE IT SHOULD BE SHARP: at 300 percent the three faces read as sharp as the walk's; none came softer.
 - THE HEAD STRIP was made again after the cut (`proof/head-strip.json`): Phase II's middle is 22.5 px broad over 24 counted keys (it was 22.7). The strip calls a key off when its breadth OR its height stands a tenth from the phase's middle: tell 1 is off the list; tell 2 and the strike are within a tenth in breadth (20.8 and 21.1 against 22.5) and still listed for their HEIGHT, as the banner's tells 3 and 4 are (heads thrown back). NOT DONE, and not of the seven keys ruled: the strip still lists `p2-v2-tell-3` (24.3 px broad), `p2-v2-recopen-1`, `p2-v3-tell-1`, `p2-v3-strike-1` (24.9), `p2-v3-rec-2` (25.4) in Phase II, `p3-v2-rec-1` in Phase III and Phase I's six.
 
+## Phase I's sweep tell CUT smaller by code, no take (the lead's YES of Dec 5, 2026, 5:05 PM MT on the trial's sheet)
+
+- THE RULING: `YES, CUT IT, by code, no take, with your factors by the helms measure (1.111 for tells 1, 2 and 4, 1.088 for tell 3)`; `as they are, tell 1 stands a larger man than the guard beside him, at 100 percent without looking for it; cut, the four read as the guards man and the boots stay on the guards ground line; no softness seen at 300`; the halberd about a seventh shorter through the tell and tell 3's large boot are look rows, not stops (`its helm is the eyes anchor, keep 1.088`).
+- THE CUT: `keys.json`, `headOver`, two rows more, each with its reason: `t1_p1sweeptell.png` over 1.111 (its keys `p1-v1-tell-1`, `-2`, `-4`), `t1_p1sweepmid.png` over 1.088 (`p1-v1-tell-3`). Then `cut-keys.py`, `make-part.py`, `derive.py`, in that order, as they lay: no line of a tool is changed. The index's factor of the three keys fell from 1.32991 to 1.19704 and of tell 3 from 1.40343 to 1.28991 (the tool's figure is laid on the canvas LESS enlarged than before, so the cut adds no softness). The boxes of the paint, px of the key: tell 1 464x735 to 418x662, tell 2 721x580 to 649x522, tell 3 629x648 to 578x596, tell 4 767x549 to 691x494.
+- (a) THE GROUND POINT: each of the four still stands with its lowest paint on the foot's line and the middle of its stance on the foot's column (`tests/world/rider/vane-cure1.test.ts`, its third clause, which held before the cut and holds after). SHOWN BY THE GAME'S OWN STILLS, not laid by script: `sweep-stills.mjs` drives the bodies' dev page as its owner's `lord-still.mjs` does (read, not changed): the real rules of LA1.10, seed 1, the page's meeting rider kept alive, the lord laid by `src/world/bodies/lord.ts` from the pack of `assets-src/`; it stills the guard he tells from, the tell's four keys and the strike's first key, each at its key's first tick at which no hit's white flash lies on him (ticks passed over: wide p1-v1-tell-1 1, p1-v1-tell-2 1, p1-v1-strike-1 1; upright phone p1-v1-tell-2 1, p1-v1-tell-3 3). Ridden twice, with the keys as they were in 696a8146 and as cut; `cure1-game-sheet.py` proves the two rides one ride (tick, key, his feet's place, px a L, facing, state, pair by pair) and cuts the same rectangle about his feet out of both. The game draws his fight at 64.0 px a L in the wide window (the rules' camera stands back by 1.25) and at 96.4 on the upright phone.
+- NOT PIXEL FOR PIXEL IN THE DRAWN STILLS, and said: the guard's and the strike's stills of the two rides stand one level of 255 apart in 25 and 69 px (wide) and 61 and 75 px (upright phone), all inside his figure, and in no px by more. The keys of those two are byte for byte the hand-in's; my reading (STATED, not measured on the pack) is that the packer laid his frames at other places of the sheet once four were smaller, and the draw rounds a level differently there.
+- (b) THE OTHER 89 KEYS, proven on the real folders against 696a8146 (`git show` of each file beside the file as it lies): of the 93 pictures of `keys/`, of `edge/` and of `flash/`, 89 each are byte for byte the hand-in's and the tell's four differ, in each folder. `part.json` and `marks.json` moved by no byte. HE HOLDS NO RIM FRAMES (no `rim/` in this part); the edge and the flash of the four were made anew by `derive.py` from the cut keys. The game makes a lord's flash at the draw from the key's own shape (`lord.ts`, `shapeOf`), so the stored `flash/` is the record of the shape, as before.
+- `heads.json`: the four boxes are CARRIED into the smaller keys by code, not read anew (`cure1`: a point keeps its place counted from the left of the key's box and from the foot's line, times the factor after over the factor before; the boxes before the cut are kept there under `before`).
+- (d) NO RULE MOVES: nothing under `src/` is changed by this piece (`git diff --stat` against 696a8146 over `src/` is empty); the hit shapes and the warning marks are the rules' and read no picture. ONE THING READS THE KEY'S BOX, and I say it: the lord's painter tells the scene the box of the key he stands in for a status mark laid after him (`lord.ts`, `noteBody`), so through the tell's four keys that box is the smaller key's. READ in the code, not seen on a still.
+- A LINE OF MINE THAT WAS WRONG: the sheets of `rest-sheet.py`, `head-sheet.py`, `mirror-sheet.py` and `cure1-sheet.py` say at their foot `the game does not draw the lord yet`. The game has drawn him since `src/world/bodies/lord.ts` (Dec 5, 2026, 9:48 AM MT). Those sheets lay him by script on a still of the floor and their pictures stand as what they are; that line of their foot is wrong, and this section's stills are the game's own.
+- `cure1-sheet.py` is the trial BEFORE the cut and stops now (`keys.json holds a headOver ... already`); its sheet stays as the record of what was ruled on.
+- WHAT I SAW on the four sheets at full size (my eye, STATED; kinds of kit/FAULTS.md). As they were, FLICKER OR POP: he swells as the tell begins, in both windows. Cut, the four read as the guard's and the strike's man, the boots on the same ground beside the game's mark at his feet; no softness added at 300 percent. WHAT STAYS: (1) does not match: the halberd through the tell is about a seventh shorter than the guard's; (2) tell 3's boot still large; (3) tell 1's helm a little under the guard's (0.926 of it by `helm-table.py`). Not mine and in both rows: at tell 2 the game's warning mark is laid over his legs (parts pass through each other).
+- `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, wide window at 100 percent - 1500x1018.jpg` (485,968 B)
+- `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, wide window at 300 percent - 3137x1688.jpg` (1,438,333 B)
+- `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, upright phone at 100 percent - 1618x1234.jpg` (658,479 B)
+- `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, upright phone at 300 percent - 4682x2288.jpg` (2,482,495 B)
+- `proof/cure1-game-sheet.json`: the record (each pair of stills: tick, key, place, px a L, the cell, how many px stand apart).
+
+## Every sheet's helm against the guard of its phase (asked by the lead with cure 1, Dec 5, 2026, 5:05 PM MT)
+
+`helm-table.py` (its head says the measure; it opens no picture): a key's factor is the root of its head's width over the guard's times its height over the guard's (`heads.json`, my eye's boxes, STATED; the keys of `apart` counted nowhere), a sheet's factor the median of its counted keys. AS THE KEYS LIE AFTER CURE 1. The guard's own helm stands 1.020 of Phase I's middle, 0.995 of Phase II's, 0.992 of Phase III's; cure 1's factors were taken against the middle, which is why the cut tell reads 0.98 here and not 1.00. `proof/helm-table.json` holds each key's factor.
+
+| phase | sheet | keys counted (of) | factor against the guard | least to most | cut over (keys.json) | over the line |
+|---|---|---|---|---|---|---|
+| I | t1_p1flinch.png | 1 (3) | 0.950 | 0.950 to 0.950 |  | no |
+| I | approved-EN6.png | 1 (1) | 0.985 | 0.985 to 0.985 |  | no |
+| I | t1_p1march.png | 4 (4) | 0.978 | 0.937 to 1.000 |  | no |
+| I | t1_p1sweeptell.png | 3 (3) | 0.986 | 0.926 to 1.016 | 1.111 | no |
+| I | t1_p1sweepmid.png | 1 (1) | 0.976 | 0.976 to 0.976 | 1.088 | no |
+| I | t2_p1sweep.png | 3 (3) | 0.903 | 0.900 to 1.003 |  | YES, the sheet |
+| I | t1_p1thrusttell.png | 2 (2) | 1.005 | 0.986 to 1.025 |  | no |
+| I | t2_p1thrust.png | 3 (3) | 0.962 | 0.943 to 1.006 |  | no |
+| I | t1_p1thrust.png | 2 (2) | 0.914 | 0.908 to 0.920 |  | YES, the sheet |
+| I | t1_gate1.png | 2 (2) | 1.012 | 1.009 to 1.014 |  | no |
+| I | t2_gates.png | 0 (1) | not counted: gate1-3 | |  | |
+| II | approved-EN6.png | 1 (1) | 0.985 | 0.985 to 0.985 |  | no |
+| II | t2_p2flinch.png | 1 (3) | 1.009 | 1.009 to 1.009 |  | no |
+| II | t1_p2march.png | 3 (3) | 1.000 | 0.981 to 1.000 |  | no |
+| II | t2_p2heads.png | 1 (1) | 0.969 | 0.969 to 0.969 |  | no |
+| II | t1_p2seam.png | 2 (2) | 1.004 | 1.003 to 1.005 |  | no |
+| II | t1_p2thrusttell.png | 2 (2) | 1.066 | 1.031 to 1.101 |  | a key: p2-v2-tell-3 1.101 |
+| II | t1_p2thrust.png | 3 (3) | 0.972 | 0.945 to 1.007 |  | no |
+| II | t2_p2piketell.png | 2 (3) | 1.042 | 0.997 to 1.086 |  | a key: p2-v3-tell-1 1.086 |
+| II | t2_p2pike.png | 3 (3) | 1.070 | 1.043 to 1.081 |  | a key: p2-v3-strike-1 1.081 |
+| II | t1_p2bannertell.png | 3 (3) | 0.934 | 0.922 to 0.945 |  | a key: p2-v6-tell-4 0.922 |
+| II | t1_p2heads.png | 1 (1) | 0.880 | 0.880 to 0.880 |  | YES, the sheet |
+| II | t3_p2heads.png | 1 (1) | 0.909 | 0.909 to 0.909 |  | YES, the sheet |
+| II | t1_p2banner.png | 1 (1) | 1.041 | 1.041 to 1.041 |  | no |
+| II | t2_gates.png | 0 (3) | not counted: gate2-1, gate2-2, gate2-3 | |  | |
+| III | approved-EN6.png | 1 (1) | 0.959 | 0.959 to 0.959 |  | no |
+| III | t5_p3rest.png | 1 (1) | 1.010 | 1.010 to 1.010 |  | no |
+| III | t1_p3march.png | 3 (3) | 0.996 | 0.982 to 1.000 | 1.111 | no |
+| III | t2_p3flinch.png | 0 (2) | not counted: p3-flinch-1, p3-flinch-2 | |  | |
+| III | t1_p3tellhead.png | 2 (2) | 0.980 | 0.973 to 0.987 |  | no |
+| III | t1_p3thrusttell.png | 2 (2) | 1.028 | 1.005 to 1.051 |  | no |
+| III | t1_p3thrust.png | 2 (2) | 1.060 | 1.018 to 1.102 |  | a key: p3-v2-rec-1 1.102 |
+| III | t3_p3recopenhead.png | 1 (1) | 0.987 | 0.987 to 0.987 |  | no |
+| III | t1_p3lasttell.png | 3 (3) | 1.009 | 0.984 to 1.014 |  | no |
+| III | t1_p3tells.png | 3 (3) | 1.003 | 0.996 to 1.021 |  | no |
+| III | t2_p3last.png | 2 (3) | 1.025 | 1.002 to 1.049 |  | no |
+| III | t2_p3lastrec.png | 2 (3) | 1.033 | 1.016 to 1.051 |  | no |
+| III | t1_p3hooktell.png | 3 (3) | 1.005 | 0.998 to 1.010 | 1.136 | no |
+| III | t1_p3hook.png | 3 (3) | 1.006 | 0.931 to 1.039 |  | no |
+| III | t2_p3death-a.png | 0 (3) | not counted: death-1, death-2, death-3 | |  | |
+| III | t1_p3death-b.png | 0 (3) | not counted: death-4, death-5, death-6 | |  | |
+
+MY PICK of what is over the line the eye catches (`CAUGHT`, 1.08: the sweep's tell stood 1.09 and 1.11 over and was seen at 100 percent without looking), a pointer and not a ruling, the helm alone: whether the body follows the helm (a cure by code, as here) or the head alone is off (a take) is not read yet for any of these.
+1. PHASE II, THE BANNER'S WHOLE CLIP UNDER THE GUARD: `t1_p2bannertell.png` 0.934 (tells 1, 3, 4: 0.945, 0.934, 0.922), `t1_p2heads.png` 0.880 (tell 2), `t3_p2heads.png` 0.909 (the strike): five keys in a row a twelfth to an eighth small, in and out of the guard. Tell 2 and the strike are the heads retaken larger at 1:25 and 1:35 PM MT and still read small.
+2. PHASE I, THE ENDS OF THE TWO STRIKES: `t1_p1thrust.png` 0.914 (the thrust's strike 2 and recovery, 0.908 and 0.920) and, in `t2_p1sweep.png`, the sweep's strike 2 and recovery (0.900 and 0.903) beside its strike 1 at 1.003: a sheet whose keys stand apart, which one factor a sheet does not cure.
+3. SINGLE KEYS AT THE LINE, look rows by my pick: `p2-v2-tell-3` 1.101, `p2-v3-tell-1` 1.086, `p2-v3-strike-1` 1.081 (its sheet `t2_p2pike.png` 1.070), `p3-v2-rec-1` 1.102.
+A key cut LARGER is the tool's figure enlarged more than it is now (the factors stand at 1.2 to 1.4 already), so 1 and 2 want a trial's sheet at 300 percent before a cut, as cure 1 had.
+
 ## Phase I's sweep tell cut smaller by code, a trial, nothing cut (my pick of Dec 5, 2026, 11:54 AM MT, cure 1; the lead's word of 4:48 PM MT: `Vane cure 1s sheet by code`)
 
 - WHAT IT IS FOR: on the head strip the helms of `p1-v1-tell-1` to `-4` stand over Phase I's middle and the boot is larger with them (the whole figure drawn larger). The cure by code is two rows of `keys.json`, `headOver`, which `cut-keys.py` reads already for two sheets of Phase III. Before anything is cut it is laid on one sheet beside the keys as they are.
@@ -171,7 +245,7 @@ STATE (Dec 5, 2026, 8:52 AM MT): THE PART AS THE LEAD RULED IT (Dec 5, 2026, 8:1
 - THE TRIAL IS THE CUT ITSELF in a thrown-away folder: `cut-keys.py` and `derive.py` are loaded as they lie and run on a temporary folder that holds `keys.json` with the two rows and links to `original/` and `passed-in/`. Proven before the sheet is written: the 89 keys of the other sheets came out of that cut pixel for pixel as they lie in `keys/`; each trial key differs from its key, stands on the same row and is its key's height over the sheet's factor; the two strips are equal in the guard's and the strike's cells and differ in the tell's four. NO FILE OF THE PART IS CHANGED.
 - THE BOOT, my second reading (heel to toe, px of the key, my eye, coarse, STATED; typed in the script as such): the opening and the strike 91 and 90; tell 1 105, cut 94.5 (1.04 of the others); tell 3 113, cut 103.9 (1.15).
 - WHAT I SAW at 100 and at 300 percent (my eye, STATED). As they are he swells as the tell begins (tell 1 larger than the guard beside it, tells 2 to 4 hold it, the strike is the guard's man again); at 100 percent it is seen without looking for it. Cut smaller, the four read as the guard's and the strike's man. No softness is added (the keys are cut from the tool's sheet by a smaller factor). WHAT IT COSTS: the halberd is cut with him: about 181 px of the game long in the guard, about 171 in tell 2 as it is, about 155 cut (a rule laid on the 300 percent strips, coarse): about a seventh shorter than the guard's through the tell; tell 1's helm comes a little under the middle (share 0.94); tell 3's boot stays large.
-- MY PICK: cut it by code (the two rows), no take; the shorter halberd of the tell a row of the look list. NOT CUT in this rev: the cut moves four keys, their edge and flash frames, `keys/index.json` and four boxes of `heads.json`, and wants a whole run.
+- CUT SINCE (the section above; the lead's YES of 5:05 PM MT). As it stood in the trial's rev e5f5abc5: MY PICK: cut it by code (the two rows), no take; the shorter halberd of the tell a row of the look list. NOT CUT in this rev: the cut moves four keys, their edge and flash frames, `keys/index.json` and four boxes of `heads.json`, and wants a whole run.
 - `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell as it is and cut smaller by code by the helm's measure, a trial, wide window at 100 and 300 percent - 5234x2602.jpg` (2,931,534 B)
 
 ## The Banner's clip with two keys mirrored: THE CUT, by code, no take (the lead's YES of Dec 5, 2026, 2:23 PM MT)
@@ -214,3 +288,7 @@ STATE (Dec 5, 2026, 8:52 AM MT): THE PART AS THE LEAD RULED IT (Dec 5, 2026, 8:1
 - `proof/Dusk Knight - Castellan Vane Phase III, the thrust's open recovery with its head retaken beside the key as it was, the knight beside him, and the thrust's end as it plays, wide window at 100 and 300 percent - 3278x2712.jpg` (2,470,197 B)
 - `proof/Dusk Knight - Castellan Vane Phase II, three heads retaken beside the keys as they were, the knight beside him, and the two clips as they play, wide window at 100 and 300 percent, the clips at 200 - 4523x3200.jpg` (2,892,610 B)
 - `proof/Dusk Knight - Castellan Vane Phase II, the Banner's clip as it was and as cut with tell 2 and the strike mirrored by code, wide window at 100 and 300 percent - 4460x2686.jpg` (2,972,412 B; the trial's sheet, 2,927,453 B, stands in the hand-in a2362d20)
+- `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, wide window at 100 percent - 1500x1018.jpg` (485,968 B)
+- `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, wide window at 300 percent - 3137x1688.jpg` (1,438,333 B)
+- `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, upright phone at 100 percent - 1618x1234.jpg` (658,479 B)
+- `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, upright phone at 300 percent - 4682x2288.jpg` (2,482,495 B)

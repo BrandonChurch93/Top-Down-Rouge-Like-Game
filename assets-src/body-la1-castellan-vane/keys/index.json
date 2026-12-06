@@ -26,14 +26,16 @@
    "agrees": 0.788,
    "boxTall": 1.041,
    "boxBroad": 1.0644,
-   "row": "passed-in/p1-four.json"
+   "row": "passed-in/p1-four.json",
+   "headOver": 1.111
   },
   "t1_p1sweepmid.png": {
    "size": 0.995,
    "agrees": 0.847,
    "boxTall": 0.9944,
    "boxBroad": 1.0086,
-   "row": "passed-in/p1-four.json"
+   "row": "passed-in/p1-four.json",
+   "headOver": 1.088
   },
   "t2_p1sweep.png": {
    "size": 0.985,
@@ -493,14 +495,14 @@
     826,
     647
    ],
-   "factor": 1.32991,
+   "factor": 1.19704,
    "box": [
-    706,
-    365,
-    464,
-    735
+    736,
+    438,
+    418,
+    662
    ],
-   "stance": 293.5
+   "stance": 264.5
   },
   "p1-v1-tell-2": {
    "sheet": "original/t1_p1sweeptell.png",
@@ -511,14 +513,14 @@
     1454,
     647
    ],
-   "factor": 1.32991,
+   "factor": 1.19704,
    "box": [
-    500,
-    520,
-    721,
-    580
+    550,
+    578,
+    649,
+    522
    ],
-   "stance": 500.0
+   "stance": 450.0
   },
   "p1-v1-tell-4": {
    "sheet": "original/t1_p1sweeptell.png",
@@ -529,14 +531,14 @@
     2101,
     647
    ],
-   "factor": 1.32991,
+   "factor": 1.19704,
    "box": [
-    450,
-    551,
-    767,
-    549
+    505,
+    606,
+    691,
+    494
    ],
-   "stance": 549.5
+   "stance": 495.0
   },
   "p1-v1-tell-3": {
    "sheet": "original/t1_p1sweepmid.png",
@@ -547,14 +549,14 @@
     1404,
     655
    ],
-   "factor": 1.40343,
+   "factor": 1.28991,
    "box": [
-    542,
-    452,
-    629,
-    648
+    580,
+    504,
+    578,
+    596
    ],
-   "stance": 458.0
+   "stance": 420.5
   },
   "p1-v1-strike-1": {
    "sheet": "original/t2_p1sweep.png",

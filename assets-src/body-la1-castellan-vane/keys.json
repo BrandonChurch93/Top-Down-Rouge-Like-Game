@@ -394,6 +394,14 @@
   "t1_p3hooktell.png": {
    "over": 1.136,
    "say": "as t1_p3march.png: the one key whose head agrees (0.68) came at 1.14; the yardstick's box 1.187 as broad against the fit's 1.085."
+  },
+  "t1_p1sweeptell.png": {
+   "over": 1.111,
+   "say": "Cure 1 (the lead, Dec 5, 2026, 5:05 PM MT, on the trial's sheet of cure1-sheet.py: `YES, CUT IT, by code, no take, with your factors by the helms measure (1.111 for tells 1, 2 and 4, 1.088 for tell 3)`; `as they are, tell 1 stands a larger man than the guard beside him, at 100 percent without looking for it`). The measure is heads.json's boxes as they stood before this cut (the hand-in 696a8146): Phase I's middle helm is the median width and height over its 22 counted keys; a key's share is the root of its width share times its height share; this sheet's three keys (the sweep's tell 1, 2 and 4) stood 1.049, 1.111 and 1.148 over it, and the sheet is cut by the middle one. No picture is retaken: the same take is resized smaller by cut-keys.py and laid with its boots on the same ground point."
+  },
+  "t1_p1sweepmid.png": {
+   "over": 1.088,
+   "say": "As t1_p1sweeptell.png: this sheet's one key (the sweep's tell 3) stood 1.088 over Phase I's middle helm. The lead, 5:05 PM MT: `Tell 3s large boot stays a look row too: its helm is the eyes anchor, keep 1.088`."
   }
  },
  "stanceSay": "named where one boot alone shows or stands on the line (the other leg is folded under him or thrown up): from the planted boot's outer column to the forward knee's or the lifted boot's, so that his hips stand over the anchor as in the keys beside it",
