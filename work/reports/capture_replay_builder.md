@@ -7,6 +7,16 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE RED ON THE DRY JOIN OF T50, CURED: THE JUDGED RIDE'S TEST LAYS THE START THROUGH THE CONTRACT'S HELPER; written Dec 5, 2026, 11:59 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+
+- STATED (the lead's mail, 11:55 PM): on the dry heads d951385d and d3de204c, tests/capture/judged-ride.test.ts, "at every start value of the field zoom the data lists", AssertionError 0.67: expected 0.75 to be 0.67. His reading: the test laid the start by a row in data.tables.settings alone; on the contract's T50 line the rules read it through the data's reader number().
+- MEASURED: the contract's T50 line c54869398dd5ce73d9130d815e91663725908220 merged into agent/capture (e91cc482, which holds 7a78e1b9) as c8423249243de2a42e833740667f6a9ab3336749; never rebased, never forced.
+- MEASURED, RED FIRST (11:56 PM, on c8423249 before the cure): the same test, 1 failed, "0.67: expected 1 to be 0.67" (this tree's data stands at 1.00, so the data's own 1 came back where the lead's join gave 0.75). The lead's reading is the cause.
+- THE CURE (90d6b3e3, one file, tests/capture/judged-ride.test.ts, 6 lines in, 3 out): each row is laid by `withFieldZoom({ start: row }, data)` of tests/sim/contract/field-zoom-data.ts (the contract builder's file, imported, not edited). No figure of a view typed; the rows are still read from the data.
+- MEASURED after the cure, alone: `npx tsc --noEmit -p .` exit 0; the file's doubles (`-t "by doubles"`) 6 passed as the data stands (1.00) and 6 passed with the one line field_zoom_start 0.75 laid over src/data/settings.json (committed nowhere, put back by git checkout); the WHOLE file as the data stands 13 passed of 13 in 128.06 s (its last test rides the real loop twice, 126.1 s).
+- NOT RUN on this sha: the rest of tests/capture, npm test, npm run build, the six replays, the twelve pairs. The whole file was not run at 0.75 (the doubles were).
+- src/data/MANIFEST.json not moved by me. Free disk 2.5 GB.
+
 ## THE DRY RUN OF THE RECORDER FOR T50 (0.75 and the forward weapons together), AND 7a78e1b9 FOR T50; written Dec 5, 2026, 11:36 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 Orders: the lead's mail of 10:01 PM (a dry run of the recorder on a scratch merge of main 054cb0ea with c6b6d5ce and the one line 0.75; one mail with what it found and how long the recording takes; mailed 10:16 PM and 10:51 PM), his rulings of 10:18 PM (7a78e1b9 taken for T50) and 10:44 PM (replays/ is the riders builder's; I bring no seed).
