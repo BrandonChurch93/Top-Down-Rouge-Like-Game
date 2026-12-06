@@ -2,7 +2,7 @@
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
-import { CAP_ROW_NAMES, stepSeconds } from '../../sim/contract/index';
+import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
@@ -966,6 +966,22 @@ export function isChargeShield(it: { look: string; shape?: string | undefined })
  * one tick, on the very ticks a burst born on its tick is (standin-style.ts, LIFE_S.burst).
  */
 export const SHAPE_KEPT_S = 0.1;
+
+/**
+ * The longest whole life, in ticks, of a weapon's shape that is a SHORT SHOW of the rules: one the scene lets
+ * run out on its own clock where the world stands (model.ts, shapes; the effects' painter's ask of Dec 6,
+ * 2026, 1:13 AM MT, ruled by the lead at 1:12 AM MT: "the scene lets a short show of the rules run out on its
+ * own clock while the hand is open"). A longer shape is a thing that stands in the world (a snare, a pool, a
+ * burning path) and stands with it.
+ * PICK (the ruling says "short" and names no length; game-plan/BALANCE-feel.md l.537, `card_input_delay_s`,
+ * "Guard delay before level-up card buttons accept input"): the time a hand takes no pick in, at the plan's
+ * start value, so a show this short has always run out whole before a hand can close and nothing of it is
+ * left to come back. The data's value is read, never the player's own choice of the setting: no setting of
+ * the player's changes what is drawn. To undo: another named length here.
+ */
+export function shortShowTicks(): number {
+  return ticksOf(settingNumber('card_input_delay_s'));
+}
 
 /**
  * The role word of a lord's fight (src/sim/contract/types.ts, BossFight.role: "a lord fills 'lord'"; the
