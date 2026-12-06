@@ -146,6 +146,110 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2b: A MEASURE, NO CURE: the all-upgrades rider who chases, and the Runner (O426; Dec 6, 2026, 10:37 AM MT)
+
+Signed J2b. The lead's order of 9:29 AM MT (the first open row of the mapper's list) and his YES of 9:58 AM
+MT ("NEXT ROW O426, a measure first"). No file of src and no file of another seat is touched.
+
+**THE ROW** (work/OWED.md rev 147, O426, J2's words there): "whether an all-upgrades rider who CHASES
+catches the stronger Runner is UNKNOWN and not measured by me". **It is MEASURED now, and the answer is by
+land: yes in lands 1 to 5, in half the rides of lands 6 and 7, and in neither ride of land 8.**
+
+**THE FILE**: `tests/sim/boss/runner-chase.measure.test.ts`, new (f92d5e7d). It runs only when asked
+(`RUNNER_CHASE=all`, `stronger`, or levels' ids with commas between); without the word it is skipped whole
+and the folder's count moves by one skipped file and one skipped test. With the word it holds only that
+each ride came to the Runner's fight and saw it end; what it prints is the measure.
+
+**WHAT WAS RIDDEN**: all 24 levels whose fights name a Runner (8 of the stronger form, the seventh level
+of each land; 16 plain), each from its first step on every real module, cap row `computer`, the fixture's
+first view, seeds 0 and 1, two riders a seed: 96 rides. The rider is the plan's rider `all` by the riders'
+builder's own start and mind, read and not changed (`bots/riders.ts` riderStart, `bots/policy.ts` makeMind
+and decide; `tests/sim/enemies/sapper-boss-wave.test.ts` rides him so already), with the one switch of a
+test, `keptAlive`. The two riders are alike to the tick until the Runner can be fought:
+- `rides`: his own mind all the way (it knows no chase);
+- `chases`: he steers straight at the Runner's body every tick and reads no mark, no prop, no other body.
+
+**MEASURED** (Dec 6, 2026, tree 79d3c938 with the file; "fight" is the seconds from the tick `state.boss`
+names the fight to the tick it no longer does; "left" is the Runner's health on the last tick it stood):
+
+| Level | Form | Rider level, seeds 0 and 1 | rides, seed 0 | rides, seed 1 | chases, seed 0 | chases, seed 1 |
+|---|---|---|---|---|---|---|
+| LA1.7 | stronger | 26, 28 | killed, fight 34.6 s | killed, fight 32.4 s | killed, fight 18.1 s | killed, fight 16.4 s |
+| LA2.7 | stronger | 25, 27 | killed, fight 33.5 s | killed, fight 34.5 s | killed, fight 19.5 s | killed, fight 21.8 s |
+| LA3.7 | stronger | 23, 27 | GOT AWAY, 10.3% left | GOT AWAY, 28.2% left | killed, fight 23.9 s | killed, fight 22.8 s |
+| LA4.7 | stronger | 24, 27 | GOT AWAY, 3.9% left | GOT AWAY, 25.3% left | killed, fight 23.9 s | killed, fight 25.8 s |
+| LA5.7 | stronger | 25, 28 | GOT AWAY, 11.0% left | GOT AWAY, 15.4% left | killed, fight 28.4 s | killed, fight 25.4 s |
+| LA6.7 | stronger | 20, 26 | GOT AWAY, 64.3% left | GOT AWAY, 43.1% left | GOT AWAY, 11.8% left | killed, fight 31.5 s |
+| LA7.7 | stronger | 21, 24 | GOT AWAY, 53.2% left | GOT AWAY, 31.6% left | GOT AWAY, 16.3% left | killed, fight 32.7 s |
+| LA8.7 | stronger | 21, 24 | GOT AWAY, 53.7% left | GOT AWAY, 40.2% left | GOT AWAY, 12.5% left | GOT AWAY, 6.3% left |
+| LA1.3 | plain | 27, 30 | killed, fight 24.1 s | killed, fight 27.1 s | killed, fight 13.7 s | killed, fight 13.4 s |
+| LA1.6 | plain | 15, 17 | GOT AWAY, 33.3% left | killed, fight 32.1 s | killed, fight 23.7 s | killed, fight 18.6 s |
+| LA2.3 | plain | 16, 18 | killed, fight 32.7 s | killed, fight 25.9 s | killed, fight 19.5 s | killed, fight 18.1 s |
+| LA2.5 | plain | 26, 28 | killed, fight 27.7 s | killed, fight 34.6 s | killed, fight 15.1 s | killed, fight 16.0 s |
+| LA3.3 | plain | 27, 29 | killed, fight 33.5 s | killed, fight 31.0 s | killed, fight 16.3 s | killed, fight 16.4 s |
+| LA3.5 | plain | 26, 28 | killed, fight 31.6 s | killed, fight 34.0 s | killed, fight 16.4 s | killed, fight 17.6 s |
+| LA4.2 | plain | 19, 23 | killed, fight 41.6 s | killed, fight 26.5 s | killed, fight 17.8 s | killed, fight 15.8 s |
+| LA4.5 | plain | 14, 17 | GOT AWAY, 28.3% left | GOT AWAY, 15.5% left | killed, fight 27.3 s | killed, fight 21.9 s |
+| LA5.3 | plain | 26, 30 | killed, fight 30.8 s | killed, fight 28.4 s | killed, fight 17.1 s | killed, fight 16.7 s |
+| LA5.5 | plain | 24, 29 | killed, fight 30.6 s | killed, fight 38.1 s | killed, fight 21.2 s | killed, fight 19.0 s |
+| LA6.3 | plain | 26, 30 | GOT AWAY, 10.1% left | GOT AWAY, 21.2% left | killed, fight 20.5 s | killed, fight 21.4 s |
+| LA6.5 | plain | 22, 27 | GOT AWAY, 29.4% left | killed, fight 35.9 s | killed, fight 23.5 s | killed, fight 21.1 s |
+| LA7.3 | plain | 26, 30 | GOT AWAY, 3.1% left | killed, fight 32.1 s | killed, fight 22.3 s | killed, fight 20.3 s |
+| LA7.5 | plain | 23, 27 | GOT AWAY, 24.6% left | GOT AWAY, 4.3% left | killed, fight 24.2 s | killed, fight 24.5 s |
+| LA8.3 | plain | 25, 30 | killed, fight 32.7 s | GOT AWAY, 20.7% left | killed, fight 21.9 s | killed, fight 22.7 s |
+| LA8.5 | plain | 22, 26 | GOT AWAY, 32.9% left | GOT AWAY, 9.0% left | killed, fight 25.0 s | killed, fight 27.4 s |
+
+- **The stronger Runner, 16 rides a rider.** `rides`: killed in 4 (LA1.7 and LA2.7, both seeds), got away
+  in 12 with 3.9% to 64.3% of its health left. `chases`: killed in 12, got away in 4 (LA6.7 seed 0, LA7.7
+  seed 0, LA8.7 both seeds) with 6.3% to 16.3% left.
+- **The plain Runner, 32 rides a rider.** `rides`: killed in 20, got away in 12 (3.1% to 33.3% left).
+  `chases`: killed in 32 of 32.
+- **He does reach it.** The middle of the chaser's distance from the Runner's middle, over the ticks of
+  the fight, is 0.96 L to 1.01 L in all 48 chasing rides (2.65 L to 7.22 L for `rides`). So the Runner does
+  not outrun him: where it got away from the chaser it stood beside him with health left when its bar ran
+  out. Why the health is left there (his level at the fight was 20 to 24 in the four rides it got away, 23
+  to 28 in the twelve it did not; the land's own numbers) is a READING, not measured apart.
+- **What the chase costs.** 6 of the 48 chasing rides stood at the floor of the knight's health in the
+  fight (LA6.7 seed 1, LA8.7 seeds 0 and 1, LA6.3 seed 0, LA8.5 seeds 0 and 1): without the switch he
+  would have fallen there, the Revive aside. None of the 48 rides of `rides` did. The most the fight's hits
+  took: 1.11 of his whole healths (`chases`, LA8.7 seed 0, 6 hits), 0.43 (`rides`).
+- **The same to the digit, twice**: LA1.7's four rides alone (2 min 35 s, ended 9:59:52 AM MT by its log's
+  stamp) and again beside two more runs of the file print the same four lines but for the machine's seconds.
+- The clock: 10:00:15 AM MT the three runs began (the stronger 8; 8 plain; 8 plain), ended 10:27:31,
+  10:14:47 and 10:26:06 AM MT, each exit 0 (9 of 9 tests); 4,046 s of the machine by the rides' own count.
+- After it: tsc exit 0; `tests/no-clock.test.ts` 2 of 2 (the file reads the machine's clock for the seconds
+  it prints, nothing else); the boss folder alone on f92d5e7d, nothing worked beside it, 10:28:36 to
+  10:34:51 AM MT, exit 0: 260 files passed and 2 skipped, 4,435 passed, 0 failed, 23 skipped, 11 todo,
+  373.40 s.
+
+**BESIDE THE RIDERS' RECORD (STATED, his file `bots/out/levels.md` of Dec 4, tree c4e49921, seed 0, the
+wide window, his kept-alive rider who does not chase):** all fights won on LA3.7 and LA4.7 and a fight
+short on the other six seventh levels. Here `rides` kills it on LA1.7 and LA2.7 and on no other. The two
+are not the same ride (his tree is two days older, his view is the bar's, his window the wide one); I did
+not look into why they differ and claim nothing of it.
+
+**SEEN, NOT EXPLAINED**: the fights the chaser lost stood 39.9 s to 43.8 s, and the ones `rides` lost 35.3
+s to 44.3 s, against a bar of 30 s (`runner.escape_s`): the fight's ticks here hold its entry and its
+leaving too, and I did not take them apart.
+
+**NOT RUN**: the quick list, the build, the replays, the whole npm test, Chromium. No third seed, no view
+but the fixture's first, no cap row but `computer`. No chaser who minds the marks (he would come less
+near). The riders' builder's own chaser (his local branch, not handed in) is not ridden.
+
+**PICKS**:
+1. The measure is on the real loop with the riders' builder's start and mind, read only, and not in the
+   seat's fixture as my naming of 9:48 AM MT said: the fixture stands the boss module on stubs of the
+   others (tests/sim/boss/role-helpers.ts l.167), no weapon of the knight strikes there, so it cannot say
+   "catches". The row's own words ask it so ("J2's with H's rides (wait on nothing)"). To undo:
+   delete the one file.
+2. `chases` is straight at the body, the most a chase can be (the file's header). To undo: `chase`.
+3. `keptAlive`, so that every ride sees the fight's end; the floor is counted in its place.
+4. Seeds 0 and 1; the fixture's first view; no weapon lent.
+
+**WHAT THE ROW IS NOW**: no fault of a role is claimed and no number is moved. Whether the stronger
+Runner of lands 6 to 8 should fall to a full chase is the plan's and the balance's to say, not this
+seat's. O1060 (the riders' builder's chaser) is his.
+
 ## J2b: FOR T53, TESTS ALONE: the Marksman and the Bombardier come to a wall of the walled way (O415, its third thing; Dec 6, 2026, 9:46 AM MT)
 
 Signed J2b. The lead's order of 9:29 AM MT ("the first open row of the mapper's list in the boss roles'
