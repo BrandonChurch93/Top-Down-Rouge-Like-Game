@@ -104,6 +104,8 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
         expect([at, sheet !== null && all[all.length - ONE] === sheet, all.length]).toEqual([at, true, h.elements.length + ONE]);
         expect([at, all.slice(NONE, -ONE)]).toEqual([at, h.elements]);
         expect([at, laps(rect(sheet!), rect(h.cards[i]!)), within(sheet!, h.page)]).toEqual([at, true, true]);
+        // The sheet hides its card whole: no line of the card shows beside it or under it.
+        expect([at, within(h.cards[i]!, sheet!.box!)]).toEqual([at, true]);
         const told = saidIn(sheet!);
         const owed = [
           nameOf(card.item!),
