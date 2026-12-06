@@ -8,10 +8,14 @@
 // THE WORD OF THE HEAD (the same mail): BUILT here means "every listed piece is a painted piece of the pack"
 // and says nothing of the lay, the words' fit or Brandon's eye.
 // HOW IT IS READ: every carried file of a screen's folder (src/ui/layouts/<screen>/: one moment, one window
-// family, one Text size each) is composed in the reference window of its own shape, as the app composes it; the
-// four windows of the config are of those shapes. PICKS (the mapper's): a piece in an empty box is drawn by
+// family, one Text size each) is composed in the window of config/showcase.json that is of its own shape
+// (referenceWindow of src/ui/window-rule.ts says which shape a window of the config is). PICKS (the mapper's): a piece in an empty box is drawn by
 // nobody and is counted on neither side; a screen none of whose files lists a piece is said so and stays a
 // stand-in (nothing is held painted of it).
+// WHAT THE REGISTER DRAWS BY CODE (its `by_code` rows: a bar's fill, a dashed slot, a drawn sign; the painter
+// asks codeOf only where lay has no picture, src/ui/paint.ts): by the rule as the lead wrote it such a piece is
+// no painted piece of the pack, and a screen that lists one is not built. The table counts them in a column of
+// their own, apart from the pieces no row of the register draws at all, so that the two are never read as one.
 // The table is committed as parts/SCREENS.md and held equal to what is read here. A state moves by
 // `npm run parts -- --state` alone; this file says the line.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -20,9 +24,10 @@ import { describe, expect, it, vi } from 'vitest';
 import * as script from '../../pipeline/parts.mjs';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
-import { COMMITTED, lay } from '../../src/ui/kit-register';
+import { codeOf, COMMITTED, lay } from '../../src/ui/kit-register';
 import type { LayoutFile } from '../../src/ui/layouts';
-import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
+import { layoutWindow, referenceSize, referenceWindow } from '../../src/ui/window-rule';
+import type { WindowSpec } from '../../src/core/window';
 import { nameOf, words } from '../../src/ui/words';
 import { layoutsOf, screenFolders } from '../ui/fit/walk';
 
@@ -49,19 +54,31 @@ function piecesOf(item: Item): { piece: Piece; rect: Rect }[] {
     ...(it.well?.piece ? [{ piece: it.well.piece, rect: it.well.rect }] : []),
   ];
 }
+/** The windows config/showcase.json names, each by the shape it is. */
+const config = JSON.parse(readFileSync(join(root, 'config', 'showcase.json'), 'utf8')) as { windows: Record<string, { name: string; width: number; height: number }> };
+const windowOf = new Map<string, WindowSpec>();
+for (const [key, size] of Object.entries(config.windows)) {
+  if (typeof size !== 'object') continue;
+  const win = referenceWindow(key, size);
+  for (const shape of ['computer', 'ipad', 'sideways_phone', 'upright_phone'] as const) {
+    const ref = referenceSize(shape);
+    if (ref.width * ref.pxPerPt === size.width && ref.height * ref.pxPerPt === size.height) windowOf.set(shape, win);
+  }
+}
+const noWindow = new Set<string>();
 const has = (part: string): boolean => COMMITTED.parts[part] !== undefined;
 const inSite = new Map<string, boolean>();
 const there = (address: string): boolean => { if (!inSite.has(address)) inSite.set(address, existsSync(join(root, 'public', address))); return inSite.get(address)!; };
 
-interface Read { id: string; files: number; listed: number; painted: number; lacking: Map<string, number> }
+interface Read { id: string; files: number; listed: number; painted: number; byCode: number; lacking: Map<string, number> }
 /** One screen, every carried file of it composed in its own window. */
 function read(id: string): Read {
-  const out: Read = { id, files: 0, listed: 0, painted: 0, lacking: new Map() };
+  const out: Read = { id, files: 0, listed: 0, painted: 0, byCode: 0, lacking: new Map() };
   if (!screenFolders().includes(id)) return out;
   for (const held of layoutsOf(id)) {
     const file = held.file as LayoutFile;
-    const ref = referenceSize(file.shape);
-    const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: file.shape !== 'computer', insets: referenceInsets(file.shape) };
+    const win = windowOf.get(file.shape);
+    if (win === undefined) { noWindow.add(`${id}/${held.name}: ${file.shape}`); continue; }
     const made = compose(file, layoutWindow(win), { overScene: true, words, nameOf, deviceScale: win.deviceScale, cut: has });
     out.files += 1;
     for (const item of made.items) {
@@ -70,7 +87,12 @@ function read(id: string): Read {
         out.listed += 1;
         const laid = lay(COMMITTED, piece as never, rect as never) as { kind: string; address?: string };
         if (laid.kind !== 'stand_in' && laid.address !== undefined && there(laid.address)) out.painted += 1;
-        else { const name = piece.state !== undefined ? `${piece.part} (${piece.state})` : piece.part; out.lacking.set(name, (out.lacking.get(name) ?? 0) + 1); }
+        else {
+          const coded = codeOf(COMMITTED, piece as never) !== null;
+          if (coded) out.byCode += 1;
+          const name = `${piece.state !== undefined ? `${piece.part} (${piece.state})` : piece.part}${coded ? ', by code' : ''}`;
+          out.lacking.set(name, (out.lacking.get(name) ?? 0) + 1);
+        }
       }
     }
   }
@@ -79,20 +101,22 @@ function read(id: string): Read {
 const reads = screens.map((p) => read(p.id));
 const built = (r: Read): boolean => r.listed > 0 && r.painted === r.listed;
 const why = (r: Read): string => (r.files === 0 ? 'no carried file' : r.listed === 0 ? 'no file of it lists a piece' : `${r.listed - r.painted} of ${r.listed} listed pieces are not painted pieces`);
+/** Every listed piece is a painted piece or one the register draws by code, and one at least is by code. */
+const butByCode = (r: Read): boolean => r.listed > 0 && r.byCode > 0 && r.painted + r.byCode === r.listed;
 
 /** The table as committed: the head's word, then a line a screen. */
 function table(): string {
-  const first = (r: Read): string => [...r.lacking].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4).map(([name, n]) => `${name} ${n}`).join(', ');
+  const first = (r: Read): string => [...r.lacking].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name, n]) => `${name}: ${n}`).join('; ');
   return [
     '# The screens, piece by piece',
     '',
     SCREENS_HEAD,
     '',
-    `Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. ${reads.length} screens, ${reads.reduce((n, r) => n + r.files, 0)} carried files, ${reads.reduce((n, r) => n + r.listed, 0)} pieces listed, ${reads.reduce((n, r) => n + r.painted, 0)} laid painted; ${reads.filter(built).length} screens with every listed piece painted, ${reads.filter((r) => r.listed === 0).length} that list none.`,
+    `Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. ${reads.length} screens, ${reads.reduce((n, r) => n + r.files, 0)} carried files, ${reads.reduce((n, r) => n + r.listed, 0)} pieces listed, ${reads.reduce((n, r) => n + r.painted, 0)} laid painted; ${reads.reduce((n, r) => n + r.byCode, 0)} drawn by code by the register's own rows (by_code), ${reads.reduce((n, r) => n + r.listed - r.painted - r.byCode, 0)} that no row of the register draws. ${reads.filter(built).length} screens with every listed piece painted; ${reads.filter(butByCode).length} more whose every other piece the register draws by code (not built by the rule: a piece drawn by code is no painted piece of the pack); ${reads.filter((r) => r.listed > 0 && !built(r) && !butByCode(r)).length} that list a piece no row draws; ${reads.filter((r) => r.listed === 0).length} that list none.`,
     '',
-    '| Screen | Carried files | Pieces laid painted over pieces listed | By the rule | Not painted, the most first (piece, times) |',
-    '| --- | --- | --- | --- | --- |',
-    ...reads.map((r) => `| ${r.id} | ${r.files} | ${r.painted} of ${r.listed} | ${built(r) ? 'every listed piece painted' : why(r)} | ${first(r) || '-'} |`),
+    '| Screen | Carried files | Pieces laid painted over pieces listed | Drawn by code (by_code) | No row draws it | By the rule | Not painted, the most first (piece: times) |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+    ...reads.map((r) => `| ${r.id} | ${r.files} | ${r.painted} of ${r.listed} | ${r.byCode} | ${r.listed - r.painted - r.byCode} | ${built(r) ? 'every listed piece painted' : why(r)} | ${first(r) || '-'} |`),
     '',
   ].join('\n');
 }
@@ -110,6 +134,8 @@ describe('the parts register and the painted screens', () => {
     expect(screens.length).toBeGreaterThan(0);
     expect(reads.filter((r) => r.files === 0).map((r) => r.id)).toEqual([]);
     expect(screenFolders().filter((f) => !screens.some((p) => p.id === f))).toEqual([]);
+    expect(windowOf.size, 'every window of config/showcase.json is one shape').toBe(Object.values(config.windows).filter((w) => typeof w === 'object').length);
+    expect([...noWindow], 'a carried file of a shape no window of the config is').toEqual([]);
   });
 
   it('counts no screen a stand-in whose every listed piece is a painted piece', () => {
