@@ -9,6 +9,7 @@
 // the plan's seven groups, the kind of sound the plan caps it as, whether it is the hurt sound, a gem tick or a mount
 // effect. The numbers are handed to the engine (src/sound/engine.ts) as a SoundBudget; a thing left out is not held.
 import { musicList, soundCues } from '../data/index';
+import type { ProseValueName } from '../data/index';
 import { isLoop } from './loops';
 import { pairing } from './pairing';
 import { TRIGGERS } from './triggers';
@@ -34,6 +35,38 @@ export interface SoundBudget {
   gemTicksPerS?: number;
   /** "About three mount effects sound at once" (l.170): how many. */
   mountEffects?: number;
+}
+
+/**
+ * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
+ * for game-plan/SOUND.md 5.4 (src/data, proseNumber(name); the data's builder's mail of Dec 5, 2026, 5:58 PM MT).
+ */
+// PICK (the lead's ruling is "A loop ends by a ramp ... the ramps length a setting read by name", and the plan
+// writes a fade of a sound twice, l.167 for "a tell sound whose attack is cleared" and l.1543 for "the sounds of
+// the Moments skipped", and for a loop that ends in neither): the ramp of every loop reads the first of the two,
+// the fade of a sound whose cause is over. To undo: the name on the line marked.
+export const BUDGET_NAMES = {
+  rampS: 'sound_cleared_fade_ms', // PICK
+  effectVoices: 'sound_effect_voices_max',
+  sameWeapon: 'sound_same_weapon_voices_max',
+  sameEnemy: 'sound_same_enemy_family_voices_max',
+  sameInterface: 'sound_same_interface_voices_max',
+  hitVoices: 'sound_hit_row_voices_max',
+  onceWindowS: 'sound_attack_once_window_s',
+  gemTicksPerS: 'sound_gem_ticks_per_s_max',
+  mountEffects: 'sound_mount_effects_max',
+} as const satisfies Record<keyof SoundBudget, ProseValueName>;
+
+/**
+ * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
+ * Moments (l.1543) waits until a skip is told to the engine as a skip (src/sound/engine.ts ends a loop, and cuts a
+ * cue played once, with no word of why).
+ */
+export const BUDGET_WAITS: readonly ProseValueName[] = ['sound_skipped_fade_ms'];
+
+/** The plan's own budget, each number read from the data by its name. */
+export function planBudget(): SoundBudget {
+  return {};
 }
 
 /**
