@@ -3,6 +3,65 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AP: LA1.10, WHERE THE RIDER'S HEALTH GOES FIGHT BY FIGHT, AND WHO REACHES THE LORD (Dec 6, 2026, 3:33 PM MT)
+
+The lead's order of 2:11 PM, and three columns the data builder asked at 2:23 PM. All of it is STATED: my own probe
+(scratch /tmp/t53j/lord.mjs, never committed), held by no test. It rides the first attempt of LA1.10 by the campaign's
+own setup and start (bots/campaign-ride.ts: campaignSetup, attemptStart, the loop of playAttempt) and reads each step
+for the hits (riderHit), the healing (riderHealed) and the rider's own draw for the strike that landed. Ridden 3:20:26
+to 3:31:49 PM on 527e8a53 (data 133022e5), four side by side, nothing else running; expected rider, wide window, cap
+row computer, seeds 0 to 19, the bank on arrival of the campaign of RIDERS-AN (12,581.9 gold: 13 ranks, damage 2,
+health 2, pickup 2, one of each other kind; no Revive).
+
+It is the campaign's attempt again: 15 of 20 clear; the same five seeds die (5, 9, 10, 11, 12), each at the same step
+as in the campaign's record on b61a879d; the 15 clears differ from the campaign's in their steps (rules moved in T53)
+and not in their end.
+
+| Stretch | Rides in it | Die in it | Health at its start, share of most (median; least to most) | Health taken in it, share of most (mean; median; most) | Healed in it (mean) | Seconds in it (median) | Where the health taken goes |
+|---|---|---|---|---|---|---|---|
+| Before the first fight (0 to 300 s) | 20 | 0 | 1.00 | 0.72; 0.62; 1.57 | 0.43 | 303 | contact of Gargoyle Hounds 53%, of Boar Raiders 13%, the Hounds' Cut-in 12%, contact of Ogre Knights 9%, the Crossbowman's Single Bolt 8% |
+| Fight 1, the Warlord in the stronger form (Skull-Banner Warchief) | 20 | 5 | 0.99; 0.59 to 1.00 | 0.57; 0.48; 1.25 | 0.05 | 79 (37 to 138) | his escort of Ogre Knights 70% (contact 46%, Shield Shove 24%); the Warchief 27% (Muster Line 19%, Scimitar Reave 8%); Gargoyle Hounds 3% |
+| After fight 1 (300 to 600 s) | 15 | 0 | 0.69; 0.22 to 1.00 | 0.29; 0.25; 0.84 | 0.44 | 303 | contact of Battering Rammers 50%, of Gargoyle Hounds 11%, the Ironclad Captain 18% (contact 9%, Heavy Cleave 9%) |
+| Fight 2, the Breaker in the stronger form (Siege-Breaker Ogre) | 15 | 0 | 1.00; 0.57 to 1.00 | 0.11; 0.10; 0.39 | 0.02 | 29 (19 to 53) | Quake Stomp 63%, Overhead Smash 25%, Twin Charge 12% (14 hits in 15 fights) |
+| After fight 2 (600 to 900 s) | 15 | 0 | 0.92; 0.63 to 1.00 | 0.17; 0.10; 0.54 | 0.15 | 303 | contact of Ogre Knights 48%, of Battering Rammers 24%, of Gargoyle Hounds 10% |
+| Fight 3, THE LORD (Castellan Vane) | 15 | 0 | 1.00; 0.80 to 1.00 | 0.08; 0.00; 0.62 | 0.01 | 114 (70 to 189) | Last Gate 64%, Banner Reversal 36%: 4 hits in 15 fights |
+
+### What it says
+
+- HOW MANY REACH THE LORD, AT WHAT HEALTH: 15 of 20; 11 of them at full health, the other four at 0.80, 0.90, 0.92 and
+  0.93 of their most. All 15 beat him.
+- THE LORD TAKES ALMOST NOTHING FROM THIS RIDER: in 12 of the 15 fights no health at all; in the other three 0.18, 0.36
+  and 0.62 of his most. Four of his strikes landed in 15 fights (Last Gate 2, Banner Reversal 2), each one a strike for
+  which the rider's draw had failed. The model's lord fight takes a mean of 87% of the rider's most (the data
+  builder's figure, STATED by him). That gap, not the rider's strength, is why the lord's level reads 75% where the
+  plan asks 25 to 50%: the lord is not the wall for this rider; nothing of him is.
+- THE LORD'S KILL SECONDS in the 15 clears, from the fight's start: median 113.6, least 70.0, most 188.9 (the model:
+  126; the plan's target 130 within 15, by the data builder's mail).
+- THE WHOLE LOSS OF THE LEVEL IS FIGHT 1, and in it the escort more than the boss: of the health taken in the
+  Warlord's fight the Ogre Knights take 70% and the Warchief 27%. The five who die came to it with 0.80 to 1.00 of
+  their health and took 0.92 to 1.25 of their most in 65 to 138 s. What parts them from the 15 is the build they
+  came with (STATED, the campaign's record on b61a879d, the same rides): run level 11 to 15 (median 13) and 571 to
+  846 kills for the five, level 14 to 17 (median 15) and 729 to 1,435 kills for the 15.
+- 22 of the 28 Shield Shoves that landed in fight 1 landed with NO draw of the rider's made for them: the strike was
+  never within his own width before it hit, so his skill was never asked (bots/policy.ts, the PICK at "an attack that
+  would land"). UNKNOWN whether a player sees that shove coming; I mend nothing in the rider on one table.
+- The healing between fights carries him: 0.43, 0.44 and 0.15 of his most in the three stretches of waves.
+
+### The data builder's three columns
+
+1. The lord's kill seconds in the 15 clears: median 113.6, least 70.0, most 188.9.
+2. The health the lord's fight takes, as a share of the rider's most, over the 15 who reach him: mean 0.08, median
+   0.00, most 0.62. The two boss fights before him together: fight 1 mean 0.57 (20 rides), fight 2 mean 0.11 (15).
+3. The lord's strikes that landed: 4 in 15 fights, by the attack's name in the rules: Last Gate 2 (seeds 7 and 14),
+   Banner Reversal 2 (seeds 7 and 17); for all four the rider's draw had failed. Which of V1 to V5 each name is: not
+   in my record (I read the attack's name, not the card's letter). NOT IN THE RECORD: how many draws the rider made in
+   the lord's fight and how many failed without the strike landing; a second ride with that count is NOT RUN.
+
+### NOT RUN
+
+The same table on b61a879d (the campaign's own tree); a second run of seeds; the riders none and all on LA1.10; any
+test that holds a figure above.
+
 ## RIDERS-AO: THE TABLE OF LA1.1 AND THE FIVE STORED RIDES ANEW FOR T53'S FIRST HEAD (Dec 6, 2026, 3:19 PM MT)
 
 The head: trial/t53 = 1d69962390fcda9e4e4d4a4ccc46800800ee3726, tree 6a9e82bf1178665a216b400b76bf7c0f443b0833
