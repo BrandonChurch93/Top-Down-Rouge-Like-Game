@@ -9,6 +9,12 @@ The lead's ruling of Dec 6, 2026, 12:49 AM MT (the proof) and of 12:53 AM MT (th
   python3 assets-src/body-common/baked-proof.py sheet --two <folder> --baked <folder> --main <short sha> [--out <folder>]
       the two folders of src/world/bodies/dev/baked-still.mjs (each with BAKED.json and, where measured, LEDGER.json):
       proves the stills of the two ways differ, measures every pair, and lays the sheet with its legend
+  python3 assets-src/body-common/baked-proof.py level --two <folder> --baked <folder> --main <short sha> [--out <folder>]
+      the two folders of src/world/bodies/dev/ice-level.mjs (each with ICE-LEVEL.json), the same seed and wants on a
+      tree two-layered and on the same tree baked: the real level at one tick both ways, cut about the body ridden to
+      (an elite with its rim; a body the pale line of a warning mark crosses; a body standing in such a mark), as the
+      rules have it and shown frozen (a stand-in of the page, said on the sheet); proves the cuts differ and that the
+      body is baked in one run and not in the other
 
 A PAIR is one moment of one body in one window on one floor, the two ways cut by ONE box (the body's own box, read
 from the same strip drawn on flat black, both ways' together). The differences are counted on the stills at 100
@@ -28,8 +34,8 @@ WINDOW_WORDS = {'wide': 'computer, 1920x1080', 'ipad': 'iPad, 2048x1536', 'phone
 # the sheet's own: the room round a body's box in px of the still at 100 percent, the gaps and the paper
 ROOM, GAP, PAD, PAPER, INK, HEAD = 10, 10, 16, (14, 14, 16), (236, 236, 230), (240, 214, 140)
 # the sheet's own: which moments an elite is shown in at 300 percent (the others at 100 alone would say nothing of its rim)
-ELITE_SHOWN = ('standing', 'at a hit, flashing on')
-LEAVE_OUT = ('at a hit, flashing reduced',)
+ELITE_SHOWN = ('standing', 'at a hit, flashing on', 'frozen')
+LEAVE_OUT = ()
 
 
 def ledger(way, only=()):
@@ -169,81 +175,200 @@ def main(args):
             a, b = said['two']['pack'][p], said['baked']['pack'][p]
             mbs.append(f'{named(p, elite_of[p])}: frames {a["framesBytes"] / MB:.2f} MB two-layered ({a["frames"]} frames, {a["edgeFrames"]} edge), {b["framesBytes"] / MB:.2f} MB baked ({b["frames"]} frames); the ledger NOT RUN on it')
     peaks = f'THE LEDGER\'S PEAK: {led["two"]["peak"]["MB"]:.1f} MB two-layered, {led["baked"]["peak"]["MB"]:.1f} MB baked; land 1 whole {led["two"]["la1MB"]:.1f} and {led["baked"]["la1MB"]:.1f} MB (npm run art, the levels and the ledger run on the trees {led["two"]["tree"][:8]} and {led["baked"]["tree"][:8]}).' if led['two'] and led['baked'] else 'THE LEDGER: NOT RUN.'
-    WIDTH = 0
-    blocks = []
-    for window in said['two']['windows']:
-        for floor in floors:
-            rows = []
-            for part in said['two']['parts']:
-                ps = [p for p in shown if p['window'] == window and p['floor'] == floor and p['part'] == part]
-                for z in zooms:
-                    row = [p for p in ps if not (p['elite'] and z > 1 and p['moment'] not in ELITE_SHOWN)]
-                    if row:
-                        rows.append((part, z, row))
-                        WIDTH = max(WIDTH, sum(2 * p['cut'][('two', z)].width + GAP + 2 * GAP for p in row))
-            blocks.append((window, floor, rows))
-    WIDTH = max(WIDTH + 2 * PAD, 1500)
+    names = []
+    for WINDOW in said['two']['windows']:
+        WIDTH = 0
+        blocks = []
+        hit = next((p for p in worst if p['window'] == WINDOW and p['moment'].startswith('at a hit, flashing on') and not p['elite']), None)
+        for window in [WINDOW]:
+            for floor in floors:
+                rows = []
+                for part in said['two']['parts']:
+                    ps = [p for p in shown if p['window'] == window and p['floor'] == floor and p['part'] == part]
+                    for z in zooms:
+                        row = [p for p in ps if not (p['elite'] and z > 1 and p['moment'] not in ELITE_SHOWN)]
+                        if row:
+                            rows.append((part, z, row))
+                            WIDTH = max(WIDTH, sum(2 * p['cut'][('two', z)].width + GAP + 2 * GAP for p in row))
+                blocks.append((window, floor, rows))
+        WIDTH = max(WIDTH + 2 * PAD, 1500)
 
-    px = {w: next(s['pxPerL'] for s in said['two']['stills'] if s['window'] == w) for w in said['two']['windows']}
-    legend = [
-        f'MADE BY assets-src/body-common/baked-proof.py from the stills of src/world/bodies/dev/baked-still.mjs (the game\'s own painter and the pack made of each tree\'s sources; seed {said["two"]["seed"]}; {said["two"]["browser"]}). TWO-LAYERED: the tree {said["two"]["tree"]}. BAKED: the tree {said["baked"]["tree"]}. Both hold main {opt["main"]}.',
-        'EACH PAIR: left the body as today (its key, then its dark edge, a frame of its own), right the same body with the edge baked into the key (one frame). Both by the same painter\'s rules; the floor is land 1\'s painted floor as the game\'s window draws it, cut at its palest and its darkest place. ' + ', '.join(f'{WINDOW_WORDS.get(w, w)} at {v:.1f} px a L' for w, v in px.items()) + '. The 300 percent is the page\'s nearest pixel.',
-        'MEASURED, the megabytes: ' + '; '.join(mbs) + '. ' + peaks,
-        f'MEASURED, the differences (on the stills at 100 percent, in each body\'s box): {len(pairs) - same} of {len(pairs)} pairs differ ({len(pairs) - len(shown)} pairs, {", ".join(LEAVE_OUT)}, are measured in baked-edge.json and not drawn here). Under each pair: the pixels that differ at all, those that differ by more than 15 of 255, and the most any channel differs.',
-        'WORST FIRST: ' + '; '.join(f'{("the elite" if p["elite"] else "the regular")} {p["moment"]}, {WINDOW_WORDS.get(p["window"], p["window"]).split(",")[0]}, {p["floor"]} floor: {p["pxOver15"]} px over 15, the most {p["most"]}' for p in worst[:4]) + '.',
-        'THE ELITE is a part of its own (its keys, its edge and its head layers); it is baked HERE ONLY so that a body with its rim can be seen both ways: the ruling names the regulars alone. NOT DRAWN on this sheet: a hit with flashing reduced and off, a frozen body, the pale line of a danger mark.',
-        'The pictures are generated working pictures, NOT APPROVED. ' + STATUS,
-    ]
-    title = f'THE DARK EDGE BAKED INTO THE KEY: the Boar Raider two-layered (left of each pair) and baked (right), main {opt["main"]}'
-    lines = [l for t in legend for l in wrap(t, font, WIDTH - 2 * PAD) + ['']]
-    hit_h = 0
-    if hit:
-        hz = 6
-        hit_cut = {w: hit['cut'][(w, 1)].resize((hit['cut'][(w, 1)].width * hz, hit['cut'][(w, 1)].height * hz), Image.NEAREST) for w in ('two', 'baked')}
-        hit_h = hit_cut['two'].height + 60
-    height = PAD + 30 + len(lines) * 19 + hit_h
-    for window, floor, rows in blocks:
-        height += 34 + sum(max(p['cut'][('two', z)].height for p in row) + 56 + 22 for _, z, row in rows)
-    sheet = Image.new('RGB', (WIDTH, height + PAD), PAPER)
-    d = ImageDraw.Draw(sheet)
-    y = PAD
-    d.text((PAD, y), title, font=head, fill=HEAD); y += 30
-    for l in lines:
-        d.text((PAD, y), l, font=font, fill=INK); y += 19
-    if hit:
-        d.text((PAD, y), f'THE FAULT SEEN FIRST, at 600 percent: {hit["moment"]}, {WINDOW_WORDS.get(hit["window"], hit["window"])}, {hit["floor"]} floor. Two-layered, the white shape of the flash lies inside the dark edge; baked, the white shape is the key\'s, which holds the edge, so the white covers the dark edge for the length of the hit.', font=font, fill=HEAD)
-        y += 24
-        x = PAD
-        for w, word in (('two', 'two-layered (today)'), ('baked', 'baked')):
-            sheet.paste(hit_cut[w], (x, y)); d.text((x, y + hit_cut[w].height + 4), word, font=font, fill=INK); x += hit_cut[w].width + 2 * GAP
-        y += hit_cut['two'].height + 36
-    for window, floor, rows in blocks:
-        d.text((PAD, y), f'{WINDOW_WORDS.get(window, window).upper()}, THE {floor.upper()} FLOOR', font=head, fill=HEAD); y += 34
-        for part, z, row in rows:
-            d.text((PAD, y), f'{named(part, elite_of[part])}, at {z * 100} percent', font=font, fill=HEAD); y += 22
-            x, hmax = PAD, max(p['cut'][('two', z)].height for p in row)
-            for p in row:
-                a, b = p['cut'][('two', z)], p['cut'][('baked', z)]
-                sheet.paste(a, (x, y)); sheet.paste(b, (x + a.width + GAP, y))
-                wpair = 2 * a.width + GAP
-                for n, l in enumerate(wrap(p['moment'], small, max(wpair, 120))[:2] if z > 1 else []):
-                    d.text((x, y + hmax + 3 + n * 14), l, font=small, fill=INK)
-                if z > 1:
-                    d.text((x, y + hmax + 3 + 28, ), f'{p["pxDiffer"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}', font=small, fill=(170, 170, 160))
-                x += wpair + 2 * GAP
-            y += hmax + (56 if z > 1 else 14)
-    sheet = sheet.crop((0, 0, WIDTH, y + PAD))
-    out_dir = opt.get('out', os.path.join(HERE, 'proof'))
-    os.makedirs(out_dir, exist_ok=True)
-    name = f'Dusk Knight - Boar Raider, the dark edge two-layered beside baked at 100 and 300 percent (main {opt["main"]}) - {sheet.width}x{sheet.height}.jpg'
-    path = os.path.join(out_dir, name)
-    sheet.save(path, quality=92)
-    facts = {'sheet': name, 'two': said['two']['tree'], 'baked': said['baked']['tree'], 'main': opt['main'], 'ledger': led, 'pack': {w: said[w]['pack'] for w in ('two', 'baked')},
+        px = {w: next(s['pxPerL'] for s in said['two']['stills'] if s['window'] == w) for w in said['two']['windows']}
+        legend = [
+            f'MADE BY assets-src/body-common/baked-proof.py from the stills of src/world/bodies/dev/baked-still.mjs (the game\'s own painter and the pack made of each tree\'s sources; seed {said["two"]["seed"]}; {said["two"]["browser"]}). TWO-LAYERED: the tree {said["two"]["tree"]}. BAKED: the tree {said["baked"]["tree"]}. Both hold main {opt["main"]}.',
+            'EACH PAIR: left the body as today (its key, then its dark edge, a frame of its own), right the same body with the edge baked into the key (one frame). Both by the same painter\'s rules; the floor is land 1\'s painted floor as the game\'s window draws it, cut at its palest and its darkest place. ' + ', '.join(f'{WINDOW_WORDS.get(w, w)} at {v:.1f} px a L' for w, v in px.items()) + '. The 300 percent is the page\'s nearest pixel.',
+            'MEASURED, the megabytes: ' + '; '.join(mbs) + '. ' + peaks,
+            f'MEASURED, the differences (on the stills at 100 percent, in each body\'s box): {len(pairs) - same} of {len(pairs)} pairs differ, both windows together (every pair is in baked-edge.json). Under each pair: the pixels that differ at all, those that differ by more than 15 of 255, and the most any channel differs.',
+            'WORST FIRST, in this window: ' + '; '.join(f'{("the elite" if p["elite"] else "the regular")} {p["moment"]}, {WINDOW_WORDS.get(p["window"], p["window"]).split(",")[0]}, {p["floor"]} floor: {p["pxOver15"]} px over 15, the most {p["most"]}' for p in [q for q in worst if q['window'] == WINDOW][:6]) + '.',
+            'THE ELITE is a part of its own (its keys, its edge and its head layers); baked with the regulars by the lead\'s word of Dec 6, 2026, 1:27 AM MT. FROZEN here is the body as its painter holds it frozen, alone on the floor; the veil of ice of the level, the rim beside a health mark and the pale line of a danger mark are on the sheets "the baked edge in the level" (the real level, both ways).',
+            'AT A HIT the white shape of a baked body covers its dark edge for the length of the flash (two-layered it lies inside the edge): TAKEN AS IT IS for the regulars by the lead\'s ruling of Dec 6, 2026, 1:25 AM MT. With flashing reduced and off the painter lays what the player\'s word says, both ways.',
+            'The pictures are generated working pictures, NOT APPROVED. ' + STATUS,
+        ]
+        title = f'THE DARK EDGE BAKED INTO THE KEY: the Boar Raider two-layered (left of each pair) and baked (right), {WINDOW_WORDS.get(WINDOW, WINDOW)}, main {opt["main"]}'
+        lines = [l for t in legend for l in wrap(t, font, WIDTH - 2 * PAD) + ['']]
+        hit_h = 0
+        if hit:
+            hz = 6
+            hit_cut = {w: hit['cut'][(w, 1)].resize((hit['cut'][(w, 1)].width * hz, hit['cut'][(w, 1)].height * hz), Image.NEAREST) for w in ('two', 'baked')}
+            hit_h = hit_cut['two'].height + 60
+        height = PAD + 30 + len(lines) * 19 + hit_h
+        for window, floor, rows in blocks:
+            height += 34 + sum(max(p['cut'][('two', z)].height for p in row) + 56 + 22 for _, z, row in rows)
+        sheet = Image.new('RGB', (WIDTH, height + PAD), PAPER)
+        d = ImageDraw.Draw(sheet)
+        y = PAD
+        d.text((PAD, y), title, font=head, fill=HEAD); y += 30
+        for l in lines:
+            d.text((PAD, y), l, font=font, fill=INK); y += 19
+        if hit:
+            d.text((PAD, y), f'THE FAULT SEEN FIRST, at 600 percent: {hit["moment"]}, {WINDOW_WORDS.get(hit["window"], hit["window"])}, {hit["floor"]} floor. Two-layered, the white shape of the flash lies inside the dark edge; baked, the white shape is the key\'s, which holds the edge, so the white covers the dark edge for the length of the hit.', font=font, fill=HEAD)
+            y += 24
+            x = PAD
+            for w, word in (('two', 'two-layered (today)'), ('baked', 'baked')):
+                sheet.paste(hit_cut[w], (x, y)); d.text((x, y + hit_cut[w].height + 4), word, font=font, fill=INK); x += hit_cut[w].width + 2 * GAP
+            y += hit_cut['two'].height + 36
+        for window, floor, rows in blocks:
+            d.text((PAD, y), f'{WINDOW_WORDS.get(window, window).upper()}, THE {floor.upper()} FLOOR', font=head, fill=HEAD); y += 34
+            for part, z, row in rows:
+                d.text((PAD, y), f'{named(part, elite_of[part])}, at {z * 100} percent', font=font, fill=HEAD); y += 22
+                x, hmax = PAD, max(p['cut'][('two', z)].height for p in row)
+                for p in row:
+                    a, b = p['cut'][('two', z)], p['cut'][('baked', z)]
+                    sheet.paste(a, (x, y)); sheet.paste(b, (x + a.width + GAP, y))
+                    wpair = 2 * a.width + GAP
+                    for n, l in enumerate(wrap(p['moment'], small, max(wpair, 120))[:2] if z > 1 else []):
+                        d.text((x, y + hmax + 3 + n * 14), l, font=small, fill=INK)
+                    if z > 1:
+                        d.text((x, y + hmax + 3 + 28, ), f'{p["pxDiffer"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}', font=small, fill=(170, 170, 160))
+                    x += wpair + 2 * GAP
+                y += hmax + (56 if z > 1 else 14)
+        sheet = sheet.crop((0, 0, WIDTH, y + PAD))
+        out_dir = opt.get('out', os.path.join(HERE, 'proof'))
+        os.makedirs(out_dir, exist_ok=True)
+        name = f'Dusk Knight - Boar Raider, {WINDOW_WORDS.get(WINDOW, WINDOW).split(",")[0]}, the dark edge two-layered beside baked at 100 and 300 percent (main {opt["main"]}) - {sheet.width}x{sheet.height}.jpg'
+        path = os.path.join(out_dir, name)
+        sheet.save(path, quality=92)
+        names.append(name)
+        print(f'WROTE {name} {os.path.getsize(path)} bytes')
+    facts = {'sheets': names, 'two': said['two']['tree'], 'baked': said['baked']['tree'], 'main': opt['main'], 'ledger': led, 'pack': {w: said[w]['pack'] for w in ('two', 'baked')},
              'pairs': [{k: v for k, v in p.items() if k != 'cut'} for p in pairs], 'pairsTheSame': same}
     json.dump(facts, open(os.path.join(out_dir, 'baked-edge.json'), 'w'), indent=1)
-    print(f'WROTE {name} {os.path.getsize(path)} bytes')
     for p in worst[:6]:
         print(f'  {p["part"]} {p["moment"]}, {p["window"]}, {p["floor"]}: {p["pxDiffer"]} of {p["px"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}')
+
+
+LEVEL_WANT = {'elite': 'AN ELITE WITH ITS RIM AND ITS HEALTH MARK', 'line': 'A BODY THE PALE LINE OF A WARNING MARK CROSSES', 'danger': 'A BODY STANDING IN A WARNING MARK OF DANGER'}
+LEVEL_WHAT = {'thawed': 'as the rules have it at that tick', 'game': 'the same tick, the body shown frozen (a stand-in of the page): the veil of ice over it'}
+# the sheet's own: half the side of the cut about the body, in lengths of the level at the still's own px a L
+LEVEL_HALF_L = 1.25
+
+
+def level(args):
+    opt = {args[i][2:]: args[i + 1] for i in range(0, len(args), 2)}
+    for k in ('two', 'baked', 'main'):
+        if k not in opt:
+            raise SystemExit(__doc__)
+    said = {w: json.load(open(os.path.join(opt[w], 'ICE-LEVEL.json'))) for w in ('two', 'baked')}
+    for k in ('seed', 'windows', 'wants', 'only', 'from', 'within'):
+        if said['two'][k] != said['baked'][k]:
+            raise SystemExit(f'the two runs are not of one {k}: {said["two"][k]} and {said["baked"][k]}')
+    by = {w: {(s['window'], s['want'], s['what']): s for s in said[w]['stills']} for w in ('two', 'baked')}
+    pairs, same = [], 0
+    for window in said['two']['windows']:
+        for want in said['two']['wants']:
+            for what in LEVEL_WHAT:
+                a, b = by['two'].get((window, want, what)), by['baked'].get((window, want, what))
+                if a is None or b is None:
+                    print(f'NOT FOUND by the rules in one of the runs: {window}, {want}, {what}')
+                    continue
+                for k in ('tick', 'id', 'part', 'form', 'width', 'height'):
+                    if a[k] != b[k]:
+                        raise SystemExit(f'{window}, {want}: the two runs differ in {k}: {a[k]} and {b[k]} (one seed should give one tick and one body)')
+                if a['part'] in said['two']['bakedParts'] or a['part'] not in said['baked']['bakedParts']:
+                    raise SystemExit(f'{window}, {want}: {a["part"]} is not two-layered in {opt["two"]} and baked in {opt["baked"]}')
+                im = {w: Image.open(os.path.join(opt[w], os.path.basename(s['file']))).convert('RGB') for w, s in (('two', a), ('baked', b))}
+                half = int(round(LEVEL_HALF_L * a['at']['pxPerL']))
+                cx, cy = int(round(a['at']['px'])), int(round(a['at']['py']))
+                box = (max(0, cx - half), max(0, cy - half), min(a['width'], cx + half), min(a['height'], cy + half))
+                cut = {w: im[w].crop(box) for w in im}
+                d = np.abs(np.asarray(cut['two']).astype(int) - np.asarray(cut['baked']).astype(int)).max(-1)
+                if not d.any():
+                    same += 1
+                pairs.append({'window': window, 'want': want, 'what': what, 'part': a['part'], 'form': a['form'], 'id': a['id'], 'tick': a['tick'], 'clockS': a['clockS'], 'pxPerL': a['at']['pxPerL'],
+                              'marks': [t['attack'] for t in a.get('tells', [])], 'box': list(box), 'px': int(d.size), 'pxDiffer': int((d > 0).sum()), 'pxOver15': int((d > 15).sum()), 'most': int(d.max()), 'cut': cut})
+    if not pairs:
+        raise SystemExit('no pair was read')
+    if same:
+        raise SystemExit(f'THE CUTS OF THE TWO WAYS DO NOT DIFFER in {same} of {len(pairs)} pairs: nothing is proved by setting those side by side')
+    print(f'PROVED: the cuts of the two ways differ in all {len(pairs)} pairs')
+
+    font, small, head = ImageFont.load_default(size=15), ImageFont.load_default(size=13), ImageFont.load_default(size=20)
+    probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+
+    def wrap(text, f, width):
+        lines, line = [], ''
+        for word in text.split(' '):
+            t = (line + ' ' + word).strip()
+            if probe.textlength(t, font=f) <= width or not line:
+                line = t
+            else:
+                lines.append(line); line = word
+        return lines + ([line] if line else [])
+
+    def body(part):
+        return ' '.join(w.capitalize() for w in part.split('-')[2:] if w != 'elite')
+
+    Z = 3
+    out_dir = opt.get('out', os.path.join(HERE, 'proof'))
+    os.makedirs(out_dir, exist_ok=True)
+    names = []
+    worst = sorted(pairs, key=lambda p: (-p['pxOver15'], -p['most'], -p['pxDiffer']))
+    for window in said['two']['windows']:
+        ps = [p for p in pairs if p['window'] == window]
+        if not ps:
+            continue
+        side = max(p['cut']['two'].width for p in ps)
+        WIDTH = max(2 * (2 * side * Z + GAP) + 2 * GAP + 2 * PAD, 1500)
+        legend = [
+            f'MADE BY assets-src/body-common/baked-proof.py level from the stills of src/world/bodies/dev/ice-level.mjs: THE REAL LEVEL of land 1, the game\'s own painted floor, its own marks of danger and of health, the rules riding seed {said["two"]["seed"]} with the page\'s rider; {said["two"]["browser"]}. TWO-LAYERED: the tree {said["two"]["tree"]}. BAKED: the tree {said["baked"]["tree"]}. One seed gives one tick and one body in both runs (held by the script).',
+            f'EACH PAIR: left the body as today (its key, then its dark edge, a frame of its own), right the same body at the same tick with the edge baked into its key (one frame). Cut about the body, {2 * LEVEL_HALF_L:g} lengths of the level a side, at {WINDOW_WORDS.get(window, window)}, {ps[0]["pxPerL"]:.2f} px a L (the level\'s closer start). Above at {Z * 100} percent (this script\'s enlargement, nearest pixel), under it the same at 100 percent.',
+            'THE FREEZE IS A STAND-IN: the rules froze no such body well inside the view on this seed, so the page shows the body frozen in a COPY of the state at a tick the rules gave; the run is not touched. The floor, the marks, the rim, the health mark and the veil are the game\'s own drawing.',
+            f'MEASURED, the differences in each cut at 100 percent, WORST FIRST: ' + '; '.join(f'{body(p["part"])}{" (elite)" if p["form"] == "elite" else ""}, {LEVEL_WANT[p["want"]].lower()}, {"frozen" if p["what"] == "game" else "not frozen"}: {p["pxDiffer"]} of {p["px"]} px differ, {p["pxOver15"]} over 15, the most {p["most"]}' for p in sorted(ps, key=lambda p: (-p['pxOver15'], -p['most'], -p['pxDiffer']))) + '.',
+            'The pictures are generated working pictures, NOT APPROVED. ' + STATUS,
+        ]
+        title = f'THE DARK EDGE BAKED INTO THE KEY, IN THE LEVEL: two-layered (left of each pair) and baked (right), {WINDOW_WORDS.get(window, window)}, main {opt["main"]}'
+        lines = [l for t in legend for l in wrap(t, font, WIDTH - 2 * PAD) + ['']]
+        wants = [w for w in said['two']['wants'] if any(p['want'] == w for p in ps)]
+        height = PAD + 30 + len(lines) * 19 + sum(30 + max(p['cut']['two'].height for p in ps if p['want'] == w) * (Z + 1) + 60 + 3 * GAP for w in wants) + PAD
+        sheet = Image.new('RGB', (WIDTH, height), PAPER)
+        d = ImageDraw.Draw(sheet)
+        y = PAD
+        d.text((PAD, y), title, font=head, fill=HEAD); y += 30
+        for l in lines:
+            d.text((PAD, y), l, font=font, fill=INK); y += 19
+        for w in wants:
+            row = [p for p in ps if p['want'] == w]
+            p0 = row[0]
+            d.text((PAD, y), f'{LEVEL_WANT[w]}: the {body(p0["part"])}{" as an elite" if p0["form"] == "elite" else ""}, second {p0["clockS"]:.2f} of the run' + (f'; the mark: {", ".join(p0["marks"])}' if p0['marks'] else ''), font=font, fill=HEAD); y += 30
+            x, hmax = PAD, max(p['cut']['two'].height for p in row)
+            for p in row:
+                big = {k: v.resize((v.width * Z, v.height * Z), Image.NEAREST) for k, v in p['cut'].items()}
+                sheet.paste(big['two'], (x, y)); sheet.paste(big['baked'], (x + big['two'].width + GAP, y))
+                d.text((x, y + hmax * Z + 4), LEVEL_WHAT[p['what']], font=small, fill=INK)
+                d.text((x, y + hmax * Z + 20), f'{p["pxDiffer"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}', font=small, fill=(170, 170, 160))
+                sheet.paste(p['cut']['two'], (x, y + hmax * Z + 44)); sheet.paste(p['cut']['baked'], (x + p['cut']['two'].width + GAP, y + hmax * Z + 44))
+                x += 2 * big['two'].width + GAP + 2 * GAP
+            y += hmax * (Z + 1) + 44 + 2 * GAP
+        sheet = sheet.crop((0, 0, WIDTH, y + PAD))
+        name = f'Dusk Knight - the baked edge in the level, {WINDOW_WORDS.get(window, window).split(",")[0]}, two-layered beside baked at 300 and 100 percent (main {opt["main"]}) - {sheet.width}x{sheet.height}.jpg'
+        path = os.path.join(out_dir, name)
+        sheet.save(path, quality=92)
+        names.append(name)
+        print(f'WROTE {name} {os.path.getsize(path)} bytes')
+    json.dump({'sheets': names, 'two': said['two']['tree'], 'baked': said['baked']['tree'], 'main': opt['main'], 'seed': said['two']['seed'], 'freeze': said['two']['freeze'],
+               'pairs': [{k: v for k, v in p.items() if k != 'cut'} for p in pairs]}, open(os.path.join(out_dir, 'baked-level.json'), 'w'), indent=1)
+    for p in worst[:6]:
+        print(f'  {p["part"]} {p["want"]} {p["what"]}, {p["window"]}: {p["pxDiffer"]} of {p["px"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}')
 
 
 if __name__ == '__main__':
@@ -251,5 +376,7 @@ if __name__ == '__main__':
         ledger(sys.argv[2], sys.argv[3:])
     elif len(sys.argv) >= 2 and sys.argv[1] == 'sheet':
         main(sys.argv[2:])
+    elif len(sys.argv) >= 2 and sys.argv[1] == 'level':
+        level(sys.argv[2:])
     else:
         raise SystemExit(__doc__)

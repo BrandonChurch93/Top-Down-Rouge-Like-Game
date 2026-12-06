@@ -761,10 +761,11 @@ function rideToHit(seconds: number, part: string, form: 'regular' | 'elite', alo
  * Ride on, a tick at a time, until a painted body stands well inside the view and clear of the knight
  * (rideToFrozen's framing) as the proof asks: `elite`, an elite (who wears a health mark); `danger`, a body
  * whose place lies in a mark of danger on the ground that still warns (a hazard of the rules in its tell,
- * whoever made it), and has for `into` ticks. At most `seconds` more of the rules' clock. What was found, or
- * null. For the stand-in of `standIn`.
+ * whoever made it), and has for `into` ticks; `line`, a body the border of such a mark crosses (its place outside
+ * the mark, its own circle of the rules touching it: the mark's pale line runs by its feet). At most `seconds` more of the rules' clock. What was found, or
+ * null. For the stand-in of `standIn`. `parts`: only a body of one of these parts (the baked edge's proof asks a baked one).
  */
-function rideToTell(seconds: number, into: number, want: 'elite' | 'danger'): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; pxPerL: number; tells: { id: number; attack: string; phase: string; liveAt: number; ownerId: number }[] } | null {
+function rideToTell(seconds: number, into: number, want: 'elite' | 'danger' | 'line', parts?: readonly string[]): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; pxPerL: number; tells: { id: number; attack: string; phase: string; liveAt: number; ownerId: number }[] } | null {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
@@ -776,13 +777,16 @@ function rideToTell(seconds: number, into: number, want: 'elite' | 'danger'): { 
     const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
     const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
     const under = (e: { pos: { x: number; y: number } }) => st.hazards.filter((h) => h.phase === 'tell' && shapeTouches(h.shape, e.pos, 0));
-    const asked = st.enemies.filter((e) => e.hp > 0 && BODIES.some((b) => b.id === e.body && b.forms.includes(e.form)) && (want === 'elite' ? e.form === 'elite' : under(e).length > 0));
+    // `line`: the mark's border crosses the body's own circle of the rules (its place outside the mark, its circle touching it)
+    const onLine = (e: { pos: { x: number; y: number }; radius: number }) => st.hazards.filter((h) => h.phase === 'tell' && shapeTouches(h.shape, e.pos, e.radius) && !shapeTouches(h.shape, e.pos, 0));
+    const marks = want === 'line' ? onLine : under;
+    const asked = st.enemies.filter((e) => e.hp > 0 && BODIES.some((b) => b.id === e.body && b.forms.includes(e.form) && (parts === undefined || parts.includes(b.part))) && (want === 'elite' ? e.form === 'elite' : marks(e).length > 0));
     for (const id of since.keys()) if (!asked.some((e) => e.id === id)) since.delete(id);
     for (const e of asked) {
       if (!since.has(e.id)) since.set(e.id, now);
       if (now - since.get(e.id)! < into || !inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
       const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form))!;
-      const tells = under(e).map((h) => ({ id: h.id, attack: h.attack, phase: h.phase, liveAt: h.liveAt, ownerId: h.ownerId }));
+      const tells = marks(e).map((h) => ({ id: h.id, attack: h.attack, phase: h.phase, liveAt: h.liveAt, ownerId: h.ownerId }));
       return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, x: e.pos.x, y: e.pos.y, pxPerL: k, tells };
     }
   }
