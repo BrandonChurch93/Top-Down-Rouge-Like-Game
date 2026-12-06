@@ -2,6 +2,59 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 6:34 AM MT: T51, THE HEAVY RIDE'S ROW WRITTEN ON THE THIRD HEAD ebe45feb, and the morning's checks on the three heads
+
+THIS COMMIT is one child of origin trial/t51c ebe45feb9a429af5d879d4f8982cd0c675acf792 (tree
+d01f2a86cc81c353ff029bbb73a707a4fc19a144). It moves pipeline/PICTURE-MEMORY.page.json (the row's file, written by the
+ride), pipeline/PICTURE-MEMORY.tsv (the ledger made again from it by `node src/app/doorways/picture-memory.mjs`: its
+"played" line and its three "forecast" lines, no row of a picture) and this report. Nothing else; no hand's edit.
+
+THE --write RIDE, MEASURED: `node tests/doorways/picture-memory-check.mjs --write` on the plain build of ebe45feb
+(build exit 0), alone, niced, 6:10:02 to 6:33:12 AM (23 min 10 s), exit 0, last line "picture-memory: PASS": 110
+PASS, 0 FAIL. The two level-change clauses are ridden and green on the six judged rides made anew: "ipad: a change
+of level is ridden by the game's own road (judged/la1-1-none-seed-20261202-ipad.json ...)" by Next and by Retry,
+with their peaks (by Next 196.2 MB, by Retry 188.0 MB). The lord's Victory by Retry and by Continue: 257.9 MB.
+
+THE ROW, MEASURED, bytes held beside the land at the highest count of the heavy moments (T50's row before it):
+wide 109,918,640 (106,901,988); iPad 116,418,996 (113,402,344); upright phone 121,190,820 (118,370,776); sideways
+phone 118,274,468 (115,192,280). The same four figures as the red ride on the first head measured.
+THE LEDGER after it, MEASURED by `--check`: PASS; 326 pictures; PEAK 298.4 MB of 300 (the base 75.4, kept 19.7,
+over 21.4, asked 36.3, the page 2.2, LA1.10 143.4); PLAYED iPad 116.4 MB beside its land on chest/chest_lands, with
+LA1.10 259.8 MB of the tripwire 290. The forecast line of LA1 now reads 276.5 to 278.4 MB of 290.
+WHY THE ROW GREW by about 3.0 MB, MEASURED by the files: the shared sheet assets/common/common-0.webp grew by
+1,671,168 B and the kit's new assets/ui/kit/plate.boss_name.tall.png holds 1,411,020 B through every ride (see
+below). Their sum is 3,082,188 B, the sideways phone's growth to the byte; wide and iPad grew 65,536 B less and
+the upright phone 262,144 B less: UNKNOWN where, not searched (the lead's word: no search before this ride).
+
+MEASURED on this tree (the row's two files over ebe45feb, before the report's text), alone: my quick list 33
+files, 218 passed, 3 expected fail, 0 failed, 0 skipped (6:33:45 to 6:34:04 AM); tsc --noEmit exit 0 (6:34:04 to
+6:34:17 AM). NOT RUN on this sha: the whole npm test, the played check without --write (the clause "the heavy ride
+holds no tenth of a MB more beside its land than the ledger's row says" is the trial's to judge on this sha), the
+stand-in check and the whole page check on the third head, the draw-cost check (owed on the landed main: T51 moved
+packs). PICKS: 0 new. Free disk 3.3 GB.
+
+THE MORNING'S CHECKS BEFORE IT, all MEASURED, alone, on plain builds:
+- First head 586bae19 (tree c0162015): the ledger PASS, peak 298.4 of 300 (4:57 AM). The --write ride 4:58:08 to
+  5:19:39 AM, exit 1: 104 PASS, 2 FAIL, the two level-change clauses NOT RIDDEN (the judged ride was of T50's data
+  set dda77d72; the data set of the head 7cfd53ae). Told, not mended; no row written from a red ride (the lead's
+  yes of 5:18 AM), the page file put back.
+- DOES A RIDE LOAD plate.boss_name.tall.png: YES. The built page of 586bae19, iPad window, by the ledger's own tally
+  of textures (5:20 to 5:22 AM; a probe of my machine, /tmp/row2/loads.mjs, not in the tree): on the Title 0
+  textures of 1809x195, in the ride of level 1 of land 1 (step 121) 1 held, and 1 of 1674x147. STATED by reading:
+  its row holds "run" in the register and in the pack, and the kit makes every row of a ride's at the ride's
+  telling (src/ui/paint.ts `hold`, src/ui/kit-register.ts `heldIn`), named by a line of src or not.
+- The whole page check on 586bae19: 5:22:28 to 5:58:13 AM (35 min 45 s), exit 0, "page-check: all passed", 751
+  PASS, 0 FAIL, 2 NOTE; the clause red on main 06f459f6 (phoneUpright net (2), "with the net back") green, ticks
+  [935, 966].
+- The stand-in check: NOT RUN on the first head (known red there by the trial's log: the kit in two parts, Ride
+  pressed before the rest of the kit had come). On the second head f009e439 (tree fdac4e90), all four windows,
+  6:06:58 to 6:09:23 AM, exit 0: 54 PASS, 0 FAIL; in ride 1 of every window 0 files of the menus asked from the
+  ride's beginning on and 0 frames holding the menus' pictures and a land's together.
+- MY WAY FOR T52, a row to weigh and not built: the ride's telling lets the Title's pictures go at the press and
+  the rest of the kit skips the menus' rows while a ride is in hand. Beside it, STATED by sum from the ledger: a
+  first ride on LA1.10 pressed before the kit is whole could hold the base 75.4 + the menus 58.9 + the land 143.4
+  + the page 2.2 = 279.9 MB of 290 on the iPad if the browser keeps the decoded menus while they come.
+
 ## Dec 6, 2026, 4:56 AM MT: ROW 2, THE SECOND RIDES OF THE THREE TOUCH WINDOWS (what they add)
 
 This commit is the report alone over the handed 3dedf2c4; it is NO new hand-in and holds no code.
