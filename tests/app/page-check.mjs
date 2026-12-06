@@ -2189,6 +2189,10 @@ try {
     say(plainZoom.length === 0 && reviewZoom.length > 0, `review: the plain build holds neither the door's choice of the field's view nor its rows' control (no script of dist/ holds the caption's name or the control's: ${plainZoom.length}); the review copy holds both in ${reviewZoom.join(', ') || 'none'}`);
     // The rows of the list as the data holds them (src/data/settings.json `field_zoom_start_choices`): no value is typed here.
     const zoomRows = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8')).field_zoom_start_choices?.value ?? [];
+    // The row the review copy opens at (kit/addenda/034, rule 1: src/data/settings.json `field_zoom_review_start`), and
+    // the first row of the list that is not it: the one pressed below, so that a press chooses and does not let go.
+    const zoomPick = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8')).field_zoom_review_start?.value ?? null;
+    const zoomOther = zoomRows.findIndex((row) => row !== zoomPick);
     // The lands the door opens: the lands whose pack is on the list `npm run art` wrote (src/world/sheets/packs.json).
     const listed = JSON.parse(readFileSync(at('src', 'world', 'sheets', 'packs.json'), 'utf8')).packs;
     if (made.status === 0) {
@@ -2216,7 +2220,7 @@ try {
           g.pressControl('menu.title.ride');
           const TRIES = 600;
           for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
-          return { level: g.state() === null ? null : String(g.state().meta.start.level), screen: g.screen().id, carries: g.state() === null ? null : 'fieldZoomStart' in g.state().meta.start };
+          return { level: g.state() === null ? null : String(g.state().meta.start.level), screen: g.screen().id, carries: g.state() === null ? null : 'fieldZoomStart' in g.state().meta.start, start: g.state()?.meta.start.fieldZoomStart ?? null, zoom: g.state()?.view.zoom ?? null };
         });
         const plain = await open(site.url);
         const plainTitle = await titleOf(plain);
@@ -2235,19 +2239,38 @@ try {
           `${name}: review: the first press of RIDE rides the level the plain page's rides: ${JSON.stringify({ plain: plainRide, review: reviewRide, faults: first.faults })}`);
         await first.context.close();
 
-        // THE DOOR'S CHOICE, PLAYED (addendum 032, rules 4 and 8): the door opens with none chosen and the ride above
-        // carried none; here the closest row of the list is pressed on the fresh Title, the Title stays and says so,
-        // and RIDE's start carries that row, the field of the ride standing closer than the window itself.
+        // THE DOOR'S CHOICE, PLAYED (addendum 032, rules 4 and 8; addendum 034, rules 1 and 2). The copy opens with the
+        // row `field_zoom_review_start` chosen: the ride above carried it from the first press, with no press of a row.
+        // Here, on a copy opened anew, that row pressed is let go and RIDE's start carries none; then, on a third,
+        // another row of the list is pressed on the fresh Title, the Title stays, and RIDE's start carries that row.
+        const letGo = await open(reviewSite.url);
+        const gone = await letGo.run(async ({ prefix, at }) => {
+          const g = window.game;
+          await g.draw();
+          const pressed = at < 0 ? false : g.pressControl(`${prefix}${at}`);
+          await g.draw();
+          const screen = g.screen().id;
+          g.pressControl('menu.title.ride');
+          const TRIES = 600;
+          for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
+          const state = g.state();
+          return { pressed, screen, carries: state === null ? null : 'fieldZoomStart' in state.meta.start, zoom: state?.view.zoom ?? null, level: state === null ? null : String(state.meta.start.level) };
+        }, { prefix: zoomId, at: zoomRows.indexOf(zoomPick) });
+        say(zoomPick !== null && zoomRows.includes(zoomPick) && reviewRide.carries === true && reviewRide.start === zoomPick && reviewRide.zoom === zoomPick && plainRide.carries === false
+          && gone.pressed === true && gone.screen === 'title' && gone.carries === false && gone.zoom === plainRide.zoom && gone.level === plainRide.level && letGo.faults.length === 0,
+          `${name}: review: the copy opens with the row ${zoomPick} chosen (addendum 034): its first ride carries it and its field stands at it with no row pressed, the plain page's carries none; that row pressed on a copy opened anew is let go, the Title stays, and RIDE's start carries none, the field standing where the plain page's stands: ${JSON.stringify({ plain: plainRide, review: reviewRide, gone, faults: letGo.faults }).slice(0, 500)}`);
+        await letGo.context.close();
+
         const zoomed = await open(reviewSite.url);
-        const chose = await zoomed.run(async (prefix) => {
+        const chose = await zoomed.run(async ({ prefix, at }) => {
           const g = window.game;
           await g.draw();
           const rows = g.controls().filter((c) => c.id.startsWith(prefix));
-          const row = rows.find((c) => c.id === `${prefix}0`);
+          const row = rows.find((c) => c.id === `${prefix}${at}`);
           const pressed = row === undefined ? false : g.pressControl(row.id);
           await g.draw();
           return { rows: rows.map((c) => ({ id: c.id, enabled: c.enabled })), pressed, screen: g.screen().id };
-        }, zoomId);
+        }, { prefix: zoomId, at: zoomOther });
         await still(zoomed.page, `review--${name}--field-view`);
         const zoomRide = await zoomed.run(async () => {
           const g = window.game;
@@ -2258,9 +2281,8 @@ try {
           return state === null ? { start: null } : { start: state.meta.start.fieldZoomStart ?? null, zoom: state.view.zoom, tick: state.clock.tick, level: String(state.meta.start.level) };
         });
         say(zoomRows.length > 1 && (chose.rows ?? []).length === zoomRows.length && (chose.rows ?? []).every((c) => c.enabled) && chose.pressed === true && chose.screen === 'title'
-          && plainRide.carries === false && reviewRide.carries === false
-          && zoomRide.start === zoomRows[0] && zoomRide.zoom >= zoomRows[0] && zoomRide.zoom < zoomRows[zoomRows.length - 1] && zoomRide.level === plainRide.level && zoomed.faults.length === 0,
-          `${name}: review: the fresh Title shows the ${zoomRows.length} rows of the field's view, each taking a press; with none chosen the ride's start carries none (the plain page's too); the closest row pressed, the Title stays and RIDE's start carries ${zoomRows[0]}, the field standing closer than the window: ${JSON.stringify({ chose, ride: zoomRide, faults: zoomed.faults }).slice(0, 500)}`);
+          && zoomOther >= 0 && zoomRide.start === zoomRows[zoomOther] && zoomRide.zoom >= zoomRows[zoomOther] && zoomRide.zoom < zoomRows[zoomRows.length - 1] && zoomRide.level === plainRide.level && zoomed.faults.length === 0,
+          `${name}: review: the fresh Title shows the ${zoomRows.length} rows of the field's view, each taking a press; a row that is not the one the copy opened at pressed, the Title stays and RIDE's start carries it (${zoomRows[zoomOther]}), the field standing closer than the window: ${JSON.stringify({ chose, ride: zoomRide, faults: zoomed.faults }).slice(0, 500)}`);
         // RESTART FROM PAUSE (the door's pick 5 (c); the lead's word of Dec 5, 2026, 3:54 PM MT: "play it in your
         // whole page check"): the ride above is ridden on, paused and restarted by its own controls; the ride that
         // begins is a new one from its first tick, and its start carries the row the door still says.
@@ -2283,8 +2305,8 @@ try {
           return { before, walk, after: state === null ? null : { tick: state.clock.tick, seed: state.meta.seed ?? null, start: state.meta.start.fieldZoomStart ?? null, zoom: state.view.zoom, level: String(state.meta.start.level), ended: state.run.end !== null } };
         });
         say(again.before !== null && again.after !== null && (again.walk ?? []).every((w) => w.took === true) && again.after.ended === false
-          && again.after.tick < again.before.tick && again.after.level === zoomRide.level && again.after.start === zoomRows[0] && again.after.zoom >= zoomRows[0] && again.after.zoom < zoomRows[zoomRows.length - 1] && zoomed.faults.length === 0,
-          `${name}: review: Restart from Pause (Pause, Restart, its confirm, each taking its press) begins the level anew from its first ticks, and that start carries the row the door says (${zoomRows[0]}): ${JSON.stringify({ ...again, faults: zoomed.faults }).slice(0, 600)}`);
+          && again.after.tick < again.before.tick && again.after.level === zoomRide.level && again.after.start === zoomRows[zoomOther] && again.after.zoom >= zoomRows[zoomOther] && again.after.zoom < zoomRows[zoomRows.length - 1] && zoomed.faults.length === 0,
+          `${name}: review: Restart from Pause (Pause, Restart, its confirm, each taking its press) begins the level anew from its first ticks, and that start carries the row the door says (${zoomRows[zoomOther]}): ${JSON.stringify({ ...again, faults: zoomed.faults }).slice(0, 600)}`);
         await zoomed.context.close();
 
         // The walk of Level Select: every land of the World Map, by its plaque; ENTER where it takes a press.
