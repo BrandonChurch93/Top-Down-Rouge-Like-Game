@@ -67,8 +67,8 @@ const telling = (f: F): boolean => own(f).phase === 'tell' && own(f).attack === 
 const copyOf = (marks: readonly Vec[]): Vec[] => marks.map((p) => ({ x: p.x, y: p.y }));
 
 /** What the watch keeps of a ride: the calls told, and of the call under way its points, its ticks and the helpers asked before it. */
-interface Watch { calls: number; ended: number; told: boolean; at: Vec[]; from: number; liveAt: number; helpers: number }
-const watchOf = (f: F): Watch => ({ calls: 0, ended: 0, told: false, at: [], from: -1, liveAt: -1, helpers: f.calls.helpers.length });
+interface Watch { calls: number; ended: number; came: number; told: boolean; at: Vec[]; from: number; liveAt: number; helpers: number }
+const watchOf = (f: F): Watch => ({ calls: 0, ended: 0, came: 0, told: false, at: [], from: -1, liveAt: -1, helpers: f.calls.helpers.length });
 
 /** One tick's reading, after the role's move: the header's words. */
 function read(f: F, w: Watch): void {
@@ -113,11 +113,13 @@ function read(f: F, w: Watch): void {
   expect('entryMarks' in f.fight, `no key outside a call's tell, tick ${now} (the bag: ${bag.phase} ${bag.attack})`).toBe(false);
   expect(key).toBeNull();
   if (w.told && bag.phase === 'strike' && bag.attack === 'call') {
-    // The tell ended on the tick the key said, and the Fliers step in on it at the points it told, in their order.
+    // The tell ended on the tick the key said, and the Fliers step in on it at the points it told, in their
+    // order: as many as the cap leaves room for (l.455, l.107), so none where the Fliers of the calls before
+    // still fill it (nothing kills a helper in the fixture).
     expect(now).toBe(w.liveAt);
     const asked = f.calls.helpers.slice(w.helpers).map((h) => h.mark);
-    expect(asked.length).toBeGreaterThan(0);
     expect(asked).toEqual(w.at.slice(0, asked.length));
+    w.came += asked.length;
     w.ended += 1;
   }
   w.told = false;
@@ -154,9 +156,11 @@ describe('the Skylord\'s Rookery Call tells its entry marks in the contract\'s w
     for (const strong of [false, true]) {
       const f = plain(strong);
       const w = ride(f, LOOPS);
-      // A call in every loop (the loop of both forms holds one Rookery Call), each told and each ended in its Fliers' coming.
+      // A call in every loop (the loop of both forms holds one Rookery Call), each told and each ended on the tick told.
       expect(w.calls, `calls told, strong ${strong}`).toBe(LOOPS);
       expect(w.ended).toBe(LOOPS);
+      // Fliers came at the points told (the first call's, into an empty ring, at the least).
+      expect(w.came).toBeGreaterThan(0);
       expect(w.at).toHaveLength(f.kit.call.fliers);
       expect(w.liveAt - w.from).toBeGreaterThan(1);
     }
@@ -244,7 +248,7 @@ describe('the Skylord\'s Rookery Call tells its entry marks in the contract\'s w
         const f = built(strong, land);
         const w = ride(f, LOOPS);
         calls += w.calls;
-        rows.push(`land ${land}${strong ? ' stronger' : ''}: ${w.calls} calls told in ${LOOPS} loops, ${w.ended} ended in their Fliers' coming, ${w.at.length} points`);
+        rows.push(`land ${land}${strong ? ' stronger' : ''}: ${w.calls} calls told in ${LOOPS} loops, ${w.ended} ended at the tick told, ${w.came} Fliers came at the points told, ${w.at.length} points`);
       }
     }
     console.info(`skylord-entry-marks, the built signatures:\n${rows.join('\n')}`);
