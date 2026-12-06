@@ -12542,6 +12542,90 @@
       "unit": "",
       "value": 1
     },
+    "touch_knob_diameter_large_pt": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 70
+    },
+    "touch_knob_diameter_medium_pt": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 58
+    },
+    "touch_knob_diameter_small_pt": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 46
+    },
+    "touch_knob_disc_pct": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 75
+    },
+    "touch_knob_of_ring_pct": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 40
+    },
+    "touch_knob_rim_pt": {
+      "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 2
+    },
+    "touch_ring_diameter_large_pt": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 174
+    },
+    "touch_ring_diameter_medium_pt": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 145
+    },
+    "touch_ring_diameter_small_pt": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 116
+    },
+    "touch_ring_inside_pct": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 10
+    },
+    "touch_ring_line_pct": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 65
+    },
+    "touch_ring_line_pt": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 3
+    },
+    "touch_ring_outer_line_pct": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 35
+    },
+    "touch_ring_outer_line_pt": {
+      "raw": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 1
+    },
     "touch_stick_chase_beyond_radii": {
       "raw": "the anchor softly chases the thumb if dragged beyond `1.35x` radius",
       "readFromProse": true,

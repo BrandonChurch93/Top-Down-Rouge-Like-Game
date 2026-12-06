@@ -2,6 +2,26 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 9:03 PM MT: DV68: the look of the touch stick (its ring and its knob) as fourteen values of the prose, one child over the T50 data child, for the apps builder's row of T50
+
+MOVES src/data/MANIFEST.json: data set 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d (DV67, the T50 child 00a9874b) to 1979bb2f70aea059a79e12b371797ad6b9b0113bda0c37e1e22b81eb9a2c62e0. One child over 3850a020 (the report of 00a9874b's whole run); holds main bb9f84f1.
+
+- ASKED by the apps builder (mail of 7:52 PM MT) for the stick drawn by code; my pick mailed to the lead 7:56 PM and 8:53 PM MT, no word against it.
+- THE FOURTEEN VALUES (MEASURED in src/data/views.json, `prose`; each read by `proseNumber(name)`; provenance game-plan/BALANCE-feel.md, rows 140 and 141 of `pipeline/views.where.tsv`):
+  - l.274, the ring ("A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"): `touch_ring_line_pt` = 3, `touch_ring_line_pct` = 65, `touch_ring_outer_line_pt` = 1, `touch_ring_outer_line_pct` = 35, `touch_ring_inside_pct` = 10, `touch_ring_diameter_small_pt` = 116, `touch_ring_diameter_medium_pt` = 145, `touch_ring_diameter_large_pt` = 174.
+  - l.275, the knob ("a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"): `touch_knob_disc_pct` = 75, `touch_knob_rim_pt` = 2, `touch_knob_of_ring_pct` = 40, `touch_knob_diameter_small_pt` = 46, `touch_knob_diameter_medium_pt` = 58, `touch_knob_diameter_large_pt` = 70.
+- THE NAMES are the where file's: the plan gives these numbers no name in code marks. A DECISION (what, why): the apps builder's stand-ins ended `_share` for a percent; I name them `_pct`, the data's own way for a value whose unit is "%" (`mark_fill_from_pct`, `window_side_change_pct`; the plan's own `touch_stick_zone_pct`), so that 65 is not taken for a share of one. His one name of three diameters is three names, one a size, as the row of several names reads one number a name. The knob's three diameters he did not ask are laid too: the plan writes them.
+- WHICH SIZE a knob's diameter is of, the plan's l.275 does not say in words: it follows the order of l.274 (`small`, `medium`, `large`). The test holds it: each knob's diameter is `touch_knob_of_ring_pct` of the ring's of the same size, rounded to a whole point (MEASURED: 46.4, 58, 69.6).
+- ONE LINE OF THE READER CHANGED (pipeline/lib/views.mjs, the unit of a place in a row of several names): the unit of a number is also the next number's where only a comma stands between ("116, 145 and 174 pt"), as it already was for "to" and "and". MEASURED ADDITIVE: the values of the prose 178 to 192, 14 added, 0 gone, 0 changed, the order kept; no other view changed (54 views); settings.json byte for byte the same.
+- RED FIRST, MEASURED before the rows: `tests/data/touch-stick-look.test.ts` 3 failed of 3 ("game-plan/BALANCE-feel.md l.274 (ring): values read from it: expected 0 to be greater than 0").
+- GREEN, MEASURED after: `npm run data` exit 0, 206 node tests pass, 0 fail, 0 settings that differ; data:check 0; plan-values --check 0; touch-wordings --check 0; tsc 0; measure-places 747 rows, 0 moved; assets-rows 834 rows, 0 twice.
+- THE TEST types neither a name nor a number: it finds the values by the plan's line they were read from (a line that opens "Look of the stick, <part>"), holds that the values of a line are every number of its sentence and nothing else, that a name carries its part's word and its unit's (`_pt` for pt, `_pct` for %), and the sizes by the code marks of the ring's line.
+- MY NARROW LIST WITH tests/sound, MEASURED 8:55:35 to 9:03:25 PM MT, nothing beside it: 106 files, 106 passed, 0 failed; 934 tests passed, 1 skipped. The sound builder's rule (his mail of 8:59 PM: a new value whose name begins `sound_` reds his test) is not met: no name here begins so.
+- NO CODE reads the fourteen yet (STATED by the apps builder: he swaps his stand-ins to proseNumber when they stand).
+- EXPECTED RED in a whole run, as on 00a9874b: the stored rides and the riders' table, now owed anew ONCE on 1979bb2f (tests/capture/players-ride, tests/ui/ride-list, tests/ui/words-made, tests/bots/table-data).
+- NOT RUN on this sha (UNKNOWN): the whole suite, the build, the host check. The last whole run was on 00a9874b (same main); this child changes one line of the reader, two rows, the made data and one test.
+- Free disk at this stamp: 7.1G of 25 GB.
+
 ## Dec 5, 2026, 8:52 PM MT: the whole run alone on the T50 data child 00a9874b: 4 files red, the four expected (the rides and the riders' table owed anew once)
 
 DOES NOT MOVE src/data/MANIFEST.json: this commit is this report alone, a child of 00a9874b5c87d4f2f3b3703d08f652a8871ac3e6 (data set 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d; holds main bb9f84f1).
