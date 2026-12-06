@@ -90,6 +90,7 @@ BLOOM = 40           # px of violet flower in the laid band that count as one st
 BARK_NEAR = 2        # of 255, the median lightness: the side's bark as cut is as dark as the upper run's within this
 WAVE = 7             # px: THE FOOT'S LINE BROKEN (the lead's ruling of Dec 6, 2026, 5:22 AM MT, (b)): the laid leaves reach in and out by so much along the run
 WAVE_KEEP = 6        # px: the wave draws the laid leaves back only so far that this much of their foot is left inside the line (a foot drawn back to nought leaves the wood's edge on the rules' line, straight)
+BARE = 12            # px: a stretch whose own foot is thinner than WAVE_KEEP for longer than this along the run counts against it, a px for a px of difference at the joins (its leaves would end ON the rules' line, straight)
 GROW = 9             # px: where they reach in, they begin so much farther past the line too, and where they draw back, so much nearer it: a band of no one width
 WAVE_SOFT, WAVE_LONG = 14, 56    # px along the run: the wave is the lightness of the laid leaves themselves, read over the first less its own mean over the second: nothing painted
 WAVE_FULL = 50       # of 100: the swing of the wave that this share of its rows stays under comes to three quarters of WAVE (tanh of 1)
@@ -131,7 +132,7 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
     takes no step. A stretch longer than any free one is laid in parts, each meeting the one before it the same way.
     `shut_rows`: rows that are no drop, yet no source either.
     THE WAVE (ruling (b) of 5:22 AM MT): the laid stretch is moved across the line, row of the take by row, by up to
-    WAVE px (drawn back only so far that WAVE_KEEP px of its foot are left): by the lightness of its own leaves along the run (wave_of), nought at its two joins; so the edge at
+    WAVE px (drawn back only so far that WAVE_KEEP px of its foot are left, and moved IN by what a foot thinner than that lacks): by the lightness of its own leaves along the run (wave_of), nought at its two joins; so the edge at
     which the leaves begin and the edge at which they end on the ground both reach in and out, and no stretch of
     the first stays straight (STRAIGHT px) for longer than `one_L` px (asserted; the same edge without the wave is
     measured beside it). Inside the line all is still thrown away; past the line the run still loses no px.
@@ -184,7 +185,8 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
                     db = np.abs(now[k][end - 1:end + JOIN] - reach[dk][end - 1 + d:end + JOIN + d]); jb = int(np.argmin(db)); cost += int(db[jb])
                 a0, a1 = start - ja + d, end + jb + d                      # the rows of the strip whose leaves would be laid
                 gap = min(int(np.argmax(shut[dk][a0::-1])), int(np.argmax(shut[dk][a1 - 1:])))     # how far from the nearer end of its free, unlaid stretch: a snug place leaves the rest whole
-                cost = (max(cost - NEAR, 0) + (TWIN if used[dk][a0:a1].any() else 0), int(bloom[dk][a0:a1].sum()) // BLOOM, cost, gap)
+                bare = max((len(r) for r in ''.join('x' if v else ' ' for v in reach[dk][a0:a1] < WAVE_KEEP).split()), default=0)      # the longest stretch of it with next to no foot
+                cost = (max(cost - NEAR, 0) + max(bare - BARE, 0) + (TWIN if used[dk][a0:a1].any() else 0), int(bloom[dk][a0:a1].sum()) // BLOOM, cost, gap)     # a px of bare foot past BARE counts as a px of difference at the joins
                 if best is None or cost < best[0]: best = (cost, dk, d, start - ja, end + jb)
         assert best is not None, ('no stretch free of roots is as long as this one', k, start, end)
         cost, dk, d, jl, jr = best
@@ -195,8 +197,11 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
         foot0 = np.where((new0[depth:, :, 3] > 0).any(0), rows_across - depth - np.argmax((new0[depth:, :, 3] > 0)[::-1], 0), 0)     # how far inside the line the stretch's own leaves reach
         room = ndimage.uniform_filter1d(np.clip(ndimage.minimum_filter1d(foot0, 2 * WAVE_SOFT + 1, mode='nearest') - WAVE_KEEP, 0, WAVE).astype(float), size=WAVE_SOFT, mode='nearest')    # how far they may be drawn back
 
+        i = np.arange(jr - jl); taper = smooth(np.minimum(i, jr - jl - 1 - i) / JOIN)
+        push = ndimage.uniform_filter1d(np.clip(WAVE_KEEP - ndimage.minimum_filter1d(foot0, WAVE_SOFT, mode='nearest'), 0, WAVE).astype(float), size=WAVE_SOFT, mode='nearest') * taper     # where its own foot is next to nought the stretch is moved IN by what it lacks
+
         def laid_with(u):
-            wv = np.rint(np.where(u < 0, room, WAVE) * u).astype(int); grow = GROW * u
+            base = np.where(u < 0, room, WAVE) * u; wv = np.rint(np.where((push > 0) & u.any(), np.maximum(base, push), base)).astype(int); grow = GROW * u
             at = t - wv[None, :]; ok = (at >= 0) & (at < rows_across)
             new = np.where(ok[..., None], new0[np.clip(at, 0, rows_across - 1), cols], 0)        # the stretch's own px, each row of the take moved across the line
             lum = new[..., :3] @ LUM
@@ -218,10 +223,16 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
         far = ndimage.distance_transform_edt(~w)
         by = (smooth(1 - far / SHADE) * SHADE_BY).astype(np.float32) * (~w) * (t < depth) * (old[..., 3] > 0) * ((old[..., :3] @ LUM) > float(shade @ LUM))
         shaded = old.copy(); shaded[..., :3] = old[..., :3] * (1 - by[..., None]) + shade.astype(np.float32) * by[..., None]
-        blocks[k][:, jl:jr] = np.where(w[..., None], new, shaded)
-        now[k][jl:jr] = np.clip(reach[dk][jl + d:jr + d] + wv, 0, None)
+        out = np.where(w[..., None], new, shaded)
+        # no square step at a join: the laid foot reaches no farther inside the line than its neighbour does at the join and one px more for each px along the run from it
+        c = np.arange(jr - jl); far_l = int(now[k][max(jl - JOIN // 2, 0):jl].max()) if jl > 0 else rows_across; far_r = int(now[k][jr:jr + JOIN // 2].max()) if jr < n else rows_across
+        most = np.minimum(far_l + NEAR + c, far_r + NEAR + (jr - jl - 1 - c))
+        over = (t >= depth + most[None, :]) & (out[..., 3] > 0)
+        out[over] = 0
+        blocks[k][:, jl:jr] = out
+        now[k][jl:jr] = np.minimum(np.clip(reach[dk][jl + d:jr + d] + wv, 0, None), most)
         laid[k].append({'rows_of_the_take': [s0, s1], 'laid_from_to': [jl + x0, jr + x0], 'the_leaves_are_those_of': dk, 'of_its_rows': [jl + d + x0, jr + d + x0],
-                        'the_feet_differ_at_the_joins_px': cost[2], 'violet_px_laid_with_them': int(bloom[dk][jl + d:jr + d].sum()), 'laid_once_before': cost[0] >= TWIN,
+                        'the_feet_differ_at_the_joins_px': cost[2], 'violet_px_laid_with_them': int(bloom[dk][jl + d:jr + d].sum()), 'laid_once_before': cost[0] >= TWIN, 'its_longest_stretch_with_next_to_no_foot_px': int(max((len(r) for r in ''.join('x' if v else ' ' for v in reach[dk][jl + d:jr + d] < WAVE_KEEP).split()), default=0)), 'px_cut_at_its_joins_so_that_the_foot_takes_no_square_step': int(over.sum()),
                         'the_wave_px': [int(wv.min()), int(wv.max())], 'steepest_step_of_the_wave_px_a_row': int(np.abs(np.diff(wv)).max()), 'rows_to_a_step': round(len(wv) / max(int(np.abs(np.diff(wv)).sum()), 1), 1), 'longest_straight_edge_px': straight,
                         'px_shaded': int((by > 0.02).sum()), 'the_shade': [int(round(float(c))) for c in shade]})
 
@@ -390,7 +401,7 @@ def main():
     out = {'made': 'python3 assets-src/walls-la2/make.py', 'px_to_one_L': cut,
            'picks': {'SOLID_FROM': SOLID_FROM, 'ROW_ON': ROW_ON, 'FULL': FULL, 'END_IN': END_IN, 'TOP_SHARE': TOP_SHARE, 'TOP_ROWS': TOP_ROWS, 'PX_AS_CUT': True,
                      'SIDE_DROP': {k: [list(v) for v in d] for k, d in SIDE_DROP.items()}, 'RIGHT_DROP': {k: [list(v) for v in d] for k, d in RIGHT_DROP.items()}, 'RIGHT_SHUT': {k: [list(v) for v in d] for k, d in RIGHT_SHUT.items()},
-                     'WAVE': WAVE, 'WAVE_KEEP': WAVE_KEEP, 'WAVE_SOFT': WAVE_SOFT, 'WAVE_LONG': WAVE_LONG, 'WAVE_FULL': WAVE_FULL, 'GROW': GROW, 'EDGE_SOFT': EDGE_SOFT, 'STRAIGHT': STRAIGHT, 'SHADE': SHADE, 'SHADE_BY': SHADE_BY, 'OVER': OVER, 'JOIN': JOIN, 'RAG': RAG, 'SOFT': SOFT, 'NEAR': NEAR, 'BLOOM': BLOOM, 'TWIN': TWIN, 'BARK_NEAR': BARK_NEAR, 'BARK': {k: [list(v) for v in d] for k, d in BARK.items()}},
+                     'WAVE': WAVE, 'WAVE_KEEP': WAVE_KEEP, 'BARE': BARE, 'WAVE_SOFT': WAVE_SOFT, 'WAVE_LONG': WAVE_LONG, 'WAVE_FULL': WAVE_FULL, 'GROW': GROW, 'EDGE_SOFT': EDGE_SOFT, 'STRAIGHT': STRAIGHT, 'SHADE': SHADE, 'SHADE_BY': SHADE_BY, 'OVER': OVER, 'JOIN': JOIN, 'RAG': RAG, 'SOFT': SOFT, 'NEAR': NEAR, 'BLOOM': BLOOM, 'TWIN': TWIN, 'BARK_NEAR': BARK_NEAR, 'BARK': {k: [list(v) for v in d] for k, d in BARK.items()}},
            **top, 'left': left, 'side_left': side, 'side_right': right}
     json.dump(out, open(os.path.join(HERE, 'make.json'), 'w'), indent=1)
     print('THE LEFT SIDE, ITS BARK', json.dumps(side['the_bark']))

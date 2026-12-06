@@ -250,7 +250,7 @@ def main():
                'read_on_the_stills': {'the_corner_without': r0, 'the_left_before': rLb, 'the_left_after': rLa, 'the_right_before': rRb, 'the_right_after': rRa},
                'picks': {'CORNER_AT': list(CORNER_AT), 'CORNER_SCALE': CORNER_SCALE, 'BARK_C': [list(b) for b in BARK_C], 'STILLS_C': [list(s) for s in STILLS_C], 'STILLS_L': [list(s) for s in STILLS_L], 'STILLS_R': [list(s) for s in STILLS_R],
                          'WIDE_BOX': list(WIDE_BOX), 'PHONE_BOX': list(PHONE_BOX), 'WALL_BOX': list(WALL_BOX), 'WALL_UP_L': WALL_UP_L,
-                         'and_make_pys': 'make.py: RIGHT_DROP, RIGHT_SHUT, WAVE, WAVE_KEEP, GROW, WAVE_SOFT, WAVE_LONG, WAVE_FULL, EDGE_SOFT, STRAIGHT, SHADE, SHADE_BY, BARK', 'and_the_third_sheets': 'proof_third.py: BODIES_AT, NEAR_PX, SHUT_L, OTHER_BED'}, 'pages': []}
+                         'and_make_pys': 'make.py: RIGHT_DROP, RIGHT_SHUT, WAVE, WAVE_KEEP, BARE, GROW, WAVE_SOFT, WAVE_LONG, WAVE_FULL, EDGE_SOFT, STRAIGHT, SHADE, SHADE_BY, BARK', 'and_the_third_sheets': 'proof_third.py: BODIES_AT, NEAR_PX, SHUT_L, OTHER_BED'}, 'pages': []}
     cw, cp = corner['wide'], corner['phoneUpright']
     bR = cutR['the_bark']
     one_L = round(cut, 1)
@@ -265,6 +265,7 @@ def main():
                "It is laid over both runs and under every body. The two lines do not move: the knight stands at both."),
               ('BOTH SIDES, WHAT THE SCRIPT DOES NOW (assets-src/walls-la2/make.py)', f"THE SHADE: what is not laid and lies within {mk.SHADE} px of the laid leaves is taken toward the leaves' own shade (the darker quarter of the laid leaves), by {mk.SHADE_BY} at their edge, never lighter than it was. "
                f"THE WAVE: each laid stretch is moved across the line row by row by up to {mk.WAVE} px (drawn back only so far that {mk.WAVE_KEEP} px of its foot stay inside the line), and begins up to {mk.GROW} px nearer or farther past the line, by the lightness of its own leaves along the run (nothing painted), nought at its joins. "
+               f"AT A JOIN (new since the fifth sheet): a stretch whose own foot is under {mk.WAVE_KEEP} px for more than {mk.BARE} px of the run counts against it when the stretches are picked, a stretch with too little foot is moved in by what it lacks, and next to a join the laid foot reaches no farther than its neighbour's plus a px a px of the run, so that the foot takes no square step. "
                f"PROVED BY make.py ON THE PIECES (asserted): the edge at which the laid leaves begin, read as its mean over {mk.EDGE_SOFT} px, stays within {mk.STRAIGHT} px for at most {edge(laid_all['left'], 'where_the_leaves_begin', 'with_it')} px on the left side "
                f"and {edge(laid_all['right'], 'where_the_leaves_begin', 'with_it')} px on the right (one L is {one_L} px); without the wave it would for {edge(laid_all['left'], 'where_the_leaves_begin', 'without_the_wave')} and {edge(laid_all['right'], 'where_the_leaves_begin', 'without_the_wave')} px. "
                f"THE RIGHT SIDE: {sum(len(v) for v in make['picks']['RIGHT_DROP'].values())} stretches of take 5 where a root, a trunk or a stone crosses the line (read by eye at twice its px), the take's own leaves laid over each; "
