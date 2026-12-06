@@ -122,6 +122,7 @@ const frozen = [];
 const rims = [];
 const plays = [];
 const floorStills = [];
+const floorOver = [];
 const probes = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
 
@@ -168,6 +169,25 @@ try {
       const solids = await page.evaluate(() => window.bodiesDev.solids());
       const file = `${OUT}/floor-${painted ? 'painted-' : ''}${name}.${STILL_KIND}`;
       floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, solids: solids.solids, solidsTick: solids.tick, sha256: save(file, url) });
+      // THE SAME TICK WITH THE PICTURE'S VIEW OVER A SOLID (the lead, Dec 6, 2026, 1:59 AM MT): of each class of solid the
+      // level holds, the one nearest the rider, uncleared, with the view's middle on its middle. The rules' state is not
+      // moved (bodiesDev.viewOver shows a copy). The outline's judge walks every body round the solids of these stills;
+      // the cuts and the whole floor's sweep stay on the still above. Listed apart (`over`), so no reader of `stills` moves.
+      if (painted) {
+        const near = {};
+        const open = solids.solids.filter((o) => !o.cleared);
+        const from = (o) => Math.hypot(o.px.x - solids.rider.px, o.px.y - solids.rider.py);
+        for (const o of open) if (near[o.class] === undefined || from(o) < from(near[o.class]) || (from(o) === from(near[o.class]) && o.id < near[o.class].id)) near[o.class] = o;
+        for (const cls of Object.keys(near).sort()) {
+          const set = await page.evaluate((id) => window.bodiesDev.viewOver(id), near[cls].id);
+          const url2 = await page.evaluate(() => window.bodiesDev.png(0));
+          const there = await page.evaluate(() => window.bodiesDev.solids());
+          const file2 = `${OUT}/floor-painted-${name}-over-${cls}.${STILL_KIND}`;
+          floorOver.push({ file: file2, window: name, width, height, capRow: row, tick: there.tick, of: file, over: set, rider: there.rider, enemies: cam.enemies, pxPerL: there.pxPerL, zoom: cam.zoom, solids: there.solids, solidsTick: there.tick, sha256: save(file2, url2) });
+          console.log(`bodies still: ${name}: the same tick with the view over ${cls} ${set.id}, ${set.fromRiderL.toFixed(2)} L from the rider, ${there.solids.filter((o) => Math.abs(o.px.x - width / 2) < width / 2 && Math.abs(o.px.y - height / 2) < height / 2).length} solids with their middle in the still`);
+        }
+        await page.evaluate(() => window.bodiesDev.viewOver(null));
+      }
       console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${solids.solids.length} solids of the rules, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
@@ -487,7 +507,7 @@ try {
   }
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
   if (typeof a.probe === 'string') writeFileSync(at(`${OUT}/PROBE.json`), JSON.stringify({ browser: version, drawing, seed, rider: RIDER, keptAlive: MEET, seconds: probes }, null, 2) + '\n');
-  else if (a.floor !== undefined) writeFileSync(at(`${OUT}/FLOOR${a.floor === 'painted' ? '-PAINTED' : ''}.json`), JSON.stringify({ browser: version, drawing, seed, painted: a.floor === 'painted', stills: floorStills }, null, 2) + '\n');
+  else if (a.floor !== undefined) writeFileSync(at(`${OUT}/FLOOR${a.floor === 'painted' ? '-PAINTED' : ''}.json`), JSON.stringify({ browser: version, drawing, seed, painted: a.floor === 'painted', stills: floorStills, over: floorOver }, null, 2) + '\n');
   else if (typeof a.play === 'string') writeFileSync(at(`${OUT}/PLAY.json`), JSON.stringify({ browser: version, drawing, seed, part: a.part, every: typeof a.every === 'string' ? Number(a.every) : 3, floors: `${a.play}/floors.json`, packPxPerL: pack.pxPerL, stills: plays }, null, 2) + '\n');
   else if (typeof a.rim === 'string') writeFileSync(at(`${OUT}/RIM.json`), JSON.stringify({ browser: version, drawing, thin: String(a.thin), floors: `${a.rim}/floors.json`, packPxPerL: pack.pxPerL, stills: rims }, null, 2) + '\n');
   else if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');

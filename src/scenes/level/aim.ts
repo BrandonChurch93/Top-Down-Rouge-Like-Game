@@ -9,21 +9,14 @@
 // quiet mark of his facing (kinds.ts, FACING_MARK), for the sense a sweep turns in, for the flash of the
 // Charge's block, and for a blow and a hit that have no way of their own.
 //
-// THE WAY FORWARD (kit/addenda/036-forward-weapons-strike-the-way-he-rides.md, rules 1, 2 and 5; the lead's
-// order of Dec 5, 2026, 10:44 PM MT): "where rider.faceTold stands, that side, level, (1, 0) or (-1, 0); else
-// rider.dir". `rider.dir` is State's word of the direction last ridden, a Vec of length 1, written by the
-// rider's step alone (src/sim/contract/types.ts, Rider.dir; src/sim/rider/index.ts). The rider's private pair
-// is read by no line of the scene (rule 1: "no reader reads the rider's own pair for it"). The weapons hold
-// the same rule in their own one function (facingDir); in round T51 the contract's builder lays one function
-// of the way forward for every reader and aimWay below goes (rule 5).
+// THE WAY FORWARD (kit/addenda/036-forward-weapons-strike-the-way-he-rides.md, rules 1, 2 and 5): the
+// contract's ONE function for every reader (src/sim/contract/state.ts, wayForward: `rider.dir`, the direction
+// last ridden; while the player tells a side, that side level, or the bearing told with it). This file keeps
+// no rule of the way: it gives the function's direction as the angle the scene's items carry. The rider's
+// private pair, `rider.faceTold` and `rider.faceToldDir` are read by no line of the scene.
 import { atan2 } from '../../core/math';
+import { wayForward } from '../../sim/contract/index';
 import type { State, Vec } from '../../sim/contract/index';
-
-/** The way forward on this tick, as the state tells it: the direction the knight's forward weapons take, of length 1. */
-export function aimWay(state: State): Vec {
-  const r = state.rider;
-  return r.faceTold !== undefined ? { x: r.faceTold, y: 0 } : r.dir;
-}
 
 /**
  * The angle of a direction, in radians as the state's angles are (atan2 of y over x: 0 to the right, a
@@ -36,7 +29,7 @@ export function angleOfWay(way: Vec): number {
   return atan2(way.y, way.x);
 }
 
-/** The angle of aimWay. */
+/** The angle of the way forward on this tick (wayForward): the direction the knight's forward weapons take. */
 export function aimAngle(state: State): number {
-  return angleOfWay(aimWay(state));
+  return angleOfWay(wayForward(state));
 }

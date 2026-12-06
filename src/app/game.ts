@@ -16,7 +16,7 @@ import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
-import { barKindOf, barMomentsOf, hudRowShare } from '../ui/hud-top';
+import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import { thinUnder } from '../ui/slots-thin';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
@@ -27,9 +27,9 @@ import { PLATE_FORM, plateView } from '../ui/land-refused';
 import { layoutWindow } from '../ui/window-rule';
 import { ringAt } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
-import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { iconWidth } from '../ui/beside';
-import { wellOf } from '../ui/kit-register';
+import { kinOf, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
 import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
@@ -37,7 +37,7 @@ import type { Family, Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
 import { createCore, SETTINGS } from './core';
-import { formsOf } from './forms';
+import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
@@ -89,6 +89,12 @@ export interface AppGame extends Game {
    * (src/ui/paint.ts `Kit.late`): none where the ride's list (src/app/ride-list.ts) was true. For the page's check.
    */
   lateAsks(): string[];
+  /**
+   * THE KIT IN TWO PARTS, for the page check: whether the page's kit is made in two parts, whether it is whole,
+   * the pictures of the window's family and how many have come or failed, whether the first screen has stood, and
+   * whether the face of the words has come or failed.
+   */
+  kitParts(): { twoParts: boolean; whole: boolean; asked: number; come: number; first: boolean; faced: boolean };
   /**
    * The screen moment whose composition stands on the canvas, as "id/moment"; null before the first. It is the
    * screen before while the screen that stands waits to be laid: for its layout, or, after a ride, for the menus'
@@ -243,7 +249,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // a still taken after it shows the kit as it will stay. A picture that fails stays its stand-in, named in the list.
   // The kit hears the family of the page's window at its first use (src/ui/paint.ts `WindowTeller`; R132): it
   // fetches the one Title painting of that family; `world.holds` tells it again where the family changes.
-  const kit = committedKit(() => core.layout().family);
+  // THE KIT IN TWO PARTS (src/ui/paint.ts `Kit.take`; the lead's ruling of Dec 6, 2026, 12:48 AM MT on the first
+  // load): on a page that goes by the clock the kit asks for nothing when it is made. The screen that stands is
+  // laid when the kit holds every picture a painting of it asks for (`kitHolds`, below), and the rest comes behind
+  // it. PICK (the ruling names the two parts and not which page): a driven page (a still's, a film's) keeps the
+  // kit whole before its `ready`, so "a still taken after it shows the kit as it will stay" holds as before.
+  const twoParts = !driven;
+  const kit = committedKit(() => core.layout().family, twoParts);
+  /** True while the rest of a kit in two parts comes: a menu is laid on its own pictures, ahead of the rest. */
+  const early = (): boolean => twoParts && kit.whole?.() === false;
+  // THE SHARED PACK (src/app/world.ts `WorldDoor.common`): a driven page asks for it at boot, as before the word;
+  // a page by the clock when its first screen stands (`kitHolds`).
+  if (driven) world.common();
   const cut = (part: string): boolean => kit.register.parts[part] !== undefined;
   // A bar's fill lies in the well of its track's picture (SCHEMA.md l.544): read from the same register the painter draws by.
   const well = (piece: Piece, rect: Rect): Rect => wellOf(kit.register, piece, rect);
@@ -276,6 +293,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
   let followed: string | null = null;
   let scrollOf = '';
+  /** The screen moment of the composing that stands (`laid`): `scrollOf` as it was when that was composed. While a screen waits for its pictures (`kitHolds`) the one before stands, and this names it. */
+  let laidAs = '';
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
   /** A finger's press on a control inside a list that scrolls, held until it lifts or drags (src/app/inputs/tap.ts). */
@@ -300,6 +319,38 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const pace = framePace();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
+  /**
+   * THE LAYOUTS OF THE TOP BARS BY FAMILY AND TEXT SIZE (src/ui/hud-top.ts `WHOLE`; the lead's ruling of Dec 6,
+   * 2026, 12:48 AM MT, (3)). The rules are told the window's view by a call that does not wait (src/app/core.ts
+   * `viewNow`: at the press that begins a ride, at a Text size or a window changed inside one), and the view is
+   * measured on the bars' layouts. So on a page by the clock:
+   * - no screen is laid, and so nothing pressed, until the bars of the window's family at the page's Text size
+   *   are held (`barsStand`, in `refresh`): they are the first part's, 11 files where all 132 were;
+   * - every other is asked for when the first screen stands, behind it with the rest of the kit (`kitHolds`),
+   *   and a ride's first step waits for them (`asksLand`), so inside a ride every bar is held, as before.
+   * A file that did not come is asked again on the forms' slowing clock (src/app/forms.ts `waitAfter`, PICK 1).
+   * A driven page holds every one before its `ready`, as it holds the kit whole.
+   * PICK (the ruling: "by family and text size"; it names no time for the others): the others come behind and
+   * are not left out, since the core tells the view of a Text size changed inside a ride at the change itself.
+   * To hold the window's own alone, that telling must wait for its layouts: a change of the core, a row of its own.
+   */
+  let barsComing = false;
+  let barsTries = 0;
+  let barsLeft = 0;
+  function barsStand(): boolean {
+    const family = core.layout().family;
+    const pct = core.store.textSizePct();
+    if (barsHeld(family, pct)) return true;
+    if (barsComing || barsLeft > 0) return false;
+    barsComing = true;
+    const coming = holdBars(family, pct).then(() => { barsTries = 0; }, () => { barsTries += 1; barsLeft = waitAfter(barsTries); }).then(() => { barsComing = false; });
+    pending.add(coming);
+    void coming.finally(() => pending.delete(coming));
+    return false;
+  }
+  /** Every bar of every family and Text size, asked for; true when they are held, false where one did not come (asked again at the next asking). */
+  const everyBar = (): Promise<boolean> => holdAllBars().then(() => true, () => false);
+  if (driven) { const bars = everyBar(); pending.add(bars); void bars.finally(() => pending.delete(bars)); }
   /** The single pictures of the ride on hand (src/app/ride-list.ts), made where it begins: the pool is fixed at Ride. */
   let rideList: string[] | null = null;
   /**
@@ -310,8 +361,52 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * ride's own pictures asked beside the land, and the share its bar shows. Null where no marked press waits.
    */
   let laidNow: { laid: LayoutFile; family: Family } | null = null;
-  let taken: { mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[] } | null = null;
+  let taken: { mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[]; /** The kit's pictures that had come at the press: what came since is the bar's (`takenParts`). */ kit: number } | null = null;
   const TAKEN_KEY = 'the press taken';
+
+  /**
+   * THE KIT IN TWO PARTS, the page's half. While the rest of the kit comes (`early`) a screen composed is laid
+   * only when the kit holds every picture a painting of it asks for (src/ui/paint.ts `asksOf`, `Kit.lacks`): no
+   * frame shows a stand-in of the kit (the lead's ruling of Dec 3, 2026, 3:30 PM MT, O732). What it lacks is
+   * taken ahead of the rest, with its kin (src/ui/kit-register.ts `kinOf`: a control's other states), and until
+   * it has come the picture before stays and nothing of it can be pressed, the look this page has for a screen
+   * that has not come. The first screen that stands so (the Title) begins the rest, tells the door of the
+   * shared pack, and is the page's `ready`.
+   * `lackingKey`: the composing whose pictures are on their way. `markStands`, `markOwed`: the same for the
+   * mark of a press taken (`layTaken`), by the mark's shape without its share.
+   * PICK (the ruling names the Title): every menu is laid so while the rest comes, not the Title alone: a
+   * player who opens Settings in the first seconds waits for the Settings' own pictures, not for the whole
+   * kit. Undone by asking `core.screen().id` here.
+   */
+  let lackingKey: string | null = null;
+  const markStands = new Set<string>();
+  let markOwed: string | null = null;
+  let firstLaid = false;
+  let firstUp: () => void = () => undefined;
+  const firstStands = new Promise<void>((up) => { firstUp = up; });
+  /** What a composed screen lacks of the kit is taken; true where it lacks nothing. */
+  function takes(next: Composed, owed: () => void, come: () => void): boolean {
+    const lacks = kit.lacks?.(asksOf(kit, next)) ?? [];
+    // The face of the words is waited for with them (`Kit.faced`): no first frame in the stand-in face.
+    if ((lacks.length === 0 && (kit.faced?.() ?? true)) || kit.take === undefined) return true;
+    owed();
+    const coming = kit.take(kinOf(kit.register, lacks)).catch(() => undefined).then(come);
+    pending.add(coming);
+    void coming.finally(() => pending.delete(coming));
+    return false;
+  }
+  function kitHolds(next: Composed, key: string): boolean {
+    if (!early()) return true;
+    if (!takes(next, () => { lackingKey = key; }, () => { if (lackingKey === key) lackingKey = null; })) return false;
+    if (!firstLaid) {
+      firstLaid = true;
+      void kit.rest?.();
+      world.common();
+      void everyBar();
+      firstUp();
+    }
+    return true;
+  }
 
   // Reduce motion is one value set in two places (the lead's word of Dec 2, 9:10 PM MT): the rules hold it
   // (RunStart.options and the input `options`, src/app/core.ts), and the scene is told here, at the start of a
@@ -332,7 +427,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const asksLand = (level: string, control: string | null = null): void => {
     // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
-    const formed = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
+    const laidOut = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
+    // With them every layout of the top bars (`barsStand`): on a page by the clock they come behind the first screen.
+    const formed = Promise.all([laidOut, everyBar()]).then(([layouts, bars]) => layouts && bars);
     // THE RIDE'S OWN PICTURES ARE ASKED AT THE PRESS, BESIDE THE LAND (the lead's ruling of Dec 5, 2026, 9:10 PM
     // MT, row (c): "the icons are asked at the press beside the land"; MEASURED by the sheets builder: they
     // were asked only when the land stood, and the first step waited for them after it). The list is the one
@@ -346,12 +443,41 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pictured = kit.asked?.() ?? Promise.resolve();
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
-      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list } : null;
-    const asked = Promise.all([world.ask(level), formed, pictured]).then(([stands, held]) => core.landAnswer(stands && held));
+      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list, kit: kit.tally?.().come ?? 0 } : null;
+    // THE DOOR INTO A RIDE WAITS FOR THE REST OF THE KIT (the lead's order of Dec 6, 2026, 5:32 AM MT: "the door
+    // into a ride waits until the menus' fetch is whole or is stopped, so that no menus' file is asked from a
+    // ride's beginning on and no frame holds both; the loading bar tells the wait"; MEASURED by the trial of T51,
+    // tests/doorways/stand-in-check.mjs, the four windows, the first ride: 73 files of the menus asked from the
+    // ride's beginning on, and the menus' pictures held with the land's for 406 to 874 ms). The rest of a kit in
+    // two parts is asked when the first screen stands (`kitHolds`), a few files at once, and a press on RIDE can
+    // come before it has; the ride's telling to the kit stands in its queue behind the rest (src/ui/paint.ts
+    // `Kit.rest`), so a ride begun before the kit was whole held the menus until the rest had come. So the
+    // answer waits for the rest with the land: the ride begins on a whole kit, as it does from every menu after
+    // the first. `rest` told again is the same coming, and on a kit not in two parts it is the kit's `ready`.
+    // The wait is on the bar already (`takenParts`, the kit's line). A picture that failed has answered.
+    // PICK (the order names the wait, not its order; kit/03-METHOD.md l.184 names no order either): the land is
+    // asked when the rest has come, not beside it, so the whole kit as it stands before the menus' telling lets
+    // the ride's rows go and a land's sheets are not on their way into the card together. Where the kit is
+    // whole, as at every press after the first screens, the land is asked in the press's own step, as before.
+    const whole = twoParts && kit.whole?.() === false ? (kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
+    const land = whole === null ? world.ask(level) : whole.then(() => world.ask(level));
+    const asked = Promise.all([land, formed, pictured]).then(([stands, held]) => core.landAnswer(stands && held));
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
   };
   if (dev.standIns !== true) core.onLandAsk = asksLand;
+  /**
+   * A TOOL'S PRESS THAT BEGINS A RIDE WHILE THE REST OF A KIT IN TWO PARTS COMES (`pressControl`; the lead's order
+   * of Dec 6, 2026, 5:32 AM MT; MEASURED 5:40 AM MT on the built page, the computer's window: the tool's door
+   * began the first ride 345 ms after the press with 9 of the kit's 224 pictures come, and 73 files of the
+   * menus were asked in the ride). The ride begins when the kit is whole; it waits for no land, as a tool's
+   * press waits for none (the pick at `pressControl`), so from there it goes as from every menu after.
+   */
+  const toolWaits = (): void => {
+    const whole = (kit.rest?.() ?? Promise.resolve()).catch(() => undefined).then(() => core.landAnswer(true));
+    pending.add(whole);
+    void whole.finally(() => pending.delete(whole));
+  };
   core.onRun = () => {
     scene.reset(); calmTold = null; tellCalm();
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
@@ -395,6 +521,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** Once a picture: the clocks of the files that did not come run, and what a ride still waits for is asked and read. */
   function tendForms(): void {
     forms.picture();
+    if (barsLeft > 0) barsLeft -= 1;
     if (core.state() === null) { formsOwed = false; keptFor = null; return; }
     const lay = core.layout();
     if (formsOwed) {
@@ -466,10 +593,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   function takenParts(at: NonNullable<typeof taken>): Tally[] {
     const failed = new Set(kit.faults());
+    // THE KIT IN TWO PARTS: the ride begins when the kit is whole (its telling stands behind the rest), so what
+    // of the kit had not come at the press is a part of the wait. Nothing where the kit was whole at the press.
+    const whole = kit.tally?.() ?? { asked: 0, come: 0 };
     return [
       forms.tally(core.layout().family, core.store.textSizePct()),
       world.landParts(at.level),
       { asked: at.list.length, come: at.list.filter((address) => kit.texture(address) !== undefined || failed.has(address)).length },
+      { asked: whole.asked - at.kit, come: whole.come - at.kit },
     ];
   }
   /**
@@ -487,8 +618,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (key === composedKey) return;
     const view = takenView(taken.on, taken.mark.control, share);
     if (view === null) return;
+    // THE KIT IN TWO PARTS (`kitHolds`): the mark is laid when the kit holds its pictures (the control's held-down
+    // state, the bar); until then the screen pressed stays as it stood. Asked once a shape of the mark.
+    const shape = JSON.stringify([TAKEN_KEY, taken.mark.control, lay]);
+    if (early() && markOwed === shape) return;
+    const next = compose(view, lay, { overScene: false, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    if (early() && !markStands.has(shape)) {
+      if (!takes(next, () => { markOwed = shape; }, () => { if (markOwed === shape) markOwed = null; })) return;
+      markStands.add(shape);
+    }
     composedKey = key;
-    composed = compose(view, lay, { overScene: false, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    composed = next;
   }
 
   /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
@@ -517,7 +657,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const time = timeOf(kit.register, riding !== null, core.screen().id);
     const coming = time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!)), core.layout().family) : world.holds(kit, time, undefined, core.layout().family);
     if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
-    if (world.holding()) { stale = true; return; }
+    // THE KIT IN TWO PARTS (`kitHolds`): while the rest of the kit comes a menu is not held back for the whole of
+    // it (the menus told at boot are answered when the kit is whole): it is laid on its own pictures, below.
+    if (world.holding() && !(early() && time === 'menus')) { stale = true; return; }
+    // THE TOP BARS' LAYOUTS (`barsStand`): no screen is laid before the bars of this window are held.
+    if (twoParts && core.state() === null && !barsStand()) { stale = true; return; }
     // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
     // pressed, the look this page has for a screen that has not come (the PICK above).
     // A press that is marked shows that it was taken (`layTaken`): the same screen, its control held down and the
@@ -624,9 +768,22 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
     const key = JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
+    // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
+    if (lackingKey === key) { stale = true; return; }
+    const next = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    if (!kitHolds(next, key)) { stale = true; return; }
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    composed = next;
+    laidAs = scrollOf;
     laidNow = { laid, family: lay.family };
+    // The mark of a press on this screen (src/ui/press-taken.ts `MARKED`: the Title's RIDE) is asked for ahead
+    // while the rest comes: the first press of a new player finds its bar and its held-down state come.
+    if (early() && !plated) {
+      for (const control of MARKED) {
+        const view = takenView(laid, control, 0);
+        if (view !== null) takes(compose(view, lay, { overScene: false, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut }), () => undefined, () => undefined);
+      }
+    }
     // The composer asked the record's line ends of a word before the widths' table had come (src/ui/line-break.ts):
     // the words stand wrapped as before, and the screen is composed again when the table has come. draw() waits for it.
     const late = widthsOwed();
@@ -1091,7 +1248,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     fit();
     refresh();
-    await Promise.all([...pending, kit.ready]);
+    // THE KIT IN TWO PARTS: a page by the clock does not wait for the kit here; its loop lays the first screen
+    // when its own pictures have come, and `ready` waits for that below.
+    if (!twoParts) await Promise.all([...pending, kit.ready]);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
@@ -1111,6 +1270,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window.addEventListener('gamepaddisconnected', onPadGone);
     paint(0);
     if (!driven) raf = requestAnimationFrame(loop);
+    // The page is ready when its first screen stands (`kitHolds`), or the kit is whole, whichever is first.
+    if (twoParts) await Promise.race([firstStands, kit.ready]);
   })();
 
   const game: AppGame = {
@@ -1180,7 +1341,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
     lateAsks: () => [...(kit.late?.() ?? [])],
-    laid: () => (composed === null ? null : scrollOf),
+    kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
+    laid: () => (composed === null ? null : laidAs),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     stick: () => ({ reachPx: stick.reach(), middle: stick.middle(), steer: stick.steer(), drawn: stickShown }),
@@ -1216,7 +1378,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       refresh();
       if (!core.pressed()) return false;
       const ask = core.onLandAsk;
-      if (core.refused() === null) core.onLandAsk = null;
+      // While the rest of a kit in two parts comes the ride such a press begins stands when the kit is whole,
+      // not when the call returns (`toolWaits`); a driven page's kit is never in two parts.
+      if (core.refused() === null) core.onLandAsk = early() ? toolWaits : null;
       try { return core.act(id) !== 'none'; } finally { core.onLandAsk = ask; }
     },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },

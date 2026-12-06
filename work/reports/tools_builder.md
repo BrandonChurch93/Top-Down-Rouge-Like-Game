@@ -1,5 +1,90 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T51: THE WHOLE RUN ON 91d6ba1d; THE PICKS' THREE REVS; THE HOST NOTES; M15 SEARCHES THE FILES NOT CHECKED OUT, AND THE LIST OF THINGS READ (Dec 5, 10:11 PM to Dec 6, 2026, 3:45 AM MT; written 3:33 AM MT, Dec 6, 2026)
+
+One sha for T51: branch `agent/gate-t51`, the landed main 06f459f6 merged into the four revs below. Tools
+only: no file of src/ touched, src/data/MANIFEST.json does not move.
+
+### What T50 took: the whole run on agent/gate 91d6ba1d (MEASURED, ALONE, Dec 5, 10:11:10 to 11:55:02 PM MT)
+
+- npm test exit 0, 4,297.4 s: 1,459 files, 0 failed; 23,701 tests: 23,574 passed, 10 expected fails, 0
+  failed, 102 skipped, 15 todo. The sound's deep rides exit 0 (1,145.4 s, 10 of 10). The lords' deep rides
+  exit 0 (772.2 s, 63 passed, 14 skipped).
+- The record of it: 1,744,900 bytes, sha256 377a136121cf5f0d210e5d75e1e9209a9b652ff3152bbd24a14634cfc2dfdcf8
+  (kind tests, commit 91d6ba1d, tree 303a5a03, not dirty, ridden with GIT_NO_LAZY_FETCH=1). Read again
+  from the file at this writing: the size, the sha256, the commit, the 4,297.4 s.
+
+### The picks (taken for T51 as 09b5b484 alone, the lead's mail of 1:24 AM MT)
+
+- d413e6d4: the cure of `npm run picks -- --check` (the check read red by the file's own order).
+- b3130beb: `tools/picks-unnamed.mjs`, `tools/PICKS-UNNAMED.md`: the picks whose words name no source. On
+  the tree it was made on: 342 of 2,318 (189 NAMED ABOVE, 110 MAYBE NAMED, 43 NOTHING NEAR). A rough list
+  by patterns of letters: a row is a place to look, never a fault. Mailed with the list 1:16 AM MT.
+- 09b5b484: `npm run picks -- --land`: one command for the landing. It writes work/PICKS.md, runs the
+  check and ends with one line for the landing's record ("picks: landing: N picks, M files, check exit
+  X"). Red first: 4 of 24, then 24 of 24. The lead alone runs it; no agent writes work/PICKS.md.
+
+### The host notes (agent/gate-host c2554e06, mailed 1:34 AM MT)
+
+- `tools/lib/gate-host.mjs` and the gate's notes: in the first minutes the free disk against the 3 GB of
+  the lead's rule, gc.auto, and what rides beside the gate; under M1 and DEEP, when red, the kind of each
+  red (a time limit alone, a full disk, otherwise); at the end the free disk now, at the start and the
+  least seen after a step; `host` in phase-N.json. A note judges nothing and changes no line.
+- PICK there: FREE_FLOOR_MB (the lead's "keep 3 GB free before any long run", read as a floor of the
+  note). QUESTION open since 1:34 AM, my pick NO: should an unfit host stop a closing gate.
+
+### M15 and the files not checked out (work/OWED.md O1179; agent/gate-m15 881627a4)
+
+- THE HOLE: M15 read PASS and its own line said "the 53928 files not checked out are NOT SEARCHED here"
+  (both gates of 1fe21cdc). The plan: "No key or password is tracked" (kit/07-QUALITY-BAR.md l.47).
+- THE SEARCH (57175eb5): the gate's first minutes sort the tracked files not checked out by the two rules
+  of the files that are (not binary by name; no larger than 8 MiB, by the host's listing) and fetch the
+  blobs of the text files by name, in one call; M15 reads them from the clone's objects (`git cat-file
+  --batch`, in pieces), no call to the remote. What could not be searched is said in capitals with its
+  reason and is FAIL, unless --no-remote. A file of no known size is never fetched.
+- MEASURED on main's tree: 37,433 of 53,928 are text (24,183 blobs, 596.9 MiB), 16,493 binary by name, 2
+  over 8 MiB. The 20,182 blobs this clone lacked came in 5.3 s and took 96 MB of the clone (by my probe,
+  with the gate's own words of the fetch). The search of them: 8.6 s.
+- WHAT IT FOUND: one thing, no key. research/round7/reports/store_plan_checker/pages10/7db6c2271e0a.txt
+  l.1635: the sample code of a saved public page, the value `your-app-shared-secret`. Read by the lead at
+  3:18 AM MT (l.1629 to 1638): a placeholder.
+- THE LIST (a788a1b1, and the lead's four rules in 881627a4): `tools/KEYS-READ.json`. A row takes one
+  found thing out of M15's count, by the file, the name of its blob, the line and the kind, with who read
+  it, when and why; it holds for that blob alone. (a) Only a name set to a quoted value may be listed, and
+  only where the value found reads as plain words (`plainWords`): any other kind is not whole, any other
+  value is REFUSED and the thing stands. (b) The reader is the lead: a row read by anyone else is not
+  whole, and a list with a row that is not whole is FAIL. (c) The line prints every row used, in full.
+  (d) The lead says every row once to the owner of the repository. One row: that page, the lead's.
+- A gate run with --no-remote ends its last line with "NOT A WHOLE GATE: --no-remote was given ... SUCH A
+  RUN IS NEVER A PHASE'S GATE" (the lead's ruling of 3:20 AM MT).
+- Red first, three times: no module, then 1 of 16; 5 of 21; 11 of 28. Now 28 of 28.
+- PICKS, 2, both in tools/lib/gate-keys.mjs: the list itself (keysReadOf: the plan does not say who rules
+  that a found thing is no key); the reading of plain words (plainWords: the ruling does not say how the
+  code tells a random run from words; the narrowest is taken).
+
+### A red of mine, met on the merged tree and mended before the hand-in (Dec 6, 3:35 AM MT)
+
+- tests/tools on the first merged sha dd280619: 24 files, 1 failed; 560 tests, 559 passed, 1 failed (37.9
+  s). The red: tests/tools/git-reads.test.ts, THE WALK: tools/lib/gate-keys.mjs and
+  tests/tools/gate-keys.test.ts call git for an object by name (cat-file) and had no row in GIT_READERS.
+  The walk landed with T50 (91d6ba1d); M15's revs were made beside it on a branch that did not hold it, so
+  no run of 881627a4 could meet it. dd280619 was pushed and never mailed.
+- The mend: two rows in tools/lib/git-hold.mjs, each saying why it reads no blob a clone can lack: the
+  search asks git which blobs the clone holds and reads those alone (GIT_NO_LAZY_FETCH=1), and what the
+  clone lacks is fetched by name in the first minutes or said NOT SEARCHED; the test calls git in repos of
+  its own making. The walk was the red first.
+
+### Not done, and said so
+
+- No whole-length gate has ridden with this M15 or with the host notes: phase 0 alone, by a probe with a
+  stand-in for npm (M1 and M3 are red by the stand-in; the first minutes, M15, the notes and the last line
+  are the gate's own). The whole npm test was not ridden on this sha: no file of src/ is touched.
+- The gate's own lines did not fetch in the probe: this clone held the blobs already. The fetch is
+  MEASURED by the probe above and by the tests, on a clone made for them.
+- THE PROOF AGAIN of the gate by records, on the landed main 06f459f6: owed, begun after this hand-in (the
+  records side is hours of this machine, alone; the whole-length side is the scaffold builder's gate).
+- The four rules of the list hold what a file can hold: that the lead read a row is the lead's word.
+
 ## T50: THE PROOF OF THE GATE BY RECORDS ON 1fe21cdc (NOT EQUAL BY THE LETTER: M9, ONE ORDER OF SENTENCES); THE WALK OF THE GIT READERS; THE FILES NAMED AND NOT WRITTEN OUT (Dec 5, 2026, 1:54 PM to 10:10 PM MT)
 
 - THE WHOLE RUN ON T48'S MAIN c2535c66, by main's own maker, ALONE, 1:54 to 3:29 PM MT (MEASURED, mailed

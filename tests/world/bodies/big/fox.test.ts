@@ -14,7 +14,7 @@ import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { attackOf, deathShares } from '../../../../src/world/bodies/big/big';
 import type { BigMoment, BigPose } from '../../../../src/world/bodies/big/big';
 import { FOX_PART, foxBody, saddleRiseL, saddlesOf } from '../../../../src/world/bodies/big/fox';
-import { BODIES, LINES, TOPS, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, FURTHER, LINES, TOPS, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
 import { read as readSaddles } from '../../../../src/world/bodies/big/saddles.mjs';
@@ -353,13 +353,23 @@ describe('the Fox Plunder-Rider\'s painter', () => {
 });
 
 describe('his line, and his top', () => {
-  it('has a line with a painter, and waits for the pack that holds his frames', () => {
+  // The pack la1 of agent/world-sheets-t51 f1b3788f (Dec 6, 2026, for T51) holds his part: he is the game's, and he
+  // waits no more. His part holds no further picture: the pack owes every frame of it.
+  it('is the game\'s: the pack on disk holds every frame of his part, his line is one of BODIES and of TOPS, and he does not wait', () => {
     const k = partKeys(P);
-    expect(LINES.filter((l) => l.look === k.look && l.form === k.form)).toHaveLength(1);
-    expect(WAITING.some((w) => w.look === k.look && w.form === k.form)).toBe(true);
-    expect(BODIES.some((l) => l.look === k.look && l.form === k.form)).toBe(false);
-    expect(TOPS.some((t) => t.look === k.look && t.form === k.form)).toBe(false);
-    expect(bigTopL(k.look, k.form)).toBeUndefined();
+    const line = LINES.filter((l) => l.look === k.look && l.form === k.form);
+    expect(line).toHaveLength(1);
+    expect((JSON.parse(readFileSync('src/world/sheets/packs.json', 'utf8')) as { packs: string[] }).packs).toContain(line[0]!.pack);
+    const held = new Set(Object.keys((JSON.parse(readFileSync(`public/assets/${line[0]!.pack}/pack.json`, 'utf8')) as { frames: Record<string, unknown> }).frames));
+    const part = (JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
+    expect(part.length).toBeGreaterThan(0);
+    expect(part.filter((f) => !held.has(f))).toEqual([]);
+    expect(FURTHER.some((f) => f.look === k.look && f.form === k.form)).toBe(false);
+    expect(WAITING.some((w) => w.look === k.look && w.form === k.form)).toBe(false);
+    expect(BODIES.filter((l) => l.look === k.look && l.form === k.form)).toHaveLength(1);
+    expect(TOPS.filter((t) => t.look === k.look && t.form === k.form)).toHaveLength(1);
+    // the top the scene asks: every key with both limits whole and the saddle's highest rise over it (./index.ts, TOP_LINES)
+    expect(bigTopL(k.look, k.form)).toBe(partWholeTopL(P) + saddleRiseL(P) * (1 + codeMotionOfBig().squashShare));
   });
   it('stands no higher than every key with both limits whole and the saddle\'s highest rise over it', () => {
     expect(saddleRiseL(P)).toBeGreaterThan(0);

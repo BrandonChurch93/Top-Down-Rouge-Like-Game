@@ -1,0 +1,492 @@
+{
+ "main": "054cb0eab64119687111e5304adfd9751b198574",
+ "key": "stones1t20",
+ "picks": {
+  "share": 0.6666666666666666,
+  "low": 0.5,
+  "turns": 1.5
+ },
+ "packed": [
+  {
+   "key": "fx-stone/above-a",
+   "wL": 0.5169561621174524,
+   "hL": 0.5200196060411114,
+   "ax": 0.5016296296296296,
+   "ay": 0.5017673048600884,
+   "w": 51,
+   "h": 51
+  },
+  {
+   "key": "fx-stone/above-b",
+   "wL": 0.5039365254419018,
+   "hL": 0.5200196060411114,
+   "ax": 0.49012158054711247,
+   "ay": 0.5175257731958762,
+   "w": 50,
+   "h": 51
+  }
+ ],
+ "windows": {
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "tick": 900,
+   "differ": {
+    "builtVsBare": 8144,
+    "planShadowVsRoundDisc": 8045,
+    "laterInFlight": 4517
+   },
+   "worstOffPx": 1.15,
+   "plan": [
+    {
+     "ground": [
+      1123.58,
+      529.19
+     ],
+     "hitRadiusPx": 26.67,
+     "stoneTop": 491,
+     "stoneTopWanted": 491.15,
+     "shadowFoot": 544,
+     "shadowFootWanted": 543.59,
+     "shadowWide": 55,
+     "shadowWideWanted": 55.47,
+     "stoneWide": 37,
+     "stoneWideWanted": 35.56,
+     "stoneMiddleOffX": -0.08,
+     "floorThere": 98.7,
+     "shadowThere": 62.0
+    },
+    {
+     "ground": [
+      1171.58,
+      598.53
+     ],
+     "hitRadiusPx": 26.67,
+     "stoneTop": 560,
+     "stoneTopWanted": 560.48,
+     "shadowFoot": 613,
+     "shadowFootWanted": 612.93,
+     "shadowWide": 55,
+     "shadowWideWanted": 55.47,
+     "stoneWide": 36,
+     "stoneWideWanted": 35.56,
+     "stoneMiddleOffX": -0.58,
+     "floorThere": 98.7,
+     "shadowThere": 62.0
+    },
+    {
+     "ground": [
+      819.58,
+      683.86
+     ],
+     "hitRadiusPx": 26.67,
+     "stoneTop": 646,
+     "stoneTopWanted": 645.81,
+     "shadowFoot": 698,
+     "shadowFootWanted": 698.26,
+     "shadowWide": 55,
+     "shadowWideWanted": 55.47,
+     "stoneWide": 35,
+     "stoneWideWanted": 35.56,
+     "stoneMiddleOffX": -0.08,
+     "floorThere": 98.7,
+     "shadowThere": 62.0
+    },
+    {
+     "ground": [
+      1000.92,
+      417.19
+     ],
+     "hitRadiusPx": 26.67,
+     "stoneTop": 378,
+     "stoneTopWanted": 379.15,
+     "shadowFoot": 432,
+     "shadowFootWanted": 431.59,
+     "shadowWide": 56,
+     "shadowWideWanted": 55.47,
+     "stoneWide": 33,
+     "stoneWideWanted": 35.56,
+     "stoneMiddleOffX": -0.42,
+     "floorThere": 98.7,
+     "shadowThere": 62.0
+    }
+   ],
+   "disc": [
+    {
+     "ground": [
+      1123.58,
+      529.19
+     ],
+     "hitRadiusPx": 26.67,
+     "stoneTop": 491,
+     "stoneTopWanted": 491.15,
+     "shadowFoot": 556,
+     "shadowFootWanted": 555.86,
+     "shadowWide": 53,
+     "shadowWideWanted": 53.33,
+     "floorThere": 98.7,
+     "shadowThere": 82.7
+    },
+    {
+     "ground": [
+      1171.58,
+      598.53
+     ],
+     "hitRadiusPx": 26.67,
+     "stoneTop": 560,
+     "stoneTopWanted": 560.48,
+     "shadowFoot": 625,
+     "shadowFootWanted": 625.19,
+     "shadowWide": 53,
+     "shadowWideWanted": 53.33,
+     "floorThere": 98.7,
+     "shadowThere": 82.7
+    },
+    {
+     "ground": [
+      819.58,
+      683.86
+     ],
+     "hitRadiusPx": 26.67,
+     "stoneTop": 646,
+     "stoneTopWanted": 645.81,
+     "shadowFoot": 710,
+     "shadowFootWanted": 710.53,
+     "shadowWide": 53,
+     "shadowWideWanted": 53.33,
+     "floorThere": 98.7,
+     "shadowThere": 82.7
+    },
+    {
+     "ground": [
+      1000.92,
+      417.19
+     ],
+     "hitRadiusPx": 26.67,
+     "stoneTop": 378,
+     "stoneTopWanted": 379.15,
+     "shadowFoot": 444,
+     "shadowFootWanted": 443.86,
+     "shadowWide": 54,
+     "shadowWideWanted": 53.33,
+     "floorThere": 98.7,
+     "shadowThere": 82.7
+    }
+   ],
+   "drawnPx": {
+    "fx-stone/above-a": [
+     36.8,
+     37.0
+    ],
+    "fx-stone/above-b": [
+     35.8,
+     37.0
+    ]
+   },
+   "darkGround": {
+    "level": "2.1",
+    "plan": [
+     {
+      "ground": [
+       1123.58,
+       529.19
+      ],
+      "hitRadiusPx": 26.67,
+      "stoneTop": 491,
+      "stoneTopWanted": 491.15,
+      "shadowFoot": 544,
+      "shadowFootWanted": 543.59,
+      "shadowWide": 55,
+      "shadowWideWanted": 55.47,
+      "stoneWide": 37,
+      "stoneWideWanted": 35.56,
+      "stoneMiddleOffX": -0.08,
+      "floorThere": 73.0,
+      "shadowThere": 48.0
+     },
+     {
+      "ground": [
+       1171.58,
+       598.53
+      ],
+      "hitRadiusPx": 26.67,
+      "stoneTop": 560,
+      "stoneTopWanted": 560.48,
+      "shadowFoot": 613,
+      "shadowFootWanted": 612.93,
+      "shadowWide": 55,
+      "shadowWideWanted": 55.47,
+      "stoneWide": 36,
+      "stoneWideWanted": 35.56,
+      "stoneMiddleOffX": -0.58,
+      "floorThere": 70.4,
+      "shadowThere": 46.5
+     },
+     {
+      "ground": [
+       819.58,
+       683.86
+      ],
+      "hitRadiusPx": 26.67,
+      "stoneTop": 646,
+      "stoneTopWanted": 645.81,
+      "shadowFoot": 698,
+      "shadowFootWanted": 698.26,
+      "shadowWide": 55,
+      "shadowWideWanted": 55.47,
+      "stoneWide": 35,
+      "stoneWideWanted": 35.56,
+      "stoneMiddleOffX": -0.08,
+      "floorThere": 73.0,
+      "shadowThere": 48.0
+     },
+     {
+      "ground": [
+       1000.92,
+       417.19
+      ],
+      "hitRadiusPx": 26.67,
+      "stoneTop": 379,
+      "stoneTopWanted": 379.15,
+      "shadowFoot": 432,
+      "shadowFootWanted": 431.59,
+      "shadowWide": 56,
+      "shadowWideWanted": 55.47,
+      "stoneWide": 33,
+      "stoneWideWanted": 35.56,
+      "stoneMiddleOffX": -0.42,
+      "floorThere": 73.0,
+      "shadowThere": 48.0
+     }
+    ],
+    "disc": [
+     {
+      "ground": [
+       1123.58,
+       529.19
+      ],
+      "hitRadiusPx": 26.67,
+      "stoneTop": 491,
+      "stoneTopWanted": 491.15,
+      "shadowFoot": 555,
+      "shadowFootWanted": 554.79,
+      "shadowWide": 51,
+      "shadowWideWanted": 51.2,
+      "floorThere": 73.0,
+      "shadowThere": 62.0
+     },
+     {
+      "ground": [
+       1171.58,
+       598.53
+      ],
+      "hitRadiusPx": 26.67,
+      "stoneTop": 560,
+      "stoneTopWanted": 560.48,
+      "shadowFoot": 624,
+      "shadowFootWanted": 624.13,
+      "shadowWide": 51,
+      "shadowWideWanted": 51.2,
+      "floorThere": 70.4,
+      "shadowThere": 60.0
+     },
+     {
+      "ground": [
+       819.58,
+       683.86
+      ],
+      "hitRadiusPx": 26.67,
+      "stoneTop": 646,
+      "stoneTopWanted": 645.81,
+      "shadowFoot": 709,
+      "shadowFootWanted": 709.46,
+      "shadowWide": 51,
+      "shadowWideWanted": 51.2,
+      "floorThere": 73.0,
+      "shadowThere": 62.0
+     },
+     {
+      "ground": [
+       1000.92,
+       417.19
+      ],
+      "hitRadiusPx": 26.67,
+      "stoneTop": 379,
+      "stoneTopWanted": 379.15,
+      "shadowFoot": 443,
+      "shadowFootWanted": 442.79,
+      "shadowWide": 51,
+      "shadowWideWanted": 51.2,
+      "floorThere": 73.0,
+      "shadowThere": 62.0
+     }
+    ]
+   },
+   "worstStoneWideOffPx": 2.56,
+   "sheet": {
+    "file": "Dusk Knight - Rune Stones the built stone of the game's painter, the plan's shadow beside the round disc, computer at the closer view - main 054cb0ea - 2118x3367.png",
+    "bytes": 405434
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "tick": 900,
+   "differ": {
+    "builtVsBare": 11846,
+    "planShadowVsRoundDisc": 11632,
+    "laterInFlight": 6534
+   },
+   "worstOffPx": 0.8,
+   "plan": [
+    {
+     "ground": [
+      786.7,
+      1881.42
+     ],
+     "hitRadiusPx": 32.15,
+     "stoneTop": 1835,
+     "stoneTopWanted": 1835.56,
+     "shadowFoot": 1899,
+     "shadowFootWanted": 1898.78,
+     "shadowWide": 67,
+     "shadowWideWanted": 66.87,
+     "stoneWide": 45,
+     "stoneWideWanted": 42.86,
+     "stoneMiddleOffX": 0.8,
+     "floorThere": 98.7,
+     "shadowThere": 62.0
+    },
+    {
+     "ground": [
+      844.57,
+      1965.0
+     ],
+     "hitRadiusPx": 32.15,
+     "stoneTop": 1919,
+     "stoneTopWanted": 1919.14,
+     "shadowFoot": 1982,
+     "shadowFootWanted": 1982.36,
+     "shadowWide": 67,
+     "shadowWideWanted": 66.87,
+     "stoneWide": 43,
+     "stoneWideWanted": 42.86,
+     "stoneMiddleOffX": -0.07,
+     "floorThere": 98.7,
+     "shadowThere": 62.0
+    },
+    {
+     "ground": [
+      420.23,
+      2067.88
+     ],
+     "hitRadiusPx": 32.15,
+     "stoneTop": 2022,
+     "stoneTopWanted": 2022.01,
+     "shadowFoot": 2085,
+     "shadowFootWanted": 2085.24,
+     "shadowWide": 67,
+     "shadowWideWanted": 66.87,
+     "stoneWide": 44,
+     "stoneWideWanted": 42.86,
+     "stoneMiddleOffX": -0.23,
+     "floorThere": 98.7,
+     "shadowThere": 62.0
+    },
+    {
+     "ground": [
+      638.83,
+      1746.4
+     ],
+     "hitRadiusPx": 32.15,
+     "stoneTop": 1700,
+     "stoneTopWanted": 1700.54,
+     "shadowFoot": 1764,
+     "shadowFootWanted": 1763.76,
+     "shadowWide": 67,
+     "shadowWideWanted": 66.87,
+     "stoneWide": 41,
+     "stoneWideWanted": 42.86,
+     "stoneMiddleOffX": -0.33,
+     "floorThere": 98.7,
+     "shadowThere": 62.0
+    }
+   ],
+   "disc": [
+    {
+     "ground": [
+      786.7,
+      1881.42
+     ],
+     "hitRadiusPx": 32.15,
+     "stoneTop": 1835,
+     "stoneTopWanted": 1835.56,
+     "shadowFoot": 1914,
+     "shadowFootWanted": 1913.57,
+     "shadowWide": 64,
+     "shadowWideWanted": 64.29,
+     "floorThere": 98.7,
+     "shadowThere": 82.7
+    },
+    {
+     "ground": [
+      844.57,
+      1965.0
+     ],
+     "hitRadiusPx": 32.15,
+     "stoneTop": 1919,
+     "stoneTopWanted": 1919.14,
+     "shadowFoot": 1997,
+     "shadowFootWanted": 1997.15,
+     "shadowWide": 64,
+     "shadowWideWanted": 64.29,
+     "floorThere": 98.7,
+     "shadowThere": 82.7
+    },
+    {
+     "ground": [
+      420.23,
+      2067.88
+     ],
+     "hitRadiusPx": 32.15,
+     "stoneTop": 2022,
+     "stoneTopWanted": 2022.01,
+     "shadowFoot": 2100,
+     "shadowFootWanted": 2100.02,
+     "shadowWide": 64,
+     "shadowWideWanted": 64.29,
+     "floorThere": 98.7,
+     "shadowThere": 82.7
+    },
+    {
+     "ground": [
+      638.83,
+      1746.4
+     ],
+     "hitRadiusPx": 32.15,
+     "stoneTop": 1700,
+     "stoneTopWanted": 1700.54,
+     "shadowFoot": 1779,
+     "shadowFootWanted": 1778.55,
+     "shadowWide": 64,
+     "shadowWideWanted": 64.29,
+     "floorThere": 98.7,
+     "shadowThere": 82.7
+    }
+   ],
+   "drawnPx": {
+    "fx-stone/above-a": [
+     44.3,
+     44.6
+    ],
+    "fx-stone/above-b": [
+     43.2,
+     44.6
+    ]
+   },
+   "worstStoneWideOffPx": 2.14,
+   "sheet": {
+    "file": "Dusk Knight - Rune Stones the built stone of the game's painter, the plan's shadow beside the round disc, upright phone at the closer view - main 054cb0ea - 2538x2429.png",
+    "bytes": 332735
+   }
+  }
+ }
+}

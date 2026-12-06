@@ -1594,3 +1594,71 @@ MEASURED (Dec 6, 12:01 to 12:03 AM MT, the script's own lines):
 STATED, a probe of the stills, held by no test: the heading's ink on the iPad is x 354.0 to 670.0, y 34.5 to 92.0 pt, over the experience bar (y 32 to 49) and meeting the gold plate (it begins at x 670.0); on the phone held sideways y 13.3 to 51.3, over the experience bar (y 12 to 22); on the computer and the upright phone it is clear by 4 pt or more. No icon is enlarged past its file: the largest is drawn 71.8 px of 72 px (the upright phone).
 
 NOT BUILT, waiting on the lead's look: any file of the kit, any row of the register, the pack, the record, ASSETS.md (no take, so no row). NOT DRAWN: Text size 125 and 150; the home bar's case; keys on the phones; motion; the rays, sparks, ring and sweep; the card's own face.
+
+## KIT 52: LEVEL UP'S CARD FACE, THE OPTION SHEETS A TO F ON THE TWO PHONES; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brandon's word of 12:18 AM: "a third option, a hybrid ... I would just like to see the options and choose between them").
+
+- `proof_levelup_cards.mjs`: every card the data can put in a hand, as the game's own modules tell it, written to out/work/levelup/cards.json (not committed). Nothing of the game is typed in it and nothing of src/ is written.
+- `proof_levelup_options.py`: the lays of the options, drawn by the game's own painter through the stills tool (`tests/world/kit/stills.mjs --lay`) on the working pictures of KIT 50; its head says each option in the lead's words, and what is typed there and is not the game's (the gaps and pads of the trial faces). It PROVES before a sheet is written that every two stills that stand side by side differ, and prints the count.
+- The sheets (assets-src/ui-kit/proof/, WebP): `Dusk Knight - Level Up options of the card on the phone held sideways, not approved, nothing cut, main 054cb0ea - 3512x6927.webp` (2,663,816 B) and `... on the upright phone ... - 6232x4582.webp` (2,693,734 B).
+
+NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
+
+## KIT 57: LEVEL UP, THE OPTIONS OF THE CARD'S FACE ON THE iPAD AND THE COMPUTER; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+- WHAT: `proof_levelup_options.py make ipad wide`, then the stills tool with `--trial out/work/levelup/trial.json` and `--lay out/work/levelup/opt_lay_1.json`, `opt_lay_2.json` and `opt_lay_today.json` (windows wide,ipad), then `sheet 06f459f6 ipad wide`. Today's hand and the options A to E, the same hand and the worst hand, Text 100, on the tree of main 06f459f6 merged.
+- NEW IN THE SCRIPT for these two windows: every lay, today's hand too (the layout's own elements in a lay file of its own), is drawn without the pieces named "damage number ..."; the sheet says so. F is the planning chat's sketch for the two phones alone and is not on these sheets.
+- The phones' sheets of KIT 52 (main 054cb0ea) are not made again.
+
+## KIT 56: LEVEL UP ON THE TWO PHONES, THE CLEAN SHEET FOR BRANDON AND ONE CELL FOR THE LEAD; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+- WHAT: `proof_levelup_clean.py` (new) and a `ruled` way of `proof_levelup_toolpop.py`. `make` writes out/work/levelup/clean_lay.json and clean_record.json from the hand of KIT 52 (Greatsword with War Barding, Knight's Lance, Whetstone) at Text 100; the stills are drawn by tests/world/kit/stills.mjs with `--trial out/work/levelup/trial.json --lay out/work/levelup/clean_lay.json` on the tree of main 06f459f6 merged; `sheet 06f459f6` proves the stills differ, then writes the two files under proof/.
+- THE CARD is E's of KIT 54 (`proof_levelup_mount_full.py`): the gold band alone, and the band with the mount's sentence under it. The pop-up is KIT 55's, changed by the lead's seven rulings of 3:38 AM MT: no pointer; the scrim is styles.json `dim_layer.color` (60 of 100); the cost line in the kit's soft ink; button words 14 pt; no key cap and no focus on a touch window; Banish's go-on button says CHOOSE A CARD.
+- EVERY STILL is drawn without the field's two numbers (the pieces named "damage number ..."), hidden in the script; the sheet's foot says so.
+- SINCE KIT 58 (written 4:20 AM MT by the machine's clock) also without the stand-in field's `mount health bar` (two pieces): it lay in the gap between two cards of the upright drawing and read as a part of a card (the lead, 4:14 AM MT). The sheet for Brandon was made again under the same name.
+- THE SHEET FOR BRANDON carries no builder's word, no rev name and no file name on its face; it says in its own words that nothing on it is built.
+- THE CELL FOR THE LEAD: the hand with the widest of the 30 descriptions (rank 1 rows of out/work/levelup/cards.json, the `.desc` rows of src/data/text.json), widest by this script's measure at the card's line size; the row is named in small print under the still.
+
+## KIT 55: LEVEL UP, THE POP-UP OF THE FOUR ROUND TOOLS, A FIRST SHEET (upright phone and computer); nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+No take, no call. A LOOK (the lead's order of Dec 6, 2026, 1:37 AM MT, on the planner's detail: the planning chat's file of 1:29 AM, section 1, and the lead's four rulings at its end; Brandon's words of 12:16 AM: "when you click on those we should get like a modal pop-up or something that explains what it actually does").
+
+- `proof_levelup_toolpop.py`: the pop-up laid in the kit's own pieces over option E's hand (card.frame.default, button.iron, button.gold, button.disabled, ring.medallion, tooltip.pointer, key.wide, KIT 50's working round tool), drawn by the game's own painter through the stills tool; Reroll, Banish and a used-up Hold. The planner's sizes stand where the script says so; what is the kit builder's own is marked MINE in its head. It takes the pieces named "damage number ..." out of every lay, PROVES that every two stills of a window differ before the sheet is written, and prints the count.
+- The sheet (assets-src/ui-kit/proof/, WebP lossless): `Dusk Knight - Level Up pop-up of the round tools, not approved, nothing cut, main 054cb0ea - 3016x2629.webp` (1,911,886 B).
+
+NOT APPROVED, NOTHING CUT.
+
+## KIT 54: LEVEL UP, OPTION E WITH THE MOUNT'S CHANGE SAID IN FULL, ON THE TWO PHONES; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+No take, no call. A LOOK (the lead's order of Dec 6, 2026, 2:11 AM MT: "E WITH THE MOUNT'S CHANGE SAID IN FULL, both phones, same hand and worst hand, the game's own words, by the same rule of fit ... at Text 100 and 125"; and of 3:02 AM MT: the drawing "is made without the two numbers (hide the pieces in your script; say so on the sheet's foot)").
+
+- `proof_levelup_mount_full.py`: option E's lay of `proof_levelup_options.py` with the stage's own sentence (src/data/text.json) as a plain line right under the gold band; the plain lines give way from the last by E's rule, here at Text 100 too. It takes every piece named "damage number ..." (4 a lay) out of the lay, PROVES before the sheet is written that every two stills of a window differ, and prints the count. `proof_levelup_options.py` holds the one line more behind a word (`full`) that no option of KIT 52 sets: its own sheets are made as before.
+- The third column of the sheet is drawn with the CARDS' letters as at Text 125 (the stills tool draws a trial lay at Text 100: the HUD, the heading and the tools stand as at 100).
+- The sheet (assets-src/ui-kit/proof/, WebP, quality 92): `Dusk Knight - Level Up option E with the mount change said in full on the two phones, not approved, nothing cut, main 054cb0ea - 3970x4215.webp` (2,632,610 B).
+
+NOT APPROVED, NOTHING CUT: a working look; no file of the kit, of the pack or of src/ moved.
+
+## KIT 53: A WORD IN ITS BOX. `plate.boss_name.tall`, the painted faces of twelve label plates on the register, the red tests of the page's faults of lay; nothing generated, no take, no model
+
+No take, no call. The lead's rule of Dec 6, 2026, 1:50 AM MT (a word in its box, six points), his rule of 2:02 AM (a fault of lay in a file the planning drew is cured by a rule of the composer; the kit's are "the red test in tests/world/kit that measures the painted still and the rows of the painted faces"), his word of 2:05 AM ("KIT 53's TABLE STANDS: all eight by (i)") and of 2:23 AM (3a, 3b).
+
+THE FILES:
+
+- `tall/make.py`, `taller_moved`: makes `tall/plate.boss_name.tall.png` (1809 x 195, 268,115 B, sha256 `40bc7239e94411fbbbd132644ba536fbeccbf8154be098db8b759d1c671dacca`) from `original/redraw/plate.boss_name.png` (1809 x 159). The kept plate has ONE stud at each end at the middle of its height and each stud's shade falls into the lower corner: no row under a stud is field alone. So 36 rows are laid in in two halves (under the one clean row over the studs, and under the last row of the straight sides) and each stud's shade goes with its stud; the make's head says it in full. HELD by the make and its `--check` (a fault, exit 1): every px outside the two shade boxes is a px of the same column of a row of the kept plate; no seam beside a moved box over 12 levels (MEASURED: the greatest is 8); the studs at the middle of both heights; the name's room holds two lines at full size on every carried layout of the boss's bar whose name does not hold on one line.
+- `tall/words.json`: the row `plate.boss_name.tall`: `lines` 2, `name` [96, 27, 97, 29] px in, `studs` two boxes, `one_line` 159 (the kept plate's height: the taller plate is laid as high as the one-line plate's box times 195 / 159).
+- `binds.json`: the row `plate.boss_name.tall` (status "not approved"); `pipeline/art/ui_kit.mjs`: `LAID_BY_CODE` names it for the hold `hud` (no layout names it: the painter lays it where a boss's name takes two lines).
+- `faces/make.py` and `faces/faces.json`: THE PAINTED FACE of a label plate, measured on the kit's shipped picture: from the picture's middle the walk goes out to the first px that stands a step of 40 levels off the face's own colour over a window of 12 px (the frame, a stud, the root of a point); top and bottom are the median over the face's columns, left and right the least over its rows. `asked` (by hand): which rows, and the two things no picture says, `air` (the share of the face's height a word keeps clear of a stud: 0.25, my pick, the lead's word of 2:05 AM: "the face's own height times a share, no typed pt, stands") and `band`. `rows` (made): file, sha256, size, `face` [left, top, right, bottom] px IN from the picture's sides, `point` on plate.level (px in from the right side to the point's inner tip on the middle row). `--check` measures again and compares; `--sheet <file>` draws every face on its picture.
+- `pipeline/art/ui_kit.mjs`: `facesOf` reads faces.json and holds its shape; `rowOf` lays `face`, `face_air`, `band` and `face_point` on the row of `public/assets/ui/kit/register.json`, only where the build ships the kit's own pictures. A face whose part has no row of the register is a fault. The lead asked "the rows of the painted faces in assets-src/ui-kit/kit.json": kit.json is written by the take from the record of the pictures; the faces are measured, so they stand in faces/faces.json and on the register, where the composer reads them.
+- THE FACES, MEASURED (px in [left, top, right, bottom] of the shipped picture): plate.level 732 x 104 [13, 15, 36, 15], point 18; section.strip and section.strip.iron 1523 x 159 [78, 18, 78, 19]; section.strip.gold 864 x 108 [60, 15, 60, 15]; tab and tab.unselected 603 x 172 [55, 27, 56, 29]; tab.selected 608 x 172 [58, 28, 59, 29]; button.iron and button.warn 1500 x 156 [58, 14, 58, 19]; button.gold 842 x 300 [85, 39, 85, 36]; header.plate 1390 x 240 [77, 34, 76, 35], band [77, 34, 1237, 171]; plate.boss_name.tall 1809 x 195 [75, 25, 75, 28].
+- `tests/world/kit/lay_measure.mjs`: the measure of a word on the painted still: a moment drawn twice by the stills tool, with its words and without (`--wordless`); the ink is where the two differ in the word's box, the capitals' top and the baseline by the sixth reader's rule (the first row of 8 percent of the fullest row's ink, the last of 35); the face is walked on the wordless still. Its `ROWS` are the table; as a tool: `node tests/world/kit/lay_measure.mjs --from <dir> [--text 125,150]`.
+- `tests/world/kit/ui_kit.lay.test.ts`: each row two tests, "(x) is measured" (green) and "(x) ... holds" (an expected fail whose name says today's figure). A browser stands behind it; where none is found every test is skipped by name. `tests/world/kit/ui_kit.faces.test.ts`: the faces' shape, the register's words, no face in a build given other pictures.
+- `tests/world/kit/stills.mjs`: `--source` (the page served from the source, no build), `--wordless`, `--lay <file>`.
+- `faces/LAY-TABLE.txt`: the tool's lines at Text 100, 125 and 150.
+
+THE REMAKE'S ORDER, with `faces/make.py` after the pictures and before `--take`: `ui_kit.trim.mjs`, `pieces/make.py`, `portraits/make.py`, `tall/make.py`, `faces/make.py`, `ui_kit.mjs --take`, `ui_kit.trim.mjs`, `trim/make.py`, `redrawn/make.py`, `rims/make.py`, `ui_kit.mjs`, `ui_kit.base_table.mjs`.
+
+MEASURED after the remake (2:57 AM MT), the builds' own lines: "ui kit: 234 parts on 233 pictures, 7 by code, 0 lacking, 238 files, 29850086 bytes, whole" (before: 233 parts on 232 pictures, 237 files; one picture more, 268,115 B, and the register's new words); "12 faces checked, 0 faults"; "base table: 121 files, 61998172 bytes loaded, whole".
+
+NOT APPROVED: the taller name plate is a working picture; Brandon has not seen it. NOT BUILT by the kit: the rule of the composer for any row (src/ui/strip-words.ts, compose.ts, paint.ts are the third screens helper's), the laying of the taller plate.
+
