@@ -9,7 +9,7 @@
 //
 // No number of the game is typed here: the measures are the plan's own lines (plan-lords.ts).
 import { describe, expect, it, vi } from 'vitest';
-import { sweepTurnOf, sweepWordOf } from '../../../../src/sim/contract/index';
+import { sweepStrays, sweepTurnOf, sweepWordOf } from '../../../../src/sim/contract/index';
 import type { Hazard, Shape } from '../../../../src/sim/contract/index';
 import { NEAR, at, enter, hazards, inside, lordFixture, own, radians, rideRound, tick, toPhase, until, untilStep } from './helpers';
 import type { LordFixture } from './helpers';
@@ -149,6 +149,29 @@ describe('through the strike the mark stands and the part that hurts moves', () 
       expect(last.dir).toBeCloseTo(whole!.dir);
       expect(last.halfAngle).toBeCloseTo(whole!.halfAngle);
       expect([card, last.x, last.y, last.rOuter, last.rInner]).toEqual([card, whole!.x, whole!.y, whole!.rOuter, whole!.rInner]);
+    }
+  });
+});
+
+describe('the contract\'s own rule of a swept fan (sweepStrays) is asked of both fans on every tick', () => {
+  it('V1 and V5 break none of it: from the tell\'s first tick to the strike\'s last', () => {
+    for (const { f } of [atV1(), atV5()]) {
+      const card = own(f).card;
+      const faults: string[] = [];
+      let asked = 0;
+      const ask = (): void => {
+        for (const h of hazards(f)) {
+          asked += 1;
+          for (const fault of sweepStrays(h)) faults.push(`${card} at the tick ${f.state.clock.tick}: ${fault}`);
+        }
+      };
+      while (own(f).step === 'tell') { ask(); tick(f); }
+      expect([card, own(f).step]).toEqual([card, 'strike']);
+      const of = own(f).until - own(f).from;
+      for (let t = 0; t < of; t++) { ask(); if (t < of - 1) tick(f); }
+      expect(faults).toEqual([]);
+      // One hazard a tick, through the tell and the strike: the rule was asked and not passed by.
+      expect([card, asked]).toEqual([card, own(f).until - hazards(f)[0]!.mark!.from]);
     }
   });
 });
