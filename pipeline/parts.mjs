@@ -369,6 +369,8 @@ const RULE_TEST = 'tests/tools/parts-rule.test.ts';
  * held line by line by the test of the icons' line of RULED.
  */
 export const ICONS_FILE = 'parts/ICONS.json';
+/** The first words of that file's head (the lead's word of Dec 6, 2026, 4:37 AM MT), so that no reader takes built for approved. */
+export const ICONS_BUILT = 'BUILT says the picture is in the site and nothing of judgement';
 /** The screens' table, piece by piece, as tests/tools/parts-screens.test.ts makes and holds it. */
 export const SCREENS_FILE = 'parts/SCREENS.md';
 /** The word at the head of that table (the lead's mail of Dec 6, 2026, 1:24 AM MT): what BUILT says of a screen, and what it does not. */
