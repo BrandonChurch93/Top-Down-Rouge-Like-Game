@@ -2,6 +2,22 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 7:12 PM MT: the whole run alone on DV67 59bb3979 (the head taken for T50): 6 files red, each named, none of the data's making but by the moved data set
+
+DOES NOT MOVE src/data/MANIFEST.json: this commit is this report alone, a child of DV67 59bb39796806a2e73554ba7d1548817c35a420e2 (data set 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d). The tree run holds trial/t49 06dea629 by the merge 50dd087f, and DV65, DV66, DV67 over it.
+
+- THE RUN, MEASURED: 5:58:28 PM to 7:10:53 PM MT, ALONE (nothing beside it on this machine but the reads of its own log; niced 10), the same sha 59bb3979 at both ends.
+- data:check 0; tools/plan-values.mjs --check 0; touch-wordings --check 0; tsc 0; build 0 (0 paths not relative, 0 outside addresses that could be loaded); hostcheck 0 (PASS; the largest committed file 4.47 MiB).
+- npm test, MEASURED: 1,454 files, 1,448 passed, 6 failed; 23,465 tests passed, 30 failed, 104 skipped, 8 expected fails, 15 todo (23,622); vitest's own duration 4,281.58 s.
+- THE SIX RED FILES, each explained:
+  1. tests/capture/players-ride.test.ts (19 tests), 2. tests/ui/ride-list.test.ts (4), 3. tests/ui/words-made.test.ts (4): THE STORED RIDES of judged/ and replays/ were recorded on the data set 19436012 (DV64) and this tree's is 19a839cb: a stored ride of another data set is refused until its owner records it anew (the run's own words: "This replay was made on the data set 19436012...; the data set here is 19a839cb.... It is refused and not played."). Expected of a rev that moves the data; not a fault of a value.
+  4. tests/bots/table-data.test.ts (1): bots/out/LA1.1.md names the data set 19436012 and the tree's is 19a839cb (the test's own words: "make it anew (node bots/run.mjs --level LA1.1 --seeds 20 --out bots/out/LA1.1.md)"). The same cause.
+  5. tests/tools/parts-painted.test.ts (1): the trial head's own (MEASURED red on 50dd087f with my changes stashed, the round of DV65): the Rookery Gargoyle and the Skull-Banner Warchief are painted in the pack la1 and counted stand-ins. Its cure is the mapper's child 762d6c1c (STATED by the lead; MEASURED: that commit changes parts/PARTS.json alone).
+  6. tests/world/bodies/big/packed.test.ts (1), NEW TO ME in this run: "enemy_la1_skull_banner_warchief (boss) waits, and pack la1 holds every frame of its part" and the same for his (part) line: the WAITING list of src/world/bodies/big/index.ts still holds the Warchief and his standard on 06dea629 while that trial's pack la1 holds their frames. The trial head's own: MEASURED that no file of DV65, DV66 or DV67 is under src/world, public, assets-src, tests/world, tests/tools or tools (git diff --name-only 06dea629 HEAD: kit/addenda 3, pipeline 3, src/data 7, tests/data 3, this report). ITS CURE STANDS ALREADY, MEASURED: trial/t49c c95ca204 holds the list without those two rows ("the Skull-Banner Warchief and his standard left it on Dec 5, 2026").
+- GREEN THAT WAS RED IN DV64's WHOLE RUN: the 4 files of tests/sound that were red there (all 18 files of tests/sound pass here: S1's SOUND 35 is in the trial head); tests/world/kit/ui_kit.portraits.test.ts 6 of 6 (my clone now checks out references/approved/MANIFEST.sha256). tests/world/kit/ui_kit.icon.test.ts (rule 9's known file) passed, 8 of 8.
+- origin/main at this stamp is still c2535c66 (T48): T49 has not landed. WHAT FOLLOWS: when the lead mails T49's main, it is merged into a NEW child of this branch for the T50 hand-in.
+- Free disk at this stamp: 7.1G of 25 GB.
+
 ## Dec 5, 2026, 5:57 PM MT: DV67: the numbers of the sound's rules on how many sounds play at once, as ten values of the prose, one child over DV66, for T50
 
 MOVES src/data/MANIFEST.json: data set 649de8013197f27347f17d14a93a499d3dc5302326ee6bfc0334902f260072d5 (DV66) to 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d. One child over DV66 0b5f1a50a41141398737c7489da72d489703569f, a rev that moves the data alone, by the lead's orders of Dec 5, 2026, 2:00 PM and 5:44 PM MT; asked by the sound builder (3:01 PM MT).
