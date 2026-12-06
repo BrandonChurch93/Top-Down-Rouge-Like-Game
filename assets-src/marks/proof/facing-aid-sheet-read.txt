@@ -1,0 +1,87 @@
+THE FACING AID, BY HAND: what the sheets hold, what was measured, the painter's pick and faults
+(marks_painter; stills of the marks' dev page on main c2535c66; NOTHING BUILT, nothing wired, no take)
+
+THE ASK (lead, 4:54 PM MT Dec 5, on Brandon's word of 4:36 PM): a quiet mark on the ground at the horse's feet
+that points where the forward weapons will strike; three ways; eight directions and one aslant; standing and at
+the gallop; palest and darkest floor of land 1; alone and inside a pack of about 60 with a danger mark near; wide
+and upright phone at 100 percent with a cell at 300; one row beside the Greatsword's sweep turned the same way.
+
+THE THREE WAYS (all drawn by code, one tone, still, no pulse; the sheet's own figures in dev/aid-hand.ts, none of
+them a number of the game):
+  A THE BLADE  one slim solid sliver, 0.48 L long, 0.13 L wide at its foot, its point on the way.
+  B THE BOW    a thin arc across the way (0.15 of a turn), a bead on the way just outside it.
+  C THE STUDS  three round studs in a row on the way, growing smaller outward.
+Tone: steel grey (asked 0xC6CED8 at 0.88; DRAWN #B7BDC2 on the palest floor, #B3BAC1 on the darkest) with a dark
+hair. Second tone shown at 300 percent and in the stills: the data's contact-shadow tone (drawn #363733).
+
+TWO ORBITS, because the order's two words cannot both hold when he rides up:
+  ABOUT HIS FEET (the order: within about 1 L): the mark's far end 1.00 to 1.04 L from his feet.
+  CLEAR OF HIS PICTURE (the painter's cure): the mark slides out along the way until it is just outside an oval
+  about his picture; below him and at his sides it stays where it was (0.49 to 1.11 L); riding up its far end
+  lies 1.69 (bow) to 2.01 L (studs) from his feet, the blade's at 1.98 L.
+
+MEASURED ON THE STILLS (tool figures of dev/aid-sheet.py: STATED until a test holds them):
+  - every sheet's cells differ, each from each (differ.py refuse_equal): 1,225 or 1,275 pairs on a sheet about
+    his feet, 1,431 clear of his picture, 28 in the pack, 91 beside the sweep; the cells marked HIDDEN (4 wide, 3
+    phone, a sheet) differ from the bare picture by at most 3 of 255 levels in any px.
+  - his picture and bar, from his feet, wide: standing 0.74 L left, 0.91 right, 1.38 up, 0.25 down (his side
+    right); at the gallop 0.92 / 0.93 / 1.29 / 0.25.
+  - SEEN (the share of the aid's px his own picture and bar leave to the eye), standing / at the gallop, wide:
+      about his feet   blade: up 0 / 0, aslant 10 / 20, up-left and up-right 98 / 63, the rest 98 to 100
+                       bow:   up 10 / 21, aslant 49 / 59, up-left and up-right 90 / 87, the rest 100
+                       studs: up 0 / 0, aslant 17 / 39, up-left and up-right 99 / 78, the rest 100
+      clear            blade: 86 at the least (up-left and up-right at the gallop), up 100 / 96
+                       bow:   88 at the least; studs: 88 at the least
+    (upright phone: within 3 points of these.)
+  - the steel tone as drawn lies 55 (CIE76) from the floor under it, pale and dark alike; from the data's other
+    tones: neutral cue #DEDFDD 13 to 15, edge ivory #E7E6E1 16 to 18, veteran ring #F2EBDD 20 to 22, ice #A6E9FF
+    24, elite gold #D9A441 61. The shadow tone: 54 to 56 from the floor, 16 to 18 from the contact shadow's own
+    tone, 66 and more from every pale cue.
+  - the bar's red as drawn: #BA0C08 wide, #B30806 phone (the scene's builder's bar, laid by his figures).
+NOT MEASURED: motion (stills only: how the mark turns as the stick turns, and whether it pops when the way
+swings past up); a real phone; a ride; the cost of the line; any land but land 1; Reduce motion and Flashing
+(the mark is still and has no pulse, so nothing for them to change: STATED).
+
+THE PAINTER'S PICK: A THE BLADE, CLEAR OF HIS PICTURE, STEEL.
+  Why: it is the only one of the three that is itself a pointer (the bow and the studs mark a place; the eye has
+  to draw the line from his feet to them), it is the smallest ink (one sliver), and it lies on the very line
+  where the Greatsword's two cuts meet in all nine cells of the sweep row.
+  Second: the same blade in the shadow tone, if steel is too loud on his phone: one word to change.
+
+THE RULE NOT KEPT AS WRITTEN, AND WHY: "within about 1 L of his feet" and "under every body" cannot both hold
+when he rides up or up and a little aside: his own picture stands 1.38 L tall over his feet and hides the mark
+(blade and studs 0 percent seen, bow 10 to 21). The sheets show both: the order's word (about his feet) and the
+cure (clear of his picture, up to 2 L when he rides up). The other cure, the mark drawn OVER his picture, breaks
+the other word and is not shown.
+
+FAULTS A FRESH EYE WOULD NAME (kinds of kit/FAULTS.md; no number given, rule 6):
+  1 one thing reads as another: riding up-left or up-right the blade lies at the tip or butt of his lance and
+    reads as the lance's own head (clear orbit, wide and phone, standing).
+  2 one thing reads as another: a slim solid point is of the arrow family; the plan gives filled chevrons to
+    danger (LR83). It is one sliver, never a chevron and never crimson, yet inside a danger mark's wash it takes
+    the wash's rose (the pack sheet, bottom row).
+  3 one thing reads as another: steel is 13 to 18 from the neutral cue's and the edge marker's off-white.
+  4 one thing reads as another: B the bow reads as a piece of a danger ring's pale line or a bone on the grass;
+    C the studs read as pebbles or dropped coins beside the floor's own stones.
+  5 parts pass through each other: in a pack the bodies stand on the mark; with 60 about him a third to a half of
+    it is under a hound (the pack sheet, top row): it is found only because it is the one grey straight edge.
+  6 does not match the approved picture: no approved picture shows any such mark; it is new.
+  7 empty or unfinished area: riding up, the mark lies 1.5 to 2 L from his feet, past his plume: it can be taken
+    for a thing of the world, not his.
+  8 motion that stutters or floats / flicker or pop: UNKNOWN, no clip made. As laid the mark turns with the way
+    at once; it slides in and out along the oval as the way swings through up.
+  9 the bar under his mount: riding straight down the blade starts 0.26 L under the bar's lower edge; the two are
+    not confused on the sheets (the bar is red, rimmed and level; the blade grey and upright), but they stack.
+
+PAINTED OR BY CODE: by code. It must turn to any angle and stay sharp; a painted piece turned by the sampler
+would soften at every angle but four, and it would want a take. It is three corners and a hair.
+
+IF BUILT (not asked, not begun): it wants a ground line of its own from the scene (MEASURED on the dev page: the
+scene lays every row of kind hazard a second time through its stencil sink, so the aid cannot be a hazard row),
+the way handed by the scene as the weapons' own aim, and its sizes named in src/data.
+
+THE FILES (assets-src/marks/proof/, each under 3 MB), all `Dusk Knight - facing aid by hand, ... on main
+c2535c66 - WxH.png`: three ways about his feet (wide 1 of 2, 2 of 2; upright phone 1 of 2, 2 of 2); three ways
+clear of his picture (the same four); in the pack (wide, upright phone); beside the sweep and at 300 percent
+(wide, upright phone). Made by: node src/world/marks/dev/aid-still.mjs --windows wide,phoneUpright (1,516
+stills, software GL) and python3 src/world/marks/dev/aid-sheet.py.

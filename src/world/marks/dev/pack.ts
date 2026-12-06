@@ -33,6 +33,8 @@ import { gustOver, gustsHanded } from './gust-hand';
 import { chevronsHanded, chevronsOver } from './chevron-hand';
 import { laneCardOf } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
+import { aidFacts, aidOver } from './aid-hand';
+import type { AidOrbit, AidTone, AidWay } from './aid-hand';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -73,6 +75,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   gustOver(asked.lay === 'gust' && asked.gust === true ? state : null);
   // The lane's chevrons by hand (dev/chevron-hand.ts): asked of the lay `lane` alone, and not with `word` false.
   chevronsOver(asked.lay === 'lane' && asked.word !== false, asked.chevrons);
+  // The facing aid by hand (dev/aid-hand.ts): asked of the lay `aid` alone; its row is the state's first hazard.
+  aidOver(asked.lay === 'aid' && asked.aid ? { row: state.hazards[0]!.id, way: (asked.aid.way * Math.PI) / 180, look: asked.aid.look as AidWay, orbit: (asked.aid.orbit ?? 'feet') as AidOrbit, tone: (asked.aid.tone ?? 'steel') as AidTone, x: at[0]!.x, y: at[0]!.y, bar: asked.aid.bar ?? null, knight: asked.aid.knight !== false } : null);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -137,6 +141,8 @@ const packDev = {
   gustsHanded,
   /** How many lanes the page handed the painter with the chevrons' word since it began (dev/chevron-hand.ts). */
   chevronsHanded,
+  /** What the page laid of the facing aid since it began, and where the knight's item stood (dev/aid-hand.ts). */
+  aidFacts,
   /** The Rallying Roar's times by the data's names, for the clip of its gust: the rules' ticks in a second, and how many its tell and its strike last (dev/gust-lay.ts lays them so). */
   roarTicks(): { hz: number; tell: number; strike: number; settle: number; share: number } {
     const hz = settingNumber('sim_step_hz');
@@ -182,6 +188,24 @@ const packDev = {
     stage.renderer.render(top);
     finish(stage);
     return canvas.toDataURL('image/png');
+  },
+  /**
+   * One picture, a part of it alone (whole px of the window: left, top, width, height), as a PNG data
+   * address: drawn, and the part copied off the drawn picture in the same call. (A sheet of many small cells
+   * keeps no whole window for each; dev/aid-still.mjs proves a part against the whole picture's same px.)
+   */
+  pngPart(x: number, y: number, w: number, h: number): string {
+    if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
+    scene.draw(shown, 0.5);
+    stage.renderer.render(top);
+    finish(stage);
+    const part = document.createElement('canvas');
+    part.width = w;
+    part.height = h;
+    const c = part.getContext('2d');
+    if (!c) throw new Error('The page has no flat canvas for a part');
+    c.drawImage(canvas, x, y, w, h, 0, 0, w, h);
+    return part.toDataURL('image/png');
   },
 };
 

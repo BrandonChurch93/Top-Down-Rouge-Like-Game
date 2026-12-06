@@ -18,6 +18,7 @@ import type { EntryHow } from './entry-hand';
 import { layRoar } from './gust-lay';
 import { laneCardOf, layLane } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
+import { layAid } from './aid-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -87,7 +88,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'aid';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -112,6 +113,15 @@ export interface Asked {
    * the stripes are a sheet's offer and not the fixture's.
    */
   place?: { x: number; y: number };
+  /**
+   * Of the lay `aid` alone (dev/aid-lay.ts, dev/aid-hand.ts: the facing aid by hand, nothing of the game): the
+   * rider at `place` with the window's middle on him; `way` in degrees of the state (0 right, 90 down the
+   * screen), `gallop`, the Greatsword's cut (`sweep`: 0 none, 1 the left side's, 2 the right side's, 3 both),
+   * the aid's `look` by its name (`none`: bare of it) and the share of health of the bar under the mount
+   * (`bar`; left out: no bar); where it sits (`orbit`: `feet`, where left out, or `clear`), its `tone` (`steel`,
+   * where left out, or `shadow`), and `knight` false for the ground alone, his picture not drawn. `marks` not `none`: a danger mark near him; `pack` not `none`: about sixty bodies.
+   */
+  aid?: { way: number; gallop?: boolean; sweep?: 0 | 1 | 2 | 3; look: string; bar?: number; orbit?: string; tone?: string; knight?: boolean };
   cast?: boolean;
   offer?: boolean;
   /**
@@ -262,6 +272,14 @@ export function packState(asked: Asked, aspect: number): PackState {
         if (near) cone.ownerId = near.id;
       }
     }
+  } else if (asked.lay === 'aid') {
+    if (!asked.aid) throw new Error('The lay aid is asked with its word (aid: { way, look })');
+    const laid = layAid(state, {
+      place: asked.place ?? { x: 0, y: 0 }, way: (asked.aid.way * Math.PI) / 180, gallop: asked.aid.gallop === true,
+      mark: asked.marks !== 'none', pack: asked.pack !== 'none', sweep: asked.aid.sweep ?? 0, tick,
+    }, 0.5);
+    // His shown feet, his place in the rules, the mark's middle (his feet where there is none), then every body.
+    return { state, tick, at: [laid.feet, laid.rider, laid.mark ?? laid.feet, ...laid.bodies] };
   } else if (asked.lay === 'every') {
     // The cap of bodies where the densest pack stands, and of each body one mark: the land's smallest (the
     // Raking Pair's cone, a Graze as above), laid about its maker's own place as the dense cone is laid

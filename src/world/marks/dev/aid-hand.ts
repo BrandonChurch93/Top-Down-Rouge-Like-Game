@@ -1,0 +1,175 @@
+// THE FACING AID BY HAND, the page's painter (dev/pack.ts, the lay `aid`; dev/aid-lay.ts lays the state): three
+// ways of a quiet mark on the ground at the horse's feet that points where the forward weapons will strike
+// (the lead's order of Dec 5, 2026, 4:54 PM MT). NOTHING OF THE GAME IS BUILT AND NO FILE OF THE GAME READS
+// THIS ONE: the plan holds no such mark, so every size, tone and strength below is THE SHEET'S OWN OFFER, in
+// L and in shares, and none is a number of the game (none is in src/data; a mark that is built reads its
+// own by name from there, once Brandon has said yes to one).
+//
+// WHERE IT LIES: the page's painter stands on the line of every danger mark (dev/own-mark.ts) and lays the
+// aid in the place of the lay's own first row, the first hazard of the state: so the aid is laid where the
+// first danger mark of a picture is laid, on the ground, under every other danger mark and under every body
+// (the order's rule: "it lies on the ground under every body and under every danger mark"). It is still: it
+// reads no clock, so Reduce motion and Flashing change nothing of it.
+// THE KNIGHT'S HEALTH BAR UNDER THE MOUNT is not on main c2535c66: the page lays it by the scene builder's
+// figures (his mail of Dec 5, 2026, 4:58 PM MT, of agent/scene-t50 dd50d85c: "middle at x 0, y +0.188 L
+// below the knight's place (screen-down); length 0.75 L (contact_shadow_w_L) ...; layer: after every enemy
+// body and every enemy health mark, before the knight's own item"), with the marks' own paintHealth as he
+// laid it (radius 0.2743 L, his figure), right before the knight's own picture: the page's painter stands on
+// the knight's line for that alone and hands the knight on untouched.
+import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { settingNumber, settingWord } from '../../../data/index';
+import { ANY, lookFor, register } from '../../index';
+import { paintHealth } from '../field';
+import { overOwnMark } from './own-mark';
+
+/** The three ways, by the names the sheet asks them by; `none`: the picture bare of the aid. */
+export type AidWay = 'blade' | 'bow' | 'studs' | 'none';
+
+/** The sheet's own offer: tones, strengths and sizes (L). No number of the game. */
+export const AID_LOOK = {
+  /**
+   * The tones, each a core and the hair about it. `steel`: a pale grey steel with a dark slate hair. `shadow`:
+   * the knight's own ground shadow's dark (the data's `contact_shadow_rgb`, read by its name) with a pale steel
+   * hair: a mark cut into the ground, not lit. Neither is the danger colour, a gem's cyan, gold or the HUD's red.
+   */
+  steel: { core: 0xc6ced8, hair: 0x0e141c, coreAlpha: 0.88, hairAlpha: 0.6 },
+  shadow: { core: parseInt(settingWord('contact_shadow_rgb').replace('#', ''), 16), hair: 0xc6ced8, coreAlpha: 0.78, hairAlpha: 0.7 },
+  /** The dark's width about the core. */
+  hair: 0.022,
+  /** THE BLADE: one slender leaf from `from` to `to` of his feet, `wide` at its foot. */
+  blade: { from: 0.52, to: 1.0, wide: 0.13 },
+  /** THE BOW: a short arc of a round about his feet from `inner` to `outer`, `half` to each side of the way (turns), and a bead outside its middle. */
+  bow: { inner: 0.86, outer: 0.93, half: 0.075, bead: 0.045, beadAt: 1.0 },
+  /**
+   * WHERE IT SITS. `feet`: about his feet, as the looks' own reaches say (the order: "within about 1 L of
+   * his feet"). `clear`: just clear of his own picture, which lies over the ground above his feet: the
+   * look is moved OUT along the way until its near end is `gap` outside an oval about his picture (its middle
+   * `up` over his feet, its half width and half height), and never nearer his feet than it sits about them
+   * (so it keeps clear of the bar under his mount, below him and to his sides). The oval is the sheet's,
+   * fitted by eye to the knight's drawn outline, which dev/aid-sheet.py measures off the stills.
+   */
+  clear: { up: 0.6, halfWide: 0.78, halfHigh: 0.84, gap: 0.06 },
+  /** THE STUDS: three round studs on the way, each its place from his feet and its radius, smaller outward. */
+  studs: [[0.56, 0.07], [0.78, 0.052], [0.96, 0.036]],
+} as const;
+
+/** The scene builder's figures of the bar under the mount (his mail of 4:58 PM MT): under the knight's place, and paintHealth's radius. */
+const BAR = { down: 0.188, radius: 0.2743 } as const;
+
+/** Where the look sits, and its tone. */
+export type AidOrbit = 'feet' | 'clear';
+export type AidTone = 'steel' | 'shadow';
+
+interface AidSet { row: number; way: number; look: AidWay; orbit: AidOrbit; tone: AidTone; x: number; y: number; bar: number | null; knight: boolean }
+
+/** How far from his feet the oval about his picture ends along `way`. */
+function clearAt(way: number): number {
+  const c = AID_LOOK.clear;
+  // The ray from his feet (0, 0) along the way meets the oval about (0, -up): one root is ahead.
+  const ux = Math.cos(way) / c.halfWide;
+  const uy = Math.sin(way) / c.halfHigh;
+  const oy = c.up / c.halfHigh;
+  const a = ux * ux + uy * uy;
+  const b = 2 * uy * oy;
+  const k = oy * oy - 1;
+  return (-b + Math.sqrt(b * b - 4 * a * k)) / (2 * a);
+}
+
+let set: AidSet | null = null;
+let built: WorldPainter | null = null;
+let knight: WorldPainter | null = null;
+let aids = 0;
+let bars = 0;
+/** Where the knight's own item stood in the last picture: the sheet proves the aid lay at his shown feet. */
+let knightAt: { x: number; y: number } | null = null;
+/** How far from his feet the last aid's near end and far end lay, in L. */
+let reach = { near: 0, far: 0 };
+
+/**
+ * The aid of one look at his feet (x, y), pointing along `way` (radians of the state). Returns how far from
+ * his feet its near end and its far end lie, in L (0, 0 for `none`).
+ */
+export function paintAid(sink: WorldSink, x: number, y: number, way: number, look: AidWay, orbit: AidOrbit = 'feet', tone: AidTone = 'steel'): { near: number; far: number } {
+  const L = AID_LOOK;
+  const T = L[tone];
+  const ux = Math.cos(way);
+  const uy = Math.sin(way);
+  const nearOf = look === 'blade' ? L.blade.from : look === 'bow' ? L.bow.inner : look === 'studs' ? L.studs[0][0] - L.studs[0][1] : 0;
+  const farOf = look === 'blade' ? L.blade.to : look === 'bow' ? L.bow.beadAt + L.bow.bead : look === 'studs' ? L.studs[2][0] + L.studs[2][1] : 0;
+  const move = orbit === 'clear' ? Math.max(0, clearAt(way) + L.clear.gap - nearOf) : 0;
+  if (look === 'blade') {
+    const b = L.blade;
+    const mid = (b.from + b.to) / 2 + move;
+    const long = b.to - b.from;
+    // The hair first, wider and longer on every side; then the core.
+    sink.add('tri', x + ux * mid, y + uy * mid, long + L.hair * 4, b.wide + L.hair * 2.6, way, T.hair, T.hairAlpha);
+    sink.add('tri', x + ux * mid, y + uy * mid, long, b.wide, way, T.core, T.coreAlpha);
+  } else if (look === 'bow') {
+    const b = L.bow;
+    const inner = b.inner + move;
+    const outer = b.outer + move;
+    // The arc keeps its own length wherever it sits: its half angle falls as its round grows.
+    const half = (b.half * Math.PI * 2 * b.outer) / outer;
+    const beadAt = b.beadAt + move;
+    sink.add('sector', x, y, outer + L.hair, outer + L.hair, way, T.hair, T.hairAlpha, half + L.hair / outer, (inner - L.hair) / (outer + L.hair));
+    sink.add('disc', x + ux * beadAt, y + uy * beadAt, b.bead + L.hair, b.bead + L.hair, 0, T.hair, T.hairAlpha);
+    sink.add('sector', x, y, outer, outer, way, T.core, T.coreAlpha, half, inner / outer);
+    sink.add('disc', x + ux * beadAt, y + uy * beadAt, b.bead, b.bead, 0, T.core, T.coreAlpha);
+  } else if (look === 'studs') {
+    for (const [at, r] of L.studs) sink.add('disc', x + ux * (at + move), y + uy * (at + move), r + L.hair, r + L.hair, 0, T.hair, T.hairAlpha);
+    for (const [at, r] of L.studs) sink.add('disc', x + ux * (at + move), y + uy * (at + move), r, r, 0, T.core, T.coreAlpha);
+  }
+  return look === 'none' ? { near: 0, far: 0 } : { near: nearOf + move, far: farOf + move };
+}
+
+/**
+ * The picture's own sink, as the first call of the page's life brought it (the ground's listing is the first
+ * of a picture). The scene lays every danger mark a second time through a sink of its own, for the bit that
+ * dims the knight's weapons inside a danger mark (src/scenes/level/view.ts, beginRun: MEASURED on this page,
+ * a third call for the row whenever a weapon's shape is listed): the aid is no danger mark and dims nothing,
+ * so it is laid through the picture's own sink alone. (A built aid is therefore NOT a row of kind hazard:
+ * it wants a line of its own on the ground, asked of the scene.) dev/aid-still.mjs fails where a picture
+ * holds the aid any number of times but once.
+ */
+let ground: WorldSink | null = null;
+const over: WorldPainter = (it, sink) => {
+  if (set !== null && it.id === set.row) {
+    // The lay's own row: no painter of the game is handed it. Its second listing (the pale line) lays nothing.
+    if (it.line) return;
+    if (ground === null) ground = sink;
+    if (sink === ground) { aids++; reach = paintAid(sink, set.x, set.y, set.way, set.look, set.orbit, set.tone); }
+    return;
+  }
+  if (built !== null) built(it, sink);
+};
+
+const overKnight: WorldPainter = (it: WorldItem, sink) => {
+  knightAt = { x: it.x, y: it.y };
+  // `knight` false: the ground alone, for the sheet's measure of his outline and of the aid whole.
+  if (set !== null && !set.knight) return;
+  if (set !== null && set.bar !== null) {
+    if (paintHealth(sink, it.x, it.y + BAR.down, BAR.radius, set.bar)) bars++;
+  }
+  if (knight !== null) knight(it, sink);
+};
+
+/**
+ * From now on lay the aid in the place of the row `row` (null: the game as built; the page's painters hand
+ * everything on). `bar`: the share of health of the bar under the mount, null for no bar. To be called once
+ * the door was, and after the page's other views of a mark: the last put stands.
+ */
+export function aidOver(to: AidSet | null): void {
+  set = to;
+  knightAt = null;
+  if (to === null) return;
+  const own = overOwnMark(over);
+  if (own !== null) built = own;
+  const rider = lookFor('rider', ANY, ANY);
+  if (rider !== null && rider !== overKnight) {
+    knight = rider;
+    register('rider', ANY, ANY, overKnight);
+  }
+}
+
+/** What the page laid since it began, and where the knight's item stood in the last picture. */
+export const aidFacts = (): { aids: number; bars: number; knightAt: { x: number; y: number } | null; reach: { near: number; far: number }; hz: number } => ({ aids, bars, knightAt, reach: { ...reach }, hz: settingNumber('sim_step_hz') });

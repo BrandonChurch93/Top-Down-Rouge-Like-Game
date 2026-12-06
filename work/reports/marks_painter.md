@@ -4,6 +4,52 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 29 SHEET: the facing aid, by hand, for Brandon (Dec 5, 2026, 6:01 PM MT)
+
+A SHEET REV, NOT A HAND-IN: nothing built, nothing wired, no painter of the game touched, no take. The lead, 4:54 PM
+MT, on Brandon's word of 4:36 PM (the rider only faces left and right; he cannot tell where the forward weapons
+will strike): "ONE AID shown to him on a sheet first: a quiet mark on the ground at the horses feet that points
+where the forward weapons will strike ... WANTED: your three best ways of that mark, laid by hand on the games own
+stills (main c2535c66) ...".
+
+WHAT THE REV HOLDS (a child of e923bb1f, the MARKS 28 hand-in; main not merged into it):
+- dev tools, reached by no game file (tests/scenes/level/standins.test.ts green): src/world/marks/dev/aid-lay.ts
+  (the lay: rider, way, gallop at the data's mount speed, pack of 60, a Heavy circle's tell, the Greatsword's side
+  cuts turned to the way), aid-hand.ts (the three looks, the two orbits, the two tones, the bar under the mount by
+  the scene's builder's figures of 4:58 PM), aid-still.mjs (1,516 stills, wide and upright phone, software GL),
+  aid-sheet.py (the sheets; refuses a sheet where two cells are one), and the lay `aid` in pack-state.ts, pack.ts.
+- 12 sheets and their reading in assets-src/marks/proof/: `Dusk Knight - facing aid by hand, ... on main c2535c66
+  - WxH.png` and `facing-aid-sheet-read.txt` (the three ways, every measure, the pick, the faults, painted or code).
+
+THE THREE WAYS: A the blade (one slim solid sliver on the way), B the bow (an arc across the way with a bead), C the
+studs (three studs on the way). Steel grey with a dark hair; the contact shadow's tone as the quieter second.
+
+MEASURED ON THE STILLS (tool figures of aid-sheet.py: STATED until a test holds them; all in the read file):
+- the cells of every sheet differ, each from each (1,225 to 1,431 pairs a sheet of nine ways, 28 in the pack, 91
+  beside the sweep); 3 or 4 cells a sheet about his feet are HIDDEN (at most 3 of 255 levels from the bare cell).
+- about his feet (the order's 1 L) his own picture hides the mark when he rides up: blade 0 percent seen, studs 0,
+  bow 10 standing and 21 at the gallop; up and a little aside 10 to 59. Clear of his picture: 86 at the least.
+- his picture and bar reach 1.38 L up, 0.91 right, 0.74 left, 0.25 down of his feet (standing, side right, wide).
+- steel as drawn (#B7BDC2 pale floor, #B3BAC1 dark) lies 55 (CIE76) from the floor, 13 to 18 from the neutral cue
+  and the edge ivory, 24 from ice, 61 from elite gold.
+- A FINDING FOR A BUILD: the scene lays every row of kind hazard twice (once more through its stencil sink), so a
+  built aid cannot be a hazard row: it wants a ground line of its own from the scene.
+
+THE RULE NOT KEPT AS WRITTEN: "within about 1 L of his feet" and "under every body" cannot both hold when he
+rides up (his picture stands 1.38 L over his feet). Both are on the sheets: the order's word, and my cure (the mark
+slides out along the way to just clear of his picture: up to 2 L from his feet riding up, as before elsewhere).
+
+MY PICK: A THE BLADE, CLEAR OF HIS PICTURE, STEEL; by code, not painted. Faults: nine, by kind, in the read file
+(the gravest: at up-left and up-right the blade reads as his lance's head; a solid point is of the arrow family
+though it is no chevron and never crimson; steel is near the neutral cue's off-white; in a pack a third to a half
+of it lies under a hound; riding up it lies past his plume).
+
+RAN (alone, niced, 5:57 to 5:59 PM MT): tsc exit 0; the marks' quick list (tests/world/marks, standins, walls,
+outside-rides): 58 files, 57 passed, 1 failed; 1,596 tests, 1,595 passed, 1 failed. THE RED: tests/sim/cards/
+outside-rides.test.ts, "a file of the walk that ... sets a state by hand, is listed": aid-lay.ts places the rider
+by hand and has no row in SIGNS A's list yet; the row is mailed to cards_chests_builder (6:00 PM MT) with my pick.
+NOT RUN: the whole npm test, npm run build, any ride, any clip, a real phone. Takes: 0 made, 0 kept.
+
 ## MARKS 28 HAND-IN: the chevrons' reduced-motion step, the lever at filled in threes, work/PICKS.md (Dec 5, 2026, 5:17 PM MT)
 
 The lead, 4:02 PM MT, on MARKS 27: "(1) WAY (b), IN THREES WITH A GAP AS LONG AS A THREE: YES, the working pick ...
