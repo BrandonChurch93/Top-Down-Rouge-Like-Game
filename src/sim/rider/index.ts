@@ -346,6 +346,8 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   let boxed: RingFit | null = null;
   /** The ring's fit where a standard ring is held at the cap (kit/addenda/019, rule 1). */
   let held: RingFit | null = null;
+  /** The ring's fit where the camera follows him as in the field: an upright window whose ring is neither boxed nor held (l.176). */
+  let followed: RingFit | null = null;
   if (ring !== null) {
     const fit = ringFit(ctx.data, base, ring.r);
     zoomTo = fit.zoom;
@@ -363,7 +365,7 @@ function camera(state: State, ctx: Ctx, rides = true): void {
       const ringShare = 1 - ctx.data.number('camera_ring_follow_weight');
       onXTo = fit.fitsX ? 1 : ringShare;
       onYTo = fit.fitsY ? 1 : ringShare;
-    }
+    } else followed = fit;
     // The shown spot, as the boss's glide has it for this tick: the fight's own field (Contract 3, B12:
     // BossFight.ringShownOff), and where the fight has none yet, the key of the boss's own part that held
     // it before the contract did (its owner moves it from fight.own to the fight; README, "What each
@@ -491,7 +493,31 @@ function camera(state: State, ctx: Ctx, rides = true): void {
     leadY *= leadMost / lead;
   }
   const toX = r.pos.x + rest.x + leadX * (1 - onX);
-  const toY = r.pos.y + rest.y + leadY * (1 - onY);
+  let toY = r.pos.y + rest.y + leadY * (1 - onY);
+  // THE TOP WALL OF A RING ON THE UPRIGHT PHONE (RING_TOP_STOP above; OFF in the build, so none of this is
+  // read): where the camera follows him in a ring (l.176, the upright phone), the place it goes to is never
+  // so low that the top of the outer ring (the floor and its band, at the ring's shown spot: the one the
+  // scene draws it at) passes under the foot of the top strip and the tray (the contract's hudFoot), both
+  // at the zoom the ring's view goes to.
+  // PICK (the lead's row asks "a STOP like heldAtEdge" and that nothing jump; heldAtEdge stops the rectangle
+  // itself, which a wall of the map allows because he is never past it, while a ring comes, locks, glides
+  // and goes with him anywhere): the stop is laid on the place the camera GOES TO, not on the rectangle
+  // shown, so the rectangle comes to the stop and leaves it by the catch-up of l.174 and by no step of its
+  // own; riding down in a locked ring it comes to the stop from above and never passes it. To undo: lay the
+  // stop on `y` below, beside heldAtEdge.
+  // PICK (the row names no ring taller than the rectangle under the foot; l.176 "never letting the knight
+  // get closer than 3.0 L to the edge" is said of the other windows' blend): the stop gives way before he
+  // would stand nearer the window's lower edge than that least. To undo: the Math.max gone.
+  // PICK (a ring that ends a close view, kit/addenda/033, comes while the zoom shown is still under the
+  // ring's: the window of that tick is too low to hold the faint ring about him, and a stop read at that
+  // tick's zoom would lift the camera for the ease's time and set it down again): the stop is read at the
+  // zoom the ring's view goes to, so the camera makes no way it takes back. To undo: `zoom` for `to` here.
+  if (RING_TOP_STOP.on && followed !== null) {
+    const to = followed.zoom;
+    const stop = cam.ay - followed.outer / 2 + (base.h * to) / 2 - hudFoot(state) * to;
+    const least = r.pos.y + proseNumber('camera_ring_knight_min_edge_L') - (base.h * to) / 2;
+    toY = Math.min(toY, Math.max(stop, least));
+  }
   cam.fx = toX + (cam.fx - toX) * left;
   cam.fy = toY + (cam.fy - toY) * left;
 
