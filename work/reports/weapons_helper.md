@@ -2,6 +2,50 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O1451: THE RULE-OFFS OF THE SAPPER'S WAVE TEST (Dec 6, 2026, 2:50 AM MT)
+
+Clock read 2:50:44 AM MT at writing. Report alone; no code and no test moved. The mapper's row O1451 (rev 142)
+names it still open: "a rule-off of the Sapper's wave test". Begun on the lead's mail of 2:39 AM.
+
+The tree: `agent/helper-rows2` 36c7a4fc (it holds main 054cb0ea; the src and the tests are main's). One line of
+`src/sim/enemies/sapper.ts` changed in the working tree for each run, `nice npx vitest run
+tests/sim/enemies/sapper-boss-wave.test.ts --reporter=json`, the file restored by `git checkout` and
+`git status --short` empty after each; never committed; nothing beside it on my machine. Scripts
+/tmp/ro-wave.sh and /tmp/ro-wave2.sh. All MEASURED; the reds are given whole, by their own words.
+
+| # | the rule taken out (sapper.ts) | when (AM MT) | LA7.3 (the Dead Fuse's case) | LA7.8 (the live Lit Fuse's case) |
+|---|---|---|---|---|
+| 0 | none: the file as it stands | 2:41:19-2:42:39 | passed (56.4 s) | passed (20.6 s) |
+| 1 | `blastBodies`, l.73: `struck` lists no body of the boss's (`&& false`) | 2:42:39-2:43:58 | RED l.144: "LA7.3, seed 8, tick 13129: one hit of no weapon for each blast that holds the boss's body: expected +0 to be 1" | RED l.144: "LA7.8, seed 9, tick 14059: one hit of no weapon for each blast that holds the boss's body: expected +0 to be 1" |
+| 2 | l.84: the hit's amount is half the zone's raw (`host.raw(zoneOf(o).cls) / 2`) | 2:43:58-2:45:18 | RED l.149: "LA7.3, seed 8, tick 13129: expected 18.0624 to be close to 36.1248" | RED l.149: "LA7.8, seed 9, tick 14059: expected 20.618399999999998 to be close to 41.236799999999995" |
+| 3 | l.84: the hit's amount is the OUTER zone's raw always (`host.raw(outer.cls)`) | 2:45:18-2:46:38 | passed | passed |
+| 4 | l.270: a Dead Fuse hurts no body (the call of `blastBodies` taken out) | 2:46:38-2:48:16 | RED l.144: "LA7.3, seed 3, tick 13083: one hit of no weapon for each blast that holds the boss's body: expected +0 to be 1" | RED l.144: "LA7.8, seed 9, tick 14059: ... expected +0 to be 1" |
+| 5 | l.191: a live Lit Fuse hurts no body (the call of `blastBodies` taken out) | 2:48:16-2:49:28 | passed | RED l.144: "LA7.8, seed 9, tick 15947: one hit of no weapon for each blast that holds the boss's body: expected +0 to be 1" |
+
+What the table says:
+
+- THE WAVE TEST BITES on the rule it was built for: the boss's body takes a hit of no weapon (1), of the zone's raw
+  damage (2), from a Dead Fuse (4) and from a live Lit Fuse (5). 5 leaves LA7.3 green as it should: its case is a
+  Dead Fuse (the file's own word, l.19 to l.22).
+- IT DOES NOT BITE ON WHICH ZONE (3), and that is held elsewhere. The rides bring no tick with the boss's body in
+  the core of a blast of two zones: STATED, my reading of 3's green, not traced. The made cases hold it, MEASURED
+  with the same line changed: `npx vitest run tests/sim/enemies/sapper-boss.test.ts
+  tests/sim/enemies/sapper-boss-ride.test.ts`: as it stands 20 of 20 (2:49:55-2:50:00); with rule-off 3, 5 failed |
+  15 passed (2:50:00-2:50:05): sapper-boss.test.ts l.110 ("Heavy in core or Hit in outer area, never both, once
+  per target": expected amount 10 to deeply equal 20) and sapper-boss-ride.test.ts l.269, l.270 (LA1.1 a giant,
+  core; LA1.3 the Breaker, core and outer area; LA1.7 the Skylord, core).
+- On this main the LA7.3 case is seed 8's (tick 13129), the fourth of the file's list: the three seeds before it
+  (26, 32, 41, the enemies' pack rev's) bring none here. With rule-off 4 seed 8 brings none and seed 3 does (the
+  ride moved: a blast that hurts no body leaves bodies alive).
+
+Figures above (18.0624 and the rest) are the test's own printed words, MEASURED by this run; none is typed into
+code or a test.
+
+NOT DONE of O1451: the names of every red of the thirteen rule-offs of the grid (revs a to e,
+`tests/sim/weapons/made_7e_grid.test.ts`): the section of Dec 5, 8:51 AM kept the first reds only. Next, on this
+tree, with the json kept; about an hour by the last time; it is stopped if a row of the lead or the weapons
+builder needs the machine alone.
+
 ## THE WEAPONS FOLDER AT 1.00 ON 789df129, for the weapons builder (Dec 6, 2026, 1:41 AM MT)
 
 Asked by the weapons builder at 1:25 AM: his final code origin agent/weapons 789df1299a6648d05c92325ca0fd41d4e02f75d6
