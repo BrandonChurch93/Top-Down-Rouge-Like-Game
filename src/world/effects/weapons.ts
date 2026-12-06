@@ -60,6 +60,8 @@ export interface ShapePainters {
   unbrokenWave(settings: SettingsOf): WorldPainter;
   /** The Pyre Nova's ring of flame (pyre.ts): it reads what is left of its shape's light itself. */
   pyre(settings: SettingsOf): WorldPainter;
+  /** The Rune Stones' stone in flight (stones.ts): it reads what is left of its shape itself. */
+  stone(): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -265,6 +267,10 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // lead's order of Dec 6, 2026, 12:30 AM MT): a ring at the knight, its band the band that hits on this tick,
     // for the ring's growth; then it goes out where it ended (pyre.ts). The rules lay no shape for its wind-up.
     { look: 'pyre_nova', painter: notTell(only('ring', of.pyre(settings))) },
+    // THE RUNE STONES (game-plan/BALANCE-weapons.md l.703; the lead's order of Dec 6, 2026, 12:30 AM MT): a circle
+    // a stone in flight, for as long as the rules list it: the stone lifted over the shadow that is its hit
+    // (stones.ts). Not light, and not in the plan's list of what a danger mark holds down (l.1208).
+    { look: 'rune_stones', painter: only('circle', of.stone()) },
     // THE UNBROKEN CHARGE (the fusion of the Lance and the Bulwark; the mapper's row O961; the lead's rulings of
     // Dec 5, 2026, 2:05 AM MT on the look's sheet): a capsule a thrust, THE LANCE'S OWN, untinted; a circle the
     // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.

@@ -75,6 +75,7 @@ import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt,
 import type { LegLook } from './strays';
 import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
+import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
 import { pyreRing } from '../pyre';
 import { FIREBALL_PART_SETTING } from '../open';
 import type { PyreWords } from './pyre';
@@ -274,6 +275,10 @@ function layGamePennant(item: WorldItem, sink: WorldSink): void {
 /** The ids of the bodies shown to the scene as frozen (`iceHere`), for a still alone; none in a ride. */
 let iced: number[] = [];
 const FROZEN_LOOK = 'frozen';
+/** Where the page lays its stand-in Rune Stones, in L from the knight (the key `stones1t20`): two close as the two of one throw, one below him, one above. */
+/** The strength of the round disc a sheet sets beside the plan's shadow (assets-src/fx-stone/sheet_take.py, RIM_FILL: what the lead looked at). */
+const STONE_ROUND_DISC = 0.2;
+const STONE_PLACES: readonly (readonly [number, number])[] = [[1.5, -0.55], [1.95, 0.1], [-1.35, 0.9], [0.35, -1.6]];
 /** The lines of the bodies' painters the page has laid its pennant behind, so that none is wrapped twice. */
 const pennantLines = new Set<string>();
 /** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
@@ -1162,6 +1167,21 @@ const effectsDev = {
           lay(what, PYRE_LOOK, { kind: 'ring', x: at.x, y: at.y, rInner: inner, rOuter: outer }, { from: now - into, until: now - into + span - 1 }, evolved ? 'evolved' : 'base');
         }
       }
+      // THE RUNE STONES' STONES (../stones.ts, the game's painter): `stones1t20` four stones about the knight as the rules lay one in flight (src/sim/weapons/rune_stones.ts
+      // l.250: a circle of the hit radius), each 20 ticks and a few more into its life, with no Area; `stonesCt20` the same with Area at its cap (`area_mult_cap`).
+      // Two stand close as the two of one throw do. PLACES OF THE PAGE, not of a ride: no ride of the page's rider reaches the weapon's card.
+      const stones = /^stones([1C])t(\d+)(o?)$/.exec(what);
+      if (stones) {
+        // a last `o`: the same stones over A ROUND DISC of the hit circle at the second sheet's strength (the lead's words of 3:02 AM MT, withdrawn at 3:04 AM for the
+        // plan's law), for the sheet that sets the two side by side; with no `o` the game's own painter stands as index.ts names it
+        if (stones[3] === 'o') register('shape', STONE_LOOK, ANY, runeStone(frameInfo, settingNumber(STONE_PART_SETTING), ticksOf(1), () => ({ ...planShadow(), tall: planShadow().wide, strength: STONE_ROUND_DISC })));
+        const r = settingNumber(STONE_PART_SETTING) * (stones[1] === 'C' ? settingNumber('area_mult_cap') : 1);
+        const span = ticksOf(settingNumber('w_runestones_life_s'));
+        STONE_PLACES.forEach(([dx, dy], i) => {
+          const into = Number(stones[2]) + i * STONE_PLACES.length;
+          lay(what, STONE_LOOK, { kind: 'circle', x: at.x + dx, y: at.y + dy, r }, { from: now - into, until: now - into + span - 1 });
+        });
+      }
       if (what === 'storm') lay(what, 'mutation_storm', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('mutation_storm_static_charge')[2] ?? 0 });
       if (what === 'holy') {
         const [, reach, wide] = settingNumbers('mutation_holy_wings_of_light');
@@ -1196,7 +1216,7 @@ const effectsDev = {
     const kept = (st.shapes ?? []).filter((sh) => !(mine && (sh as unknown as { weapon: string }).weapon === 'censer'));
     scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, []);
     // the Pyre Nova's ring stands for the picture as the Censer's circle does: the scene reads the list of shapes anew at every draw
-    stood = mine || laid.some((l) => l.weapon === PYRE_LOOK) ? { tick: now, shapes: [...kept, ...shapes] } : null;
+    stood = mine || laid.some((l) => l.weapon === PYRE_LOOK || l.weapon === STONE_LOOK) ? { tick: now, shapes: [...kept, ...shapes] } : null;
     return laid;
   },
   /**
