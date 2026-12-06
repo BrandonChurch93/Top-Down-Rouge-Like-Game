@@ -155,6 +155,7 @@ def main():
     measures = []
     rows = []
     proofs = []
+    starts = {}  # the first row of each window: a sheet a window (both on one passed the cap of 3,000,000 B)
 
     def pic(stills, bare, what, half_w, half_h=None, says='', up=0, after=0, short=False, seam=seam_pick, kind='seam'):
         got, a, mid = measure(stills, bare, what, after, seam)
@@ -175,6 +176,7 @@ def main():
     }
     for window, (three, grow, late, last) in plan.items():
         sh = S.SHORT[window]
+        starts[window] = len(rows)
         built, bare = Stills(window, f'pyreb_{sh}_d'), Stills(window, f'pyreb_{sh}_dbare', True)
         sym, sym_bare = Stills(window, f'pyreb_{sh}_sym'), Stills(window, f'pyreb_{sh}_bare', True)
         draft, draft_bare = Stills(window, f'pyre_{sh}'), Stills(window, f'pyre_{sh}1', True)
@@ -255,13 +257,19 @@ def main():
             'THE SEAM\'S PLACE, read on each still as the whitest ring round the ring\'s middle, as a share of the band that hits from its inner edge (draft, seam in the middle, (d)): '
             + '; '.join(f'{S.WINDOWS[w]} step {p[1]}: {p[2]}, {p[3]}, {p[4]}' for w, p in ((p[0], p) for p in trios))
             + f'. THE BAND COVERED: a pixel counts as painted when it differs from its twin by over {PAINTED} of 765, the flame\'s body is the radii on whose ring at least half of the pixels are painted; on every one of those stills of (d) '
-            f'the body reaches from the band\'s inner edge to its outer edge and past it (by {min(p[5] for p in trios)} to {max(p[5] for p in trios)} px); the draft\'s body on the last step: '
+            f'the body reaches from the band\'s inner edge (within 1 px) to its outer edge: it ends between {min(p[5] for p in trios)} and {max(p[5] for p in trios):+} px of that edge (a minus: inside it); the draft\'s body on the last step: '
             + ', '.join(f'{S.WINDOWS[p[0]]} {p[6]} px of a band of {p[7]}' for p in trios if p[1] == span) + '. '
             + 'THE GOING OUT: ' + '; '.join(f'{S.WINDOWS[w]} shown on ticks {shown[0]} to {shown[-1]} after the last step, each weaker than the one before, gone (equal to the twin) on tick {", ".join(str(x) for x in left)}' for w, _, shown, left, _ in outs)
             + '. All numbers: proof/pyre-built-measures.json.']
-    im = S.build_sheet('DUSK KNIGHT. PYRE NOVA BUILT, CURE (d): THE FLAME LEANS OUTWARD, THE SEAM ON THE INNER SIDE', head, rows, faults)
-    name, size = S.save(im, f'Dusk Knight - Pyre Nova built with cure d, the flame outward and the seam inside, beside the draft and the seam in the middle, computer and upright phone at the closer view - main {MAIN}')
-    (S.OUT / 'pyre-built-measures.json').write_text(json.dumps({'sheet': name, 'bytes': size, 'main': MAIN, 'seamPick': seam_pick, 'measures': measures}, indent=1) + '\n')
+    sheets = []
+    order = list(starts)
+    for n, window in enumerate(order):
+        mine = rows[starts[window]:starts[order[n + 1]] if n + 1 < len(order) else len(rows)]
+        other = ', '.join(S.WINDOWS[w] for w in order if w != window)
+        im = S.build_sheet(f'DUSK KNIGHT. PYRE NOVA BUILT, CURE (d): THE FLAME LEANS OUTWARD, THE SEAM ON THE INNER SIDE. THE {S.WINDOWS[window].upper()} (the {other}: its own sheet, made by the same run)', head, mine, faults)
+        name, size = S.save(im, f'Dusk Knight - Pyre Nova built with cure d, the flame outward and the seam inside, beside the draft and the seam in the middle, {S.WINDOWS[window]} at the closer view - main {MAIN}')
+        sheets.append({'sheet': name, 'bytes': size})
+    (S.OUT / 'pyre-built-measures.json').write_text(json.dumps({'sheets': sheets, 'main': MAIN, 'seamPick': seam_pick, 'painted': PAINTED, 'measures': measures}, indent=1) + '\n')
     print(f'least moved {least} px')
     for p in proofs:
         print(p)
