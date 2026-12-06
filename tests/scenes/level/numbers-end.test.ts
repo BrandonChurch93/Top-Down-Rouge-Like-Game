@@ -5,39 +5,63 @@
 // drawn on the first frame on which the results stand), then the cure").
 // What the red showed (this file on the model before the cure): the rules take no step after the one that
 // ends the ride, so the scene is ticked no more and a number in the air at that step neither ages nor goes:
-// on the stored ride of land 1 that dies after its Revive two figures of the knight's own hits stood at the
-// lethal step, and stood on under Defeat for as long as the screen did.
+// on the stored ride of land 1 that died after its Revive (as it stood over main 06f459f6) two figures of
+// the knight's own hits stood at the lethal step, and stood on under Defeat for as long as the screen did.
 // What is held:
-// 1. ON THE REAL RIDE that dies with a number in the air: numbers are listed at the step before the lethal
-//    one (so the cut is needed), and none is listed at the lethal step, at any picture of the death moment
-//    (counted as the app counts it, src/app/core.ts: the moment's ticks less the lethal step), nor on the
-//    first picture on which the app's own reading of the screen (src/ui/flow.ts, runScreen) is Defeat.
+// 1. ON RIDES OF THE REAL RULES to a death (the first ride's start, the knight standing, a few seeds; the
+//    scene told that every hit gets its number, by the setting's own word): at least one of them dies with
+//    numbers listed at the step before the lethal one (so the cut is needed), and on every one none is
+//    listed at the lethal step, at any picture of the death moment (counted as the app counts it,
+//    src/app/core.ts: the moment's ticks less the lethal step), nor on the first picture on which the app's
+//    own reading of the screen (src/ui/flow.ts, runScreen) is Defeat.
+//    WHY NOT A STORED RIDE: the rides of replays/ are recorded anew at every round and whether one dies with
+//    a number in the air is chance (the first writing of this test held it on replays/la1-1-death-revive.json
+//    and its bed fell the moment round T51 landed: that ride now dies with none in the air).
 // 2. ON THE SCENE'S DEMO STATE, an end laid by its route alone, for every route the contract names (Victory
 //    is `clear`): the numbers of the step before are gone on the first picture, in a state the scene was not
 //    ticked with and in one it was; every other mark of the scene stands as it stood.
 // NOT HERE, and why: the death moment is the app's own count (RunUi.deathMomentLeft) and the state carries
 // no word of it, so the scene cannot tell the moment from the results: the cut begins at the lethal step.
-// The rule reads no view: the bed is laid at no view by name, and the stored ride is made again at the view
-// it was recorded at (stored-ride.ts). No number of the game is typed.
+// The rule reads no view: the bed is laid at no view by name, and the rides begin at the data's own start
+// (held as the data stands and with the other start laid over it). No number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, ticksOf } from '../../../src/sim/contract/index';
-import type { EndRoute, RunEnd, SimEvent, State } from '../../../src/sim/contract/index';
+import type { EndRoute, InputBody, RunEnd, SimEvent, State } from '../../../src/sim/contract/index';
+import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { DAMAGE_NUMBERS } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
 import { PHASE_1_WINDOWS, aspectOf, copy, windowPx } from './run';
-import { storedRide } from './stored-ride';
 
 /** The limit of a test of this file that rides no loop, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
 const TEST_MS = 60_000;
 /** The limit of the test that rides the real loop. */
 const RIDE_MS = 240_000;
-/** The stored ride that dies with a number in the air: land 1's first level, a Revive taken, then the death. */
-const RIDE = 'replays/la1-1-death-revive.json';
-const WINDOW_OF: Record<string, string> = { computer: 'wide', ipad: 'ipad', phone: 'phoneUpright' };
+/**
+ * The seeds of the test's own rides (the first ride's start, the knight standing, every screen answered): the
+ * test's own, no number of the game. More than one, so the bed does not hang on one ride's last step.
+ */
+const SEEDS = PHASE_1_WINDOWS.map((_, k) => k + PHASE_1_WINDOWS.length);
+
+/** The answer to whatever stands open: Rise again at the prompt, the first choice of every other; else he stands. */
+function answer(state: State): InputBody[] {
+  const overlay = state.run.overlay;
+  if (overlay === null) return [];
+  if (state.run.gateTick < overlay.inputFrom) return [];
+  if (overlay.kind === 'revive') return [{ type: 'prompt', prompt: 'revive', rise: true }];
+  if (overlay.kind === 'chest') {
+    if (overlay.stage === 'reveal') return [{ type: 'skip' }];
+    if (overlay.stage === 'choice') return [{ type: 'prompt', prompt: 'chestChoice', choice: overlay.choices[0] ?? null }];
+    return [{ type: 'prompt', prompt: 'chestCollect' }];
+  }
+  if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
+  if (overlay.cards.length === 0) return [{ type: 'skip' }];
+  return [{ type: 'pick', position: 0 }];
+}
 
 /** Every way a ride ends, by the contract's own word (a route added to it fails this file's types until it is named here). */
 const ROUTES: Record<EndRoute, string> = {
@@ -79,43 +103,53 @@ function step(model: SceneModel, state: State, made: boolean): DrawItem[] {
 const endOf = (state: State, route: EndRoute): RunEnd => ({ route, tick: state.clock.tick } as unknown as RunEnd);
 
 describe('the field\'s numbers once the ride has ended', () => {
-  it('on the stored ride that dies with a number in the air: none is listed at the lethal step, through the death moment, or on the first picture of Defeat', () => {
-    const { file, sim, inputsAt } = storedRide(RIDE);
-    const win = windowPx(WINDOW_OF[file.capRow]!);
-    const model = new SceneModel();
-    model.setScreen(win.width, win.height);
-    let before = 0;
-    let atEnd = -1;
-    // The loop is bound by the ride's own length.
-    for (let n = 0; n < file.steps && sim.state.run.end === null; n++) {
-      const report = sim.step(inputsAt(sim.state.run.gateTick));
-      model.tick(sim.state, report.events);
-      const numbers = numbersOf(model.list(sim.state, 0)).length;
-      if (sim.state.run.end === null) before = numbers;
-      else atEnd = numbers;
+  it('on rides of the real rules to a death with a number in the air: none is listed at the lethal step, through the death moment, or on the first picture of Defeat', () => {
+    const name = PHASE_1_WINDOWS[0];
+    const win = windowPx(name);
+    /** The seeds found to die with a number listed at the step before the lethal one: there the cut is needed. */
+    const inTheAir: number[] = [];
+    for (const seed of SEEDS) {
+      const sim = createSim({ ...firstRideStart(), view: viewOf(aspectOf(name)) }, seed, 'computer', buildModules());
+      const state: State = sim.state;
+      const model = new SceneModel();
+      model.setScreen(win.width, win.height);
+      // Every hit gets its number (the setting's own word), so the bed does not hang on a crit's chance.
+      model.setDamageNumbers(DAMAGE_NUMBERS.all);
+      let before = 0;
+      let atEnd = -1;
+      // Bound: twice a level's length (a step under a prompt is no tick).
+      const MOST = ticksOf(settingNumber('level_length_s')) * 2;
+      for (let n = 0; n < MOST && state.run.end === null; n++) {
+        const report = sim.step(answer(state));
+        model.tick(state, report.events);
+        const numbers = numbersOf(model.list(state, 0)).length;
+        if (state.run.end === null) before = numbers;
+        else atEnd = numbers;
+      }
+      expect(state.run.end?.route, `seed ${seed}`).toBe('death');
+      if (before > 0) inTheAir.push(seed);
+      // THE RULE, at the lethal step.
+      expect(atEnd, `seed ${seed}: numbers listed at the lethal step`).toBe(0);
+      // The death moment as the app counts it (src/app/core.ts: the moment's ticks less the lethal step, one a call
+      // of its loop); the rules take no step in it, so the scene is ticked no more and is only asked for pictures.
+      const ui = freshRunUi();
+      ui.deathMomentLeft = Math.max(0, ticksOf(settingNumber('death_moment_s')) - 1);
+      const moment = ui.deathMomentLeft;
+      let pictures = 0;
+      // Bound: the moment's own count.
+      for (let n = 0; n <= moment && runScreen(state, ui).id !== 'defeat'; n++) {
+        expect(numbersOf(model.list(state, 0)).length, `seed ${seed}: numbers listed at picture ${n} of the death moment`).toBe(0);
+        pictures++;
+        if ((ui.deathMomentLeft ?? 0) > 0) ui.deathMomentLeft = ui.deathMomentLeft! - 1;
+      }
+      expect(pictures).toBe(moment);
+      // THE RULE, on the first picture on which the results stand.
+      expect(runScreen(state, ui).id).toBe('defeat');
+      expect(numbersOf(model.list(state, 0)), `seed ${seed}: numbers listed on the first picture of Defeat`).toEqual([]);
     }
-    const state = sim.state;
-    // The bed: the ride died, with numbers in the air at the step before (RED CONTROL: there the cut is needed).
-    expect(state.run.end?.route).toBe('death');
-    expect(before, 'numbers listed at the step before the lethal one').toBeGreaterThan(0);
-    // THE RULE, at the lethal step.
-    expect(atEnd, 'numbers listed at the lethal step').toBe(0);
-    // The death moment as the app counts it (src/app/core.ts: the moment's ticks less the lethal step, one a call
-    // of its loop); the rules take no step in it, so the scene is ticked no more and is only asked for pictures.
-    const ui = freshRunUi();
-    ui.deathMomentLeft = Math.max(0, ticksOf(settingNumber('death_moment_s')) - 1);
-    const moment = ui.deathMomentLeft;
-    let pictures = 0;
-    // Bound: the moment's own count.
-    for (let n = 0; n <= moment && runScreen(state, ui).id !== 'defeat'; n++) {
-      expect(numbersOf(model.list(state, 0)).length, `numbers listed at picture ${n} of the death moment`).toBe(0);
-      pictures++;
-      if ((ui.deathMomentLeft ?? 0) > 0) ui.deathMomentLeft = ui.deathMomentLeft! - 1;
-    }
-    expect(pictures).toBe(moment);
-    // THE RULE, on the first picture on which the results stand.
-    expect(runScreen(state, ui).id).toBe('defeat');
-    expect(numbersOf(model.list(state, 0)), 'numbers listed on the first picture of Defeat').toEqual([]);
+    if (process.env['NUMBERS_SAY']) console.log(`seeds ${SEEDS.join(', ')}: died with a number in the air: ${inTheAir.join(', ') || 'none'}`);
+    // The bed (RED CONTROL): a ride died with numbers in the air at the step before its lethal one.
+    expect(inTheAir.length, 'rides that died with a number in the air').toBeGreaterThan(0);
   }, RIDE_MS);
 
   it('on the demo state: the numbers are gone on the first picture after each way a ride ends, and every other mark stands', () => {
