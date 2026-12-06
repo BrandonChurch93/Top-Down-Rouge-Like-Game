@@ -260,6 +260,14 @@ export interface DrawItem {
    */
   paintCut: WorldItem['paintCut'];
   /**
+   * kind hazard, a LIVE item whose printed mark is a word of the sweep (src/contracts/world.ts, WorldItem.part,
+   * T52; src/sim/contract/marks.ts, sweepTurnOf): the part of the printed fan that hurts on this tick, `angle`
+   * its middle and `arc` its half angle, copied from the hazard's own live shape (a sector: `dir`,
+   * `halfAngle`); nothing reckoned, nothing laid between two ticks. Undefined in the tell, on every other
+   * mark and on every other kind. The object is the model's own, used again at the next picture.
+   */
+  part: WorldItem['part'];
+  /**
    * kind enemy, ON A BOSS'S PART ALONE (the form `part`), living or dead: HOW THE PART STANDS, as the rules
    * say it (src/sim/contract/types.ts, Enemy.stand, T51: `how` one of 'planted', 'held', 'lie'; `since` the
    * tick it came to stand so; `until`, on a lying part alone and once known, the tick it stands again). The
@@ -397,7 +405,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
   };
 }
 

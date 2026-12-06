@@ -7,7 +7,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, isHoled, leftOf, markFamilyOf, parseLevelId, stepHz, stepSeconds, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, isHoled, leftOf, markFamilyOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -571,6 +571,9 @@ export class SceneModel {
   private readonly cued: number[] = [];
   private readonly pool: DrawItem[] = [];
   private used = 0;
+  /** The parts of the swept fans of a picture (DrawItem.part), used again at the next: `partsUsed` of them are in this one. */
+  private readonly parts: { angle: number; arc: number }[] = [];
+  private partsUsed = 0;
   private out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
   /** The items of the bodies with a health mark in the picture being listed (list, the health marks): by a body's id, his own item as his painter is handed it. */
@@ -2521,7 +2524,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined;
-    it.line = undefined; it.paintCut = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined;
+    it.line = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined;
     it.pose = undefined; it.poseSince = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -2593,6 +2596,7 @@ export class SceneModel {
     // `flashNow` is `now` again, and the stamps of the hits their events' own ticks.
     const flashNow = now + this.stoodBefore + this.stoodFor(state);
     this.used = 0;
+    this.partsUsed = 0;
     this.out.length = 0;
     this.barBodies.clear();
     this.fightNow = state.boss;
@@ -4213,6 +4217,20 @@ export class SceneModel {
     if (!shot) it.hole = holeOf(h.shape);
     it.form = h.phase;
     if (printed) it.mark = printed.kind;
+    // A swept fan's part that hurts (kinds.ts, DrawItem.part; src/contracts/world.ts, WorldItem.part, T52): on
+    // a live fan whose printed word is of the sweep, the middle and the half angle of the rules' own live
+    // shape, copied; the item's places and sizes stay the printed fan's (`s` above).
+    if (printed && h.phase === 'live' && sweepTurnOf(printed.kind) !== 0 && h.shape.kind === 'sector') {
+      let part = this.parts[this.partsUsed];
+      if (part === undefined) {
+        part = { angle: 0, arc: 0 };
+        this.parts.push(part);
+      }
+      this.partsUsed++;
+      part.angle = h.shape.dir;
+      part.arc = h.shape.halfAngle;
+      it.part = part;
+    }
     // A patch of a cast: the discs of the whole cast (kinds.ts, DrawItem.cast; castsOf).
     if (h.group !== undefined && isCastDisc(h)) {
       const discs = this.casts.get(h.group);
