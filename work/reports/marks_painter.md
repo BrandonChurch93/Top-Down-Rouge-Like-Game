@@ -4,6 +4,85 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 74: THE BEAM OF A LORD IN THE GAME ITSELF, FROM A RIDE OF THE RULES: THREE SHEETS (Dec 6, 2026; written 2:57 PM MT, clock read)
+
+Branch `agent/world-marks-lord-beam`, from MARKS 73 1630f1c01fddcaccb9109167b1236f28eebbc6ee. SHEETS AND THIS
+REPORT ALONE: no code, no test; it rides in no round. The order, the lead's of 2:14 PM MT: "one still by the
+rules once a tree carries the beam of a lord"; his word of 2:35 PM: the tree is the lords' builder's
+db68229f29be9e663e94059442f90cba1d89954d (agent/lords-held, F1 under sweep.beam by way A); his rule of 6:29 AM:
+"one sheet from a ride of the rules (not hand-set), the computer and the upright phone, the tell at three
+moments and the strike at three, at true size."
+
+- THE TREE THE GAME WAS BUILT FROM: a SCRATCH, never handed in, pushed only so that the stills name a sha:
+  `agent/world-marks-scratch-stripe-on-lords` 83cb56b1dd68f017e0eab869e1473657898a7db8: the lords' db68229f
+  with MARKS 73 1630f1c0 merged over it (merge 790fc099e99dff49c4b06f8bcb2a93aa06620f61; the merge went by
+  itself: db68229f already holds MARKS 69 a9b6bdc1 and the scene's 2533cafe, GitHub's compare, and lacked
+  only the 5 commits of MARKS 71 and 73) plus two dev tools. `npm run build` on it, 2:37:49 to 2:38:04 PM,
+  alone: exit 0 (its tsc 0; dist 942 files). NOT RUN on the scratch: any test.
+- THE TWO TOOLS (on the scratch alone, see THE RED below): src/world/marks/dev/lord-beam-still.mjs and
+  src/world/marks/dev/lord-beam-sheet.py.
+  - The ride follows the lords' builder's probe f1_still.mjs of LORD 62 (his mail of 2:36 PM, READ): the
+    built game's own page in capture mode; the level LA5.10 entered at its start, the fights before the
+    last written into the state as done, the lord's warning set due; from there a tick of the rules at a
+    time. IT IS A JUMP NO PLAYER RIDES (Level 1, the run's first second). Nothing of the mark is set by
+    hand: at every still the JSON says the rules' own mark, `tell sweep.beam` or `live sweep.beam`.
+  - Every tick of the tell and of the strike is drawn; the stills are the first, the middle and the last
+    of the ticks at which a mark of the lord stood. The sheet refuses stills that hold no mark of the card
+    and proves every two pictures differ before it is written (rows.py).
+- THE SHEETS (assets-src/marks/proof/, each under 3 MB; stills made 2:50:07 to 2:52:57 PM, alone; drawn in
+  software, SwiftShader; a real GPU is UNKNOWN):
+  - Dusk Knight - lord beam by the rules computer hero steered east - 2056x1734.png: the tell at ticks 1,
+    50 and 99 of 99, the strike at 1, 23 and 45 of 45 (the hero rides out of the fan; the mark stood all 45).
+  - Dusk Knight - lord beam by the rules upright phone hero standing - 3085x2324.png: the tell at 1, 50,
+    99; the strike at 1, 8 and 15 of 45.
+  - Dusk Knight - lord beam by the rules computer hero standing - 2056x1762.png: the same moments.
+- SEEN IN THE RIDE (STATED, a tool's figures, no test holds them):
+  - The tell is 99 ticks, the strike 45, from the ride's tick 273; the computer draws 64 pixels to 1 L, the
+    upright phone 96.4.
+  - WITH THE HERO STANDING IN THE FAN THE LIVE BEAM IS GONE AFTER THE STRIKE'S 15TH TICK: from the 16th on
+    the rules hold no mark of the lord (the hero's bar reads 60 of 100 in the still after). The strike's
+    last 30 ticks show a bare floor. Whether a beam is to end at its hit is the lords' builder's to say.
+  - On the upright phone with the hero steered east the window follows him and the fan leaves it (the
+    lord's marker stands at the window's edge); so the phone's sheet is of the hero standing.
+  - With the hero steered north no mark stood at any tick of the strike. I did not look further.
+  - At the tell's first tick of the east ride a grey pill-shaped stand-in lies under the wash at the fan's
+    foot; it is gone by the middle tick. The rules hold no other hazard then (the JSON's `others` is
+    empty): WHAT IT IS, UNKNOWN to me.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+  - One thing reads as another: the tell's softer stripe is a duller, darker band on the wash, not a pale
+    line; it may read as a shadow. It is found by its line and its turning. The live beam, saturated and
+    pale-rimmed, is the strongest thing in the fan at every strike still.
+  - Parts pass through each other: at the strike's 15th tick (hero standing) the beam's round end stands
+    on the fan's outline.
+  - Empty or unfinished area: the lord is a stand-in shape; the blue gems lie over the wash (not mine).
+  - Flicker or pop: the whole rim pale at the strike's first tick (the lead's yes of 1:38 PM (c)); and the
+    stripe stands at the fan's far side at the tell's last tick while the live beam enters at the other
+    side the next tick.
+- THE RED, AND WHY THE TOOLS ARE NOT ON THIS BRANCH: with lord-beam-still.mjs in src/world/marks/dev/ my
+  list, 2:54:40 to 2:56:40 PM, alone and niced: 157 files, 2,739 passed, 3 failed, 0 skipped, 3 expected
+  fail. The new red: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the
+  players' way, or sets a state by hand, is listed: a new one is red until it is": "lord-beam-still.mjs:
+  fights: a ride outside the players' way with no row in tests/sim/cards/outside-rides.list.ts". The list
+  is not in my folders: the row is asked of the lead (R-MARKS-RIDE below). Until it stands, the two tools
+  live on the scratch alone and this branch holds no file of the walk; so on this branch nothing of code
+  or test differs from MARKS 73 (tsc 0 at 2:54 PM with the tools in the tree). The other two reds are the
+  two of ring-fence-wired.test.ts, waiting the scene's wiring, as on MARKS 73.
+- R-MARKS-RIDE, asked of the lead for kit/REQUESTS.md: in tests/sim/cards/outside-rides.list.ts, after the
+  row of src/world/marks/dev/gust-lay.ts, a row `file: 'src/world/marks/dev/lord-beam-still.mjs', owner:
+  'the marks\' painter (Q6)', sets: ['fights']`, reason: "The stills of a lord's beam in the built game:
+  the level entered at its start, the fights before the last written as done and the lord's warning set
+  due; from there the rules' own ticks. No player rides it."
+- TWO SLIPS OF MINE: two mails of about 2:36 PM (to the lead, low, and to the lords' builder) were stamped
+  "2:38 PM (clock read)" and one to the effects painter "2:48 PM (clock read)" at 2:47; the clock was not
+  read for them. No figure hangs on either.
+- PICKS: the hero steered east on the computer (so the strike is whole), standing on the upright phone (so
+  the fan stays in the window): mine, no line gives them. TAKES: 0 made, 0 kept.
+- NOT RUN: the whole npm test; any test on the scratch; a real GPU (UNKNOWN).
+- NOT DONE: the two tools on a branch of mine (wait the row); the first row with `over` in
+  dev/screens.json; the bolt's one fill and closed end; the rules-ride sheet of V1/V5; T-joins; the
+  closing wedge with an open hole.
+
+
 ## MARKS 73: THE SOFTER STRIPE IS THE LOOK OF THE GAME FOR THE TELL OF EVERY BEAM (Dec 6, 2026; written 2:33 PM MT, clock read)
 
 Branch `agent/world-marks-stripe-game`, from MARKS 71 e4581aa6ee7d158829888bbe0758ddbef06a5688 (which stands
