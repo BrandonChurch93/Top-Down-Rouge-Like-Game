@@ -27,7 +27,11 @@ const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 1 });
 const ON = settingWord('flashing');
 
 type Laid = { frame: string; tint: number; alpha: number };
-/** What a painter lays as the hit's shape, each layer of it, under a word of `flashing`: colour and opacity. */
+/**
+ * What a painter lays of a body's white shape under a word of `flashing`, each layer of it: colour and opacity. The
+ * hit's shape, and with it the lines an elite wears round its body, which are laid of the same shape in their own
+ * colours (regular.ts, eliteLines): told from the hit by `ofHit`.
+ */
 function hitOf(paint: WorldPainter, look: string, form: string, flashing: string | undefined): Laid[] {
   const laid: Laid[] = [];
   // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
@@ -40,6 +44,8 @@ function hitOf(paint: WorldPainter, look: string, form: string, flashing: string
   return laid.filter((l) => l.frame.includes('/flash-'));
 }
 const of = (line: BodyLine, flashing: string | undefined): Laid[] => hitOf(line.painter(every), line.look, line.form, flashing);
+/** The layers that are the hit's: the shape in white (whole under on, capped under reduced). A line round an elite is in a colour of its own. */
+const ofHit = (laid: Laid[]): Laid[] => laid.filter((l) => l.tint === WHITE);
 const name = (line: BodyLine): string => `${line.look} as ${line.form}`;
 
 describe('THE HIT ON A BOSS, A CAPPED PULSE WITH FLASHING ON (plan.ts, hitLookOf; the ruling of Dec 6, 2026, 3:36 PM MT)', () => {
@@ -75,17 +81,17 @@ describe('THE HIT ON A BOSS, A CAPPED PULSE WITH FLASHING ON (plan.ts, hitLookOf
     for (const line of bosses) {
       const reduced = of(line, FLASHING_REDUCED);
       // the test says something of this line: its painter lays a hit's shape for this item
-      expect(reduced.length, name(line)).toBeGreaterThan(0);
+      expect(ofHit(reduced).length, name(line)).toBeGreaterThan(0);
       for (const on of [undefined, ON]) {
         const laid = of(line, on);
         expect(laid, name(line)).toEqual(reduced);
-        for (const l of laid) {
+        for (const l of ofHit(laid)) {
           expect(l.tint, name(line)).toBe(tint.rgb);
           expect(l.alpha, name(line)).toBeLessThanOrEqual(tint.alpha);
           expect(l.alpha, name(line)).toBeGreaterThan(0);
         }
       }
-      expect(of(line, FLASHING_OFF), name(line)).toEqual([]);
+      expect(ofHit(of(line, FLASHING_OFF)), name(line)).toEqual([]);
     }
   });
 
@@ -93,12 +99,13 @@ describe('THE HIT ON A BOSS, A CAPPED PULSE WITH FLASHING ON (plan.ts, hitLookOf
     const tint = reducedHitTint();
     for (const line of others) {
       const reduced = of(line, FLASHING_REDUCED);
-      expect(reduced.length, name(line)).toBeGreaterThan(0);
+      expect(ofHit(reduced).length, name(line)).toBeGreaterThan(0);
       for (const on of [undefined, ON]) {
         const laid = of(line, on);
-        expect(laid.map((l) => l.frame), name(line)).toEqual(reduced.map((l) => l.frame));
+        // the same layers in the same order, an elite's lines among them unchanged
+        expect(laid.map((l) => `${l.frame} ${l.tint}`), name(line)).toEqual(reduced.map((l) => `${l.frame} ${l.tint}`));
         laid.forEach((l, n) => {
-          expect(l.tint, name(line)).toBe(WHITE);
+          if (l.tint !== WHITE) { expect(l, name(line)).toEqual(reduced[n]); return; }
           // on lays the shape whole; reduced the same shape at the capped share of it
           expect(reduced[n]!.alpha, name(line)).toBeCloseTo(l.alpha * tint.alpha);
           expect(l.alpha, name(line)).toBeGreaterThan(reduced[n]!.alpha);
