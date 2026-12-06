@@ -2,6 +2,27 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## The elites of land 7 looked at in the four windows; the Huntsman's chevrons seen (Dec 6, 2026, 4:14 AM MT), branch agent/elites, rides on the tree of 0a3cf0c08a514d992b6a9cd42fc30205ba47fe68
+
+By the lead's yes of 4:06 AM MT ("lands 7 and 8 the same way, reports only, no code"). Huntsman of the Glade (LA7.1, ENEMIES-elites.md l.428) and Armillary Countess (LA7.2, l.461), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides and stills ran 4:05 to 4:12 AM on the tree of 0a3cf0c0 (the T51 hand-in 59e286af and two report commits). No code of mine changed.
+
+MEASURED: 8 of 8 rides end clear; 32 of 32 stills PASS (the first tell, 28 steps in, and the first live tick of each of the four cards per window).
+MEASURED by my probe on the kept rides: the Glamour Spear-Vault's mark (LA7.1 wide, step 5850) says kind 'chevrons' on a box 4.20 L long and 0.60 L wide (l.440); the Ring-Volley's four marks (LA7.2 ipad, step 5742) are 'boltLine' capsules of r 0.11 L (l.486, "0.22 L Hit disks").
+
+STATED (my probe's counts over the 8 rides, no test holds them): 440 hurting tells (Glamour Spear-Vault 138, Chain-Snare Orbit 80, Fairy Ring Snare 99, Armillary Ring-Volley 123): at the step the tell begins the elite's middle is off the window 0 times, under the top strip 0, his top under the strip 0. Least view at a tell 0.778.
+
+SEEN (the sheet out/work/elites-lands/la7/elites-la7-sheet.jpg, 1950 by 3316, read in four parts):
+- Glamour Spear-Vault: the lane from his boots with two arrowheads along it, pointing away from him, in all four windows: way A as ordered at 3:04 AM, seen in the game for the first time. At the live tick the lane is filled and he is in it.
+- Chain-Snare Orbit: a ring band about him with the middle clear, tell and live.
+- Fairy Ring Snare: a round mark with a smaller filled round inside it and three broken circles in it at the tell; at the live tick the whole round is filled and the Redcaps stand where the circles were.
+- Armillary Ring-Volley: bands to both sides of an open way toward the rider; at the release four darts leave her.
+- Both elites are the grey stand-in body with the gold ring, flag and bar.
+- 8 of the 32 stills carry my sheet's flag that the elite's middle is past the window's edge or under the strip ON THE STILL'S STEP: 6 of the Spear-Vault's 8 (two tell stills, 28 steps after the tell began, on the two phones; four live stills), one live still each of the Snare and the Volley. On each the mark is in the window and the edge marker stands where the window cuts him. The count above holds him inside the window on the step each tell BEGAN. He begins in sight and the rider's ride carries the window off him within half a second: no fault of a rule as I read ENEMIES-behaviours.md l.37, and the land where it is seen most.
+
+READINGS FOR THE MARKS PAINTER (his row, land 5's again, no new line mailed): the Ring-Volley's Bolt lines are bands far wider than the 0.22 L shape, so the two lines of a pair run into one band and the open way of l.484 ("44-degree open central archway") looks narrower than it is; the shots are darts where l.486 says disks.
+
+NO FAULT OF A RULE OF MINE seen in land 7. NOT RUN: any test for this block; land 8 (next). Disk: 6.1 GB free.
+
 ## The elites of land 6 looked at in the four windows (Dec 6, 2026, 4:05 AM MT), branch agent/elites, rides on the T51 hand-in's tree 59e286afc10da3949532a037ff998bb0f8116afe
 
 The row I named, its last land of the six: Dread Champion (LA6.1, ENEMIES-elites.md l.362) and Brimstone Warlock (LA6.2, l.394), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides and their stills ran 3:57 to 4:03 AM on the tree of 67f0a92e (the hand-in 59e286af and one report commit: ELITES 42's code over main 06f459f6). No code of mine changed for this block.
