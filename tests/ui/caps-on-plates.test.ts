@@ -152,6 +152,8 @@ const high: string[] = [];
 /** The words lifted, by their plate's part; and those of them that hold no tail themselves. */
 const lifted = new Map<string, number>();
 let liftedBare = 0;
+/** The like plates of the file being read that hold a word on its plate's line of a tail. */
+const likeJudged = new Set<string>();
 /** The words on a plate too low for its letters: under 2 clear rows, by their plate's part. */
 const short = new Map<string, number>();
 /** Of those words by plate: how many rows the face lacks under the tail (2 less the clear rows), and how many words lack so many. */
@@ -173,7 +175,7 @@ const twinless: string[] = [];
 const moments = new Map<string, { least: number; most: number; at: string; files: Set<string> }>();
 let tails = 0;
 /** A marked word alone on its plate, as its row is judged: its baseline's row after its lift; whether it holds a tail itself; and by the face's deepest tail at its size, where the plate's face is told: the rows clear under that tail, and the rows of the face over the capitals' first. */
-interface InRow { told: string; part: string; /** Whether the word stands on its plate's line of a tail: it holds a letter with a tail itself (the lead's ruling of 9:11 AM MT), or it holds a small letter on a plate whose word changes in place (his bound (2) of 10:11 AM MT). */ judged: boolean; base: number; /** The baseline's row on the line main draws the word on (the painter's `lineBox` and `wordPlace`, the face's rise and fall). */ main: number; lift: number; own: boolean; line: { clear: number; over: number } | null }
+interface InRow { told: string; part: string; /** Whether the word stands on its plate's line of a tail: it holds a letter with a tail itself (the lead's ruling of 9:11 AM MT), or it holds a small letter on a plate whose word changes in place (his bound (2) of 10:11 AM MT). */ judged: boolean; /** The word's like plates (tests/ui/like-plates-line.test.ts): the part, the plate's height, the word's box under the plate's top and its height, the letters' drawn size and weight. */ like: string; base: number; /** The baseline's row on the line main draws the word on (the painter's `lineBox` and `wordPlace`, the face's rise and fall). */ main: number; lift: number; own: boolean; line: { clear: number; over: number } | null }
 const rowsOf = new Map<string, InRow[]>();
 /** The rows of two words or more, counted; and those whose baselines are not one row. */
 let evenRows = 0;
@@ -261,9 +263,11 @@ beforeAll(async () => {
         const unit = item.unit ?? 1;
         const line = item.sizePx * Math.max(item.lineHeight, 1);
         const main = paint.wordPlace(item.rect, 'center', 'middle', 0, paint.lineBox(line, 1, { ascent: 0, content: line }, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit }), fit).y;
-        const word: InRow = { told, part: plate.piece.part, judged: own || (canTail(item.text) && TURNING.has(`${file.screen_id} ${plate.piece.part}`)), base, main, lift, own, line: null };
+        const likeKey = [plate.piece.part, plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
+        const word: InRow = { told, part: plate.piece.part, like: likeKey, judged: own || (canTail(item.text) && TURNING.has(`${file.screen_id} ${plate.piece.part}`)), base, main, lift, own, line: null };
         if (canTail(item.text) && TURNING.has(`${file.screen_id} ${plate.piece.part}`)) turningSeen.add(`${file.screen_id} ${plate.piece.part}`);
         row.push(word);
+        if (word.judged) likeJudged.add(likeKey);
         // ONE PLACE AT TWO MOMENTS: the words one plate shows at one place of one screen, window and Text size, each with the row of its capitals' middle.
         const place = [screen, file.shape, file.text_scale, plate.piece.part, plate.rect.x, plate.rect.y, plate.rect.width, plate.rect.height].join(' ');
         const shown = places.get(place) ?? new Map<string, number>();
@@ -337,7 +341,8 @@ beforeAll(async () => {
         // A row with no word that holds a tail: it keeps the middle; where a tail would be short there, it is counted by plate.
         if (lined.length === 0) {
           for (const w of row) {
-            if (w.lift > 0) needless.push(`${w.told} on ${w.part}: lifted ${w.lift} px, and no word of its row holds a tail`);
+            // LIKE PLATES OF ONE SCREEN SHARE ONE LINE (the lead's ruling of 12:06 PM MT on the seventh reader's row 374, his row 382): a word with no tail is lifted with a like plate of its file that holds one, in a column as in a row.
+            if (w.lift > 0 && !likeJudged.has(w.like)) needless.push(`${w.told} on ${w.part}: lifted ${w.lift} px, and no word of its row or of a like plate of its file holds a tail`);
             if (w.line !== null && w.line.clear < CLEAR_PX) spared.set(w.part, (spared.get(w.part) ?? 0) + 1);
           }
           continue;
@@ -370,6 +375,7 @@ beforeAll(async () => {
         }
       }
       rowsOf.clear();
+      likeJudged.clear();
     }
   }
 }, CAPS_MS);

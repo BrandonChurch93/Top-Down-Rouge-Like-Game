@@ -1039,7 +1039,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   }
   const rows = new Map<string, { words: Text[]; lift: number }>();
   /** The marked words on plates of the kit, each with its plate and its row; and the words on a piece that is no plate, to be told as a twin or not. */
-  const marks: { word: Text; plate: Item; size: number; row: { lift: number } }[] = [];
+  const marks: { word: Text; plate: Item; size: number; row: { lift: number }; base: number; boxed?: boolean }[] = [];
   const twins: { word: Text; plate: Item; size: number }[] = [];
   items.forEach((item, n) => {
     if (item.kind !== 'text') return;
@@ -1066,13 +1066,15 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     const of = rows.get(row) ?? { words: [], lift: 0 };
     of.words.push(item);
     rows.set(row, of);
-    marks.push({ word: item, plate, size, row: of });
+    const mark: (typeof marks)[number] = { word: item, plate, size, row: of, base };
+    marks.push(mark);
     // A PLATE LAID BY ITS WORD'S BOX (`BOXED_PLATES`; the lead's orders of Dec 6, 2026, 12:03 PM MT: "the pill's box by your rule, as his (x); no new picture", and on the chest's
     // tall ribbon "the name's line laid in the taller face ... so that the capital has its clear rows over and a tail its room under"). The box of a word of letters is the height of
     // its highest stem (`stemRows`: a small letter with a stem stands higher than a capital) and, under it, the room of the face's deepest tail at its size, whichever letters it holds (so no word hops when it changes, and like plates share one line). The rows
     // are counted as a reader counts them on the still (the kit's row (w) on this head: the tall ribbon's last row 581 for a foot at 582.5 on the computer, 842 for 843.4 on the iPad,
     // 614 for 615.7 on the sideways phone; a tail's room of 11 rows for 10.5 px): the face's last row is the last one WHOLLY on the face, and a tail takes every row it inks.
     if (plate.kind !== 'text' && plate.piece !== undefined && BOXED_PLATES.has(`${kit.screen} ${plate.piece.part}`) && canTail(item.text)) {
+      mark.boxed = true;
       const deep = deepTail(size, item.weight);
       const stem = stemRows(size, item.weight);
       const rowsOf = (): { first: number; last: number } | null => {
@@ -1131,6 +1133,25 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     const clear = rim === null ? 0 : Math.max(0, Math.min(tailRow(base, tail) + TAIL_CLEAR_PX - rim.last, top - rim.first));
     of.lift = Math.max(of.lift, Math.min(need, Math.max(room, kept)), clear);
   });
+  // LIKE PLATES OF ONE SCREEN SHARE ONE LINE, IN A COLUMN AS IN A ROW (the seventh reader's row 382 of Dec 6, 2026, 12:30 PM MT: "Relics moved 5 px down (T7 B9) while Weapons keeps T2 B14: two like
+  // plates of one screen on two lines"; the lead's word of 12:32 PM MT: "row 382 by my ruling of 12:06 PM (Relics on the line of Weapons)"). Like plates: of one part of the kit, as high as each
+  // other, their words' boxes of one height as far under the plate's top, the letters of one drawn size and weight. They take the highest line any of them stands on, and their rows with them.
+  // A plate laid by its word's box has its own line and is left.
+  const likeOf = (m: (typeof marks)[number]): string => [m.plate.kind !== 'text' ? m.plate.piece?.part : '', m.plate.rect.height, m.word.rect.y - m.plate.rect.y, m.word.rect.height, m.size, m.word.weight].join(' ');
+  /** How far under its plate's top a mark's baseline stands, lifted with its row. */
+  const underOf = (m: (typeof marks)[number]): number => m.base - m.row.lift - m.plate.rect.y;
+  for (let moved = true; moved;) {
+    moved = false;
+    // The highest line of each kind of like plates ...
+    const highest = new Map<string, number>();
+    for (const m of marks) if (m.boxed !== true) highest.set(likeOf(m), Math.min(highest.get(likeOf(m)) ?? Infinity, underOf(m)));
+    // ... and every like plate's row raised to it, as near as whole pixels come and never over it (a plate on a half pixel stands half a pixel under).
+    for (const m of marks) {
+      if (m.boxed === true) continue;
+      const lift = Math.ceil(m.base - m.plate.rect.y - highest.get(likeOf(m))! - 1 / HALF - FILL_HAIR_PX);
+      if (lift > m.row.lift) { m.row.lift = lift; moved = true; }
+    }
+  }
   for (const { words, lift } of rows.values()) if (lift > 0) for (const word of words) word.lift = lift;
   // A LIT PLATE AND ITS EMPTY TWIN: the word on a piece that is no plate takes the line of a marked word on a plate of the same size, or loses its mark.
   const same = (a: number, b: number): boolean => Math.abs(a - b) <= FILL_HAIR_PX;
