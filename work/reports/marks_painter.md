@@ -4,6 +4,95 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 36 (SHEETS): the Bolt's track by hand beside the Bolt lines as built, on an elite Skirmisher's Fan Shot (Dec 5, 2026, 10:50 PM MT)
+
+The lead, 1:19 PM MT: "the Bolts track red first, a sheet to me first"; 5:23 PM MT: PICK 67 unruled until its
+sheet; 10:01 PM MT: the quiet mark is AHEAD of this row (made while the quiet mark waits for the data's sha with
+its eleven names). Branch agent/world-marks-dense (the sheet line). NOTHING IS WIRED and nothing of the game is
+changed: the track is the painter's child behind its lever (src/world/marks/track.ts; numbers.ts, TRACK.inGame
+false; red first at MARKS 31, tests/world/marks/track.test.ts).
+
+THE SHEETS ARE HAND-SET, and each says so in its head: the fan (an elite Skirmisher's Fan Shot: three lines, 18
+degrees apart, each 5.00 L long and 0.22 L wide, the tell 55 ticks at 60 a second; ENEMIES-behaviours.md l.255,
+l.257), its maker (an elite Brigand Crossbowman, land 1's Skirmisher, l.688) and the rider are laid into the
+dev page's state by hand, no rules run; AND each line prints the kind of a Bolt line, which the game's hand does
+not print today (see THE FINDING). Left column: the game's painter on that state (way B's band, as every lane).
+Right column: the same lines handed to the game's painter with the track's name by hand (dev/chevron-hand.ts, the
+look `track`).
+
+THE FINDING (STATED by reading main bb9f84f1, origin/main 054cb0ea, agent/contract-t50, agent/enemies-t50; no
+test of mine holds it): LAND 1'S BOLT LINES PRINT NO KIND. The elite Skirmisher's Fan Shot
+(src/sim/enemies/skirmisher.ts, startTell: `own.hand 'skirmisher.line'`, no `mark`, no `tellAt`) and the land's
+boss, the Brigand Quarrelmaster (role Marksman, src/sim/boss/marksman.ts, `lock`: Fan Volley, Tracking Burst)
+lay their lines as capsules with no printed footprint; the scene then hands the painter `mark` '' and reckons the
+tell from the first tick it saw the mark. `boltLine` is printed only by the elites' shots (elites/play.ts), the
+shards (LA5), breaker-la4 and the lords. So the lever (paint.ts l.691, `TRACK.inGame && it.mark === 'boltLine'`)
+would not reach the first Bolt lines a player meets. Not a fault a player meets today (the lever is false and a
+plain capsule in its tell is drawn as way B's band, as these sheets' left column shows but for the kind's word).
+FOR kit/REQUESTS.md (my pick): the Skirmisher's hand and the Marksman print `mark: { kind: 'boltLine', shape, from }`
+and `tellAt` on each line, as the elites' shots do.
+
+THE SHEETS (committed under assets-src/marks/proof/, each read by eye before the mail; every cell a part of the
+drawn window of the marks' dev page on this tree, at 100 percent; each name begins "Dusk Knight - the Bolt's
+track by hand"):
+- "... beside the Bolt lines as built, computer, pale floor, the first picture and a quarter, on main bb9f84f1 - 1070x1193.png" (879,049 B)
+- "... computer, pale floor, a half and the last step ... - 1070x1193.png" (934,499 B)
+- "... computer, dark floor, the first picture and a quarter ... - 1070x1193.png" (876,787 B)
+- "... computer, dark floor, a half and the last step ... - 1070x1193.png" (929,137 B)
+- "... upright phone, pale floor, the first picture and a quarter ... - 874x1837.png" (1,167,301 B)
+- "... upright phone, pale floor, a half and the last step ... - 874x1837.png" (1,237,675 B)
+- "... upright phone, dark floor, the first picture and a quarter ... - 874x1837.png" (1,166,606 B)
+- "... upright phone, dark floor, a half and the last step ... - 874x1837.png" (1,235,495 B)
+- "..., the root of the fan at 300 percent, computer, on main bb9f84f1 - 2320x1376.png" (477,137 B)
+- "..., the root of the fan at 300 percent, upright phone, on main bb9f84f1 - 2788x1591.png" (640,422 B)
+
+MEASURED by the sheet tool from the drawn stills (dev/track-sheet.py; it writes no sheet where two cells are one
+picture; a tool's figures are STATED until a test holds them):
+- The 4 cells of each of the eight sheets differ, each from each (6 pairs a sheet); the 8 cells of each root
+  sheet differ (28 pairs a sheet); a moment's two stills with no body differ. 4 parts hold the whole picture's px
+  at their place. The page handed 3 lines the track's name at each picture asked so, and none elsewhere.
+- The lit stretch, read on the line painted last (a px is called lit within 8 levels of the lit colour, read
+  from the last step's still): the first picture 0.13 to 0.14 L from the root (a disk: the page's first picture
+  is not the share 0); a quarter 1.40 to 1.41 L; a half 2.67 to 2.69 L; the last step 5.09 L (the line is 5.00 L
+  and its round end half its breadth more).
+- THE TIE IS NOT BUILT, in figures: of the same reach, at a half and at the last step, 1.66 L (computer) and
+  1.71 L (phone) of the centre line's axis and 0.29 L and 0.32 L of the left-hand line's are NOT at the lit colour:
+  the lines are painted whole one after another (the centre first, the right-hand last), so a later line's wash,
+  edges, surround and faint stretch lie across an earlier line's lit stretch.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds):
+- AS BUILT. One thing reads as another: three bands of 1.16 L (the 0.22 L shot and the paint's outset on both
+  sides) lie over one another for the fan's first third and read as one wedge, not as three lines; where two or
+  three lie on one another the wash is a darker red, and the darkest wedge is where no shot flies more than
+  elsewhere. Visible seam or edge: each band's two edges run across the other bands; the three heads' lines cross.
+  The band says nothing of where in its breadth the shot flies.
+- THE TRACK. Parts pass through each other and one thing reads as another: the centre line's lit stretch is a
+  duller pink than the other two for 1.66 L (the two later washes lie on it) and is cut by their dark edges and
+  surrounds; at the root the three lit stretches and their surrounds weave (the root sheets at 300 percent).
+  Flicker or pop: the first picture shows a small dark-ringed disk at the root (the lit stretch's first sight);
+  two of the three are under the maker's body. Blurry where it should be sharp: the faint stretch on the pale
+  wash is weak at the phone's size (strength 0.5, the plan's start value; no data name holds it yet). At the last
+  step the three tracks are the brightest thing on the screen; the band's wash round them says the old breadth.
+- Does not match the approved picture: UNKNOWN (the chosen board is not in my sparse clone; not read).
+- Not shown: a wall's cut of a track (l.157), tracks that land at different times (l.158), Reduce Motion, the
+  other seven lands and palettes, the Marksman's volleys, motion (no clip).
+
+PICK 67 (proposed, unruled): the track is worn by every Bolt line's tell (the lever on) ONLY together with (a)
+the makers' print of the kind (the finding above) and (b) the tie built (game-plan/GAME-PLAN-settings.md l.159).
+Until both, way B's band stays. QUESTION with my pick: how the painter learns a tie. A painter is handed one
+item at a time and cannot lay three passes over a group. My pick: the scene lists the Bolt lines of one cast
+whose shots leave on one tick once more for each later pass, as it lists a mark a second time for its pale line
+(R123, `line`): first every line whole but its lit stretch and surround, then every surround, then every lit
+stretch; the painter lays the pass it is told. The data names `bolt_track_ghost_strength` and `bolt_tie_paint`
+are not in src/data/settings.json (asked before).
+
+RUN (10:41 to 10:49 PM MT, each alone, niced): the stills (node src/world/marks/dev/track-still.mjs --windows
+wide,phoneUpright: exit 0, 92 stills) and the sheets (exit 0); tsc exit 1 with the same 22 errors, all the
+facing blade's eleven names the data does not hold yet (none of this row's files);
+tests/sim/cards/outside-rides.test.ts and tests/scenes/level/standins.test.ts: 2 files, 50 passed, 0 failed.
+NOT RUN: the marks' list, the build, the whole npm test. Disk 2.9 GB free. Takes 0 made, 0 kept. 3,920 working
+minutes at 10:50 PM MT.
+
 ## MARKS 35 (SHEETS): the Siege-Breaker Ogre's charge lane, the band as built beside the band with two chevrons (Dec 5, 2026, 10:23 PM MT)
 
 The lead, 8:05 PM MT: "Show the band as built beside the band with two chevrons at its front, at four moments of the
