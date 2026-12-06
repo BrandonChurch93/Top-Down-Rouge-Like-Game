@@ -1364,6 +1364,38 @@ try {
       }
     }
   }
+  // --bolt <tick>: A STAND-IN BOLT OF SEVERAL PIECES in flight, drawn by the game's own painter of the kind shot (dev.ts, quarrelsHere, `bolt`;
+  // nothing of the game: the scene's row and the contract's word `boltPath` are on no main yet). --boltat dx,dy (the mouth, L from the knight),
+  // --boltways a,b,c (radians) and --boltlongs l,m,n (L): the line, the page's own; --boltflown f,g,h: a still set for each length flown.
+  // The stills of each: `after` (the list handed: the tail along the line), `before` (no list: the tail as before the build), `bare` (the marks
+  // of the pieces not yet reached, no shot), `none` (neither), `over` and `overBare` (as `after` and `bare` with the mark of the piece the head
+  // is on as well): <out>/bolt-<window>-f<flown>-<what>.png and <out>/bolt-<window>.json
+  if (typeof a.bolt === 'string') {
+    const nums = (v, d) => String(typeof v === 'string' ? v : d).split(',').map(Number);
+    const mouth = nums(a.boltat, '-3.6,0.9'), ways = nums(a.boltways, '-0.12,0.5,-1.3'), longs = nums(a.boltlongs, '3,2.2,2.4'), flowns = nums(a.boltflown, '3.4');
+    const points = { release: { forward: 0, up: 0 }, sight: { forward: 0, up: 0 } };
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [Number(a.bolt)]);
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${a.bolt} was not reached (${got.end})`); await w.context.close(); continue; }
+      const facts = [];
+      for (const flown of flowns) {
+        for (const [what, given] of [['after', { shots: 'game', list: true, tell: true }], ['before', { shots: 'game', list: false, tell: true }], ['bare', { shots: 'none', list: true, tell: true }], ['none', { shots: 'none', list: true, tell: false }], ['over', { shots: 'game', list: true, tell: 'all' }], ['overBare', { shots: 'none', list: true, tell: 'all' }]]) {
+          const opts = { shots: given.shots, glint: false, bolt: { at: { dx: mouth[0], dy: mouth[1] }, ways, longs, flown, list: given.list, tell: given.tell } };
+          const shot = await w.page.evaluate(([p, o]) => { const laid = window.effectsDev.quarrelsHere(p, o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), seen: window.effectsDev.quarrelsSeen(), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [points, opts]);
+          const file = `${OUT}/bolt-${name}-f${flown}-${what}.png`;
+          const sha256 = save(file, shot.url);
+          facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, pxPerL: got.pxPerL, file, sha256, what, flown, bolt: shot.laid.bolt, shots: shot.seen.shots, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}  ${shot.seen.shots.length} shots laid by the page's hand`);
+        }
+      }
+      await w.page.evaluate(() => window.effectsDev.quarrelsHere(null));
+      writeFileSync(`${OUT}/bolt-${name}.json`, JSON.stringify(facts, null, 1));
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      await w.context.close();
+    }
+  }
   // --rallies 43500: rides to that tick and says the War Banner's outlines the ride laid (dev.ts, ralliesSeen): <out>/rallies-<window>.json
   if (typeof a.rallies === 'string') {
     for (const name of names) {

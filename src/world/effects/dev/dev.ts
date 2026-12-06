@@ -324,6 +324,21 @@ const BOLT_HAND = 'skirmisher.shot';
 const TELL = 'tell';
 export interface QuarrelPoints { release: { forward: number; up: number }; sight: { forward: number; up: number } }
 interface QuarrelPose { id: number; state: string; share: number; way: number }
+/**
+ * A STAND-IN BOLT OF SEVERAL PIECES (a sheet's words, nothing of the game; the lead's ruling of Dec 6, 2026, 1:00 PM MT,
+ * point 5; the scene's row 2533cafe and the contract's word 1a9e8d12 are on no main this page is built on). `at`: the
+ * mouth, L from the knight. `ways`, `longs`: each piece's way in radians and its length in L along the line the bolt
+ * flies (the mouth to the first joint, joint to joint, the last joint to the tip): the PAGE'S OWN. `flown`: how far the
+ * head has flown along that line. The breadth is card M1's by name. The page lays ONE live shot of the rules at the head
+ * (as its other stand-in flights) and hands THE GAME'S painter of the kind `shot` the item the scene will list: the
+ * head, the piece's way, the mouth, `flown` and the list `boltPath` (`list` false: without the list, the tail as before
+ * the build). `tell` (default true): the pieces the head has not reached stand as lanes in their tell, `share` of it
+ * spent, so that the marks' painter of this tree paints them under the shot (each piece whole, as today); `'all'`: the
+ * piece the head is on as well (for the count of a mark's edge read through the shot that flies over its own lane).
+ */
+interface BoltStandIn { at: { dx: number; dy: number }; ways: number[]; longs: number[]; flown: number; list?: boolean; tell?: boolean | 'all'; share?: number }
+const BOLT_STAND_IN_ID = Number.MAX_SAFE_INTEGER - 7000;
+
 interface Quarrelled {
   tick: number; points: QuarrelPoints; shots: 'sheet' | 'none' | 'game'; bodies: boolean; glint: boolean; look: QuarrelLook;
   pose: QuarrelPose | null; flights: { id: number; way: number; travelled: number; free: boolean; from: { x: number; y: number } }[]; hazards: unknown[];
@@ -1424,7 +1439,7 @@ const effectsDev = {
    * the rules lay at a release (src/sim/enemies/skirmisher.ts, release), flown `travelled` L along `way`
    * from his ground point. The state of the rules is not written. Answers who was posed and what was laid.
    */
-  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; look?: QuarrelLook; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[]; shaft?: number; radius?: number } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number } {
+  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; look?: QuarrelLook; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[]; shaft?: number; radius?: number; bolt?: BoltStandIn } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number; bolt?: Record<string, unknown> } {
     const was = quarrelled as Quarrelled | null;
     // `shaft` (a sheet's word, the lead's ruling of Dec 5, 2026, 9:29 AM MT: "the shaft at 0.7 to 0.8 of the disks radius, a sheet and a
     // drawn test on sixteen ways first"): the game's painter's own `shaftWide` set for the pictures of THIS page until the next call, and
@@ -1462,6 +1477,36 @@ const effectsDev = {
         own: { hand: BOLT_HAND, vx: dx * step, vy: dy * step, group: f.id, rays: 1, stays: false, free: f.free, ox: f.from.x, oy: f.from.y },
       };
     });
+    // THE STAND-IN BOLT OF SEVERAL PIECES (BoltStandIn)
+    const b0 = opts.bolt && opts.bolt.ways.length > 0 && opts.bolt.ways.length === opts.bolt.longs.length ? opts.bolt : null;
+    let bolt: null | { places: { x: number; y: number }[]; head: { x: number; y: number }; way: number; piece: number; r: number; path: number[] } = null;
+    if (b0) {
+      const br = kitCardNumber('M1', 'Tell', 'wide_L') / 2;
+      const places = [{ x: at.x + b0.at.dx, y: at.y + b0.at.dy }], starts = [0];
+      b0.ways.forEach((w, i) => { places.push({ x: places[i]!.x + Math.cos(w) * b0.longs[i]!, y: places[i]!.y + Math.sin(w) * b0.longs[i]! }); starts.push(starts[i]! + b0.longs[i]!); });
+      let piece = 0;
+      while (piece + 1 < b0.ways.length && b0.flown >= starts[piece + 1]!) piece++;
+      const way = b0.ways[piece]!, dx = Math.cos(way), dy = Math.sin(way), d = b0.flown - starts[piece]!;
+      const head = { x: places[piece]!.x + dx * d, y: places[piece]!.y + dy * d };
+      bolt = { places, head, way, piece, r: br, path: places.flatMap((pl) => [pl.x, pl.y]) };
+      (hazards as unknown[]).push({
+        id: BOLT_STAND_IN_ID, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+        shape: { kind: 'capsule', x0: head.x - dx * step, y0: head.y - dy * step, x1: head.x, y1: head.y, r: br },
+        liveAt: now, endAt: now + ticks, once: true, raw: 0,
+        prev: { x: head.x - dx * step, y: head.y - dy * step },
+        own: { hand: BOLT_HAND, vx: dx * step, vy: dy * step, group: BOLT_STAND_IN_ID, rays: 1, stays: false, free: true, ox: places[0]!.x, oy: places[0]!.y },
+      });
+      const tellTicks = ticksOf(settingNumber('marksman.fan.tell_s')), spent = Math.round((b0.share ?? 0.85) * tellTicks);
+      if (b0.tell !== false) for (let j = b0.tell === 'all' ? piece : piece + 1; j < b0.ways.length; j++) {
+        // a piece's own capsule: its middle line ends half the breadth short of the tip (the list's outer places lie that far beyond: world.ts, boltPath)
+        const cx = Math.cos(b0.ways[j]!), cy = Math.sin(b0.ways[j]!), short = j === b0.ways.length - 1 ? br : 0;
+        (hazards as unknown[]).push({
+          id: BOLT_STAND_IN_ID - 1 - j, ownerId: -1, owner: 'enemies', attack: kitCard('M1').name, class: 'Hit', phase: 'tell',
+          shape: { kind: 'capsule', x0: places[j]!.x, y0: places[j]!.y, x1: places[j + 1]!.x - cx * short, y1: places[j + 1]!.y - cy * short, r: br },
+          tellAt: now - spent, liveAt: now - spent + tellTicks, endAt: now - spent + tellTicks + ticks, once: true, raw: 0, own: {},
+        });
+      }
+    }
     const body = lookFor('enemy', BOWMAN, BOWMAN_FORM);
     const shot = lookFor('shot', '', '');
     // the body's own clips, where this tree's bodies hold his line (src/world/bodies/index.ts, PAINTED): his pose is read as his painter reads it
@@ -1522,7 +1567,22 @@ const effectsDev = {
       if (f) q.seen.shots.push({ id: item.id, x: item.x, y: item.y, r: item.size, travelled: f.travelled, way: f.way, drawn: drawnAt(item.x, item.y, f) });
       if (q.shots === 'sheet') sheet(item, sink);
     });
-    return { bowman: man ? man.id : null, at: man ? { x: man.pos.x, y: man.pos.y } : null, flights: flights.length, stepL: step, settleL: settingNumber('shot_settle_L') };
+    // the stand-in bolt: the game's own painter of the kind `shot`, handed the item the scene will list (the page's words alone are the head, the way, the mouth, `flown` and the list)
+    if (bolt && b0 && q.shots === 'game' && shot) register('shot', ANY, ANY, (item, sink) => {
+      if (item.id !== BOLT_STAND_IN_ID) { shot(item, sink); return; }
+      const it = { ...item, x: bolt.head.x, y: bolt.head.y, angle: bolt.way, from: bolt.places[0]!, flown: b0.flown, ...(b0.list === false ? {} : { boltPath: bolt.path }) } as unknown as WorldItem;
+      q.seen.shots.push({ id: item.id, x: it.x, y: it.y, r: it.size, travelled: b0.flown, way: bolt.way, drawn: drawnAt(it.x, it.y, { travelled: b0.flown, way: bolt.way }) });
+      shot(it, sink);
+    });
+    const pxOf = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const boltSaid = bolt && b0 ? {
+      by: 'the dev page: a stand-in bolt of several pieces, the item the scene will list handed to the game\'s own painter of the kind shot; its lengths and bends are the page\'s own',
+      pxPerL: k, breadthL: bolt.r * 2, flownL: b0.flown, piece: bolt.piece, list: b0.list !== false, tell: b0.tell ?? true, ways: b0.ways, longsL: b0.longs,
+      placesPx: bolt.places.map((pl) => pxOf(pl.x, pl.y)), headPx: pxOf(bolt.head.x, bolt.head.y),
+      liftL: settingNumber('shot_flight_height_L'), bodyL: settingNumber('shot_body_max_len_L') * GAME_QUARREL.len, tailL: settingNumber('shot_tail_len_L'), tailPieces: GAME_QUARREL.tailPieces,
+      tailWideL: bolt.r * Math.max(GAME_QUARREL.headWide, GAME_QUARREL.vaneWide), tailEndWide: GAME_QUARREL.tailEndWide, tailTurnMost: GAME_QUARREL.tailTurnMost,
+    } : undefined;
+    return { bowman: man ? man.id : null, at: man ? { x: man.pos.x, y: man.pos.y } : null, flights: flights.length, stepL: step, settleL: settingNumber('shot_settle_L'), ...(boltSaid ? { bolt: boltSaid } : {}) };
   },
   /**
    * THE KEGS, for one still (dev/kegs.ts; nothing of the rules' state is written). Places `dx`, `dy` in L from the
