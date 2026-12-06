@@ -7,8 +7,12 @@
 // status laid; a tick is known as the Bleed's or the Burn's by the weapon it names. The sound hears the ride's
 // events as it hears a run's (signalsOf), and `tickFaults` judges all the rides together.
 //
-// NOT RIDDEN: a part of a body (the enemies' second place of sending, EnemyForm 'part'), and a tick on a body
-// that is no target.
+// And through the enemies' two other ways of telling one: on a PART of a body (their second place of sending,
+// EnemyForm 'part': the Chime Caller's planted staff), and on a body that is NO TARGET when the tick comes due
+// (a Burrower under the soil), where a tick alone lands and a blow misses.
+//
+// NOT RIDDEN: a part that is the boss's (a second body of a fight's one bar: it is told by the boss's one
+// sender, which the boss's ride rides), and a body of the boss's that is no target (the unseen leap).
 //
 // No number of the game is typed here: each is read from the data by its name. The seeds, the caps and the
 // lengths of the rides are the scripts' own.
@@ -19,6 +23,9 @@ import { ticksOf } from '../../src/sim/contract/index';
 import type { DataId, Enemy, LevelId, RunStart, SimEvent, Slot } from '../../src/sim/contract/index';
 import { buildModules, createSim } from '../../src/sim/index';
 import type { Modules, WeaponsModule } from '../../src/sim/index';
+import { eliteNumber } from '../../src/sim/enemies/elites/index';
+import { bodyId } from '../../src/sim/enemies/index';
+import { num } from '../../src/sim/enemies/reads';
 import { addBleed, addBurn } from '../../src/sim/weapons/frame';
 import type { Fire } from '../../src/sim/weapons/frame';
 import { weapons } from '../../src/sim/weapons/index';
@@ -139,8 +146,11 @@ class Heard {
     };
   }
 
-  /** Hear an event. `counted` says whether its ticks and layings are the ride's (on a body the ride laid on, after it laid). */
-  hear(event: SimEvent, counted: (id: number) => boolean): void {
+  /**
+   * Hear an event. `counted` says whether its layings are the ride's (on a body the ride laid on, after it
+   * laid), and `ticked` whether its ticks are: the same, where the ride says nothing else.
+   */
+  hear(event: SimEvent, counted: (id: number) => boolean, ticked: (id: number) => boolean = counted): void {
     const signals = signalsOf(event, this.memory);
     if (event.type === 'statusLaid' && counted(event.id)) {
       const ride = DOTS.includes(event.status as Dot) ? this.rides[event.status as Dot] : undefined;
@@ -150,7 +160,7 @@ class Heard {
       }
     }
     // A hit an enemy dealt (the contract's `source: 'enemy'`) is no hit of the knight's.
-    if (event.type !== 'enemyHit' || event.source === 'enemy' || !counted(event.id)) return;
+    if (event.type !== 'enemyHit' || event.source === 'enemy' || !ticked(event.id)) return;
     const status = DOTS.find((dot) => WEAPON[dot] === event.weapon);
     if (status === undefined) throw new Error(`a hit of ${String(event.weapon)} on a ride where the knight carries nothing and lays ${DOTS.join(' and ')} alone`);
     const ride = this.rides[status];
@@ -194,14 +204,96 @@ export function commonRides(): TickRide[] {
   return heard.both();
 }
 
-/** THE SEAM of the red rev: the part of a body is not ridden. */
-export function partRides(): TickRide[] {
-  return [];
+/** The elite whose card plants a part of its own, the Chime-Staff (game-plan/ENEMIES-elites.md l.538 to l.542), and that card. */
+const PLANTER = 'Chime Caller';
+const PLANTS = 'Resonant Chime-Staff, Chime Caller';
+/** The body that goes under the soil, where "ordinary hits miss" (game-plan/ENEMIES-behaviours.md l.462), and its card. */
+const DIGGER = 'Root Creeper';
+const DIGS = 'Erupt, Burrower';
+/** The middle of a card's two distances: the ride's own, no number of the game. */
+const half = (n: number): number => n / 2;
+
+/** The first level of the land whose roster holds the body of that name, and the body's id: the catalogue's own words. */
+function homeOf(name: string): { level: LevelId; body: DataId; code: string } {
+  for (const group of Object.values(data.tables.catalogue)) {
+    for (const id of group.order) {
+      const item = group.items[id]!;
+      if (item['Shown name']?.raw !== name) continue;
+      const code = String(item['Land']?.raw);
+      const land = levels.find((l) => `LA${l.number}` === code);
+      if (land === undefined || land.levels[0] === undefined) throw new Error(`${name}: the data holds no level of ${code}`);
+      return { level: `${code}.${land.levels[0].level}` as LevelId, body: bodyId(data, code, name), code };
+    }
+  }
+  throw new Error(`the catalogue holds no ${name}`);
 }
 
-/** THE SEAM of the red rev: the body that is no target is not ridden. */
+/** The real loop on the first level of a body's own land, the knight carrying nothing and standing, the body laid at a card's own distance from him. */
+function rideAt(name: string, form: Enemy['form'], away: number): { sim: Sim; of: RunStart; e: Enemy } {
+  const home = homeOf(name);
+  const of: RunStart = { ...start, level: home.level, firstRun: false };
+  const modules: Modules = { ...buildModules(), weapons: bare() };
+  const sim = createSim(of, SEED, 'computer', modules);
+  const rider = sim.state.rider.pos;
+  const e = sim.ctx.modules.enemies.spawn(sim.state, sim.ctx, { body: home.body, form, pos: { x: rider.x + away, y: rider.y }, hpMult: 1, hp: null, slot: -1 });
+  return { sim, of, e };
+}
+
+/**
+ * The enemies' second place of sending: a part of a body (src/sim/enemies/index.ts, damage, `isPart`). The
+ * Chime Caller of the data on the first level of its own land, at the middle of the range of the card that
+ * plants its staff; a Bleed and a Burn are laid on each staff it plants, once, when the staff is a target.
+ * The ride is one checkpoint of the run long, or ends at the first hand or at the run's end.
+ */
+export function partRides(): TickRide[] {
+  const { sim, of, e: holder } = rideAt(PLANTER, 'namedElite', half(eliteNumber(PLANTS, 'rangeFrom_L') + eliteNumber(PLANTS, 'range_L')));
+  const state = sim.state;
+  const heard = new Heard('part', of);
+  const slots: Record<Dot, Slot> = { bleed: slotOf(sim, WEAPON.bleed), burn: slotOf(sim, WEAPON.burn) };
+  const laidOn = new Set<number>();
+  const length = ticksOf(settingNumber('run_checkpoint_s'));
+  while (state.clock.tick < length && state.run.end === null && state.run.overlay === null) {
+    if (state.build.weapons.length > 0) throw new Error('the knight carries a weapon on a ride of ticks alone');
+    state.rider.hp = state.rider.maxHp;
+    for (const e of state.enemies) {
+      if (e.gone || !e.targetable || e.owner !== 'enemies' || e.form !== 'part' || e.parent !== holder.id || laidOn.has(e.id)) continue;
+      for (const dot of DOTS) lay(sim, slots[dot], dot, e);
+      laidOn.add(e.id);
+    }
+    for (const event of sim.step().events) heard.hear(event, (id) => laidOn.has(id));
+  }
+  return heard.both();
+}
+
+/**
+ * A body of the enemies' that is no target when the tick comes due: "A TICK OF A BLEED OR A BURN PAYS ON A
+ * BODY WHEREVER THE PLAN DOES NOT CALL THAT BODY INVULNERABLE, UNHITTABLE OR GONE" (src/sim/enemies/index.ts,
+ * damage: the manager's BUILD-57, point 3), and a blow misses there. A Burrower of the data on the first
+ * level of its own land, in the middle of its dig band of the knight; a Bleed and a Burn are laid on it
+ * whenever it is a target and has none standing. The layings are all counted; of the ticks only those told in
+ * a step the body began and ended as no target. The ride is one checkpoint long, or ends when the body is
+ * gone, at the first hand or at the run's end.
+ */
 export function unseenRides(): TickRide[] {
-  return [];
+  const { sim, of, e } = rideAt(DIGGER, 'regular', half(num(DIGS, 'digFrom_L') + num(DIGS, 'digTo_L')));
+  const state = sim.state;
+  const heard = new Heard('unseen', of);
+  const slots: Record<Dot, Slot> = { bleed: slotOf(sim, WEAPON.bleed), burn: slotOf(sim, WEAPON.burn) };
+  let until = -1;
+  const length = ticksOf(settingNumber('run_checkpoint_s'));
+  while (state.clock.tick < length && state.run.end === null && state.run.overlay === null && !e.gone) {
+    if (state.build.weapons.length > 0) throw new Error('the knight carries a weapon on a ride of ticks alone');
+    state.rider.hp = state.rider.maxHp;
+    if (e.targetable && state.clock.tick >= until) {
+      for (const dot of DOTS) lay(sim, slots[dot], dot, e);
+      until = state.clock.tick + WHOLE_LIFE;
+    }
+    const was = e.targetable;
+    const events = sim.step().events;
+    const unseen = !was && !e.targetable;
+    for (const event of events) heard.hear(event, (id) => id === e.id, (id) => id === e.id && unseen);
+  }
+  return heard.both();
 }
 
 /** The first fight of the data that is no lord's and not its level's last (a last boss's death ends the level). */

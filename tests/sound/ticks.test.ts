@@ -13,7 +13,8 @@
 //
 // THE RULES' SIDE, measured here on the real loop and owed by its senders (the lead's yes of Dec 5, 2026,
 // 10:05 PM MT: "The word enemyHit kind status: YES"): a Bleed and a Burn are ridden through each of the three
-// senders of enemyHit (tests/sound/ticks.ts: a common body, a middle boss, a lord), the knight carrying no
+// senders of enemyHit (tests/sound/ticks.ts: a common body, a part of a body, a body under the soil that is no
+// target, a middle boss, a lord), the knight carrying no
 // weapon, so that every hit of his the events tell is a tick. Each such event either says it is a tick, and
 // is silent, or does not, and sounds as a blow (the fault of l.166, till the senders say it). The senders say
 // it for every tick or for none: once one tick says so, a sender or a status that does not is named
