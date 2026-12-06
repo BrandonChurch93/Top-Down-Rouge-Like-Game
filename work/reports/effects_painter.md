@@ -1,5 +1,41 @@
 # effects_painter: report (newest on top)
 
+## THE LEVEL UP MOMENT AS A CLIP FOR BRANDON: TWO FILMS, A SHEET OF EIGHT FRAMES A WINDOW, MY FAULTS IN MOTION, MY PICK OF ONE THING DRAWN (NO FILE OF THE GAME MOVED)
+
+Written 12:49 AM MT, Dec 6, 2026 (clock read 12:48 AM). Start 2:32 AM MT, Dec 3; 4216 working minutes at the reading. Takes: 35 made, none new; none in this work. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 12:33 AM MT: "FIRST, before Pyre Nova, A CLIP OF THE LEVEL UP MOMENT FOR BRANDON ... the built page as your script draws it, every step of the games clock a frame, from half a second before the level is earned to the hand at rest (about 2.5 s), then a choice taken and the ride going on (about 1 s); once at true speed and once at a quarter speed; the computer window whole at 1280 by 720, and the upright phone whole at 590 by 1278, as two mp4 files (H.264, yuv420p, each under 3 megabytes); the full form only."
+
+WHAT WAS MADE.
+- TWO FILMS, mailed, committed nowhere (no film is committed). MEASURED by ffprobe: `Dusk Knight - Level Up moment clip, computer, true speed then a quarter - main bb9f84f1 - 1280x720.mp4`: h264, yuv420p, 60 a second, 1110 frames, 2,793,025 B, sha256 00278f0511b8fee4dcc7228914545ad1712d97532e53de146961b453ca75670d. `Dusk Knight - Level Up moment clip, upright phone, true speed then a quarter - main bb9f84f1 - 590x1278.mp4`: h264, yuv420p, 60 a second, 1110 frames, 2,847,124 B, sha256 befcbc1695bb9db8c850d6447c89a4cb84af135763ca799d4e5d2e57c812e0b2.
+- A clip is 210 frames, a frame a step of the game's clock (`sim_step_hz`, 60): 31 steps of the ride (half a second and the step before the level), 120 of the entrance and the hand at rest, 24 of the choice (`level_up_choice_s`), 35 of the ride going on; then the same 210 at a quarter of the speed, each frame four times; half a second of the last frame after each.
+- THE GROUND: main bb9f84f1 (the lead, 11:56 PM: "The stills on bb9f84f1 are good for a look"), the ride of la1-1 at the closer view, seed 20261202. Computer: the level earned after step 7732 (the dark ground of my sheets). Upright phone: after step 3674 (the pale ground). A PICK of mine: one ground a window, so that both are seen moving.
+- THE CAPTION on every frame says the stand-ins: the three cards, their pips, the four tools, the pill; the words are the script's, in the game's typeface; no icon flies to its slot.
+- THE KIT BUILDER'S HEADING: not used. READ on origin/agent/world-kit (fec3f479): his heading is an element of a layout (`assets-src/ui-kit/proof_levelup_forms.py`, `heading word`, style `title`, with a soft plate), drawn by the layout page, not a picture to lay on a still; not a quarter hour's work. Mine stands in the clip.
+- THE SHEET: `assets-src/fx-levelup/proof/Dusk Knight - Level Up clip eight frames a window and the pick drawn - main bb9f84f1 - 2646x2624.jpg` (2,532,229 B; a JPEG because the frames are photographs of the field and a PNG passed the cap), by `clip_sheet.py`; numbers in `proof/level-up-clip-measures.json`.
+
+FOUND ON THE WAY (READ on the stills' facts, main bb9f84f1): on the step the level is earned the built page draws TODAY'S Level Up screen and the game's clock stands for 20 steps of this ride (the ride's own choice comes after `card_input_delay_s`); that still is left out of the clip, and the moment is laid on the still of the step before, one step of the field earlier.
+
+MEASURED by the scripts.
+- Every pair of frames the sheet sets side by side differs; the least of the pick's pairs: 38,286 px.
+- How much the picture changes from one frame to the next (mean of 255): a step of the ride 15.583 computer, 14.801 phone; the first frame of the entrance 5.128 and 5.145; the first frame of the ride going on 19.375 and 17.138. At rest (0.9 s to the choice, 67 frames a window) no pixel changes by more than 8 of 255 from one frame to the next.
+- Sparks alive at most 40 and 40 (`level_up_sparks_most` 40).
+- The words' place read back from the drawn frames (computer, 1920x1080): as the clip draws them the ink's middle moves 40.5 px in all, 5.5 px at most in one step; with my pick 98.5 px, 19.0 px in the step before the strike (step 19); at rest the two forms stand on one row, 0.0 px apart (0 wanted).
+
+MY FAULTS IN MOTION (the whole list is on the sheet and in `assets-src/fx-levelup/faults/clip.txt`). STATED: I cannot play a film; every frame was laid out in order and looked at and each frame's change measured; no eye has seen it run.
+1. Motion that floats: the words do not drop; they grow and fade in almost on their line; no frame is a contact.
+2. One thing reads as another: the first five steps only darken the picture; it says "the lights go down", as a pause, before it says "reward".
+3. Flicker or pop: on the first frame after the choice the strip jumps at once (the figure, the health, the bar from full to empty, a relic into its slot). The roll and the flight are not mine and not drawn.
+4. One thing reads as another: a stroke caught on the level's step hangs frozen behind the cards (the phone's clip, the knight's white swing).
+5. Empty or unfinished: the cards are blank plates; the chosen plate's rim brightens for 11 steps and nothing leaves it.
+6. Empty or unfinished: the hand at rest is a still picture but for the newest pip's slow breath.
+7. Visible seam: the words come in over the fading clock on the computer (ruled the strip's owner's).
+8. Picture and sound: no sound; not judged.
+
+MY PICK OF ONE THING, DRAWN on the sheet: THE WORDS FALL AND ARE STRUCK. From above the window's top edge, faster and faster, stopped on their line at the step the sparks burst (step 19, 0.32 s); they sink 7 percent of their size and come back; the rays open from the strike; the dark plate stands first. No light added. The addendum's three sizes and two times stand; what moves is the easing and the path (the apps builder's; `peak_share` in my script is a stand-in for his). NOT picked because it would be a second pulse of light: a gold bloom under the knight on the level's step.
+
+NOT DONE: no eye has seen the films run; the iPad and the sideways phone; the calm forms in motion (the full form only was asked); the stills are of main bb9f84f1, to be made again on T50's main when it lands. The whole run and the ONE sha stay owed on T50's main (760c98c3 is not a hand-in). Then the four weapons, Pyre Nova first.
+
 ## Q7 T51: THE PENNANT'S CLOTH HALF WAY TO GOLD, BUILT (PUSHED; THE WHOLE RUN OWED ON T50'S MAIN); THE PALE BARS OF THE FLOORS' FORTY-SIXTH SHEET; PYRE NOVA AND RIME GLAIVE
 
 Written 12:30 AM MT, Dec 6, 2026 (clock read 12:28 AM). Start 2:32 AM MT, Dec 3; 4196 working minutes at the reading. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
