@@ -17,9 +17,9 @@ import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import { stepHz } from '../../../sim/contract/ticks';
-import { FLAG, install, lookFor, packOf } from '../../index';
+import { FLAG, install, lookFor, packOf, register } from '../../index';
 import type { WorldDoor } from '../../index';
-import { CAPE, FLASH_LINE, FROST, SAFETY_RING, installRider, lanceAt, riderPlan } from '../index';
+import { CAPE, FLASH_LINE, FROST, SAFETY_RING, installRider, lanceAt, poseAt, riderPlan } from '../index';
 import type { Look, Proof } from '../index';
 import type { WorldItem } from '../../../contracts/world';
 import { settingNumber } from '../../../data/index';
@@ -74,7 +74,7 @@ scene.setReduceMotion(reduceScene);
  * the game's world stands still in the death moment.
  * ?flashing=reduced|off: the setting, on a tree whose scene raises `flash` under every value (Proof).
  */
-const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null, gallop: false, halt: false, facing: null as 1 | -1 | null };
+const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null, gallop: false, halt: false, facing: null as 1 | -1 | null, way: null as number | null, bladeAt: null as { x: number; y: number } | null };
 /** The rider's own item as the painter was last given it, and the sink's tick then: what `show` asks the lance's point with. */
 let given: { item: WorldItem; now: number } | null = null;
 const flashingAsked = new URLSearchParams(window.location.search).get('flashing');
@@ -305,6 +305,17 @@ const riderLevel = {
     door = install(base);
     const ready = await door.ready;
     const stood = await door.enter(level);
+    // THE BLADE ON THE GROUND BY THE PAGE'S HAND (a sheet's pose, `way` below): the scene's item of the way he rides (kind
+    // `warning`, look `facing`: src/scenes/level/kinds.ts, FACING_MARK_LOOK) is handed to its own painter (the marks
+    // painter's) at the place and with the angle the page says. Nothing is drawn here; in a tree with no such painter
+    // the kind's own answers for the look and nothing is wrapped.
+    const blade = lookFor('warning', 'facing', '');
+    if (blade !== null && blade !== lookFor('warning', '', '')) {
+      register('warning', 'facing', '', (it, sink) => {
+        const at = moment.bladeAt ?? moment.at;
+        blade(moment.way === null ? it : { ...it, x: at === null ? it.x : at.x, y: at === null ? it.y : at.y, angle: moment.way }, sink);
+      });
+    }
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], rider: lookFor('rider', '', '') !== null, named };
   },
   /**
@@ -400,6 +411,15 @@ const riderLevel = {
     moment.halt = how === 'halt';
     moment.facing = facing;
   },
+  /**
+   * A sheet's pose by the page's hand: the blade on the ground laid along `angle` (radians on the state's ground, y down
+   * the screen; null: what the scene says) at a place said from the rider's own in L (none said: where his picture is).
+   */
+  way(angle: number | null, dx?: number, dy?: number): void {
+    const r = need().state.rider.pos;
+    moment.way = angle;
+    moment.bladeAt = angle === null || dx === undefined || dy === undefined ? null : { x: r.x + dx, y: r.y + dy };
+  },
   /** His picture alone laid `widths` widths of the view off to the side: no part of him on the picture, the field as it is. */
   away(widths: number): void {
     const sim = need();
@@ -429,7 +449,7 @@ const riderLevel = {
     return { x: r.x, y: r.y };
   },
   /** One picture on the canvas; what the scene's view counted for it, and where the rider stands on it in pixels (where he is placed, if he is). */
-  show(alpha: number): { parts: number; pictures: number; standIns: string[]; rider: { x: number; y: number; pxPerL: number }; lance: { x: number; y: number; side: number; key: string } | null } {
+  show(alpha: number): { parts: number; pictures: number; standIns: string[]; rider: { x: number; y: number; pxPerL: number }; lance: { x: number; y: number; side: number; key: string } | null; pose: { state: string; mane: string; tail: string; cape: string; tailRot: number; capeRot: number } | null } {
     const sim = need();
     scene.setDiagnostic('none');
     scene.draw(sim.state, alpha);
@@ -441,7 +461,10 @@ const riderLevel = {
     // the lance's point as the painter's reader says it for the item and the tick this picture was drawn with, in pixels of the picture
     const point = given === null ? null : lanceAt(given.item, given.now, moment.fall ?? undefined);
     const lance = point === null ? null : { x: width / 2 + (point.x - v.x) * pxPerL, y: height / 2 + (point.y - v.y) * pxPerL, side: point.side, key: point.key };
-    return { parts: counts.parts, pictures: counts.pictures, standIns: scene.standIns().map((s) => s.id).sort(), rider: { x: width / 2 + ((moment.at ?? sim.state.rider.pos).x - v.x) * pxPerL, y: height / 2 + ((moment.at ?? sim.state.rider.pos).y - v.y) * pxPerL, pxPerL }, lance };
+    // the keys the painter laid for that item and tick (a sheet's script lays the same keys beside the game's own picture)
+    const q = given === null ? null : poseAt(given.item, given.now, undefined, undefined, moment.fall ?? undefined);
+    const pose = q === null ? null : { state: q.state, mane: q.mane, tail: q.tail, cape: q.cape, tailRot: q.tailRot, capeRot: q.capeRot };
+    return { parts: counts.parts, pictures: counts.pictures, standIns: scene.standIns().map((s) => s.id).sort(), rider: { x: width / 2 + ((moment.at ?? sim.state.rider.pos).x - v.x) * pxPerL, y: height / 2 + ((moment.at ?? sim.state.rider.pos).y - v.y) * pxPerL, pxPerL }, lance, pose };
   },
   /** Who stands within `reach` L of the rider by the rules, nearest first: so a shape beside him on a picture can be named. */
   near(reach: number): { tick: number; foes: { id: number; body: string; dx: number; dy: number; hp: number }[] } {

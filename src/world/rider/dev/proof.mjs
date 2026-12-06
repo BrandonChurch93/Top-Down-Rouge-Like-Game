@@ -51,6 +51,8 @@
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
 //     --floor ... --place ... --gallop          each piece once more with his item made to say the whole riding speed by the page's hand (gallop-<i>.png)
+//     --floor ... --place ... --ways            each piece six times more, at the gallop by the page's hand, riding up, down and the four aslant, with the
+//                                               blade on the ground along the way, and the blade alone (level.ts, `pose`, `way`); for assets-src/rider/lance-sheet.py
 //     --floor ... --place ... --sides           each piece twice more, at the gallop by the page's hand, looking right and looking left (level.ts, `pose`):
 //                                               right-<i>.png, left-<i>.png: HIS TWO PAINTED SIDES on one piece of the floor
 //     --zoom <row>                              with any of the others: MY OWN RIDE WHOSE FIELD STARTS AT THAT ZOOM (a row of the setting
@@ -105,6 +107,8 @@ const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
 // --gold "name=key:value,...;...": the looks of a sheet of the gold after a rise (level.ts, `gold`), by name
+// --ways: the six ways of the sheet of the lance that turns, by the steering's sides (the field's y grows down the screen)
+const WAYS = [['up', 0, -1], ['up-right', 1, -1], ['down-right', 1, 1], ['down', 0, 1], ['down-left', -1, 1], ['up-left', -1, -1]];
 const gilts = typeof a.gold !== 'string' ? [] : a.gold.split(';').map((one) => {
   const [name, pairs] = one.split('=');
   const how = { look: {} };
@@ -528,6 +532,22 @@ try {
               (fact[word] ??= []).push(await shot(`${word}-${i}`));
             }
             await page.evaluate(() => window.riderLevel.pose(null, null));
+          }
+          // --ways: the same piece at the gallop riding up, down and the four aslant by the page's hand (level.ts, `pose`,
+          // `way`): his picture on the side the way has (up and down: looking right) with the blade on the ground along the
+          // way (way-<word>-<i>), then the blade alone, his picture laid off the view (blade-<word>-<i>)
+          if (a.ways) {
+            for (const [word, sx, sy] of WAYS) {
+              const facing = sx < 0 ? -1 : 1, angle = Math.atan2(sy, sx);
+              await page.evaluate(([f, w, x, y]) => { window.riderLevel.pose('gallop', f); window.riderLevel.way(w, x, y); }, [facing, angle, dx, dy]);
+              const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, lance: counts.lance, pose: counts.pose, url: window.riderLevel.png(0) }; });
+              writeFileSync(at(`${dir}/way-${word}-${i}.png`), pngBytes(got.url));
+              ((fact.ways ??= [])[i] ??= {})[word] = { facing, angle, rider: got.rider, lance: got.lance, pose: got.pose };
+              await page.evaluate(() => window.riderLevel.away(3));
+              await shot(`blade-${word}-${i}`);
+              await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx, dy]);
+            }
+            await page.evaluate(() => { window.riderLevel.pose(null, null); window.riderLevel.way(null); });
           }
         }
         await page.evaluate(() => window.riderLevel.place(null, 0));
