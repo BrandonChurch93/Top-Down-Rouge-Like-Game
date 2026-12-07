@@ -31,7 +31,7 @@
 // first). No picture is read. The sizes of the paint are the data's by name; the marks' own are the test's.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { paintNumbers, widths } from '../../../src/world/marks/index';
+import { paintNumbers } from '../../../src/world/marks/index';
 import * as painter from '../../../src/world/marks/paint';
 import * as numbers from '../../../src/world/marks/numbers';
 import { count, item, recorder, type Part } from './raster';
@@ -47,7 +47,6 @@ const OFF_X = 0.0031;
 const OFF_Y = 0.0077;
 
 const n = paintNumbers();
-const w = widths(n, POINT_L, true, 0);
 
 type Look = 'shell' | 'cold' | 'dark';
 const LOOKS: readonly Look[] = ['shell', 'cold', 'dark'];
@@ -93,6 +92,19 @@ function hand(it: WorldItem, look: Look, now = 0): Part[] {
 const of = (parts: readonly Part[], ...colours: number[]): Part[] => parts.filter((p) => colours.includes(p.colour));
 /** The colours of a mark's lines: its dark edge, its pale edge, and the thin line of a hole's sides. */
 const LINES = [n.edge, n.palette.bright, numbers.STRIP.line];
+/**
+ * THE OUTLINE of a mark, by no code of the spent look: the parts in the lines' colours that the mark lays
+ * alike in its strike, in its tell's first frame and at its tell's middle. A front (a band's head, a cone's
+ * crescent) wears the same colours but stands elsewhere at each of the three, and a strike's fill wears none
+ * of them. (Mended after the red, said in the report: the first writing took every part of the strike in
+ * these colours for the outline, and a cone's strike lays its crescent in them.)
+ */
+function outlineOf(name: string, more: Partial<WorldItem> = {}): Part[] {
+  const same = (a: Part, b: Part): boolean => JSON.stringify(a) === JSON.stringify(b);
+  const first = game(tell(name, 0, more));
+  const middle = game(tell(name, 0.5, more));
+  return of(game(live(name, more)), ...LINES).filter((p) => first.some((q) => same(p, q)) && middle.some((q) => same(p, q)));
+}
 /** A part with no strength: what the test compares where two looks differ in strength alone. */
 const bare = (p: Part): Omit<Part, 'alpha'> => { const { alpha: _a, ...rest } = p; return rest; };
 
@@ -119,7 +131,7 @@ describe('the look of a spent strike (WorldItem.seen; numbers.ts, SPENT; paint.t
       const struck = game(live(name));
       const got = hand(spent(live(name)), 'shell');
       expect(of(got, n.palette.fill, n.palette.core), `${name}: wash or fill`).toEqual([]);
-      expect(got, name).toEqual(of(struck, ...LINES));
+      expect(got, name).toEqual(outlineOf(name));
       expect(of(got, n.edge).length, `${name}: its dark edge`).toBeGreaterThan(0);
       expect(of(got, n.palette.bright).length, `${name}: its pale edge`).toBeGreaterThan(0);
       // Where the strike lays its wash and no line, the shell lays nothing.
@@ -143,7 +155,7 @@ describe('the look of a spent strike (WorldItem.seen; numbers.ts, SPENT; paint.t
       const struck = game(live(name));
       const got = hand(spent(live(name)), 'cold');
       expect(of(got, n.palette.core), `${name}: fill`).toEqual([]);
-      expect(of(got, ...LINES), `${name}: lines`).toEqual(of(struck, ...LINES));
+      expect(of(got, ...LINES), `${name}: lines`).toEqual(outlineOf(name));
       const wash = of(got, n.palette.fill);
       expect(wash.length, `${name}: wash`).toBeGreaterThan(0);
       expect(wash.map(bare), `${name}: the wash's parts`).toEqual(of(struck, n.palette.fill).map(bare));
@@ -157,8 +169,29 @@ describe('the look of a spent strike (WorldItem.seen; numbers.ts, SPENT; paint.t
       const struck = game(live(name));
       const got = hand(spent(live(name)), 'dark');
       expect(of(got, n.palette.bright, n.palette.core), `${name}: pale or fill`).toEqual([]);
-      expect(of(got, n.edge), `${name}: dark edge`).toEqual(of(struck, n.edge));
-      expect(of(got, n.palette.fill).map(bare), `${name}: wash`).toEqual(of(struck, n.palette.fill).map(bare));
+      expect(of(got, n.edge), `${name}: dark edge`).toEqual(of(outlineOf(name), n.edge));
+      // The wash at the tell's first strength, once wherever the strike lays its own; and where the strike's
+      // pale edge lies the floor is not left bare: the wash or the dark edge lies there. (Mended after the
+      // red, said in the report: the first writing asked the strike's wash part for part, which ends under
+      // the pale edge and left a bare line of floor inside the dark edge on the sheet.)
+      const wash = of(got, n.palette.fill);
+      for (const p of wash) expect(p.alpha, `${name}: the wash's strength`).toBeCloseTo(n.washFrom, 12);
+      const theirs = of(struck, n.palette.fill);
+      const pale = of(outlineOf(name), n.palette.bright);
+      let asked = 0;
+      const size = MARKS[name]!.size + Math.hypot(MARKS[name]!.x2 - MARKS[name]!.x || 0, MARKS[name]!.y2 - MARKS[name]!.y || 0);
+      for (let x = AT.x - size + OFF_X; x < AT.x + size * 2; x += STEP) {
+        for (let y = AT.y - size + OFF_Y; y < AT.y + size * 2; y += STEP) {
+          if (count(theirs, x, y) > 0) {
+            asked++;
+            expect(count(wash, x, y), `${name}: the wash at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(1);
+          } else if (count(pale, x, y) > 0) {
+            asked++;
+            expect(count(got, x, y), `${name}: bare floor inside the dark edge at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBeGreaterThan(0);
+          }
+        }
+      }
+      expect(asked, `${name}: places asked`).toBeGreaterThan(20);
       expect(hand(spent(live(name, { line: true })), 'dark'), `${name}: its line`).toEqual([]);
     }
   });

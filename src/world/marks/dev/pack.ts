@@ -36,6 +36,7 @@ import type { LaneWhich } from './lane-lay';
 import { sweepsHanded, sweepsOver } from './sweep-hand';
 import { boltsHanded, boltsOver } from './bolt-hand';
 import { BOLT_PLACES } from './bolt-lay';
+import { spentHanded, spentOver } from './spent-hand';
 import { backOf, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 import { teethHanded, teethOver } from './teeth-hand';
@@ -100,6 +101,9 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   boltsOver(asked.lay === 'bolt' && asked.word !== false ? at.slice(0, BOLT_PLACES).flatMap((p) => [p.x, p.y]) : null, asked.lay === 'bolt' && asked.told === true ? { boltTold: boltShare, boltOver: asked.over ?? 0 } : null);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
+  // A spent strike by hand (dev/spent-hand.ts): asked with `spentLook`, of a strike alone; put after every
+  // other hand, so that it stands on the marks' line. Of a swept cone handed with its part: the whole fan.
+  spentOver(asked.marks === 'live' && asked.spentLook ? asked.spentLook : null, swept && asked.part === true ? { full: swept.full, turn: swept.turn } : null);
   // `still`: the picture held still (dev/cut.ts, MARKS 60): the player's Screen shake handed as none; a dev
   // page's own setting, the game's is the player's (game-plan/GAME-PLAN-settings.md l.35).
   (scene as { setScreenShake?: (pct: number | null) => void }).setScreenShake?.(asked.still === true ? STILL : null);
@@ -186,6 +190,8 @@ const packDev = {
   /** How many cones the page handed the painter with the word of the sweep since it began (dev/sweep-hand.ts). */
   sweepsHanded,
   boltsHanded,
+  /** How many marks the page handed the painter as spent since it began (dev/spent-hand.ts). */
+  spentHanded,
   /** Of the lay `bolt` (dev/bolt-lay.ts): half the bolt's breadth and how far a mark is painted beyond its card, in L: the stills' script finds the shares at which the one fill's head turns at a joint. */
   boltFacts(): { half: number; outset: number } {
     return { half: kitCardNumber('M1', 'Tell', 'wide_L') / 2, outset: settingNumber('mark_paint_outset_L') };

@@ -118,6 +118,13 @@ export interface Asked {
   told?: boolean;
   over?: number;
   /**
+   * Of every lay with a danger mark in its strike (`marks` 'live'), read by the page and not the state
+   * (dev/spent-hand.ts): the page hands each such mark, and its pale line, to the painter as a SPENT strike
+   * (the contract's WorldItem.seen, 'spent') in this look by its name (numbers.ts, SPENT.looks). Left out:
+   * the strike as the game draws it. Of the lay `sweep` with `part`: the whole fan as locked is handed.
+   */
+  spentLook?: 'shell' | 'cold' | 'dark';
+  /**
    * Of the lay `lane` alone: the look of the chevrons the page hands each lane in its tell (dev/chevron-hand.ts,
    * chevronWordOf: `two`, `two.open`, `two.filled`, `train`, `train.open`, `train.filled`, `train.threes`,
    * `train.lead`). Left

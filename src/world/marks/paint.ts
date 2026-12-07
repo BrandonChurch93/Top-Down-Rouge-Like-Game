@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, BOLT_ONE, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, BOLT_ONE, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers, type SpentLook } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -284,6 +284,36 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
   stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+/**
+ * A SPENT STRIKE (numbers.ts, SPENT; src/contracts/world.ts, WorldItem.seen): the mark of a hazard that is
+ * seen and hurts no more. The mark's own card, whole and still: its two edge lines as `paintDanger` lays
+ * them, with no accent; under `cold` and `dark` the wash at the tell's first strength, laid as the mark's
+ * wash is; under `dark` no pale edge, and the wash reaches under the dark edge in its place. No front, no fill, no fuse, no shadow, no notch: nothing in it hurts
+ * now, and nothing in it moves.
+ */
+export function paintSpent(card: Card, sink: WorldSink, look: SpentLook): void {
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
+  if (look !== 'shell') {
+    // What is translucent ends under the middle of the line laid over it at full strength: the pale edge,
+    // or, where none is laid (`dark`), the dark edge, so that no bare floor shows between the two.
+    const under = look === 'dark' ? n.outsetL - w.dark / 2 : n.outsetL - w.dark - w.pale / 2;
+    fill(washLayer(sink, n.palette.fill, n.washFrom), card, under, cutBands(sink, card, under, n.palette.fill, n.washFrom, true));
+  }
+  stroke(layer(sink, n.edge, 1), card, n.outsetL, w.dark);
+  if (look !== 'dark') stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+/**
+ * The look an item is painted spent in, or null where it is painted as ever: its word is the contract's
+ * (any other is no word) and either a look is asked by hand (`byHand`: the tests and the dev page) or the
+ * lever is on (numbers.ts, SPENT.inGame; then the kept look).
+ */
+function spentLook(it: WorldItem, byHand: SpentLook | null): SpentLook | null {
+  if (it.seen !== SPENT.word) return null;
+  return byHand ?? (SPENT.inGame ? SPENT.look : null);
 }
 
 /** The fuse marks of a tell: how many the card counts, and how many of them are left to burn (0 to `count`, a share of one among them). */
@@ -1160,7 +1190,7 @@ const NO_CUT: Cutter[] = [];
  * walls as the mark is. The line lies inside the hole, flush with the side: the danger's paint ends where
  * the line begins.
  */
-function dangerOf(it: WorldItem, sink: WorldSink): void {
+function dangerOf(it: WorldItem, sink: WorldSink, byHand: SpentLook | null = null): void {
   const card = printed(it, cardFor(it));
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
@@ -1176,8 +1206,11 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const about = cast ? middleOf(cast.discs) : null;
   // A piece of a bent bolt that says the thing's share wears the thing's, in its wash and in its fill (boltOf).
   const bolt = patch ? null : boltOf(it, card, n, w);
+  // A spent strike (numbers.ts, SPENT): the mark's outline, still. A patch stays and is never spent.
+  const spent = patch ? null : spentLook(it, byHand);
   const paint = (into: WorldSink): void => {
-    if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
+    if (spent) paintSpent(card, into, spent);
+    else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
     else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), bolt);
   };
   // A piece of a bent bolt lays its share of the one line alone (bolt-one.ts).
@@ -1215,7 +1248,9 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
  * whole for it, in the one test of tests/world/marks/line.test.ts that names it.
  * A throw of the sink's word is caught by the row's guard (index.ts), which lays nothing for a line.
  */
-function lineOf(it: WorldItem, sink: WorldSink): void {
+function lineOf(it: WorldItem, sink: WorldSink, byHand: SpentLook | null = null): void {
+  // A spent strike in the look that wears no pale edge (numbers.ts, SPENT, `dark`) wears none above the bodies; a patch is never spent.
+  if (spentLook(it, byHand) === 'dark' && !patchWord(it.mark)) return;
   let box: Cutter | null = null;
   if (it.maker !== undefined) {
     if (!sink.laidBox) return;
@@ -1259,6 +1294,19 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
     return;
   }
   dangerOf(it, sink);
+}
+
+/**
+ * A danger mark by hand in a look of a spent strike (numbers.ts, SPENT), the mark or its line: for the tests
+ * and the dev page, while `SPENT.inGame` is false. An item that does not say the contract's word is painted
+ * as `hazard` paints it. Nothing of the game calls it.
+ */
+export function spentByHand(it: WorldItem, sink: WorldSink, look: SpentLook): void {
+  if (it.line) {
+    lineOf(it, sink, look);
+    return;
+  }
+  dangerOf(it, sink, look);
 }
 
 /**
