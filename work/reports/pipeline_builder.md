@@ -2,6 +2,29 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 12:59 AM MT: main 82bb6099 (T55 landed) merged under; the typed and unbuilt settings read against the owed list (code 28a1a790, merge 1787e646; no data moved)
+
+**The landing.** The lead's notice of 12:53 AM: T55 is origin main 82bb60995024b81c7349015be89c2c66b506280a. Disk said to him before the fetch (3,704 MB free, under 4 GB). Fetched by its full sha, nothing beside it. The merge failed once with lazy fetching off ("could not fetch c49ed781 from promisor remote") and was run again with it on, nothing beside it: merge 1787e646ae24e164e2a7a9b162bb3c00ce394eb6, one path changed (work/PICKS.md, main's own; nothing of it is mine). No new file of kit/addenda (48 files, the last 047; 046 and 047 are the lead's own heads, merged earlier by his order). After the merge, MEASURED: `npm run data` 0, 0 settings differ, the data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, the tree clean after it; the three lists of unread things say 139, 24 and 128 hand readings stand, 0 do not.
+
+**My pick of the 12:48 AM mail ("Your pick for NEXT stands", the lead, 12:53 AM): the seven rows of pipeline/settings-unread.read.tsv of the kinds typed (1) and unbuilt (6), read against work/OWED.md rev 164 (11:43 PM Dec 6, read by the API from agent/phase2-map).**
+
+| Setting | Kind | Row of the owed list | First ten minutes |
+|---|---|---|---|
+| `hud_status_chip_pt` | unbuilt | O1771 | yes (the HUD) |
+| `HitFlash_rgb` | unbuilt | O1891 (and O1685, O1889, O1890) | yes (the first hit) |
+| `steel_blood_fade_s` | typed | none in rev 164; sent to the mapper 12:29 AM; the lead gave it to the scene builder 12:31 AM | yes (the first Steel death) |
+| `chest_show_ground_black` | unbuilt | none in rev 164; sent 12:29 AM; the lead gave it to the apps builder | no chest in 600 s on seeds 1 to 3 (the bed's kiter, no player) |
+| `mark_preview_dash_L`, `mark_preview_gap_L` | unbuilt | none; ONE row sent 12:49 AM | no: a preview is laid by a boss and a lord alone (src/sim/boss/skylord.ts l.1091, src/sim/boss/lords/archon.ts l.433) |
+| `tier_first_beat_s` | unbuilt | none; ONE row sent 12:49 AM, its measure sent after | no: level 6 of a land |
+
+Seven settings = 2 with a row in rev 164 + 2 sent at 12:29 AM + 3 (two rows) sent at 12:49 AM. Owners are the lead's to name.
+
+**`tier_first_beat_s`, MEASURED in play by a scratch ride that is NOT committed** (level 6 of land 1, a knight who stands and is kept alive, the real modules, 240 s, seeds 1 and 2, the same on both): a regular first shows at 1 s (Swarmer), 60 s (Pack Flanker), 140 s (Plunderer, the level's new regular by game-plan/ENEMIES-behaviours.md l.707), 180 s (Skirmisher), 240 s (Sapper). The rules call the whole level tougher from its first tick, by the level's number alone (src/sim/enemies/reads.ts l.67 to l.69), and the scene gives a regular its further picture by the same rule (src/scenes/level/model.ts l.2813). The plan (game-plan/ENEMIES-behaviours.md l.717): "Introduce the new regular on its own and keep its introductory form plain. From minute 3, show the tougher version of one previously learned role at a time. `tier_first_beat_s` 18 s prevents two recolours from being introduced together." So two learned roles stand on a tougher level before minute 3, and the new regular rests by its tougher value from its first showing (src/sim/enemies/plunderer.ts l.47). NOT measured: the picture each wore on a screen; any level but this one; a knight who steers. No test is committed: a red test in another owner's area is his to write, red first.
+
+**MEASURED on the merge's own tree (1787e646), alone, 12:56:07 to 12:57:23 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; my list (tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts) 99 files, 479 passed, 0 failed, 0 skipped. Pipeline tests 288 of 288 on 28a1a790's tree (the merge changed work/PICKS.md alone). The whole `npm test` not run, by the order.
+
+**PICKS:** none. **NOT DONE:** nothing seen on a screen; the 16 stored rides NOT PLAYED on my tree (the lead's join records them once); the `unbuilt` row of `HitFlash_rgb` stands until the painters' wiring is under my piece; addendum 022's row (ruled no).
+
 ## Dec 7, 2026, 12:48 AM MT: every "not measured" of the three hand-reading lists, measured or said why not (code 220e561e over 65c95cf9; no data moved)
 
 My own next pick of the 12:40 AM mail, built on with no word against it: "every note of my three hand-reading lists that says 'not measured' or 'not read', each measured or said why it cannot be; a test where one holds; no mover." The data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; src/data/MANIFEST.json is not moved.
