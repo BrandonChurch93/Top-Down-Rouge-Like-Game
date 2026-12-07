@@ -3,6 +3,15 @@
 // a foe takes at most one side cut in one attack, the first that reaches it (LR82). Evolved (Crimson Oath):
 // a third cut, a full circle, a hit of its own. Every cut that lands adds Bleed. Area scales the radius, not
 // the arc; a crit rolls for each cut on each foe.
+//
+// THE STEP THE FACING IS READ ON (the lead's ruling of Dec 7, 2026, 12:28 AM MT, a rule of the game by the
+// lead; the plan, BALANCE-weapons.md l.120 and l.124, names no step): "Each side cut reads the facing ONCE, on
+// the first step of its own wind-up, and holds it to the cuts end; the centre follows the knight every step;
+// cut 1s wind-up starts at the attacks start, a later cuts on the step after the cut before ends. The evolved
+// circle: untouched." Why: one cut is one arc a player can read; read on every step, a turn inside the hit span
+// threw the whole arc to his other side and hit there unseen. The facings held are the slot's own word `faced`
+// (one angle a side cut, in the order of the cuts, emptied at each attack's start): it is part of the state,
+// so of its hash. Held by tests/sim/weapons/facing_step.test.ts.
 import { proseNumber } from '../../data/index';
 import type { AnyShape, Json } from '../contract/index';
 import { addBleed, animScale, cycle, DEG, facingAngle, foes, hit, inSector, inWindow, LEFT, num, ownList, ownNumber, periodS, row, rowFlag, show, strikeProps, TURN } from './frame';
@@ -34,6 +43,7 @@ function tick(f: Fire): void {
   if (cycle(f, cooldown)) {
     f.own['side'] = [];
     f.own['circle'] = [];
+    f.own['faced'] = [];
   }
   const startAt = ownNumber(f.own, 'startAt', -1);
   if (startAt < 0) return;
@@ -41,13 +51,13 @@ function tick(f: Fire): void {
   const endS = circle ? proseNumber('w_greatsword_cut3_end_s') : num('w_greatsword_anim_s');
   const scale = animScale(periodS(f, cooldown), endS);
   const at = f.state.rider.pos;
-  const facing = facingAngle(f.state);
   const radius = radial(f, row(f, 'radius_L'));
   const arc = row(f, 'arc_deg') * DEG;
   const over = (num('w_greatsword_overlap_deg') * DEG) / 2;
   const damage = row(f, 'damage');
   const side = ownList<number>(f.own, 'side');
   const round = ownList<number>(f.own, 'circle');
+  const faced = ownList<number>(f.own, 'faced');
   const cuts = sideCuts + (circle ? 1 : 0);
   // The tick the wind-up of a cut begins: the attack's start for the first, the end of the cut before for the rest.
   let waitsFrom = startAt;
@@ -56,9 +66,18 @@ function tick(f: Fire): void {
     const hitFrom = startAt + f.ctx.ticks(from * scale);
     const tellFrom = waitsFrom;
     waitsFrom = startAt + f.ctx.ticks(to * scale);
+    const isCircle = i >= sideCuts;
+    // A side cut's facing: read once, on the first step of its own wind-up (the tick its tell begins), and
+    // kept (`faced[i]`). A wind-up begins no later than its own hit span (were the data's times ever to lay a
+    // cut over the one before it).
+    if (!isCircle && faced.length === i && f.now >= Math.min(tellFrom, hitFrom)) faced.push(facingAngle(f.state));
     const told = f.now >= tellFrom && f.now < hitFrom;
     if (!told && !inWindow(f, startAt, from * scale, to * scale)) continue;
-    const isCircle = i >= sideCuts;
+    // The circle reads the facing on every step, as it did (the ruling: untouched). A side cut in its wind-up
+    // or its hit span has its facing kept: on this step at the latest, by the line above, whatever steps were
+    // not fired. So the tell of a side cut lies on the aim the cut will keep; only its centre goes with him.
+    const facing = isCircle ? facingAngle(f.state) : faced[i];
+    if (facing === undefined) throw new Error(`the Greatsword's cut ${i + 1} hits with no facing kept from its wind-up`);
     // Cut 1 is the left side, cut 2 the right, and so on by turns (l.124). A side cut reaches from half the
     // overlap past the facing to (arc - half the overlap) on its own side: the plan's angles, positive to
     // the knight's left (l.120), turned into the state's by LEFT. `grows` is true for the cut whose own side
@@ -96,6 +115,7 @@ function tick(f: Fire): void {
   }
   f.own['side'] = side as Json;
   f.own['circle'] = round as Json;
+  f.own['faced'] = faced as Json;
 }
 
 export const greatsword: WeaponDef = {
