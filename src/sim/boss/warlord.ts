@@ -1459,6 +1459,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
             topple(state, ctx, fight, fall.openS);
             // T51: it lies from this tick, the hit's own (Enemy.stand).
             sayStand(state, ctx, fight, own, body, part, lieOf(spec));
+            // And it is no target from this tick, the hit's own (the lead's row of Dec 7, 2026, 10:10 AM MT:
+            // the weapons fire after the role's step, so a standard at no health was named a target until
+            // the role's next step). What follows writes the same word every tick it lies (below, `up`).
+            part.targetable = false;
           }
         } else {
           part.hp = own.standardHp;
