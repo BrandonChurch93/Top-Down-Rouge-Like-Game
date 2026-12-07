@@ -13,9 +13,9 @@
 // No number is typed: the ride's length is a length of the plan, every count is of what the ride met.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { buildModules, harmlessAt, pausedAt, sentTo, ticksOf } from '../../../src/sim/index';
+import { STEER_GRID, buildModules, harmlessAt, pausedAt, sentTo, ticksOf } from '../../../src/sim/index';
 import type { Enemy, InputBody, Modules, State } from '../../../src/sim/index';
-import { BED_SEEDS, COMPASS, bedRun } from './bed';
+import { BED_SEEDS, BODY_L, bedRun } from './bed';
 import type { BedRun } from './bed';
 import { rideLimit } from './limits';
 
@@ -24,11 +24,11 @@ rideLimit();
 const KEYS = ['goTo', 'harmlessUntil', 'pausedUntil'] as const;
 /** The ride's length in calls: the time between two checkpoints of live play, so the ride holds one at least beside its start's. */
 const CALLS = ticksOf(settingNumber('run_checkpoint_s'));
-/** His steer: the first way of the bed's compass, to the right. */
-const RIGHT = COMPASS[0]!;
 /** A count that has not begun, and a count's step: no numbers of the game. */
 const NONE = 0;
 const ONE = 1;
+/** His steer: to the right, at a whole tilt (the steer's grid is STEER_GRID wide). */
+const RIGHT = [STEER_GRID, NONE] as const;
 
 interface Laid { modules: Modules; count: () => number }
 
@@ -65,6 +65,12 @@ function ride(name: string, laid: Laid): BedRun {
 }
 
 describe('O297 on the real loop: the three words of a sent or a paused helper move no ride that gives them no value', () => {
+  it('the premise of the rides: he rides to the right at a whole tilt, and in the ride with no key he rode farther than his own body is wide', () => {
+    // The steer's grid is STEER_GRID wide: a way of length 1 would be a thousandth of a tilt, nearly a stand.
+    expect([RIGHT[0], RIGHT[1]]).toEqual([STEER_GRID, NONE]);
+    expect(ride('no key', modulesWith(null)).facts.rider.ridden).toBeGreaterThan(BODY_L + BODY_L);
+  });
+
   it('a ride whose bodies carry goTo, harmlessUntil and pausedUntil with no value is the ride without them: every checkpoint, the end and the faults of the bed', () => {
     const plain = ride('no key', modulesWith(null));
     const laid = modulesWith('empty');

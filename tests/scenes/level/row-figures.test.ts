@@ -146,7 +146,9 @@ describe('the figures of a row are laid as bodies of their look, washed (Hazard.
       const at = figuresOf(list).map((o) => list.indexOf(o));
       const what = `the picture at ${share}`;
       expect(at.length, what).toBe(m.figures.length);
-      const marks = list.map((o, i) => (o.kind === 'hazard' ? i : -1)).filter((i) => i >= 0);
+      // A mark's listings on the ground and its line; its edges are listed over the weapons' shapes, over every
+      // body (mark-edges.test.ts), and are no part of this order.
+      const marks = list.map((o, i) => (o.kind === 'hazard' && o.edges !== true ? i : -1)).filter((i) => i >= 0);
       expect(marks.length, what).toBeGreaterThan(0);
       expect(Math.min(...at), what).toBeGreaterThan(Math.max(...marks));
       const body = (e: Enemy): number => list.findIndex((o) => o.kind === 'enemy' && o.pale === undefined && o.id === e.id);

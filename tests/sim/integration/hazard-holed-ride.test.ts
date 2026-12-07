@@ -16,9 +16,9 @@
 // contract's own words or of what the ride met.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { HAZARD_MARK_KINDS, addHazard, buildModules, hashState, isHoled, makeFixture, shapeBox, shapeHoled, wholeOf } from '../../../src/sim/index';
+import { HAZARD_MARK_KINDS, STEER_GRID, addHazard, buildModules, hashState, isHoled, makeFixture, shapeBox, shapeHoled, wholeOf } from '../../../src/sim/index';
 import type { AnyShape, Hazard, HazardShape, InputBody, LaidShape, Modules, State } from '../../../src/sim/index';
-import { BED_SEEDS, COMPASS, bedRun } from './bed';
+import { BED_SEEDS, bedRun } from './bed';
 import type { BedRun } from './bed';
 import { rideLimit } from './limits';
 
@@ -34,8 +34,8 @@ const ASIDE = LEE + LEE;
 const NOUGHT = 0;
 /** The calls of a short ride: the words of a hazard's mark, counted. */
 const CALLS = HAZARD_MARK_KINDS.length;
-/** His steer: the first way of the bed's compass, to the right, along the strip. */
-const RIGHT = COMPASS[0]!;
+/** His steer: to the right, along the strip, at a whole tilt (the steer's grid is STEER_GRID wide). */
+const RIGHT = [STEER_GRID, NOUGHT] as const;
 
 /** The whole shape: a disc about a place. */
 function disc(x: number, y: number): AnyShape {
@@ -89,11 +89,13 @@ describe('O1300, step two: Hazard.shape is a HazardShape', () => {
     expect([laid, asItIs]).toEqual([true, true]);
   });
 
-  it('the premise of the rides: his hurt circle is narrower than the hole, so he can ride wholly in it; laid beside him the hole does not hold him; and he rides to the right', () => {
+  it('the premise of the rides: his hurt circle is narrower than the hole, so he can ride wholly in it; laid beside him the hole does not hold him; and he rides to the right at a whole tilt', () => {
     expect(HURT).toBeLessThan(LEE);
     expect(ASIDE - LEE).toBeGreaterThan(-HURT);
-    expect(RIGHT[0]).toBeGreaterThan(RIGHT[1]);
+    // A whole tilt: the steer's grid is STEER_GRID wide, and a way of length 1 would be a thousandth of a tilt, nearly a stand.
+    expect(RIGHT[0]).toBe(STEER_GRID);
     expect(RIGHT[1]).toBe(NOUGHT);
+    expect(ride('no hazard', null).facts.rider.ridden).toBeGreaterThan(NOUGHT);
   });
 
   it('the maker lays the hole as it was handed, and the hole is in the state\'s hash: its being there and its place both move it', () => {
