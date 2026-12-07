@@ -1,5 +1,85 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 7, 2026, 2:54 PM MT (clock read). THE TOUGHER TIER OVER THE LANDED MAIN d84a114e, THE TURN TO THE CONTRACT'S WORD DONE: 6251c637812d49084473ed25467557f991990da1
+
+The lead's landing mail of 2:13 PM MT (round T57 on main, d84a114ef638213131950148c2f37b699f84ab89): "merge
+this main under it in ONE new sha, measured anew". Three commits over the handed 9a4a3bd84f:
+
+- 7c4cb4df23: the landed main merged (no conflict; trailer). Never rebased.
+- bb856f0225: THE TURN to the contract's word of a body. The director asks by `SpawnRequest.tougher` and
+  writes nothing on the body (src/sim/director/index.ts, request); the enemies' `spawn` copies it to
+  `Enemy.tougher` and nothing writes it after (src/sim/enemies/index.ts; reads.ts, markTougher); every rule
+  reads it bare through `tougher(e)`. The stand-in is OUT: no key of a body's bag, `TOUGH_KEY` gone from
+  director/tier.ts and enemies/reads.ts. Red first: tier-clock.test.ts and tier-body.test.ts turned to the
+  contract's word, 14 failed and 31 passed before the turn (MEASURED on the scratch tree over the lead's
+  cut d95c206c), all passed after.
+- 6251c63781: a clause for the lead's line of 11:53 AM MT (tests/sim/director/tier-clock.test.ts): on all
+  80 levels each body an event can bring is of a class BALANCE.md l.325 to l.327 name for its kind, and a
+  body asked for tougher is born with the class, the health and the size of the plain one. Checked by a
+  mutation (health doubled for a tougher body at the spawn: the clause red, "expected [ 'Fodder', 16, 8,
+  0.2, 0.24 ] to deeply equal [ 'Fodder', 8, 8, 0.2, 0.24 ]"), the mutation taken out.
+  PRINTED by it (MEASURED in the whole run): ring = Swarmer, Fodder, on 80 levels of 80; stampede =
+  Swarmer, Fodder and Pack Flanker, Light, on 80; ambush = Pack Flanker, Light, on 80, and a Medium:
+  Telegraphed Charger on 33, War Banner on 7, Splitter on 24.
+
+THE LEAD'S WORDS SINCE THE ENTRY BELOW (taken, nothing built on them but the clause above)
+
+- 11:53 AM MT: the elite Splitter's Fodder brood is no pick: l.354 ("all use the Fodder child rules of
+  Split"). (a) a body an event brings takes the tier of a wave arrival of its role: YES, a working pick.
+  (b) the tougher lead read by pursuit and by the Cut-in's lock: YES. (c) "the first middle fight ended" =
+  `fightsDone.length > 0`: YES; my line: fightsDone holds the indices of the level's own boss fights,
+  written by the boss module alone (boss/index.ts die and leave, boss/lords/frame.ts finish); a boss that
+  got away counts as ended.
+- 11:58 AM MT: the Light children of a tougher Splitter in an ambush are the plan's own word (l.347).
+- The other picks of the entry below stand until he has read them.
+
+MEASURED, alone, on 6251c637812d49084473ed25467557f991990da1 (2:14:16 PM to 2:53:04 PM MT; nothing beside
+it on the machine)
+
+- tsc --noEmit: 0 (2:13 PM MT, on the same tree, before the run).
+- My own list (tests/sim/enemies, tests/sim/director) at field_zoom_start 0.75: 227 files, 6,231 passed,
+  0 failed, 1 skipped, 1 todo (676.58 s). At 1.00 (the setting overlaid, then restored): 227 files, 6,229
+  passed, 0 failed, 1 skipped, 1 todo (712.60 s). The skip and the todo are the two standing ones
+  (elites/glamour-pair, mark-none); none is new.
+- The neighbours' list of /tmp/zz126/measure3.sh (33 paths): 134 files, 131 passed, 3 failed; 1,177
+  passed, 38 failed, 1 skipped. THE 38 ARE THE STORED KIND, red by the moved data set alone:
+  tests/capture/players-ride.test.ts (26), tests/ui/ride-list.test.ts (6), tests/ui/words-made.test.ts (6).
+  Word for word: "refused (ReplayDataSetError): This replay was made on the data set
+  136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; the data set here is
+  facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b". Not mine to cure: the ONE recording.
+- npm run build: exit 0 (built in 12.64 s).
+- FIRST READS, not hand-in figures (on the scratch tree 672c9596c0 over the lead's cut, with other reading
+  beside them): tests/sim/integration + tests/sim/contract 166 files, 1,335 passed, 0 failed, 38 skipped,
+  4 todo; the fighter's rides of LA1.6 to LA1.10 passed under the rule.
+
+src/data/MANIFEST.json MOVES against the landed main: data set facc23d8... (main: 136ea754...), by the
+merged pipeline sha a3434cc0 alone; no file of src/data by my hand.
+
+STORED RIDES: all 6 of replays/ and all 11 of judged/ name the old data set and are refused on this one
+before a step is played: every one is made anew in the ONE recording by the capture builder. Which of them
+the tier itself would move is UNKNOWN by measure here; by the rule, a ride that reaches a level of 6 or
+more (judged/la1-10-all-seed-20261203-ipad.json, replays/la7-5-all-seed-0.json is level 5 and is not). I
+stored none.
+
+NOT RUN, by name: `npm test` whole; tests/sim/integration and tests/sim/contract on THIS sha (the first
+read above was on the scratch tree); the machine riders' tables of levels 6 to 10; the neighbours' list and
+the build at the view of 1.00. tests/sim/director/walls-ride.test.ts's stored clause passes and prints
+"REFUSED as a ride of another data set, NOT JUDGED here".
+
+FILES OUTSIDE MY FOLDERS against the landed main: 13, all the pipeline builder's own, by his sha a3434cc0
+merged unchanged (pipeline/attacks.where.tsv, pipeline/views.where.tsv, src/data/MANIFEST.json,
+src/data/provenance/views.json, src/data/views.json, src/data/views.ts, six files of tests/data,
+work/reports/pipeline_builder.md). None by my hand.
+
+WHAT IT MUST LAND TOGETHER WITH: the scene's read of `Enemy.tougher` (READ on this tree: the scene still
+paints a regular by the level's number, src/scenes/level/model.ts l.2445 and l.2966, so a plain body of
+levels 6 to 10 would wear the tougher picture; src/scenes/level/kinds.ts l.542 says the rules read the same
+setting, which this sha ends); the bodies builder's proof; the pipeline builder's hand-in (the same code and
+data as the a3434cc0 under mine); then ONE recording by the capture builder.
+
+PICK lines in my folders (a grep count of lines, the lent files of other owners left out): 211 in 25 files,
+as in the entry below.
+
 ## Dec 7, 2026, 11:22 AM MT (clock read). THE TOUGHER TIER BY THE CLOCK, BUILT: 522f1b706c9e70112b82d34c70ea761864c2d9c9
 
 The lead's order of 9:35 AM MT ("YES, BUILD IT"), his ruling of 9:37 AM MT (the two numbers, over the
