@@ -167,7 +167,7 @@ def main():
          "Cuts at 100 percent are the still's own px, not scaled; the close cuts are each px of the still twice, not smoothed."),
         ('WHICH PIECE IS A TAKE AND WHICH IS BY SCRIPT',
          "NO TAKE WAS MADE FOR THIS SHEET. THE WIDER SHADOWS ARE BY CODE on the dev page (tests/world/floors/dev/courtyard.ts, pngShadow): the game's own painter of the pillar, run with a sink that hands every call on as it is but the shadow's, whose two sides it grows. "
-         "THE SHADOW'S PICTURE is the common pack's soft shadow, another part's (body-common/shadow), drawn as the game draws it. "
+         "THE SHADOW'S PICTURE is the common pack's soft shadow, another part's (body-common/shadow, the bodies'; how it was made I have not read: UNKNOWN to me), drawn as the game draws it. "
          "THE THREE PICTURES OF THE PILLAR are cut by script (make.py through solids.py) from ONE TAKE, generated: original/solid_pillar_sheet_t2.png, model gpt_image_2_6_flare, the tool's bytes untouched; pillar sheet takes 2 made, 1 in use; pillar reference 1 made, 1 in use. "
          "THE GROUND, THE FLOWERS AND STONES OF THE FIELD are cut by script from takes, generated: " + '; '.join(f'{k}: {v}' for k, v in pt.MODELS.items()) + '. Takes made and in use before: ' + pt.TAKES
          + '. The knight is of another part.'),
