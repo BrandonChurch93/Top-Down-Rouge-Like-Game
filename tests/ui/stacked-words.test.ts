@@ -9,7 +9,7 @@
 // WHAT IS READ: every carried layout file, composed in its own window at its own Text size (src/ui/compose.ts,
 // the composer's own answer), and of it every piece drawn with a lit flat face in the table of parts
 // (src/ui/part-edges.json `flat`) on which exactly two words stand, each of one line and in the middle of its
-// box, the one wholly over the other, and nothing else. The rows are counted as a reader counts them on the still
+// box, the one wholly over the other, and no third word (an icon beside the block, as on the plate of a stat, is no word). The rows are counted as a reader counts them on the still
 // (`litRows`, `tailRow`); the baselines are the painter's (`lineBase`: the line's box in the middle of the word's
 // box, the baseline on a whole point).
 // A BUTTON A BINDER TURNS OFF is drawn on its dead plate (src/ui/compose.ts `DEAD_PLATE`), whose lit face is not
