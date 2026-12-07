@@ -44,7 +44,7 @@ const server = await createServer({
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 let failed = false;
 const stills = [];
-let colours = null, bodies = null;
+let colours = null, bodies = null, capped = null;
 try {
   rmSync(at(OUT), { recursive: true, force: true });
   mkdirSync(at(OUT), { recursive: true });
@@ -72,6 +72,7 @@ try {
       const fuse = await import('/src/world/effects/deadfuse.ts');
       return { ...window.bodiesDev.hitColours(), deadFuse: fuse.DEAD_FUSE.warmWhite };
     });
+    capped = read.capped;
     colours = [
       { name: 'plain', rgb: read.plain, key: 'the shape as the painters lay it today (src/world/bodies/regular.ts, WHITE; plan.ts, HIT_SHAPE_RGB)' },
       { name: 'deadFuse', rgb: read.deadFuse, key: 'DEAD_FUSE.warmWhite (src/world/effects/deadfuse.ts)' },
@@ -123,7 +124,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies warm hit: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/STILLS.json`), JSON.stringify({ browser: version, drawing, seed, tree, dirty: dirty === '' ? [] : dirty.split('\n'), pack: PACK, colours, bodies, stills }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/STILLS.json`), JSON.stringify({ browser: version, drawing, seed, tree, dirty: dirty === '' ? [] : dirty.split('\n'), pack: PACK, colours, capped, bodies, stills }, null, 1) + '\n');
 } catch (e) {
   failed = true;
   console.error(`bodies warm hit: ${e.stack ?? e}`);
