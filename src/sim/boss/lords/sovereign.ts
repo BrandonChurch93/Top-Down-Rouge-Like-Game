@@ -12,7 +12,7 @@
 import { sin } from '../../../core/math';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf } from './cards';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, holdMend, laid, lay, layLane, printLane, shield, spend } from './frame';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, holdMend, laid, lay, layLane, printLane, seenToItsEnd, shield, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, boxRound, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, steerOf } from './late';
@@ -78,6 +78,10 @@ function borealSweep(code: string, heading: string): LordCard {
       // To undo or to change the word: these lines.
       const printed: Shape = { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: reach, dir: mid, halfAngle: half };
       h.mark = { kind: 'sweep.beam', shape: printed, from: c.state.clock.tick, wide };
+      // "sweeps the marked angle at steady pace; only the beam hurts" (l.389): the beam turns to the far edge
+      // before the player's eyes, hit or not (frame.ts, seenToItsEnd; the lead's order of Dec 6, 2026, 3:30
+      // PM MT).
+      seenToItsEnd(h);
       return of;
     },
     strike(c, t, of) {
