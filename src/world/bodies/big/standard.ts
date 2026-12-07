@@ -51,6 +51,7 @@ import { settingNumber } from '../../../data/index';
 import { buildData } from '../../../sim/contract/data';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { FLAG } from '../../index';
+import { RING_WALL } from '../../floors/look';
 import { easeOut } from '../clip';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import { STRONGER_PICTURE, deathShares, deathStrength } from './big';
@@ -311,6 +312,64 @@ export function standardLieInside(body: StandardBody, frames: FrameBook, item: P
   return { footL, reachL, insideL, share: insideL / reachL };
 }
 
+/**
+ * THE TIPS OF THE WALL'S STAKES: how high over the stakes' foot line the pole comes to rest on them, in L, read
+ * from the wall's own pictures in the book (src/world/floors/look.ts, RING_WALL: the part, the stakes' frames,
+ * how many); null where the book lacks one of them (no pack of the wall: the standard lies as with no wall).
+ * PICK (the lead's ruling of Dec 6, 2026, 6:36 PM MT: "until the pole rests on the tips of the stakes"; the
+ * wall's stakes are twelve pictures of unequal heights, each sunk into the ground by a share of
+ * RING_WALL.sinkL that a hash picks, src/world/floors/ring-wall.ts, 3: the tips are uneven by design): the
+ * MIDDLE of the tips, the stakes' mean height over their feet less half the deepest sink. The pole is laid over
+ * the wall (the scene lists the wall's item before every body), so it lies among the tips: over the shorter
+ * stakes by a little, across the tips of the taller ones. To undo: the tallest stake, and it hovers over most.
+ */
+export function standardTipsL(frames: FrameBook): number | null {
+  let sum = 0;
+  for (let i = 0; i < RING_WALL.stakes; i++) {
+    const f = frames(`${RING_WALL.part}/${RING_WALL.frames.stake}${i}`);
+    if (!f) return null;
+    sum += f.hL * f.ay;
+  }
+  const tips = sum / RING_WALL.stakes - RING_WALL.sinkL / 2;
+  return tips > 0 ? tips : null;
+}
+
+/**
+ * WHERE IT RESTS AT THE WALL (the lead's ruling of Dec 6, 2026, 6:36 PM MT, on the fourth panel of the look
+ * `proof/... standard at the wall of the ring ...`: "no cut; where the lying key would cross the line of the
+ * wall, the planted key tips toward the wall only until the pole rests on the tips of the stakes, cloth and
+ * skull over the wall ... Elsewhere the lying key as today"): the turn from upright, in radians, at which the
+ * standard comes to rest; null where it lies in the toppled key as today: no wall said (`standardRoom`), the
+ * lying key would not cross the wall's line (`standardLieInside`, share 1), or the book holds no stake.
+ *  - The pole turns about its foot on the rim of the side it fell to (as the lying key's foot stands), `d` =
+ *    room - foot from the wall's line, and the tips stand `standardTipsL` over that line: it passes over the
+ *    tips where tan(turn) = d / tips.
+ *  - A wall so far that the pole's tip comes down before it reaches over the tips (the pole shorter than the
+ *    line from its foot to the tips): the tip leans against the stakes, sin(turn) = d / the pole's length. The
+ *    two meet where the pole is exactly that long: no jump.
+ *  - The wall at its foot or nearer: 0, it cannot tip (the rules keep the standard's circle off the wall, so
+ *    this is asked of no standard at play).
+ * IT STILL FALLS AWAY FROM THE RIDER (the card, game-plan/boss-cards/LA1-borderland-keep.md l.151): this answers
+ * HOW FAR it turns and never TO WHICH SIDE. The side is the rules' word (`standardFallSide`: away from him), the
+ * room is the room on that side, and the painter turns the pole to that side alone. Where the wall is on the
+ * RIDER'S side, the word names the other side and the standard lies there whole, in the toppled key, as today.
+ * WHAT ONE NUMBER CANNOT SAY (the room is measured on the pole's own line): the ring is a circle. High on the
+ * ring the wall leans in over that line and stands nearer the pole over its height; low on the ring a stake
+ * hangs down the screen (ring-wall.ts, 2) and its tip is under its foot. UNKNOWN how either looks: judged on
+ * the game's own frames once the scene writes the word.
+ */
+export function standardRestTurn(body: StandardBody, frames: FrameBook, item: Pick<WorldItem, 'stand' | 'size'>, strong = false): number | null {
+  const room = standardRoom(item);
+  if (room === null) return null;
+  const { footL, reachL } = standardLieInside(body, frames, item, strong);
+  if (reachL <= 0 || room >= footL + reachL) return null;
+  const tips = standardTipsL(frames);
+  if (tips === null) return null;
+  const d = room - footL;
+  if (d <= 0) return 0;
+  return reachL * reachL >= d * d + tips * tips ? Math.atan2(d, tips) : Math.asin(Math.min(1, d / reachL));
+}
+
 /** A quarter turn: the pole from upright to the ground. */
 const QUARTER = Math.PI / 2;
 /**
@@ -332,6 +391,12 @@ export interface StandardPose {
   readonly alpha: number;
   /** The share of its shadow it casts: whole upright, none on the ground. */
   readonly shadow: number;
+  /**
+   * How far its foot has gone from the rim of the side it faces to the rim of the side it fell to, 0 to 1: said
+   * by a standard that rests at the wall alone (`standardRestTurn`). Absent: by its turn, the share of the
+   * quarter turn it has turned, the whole way where it lies.
+   */
+  readonly slid?: number;
 }
 
 /** What the pose reads: how the part stands (`state`: the word's `how`), since when, until when, and the tick its boss died. */
@@ -362,18 +427,41 @@ const turned = (at: number, turn: number): StandardPose => ({ lying: false, at, 
  *    Warchief shows the key that plants it (./warchief.ts, heaveClip), and is heaved up from the ground
  *    through the `body.fall` before that, quick at first as a heaved thing is. No `until`: it lies until the
  *    word changes.
+ *  - `rest`, the turn at which it comes to rest on the wall's stakes (`standardRestTurn`; null: no wall in its
+ *    way, all of the above as it stands): it tips by the same fall until it has turned that far, and rests
+ *    there in the planted key, never in the toppled one. The skull bounces once off the stakes, as off the
+ *    ground, and never past upright. PICK (mine): AT REST THE CLOTH HOLDS STILL, the key of the tick it landed,
+ *    as the toppled key is one still picture: a leaning standard whose cloth ripples reads as one that stands.
+ *    To undo: `at` = `now` in `rested`. Its foot goes to the rim of the side it fell to by the share of the
+ *    rest it has turned (`slid`), so at rest the pole leans away from the item's place as the lying key lies,
+ *    and the bounce moves no foot. It is heaved up from the rest through the same ticks, and no `stateSince`:
+ *    it rests.
  */
-function living(body: StandardBody, item: StandardMoment, now: number): StandardPose {
+function living(body: StandardBody, item: StandardMoment, now: number, rest: number | null = null): StandardPose {
   if (item.state !== LIES || !body.lies) return turned(now, 0);
   const fall = body.fall, down: StandardPose = { lying: true, at: now, turn: 0, alpha: 1, shadow: 0 };
+  /** Leaning toward the wall, its foot `slid` of the way to the rim of the side it fell to. */
+  const leant = (at: number, turn: number, slid: number): StandardPose => ({ ...turned(at, turn), slid });
+  const whole = rest !== null && rest > 0 ? 1 : 0;
   if (item.until !== undefined) {
     if (now >= item.until - fall) return turned(now, 0);
-    if (now >= item.until - 2 * fall) return turned(now, QUARTER * (1 - easeOut((now - (item.until - 2 * fall)) / fall)));
+    if (now >= item.until - 2 * fall) {
+      const up = 1 - easeOut((now - (item.until - 2 * fall)) / fall);
+      return rest === null ? turned(now, QUARTER * up) : leant(now, rest * up, whole * up);
+    }
   }
-  if (item.stateSince === undefined) return down;
+  if (item.stateSince === undefined) return rest === null ? down : leant(0, rest, whole);
   const t = now - item.stateSince;
   if (t <= 0) return turned(now, 0);
-  if (t < fall) return turned(now, QUARTER * (t / fall) * (t / fall));
+  const tipped = QUARTER * (t / fall) * (t / fall);
+  if (rest !== null) {
+    if (tipped < rest) return leant(now, tipped, tipped / rest);
+    // landed on the stakes: the cloth of the tick it landed, the skull's one bounce
+    const land = fall * Math.sqrt(rest / QUARTER), b = t - land;
+    const lift = b > 0 && b < fall ? QUARTER * BOUNCE_SHARE * Math.sin(Math.PI * Math.sqrt(b / fall)) : 0;
+    return leant(item.stateSince + Math.ceil(land), Math.max(0, rest - lift), whole);
+  }
+  if (t < fall) return turned(now, tipped);
   const b = t - fall;
   return b > 0 && b < fall ? { ...down, turn: -QUARTER * BOUNCE_SHARE * Math.sin(Math.PI * Math.sqrt(b / fall)) } : down;
 }
@@ -385,15 +473,19 @@ function living(body: StandardBody, item: StandardMoment, now: number): Standard
  * through his first key, tilting from `death.tiltFrom`, down at `death.down`, the skull bouncing; where it lay
  * already, it lies on, and no one raises it. It is as strong as he is (./big.ts, deathStrength) and gone with
  * him.
+ * `rest`: the turn at which a LYING standard rests on the wall's stakes (`standardRestTurn`; null or left out:
+ * no wall in its way). Where it rested when he died, it rests on. NOT CURED: a standard that STOOD when he died
+ * falls to the side it faces with no word of the wall (the room is read on a lying part alone), and may lie
+ * out through it; the cure is the same word on a planted part of a dead boss, asked of the lead.
  */
-export function standardPoseAt(body: StandardBody, item: StandardMoment, now: number): StandardPose | null {
-  if (item.deadAt === undefined) return living(body, item, now);
+export function standardPoseAt(body: StandardBody, item: StandardMoment, now: number, rest: number | null = null): StandardPose | null {
+  if (item.deadAt === undefined) return living(body, item, now, rest);
   const dead = item.deadAt, d = body.death, t = Math.max(now - dead, 0);
   const lay = item.state === LIES && body.lies;
-  if (t < d.hitstop) return living(body, { ...item, deadAt: undefined }, dead);
+  if (t < d.hitstop) return living(body, { ...item, deadAt: undefined }, dead, rest);
   const u = t - d.hitstop, alpha = body.strengthAt(u);
   if (u >= d.fall || alpha <= 0) return null;
-  if (lay) return { ...living(body, { state: item.state, stateSince: item.stateSince, until: undefined, deadAt: undefined }, dead + u), alpha };
+  if (lay) return { ...living(body, { state: item.state, stateSince: item.stateSince, until: undefined, deadAt: undefined }, dead + u, rest), alpha };
   if (!body.lies || u < d.tiltFrom) return { ...turned(dead, 0), alpha };
   if (u < d.down) { const p = (u - d.tiltFrom) / (d.down - d.tiltFrom); return { ...turned(dead, QUARTER * p * p), alpha }; }
   // down: the fall's end and the bounce, as a living standard's from the tick it landed
@@ -487,7 +579,9 @@ const WHITE = 0xffffff;
  * it fell to, whole, its foot on THAT rim of its circle, so the pole always lies away from the item's place, as
  * his heave keys are painted. The part's facing is not turned and nothing jumps: the foot slides from the
  * facing's rim to the fall's as the pole turns down, by the share of the quarter turn it has turned, and back
- * as it is heaved up. PICK (mine): the planted key keeps the mirror of its facing while it tips and while it is
+ * as it is heaved up. AT THE WALL (`standardRestTurn`): where the lying key would cross the wall's line it never
+ * lies; the planted key tips to the same side until the pole rests on the stakes' tips, its foot on that side's
+ * rim there, and is heaved up from the rest. PICK (mine): the planted key keeps the mirror of its facing while it tips and while it is
  * heaved up, and the toppled key alone is mirrored to the side it fell; so no picture of a standing standard
  * ever flips on the tick it is struck or on the tick it stands again, and the one change of picture is the
  * change of key at the ground, as before. To undo: `to` = `side` below.
@@ -500,7 +594,9 @@ export function standardPainter(body: StandardBody, frames: FrameBook): WorldPai
     if (toldCarried(sink, item.look)) return;
     // in his hands by the rules' own word: laid by him, whichever of the two the scene lays first
     if (standardInHand(body, item, now)) return;
-    const pose = standardPoseAt(body, standardMomentOf(item), now);
+    // at the wall (`standardRestTurn`): how far it turns before it rests on the stakes; null where no wall is in its way
+    const rest = standardRestTurn(body, frames, item, item.picture === STRONGER_PICTURE && frames(`${body.part}/${standardLieKey(body, true)}`) !== null);
+    const pose = standardPoseAt(body, standardMomentOf(item), now, rest);
     if (pose === null) return;
     const plain = pose.lying ? standardLieKey(body) : standardKeyAt(body, pose.at);
     if (plain === null) return;
@@ -512,7 +608,7 @@ export function standardPainter(body: StandardBody, frames: FrameBook): WorldPai
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
     const side = item.facing < 0 ? -1 : 1;
     // the side it falls to, and how far down it is: none of the way upright, the whole way on the ground
-    const to = standardFallSide(item) ?? side, down = pose.lying ? 1 : Math.min(1, Math.abs(pose.turn) / QUARTER);
+    const to = standardFallSide(item) ?? side, down = pose.slid ?? (pose.lying ? 1 : Math.min(1, Math.abs(pose.turn) / QUARTER));
     // the foot: on the rim of the side it faces while it stands, on the rim of the side it fell to while it lies, between them by the turn
     const x = item.x + (side + (to - side) * down) * body.radiusL * scale;
     // the toppled key, laid as long as the planted one stands tall (standardLieScale): the key, its edge and its shape alike
