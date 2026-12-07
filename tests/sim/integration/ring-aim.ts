@@ -19,7 +19,7 @@ const NONE = 0;
 export function aimClauses(run: () => BedRun): void {
   it('addendum 048, rule 1: through the warning, from the ease\'s end, the view keeps the knight: side to side its middle stands on him, and he lies inside the HUD-clear rectangle', () => {
     const coming = run().facts.ring.coming;
-    console.log(`  the warning: ${coming.warnTicks} ticks after the ease on a map with no wall (${coming.walledTicks} on a walled one, not judged); the view's middle off the knight side to side in ${coming.knightOffTicks} (${coming.knightOffMost} L at the most), the knight outside the HUD-clear rectangle in ${coming.knightOutTicks}`);
+    console.log(`  the warning: ${coming.warnTicks} ticks after the ease (${coming.walledTicks} of them on a walled map); the view's middle off the knight side to side in ${coming.knightOffTicks} (${coming.knightOffMost} L at the most), the knight outside the HUD-clear rectangle in ${coming.knightOutTicks}`);
     // The bed rides the first level, an Open Field: the knight held inside the map's walls is the knight.
     expect(coming.walledTicks).toBe(NONE);
     expect(coming.warnTicks).toBeGreaterThan(NONE);

@@ -6,8 +6,7 @@ import { settingNumber } from '../../../src/data/index';
 import { buildModules, createSim, ticksOf } from '../../../src/sim/index';
 import type { State } from '../../../src/sim/index';
 import { BED_SEEDS, data, start } from './bed';
-import * as ring from './ring';
-import { RING_BAND_L, dueTicks, glideLength, newRingFacts, newRingWatch, shownSpot, slideMost, watchRing } from './ring';
+import { RING_BAND_L, dueTicks, glideLength, heldSide, newRingFacts, newRingWatch, shownSpot, slideMost, watchRing } from './ring';
 import type { RingFacts } from './ring';
 import { rideLimit } from './limits';
 
@@ -199,9 +198,6 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
   const OVER = settingNumber('camera_wall_overscan_L');
   const WEST = APART - HALF + OVER;
   const WALLS = { x0: WEST, y0: null, x1: WEST + HALF + HALF + HALF + HALF, y1: null };
-  /** The watch's sum of the hold, taken by name so that the file runs where it is not yet. */
-  const heldSide = (ring as unknown as { heldSide: (bounds: State['field']['bounds'], w: number, x: number) => number }).heldSide;
-  type Held = { heldTicks: number; heldMost: number };
 
   it('the hold at a map\'s edge, the watch\'s own sum: no wall and no hold, a place inside is kept, one past a wall stands the overscan past it, a window wider than the map and both overscans stands on its middle', () => {
     const w = HALF + HALF;
@@ -221,7 +217,7 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
     kept.field.bounds = WALLS;
     const coming = watched(kept).coming;
     expect([coming.warnTicks, coming.walledTicks, coming.knightOffTicks, coming.knightOutTicks]).toEqual([ONCE, ONCE, NONE, NONE]);
-    expect((coming as unknown as Held).heldTicks).toBe(ONCE);
+    expect(coming.heldTicks).toBe(ONCE);
 
     // The red control: the view on the knight's own place, which the hold does not let it take.
     const past = warning(HERE, HERE);
@@ -236,7 +232,7 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
     inside.field.bounds = { x0: -(HALF + HALF), y0: null, x1: HALF + HALF, y1: null };
     const free = watched(inside).coming;
     expect([free.warnTicks, free.walledTicks, free.knightOffTicks]).toEqual([ONCE, ONCE, NONE]);
-    expect((free as unknown as Held).heldTicks).toBe(NONE);
+    expect(free.heldTicks).toBe(NONE);
   });
 
   it('at rest on a walled map it measures the view against the locked centre held at the map\'s edge: the held middle is no fault, the centre\'s own place past the hold is', () => {
@@ -244,8 +240,8 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
     kept.field.bounds = WALLS;
     const rest = watched(kept).rest;
     expect([rest.ticks, rest.sideOffTicks, rest.cutTicks]).toEqual([ONCE, NONE, NONE]);
-    expect((rest as unknown as Held).heldTicks).toBe(ONCE);
-    expect((rest as unknown as Held).heldMost).toBeCloseTo(APART);
+    expect(rest.heldTicks).toBe(ONCE);
+    expect(rest.heldMost).toBeCloseTo(APART);
 
     // The red control: the view on the centre itself, farther west than the hold lets it stand.
     const past = locked(HERE);
@@ -253,7 +249,7 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
     const off = watched(past).rest;
     expect([off.ticks, off.sideOffTicks]).toEqual([ONCE, ONCE]);
     expect(off.sideOffMost).toBeCloseTo(APART);
-    expect((off as unknown as Held).heldTicks).toBe(ONCE);
+    expect(off.heldTicks).toBe(ONCE);
   });
 
   it('through a warning it measures the drawn ring against the knight: off him by a whole slide is no fault, farther is counted', () => {

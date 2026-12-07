@@ -26,6 +26,10 @@
 // NOT HELD HERE: rule 2 on a walled map (how far the drawn ring stands off the knight: the walls' hold of
 // the ring is the boss's sum, not twinned by the bed); the hold up and down (the strip's and the tray's foot:
 // tests/sim/rider/camera-clear-hold.test.ts, the rider's own); a Bridge; a window that holds the ring.
+// Rule 3 is held here of a view the map's edge keeps still: on this window the courtyard is little wider than
+// the view, and in both rides the view's middle stands on the same held place from the warning to the rest
+// (its most step is said by the test and asked no more than the glide). A way on which the held view MOVES
+// wants a narrower window, and is not held by this file.
 // No number of the game is typed: the level is the plan's table row, the window the plan's table row, the
 // ticks the level's own fight and the setting boss_warning_s, the lengths the watch's sums of the settings.
 import { describe, expect, it } from 'vitest';
@@ -61,10 +65,6 @@ const LEVEL = levelId({ land: levels[NONE]!.number, level: Number(WALLED[maps.he
 /** The steps of a ride of this file: to the level's first fight, through its warning, and as long twice again for the way and the rest. A bound, no figure of a rule. */
 const STEPS = ticksOf(data.level(LEVEL).fights[NONE]!.atS + THREE * settingNumber('boss_warning_s'));
 
-/** What the watch says of the hold, read by name so that the file runs where the watch does not say it yet. */
-type Held = { heldTicks?: number; heldMost?: number };
-const heldOf = (part: object): number => (part as Held).heldTicks ?? NONE;
-
 interface Ridden { rider: PocketRider; run: BedRun; ring: RingFacts }
 const ridden = new Map<number, Ridden>();
 function rideOf(seed: number): Ridden {
@@ -82,7 +82,7 @@ for (const seed of BED_SEEDS) {
   describe(`the camera at a ring on a walled map (${WALLED[SHAPE]}, ${LEVEL}), on the real loop, seed ${seed}`, () => {
     it('the ride is whole: a walled map, its first fight\'s warning watched, one ring locked, and a rest watched', () => {
       const { rider, run, ring } = rideOf(seed);
-      console.log(`  ${LEVEL} (${WALLED[SHAPE]}), seed ${seed}: a ride of ${run.steps} steps, ${ring.coming.warnTicks} ticks of a warning judged (${ring.coming.walledTicks} on a walled map), locked on tick ${rider.lockAt} with its centre ${rider.sideAtLock} L off him side to side; the way ${ring.coming.wayTicks} ticks, the rest ${ring.rest.ticks}; the hold met in ${heldOf(ring.coming)} ticks of the warning and ${heldOf(ring.rest)} of the rest (${(ring.rest as Held).heldMost} L at the most); hits on him ${run.facts.rider.hits}`);
+      console.log(`  ${LEVEL} (${WALLED[SHAPE]}), seed ${seed}: a ride of ${run.steps} steps, ${ring.coming.warnTicks} ticks of a warning judged (${ring.coming.walledTicks} on a walled map), locked on tick ${rider.lockAt} with its centre ${rider.sideAtLock} L off him side to side; the way ${ring.coming.wayTicks} ticks, the rest ${ring.rest.ticks}; the hold met in ${ring.coming.heldTicks} ticks of the warning and ${ring.rest.heldTicks} of the rest (${ring.rest.heldMost} L at the most); hits on him ${run.facts.rider.hits}`);
       expect(run.steps).toBe(STEPS);
       expect(ring.coming.walledTicks).toBeGreaterThan(NONE);
       expect(ring.coming.warnTicks).toBe(ring.coming.walledTicks);
@@ -130,7 +130,7 @@ for (const seed of BED_SEEDS) {
 describe(`the camera at a ring on a walled map (${LEVEL}): the hold itself`, () => {
   it('THE CONTROL: in a ride of this file at the least the map\'s edge held the view off the knight in the warning, and off the locked centre in the rest', () => {
     const all = BED_SEEDS.map((seed) => rideOf(seed).ring);
-    expect(all.reduce((n, ring) => n + heldOf(ring.coming), NONE)).toBeGreaterThan(NONE);
-    expect(all.reduce((n, ring) => n + heldOf(ring.rest), NONE)).toBeGreaterThan(NONE);
+    expect(all.reduce((n, ring) => n + ring.coming.heldTicks, NONE)).toBeGreaterThan(NONE);
+    expect(all.reduce((n, ring) => n + ring.rest.heldTicks, NONE)).toBeGreaterThan(NONE);
   });
 });
