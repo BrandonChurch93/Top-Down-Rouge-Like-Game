@@ -49,10 +49,12 @@ const TURN = Math.PI * 2;
 // evenly, or with `over` in `worstRows` rows from the inner outline to the outer (as tests/world/marks/
 // edge-fade-worst.test.ts lays its boxes). HAND-SET, every part; a body outside the window is not drawn and
 // cuts nothing. `worstTurn`: where the band's middle looks, in turns (its gap to the right). The lay's own.
+// With `elite` the hounds are elite ones, each with his health mark (the row of MARKS 109 held plain hounds
+// alone, who wear none): the view's list then holds a box more a body.
 export const WORST_LAY = { card: 'B3', worstTurn: 0.5, worstRows: 6 } as const;
 
 /** Lay the worst rim about `place` (see WORST_LAY). */
-function layWorst(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, bodies: number, over: boolean): EdgeLaid {
+function layWorst(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, bodies: number, over: boolean, elite: boolean): EdgeLaid {
   const inner = kitCardNumber(WORST_LAY.card, 'Tell', 'inside_L');
   const outer = kitCardNumber(WORST_LAY.card, 'Strike', 'to_L');
   const half = ((360 - kitCardNumber(WORST_LAY.card, 'Tell', 'wide_deg')) / 2) * DEG;
@@ -71,7 +73,7 @@ function layWorst(state: State, place: Vec, tick: number, body: (x: number, y: n
     for (let i = 0; i < n; i++) {
       const t = dir - half + ((i + 0.5) / n) * 2 * half;
       const at = { x: place.x + Math.cos(t) * r, y: place.y + Math.sin(t) * r };
-      body(at.x, at.y);
+      body(at.x, at.y, elite);
       crowd.push(at);
     }
   };
@@ -102,8 +104,8 @@ export interface EdgeLaid { middle: Vec; maker: Vec; outline: number; cut: { rad
  * the hound at a place and gives him back. `cut` false: no weapon's look (the lines lie on themselves).
  * `since`: how many ticks of the cut's own time are run at the still.
  */
-export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean }): EdgeLaid {
-  if (ask.worst !== undefined) return layWorst(state, place, tick, body, Math.max(0, Math.round(ask.worst)), ask.over === true);
+export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean; elite?: boolean }): EdgeLaid {
+  if (ask.worst !== undefined) return layWorst(state, place, tick, body, Math.max(0, Math.round(ask.worst)), ask.over === true, ask.elite === true);
   state.rider.pos = { ...place };
   state.rider.prev = { ...place };
   const outline = EDGE_LAY.radius + paintNumbers().outsetL;

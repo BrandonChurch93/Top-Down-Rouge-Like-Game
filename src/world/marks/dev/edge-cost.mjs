@@ -4,10 +4,11 @@
 // 4:48 AM MT: "the time of one step of the views drawing of that mark, square and faded, at 6 bodies and at 24
 // along the rim (your machine, software card, said so)"), from the marks' dev page of a pack (dev/pack.html,
 // the lay `edge` with `worst`: dev/edge-lay.ts, WORST_LAY), served by the pinned Vite from the source:
-//   node src/world/marks/dev/edge-cost.mjs --places <PLACES.json> [--windows wide,phoneUpright] [--along 0,6,24] [--caps cap_computer] [--rounds 30] [--gpu] [--out <file>]
+//   node src/world/marks/dev/edge-cost.mjs --places <PLACES.json> [--windows wide,phoneUpright] [--along 0,6,24] [--caps cap_computer] [--elite] [--rounds 30] [--gpu] [--out <file>]
 // HAND-SET, every part: the band of the Quake Stomp's tell laid live about the place, the knight in its gap,
 // plain hounds along its outer outline (--along, so many) or over its band (--caps: a cap of the settings by
-// its name, read from src/data/settings.json). The window looks at the band's middle and does not move.
+// its name, read from src/data/settings.json); with --elite the hounds are elite, each with his health mark
+// (a box more a body in the view's list). The window looks at the band's middle and does not move.
 // For each case five views of the game's own edges' listing (dev/edges-game.ts):
 //   built    as the game lays it;        off     not laid;          whole    laid with nobody's box;
 //   square   the page's read of the boxes, each cut end square;     faded    the same read, with the fade.
@@ -45,7 +46,9 @@ const caps = (typeof a.caps === 'string' ? a.caps : '').split(',').filter(Boolea
   if (!row || typeof row.value !== 'number') { console.error(`${WHO}: the settings name no number "${name}"`); process.exit(1); }
   return { name, value: row.value };
 });
-const cases = [...along.map((n) => ({ word: `${n} along the outer outline`, worst: n, over: false })), ...caps.map((c) => ({ word: `${c.value} (${c.name}) over the band`, worst: c.value, over: true }))];
+const elite = a.elite === true || a.elite === 'true';
+const kind = elite ? ' elite' : '';
+const cases = [...along.map((n) => ({ word: `${n}${kind} along the outer outline`, worst: n, over: false })), ...caps.map((c) => ({ word: `${c.value}${kind} (${c.name}) over the band`, worst: c.value, over: true }))];
 const SHOWS = [null, 'off', 'whole', 'square', 'faded'];
 const PAGE = '/src/world/marks/dev/pack.html';
 const tree = createHash('sha256').update(readFileSync(at('src/world/marks/paint.ts'))).update(readFileSync(at('src/world/marks/box-fade.ts'))).digest('hex').slice(0, 16);
@@ -93,7 +96,7 @@ try {
     for (const c of cases) {
       const shas = {};
       for (const show of SHOWS) {
-        const asked = { land: lv[1], level: Number(lv[2]), lay: 'edge', pack: 'none', marks: 'live', still: true, place: { x: placed.x, y: placed.y }, cut: false, worst: c.worst, over: c.over };
+        const asked = { land: lv[1], level: Number(lv[2]), lay: 'edge', pack: 'none', marks: 'live', still: true, place: { x: placed.x, y: placed.y }, cut: false, worst: c.worst, over: c.over, elite };
         await page.evaluate((q) => window.packDev.load(q), asked);
         await page.evaluate((v) => window.packDev.setEdges(v), show);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
@@ -115,7 +118,7 @@ try {
         shas[word] = sha;
         const m = of(made);
         const w = of(whole);
-        rows.push({ window: name, width, height, place: placeName, floor: placed.floor, bodies: c.worst, over: c.over, show: word, bodiesDrawn: boxes.laid.length, boxes: boxes.cover ? boxes.cover.length : null, draws: cost.draws, indices: cost.indices, sha256: sha, rounds: ROUNDS, callMs: call.median, drawing: m, picture: w });
+        rows.push({ window: name, width, height, place: placeName, floor: placed.floor, bodies: c.worst, over: c.over, elite, show: word, bodiesDrawn: boxes.laid.length, boxes: boxes.cover ? boxes.cover.length : null, draws: cost.draws, indices: cost.indices, sha256: sha, rounds: ROUNDS, callMs: call.median, drawing: m, picture: w });
         console.log(`${WHO}: ${name} ${c.word} ${word}: ${boxes.laid.length} bodies drawn, ${boxes.cover ? boxes.cover.length : 'no'} boxes in the view's list; ${cost.draws} draws ${cost.indices} indices; the view's drawing alone: median ${ms(m.median)} ms, 95th ${ms(m.p95)}, worst ${ms(m.worst)}; the whole picture to the card's end: median ${ms(w.median)} ms, 95th ${ms(w.p95)}, worst ${ms(w.worst)}; of ${m.n}; sha256 ${sha}`);
       }
       if (shas.faded !== shas.built) { failed = true; console.error(`${WHO}: ${name} ${c.word}: THE PAGE'S READ OF THE BOXES IS NOT THE PAINTER'S: the picture faded (${shas.faded}) is not the picture as built (${shas.built})`); }
