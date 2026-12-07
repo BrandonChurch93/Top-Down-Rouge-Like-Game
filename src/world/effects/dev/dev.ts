@@ -80,7 +80,7 @@ import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
-import { REACH, REACH_STATE, greatswordReach } from '../reach';
+import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
 import { lightLeft } from '../weapons';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
 import { pyreRing } from '../pyre';
@@ -88,6 +88,7 @@ import { BELL_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
 import type { PyreWords } from './pyre';
 import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
 import { planWord } from '../../../sim/weapons/plan_words';
+import { DEG, LEFT, TURN, facingAngle } from '../../../sim/weapons/frame';
 import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
 import { KEG_PUFFS } from '../kegs';
 import { DEAD_FUSE_CARD, deadFusePainter } from '../deadfuse';
@@ -607,6 +608,18 @@ function reachLineOf(item: WorldItem, sink: WorldSink, dir: number, half: number
   const round = half >= Math.PI;
   sink.add('sector', item.x, item.y, item.size, item.size, dir, REACH_LINE.colour, REACH_LINE.alpha * left, round ? Math.PI : Math.max(0, half - REACH.softRad), 1 - REACH_LINE.wideL / item.size);
 }
+/**
+ * THE TELLS BEFORE THE HIT, A SHEET'S STAND-IN, NOTHING OF THE GAME (the lead's row of Dec 6, 2026, 5:41 PM MT: "ONE sheet of each shape on the palest and the
+ * darkest floor ... before any is switched on in the game"; the weapons builder's word of 5:57 PM MT, STATED and not built: a shape of its own in the phase
+ * `tell`, the hit's whole shape). The rules list no such shape yet and the scene has no row for one, so the page lists a TWIN where the scene lists the ground
+ * under the marks today (the Pyre Nova's ring, as `withReachTwins` did) and hands the game's own painter of the tell (reach.ts, tellFill) the item the row
+ * would carry: the tell's shape, its place as the scene shows the twin's, the state `tell`. WHERE a tell lies among the bodies and the marks is the scene's row
+ * to come; this shows my pick of it (under every mark and every body). Taken out when the weapons builder's shapes and the scene's row stand.
+ */
+type TellWords = { look: string; shape: 'sector' | 'circle' | 'box'; x: number; y: number; x2: number; y2: number; size: number; angle: number; arc: number };
+const tellTwins = new Map<number, TellWords>();
+const tellPainter = tellFill();
+
 function withReachTwins(st: State): State {
   if (!reachStoodIn) return st;
   const twins: unknown[] = [];
@@ -1350,9 +1363,39 @@ const effectsDev = {
     glaiveWays.clear();
     stoneWays.clear();
     const events: unknown[] = [];
-    const laid: { what: string; weapon: string; shape: unknown; life?: { from: number; until: number }; form?: string }[] = [];
+    const laid: { what: string; weapon: string; shape: unknown; life?: { from: number; until: number }; form?: string; tell?: TellWords }[] = [];
     const lay = (what: string, weapon: string, shape: unknown, life?: { from: number; until: number }, form?: string): void => { laid.push({ what, weapon, shape, ...(life ? { life } : {}), ...(form ? { form } : {}) }); };
+    // a tell's twin (see `tellTwins`): the ring the scene lists on the ground at the tell's own point, as wide as the tell reaches from it
+    const layTell = (what: string, w: TellWords): void => { laid.push({ what, weapon: PYRE_LOOK, shape: { kind: 'ring', x: w.x, y: w.y, rInner: 0, rOuter: w.shape === 'box' ? Math.hypot(w.x2 - w.x, w.y2 - w.y) : w.size }, tell: w }); };
     for (const what of whats) {
+      // THE TELLS BEFORE THE HIT (see `tellTwins`): each the hit's whole shape as its rule lays it (src/sim/weapons: greatsword.ts l.60 to l.68, frost_horn.ts l.33,
+      // pyre_nova.ts and frostfire_maelstrom.ts l.33 the last radius, saints_ray.ts l.52 and l.74, cathedral_of_dawn.ts l.60, storm_falcons.ts l.214), the first rank's
+      // numbers or the evolved row's by name from the data, no Area and no growth of the mount's power, on the way the rules face him (frame.ts, facingAngle).
+      // `tellCut1` `tellCut2` the Greatsword's two side cuts, `tellOath` the Crimson Oath's cut all round, `tellHorn` the Frost Horn's cone, `tellPyre` the Pyre Nova's
+      // whole circle, `tellRay` the Saint's Ray's beam, `tellEye` the Eye of Dawn's two, `tellStar` the Cathedral's star of beams, `tellMaelstrom` the Frostfire
+      // Maelstrom's circle, `tellDive` a dive's circle at the nearest living body.
+      if (what.startsWith('tell')) {
+        const face = facingAngle(st);
+        const here = { x: at.x, y: at.y, x2: at.x, y2: at.y };
+        const first = (name: SettingName): number => settingNumbers(name)[0] ?? 0;
+        const beam = (look: string, way: number, length: number, half: number): void => layTell(what, { look, shape: 'box', x: at.x + (Math.cos(way) * length) / 2, y: at.y + (Math.sin(way) * length) / 2, x2: at.x + Math.cos(way) * length, y2: at.y + Math.sin(way) * length, size: half, angle: way, arc: 0 });
+        const cut = /^tellCut([12])$/.exec(what);
+        if (cut) {
+          const arc = first('w_greatsword_arc_deg') * DEG, over = (settingNumber('w_greatsword_overlap_deg') * DEG) / 2;
+          const grows = (cut[1] === '1' ? 1 : -1) * LEFT > 0;
+          const lo = grows ? face - over : face - arc + over, hi = grows ? face + arc - over : face + over;
+          layTell(what, { look: 'greatsword', shape: 'sector', ...here, size: first('w_greatsword_radius_L'), angle: (lo + hi) / 2, arc: (hi - lo) / 2 });
+        }
+        if (what === 'tellOath') layTell(what, { look: 'greatsword', shape: 'sector', ...here, size: settingNumber('w_greatsword_radius_L_evolved'), angle: face + TURN / 2, arc: TURN / 2 });
+        if (what === 'tellHorn') layTell(what, { look: 'frost_horn', shape: 'sector', ...here, size: first('w_horn_length_L'), angle: face, arc: (first('w_horn_angle_deg') * DEG) / 2 });
+        if (what === 'tellPyre') layTell(what, { look: PYRE_LOOK, shape: 'circle', ...here, size: Math.min(first('w_pyre_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0 });
+        if (what === 'tellMaelstrom') layTell(what, { look: 'frostfire_maelstrom', shape: 'circle', ...here, size: Math.min(settingNumber('f_frostfire_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0 });
+        if (what === 'tellDive') layTell(what, { look: 'storm_falcons', shape: 'circle', x: near.x, y: near.y, x2: near.x, y2: near.y, size: settingNumber('w_falcons_strike_radius_L'), angle: 0, arc: 0 });
+        if (what === 'tellRay') beam('saints_ray', face, first('w_ray_length_L'), settingNumber('w_ray_width_L') / 2);
+        if (what === 'tellEye') { const n = settingNumber('w_ray_beams_evolved'); for (let b = 0; b < n; b++) beam('saints_ray', face + (b * TURN) / n, settingNumber('w_ray_length_L_evolved'), settingNumber('w_ray_width_L') / 2); }
+        if (what === 'tellStar') { const n = settingNumber('f_cathedral_beams'); for (let b = 0; b < n; b++) beam('cathedral_of_dawn', face + LEFT * b * settingNumber('f_cathedral_beam_step_deg') * DEG, settingNumber('f_cathedral_beam_length_L'), settingNumber('f_cathedral_beam_width_L') / 2); }
+        continue;
+      }
       // THE PYRE NOVA'S RING (dev/pyre.ts, a draft): `pyre1g20` the ring of the first rank on tick 20 of its growth, `pyreEg32` the evolved row's rings on tick 32 of the
       // first's growth (the second starts `w_pyre_second_ring_after_s` after it), as the rules lay them (src/sim/weapons/pyre_nova.ts: bandAt, the life of the growth),
       // the last radius the row's own with no Area, under the weapon's cap; the page's switch `pyreAs` names the painter
@@ -1473,6 +1516,16 @@ const effectsDev = {
     // `censerNone`: the ride's own circle is taken out and none is laid: the still WITHOUT the smoke, against which a sheet's script measures where the smoke lies on the still with it
     const mine = laid.some((l) => l.weapon === 'censer') || whats.includes('censerNone');
     const kept = (st.shapes ?? []).filter((sh) => !(mine && (sh as unknown as { weapon: string }).weapon === 'censer'));
+    // the tells' twins (see `tellTwins`): for this page from here on the ring's look is painted by the tell's painter for a twin, and by nothing for any other ring
+    tellTwins.clear();
+    laid.forEach((l, i) => { if (l.tell) tellTwins.set(shapes[i]!.id, l.tell); });
+    if (tellTwins.size > 0) {
+      register('shape', PYRE_LOOK, ANY, (item, sink) => {
+        const w = tellTwins.get(item.id);
+        // the place as the scene shows the twin's (between two ticks it follows him as the scene moves it), the rest the tell's own words
+        if (w) tellPainter({ ...item, look: w.look, shape: w.shape, x: item.x, y: item.y, x2: item.x + (w.x2 - w.x), y2: item.y + (w.y2 - w.y), size: w.size, size2: 0, angle: w.angle, arc: w.arc, state: TELL } as WorldItem, sink);
+      });
+    }
     scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, events as never);
     // the Pyre Nova's ring stands for the picture as the Censer's circle does: the scene reads the list of shapes anew at every draw
     stood = mine || laid.some((l) => l.weapon === PYRE_LOOK || l.weapon === STONE_LOOK || l.weapon === HATCHET_LOOK || l.weapon === GLAIVE_LOOK) ? { tick: now, shapes: [...kept, ...shapes] } : null;
