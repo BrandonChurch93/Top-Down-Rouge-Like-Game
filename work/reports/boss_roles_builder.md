@@ -335,6 +335,146 @@ fixtures lay the Bombardier by the wall, so it now walks in before the ring. Eac
 its check kept; the signature files' tests are their owners' and are asked of them. All of it STATED until
 the red and the cure are committed and run.
 
+## J2b: THE STANDARD AT THE RING'S WALL: the other side for the wall, but never onto the rider (LA1 l.151 first; O1810; Dec 6, 2026, 5:37 PM MT)
+
+Signed J2b. THIS BLOCK'S MERGE MOVES `src/data/MANIFEST.json` ON THE SEAT'S BRANCH (and `src/data/views.json`
+with it; the data set is `a5efab54` where it was `de035cc1`): the data builder's `615f86da`, merged by J2's
+yes of 4:12 PM MT, on top of the facing's pushed `0626ef28`, for the one row the wall reads. The lead's ruling
+of 3:56 PM MT, (2) and (3): the side of the fall \"away from the rider first; where the reach of the lying pole
+on that side would cross the wall of the ring, the other side; where both cross, the side that keeps more of
+it inside\", the reach \"ONE DATUM of the data\". Then his ruling of 4:55 PM MT on my measure (a standard at the
+wall, the knight 2.61 L from it on its inner side: it fell to his side and lay over him): \"THE PLAN GOES FIRST
+(boss-cards/LA1-borderland-keep.md l.151: a toppled standard never falls on the rider) ... the other side, BUT
+ONLY where the lying pole does not cover the rider (your measure: the lying pole's box against his body
+circle); where it would cover him, it falls away from the rider and the pole lies out through the wall, which
+is the lesser fault and a fault of look alone, listed for the giants painter\". For J2's read and run; not a
+hand-in until he names it.
+
+### What moves
+
+| Commit | What |
+|---|---|
+| `c6d6dc4368298a2dbadf4c79364bb351b1b2a2d1` | RED: `tests/sim/boss/warlord-standard-wall.test.ts` (new, 6 tests) |
+| `0ee2f37f3f7bff1c6197f722ccfd21c67ecba3d8` | the merge of the data builder's `615f86da5be76e2cf76dbdf4f6f6c3dcef32fb7f` (54 files: `src/data/` 9, `pipeline/` 28, `tests/data/` 11, `kit/addenda/` 5, his report; none of the seat's) |
+| `c0b5e10066b40c22300a61230371893af9abd8de` | the wall's cure: `src/sim/boss/warlord.ts` (`fallSide`, `WarlordSeams.standard` may answer `lieL`), `src/sim/boss/warlord-la1.ts` (`LIE_REACH`) |
+| `8770c92c56ab1c371d53ff74186790c81922e256` | RED, the plan first: the same test file, 7 tests, two expects of mine turned (below) |
+| `3153611e33652cc10848588b6877d7e2de3fc090` | the cure, the plan first: `src/sim/boss/warlord.ts` (`fallSide`, `lieOf`) |
+
+- **The rule as it stands** (`fallSide`, asked on the tick the standard comes to lie): away from the rider.
+  Where the far end of the pole lying on that side would come beyond the ring's wall and the other side has
+  the longer floor, the other side, but only where the pole lying THERE would not touch the rider's body
+  circle; where it would, away from him as first, and the pole lies out through the wall. With floor enough
+  on the side away from him the wall is not asked.
+- **The reach is the data's**: `warchief.standard_lie_reach_L`, a pick of the data (2.62 L, the giants
+  painter's measure of his picture at the size `warchief.standard_radius_L`), read by `pickNumber` in
+  `warlord-la1.ts`; no number of it is typed. The land answers `lieL`, the far end's length from the
+  standard's place: the body's radius and the reach at the body's size. Plain 3.12 L, stronger form 3.744 L
+  (the giants painter's word of 5:01 PM MT: this count IS what his picture draws; the stronger form is drawn
+  with the plain lying key at its scale, its own key in no pack, its reach UNKNOWN if ever packed).
+- **A land that names no `lieL`, a fight with no ring**: the wall is not asked; the side is the fall's as it
+  was in `ce3745f0`.
+- **TWO EXPECTS OF MINE TURNED**, both in `warlord-standard-wall.test.ts`, both written in `c6d6dc43` under
+  the ruling of 3:56 PM MT and turned in `8770c92c` under the ruling of 4:55 PM MT: (1) \"where the pole fallen
+  away from the rider would cross the wall, it falls to the other side\" had the knight on the line where it
+  comes to lie; it now puts him clear of it, and a new test beside it holds him under it and expects the fall
+  away from him; (2) \"where the pole would cross the wall on both sides, the side that keeps more of it
+  inside\" the same, with a case added for the knight under the pole. No other expect turned, none loosened,
+  none removed; no test of another file moved.
+
+### PICKS
+
+1. The pole's box (the ruling names no width, the data holds none of the pole): from the standard's place to
+   the pole's far end along the level line, as wide as the standard's body (its radius to either side); a
+   circle of `rider_body_radius_L` about the knight's place on the topple tick that touches the box is
+   covered. It is wider and longer than the painted pole (whose foot stands on the rim of the body's circle,
+   the painter's word): the other side is refused a little sooner than the picture needs. To undo: a width
+   and a foot of the pole from a row of the data.
+2. \"Would cross the wall\": the pole's far end alone is asked, a point on the level line through the
+   standard's place; an end that lies on the wall itself does not cross. To undo: the pole's width counted.
+3. Two floors of one length where both cross: away from the rider, as first. To undo: one side named.
+4. No side away (the rider and the Warchief both on the pole's line) and a side that would cross: the side
+   with the longer floor; floors of one length, or floor enough on both: no side named, as before. To undo:
+   no side named on that line at the wall either.
+5. The stronger form's reach is the row's at its larger size (`warchief.standard_radius_strong_L` over
+   `warchief.standard_radius_L`), the body's radius counted before it. To undo: the row alone, from the
+   standard's place, in both forms.
+
+### MEASURED (this machine, alone on it; clocks Mountain Time)
+
+| What | Command | Result | Clock |
+|---|---|---|---|
+| red on `c6d6dc43` (the facing's data) | `nice -n 15 npx vitest run tests/sim/boss/warlord-standard-wall.test.ts` | 6 failed of 6, each \"the picks hold no value named warchief.standard_lie_reach_L\" | 4:53:08 to 4:53:20 PM |
+| red on the merge `0ee2f37f` | the same | 3 failed, 3 passed of 6 (\"expected 1 to be -1\", \"expected undefined to be -1\") | 4:53:47 to 4:53:59 PM |
+| the wall's cure `c0b5e100` | `npx tsc --noEmit -p .`; the five standard files | exit 0; 27 of 27 passed | 4:54:36 to 4:54:48 PM |
+| red on `8770c92c` (the plan first) | the wall's file | 2 failed, 5 passed of 7 (\"expected -1 to be 1\") | 4:57:42 to 4:57:54 PM |
+| the cure `3153611e` | `npx tsc --noEmit -p .`; the five standard files | exit 0; 28 of 28 passed | 4:58:20 to 4:58:31 PM |
+| the boss folder on `3153611e` | `nice -n 15 npx vitest run tests/sim/boss` | exit 0; 277 files passed, 4 skipped; 4,679 tests passed, 41 skipped, 12 todo | 5:11:13 to 5:17:50 PM |
+| the quick list (`work/INTEGRATION.md` l.1059) | `nice -n 15 npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0; 160 files; 1,394 passed, 38 skipped, 4 todo | 5:17:50 to 5:31:03 PM |
+| the build | `npm run build` | exit 0 | 5:31:03 to 5:31:18 PM |
+
+**THE STORED RIDES ON THE NEW DATA SET** (J2's condition (c) of 4:12 PM MT; by file and test; I cured none
+and recorded none). Against the facing's sha: one test fewer passed and one more skipped in the quick list,
+four more skipped in the boss folder, no red.
+- `tests/sim/integration/stored-rides.test.ts`: \"the shortest stored ride of this tree's data set, played
+  anew, meets every checkpoint of its file ...\" is SKIPPED (`it.skipIf(mine.length === 0)`): no stored ride
+  is of this tree's data set. Its other test passed.
+- `tests/sim/boss/skylord-block-what.test.ts`: 4 of 11 skipped (its test 7, once per stored ride,
+  `it.skipIf(!ofThisDataSet(s.file))`); on the facing's sha the folder's count of skips was four lower.
+- `tests/bots/replays.test.ts`: 10 of 10 PASSED, not red as J2 expected: it reads each file of
+  `replays/` against its line of the README and plays none.
+- By reading, not by a run: the 4 files of `replays/` and the 10 of `judged/` all carry the data hash
+  `de035cc1`; the tree's is `a5efab54`. 0 of 14 are of this data set. `npm run replay` NOT RUN (it would
+  refuse them, STATED by the data builder).
+
+### HOW OFTEN THE LAST CASE COMES (the lead's order of 4:55 PM MT), on my two toppling rides
+
+The two measures of `warlord-ride.test.ts` that run with `WARCHIEF_RIDES=1` (the kiter at the standard, from
+the level's start), played by a test of mine that is in no commit on two states of the two files of mine, the
+rest of the tree `3153611e`: D the merge alone (`0ee2f37f`: the fall away from the rider, no wall), E the wall
+with the plan first (`3153611e`). MEASURED 4:59:39 to 5:07:20 PM MT, 2 of 2 passed on each. The case of each
+topple is counted by that test from the state the topple tick left (the knight's place is that tick's, after
+his step). In both rides the Warchief plants the standard 0.60 to 0.77 L from the wall on the pole's line, so
+EVERY topple of the two rides is a topple at the wall.
+
+| Ride | Topples | The other side taken, the knight clear | THE LAST CASE: away from him, out through the wall | The knight on the standard's own place |
+|---|---|---|---|---|
+| plain, LA1.6, seed 20261202 | 8 | 3 (ticks 49,112; 53,187; 53,950) | **3 of 8** (ticks 50,471; 51,857; 52,622: he 0.51 to 1.71 L along the line on the long side, 0.33 to 0.72 L off it) | 2 (ticks 49,880; 51,254: he within 0.15 L of it; it falls to the long side, floor enough) |
+| strong, LA1.9, seed 20261202 | 2 | 1 (tick 50,343) | **1 of 2** (tick 51,549: he 0.71 L along, 0.10 L off) | 0 |
+
+On D the same topples: plain 6 of 8 lay out through the wall (the 3 and the 3), strong 2 of 2. So the wall's
+rule halves the fault of look on these rides and leaves 4 of 10 for the giants painter: the pole's picture
+cut at the wall. In the 2 topples with the knight on the standard's own place the box of pick 1 touches him
+whichever side it falls to (he stands inside the standard's circle); the painted pole begins at the circle's
+rim, 0.5 L out, and his circle is 0.36 L: by the picture it does not lie on him (my reading of the painter's
+word, no still made).
+
+### THE RIDES, before and after this writing
+
+D and E as above; C is the facing's `10296502` on the old data set (the block below). The four rides on E
+MEASURED 5:07:20 to 5:11:13 PM MT, on D 5:32:01 to 5:35:51 PM MT, 4 of 4 passed on each.
+
+| Ride | End, last tick | Last hash on C | on D (the merge) | on E (the wall) | C to D | D to E |
+|---|---|---|---|---|---|---|
+| my still recorder, LA1.9, seed 20261202, the wide window | as on C: stopped after its third Muster Line, 56,022 steps; 55,396 | `bb12569190808c52` | `877b80aa4849d096` | `877b80aa4849d096` | MOVED | EQUAL |
+| my still recorder, LA1.9, seed 20261202, the upright phone | as on C: 55,514 steps; 54,908 | `c064d7e29eebfa78` | `2346fd9f356f05e8` | `2346fd9f356f05e8` | MOVED | EQUAL |
+| `warlord-ride.test.ts`, the short ride, plain (LA1.6) | as on C: the knight fell after 625 ticks of fight, 66 and 99 hits; 805 | `72ac0832a376194b` | `1df4ccc2f41a78f2` | `1df4ccc2f41a78f2` | MOVED | EQUAL |
+| `warlord-ride.test.ts`, the short ride, strong (LA1.9) | as on C: the knight fell after 1,165 ticks of fight, 73 and 151 hits; 1,345 | `5f7ea71ce5ccb07d` | `3adfadddfd008bd0` | `3adfadddfd008bd0` | MOVED | EQUAL |
+| the toppling ride, plain (LA1.6) | as on C: the Warchief died after 5,579 ticks of fight, 8 topples, 429 and 1,198 hits; 54,298 | `a563572d9ab62547` | `72860edf617012db` | `72860edf617012db` | MOVED | EQUAL |
+| the toppling ride, strong (LA1.9) | as on C: the knight fell after 2,374 ticks of fight, 2 topples; 51,905 | `ff67bb2aa5628632` | `18957e81485983c5` | `18957e81485983c5` | MOVED | EQUAL |
+
+Every end, every count of hits, every bar and every last tick is equal on C, D and E. The last hash MOVED
+from C to D on all six, by the data merge alone (the two files of mine are not in it; which of the merge's
+rows moves the hash is UNKNOWN, not looked for). From D to E, the wall, it is EQUAL on all six. The side
+written moved as the rule says: plain, `fall` on the 1,060 lying ticks, D 1 on 773 and -1 on 287, E 1 on 402
+and -1 on 658; strong, on the 274, D -1 on all, E 1 on 145 and -1 on 129; `facing` through the heave on 960
+and 240 ticks on both. The last hash is equal over the wall because no standard lies on the last tick.
+
+### NOT RUN
+
+`npm run replay`; the whole `npm test` (the lead's order); nothing over main `d76bc4f5` (J2's word of 4:54 PM
+MT: the merge of main is his); no still of a standard lying at the wall; the scene's and the painter's sides
+of `stand.fall` (`agent/scene-t55`, `agent/world-giants`: STATED by them, not read by me on this head).
+
 ## J2b: THE WARCHIEF HEAVES THE STANDARD UP FACING THE SIDE IT FELL TO: the rules write his `facing` through the raise (LA1 l.149; Dec 6, 2026, 4:52 PM MT)
 
 Signed J2b. The lead's ruling of 3:56 PM MT, (1), on the giants painter's still of 3:45 PM MT (with the pole

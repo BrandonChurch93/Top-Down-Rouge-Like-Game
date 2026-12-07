@@ -166,8 +166,11 @@ export interface WarlordSeams extends BeatSeams {
    * With an answer the role keeps a body for it: a circle of `radiusL` about the pole's foot, the banner's
    * place, with a bar of `full` health (the body's `hp` over its `maxHp`), a target while the standard is
    * planted and stands and `takes` is true. Null, or no seam: the banner is no target.
+   * `lieL`, where the land names one: how far the far end of the toppled, lying pole is from the standard's
+   * place along the level line it lies on, in L (`fallSide` keeps it inside the ring's wall by it). None
+   * named: the wall is not asked.
    */
-  standard?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { radiusL: number; full: number; takes: boolean } | null;
+  standard?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { radiusL: number; full: number; takes: boolean; lieL?: number } | null;
   /**
    * The planted, standing standard lost health: what it lost since the role last looked, and what its bar
    * has `left`. The answer, when this topples the standard, is how long the Warlord stands open while it
@@ -1139,13 +1142,15 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * A body that leaves the field (the Warlord died, the signature gives the standard up, another module
    * removed it) keeps the word it had and loses its `until`: nothing raises it.
    */
-  function sayStand(state: State, own: WarlordOwn, body: Enemy, part: Enemy): void {
+  function sayStand(
+    state: State, ctx: Ctx, fight: BossFight, own: WarlordOwn, body: Enemy, part: Enemy, lie: { lieL: number; halfL: number } | null,
+  ): void {
     const tick = state.clock.tick;
     const how = own.toppled ? 'lie' : own.planted ? 'planted' : 'held';
     if (part.stand?.how !== how) {
       part.stand = { how, since: tick };
       // The tick it comes to lie: the side it falls to (`fallSide`). A stand that is not 'lie' names none.
-      const fall = how === 'lie' ? fallSide(state, own, body) : null;
+      const fall = how === 'lie' ? fallSide(state, ctx, fight, own, body, lie) : null;
       if (fall !== null) part.stand.fall = fall;
     }
     if (how === 'lie' && own.phase === 'raise' && own.until > tick) part.stand.until = own.until;
@@ -1171,12 +1176,66 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * PICK (the same; the contract's "absent ... on a lying part whose maker names no side"): the rider and
    * the Warlord both on the pole's line, no side is named and the painter draws it as it stood. To undo:
    * a side named there.
+   *
+   * THE WALL (the lead's ruling of Dec 6, 2026, 3:56 PM MT, on the giants painter's still: fallen away from
+   * the rider beside the wall, the lying pole lay out through it): "THE SIDE OF THE FALL is chosen by the
+   * rules on the topple step: away from the rider first; where the reach of the lying pole on that side
+   * would cross the wall of the ring, the other side; where both cross, the side that keeps more of it
+   * inside." `lieL` is how far the pole's far end lies from the standard's place (the land's word,
+   * WarlordSeams.standard; a length of the data, none typed here). The floor it has on a side is the level
+   * line from the standard's place to the ring's wall on that side; it crosses where that is shorter than
+   * `lieL`. With no `lieL` named, or no ring, the wall is not asked and the side is as above.
+   *
+   * THE PLAN FIRST (the lead's ruling of 4:55 PM MT on my measure, a standard at the wall with the rider
+   * on its inner side fell to his side and lay over him; l.151): "the other side, BUT ONLY where the lying
+   * pole does not cover the rider (... the lying pole's box against his body circle); where it would cover
+   * him, it falls away from the rider and the pole lies out through the wall, which is the lesser fault
+   * and a fault of look alone". So the other side is taken for the wall only where the pole lying there
+   * would not touch his body circle (`rider_body_radius_L` about his place on the topple tick).
+   * PICK (the ruling's "the lying pole's box" names no width, and the data holds none of the pole): the
+   * box runs from the standard's place to the pole's far end along the level line and is as wide as the
+   * standard's body, its radius to either side of the line; a circle that touches the box is covered. To
+   * undo: a width of the pole from a row of the data.
+   * PICK (the ruling's "would cross the wall" names no width of the pole and no part of it): the far end
+   * of the lying pole alone is asked, a point on the level line through the standard's place; an end that
+   * comes to lie on the wall itself does not cross. To undo: the pole's width counted too.
+   * PICK (the ruling's "the side that keeps more of it inside" names no side for two floors of one
+   * length): there the side away from the rider, as first. To undo: one side named.
+   * PICK (the ruling begins "away from the rider first" and names no side where none is away, the rider
+   * and the Warlord both on the pole's line): there, where a side would cross the wall, the side with the
+   * longer floor; two floors of one length, or floor enough on both: no side named, as above. To undo: no
+   * side named on that line at the wall either.
    */
-  function fallSide(state: State, own: WarlordOwn, body: Enemy): 1 | -1 | null {
+  function fallSide(
+    state: State, ctx: Ctx, fight: BossFight, own: WarlordOwn, body: Enemy, lie: { lieL: number; halfL: number } | null,
+  ): 1 | -1 | null {
     const foot = own.banner.x;
     const from = state.rider.pos.x !== foot ? state.rider.pos.x : body.pos.x;
-    if (from === foot) return null;
-    return from < foot ? 1 : -1;
+    const away = from === foot ? null : from < foot ? 1 : -1;
+    const ring = fight.ring;
+    if (lie === null || !ring) return away;
+    const lieL = lie.lieL;
+    // The floor on the pole's level line from the standard's place to the wall: to the right, to the left.
+    const up = own.banner.y - ring.y;
+    const half = Math.sqrt(Math.max(0, ring.r * ring.r - up * up));
+    const right = ring.x + half - foot;
+    const left = foot - (ring.x - half);
+    if (away === null) {
+      if ((right >= lieL && left >= lieL) || right === left) return null;
+      return right > left ? 1 : -1;
+    }
+    const there = away > 0 ? right : left;
+    const other = away > 0 ? left : right;
+    if (there >= lieL || there >= other) return away;
+    // The other side keeps more of the pole inside: taken, but never onto the rider (l.151). The pole's box
+    // lying there, from the standard's place to its far end, against his body circle.
+    const end = foot - away * lieL;
+    const at = state.rider.pos;
+    const along = Math.max(Math.min(foot, end) - at.x, 0, at.x - Math.max(foot, end));
+    const across = Math.max(Math.abs(at.y - own.banner.y) - lie.halfL, 0);
+    const reach = ctx.data.number('rider_body_radius_L');
+    if (along * along + across * across <= reach * reach) return away;
+    return away > 0 ? -1 : 1;
   }
 
   /**
@@ -1216,6 +1275,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   function standLeft(part: Enemy | undefined): void {
     if (part?.stand) delete part.stand.until;
   }
+
+  /** The lying pole of a standard, for `fallSide`: its far end from the standard's place, and half its width. */
+  const lieOf = (spec: { radiusL: number; lieL?: number }): { lieL: number; halfL: number } | null => (
+    spec.lieL === undefined ? null : { lieL: spec.lieL, halfL: spec.radiusL }
+  );
 
   /**
    * The standard as a target (a land's signature, WarlordSeams.standard): its body is made the tick the
@@ -1260,7 +1324,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           if (fall) {
             topple(state, ctx, fight, fall.openS);
             // T51: it lies from this tick, the hit's own (Enemy.stand).
-            sayStand(state, own, body, part);
+            sayStand(state, ctx, fight, own, body, part, lieOf(spec));
           }
         } else {
           part.hp = own.standardHp;
@@ -1317,7 +1381,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     }
     part.ai['stands'] = stands;
     // T51: how it stands, beside its way (Enemy.stand).
-    sayStand(state, own, body, part);
+    sayStand(state, ctx, fight, own, body, part, lieOf(spec));
     // Planted, it stands at the pole's foot; held up (the Roar, the Muster Line), it is in the Warlord's hands.
     const at = own.planted ? own.banner : body.pos;
     part.prev.x = part.pos.x;
