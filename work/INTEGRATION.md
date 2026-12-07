@@ -1458,3 +1458,36 @@ The place a hit on the knight came from (9:40 PM MT, Dec 6; OWED O199; the lead'
 The marks' edges over the weapons' effects (10:16 PM MT, Dec 6; the lead's order of 10:03 PM MT; `game-plan/ENEMIES-lords.md` l.31): `WorldItem.edges?: true`, the sentence of `WorldItem.maker` turned to `makerOf(hazard)`, and `WorldSink.riderBox?()`, in `src/contracts/world.ts` (lent for these three words alone); `NO_MAKER`, `makerOf` and the guard `makerStrays` in `src/sim/contract/maker.ts`, a row of the bed. Red first: 9 of 15 and tsc 12 lines (51c365fd). No sender moved and no hash moves. The scene's builder lists the edges and fills `riderBox`; the marks' painter paints the two edges less both boxes. A PICK: a word of its own beside `line`, and the item says `line` too.
 
 The words two modules share in a bag (12:26 AM MT, Dec 7; OWED O433, O43, O44, O1884; the lead's yes of Dec 6, 10:05 PM MT): `DIRECTOR_WORDS`, `CARRY_WORDS`, the readings `lessonOf`, `ringGapAt`, `crossingAt`, `promisedBodies`, `carryOf`, `carryBack` and the guard `directorWordsStray` in `src/sim/contract/director-words.ts`, a row of the bed. Red first: 17 of 17 and tsc 4 lines (6584e785), and 17 of 17 again with the ride lengthened to the first ring (96015691). Held on the real loop by `tests/sim/integration/director-words-ride.test.ts`. Nothing is moved and no hash moves: the enemies' builder turns his eight reads into calls. A PICK: readers over the bag, not fields of the state.
+
+## O158: the two readings of exact-rules H4, for the lead's ruling (1:51 AM MT, Dec 7; no code; every line here is STATED, read and not run)
+
+What stands today. `resumeSim` (`src/sim/loop/sim.ts` l.476) takes a saved state up exactly as it stood: every body in its place, every mark, shot and tell with its clock. The save keeps the rules' whole state of the last checkpoint (`src/app/core.ts` l.1690, `saves.checkpoint(sim.saved(), ...)`). No player meets either reading yet: "Resume is on no road yet" (`src/app/core.ts` l.853; `src/app/game.ts` l.466).
+
+READING 1, THE LETTER: a take-up from the store lays the field anew. The plan's lines, `game-plan/GAME-PLAN-exact-rules.md` but where named:
+- l.125 (H4): "For waves, place the saved enemy counts at legal screen-edge positions, in stable order; use the nearest legal inner edge point if the map is too narrow. Respawn them with their matching saved type and current health"; "On resuming live play, replay its full warning and start the same boss at full health and the opening phase, not its recorded tell or old helper positions."
+- l.119 (H1): "Do not attempt to save moving attack shots or tell progress for resuming combat."
+- `LEAD-RULINGS.md` l.53 (LR27): "enemies come back at the screen edge in the saved number; a fight in progress restarts from its warning with the boss at full health".
+- l.225 (J19, a check output of the plan): "On returning live, warning restarts, same boss opens at full health and no old projectile".
+- l.265: "A call or refresh does not erase work, reroll the offer or let a half-resumed strike hit immediately."
+- l.197 (I7): "explains a boss restart if relevant"; `src/data/text.json` l.2563, `menu.resume.boss_note`: "This fight restarts at its warning. The boss returns at full health." (`LEAD-RULINGS.md` l.512, LR389).
+
+READING 2, THE WHOLE STATE: the take-up is exact, as built. Its lines: l.112, "Save exact current run"; l.229 (J23), "Resume brings back the same collected gold, wave clock and spent charge"; and H1's "Do not attempt" read as leave for a save that could not hold a shot, where ours holds every one. A strike is then not half resumed: it is resumed whole, behind the Resume panel (I7) and a press.
+
+What each changes at play.
+- Reading 1, in the waves: the player comes back with nobody beside him and no mark on the ground; the bodies walk in from the edge, so he has the time of that walk to find his hands. The price: Pause, Save and leave, Resume is a way out of any ring of bodies and any tell, as often as he likes, at no cost in the waves. In a fight: the boss is whole again and its warning runs again, so leaving in a fight costs him what he had dealt; the field is not cleared and the warning's loot not paid a second time.
+- Reading 2, in the waves: he comes back into the very tick he left, ringed as he was; a tell with a tenth of a second left lands a tenth of a second after his press. No way out is given. In a fight: the boss keeps its hurt and its phase; J19 fails by its letter, the line of `menu.resume.boss_note` is never true, and LR389's picture shows a thing the game does not do.
+- Reading 1 asks a new door of the contract and work of six owners as I count them (the enemies' with the director, the boss's, the boss roles', the lords', the weapons', the app's); reading 2 asks none.
+
+My pick: READING 1. Six lines of the plan say it in one voice, one of them a check output and one a sentence the player is shown; reading 2 has one word ("exact", l.112) that its own row turns toward banking ("no terminal records or grants"), and the accident that our save is larger than the plan's. To undo: the app calls `resumeSim` as it stands, which stays for the tests and the bed.
+
+What reading 1 would be, each point my pick and each the lead's to turn:
+1. THE DOOR: `resumeSim` stays exact. A second door of the loop, `resumeRide(state, modules, options)`, takes the state up and then calls one new optional door of each module, `resumed?(state, ctx)`, once, in the order of `MODULE_NAMES`; the app calls it for a take-up from the store alone. A return from the background or from Pause in one sitting is no resume of H4 (l.195, I6: "the run goes on from the pause"; l.167).
+2. THE SAME BODIES, MOVED: a body keeps its id, kind and health (H1: "enemy IDs and health"); its owner lays it at the edge and takes its strike in progress off. Not picked: new bodies by count, which would turn every id a bag holds.
+3. WHERE: the director's own spawn place (`src/sim/director/index.ts` l.261, legal inside a map's walls already), body after body in id order. Its stream stands in the save, so one save gives one field however often it is taken up.
+4. WHAT GOES: every hazard of an enemy and every weapon's shape in flight. A pool that lingers goes too. Not picked: G2's way (l.95, "existing pools keep their remaining lives and are harmless"), which the plan says of Rise and not of Resume.
+5. A WARNED EVENT of the director (a stampede, a ring): its warning begins again whole, as a boss's does.
+6. THE FIGHT: the boss module's `resumed` makes the fight anew at its warning with `fieldClearAt` behind it and the warning's loot marked paid; the Runner's budget and an escaping Runner as H4 says; a Revive decision first.
+7. NO STORED RIDE MOVES: no stored ride takes a save up. A ride taken up "gives no replay file" today (`src/sim/loop/README.md` l.21) and would not after.
+8. WHEN: with the round that puts Resume on its road (rows O154, O156), not before: until then no player can meet it.
+
+UNKNOWN: how long the walk in from the edge is on each view; whether those owners' doors fit one round. NOT DONE: any of it.
