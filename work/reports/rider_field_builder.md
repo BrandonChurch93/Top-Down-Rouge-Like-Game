@@ -1,3 +1,77 @@
+## Dec 7, 2026, 4:05 AM MT: O199, THE SENDER OF THE PLACE A HIT CAME FROM (riderHit.pos), ONE SHA OVER 65b58c12 (the lead's word of 3:37 AM)
+
+Branch `agent/rider-field-o199-sender`, made from 65b58c120118d92e9f44601d5adc5f103433a8ef. The contract's part
+4b88ec4a6ef1dd6015eb6b20e7ff6af3637d2ede ALREADY LIES UNDER it (MEASURED, `git merge-base --is-ancestor`: true;
+it came in by my merge 1b830a09b); nothing was merged for this row. MANIFEST not moved. Never rebased, never
+forced. Free disk 3242 MB (MEASURED, `df -m`, 4:05 AM; under 4 GB). For the round after the movers round.
+
+THE COMMITS
+1. fc1f552f, RED FIRST: `tests/sim/rider/hit-pos.test.ts` alone.
+2. 7e84529b, the sender: `src/sim/rider/index.ts`, three places and one import, nothing else.
+3. this entry.
+
+THE RULE AS BUILT (the contract's words: src/sim/contract/events.ts at `riderHit`, modules.ts at
+`RiderHit.pos`, hits.ts `hitPlace`; the plan: game-plan/BALANCE-feel.md l.252, "away from the attacker";
+kit/REQUESTS.md l.25, R9)
+- `land` sends the event riderHit with `pos`, a pair of the event's own, where the hit names a place; with
+  none the key is left out. The place is read for nothing else: no damage, no timer, no state.
+- A body's touch (takeHits, the contact caller): the place of the body whose touch it was, on that tick.
+- A mark or a shot (takeHits, the hazard caller): `hitPlace(h.shape, r.pos.x, r.pos.y)` of the contract, the
+  one reading, at his place on the tick it lands. An owner that stands, one that is gone and none read alike.
+- `rider.hurt`: the hit is passed on as handed, so a place its maker names is sent, and none stays none. No
+  module calls rider.hurt today (MEASURED by rg over src, 3:38 AM).
+PICKS: none new.
+
+THE TEST (`tests/sim/rider/hit-pos.test.ts`, seven tests; limits named: RIDE_LIMIT_MS 240,000 for the ride,
+TEST_LIMIT_MS 60,000 for the read of the plan and the contract)
+- the plan's line and the contract's words are read from their files;
+- a touch names the body's place, a pair of its own (the body moved after: the event's pair stands);
+- a mark or a shot names hitPlace for a circle, a ring, a sector, a capsule, a box and a holed shape, each with
+  an owner that stands, one that is gone and none;
+- at his place on the tick it lands: one lane, two knights, two places;
+- rider.hurt: a place is sent on as a pair of the event's own; with none the event holds no key `pos`;
+- the same state hash with a place and with none;
+- THE REAL LOOP, with the still knight: the bed's start and first seed, one steer, then none, health filled
+  each tick, until five touches land: no riderHit strays (riderHitPosStrays), every touch names a place within
+  the touching body's radius and rider_hurt_radius_L of him.
+No expected number is typed: places are the bodies' own or hitPlace's, sizes are settings.
+
+MEASURED (Dec 7, 2026, MT; each run alone, niced, nothing beside it)
+- RED on 65b58c12, 3:40 AM, the file alone: 5 failed, 2 passed (the two that pass hold the words read and
+  that no state moves, which a tree with no sender also meets).
+- GREEN on the sender's tree, 3:41 AM, the file alone: 7 passed.
+- THE GATE on the sender's tree (uncommitted then, the same bytes as 7e84529b), 3:42:41 to 3:54:47 AM:
+  `npx tsc --noEmit` 0; `npx vitest run tests/sim/rider tests/sim/field` 100 files passed, 2078 tests passed,
+  1 expected fail, 0 failed; `npm run build` 0.
+- `npx vitest run tests/sim/integration tests/sim/contract/rider-hit-pos.test.ts` on 7e84529b, 3:57:27 to
+  4:04:12 AM: 42 files, 41 passed, 1 FAILED; 427 tests: 385 passed, 37 skipped, 4 todo, 1 failed. The bed asks
+  riderHitPosStrays of every event of every ride there: no fault of it.
+- THE ONE RED IS NOT THE SENDER'S: `tests/sim/integration/stored-rides.test.ts`, "checkpoints of
+  replays/la1-1-death.json: expected 18 to deeply equal 40". Run again alone at 4:04 AM with
+  src/sim/rider/index.ts as 65b58c12 has it (the rest of the tree as 7e84529b): the same red, and the lines it
+  receives are the same to the byte (md5 of the received lines of both logs: 7bc1ed98...; 17 hashes each). It
+  stands on the tree under this row (J2's rules ahead of the stored rides, which wait for the round's one
+  recording). I did not go further into it: no file of it is mine.
+
+DOES A STORED RIDE MOVE? NO.
+- STATED from the code: an event is no part of the state (the contract's events.ts at riderHit: "the key moves
+  no hash"); `land` and its callers read the place for nothing; hitPlace reads the shape and his place and
+  writes nothing; the scene's reader on this tree (src/scenes/level/model.ts, riderHit) reads `from` alone, so
+  no picture moves until the scene builder's own commit.
+- MEASURED by a probe, never committed, which I PLAYED (I recorded none): the inputs of
+  judged/la1-5-none-seed-20261202-wide.json (15,861 steps) and judged/la1-5-none-seed-20261202-ipad.json
+  (18,166 steps) through createSim with every real module, the state's hash taken every 300 steps and at the
+  end, on 65b58c12 (3:40 AM) and on the sender's tree (3:41 AM): 54 of 54 and 62 of 62 hashes the same, the
+  same end (death at tick 5,517 and 7,575). The hits on him: 25 and 20, all touches; 0 named a place before,
+  25 of 25 and 20 of 20 after.
+- NOT PLAYED: the other nine rides of judged/ and the rides of replays/ (but for stored-rides.test.ts's
+  la1-1-death above, the same with and without the sender).
+
+NOT RUN: the whole `npm test` (the plan-values check, and vitest beyond tests/sim/rider, tests/sim/field,
+tests/sim/integration and the contract's one file: tests/sim/boss, enemies, weapons, scenes, sound, app, world,
+bots, tools); `npm run replay`; `npm run bots`; no page, no film.
+UNKNOWN: how his flinch looks with the place read; the reader is the scene builder's and is not on this tree.
+
 ## Dec 7, 2026, 3:35 AM MT: O297, THE READER OF A SENT GUARD'S HARMLESS TOUCH, ONE SHA OVER J2 a001a4c3 (the lead's row of 3:02 AM; the boss roles builder's mail of 3:06 AM)
 
 Branch `agent/rider-field-o297-reader`, made from J2 a001a4c30cc51c16e211ed8bd723ea5ca40c0e51 (fetched by its full
