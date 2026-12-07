@@ -41,7 +41,7 @@ STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026.
 SOURCES = ['src/world/bodies/index.ts']
 # the two windows of the order, by the names of config/showcase.json, in the sheet's order
 WINDOWS = {'wide': 'the computer (wide)', 'phoneUpright': 'the upright phone'}
-LARGE = 2          # the enlarged cell: each pixel of the still this many times, no smoothing
+LARGE = 3          # the enlarged cell: each pixel of the still this many times, no smoothing
 FIELD_RADII = 8    # the field cell: this many of his radii to each side of the body with the word, of the probe's wider cut (the sheet's 3 MB)
 PAD, GAP = 10, 16
 GROUND, WORDS, MARK = (24, 24, 26), (236, 236, 236), (236, 236, 236)
@@ -124,10 +124,12 @@ def window(key):
         if lv['wordHeld'] is None:
             stop(f"{where(lv)}: {look} was met with the word and the ride saw no body carry it")
         ia, ib = Image.open(os.path.join(ROOT, a['file'])).convert('RGB'), Image.open(os.path.join(ROOT, b['file'])).convert('RGB')
-        if ia.size != ib.size:
-            stop(f"{key}: {look}: the two stills are of two sizes, {ia.size} and {ib.size}")
-        D.must_differ(ia, ib, f"{key}, {look}, plain of {a['level']} beside tougher of {b['level']}")
-        differ[f'{key} {look}'] = D.measure(ia, ib)[1]
+        # the view's scale is the tick's own (the camera's): where the two boxes of four radii differ in size, the
+        # middle both hold is what is set against each other; the cells show each still whole
+        side = min(ia.width, ib.width)
+        mid = lambda im: im.crop(((im.width - side) // 2, (im.height - side) // 2, (im.width - side) // 2 + side, (im.height - side) // 2 + side))
+        D.must_differ(mid(ia), mid(ib), f"{key}, {look}, plain of {a['level']} beside tougher of {b['level']}")
+        differ[f'{key} {look}'] = D.measure(mid(ia), mid(ib))[1]
         looks[look] = {'level': lv['level'], 'said': note(n), 'firstWord': {'tick': b['tick'], 'waveS': b['waveS'], 'id': b['id']}, 'wordFirstHeld': lv['wordHeld'],
                        'beside': b['beside'], 'heldThen': b['heldThen'], 'stills': {'plain': still(a), 'tougher': still(b)}} | ({'plainElsewhere': elsewhere} if elsewhere else {})
         field = Image.open(os.path.join(ROOT, b['field']['file'])).convert('RGB')
@@ -141,21 +143,21 @@ def window(key):
         fd = ImageDraw.Draw(framed)
         fd.polygon([(14 + fx - 6, 1), (14 + fx + 6, 1), (14 + fx, 12)], fill=MARK)
         fd.polygon([(1, 14 + fy - 6), (1, 14 + fy + 6), (12, 14 + fy)], fill=MARK)
-        cells = [(ia, f"{a['level']}, no word: {line['first']}"), (ib, f"{b['level']}, the word: {line['further']}"),
-                 (ia.resize((ia.width * LARGE, ia.height * LARGE), Image.NEAREST), f"without the word, each pixel {LARGE} times"),
-                 (ib.resize((ib.width * LARGE, ib.height * LARGE), Image.NEAREST), f"with the word, each pixel {LARGE} times"),
-                 (framed, f"{b['level']}, tick {b['tick']}: the field round the body with the word (the two ticks), 100 percent")]
+        cells = [ia, ib, ia.resize((ia.width * LARGE, ia.height * LARGE), Image.NEAREST), ib.resize((ib.width * LARGE, ib.height * LARGE), Image.NEAREST), framed]
         probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
-        head = f"{WINDOWS[key].upper()} {said['width']}x{said['height']}: a regular {name_of(look)}, the first two cells at 100 percent"
-        widths = [max(im.width, int(probe.textlength(t, font=font)) + 4) for im, t in cells]
-        h = max(im.height for im, _ in cells) + 52
-        row = Image.new('RGB', (max(sum(widths) + GAP * (len(cells) - 1), int(probe.textlength(head, font=font)) + 4), h), GROUND)
+        head = (f"{WINDOWS[key].upper()} {said['width']}x{said['height']}: a regular {name_of(look)}. The cells from the left: without the word in {a['level']} at tick {a['tick']}, the part {line['first']}, 100 percent "
+                f"({a['pxPerL']:.1f} px a L); with the word in {b['level']} at tick {b['tick']}, the part {line['further']}, 100 percent ({b['pxPerL']:.1f} px a L); the same two with each pixel {LARGE} times; "
+                f"the field round the body with the word on that tick, 100 percent, the two ticks outside the picture at his column and his row.")
+        wide = sum(im.width for im in cells) + GAP * (len(cells) - 1)
+        lines = S.wrap(probe, head, font, wide)
+        top = 24 * len(lines) + 6
+        row = Image.new('RGB', (max(wide, max(int(probe.textlength(l, font=font)) for l in lines) + 4), top + max(im.height for im in cells)), GROUND)
         draw, x = ImageDraw.Draw(row), 0
-        draw.text((0, 2), head, font=font, fill=WORDS)
-        for (im, t), w in zip(cells, widths):
-            draw.text((x, 28), t, font=font, fill=WORDS)
-            row.paste(im, (x, 52))
-            x += w + GAP
+        for i, l in enumerate(lines):
+            draw.text((0, 2 + 24 * i), l, font=font, fill=WORDS)
+        for im in cells:
+            row.paste(im, (x, top))
+            x += im.width + GAP
         rows.append(row)
         t, p = n['tougher'], n['plain']
         counts.append(f"{name_of(look)} in {lv['level']}: with the word {t['draws']} draws, picture {list(t['pictures'])[0]}, frames by part {t['parts']}; without it {p['draws']} draws"
@@ -194,7 +196,7 @@ def main(bed):
         *([f"THE TREE IS A PROOF BED: {bed}."] if bed else []),
         f"THE WORD: a body is tougher by its own word (Enemy.tougher, written at its spawn; the director's tier turns one learned role a block of the minute pattern). The setting tier2_from_level is {said['tier2FromLevel']}: the level before it and the levels from it on were ridden. On the first tick a living body of the look stood well inside the view, without the word and with it, that tick and the {said['after']} steps after it were drawn, and a note round the register's own painter wrote down, by the word of the body each item names, the picture the item carried and the part of every frame laid.",
         *[w for g in got.values() for w in g[5]],
-        "Each still is that first tick, cut at 100 percent of the game's window, four of his radii to each side: the two of a row are not the same pose and not the same place. The script stops where a drawn picture does not agree with the word of its body, where a frame of the wrong part is laid, and where the two stills of a row are one picture.",
+        "Each still is that first tick, cut at 100 percent of the game's window, four of his radii to each side (the view's scale is that tick's own, said over each cell): the two of a row are not the same pose and not the same place. The script stops where a drawn picture does not agree with the word of its body, where a frame of the wrong part is laid, and where the two stills of a row are one picture.",
         "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word, no measure): see the bodies' report of this sheet.",
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it.",
         STATUS,
