@@ -2,6 +2,35 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 5:01 PM MT: DV-T54l, B137 FROM THE ENTRY ON (the sound builder's row of 4:36 PM by the lead's word of 1:04 PM), THE MERGE OF MAIN d76bc4f5, THE TWO HAND LISTS READ AGAIN
+
+The code commit is 96e7ca8f8da94aa11fe80075cdcba9cb0791928b, on 12d661c8 (the merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1 into 615f86da, DV-T54k). The data set moved: a5efab54 to 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0. src/data/MANIFEST.json moved.
+
+### The row
+
+- `pipeline/sound-triggers.where.tsv` l.339, a row of a new kind: `fromEntry  B137  Bloodfen Mosquito Queen (LA3): wing buzz cut  attackBeat  strike`. The row gives the beat alone. The attacks (Swoop, Cross Swoop) and the body are read from the plan's words as before (game-plan/sound/cues.tsv l.449: "tell of S1 and tell of S4: the flight loop from entry on; the cut is the moment the loop stops, at the lock of the S1 tell (and of each lane of S4)").
+- `pipeline/lib/soundtriggers.mjs`: a boss row whose words open with a tell and whose cue has a fromEntry row starts at the row's beat of each attack named, in their order, and then at `enemySpawned.body` of its body, last. The reader stops by name on: two rows of one cue; a row of another trigger than attackBeat; a row with no beat; the plan's words no longer saying "from entry on"; a row no rule reads; the plan's row no longer bearing the name.
+- `src/data/sound-triggers.json`, cues.B137, MEASURED: `attackBeat enemy_la3_bloodfen_mosquito_queen|Swoop|strike`, `attackBeat enemy_la3_bloodfen_mosquito_queen|Cross Swoop|strike`, `enemySpawned.body enemy_la3_bloodfen_mosquito_queen`. The two |tell lines are gone. counts: lines 2,186 to 2,187, byTrigger enemySpawned.body 32 to 33.
+- `src/data/sound-ends.json` is byte for byte the same (MEASURED: git names it in no diff of 615f86da to 96e7ca8f; ends.B137 reads its four lines as before). Its provenance alone moved: the how of B137 now also says "the last body of the kind is gone" (the entry's own end, which was the second line already).
+- The return at the strike is the sound builder's PICK with the lead's yes (the plan names the cut and no return); it is said in the comment of the reader and of both tests. No new setting, no sound_ value.
+- Tests: `pipeline/tests/soundtriggers.test.mjs` (one test, red first at 4:48:42 PM: "the where file has no fromEntry row") and `tests/data/sound-triggers.test.ts` (one clause, 60,000 ms by the file's own constant; written after the row stood, so not seen red). No id, body, attack or beat is typed in either.
+
+### A FAULT OUTSIDE MY FOLDERS, expected by the sound builder's own mail: his pairing must ride the same round
+
+MEASURED on 96e7ca8f, alone, 4:53:56 to 5:00:57 PM: `npx vitest run tests/sound` = 22 files, 21 passed, 1 failed; 226 tests, 224 passed, 2 failed. Both in tests/sound/pairing.test.ts: main's maker of the pairing still starts B137 at the two tells, so the pairing now stands one cue apart from the view and main's src/sound/pairing-ahead.json is {}. The sound builder's head (agent/sound, 1c759bd1 at 5:01 PM by ls-remote) makes the three lines and its pairing-ahead.json names B137 (read by raw path); over my sha that file must go back to {}. Whether his head over mine is green is UNKNOWN: not merged, not run.
+
+### The two hand lists, read again on the merge of main
+
+- `pipeline/settings-unread.read.tsv`: 137 lines to 108. 29 rows of names the list now places are gone (18 level_up_* of the first block, level_up_rays_turn_s, level_up_pip_breath_s, the bar_lift pair, the hidden_hazard_marker pair, touch_stick_rest_strength, courtier.lure_bulge_L, the three results_*); three rows' lines moved in src/sim/weapons/iron_snares.ts (f_stormward_root_s and snare_root_s 84 to 113, f_stormward_snap_radius_L 77 to 106). MEASURED after: 0 readings that no longer stand, 0 names with no reading, 0 readings of a name the list now places; 104 of 104 read by hand; Not built 6.
+- `pipeline/words-unread.read.tsv`: 150 lines to 149: `run.pause.stalled` is named by a file now. MEASURED after: 0, 0, 0; 145 of 145 read by hand; Not built 27.
+
+### MEASURED (each run alone; times by the machine's clock, Mountain Time)
+
+- The merge: main fetched by its full sha (free disk 4.8 GB before), the two blobs main holds beyond bb603347 (tools/lib/git-hold.mjs, work/PICKS.md) fetched by blob sha; merged with no conflict. kit/addenda: no new file between 615f86da and the merge (the newest is 045, rowed).
+- `npm run data` 4:51:57 to 4:52:33 PM, exit 0: 271 node tests pass, 0 fail; 0 settings differ; data set 0d23a57c.
+- Own list 4:52:33 to 4:53:45 PM: data:check 0, plan-values 0, tsc 0, vitest tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts = 84 files, 389 passed, 0 failed, 0 skipped; build 0.
+- NOT RUN: the whole npm test (by the lead's order of 3:36 AM), the page check, the sound builder's head over this sha.
+
 ## Dec 6, 2026, 4:09 PM MT: DV-T54k, THE REACH OF THE WARCHIEF'S LYING STANDARD (the giants' painter's ask of 3:59 PM by the lead's ruling of 3:56 PM), and THE LA1.10 ROW CLOSED. src/data/MANIFEST.json and the data set MOVE: 1f399725 -> a5efab5418701455f2322947268de2386aa3900bf86a05678d74d0ad67c8c3c2
 
 The code commit is 88c8ba801e4233266e5e23b23e592d662d982cf1, on DV-T54j 61c87721 (which holds 14fb2abe, ed0c103e, 54f8906d, c12baf57 and the merge of the lead's head 2503fc89: MEASURED by merge-base --is-ancestor for 14fb2abe). Main was not merged (7e5612b0, by ls-remote at 4:08 PM); the second head of T53 was not merged into the pushed branch either, it was measured over (below).
