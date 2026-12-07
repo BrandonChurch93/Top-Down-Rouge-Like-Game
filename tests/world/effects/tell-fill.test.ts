@@ -7,7 +7,8 @@
 // and the lead has looked at the sheet.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
-import { REACH, greatswordReach, tellFill } from '../../../src/world/effects/reach';
+import { REACH, ROUND_ABOUT_HIM, greatswordReach, tellFill } from '../../../src/world/effects/reach';
+import { fusions, weapons } from '../../../src/data/index';
 import { installEffects } from '../../../src/world/effects/index';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
@@ -70,6 +71,75 @@ describe('the tell of a round (the Pyre Nova, the Frostfire Maelstrom, a dive at
   });
   it('is what the fill lays for a cut all the way round of that radius', () => {
     expect(run(tellFill(), item(ROUND))).toEqual(run(greatswordReach(() => 1), item({ ...ROUND, shape: 'sector', arc: Math.PI })));
+  });
+});
+
+// THE ROUND ABOUT HIM, THE RIM (the lead's ruling of Dec 6, 2026, 6:38 PM MT on the sheet of the round three ways,
+// assets-src/fx-tell/proof/: "RULED, a working value until Brandon has seen it move: YOUR PICK, RIM, for a round
+// about him (Pyre Nova, Pyre of Kings, the Maelstroms); the small round of the dive stays whole. ... Build RIM in
+// the games painter, red first, ... still switched OFF in the game."): the same layers as the whole round, each
+// a ring of its own outer radius whose inner share is dealt evenly from REACH.rimFrom to REACH.rimTo, so the
+// middle is clear and the fill stands whole from rimTo of the radius out to the soft rim.
+describe('the tell of a round about him (the Pyre Nova, the Pyre of Kings, the Maelstroms): the rim', () => {
+  /** The strength at `share` of the round's radius from its middle: one less the product of what each layer lying there lets through. */
+  const at = (l: Shape[], share: number): number => stacked(l.filter((s) => (s.p0 ?? 0) * s.sx <= share * ROUND.size && share * ROUND.size <= s.sx));
+  it('is the whole round\'s own layers, each a ring: as many, on the round\'s own middle, each of the radius and the strength the whole round\'s layer has, in the pale steel, no picture', () => {
+    const rim = run(tellFill('rim'), item(ROUND));
+    const whole = run(tellFill(), item(ROUND));
+    expect(rim.shapes.length).toBe(REACH.layers);
+    expect(new Set(rim.shapes.map((s) => s.shape))).toEqual(new Set(['annulus']));
+    rim.shapes.forEach((s, i) => {
+      const w = whole.shapes[i]!;
+      expect([s.x, s.y, s.sx, s.sy, s.colour, s.alpha]).toEqual([w.x, w.y, w.sx, w.sy, w.colour, w.alpha]);
+      expect(s.sx).toBeLessThanOrEqual(ROUND.size + 1e-9);
+    });
+    expect(near(Math.max(...rim.shapes.map((s) => s.sx)), ROUND.size)).toBe(true);
+    expect(rim.pictures).toEqual([]);
+  });
+  it('leaves the middle clear: no layer reaches further in than rimFrom of its own radius, so nothing is laid inside rimFrom of the soft rim\'s inner edge', () => {
+    const rim = run(tellFill('rim'), item(ROUND));
+    for (const s of rim.shapes) expect(s.p0).toBeGreaterThanOrEqual(REACH.rimFrom - 1e-9);
+    expect(Math.min(...rim.shapes.map((s) => s.p0! * s.sx))).toBeGreaterThanOrEqual(REACH.rimFrom * (1 - REACH.softR) * ROUND.size - 1e-9);
+    for (const share of [0, 0.1, 0.25, REACH.rimFrom * (1 - REACH.softR) - 1e-6]) expect(at(rim.shapes, share), `at ${share}`).toBe(0);
+  });
+  it('stands whole, at the ruled strength, from rimTo of the radius out to where the soft rim begins, and nowhere stronger', () => {
+    const rim = run(tellFill('rim'), item(ROUND));
+    for (const s of rim.shapes) expect(s.p0).toBeLessThanOrEqual(REACH.rimTo + 1e-9);
+    for (const share of [REACH.rimTo, (REACH.rimTo + 1 - REACH.softR) / 2, 1 - REACH.softR]) expect(near(at(rim.shapes, share), REACH.alpha), `at ${share}`).toBe(true);
+    for (let k = 0; k <= 200; k++) expect(at(rim.shapes, k / 200)).toBeLessThanOrEqual(REACH.alpha + 1e-9);
+    expect(at(rim.shapes, 1 + 1e-6)).toBe(0);
+  });
+  it('rises evenly from the clear middle to the whole band and shows no ruled line inside: never weaker further out, every layer begins at a radius of its own, no two further apart than two even steps', () => {
+    const rim = run(tellFill('rim'), item(ROUND));
+    let last = 0;
+    for (let k = 0; k <= 400; k++) { const v = at(rim.shapes, (k / 400) * REACH.rimTo); expect(v).toBeGreaterThanOrEqual(last - 1e-9); last = v; }
+    const inner = rim.shapes.map((s) => s.p0! * s.sx).sort((a, b) => a - b);
+    const step = ((REACH.rimTo - REACH.rimFrom) * ROUND.size) / (REACH.layers - 1);
+    for (let i = 1; i < inner.length; i++) {
+      expect(inner[i]! - inner[i - 1]!).toBeGreaterThan(0);
+      expect(inner[i]! - inner[i - 1]!).toBeLessThanOrEqual(2 * step);
+    }
+    for (const s of rim.shapes) expect(s.alpha).toBeLessThanOrEqual(1 / 30 + 1e-9);
+  });
+  it('is the rim for a round alone: a wedge, a lane and a beam are laid as without the word, and the small round of a dive (no word, or `whole`) stays whole', () => {
+    const BEAM = { shape: 'box', x: 1, y: 1, x2: 3, y2: 0.4, size: 5, angle: 0.3 } as const;
+    for (const shape of [WEDGE, LANE, BEAM]) expect(run(tellFill('rim'), item(shape))).toEqual(run(tellFill(), item(shape)));
+    expect(run(tellFill('whole'), item(ROUND))).toEqual(run(tellFill(), item(ROUND)));
+    expect(new Set(run(tellFill(), item(ROUND)).shapes.map((s) => s.shape))).toEqual(new Set(['sector']));
+  });
+  it('is no danger mark and reads no word of the player and no tick: the pale steel alone, never over the ruled strength, the same under every Flashing word, with Reduce Motion and at any tick; nothing for a round of no size', () => {
+    const plain = run(tellFill('rim'), item(ROUND));
+    expect(new Set(plain.shapes.map((s) => s.colour))).toEqual(new Set([REACH.colour]));
+    expect(stacked(plain.shapes)).toBeLessThanOrEqual(REACH.alpha + 1e-9);
+    for (const word of [{ flashing: 'reduced' }, { flashing: 'off' }, { now: 9_999 }, { now: undefined }] as Partial<WorldSink>[]) expect(run(tellFill('rim'), item(ROUND), word)).toEqual(plain);
+    expect(run(tellFill('rim'), item({ ...ROUND, flags: 4096, t: 0.9, stateSince: 3, until: 5 }))).toEqual(plain);
+    expect(run(tellFill('rim'), item({ ...ROUND, size: 0 })).shapes).toEqual([]);
+  });
+  it('names the rounds about him by their ids of the data (the lead\'s ruling: the Pyre Nova with its evolved Pyre of Kings, the Maelstrom), and a dive is not among them', () => {
+    const ids = new Set([...Object.keys(weapons), ...Object.keys(fusions)]);
+    expect([...ROUND_ABOUT_HIM]).toEqual(['pyre_nova', 'frostfire_maelstrom']);
+    for (const id of ROUND_ABOUT_HIM) expect(ids.has(id), id).toBe(true);
+    for (const dive of ['storm_falcons', 'the_wild_hunt']) { expect(ids.has(dive), dive).toBe(true); expect(ROUND_ABOUT_HIM).not.toContain(dive); }
   });
 });
 
