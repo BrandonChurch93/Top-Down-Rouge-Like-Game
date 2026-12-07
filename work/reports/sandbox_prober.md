@@ -2,6 +2,101 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 5:26 AM MT: the lost-context check failed once in the lead's trial: the cause, and the check made firm (M12.7); the wing's 60 frames against the forecast of LA1
+
+THE ORDER (the lead, 4:47 AM): in the rehearsal on 20350da9 `node tests/doorways/lost-context-check.mjs` failed
+once on one line, "paused: a run rides by the clock and the player pauses it (pause, not taken) ... at step 386",
+the lines after it saying tick 1; run again alone it passed (taken, step 490, tick 334). WANTED: (1) the cause by
+the code and the log, and whether a player on a slow phone meets the same thing at a ride's first step; (2) the
+check made firm: it waits until the ride goes before it presses pause, and a Pause of the page's own is a line of
+its own and does not read as a failed pause. And (5:20 AM) ONE QUESTION on the wing's 60 frames; it is at the end.
+
+(1) THE CAUSE: the page's rule of the stalled picture. No other rule was found.
+- READ in the code. `src/sim/loop/accumulator.ts` `frame`: one frame longer than the stall, with the player's
+  switch `pause_on_focus_loss` on, gives no tick and is told as stalled. The stall is `src/data/views.json`
+  `frameStallPause` (game-plan/BALANCE-feel.md l.412). `src/app/core.ts` `frame`: a stalled frame, where no
+  overlay of the rules stands, sends the page's own input `focusLost` and takes one step so that the Pause shows,
+  and keeps the frame's length and tick for the Pause that says why. `src/app/game.ts` `loop`: only the land's
+  first picture, drawn with no step before the clock begins, is free of the rule. The switch is `on` from the
+  start (`src/data/settings.json`).
+- READ in the lead's two logs. In the failing run the PLAYED part stood at `{"screen":"pause","steps":80,
+  "inputs":36,"last":"focusLost"}` before its own loss (the good run: teach_captions, 0 inputs): about 36 stalled
+  pictures. Its line "at the loss the game pauses" therefore passed with a Pause already standing: it proved
+  nothing there. In the paused part the Pause stood at tick 1 (the rules' steps count on under a Pause, hence
+  386), and the press on `pause` was not taken because a Pause stood.
+- MEASURED, the fault made again on my machine (four cores, no graphics card). The check as it was (the file of
+  4428b46f, copied beside the others for the run and deleted after it, in no commit), beside four busy loops, ON
+  PURPOSE NOT ALONE, 5:11:47 to 5:15:34 AM: exit 1; the same line FAIL (pause, not taken); the played part at
+  screen pause with 23 inputs, the last `focusLost`, before its loss, and its line of the loss PASS.
+- MEASURED, a scratch probe of the ride's start (`/tmp/t56c/probe.mjs`, in no commit; 1280 by 720). Alone, niced,
+  4:54:11 to 4:54:37 AM, three rides: the longest picture after the first tick 216.6, 216.7 and 249.9 ms, none
+  over the stall, no Pause of the page's own. Beside four busy loops, 5:02:17 to 5:02:36 AM, two rides: a picture
+  of 766.6 ms and one of 616.7 ms straight after the first tick, and the Pause laid at tick 1 and at tick 2, the
+  rules' last input `focusLost`.
+- MEASURED, whose time the long pictures are (`/tmp/t56c/js.mjs`, in no commit; alone, niced, 5:03:50 to 5:04:12
+  AM, three rides): of the pictures after the first tick, 117 to 267 ms long, the page's own script ran 6 to 34 ms
+  (one of 136.8 ms at the first tick). The rest is the browser's drawing on this machine's software card. The
+  land's first picture, which the rule leaves out, held 233 to 278 ms of script.
+
+DOES A PLAYER MEET IT (said apart, as asked). By the code, yes, wherever one picture after the land's first lasts
+longer than the stall while the field runs and the switch is on: the ride pauses at that step, and the Pause says
+why. It is the plan's own rule, not a fault of the build. Whether a slow phone's pictures at a ride's start are
+that long is UNKNOWN: no phone was measured. What is MEASURED is this machine alone: a ride's first pictures take
+about half the stall, with no graphics card. One thing READ and not chased, the apps builder's: `focusLost` is
+sent again at every later stalled picture while the Pause already stands (36 in the lead's log, 23 in mine); they
+stand in the ride's record as inputs.
+
+(2) THE CHECK MADE FIRM. RED 8ccb2e81c (11 clauses red on the old wait, the first tick alone), built 7d5415e37,
+the tries c6e70afeb.
+- `tests/doorways/ride-goes.mjs` (new, with its `.d.mts`): the wait, run in the page through window.game alone.
+  The ride GOES when five pictures have each shown a higher tick than the one before and the tick stands a
+  second of the rules past the first seen. A Pause that stands with no press of the check's is written down
+  (tick, step, the rules' last input, the screen, the length of the picture before, focus and sight), the Pause's
+  own row is pressed once, and the ride is waited for again. After twelve of them the next ends the wait. The
+  counts are the check's own; the stall and the rate are read by name.
+- `tests/doorways/lost-context-check.mjs`: both played pages wait by it and make the loss, or the press on
+  `pause`, in the same call of the page, with no picture between. A Pause of the page's own is a line
+  `lost-context: NOTE`, which judges nothing. Where no ride goes, one FAIL line says so by name ("NO RIDE GOES ON
+  THIS MACHINE NOW ... No failed pause of the player and no fault of the lost context: run the check again alone")
+  and the part's other lines are not judged.
+- PICK (the order's (2), "does not read as a failed pause"; STORES.md section 4, the seventh line): the played
+  part got the same wait and one new clause, since its line passed with a Pause standing: before the loss, read in
+  the loss's own call, the screen is a live ride's and no Pause stands. No older clause is loosened.
+- PICK (same line): a ride that goes on no try is a FAIL, not a pass with a note: the proof was not made.
+- The last line of the paused part says, where a Pause stands again after the fresh press, that it may be the
+  page's own. Words only; its judgement is as it was.
+
+MEASURED on the tree of c6e70afeb (4428b46f and these three commits; `dist/` built 5:09:53 to 5:10:18 AM, exit 0):
+- the check alone, niced, 5:24:21 to 5:25:33 AM: exit 0, 29 PASS (27 before, and the two lines of the wait), 0
+  NOTE, 0 FAIL. Nothing ran beside it.
+- the check beside busy loops, ON PURPOSE NOT ALONE (these runs judge the wait, not the game):
+
+| beside | tries | time (AM) | exit | what it said |
+| --- | --- | --- | --- | --- |
+| 2 loops | 5 | 5:16:48 to 5:18:34 | 0 | 29 PASS, 0 NOTE |
+| 3 loops | 5 | 5:18:42 to 5:20:30 | 1 | played went; paused: NOTE of six Pauses, then NO RIDE GOES |
+| 3 loops | 12 | 5:21:01 to 5:23:46 | 0 | 29 PASS, 2 NOTE (four Pauses in each part, each taken down, the ride then went) |
+| 4 loops | 5 | 5:15:44 to 5:16:36 | 1 | both parts: NOTE of six Pauses (pictures of 516.6 to 1,016.6 ms), then NO RIDE GOES |
+
+- the quick list, alone, niced, 5:25:37 AM: 35 files, 239 passed, 0 failed, 3 expected fail; tsc 0.
+- NOT RUN: the whole `npm test`, the played ride of 24 minutes, the draw cost, the stand-in check, the hand-paint
+  check, the page check. Four busy loops with twelve tries was not run. Free disk 3,378,118,656 B.
+- NOT YET the hand-in: this stands over 4428b46f. The ONE sha for the round after is made over the landed main
+  and measured on that tree.
+
+THE WING'S 60 FRAMES (the lead, 5:20 AM): NO, the forecast row does not count them. The ledger counts the common
+sheet as it lies under public/: `assets/common/common-0.webp`, 238 frames, 2048 by 1812, 14,843,904 B. The
+painter's cut as the lead gave it (STATED, his scratch): 298 frames, 2048 by 1924, 15,761,408 B, which is 917,504
+B more. With them, by my sum over the ledger's own bytes (STATED until the ledger is made on a tree that holds the
+sheet):
+
+| line | today | with the 60 frames |
+| --- | --- | --- |
+| LA1 forecast, the sum, against the lead's 297 for painted packs and the plan's about 300 | 296.5 to 297.4 MB | 297.4 to 298.3 MB (297,367,863 to 298,295,766 B) |
+| the same with the flash made at the draw | 291.0 to 291.9 MB | 291.9 to 292.8 MB |
+| LA1 forecast, played on the iPad, against the lead's 290 | 254.5 to 255.4 MB | 255.4 to 256.3 MB |
+| today's peak of the ledger (LA1.10) | 288.2 MB | 289.1 MB |
+
 ## Dec 7, 2026, 4:03 AM MT: LA1's forecast of 296.5 to 297.4 MB: whose cap it is, what is held at the played peak and what is drawn there (a measure and a list, nothing built)
 
 THE ORDER (the lead, 3:41 AM): the forecast of LA1 at 296.5 to 297.4 MB of 300: (1) whose number the cap is, (2)
