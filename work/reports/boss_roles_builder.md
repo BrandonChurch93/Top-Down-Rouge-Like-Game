@@ -146,6 +146,79 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE JOIN: T55's second head 657fe240 merged under the seat's three; the sixteen rides on it; the one field of LA1.10 (the lead's words of Dec 6, 2026, 10:31, 11:33 and 11:39 PM MT; written Dec 7, 2026, 12:53 AM MT)
+
+Signed J2. The lead at 10:31 PM: "merge this head under it (never rebase, never force), run your own list,
+and mail me ONE sha with: whether the merge touched a file of your piece, your measures with their hours,
+and whether a stored ride moves. Make no stored ride anew". At 11:33 PM: the second head in the first's
+place. At 11:39 PM: "probe it once on the join and say the one word or field that differs".
+
+THE HEAD is this report's commit (its sha is in the mail). The code and the tests are those of
+ab36d3d75229154cdec02d4e24529efba704528f, the merge of trial/t55's second head
+657fe2408c68602f7e04ca25c07482bc87446e52 (tree 8af647f6e850fb1dcddfdbb18c733967aac6b264, read back by me)
+into f55903f2705796027abfe94169602a4963a2bf32 (the Powder Ring, the wall and the figures over main
+6315bbcc). The first head 9909ab68 was never merged by me.
+OVER THE LANDED MAIN: T55 landed at 12:50 AM (the lead's notice of 12:53 AM) while the replay ended, as main
+82bb60995024b81c7349015be89c2c66b506280a (tree 385a08ac02cf8e47e0c25911898b6382d3db25c3, read back by me).
+6e28273596d898ae72410fcee0898503f16e7112 merges it into ab36d3d7: the diff of the two trees is
+work/PICKS.md alone (the lead's writing at the landing; git diff --stat, one file), so every figure below,
+measured on ab36d3d7's tree, is of this head's code and tests; nothing was run again after it. None of my
+lists' files, nor the build's or the replay's tool, names work/PICKS.md (rg). This commit adds this file
+alone. Against main 82bb6099 the head differs in the piece's 13 paths and no other.
+
+DID THE MERGE TOUCH A FILE OF THE PIECE: NO. No conflict. The merge brings 865 paths; the piece moves 13
+over main (src/sim/boss/bombardier.ts, warlord.ts, warlord-la1.ts, nine files of tests/sim/boss, this
+report); the two lists share none. In the seat's folder T55 moves others' files: src/sim/boss/breaker-la2.ts,
+grounds.ts, seven of src/sim/boss/lords, and eight of tests/sim/boss (the contract's wholeOf on
+marks-seen.ts, marks-window.ts and beat-travel-mouth.test.ts among them, as he told me at 6:48 PM).
+src/data/MANIFEST.json is not moved by me.
+
+MEASURED on ab36d3d7's tree, each alone on the machine, niced 15, nothing beside it:
+- tsc --noEmit: 0 (Dec 6, 11:40 PM).
+- tests/sim/boss: Dec 6, 11:40:57 to 11:49:19 PM, exit 0. 287 files (283 passed, 4 skipped); 4,720 passed,
+  37 skipped, 12 todo, 0 failed.
+- the quick list (tests/sim/contract, tests/sim/integration, tests/sim/loop, tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts, tests/bots/replays.test.ts,
+  tests/sim/rider/walls-clip.test.ts): Dec 6, 11:49:19 to 11:59:39 PM, exit 0. 171 files; 1,666 passed,
+  37 skipped, 4 todo, 0 failed.
+- npm run build: Dec 6, 11:59:39 PM to Dec 7, 12:00:12 AM, exit 0; dist 987 files, 151,857,367 B.
+- npm run replay, all sixteen: Dec 7, 12:00:12 to 12:50:29 AM, exit 1, 10 of 16 equal. Nothing stored.
+- Free disk: 2,691 MB before the fetch of 657fe240 (said to the lead first), 2,250 MB after the merge,
+  2,235 MB at 12:50 AM. Under 3 GB, said once; no new clone or tree.
+
+WHETHER A STORED RIDE MOVES: SIX, the same six as over main, each twice the same; the ten of la1-1 PASS.
+- The five la1-5 (the Powder Ring's): first unequal world ticks replays/la1-5-all-seed-0 13800; judged
+  la1-5-none-seed-20261202 ipad 14588, phone-sideways 13920, phone-upright 13914, wide 13912. The same ticks
+  and the same recorded and played hashes as on f55903f2's tree: T55's head moves none of the five before
+  the Powder Ring does. Their ends differ.
+- judged/la1-10-all-seed-20261203-ipad (the figures'), as T55's f169399d recorded it anew: checkpoint 66 of
+  191, step 19297, world tick 18793, recorded 698a68b76199b52c, played c92404c10d3af460; two plays give 191
+  equal checkpoints; the end the same (clear at tick 59711, end hash 9972a6f037d51de4) at 30, 60 and 120
+  pictures a second.
+
+THE ONE FIELD (my probe, /tmp, never committed; run once, Dec 7, 12:50:48 to 12:52:40 AM, exit 0; STATED
+until a test holds it): `Hazard.figures`. The probe plays the ride on this tree and at every checkpoint
+whose hash is not the recorded one hashes the state again with `figures` taken off its hazards. Of the 191
+checkpoints ONE differs, the 66th, and it is the one checkpoint of the ride where a hazard says figures:
+land 1, level 10, two hazards in their tell (ids 127 and 128, the two sides of a Muster Line), 127 with one
+figure (`enemy_la1_ogre_knight`), 128 with an empty list. With the key taken off both, the state's hash is
+698a68b76199b52c, the recorded one; put back, c92404c10d3af460, the played one. So nothing else of the
+state differs there, and the ride's course is the same to its end.
+SEEN in the same probe, for the lead's look at the row and not ruled by me: on that tell tick one guard of
+six shows (J2b's pick 5, the whole body inside the wall; his sheet's count of the tell is 2 of 6).
+
+A SLIP OF MINE: my line to the lead before the fetch of main was stamped "12:54 AM MT (clock read)"; the
+clock I had read stood at 12:53:13 AM, and the next read after the mail was 12:53:52 AM. A stamp typed a
+minute ahead of its read.
+
+NOT RUN: the whole npm test (the rule of T51; the lead's readers run it on the trial head in quarters); the
+built page in a browser; the first head 9909ab68. The quick list's files and tests rose by T55's own (171
+files where 167 stood): not looked into file by file.
+
+PICKS: none new in this block; the seat's fifteen stand as said (the Powder Ring 4 in
+src/sim/boss/bombardier.ts; the wall 5, one in src/sim/boss/warlord-la1.ts and four in
+src/sim/boss/warlord.ts; the figures 6 in src/sim/boss/warlord.ts).
+
 ## J2: THE FIGURES OF THE MUSTER LINE'S ROW (J2b's 6961e14e) READ AND RUN, joined over the wall's 3be3d85c; the sixteen rides on the seat's three (the lead's words of Dec 6, 2026, 9:00 and 10:24 PM MT; written 11:38 PM MT)
 
 Signed J2. The lead at 10:24 PM: 3be3d85c (the Powder Ring and the wall) "TAKEN for the round after T55";
