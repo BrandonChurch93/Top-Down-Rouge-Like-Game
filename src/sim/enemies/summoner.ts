@@ -4,8 +4,9 @@
 // "Respect ... safe route before starting" (l.399) asks Keep a way out (l.39) with the land's place
 // (takePlace below: a ring's disk; a cast with no ring lays no damage shape and asks nothing); a summon gives
 // "no independent experience or loot" (l.369): the module's kill reads `isSummon` (index.ts, paysNothing).
-// NOT BUILT: "Walk along the inner screen edge" (l.362): the body keeps the RitualBand and reads no edge of
-// state.view.
+// "Walk along the inner screen edge" (l.362) is stepInView below: the hand's walk keeps the body's box inside
+// state.view, along the edge where the band lies past it.
+import { hypot } from '../../core/math';
 import { rosterRaise, summonerRaiseCount } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, JsonObject, State, Vec } from '../contract/index';
@@ -205,6 +206,36 @@ function bear(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): vo
   play.marks = [];
 }
 
+/**
+ * "Walk along the inner screen edge on free ground, preferring `RitualBand`" (l.362; "with no off-screen
+ * conjuring"): the step of the hand's walk as it is taken, so that the body's whole box stays inside the
+ * rectangle shown (state.view). A step that ends inside comes back as it was given, the same two numbers.
+ * One that would end past an edge ends on the edge's inner line, so the body goes along the edge; a body
+ * that stands past it (it came into its band from off the screen) walks in to it, `reach` a tick at most.
+ * MEASURED (tests/sim/enemies/summoner-edge.test.ts): at the start value 0.75 the lesser half of the view is
+ * 4.584 L on the two judged phones against the band's far edge of 5.000 L, so there the band lies past the
+ * edge; at a view of 1 it lies inside on every judged window and this moves no step.
+ * PICK (ENEMIES-behaviours.md l.362 names the screen's inner edge and no measure of it): the edge is the
+ * rectangle of state.view, the body's whole box inside it (the box `onScreen` reads), with nothing taken off
+ * for the top HUD strip or a part of the HUD over the field; the walk round the band and the retreat are
+ * both held by it. To undo: give the step to `host.step` as it stands, in `think` below.
+ */
+export function stepInView(state: State, e: Enemy, dx: number, dy: number, reach: number): Vec {
+  const v = state.view;
+  const hx = Math.max(v.w / 2 - e.radius, 0);
+  const hy = Math.max(v.h / 2 - e.radius, 0);
+  const wx = e.pos.x + dx;
+  const wy = e.pos.y + dy;
+  const tx = Math.min(Math.max(wx, v.x - hx), v.x + hx);
+  const ty = Math.min(Math.max(wy, v.y - hy), v.y + hy);
+  if (tx === wx && ty === wy) return { x: dx, y: dy };
+  const sx = tx - e.pos.x;
+  const sy = ty - e.pos.y;
+  const len = hypot(sx, sy);
+  if (len <= reach) return { x: sx, y: sy };
+  return { x: (sx / len) * reach, y: (sy / len) * reach };
+}
+
 export const summoner: Hand = {
   // O297 (Hand.walks): the retreat and the walk round the band (l.362) are the body's walk between two casts;
   // its boss's pause and sending take them.
@@ -272,8 +303,9 @@ export const summoner: Hand = {
           return 'busy';
         }
       }
-      // PICK (ENEMIES-behaviours.md l.362, "Walk along the inner screen edge ... preferring `RitualBand`":
-      // the rules hold no screen): in the band it walks round the rider by its side, as a Skirmisher strafes.
+      // PICK (ENEMIES-behaviours.md l.362, "Walk along the inner screen edge ... preferring `RitualBand`",
+      // names no way of the walk inside the band): in the band it walks round the rider by its side, as a
+      // Skirmisher strafes; the screen's edge is stepInView's, below.
       dir = { x: -away.y * k.side, y: away.x * k.side };
     }
     // "retreat at Walk inside 2.40 L" (l.362, `summoner_retreat_inside_L`): nearer than that it walks
@@ -282,9 +314,11 @@ export const summoner: Hand = {
     // retreat's distance and the band): there it walks out to the band it prefers, directly away as well.
     if (d < ctx.data.number('summoner_retreat_inside_L')) dir = away;
     const stepLen = host.stride(e, 'Walk');
-    const went = host.step(e, dir.x * stepLen, dir.y * stepLen);
+    // "Walk along the inner screen edge" (l.362): the step as the view lets it be taken.
+    const step = stepInView(state, e, dir.x * stepLen, dir.y * stepLen, stepLen);
+    const went = host.step(e, step.x, step.y);
     const dt = 1 / ctx.data.stepHz;
-    e.vel = { x: dir.x * stepLen * went / dt, y: dir.y * stepLen * went / dt };
+    e.vel = { x: step.x * went / dt, y: step.y * went / dt };
     faceRider(state, e);
     return 'busy';
   },

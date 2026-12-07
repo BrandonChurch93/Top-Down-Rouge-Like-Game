@@ -24,6 +24,7 @@ import type { Enemy, State, Vec } from '../../../src/sim/contract/index';
 import { GAITS, bodyId, gaitSpeed } from '../../../src/sim/enemies/bodies';
 import { handOf } from '../../../src/sim/enemies/hands';
 import { num } from '../../../src/sim/enemies/reads';
+import { stepInView } from '../../../src/sim/enemies/summoner';
 import { RIDE_LIMIT_MS, VIEW_OF_ONE, closerViews, makeBed } from './driver';
 import type { Bed } from './driver';
 
@@ -190,7 +191,8 @@ describe('THE RULE: a Summoner walks along the inner edge of the view where its 
     const e = put(bed, { x: side.x * from, y: side.y * from });
     expect(past(bed.state, e)).toBeGreaterThan(0);
     const gap = past(bed.state, e);
-    const ticks = Math.ceil(gap / stride(bed)) + 1;
+    // The way in is not straight (the walk round the band goes on beside it), so the bound is twice the gap's own strides.
+    const ticks = (Math.ceil(gap / stride(bed)) + 1) * 2;
     holdBack(bed, e, ticks);
     let before = { ...e.pos };
     let longest = 0;
@@ -256,6 +258,31 @@ describe('THE RULE: a Summoner walks along the inner edge of the view where its 
     expect(worst).toBeLessThanOrEqual(ROUND);
     expect(dist(from, e.pos)).toBeGreaterThan(0);
   }, RIDE_LIMIT_MS);
+});
+
+describe('the step as the view lets it be taken (stepInView)', () => {
+  it('a step that ends inside the view comes back the very step, the same two numbers; one that would end past the edge ends on its inner line', () => {
+    const bed = bedOf(UPRIGHT, CLOSER);
+    const side = sideways(bed.state);
+    const inner = lesserHalf(bed.state.view) - BAND.radius;
+    const e = put(bed, { x: side.x * BAND.from, y: side.y * BAND.from });
+    const s = stride(bed);
+    // A step aslant, by the band's own two lengths: no round number.
+    const dx = (s * BAND.from) / BAND.to;
+    const dy = (s * BAND.radius) / BAND.to;
+    const kept = stepInView(bed.state, e, dx, dy, s);
+    expect(kept.x).toBe(dx);
+    expect(kept.y).toBe(dy);
+    // From a stride inside the edge's inner line, a step of two strides outward ends on the line.
+    e.pos = { x: side.x * (inner - s), y: side.y * (inner - s) };
+    const out = stepInView(bed.state, e, side.x * (s + s), side.y * (s + s), s + s);
+    expect(Math.abs((e.pos.x + out.x) * side.x + (e.pos.y + out.y) * side.y - inner)).toBeLessThanOrEqual(ROUND);
+    // From past the edge by more than the reach, the step in is the reach long.
+    e.pos = { x: side.x * (inner + s + s), y: side.y * (inner + s + s) };
+    const back = stepInView(bed.state, e, 0, 0, s);
+    expect(Math.abs(dist({ x: 0, y: 0 }, back) - s)).toBeLessThanOrEqual(ROUND);
+    expect(back.x * side.x + back.y * side.y).toBeLessThan(0);
+  }, READ_LIMIT_MS);
 });
 
 describe('the body the tests ride', () => {
