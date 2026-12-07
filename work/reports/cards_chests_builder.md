@@ -2,6 +2,16 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 6:16 PM MT: two tests of bombardier-la5 re-seated for the role's row O1807, as c2d19355 (asked by J2, the roles builder)
+
+- THE ASK (J2, 6:06 PM, STATED): on his agent/boss-2 21d3cbbd the Bombardier, in a locked ring, walks in before a Powder Ring where it stands farther from the ring's middle than ring.r less kit.ring.awayL (the lead's ruling of 4:52 PM on O1807, as J2 states it); two tests of mine that hold the signature against the plain kit go red, a cluster standing on his way in.
+- WHAT I DID: c2d193553f0b9d5df639d5f84671b8192b2741c3 (origin agent/signs-a-bomb-reseat), one commit over main d76bc4f5, one file, tests/sim/boss/bombardier-la5.test.ts, +16 lines: a helper drawnIn(f) stands the body on its own line from the ring's middle at max(0, ring.r - kit.ring.awayL - NEAR), read from the fixture, after park(f) in both runs of "the rings are the kit's own ... through a whole loop" and "the stronger form's loop comes to the barrel after the mine ring". Every check kept. src/data and MANIFEST do not move (a test file alone).
+- MEASURED, each alone, niced. On J2's src (his 23 changed src/** files read at 21d3cbbd by gh api, laid over main's tree uncommitted; not his whole head): the file before the re-seat 2 failed, 25 passed (6:07:18-22 PM); with it 27 passed (6:07:32-35 PM); my 29 land files of tests/sim/boss 585 passed, 0 failed (6:07:46-56 PM). On main d76bc4f5: tsc 0; tests/sim/boss 267 files passed, 3 skipped; 4,533 passed, 31 skipped, 11 todo, 0 failed (6:08:05-6:15:15 PM).
+- NOT RUN: J2's head as a checkout, the whole npm test, the build.
+- UNKNOWN: whether a walk in land 5 can be shut in by a cluster (J2 asked; I probed none).
+- ALSO: G2 asked at 6:12 PM which sha to bind toolTold over; answered 9b23475d (toolTold and MountTold.id, over main d76bc4f5). The mapper's O1818 (the word id at l.135, l.153 of hand-detail.test.ts) read, waits on nothing.
+- WAITING ON: the lead naming T54's landed main; O1758 on the way he names.
+
 ## Dec 6, 2026, 5:44 PM MT: 9b23475d TAKEN FOR THE ROUND AFTER T54; the stand-in's row is a YES after T54 lands
 
 - THE LEAD'S WORDS (5:44 PM, STATED): 9b23475d received at 5:42 PM, after the cut of T54 (made 5:33 PM, on trial since 5:35 PM with my 543bcd60, d3de8f3e and 79346309): TAKEN FOR THE ROUND AFTER T54. Both picks stand. He names the joined head of T54 when it is pushed; then I merge the landed main when he names it and measure again.
