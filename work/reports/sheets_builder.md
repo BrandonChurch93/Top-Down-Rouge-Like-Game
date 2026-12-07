@@ -12,6 +12,16 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE TSV READ ON THE JOIN OF THE MOVERS ROUND f53f743e (mailed 2:11 AM MT Dec 7, clock read; 5838 working minutes; disk free 11,114 MB)
+
+The lead's order of 2:10 AM: read my rows of pipeline/PICTURE-MEMORY.tsv on trial/t56-join f53f743e7c0ea3d1e0f1402cf2f5981d4dc941b8 (tree eb853338; b94bdb88 is under it); no push over the join. Nothing committed, the file restored after the reading.
+- MEASURED: `node src/app/doorways/picture-memory.mjs --check` FAIL ("is not current: make it again"). Written and read by git diff: 11 lines in, 7 out, one cause: KIT 101's four pictures of public/assets/ui/kit are not in the file (group base): chest.front.half.not_approved.png 816x674 2,199,936 B; coin.edge.not_approved.png and coin.face.not_approved.png 103x103 42,436 B each; light.ray.not_approved.png 147x1024 602,112 B; 2,886,920 B together.
+- Stale by it: `# sum base` (118 files 71.3 MB, should be 122 files 74.2 MB), `# peak` (285.3, should be 288.2 MB: 288,210,185 B, 8,789,815 B under the 297 line), six `# forecast` rows (LA1 becomes 296.5 to 297.4 MB, a forecast).
+- Not stale: the rows of every pack's sheets, the played row (the prober's), LEVELS.tsv, ASSETS.md. `pack --check` whole, 58,720,766 B.
+- Red on the join by it: tests/doorways/picture-memory.test.ts and tests/doorways/one-window.test.ts ("expected 370 to be 374"); of 3 files run 2 failed, 2 tests failed, 23 passed.
+- My pick, mailed: the prober runs `node src/app/doorways/picture-memory.mjs` after his `--write` of the played row.
+- NEXT, ruled 1:41 AM: the pack anew over the knight painter's wing cut 5f26f224 (60 frames in `common`), ONE sha over the landed sha of the movers round, when the lead mails it.
+
 ## THE ONE SHA FOR THE ROUND AFTER T55: agent/world-sheets-after-t55 b94bdb88f5dddbdf3a2078bca260aa1e119341c2 (handed by mail 12:40 AM MT Dec 7, this section written 12:41 AM, both by a clock read; 5748 working minutes since 12:53 AM Dec 3; disk free 11158 MB)
 
 Browser of every check: Chromium 156.0.8078.48 at /opt/pplx-chromium/chrome (software). MB = 10^6 bytes. Nothing was installed.
