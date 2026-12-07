@@ -420,7 +420,7 @@ describe('Briar Snags: the cap, the site and the land\'s place (the shared place
     expect(lay(bed, e, touching)).not.toBeNull();
   });
 
-  it('no snag over the mark of an attack in its tell, nor where the field gives no free floor', () => {
+  it('no snag over the mark of an attack in its tell; where the field gives no free floor for its disk the snag is laid all the same, with the key of the walls', () => {
     // The view of 1 by name: the elite stands a typed way down the field, in sight at that view alone, and
     // a body out of sight begins no tell (the gate's own test at the closer views: closer-view.test.ts).
     const bed = makeBed(undefined, VIEW_OF_ONE);
@@ -432,11 +432,16 @@ describe('Briar Snags: the cap, the site and the land\'s place (the shared place
     const mark = bed.state.hazards.find((h) => h.ownerId === elite.id && h.phase === 'tell')!;
     const onMark = { x: (mark.shape as { x: number }).x, y: (mark.shape as { y: number }).y };
     expect(lay(bed, e, onMark)).toBeNull();
-    // The field's free place of a disk that meets a solid is another place: no floor for the patch.
+    // The field's free place of a disk that meets a solid is another place. Until Dec 6, 2026 that left the
+    // snag out; by the lead's ruling of that day (12:05 PM MT; l.540, "clipped to dry playable floor at
+    // lock") it is laid and clipped: the snag stands at its anchor and carries the contract's key of the
+    // walls (./snag-walls.test.ts holds the cut).
     const blocked = { x: FAR.x, y: 0 - FAR.y };
     Object.assign(bed.ctx.modules.field, { freePlace: (_s: State, _c: unknown, pos: Vec, r: number): Vec => pos.x === blocked.x && pos.y === blocked.y ? { x: pos.x + r, y: pos.y } : pos });
-    expect(lay(bed, e, blocked)).toBeNull();
-    expect(lay(bed, e)).not.toBeNull();
+    const met = lay(bed, e, blocked);
+    expect(met).not.toBeNull();
+    expect(centre(met!)).toEqual(blocked);
+    expect(met!.clip).toBe('walls');
   });
 
   it('the snag takes the place its body held and holds it to its end; a body that holds none needs a free one', () => {
