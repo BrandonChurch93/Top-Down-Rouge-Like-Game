@@ -18,10 +18,19 @@ HOW (MEASURED, each run by me on the tree of e414482a, 11:03 to 11:19 PM MT, one
 
 THE FIGURES WRITTEN ON THE STRIPS (the ride's own rows; STATED, no test holds them)
 | strip | ring off him, most | knight on the glass, a step, warning | his own ride | picture over the ground, warning | from the lock |
-| computer, slide (1920 px wide) | 1.70 L | 2.37 px | 5.45 px | 5.83 px | 8.66 px a step for 12 steps, then 0 |
+| computer, slide (1920 px wide) | 1.70 L | 2.37 px | 5.45 px | 5.83 px | 8.66 px a step for 8 steps and a ninth of 1.26 px, then 0 |
 | computer, open | 0.00 L | 1.91 px | 5.36 px | 6.19 px | 2.15 px, then 0 |
 | upright phone, slide (1179 px wide) | 2.32 L | 2.66 px | 6.43 px | 8.28 px | 5.88 px (it follows him) |
 | upright phone, open | 0.00 L | 2.95 px | 6.57 px | 8.85 px | 6.44 px (it follows him) |
+
+CORRECTED 11:27 PM MT (the lead's question of 11:22 PM, numbers only; read from the ride's rows; STATED): my
+mail of 11:20 PM said "8.66 px a step for 12 steps". It is 8 steps of 8.656 px (steps 18221 to 18228) and a
+ninth of 1.264 px (18229), then 0: a way of 1.086 L, the ring's 1.08 L off him at the lock. The camera runs
+before the boss in a tick, so the lock's own step (18220) still shows the warning's aim. 8.656 px is 0.13333 L
+a tick at 64.92 px a L (1920 px over 29.576 L, the zoom 1.2323). 0.13333 L a tick is knight_ride_speed_L_s
+4.0 x (6 - 2) / 2 / 60: the length of the boss's glideRing (src/sim/boss/index.ts l.570, the pick logged under
+addendum 007 rule 6, "How it glides is the Builder's pick"), read by the cure's glideOf from the same three
+names. No figure of the cure. "Within two pictures (12 steps)" below stands.
 
 SEEN (each strip looked at whole, and cells of each at full size)
 - Computer: in every picture of the warning the knight is at the picture's middle and the faint ring is whole
