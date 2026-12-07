@@ -4,6 +4,44 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 112: A SHEET ONLY: THE RIM UNDER THE GREATSWORD'S BRIGHT CUT BESIDE HOUNDS WHO HAVE WALKED OFF IT (Dec 7, 2026; written 7:56 AM MT, clock read)
+
+My own next row (the lead's rule of Dec 6, 8:56 AM MT), named in the mail of MARKS 111 as fault (1) of my fresh
+eye. NO CODE: two proofs and this section over MARKS 111 bf6d16067ececf053d866085c5b70800bb60212c, on the branch
+agent/world-marks-grey-rim. It rides in no round (the rule of Dec 6, 7:49 AM MT).
+
+WHAT WAS RUN: dev/edge-pair-sheet.py, twice, on the stills of MARKS 111's walk (out/work/marks/walk-cure/, made
+on the merged tree by dev/edge-still.mjs --walk 12 --steps 4; not made anew), step 10, the dark floor.
+NOT RUN: the marks' list, tsc, the build, the whole npm test (no code moved; the figures of MARKS 111 stand for
+its tree).
+
+THE SHEETS, each HAND-SET, HELD (said in its head), software card, GPU UNKNOWN; three stills side by side, above
+at true size and below each pixel 3 by 3:
+- assets-src/marks/proof/Dusk Knight - the rim under the bright cut beside hounds who walked off it as built and with no box computer HELD - 3034x1116.png
+- assets-src/marks/proof/Dusk Knight - the rim under the bright cut beside hounds who walked off it as built and with no box upright phone HELD - 3574x1042.png
+MEASURED by the script before it wrote: as built against the lines with nobody's box, 2,059 pixels of the place
+differ on the computer (1,021 by more than a tenth of the scale), 2,913 on the upright phone (1,468); the third
+still, no edge lines laid, is NOT the first: 292 and 422 pixels differ.
+
+LOOKED AT by me: both sheets whole, each in two halves at 100 percent of the sheet.
+WHAT A FRESH EYE WOULD FAULT, by kit/FAULTS.md:
+- does not match the approved picture: as built, the dark and the pale line are washed pale grey under the
+  bright cut for about two hounds' lengths, from the left hound's head to past the middle hound's tail, and no
+  hound's body stands on the line there. With nobody's box the line holds dark all the way. The three hounds'
+  boxes of the view lie corner to corner along the rim; the rim crosses each box at a corner where the hound's
+  picture is not. The fade adds a length at either end, no more. It is the ruled leaving-out (Dec 7, 3:12 AM MT)
+  on boxes; a box is coarse for a line that passes a body aslant.
+- one thing reads as another: with nobody's box the dark line runs over the middle hound's tail and the right
+  hound's hind paw; that is what the leaving-out is for.
+- visible seam or edge: none found at the ends as built; the line comes back soft beside the left hound.
+NOT SHOWN: the pale floor; other steps; a lane, a cone; elites; the game itself; a real GPU.
+
+PICK (the plan names no shape of the leaving-out; to undo: nothing is built): LEAVE IT, named, as the pop was
+left, until a film of the game says an eye catches it. A finer leaving-out than a box would be the scene's
+shape (coverBox), not mine; I ask for none.
+
+Takes 0 made, 0 kept.
+
 ## MARKS 111: THE CURE: EACH CUT END OF A MARK'S EDGE LINES IS ONE FADING BOX ALONG THE LINE; LAW 8 GREEN; THE ROW AND THE TWO HELD STRIPS ANEW (Dec 7, 2026; written 7:50 AM MT, amended 7:53 AM MT, each a clock read)
 
 The lead's mails: 5:20 AM MT ("RULED: THE CURE IS THE FADING BOX, your pick, red first, as soon as the scene has
