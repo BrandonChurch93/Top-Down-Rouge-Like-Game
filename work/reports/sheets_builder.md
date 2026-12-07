@@ -12,6 +12,32 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## LAND 1'S PACK DRY WITH THE FLOORS BUILDER'S TWO TUFTS (mailed to the floors builder 5:45 and 6:08 AM MT Dec 7, clock read; local, never pushed)
+
+The floors builder's ask of 5:45 AM (the lead's ruling of 5:44 AM, as he says it): two pictures of tufts more in
+floor-la1, the count of land 1's pack and the peak after them. Local join a75472e2 = d2129cac932f1b213a2a99b06b097e294eb51c66
+over the movers join 86ef8dca (merged clean), the dry pack 5b59f073 on `local/tufts-dry`. No hand-in.
+
+| What | Before | After | MEASURED |
+|---|---|---|---|
+| Frames of land 1's pack | 2,111 | 2,113 | pack.json |
+| Frames of floor-la1 | 72 | 74 | pack.json |
+| Sheets | 34 | 34 | pack.json |
+| Bytes once loaded | 194,832,528 | 194,865,296 (+32,768) | pack.json `memoryBytes` |
+| la1-0.webp | 2048x2032, 4,836,808 B | 2048x2036, 4,823,922 B | the file; 12 rows under 2048 left |
+| The ledger's peak (land 1's, LA1.10) | 288,210,185 B | 288,242,953 B (+32,768) | `measure()`; 8,757,047 B under 297.0 MB |
+
+- The two frames: flowers_violet_b 67x52 at 1379,1867 and stones_e 93x68 at 890,1859, both on la1-0.webp.
+- Under public/assets only la1-0.webp and la1/pack.json changed. `picture-memory.mjs --check` PASS;
+  `pack.mjs --check` whole (73 parts, 6 packs, 47 sheets, 3,163 frames).
+- vitest tests/world/sheets tests/packs tests/world/floors/floor.test.ts: before the pack 30 files, 3 failed
+  (floor.test.ts "frames.json and the pack on disk say the same of each", held.test.ts, passed.test.ts: each
+  reads a pack behind its sources), 301 passed; after the pack 304 passed, 0 failed, 0 skipped.
+- STATED, a dry sum: with the knight's wing in the common pack (+819,200 B on the dry pack of f633fb0d) the
+  peak is about 289,062,153 B, 7,937,847 B under the line.
+- UNKNOWN: the iPad's played row with them. NOT RUN: tsc, the build, the boot check, the played check, npm
+  test whole.
+
 ## THE BOOT LIST UNDER A BUILD OF TWO ENTRIES (Dec 7, 2026, 5:06 AM MT; sha 2c3ef03d)
 
 The lead's order of 4:56 AM MT: `npm run packs` exit code 1, 0 green of 28, the plugin's words "boot-list: the
