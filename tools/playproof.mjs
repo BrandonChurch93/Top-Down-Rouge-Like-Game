@@ -1368,30 +1368,22 @@ async function buildFake(rider) {
 }
 
 /**
- * The rider that reads the page's state as it plays: bots/policy.ts (decide, makeMind) as it stands, bundled
- * with the pinned Vite for the page and added to it by the proof (it is no part of the built site). In the
- * page it only reads Game.state() through the frame interface and says what the rider's device would send;
- * the proof sends it as real device events. A tape recorded in Node cannot do this: the keyboard's eight
- * ways and the stick's settings give other steers, and the rider must see where he really is.
+ * The text of the live rider's entry, bundled for the page (buildLiveRider): bots/policy.ts's decide and makeMind
+ * over the rules' data, `up` the way from the entry's folder to the repo's root. The mind is made with the
+ * switches every rider of bots/ rides with (bots/policy.ts, RIDES_WITH), as bots/'s own makers spread them (the
+ * lead's ruling of Dec 7, 2026, 5:54 AM MT: "the makers whose rides are STORED or SHOWN take RIDES_WITH too";
+ * the riders' line of 5:56 AM MT names this makeMind): the rider the page is ridden by is the rider of the
+ * tables and of the stored rides. To undo: drop the spread and the import.
+ * @param {string} up
  */
-async function buildLiveRider(rules, level) {
-  // bots/ is the riders' (agent H). Where it is not in the tree the proof says so and what brings it.
-  if (!existsSync(at('bots/policy.ts'))) {
-    throw new Error('--live needs bots/policy.ts (the riders\' decide and makeMind), and it is not in this tree: bring it with `git fetch origin agent/riders && git checkout origin/agent/riders -- bots`, or merge the riders\' branch');
-  }
-  const { build } = await import('vite');
-  // A folder of this run's own (riderDir): runs side by side each bundle the rider, and none reads another's half-written file.
-  const dir = at(riderDir());
-  mkdirSync(dir, { recursive: true });
-  const entry = join(dir, 'entry.ts');
-  const up = relative(dir, at('.')).split('\\').join('/');
-  writeFileSync(entry, `import { decide, makeMind } from '${up}/bots/policy';
+export function liveRiderEntry(up) {
+  return `import { RIDES_WITH, decide, makeMind } from '${up}/bots/policy';
 import { buildData } from '${up}/src/sim/index';
 const data = buildData();
 let mind = null;
 const key = (show) => { const s = show.screen(); const c = show.clock(); return c === null ? 'none' : [s.id, s.moment, c.minute, c.handNo, c.overlay, c.paused, c.ended].join('/'); };
 window.__proofRider = {
-  start(o) { mind = makeMind({ data, seed: o.seed, score: o.score, recipes: o.recipes, modelWay: false, lord: o.lord }); },
+  start(o) { mind = makeMind({ ...RIDES_WITH, data, seed: o.seed, score: o.score, recipes: o.recipes, modelWay: false, lord: o.lord }); },
   // Steps until the rider has something to send, or the screen, the open reward or the minute changes.
   ride(max) {
     const show = window.showcase;
@@ -1415,7 +1407,28 @@ window.__proofRider = {
     return { taken, inputs, screen: show.screen(), clock: show.clock() };
   },
 };
-`);
+`;
+}
+
+/**
+ * The rider that reads the page's state as it plays: bots/policy.ts (decide, makeMind) as it stands, bundled
+ * with the pinned Vite for the page and added to it by the proof (it is no part of the built site). In the
+ * page it only reads Game.state() through the frame interface and says what the rider's device would send;
+ * the proof sends it as real device events. A tape recorded in Node cannot do this: the keyboard's eight
+ * ways and the stick's settings give other steers, and the rider must see where he really is.
+ */
+async function buildLiveRider(rules, level) {
+  // bots/ is the riders' (agent H). Where it is not in the tree the proof says so and what brings it.
+  if (!existsSync(at('bots/policy.ts'))) {
+    throw new Error('--live needs bots/policy.ts (the riders\' decide and makeMind), and it is not in this tree: bring it with `git fetch origin agent/riders && git checkout origin/agent/riders -- bots`, or merge the riders\' branch');
+  }
+  const { build } = await import('vite');
+  // A folder of this run's own (riderDir): runs side by side each bundle the rider, and none reads another's half-written file.
+  const dir = at(riderDir());
+  mkdirSync(dir, { recursive: true });
+  const entry = join(dir, 'entry.ts');
+  const up = relative(dir, at('.')).split('\\').join('/');
+  writeFileSync(entry, liveRiderEntry(up));
   await build({ configFile: false, root: at('.'), logLevel: 'error', build: { outDir: dir, emptyOutDir: false, target: 'es2022', lib: { entry, formats: ['iife'], name: '__proofRiderLib', fileName: () => 'rider.js' } } });
   const bots = await rules.load('bots/index.ts');
   const read = (file) => readFileSync(at(file), 'utf8');

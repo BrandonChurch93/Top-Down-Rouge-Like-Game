@@ -75,7 +75,12 @@ export async function recordRide(rules, io, ask) {
   if (ask.firstRun) start.firstRun = true;
   if (ask.keptAlive) start.keptAlive = true;
   const run = sim.createSim(structuredClone(start), ask.seed, ask.start.capRow, sim.buildModules(), { data, buildCommit: ask.buildCommit ?? '' });
-  const mind = bots.makeMind({ data, seed: ask.seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(ask.level, data).lord });
+  // The switches every rider of bots/ rides with (bots/policy.ts, RIDES_WITH), as its own makers spread them
+  // (the lead's ruling of Dec 7, 2026, 5:54 AM MT: "the makers whose rides are STORED or SHOWN take RIDES_WITH
+  // too ... tools/lib/judged-ride.mjs is yours: spread it into its makeMind"): a judged ride and a kept ride
+  // are the rider's that the riders' tables and stored rides are made by. To undo: drop the spread.
+  if (bots.RIDES_WITH === null || typeof bots.RIDES_WITH !== 'object') throw new Error(`${BOTS} gives no RIDES_WITH (bots/policy.ts: the switches every rider of bots/ rides with), and a recorded ride is made with them.`);
+  const mind = bots.makeMind({ ...bots.RIDES_WITH, data, seed: ask.seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(ask.level, data).lord });
   const tell = barView.teller();
   const ridden = ask.waitsFirstChest ? waitingRun(run, await chestShowOf(rules)) : run;
   const replay = bots.playRun(ridden, mind, { data, aliveAtS: [], ...(tell ? { tell } : {}) }).replay;
@@ -845,11 +850,15 @@ export function raiseBook() {
 
 /**
  * The raises of a replay: the file played once from its start (the rules refuse a file of another data set
- * or format by name), every step noted in a book. Gives the raises, the hash of the last state and the end.
+ * or format by name), every step noted in a book. Gives the raises, the hash of the last state and the end;
+ * and, in the same play, with the app's show of a chest handed in (`chestShow`, chestShowOf()), what became
+ * of the ride's first chest (`firstChest`, as traceOf reads it by firstChestSeen; null with no show handed
+ * in or no chest in the ride), so that a kept ride is not played once more for it.
  * @param {{ sim: object, data: object }} rules
  * @param {object} replay
+ * @param {{ chestShow?: { steps: (state: object, chest: object) => number | null } }} [measures]
  */
-export function raisesOf(rules, replay) {
+export function raisesOf(rules, replay, measures = {}) {
   const { sim, data } = rules;
   sim.refuseReplay(replay, data);
   const inputs = new Map();
@@ -861,11 +870,14 @@ export function raisesOf(rules, replay) {
   const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit ?? '' });
   const book = raiseBook();
   book.note(run.state, 0);
+  let firstChest = null;
   for (let step = 0; step < replay.steps; step++) {
+    const before = { gate: run.state.run.gateTick, paused: run.state.run.pause !== null };
     run.step(inputs.get(step) ?? []);
     book.note(run.state, step + 1);
+    if (measures.chestShow) firstChest = firstChestSeen(firstChest, run.state, step + 1, before, measures.chestShow);
   }
-  return { raises: book.raises, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state };
+  return { raises: book.raises, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state, firstChest };
 }
 
 /**
