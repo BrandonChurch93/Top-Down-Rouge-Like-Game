@@ -2,6 +2,36 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 10:06 PM MT: THE KIT BUILDER'S THREE ROWS of the chest's names (over the banner, for the round after T55)
+
+HEAD: see the mail. Branch agent/screens-3-banner, over the banner's 4273020c: three pairs, red first.
+
+HEARD: the kit builder's 8:24 PM MT, the lead's word of 6:44 PM MT on his four picks, each YES: "1. the middle card of the fan is no row with its tilted neighbours, its name by its middle; 2. a name of two lines whose last line has no tail, by its middle; 3. a clear row is a whole row of the still, the half row of the table of G3 does not stand; 4. the bound on a phone stays 2 px, the 8 cells stay named." The lead's 8:42 PM MT: "The row from the kit builder after it [the banner]."
+
+ROW 3, A CLEAR ROW IS A WHOLE ROW (red e89a19412, cure d7ff208d7):
+- src/ui/tail-plates.json `fades`: the plates whose lit face fades to its foot: section.strip.iron.tall. src/ui/strip-words.ts `litRows(face, whole)`: of such a face the last row is the last one WHOLLY on it. tests/ui/caps-on-plates.test.ts and tests/ui/tall-kinds.test.ts count so.
+- MEASURED by those tests (10:05 PM MT): 222 words with a tail on the tall ribbon in the carried files, 145 of them on a plate whose foot falls inside a row; red: 63 words with ONE clear row under the tail, 53 names; cured: 0; words lifted on the tall ribbon 105 before, 126 now (at most 4 px before, 5 now).
+- PICK (the lead's word of 6:44 PM; his ruling of 6:41 AM MT, "a row counts as the lit flat face when its light is within 4 of the face's own"): THE WHOLE ROW IS ASKED OF THE FADING FACE ALONE, not of every plate. WHY: the kit builder's rows show the half row dark on the tall ribbon because the face is already 2.3 levels darker at its foot than beside the letters (STATED, his report at a81b0c39 l.49); on a plate of one light the readers count a last row of which more than two fifths is the face's (the seventh reader's rows, the ruling of 9:11 AM (a)). STATED from a trial of the whole row on every plate (9:45 PM MT, thrown away; no test holds it): 70 more words on a chip, 52 on the plain dark pill, 6 on the wide key and 2 on the dark pill would rise a row, and 93 more words would stand on a plate called too low (455 to 548). If the lead says every plate: one line of the table and the two tests.
+- TOLD, NOT JUDGED (tall-kinds' log): with the row lifted for a tail, a name with no tail level with a tailed one stands (rows under its letters less rows over its capital, halved) 2.5 high on the computer at Text 100 (14 names), 3.0 on the iPad at Text 150 (19), 4.5 on the computer at Text 150 (14; 3.5 before): the lift is the row's (the lead's 5:37 AM). The tall ribbon's rows at Text 125 and 150 are the kit builder's question to the lead; nothing built here for it.
+
+ROW 1, THE FAN (red 3466339f6, cure 63857550a):
+- src/ui/strip-words.ts `capsOnPlates`: the plate's turn is of its row (ONE BASELINE IN A ROW) and of its kind of like plates (`likeOf`). tests/ui/caps-on-plates.test.ts and tests/ui/like-plates-line.test.ts take the turn into both.
+- MEASURED: red: 8 names with no tail lifted with no need ("Greatsword" on chest_peak_three: computer at Text 100, 125 and 150 by 3, 3 and 5 px, iPad by 1, 2 and 3 px; "Greatsword" and "Whetstone" on chest_peak_five on the computer at Text 125 by 1 px); cured: 0.
+
+ROW 2, A NAME ON TWO LINES (red 04fdc6677, cure f271586e7):
+- src/ui/strip-words.ts `capsOnPlates`, a pass before the marks: a word told more lines than one, alone on a plate drawn as its tall kind, in the middle, its last line with no tail, has its box moved so that the middle of its ink (the first line's capitals' top to the last line's baseline) stands on the middle of the lit flat face. The painter set the lines' block in the middle of the box, so the ink stood over the middle by half the leading.
+- THE TEST FEEDS EVERY NAME A CHEST CAN SHOW (the weapons, their evolved forms, the relics, the fusions: `entries()` of the Armoury's binder, each by the chest's `itemName`) to every carried chest file whose name has room for two lines. MEASURED: 145 layings of 11 names fall on two lines with no tail in the last: red, all 145 stand 7 to 7.5 px over the middle; cured, 0 farther than 2 px, the farthest 1.5 px (the painter puts a baseline on a whole point: 3 px on a phone).
+- LEFT AS LAID, by the pick's words: a name whose last line holds a tail (105 layings of 7 names). Lowered to the middle its tail would leave the face. So on a phone such a name stands 7 px over a name with no tail in its last line beside it. FOR THE KIT BUILDER: the ribbon is too low for two lines with a tail under them; on chest_peak_three_sideways_phone_t150 (21 layings) the tail already keeps -1 clear rows as laid.
+- NOT MEASURED ON A STILL by rows: the figures are the test's reckoning of the painter's line (`lineBox`, `wordPlace`). The kit builder's count on the sideways phone at Text 150, "Knight's Lance" 4 clear rows over and 19 under (7.5 off the middle), is the test's 2 and 17 (7.5 off): the same middle, 2 rows fewer at each end (UNKNOWN which reading of the face's ends is the still's).
+
+THE SHEET (not committed; made by /tmp/b/kr-sheet.py, which PROVES each pair differs and writes the count under it): chest-names_main-6315bbcc_4273020c-to-f271586e.png, six pairs before (4273020c) and after: the two-line name on the sideways phone at Text 150 (27,891 px differ), the fan on the computer at Text 100 and 150 and on the iPad at 150, the summary on the computer and the iPad at Text 100 (19,869 and 22,070 px differ: one row). LOOKED AT.
+
+NARROW, MEASURED 10:05 to 10:06 PM MT, nothing beside: tsc exit 0; 20 files (caps-on-plates, tall-kinds, like-plates-line, boxed-plates, plate-groups, key-legend-line, line-frames, the chest's binders and tests/app's chest): 19 passed, 1 skipped, 0 failed; 296 tests passed, 5 skipped.
+
+QUESTIONS, each with my pick:
+1. The whole row on the fading face alone, or on every plate? PICK: the fading face alone (built).
+2. A two-line name with a tail in its last line, 7 px over its neighbour on a phone? PICK: left until the kit builder's ribbon holds two lines and a tail (his row), or the lead's word.
+
 ## Dec 6, 2026, 9:21 PM MT: THE BANNER of the boss warning by the plan as written (its own sha, for the round after T55)
 
 HEAD: see the mail. Branch agent/screens-3-banner: the red 3781310e0, the cure 78a71a58, the side on the half unit 774e81396, the merge 287a898fd of the T55 hand-in 88849a65.
