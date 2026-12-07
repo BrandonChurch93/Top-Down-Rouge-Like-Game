@@ -132,15 +132,18 @@ describe('row (a): the boxes of every body and every health mark on the view\'s 
       let rows: Row[] = [];
       let larger = 1;
       let others = 0;
+      // The scene measures a look's top by its painter too (src/scenes/level/measure.ts), into a sink of its
+      // own that answers no box: what is laid there is no picture of the view and is in no row.
+      const ofThePicture = (sink: WorldSink): boolean => typeof sink.laidBox === 'function';
       const bodies: WorldPainter = (item, sink) => {
         const k = item.size * larger;
         sink.picture(FRAME, item.x, item.y, BODY.w * k, BODY.h * k, 0, WHITE, 1, 1 / 2, 1);
         sink.picture(FRAME, item.x, item.y, CREST.w * k, CREST.h * k, 0, WHITE, 1, 1 / 2, 1);
-        rows.push({ kind: 'enemy', id: item.id, box: about(boxAt(item.x, item.y, BODY.w * k, BODY.h * k), boxAt(item.x, item.y, CREST.w * k, CREST.h * k)) });
+        if (ofThePicture(sink)) rows.push({ kind: 'enemy', id: item.id, box: about(boxAt(item.x, item.y, BODY.w * k, BODY.h * k), boxAt(item.x, item.y, CREST.w * k, CREST.h * k)) });
       };
       const bars: WorldPainter = (item, sink) => {
         sink.picture(FRAME, item.x, item.y, BAR.w * item.size, BAR.h * item.size, 0, WHITE, 1, 1 / 2, 1);
-        rows.push({ kind: 'health', id: item.id, box: boxAt(item.x, item.y, BAR.w * item.size, BAR.h * item.size) });
+        if (ofThePicture(sink)) rows.push({ kind: 'health', id: item.id, box: boxAt(item.x, item.y, BAR.w * item.size, BAR.h * item.size) });
       };
       paint('enemy', bodies);
       paint('health', bars);
@@ -208,7 +211,11 @@ describe('row (a): the boxes of every body and every health mark on the view\'s 
       held(got, 'the picture after');
       const now = rows.find((r) => r.kind === 'enemy' && r.id === body.id)!.box;
       expect(first.x1 - first.x0, `${name}: the maker was drawn wider in the first picture`).toBeGreaterThan(now.x1 - now.x0);
-      same(got.find((a) => a.id === ofBody.id)!.made, first, 'laidBox of the maker: the grown box');
+      // Grown and never shrunk: about both pictures (a trimmed frame's own stretch moves with the size).
+      same(got.find((a) => a.id === ofBody.id)!.made, about(first, now), 'laidBox of the maker: the grown box');
+      // 3. THE VIEW'S OWN DOOR says the same rows after the picture.
+      for (let i = 0; i < rows.length; i++) same(scene.coverBox(i), rows[i]!.box, `the view's own door, row ${i}`);
+      expect(scene.coverBox(rows.length), `${name}: the view's own door past the last`).toBeNull();
       // 4. ON THE SINK A LINE IS CUT BY THE STANDING SOLIDS WITH, and with that cut off: the word on both.
       const cut = got.map((a) => a.sink);
       scene.lineCut = false;
@@ -225,6 +232,7 @@ describe('row (a): the boxes of every body and every health mark on the view\'s 
       got = draw();
       expect(rows.length, name).toBe(0);
       held(got, 'no painter of a body');
+      expect(scene.coverBox(0), `${name}: the view's own door with no picture`).toBeNull();
       // And the rows again in the picture after.
       paint('enemy', bodies);
       paint('health', bars);

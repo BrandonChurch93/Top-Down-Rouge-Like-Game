@@ -75,6 +75,14 @@ export interface PartSink {
    * (view.ts); a sink made over it reads it through. Absent: the one who lays cannot say.
    */
   riderBox?: WorldSink['riderBox'];
+  /**
+   * The box about the pictures laid so far in this picture for the i-th item of the kind `enemy` or `health`
+   * (src/contracts/world.ts, WorldSink.coverBox): the marks' painter walks it for a mark's `edges`, which are
+   * left out of every body's box and every health mark's, and lays nothing of them where the word is absent.
+   * The view's sink carries it (view.ts); a sink made over it reads it through. Absent: the one who lays
+   * cannot say.
+   */
+  coverBox?: WorldSink['coverBox'];
 }
 
 /**

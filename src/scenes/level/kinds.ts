@@ -143,8 +143,9 @@ export interface DrawItem {
    * one: here it is the FIRST tick the scene lists it no more, `endAt` and the ticks of the card's
    * Recovery. So the share of the fade that is spent is `sink.now` less `endAt` over `keptUntil` less
    * `endAt`, as on a kept shape, from 0 at its first picture to under 1 at its last. Undefined on a patch
-   * the rules still list, and on a mark that has no such fade. A NEED of the contract, said in the report:
-   * src/contracts/world.ts gives the word to a kept shape alone.
+   * the rules still list, on a patch the rules took off before its `endAt` (dropped: no fade; patch-fades.ts),
+   * and on a mark that has no such fade. The contract says the word of the kind warning too
+   * (src/contracts/world.ts, WorldItem.keptUntil; the lead's word of Dec 7, 2026, 3:22 AM MT).
    */
   keptUntil: number | undefined;
   /**
