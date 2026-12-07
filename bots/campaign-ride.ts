@@ -12,7 +12,7 @@
 // model's campaign row, which every level has. No lever is named here and no number of the plan moves by it.
 // No clock of the machine is read here; the command reads the wall time outside.
 import { levelId } from '../src/sim/contract/index';
-import type { LevelId, RunStart, SimData, ViewSize } from '../src/sim/contract/index';
+import type { LevelId, RunStart, SimData, State, ViewSize } from '../src/sim/contract/index';
 import { barViewOf } from './bar-view';
 import type { Teller } from './bar-view';
 import { CAP_ROW, GATE_SEEDS, REPLAY_FOLDER, levelFactsOf, startWindow, weaponIdsByName } from './command';
@@ -185,6 +185,16 @@ export interface AttemptRide extends CampaignRide {
   fights: FightSight[];
 }
 
+/**
+ * Says of each fight that began since he last said so what he holds now: that is what he came to it with. A
+ * fight is said once, and what he gains after it began is not written back into its sight. A ride that falls
+ * before the first fight says none (tests/bots/campaign.test.ts tests what a sight holds on a laid state, so
+ * that no test holds as a figure that one live ride comes to a fight).
+ */
+export function sightFights(fights: FightSight[], state: Pick<State, 'stats' | 'xp' | 'build'>): void {
+  while (fights.length < state.stats.bossStartTicks.length) fights.push({ level: state.xp.level, kills: state.stats.kills, weapons: state.build.weapons.map((w) => ({ item: w.item, rank: w.rank })) });
+}
+
 /** The start of the expected rider on a level with this much banked, under a view the caller took at the app's door. */
 function startUnder(setup: CampaignSetup, level: LevelId, banked: number, rodeBefore: boolean, view: ViewSize): RunStart {
   return riderStart('expected', { level, view, modelWay: false, data: setup.data, banked, buyOrder: setup.order.value, rodeBefore });
@@ -222,7 +232,7 @@ export function playAttempt(setup: CampaignSetup, ask: AttemptAsk, part: { index
         aliveAtS: [],
         tell: (state) => {
           // A fight began since the last step: what he holds now is what he came to it with.
-          while (fights.length < state.stats.bossStartTicks.length) fights.push({ level: state.xp.level, kills: state.stats.kills, weapons: state.build.weapons.map((w) => ({ item: w.item, rank: w.rank })) });
+          sightFights(fights, state);
           return tell(state);
         },
       });
