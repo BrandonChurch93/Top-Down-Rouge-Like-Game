@@ -1,3 +1,26 @@
+## THE THREE SNARES REDS OF THE JOINED ROUND: THE CAUSE AND THE CURE (the lead's order of 2:42 AM MT, Dec 7, 2026)
+
+Written at 02:46:22 MT, Dec 7, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. Over the cured join aaae4d6a77dd7021bbdb163804767a49400fd175; two files written, both beds of tests in tests/sim/weapons/; nothing of src/; no stored ride made anew.
+
+### The cause
+
+- THE REDS (MEASURED on aaae4d6a as it stands, the four snares files alone, 02:43:51-02:43:59): 3 failed, 49 passed. tests/sim/weapons/stormward_snares_ring.test.ts 1 of 6 (ring_bed.ts l.219, `held` 0) and tests/sim/weapons/stormward_snares_wall.test.ts 2 of 8 (wall_bed.ts l.417, the Walled Courtyard LA1.3 and the Bridge LA1.5). The Iron Snares' two files pass.
+- THE PIECE THAT MOVES IT: the rider and fields' fd2eb7d2, THE LET-GO (src/sim/rider/index.ts, letGo; the lead's ruling of Dec 6, 2026, 9:19 PM MT: "At a let-go the way kept is the one he had rider_stop_s before his last sample; a tap from a standstill is kept as built"). MEASURED: on aaae4d6a with ONLY src/sim/rider/index.ts of efa23834 laid over (scratch, put back, committed nowhere) the same four files: 52 passed, 0 failed.
+- WHY (STATED, read): each of the three rides steered INTO the wall until he stood, steered ONE step off it and let go. That one step is now a let-go of the ride into the wall: his heading goes back to the way into the wall. He faces the wall, the fusion lays its snares behind him into the open field, none comes within the trigger's radius of a face, and `held` is 0.
+- THE RULE HOLDS IN THE GAME: a snare is never laid nearer a face than its trigger's radius. The eleven cases of the two files that stand him with his back to the wall by hand pass on aaae4d6a untouched. Only the test's ride changed: it no longer was the ride its name says.
+
+### The cure: a turn of the test's ride, no expect moved, nothing of src/sim
+
+- tests/sim/weapons/wall_bed.ts: `turnsHisBack(m, way, turn)`, new: he lets the reins go against the wall and rests for as long as the let-go looks back (rider_stop_s of his steps, read from the data through ctx.ticks, and his last sample), then taps off the wall and lets go: a tap from a standstill, which the ruling keeps. dropsAtWall rides by it.
+- tests/sim/weapons/ring_bed.ts: dropsInRing rides by it.
+- The two beds are of the weapons' helper's hand in my folder; turned on the lead's order, the helper told.
+
+### MEASURED on the cure
+
+- The nine test files that read the two beds (cinder_hatchets_wall, foe_at_wall, iron_snares_ring, iron_snares_wall, longbow_wall, rime_glaive_wall, stormward_snares_ring, stormward_snares_wall, the_wild_hunt_wall), alone on the machine: at 0.75 as the data stands 02:45:37-02:45:56: 9 files, 100 passed, 0 failed; with the one line 1.00 laid over src/data/settings.json l.2752 (committed nowhere, put back) 02:45:56-02:46:17: 9 files, 100 passed, 0 failed.
+- `npx tsc --noEmit`: exit 0, no line (ended 02:45:14).
+- NOT RUN at the writing: the whole folder tests/sim/weapons on the join, npm test whole, npm run build, the replay, the bots, the play proof. The whole folder is run next, alone; its figure is mailed.
+
 ## THE TELLS ROW WITH THE SECOND TRIAL HEAD OF T55 MERGED UNDER IT (the lead's mail of 11:33 PM MT, Dec 6, 2026)
 
 Written at 00:38:52 MT, Dec 7, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No file of the tree written by me but this report; no stored ride made anew. What the row holds and its five PICKS stand as written in the sections below; the section next below is the same row on the FIRST head (e559d401), whole and green, kept as it was measured.
