@@ -3,6 +3,86 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AV: THE CLOCK IN HIS COST OF A READ MARK, BEHIND THE SWITCH laneClock THAT IS OFF (ROW RIDERS-P3-2, THE MAPPER'S O1823); THE PROBE WITH IT ON (Dec 6, 2026, 9:46 PM MT)
+
+The lead's ruling of 5:29 PM. Branch agent/riders-p3-2, built over d25f9448 (RIDERS-AU: it needs the mended `see()`);
+the measured tree is 37e4a3990d2031b2c20108255002440d905eba1f, this entry the one commit over it (this file alone).
+
+### What is built
+
+- bots/policy.ts: `MindOptions.laneClock` (absent = off), `Mind.laneClock`, `OWN.earlyShare`; `see()` hands on, for
+  each shape he steers by, the ticks its hazard hurts between (Hazard.liveAt and endAt; a live one from this tick);
+  `placeCost` with the switch ON charges a place he would be at while the mark hurts, or within one stretch of the
+  way of it (the look ahead over OWN.pathSamples), what it costs today, and a place he would be at and out of before
+  it hurts, or after it is over, OWN.earlyShare of that. No place costs more than it does with the switch off.
+- No command of bots/ names the switch (tests/bots/lane-clock.test.ts holds that policy.ts alone does): it is OFF in
+  every stored, judged, table and campaign ride. It goes ON by the lead's word alone.
+- tests/bots/lane-clock.test.ts, 4 tests: off when not named; off, he steers the same whichever of two lanes is
+  about to fly; on, between two read lanes he rides off across the one that flies later; on, with one clock for
+  both he steers as with the switch off.
+
+### MEASURED
+
+- RED FIRST: the test on the policy of d25f9448 (the file put back, 8:42 PM): 2 of 4 red ("expected undefined to be
+  false"; "expected 1000 to be less than 0": he crossed the lane about to fly); with the build 4 of 4.
+- THE SWITCH OFF MOVES NO STORED RIDE: the six of replays/ recorded into scratch on 37e4a399 (9:36:05 to 9:45:28 PM,
+  560.3 s, alone): inputs, steps and end equal to the stored files, each of the six; buildCommit and the checkpoint
+  hashes alone differ, as they do by the build word. tests/bots/courtier-ride.test.ts rides LA7.5 anew: green.
+- On 37e4a399, alone, 9:30:05 to 9:35:24 PM: `NO_COLOR=1 npx vitest run tests/bots` 32 files, 384 tests, all green;
+  `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0.
+
+### THE PROBE, THE SWITCH ON AGAINST OFF (STATED: my own probe, held by no test; no ride stored)
+
+Scratch /tmp/t54/clock.mjs (the probe of RIDERS-AT, the switch and the whole ride added), whole rides, seeds 0 to 19,
+four side by side and nothing else beside them, on d25f9448 with the build in the working tree (data 0d23a57c):
+LA1.4 riders all and none 8:43:43 to 9:10:50 PM; LA7.5 rider all 9:10:50 to 9:29:50 PM. The OFF rows of LA1.4 give
+the bolt counts of RIDERS-AT again, to the bolt. "Health" below is counted from her fight's start to the ride's end.
+THE TEST RIDER IS BLIND TO A WIND-UP THAT LAYS NO MARK: every count of harm below holds for that rider.
+
+| Ride (20 seeds) | Switch | Bolts; read; READ AND HIT; unread; unread and hit | Burst hits; health lost to the burst | Deaths in her fight; rides clear, dead | End tick, median | Kills, median | Still ticks of the ride (share) | Level, median |
+|---|---|---|---|---|---|---|---|---|
+| LA1.4, all | off | 263; 221; 13; 42; 3 | 16; 114.6 | 0; 20, 0 | 40212.5 | 6120.5 | 28816 of 805492 (3.6%) | 38 |
+| LA1.4, all | ON | 286; 239; 1; 47; 5 | 6; 47.4 | 0; 20, 0 | 40156.5 | 5917 | 27912 of 808166 (3.5%) | 37.5 |
+| LA1.4, none | off | 841; 735; 31; 106; 16 | 47; 506.3 | 2; 15, 5 | 42572 | 3399 | 33436 of 789251 (4.2%) | 28 |
+| LA1.4, none | ON | 952; 819; 12; 133; 32 | 43; 441.7 | 0; 17, 3 | 44327 | 3460.5 | 37001 of 860613 (4.3%) | 28 |
+| LA7.5, all (bent bolts) | off | 592; 513; 0; 78; 6 (1 never drawn) | 6; 133.7 | 1; 18, 2 | 44078 | 7134.5 | 49523 of 822419 (6.0%) | 37.5 |
+| LA7.5, all (bent bolts) | ON | 684; 585; 1; 99; 12 | 13; 288.8 | 0; 18, 2 | 43861.5 | 6964 | 53020 of 849310 (6.2%) | 37 |
+
+### The reading
+
+- IT DOES WHAT THE ROW ASKED in land 1: a read bolt that hits falls from 13 to 1 (rider all) and from 31 to 12
+  (rider none); deaths in the Quarrelmaster's fight from 2 to 0; the health the burst costs from 114.6 to 47.4 and
+  from 506.3 to 441.7.
+- IT COSTS SOMETHING THE ROW DID NOT NAME: an UNREAD bolt (a draw he failed) hits more often with the switch on, in
+  all three rows: 3 of 42 to 5 of 47, 16 of 106 to 32 of 133, 6 of 78 to 12 of 99. For the bare rider it eats most
+  of the gain (burst hits 47 to 43), and on the bent bolts of LA7.5, where no read bolt hit before, the burst costs
+  MORE with the switch on (6 hits to 13, 133.7 to 288.8 health). WHY is NOT TRACED; my guess, STATED and unproved:
+  less shy of a lane just shown, he rides less far from the lanes he has read, and stands oftener where the line
+  he did not read was laid (each is aimed where he is).
+- THE REST OF HIS RIDING moves little: still ticks 3.6% to 3.5%, 4.2% to 4.3%, 6.0% to 6.2%; kills (median) 6120.5 to
+  5917, 3399 to 3460.5, 7134.5 to 6964; the end tick (median) 40212.5 to 40156.5, 42572 to 44327 (the bare rider:
+  more of his rides live to the end), 44078 to 43861.5; rides clear 20 to 20, 15 to 17, 18 to 18. Every ride moves
+  in its inputs once a mark is read (the seeds that die change: bare rider off 2, 10, 12, 16, 17; on 3, 10, 14).
+- So the switch is NOT plainly a gain on twenty seeds: it mends the fault named and brings one of its own size on
+  the unread bolts. I do not ask for it ON. Before it goes on I would trace the unread hits and try the other
+  reading (a mark about to hurt charged MORE than today, none charged less), which this entry did not build.
+
+### PICK
+
+- bots/policy.ts placeCost: a place out of a read mark before it hurts keeps a share of the mark's cost and no place
+  costs more than today (game-plan/ENEMIES-bosses.md l.330 is the card's answer to the burst; the plan gives the
+  rider no rule of steering). To undo: the switch off, as it stands.
+- OWN.earlyShare is a quarter: a number of the rider's own, tried at this one value alone.
+
+### NOT DONE, NOT RUN
+
+- Why the bent bolts spare him with the switch off (0 read bolts hit of 513): NOT TRACED (it did not fit half an hour).
+- The whole `npm test`: NOT RUN. The ten judged rides with the switch off: NOT RIDDEN anew (the six stored rides
+  were). No second value of earlyShare, no second seed set, no rider "expected", no LA1.2, LA1.6, LA1.8.
+- The contract builder's line of 8:54 PM (my three readers fill a hazard's hole by wholeOf, bots/policy.ts
+  shapeDistance, threatShape, laneOf; nothing to turn before the Quake lays the first hole): NOT TURNED, noted.
+- The campaign of land 1 on main 6315bbcc: begun after this hand-in, alone.
+
 ## RIDERS-AU: THE MEND OF THE DRAW FOR A DRAWN THING, ONE STORED RIDE OF THE LANTERN COURTIER'S FIGHT, THE HARM LINES IN THE TABLES; ONE RED OF ANOTHER OWNER'S TEST BY THE SIXTH RIDE (A TIME LIMIT) (Dec 6, 2026, 8:38 PM MT)
 
 The lead's orders of 5:11 PM (the mend, red first; no stored or judged ride of land 1 moves; ONE ride of her fight
