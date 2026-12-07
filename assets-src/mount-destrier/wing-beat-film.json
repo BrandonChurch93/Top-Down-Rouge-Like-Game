@@ -1,0 +1,12 @@
+{
+ "note": "PICKS of the film of the wing's beat at the gallop (wing-beat-film.mjs), no number of the game. `window`: the window of the film (the ride's own, so that the page plays the recorded ride step for step). `sweeps`: which sweeps of the ride of wing-sweep-ride.mjs are filmed (those he meets at the full gallop). `leadTicks`, `tailTicks`: the ticks filmed before the sweep's tick and after the beat's last. (The ride ends 70 ticks after its last sweep, so the tail is what fits it.) `boxL`: the cut round him, in L from where his picture stands. `times`: how much the second pane is enlarged (each pixel made larger, nothing smoothed). `paper`: the colour beside the true-size pane. `crf`: the encoder's quality (lower is finer). `most`: the film may not be larger than this many bytes (it is scratch and goes with a mail; it is in no repo).",
+ "window": "wide",
+ "sweeps": [2, 4],
+ "leadTicks": 45,
+ "tailTicks": 28,
+ "boxL": [-1.5, -1.6, 1.5, 0.8],
+ "times": 3,
+ "paper": "0x18161C",
+ "crf": 21,
+ "most": 10000000
+}

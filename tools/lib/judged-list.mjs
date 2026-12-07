@@ -92,6 +92,9 @@ export function judgedRows(cfg, env) {
       if (entry.kind === 'clip' && typeof view.route === 'string') {
         // A clip of a route (tools/lib/views-read.mjs, CLIP_ROUTES): no ride stored, the built page pressed on.
         row.seed = view.seed;
+        // The level the route enters and the second of it the clip first shows (tools/lib/views-read.mjs, ROUTE_LEVEL_SECOND).
+        row.level = view.level;
+        row.second = view.second;
         row.lengthSeconds = view.lengthSeconds;
         row.set = true;
         row.state = `no replay: the route ${view.route}, pressed on by a finger on the built page from seed ${view.seed}, for ${view.lengthSeconds} s${typeof view.ride === 'string' ? `, its level ridden by the tape of ${view.ride}` : ''}`;

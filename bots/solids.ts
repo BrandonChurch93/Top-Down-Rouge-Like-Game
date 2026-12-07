@@ -13,13 +13,16 @@ import type { Solid, SolidShape, Vec } from '../src/sim/contract/index';
 
 const len = (x: number, y: number): number => Math.sqrt(x * x + y * y);
 
+/** A thing that stops his body, by its shape alone: a solid of the field, or a body the rider reckons as one (bots/policy.ts, stops). */
+export type Stop = Pick<Solid, 'shape'>;
+
 /** True when a circle of radius `r` going straight from `from` to `to` would enter the solid (the contract's firstHit). With `r` 0: the line itself crosses it. */
 export function crosses(solid: Solid, from: Vec, to: Vec, r = 0): boolean {
   return firstHit([solid], from.x, from.y, to.x, to.y, r) !== null;
 }
 
 /** The solids any part of which lies within `reach` L of a place, in the list's order. */
-export function solidsWithin(solids: readonly Solid[], x: number, y: number, reach: number): Solid[] {
+export function solidsWithin<S extends Stop>(solids: readonly S[], x: number, y: number, reach: number): S[] {
   return solids.filter((s) => solidGap(s.shape, x, y) < reach);
 }
 
@@ -46,7 +49,7 @@ export const SLIDE_FREE = 1e-9;
  * sums alone: he steered into the pocket and stood (LA7.7, seed 2, the third fight, with the goal's mend alone: 737
  * ticks at a stretch between a prop and the Briar Boggart's barrier; work/reports/riders_builder.md). A part the first pass frees is what it was before: no ride past one solid moves.
  */
-export function slideTo(solids: readonly Solid[], x: number, y: number, r: number, dx: number, dy: number): Vec {
+export function slideTo(solids: readonly Stop[], x: number, y: number, r: number, dx: number, dy: number): Vec {
   if (solids.length === 0) return { x: x + dx, y: y + dy };
   const way = len(dx, dy);
   const parts = r > 0 ? Math.max(1, Math.ceil(way / r)) : 1;
