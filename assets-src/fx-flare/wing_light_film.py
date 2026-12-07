@@ -10,19 +10,21 @@ reaches the Holy line and the rider's item has no field that says the sweep's ti
 
 The pictures are the jobs of wing_light_film_stills.sh (out/work/wlf_<floor>_<window>_<lit|wing|none>): a floor and a window are ONE ride of three jobs:
 `lit` the light and the wing, `wing` its twin (the wing alone: the light's look painted by nothing), `none` neither (no stage, no sweep). No number of the
-beat is typed: wings_last_beat.py reads it from the rig.
+beat is typed: wings_last_beat.py reads it from the rig. THE PACK IS SCRATCH: the wing's frames are in no pack of the game yet (wing_light_film_stills.sh).
+Every still is drawn at its tick's end (still.mjs --endshare).
 
   python3 assets-src/fx-flare/wing_light_film.py cut <a job's folder>     for the disk alone: the job's stills cut, lossless and unscaled, to the film's pane
   DK_MAIN=<the main the tree holds> DK_HEAD=<this tree's head> [DK_LOOK=1] python3 -u assets-src/fx-flare/wing_light_film.py
-    one film to out/work/mail (committed nowhere), one strip of its steps to proof/ and out/work/mail, proof/wing-light-film-measures.json
+    one film to out/work/mail (committed nowhere), a strip of its steps a window to proof/ and out/work/mail, proof/wing-light-film-measures.json
     (DK_LOOK=1: the measures and the strip to /tmp/wlf alone)
 
 PROVES on the drawn pictures before it writes the film, and dies otherwise:
   - the three jobs of a pane are ONE ride (the same ticks, his place of the state and of the picture the same in every tick, the same pane cut);
   - he is AT THE GALLOP for the whole film (every tick no slower than GALLOP of the fastest);
-  - before the sweep `lit` IS `wing` pixel for pixel; from the sweep's tick it is not, in ONE unbroken run of steps that ends at the step before the wing
-    begins to close; from that step on it IS its twin again;
+  - before the sweep `lit` IS `wing` pixel for pixel; from the sweep's tick it is not, in ONE unbroken run of steps; at the END of the last step before the
+    wing begins to close (every still stands at its tick's end) and from there on it IS its twin again: the light is nothing the instant the wing closes;
   - THE WING PLAYS: `wing` is not `none` in any tick, and the px it changes are more spread than opening and more opening than folded (means);
+  - NO PICTURE IS HELD OR LEAPT: between every two stills the floor moves in the pane by about his ride of a tick (within HELD of it);
   - no two panes of a tick are equal pixel for pixel.
 MEASURES on the drawn pictures, a pane: each step the px the light changes (by FOUND of 255 or more; not equal at all), the most one px is lightened, the px
 lightened by SOLID or more and their mean colour, the light added; where the light's bounds lie against his point of that picture ALONG his way and ACROSS
@@ -52,14 +54,16 @@ LINE = ('Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026.
         'store or given a copyright line before Brandon\'s word in writing.')
 HZ = json.loads((ROOT / 'src/data/settings.json').read_text())['sim_step_hz']['value']   # the rules' ticks a second: the film's pictures a second at true speed
 PANE = (480, 600)   # PICK of this script: a pane of the film, px of the still, about his place
-PW, PH, BAR = PANE[0], PANE[1], 100
+PW, PH, BAR = PANE[0], PANE[1], 120
 FOUND = 8        # PICK of this script (as gallop_film.py's): a pixel counts as changed where it stands this much of 255 off the twin
 SOLID = 64       # PICK of this script: a pixel counts as close to solid light where it is lightened by this much of 255 or more
 GALLOP = 0.9     # PICK of this script (as gallop_film.py's): at the gallop = no slower than this share of the film's fastest tick
+HELD = (0.7, 1.3)   # PICK of this script: the floor's move between two stills, as a share of his ride of a tick, outside which a picture counts as held or leapt
 SLOW = 4         # a quarter: each picture so many times
 TRUE_TIMES, SLOW_TIMES = 3, 2   # PICKS of this script (wing_film.py's): the ride is under a second long, so it is shown so often at true speed, then so often at a quarter
 STRIP_STEPS = (0, 4, 16, 28)    # PICK of this script: the steps of the strip (the lead's own of 7:55 AM: 0, 4, 16; and one near the light's end)
-STRIP_CUT = (300, 440)          # PICK of this script: a cell of the strip, px of the pane, about his point
+STRIP_CUT = (360, 440)          # PICK of this script: a cell of the strip, px of the pane, about his point
+STRIP_DOWN = 10                 # PICK of this script: the cell's middle lies so many px below his point
 BG, INK, DIM = (24, 24, 28), (236, 232, 222), (170, 166, 158)
 PANES = [('d', 'wide', 'COMPUTER, the darkest floor'), ('p', 'wide', 'COMPUTER, the palest paving'),
          ('d', 'phoneUpright', 'UPRIGHT PHONE, the darkest floor'), ('p', 'phoneUpright', 'UPRIGHT PHONE, the palest paving')]
@@ -88,7 +92,7 @@ def cut(out):
         w, h = Image.open(out / Path(rows[0]['file']).name).size
         xs, ys = [s['riderAt']['px'] for s in rows], [s['riderAt']['py'] for s in rows]
         l = int(min(max(round((min(xs) + max(xs)) / 2 - PANE[0] / 2), 0), w - PANE[0]))
-        t = int(min(max(round((min(ys) + max(ys)) / 2 - PANE[1] / 2), 0), h - PANE[1]))
+        t = int(min(max(round((min(ys) + max(ys)) / 2 - PANE[1] / 2) - int(os.environ.get('WLF_UP', '0')), 0), h - PANE[1]))   # WLF_UP: the box so many px higher (the stills script's pick, said there)
         box = (l, t, l + PANE[0], t + PANE[1])
         for s in rows:
             f = out / Path(s['file']).name
@@ -171,8 +175,15 @@ def main():
         for t in ticks:
             if not (0 <= him[t][0] < PW and 0 <= him[t][1] < PH):
                 die(f'{name}: his point of tick {t} is outside the pane')
-        wx, wy = place[ticks[-1]]['x'] - place[ticks[0]]['x'], place[ticks[-1]]['y'] - place[ticks[0]]['y']
-        way = (wx / math.hypot(wx, wy), wy / math.hypot(wx, wy))
+        # his way on each tick, in the picture's own directions (the world's x to the right, its y down, as the page's camera lays it): his move of that tick
+        # by the state, one unit of length (the first tick: the second's)
+        ways = {}
+        for t in ticks[1:]:
+            wx, wy = place[t]['x'] - place[t - 1]['x'], place[t]['y'] - place[t - 1]['y']
+            ways[t] = (wx / math.hypot(wx, wy), wy / math.hypot(wx, wy))
+        ways[ticks[0]] = ways[ticks[1]]
+        turned = max(abs(math.degrees(math.atan2(ways[t][0] * ways[t - 1][1] - ways[t][1] * ways[t - 1][0], ways[t][0] * ways[t - 1][0] + ways[t][1] * ways[t - 1][1]))) for t in ticks[1:])
+        whole_turn = abs(math.degrees(math.atan2(ways[ticks[-1]][0] * ways[ticks[0]][1] - ways[ticks[-1]][1] * ways[ticks[0]][0], ways[ticks[-1]][0] * ways[ticks[0]][0] + ways[ticks[-1]][1] * ways[ticks[0]][1])))
         hurt = {t: jobs['lit'][t][0]['riderHurt'] for t in ticks}
         white = [t for t in ticks if hurt[t]['hitAt'] is not None and (hurt[t]['flags'] & 1)]
         hurting = [t for t in ticks if hurt[t]['hitAt'] is not None and hurt[t]['hitAt'] <= t < (hurt[t]['endAt'] or t)]
@@ -186,13 +197,14 @@ def main():
             rise = np.clip(d, 0, None)
             solid = rise.max(axis=2) >= SOLID
             age = t - at
+            way = ways[t]
             if age < 0 and unequal.any():
                 die(f'{name}: before the sweep (tick {t}) the job is not its twin pixel for pixel ({int(unequal.sum())} px)')
             row = {'tick': t, 'step': age, 'wing_state_by_his_rule': state(age), 'px_changed': int(mask.sum()), 'px_not_equal': int(unequal.sum()),
                    'most_one_px_is_lightened': int(rise.max()), 'px_darkened': int((d.sum(axis=2) < 0).sum()), 'light_added': int(rise.sum()),
                    'px_lightened_by_SOLID_or_more': int(solid.sum()),
                    'their_mean_colour': [int(round(v)) for v in a[solid].mean(axis=0)] if solid.any() else None,
-                   'he_is_white_of_a_hit': t in white, 'in_the_hurt_after_a_hit': t in hurting}
+                   'his_way_in_the_picture': [round(way[0], 3), round(way[1], 3)], 'he_is_white_of_a_hit': t in white, 'in_the_hurt_after_a_hit': t in hurting}
             if mask.any():
                 ys, xs = np.nonzero(mask)
                 al = (xs - him[t][0]) * way[0] + (ys - him[t][1]) * way[1]
@@ -209,8 +221,9 @@ def main():
                 lit.append(age)
         if not lit or lit != list(range(0, lit[-1] + 1)):
             die(f'{name}: the light is not one unbroken run of steps from the sweep\'s: {lit}')
-        if lit[-1] != close - 1:
-            die(f'{name}: the light is lit to step {lit[-1]}, not to the step before the wing begins to close ({close - 1})')
+        # every still stands at its tick's END: the end of step close - 1 is the instant the wing begins to close, where the listing's `t` is 1 and the light nothing
+        if lit[-1] != close - 2:
+            die(f'{name}: the light is lit to the end of step {lit[-1]}, not to the end of step {close - 2} (nothing at the end of step {close - 1}, the instant the wing begins to close)')
 
         by_state = {}
         for t in ticks:
@@ -224,6 +237,21 @@ def main():
         if not (means['spread'] > means['opening'] > means['folded']):
             die(f'{name}: the wing\'s drawn px do not grow from folded to opening to spread: {means}')
 
+        # NO PICTURE IS HELD: between every two stills one tick apart the floor moves in the pane (the camera rides with him), by about his ride of a tick: read
+        # from the lowest strip of the twin's pictures (the light painted by nothing), the shift at which the strip best lies on the next still's
+        gray = {t: jobs['wing'][t][1].sum(axis=2)[PH - 130:PH - 10, 20:PW - 20] for t in ticks}
+        moves = []
+        for t in ticks[:-1]:
+            a0 = gray[t][10:-10, 14:-14]
+            best = min(((float(np.abs(a0 - np.roll(np.roll(gray[t + 1], dx, 1), dy, 0)[10:-10, 14:-14]).mean()), dx, dy) for dx in range(-13, 14) for dy in range(-9, 10)))
+            # where the camera is held at the level's edge (the paving's lower wall) HE moves in the pane and the floor moves the less: his ride over the floor
+            # is his move in the pane less the floor's, and it is that which must be about his ride of a tick
+            moves.append(math.hypot(him[t + 1][0] - him[t][0] + best[1], him[t + 1][1] - him[t][1] + best[2]))
+        rode = max(speed) * px_per_l
+        if min(moves) < HELD[0] * rode or max(moves) > HELD[1] * rode:
+            die(f'{name}: he does not ride evenly over the floor between the stills: {min(moves):.1f} to {max(moves):.1f} px a tick against his ride of {rode:.1f}: a held or a leapt picture')
+        drift = max(math.hypot(him[t][0] - him[ticks[0]][0], him[t][1] - him[ticks[0]][1]) for t in ticks)
+
         life = [r for r in rows if 0 <= r['step'] <= lit[-1]]
         strongest = max(life, key=lambda r: r['light_added'])
         after = [r for r in life if r['step'] >= strongest['step']]
@@ -231,8 +259,9 @@ def main():
         tips = [r['tips_across_his_way_half_their_difference_px'] for r in after if 'tips_across_his_way_half_their_difference_px' in r and r['tick'] not in white and r['tick'] not in hurting]
         panes.append({'floor': fl, 'window': win, 'title': title, 'jobs': jobs, 'him': him, 'box': box, 'white': white, 'hurting': hurting, 'rows': rows,
                       'measures': {'floor': FLOOR[fl], 'window': win, 'window_px': said['window_px'], 'pane_cut_of_the_window': box, 'px_per_L': px_per_l,
-                                   'his_way_in_the_picture': [round(way[0], 3), round(way[1], 3)], 'L_a_tick_slowest_and_fastest': [round(min(speed), 4), round(max(speed), 4)],
-                                   'px_a_tick_fastest': round(max(speed) * px_per_l, 2), 'he_stands_white_of_a_hit_at_ticks': white,
+                                   'his_way_in_the_picture_at_the_sweep_and_at_the_last_tick': [[round(v, 3) for v in ways[at]], [round(v, 3) for v in ways[ticks[-1]]]],
+                                   'he_turns_deg_the_most_in_one_tick_and_from_the_first_tick_to_the_last': [round(turned, 1), round(whole_turn, 1)], 'L_a_tick_slowest_and_fastest': [round(min(speed), 4), round(max(speed), 4)],
+                                   'px_a_tick_fastest': round(max(speed) * px_per_l, 2), 'he_rides_over_the_floor_px_a_tick_least_and_most_read_from_the_stills': [round(min(moves), 1), round(max(moves), 1)], 'he_moves_in_the_pane_px_the_most_from_the_first_still': round(drift, 1), 'he_stands_white_of_a_hit_at_ticks': white,
                                    'the_hurt_after_it_at_ticks': [hurting[0], hurting[-1]] if hurting else [],
                                    'lit_steps': [lit[0], lit[-1]], 'the_strongest_step': strongest['step'], 'px_changed_most': max(r['px_changed'] for r in rows),
                                    'steps_after_the_strongest_on_which_the_light_added_rises': rises,
@@ -249,8 +278,8 @@ def main():
     measures = {'main': MAIN, 'head': HEAD, 'ticks': [ticks[0], ticks[-1]], 'the_sweep_told_at_tick': at, 'the_stage_told': stage,
                 'the_beat_by_name': {'steps': steps, 'spread_from': spread, 'closing_from': close, 'cue': beat['cue']},
                 'picks': {'PANE': list(PANE), 'FOUND': FOUND, 'SOLID': SOLID, 'GALLOP': GALLOP, 'STRIP_STEPS': list(STRIP_STEPS)},
-                'proved': ['a pane\'s three jobs are one ride', 'at the gallop for the whole film', 'equal to the twin before the sweep and from the closing step on',
-                           'not equal to it in one unbroken run of steps from the sweep to the step before the closing', 'the wing is drawn in every tick and grows folded, opening, spread',
+                'proved': ['a pane\'s three jobs are one ride', 'at the gallop for the whole film', 'equal to the twin before the sweep',
+                           'not equal to it in one unbroken run of steps from the sweep; equal to it at the end of the last step before the wing begins to close', 'the wing is drawn in every tick and grows folded, opening, spread', 'no picture is held or leapt: the floor moves by about his ride of a tick between every two stills',
                            'no two panes of a tick are equal'],
                 'panes': [p['measures'] for p in panes]}
     for p in panes:
@@ -260,54 +289,65 @@ def main():
             if r['step'] in (0, 2, 4, 8, 16, 24, 31):
                 print('   ', {k: r.get(k) for k in ('step', 'px_changed', 'most_one_px_is_lightened', 'px_lightened_by_SOLID_or_more', 'their_mean_colour', 'bounds_along_his_way_px', 'bounds_across_his_way_px', 'px_changed_on_either_side_of_his_way')})
 
-    # the strip: the steps of STRIP_STEPS, a row a pane, each cell cut about his point at 100 percent
+    # the strips: the steps of STRIP_STEPS, a row a pane, each cell cut about his point at 100 percent (STRIP_DOWN px lower than his point: the light's lower
+    # feather reaches farther from him than his plume does); one strip a window, for the weight of the file alone
     f_lab, f_small, f_tiny = font(19, True), font(15), font(13)
     sw, sh = STRIP_CUT
-    head_h, lab_w = 118, 0
-    strip = Image.new('RGB', (len(STRIP_STEPS) * sw, head_h + len(panes) * (sh + 22)), BG)
-    d = ImageDraw.Draw(strip)
-    lines = [('THE WING\'S LIGHT WITH THE TRUE WING PLAYING, AT THE GALLOP: steps of the film, each at 100 percent', f_lab, INK),
-             (f'Columns: step {", ".join(str(s) for s in STRIP_STEPS)} of the wing\'s {steps}. Rows: computer and upright phone, the darkest floor and the palest paving.', f_small, INK),
-             (f'The scene lists the light, the game\'s painter lays it; the page tells one sweep and the stage {stage}. Flashing on.', f_small, DIM),
-             (f'main {MAIN[:8]} under {HEAD[:8]}. The film is the thing to look at: a still shows no beat.', f_small, DIM)]
-    y = 8
-    for words, f, ink in lines:
-        if d.textlength(words, font=f) > strip.width - 16:
-            die(f'a line of the strip is wider than it: {words[:60]}')
-        d.text((8, y), words, font=f, fill=ink)
-        y += 22
-    part = LINE.split('. ')
-    for words in (part[0] + '.', part[1]):
-        if d.textlength(words, font=f_tiny) > strip.width - 16:
-            die('the standing line is wider than the strip')
-        d.text((8, y), words, font=f_tiny, fill=DIM)
-        y += 15
-    if y > head_h:
-        die('the strip\'s head does not hold its lines')
-    cells = {}
-    for r, p in enumerate(panes):
-        for c, s in enumerate(STRIP_STEPS):
-            t = at + s
-            x, yy = p['him'][t]
-            l, tp = int(min(max(round(x - sw / 2), 0), PW - sw)), int(min(max(round(yy - sh / 2), 0), PH - sh))
-            cell = Image.fromarray(p['jobs']['lit'][t][1].astype(np.uint8)).crop((l, tp, l + sw, tp + sh))
-            cells[(r, c)] = np.asarray(cell)
-            strip.paste(cell, (c * sw, head_h + r * (sh + 22) + 22))
-            lab = f'{p["title"]}: step {s}'
-            if d.textlength(lab, font=f_tiny) > sw - 8:
-                die(f'a label of the strip is wider than its cell: {lab}')
-            d.text((c * sw + 4, head_h + r * (sh + 22) + 3), lab, font=f_tiny, fill=INK)
-    keys = sorted(cells)
-    for i, a in enumerate(keys):
-        for b in keys[i + 1:]:
-            if np.array_equal(cells[a], cells[b]):
-                die(f'the strip\'s cells {a} and {b} are equal pixel for pixel')
-    strip_name = (f'Dusk Knight - The wings light with the true wing playing at the gallop, four steps of the film, computer and upright phone at true size, '
-                  f'the darkest floor and the palest paving - main {MAIN[:8]} - {strip.width}x{strip.height}.png')
+    head_h = 132
+    strips = []
+    for win, win_word in (('wide', 'computer'), ('phoneUpright', 'upright phone')):
+        mine = [p for p in panes if p['window'] == win]
+        if not mine:
+            continue
+        strip = Image.new('RGB', (len(STRIP_STEPS) * sw, head_h + len(mine) * (sh + 22)), BG)
+        d = ImageDraw.Draw(strip)
+        lines = [(f'THE WING\'S LIGHT WITH THE TRUE WING PLAYING, AT THE GALLOP: the {win_word.upper()} at 100 percent', f_lab, INK),
+                 (f'Columns: step {", ".join(str(x) for x in STRIP_STEPS)} of the wing\'s {steps}, steps of the film. Rows: the darkest floor and the palest paving.', f_small, INK),
+                 (f'The scene lists the light, the game\'s painter lays it; the page tells one sweep and the stage {stage}. Flashing on.', f_small, DIM),
+                 (f'main {MAIN[:8]} under {HEAD[:8]}. The wing\'s frames from a scratch pack (in no pack of the game yet). The film is the thing to look at.', f_small, DIM)]
+        y = 8
+        for words, f, ink in lines:
+            if d.textlength(words, font=f) > strip.width - 16:
+                die(f'a line of the strip is wider than it: {words[:60]}')
+            d.text((8, y), words, font=f, fill=ink)
+            y += 22
+        part = LINE.split('. ')
+        for words in (part[0] + '.', part[1]):
+            if d.textlength(words, font=f_tiny) > strip.width - 16:
+                die('the standing line is wider than the strip')
+            d.text((8, y), words, font=f_tiny, fill=DIM)
+            y += 15
+        if y > head_h:
+            die('the strip\'s head does not hold its lines')
+        cells = {}
+        for r, p in enumerate(mine):
+            for c, st in enumerate(STRIP_STEPS):
+                t = at + st
+                x, yy = p['him'][t]
+                l, tp = int(min(max(round(x - sw / 2), 0), PW - sw)), int(min(max(round(yy + STRIP_DOWN - sh / 2), 0), PH - sh))
+                row = next(q for q in p['rows'] if q['step'] == st)
+                bx = row.get('box_in_the_picture_px')
+                if bx and (bx[0] < l or bx[1] < tp or bx[2] >= l + sw or bx[3] >= tp + sh):
+                    die(f'{p["title"]}: step {st}: the light leaves the strip\'s cell ({bx} against {[l, tp, l + sw, tp + sh]})')
+                cell = Image.fromarray(p['jobs']['lit'][t][1].astype(np.uint8)).crop((l, tp, l + sw, tp + sh))
+                cells[(r, c)] = np.asarray(cell)
+                strip.paste(cell, (c * sw, head_h + r * (sh + 22) + 22))
+                lab = f'{p["title"]}: step {st}'
+                if d.textlength(lab, font=f_tiny) > sw - 8:
+                    die(f'a label of the strip is wider than its cell: {lab}')
+                d.text((c * sw + 4, head_h + r * (sh + 22) + 3), lab, font=f_tiny, fill=INK)
+        keys = sorted(cells)
+        for i, a_ in enumerate(keys):
+            for b_ in keys[i + 1:]:
+                if np.array_equal(cells[a_], cells[b_]):
+                    die(f'the strip\'s cells {a_} and {b_} are equal pixel for pixel')
+        strips.append((f'Dusk Knight - The wings light with the true wing playing at the gallop, four steps of the film, {win_word} at true size, '
+                       f'the darkest floor and the palest paving - main {MAIN[:8]} - {strip.width}x{strip.height}.png', strip, win))
     if LOOK:
         Path('/tmp/wlf').mkdir(exist_ok=True)
         Path('/tmp/wlf/wing-light-film-measures.json').write_text(json.dumps(measures, indent=1) + '\n')
-        strip.save('/tmp/wlf/strip.png')
+        for _, strip, win in strips:
+            strip.save(f'/tmp/wlf/strip_{win}.png')
         return
 
     # the film
@@ -325,7 +365,9 @@ def main():
     enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{FW}x{FH}', '-r', str(HZ), '-i', '-',
                             '-c:v', 'libx264', '-preset', 'medium', '-qp', '0', '-pix_fmt', 'yuv444p', str(raw)], stdin=subprocess.PIPE)
     where = (f'Each pane is cut about him at 100 percent (computer 1920x1080, upright phone 1179x2556). The scene lists the light and the game\'s painter lays it; '
-             f'the dev page tells one sweep and the stage {stage}. Flashing on. main {MAIN[:8]} under {HEAD[:8]}.')
+             f'the dev page tells one sweep and the stage {stage}. Flashing on.')
+    where2 = (f'main {MAIN[:8]} under {HEAD[:8]}. The wing is the knight painter\'s own of this tree; its frames are in no pack of the game yet and come from a scratch pack '
+              f'of this tree\'s parts.')
     total = 0
     for speed_word, times, shows in (('TRUE SPEED', 1, TRUE_TIMES), ('A QUARTER OF THE SPEED', SLOW, SLOW_TIMES)):
         for show in range(shows):
@@ -345,7 +387,7 @@ def main():
                 elif age >= steps:
                     what = f'after the wing\'s beat of {steps} steps; the wing folded'
                 else:
-                    what = f'step {age} of the wing\'s {steps}, the wing {state(age)}; the light {"lit" if age < close else "gone"}'
+                    what = f'step {age} of the wing\'s {steps}, the wing {state(age)}; the light {"lit" if age < close - 1 else "gone"}'
                 hit = [p['title'] for p in panes if t in p['white']]
                 sore = [p['title'] for p in panes if t in p['hurting'] and t not in p['white']]
                 if hit:
@@ -353,15 +395,16 @@ def main():
                 if sore:
                     what += f'; the hurt\'s outline: {"; ".join(sore)}'
                 line = f'{speed_word}, showing {show + 1} of {shows}. Tick {t}: {what}.'
-                for words in (line, where, LINE):
+                for words in (line, where, where2, LINE):
                     if d.textlength(words, font=f_small) > FW - 24:
                         die(f'a line of the bar is wider than the film: {words[:70]}')
-                rows_y = [PH + 34, PH + 55, PH + 76]
+                rows_y = [PH + 34, PH + 55, PH + 76, PH + 97]
                 if rows_y[-1] + 18 > PH + BAR:
                     die('the rows of the bar do not fit it')
                 d.text((12, rows_y[0]), line, font=f_small, fill=INK)
                 d.text((12, rows_y[1]), where, font=f_small, fill=DIM)
-                d.text((12, rows_y[2]), LINE, font=f_small, fill=DIM)
+                d.text((12, rows_y[2]), where2, font=f_small, fill=DIM)
+                d.text((12, rows_y[3]), LINE, font=f_small, fill=DIM)
                 b = im.tobytes()
                 for _ in range(times):
                     enc.stdin.write(b)
@@ -384,17 +427,20 @@ def main():
     if size > CAP_B:
         out.unlink()
         die(f'the film is {size} B, over {CAP_B}')
-    strip.save(HERE / 'proof' / strip_name, optimize=True)
-    ssize = (HERE / 'proof' / strip_name).stat().st_size
-    if ssize > CAP_B:
-        (HERE / 'proof' / strip_name).unlink()
-        die(f'the strip is {ssize} B, over {CAP_B}')
-    (MAIL / strip_name).write_bytes((HERE / 'proof' / strip_name).read_bytes())
     measures['film'] = {'name': out.name, 'bytes': size, 'seconds': round(seconds, 2), 'pictures_a_second': HZ, 'kbit_a_second_asked': rate,
                         'order': f'the ride {TRUE_TIMES} times at true speed, then {SLOW_TIMES} times at a quarter (each picture {SLOW} times)'}
-    measures['strip'] = {'name': strip_name, 'bytes': ssize}
+    measures['strips'] = []
+    for strip_name, strip, _ in strips:
+        strip.save(HERE / 'proof' / strip_name, optimize=True)
+        ssize = (HERE / 'proof' / strip_name).stat().st_size
+        if ssize > CAP_B:
+            (HERE / 'proof' / strip_name).unlink()
+            die(f'the strip is {ssize} B, over {CAP_B}')
+        (MAIL / strip_name).write_bytes((HERE / 'proof' / strip_name).read_bytes())
+        measures['strips'].append({'name': strip_name, 'bytes': ssize})
+        print(f'{strip_name}  {ssize} B')
     (HERE / 'proof' / 'wing-light-film-measures.json').write_text(json.dumps(measures, indent=1) + '\n')
-    print(f'{out}  {size} B  {seconds:.2f} s\n{strip_name}  {ssize} B')
+    print(f'{out}  {size} B  {seconds:.2f} s')
 
 
 if __name__ == '__main__':

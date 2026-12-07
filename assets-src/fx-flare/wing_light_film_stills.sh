@@ -23,9 +23,11 @@ PACK=${WLF_PACK:?the scratch pack that holds the frames of the wing}
 RIG=src/world/rider/rig.json
 read -r BEAT SPREAD CLOSE < <(python3 assets-src/fx-flare/wings_last_beat.py "$RIG")
 STAGE=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['wing']['fromStage'])" "$RIG")
-# PICKS of this script (wing_film_stills.sh's own): the tick of the sweep (in this ride he gallops one way from tick 802 to 900 on the darkest floor, unhurt);
-# the pictures shown before it and after the beat's last
-AT=${WLF_AT:-850}; LEAD=5; TAIL=6
+# PICKS of this script: the tick of the sweep; the pictures shown before it and after the beat's last. WHY 876: on the palest paving (level 1.5) the page's
+# rider gallops up from the level's lower wall, and at a sweep of tick 850 (wing_film_stills.sh's own) the wall stood over the lower feather for its first
+# steps (the third make, thrown away); at 876 he is clear of it by more than the feather's reach (MEASURED on that make's stills: his point 200 px above the
+# wall's top on the computer). On the darkest floor he gallops one way, unhurt, from tick 802; from --meet's tick he steers at the bodies nearest him.
+AT=${WLF_AT:-876}; LEAD=5; TAIL=6
 MORE=$(seq -s, $((AT-LEAD)) $((AT+BEAT+TAIL-1)))
 echo "the beat of the wing: $BEAT steps, spread from $SPREAD, closing from $CLOSE; the stage $STAGE; ticks $((AT-LEAD)) to $((AT+BEAT+TAIL-1))"
 one() {
@@ -35,7 +37,11 @@ one() {
   node src/world/effects/dev/still.mjs --windows "$WINDOW" --level "$LEVEL" --zoom 0.75 --starter knight_lance --meet 900 --tick $((AT-LEAD-1)) --more "$MORE" --endshare "$@" --packed "$PACK" --out "$OUT" > "$LOGS/$NAME.log" 2>&1
   echo "$NAME exit $? $(TZ=America/Boise date +%T)"
   rm -rf "$OUT/assets" "$OUT/.vite"
-  python3 assets-src/fx-flare/wing_light_film.py cut "$OUT"
+  # A PICK of this script: on the upright phone's paving the camera stands at the level's lower edge while he gallops up the window, so the pane, set about
+  # the middle of his places, lost the light's upper tip at its top edge once he had wheeled (the fourth make of that floor and window, thrown away): there
+  # the pane stands so many px higher (MEASURED on that make's stills: the light then lay from the pane's top edge to 96 px above its lower edge).
+  local UP=0; case "$NAME" in wlf_p_phoneUpright_*) UP=45;; esac
+  WLF_UP=$UP python3 assets-src/fx-flare/wing_light_film.py cut "$OUT"
 }
 for F in ${1:-d p}; do
   LEVEL=1.1; [ "$F" = p ] && LEVEL=1.5
@@ -44,7 +50,7 @@ for F in ${1:-d p}; do
     one "wlf_${F}_${W}_lit" "$LEVEL" "$W" --pulse "$AT" --flash holy --wingbeat "$STAGE,$AT" & sleep 20
     one "wlf_${F}_${W}_wing" "$LEVEL" "$W" --pulse "$AT" --flash holy --wingbeat "$STAGE,$AT" --hide mutation_holy & wait
   done
-  one "wlf_${F}_wide_none" "$LEVEL" wide & sleep 20; one "wlf_${F}_phoneUpright_none" "$LEVEL" phoneUpright & wait
+  for W in ${2:-wide phoneUpright}; do one "wlf_${F}_${W}_none" "$LEVEL" "$W" & sleep 20; done; wait
 done
 echo "$AT $BEAT $SPREAD $CLOSE $STAGE" > "$LOGS/beat.txt"
 echo ALL DONE
