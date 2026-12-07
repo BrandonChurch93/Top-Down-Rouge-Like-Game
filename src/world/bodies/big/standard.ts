@@ -270,6 +270,47 @@ export function standardLieScale(body: StandardBody, frames: FrameBook, strong =
   return tall > 0 && long > 0 ? tall / long : 1;
 }
 
+/**
+ * THE WALL: how far it is from the item's place to the ring's wall on the side the standard fell to, in L, by the
+ * item's own word; null where the item says none (no wall is within its reach, or the word is not written yet).
+ * WHY (the floor reader's line of Dec 6, 2026, 5:38 PM MT, by the lead's ruling of 4:55 PM MT, the card
+ * game-plan/boss-cards/LA1-borderland-keep.md l.151 first): where the other side would lay the pole over the
+ * rider, the standard falls away from him, and a standard planted near the wall then lies out through it.
+ * THE WORD IS ASKED AND NOT WRITTEN YET: `room` of the item's `stand`, beside `fall` (the row asked of the lead
+ * for kit/REQUESTS.md). No rules and no scene write it today, so every standard answers null here.
+ * A TYPE OF MY OWN UNTIL THE CONTRACT HOLDS THE WORD: `RoomWord` and the one cast that reads through it, as
+ * `FallWord` above. Read on a lying part alone; a word that is no length of 0 or more is no word.
+ */
+type RoomWord = { readonly how?: string; readonly room?: unknown };
+export function standardRoom(item: Pick<WorldItem, 'stand'>): number | null {
+  const stand = item.stand as RoomWord | undefined;
+  const room = stand?.how === LIES ? stand.room : undefined;
+  return typeof room === 'number' && Number.isFinite(room) && room >= 0 ? room : null;
+}
+
+/**
+ * THE MEASURE OF THE LYING POLE AT THE WALL: of the toppled key as the painter lays it (its foot on the rim of
+ * the item's circle on the side it fell to, as long from its foot as `standardLieScale` makes it, at the size
+ * the item is drawn), how much lies inside the wall. `footL` the foot's distance from the item's place and
+ * `reachL` the key's reach from its foot, both along the line it lies on; `insideL` what of that reach lies
+ * before the wall and `share` the same as a share of the reach, 0 to 1. No wall said (`standardRoom`): whole.
+ * IT CUTS NOTHING. The sink cuts a picture from its foot alone (`cutFoot` of WorldSink.picture), and the pole's
+ * foot is the end that stays; a cut of the far end is asked of the lead with the word. The painter below lays
+ * the key whole until both stand.
+ * THE CUT IS UPRIGHT ON THE SCREEN, at the wall's place on the pole's own line: the ring is a circle, so over
+ * the height of the key (the skull, the banner) the true wall curves away from that line by a little.
+ */
+export function standardLieInside(body: StandardBody, frames: FrameBook, item: Pick<WorldItem, 'stand' | 'size'>, strong = false): { footL: number; reachL: number; insideL: number; share: number } {
+  const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
+  const lie = frames(`${body.part}/${standardLieKey(body, strong)}`);
+  const footL = body.radiusL * scale;
+  const reachL = lie ? Math.max(0, lie.wL * (1 - lie.ax)) * scale * standardLieScale(body, frames, strong) : 0;
+  const room = standardRoom(item);
+  if (room === null || reachL <= 0 || room >= footL + reachL) return { footL, reachL, insideL: reachL, share: 1 };
+  const insideL = Math.max(0, room - footL);
+  return { footL, reachL, insideL, share: insideL / reachL };
+}
+
 /** A quarter turn: the pole from upright to the ground. */
 const QUARTER = Math.PI / 2;
 /**

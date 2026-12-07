@@ -19,7 +19,7 @@ import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { BODIES, FURTHER, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '../../../../src/world/bodies/big/index';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
-import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardLieScale, standardMomentOf, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
+import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardLieInside, standardLieScale, standardMomentOf, standardPainter, standardRoom, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
 import { partPaintedTopL, partReach } from '../../../../src/world/bodies/big/top';
 import { WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
 import { STRONGER_PICTURE, deathTicks } from '../../../../src/world/bodies/big/big';
@@ -549,5 +549,77 @@ describe('the standard\'s toppled key as it is cut', () => {
     // cut of the sheet of Dec 6, 2026 the two edges part by one whole pixel, the bound: the toppled tip's last column
     // is paint by the edge's level and the planted top's last row is under it.)
     expect(Math.abs(flat[1] - up[0])).toBeLessThanOrEqual(px + 1e-6);
+  });
+});
+
+// THE LYING POLE AT THE RING'S WALL (the floor reader's line of Dec 6, 2026, 5:38 PM MT: "where the other side would
+// lay the pole over the rider, stand.fall is away from him and the lying pole reaches out through the ring's wall:
+// the pole's picture wants cutting at the wall"; the lead, 6:13 PM MT: "the measure of the lying pole of the
+// standard cut at the wall of the ring, red first, in your folder"). The measure alone: how much of the toppled key,
+// as the painter lays it, lies inside the wall. No picture is cut by it: the sink cuts a picture from its foot alone.
+describe('the standard\'s lying pole at the ring\'s wall: the measure of what lies inside', () => {
+  const T0 = 100;
+  const lying = (over: Record<string, unknown> = {}, item: Record<string, unknown> = {}): WorldItem => itemOf({ ...item, stand: { how: 'lie', since: T0, fall: 1, ...over } });
+  // the toppled key as the painter lays it by this book: from its foot on the rim of the item's circle, as far as the planted key stands tall
+  const flat = book(`${P}/lie-1`)!, reach = flat.wL * (1 - flat.ax) * standardLieScale(body, book), foot = body.radiusL;
+
+  it('reads the room of a lying part alone: the L from the item\'s place to the wall on the side it fell to', () => {
+    expect(standardRoom(lying({ room: 2 }))).toBe(2);
+    expect(standardRoom(lying({ room: 0 }))).toBe(0);
+    // no word, or a word that is no length: no wall is said
+    expect(standardRoom(lying())).toBeNull();
+    for (const room of [-1, Number.NaN, Number.POSITIVE_INFINITY, '2']) expect(standardRoom(lying({ room })), String(room)).toBeNull();
+    // a part that stands or is held lies nowhere
+    for (const how of ['planted', 'held']) expect(standardRoom(itemOf({ stand: { how, since: T0, room: 2 } })), how).toBeNull();
+    expect(standardRoom(itemOf())).toBeNull();
+  });
+
+  it('measures the pole whole where no wall is said or the wall stands past its tip', () => {
+    expect(reach).toBeGreaterThan(0);
+    const whole = { footL: foot, reachL: reach, insideL: reach, share: 1 };
+    expect(standardLieInside(body, book, lying())).toEqual(whole);
+    expect(standardLieInside(body, book, lying({ room: foot + reach }))).toEqual(whole);
+    expect(standardLieInside(body, book, lying({ room: foot + 10 * reach }))).toEqual(whole);
+    // red control: a wall a hair before the tip cuts
+    expect(standardLieInside(body, book, lying({ room: foot + reach * 0.999 })).share).toBeLessThan(1);
+  });
+
+  it('measures what lies between its foot and the wall, by the share of its reach, and nothing where the wall stands at its foot or nearer', () => {
+    for (const share of [0.9, 0.5, 0.25, 0.04]) {
+      const got = standardLieInside(body, book, lying({ room: foot + reach * share }));
+      expect(got.share, String(share)).toBeCloseTo(share, 12);
+      expect(got.insideL, String(share)).toBeCloseTo(reach * share, 12);
+      expect(got.reachL).toBe(reach);
+      expect(got.footL).toBe(foot);
+    }
+    for (const room of [foot, foot / 2, 0]) expect(standardLieInside(body, book, lying({ room })), String(room)).toEqual({ footL: foot, reachL: reach, insideL: 0, share: 0 });
+    // the same to either side: the room is on the side it fell to, whichever that is and whichever it faces
+    for (const fall of [1, -1]) for (const facing of [1, -1]) expect(standardLieInside(body, book, lying({ fall, room: foot + reach / 2 }, { facing })).share, `${fall} ${facing}`).toBeCloseTo(0.5, 12);
+  });
+
+  it('measures the pole at the size the item is drawn: a larger standard has its foot farther out and reaches farther', () => {
+    const twice = standardLieInside(body, book, lying({ room: 2 * (foot + reach / 2) }, { size: 2 * body.radiusL }));
+    expect(twice.footL).toBeCloseTo(2 * foot, 12);
+    expect(twice.reachL).toBeCloseTo(2 * reach, 12);
+    expect(twice.share).toBeCloseTo(0.5, 12);
+    // red control: the same room on the standard at its own size is past the half
+    expect(standardLieInside(body, book, lying({ room: 2 * (foot + reach / 2) })).share).toBeGreaterThan(0.5);
+  });
+
+  it('measures the part\'s own toppled key by the kept reach of its pictures, and lays every picture as before the measure', () => {
+    // tops.json, read from the pictures: the toppled key's reach out from its foot, in L
+    const kept = partReach(P).keys['lie-1']![0]![1];
+    const px = wholePart(P).size.L / wholePart(P).size.px;
+    const real: FrameBook = (name) => (name === `${P}/lie-1` ? { wL: kept, hL: 1, ax: 0, ay: 1 } : name === `${P}/stand-${body.ripple[0]}` ? { wL: 1, hL: kept, ax: 0.5, ay: 1 } : null);
+    const half = standardLieInside(body, real, lying({ room: body.radiusL + kept / 2 }));
+    expect(half.reachL).toBeCloseTo(kept, 9);
+    expect(half.insideL).toBeCloseTo(kept / 2, 9);
+    expect(kept).toBeGreaterThan(100 * px);
+    // the measure cuts no picture: an item with the room lays what the same item lays without it, call for call
+    const lay = (item: WorldItem, now: number): Call[] => { const { calls, sink } = sinkOf(now); standardPainter(body, book)(item, sink); return calls; };
+    for (const now of [T0, T0 + 1, T0 + body.fall, T0 + 2 * body.fall + 1]) {
+      expect(lay(lying({ room: foot + reach / 4 }), now), String(now)).toEqual(lay(lying(), now));
+      expect(lay(lying(), now).length, String(now)).toBeGreaterThan(0);
+    }
   });
 });
