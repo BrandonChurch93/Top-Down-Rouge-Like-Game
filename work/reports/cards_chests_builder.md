@@ -2,6 +2,16 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 6:50 PM MT: the stand-in's row built ahead as a8da4efb (the doors ask the weapons' pure forms alone); 549dfb27 TAKEN for T54's landing
+
+- THE LEAD (6:34 PM, STATED): 549dfb27 TAKEN FOR THE LANDING OF T54; "Fetch nothing until then and carry on with your next row."
+- WHAT I DID: a8da4efba50dcc97428cdd5081989e279ffe9a58 (origin agent/signs-a-pure-doors), two commits over 9b23475d (holds main d76bc4f5 by that merge); RED 9b9192674e33861ae99032d8473019c2d48f268e under it. cardTold, slotReady (src/sim/cards/told.ts) and weaponsAfter (src/sim/chests/after.ts) ask readyIn, mutationAfter, recipeAfter of src/sim/weapons/recipes.ts; copyOf and collecting are gone. New tests/sim/cards/pure-doors.test.ts (the three emitting forms refuse there; the doors must still answer). Outside line by the lead's yes of 5:44 PM, the apps builder told at 6:37 PM before it: tests/app/card-share.test.ts, the import loses copyOf and the test holds its own.
+- MEASURED, each alone, niced. RED on 9b919267: the new file 9 failed, 1 passed (6:36 PM). On a8da4efb's tree: tsc 0; the quick list with card-share, held-tag, hand-told, G2's four hand-* and fusion.test.ts: 327 files passed, 3 skipped; 5,909 passed, 31 skipped, 12 todo, 0 failed (6:41:15-6:49:34 PM); build 0 (6:50:08 PM); mutants 11 of 11 red (script /tmp/e/eased/mut_pd.py, 6:38:39-6:41:05 PM, tests/sim/cards and tests/sim/chests).
+- src/data tree = main's (d5b83002, read by rev-parse): MANIFEST does not move.
+- NOT RUN: the whole npm test; the built page in a browser.
+- PICKS: none new.
+- WAITING ON: the lead naming T54's landed main (then merge it into a8da4efb and measure again); O1758 on the way he names.
+
 ## Dec 6, 2026, 6:24 PM MT: the two reds of outside-rides on the head of T54 cured as 549dfb27 (the list's two rows)
 
 - THE ORDER (the lead, 6:21 PM, STATED): tests/sim/cards/outside-rides.test.ts 2 red of 46 on trial/t54 e962ba75; say which file lacks its row and what of dev.ts moved, and cure it as one commit over the head.
