@@ -4,6 +4,123 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 113: THE FADE ON A CLOSING WEDGE AS ONE PART (Dec 7, 2026; written 9:26 AM MT, clock read)
+
+The lead's order of Dec 7, 8:09 AM MT: "YES, the fade on a closing wedge as ONE part, red first." Branch
+agent/world-marks-edge-held, over MARKS 112 fdc9cd60bbfe0545d4630e851a47631c8d045f49, which holds the landed main
+c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56) merged under MARKS 111. Nothing of main was merged anew.
+
+WHAT IT IS. A closing wedge (a ring whose gap closes behind its middle, a disk with a notch) lays, where its two
+grown sides meet, a kite of two triangles a line (shapes.ts, stroke l.451-457, kite l.335): no piece of a line.
+Until now such a mark kept the three flat steps of before (box-fade.ts) whenever a box stood near. Now:
+- the kite is a JOIN: one place of the line with no length, on which two straight sides end (edge-ends.ts,
+  `Joint`, `linesOf`, `edgeEnds(..., joints)`). The way along the line runs through it.
+- a box that meets a triangle of the kite (asked exactly: no line parts the two, edge-fade.ts `triMeets`) takes
+  the join: nothing of it is laid, and both sides fade from it, one fading box a colour a side.
+- else the join wears ONE strength, the line's at that place: whole, every stroke's kite as it came; faded, of
+  every stroke its kite bare of the later strokes at that one strength (law 8: no dark under a faded pale
+  line), with what the pale line reaches beyond the band's side into the join.
+- paint.ts, edgesLess: the dark edge is handed bare too where the band holds a shape that is no piece.
+- a line that holds any other shape that is no piece still keeps the steps of before (edge-fade.ts returns
+  false); which strokes lay one is NOT WALKED.
+WHY IT MATTERS (STATED, read in code, not ridden): src/sim/boss/lords/baron.ts, tollReturns (card B5) lays
+`gapped(ring, 0, reach, dir, notch)`, a disk with a notch. His own mark is printed with a front that moves and
+was NOT ridden here.
+
+THE REVS, each with the trailer:
+- 80b97d5a83159651c292d4cd792b8cc7a22e9b71 RED: tests/world/marks/edge-walk.ts (the oracle walks a join),
+  edge-ends.test.ts (law 5 with joints), edge-fade.test.ts (law 10: five clauses a shape, two shapes),
+  edge-fade-cost.test.ts (the closing shapes under the fading box's ceilings, no steps' ceilings).
+  MEASURED red before the painter: 7 files, 3 failed / 4 passed; 207 passed / 24 failed / 0 skipped.
+- f8e9e578ef8eb6ff6b0cd017b45003be9830591e RED corrected. MY SLIP, OWNED: one clause of the red rev asked a
+  fading box of BOTH colours on one place of a side, against law 8. Found when the green painter failed it
+  alone. It now asks two places across the side, one fading box each, both colours between them.
+- ebeff4d073acedc7653e8ec2abdf79313e5e7b1b GREEN 1 (edge-ends.ts) and
+  2072d289e92f829696a4c54aeac789539e0149e4 GREEN 2 (edge-fade.ts, paint.ts).
+- 13ea063063734458645f2f36774c67374b08b003 two more clauses (see the mutation run).
+- afc595f12c94276d1ffcc16ccc226e30729334a8 the dev lay, the tool's word, the words of EDGE_FADE in numbers.ts
+  (a closing wedge no longer keeps the steps), five sheets.
+
+MEASURED on the tree of afc595f12c (alone on the machine, niced, nothing beside; this section and the sheets'
+names are all that came after):
+- the marks' list (tests/world/marks and the twelve named paths beside it): 192 files, 3,355 passed / 0 failed /
+  0 skipped, 182 s. MARKS 111's tree, as its section says: 3,326.
+- tsc: 0 errors. Build: exit 0, dist/ 996 files.
+- the whole npm test: NOT RUN (the lead's rule of Dec 6, 3:36 AM MT).
+- src/data/MANIFEST.json: NOT MOVED against c1274b26 (git diff, no line). Stored rides: NOT PLAYED.
+- free space 7.3 GB after the stills were thrown away.
+
+THE MUTATION RUN (a tool of mine outside the tree; each mutant against edge-fade.test.ts and edge-ends.test.ts):
+14 mutants of the new lines. CAUGHT at once: 10. STOOD: 4.
+- "the reach beyond at a first end not laid on a whole join" and "a box in the bounds of a triangle takes it"
+  stood: a clause each written (13ea063063), run again, both CAUGHT (2 failed each).
+- "the reach beyond at a last end" stands: both sides of a closing wedge are laid outward from the join
+  (shapes.ts l.435-443), so no last end lies on a join today. STATED from reading; no test holds it.
+- "a faded join's reach beyond laid at the whole breadth" stands: the pale line alone reaches beyond and it is
+  the last stroke, so its faded breadth is its whole. STATED from reading; no test holds it.
+The seven lines of MARKS 111 that a mutation run of its code left standing this morning (as my notes name
+them: a whole sector on a ring; the lap of a whole stretch, twice; flat steps beside a hole; no `fade` through
+a cutting sink; two tolerances) are STILL held by no test: NOT DONE. STATED: that run was on the two edge
+files' tests alone.
+
+THE DEV LAY (HAND-SET, every part): dev/edge-lay.ts, CLOSING_LAY and layClosing; dev/pack-state.ts, the ask word
+`closing`; dev/edge-still.mjs --closing N [--steps S]. A disk with a notch whose reach and notch are read by
+name from the card "B5. The Toll Returns, The Drowned Baron" (enemyCardNumber), laid live and plain, no lord;
+the notch looks up the screen, the knight in it; one cut of the Greatsword over the place, its time HELD; one
+plain hound walks down across the place where the sides meet. MY SLIP ON THE WAY, OWNED: the first lay held no
+weapon's look, so its stills showed no edge line of the listing at all (they show over a weapon's look alone);
+the stills of that lay were made for nothing and thrown away.
+
+THE SHEETS (assets-src/marks/proof/, the same files mailed; made by dev/edge-pair-sheet.py, which PROVES its
+two stills differ before it writes; each HELD and HAND-SET, said in its head; software card, GPU UNKNOWN; the
+pale floor place alone, the dark one NOT made; three stills side by side: this rev, MARKS 111, nobody's box):
+- Dusk Knight - closing wedge hound on the join computer HELD - 1744x829.png: 443 pixels of the place differ
+  between this rev and 111 (119 by more than a tenth of the scale).
+- Dusk Knight - closing wedge join partly faded computer HELD - 1744x863.png: 639 (131).
+- Dusk Knight - closing wedge hound gone by computer HELD - 1744x863.png: 267 (76); the still with nobody's box
+  IS this rev's, pixel for pixel, in the place.
+- Dusk Knight - closing wedge hound on the join upright phone HELD - 1594x862.png: 612 (167).
+- Dusk Knight - closing wedge join partly faded upright phone HELD - 1594x862.png: 926 (186).
+All figures MEASURED by the script on the sheet.
+LOOKED AT by me: all five whole at 100 percent of the sheet (the stills in them stand 4 by 4 on the computer,
+3 by 3 on the phone). NOT LOOKED AT: any still at the phone's true size on a phone; steps other than 2, 9, 13
+beside 111 (steps 0 to 15 of this rev were looked at small, one strip, the computer alone).
+WHAT A FRESH EYE WOULD FAULT, by kit/FAULTS.md:
+- visible seam or edge: with the join partly faded its kite is one flat dim patch at the tip while the two sides
+  run on in a smooth ramp; the patch's own outline can be made out at 4 by 4. By design (the join has no
+  length). Whether an eye catches it at true size: UNKNOWN.
+- flicker or pop: a body that reaches the kite takes the whole join at once, from its strength to nothing in
+  one step. Stills only, NO film: UNKNOWN whether an eye catches it.
+- one thing reads as another: on the hound the thin pale line runs across his body while the dark edge stops
+  at his box (the scene's own pale line above bodies; the lead's ruling of Dec 7, 4:25 AM MT, (c): LEAVE IT).
+- flicker or pop, STATED (a probe of mine on stills since thrown away, held by no test): while the hound's box
+  cuts a side, 4 to 6 single pixels far up the two sides (60 to 210 px above his box) differ from the whole
+  lines, each by 101 to 219 of 255 in a channel, at places that change with his step (none at step 3): a whole stretch laid as a shorter box falls on other
+  pixels at its long edges. MARKS 111 lays stretches the same way. NOT LOOKED AT in motion.
+THE STEPS OF MARKS 111 ON THE SAME LAY (what the sheets set beside): with the hound gone by, his box 25 px under
+the place, the tip still stands dimmed (the steps are measured straight out from the box); this rev lays it
+whole, for his box covers no place of the line.
+
+PICKS (three):
+- the join is ONE place with no length and wears one strength (edge-fade.ts, head, "A JOIN"; no line of the
+  plan names it; kit/03 l.114 "this part is code").
+- a box that meets the kite takes the whole of it, asked exactly against the triangles (edge-fade.ts
+  `triMeets`); the oracle of the tests samples it (tests/world/marks/edge-walk.ts).
+- the lay stands in for the lord's mark with a plain live sector and the Greatsword's first cut (dev/edge-lay.ts,
+  CLOSING_LAY).
+
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 5,996 working minutes at this writing.
+
+NOT DONE (new rows; the older rows below stand):
+- the Toll Returns' own mark in the game itself with the join; no ride without the lead's word.
+- a film or a strip of the walk across the join; the dark floor place; elites; a closing wedge with an open
+  hole (the ring whose gap closes) on a sheet: the tests hold it, no still shows it.
+- the single pixels along a cut side: counted in a test, looked at in motion.
+- clauses for the two mutants that stand and for MARKS 111's seven.
+- the fault as it stands of fill-join.test.ts l.338 (a closing wedge with an open hole lays its inner sector
+  ending on the side of its closed part): not mine now, untouched.
+
+
 ## MARKS 112: A SHEET ONLY: THE RIM UNDER THE GREATSWORD'S BRIGHT CUT BESIDE HOUNDS WHO HAVE WALKED OFF IT (Dec 7, 2026; written 7:56 AM MT, clock read)
 
 My own next row (the lead's rule of Dec 6, 8:56 AM MT), named in the mail of MARKS 111 as fault (1) of my fresh
