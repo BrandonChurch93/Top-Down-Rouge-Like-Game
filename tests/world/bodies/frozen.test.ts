@@ -43,7 +43,6 @@ function sink(now: number, more: Record<string, unknown> = {}): { pics: Pic[]; s
  * ice of code, which stands wherever the pieces do not; tests/world/bodies/glass.test.ts holds the painted lay.
  */
 const every: FrameBook = (name) => (name.startsWith('body-ice/') ? null : { wL: 1, hL: 2, ax: 0.5, ay: 1 });
-const WHITE = 0xffffff;
 /** The colour of a hit's pulse: the setting HitFlash_rgb of the data as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md), read by its name here and not from the painter. */
 const PULSE = parseInt(settingWord('HitFlash_rgb').slice(1), 16);
 
