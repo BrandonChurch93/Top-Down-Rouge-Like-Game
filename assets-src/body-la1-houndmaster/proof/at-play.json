@@ -1,11 +1,16 @@
 {
  "body": "Houndmaster",
- "tree": "tree 606c737d which holds main 5c604899, on the committed pack",
+ "tree": "on bf64fe63 over the T55 trial head 657fe240 and main 6315bbcc, addendum 047 wired",
  "sheets": [
   {
-   "file": "Dusk Knight - Houndmaster at play, tree 606c737d which holds main 5c604899, on the committed pack, wide and upright phone, level LA1.2, 100 and 300 percent - 5232x2110.jpg",
-   "bytes": 2581737,
-   "sha256": "d9593ff131fc8bfce37ad1766fa286d5f08e6a4211c30c2d1b53e69b3967d1e6"
+   "file": "Dusk Knight - Houndmaster at play, on bf64fe63 over the T55 trial head 657fe240 and main 6315bbcc, addendum 047 wired, wide, level LA1.2, 100 and 300 percent - 5484x1208.jpg",
+   "bytes": 1880283,
+   "sha256": "201adf1acecea6139efe29b29848492c0b0e70ca53d9fc29312bab5ffb7dc61f"
+  },
+  {
+   "file": "Dusk Knight - Houndmaster at play, on bf64fe63 over the T55 trial head 657fe240 and main 6315bbcc, addendum 047 wired, upright phone, level LA1.2, 100 and 300 percent - 6690x1428.jpg",
+   "bytes": 2127256,
+   "sha256": "3215c4f816e78b7d470f8c522f5298cb74dacfbc86a5a34fb049d841e27b88fa"
   }
  ],
  "windows": [
@@ -13,231 +18,245 @@
    "window": "wide",
    "level": "LA1.2",
    "seed": "0",
-   "tree": "606c737d0f31285a30805725ac0f8b21883a206e",
+   "tree": "bf64fe639824414086b44aa36f427e18f67d4e7a",
    "rides": [
-    "0afc0c245bd6"
+    "c56115a94a19"
    ],
    "boxes": [
     [
-     876,
-     663,
-     1113,
-     860
+     397,
+     433,
+     687,
+     675
     ],
     [
-     1157,
-     434,
-     1394,
-     631
+     452,
+     539,
+     752,
+     789
     ],
     [
-     1093,
-     363,
-     1330,
-     560
+     400,
+     486,
+     700,
+     736
     ],
     [
-     1093,
-     363,
-     1330,
-     560
+     400,
+     486,
+     700,
+     736
     ],
     [
-     1093,
-     363,
-     1330,
-     560
+     400,
+     486,
+     700,
+     736
     ],
     [
-     742,
-     693,
-     979,
-     890
+     279,
+     775,
+     543,
+     994
     ]
    ],
    "pairs": [
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing reduced",
-     "step": 5747,
-     "differ": 6333,
-     "of": 46689
+     "step": 5828,
+     "differ": 10477,
+     "of": 75000
     },
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing off",
-     "step": 5747,
-     "differ": 6354,
-     "of": 46689
+     "step": 5828,
+     "differ": 10517,
+     "of": 75000
     },
     {
      "a": "hit, Flashing reduced",
      "b": "hit, Flashing off",
-     "step": 5747,
-     "differ": 5952,
-     "of": 46689
+     "step": 5828,
+     "differ": 9917,
+     "of": 75000
     }
    ],
    "stills": [
     {
      "moment": "Houndmaster Kennel Call tell",
-     "file": "la1-2-none-seed-0-wide-s5608-wide.png",
-     "sha256": "20308a75cf97",
-     "step": 5608,
-     "said": "Houndmaster (enemy 231): tell of Kennel Call (card 0), 90 percent through (tell from tick 5446 to 5515); time 0 of 46: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.594 L of the view at that step"
+     "file": "la1-2-none-seed-0-wide-s6275-wide.png",
+     "sha256": "6531da90733c",
+     "step": 6275,
+     "said": "Houndmaster (enemy 261): tell of Kennel Call (card 0), 90 percent through (tell from tick 6093 to 6162); time 1 of 35: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.118 L of the view at that step"
     },
     {
      "moment": "Houndmaster Chain-Collar Lash tell",
-     "file": "la1-2-none-seed-0-wide-s5723-wide.png",
-     "sha256": "b92be681c1fe",
-     "step": 5723,
-     "said": "Houndmaster (enemy 231): tell of Chain-Collar Lash (card 1), 63 percent through (tell from tick 5592 to 5643); time 0 of 42: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.594 L of the view at that step"
+     "file": "la1-2-none-seed-0-wide-s5817-wide.png",
+     "sha256": "81caeda3ca52",
+     "step": 5817,
+     "said": "Houndmaster (enemy 261): tell of Chain-Collar Lash (card 1), 63 percent through (tell from tick 5666 to 5717); time 0 of 44: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.046 L of the view at that step"
     },
     {
      "moment": "Houndmaster hit, Flashing on",
-     "file": "la1-2-none-seed-0-wide-s5747-wide.png",
-     "sha256": "17934167b1d2",
-     "step": 5747,
-     "said": "Houndmaster (enemy 231): the rules sent enemyHit of it, not guarded, at this step (world tick 5647); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 20: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.594 L of the view at that step"
+     "file": "la1-2-none-seed-0-wide-s5828-wide.png",
+     "sha256": "6bed33689c41",
+     "step": 5828,
+     "said": "Houndmaster (enemy 261): the rules sent enemyHit of it, not guarded, at this step (world tick 5708); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 21: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.048 L of the view at that step"
     },
     {
      "moment": "Houndmaster hit, Flashing reduced",
-     "file": "la1-2-none-seed-0-wide-s5747-wide-flashing-reduced.png",
-     "sha256": "110e8e8441df",
-     "step": 5747,
-     "said": "Houndmaster (enemy 231): the rules sent enemyHit of it, not guarded, at this step (world tick 5647); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 20: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.594 L of the view at that step"
+     "file": "la1-2-none-seed-0-wide-s5828-wide-flashing-reduced.png",
+     "sha256": "0908cfb64366",
+     "step": 5828,
+     "said": "Houndmaster (enemy 261): the rules sent enemyHit of it, not guarded, at this step (world tick 5708); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 21: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.048 L of the view at that step"
     },
     {
      "moment": "Houndmaster hit, Flashing off",
-     "file": "la1-2-none-seed-0-wide-s5747-wide-flashing-off.png",
-     "sha256": "a827f937a733",
-     "step": 5747,
-     "said": "Houndmaster (enemy 231): the rules sent enemyHit of it, not guarded, at this step (world tick 5647); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 20: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.594 L of the view at that step"
+     "file": "la1-2-none-seed-0-wide-s5828-wide-flashing-off.png",
+     "sha256": "f5e440940d85",
+     "step": 5828,
+     "said": "Houndmaster (enemy 261): the rules sent enemyHit of it, not guarded, at this step (world tick 5708); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 21: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.048 L of the view at that step"
     },
     {
      "moment": "Houndmaster frozen",
-     "file": "la1-2-none-seed-0-wide-s13672-wide.png",
-     "sha256": "acc0d3199c1a",
-     "step": 13672,
-     "said": "Houndmaster (enemy 231): stunned with `frozen` shown, steps 13669 to 13727, the hand idle; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.594 L of the view at that step"
+     "file": "la1-2-none-seed-0-wide-s12916-wide.png",
+     "sha256": "7b63dfbc7487",
+     "step": 12916,
+     "said": "Houndmaster (enemy 261): stunned with `frozen` shown, steps 12913 to 12971, the hand tell; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 2.332 L of the view at that step"
     }
    ],
-   "pxPerL": 80.0
+   "pxPerL": [
+    97.954,
+    101.405,
+    101.309,
+    101.309,
+    101.309,
+    88.984
+   ]
   },
   {
    "window": "phoneUpright",
    "level": "LA1.2",
    "seed": "0",
-   "tree": "606c737d0f31285a30805725ac0f8b21883a206e",
+   "tree": "bf64fe639824414086b44aa36f427e18f67d4e7a",
    "rides": [
-    "4506c29ac2b9"
+    "a03afa5f3d43"
    ],
    "boxes": [
     [
-     609,
-     1124,
-     895,
-     1362
+     178,
+     1079,
+     545,
+     1384
     ],
     [
-     825,
-     929,
-     1111,
-     1167
+     257,
+     819,
+     621,
+     1122
     ],
     [
-     607,
-     1113,
-     893,
-     1351
+     178,
+     1079,
+     545,
+     1384
     ],
     [
-     607,
-     1113,
-     893,
-     1351
+     178,
+     1079,
+     545,
+     1384
     ],
     [
-     607,
-     1113,
-     893,
-     1351
+     178,
+     1079,
+     545,
+     1384
     ],
     [
-     851,
-     1000,
-     1137,
-     1238
+     0,
+     1330,
+     318,
+     1594
     ]
    ],
    "pairs": [
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing reduced",
-     "step": 5596,
-     "differ": 8608,
-     "of": 68068
+     "step": 5600,
+     "differ": 14910,
+     "of": 111935
     },
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing off",
-     "step": 5596,
-     "differ": 8634,
-     "of": 68068
+     "step": 5600,
+     "differ": 14931,
+     "of": 111935
     },
     {
      "a": "hit, Flashing reduced",
      "b": "hit, Flashing off",
-     "step": 5596,
-     "differ": 8073,
-     "of": 68068
+     "step": 5600,
+     "differ": 14134,
+     "of": 111935
     }
    ],
    "stills": [
     {
      "moment": "Houndmaster Kennel Call tell",
      "file": "la1-2-none-seed-0-phone-upright-s5607-phoneUpright.png",
-     "sha256": "838e1decf790",
+     "sha256": "365f1798ee3c",
      "step": 5607,
-     "said": "Houndmaster (enemy 235): tell of Kennel Call (card 0), 90 percent through and 4 ticks on, its flash of a hit ended (tell from tick 5441 to 5510); time 0 of 49: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "said": "Houndmaster (enemy 258): tell of Kennel Call (card 0), 90 percent through and 5 ticks on, its flash of a hit ended (tell from tick 5440 to 5509); time 0 of 53: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.639 L of the view at that step"
     },
     {
      "moment": "Houndmaster Chain-Collar Lash tell",
-     "file": "la1-2-none-seed-0-phone-upright-s5727-phoneUpright.png",
-     "sha256": "1df73032838e",
-     "step": 5727,
-     "said": "Houndmaster (enemy 235): tell of Chain-Collar Lash (card 1), 63 percent through (tell from tick 5596 to 5647); time 0 of 47: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la1-2-none-seed-0-phone-upright-s5688-phoneUpright.png",
+     "sha256": "7e58554fab86",
+     "step": 5688,
+     "said": "Houndmaster (enemy 258): tell of Chain-Collar Lash (card 1), 63 percent through and 6 ticks on, its flash of a hit ended (tell from tick 5551 to 5602); time 0 of 51: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.668 L of the view at that step"
     },
     {
      "moment": "Houndmaster hit, Flashing on",
-     "file": "la1-2-none-seed-0-phone-upright-s5596-phoneUpright.png",
-     "sha256": "32e3ea05927a",
-     "step": 5596,
-     "said": "Houndmaster (enemy 235): the rules sent enemyHit of it, not guarded, at this step (world tick 5496); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 26: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la1-2-none-seed-0-phone-upright-s5600-phoneUpright.png",
+     "sha256": "0497bca93d98",
+     "step": 5600,
+     "said": "Houndmaster (enemy 258): the rules sent enemyHit of it, not guarded, at this step (world tick 5500); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 28: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.638 L of the view at that step"
     },
     {
      "moment": "Houndmaster hit, Flashing reduced",
-     "file": "la1-2-none-seed-0-phone-upright-s5596-phoneUpright-flashing-reduced.png",
-     "sha256": "cb6304dd7bc1",
-     "step": 5596,
-     "said": "Houndmaster (enemy 235): the rules sent enemyHit of it, not guarded, at this step (world tick 5496); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 26: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la1-2-none-seed-0-phone-upright-s5600-phoneUpright-flashing-reduced.png",
+     "sha256": "51e93d032514",
+     "step": 5600,
+     "said": "Houndmaster (enemy 258): the rules sent enemyHit of it, not guarded, at this step (world tick 5500); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 28: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.638 L of the view at that step"
     },
     {
      "moment": "Houndmaster hit, Flashing off",
-     "file": "la1-2-none-seed-0-phone-upright-s5596-phoneUpright-flashing-off.png",
-     "sha256": "2d3b4f6cc312",
-     "step": 5596,
-     "said": "Houndmaster (enemy 235): the rules sent enemyHit of it, not guarded, at this step (world tick 5496); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 26: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la1-2-none-seed-0-phone-upright-s5600-phoneUpright-flashing-off.png",
+     "sha256": "8c06bd747ad9",
+     "step": 5600,
+     "said": "Houndmaster (enemy 258): the rules sent enemyHit of it, not guarded, at this step (world tick 5500); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 766.693 left; time 0 of 28: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.638 L of the view at that step"
     },
     {
      "moment": "Houndmaster frozen",
-     "file": "la1-2-none-seed-0-phone-upright-s10486-phoneUpright.png",
-     "sha256": "6746b550e99e",
-     "step": 10486,
-     "said": "Houndmaster (enemy 235): stunned with `frozen` shown, steps 10483 to 10541, the hand idle; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la1-2-none-seed-0-phone-upright-s12569-phoneUpright.png",
+     "sha256": "cd916647bd31",
+     "step": 12569,
+     "said": "Houndmaster (enemy 258): stunned with `frozen` shown, steps 12566 to 12624, the hand idle; time 0 of 1: never whole inside with the knight not over it; the first time its feet stand inside the view; the strip 5.359 L of the view at that step"
     }
    ],
-   "pxPerL": 96.442
+   "pxPerL": [
+    123.845,
+    123.056,
+    123.858,
+    123.858,
+    123.858,
+    107.201
+   ]
   }
  ]
 }
