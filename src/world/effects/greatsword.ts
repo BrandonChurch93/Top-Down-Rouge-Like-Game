@@ -13,6 +13,7 @@
 // the sweep: W1's sector names none; see `senseOf`). The scene lists no such item yet: until it does the
 // painter is proved on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { flareLaid } from './flare';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The part of assets-src/ and of the pack (part.json). */
@@ -83,7 +84,8 @@ export function lightAt(t: number): number {
  * pack's part: part.json's setting). `tint`: the colour the piece is laid in, white for the blade's own
  * (the holy line's wings lay the same pieces in gold, mutations.ts); `shares`: how much of it is paint and how
  * much light, the blade's own (`SWING`) where none is said. A piece is laid twice, as paint and then as light, added (`SWING.body`, `SWING.glow`); `vfx_brightness_pct` dims both
- * (game-plan/GAME-PLAN-settings.md l.34).
+ * (game-plan/GAME-PLAN-settings.md l.34). Under the player's `flashing` reduced and off the light is NOT LAID and the paint stays at its strength
+ * (l.36; the lead's rulings of Dec 6, 2026, 6:44 and 7:09 PM MT; flare.ts).
  */
 export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: readonly number[], paintedRadiusL: number, tint: number = WHITE, shares: { readonly body: number; readonly glow: number } = SWING): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
@@ -109,6 +111,7 @@ export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: re
     const rot = round ? item.angle + sense * (swept >= 1 ? t * TURN - half : half) : item.angle;
     const light = alpha > 1 ? 1 : alpha;
     sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * shares.body, f.ax, f.ay, false);
-    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * shares.glow, f.ax, f.ay, true);
+    // the light, added: a bright strike flare by the plan, not laid under `flashing` reduced or off (flare.ts); the paint above is laid whole under every word
+    if (flareLaid(sink)) sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * shares.glow, f.ax, f.ay, true);
   };
 }
