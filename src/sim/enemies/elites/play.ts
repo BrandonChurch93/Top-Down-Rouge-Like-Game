@@ -917,7 +917,9 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
       // ENEMIES-behaviours.md l.369). To undo: the lines of `born` below but the two that were there.
       const graceUntil = tick + ctx.ticks(eliteNumber(card.heading, 'childGrace_s'));
       for (const p of bag.spots) {
-        const born = host.spawnChild(child, p, e);
+        // The class its card's Strike line names (./cards.ts, Summon.childClass; l.21 "Fodder", l.77 "Fodder
+        // Gargoyle Hounds"); with none named, the roster's (../frame.ts, Host.spawnChild: `hpClass`).
+        const born = host.spawnChild(child, p, e, undefined, card.summon.childClass ?? undefined);
         if (born) {
           bag.adds.push(born.id);
           called = true;
