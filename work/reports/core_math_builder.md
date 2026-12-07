@@ -1,5 +1,84 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 46: O362's last part: the levels are ridden on the bed's second seed, and the sampled levels by the rider who keeps away, kept alive, each under a switch of its own (Dec 6, 2026; written 6:51 PM MT, the clock read)
+
+The order. The standing row of my reports since SOUND 42: "O362's last part: a second seed, and the rider who
+keeps away kept alive. Not begun." My mail of 4:36 PM: "my next row is O362's last part". The lead, 4:46 PM:
+"SOUND 45 028a7420 TAKEN for T54. ... Build on with the next row you named." And: "Fetch main by its full sha
+and merge it when your next hand-in is due."
+
+Commits over SOUND 45b 3a6be6cd: 1c759bd1 (the rides, made over 028a7420), fd9b1121 (the merge of main
+d76bc4f5, T53 landed, fetched by its full sha with 4.4 GB free), 202edb98 (the merge of SOUND 45b, which carries
+the data's 0a0c299f), and this report. tests/sound/deaf.test.ts only: no file of src, no file of another owner;
+src/data/MANIFEST.json not moved by me; no line of the pairing moved; deaf.json, owed.json and owed-calls.json
+unmoved. NO RED FIRST: the row adds rides and cures no fault; the new rides sent no word outside the list, so
+there was no red to show.
+
+WHAT IT HOLDS:
+- SOUND_SEED=1: every ride of a knight who may fall is ridden once more on each other seed of the bed
+  (tests/sim/integration/bed.ts, BED_SEEDS: one other today). The switch rides the levels the run's other
+  switches ride: the first levels alone, the sampled levels with SOUND_DEEP=1 beside it, the others with
+  SOUND_REST=1. A test holds that the bed has a second seed, that under the switch each level ridden is ridden
+  on it both ways, and that it is another ride (what it sent or how long it rode differs from the first
+  seed's on one way at the least); without the switch, that no ride is on another seed.
+- SOUND_KEPT_AWAY=1: the levels the review samples (4, 7, 10 of each land) are ridden by the rider who keeps
+  away, kept alive, for their whole length, on the bed's first seed. A test holds the count, that the ways of
+  the kept rides and his are every way, and prints how many kinds of signal he alone sent.
+- Every test of the file that held the rides holds the new ones: no word outside the list is strange, a kept
+  knight does not fall, the watch of SOUND 45 (no end of a loop undone on its own tick).
+- The tool that makes the lists (SOUND_DEAF_WRITE=1) rides them too, as it rides all. Its note names them.
+  tests/sound/deaf.json is NOT made anew: no word moved, and its note says the rides it was made on.
+- `npm test` and the gate ride what they rode: neither switch is set by either.
+
+MEASURED (each run alone on this machine, niced, but where I say otherwise):
+- THE NEW RIDES on 202edb98, SOUND_SEED=1 SOUND_DEEP=1 SOUND_KEPT_AWAY=1, 5:32:05 to 6:25:57 PM: 15 passed, 0
+  failed, 152 rides, 3,230.31 s: 64 on the first seed by a knight who may fall (the first levels and the
+  sampled levels, both ways), the same 64 on the bed's second seed (20261203), 24 by the away rider kept
+  alive, all 24 for the level's whole length. 1,422 kinds, 929 heard, 493 deaf; 13 strange words on the rides,
+  22 listed, none outside the list. Printed by the tests: "64 rides of 32 levels; 32 levels ridden otherwise
+  than on the first seed; 77 kinds of signal that no ride of a knight who may fall sent on the first seed";
+  "24 rides of 24 levels, 24 for the level's whole length; 140 kinds of signal that no other ride of this run
+  sent". Beside it: reads of tests/sound/hunt.ts, two mails and this draft outside the clone; its counts
+  stand, its time is no measure.
+- SOUND_SEED=1 alone, on 1c759bd1's tree before the merges, 4:40:31 to 4:51:24 PM: 15 passed, 32 rides,
+  651.08 s (468 kinds, 324 heard, 144 deaf; 22 listed); "16 rides of 8 levels; 8 levels ridden otherwise than
+  on the first seed; 29 kinds".
+- THE HANDED TREE 202edb98, one chain 6:26:12 to 6:51:07 PM: tsc 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files passed, 255 passed, 0 failed, 0 skipped,
+  359.68 s (439 kinds on 16 rides, 304 heard, 135 deaf; 22 listed; "1356 cues by the data's view; 0 ahead of
+  it"); npm run build 0; the deep file (SOUND_DEEP=1) 15 passed, 0 failed, 64 rides, 1,089.09 s (1,205 kinds,
+  784 heard, 421 deaf; 22 listed). Free disk 4.4 GB; git status clean. Beside its first minute: a write of
+  this draft outside the clone. This report is the one file that differs from the measured tree.
+- Main is d76bc4f5 (git ls-remote, 6:51 PM), merged; trial/t54 e962ba75 is not merged (the lead, 5:49 PM: "your
+  pieces for the round after merge that main, not this head").
+
+NOT RUN:
+- The whole npm test (the lead's rule).
+- SOUND_SEED=1 beside SOUND_REST=1 (the other 48 levels on the second seed); SOUND_REST=1, SOUND_KEPT=1,
+  SOUND_REST_KEPT=1 on this head.
+- THE TOOL (SOUND_DEAF_WRITE=1), which now rides all of these too: about four hours (STATED, a sum of the
+  switches' times, not run). deaf.json is as it stood.
+- 9338cc8b, the sender of the lock: on no head I hold.
+THROWN AWAY: SOUND_KEPT_AWAY=1 on fd9b1121, 4:51:59 to 5:05:16 PM, killed by me for the lead's order of 5:03 PM.
+
+STATED:
+- The weapons helper turns tests/sound/hunt.ts (huntRide alone) by the lead's ruling of 6:16 PM; my yes with
+  five bounds was mailed to him at 6:22 PM. His diff is on no pushed head: not read, not run by me.
+
+PICKS (2 new, 53 in src/sound and tests/sound), both in tests/sound/deaf.test.ts, the plan names no seed, no
+rider and no levels for the sound's rides (game-plan/ENEMIES-behaviours.md l.535 as at DEEP_LEVELS):
+- OTHER_SEEDS with SEED_SWITCH: every other seed of the bed, the knight who may fall alone, under a switch of
+  its own. To undo: those lines.
+- KEPT_AWAY_LEVELS with KEPT_AWAY_SWITCH: the sampled levels alone, on the first seed, under a switch of its
+  own. To undo or to widen: those lines.
+
+WHAT O362 STILL LEAVES OPEN, said so that the row is not closed for more than it holds: a kept ride on a second
+seed; the away rider kept alive on the 56 levels the review does not sample; a seed that is none of the bed's.
+
+NOT DONE:
+- As before: O361 (B247, B668 wait on the scene); the Level Up cue waits for Brandon's letter;
+  sound_skipped_fade_ms is read by nothing; the ride of 9338cc8b when it stands on a head I hold.
+
 ## SOUND 45b, for the cut of T54: SOUND 45 over the data's 0a0c299f, whose view holds B137's three start lines; the pairing stands no cue ahead (Dec 6, 2026; written 5:31 PM MT, the clock read)
 
 The order. The lead, 5:03 PM MT: "the data builders 0a0c299fa6bf4d21269ba02c4e0e0ec352680ea4 lays B137 as three
