@@ -107,7 +107,7 @@ describe('riderHit.pos, as the rider sends it (O199)', () => {
         const laid = marks(r.x, r.y).find(([n]) => n === name)![1];
         // The owner stands far off, where its touch does not reach: the place is the mark's, not its owner's.
         const by = owner === 'none' ? null : body(f, r.x + MANY * LONG, r.y, { contact: false, gone: owner === 'gone' });
-        hazard(f, laid as AnyShape, 'Hit', by === null ? {} : { ownerId: by.id });
+        hazard(f, laid, 'Hit', by === null ? {} : { ownerId: by.id });
         const want = hitPlace(laid, r.x, r.y);
         const hit = one(f);
         expect([name, owner, hit.from]).toEqual([name, owner, by === null ? -1 : by.id]);
