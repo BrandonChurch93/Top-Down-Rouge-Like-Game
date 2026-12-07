@@ -6,6 +6,14 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## UPDATE 37 in hand: the lead's order of 1:06 AM MT Dec 7 received (T55 on main `82bb60995024b81c7349015be89c2c66b506280a`); the extract of 58 blocks being read, 19 records written, nothing laid (Dec 7, 2026, 1:11 AM MT, clock read)
+
+- A FAULT OF MINE against the 30-minute rule: no push of this file between 10:42 PM MT Dec 6 and this one. In that time I held for the lead's word, as his mail of 10:00 PM MT ordered ("nothing to write before then"), and pushed nothing; the rule asks a push all the same. This is the third such gap I name.
+- MEASURED: main `82bb60995024b81c7349015be89c2c66b506280a` fetched by its full sha at 1:06 AM MT (free disk 6,047 MB before, 6,045 MB after); update 36 `ad1cbd7622c096cd334426d2232ea21da629ce0e` is its ancestor; `kit/PROGRESS.md`, the ledger file, `work/readers/README.md` and `kit/REQUESTS.md` on it equal update 36's blobs.
+- STATED (my own count): the extract holds 58 blocks, 106 of 8:16 PM Dec 6 to 163 of 12:55 AM Dec 7; blocks 106 to 123 are read and written as 19 records of Decision 302 in my scratch file; blocks 124 to 163 and the five statuses' texts are NOT READ yet.
+- NOT RUN: any test. Nothing is laid, nothing pushed but this file.
+- NEXT: the rest of the blocks, the statuses 93 to 97, the landing message of T55, then update 37 as ONE sha over that main and one mail to the lead.
+
 ## UPDATE 37 in hand: addendum 047 received and drafted beside 046, nothing laid; the blocks after 8:12 PM still come when T55 lands (Dec 6, 2026, 10:42 PM MT, clock read)
 
 - The lead's mail of 10:42 PM MT: ADDENDUM 047 is `8fb771138ae855a7863cf72ca9156dcb4b2b7378` on `agent/lead-addenda-047`, ONE commit over addendum 046 `f90cce81`, two paths; one new setting `HitFlash_rgb` (its value is a number of the game and is not typed by me); it rides the round after T55; "ruled 10:02 PM, the name the data builders of 10:06 PM, written 10:41 PM"; the blocks from 8:12 PM on still come when T55 lands.
