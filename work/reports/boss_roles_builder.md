@@ -11,7 +11,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | --- | --- | --- |
 | `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit`, `beatLaid` (SEAMS A, below: the role's word on the tick a beat is laid), `groundLaid` (THE DOORS AFTER HOOK 2, below: told of every Ground asked for, its ids and clock, or null) |
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf` |
-| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
+| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard` (may answer `lieL?` since the wall, O1810: the lying pole's far end from the standard's place, in L; none named: the wall is not asked), `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2); the answer of `lines` may hold `pieceOf?: number[]` (THE LURE BOLTS' ARC, below: the bolt each answered line is a piece of; consecutive lines of one number are ONE bolt; the role writes the contract's `Hazard.pieceOf`, the first piece's id, on every further piece it lays: FOR T54, below) |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
@@ -145,6 +145,74 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED BY THE SAME RULING: THE BOMBARDIER'S LOOP-START HELPERS**: "no mark and no key: the plan names
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
+
+## J2: THE STANDARD AT THE RING'S WALL (J2b's 4f9d19ee) READ AND RUN, joined over the Powder Ring's 339a5205; the eleven of 1d2f9725 (the lead's word of Dec 6, 2026, 9:00 PM MT; written 10:24 PM MT)
+
+Signed J2. The lead's word of 9:00 PM: "NEXT FOR YOU: J2bs wall 4f9d19ee and the figures 6961e14e, each a sha
+of its own, for the round after." This block is the wall; the figures are the next.
+
+THE HEAD is this report's commit (its sha is in the mail). The code and the tests are those of
+ec878c2d6569eb36722474813cbc9086345d61a2, the merge of J2b's 4f9d19eeb4ef2a1a5fac14775d6d1f8024a5329d into
+339a520584c6712b2b314f153e3fba23bb0495c0 (the Powder Ring over main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8);
+this commit adds this file alone. The merge moves src/sim/boss/warlord.ts, src/sim/boss/warlord-la1.ts,
+tests/sim/boss/warlord-standard-wall.test.ts (new) and this report (the one conflict: two blocks added at one
+place, both kept). src/data is main's own (git diff of src/data against 6315bbcc: nothing): the data
+builder's 615f86da that J2b merged for the row is in main since T54, so src/data/MANIFEST.json is NOT moved by
+this sha, where J2b's own block below says his merge moved it on the seat's branch then.
+
+READ, by the diff of the two source files against 339a5205:
+- src/sim/boss/warlord.ts: `fallSide` takes the fight and the land's lying pole (`lieOf`: `lieL`, and half its
+  width, the standard's radius). Away from the rider as before; with a ring and a `lieL`, where the far end
+  on that side would lie beyond the wall and the other side has the longer floor, the other side, unless the
+  pole's box lying there touches the rider's body circle (`rider_body_radius_L`, read): then away from him.
+  No ring or no `lieL`: as before, bit for bit. `WarlordSeams.standard` may answer `lieL?` (the seams' list
+  above is set right). Math.sqrt alone of Math's roots; nothing said by hand; no key of the bag added.
+- src/sim/boss/warlord-la1.ts: `lieL` is the body's radius and the row `warchief.standard_lie_reach_L` at
+  the body's size, read by `pickNumber` from src/data/index (other files of src/sim read the data's index
+  too); no number of the game typed.
+
+THE BITES, MEASURED 9:43 PM on this tree, files put back from the index after each:
+- the test of c6d6dc4368298a2dbadf4c79364bb351b1b2a2d1 (6 tests) on the warlord.ts and warlord-la1.ts of
+  339a5205: 3 failed, 3 passed. The three that fail are the wall's three; the three that pass are the data's
+  row and the two "as before". It is J2b's figure on the data's merge (0ee2f37f: 3 failed, 3 passed); his
+  6 failed of 6 was on the older data, with no row to read: STATED by him, not run by me on that tree.
+- the test of 8770c92c56ab1c371d53ff74186790c81922e256 (7 tests) on the warlord.ts of
+  c0b5e10066b40c22300a61230371893af9abd8de: 2 failed, 5 passed, as he said: "never on the rider (l.151) ..."
+  and "where the pole would cross the wall on both sides ... and never on the rider".
+
+MEASURED on ec878c2d's tree, each alone on the machine, niced 15, nothing beside it:
+- tsc --noEmit: 0 (10:06 PM).
+- tests/sim/boss: 9:44:09 to 9:51:46 PM, exit 0. 283 files (279 passed, 4 skipped); 4,701 passed,
+  37 skipped, 12 todo, 0 failed. Over 339a5205's folder: one file and seven tests more, the wall's.
+- the quick list (tests/sim/contract, tests/sim/integration, tests/sim/loop, tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts, tests/bots/replays.test.ts,
+  tests/sim/rider/walls-clip.test.ts): 9:51:46 to 10:05:12 PM, exit 0. 167 files; 1,444 passed, 37 skipped,
+  4 todo, 0 failed.
+- npm run build: 10:05:12 to 10:05:44 PM, exit 0; dist 945 files, 145,716,068 B.
+- the replay, six files (node tools/replay.mjs --twice --all-rates): 10:07:12 to 10:22:16 PM, exit 1, 1 of 6
+  equal. judged/la1-10-all-seed-20261203-ipad (the Warchief's own fight, 60,986 steps, clear at tick 59711):
+  PASS at every checkpoint, twice, and at 30, 60 and 120 pictures a second. The five la1-5 move, as on
+  339a5205 and at the same first unequal world ticks (la1-5-all-seed-0 13800; the judged ipad 14588,
+  phone-sideways 13920, phone-upright 13914, wide 13912): the Powder Ring's move, the wall moves none of them
+  sooner.
+- Free disk 2,689 MB at 10:05 PM.
+
+NOT RUN on this tree: the whole npm test (the rule of T51); the other ten stored rides (replays/la1-1-all-seed-0,
+la1-1-death-revive, la1-1-death, la1-1-none-seed-0 and the six judged la1-1). They ride the figures' head
+over this one, or the join of T55's head, whichever is measured first; UNKNOWN until then whether the wall
+moves one.
+
+THE ELEVEN ON 1d2f9725 (the Powder Ring's tree, owed from the block below): 8:56:44 to 9:41:01 PM, exit 0,
+11 of 11 PASS. Mailed to the lead at 9:42 PM.
+
+PICKS, 5, J2b's, each with its undo in the file: one in src/sim/boss/warlord-la1.ts at `LIE_REACH` (the
+stronger form's reach is the row's at its larger size, the body's radius counted before it), four in
+src/sim/boss/warlord.ts at `fallSide` (the pole's box is as wide as the standard's body; the far end alone
+is asked of the wall; two floors of one length: away from the rider; no side away at the wall: the longer
+floor).
+
+MY LINE: the wall is as J2b says it in his block below; both reds bite as he says. STATED and not measured
+by me: his figure of the reach (2.62 L); it is the data's row, read here by name.
 
 ## J2: THE KEGS OF THE POWDER RING LIE INSIDE A LOCKED RING (O1807; ENEMIES-bosses.md l.397, l.127; over main 6315bbcc; written Dec 6, 2026, 8:56 PM MT)
 
