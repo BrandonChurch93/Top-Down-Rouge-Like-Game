@@ -27,11 +27,17 @@
 // top there: as the whole lines lie (no box), and as the lines less a body's box lie.
 // A STRAY PIXEL: the listing less the box lays a line on it and the whole lines' top line there is another
 // colour, or none.
-// What a drawer rounds beyond these outlines (the corners of a part to its own grid of part pixels) no
-// test can hold: UNKNOWN here, the stills' own.
+// A DRAWER'S ROUNDING: a drawer rounds every corner to a part of a device pixel before it fills. The law is
+// asked three ways: of the outlines as made; with every corner rounded to a 16th of a device pixel; and to a
+// 256th. STATED (my probe of Dec 7, 2026, the stills' own lay read into this reader and laid over the
+// stills pixel by pixel; no test holds it, the stills are no file of the repo): rounded to a 16th the reader
+// names all 431 of the computer's stray pixels and 795 of the upright phone's 807, and 100 and 126 more
+// on the lines under the weapon's look, each of which differs in the stills from the picture of the whole
+// lines; as made or rounded to a 256th it names 274 and 554 of them and as many others beside. So the fault
+// is the outlines', at every rounding; WHICH pixels stray is the drawer's. A real GPU's rounding: UNKNOWN.
 //
 // THE LAW (3): WHAT IS LAID OF A CUT RING'S LINE PAINTS NO DEVICE PIXEL IN A COLOUR THE WHOLE LINE DOES NOT
-// PAINT IT IN. RED on the day it was written: the count is said in the failing clause.
+// PAINT IT IN. RED on the day it was written, at every rounding: the count is said in the failing clause.
 //
 // The sizes and places here are the test's own and reach no picture of the game.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -105,8 +111,9 @@ function madeOutlines(shape: 'annulus' | 'sector', p0: number, p1: number): numb
   return out;
 }
 
-/** A part as the scene draws it. */
-function drawn(p: Part): Drawn {
+/** A part as the scene draws it in a window; `parts`: to what part of a device pixel a corner is rounded (0: not rounded). */
+function drawn(p: Part, px: number, parts: number): Drawn {
+  const near = (v: number): number => (parts > 0 ? Math.round(v * px * parts) / parts / px : v);
   const c = Math.cos(p.rot);
   const s = Math.sin(p.rot);
   const place = (flat: readonly number[]): Outline => {
@@ -115,8 +122,8 @@ function drawn(p: Part): Drawn {
     for (let i = 0; i < flat.length; i += 2) {
       const u = flat[i]! * p.sx;
       const v = flat[i + 1]! * p.sy;
-      xs.push(p.x + u * c - v * s);
-      ys.push(p.y + u * s + v * c);
+      xs.push(near(p.x + u * c - v * s));
+      ys.push(near(p.y + u * s + v * c));
     }
     return { xs, ys, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
   };
@@ -150,13 +157,13 @@ function top(parts: readonly Drawn[], x: number, y: number): number {
  * The stray pixels of a mark's edges less a box, in a window: the middles of the device pixels about the
  * ring's lines (the pixel grid's corner at the world's own) at which the listing less the box lays a line
  * and the whole lines' top line is another colour or none. `far`: those of them farther from the box than
- * the box is high.
+ * the box is high. `parts`: the drawer's rounding (drawn).
  */
-function strays(mark: WorldItem, px: number, points: number, box: LaidBox): { all: number; far: number; asked: number; cut: boolean } {
+function strays(mark: WorldItem, px: number, points: number, box: LaidBox, parts: number): { all: number; far: number; asked: number; cut: boolean } {
   const whole = edges(mark, px, points, null);
   const less = edges(mark, px, points, box);
-  const a = whole.map(drawn);
-  const b = less.map(drawn);
+  const a = whole.map((p) => drawn(p, px, parts));
+  const b = less.map((p) => drawn(p, px, parts));
   let x0 = Infinity;
   let y0 = Infinity;
   let x1 = -Infinity;
@@ -197,33 +204,40 @@ describe('what is laid of a cut ring\'s line paints no device pixel in a colour 
   // The test's own: the ways round the mark's middle (radians, from the mark's own way) at which the body's middle stands on the outer rim.
   const WAYS = [-0.41, -0.13, 0.08, 0.37] as const;
 
+  // The test's own: the drawer's roundings asked, in parts of a device pixel (0: the outlines as made).
+  const ROUNDINGS: [string, number][] = [['the outlines as made', 0], ['every corner rounded to a 16th of a device pixel', 16], ['every corner rounded to a 256th of a device pixel', 256]];
+
   for (const [window, px, points] of WINDOWS) {
     for (const [name, { mark, r }] of Object.entries(MARKS)) {
-      it(`${name}, on ${window}: with a body on its outer rim no device pixel is laid in a colour the whole lines do not lay it in`, () => {
-        const counted: string[] = [];
-        let sum = 0;
-        let cuts = 0;
-        for (const way of WAYS) {
-          const a = mark.angle + way;
-          const got = strays(mark, px, points, bodyAt(mark.x + Math.cos(a) * r, mark.y + Math.sin(a) * r));
-          expect(got.asked, 'the listing less the box lays lines on device pixels').toBeGreaterThan(0);
-          if (got.cut) cuts++;
-          sum += got.all;
-          counted.push(`${got.all} (${got.far} far from the body) of ${got.asked}`);
-        }
-        expect(cuts, 'the body cuts the lines').toBe(WAYS.length);
-        expect(sum, `stray pixels at the ${WAYS.length} places of the body: ${counted.join('; ')}`).toBe(0);
-      });
+      for (const [rounding, parts] of ROUNDINGS) {
+        it(`${name}, on ${window}, ${rounding}: with a body on its outer rim no device pixel is laid in a colour the whole lines do not lay it in`, () => {
+          const counted: string[] = [];
+          let sum = 0;
+          let cuts = 0;
+          for (const way of WAYS) {
+            const a = mark.angle + way;
+            const got = strays(mark, px, points, bodyAt(mark.x + Math.cos(a) * r, mark.y + Math.sin(a) * r), parts);
+            expect(got.asked, 'the listing less the box lays lines on device pixels').toBeGreaterThan(0);
+            if (got.cut) cuts++;
+            sum += got.all;
+            counted.push(`${got.all} (${got.far} far from the body) of ${got.asked}`);
+          }
+          expect(cuts, 'the body cuts the lines').toBe(WAYS.length);
+          expect(sum, `stray pixels at the ${WAYS.length} places of the body: ${counted.join('; ')}`).toBe(0);
+        });
+      }
     }
   }
 
   it('a guard: with no box near, the listing is the whole lines and no pixel strays; and the scene makes a ring\'s outline of straight steps', () => {
     const [, px, points] = WINDOWS[0]!;
     const { mark } = MARKS['a disk']!;
-    const got = strays(mark, px, points, bodyAt(mark.x + 40, mark.y + 40));
-    expect(got.cut).toBe(false);
-    expect(got.asked).toBeGreaterThan(0);
-    expect(got.all).toBe(0);
+    for (const [, parts] of ROUNDINGS) {
+      const got = strays(mark, px, points, bodyAt(mark.x + 40, mark.y + 40), parts);
+      expect(got.cut).toBe(false);
+      expect(got.asked).toBeGreaterThan(0);
+      expect(got.all).toBe(0);
+    }
     // The reader reads outlines of corners: a ring's rim is no circle to the scene.
     const ring = madeOutlines('annulus', 0.5, 0);
     expect(ring.length).toBeGreaterThan(1);
