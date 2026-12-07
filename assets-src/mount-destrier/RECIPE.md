@@ -339,3 +339,10 @@ The painter's own fault of the BACK cut: folded, at true size, the wing reads as
 - `wing-cloth-marks.json`: every value a PICK of the painter, told by eye on `python3 … wing-cloth-look.py grid <out.png>`. `wing-cloth-sheet.json`: the words of the sheet; a word left unfilled stops the script.
 - Writes `proof/wing-cloth-look.json` and one sheet `proof/Dusk Knight - The folded wing told from a saddle cloth, …` (JPEG of quality 92, under 3 MB); the sheet of an older run is removed.
 - If a way is ruled: its marks go into `wing-cut-marks.json` (for TIPS the folded state takes the half-open piece with its own share and turn) and `python3 assets-src/rider/build-rig.py` cuts the frames anew; the sheets builder then packs over that sha. None of it is done here.
+
+## THE PICTURES BETWEEN HALF OPEN AND SPREAD: one take of two pictures, proofs alone (the lead, Dec 7, 2026, 4:25 AM MT: `THE PICTURES BETWEEN FOLDED AND SPREAD: your pick, one take of two pictures, YES for the take. Cut both as proofs on your test page ... What is WIRED I rule after I have looked at that film`)
+
+- Tool and model as for the takes of the wing above: `generate_image`, `model: "gpt_image_2_6_flare"` named in the call, `aspect_ratio: "16:9"`, `background: "transparent"`.
+- The prompt, whole, written and pushed before the call: `prompts/t3_wing.txt` (two figures of the near wing, a third and two thirds of the way from half open to spread; passed in: `original/t1_wing.png`, the kept take of the near wing).
+- WHY BETWEEN HALF OPEN AND SPREAD: by the ruling of the same mail the folded wing is the take's half-open piece drawn smaller, so folded to half open is one piece growing and a picture between them is a size of that piece, which a script makes without a take; the step no script can draw is the fan opening from half open to spread.
+
