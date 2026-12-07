@@ -2,7 +2,9 @@
 """HOLY STAGE 3, CUT AND WIRED, SEEN IN THE GAME: the three pictures (holycut.py by build-rig.py) laid by the
 painter in the build's scene. The lead's order of Dec 7, 2026, 6:44 AM MT: `Then a sheet DRAWN BY THE GAME, not laid
 by a script: the four windows at true size, halt and gallop, both facings, the palest and the darkest floor of land
-1, and the stop step by step in one window, with your own list of faults`.
+1, and the stop step by step in one window, with your own list of faults`; and of 7:25 AM MT on the sweep's beat
+at this stage: `the ONE picture turned further by the rig through the beat, no new picture, in the sweepAt sha, with
+a strip of the beat step by step at true size`.
 
   bash assets-src/mount-destrier/holy-game.sh           (the light pack and the stills: out/work/rider/wing[-<window>]/)
   python3 assets-src/mount-destrier/holy-game-proof.py
@@ -16,8 +18,13 @@ The sheets set states side by side. The script stops with NOT PROVEN unless
   all four windows were drawn on the same data of this tree with no error of the page, at the rig's stage;
   on every key of the gallop and of the halt, on both floors, the still at the stage differs from the still of the
   same tick without it;
-  a sweep's beat changes NOTHING at this stage (the beat is not built): the stills at the ticks of the beat are,
-  pixel for pixel, the still at rest;
+  on every key and both floors the still ON the sweep's tick is, pixel for pixel, the still at rest, and the still
+  on the first whole tick after the beat's first share (the wing has opened) differs from it;
+  THE BEAT STEP BY STEP, at each gait: the sweep's tick and the first tick after the cue are the still at rest; every
+  step of the opening differs from the step before it; the first step it has opened and the last before it closes are
+  one picture (it holds whole) and differ from rest; every step of the closing differs from the step before it.
+  (How many pixels each step differs from rest is MEASURED into the record and proves nothing: a wing that rises
+  under the cape need not change more pixels where it is whole.)
   facing right and left, at the gallop and at the halt, the still at the stage differs from the one without it, and
   the four differ from each other;
   every step of the stop differs from the step before it, and the share lost the painter read grows with it;
@@ -83,7 +90,7 @@ first = recs[WINDOWS[0]]
 for key, r in recs.items():
     if r['treeData'] != first['treeData'] or not r['sameData'] or r['errors'] or r['outside']:
         sys.exit(f"NOT PROVEN: the stills of {key} are not of this tree's data, or the page erred")
-    if r['stage'] != STAGE or r['box'] != M['boxL'] or r['slow'] != M['lost'] or sorted(r['keys']) != sorted(KEYS) or sorted(r['reared']) != sorted(rig['rear']):
+    if r['stage'] != STAGE or r['box'] != M['boxL'] or r['slow'] != M['lost'] or not r['sweep'] or sorted(r['keys']) != sorted(KEYS) or sorted(r['reared']) != sorted(rig['rear']):
         sys.exit(f"NOT PROVEN: the stills of {key} are not of the rig's stage, the marks' cut and shares, and every key")
 
 
@@ -126,10 +133,10 @@ for key, r in recs.items():
         for state in KEYS:
             rest = still(key, f'{i}-{state}-{REST}')
             n = changed(key, f'{i}-{state}-{REST}', f'{i}-{state}-none', 'the stage on a key')
-            for b in BEAT[:2]:
-                if differ(rest, still(key, f'{i}-{state}-{b}')).any():
-                    sys.exit(f'NOT PROVEN: a tick of the beat ({b}) changes the still at the stage on {state} in {key}')
-            f['keys'][state] = dict(pixelsChanged=n, boxL=box_l(differ(rest, still(key, f'{i}-{state}-none')), p))
+            if differ(rest, still(key, f'{i}-{state}-{BEAT[0]}')).any():
+                sys.exit(f'NOT PROVEN: the sweep\'s own tick changes the still at the stage on {state} in {key}')
+            f['keys'][state] = dict(pixelsChanged=n, boxL=box_l(differ(rest, still(key, f'{i}-{state}-none')), p),
+                                    pixelsTheWholeBeatChanges=changed(key, f'{i}-{state}-{BEAT[1]}', f'{i}-{state}-{REST}', 'the beat where the wing has opened'))
         sides = [f'{i}-side-{side}-{how}' for side in ('right', 'left') for how in ('gallop', 'halt')]
         for name in sides:
             f['sides'][name[len(f'{i}-side-'):]] = changed(key, f'{name}-{REST}', f'{name}-none', 'the stage, a side and a gait')
@@ -149,6 +156,29 @@ for key, r in recs.items():
                 slack = s['slack']
                 got.update(lostSaid=s['lost'], slackThePainterRead=round(s['slack'], 4))
             f['stop'].append(got)
+        # THE BEAT STEP BY STEP, a gait
+        ticks = r['sweep']
+        opened, closing, over = r['beat'][1]['since'], r['beat'][-1]['since'], r['over']
+        if ticks[0] != 0 or ticks[-1] != over or opened not in ticks or closing - 1 not in ticks or ticks != sorted(set(ticks)):
+            sys.exit(f'NOT PROVEN: the ticks of the beat in {key} are not from the sweep\'s tick to the first after the cue')
+        f['sweep'] = {}
+        for how in ('gallop', 'halt'):
+            name = lambda t: f'{i}-sweep-{how}-{t}'
+            rest = still(key, name(0))
+            if differ(rest, still(key, name(over))).any() or differ(rest, still(key, f'{i}-side-right-{how}-{REST}')).any():
+                sys.exit(f'NOT PROVEN: the sweep\'s tick or the first tick after the cue is not the still at rest ({how}, {key})')
+            if differ(still(key, name(opened)), still(key, name(closing - 1))).any():
+                sys.exit(f'NOT PROVEN: the wing does not hold whole between its opening and its closing ({how}, {key})')
+            steps = []
+            for a, t in enumerate(ticks):
+                got = dict(ticksSince=t, key=shots[name(t)]['key'], pixelsFromRest=int(differ(rest, still(key, name(t))).sum()))
+                if a > 0 and t != closing - 1:
+                    got['pixelsFromTheStepBefore'] = changed(key, name(t), name(ticks[a - 1]), 'a step of the beat and the one before')
+                steps.append(got)
+            whole = [s for s in steps if s['ticksSince'] == opened][0]['pixelsFromRest']
+            if whole < LEAST:
+                sys.exit(f'NOT PROVEN: the wing where it is whole does not differ from rest ({how}, {key})')
+            f['sweep'][how] = steps
         for hit in ('flash', 'hurt'):
             f['more'][hit] = changed(key, f'{i}-{hit}-{REST}', f'{i}-{hit}-none', 'the stage in a hit')
         for state in rig['rear']:
@@ -157,7 +187,9 @@ for key, r in recs.items():
     facts['windows'][key] = w
 facts['proven'] = ['all four windows on the same data of this tree, no error of the page, at the stage the rig names',
                    f'on every key of the gallop and of the halt, on both floors, the still at the stage differs from the still without it in {LEAST} pixels or more',
-                   'a tick of the sweep\'s beat changes no pixel of the still at the stage (the beat is not built at this stage)',
+                   'on every key and both floors the still on the sweep\'s own tick is the still at rest pixel for pixel, and the still on the first whole tick the wing has opened differs from it',
+                   'the beat step by step at each gait: the sweep\'s tick and the first tick after the cue are the still at rest; every step of the opening and of the closing differs from the step before it; '
+                   'the first step it has opened and the last before it closes are one picture, which differs from rest',
                    'facing right and left, at the gallop and at the halt: each differs from the one without the stage, and the four from each other',
                    'every step of the stop differs from the step before it and the share lost the painter read grows with it',
                    'in the hit\'s white shape, in the hurt\'s outline and on both keys of the fall the still at the stage differs from the one without it']
@@ -238,6 +270,21 @@ made.append(sheet(f'HOLY STAGE {STAGE} DRAWN BY THE GAME: THE STOP STEP BY STEP,
                   f'One tick of the gallop; his item is made to have lost each share of his riding speed by the proof page, the painter turns the wings between the gaits as the cape falls; '
                   f'the last cell is the halt\'s own key. {TRUE} How many ticks the rules\' own stop lasts: UNKNOWN to this sheet.',
                   rows, [STATUS], f'{HEAD}, the stop step by step, {r["window"]}'))
+key = M['sweepWindow']
+r = recs[key]; p = r['shots'][0]['pxPerL']
+ticks, opened, closing = r['sweep'], r['beat'][1]['since'], r['beat'][-1]['since']
+rows = []
+for i in M['sweepFloors']:
+    for how, box in (('gallop', M['boxL']), ('halt', M['haltBoxL'])):
+        cell = lambda t: ('the sweep\'s tick: at rest' if t == 0 else f'{t} ticks after: whole' if t in (opened, closing - 1) else 'the first tick after the cue: at rest' if t == r['over'] else f'{t} ticks after',
+                          crop_to(still(key, f'{i}-sweep-{how}-{t}'), p, box))
+        rows.append((f'{FLOORS[i].upper()} of land 1, the {how}: THE WING OPENS', [cell(t) for t in ticks if t <= opened]))
+        rows.append((f'the {how}: IT CLOSES (between, from tick {opened} to tick {closing - 1}, it holds whole: the two cells are one picture)', [cell(t) for t in ticks if t >= closing - 1]))
+made.append(sheet(f'HOLY STAGE {STAGE} DRAWN BY THE GAME: THE SWEEP\'S BEAT STEP BY STEP, {r["window"]}, {r["width"]}x{r["height"]}',
+                  f'A WORKING PICK, not approved: ONE picture a wing, turned further by the rig through the beat, no new picture. His item is made to say a sweep that many ticks ago by the proof page '
+                  f'(the item\'s own sweepAt); the cue is {num(r["cueTicks"])} ticks long. ONE tick of the ride in every cell, so the horse\'s key holds and the wing alone moves: in the game the horse '
+                  f'gallops on under it. The light of the sweep (the effects\' painter\'s) is not on this sheet. {TRUE}',
+                  rows, [STATUS], f'{HEAD}, the sweep\'s beat step by step, {r["window"]}'))
 key = M['moreWindow']
 r = recs[key]; p = r['shots'][0]['pxPerL']
 rows = []

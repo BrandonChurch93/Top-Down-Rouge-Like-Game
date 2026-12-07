@@ -24,6 +24,10 @@ WHERE THE RIG LAYS THEM (`game`, into src/world/rider/rig.json `wing.raised`): `
 picture's place in L from his place on the ground and its turn in radians, clockwise; `stop`: what is added to a
 key of the gallop by the share of his riding speed he has lost (the look's strip: the wing rises as the cape
 falls). The rearing keys are laid as the halt (ruled), their places and the two wings' turns turned with the body.
+THE SWEEP'S BEAT (the lead, Dec 7, 2026, 7:25 AM MT: `the ONE picture turned further by the rig through the beat, no
+new picture`): `sweep`, a key of the horse: what is added to each picture's place and turn where the wing is whole
+in its beat; `sweepStop`: what the speed lost adds to that on a key of the gallop. Its picks are
+holy-three-rig-marks.json `sweep` (how far each wing is turned further a gait); the ring is not moved.
 """
 import json, math, os
 
@@ -141,5 +145,11 @@ def cut(here, line, px, rig):
         FAR: [round(far_from['halt'][0] - far_from['gallop'][0], 4), round(far_from['halt'][1] - far_from['gallop'][1], 4), round(math.radians(way['turnDeg']['halt'] - way['turnDeg']['gallop']), 4)],
         RING: [round(ring_at['halt'][0] - ring_at['gallop'][0], 4), round(ring_at['halt'][1] - ring_at['gallop'][1], 4), 0],
     }
-    game = dict(fromStage=cutmarks['game']['fromStage'] + 1, near=NEAR, far=FAR, ring=RING, at=at, stop=stop)
+    # THE SWEEP'S BEAT: each wing turned further about its root where the beat is whole, a key by its gait (the
+    # rearing keys as the halt), the ring not at all; and what the speed lost adds to a key of the gallop
+    turn = M['sweep']['turnDeg']
+    beat = {g: {NEAR: [0, 0, round(math.radians(turn['near'][g]), 4)], FAR: [0, 0, round(math.radians(turn['far'][g]), 4)], RING: [0, 0, 0]} for g in ('halt', 'gallop')}
+    sweep = {key: beat['gallop' if wingcut.gait_of(key, rig) == 'gallop' else 'halt'] for key in rig['states']}
+    sweep_stop = {n: [round(beat['halt'][n][i] - beat['gallop'][n][i], 4) for i in range(3)] for n in (NEAR, FAR, RING)}
+    game = dict(fromStage=cutmarks['game']['fromStage'] + 1, near=NEAR, far=FAR, ring=RING, at=at, stop=stop, sweep=sweep, sweepStop=sweep_stop)
     return pictures, game, measures

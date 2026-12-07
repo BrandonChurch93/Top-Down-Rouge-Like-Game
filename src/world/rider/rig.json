@@ -655,6 +655,195 @@
      -0.281,
      0
     ]
+   },
+   "sweep": {
+    "gallop-1": {
+     "raised-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "far-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "rayed-ring": [
+      0,
+      0,
+      0
+     ]
+    },
+    "gallop-2": {
+     "raised-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "far-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "rayed-ring": [
+      0,
+      0,
+      0
+     ]
+    },
+    "gallop-3": {
+     "raised-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "far-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "rayed-ring": [
+      0,
+      0,
+      0
+     ]
+    },
+    "gallop-4": {
+     "raised-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "far-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "rayed-ring": [
+      0,
+      0,
+      0
+     ]
+    },
+    "gallop-5": {
+     "raised-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "far-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "rayed-ring": [
+      0,
+      0,
+      0
+     ]
+    },
+    "gallop-6": {
+     "raised-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "far-wing": [
+      0,
+      0,
+      0.5236
+     ],
+     "rayed-ring": [
+      0,
+      0,
+      0
+     ]
+    },
+    "halt-1": {
+     "raised-wing": [
+      0,
+      0,
+      0.2793
+     ],
+     "far-wing": [
+      0,
+      0,
+      0.2793
+     ],
+     "rayed-ring": [
+      0,
+      0,
+      0
+     ]
+    },
+    "halt-2": {
+     "raised-wing": [
+      0,
+      0,
+      0.2793
+     ],
+     "far-wing": [
+      0,
+      0,
+      0.2793
+     ],
+     "rayed-ring": [
+      0,
+      0,
+      0
+     ]
+    },
+    "rear-1": {
+     "raised-wing": [
+      0,
+      0,
+      0.2793
+     ],
+     "far-wing": [
+      0,
+      0,
+      0.2793
+     ],
+     "rayed-ring": [
+      0,
+      0,
+      0
+     ]
+    },
+    "rear-2": {
+     "raised-wing": [
+      0,
+      0,
+      0.2793
+     ],
+     "far-wing": [
+      0,
+      0,
+      0.2793
+     ],
+     "rayed-ring": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "sweepStop": {
+    "raised-wing": [
+     0,
+     0,
+     -0.2443
+    ],
+    "far-wing": [
+     0,
+     0,
+     -0.2443
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
    }
   }
  }

@@ -33,5 +33,6 @@
   "one thing reads as another: the ring over the ears is cut in two by the lance and reads as a gold crest on the horse's poll; over the lance it still hangs before his visor (the lead's own eye).",
   "empty or unfinished area: on the palest floor the ring's band is a pale thread a pixel or two thick: the take's amber line is too thin at this size and the ring wears no dark line of the rig.",
   "does not match the approved picture: UNKNOWN to me beyond the lead's own two differences from MU6-6 (the wings' root, the ring's place)."
- ]
+ ],
+ "sweep": {"note": "PICKS of the SWEEP'S BEAT at Holy stage 3 (the lead, Dec 7, 2026, 7:25 AM MT: `the ONE picture turned further by the rig through the beat, no new picture`), the painter's eye, no number of the game; read by holycut.py into src/world/rider/rig.json `wing.raised.sweep`. `turnDeg`: how many degrees further each wing is turned about its root where the beat is whole (clockwise for a rider looking right: the wing rises), at the gallop and at the halt (the rearing keys as the halt). The ring is not moved.", "turnDeg": {"near": {"gallop": 30, "halt": 16}, "far": {"gallop": 30, "halt": 16}}}
 }

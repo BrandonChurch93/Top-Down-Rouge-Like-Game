@@ -101,9 +101,6 @@ const proof: Proof = {
     return out;
   },
   sinceEnd: () => moment.fall ?? undefined,
-  // THE WING'S SWEEP BY THE PAGE'S HAND (riderLevel.wing): the scene says the tick of the Holy line's last sweep in no
-  // field of his item (asked for kit/REQUESTS.md), so the page tells the painter how many ticks ago it was
-  sweepAt: (now) => (moment.swept === null ? undefined : now - moment.swept),
 };
 /** How many ticks before the picture the page's own hit is said to have been (riderLevel.wing, `hurt`): a sheet's pick, no number of the game. */
 const HURT_AGO = 2;
@@ -123,6 +120,9 @@ function altered(from: WorldItem, now: number): WorldItem {
   // that stage of the Holy line among the words of its look, as the scene writes it (src/scenes/level/mount-look.ts);
   // and A HIT BY THE PAGE'S HAND for the wing's white shape: the bit `flash`, or a hit two ticks ago (the hurt's outline)
   if (moment.holy !== null) item = { ...item, look: [...item.look.split(' ').filter((word) => word !== '' && !word.startsWith(HOLY)), `${HOLY}${moment.holy}`].join(' ') };
+  // THE WING'S SWEEP BY THE PAGE'S HAND (riderLevel.wing): where the page tells the stage it tells the sweep too, in
+  // the item's own field (src/contracts/world.ts, WorldItem.sweepAt): the tick that many ticks ago, or none
+  if (moment.holy !== null) item = { ...item, sweepAt: moment.swept === null ? undefined : now - moment.swept };
   if (moment.hit === 'flash') item = { ...item, flags: item.flags | FLAG.flash };
   if (moment.hit === 'hurt') item = { ...item, hitAt: now - HURT_AGO };
   // `gallop`: A SHEET'S POSE BY THE PAGE'S HAND: his item made to say the whole riding speed, so the painter lays the
