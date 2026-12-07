@@ -2,6 +2,27 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 1:36 AM MT: a defeat on the first level in play (code 88e4f575 on f0fa6ddf; no data moved)
+
+The lead's YES of 1:35 AM ("NEXT (the gold of a defeat in play, BALANCE.md l.404, no mover): YES"). His ruling of the same mail on my question: the stampede on the step the first boss dies and the ambush 20 s later stand as the plan words them ("the breath is laid on minimum and flow alone and an event is forbidden only before a warning; nothing changes"); one low row to the mapper as a thing met in play, not a fault (sent). f0fa6ddf TAKEN for T56.
+
+**NEW tests/data/first-level-defeat-in-play.test.ts (4 tests; about 8 s alone; limit 240,000 ms).** The game's own first start (level 1 of land 1), NOT kept alive, the real modules, a knight who rides a circle (the test's own steer, one round in 6 s), an overlay answered as the bed's rider does, seeds 1 to 4, each ridden to its end. No mover: no file of src/, no stored ride, no setting; MANIFEST not moved; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7 as before.
+
+| Seed | MEASURED: falls at | Gold collected (whole) | Banked | By the plan (BALANCE.md l.404; exact rules G3 l.97 and the table l.110) |
+|---|---|---|---|---|
+| 1 | 30.6 s | 0 | 10 | 0 + 0 quarters + `defeat_floor` 10 |
+| 2 | 98.7 s | 6 | 14 | floor(6 x `gold_kept_on_death` 0.75) 4 + 0 + 10 |
+| 3 | 85.3 s | 3 | 12 | floor(3 x 0.75) 2 + 0 + 10 |
+| 4 | 36.2 s | 3 | 12 | 2 + 0 + 10 |
+
+Held, each against a setting: the run ends as a death, once, and the end's banked gold is the run's; banked = the share `gold_kept_on_death` of the gold collected rounded down + `quarter_bonus` for each mark reached on the wave clock + `defeat_floor`, each times the land's gold factor; the gold collected is the sum of the lines as they stood before the settlement, each line unchanged by it; the line `defeat_floor` is its setting; no `clear_bonus`, no `first_clear_bonus`, no `chest_gold_at_end` (G3: "A non-Victory exit does not pull in loose gold or unopened chests"); no revive prompt and no rise (the first start has bought no revive; G1 l.93 shows the prompt "If a charge remains").
+
+**Not red first:** the game agrees. Shown able to fail: a scratch copy (the revive expected bought, one gold added to the banked sum and to the floor's line, the counter of prompts turned on the run's end) gave 4 failed of 4; removed, never committed.
+
+**NOT MEASURED, said plainly:** no one of the four reached the first quarter mark (150 s), so the quarters' part is asked with none earned in play; tests/sim/field/settle.test.ts asks it of the field alone. A knight who stands falls at 31.9, 70.2 and 73.7 s on seeds 1 to 3 and banks 10 (scratch ride, removed). How long a player who steers well lasts is the riders' table's, not judged here. No screen.
+
+**MEASURED own list on this tree, alone (nothing beside it on my machine), 1:33:07 to 1:34:57 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; tests/data with the two of every quick list: 102 files, 501 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule).
+
 ## Dec 7, 2026, 1:29 AM MT: the first level ridden whole in play (code 9974a5d7 on 42a7d2e9; no data moved)
 
 The lead's YES of 1:23 AM ("Your NEXT, the rest of the first level the same way: YES"). No mover: no file of src/, no stored ride, no setting, MANIFEST not moved; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7 as before.
