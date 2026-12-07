@@ -21,7 +21,7 @@ import { createLevelScene } from '../index';
 import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim } from '../view';
 import { CAP_SHOWN, CAP_TURN } from '../ground-cap';
 import type { LevelView } from '../view';
-import { install as installWorld, lookFor, register, unregister } from '../../../world/index';
+import { ANY, install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
 import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, isGroundShape, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
@@ -1755,6 +1755,57 @@ function hoofStep(stand = false): Record<string, number | string | boolean> {
 }
 
 /**
+ * THE PROOF THAT THE DUST IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
+ * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the scene
+ * stands and with its kicks of the hoof dust held aside for that one picture (the page's own doing, put back
+ * before it answers: the rules never see it), and the pixels that differ are counted, with the box they lie
+ * in. No kick listed: nothing is drawn of it and the count is -1.
+ * `standIn`: the same proof with the painter's line of the look taken off the register for the two pictures
+ * and named again after (the page's own doing), so that what is laid is the scene's own stand-in (table.ts):
+ * the proof that the list reaches the picture on a tree whose pack holds no frame of the kick, where the
+ * painter lays nothing. `painted` says whether a painter answered the look for the pictures read.
+ */
+function hoofProof(standIn = false): { differ: number; x0: number; y0: number; x1: number; y1: number; painted: boolean } {
+  need();
+  const line = standIn ? lookFor('ring', RING_HOOF_DUST, '') : null;
+  if (line) unregister('ring', RING_HOOF_DUST, ANY);
+  try {
+    return { ...hoofDiffer(), painted: lookFor('ring', RING_HOOF_DUST, '') !== null };
+  } finally {
+    if (line) register('ring', RING_HOOF_DUST, ANY, line);
+  }
+}
+
+function hoofDiffer(): { differ: number; x0: number; y0: number; x1: number; y1: number } {
+  const model = (scene as unknown as { model: { effects: { kind: string; look: string }[] } }).model;
+  const isKick = (fx: { kind: string; look: string }): boolean => fx.kind === 'ring' && fx.look === RING_HOOF_DUST;
+  if (!model.effects.some(isKick)) return { differ: -1, x0: 0, y0: 0, x1: 0, y1: 0 };
+  const read = (): Uint8Array => {
+    sceneDev.show(1, 'none');
+    const px = new Uint8Array(width * height * 4);
+    stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const withDust = read();
+  const kept = model.effects;
+  model.effects = kept.filter((fx) => !isKick(fx));
+  const without = read();
+  model.effects = kept;
+  const out = { differ: 0, x0: width, y0: height, x1: -1, y1: -1 };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (withDust[i] === without[i] && withDust[i + 1] === without[i + 1] && withDust[i + 2] === without[i + 2]) continue;
+      // The graphics card counts the rows from the bottom.
+      const row = height - 1 - y;
+      out.differ++;
+      out.x0 = Math.min(out.x0, x); out.x1 = Math.max(out.x1, x); out.y0 = Math.min(out.y0, row); out.y1 = Math.max(out.y1, row);
+    }
+  }
+  return out;
+}
+
+/**
  * THE PROOF THAT THE TRAIL IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
  * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the state
  * stands and with the list of the fight's bag held aside for that one picture (the page's own doing, put back
@@ -2471,6 +2522,7 @@ const sceneDev = {
   foxTrailProof,
   hoofRide,
   hoofStep,
+  hoofProof,
   ashRide,
   ashStep,
   ashNow,
