@@ -1,5 +1,122 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 80: O1300, THE QUAKE OF LAND 7 IS ONE MARK WITH THE STRIP AS ITS HOLE, RED FIRST; O1849, MY READERS THAT FILL A HOLE (Dec 7, 2026, 2:38 AM MT)
+
+THE HEAD: agent/boss-39. Over J 79 (f1e46056, RECEIVED for the round after by the lead's mail of 2:32 AM):
+24d52ddc (the tests, red first), 2cab1048 (the rule), 4a744fbb (O1849 and one assert more), and this report.
+Never rebased, never forced. For the round after T56. `git diff --name-only f1e46056 HEAD` names 11 files,
+all of my piece, and this report. A RULE MOVER for the Quake of land 7 where its strip is shown, and for
+nothing else (below). src/data/MANIFEST.json is not moved. No stored ride is recorded by me.
+
+WHAT IT HOLDS
+- src/sim/boss/index.ts: `quakeBand`, `quakeHole`, `quakeMark` stand in the place of `quakePieces`,
+  `layPieces`, `spendPieces`, `arcsLess` and `spend`. The Quake's mark is ONE hazard from the tell to the
+  strike's end: the kit's band (a sector), and where the land's signature answers a strip, that band with
+  the strip as its hole (the contract's 3C, `shapeHoled(band, box)`). The box is made ONCE as the tell
+  begins, from the stone's far side to the ring's wall on the line from the Boggart through the stone, the
+  strip's whole half width to each side; the hazard carries it, and every tick of the strike lays the band
+  of that tick with the hazard's own hole. No further hazard, no `group`, no flip of pieces to live.
+- src/sim/boss/breaker.ts: `BreakerLee` gains `toL` (the ring's wall on the strip's line); the seam's words.
+- src/sim/boss/breaker-la7.ts: `shelter` hands `toL`; `tick` reads the band's reach by `wholeOf` on the
+  Quake's own hazard; the header's STAND-IN paragraph is gone (the strip is the card's whole width beside
+  the stone now), and it says where the scene finds the strip: `Hazard.shape.hole`.
+- The three PICKs of the sectors (the wedge at the inner edge; the tell's rings; a rounding short for a
+  piece the wedge cut) are gone with the code they stood on.
+
+WHAT THE PLAYER GETS (LA7-gloaming-glade.md l.53, l.54, l.56). MEASURED by tests/sim/boss/breaker-la7.test.ts:
+- the strip is straight and 2.10 L wide on every line across it from the stone's far side to the ring's
+  wall: the rule leaves 2.102 L unhurt at the least (the measure's hair) on 69 lines (the stone where the
+  Smash laid it) and on 71 (the nearest stone a strip is shown for). Under the stand-in the clear floor
+  was a wedge, narrower than the card beside the stone and wider toward the band's outer edge.
+- a real rider whose hurt circle lies inside the strip against its edge, his body just past the stone's
+  far side, is hit by nothing; his hurt circle a hair over the edge, he is hit. This case was RED on the
+  red sha on the second half (0 hits a hair over the edge: the wedge's overrun).
+- the tell's hole and the strike's are one box, to the bit, on every tick; no floor the tell shows clear is
+  hurt (M9's floor: 60 ticks of the strike, 139,872 places, 0 untold, 0 late).
+
+RED FIRST. MEASURED on 24d52ddc: `npx vitest run tests/sim/boss/breaker-la7.test.ts tests/sim/boss/m9.test.ts`:
+9 failed, 65 passed of 74; tsc 0. On 2cab1048: 74 passed of 74.
+THREE THINGS OF THE RED SHA'S TESTS WERE WRONG AND ARE SET RIGHT IN 2cab1048, the rule not bent to them:
+1. The lines across the strip ran to the band's end; they run to the ring's wall where that is nearer. The
+   card ends the strip at "the toadstool ring", and no knight stands beyond it (the nearest stone: the
+   Boggart is off the ring's middle).
+2. "A hair inside the strip's edge at the band's inner edge" was asked on the band's arc, also before the
+   strip's near end. The near end is straight across at the stone's far side: the place is asked only
+   where it is of the strip.
+3. "The band's sides are the tell's own in the strike, to the bit", with "the first place the tell marks at
+   the gap's edge is hurt": WITHDRAWN, for the finding below. The tests ask now: the band about the tell's
+   own middle to the bit, its sides inside the tell's by less than the test's hair, ONE made pair for the
+   whole strike.
+
+A FINDING, and the PICK it leaves (index.ts l.765). I built the strike first with the tell's own two sides,
+to the bit. MEASURED then: the test of O1062 (the real rider at the gap's very edge) went red on one side:
+the knight at the last angle the tell shows him clear took 1 riderHit in the strike; the other side passed.
+WHY (STATED, by a read of src/sim/rider/geometry.ts, shapeTouchesRider, case 'sector'): outside the angle his
+hurt circle is tried against each straight side as a line from `rInner` to `rOuter`, and the line's two
+ends are worked from the radii. A strike's tick has other radii than the tell, so the same side is read a
+last bit apart. A place of no width reads the two alike (the angle alone); a round body does not.
+So the strike of a Quake WITH A HOLE ends a rounding (EDGE, 2^-30 of a radian) short of the kit's gap on both
+sides, one made number for the whole strike: as the stand-in did for a piece the wedge cut (Decision 212
+(a), the rounding accepted). MEASURED: 9.31e-10 rad inside the tell's; 3.26e-9 L of floor at 3.5 L out that
+the tell marks and no strike hurts; no hit on a knight the tell shows clear, both sides.
+The Quake with NO strip is as it was, the kit's edge in tell and strike, to the bit (held by a test now:
+breaker-la7.test.ts, wholeBand). So the same last bit stands, STATED and not measured, for the Quake of every
+land and for the giants' Bulwark Slam (card G4, bandShape): a knight the tell shows clear by one double of
+the angle can be hit. No player can stand there by will. It is not mine to cure: the reading is the
+rider's file.
+
+O1849, my five readers, each turned or named with its why:
+- tests/sim/boss/marks-seen.ts, "did the strike reach him": TURNED, it tests the hole
+  (marks-window.ts, `bodyGap`: a body wholly inside the hole is not reached; its gap is its rim's way to
+  the hole's nearest edge). Its kept shape of a mark gone from the state: filled by name (asked only for a
+  hit the rules said).
+- tests/sim/boss/marks-window.ts, `warningMark`: filled by name (where the mark lies against the window).
+- src/sim/boss/beats.ts, the place of a beat: filled by name (a place for the sound).
+- tests/sim/boss/beat-travel-mouth.test.ts: filled by name (a ground's lane has no hole).
+Tests: holed-helpers.test.ts (bodyGap), marks-seen.test.ts (the count on a mark with a hole).
+NOT MINE, not touched: bombardier.ts, marksman-la7.ts, runner-la2.ts, skylord.ts (the roles' builder's lines
+of the same row).
+
+MUTANTS, MEASURED (/tmp/j80/mut.py, each against the files that hold it): 12 of 12 red. The strike drops
+the hole (7 failed); the tell is laid with no hole (9); the hole ends short of the ring's wall (4); the
+strike is not short of the gap (1); the hole half as wide (4); the hole begins at the Boggart (3); a strike
+with no strip is short too (6, after the assert added in 4a744fbb: it survived before); the strike's hole a
+hair wider than the tell's (3); the tantrum reads the band's inner edge (1); bodyGap fills the hole (2); the
+count fills the hole (1); the frame hands no wall (5).
+
+MEASURED on 4a744fbb, the lists ALONE, niced (the whole npm test NOT RUN, by the order of Dec 6, 3:36 AM):
+- `npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`: 290 files: 284 passed, 1 failed, 5 skipped; 4,983 passed, 1 failed,
+  40 skipped, 13 todo; 732.05 s.
+- THE ONE RED is not this rev's: players-ride, judged/la1-1-none-seed-20261202-wide.json, checkpoint 119 of
+  121, step 44579, played hash 5391d85ed4ce3c6f: the same checkpoint and the same hash as on J 75 to J 79
+  (J 75's mover; it waits on T56's one recording). 15 of 16 stored rides pass.
+- `npx tsc --noEmit`: 0. `npm run build`: 0, 987 files in dist/.
+- `node tools/picks.mjs --check`: 6 in the code and not in the file, all in src/sim/boss/index.ts (l.107,
+  l.765, l.1446, l.1470, l.1644, l.2560); 5 in the file and no more in the code.
+- Free disk 6,408 MB.
+
+WHAT MOVES. STATED: the stored rides are of land 1 by their names (11 judged rides, la1-*); none is of
+land 7. A Quake with no strip lays the same numbers as before (the same sums; held by the lists: 15 of 16
+rides to the bit, the 16th red where it was). The bag keeps its key `pieces`, always empty (PICK, l.107),
+so that no ride's state moves by a key.
+
+PICKS of this rev (2): index.ts l.107 (the key `pieces` kept, empty); l.765 (the strike of a holed Quake a
+rounding short). Gone: the three of the sectors.
+
+NOT DONE
+- The key `pieces` and its reader (sayMarks' call): to drop in a round that records the rides anew.
+- The rider's reading of a band's side at two radii (above): the rider's file.
+- The strip's thin ivory edge lines (l.53): the scene's, from `Hazard.shape.hole`.
+- Nothing of this is seen in a browser by me. No ride of land 7 on the real loop beyond the tests named.
+- O1827, O1826, O1512.
+
+QUESTIONS, each with my pick
+1. The last bit at a growing band's side (every Quake, the Bulwark Slam): my pick: the rider's builder reads
+   a sector's side by the place's own way along it and across it (no end worked from a radius), then my
+   `short` goes in the same round; until then leave it: one double of an angle.
+2. The key `pieces`: my pick: dropped by me in the next round that records the stored rides anew.
+
 ## J 79: THE LAST RESORT OF A REFUSED GIANT (the lead's ruling of 1:23 AM), RED FIRST; THE MEASURE OF THE PLACES WITH NO ROOM TO BACK OFF ON THE FIELDS OF LAND 1 (Dec 7, 2026, 2:04 AM MT)
 
 THE HEAD: agent/boss-39. Over J 78 (ec7f8de3, TAKEN for T56 by the lead's mail of 1:23 AM): 1eb9a648 (the
