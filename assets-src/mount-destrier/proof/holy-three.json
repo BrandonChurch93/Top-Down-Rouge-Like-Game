@@ -1,0 +1,293 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/holy-three-look.py. A LOOK laid by a script, not the game: Holy stage 3 on the Destrier. `changesPx`: how many pixels of the cell differ from the rig alone on the same floor.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "rings": {
+  "short": {
+   "piece": "short",
+   "box": [
+    8,
+    292,
+    823,
+    611
+   ],
+   "middle": [
+    410.0,
+    159.5
+   ],
+   "takePxPerL": 2795.2380952380954,
+   "bandWideL": 0.21,
+   "wideWithRaysL": 0.282,
+   "highWithRaysL": 0.104
+  },
+  "shortLarger": {
+   "piece": "short",
+   "box": [
+    8,
+    292,
+    823,
+    611
+   ],
+   "middle": [
+    410.0,
+    159.5
+   ],
+   "takePxPerL": 1996.5986394557824,
+   "bandWideL": 0.294,
+   "wideWithRaysL": 0.394,
+   "highWithRaysL": 0.146
+  },
+  "longLarger": {
+   "piece": "long",
+   "box": [
+    833,
+    257,
+    1672,
+    654
+   ],
+   "middle": [
+    424.5,
+    196.5
+   ],
+   "takePxPerL": 1908.1632653061226,
+   "bandWideL": 0.294,
+   "wideWithRaysL": 0.425,
+   "highWithRaysL": 0.193
+  }
+ },
+ "near": {
+  "share": 1.25,
+  "turnDeg": {
+   "halt": 62,
+   "gallop": 24
+  },
+  "cutShare": 0.85,
+  "cutTurnDeg": -7
+ },
+ "windows": {
+  "wide": {
+   "name": "wide screen",
+   "pxPerL": 106.56397613266097,
+   "floors": [
+    "wear a",
+    "grass 1"
+   ],
+   "cells": [
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "column": "STAGE 2 AS CUT (the wing folded; no ring is cut yet)",
+     "changesPx": 1400
+    },
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the near wing as the cut's spread, the far wing BACK, short rays, the ring as wide as the plain ring",
+     "changesPx": 3528
+    },
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the near wing RAISED and larger, the far wing BACK, short rays, the ring LARGER",
+     "changesPx": 4097
+    },
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the same, LONG rays",
+     "changesPx": 4177
+    },
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "column": "STAGE 2 AS CUT (the wing folded; no ring is cut yet)",
+     "changesPx": 1388
+    },
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the near wing as the cut's spread, the far wing BACK, short rays, the ring as wide as the plain ring",
+     "changesPx": 3497
+    },
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the near wing RAISED and larger, the far wing BACK, short rays, the ring LARGER",
+     "changesPx": 4994
+    },
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the same, LONG rays",
+     "changesPx": 5043
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "column": "STAGE 2 AS CUT (the wing folded; no ring is cut yet)",
+     "changesPx": 1396
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the near wing as the cut's spread, the far wing BACK, short rays, the ring as wide as the plain ring",
+     "changesPx": 3524
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the near wing RAISED and larger, the far wing BACK, short rays, the ring LARGER",
+     "changesPx": 4092
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the same, LONG rays",
+     "changesPx": 4172
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "column": "STAGE 2 AS CUT (the wing folded; no ring is cut yet)",
+     "changesPx": 1391
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the near wing as the cut's spread, the far wing BACK, short rays, the ring as wide as the plain ring",
+     "changesPx": 3490
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the near wing RAISED and larger, the far wing BACK, short rays, the ring LARGER",
+     "changesPx": 4993
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the same, LONG rays",
+     "changesPx": 5040
+    }
+   ]
+  },
+  "phoneUpright": {
+   "name": "upright phone",
+   "pxPerL": 128.58777552565698,
+   "floors": [
+    "wear a",
+    "grass 1"
+   ],
+   "cells": [
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "column": "STAGE 2 AS CUT (the wing folded; no ring is cut yet)",
+     "changesPx": 2028
+    },
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the near wing as the cut's spread, the far wing BACK, short rays, the ring as wide as the plain ring",
+     "changesPx": 5081
+    },
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the near wing RAISED and larger, the far wing BACK, short rays, the ring LARGER",
+     "changesPx": 5912
+    },
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the same, LONG rays",
+     "changesPx": 6009
+    },
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "column": "STAGE 2 AS CUT (the wing folded; no ring is cut yet)",
+     "changesPx": 2074
+    },
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the near wing as the cut's spread, the far wing BACK, short rays, the ring as wide as the plain ring",
+     "changesPx": 5111
+    },
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the near wing RAISED and larger, the far wing BACK, short rays, the ring LARGER",
+     "changesPx": 7277
+    },
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the same, LONG rays",
+     "changesPx": 7357
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "column": "STAGE 2 AS CUT (the wing folded; no ring is cut yet)",
+     "changesPx": 2028
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the near wing as the cut's spread, the far wing BACK, short rays, the ring as wide as the plain ring",
+     "changesPx": 5074
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the near wing RAISED and larger, the far wing BACK, short rays, the ring LARGER",
+     "changesPx": 5910
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "column": "STAGE 3, the same, LONG rays",
+     "changesPx": 6006
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "column": "STAGE 2 AS CUT (the wing folded; no ring is cut yet)",
+     "changesPx": 2073
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the near wing as the cut's spread, the far wing BACK, short rays, the ring as wide as the plain ring",
+     "changesPx": 5103
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the near wing RAISED and larger, the far wing BACK, short rays, the ring LARGER",
+     "changesPx": 7266
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "column": "STAGE 3, the same, LONG rays",
+     "changesPx": 7346
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "proof/Dusk Knight - Holy stage 3 on the Destrier, a LOOK laid by a script, wide screen, true size and 300 percent - 3194x2053.jpg",
+   "bytes": 1951107,
+   "quality": 92
+  },
+  {
+   "file": "proof/Dusk Knight - Holy stage 3 on the Destrier, a LOOK laid by a script, upright phone, true size and 300 percent - 3842x2327.jpg",
+   "bytes": 2462695,
+   "quality": 92
+  }
+ ],
+ "leastPixelsApartOfTwoCellsOfARow": 397
+}
