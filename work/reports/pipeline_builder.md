@@ -2,6 +2,39 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 1:46 AM MT: level 3 ridden whole in play, and the chests of a clear (code d636daebc on 944816d2; no data moved)
+
+The lead's YES of 1:41 AM ("level 3 whole in play, and the chests against BALANCE.md l.55; a report, no value changed without a row"). No value changed: no file of src/, no stored ride, no setting; MANIFEST not moved; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7 as before. 944816d2 TAKEN for the movers round (1:41 AM).
+
+**NEW tests/data/three-fight-level-in-play.test.ts (6 tests; about 80 s alone, one ride of some 51,100 steps kept for all six; limit 240,000 ms).** The level is found by the view of `boss_times_s` (the lowest number with more fights than the first level's: level 3 of land 1), the game's first start laid on it, kept alive, the real modules, a knight who gives no steer, seed 1, ridden to the run's end.
+
+| What | The data's word | MEASURED, seed 1 | Held |
+|---|---|---|---|
+| The fights | `data.level(id).fights` | Siege-Breaker Ogre warned with the wave clock on 210.0 s, killed 53.2 s after; Fox Plunder-Rider on 420.0 s, ESCAPED 36.5 s after its warning; Powder-Badger on 600.0 s, killed 160.4 s after, `last` | yes: each ends once, by a kill or an escape, the wave clock standing on the fight's time |
+| A boss's chest | ENEMIES-behaviours.md l.697: "Middle boss kills each pay a chest; a Runner that escapes is not a kill" | one chest on the tick of the first kill, none on the tick of the escape, none on the last kill | yes |
+| The pile | BALANCE.md l.399 and l.407 ("no chest and no gold pile") | `boss_gold_pile` 80 = 2 kills x 40; the escape pays none | yes |
+| Elites | `eliteTimesS(level)` | 90, 165, 300, 375, 510 s of the wave clock, and no other | yes |
+| Quarter marks | `quarterBonusMarksS(lengthS)` | 150, 300, 450 s; `gold.quarters` 3 | yes |
+| Events | `ev_<kind>_first_s`, `ev_min_gap_s`, `ev_boss_clear_s` | stampede 120.0, 210.0, ring 240.0, stampede 300.0, ambush 320.0, stampede 390.0, ring 420.0, ambush 440.0, stampede 480.0, ring 540.0, ambush 560.0 | yes |
+| The end and its gold | the contract's EndRoute; the sum of `gold.lines` | `clear` at 851.3 s of the world's clock; banked 916 = coin 117 + pouch 30 + chest_gold 120 + boss_gold_pile 80 + breakable 24 + chest_gold_at_end 120 + quarter_bonus 75 + clear_bonus 150 + first_clear_bonus 200 | yes |
+
+**THE CHESTS OF A CLEAR against BALANCE.md l.55 ("6 (two-boss level) or 7 (three-boss level) ... The spine's count: 5 elites plus middle bosses") and BALANCE-build.md l.128 ("Each eligible killed elite and middle boss, not the last boss").**
+
+| Level | The plan's count | MEASURED dropped, a knight who stands, seed 1 | Why |
+|---|---|---|---|
+| 1 of land 1 | 6 | 6 (3 opened, 3 left closed and paid 180 at the clear) | he kills all five elites and the middle boss |
+| 3 of land 1 | 7 | 4 (2 opened, 2 left closed and paid 120) | he kills three of the five elites (pouch 30 = 3 x 10) and the first boss; the Runner escapes him |
+
+Held on both levels (one test more in tests/data/first-level-end-in-play.test.ts, now 7): no more chests are dropped than the level has elites and fights before its last. The plan's 6 or 7 is the count of the expected rider (l.55 stands in the targets' table), so the 4 of a knight who only stands is NOT a fault and no row; whether a rider who fights reaches 7 on level 3 is the riders' table's to say. Each chest dropped is by a kill: none came without one, none was missed at a kill.
+
+**SEEN, NOT JUDGED, the same thing the lead ruled at 1:35 AM:** on level 3 the stampede due at the first fight's time starts on the step that boss dies (wave 210.0 s) and the ring due at the second fight's time on the step the Runner escapes (420.0 s). Left as the plan words it.
+
+**Not red first:** the game agrees. Shown able to fail: a scratch copy of the new file with each expectation moved gave 6 failed of 6, and a scratch copy of the first level's with the chests' bound made strict gave its new test failed (6 is the most there); both removed, never committed.
+
+**NOT MEASURED:** another seed on level 3; a knight who steers; whether the elites withdrawn at a warning came back (not asked here); how the 30 s of `runner.escape_s` lie inside the 36.5 s from warning to escape (the Runner's own tests are its owner's); any screen; the 16 stored rides.
+
+**MEASURED own list on this tree, alone (nothing beside it on my machine), 1:42:56 to 1:45:11 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; tests/data with the two of every quick list: 103 files, 508 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule).
+
 ## Dec 7, 2026, 1:36 AM MT: a defeat on the first level in play (code 88e4f575 on f0fa6ddf; no data moved)
 
 The lead's YES of 1:35 AM ("NEXT (the gold of a defeat in play, BALANCE.md l.404, no mover): YES"). His ruling of the same mail on my question: the stampede on the step the first boss dies and the ambush 20 s later stand as the plan words them ("the breath is laid on minimum and flow alone and an event is forbidden only before a warning; nothing changes"); one low row to the mapper as a thing met in play, not a fault (sent). f0fa6ddf TAKEN for T56.
