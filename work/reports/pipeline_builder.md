@@ -2,6 +2,16 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 5:09 PM MT: DV-T55a, {boss} IS FILLED WITH THE DREAD NAMES THE LEVELS HOLD (my older NOT DONE; the lead's yes of 5:06 PM), for the round after T54
+
+The code commit is e86d11fe924db05ef56fb248229d763d82b35632, on a7305005 (DV-T54l 0a0c299f plus the report of the fallback). No data moves: the data set stays 0d23a57c, src/data untouched.
+
+- `tests/data/blank-fills.test.ts`, FAMILY.boss: the bare name of every body the row of {base_boss} names (80, MEASURED), and the Dread name of each card a level of the plan fights in its stronger form (48 cards, MEASURED from src/data/levels.json, a fight with `strongerForm`). Before, the family held a Dread name for each of the 80, giants and lords too: names the game never shows (src/ui/binders/boss_warning.ts l.61 shows the Dread name where the fight's row is of a stronger form, and nowhere else).
+- The older line of this report that said "the levels hold 42 Dread names" is mended by this count: 48 today, MEASURED. Where the 42 came from I cannot say: UNKNOWN.
+- One clause more, red first at 5:07:53 PM ("expected [ 'Dread Arbiter of Rays', ...(79) ] to deeply equal [ 'Dread Arbiter of Rays', ...(47) ]"): the bare names are all there; every card fought in its stronger form is a body the row names; the Dread names of the family are those cards' and no other; a fight of a stronger form that names no card stops by name. The plan's longest {boss}, "Dread Gold-Thief on a Sand Strider", is one of the 48, so the first clause holds as before.
+- MEASURED, alone, 5:08:30 to 5:09:34 PM: data:check 0, plan-values 0, tsc 0, vitest tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts = 84 files, 390 passed, 0 failed, 0 skipped; build 0. `npm run data` not run again (no file of pipeline/ or src/data changed since the run of 4:51:57 PM).
+- NOT RUN: the whole npm test, the page check.
+
 ## Dec 6, 2026, 5:05 PM MT: THE FALLBACK OF T54 (the lead's mail of 5:03 PM): 615f86da merged with main, measured
 
 The fallback is 12d661c898684dadf669f4973b0fd0d119dadaf6: the merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1 into DV-T54k 615f86da5be76e2cf76dbdf4f6f6c3dcef32fb7f, and nothing else (it is the first parent of DV-T54l's code commit 96e7ca8f; no B137 row, no change of the hand lists). It stands on origin under agent/data-views (as an ancestor of 0a0c299f) and by its own name agent/data-views-t54-fallback.
