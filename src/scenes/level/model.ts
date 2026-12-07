@@ -3989,10 +3989,6 @@ export class SceneModel {
     // To undo: the two lines change places.
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underKnight);
     for (const fx of this.effects) if (isTakeRing(fx)) this.effect(fx, flashNow, a, rx, ry);
-    // THE HEALTH BAR UNDER THE MOUNT (mount-bar.ts; the lead's ruling of Dec 5, 2026, 4:23 PM MT: "listed above
-    // the bodies and under the damage numbers"): after every enemy's body and health mark, the shapes under
-    // the knight and the rings of a take, and before the knight's own item; the numbers are listed last.
-    if (this.mountBarDev === null || mountBarWay(this.mountBarDev) === 'over') this.mountBarItem(state, rx, ry);
 
     const r = this.item('rider', 0, rx, ry, this.riderR);
     r.size2 = MOUNT_HALF_LENGTH_L;
@@ -4056,6 +4052,19 @@ export class SceneModel {
       safetyRing.facing = r.facing; safetyRing.flags = r.flags;
       safetyRing.state = r.state; safetyRing.stateSince = r.stateSince; safetyRing.until = r.until;
     }
+
+    // THE HEALTH BAR UNDER THE MOUNT (mount-bar.ts; the lead's ruling of Dec 5, 2026, 4:23 PM MT: "listed above
+    // the bodies and under the damage numbers"): after every enemy's body and health mark, the shapes under
+    // the knight and the rings of a take, and RIGHT AFTER THE KNIGHT'S OWN ITEM, over his picture; the numbers
+    // are listed last.
+    // OVER HIS PICTURE (the lead's ruling of Dec 6, 2026, 10:46 PM MT, on the effects painter's finding: at
+    // the picture of a hit dealt from over him his painter throws his picture `rider_hit_recoil_L` down,
+    // game-plan/BALANCE-feel.md l.252, farther than the bar's top stands under his place, and his white
+    // shape covered his own bar: "the knight's own health bar is listed right AFTER his own item, over his
+    // picture, still over the bodies and under the damage numbers ... the plan, settings l.32, names no
+    // layer against his picture; the flinch ... is the plan's and stays"). His item is whole before the
+    // bar's is made: what follows reads it and writes nothing on it.
+    if (this.mountBarDev === null || mountBarWay(this.mountBarDev) === 'over') this.mountBarItem(state, rx, ry);
 
     // The breath's second place is the mount's muzzle (kit/REQUESTS.md R112 and R122; BUILD-56, point 4: "the
     // frost breath is the mount's and leaves the muzzle"; the lead's order of Dec 4, 2026, 4:00 PM MT: "the
