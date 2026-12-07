@@ -1,5 +1,48 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T55: THE KEPT LIST OF SKIPS, tools/skips.mjs (Dec 6, 2026; written 5:20 PM MT)
+
+The lead's order of 5:12 PM MT. FIRST, THE ANSWER: no tool and no test of main d76bc4f5 holds a kept list of
+the skipped files, skipped rows, todos and expected fails under tests/ (MEASURED by rg over tools/ and
+tests/tools/: the words stand in tools/gate.mjs and tools/lib/gate-host.mjs, which count at the end of a run
+what did not run and keep no list, in tests/tools/gate-host.test.ts, the test of that count, and in
+tests/tools/review.test.ts, which holds a skipIf of its own; and by rg over tests/, src/, pipeline/, tools/
+and bots/ no file searches the code for these words or names such a list).
+
+BUILT OVER ecdca6f6 (my hand-in of T54, taken; itself one child of main d76bc4f5), not over d76bc4f5 itself:
+the fixture of tools/pre-push.mjs holds an `it.skip` the list must name, and the order says to measure with
+pre-push. Three new files and this report: no file of src/, and src/data/MANIFEST.json does not move.
+
+- `node tools/skips.mjs` lists each place with its file and line; `--check` prints the counts and compares with
+  the kept list (exit code 1 on a red); `--rows` prints each place as a row ready for the list.
+- A PLACE: `.skip`, `.skipIf`, `.runIf`, `.todo` or `.fails` on the runner's describe, it, test or suite; the
+  same five called on another name (`ctx.skip()`); a test whose settings name skip, todo or fails. Comments,
+  strings and regular expressions are blanked first (the tree's five mentions of `it.fails` in comments are no
+  places). A place is counted once where it is written, so these are not the runner's counts of tests.
+- A ROW of tests/tools/skips.list.ts: file, how, name (the title, or the line of code where the call has no
+  title), owner, lifts. The line's number is said by the tool and not kept. A new place without a row is red
+  by name (NEW WITHOUT A ROW), a row with no place is red by name (LISTED AND GONE), a row with no owner or no
+  lifting row is red; UNKNOWN is allowed in both and counted.
+- THE COUNTS ON THIS TREE, MEASURED (`node tools/skips.mjs --check`, exit code 0):
+  `skips: tests/ holds 137 places where a test is not ridden or is expected to fail, in 86 files of 2055 read: 12 skip, 52 skipIf, 32 runIf, 19 todo, 22 fails`
+  `skips: the kept list tests/tools/skips.list.ts holds 137 rows; by owner: bodies_builder 13, kit_builder 10, cards_chests_builder 8, marks_painter 8, boss_roles_builder 7, capture_replay_builder 6, scene_builder 6, effects_painter 5, boss_builder 4, enemies_builder 4, rider_field_builder 4, screens_helper_2 3, screens_helper_3 3, weapons_builder 3, knight_painter 2, lords_builder 2, scaffold_builder 2, tools_builder 2, screens_app_builder 1, UNKNOWN 44; the row that lifts it is UNKNOWN for 129`
+  `skips: PASS: the kept list holds every one, and every row of it stands in the code`
+- THE OWNERS ARE READ, NOT CONFIRMED: from the folder where the folder's name is a builder's, else from
+  work/reports/ where one report alone names the file, else UNKNOWN. `lifts` is UNKNOWN for all but the tests
+  whose own title says the host could not ride them and the tool's own fixture.
+- RED FIRST, MEASURED 5:16 PM MT: `npx vitest run tests/tools/skips.test.ts` before the tool stood: 1 file
+  failed, no tests (Cannot find module '../../tools/skips.mjs'). After: 14 passed.
+- A NEW ONE PLAYED, MEASURED 5:19 PM MT: a probe file with one `it.todo` laid under tests/tools/: `--check`
+  exit code 1, `NEW WITHOUT A ROW: tests/tools/zz-probe.test.ts l.2 it.todo "a probe of the kept list"`; the
+  probe then removed, exit code 0.
+- OWED BY ANOTHER: package.json is not mine: `npm run skips -- --check` needs the line
+  `"skips": "node tools/skips.mjs",` beside `"picks"`; until then the line is `node tools/skips.mjs --check`.
+- WHAT FOLLOWS FOR A LANDING: a piece that adds or lifts a skip and does not move its row turns
+  tests/tools/skips.test.ts red on the joined head, so tools/pre-push.mjs refuses the push; `--check` names
+  each, and `--rows` prints the new rows.
+- 1 PICK: tools/skips.mjs (`.runIf`, a context's skip and a setting's skip are places; a row knows its place
+  by file, how and name, not by line).
+
 ## T54: THE STEP BEFORE A PUSH, tools/pre-push.mjs (Dec 6, 2026; written 4:51 PM MT, the proof on the red of T53 added 4:55 PM MT)
 
 The lead's order of 4:46 PM MT, on main d76bc4f5fa369c3bba11f42389b0def180772ee1. Three new files, all in
