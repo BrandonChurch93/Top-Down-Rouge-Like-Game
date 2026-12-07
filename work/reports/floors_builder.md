@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 6, 2026, 6:32 PM MT: THE RING WALL READS `WorldItem.solids` BY ITS TYPE, red first, over the contract's `e05eb983` (the lead's order of 4:46 PM MT; for the round after T54). Not handed in yet
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- OVER WHAT: `e05eb983321d6e60023539381fbac23a90cc1f27` (the contract's `agent/contract-t55`, taken for T54) fetched by its full sha at 2,048 MB free and merged into `agent/world-floors` as `32ee42a9690f8d1bdeaddd0ef93f0c64e9460172` (clean; `src/data/MANIFEST.json` does not move). SAID PLAINLY: that head is not on main `d76bc4f5`; the merge brings 50 files of other seats (the contract's, the lords', the marks') onto my branch ahead of the landing. My mail of 6:29 PM MT said my pick was to wait for the landed main; the lead's order was to build over that sha, the space was there after I dropped the whole run's own scratch (`out/work/tests/lay`, 777 MB, made by my run, remade by the next), so I built on the order.
+- RED FIRST (MEASURED, 6:31 PM MT): `tests/world/floors/ring-wall.test.ts`, one new clause, "READS THE WORD BY ITS TYPE": 1 failed, 18 passed of 19 ("no cast of the item"). After the cure 19 passed.
+- THE CURE (`src/world/floors/ring-wall.ts`): `item.solids` and `item.gates` read off the item as the contract types them; `RING_WALL_KIND` typed `WorldKind` with no cast; the file's own `Gate` and `Stood` interfaces gone (a listed solid is `NonNullable<WorldItem['solids']>[number]`). No line of what is laid moves: the eighteen clauses before it pass unchanged. The test's own item is typed by the contract with no cast.
+- MEASURED on the tree before the commit: `npx tsc --noEmit` exit 0, alone; `npx vitest run tests/world/floors tests/sim/cards/outside-rides.test.ts tests/data/assets-rows.test.ts tests/sim/contract/world-wall-solids.test.ts`: 18 files, 399 passed, 0 failed, 0 skipped. No whole run, no build yet: one, alone, on the sha I hand in, over the landed main of T54 when the lead names it.
+- NOT DONE: the scene's fill of the list is the scene builder's; no still of row (c) in the game until a ring's item carries a solid.
+- DISK: 2,041 MB free at 6:30 PM MT.
+
 ## Dec 6, 2026, 6:29 PM MT: T54 HAND-IN `a8faeb7e55c5b146c499bc9521f07690d47a55a5`, the merge of main `d76bc4f5fa369c3bba11f42389b0def180772ee1`: the mend of the stretch, row (c) behind its cast, the records of packet 3 and of the rim's eighth sheet; its whole run
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
