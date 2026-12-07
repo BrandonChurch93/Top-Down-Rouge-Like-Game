@@ -1,0 +1,36 @@
+THE WING'S LIGHT WITH THE TRUE WING PLAYING, AT THE GALLOP (the film of wing_light_film.py, main c1274b26; the lead's order of Dec 7, 2026, 7:55 AM MT):
+what a fresh eye would fault, by the kinds of kit/FAULTS.md. No picture gets a number.
+HOW IT WAS LOOKED AT (STATED): by the painter, on the film's own pictures a tick at a time at true size (the two strips, the pictures about the wheel, two
+pictures of the film itself), computer and upright phone, the darkest floor and the palest paving. The painter cannot watch a film move: what is said of
+motion below is read from one picture to the next and wants the lead's eye on the film.
+
+THE LEAD'S FOUR, each as the film has it:
+(i)   "at step 4 the lower feather is as tall as the horse ... close to solid pale yellow, so it may read as a flame on the ground and not as his wing":
+      YES, on both floors and in both windows. With the true wing playing it is worse, not better: his wing is a small cream wing at the horse's
+      shoulder, and the light is two yellow feathers a body's length from it on the ground, of another colour, another size and no shared edge.
+(ii)  "the upper one is lost behind plume, cape and lance": YES whenever he rides across the picture; his body, cape and lance lie over its inner half
+      (the light is under the bodies, as ruled). The two feathers so read as one flame below him and a paler lick behind his cape.
+(iii) "from step 16 on it is a stain on the grass": YES on the grass; on the paving it is a paler patch of the paving, harder to find still.
+(iv)  "the wedge of step 0 is a leaf": YES; it stands alone on the ground on the sweep's tick, a body's length from him.
+
+BY THE KINDS:
+1. one thing reads as another: the light reads as two flames or leaves laid on the ground beside him, not as the light of the wing he wears. Nothing in
+   the picture joins the two: the wing opens at his shoulder while the light opens far out and grows AWAY from him. This is the film's chief fault.
+2. one thing reads as another: the feather near the eye, at its strongest, is as large as the horse and nearly one flat pale yellow; it draws the eye
+   from the knight and from the foes at the very tick his line fires. A player may take it for a thing on the ground to ride round.
+3. parts pass through each other: the far feather runs under plume, cape and lance and comes out the other side as a separate lick.
+4. flat or plastic material: at its strongest the feather is one even pale yellow with a soft rim; no inner drawing of a wing (no quills, no shafts)
+   at the size the game shows it.
+5. empty or unfinished area: bare floor between his wing and the light for the whole life; and from about the middle of the life the light is a stain
+   that says nothing, kept on for a dozen steps more.
+6. flicker or pop: where he wheels in one tick (the ride steers at a foe at tick 900) the light wheels with him in that one tick, as ruled (5:29 AM,
+   (a)); the stain so jumps a third of a turn between two pictures. Faint by then (no px strongly lit), yet it is a jump. Wants the lead's eye.
+7. motion that stutters or floats: none read from the pictures: the light keeps his place tick for tick (measured) and no picture is held. On the paving
+   the camera stands at the level's lower edge and HE rides up the pane; the light rides with him there too.
+8. flicker or pop at the end: none: the last lit step holds no px strongly lit, and the step the wing begins to close is equal to the twin.
+NOT FAULTS OF THE LIGHT, said so that the film is read rightly: the wing's frames come from a scratch pack (in no pack of the game yet); the dev page tells
+the one sweep and the stage (no ride of the page reaches the Holy line); on the upright phone's paving he is hit on the film's last tick, after the beat.
+
+THE PAINTER'S PICK: the listing as handed in (ab036377: the light rides and turns with him and ends on the step the wing begins to close) is the lesser
+wrong beside today's and may ride, since it cures WHEN and WHERE the light is; it does not cure WHAT the light is. The shape is cured only by the sheet
+already ruled (5:29 AM, (b): the light begun at the wing and thinning outward, by paint alone, after the paler cut is in).
