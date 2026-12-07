@@ -1042,6 +1042,92 @@ export const AURA = { segments: 12, segmentDeg: 17, firstDeg: 5, from: 0.5 } as 
 // sheet 9, Dec 5, 2026, 8:19 AM MT: "a nick nobody reads").
 export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 
+// THE HARMLESS FADE OF A NEUTRAL PATCH (the mapper's row O1883, the marks' painter's since Dec 6, 2026,
+// 11:37 PM MT: "the snag's harmless fade is drawn, not ruled; you draw the three fade keys"). The scene lists
+// such a patch on after the rules ended it, where and as it stood, with `endAt` and `keptUntil` (his row
+// O1898, src/scenes/level/patch-fades.ts); the share of the fade that is spent is `sink.now` less `endAt`
+// over `keptUntil` less `endAt`.
+// THE PLAN: game-plan/ENEMIES-behaviours.md l.543, the Briar Snag's Recovery: "0.30 s harmless fade; tips
+// unhook, fold and become flat leaf scraps"; l.544: "3 / 1 / 3 overlay keys"; l.55: "At cutoff, remove the
+// damage mark and leave only a harmless cosmetic fade if the card needs one"; GAME-PLAN-settings.md l.138:
+// "Harmless cues are not grown". No approved picture shows the fade.
+// PICK FADE (the lead looked at its sheet and ruled on Dec 7, 2026, 2:33 AM MT: the keys stand with two
+// cures, IN PLACE and FLAT AND DULL below, and "lay it again and wire it as ONE sha over the scenes
+// c97c7aa1"; WIRED):
+//   `keys`: the keys of the fade in their order, as many as the card's third count of its Frames to draw
+//     (tests/world/marks/fade-keys.test.ts reads the count from the data), each worn for the same share of
+//     the fade: a STEP and no tween, as the plan words keys. Each of the cue's arcs (CUE) becomes one piece,
+//     under the middle of the arc it came from, in the cue's own colours at full strength (the fade is
+//     told by shape; no strength under 1, as on every neutral cue):
+//       `long`  the piece's length, a share of the live arc's;
+//       `line`  the breadth of the piece's line and of its dark edge, a share of the cue's;
+//       `leaf`  the piece is a lozenge that lies along the circle (a flat leaf scrap) and no arc;
+//       `core`  the piece keeps the cue's pale colour within its dark edge.
+//     Key 1, "tips unhook": the arc has lost a quarter of its length, an eighth at each tip. Key 2,
+//     "fold": shorter, and its line two thirds as broad. Key 3, "flat leaf scraps": a lozenge where the
+//     folded piece lay, pointed at both ends, its line half as broad.
+//     IN PLACE (the lead's cure of the sheet of MARKS 105, Dec 7, 2026, 2:33 AM MT: "the pieces shrink IN
+//     PLACE, each on the radius it stood at, so the ring does not read as drawing in on the knight"): the
+//     middle of every piece of every key stands on the radius of the live line's middle; no key carries a
+//     radius of its own (a spot's arcs draw in to say that something comes: SPOT).
+//     FLAT AND DULL (his second cure: "key 3 flat and dull, no pale core, so the scraps do not read as
+//     small gems or pickups"): the last key is the cue's dark colour alone. PICK: the dull colour is the
+//     cue's own dark edge colour (NEUTRAL.outer), at full strength as every key; no colour is added.
+//     The cue's line is broad on so small a circle (three dark edges on a radius of some seven), and the
+//     first look of the keys shortened the arcs at their full breadth: they stood as blocks (the lead on
+//     the spark, Dec 6, 2026, 6:58 AM MT: "reads as dominoes"). So the line thins as the piece shortens
+//     and every piece is near twice as long as broad or more (the test holds the least).
+//   `broad`: a leaf's breadth at its middle, in the cue's line widths (the spark's lozenge is as broad:
+//     SPARK.broad). It is as it was on the sheet the lead looked at, less its pale core.
+//   `inGame`: whether the game's own row lays the keys. TRUE (the lead's ruling above). THE ONE FLAG: true,
+//     and a neutral patch on a whole circle that carries `keptUntil` wears the keys from its `endAt` on
+//     (the scene's O1898 lists it so: src/scenes/level/patch-fades.ts); false, it is laid as it stood
+//     live for the ticks of the fade.
+// To undo: this row, `fadeKey` and the door `fadeByHand` of paint.ts, and the test.
+export const FADE = {
+  keys: [
+    { long: 0.75, line: 1, leaf: false, core: true },
+    { long: 0.6, line: 2 / 3, leaf: false, core: true },
+    { long: 0.5, line: 1 / 2, leaf: true, core: false },
+  ],
+  broad: 1.3,
+  inGame: true,
+} as const;
+
+// THE FADE AT A CUT END OF A MARK'S EDGE LINES (the lead's order of Dec 7, 2026, 3:12 AM MT: "where a line
+// of a mark is cut at a box (the knight, the maker) it ends square today, a stump. The cut ends in a fade
+// over a short length, the length named where your other lengths are named (no bare number in the code)").
+// The lines are those of the edges' listing above the weapons (paint.ts, edgesOf), which are left out of the
+// knight's box and of the maker's (the order of Dec 6, 2026, 10:03 PM MT; game-plan/ENEMIES-lords.md l.31,
+// "draw marks above weapon effects, never over the rider"). No line of the plan names a fade of a mark's
+// line, its length or its steps; no approved picture shows one.
+// PICK EDGE_FADE (the lead looks at its sheet before it rides):
+//   `inLines`: the fade's length, in breadths of the mark's two edge lines together (the dark edge and the
+//     pale one as this picture lays them: paint.ts, widths), so it grows with every setting and every window
+//     that widens the lines and holds no length of its own.
+//   `steps`: how many strengths the line wears on that length WHERE A FADE IS LAID FLAT, each on an equal
+//     share of it. SINCE THE CURE (the lead's ruling of Dec 7, 2026, 5:20 AM MT: "THE CURE IS THE FADING
+//     BOX ... one part an end in place of the three steps"; src/world/marks/edge-fade.ts) an end is ONE part,
+//     the scene's shape `fade` (src/contracts/world.ts, WorldShape), full at its far end and nothing at the
+//     box. Flat steps are left in two places alone: beside the mark's OWN cut (a hole's or a wall's: a
+//     `fade` through the cutting sink of hole.ts is laid whole, so there the fade is `steps` flat boxes),
+//     and on a mark whose line holds a shape that is no piece of a line (the kite of a closing wedge), which
+//     keeps the laying of before (box-fade.ts). There step k of `steps`, counted from the box, is worn at
+//     k parts of `steps` + 1. Both lines, and a hole's side line, fade alike.
+//   WHERE: outside the box alone. Inside it nothing is laid, as ruled. SINCE THE CURE the fade is the last
+//     `inLines` of the line before the place where the line's breadth first meets a box, measured ALONG THE
+//     LINE (edge-ends.ts): a line ends square to itself, and a box that covers no place of a line fades
+//     nothing of it however near it lies. On the laying of before the length is measured straight out from
+//     the box's sides.
+//   `mostBoxes`: the most boxes read of the sink's list of bodies and health marks for one mark
+//     (src/contracts/world.ts, WorldSink.coverBox: "A painter walks i from 0 until null"). No number of the
+//     game: a guard, so that a door that never says null cannot hold the picture; the walk that reaches it
+//     lays NOTHING of the item, as a sink that cannot say its boxes. Far above any crowd of the plan with a
+//     bar each. To undo: this field and its one reading in paint.ts, edgesOf.
+// To undo: `steps` 0 lays the cut as it was, square at the box; the fading box alone: the block of
+// paint.ts, edgesLess, that calls `fadedLine`.
+export const EDGE_FADE = { inLines: 3, steps: 3, mostBoxes: 4096 } as const;
+
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
 // table of src/data carries a tan; research/round6/tools/mark_paint.py l.69, the palette `neutral` of the
 // fixtures the bracket was drawn with: graphite `#30343C`, off-white `#DEDFDD` and, as its third and fourth,
