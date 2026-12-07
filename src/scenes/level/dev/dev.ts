@@ -1500,6 +1500,31 @@ function barHeld(on: boolean): boolean {
 }
 
 /**
+ * A STAND-IN OF THIS PAGE FOR A SHEET, never the game's (the lead's order of Dec 6, 2026, 9:45 AM MT: the
+ * Captain's small bar and his Rally's aura, "the cue's radius clear of the bar by a named gap, or the bar's
+ * place; then ONE sheet of both ways"): the small health bar of the body `id` is laid `dropL` lower in this
+ * page's pictures than the game lays it, 0 for the game's own. The model is not touched: the list it gives the view is moved
+ * on its way. What a sheet says of it is read back from the drawn picture.
+ */
+let barDropL = 0;
+let barDropId = -1;
+function barDrop(id: number, dropL: number): number {
+  const model = (scene as unknown as { model: { list: (state: State, alpha: number) => readonly DrawItem[]; listOfTheGame?: (state: State, alpha: number) => readonly DrawItem[] } }).model;
+  if (model.listOfTheGame === undefined) {
+    const game = model.list.bind(model);
+    model.listOfTheGame = game;
+    model.list = (state, alpha) => {
+      const out = game(state, alpha);
+      if (barDropL !== 0) for (const it of out) if (it.kind === 'health' && it.id === barDropId) (it as { y: number }).y += barDropL;
+      return out;
+    };
+  }
+  barDropL = dropL;
+  barDropId = id;
+  return barDropL;
+}
+
+/**
  * `n` more ticks of the run in hand, the dev rider riding (ride.ts) and the scene ticked with each step's
  * events as the app ticks it; no picture is drawn. For the times of a real ride step by step (flash-ride.mjs):
  * what stood after them.
@@ -2084,6 +2109,7 @@ const sceneDev = {
   barClipStep,
   barClipFollow,
   barHeld,
+  barDrop,
   /** The body whose wind-up `rideTo('windUp', ...)` waits for, by its data id; '' for any. */
   windUpOf(body: string, first = false, unhurt = false): void {
     windBody = body;

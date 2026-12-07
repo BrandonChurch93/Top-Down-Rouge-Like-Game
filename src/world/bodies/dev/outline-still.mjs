@@ -21,6 +21,7 @@ import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
 import { pageRowOf } from './rows.mjs';
+import { makeTwins } from './twin.mjs';
 
 const a = args();
 const cfg = config();
@@ -56,6 +57,9 @@ function densePlaces(cx, cy, count, apart) {
 // the page reads its packs from out/work/bodies/pack alone
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
+// the twins of the baked parts (twin.mjs): the plain key and the edge apart, for the stills of the measure alone
+const twins = makeTwins();
+if (twins) console.log(`bodies outline: ${twins.parts.length} baked parts, their twins packed for the measure's stills: ${twins.parts.join(', ')}`);
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -86,11 +90,14 @@ try {
     await page.goto(`${base}/src/world/bodies/dev/index.html`);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
     await page.evaluate(() => window.bodiesDev.load());
+    if (twins) await page.evaluate(([base, packs]) => window.bodiesDev.loadTwins(base, packs), [twins.base, twins.packs]);
     const cam = await page.evaluate(([s, row]) => { window.bodiesDev.ride('round'); window.bodiesDev.startRun(row, s, false); return window.bodiesDev.rideTo(0); }, [seed, pageRowOf(name)]);
     const win = { widthPx: width, heightPx: height, capRow: pageRowOf(name) };
     const still = (bodies, under, how, parts = 'sbe') => page.evaluate(([b, p, fl, w, h, pa]) => window.bodiesDev.outlineStill(b, p, fl, w, h, pa), [bodies, cam.pxPerL, under, win, how, parts]);
     const big = await page.evaluate(() => window.bodiesDev.big);
     const small = await page.evaluate(() => window.bodiesDev.bodies.map((b) => ({ look: b.part, form: b.elite ? 'elite' : 'regular', id: b.id })));
+    // the further pictures (a regular's tougher form, O1438): each by its part, laid by the game's own line with an item of that picture
+    const further = await page.evaluate(() => window.bodiesDev.further.map((f) => ({ look: f.part, form: f.form, id: f.id })));
     const captain = big.find((b) => /captain/.test(b.look)), giant = big.find((b) => /giant/.test(b.look) && /boar/.test(b.look));
     if (!captain || !giant) throw new Error(`the giants' painter names no Captain or no Giant Boar Raider among ${big.map((b) => `${b.look} ${b.form}`).join(', ')}`);
     const boarR = await page.evaluate(() => window.bodiesDev.setting('enemy_fodder_body_radius_L'));
@@ -125,7 +132,7 @@ try {
     // a line of the form `part` is a thing a boss stands up (the Warchief's standard), no body of the rules'
     // roster: the rules stop no walker's radius for it and the judge's places are a body's; it is named, not judged
     const bodiesOf = big.filter((b) => b.form !== 'part');
-    const every = [...small, ...bodiesOf.map((b) => ({ look: b.look, form: b.form, id: b.look }))];
+    const every = [...small, ...further, ...bodiesOf.map((b) => ({ look: b.look, form: b.form, id: b.look }))];
     const all = every.filter((b) => b.look.split(/[-_]/).includes(land));
     notOfLand = [...every.filter((b) => !all.includes(b)).map((b) => `${b.look}.${b.form}`), ...big.filter((b) => b.form === 'part').map((b) => `${b.look}.${b.form} (a boss's part, no body)`)];
     // the radius the rules stop each at (the judge: a place where its ground point lies inside a solid grown by it is forbidden)
@@ -159,7 +166,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies outline: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/OUTLINE.json`), JSON.stringify({ judge: JUDGE, browser: version, drawing, seed, windows: WINDOWS, hows: HOWS, five: FIVE, apart: APART, crowd: CROWD, floors: `${a.floors}/floors.json`, bodies: bodiesSaid, notOfLand, rows, ones }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/OUTLINE.json`), JSON.stringify({ judge: JUDGE, baked: twins ? twins.parts : [], browser: version, drawing, seed, windows: WINDOWS, hows: HOWS, five: FIVE, apart: APART, crowd: CROWD, floors: `${a.floors}/floors.json`, bodies: bodiesSaid, notOfLand, rows, ones }, null, 1) + '\n');
   console.log(`bodies outline: ${version}, ${drawing}; ${rows.length} stills of the sheet, ${ones.length} of the measure`);
 } finally {
   await browser.close();

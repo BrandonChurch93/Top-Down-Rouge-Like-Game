@@ -378,6 +378,18 @@ export function iceGround(sink: WorldSink, cx: number, cy: number, w: number, h:
 /** The ice whole, or one of its halves round a body that stands in it: `under` it (the crystal's ICE.under shapes; the painted cluster), `over` it (the others). */
 export type IceHalf = 'whole' | 'under' | 'over';
 
+/**
+ * THE VEIL OF A BODY WHOSE KEY HOLDS ITS DARK EDGE (the sheets' word `baked`; regular.ts): the colour its own picture
+ * is drawn in while it is held, in the place of a wash laid over it. The colour times the picture: the dark edge stays
+ * dark (MEASURED on the trial's stills, assets-src/body-common/proof/edge-dark.json: the edge at 23.6 of 255 against
+ * 42.8 two-layered and 75.1 under the wash), the body goes cold, no draw is added and a held body is one picture fewer.
+ * PICK: the plan's ice whole, in the painted ice and the code ice, clear of a mark and over one (the wash's two
+ * strengths were the wash's own; the way shown to the lead, Dec 6, 2026, 7:31 AM MT, is the whole colour).
+ */
+export function iceTint(): number {
+  return iceBlock().rgb;
+}
+
 /** The ice's veil over a rimmed body's own shape: the plan's ice, as see-through as the shaft. */
 export function iceVeil(book: IceBook | null = null, overMark = false): { readonly rgb: number; readonly alpha: number } {
   // in the painted ice the wash is at half (GLASS.wash, the lay BOTH), at the whole strength on a body whose ice lies over

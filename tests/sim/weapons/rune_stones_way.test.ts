@@ -15,7 +15,10 @@
 //   (2) a stone that hits a foe and turns to the next tells the way to that foe from the place of the beat;
 //   (3) a return on a lone target tells no way: the stone flies nowhere after it (PICK, rune_stones.ts);
 //   (4) no beat but `bounce` tells a way, and a way told is a number from -PI to PI;
-//   (5) no other weapon and no fusion tells a way.
+//   (5) no other weapon and no fusion tells a way;
+//   (6) a stone that stands on the next foe's very middle when it turns keeps its way, and that kept way is
+//       the one told (T53; the lead's word of Dec 6, 2026, 8:40 AM MT on the pick: "write the one test that
+//       lays the second").
 // Every number is read from the data or from the state.
 import { describe, expect, it, vi } from 'vitest';
 import { PI, atan2 } from '../../../src/core/math';
@@ -147,6 +150,35 @@ describe('the Rune Stones tell the way a stone leaves a bounce by', () => {
         expect(t.fired.way!).toBeGreaterThanOrEqual(-PI);
         expect(t.fired.way!).toBeLessThanOrEqual(PI);
       }
+    });
+
+    it(`${r.label}: (6) a stone that stands on the next foe's very middle when it turns keeps its way, and that kept way is the one told`, () => {
+      // A ride with no foe tells where the first stone of a throw stands after its first step, and by what way.
+      const bare = weaponFixture(STONES, r.rank, r.form);
+      const turn = bound(bare);
+      while (bare.slot.own['named'] === undefined && turn()) step(bare);
+      const thrown = stones(bare)[0]!;
+      const fx = weaponFixture(STONES, r.rank, r.form);
+      const from = fx.state.rider.pos;
+      expect(from).toEqual(bare.state.rider.pos);
+      // A foe in the middle of that first step, and the next foe on the very place the stone stands after it:
+      // the stone hits the nearer one first and turns to the other, which lies no way off.
+      const near = still(fx, half(thrown.x - from.x), half(thrown.y - from.y));
+      const next = still(fx, thrown.x - from.x, thrown.y - from.y);
+      next.pos.x = thrown.x;
+      next.pos.y = thrown.y;
+      const told = ride(fx);
+      const first = bounces(told)[0];
+      expect(first, 'a stone bounced').toBeDefined();
+      // The test's own teeth: the first hit is on the near foe, the first bounce is at that hit, on the next foe's very middle.
+      expect(fx.hits[0]!.enemyId).toBe(near.id);
+      expect(first!.fired.tick).toBe(fx.hits[0]!.tick);
+      expect(first!.fired.pos).toEqual({ x: next.pos.x, y: next.pos.y });
+      expect(first!.after, 'the stone stands flying at the beat\'s place').toBeDefined();
+      // The way told is the way the stone came by, and the way it holds after the step: it turned no way.
+      expect(WORD in first!.fired, 'the event tells a way').toBe(true);
+      expect(first!.fired.way).toBe(wayOf(thrown));
+      expect(first!.fired.way).toBe(wayOf(first!.after!));
     });
   }
 });

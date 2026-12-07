@@ -165,7 +165,7 @@ describe.each(SHAPES)('the player of the Level Up moment on the real rules, $wor
     // The hand opens at the end of the step its level is gained on, its guard from that step's clock.
     expect(opened.worldTick).toBe(true);
     expect(handOf(r).inputFrom).toBe(opened.gateBefore + GUARD);
-    expect(opened.moment).toEqual(c.opens > 0 ? { name: 'entrance', step: 0, steps: c.opens } : { name: 'rest' });
+    expect(opened.moment).toEqual(c.opens > 0 ? { name: 'entrance', step: 0, steps: c.opens, since: 0 } : { name: 'rest', since: 0 });
     const cards = [...handOf(r).cards];
     const { inputFrom } = handOf(r);
 
@@ -272,7 +272,7 @@ describe.each(SHAPES)('the player of the Level Up moment on the real rules, $wor
     expect(chests).toBeGreaterThan(0);
     expect(typesOf(opened)).toContain('chestCollected');
     expect(opened.worldTick).toBe(false);
-    expect(opened.moment).toEqual(c.opens > 0 ? { name: 'entrance', step: 0, steps: c.opens } : { name: 'rest' });
+    expect(opened.moment).toEqual(c.opens > 0 ? { name: 'entrance', step: 0, steps: c.opens, since: 0 } : { name: 'rest', since: 0 });
     const askings = pressToOpen(r);
     expect(askings.length).toBe(Math.max(c.opens, c.guard));
     expectUnmoved(r);

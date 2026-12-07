@@ -1,0 +1,104 @@
+{
+ "made_from": {
+  "main": "7e5612b0",
+  "before": "c4e61a97",
+  "after": "e127e6c2",
+  "window": "wide 1920x1080",
+  "level": "1.5",
+  "seed": 20261202,
+  "before_still": "out/work/band075_w_pale/reach-wide-knight_lance-today-a13.png",
+  "before_sha256": "e123a0e7babefe24d226afa5e758715e041c1d207bf88002516068f6ed7c868a",
+  "after_still": "out/work/band1_w_pale/reach-wide-knight_lance-today-a13.png",
+  "after_sha256": "c4692ec0f46cb9f9871f4668d4db1e31e625514f3b39f3ed2d0324bf0ebb55e2"
+ },
+ "step": 13,
+ "tick": 1004,
+ "px_that_differ": 16247,
+ "px_that_differ_outside_the_paint": 0,
+ "strength_on_the_floor_median": {
+  "before": 0.155,
+  "after": 0.2326,
+  "floor_px_read": 56
+ },
+ "strength_by_step": {
+  "before": {
+   "8": 0.2103,
+   "13": 0.155,
+   "15": 0.1353,
+   "17": 0.0798,
+   "18": 0.0488
+  },
+  "after": {
+   "8": 0.3174,
+   "13": 0.2326,
+   "15": 0.1727,
+   "17": 0.1089,
+   "18": 0.0765
+  }
+ },
+ "the_strongest_after": 0.3174,
+ "REACH.alpha": 0.32,
+ "REACH.band": 1.0,
+ "half_width_px": {
+  "before": 32.51,
+  "after": 32.51,
+  "wanted": 31.99
+ },
+ "half_width_offset_L": {
+  "before": 0.005,
+  "after": 0.005
+ },
+ "along_the_lane_L": {
+  "before": [
+   0.007,
+   2.505
+  ],
+  "after": [
+   0.007,
+   2.505
+  ],
+  "the_lane": [
+   0.0,
+   2.2
+  ]
+ },
+ "band_middle_in_the_world_L": {
+  "before": [
+   -3.169,
+   8.26
+  ],
+  "after": [
+   -3.121,
+   8.26
+  ]
+ },
+ "paint_after_the_last_kept_step_px": {
+  "20": 0,
+  "22": 0
+ },
+ "paint_in_the_tell_px": 0,
+ "the_side_after": {
+  "stands_at": 0.268,
+  "greatest_step_a_px": 0.263,
+  "px_from_a_tenth_to_nine_tenths": 12,
+  "depths_read": 34
+ },
+ "the_dark_outline_of_the_bodies_under_the_band_brightness_of_255": {
+  "8": {
+   "px": 3311,
+   "none": 28.7,
+   "before": 69.0,
+   "after": 89.3
+  },
+  "13": {
+   "px": 333,
+   "none": 36.0,
+   "before": 48.7,
+   "after": 57.0
+  }
+ },
+ "page": {
+  "file": "Dusk Knight - The Lance's band at the fill's own strength, step 13, before beside after, palest paving, computer - main 7e5612b0 - 1424x1074.png",
+  "bytes": 704540
+ }
+}

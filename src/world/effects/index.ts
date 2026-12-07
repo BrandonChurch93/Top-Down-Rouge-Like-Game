@@ -20,7 +20,8 @@ import type { DeathFacts, EffectSettings, FrameBook } from './steel';
 import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
 import { SMITE, smiteSpark } from './smite';
-import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
+import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_FRAMES, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
+import { greatswordReach, lanceBand } from './reach';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 import { WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
 import type { BodyBox, BodyBoxOf, FrostStage } from './mutations';
@@ -44,7 +45,7 @@ import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { STONE_PART_SETTING, runeStone } from './stones';
 import { unbrokenWave } from './unbroken';
-import { shapeLines } from './weapons';
+import { lightLeft, shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
 
 /** The pack the effects' frames lie in (assets-src/fx-steel/part.json). */
@@ -274,6 +275,8 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
     lance: (s) => lanceThrust(book, s, settingNumber(LANCE_PART_SETTING)),
+    greatswordReach: () => greatswordReach(lightLeft),
+    lanceBand: () => lanceBand(() => LANCE_FRAMES.every((name) => book(name) !== null)),
     sunder: (s) => sunderBurst(book, s, settingNumber(SUNDER_PART_SETTING)),
     flail: (s) => flailBall(book, s, settingNumber(FLAIL_PART_SETTING)),
     arrow: () => arrowFlight(book, settingNumber(ARROW_PART_SETTING)),
