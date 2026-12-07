@@ -7,7 +7,25 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 ## THE BADGER'S HOOF DUST, the scene's row (the lead's row of Dec 7, 12:39 PM MT; written Dec 7, 2:14 PM MT by my clock)
 
 BRANCH scene-hoof (origin: agent/scene-hoof) over 350c7457, with the effects' painter's a6f2edbf merged under it
-(e2713c0a). Not merged with a main of T57: the lead names it when it lands.
+(e2713c0a).
+
+THE HAND-IN: bc2d23c719a57caa657e42c37589134c5622e188, the landed main of round T57
+(d84a114ef638213131950148c2f37b699f84ab89, tree 2e0fbcbe as the lead named it, fetched by its full sha) merged
+under the line. The commit over it holds this file alone.
+- FOUR FILES OF THE EFFECTS' PAINTER MET in the merge (his hoof dust of a6f2edbf, not on main, against his Ogre's
+  shuffle dust on main) and are JOINED BY ME, both sides kept; they are his to read: src/world/effects/index.ts
+  (both imports; the count of the lines one more for each), tests/world/effects/rings.test.ts (the list: the
+  bounce, the shuffle dust, the hoof dust), src/world/effects/dev/dev.ts (withHoofDust over withShuffleStand),
+  work/reports/effects_painter.md (the entries of both, newest on top).
+- MEASURED ON bc2d23c7 (my clone, Dec 7, 2:16 to 2:40 PM MT): `npx tsc --noEmit` exit 0; `npx vitest run
+  tests/scenes/level tests/world/effects tests/no-clock.test.ts` exit 0: 246 files of 246; 1,786 passed, 0 failed,
+  6 expected fail, 3 skipped (1,795); 1,109.82 s (the machine was loaded); the four files of the row are in it
+  (hoof-dust of the scene, seam, hoof-dust and hoof-order of the effects). `npm run build` exit 0: dist/ 996
+  files, 158,167,767 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- MANIFEST: src/data/MANIFEST.json NOT moved (`git diff d84a114e bc2d23c7 -- src/data/MANIFEST.json replays
+  public`: nothing). No stored ride moved, none stored by me. public/assets/ not written.
+- NOT MEASURED on bc2d23c7: a whole `npm test`; the bots; hoof-step.mjs run anew (its stills are of 4dec5d74,
+  before the merge); `node tools/picks.mjs`.
 
 WHAT IT HOLDS:
 - kinds.ts: `RING_HOOF_DUST = 'hoofDust'`, the item said whole there.
