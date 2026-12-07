@@ -47,7 +47,7 @@ export const stubRider: RiderModule = {
   },
 };
 
-/** The stub field's own count of the barriers it laid, in field.own: its ids rise from 1 and are never used twice. */
+/** The stub field's own count of the barriers it laid, in field.own: its ids fall from -1 as the real field's and are never used twice. */
 const STUB_BARRIERS = 'stubBarriers';
 
 export const stubField: FieldModule = {
