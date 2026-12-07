@@ -2,6 +2,84 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 49, for the round after T54: every summon card's child is born of the health class its Strike line names (Dec 6, 2026, 6:43 PM MT, clock read)
+
+THE CODE SHA 9e976ead2d4b2d0fed15532632f522e1454fff9d on agent/elites, over ELITES 48 (68cb2d8b, taken for
+T54; no main merged into it since). Red first: d258fe1828979b19e4e86453e32bbbfb60f51cdd. This block is a
+report-only commit over the code sha. src/data/MANIFEST.json not moved.
+
+THE RULING (lead, 5:20 PM): game-plan/ENEMIES-elites.md l.21 (summoned adds called by an elite follow the
+Raise rules: Fodder, Walk, 0.60 s ChildGrace; the Houndmaster's Kennel Call the sole exception) and l.77
+(Kennel Call raises Fodder Gargoyle Hounds at Run speed): every summon card, the word read from its Strike
+line in the data.
+
+WHAT IT HOLDS
+- src/sim/enemies/elites/words.ts, NEW: eliteChildClass(heading). The one read of the folder by a card's
+  words (reads.ts reads no card's words, as tests/sim/enemies/elites/reads.test.ts holds; my first try put
+  the reader there and that guard refused it: 1 failed, 2,731 passed; taken back before any commit).
+  PICK: no view of the data names the word, so the reader takes the line's capitalised words for which
+  hp_<word> is a setting; exactly one is the class, none is null, more than one throws. Plan lines l.21, l.77.
+- cards.ts: Summon.childClass on each of the six summoning cards (the Countess's too); CHILD_WAITS now
+  names the gait alone.
+- play.ts, the births: the word handed to Host.spawnChild as hpClass (D's seam, frame.ts; no cast).
+- reads.ts: header words only. tests: children-class.test.ts (8 cases), children-loop.test.ts header words.
+- THE CHANGE IN PLAY: of the six children five are Fodder in the roster already (Briar Thrall, Bog Drowned,
+  Frost Draugr, Ash Thrall, Redcap Cutthroat). The Houndmaster's Gargoyle Hound is Light in the roster and
+  Fodder on the card: its summoned hounds are now born with the Fodder health by the caster's share.
+  Size, gait and touch stay the roster's (the host's rule).
+
+THE BITE, MEASURED: on d258fe18 tests/sim/enemies/elites/children-class.test.ts: 2 failed, 6 passed
+("Kennel Call, Houndmaster: expected undefined to be 'Fodder'"; "the class word: expected 'Light' to be
+'Fodder'"); on 9e976ead: 8 passed.
+
+MEASURED on 9e976ead, each run alone, niced, one at a time (5:26:22-5:48:26 PM, then 6:02:58-6:18:20 PM and
+6:23:18-6:42:08 PM; between them the lead's order on the head of T54, below):
+- tsc --noEmit: exit 0.
+- the list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock)
+  at 0.75: 261 files, 6,127 passed, 0 failed, 1 skipped; 236 s.
+- tests/sim/enemies/elites at 1.00 (overlay of the setting, put back, committed nowhere): 55 files,
+  2,730 passed, 0 failed, 1 skipped. At 0.75 the folder: 55 files, 2,732 passed, 1 skipped.
+- npm run build: exit 0.
+- tests/world/marks, sim/integration/stored-rides, sim/director/walls-ride, bots/replays: 73 files,
+  2,046 passed, 3 expected fail, 0 failed.
+- tests/sim/integration, tests/sim/loop, tests/sim/boss: 318 files passed, 3 skipped; 5,041 passed,
+  0 failed, 68 skipped, 15 todo; 813 s. No hash of these turned.
+- tests/bots, tests/app: 124 files, 2,004 passed, 0 failed, 1 todo; 368 s.
+- tests/capture: 25 files, 24 passed, 1 FAILED; 472 passed, 1 failed; 548 s. The one red is the turned ride.
+
+THE STORED RIDE IT TURNS: ONE, replays/la1-5-all-seed-0.json.
+- tests/capture/players-ride.test.ts > "replays/la1-5-all-seed-0.json passes the guard, played whole".
+  Shown both ways, the file alone: on d258fe18 (the code of ELITES 48) 27 passed, 0 failed; on 9e976ead
+  1 failed, 26 passed, the same words as in the folder run.
+- Its words: 85 of 140 checkpoints equal; checkpoint 86 of 140: recorded beforeHand at step 25903 (world
+  tick 25256) hash f827dbf6edc55f79, played beforeHand at step 25867 (world tick 25220) hash
+  4be439f03f952ace; the end differs. (And, as a consequence, step 29857: the file holds 1 view input and
+  the bar's rule gives none on this step.) READ, not measured: the hand comes 36 steps sooner, as hounds
+  of less health would make it; I did not trace which body's death moved it. UNKNOWN.
+- NOT turned, MEASURED in the same file: replays/la1-1-all-seed-0, la1-1-death-revive, la1-1-death,
+  la1-1-none-seed-0, and all ten judged rides (six of la1-1, four of la1-5-none).
+- By the lead's rule the ride is stored anew by the capture builder on the joined head of that round; I
+  changed no stored file and kept no value out of a hash.
+
+THE HEAD OF T54, by the lead's order of 5:49 PM: trial/t54 e962ba75c77e4f9792a787d091bdc48c9725fc5b,
+MEASURED alone, niced, 5:57:47-6:02:16 PM: tsc 0; my list 269 files, 6,190 passed, 1 failed, 1 skipped.
+The red: tests/sim/contract/world-bolt-path.test.ts ("no painter or scene reads the bolt's word off the
+type": received ['src/world/effects/shots.ts'], its l.89 the cast the test forbids); again alone the same.
+Mailed 6:03 PM; ruled 6:04 PM: the test stands, the line turns, the effects painter's.
+
+THROWN AWAY: a run of tests/capture begun 5:48:26 PM, stopped by me at 5:57 PM for the lead's order (no
+figure of it used). A run of players-ride with a 280 s limit of my shell, 6:18:29-6:23:09 PM, ended by
+the limit with nothing read; run again with 900 s (the figures above).
+
+NOT RUN on 9e976ead: the whole npm test (by the lead's rule); tests/sim/director whole and tests/sim/enemies
+whole at 1.00 (the folder alone at 1.00); the tools' tests; the pictures. Free disk 4.2 GB.
+
+NOT HELD / WAITS: the child's gait (Walk by l.21, Run for the hounds by l.77) and the hounds' Pack Flanker
+pursuit with Cut-in: births take the roster's gait (CHILD_WAITS, CONTRACT 3). The real loop does not hold
+the class in a test of its own (children-class rides the bed); the turned ride is the loop's only witness.
+
+PICKS: 85 PICK lines in src/sim/enemies/elites (+1: words.ts eliteChildClass).
+
 ## ELITES 48 for T54: ONE sha, ELITES 47 and BRIAR 1 with main d76bc4f5 (T53 as landed) merged in, measured again (Dec 6, 2026, 5:19 PM MT, clock read)
 
 THE CODE SHA 45c48b942c11eefb6794393768da8754a4b3b8f4 on agent/elites = the head 0609c961 (ELITES 47
