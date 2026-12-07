@@ -79,7 +79,11 @@ def pieces_of(here, marks, line):
         raise SystemExit(f"NOT PROVEN: {marks['take']} holds {len(boxes)} pieces, the marks name {len(marks['pieces'])}")
     out = {}
     pad = marks['piecePadPx']
-    for name, b in zip(marks['pieces'], boxes):
+    box_of = dict(zip(marks['pieces'], boxes))
+    for name in marks['pieces']:
+        # a state is cut from its own piece of the take, or from the one `from` names for it (at its own share)
+        src = marks.get('from', {}).get(name, name)
+        b = box_of[src]
         box = (max(0, b[0] - pad), max(0, b[1] - pad), min(take.width, b[2] + pad), min(take.height, b[3] + pad))
         piece = np.array(take.crop(box)).astype(np.float64) / 255
         solid = piece[..., 3] > SOLID
@@ -103,7 +107,7 @@ def pieces_of(here, marks, line):
         out[name] = dict(
             wing=over(edge, piece), shape=piece[..., 3].copy(),
             cast=ndimage.gaussian_filter(solid.astype(np.float64), c['softL'] * own) * c['share'],
-            root=(marks['root'][name][0] - box[0], marks['root'][name][1] - box[1]), own=own,
+            root=(marks['root'][src][0] - box[0], marks['root'][src][1] - box[1]), own=own, piece=src,
             box=[int(v) for v in box], paintBox=[int(xs.min() + box[0]), int(ys.min() + box[1]), int(xs.max() + 1 + box[0]), int(ys.max() + 1 + box[1])])
     if marks.get('mirror'):
         # BACK: each piece mirrored left to right, its root with it (the take's boxes are told of the take as it is)
@@ -149,14 +153,78 @@ def below_elbow(shape, polygon):
     return np.array(mask) > 0
 
 
-def cut(here, marks, horses, px, rig, line):
+def tone_of(rgb):
+    """The tone of a colour (0..1 a channel) as the cut compares it: Rec. 709 weights on the stored values."""
+    return 0.2126 * rgb[..., 0] + 0.7152 * rgb[..., 1] + 0.0722 * rgb[..., 2]
+
+
+def cloth_of(him, marks):
+    """The horse's cloth on a key (uint8 RGBA): (its red and gold as one mask, its gold alone), by `cloth` of the marks."""
+    c = marks['cloth']
+    a = him.astype(int)
+    r, g, b, solid = a[..., 0], a[..., 1], a[..., 2], a[..., 3] > 255 * SOLID
+    gold = solid & (r >= c['gold']['rMin']) & (g >= c['gold']['gMin']) & (b <= c['gold']['bMax']) & (r - b >= c['gold']['rOverB'])
+    red = solid & (r >= c['red']['rMin']) & (r - g >= c['red']['rOverG']) & (r - b >= c['red']['rOverB']) & (g <= c['red']['gMax'])
+    cloth = ndimage.binary_opening(ndimage.binary_closing(gold | red, iterations=c['closePx']), iterations=c['openPx'])
+    return cloth, gold & cloth
+
+
+def along_back(shape, anchor, px, st):
+    """For every pixel of a key, how far it stands from the withers toward the dock, in L."""
+    yy, xx = np.mgrid[0:shape[0], 0:shape[1]]
+    bx, by = st['dock'][0] - st['withers'][0], st['dock'][1] - st['withers'][1]
+    lx, ly = (xx + 0.5 - anchor[0]) / px - st['withers'][0], (yy + 0.5 - anchor[1]) / px - st['withers'][1]
+    return (lx * bx + ly * by) / math.hypot(bx, by)
+
+
+def star_of(him, anchor, px, st, marks):
+    """The star of the cloth behind the saddle on a key: the cloth's gold inside its rim."""
+    cloth, gold = cloth_of(him, marks)
+    inner = ndimage.binary_erosion(cloth, iterations=max(1, round(marks['star']['insideL'] * px)))
+    return gold & inner & (along_back(him.shape[:2], anchor, px, st) > marks['star']['alongL'])
+
+
+def floor_tone(him, anchor, px, st, marks):
+    """The darkest tone the horse wears under the hem of his cloth on the flank (0..1): on his own paint within
+    `underL` under the cloth behind the saddle, dark lines thinner than `lineL` wiped, the `share` lowest of it."""
+    f = marks['cast']['floor']
+    cloth, _ = cloth_of(him, marks)
+    solid = him[..., 3] > 255 * SOLID
+    tone = np.where(solid, tone_of(him[..., :3].astype(np.float64) / 255), 1.0)
+    wide = max(3, int(round(f['lineL'] * px)) | 1)
+    wiped = ndimage.grey_closing(tone, size=(wide, wide))
+    down = np.zeros_like(cloth)
+    for s in range(1, int(round(f['underL'] * px)) + 1):
+        down[s:] |= cloth[:-s]
+    along = along_back(him.shape[:2], anchor, px, st)
+    band = down & ~cloth & solid & (along > f['alongL'][0]) & (along < f['alongL'][1])
+    if band.sum() < 100:
+        raise SystemExit('NOT PROVEN: the band under the cloth\'s hem holds too little of the horse to tell its darkest tone')
+    return float(np.percentile(wiped[band], 100 * f['share'])), int(band.sum())
+
+
+def cut(here, marks, horses, px, rig, line, cap=True):
     """
+    `cap` False (wing-shade-look.py alone, a look): the shade as the look of c99875a6 laid it, not held at the horse's tone.
     `horses`: {key: (the key's picture, its anchor)}; `rig`: the rig's joins (`states`, `halt`, `rear`) in L from
     his place; `line`: the dark line's colour, its width and its share inside the contour, in L.
     Returns ({state: {key: (frame, flash, anchor)}}, the measures of each state and key, what was taken of the take).
     """
     P = pieces_of(here, marks, line)
     pad = marks['canvasPadPx']
+    # the cap of the shade: the darkest tone the horse wears under his cloth, told once on the key the marks name
+    fk = marks['cast']['floor']['key']
+    if fk in horses:
+        f_him, f_anchor = horses[fk]
+    else:
+        part = json.load(open(os.path.join(here, 'part.json')))
+        f = next(x for x in part['frames'] if x['name'] == f'horse-{fk}')
+        f_him, f_anchor = np.array(Image.open(os.path.join(here, f['file'])).convert('RGBA')), f['anchor']
+    floor, floor_px = floor_tone(f_him, f_anchor, px, rig['states'][fk], marks)
+    dark_rgb = np.array(line[0]) / 255
+    dark_tone = float(tone_of(dark_rgb))
+    if not floor > dark_tone:
+        raise SystemExit('NOT PROVEN: the horse\'s darkest tone under the cloth is not over the dark line\'s own: the shade has no room')
     frames, measures = {}, {}
     for state, p in P.items():
         frames[state], measures[state] = {}, {}
@@ -180,11 +248,22 @@ def cut(here, marks, horses, px, rig, line):
             under = turned(marks['cast']['underL'])
             cast = laid(p['cast'], 'F', (W, H), k, p['root'], (at[0] + under[0] * px, at[1] + under[1] * px), rot)
             horse = np.pad(him, ((pad, pad), (pad, pad), (0, 0))).astype(np.float64) / 255
-            # the shade lies on the horse's own paint alone
+            # the shade lies on the horse's own paint alone, and darkens it no further than the horse's own darkest
+            # tone under his cloth (`cast.floor`): where his paint is that dark already it gets none
+            h_tone = tone_of(horse[..., :3])
+            most = np.where(h_tone > floor, np.clip((h_tone - floor) / np.maximum(h_tone - dark_tone, 1e-9), 0, 1), 0)
+            if not cap:
+                most = np.ones_like(h_tone)
             shade = np.zeros((H, W, 4))
-            shade[..., :3] = np.array(line[0]) / 255
-            shade[..., 3] = cast * horse[..., 3]
+            shade[..., :3] = dark_rgb
+            # rounded DOWN to the stored step, so that the stored shade is never over the cap
+            shade[..., 3] = np.floor(np.minimum(cast, most) * horse[..., 3] * 255) / 255
             F = as8(over(wing, shade))
+            seen = (shade[..., 3] > 0) & ~(wing[..., 3] > 0) & (horse[..., 3] > SOLID)
+            under_tone = h_tone * (1 - shade[..., 3]) + dark_tone * shade[..., 3]
+            star = np.pad(star_of(him, anchor, px, st, marks), ((pad, pad), (pad, pad)))
+            _, gold = cloth_of(him, marks)
+            gold_tone = float(tone_of(him[..., :3].astype(np.float64) / 255)[gold].mean()) if gold.any() else 0.0
             # the wing's white shape where the horse's own is not whole
             fl = np.zeros_like(F)
             fl[..., :3] = 255
@@ -201,6 +280,10 @@ def cut(here, marks, horses, px, rig, line):
             on_head = int((head & painted).sum())
             gap = float(ndimage.distance_transform_edt(~head)[painted].min()) / px if painted.any() and head.any() else None
             wy, wx = np.nonzero(painted)
+            # the lower third of its paint (the rows of its own box on the key), inside its dark line
+            inside = solid & (ndimage.distance_transform_edt(solid) > line[2] * px + 1)
+            iy = np.nonzero(inside)[0]
+            lower = inside & (np.arange(H)[:, None] >= iy.min() + (iy.max() - iy.min()) * 2 / 3)
             # BACK: how far the middle of its paint stands from its root toward the dock, along the horse's own back
             back = (st['dock'][0] - st['withers'][0], st['dock'][1] - st['withers'][1])
             back_of_root = ((wx.mean() + 0.5 - at[0]) * back[0] + (wy.mean() + 0.5 - at[1]) * back[1]) / math.hypot(*back) / px
@@ -217,9 +300,14 @@ def cut(here, marks, horses, px, rig, line):
                 onTheHeadPx=on_head, headGapL=None if gap is None else round(gap, 3),
                 backOfRootL=round(float(back_of_root), 3), onTheForelegsPx=on_legs,
                 whiteShapePx=int((fl[..., 3] > 127).sum()),
+                shadeFloorTone=round(floor * 255, 2), shadeDarkestTone=round(float(under_tone[seen].min()) * 255, 2) if seen.any() else None,
+                shadeUnderTheFloorPx=int((seen & (under_tone < floor - 0.5 / 255) & (h_tone > floor)).sum()),
+                shadeAtTheCapPx=int((seen & (cast > most) & (h_tone > floor)).sum()),
+                lowerPaintTone=round(float(tone_of(wing[..., :3])[lower].mean()) * 255, 2), clothGoldTone=round(gold_tone * 255, 2),
+                starPx=int(star.sum()), starCoveredPx=int((star & painted).sum()),
             )
             frames[state][key] = (F[y0:y1, x0:x1], fl[y0:y1, x0:x1], [round(anchor[0] + pad - float(x0), 2), round(anchor[1] + pad - float(y0), 2)])
-    taken = {name: dict(box=p['box'], paintBox=p['paintBox'], takePxPerL=round(p['own'], 2), shareOfTheTake=marks['share'][name]) for name, p in P.items()}
+    taken = {name: dict(piece=p['piece'], box=p['box'], paintBox=p['paintBox'], takePxPerL=round(p['own'], 2), shareOfTheTake=marks['share'][name]) for name, p in P.items()}
     return frames, measures, taken
 
 

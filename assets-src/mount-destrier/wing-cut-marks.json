@@ -1,5 +1,5 @@
 {
- "note": "Marks of THE WING CUT (assets-src/mount-destrier/wingcut.py, called by assets-src/rider/build-rig.py): the near wing of the Holy line's stage 2 (Wings of Light) as one frame a state and a horse key. Ruled by the lead on the second look (wing-edge-look.py, 9aa0714d), Dec 7, 2026, 12:28 AM MT: the dark line and the shade cut into the wing's pictures; at the gallop the wing lies down the forearm, one mark from the withers (CHANGED by his ruling of Dec 7, 3:18 AM MT on the look of the forelegs, foreleg-look.py, a6aaa26d: BACK, gallop and halt alike: `mirror` turns each piece left to right about its root and the marks of `gait` lay it back along the flank; `forelegs.below` are the elbow lines of that look, in the key's own pixels, against which the cut measures that no paint of the wing lies on the forelegs); the far wing dropped at stage 2; the beat a quarter, a half, a quarter of the cue's length. Every value here is a PICK of the painter, taken over from that look (wing-marks.json, wing-edge-marks.json) and told by eye on the cut's own grid (STATED); the plan's own names (`edge_dark_rgb`, `edge_dark_L`, `edge_dark_inside_L`, the cue's length) are read by name and are not here.",
+ "note": "Marks of THE WING CUT (assets-src/mount-destrier/wingcut.py, called by assets-src/rider/build-rig.py): the near wing of the Holy line's stage 2 (Wings of Light) as one frame a state and a horse key. Ruled by the lead on the second look (wing-edge-look.py, 9aa0714d), Dec 7, 2026, 12:28 AM MT: the dark line and the shade cut into the wing's pictures; at the gallop the wing lies down the forearm, one mark from the withers (CHANGED by his ruling of Dec 7, 3:18 AM MT on the look of the forelegs, foreleg-look.py, a6aaa26d: BACK, gallop and halt alike: `mirror` turns each piece left to right about its root and the marks of `gait` lay it back along the flank; `forelegs.below` are the elbow lines of that look, in the key's own pixels, against which the cut measures that no paint of the wing lies on the forelegs); the far wing dropped at stage 2; the beat a quarter, a half, a quarter of the cue's length. Every value here is a PICK of the painter, taken over from that look (wing-marks.json, wing-edge-marks.json) and told by eye on the cut's own grid (STATED); the plan's own names (`edge_dark_rgb`, `edge_dark_L`, `edge_dark_inside_L`, the cue's length) are read by name and are not here. CHANGED by his ruling of Dec 7, 2026, 4:25 AM MT on the look of the folded wing told from a saddle cloth (wing-cloth-look.py, c99875a6): `CUT ALL THREE`: `from` names the piece of the take a state is cut from where it is not its own (the folded wing is the half-open piece, drawn smaller by `share` and turned by `turnDeg`, so that its lower edge is feather tips apart and not one hem); `form.share` is taken down (PALE: the wing ends in no gold hem); `cast` is darker, wider and further under the wing (LINE), and CAPPED by `cast.floor` (his rule: `no darker than the darkest tone the horse already wears on his flank under the cloth`): the tone is MEASURED by the cut on the key `floor.key`, on the horse's own paint within `floor.underL` under the hem of the cloth behind the saddle (`floor.alongL` along the back from the withers), dark lines thinner than `floor.lineL` wiped, the `floor.share` lowest of it; `cloth` is how the cut tells the cloth's red and gold on a key (colour bounds, PICKS by eye) and `star` how it tells the star of the cloth behind the saddle (gold, `star.insideL` inside the cloth's rim, `star.alongL` along the back), so that the cut counts how much of the star each wing covers.",
  "take": "original/t1_wing.png",
  "mirror": true,
  "takePxPerL": 950,
@@ -8,6 +8,9 @@
   "opening",
   "spread"
  ],
+ "from": {
+  "folded": "opening"
+ },
  "root": {
   "folded": [
    66,
@@ -23,19 +26,19 @@
   ]
  },
  "share": {
-  "folded": 1,
+  "folded": 0.8,
   "opening": 1,
   "spread": 0.85
  },
  "turnDeg": {
-  "folded": 0,
+  "folded": 4,
   "opening": -4,
   "spread": -7
  },
  "piecePadPx": 16,
  "glowCutPx": 1.5,
  "form": {
-  "share": 0.55,
+  "share": 0.18,
   "curve": 1.4,
   "rgb": [
    0.62,
@@ -45,11 +48,21 @@
  },
  "cast": {
   "underL": [
-   0.01,
-   0.035
+   0.02,
+   0.05
   ],
-  "share": 0.45,
-  "softL": 0.012
+  "share": 0.9,
+  "softL": 0.02,
+  "floor": {
+   "key": "halt-1",
+   "underL": 0.05,
+   "alongL": [
+    0.1,
+    0.5
+   ],
+   "lineL": 0.02,
+   "share": 0.05
+  }
  },
  "gait": {
   "halt": {
@@ -300,7 +313,7 @@
   ],
   "closeBoxL": [
    -0.85,
-   -1.22,
+   -1.06,
    0.55,
    0.12
   ],
@@ -374,5 +387,25 @@
     "back"
    ]
   ]
+ },
+ "cloth": {
+  "gold": {
+   "rMin": 150,
+   "gMin": 100,
+   "bMax": 215,
+   "rOverB": 40
+  },
+  "red": {
+   "rMin": 105,
+   "rOverG": 55,
+   "rOverB": 55,
+   "gMax": 140
+  },
+  "closePx": 3,
+  "openPx": 2
+ },
+ "star": {
+  "insideL": 0.045,
+  "alongL": 0.2
  }
 }

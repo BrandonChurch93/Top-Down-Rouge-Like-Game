@@ -21,7 +21,7 @@
  ],
  "overAtTick": 42,
  "reachL": 1.5,
- "madeFromTheCut": "d82e69caf55b80d3745a09489c7c2a3fb8cbc9920b492db0fddbf771db9f5c4f",
+ "madeFromTheCut": "e851ee70507d9415bba0201d234675c825cb578928861b757fa86d37cfe89fc3",
  "windows": {
   "wide": {
    "name": "wide screen",
@@ -58,290 +58,290 @@
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 771,
+        "pixelsChanged": 944,
         "boxFromHisPlaceL": [
-         -0.344,
-         -0.653,
-         0.031,
+         -0.391,
+         -0.644,
+         0.041,
          -0.316
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1329,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.653,
+         0.059,
+         -0.213
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 1526,
+        "boxFromHisPlaceL": [
+         -0.531,
+         -0.644,
+         0.059,
+         -0.175
+        ]
+       }
+      },
+      "gallop-2": {
+       "folded": {
+        "pixelsChanged": 946,
+        "boxFromHisPlaceL": [
+         -0.391,
+         -0.644,
+         0.05,
+         -0.316
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1298,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.644,
+         0.059,
+         -0.213
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 1531,
+        "boxFromHisPlaceL": [
+         -0.531,
+         -0.644,
+         0.059,
+         -0.156
+        ]
+       }
+      },
+      "gallop-3": {
+       "folded": {
+        "pixelsChanged": 914,
+        "boxFromHisPlaceL": [
+         -0.391,
+         -0.55,
+         0.041,
+         -0.222
         ]
        },
        "opening": {
         "pixelsChanged": 1221,
         "boxFromHisPlaceL": [
          -0.447,
-         -0.653,
-         0.031,
-         -0.241
-        ]
-       },
-       "spread": {
-        "pixelsChanged": 1434,
-        "boxFromHisPlaceL": [
-         -0.531,
-         -0.644,
-         0.031,
-         -0.194
-        ]
-       }
-      },
-      "gallop-2": {
-       "folded": {
-        "pixelsChanged": 758,
-        "boxFromHisPlaceL": [
-         -0.344,
-         -0.653,
-         0.031,
-         -0.316
-        ]
-       },
-       "opening": {
-        "pixelsChanged": 1205,
-        "boxFromHisPlaceL": [
-         -0.447,
-         -0.653,
-         0.031,
-         -0.241
-        ]
-       },
-       "spread": {
-        "pixelsChanged": 1463,
-        "boxFromHisPlaceL": [
-         -0.531,
-         -0.653,
-         0.031,
-         -0.194
-        ]
-       }
-      },
-      "gallop-3": {
-       "folded": {
-        "pixelsChanged": 738,
-        "boxFromHisPlaceL": [
-         -0.344,
          -0.55,
-         0.031,
-         -0.222
-        ]
-       },
-       "opening": {
-        "pixelsChanged": 1155,
-        "boxFromHisPlaceL": [
-         -0.447,
-         -0.55,
-         0.031,
+         0.05,
          -0.175
         ]
        },
        "spread": {
-        "pixelsChanged": 1395,
+        "pixelsChanged": 1467,
         "boxFromHisPlaceL": [
          -0.531,
-         -0.55,
-         0.031,
+         -0.541,
+         0.059,
          -0.128
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 714,
+        "pixelsChanged": 887,
         "boxFromHisPlaceL": [
-         -0.344,
-         -0.606,
-         0.031,
-         -0.278
+         -0.391,
+         -0.597,
+         0.041,
+         -0.297
         ]
        },
        "opening": {
-        "pixelsChanged": 1134,
+        "pixelsChanged": 1194,
         "boxFromHisPlaceL": [
          -0.447,
          -0.597,
-         0.031,
+         0.05,
          -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 1374,
+        "pixelsChanged": 1432,
         "boxFromHisPlaceL": [
          -0.531,
          -0.597,
-         0.031,
+         0.059,
          -0.184
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 722,
+        "pixelsChanged": 887,
         "boxFromHisPlaceL": [
-         -0.344,
+         -0.391,
          -0.625,
-         0.031,
-         -0.306
+         0.041,
+         -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1153,
+        "pixelsChanged": 1247,
         "boxFromHisPlaceL": [
          -0.447,
          -0.634,
-         0.031,
-         -0.25
+         0.059,
+         -0.231
         ]
        },
        "spread": {
-        "pixelsChanged": 1425,
+        "pixelsChanged": 1524,
         "boxFromHisPlaceL": [
          -0.531,
          -0.625,
-         0.031,
-         -0.184
+         0.059,
+         -0.156
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 763,
+        "pixelsChanged": 940,
         "boxFromHisPlaceL": [
-         -0.344,
-         -0.653,
-         0.031,
-         -0.316
+         -0.391,
+         -0.644,
+         0.041,
+         -0.325
         ]
        },
        "opening": {
-        "pixelsChanged": 1207,
+        "pixelsChanged": 1337,
         "boxFromHisPlaceL": [
          -0.447,
          -0.653,
-         0.031,
-         -0.241
+         0.059,
+         -0.213
         ]
        },
        "spread": {
-        "pixelsChanged": 1453,
+        "pixelsChanged": 1551,
         "boxFromHisPlaceL": [
          -0.531,
          -0.644,
-         0.031,
-         -0.194
+         0.059,
+         -0.175
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 682,
+        "pixelsChanged": 817,
         "boxFromHisPlaceL": [
-         -0.278,
-         -0.663,
-         0.078,
+         -0.325,
+         -0.672,
+         0.097,
          -0.325
         ]
        },
        "opening": {
-        "pixelsChanged": 1083,
+        "pixelsChanged": 1178,
         "boxFromHisPlaceL": [
          -0.381,
          -0.663,
-         0.088,
-         -0.25
+         0.106,
+         -0.222
         ]
        },
        "spread": {
-        "pixelsChanged": 1384,
+        "pixelsChanged": 1501,
         "boxFromHisPlaceL": [
          -0.466,
          -0.653,
-         0.078,
-         -0.194
+         0.106,
+         -0.166
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 710,
+        "pixelsChanged": 846,
         "boxFromHisPlaceL": [
-         -0.306,
+         -0.353,
          -0.606,
-         0.05,
+         0.069,
          -0.269
         ]
        },
        "opening": {
-        "pixelsChanged": 1134,
+        "pixelsChanged": 1203,
         "boxFromHisPlaceL": [
          -0.409,
          -0.606,
-         0.059,
-         -0.194
+         0.078,
+         -0.156
         ]
        },
        "spread": {
-        "pixelsChanged": 1434,
+        "pixelsChanged": 1535,
         "boxFromHisPlaceL": [
          -0.494,
          -0.588,
-         0.05,
-         -0.138
+         0.078,
+         -0.109
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 748,
+       "pixelsChanged": 928,
        "boxFromHisPlaceL": [
-        -0.034,
+        -0.044,
         -0.644,
-        0.341,
-        -0.316
+        0.388,
+        -0.325
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1193,
+       "pixelsChanged": 1333,
        "boxFromHisPlaceL": [
-        -0.034,
+        -0.062,
         -0.644,
         0.444,
-        -0.241
+        -0.213
        ]
       },
       "looking left, gallop, spread": {
-       "pixelsChanged": 1440,
+       "pixelsChanged": 1544,
        "boxFromHisPlaceL": [
-        -0.034,
+        -0.062,
         -0.644,
         0.528,
-        -0.194
+        -0.175
        ]
       },
       "looking left, halt, folded": {
-       "pixelsChanged": 708,
+       "pixelsChanged": 857,
        "boxFromHisPlaceL": [
-        -0.053,
+        -0.072,
         -0.606,
-        0.303,
+        0.359,
         -0.269
        ]
       },
       "looking left, halt, opening": {
-       "pixelsChanged": 1136,
+       "pixelsChanged": 1209,
        "boxFromHisPlaceL": [
-        -0.053,
+        -0.081,
         -0.606,
         0.406,
-        -0.194
+        -0.156
        ]
       },
       "looking left, halt, spread": {
-       "pixelsChanged": 1443,
+       "pixelsChanged": 1535,
        "boxFromHisPlaceL": [
-        -0.053,
-        -0.597,
+        -0.081,
+        -0.588,
         0.491,
-        -0.138
+        -0.109
        ]
       },
       "flash, folded": {
@@ -349,48 +349,48 @@
        "insideTheWhiteShape": true
       },
       "flash, spread": {
-       "pixelsChanged": 251,
+       "pixelsChanged": 247,
        "boxFromHisPlaceL": [
         -0.531,
         -0.391,
-        -0.091,
-        -0.203
+        -0.072,
+        -0.184
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 762,
+       "pixelsChanged": 942,
        "boxFromHisPlaceL": [
-        -0.212,
-        -0.653,
-        0.163,
-        -0.316
+        -0.259,
+        -0.644,
+        0.172,
+        -0.325
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 1601,
+       "pixelsChanged": 1704,
        "boxFromHisPlaceL": [
         -0.466,
         -0.644,
-        0.163,
+        0.191,
         -0.175
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 901,
+       "pixelsChanged": 1114,
        "boxFromHisPlaceL": [
-        -0.222,
-        -0.644,
-        0.116,
-        -0.25
+        -0.278,
+        -0.634,
+        0.144,
+        -0.259
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 778,
+       "pixelsChanged": 994,
        "boxFromHisPlaceL": [
-        -0.1,
+        -0.137,
         -0.944,
-        0.134,
-        -0.484
+        0.163,
+        -0.475
        ]
       }
      },
@@ -408,346 +408,346 @@
      ],
      "haltStepL": [
       -0.028,
-      0.057
+      0.066
      ]
     },
     "the darkest": {
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 768,
+        "pixelsChanged": 937,
         "boxFromHisPlaceL": [
-         -0.344,
+         -0.391,
          -0.644,
-         0.031,
+         0.041,
          -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1226,
+        "pixelsChanged": 1327,
         "boxFromHisPlaceL": [
          -0.447,
          -0.653,
-         0.031,
-         -0.241
+         0.059,
+         -0.213
         ]
        },
        "spread": {
-        "pixelsChanged": 1434,
+        "pixelsChanged": 1523,
         "boxFromHisPlaceL": [
          -0.531,
          -0.644,
-         0.031,
-         -0.184
+         0.059,
+         -0.166
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 754,
+        "pixelsChanged": 938,
         "boxFromHisPlaceL": [
-         -0.344,
-         -0.644,
-         0.031,
+         -0.391,
+         -0.634,
+         0.05,
          -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1201,
+        "pixelsChanged": 1287,
         "boxFromHisPlaceL": [
          -0.447,
          -0.644,
-         0.031,
-         -0.241
+         0.059,
+         -0.213
         ]
        },
        "spread": {
-        "pixelsChanged": 1440,
+        "pixelsChanged": 1530,
         "boxFromHisPlaceL": [
          -0.531,
          -0.644,
-         0.031,
-         -0.184
+         0.059,
+         -0.156
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 723,
+        "pixelsChanged": 892,
         "boxFromHisPlaceL": [
-         -0.344,
+         -0.391,
          -0.541,
-         0.031,
+         0.041,
          -0.222
         ]
        },
        "opening": {
-        "pixelsChanged": 1146,
+        "pixelsChanged": 1214,
         "boxFromHisPlaceL": [
          -0.447,
          -0.55,
-         0.031,
+         0.05,
          -0.175
         ]
        },
        "spread": {
-        "pixelsChanged": 1377,
+        "pixelsChanged": 1457,
         "boxFromHisPlaceL": [
          -0.531,
          -0.531,
-         0.031,
-         -0.128
+         0.059,
+         -0.119
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 717,
+        "pixelsChanged": 901,
         "boxFromHisPlaceL": [
-         -0.344,
+         -0.391,
          -0.597,
-         0.031,
-         -0.278
+         0.041,
+         -0.288
         ]
        },
        "opening": {
-        "pixelsChanged": 1132,
+        "pixelsChanged": 1195,
         "boxFromHisPlaceL": [
          -0.447,
          -0.597,
-         0.031,
+         0.05,
          -0.231
         ]
        },
        "spread": {
-        "pixelsChanged": 1363,
+        "pixelsChanged": 1432,
         "boxFromHisPlaceL": [
          -0.531,
          -0.588,
-         0.031,
+         0.059,
          -0.184
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 720,
+        "pixelsChanged": 898,
         "boxFromHisPlaceL": [
-         -0.344,
-         -0.634,
-         0.031,
-         -0.306
+         -0.391,
+         -0.625,
+         0.041,
+         -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1145,
+        "pixelsChanged": 1240,
         "boxFromHisPlaceL": [
          -0.447,
          -0.634,
-         0.031,
-         -0.25
+         0.059,
+         -0.231
         ]
        },
        "spread": {
-        "pixelsChanged": 1410,
+        "pixelsChanged": 1510,
         "boxFromHisPlaceL": [
          -0.531,
          -0.616,
-         0.031,
-         -0.175
+         0.059,
+         -0.156
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 757,
+        "pixelsChanged": 928,
         "boxFromHisPlaceL": [
-         -0.344,
-         -0.634,
-         0.031,
+         -0.391,
+         -0.644,
+         0.041,
          -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1201,
+        "pixelsChanged": 1332,
         "boxFromHisPlaceL": [
          -0.447,
          -0.644,
-         0.031,
-         -0.241
+         0.059,
+         -0.213
         ]
        },
        "spread": {
-        "pixelsChanged": 1431,
+        "pixelsChanged": 1527,
         "boxFromHisPlaceL": [
          -0.531,
          -0.634,
-         0.031,
-         -0.184
+         0.059,
+         -0.175
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 675,
+        "pixelsChanged": 823,
         "boxFromHisPlaceL": [
-         -0.278,
-         -0.663,
-         0.078,
+         -0.325,
+         -0.672,
+         0.097,
          -0.325
         ]
        },
        "opening": {
-        "pixelsChanged": 1068,
+        "pixelsChanged": 1176,
         "boxFromHisPlaceL": [
          -0.381,
          -0.672,
-         0.088,
-         -0.25
+         0.106,
+         -0.222
         ]
        },
        "spread": {
-        "pixelsChanged": 1377,
+        "pixelsChanged": 1502,
         "boxFromHisPlaceL": [
          -0.466,
          -0.653,
-         0.078,
-         -0.194
+         0.106,
+         -0.156
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 700,
+        "pixelsChanged": 828,
         "boxFromHisPlaceL": [
-         -0.306,
+         -0.353,
          -0.606,
-         0.05,
-         -0.259
+         0.069,
+         -0.269
         ]
        },
        "opening": {
-        "pixelsChanged": 1126,
+        "pixelsChanged": 1195,
         "boxFromHisPlaceL": [
          -0.409,
          -0.606,
-         0.059,
-         -0.184
+         0.078,
+         -0.156
         ]
        },
        "spread": {
-        "pixelsChanged": 1430,
+        "pixelsChanged": 1533,
         "boxFromHisPlaceL": [
          -0.494,
-         -0.588,
-         0.05,
-         -0.128
+         -0.597,
+         0.078,
+         -0.1
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 755,
+       "pixelsChanged": 922,
        "boxFromHisPlaceL": [
-        -0.034,
+        -0.044,
         -0.644,
-        0.341,
+        0.388,
         -0.316
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1192,
+       "pixelsChanged": 1329,
        "boxFromHisPlaceL": [
-        -0.034,
+        -0.062,
         -0.644,
         0.444,
-        -0.241
+        -0.213
        ]
       },
       "looking left, gallop, spread": {
-       "pixelsChanged": 1423,
+       "pixelsChanged": 1514,
        "boxFromHisPlaceL": [
-        -0.034,
+        -0.062,
         -0.644,
         0.528,
-        -0.184
+        -0.175
        ]
       },
       "looking left, halt, folded": {
-       "pixelsChanged": 710,
+       "pixelsChanged": 845,
        "boxFromHisPlaceL": [
-        -0.053,
+        -0.072,
         -0.606,
-        0.303,
-        -0.259
+        0.359,
+        -0.269
        ]
       },
       "looking left, halt, opening": {
-       "pixelsChanged": 1132,
+       "pixelsChanged": 1202,
        "boxFromHisPlaceL": [
-        -0.053,
+        -0.081,
         -0.606,
         0.406,
-        -0.184
+        -0.156
        ]
       },
       "looking left, halt, spread": {
-       "pixelsChanged": 1441,
+       "pixelsChanged": 1527,
        "boxFromHisPlaceL": [
-        -0.053,
-        -0.588,
+        -0.081,
+        -0.578,
         0.491,
-        -0.128
+        -0.1
        ]
       },
       "flash, folded": {
-       "pixelsChanged": 0,
+       "pixelsChanged": 2,
        "insideTheWhiteShape": true
       },
       "flash, spread": {
-       "pixelsChanged": 239,
+       "pixelsChanged": 226,
        "boxFromHisPlaceL": [
         -0.531,
-        -0.381,
-        -0.062,
-        -0.194
+        -0.4,
+        -0.091,
+        -0.184
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 762,
+       "pixelsChanged": 930,
        "boxFromHisPlaceL": [
-        -0.212,
+        -0.259,
         -0.644,
-        0.163,
+        0.172,
         -0.316
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 1604,
+       "pixelsChanged": 1705,
        "boxFromHisPlaceL": [
         -0.466,
         -0.644,
-        0.163,
+        0.191,
         -0.166
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 892,
+       "pixelsChanged": 1120,
        "boxFromHisPlaceL": [
-        -0.222,
+        -0.269,
         -0.634,
-        0.116,
+        0.144,
         -0.25
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 769,
+       "pixelsChanged": 986,
        "boxFromHisPlaceL": [
-        -0.091,
+        -0.137,
         -0.934,
-        0.134,
-        -0.484
+        0.163,
+        -0.475
        ]
       }
      },
@@ -765,7 +765,7 @@
      ],
      "haltStepL": [
       -0.028,
-      0.057
+      0.066
      ]
     }
    }
@@ -805,339 +805,339 @@
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 1158,
+        "pixelsChanged": 1440,
         "boxFromHisPlaceL": [
-         -0.339,
-         -0.646,
-         0.027,
+         -0.392,
+         -0.639,
+         0.042,
          -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1859,
+        "pixelsChanged": 2034,
         "boxFromHisPlaceL": [
          -0.445,
          -0.646,
-         0.034,
-         -0.235
+         0.057,
+         -0.205
         ]
        },
        "spread": {
-        "pixelsChanged": 2203,
+        "pixelsChanged": 2324,
         "boxFromHisPlaceL": [
          -0.529,
          -0.639,
-         0.027,
-         -0.19
+         0.057,
+         -0.167
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 1140,
+        "pixelsChanged": 1431,
         "boxFromHisPlaceL": [
-         -0.339,
-         -0.646,
-         0.027,
+         -0.392,
+         -0.639,
+         0.042,
          -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1851,
+        "pixelsChanged": 1980,
         "boxFromHisPlaceL": [
          -0.445,
          -0.639,
-         0.034,
-         -0.235
+         0.057,
+         -0.205
         ]
        },
        "spread": {
-        "pixelsChanged": 2222,
+        "pixelsChanged": 2336,
         "boxFromHisPlaceL": [
          -0.529,
          -0.639,
-         0.027,
-         -0.19
+         0.057,
+         -0.152
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 1124,
+        "pixelsChanged": 1374,
         "boxFromHisPlaceL": [
-         -0.346,
-         -0.547,
-         0.034,
-         -0.212
+         -0.384,
+         -0.54,
+         0.042,
+         -0.22
         ]
        },
        "opening": {
-        "pixelsChanged": 1757,
+        "pixelsChanged": 1858,
         "boxFromHisPlaceL": [
          -0.445,
          -0.555,
-         0.034,
+         0.049,
          -0.174
         ]
        },
        "spread": {
-        "pixelsChanged": 2144,
+        "pixelsChanged": 2247,
         "boxFromHisPlaceL": [
          -0.529,
          -0.532,
-         0.034,
+         0.057,
          -0.121
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 1080,
+        "pixelsChanged": 1359,
         "boxFromHisPlaceL": [
-         -0.339,
-         -0.601,
-         0.027,
-         -0.273
+         -0.392,
+         -0.593,
+         0.042,
+         -0.289
         ]
        },
        "opening": {
-        "pixelsChanged": 1741,
+        "pixelsChanged": 1843,
         "boxFromHisPlaceL": [
          -0.445,
-         -0.593,
-         0.034,
+         -0.608,
+         0.049,
          -0.228
         ]
        },
        "spread": {
-        "pixelsChanged": 2066,
+        "pixelsChanged": 2164,
         "boxFromHisPlaceL": [
          -0.529,
-         -0.585,
-         0.034,
+         -0.593,
+         0.057,
          -0.182
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 1094,
+        "pixelsChanged": 1350,
         "boxFromHisPlaceL": [
-         -0.339,
-         -0.631,
-         0.027,
-         -0.304
+         -0.392,
+         -0.623,
+         0.042,
+         -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1756,
+        "pixelsChanged": 1884,
         "boxFromHisPlaceL": [
          -0.445,
          -0.631,
-         0.034,
-         -0.251
+         0.057,
+         -0.228
         ]
        },
        "spread": {
-        "pixelsChanged": 2152,
+        "pixelsChanged": 2294,
         "boxFromHisPlaceL": [
          -0.529,
          -0.623,
-         0.027,
-         -0.174
+         0.057,
+         -0.152
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 1149,
+        "pixelsChanged": 1421,
         "boxFromHisPlaceL": [
-         -0.339,
-         -0.646,
-         0.034,
+         -0.392,
+         -0.639,
+         0.042,
          -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1841,
+        "pixelsChanged": 2038,
         "boxFromHisPlaceL": [
          -0.445,
          -0.646,
-         0.034,
-         -0.235
+         0.057,
+         -0.205
         ]
        },
        "spread": {
-        "pixelsChanged": 2198,
+        "pixelsChanged": 2356,
         "boxFromHisPlaceL": [
          -0.529,
          -0.639,
-         0.034,
-         -0.19
+         0.057,
+         -0.167
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 1052,
+        "pixelsChanged": 1267,
         "boxFromHisPlaceL": [
-         -0.278,
-         -0.669,
-         0.08,
-         -0.319
+         -0.323,
+         -0.662,
+         0.095,
+         -0.327
         ]
        },
        "opening": {
-        "pixelsChanged": 1632,
+        "pixelsChanged": 1772,
         "boxFromHisPlaceL": [
          -0.377,
          -0.662,
-         0.08,
-         -0.243
+         0.11,
+         -0.22
         ]
        },
        "spread": {
-        "pixelsChanged": 2101,
+        "pixelsChanged": 2275,
         "boxFromHisPlaceL": [
          -0.46,
          -0.646,
-         0.08,
-         -0.19
+         0.11,
+         -0.159
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 1071,
+        "pixelsChanged": 1264,
         "boxFromHisPlaceL": [
-         -0.308,
+         -0.354,
          -0.601,
-         0.049,
-         -0.258
+         0.065,
+         -0.266
         ]
        },
        "opening": {
-        "pixelsChanged": 1724,
+        "pixelsChanged": 1835,
         "boxFromHisPlaceL": [
          -0.407,
          -0.601,
-         0.057,
-         -0.182
+         0.08,
+         -0.152
         ]
        },
        "spread": {
-        "pixelsChanged": 2172,
+        "pixelsChanged": 2321,
         "boxFromHisPlaceL": [
          -0.491,
          -0.578,
-         0.049,
-         -0.129
+         0.08,
+         -0.106
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 1114,
+       "pixelsChanged": 1426,
        "boxFromHisPlaceL": [
-        -0.034,
+        -0.049,
         -0.639,
-        0.339,
+        0.384,
         -0.311
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1825,
+       "pixelsChanged": 2036,
        "boxFromHisPlaceL": [
-        -0.034,
-        -0.646,
-        0.445,
-        -0.235
-       ]
-      },
-      "looking left, gallop, spread": {
-       "pixelsChanged": 2180,
-       "boxFromHisPlaceL": [
-        -0.034,
+        -0.057,
         -0.639,
-        0.529,
-        -0.19
-       ]
-      },
-      "looking left, halt, folded": {
-       "pixelsChanged": 1094,
-       "boxFromHisPlaceL": [
-        -0.057,
-        -0.601,
-        0.301,
-        -0.258
-       ]
-      },
-      "looking left, halt, opening": {
-       "pixelsChanged": 1728,
-       "boxFromHisPlaceL": [
-        -0.057,
-        -0.601,
-        0.407,
-        -0.182
-       ]
-      },
-      "looking left, halt, spread": {
-       "pixelsChanged": 2202,
-       "boxFromHisPlaceL": [
-        -0.057,
-        -0.585,
-        0.491,
-        -0.129
-       ]
-      },
-      "flash, folded": {
-       "pixelsChanged": 2,
-       "insideTheWhiteShape": true
-      },
-      "flash, spread": {
-       "pixelsChanged": 366,
-       "boxFromHisPlaceL": [
-        -0.529,
-        -0.388,
-        -0.088,
+        0.445,
         -0.205
        ]
       },
-      "hurt, folded": {
-       "pixelsChanged": 1146,
+      "looking left, gallop, spread": {
+       "pixelsChanged": 2340,
        "boxFromHisPlaceL": [
-        -0.209,
+        -0.057,
         -0.639,
-        0.164,
+        0.529,
+        -0.167
+       ]
+      },
+      "looking left, halt, folded": {
+       "pixelsChanged": 1288,
+       "boxFromHisPlaceL": [
+        -0.072,
+        -0.601,
+        0.354,
+        -0.266
+       ]
+      },
+      "looking left, halt, opening": {
+       "pixelsChanged": 1844,
+       "boxFromHisPlaceL": [
+        -0.08,
+        -0.601,
+        0.407,
+        -0.152
+       ]
+      },
+      "looking left, halt, spread": {
+       "pixelsChanged": 2356,
+       "boxFromHisPlaceL": [
+        -0.08,
+        -0.578,
+        0.491,
+        -0.106
+       ]
+      },
+      "flash, folded": {
+       "pixelsChanged": 0,
+       "insideTheWhiteShape": true
+      },
+      "flash, spread": {
+       "pixelsChanged": 360,
+       "boxFromHisPlaceL": [
+        -0.529,
+        -0.388,
+        -0.057,
+        -0.19
+       ]
+      },
+      "hurt, folded": {
+       "pixelsChanged": 1416,
+       "boxFromHisPlaceL": [
+        -0.263,
+        -0.639,
+        0.171,
         -0.311
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 2436,
+       "pixelsChanged": 2594,
        "boxFromHisPlaceL": [
         -0.46,
         -0.639,
-        0.164,
+        0.186,
         -0.167
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 1353,
+       "pixelsChanged": 1703,
        "boxFromHisPlaceL": [
-        -0.217,
+        -0.278,
         -0.631,
-        0.118,
-        -0.243
+        0.141,
+        -0.251
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 1164,
+       "pixelsChanged": 1499,
        "boxFromHisPlaceL": [
-        -0.08,
+        -0.141,
         -0.936,
-        0.141,
-        -0.479
+        0.164,
+        -0.471
        ]
       }
      },
@@ -1154,347 +1154,347 @@
       }
      ],
      "haltStepL": [
-      -0.03,
-      0.068
+      -0.031,
+      0.061
      ]
     },
     "the darkest": {
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 1167,
+        "pixelsChanged": 1451,
         "boxFromHisPlaceL": [
-         -0.339,
+         -0.392,
          -0.646,
-         0.027,
+         0.042,
          -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1840,
+        "pixelsChanged": 1998,
         "boxFromHisPlaceL": [
          -0.445,
          -0.654,
-         0.034,
-         -0.243
+         0.057,
+         -0.212
         ]
        },
        "spread": {
-        "pixelsChanged": 2179,
+        "pixelsChanged": 2281,
         "boxFromHisPlaceL": [
          -0.529,
-         -0.639,
-         0.027,
-         -0.19
+         -0.646,
+         0.057,
+         -0.174
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 1154,
+        "pixelsChanged": 1410,
         "boxFromHisPlaceL": [
-         -0.339,
+         -0.384,
          -0.639,
-         0.034,
+         0.042,
          -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1821,
+        "pixelsChanged": 1959,
         "boxFromHisPlaceL": [
          -0.445,
          -0.639,
-         0.034,
-         -0.243
+         0.057,
+         -0.212
         ]
        },
        "spread": {
-        "pixelsChanged": 2215,
+        "pixelsChanged": 2292,
         "boxFromHisPlaceL": [
          -0.529,
          -0.639,
-         0.034,
-         -0.19
+         0.057,
+         -0.159
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 1104,
+        "pixelsChanged": 1375,
         "boxFromHisPlaceL": [
-         -0.339,
-         -0.555,
-         0.034,
+         -0.384,
+         -0.547,
+         0.042,
          -0.22
         ]
        },
        "opening": {
-        "pixelsChanged": 1742,
+        "pixelsChanged": 1849,
         "boxFromHisPlaceL": [
          -0.445,
          -0.555,
-         0.034,
+         0.049,
          -0.174
         ]
        },
        "spread": {
-        "pixelsChanged": 2079,
+        "pixelsChanged": 2187,
         "boxFromHisPlaceL": [
          -0.529,
-         -0.532,
-         0.034,
-         -0.129
+         -0.54,
+         0.057,
+         -0.121
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 1088,
+        "pixelsChanged": 1364,
         "boxFromHisPlaceL": [
-         -0.339,
-         -0.593,
-         0.027,
-         -0.273
+         -0.392,
+         -0.601,
+         0.042,
+         -0.289
         ]
        },
        "opening": {
-        "pixelsChanged": 1724,
+        "pixelsChanged": 1822,
         "boxFromHisPlaceL": [
          -0.445,
          -0.601,
-         0.034,
+         0.057,
          -0.235
         ]
        },
        "spread": {
-        "pixelsChanged": 2088,
+        "pixelsChanged": 2189,
         "boxFromHisPlaceL": [
          -0.529,
-         -0.585,
-         0.034,
+         -0.593,
+         0.057,
          -0.182
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 1088,
+        "pixelsChanged": 1379,
         "boxFromHisPlaceL": [
-         -0.339,
-         -0.631,
-         0.027,
-         -0.311
+         -0.392,
+         -0.623,
+         0.042,
+         -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1755,
+        "pixelsChanged": 1874,
         "boxFromHisPlaceL": [
          -0.445,
          -0.639,
-         0.034,
-         -0.251
+         0.057,
+         -0.235
         ]
        },
        "spread": {
-        "pixelsChanged": 2142,
+        "pixelsChanged": 2304,
         "boxFromHisPlaceL": [
          -0.529,
-         -0.623,
-         0.027,
-         -0.182
+         -0.631,
+         0.057,
+         -0.159
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 1152,
+        "pixelsChanged": 1431,
         "boxFromHisPlaceL": [
-         -0.339,
+         -0.392,
          -0.646,
-         0.034,
+         0.042,
          -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1826,
+        "pixelsChanged": 2004,
         "boxFromHisPlaceL": [
          -0.445,
          -0.646,
-         0.034,
-         -0.243
+         0.057,
+         -0.212
         ]
        },
        "spread": {
-        "pixelsChanged": 2171,
+        "pixelsChanged": 2303,
         "boxFromHisPlaceL": [
          -0.529,
          -0.646,
-         0.034,
-         -0.19
+         0.057,
+         -0.174
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 1058,
+        "pixelsChanged": 1273,
         "boxFromHisPlaceL": [
-         -0.278,
-         -0.662,
-         0.08,
+         -0.323,
+         -0.669,
+         0.103,
          -0.327
         ]
        },
        "opening": {
-        "pixelsChanged": 1649,
+        "pixelsChanged": 1813,
         "boxFromHisPlaceL": [
          -0.377,
          -0.684,
-         0.088,
-         -0.251
+         0.11,
+         -0.22
         ]
        },
        "spread": {
-        "pixelsChanged": 2096,
+        "pixelsChanged": 2309,
         "boxFromHisPlaceL": [
          -0.46,
          -0.654,
-         0.08,
-         -0.197
+         0.11,
+         -0.159
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 1064,
+        "pixelsChanged": 1292,
         "boxFromHisPlaceL": [
-         -0.308,
+         -0.354,
          -0.608,
-         0.049,
+         0.065,
          -0.266
         ]
        },
        "opening": {
-        "pixelsChanged": 1716,
+        "pixelsChanged": 1815,
         "boxFromHisPlaceL": [
          -0.407,
          -0.608,
-         0.057,
-         -0.19
+         0.08,
+         -0.159
         ]
        },
        "spread": {
-        "pixelsChanged": 2169,
+        "pixelsChanged": 2286,
         "boxFromHisPlaceL": [
          -0.491,
-         -0.601,
-         0.049,
-         -0.136
+         -0.585,
+         0.08,
+         -0.106
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 1150,
+       "pixelsChanged": 1429,
        "boxFromHisPlaceL": [
-        -0.034,
+        -0.049,
         -0.646,
-        0.339,
+        0.384,
         -0.319
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1796,
+       "pixelsChanged": 1983,
        "boxFromHisPlaceL": [
-        -0.034,
+        -0.057,
         -0.646,
         0.445,
-        -0.243
+        -0.212
        ]
       },
       "looking left, gallop, spread": {
-       "pixelsChanged": 2141,
+       "pixelsChanged": 2278,
        "boxFromHisPlaceL": [
-        -0.034,
+        -0.057,
         -0.646,
         0.529,
-        -0.19
+        -0.174
        ]
       },
       "looking left, halt, folded": {
-       "pixelsChanged": 1084,
+       "pixelsChanged": 1313,
        "boxFromHisPlaceL": [
-        -0.057,
+        -0.072,
         -0.608,
-        0.308,
+        0.354,
         -0.266
        ]
       },
       "looking left, halt, opening": {
-       "pixelsChanged": 1708,
+       "pixelsChanged": 1826,
        "boxFromHisPlaceL": [
-        -0.057,
+        -0.08,
         -0.608,
         0.407,
-        -0.19
+        -0.159
        ]
       },
       "looking left, halt, spread": {
-       "pixelsChanged": 2175,
+       "pixelsChanged": 2333,
        "boxFromHisPlaceL": [
-        -0.057,
+        -0.08,
         -0.601,
         0.491,
-        -0.136
+        -0.106
        ]
       },
       "flash, folded": {
-       "pixelsChanged": 2,
+       "pixelsChanged": 4,
        "insideTheWhiteShape": true
       },
       "flash, spread": {
-       "pixelsChanged": 363,
+       "pixelsChanged": 359,
        "boxFromHisPlaceL": [
         -0.529,
         -0.388,
-        -0.065,
-        -0.197
+        -0.011,
+        -0.19
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 1144,
+       "pixelsChanged": 1428,
        "boxFromHisPlaceL": [
-        -0.209,
+        -0.255,
         -0.646,
-        0.164,
+        0.171,
         -0.319
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 2419,
+       "pixelsChanged": 2531,
        "boxFromHisPlaceL": [
         -0.46,
-        -0.639,
-        0.164,
+        -0.646,
+        0.186,
         -0.174
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 1351,
+       "pixelsChanged": 1702,
        "boxFromHisPlaceL": [
-        -0.217,
+        -0.27,
         -0.639,
-        0.118,
+        0.141,
         -0.251
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 1173,
+       "pixelsChanged": 1516,
        "boxFromHisPlaceL": [
-        -0.088,
+        -0.141,
         -0.943,
-        0.141,
-        -0.486
+        0.164,
+        -0.471
        ]
       }
      },
@@ -1511,8 +1511,8 @@
       }
      ],
      "haltStepL": [
-      -0.03,
-      0.054
+      -0.031,
+      0.061
      ]
     }
    }
@@ -1552,339 +1552,339 @@
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 1117,
+        "pixelsChanged": 1374,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.638,
-         0.028,
+         0.043,
          -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1761,
+        "pixelsChanged": 1920,
         "boxFromHisPlaceL": [
          -0.447,
          -0.646,
-         0.035,
-         -0.241
+         0.059,
+         -0.21
         ]
        },
        "spread": {
-        "pixelsChanged": 2089,
+        "pixelsChanged": 2229,
         "boxFromHisPlaceL": [
          -0.532,
          -0.646,
-         0.028,
-         -0.187
+         0.059,
+         -0.171
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 1109,
+        "pixelsChanged": 1355,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.638,
-         0.035,
-         -0.311
+         0.043,
+         -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1731,
+        "pixelsChanged": 1863,
         "boxFromHisPlaceL": [
          -0.447,
          -0.638,
-         0.035,
-         -0.241
+         0.059,
+         -0.21
         ]
        },
        "spread": {
-        "pixelsChanged": 2117,
+        "pixelsChanged": 2221,
         "boxFromHisPlaceL": [
          -0.532,
          -0.638,
-         0.035,
-         -0.187
+         0.059,
+         -0.156
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 1057,
+        "pixelsChanged": 1340,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.552,
-         0.035,
-         -0.218
+         -0.385,
+         -0.545,
+         0.043,
+         -0.226
         ]
        },
        "opening": {
-        "pixelsChanged": 1680,
+        "pixelsChanged": 1786,
         "boxFromHisPlaceL": [
          -0.447,
-         -0.552,
-         0.035,
+         -0.545,
+         0.051,
          -0.171
         ]
        },
        "spread": {
-        "pixelsChanged": 2017,
+        "pixelsChanged": 2129,
         "boxFromHisPlaceL": [
          -0.532,
          -0.545,
-         0.035,
+         0.059,
          -0.125
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 1038,
+        "pixelsChanged": 1284,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.599,
-         0.028,
-         -0.272
+         0.043,
+         -0.288
         ]
        },
        "opening": {
-        "pixelsChanged": 1649,
+        "pixelsChanged": 1737,
         "boxFromHisPlaceL": [
          -0.447,
          -0.591,
-         0.035,
+         0.051,
          -0.234
         ]
        },
        "spread": {
-        "pixelsChanged": 1975,
+        "pixelsChanged": 2065,
         "boxFromHisPlaceL": [
          -0.532,
          -0.591,
-         0.035,
+         0.059,
          -0.187
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 1043,
+        "pixelsChanged": 1298,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.622,
-         0.028,
+         0.043,
          -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1675,
+        "pixelsChanged": 1804,
         "boxFromHisPlaceL": [
          -0.447,
          -0.638,
-         0.035,
-         -0.249
+         0.059,
+         -0.234
         ]
        },
        "spread": {
-        "pixelsChanged": 2058,
+        "pixelsChanged": 2230,
         "boxFromHisPlaceL": [
          -0.532,
          -0.622,
-         0.028,
-         -0.179
+         0.059,
+         -0.156
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 1104,
+        "pixelsChanged": 1352,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.638,
-         0.035,
-         -0.311
+         0.043,
+         -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1736,
+        "pixelsChanged": 1930,
         "boxFromHisPlaceL": [
          -0.447,
          -0.646,
-         0.035,
-         -0.241
+         0.059,
+         -0.21
         ]
        },
        "spread": {
-        "pixelsChanged": 2075,
+        "pixelsChanged": 2221,
         "boxFromHisPlaceL": [
          -0.532,
          -0.646,
-         0.035,
-         -0.187
+         0.059,
+         -0.171
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 1003,
+        "pixelsChanged": 1211,
         "boxFromHisPlaceL": [
-         -0.276,
-         -0.669,
-         0.082,
-         -0.319
+         -0.322,
+         -0.661,
+         0.098,
+         -0.327
         ]
        },
        "opening": {
-        "pixelsChanged": 1565,
+        "pixelsChanged": 1724,
         "boxFromHisPlaceL": [
          -0.377,
          -0.677,
-         0.082,
-         -0.249
+         0.105,
+         -0.218
         ]
        },
        "spread": {
-        "pixelsChanged": 2020,
+        "pixelsChanged": 2200,
         "boxFromHisPlaceL": [
          -0.462,
          -0.653,
-         0.082,
-         -0.195
+         0.113,
+         -0.156
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 1014,
+        "pixelsChanged": 1202,
         "boxFromHisPlaceL": [
-         -0.307,
+         -0.353,
          -0.607,
-         0.051,
+         0.066,
          -0.265
         ]
        },
        "opening": {
-        "pixelsChanged": 1649,
+        "pixelsChanged": 1747,
         "boxFromHisPlaceL": [
          -0.408,
          -0.607,
-         0.059,
-         -0.187
+         0.082,
+         -0.156
         ]
        },
        "spread": {
-        "pixelsChanged": 2092,
+        "pixelsChanged": 2226,
         "boxFromHisPlaceL": [
          -0.493,
          -0.599,
-         0.051,
-         -0.132
+         0.082,
+         -0.109
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 1104,
+       "pixelsChanged": 1352,
        "boxFromHisPlaceL": [
-        -0.035,
+        -0.042,
         -0.638,
-        0.339,
-        -0.311
+        0.385,
+        -0.319
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1735,
+       "pixelsChanged": 1926,
        "boxFromHisPlaceL": [
-        -0.035,
+        -0.058,
         -0.646,
         0.448,
-        -0.241
+        -0.21
        ]
       },
       "looking left, gallop, spread": {
-       "pixelsChanged": 2084,
+       "pixelsChanged": 2233,
        "boxFromHisPlaceL": [
-        -0.035,
+        -0.058,
         -0.646,
         0.533,
-        -0.187
+        -0.171
        ]
       },
       "looking left, halt, folded": {
-       "pixelsChanged": 1024,
+       "pixelsChanged": 1214,
        "boxFromHisPlaceL": [
-        -0.05,
+        -0.066,
         -0.607,
-        0.308,
+        0.354,
         -0.265
        ]
       },
       "looking left, halt, opening": {
-       "pixelsChanged": 1658,
+       "pixelsChanged": 1752,
        "boxFromHisPlaceL": [
-        -0.058,
+        -0.081,
         -0.607,
         0.409,
-        -0.187
+        -0.156
        ]
       },
       "looking left, halt, spread": {
-       "pixelsChanged": 2084,
+       "pixelsChanged": 2222,
        "boxFromHisPlaceL": [
-        -0.05,
+        -0.081,
         -0.599,
         0.486,
-        -0.132
+        -0.109
        ]
       },
       "flash, folded": {
-       "pixelsChanged": 2,
+       "pixelsChanged": 3,
        "insideTheWhiteShape": true
       },
       "flash, spread": {
-       "pixelsChanged": 377,
+       "pixelsChanged": 365,
        "boxFromHisPlaceL": [
         -0.532,
         -0.389,
-        -0.066,
+        -0.035,
         -0.195
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 1117,
+       "pixelsChanged": 1349,
        "boxFromHisPlaceL": [
-        -0.214,
+        -0.26,
         -0.638,
-        0.168,
-        -0.311
+        0.175,
+        -0.319
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 2329,
+       "pixelsChanged": 2475,
        "boxFromHisPlaceL": [
         -0.462,
         -0.638,
-        0.168,
+        0.191,
         -0.171
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 1296,
+       "pixelsChanged": 1627,
        "boxFromHisPlaceL": [
-        -0.221,
+        -0.268,
         -0.63,
-        0.121,
-        -0.241
+        0.144,
+        -0.249
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 1107,
+       "pixelsChanged": 1437,
        "boxFromHisPlaceL": [
-        -0.097,
+        -0.136,
         -0.941,
-        0.136,
-        -0.482
+        0.168,
+        -0.475
        ]
       }
      },
@@ -1902,297 +1902,297 @@
      ],
      "haltStepL": [
       -0.031,
-      0.062
+      0.054
      ]
     },
     "the darkest": {
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 1119,
+        "pixelsChanged": 1390,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.653,
-         0.035,
+         -0.385,
+         -0.646,
+         0.051,
          -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1771,
+        "pixelsChanged": 1927,
         "boxFromHisPlaceL": [
          -0.447,
          -0.653,
-         0.035,
-         -0.241
+         0.059,
+         -0.218
         ]
        },
        "spread": {
-        "pixelsChanged": 2082,
+        "pixelsChanged": 2201,
         "boxFromHisPlaceL": [
          -0.525,
          -0.646,
-         0.035,
-         -0.195
+         0.059,
+         -0.171
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 1086,
+        "pixelsChanged": 1354,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.646,
-         0.035,
+         0.051,
          -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1745,
+        "pixelsChanged": 1887,
         "boxFromHisPlaceL": [
          -0.447,
          -0.646,
-         0.035,
-         -0.241
+         0.059,
+         -0.218
         ]
        },
        "spread": {
-        "pixelsChanged": 2096,
+        "pixelsChanged": 2203,
         "boxFromHisPlaceL": [
          -0.525,
          -0.646,
-         0.035,
-         -0.195
+         0.059,
+         -0.164
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 1060,
+        "pixelsChanged": 1300,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.552,
-         0.035,
+         0.043,
          -0.226
         ]
        },
        "opening": {
-        "pixelsChanged": 1667,
+        "pixelsChanged": 1761,
         "boxFromHisPlaceL": [
          -0.447,
          -0.56,
-         0.035,
+         0.059,
          -0.179
         ]
        },
        "spread": {
-        "pixelsChanged": 2019,
+        "pixelsChanged": 2100,
         "boxFromHisPlaceL": [
          -0.532,
          -0.537,
-         0.035,
-         -0.132
+         0.059,
+         -0.125
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 1035,
+        "pixelsChanged": 1302,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.607,
-         0.035,
-         -0.28
+         -0.385,
+         -0.599,
+         0.051,
+         -0.296
         ]
        },
        "opening": {
-        "pixelsChanged": 1631,
+        "pixelsChanged": 1731,
         "boxFromHisPlaceL": [
          -0.447,
          -0.599,
-         0.035,
+         0.059,
          -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 1981,
+        "pixelsChanged": 2077,
         "boxFromHisPlaceL": [
          -0.532,
          -0.591,
-         0.035,
+         0.059,
          -0.187
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 1039,
+        "pixelsChanged": 1316,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.638,
-         0.035,
-         -0.311
+         -0.385,
+         -0.63,
+         0.051,
+         -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1674,
+        "pixelsChanged": 1796,
         "boxFromHisPlaceL": [
          -0.447,
          -0.63,
-         0.035,
-         -0.257
+         0.059,
+         -0.234
         ]
        },
        "spread": {
-        "pixelsChanged": 2035,
+        "pixelsChanged": 2182,
         "boxFromHisPlaceL": [
          -0.525,
          -0.63,
-         0.035,
-         -0.179
+         0.059,
+         -0.156
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 1092,
+        "pixelsChanged": 1361,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.646,
-         0.035,
+         0.043,
          -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1741,
+        "pixelsChanged": 1931,
         "boxFromHisPlaceL": [
          -0.447,
          -0.646,
-         0.035,
-         -0.241
+         0.059,
+         -0.218
         ]
        },
        "spread": {
-        "pixelsChanged": 2084,
+        "pixelsChanged": 2229,
         "boxFromHisPlaceL": [
          -0.532,
          -0.646,
-         0.035,
-         -0.195
+         0.059,
+         -0.179
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 988,
+        "pixelsChanged": 1194,
         "boxFromHisPlaceL": [
-         -0.276,
+         -0.322,
          -0.669,
-         0.082,
+         0.098,
          -0.327
         ]
        },
        "opening": {
-        "pixelsChanged": 1560,
+        "pixelsChanged": 1709,
         "boxFromHisPlaceL": [
          -0.377,
          -0.669,
-         0.09,
-         -0.249
+         0.113,
+         -0.226
         ]
        },
        "spread": {
-        "pixelsChanged": 2003,
+        "pixelsChanged": 2204,
         "boxFromHisPlaceL": [
          -0.462,
          -0.661,
-         0.082,
-         -0.202
+         0.113,
+         -0.164
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 1003,
+        "pixelsChanged": 1210,
         "boxFromHisPlaceL": [
-         -0.307,
+         -0.353,
          -0.607,
-         0.051,
-         -0.265
+         0.066,
+         -0.272
         ]
        },
        "opening": {
-        "pixelsChanged": 1634,
+        "pixelsChanged": 1732,
         "boxFromHisPlaceL": [
          -0.408,
          -0.607,
-         0.059,
-         -0.187
+         0.082,
+         -0.164
         ]
        },
        "spread": {
-        "pixelsChanged": 2078,
+        "pixelsChanged": 2213,
         "boxFromHisPlaceL": [
          -0.486,
          -0.591,
-         0.051,
-         -0.14
+         0.082,
+         -0.109
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 1090,
+       "pixelsChanged": 1345,
        "boxFromHisPlaceL": [
-        -0.035,
+        -0.042,
         -0.646,
-        0.339,
+        0.385,
         -0.319
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1749,
+       "pixelsChanged": 1945,
        "boxFromHisPlaceL": [
-        -0.035,
+        -0.058,
         -0.646,
         0.448,
-        -0.241
+        -0.218
        ]
       },
       "looking left, gallop, spread": {
-       "pixelsChanged": 2089,
+       "pixelsChanged": 2226,
        "boxFromHisPlaceL": [
-        -0.035,
+        -0.058,
         -0.646,
         0.533,
-        -0.195
+        -0.179
        ]
       },
       "looking left, halt, folded": {
-       "pixelsChanged": 1040,
+       "pixelsChanged": 1242,
        "boxFromHisPlaceL": [
-        -0.05,
+        -0.066,
         -0.607,
-        0.308,
-        -0.265
+        0.354,
+        -0.272
        ]
       },
       "looking left, halt, opening": {
-       "pixelsChanged": 1675,
+       "pixelsChanged": 1768,
        "boxFromHisPlaceL": [
-        -0.058,
+        -0.081,
         -0.607,
         0.409,
-        -0.187
+        -0.164
        ]
       },
       "looking left, halt, spread": {
-       "pixelsChanged": 2106,
+       "pixelsChanged": 2236,
        "boxFromHisPlaceL": [
-        -0.05,
+        -0.081,
         -0.591,
         0.494,
-        -0.14
+        -0.109
        ]
       },
       "flash, folded": {
@@ -2200,48 +2200,48 @@
        "insideTheWhiteShape": true
       },
       "flash, spread": {
-       "pixelsChanged": 355,
+       "pixelsChanged": 344,
        "boxFromHisPlaceL": [
         -0.532,
         -0.389,
-        -0.058,
-        -0.202
+        -0.035,
+        -0.187
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 1080,
+       "pixelsChanged": 1350,
        "boxFromHisPlaceL": [
-        -0.206,
-        -0.653,
-        0.168,
+        -0.26,
+        -0.646,
+        0.175,
         -0.319
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 2330,
+       "pixelsChanged": 2464,
        "boxFromHisPlaceL": [
         -0.462,
         -0.646,
-        0.168,
+        0.191,
         -0.171
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 1290,
+       "pixelsChanged": 1624,
        "boxFromHisPlaceL": [
-        -0.214,
+        -0.276,
         -0.638,
-        0.121,
-        -0.249
+        0.144,
+        -0.257
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 1122,
+       "pixelsChanged": 1457,
        "boxFromHisPlaceL": [
-        -0.089,
+        -0.136,
         -0.941,
-        0.144,
-        -0.49
+        0.168,
+        -0.475
        ]
       }
      },
@@ -2299,290 +2299,290 @@
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 1093,
+        "pixelsChanged": 1376,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.646,
-         0.035,
+         -0.385,
+         -0.638,
+         0.051,
          -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1770,
+        "pixelsChanged": 1933,
         "boxFromHisPlaceL": [
          -0.447,
          -0.646,
-         0.035,
-         -0.234
+         0.059,
+         -0.21
         ]
        },
        "spread": {
-        "pixelsChanged": 2078,
+        "pixelsChanged": 2210,
         "boxFromHisPlaceL": [
          -0.525,
          -0.638,
-         0.035,
-         -0.187
+         0.059,
+         -0.164
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 1071,
+        "pixelsChanged": 1344,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.646,
-         0.035,
+         -0.385,
+         -0.638,
+         0.051,
          -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1754,
+        "pixelsChanged": 1890,
         "boxFromHisPlaceL": [
          -0.439,
          -0.638,
-         0.035,
-         -0.234
+         0.059,
+         -0.21
         ]
        },
        "spread": {
-        "pixelsChanged": 2103,
+        "pixelsChanged": 2229,
         "boxFromHisPlaceL": [
          -0.525,
          -0.638,
-         0.035,
-         -0.187
+         0.059,
+         -0.156
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 1052,
+        "pixelsChanged": 1307,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.545,
-         0.035,
+         0.051,
          -0.218
         ]
        },
        "opening": {
-        "pixelsChanged": 1678,
+        "pixelsChanged": 1779,
         "boxFromHisPlaceL": [
          -0.439,
          -0.552,
-         0.035,
+         0.059,
          -0.171
         ]
        },
        "spread": {
-        "pixelsChanged": 2023,
+        "pixelsChanged": 2121,
         "boxFromHisPlaceL": [
          -0.525,
          -0.537,
-         0.035,
-         -0.125
+         0.059,
+         -0.117
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 1032,
+        "pixelsChanged": 1303,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.599,
-         0.035,
-         -0.272
+         -0.385,
+         -0.591,
+         0.051,
+         -0.288
         ]
        },
        "opening": {
-        "pixelsChanged": 1629,
+        "pixelsChanged": 1729,
         "boxFromHisPlaceL": [
          -0.447,
          -0.591,
-         0.035,
+         0.059,
          -0.234
         ]
        },
        "spread": {
-        "pixelsChanged": 1983,
+        "pixelsChanged": 2087,
         "boxFromHisPlaceL": [
          -0.525,
          -0.591,
-         0.035,
+         0.059,
          -0.179
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 1027,
+        "pixelsChanged": 1324,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.63,
-         0.035,
-         -0.304
+         -0.385,
+         -0.622,
+         0.051,
+         -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1686,
+        "pixelsChanged": 1807,
         "boxFromHisPlaceL": [
          -0.447,
          -0.622,
-         0.035,
-         -0.249
+         0.059,
+         -0.226
         ]
        },
        "spread": {
-        "pixelsChanged": 2043,
+        "pixelsChanged": 2188,
         "boxFromHisPlaceL": [
          -0.525,
          -0.622,
-         0.035,
-         -0.171
+         0.059,
+         -0.148
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 1088,
+        "pixelsChanged": 1364,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.646,
-         0.035,
+         -0.385,
+         -0.638,
+         0.051,
          -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1752,
+        "pixelsChanged": 1946,
         "boxFromHisPlaceL": [
          -0.447,
          -0.638,
-         0.035,
-         -0.234
+         0.059,
+         -0.21
         ]
        },
        "spread": {
-        "pixelsChanged": 2111,
+        "pixelsChanged": 2254,
         "boxFromHisPlaceL": [
          -0.525,
          -0.638,
-         0.035,
-         -0.187
+         0.059,
+         -0.171
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 1004,
+        "pixelsChanged": 1203,
         "boxFromHisPlaceL": [
-         -0.268,
+         -0.322,
          -0.661,
-         0.082,
+         0.105,
          -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1581,
+        "pixelsChanged": 1715,
         "boxFromHisPlaceL": [
          -0.377,
          -0.661,
-         0.09,
-         -0.241
+         0.113,
+         -0.21
         ]
        },
        "spread": {
-        "pixelsChanged": 2007,
+        "pixelsChanged": 2214,
         "boxFromHisPlaceL": [
          -0.455,
          -0.646,
-         0.082,
-         -0.195
+         0.113,
+         -0.156
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 1027,
+        "pixelsChanged": 1224,
         "boxFromHisPlaceL": [
-         -0.299,
+         -0.353,
          -0.599,
-         0.059,
-         -0.257
+         0.074,
+         -0.265
         ]
        },
        "opening": {
-        "pixelsChanged": 1658,
+        "pixelsChanged": 1769,
         "boxFromHisPlaceL": [
          -0.4,
-         -0.607,
-         0.059,
-         -0.179
+         -0.599,
+         0.082,
+         -0.156
         ]
        },
        "spread": {
-        "pixelsChanged": 2096,
+        "pixelsChanged": 2247,
         "boxFromHisPlaceL": [
          -0.486,
          -0.583,
-         0.059,
-         -0.132
+         0.082,
+         -0.101
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 1093,
+       "pixelsChanged": 1363,
        "boxFromHisPlaceL": [
-        -0.027,
+        -0.042,
         -0.638,
-        0.346,
+        0.393,
         -0.311
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1762,
+       "pixelsChanged": 1949,
        "boxFromHisPlaceL": [
-        -0.027,
+        -0.05,
         -0.638,
         0.448,
-        -0.234
+        -0.21
        ]
       },
       "looking left, gallop, spread": {
-       "pixelsChanged": 2101,
+       "pixelsChanged": 2237,
        "boxFromHisPlaceL": [
-        -0.027,
+        -0.05,
         -0.638,
         0.533,
-        -0.187
+        -0.171
        ]
       },
       "looking left, halt, folded": {
-       "pixelsChanged": 1028,
+       "pixelsChanged": 1233,
        "boxFromHisPlaceL": [
-        -0.05,
+        -0.066,
         -0.599,
-        0.308,
-        -0.257
+        0.362,
+        -0.265
        ]
       },
       "looking left, halt, opening": {
-       "pixelsChanged": 1663,
+       "pixelsChanged": 1770,
        "boxFromHisPlaceL": [
-        -0.05,
+        -0.074,
         -0.607,
         0.409,
-        -0.179
+        -0.156
        ]
       },
       "looking left, halt, spread": {
-       "pixelsChanged": 2094,
+       "pixelsChanged": 2238,
        "boxFromHisPlaceL": [
-        -0.05,
-        -0.599,
+        -0.074,
+        -0.576,
         0.494,
-        -0.132
+        -0.101
        ]
       },
       "flash, folded": {
@@ -2590,48 +2590,48 @@
        "insideTheWhiteShape": true
       },
       "flash, spread": {
-       "pixelsChanged": 361,
+       "pixelsChanged": 355,
        "boxFromHisPlaceL": [
         -0.525,
         -0.381,
-        -0.089,
+        -0.027,
         -0.195
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 1101,
+       "pixelsChanged": 1364,
        "boxFromHisPlaceL": [
-        -0.206,
+        -0.252,
         -0.638,
-        0.168,
+        0.175,
         -0.311
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 2329,
+       "pixelsChanged": 2463,
        "boxFromHisPlaceL": [
         -0.462,
         -0.638,
-        0.168,
+        0.191,
         -0.164
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 1294,
+       "pixelsChanged": 1632,
        "boxFromHisPlaceL": [
-        -0.214,
-        -0.638,
-        0.121,
-        -0.241
+        -0.276,
+        -0.63,
+        0.144,
+        -0.249
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 1130,
+       "pixelsChanged": 1452,
        "boxFromHisPlaceL": [
-        -0.089,
+        -0.136,
         -0.933,
-        0.144,
-        -0.482
+        0.168,
+        -0.467
        ]
       }
      },
@@ -2656,339 +2656,339 @@
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 1116,
+        "pixelsChanged": 1370,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.653,
-         0.035,
+         -0.385,
+         -0.646,
+         0.043,
          -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1771,
+        "pixelsChanged": 1926,
         "boxFromHisPlaceL": [
          -0.447,
          -0.653,
-         0.035,
-         -0.241
+         0.059,
+         -0.21
         ]
        },
        "spread": {
-        "pixelsChanged": 2087,
+        "pixelsChanged": 2226,
         "boxFromHisPlaceL": [
          -0.532,
          -0.646,
-         0.035,
-         -0.195
+         0.059,
+         -0.171
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 1096,
+        "pixelsChanged": 1337,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.646,
-         0.035,
+         0.051,
          -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1733,
+        "pixelsChanged": 1873,
         "boxFromHisPlaceL": [
          -0.447,
          -0.646,
-         0.035,
-         -0.241
+         0.059,
+         -0.21
         ]
        },
        "spread": {
-        "pixelsChanged": 2089,
+        "pixelsChanged": 2199,
         "boxFromHisPlaceL": [
          -0.525,
-         -0.646,
-         0.035,
-         -0.195
+         -0.638,
+         0.059,
+         -0.156
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 1064,
+        "pixelsChanged": 1321,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.552,
-         0.035,
-         -0.218
+         -0.385,
+         -0.545,
+         0.043,
+         -0.226
         ]
        },
        "opening": {
-        "pixelsChanged": 1658,
+        "pixelsChanged": 1742,
         "boxFromHisPlaceL": [
          -0.447,
          -0.56,
-         0.035,
+         0.051,
          -0.179
         ]
        },
        "spread": {
-        "pixelsChanged": 2009,
+        "pixelsChanged": 2126,
         "boxFromHisPlaceL": [
          -0.532,
          -0.537,
-         0.035,
-         -0.132
+         0.059,
+         -0.125
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 1039,
+        "pixelsChanged": 1284,
         "boxFromHisPlaceL": [
-         -0.338,
-         -0.607,
-         0.035,
-         -0.28
+         -0.385,
+         -0.599,
+         0.043,
+         -0.296
         ]
        },
        "opening": {
-        "pixelsChanged": 1642,
+        "pixelsChanged": 1729,
         "boxFromHisPlaceL": [
          -0.447,
          -0.599,
-         0.035,
+         0.059,
          -0.234
         ]
        },
        "spread": {
-        "pixelsChanged": 1980,
+        "pixelsChanged": 2074,
         "boxFromHisPlaceL": [
          -0.532,
          -0.591,
-         0.035,
+         0.059,
          -0.187
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 1041,
+        "pixelsChanged": 1303,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.63,
-         0.035,
-         -0.311
+         0.043,
+         -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1655,
+        "pixelsChanged": 1769,
         "boxFromHisPlaceL": [
          -0.447,
          -0.638,
-         0.035,
-         -0.257
+         0.059,
+         -0.234
         ]
        },
        "spread": {
-        "pixelsChanged": 2051,
+        "pixelsChanged": 2201,
         "boxFromHisPlaceL": [
          -0.532,
-         -0.622,
-         0.035,
-         -0.179
+         -0.63,
+         0.059,
+         -0.156
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 1098,
+        "pixelsChanged": 1338,
         "boxFromHisPlaceL": [
-         -0.338,
+         -0.385,
          -0.646,
-         0.035,
+         0.043,
          -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1738,
+        "pixelsChanged": 1937,
         "boxFromHisPlaceL": [
          -0.447,
          -0.653,
-         0.035,
-         -0.241
+         0.059,
+         -0.21
         ]
        },
        "spread": {
-        "pixelsChanged": 2076,
+        "pixelsChanged": 2233,
         "boxFromHisPlaceL": [
          -0.532,
-         -0.646,
-         0.035,
-         -0.195
+         -0.638,
+         0.059,
+         -0.171
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 1007,
+        "pixelsChanged": 1204,
         "boxFromHisPlaceL": [
-         -0.276,
-         -0.677,
-         0.082,
+         -0.322,
+         -0.669,
+         0.098,
          -0.327
         ]
        },
        "opening": {
-        "pixelsChanged": 1568,
+        "pixelsChanged": 1732,
         "boxFromHisPlaceL": [
          -0.377,
          -0.677,
-         0.09,
-         -0.249
+         0.113,
+         -0.226
         ]
        },
        "spread": {
-        "pixelsChanged": 1991,
+        "pixelsChanged": 2185,
         "boxFromHisPlaceL": [
          -0.462,
          -0.653,
-         0.082,
-         -0.195
+         0.113,
+         -0.164
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 1006,
+        "pixelsChanged": 1216,
         "boxFromHisPlaceL": [
-         -0.307,
+         -0.353,
          -0.607,
-         0.051,
-         -0.265
+         0.066,
+         -0.272
         ]
        },
        "opening": {
-        "pixelsChanged": 1644,
+        "pixelsChanged": 1748,
         "boxFromHisPlaceL": [
          -0.408,
          -0.607,
-         0.059,
-         -0.187
+         0.082,
+         -0.156
         ]
        },
        "spread": {
-        "pixelsChanged": 2065,
+        "pixelsChanged": 2210,
         "boxFromHisPlaceL": [
          -0.486,
          -0.607,
-         0.051,
-         -0.132
+         0.082,
+         -0.109
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 1092,
+       "pixelsChanged": 1327,
        "boxFromHisPlaceL": [
-        -0.035,
+        -0.042,
         -0.646,
-        0.339,
+        0.385,
         -0.319
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1733,
+       "pixelsChanged": 1935,
        "boxFromHisPlaceL": [
-        -0.035,
+        -0.058,
         -0.646,
         0.448,
-        -0.241
+        -0.21
        ]
       },
       "looking left, gallop, spread": {
-       "pixelsChanged": 2086,
+       "pixelsChanged": 2226,
        "boxFromHisPlaceL": [
-        -0.035,
+        -0.058,
         -0.646,
         0.533,
-        -0.195
+        -0.171
        ]
       },
       "looking left, halt, folded": {
-       "pixelsChanged": 1031,
+       "pixelsChanged": 1224,
        "boxFromHisPlaceL": [
-        -0.05,
+        -0.066,
         -0.607,
-        0.308,
-        -0.265
+        0.354,
+        -0.272
        ]
       },
       "looking left, halt, opening": {
-       "pixelsChanged": 1652,
+       "pixelsChanged": 1754,
        "boxFromHisPlaceL": [
-        -0.058,
+        -0.081,
         -0.607,
         0.409,
-        -0.187
+        -0.156
        ]
       },
       "looking left, halt, spread": {
-       "pixelsChanged": 2082,
+       "pixelsChanged": 2231,
        "boxFromHisPlaceL": [
-        -0.05,
-        -0.599,
+        -0.081,
+        -0.583,
         0.494,
-        -0.132
+        -0.109
        ]
       },
       "flash, folded": {
-       "pixelsChanged": 0,
+       "pixelsChanged": 4,
        "insideTheWhiteShape": true
       },
       "flash, spread": {
-       "pixelsChanged": 364,
+       "pixelsChanged": 356,
        "boxFromHisPlaceL": [
         -0.532,
         -0.389,
-        -0.05,
-        -0.218
+        -0.035,
+        -0.202
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 1089,
+       "pixelsChanged": 1333,
        "boxFromHisPlaceL": [
-        -0.206,
+        -0.26,
         -0.646,
-        0.168,
+        0.175,
         -0.319
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 2318,
+       "pixelsChanged": 2455,
        "boxFromHisPlaceL": [
         -0.462,
         -0.646,
-        0.168,
+        0.191,
         -0.171
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 1299,
+       "pixelsChanged": 1625,
        "boxFromHisPlaceL": [
-        -0.214,
+        -0.268,
         -0.638,
-        0.121,
-        -0.249
+        0.144,
+        -0.257
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 1115,
+       "pixelsChanged": 1442,
        "boxFromHisPlaceL": [
-        -0.089,
+        -0.136,
         -0.941,
-        0.136,
-        -0.49
+        0.168,
+        -0.475
        ]
       }
      },
@@ -3006,17 +3006,17 @@
      ],
      "haltStepL": [
       -0.031,
-      0.07
+      0.062
      ]
     }
    }
   }
  },
- "furthestChangedPixelL": 0.939,
+ "furthestChangedPixelL": 0.94,
  "pages": [
   {
-   "file": "proof/Dusk Knight - The true wing CUT laid BACK, drawn by the game, the four windows at true size and 300 percent - 2858x4586.jpg",
-   "bytes": 2946852
+   "file": "proof/Dusk Knight - The true wing CUT ALL THREE, drawn by the game, the four windows at true size and 300 percent - 2858x4438.jpg",
+   "bytes": 2916654
   }
  ]
 }

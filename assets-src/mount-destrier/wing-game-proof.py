@@ -34,6 +34,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import wingcut   # noqa: E402  (the tone of a colour as the cut compares it)
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 marks = json.load(open(os.path.join(HERE, 'wing-cut-marks.json')))
 texts = json.load(open(os.path.join(HERE, 'wing-game-sheet.json')))
@@ -185,6 +187,9 @@ facts['furthestChangedPixelL'] = round(worst_far, 3)
 # ---------------------------------------------------------------- the pages
 wide = facts['windows']['wide']
 head_gaps = [m['headGapL'] for st in cut['states'].values() for m in st.values()]
+ALL = [m for st in cut['states'].values() for m in st.values()]
+DARK_TONE = float(wingcut.tone_of(np.array([int(cut['line']['rgb'][i:i + 2], 16) for i in (1, 3, 5)]) / 255)) * 255
+STAR = {s: max((m['starCoveredPx'], 100 * m['starCoveredPx'] / m['starPx']) for m in st.values()) for s, st in cut['states'].items()}
 FACTS = dict(
     stage=facts['stage'], frames=sum(len(v) for v in cut['states'].values()), keys=len(KEYS) + len(rig['rear']), states=len(WINGS),
     cueTicks=num(facts['cueTicks']), cueS=num(rig['wing']['cueS']), cue=rig['wing']['cue'],
@@ -198,6 +203,12 @@ FACTS = dict(
     haltStep=num(max(abs(v) for w in facts['windows'].values() for fl in w['floors'].values() for v in fl['haltStepL'])),
     haltStepPx=num(max(abs(v) for fl in wide['floors'].values() for v in fl['haltStepL']) * wide['pxPerL']),
     foldedWide=wide['floors'][FLOORS[0]]['keys'][rig['halt'][0]][REST]['pixelsChanged'], spreadWide=wide['floors'][FLOORS[0]]['keys'][rig['halt'][0]][WINGS[2]]['pixelsChanged'],
+    shadeUnder=max(m['shadeUnderTheFloorPx'] for m in ALL), floorTone=num(max(m['shadeFloorTone'] for m in ALL)), darkTone=num(DARK_TONE),
+    paleLeast=num(min(m['lowerPaintTone'] for m in ALL)), paleMost=num(max(m['lowerPaintTone'] for m in ALL)),
+    goldLeast=num(min(m['clothGoldTone'] for m in ALL)), goldMost=num(max(m['clothGoldTone'] for m in ALL)),
+    starLeast=min(m['starPx'] for m in ALL), starMost=max(m['starPx'] for m in ALL),
+    starFolded=STAR[REST][0], starFoldedShare=num(STAR[REST][1]), starOpening=STAR[WINGS[1]][0], starSpread=STAR[WINGS[2]][0],
+    starHalt=max(m['starCoveredPx'] for st in cut['states'].values() for k, m in st.items() if k not in rig['gallop']),
     times=P['times'] * 100, edgePx=num(cut['line']['wideL'] * wide['pxPerL']), steps=f"{first['step']} to {first['lastStep']}", foes=first['enemies'],
 )
 
@@ -286,7 +297,7 @@ def sheet():
         elif f is not None:
             d.text((PAD, y), thing, font=f, fill=colour)
         y += step
-    return im, f"Dusk Knight - The true wing CUT laid BACK, drawn by the game, the four windows at true size and 300 percent - {im.width}x{im.height}.jpg"
+    return im, f"Dusk Knight - The true wing CUT ALL THREE, drawn by the game, the four windows at true size and 300 percent - {im.width}x{im.height}.jpg"
 
 
 PROOF = os.path.join(HERE, 'proof')

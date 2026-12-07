@@ -233,6 +233,41 @@ describe('the wing as it is cut', () => {
     }
   });
 
+  // The lead's ruling of Dec 7, 2026, 4:25 AM MT on the look of the folded wing told from a saddle cloth (c99875a6):
+  // `RULED: (1) CUT ALL THREE, your pick ... (2) (a) the shade under the wing: no darker than the darkest tone the horse
+  // already wears on his flank under the cloth, so it reads as shade and not as a hole`.
+  it('folds as the piece of the take the marks name for it, the half-open wing, drawn smaller than where it opens (TIPS: feather tips apart, not one hem)', () => {
+    const from = (marks as unknown as { from: Record<string, string> }).from;
+    const taken = (proof as unknown as { taken: Record<string, { piece: string; shareOfTheTake: number }> }).taken;
+    expect(from[wing.rest]).toBe(marks.pieces[1]);
+    expect(taken[wing.rest]!.piece).toBe(from[wing.rest]);
+    expect(taken[wing.rest]!.shareOfTheTake).toBeLessThan(taken[from[wing.rest]!]!.shareOfTheTake);
+    for (const state of marks.pieces) if (state !== wing.rest) expect(taken[state]!.piece, state).toBe(state);
+  });
+
+  it('ends in no gold hem (PALE): on every key and in every state the lower third of its paint is in the mean paler than the gold the cloth wears', () => {
+    type Pale = { lowerPaintTone: number; clothGoldTone: number };
+    for (const state of marks.pieces) {
+      for (const key of KEYS) {
+        const m = proof.states[state]![key]! as unknown as Pale;
+        expect(m.clothGoldTone, `${state} ${key}`).toBeGreaterThan(0);
+        expect(m.lowerPaintTone, `${state} ${key}`).toBeGreaterThan(m.clothGoldTone);
+      }
+    }
+  });
+
+  it('casts a shade that is real and nowhere darker than the darkest tone the horse wears under the hem of his cloth (LINE, capped): no pixel under that tone where the horse\'s own paint was over it', () => {
+    type Shade = { shadeUnderTheFloorPx: number; shadeFloorTone: number; shadeDarkestTone: number; shadeAtTheCapPx: number };
+    for (const state of marks.pieces) {
+      for (const key of KEYS) {
+        const m = proof.states[state]![key]! as unknown as Shade;
+        expect(m.shadeUnderTheFloorPx, `${state} ${key}`).toBe(0);
+        expect(m.shadeDarkestTone, `${state} ${key}`).toBeLessThan(m.shadeFloorTone * 2);
+        expect(m.shadeAtTheCapPx, `${state} ${key}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it('grows through the beat: on every key the opening wing holds more paint than the folded one, and the spread one more than the opening', () => {
     const [folded, opening, spread] = marks.pieces as [string, string, string];
     for (const key of KEYS) {

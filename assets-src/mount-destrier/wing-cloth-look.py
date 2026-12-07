@@ -40,6 +40,10 @@ MOST, QUALITY = 3_000_000, 92
 STATUS = ("Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store "
           "or given a copyright line before Brandon's word in writing.")
 cutmarks = json.load(open(os.path.join(HERE, 'wing-cut-marks.json')))
+if 'from' in cutmarks:
+    sys.exit('THIS LOOK WAS MADE OVER THE CUT f633fb0d (the sheet stands at c99875a6). The lead ruled on it on Dec 7, 2026, 4:25 AM MT '
+             '(`CUT ALL THREE`) and the cut now holds that way: its marks are no longer the ones this look lays its ways over. '
+             'To make the sheet again, run this script on the tree of c99875a6.')
 M = json.load(open(os.path.join(HERE, 'wing-cloth-marks.json')))
 closer = json.load(open(os.path.join(RIDER, 'proof', 'closer-built.json')))
 part = json.load(open(os.path.join(HERE, 'part.json')))

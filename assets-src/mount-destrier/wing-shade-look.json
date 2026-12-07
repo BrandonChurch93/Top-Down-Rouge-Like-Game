@@ -1,0 +1,24 @@
+{
+ "note": "THE PICKS AND WORDS OF A LOOK (wing-shade-look.py), no number of the game: the shade under the wing as the look of c99875a6 laid it beside the shade held at the horse's own darkest tone under his cloth (the lead, Dec 7, 2026, 4:25 AM MT). `states`, `keys`, `windows`: what is laid. `boxL`: the cut round him at true size, in L from his place on the ground. `closeBoxL`: the cut of the enlarged picture. `times`: how much it is enlarged. `{...}` is filled by the script from what it laid; a word left unfilled stops it.",
+ "states": ["folded", "spread"],
+ "keys": ["halt-1", "halt-2"],
+ "windows": ["wide", "phoneUpright"],
+ "boxL": [-1.05, -1.4, 0.95, 0.3],
+ "closeBoxL": [-0.7, -0.85, 0.4, -0.05],
+ "times": 3,
+ "title": "THE SHADE UNDER THE WING AT THE HALT: as the look laid it and held at the horse's own darkest tone, on the palest floor",
+ "intro": [
+  "The lead, Dec 7, 2026, 4:25 AM MT: `the shade under the wing: no darker than the darkest tone the horse already wears on his flank under the cloth, so it reads as shade and not as a hole; show the halt at true size on the palest floor with the shade as in the look and at that cap, and cut the one that does not read as a hole`.",
+  "Laid by a script in the rig as the painter lays it (the wing over the mane, under the cape and the knight), NOT drawn by the game. Facing right. The horse's darkest tone under the hem of his cloth, his thin dark lines left out: {floor} of 255 (the dark line's own: {dark}). Both columns hold the cut ALL THREE; they differ in the shade alone."
+ ],
+ "ways": {
+  "look": ["AS IN THE LOOK", "the shade as c99875a6 laid it: as dark as the dark line where the wing lies close"],
+  "cap": ["AT THE CAP: THE CUT", "no pixel of the horse taken under his own darkest tone under the cloth"]
+ },
+ "window": "{name}, {px} px a L, the palest floor of land 1 ({piece})",
+ "row": "{state}: both keys of the halt at true size, then the first at {times} percent (nearest pixel). Pixels of the horse the shade takes under his darkest tone, key by key: as in the look {under}; at the cap {capped}.",
+ "foot": [
+  "PROVEN by the script: the cut at the cap equals the stored frames; in every window, state and key the two cells differ.",
+  "{verdict}"
+ ]
+}
