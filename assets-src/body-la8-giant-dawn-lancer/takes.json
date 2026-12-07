@@ -1,0 +1,20 @@
+[
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:12 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT as the look from Dec 6, 2026, 5:23 PM MT (it was kept as the first look and stands so on the sheet of 5:15 PM MT, beside the plan's painting EN38-5): its lance has a round shaft and a leaf-shaped spearhead, not the card's squared lance, two suns stand on the tabard, and the helm's wings stand up and do not sweep back past the shoulders. Take 2 is the look. As it was booked: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-5 of Round 5: the same lancer in black plate trimmed with bronze and gold, the winged helm and the navy tabard. STATED, my eye: the lance is braced across the chest in both hands at a slant, as the card says, where EN38-5 holds a spear upright; its head rises up and forward to the right past the helm and its butt ends out to the left at the height of the thigh, clear of both legs and boots; it stands on both boots, turned to the right. NOT as asked: the shaft is round and its head a leaf-shaped spearhead, not the squared lance with a four-sided spike; the tabard carries TWO gold suns, one on the chest and one on the skirt, not one; the helm's wings stand up and back and do not sweep past the shoulders. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_look",
+  "piece": "look",
+  "take": 2,
+  "at": "Dec 6, 2026, 5:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys, the second take the lead ruled on Dec 6, 2026, 5:21 PM MT (\"a squared bronze lance whose head is a squared spike, ONE gold sun on the tabard, the helms wings swept back past the shoulders, the lance braced across the chest\"): the same lancer in black obsidian plate trimmed with bronze and gold, the closed helm, the navy tabard. STATED, my eye: the lance is a thick four-sided bronze beam with a four-sided spike for a head, braced across the chest in both hands at a slant, the spike up and to the right past the helm, the butt out to the left at the height of the hip, clear of the legs; the helm's wings sweep back past the near shoulder. A FAULT THAT REMAINS: TWO gold suns on the tabard, one on the chest and one below the belt, where ONE was asked twice. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+ }
+]

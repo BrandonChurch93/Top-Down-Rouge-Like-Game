@@ -7,10 +7,19 @@
 // file gives no value for stays in the still as "{name}" (src/ui/words.ts, `fill`).
 // No browser here: every layout file of src/ui/layouts/ as it stands, laid by the game's own `words`.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { LAYOUTS, composedScreens, layoutNames, walkSteps, layoutFile } from '../../tools/lib/walk-list.mjs';
 import { at } from '../../tools/lib.mjs';
 import { fill, hasWords, words } from '../../src/ui/words';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests read files of the tree (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 for such a
+ * test, none on the runner's own limit; the gate's red of Dec 6, 2026, 7:46 PM MT on walk-holds.test.ts,
+ * 10,943 ms in the whole run and 1,540 ms alone).
+ */
+const READ_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
 type Element = { name?: string; text?: string; text_key?: string; vars?: Record<string, string | number> } & Record<string, unknown>;
 /** Every element of a layout, at any depth: an element's lists of elements are walked whatever their key. */
