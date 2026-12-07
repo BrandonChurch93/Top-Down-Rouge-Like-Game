@@ -1,6 +1,6 @@
 // CONTRACT 3C (Dec 3, 2026): the shape with a hole, laid beside AnyShape, and the one rule of what touches
-// it. The README, "CONTRACT 3C: a shape with a hole". Nothing reads it yet: `Hazard.shape` is flipped to
-// HazardShape in a later cut, when every reader that is not the contract's takes the type.
+// it. The README, "CONTRACT 3C: a shape with a hole". `Hazard.shape` is a HazardShape since the flip
+// (O1300, step two; tests/sim/integration/hazard-holed-ride.test.ts holds a holed hazard on the real loop).
 // No number is typed: every length is a setting of the plan or a sum of settings.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
