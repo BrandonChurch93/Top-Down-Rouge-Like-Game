@@ -9,7 +9,7 @@ import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { STRONGER_PICTURE, attackOf } from '../../../../src/world/bodies/big/big';
 import { carriedAt, warchiefPainter } from '../../../../src/world/bodies/big/carried';
-import { partKeys } from '../../../../src/world/bodies/big/plan';
+import { hitPulseRgb, partKeys } from '../../../../src/world/bodies/big/plan';
 import { STORED_SHAPE } from '../../../../src/world/bodies/big/shape';
 import { STANDARD_PART, standardBody, standardKeyAt, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
 import { WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
@@ -18,6 +18,8 @@ const P = WARCHIEF_PART, S = STANDARD_PART;
 const body = warchiefBody(), standard = standardBody(S), keys = partKeys(P);
 const roar = attackOf(body.clips, 'roar')!;
 const T0 = 1000, WHITE = 0xffffff;
+/** A picture's own numbers with the pulse's colour in the place of its plain white: what a hit's shape over it is laid by. */
+const pulsed = (numbers: readonly number[]): number[] => numbers.map((n, i) => (i === 5 ? hitPulseRgb() : n));
 /** The words the player's `flashing` takes (game-plan/GAME-PLAN-settings.md l.36), as src/world/bodies/plan.ts reads them. */
 const REDUCED = 'reduced', OFF = 'off';
 
@@ -56,8 +58,9 @@ describe('the hit\'s white over the standard in the Warchief\'s fist', () => {
     const calls = laid(telling({ flags: FLAG.flash, hitAt: now }), now);
     expect(words(calls)).toEqual([`picture ${SHADOW_FRAME}`, `picture ${S}/${key}`, `picture ${S}/edge-${key}`, `shape ${S}/${key}`, `picture ${P}/roar-tell-3`, `picture ${P}/edge-roar-tell-3`, `shape ${P}/roar-tell-3`]);
     expect(carriedAt('roar-tell-3')!.lifted).toBe(true);
-    expect(calls[3]!.numbers).toEqual(calls[1]!.numbers);
-    expect(calls[3]!.numbers[5]).toBe(WHITE);
+    // the picture's own numbers, but for its colour: the pulse's, the data's `HitFlash_rgb` (addendum 047)
+    expect(calls[1]!.numbers[5]).toBe(WHITE);
+    expect(calls[3]!.numbers).toEqual(pulsed(calls[1]!.numbers));
   });
 
   it('hit while the pole stands on the ground through his fist: the same, over the standard and not over its shadow', () => {
@@ -66,7 +69,7 @@ describe('the hit\'s white over the standard in the Warchief\'s fist', () => {
     expect(carriedAt('roar-tell-1')!.lifted).toBe(false);
     const picture = calls.find((c) => c.how === 'picture' && c.frame === `${S}/${key}`)!, shapes = calls.filter((c) => c.how === 'shape' && c.frame.startsWith(`${S}/`));
     expect(shapes.map((c) => c.frame)).toEqual([`${S}/${key}`]);
-    expect(shapes[0]!.numbers).toEqual(picture.numbers);
+    expect(shapes[0]!.numbers).toEqual(pulsed(picture.numbers));
   });
 
   it('pales with him while he is no target, and is mirrored with him', () => {
@@ -75,7 +78,7 @@ describe('the hit\'s white over the standard in the Warchief\'s fist', () => {
     const picture = calls.find((c) => c.how === 'picture' && c.frame === `${S}/${key}`)!, shape = calls.find((c) => c.how === 'shape' && c.frame === `${S}/${key}`)!;
     expect(picture.numbers[6]).toBeLessThan(1);
     expect(picture.numbers[2]).toBeLessThan(0);
-    expect(shape.numbers).toEqual(picture.numbers);
+    expect(shape.numbers).toEqual(pulsed(picture.numbers));
   });
 
   it('under the player\'s `flashing` reduced: the bodies\' tint in its place for the tint\'s own time from the hit, then nothing; under off: nothing', () => {
@@ -111,8 +114,8 @@ describe('the hit\'s white over the standard in the Warchief\'s fist', () => {
     for (const [over, key] of [[{}, strong], [{ plain: true }, plain]] as const) {
       const calls = laid(item, now, over), ofStandard = calls.filter((c) => c.frame.startsWith(`${S}/`));
       expect(ofStandard.map((c) => `${c.how} ${c.frame}`)).toEqual([`picture ${S}/${key}`, `picture ${S}/edge-${key}`, `shape ${S}/${key}`]);
-      expect(ofStandard[2]!.numbers).toEqual(ofStandard[0]!.numbers);
-      expect(ofStandard[2]!.numbers[5]).toBe(WHITE);
+      expect(ofStandard[0]!.numbers[5]).toBe(WHITE);
+      expect(ofStandard[2]!.numbers).toEqual(pulsed(ofStandard[0]!.numbers));
     }
     // a sink that makes no shape: the stronger key's stored shape where the pack stores it
     const stored = laid(item, now, { shapes: false, stored: true }).filter((c) => c.frame.startsWith(`${S}/`)).map((c) => c.frame);
