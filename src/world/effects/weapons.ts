@@ -263,7 +263,8 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
   const lines: ShapeLine[] = [
     // one sector a cut, at the knight, for the cut's hit window; the evolved third cut is a whole round
     // the same sector listed on the ground with the state `reach`: its fill, and no cut (reachOr)
-    { look: 'greatsword', painter: only('sector', reachOr(of.greatswordReach(), fading(settings, of.greatsword))) },
+    // (the shape of its tell before the hit, the cut's whole sector in the phase `tell`, is not drawn as the cut: notTell)
+    { look: 'greatsword', painter: notTell(only('sector', reachOr(of.greatswordReach(), fading(settings, of.greatsword)))) },
     // a capsule a thrust; a circle the burst the evolved line ends in
     // (the shape of its wind-up is not drawn: notTell)
     // the same capsule listed on the ground with the state `reach` (the scene builder's row of Dec 6, 2026, 1:15 PM MT, agent/scene-t54
@@ -276,7 +277,8 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     { look: 'longbow', painter: only('capsule', whileListed(arrowOf(of.arrow()))) },
     { look: 'fireball', painter: fireballOf(of.fireballBlast(settings), of.fireballFlight(settings), facts) },
     // a sector at the knight, r the gust's length, for the hit window
-    { look: 'frost_horn', painter: only('sector', fading(settings, of.horn)) },
+    // (the shape of its tell before the hit, the cone in the phase `tell`, is not drawn as the gust: notTell)
+    { look: 'frost_horn', painter: notTell(only('sector', fading(settings, of.horn))) },
     // the wave after a block only: a circle at the knight whose r is the wave's front on this tick
     // (the shape of its wind-up, the whole circle the wave will reach, is not drawn: notTell)
     { look: 'iron_bulwark', painter: notTell(only('circle', fading(settings, of.bulwark))) },
