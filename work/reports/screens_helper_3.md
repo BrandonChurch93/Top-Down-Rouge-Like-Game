@@ -2,6 +2,47 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 7:56 PM MT: the got-away notice by the rule of the names (for the round after T54)
+
+HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). Holds fb17d4ff (a boss's name and its plate) and main d76bc4f5. The red is 621caa0f5, the cure e9e92857b.
+
+HEARD: the lead's 7:30 PM MT (the boss names received; "NEXT, in the order you pick: the got-away notice and the banner of the boss warning by the same rule, red first"; the cue of the mount only after the data builder's files are on a main). The data builder's 7:50 PM MT (his files handed in at agent/data-views e4bfeb86, not on a main; the cue's fit box 144 by 113): nothing bound.
+
+### What the fault was (MEASURED, tests/ui/got-away-wide.test.ts on the red commit 621caa0f5: 7 of 9 clauses red)
+The twelve files of boss_bar/bar_runner_got_away lay the notice's plate for their sample's sentence and the game writes every Runner's name into it (16 Runners: the eight and their Dread forms). Of 204 sentences laid (16 names and the file's sample, 12 files), 92 were drawn under their size or stood over the plate: the smallest at 0.6 of its size, and up to four lines on a plate laid for two. Up and down the ink's middle was off the plate's middle on all 204 (the sample on the computer 2.2 px high).
+
+### The rule (src/ui/strip-words.ts `noticePlates`, called by src/ui/compose.ts, lent; no carried file touched)
+Read from the carry's own twelve files, and held to them by the test's first clause:
+- THE STUDS' AIR: the words' room begins a capital's height from each stud's end (the carry's way on the wide windows); the file's own air where it keeps that within half a unit.
+- ONE LINE: the plate as wide as the sentence, the studs' air and the carry's clear room at each end (src/ui/name-plates.json `clear["plate.notice"]`: computer 1.5, iPad 1.7, sideways phone 1.6 units), about the bar's middle, where that is no wider than the bar. The upright phone has no such row: its carried plate is always as wide as the bar.
+- A WIDER SENTENCE: a plate as wide as the bar, the sentence at its full size on the lines the record's breaker makes of it (`linesTold`, the sentence's own break rule), the plate as high as its lines and what the carry keeps over them, its top where the file lays it. The studs come nearer than a capital's height (never nearer than the carry sets one: src/ui/name-plates.json `near`) only where that saves a line: the carry's own "STUD AIR" note.
+- The bar hangs at the plate's foot, and the pieces pinned as the plate in the bar's columns under it move by the growth; nothing else of the screen moves.
+- The studs keep their insets and stand at the middle of the plate's height. Up and down the sentence stands by its ink: the middle between the first line's capitals' top and the last line's baseline on the plate's middle (the notice's picture is a level face with a like line inside each rim: no part-edges row, the box's middle is the face's).
+
+### After (MEASURED, the same test, 9 of 9 green on e9e92857b, narrow run)
+All 204 at full size, none over a rim of its room or the plate. Of the 143 on a bar-wide plate: 10 on one line, 114 on two, 16 on three, 3 on four (the four: upright phone, Text 150). 25 of 204 with the studs nearer than a capital's height, 2 of them the files' own samples.
+
+### STATED (a scratch probe, not a test)
+With "Dread Gold-Thief on a Sand Strider" the rule lays the planner's own twelve files research/round7/compose/layouts/boss_bar/bar_got_away_longest_* (read at d76bc4f5): the plate's size, the words' room and the lines (2 everywhere, 3 at upright Text 125, 4 at upright Text 150) are the same; the studs the same but two by half a unit.
+
+### PICKS (2)
+1. More than two lines on the upright phone at full size (three at Text 125, four at Text 150 for the longest names). The lead's rule of 5:41 PM names two lines for a NAME; the notice is a sentence, and the planner's own longest files lay three and four lines there (above). To undo: cap the lines in `noticePlates` and the sentence shrinks again.
+2. The two tables (`clear["plate.notice"]`, `near`) are read from the carried files, not from a line of the plan (as the names' table). Held by the test's first clause. To undo: one number a window.
+
+### LISTED, not mine (the record's breaker)
+Upright phone, Text 150, "Dread Gold-Thief on a Sand Strider got away.": the breaker breaks after the hyphen ("Dread Gold- / Thief on a / Sand Strider / got away."). Its own rule keeps a hyphened name whole only where that costs no line and no line stands over the room (src/ui/line-break.ts `broken`, dk/measure.py _whole_hyphens). STATED from the still; not probed further.
+
+### PROOF (stills made by tests/world/kit/stills.mjs --source on main d76bc4f5; before = the table of notices empty, the plate as on fb17d4ff; after = e9e92857b)
+Four sheets, one a window, two names at Text 100 and 150, each pair PROVED different by the script before the sheet was written: /tmp/b/got-away_<window>_main-d76bc4f5_*.png (not committed). Looked at by me, all four.
+
+### NOT DONE
+The banner of the boss warning (next, red first). The cue of the mount (waits on the main the lead names).
+
+### O1771 and O1788 (the mapper's 4:06 PM MT), my readings
+- O1771, the status chips under a boss's bar (`hud_status_chip_pt`; BALANCE-feel.md l.153, l.162, l.452; GAME-PLAN-systems.md l.182, l.556): no carried file holds such an element, and the five status marks wait for Brandon's pick of their reference (src/world/effects/status.ts). BLOCKED on the marks' pictures; then a row of chips under the boss's bar bound to `SHOWN_STATUSES`. boss_bar's binder and flow.ts are not mine.
+- O1788: `menu.codex.hint_evolve`: an unmet entry cannot be opened, the hint has no place: NOT OWED by the screen (the planner's key to retire or to place). `menu.codex.lands`: the Bestiary entry tells the land by `menu.map.land_name`: NOT OWED. `menu.common.close`: no legend or reader name in the carry: the app's row if Brandon wants reader names. `menu.land.best_lord`, `menu.land.longest`, `menu.land.found_named`: land_view is not my screen.
+
+
 
 
 ## Dec 6, 2026, 7:04 PM MT: a boss's name and its plate (for the round after T54)
