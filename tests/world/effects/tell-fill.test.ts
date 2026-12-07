@@ -73,7 +73,7 @@ describe('the tell of a round (the Pyre Nova, the Frostfire Maelstrom, a dive at
   });
 });
 
-describe('the tell of a lane (the Saint\'s Ray, the Eye of Dawn, a beam of the Cathedral)', () => {
+describe('the tell of a lane (a capsule of the rules: a thrust, a lane that ends round)', () => {
   it('is a pale band along the whole lane: boxes on the lane\'s line, turned its way, none wider than the lane, the widest its whole width', () => {
     const tell = run(tellFill(), item(LANE));
     expect(tell.shapes.length).toBe(REACH.bandLayers);
@@ -99,6 +99,46 @@ describe('the tell of a lane (the Saint\'s Ray, the Eye of Dawn, a beam of the C
     }
     expect(Math.max(...tell.shapes.map((s) => s.sx))).toBeGreaterThan(laneLong);
   });
+});
+
+// The rules lay a beam as a BOX (src/sim/weapons/saints_ray.ts l.74, shapeBox: the Saint's Ray and the Eye of Dawn; the scene's item of it, src/scenes/level/model.ts,
+// shapeInto: `x`, `y` its middle, `x2`, `y2` its far end, `size` its half width, `angle` its way): square at both ends, where a lane (capsule) ends round.
+const BEAM = { shape: 'box', x: 1 + 2.5 * Math.cos(-0.6), y: -3 + 2.5 * Math.sin(-0.6), x2: 1 + 5 * Math.cos(-0.6), y2: -3 + 5 * Math.sin(-0.6), size: 0.3, angle: -0.6 } as const;
+const beamLong = 2 * Math.hypot(BEAM.x2 - BEAM.x, BEAM.y2 - BEAM.y);
+
+describe('the tell of a beam (a box of the rules: the Saint\'s Ray, the Eye of Dawn, a beam of the Cathedral)', () => {
+  it('is a pale band over the whole box: boxes on the box\'s own middle, turned its way, the widest the box itself, at the band\'s strength in the pale steel', () => {
+    const l = run(tellFill(), item(BEAM));
+    expect(l.pictures).toEqual([]);
+    expect(l.shapes.length).toBe(REACH.bandLayers);
+    for (const s of l.shapes) {
+      expect(s.shape).toBe('box');
+      expect(near(s.x, BEAM.x)).toBe(true);
+      expect(near(s.y, BEAM.y)).toBe(true);
+      expect(near(s.rot, BEAM.angle)).toBe(true);
+      expect(s.colour).toBe(REACH.colour);
+    }
+    expect(near(Math.max(...l.shapes.map((s) => s.sx)), beamLong)).toBe(true);
+    expect(near(Math.max(...l.shapes.map((s) => s.sy)), BEAM.size * 2)).toBe(true);
+    expect(near(stacked(l.shapes), REACH.alpha * REACH.band, 1e-6)).toBe(true);
+  }, OWN_LIMIT_MS);
+  it('lays no paint outside the rules\' box and shows no ruled line at any of its four sides: each layer is narrower by its share and shorter at both ends by the same length', () => {
+    const l = run(tellFill(), item(BEAM));
+    const wides = l.shapes.map((s) => s.sy).sort((a, b) => b - a);
+    for (const s of l.shapes) {
+      expect(s.sx).toBeLessThanOrEqual(beamLong + 1e-9);
+      expect(s.sy).toBeLessThanOrEqual(BEAM.size * 2 + 1e-9);
+      // what a layer is narrower than the box at each side, it is shorter at each end
+      expect(near(beamLong - s.sx, BEAM.size * 2 - s.sy, 1e-9)).toBe(true);
+    }
+    // no two layers end on one line: the widths go down step by step to the band's soft share
+    for (let i = 1; i < wides.length; i++) expect(wides[i - 1]! - wides[i]!).toBeGreaterThan(0);
+    expect(near(wides.at(-1)!, BEAM.size * 2 * (1 - REACH.bandSoft), 1e-9)).toBe(true);
+  }, OWN_LIMIT_MS);
+  it('lays nothing for a box of no width and for a box of no length', () => {
+    expect(run(tellFill(), item({ ...BEAM, size: 0 })).shapes).toEqual([]);
+    expect(run(tellFill(), item({ ...BEAM, x2: BEAM.x, y2: BEAM.y })).shapes).toEqual([]);
+  }, OWN_LIMIT_MS);
 });
 
 describe('the bounds of a tell', () => {
