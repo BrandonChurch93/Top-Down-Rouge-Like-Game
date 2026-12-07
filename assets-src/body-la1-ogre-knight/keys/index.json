@@ -259,56 +259,56 @@
    "setBy": "stance"
   },
   "windup-1": {
-   "sheet": "original/t5_windup.png",
-   "sheetSha256": "6a8c2c57fc0ec0c50289224eb5959cd6616dc1830289853a4d584c32c1b5f18e",
+   "sheet": "original/t1_windup.png",
+   "sheetSha256": "cd43f1ae8fec99a8014083b80754177c415cf819ce28a1f0c8cd93f20ea7a33f",
    "sheetBox": [
-    618,
-    143,
-    1041,
-    631
+    566,
+    118,
+    1063,
+    608
    ],
-   "factor": 1.01279,
+   "factor": 0.92593,
    "box": [
-    312,
-    106,
-    428,
-    494
+    319,
+    146,
+    460,
+    454
    ],
    "setBy": "rear heel"
   },
   "windup-2": {
-   "sheet": "original/t5_windup.png",
-   "sheetSha256": "6a8c2c57fc0ec0c50289224eb5959cd6616dc1830289853a4d584c32c1b5f18e",
+   "sheet": "original/t1_windup.png",
+   "sheetSha256": "cd43f1ae8fec99a8014083b80754177c415cf819ce28a1f0c8cd93f20ea7a33f",
    "sheetBox": [
-    1164,
-    153,
-    1691,
-    631
-   ],
-   "factor": 1.01279,
-   "box": [
-    282,
+    1142,
     116,
-    534,
-    484
+    1620,
+    611
+   ],
+   "factor": 0.92593,
+   "box": [
+    306,
+    142,
+    443,
+    458
    ],
    "setBy": "rear heel"
   },
   "windup-3": {
-   "sheet": "original/t5_windup.png",
-   "sheetSha256": "6a8c2c57fc0ec0c50289224eb5959cd6616dc1830289853a4d584c32c1b5f18e",
+   "sheet": "original/t1_windup.png",
+   "sheetSha256": "cd43f1ae8fec99a8014083b80754177c415cf819ce28a1f0c8cd93f20ea7a33f",
    "sheetBox": [
-    1764,
-    234,
-    2168,
-    636
+    1685,
+    147,
+    2166,
+    614
    ],
-   "factor": 1.01279,
+   "factor": 0.92593,
    "box": [
-    276,
-    193,
-    409,
-    407
+    275,
+    168,
+    445,
+    432
    ],
    "setBy": "rear heel"
   },
