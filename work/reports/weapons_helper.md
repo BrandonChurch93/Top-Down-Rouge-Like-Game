@@ -2,6 +2,46 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE TELLS, MY HALF, ON THE LANDED T54 MAIN (Dec 6, 2026, 8:56 PM MT)
+
+THE ONE SHA: the head of agent/helper-ring, this report's commit, whose one parent is the measured merge
+a85dcd7c28722d047091f3bcaea7528d2bfa5488 = 49f00809 (the two sections below) merged with main
+6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (round T54 landed; the lead's mail of 8:19 PM MT). A merge commit
+with the trailer, no rebase, no force; no clash. Free space read before the fetch: 4,239 MB; fetched by the
+full sha. The trailer check `git log 6315bbcc..HEAD --format="%h|%(trailers:...)|%s"`: no empty middle field.
+It goes to the WEAPONS BUILDER for the one sha of the tells row through him.
+
+WHAT IT HOLDS over main 6315bbcc: what the two sections below name, nothing more: the tell of a dive at the
+foe (storm_falcons.ts `flock`), the carrier hits_before, dive_tell.test.ts, hunt_rise_cut.test.ts, the two
+turned cases of contract3.test.ts, tests/sound/hunt.ts (`huntRide` alone). My T54 piece (the snares at a
+locked ring's wall, aac0cdd5) is in main now; row O1806 closes with it.
+
+THE CARRIED ROWS DO NOT MOVE on the landed main: hits_before.test.ts is green on the merge with the rows as
+written on aac0cdd5 (the tree before the tell); none was written anew.
+
+MEASURED ON EXACTLY a85dcd7c (clean tree; two cores):
+- `npx tsc --noEmit -p .`: exit 0 (8:52 PM). `npm run build`: exit 0 (8:53 PM).
+- the weapons folder (`nice npx vitest run tests/sim/weapons`), ALONE on the machine, 8:20:16-8:38:30 PM,
+  exit 0: 107 files, 3,192 tests: 3,191 passed, 0 failed, 1 skipped (blight_curse.real.test.ts, "OWED: the
+  real enemies note no departure yet", not mine).
+- the quick list (tests/sim/contract tests/sim/integration tests/sim/loop tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts
+  tests/sim/rider/walls-clip.test.ts, niced), ALONE on the machine, 8:38:37-8:52:43 PM, exit 0: 167 files,
+  1,485 tests: 1,444 passed, 0 failed, 37 skipped, 4 todo.
+- my files and the ones I turned (the fourteen of tests/sim/weapons and tests/sound/hunt.test.ts) at
+  field_zoom_start 0.75 and at 1.00 (laid in the working tree, then put back): 15 files, 620 tests, 620
+  passed, 0 failed at each (8:54-8:56 PM).
+NOT RUN on a85dcd7c, by name: the whole `npm test`; the built page checks; tests/scenes (measured on
+0caa079c before the merge: 0 failed); tools/replay.mjs as a tool (tests/bots/replays.test.ts is in the quick
+list); any bot's ride.
+KNOWN RED: none measured. MANIFEST.json: not moved by me (the merge takes main's).
+Files outside my folders: tests/sound/hunt.ts (the lead's ruling, the sound builder's yes); in the builder's
+lend but his file: tests/sim/weapons/contract3.test.ts (his yes of 7:05 PM).
+
+OWED rev 153 (read 8:20 PM): no row of mine waits on nothing (O1806 closes with T54's landing; O1388 is not
+owed). My pick, mailed to the lead at 8:20 PM: a part of the weapons builder's half of the tells row, by his
+line, red first.
+
 ## THE SCENES MEASURED, AND THE PAIR'S BRANCH WALKED (Dec 6, 2026, 7:18 PM MT)
 
 By the lead's word of 6:53 PM MT on 0caa079c5378e6970f8e8cd16d9f7b8d11f16d74 (the section below). THE ONE SHA:
