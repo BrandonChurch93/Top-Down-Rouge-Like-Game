@@ -32,7 +32,7 @@ The widest draw of a file is its own width times the largest scale it is drawn a
 
 CUT WIDER THAN ANY USE: 21 files, 10,577,760 B loaded (10.6 MB). REASONED from the measure, nothing cut: each at its widest draw would load 9,183,592 B, 1,394,168 B less (1.4 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
 
-DRAWN LARGER THAN CUT in some window: 51 files; in a judged window: 31. AT ITS OWN SIZE: 40. NOT DRAWN by the page: 11.
+DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 32. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 11.
 
 The largest free trims, by the bytes a cut to the widest draw would give back:
 
@@ -61,7 +61,7 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 
 ## Drawn larger than cut
 
-The 51 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more. REASONED, nothing made: every one cut at its widest draw would load 58,964,644 B more than now; each of the 31 that a judged window draws larger, cut at its widest draw in a judged window, 35,136,504 B more.
+The 52 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more. REASONED, nothing made: every one cut at its widest draw would load 58,980,544 B more than now; each of the 32 that a judged window draws larger, cut at its widest draw in a judged window, 35,152,404 B more.
 
 | File | px | Drawn at, times its cut (window; layout) | In a judged window, times its cut (window) | The kept original | Its px | Holds the px of the widest draw |
 |---|---|---|---|---|---|---|
@@ -116,6 +116,7 @@ The 51 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/bar.xp.track.rim.png` | 2048 x 52 | 1.04 (3840 x 2160; banish_confirm/banish_carried_computer) | 0.65 (2048 x 1536) | `original/redraw/bar.xp.track.track.webp` | 2056 x 52 | no |
 | `kit/bar.xp.track.webp` | 2048 x 52 | 1.04 (3840 x 2160; banish_confirm/banish_carried_computer) | 0.65 (2048 x 1536) | `original/redraw/bar.xp.track.track.webp` | 2056 x 52 | no |
 | `kit/bar.xp.track.well.under.png` | 146 x 52 | 1.04 (3840 x 2160; banish_confirm/banish_carried_computer) | 0.65 (2048 x 1536) | `original/redraw/bar.xp.track.track.webp` | 2056 x 52 | no |
+| `kit/section.strip.iron.tall.webp` | 1896 x 230 | 1.00 (2556 x 1179; chest/chest_peak_three_sideways_phone_t150) | 1.00 (2556 x 1179) | `original/section.strip.iron.webp` | 2078 x 214 | no |
 
 ## Every file
 
@@ -179,10 +180,10 @@ The 51 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/panel.frame.webp` | 752 x 701 | 2,108,608 | 746 (0.992; 1290 x 2796; abandon_confirm/abandon_and_ride_upright_phone) | 682 | 6 |  | banish_confirm, controller_lost, level_up, pause, revive_prompt, save_notices, teach_captions | credits, end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, mount_won, refund_confirm, upgrades, victory |  |
 | `kit/box.block.webp` | 2048 x 229 | 1,875,968 | 5340 (2.607; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 4038 | -3292 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm | defeat, victory |  |
 | `kit/chest.front.closed.png` | 860 x 537 | 1,847,280 | 860 (1.000; 3840 x 2160; chest/chest_lands_computer) | 524 | 0 |  | chest (awaited) |  |  |  |
-| `kit/section.strip.iron.tall.webp` | 1896 x 230 | 1,744,320 | not drawn by the page |  |  |  | chest (awaited) |  |  |  |
+| `kit/section.strip.iron.tall.webp` | 1896 x 230 | 1,744,320 | 1905 (1.004; 2556 x 1179; chest/chest_peak_three_sideways_phone_t150) | 1905 | -9 |  | chest (awaited) |  |  |  |
 | `kit/button.disabled.png` | 2048 x 210 | 1,720,320 | 3160 (1.543; 3840 x 2160; title/first_ride_other_tab_not_approved_computer) | 2517 | -1112 |  | banish_confirm, level_up | save_notices, settings | buy_confirm, upgrades |  |
 | `kit/banner.save.png` | 1337 x 285 | 1,524,180 | 1972 (1.474; 1290 x 2796; main_menu/cannot_save_not_approved_upright_phone_t150) | 1802 | -635 |  | save_notices | save_notices, settings |  |  |
-| `kit/section.strip.iron.webp` | 1896 x 198 | 1,501,632 | 1896 (1.000; 2556 x 1179; chest/chest_peak_three_sideways_phone_t150) | 1896 | 0 |  | chest, teach_captions |  |  |  |
+| `kit/section.strip.iron.webp` | 1896 x 198 | 1,501,632 | not drawn by the page |  |  |  | chest, teach_captions |  |  |  |
 | `kit/header.plate.png` | 1390 x 240 | 1,334,400 | 1732 (1.246; 3840 x 2160; chest/chest_burst_computer) | 1390 | -342 |  | banish_confirm, chest, evolution, evolve_fuse_choice, fusion, level_up, teach_captions |  | mount_won |  |
 | `kit/well.art.png` | 564 x 540 | 1,218,240 | 1030 (1.826; 3840 x 2160; codex_bestiary/land_filter_selected_computer_t125) | 930 | -466 |  | banish_confirm, chest (awaited), controller_lost, level_up, pause, teach_captions | end_run_confirm, leave_prompt, restart_confirm | buy_confirm |  |
 | `kit/button.gold.png` | 842 x 300 | 1,010,400 | 910 (1.080; 3840 x 2160; kit_swatch/swatch_computer) | 725 | -68 |  | banish_confirm, chest, controller_lost, evolution, fusion, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm | buy_confirm, defeat, mount_won, refund_confirm, upgrades, victory |  |

@@ -3,6 +3,7 @@
 import { buildModules, createSim } from '../../src/sim/index';
 import type { SimEvent } from '../../src/sim/index';
 import { BED_SEEDS, CAP_STEPS, EveryTickRider, ScriptedRider, start } from '../sim/integration/bed';
+import { rideBegun } from './read';
 
 export { BED_SEEDS, start };
 
@@ -12,6 +13,7 @@ export interface Ride {
 }
 
 export function ride(seed: number, everyTick: boolean): Ride {
+  rideBegun();
   const sim = createSim(start, seed, 'computer', buildModules());
   const rider = everyTick ? new EveryTickRider(seed) : new ScriptedRider(seed);
   const events: SimEvent[] = [];

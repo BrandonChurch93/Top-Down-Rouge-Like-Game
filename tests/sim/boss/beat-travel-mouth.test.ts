@@ -51,7 +51,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { TAU, hypot } from '../../../src/core/math';
 import { levels } from '../../../src/data/index';
-import { shotStrays } from '../../../src/sim/contract/index';
+import { shotStrays, wholeOf } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, Vec } from '../../../src/sim/contract/index';
 import type { Ground, Travel } from '../../../src/sim/boss/beat';
 import type { RoleName } from '../../../src/sim/boss/role';
@@ -381,7 +381,7 @@ describe('a shot a signature\'s ground sends along a lane says its mouth and how
         // A tell of no length is none only after the first loop (role.ts, tellSeconds: the first loop's is longer).
         }, undefined, (fx) => loopOf(fx).loop >= 1, (fx) => {
           const h = fx.state.hazards.find((x) => x.attack === NAME);
-          if (h) seen.push({ tick: fx.state.clock.tick, phase: h.phase, shape: { ...h.shape } });
+          if (h) seen.push({ tick: fx.state.clock.tick, phase: h.phase, shape: { ...wholeOf(h.shape) } });
         });
         const label = `${how}, as a ${as}`;
         expect(laidOn, `${label}: the ground was asked`).toBeGreaterThanOrEqual(0);

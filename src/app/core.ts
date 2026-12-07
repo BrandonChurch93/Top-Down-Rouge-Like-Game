@@ -52,7 +52,7 @@ import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
-import { momentData, partsData, stageData } from './hand-moment/data';
+import { momentData, partsData, restData, stageData } from './hand-moment/data';
 import { asked as handAsked, shown as handShownOf, start as handStart } from './hand-moment/index';
 import type { Player as HandPlayer } from './hand-moment/index';
 import { partsOf } from './hand-moment/parts';
@@ -251,6 +251,29 @@ export interface Core {
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
   /**
+   * A FINGER LANDED ON A CONTROL OF THE OPEN HAND (kit/addenda/037, rule 4: "the sheet over the card, wherever a
+   * finger rests on a card for `level_up_long_press_s`, on every shape. A long press never chooses, and lifting
+   * the finger closes the sheet"). True where the control is a card or a tool of a hand that takes presses: the
+   * press is HELD BACK, nothing is chosen at the landing, and the rest is counted in the steps of the page's
+   * loop; from the step it is whole `RunFacts.handDetail` says what the finger rests on. False for every other
+   * control and while the hand's gate is shut: the press acts as it always did. A finger that leaves its landing
+   * is told by `handLift` too, and what it says is then dropped.
+   */
+  handRest(control: { id: string; name: string }): boolean;
+  /**
+   * The finger of `handRest` lifted. `tap`: it lifted before the rest was whole, and the press is the caller's
+   * to act now. `read`: the detail stood; nothing is chosen. `none`: no finger rested (the hand closed under it).
+   * The detail is gone in every case.
+   */
+  handLift(): 'tap' | 'read' | 'none';
+  /**
+   * WHAT HAS THE FOCUS ON THE OPEN HAND (kit/addenda/037, rule 4: "the detail strip, wherever a card or a tool
+   * has the focus of a mouse, keys or a controller, on every shape"): the page tells the control its mouse is
+   * over, or its keys' or its controller's focus is on; null for none. `RunFacts.handFocus` says it where the
+   * control is a card or a tool of a hand that takes presses, and nothing else. It presses nothing.
+   */
+  handFocus(control: { id: string; name: string } | null): void;
+  /**
    * The device that last steered, as the ride's lesson draws it (game-plan/SCREENS-run.md l.889: "the icon of
    * the device last used ... it changes at once when the player changes device"). The page tells it; until it
    * has, the window's own touch says which (deviceNow).
@@ -361,6 +384,9 @@ const ELSEWHERE = 'elsewhere';
 const SETTINGS_EXPORT = 'menu.settings.export';
 /** The rules' input of a page out of sight, and the reason of its checkpoint (src/sim/contract/inputs.ts; exact-rules l.121, H2). */
 const BACKGROUND = 'background';
+/** A card of the open hand as a control names it, by its visible position; and what every tool's control begins with. */
+const HAND_CARD = /^card:(\d+)$/;
+const HAND_TOOL = 'run.card.tool_';
 /** The player's setting that governs a focus lost while the page is still seen (GAME-PLAN-settings.md l.56). */
 const PAUSE_ON_FOCUS_LOSS = 'pause_on_focus_loss';
 /** The save's word for a Take over asked of this page (src/app/save/saves.ts, ClaimEvent), and the rules' word for Pause's checkpoint. */
@@ -692,6 +718,7 @@ export function createCore(options: CoreOptions): Core {
     last = { start: structuredClone(start), capRow };
     ui = runUi();
     handPlayer = handStart();
+    resting = null;
     ruleStood = false;
     lessonBefore = lessonShown(sim.state);
     fixed = null;
@@ -1237,7 +1264,7 @@ export function createCore(options: CoreOptions): Core {
         if (control === 'run.card.cancel' || control === 'run.card.tool_banish') { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
         return 'none';
       }
-      const card = /^card:(\d+)$/.exec(control);
+      const card = HAND_CARD.exec(control);
       if (card) {
         const position = Number(card[1]);
         if (position >= overlay.cards.length) return 'none';
@@ -1273,7 +1300,7 @@ export function createCore(options: CoreOptions): Core {
         return 'input';
       }
       if (overlay.stage === 'choice') {
-        const card = /^card:(\d+)$/.exec(control);
+        const card = HAND_CARD.exec(control);
         if (card) {
           const choice = overlay.choices[Number(card[1])];
           return choice === undefined ? 'none' : send({ type: 'prompt', prompt: 'chestChoice', choice });
@@ -1568,6 +1595,13 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function step(): boolean {
+    const took = stepRules();
+    // The finger's rest on the open hand is counted on every step of the page, whatever the rules took, and
+    // after the moment's own count, so it ends on the very step the hand stops taking presses.
+    restStep();
+    return took;
+  }
+  function stepRules(): boolean {
     // The loop threw in a ride: the rules take no more steps on this page.
     if (halted) return false;
     if (sim === null) return false;
@@ -1710,6 +1744,73 @@ export function createCore(options: CoreOptions): Core {
     if (!answer.hold) return answer.send;
     handShows(state);
     return null;
+  }
+
+  /**
+   * THE FINGER'S REST ON THE OPEN HAND (`Core.handRest`; kit/addenda/037, rule 4): what the finger landed on
+   * and the page steps it has rested since. Null: no finger rests.
+   */
+  let resting: { on: { card: number } | { tool: string }; steps: number } | null = null;
+  /**
+   * Whether a finger may rest on the hand for its detail: a hand stands open and takes presses.
+   * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, says "wherever a finger rests on a card" and
+   * names no part of the moment): only while the hand takes a press, so not in the entrance, where the cards
+   * are still rising, nor in the choice (rule 12: "no other press is taken meanwhile"), nor under Pause, the
+   * lost controller's prompt or the Banish's asking, where the hand's own screen does not stand.
+   */
+  function restable(state: State | null): state is State {
+    if (state === null || state.run.end !== null || state.run.pause !== null || ui.controllerLost || playback) return false;
+    const overlay = state.run.overlay;
+    if (overlay === null || overlay.kind !== 'hand' || overlay.banishAsk !== null) return false;
+    return !handShut() && state.run.gateTick >= overlay.inputFrom;
+  }
+  /** What a control of the hand is to the detail on demand: a card by its visible position, a tool by its name in the layout; null for any other. */
+  function handOn(control: { id: string; name: string }): { card: number } | { tool: string } | null {
+    const card = HAND_CARD.exec(control.id);
+    return card !== null ? { card: Number(card[1]) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+  }
+  /**
+   * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
+   * names no part of the moment): the fact of the focus stands where the finger's may, while the hand takes a
+   * press (`restable`), so the strip comes with the gate and goes with the choice.
+   */
+  function handFocus(control: { id: string; name: string } | null): void {
+    const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
+    if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
+  }
+  /**
+   * The rest, counted once a page step; from the step it is whole (`level_up_long_press_s`, read by the
+   * moment's one reader, src/app/hand-moment/data.ts `restData`) the fact says what the finger rests on.
+   */
+  function restStep(): void {
+    const open = restable(sim === null ? null : sim.state);
+    // The focus's fact goes with the hand, untold.
+    if (!open && (ui.handFocus ?? null) !== null) ui.handFocus = null;
+    if (resting === null) return;
+    if (!open) { resting = null; ui.handDetail = null; return; }
+    resting.steps += 1;
+    if (resting.steps >= ticksOf(restData().longPressS)) ui.handDetail = resting.on;
+  }
+  /**
+   * PICK (rule 4 names the card; l.131, rule 5: a tool's "reason on demand", and the planning's point 20,
+   * "Phone: a long press shows the caption"): a finger on a TOOL is held back as one on a card is, so a tool
+   * too acts at the lift of a tap and never by a long press.
+   */
+  function handRest(control: { id: string; name: string }): boolean {
+    // A finger that lands anew ends the rest of the one before it.
+    if (resting !== null) { resting = null; ui.handDetail = null; }
+    if (!restable(sim === null ? null : sim.state)) return false;
+    const on = handOn(control);
+    if (on === null) return false;
+    resting = { on, steps: 0 };
+    return true;
+  }
+  function handLift(): 'tap' | 'read' | 'none' {
+    if (resting === null) return 'none';
+    const read = (ui.handDetail ?? null) !== null;
+    resting = null;
+    ui.handDetail = null;
+    return read ? 'read' : 'tap';
   }
 
   /**
@@ -2025,6 +2126,9 @@ export function createCore(options: CoreOptions): Core {
       if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },
     setRideDevice(device) { deviceTold = device; },
+    handRest,
+    handLift,
+    handFocus,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
       ui.controllerLost = lost;

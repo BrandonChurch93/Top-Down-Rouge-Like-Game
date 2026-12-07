@@ -1,6 +1,8 @@
 // The builder's own look at the Muster Line's row where it hurts (muster-band.ts; the lead's rulings of Dec 6,
 // 2026, 3:14 and 3:19 PM MT), from the dev page (dev/index.html):
-//   node src/scenes/level/dev/muster-still.mjs --main SHA [--window wide] [--level LA1.1] [--bare]
+//   node src/scenes/level/dev/muster-still.mjs --main SHA [--window wide] [--level LA1.1] [--bare] [--guards]
+// --guards lays land 1's three guards on each side by hand (Hazard.figures; row-figures.ts) and adds THEIR
+// proof, read back from the drawn picture: the pixels that differ with the figures held aside.
 // The row is laid by hand on the demo state (dev.ts, loadMuster): it is NO ride of the rules and no still of
 // the game, and the band is the scene's STAND-IN, never shown as art. The game's packs are entered (the
 // marks' painter paints the marks and the band as it paints every strike of a lane); --bare enters none (the
@@ -22,6 +24,7 @@ const name = typeof a.window === 'string' ? a.window : 'wide';
 if (!cfg.windows[name] || typeof cfg.windows[name] !== 'object') { console.error(`muster still: there is no window "${name}" in config/showcase.json`); process.exit(1); }
 const level = typeof a.level === 'string' ? a.level : 'LA1.1';
 const bare = Boolean(a.bare);
+const guards = Boolean(a.guards);
 // The script's own framing: the share of the march at each still (under 0 the tell), how many times larger the cut is, its room about the bands in their half depths.
 const STOPS = [['tell', -1], ['live-third', 1 / 3], ['live-two-thirds', 2 / 3]];
 const TIMES = 2;
@@ -67,10 +70,11 @@ try {
     if (!world.shared || world.faults.length) throw new Error(`the packs did not stand (shared ${world.shared}, land ${world.land}; ${world.faults.join(' | ') || 'no fault given'})`);
   }
   for (const [label, share] of STOPS) {
-    const shot = await page.evaluate(([s, times, room]) => {
-      const got = window.sceneDev.loadMuster('computer', s);
+    const shot = await page.evaluate(([s, times, room, withGuards]) => {
+      const got = window.sceneDev.loadMuster('computer', s, withGuards);
       const whole = window.sceneDev.png(0, 'none');
       const proof = window.sceneDev.musterProof();
+      const guardsProof = withGuards ? window.sceneDev.guardsProof() : null;
       const stage = document.getElementById('stage');
       const pad = got.halfPx * room;
       const x0 = Math.max(0, Math.floor(got.x0 - pad)), x1 = Math.min(stage.width, Math.ceil(got.x1 + pad));
@@ -81,16 +85,20 @@ try {
       c.imageSmoothingEnabled = false;
       window.sceneDev.show(0, 'none');
       c.drawImage(stage, x0, y0, x1 - x0, y1 - y0, 0, 0, cut.width, cut.height);
-      return { got, whole, proof, cut: cut.toDataURL('image/png'), box: [x0, y0, x1, y1] };
-    }, [share, TIMES, ROOM]);
+      return { got, whole, proof, guardsProof, cut: cut.toDataURL('image/png'), box: [x0, y0, x1, y1] };
+    }, [share, TIMES, ROOM, guards]);
+    if (guards) {
+      console.log(`muster still: ${label}: the guards: ${shot.guardsProof.figures} figures in the state; ${shot.guardsProof.differ} pixels differ with them held aside, in x ${shot.guardsProof.x0} to ${shot.guardsProof.x1}, y ${shot.guardsProof.y0} to ${shot.guardsProof.y1}`);
+      if (shot.guardsProof.differ <= 0) { failed = true; console.error(`muster still: ${label}: the picture is the same with the guards held aside (${shot.guardsProof.differ}): no guard is drawn`); }
+    }
     const live = share >= 0;
     if (live && shot.proof.differ <= 0) { failed = true; console.error(`muster still: ${label}: the picture is the same with the band held aside (${shot.proof.differ}): no band is drawn`); }
     if (!live && shot.proof.differ !== -1) { failed = true; console.error(`muster still: ${label}: a band is listed in the tell (${shot.proof.differ})`); }
     for (const [url, percent, w, h] of [[shot.whole, 100, width, height], [shot.cut, TIMES * 100, (shot.box[2] - shot.box[0]) * TIMES, (shot.box[3] - shot.box[1]) * TIMES]]) {
       const bytes = pngBytes(url);
-      const file = `${OUT}/Dusk Knight - STAND-IN, not art - the Muster Line's row laid by hand, ${label}${bare ? ', no pack' : ''} - ${name}${percent === 100 ? '' : ` cut at ${percent} percent`} - main ${main} ${branch} ${head} - ${w}x${h}.${STILL_KIND}`;
+      const file = `${OUT}/Dusk Knight - STAND-IN, not art - the Muster Line's row laid by hand, ${label}${guards ? ', with land 1\'s guards' : ''}${bare ? ', no pack' : ''} - ${name}${percent === 100 ? '' : ` cut at ${percent} percent`} - main ${main} ${branch} ${head} - ${w}x${h}.${STILL_KIND}`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, percent, cutBox: percent === 100 ? null : shot.box, proof: shot.proof, level, bare, ...shot.got, drawing, browser: version, errors: [...errors], outside: [...outside] });
+      facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, percent, cutBox: percent === 100 ? null : shot.box, proof: shot.proof, guards, guardsProof: shot.guardsProof, level, bare, ...shot.got, drawing, browser: version, errors: [...errors], outside: [...outside] });
       console.log(`muster still: ${file}  ${w}x${h} at ${percent} percent, ${bytes.length} B; ${shot.got.phase}, share ${share}; ${shot.proof.differ} pixels differ with the band held aside, in x ${shot.proof.x0} to ${shot.proof.x1}, y ${shot.proof.y0} to ${shot.proof.y1}`);
     }
   }

@@ -2,7 +2,8 @@
 // Barkskin Treant of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.203 to l.210; its kind is EN12's
 // treant) and the Giant Mire Troll of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.206 to l.210; its kind is
 // EN14's troll) and the Giant Sandstone Golem of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.243 to l.258;
-// its kind is EN16's golem). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
+// its kind is EN16's golem) and the Giant Blackthorn Knight of land 7 (game-plan/boss-cards/LA7-gloaming-glade.md
+// l.231 to l.242). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { stepHz } from '../plan';
 import type { BigClips } from './big';
 import { even } from './big';
@@ -15,6 +16,7 @@ import { bigTimes, codeMotionOfBig, giantMovePoseRate, giantShadowShare, kitOfLa
 export const GIANT_TREANT_PART: PartName = 'body-la2-giant-barkskin-treant';
 export const GIANT_TROLL_PART: PartName = 'body-la3-giant-mire-troll';
 export const GIANT_GOLEM_PART: PartName = 'body-la4-giant-sandstone-golem';
+export const GIANT_KNIGHT_PART: PartName = 'body-la7-giant-blackthorn-knight';
 
 /** The names the boss module gives a giant Heavy's two attacks (src/sim/boss/index.ts, AttackName). */
 const SHOVE = 'shove';

@@ -11,6 +11,7 @@
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, read by its place in the plan's words (THE SEAM OF THE DATA: the data names none of them).
 import { atan2 } from '../../../core/math';
+import { wholeOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { followedBy, frontFoot, hold, holdInRing, laid, lay, layLane, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
@@ -122,7 +123,7 @@ function ironThurible(code: string, heading: string): LordCard {
       // printed footprint is drawn from the shape that hurts, so the told fan left the ground the tick the
       // censer swung (LORD 59, MEASURED). The word is the contract's of a fan whose front travels inside it
       // (T53, DANGER_MARK_KINDS: "a wedge that crosses" is such a front).
-      h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
+      h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {
@@ -191,7 +192,7 @@ function bellowsClose(code: string, heading: string): LordCard {
       // no printed footprint is drawn from the shape that hurts, so the told bands left the ground the tick
       // their fronts began (LORD 59, MEASURED). The word is the contract's of a ring whose front travels
       // inside it (T53, DANGER_MARK_KINDS).
-      for (const h of [outer, inner]) h.mark = { kind: 'ring.front', shape: { ...h.shape }, from: c.state.clock.tick };
+      for (const h of [outer, inner]) h.mark = { kind: 'ring.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {
@@ -342,7 +343,7 @@ function hungChain(code: string, heading: string): LordCard {
       // PICK (l.533 names the far edge and no side; the strike's PICK below): the head turns with the
       // state's growing angle, so the word is the head's of that turn; the word of a head that turns
       // against it is written by no card of this file. To undo: the word, with the strike's turn.
-      sweep.mark = { kind: 'sweep.head', shape: { ...sweep.shape }, from: c.state.clock.tick };
+      sweep.mark = { kind: 'sweep.head', shape: { ...wholeOf(sweep.shape) }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {
@@ -430,7 +431,7 @@ function lastDraught(code: string, heading: string): LordCard {
         // Each funnel is PRINTED, whole, from this tick to its front's last live tick, as A2's fan is (l.28,
         // l.31; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the front that hurts runs inside it (rush,
         // above). The word is the contract's of a fan whose front travels inside it: a funnel is a sector.
-        h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
+        h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
       });
       return of;
     },
