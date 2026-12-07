@@ -91,6 +91,8 @@ const SHARES = 3;
 const END_SHARE = 0.4;
 // How far from a line's middle toward its side a place is asked that lies in the one line of the two alone, in shares of half the breadth.
 const EDGE_SHARE = 0.85;
+// The closing wedge's trials: the places asked on a join, so many to the pale line's breadth.
+const JOIN_GRID = 5;
 const N = paintNumbers();
 const W = widths(N, POINT_L, true);
 const IVORY = parseInt(settingWord('edge_ivory_rgb').slice(1), 16);
@@ -538,6 +540,57 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
       const cut = edges(mark, LATER, rider(box));
       expect(cut.some((p) => p.shape === 'fade')).toBe(true);
       expect(tris(cut)).toEqual(tris(whole));
+    });
+
+    it(`${shape}: a body at the far end of a side, farther from the join than the fade's length: on the join every place wears what the whole lines lay there, what a line reaches from its side into the join too`, () => {
+      const whole = edges(mark, LATER, NO_RIDER);
+      const { join, mid, sides } = joinOf(mark);
+      // About the join: as far from its middle as its farthest corner.
+      const about = Math.max(...join.flat().map((c) => Math.hypot(c[0] - mid.x, c[1] - mid.y)));
+      const top = (on: Part[], x: number, y: number): { colour: number; strength: number } | null => {
+        const last = on[on.length - 1];
+        return last ? { colour: last.colour, strength: strengthAt(last, x, y) } : null;
+      };
+      for (const side of sides) {
+        const box = boxOnSide(side, pieceLength(side.piece) - W.pale);
+        const cut = edges(mark, LATER, rider(box));
+        expect(cut.some((p) => p.shape === 'fade')).toBe(true);
+        expect(tris(cut)).toEqual(tris(whole));
+        const onWhole = lister(whole);
+        const onCut = lister(cut);
+        const step = W.pale / JOIN_GRID;
+        let lit = 0;
+        for (let x = mid.x - about + step * SKEW; x < mid.x + about; x += step) {
+          for (let y = mid.y - about + step * SKEW; y < mid.y + about; y += step) {
+            if (!join.some((t) => fromTriangle(t, x, y) < SAME)) continue;
+            const was = top(onWhole(x, y), x, y);
+            if (was) lit++;
+            expect(top(onCut(x, y), x, y), `the place ${x.toFixed(4)}, ${y.toFixed(4)} about the join`).toEqual(was);
+          }
+        }
+        expect(lit).toBeGreaterThan(0);
+      }
+    });
+
+    it(`${shape}: a body in a corner of the bounds of a triangle of the join, beside the triangle and not on it, does not take the join`, () => {
+      const { join } = joinOf(mark);
+      // Of every triangle the corners of its upright bounds, drawn in a little: the one farthest from the whole join.
+      const half = W.pale / JOIN_GRID;
+      let best: { x: number; y: number; off: number } | null = null;
+      for (const t of join) {
+        const xs = t.map((c) => c[0]);
+        const ys = t.map((c) => c[1]);
+        for (const x of [Math.min(...xs) + half * 2, Math.max(...xs) - half * 2]) {
+          for (const y of [Math.min(...ys) + half * 2, Math.max(...ys) - half * 2]) {
+            const off = Math.min(...join.map((u) => fromTriangle(u, x, y)));
+            if (!best || off > best.off) best = { x, y, off };
+          }
+        }
+      }
+      expect(best!.off, 'a corner of the bounds clear of the join').toBeGreaterThan(half * 2);
+      const box = boxAbout(best!.x, best!.y, half, half);
+      const cut = edges(mark, LATER, rider(box));
+      expect(tris(cut).length, 'the join is laid, whole or at its one strength').toBe(4);
     });
 
     it(`${shape}: the first tick of a strike and the attacks highlighted: the join at its one strength, the law held`, () => {
