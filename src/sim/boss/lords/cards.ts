@@ -3,7 +3,7 @@
 // which of his cards is which kind and writes what is his alone. No number of the game is typed here: every
 // time, reach, width and angle is the card's own measure in the data (numbers.ts).
 import { attackCard } from '../../../data/index';
-import { sweepWordOf } from '../../contract/index';
+import { sweepWordOf, wholeOf } from '../../contract/index';
 import type { DamageClass, Shape, Vec } from '../../contract/index';
 import { callHelpers, endNeutral, frontFoot, helpersAlive, holdInRing, laid, lay, layLane, liveNeutral, neutralMark, runs, spend } from './frame';
 import type { CardCtx, LordCard } from './frame';
@@ -96,7 +96,7 @@ export function fanCard(code: string, heading: string, turn: 1 | -1, m: FanMeasu
       // The swept cone's mark (the contract's T52, DANGER_MARK_KINDS): the word of the blade's turn, the
       // WHOLE fan as laid at this lock, from this tick. The strike rewrites `shape`, the part that hurts,
       // and never this.
-      if (m.edge) h.mark = { kind: sweepWordOf(turn), shape: { ...h.shape }, from: c.state.clock.tick };
+      if (m.edge) h.mark = { kind: sweepWordOf(turn), shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {

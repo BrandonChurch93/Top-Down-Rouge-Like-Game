@@ -36,8 +36,9 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `clip.ts` | The walls' clip: `isHazardClip`, `clipCentre`, `clipStrays` (the guard), `clipWalls`, `clipCuts`, `clippedAt` (the one reading of `Hazard.clip`), `cutFrom` (the same reading from a place that is no hazard's centre) |
 | `pieces.ts` | A piece of one drawn thing: `thingOf`, `piecesOf` (the one reading of `Hazard.pieceOf`), `pieceEndsOf` (a piece's two ends), `piecePathOf` (the raw middle line of a thing, each joint once), `pieceStrays` (the guard, which the bed asks of every ride). |
 | `gate-pass.ts` | A body that passes a gate: `passerOf` (the one reading of `Enemy.passesGates`), `gatePassStrays` (the guard) |
+| `sent.ts` | A helper its boss sends or stands still: `sentTo`, `harmlessAt`, `pausedAt` (the one readings of `Enemy.goTo`, `harmlessUntil`, `pausedUntil`), `sentStrays` (the guard) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
-| `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded` |
+| `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded`. O199: `hitPlace` (where a mark's or a shot's hit on the knight comes from), `riderHitPosStrays` (the guard of `riderHit.pos`) |
 
 ## What a module is
 
@@ -630,7 +631,16 @@ THE FLIP, STEP ONE (O1300; the lead's order of Dec 6, 2026, 5:12 PM MT and rulin
 
 Held by `tests/sim/contract/hazard-hole-readers.test.ts` and one test of `tests/sim/integration/solid-to-be.test.ts`. The probe again, MEASURED Dec 6, 2026, 5:15 PM MT on `f5874216` with the one word flipped in a scratch tree and turned back (`npx tsc --noEmit -p .`): 49 lines of fault in 16 files, against the 459 in 63 of Dec 3. Five files were the contract's (`pieces.ts`, the two of the solid to be, `world-bolt-path.test.ts`, and the line of `contract3c.test.ts` that says "not flipped yet", which turns with the flip); the other eleven are other owners' (the lords' `baron.ts`, `cards.ts`, `monarch.ts`, `queen.ts`, `sovereign.ts`; the rider's `way-out.ts` and `walls-clip.test.ts`; the boss's `marks-seen.ts`, `marks-window.ts`, `beat-travel-mouth.test.ts`; `src/world/rider/dev/level.ts`), each a hazard's shape handed where an `AnyShape` is asked. The probe is a command and no test: the compiler of this tree has no reader a test can call (`typescript` 7 ships the `tsc` program alone), so the count stands by the command's output, handed with the sha.
 
-STEP TWO, ruled and not in this cut (the lead, 5:20 PM MT): the one word, the line of `contract3c.test.ts`, and `wholeOf` on each of those other owners' lines, lent by name, in ONE sha over the main that round T54 lands.
+STEP TWO, ruled and not in that cut (the lead, 5:20 PM MT): the one word, the line of `contract3c.test.ts`, and `wholeOf` on each of those other owners' lines, lent by name, in ONE sha over the main that round T54 lands.
+
+THE FLIP, STEP TWO: DONE (O1300; Dec 6, 2026, 8:20 PM MT; over main `6315bbcc`). `Hazard.shape` is a `HazardShape`: a hazard may be laid with a hole by `addHazard`, with no cast. In the one sha:
+
+- the one word in `types.ts`, and the line of `contract3c.test.ts` that said "not flipped yet", turned;
+- `wholeOf` on the lines of the other owners, lent by name by the lead (5:20 and 5:41 PM MT), and nothing else on those lines: the lords' marks (`baron.ts` 2, `cards.ts` 1, `monarch.ts` 4, `queen.ts` 2, `sovereign.ts` 1: a hazard's printed mark is an `AnyShape`, so a mark copied from the hazard's shape is its whole); the boss's test helpers `tests/sim/boss/marks-seen.ts` (3), `marks-window.ts` (1) and `beat-travel-mouth.test.ts` (1); `src/world/rider/dev/level.ts` (1). Five of the nine files take a new import line of `wholeOf` (`baron.ts`, `monarch.ts`, `queen.ts`, `sovereign.ts`, `marks-seen.ts`); four add the word to an import they had. No hazard carries a hole yet, so each of those lines reads as it did: `wholeOf` of a shape with no hole is that shape.
+- THE WAY OUT'S LIST TAKES THE HOLE: `LaidShape.shape` (`modules.ts`, the contract's own type, which the rider reads as `Laid`) is a `HazardShape` too. The rider's way out read the hole of a shape already (`tests/sim/rider/holed.test.ts`, the lead's ruling of Dec 4, 2026, 1:41 AM MT, on `LA7-gloaming-glade.md` l.54: the strip is a way), by a cast in its test; a hazard's shape now goes into its list as it is, and NO line of the rider is touched. The ruling of 5:20 PM MT lent `wholeOf` on four lines of `way-out.ts` and one of `tests/sim/rider/walls-clip.test.ts`, with a named limit (the way out reads a hazard whole); MEASURED on a scratch join with the head of round T54, that turned `tests/sim/rider/holed.test.ts` l.301 red, so the loan of those five lines is not used and there is no such limit (said to the lead, 6:35 PM MT; his yes, 6:38 PM MT).
+- Who writes the first hole: the boss's builder (the Quake of LA7, `game-plan/boss-cards/LA7-gloaming-glade.md` l.53), over this sha.
+- The probe after the flip is the whole tree's `npx tsc --noEmit -p .` itself: a line of it is a reader that was handed a hazard's shape where an `AnyShape` is asked.
+- Held by `tests/sim/integration/hazard-holed-ride.test.ts` (6 tests: by type, the hazard's and the way out's list; laid by the maker and hashed; on the real loop and the real modules a hazard with the hole over the knight rides with no fault of the bed and does not hit him, and the same hole beside him, or no hole, hits him) and by the turned line of `tests/sim/contract/contract3c.test.ts`. Red first by tsc: 5 lines.
 
 ### R71: the neutral families of a printed footprint (Dec 3, 2026; on CONTRACT 3C `ffb7d698`)
 
@@ -1349,3 +1359,43 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Not picked: a door of the contract that reckons it (the contract would need the owner's clock).
 - Who: the enemies' builder writes it (`src/sim/enemies/index.ts`, `solidsFor`); the weapons' builder reads it (`src/sim/weapons/frame.ts`, `pushEnd`). No line of theirs is moved here.
 - Held by `tests/sim/contract/enemy-passes-gates.test.ts` (7 tests). Red first: 5 of 7 and tsc 2 lines (74ea36fd).
+
+### How far a shape in flight has flown since its turn: `WeaponShape.sinceTurn` (Dec 6, 2026, 5:47 PM MT; the lead's yes of 5:41 PM MT, the effects painter's ask through the scene builder, 5:46 PM MT)
+
+- WHY: a Rune Stone turns at a foe and at its box's edge (`BALANCE-weapons.md` l.703), and for the ticks after a corner the trace the scene draws behind a shape in flight lay along the new way, on ground the stone never crossed.
+- THE KEY (`types.ts`, on `WeaponShape`): `sinceTurn?: number`, in L, on a shape that says `flight` alone: the straight way from the place it last turned (its release, where it has never turned) to its place on this tick. Nought on the tick of a turn or of the release. Written on every tick the shape is listed.
+- THE GUARD (`shapes.ts`, `sinceTurnStrays(shapes)`): the word is a length of nought or more, on a shape in flight alone. A row of the bed.
+- Additive. Hashed where given, so a ride moves from the commit of the weapon that first writes it.
+- PICK (`types.ts`, at the bullet of `sinceTurn`; `BALANCE-weapons.md` l.703): the far end is the shape's place on this tick, not the place of the tick before. To undo: the sentence, and the writer takes the last step off.
+- Who: the weapons' builder writes it (`src/sim/weapons/rune_stones.ts` first); the scene's builder hands it on; the effects' painter has the look. No line of theirs is moved here. The scene's item says it in `arc` on a flown circle (`src/contracts/world.ts`, at `shape`; the lead's loan of Dec 6, 2026, 6:01 PM MT, one sentence, no key): that way in L, 0 where not told or nought, and the trace is then drawn as before the word. The scene's builder is the writer.
+- Held by `tests/sim/contract/shape-since-turn.test.ts` (8 tests). Red first: 6 of 8 and tsc 3 lines (51c063e6).
+- The sentence of `world.ts` is held by `tests/sim/contract/world-stone-ways.test.ts` ((C), 4 tests of its 12). Red first: 3 of 12 (e8c50ab6).
+- PICK (the lead's yes of 6:01 PM MT; the sentence of `src/contracts/world.ts` at `shape`; `BALANCE-weapons.md` l.703): `arc` 0 reads both as not told and as nought, since on the tick of a turn there is no trace to lay. To undo: a second word of the item, which is a key and the lead's.
+- The name stands as `sinceTurn` (the lead, 6:01 PM MT): `Hazard.flown` already means another length.
+
+
+### A helper its boss sends, and one it stands still: `Enemy.goTo`, `harmlessUntil`, `pausedUntil` (Dec 6, 2026, 9:02 PM MT; OWED O297, ASKS N5 and N6, the boss roles builder's ask; the lead's yes of 9:00 PM MT)
+
+- WHY: `boss-cards/LA3-blighted-mire.md` l.141, "Already risen guards walk to the indicated bank, harmless while moving"; `boss-cards/LA4-scorched-wastes.md` l.158, "pauses that opposite flank's guards for 1.0 s". The place and the pause stood in the Warlord's own bag (`src/sim/boss/warlord.ts`, `guardsTo`, `paused`), which the body's owner cannot read: a sent guard began no attack (`Enemy.holdAttackUntil`) but chased the knight with a touch that hurt, and a paused guard walked.
+- THE KEYS (`types.ts`, on `Enemy`, each optional): `goTo?: Vec` (the place its boss sends it: it walks there and stands, in place of its chase), `harmlessUntil?: Tick` (its touch lands no hit before this tick), `pausedUntil?: Tick` (it does not walk before this tick). Written by its boss alone, in `boss.move`; a place is taken off (deleted) when the sending ends, a tick is taken off or left to pass, so a word ends by itself if the boss is gone.
+- THE ONE READINGS (`sent.ts`): `sentTo(enemy)`, `harmlessAt(enemy, tick)`, `pausedAt(enemy, tick)`. The walk's reader is the body's owner, one tick later (step 6 calls `enemies.move` before `boss.move`); the touch's reader is where a body's touch is tested against the rider.
+- THE GUARD (`sent.ts`, `sentStrays(enemies)`): a place is a pair of finite numbers; a tick is a whole number from nought on, never `NO_TICK` and never null. A row of the bed.
+- Additive. Hashed where given (rule 5 of `hash.ts`), so a ride moves from the commit of the owner that first writes one, and only a ride that meets a Warlord whose guards are sent or paused. Held on the real loop: a ride whose bodies carry the three keys with no value hashes at every checkpoint as the ride without them (`tests/sim/integration/enemy-sent-ride.test.ts`).
+- NOT a stun and not the post: no status is shown for a pause (`Enemy.shown`), `Enemy.stunUntil` stays the weapons'; `Enemy.post` (R73) is not widened, its `face` is a compass word of LA8 held by `postStrays`.
+- PICK (`types.ts`, at `goTo`; `LA3-blighted-mire.md` l.141): one place for a body, as its boss names it; several sent to one place stand about it by their owner's own keeping apart. To undo: the boss writes a place for each.
+- PICK (`types.ts`, at `harmlessUntil`; `LA3-blighted-mire.md` l.141): the touch alone; a strike begun before the sending runs out as it stands. To undo: the reader of a hazard's hit asks `harmlessAt` of its owner too.
+- PICK (`types.ts`, at `pausedUntil`; `LA4-scorched-wastes.md` l.158): the feet alone, by the body's own walk; a push or a carry moves it as on any tick, and a paused body that is also sent walks on when the pause ends. To undo: one line of the owner's walk.
+- Not picked: `goTo` as `Vec | null` (the asker's form: a null is hashed and a save keeps it; an absent key is neither); one key for the walk and the harm (a boss may hold a touch off a body it sends nowhere).
+- Who: the boss roles' builder writes the three (`src/sim/boss/warlord.ts`, `writeGuards`); the enemies' builder walks and stands (`enemies.move`); the rider field's builder reads the touch (`src/sim/rider/index.ts`, the contact test). No line of theirs is moved here; their parts are movers and ride one round together on the lead's word.
+- Held by `tests/sim/contract/enemy-sent-paused.test.ts` (11 tests). Red first: 9 of 11 and tsc 6 lines (40222abc).
+
+### The place a hit on the knight came from: `riderHit.pos` (Dec 6, 2026, 9:40 PM MT; OWED O199, ASKS N3, the scene builder's ask; the lead's yes of 9:00 PM MT)
+
+- WHY: his flinch is "away from the attacker" (`BALANCE-feel.md` l.252), and the kit's request for the rider's item says of its angle "or from the hit's place" (`kit/REQUESTS.md` l.25, R9). The event named a body (`from`) and no place, so a hit no standing body dealt (a mark with no owner, a shot whose owner is gone) is drawn as met head on, against his facing (`src/scenes/level/model.ts`, its PICK at `riderHit`).
+- THE KEYS: `pos?: Vec` on the event `riderHit` (`events.ts`) and on the hit handed to `rider.hurt` (`RiderHit`, `modules.ts`). The maker of a hit names the place where it knows one; the rider sends it on as the event's `pos`. Absent = none: a reader reads `from` as before.
+- THE ONE READING (`hits.ts`): `hitPlace(shape, x, y)`, where a mark's or a shot's hit comes from for a body at a place: the middle of a circle or a ring, the apex of a sector, the nearest point of the middle line of a capsule or a box, and for a shape with a hole that of its whole.
+- THE GUARD (`hits.ts`, `riderHitPosStrays(event)`): a place is a pair of finite numbers, or the key is left out. A row of the bed's events.
+- Additive, and no hash moves by it at all: an event is no part of the state. What moves is the picture of a hit, from the commit of the scene that reads it.
+- PICK (`events.ts`, at `riderHit`; `BALANCE-feel.md` l.252): the place is where the hurt came from on the ground, not the body that owns it. To undo: the sender hands the owner's place where one stands; no reader changes.
+- Who: the rider field's builder sends (`src/sim/rider/index.ts`, `land` and its two callers); the scene's builder reads (`src/scenes/level/model.ts`, `riderHit`); the sound may. No line of theirs is moved here.
+- Held by `tests/sim/contract/rider-hit-pos.test.ts` (8 tests). Red first: 6 of 8 and tsc 4 lines (9763ecd8).
