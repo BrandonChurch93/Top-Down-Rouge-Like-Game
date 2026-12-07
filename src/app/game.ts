@@ -702,8 +702,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // (tests/doorways/ride-first-measure.mjs; the figures in work/reports/sandbox_prober.md, round T53) the
     // way back from the result screen then waited longer than his bound). Asked once a ride; no picture is
     // made, so the ride holds no more on the card, and the way back finds the bytes kept.
+    // A RIDE LEFT BEFORE ITS FIRST STEP (MEASURED Dec 6, 2026, 6:39 PM MT, tests/doorways/stand-in-check.mjs on
+    // this block merged over main d76bc4f5: Pause pressed before the rules had stepped, the run ended from the
+    // Pause; hung on the first step, the asking never came in the ride, every row left was asked from its end on
+    // and the way back waited as under the 9:59 AM ruling). PICK (the 12:29 PM ruling says "from the first step
+    // of the ride" and names no ride that takes none): they are asked for from the first picture on which the
+    // ride may step, its land entered (`world.entering`, the loop's own condition for a step), or at its end
+    // where it ends before that. Easiest to undo: the step's count in the place of the two.
     if (riding === null) brought = false;
-    else if (!brought && riding.clock.tick > 0) { brought = true; void kit.bring?.(); }
+    else if (!brought && (!world.entering() || riding.run.end !== null)) { brought = true; void kit.bring?.(); }
     if (riding === null) rideList = null;
     // A ride is on hand: the form of the plate that stands if its loop throws is asked for now, so that the
     // plate waits on no file after a fault (O1168). Nothing waits for it here.
