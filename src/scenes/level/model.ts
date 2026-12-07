@@ -37,7 +37,7 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
-import { AURA_BAR_GAP_L, AURA_MARK, SHAPE_LIVE, SHAPE_REACH, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { AURA_BAR_GAP_L, AURA_MARK, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -4249,7 +4249,8 @@ export class SceneModel {
    * With `reach`: the
    * shapes that are listed ONCE MORE as their reach (kinds.ts, SHAPES_REACH_UNDER_THE_MARKS), whatever their
    * own layer, each as its first listing is in this picture but for the word in `state` (SHAPE_REACH): so
-   * the second is listed on the pictures the first is, and on no other.
+   * the second is listed on the pictures the first is, and on no other; and on none while the shape is a
+   * tell (kinds.ts, SHAPE_TELL): a tell is listed once.
    */
   private shapes(state: State, now: number, a: number, rx: number, ry: number, layer: ShapeLayer, reach = false): void {
     const ofThis = (look: string, kind: string | undefined): boolean => (reach ? isShapeReachUnderTheMarks(look, kind) : shapeLayer(look, kind) === layer);
@@ -4263,6 +4264,13 @@ export class SceneModel {
     const stood = this.stoodBefore + this.stoodFor(state);
     for (const sh of state.shapes ?? NO_SHAPES) {
       if (!ofThis(sh.weapon, sh.shape.kind)) continue;
+      // THE TELL OF A KNIGHT'S WEAPON HAS NO REACH TWIN (ROW B of the lead's mails of Dec 6, 2026, 6:34 PM and
+      // 7:19 PM MT: "a tell listed once, on its own layer, no reach twin"): while it warns it is listed once,
+      // where its first listing stands, with the rules' own phase; the reach is listed from its strike on.
+      // PICK (the effects' painter asked the tell "on the ground under every danger mark's fill and every
+      // body (where the reach is)"; the ruling says "on its own layer"): the layer its first listing has
+      // today, so no tell of another weapon moves. To undo: this line and its like below.
+      if (reach && sh.phase === SHAPE_TELL) continue;
       if (blocking && sh.phase === CHARGE_ARMED && sh.weapon === CHARGE_LOOK && sh.shape.kind === CHARGE_SHIELD_SHAPE) continue;
       const seen = this.shapesSeen.get(sh.id);
       const kept = seen !== undefined && seen.tick === now;
@@ -4316,6 +4324,8 @@ export class SceneModel {
     for (const [id, seen] of this.shapesSeen) {
       if (seen.tick >= now || !ofThis(seen.item.look, seen.item.shape)) continue;
       const from = seen.item;
+      // A tell that left the rules' list before it struck: kept as it was last listed, with no reach twin.
+      if (reach && from.state === SHAPE_TELL) continue;
       // What the world has stood since the shape left the rules' list, and what the scene's clock is ahead
       // for it: a short show's since its clock began, any other's since it left. Its end by that clock, in
       // the world's count: a short show's own last tick where that came first.

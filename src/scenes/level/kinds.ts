@@ -1611,6 +1611,12 @@ export const SWORD_LOOK = 'greatsword';
 export const SHAPE_REACH = 'reach';
 
 /**
+ * The rules' phase of a weapon's shape that warns and cannot hit yet (src/sim/contract/types.ts,
+ * WeaponShape.phase), as the item's `state` says it. A shape in it has no reach twin (model.ts, shapes).
+ */
+export const SHAPE_TELL = 'tell' satisfies WeaponShape['phase'];
+
+/**
  * The knight's weapons' shapes that are listed A SECOND TIME, ON THE GROUND UNDER THE DANGER MARKS, each by
  * its look and the kind of its shape (the effects' painter's ask of Dec 6, 2026, 10:38 AM MT, row 1, on the
  * lead's ruling of the reach sheet: "Brandon could not tell where his weapons hit"; the lead's yes of 10:37
