@@ -115,11 +115,6 @@ function reachOr(fill: WorldPainter, cut: WorldPainter): WorldPainter {
   return (item, sink): void => { (item.state === REACH_STATE ? fill : cut)(item, sink); };
 }
 
-/** Two painters for one item, the first laid under the second. */
-function under(first: WorldPainter, second: WorldPainter): WorldPainter {
-  return (item, sink): void => { first(item, sink); second(item, sink); };
-}
-
 /** A painter that answers one geometry only: a weapon whose rules lay another shape under the same id shows nothing wrong for it. */
 function only(shape: string, painter: WorldPainter): WorldPainter {
   return (item, sink): void => { if (item.shape === shape) painter(item, sink); };
@@ -271,8 +266,10 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     { look: 'greatsword', painter: only('sector', reachOr(of.greatswordReach(), fading(settings, of.greatsword))) },
     // a capsule a thrust; a circle the burst the evolved line ends in
     // (the shape of its wind-up is not drawn: notTell)
-    // under the thrust the pale band of its lane, held over the steps the scene keeps it (reach.ts)
-    { look: 'knight_lance', painter: notTell(lanceOf(under(of.lanceBand(), fading(settings, of.lance)), of.sunder(settings), facts)) },
+    // the same capsule listed on the ground with the state `reach` (the scene builder's row of Dec 6, 2026, 1:15 PM MT, agent/scene-t54
+    // e4a4f23a: under the bodies and under the danger marks, every other word the first's): the pale band of its lane, held over the steps
+    // the scene keeps it (reach.ts), and no thrust; for the first item the thrust and no band (reachOr)
+    { look: 'knight_lance', painter: notTell(lanceOf(reachOr(of.lanceBand(), fading(settings, of.lance)), of.sunder(settings), facts)) },
     // a circle a ball, where the ball is, for as long as the weapon is carried; no shape for the chain
     { look: 'spiked_flail', painter: only('circle', whileListed(of.flail(settings))) },
     // the arrow in flight, a capsule from where it was to where it is

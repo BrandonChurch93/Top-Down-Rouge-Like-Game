@@ -56,9 +56,11 @@ const partOf = (o: DrawItem): WorldItem['part'] => (o as unknown as WorldItem).p
 function wholeOf(state: State, word: Word, i: number): AnyShape {
   const { x, y } = state.rider.pos;
   const at = { x: x + i * AT.step * R, y };
+  // A beam's fan begins at its point (src/sim/contract/marks.ts, frontStrays, the round after T53: "a beam's fan
+  // begins at its point (`rInner` nought), as the beam does"); every other fan of the row begins off it.
   return isRing(word)
     ? { kind: 'ring', ...at, rInner: AT.inner * R, rOuter: AT.outer * R }
-    : { kind: 'sector', ...at, rInner: AT.inner * R, rOuter: AT.outer * R, dir: 0, halfAngle: Math.PI * AT.half };
+    : { kind: 'sector', ...at, rInner: markFrontOf(word) === 'beam' ? 0 : AT.inner * R, rOuter: AT.outer * R, dir: 0, halfAngle: Math.PI * AT.half };
 }
 
 /** The front that hurts inside a whole, by what the word's front is (marks.ts, frontStrays: the rule of each). */
@@ -67,7 +69,13 @@ function frontOf(word: Word, whole: AnyShape, off: number): AnyShape {
   if (whole.kind === 'ring') return { ...whole, rInner: bandAt(whole, 0), rOuter: bandAt(whole, 1) };
   if (whole.kind !== 'sector') throw new Error(`the made whole of ${word} is a ${whole.kind}`);
   const dir = whole.dir + off * whole.halfAngle;
-  if (front === 'beam') return { kind: 'capsule', x0: whole.x, y0: whole.y, x1: whole.x + Math.cos(dir) * whole.rOuter * AT.wide, y1: whole.y + Math.sin(dir) * whole.rOuter * AT.wide, r: (AT.wide * R) / 2 };
+  if (front === 'beam') {
+    // The rules' lane from the fan's point, drawn in at its first end by half its breadth (frontStrays: "`x0`,
+    // `y0` half the breadth from the fan's point on the beam's own middle line, so that the round end begins AT
+    // the point"); its far end the test's own share of the fan's reach, short of the rim.
+    const half = (AT.wide * R) / 2;
+    return { kind: 'capsule', x0: whole.x + Math.cos(dir) * half, y0: whole.y + Math.sin(dir) * half, x1: whole.x + Math.cos(dir) * whole.rOuter * AT.wide, y1: whole.y + Math.sin(dir) * whole.rOuter * AT.wide, r: half };
+  }
   if (front === 'head') return { ...whole, dir, halfAngle: Math.PI * AT.head };
   return { ...whole, dir, halfAngle: Math.PI * AT.head, rInner: bandAt(whole, 0), rOuter: bandAt(whole, 1) };
 }
