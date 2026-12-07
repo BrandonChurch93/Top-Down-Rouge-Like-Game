@@ -1100,26 +1100,33 @@ function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
 // (src/ui/chest-show-look.ts, a pure drawer) and are drawn by the app; the binder names where they lie on the
 // page as laid, and nothing more: a name on an element the file has, or a mark beside one.
 
-/** The kit's names of the open chest and of the same chest with its lid half open (assets-src/ui-kit/pieces, KIT 99; the second is bound in no row yet). */
+/** The kit's name of the open chest, which the files' stand-in is read as (src/ui/compose.ts `standInPart`). */
 const OPEN_CHEST = 'chest.front.open';
-export const HALF_OPEN_CHEST = 'chest.front.half';
+/**
+ * The kit's name of the same chest with its lid half open (the kit builder's KIT 101, his mail of Dec 7, 2026,
+ * 12:27 AM MT: a row of the register, laid by code, screens `chest`, status not approved; shipped in "the open
+ * piece's own box (same width, feet under half a px apart)"). STATED by that mail; no row of this tree holds it
+ * yet, and until one does the lid opens as it did (`layHalfLid`).
+ */
+export const HALF_OPEN_CHEST = 'chest.front.half.not_approved';
 const anyCut = (): boolean => true;
 
 /**
- * THE HALF-OPEN LID (the ruling's F10: "take the half-open lid when the kit builder has one, else as it is"):
- * on the lid's first share (the look's `LOOK.lid.half`) the open chest's stand-in names the half-open piece,
- * where the kit has cut one. The PICTURE alone is changed, after the chest has its one size (`oneChest`), so the
- * half-open chest stands in the open chest's own box: one breadth and one foot through the lid (the lead's order
- * of 11:15 PM MT and his ruling D40 of 11:37 PM MT: "hold the half-open piece to the open pieces box"). The
- * painter lays a piece whole and centred in its box, so a piece painted on the open chest's canvas fills it.
+ * THE HALF-OPEN LID (the ruling's F10: "take the half-open lid when the kit builder has one, else as it is"; the
+ * lead's order of Dec 6, 2026, 11:15 PM MT: "wire the look so that it draws with them when they are bound and as
+ * today when they are not; no file of the kit is yours to bind"): on the lid's first share (the look's
+ * `LOOK.lid.half`) the open chest is the kit's half-open piece, where the register holds one. The element is
+ * given the piece's NAME and nothing else, after the chest has its one size (`oneChest`): it keeps the open
+ * chest's own box, so the chest has one breadth and one foot through the lid (the lead's ruling D40 of 11:37 PM
+ * MT: "hold the half-open piece to the open pieces box"), and it keeps the picture the chest is known by. The
+ * painter lays a piece whole and centred in its box. The name is laid as a part and not as a stand-in's file
+ * name: a name of the kit may hold an underscore, which a file name read with dots for underscores cannot say.
  */
 export function layHalfLid(chest: LayoutElement | null, at: ShowCount | null, cut: (part: string) => boolean): void {
-  if (chest === null || chest.picture === undefined || at === null || at.part !== LID_PART) return;
+  if (chest === null || chest.part !== undefined || at === null || at.part !== LID_PART) return;
   if (at.step === undefined || at.steps === undefined || !(at.steps > 0) || !(at.step / at.steps < LOOK.lid.half)) return;
   if (standInPart(chest.picture, anyCut) !== OPEN_CHEST || !cut(HALF_OPEN_CHEST)) return;
-  const [was, now] = [OPEN_CHEST, HALF_OPEN_CHEST].map((part) => part.replaceAll('.', '_')) as [string, string];
-  const from = chest.picture.lastIndexOf(was);
-  if (from >= 0) chest.picture = chest.picture.slice(0, from) + now + chest.picture.slice(from + was.length);
+  chest.part = HALF_OPEN_CHEST;
 }
 
 const mark = (depth: string): LayoutElement => ({ name: depth, depth });

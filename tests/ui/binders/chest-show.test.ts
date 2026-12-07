@@ -378,12 +378,16 @@ describe('the chest\'s show', () => {
       const first = bound(state, file, early).find((el) => el.depth === CHEST_SHOW_DEPTHS.chest)!;
       const after = bound(state, file, late).find((el) => el.depth === CHEST_SHOW_DEPTHS.chest)!;
       expect(first.box, name).toEqual(after.box);
-      expect(standInPart(after.picture, cutAll), name).not.toBe(HALF_OPEN_CHEST);
-      // The swap itself: the picture alone, on the first share alone, where the piece is cut.
+      expect(after.part, name).toBeUndefined();
+      // The swap itself: the kit's piece named by its own name (a name of the kit may hold an underscore, which no
+      // stand-in's file name can say: src/ui/compose.ts `standInPart`), on the first share alone, where the piece
+      // is cut; the box, the picture the chest is known by and all else stand.
       const made = structuredClone(after);
       layHalfLid(made, early, cutAll);
-      expect(standInPart(made.picture, cutAll), name).toBe(HALF_OPEN_CHEST);
-      expect({ ...made, picture: after.picture }, name).toEqual(after);
+      expect(made.part, name).toBe(HALF_OPEN_CHEST);
+      expect(composedOf(file, [made], { cut: cutAll }).items.map((item) => (item.kind === 'text' ? null : item.piece?.part)), name).toEqual([HALF_OPEN_CHEST]);
+      const { part: _named, ...rest } = made;
+      expect(rest, name).toEqual(after);
       for (const [at, cut] of [[late, cutAll], [early, cutNone], [countedAt('rise', overlay.count), cutAll], [countedAt('calm', overlay.count), cutAll], [{ locked: 0, gold: null }, cutAll]] as const) {
         const kept = structuredClone(after);
         layHalfLid(kept, at, cut);
