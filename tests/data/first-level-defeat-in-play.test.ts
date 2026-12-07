@@ -25,17 +25,22 @@
 // THE BED: the game's own first start (`firstRideStart`), NOT kept alive, the real modules; for another
 // land, the same start laid on that land's level of the same number. The last land is the roster's last. He rides a
 // circle, the test's own steer and no rider of the game's judging, and his weapons cut what comes to him;
-// an overlay is answered as the test bed's rider does (tests/sim/integration/bed.ts, EveryTickRider). A few
-// seeds, the test's own: one at least has gold in hand when it falls, so that the share is asked of gold.
+// an overlay is answered as the test bed's rider does (tests/sim/integration/bed.ts, EveryTickRider). Two
+// knights a seed: one tilts the stick whole (he comes 7.6 L from his start), one by a single step of the
+// steer's grid, the least a steer can say (the game rides him at its least speed; 1.8 L from his start).
+// A few seeds, the test's own: one knight at least has gold in hand when he falls, so that the share is
+// asked of gold, and one at least of the first land has passed a quarter mark, so that the quarters' part
+// is asked with a mark earned. That each knight rode is asked too.
 //
-// NOT held here, MEASURED on Dec 7, 2026 and printed by the test: when he falls (30 to 99 s of the first
-// land's level on seeds 1 to 4) and how much he had (0 to 6 gold). No one of these knights reached the first quarter mark,
-// so the quarters' part is asked with none earned; tests/sim/field/settle.test.ts asks it of the field alone
-// with a mark earned. How long a player who steers well lasts is the riders' table's, not this test's.
+// NOT held here, MEASURED on Dec 7, 2026 and printed by the test: when he falls (on seeds 1 to 4 of the
+// first land's level: 102 to 177 s at full tilt, 31 to 99 s at the least) and how much he had (0 to 6 gold).
+// In the last land no knight at full tilt had picked up gold when he fell, so the credit of a pickup there
+// is asked of the slow knights alone. How long a player who steers well lasts is the riders' table's, not
+// this test's.
 // No number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { quarterBonusMarksS, rosters, settingNumber, settings } from '../../src/data/index';
-import { buildData, firstRideStart, levelId } from '../../src/sim/contract/index';
+import { STEER_GRID, buildData, firstRideStart, levelId } from '../../src/sim/contract/index';
 import type { EndRoute, Gold, RunEnd, RunStart, SimEvent } from '../../src/sim/contract/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { buildModules, createSim } from '../../src/sim/index';
@@ -47,12 +52,18 @@ const RUNS_THE_LOOP_MS = 240_000;
 const SEEDS = [1, 2, 3, 4];
 /** The seconds of one round of his circle: the test's own, no number of the game. */
 const ROUND_S = 6;
+/**
+ * How far he tilts the stick, on the contract's grid of a steer (src/sim/contract/inputs.ts, STEER_GRID: a
+ * steer holds whole numbers to STEER_GRID): the whole of it, and one step of it, the least a steer can say,
+ * which the game rides at its least speed (`steer_min_speed_ratio`).
+ */
+const TILTS = [{ name: 'full tilt', grid: STEER_GRID }, { name: 'the least tilt', grid: 1 }] as const;
 /** The contract's word for a run a fall ended (src/sim/contract/types.ts, EndRoute): tsc holds it to that list. */
 const FELL: EndRoute = 'death';
 
 /** An event with what gold was multiplied by on its step: the land's factor and the rider's Gold gain. */
 interface Stamped { e: SimEvent; by: number }
-interface Ride { seed: number; stamped: Stamped[]; events: SimEvent[]; end: RunEnd | null; gold: Gold; wave: number; earned: Record<string, number> }
+interface Ride { seed: number; stamped: Stamped[]; events: SimEvent[]; end: RunEnd | null; gold: Gold; wave: number; earned: Record<string, number>; far: number; tilt: string }
 
 const S = settings as unknown as Record<string, { value: unknown } | undefined>;
 const data = buildData();
@@ -68,7 +79,7 @@ describe.each([home.land, home.land + 1, Math.max(...rosters.map((l) => l.number
   let kept: Ride[] | null = null;
   function rides(): Ride[] {
     if (kept) return kept;
-    kept = SEEDS.map((seed) => {
+    kept = TILTS.flatMap((tilt) => SEEDS.map((seed) => {
       const sim = createSim(start, seed, 'computer', buildModules());
       const state = sim.state;
       const answers = new EveryTickRider(seed);
@@ -77,14 +88,18 @@ describe.each([home.land, home.land + 1, Math.max(...rosters.map((l) => l.number
       let earned: Record<string, number> = {};
       // The cap: a knight who never falls clears the level, and the steps never outrun its length threefold.
       const cap = ticksOf(level.lengthS) * 3;
+      // The farthest he came from where he started, in L: that he rides is asked, not taken on trust.
+      const from = { x: state.rider.pos.x, y: state.rider.pos.y };
+      let far = 0;
       for (let steps = 0; state.run.end === null && steps < cap; steps += 1) {
         earned = { ...state.gold.lines };
         const turn = (state.clock.tick / ticksOf(ROUND_S)) * 2 * Math.PI;
-        const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: Math.cos(turn), y: Math.sin(turn) }]);
+        const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: Math.round(Math.cos(turn) * tilt.grid), y: Math.round(Math.sin(turn) * tilt.grid) }]);
+        far = Math.max(far, Math.hypot(state.rider.pos.x - from.x, state.rider.pos.y - from.y));
         for (const e of report.events) stamped.push({ e, by: land * state.build.derived.goldMult });
       }
-      return { seed, stamped, events: stamped.map((x) => x.e), end: state.run.end, gold: state.gold, wave: state.clock.wave, earned };
-    });
+      return { seed, stamped, events: stamped.map((x) => x.e), end: state.run.end, gold: state.gold, wave: state.clock.wave, earned, far, tilt: tilt.name };
+    }));
     return kept;
   }
 
@@ -93,7 +108,9 @@ describe.each([home.land, home.land + 1, Math.max(...rosters.map((l) => l.number
     expect(start.purchases.revive).toBe(false);
     expect(start.keptAlive ?? false).toBe(false);
     const all = rides();
-    console.log(`first level of land ${level.land} (gold x ${land}), a knight who circles and can fall: ${all.map((r) => `seed ${r.seed}: ${r.end?.route} at ${(r.wave / ticksOf(1)).toFixed(1)} s, ${Math.floor(r.gold.collected)} gold collected, ${r.gold.banked} banked`).join('; ')}`);
+    console.log(`first level of land ${level.land} (gold x ${land}), a knight who circles and can fall: ${all.map((r) => `${r.tilt}, seed ${r.seed}: ${r.end?.route} at ${(r.wave / ticksOf(1)).toFixed(1)} s, ${Math.floor(r.gold.collected)} gold collected, ${r.gold.banked} banked, ${r.far.toFixed(1)} L at the farthest from his start`).join('; ')}`);
+    // He rides: a knight whose steer the game did not take stands where he started. One L is the test's own measure.
+    for (const r of all) expect(r.far, `seed ${r.seed}`).toBeGreaterThan(1);
     const fell = all.filter((r) => r.end?.route === FELL);
     expect(fell.length).toBeGreaterThan(0);
     // The share is asked of gold: a knight whose whole gold the share makes less.
@@ -105,8 +122,10 @@ describe.each([home.land, home.land + 1, Math.max(...rosters.map((l) => l.number
 
   it('banks the death share of the gold collected, the quarters reached and defeat_floor', () => {
     const marks = quarterBonusMarksS(level.lengthS).map((s) => ticksOf(s));
+    let withMark = 0;
     for (const r of rides().filter((x) => x.end?.route === FELL)) {
       const reached = marks.filter((m) => m <= r.wave).length;
+      if (reached > 0) withMark += 1;
       expect(r.gold.quarters, `seed ${r.seed}`).toBe(reached);
       expect(r.events.filter((e) => e.type === 'quarterReached').length, `seed ${r.seed}`).toBe(reached);
       const banked = Math.floor(r.gold.collected * settingNumber('gold_kept_on_death'))
@@ -119,6 +138,8 @@ describe.each([home.land, home.land + 1, Math.max(...rosters.map((l) => l.number
       expect(ended[0]!.route, `seed ${r.seed}`).toBe(FELL);
       expect(ended[0]!.bankedGold, `seed ${r.seed}`).toBe(banked);
     }
+    // The quarters' part is asked with a mark earned on the game's first land; a later land may fell him before one.
+    if (level.land === home.land) expect(withMark).toBeGreaterThan(0);
   }, RUNS_THE_LOOP_MS);
 
   it('keeps the lines earned in play, adds defeat_floor, and pays no line of a clear and no chest left closed', () => {
