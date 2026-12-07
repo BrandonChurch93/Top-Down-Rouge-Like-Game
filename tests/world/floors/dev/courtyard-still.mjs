@@ -41,6 +41,11 @@
 //   --packed         the packs as the run before left them under out/ (the game's files' and the offer's): nothing
 //                    is packed again; for one sheet's further windows and views on the one tree.
 //   --packed game    the pack of the game's files as the run before left it; the offer's is packed anew.
+//   --shadow a,b     THE PILLARS' SHADOW AT OTHER WIDTHS, an offer (courtyard.ts, pngShadow): the same state drawn
+//                    once more for each width named (a share of the body's width, where the game's is look.ts,
+//                    SOLID_SHADOW.wide), the game's own painter with the shadow's sides alone changed
+//                    (...-shadow-<width>), for the sheet of assets-src/floor-la1/proof_shadow.py; then the whole
+//                    once more, which must be the still to the byte. FACTS names each shadow laid.
 //   --paving         THE PAVING'S OWN PX, for the proof of assets-src/floor-la1/proof_lots.py (courtyard.ts,
 //                    pngNoSlabs): the same state drawn as the bare field (-bare) and as the bare field with the
 //                    paving's slabs left out, its worn earth kept (-earth): the px in which the two differ are the
@@ -228,6 +233,22 @@ try {
       const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
       if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the offer's lay is not the still (${again} against ${whole})`); }
       else console.log(`courtyard still: ${name}: the whole drawn again after the offer's lay is the still to the byte`);
+    }
+    // The pillars' shadow at other widths, an offer: the same state, the same alpha, through the same door.
+    if (typeof a.shadow === 'string') {
+      const id = toward[0];
+      const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
+      for (const wide of a.shadow.split(',').map(Number)) {
+        const drawn = await page.evaluate(([i, w]) => window.courtyardDev.pngShadow(0.5, 'whole', i, w), [id, wide]);
+        const bytes = pngBytes(drawn.url);
+        const file = `${OUT}/courtyard-${name}${AT}-shadow-${String(wide).replace('.', '_')}.png`;
+        writeFileSync(at(file), bytes);
+        facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, zoom: started.view.zoom, kind: `the pillars' shadow, an offer: ${wide}`, shadow: { today: drawn.today, wide: drawn.wide, laid: drawn.laid }, pillars: after.pillars, sha256: createHash('sha256').update(bytes).digest('hex') });
+        console.log(`courtyard still: ${file}  ${width}x${height}  the pillars' shadow ${wide} of the body's width (the game's ${drawn.today}), ${drawn.laid.length} laid, of tick ${got.tick}`);
+      }
+      const again = createHash('sha256').update(pngBytes(await page.evaluate(() => window.courtyardDev.png(0.5)))).digest('hex');
+      if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the shadow's offer is not the still (${again} against ${whole})`); }
+      else console.log(`courtyard still: ${name}: the whole drawn again after the shadow's offer is the still to the byte`);
     }
     // The paving's own px: the same state, the same alpha, through the same door, as the bare field with and without the slabs.
     if (a.paving) {
