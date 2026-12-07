@@ -1,0 +1,17 @@
+THE FILM OF THE RIM BESIDE THE HALF (the lead's ruling of Dec 6, 2026, 6:38 PM MT)
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+The film: "Dusk Knight - The tell of a round about him then the strike in a crowd, RIM beside HALF, a foe's danger mark across it, true speed then a quarter, computer and upright phone, a stand-in - main d76bc4f5 - 1920x1080.mp4" (2,890,200 B, 16.67 s; mailed, committed nowhere: no film is committed). Its measures: proof/film-measures.json.
+No number is given. What a fresh eye would fault, by the kinds of kit/FAULTS.md. READ FROM STRIPS OF ITS PICTURES, not from watching it move: what only motion shows is UNKNOWN to me.
+
+MY OWN TWO FAULTS (asked for by the ruling)
+1. Does it read as an aura he wears? In part, yes (one thing reads as another). For its 15 ticks the RIM is a pale ring with him at its middle and it is carried with him, which is what an aura does. Against it: it lasts a quarter of a second and ends on the tick the fire begins, and an aura does neither. It comes whole and goes whole in one tick each (flicker or pop).
+2. Does the band say the strike lands on the band? Yes, and that is untrue of the rule (one thing reads as another). The fire begins at the middle (0.5 L by the plan's line quoted in src/world/effects/pyre.ts l.6 to l.7, STATED from that note) where the RIM lays nothing (the fill begins at REACH.rimFrom of the radius and stands whole from REACH.rimTo), and it reaches the pale band only on its last ticks. A foe standing in the clear middle is hit though the tell lays nothing under it.
+   ONE CURE TO OFFER, not built: the clear middle no wider than the radius the rules' ring begins at, read by name from the rule, so the fill lies wherever the fire will pass. It then stands nearer the HALF and veils him more.
+
+THE REST
+3. The HALF says the whole round truly, but on the palest paving it is barely found (empty or unfinished area) and it lies over him (parts pass through each other, by the eye: a veil on the body).
+4. Under the RIM the foe's danger mark that lies across the round reads a little weaker than under the HALF where the two overlap: its fill colour counted on the drawn picture, computer 80,679 px (rim) against 83,746 (half), upright phone 100,783 against 104,379 (MEASURED, proof/film-measures.json). The mark is found in both.
+5. A STAND-IN, said on the film's name: the tell is the dev page's twin laid over the rules' own wind-up (the scene lists no tell of this weapon yet), and the mark is a copy of a foe's own mark seen later on the same ride, laid earlier; it hurts nobody. The tell's place in the layers in the game is the scene's (its word of 8:19 PM: on the layer of the weapon's first listing, not on the ground under the marks; my pick stays the ground, the question is with the lead).
+
+MY PICK: the RIM as ruled, with fault 2 named and its one cure offered.

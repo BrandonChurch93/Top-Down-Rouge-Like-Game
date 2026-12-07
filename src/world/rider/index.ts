@@ -690,7 +690,7 @@ export function aimAt(item: WorldItem, now: number, dir: { readonly x: number; r
   return { x: mid + ux * reach, y: painted.y + uy * reach, from, key: painted.key };
 }
 
-export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number): RiderPose {
+export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number, flashing?: string): RiderPose {
   const fall = fallAt(item, sinceEnd, p.deathTicks, p.flashTicks);
   // THE WHITE'S LENGTH OF THE DEATH MOMENT (the lead's ruling of Dec 6, 2026, 9:34 AM MT: `horse and knight stay in
   // the pose of the tick he was struck in for the white's length, the rear begins after it`): the item says the
@@ -774,7 +774,18 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
   // game-plan/GAME-PLAN-exact-rules.md l.95, G2): while the aura stands it is the safety's picture, and no
   // outline of a hit is laid over it (seen on a rise by the rules: a white line of a hit round a rising
   // knight for the hit's safety). To undo: `|| aura > 0`.
-  const hurt = down || struck || fall || aura > 0 ? 0 : hurtWidth(m, now, p.hurt);
+  // THE OUTLINE ON THE STRUCK POSE UNDER FLASHING OFF (the lead's ruling of Dec 6, 2026, 6:36 PM MT, on row O1801:
+  // `by GAME-PLAN-settings.md l.36 (off removes all flashes and uses steady outlines) and l.96: under Flashing off
+  // the outline of the hurt is laid on the struck pose for the length of the white`; it goes before the PICK above
+  // for those pictures and that word alone). `flashing` is the word of the one who shows the picture (the sink's
+  // `flashing`, or a proof page's own): under 'off' no white shape says the hit that felled him, so the outline of
+  // that hit does, at the width of the tick the world stands on. Once a fall is told it is gone, under every word.
+  // PICK (the ruling says `for the length of the white`; the scene sets the bit of the white while a hit is younger
+  // than `flash_hit_pulse_s`, src/scenes/level/model.ts, riderFlashUntil): the outline lies where the white would
+  // lie under on, so a fall by no hit, or by the press of Fall later than that after his last hit, shows none under
+  // any word. To undo: drop `&& now - m.hitAt < p.flashTicks`.
+  const lone = struck && flashing === 'off' && m.hitAt !== undefined && now - m.hitAt < p.flashTicks;
+  const hurt = down || (struck && !lone) || fall || aura > 0 ? 0 : hurtWidth(m, now, p.hurt);
   return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy, hurt, aura, fall: fall ? { key: fall.key, at: fall.at, rot: fall.rot } : null, turn: fall ? fall.turn : 0, pivot: fall ? fall.pivot : [0, 0] };
 }
 
@@ -909,7 +920,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // `sinceEnd` is WorldSink's own name since main fc03d98d (src/contracts/world.ts l.302; R79): the gate's
     // ticks since the run's end, absent while the run goes on; without it the fall shows its last picture.
     const sinceEnd = proof.sinceEnd?.(sink.now ?? 0) ?? sink.sinceEnd;
-    const pose = poseAt(item, sink.now ?? 0, p, undefined, sinceEnd);
+    const pose = poseAt(item, sink.now ?? 0, p, undefined, sinceEnd, word);
     const join = RIG.states[pose.state];
     if (!join || !frames(`${MOUNT}/horse-${pose.state}`)) return;
     // The rider at no health is drawn whole, under the revive prompt as in the death moment (BUILD-37 10 (b),

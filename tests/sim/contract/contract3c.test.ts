@@ -1,6 +1,6 @@
 // CONTRACT 3C (Dec 3, 2026): the shape with a hole, laid beside AnyShape, and the one rule of what touches
-// it. The README, "CONTRACT 3C: a shape with a hole". Nothing reads it yet: `Hazard.shape` is flipped to
-// HazardShape in a later cut, when every reader that is not the contract's takes the type.
+// it. The README, "CONTRACT 3C: a shape with a hole". `Hazard.shape` is a HazardShape since the flip
+// (O1300, step two; tests/sim/integration/hazard-holed-ride.test.ts holds a holed hazard on the real loop).
 // No number is typed: every length is a setting of the plan or a sum of settings.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -33,11 +33,11 @@ const riderTouches = (x: number, y: number) => (whole: AnyShape): boolean => sha
 const hit = (shape: HoledShape, x: number, y: number): boolean => touchesHoled(shape, x, y, HURT, riderTouches(x, y));
 
 describe('contract 3C: the type makes a reader look', () => {
-  it('a holed shape is no AnyShape, every AnyShape is a HazardShape, and Hazard.shape is not flipped yet', () => {
+  it('a holed shape is no AnyShape, every AnyShape is a HazardShape, and Hazard.shape is flipped: a hazard may carry the hole', () => {
     const notAny: [HoledShape] extends [AnyShape] ? true : false = false;
     const wider: [AnyShape] extends [HazardShape] ? true : false = true;
-    const notYet: [HazardShape] extends [Hazard['shape']] ? true : false = false;
-    expect([notAny, wider, notYet]).toEqual([false, true, false]);
+    const flipped: [HazardShape] extends [Hazard['shape']] ? true : false = true;
+    expect([notAny, wider, flipped]).toEqual([false, true, true]);
   });
 
   it('a reader written for an AnyShape is not handed a HazardShape: tsc refuses the line', () => {

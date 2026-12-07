@@ -17,6 +17,8 @@
 //   frozen  the rules show him 'frozen' (Enemy.shown)
 //   died    the step he is alive no more, at the place he last stood (his fade follows)
 //   mark    a hazard of the rules, not his own, in its tell or live, lies under his ground point (a danger mark)
+//   close   alive and inside the window, of each body the step the view stood closest (the least L across the
+//           window: the most pixels a L, where a closer cut of his sheet shows most), the closest first
 // of each kind the KEEP least crowded, the earliest first (of the marks: of each attack's name). The named values are this tool's own picks, in L or in
 // steps, no number of the game.
 import fs from 'node:fs';
@@ -70,6 +72,7 @@ try {
     const inside = (p, v, foot) => Math.abs(p.x - v.x) <= v.w / 2 - SIDE_L && p.y >= v.y - v.h / 2 + foot + HEAD_L && p.y <= v.y + v.h / 2 - FOOT_L;
     const kinds = { quiet: [], hit: [], frozen: [], died: [], mark: [] };
     const last = new Map();        // id -> { hp, here, row }
+    const closest = new Map();     // id -> the row of the step the view stood closest while he was inside it
     let played = 0, promptStep = null, way = [0, 0];
     while (played < limit && state.run.end === null) {
       const overlay = state.run.overlay;
@@ -108,6 +111,7 @@ try {
         if (alive(e)) {
           now.add(e.id);
           if (here && crowd === 0 && riderL >= QUIET_RIDER_L && kinds.quiet.length < KEEP) kinds.quiet.push(row());
+          if (here && (!closest.has(e.id) || v.w < closest.get(e.id).view.w)) closest.set(e.id, row());
           if (here && before && e.hp < before.hp) kinds.hit.push(row({ from: before.hp, to: e.hp }));
           if (here && (e.shown ?? []).includes('frozen')) kinds.frozen.push(row());
           if (here) {
@@ -126,6 +130,8 @@ try {
     const counts = Object.fromEntries(Object.entries(kinds).map(([k, list]) => [k, list.length]));
     const least = (list) => [...list].sort((p, q) => p.crowd - q.crowd || p.step - q.step).slice(0, KEEP);
     const kept = Object.fromEntries(Object.entries(kinds).map(([k, list]) => [k, least(list)]));
+    kept.close = [...closest.values()].sort((p, q) => p.view.w - q.view.w || p.step - q.step).slice(0, KEEP);
+    counts.close = closest.size;
     // of the marks, the KEEP least crowded OF EACH ATTACK'S NAME: one attack met often must not hide the others
     const attacks = [...new Set(kinds.mark.flatMap((m) => m.hazards.map((h) => h.attack)))].sort();
     kept.mark = attacks.flatMap((name) => least(kinds.mark.filter((m) => m.hazards.some((h) => h.attack === name))));

@@ -36,7 +36,7 @@ import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTe
 import styles from '../data/ui/styles.json';
 import { artSize } from './art-size';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
+import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
@@ -881,6 +881,26 @@ export class Shaped extends Container {
   }
 }
 
+/**
+ * A GUEST CUT TO A WORD'S LETTERS (`ScreenPainter.guest`, `by`): the guest's own Container and, last, a copy of
+ * the word in one colour, laid on the holder by its light. The guest is not the painter's: `release` takes it
+ * out whole and gives the copy back for the pool; the holder is then let go.
+ */
+export class Guested extends Container {
+  readonly by: AlphaMask;
+  constructor(readonly guest: Container, readonly shape: Text) {
+    super();
+    this.addChild(guest, shape);
+    this.by = new AlphaMask({ mask: shape });
+    this.addEffect(this.by);
+  }
+  release(): Text {
+    this.removeEffect(this.by);
+    this.removeChild(this.guest, this.shape);
+    return this.shape;
+  }
+}
+
 /** A band of a fade's mask: its box, and how much of the row shows at its left and at its right edge (0 none, 1 all). */
 export interface Band { rect: Rect; from: number; to: number }
 
@@ -1231,6 +1251,10 @@ function warm(renderer: unknown): void {
   });
 }
 
+/** The layer's name of a word's copy that a guest is cut to, and its one whole colour (a mask is read by its light). */
+const SHAPE_LAYER = 'shape';
+const SHAPE_PAINT: Paint = { color: 0xffffff, alpha: 1 };
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -1253,6 +1277,13 @@ export class ScreenPainter {
   /** The turn of the kit's holding this painter last let its idle words go at, and the screen it last laid (without the kit's count). */
   private turn: number;
   private laid = '';
+  /**
+   * THE GUESTS OF THE PICTURE, by the depth each is seated at (`guest`). A guest is a Container that is not the
+   * painter's (the paint of the Level Up moment, src/app/level-up-show.ts): it is seated among what the
+   * painter lays, where the composed screen names its depth (`Composed.depths`), is never let go here, and is
+   * in no picture whose screen does not name its depth.
+   */
+  private guests = new Map<string, { layer: Container; by: string | null }>();
 
   constructor(private readonly kit: Kit = committedKit()) {
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
@@ -1275,6 +1306,18 @@ export class ScreenPainter {
   }
 
   /**
+   * Seat a guest at a depth: from the next screen laid, `layer` stands in the picture where the composed
+   * screen names the depth `depth` (before everything laid at it), straight on the painter's root, under no
+   * mask and no filter of the painter's. With `by`, the name of another depth that is a word: the guest is
+   * drawn only on that word's letters (`Guested`), and not at all where the screen lays no such word.
+   * The guest stays its owner's: the painter adds it and takes it out, and lets nothing of it go.
+   */
+  guest(depth: string, layer: Container, by: string | null = null): void {
+    this.guests.set(depth, { layer, by });
+    this.key = '';
+  }
+
+  /**
    * Draw the composed screen, and a ring round the control in focus (keys and controller). `over` are the
    * focused control's own parts that stand over its edge (the tags of a card): they are drawn again on the ring.
    * PICK (game-plan/GAME-PLAN-settings.md l.317, "a high-contrast warm-gold outer border", names no place for
@@ -1285,7 +1328,7 @@ export class ScreenPainter {
     this.shown = [composed, focus, ring, over];
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
     // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
-    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring]);
+    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring, composed.depths ?? null]);
     if (key === this.key) return;
     this.key = key;
     const put = (child: Container): void => {
@@ -1298,7 +1341,11 @@ export class ScreenPainter {
         // A holder (a part in a state, a mirrored part, a fill in its well) is let go with what it holds; no word lies in one.
       } else child.destroy({ children: true });
     };
+    const guests = new Set([...this.guests.values()].map((guest) => guest.layer));
     const free = (child: Container): void => {
+      // A guest is its owner's: taken out, not let go; the copy of the word it was cut to goes back to the pool.
+      if (guests.has(child)) return;
+      if (child instanceof Guested) { put(child.release()); child.destroy(); return; }
       // A cut word goes back to the pool as any other; its holder and the holder's window are let go.
       if (child instanceof Cut) { child.mask = null; for (const inner of child.removeChildren()) put(inner); }
       // So do the words of a row that fades, and the row's cut words: its holder and the holder's mask are let go.
@@ -1309,7 +1356,7 @@ export class ScreenPainter {
     this.used.clear();
     this.glowsUsed.clear();
     if (composed === null) { this.drain(); this.spill(laid); return; }
-    this.lay(composed.items);
+    this.lay(composed.items, composed.depths);
     if (focus !== null && ring !== null) {
       const { gold, dark } = ringLines(focus, ring.width, ring.round === true, ring.cut ?? 0);
       const f = new Graphics();
@@ -1331,7 +1378,32 @@ export class ScreenPainter {
    * a `turn`, alone in its (`turned`; K2 of O1280). The items that follow
    * one another with one window's `fade` are laid so in that window's holder (`Faded`), under its one mask.
    */
-  private lay(items: readonly Item[]): void {
+  private lay(items: readonly Item[], depths: readonly Depth[] = []): void {
+    // The guests this screen names a depth for, in the order of their places (`Depth.at`).
+    const due = [...this.guests].flatMap(([name, guest]) => {
+      const depth = depths.find((d) => d.name === name);
+      return depth === undefined ? [] : [{ at: depth.at, ...guest }];
+    }).sort((a, b) => a.at - b.at);
+    /** The word drawn for each item of a depth a guest is cut to, by the item's place. */
+    const cutTo = due.flatMap((guest) => (guest.by === null ? [] : depths.filter((d) => d.name === guest.by)));
+    const words = new Map<number, Text>();
+    let next = 0;
+    /** Seat the guests whose place is before item `i`: each alone on the root, between what lies under and over it. */
+    const seat = (i: number): void => {
+      while (next < due.length && due[next]!.at <= i) {
+        const { layer, by } = due[next]!;
+        next += 1;
+        // The guest stands in no window's row, and the shapes after it begin a drawing of their own.
+        turn(undefined);
+        g = null;
+        if (by === null) { this.root.addChild(layer); continue; }
+        const word = depths.find((d) => d.name === by);
+        const at = word === undefined ? -1 : items.findIndex((item, j) => j >= word.from && j < word.to && item.kind === 'text' && words.has(j));
+        const item = items[at];
+        if (item === undefined || item.kind !== 'text') continue;
+        this.root.addChild(new Guested(layer, this.shapeOf(item, words.get(at)!)));
+      }
+    };
     let g: Graphics | null = null;
     let into: Container = this.root;
     let row: Faded | null = null;
@@ -1359,9 +1431,20 @@ export class ScreenPainter {
     this.stacks.clear();
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
+      seat(i);
       turn(item.fade);
       (row as Faded | null)?.keep(item);
-      if (item.kind === 'text') { add(item, item.icon !== undefined ? this.seated(item, item.icon, items, i) ?? this.beside(item, item.icon) : this.dressed(item, this.underSeat(item, items, i) ?? this.word(item))); continue; }
+      if (item.kind === 'text') {
+        const made = item.icon !== undefined ? this.seated(item, item.icon, items, i) ?? this.beside(item, item.icon) : this.dressed(item, this.underSeat(item, items, i) ?? this.word(item));
+        // The word itself, where a guest is cut to its letters: the last of its layers (its shadows lie under it).
+        if (cutTo.some((d) => i >= d.from && i < d.to)) {
+          const top = made[made.length - 1];
+          const own = top instanceof Text ? top : top instanceof LitWord ? top.word : null;
+          if (own !== null) words.set(i, own);
+        }
+        add(item, made);
+        continue;
+      }
       // An item's own picture, where the kit has it: it stands for the item's plain plate.
       const art = item.kind === 'rect' && item.art !== undefined ? this.art(item, item.art) : null;
       if (art !== null) { add(item, [art]); continue; }
@@ -1385,6 +1468,7 @@ export class ScreenPainter {
       if (g === null) { g = new Graphics(); into.addChild(g); }
       shape(g, item);
     }
+    seat(items.length);
     turn(undefined);
     // A line made for a seated plate and drawn by no word of it goes back to the pool: none is left behind.
     for (const stack of this.stacks.values()) for (const text of stack.texts.values()) {
@@ -1942,6 +2026,15 @@ export class ScreenPainter {
     return text;
   }
 
+  /** The letters of a word as drawn, in one whole colour, where the word stands: what a guest is cut to (`Guested`). From the pool like any word. */
+  private shapeOf(item: Item & { kind: 'text' }, drawn: Text): Text {
+    const shape = this.copy(item, SHAPE_LAYER, SHAPE_PAINT, 0, null);
+    shape.scale.copyFrom(drawn.scale);
+    shape.position.copyFrom(drawn.position);
+    shape.alpha = 1;
+    return shape;
+  }
+
   /** The lines of a word in its canvas; of a word not made here (a test's, with no canvas), the canvas's own box. */
   private boxOf(text: Text): LineBox {
     return this.boxes.get(text) ?? { top: 0, height: text.height / (text.scale.y || 1) };
@@ -2007,6 +2100,9 @@ export class ScreenPainter {
     this.used.clear();
     this.glowsUsed.clear();
     this.drain();
+    // A guest is its owner's: taken out before the root is let go with all it holds.
+    for (const { layer } of this.guests.values()) layer.parent?.removeChild(layer);
+    this.guests.clear();
     this.root.destroy({ children: true });
   }
 }
