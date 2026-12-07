@@ -34,9 +34,12 @@ import * as windowRule from '../../src/ui/window-rule';
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
  * game: its last test rides a whole level through the real loop and plays the ride three times more (the
- * lead's rule of Dec 4, 2026, 1:22 AM MT: at least 240,000 for a test that rides the real loop).
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: at least 240,000 for a test that rides the real loop). Raised from
+ * 600,000 by the lead's ruling of Dec 7, 2026, 2:21 PM MT: the ride took 521.2 s run alone (MEASURED Dec 7,
+ * 11:38 to 11:55 AM MT, tests/capture on 2d99baa9) and 793.9 s beside a whole npm test (STATED by the floors
+ * builder, on 8915e724), so the old limit stood fifteen percent over the run alone. To undo: this one constant.
  */
-const RIDE_LIMIT_MS = 600_000;
+const RIDE_LIMIT_MS = 1_200_000;
 vi.setConfig({ testTimeout: RIDE_LIMIT_MS, hookTimeout: RIDE_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
