@@ -2,6 +2,17 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 8:34 PM MT: THE PEAK OF THE MUTATION PICTURES AND THE CLOSER PROPS TOGETHER (the lead's order of 8:33 PM): 285.3 MB of 300, PASS
+
+A trial line of my own, not committed and not pushed: be019363 (this branch's head, the mutation pictures over main 6315bbcc) merged with the sheets builder's 4d93822a8b3c8896ceac3b980549c462d1301b43 (fetched by its full sha; 4,177 MB free before, 4,165 MB after). One conflict, pipeline/PICTURE-MEMORY.tsv, written anew by `node src/app/doorways/picture-memory.mjs`. The merge was then given up (`git merge --abort`); this branch is as it was.
+
+MEASURED on that tree at 8:33:47 PM, `node src/app/doorways/picture-memory.mjs` and `--check`: PASS.
+
+- Peak 285.3 MB of 300 MB = the base 71.2 + the kept bytes of the let-go files 21.4 + the pictures marked over 22.2 + the pictures marked asked 37.4 + the page's own textures 2.2 + land 1 by its heaviest level LA1.10 130.8 (whole 194.8). 363 pictures under public/.
+- The played row: 243.0 MB of the tripwire of 290 MB = the ipad 112.3 MB at chest/chest_open beside LA1.10's 130.8 MB. The 112.3 is the played check's own file (pipeline/PICTURE-MEMORY.page.json), NOT measured again with the mutation pictures in the page.
+- `node pipeline/mutation-pictures.mjs --check`: PASS on that tree.
+- Alone each: the mutation pictures over main 284.0 MB; the closer props over main 282.4 MB (STATED by the lead from the sheets builder); main 281.1 MB.
+
 ## Dec 6, 2026, 8:30 PM MT: MAIN 6315bbcc (T54 LANDED) MERGED, the lead's order of 8:19 PM: DV-T55c f1228401 for T55; the mutation pictures over it at 5d756213, waiting for the lead's rows
 
 Free disk read before the fetch: 4,334 MB (over 4 GB); main fetched by its full sha; 4,229 MB after the merge. kit/addenda: no file new to this branch (045 was already here; `git diff --name-only a0937d2d 6315bbcc -- kit/addenda` gives none).
