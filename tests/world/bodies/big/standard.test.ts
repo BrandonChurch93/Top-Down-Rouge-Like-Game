@@ -19,7 +19,7 @@ import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { BODIES, FURTHER, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '../../../../src/world/bodies/big/index';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
-import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardMomentOf, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
+import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardLieScale, standardMomentOf, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
 import { partPaintedTopL, partReach } from '../../../../src/world/bodies/big/top';
 import { WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
 import { STRONGER_PICTURE, deathTicks } from '../../../../src/world/bodies/big/big';
@@ -173,11 +173,13 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     expect(run(undefined, {}, 0, false)).toEqual(on.slice(0, 3));
   });
 
-  it('lays nothing where the pack holds none of its frames, and has no death box: it never dies of its own', () => {
+  it('lays nothing where the pack holds none of its frames, and has no death box there (its box: death-box.test.ts)', () => {
     const { calls, sink } = sinkOf(0);
     standardPainter(body, () => null)(itemOf(), sink);
     expect(calls).toEqual([]);
-    expect(bigDeathBoxL(keys.look, keys.form, undefined, book)).toBeNull();
+    expect(bigDeathBoxL(keys.look, keys.form, undefined, () => null)).toBeNull();
+    // red control: with the frames of the test's book it answers
+    expect(bigDeathBoxL(keys.look, keys.form, undefined, book)).not.toBeNull();
   });
 });
 
@@ -215,9 +217,13 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
 
   it('lies in the painted toppled key where the item says `lie` and no more: no shadow under a thing that lies, the key and its edge on the pole\'s foot', () => {
     expect(quick).toBeGreaterThan(2);
+    // laid as long from its foot as the planted key stands tall over it (standardLieScale), by this book's own frames
+    const up = book(`${P}/stand-1`)!, flat = book(`${P}/lie-1`)!, grow = (up.hL * up.ay) / (flat.wL * (1 - flat.ax));
+    expect(grow).toBeGreaterThan(1);
+    expect(standardLieScale(body, book)).toBe(grow);
     expect(down(0)).toEqual([
-      { by: 'picture', frame: `${P}/lie-1`, numbers: [x, 4, 2, 4, 0, 0xffffff, 1, 0.5, 0.875] },
-      { by: 'picture', frame: `${P}/edge-lie-1`, numbers: [x, 4, 2.25, 4.25, 0, 0xffffff, 1, 0.5, 0.9375] },
+      { by: 'picture', frame: `${P}/lie-1`, numbers: [x, 4, 2 * grow, 4 * grow, 0, 0xffffff, 1, 0.5, 0.875] },
+      { by: 'picture', frame: `${P}/edge-lie-1`, numbers: [x, 4, 2.25 * grow, 4.25 * grow, 0, 0xffffff, 1, 0.5, 0.9375] },
     ]);
     // it lies still: the same at every tick
     expect(down(7 * body.hold + 3)).toEqual(down(0));
@@ -226,6 +232,34 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     // planted, or a word it does not know: as it stands with no word; held up: nothing, he lays it (./carried.test.ts)
     for (const state of ['stand', 'planted', '']) expect(lay({ state, stateSince: 5 }, 40), state).toEqual(lay({}, 40));
     expect(lay({ state: 'held', stateSince: 5 }, 40)).toEqual([]);
+  });
+
+  it('is one thing that falls: the toppled key reaches as far from its foot as the planted key stands tall, its edge and its hit\'s shape with it', () => {
+    // frames of this test's own: a planted key 1 by 6 on its foot, a toppled key painted half as long, 3 by 1 from its foot
+    const own: FrameBook = (name) => (name.includes('/flash-') ? null : name === `${P}/lie-1` ? { wL: 3, hL: 1, ax: 0, ay: 1 } : name === `${P}/edge-lie-1` ? { wL: 3.5, hL: 1.5, ax: 0.125, ay: 0.875 } : name.startsWith(`${P}/stand-`) ? { wL: 1, hL: 6, ax: 0.5, ay: 1 } : null);
+    expect(standardLieScale(body, own)).toBe(2);
+    const laid = (over: Record<string, unknown>, flashing?: string): Call[] => { const s = sinkOf(40 * quick, flashing); standardPainter(body, own)(itemOf({ stand: { how: 'lie', since: 0 }, ...over }), s.sink); return s.calls; };
+    expect(laid({})).toEqual([
+      { by: 'picture', frame: `${P}/lie-1`, numbers: [x, 4, 6, 2, 0, 0xffffff, 1, 0, 1] },
+      { by: 'picture', frame: `${P}/edge-lie-1`, numbers: [x, 4, 7, 3, 0, 0xffffff, 1, 0.125, 0.875] },
+    ]);
+    // the far end of the toppled key lies where the top of the planted key comes down: the quarter turn of its height
+    const planted = own(`${P}/stand-1`)!;
+    expect(laid({})[0]!.numbers[2]! * (1 - 0)).toBe(planted.hL * planted.ay);
+    // a larger item: larger by the same share; mirrored: to the other side
+    expect(laid({ size: 2 * body.radiusL })[0]!.numbers.slice(2, 4)).toEqual([12, 4]);
+    expect(laid({ facing: -1 })[0]!.numbers.slice(2, 4)).toEqual([-6, 2]);
+    // the hit's white shape: the same size as the key it lies on
+    const hit = laid({ flags: FLAG.flash }).filter((c) => c.by === 'shapeOf');
+    expect(hit.length).toBeGreaterThan(0);
+    for (const c of hit) expect(c.numbers.slice(2, 4)).toEqual([6, 2]);
+    // the planted keys are laid as painted
+    const stood = sinkOf(40); standardPainter(body, own)(itemOf(), stood.sink);
+    expect(stood.calls.find((c) => c.frame.startsWith(`${P}/stand-`))!.numbers.slice(2, 4)).toEqual([1, 6]);
+    // red controls: 1 where the book lacks the planted key or the toppled one, or a frame has no length
+    expect(standardLieScale(body, (name) => (name === `${P}/lie-1` ? { wL: 3, hL: 1, ax: 0, ay: 1 } : null))).toBe(1);
+    expect(standardLieScale(body, (name) => (name.startsWith(`${P}/stand-`) ? { wL: 1, hL: 6, ax: 0.5, ay: 1 } : null))).toBe(1);
+    expect(standardLieScale(body, (name) => (name === `${P}/lie-1` ? { wL: 3, hL: 1, ax: 1, ay: 1 } : { wL: 1, hL: 6, ax: 0.5, ay: 1 }))).toBe(1);
   });
 
   it('tips over about its foot toward the side it faces from the tick the item says it fell, through the time of a flinch; then it lies, the skull bouncing once', () => {
@@ -390,5 +424,130 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     const lying = run({ state: 'lie' }, 0);
     expect(lying).toHaveLength(3);
     expect(lying[2]).toEqual({ ...lying[0]!, by: 'shapeOf' });
+  });
+
+  // THE SIDE IT FALLS TO (the contract's word WorldItem.stand.fall, 1 to the right and -1 to the left as `facing`
+  // names the sides; the lead's ruling of Dec 6, 2026, 3:05 PM MT; the card, l.151: the standard never falls on the
+  // rider). The rules write it on a lying part and do not turn the item's facing. A LYING standard is the picture
+  // of one that faces the side it fell to, whole: its foot on that rim of its circle, so the pole lies away from
+  // the item's place, where the Warchief comes to stand and heave it. Between standing and lying the foot slides
+  // from the one rim to the other as the pole turns, and no tick jumps. Handed here by the test.
+  it('falls to the side its own word names: lying, it is the picture of a standard that faces that side; tipping and heaved, its foot slides between the two rims as the pole turns; no sign, to the side it faces', () => {
+    const T0 = 3 * body.hold + 2, raise = 2 * quick + 40;
+    const said = (facing: number, fall: number | undefined, now: number, until?: number): Call[] =>
+      layItem({ facing, stand: { how: 'lie', since: T0, ...(until === undefined ? {} : { until }), ...(fall === undefined ? {} : { fall }) } }, now);
+    /** The foot of a standard that faces `facing`, falls to `fall` and is turned by `turn`: on the facing's rim upright, on the fall's rim a quarter turn down. */
+    const footAt = (facing: number, fall: number, turn: number): number => 3 + body.radiusL * (facing + (fall - facing) * Math.abs(turn) / QUARTER);
+    let tipped = 0, lain = 0, slid = 0;
+    for (const facing of [1, -1]) for (const fall of [1, -1]) {
+      const ticks = [0, 1, 2, quick - 1, quick, quick + 2, 2 * quick, 100_000].map((t) => ({ now: T0 + t, until: undefined as number | undefined }));
+      // heaved up from the side it fell to, and upright as it stood on the side it faces
+      for (const now of [T0 + raise - 2 * quick, T0 + raise - 2 * quick + 1, T0 + raise - quick - 1, T0 + raise - quick, T0 + raise - 1]) ticks.push({ now, until: T0 + raise });
+      for (const { now, until } of ticks) {
+        const c = said(facing, fall, now, until), faced = said(facing, undefined, now, until), fell = said(fall, undefined, now, until);
+        const what = `facing ${facing}, falls ${fall}, tick ${now - T0}${until === undefined ? '' : ' of a heave'}`;
+        expect(c.length, what).toBeGreaterThan(0);
+        const key = c.find((k) => k.frame !== SHADOW_FRAME)!, turn = rot(key), lies = key.frame.includes('/lie-');
+        if (lies) {
+          // down (and through the skull's bounce): the standard that faces the side it fell to, call for call
+          expect(c, what).toEqual(fell);
+          lain += 1;
+        } else {
+          // standing, tipping or heaved: the planted key of the side it faces, turned toward the side it falls to, the foot between the rims by the turn
+          expect(c.map((k) => k.frame), what).toEqual(faced.map((k) => k.frame));
+          c.forEach((k, i) => {
+            expect(k.numbers[0], what).toBeCloseTo(footAt(facing, fall, turn), 12);
+            expect(rot(k), what).toBe(rot(fell[i]!));
+            expect([k.numbers[1], k.numbers[2], k.numbers[3], ...k.numbers.slice(5)], what).toEqual([faced[i]!.numbers[1], faced[i]!.numbers[2], faced[i]!.numbers[3], ...faced[i]!.numbers.slice(5)]);
+          });
+          if (turn !== 0) tipped += 1;
+          if (turn !== 0 && fall !== facing && Math.abs(key.numbers[0]! - faced[0]!.numbers[0]!) > 1e-9) slid += 1;
+          // upright it stands as it stood
+          if (turn === 0) expect(c, what).toEqual(faced);
+        }
+        // the sign of the side it faces is the picture of no sign at all
+        if (fall === facing) expect(c, what).toEqual(faced);
+      }
+      // no tick jumps: from the tick it is struck to the ground the foot never moves further in a tick than the turn of that tick carries it
+      let last = said(facing, fall, T0)[1]!;
+      for (let t = 1; t <= quick; t++) {
+        const k = said(facing, fall, T0 + t).find((x) => x.frame !== SHADOW_FRAME)!;
+        const turned = k.frame.includes('/lie-') ? QUARTER : Math.abs(rot(k));
+        expect(Math.abs(k.numbers[0]! - last.numbers[0]!), `facing ${facing}, falls ${fall}, tick ${t}`).toBeCloseTo(body.radiusL * Math.abs(fall - facing) * (turned - (last.frame.includes('/lie-') ? QUARTER : Math.abs(rot(last)))) / QUARTER, 9);
+        last = k;
+      }
+    }
+    expect(tipped).toBeGreaterThan(0);
+    expect(lain).toBeGreaterThan(0);
+    expect(slid).toBeGreaterThan(0);
+    // red control: the two signs are two pictures, tipping and lying
+    for (const t of [quick - 1, quick]) expect(said(1, -1, T0 + t)).not.toEqual(said(1, 1, T0 + t));
+    // a part that does not lie has no side to fall to: the word is read on a lying part alone
+    for (const how of ['planted', 'held']) expect(layItem({ stand: { how, since: T0, fall: -1 } }, T0 + 5)).toEqual(layItem({ stand: { how, since: T0 } }, T0 + 5));
+    // the hit's white shape lies with the key
+    const hit = (over: Record<string, unknown>): Call[] => { const s = sinkOf(T0 + quick); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...over }), s.sink); return s.calls; };
+    expect(hit({ stand: { how: 'lie', since: T0, fall: -1 } })).toHaveLength(3);
+    expect(hit({ stand: { how: 'lie', since: T0, fall: -1 } })).toEqual(hit({ facing: -1, stand: { how: 'lie', since: T0 } }));
+    // its boss killed while it lay: it lies on, on the side it fell to
+    const dead = T0 + 500, after = dead + body.death.hitstop + 1;
+    const gone = layItem({ deadAt: dead, stand: { how: 'lie', since: T0, fall: -1 } }, after);
+    expect(gone.length).toBeGreaterThan(0);
+    expect(gone).toEqual(layItem({ facing: -1, deadAt: dead, stand: { how: 'lie', since: T0 } }, after));
+  });
+});
+
+// THE TOPPLED KEY AS IT IS CUT (assets-src/body-la1-warchief-standard/cut-keys.py, keys.json `reach`): the tool does
+// not paint the toppled standard as long as the planted one stands (shorter on the first sheet, longer on the sheet
+// of Dec 6, 2026, which holds the standard alone, planted for the size and toppled: keys.json `scaleBy`); it is cut so
+// that it reaches as far from its foot as the planted key stands tall, so the painter's rule above (standardLieScale)
+// answers 1 on a pack made of these keys and no picture of it is laid larger than it is cut. Read from the part's own
+// files; no number typed but the share of the red control.
+describe('the standard\'s toppled key as it is cut', () => {
+  interface Canvas { width: number; height: number; footX: number; footY: number }
+  interface Key { box: [number, number, number, number]; factor: number; canvas?: Canvas; reach?: { as: string; sheetFactor: number; tallPx: number; reachPx: number; scaleBy?: string } }
+  const folder = join(ROOT, 'assets-src', P);
+  const index = JSON.parse(readFileSync(join(folder, 'keys', 'index.json'), 'utf8')) as { canvas: Canvas; keys: Record<string, Key> };
+  const spec = JSON.parse(readFileSync(join(folder, 'keys.json'), 'utf8')) as { reach?: Record<string, string>; scaleBy?: Record<string, string>; sheets: Record<string, string[]> };
+  const planted = `stand-${body.ripple[0]}`, toppled = 'lie-1';
+  /** How tall a planted key stands over its foot and how far a toppled key reaches from its foot, in the part's px. */
+  const tallOf = (k: Key): number => (k.canvas ?? index.canvas).footY - k.box[1];
+  const reachOf = (k: Key): number => k.box[0] + k.box[2] - (k.canvas ?? index.canvas).footX;
+
+  it('reaches as far from its foot as the planted key stands tall, to a pixel of the part, and says by which key it was cut so', () => {
+    const up = index.keys[planted]!, flat = index.keys[toppled]!;
+    expect(spec.reach?.[toppled]).toBe(planted);
+    expect(flat.reach?.as).toBe(planted);
+    expect(Math.abs(reachOf(flat) - tallOf(up))).toBeLessThanOrEqual(1);
+    // the planted keys are cut by their sheet's one factor. The toppled key stands on a sheet of its own that holds
+    // the standard planted, for the size: that sheet's factor makes its planted figure as tall as the planted key
+    // stands, and the toppled key is cut by that factor and the two figures' own px
+    expect(up.reach).toBeUndefined();
+    const sheet = Object.keys(spec.sheets).find((name) => spec.sheets[name]!.includes(toppled))!;
+    expect(spec.sheets[sheet]).toContain('planted');
+    expect(spec.sheets[sheet]).not.toContain(planted);
+    expect(spec.scaleBy?.[sheet]).toBe(planted);
+    expect(flat.reach!.scaleBy).toBe(planted);
+    expect(flat.reach!.sheetFactor).toBeCloseTo(tallOf(up) / flat.reach!.tallPx, 4);
+    expect(flat.factor).toBeCloseTo(flat.reach!.sheetFactor * flat.reach!.tallPx / flat.reach!.reachPx, 4);
+    // red control: cut by its sheet's factor alone it misses the planted key's height by far more than a pixel
+    const asPainted = flat.reach!.reachPx * flat.reach!.sheetFactor;
+    expect(Math.abs(tallOf(up) - asPainted)).toBeGreaterThan(tallOf(up) / 10);
+  });
+
+  it('makes the painter\'s rule answer 1 to a pixel on frames cut of these keys, and the kept reach of the part says the same of the pictures', () => {
+    const perPx = 1 / tallOf(index.keys[planted]!);
+    const frameOf = (k: Key): { wL: number; hL: number; ax: number; ay: number } => {
+      const cv = k.canvas ?? index.canvas, [x, y, w, h] = k.box;
+      return { wL: w, hL: h, ax: (cv.footX - x) / w, ay: (cv.footY - y) / h };
+    };
+    const cut: FrameBook = (name) => (name === `${P}/${toppled}` ? frameOf(index.keys[toppled]!) : name === `${P}/${planted}` ? frameOf(index.keys[planted]!) : null);
+    expect(Math.abs(standardLieScale(body, cut) - 1)).toBeLessThanOrEqual(perPx);
+    // tops.json, read from the pictures pixel by pixel (edge and key): the toppled key's reach out is the planted key's up
+    const reach = partReach(P), up = reach.keys[planted]![0]!, flat = reach.keys[toppled]![0]!;
+    const px = wholePart(P).size.L / wholePart(P).size.px;
+    // (tops.json keeps six places: two kept numbers can part by one of the last place more than the pictures do. As
+    // cut of the sheet of Dec 6, 2026 the two edges part by one whole pixel, the bound: the toppled tip's last column
+    // is paint by the edge's level and the planted top's last row is under it.)
+    expect(Math.abs(flat[1] - up[0])).toBeLessThanOrEqual(px + 1e-6);
   });
 });

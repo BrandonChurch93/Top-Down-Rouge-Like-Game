@@ -820,6 +820,24 @@ async function pagePoint(page, x, y) {
 
 const centre = (c) => ({ x: c.x + c.width / 2, y: c.y + c.height / 2 });
 
+/**
+ * One press of a finger at a control's middle, as the touch driver below presses (the same two events, a
+ * picture frame after each): for a tool that presses on from screen to screen and steers nothing (the clip of
+ * a route, tools/views.mjs). `cdp` is the page's session (context.newCDPSession(page)).
+ * @param {import('playwright-core').Page} page
+ * @param {{ send: (method: string, params: object) => Promise<unknown> }} cdp
+ * @param {{ x: number, y: number, width: number, height: number }} control
+ */
+export async function fingerPress(page, cdp, control) {
+  const p = centre(control);
+  const at = await pagePoint(page, p.x, p.y);
+  const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: at.x, y: at.y, id: 1 }] });
+  await frame();
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await frame();
+}
+
 function needControl(controls, id, what) {
   const control = id === null ? null : controls.find((c) => c.id === id);
   if (!control) throw new Error(`The screen gives no control for ${what}${id ? ` ("${id}")` : ''}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
@@ -831,6 +849,16 @@ function needControl(controls, id, what) {
  * controls) for every picture the proof draws, and a count of its events. `look` gives the screen and its
  * controls afresh; a press gives false when the control went or takes no press by the time the focus is there.
  */
+/**
+ * The finger of the play proof for a tool that rides a page by a tape of its own (the level of a clip of a
+ * route, tools/views.mjs): the touch device below as it stands, with its steer(x, y), press(control) and
+ * rest(). `grid` is the rules' steering grid, `stick` what stickRules gives of them.
+ * @param {{ page: import('playwright-core').Page, cdp: { send: (method: string, params: object) => Promise<unknown> } }} opened
+ */
+export function fingerDevice(opened, grid, stick) {
+  return driver('touch', opened, grid, stick);
+}
+
 function driver(input, { page, cdp }, grid, stick, settle = null) {
   const sent = { events: 0 };
   // The focus of the keys and the controller is read from the page (window.showcase.focus(), a thin call onto

@@ -3135,10 +3135,15 @@
       ],
       "sha256": "ebe700fdeee2ac01a51c0f199d8a1e1a4f80d9d47bcdec720cb8ced985a63abf"
     },
+    "icon.close.light": {
+      "copy_of": "icon.close",
+      "ink": "#f4ecd8",
+      "by_code": true
+    },
     "art.defeat.knight.sword": {
       "kind": "piece",
       "status": "not approved",
-      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 612, the fallen knight whole with his sword (cut B of the working sheet for the iPad and the sideways phone; the wide window's box is tall too and takes the same). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat art`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
+      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 612, the fallen knight whole with his sword (cut B of the working sheet for the iPad and the sideways phone; the wide window's box is tall too and takes the same). Nothing is generated, scaled or repainted. KIT 78 (the lead's rulings of Dec 6, 2026, 12:56 PM, 1:00 PM and 1:15 PM MT, after the sheets of KIT 75 and KIT 77): THE KNIGHT WITH HIS SWORD IS CUT FREE OF HIS OWN GROUND in this piece, which the computer, the iPad and the sideways phone draw; the upright phone's piece keeps its ground and its matte. The same box of the picture, so the layout's box holds it as before. The alpha alone is new: whole inside an outline set by hand on the picture (free/outline.json: points typed in the picture's px, and hand-set thresholds of colour that clear the grass in the outline's innermost 2 px; no net, no model: a net was tried first and dropped for its licence, RECIPE.md KIT 77), over a shadow of the outline's own shape (one ink, 0.80 of whole at its darkest) and a pool of the same ink as broad as the box (0.45 of whole, to nothing at the four sides), made by free/cut.py. Every colour of the knight and of his sword is the picked picture's px; the ground's px are gone. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat art`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
       "original": "pieces/art.defeat.knight.sword.png",
       "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
       "take_from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
@@ -3147,21 +3152,21 @@
         410,
         194
       ],
-      "sha256": "ecde6e2210956a69740b8a3b78fa0e39a1a94bb0dfc7a73fe226b4dec73cd80a"
+      "sha256": "223a1eedadb013aaf3648c806f8681259de0d26b8135f166f52d0c340f487838"
     },
     "art.defeat.knight": {
       "kind": "piece",
       "status": "not approved",
-      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 559, the fallen knight whole without the sword below him (cut B of the working sheet for the upright phone, whose box lies). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat background: the knight here`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
+      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 421 to 574, the fallen knight whole without the sword below him (cut B of the working sheet for the upright phone, whose box lies; until KIT 88 its y 418 to 559 under a soft matte). Nothing is generated, scaled or repainted. KIT 88 (the lead's rulings of Dec 6, 2026, 2:58 PM and 3:25 PM MT, after the sheets of KIT 79 and KIT 84: \"with the field at 0.60 the upright phone takes the knight cut free at 91.0 as the working look too, so the four windows wear one look\"; \"THE PIECE cut free on the upright phone: yours, red first, as KIT 78 made the other\"): THE KNIGHT ALONE IS CUT FREE OF HIS OWN GROUND in this piece too, as the other piece is since KIT 78: whole inside the knight's outline set by hand on the picture (free/outline.json; no net, no model), over a shadow of the outline's own shape (one ink, 0.80 of whole at its darkest) and a pool of the same ink as broad as the box (0.45 of whole, to nothing at the four sides), made by free/cut.py. His sword lies under the box's foot and is no part of the piece. The box is the one the sheets drew by hand: its foot 15 px lower than the matte's, which cut his lower hand, and its top 3 px lower; 410 x 153 where the matte was 410 x 141. Every colour of the knight is the picked picture's px; the ground's px are gone. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat background: the knight here`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking; the binder lays it lower, its foot on the panel's frame (src/ui/binders/results.ts, by the lead's leave by name).",
       "original": "pieces/art.defeat.knight.png",
       "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
       "take_from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
       "take_sha256": "9d9f8591d318082fb6c8bb56d2fd35756ce8177348c8134adfeac1fbe01dc976",
       "size": [
         410,
-        141
+        153
       ],
-      "sha256": "ceff4c52973b2fb25d182815e8b2b7b3bbf90a1939c28d7d00c3074857e50a92"
+      "sha256": "303c931336e3f97be492bb1bf7336c88dbbfb2eaa4a7e6735068dccaaf715205"
     },
     "chest.front.closed": {
       "kind": "piece",

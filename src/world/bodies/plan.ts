@@ -4,6 +4,7 @@ import {
   attackCardsOf, catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, settingWord, settings, views,
 } from '../../data/index';
 import type { BehaviourAttackCard, EnemyAttackCard, PlanFileTable, SettingName } from '../../data/index';
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ticksOf } from '../../sim/contract/ticks';
 import planLinesJson from './plan-lines.json';
 
@@ -356,13 +357,48 @@ export function edgeAndShadow(): EdgeAndShadow {
 export const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
 
 /**
+ * THE FORM WHOSE HIT IS A CAPPED PULSE WITH FLASHING ON TOO: the scene's form of a boss, which a lord's body
+ * carries as well (lord.ts, LORD_FORM). A word of the contract's forms, not a number of the game.
+ * RULED by the lead, Dec 6, 2026, 3:36 PM MT, "as a working value of mine that Brandon may change", on the
+ * sheet assets-src/body-common/proof/"Dusk Knight - A boss when hit ...": "on a body of the form boss alone,
+ * with Flashing on, the capped pulse that Flashing reduced has today, his picture read in every frame; a
+ * regular and an elite keep the whole white of the plan (HitFlash 0.05 s, GAME-PLAN-settings.md l.97)", and
+ * "A LORD TAKES THE SAME CAP: YES". WHY, MEASURED in the real level (proof/boss-flash.json): a boss in a thick
+ * fight stood a whole white shape in up to 9 of 60 frames a second, his drawing gone in each.
+ */
+export const HIT_CAPPED_FORM = 'boss';
+
+/** The form of the line of the register whose painter draws now (paintedAs), or none: a painter asked by itself. */
+let formNow: string | undefined;
+
+/**
+ * The painter of a line of the register, drawing as a body of the line's `form`: what its hit lays is asked
+ * with that form (hitLookOf). A painter of any other form than the capped one is handed back as it is. The
+ * words a painter carries for the scene (the contract's WorldPainter: dimInMark, wholeOverFoes) stay on it.
+ * Nothing of the state is read or kept: the form stands for the one asking and is put back after it, also
+ * where the painter throws. index.ts (bodyLines) lays it round every line, the great bodies' and a lord's too.
+ */
+export function paintedAs(form: string, painter: WorldPainter): WorldPainter {
+  if (form !== HIT_CAPPED_FORM) return painter;
+  const as = (item: WorldItem, sink: WorldSink): void => {
+    const was = formNow;
+    formNow = form;
+    try { painter(item, sink); } finally { formNow = was; }
+  };
+  return Object.assign(as, painter);
+}
+
+/**
  * What a hit lays on a body under the word of `flashing` that the sink handed (absent: the setting's start,
  * on): 'white' the white shape (`HitFlash_s`); 'tint' under `reduced` (GAME-PLAN-settings.md l.97, `enemy
  * HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse`; l.36, `reduced caps luminance pulses`);
  * 'none' under `off` (l.36, `off removes all flashes`), whatever flag came with the item.
+ * `form`: the form of the body hit; absent, the form of the register's line that draws now (paintedAs). A body
+ * of HIT_CAPPED_FORM is laid 'tint' under on as under reduced: the same capped shape for the same time.
  */
-export function hitLookOf(flashing: string | undefined): 'white' | 'tint' | 'none' {
-  return flashing === FLASHING_OFF ? 'none' : flashing === FLASHING_REDUCED ? 'tint' : 'white';
+export function hitLookOf(flashing: string | undefined, form: string | undefined = formNow): 'white' | 'tint' | 'none' {
+  if (flashing === FLASHING_OFF) return 'none';
+  return flashing === FLASHING_REDUCED || form === HIT_CAPPED_FORM ? 'tint' : 'white';
 }
 
 /** The white of the hit's shape as `on` lays it: the shape's own picture, no tint (regular.ts, WHITE). Not a number of the game. */
