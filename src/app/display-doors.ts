@@ -64,7 +64,10 @@ export const DISPLAY_DOORS: readonly Door[] = [
  * builder's word, Dec 7, 2026, 12:29 AM MT: "the stored choice's own value"), the highlight as on or off
  * (game-plan/GAME-PLAN-settings.md, the rows `danger_mark_palette` and `highlight_enemy_attacks`).
  */
-export const MARK_DOORS: readonly Door<TakesMarks>[] = [];
+export const MARK_DOORS: readonly Door<TakesMarks>[] = [
+  { setting: 'danger_mark_palette', member: 'setMarkPalette', form: word, hand: (scene, value) => { if (scene.setMarkPalette === undefined) return false; scene.setMarkPalette(value as string); return true; } },
+  { setting: 'highlight_enemy_attacks', member: 'setHighlightAttacks', form: flag, hand: (scene, value) => { if (scene.setHighlightAttacks === undefined) return false; scene.setHighlightAttacks(value as boolean); return true; } },
+];
 
 /** Every door the teller tells, in the order told: the five, then the two. */
 const DOORS: readonly Door<TakesDoors>[] = [...DISPLAY_DOORS, ...MARK_DOORS] as readonly Door<TakesDoors>[];
