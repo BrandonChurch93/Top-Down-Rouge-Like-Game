@@ -22,8 +22,15 @@
  *     bare for anything else (the measure's `under`, read from the signature's own list, BreakerSeams.low);
  *   - never two loops running with nothing told: the loop after is ridden where the last of the count told
  *     nothing (the measure's `after`), so the knight under the drum is attacked again in the next loop.
- * No time is held: the plan gives the drum its life (`titan.drum_life_s`) and no bound of the time between
- * two attacks; the longest is printed, uncut by the ride's end.
+ * AND ITS TIME (the lead's clause of Dec 7, 2026, 4:25 AM MT: the bound "made from the numbers of the kit
+ * (the life of the drum and the longest way to the next tell)"): a time between two attacks is held in its
+ * two parts, each under a bound made below of numbers read by name (`waitBounds`): the part in which the
+ * low solid lies in the field, under its life less the recovery that follows its laying; and the part
+ * after it is gone, under one loop of places rested for. The plan gives the drum its life
+ * (LA8-dawnreach-terrace.md l.56, `titan.drum_life_s`) and names no bound of the wait itself: the two
+ * bounds are what the life and the loop's own rests come to, and the second is the time's form of "never
+ * two loops running with nothing told". The longest time between two attacks, uncut by the ride's end, is
+ * printed with them.
  *
  * Every number of the game is read by name; the grain, the band, the count of loops and the tolerances are
  * the tests'.
@@ -32,7 +39,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { breakerSign } from '../../../src/sim/boss/breaker';
 import { breakerSigns } from '../../../src/sim/boss/roles';
-import { ALL, GRAIN_L, LAND, THIN_WALL_L, fields, lattice, measure, say, sayLow } from './still-knight-measure';
+import { kitOf } from '../../../src/sim/boss/kit';
+import { bossFixture } from './helpers';
+import { ALL, DATA, GRAIN_L, LAND, THIN_WALL_L, fields, lattice, measure, say, sayLow } from './still-knight-measure';
 
 /**
  * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
@@ -52,6 +61,34 @@ const WHERE = ALL ? 'the whole lattice' : `the walls' band of ${BAND_L} L`;
 /** True for the land whose Breaker lays a low solid of its own (breaker.ts, BreakerSeams.low). */
 const laysLow = (land: number): boolean => breakerSign(breakerSigns(), land)?.seams.low !== undefined;
 
+/** The plan's seconds as whole ticks, as the rules count them (the contract's Ctx.ticks). */
+const CTX = bossFixture().ctx;
+const ticksOf = (seconds: number): number => CTX.ticks(seconds);
+
+/**
+ * THE TWO BOUNDS OF A KNIGHT'S WAIT FOR AN ATTACK in the land whose Breaker lays a low solid, in ticks, of
+ * the kit's own numbers and the count of the loop's places (`steps`, read on the ride):
+ *   - `low`, while the solid lies: its life less the recovery of the attack that lays it. The Titan's drum
+ *     is laid as the Smash's strike ends (breaker-la8.ts), the Smash's recovery follows, and the time
+ *     between two attacks is counted from that recovery's end (the measure's BETWEEN);
+ *   - `clear`, once it is gone, or with none laid: one whole loop in which every place is rested for. A
+ *     place rested for is the rest that takes the attack's place and the loop's own rest after it; at the
+ *     loop's last place the rest and then the opening (index.ts, restInstead; ENEMIES-bosses.md l.145). A
+ *     tell later than that would be a whole loop with nothing told and no drum lying.
+ * No number of the game is typed: the life, the recovery, the rest and the opening are read by name.
+ */
+function waitBounds(land: number, steps: number): { low: number; clear: number } {
+  const kit = kitOf(DATA, land);
+  const rest = ticksOf(kit.restS);
+  return {
+    low: ticksOf(DATA.number('titan.drum_life_s')) - ticksOf(kit.breaker.smash.recoveryS),
+    clear: (steps - 1) * (rest + rest) + rest + ticksOf(kit.openingS),
+  };
+}
+
+/** Ticks as seconds, for a reading. */
+const secs = (ticks: number): string => (ticks / DATA.stepHz).toFixed(2);
+
 describe('BUILD-55, point 3: the Breakers of every other land on their walled fields, the knight standing still at a wall', () => {
   const lands = levels.map((l) => l.number).filter((n) => n !== LAND);
 
@@ -64,7 +101,7 @@ describe('BUILD-55, point 3: the Breakers of every other land on their walled fi
     const low = laysLow(land);
     for (const w of fields('Breaker', land).filter((x) => x.bounds !== null)) {
       const held = low
-        ? 'an attack is told in a loop of every fight, a loop with nothing told only with its low solid lying on him and never two such loops running (the known finding of its drum)'
+        ? 'an attack is told in a loop of every fight, a loop with nothing told only with its low solid lying on him, never two such loops running, no wait under the solid longer than its life and none after it longer than a loop of rests (the known finding of its drum)'
         : 'an attack is told in every loop';
       it(`${w.what} of ${w.level} fight ${w.fight} (${w.shape}): from every place of ${WHERE} ${held}, each tell with its way out`, () => {
         const t = measure(w, lattice(w.bounds, BAND, GRAIN), low);
@@ -79,6 +116,10 @@ describe('BUILD-55, point 3: the Breakers of every other land on their walled fi
         } else {
           expect(t.bareClear, `no loop with nothing told but with its low solid lying on him (${t.cause})`).toBe(0);
           expect(t.twice, `never two loops running with nothing told (${t.cause})`).toBe(0);
+          const bound = waitBounds(land, t.steps);
+          console.log(`READING ${w.level} fight ${w.fight}, a time between two attacks in its two parts (a loop of ${t.steps} places): with its low solid lying ${secs(t.lowTicks)} s at the most, held under ${secs(bound.low)} s; with none lying ${secs(t.clearTicks)} s at the most, held under ${secs(bound.clear)} s`);
+          expect(t.lowTicks, `a wait with its low solid lying, the knight at (${t.lowAt?.x}, ${t.lowAt?.y})`).toBeLessThanOrEqual(bound.low);
+          expect(t.clearTicks, `a wait with no low solid lying, the knight at (${t.clearAt?.x}, ${t.clearAt?.y})`).toBeLessThanOrEqual(bound.clear);
         }
       });
     }
@@ -96,5 +137,11 @@ describe('BUILD-55, point 3: the Breakers of every other land on their walled fi
     expect(t.more, 'a last loop of the count with nothing told, ridden on').toBeGreaterThan(0);
     expect(t.bareClear, t.cause).toBe(0);
     expect(t.twice, t.cause).toBe(0);
+    // The first bound is met to the tick: a wait that began as the laying attack's recovery ended and that
+    // the solid outlasted. The second is met by a wait of some length after it was gone.
+    const bound = waitBounds(land, t.steps);
+    expect(t.lowTicks).toBe(bound.low);
+    expect(t.clearTicks).toBeGreaterThan(0);
+    expect(t.clearTicks).toBeLessThanOrEqual(bound.clear);
   });
 });
