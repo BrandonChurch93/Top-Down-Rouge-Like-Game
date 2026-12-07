@@ -3,7 +3,7 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
-## RIDERS-AU: THE MEND OF THE DRAW FOR A DRAWN THING, ONE STORED RIDE OF THE LANTERN COURTIER'S FIGHT, THE HARM LINES IN THE TABLES; ONE RED OF ANOTHER OWNER'S TEST BY THE SIXTH RIDE (A TIME LIMIT) (Dec 6, 2026, 8:40 PM MT)
+## RIDERS-AU: THE MEND OF THE DRAW FOR A DRAWN THING, ONE STORED RIDE OF THE LANTERN COURTIER'S FIGHT, THE HARM LINES IN THE TABLES; ONE RED OF ANOTHER OWNER'S TEST BY THE SIXTH RIDE (A TIME LIMIT) (Dec 6, 2026, 8:38 PM MT)
 
 The lead's orders of 5:11 PM (the mend, red first; no stored or judged ride of land 1 moves; ONE ride of her fight
 stored after it), 3:56 PM and 5:29 PM (the lines the tables carry) and 8:19 PM (merge main 6315bbcc). Branch
