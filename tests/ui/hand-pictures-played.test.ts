@@ -36,8 +36,23 @@ const RUN = 'run' satisfies Hold;
 const PLAYED = 'ipad';
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object' && (process.env.DK_HAND_PICTURES_WINDOWS === 'all' || name === PLAYED));
 const STORED = resolve(process.cwd(), 'replays');
-/** `DK_HAND_PICTURES_RIDE` plays the one ride whose file's name holds the word (a builder's quick look; the whole run plays all). */
-const RIDES = readdirSync(STORED).filter((name) => name.endsWith('.json') && name.includes(process.env.DK_HAND_PICTURES_RIDE ?? '')).sort();
+/**
+ * THE RIDES PLAYED. A picture is composed and shown at every step here, so a ride takes over twice the time
+ * of the list's played check (MEASURED alone, niced 15, Dec 7, 2026, 5:50 to 6:14 AM MT, the iPad's window:
+ * la1-1-death 63.7 s, la1-1-death-revive 76.9 s, la1-1-all-seed-0 352.6 s, la1-1-none-seed-0 375.1 s,
+ * la1-5-all-seed-0 435.7 s; every clause below held in all five, 109 hands). PICK (the order's clauses 2 to 4
+ * ask "a test", and name no ride): a run with no word plays the stored rides of the fewest steps,
+ * `PLAYED_UNASKED` of them, so the whole run of the folder is not made half as long again by this one file;
+ * `DK_HAND_PICTURES_RIDE=all` plays every stored ride, and any other word the rides whose file's name holds it.
+ */
+const PLAYED_UNASKED = 2;
+const EVERY = 'all';
+const ASKED = process.env.DK_HAND_PICTURES_RIDE;
+const STORED_RIDES = readdirSync(STORED).filter((name) => name.endsWith('.json')).sort();
+const stepsOf = (name: string): number => (JSON.parse(readFileSync(resolve(STORED, name), 'utf8')) as { steps: number }).steps;
+const RIDES = ASKED === undefined
+  ? [...STORED_RIDES].sort((a, b) => stepsOf(a) - stepsOf(b)).slice(0, PLAYED_UNASKED).sort()
+  : STORED_RIDES.filter((name) => ASKED === EVERY || name.includes(ASKED));
 /** The ms of a second, for the line that says how long a ride took. */
 const MS_A_SECOND = 1000;
 /** The time limit of a ride's cases: they all wait for its one playing. */
