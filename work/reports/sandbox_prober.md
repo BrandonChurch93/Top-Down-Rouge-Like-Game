@@ -2,6 +2,70 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 3:37 AM MT: T56, THE PLAYED ROW WRITTEN on the interim joined head c65c0860 from a GREEN ride; my 291.1 MB of the red ride was a double count
+
+THE ORDERS (the lead). 2:36 AM: (A), no row of a red ride; the capture builder records the stored iPad ride anew.
+3:05 AM: the capture builder's sha 50a82d13 (one file over aaae4d6a; sha256 of the file 48cae0990c7b..., read the
+same in my tree). I merged it (e5295a05), built, made the ledger and began the ride at 3:06 AM. 3:06 AM: STOP, the
+apps builder's bitmaps piece 257a6c5d is not under it. STOPPED 3:10:05 AM, four minutes in, before it wrote;
+nothing of it kept. 3:08 AM: THE INTERIM JOINED HEAD c65c086060f10455ee92b910f392cf9f926cd3ef (trial/t56-join,
+tree 130d715ea2dc4ac9412b22192a2127135dd48129): aaae4d6a and five merges (the apps piece 257a6c5d, the contract
+bed a3e8598f, the bodies sha 8e1371df, the weapons snares 6c6c7c7b, the capture file 50a82d13), 15 paths over
+aaae4d6a; of the page's code src/app/game.ts and src/app/world.ts. ORDER: ledger, build, the ride with `--write`
+ONCE, ledger and `--check`, quick list, tsc, ONE sha over it.
+
+DONE. c65c0860 fetched by its full sha (free disk 3,392,688,128 B, under the 4 GB of the fetch rule: said to the
+lead in the start lines of 3:05 and 3:10 AM) and merged clean under my tip as acb5c21d (it differs from c65c0860
+by this report alone; no file of mine in the 15 paths).
+
+MEASURED on acb5c21d, alone on my machine, niced, in the order ledger, build, ride, ledger:
+- the ledger made, `--check` exit 0, 3:10:29 to 3:10:35 AM (with main's played row still in it: peak 288.2 MB).
+- build exit 0, 3:10:35 to 3:11:02 AM: 996 files, 157,878,418 B.
+- `node tests/doorways/picture-memory-check.mjs --write`, 3:11:02 to 3:35:00 AM: EXIT 0, 111 PASS, 0 FAIL. The
+  ipad's change of level by Next and by Retry are ridden on the stored ride recorded anew.
+- the ledger made again and `--check`: exit 0, PASS, 3:35 AM.
+- on the written tree (= the commit f23b1de2): `npx tsc --noEmit` exit 0; the quick list 34 files, 228 passed, 0
+  failed, 3 expected fail (the three it.fails that wait for the new Level Up), 3:35:22 to 3:36:13 AM.
+
+THE ROW, f23b1de28944c80de1794ebbae3c4d95f8be0061 (a commit of its own after the merge:
+pipeline/PICTURE-MEMORY.page.json and pipeline/PICTURE-MEMORY.tsv alone).
+
+| | main 82bb6099 | the interim joined head, WRITTEN | moved by |
+|---|---|---|---|
+| played, wide (pause/pause_build), B | 106,070,700 | 108,957,620 | +2,886,920 |
+| played, ipad (chest/chest_open), B | 112,587,436 | 115,474,356 | +2,886,920 |
+| played, phoneUpright (leave_prompt/leave_prompt), B | 117,097,116 | 119,984,036 | +2,886,920 |
+| played, phoneSideways (end_run_confirm/end_run_confirm), B | 114,180,764 | 117,067,684 | +2,886,920 |
+| THE IPAD'S PLAYED ROW with the heaviest land (LA1.10, 130.8 MB), of the tripwire 290 MB | 243.3 MB | **246.2 MB** (43.8 left) | +2.9 MB |
+| THE PEAK, of the ledger's 300 MB | 285.3 MB | **288.2 MB** (11.8 left) | +2.9 MB |
+| the base's sum | 118 files, 71.3 MB | 122 files, 74.2 MB | the four below |
+| the windows' own figures (shown, ride) of page.json | | the same as main's, to the byte | 0 |
+
+The rows of pictures that moved against main, with their bytes: base +assets/ui/kit/chest.front.half.not_approved.png
+816 by 674, 2,199,936 B; +coin.edge.not_approved.png 103 by 103, 42,436 B; +coin.face.not_approved.png 103 by 103,
+42,436 B; +light.ray.not_approved.png 147 by 1024, 602,112 B: together 2,886,920 B, the kit builder's figure of
+KIT 101 to the byte, and every played row's move to the byte. Land 8's pack (assets/la8/la8-0.webp 7,929,856 B,
+la8-1.webp 8,278,016 B, la8-2.webp 6,291,456 B: 22.5 MB whole, 8.3 MB its heaviest level LA8.2) was in the join's
+tsv already (the giants painter's); it is not the peak's land and moves no sum of the peak. The forecast lines
+(they judge nothing) moved by the same 2.9 MB: LA1 with every body the plan lists 296.5 to 297.4 MB of 300 (with
+the flash made at the draw 291.0 to 291.9); beside the played ipad 254.5 to 255.4 MB of 290 (249.0 to 249.9).
+
+DID THE APPS PIECE (257a6c5d, what the app keeps to bring its pictures back after a lost context) MOVE A FIGURE?
+NO, MEASURED: the four played rows of this green ride (with the piece under) are the bytes of the red ride of
+2:11 AM on f53f743e (without it), 0 B apart in every window.
+
+MY 291.1 MB WAS WRONG, said plainly. The peak I mailed at 2:35 AM from the red ride (291.1 MB of 300, STATED) was
+a double count made by my own order of work: the ride ran on a ledger that did not yet hold KIT 101's four
+pictures, so the page's count named them "the page's own textures" (5.1 MB then, 2.2 MB now: 2,886,920 B apart),
+and the ledger I made after it counted them a second time in the base. With the ledger made first the peak is
+288.2 MB, the figure the kit builder's `--check` gave at 12:34 AM. The played rows of the red ride were right.
+
+NOT RUN on this head: the played ride a second time without `--write` (the trial's), npm test, the stand-in
+check, the lost-context check, hand-paint (run on aaae4d6a, the entry below: its three known reds), the draw cost,
+the page check, tests/tools/skips.test.ts, tests/ui/caps-on-plates, tests/app/world-back.test.ts. Free disk
+3,391,668,224 B. src/data/MANIFEST.json not moved by me (the join moved it). Logs: /tmp/t56/ride3.log,
+r3-played.log, r3-check2.log, r3-list.log, r3-tsc.log.
+
 ## Dec 7, 2026, 2:40 AM MT: THE MOVERS ROUND (T56): the played ride with `--write` is RED on the join f53f743e, NO ROW WRITTEN; the cured join aaae4d6a measured
 
 THE ORDER (the lead, 2:10 AM): the played row of picture memory written once with `--write` on the joined head
