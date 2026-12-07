@@ -33,7 +33,8 @@
 //   the damage less `warlord.banner_guard_share`; not in the Warlord's opening (l.483), not while a stagger
 //   took its glow (Stagger.noGlow).
 // - `Enemy.holdAttackUntil` (l.485): the tick the hold of the Warlord's own tells ends, a beat's walk
-//   (Beat.guardsTo), a stagger's pause (Stagger.hold) and a beat's grace (Beat.helpers.graceS): the latest.
+//   (Beat.guardsTo), a stagger's pause (Stagger.hold), a beat's grace (Beat.helpers.graceS) and the turn of
+//   the guards (below): the latest.
 // - The guards' walk to a place a beat names (Beat.guardsTo; LA3-blighted-mire.md l.141 "Already risen guards
 //   walk to the indicated bank, harmless while moving"): the place stands in the bag (`guardsTo`) and the
 //   guards begin no attack (`Enemy.holdAttackUntil`, held at each guard's next step). Since OWED O297 (the
@@ -53,10 +54,18 @@
 //   stands before the keep. From the knight, and harmless: the lead's rulings of Dec 7, 2026, 3:08 AM and
 //   3:11 AM MT. The walk is the enemies' own, on the word. A card a guard had under way when the tell
 //   began runs out as it stands (the hold is asked where a card begins; his ruling of 3:11 AM MT: l.485 is
-//   read as BEGIN NO ATTACK). The rest of l.485, "Only
-//   one guard attack is allowed at a time, and none may cut off the rider's way out", is not built: the
-//   plan names no order of the guards' turns and no measure of a way cut off. Whose card is under way a
-//   boss can read (`Enemy.act`, E15) and a turn it can give by the hold (`Enemy.holdAttackUntil`).
+//   read as BEGIN NO ATTACK).
+// - "Only one guard attack is allowed at a time" (l.485; `turnOf`; the lead's rulings of Dec 7, 2026,
+//   4:44 AM and 4:50 AM MT): while the card of any guard is under way (`Enemy.act`, E15: its tell, its
+//   strike, its recovery) every other guard begins none; when none is, one guard is free at each step and
+//   the turn passes down the bag's order, a guard a step. The turn is given by the hold
+//   (`Enemy.holdAttackUntil`: each guard but the one whose turn it is carries the tick after its next step)
+//   and refuses the BEGINNING of a card only. A guard that stands still (a Freeze or a stun,
+//   `Enemy.stunUntil`) is passed over, as a card under way and for the turn: its card runs on at the thaw
+//   (BALANCE-build.md l.94, LR80), beside a card begun in the freeze if there is one, and no third begins
+//   beside two. The plan names no order of the turns: the bag's is the role's own.
+//   The end of l.485, "and none may cut off the rider's way out", is not built: the plan names no measure
+//   of a way cut off.
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
@@ -411,6 +420,11 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   hasted: { id: number; until: Tick }[];
   /** The guards hold their attacks and keep their distance before this tick (l.485). */
   guardsHeldUntil: Tick;
+  /**
+   * The guard whose turn it last was to begin an attack (l.485 "Only one guard attack is allowed at a
+   * time"; `turnOf`): its id; null before the first turn.
+   */
+  guardTurn: number | null;
   /**
    * Call to Arms: the neutral trails the land's signature runs to the entry marks (WarlordSeams.marksOf),
    * from the lock to the tick they end. Null: none.
@@ -1616,10 +1630,53 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
+   * The turn of the guards (l.485 "Only one guard attack is allowed at a time"): the id of the one guard
+   * that may begin an attack at its next step, or null when none may. The lead's rulings of Dec 7, 2026,
+   * 4:44 AM and 4:50 AM MT.
+   * A card is UNDER WAY from the first step of its tell to the last of its recovery, as the enemies tell it
+   * (Enemy.act, E15: every state but 'move'). While the card of any guard is under way no guard has the
+   * turn; when none is, one guard has it at each step and the turn passes down the bag's order, a guard a
+   * step, round to the first again. The turn refuses the BEGINNING of a card only, as the hold of a tell
+   * does: a card under way runs out.
+   * A guard that stands still at its next step (a Freeze or a stun of the weapons: `tick < Enemy.stunUntil`
+   * there) is passed over, both as a card under way and for the turn: its card is not broken off, it stops
+   * with its body and runs on at the thaw from the same point (BALANCE-build.md l.94, LR80), so one cast of
+   * ice does not hold the whole guard. From the step it runs on it is under way again: a card another guard
+   * began in the freeze then stands beside it (the knight's own cast; taken by the lead), and no third
+   * begins beside the two.
+   * PICK (ENEMIES-bosses.md l.485 names no turn for a guard that may not begin a card): a guard a pause or a
+   * beat's grace already holds at that step is passed over for the turn too, and no turn is given while
+   * the hold of a tell or of a beat's walk holds them all, so the turn is not spent on a guard that may not
+   * begin. To undo: the two conditions of `turnOf` that read the bag's holds.
+   * The order is the order the guards were born in, which is the bag's (State.nextId gives the ids rising
+   * and a guard joins the bag as it is born): after the guard that last had the turn (`guardTurn`, its
+   * id) comes the living guard with the next greater id, and after the greatest the least. A guard that
+   * falls takes no turn from the one behind it.
+   */
+  function turnOf(state: State, own: WarlordOwn): number | null {
+    const next = state.clock.tick + AHEAD;
+    if (own.guardsHeldUntil > next) return null;
+    let first: number | null = null;
+    let after: number | null = null;
+    for (const g of own.guards) {
+      const e = enemyById(state, g.id);
+      if (!e || e.gone || next < e.stunUntil) continue;
+      if (e.act !== undefined && e.act.state !== 'move') return null;
+      if (own.paused.some((p) => p.id === g.id && p.until > next) || own.graced.some((p) => p.id === g.id && p.until > next)) continue;
+      if (first === null || g.id < first) first = g.id;
+      if (own.guardTurn !== null && g.id > own.guardTurn && (after === null || g.id < after)) after = g.id;
+    }
+    const mine = after ?? first;
+    if (mine !== null) own.guardTurn = mine;
+    return mine;
+  }
+
+  /**
    * What the Warlord writes on its living guards, last thing on a tick (CONTRACT 3, E7 (b) and (c)).
    * `holdAttackUntil` (l.485 "During the Warlord's own tells, guards ... do not attack"): the latest of the
-   * hold of its own tells and its beats' walks, a stagger's pause and a beat's grace; taken off the guard
-   * when none of them stands. `takenMult` (l.477 "Guards inside 3 L of the planted banner glow at the rim and
+   * hold of its own tells and its beats' walks, a stagger's pause and a beat's grace, and, on every guard
+   * but the one whose turn it is (`turnOf`; l.485 "Only one guard attack is allowed at a time"), the tick
+   * after the guard's next step; taken off the guard when none of them stands. `takenMult` (l.477 "Guards inside 3 L of the planted banner glow at the rim and
    * take less damage"; l.483 "The guards' glow fades while it leans"): what is left of a hit when the share
    * `warlord.banner_guard_share` is taken off it; taken off the guard when it does not glow. With `off`
    * (the Warlord died) both are taken off. The share is held as a share (heldShare): what is left of a hit
@@ -1642,6 +1699,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     // The keep of its own tells (l.485): where the hold of a tell stands and no beat sends the guards.
     const keepL = off || to !== null || own.phase !== 'tell' ? null : kit.guardKeepL;
     const footing = keepL === null ? null : footingOf(state);
+    // The turn (l.485 "Only one guard attack is allowed at a time"): see the doc above.
+    const free = off ? null : turnOf(state, own);
     for (const g of own.guards) {
       const e = enemyById(state, g.id);
       if (!e || e.gone) continue;
@@ -1649,6 +1708,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       if (!off) {
         for (const p of own.paused) if (p.id === g.id && p.until > hold) hold = p.until;
         for (const p of own.graced) if (p.id === g.id && p.until > hold) hold = p.until;
+        // Not its turn: held at its next step, the enemies' of the tick after this one (AHEAD twice).
+        if (g.id !== free && tick + AHEAD + AHEAD > hold) hold = tick + AHEAD + AHEAD;
       }
       if (hold > tick) e.holdAttackUntil = hold;
       else if (e.holdAttackUntil !== undefined) delete e.holdAttackUntil;
@@ -1841,6 +1902,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         passed: [],
         hasted: [],
         guardsHeldUntil: 0,
+        guardTurn: null,
         trails: null,
         noGlow: [],
         paused: [],
