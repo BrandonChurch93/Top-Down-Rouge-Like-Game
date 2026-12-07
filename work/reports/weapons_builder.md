@@ -2,6 +2,42 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T54: THE COMET FLAIL'S REACH TEST SHOWN RED BY ITS CUT (the lead's word of 1:01 PM MT, Dec 6, 2026), and three rows of the mapper's list found built
+
+Written at 17:24 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. A test's change alone: no code of the rules moved, no PICK new, no number typed, no setting added.
+
+### The row taken
+
+The lead's mail of 4:46 PM MT: "take your next open row of the mappers list over the new main, red first, and say in one line which". The mapper's list (OWED rev 149, 3:59 PM MT, read from agent/phase2-map with no fetch) names three rows of mine that wait on nothing: O1229, O1493, O1625. Each is BUILT on main d76bc4f5 (below), so none could be taken red first. The one open thing of mine was the lead's own of 1:01 PM MT ("The test of the reach not shown red: taken as said; if you find a cut that hurls beyond the reach, show it red in the short round"). That is the row taken.
+
+### What is built (commit 8ea7a0b6bcf0d3d95ca33438bdef17e9c078e565, on main d76bc4f5fa369c3bba11f42389b0def180772ee1)
+
+- tests/sim/weapons/fusions.test.ts, "Comet Flail ... and the Quiver", the test "an extra's ball is hurled within the fusion's own reach and no further", rev 2. THE SAME CLAUSE, the same two expects at its end (the first foe takes the circle's ball whole; the far foe takes no hit); nothing of it is weakened. What moved is where the two foes stand:
+  - before: the far foe stood two reaches off on the knight's axis, outside the whole square the search goes over. No cut of one line could hurl at it, so the test could not go red (my word of 12:59).
+  - now: the far foe stands on the CORNER spot of the search's square (inside the square, past the reach: the one line `if (d > reach) continue;` of frame.ts densestSpot is what passes it by), and the first foe stands past the reach on the knight's axis where one spot alone holds it (the spot at the reach), so the extra has no second spot of the first foe to go to and the next densest spot would be the far foe's.
+  - Every place is computed from settings (aim_reach_densest_L, aim_densest_grid_L, f_comet_blast_radius_L); four expects before the ride say the beds are what the comment says, as the data stands. The bed is at view 1 by name (weaponFixture); the limit is the test's own CASE_MS (60,000); its ride has a bound.
+
+### MEASURED
+
+- Green on main's code, `npx vitest run tests/sim/weapons/fusions.test.ts`: 12 passed, 0 failed.
+- RED BY ITS CUT: with frame.ts l.450 `if (d > reach) continue;` made a comment, the same command: 1 failed, 11 passed. The red is this test, its last expect: "expected [ ...(6) ] to deeply equal []", the far foe struck by a ball of amount 9 from x = -5 (a spot past the reach). The line put back (`git checkout -- src/sim/weapons/frame.ts`), the tree clean of it.
+- `npx tsc --noEmit`: exit 0.
+- My folder alone at 0.75, `npx vitest run tests/sim/weapons`, 16:50:46 to 17:07:14: 102 files, 3,148 passed, 0 failed, 1 skipped (985.68 s).
+- My folder alone with the ONE line 1.00 laid over src/data/settings.json (line 2740, field_zoom_start; committed nowhere, put back, the tree clean after), 17:07:23 to 17:23:46: 102 files, 3,148 passed, 0 failed, 1 skipped (981.07 s).
+- `npm run build`: exit 0 (dist/ holds 944 files), run alone after the two folder runs, ended 17:24:29.
+- Nothing ran beside either folder run (I read files and wrote this text beside them; no run, no build, no git call that reads blobs).
+
+### The three rows of the mapper's list: built on main d76bc4f5 (STATED by the lines, each held by a test that passed in the folder runs above)
+
+- O1625 (a typed 1 in recipes.ts readyIn): src/sim/weapons/recipes.ts l.60-61 asks `relicHeld(r)` of src/sim/weapons/stats.ts l.35, with the plan's line quoted ("its relic owned", GAME-PLAN-systems.md l.138). Held by tests/sim/weapons/relic_held.test.ts. My report of T49 (below, "a relic held as one named word (O1625)").
+- O1493 (the Unbroken Charge's armed shape): src/sim/weapons/unbroken_charge.ts l.53-69, a shape of phase 'armed' while couched. Held by tests/sim/weapons/charge_armed.test.ts. My report of T48 (below, section 3).
+- O1229 (no root and no Freeze on an enemy's part that is an object): src/sim/weapons/frame.ts `thing(state, e)` (l.722) asked at each lay. Held by tests/sim/weapons/part_thing.test.ts and contract3.test.ts. What my report named STILL UNKNOWN under it stays so: the escaping Plunderer at its gate in `pushEnd` (needs a word of the contract; not measured, not mended).
+
+### NOT RUN, NOT DONE
+
+- NOT RUN on this sha: the whole `npm test` beyond my folder (the plan-values check, the other folders), the bots, the play proof. The change is one test of my folder; no file of src/ moved.
+- NOT DONE: the Plunderer at its gate (above); the levels of O1060 (waits on the rider who chases).
+
 ## T53: THE COMET FLAIL TAKES THE QUIVER ON ITS FIREBALL (the lead's ruling of 11:54 AM MT, Dec 6, 2026)
 
 Written at 12:59 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No PICK new of mine: the one reading in it is the lead's, named below. No number typed; no setting added.

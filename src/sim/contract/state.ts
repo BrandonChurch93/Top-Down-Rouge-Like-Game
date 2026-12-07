@@ -550,9 +550,11 @@ function isTick(v: unknown): v is Tick {
 
 /**
  * T51, Enemy.stand: true when a body of the state says how it stands and is no part, says a word that is
- * none of PART_STANDS, says a `since` that is no tick or lies ahead of the state's tick, says an `until`
- * while it does not lie, or lies with an `until` that is no tick or is the state's tick or behind it (the
- * state of the tick `until` is the first that holds the part planted: the sentence at Enemy.stand). False
+ * none of PART_STANDS, says a `since` that is no tick or lies ahead of the state's tick, says a `fall`
+ * while it does not lie or a `fall` that is neither 1 nor -1 (the side a lying part fell to: the sentence
+ * at PartStand.fall), says an `until` while it does not lie, or lies with an `until` that is no tick or is
+ * the state's tick or behind it (the state of the tick `until` is the first that holds the part planted:
+ * the sentence at Enemy.stand). False
  * where no body says the word. The bed asks it of every state of every ride.
  */
 export function partStandStrays(state: State): boolean {
@@ -563,6 +565,7 @@ export function partStandStrays(state: State): boolean {
     if (body.form !== PART_FORM) return true;
     if (!(PART_STANDS as readonly string[]).includes(stand.how)) return true;
     if (!isTick(stand.since) || stand.since > now) return true;
+    if (stand.fall !== undefined && (stand.how !== 'lie' || !(stand.fall === 1 || stand.fall === -1))) return true;
     if (stand.until === undefined) continue;
     if (stand.how !== 'lie') return true;
     if (!isTick(stand.until) || stand.until <= now) return true;

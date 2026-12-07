@@ -4,6 +4,31 @@ Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/
 
 
 
+## Dec 6, 2026, 4:53 PM MT: T54, first piece over main d76bc4f5: "Escaping" in the middle of the lit flat face; like plates of one screen on one line (row 382)
+
+Branch `agent/screens-3-ink`. The sha is in the mail; this entry is in it. It holds main d76bc4f5 (T53 landed) merged, never rebased.
+
+WHAT IT HOLDS OVER MAIN, a row a line:
+- E1 / row 330 / R6 (the lead's row of 3:19 PM MT: "in tallPlates the word goes to the middle of the lit flat face by the flat of the table ... on every window"). RED e910985fb (tests/ui/words-tall.test.ts: 12 of 12 carried files off: the word and its chevrons on the middle row of the plate's BOX). CURE 5894dfbb4: `tallPlates` (src/ui/strip-words.ts) moves the word and the pieces with it by what the middle of the part's lit flat face stands off its picture's middle (src/ui/part-edges.json `flat`: bar.escape.track [26, 17] of 104); `capsOnPlates` takes the face's middle row as a plate's middle, so the word keeps its mark and the tail rule counts from there. One part of the register is `words_tall` today: bar.escape.track.
+- FIGURES of "Escaping", STATED (the kit's lay reader on my own stills of the head's src, row (r); a reader has not measured): capitals T over / B under on the lit flat face. iPad face y347..411, capitals y360..395: T13 B16 = 1.5 high (was T12 B18 = 3.0 high, reader 6 at 2:50 PM), 3 rows clear under the tail. Sideways phone face y316..375, capitals y328..361: T12 B14 = 1.0 high (was 3.0). Upright phone face y549..608, capitals y560..593: T11 B15 = 2.0 high (was 4.5 by reader 6's face). Computer face y227..266, capitals y234..255: T7 B11 = 2.0 high, 2 clear rows under the tail (not moved: the tail holds it there).
+- THE CHEVRONS RIDE THE WORD (RED 19cbb3b34, CURE d9065c0c0): the word of the gate clock is lifted 2 px for its tail in every window; left on the face's middle row the two chevrons stood under the capitals' middle (the computer 3 px), where on main word and chevrons stand on one row. The pieces beside such a word, no wider than their plate is high, on its middle row and clear of it across, are lifted with it. Seen by me on the stills of the four windows; not measured by a reader.
+- THE CROP for the lead (before, main d76bc4f5, beside after, true size, four windows) is made by /tmp/b/e-sheet.py of my machine, which counts the pixels that differ and writes no sheet where none do: computer 4,343 px differ, iPad 11,082, upright phone 9,569, sideways phone 9,510. Not committed.
+- ROW 382 (like plates of one screen share one line, in a column as in a row; the lead's ruling of 12:06 PM MT). RED 882412a4f (tests/ui/like-plates-line.test.ts), CURE 74630524c, and its fault mended in 1f3c27183.
+- MY FAULT IN ROW 382, found by the whole run of tests/ui + tests/app and by nothing narrower: the cure's passes did not end on the Level Up hand. Two like plates of one row share the row's lift and their lines can fall a pixel apart; told mark by mark, the lower chased the higher and raised it with itself. The run of 3:40 PM MT stood 24 minutes with three workers at 100% in that loop (read by the debugger: capsOnPlates <- compose <- tests/app/hand-cards.test.ts) and was killed. The run of 1:56 to 2:15 PM that I called "unfinished" was this same hang; I named it slowness then, wrongly. MENDED: of each row its highest like plate is read and the others ride with it, and no more passes are made than there are marks. No red of its own: a loop that does not end cannot be shown by a test that ends; tests/app/hand-cards.test.ts is the test that holds it (it comes back now, green).
+- WHAT ROW 382 MOVES, for the readers (words with NO tail on like plates now stand on the tail's line of their kind): abandon_confirm and resume_panel section.pill; codex_armoury chip; pill.dark.plain on level_up, banish_confirm, teach_captions, kit_swatch; banish_confirm pill.pale; save_notices stepper.plate.
+- Merges: the second head of T53 bb603347 (b862e9670), main d76bc4f5 (the head).
+
+NOT IN IT (T54's later pieces, by the lead's rulings of 2:20 and 3:19 PM): the tall chest ribbon (rows 310, 311, 388; the mapper's O1791), the boxed plates' list for the kit builder, the block rule (rows 364 to 379, 385), the boss's long names (a sheet first), the result card's mount cue (reader 6, table 22), the Outfitter's "Equipped" pill (reader 6, table 23, M1), O1771 (the HUD status chip), O1788 (six words no screen shows).
+
+MEASURES are in the mail (tsc, build and the whole of tests/ui + tests/app on the sha that holds this entry, run alone).
+
+## Dec 6, 2026, 3:06 PM MT: the table of part edges made anew on the kit's join b2f35fec (the first head of T53 + b00cdd7e4 + KIT 86)
+
+- The kit builder's row of 2:55 PM: src/ui/part-edges.json still held bar.escape.track at [1271, 80]; the kit ships it 1651 x 104 since KIT 83 (his 9a564e74, in trial/t53 1d699623). My branch is fast-forwarded to his join b2f35fec7fcfb1ab1ec533dc6efac48a84b4b432 (1d699623 + my b00cdd7e4 + the inset made anew; he resolved the three kit files my scratch merge conflicted in: public/assets/ui/pack.json, assets-src/ui-kit/BASE-TABLE.md, work/reports/kit_builder.md) and `python3 tests/ui/fit/part-edges.py` is run on it: 214 parts, ONE row moves, bar.escape.track: size [1271, 80] to [1651, 104], flat [20, 14] to [26, 17], face [26, 12, 24, 13] to [34, 15, 31, 16], flat_ends [27, 26] to [37, 33].
+- WHY my child conflicted with the first head: b00cdd7e4 holds the kit's eb582fea, 1adf5a5a and 3e3a19f6 (merged for the tall ribbon and his measure), which are not in 1d699623. I wrote "lands with nothing else" at 2:48 PM: that was wrong, it lands with the kit's join.
+- The stamp of the entry under this one reads 2:24 PM; the clock read 2:23 PM when it was committed (a stamp reckoned, not read: my fault).
+- Disk: 4,030 MB free before the fetch of 1d699623, 3,513 MB before the fetch of b2f35fec (under 4 GB, said in the mail after and not before: my fault), 3,506 MB after.
+
 ## Dec 6, 2026, 2:24 PM MT: the child of 239bda98 for the second head of T53: the grown plates PUT BACK as on f957cb44
 
 The lead's orders of 2:14 and 2:20 PM MT (reader 6: R1, R2; reader 7, nineteenth table: rows 386, 387, 388, 310, 311 reopened).

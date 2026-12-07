@@ -29,7 +29,7 @@
     {
       "name": "lie-1",
       "file": "keys/lie-1.png",
-      "from": "original/t1_standard.png"
+      "from": "original/t2_standard.png"
     },
     {
       "name": "edge-stand-1",
@@ -49,7 +49,7 @@
     {
       "name": "edge-lie-1",
       "file": "edge/lie-1.png",
-      "from": "original/t1_standard.png"
+      "from": "original/t2_standard.png"
     }
   ],
   "looks": [
