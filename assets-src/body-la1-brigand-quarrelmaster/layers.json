@@ -350,5 +350,225 @@
    3,
    2
   ]
+ },
+ "crankDown": {
+  "why": "The lead's order of Dec 7, 2026, 6:53 AM MT (the handle turns through the whole Crank Wind, whatever he shows): the plain form's layer of a steep aim down was lifted off its sheet with no handle. NO take: the sheet's second figure, the whole aiming man the layer was lifted off, holds the handle painted at that aim; turn-crank.py lifts it by the outlines below, moves it by `shift` so that its knuckle stands just clear of the layer's shoulder cloth as it stands clear of the whole man's, lays it UNDER the layer's paint (its shaft runs behind the cloth) and turns it as the level layer's, the grip mirrored in the shaft's line while the arm is past it. To undo: one take of the down layer with its crank painted in its phases.",
+  "said": "the outlines, the joint of grip and arm, the knuckle and a second point of the shaft's line, on the keys' canvas as cut-layers.py lays the whole man there, picked by eye on a grid of five pixels; the arm's outline keeps to the arm's own dark line (the first held a sliver of the cloak beside it, which showed below the shaft at the fourth place); the grip's outline runs between its collar and the cloak's edge, which the whole man's cloak touches there (the first outline held a speck of that cloak, seen on the look sheet of Dec 7, 2026)",
+  "grip": [
+   [
+    522,
+    488
+   ],
+   [
+    546,
+    484
+   ],
+   [
+    566,
+    509
+   ],
+   [
+    581,
+    520
+   ],
+   [
+    581,
+    527
+   ],
+   [
+    576,
+    531
+   ],
+   [
+    554,
+    531
+   ],
+   [
+    522,
+    522
+   ]
+  ],
+  "arm": [
+   [
+    554,
+    531
+   ],
+   [
+    577,
+    529
+   ],
+   [
+    573,
+    542
+   ],
+   [
+    569,
+    556
+   ],
+   [
+    550,
+    556
+   ]
+  ],
+  "shaft": [
+   [
+    566,
+    557
+   ],
+   [
+    602,
+    558
+   ],
+   [
+    602,
+    576
+   ],
+   [
+    566,
+    577
+   ]
+  ],
+  "joint": [
+   567,
+   529
+  ],
+  "knuckle": [
+   559,
+   565
+  ],
+  "discRadius": 13,
+  "shaftTo": [
+   600,
+   568
+  ],
+  "shift": [
+   -21,
+   0
+  ],
+  "under": true,
+  "across": [
+   1,
+   0.5,
+   -0.5,
+   -1
+  ],
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
+ },
+ "dreadCrankDown": {
+  "why": "The stronger form's layer of a steep aim down holds its crank's shaft end alone. As the plain form's (`crankDown`): no take; the handle of the sheet's whole aiming man, lifted by the outlines below, moved by `shift` so that its knuckle lies on the layer's own shaft end, laid OVER the layer and turned.",
+  "said": "as `crankDown`, picked by eye on a grid of two pixels; `cap` is the collar at the grip's end that the arm enters: it goes with the grip (squashed with the arm it stood out as a speck at the second place, seen on the look sheet of Dec 7, 2026)",
+  "grip": [
+   [
+    484,
+    568
+   ],
+   [
+    538,
+    570
+   ],
+   [
+    538,
+    591
+   ],
+   [
+    484,
+    604
+   ]
+  ],
+  "arm": [
+   [
+    538,
+    585
+   ],
+   [
+    552,
+    585
+   ],
+   [
+    552,
+    603
+   ],
+   [
+    532,
+    603
+   ],
+   [
+    536,
+    591
+   ],
+   [
+    538,
+    591
+   ]
+  ],
+  "cap": [
+   [
+    538,
+    570
+   ],
+   [
+    546,
+    570
+   ],
+   [
+    547,
+    572
+   ],
+   [
+    555,
+    572
+   ],
+   [
+    555,
+    582
+   ],
+   [
+    552,
+    585
+   ],
+   [
+    538,
+    585
+   ]
+  ],
+  "joint": [
+   545,
+   585
+  ],
+  "knuckle": [
+   541,
+   614
+  ],
+  "discRadius": 13,
+  "shaftTo": [
+   591,
+   594
+  ],
+  "shift": [
+   24,
+   5
+  ],
+  "under": false,
+  "across": [
+   1,
+   0.5,
+   -0.5,
+   -1
+  ],
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
  }
 }

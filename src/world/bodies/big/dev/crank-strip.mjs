@@ -6,6 +6,8 @@
 //        its file and kept under --out (out/, never committed)
 //   --replay <ride .json>    a ride made before, played again equal first; of another data set: NOT PLAYED
 //   --ticks 0,9,16,29,36,49,57   the ticks of a window the table names a row for (these where none is given: the order's)
+//   --window phoneUpright    the ride is recorded in that window of config/showcase.json, with that window's start
+//                            (the wide window where none is named); the table says which
 //   --out <dir>              where CRANK-STRIP.json is written
 // The ride is played in the rules alone. On every step the rules' own word is read (src/sim/boss/marksman-la1.ts,
 // `crankSpins(fight)`, `crankWindOwn(fight).left`): a window is a run of steps on which the crank spins. Of each
@@ -33,11 +35,11 @@ const argv = process.argv.slice(2);
 const all = (flag) => argv.flatMap((w, i) => (w === flag && argv[i + 1] !== undefined ? [argv[i + 1]] : []));
 const REPLAYS = all('--replay');
 const RECORD = all('--record');
-const WINDOW = 'wide';
+const WINDOW = all('--window')[0] ?? 'wide';
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: at('.'), encoding: 'utf8' }).stdout.trim();
 const TICKS = (all('--ticks')[0] ?? '0,9,16,29,36,49,57').split(',').map(Number);
 const OUT = all('--out')[0] ?? 'out/work/giants/crank';
-if (REPLAYS.length + RECORD.length === 0 || !TICKS.every((t) => Number.isInteger(t) && t >= 0)) { console.error('crank strip: --record <level>:<rider>:<seed> | --replay <ride .json> [--ticks 0,9,...] [--out <dir>]'); process.exit(1); }
+if (REPLAYS.length + RECORD.length === 0 || !TICKS.every((t) => Number.isInteger(t) && t >= 0)) { console.error('crank strip: --record <level>:<rider>:<seed> | --replay <ride .json> [--ticks 0,9,...] [--window <name>] [--out <dir>]'); process.exit(1); }
 
 const rules = await openRules();
 let failed = false;
@@ -67,7 +69,7 @@ try {
     const pose = layered.layeredPoseAt(body, m, now), laid = body.lay(pose, m, aim, now);
     if (!laid.bow) return { clip: pose.clip, key: laid.body, bow: null, down: false, turn: null };
     const bow = layered.bowAt(l, laid.bow.rad, laid.bow.turn, laid.bow.of);
-    return { clip: pose.clip, key: laid.body, bow: bow.frame, down: bow.frame === layered.DOWN_FRAME, turn: laid.bow.turn };
+    return { clip: pose.clip, key: laid.body, bow: bow.frame, down: bow.steep, turn: laid.bow.turn };
   };
   for (const path of REPLAYS) {
     if (!existsSync(at(path))) { console.error(`crank strip: ${path} is not there`); failed = true; continue; }
