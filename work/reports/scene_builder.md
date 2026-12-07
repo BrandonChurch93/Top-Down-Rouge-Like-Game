@@ -96,7 +96,8 @@ runs on through the recovery for 30 steps more, under 1 px from about tick 303.
 - To make it that: (a) model.ts l.1515, the jolt of a boss's live hazard, goes out or is kept for attacks NAMED slams
   and crushes (the plan names none: a list is wanted, or a word on the card); (b) the knight's hit stays as it is, or
   takes 0.14 L for every class, which would part from SOUND.md l.259 (M012 says 0.20 to 0.28 L for Heavy and
-  Crushing). Both are one line each and their tests (tests/scenes/level/shake*.test.ts read the same readers).
+  Crushing). Both are one line each, and their tests (tests/scenes/level/model.test.ts and the other files there that read the
+  shake: not read through by me for this row).
 
 ### UNKNOWN
 
