@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 11:32 PM MT: A MOVER: the reach of the toppled standard of the Warchief's stronger form, `warchief.standard_lie_reach_strong_L` = 3.14 L. Code 37bd48245ae00dd8e573f6c00c7d4acc8714580d (over 53a81743897a1bb5af8de30a16fb22ba12c9c3c8). `src/data/MANIFEST.json` MOVES: the data set d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889 to 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7.
+
+1. THE ORDER: the lead, Dec 6, 2026, 10:58 PM MT ("then dreadlie-1") and 11:08 PM MT ("Go on with dreadlie-1"), under his ruling to the giants' painter of 3:56 PM MT that the reach of the lying pole is one datum of the data and no number is typed in the rules or in the painter.
+
+2. THE ROW (PICK, mine: the name and the row; the giants' painter said YES to both at 11:15 PM MT). Row 7 of `pipeline/picks.where.tsv`: `warchief.standard_lie_reach_strong_L` = 3.14, plan file LA1-borderland-keep.md, plan words "The taller standard is a larger target" (l.153). The name follows addendum 012's `warchief.standard_radius_strong_L`. The picks are 6 now (were 5). 1,357 settings, 0 differ. Changed files of src/data: MANIFEST.json, views.json, provenance/views.json; no entry already there changed its shape or its kind; no export renamed.
+
+3. HOW THE FIGURE IS WORKED, each part read and none typed by me but the rounded result in the picks' file.
+- The measure is the giants' painter's: `src/world/bodies/big/tops.json`, part body-la1-warchief-standard. Its toppled key `lie-1` reaches 2.616016 L from the foot.
+- The game draws a standard larger by its target's share (src/world/bodies/big/standard.ts, `standardPainter`): `warchief.standard_radius_strong_L` 0.6 over `warchief.standard_radius_L` 0.5, so 1.2.
+- `public/assets/la1/pack.json` holds NO key `dreadlie-1` and none `dreadstand-1` (MEASURED: no line of it names them), so for the stronger form the game shows the plain toppled key, larger: 2.616016 x 1.2 = 3.139, rounded to two decimals as the plain row was: 3.14.
+- THE PAINTER'S CORRECTION (11:15 PM MT), taken into the test, the row's text and pipeline/README.md: on the day the stronger keys are packed, the toppled one is laid as long from its foot as `dreadstand-1` stands tall (3.158008 L), so the figure will be near 3.158008 x 1.2 = 3.79, NOT `dreadlie-1` as it is cut today (3.327832 L). The test goes red on that day and says the figure; that is meant.
+- HIS ONE CONDITION, which is the rules' and the scene's: the item of the stronger form's standard carries the stronger radius as its size. The part's radius for the stronger form is the stronger radius: MEASURED in code (src/sim/boss/warlord-la1.ts l.79, src/sim/boss/warlord.ts l.1221, the role's `addPart`). That the scene hands that radius on as the item's size: STATED by standard.ts, NOT measured by me.
+
+4. THE TEST: tests/data/standard-reach-strong.test.ts, 2 tests. It holds the plain row and the stronger row against the painter's file and asks the pack which key it holds. RED FIRST 11:10:59 PM MT ("the picks hold no value named warchief.standard_lie_reach_strong_L"); green 11:12:05 PM MT; green again with the painter's correction 11:15:32 PM MT.
+
+5. WHAT I FOUND ON THE WAY, MEASURED on this tree (over the trial head 9909ab68) by reading the code.
+- NOTHING OF THE GAME READS EITHER REACH: no file of src/ outside src/data, of bots/ or of tools/ names `standard_lie_reach` (of the five older picks four are read; `warchief.standard_lie_reach_L` is read by none). The new row is read by none either. Both wait for the second boss roles' reader's cure (OWED O1810), which is not on this head.
+- NO MAKER WRITES THE SIDE OF THE FALL: src/scenes/level/bodies.ts l.582 hands `stand.fall` on, and src/world/bodies/big/standard.ts reads it, but no file of src/sim writes it, so today the standard falls "to the side it faces" (standard.ts l.123).
+So the row changes nothing a player sees until that cure reads it.
+
+6. THE STORED RIDES, MEASURED: `tests/capture/players-ride.test.ts` run alone on the tree before the row (the data set d4e5fbe5), 11:24:54 PM MT, and on the tree with it (136ea754), 11:24:34 PM MT: 28 tests, 25 failed and 3 passed on BOTH, the same list line for line. All 16 stored rides (5 of replays/, 11 of judged/) name the data set 0d23a57c and are "refused and not played" on both trees. So: the row moves NO ride that was not moved already (every one of them is two or more data sets behind on my branch), and on neither tree was any ride PLAYED. Whether a ride would play to the same checkpoints on the new data set: NOT PLAYED; by 5 above no rule reads the row, which is a reading of the code and not a ride. I make no ride anew.
+
+7. MEASURED on 37bd4824's own tree (staged whole, committed after with no change), alone, nothing beside it, 11:29:32 to 11:30:55 PM MT: `npm run data` before it, 0 settings differ, exit 0; data:check 0 (136ea754); plan-values 0; tsc 0; build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 97 files, 463 passed, 0 failed, 0 skipped. `node --test pipeline/tests/`: 288 of 288, 11:31:45 PM MT.
+
+8. NOT DONE: the row is not read by the rules (the reader's cure); the figure for the day the stronger keys are packed is not laid (it would be typed ahead of the pack); `node src/app/doorways/touch-wordings.mjs --check` not run (text.json did not change).
+
 ## Dec 6, 2026, 11:28 PM MT: MEASURED: `weapon_anim_scale_rule` on 13 of the 18 weapons (the Iron Bulwark's pulse and the Storm Falcons' dive join). Code 7ed597a86c76c1a0a4d3bdb4bed21ed2f375cdd4 (over fd2a9b7fcf78669365c8c176b5b30d7e345d045e). The data set is NOT moved: d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889.
 
 1. WHAT CHANGED in tests/data/anim-scale-all-weapons.test.ts (17 tests, were 15).
