@@ -4,6 +4,42 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE FOOT LINE OF THE STANDING STONES (the lead's order of Dec 7, 3:47 PM MT; written Dec 7, 4:03 PM MT by my clock)
+
+THE HAND-IN: b41cfdef438841244a67a2e4e423479e5f878e2d on scene-hoof, ONE row over the scene head 7f70de04 (between
+them the report commit 82f8ddfe, this file alone). Red first: its parent 209aa375. The commit over it holds this
+file alone.
+- model.ts, list: each solid of the classes small, medium, long that the picture reaches is listed once more with
+  the form foot, after the ground and before the danger marks, where a painter of its own answers for (solid,
+  class, foot). It says what the stone's own item says (place, radius, class, a long one's half spine).
+- stood-cut.ts: a foot is no standing thing. table.ts: a foot is laid by the painter named for the foot alone,
+  never by the stone's painter of every form and by no stand-in.
+- wall-foot.ts: the three words (STONE_FOOT_FORM, the one word of a foot; STONE_FOOT_CLASSES; isStoneFoot).
+- WHAT CHANGES FOR A PLAYER: nothing today. STATED (src/world/floors/solids.ts l.160 to l.167, read): no painter
+  is registered for the foot of a small, medium or long solid, so the list holds no such item. No judged still
+  and no stored ride changes.
+PICKS, each with its undo:
+- Among the feet: after the feet of the map's walls, before the feet of the raised barriers, in the order of the
+  field's list (the order names the two ends only). Undo: move the block in list.
+- A cleared stone: its foot is listed as long as the stone's own item is, and through the show it says the same
+  `clearedAt` and the same `t` (my reading of "its cleared share handed as on the standing item"). Undo: skip a
+  cleared stone in the block.
+- The pillar has no foot (the order names three classes). Undo: add it to STONE_FOOT_CLASSES.
+MEASURED (my clone, Dec 7, 3:49 PM to 4:03 PM MT):
+- RED on the parent's tree: `npx vitest run tests/scenes/level/stone-foot.test.ts`: 7 tests, 5 failed, 2 passed
+  (the two that pass: the words; no painter, no foot). The red commit holds the three words beside the test, so
+  that tsc is clean on it; it lists no item.
+- On b41cfdef's tree (run before the commit): the same file 7 of 7. `npx tsc --noEmit` exit 0. `npx vitest run
+  tests/scenes/level tests/world/effects tests/no-clock.test.ts tests/app/world-looks.test.ts
+  tests/world/sheets/groups.test.ts tests/sim/boss/hold-still-reader.test.ts` exit 0: 251 files of 251; 1,840
+  passed, 0 failed, 5 expected fail, 3 skipped (1,848); 630.04 s. `npm run build` exit 0: dist/ 996 files,
+  158,168,715 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- MANIFEST NOT moved; replays/ and public/ not moved (`git diff d84a114e b41cfdef --stat -- src/data/MANIFEST.json
+  replays public`: nothing). No ride stored by me.
+NOT MEASURED: a whole `npm test`; the bots; the step script on this sha; a still with a painter of a foot (none
+exists; the tests register their own).
+
+
 ## THE HOOF DUST READS holdStillKept (the lead's order of Dec 7, 3:19 PM MT; written Dec 7, 3:40 PM MT by my clock)
 
 THE HAND-IN: 7f70de04d79e0eb5da6ae539b17130b1ad5c5d16 on scene-hoof, ONE row over the read of Enemy.tougher
