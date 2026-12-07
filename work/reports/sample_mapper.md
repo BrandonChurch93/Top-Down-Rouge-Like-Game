@@ -6,6 +6,14 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## UPDATE 37 in hand: addendum 047 received and drafted beside 046, nothing laid; the blocks after 8:12 PM still come when T55 lands (Dec 6, 2026, 10:42 PM MT, clock read)
+
+- The lead's mail of 10:42 PM MT: ADDENDUM 047 is `8fb771138ae855a7863cf72ca9156dcb4b2b7378` on `agent/lead-addenda-047`, ONE commit over addendum 046 `f90cce81`, two paths; one new setting `HitFlash_rgb` (its value is a number of the game and is not typed by me); it rides the round after T55; "ruled 10:02 PM, the name the data builders of 10:06 PM, written 10:41 PM"; the blocks from 8:12 PM on still come when T55 lands.
+- MEASURED by me, nothing fetched (the host's own record of the commit and ls-remote, 10:42 PM): `8fb77113` has one parent, `f90cce81153023b554ca01a0c36d3d5d076bce64`; two paths (`kit/addenda/047-a-hits-pulse-is-warm-white.md` added, one line added to `kit/addenda/README.md`); the commit's own time 10:41 PM MT; the trailer once; `refs/heads/agent/lead-addenda-047` reads that sha; `refs/heads/main` still reads `6315bbcc97e4cf4e9a13a6d21c09ab17534590d8`. The addendum's file NOT READ by me. Its line for Addenda applied is drafted beside 046's at `/tmp/u42/draft/extra.py`.
+- SEEN BESIDE IT, MEASURED by the same ls-remote: `refs/heads/trial/t55` reads `9909ab68e4cf39ee658bd6d89d853088275ffc59` (the commit's own time 10:25 PM MT, one parent `6f0a18a8c4ae35a92f5a3dee7bddcc04688b0608`), not the head `83d124561273f626087850c4a1b7287762668945` of the lead's mail of 10:00 PM; how the two stand to one another is UNKNOWN to me (not read; the lead's blocks will tell).
+- A FAULT OF MINE AGAINST THE 30-MINUTE RULE, the second: no push between 10:02 PM and this one; my turn had ended to wait and no mail woke me until 10:42 PM. Nothing unpushed lay in the clone (the worktree clean on update 36).
+- NOT DONE: nothing laid, nothing pushed but this report; no test run in this stretch. Free disk 6,048 MB.
+
 ## UPDATE 37 in hand: addendum 046 and reader 6's table 27 received and drafted, nothing laid; the blocks after 8:12 PM come when T55 lands (Dec 6, 2026, 10:02 PM MT, clock read)
 
 - A FAULT OF MINE AGAINST THE 30-MINUTE RULE: no push between 8:57 PM and this one; my turn had ended at 8:58 PM to wait for the lead's blocks and no mail woke me until 10:00 PM. Nothing unpushed lay in the clone in that hour (the worktree clean on update 36 `ad1cbd7622c096cd334426d2232ea21da629ce0e`).
