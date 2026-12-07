@@ -199,9 +199,9 @@ def main():
                 sys.exit(f"walk strip: {name}: nothing of the listing jumps from any step to the next: no place to measure, no strip is written")
             strength = []
             for i in range(len(steps)):
-                way = uncut_laid[i][place].astype(np.float64)
-                span = float((way * way).sum())
-                strength.append("none" if span == 0 else f"{float((laid[i][place] * way).sum()) / span:.2f}")
+                whole = uncut_laid[i][place].astype(np.float64)
+                span = float((whole * whole).sum())
+                strength.append("none" if span == 0 else f"{float((laid[i][place] * whole).sum()) / span:.2f}")
             ys, xs = np.nonzero(place)
             measured.append(
                 f"{name} floor, WHAT JUMPS: px in which what the listing lays changes by more than a tenth of the scale from a step to the next: {' '.join(map(str, jump))}. "

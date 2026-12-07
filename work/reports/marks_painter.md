@@ -4,6 +4,223 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 115: THE POP CURED BY THE NEAREST-BOX LAW; THE LAYING'S TIME CURED; ONE FILM, AS BUILT BESIDE THE CURE (Dec 7, 2026; written 1:40 PM MT, clock read)
+
+The lead's order of Dec 7, 11:01 AM MT: "THE POP ... BUILD IT, YOUR PICK. The strength of a place by the nearest
+BOX (the gap from the box to the line, then the way along the line, over the fades length), the going and the
+coming alike, on every mark; code in edge-ends.ts and edge-fade.ts alone; no shape of the contract, no picture
+memory, no number of the plan, the fades length stays; paint alone, no ride and no MANIFEST moves." With its
+five conditions; his additions of 11:53 AM (the two cases worked by hand, shown) and his ruling of 12:26 PM on
+my stop mail ((a) go on; (b) the laying's time cured before the hand-in, red first, a ceiling in milliseconds).
+Branch agent/world-marks-gap-law, ONE sha over MARKS 114 d0ec21b48a50712a0230d567dae69485d26df074 (TAKEN), which
+holds the landed main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56). Nothing of main was merged anew.
+
+THE REVS, each with the trailer (the hand-in is the last, this commit):
+- c7f3a1fe1029e92e5406e77de376e80a24ed5207 dev alone: the closing lay's hound walks four ways.
+- a79e1474679f110e22c43b10ac14ae3351732d4d RED: the law's clauses (mailed 11:40 AM): the lead's clause (no step
+  of the walk out moves the strength of a place by more than the greatest step of the walk in), a body beside
+  a rim, a box off a bar straight and askew, a join a box stands near, law 7 anew, and the ceiling of parts for
+  bodies beside an outline (edge-fade-cost.test.ts, MOST_BESIDE: 200 parts with six beside, 320 with twelve).
+- 70c6f9f8796cb4a30291615f45a6033662c901c6 the law, green.
+- 04fea5924d519d0a24e012ec27ac8a345c6ec4c9 RED: the laying's time (edge-fade-worst.test.ts, 11 tests, 9 passed,
+  2 failed: the faded laying 4.31 and 6.85 ms against the square one's 0.96 and 1.28; run again alone 4.30 and
+  6.89 against 0.88 and 1.30).
+- 8df262b3f117eedacc4932d59ae372df2d628088 the time, green.
+- c19ddcb81e7699b12b6f160128a5277ad127840f, 3206be4e430ee6f1682df4a2a844663b0716c97d dev alone (the ways `under`,
+  `square`, `beside`; --closing-shows; dev/edge-film.py), and the ceiling's reason written into the test.
+- this commit: a slip of mine in dev/edge-walk-strip.py righted (c7f3a1fe named a second thing `way`; the strip
+  of the closing lay died on its head line), six proofs and this section.
+
+THE LAW AS BUILT (src/world/marks/edge-ends.ts and edge-fade.ts alone; no shape of the contract, no picture
+memory, no number of the plan; the fade's length is the data's as before):
+- every place of a line wears ITS OWN gap to the nearest box (nothing where a box covers it), then the way
+  along the line, which counts through a join alone; its strength is that way over the fade's length, whole
+  from the length on. The lead's YES of 11:53 AM as a working pick.
+- so a box that leaves a line a step moves no place by more than that step over the length; a box that
+  stands beside a line and not on it dims the line beside it (it did not before); the knight's own box and a
+  health mark do so too.
+- round a bend and askew a fade is still straight fading boxes, FITTED to the law: a run is cut where the law
+  leaves the straight ramp by more than a part in 32 of the strength (NEAR_LAW, edge-ends.ts; the painter's own).
+  A finer fit costs parts: a part in 128 gives 48 and 214 where 1/32 gives 44 and 182 to 200 (STATED, probes).
+- the time (8df262b3): a place is asked of the boxes of its own room alone (rooms a fade's length long); a
+  covered stretch is found by halving; the even places are asked once along the reached stretches.
+
+THE CLAUSES RIGHTED SINCE THE RED REV a79e1474 (the lead holds that sha; all in tests/world/marks/):
+edge-fade.test.ts:
+- places are asked at the middle of stretches, not at their ends; `expect(seen.inside).toBe(0)` removed (a
+  stretch's end may lie a hair inside a box);
+- law 7's box stands by the lines' leftmost place; the join-whole clause got a small box about the longest piece;
+- the walks count a place once where straight runs lie over one another on a bend (`lap()`, SLIVERS 0.02 of
+  the places: 113 of 39,566 steps, my figure of noon, STATED); the beside-a-rim walk begins and ends a length clear of the ring;
+- the lead's clause is asked of every step and of single steps, both with a hair (NEAR / 4): it HOLDS, the
+  worst excess 0.0010 of the strength (my figure of noon, STATED; the clause itself is MEASURED green);
+- MY OWN bound (no step by more than the step over the length) holds with a fit beside it (3 x NEAR / 4):
+  MEASURED 0.198 of the strength in a step where the law says 0.148. That is the price of the straight boxes.
+edge-fade-worst.test.ts:
+- the tables recorded anew (parts of one mark's two lines, the six caps in the test's order): bodies ALONG
+  the band 44, 44, 44, 40, 40, 46 (were 28, 26, 26, 26, 26, 26); a crowd OVER the band 160, 192, 192, 182, 182,
+  200 (were 156, 44, 44, 42, 42, 40); the dearest row 182 with 37 along (was 186 with 38); the crowd ruled on,
+  24 along, 166 (was 152);
+- "one part an end" righted to: no more dim flat boxes than fading boxes (a rise from above nothing is a flat
+  box under a fading box);
+- the time clause: OVER_SQUARE_MS, 1 in the red rev, 2 now. See THE CEILING.
+
+THE CEILING IN MILLISECONDS (the ruling of 12:26 PM asks its name): OVER_SQUARE_MS = 2 (edge-fade-worst.test.ts
+l.129): with 24 and with 37 bodies along the outer outline the faded laying may take at most 2 ms more than
+the square laying of the same crowd, the middle of nine runs each, on the test's machine. Red at 3.4 and 5.6
+over; after the cure 0.4 to 1.6 over from run to run (MEASURED by the test's own message), so 1 would be red
+on some runs and 2 is the least whole number that stands. MY PICK (kit/03 l.114, "this part is code"; no line
+of the plan names a time for a painter's laying).
+
+THE PARTS AND THE PAGE, BEFORE AND AFTER (condition 2). The heaviest JUDGED still of a thick fight needs a
+ride and none was played (the lead's word of Dec 7, 4:25 AM: no ride without his word): NOT REACHED. What I
+could reach is the drawn page of dev/edge-cost.mjs: a hand-set HELD lay of the worst rim (the Quake Stomp's
+tell band), ONE mark, the caps of the phone and the computer, software drawing (SwiftShader). Each run alone
+and niced, 11 minutes each: out/work/marks/cost/gap-before.json (the painter of d0ec21b4, 11:41 to 11:52 AM),
+gap-after.json (the law, 12:13 to 12:24 PM), gap-after2.json (the time cure, 12:38 to 12:49 PM). MEASURED.
+The pictures of the law and of the time cure are one, row for row (the same sha256 of every still).
+
+    indices of the view          computer                       upright phone
+                                 before   after                 before   after
+    nobody                       12,582   12,582                12,474   12,474
+    6 along                      12,606   12,654                12,498   12,546
+    24 along                     12,666   12,726                12,594   12,654
+    150 over                     12,834   13,170                12,510   12,822
+    300 over                     13,734   14,022                13,614   13,914
+
+The lines' own share (less the same page with the lines not laid) rises at most 1.32 times (the phone, 300
+over: 936 to 1,236). Nowhere double: no stop by condition 2 on the page. In the TEST's table of the whole band
+(a crowd of a whole cap over the band, no window) the rise is 40 to 44 parts to 182 to 200 on five caps (the
+phone's cap 156 to 160), and 26 to 28 to 40 to 46 with the cap along the band: said in my stop mail of 12:26 PM
+and ruled (a) the price of the cure.
+
+    the view's own drawing,      computer                       upright phone
+    middle of 30, ms             before  the law  the time cure before  the law  the time cure
+    nobody                       2.98    3.95     3.38          2.90    2.29     2.17
+    6 along                      3.02    4.20     4.36          2.25    2.70     2.23
+    24 along                     3.87    6.46     4.95          2.51    6.10     3.25
+    150 over                     4.16    6.99     5.49          2.81    5.03     3.70
+    300 over                     4.93    7.47     6.98          3.85    6.87     4.93
+    the square laying, same run
+    24 along                                      5.14                           3.43
+    150 over                                      7.63                           5.07
+    300 over                                      10.57                          8.40
+
+THE LONGEST FRAME of the marks' own paint on the page (the worst of 30; the machine is noisy: a row in
+which nothing changed, the square laying with 150 over on the computer, reads 18.71, 78.77 and 26.34 ms worst
+in the three runs): computer 300 over 10.41 before, 23.98 the law,
+49.04 the time cure; 24 along 10.92, 15.59, 11.07; phone 300 over 5.54, 13.25, 17.21. I do not call the 49 a
+fault of the cure nor clear it: one run each, UNKNOWN whether it is the machine. The middle is the figure I
+trust. After the time cure the faded laying stands UNDER the square one on every crowded row and 1.3 to 1.4
+times the laying as built on the crowded rows (was 1.5 to 2.4 with the law alone).
+The laying alone, off a page (STATED, probes): as built 0.7 to 0.9 ms; the law 4 to 7; the time cure about 2.2.
+
+THE FILM (condition 3; NOT committed, mailed): `Dusk Knight - marks 115 the edge lines beside a body as built
+and the cure, HELD - 1920x1080.mp4`, 2,384 pictures at 60 a second, 39.7 s, 12.2 MB, made by dev/edge-film.py
+from the stills of dev/edge-still.mjs on two trees: AS BUILT (edge-ends.ts and edge-fade.ts of d0ec21b4 put
+into the tree for the stills and taken out again; the tree was checked equal after) and THE CURE (8df262b3).
+Four ways of one plain hound, each three times at true speed (one picture a step of the game's clock) and
+once at a quarter, the computer above and the upright phone under, as built left and the cure right, a crop
+about the place with each pixel 2 by 2:
+- `down`: THE WALK IN AND THE WALK OUT, down the notch onto the join and out under it;
+- `beside`: BESIDE A RIM, NOT TOUCHING IT: down the screen beside the upright side, his box 16 px (0.15 L)
+  off the line all the way (FACTS.json, `cover`; STATED);
+- `square`: case 1 worked by hand, the flat side of his box leaving a line square on;
+- `under`: case 2, the nearest place of his box passing from a corner to its top side to the other corner,
+  under the join. The lay is A DISK WITH A NOTCH, not a ring, and his box stands under the join's place,
+  0.12 to 0.21 L off it; his head, drawn above his box, lies over the tip.
+HELD and HAND-SET, said on the film and on every sheet: the window does not move, the cut's look stands at
+one step of its own time; not the game itself.
+MEASURED by the script before it wrote (it writes nothing else): in every way and window no two steps next
+to each other are one picture in either tree; as built and the cure differ in 48 of 48 steps (`down`, `under`),
+35 of 48 (`beside`), 34 of 48 (`square`), by at most 661 to 1,221 px of the crop.
+LOOKED AT: eight pictures of the film taken out at its true size and seen at about 75 percent (two after the
+last change of the side words); the sheets cut in pieces of 1,000 px and seen at about 90 percent: `down`
+whole, `beside` its lower two thirds, `square` its upper two thirds, `under` its middle third. NOT LOOKED AT:
+the film in motion (I have no player; whether an eye catches what is left at true speed is UNKNOWN), the other
+pieces of the sheets, the phone's strip.
+
+WHAT THE DRAWN STILLS SAY OF THE POP NOW (dev/edge-walk-strip.py on 32 steps of `down` drawn on this tree; its
+own figures, no test holds them: STATED):
+- as built (MARKS 114): on the walk out the tip came from a quarter to whole in ONE step, 353 px on the
+  computer and 513 on the phone, and 98 and 150 px three steps before.
+- the cure: the greatest jump of the walk is 42 px on the computer and 67 on the phone, from the step 7 to 8.
+  The place's strength a step, from -16: 0.96 0.88 0.73 0.58 0.44 0.30 0.17 0.05, nothing for thirteen steps,
+  then 0.01 0.03 0.08 0.46 0.62 0.66 0.73 0.85 0.94 0.95 0.99.
+- THE ONE STEP LEFT (0.08 to 0.46) IS THE BOX'S, NOT THE LAW'S: the hound's box follows his drawn frame, and
+  from the step 7 to 8 its upper side moves 11.3 px where his walk moves him 4.3 (FACTS.json, `maker`; the
+  same 11.2 px at -14 to -13, where the upper side is not the near one). The test's body is a rigid box and
+  there the lead's clause holds; in the DRAWN walk out the greatest step (0.38) is more than the walk in's
+  (0.15). I did not build round it: the box is the view's (src/scenes/), not mine. If it is to go, my pick is
+  a box that does not change with the frame (the scene builder's), not a second law here.
+
+THE JUDGED STILLS THAT WOULD MOVE (condition 3). NOT PLAYED: no ride was run, so this is by the law and by
+each view's own rule (config/showcase.json, judged/README.md of c1274b26), STATED. A still moves if and only
+if a live danger mark's edge line lies under a weapon's look (the lines show there alone) and a box of a
+body, the knight or a health mark stands within the fade's length of a place of it: beside it, or across it
+askew (square across, the old strength and the new are one).
+- WOULD MOVE where that holds, and it is likely in each: sample still2 (wide, the level's last boss with its
+  marks on the ground), land-1 still2 (wide, a boss fight with its marks), land-1 still3 (iPad, the lord in a
+  later phase), game still3 (wide, the first boss), screens-run still1 (wide, the HUD in a boss fight).
+- UNKNOWN until played: the crowd stills (sample still1, land-1 still1, rider still1 and still3, arsenal
+  still1, still2, still3, still4), land-1 still4, the stills under a screen over the field (sample still3 and
+  still4, screens-run still2, still3, still4, game still2, still4), the knight thrown (screens-run still11 to
+  still14): each moves only if a danger mark is live under a weapon's look beside a box at its second.
+- DO NOT MOVE: the menus (screens-menus) and every view with no second yet (lands 2 to 8, the Stable, the
+  drake, Defeat inside a ring): nothing is drawn of them.
+What moves in such a still: edge-line pixels within the fade's length of a box, and single pixels along a
+line's side (12 to 21 px a still on the dev page, far from any body: the lines are laid in other pieces; one
+corner looked at with each pixel 4 by 4, no gap seen).
+src/data/MANIFEST.json: NOT MOVED against d0ec21b4 nor c1274b26 (git diff, no line). Stored rides: NOT PLAYED;
+the paint moves no step of the game, so no stored ride moves (STATED: the files touched are painters alone).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md), the cure's own:
+- flicker or pop: the one step named above as the hound's box changes with his frame (slight beside what it was).
+- one thing reads as another: a line beside a body that does not touch it is now dim there (`beside`: the dark
+  outer line thins along the hound all the way down); a player may read a gap in the mark's edge where
+  nothing stands on it. This is the law as ordered; it shows over a weapon's look alone.
+- visible seam or edge: a join partly faded is one flat dim patch (`under`, the cure's tip stands grey while
+  the hound passes under it); and where straight runs of a fade lie over one another on a tight bend a sliver
+  of about 1 to 3 px is laid twice (STATED), which now moves with a body.
+- the faults named and left in MARKS 114 stand (the grey rim under the bright cut; the dark piece behind a
+  hound; the pale line over the hound; single pixels far up a cut side).
+
+MEASURED on this tree (each run alone, niced, nothing beside it; this section and no code came after):
+- tests/world/marks: 83 files, 2,524 passed, 0 failed, 0 skipped, 148 s (1:17 PM, on the tree less the strip script's three lines and the proofs).
+- the LIST (tests/world/marks, the two of every quick list, the scene's and sim's files that read the marks):
+  192 files, 3,376 passed, 0 failed, 0 skipped, 161 s (1:34 PM; MARKS 114: 3,360).
+- tsc: 0 errors. Build: exit 0, dist/ 996 files.
+- the whole npm test: NOT RUN (the lead's rule of Dec 6, 3:36 AM MT). No ride. No real GPU: UNKNOWN.
+- free space 8.6 GB, after my own old stills of MARKS 114 were thrown away (out/ alone, no file of the repo).
+
+PROOFS (assets-src/marks/proof/, six, each under 3 MB, HELD said on each):
+- `Dusk Knight - marks 115 down as built and the cure, HELD - 1408x2493.png`
+- `Dusk Knight - marks 115 beside as built and the cure, HELD - 1408x2982.png`
+- `Dusk Knight - marks 115 square as built and the cure, HELD - 1408x2747.png`
+- `Dusk Knight - marks 115 under as built and the cure, HELD - 1408x2512.png`
+- `Dusk Knight - marks 115 the walk across the join step by step, the cure, HELD - 3440x880.png`
+- `Dusk Knight - marks 115 the walk across the join step by step, the cure, HELD - 4122x966.png`
+
+PICKS (four; the law itself and its own-gap reading are the lead's rulings):
+- NEAR_LAW, a part in 32 of the strength (edge-ends.ts): kit/03 l.114, "this part is code"; no line of the plan.
+- OVER_SQUARE_MS = 2 (above): the same line.
+- the tests' own hairs: SLIVERS 0.02, NEAR / 4, 3 x NEAR / 4 (edge-fade.test.ts): the same line.
+- the film's ways, its crop and that true speed runs three times and a quarter once (dev/edge-film.py): the
+  lead's order of 11:01 AM names what it shows, not how.
+
+TIME (condition 4): the cure began 11:02 AM; red rev mailed 11:40 AM; the law green 12:12 PM; stop mailed
+12:26 PM; the time cure green about 12:38 PM; this hand-in in the third hour.
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 6,250 working minutes at this writing.
+
+NOT DONE (new rows; the older rows below stand):
+- the parts and the longest frame on a JUDGED still: no ride.
+- the film watched in motion; a film of the GAME ITSELF.
+- a box that does not change with the hound's frame (not mine).
+- the hound's ways `up`, `across`, `side` on sheets (the lead's YES of 11:01 AM, their own branch, dev alone):
+  my next row.
+- the laying's time on a real GPU and on a phone: UNKNOWN.
+
+
 ## MARKS 114: A CLAUSE FOR EACH STANDING MUTANT OF MARKS 111; THE HOUND'S WALK ACROSS THE JOIN STEP BY STEP; THE DARK FLOOR PLACE (Dec 7, 2026; written 10:44 AM MT, clock read)
 
 The lead's order of Dec 7, 9:35 AM MT: "Before 113 rides I want two things from you: the dark floor place on a
