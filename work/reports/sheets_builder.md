@@ -12,6 +12,34 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## T54: THE HEAD e962ba75 CHECKED, TWO CURES OF MINE FOR ITS LANDING (written 6:49 PM MT Dec 6, clock read; 5396 working minutes since 12:53 AM Dec 3; disk free 12,019 MB)
+
+Browser of every check here: Chromium 156.0.8078.48, /opt/pplx-chromium/chrome (software drawing). MB = 10^6 bytes.
+
+**The head, trial/t54 e962ba75c77e4f9792a787d091bdc48c9725fc5b (the lead's order of 5:49 PM). MEASURED 5:53 to 6:18 PM.**
+- `node pipeline/art/pack.mjs --check` exit 0 (67 parts, 4 packs, 41 sheets, 2,747 frames, 50,624,118 B). `picture-memory.mjs --check` PASS; ledger peak 281,066,059 B (281.1 of 300).
+- The played check: EXIT 1, 113 clauses PASS, 2 FAIL, both the iPad's: "the change of level by Next (judged/la1-1-none-seed-20261202-ipad.json) was not ridden: This replay was made on the data set 133022e5…; the data set here is 0d23a57c…. It is refused and not played." and the same by Retry. Cause: the ten rides of judged/ were recorded on T53's first head (173f684a); T54 moves the data. Not mine; the capture builder recorded them anew (646955063e).
+- The iPad's other lines: the lord's Victory by Retry 240.6 of 290; the ride of LA1.10 229.8 MB held, 235.0 at its peak; beside its land 112.3 MB.
+- Plain boot, three runs, exit 0, 58 clauses each: Title after 10.6/10.7/10.6/10.6, 10.7/10.7/10.6/10.6, 10.6/10.8/10.8/10.6 s (wide, iPad, upright, sideways); first load 59 files, 10,298,832 / 10,243,011 / 10,128,714 / 10,202,304 B. The third run is not clean (slip 2 below).
+- The packs at the first level LA1.1 (a sum of mine from pack.json and LEVELS.tsv; the page's own line says 68.3 MB): la1 10 sheets (3 of the base, 7 of its bodies' groups), 16,302,348 B on the line and pack.json 995,342 B, 68,308,112 B in memory of the land's 193,521,808; common 1 sheet 4,018,128 B and pack.json 96,574 B, 14,843,904 B in memory.
+
+**CURE 1, the well: agent/world-sheets-t54-well c649b7b2f62e975a9fdbeeee444a8127094ef5a4, TAKEN 6:16 PM.** One commit over the head, tests/page/boot-mark.test.ts alone. The kit's KIT 90 (d1d9dafb) moved the foot of the well of bar.groove.track from 15 to 16; the page's line still equals the left, the top and the height. By the lead's ruling of 6:10 PM the clause asks the two ends alike, takes --wy from the top, and lets the foot be the top or one row more. RED FIRST MEASURED on the head (1 failed of 22, "expected [ 22, 16 ] to deeply equal [ 22, 15 ]"); on the commit 22 of 22, tsc 0. A ROW FOR THE ROUND AFTER: stills of the bar at 400 percent in the four windows, does any pixel differ by the foot; if none, nothing is built.
+
+**CURE 2, the seam: agent/world-sheets-t54-seam de0307c1431c3809c2cac1625ef5f69fc36ddf9a, TAKEN 6:34 PM.** One commit over the head: pipeline/art/boot-list.mjs (one group `contract`, src/sim/contract/*.ts) and tests/page/boot-mark-scripts.test.ts (clause 3 also holds the contract's script).
+- The red on the head (reader 4; MEASURED by me, 1 failed of 9, l.132): "world~game-Q26uwYxJ.js (the world) asks for the game's script: expected [ 'game-CNl-lS7M.js' ] to deeply equal []".
+- The cause, read in the built script: world~game asked game for piecesOf, thingOf and piecePathOf of src/sim/contract/pieces.ts (the contract builder's new file), asked for by src/scenes/level/bolt-paths.ts l.13 and model.ts l.11. No import is wrong by folder. No rule reads pieces.ts, so only the game's entry reached it and the bundler laid it inside the game's script. The page still started (the three are function declarations); a `const` read so would stop it. STATED.
+- MEASURED on the cure: the file 9 of 9; tests/page whole 3 files, 41 passed, 0 failed; tsc 0; build 0. Plain boot three runs alone, 58 clauses each: 10.6/10.8/10.6/10.5, 10.6/10.8/10.6/10.7, 10.7/10.8/10.8/10.6 s.
+- First load before beside after: the bar's whole 59 files, now 60, +96 B in each window (10,298,928 / 10,243,107 / 10,128,810 / 10,202,400 B). The page's list: 42 files 8,773,702 B, now 43 files 8,773,766 B. One script name is new, `math` (14,258 B, src/core/math.ts, which lay with the contract in the bundler's own script of 33,855 B; contract is now 20,580 B). No name is gone; seven scripts keep their name with a new hash. Scripts in the build 600, now 601. The lead's YES: the count 43 stands.
+- The played check on the cure laid with the judged set (local join 2390b87e, not pushed), 6:25 to 6:48 PM: exit 0, 119 clauses PASS, 0 FAIL. By Next peak 181.3 MB (233.1 with LA1.10 in the place of the heavier), by Retry 178.8 (239.9); Victory by Retry 240.6 of 290; LA1.10 229.8 held, 235.0 peak; beside its land 112.3 MB.
+- NOT RUN on either cure: npm test, my wider list, the host check.
+
+**Slips, said.**
+1. The well's file and tsc (at nice 19) ran beside the played check of the head. No timed measure was riding.
+2. The seams' file, which builds, ran beside the third boot run of the head: its 10.8 s are not clean.
+3. Dec 6, 4:16 PM: I wrote the proof files out while a merge stood in conflict and overwrote two merged proof JSONs; mended before the commit. The rule since: proofs are written out only when no merge is in progress.
+
+**Waiting.** The props closer row, local agent/world-sheets-closer-props d40731b7 on 579eded5 (not pushed): la1 packed with the props at the closer cut, ledger peak 282,496,743 B, two iPad sheets made; its join onto the landed main, build, boot, played check and peak are NOT RUN. The pack of la7 from the giants painter's e2bdcda60192b7267a6fef1b385f4de80e218676, over the main T54 lands: not begun.
+
 ## AT_ONCE 6 (handed 5:35 PM MT Dec 6, 5322 working minutes, disk free 12,093 MB) AND THE ROOM UNDER THE 297 LINE
 
 ONE SHA: agent/world-sheets-atonce 9e3bd8bedc7b9a07e9779a7ae7e1a61356a5572e = main d76bc4f5fa369c3bba11f42389b0def180772ee1 + one commit, one file, src/app/boot-mark.ts (`AT_ONCE` 3 to 6; the measure in its comment). Taken by the lead as my next row at 4:57 PM. Browser: Chromium 156.0.8078.48, software drawing. All MEASURED.
