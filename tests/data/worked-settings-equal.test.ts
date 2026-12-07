@@ -34,6 +34,10 @@
 //     by the land the data says it is revealed in.
 //     `price_armour_sets` (game-plan/BALANCE.md l.1026; a setting the game takes by no view): the view
 //     `armourSetPrices` names each gold set's price by its id, and the Store shows that price for that set.
+//   `lord_arrival_s` (game-plan/ENEMIES-lords.md l.26: "The land's level 10 wave time is `lord_arrival_s` =
+//     900 s"; a comment of src/sim/boss/lords/numbers.ts names it, no line) against the time the lord's own
+//     fight is due on the wave clock of each land's lord level, as the rules read it (the contract's
+//     `data.level(id).fights`, from the plan's table of the levels).
 // A thing owned from the start costs nothing and a thing an achievement or a lord opens has its own rule:
 // neither is asked here.
 //
@@ -43,7 +47,7 @@ import { describe, expect, it } from 'vitest';
 import { armourSetPrice, levels, proseNumber, rosters, settingNumber, settings, unlockOf, warChestOdds } from '../../src/data/index';
 import views from '../../src/data/views.json';
 import { SAVE_SETTING_NAMES } from '../../src/app/save/numbers';
-import { buildData, maxStepsPerFrame } from '../../src/sim/contract/index';
+import { buildData, levelId, maxStepsPerFrame } from '../../src/sim/contract/index';
 import type { Ctx, Enemy } from '../../src/sim/contract/index';
 import { warlordKit } from '../../src/sim/boss/warlord';
 import { bodyId } from '../../src/sim/enemies/bodies';
@@ -176,5 +180,20 @@ describe('a setting that stands only in the plan\'s record equals what the game 
     // The view's two readings agree: the list of the plan's words, in its order, and the price by a set's id.
     expect(view.order.map((id) => armourSetPrice(id)).sort((a, b) => a - b)).toEqual([...view.prices].sort((a, b) => a - b));
     console.log(`price_armour_sets: ${view.order.length} sets, ${Math.min(...view.prices)} to ${Math.max(...view.prices)}`);
+  }, READS_MADE_DATA_MS);
+
+  it('lord_arrival_s is the time the lord\'s fight is due on the lord level of every land', () => {
+    const data = buildData();
+    const told: string[] = [];
+    for (const land of levels) {
+      const lordLevels = land.levels.filter((v) => v.fights.some((f) => f.lord === true));
+      expect(lordLevels.length, `land ${land.number}: its lord levels`).toBe(1);
+      const due = data.level(levelId({ land: land.number, level: lordLevels[0]!.level })).fights.filter((f) => f.row.lord === true);
+      expect(due.length, `land ${land.number}: the lord's fights with a time`).toBe(1);
+      told.push(`land ${land.number} level ${lordLevels[0]!.level}: ${due[0]!.atS} s`);
+      expect(due[0]!.atS, `land ${land.number}`).toBe(settingNumber('lord_arrival_s'));
+    }
+    expect(told.length).toBeGreaterThan(1);
+    console.log(`lord_arrival_s ${settingNumber('lord_arrival_s')}: ${told.join('; ')}`);
   }, READS_MADE_DATA_MS);
 });
