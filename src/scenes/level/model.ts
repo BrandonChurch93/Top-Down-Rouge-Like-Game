@@ -1569,33 +1569,43 @@ export class SceneModel {
         // A hit a guard halved shows a shield spark and no flash of the body (game-plan/ENEMIES-behaviours.md
         // l.163: "Show a shield spark rather than a body hit-flinch on a blocked front hit").
         const guarded = e.guarded === true;
-        if (!guarded) this.moments.hit(e.id, e.tick);
+        // A TICK OF A STATUS IS NO BLOW (src/sim/contract/events.ts, the event enemyHit, `kind`: "A reader
+        // that gives a cue for a blow gives none where the key stands"; the manager's BUILD-55, point 5, and
+        // BUILD-57, point 3; the lead's ruling of Dec 6, 2026, 10:03 PM MT, on a Bleed's tick that flashed a
+        // lord and held back the flash of the sword's blow): it begins no flash and takes no start of the cap,
+        // it does not throw the body, and it lists no trace, no spark and no jolt; THE NUMBER STAYS, it is the
+        // damage. To undo: `false` here.
+        const tickOfStatus = e.kind === 'status';
+        const blow = !guarded && !tickOfStatus;
+        if (blow) this.moments.hit(e.id, e.tick);
         const flashEvery = this.flashing === FLASHING.on ? this.flashEveryOn : this.flashEveryReduced;
-        if (!guarded && (!this.flashAt.has(e.id) || e.tick + this.stoodBefore - this.flashAt.get(e.id)! >= flashEvery)) this.flashAt.set(e.id, e.tick + this.stoodBefore);
+        if (blow && (!this.flashAt.has(e.id) || e.tick + this.stoodBefore - this.flashAt.get(e.id)! >= flashEvery)) this.flashAt.set(e.id, e.tick + this.stoodBefore);
         // A hit no weapon of the rider dealt (kinds.ts, HIT_BY_ENEMY; kit/REQUESTS.md R109): no trace from the
         // knight, who dealt nothing, no jolt of a weapon's hit, and it is credited to no slot, whatever
         // `weapon` holds; the flash above and the spark stay.
         const byEnemy = e.source === HIT_BY_ENEMY;
         const slot = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
-        if (!byEnemy) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
+        if (!byEnemy && !tickOfStatus) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below); of a blast no
         // way from the knight (kinds.ts, NO_BLOW_ANGLE).
-        const spark = this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
-        spark.angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
-        // The spark names the body it struck: its form in `form` and its radius in `size2`, as of this step,
-        // stamped here and never read from the body again (the lead's ruling of Dec 5, 2026, 2:58 AM MT: "the
-        // struck body's FORM and its RADIUS ... as of the event's step, stamped when the item is made, not the
-        // body's id (a spark can outlive its body by a step)"; on a giant the painter lays the glint at the
-        // body's mid height and not a ring about its feet). Its place and its size stay the hit's place and a
-        // loose thing's size. A hit on a body the state no longer holds: no form, no radius, as it was.
-        const struck = enemyById(state, e.id);
-        if (struck) {
-          spark.form = struck.form;
-          spark.overR = struck.radius;
+        if (!tickOfStatus) {
+          const spark = this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+          spark.angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
+          // The spark names the body it struck: its form in `form` and its radius in `size2`, as of this step,
+          // stamped here and never read from the body again (the lead's ruling of Dec 5, 2026, 2:58 AM MT: "the
+          // struck body's FORM and its RADIUS ... as of the event's step, stamped when the item is made, not the
+          // body's id (a spark can outlive its body by a step)"; on a giant the painter lays the glint at the
+          // body's mid height and not a ring about its feet). Its place and its size stay the hit's place and a
+          // loose thing's size. A hit on a body the state no longer holds: no form, no radius, as it was.
+          const struck = enemyById(state, e.id);
+          if (struck) {
+            spark.form = struck.form;
+            spark.overR = struck.radius;
+          }
         }
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
-        if (!byEnemy) this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
+        if (!byEnemy && !tickOfStatus) this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
         const big = this.bigHit(state, e.id, slot, e.crit, e.smite === true);
         if (hitNumbered(this.numbers, big, byEnemy)) this.number(state, e.id, e.tick + this.stoodBefore, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
