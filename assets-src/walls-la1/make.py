@@ -941,20 +941,26 @@ WAY = {'moves': (0.43, 0.63), 'low_move': 0.31, 'jamb_px': 24, 'jamb_from_px': 4
 WAY_READ = {'stripe': 0.06}     # how a stripe of shade is read back (way_through)
 
 # THE THRESHOLD WORN (row O1362 of work/OWED.md, the lead's mail of Dec 5, 2026, 12:15 AM MT: "the walls threshold
-# of the gates cut: toned toward the walls own stone and its near edge broken"). None: the kept pieces, as `--check`
-# proves. An offer for a sheet sets it (offer_threshold.py, which writes under out/ alone). PICK, none a number of
-# the game, the values in offer_threshold.py:
+# of the gates cut: toned toward the walls own stone and its near edge broken"). CUT IN by the lead's ruling of
+# Dec 6, 2026, 11:13 PM MT on the forty-eighth sheet: "the offer is cut in: the upper gate as on the page (the tone
+# and the bitten near edge); at the lower gate hue and saturation alone, its light as it is." None would make the
+# pieces as they were before it. PICK, none a number of the game, each value here and nowhere else (the upper
+# gate's are the forty-eighth sheet's, offer_threshold.py's PICK; 'iron_near' is the ruling's):
 #  - 'hue', 'sat', 'light': the share of the way from the threshold's own middle hue, saturation and light to
 #    those of the wall's stone beside the way (the two piers' faces), on every px of the threshold; each its own,
-#    for the shade that lies on the threshold greys and darkens it again on the way to the screen;
+#    and 'sat' past 1, for the shade that lies on the threshold greys and darkens it again on the way to the screen;
 #  - 'grain': what a px darker than the threshold's middle light keeps of that, times this (the walk's top keeps
 #    LOWER['top']['dark_kept'] of the face's; over 1 gives the flags their stains back);
+#  - 'iron_near': what the gate whose iron stands on its near edge (the lower gate, whose threshold lies behind the
+#    iron and under its shade) takes in place of the values above: 'light' 0 and 'grain' 1, so that no px of its
+#    threshold changes its light (the V of hsv below) and its hue and saturation alone move;
 #  - 'bite_px', 'bite_wide_px', 'wide_part', 'bite_share', 'inset_px', 'salt': the near edge broken, where it is
 #    seen (the upper gate; the lower gate's iron stands on it): two hashed waves along the edge, their knots
 #    'bite_wide_px' apart (the narrow one, the wide one), the wide one 'wide_part' of their sum; the share
 #    'bite_share' of the edge is bitten, at most 'bite_px' deep, none within 'inset_px' of a pier; in a bite lies
 #    the ground in the wall's own shade.
-WORN = None
+WORN = {'hue': 1.0, 'sat': 1.6, 'light': 0.45, 'grain': 2.0, 'iron_near': {'light': 0.0, 'grain': 1.0},
+        'bite_px': 16, 'bite_wide_px': (9, 46), 'wide_part': 0.65, 'bite_share': 0.55, 'inset_px': 5, 'salt': 'walls-la1 threshold worn'}
 
 
 def toned_to(flags, wall, pick):
@@ -972,7 +978,9 @@ def toned_to(flags, wall, pick):
     vv = (fm[2] + d * np.where(d < 0, pick['grain'], 1.0)) * (wm[2] / fm[2]) ** tv
     out = f.copy()
     out[:, :3] = np.clip(rgb_of((h + (wm[0] - fm[0]) * th) % 360.0, np.clip(s_ * (wm[1] / max(fm[1], 1e-3)) ** ts, 0, 1), np.clip(vv, 0, 1)) + 0.5, 0, 255).astype(np.uint8)
-    return out.reshape(flags.shape), {'the_thresholds_middle_hue_sat_light': [round(x, 3) for x in fm], 'the_walls_stone_beside_the_way': [round(x, 3) for x in wm], 'stone_px': [int(mine.sum()), int(theirs.sum())]}
+    am = [float(np.median(a[mine])) for a in hsv(out[:, :3])]      # read back from the made px, the same stones
+    return out.reshape(flags.shape), {'the_thresholds_middle_hue_sat_light': [round(x, 3) for x in fm], 'the_walls_stone_beside_the_way': [round(x, 3) for x in wm],
+                                      'the_thresholds_middle_after': [round(x, 3) for x in am], 'stone_px': [int(mine.sum()), int(theirs.sum())]}
 
 
 def bites_of(wide, pick):
@@ -1030,7 +1038,8 @@ def way_through(base, flags, g, line_rgb, open_from, iron_far):
     worn_is = None
     if WORN is not None:
         n_w, top_w = p['jamb_from_px'], max(g['low_top'], open_from)
-        out[far:hgt, x_l:x_r], worn_is = toned_to(flags, np.concatenate([base[top_w:hgt, x_l - n_w:x_l], base[top_w:hgt, x_r:x_r + n_w]], axis=1), WORN)
+        here = WORN if iron_far else {**WORN, **WORN.get('iron_near', {})}
+        out[far:hgt, x_l:x_r], worn_is = toned_to(flags, np.concatenate([base[top_w:hgt, x_l - n_w:x_l], base[top_w:hgt, x_r:x_r + n_w]], axis=1), here)
     out[far:hgt, x_l:x_r, 3] = 255
     # THE ONE SOFT SHADE: from the far edge toward the viewer, leaning as the walls' shades do; the left pier's
     # beside it; the near edge is the step down to the ground.

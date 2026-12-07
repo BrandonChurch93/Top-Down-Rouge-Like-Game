@@ -2,10 +2,14 @@
 Dec 5, 2026, 12:15 AM MT: "the walls threshold of the gates cut: toned toward the walls own stone and its near edge
 broken, for the look sample of Phase 3").
   python3 assets-src/walls-la1/offer_threshold.py <a folder under out/>
-NOTHING OF THE GAME IS CUT: make.py makes the kept pieces as before (`make.py --check`). This script sets make.WORN
-(None in make.py) to PICK below, makes the pieces again and writes ONLY the files that differ from the kept ones,
-with offer.json, into the folder it is given. No take: every px is the kept take's own (original/wall_run_top_t1.png)
-or drawn by script.
+THIS SCRIPT CUTS NOTHING OF THE GAME: it sets make.WORN to PICK below for one build, makes the pieces again and
+writes ONLY the files that differ from the kept ones, with offer.json, into the folder it is given. No take: every px
+is the kept take's own (original/wall_run_top_t1.png) or drawn by script.
+SINCE THE CUT (the lead's ruling of Dec 6, 2026, 11:13 PM MT on the forty-eighth sheet) make.py's own WORN holds the
+ruled pick and the kept pieces are worn: the upper gate as PICK below, the lower gate its hue and saturation alone
+(make.WORN['iron_near']). This script still makes the forty-eighth sheet's offer, both gates by PICK, as the record
+of that sheet; against the kept pieces of today it differs at the lower gate alone (the light and the grain there).
+When the sheet was made make.WORN was None and six files differed.
 WHAT MOVES: (1) BOTH GATES: every px of the threshold goes PICK['hue'], PICK['sat'] and PICK['light'] of the way from
 the threshold's own middle hue, saturation and light to those of the wall's stone on the two piers' faces beside the
 way (past 1: past the wall's, for the shade that lies on the threshold greys it again), and a px darker than the

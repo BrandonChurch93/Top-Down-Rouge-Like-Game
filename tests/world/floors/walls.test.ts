@@ -537,10 +537,12 @@ describe('the map wall is IN the game: the switch', () => {
       expect((worn.bites ?? []).length > 0, `${name}: bitten`).toBe(upper);
     }
     // (2) THE NEAR EDGE, by this test's own reading of the pieces the game loads: in each column between the piers'
-    // sides (INSET px of the piece off each) the lowest row painted through (alpha SOLID or more). The upper gate:
-    // those rows are not one row; at least WHOLE of the columns reach the lowest of them (the edge is bitten, not
-    // moved) and at least BITTEN of them end DEEP px or more over it. The lower gate: one row, as before.
-    const SOLID = 128, INSET = 4, WHOLE = 0.25, BITTEN = 0.2, DEEP = 2;
+    // sides (INSET px of the piece off each) the lowest row painted whole (alpha FULL or more: the wall's stone and
+    // what stands on it; the foot's shade under it and the ground in a bite are thinner). The edge is the row most
+    // columns end on (a weed at the foot ends lower). The upper gate: at least WHOLE of the columns end on the edge
+    // (it is bitten, not moved) and at least BITTEN of them end DEEP px or more over it. The lower gate, whose iron
+    // stands on the edge: no column ends over it.
+    const FULL = 250, INSET = 4, WHOLE = 0.25, BITTEN = 0.2, DEEP = 2;
     for (const [name, upper] of [[WALL_FRAMES.run.y0, true], [WALL_FRAMES.run.y1, false]] as const) {
       const run = made[name]!;
       const pieces = Array.from({ length: run.pieces.count }, (_, k) => decodePng(readFileSync(join(dir, `${name}_${k}.png`))) as { width: number; height: number; data: Uint8Array });
@@ -550,19 +552,21 @@ describe('the map wall is IN the game: the switch', () => {
       for (const p of pieces) {
         for (let x = Math.max(from - x0, 0); x < Math.min(to - x0, p.width); x++) {
           let low = -1;
-          for (let y = p.height - 1; y >= 0 && low < 0; y--) if (p.data[(y * p.width + x) * 4 + 3]! >= SOLID) low = y;
+          for (let y = p.height - 1; y >= 0 && low < 0; y--) if (p.data[(y * p.width + x) * 4 + 3]! >= FULL) low = y;
           lowest.push(low);
         }
         x0 += p.width;
       }
       expect(lowest.length, `${name}: the way's columns`).toBe(to - from);
-      const edge = Math.max(...lowest);
+      const ends = new Map<number, number>();
+      for (const y of lowest) ends.set(y, (ends.get(y) ?? 0) + 1);
+      const edge = [...ends].sort((p, q) => q[1] - p[1] || q[0] - p[0])[0]![0];
       const whole = lowest.filter((y) => y === edge).length / lowest.length, bitten = lowest.filter((y) => edge - y >= DEEP).length / lowest.length;
       if (upper) {
         expect(whole, `${name}: the share of the edge left whole`).toBeGreaterThanOrEqual(WHOLE);
         expect(bitten, `${name}: the share of the edge bitten ${DEEP} px or more`).toBeGreaterThanOrEqual(BITTEN);
       } else {
-        expect(whole, `${name}: the edge whole under the iron`).toBe(1);
+        expect(lowest.filter((y) => y < edge).length, `${name}: the columns that end over the edge under the iron`).toBe(0);
       }
     }
   });
