@@ -1359,8 +1359,13 @@ export class ScreenPainter {
    * the same list gives the same picture.
    */
   move(moves: readonly Move[]): void {
-    // NOT BUILT YET (the red of the painter's move): no depth is held and none moves.
-    void moves;
+    this.moves = new Map(moves.map((one) => [one.depth, one]));
+    for (const one of moves) {
+      if (this.movable.has(one.depth)) continue;
+      this.movable.add(one.depth);
+      this.key = '';
+    }
+    for (const holder of this.holders) holder.take(this.moves.get(holder.depth));
   }
 
   /**

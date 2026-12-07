@@ -177,8 +177,6 @@ function layCoin(drawn: Container, coin: ChestShowCoin, pictures: CoinPictures):
   }
 }
 
-const NOT_BUILT_YET: boolean = true;
-
 /** The three guests: three Containers of the app's own, empty until a picture of the show is laid. */
 export function chestShowLayers(): ChestShowLayers {
   const layers: ChestShowLayers = { under: new Container(), mid: new Container(), over: new Container() };
@@ -192,8 +190,7 @@ export function chestShowLayers(): ChestShowLayers {
  */
 export function chestShowPaint(layers: ChestShowLayers, frame: ChestShowFrame | null, pictures: CoinPictures = {}): readonly ChestShowMove[] {
   const k = keptOf(layers);
-  // NOT BUILT YET (the red of the show's painting): no look is asked of the drawer and nothing is shown.
-  const look = frame === null || NOT_BUILT_YET ? null : chestShowLook(frame.shares, chestShowPlaces(frame.depths, frame.window));
+  const look = frame === null ? null : chestShowLook(frame.shares, chestShowPlaces(frame.depths, frame.window));
   k.look = look;
   for (const name of LAYERS) layers[name].alpha = frame?.light ?? WHOLE;
   fill(k.back, look?.back ?? null);
