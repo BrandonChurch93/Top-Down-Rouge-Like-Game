@@ -1357,6 +1357,9 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - THE GUARD (`shapes.ts`, `sinceTurnStrays(shapes)`): the word is a length of nought or more, on a shape in flight alone. A row of the bed.
 - Additive. Hashed where given, so a ride moves from the commit of the weapon that first writes it.
 - PICK (`types.ts`, at the bullet of `sinceTurn`; `BALANCE-weapons.md` l.703): the far end is the shape's place on this tick, not the place of the tick before. To undo: the sentence, and the writer takes the last step off.
-- Who: the weapons' builder writes it (`src/sim/weapons/rune_stones.ts` first); the scene's builder hands it on; the effects' painter has the look. No line of theirs is moved here. The scene's item has no word for it yet: `src/contracts/world.ts` is the lead's, and the sentence there waits on its loan.
+- Who: the weapons' builder writes it (`src/sim/weapons/rune_stones.ts` first); the scene's builder hands it on; the effects' painter has the look. No line of theirs is moved here. The scene's item says it in `arc` on a flown circle (`src/contracts/world.ts`, at `shape`; the lead's loan of Dec 6, 2026, 6:01 PM MT, one sentence, no key): that way in L, 0 where not told or nought, and the trace is then drawn as before the word. The scene's builder is the writer.
 - Held by `tests/sim/contract/shape-since-turn.test.ts` (8 tests). Red first: 6 of 8 and tsc 3 lines (51c063e6).
+- The sentence of `world.ts` is held by `tests/sim/contract/world-stone-ways.test.ts` ((C), 4 tests of its 12). Red first: 3 of 12 (e8c50ab6).
+- PICK (the lead's yes of 6:01 PM MT; the sentence of `src/contracts/world.ts` at `shape`; `BALANCE-weapons.md` l.703): `arc` 0 reads both as not told and as nought, since on the tick of a turn there is no trace to lay. To undo: a second word of the item, which is a key and the lead's.
+- The name stands as `sinceTurn` (the lead, 6:01 PM MT): `Hazard.flown` already means another length.
 
