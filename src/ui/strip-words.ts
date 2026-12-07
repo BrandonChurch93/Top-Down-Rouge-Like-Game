@@ -811,62 +811,36 @@ const NAME_CLEAR = (namePlateRooms as unknown as { clear: Record<string, Record<
 const GRID = 1 / HALF;
 /** What a sum of the file's units may be off by before it is taken up or down to the half unit: a sum's rounding, far under any unit. */
 const ROUNDING = 1e-6;
+/** What `namePlates` is told of a name: its width on one line at its full size, its size, its weight and how high a line of it stands, in the file's units. */
+export interface NameWide { wide: number; size: number; weight: number; line: number }
 /**
- * What `namePlates` is told of a name: its width on one line at its full size, its size, its weight and how high a line of it stands, in the
- * file's units; and, for the rows of the plate's face: `unit`, the pixels of one of the file's units in the window; `least`, the family's
- * floor of text in the file's units (src/data/ui/rules.json `shapes.<family>.text_min`); `brokenAt`, how many lines the record's breaker
- * makes of the name at a size in a room and how wide the widest of them is. A name told without these is laid at its full size alone.
- */
-export interface NameWide { wide: number; size: number; weight: number; line: number; unit?: number; least?: number; brokenAt?: (size: number, room: number) => { lines: number; wide: number } }
-/**
- * A row more than the letters ask: a face's first and last rows are whole rows of the still (`litRows` gives up the part of a row at each
- * end), so a face reckoned in the file's units is asked for one row over what its letters and their clear rows count.
- */
-const FACE_SLACK_ROWS = 1;
-/**
- * A BOSS'S NAME AND ITS PLATE: THE PLATE RUNS WITH THE NAME, AND THE NAME STANDS INSIDE ITS LIT FLAT FACE.
- * The files lay the plate for their sample's name and the game writes every boss's name on it.
- * THE RULINGS. The lead's of Dec 6, 2026, 5:41 PM MT: "the plate as wide as the name and the margin of the carry,
- * never wider than the bar". His of Dec 7, 2026, 3:22 AM MT on the sixth reader's table 28 (the play copy of main
- * 82bb6099), which take the place of the two lines of 5:41 PM and of the lift by the word of Dec 6, 12:35 PM:
- *  R2: "ONE PLATE, ONE LINE, fixed by the plate and the text size, never by the word; the line is the middle of the
- *   lit flat face where a tail keeps 2 clear rows, else the highest line that leaves a tail exactly 2, and it may
- *   stand 2.5 high at the most; 3.0 and more is a fault. [...] THE CURE: make room by the plate (a taller face) or
- *   by the text size until the one line stands no more than 2.5 high with a tail of 2 clear rows; then every name,
- *   with a tail or without, stands on that one line. [...] the bound is the lit flat face [...], and capitals may
- *   not begin above it."
- *  R1: "a name on that plate stands inside the LIT FLAT FACE with its tails 2 clear rows off the rim. The cure, in
- *   my order: (a) ONE line set smaller, as the warning plate already does, down to a floor you name (the smallest
- *   size a name still reads at on the true phone); (b) where a name does not fit at that floor: two lines on a
- *   plate grown until its lit flat face holds both lines and their tails."
+ * A BOSS'S NAME AND ITS PLATE: THE PLATE RUNS WITH THE NAME (the lead's ruling of Dec 6, 2026, 5:41 PM MT: "the
+ * plate as wide as the name and the margin of the carry, never wider than the bar; a wider name on two lines on a
+ * bar-wide plate, the bar and its floor moved down one line; the one name on the three wide windows on two lines
+ * too (one rule everywhere)"; his rule of a word in its box of 1:50 AM MT, point 4: "No ink on a border"; the
+ * seventh reader's row 389, the longest stronger form's name on the computer 21 px past each end of its plate).
+ * The files lay the plate for their sample's name and the game writes every boss's name on it: a longer name ran
+ * over the plate's ends, a shorter stood on a plate too long, and where the word's box holds two lines a long
+ * name broke onto two over a plate one line high.
  * A plate the table names (src/ui/tail-plates.json `names`) with ONE word on it and a bar of the table's parts in
  * the file (the widest such piece) is laid anew for the name it shows (`wordOf`):
- *  - THE PLATE OF ONE LINE IS AS HIGH AS ITS LETTERS ASK (R2; PICK: by the plate, the name keeps the size its file
- *    sets): the rows of its lit flat face (src/ui/part-edges.json `flat`, at the plate's height) hold the capitals
- *    of the file's size, the room of the face's deepest tail at that size under them and as much less 2 over them,
- *    so that the line that leaves a tail 2 clear rows stands 2.0 high (`capsOnPlates` sets it: the plate is of the
- *    table's `turning`, one line for a name with a tail and a name without); up to the carry's half unit, never
- *    lower than the file's plate of one line. It is the same for every name of the window.
- *  - THE MARGIN OF THE CARRY: at each end the plate's own end inside its inner rim (`flat_ends`, at the plate's
- *    height) and the room the carried plates keep clear between their samples' names and that rim
- *    (src/ui/name-plates.json, by window);
- *  - a name that the bar's width holds with that margin stands on ONE line at its full size: the plate as wide as
- *    the name and the margin, up to the carry's half unit, about the bar's middle;
- *  - (a) a wider name is SET SMALLER ON ONE LINE, a half unit at a time, to the first size the bar's width holds,
- *    never under the floor (PICK, "a floor you name": the family's floor of text, rules.json
- *    `shapes.<family>.text_min`, LR125 and LR515 (g): the smallest text the plan promises on a touch window); the
- *    plate keeps its height, and the smaller name stands by its capitals in the middle of the same face;
- *  - (b) a name the floor does not hold on one line stands on TWO lines on a plate as wide as the bar, GROWN UNTIL
- *    ITS LIT FLAT FACE HOLDS BOTH LINES: the first line's capitals, a line's step, and the room of the deepest tail
- *    and 2 clear rows under the last baseline and as much over the capitals, so the block stands in the face's
- *    middle (the middle between its first line's capitals' top and its last line's baseline at the middle of the
- *    face; the lead's yes of Dec 6, 6:38 PM MT to a block's line by its ink's middle). PICK (the ruling names no
- *    size for the two lines): the largest size, from the file's down a half unit at a time and never under the
- *    floor, at which the plate so grown still holds both lines between its ends (a taller plate has longer ends);
- *  - what hangs under the plate (pinned to the window as the plate is, in the bar's columns, its middle under the
- *    plate's foot: the bar, its floor, its notches, the pills and the gate's clock under it) moves down or up by
- *    as much as the plate has grown or shrunk, so each keeps its place under the plate's foot and the plate takes
- *    no row from the thing under it.
+ *  - THE MARGIN OF THE CARRY: at each end the plate's own end inside its inner rim (src/ui/part-edges.json
+ *    `flat_ends`, at the plate's height) and the room the carried plates keep clear between their samples' names
+ *    and that rim (src/ui/name-plates.json, by window);
+ *  - a name that the bar's width holds with that margin stands on ONE line: the plate as high as the file's plate
+ *    of one line, as wide as the name and the margin, up to the carry's half unit, about the bar's middle;
+ *  - a wider name stands on TWO lines: the plate as wide as the bar, over the bar, one line of the name higher
+ *    (the line's box up to the half unit, as the files of the upright phone lay their names of two lines), the
+ *    name's box between the same margins; up and down the name stands by its ink, the middle between its first
+ *    line's capitals' top and its last line's baseline at the middle of the plate's lit flat face (`flat`; the
+ *    lead's yes of 6:38 PM MT to a block's line by its ink's middle);
+ *  - what hangs under the plate (pinned to the window as the plate is, in the bar's columns, its middle under
+ *    the plate's foot: the bar, its floor, its notches, the pills and the gate's clock under it) moves down or up
+ *    by as much as the plate has grown or shrunk, so each keeps its place under the plate's foot.
+ * A file that lays its plate for two lines (as high as two lines of its name or higher) has its plate of one line
+ * one line lower: a short name on it stands on one line and the bar comes up.
+ * PICK (the lead's ruling names no picture for the plate of two lines): the kept plate on the higher box, as the
+ * carried files of the upright phone draw it; the kit's taller picture is not approved (KIT 53).
  * The file is not changed: a copy is laid. Left as laid: a plate with no word or more than one, no bar, no row
  * of the tables, a name not known.
  */
@@ -886,64 +860,30 @@ export function namePlates<F extends { shape: string; elements: LayoutElement[] 
     const word = said[0];
     if (said.length !== 1 || word === undefined || bar === undefined) return;
     const name = wordOf(word.el);
-    if (name === null || !(name.line > 0) || !(name.size > 0)) return;
+    if (name === null || !(name.line > 0)) return;
     const half = (units: number): number => Math.ceil(units / GRID - ROUNDING) * GRID;
     // The plate's two ends inside its inner rims, at a height: a plate in slices is drawn on its whole box at its height over its picture's.
     const ends = (high: number): number => (row.flat_ends![0] + row.flat_ends![1]) * (high / row.size[1]);
-    const [flatTop, flatFoot] = row.flat ?? [0, 0];
-    /** The share of the plate's height that is its lit flat face. */
-    const lit = (row.size[1] - flatTop - flatFoot) / row.size[1];
-    const lineAt = (size: number): number => name.line * (size / name.size);
-    const wideAt = (size: number): number => name.wide * (size / name.size);
-    /** How high a plate stands whose lit flat face holds so many lines of the name at a size, in the file's units up to the half unit; null where the rows are not told. */
-    const highFor = (size: number, lines: number): number | null => {
-      const px = name.unit;
-      const caps = px === undefined ? null : capsOf(size * px, name.weight);
-      const tail = px === undefined ? null : deepTail(size * px, name.weight);
-      if (px === undefined || caps === null || tail === null || !(lit > 0)) return null;
-      // One line: the capitals, the deepest tail's room under them and as much less 2 rows over them (the line then stands 2.0 high with a tail 2 clear).
-      // Two: the capitals, a line's step, and the tail's room and 2 clear rows under the last baseline and as much over the capitals (the block in the middle).
-      const rows = lines === 1 ? Math.round(caps) + HALF * Math.round(tail) : Math.round(caps) + Math.ceil(lineAt(size) * px - ROUNDING) + HALF * (Math.round(tail) + TAIL_CLEAR_PX);
-      return half((rows + FACE_SLACK_ROWS) / lit / px);
-    };
     const step = half(name.line);
-    const carried = own[3] >= name.line * HALF ? own[3] - step : own[3];
-    const oneHigh = Math.max(carried, highFor(name.size, 1) ?? carried);
-    const room = (high: number): number => bar.box[2] - ends(high) - clear * HALF;
-    // (a) ONE LINE: at the full size where the bar holds it, else a half unit smaller at a time, never under the floor.
-    const floor = name.least === undefined ? name.size : Math.min(name.least, name.size);
-    let size: number | null = null;
-    for (let s = name.size; s >= floor - ROUNDING && size === null; s -= GRID) if (wideAt(s) <= room(oneHigh) + ROUNDING) size = s;
-    const two = size === null;
-    let high = oneHigh;
-    if (size === null) {
-      // (b) TWO LINES: the largest size at which the plate grown for both lines still holds them between its ends; the floor where none does.
-      const grown = (s: number): number => Math.max(oneHigh, highFor(s, HALF) ?? oneHigh + half(lineAt(s)));
-      for (let s = name.size; s >= floor - ROUNDING && size === null; s -= GRID) {
-        // A name told with no breaker stands on its two lines at its full size.
-        const broken = name.brokenAt?.(s, room(grown(s)));
-        if (broken === undefined || (broken.lines <= HALF && broken.wide <= room(grown(s)) + ROUNDING)) size = s;
-      }
-      size = size ?? floor;
-      high = grown(size);
-    }
-    const line = lineAt(size);
-    const wide = two ? bar.box[2] : Math.min(bar.box[2], half(wideAt(size) + clear * HALF + ends(high)));
+    const oneHigh = own[3] >= name.line * HALF ? own[3] - step : own[3];
+    const one = name.wide + clear * HALF + ends(oneHigh);
+    const two = half(one) > bar.box[2];
+    const high = two ? oneHigh + step : oneHigh;
+    const wide = two ? bar.box[2] : half(one);
     const x = two ? bar.box[0] : Math.floor((midX(bar.box) - wide / HALF) / GRID + ROUNDING) * GRID;
     const lines = two ? HALF : 1;
-    const inner = wide - ends(high) - clear * HALF;
-    const tall = half(line * lines);
+    const room = wide - ends(high) - clear * HALF;
+    const tall = half(name.line * lines);
     // Up and down: one line by the box's middle (the composer sets it by its capitals); two by their ink, the block's middle under the ink's by what the baseline stands under a line's middle less half the capitals.
-    const caps = capsOf(size, name.weight);
-    const under = baseUnder(line, { rise: Math.round(LINE.rise * size), fall: Math.round(LINE.fall * size), unit: 1 });
+    const caps = capsOf(name.size, name.weight);
+    const under = baseUnder(name.line, { rise: Math.round(LINE.rise * name.size), fall: Math.round(LINE.fall * name.size), unit: 1 });
+    const [flatTop, flatFoot] = row.flat ?? [0, 0];
     const times = high / row.size[1];
-    const middle = !two || caps === null ? own[1] + high / HALF : (own[1] + flatTop * times + own[1] + high - flatFoot * times) / HALF + line / HALF + caps / HALF - under;
+    const middle = !two || caps === null ? own[1] + high / HALF : (own[1] + flatTop * times + own[1] + high - flatFoot * times) / HALF + name.line / HALF + caps / HALF - under;
     const grown = high - own[3];
     const out = laid ?? (laid = file.elements.slice());
     out[at] = { ...plate, box: [x, own[1], wide, high] };
-    const named: LayoutElement = { ...word.el, box: [x + (wide - inner) / HALF, middle - tall / HALF, inner, tall], lines };
-    // A name set smaller is set so by its size: the file's own, by as much as the name is drawn smaller than the file sets it.
-    if (size !== name.size && word.el.size !== undefined) named.size = word.el.size * (size / name.size);
+    const named: LayoutElement = { ...word.el, box: [x + (wide - room) / HALF, middle - tall / HALF, room, tall], lines };
     delete (named as { valign?: unknown }).valign;
     out[word.index] = named;
     if (grown === 0) return;

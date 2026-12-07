@@ -15,7 +15,6 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { COMMITTED } from '../../src/ui/kit-register';
 import type { LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
-import tailPlates from '../../src/ui/tail-plates.json';
 import { referenceSize } from '../../src/ui/window-rule';
 import { composed, holds, ready, WHOLE_PX } from './warning-walk';
 
@@ -26,11 +25,9 @@ const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 /** The parts whose row of the register names how many times its word's size the part stands high. */
 const TALL = new Map(Object.entries(COMMITTED.parts as Record<string, { words_tall?: number }>).filter(([, row]) => row.words_tall !== undefined).map(([part, row]) => [part, row.words_tall!]));
 
-interface Read { file: string; part: string; times: number; word: string | null; wordPx: number | null; top: number; high: number; laidTop: number; pushed: number; laidHigh: number; mids: number[]; wordMid: number | null; lift: number; beside: number[] }
+interface Read { file: string; part: string; times: number; word: string | null; wordPx: number | null; top: number; high: number; laidTop: number; laidHigh: number; mids: number[]; wordMid: number | null; lift: number; beside: number[] }
 const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; flat?: [number, number] }> }).parts;
 const reads: Read[] = [];
-/** The plates of a boss's name (src/ui/tail-plates.json `names`): one that stands over the part and is laid higher than its file lays it moves what hangs under it down by as much. */
-const NAMES = new Set(Object.keys((tailPlates as unknown as { names: Record<string, string> }).names));
 
 beforeAll(async () => {
   await ready();
@@ -46,16 +43,11 @@ beforeAll(async () => {
         if (el.part === undefined || !TALL.has(el.part) || el.box === undefined) continue;
         const at = items.findIndex((item) => item.kind !== 'text' && item.piece?.part === el.part);
         const plate = items[at]!;
-        // What the name's plate over it has grown by (src/ui/strip-words.ts `namePlates`: "what hangs under the plate moves down by as much as the plate has grown").
-        const pushed = file.elements.filter((over) => over.part !== undefined && NAMES.has(over.part) && over.box !== undefined && over.box[1]! < el.box![1]!).reduce((sum, over) => {
-          const drawn = items.find((item) => item.kind !== 'text' && item.piece?.part === over.part);
-          return drawn === undefined ? sum : sum + (drawn.rect.height - over.box![3]! * px);
-        }, 0);
         const on = items.slice(at + 1).filter((item) => holds(plate.rect, item.rect));
         const word = on.find((item) => item.kind === 'text') as ((typeof items)[number] & { kind: 'text' }) | undefined;
         reads.push({
           file: `${screen}/${name}`, part: el.part, times: TALL.get(el.part)!, word: word?.text ?? null, wordPx: word?.sizePx ?? null,
-          top: plate.rect.y, high: plate.rect.height, laidTop: el.box[1]! * px + pushed, pushed, laidHigh: el.box[3]! * px,
+          top: plate.rect.y, high: plate.rect.height, laidTop: el.box[1]! * px, laidHigh: el.box[3]! * px,
           mids: on.filter((item) => item.kind === 'text' || item.piece === undefined || item.piece.part !== el.part).map((item) => item.rect.y + item.rect.height / HALF),
           wordMid: word === undefined ? null : word.rect.y + word.rect.height / HALF, lift: word?.lift ?? 0,
           beside: on.filter((item) => item.kind !== 'text' && item.piece !== undefined && item.piece.part !== el.part).map((item) => item.rect.y + item.rect.height / HALF),
@@ -78,12 +70,7 @@ describe('a plate stands as many times its word\'s size high as its row of the r
     expect(worded.filter((r) => Math.abs(r.high - r.times * r.wordPx!) > WHOLE_PX).map((r) => `${r.file}: ${r.part} ${r.high} px high, its word ${r.wordPx} px`)).toEqual([]);
   }, TALL_MS);
 
-  // MOVED with the lead's order of Dec 7, 2026, 3:22 AM MT (R2: "make room by the plate (a taller face)"): the plate of a boss's name over the strip is laid
-  // higher than its file lays it and grows down, and what hangs under it keeps its place under that plate's foot (the lead's ruling of Dec 6, 5:41 PM MT:
-  // "no boxed or tall plate takes rows from the thing under it"). So the strip's top edge stands where the file lays it, lower by what the name's plate
-  // over it grew, and by nothing where no such plate stands over it: the strip itself still grows down from its top edge, never up.
-  it('its top edge stays where the file lays it, lower by no more than the name\'s plate over it has grown', () => {
-    console.log(`words-tall: ${reads.length} parts; under a name's plate that grew: ${reads.filter((r) => r.pushed !== 0).length}, by ${[...new Set(reads.filter((r) => r.pushed !== 0).map((r) => r.pushed))].sort((a, b) => a - b).join(', ')} px`);
+  it('its top edge stays where the file lays it', () => {
     expect(reads.filter((r) => Math.abs(r.top - r.laidTop) > WHOLE_PX).map((r) => `${r.file}: ${r.top} for ${r.laidTop}`)).toEqual([]);
   }, TALL_MS);
 
