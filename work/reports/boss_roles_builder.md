@@ -146,6 +146,193 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE JOINED HEAD c7b52d26 UNDER J2: THE STILL KNIGHT WHOLE, THE SENT GUARD'S TOUCH, THE PLAIN ANSWER, RIDES_WITH, THE CITADEL'S SLAM (written Dec 7, 2026, 10:04 AM MT)
+
+Signed J2. By the lead's orders of 7:18 AM, 8:09 AM and 8:21 AM MT. The tree measured is
+`c42861678a714acf64a8030308940784820d9447`; this block is the one commit over it and holds no code.
+`src/data/MANIFEST.json`: not moved by this seat. Nothing stored: no stored ride was recorded.
+
+### What the sha holds over the joined head c7b52d2602a17839a6836648be77210ce1a33e25
+
+| Commit | What |
+| --- | --- |
+| a001a4c3 … 87ac5216 | as handed and received: O297 the writer's part, THE GUARDS' KEEP, THE TURNS OF THE GUARDS (the blocks below), with E's `85ef0b75` (SIGNS A's `stepOf` of `warlord-la7-ride.test.ts`) merged under at 3fb54f8e |
+| 0f5cd3e5 | merge of the landed main c1274b26 (round T56), automatic |
+| 470eb31b | THE STILL KNIGHT whole and the sent guard's touch: the two todos are tests (tests alone) |
+| 3ad36025, f2973803 | THE PLAIN ANSWER: RED (the test alone), then the cure in `src/sim/boss/bombardier.ts` |
+| c2046953 | the seams' list names it |
+| 0192cd24 | merge of the joined head c7b52d26 (trial/t57-join), automatic, no path closed by hand |
+| c4286167 | `RIDES_WITH` at `runner-chase.measure.test.ts`; the Citadel's Slam held (the todo and the `continue` out of `bombardier-ring-wall.test.ts`) |
+
+Code of the game that differs from the joined head (`git diff c7b52d26 c4286167 --stat -- src`): two files,
+`src/sim/boss/warlord.ts` (the keep and the turns) and `src/sim/boss/bombardier.ts` (the plain answer).
+
+### MEASURED on c4286167 (each run alone, niced 15; nothing beside it but reads of its own log)
+
+| Run | When (MT) | Result |
+| --- | --- | --- |
+| `npx tsc --noEmit` | before the folder | exit 0 |
+| `npx vitest run tests/sim/boss` | 9:28:40 to 9:40:24 AM | 296 files: 291 passed, 5 skipped; 4,949 passed, 40 skipped, 10 todo; exit 0 |
+| the quick list | 9:40:46 to 9:51:14 AM | 177 files passed; 1,739 passed, 37 skipped, 4 todo; exit 0 |
+| `npx vitest run tests/sim/enemies` | 9:51:42 to 9:56:10 AM | 185 files passed; 5,634 passed, 1 skipped, 1 todo; exit 0 |
+| `npm run build` | 9:56:26 to 9:56:57 AM | exit 0; `dist` 996 files, 157,869,747 B |
+
+The five skipped files of the folder are measures behind a switch of their own
+(`giant-no-room`, `role-corners`, `marks-in-window`, `runner-chase`, `lords/live-shape`); none is mine but
+`runner-chase`. The ten todo of the folder: none in the keep's file, the sent ride's or the ring's wall any
+more (they were three there).
+
+The same four runs on the tip before the join, c2046953 (main c1274b26 + J2), for the record: folder 7:29:50
+to 7:41:27 AM, 293 files (289 passed, 4 skipped), 4,887 passed, 37 skipped, 10 todo; quick list 7:41:52 to
+7:52:47 AM, 177 files, 1,739 passed; enemies 7:53:12 to 7:57:26 AM, 185 files, 5,634 passed; build 8:03:42
+to 8:04:10 AM, 996 files, 157,869,189 B. Beside the first two minutes of that folder run stood one `git log`
+and two mails of mine, no run.
+
+NOT RUN: the whole `npm test` (the lead's rule T51); `tests/sim/boss/runner-chase.measure.test.ts` itself
+(skipped unless `RUNNER_CHASE` is set: `tsc` alone holds the new line); the replay on the joined tree (next).
+
+### The stored rides this seat moves: ONE, by name
+
+MEASURED by `node tools/replay.mjs --twice --all-rates` on c2046953 (main c1274b26 + J2; alone, 8:04:28 to
+9:25:18 AM, exit 1): 16 of 17 replays equal at every checkpoint, at the end, and at 30, 60 and 120 pictures a
+second. The one that moves:
+
+| Stored ride | First checkpoint that differs |
+| --- | --- |
+| `judged/la1-10-all-seed-20261203-ipad.json` | 63 of 187, `livePlay`, step 19,272, world tick 18,743 |
+
+LA1.10's first fight is the stronger Warlord; no other stored ride of the seventeen rides a level that holds a
+Warlord (la1-1, la1-5 and la7-5 hold none: the table below). The five rides of la1-5 that my replay on the
+old main 82bb6099 showed moved (the block below) are equal on this main, as T56 recorded them: MEASURED.
+Why they moved then: UNKNOWN; LA1.5 holds no Warlord by the data, so it was nothing of the keep or the turns.
+
+NOT RUN on the joined tree c4286167, and why: the joined head holds no recording of its own yet (the lead,
+8:21 AM: the boss cure fails 15 of 17 at `bossWarning`, the recording "begins now"), and `bossWarning` comes
+before any tell of a Warlord, so a replay there cannot tell this seat's rides from the join's. The code that
+moves a ride is the same in both trees (`warlord.ts`; `bombardier.ts` is answered by no signature), and the
+prints of the 32 rides of `warlord-guards-turns.test.ts` are the same line for line on c2046953 and c4286167
+(MEASURED: 0 of 32 differ). The replay is run when the round's main, with its recording, is merged under.
+
+### The levels that hold a Warlord (for the riders' twenties)
+
+Read from `src/data` (`levels`, the fights' `role`) by a probe, not committed: STATED. Thirty-two levels.
+`+` is the stronger form.
+
+LA1.6, LA1.8, LA1.9+, LA1.10+; LA2.3, LA2.6, LA2.8+, LA2.10+; LA3.4, LA3.6, LA3.8+, LA3.10+; LA4.4, LA4.6,
+LA4.8+, LA4.9+; LA5.2, LA5.5, LA5.7+, LA5.9+; LA6.3, LA6.5, LA6.8+, LA6.9+; LA7.4, LA7.6, LA7.8+, LA7.10+;
+LA8.1, LA8.4, LA8.7+, LA8.9+.
+
+### THE STILL KNIGHT, whole (the lead's case 1 of 3:11 AM MT; `tests/sim/boss/warlord-guards-keep.test.ts`)
+
+The reader landed with T56 (`harmlessAt` in `takeHits` of `src/sim/rider/index.ts`). The todo is four tests,
+one a ride of the knight who stands still (land 1, both forms, both seeds of the bed; eight tells a ride):
+guards that walked when a tell began and stood nearer than `warlord.guard_keep_L` walk out; no guard hurts
+him by touch from the tell's first tick to its last; the check is no empty one (guards' bodies stand over his
+hurt circle in the tells); after the tell they come on, begin cards, and hit him by touch and by card again.
+The first test of all eight rides (the kiter's too) now holds no touch in a tell beside the word.
+
+| Ride (the knight who stands still) | Walked out | Guard-ticks over his hurt circle in the tells | Touches that hurt there | After: came on | cards begun | hits by touch | by card |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| plain, seed 20261202 | 26 | 331 | 0 | 32 | 18 | 38 | 2 |
+| plain, seed 20261203 | 25 | 350 | 0 | 33 | 14 | 34 | 2 |
+| stronger, seed 20261202 | 24 | 354 | 0 | 29 | 23 | 51 | 3 |
+| stronger, seed 20261203 | 24 | 356 | 0 | 30 | 22 | 51 | 3 |
+
+MEASURED (the test's prints, in the folder run). Before the reader the same four rides took 8, 9, 8 and 9
+touches of guards inside the tells (the folder run on 3fb54f8e, 6:56 AM MT, the print A GUARD'S CARD UNDER WAY).
+
+THE RED, and how: the reader is main's, so no commit of mine could be red without it. With the reader taken
+out in my tree (`harmlessAt(e, now)` struck from the one line of `takeHits`; a probe, put back by
+`git checkout`, never committed) the two files show 9 failed, 17 passed: the four of THE STILL KNIGHT, the
+four standing rides of the first test, and the sent guard's touch. With it: 26 passed.
+
+### The sent guard's touch (LA3-blighted-mire.md l.141 "harmless while moving"; `tests/sim/boss/warlord-sent-ride.test.ts`)
+
+The todo is a test. The bed's kiter keeps away from every body, so with him alone the check was empty (a guard
+stood over his hurt circle on 0 guard-ticks of the sendings: MEASURED). The test therefore rides a second
+knight, said where it is done: he rides straight to the bank the guards are sent to and stands on it while a
+sending names one. His input is a steer of the contract's grid; nothing of the game is written.
+
+| Ride | The knight at the bank: guard-ticks over his hurt circle, of the sendings' guard-ticks | Touches that hurt | The kiter: over his circle | Touches |
+| --- | --- | --- | --- | --- |
+| plain, seed 20261202 | 490 of 2,534 | 0 | 0 of 3,549 | 0 |
+| plain, seed 20261203 | 607 of 3,038 | 0 | 0 of 3,936 | 0 |
+| stronger, seed 20261202 | 812 of 2,662 | 0 | 0 of 3,936 | 0 |
+| stronger, seed 20261203 | 1,385 of 3,494 | 0 | 0 of 3,936 | 0 |
+
+### THE PLAIN ANSWER (a seam asked by SIGNS B, 7:22 AM MT; ENEMIES-bosses.md l.144, l.145)
+
+`BombardierSeams.before` may answer `{ plain: true }`: the Keg Lob takes the attack's place at once
+(`plainInstead`), the kegs come back first as before any attack of the loop, the attack is not asked for
+again, and what follows the attack in the loop follows the lob. It is for a signature whose own way to an
+attack has failed (the Hammer Warden's walk to a Slam that did not arrive), as the kit's own walk before a
+Powder Ring ends. No signature answers it yet: no ride moves by it.
+RED 3ad36025 (the test alone): `tests/sim/boss/bombardier.test.ts` 1 failed, 68 passed, and tsc 1.
+Cure f2973803: tsc 0; the fifteen files of the Bombardier 336 passed, 1 todo (before the join).
+
+### RIDES_WITH and the Citadel's Slam (c4286167)
+
+`tests/sim/boss/runner-chase.measure.test.ts`: `makeMind({ ...RIDES_WITH, data, seed, ...plan(), ...` with the
+reason at the call (the measure asks what the Runner's chase does to the rider the tables ride). `RIDES_WITH`
+is empty in this round: no ride of the measure moves by it (STATED; the file was not run).
+`tests/sim/boss/bombardier-ring-wall.test.ts`: SIGNS B's cure of OWED O1851 (6597d102) is in the joined head.
+The `continue` that left three riders of land 6 out of the kegs' check is gone, `OFF_THE_WALL` with it, and
+the todo is a test of that land by name. MEASURED: the file 14 passed; land 6's farthest keg 3.46 L (the
+rider in the middle), 5.98 L (at the wall, across), 5.98 L (at the wall, a quarter round), 5.74 L (pressed),
+4.58 L (circling) from the middle of a ring of 6 L. No check was taken away: three were added.
+
+### The turns' figures on this tree (the rides moved with T56: every one of the 32 prints differs from e7a0a574's)
+
+After: the prints of `warlord-guards-turns.test.ts` in the folder run on c4286167, MEASURED. Before: the same
+file on the same tree with the cure e7a0a574 taken out of `warlord.ts` (a probe, 9:57:25 to 10:02:42 AM,
+36 of 36 red as they must be, the file put back by `git checkout`, never committed): STATED.
+
+| The 16 rides of lands 1 and 3 with no horn | Before | After |
+| --- | --- | --- |
+| ticks with two cards or more, the 8 riding rides | 282 to 2,313 a ride | 0 in every ride |
+| the same, the 8 standing rides | 2,967 to 8,705 a ride | 0 in every ride |
+| cards begun, riding | 22 to 105 | 20 to 79 |
+| cards begun, standing | 160 to 325 | 89 to 177 |
+| harm by the guards' cards, riding, the 8 summed | 314.9 | 138.5 (-56%) |
+| harm by their touch, riding | 867.0 | 1,216.2 (+40%) |
+| both, riding | 1,181.9 | 1,354.7 (+15%) |
+| harm by the cards, standing | 6,813.9 | 4,258.6 (-38%) |
+| harm by their touch, standing | 26,940.9 | 28,136.1 (+4%) |
+| both, standing | 33,754.8 | 32,394.7 (-4%) |
+
+The same shape as on e7a0a574, which the lead ruled on at 8:09 AM (PICK (1) YES, nothing built; PICK (2) YES):
+the cards' harm to the riding knight falls by more than half, cards and touch together do not fall for him.
+The wait of one ready guard: 5 steps at most in all 16 rides, no wait longer than the guards alive (HELD by
+the test). Printed and not held: the longest idle run is 9 steps in one ride (land 3, the stronger form, seed
+20261202, riding; it was 10 in seed 20261203 on e7a0a574), 6 in one, 5 in the other fourteen; of 643 guards
+that stood ready on a step 99 began no card (10 of 82 riding, 89 of 561 standing).
+The 16 rides with the horn (the turn and the ice): two cards at once on 21 and 52 ticks of two riding rides
+and 91, 14, 85 and 96 of four standing ones, in 16 stretches, every one from a thaw; the cards' harm riding
+696.0 to 359.1 (-48%), the touch 1,495.7 to 2,196.3 (+47%), both +17%; standing -21%, +13%, +5%.
+
+### The standard at no health and still a target for one tick (the lead's question of 9:17 AM MT)
+
+READ in the code of this tree, not measured by a test of mine: STATED.
+How it comes about: the hit that empties the planted standard's bar lands in `weapons.fire`; the frame tells
+the role on that hit (`hit`, `tend(..., false)`), which topples the standard and says that it lies on the
+hit's own tick. `Enemy.targetable` of the standard's body is written only where the role places the body
+(`tend(..., true)`), in `boss.move`, which ran BEFORE `weapons.fire` on that tick. So from the hit to the
+role's next step the body shows no health and `targetable: true`; on the next tick `boss.move` writes it no
+target before any weapon fires.
+Can a hit land on it in that tick: no. The frame's `damage` (src/sim/boss/index.ts) answers a body of no
+health first of all: `{ dealt: 0, killed: false }`, nothing lowered, no `enemyHit` said, the role not told.
+A weapon that picks its target by `targetable` after the toppling hit on that same tick may spend that tick's
+shot at it; that shot deals nothing. The standard cannot topple twice (its bar is the one count, and `struck`
+lets one fall a loop), and its bar is full again the tick it stands.
+MY PICK: no fault of play; a tidy of one line is possible (the role writes `targetable` false on the hit's
+own tick, where it already says that the standard lies), red first, for the round after J2, built only on the
+lead's word.
+
+### Disk
+
+1,543 MB free at 10:03 AM MT (1,560 before the fetch of c7b52d26; the fetch by full sha and the merge took
+13 MB). I stop under 1,200 and say so.
+
 ## J2: THE TURNS OF THE GUARDS (ENEMIES-bosses.md l.485 "Only one guard attack is allowed at a time"), built; NOT YET A HAND-IN
 
 Signed J2. Written Dec 7, 2026, 7:07 AM MT (the machine's clock, read). The lead's rulings of Dec 7, 2026, 4:44 AM and 4:50 AM MT.
