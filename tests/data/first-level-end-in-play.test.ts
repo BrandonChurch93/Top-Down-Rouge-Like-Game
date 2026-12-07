@@ -76,7 +76,12 @@ describe('the first level comes to its end where the data says, in play', () => 
   const seconds = (ticks: number): string => (ticks / ticksOf(1)).toFixed(1);
 
   /** The one ride, kept: every event, each with the wave clock of its step; the end; the gold; the least and the most the gold was multiplied by. */
-  interface Ride { events: Stamped[]; end: RunEnd | null; gold: Gold; least: number; most: number; stored: Map<number, number> }
+  interface Ride {
+    events: Stamped[]; end: RunEnd | null; gold: Gold; least: number; most: number; stored: Map<number, number>;
+    /** The rank of each carried item, by hand: as the build stood on the step the hand opened, and on the step it was picked from. */
+    carried: Map<number, Map<string, number>>;
+    picked: Map<number, Map<string, number>>;
+  }
   let kept: Ride | null = null;
   function ride(): Ride {
     if (kept) return kept;
@@ -86,6 +91,9 @@ describe('the first level comes to its end where the data says, in play', () => 
     const events: Stamped[] = [];
     // The gold each chest stores, read on the step it is dropped (exact rules D1: rolled and kept at the drop).
     const stored = new Map<number, number>();
+    const carried = new Map<number, Map<string, number>>();
+    const picked = new Map<number, Map<string, number>>();
+    const ranks = (): Map<string, number> => new Map([...state.build.weapons, ...state.build.relics].map((slot) => [slot.item, slot.rank]));
     // The cap: the fights and the overlays move no wave clock, so the steps outrun the level's length, and
     // never threefold.
     const cap = ticksOf(level.lengthS) * 3;
@@ -102,12 +110,14 @@ describe('the first level comes to its end where the data says, in play', () => 
           const chest = state.field.chests.find((c) => c.id === e.id);
           if (chest) stored.set(e.id, chest.baseGold);
         }
+        if (e.type === 'handOpened') carried.set(e.handNo, ranks());
+        if (e.type === 'handPicked') picked.set(e.handNo, ranks());
       }
       const by = land * state.build.derived.goldMult;
       if (by < least) least = by;
       if (by > most) most = by;
     }
-    kept = { events, end: state.run.end, gold: state.gold, least, most, stored };
+    kept = { events, end: state.run.end, gold: state.gold, least, most, stored, carried, picked };
     return kept;
   }
 
@@ -223,6 +233,55 @@ describe('the first level comes to its end where the data says, in play', () => 
     const dropped = of(events, 'chestDropped').length;
     expect(dropped).toBeGreaterThan(0);
     expect(dropped).toBeLessThanOrEqual(eliteTimesS(level.level).length + fights.filter((f) => !f.last).length);
+  }, RUNS_THE_LOOP_MS);
+
+  it('opens a hand for each level earned before the Clear, in order, of hand_size places with no item twice, a new weapon in the early ones, and a pick gives the rank its card showed', () => {
+    // Exact rules B1 (l.21): "queue each earned hand in order"; B2 (l.23): "Fill the new-weapon guarantee in
+    // `early_new_weapon_hands` when a legal new weapon exists", "Never use the same identity twice in one
+    // hand"; B3 (l.25): "Fill any remaining places up to `hand_size`", "append Heal, then Gold, each at most once";
+    // F4 (l.85), at the Clear: "Do not queue or open any hand here."
+    const { events, carried, picked } = ride();
+    const hands = of(events, 'handOpened');
+    const picks = of(events, 'handPicked');
+    const size = settingNumber('hand_size');
+    const early = settingNumber('early_new_weapon_hands');
+    expect(hands.length).toBeGreaterThan(early);
+    expect(hands.map((h) => h.e.handNo)).toEqual(hands.map((_, i) => i + 1));
+    // A level earned in live play opens its hand on its own tick (a hand stops the world's clock); the levels
+    // of the Clear open none (exact rules F4, l.85).
+    const clear = of(events, 'bossKilled').find((k) => k.e.last)!.e.tick;
+    const earned = of(events, 'levelEarned');
+    const live = earned.filter((l) => l.e.tick < clear);
+    expect(hands.map((h) => h.e.tick)).toEqual(live.map((l) => l.e.tick));
+    // Each hand is closed once, by a pick or a skip, before the next one opens.
+    const order = events.filter((s) => s.e.type === 'handOpened' || s.e.type === 'handPicked' || s.e.type === 'handSkipped').map((s) => s.e.type === 'handOpened');
+    expect(order.every((opened, i) => opened === (i % 2 === 0))).toBe(true);
+    let fallbacks = 0;
+    for (const h of hands) {
+      const no = h.e.handNo;
+      const items = h.e.cards.filter((c) => c.item !== null);
+      const other = h.e.cards.filter((c) => c.item === null).map((c) => c.kind);
+      fallbacks += other.length;
+      expect(new Set(items.map((c) => c.item)).size, `hand ${no}`).toBe(items.length);
+      expect(new Set(other).size, `hand ${no}`).toBe(other.length);
+      expect(h.e.cards.length, `hand ${no}`).toBeLessThanOrEqual(size);
+      if (items.length > 0) expect(h.e.cards.length, `hand ${no}`).toBe(size);
+      const had = carried.get(no)!;
+      for (const c of items) {
+        expect(c.isNew, `hand ${no}, ${c.item}`).toBe(!had.has(c.item!));
+        expect(c.rank, `hand ${no}, ${c.item}`).toBe((had.get(c.item!) ?? 0) + 1);
+      }
+      if (no <= early) expect(items.some((c) => c.kind === 'weapon' && c.isNew), `hand ${no}`).toBe(true);
+    }
+    let taken = 0;
+    for (const p of picks) {
+      expect(p.e.card).toEqual(hands[p.e.handNo - 1]!.e.cards[p.e.position]);
+      if (p.e.card.item === null) continue;
+      taken += 1;
+      expect(picked.get(p.e.handNo)!.get(p.e.card.item), `hand ${p.e.handNo}, ${p.e.card.item}`).toBe(p.e.card.rank);
+    }
+    expect(taken).toBeGreaterThan(early);
+    console.log(`first level whole, seed ${SEED}: ${hands.length} hands opened, one for each of the ${live.length} levels earned before the Clear and none for the ${earned.length - live.length} of its tick, ${picks.length} picked (${taken} an item's), ${of(events, 'handSkipped').length} skipped, ${fallbacks} fallback places shown; the first ${early} each held a new weapon`);
   }, RUNS_THE_LOOP_MS);
 
   it('drops an elite\'s one chest on the tick he dies, a fight\'s at each kill before the last, and no chest of another kind', () => {
