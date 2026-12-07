@@ -1020,8 +1020,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // A plate whose row of the register names how many times its word's size it stands high is laid so, its top edge kept
   // (the lead's rulings of Dec 6, 2026, 7:21 AM MT on the strip "Escaping"; src/ui/strip-words.ts `tallPlates`): the figure is the row's `words_tall`, read here and typed nowhere.
   const tallOf = (el: LayoutElement): number | null => (rowOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 })?.row as { words_tall?: number } | undefined)?.words_tall ?? null;
-  // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, about its own middle
-  // (the lead's order of Dec 6, 2026, 12:03 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
+  // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, upward alone (its foot kept, the piece over it giving the rows)
+  // (the lead's orders of Dec 6, 2026, 12:03 and 2:20 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
   const pictureHigh = (part: string, state?: string): number | null => rowOf(COMMITTED, { part, ...(state !== undefined ? { state } : {}), pt: 1 })?.row.size[1] ?? null;
   const tall = tallPlates(tallKinds(slotsClear(carried), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
   const plated = platedWords(

@@ -21,7 +21,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { COMMITTED } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
-import { capsOf, deepTail, litRows, TAIL_CLEAR_PX, tallKinds, tailRow } from '../../src/ui/strip-words';
+import { capsOf, litRows, TAIL_CLEAR_PX, tailOf, tallKinds, tailRow } from '../../src/ui/strip-words';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { referenceSize } from '../../src/ui/window-rule';
 import { composed, holds, ready, WHOLE_PX } from './warning-walk';
@@ -39,7 +39,8 @@ const kindOf = (el: LayoutElement): string => (el.state === undefined ? el.part!
 const keptRow = (kind: string): string => kind.split(' ').join('.');
 
 interface Ribbon { file: string; tall: string; laidTop: number; laidHigh: number; grown: number; up: number; turned: boolean }
-interface Name { file: string; text: string; over: number; under: number }
+/** A name on a tall ribbon: the clear rows of the lit flat face over its capitals, under its baseline, and under its own tail (none: a word with no tail). */
+interface Name { file: string; text: string; over: number; below: number; under: number | null }
 const ribbons: Ribbon[] = [];
 const names: Name[] = [];
 /** By file: the kept parts still drawn, the tall parts drawn and the ribbons the file lays. */
@@ -116,17 +117,17 @@ beforeAll(async () => {
       for (const plate of plates) {
         if (plate.kind === 'text' || plate.turn !== undefined) continue;
         const edge = EDGES[plate.piece!.part];
-        if (edge?.flat === undefined) { names.push({ file: `${screen}/${name}`, text: `no flat face of ${plate.piece!.part} in the table`, over: -Infinity, under: -Infinity }); continue; }
+        if (edge?.flat === undefined) { names.push({ file: `${screen}/${name}`, text: `no flat face of ${plate.piece!.part} in the table`, over: -Infinity, below: -Infinity, under: null }); continue; }
         const scale = plate.rect.height / edge.size[1];
         const lit = litRows({ top: plate.rect.y + edge.flat[0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat[1] * scale });
         for (const word of items) {
           if (word.kind !== 'text' || word.alpha <= 0 || word.lines !== 1 || !holds(plate.rect, word.rect)) continue;
           const size = word.sizePx * (word.fit ?? 1);
           const caps = capsOf(size, word.weight);
-          const tail = deepTail(size, word.weight);
-          if (caps === null || tail === null || word.caps !== true) { names.push({ file: `${screen}/${name}`, text: `${word.text}: not set by its capitals`, over: -Infinity, under: -Infinity }); continue; }
+          const tail = tailOf(word.text, size, word.weight);
+          if (caps === null || word.caps !== true) { names.push({ file: `${screen}/${name}`, text: `${word.text}: not set by its capitals`, over: -Infinity, below: -Infinity, under: null }); continue; }
           const base = Math.round(word.rect.y + word.rect.height / HALF + caps / HALF) - (word.lift ?? 0);
-          names.push({ file: `${screen}/${name}`, text: word.text, over: base - Math.round(caps) - lit.first, under: lit.last - tailRow(base, tail) });
+          names.push({ file: `${screen}/${name}`, text: word.text, over: base - Math.round(caps) - lit.first, below: lit.last - base, under: tail === null ? null : lit.last - tailRow(base, tail) });
         }
       }
     }
@@ -177,7 +178,7 @@ describe.skipIf(Object.keys(TALL).length === 0)('a plate the table names a tall 
     const off = laidOut.flatMap((plate) => {
       const [top, more] = [plate.after[1], plate.before[1] - plate.after[1]];
       const over = plate.beside.filter((el) => el.before[1] + el.before[3] === plate.before[1]);
-      const crossed = (el: { after: Box }): boolean => el.after[0] < plate.after[0] + plate.after[2] && el.after[0] + el.after[2] > plate.after[0] && el.after[1] < plate.before[1] && el.after[1] + el.after[3] > top;
+      const crossed = (el: { before: Box; after: Box }): boolean => !(el.before[1] >= plate.before[1] && el.before[1] + el.before[3] <= plate.before[1] + plate.before[3]) && el.after[0] < plate.after[0] + plate.after[2] && el.after[0] + el.after[2] > plate.after[0] && el.after[1] < plate.before[1] && el.after[1] + el.after[3] > top;
       return [
         ...(over.length > 0 ? [] : [`${plate.file}: nothing stands on the top of ${plate.name}`]),
         ...over.filter((el) => !(el.after[1] === el.before[1] && el.after[1] + el.after[3] === top && el.after[0] === el.before[0] && el.after[2] === el.before[2])).map((el) => `${plate.file}: ${el.name} over ${plate.name}: [${el.before.join(', ')}] is laid [${el.after.join(', ')}] and the plate begins at ${top}`),
@@ -196,9 +197,13 @@ describe.skipIf(Object.keys(TALL).length === 0)('a plate the table names a tall 
     expect(off).toEqual([]);
   }, TALL_MS);
 
-  it('a name of one line on an upright tall ribbon keeps 2 rows of the lit flat face clear over its capitals and 2 under the deepest tail of its size', () => {
-    console.log(`tall-kinds: ${names.length} names of one line on upright tall ribbons; least over ${Math.min(...names.map((n) => n.over))}, least under a tail ${Math.min(...names.map((n) => n.under))}`);
+  it('the tall ribbon is not too low for its letters: a name of one line on an upright one keeps 2 rows of the lit flat face clear over its capitals and, where it has a tail, 2 under the tail', () => {
+    // How high each stands, as a reader counts it: half of the clear rows under the baseline less those over the capitals. Told, not judged here: the line is the rule of every plate (tests/ui/caps-on-plates.test.ts, tests/ui/like-plates-line.test.ts).
+    const marks = new Map<number, number>();
+    for (const n of names) marks.set((n.below - n.over) / HALF, (marks.get((n.below - n.over) / HALF) ?? 0) + 1);
+    console.log(`tall-kinds: ${names.length} names of one line on upright tall ribbons, ${names.filter((n) => n.under !== null).length} of them with a tail; least over ${Math.min(...names.map((n) => n.over))}, least under a tail ${Math.min(...names.flatMap((n) => (n.under === null ? [] : [n.under])))}; rows high, the names: ${[...marks].sort((p, q) => p[0] - q[0]).map(([high, count]) => `${high}: ${count}`).join(', ')}`);
     expect(names.length).toBeGreaterThan(0);
-    expect(names.filter((n) => n.over < TAIL_CLEAR_PX || n.under < TAIL_CLEAR_PX).map((n) => `${n.file}: ${n.text}: ${n.over} over, ${n.under} under`)).toEqual([]);
+    expect(names.some((n) => n.under !== null)).toBe(true);
+    expect(names.filter((n) => n.over < TAIL_CLEAR_PX || (n.under !== null && n.under < TAIL_CLEAR_PX)).map((n) => `${n.file}: ${n.text}: ${n.over} over, ${n.under} under its tail`)).toEqual([]);
   }, TALL_MS);
 });

@@ -316,10 +316,20 @@ const TALL_KINDS = (tailPlates as unknown as { tall: Record<string, Record<strin
  * is taken. Wire it in the four chest moments ... the name's line laid in the taller face by your line rule so that
  * the capital has its clear rows over and a tail its room under"; the picture and the sheet he looked at are the
  * kit's, KIT 71: "made as much higher as the tall picture is higher than the kept one (its box's height times the two
- * pictures' heights, raised to the layout's next half unit) ... IT GROWS ABOUT ITS OWN MIDDLE (the upper half of what
- * it grows cut down to a half unit) and NOTHING ELSE IS MOVED"). A part of the file, at any depth, that the table
- * names a tall kind for on the file's screen is laid as the tall part, with no state, so much higher and so far up;
- * its width, its place across and everything else of the file are as they were. `highOf`: how high a part's picture
+ * pictures' heights, raised to the layout's next half unit)"). A part of the file, at any depth, that the table
+ * names a tall kind for on the file's screen is laid as the tall part, with no state, so much higher.
+ * IT GROWS UPWARD ALONE (the lead's order of Dec 6, 2026, 2:20 PM MT on the seventh reader's row 388, the ribbon
+ * that grew about its middle over the gold diamond rule under it: "the diamond rule shows as many rows as on f957cb44;
+ * whether the ribbon grows upward or the rule moves down with it is your pick"; "no boxed or tall plate takes rows
+ * from the thing under it"). PICK (that order): upward; under the rule the card's lines end at the card's foot and
+ * have no row to give. So its foot is the kept plate's foot, and of the pieces beside it in the file:
+ *  what stood at or under its foot is not moved;
+ *  what stood on it (its name) keeps its middle;
+ *  what stood over it with its foot in the rows it now takes (the picture's tile, whose foot is the ribbon's top)
+ *    gives those rows: it ends where the plate begins, and of what it holds, what crosses its middle row (the
+ *    picture) is made as much lower, what stands under that row is moved as far up, what stands over it is left.
+ *    The picture is drawn whole in a lower tile: none of it is covered.
+ * Its width, its place across and everything else of the file are as they were. `highOf`: how high a part's picture
  * stands in the committed register (the kept part with its state, the tall part with none; null where the register
  * holds no such row): no height stands here. The tall part's face is in src/ui/part-edges.json, and it is no plate of
  * `SHADE_PLATES`, so `capsOnPlates` lays its name by the rule of every plate. A file of another screen, and one that
@@ -328,8 +338,20 @@ const TALL_KINDS = (tailPlates as unknown as { tall: Record<string, Record<strin
 export function tallKinds<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, highOf: (part: string, state?: string) => number | null): F {
   const kinds = TALL_KINDS[file.screen_id];
   if (kinds === undefined) return file;
+  /** A piece made `cut` lower at its foot: what crosses its middle row is made as much lower, what stands under it is moved as far up, what stands over it is left. */
+  const lower = (el: LayoutElement, box: Box, cut: number): LayoutElement => {
+    const middle = box[3] / HALF;
+    const children = el.children?.map((child) => {
+      const own = boxOf(child);
+      if (own === null) return child;
+      if (own[1] >= middle) return { ...child, box: [own[0], own[1] - cut, own[2], own[3]] as Box };
+      return own[1] + own[3] > middle ? lower(child, own, cut) : child;
+    });
+    return { ...el, box: [box[0], box[1], box[2], box[3] - cut], ...(children !== undefined ? { children } : {}) };
+  };
   const grown = (els: LayoutElement[]): LayoutElement[] => {
     let laid: LayoutElement[] | null = null;
+    const plates: { at: number; box: Box; more: number }[] = [];
     els.forEach((el, at) => {
       const children = el.children === undefined ? undefined : grown(el.children);
       const tall = el.part === undefined ? undefined : kinds[el.state === undefined ? el.part : `${el.part} ${el.state}`];
@@ -340,12 +362,27 @@ export function tallKinds<F extends { screen_id: string; elements: LayoutElement
         return;
       }
       const high = Math.ceil(((box[3] * taller) / kept) * HALF) / HALF;
-      const up = Math.floor(((high - box[3]) / HALF) * HALF) / HALF;
-      const out: LayoutElement = { ...el, part: tall, box: [box[0], box[1] - up, box[2], high], ...(children !== undefined ? { children } : {}) };
+      const out: LayoutElement = { ...el, part: tall, box: [box[0], box[1] + box[3] - high, box[2], high], ...(children !== undefined ? { children } : {}) };
       delete out.state;
       (laid ??= els.slice())[at] = out;
+      if (high > box[3]) plates.push({ at, box, more: high - box[3] });
     });
-    return laid ?? els;
+    const all = laid as LayoutElement[] | null;
+    if (all === null) return els;
+    for (const plate of plates) {
+      const [x, y, w, h] = plate.box;
+      const top = y - plate.more;
+      all.forEach((el, at) => {
+        const own = at === plate.at ? null : boxOf(el);
+        if (own === null || own[0] + own[2] <= x || own[0] >= x + w) return;
+        const foot = own[1] + own[3];
+        // What stood on the plate keeps the plate's middle.
+        if (own[1] >= y && foot <= y + h) all[at] = { ...el, box: [own[0], own[1] - plate.more / HALF, own[2], own[3]] };
+        // What stood over it, its foot in the rows the plate now takes, ends where the plate begins.
+        else if (foot <= y && foot > top && own[1] < top) all[at] = lower(el, own, foot - top);
+      });
+    }
+    return all;
   };
   const elements = grown(file.elements);
   return elements === file.elements ? file : { ...file, elements };
