@@ -84,7 +84,8 @@ function walk(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], pad: numb
     const n = Math.max(2, Math.ceil(len / STEP));
     firstOf.push(all.length);
     for (let k = 0; k <= n; k++) {
-      const s = (len * k) / n;
+      // The last walked place is the piece's end itself (len * n / n may fall a hair beyond it).
+      const s = k === n ? len : (len * k) / n;
       const at = placeOf(p, s);
       let hit = false;
       for (let j = 0; j < ACROSS && !hit; j++) {
