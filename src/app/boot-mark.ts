@@ -41,7 +41,15 @@
 // trip of 100 ms, three runs a window, Dec 6, 2026, 7:17 to 7:35 AM MT): ONE at a time the Title stood 0.5 to
 // 0.7 s later at both rates (a round trip is paid for every script) and the fill's longest stand was 2.2 s;
 // THREE at a time it stood no later in any window at either rate (within the tool's 0.1 s) and the longest
-// stand was 2.3 to 2.4 s. Three stands. The stand that is left is the largest script's own bytes.
+// stand was 2.3 to 2.4 s. Three stood. The stand that is left is the largest script's own bytes.
+// SIX SINCE (Dec 6, 2026, 4:59 to 5:34 PM MT, main d76bc4f5, tests/page/boot-mark-check.mjs, two builds that
+// differ by this word alone, run by turns, four windows). The Title: at 1,000,000 bytes a second with no
+// round trip within 0.1 s of three at a time (10.4 to 10.9 s against 10.5 to 10.8 s, four runs and three);
+// with 100 ms a file within 0.1 s, the wide window 0.1 s sooner in each of three runs; with 300 ms a file 0.1
+// to 0.4 s sooner (12.2 to 12.7 s against 12.4 to 12.9 s, three runs); at 500,000 bytes a second and 100 ms
+// within 0.1 s (two runs). The fill's longest stand: 0.8 to 1.3 s against 0.8 to 1.2 s, and 2.0 to 2.1 s
+// against 2.0 to 2.3 s at the slow rate. No run later by more than the tool's 0.1 s; sooner where a round
+// trip is long. Six stands.
 // NOT COUNTED, and said: a file in transit. A page can read the bytes of a fetch of its own as they come; of a
 // script the browser brings it is told only when the script has come.
 // No clock is read here and nothing is drawn on the canvas: the mark is an element of the page.
@@ -59,7 +67,7 @@ export const BOOT_BYTES = 'bootBytes';
 /** and the bytes that came beyond the list beside the bytes the build foresaw of them, `came/foreseen`. */
 export const BOOT_BEYOND = 'bootBeyond';
 /** How many of the list's scripts are asked for at a time (`first`). The page's own, no number of the game. */
-export const AT_ONCE = 3;
+export const AT_ONCE = 6;
 
 /** A file the browser tells of: its address as the list names it, and its own bytes. */
 export interface BootFile { readonly address: string; readonly bytes: number }
