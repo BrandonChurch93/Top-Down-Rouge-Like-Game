@@ -2,6 +2,56 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 9:29 AM MT: the health a body comes with, asked in play on two whole levels, and the model's level costs asked against the curve's three settings (code 73ad463d, over 60b6c352; HELD FOR THE ROUND AFTER T57, not handed in; no ride added, no data moved)
+
+**WHY:** I stand for round T57 (236d9b5b taken). While standing I read which settings the game reads that no test names: 76 of 1,357 are named in a file of src (outside src/data) and in no file of tests/ or bots/ (MEASURED by a scan of the names as whole words; a test that reaches a setting through a table without its name is not seen by it). Among them `hp_elite`, `elite_version_hp_by_class`, `xp_first`, `xp_step`, `xp_curve`: asked here, on rides the files hold already. Four files of tests/data, none of the game; src/data untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7); no stored ride moved or stored.
+
+**WHAT:**
+- `tests/data/health-asked.ts` (new; no test and no ride of its own): `HealthWatch` keeps every body on the step it first stands on the field; `askHealth` asks each. An ordinary body and an event's: its class's `hp_<class>` times the three factors of game-plan/BALANCE.md l.238 to l.240 (`hp_clock_growth`, `level_hp_step`, `land_hp_step`). An elite told arrived: `hp_elite` (l.940) times the factors, and times the share `elite_version_hp_by_class` (l.959) gives the class the roster writes for its body; a body the roster writes Elite (a named elite) takes no share. An elite told returned: the full health and the health it was told withdrawn with (game-plan/ENEMIES-bosses.md l.70, "each keeping its own health"), not grown anew.
+- How it reads the plan: the three formulas are typed as the plan writes them and the file stops by name where BALANCE.md no longer holds each in code marks; the order of the shares is read from the words of the setting's own line by the data's provenance ("by Fodder, Light, Medium, Heavy base") and stops by name where the line no longer reads so.
+- `tests/data/first-level-end-in-play.test.ts` (+2 tests, 16 in the file): the health on its ride; and, with no ride, the model's list of level costs (game-plan/model/balance_model_output.txt l.5, which the experience in play is asked against) is level by level the curve of BALANCE.md l.354 on `xp_first`, `xp_step`, `xp_curve` (`curveCost` in tests/data/gems-asked.ts; it stops by name where the plan no longer writes the curve so).
+- `tests/data/three-fight-level-in-play.test.ts` (+1 test, 8 in the file): the health on its ride.
+
+**PICK (marked in health-asked.ts):** the plan's "time" of the clock's factor is asked as the wave clock of the step the body came on, over the level's length. The game reads it so on every ordinary body of both levels; the world's clock in its place falls (below). To undo: ask the world's clock where the lead rules the plan's "time" is that one.
+
+**MEASURED, seed 1 (all asked, none fell):**
+- Level 3 (three fights): 5,758 bodies to their class's setting (`hp_fodder` 3,357, `hp_light` 1,399, `hp_medium` 869, `hp_heavy` 133); 3 elites with a share (base Fodder 1, Light 2), 2 named with none; 1 elite returned (the Houndmaster, withdrawn with 1,012.26 of 1,102.56 and back with the same at wave tick 25,201, where a body grown anew on that wave clock would hold 1,142.8 by the three factors); the three factors made 1.1814 to 2.0058. Not asked: 64 called bodies, 3 bosses, 35 helpers.
+- Level 1: 6,682 bodies (`hp_fodder` 4,063, `hp_light` 2,619); 4 elites with a share (Fodder 2, Light 2), 1 named; 0 returns; the factors 1.0012 to 1.6999. Not asked: 1 giant, 1 boss, 12 helpers.
+- The curve: 30 of 30 levels of the model's list.
+
+**SHOWN ABLE TO FAIL on scratch copies (removed; nothing was red first, the game was right):** one ordinary body a thousandth over; the level one lower; the land one higher; the world's clock in place of the wave clock (falls at tick 15,841, after the first fight); an elite form with the whole of `hp_elite`; a named elite with a share; a returned elite grown anew; one healed by 1; one nobody withdrew: nine of nine red. The curve with no floor misses 24 of 30 levels, with n in place of n - 1 30, with no curve part 28.
+
+**NOT ASKED, said:** a called body's health (no line of the plan read here gives it; MEASURED: a Summoner's comes with its caller's factors, 0.848 to 0.997 of the clock's own); a helper, a giant, a boss (`boss_scaling_share`: tests/sim/boss); the order and the gap of the returns (`elite_return_gap_s`); whether a return happens at all (one seed's luck, so the count is asked against the events and not against a number).
+
+**STILL NAMED BY NO TEST (the scan's list, for the owners; not rows of mine):** src/sim/weapons 32 (among them `weapon_rank_mult`, `weapon_evolved_mult`, `weapon_rehit_gate_s`, `gold_gain_mult_cap`, the `w_*_anim_s` of seven weapons), src/world/bodies 10, src/world/effects 7, src/sim/boss 4 (`strong_boss_mult`, `breaker.charge.range_min_L`, `marksman.fan.angle_deg`, `enemy_lord_hurt_radius_L`), `lord_clear_bonus` (src/sim/field), `steer_analog_curve`, `column_release_L`, `camera_shake_max_deg`, `touch_stick_rest_strength`. The scan is /tmp/untested.mjs on my machine, not committed.
+
+**MEASURED on this tree (own list alone, 9:24:09 to 9:28:34 AM MT; no other run beside it):** data:check 0, plan-values 0, tsc 0, build 0; 107 files, 557 passed, 0 failed, 0 skipped; the pipeline's own tests 288 of 288. The whole npm test NOT run. To be measured anew on the merged tree when round T57 lands.
+
+## Dec 7, 2026, 9:10 AM MT: the gems asked of the three-fight level too, with the Runner's escape, by one shared reader (code 27bad54c, over 236d9b5b which the lead took for round T57; HELD FOR THE ROUND AFTER T57, not handed in; no ride added, no data moved)
+
+**WHY:** the lead took 236d9b5b at 8:56 AM and I stand for round T57. This is work for the round after it: more asked of a ride the file already made. Three files of tests/data, none of the game; src/data untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7); no stored ride moved or stored.
+
+**WHAT:**
+- `tests/data/gems-asked.ts` (new; no test of its own): the watch of the experience on the ground (`GemWatch`: `before` ahead of a step, `after` behind it) and its asks (`askGems`), moved out of first-level-end-in-play.test.ts, with the reading of the model's list of the levels' costs (`levelCosts`; it stops by name where the line no longer reads so).
+- `tests/data/first-level-end-in-play.test.ts`: its gems test and its experience test read the shared file; what they ask of the first level is unchanged (3,654 steps asked to the setting, 0 otherwise but the 2 clearings and the settling).
+- `tests/data/three-fight-level-in-play.test.ts`: one test more on its one ride (7 in the file).
+
+**WHAT LEVEL 3 BROUGHT THAT THE FIRST LEVEL DID NOT (each red on my first writing; each by the plan, none a fault of the game):**
+- A body another body called pays nothing: game-plan/ENEMIES-behaviours.md l.343 (a split's children: "They give no experience so the same parent does not pay twice"), l.369 (a Summoner's: "give no independent experience or loot"). Known here by the contract's `parent` (Enemy: "the id of the body that summoned it ... absent when none did"). 64 such kills.
+- A body gone by no kill of the rider's may leave its gem: l.283, the Sapper's blast ("Self dies at S1 and leaves its normal experience ... A self-detonation is not a rider kill"); no event of a kill tells it (src/sim/enemies/index.ts, `fall`, a marked pick of its owner for the blast's other dead). Such a step is asked between nothing and the settings of the bodies that so left: 99 steps, 342.0 laid in all.
+- A body that came and was killed inside one step did not stand before it, so its kind is not known to the watch: 8 steps not asked, counted and printed.
+- The Runner's escape (game-plan/BALANCE.md l.407, l.1069, `runner.escape_payout_levels`): the step that tells `bossEscaped` lays, over its kills, the setting times the cost of the level he stands at: 160.50 = 0.75 of level 13's 214 (the cost from the model's list).
+
+**MEASURED, level 3, seed 1:** 3,141 steps of live play asked to the setting; kills by `xp_fodder` 3,239, `xp_light` 1,225, `xp_medium` 810, `xp_heavy` 133, `xp_elite` 2: all five settings of BALANCE.md l.947 are now asked in play (the first level asks three). 3 clearings laid 325.0; 1 escape; 2 steps of the settling, nothing made or lost.
+
+**SHOWN ABLE TO FAIL on scratch copies (removed):** the payout read from another setting falls at tick 30582 ("the escape laid 160.5; ... is 21.4"); `parent` not read falls at tick 25957 ("expected 4 to be close to 6").
+
+**ALSO SET RIGHT:** the head of three-fight-level-in-play.test.ts said the last fight took 160.4 s; on the tree of today it takes 123.3 s (printed by the test; not asked). The note of how many elites he kills is dropped (not measured anew).
+
+**SEEN, not mine:** the Summoner's summons carry the form `regular`, where the contract's EnemyForm gives `child` for "a body another body summoned"; the mapper's row O450 names the form `child` as NOT DONE already.
+
+**MEASURED on the tree before the last comment-only edit of three-fight-level's head (own list alone, 9:02:29 to 9:06:54 AM MT; no other run beside it):** data:check 0, plan-values 0, tsc 0, build 0; 107 files, 554 passed, 0 failed, 0 skipped. After the comment edit: tsc 0, that file alone 7 of 7, the pipeline's own tests 288 of 288. The whole npm test NOT run. To be measured anew on the merged tree after round T57 lands.
+
 ## Dec 7, 2026, 8:45 AM MT: MY OWN ASK SET RIGHT: the safety after a reward no longer stands on the luck of one hit (code d8e5fc36, over the hand-in 088bfbd0; no ride added, no data moved)
 
 **WHAT WAS WRONG IN 088bfbd0 (mine, found by reading my own tests for asks that stand on one seed's luck):** the second half of the `overlay_safety_s` test, "the nearest hit of the ride lands exactly the setting later", held on this seed because 3 of 14 closes were followed by a hit on the first tick it could land. That is luck: when another builder's work moves the spawns, none may land so, and the test would go red with no fault in the game. It is the lesson of the Keg's seed (7:26 AM today), and I wrote the same kind of ask an hour later.
