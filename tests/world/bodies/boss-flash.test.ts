@@ -30,24 +30,12 @@ const HZ = settingNumber('sim_step_hz');
 const count = (s: string): number => [...s].filter((c) => c === '1').length;
 
 describe('A BOSS WHEN HIT, THE CAPPED PULSE AND THE WHOLE WHITE MEASURED IN THE REAL LEVEL (assets-src/body-common/proof/boss-flash.json)', () => {
-  // OWED ANEW, AND SAID SO BY A CASE THAT MUST FAIL (the bodies builder's pick of Dec 6, 2026, 11:30 PM MT, the lead to
-  // rule): the wiring of addendum 047 moved src/world/bodies/plan.ts and land 8 in code moved big/index.ts, so this
-  // record is of the look BEFORE both: its whole shape was the typed white. It cannot be made anew on this tree:
-  // src/world/bodies/dev/boss-flash.mjs plays the stored ride judged/la1-5-none-seed-20261202-phone-upright.json, and
-  // the replay refuses a ride of another data set (MEASURED 11:27 PM MT: "ReplayDataSetError: This replay was made on
-  // the data set 0d23a57c...; the data set here is d4e5fbe5.... It is refused and not played."). The stored rides are
-  // made anew once, on the lead's join (his word of 10:39 PM and 10:50 PM MT); then the tool and
-  // assets-src/body-common/boss-flash-proof.py run again and this case loses its `fails`: `it.fails` goes RED by itself
-  // on the day the sums agree, so the mark cannot outlive the record.
-  it.fails('OWED ANEW AFTER THE JOIN\'S STORED RIDE: the measure is of the look before the wiring of addendum 047: the bodies\' plan and the great bodies\' door have changed since', () => {
+  it('the measure is of this look: the bodies\' plan, their lines and the great bodies\' door have not changed since (else: boss-flash.mjs and boss-flash-proof.py again), on a tree with no uncommitted file', () => {
+    // the bodies' plan and lines, and the great bodies' door, which names the boss of this fight last (big/index.ts, installBig)
+    expect(Object.keys(M.sources)).toEqual(['src/world/bodies/plan.ts', 'src/world/bodies/index.ts', 'src/world/bodies/big/index.ts']);
     for (const [path, sum] of Object.entries(M.sources)) {
       expect(`${path} ${createHash('sha256').update(readFileSync(resolve(path))).digest('hex')}`).toBe(`${path} ${sum}`);
     }
-  });
-
-  it('the measure names its sources (the bodies\' plan, their lines and the great bodies\' door: else boss-flash.mjs and boss-flash-proof.py again), and was made on a tree with no uncommitted file', () => {
-    // the bodies' plan and lines, and the great bodies' door, which names the boss of this fight last (big/index.ts, installBig)
-    expect(Object.keys(M.sources)).toEqual(['src/world/bodies/plan.ts', 'src/world/bodies/index.ts', 'src/world/bodies/big/index.ts']);
     expect(M.tree).toMatch(/^[0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
     expect(M.stepHz).toBe(HZ);
     expect(existsSync(resolve(M.ride))).toBe(true);
