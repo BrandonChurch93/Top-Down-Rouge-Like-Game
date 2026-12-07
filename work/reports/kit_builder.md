@@ -5,6 +5,21 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 103: KIT 101 AND 102 AS ONE SHA OVER THE LANDED MAIN 82bb6099 (ROUND T55); THE TREE MOVED BY work/PICKS.md ALONE (written 1:03 AM MT by the clock, Dec 7, 2026); branch `agent/world-kit-over-main-t55`
+
+FIRST: no test of `npm test` holds the base's table; `node pipeline/art/ui_kit.base_table.mjs --check` ran in my list on the merged tree, exit 0: 127 files, 60,791,388 B loaded, whole.
+
+- THE LEAD's landing notice, 12:53 AM MT: main is 82bb60995024b81c7349015be89c2c66b506280a (tree 385a08ac), the old main and one commit (work/PICKS.md written anew) over the tested head 657fe240; "If you hold a piece that waited for this landing, hand it in as ONE sha over this main and say what it changes and what it weighs in picture memory".
+- THE DISK: 3,545 MB free before the fetch, under 4 GB: said to the lead at 12:53 AM MT before it; main fetched by its full sha; 3,545 MB after.
+- THE MERGE 369c2e2c3f186ec6d9057a5362b2801b38de0986: main 82bb6099 merged under e71054d7 (KIT 102), no conflict. THE TREE MOVED BY ONE FILE, work/PICKS.md (the lead's; `git diff --name-only e71054d7 369c2e2c`). Against the measured tree of KIT 101 (80433dcb) it differs by: work/PICKS.md; one line of ASSETS.md (l.776, the lead's YES of 12:28 AM); this report; one proof still; one red's output. No code, no test, no picture of the game, nothing under src/.
+- `node tools/picks.mjs --check` on it, said as it stands (the file is the lead's, never an agent's): "it holds 2896 picks in 623 files, this tree 2897 picks in 623 files; ... 1 in the code and not in the file", pipeline/art/ui_kit.trim.mjs l.97 (the table CUT_TO).
+- MEASURED ALONE on 369c2e2c, nothing beside (12:54:12 to 1:02:33 AM MT): the 20 checks of my list, every one exit 0, and `npx tsc --noEmit` exit 0; `npm run marks` exit 0, "marks: PASS  1100 pictures read of this tree (1086 named by a row of ASSETS.md, 14 with no row) ... 0 faults".
+- NOT RUN on 369c2e2c: my list of tests and the build. KIT 101's figures (81 files passed, 724 tests: 706 passed, 18 expected fail; build exit 0; the 58 further tests: 56 passed, 2 failed) are of 80433dcb, whose code, tests and pictures are byte for byte this tree's. The whole `npm test`, the page check, the played check: not run.
+- WHAT IT CHANGES: four working rows of the treasure show in the register and the pack (not approved; laid by the chest's show by code); KIT 100's tool cure; the stick cap's row of ASSETS.md worded by the report. WHAT IT WEIGHS: 2,886,920 B more in the base (127 files, 60,791,388 B); by the ledger's `--check` on 80433dcb the peak 288.2 MB of 300 and the iPad played 243.3 MB of 290 (the ledger's file not made again, not mine).
+- KNOWN RED, as KIT 101: tests/ui/caps-on-plates (the third helper's part-edges.json, four rows more) and tests/doorways/one-window (367 against 371, the ledger's file); cured on the lead's join by those two, his word of 12:31 AM.
+- The handed sha is a child of 369c2e2c that adds this block alone.
+
+
 ## KIT 102: KIT 101 TAKEN FOR THE ROUND AFTER T55; THE ROW OF THE STICK'S CAP IN ASSETS.md TURNED TO THE REPORT'S QUOTATION; WHAT IS LEFT TO THE CAP (written 12:34 AM MT by the clock, Dec 7, 2026); branch `agent/world-kit-over-t55`, a child of d99b9ae0 (KIT 101, taken); NOT YET HANDED: it waits for the main the lead names
 
 FIRST: no test of `npm test` holds the base's table; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in (last run on 80433dcb at KIT 101, exit 0; this commit moves no picture and no layout).
