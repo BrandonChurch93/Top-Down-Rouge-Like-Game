@@ -4,6 +4,56 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE TOOLS' REASONS BY THE RULES' DOOR rev 1 (toolTold bound; the stage card's id read from the door), Dec 6, 2026, 6:21 PM MT (clock read)
+
+Branch `agent/screens-2-tool-told`, over my newest head f4a0b5a0 (the chest's list on the phone) with the cards
+builder's 9b23475da727ade32d095d81a6659778be87aff6 merged in (his word of 6:15 PM MT: "Build over 9b23475d";
+main d76bc4f5 and his 6e4c5b19 are under it, and my own f2a9f506, the sheet that rests on borders). For the
+round after T54. The lead's row, 1:47 PM MT: "used to run.card.tool_dim_used; noItem to run.card.tool_dim_hold,
+_banish or _skip by the tool; fixed to run.card.tool_dim_reroll; held to the words of _used [...] Bind when
+his sha comes, red first."
+
+WHAT IT HOLDS (my files over the merge: src/ui/binders/hand-detail.ts, tests/ui/binders/hand-detail.test.ts):
+- THE PLATE OVER A TOOL SAYS THE DOOR'S REASON. `handDetail` takes the door of the tools (`toolTold` by default)
+  as it takes the door of a card; `toolPlate` reads the tool's word and says the plan's line of it (`REASON`):
+  ready none, used and held the words of run.card.tool_dim_used, noItem the line of the tool's own name, fixed
+  run.card.tool_dim_reroll. PICK D5 (the reason read off the tool's own dim, the spent charge alone) ENDS.
+- THE STAGE CARD ON A SHEET IS THE ONE WHOSE ID THE DOOR TELLS (`MountTold.id`, new in 9b23475d): the binder
+  works out no id from the element and the stage, and reads ./stable no more. Not asked by name; built on my
+  pick (D24), because the file's own rule is that it works out no rule.
+RED FIRST: 9aa2020b (the tools: 2 failed, 6 passed; tsc 1 fault, the door not taken), cure b7f7b00f;
+99c75122 (the id: 1 failed, 8 passed), cure 1ee51c64ce86176e06cc390390976e72b7be0de4.
+
+MEASURED on 1ee51c64:
+- hand-detail.test.ts 9 passed. The plate holds the mapping for every tool, every one of the door's five words
+  and both ways of the tool's own dim, on 12 files; and through the rules' own door on four hands (as it
+  stands, every charge spent, fallbacks alone, a reserve going out): the door told held, noItem, ready, used.
+  `fixed` is held by the handed-in door alone: no hand of this test makes the rules tell it.
+- tests/ui/binders with tests/tools/git-reads.test.ts: 93 files, 781 passed, 0 failed, 2 skipped, 5 expected fail
+  (git-reads 39 of the passed).
+- tsc 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule). The cards
+  builder's own tests (tests/sim/cards, tests/sim/chests) NOT run by me.
+
+NOT DONE:
+- No still. The fact that calls the plate (ui.handDetail) and the one line of level_up.ts that reads it are in
+  the apps builder's da6fdc9f, not under this head; the plate is held by the test alone.
+- The line 135 and the line 153 of the cards builder's count in hand-detail.test.ts came in by the merge with
+  his word `id`; I did not edit them (they stand at l.153 and l.171 now, my lines over them).
+
+FAULT I SEE, not mine to cure (STATED from src/ui/binders/level_up.ts l.634 to 636; no test of mine holds it):
+the hand dims a tool where its charge is spent and nowhere else. A tool the door tells noItem, fixed or held
+is not dimmed, and Skip is never dimmed; so on a hand of fallbacks alone the four tools stand lit, refuse the
+press, and say their reason on demand only. 037 rule 5: "A tool with no charge left and a tool that cannot act
+keep today's dimmed states".
+
+PICKS:
+- D23 Reroll's noItem takes run.card.tool_dim_reroll (the lead's mapping names no line of Reroll's on a hand of
+  fallbacks alone; the plan gives Reroll one dim line; told.ts: "both words take the same line of the screen").
+- D24 The stage card's id is read from the door (src/sim/cards/told.ts, `MountTold`: "the id its card's text
+  keys hold"); a stage whose id has no words draws no stage card.
+QUESTION (the lead's): who dims a tool that cannot act? My pick: the owner of level_up.ts sets `off` where
+`toolTold` tells any word but ready, in the three lines that read the charges today.
+
 ## THE CHEST'S LIST ON THE PHONE rev 1 (a name takes its lines, the frame as high as its lines, centred in its room), Dec 6, 2026, 6:08 PM MT (clock read)
 
 Branch `agent/screens-2-chest-phone-text`, over the Longbow aslant 45eca938 (itself over the wells efd12d93, taken
