@@ -2,6 +2,20 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 11:49 PM MT: MEASURED: `weapon_anim_scale_rule` on 14 of the 18 weapons (the Iron Snares' cast joins). Code de44471dd30a1a103bb5076ee381d72d5b38dc3d (over 1f9622ee8990786b63a1ea473e4367edca5c37ba). The data set is NOT moved by this piece: 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, as 1f9622ee left it.
+
+1. THE ORDER: the lead, 11:45 PM MT ("YOUR NEXT YES: the Iron Snares cast in the swings pace test").
+
+2. WHAT CHANGED in tests/data/anim-scale-all-weapons.test.ts (17 tests, as before). The Snares were left out because no hit lands on a still foe ahead of the knight: a snare lies behind him (game-plan/BALANCE-weapons.md l.134) and snaps when a foe is on it. The still foe is now laid ON THE SNARE'S OWN PLACE. That place is ASKED OF THE GAME on a bed with no foe (the slot's list `snares`, as the owner's test reads it, tests/sim/weapons/iron_snares.test.ts) and is not measured here; what is measured is the tick of the first hit. The one word typed for it is the name of that list.
+
+3. WHAT IT FOUND, MEASURED 11:46:14 PM MT (17 passed): the Snares are of the wind-up kind. On every row of their check (five ranks and the Evolved row) the first snap comes earlier by exactly the ticks the wind-up lost to the plan's scale, and on the plain tick while the period is no shorter than the end time. Measured now, 14: blight_curse, cinder_hatchets, fireball, frost_horn, greatsword, iron_bulwark, iron_snares, knight_lance, longbow, pyre_nova, rime_glaive, rune_stones, storm_falcons, thunder_bell. Left out, 4: censer, saints_ray, spiked_flail (no period, wind-up and end together), plague_mire (the plan's l.968: the cast cooldown only).
+
+4. NOT RED FIRST: green at its first run. Shown able to fail at 11:46:32 PM MT on a copy with the plan's sentence written wrong (the scale halved): the Snares red with the other 13. A second copy with the place taken out does NOT go red and I say so: the Snares fall back among the left out (13 of 18 measured), which the last test prints and does not forbid. Both copies removed.
+
+5. MEASURED on de44471dd30a1a103bb5076ee381d72d5b38dc3d's own tree (staged whole, committed after with no change), alone, nothing beside it, 11:47:14 to 11:48:34 PM MT: data:check 0 (136ea754); plan-values 0; tsc 0; build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 97 files, 463 passed, 0 failed, 0 skipped. `node --test pipeline/tests/`: 288 of 288, 11:49:13 PM MT. The settings list: 139 of 139 rows stand.
+
+6. NOT MEASURED: where a snare lies (the owner's tests hold it); the end of an attack itself; the rule on the four weapons left out.
+
 ## Dec 6, 2026, 11:39 PM MT: THE HAND-IN OF THE MOVER, one sha: the second T55 trial head merged under the data views. Merge 12178a7f345269e279558040acd38318951c4ff0 (over 19be34ace92b85920e165c8a163ad70761e39997; the second parent trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52, the lead's word of 11:33 PM MT). The data set of this tree: 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7 (the mover's, block below; the merge itself moves no data).
 
 1. THE MERGE. Free disk said to the lead before the fetch (3,718 MB, 11:33 PM MT); the head fetched by its full sha; its tree read 8af647f6e850fb1dcddfdbb18c733967aac6b264, as the lead named it; the first head 9909ab68 is under it. The merge changes six paths on my branch and no other, MEASURED (`git diff --name-only` over the first parent): judged/README.md, judged/la1-10-all-seed-20261203-ipad.json, pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv, tests/sim/cards/outside-rides.list.ts, work/reports/sandbox_prober.md. No file of kit/addenda/ came with it, so no row is owed by the addenda habit. The merge commit carries the trailer. One thing said: the merge would not close with lazy fetching off (it asked for one object of the second head), so it was run again without that guard, nothing running beside it.
