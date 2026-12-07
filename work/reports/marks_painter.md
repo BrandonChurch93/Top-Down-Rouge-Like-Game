@@ -4,6 +4,105 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 95: THE SPENT LOOK OVER THE T55 TRIAL HEAD, ONE SHA; THE THREE STRIPS OF THE GAME ON IT; NO SHELL IS LAID IN A CHAIN (Dec 6, 2026; written 10:42 PM MT, clock read)
+
+The lead's mails of 10:12 PM MT (a dry merge of 7241521b over the cut 83d12456 and the two strips on it; a
+strip of the game of a chain hit on its first mark, "the Giant Gargoyle Hounds Pounce Chain of LA1.2") and of
+10:31 PM MT (the T55 trial head `trial/t55` 9909ab68e4cf39ee658bd6d89d853088275ffc59, tree af3f8ad4: "merge
+this head under it ... run your own list, and mail me ONE sha with: whether the merge touched a file of your
+piece, your measures with their hours, and whether a stored ride moves").
+
+THE SHAS, on `agent/world-marks-spent-wired` (MARKS 94 was 7241521b, handed; nothing of it is rewritten):
+- 362438001aa600340c3fa31530845c7586d3becd: the sheet's script proves a film with no word too (a dev tool).
+- 5f1fb44c6c945de501b6b6a1c05e8d32b30705ec: THE MERGE of the trial head 9909ab68 (fetched by its full sha,
+  14,332 MB free before). No conflict. THE MERGE TOUCHES NO FILE OF MY PIECE (MEASURED: of the 855 paths
+  that differ from 36243800, none under src/world/marks/, tests/world/marks/, assets-src/marks/, nor my
+  report). The scene builder's lent line of tests/world/marks/rim.test.ts (l.120) stands as he wrote it.
+  My piece over the trial head is 9 paths: paint.ts, numbers.ts, spent.test.ts, spent-lords.test.ts,
+  line-join.test.ts, dev/spent-game-sheet.py, two proofs, this report.
+- ec6781bb01dfe6fcda83236c633133d251e5e111: three proofs alone, no code.
+- the sha of this report on top: this file alone.
+
+MEASURED (each alone on this machine, niced, nothing beside it; the whole npm test NOT RUN, by the rule):
+- the marks' list on ec6781bb, 10:39 to 10:41 PM MT: 175 files; 3,026 passed / 1 failed / 0 skipped. THE RED
+  IS THE TRIAL HEAD'S OWN: `tests/sim/cards/outside-rides.test.ts` > "the walk against the one list" > "a file
+  of the walk that makes a sim outside the players' way, or sets a state by hand, is listed":
+  `assets-src/rider/death-white.mjs` (commit 30302ca54, O1801) has no row in
+  tests/sim/cards/outside-rides.list.ts (the list is SIGNS A's). MEASURED on 9909ab68 alone, detached, 10:35
+  PM MT: that file 1 failed / 46 passed. The same red stood on the cut 83d12456 (10:16 PM MT, alone: 1 / 46).
+  The same list on the merge 5f1fb44c, 10:33 to 10:35 PM MT: the same counts, the same red.
+- tsc on 5f1fb44c, 10:36 PM MT: exit 0. The build on 5f1fb44c, 10:36 PM MT: exit 0.
+- THE DRY MERGE over the cut (local, `scratch/spent-t55-dry`, never pushed, no hand-in): list 10:13 to 10:16
+  PM MT 3,026 / 1 / 0 (the same red), tsc 0, build 0.
+- Free space: 14,101 MB at 10:41 PM MT.
+
+WHETHER A STORED RIDE MOVES: NO, STATED by the diff (no file of src/sim, src/data, src/core, src/scenes; a
+painter's two files, tests, a dev tool, proofs). No stored ride was made anew and none was run beyond the
+list above.
+
+THE STRIPS OF THE GAME ON THE MERGED TREE (5f1fb44c; NOT HELD: the game's own camera and shake), each made by
+`src/world/marks/dev/spent-game-sheet.py`, which PROVES before it writes:
+- V1 Gate Sweep through a hit (LA1.10, window wide): 6 stills, neighbours differ by 146,968 to 147,847 px;
+  the first spent step is strike-08 and the health falls on it (100 to 72.568); no step before says spent,
+  every mark from it on says spent. MEASURED.
+- F1 Boreal Sweep through a hit (LA5.10): 11 stills, neighbours differ by 31,658 to 196,666 px; the first
+  spent step is strike-15 and the health falls on it (100 to 60.335). MEASURED.
+- The tiles of both are px for px those of the dry merge over the cut (0 px differ below the notes: MEASURED
+  by a diff of the two sheets). Against MARKS 94's sheets (the scratch join with LORD 65): F1's tiles the
+  same; V1's differ by 178 to 345 px a tile, the glint of two gems and lone px, the mark the same (LOOKED at
+  100%).
+- LOOKED AT: V1's sheet whole at 100% in two halves; F1's whole at 42% and its first two tiles at 100%; the
+  chain's whole at 85% and its middle row at 100%.
+- What a fresh eye would fault (kit/FAULTS.md): F1, empty or unfinished area: from the hit on nothing shows
+  where the beam turns, two lines round bare ground for 30 steps (the shell as ruled; the lord and the
+  ground of LA5 are stand-ins). V1: the blade's white arc crosses the shell's line at strike-12 and -16
+  (one thing over another, no fault of the mark). The chain: three lanes laid over one another read as one
+  slab (one thing reads as another), and at c-035 two lanes that nearly coincide show a doubled lower edge
+  (visible seam or edge); the giant's body passes through the rider (parts pass through each other; not the
+  marks').
+
+THE CHAIN: NO SHELL IS LAID IN A CHAIN OF THE GAME TODAY. The asked picture (the shells of the later lanes
+beside a chain that hits nobody) cannot be made of the game:
+- STATED (a scratch probe of mine, /tmp/g2_hit.mjs, the lords builder's probe with the waiting changed to a
+  giant's `own.attack === 'pounce'`, and a rider that keeps the middle of card G2's When, read by name from
+  src/data/kit-cards.json, then rides into the first lane and stands; in no sha): LA1.2, the first fight,
+  the Pounce Chain told at tick 566, three lanes on the floor at once; the health falls THREE times, 100 to
+  89.7 (c-006), to 79.4 (c-036), to 69.1 (c-066); no lane ever says a word of `seen` (75 steps); the lane
+  that hits leaves the lists on its hit; the later lanes keep their fill and hurt.
+- BY READING (STATED): the word 'hurting' is written by two makers alone, src/sim/boss/lords/cards.ts l.105
+  (the fans that print the swept cone: V1, V5, W2) and src/sim/boss/lords/sovereign.ts l.85 (F1);
+  src/sim/boss/lords/frame.ts l.885: "Today no card lays more than one hazard of this kind". A giant's lunge
+  (src/sim/boss/index.ts l.1703) says no word and carries no group: card G2 is "Hit each". The rider's rule
+  (src/sim/rider/words.ts l.50 to l.53) spends a hazard with no word by its phase, so it leaves the lists.
+- SO: the case of my question of MARKS 94 (a tell laid under a spent group wears the shell) is held by my
+  test (tests/world/marks/spent.test.ts, the `warning` clause) and met by NO card of the game today. It
+  stands as a working value for the day a card lays a second seen hazard; there is nothing of it for Brandon
+  to see or refuse in the game now.
+- The sheet says so: `Dusk Knight - marks giant Pounce Chain in the game through three hits no shell NOT HELD
+  - 1180x1403.png`; PROVED by the script's new law (`--hit none --hits c-006,c-036,c-066`): 9 stills,
+  neighbours differ by 27,570 to 136,355 px; no mark of the whole film says a word of being seen; the health
+  falls on c-006, c-036, c-066 and on no other step. The script's two refusals of the new law were tried by
+  hand (a hit not among the steps; a film whose marks say the word): each refused, no sheet. No test holds
+  the script.
+- NOT RUN: a chain that hits nobody (the rider riding off each lane's side; the probe can, `miss`): with no
+  shell there is nothing to set beside it.
+
+PROOFS (assets-src/marks/proof/, each under 3 MB):
+- `Dusk Knight - marks spent look in the game V1 through a hit on the T55 trial head NOT HELD - 1240x952.png` (1,865,723 B)
+- `Dusk Knight - marks spent look in the game F1 through a hit on the T55 trial head NOT HELD - 3010x2126.png` (439,545 B)
+- `Dusk Knight - marks giant Pounce Chain in the game through three hits no shell NOT HELD - 1180x1403.png` (2,348,014 B)
+
+PICKS: none new. Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 5,352 working minutes at 10:42 PM MT.
+
+NOT DONE (carried, no order): the edge lines over weapon effects (waits for the contract's word); a strip on
+the upright phone; strips of a ring, a lane and a bolt of the game through a hit (no maker of theirs says
+the word today, see above); the seam of a listless spent bolt (waits for BOLT_ONE); the read of the rim px
+(proof and test); and the rows of MARKS 94's list.
+
+QUESTION: F1 after its hit shows two lines and no beam for 30 steps. My pick: leave it, as ruled (the shell,
+nothing inside); a spent beam's own line inside the shell only on the lead's word after his look of F1.
+
+
 ## MARKS 94: THE SPENT LOOK WIRED: THE ROW HAZARD READS THE WORD AND LAYS THE SHELL; THE STRIP OF THE GAME THROUGH A HIT (Dec 6, 2026; written 10:11 PM MT, clock read)
 
 The lead's order of 9:50 PM MT: "THE SPENT LOOK WIRED ... the marks read the word and paint the shell, red
