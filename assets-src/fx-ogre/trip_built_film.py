@@ -14,15 +14,18 @@ that one picture)):
   node src/world/effects/dev/trip-built-film.mjs --window wide --box 560,360 --at 769,720
   node src/world/effects/dev/trip-built-film.mjs --window phoneUpright --box 420,480 --at 440,1296
     (the two at once, never beside a tsc or a packer; each of the 58 ticks is a ride)
-  DK_MAIN=<the landed main under the tree> DK_HEAD=<the build's sha> python3 -u assets-src/fx-ogre/trip_built_film.py     (DK_PROVE_ONLY=1: no film, no strip)
+  DK_MAIN=<the landed main under the tree> DK_HEAD=<the build's sha> DK_SCRATCH=<the scratch's sha> DK_GAME=<the sha of the game as it is> python3 -u assets-src/fx-ogre/trip_built_film.py     (DK_PROVE_ONLY=1: no film, no strip)
 
 WHAT THE SCRIPT PROVES before it makes the film, ON THE DRAWN PICTURES ALONE, for each window (it stops where one fails):
   THE CUT        the first tick's cut is the whole window's own px in that box, pixel for pixel
   ONE RIDE       the pictures are one tick after another; on every tick the scene lists no puff, T and BUILT ARE the twin, pixel for pixel; and outside
                  FAR radii of his about his ground point every picture IS its twin on every tick
   THE SAME RIDE  the steps fall on the ticks they fell on in the film of the offer, and his ground point stands where it stood there on every tick
-  T IS THE GAME  on every tick what T changes against the twin is what the game as it is changed in the film of the offer (proof/
-                 trip-film-measures.json, rows, T): the same count of px, the same box, the same mean change
+  T IS THE GAME  the painter that draws T (src/world/effects/dev/ogre-t.ts of the scratch DK_SCRATCH) is the game's painter's file of DK_GAME (the sha taken
+                 for round T57) letter for letter but for its three import paths (read from git, not from the tree); and T changes the picture on the
+                 same ticks the game as it is did in the film of the offer. SAID beside it: on how many of those ticks T's change is that film's to the
+                 px (count, box, mean); it is not on every tick of the phone, where the tree under this film holds the wing's light by the listing's t
+                 (ab036377), which the tree of that film did not
   HE IS IN IT    on every tick the Ogre's ground point lies inside the film's pane, MARGIN px from its sides, and no px that differs lies outside the pane
   THEY DIFFER    on every tick a listed puff is younger than WHOLE of its life, BUILT is not the twin and BUILT is not T
   THE NEAR SIDE  on every such tick the middle of the change BUILT makes against the twin (every px that differs, weighted by its change) lies DOWN the
@@ -54,6 +57,8 @@ MAIL = WORK / 'mail'
 STILLS = Path(os.environ.get('DK_STILLS', str(WORK / 'tripbuilt')))
 MAIN = os.environ.get('DK_MAIN', '')
 HEAD = os.environ.get('DK_HEAD', '')
+SCRATCH = os.environ.get('DK_SCRATCH', '')
+GAME = os.environ.get('DK_GAME', '')
 LINE = ('Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a '
         'store or given a copyright line before Brandon\'s word in writing.')
 WINDOWS = [('wide', 'computer'), ('phoneUpright', 'upright phone')]
@@ -98,12 +103,21 @@ def change(a, b):
 
 
 def main():
-    if not MAIN or not HEAD:
-        die('DK_MAIN and DK_HEAD are wanted')
+    if not MAIN or not HEAD or not SCRATCH or not GAME:
+        die('DK_MAIN, DK_HEAD, DK_SCRATCH and DK_GAME are wanted')
+    # T IS THE GAME: the dev copy against the game's file, both read from git
+    show = lambda ref, path: subprocess.run(['git', '-C', str(ROOT), 'show', f'{ref}:{path}'], capture_output=True, text=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout
+    game_file, copy_file = show(GAME, 'src/world/effects/ogre.ts'), show(SCRATCH, 'src/world/effects/dev/ogre-t.ts')
+    moved = game_file.replace("'../../contracts/world'", "'../../../contracts/world'").replace("'./steel'", "'../steel'")
+    unlike = [i for i, (x, y) in enumerate(zip(game_file.split('\n'), copy_file.split('\n'))) if x != y]
+    if moved != copy_file or len(unlike) != 3 or len(game_file.split('\n')) != len(copy_file.split('\n')):
+        die(f'the painter of T is not the game\'s file of {GAME[:8]} but for its three import paths ({len(unlike)} lines unlike)')
+    if 'dev/ogre-t' not in show(SCRATCH, 'src/world/effects/index.ts') or 'dev/ogre-t' in show(HEAD, 'src/world/effects/index.ts') or show(SCRATCH, 'src/world/effects/ogre.ts') != show(HEAD, 'src/world/effects/ogre.ts'):
+        die('the scratch does not draw BUILT by the build\'s own painter, or the build names the dev copy')
     settings = json.loads((ROOT / 'src/data/settings.json').read_text())
     offer = json.loads((HERE / 'proof' / 'trip-film-measures.json').read_text())
     OFFER_TOP = max(w['summary']['N_highest_px_above_his_ground_point_radii_worst'] for w in offer['windows'].values())
-    measures = {'main': MAIN, 'head': HEAD, 'the_measure_of_the_offer_highest_px_above_his_ground_point_radii': OFFER_TOP, 'picks': {'margin_px': MARGIN, 'far_radii': FAR, 'whole_share_of_the_life': WHOLE, 'ticks_after_a_step_shown': list(AT)}, 'windows': {}}
+    measures = {'main': MAIN, 'head': HEAD, 'scratch_of_the_stills': SCRATCH, 'the_game_as_it_is': GAME, 'T_is_painted_by_the_games_file_but_for_import_lines': len(unlike), 'the_measure_of_the_offer_highest_px_above_his_ground_point_radii': OFFER_TOP, 'picks': {'margin_px': MARGIN, 'far_radii': FAR, 'whole_share_of_the_life': WHOLE, 'ticks_after_a_step_shown': list(AT)}, 'windows': {}}
     films = {}
     for window, said in WINDOWS:
         D = STILLS / window
@@ -134,6 +148,7 @@ def main():
              'ticks': [first, ticks[-1]['tick']], 'steps_fall_on_ticks': steps, 'ticks_between_the_steps': [steps[i + 1] - steps[i] for i in range(len(steps) - 1)],
              'the_rider_taken_over_at_tick': facts['his']['takenAt'], 'px_per_L': ticks[0]['pxPerL'], 'cut_equals_the_whole_window': True, 'rows': []}
         seen_last = {}
+        same_t = t_rows = t_px_apart = 0
         for i, t in enumerate(ticks):
             r_px = t['ogreR'] * t['pxPerL']
             gx, gy = t['ogreX'] - box[0], t['ogreY'] - box[1]
@@ -167,9 +182,13 @@ def main():
                              'middle_from_his_ground_point_px': [round(c['mx'] - gx, 1), round(c['my'] - gy, 1)],
                              'middle_from_his_ground_point_radii': [round((c['mx'] - gx) / r_px, 2), round((c['my'] - gy) / r_px, 2)],
                              'highest_px_above_his_ground_point_radii': round((gy - c['box'][1]) / r_px, 2)}
-            # T IS THE GAME
-            if ('T' in row) != ('T' in old) or ('T' in row and any(row['T'][k] != old['T'][k] for k in ('differing_px', 'box_in_the_cut', 'mean_change_of_765'))):
-                die(f'{window} tick {t["tick"]}: T is not the game as it is of the film of the offer: {row.get("T")} against {old.get("T")}')
+            # T beside the film of the offer: said, not held (the tree under this film holds the wing's light by the listing's t, ab036377, which that one did not)
+            if ('T' in row) != ('T' in old):
+                die(f'{window} tick {t["tick"]}: T changes the picture on a tick the game as it is did not in the film of the offer, or the other way')
+            if 'T' in row:
+                same_t += all(row['T'][k] == old['T'][k] for k in ('differing_px', 'box_in_the_cut', 'mean_change_of_765'))
+                t_rows += 1
+                t_px_apart = max(t_px_apart, abs(row['T']['differing_px'] - old['T']['differing_px']))
             # THE TOP
             if 'BUILT' in row and row['BUILT']['highest_px_above_his_ground_point_radii'] > OFFER_TOP:
                 die(f'{window} tick {t["tick"]}: the highest px of BUILT lies {row["BUILT"]["highest_px_above_his_ground_point_radii"]} radii above his ground point, over the offer\'s {OFFER_TOP}')
@@ -231,7 +250,8 @@ def main():
             'BUILT_middle_from_his_ground_point_radii_most': round(max(float(np.hypot(*row['BUILT']['middle_from_his_ground_point_radii'])) for row in rowsN), 2),
             'the_offer_middle_from_his_ground_point_radii_most': round(max(float(np.hypot(*r['N']['middle_from_his_ground_point_radii'])) for r in was['rows'] if 'N' in r), 2),
             'BUILT_mean_change_of_765_most': max(row['BUILT']['mean_change_of_765'] for row in rowsN), 'T_mean_change_of_765_most': max(row['T']['mean_change_of_765'] for row in rowsT) if rowsT else None,
-            'T_is_the_game_as_it_is_of_the_film_of_the_offer_on_ticks': len(m['rows']),
+            'T_changes_what_the_game_as_it_is_changed_in_the_film_of_the_offer_same_count_box_and_mean_on_ticks_of': [same_t, t_rows],
+            'T_px_that_differ_apart_from_that_film_most': t_px_apart,
         }
         measures['windows'][window] = m
         films[window] = (T, N, ticks, steps, pane, box, by_tick)
