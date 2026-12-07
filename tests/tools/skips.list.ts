@@ -27,6 +27,10 @@
 // owed anew after the rides of the join are recorded), 1 under a new title (the runIf of
 // tests/scenes/level/ring-spot, whose ring is now held on the shown spot of the boss).
 //
+// LIFTED (Dec 7, 2026, the bodies builder, by the lead's order of 4:18 AM MT): the two fails of
+// tests/world/bodies/boss-flash and ice-phial are gone: their records are made anew over the rides of the join
+// 86ef8dca, and their rows are out of this list.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -133,9 +137,7 @@ export const KEPT = [
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'holds every frame of the committed sheet, and the sheet reaches it', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'is the frames\\\' reach with the code\\\'s stretch and lean, key by key, and no pose of the painter draws above it', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'answers by look and form, read at the asking, and grows with a body the rules made larger', owner: 'bodies_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/world/bodies/boss-flash.test.ts', how: 'it.fails', name: 'OWED ANEW AFTER THE JOIN\\\'S STORED RIDE: the measure is of the look before the wiring of addendum 047: the bodies\\\' plan and the great bodies\\\' door have changed since', owner: 'bodies_builder', lifts: 'the stored rides recorded anew over the join of round T56 (the capture builder); then boss-flash.json is measured anew by its owner and this row goes (his mail of Dec 7, 2026, 2:10 AM MT)' },
   { file: 'tests/world/bodies/crest-stays.test.ts', how: 'it.skipIf', name: 'names a place for the leg in each key where a foreleg passes under the jaw (O421)', owner: 'bodies_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/world/bodies/ice-phial.test.ts', how: 'it.fails', name: 'OWED ANEW AFTER THE JOIN\\\'S STORED RIDES: the measure is of the painter before the wiring of addendum 047: src/world/bodies/regular.ts has changed since', owner: 'bodies_builder', lifts: 'the stored rides recorded anew over the join of round T56 (the capture builder); then phial-measures.json is measured anew by its owner and this row goes (his mail of Dec 7, 2026, 2:10 AM MT)' },
   { file: 'tests/world/bodies/keys.test.ts', how: 'it.skipIf', name: 'holds, as an elite, the head of every key as a layer of its own, cut by code from that key (ENEMIES-animation.md l.32)', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/keys.test.ts', how: 'it.skipIf', name: 'holds, as an elite, its regular\\\'s keys and the tool\\\'s files byte for byte, but for the clips of its own', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/keys.test.ts', how: 'it.skipIf', name: 'THE ELITE OGRE-KNIGHT RISES FROM HIS BLOW IN THE ORDER 2, 1, 3 of his regular\\\'s recovery (ruling E): the head only rises', owner: 'bodies_builder', lifts: 'UNKNOWN' },

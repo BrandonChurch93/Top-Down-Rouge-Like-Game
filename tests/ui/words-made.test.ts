@@ -20,6 +20,7 @@ import { COMMITTED } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 import showcase from '../../config/showcase.json';
 import { WINDOW_NAMES, composed, makeCore } from '../app/helpers';
+import { ridePatience } from './fit/patience';
 
 /** The window measured: the iPad's, whose played line the order's aim is said of; `DK_WORDS_WINDOWS=all` rides the four (a ride a window is a minute or two of one core). */
 const MEASURED = 'ipad';
@@ -29,6 +30,15 @@ const STORED = resolve(process.cwd(), process.env.DK_WORDS_RIDES ?? 'replays');
 const RIDES = readdirSync(STORED).filter((name) => name.endsWith('.json')).sort();
 /** The lead's own line of the measure: "how often more than four are made in one frame". */
 const FEW = 4;
+/** The ms of a second, for the line that says how long a ride took. */
+const MS_A_SECOND = 1000;
+/**
+ * THE TIME LIMIT OF A RIDE'S CASE IS SIZED BY THE RIDE (the lead's order of Dec 7, 2026, 4:50 AM MT: "the case of
+ * words-made.test.ts that plays a ride gets the same limit sized by the steps of its file as ride-list";
+ * tests/ui/fit/patience.ts `ridePatience`). The steps are the file's own word `steps`, read where the cases are
+ * declared: the files are small. The line added by G3 (the screens' third helper) by the lead's word.
+ */
+const rideMs = (file: string): number => ridePatience((JSON.parse(readFileSync(resolve(STORED, file), 'utf8')) as { steps: number }).steps);
 
 describe('the word textures made in a picture of a stored ride (a measure)', () => {
   type Pixi = typeof import('pixi.js');
@@ -99,7 +109,9 @@ describe('the word textures made in a picture of a stored ride (a measure)', () 
   for (const window of WINDOWS) {
     for (const file of RIDES) {
       it(`${file} in the window ${window}: the words new on the stage, a picture`, () => {
+        const began = Date.now();
         const c = ridden(file, window);
+        console.log(`words-made: ${file}, ${window}: played in ${((Date.now() - began) / MS_A_SECOND).toFixed(1)} s, ${((Date.now() - began) / c.steps).toFixed(2)} ms a step; its limit ${rideMs(file)} ms`);
         const screens = [...c.byScreen].sort((a, b) => b[1] - a[1]).map(([place, n]) => `${place} ${n}`).join(', ');
         console.log(`words-made: ${file}, ${window}: data ${c.fileData}, ${c.pictures} pictures of the file's ${c.steps} steps (a step a picture); ${c.made} word textures made in all; the most in one picture ${c.most} (${c.mostAt}); pictures that made more than ${FEW}: ${c.overFew}${screens === '' ? '' : ` (${screens})`}; the most words on the stage at once ${c.onStageMost}`);
         // The ride is of this tree's data, and was played whole.
@@ -108,7 +120,7 @@ describe('the word textures made in a picture of a stored ride (a measure)', () 
         expect(c.pictures).toBeGreaterThan(0);
         expect(c.made).toBeGreaterThan(0);
         expect(c.most).toBeLessThanOrEqual(c.onStageMost);
-      });
+      }, rideMs(file));
     }
   }
 });
