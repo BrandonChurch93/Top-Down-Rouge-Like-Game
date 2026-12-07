@@ -45,9 +45,12 @@
 //   the safety after a reward (game-plan/BALANCE.md l.1059: "`overlay_safety_s` | 0.4 | After a hand or a
 //     chest closes and play starts again, the knight cannot be hurt this long"): after each step that closes
 //     a hand or a chest and lets play go on, the first hit that lands on him (the event `riderHit`) lands
-//     no fewer ticks of the world later than the setting; and the nearest such hit of the ride lands
-//     exactly the setting later, so that a safety made longer is seen as one made shorter is. A knight who
-//     stands in a crowd is hit on the first tick he can be.
+//     no fewer ticks of the world later than the setting; and the tick before which the game lets no hit
+//     land (the contract's `safetyUntil`, src/sim/contract/types.ts: "No hit of any kind lands before this
+//     tick") stands, after each such close, the setting past the close and no further, or where a safety
+//     that ran already ends later, where it stood: so a safety made longer is seen as one made shorter is,
+//     on every close and not by the luck of a hit that lands on the first tick it can (on Dec 7, 2026 three
+//     of fourteen did; that count is printed, not asked).
 //
 // THE BED: the game's own first start (`firstRideStart`), kept alive (CONTRACT 3, RunStart.keptAlive: a test
 // rider's start: this knight would have fallen many times over, and the beats are what is asked, not his
@@ -143,7 +146,8 @@ describe('the first level comes to its end where the data says, in play', () => 
     gems: GemStep[];
     /** For each close of a hand or a chest that let play go on and was followed by a hit: the world's ticks from the close to the first hit after it. */
     hitAfterClose: number[];
-    closes: number;
+    /** Each such close: its tick, and the tick before which no hit lands as it stood before the closing step and after it. */
+    closes: { tick: number; safeBefore: number; safeAfter: number }[];
   }
   let kept: Ride | null = null;
   function ride(): Ride {
@@ -171,13 +175,14 @@ describe('the first level comes to its end where the data says, in play', () => 
     const gems: GemStep[] = [];
     const onGround = (): number => state.field.gems.reduce((sum, g) => sum + g.xp, 0);
     const hitAfterClose: number[] = [];
-    let closes = 0;
+    const closes: Ride['closes'] = [];
     let closedAt = -1;
     for (let steps = 0; state.run.end === null && steps < cap; steps += 1) {
       const lay = onGround();
       const stood = new Map<number, Body>(state.enemies.map((e) => [e.id, { form: e.form, hpClass: e.hpClass }]));
       const open = state.run.overlay !== null;
       const tickBefore = state.clock.tick;
+      const safeBefore = state.rider.safetyUntil;
       const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: 0, y: 0 }]);
       let gave = false;
       for (const e of report.events) {
@@ -197,7 +202,7 @@ describe('the first level comes to its end where the data says, in play', () => 
       // An overlay stood before the step and none after it, and play goes on: the step closed a reward. It
       // closed on the tick that stood before the step (no tick of the world runs under an overlay), and the
       // same step may move the world one tick on: the safety is counted from the tick of the close.
-      if (open && state.run.overlay === null && state.run.phase === LIVE) { closedAt = tickBefore; closes += 1; }
+      if (open && state.run.overlay === null && state.run.phase === LIVE) { closedAt = tickBefore; closes.push({ tick: tickBefore, safeBefore, safeAfter: state.rider.safetyUntil }); }
       if (gave) xp.push({ tick: state.clock.tick, told, level: state.xp.level, current: state.xp.current });
       const step: GemStep = { tick: state.clock.tick, moved: onGround() - lay, killed: [], uncredited: [], unknown: 0, cleared: false, left: [], settling: state.run.phase !== LIVE };
       for (const e of report.events) {
@@ -554,14 +559,22 @@ describe('the first level comes to its end where the data says, in play', () => 
     console.log(`first level whole, seed ${SEED}: the gems: ${exact} steps of live play asked to the setting (${[...names].map(([name, n]) => `\`${name}\` ${n}`).join(', ')}); ${clearings} clearings of the field laid ${laidByClearings.toFixed(1)} in all; ${settlingSteps} steps of the settling, ${settled.toFixed(6)} made or lost in them; ${notAsked} steps not asked for a kind the test does not name`);
   }, RUNS_THE_LOOP_MS);
 
-  it('lets no hit land on him sooner after a hand or a chest closes than overlay_safety_s, and the nearest lands just then', () => {
+  it('lets no hit land on him sooner after a hand or a chest closes than overlay_safety_s, and holds him safe no longer than it', () => {
     const { hitAfterClose, closes } = ride();
     const safety = ticksOf(settingNumber('overlay_safety_s'));
-    expect(closes).toBeGreaterThan(0);
+    expect(closes.length).toBeGreaterThan(0);
+    // In play: the first hit after a close.
     expect(hitAfterClose.length).toBeGreaterThan(0);
     for (const [i, ticks] of hitAfterClose.entries()) expect(ticks, `the ${i + 1}. close that a hit followed`).toBeGreaterThanOrEqual(safety);
+    // By the game's own word: the setting past the close, or where a safety that ran already ends later.
+    let own = 0;
+    for (const c of closes) {
+      expect(c.safeAfter, `the close on tick ${c.tick}`).toBe(Math.max(c.safeBefore, c.tick + safety));
+      if (c.safeBefore < c.tick + safety) own += 1;
+    }
+    // Of use: at one close at the least the reward's own safety is the one that holds him.
+    expect(own).toBeGreaterThan(0);
     const nearest = Math.min(...hitAfterClose);
-    console.log(`first level whole, seed ${SEED}: overlay_safety_s ${settingNumber('overlay_safety_s')} (${safety} ticks): ${closes} closes of a hand or a chest, ${hitAfterClose.length} followed by a hit before the next; the nearest hit ${nearest} ticks after its close, ${hitAfterClose.filter((t) => t === nearest).length} of them so near`);
-    expect(nearest).toBe(safety);
+    console.log(`first level whole, seed ${SEED}: overlay_safety_s ${settingNumber('overlay_safety_s')} (${safety} ticks): ${closes.length} closes of a hand or a chest, at ${own} of them the reward's own safety holds him; ${hitAfterClose.length} followed by a hit before the next; the nearest hit ${nearest} ticks after its close, ${hitAfterClose.filter((t) => t === safety).length} on the first tick it could`);
   }, RUNS_THE_LOOP_MS);
 });
