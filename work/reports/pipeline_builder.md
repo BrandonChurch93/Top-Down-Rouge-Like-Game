@@ -2,6 +2,28 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 2:27 PM MT: the pipeline's piece of the round of the tougher foes: the landed main d84a114e (round T57) merged under agent/data-views
+
+**The landing.** The lead's mail of 2:13 PM: T57 is origin main d84a114ef638213131950148c2f37b699f84ab89 (tree 2e0fbcbe, read back here: the same). The df line went to him before the fetch (2:13 PM, 3,021 MB free, under 4 GB). Fetched by its full sha, nothing beside it. Merged under f95aee1b in the merge commit da85271ff5fe28543a97e9e09236b69f63ba7a5f (no conflict; never rebased, never forced; the trailer is on it). Disk after the merge and the measures: 2732M free, UNDER the 3 GB I keep: said in the mail.
+
+**What this piece holds over main d84a114e** (MEASURED by git diff --name-only d84a114e HEAD): 4 files of src/data and 2 where-files (pipeline/attacks.where.tsv, pipeline/views.where.tsv): the tougher tier's two numbers of 3e9f8709, TAKEN 10:50 AM; 21 files of tests/data; this report; and, new in this sha, five rows of two hand-reading lists set right (below). No file of src/ outside src/data, nothing of work/PICKS.md, no ride.
+
+**src/data/MANIFEST.json:** MOVED over main (by a3434cc0 and 3e9f8709, as handed in and taken); NOT moved by this merge nor since 3e9f8709. DATA SET HASH facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b (main's: 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7).
+
+**kit/addenda:** 49 files on main d84a114e, the same 49 by their shas as on the base 236d9b5b (MEASURED by the API's listing of both): no new addendum, no row to write.
+
+**Stored rides that move, all 17 on the merged tree, each names the old data set 136ea754 and is refused on this one** (MEASURED: the field dataHash of each file read; round T57 recorded all 17 anew, on the old set): replays/ la1-1-none-seed-0, la1-1-death, la1-1-death-revive, la1-1-all-seed-0, la1-5-all-seed-0, la7-5-all-seed-0; judged/ la1-1-none-seed-20261202-{ipad, phone-sideways, phone-upright, wide}, la1-1-none-seed-20261203-{phone-upright, wide}, la1-10-all-seed-20261203-ipad, la1-5-none-seed-20261202-{ipad, phone-sideways, phone-upright, wide}. I stored none. Texts that name the old set, their owners': replays/README.md, judged/README.md, bots/out/LA1.1.md, work/lead/ledger-dec5-e.txt, and two proofs of the mount, assets-src/mount-destrier/proof/holy-sweep-film.json and holy-game.json (a record of what they were measured on; not judged by me).
+
+**MEASURED ALONE on the merged tree with the five rows (nothing beside it on my machine):**
+- npm run data (2:15 PM): 1,357 settings read; 0 differ from the plan plus the overrides; 0 between two places of the plan; data:check 0 (src/data equals a fresh build, 99 files); plan-values 0.
+- tsc 0; my own list (tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts) 121 files, 840 passed, 0 failed, 0 skipped (2:18:46 to 2:24:02 PM, 312 s); build 0 (2:24:52 PM); pipeline tests 288 of 288, 0 failed, 0 skipped (2:26 to 2:27 PM).
+- The three lists on the merged tree: settings-unread 20 named by no file of the game, 138 hand rows; words-unread 7, 128 rows, all stand; data-unread 9 views and 39 exports (40 before the merge), 22 rows.
+- NOT run: the whole npm test (the lead's rule); the stored rides (refused, above). So the count of tests of other owners that are red on this data set is NOT MEASURED on this tree (38 on 3e9f8709, said then).
+
+**Five rows set right, the line column and a dated note alone (the words stand; the lines moved with round T57):** pipeline/settings-unread.read.tsv: `warlord.guards_per_kind` src/sim/boss/warlord.ts l.286 to l.300; `aim_strongest_rule` src/sim/weapons/frame.ts l.619 to l.626; `rider_turn_instant` src/sim/rider/index.ts l.2196 to l.2199; `w_glaive_pierce` src/sim/weapons/rime_glaive.ts l.144 to l.152. pipeline/data-unread.read.tsv: `groundMarkCounts` tests/sim/boss/m9.test.ts l.293 to l.301. After: 138 of 138 and 22 of 22 stand. The tests' lines those notes name were read again and stand (part_aim.test.ts l.90, l.161; rime_glaive.test.ts l.114; rider/dir.test.ts l.88).
+
+**The held asks this sha carries, tests only, none red first unless its own block below says so:** 742ca0d5 (the knight's health), d1a9abc2 (his ranks), 288e83ea (the Revive), d265ee9a (the Flail's ball, the Lance's couch), 659b1e31 (the stick's curve), 58b7f014 (boss health), d05f8fc9 (Gold gain), c088aed3 (the settlement at every level), 7f95d8e9 (the Bell's live time, the Ray's width, the bodies' radii), cef6c0e9 (the Splitter's children, the Greatsword's cuts at speed). tests/data/fireball-quiver-in-play.test.ts is as it was: the weapons helper's turn of it (9de36d5e, my YES of 12:19 PM) is not on this main and not in this sha.
+
 ## Dec 7, 2026, 1:38 PM MT: HELD, not handed in: two asks in play, no new ride (cef6c0e9bd8a3a656a97d438a26f1e9c1156a260)
 
 Over 554151b1 on agent/data-views (main c1274b26, unchanged by ls-remote). Tests only: no file of src/, no setting, no stored ride moved. DATA SET HASH facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b, src/data/MANIFEST.json NOT moved.
