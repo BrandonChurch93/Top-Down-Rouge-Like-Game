@@ -4,6 +4,79 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 98: A RING CUT BY A HOLE, ITS FAR RIM BESIDE THE UNCUT RING'S, ON THE UPRIGHT PHONE: TWO SHEETS, HELD, AND THE SCRIPT THAT PROVES AND READS THEM (Dec 6, 2026; written 11:06 PM MT, clock read)
+
+My own row (MARKS 96's list: "a still of a cut ring's far rim beside the uncut one's"), said YES by the lead
+at 10:59 PM MT. Branch `agent/world-marks-upright-strip`, over MARKS 97's 2a48f9e8 (not rewritten); it rides
+in no round. NO CODE OF THE GAME: a dev script (python), two pictures, this report.
+
+HOW (MEASURED, each alone, niced, SwiftShader; the GPU stays UNKNOWN):
+- 11:00 PM MT: dev/pack-still.mjs --lands LA5 --windows phoneUpright, once with --lay holed and once with
+  --lay bar, each into a folder of its own. Of each the stills with no body: the ring in its tell, the ring
+  live, the bare floor. The same ring at the same place of the same page (pack-places.ts, packRing): the
+  two bare floors are one picture (0 px differ).
+- HELD: the page stands still, a state set by hand. A STAND-IN: no card lays a holed ring today (the plan's
+  one holed mark is a boss's ring with a gap, LA7-gloaming-glade.md l.53). The page's own zoom, 128.59 px a
+  length (the game's upright phone: 96.44, read from the lords builder's probe in MARKS 97).
+- the tree: MARKS 97's (game code 5f1fb44c); the scene's sectors as they are today.
+
+THE SCRIPT, src/world/marks/dev/rim-ring-sheet.py (new): proves the three stills differ, each from each,
+before it writes (differ.py, refuse_equal); reads everything else back from the DRAWN pictures, no number of
+the game typed: the ring's middle and radius from the uncut ring's dark outer line, the line's middle ray by
+ray in both (3,600 rays, the hole's rays and 4 degrees either side left out), the wave that comes again,
+and how far inside the uncut ring's line the cut one's lies. It refuses a sheet whose head would be cut and
+a sheet of 3,000,000 B or more.
+
+THE SHEETS (1230x1010 each): the half of the ring away from the hole, uncut and cut, at 100 percent; under
+them the 150x56 px of the rim where the two lie farthest apart, each px four across; under that the px of
+the upper pictures that differ, white on black.
+1. the ring live: PROVED (MEASURED): whole and cut 16,610 px differ, whole and floor 202,097, cut and floor
+   187,997; in the far half, where no hole is near, 609 px differ.
+2. the ring in its tell: PROVED (MEASURED): the three differ; in the far half 1,258 px differ (the tell's
+   front is a round line too, and it moves as well).
+
+THE READ (STATED, a builder's probe; the same figures for the tell and the live ring):
+- the ring as drawn: its dark outer line at r 257.87 px; the hole about 90.0 degrees (down), 27.6 degrees
+  of rays; 3,244 of 3,600 rays read.
+- uncut: the strongest wave every 3.75 degrees, 0.05 px high (chords of 3.75 degrees sag 0.14 px here).
+- cut: the strongest wave every 7.05 degrees, 0.17 px high (chords of 7.05 degrees sag 0.49 px here).
+- the cut ring's line lies inside the uncut one's by 0.219 px on the mean, -0.48 to +1.00 px ray by ray,
+  the most at 175.8 degrees (the page's left).
+- so the read agrees with the red test's third clause (rim-fine.test.ts): the uncut ring is the finer
+  polygon, the cut one the coarser at another phase. At this ring's size the fault is under a px on the mean.
+
+LOOKED AT: both sheets whole at 100 percent.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds):
+- flicker or pop: the plain one. The far rim, where no hole is near, MOVES in the step a hole first meets
+  the ring: 609 px of the far half change (1,258 in a tell), by a px at the most. On one still nobody sees
+  it; in play it is a shimmer of the whole rim in one step. A film would show it; none was made (no leave).
+- visible seam or edge: in the cut ring's upper left arc the straight pieces can be made out at 100 percent
+  with the uncut ring beside it; alone, at this size (258 px), I would not fault it. A ring as big as F1's
+  fan would show it as F1's rim does (MARKS 97).
+- nothing else: the fill, the two lines and the inner rim read the same in both.
+
+THE CURE is the same one line of the scene (shapes.ts l.173, a LOW row of the scene builder, ruled 10:54 PM
+MT): with the sectors as fine as the ring the cut ring's far rim is the uncut ring's polygon but for its
+phase. WHETHER THE PHASE ALONE STILL MOVES THE RIM BY A PART OF A PX: UNKNOWN until his line stands; this
+script reads it then, and I say it in the green ONE sha.
+
+MEASURED on this tree (11:03 to 11:05 PM MT, alone, niced): my list, 176 files, 3,028 passed / 3 failed /
+0 skipped: tests/sim/cards/outside-rides.test.ts (the trial head's own red, death-white.mjs with no row,
+not mine) and the two red clauses of tests/world/marks/rim-fine.test.ts (red by design, MARKS 96). The same
+count as MARKS 96's. tsc and build: NOT RUN (no TypeScript moved). The whole npm test: NOT RUN.
+Free space: 14 GB (read 11:06 PM MT).
+
+PICKS: none. Takes: 0 made, 0 kept (code; kit/03 l.114). Start 2:32 AM MT Dec 3.
+
+NOT RUN: the wide window; another land; a ring as big as the game's biggest; a film of a hole meeting a
+ring; a real GPU; the ring under bodies (the stills exist, no sheet).
+
+NOT DONE (carried, no order): the rim-px branch's green ONE sha (waits on the scene's line); the second
+T55 head or the landed main under my piece when named; the 10:03 PM row (waits for the contract's word);
+a fan at 755 px; the disk (64 chords); the rows of MARKS 96's list unchanged.
+
+
 ## MARKS 97: THE SPENT LOOK IN THE GAME ON THE UPRIGHT PHONE, V1 AND F1 THROUGH A HIT: THREE SHEETS, NO CODE, NO RUN (Dec 6, 2026; written 10:57 PM MT, clock read)
 
 My own row, named in MARKS 96 and said YES by the lead at 10:54 PM MT. Branch `agent/world-marks-upright-strip`,
