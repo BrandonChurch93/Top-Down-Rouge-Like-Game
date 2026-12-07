@@ -1111,6 +1111,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   let cards = 0;
   /** The controls the app refuses (ComposeOptions.shut): each is drawn and taken as one its binder turned off. */
   const shutEls = new Set<LayoutElement>();
+  /** The plates drawn dead in the place of a live one (`DEAD_PLATE`: a control its binder turned off), each with the part it stood as alive. */
+  const stoodAs = new Map<Item, string>();
   const isOff = (el: LayoutElement): boolean => el.off === true || shutEls.has(el);
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
@@ -1275,6 +1277,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         const line: Line | null = drawnLine === null ? null : { from: here(drawnLine.from), to: here(drawnLine.to), cap: drawnLine.cap, ...(drawnLine.dash !== null ? { dash: drawnLine.dash.map((d) => d * scale) } : {}) };
         items.push({ kind: shape, rect: laidIn, fill: shape === 'ring' || line !== null ? null : fill, stroke: shape === 'ring' || line !== null ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, ...(line !== null ? { line } : {}), alpha: dimmed ? a / 2 : a, ...(turnBy !== null ? { turn: turnBy } : {}), ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
+        if (named !== undefined && part !== named) stoodAs.set(items[items.length - 1]!, named);
       }
       // A stepper's two arrows, each in its end cell (STEPPER_PLATE's note). The icon's own box is told to the
       // painter by its part; the ring is the STAND-IN of an icon the kit has not cut and the painter does not
@@ -1567,6 +1570,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
     dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
     face: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    alive: (item) => {
+      const live = stoodAs.get(item);
+      return live === undefined || item.kind === 'text' || item.piece === undefined ? null : faceRows(layPart(COMMITTED, { ...item.piece, part: live }, item.rect), item.rect);
+    },
     ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
     ends: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceEnds(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
     across: (item) => {

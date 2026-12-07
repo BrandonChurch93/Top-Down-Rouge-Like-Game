@@ -1278,6 +1278,8 @@ export interface PlateWords {
   dead(item: Item): boolean;
   /** The plate's lit flat face as laid, up and down; null where the table does not tell it. */
   face(item: Item): { top: number; foot: number } | null;
+  /** The lit flat face of the live plate in whose place the item is drawn dead (a control its binder turned off), as laid in the item's box; null where the item is no such plate. */
+  alive?(item: Item): { top: number; foot: number } | null;
   /** The plate's whole ground as laid, up and down, from under its top rim to the last row before its gold line; null where the table does not tell it. */
   ground(item: Item): { top: number; foot: number } | null;
   /** The plate's lit flat face as laid, across: its inner rims (`faceEnds`); null where the table does not tell it. */
@@ -1410,7 +1412,9 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     if (n !== HALF || plate.kind === 'text' || plate.piece === undefined || !STACK_PLATES.has(plate.piece.part)) continue;
     const [upper, lower] = items.filter((item, i): item is Text => item.kind === 'text' && stands[i] === on).sort((p, q) => p.rect.y - q.rect.y) as [Text, Text];
     if ([upper, lower].some((word) => word.lines !== 1 || (word.told?.length ?? 1) > 1 || word.valign !== 'middle' || (word.fit ?? 1) !== 1) || lower.rect.y < upper.rect.y + upper.rect.height - FILL_HAIR_PX) continue;
-    const face = kit.face(plate);
+    // A BUTTON ITS BINDER TURNED OFF KEEPS ITS BLOCK WHERE IT STOOD: its dead plate's lit face is not the live plate's to the row, and a part of a row is a whole point after
+    // the rounding, so the block is laid by the face of the plate it stood as alive (`alive`; tests/ui/dead-words.test.ts "where they stood", tests/ui/stacked-words.test.ts).
+    const face = kit.alive?.(plate) ?? kit.face(plate);
     const caps = capsOf(upper.sizePx, upper.weight);
     const [first, last] = [lineBase(upper, 1), lineBase(lower, 1)];
     const unit = upper.unit;
