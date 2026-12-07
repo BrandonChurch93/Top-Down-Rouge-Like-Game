@@ -6,7 +6,7 @@
 import { planTable, proseNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
 import type { Departure, Enemy, EnemyAct, EnemyForm, EnemyPose, PartStand, State } from '../../sim/contract/index';
-import { STATUS_FROZEN } from './kinds';
+import { STATUS_FROZEN, bornTougher } from './kinds';
 import { RATIO } from './standin-style';
 
 const CLASS_COLUMN = 'Enemy class';
@@ -252,6 +252,8 @@ interface Memo {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /** Whether it was born of the tougher tier (kinds.ts, bornTougher): its own word, kept with what is kept of it. */
+  tougher: boolean;
   /** Whether the rules showed it held in ice (Enemy.shown, STATUS_FROZEN of kinds.ts) at the tick it was last seen alive. */
   frozen: boolean;
   /** The first tick of the hold in ice that stands, as the scene saw it; undefined while it is not held. */
@@ -325,6 +327,8 @@ export interface DeadBody {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /** Whether it was born of the tougher tier (kinds.ts, bornTougher): the word it had while it lived. */
+  tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
@@ -360,6 +364,8 @@ export interface BlastBody {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /** Whether it was born of the tougher tier (kinds.ts, bornTougher): the word it had while it lived. */
+  tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
@@ -393,6 +399,8 @@ export interface AshBody {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /** Whether it was born of the tougher tier (kinds.ts, bornTougher): the word it had while it lived. */
+  tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
@@ -431,7 +439,7 @@ export class BodyMoments {
     const m = this.memo.get(id);
     if (!m || m.body === '' || m.facing === 0) return null;
     for (const b of this.blasts) if (b.id === id) return null;
-    const kept: BlastBody = { id, at: tick, strikeUntil, recoverUntil, x, y, radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt, card: m.card, aim: m.aim, air: m.air };
+    const kept: BlastBody = { id, at: tick, strikeUntil, recoverUntil, x, y, radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, card: m.card, aim: m.aim, air: m.air };
     this.blasts.push(kept);
     return kept;
   }
@@ -445,7 +453,7 @@ export class BodyMoments {
     const m = this.memo.get(id);
     if (!m || m.body === '' || m.facing === 0) return null;
     for (const a of this.ashes) if (a.id === id) return null;
-    const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
+    const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
     this.ashes.push(kept);
     return kept;
   }
@@ -460,7 +468,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -481,6 +489,7 @@ export class BodyMoments {
       radius: known ? known.radius : body!.radius,
       body: known ? known.body : body!.body,
       form,
+      tougher: known ? known.tougher : bornTougher(body!),
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
@@ -532,7 +541,7 @@ export class BodyMoments {
       if (!by) continue;
       const dead: DeadBody = {
         id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
-        radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt,
+        radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt,
         frozen: m.frozen, air: m.air, stand: m.stand,
       };
       let at = this.dead.length;
@@ -555,13 +564,14 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: bornTougher(e), frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
       m.radius = e.radius;
       m.body = e.body;
       m.form = e.form;
+      m.tougher = bornTougher(e);
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
       m.air = e.pose === POSE_ALOFT;

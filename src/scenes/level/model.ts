@@ -13,7 +13,7 @@ import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, Ha
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
-  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
+  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, bornTougher, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import { hazardLookParts } from './kinds';
@@ -819,8 +819,6 @@ export class SceneModel {
   private landCode = '';
   /** Whether the run's level is one from which the land's named elites are veterans (veteranBit). */
   private veterans = false;
-  /** The level is one of the tougher tier of its land's regulars (kinds.ts, tougherFromLevel). */
-  private tougher = false;
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -2442,7 +2440,6 @@ export class SceneModel {
       const ref = parseLevelId(id);
       this.landCode = landCodeOf(ref.land);
       this.veterans = ref.level >= veteranFromLevel();
-      this.tougher = ref.level >= tougherFromLevel();
       this.landId = id;
     }
     return this.landCode;
@@ -2950,8 +2947,12 @@ export class SceneModel {
   /**
    * The picture of a body inside its Bestiary entry (src/contracts/world.ts, WorldItem.picture; OWED O722):
    * undefined = the first.
-   *  - A regular on a level of its land from the setting `tier2_from_level` on (game-plan/BALANCE.md l.958;
-   *    the rules give the tier by the level's number alone, src/sim/enemies/reads.ts): the further picture.
+   *  - A regular born of the tougher tier: the further picture. `tougher` is THE BODY'S OWN WORD (kinds.ts,
+   *    bornTougher; the lead's order of Dec 7, 2026, 9:40 AM MT: "pictureOf reads the own word of each body
+   *    (Enemy.tougher, absent = plain) and no longer the number of the level ...; a body born plain stays
+   *    drawn plain to its end, a body born tougher stays tougher"): read off the living body on the state's
+   *    list, and off what the scene kept of one that has left it (a dying one, one at its blast, one in the
+   *    ash, one gone through a gate), which keeps the word it had. The level's number is asked nowhere.
    *    PICK (src/contracts/world.ts says "a regular" and names no other body; the plan's line of the
    *    tougher forms, game-plan/GAME-PLAN-systems.md l.521, names no form either): the form `regular`
    *    alone; an elite, a named elite, a giant, a helper, an event's body, a child and a part say nothing.
@@ -2961,9 +2962,8 @@ export class SceneModel {
    * NOT DONE: a boss that is no lord in its stronger form (BossFight.stronger, the contract's key, which
    * is not on main yet).
    */
-  private pictureOf(state: State, form: string, id: number, fight: BossFight | null): number | undefined {
-    this.landOf(state);
-    if (form === 'regular') return this.tougher ? FURTHER_PICTURE : undefined;
+  private pictureOf(form: string, id: number, fight: BossFight | null, tougher: boolean): number | undefined {
+    if (form === 'regular') return tougher ? FURTHER_PICTURE : undefined;
     if (fight && fight.enemyId === id && fight.role === LORD_ROLE) {
       const phase = fight.phase;
       return phase !== undefined && phase > FIRST_PICTURE ? phase : undefined;
@@ -3529,7 +3529,8 @@ export class SceneModel {
       it.facing = g.facing;
       it.angle = Math.atan2(g.dy, g.dx);
       it.flags = FLAG.leaving | this.veteranBit(state, g.form);
-      it.picture = this.pictureOf(state, g.form, g.id, fight);
+      // An elite going off: no body of the tier (pictureOf: the regulars alone).
+      it.picture = this.pictureOf(g.form, g.id, fight, false);
     };
     for (let k = 0; k < this.goings.length; k++) {
       const g = this.goings[k]!;
@@ -3565,7 +3566,7 @@ export class SceneModel {
       it.speed = g.speed;
       it.since = g.since >= 0 ? g.since : undefined;
       it.flags = FLAG.leaving | (g.gold ? FLAG.carriesGold : 0) | this.veteranBit(state, g.form);
-      it.picture = this.pictureOf(state, g.form, g.id, fight);
+      it.picture = this.pictureOf(g.form, g.id, fight, g.tougher);
       it.t = g.far > 0 ? clamp01(lerp(g.goneBefore, g.gone, a) / g.far) : 1;
       it.thins = it.t;
     }
@@ -3597,7 +3598,7 @@ export class SceneModel {
       if (d.air) it.state = DEAD_ALOFT;
       // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
       it.stand = d.stand;
-      it.picture = this.pictureOf(state, d.form, d.id, fight);
+      it.picture = this.pictureOf(d.form, d.id, fight, d.tougher);
       const flashed = this.flashAt.get(d.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
     };
@@ -3634,7 +3635,7 @@ export class SceneModel {
       it.card = b.card;
       it.angle = b.aim;
       it.flags |= this.veteranBit(state, b.form);
-      it.picture = this.pictureOf(state, b.form, b.id, fight);
+      it.picture = this.pictureOf(b.form, b.id, fight, b.tougher);
     };
     const blastBodies = this.moments.blasts;
     for (let k = 0; k < blastBodies.length; k++) {
@@ -3666,7 +3667,7 @@ export class SceneModel {
       it.hitAt = b.hitAt;
       it.ash = clamp01((now + a - b.at) / (b.until - b.at));
       it.flags |= this.veteranBit(state, b.form);
-      it.picture = this.pictureOf(state, b.form, b.id, fight);
+      it.picture = this.pictureOf(b.form, b.id, fight, b.tougher);
     };
     const ashBodies = this.moments.ashes;
     for (let k = 0; k < ashBodies.length; k++) {
@@ -3917,7 +3918,7 @@ export class SceneModel {
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
       it.flags |= this.veteranBit(state, e.form);
-      it.picture = this.pictureOf(state, e.form, e.id, fight);
+      it.picture = this.pictureOf(e.form, e.id, fight, bornTougher(e));
       // WHERE A BOSS'S BODY IS (the lead's row of Dec 5, 2026, 6:57 PM MT, on the bodies' builder's ask: "a
       // boss's item says where its body is (the body's own word: air, out, or nothing for the ground) and
       // the step that word began"): the owner's word as it stands, and the scene's memory of its first tick.
