@@ -1,3 +1,59 @@
+## Dec 7, 2026, 12:04 AM MT: ADDENDUM 048 READ AGAINST THE CODE AT fd2eb7d2 (the lead's order of Dec 6, 11:58 PM): three places where its words and the code differ, and three figures of mine said wrongly, one by my own slip
+
+Branch `agent/rider-field-o447`. NO CODE CHANGED: fd2eb7d222b7dc3debe54c289bcab66e5816e452 stands as taken; this
+entry alone is over it. MANIFEST not moved. Never rebased, never forced. Free disk 3312 MB (MEASURED, `df -m`,
+12:04 AM; under 4 GB). Read: kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md at 3d968b3d (by gh
+api, no pack) against src/sim/rider/index.ts at fd2eb7d2. Everything below is STATED (lines read, rows of my
+own probes counted again); NOT RUN: any test, any ride.
+
+AS BUILT, no difference (STATED)
+- Rule 1: l.494 (`slides ? heldInWalls(state, ctx, ring.r) : r.pos`), heldInWalls l.180 to 194.
+- Rule 2: nothing of the faint ring is the rider's; of the boss's offset only whether one is written (l.491).
+- Rule 3: l.502 to 512, glideOf l.201 to 204 (the boss's sum, src/sim/boss/index.ts l.570, as 048 quotes it).
+- Rule 5: `slides` l.491 and l.494. `rg ringShownOff src/sim/boss/lords/`: no hit (MEASURED by that grep).
+- Rule 6: l.502 (no faint, no slip: the aim is the ring's place at once).
+- The quotes: l.343 and 344, and l.201 to 204, are as the file has them.
+
+WHERE THE WORDS AND THE CODE DIFFER (my pick for each: the words, the code left)
+1. Rule 4, its last sentence, "So each comes to its place by the glide's length a tick". The AIM does. The
+   picture does not: on the blend the picture takes the aim's move by the ring's share on the axis that misses
+   (l.482 to 484, 1 - camera_ring_follow_weight; l.698 and 699), so 0.35 of the glide a tick; on the upright
+   phone the stop (l.677) moves by the glide a tick and the picture comes to it by the follow's catch-up
+   (l.682, l.693). My words: "So the aim each reads goes by the glide's length a tick."
+2. A THIRD READER of the aim, which rule 4 does not name, in a window of rule 3: addendum 019's held ring. His
+   place across the floor is read from the aim (l.576, cam.ay), not from the locked ring, for the glide's
+   ticks, so that the stand takes no step at the lock. It is a PICK logged at l.567 to 570 in the cure's own
+   commit ac9ae0c7, with its undo ("read it from fight.ring once the ring is locked"). So the cure carries
+   THREE picks, not two: those of rules 5 and 6, and this one. Whether my rev 1 mail counted it: UNKNOWN (I do
+   not hold the mail's words); if it said two, it was short by this one.
+3. Rule 1, "through the warning": the camera runs in step 5 of a tick and the boss in step 14, so on the
+   warning's FIRST tick the camera has seen no ring (l.437 and 438, l.514 to 517): the plain follow of the
+   knight, not yet held by the walls. The hold begins on the second tick. 048 says the like only of the
+   lock's tick.
+A reading, not a difference: rule 1's hold reads state.field.bounds alone (l.182). The boss's wall and gate
+solids are props to its ringSpot, so the aim is ringSpot given NO solid, a wall's too (held to the bit on the
+courtyard's first warning by tests/sim/rider/camera-warning-aim.test.ts); the Runner's gates are not read.
+
+FIGURES SAID WRONGLY (rows of /tmp/o-box/o902 and /tmp/o-box/o902-after, my probes, never committed, held by
+no test; counted again 12:04 AM)
+a. MY SLIP: "22 of 25 warnings" before the cure is 22 of 26. The 15 stored rides hold 25 warnings, 21 of them
+   with a jump of the would-be spot over 0.5 L; the Runner's ride holds one more, with jumps. The slip stands
+   in this report (the 10:35 PM entry, "25 warnings", "In 22 of the 25"), in src/sim/rider/index.ts l.344, in
+   tests/sim/rider/camera-shown.test.ts l.10 and tests/sim/rider/camera-warning-aim.test.ts l.8 (three
+   comments; no test reads the figure). NOT CURED HERE: the lead's word first.
+b. After the cure, "22 of 25 warnings reached; in the 22 no jump": 23 were reached, 22 of the stored 25 and
+   the Runner's (four rides part from their stored inputs after the cure and three of them end before their
+   second warning). No jump of the aim over 0.5 L in any of the 23 (the largest step of the aim against him
+   0.074 L). The would-be spot still jumps in 19 of them.
+c. "8.7 px", "6.45 px", "4.97 px where it was 14.99 px" are the picture's move AGAINST THE KNIGHT in a tick at
+   1,920 px wide: not the picture's whole move, and not the spot's jump (the largest 4.94 L). 8.66 px is the
+   glide's own length there, the common top; like for like with the 6.45 px, the most before was 9.69 px
+   (replays/la1-1-all-seed-0, the second fight). 2.51 L is right (judged la1-1 20261202 upright phone, the
+   second fight).
+d. "10:04 PM MT" as the minute of my mail: UNKNOWN to me.
+The rest of 048's figures of mine are as I measured or stated them (29f6bdf9: 36 tests, 27 failed; 98 files,
+2,066 passed, 1 expected fail; 8.656 px a tick for 8 ticks and a ninth of 1.264 px, a way of 1.086 L).
+
 ## Dec 6, 2026, 11:46 PM MT: ONE SHA OVER THE SECOND T55 HEAD: 657fe240 merged under in the place of 9909ab68; nothing of my piece moved
 
 Branch `agent/rider-field-o447`. Over e414482a (taken by the lead at 11:07 PM) and the report commits after
