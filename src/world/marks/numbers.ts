@@ -1111,9 +1111,12 @@ export const FADE = {
 //     the scene's shape `fade` (src/contracts/world.ts, WorldShape), full at its far end and nothing at the
 //     box. Flat steps are left in two places alone: beside the mark's OWN cut (a hole's or a wall's: a
 //     `fade` through the cutting sink of hole.ts is laid whole, so there the fade is `steps` flat boxes),
-//     and on a mark whose line holds a shape that is no piece of a line (the kite of a closing wedge), which
-//     keeps the laying of before (box-fade.ts). There step k of `steps`, counted from the box, is worn at
-//     k parts of `steps` + 1. Both lines, and a hole's side line, fade alike.
+//     and on a mark whose line holds a shape that is no piece of a line and no join of two sides, which
+//     keeps the laying of before (box-fade.ts); which strokes of shapes.ts lay one is not walked. (The kite of a
+//     closing wedge kept that laying until the lead's word of Dec 7, 2026, 8:09 AM MT, "the fade on a
+//     closing wedge as ONE part": it is a join now and fades as one part, edge-fade.ts, A JOIN.) There
+//     step k of `steps`, counted from the box, is worn at k parts of `steps` + 1. Both lines, and a hole's
+//     side line, fade alike.
 //   WHERE: outside the box alone. Inside it nothing is laid, as ruled. SINCE THE CURE the fade is the last
 //     `inLines` of the line before the place where the line's breadth first meets a box, measured ALONG THE
 //     LINE (edge-ends.ts): a line ends square to itself, and a box that covers no place of a line fades

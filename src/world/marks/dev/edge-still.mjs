@@ -78,8 +78,13 @@ try {
       const over = a.over === true || a.over === 'true';
       const elite = a.elite === true || a.elite === 'true';
       const worsts = worst < 0 ? [] : [null, 'off', 'whole', 'square', 'faded'].map((show) => [`worst-${worst}${elite ? '-elite' : ''}${over ? '-over' : ''}${show ? `-${show}` : ''}`, { worst, over, elite, cut: false }, show]);
-      const shots = worst >= 0 ? worsts : walk > 0 ? walked : crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
-      const bodies = 1 + (walk > 0 ? 3 : crowd);
+      // --closing N: the disk with a notch (dev/edge-lay.ts, CLOSING_LAY) and one plain hound walking across the place
+      // where its two sides meet, N steps, each step three stills: as built, `off`, `whole`. One cut of the Greatsword over the place, its time held.
+      const closing = a.closing === undefined ? 0 : Math.max(0, Math.round(Number(a.closing)));
+      const closings = [];
+      for (let w = 0; w < closing; w++) for (const show of [null, 'off', 'whole']) closings.push([`closing-${String(w).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], closing: true, walk: w }, show]);
+      const shots = closing > 0 ? closings : worst >= 0 ? worsts : walk > 0 ? walked : crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
+      const bodies = closing > 0 ? 1 : 1 + (walk > 0 ? 3 : crowd);
       for (const [shot, ask, show = null] of shots) {
         const asked = { land: floor.land, level: floor.level, lay: 'edge', pack: 'none', marks: 'live', still: true, place: floor.place, ...ask };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);

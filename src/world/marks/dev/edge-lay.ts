@@ -20,6 +20,7 @@
 //
 // A dev tool: no file of the game reads it. It types no number of the game: the lay's own are named here.
 import { kitCardNumber, proseNumber, settingNumber, settingNumbers } from '../../../data/index';
+import { enemyCardNumber } from '../../../data/enemy-card-measures';
 import { addHazard } from '../../../sim/contract/index';
 import type { Enemy, State, Vec } from '../../../sim/contract/index';
 import { paintNumbers } from '../numbers';
@@ -52,6 +53,55 @@ const TURN = Math.PI * 2;
 // With `elite` the hounds are elite ones, each with his health mark (the row of MARKS 109 held plain hounds
 // alone, who wear none): the view's list then holds a box more a body.
 export const WORST_LAY = { card: 'B3', worstTurn: 0.5, worstRows: 6 } as const;
+
+// THE CLOSING WEDGE (the lead's word of Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"):
+// with `closing`, no hound's disk: a disk with a notch, the shape the Drowned Baron lays for the Toll
+// Returns (src/sim/boss/lords/baron.ts, tollReturns: `gapped(ring, 0, reach, dir, notch)`; its reach and
+// its notch are read by name from the card of that heading), laid LIVE as a plain danger mark so that the
+// place where its two grown sides meet lies at `place`, where the window looks: there the mark's two lines
+// hold a kite, no piece of a line. The notch looks up the screen and the knight stands in it, `knightOver`
+// of the Greatsword's reach from that place; ONE cut of the Greatsword about him looks at the place, as the
+// lay above lays it (the edges of a mark show over a weapon's look alone), its time held. ONE plain hound
+// walks straight down the screen across the place at the data's walking speed, his feet `feetUnder` under
+// it at the middle of `closingOver` steps; `walk` is the step. It is NOT the lord's own mark (his is
+// printed with a front that moves: baron.ts) and no lord stands in it: HAND-SET, every part. `notchTurn`:
+// where the notch looks, in turns. The lay's own.
+export const CLOSING_LAY = { heading: 'B5. The Toll Returns, The Drowned Baron', notchTurn: -0.25, knightOver: 0.7, closingOver: 16, feetUnder: 0.42 } as const;
+
+/** Lay the disk with a notch, the meeting of its grown sides at `place` (see CLOSING_LAY). */
+function layClosing(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, walk: number, cut: boolean, since: number): EdgeLaid {
+  const reach = enemyCardNumber(CLOSING_LAY.heading, 'Strike', 'radius_L');
+  const notch = enemyCardNumber(CLOSING_LAY.heading, 'When', 'angle_deg') * DEG;
+  const dir = CLOSING_LAY.notchTurn * TURN;
+  const outset = paintNumbers().outsetL;
+  // The grown sides meet out along the notch from the disk's middle by the outset over the sine of half the notch.
+  const out = outset / Math.sin(notch / 2);
+  const middle = { x: place.x - Math.cos(dir) * out, y: place.y - Math.sin(dir) * out };
+  const radius = settingNumbers('w_greatsword_radius_L')[0]!;
+  const half = (settingNumbers('w_greatsword_arc_deg')[0]! * DEG) / 2;
+  const stand = { x: place.x + Math.cos(dir) * radius * CLOSING_LAY.knightOver, y: place.y + Math.sin(dir) * radius * CLOSING_LAY.knightOver };
+  state.rider.pos = { ...stand };
+  state.rider.prev = { ...stand };
+  addHazard(state, {
+    ownerId: -1, owner: 'enemies', attack: 'edge lay disk with a notch', class: 'Hit', phase: 'live',
+    shape: { kind: 'sector', x: middle.x, y: middle.y, rInner: 0, rOuter: reach, dir: dir + TURN / 2, halfAngle: TURN / 2 - notch / 2 }, liveAt: tick - EDGE_LAY.liveFor, endAt: tick + EDGE_LAY.on, once: false, own: {},
+  });
+  const hz = settingNumber('sim_step_hz');
+  const step = (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')) / hz;
+  const y = place.y + CLOSING_LAY.feetUnder + step * (walk - (CLOSING_LAY.closingOver - 1) / 2);
+  const walker = body(place.x, y);
+  walker.prev = { x: place.x, y: y - step };
+  walker.vel = { x: 0, y: step * hz };
+  // The cut, as the lay below lays it: about the knight, its middle looking at the place; its time held over the walk.
+  const now = tick + walk;
+  if (cut) {
+    state.shapes.push({
+      id: 1, slot: 0, weapon: 'greatsword', form: 'base', from: now - since, until: now - since + cutTicks() - 1, phase: 'live',
+      shape: { kind: 'sector', x: stand.x, y: stand.y, rInner: 0, rOuter: radius, dir: dir + TURN / 2, halfAngle: half },
+    });
+  }
+  return { middle, maker: stand, outline: reach + outset, cut: { radius, dir: dir + TURN / 2, half }, crowd: [{ x: place.x, y }] };
+}
 
 /** Lay the worst rim about `place` (see WORST_LAY). */
 function layWorst(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, bodies: number, over: boolean, elite: boolean): EdgeLaid {
@@ -104,7 +154,8 @@ export interface EdgeLaid { middle: Vec; maker: Vec; outline: number; cut: { rad
  * the hound at a place and gives him back. `cut` false: no weapon's look (the lines lie on themselves).
  * `since`: how many ticks of the cut's own time are run at the still.
  */
-export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean; elite?: boolean }): EdgeLaid {
+export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean; elite?: boolean; closing?: boolean }): EdgeLaid {
+  if (ask.closing === true) return layClosing(state, place, tick, body, Math.max(0, Math.round(ask.walk ?? 0)), ask.cut, ask.since);
   if (ask.worst !== undefined) return layWorst(state, place, tick, body, Math.max(0, Math.round(ask.worst)), ask.over === true, ask.elite === true);
   state.rider.pos = { ...place };
   state.rider.prev = { ...place };
