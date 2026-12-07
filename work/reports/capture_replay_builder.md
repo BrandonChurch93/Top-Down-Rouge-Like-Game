@@ -7,6 +7,25 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE LEAD'S QUESTION D: A GIANT DOES NOT TAKE THE CAP OF A BOSS'S HIT; the measure and the rule, on main 6315bbcc; written Dec 6, 2026, 9:13 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+The lead's 8:19 PM (3): "MEASURE on one picture at the peak of the flash how far the body goes to white (the mean share on the pixels of his body) and READ which rule draws it (file and line) and whether a giant takes the cap". Said to the lead first, 9:12 PM, with the sheet. Nothing of it is in a commit but this block.
+
+**The stills (how made).** Four stills of the judged ride judged/la1-1-none-seed-20261202-wide.json by `npm run view -- --replay ... --tick <step> --clock step --window wide`, each PASS, on the build of main 6315bbcc (dist of 8:23 PM; the working tree stood at ab6d126e, whose src is main's): the capture door (`gamePng`, alpha 1) at its own whole step, the interface on, Flashing on. Steps 18923 and 18925 (world ticks 18723, 18725; sha256 273f16cdafdb, 7b00635e66fe), 9:06:51 to 9:07:33 PM; steps 43612 and 43613 (world ticks 42902, 42903; 359d72308d1a, a1960ce250d7), to 9:09:57 PM.
+
+**The measure (MEASURED on those stills; the probe is mine, out/work/flash/measure.mjs, in no commit and no test).** In a crop about the body, the pixels the hit moved (any colour by more than 12 of 255 between the two stills); for each the share of the way to white, (flash - before) / (255 - before), mean of the three colours.
+- GIANT BOAR RAIDER (form `giant`), tick 18725 against 18723, crop 240x200 at (724, 361): 6,841 pixels moved, MEAN SHARE TO WHITE 0.923; 85.6 % of them whole white (250 or more in each colour); 5,969 of them in the last tenth; the rest his rim and one spark. Mean level 70.0 to 240.2 of 255. Whole white for 3 pictures of the clips (the block below).
+- SIEGE-BREAKER OGRE (form `boss`), tick 42903 against 42902, crop 98x120 at (566, 660): 4,940 pixels moved, MEAN SHARE 0.320; 0.8 % whole white. Mean level 68.5 to 128.5. The cap works on him (HIT_LOOK.reducedAlpha 0.35, plan.ts).
+- The bound of the probe: the two stills of the boar are two ticks apart and of the ogre one, so a pixel the body's own motion moved is counted too; a hit's spark is counted.
+
+**The rule (READ on 6315bbcc).** src/world/bodies/plan.ts l.369 `HIT_CAPPED_FORM = 'boss'`; l.399 to 402 `hitLookOf`: 'tint' where Flashing is reduced or the form is that one, else 'white'; l.381 to 382 `paintedAs` hands a painter of any other form on as it is. The boar's line has the form `giant` (src/world/bodies/big/keys.json: 15 parts of the form giant, lands 1 to 5; 5 of the form boss; big/index.ts l.143), drawn by big/painter.ts l.85 to 91 (`hitLookOf(sink.flashing)`, then `layShape` in WHITE at the body's alpha). Built so on purpose, by the lead's ruling of Dec 6, 3:36 PM as plan.ts l.362 to 367 quotes it ("on a body of the form boss alone"), and held by tests/world/bodies/boss-hit-cap.test.ts l.59 and l.98 ("EVERY OTHER LINE (a regular, an elite, a giant, a captain) keeps the whole white").
+
+**Whose.** src/world/bodies is the bodies builder's, not the scene's and not mine. The cure by my reading is one word (the capped forms: boss and giant) and that test's two rows turned; the lead's word.
+
+**The sheet, MEASURED by its script** (out/work/flash/sheet.sh): "PASS 4 crops 240x200, each different from every other (sha256 of its pixels)", 1984x500, 386,599 bytes, e5962db253cb: "Dusk Knight - a hit on a giant and on a boss, Flashing on - computer 1920x1080 crops at 2x - main 6315bbcc.jpg".
+
+**Slip, said.** My 9:12 PM mail wrote "the 16 giants of lands 1 to 5"; the count is 15 (MEASURED by the file after the mail).
+
 ## T55 HAND-IN: ab6d126e OVER MAIN 6315bbcc (the time limits of tests/capture, tests alone); AND THE PLAY RECORD AND THE JUDGED CHECK OF THE LANDED MAIN 6315bbcc (T54); written Dec 6, 2026, 9:03 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 Orders: the lead's 8:19 PM ((1) the play record of the landed main and the judged rides on it, (2) ff343f50 with this main merged under it, ONE sha); the scaffold builder's 8:22 PM (the play record as a file).
