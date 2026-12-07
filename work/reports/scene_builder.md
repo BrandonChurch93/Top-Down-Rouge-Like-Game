@@ -1,3 +1,71 @@
+## THE WING SWEEP: the light rides and turns with the knight while his wing is open (the lead's two rows of Dec 7, 2026, 5:29 AM MT) (Dec 7, 2026, 7:09 AM MT by my clock)
+
+ONE sha: **d67f7aea9b8015a2146bb14945f438f7323a3eea** (agent/scene-t55), over the fading box 19f5179644e783327d2c094c582425b9b0a55dfd.
+The chain over it: 415eac2761cbfccd659d47267dc3534c860e5151 (the merge of the knight painter's
+7edbdf4874aff4da3d1797cf4cefb01820298006, agent/knight-wing-tips: his rig's `wing` is read by my row) →
+b38bbdde76b3bcc56056aa8d6c59e8728861b2cf (RED: tests/scenes/level/wing-sweep.test.ts, 8 of 11 failed) →
+6908ab16d412427c5376f3e4ae31af03f9765265 (the cure) → the contract builder's two, 07c95033 (his red) and d67f7aea
+(src/contracts/world.ts alone: the field `sweepAt` and my two sentences, word for word), joined by a fast-forward.
+src/contracts/world.ts moved by HIS hand alone. src/data/MANIFEST.json not moved.
+
+### What it holds
+- (1) THE LIGHT. With Flashing on, the two boxes of the look `mutation_holy` are no longer kept SHAPE_KEPT_S: from
+  the sweep's tick they are listed on every step before the knight's wing begins to close, `wingOpenSteps()` of
+  kinds.ts: the rig's cue in steps times the shares of every beat but the last, summed as the painter sums it,
+  rounded up to the first whole step of the closing picture (32 today: 0.7 s, 42 steps, 31.5; read from
+  src/world/rider/rig.json, nothing typed). On each picture each box is listed anew: from the knight's SHOWN
+  place out across his way of that step, as long and as wide as the rules laid it on the sweep's tick; the
+  rules' id, slot and form; state live; `stateSince` the sweep's tick, `until` the step the wing begins to close,
+  `t` the share gone (0 on the sweep's tick, under 1 on its last picture); no `endAt`, no `keptUntil`.
+  Listed in the layer under the marks, after the Pyre Nova's ring, and outside the ground looks' cap: the item
+  says `noCap` (the scene's own word, no painter reads it) and view.ts, isGroundLook, leaves it out.
+- (2) THE RIDER'S ITEM says `sweepAt`, the tick of his last sweep, a tick as `hitAt` is; absent before the first.
+- UNDER REDUCED AND OFF nothing of (1) is listed: the boxes as before the row. `sweepAt` is told all the same.
+- THE RIDERS OF MY DEV PAGES (the riders' builder's line of 5:56 AM): dev/dim-proof.mjs, ground-cap.mjs and
+  ground-textures.mjs each spread `bots.RIDES_WITH` into their makeMind; none needs him at her body. Before
+  RIDERS-BB 8df94fc8 joins the name is absent and the spread lays nothing. NOT RUN: the three pages.
+- LENT (the lead's ruling of 6:35 AM): tests/scenes/level/mark-edges-painted.test.ts, the line of placesOf and
+  its comment, to the marks painter by name; not written by me.
+
+### PICKS (kinds.ts, WING_LOOK, (a) to (e); put to the lead 6:17 AM, "stand as you build on them" 6:21 AM)
+- (a) WHAT A SWEEP IS: the event weaponFired of the Holy line on a tick the rules list a BOX of the look begun
+  on that tick (the Radiant Glory's flash fires the same event with circles and opens no wing).
+- (b) THE LIFE: whole steps, the closing step not among them; `until` is that step.
+- (c) THE CLOCK: the gate's count, as the flash of the Charge's block: where the world stands the light runs
+  out, and its ticks and `sweepAt` are earlier by what the world stood. To undo: model.ts, wingOff, return 0.
+- (d) Reduced and Off: the boxes as before, `sweepAt` told.
+- (e) THE LAYER: under the marks after the Pyre Nova's ring; the look stays a ground look for every other reading.
+
+### MEASURED on d67f7aea's tree
+- The quick list (tests/scenes tests/no-clock.test.ts tests/world/marks tests/world/effects tests/sim/contract
+  tests/app; `sh out/work/scene/cap/t55-both.sh`), ALONE (nothing beside it on my machine but the reading of
+  three mails), niced:
+  at the data's view 0.75, 6:35:59 to 6:52:14, exit 0: 521 files passed, 6,568 passed, 0 failed, 5 expected
+  fail, 3 skipped, 1 todo; at 1.00 (the one line laid over src/data/settings.json, committed nowhere, put back),
+  6:52:14 to 7:07:24, exit 0: 521 files passed, 6,567 passed, 0 failed, 5 expected fail, 3 skipped, 1 todo.
+- tests/scenes/level/wing-sweep.test.ts alone: 8 failed of 11 on b38bbdde, 11 of 11 on 6908ab16.
+- tests/world/rider with the 94 files of mine that read the ground looks or the item's blank, on 6908ab16 at
+  0.75 (before the contract builder's two, which touch neither): 116 files passed, 1,730 passed, 53 skipped.
+- `npx tsc --noEmit -p .`: 0 lines. `npm run build`: exit 0, dist/ holds 996 files, 157,873,737 B.
+- `node tools/picks.mjs`: 253 of mine (252 before; work/PICKS.md put back). Free disk 2,072 MB.
+- The fetch of 7edbdf48 by its full sha, blobs left out: free disk 2,200 MB before, 2,095 MB after the merge.
+- The trailer check over 82bb6099..HEAD: no line with an empty middle field.
+
+### STATED, NOT MEASURED
+- THE COST: no step lists an item more than before. A sweep's two boxes were two items on 7 steps (their tick
+  and the six kept); they are two items on 32 steps. A second sweep while the first is listed lists two, not
+  four (tested). The Wings sweep each 6.0 s (`mutation_holy_wings_of_light`), so two sweeps do not meet in play.
+  Whether the judged ride holds a sweep at all: UNKNOWN (not ridden).
+- The contract builder's finding (6:34 AM): on this tree the knight's painter reads the sweep from his proof hook
+  alone (src/world/rider/index.ts l.1055), so in the game the wing rests folded though the scene tells the tick.
+  His pen; he builds on d67f7aea.
+
+### NOT DONE
+- No still and no ride of the light (none ordered; sheets ride in no round). The whole `npm test`: not run.
+- NEXT (the lead's row of 6:56 AM): the Quarrelmaster's `spin` (the contract builder's
+  6974e57366b901343a1b3e8a4927882d2f566805), a second sha over this one.
+- Still owed as before: the cost in parts, GUARDS sheet 2, the hung stroke sheet, the mark sheet.
+
 ## THE FADING BOX: the unit shape `fade` (the lead's row of Dec 7, 2026, 5:20 AM MT) (Dec 7, 2026, 6:17 AM MT by my clock)
 
 ONE sha: **19f5179644e783327d2c094c582425b9b0a55dfd** (agent/scene-t55), over 7b68dc99e65fecd6621f5f21cc8ed8afa0d17022.
