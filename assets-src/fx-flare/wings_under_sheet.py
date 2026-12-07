@@ -28,6 +28,7 @@ stands off its own ground with the sweep and without it.
 """
 import importlib.util
 import json
+import os
 import re
 from pathlib import Path
 
@@ -39,6 +40,7 @@ ROOT = HERE.parents[1]
 _spec = importlib.util.spec_from_file_location('pyre_sheet', ROOT / 'assets-src/fx-pyre/sheet.py')
 S = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(S)
+S.OUT = HERE / 'proof'   # this part's own folder, not the helper's
 
 LUM = np.array([0.2126, 0.7152, 0.0722])
 FOUND = 8       # PICK of this script: a pixel counts as changed where it stands this much of 255 off the picture without the thing
@@ -194,7 +196,7 @@ def main():
         S.die('the plan\'s words of the wings are not in src/data/tables.json')
     plan_line = re.search(r'"words": "([^"]+)"', plan[plan_at - 1]).group(1)
     measures = {'main': S.MAIN, 'picksOfTheScript': {'found': FOUND, 'edgeDark': EDGE_DARK, 'edgeDrop': EDGE_DROP}, 'cases': {}, 'sheets': []}
-    for f, floor in FLOORS:
+    for f, floor in [x for x in FLOORS if x[0] in os.environ.get('DK_FLOORS', 'pd')]:   # DK_FLOORS=p: a look at one floor while the other is shot
         for window, wname in WINDOWS:
             m, pics = case(f, window)
             measures['cases'][f'{f} {window}'] = m

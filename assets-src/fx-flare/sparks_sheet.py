@@ -21,7 +21,8 @@ PROVES BEFORE IT WRITES, ON THE DRAWN STILLS (else it dies): every still of a ca
 pixel, the same piece of the still, the same scan laid; a way's stills over the life are not all equal to the stills
 without the sparks; no two ways are equal over the life; HIS OWN PIXELS are read from the picture (the still without the
 sparks against the same still with his picture painted by nothing), his bar's from the picture too (its red, mirrored
-about him); on those pixels the two offers lay NO white middle, under ON and under Reduced; and it MEASURES for every way
+about him); on those pixels the two offers lay NO white middle (a white patch MIDDLE px or more across; a thin ray's white
+pixels on them are counted and said), under ON and under Reduced; and it MEASURES for every way
 and step: the pixels the sparks change, how many of them are his or his bar's, how many are a white middle, how many
 crackles stand and how wide the widest is against the width of his own picture.
 """
@@ -40,16 +41,18 @@ ROOT = HERE.parents[1]
 _spec = importlib.util.spec_from_file_location('pyre_sheet', ROOT / 'assets-src/fx-pyre/sheet.py')
 S = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(S)
+S.OUT = HERE / 'proof'   # this part's own folder, not the helper's
 
 LUM = np.array([0.2126, 0.7152, 0.0722])
 FOUND = 8        # PICK of this script: a pixel counts as changed by the sparks where it stands this much of 255 off the still without them
 WHITE_AT = 200   # PICK of this script: a changed pixel is of a WHITE MIDDLE where its light is at least this of 255 ...
 WHITE_LIFT = 40  # ... and it is at least this much lighter than the still without the sparks
+MIDDLE = 3       # PICK of this script: a white MIDDLE is a patch of such pixels at least this many px across (a thin ray is not one)
 HIS = 6          # PICK of this script: a pixel is his where the still with him stands this much off the still without him
 JOIN = 3         # PICK of this script: changed pixels this near each other are one crackle
 WAYS = [('today', 'TODAY\'S, as built (mutations.ts, stormSparks): a crown on the rim'),
-        ('small', 'OFFER `small`: three or four small uneven crackles under him, inside the reach, held off his picture and his bar'),
-        ('foes', 'OFFER `foes`, A STAND-IN OF THE SHOCK MARK: one small crackle on each foe the scan reached')]
+        ('small', 'OFFER `small`: three or four small uneven crackles over the scan\'s life, each begun at its own time (so one or two at a time), under him, inside the reach, held off his picture and his bar'),
+        ('foes', 'OFFER `foes`, A STAND-IN OF THE SHOCK MARK: one small crackle on a foe the scan reached, each begun at its own time, none where its middle would lie on his picture or his bar')]
 WORDS = [('on', 'ON'), ('red', 'REDUCED')]
 FLOORS = [('p', 'the palest paving (level 1.5)'), ('d', 'the darkest floor (level 1.1)')]
 WINDOWS = [('wide', 'computer'), ('phoneUpright', 'upright phone')]
@@ -116,9 +119,15 @@ def case(f, window):
         his.append(m)
         hisWide.append(int(xs.max() - xs.min() + 1))
         b = bar_of(load(base_d, s), s)
-        if b is None:
-            S.die(f'{where} tick {s["tick"]}: his bar is not found on the picture')
         bars.append(b)
+    # a step where his bar is NOT DRAWN on the still (seen at a hit; the scene's, said to the lead): the place it has at
+    # the other steps is held off all the same (the boxes of the found ones, joined)
+    found = [b for b in bars if b is not None]
+    if not found:
+        S.die(f'{where}: his bar is found on no still')
+    joined = np.logical_or.reduce(found)
+    out['barNotDrawnAtSteps'] = [base[i]['tick'] - laid_at for i, b in enumerate(bars) if b is None]
+    bars = [joined if b is None else b for b in bars]
     out['hisPx'] = [int(m.sum()) for m in his]
     out['hisWidePx'] = hisWide
     cells = {}
@@ -136,6 +145,8 @@ def case(f, window):
                 ch = off(a, z) >= FOUND
                 lum_a, lum_z = a @ LUM, z @ LUM
                 white = ch & (lum_a >= WHITE_AT) & (lum_a - lum_z >= WHITE_LIFT)
+                # a white MIDDLE is a white patch at least MIDDLE px across; a thin ray's white pixels are counted apart
+                middle = ndimage.binary_opening(white, structure=np.ones((MIDDLE, MIDDLE), bool))
                 lab, n = ndimage.label(ndimage.binary_dilation(ch, iterations=JOIN))
                 wides = []
                 for sl in ndimage.find_objects(lab):
@@ -147,19 +158,31 @@ def case(f, window):
                     'step': s['tick'] - laid_at, 'changedPx': int(ch.sum()), 'whitePx': int(white.sum()),
                     'onHimPx': int((ch & his[i]).sum()), 'onBarPx': int((ch & bars[i]).sum()),
                     'whiteOnHimPx': int((white & his[i]).sum()), 'whiteOnBarPx': int((white & bars[i]).sum()),
+                    'middlePx': int(middle.sum()), 'middleOnHimPx': int((middle & his[i]).sum()), 'middleOnBarPx': int((middle & bars[i]).sum()),
                     'hisHiddenShare': round(float((ch & his[i]).sum()) / float(his[i].sum()), 3),
                     'crackles': len(wides), 'widestPx': max(wides) if wides else 0,
                     'meanLift': round(float((lum_a - lum_z)[ch].mean()), 1) if ch.any() else 0.0,
                 })
                 cells[(word, way, i)] = (a, z, s)
-                if way != 'today' and (rows[-1]['whiteOnHimPx'] or rows[-1]['whiteOnBarPx']):
-                    S.die(f'{where} {way} {word} step {rows[-1]["step"]}: a white middle of the offer lies on him or his bar ({rows[-1]["whiteOnHimPx"]} px, {rows[-1]["whiteOnBarPx"]} px): the sheet would claim what it does not hold')
+                if way == 'small' and (rows[-1]['middleOnHimPx'] or rows[-1]['middleOnBarPx']):   # `foes` is a stand-in: its measure is said, held or not
+                    S.die(f'{where} {way} {word} step {rows[-1]["step"]}: a white middle of the offer lies on him or his bar ({rows[-1]["middleOnHimPx"]} px, {rows[-1]["middleOnBarPx"]} px): the sheet would claim what it does not hold')
                 del on_him
             if not any(r['changedPx'] for r in rows):
                 S.die(f'{where} {way} {word}: every still equals the still without the sparks')
             out['ways'][f'{way} {word}'] = rows
             if 'sparkFoes' in js[0] and way == 'foes':
                 out['foesReached'] = len(js[0]['sparkFoes'])
+                # the offer's own rule (sparks.ts, onKnight on the `core` of a crackle's box), on the places the page handed
+                T = {key: float(re.search(rf'\b{key}: ([0-9.]+)', (ROOT / 'src/world/effects/dev/sparks.ts').read_text()).group(1)) for key in ('foeWide', 'foeUp', 'core')}
+                half_k, up_k, dn_k, bar_half, bar_dn = js[0]['sparks']['keep']
+                laid = 0
+                for foe in js[0]['sparkFoes']:
+                    x, y = foe['x'] - js[0]['riderAt']['x'], foe['y'] - T['foeUp'] * foe['r'] - js[0]['riderAt']['y']
+                    h = T['foeWide'] * foe['r'] / 2 * T['core']
+                    body = abs(x) - h < half_k and y - h < dn_k and y + h > -up_k
+                    bar = abs(x) - h < bar_half and y - h < bar_dn and y + h > dn_k
+                    laid += not (body or bar)
+                out['foesLaid'] = laid
         # no two ways equal over the life
         for i in range(len(WAYS)):
             for j in range(i + 1, len(WAYS)):
@@ -210,8 +233,8 @@ def main():
     said = j0['stills'][0]['sparks']
     picks = painter_shares()
     kept = [l for l in (ROOT / 'src/scenes/level/model.ts').read_text().split('\n') if 'keptAfter' in l][:1] if (ROOT / 'src/scenes/level/model.ts').exists() else []
-    measures = {'main': S.MAIN, 'picksOfTheScript': {'found': FOUND, 'whiteAt': WHITE_AT, 'whiteLift': WHITE_LIFT, 'his': HIS, 'join': JOIN}, 'handed': {'keep': said['keep'], 'paint': said['paint']}, 'cases': {}, 'sheets': []}
-    for f, floor in FLOORS:
+    measures = {'main': S.MAIN, 'picksOfTheScript': {'found': FOUND, 'whiteAt': WHITE_AT, 'whiteLift': WHITE_LIFT, 'middle': MIDDLE, 'his': HIS, 'join': JOIN}, 'handed': {'keep': said['keep'], 'paint': said['paint']}, 'cases': {}, 'sheets': []}
+    for f, floor in [x for x in FLOORS if x[0] in os.environ.get('DK_FLOORS', 'pd')]:   # DK_FLOORS=p: a look at one floor while the other is shot
         for window, wname in WINDOWS:
             m, cells = case(f, window)
             measures['cases'][f'{f} {window}'] = m
@@ -220,15 +243,16 @@ def main():
             for word, wword in WORDS:
                 for way, wtitle in WAYS:
                     r = m['ways'][f'{way} {word}']
-                    worst = max(r, key=lambda x: x['whiteOnHimPx'] + x['whiteOnBarPx'])
+                    worst = max(r, key=lambda x: x['middleOnHimPx'] + x['middleOnBarPx'])
+                    rays = max(x['whiteOnHimPx'] + x['whiteOnBarPx'] for x in r)
                     widest = max(x['widestPx'] for x in r)
                     title = (f'{wword} - {wtitle}. MEASURED over the {len(r)} steps: widest crackle {widest} px ({widest / k:.2f} L; his own picture is {max(m["hisWidePx"])} px wide), '
-                             f'white middle on him or his bar at the most {worst["whiteOnHimPx"] + worst["whiteOnBarPx"]} px' + (' (0 wanted, 0 held)' if way != 'today' else f' (step {worst["step"]}: {worst["hisHiddenShare"] * 100:.0f} % of his pixels changed)')
-                             + (f'; {m.get("foesReached", "?")} foes reached by the scan' if way == 'foes' else ''))
+                             f'WHITE MIDDLE (a white patch {MIDDLE} px or more across) on him or his bar at the most {worst["middleOnHimPx"] + worst["middleOnBarPx"]} px' + (f' (0 wanted: {"HELD" if not (worst["middleOnHimPx"] + worst["middleOnBarPx"]) else "NOT HELD at step " + str(worst["step"]) + ", " + str(worst["middleOnHimPx"]) + " px on him and " + str(worst["middleOnBarPx"]) + " px in the box of his bar (the bar and 8 px about it)"}); white pixels of thin rays on them at the most {rays} px' if way != 'today' else f' (step {worst["step"]}: {worst["hisHiddenShare"] * 100:.0f} % of his pixels changed)')
+                             + (f'; of the {m.get("foesReached", "?")} foes the scan reached, {m.get("foesLaid", "?")} get a crackle over the life and {m.get("foesReached", 0) - m.get("foesLaid", 0)} get none, their chests standing under his picture or his bar (STATED: by the offer\'s own rule on the handed places, not read off the stills)' if way == 'foes' else ''))
                     pics = []
                     for i, x in enumerate(r):
                         a, z, s = cells[(word, way, i)]
-                        cap = (f'step {x["step"]} of the scan\'s life: ' + (f'{x["crackles"]} crackle{"s" if x["crackles"] != 1 else ""}, {x["changedPx"]} px changed, mean lift {x["meanLift"]}, on him {x["onHimPx"]} px, on his bar {x["onBarPx"]} px'
+                        cap = (f'step {x["step"]} of the scan\'s life: ' + (f'{x["crackles"]} patch{"es" if x["crackles"] != 1 else ""} of changed pixels (crackles that touch are one patch), {x["changedPx"]} px changed, mean lift {x["meanLift"]}, on him {x["onHimPx"]} px, on his bar {x["onBarPx"]} px'
                                if x['changedPx'] else 'NOTHING LAID at this step: equal to the still without sparks, pixel for pixel'))
                         pics.append((cap, cell(a, s, k)))
                     rows.append((title, pics))
@@ -246,6 +270,8 @@ def main():
                 'the STATUS MARK\'s piece is what stands on a foe while Shock lasts (src/world/effects/status.ts: it waits on Brandon\'s reference), sorted with the body, so it needs no holding off him.',
                 f'OFF: the paint alone as under Reduced. MEASURED on the offer `small`: of the {o["sparkPx"]} px its sparks change under Reduced over the steps, {o["unlikePx"]} px are unlike under Off (0 wanted). Off is therefore not shown.',
                 'A FACT OF THE SCENE, not mine: it lists a scan\'s one-tick circle on for the life of a burst (src/scenes/level/model.ts, keptAfter), which is longer than the time from one scan to the next: today\'s crown stands the whole gallop through.',
+                'NOT THE SPARKS\': where the knight stands as a white shape (the step the crowd hits him) it is the scene\'s white of a hit, whole under ON and dimmed under Reduced; it is in the still without the sparks too and is counted to no offer.',
+            ] + ([f'HIS BAR IS NOT DRAWN on the still of step {", ".join(str(x) for x in m["barNotDrawnAtSteps"])} (under 20 px of its red found below him, with no sparks laid): the scene\'s, said to the lead; the place the bar has at the other steps is held off at that step all the same.'] if m['barNotDrawnAtSteps'] else []) + [
                 S.LINE,
             ]
             faults = FAULTS
