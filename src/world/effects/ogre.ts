@@ -28,6 +28,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { PART } from './steel';
 import type { FrameBook } from './steel';
+import { edgeAndShadow } from '../bodies/plan';
 
 /** The scene's word for the ring of a shuffle step (src/scenes/level/kinds.ts, RING_SHUFFLE_DUST): typed here, not imported, since the scene builds on this folder; tests/world/effects/shuffle-dust.test.ts holds the two equal. */
 export const SHUFFLE_DUST_LOOK = 'shuffleDust';
@@ -56,6 +57,33 @@ export const SHUFFLE_DUST = {
   piece: 0.8, pieceFrom: 1 / 3, pieceBy: 1 / 2,
 } as const;
 
+/**
+ * A SCRATCH FOR ONE SHEET, NOT THE GAME (the lead's order of Dec 7, 2026, 9:44 AM MT: "ONE sheet of the trip in the game ... with at
+ * most two offers of yours by which the three steps are told apart and found at a glance among the knights own effects ...; no flash,
+ * and nothing that reads as a danger mark"; NOTHING BUILT: this branch rides in no round). The sheet's script names the offer on the
+ * dev page; the game names none and lays T as ruled.
+ *   A, THE KICK: T's own pale soft puff, but thrown OUT from the stepping boot past his rim (T leaves it back under him, where three
+ *      steps lie on one another and under the ring at his feet), smaller, held whole for the first part of its life and then gone
+ *      quickly: each step a beat at its own place round him, a twelfth of a turn on from the last (the rules' own steps).
+ *   B, THE KICK WITH THE GAME'S DARK EDGE: A, and under it the same shape in the bodies' dark edge colour pushed out round a turn by
+ *      the bodies' whole dark edge (game-plan/BALANCE-feel.md l.214, read by src/world/bodies/plan.ts): paint, never light.
+ * Every value is a PICK of this sheet (a share of his radius, of the life or of a strength); none is a number of the game.
+ */
+export const SHUFFLE_OFFER = {
+  /** Thrown from the boot (T's `side`) to this share of his radius from his ground point, across his bearing, arrived by this share of the life. */
+  to: 1.7, by: 1 / 3,
+  /** This wide (a share of his radius), born this share of it. */
+  wide: 1.25, born: 0.8,
+  /** Whole until this share of the life, then thinned evenly to nothing by its end. */
+  hold: 0.5,
+  /** B: the dark edge's copies round a turn, each this strong, pushed out by this many of the bodies' whole dark edge. */
+  edgeCopies: 8, edgeAlpha: 0.5, edgeOut: 1,
+  /** B: the pale shape laid this many times over the edge, so that the puff's inside stays pale over the dark under it. */
+  paleTimes: 4,
+} as const;
+/** The offer the sheet's script named on the dev page: none in the game. */
+const offerNamed = (): string => String((globalThis as { __shuffleDustOffer?: string }).__shuffleDustOffer ?? '');
+
 /** Where the stepping boot stands on the drawn ground: across his bearing, on the side of his turn. `wx`, `wy`: the unit way the boot went on that step (on the ground, not yet made flat). */
 export function shuffleBoot(x: number, y: number, r: number, bearing: number, way: number): { x: number; y: number; wx: number; wy: number } {
   const sign = way < 0 ? -1 : 1;
@@ -71,6 +99,33 @@ export function shuffleDust(book: FrameBook): WorldPainter {
     if (!(r > 0) || t >= 1) return;
     const boot = shuffleBoot(item.x, item.y, r, item.angle, item.facing);
     const mirror = item.facing < 0;
+    const offer = offerNamed();
+    if (offer === 'A' || offer === 'B') {
+      const O = SHUFFLE_OFFER;
+      const gone = thrown(clamp01(t / O.by));
+      const side = mix(D.side, O.to, gone);
+      const ox = item.x + boot.wx * r * side, oy = item.y + boot.wy * r * side * D.flat;
+      const strength = t < O.hold ? 1 : (1 - t) / (1 - O.hold);
+      const thickO = 1 - clamp01(t / D.thickTo);
+      const wideO = r * O.wide * mix(O.born, 1, gone);
+      const pieceInO = clamp01((t - D.pieceFrom) / (D.pieceBy - D.pieceFrom));
+      const edge = edgeAndShadow();
+      const out = (edge.darkInsideL + edge.darkOutsideL) * O.edgeOut;
+      for (const [name, share] of [[SHUFFLE_DUST_FRAMES[0]!, thickO], [SHUFFLE_DUST_FRAMES[1]!, 1 - thickO]] as const) {
+        const f = book(name);
+        if (!f || !(share > 0)) continue;
+        const w = Math.min(wideO, f.wL), h = (w * f.hL) / f.wL, sx = mirror ? -w : w;
+        if (sink.shapeOf) {
+          if (offer === 'B') for (let i = 0; i < O.edgeCopies; i++) {
+            const a = (i / O.edgeCopies) * Math.PI * 2;
+            sink.shapeOf(name, ox + Math.cos(a) * out, oy + Math.sin(a) * out, sx, h, 0, edge.darkRgb, O.edgeAlpha * share * strength, 0.5, 0.5);
+          }
+          for (let i = 0; i < (offer === 'B' ? O.paleTimes : D.times); i++) sink.shapeOf(name, ox, oy, sx, h, 0, D.pale, D.paleAlpha * share * strength, 0.5, 0.5);
+        }
+        if (pieceInO > 0) sink.picture(name, ox, oy, sx, h, 0, WHITE, D.piece * share * strength * pieceInO, 0.5, 0.5);
+      }
+      return;
+    }
     const out = thrown(t), left = 1 - t;
     const thick = 1 - clamp01(t / D.thickTo);
     const bx = boot.x - boot.wx * r * D.back * out, by = boot.y - boot.wy * r * D.back * out * D.flat - r * D.rise * out;

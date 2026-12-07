@@ -1,0 +1,653 @@
+{
+ "main": "c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9",
+ "head": "38f73fcc2151358a1a6ed4383d2bc1db8622b89f",
+ "picks": {
+  "FOUND_of_765": 8,
+  "FAR_radii": 4.0,
+  "CUT_px": {
+   "wide": [
+    220,
+    144
+   ],
+   "phoneUpright": [
+    220,
+    180
+   ]
+  },
+  "PLACE_px": {
+   "wide": [
+    124,
+    72
+   ],
+   "phoneUpright": [
+    136,
+    124
+   ]
+  },
+  "ENLARGE": 2
+ },
+ "windows": {
+  "wide": {
+   "level": "LA1.1",
+   "ride": "judged/la1-1-none-seed-20261202-wide.json",
+   "seed": 20261202,
+   "ticksAfterTheStep": 6,
+   "theStepsTicks": [
+    44641,
+    44653,
+    44664
+   ],
+   "hisStillsTick": 44664,
+   "riderTakenOverAtTick": 44391,
+   "pxPerL": 64.91815476190476,
+   "steps": [
+    {
+     "step": 1,
+     "theStepsTick": 44641,
+     "tick": 44647,
+     "puffsTheSceneListed": 1,
+     "theirSteps": "44641",
+     "ways": "1",
+     "hisPose": "rest",
+     "hisGroundPointPx": [
+      1040.0,
+      903.6
+     ],
+     "hisRadiusPx": 38.95,
+     "T": {
+      "differPx": 1259,
+      "lighterPxByFound": 950,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 12.7,
+      "mostChangeOf255": 47.0,
+      "box": [
+       1024,
+       892,
+       1075,
+       929
+      ],
+      "breadthPx": 52,
+      "middle": [
+       1050.9,
+       912.0
+      ],
+      "middleFromHisGroundPointPx": [
+       10.9,
+       8.4
+      ],
+      "middleFromHisGroundPointRadii": 0.35,
+      "farthestDifferingPxRadii": 0.98
+     },
+     "A": {
+      "differPx": 1327,
+      "lighterPxByFound": 1128,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 31.7,
+      "mostChangeOf255": 89.7,
+      "box": [
+       1080,
+       880,
+       1127,
+       917
+      ],
+      "breadthPx": 48,
+      "middle": [
+       1104.6,
+       900.5
+      ],
+      "middleFromHisGroundPointPx": [
+       64.7,
+       -3.1
+      ],
+      "middleFromHisGroundPointRadii": 1.66,
+      "farthestDifferingPxRadii": 2.24
+     },
+     "B": {
+      "differPx": 1396,
+      "lighterPxByFound": 1083,
+      "darkerPxByFound": 1,
+      "meanChangeOfLightOf255": 27.9,
+      "mostChangeOf255": 95.7,
+      "box": [
+       1080,
+       880,
+       1128,
+       917
+      ],
+      "breadthPx": 49,
+      "middle": [
+       1104.6,
+       900.7
+      ],
+      "middleFromHisGroundPointPx": [
+       64.6,
+       -2.9
+      ],
+      "middleFromHisGroundPointRadii": 1.66,
+      "farthestDifferingPxRadii": 2.26
+     },
+     "pxAdiffersFromT": 2586,
+     "pxBdiffersFromA": 1393,
+     "pxWhereBisDarkerThanAbyFound": 550,
+     "theBoxAllThreeChangePx": [
+      105,
+      50
+     ]
+    },
+    {
+     "step": 2,
+     "theStepsTick": 44653,
+     "tick": 44659,
+     "puffsTheSceneListed": 2,
+     "theirSteps": "44641 44653",
+     "ways": "1 1",
+     "hisPose": "rest",
+     "hisGroundPointPx": [
+      1045.9,
+      877.8
+     ],
+     "hisRadiusPx": 38.95,
+     "T": {
+      "differPx": 2730,
+      "lighterPxByFound": 2353,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 22.9,
+      "mostChangeOf255": 91.3,
+      "box": [
+       1012,
+       868,
+       1074,
+       929
+      ],
+      "breadthPx": 63,
+      "middle": [
+       1044.8,
+       901.2
+      ],
+      "middleFromHisGroundPointPx": [
+       -1.1,
+       23.3
+      ],
+      "middleFromHisGroundPointRadii": 0.6,
+      "farthestDifferingPxRadii": 1.38
+     },
+     "A": {
+      "differPx": 1364,
+      "lighterPxByFound": 1245,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 55.4,
+      "mostChangeOf255": 142.0,
+      "box": [
+       1081,
+       882,
+       1128,
+       919
+      ],
+      "breadthPx": 48,
+      "middle": [
+       1104.7,
+       901.8
+      ],
+      "middleFromHisGroundPointPx": [
+       58.8,
+       24.0
+      ],
+      "middleFromHisGroundPointRadii": 1.63,
+      "farthestDifferingPxRadii": 2.25
+     },
+     "B": {
+      "differPx": 1425,
+      "lighterPxByFound": 1161,
+      "darkerPxByFound": 13,
+      "meanChangeOfLightOf255": 44.4,
+      "mostChangeOf255": 136.0,
+      "box": [
+       1081,
+       882,
+       1129,
+       919
+      ],
+      "breadthPx": 49,
+      "middle": [
+       1104.7,
+       902.2
+      ],
+      "middleFromHisGroundPointPx": [
+       58.8,
+       24.4
+      ],
+      "middleFromHisGroundPointRadii": 1.63,
+      "farthestDifferingPxRadii": 2.27
+     },
+     "pxAdiffersFromT": 4094,
+     "pxBdiffersFromA": 1425,
+     "pxWhereBisDarkerThanAbyFound": 982,
+     "theBoxAllThreeChangePx": [
+      118,
+      62
+     ]
+    },
+    {
+     "step": 3,
+     "theStepsTick": 44664,
+     "tick": 44670,
+     "puffsTheSceneListed": 2,
+     "theirSteps": "44653 44664",
+     "ways": "1 1",
+     "hisPose": "wrongFoot",
+     "hisGroundPointPx": [
+      1053.1,
+      868.5
+     ],
+     "hisRadiusPx": 38.95,
+     "T": {
+      "differPx": 2177,
+      "lighterPxByFound": 1835,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 20.3,
+      "mostChangeOf255": 75.0,
+      "box": [
+       1011,
+       854,
+       1082,
+       902
+      ],
+      "breadthPx": 72,
+      "middle": [
+       1045.7,
+       881.5
+      ],
+      "middleFromHisGroundPointPx": [
+       -7.4,
+       13.0
+      ],
+      "middleFromHisGroundPointRadii": 0.38,
+      "farthestDifferingPxRadii": 1.23
+     },
+     "A": {
+      "differPx": 1528,
+      "lighterPxByFound": 1367,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 42.2,
+      "mostChangeOf255": 138.7,
+      "box": [
+       1077,
+       885,
+       1129,
+       923
+      ],
+      "breadthPx": 53,
+      "middle": [
+       1100.3,
+       905.4
+      ],
+      "middleFromHisGroundPointPx": [
+       47.1,
+       37.0
+      ],
+      "middleFromHisGroundPointRadii": 1.54,
+      "farthestDifferingPxRadii": 2.21
+     },
+     "B": {
+      "differPx": 1586,
+      "lighterPxByFound": 1285,
+      "darkerPxByFound": 5,
+      "meanChangeOfLightOf255": 34.5,
+      "mostChangeOf255": 134.3,
+      "box": [
+       1076,
+       885,
+       1129,
+       923
+      ],
+      "breadthPx": 54,
+      "middle": [
+       1099.8,
+       905.8
+      ],
+      "middleFromHisGroundPointPx": [
+       46.7,
+       37.3
+      ],
+      "middleFromHisGroundPointRadii": 1.53,
+      "farthestDifferingPxRadii": 2.22
+     },
+     "pxAdiffersFromT": 3705,
+     "pxBdiffersFromA": 1586,
+     "pxWhereBisDarkerThanAbyFound": 943,
+     "theBoxAllThreeChangePx": [
+      119,
+      70
+     ]
+    }
+   ],
+   "T_middleMovesFromStepToStepPx": [
+    19.1,
+    12.1
+   ],
+   "A_middleMovesFromStepToStepPx": [
+    27.7,
+    17.5
+   ],
+   "B_middleMovesFromStepToStepPx": [
+    27.9,
+    17.7
+   ]
+  },
+  "phoneUpright": {
+   "level": "LA1.1",
+   "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "seed": 20261202,
+   "ticksAfterTheStep": 6,
+   "theStepsTicks": [
+    44809,
+    44821,
+    44832
+   ],
+   "hisStillsTick": 44832,
+   "riderTakenOverAtTick": 44357,
+   "pxPerL": 96.44169222903548,
+   "steps": [
+    {
+     "step": 1,
+     "theStepsTick": 44809,
+     "tick": 44815,
+     "puffsTheSceneListed": 1,
+     "theirSteps": "44809",
+     "ways": "1",
+     "hisPose": "rest",
+     "hisGroundPointPx": [
+      728.2,
+      1527.8
+     ],
+     "hisRadiusPx": 57.87,
+     "T": {
+      "differPx": 1815,
+      "lighterPxByFound": 1286,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 18.9,
+      "mostChangeOf255": 76.0,
+      "box": [
+       707,
+       1488,
+       782,
+       1538
+      ],
+      "breadthPx": 76,
+      "middle": [
+       735.5,
+       1515.5
+      ],
+      "middleFromHisGroundPointPx": [
+       7.3,
+       -12.3
+      ],
+      "middleFromHisGroundPointRadii": 0.25,
+      "farthestDifferingPxRadii": 0.98
+     },
+     "A": {
+      "differPx": 253,
+      "lighterPxByFound": 132,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 7.5,
+      "mostChangeOf255": 45.7,
+      "box": [
+       682,
+       1436,
+       707,
+       1469
+      ],
+      "breadthPx": 26,
+      "middle": [
+       691.6,
+       1459.4
+      ],
+      "middleFromHisGroundPointPx": [
+       -36.6,
+       -68.4
+      ],
+      "middleFromHisGroundPointRadii": 1.34,
+      "farthestDifferingPxRadii": 1.74
+     },
+     "B": {
+      "differPx": 273,
+      "lighterPxByFound": 70,
+      "darkerPxByFound": 31,
+      "meanChangeOfLightOf255": 7.9,
+      "mostChangeOf255": 44.7,
+      "box": [
+       680,
+       1436,
+       707,
+       1471
+      ],
+      "breadthPx": 28,
+      "middle": [
+       691.1,
+       1460.1
+      ],
+      "middleFromHisGroundPointPx": [
+       -37.1,
+       -67.7
+      ],
+      "middleFromHisGroundPointRadii": 1.33,
+      "farthestDifferingPxRadii": 1.74
+     },
+     "pxAdiffersFromT": 2068,
+     "pxBdiffersFromA": 212,
+     "pxWhereBisDarkerThanAbyFound": 111,
+     "theBoxAllThreeChangePx": [
+      103,
+      103
+     ]
+    },
+    {
+     "step": 2,
+     "theStepsTick": 44821,
+     "tick": 44827,
+     "puffsTheSceneListed": 2,
+     "theirSteps": "44809 44821",
+     "ways": "1 1",
+     "hisPose": "rest",
+     "hisGroundPointPx": [
+      703.4,
+      1572.4
+     ],
+     "hisRadiusPx": 57.87,
+     "T": {
+      "differPx": 4599,
+      "lighterPxByFound": 3771,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 16.4,
+      "mostChangeOf255": 70.3,
+      "box": [
+       687,
+       1541,
+       806,
+       1598
+      ],
+      "breadthPx": 120,
+      "middle": [
+       747.8,
+       1573.3
+      ],
+      "middleFromHisGroundPointPx": [
+       44.4,
+       0.9
+      ],
+      "middleFromHisGroundPointRadii": 0.77,
+      "farthestDifferingPxRadii": 1.78
+     },
+     "A": {
+      "differPx": 1532,
+      "lighterPxByFound": 1317,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 39.2,
+      "mostChangeOf255": 110.3,
+      "box": [
+       734,
+       1478,
+       779,
+       1530
+      ],
+      "breadthPx": 46,
+      "middle": [
+       755.8,
+       1506.1
+      ],
+      "middleFromHisGroundPointPx": [
+       52.4,
+       -66.3
+      ],
+      "middleFromHisGroundPointRadii": 1.46,
+      "farthestDifferingPxRadii": 1.88
+     },
+     "B": {
+      "differPx": 1667,
+      "lighterPxByFound": 1056,
+      "darkerPxByFound": 246,
+      "meanChangeOfLightOf255": 31.2,
+      "mostChangeOf255": 108.7,
+      "box": [
+       734,
+       1477,
+       780,
+       1532
+      ],
+      "breadthPx": 47,
+      "middle": [
+       756.8,
+       1506.1
+      ],
+      "middleFromHisGroundPointPx": [
+       53.3,
+       -66.3
+      ],
+      "middleFromHisGroundPointRadii": 1.47,
+      "farthestDifferingPxRadii": 1.91
+     },
+     "pxAdiffersFromT": 6131,
+     "pxBdiffersFromA": 1637,
+     "pxWhereBisDarkerThanAbyFound": 1152,
+     "theBoxAllThreeChangePx": [
+      120,
+      122
+     ]
+    },
+    {
+     "step": 3,
+     "theStepsTick": 44832,
+     "tick": 44838,
+     "puffsTheSceneListed": 2,
+     "theirSteps": "44821 44832",
+     "ways": "1 1",
+     "hisPose": "wrongFoot",
+     "hisGroundPointPx": [
+      652.8,
+      1584.4
+     ],
+     "hisRadiusPx": 57.87,
+     "T": {
+      "differPx": 3919,
+      "lighterPxByFound": 3107,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 15.3,
+      "mostChangeOf255": 61.7,
+      "box": [
+       623,
+       1551,
+       723,
+       1618
+      ],
+      "breadthPx": 101,
+      "middle": [
+       678.7,
+       1591.2
+      ],
+      "middleFromHisGroundPointPx": [
+       25.9,
+       6.8
+      ],
+      "middleFromHisGroundPointRadii": 0.46,
+      "farthestDifferingPxRadii": 1.27
+     },
+     "A": {
+      "differPx": 2744,
+      "lighterPxByFound": 2419,
+      "darkerPxByFound": 0,
+      "meanChangeOfLightOf255": 41.5,
+      "mostChangeOf255": 129.3,
+      "box": [
+       683,
+       1498,
+       753,
+       1554
+      ],
+      "breadthPx": 71,
+      "middle": [
+       720.5,
+       1528.1
+      ],
+      "middleFromHisGroundPointPx": [
+       67.7,
+       -56.3
+      ],
+      "middleFromHisGroundPointRadii": 1.52,
+      "farthestDifferingPxRadii": 2.02
+     },
+     "B": {
+      "differPx": 2936,
+      "lighterPxByFound": 1888,
+      "darkerPxByFound": 417,
+      "meanChangeOfLightOf255": 33.2,
+      "mostChangeOf255": 131.0,
+      "box": [
+       683,
+       1497,
+       754,
+       1555
+      ],
+      "breadthPx": 72,
+      "middle": [
+       721.3,
+       1528.1
+      ],
+      "middleFromHisGroundPointPx": [
+       68.5,
+       -56.3
+      ],
+      "middleFromHisGroundPointRadii": 1.53,
+      "farthestDifferingPxRadii": 2.05
+     },
+     "pxAdiffersFromT": 6663,
+     "pxBdiffersFromA": 2918,
+     "pxWhereBisDarkerThanAbyFound": 2144,
+     "theBoxAllThreeChangePx": [
+      132,
+      122
+     ]
+    }
+   ],
+   "T_middleMovesFromStepToStepPx": [
+    39.4,
+    19.4
+   ],
+   "A_middleMovesFromStepToStepPx": [
+    89.0,
+    18.3
+   ],
+   "B_middleMovesFromStepToStepPx": [
+    90.4,
+    18.2
+   ]
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Ogres three quick steps of Wrong Foot IN THE GAME, no dust, T as it is and two offers, computer and upright phone at true size and the place enlarged, a scratch - main c1274b26 - 1724x1930.png",
+  "bytes": 2881797,
+  "size": [
+   1724,
+   1930
+  ]
+ }
+}
