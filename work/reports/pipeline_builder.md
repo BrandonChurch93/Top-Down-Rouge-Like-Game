@@ -2,6 +2,14 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 5:13 PM MT: THE EARLY VIEWS READ FOR A NAME THAT POINTS AT NOTHING (my pick of 5:12 PM): none found, no clause written
+
+A read by a probe of mine at data set 0d23a57c (STATED until a test holds it; the figures are the probe's):
+
+- src/data/first-run.json: every name in a `settings` list of its 13 parts is an entry of src/data/settings.json (0 missing of 1,356 entries read against).
+- src/data/levels.json: 224 fights in the 8 lands; each fight that is not the lord's names a card (`cardName`), and each of the 72 card names is the shown name of a body of the Bestiary in src/data/catalogue.json; src/data/boss-cards.json holds 72 cards (9 a land).
+- No clause written: pipeline/tests/firstrun.test.mjs and the levels' reader already stop by name on a fight with no card; a second clause of the same would hold nothing new. No commit of code.
+
 ## Dec 6, 2026, 5:11 PM MT: THE LOOPS READ FOR A START THAT ENDS THEM (my pick of 5:10 PM): none found; one clause holds it
 
 The code commit is b492f43523bb0928b9f9b47ee0a1a963914f9f1b, on DV-T55a 78ba220f. No data moves.
