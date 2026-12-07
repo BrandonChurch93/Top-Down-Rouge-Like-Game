@@ -53,6 +53,10 @@ export const ROWS: readonly Row[] = [
     reason: 'A ride of the rules alone, the stick never touched, in which one Brigand Crossbowman walks, winds up, strikes and recovers whole in the window, kept as a replay and its facts for the sheet of his lifted keys (the game\'s own stills, tick by tick): beside-ride.mjs\'s ride, rule for rule, a stored ride\'s start with its level changed, firstRun false, the app\'s own view of the window (src/world/rider/dev/ride-view.mjs) and, with --kept, keptAlive. A replay it writes is not a player\'s ride. The row is carried by its file\'s owner by the lead\'s ruling of Dec 5, 2026, 3:31 PM MT.',
   },
   {
+    file: 'assets-src/rider/death-white.mjs', owner: 'the knight\'s painter (Q4)', sets: ['start'],
+    reason: 'A ride of the rules alone in which the knight is ridden to a named place of the first level and stands there until he is felled, kept as a replay and its facts (<name>.ride.json) for the game\'s own page, for the sheet of the white of the lethal hit and the first pictures of the death moment (its head: the lead\'s row O1801 of Dec 6, 2026, 5:56 PM MT): the start of replays/la1-1-death.json with the app\'s own view of the window handed (src/world/rider/dev/ride-view.mjs), as landed-ride.mjs hands it; the tool holds the stick towards the place and lets it go there. A replay it writes is not a player\'s ride.',
+  },
+  {
     file: 'pipeline/drawn-over-cut.mjs', owner: 'the screens\' helper (G2)', sets: ['bare'],
     reason: 'The table of what is drawn above its cut at the closer start (the lead\'s row of Dec 6, 2026, 5:18 AM MT: a table by script, nothing built): directorPlan makes the rules\' own fixture for its reader of the data alone, to ask the director\'s plan of each level\'s seconds; the fixture\'s state is not kept, no step is ridden and no figure of the table is a ride\'s ("No ride", its own words).',
   },
