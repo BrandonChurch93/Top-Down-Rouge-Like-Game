@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 3:21 AM MT: each killed elite's one chest on the tick he dies, in play (code 86153e3ec on f46a2ce5; no data moved by this rev)
+
+**`tests/data/first-level-end-in-play.test.ts`, 10 tests (one new):** exact rules D1 (l.47): "Each killed elite and middle boss drops its one chest, not the last boss." Before this the file held the count from above only ("no more chests than the level has elites and fights before its last") and a fight's chest on its kill's tick. Now, of the first level ridden whole: for each elite that came (`eliteArrived`), no more than one death; if he died, one `chestDropped` of the contract's source `elite` on the tick of his death; the chests of that source are as many as the elites that died; the chests of the source `boss` are as many as the fights killed before the last; and there is no chest of another kind. The two sources are the contract's words (ChestSource), typed so that tsc holds them.
+
+**MEASURED, seed 1 (the test's own print):** 5 elites came, 5 died, each with his one chest on that tick; 1 of a fight's; 6 chests in all.
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): asked for the source `war` in place of `elite`, it fails with "elite enemy_la1_ironclad_captain: expected +0 to be 1". An ask I wrote and took out before the commit: that the chest lies where the elite died (it does, MEASURED on seed 1); no line of the plan I found says where a chest lies, so the test does not ask it.
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:17:37 to 3:20:57 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 105 files, 539 passed, 0 failed, 0 skipped (the list ran 3:17:53 to 3:20:30 AM); pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**NOT DONE:** an elite that leaves and is not killed (none on seed 1: all 5 died); the same ask on a level of three fights; stored rides not played.
+
 ## Dec 7, 2026, 3:13 AM MT: a caught boss that leaves, in the land after the first ride's (code def5da7b6 on 88b9a065; no data moved by this rev)
 
 **`tests/data/caught-runner-in-play.test.ts`, 15 tests (10 were there, the same 5 on a third ride):** the land after the first ride's, its first level of more fights than the first level's (land 2's level 3, read, not typed: the home land's number and one). A gold amount is credited times the land's factor (BALANCE.md l.412, `land_gold_step` 0.25) and the gold's multiplier of that step. The pile's ask is now exact in its count: the fights won are the caught one's place and one (none got away, none stands), where it asked for more than one before; in land 2 the caught one is the level's first fight.
