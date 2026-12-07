@@ -22,7 +22,7 @@ Orders: the lead's 8:19 PM ((1) the play record of the landed main and the judge
 - NOT RUN: the whole `npm test` (the lead's rule); a build of ab6d126e (no src, tool or data moved over 6315bbcc, whose build stands in dist).
 - PICKS: none new.
 
-**Not mine, said.** tests/ui/ride-list.test.ts and tests/ui/fit/patience.ts (the riders builder's time-limit red of his sixth ride): answered to him and to the lead at 8:42 and 8:43 PM.
+**Not mine, said.** tests/ui/ride-list.test.ts and tests/ui/fit/patience.ts (the riders builder's time-limit red of his sixth ride): answered to him and to the lead at 8:42 PM. SLIP: my line to the lead carried 8:43 PM and the clock read before it showed 8:42:49, a minute ahead; put right here and in the hand-in mail.
 
 **The ogre's look** was stopped by me at 8:21 PM for (1), two of its four clips done and sheeted (Breaker Charge 1, Quake Stomp 1); it goes on after the lead's question on the flash.
 
