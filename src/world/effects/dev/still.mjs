@@ -1171,13 +1171,23 @@ try {
         const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
         const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
-        for (const way of [null, 'A', 'B', 'C']) {
-          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.ogreDustAs(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow(), log: window.effectsDev.stepsLog() }; }, [way]);
+        // --ogreways bare,S,T,nobody: the pictures of each tick in place of the first sheet's four (`nobody`: the fight's body left out of the drawn copy);
+        // --ogrestand dx,dy,age: a STAND-IN step laid at each tick so far off the rider, so many ticks old (dev.ts, ogreStepHere: a ride no Ogre stands in)
+        const ways = typeof a.ogreways === 'string' ? a.ogreways.split(',').map((x) => (x === 'bare' ? null : x)) : [null, 'A', 'B', 'C'];
+        const stand = typeof a.ogrestand === 'string' ? a.ogrestand.split(',').map(Number) : null;
+        for (const way of ways) {
+          const shot = await w.page.evaluate(([o, sd]) => {
+            const d = window.effectsDev;
+            const stood = sd ? d.ogreStepHere(sd[0], sd[1], sd[2]) : null;
+            const laid = o === 'nobody' ? d.ogreDustAs(null, true) : d.ogreDustAs(o);
+            const counts = d.show(1);
+            return { laid, stood, url: d.png(1), unpainted: counts.unpainted, knight: d.riderNow(), log: d.stepsLog() };
+          }, [way, stand]);
           const file = save(`ogre-${name}-t${t}-${way ?? 'bare'}.png`, shot.url);
-          facts.push({ ...base, file, what: way ?? 'bare', laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight, boss: shot.log.boss, card: shot.log.card, steps: shot.log.steps.length });
+          facts.push({ ...base, file, what: way ?? 'bare', laid: shot.laid, stood: shot.stood, unpainted: shot.unpainted, knight: shot.knight, boss: shot.log.boss, card: shot.log.card, steps: shot.log.steps.length });
           console.log(`effects still: ${file}`);
         }
-        await w.page.evaluate(() => window.effectsDev.ogreDustAs(null));
+        await w.page.evaluate(() => { window.effectsDev.ogreDustAs(null); window.effectsDev.ogreStepHere(null); });
       }
       writeFileSync(`${OUT}/ogre-${name}.json`, JSON.stringify(facts));
       await w.context.close();

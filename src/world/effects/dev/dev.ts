@@ -79,7 +79,7 @@ import { crankGlint, crankGlintFacts } from './crank';
 import type { CrankGlintWay, CrankSpin } from './crank';
 import { CRANK_WIND_KEY, crankSpins } from '../../../sim/boss/marksman-la1';
 import { MARKSMAN_KEY } from '../../../sim/boss/marksman';
-import { QUARRELMASTER_PART, aimMarginRad, aimOf, bigMomentOf, bowAt, layeredPainter, layeredPoseAt, quarrelmasterBody, shoulderOf, strongerLaid } from '../../bodies/big/index';
+import { OGRE_PART, QUARRELMASTER_PART, aimMarginRad, aimOf, bigMomentOf, bowAt, layeredPainter, layeredPoseAt, ogreBody, quarrelmasterBody, shoulderOf, strongerLaid } from '../../bodies/big/index';
 import type { LayeredBody } from '../../bodies/big/index';
 import { DOWN_FRAME, STRONGER_DOWN_FRAME } from '../../bodies/big/layered';
 import { STRONGER_PICTURE } from '../../bodies/big/big';
@@ -579,6 +579,10 @@ function watchSteps(st: State, events: readonly unknown[]): void {
 let ogreDustWay: OgreDustWay | null = null;
 /** For a film's measure alone: the fight's body left out of the copy the scene draws (the twin picture that says which px are his: his two boots' span is read from it). */
 let ogreNobody = false;
+/** A STAND-IN STEP for a sheet of floors (a ride no Ogre stands in): one step, shown on the tick it was laid alone, in the copy the scene draws. */
+let ogreStood: { at: number; step: StepSeen } | null = null;
+let ogreStandR: number | null = null;
+const ogreSteps = (now: number): readonly StepSeen[] => (ogreStood && ogreStood.at === now ? [...stepsSeen, ogreStood.step] : stepsSeen);
 const OGRE_DUST_BASE = Number.MAX_SAFE_INTEGER - 8000;
 const OGRE_DUST_MOST = 64;
 const ogreDustOf = new Map<number, StepSeen>();
@@ -589,7 +593,7 @@ function withOgreDust(st: State): State {
   if (!ogreDustWay) return st;
   const now = st.clock.tick, life = ogreDustLife();
   const twins: unknown[] = [];
-  for (const s of stepsSeen) {
+  for (const s of ogreSteps(now)) {
     const age = now - s.tick;
     if (age < 0 || age >= life || twins.length >= OGRE_DUST_MOST) continue;
     const id = OGRE_DUST_BASE - twins.length;
@@ -2420,11 +2424,23 @@ const effectsDev = {
     else unregister('shape', PYRE_LOOK, ANY);
     const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h), life = ogreDustLife();
     const px = (x: number, y: number): { px: number; py: number } => ({ px: Math.round((width / 2 + (x - v.x) * k) * 100) / 100, py: Math.round((height / 2 + (y - v.y) * k) * 100) / 100 });
-    const live = stepsSeen.filter((s) => st.clock.tick - s.tick >= 0 && st.clock.tick - s.tick < life).map((s) => {
+    const live = ogreSteps(st.clock.tick).filter((s) => st.clock.tick - s.tick >= 0 && st.clock.tick - s.tick < life).map((s) => {
       const b = ogreBoot(s);
       return { tick: s.tick, age: st.clock.tick - s.tick, t: (st.clock.tick - s.tick) / life, way: s.way, body: { ...px(s.x, s.y), rPx: Math.round(s.r * k * 100) / 100 }, boot: px(b.x, b.y) };
     });
     return { way, lifeTicks: life, piecesL: ogreDustPieces(frameInfo), live };
+  },
+  /**
+   * A STAND-IN STEP of the shuffle dust for a sheet of floors (the lead's mail of Dec 7, 2026, 6:47 AM MT: the puff "on the palest and on the darkest floor of
+   * land 1"; the page's ride of those levels reaches no Ogre): one step laid `age` ticks ago, so far off the rider, of the Ogre's own body radius as his
+   * painter of the game reads it from the data (../../bodies/big/ogre.ts, ogreBody), facing the rider. It is shown on this tick alone, in the copy the scene draws; null takes it away. NO BODY stands at it.
+   */
+  ogreStepHere(dxL: number | null, dyL = 0, age = 0, way = 1): { tick: number; age: number; px: number; py: number; rPx: number } | null {
+    if (dxL === null) { ogreStood = null; return null; }
+    const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h), now = st.clock.tick;
+    const x = st.rider.pos.x + dxL, y = st.rider.pos.y + dyL, r = (ogreStandR ??= ogreBody(OGRE_PART).radiusL);
+    ogreStood = { at: now, step: { tick: now - age, id: -1, body: 'stand-in', x, y, r, bearing: Math.atan2(st.rider.pos.y - y, st.rider.pos.x - x), way: way < 0 ? -1 : 1, state: 'stand-in', rider: { x: st.rider.pos.x, y: st.rider.pos.y } } };
+    return { tick: now, age, px: Math.round((width / 2 + (x - v.x) * k) * 100) / 100, py: Math.round((height / 2 + (y - v.y) * k) * 100) / 100, rPx: Math.round(r * k * 100) / 100 };
   },
   /**
    * THE CRANK'S GLINT OF A SHEET (see `crankWrap`): the offer the page lays on the Quarrelmaster's crank while the rules spin it, from the next picture on;
