@@ -2127,11 +2127,13 @@ function ringLines(): { rim: { goldRgb: number; darkRgb: number; goldPx: number;
  * on), `rgb` the colour the hit's own shape is laid in where a painter lays it plain (its white shape under on, and the capped shape
  * under reduced, which is on's colour: ../plan.ts, reducedHitTint); absent, as the painters lay it. `hitLays` counts those shapes.
  */
-async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean; flash?: boolean }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built', hit: { flashing?: string; rgb?: number } | null = null): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number; hitLays: number }> {
+async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean; flash?: boolean }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built', hit: { flashing?: string; rgb?: number; added?: number } | null = null): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number; hitLays: number; addedLays: number }> {
   const bit = veteranBit();
   if (bit === 0 && bodies.some((b) => b.veteran === true)) throw new Error('the world\'s flags carry no veteran bit: no item can say a veteran');
   const ringLight = veteranRing().lightRgb, ringAs = ringLightAs(ring);
-  let ringLays = 0, hitLays = 0;
+  let ringLays = 0, hitLays = 0, addedLays = 0;
+  const added = hit?.added ?? 0;
+  if (!Number.isInteger(added) || added < 0) throw new Error('the added key is asked by a whole count of adds, 0 for the flat shape as built');
   const painters = bodies.map((b) => {
     const big = BIG_LINES.find((l) => l.look === b.look && l.form === b.form);
     const small = big ? null : BODIES.find((x) => (x.part === b.look || x.id === b.look) && x.forms.includes(b.form)) ?? null;
@@ -2226,6 +2228,30 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     // THE HIT'S LEVER: the hit's own shape is a flash frame laid plain (no tint): the page lays it in the colour the lever names
     const hitShape = name.includes('/flash-') && tint === PLAIN_TINT;
     if (hitShape) hitLays++;
+    // THE ADDED KEY, A LEVER OF A SHEET AND NOTHING BUILT (the lead's line of Dec 6, 2026, 10:30 PM MT: "the bodys own key
+    // added over itself in the hits colour, to keep the darkest lines: ONE SHEET FIRST"): in the place of the hit's flat
+    // shape the page lays THE FRAME THE SHAPE WAS MADE FROM, the body's own key, in the hit's colour by the blend `add`,
+    // `added` times, each at the opacity the painter handed for the shape (so the pale lay of `reduced` stays the pale lay).
+    // A dark pixel added to itself stays dark, a lit one goes toward the colour. The way of the trial edgeDarkOn above,
+    // here for any body, baked or not, and counted.
+    if (hitShape && added > 0) {
+      const from = madeFrom(name);
+      const u = from === null ? null : frame(from);
+      if (!u) throw new Error(`"${name}": the sheets hold no frame this shape was made from: the key cannot be added`);
+      for (let n = 0; n < added; n++) {
+        const k = new Sprite(u);
+        k.anchor.set(ax, ay);
+        k.position.set(x * px, y * px);
+        k.scale.set((sx * px) / u.width, (sy * px) / u.height);
+        k.rotation = rot;
+        k.tint = hit?.rgb ?? tint;
+        k.alpha = alpha;
+        k.blendMode = 'add';
+        row.addChild(k);
+        addedLays++;
+      }
+      return;
+    }
     const s = new Sprite(t);
     s.anchor.set(ax, ay);
     s.position.set(x * px, y * px);
@@ -2238,7 +2264,7 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
   }) as WorldSink['picture'];
   for (let n = 0; n < bodies.length; n++) painters[n]!.painter(itemOf(n, at.x, at.y), sinkOf(picture, () => { throw new Error('a free body laid a shape: the outline\'s still lays pictures alone'); }));
   app.renderer.render(app.stage);
-  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames, ringLays, hitLays };
+  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames, ringLays, hitLays, addedLays };
 }
 /** How far a body walks in one tick at its own pace of the plan, in L: its roster's gait (../plan.ts, bodyOfPlan) by the setting speed_<gait>. */
 function thawStepL(id: string, elite: boolean): number {
