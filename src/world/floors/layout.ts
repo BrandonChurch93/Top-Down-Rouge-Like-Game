@@ -150,7 +150,8 @@ function spotOf(kind: DecalKind, k: number, ix: number, iy: number, s: Spot): vo
     s.scale = 1;
     if (kind.sizes !== undefined || kind.lean !== undefined) {
       // A size and a lean of its own (look.ts, `sizes`, `lean`): from a third number of the cell, so that neither
-      // follows its frame, its place or its mirror. No row of the game names either; then nothing here is summed.
+      // follows its frame, its place or its mirror. The small stones and the flowers name both (look.ts, TUFT); for
+      // a kind that names neither nothing here is summed.
       const q = cellHash(ix, iy, k + 301);
       if (kind.sizes !== undefined) s.scale = kind.sizes[0] + (kind.sizes[1] - kind.sizes[0]) * share8(q, 0);
       if (kind.lean !== undefined && kind.turns === 'none') s.rot = (share8(q, 8) * 2 - 1) * kind.lean;
@@ -196,8 +197,8 @@ export function decals(cx: number, cy: number, w: number, h: number, keep: numbe
 }
 
 /**
- * The decals of ANOTHER ROW of kinds that touch the box, on a ground with no deck: a sheet's reading of an offer
- * (look.ts, TUFTS_OFFER), never the game's; the game lays `decals`. `kinds` stands kind for kind where DECALS
+ * The decals of ANOTHER ROW of kinds that touch the box, on a ground with no deck: a sheet's reading of an offer,
+ * or a test's of the row as it was, never the game's; the game lays `decals`. `kinds` stands kind for kind where DECALS
  * does, so that a kind keeps its own cells; handed DECALS itself it is `decals` with no deck, part for part
  * (tests/world/floors/tufts.test.ts).
  */

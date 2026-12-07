@@ -26,7 +26,7 @@
 //                    with the base tile laid at TILE_L times the data's start of the view (...-dense-whole,
 //                    -dense-bare), for the sheet of assets-src/floor-la1/proof_dense.py; then the whole once
 //                    more, which must be the still to the byte.
-//   --tufts          THE TUFTS NOT ALL ALIKE, an offer (courtyard.ts, pngTufts; look.ts, TUFTS_OFFER): the same state
+//   --tufts          THE TUFTS NOT ALL ALIKE, an offer (courtyard.ts, pngTufts and TUFTS_OFFER): the same state
 //                    drawn three times more: the bare field as the game lays it (...-today-bare), the whole and the
 //                    bare field with the offer's row of small stones and flowers (...-tufts-whole, -tufts-bare), for
 //                    the sheet of assets-src/floor-la1/proof_tufts.py; then the whole once more, which must be the

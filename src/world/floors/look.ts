@@ -44,12 +44,12 @@ export interface DecalKind {
   readonly turns: 'any' | 'quarter' | 'none';
   /**
    * Each picture of the kind at a size of its own: the least and the greatest share of the sides it was painted at,
-   * a cell's by a number of its own (layout.ts). None: as painted. NO ROW OF THE GAME NAMES IT (TUFTS_OFFER does).
+   * a cell's by a number of its own (layout.ts). None: as painted. The small stones and the flowers name it (TUFT).
    */
   readonly sizes?: readonly [number, number];
   /**
    * A kind that is not turned leans: at most this far either way, in radians, a cell's by a number of its own
-   * (layout.ts). None: upright. NO ROW OF THE GAME NAMES IT (TUFTS_OFFER does).
+   * (layout.ts). None: upright. The small stones and the flowers name it (TUFT).
    */
   readonly lean?: number;
   /** How solid it is drawn, 0 to 1: under 1 the grass under it shows through. */
@@ -163,32 +163,26 @@ const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'pa
  * same field of 40 tiles a side); drawn as painted the lots are smaller, fewer lie too near another, and 0.580
  * hold one. No hand was laid on the lay for it (`tries` and `apartL` stand): `share` alone says what lies, 0.73,
  * from 0.65, whose 0.65 x 0.79 = 0.513 already stood 0.047 under what lay.
+ * THE TUFTS NOT ALL ALIKE (blind reading 3, reader 8: the same small flower tuft marked as a repeat, the yellow one 6
+ * to 10 times in a picture, the violet 2 to 8 times, one group of four pebbles four times; the lead's ruling of Dec
+ * 7, 2026, 1:35 AM MT: "the cure that costs no byte first (size by the number of the cell, a small lean, the violet
+ * named as often as the yellow), on ONE sheet before it is cut in"; the lead on that sheet, 2:33 AM MT: "Q1 YES, the
+ * least size about 0.8 of the painted size (the violet no longer a speck) ... cut it in"). The same cells hold a tuft
+ * as before, each still as painted or mirrored by its cell's number; the same six pictures, no byte of the pack.
+ * PICK (TUFT and the flowers' row), none a number of the game:
+ *  - `sizes`: 0.8 to 1 of the painted sides (the least by the lead's ruling), never larger than painted (at the
+ *    closer start a tuft is already drawn larger than it was cut, and a larger one is softer);
+ *  - `lean`: 0.2 radians either way (about 11 degrees): a flower still stands and a stone's shade still falls its way;
+ *  - the flowers' row names the violet as often as the yellow (until Dec 7, 2026 the yellow twice of three).
+ * tests/world/floors/tufts.test.ts holds the row and that the cut moved the tufts alone.
  */
+const TUFT = { sizes: [0.8, 1], lean: 0.2 } as const;
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },
   PAVING,
-  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
-  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
+  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1, ...TUFT },
+  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1, ...TUFT },
 ];
-
-/**
- * AN OFFER, IN NO GAME YET: THE TUFTS NOT ALL ALIKE (blind reading 3, reader 8: the same small flower tuft marked as
- * a repeat, the yellow one 6 to 10 times in a picture, the violet 2 to 8 times, one group of four pebbles four times;
- * the lead's ruling of Dec 7, 2026, 1:35 AM MT: "the cure that costs no byte first (size by the number of the cell, a
- * small lean, the violet named as often as the yellow), on ONE sheet before it is cut in"). The game lays DECALS; a
- * sheet's page lays this row in its place (layout.ts, decalsBy; tests/world/floors/dev/courtyard.ts, groundTufts). The same
- * cells hold a tuft as today, each still as painted or mirrored by its cell's number.
- * PICK, none a number of the game:
- *  - `sizes`: 0.72 to 1 of the painted sides, never larger than painted (at the closer start a tuft is already drawn
- *    larger than it was cut, and a larger one is softer);
- *  - `lean`: 0.2 radians either way (about 11 degrees): a flower still stands and a stone's shade still falls its way;
- *  - the flowers' row names the violet as often as the yellow (today the yellow twice of three).
- */
-const TUFTS: Readonly<Record<string, Partial<DecalKind>>> = {
-  stones: { sizes: [0.72, 1], lean: 0.2 },
-  flowers: { frames: ['flowers_yellow', 'flowers_violet'], sizes: [0.72, 1], lean: 0.2 },
-};
-export const TUFTS_OFFER: readonly DecalKind[] = DECALS.map((kind) => (TUFTS[kind.name] ? { ...kind, ...TUFTS[kind.name] } : kind));
 
 /**
  * THE BRIDGE'S DECK (the lead's word of Dec 4, 2026, 10:00 AM MT, (b): "the kept floor with its paving laid denser

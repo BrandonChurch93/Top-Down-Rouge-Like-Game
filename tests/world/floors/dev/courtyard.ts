@@ -22,7 +22,7 @@ import type { WorldDoor } from '../../../../src/world/index';
 import { LANDS, paintGround } from '../../../../src/world/floors/index';
 import { PAINTED_L, PART, TILE_L, decalsBy, feetOf, keepShare, tiles } from '../../../../src/world/floors/layout';
 import type { FloorPart } from '../../../../src/world/floors/layout';
-import { DECALS, TUFTS_OFFER } from '../../../../src/world/floors/look';
+import { DECALS } from '../../../../src/world/floors/look';
 import { PARTS, PILLAR, partOf, pillarsOf, rideToCrowd, rideToward, startCourtyard } from './courtyard-ride';
 import type { Crowd, CrowdWay, Part, PillarAt, Ridden } from './courtyard-ride';
 
@@ -89,7 +89,7 @@ const groundDense: WorldPainter = (item, sink) => {
 };
 
 /**
- * THE TUFTS NOT ALL ALIKE, AN OFFER (look.ts, TUFTS_OFFER; the lead's ruling of Dec 7, 2026, 1:35 AM MT: "the cure
+ * THE TUFTS NOT ALL ALIKE, AN OFFER (TUFTS_OFFER below; the lead's ruling of Dec 7, 2026, 1:35 AM MT: "the cure
  * that costs no byte first ..., on ONE sheet before it is cut in: the same field before and after"). The game's own
  * ground painter is run and what it would draw is held back and read: it must be, picture for picture, the lay this
  * page asks of the layout with the game's own row (so the page's box, word of quality and feet are the game's); then
@@ -99,6 +99,13 @@ const groundDense: WorldPainter = (item, sink) => {
  * offer; assets-src/floor-la1/proof_tufts.py reads the two STILLS at those places and so reads the drawn picture.
  */
 type Tuft = Pick<FloorPart, 'frame' | 'x' | 'y' | 'sx' | 'sy' | 'rot' | 'alpha'>;
+/**
+ * THE OFFER'S ROW, kind for kind where the game's stands. The offer of Dec 7, 2026 (sizes, a lean, the violet as often
+ * as the yellow) WAS CUT IN by the lead's ruling of 2:33 AM MT: the game's row is that offer now, so until a new
+ * offer is written here the page's two lays are one, and proof_tufts.py's proof that the two stills differ fails, as
+ * it should: that sheet is of its own tree (23c601e4d954a87ecbc1555eab9dbab7e6ceec43).
+ */
+const TUFTS_OFFER: typeof DECALS = DECALS;
 const TUFT = new RegExp(`^${PART}/(stones|flowers)_[a-z]+$`);
 const TUFTS: { today: Tuft[]; offer: Tuft[]; others: number } = { today: [], offer: [], others: 0 };
 const groundTufts: WorldPainter = (item, sink) => {

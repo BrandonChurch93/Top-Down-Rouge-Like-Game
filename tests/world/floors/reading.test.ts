@@ -17,8 +17,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
 import { settingNumber } from '../../../src/data/settings';
-import { LAYERS, PAINTED_L, TILE_L, decals, keepShare, lotsIn, tiles } from '../../../src/world/floors/layout';
+import { LAYERS, PAINTED_L, TILE_L, decalsBy, keepShare, lotsIn, tiles } from '../../../src/world/floors/layout';
 import { READ_MS } from './limits';
+import { DECALS_WERE } from './tufts-were';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const HERE = import.meta.dirname;
@@ -118,7 +119,14 @@ function viewOf(p: Place): { pxPerL: number; widthL: number; heightL: number } {
   return { pxPerL: v.pxPerL / zoom, widthL: v.widthL * zoom, heightL: v.heightL * zoom };
 }
 
-/** The layouts of a packet's pictures: `tileL` the base's side as the readers read it (READ_L for the two records, the game's own for the third). */
+/**
+ * The layouts of a packet's pictures: `tileL` the base's side as the readers read it (READ_L for the two records, the game's own for the third).
+ * THE TUFTS ARE LAID AS THE READERS READ THEM: all three readings were before the cut of Dec 7, 2026 (the tufts not
+ * all alike: look.ts, TUFT; the lead's ruling of 2:33 AM MT, made on the third reading's own finding), so a record is
+ * held against the game's row with the small stones and the flowers as they then were (./tufts-were.ts): as painted,
+ * upright, the yellow named twice of three. tufts.test.ts holds that the cut moved the tufts alone and that the lay
+ * by a row is the game's lay for the game's row. The tufts not all alike have had no reading.
+ */
 function layouts(pictures: readonly Place[], tileL: number = READ_L): unknown {
   return {
     made_by: 'tests/world/floors/reading.test.ts (FLOORS_WRITE=1 npx vitest run tests/world/floors/reading.test.ts)',
@@ -131,7 +139,7 @@ function layouts(pictures: readonly Place[], tileL: number = READ_L): unknown {
         lay: p.lay, window: p.window, ...(p.view ? { view: p.view } : {}), width: w.width, height: w.height, pxPerL: round(v.pxPerL), cx: p.cx, cy: p.cy, tileL, mirrored: false, quality: 'high',
         ...(p.part ? { planted: { x0, y0, x1: x0 + side, y1: y0 + side, shift_px: PART_SHIFT_TILES.map((t) => Math.round(t * tileL * v.pxPerL)) } } : {}),
         layers: LAYERS.map((l) => ({ ox: round(l.ox), oy: round(l.oy), alpha: l.alpha })),
-        parts: decals(p.cx, p.cy, v.widthL, v.heightL, keepShare('high'), tiles(p.cx, p.cy, v.widthL, v.heightL, [], tileL)).map((q) => ({ frame: q.frame, x: round(q.x), y: round(q.y), sx: round(q.sx), sy: round(q.sy), rot: round(q.rot), alpha: q.alpha })),
+        parts: decalsBy(DECALS_WERE, p.cx, p.cy, v.widthL, v.heightL, keepShare('high'), tiles(p.cx, p.cy, v.widthL, v.heightL, [], tileL)).map((q) => ({ frame: q.frame, x: round(q.x), y: round(q.y), sx: round(q.sx), sy: round(q.sy), rot: round(q.rot), alpha: q.alpha })),
       };
     }),
   };
@@ -161,7 +169,7 @@ describe.each(PACKETS)('packet $number of the blind reading (LR330 (1), Proof 1;
   // decals as painted have had none.
   const key = (): Key => JSON.parse(readFileSync(join(ROOT, 'assets-src', 'floor-la1', 'proof', packet.key), 'utf8')) as Key;
 
-  it(`${packet.layouts} is the lay that was read: but for the paving (then the six groups, each whole) and the decals' sides (then their files', today their paint's) it is what the layout gives today`, { timeout: READ_MS }, () => {
+  it(`${packet.layouts} is the lay that was read: but for the paving (then the six groups, each whole), the decals' sides (then their files', today their paint's) and the tufts (then all alike) it is what the layout gives today`, { timeout: READ_MS }, () => {
     expect(existsSync(file)).toBe(true);
     type Part = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number };
     type Picture = { window: string; cx: number; cy: number; parts: Part[] };
@@ -313,7 +321,7 @@ describe('packet 3 of the blind reading: the floor as the game lays it today, on
   type Picture = { lay: string; window: string; view?: string; pxPerL: number; tileL: number; parts: Part[] };
   const today = (): { pictures: Picture[] } => layouts(THIRD, TILE_L) as { pictures: Picture[] };
 
-  it(`${PACKET_3.layouts} is what the layout gives today, the base at the game's own side`, { timeout: READ_MS }, () => {
+  it(`${PACKET_3.layouts} is the lay that was read: but for the tufts (then all alike) it is what the layout gives today, the base at the game's own side`, { timeout: READ_MS }, () => {
     const text = JSON.stringify(today(), null, 1) + '\n';
     if (process.env.FLOORS_WRITE) writeFileSync(file, text);
     expect(existsSync(file), `${PACKET_3.layouts}: FLOORS_WRITE=1 npx vitest run tests/world/floors/reading.test.ts`).toBe(true);
