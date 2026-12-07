@@ -16,23 +16,23 @@ OF WHAT OPENS OUT OF PLAY, named by the chest's three alone (evolve_fuse_choice,
 
 ## What a ride's screen names or waits for and the ride lets go
 
-KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT: "A: YES, by the hold menus, your pick: rows and files stay"). 5 files, 3,619,612 B loaded, 868,741 B as fetched: held for the menus, so let go at a land's load, though a carried layout of a ride names the row or a ride's screen waits for it. Why none is drawn, each by its own proof: `pipeline/art/ui_kit.mjs` (`NOT_DRAWN_YET`, each row with its proof; `src/ui/tail-plates.json`, the composer's table of tall kinds) and `tests/world/kit/ui_kit.let_go.test.ts`.
+KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT: "A: YES, by the hold menus, your pick: rows and files stay"). 5 files, 3,619,612 B loaded, 733,000 B as fetched: held for the menus, so let go at a land's load, though a carried layout of a ride names the row or a ride's screen waits for it. Why none is drawn, each by its own proof: `pipeline/art/ui_kit.mjs` (`NOT_DRAWN_YET`, each row with its proof; `src/ui/tail-plates.json`, the composer's table of tall kinds) and `tests/world/kit/ui_kit.let_go.test.ts`.
 
 MEASURED here by the game's own composer on every carried layout in every window of its family (the windows below): of the 117 pictures of the pack that are not of a run, none is drawn on a carried layout that stands in a ride which has let it go; this script and its --check stop where one is. NOT SEEN by this measure: a picture a painter lays by code at a ride's own moment from the game's state, which no carried layout holds (so banner.danger.tall, which the composer lays for a boss's name of two lines and no carried sample asks for, is of a run by its row, not by this table).
 
 | File | px | Bytes loaded | Bytes as fetched | Rows | Named by the carried layouts of | Waited for by | Why it is not drawn | Carried layouts the composer draws it on |
 |---|---|---:|---:|---|---|---|---|---:|
-| `kit/icon.chevrons.danger.png` | 134 x 102 | 54,672 | 11,729 | icon.chevrons.danger |  | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
-| `kit/icon.guide_arrow.elite.png` | 112 x 112 | 50,176 | 10,207 | icon.guide_arrow.elite |  | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
-| `kit/light.ray.not_approved.png` | 147 x 1024 | 602,112 | 153,042 | light.ray.not_approved |  | chest | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
-| `kit/plate.boss_name.tall.png` | 1809 x 195 | 1,411,020 | 268,115 | plate.boss_name.tall |  | hud | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
+| `kit/icon.chevrons.danger.webp` | 134 x 102 | 54,672 | 6,900 | icon.chevrons.danger |  | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
+| `kit/icon.guide_arrow.elite.webp` | 112 x 112 | 50,176 | 6,568 | icon.guide_arrow.elite |  | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
+| `kit/light.ray.not_approved.webp` | 147 x 1024 | 602,112 | 107,182 | light.ray.not_approved |  | chest | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
+| `kit/plate.boss_name.tall.webp` | 1809 x 195 | 1,411,020 | 186,702 | plate.boss_name.tall |  | hud | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
 | `kit/section.strip.iron.webp` | 1896 x 198 | 1,501,632 | 425,648 | section.strip, section.strip.iron | chest, teach_captions |  | the composer lays it as its tall kind on those screens (`src/ui/tail-plates.json`) | 0 |
 
 WHERE THE PAGE DRAWS NO PICTURE YET (a stand-in by code in a carried layout of a ride, in whose box the measure lays the picture that will stand there): 1 picture the ride has let go. Nothing of this is drawn today, so it is no fault of this table; the one who binds the picture there says so to the kit first, and its hold is worked out anew.
 
 | File | Hold | Carried layouts of a ride whose stand-in it will take the place of |
 |---|---|---|
-| `kit/well.art.chosen.png` | menus | 12: buy_confirm/focus_trap_computer, buy_confirm/focus_trap_computer_t125, buy_confirm/focus_trap_computer_t150, buy_confirm/focus_trap_ipad, ... |
+| `kit/well.art.chosen.webp` | menus | 12: buy_confirm/focus_trap_computer, buy_confirm/focus_trap_computer_t125, buy_confirm/focus_trap_computer_t150, buy_confirm/focus_trap_ipad, ... |
 
 ## The widest draw
 
