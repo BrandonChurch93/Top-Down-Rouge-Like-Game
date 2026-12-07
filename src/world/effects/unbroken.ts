@@ -26,6 +26,7 @@
 // A function of its item and of the sink: no clock of the wall, no random number, no memory. No length, speed
 // or time of the game is typed here: every figure below is a share.
 import type { WorldItem, WorldPainter } from '../../contracts/world';
+import { flareLaid } from './flare';
 import { WINGS } from './mutations';
 import { BULWARK, BULWARK_PART, bulwarkWave } from './open';
 import type { EffectSettings, FrameBook, SettingsOf } from './steel';
@@ -82,6 +83,7 @@ export function unbrokenWave(book: FrameBook, settings: SettingsOf, paintedL: nu
     if (!(a > 0)) return;
     const k = (front * CHARGE_WAVE.warmAt) / paintedL;
     sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, 0, WINGS.tint, a * CHARGE_WAVE.warmBody, f.ax, f.ay, false);
-    sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, 0, WINGS.tint, a * CHARGE_WAVE.warmGlow, f.ax, f.ay, true);
+    // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+    if (flareLaid(sink)) sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, 0, WINGS.tint, a * CHARGE_WAVE.warmGlow, f.ax, f.ay, true);
   };
 }

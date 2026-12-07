@@ -298,6 +298,16 @@ function roomOver(elements: readonly LayoutElement[], word: LayoutElement): numb
   return Math.max(NONE, top - ceiling);
 }
 
+/**
+ * How far over their rest the words begin their fall, in the file's units, the hand AS LAID before `handParts`
+ * (the apps builder's ask of Dec 6, 2026, 2:19 PM MT, for the frame of the effects painter's paint: the sparks
+ * are struck from where the words stood at the strike). The very measure the drop uses (PICK W2, `roomOver`);
+ * it reads the elements and changes none.
+ */
+export function handWordsDrop(elements: readonly LayoutElement[], word: LayoutElement): number {
+  return roomOver(elements, word);
+}
+
 /** The words on a frame: their light as said, their size and their box grown about their middle, lifted by the fall still to go. */
 function dropped(word: LayoutElement, said: WordsShare, room: number): LayoutElement {
   const faint = lit(word, said.light);
