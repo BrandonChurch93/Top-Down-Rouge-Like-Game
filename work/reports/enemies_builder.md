@@ -9,10 +9,12 @@ nothing of it is built or run. Lines are game-plan/ENEMIES-behaviours.md unless 
 
 AS BUILT (read): the tier is the level's number alone. `tougher(state, ctx)` of src/sim/enemies/reads.ts
 l.67 is `level >= tier2_from_level`; `tierNum` (l.72) and guardHalfOf (index.ts l.1102) read it, and through
-them every regular body of the level, the level's new role too, from step 0: the Swarmer's and the
-Flanker's timing, the Shieldbearer's arc, the Charger's lane, the Skirmisher's, Splitter's, Summoner's
-cooldown, the Sapper's, Flier's radius, the Burrower's strip and dig, the Banner's targets, the Splitter's
-children, the Plunderer's rest. No rule names tier_first_beat_s. The scene paints by the same number
+them every regular body of the level, the level's new role too, from step 0: the Shieldbearer's arc, the
+Charger's lane, the Skirmisher's, Splitter's, Summoner's cooldown, the Sapper's, Flier's radius, the
+Burrower's strip and dig, the Banner's targets, the Splitter's children, the Plunderer's rest. NOT FOUND by
+grep (no read of a tougher measure in their hands): the tougher Swarmer's 1.85 s cooldown (l.88) and the
+tougher Flanker's 0.52 s lead (l.137); whether they are built under another name is UNKNOWN to me now, and
+I look before the build. No rule names tier_first_beat_s. The scene paints by the same number
 (src/scenes/level/model.ts l.2335 and pictureOf l.2856; level-looks.ts l.28; src/world/sheets/levels.ts
 l.110 lists ONE picture of a regular for a level: the first under level 6, the further from it).
 
@@ -57,9 +59,10 @@ WHAT THE SCENE MUST KNOW: today one word, the level's number. With this rule it 
   tests/world/bodies/tougher-level.test.ts hold "from the level's start".
 
 WHAT WOULD MOVE (STATED by grep and by reading, not run)
-- Stored rides: ONE, judged/la1-10-all-seed-20261203-ipad.json (level 10: its Swarmers are tougher from step
-  0 today and plain under this rule). The other 16 are of levels 1 and 5 and cannot move: under level 6 the
-  rule reads nothing and draws nothing.
+- Stored rides: ONE can move, judged/la1-10-all-seed-20261203-ipad.json (level 10: every regular with a
+  tougher card is tougher from step 0 today, and plain in the pursuit rows under this rule); whether it does
+  is measured on the rev. The other 16 are of levels 1 and 5 and cannot move: under level 6 the rule reads
+  nothing and draws nothing.
 - Tests of other owners that name a level from 6 on: 31 files (tests/sim/boss 20; tests/bots 5; world/rider
   2; sound, sim/weapons, doorways, app one each); those that ride the real loop there may find other cases.
   By what they hold: tests/scenes/level/picture.test.ts and level-looks.test.ts, tests/world/sheets/
