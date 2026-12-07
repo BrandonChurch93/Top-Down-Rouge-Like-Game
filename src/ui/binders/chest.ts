@@ -23,7 +23,7 @@ import { lineCount, needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
 import { designBox, ownMargin } from '../window-rule';
 import { nameOf, words as said } from '../words';
-import { firstChestLesson, layFirstChestLesson } from './g2/first-chest-lesson';
+import { firstChestLesson, firstChestLessonBox, layFirstChestLesson } from './g2/first-chest-lesson';
 
 export const screens = ['chest'] as const;
 
@@ -1020,13 +1020,24 @@ function footGap(elements: LayoutElement[] | undefined): number {
   return boxOf(lower)[Y]! >= bottom(upper) - HAIR ? boxOf(lower)[Y]! - bottom(upper) : 0;
 }
 
+/** The gap under the chest's foot in a file's window and Text size, as the page reads it (`footGap`), for the tests. */
+export const chestFootGap = (file: LayoutFile, sibling?: (moment: string) => LayoutFile | null): number => footGap(sibling?.(PAIR_FILE)?.elements ?? file.elements);
+
 /**
  * Where a file lets the chest end: the foot of the chest's own box in it, lifted until every button of the
- * file that stands under the chest's top, across the landing's span, is `gap` clear of it.
+ * file that stands under the chest's top, across the landing's span, is `gap` clear of it, and the place of the
+ * first chest's lesson with them.
  */
-function footOn(elements: LayoutElement[], chest: LayoutElement, span: number[], gap: number): number {
+function footOn(elements: LayoutElement[], chest: LayoutElement, span: number[], gap: number, file: Pick<LayoutFile, 'shape' | 'text_scale'>): number {
   const buttons = elements.filter((el) => el.pin === undefined && (el.text_key === KEY_COLLECT || el.text_key === KEY_REDRAW || el.text_key === KEY_SKIP));
-  return Math.min(bottom(chest), ...buttons.filter((b) => besideX(boxOf(b), span) && boxOf(b)[Y]! > boxOf(chest)[Y]!).map((b) => boxOf(b)[Y]! - gap));
+  const under = buttons.map(boxOf);
+  // THE FIRST CHEST'S LESSON (the mapper's O1869: on the upright phone at Text 125 the lesson's plate touched
+  // the chest's foot): the plate stands over Skip on the moving parts of the run's first chest (addendum 030,
+  // rule 13), under the chest on the upright phone. Its place counts as a button's does on every file that holds
+  // Skip, the lesson standing or not, so the chest of a window keeps its one line on every chest of every ride.
+  const lesson = firstChestLessonBox(file, elements.find((el) => el.pin === undefined && el.text_key === KEY_SKIP));
+  if (lesson !== null) under.push(lesson);
+  return Math.min(bottom(chest), ...under.filter((b) => besideX(b, span) && b[Y]! > boxOf(chest)[Y]!).map((b) => b[Y]! - gap));
 }
 
 /**
@@ -1047,10 +1058,10 @@ function oneChest(elements: LayoutElement[], file: LayoutFile, sibling: ((moment
   const landing = chestOn(sibling?.(LANDING)?.elements ?? []);
   const span = boxOf((landing ?? own).el);
   const gap = footGap(sibling?.(PAIR_FILE)?.elements ?? file.elements);
-  let foot = footOn(file.elements, chestOn(file.elements)?.el ?? own.el, span, gap);
+  let foot = footOn(file.elements, chestOn(file.elements)?.el ?? own.el, span, gap, file);
   for (const list of lists) {
     const stand = chestOn(list);
-    if (stand !== null) foot = Math.min(foot, footOn(list, stand.el, span, gap));
+    if (stand !== null) foot = Math.min(foot, footOn(list, stand.el, span, gap, file));
   }
   const high = span[W]! * (own.high / own.wide);
   own.el.box = [span[X]!, foot - high, span[W]!, high];
