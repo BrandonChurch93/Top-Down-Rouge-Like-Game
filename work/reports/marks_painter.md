@@ -58,9 +58,15 @@ upright phone; the logs out/work/marks/run/ways-strip-<way>-<window>.log, not co
 WHAT THE SHEETS SHOW (looked at; see LOOKED)
 - The step 7 to 8 is the greatest change of ACROSS and of OVER THE SIDES and the one back-and-forth of UP (and
   it is the one step left of the walk DOWN in MARKS 115, Q1). STATED from the counts and the red of the step 8.
-  That it is the hound's box following his drawn frame is my reading of MARKS 115's figure (his box's upper
-  side moves 11.3 px in that step, his walk 4.3 px): not measured anew here, UNKNOWN on these ways. The cause
-  of ACROSS's three other great steps (-3 to -2, 13 to 14, 20 to 21) is UNKNOWN.
+  THE BOX AT THAT STEP (STATED: read from the view's own list in the stills' FACTS.json, the hound's box a
+  step, after the commit of the sheets; no test holds it): his box changes its SIZE with his drawn frame at the
+  steps -14 to -13, -9 to -8, -4 to -3, 2 to 3, 7 to 8, 13 to 14, 18 to 19, 24 to 25 and 29 to 30 (the same
+  steps on every way; a round of 22 steps), and at 7 to 8 the most: 7.0 px lower and 1.6 px narrower in one
+  step on the computer (60 to 53 px high), 8.5 and 1.9 px on the phone, against a walk of 4.3 / 5.1 px a step.
+  It falls on the greatest change of ACROSS and OVER THE SIDES and on the back-and-forth of UP; the step 2 to 3
+  (3.1 px higher) on UP's greatest jump over a tenth of the scale; 13 to 14 on ACROSS's 97 / 141. This is Q1 of
+  MARKS 115 on three more ways; my pick stays (a box that does not change with the frame, the scene builder's;
+  no second law of mine). The cause of ACROSS's steps -3 to -2 and 20 to 21 is UNKNOWN (no frame changes there).
 - OVER THE SIDES: where no weapon's shape lies over the line, a hound crossing a side shows no cut and no fade:
   the listing's line beside him is the ground's own line again, pixel for pixel, and his body covers it as a
   body covers the ground. The fade is seen only above a weapon's shape. What changes on this sheet is at the
