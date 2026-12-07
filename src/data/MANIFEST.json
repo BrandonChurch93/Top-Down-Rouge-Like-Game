@@ -301,7 +301,7 @@
         "enemyKilled.body": 12,
         "enemyKilled.form": 1,
         "enemyKilled.weapon": 6,
-        "enemySpawned.body": 32,
+        "enemySpawned.body": 33,
         "enemySpawned.form": 2,
         "evolved": 1,
         "fieldCleared": 1,
@@ -343,7 +343,7 @@
         "weaponFired": 81
       },
       "cues": 1356,
-      "lines": 2186,
+      "lines": 2187,
       "loose": 126,
       "mapMemberRows": 2650,
       "mapRows": 4248,
@@ -364,7 +364,7 @@
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "a5efab5418701455f2322947268de2386aa3900bf86a05678d74d0ad67c8c3c2",
+  "dataSetHash": "0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -418,8 +418,8 @@
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
     "provenance/settings.json": "3c7504f55c85a2a2ef2c0060873e4237bbf506233489de8b15d83e668a045c64",
-    "provenance/sound-ends.json": "e3b00f69c8ac909c71fc1a1d70b30153848811c466e80a63a8ac664b05302455",
-    "provenance/sound-triggers.json": "1948f78befd898d3e4697ccb137de3b04816aa8903728de269b4dc0ee90edd43",
+    "provenance/sound-ends.json": "a313226beac237f410789036cac98526e06ece12682c6cd5311d786242f3db6c",
+    "provenance/sound-triggers.json": "a01756037a147236a8c3323d870888c7f2706485f18d43cd349fbe5bbc06585c",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
     "provenance/tables.json": "3ef15ff5a74738db813cf7f3a4ee2250429b2148155053c24783cdfe55c29b05",
     "provenance/text.json": "6185d6a3ac68e4459c616c0e3f1c67ecb9ca22f1cfd01051cb94fbba1b63fd23",
@@ -430,7 +430,7 @@
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
     "settings.json": "f428533a5fb4c0c96cf022e4e4c5fa07b5c77ad485cf87f3881abf4a2c61701a",
     "sound-ends.json": "213c94c81e00c782ad8564eea6b08bc958c74c0ededfb5f71799edf9a12c235c",
-    "sound-triggers.json": "ef06c461202ca98a29371d4439ec8bcdfc5d6fc6f5ca01c44c3d38e909ef810b",
+    "sound-triggers.json": "0f98c0b78f6b69731444c546aa39957e296b122bc29a96eb7df7733da3b512ca",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
     "tables.json": "a0594d559318cbec802877d953ff128ab5d00ce380ba5ce2c0bcc4bdd45042ad",
     "text.json": "a28bfb0efa7c8a80fbb08030804f8a704a18004b67d5f7d458ddf662ab399f40",
@@ -458,7 +458,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "779e8b4c247c702a7f812a3ca05b9f1522ef1550bf7334cd672981b241e728f3",
+  "provenanceHash": "92c9960d41ed30daee83a87f6d4ce6fdc2ba5218d61b3cfc639a0c556902ad57",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
