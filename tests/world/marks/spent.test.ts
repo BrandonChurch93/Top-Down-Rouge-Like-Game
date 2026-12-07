@@ -182,6 +182,25 @@ describe('the look of a spent strike (WorldItem.seen; numbers.ts, SPENT; paint.t
     }
   });
 
+  // Added after the red (said in the report): the scene's second row of marks.
+  it('the row `warning` (an event\'s mark is a danger mark): with the word, the same look; a mark that hurts nobody is painted as before the word', () => {
+    const warn = (it: WorldItem): Part[] => {
+      const got = recorder(POINT_L, 0);
+      painter.warning(it, got.sink);
+      return got.parts;
+    };
+    for (const name of NAMES) {
+      const ev = { ...tell(name, 0.4), kind: 'warning' } as WorldItem;
+      expect(warn(spent(ev)), name).toEqual(outlineOf(name));
+      expect(warn(ev), `${name}: with no word`).toEqual(game(tell(name, 0.4)));
+    }
+    for (const look of [painter.NEUTRAL_LOOK, painter.SOLID_LOOK]) {
+      const calm = { ...tell('a disk', 0.4), kind: 'warning', look } as WorldItem;
+      expect(warn(calm).length, look).toBeGreaterThan(0);
+      expect(warn(spent(calm)), look).toEqual(warn(calm));
+    }
+  });
+
   it('what a spent mark costs is no more than its strike; and nothing throws', () => {
     for (const name of NAMES) {
       const struck = game(live(name)).length;

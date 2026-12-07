@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -293,6 +293,28 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
   stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, darkWide(w));
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+/**
+ * A SPENT STRIKE (numbers.ts, SPENT; src/contracts/world.ts, WorldItem.seen; the lead's ruling of Dec 6,
+ * 2026, 5:56 PM MT): the mark of a hazard that is seen and hurts no more. The mark's own card, whole and
+ * still: its two edge lines as `paintDanger` lays them, and nothing inside them. No wash, no front, no fill,
+ * no fuse, no shadow, no notch, no accent: nothing in it hurts now, and nothing in it moves.
+ */
+export function paintSpent(card: Card, sink: WorldSink): void {
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
+  stroke(layer(sink, n.edge, 1), card, n.outsetL, darkWide(w));
+  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+/**
+ * Whether an item is painted spent: its word is the contract's (WorldItem.seen); any other is no word.
+ * The turn is hard: the item of one tick is the strike that hurts, the item of the next the shell, and
+ * nothing is laid between the two (the lead's look of MARKS 84, Dec 6, 2026, 9:50 PM MT).
+ */
+function spentAsked(it: WorldItem): boolean {
+  return it.seen === SPENT.word;
 }
 
 /** The fuse marks of a tell: how many the card counts, and how many of them are left to burn (0 to `count`, a share of one among them). */
@@ -799,9 +821,18 @@ function sweepOf(it: WorldItem, card: Card): Sweep | null {
  * laid on. Of a cone that wears a beam (sweepOf) the plan's cone with its two sides moved out by half the
  * beam's breadth and round about its point: the wash, the two edges and the second listing's pale line all
  * follow it, in the tell from its first tick and in the strike. Every other item's card as it came.
+ * `spent`: the item is painted as a spent strike (spentAsked), in its tell or in its strike.
  */
-function printed(it: WorldItem, card: Card): Card {
+function printed(it: WorldItem, card: Card, spent = false): Card {
   if (card.kind !== 'wedge') return card;
+  if (spent) {
+    // A SPENT beam's fan (numbers.ts, SPENT): the print as its TELL wore it, wherever the beam's line
+    // stands and where none is handed. The strike that hurts falls back to the cone without the word there
+    // (sweepOf, beamHolds); a spent mark's outline is whole and fixed (LR279) and may not jump between the two.
+    const ask = it.mark === undefined ? null : sweepAsk(notchAsk(it.mark).rest, false);
+    const beam = ask !== null && ask.beam ? beamPart(it) : null;
+    return beam !== null && beamHolds(card, beam, false) ? { ...card, pad: beamPad(beam) } : card;
+  }
   const sweep = sweepOf(it, card);
   return sweep && sweep.beam ? { ...card, pad: beamPad(sweep.beam) } : card;
 }
@@ -1116,7 +1147,10 @@ const NO_CUT: Cutter[] = [];
  * the line begins.
  */
 function dangerOf(it: WorldItem, sink: WorldSink): void {
-  const card = printed(it, cardFor(it));
+  const first = cardFor(it);
+  // A spent strike (numbers.ts, SPENT): the mark's outline, still. A patch stays and is never spent.
+  const spent = !patchOf(it, first) && spentAsked(it);
+  const card = printed(it, first, spent);
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const tol = w.pale * STRIP.rimOff;
@@ -1130,7 +1164,8 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   if (!share) return;
   const about = cast ? middleOf(cast.discs) : null;
   const paint = (into: WorldSink): void => {
-    if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
+    if (spent) paintSpent(card, into);
+    else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
     else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
@@ -1177,7 +1212,9 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
       if (h) box = lessOf(sidesOf(h));
     }
   }
-  const card = printed(it, cardFor(it));
+  const first = cardFor(it);
+  // A spent strike's line is the print's as its tell wore it (printed: a cone's alone; a patch is round).
+  const card = printed(it, first, spentAsked(it));
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const tol = w.pale * STRIP.rimOff;
