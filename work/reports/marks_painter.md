@@ -4,6 +4,67 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 91: THE STRAIGHT BITS OF A LINE ARE LAID OVER THEIR NEIGHBOURS (THE LAP OF A LINE'S PIECES AT EACH MEETING); A SHEET FIRST, IN NO ROUND (Dec 6, 2026; written 9:13 PM MT, clock read)
+
+The lead, 8:42 PM MT: "the side line of the T-join at the rim, red first, a sheet first; then the lap of a
+lines pieces at each meeting." Branch `agent/world-marks-strip-end`, over MARKS 90 0d9bfe10. In no round.
+
+THE FAULT (kit/FAULTS.md: a visible seam or edge). STATED, counted by my own probe on the HELD stills of the
+dev lay `closing` made on MARKS 90's source: three single pixels of bare floor in the line of a closing wedge
+with an open hole: computer window, hole before the foot (410, 520), between the pale and the dark line;
+upright phone, hole beyond the foot (574, 582), and narrow safe wedge (664, 521), inside the dark line. Each
+lies beside the island's near point, where the line is laid in straight three-sided bits next to the rounds.
+CAUSE, STATED (read in shapes.ts and src/scenes/level/shapes.ts, not measured on a card): a corner of one bit
+lies on the middle of its neighbour's side; the scene draws each piece as corners joined by straight sides,
+and the two sides part by a share of a pixel.
+
+THE REVS
+- de7052facb61f489d9c936570ae55ccc3e617083 RED: tests/world/marks/line-lap.test.ts, 17 clauses; MEASURED 9:00 PM,
+  the file alone: 6 failed, 11 passed; tsc 0. The list and the build NOT RUN on it.
+- 965dae0818b21aa35e2391f96282f9f674bf5d3a CURE: shapes.ts `stroke(lay, card, g, w, lap, most)`; the bits of
+  closedLine and the kite beside them are laid through `lapped` (moved word for word from hole.ts to shapes.ts,
+  handed on by hole.ts). paint.ts: paintDanger, paintSpent and lineOf hand `lapOf(sink)` and its
+  `STRIP.lapMost` (numbers.ts, by name: an eighth of a screen pixel, a corner at most four laps). The test
+  EDITED after its red, said in the file: the cast of `stroke` is gone; 8 clauses ADDED for the five calls.
+  MEASURED on this tree, each alone and niced, nothing beside: the marks list 9:05 to 9:07 PM, 177 files,
+  3,139 passed, 0 failed, 0 skipped; tsc 0 (9:08 PM); build 0 (9:08 PM). Free space 14,965 MB.
+  MEASURED 9:03 to 9:04 PM: each of the five calls with its lap taken away turns 1 or 2 clauses red; the kite
+  without the lap turns 3 red.
+- This rev: the proof and this report; no code.
+The whole npm test: NOT RUN (the lead's rule of 3:36 AM).
+
+THE SHEET, HELD: `assets-src/marks/proof/Dusk Knight - marks line bits laid over their neighbours before and after HELD - 1656x2345.png`
+(69,511 B), by dev/seen-hole-sheet.py --near 12, which writes no sheet where a row's two stills are one picture.
+BEFORE = the three source files of 0d9bfe10 copied in; AFTER = this tree; 18 stills each (LA2; computer window
+1920x1080 and upright phone 1179x2556; before, beyond, narrow; floor, tell, live); software drawing
+(SwiftShader). MEASURED by the tool, px that differ in the four rows: 4, 1, 6, 1; bare before and painted
+after: 1, 1, 1, 0. STATED (my probe /tmp/dif.py, not a tool of the repo): of 12 marked stills 10 differ, by 1
+to 6 px; 2 (computer window, beyond) by 0; the 6 floors by 0. Every px that differs is one of the three bare
+px turned dark, or a px of wash turned pale at the pale line's side toward the wash (1 to 5 a still).
+I looked at the sheet whole at about 54 percent (its first making, the fourth row then a tell), at its first
+row at about 95 percent and at its third and fourth rows at about 76 percent.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md)
+- Nothing at the size of the game: each change is one pixel. At 7 to 21 times: the three bare px are gone.
+- The pale line's straight bits are an eighth of a pixel wider to every side: 1 to 5 px a still turn from wash
+  to pale. No px outside the mark is painted that was bare, but for the three seams (STATED, the probe).
+- LEFT, STATED: lone px that remain in the stills are tips of pointed slivers, each touching a px of its own
+  colour (the floor's tip in the dark line, the dark line's tip in the pale line; 7 found, all touching).
+- UNREAD: upright phone, narrow: one dark px at the inner corner of the pale line beside the island's near
+  point, before and after alike.
+- The real GPU: UNKNOWN.
+
+PICKS
+- PICK: the lap is the cut's own, `STRIP.lap` and `STRIP.lapMost` (numbers.ts l.343, PICK 27), no new number.
+- PICK: only the straight three-sided bits of a closing wedge with an open hole are lapped, and the kite beside
+  them; boxes and rounds are not (they meet corner for corner; a lap would move every straight edge of every
+  mark by an eighth of a pixel). No card of the game is such a band (fill-join.test.ts, its header): STATED.
+- PICK: dev/rim.ts and the striped patch's line (a round) are left as they were.
+
+NOT DONE: the list of MARKS 90 stands, less this row; plus the unread dark px above.
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 5,263 working minutes at 9:13 PM MT Dec 6.
+
+
 ## MARKS 90: THE IVORY SIDE LINE ENDS AS THE MARK'S PAINT ENDS, WHERE THE RIM CROSSES IT ASLANT; A SHEET FIRST, NOTHING WIRED (Dec 6, 2026; written 8:51 PM MT, clock read)
 
 The lead, 6:57 PM MT: "NEXT, red first: the side line of the T-join at the rim and the closing wedge, as you
