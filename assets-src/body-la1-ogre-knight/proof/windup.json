@@ -1,0 +1,1020 @@
+{
+ "made": "assets-src/body-la1-ogre-knight/windup-proof.py --sheet",
+ "seed": 20261202,
+ "every": 3,
+ "zoom": 3,
+ "stages": {
+  "today": {
+   "tree": "TREE: 45709ae80dda7b8105d22b6223bec5ecbbe36cc0, with 1 uncommitted file(s) of src/ or assets-src/",
+   "keys": {
+    "windup-1": {
+     "sheet": "original/t1_windup.png",
+     "sheetSha256": "cd43f1ae8fec99a8014083b80754177c415cf819ce28a1f0c8cd93f20ea7a33f",
+     "sheetBox": [
+      566,
+      118,
+      1063,
+      608
+     ],
+     "factor": 0.92593,
+     "box": [
+      319,
+      146,
+      460,
+      454
+     ],
+     "setBy": "rear heel"
+    },
+    "windup-2": {
+     "sheet": "original/t1_windup.png",
+     "sheetSha256": "cd43f1ae8fec99a8014083b80754177c415cf819ce28a1f0c8cd93f20ea7a33f",
+     "sheetBox": [
+      1142,
+      116,
+      1620,
+      611
+     ],
+     "factor": 0.92593,
+     "box": [
+      306,
+      142,
+      443,
+      458
+     ],
+     "setBy": "rear heel"
+    },
+    "windup-3": {
+     "sheet": "original/t1_windup.png",
+     "sheetSha256": "cd43f1ae8fec99a8014083b80754177c415cf819ce28a1f0c8cd93f20ea7a33f",
+     "sheetBox": [
+      1685,
+      147,
+      2166,
+      614
+     ],
+     "factor": 0.92593,
+     "box": [
+      275,
+      168,
+      445,
+      432
+     ],
+     "setBy": "rear heel"
+    }
+   },
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       897,
+       2139
+      ],
+      "sidePx": 277,
+      "luminance": 0.2491033597460596
+     },
+     "darkest": {
+      "atPx": [
+       828,
+       69
+      ],
+      "sidePx": 277,
+      "luminance": 0.19748245445836138
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       1334,
+       232
+      ],
+      "sidePx": 230,
+      "luminance": 0.2549408213547651
+     },
+     "darkest": {
+      "atPx": [
+       174,
+       0
+      ],
+      "sidePx": 230,
+      "luminance": 0.1969783045236921
+     }
+    }
+   }
+  },
+  "new": {
+   "tree": "TREE: bcc40d06d6054b4267752b304347d6a65bfdd570, no uncommitted file of src/ or assets-src/",
+   "keys": {
+    "windup-1": {
+     "sheet": "original/t5_windup.png",
+     "sheetSha256": "6a8c2c57fc0ec0c50289224eb5959cd6616dc1830289853a4d584c32c1b5f18e",
+     "sheetBox": [
+      618,
+      143,
+      1041,
+      631
+     ],
+     "factor": 1.01279,
+     "box": [
+      312,
+      106,
+      428,
+      494
+     ],
+     "setBy": "rear heel"
+    },
+    "windup-2": {
+     "sheet": "original/t5_windup.png",
+     "sheetSha256": "6a8c2c57fc0ec0c50289224eb5959cd6616dc1830289853a4d584c32c1b5f18e",
+     "sheetBox": [
+      1164,
+      153,
+      1691,
+      631
+     ],
+     "factor": 1.01279,
+     "box": [
+      282,
+      116,
+      534,
+      484
+     ],
+     "setBy": "rear heel"
+    },
+    "windup-3": {
+     "sheet": "original/t5_windup.png",
+     "sheetSha256": "6a8c2c57fc0ec0c50289224eb5959cd6616dc1830289853a4d584c32c1b5f18e",
+     "sheetBox": [
+      1764,
+      234,
+      2168,
+      636
+     ],
+     "factor": 1.01279,
+     "box": [
+      276,
+      193,
+      409,
+      407
+     ],
+     "setBy": "rear heel"
+    }
+   },
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       897,
+       2139
+      ],
+      "sidePx": 277,
+      "luminance": 0.2491033597460596
+     },
+     "darkest": {
+      "atPx": [
+       828,
+       69
+      ],
+      "sidePx": 277,
+      "luminance": 0.19748245445836138
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       1334,
+       232
+      ],
+      "sidePx": 230,
+      "luminance": 0.2549408213547651
+     },
+     "darkest": {
+      "atPx": [
+       174,
+       0
+      ],
+      "sidePx": 230,
+      "luminance": 0.1969783045236921
+     }
+    }
+   }
+  }
+ },
+ "windows": {
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "zoom": 0.75,
+   "ticksShown": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    50,
+    51
+   ],
+   "firstStillOfEachKey": [
+    0,
+    21,
+    42
+   ],
+   "measured": {
+    "today": {
+     "keys": [
+      {
+       "tick": 0,
+       "key": "windup-1",
+       "widthPx": 133,
+       "heightPx": 132,
+       "changedFromTellsFirst": 0.0,
+       "changedFromIdle": 0.1289
+      },
+      {
+       "tick": 21,
+       "key": "windup-2",
+       "widthPx": 128,
+       "heightPx": 132,
+       "changedFromTellsFirst": 0.27,
+       "changedFromIdle": 0.2593
+      },
+      {
+       "tick": 42,
+       "key": "windup-3",
+       "widthPx": 128,
+       "heightPx": 124,
+       "changedFromTellsFirst": 0.4359,
+       "changedFromIdle": 0.4539
+      }
+     ],
+     "idleBox": [
+      132,
+      138
+     ],
+     "changedFirstToLastOfTell": 0.4205
+    },
+    "new": {
+     "keys": [
+      {
+       "tick": 0,
+       "key": "windup-1",
+       "widthPx": 124,
+       "heightPx": 143,
+       "changedFromTellsFirst": 0.0,
+       "changedFromIdle": 0.2572
+      },
+      {
+       "tick": 21,
+       "key": "windup-2",
+       "widthPx": 155,
+       "heightPx": 142,
+       "changedFromTellsFirst": 0.3666,
+       "changedFromIdle": 0.3066
+      },
+      {
+       "tick": 42,
+       "key": "windup-3",
+       "widthPx": 119,
+       "heightPx": 115,
+       "changedFromTellsFirst": 0.4585,
+       "changedFromIdle": 0.5087
+      }
+     ],
+     "idleBox": [
+      132,
+      138
+     ],
+     "changedFirstToLastOfTell": 0.442
+    }
+   },
+   "todayAndAnewDiffer": [
+    {
+     "floor": "palest",
+     "tick": 0,
+     "differPx": 15464
+    },
+    {
+     "floor": "palest",
+     "tick": 3,
+     "differPx": 15424
+    },
+    {
+     "floor": "palest",
+     "tick": 6,
+     "differPx": 15347
+    },
+    {
+     "floor": "palest",
+     "tick": 9,
+     "differPx": 15270
+    },
+    {
+     "floor": "palest",
+     "tick": 12,
+     "differPx": 15145
+    },
+    {
+     "floor": "palest",
+     "tick": 15,
+     "differPx": 15019
+    },
+    {
+     "floor": "palest",
+     "tick": 18,
+     "differPx": 14988
+    },
+    {
+     "floor": "palest",
+     "tick": 21,
+     "differPx": 16245
+    },
+    {
+     "floor": "palest",
+     "tick": 24,
+     "differPx": 16130
+    },
+    {
+     "floor": "palest",
+     "tick": 27,
+     "differPx": 16013
+    },
+    {
+     "floor": "palest",
+     "tick": 30,
+     "differPx": 15941
+    },
+    {
+     "floor": "palest",
+     "tick": 33,
+     "differPx": 15885
+    },
+    {
+     "floor": "palest",
+     "tick": 36,
+     "differPx": 15793
+    },
+    {
+     "floor": "palest",
+     "tick": 39,
+     "differPx": 15774
+    },
+    {
+     "floor": "palest",
+     "tick": 42,
+     "differPx": 11573
+    },
+    {
+     "floor": "palest",
+     "tick": 45,
+     "differPx": 11860
+    },
+    {
+     "floor": "palest",
+     "tick": 48,
+     "differPx": 11628
+    },
+    {
+     "floor": "palest",
+     "tick": 50,
+     "differPx": 11924
+    },
+    {
+     "floor": "darkest",
+     "tick": 0,
+     "differPx": 15343
+    },
+    {
+     "floor": "darkest",
+     "tick": 3,
+     "differPx": 15314
+    },
+    {
+     "floor": "darkest",
+     "tick": 6,
+     "differPx": 15246
+    },
+    {
+     "floor": "darkest",
+     "tick": 9,
+     "differPx": 15163
+    },
+    {
+     "floor": "darkest",
+     "tick": 12,
+     "differPx": 15039
+    },
+    {
+     "floor": "darkest",
+     "tick": 15,
+     "differPx": 14930
+    },
+    {
+     "floor": "darkest",
+     "tick": 18,
+     "differPx": 14894
+    },
+    {
+     "floor": "darkest",
+     "tick": 21,
+     "differPx": 16133
+    },
+    {
+     "floor": "darkest",
+     "tick": 24,
+     "differPx": 16018
+    },
+    {
+     "floor": "darkest",
+     "tick": 27,
+     "differPx": 15892
+    },
+    {
+     "floor": "darkest",
+     "tick": 30,
+     "differPx": 15811
+    },
+    {
+     "floor": "darkest",
+     "tick": 33,
+     "differPx": 15761
+    },
+    {
+     "floor": "darkest",
+     "tick": 36,
+     "differPx": 15677
+    },
+    {
+     "floor": "darkest",
+     "tick": 39,
+     "differPx": 15663
+    },
+    {
+     "floor": "darkest",
+     "tick": 42,
+     "differPx": 11523
+    },
+    {
+     "floor": "darkest",
+     "tick": 45,
+     "differPx": 11808
+    },
+    {
+     "floor": "darkest",
+     "tick": 48,
+     "differPx": 11573
+    },
+    {
+     "floor": "darkest",
+     "tick": 50,
+     "differPx": 11866
+    }
+   ]
+  },
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "zoom": 0.75,
+   "ticksShown": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    50,
+    51
+   ],
+   "firstStillOfEachKey": [
+    0,
+    21,
+    42
+   ],
+   "measured": {
+    "today": {
+     "keys": [
+      {
+       "tick": 0,
+       "key": "windup-1",
+       "widthPx": 110,
+       "heightPx": 109,
+       "changedFromTellsFirst": 0.0,
+       "changedFromIdle": 0.1277
+      },
+      {
+       "tick": 21,
+       "key": "windup-2",
+       "widthPx": 106,
+       "heightPx": 110,
+       "changedFromTellsFirst": 0.2698,
+       "changedFromIdle": 0.2607
+      },
+      {
+       "tick": 42,
+       "key": "windup-3",
+       "widthPx": 106,
+       "heightPx": 103,
+       "changedFromTellsFirst": 0.4365,
+       "changedFromIdle": 0.4546
+      }
+     ],
+     "idleBox": [
+      110,
+      114
+     ],
+     "changedFirstToLastOfTell": 0.4208
+    },
+    "new": {
+     "keys": [
+      {
+       "tick": 0,
+       "key": "windup-1",
+       "widthPx": 103,
+       "heightPx": 118,
+       "changedFromTellsFirst": 0.0,
+       "changedFromIdle": 0.2577
+      },
+      {
+       "tick": 21,
+       "key": "windup-2",
+       "widthPx": 128,
+       "heightPx": 118,
+       "changedFromTellsFirst": 0.3673,
+       "changedFromIdle": 0.3065
+      },
+      {
+       "tick": 42,
+       "key": "windup-3",
+       "widthPx": 99,
+       "heightPx": 95,
+       "changedFromTellsFirst": 0.4579,
+       "changedFromIdle": 0.5092
+      }
+     ],
+     "idleBox": [
+      110,
+      114
+     ],
+     "changedFirstToLastOfTell": 0.4415
+    }
+   },
+   "todayAndAnewDiffer": [
+    {
+     "floor": "palest",
+     "tick": 0,
+     "differPx": 10589
+    },
+    {
+     "floor": "palest",
+     "tick": 3,
+     "differPx": 10568
+    },
+    {
+     "floor": "palest",
+     "tick": 6,
+     "differPx": 10545
+    },
+    {
+     "floor": "palest",
+     "tick": 9,
+     "differPx": 10494
+    },
+    {
+     "floor": "palest",
+     "tick": 12,
+     "differPx": 10382
+    },
+    {
+     "floor": "palest",
+     "tick": 15,
+     "differPx": 10322
+    },
+    {
+     "floor": "palest",
+     "tick": 18,
+     "differPx": 10300
+    },
+    {
+     "floor": "palest",
+     "tick": 21,
+     "differPx": 11157
+    },
+    {
+     "floor": "palest",
+     "tick": 24,
+     "differPx": 11080
+    },
+    {
+     "floor": "palest",
+     "tick": 27,
+     "differPx": 10994
+    },
+    {
+     "floor": "palest",
+     "tick": 30,
+     "differPx": 10942
+    },
+    {
+     "floor": "palest",
+     "tick": 33,
+     "differPx": 10905
+    },
+    {
+     "floor": "palest",
+     "tick": 36,
+     "differPx": 10848
+    },
+    {
+     "floor": "palest",
+     "tick": 39,
+     "differPx": 10834
+    },
+    {
+     "floor": "palest",
+     "tick": 42,
+     "differPx": 7953
+    },
+    {
+     "floor": "palest",
+     "tick": 45,
+     "differPx": 8134
+    },
+    {
+     "floor": "palest",
+     "tick": 48,
+     "differPx": 7993
+    },
+    {
+     "floor": "palest",
+     "tick": 50,
+     "differPx": 8171
+    },
+    {
+     "floor": "darkest",
+     "tick": 0,
+     "differPx": 10533
+    },
+    {
+     "floor": "darkest",
+     "tick": 3,
+     "differPx": 10506
+    },
+    {
+     "floor": "darkest",
+     "tick": 6,
+     "differPx": 10482
+    },
+    {
+     "floor": "darkest",
+     "tick": 9,
+     "differPx": 10434
+    },
+    {
+     "floor": "darkest",
+     "tick": 12,
+     "differPx": 10349
+    },
+    {
+     "floor": "darkest",
+     "tick": 15,
+     "differPx": 10274
+    },
+    {
+     "floor": "darkest",
+     "tick": 18,
+     "differPx": 10256
+    },
+    {
+     "floor": "darkest",
+     "tick": 21,
+     "differPx": 11110
+    },
+    {
+     "floor": "darkest",
+     "tick": 24,
+     "differPx": 11022
+    },
+    {
+     "floor": "darkest",
+     "tick": 27,
+     "differPx": 10946
+    },
+    {
+     "floor": "darkest",
+     "tick": 30,
+     "differPx": 10902
+    },
+    {
+     "floor": "darkest",
+     "tick": 33,
+     "differPx": 10844
+    },
+    {
+     "floor": "darkest",
+     "tick": 36,
+     "differPx": 10800
+    },
+    {
+     "floor": "darkest",
+     "tick": 39,
+     "differPx": 10782
+    },
+    {
+     "floor": "darkest",
+     "tick": 42,
+     "differPx": 7927
+    },
+    {
+     "floor": "darkest",
+     "tick": 45,
+     "differPx": 8119
+    },
+    {
+     "floor": "darkest",
+     "tick": 48,
+     "differPx": 7965
+    },
+    {
+     "floor": "darkest",
+     "tick": 50,
+     "differPx": 8143
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - The Ogre-Knight's wind-up of the Shield Shove, today's three keys beside the three painted anew, the body alone, upright phone, main d76bc4f5 - 3608x2314.jpg",
+   "bytes": 2634856
+  },
+  {
+   "file": "Dusk Knight - The Ogre-Knight's wind-up of the Shield Shove, today's three keys beside the three painted anew, the body alone, computer, main d76bc4f5 - 3068x2000.jpg",
+   "bytes": 2157316
+  },
+  {
+   "file": "Dusk Knight - The Ogre-Knight's wind-up of the Shield Shove, today's three keys beside the three painted anew, in the real level, computer, main d76bc4f5 - 3144x2295.jpg",
+   "bytes": 2844299
+  }
+ ],
+ "crowd": {
+  "window": "wide",
+  "pxPerL": 64,
+  "tape": {
+   "sha256": "04d9f2630bc6aee75e04d4f504f80386127be56890c6f3bee3cb170a9396ff19",
+   "bytes": 136838,
+   "steps": 24152,
+   "seed": 9,
+   "capRow": "computer",
+   "level": "LA1.10",
+   "buildCommit": "scratch"
+  },
+  "id": 743,
+  "trees": {
+   "today": "45709ae80dda7b8105d22b6223bec5ecbbe36cc0, no uncommitted file of src/ or assets-src/",
+   "new": "bcc40d06d6054b4267752b304347d6a65bfdd570, no uncommitted file of src/ or assets-src/"
+  },
+  "shoves": [
+   {
+    "shove": 1,
+    "firstStep": 18940,
+    "firstTick": 18700,
+    "states": "ttttttttttttttttttttttttttttttttttttttttttttttttttts",
+    "form": "helper",
+    "ofHisLookInTheBox": [
+     1,
+     1
+    ],
+    "bodiesInTheBox": [
+     1,
+     1
+    ]
+   },
+   {
+    "shove": 2,
+    "firstStep": 19678,
+    "firstTick": 19438,
+    "states": "ttttttttttttttttttttttttttttttttttttttttttttttttttts",
+    "form": "helper",
+    "ofHisLookInTheBox": [
+     1,
+     1
+    ],
+    "bodiesInTheBox": [
+     2,
+     3
+    ]
+   }
+  ],
+  "todayAndAnewDiffer": [
+   {
+    "shove": 1,
+    "k": 0,
+    "differPx": 3483
+   },
+   {
+    "shove": 1,
+    "k": 3,
+    "differPx": 3491
+   },
+   {
+    "shove": 1,
+    "k": 6,
+    "differPx": 3471
+   },
+   {
+    "shove": 1,
+    "k": 9,
+    "differPx": 3483
+   },
+   {
+    "shove": 1,
+    "k": 12,
+    "differPx": 3484
+   },
+   {
+    "shove": 1,
+    "k": 15,
+    "differPx": 1594
+   },
+   {
+    "shove": 1,
+    "k": 18,
+    "differPx": 3448
+   },
+   {
+    "shove": 1,
+    "k": 21,
+    "differPx": 3672
+   },
+   {
+    "shove": 1,
+    "k": 24,
+    "differPx": 3689
+   },
+   {
+    "shove": 1,
+    "k": 27,
+    "differPx": 3686
+   },
+   {
+    "shove": 1,
+    "k": 30,
+    "differPx": 3687
+   },
+   {
+    "shove": 1,
+    "k": 33,
+    "differPx": 3653
+   },
+   {
+    "shove": 1,
+    "k": 36,
+    "differPx": 3616
+   },
+   {
+    "shove": 1,
+    "k": 39,
+    "differPx": 3651
+   },
+   {
+    "shove": 1,
+    "k": 42,
+    "differPx": 2866
+   },
+   {
+    "shove": 1,
+    "k": 45,
+    "differPx": 1219
+   },
+   {
+    "shove": 1,
+    "k": 48,
+    "differPx": 2869
+   },
+   {
+    "shove": 1,
+    "k": 50,
+    "differPx": 2899
+   },
+   {
+    "shove": 2,
+    "k": 0,
+    "differPx": 3552
+   },
+   {
+    "shove": 2,
+    "k": 3,
+    "differPx": 1664
+   },
+   {
+    "shove": 2,
+    "k": 6,
+    "differPx": 3600
+   },
+   {
+    "shove": 2,
+    "k": 9,
+    "differPx": 3571
+   },
+   {
+    "shove": 2,
+    "k": 12,
+    "differPx": 3495
+   },
+   {
+    "shove": 2,
+    "k": 15,
+    "differPx": 3655
+   },
+   {
+    "shove": 2,
+    "k": 18,
+    "differPx": 3644
+   },
+   {
+    "shove": 2,
+    "k": 21,
+    "differPx": 3873
+   },
+   {
+    "shove": 2,
+    "k": 24,
+    "differPx": 3901
+   },
+   {
+    "shove": 2,
+    "k": 27,
+    "differPx": 2196
+   },
+   {
+    "shove": 2,
+    "k": 30,
+    "differPx": 3853
+   },
+   {
+    "shove": 2,
+    "k": 33,
+    "differPx": 3810
+   },
+   {
+    "shove": 2,
+    "k": 36,
+    "differPx": 3807
+   },
+   {
+    "shove": 2,
+    "k": 39,
+    "differPx": 3816
+   },
+   {
+    "shove": 2,
+    "k": 42,
+    "differPx": 2839
+   },
+   {
+    "shove": 2,
+    "k": 45,
+    "differPx": 2923
+   },
+   {
+    "shove": 2,
+    "k": 48,
+    "differPx": 1201
+   },
+   {
+    "shove": 2,
+    "k": 50,
+    "differPx": 1219
+   }
+  ],
+  "cutL": {
+   "side": 1.25,
+   "up": 1.6,
+   "down": 0.6
+  }
+ },
+ "eye": {
+  "phoneUpright": "WHETHER A FRESH EYE SEES THE SHOVE COMING (the painter's word after a look at this sheet at its full size, Dec 6, 2026, 6:53 PM MT; no measure, by the kinds of kit/FAULTS.md): TODAY, no: the three keys are one stance with the slab in front, and only the clip's lean and sink move it, so the body reads as standing until it strikes. ANEW, YES THAT SOMETHING COMES, NO THAT IT IS A SHOVE: at tell 21 the outline changes plainly (the slab goes up and out, the body rocks back) and at tell 42 he drops low behind it, so the eye is warned half a second before the strike. BUT key 2 FAULTS: `one thing reads as another`, he reads as staggering back or kicking, not as loading a shove; `motion that stutters or floats`, his front foot is off the ground, where the plan keeps the body planted (ENEMIES-behaviours.md l.36); its upper rim leans back, not forward (l.170). `Flicker or pop`: the three keys are swapped hard at tell 21 and 42 with nothing between, and the strike's first key pops back to a tall standing figure. Key 1 stands 8 percent taller than today's (143 px against 132 on the upright phone). MY PICK: key 1 and key 3 of this take are right; key 2 is not ridden as it is: the 2 takes left go to a key 2 with both feet on the ground, the weight on the rear heel and the slab's upper rim tipped forward.",
+  "wide": "WHETHER A FRESH EYE SEES THE SHOVE COMING (the painter's word after a look at this sheet at its full size, Dec 6, 2026, 6:53 PM MT; no measure, by the kinds of kit/FAULTS.md): TODAY, no: the three keys are one stance with the slab in front, and only the clip's lean and sink move it, so the body reads as standing until it strikes. ANEW, YES THAT SOMETHING COMES, NO THAT IT IS A SHOVE: at tell 21 the outline changes plainly (the slab goes up and out, the body rocks back) and at tell 42 he drops low behind it, so the eye is warned half a second before the strike. BUT key 2 FAULTS: `one thing reads as another`, he reads as staggering back or kicking, not as loading a shove; `motion that stutters or floats`, his front foot is off the ground, where the plan keeps the body planted (ENEMIES-behaviours.md l.36); its upper rim leans back, not forward (l.170). `Flicker or pop`: the three keys are swapped hard at tell 21 and 42 with nothing between, and the strike's first key pops back to a tall standing figure. Key 1 stands 8 percent taller than today's (143 px against 132 on the upright phone). MY PICK: key 1 and key 3 of this take are right; key 2 is not ridden as it is: the 2 takes left go to a key 2 with both feet on the ground, the weight on the rear heel and the slab's upper rim tipped forward.",
+  "crowd": "WHETHER A FRESH EYE SEES THE SHOVE COMING IN THE REAL LEVEL (the painter's word after a look at this sheet at its full size, Dec 6, 2026, 6:53 PM MT; no measure): in both shoves he stands against the knight's horse and under the knight's blows, white from a hit or behind its sparks in many stills of the tell. TODAY the three keys are one figure beside the horse: no. ANEW the three are three figures where he is seen at all (shove 1: tall with the slab on his chest, then reared back with a leg thrown out, then low behind the slab): the change is seen; in shove 2 the hits' white and the knight's sweep cover him in most stills and neither set is read. Key 2 reads here too as a stagger, not as a shove being loaded (`one thing reads as another`)."
+ }
+}
