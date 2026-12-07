@@ -1,5 +1,246 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 45b, for the cut of T54: SOUND 45 over the data's 0a0c299f, whose view holds B137's three start lines; the pairing stands no cue ahead (Dec 6, 2026; written 5:31 PM MT, the clock read)
+
+The order. The lead, 5:03 PM MT: "the data builders 0a0c299fa6bf4d21269ba02c4e0e0ec352680ea4 lays B137 as three
+lines ... ONE sha over 0a0c299f (fetched by its full sha) that makes the three lines, has pairing-ahead.json
+back at {} and tests/sound whole green, with its figures in my mail by 5:35 PM; it then takes the place of
+028a7420." The data builder, 5:02 PM: over his sha with main's src/sound, tests/sound/pairing.test.ts is red
+twice.
+
+Commits over 028a7420 (SOUND 45), on a line of its own that is merged into agent/sound after this hand-in:
+41bab2a9 (the merge of 0a0c299f, fetched by its full sha with 4.4 GB free; it carries main d76bc4f5 and the
+data's other rows), df516459 (src/sound/pairing-ahead.json back at {} by its maker, SOUND_PAIRING_WRITE=1, never
+by hand), and this report. One file of mine moved: src/sound/pairing-ahead.json. src/data/MANIFEST.json is
+moved by the data's merge, not by me. SOUND 46 (1c759bd1, the rides of the second seed and of the away rider
+kept alive) is NOT in this sha: it is not measured whole yet.
+
+MEASURED (alone on this machine, niced, but where I say otherwise):
+- THE HANDED TREE df516459, one chain from 5:05:50 PM: tsc 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files passed, 253 passed, 0 failed, 0 skipped,
+  413.53 s, ended 5:13:00 PM (439 kinds on 16 rides, 304 heard, 135 deaf; 22 listed); npm run build 0, ended
+  5:13:29 PM. "SOUND pairing: 1356 cues by the data's view; 0 ahead of it; triggers of the sound the view does
+  not name: none; triggers of the view the sound does not name: none". Free disk 4.4 GB; git status clean.
+  Beside its first minute (tsc): one name-only git diff and a write of this draft outside the clone. This
+  report is the one file that differs from the measured tree.
+- Her four rides (tests/sound/buzz.test.ts, 8 passed): as at SOUND 45 below, the locks made by the test.
+- THE DEEP FILE on df516459 (SOUND_DEEP=1), the chain's last step, 5:13:29 to 5:31:23 PM: 13 passed, 0 failed,
+  64 rides, 1,071.61 s (1,205 kinds, 784 heard, 421 deaf; 22 listed). Beside its last
+  minutes: the write of this report.
+
+NOT RUN:
+- The whole npm test (the lead's rule).
+- SOUND_KEPT=1, SOUND_REST=1, SOUND_REST_KEPT=1 on this sha (SOUND_KEPT=1 rode 69e259c8: SOUND 45 below).
+- 9338cc8b, the sender of the lock: on no head I hold.
+THROWN AWAY: the run of SOUND_KEPT_AWAY=1 on fd9b1121 (SOUND 46), begun 4:51:59 PM, killed by me at 5:05:16 PM
+for this order: no count of it stands.
+
+PICKS: none new (51 in src/sound and tests/sound, as at SOUND 45).
+
+A LINE OF MINE THAT WAS STALE: "the gate has no SOUND_DEEP step" (my NOT DONE of many revs, SOUND 45 below
+too). tools/gate.mjs l.130 holds the step (read on this head; it stood on 7e5612b0 already). The row is done.
+
+NOT DONE:
+- SOUND 46 (O362's last part): built and pushed as 1c759bd1, SOUND_SEED=1 measured green on it (15 passed, 32
+  rides, 651.08 s, 4:40:31 to 4:51:24 PM, alone); SOUND_KEPT_AWAY=1 and the chain owed; it rides the round
+  after T54.
+- As before: O361 (B247, B668 wait on the scene); the Level Up cue waits for Brandon's letter;
+  sound_skipped_fade_ms is read by nothing; the ride of 9338cc8b when it stands on a head I hold.
+
+## SOUND 45: the Mosquito Queen's wing buzz (B137) is cut at every lane's lock: it starts at her entry and comes back at each strike; a watch over every ride for an end of a loop undone on its own tick (Dec 6, 2026; written 4:36 PM MT, the clock read)
+
+The order. The lead, 12:49 PM MT: "B137 (Bloodfen Mosquito Queen buzz) is never cut ... red first, your pick asked
+before you build". My answer, 1:03 PM. The lead, 1:04 PM: "YES TO BOTH PICKS. START: her entry (enemySpawned.body
+of her body), as the wing loops of the two other Skylords start; the two tell lines go ... RETURN: attackBeat
+strike of the Swoop and of the Cross Swoop ... a PICK of yours, named so in the file, two lines to undo. ENDS
+unchanged. The standing test over every ride (no end of a loop finds nothing and is followed by its start on
+that tick): YES. The row after SOUND 44, red first with her lock and tell on one tick; the three start lines to
+the data builder as his row." The lead, 2:33 PM: "SOUND 45, B137, red first: YES."
+
+Commits over b0341916: fb877a0a (RED), 69e259c8 (GREEN), a21368a1 (the merge of trial/t53 bb603347, the second
+head of T53, fetched by its full sha with 4.7 GB free; the lead, 3:35 PM: "FROM NOW pieces for the round after
+are measured over this head"), and this report. Files of mine: tests/sound/buzz.test.ts and tests/sound/undone.ts
+(new), tests/sound/owed.test.ts, tests/sound/deaf.test.ts, tests/sound/gen/pairing-gen.ts,
+src/sound/pairing-ahead.json (made by its maker, SOUND_PAIRING_WRITE=1, never by hand). No file of another
+owner; src/data/MANIFEST.json not moved by me (the merge carries the one of T53); src/sound/ends.json,
+deaf.json, owed.json and owed-calls.json unmoved. The merge moves no file of src/sound or tests/sound (name-only
+diff a9089586...bb603347: 1,209 names, none of mine). MAIN MOVED WHILE THE CHAIN RODE: 7e5612b0 at 4:09 PM, d76bc4f5 at 4:35 PM (git ls-remote), the landing of T53.
+By the compare of GitHub (read, no fetch) d76bc4f5 is bb603347 and two files more, tools/lib/git-hold.mjs and
+work/PICKS.md, neither mine. NOT MERGED and not measured here: the lead's word is this head, and a merge now
+would hand in a tree no run of mine rode.
+
+THE FAULT. The plan (game-plan/sound/cues.tsv l.449; SOUND.md l.720): "the flight loop from entry on; the cut is
+the moment the loop stops, at the lock of the S1 tell (and of each lane of S4)". The pairing started the loop at
+the tell of the Swoop and of the Cross Swoop and ended it at their lock. The rules say a lane's lock on the first
+tick of its tell, before the tell (the boss roles' commit 9338cc8b, src/sim/boss/skylord.ts, laneLocks; on no
+head I hold). The sound takes events one by one: the lock ended a loop that did not sound yet, or ended it and
+the tell of that tick started it again. The buzz was never cut. On main no body says a lock at all, so the buzz
+began at her first tell and ended at her fall.
+
+WHAT IT HOLDS:
+- The pairing's lines of B137, three, ahead of the data's view by one cue: attackBeat <her body>|Swoop|strike;
+  attackBeat <her body>|Cross Swoop|strike; enemySpawned.body <her body>. The entry stands last so that the maker
+  of the ends, which reads the starts in their order, makes the four ends line for line as they stood (the lock
+  of the Swoop, her fall, the lock of the Cross Swoop, the run's end): src/sound/ends.json is byte for byte the
+  same and still equals the data's view of the ends.
+- tests/sound/buzz.test.ts, eight tests, in every npm test. With events made by hand, in the rules' order: the
+  buzz sounds from her entry; a Swoop's lock and tell on one tick cut it and the strike brings it back; a Cross
+  Swoop's two lanes each cut it and each strike brings it back, a preview does not; a second Swoop cuts it
+  again. On her own four rides of the real boss module (both forms; long, and to her death), with a lock made
+  before each lane's tell: the buzz sounds at her entry, is silent after every tell, is back at every strike
+  while she stands, and ended once a lane at the least. THE LOCKS OF THOSE RIDES ARE MADE BY THE TEST, a
+  stand-in: they prove the sound's lines on the rules' own tells and strikes and nothing of the sender. A ride
+  that says a lock itself is taken as it is: the day 9338cc8b is on the head, the test rides the rules' own
+  locks with no edit.
+- tests/sound/undone.ts, the watch: it hears a ride's moves moment by moment as the sound's own count does and
+  keeps every loop whose end found it not sounding and whose start came after it on that tick. A moment that
+  both ends and starts a loop is no fault (the sound's own rule leaves it sounding), nor is an end that found
+  its loop sounding. Its red control stands in buzz.test.ts.
+- The watch rides every ride: one test in tests/sound/owed.test.ts (every ride of every middle boss) and one in
+  tests/sound/deaf.test.ts (every ride of a level, under each switch).
+
+
+MEASURED (each run alone on this machine, niced, but where I say otherwise):
+- THE WATCH ON THE RIDES AS THEY STOOD, before the cure: tests/sound/owed.test.ts 11 passed (11), 52.31 s (from
+  2:38:38 PM); tests/sound/deaf.test.ts 13 passed (13), 16 rides, 343.82 s (from 2:39:38 PM). No ride of a boss
+  and no ride of a first level holds an end of a loop undone on its own tick.
+- RED fb877a0a, 2:45:31 to 2:45:48 PM: tsc 0; tests/sound/buzz.test.ts 6 failed, 2 passed (8), 2.37 s. One of
+  the six was a fault of the test's own and not of the sound: its last line asked that EVERY ride of her
+  stronger form hold a Cross Swoop, and the ride to her death holds one Swoop only. GREEN asks that SOME ride of
+  the stronger form says both lanes.
+- GREEN 69e259c8, 2:55:25 to 2:55:42 PM: tsc 0; buzz.test.ts, ends.test.ts and pairing.test.ts 3 files passed,
+  28 passed, 0 failed, 1.75 s. "SOUND pairing: 1356 cues by the data's view; 1 ahead of it".
+- Her rides, printed by the test: LA3.2 standing, long: tells of a lane 17 (of the Cross Swoop 0), strikes 17,
+  locks made by the test 17, ends of the buzz 17. LA3.2 chasing, to her death: 1 (0), 1, 1, ends 2. LA3.5, the
+  stronger form, standing, long: 26 (12), 26, 26, ends 26. LA3.5 chasing, to her death: 1 (0), 1, 1, ends 2.
+- 69e259c8, BEFORE THE MERGE, one chain 2:55:57 to 3:21:36 PM: tsc 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files passed, 253 passed, 0 failed, 0 skipped,
+  407.70 s (439 kinds on 16 rides, 304 heard, 135 deaf; 22 listed); npm run build 0; the deep file
+  (SOUND_DEEP=1) 13 passed, 0 failed, 64 rides, 1,085.45 s (1,204 kinds, 783 heard, 421 deaf; 22 listed: one
+  kind more is heard than at SOUND 44, 782 and 422 there). Beside the chain: one git push in its first minute
+  (2:56:11 PM) and writes of this report's draft outside the clone; its counts stand, the time of its first
+  step is no measure.
+- THE KEPT RIDES on 69e259c8 (this rev moves a line), SOUND_KEPT=1, 3:21:44 to 4:08:55 PM, alone but for
+  reads of its own log: 13 passed, 0 failed, 40 rides (16 by a knight who may fall, 24 by a knight kept alive,
+  all 24 for the level's whole length), 2,829.61 s; 2,189 kinds, 1,388 heard, 801 deaf; 22 listed. The watch
+  rides them: no end of a loop undone on its own tick.
+- THE HANDED TREE a21368a1 (69e259c8 with trial/t53 bb603347 merged), one chain 4:09:36 to 4:35:33 PM: tsc 0;
+  the quick list 25 files passed, 253 passed, 0 failed, 0 skipped, 416.09 s (439 kinds on 16 rides, 304 heard,
+  135 deaf; 22 listed; "1356 cues by the data's view; 1 ahead of it"); npm run build 0; the deep file
+  (SOUND_DEEP=1) 13 passed, 0 failed, 64 rides, 1,081.63 s (1,205 kinds, 784 heard, 421 deaf; 22 listed: one
+  kind more than before the merge, and it is heard). Free disk 4.4 GB; git status clean. Beside its first
+  minute (tsc): one git grep for the count of the picks and a write of this draft outside the clone; the
+  rest of it rode alone. This report is the one file that differs from the measured tree.
+- ALSO, the lead's notice of 2:41 PM: trial/t53 1d699623 (tree 6a9e82bf), 2:47:15 to 2:53:59 PM, alone, in a
+  narrow tree without assets-src: the quick list 24 files passed, 242 passed, 0 failed, 0 skipped, 401.84 s.
+  Mailed 2:54 PM; the tree is removed.
+
+NOT RUN:
+- The whole npm test (the lead's rule: no owner runs it before handing in).
+- SOUND_REST=1 and SOUND_REST_KEPT=1 on any head of this rev; SOUND_KEPT=1 on the merge a21368a1 (it rode
+  69e259c8, the merge moves no file of the sounds).
+- 9338cc8b, the sender of the lock: it stands on no head I hold (not in trial/t53 bb603347:
+  src/sim/boss/skylord.ts there says no lock). Until it does, no ride of the rules says a
+  lock, and the locks of buzz.test.ts are made by the test.
+
+STATED (read, not run):
+- The place and the order of the lock (first tick of each lane's tell, before the tell; the second lane of a
+  Cross Swoop when its fill starts, after the first dive): read from the patch of 9338cc8b.
+- The data's maker of the ends holds `cutAtLock B137` (pipeline/sound-ends.where.tsv): read.
+UNKNOWN:
+- Whether the data builder's maker leaves his src/data/sound-ends.json unmoved once his starts are these three
+  lines in this order. My maker does, on my side.
+
+PICKS (1 new, 51 in src/sound and tests/sound):
+- tests/sound/gen/pairing-gen.ts: THE RETURN OF THE BUZZ. The plan says when the loop stops and not when it
+  comes back (SOUND.md l.720, l.721; ENEMIES-bosses.md l.468). Reading taken, the lead's yes of 1:04 PM: it
+  comes back at the strike of the Swoop and of the Cross Swoop, each lane's own. Two lines to undo.
+
+NOT DONE:
+- The three start lines of B137 in src/data/sound-triggers.json are the data builder's row (mailed to him with
+  this hand-in). Until his view holds them the pairing stands one cue ahead (src/sound/pairing-ahead.json); the
+  file drops the cue at the next making after it.
+- The ride of 9338cc8b with this test, the day it stands on a head I hold.
+- As before: O362's last part; O361 (B247, B668 wait on the scene); the Level Up cue waits for Brandon's
+  letter; sound_skipped_fade_ms is read by nothing; the gate has no SOUND_DEEP step.
+
+## SOUND 44: the four older signature names of the list each have a row of the cues that sound them, and a test holds that no name of an attack is listed as deaf without one (Dec 6, 2026; written 2:31 PM MT, the clock read)
+
+The order. The lead, 11:57 AM MT: "SOUND 43 a9089586 TAKEN as your T53 hand-in ... The two kept switches riding
+on it: a red is one line to me, green goes into your next rev, as you say. NEXT ROW: SOUND 44 as you name it
+(the moments test for the four older names, red first; Cut Loose without a cue said as a red or a question):
+YES. ElevenLabs stays at 0."
+
+Commits over a9089586: 64f3a410 (RED), 06becfb1 (GREEN), and this report. tests/sound/owed.test.ts only: no
+file of src, no file of another owner; src/data/MANIFEST.json not moved; no line of the pairing moved;
+deaf.json and owed.json unmoved. Main is 7e5612b0 as at the last hand-in (git ls-remote, read before this
+commit): nothing new to merge.
+
+WHAT IT HOLDS:
+- A new test, in every npm test: "every name of an attack that the list of the deaf holds has a row here: none
+  is listed and left unsounded". It reads tests/sound/deaf.json at every trigger whose key has the part
+  `attack` (attackBeat and hazardEnded.owner; the place of the part is read from TRIGGERS, not typed) and fails
+  with a line a name for each word that no row of SIGNATURES names. A name the tool lists tomorrow is red until
+  its cues are named.
+- SIGNATURES holds six rows where it held two. The four new ones, each name read from the rules' own file:
+  Buck the Downdraft B184 (skylord-la4.ts); Cut Loose B239 (runner-la5.ts); Cracked Step Plates B251, B252
+  (breaker-la6.ts; the name is read from crackedStepPlates().name, its constant is not exported); Slab Shard
+  B260, B590, B261 (skylord-la6.ts). The three tests of SOUND 43 now ride all six rows: a ride of a middle boss
+  sends the name, no line names it, the list holds it; each cue is a line of that boss at its body's own
+  moment and a ride asks for it; the red control strikes one cue's moments out and that line alone falls silent.
+- CUT LOOSE HAS A CUE: B239, the trace-snap, said by runner-la5.ts as a moment of the body. My line of SOUND 43
+  ("Cut Loose has no cue at all") was wrong. No red and no question comes of it.
+
+MEASURED (each run alone on this machine, niced, but where I say otherwise):
+- RED 64f3a410, 2:03:00 to 2:04:12 PM: tsc 0; tests/sound/owed.test.ts 1 failed, 9 passed (10), 53.70 s. Six
+  lines: Buck the Downdraft, Cracked Step Plates, Cut Loose, Slab Shard at attackBeat; Cracked Step Plates,
+  Slab Shard at hazardEnded.owner.
+- GREEN 06becfb1, 2:04:21 to 2:05:28 PM: tsc 0; tests/sound/owed.test.ts 10 passed (10), 52.08 s.
+- THE HANDED TREE 06becfb1, one chain 2:05:44 to 2:31:06 PM: tsc 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 24 files passed, 243 passed, 0 failed, 0 skipped,
+  407.39 s; npm run build 0; the deep file (SOUND_DEEP=1) 12 passed, 0 failed, 64 rides, 1,076.70 s (1,204
+  kinds, 782 heard, 422 deaf; 22 listed). Free disk 5.0 GB; git status clean. This report is the one file
+  that differs from the measured tree.
+- The moments, printed by the test on 06becfb1: B184 of LA4 Great Roc 2 moments on 10 rides; B239 of LA5 Draugr
+  Sled-Robber 2 on 10; B251 of LA6 Basalt Behemoth 111 on 8; B252 44 on 8; B260 of LA6 Ember Wyrm 77 on 10;
+  B590 2 on 10; B261 2 on 10. The two Warlords' as before: B236 111 on 10, B237 2 on 10, B263 12 on 8, B264
+  106 on 8.
+- THE KEPT SWITCHES on a9089586 (the T53 hand-in, main 7e5612b0 merged), SOUND_KEPT=1 SOUND_REST_KEPT=1,
+  11:54:00 AM to 1:54:58 PM: 12 passed, 0 failed, 96 rides (16 by a knight who may fall, 80 by a knight kept
+  alive, all 80 for the level's whole length), 7,255.56 s; 2,764 kinds, 1,724 heard, 1,040 deaf; 22 listed.
+  GREEN, as owed to the lead. NOT ALONE: two probes of mine rode beside it (1:01:19 to 1:02:13 PM and 1:02:36
+  to 1:02:40 PM): its counts stand, its time is no measure.
+
+NOT RUN:
+- The whole npm test (the lead's rule: no owner runs it before handing in).
+- SOUND_KEPT=1 and SOUND_REST_KEPT=1 on 06becfb1: this rev moves no line of the pairing and no word of the
+  list (the lead's rule rides them at a rev that moves one). SOUND_REST=1 on any head since the merge of main
+  7e5612b0.
+
+STATED (read or probed, no test holds it):
+- The answer on B137 (mailed 1:03 PM): a script of mine over the data's lines counted 83 loops; B137 is the
+  only one that starts at a tell and ends at a lock of the same attack; a probe on main (526 boss rides, 72,399
+  ticks) found B038 and B384 started and ended on one tick four times each. No row was made of it (the lead,
+  1:04 PM: taken as STATED).
+UNKNOWN:
+- Which levels send the four names (the tool prints counts a ride, not the words a ride).
+- Whether a knight in a browser hears these cues: the engine is constructed nowhere in src (the apps builder's
+  row), and no file is played (ElevenLabs is 0).
+
+PICKS: one new, 50 lines by grep on 06becfb1 (src/sound, tests/sound), 49 before.
+- tests/sound/owed.test.ts, at SIGNATURES: the cues of each of the four older names are every moment its own
+  file says by a cue's code (the lead's ruling of 8:16 AM names cues for the two Warlords only;
+  game-plan/sound/cues.tsv l.496, l.551, l.563, l.564, l.572, l.573, l.892). To undo: a row's list.
+
+NOT DONE:
+- SOUND 45, the next row (the lead, 1:04 PM): B137, the Mosquito Queen's buzz, starts at her entry and returns
+  at the strike of the Swoop and of the Cross Swoop, red first with her lock and tell on one tick; a standing
+  test over every ride that no end of a loop finds nothing and is followed by its start on that tick. The three
+  start lines go to the data builder as his row. 9338cc8b (the lock's sender) is not on a head I hold: not ridden.
+- O362's last part: a second seed; the rider who keeps away, kept alive.
+- O361: B247 and B668 wait on the scene. The Level Up cue (R007) waits for Brandon's letter.
+- sound_skipped_fade_ms is read by nothing. The gate has no SOUND_DEEP step.
+
 ## SOUND 43, for T53, on the merge of the landed main 7e5612b0: the two Warlords' signature names are listed as deaf by the sounds' own tool, and a test holds that their bodies' moments sound them (Dec 6, 2026; written 11:53 AM MT, the clock read)
 
 The order. The lead, 8:16 AM MT, on my question of the T52 cut: "YOUR PICK: the two Warlords' signature names

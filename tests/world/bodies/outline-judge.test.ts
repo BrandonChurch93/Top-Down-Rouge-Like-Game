@@ -124,16 +124,23 @@ const NAMED_WHOLE: string[] = [
 // warhorn-herald.regular, phoneSideways 1.95 to 1.88; brigand_quarrelmaster.boss, phoneUpright 1.93 to 1.84. WHY the
 // others moved is not separated by a measure (STATED: the floor's pictures of that head are not main's; the record's
 // floorPictures differ).
+// ON THE TRIAL OF ROUND T54 (trial/t54 e962ba75; the judge's run of Dec 6, 2026, 5:51 to 6:05 PM MT on that head, the pack
+// made of that tree; the lead's order of 5:49 PM MT: "the judge on this head"): 15, the same fifteen; none entered the
+// list and none left it. Of them the figures that moved: warhorn-herald.regular, ipad 1.84 to 1.86; carrion-crow-
+// swarm.regular, phoneUpright 1.94 to 1.91; brigand_quarrelmaster.boss, phoneUpright 1.84 to 1.88; and one place with its
+// figure unmoved: warhorn-herald.regular, phoneSideways (1199, 572) to (1263, 540), 1.88. WHY: MEASURED, the four stills of
+// land 1's painted floor have another sha256 on that head than on main d76bc4f5 (the record's floorPictures differ);
+// which commit of the round moved the floor's pixels is not separated by a measure.
 const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid: string; still: string }[] = [
   { at: 'body-la1-warhorn-herald.regular, wide', p10: '1.92', px: [1033, 449], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.84', px: [946, 753], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.86', px: [946, 753], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.96', px: [575, 1228], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.88', px: [1199, 572], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.88', px: [1263, 540], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-rookery-gargoyle.regular, wide', p10: '1.95', px: [899, 481], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-camp-looter.regular, wide', p10: '1.96', px: [1039, 473], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.80', px: [972, 528], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.89', px: [938, 752], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.94', px: [412, 114], solid: 'long 7', still: 'over-long' },
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.91', px: [412, 114], solid: 'long 7', still: 'over-long' },
   // named to the lead Dec 6, 2026, with the hand-in of T53 on main 7e5612b0: the Herald's tougher form (the knight
   // painter's part, judged since the further picture is laid: src/world/bodies/further.ts), in front of a solid alone as
   // the first Herald is; its open floor and its whole floor are over the gate in every window.
@@ -141,7 +148,7 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   { at: 'body-la1-warhorn-herald-tougher.regular, ipad', p10: '1.90', px: [1044, 721], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald-tougher.regular, phoneUpright', p10: '1.83', px: [542, 1260], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald-tougher.regular, phoneSideways', p10: '1.92', px: [2326, 783], solid: 'small 10', still: 'over-long' },
-  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.84', px: [312, 1133], solid: 'small 5', still: 'over-small' },
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.88', px: [312, 1133], solid: 'small 5', still: 'over-small' },
   // named to the lead and to the sheets builder Dec 6, 2026, on the closer trial (17a8a7a7): in front of a solid alone; its
   // open floor and its whole floor are over the gate in every window.
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.95', px: [1001, 444], solid: 'small 5', still: 'over-small' },
