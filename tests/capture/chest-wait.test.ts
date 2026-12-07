@@ -15,7 +15,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { chestShowOf, firstChestFault, firstChestSeen, recordRide, traceOf, waitingRun, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { SHOW_PEAK, findMoment } from '../../tools/lib/judged-find.mjs';
+import { chestShowOf, firstChestFault, firstChestSeen, firstChestShowAt, recordRide, traceOf, waitingRun, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { configWindows } from '../../tools/lib/views-read.mjs';
 import * as bots from '../../bots/index';
 import { createCore } from '../../src/app/core';
@@ -318,6 +319,52 @@ describe('the check of a ride played again: what its first chest was, and whethe
     expect(firstChestFault(firstChestSeen(null, withChest({ chestId: 4, count: places, stage: 'reveal', inputFrom: DOUBLE_GUARD }), 9, at(0), show))).toBeNull();
   });
 
+  /** The app's schedule of the show of a chest that opens, as the settings stand in a new save. */
+  const schedule = (places: number, ready: boolean) =>
+    chestShow({ places, ready, chosen: 'none', quickChests: false, reduceMotion: simState.optionOn({} as State, data, 'reduceMotion'), reduceMotionAt: null, flashing: false, skipAt: null }, showData.showData());
+
+  it('the moments counted for a still are the app\'s schedule\'s own, by name, first step and length, and the step the end is told on is its length; a plain chest has one peak and a chest with a change ready none', async () => {
+    const show = await chestShowOf(rules);
+    for (const places of counts) {
+      for (const ready of [false, true]) {
+        const state = withChest({ chestId: 1, count: places, stage: 'reveal', inputFrom: 0, choices: ready ? ['a change'] : [] });
+        const own = schedule(places, ready);
+        const counted = show.moments(state, state.run.overlay as never);
+        expect(counted.moments, `${places} places, ready ${ready}`).toEqual(own.moments.map((m) => ({ name: m.name, place: m.place, first: m.first, steps: m.steps })));
+        expect(counted.of).toBe(own.steps);
+        // The word the still is found by is the app's own for the moment (src/app/chest-show/index.ts, MomentName).
+        expect(counted.moments.filter((m: { name: string }) => m.name === SHOW_PEAK).length, `${places} places, ready ${ready}`).toBe(ready ? 0 : 1);
+      }
+    }
+  });
+
+  it('the show\'s step a picture stands on: none before the chest and none once the rules leave the reveal; counted from the opening, and standing while Pause stands', async () => {
+    const show = await chestShowOf(rules);
+    const places = counts[0]!;
+    const own = schedule(places, false);
+    const reveal = { chestId: 4, count: places, stage: 'reveal', inputFrom: DOUBLE_GUARD };
+    const counted = show.moments(withChest(reveal), withChest(reveal).run.overlay as never);
+    expect(firstChestShowAt(null, null, withChest(null), 8)).toBeNull();
+    let seen: Seen = firstChestSeen(null, withChest(reveal), 9, at(0), show);
+    const first = own.moments[0]!;
+    expect(firstChestShowAt(seen, counted, withChest(reveal), 9)).toEqual({ moment: first.name, place: first.place, step: 0, of: own.steps });
+    // Two steps on, the second of them under Pause: the show stands one step after its opening.
+    seen = firstChestSeen(seen, withChest(reveal), 10, at(0), show);
+    seen = firstChestSeen(seen, withChest(reveal), 11, at(0, true), show);
+    expect(firstChestShowAt(seen, counted, withChest(reveal), 11)!.step).toBe(1);
+    // The peak's first step, by the schedule: the picture that many steps after the opening, the one under Pause apart.
+    const peak = own.moments.find((m) => m.name === SHOW_PEAK)!;
+    for (let step = 12; step <= 9 + 1 + peak.first; step++) seen = firstChestSeen(seen, withChest(reveal), step, at(0), show);
+    expect(firstChestShowAt(seen, counted, withChest(reveal), 9 + 1 + peak.first)).toEqual({ moment: SHOW_PEAK, place: null, step: peak.first, of: own.steps });
+    expect(firstChestShowAt(seen, counted, withChest(reveal), 9 + peak.first)!.moment).not.toBe(SHOW_PEAK);
+    // A later chest and a chest gone: no show of the first.
+    expect(firstChestShowAt(seen, counted, withChest({ ...reveal, chestId: 6 }), 9 + 1 + peak.first)).toBeNull();
+    expect(firstChestShowAt(seen, counted, withChest({ ...reveal, stage: 'summary' }), 9 + 1 + peak.first)).toBeNull();
+    expect(firstChestShowAt(seen, counted, withChest(null), 9 + 1 + peak.first)).toBeNull();
+    // Past the show's last step, while the reveal still stands for the rules' guard: no moment.
+    expect(firstChestShowAt(seen, counted, withChest(reveal), 9 + 1 + own.steps)).toBeNull();
+  });
+
   it('a ride with no chest lacks nothing; one whose reveal stood as long as it is due lacks nothing; one that stood shorter or longer is told in words with both lengths', () => {
     expect(firstChestFault(null)).toBeNull();
     const due = showSteps(counts[0]!, false);
@@ -401,10 +448,15 @@ describe('a ride of the first level that waits, through the real rules to the en
     expect(unwaited!.due).toBe(showSteps(seen.places, seen.ready));
     expect(unwaited!.stood).toBeLessThan(unwaited!.due!);
     expect(firstChestFault(unwaited)).toContain(`stood on its reveal for ${unwaited!.stood} steps`);
+    // The still of a chest opening on such a ride: no peak stood, so the middle of its reveal as before, and the words say so.
+    const stillToday = findMoment('chestOpening', traceOf(rules, today, { chestShow: show }).trace);
+    expect(stillToday.words).toContain("the middle of the first chest's reveal");
+    expect(stillToday.words).toContain('its show reaches no peak in this ride');
     Object.assign(seen, { opened: -1, places: 0, ready: false, left: -1, summaryFrom: -1, gone: -1, calls: 0 });
     const replay = (await recordRide(stopping, io, { level, rider: bots.RIDER_NAMES[0]!, seed: cfg.seed, start, waitsFirstChest: true })) as ReplayFile;
     // The ride that waits, played again from its tape: the check finds its first chest and nothing lacking.
-    const waited = traceOf(rules, replay, { chestShow: show }).firstChest;
+    const again = traceOf(rules, replay, { chestShow: show });
+    const waited = again.firstChest;
     expect(waited).toEqual({ id: waited!.id, step: unwaited!.step, places: unwaited!.places, reveal: true, due: unwaited!.due, held: 0, stood: unwaited!.due });
     expect(firstChestFault(waited)).toBeNull();
     expect(seen.opened, 'the ride opens no chest before its end').toBeGreaterThanOrEqual(0);
@@ -426,10 +478,30 @@ describe('a ride of the first level that waits, through the real rules to the en
     const core = createCore({ window: windowRule.referenceWindow(name, windows[name]!), seed: cfg.seed });
     core.startRun(structuredClone(replay.start), cfg.seed, start.capRow as Parameters<typeof core.startRun>[2], '');
     core.queueInputs(replay.inputs.filter((i) => i.type !== 'view' && i.type !== 'skip'));
-    for (let i = 0; i < seen.calls; i++) core.step();
+    // The app's own word of the show's part, step by step: the first step it says the peak, and how many places stand locked there.
+    const said = { step: -1, locked: -1 };
+    for (let i = 0; i < seen.calls; i++) {
+      core.step();
+      const part = core.ui().chestShow ?? null;
+      if (said.step < 0 && part !== null && part.part === SHOW_PEAK) Object.assign(said, { step: i + 1, locked: part.locked });
+    }
     const page = core.replay()!;
     const skips = (inputs: InputEvent[]): InputEvent[] => inputs.filter((i) => i.type === 'skip');
     expect(skips(page.inputs)).toEqual(skips(replay.inputs));
     expect(page.inputs).toEqual(replay.inputs);
+    // THE STILL OF A CHEST OPENING (the lead's ruling of Dec 7, 2026, 12:28 AM MT: "THE PEAK"): on the ride
+    // that waits the rule gives the first picture of the show's peak, by the schedule's own first step of it,
+    // and that is the step the app itself first says the peak on, with every place of the chest locked.
+    const still = findMoment('chestOpening', again.trace);
+    if (!seen.ready) {
+      const peak = chestShow({ places: seen.places, ready: false, chosen: 'none', quickChests: false, reduceMotion: simState.optionOn(replay.start as unknown as State, data, 'reduceMotion'), reduceMotionAt: null, flashing: false, skipAt: null }, showData.showData()).moments.find((m) => m.name === SHOW_PEAK)!;
+      expect(still.step).toBe(waited!.step + peak.first);
+      expect(still.words).toContain(`step ${peak.first} of the show's ${steps}`);
+      expect(said.step).toBe(still.step);
+      expect(said.locked).toBe(seen.places);
+    } else {
+      expect(still.words).toContain('its show reaches no peak in this ride');
+      expect(said.step).toBe(-1);
+    }
   });
 });

@@ -918,11 +918,17 @@ export interface WorldItem {
  * The unit shapes of the scene's stand-in art, all white (the colour is the part's tint). disc: a round of
  * radius 1. annulus: outer radius 1, `p0` its inner share. sector: outer radius 1 towards angle 0, `p0` its
  * half angle in radians, `p1` its inner share. The scene may add a name; it drops none without a mail.
+ * fade: a box as `box` lies, one long (x) and one wide (y) about its middle, whose strength falls evenly
+ * from the part's `alpha` at its NEAR end (x = -1/2) to nothing at its FAR end (x = +1/2); one colour (the
+ * part's tint); turned and scaled as every shape, so `sx` is its length and a negative `sx` turns the fall
+ * about. ONE part of the picture. No `p0`, no `p1`. (The scene's builder's sentence of Dec 7, 2026, 5:38 AM
+ * MT, asked by the marks' painter, MARKS 109: the faded ends of a mark's rim, one part an end in place of
+ * three steps; the lead's row of Dec 7, 5:20 AM MT.)
  */
 export type WorldShape =
   | 'disc' | 'discBig' | 'half' | 'edge' | 'edgeThin' | 'dash' | 'arena' | 'box' | 'tri' | 'diamond' | 'tile0' | 'tile1' | 'tile2'
   | 'd0' | 'd1' | 'd2' | 'd3' | 'd4' | 'd5' | 'd6' | 'd7' | 'd8' | 'd9'
-  | 'annulus' | 'sector';
+  | 'annulus' | 'sector' | 'fade';
 
 /**
  * Where a painter (and a row of the scene) lays its parts. The parts are drawn in the order they were laid,

@@ -3,7 +3,7 @@
 // view can lay one flag colour over all. No typeface, no picture file: a digit is seven strokes.
 //
 // STAND-IN: these shapes end with the stand-in art (STAND-INS.md).
-import { GraphicsContext } from 'pixi.js';
+import { BufferImageSource, GraphicsContext, Matrix, Texture } from 'pixi.js';
 import { STATIC_SHAPES } from './table';
 import { LINE_SHARE, RATIO } from './standin-style';
 import type { DynamicShape, StaticShape } from './table';
@@ -128,6 +128,20 @@ const BUILD: Record<StaticShape, (ctx: GraphicsContext) => void> = {
   dash: (ctx) => dashesOf(ctx, 0.88, 1, 10, 3),
   arena: (ctx) => ringOf(ctx, 1 - LINE_SHARE.arena, 1, 8, 16),
   box: (ctx) => { ctx.rect(-0.5, -0.5, 1, 1).fill(WHITE); },
+  // THE FADING BOX (the lead's row of Dec 7, 2026, 5:20 AM MT; MARKS 109: "A BOX THAT FADES ALONG ITS LENGTH,
+  // one colour, full strength at its near end and nothing at its far end, so the marks painter lays ONE part
+  // an end in place of three steps"): the box as `box` lies, one long (x) and one wide (y) about its middle,
+  // filled by the ramp below. Its NEAR end is x = -1/2, where the part's strength stands whole; its FAR end
+  // is x = +1/2, where nothing is left; between them the strength falls evenly. The fill's matrix carries the
+  // ramp's steps to the box (in the texture's own steps: `global`): the near edge on the middle of the first
+  // step and the far edge on the middle of the last, which is where the card's smoothing between two steps
+  // begins and ends, so no stretch of the box stands flat.
+  fade: (ctx) => {
+    const ramp = fadeRamp();
+    const steps = ramp.source.width;
+    const span = 1 / (steps - 1);
+    ctx.rect(-0.5, -0.5, 1, 1).fill({ texture: ramp, color: WHITE, textureSpace: 'global', matrix: new Matrix(span, 0, 0, 1, -0.5 - span / 2, -0.5) });
+  },
   tri: (ctx) => { ctx.poly([0.5, 0, -0.5, -0.5, -0.5, 0.5]).fill(WHITE); },
   diamond: (ctx) => { ctx.poly([0, -0.5, 0.36, 0, 0, 0.5, -0.36, 0]).fill(WHITE); },
   tile0: (ctx) => tile(ctx, 0),
@@ -145,7 +159,30 @@ const BUILD: Record<StaticShape, (ctx: GraphicsContext) => void> = {
   d9: (ctx) => digit(ctx, 9),
 };
 
-/** The contexts of the static shapes, made once for a view. */
+/**
+ * How many steps the ramp of `fade` holds: the two ends alone. The card smooths evenly between two steps,
+ * and an even fall asks no more. A measure of the texture, no number of the game.
+ */
+const RAMP_STEPS = 2;
+/** The most a step of the ramp holds: a byte. */
+const BYTE_FULL = 0xff;
+let ramp: Texture | null = null;
+
+/**
+ * The ramp `fade` is filled by, made once and never drawn into: one row of steps, white at full strength
+ * first and nothing last, evenly between, each step's colour already times its strength (the card is told
+ * so: `premultiplied-alpha`), so that smoothing between a white step and an empty one lays no dark seam.
+ * Made of bytes by code: no canvas, no picture file, nothing of the machine.
+ */
+function fadeRamp(): Texture {
+  if (ramp) return ramp;
+  const bytes = new Uint8Array(RAMP_STEPS * 4);
+  for (let i = 0; i < RAMP_STEPS; i++) bytes.fill(Math.round(BYTE_FULL * (1 - i / (RAMP_STEPS - 1))), i * 4, i * 4 + 4);
+  ramp = new Texture({ source: new BufferImageSource({ resource: bytes, width: RAMP_STEPS, height: 1, alphaMode: 'premultiplied-alpha', scaleMode: 'linear' }) });
+  return ramp;
+}
+
+/** The contexts of the static shapes, made once for a view (the ramp of `fade` is one for all of them). */
 export function makeStaticShapes(): Record<StaticShape, GraphicsContext> {
   const out = {} as Record<StaticShape, GraphicsContext>;
   for (const name of STATIC_SHAPES) {
