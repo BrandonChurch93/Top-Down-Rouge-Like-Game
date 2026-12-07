@@ -89,6 +89,8 @@ const WALK_STEP = 0.004;
 const WALK_ACROSS = 41;
 const SHARES = 3;
 const END_SHARE = 0.4;
+// How far from a line's middle toward its side a place is asked that lies in the one line of the two alone, in shares of half the breadth.
+const EDGE_SHARE = 0.85;
 const N = paintNumbers();
 const W = widths(N, POINT_L, true);
 const IVORY = parseInt(settingWord('edge_ivory_rgb').slice(1), 16);
@@ -522,7 +524,11 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
       const fades = cut.filter((p) => p.shape === 'fade');
       for (const side of sides) {
         const at = placeOf(side.piece, side.last ? pieceLength(side.piece) - LENGTH / 2 : LENGTH / 2);
-        for (const colour of [N.edge, N.palette.bright]) expect(fades.some((f) => f.colour === colour && inPart(f, at.x, at.y)), 'a fading box of each colour on each side').toBe(true);
+        // Across the side near its two edges: the fading box of the dark edge on the one, of the pale line on the other (law 8: never both on one place).
+        const near = at.half * EDGE_SHARE;
+        const worn = [-near, near].map((t) => fades.filter((f) => inPart(f, at.x + at.nx * t, at.y + at.ny * t)).map((f) => f.colour));
+        for (const colours of worn) expect(colours.length, 'one fading box on a place of a side').toBe(1);
+        expect(new Set(worn.flat()), 'a fading box of each colour on each side').toEqual(new Set([N.edge, N.palette.bright]));
       }
     });
 
