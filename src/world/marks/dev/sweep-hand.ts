@@ -30,42 +30,42 @@ let reduce = false;
 let built: WorldPainter | null = null;
 let handed = 0;
 
-const over: WorldPainter = (it, sink) => {
-  if (built === null) return;
+/** An item as the page hands it to the painter (itself where it goes as it came), and whether it counts as a cone handed with the word. */
+function swept(it: WorldItem): { to: WorldItem; counts: boolean } {
   if (word !== null && headed && it.form === 'tell' && !it.line && it.look.startsWith('circle')) {
     // The disk of a card with notches: its own notch (ENEMIES-lords.md l.531: "One notch marks the disk, two the sweep").
-    if (notched === null) built(it, sink);
-    else built({ ...it, mark: notched.disk } as WorldItem, sink);
-    return;
+    return { to: notched === null ? it : { ...it, mark: notched.disk } as WorldItem, counts: false };
   }
   if (word !== null && headed && head !== null && it.form === 'live' && it.look.startsWith('sector')) {
     // A head's strike: the item is the WHOLE fan as locked (the lay keeps it so) and the head's wedge rides beside it as `part`.
-    if (!it.line) handed++;
-    built({ ...it, mark: word, part: head } as unknown as WorldItem, sink);
-    return;
+    return { to: { ...it, mark: word, part: head } as unknown as WorldItem, counts: !it.line };
   }
   if (word !== null && it.form === 'tell' && !it.line && it.look.startsWith('sector')) {
-    handed++;
-    built({ ...it, mark: notched === null ? word : `${word}.${notched.cone}`, flags: reduce ? it.flags | REDUCE_MOTION_BIT : it.flags, ...(beam ? { part: { wide: beam.wide } } : {}) } as WorldItem, sink);
-    return;
+    return { to: { ...it, mark: notched === null ? word : `${word}.${notched.cone}`, flags: reduce ? it.flags | REDUCE_MOTION_BIT : it.flags, ...(beam ? { part: { wide: beam.wide } } : {}) } as WorldItem, counts: true };
   }
   if (word !== null && beam !== null && beam.line !== null && it.form === 'live' && it.look.startsWith('sector')) {
     // A beam's strike as the request asks it of the rules and the scene (the report, MARKS 50): the item is
     // the WHOLE fan as locked, and beside it the beam's breadth and the middle line the rules hold it at.
-    if (!it.line) handed++;
-    built({ ...it, mark: word, part: { wide: beam.wide, angle: beam.line } } as unknown as WorldItem, sink);
-    return;
+    return { to: { ...it, mark: word, part: { wide: beam.wide, angle: beam.line } } as unknown as WorldItem, counts: !it.line };
   }
   if (word !== null && full > 0 && it.form === 'live' && it.look.startsWith('sector')) {
     // The strike as the two request lines ask it of the rules and the scene (kit/REQUESTS.md, R-SWEEP-1 and
     // R-SWEEP-2 of Dec 6, 2026): the item is the WHOLE fan as locked, and the live fan the rules hold (cards.ts,
     // fanCard: from the side the blade entered at to its leading edge) rides beside it as `part`. Both of the
     // scene's two items of the mark (the second, `line`, is its pale edge) are handed so.
-    if (!it.line) handed++;
-    built({ ...it, angle: it.angle + turned * (full / 2 - it.arc), arc: full / 2, mark: word, part: { angle: it.angle, arc: it.arc } } as WorldItem, sink);
-    return;
+    return { to: { ...it, angle: it.angle + turned * (full / 2 - it.arc), arc: full / 2, mark: word, part: { angle: it.angle, arc: it.arc } } as WorldItem, counts: !it.line };
   }
-  built(it, sink);
+  return { to: it, counts: false };
+}
+
+/** An item as this page's view of a swept cone hands it to the painter: for another view of the page that stands on the line in its place (dev/spent-hand.ts). */
+export const sweptAs = (it: WorldItem): WorldItem => swept(it).to;
+
+const over: WorldPainter = (it, sink) => {
+  if (built === null) return;
+  const { to, counts } = swept(it);
+  if (counts) handed++;
+  built(to, sink);
 };
 
 /**

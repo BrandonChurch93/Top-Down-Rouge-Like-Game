@@ -118,12 +118,20 @@ export interface Asked {
   told?: boolean;
   over?: number;
   /**
-   * Of every lay with a danger mark in its strike (`marks` 'live'), read by the page and not the state
-   * (dev/spent-hand.ts): the page hands each such mark, and its pale line, to the painter as a SPENT strike
-   * (the contract's WorldItem.seen, 'spent') in this look by its name (numbers.ts, SPENT.looks). Left out:
-   * the strike as the game draws it. Of the lay `sweep` with `part`: the whole fan as locked is handed.
+   * Of every lay with a danger mark (`marks` 'live' or 'tell'), read by the page and not the state
+   * (dev/spent-hand.ts): 'spent', the page hands each such mark, and its pale line, to the painter as a
+   * SPENT one (the contract's WorldItem.seen; numbers.ts, SPENT). Left out: the mark as the game draws it.
+   * Of the lay `sweep` with `part`: the whole fan as locked is handed; of the lay `bolt`: each piece with
+   * its list and numbers, as without the word.
    */
-  spentLook?: 'shell' | 'cold' | 'dark';
+  seen?: 'spent';
+  /**
+   * Of the lay `pair` with `marks` 'live', for a strip step by step: how many ticks of the rules the strike
+   * has run at the still (0: the tick it went live, which wears the accent). Left out: live since the
+   * state's first tick. Of the lay `pair` with `marks` 'tell': `share`, the share of the tell that is run
+   * (left out: half).
+   */
+  age?: number;
   /**
    * Of the lay `lane` alone: the look of the chevrons the page hands each lane in its tell (dev/chevron-hand.ts,
    * chevronWordOf: `two`, `two.open`, `two.filled`, `train`, `train.open`, `train.filled`, `train.threes`,
@@ -366,12 +374,17 @@ export function packState(asked: Asked, aspect: number): PackState {
   const v = state.view;
   const far = Math.max(v.w, v.h) * PACK.aside;
   const at = v.w >= v.h ? [{ x: -far, y: 0 }, { x: far, y: 0 }] : [{ x: 0, y: -far }, { x: 0, y: far }];
+  // A strip step by step, of the lay `pair` alone: `age`, how many ticks the strike has run (left out: since
+  // tick 0); `share`, the share of the tell that is run (left out: half), the tell begun at tick 0.
+  const stepped = asked.lay === 'pair';
+  const ran = stepped && asked.age !== undefined ? asked.age : tick;
+  const told = stepped && asked.share !== undefined && asked.share > 0 ? Math.round(tick / asked.share) : tick * 2;
   const lay = (shape: HazardShape, cls: DamageClass, attack: string): void => {
     if (asked.marks === 'none') return;
     const live = asked.marks === 'live';
     // The rules' Hazard holds no shape with a hole yet (src/sim/contract/types.ts, Hazard.shape: AnyShape); the
     // scene's model reads one all the same (model.ts, wholeOf and holeOf of `h.shape`), so the page lays it so.
-    addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: cls, phase: live ? 'live' : 'tell', shape: shape as AnyShape, liveAt: live ? 0 : tick * 2, endAt: tick * 4, once: false, own: {} });
+    addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: cls, phase: live ? 'live' : 'tell', shape: shape as AnyShape, liveAt: live ? tick - ran : told, endAt: tick * 4, once: false, own: {} });
   };
   // A frozen body, as the weapons' Freeze leaves one: stunned to the same tick, and shown as frozen.
   const hold = (e: Enemy): void => {

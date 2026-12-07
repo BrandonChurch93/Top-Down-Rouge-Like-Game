@@ -101,9 +101,10 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   boltsOver(asked.lay === 'bolt' && asked.word !== false ? at.slice(0, BOLT_PLACES).flatMap((p) => [p.x, p.y]) : null, asked.lay === 'bolt' && asked.told === true ? { boltTold: boltShare, boltOver: asked.over ?? 0 } : null);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
-  // A spent strike by hand (dev/spent-hand.ts): asked with `spentLook`, of a strike alone; put after every
-  // other hand, so that it stands on the marks' line. Of a swept cone handed with its part: the whole fan.
-  spentOver(asked.marks === 'live' && asked.spentLook ? asked.spentLook : null, swept && asked.part === true ? { full: swept.full, turn: swept.turn } : null);
+  // A spent strike by hand (dev/spent-hand.ts): asked with `seen`, of every danger mark of the picture,
+  // in its strike or in its tell; put after every other hand, so that it stands on the marks' line, and it
+  // hands each item first as the views of a swept cone and of a bolt above hand it.
+  spentOver(asked.marks !== 'none' && asked.seen === 'spent');
   // `still`: the picture held still (dev/cut.ts, MARKS 60): the player's Screen shake handed as none; a dev
   // page's own setting, the game's is the player's (game-plan/GAME-PLAN-settings.md l.35).
   (scene as { setScreenShake?: (pct: number | null) => void }).setScreenShake?.(asked.still === true ? STILL : null);

@@ -1176,18 +1176,16 @@ export const BOLT_ONE = { word: 'one', inGame: false as boolean, meetL: 1e-6, sl
 // 10:16 AM MT, "THE PART THAT HURTS NOW is the strongest thing in the mark". Nothing hurts now in a spent
 // mark, so nothing of the strike's fill is laid; the outline stands.
 //   `word`: the contract's word of an item that is spent. Any other is no word.
-//   `looks`: the three the sheet sets side by side, each still (no `t`, no time, no part read):
-//     `shell`: the two edge lines, nothing inside them;
-//     `cold`: the two edge lines and the wash at the tell's first strength (the data's, by name);
-//     `dark`: the dark edge alone and that wash; no pale edge, and no pale line above the bodies.
-//   `look`: PICK, `shell`: it is unlike every tell (a tell wears its wash from its first frame) and every
-//     strike, and the lines are what every floor shows best. `cold` is a tell's first frame but for the
-//     front: a spent strike could be read as a new warning. To undo: this word; the lead rules from the sheet.
-//   `inGame`: THE LEVER, off: the game's painter reads nothing of `seen` until the lead has looked (his
-//     rule of Dec 5, 2026, 3:56 AM MT). THE ONE FLAG: true, and every danger mark whose item says the word
-//     wears `look`, in its tell and in its strike. No number of the game is typed here.
-export type SpentLook = 'shell' | 'cold' | 'dark';
-export const SPENT = { word: 'spent', looks: ['shell', 'cold', 'dark'] as readonly SpentLook[], look: 'shell' as SpentLook, inGame: false as boolean } as const;
+//   THE LOOK (the lead's ruling of Dec 6, 2026, 5:56 PM MT, from the sheet of MARKS 83: "THE LOOK IS shell
+//     ... the two edge lines whole and still, nothing inside. It is the reading of LR279 ... cold and dark
+//     are DROPPED"): the mark's two edge lines, nothing inside them; still (no `t`, no time, no part read).
+//     The two looks dropped (the wash at the tell's first strength under the two edges, or under the dark
+//     edge alone) are in no code of this head: "by my eye cold reads as a tell and dark as a stain".
+//   `inGame`: THE LEVER, off: the game's painter reads nothing of `seen` until the scene's word is in a
+//     main this painter holds and the lead has seen a still of the game with a spent mark (his word of 5:56
+//     PM MT). THE ONE FLAG: true, and every danger mark whose item says the word wears the look, in its
+//     tell and in its strike. No number of the game is typed here.
+export const SPENT = { word: 'spent', inGame: false as boolean } as const;
 
 let trackSurround: number | undefined;
 /** How far the dark surround lies beside the lit stretch, in L: the data's `bolt_lit_surround_L` (l.156), read once. */

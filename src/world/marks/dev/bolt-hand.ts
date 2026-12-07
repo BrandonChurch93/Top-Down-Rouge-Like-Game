@@ -19,14 +19,16 @@ let words: { boltTold: number; boltOver: number } | null = null;
 let built: WorldPainter | null = null;
 let handed = 0;
 
+/** Whether the page hands an item its list: a round-ended piece in its tell, where a list is asked. */
+const piece = (it: WorldItem): boolean => list !== null && it.form === 'tell' && it.look.startsWith('capsule');
+
+/** An item as this page's view of a bolt hands it to the painter (itself where it goes as it came): for another view of the page that stands on the line in its place (dev/spent-hand.ts). */
+export const boltAs = (it: WorldItem): WorldItem => (piece(it) ? { ...it, mark: `${TRACK.word}.${BOLT_ONE.word}`, boltPath: list, ...(words ?? {}) } as unknown as WorldItem : it);
+
 const over: WorldPainter = (it, sink) => {
   if (built === null) return;
-  if (list !== null && it.form === 'tell' && it.look.startsWith('capsule')) {
-    if (!it.line) handed++;
-    built({ ...it, mark: `${TRACK.word}.${BOLT_ONE.word}`, boltPath: list, ...(words ?? {}) } as unknown as WorldItem, sink);
-    return;
-  }
-  built(it, sink);
+  if (piece(it) && !it.line) handed++;
+  built(boltAs(it), sink);
 };
 
 /** From now on hand every piece its list (`null`: the game as built, each piece whole), and with it the line's two numbers (`null`: neither). To be called once the door was. */
