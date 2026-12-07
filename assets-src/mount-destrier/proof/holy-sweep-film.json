@@ -1,0 +1,151 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/holy-sweep-film.py of the pictures of holy-sweep-film.mjs. THE FILM IS NOT COMMITTED (scratch under out/work/rider/sweep-film/; it goes with the mail). THE OFFER IS NOT BUILT: a proof page's hand (src/world/rider/dev/level.ts, `beat`); the rig is as it was.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "window": "upright phone",
+ "width": 1179,
+ "height": 2556,
+ "pxPerL": 128.5889229720473,
+ "replay": "replays/la1-1-none-seed-0.json",
+ "step": 2,
+ "foesOnTheField": 0,
+ "stage": 3,
+ "treeData": "136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7",
+ "sameData": true,
+ "boxL": [
+  -1.6,
+  -1.75,
+  1.1,
+  0.75
+ ],
+ "places": [
+  [
+   -0.35,
+   -5.85
+  ],
+  [
+   1.02,
+   4.1
+  ]
+ ],
+ "offer": {
+  "near": {
+   "gallop": [
+    -0.06,
+    0.05,
+    -30
+   ],
+   "halt": [
+    -0.08,
+    -0.06,
+    -14
+   ]
+  },
+  "far": {
+   "gallop": [
+    0,
+    0,
+    0
+   ],
+   "halt": [
+    -0.1,
+    0,
+    -40
+   ]
+  }
+ },
+ "theBeat": {
+  "cueTicks": 42,
+  "wholeFromTick": 11,
+  "closingFromTick": 32,
+  "overAtTick": 42
+ },
+ "film": {
+  "file": "Dusk Knight - Holy stage 3, the sweep's beat AS BUILT beside ONE OFFER, drawn by the game at true size, upright phone - 732x1584.mp4",
+  "bytes": 4470921,
+  "size": [
+   732,
+   1584
+  ],
+  "ticks": 180,
+  "ticksASecond": 60,
+  "secondsAtTrueSpeed": 3.0,
+  "thenTimesSlower": 4,
+  "seconds": 15.0,
+  "keysSeen": {
+   "gallop": [
+    "gallop-1",
+    "gallop-2",
+    "gallop-3",
+    "gallop-4",
+    "gallop-5",
+    "gallop-6"
+   ],
+   "halt": [
+    "halt-1",
+    "halt-2"
+   ]
+  },
+  "pairsOfPicturesThatDiffer": 328,
+  "proven": [
+   "on every tick with the wing at rest the offer's picture is the built one, byte for byte",
+   "on every tick the beat is whole the two differ",
+   "the horse changed keys at the gallop while the film ran",
+   "the page said no error"
+  ]
+ },
+ "sheet": {
+  "file": "Dusk Knight - Holy stage 3, the sweep's beat AS BUILT beside ONE OFFER, at rest and whole, upright phone - 1089x1518.jpg",
+  "bytes": 625711,
+  "size": [
+   1089,
+   1518
+  ],
+  "leastPx": 200,
+  "rows": [
+   {
+    "gait": "gallop",
+    "floor": "the palest floor",
+    "keyAtRest": "gallop-1",
+    "keyWhole": "gallop-5",
+    "pixelsThatDiffer": {
+     "restAndBuilt": 23592,
+     "restAndOffer": 24270,
+     "builtAndOffer": 7094
+    }
+   },
+   {
+    "gait": "gallop",
+    "floor": "the darkest floor",
+    "keyAtRest": "gallop-1",
+    "keyWhole": "gallop-5",
+    "pixelsThatDiffer": {
+     "restAndBuilt": 23577,
+     "restAndOffer": 24269,
+     "builtAndOffer": 7096
+    }
+   },
+   {
+    "gait": "halt",
+    "floor": "the palest floor",
+    "keyAtRest": "halt-1",
+    "keyWhole": "halt-1",
+    "pixelsThatDiffer": {
+     "restAndBuilt": 7417,
+     "restAndOffer": 8040,
+     "builtAndOffer": 4450
+    }
+   },
+   {
+    "gait": "halt",
+    "floor": "the darkest floor",
+    "keyAtRest": "halt-1",
+    "keyWhole": "halt-1",
+    "pixelsThatDiffer": {
+     "restAndBuilt": 7431,
+     "restAndOffer": 8054,
+     "builtAndOffer": 4445
+    }
+   }
+  ]
+ }
+}

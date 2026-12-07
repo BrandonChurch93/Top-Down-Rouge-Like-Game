@@ -1,0 +1,64 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/wing-beat-film.mjs. THE FILM IS NOT COMMITTED (scratch under out/work/rider/film/; it goes with the mail). Every picture is the game's own of one tick of a ride by the rules, cut round him, with the sweep's tick told to the painter by the proof page; in the game as it stands the wing rests folded.",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "window": "wide screen",
+ "width": 1920,
+ "height": 1080,
+ "treeData": "0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0",
+ "sameData": true,
+ "picturesASecond": 60,
+ "boxL": [
+  -1.5,
+  -1.6,
+  1.5,
+  0.8
+ ],
+ "times": 3,
+ "beatOverAtTick": 42,
+ "sweeps": [
+  {
+   "n": 2,
+   "tick": 2996,
+   "step": 3076,
+   "speedLPerS": 3.9999999999999996,
+   "foes": 14,
+   "pictures": 115,
+   "ticksTheWingIsNotAtRest": 42,
+   "keysSeen": [
+    "gallop-1",
+    "gallop-2",
+    "gallop-3",
+    "gallop-4",
+    "gallop-5",
+    "gallop-6"
+   ]
+  },
+  {
+   "n": 4,
+   "tick": 3716,
+   "step": 3816,
+   "speedLPerS": 4,
+   "foes": 9,
+   "pictures": 115,
+   "ticksTheWingIsNotAtRest": 42,
+   "keysSeen": [
+    "gallop-1",
+    "gallop-2",
+    "gallop-3",
+    "gallop-4",
+    "gallop-5",
+    "gallop-6"
+   ]
+  }
+ ],
+ "pxPerL": 105.1213380726671,
+ "file": "Dusk Knight - The wing's beat at the gallop, laid BACK, drawn by the game at true size and 300 percent, wide screen - 1260x756.mp4",
+ "bytes": 5147048,
+ "size": [
+  1260,
+  756
+ ],
+ "pictures": 230,
+ "seconds": 3.8333333333333335
+}

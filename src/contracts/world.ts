@@ -207,11 +207,19 @@ export interface WorldItem {
    * change before that one, absent where there was none and wherever `since` is absent: the facing before
    * this one had lasted `since - sinceBefore` ticks when it ended, so a turn begun inside an unfinished flip
    * can start where that flip stood. On every other kind it is absent.
+   * `sweepAt` (the lead's row of Dec 7, 2026, 5:29 AM MT; the knight's painter's name): the tick of his last
+   * sweep of the Wings of Light, a tick as `hitAt` is: the tick of the last rules' event `weaponFired` whose
+   * weapon is `mutation_holy` on a tick on which the rules list a box of that look begun on that tick (the
+   * line fires at the Radiant Glory's flash too, which lays circles and is no sweep); absent before the
+   * first; earlier by the gate's ticks the world has stood since it, as its light's ticks are (see `shape`),
+   * so that `sink.now` less it is the sweep's age on the scene's clock. Told under every word of Flashing. On
+   * every other kind it too is absent.
    */
   readonly speed?: number | undefined;
   readonly since?: number | undefined;
   readonly sinceBefore?: number | undefined;
   readonly hitAt?: number | undefined;
+  readonly sweepAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
    * kind rider: the tick a whole flip to his facing would have begun for him to stand where he stands now
@@ -402,6 +410,18 @@ export interface WorldItem {
    * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
    * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
    * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
+   * THE LIGHT OF THE WING SWEEP (the lead's row of Dec 7, 2026, 5:29 AM MT): with Flashing on, the two boxes
+   * of the look `mutation_holy` are not kept as every shape of one tick is: from the sweep's tick (the
+   * rider's `sweepAt`) they are listed on every step before the knight's wing begins to close (the steps of
+   * the rider's cue of the wing less its closing share, read from the rider's rig: kinds.ts, wingOpenSteps),
+   * each listed anew on each picture as the rules would lay it there: from the knight's shown place out
+   * across his way of that step, as long and as wide as the rules laid it; the rules' `id`, `form` and
+   * `value`; `state` live; `stateSince` the sweep's tick, `until` the step the wing begins to close, on which
+   * it is listed no more, `t` the share of that life gone (0 on the sweep's tick, under 1 on its last
+   * picture); `endAt` and `keptUntil` absent. It lies on the ground under the danger marks and is not of the
+   * ground looks' capped layer. It runs out on the gate's ticks where the world stands: `stateSince` and
+   * `until` are then earlier by the gate's ticks the world has stood since the sweep, as `sweepAt` is. Under
+   * Flashing reduced and off nothing of this is listed: the boxes are given as every shape of one tick.
    * WHILE THE WORLD STANDS (a hand, a pause, a chest: the gate's tick goes on, the world's does not, and
    * `sink.now` stands with the world; T51, the lead's ruling of Dec 6, 2026, 2:10 AM MT, turned by his
    * order of Dec 7, 2026, 2:23 AM MT: "a look of a shape stands by the WORLD's ticks while the world

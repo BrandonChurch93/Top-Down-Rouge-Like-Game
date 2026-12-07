@@ -1,0 +1,286 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/wing-cloth-look.py. A LOOK laid by a script, not the game: the folded wing as cut (today) beside ways to tell it from a saddle cloth. Nothing is cut, nothing wired.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "ways": {
+  "today": "the cut as it stands",
+  "line": {
+   "cast": {
+    "underL": [
+     0.02,
+     0.05
+    ],
+    "share": 0.9,
+    "softL": 0.02
+   }
+  },
+  "tips": {
+   "piece": "opening",
+   "share": 0.8,
+   "turnDeg": 4
+  },
+  "pale": {
+   "form": {
+    "share": 0.18,
+    "curve": 1.4,
+    "rgb": [
+     0.62,
+     0.47,
+     0.36
+    ]
+   }
+  },
+  "all": {
+   "cast": {
+    "underL": [
+     0.02,
+     0.05
+    ],
+    "share": 0.9,
+    "softL": 0.02
+   },
+   "piece": "opening",
+   "share": 0.8,
+   "turnDeg": 4,
+   "form": {
+    "share": 0.18,
+    "curve": 1.4,
+    "rgb": [
+     0.62,
+     0.47,
+     0.36
+    ]
+   }
+  }
+ },
+ "windows": {
+  "wide": {
+   "name": "wide screen",
+   "pxPerL": 106.56397613266097,
+   "floors": {
+    "the palest": {
+     "piece": "wear a",
+     "keys": {
+      "halt-1": {
+       "today": {
+        "pixelsTheWingChanges": 1242,
+        "pixelsChangedAgainstToday": 0
+       },
+       "line": {
+        "pixelsTheWingChanges": 1368,
+        "pixelsChangedAgainstToday": 612
+       },
+       "tips": {
+        "pixelsTheWingChanges": 1321,
+        "pixelsChangedAgainstToday": 877
+       },
+       "pale": {
+        "pixelsTheWingChanges": 1242,
+        "pixelsChangedAgainstToday": 354
+       },
+       "all": {
+        "pixelsTheWingChanges": 1471,
+        "pixelsChangedAgainstToday": 1007
+       }
+      },
+      "gallop-1": {
+       "today": {
+        "pixelsTheWingChanges": 1255,
+        "pixelsChangedAgainstToday": 0
+       },
+       "line": {
+        "pixelsTheWingChanges": 1412,
+        "pixelsChangedAgainstToday": 658
+       },
+       "tips": {
+        "pixelsTheWingChanges": 1306,
+        "pixelsChangedAgainstToday": 922
+       },
+       "pale": {
+        "pixelsTheWingChanges": 1256,
+        "pixelsChangedAgainstToday": 433
+       },
+       "all": {
+        "pixelsTheWingChanges": 1477,
+        "pixelsChangedAgainstToday": 1061
+       }
+      }
+     }
+    },
+    "the darkest": {
+     "piece": "paving c p4",
+     "keys": {
+      "halt-1": {
+       "today": {
+        "pixelsTheWingChanges": 1243,
+        "pixelsChangedAgainstToday": 0
+       },
+       "line": {
+        "pixelsTheWingChanges": 1368,
+        "pixelsChangedAgainstToday": 611
+       },
+       "tips": {
+        "pixelsTheWingChanges": 1322,
+        "pixelsChangedAgainstToday": 877
+       },
+       "pale": {
+        "pixelsTheWingChanges": 1243,
+        "pixelsChangedAgainstToday": 355
+       },
+       "all": {
+        "pixelsTheWingChanges": 1471,
+        "pixelsChangedAgainstToday": 1006
+       }
+      },
+      "gallop-1": {
+       "today": {
+        "pixelsTheWingChanges": 1253,
+        "pixelsChangedAgainstToday": 0
+       },
+       "line": {
+        "pixelsTheWingChanges": 1410,
+        "pixelsChangedAgainstToday": 658
+       },
+       "tips": {
+        "pixelsTheWingChanges": 1304,
+        "pixelsChangedAgainstToday": 921
+       },
+       "pale": {
+        "pixelsTheWingChanges": 1254,
+        "pixelsChangedAgainstToday": 433
+       },
+       "all": {
+        "pixelsTheWingChanges": 1477,
+        "pixelsChangedAgainstToday": 1060
+       }
+      }
+     }
+    }
+   },
+   "origin": [
+    170.5,
+    179.2
+   ],
+   "size": [
+    341,
+    256
+   ]
+  },
+  "phoneUpright": {
+   "name": "upright phone",
+   "pxPerL": 128.58777552565698,
+   "floors": {
+    "the palest": {
+     "piece": "wear a",
+     "keys": {
+      "halt-1": {
+       "today": {
+        "pixelsTheWingChanges": 1818,
+        "pixelsChangedAgainstToday": 0
+       },
+       "line": {
+        "pixelsTheWingChanges": 1999,
+        "pixelsChangedAgainstToday": 885
+       },
+       "tips": {
+        "pixelsTheWingChanges": 1930,
+        "pixelsChangedAgainstToday": 1284
+       },
+       "pale": {
+        "pixelsTheWingChanges": 1820,
+        "pixelsChangedAgainstToday": 513
+       },
+       "all": {
+        "pixelsTheWingChanges": 2146,
+        "pixelsChangedAgainstToday": 1464
+       }
+      },
+      "gallop-1": {
+       "today": {
+        "pixelsTheWingChanges": 1867,
+        "pixelsChangedAgainstToday": 0
+       },
+       "line": {
+        "pixelsTheWingChanges": 2086,
+        "pixelsChangedAgainstToday": 965
+       },
+       "tips": {
+        "pixelsTheWingChanges": 1938,
+        "pixelsChangedAgainstToday": 1355
+       },
+       "pale": {
+        "pixelsTheWingChanges": 1867,
+        "pixelsChangedAgainstToday": 626
+       },
+       "all": {
+        "pixelsTheWingChanges": 2185,
+        "pixelsChangedAgainstToday": 1540
+       }
+      }
+     }
+    },
+    "the darkest": {
+     "piece": "paving c p4",
+     "keys": {
+      "halt-1": {
+       "today": {
+        "pixelsTheWingChanges": 1815,
+        "pixelsChangedAgainstToday": 0
+       },
+       "line": {
+        "pixelsTheWingChanges": 1998,
+        "pixelsChangedAgainstToday": 884
+       },
+       "tips": {
+        "pixelsTheWingChanges": 1927,
+        "pixelsChangedAgainstToday": 1286
+       },
+       "pale": {
+        "pixelsTheWingChanges": 1817,
+        "pixelsChangedAgainstToday": 514
+       },
+       "all": {
+        "pixelsTheWingChanges": 2145,
+        "pixelsChangedAgainstToday": 1464
+       }
+      },
+      "gallop-1": {
+       "today": {
+        "pixelsTheWingChanges": 1857,
+        "pixelsChangedAgainstToday": 0
+       },
+       "line": {
+        "pixelsTheWingChanges": 2077,
+        "pixelsChangedAgainstToday": 963
+       },
+       "tips": {
+        "pixelsTheWingChanges": 1932,
+        "pixelsChangedAgainstToday": 1354
+       },
+       "pale": {
+        "pixelsTheWingChanges": 1857,
+        "pixelsChangedAgainstToday": 626
+       },
+       "all": {
+        "pixelsTheWingChanges": 2179,
+        "pixelsChangedAgainstToday": 1539
+       }
+      }
+     }
+    }
+   },
+   "origin": [
+    205.5,
+    216.29999999999998
+   ],
+   "size": [
+    411,
+    309
+   ]
+  }
+ },
+ "sheet": {
+  "file": "proof/Dusk Knight - The folded wing told from a saddle cloth, a LOOK, five ways at true size and 300 percent, wide screen and upright phone - 2696x2697.jpg",
+  "bytes": 2398185,
+  "quality": 92
+ }
+}

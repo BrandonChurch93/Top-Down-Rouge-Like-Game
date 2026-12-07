@@ -1,0 +1,403 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/wing-sweep-proof.py. MEASURED on the game's own stills of a ride by the rules (wing-sweep-ride.mjs, wing-sweep.mjs): each tick cut twice, the painter told of no sweep (as in the build today) and told the rules' own tick of the sweep; how many pixels the telling changes, and for how many ticks the game's light of the sweep is on a bare piece of ground where he stands. Nothing under src/ was changed for it.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "treeData": "0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0",
+ "window": "wide screen",
+ "width": 1920,
+ "height": 1080,
+ "pxPerL": 105.52957176134878,
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "ride": {
+  "starter": "saints_ray",
+  "seed": 4,
+  "steps": 3886,
+  "lastTick": 3786,
+  "stages": [
+   {
+    "element": "Holy",
+    "stage": 1,
+    "tick": 1,
+    "step": 1
+   },
+   {
+    "element": "Holy",
+    "stage": 2,
+    "tick": 2276,
+    "step": 2356
+   }
+  ],
+  "halt": {
+   "from": 3206,
+   "to": 3426
+  },
+  "periodTicks": 360,
+  "sweeps": [
+   {
+    "n": 1,
+    "tick": 2636,
+    "step": 2716,
+    "x": 1.665149371205702,
+    "y": 13.77754903226754,
+    "speed": 1.3849838501377711,
+    "facing": 1,
+    "hp": 100,
+    "foes": 9,
+    "lines": [
+     "holy2"
+    ]
+   },
+   {
+    "n": 2,
+    "tick": 2996,
+    "step": 3076,
+    "x": -3.1394402101587433,
+    "y": 5.260544421619661,
+    "speed": 3.9999999999999996,
+    "facing": 1,
+    "hp": 100,
+    "foes": 14,
+    "lines": [
+     "holy2"
+    ]
+   },
+   {
+    "n": 3,
+    "tick": 3356,
+    "step": 3456,
+    "x": 2.8840095645170187,
+    "y": 6.947913264770975,
+    "speed": 0,
+    "facing": 1,
+    "hp": 100,
+    "foes": 17,
+    "lines": [
+     "holy2"
+    ]
+   },
+   {
+    "n": 4,
+    "tick": 3716,
+    "step": 3816,
+    "x": 0.9419092874462169,
+    "y": 0.6073998945039639,
+    "speed": 4,
+    "facing": 1,
+    "hp": 95.75,
+    "foes": 9,
+    "lines": [
+     "holy2"
+    ]
+   }
+  ]
+ },
+ "stage": 2,
+ "cueTicks": 42,
+ "beat": [
+  {
+   "state": "opening",
+   "since": 0
+  },
+  {
+   "state": "spread",
+   "since": 11
+  },
+  {
+   "state": "opening",
+   "since": 32
+  }
+ ],
+ "lightOver": 10,
+ "sweeps": [
+  {
+   "n": 2,
+   "word": "at the gallop",
+   "tick": 2996,
+   "step": 3076,
+   "speedLPerS": 4.0,
+   "foes": 14,
+   "keys": [
+    "gallop-3",
+    "gallop-4",
+    "gallop-5",
+    "gallop-6",
+    "gallop-2",
+    "gallop-1"
+   ],
+   "changed": [
+    {
+     "age": -1,
+     "pixels": 0,
+     "key": "gallop-3"
+    },
+    {
+     "age": 0,
+     "pixels": 1290,
+     "key": "gallop-4"
+    },
+    {
+     "age": 1,
+     "pixels": 1293,
+     "key": "gallop-4"
+    },
+    {
+     "age": 2,
+     "pixels": 1306,
+     "key": "gallop-4"
+    },
+    {
+     "age": 3,
+     "pixels": 1295,
+     "key": "gallop-4"
+    },
+    {
+     "age": 4,
+     "pixels": 1263,
+     "key": "gallop-5"
+    },
+    {
+     "age": 5,
+     "pixels": 1257,
+     "key": "gallop-5"
+    },
+    {
+     "age": 6,
+     "pixels": 1260,
+     "key": "gallop-5"
+    },
+    {
+     "age": 7,
+     "pixels": 1265,
+     "key": "gallop-5"
+    },
+    {
+     "age": 8,
+     "pixels": 1267,
+     "key": "gallop-5"
+    },
+    {
+     "age": 9,
+     "pixels": 1296,
+     "key": "gallop-6"
+    },
+    {
+     "age": 10,
+     "pixels": 1300,
+     "key": "gallop-6"
+    },
+    {
+     "age": 11,
+     "pixels": 1565,
+     "key": "gallop-6"
+    },
+    {
+     "age": 21,
+     "pixels": 1557,
+     "key": "gallop-2"
+    },
+    {
+     "age": 32,
+     "pixels": 1279,
+     "key": "gallop-5"
+    },
+    {
+     "age": 41,
+     "pixels": 1278,
+     "key": "gallop-1"
+    },
+    {
+     "age": 42,
+     "pixels": 0,
+     "key": "gallop-1"
+    }
+   ],
+   "changedLeast": 1257,
+   "changedMost": 1565,
+   "cellPixels": 161703
+  },
+  {
+   "n": 3,
+   "word": "standing",
+   "tick": 3356,
+   "step": 3456,
+   "speedLPerS": 0,
+   "foes": 17,
+   "keys": [
+    "halt-2",
+    "halt-1"
+   ],
+   "changed": [
+    {
+     "age": -1,
+     "pixels": 0,
+     "key": "halt-2"
+    },
+    {
+     "age": 0,
+     "pixels": 1255,
+     "key": "halt-2"
+    },
+    {
+     "age": 1,
+     "pixels": 1255,
+     "key": "halt-2"
+    },
+    {
+     "age": 2,
+     "pixels": 1255,
+     "key": "halt-2"
+    },
+    {
+     "age": 3,
+     "pixels": 1255,
+     "key": "halt-2"
+    },
+    {
+     "age": 4,
+     "pixels": 1258,
+     "key": "halt-1"
+    },
+    {
+     "age": 5,
+     "pixels": 1260,
+     "key": "halt-1"
+    },
+    {
+     "age": 6,
+     "pixels": 1260,
+     "key": "halt-1"
+    },
+    {
+     "age": 7,
+     "pixels": 1259,
+     "key": "halt-1"
+    },
+    {
+     "age": 8,
+     "pixels": 1259,
+     "key": "halt-1"
+    },
+    {
+     "age": 9,
+     "pixels": 1259,
+     "key": "halt-1"
+    },
+    {
+     "age": 10,
+     "pixels": 1259,
+     "key": "halt-1"
+    },
+    {
+     "age": 11,
+     "pixels": 1577,
+     "key": "halt-1"
+    },
+    {
+     "age": 21,
+     "pixels": 2004,
+     "key": "halt-1"
+    },
+    {
+     "age": 32,
+     "pixels": 1429,
+     "key": "halt-2"
+    },
+    {
+     "age": 41,
+     "pixels": 1406,
+     "key": "halt-2"
+    },
+    {
+     "age": 42,
+     "pixels": 0,
+     "key": "halt-2"
+    }
+   ],
+   "changedLeast": 1255,
+   "changedMost": 2004,
+   "cellPixels": 111408,
+   "light": {
+    "bareL": [
+     0.7,
+     -0.9,
+     2,
+     0.3
+    ],
+    "piecePixels": 17526,
+    "lit": [
+     {
+      "age": 0,
+      "pixels": 1356
+     },
+     {
+      "age": 1,
+      "pixels": 1356
+     },
+     {
+      "age": 2,
+      "pixels": 4479
+     },
+     {
+      "age": 3,
+      "pixels": 6516
+     },
+     {
+      "age": 4,
+      "pixels": 6513
+     },
+     {
+      "age": 5,
+      "pixels": 6311
+     },
+     {
+      "age": 6,
+      "pixels": 6042
+     },
+     {
+      "age": 7,
+      "pixels": 0
+     },
+     {
+      "age": 8,
+      "pixels": 0
+     },
+     {
+      "age": 9,
+      "pixels": 0
+     },
+     {
+      "age": 10,
+      "pixels": 0
+     },
+     {
+      "age": 11,
+      "pixels": 0
+     },
+     {
+      "age": 21,
+      "pixels": 13035
+     },
+     {
+      "age": 32,
+      "pixels": 9801
+     },
+     {
+      "age": 41,
+      "pixels": 5563
+     },
+     {
+      "age": 42,
+      "pixels": 2695
+     }
+    ],
+    "onTicks": 7,
+    "lastLitAge": 6,
+    "firstDarkAge": 7
+   }
+  }
+ ],
+ "page": {
+  "file": "proof/Dusk Knight - The wing opening with the sweep, drawn by the game, wide screen - 2606x3809.jpg",
+  "bytes": 2851519
+ }
+}

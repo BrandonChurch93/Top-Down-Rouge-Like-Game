@@ -997,6 +997,573 @@
         519.0
       ],
       "from": "original/t6_frost.png"
+    },
+    {
+      "name": "wing-folded-horse-gallop-1",
+      "file": "wing/folded-horse-gallop-1.png",
+      "anchor": [
+        134.54,
+        219.39
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-folded-horse-gallop-1",
+      "file": "wing/flash-folded-horse-gallop-1.png",
+      "anchor": [
+        134.54,
+        219.39
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-folded-horse-gallop-2",
+      "file": "wing/folded-horse-gallop-2.png",
+      "anchor": [
+        134.4,
+        220.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-folded-horse-gallop-2",
+      "file": "wing/flash-folded-horse-gallop-2.png",
+      "anchor": [
+        134.4,
+        220.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-folded-horse-gallop-3",
+      "file": "wing/folded-horse-gallop-3.png",
+      "anchor": [
+        133.99,
+        188.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-folded-horse-gallop-3",
+      "file": "wing/flash-folded-horse-gallop-3.png",
+      "anchor": [
+        133.99,
+        188.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-folded-horse-gallop-4",
+      "file": "wing/folded-horse-gallop-4.png",
+      "anchor": [
+        134.56,
+        205.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-folded-horse-gallop-4",
+      "file": "wing/flash-folded-horse-gallop-4.png",
+      "anchor": [
+        134.56,
+        205.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-folded-horse-gallop-5",
+      "file": "wing/folded-horse-gallop-5.png",
+      "anchor": [
+        134.52,
+        215.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-folded-horse-gallop-5",
+      "file": "wing/flash-folded-horse-gallop-5.png",
+      "anchor": [
+        134.52,
+        215.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-folded-horse-gallop-6",
+      "file": "wing/folded-horse-gallop-6.png",
+      "anchor": [
+        133.66,
+        219.25
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-folded-horse-gallop-6",
+      "file": "wing/flash-folded-horse-gallop-6.png",
+      "anchor": [
+        133.66,
+        219.25
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-folded-horse-halt-1",
+      "file": "wing/folded-horse-halt-1.png",
+      "anchor": [
+        113.31,
+        230.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-folded-horse-halt-1",
+      "file": "wing/flash-folded-horse-halt-1.png",
+      "anchor": [
+        113.31,
+        230.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-folded-horse-halt-2",
+      "file": "wing/folded-horse-halt-2.png",
+      "anchor": [
+        124.01,
+        209.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-folded-horse-halt-2",
+      "file": "wing/flash-folded-horse-halt-2.png",
+      "anchor": [
+        124.01,
+        209.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-folded-horse-rear-1",
+      "file": "wing/folded-horse-rear-1.png",
+      "anchor": [
+        139.44,
+        260.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-folded-horse-rear-1",
+      "file": "wing/flash-folded-horse-rear-1.png",
+      "anchor": [
+        139.44,
+        260.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-folded-horse-rear-2",
+      "file": "wing/folded-horse-rear-2.png",
+      "anchor": [
+        97.14,
+        341.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-folded-horse-rear-2",
+      "file": "wing/flash-folded-horse-rear-2.png",
+      "anchor": [
+        97.14,
+        341.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-opening-horse-gallop-1",
+      "file": "wing/opening-horse-gallop-1.png",
+      "anchor": [
+        154.54,
+        223.39
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-opening-horse-gallop-1",
+      "file": "wing/flash-opening-horse-gallop-1.png",
+      "anchor": [
+        154.54,
+        223.39
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-opening-horse-gallop-2",
+      "file": "wing/opening-horse-gallop-2.png",
+      "anchor": [
+        154.4,
+        224.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-opening-horse-gallop-2",
+      "file": "wing/flash-opening-horse-gallop-2.png",
+      "anchor": [
+        154.4,
+        224.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-opening-horse-gallop-3",
+      "file": "wing/opening-horse-gallop-3.png",
+      "anchor": [
+        154.99,
+        192.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-opening-horse-gallop-3",
+      "file": "wing/flash-opening-horse-gallop-3.png",
+      "anchor": [
+        154.99,
+        192.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-opening-horse-gallop-4",
+      "file": "wing/opening-horse-gallop-4.png",
+      "anchor": [
+        154.56,
+        209.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-opening-horse-gallop-4",
+      "file": "wing/flash-opening-horse-gallop-4.png",
+      "anchor": [
+        154.56,
+        209.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-opening-horse-gallop-5",
+      "file": "wing/opening-horse-gallop-5.png",
+      "anchor": [
+        154.52,
+        219.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-opening-horse-gallop-5",
+      "file": "wing/flash-opening-horse-gallop-5.png",
+      "anchor": [
+        154.52,
+        219.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-opening-horse-gallop-6",
+      "file": "wing/opening-horse-gallop-6.png",
+      "anchor": [
+        154.66,
+        224.25
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-opening-horse-gallop-6",
+      "file": "wing/flash-opening-horse-gallop-6.png",
+      "anchor": [
+        154.66,
+        224.25
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-opening-horse-halt-1",
+      "file": "wing/opening-horse-halt-1.png",
+      "anchor": [
+        131.31,
+        234.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-opening-horse-halt-1",
+      "file": "wing/flash-opening-horse-halt-1.png",
+      "anchor": [
+        131.31,
+        234.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-opening-horse-halt-2",
+      "file": "wing/opening-horse-halt-2.png",
+      "anchor": [
+        141.01,
+        213.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-opening-horse-halt-2",
+      "file": "wing/flash-opening-horse-halt-2.png",
+      "anchor": [
+        141.01,
+        213.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-opening-horse-rear-1",
+      "file": "wing/opening-horse-rear-1.png",
+      "anchor": [
+        139.44,
+        262.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-opening-horse-rear-1",
+      "file": "wing/flash-opening-horse-rear-1.png",
+      "anchor": [
+        139.44,
+        262.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-opening-horse-rear-2",
+      "file": "wing/opening-horse-rear-2.png",
+      "anchor": [
+        95.14,
+        342.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-opening-horse-rear-2",
+      "file": "wing/flash-opening-horse-rear-2.png",
+      "anchor": [
+        95.14,
+        342.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-spread-horse-gallop-1",
+      "file": "wing/spread-horse-gallop-1.png",
+      "anchor": [
+        181.54,
+        221.39
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-spread-horse-gallop-1",
+      "file": "wing/flash-spread-horse-gallop-1.png",
+      "anchor": [
+        181.54,
+        221.39
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-spread-horse-gallop-2",
+      "file": "wing/spread-horse-gallop-2.png",
+      "anchor": [
+        181.4,
+        222.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-spread-horse-gallop-2",
+      "file": "wing/flash-spread-horse-gallop-2.png",
+      "anchor": [
+        181.4,
+        222.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-spread-horse-gallop-3",
+      "file": "wing/spread-horse-gallop-3.png",
+      "anchor": [
+        180.99,
+        190.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-spread-horse-gallop-3",
+      "file": "wing/flash-spread-horse-gallop-3.png",
+      "anchor": [
+        180.99,
+        190.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-spread-horse-gallop-4",
+      "file": "wing/spread-horse-gallop-4.png",
+      "anchor": [
+        180.56,
+        207.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-spread-horse-gallop-4",
+      "file": "wing/flash-spread-horse-gallop-4.png",
+      "anchor": [
+        180.56,
+        207.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-spread-horse-gallop-5",
+      "file": "wing/spread-horse-gallop-5.png",
+      "anchor": [
+        180.52,
+        217.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-spread-horse-gallop-5",
+      "file": "wing/flash-spread-horse-gallop-5.png",
+      "anchor": [
+        180.52,
+        217.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-spread-horse-gallop-6",
+      "file": "wing/spread-horse-gallop-6.png",
+      "anchor": [
+        180.66,
+        222.25
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-spread-horse-gallop-6",
+      "file": "wing/flash-spread-horse-gallop-6.png",
+      "anchor": [
+        180.66,
+        222.25
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-spread-horse-halt-1",
+      "file": "wing/spread-horse-halt-1.png",
+      "anchor": [
+        158.31,
+        231.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-spread-horse-halt-1",
+      "file": "wing/flash-spread-horse-halt-1.png",
+      "anchor": [
+        158.31,
+        231.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-spread-horse-halt-2",
+      "file": "wing/spread-horse-halt-2.png",
+      "anchor": [
+        168.01,
+        211.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-spread-horse-halt-2",
+      "file": "wing/flash-spread-horse-halt-2.png",
+      "anchor": [
+        168.01,
+        211.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-spread-horse-rear-1",
+      "file": "wing/spread-horse-rear-1.png",
+      "anchor": [
+        163.44,
+        259.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-spread-horse-rear-1",
+      "file": "wing/flash-spread-horse-rear-1.png",
+      "anchor": [
+        163.44,
+        259.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "wing-spread-horse-rear-2",
+      "file": "wing/spread-horse-rear-2.png",
+      "anchor": [
+        88.14,
+        339.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "flash-wing-spread-horse-rear-2",
+      "file": "wing/flash-spread-horse-rear-2.png",
+      "anchor": [
+        88.14,
+        339.0
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "raised-wing",
+      "file": "holy/raised-wing.png",
+      "anchor": [
+        283.39,
+        34.18
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "far-wing",
+      "file": "holy/far-wing.png",
+      "anchor": [
+        196.35,
+        129.48
+      ],
+      "from": "original/t2_wing.png"
+    },
+    {
+      "name": "rayed-ring",
+      "file": "holy/rayed-ring.png",
+      "anchor": [
+        70.59,
+        37.84
+      ],
+      "from": "original/t3_halo.png"
     }
   ]
 }
