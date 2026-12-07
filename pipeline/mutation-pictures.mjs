@@ -44,6 +44,10 @@ import { markOf } from '../tools/lib/c2pa.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** Where the part lies, and what its pack.json says of its maker (a word: the packs' script leaves the folder alone). */
+// On whom a stage is shown, as the planning's index says it in the note of each piece.
+const SHOWN_ON = /shown on (the knight and [A-Z][a-z]+)\./;
+// The parts register and the state a mutation stage keeps in it while its picture shows one mount alone.
+export const REGISTER = { file: 'parts/PARTS.json', kind: 'mutation_stage', state: 'stand-in' };
 export const MUTATIONS = { part: 'assets-src/mutations', recipe: 'assets-src/mutations/recipe.json', out: 'public/assets/mutations', json: 'pack.json', packer: 'mutations', folder: 'mutations' };
 /** What this script reads, each with how. */
 const READS = {
@@ -216,21 +220,34 @@ export function makeRecipe(root = ROOT, indexBytes = null) {
     if (!whole(p.content_box) || p.content_box.length !== 4) { say('has no content box'); continue; }
     if (p.content_box[0] + p.content_box[2] > p.size[0] || p.content_box[1] + p.content_box[3] > p.size[1] || p.content_box[2] < 1 || p.content_box[3] < 1) { say('has a content box that leaves its picture'); continue; }
     if (typeof p.status !== 'string' || !p.status || typeof p.tile !== 'string' || !p.tile) { say('has no status or no tile'); continue; }
+    // On whom the stage is shown: the index's own note of the piece says it ("... shown on the knight and Destrier.").
+    const shown = SHOWN_ON.exec(typeof p.note === 'string' ? p.note : '');
+    if (!shown) { say(`has a note that no longer says on whom it is shown (${SHOWN_ON.source})`); continue; }
     const original = `original/${p.path.slice(p.path.lastIndexOf('/') + 1)}`;
     const at = join(root, MUTATIONS.part, original);
     if (!existsSync(at)) { faults.push(`${MUTATIONS.part}/${original} is not there (${s.id}): copy ${p.path} byte for byte`); continue; }
     const copy = readFileSync(at);
-    stages.push({ id: s.id, line: s.line, stage: s.stage, name: s.name, plan: s.plan, original, from: p.path, sha256: sha256(copy), bytes: copy.length, size: p.size, content_box: p.content_box, tile: p.tile, status: p.status });
+    stages.push({ id: s.id, line: s.line, stage: s.stage, name: s.name, plan: s.plan, original, from: p.path, sha256: sha256(copy), bytes: copy.length, size: p.size, content_box: p.content_box, tile: p.tile, status: p.status, shown_on: shown[1] });
   }
   const firstCut = Number(composed.got[1]);
   const drawn = drawnOf(root, data.stages.map((s) => s.id), firstCut, stages);
   faults.push(...drawn.faults);
   if (faults.length) return { faults, recipe: null };
   const statuses = [...new Set(stages.map((s) => s.status))];
+  const shownOn = [...new Set(stages.map((s) => s.shown_on))];
+  let mounts;
+  try { mounts = JSON.parse(readFileSync(join(root, READS.table.file), 'utf8')).tables?.mounts?.order; } catch { mounts = null; }
+  if (!Array.isArray(mounts) || mounts.length === 0) return { faults: [`${READS.table.file}: tables.mounts.order is not a list of the mounts`], recipe: null };
   const recipe = {
     part: MUTATIONS.folder,
     status: `${statuses.join(', ')} by the planning's index, not approved`,
     note: `The pictures of the mutation stages, two a stage: each a plain cut of a tile of the planning's reference round 4, by the planning's own index. Nothing was generated for them and nothing is repainted. The index's status of each is \`${statuses.join('`, `')}\`; its own rule says what that is worth: ${JSON.stringify(index.status_rule ?? null)}. Made by \`node pipeline/mutation-pictures.mjs --recipe\`; never by hand.`,
+    stand_in: {
+      shown_on: shownOn,
+      mounts: { file: READS.table.file, at: 'tables.mounts.order', count: mounts.length },
+      register: { file: REGISTER.file, kind: REGISTER.kind, state: REGISTER.state },
+      note: `Every one of the ${stages.length} shows ${shownOn.join(' or ')} and no other mount (the index's note of each piece). The plan wants a stage shown on the mount that is picked, and the data names ${mounts.length} mounts: where another mount is picked the picture is a stand-in. So these files move no state of the register: each stage's part of kind \`${REGISTER.kind}\` in \`${REGISTER.file}\` stays \`${REGISTER.state}\` (the lead, Dec 6, 2026, 8:42 PM MT).`,
+    },
     data: { file: READS.table.file, at: READS.table.at.join('.'), lines: `${READS.lines.file} ${READS.lines.at.join('.')}`, how: 'every stage of every line, in the table\'s order; the plan\'s line is the line\'s row' },
     index: { path: READS.index.path, made: index.made ?? null, sha256: sha256(bytes), how: 'the piece whose id is the stage\'s id; it has no box (the whole tile is the piece) and a `content_box` [x, y, w, h]' },
     composed: { path: READS.composed.path, line: composed.line, first_cut_px: firstCut, how: `the one line that reads ${READS.composed.reads.source}: a layout's picture with no tail is the cut of that long side, \`_<px>\` names a larger one` },

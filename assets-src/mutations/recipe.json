@@ -2,6 +2,22 @@
  "part": "mutations",
  "status": "passed by the planning's index, not approved",
  "note": "The pictures of the mutation stages, two a stage: each a plain cut of a tile of the planning's reference round 4, by the planning's own index. Nothing was generated for them and nothing is repainted. The index's status of each is `passed`; its own rule says what that is worth: \"passed = Brandon picked or praised it in his own words (record says where); a pick is not a final approval and references/approved/ is empty. working pick = the reference chat's shown take with no word of his on that picture. stand-in = no piece of this kind exists that a screen can place as it is; the entry says what is used meanwhile.\". Made by `node pipeline/mutation-pictures.mjs --recipe`; never by hand.",
+ "stand_in": {
+  "shown_on": [
+   "the knight and Destrier"
+  ],
+  "mounts": {
+   "file": "src/data/tables.json",
+   "at": "tables.mounts.order",
+   "count": 9
+  },
+  "register": {
+   "file": "parts/PARTS.json",
+   "kind": "mutation_stage",
+   "state": "stand-in"
+  },
+  "note": "Every one of the 18 shows the knight and Destrier and no other mount (the index's note of each piece). The plan wants a stage shown on the mount that is picked, and the data names 9 mounts: where another mount is picked the picture is a stand-in. So these files move no state of the register: each stage's part of kind `mutation_stage` in `parts/PARTS.json` stays `stand-in` (the lead, Dec 6, 2026, 8:42 PM MT)."
+ },
  "data": {
   "file": "src/data/tables.json",
   "at": "tables.mutations",
@@ -71,7 +87,8 @@
     688
    ],
    "tile": "MU5-4",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_fire_blazing_hooves",
@@ -97,7 +114,8 @@
     696
    ],
    "tile": "MU5-5",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_fire_scorched_earth",
@@ -123,7 +141,8 @@
     708
    ],
    "tile": "MU5-6",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_storm_static_charge",
@@ -149,7 +168,8 @@
     843
    ],
    "tile": "MU7-4",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_storm_stormcrest",
@@ -175,7 +195,8 @@
     850
    ],
    "tile": "MU7-5",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_storm_living_lightning",
@@ -201,7 +222,8 @@
     856
    ],
    "tile": "MU7-6",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_steel_forged_plate",
@@ -227,7 +249,8 @@
     711
    ],
    "tile": "MU5-1",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_steel_war_barding",
@@ -253,7 +276,8 @@
     729
    ],
    "tile": "MU5-2",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_steel_ironclad",
@@ -279,7 +303,8 @@
     728
    ],
    "tile": "MU5-3",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_blight_blight_veins",
@@ -305,7 +330,8 @@
     714
    ],
    "tile": "MU7-1",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_blight_plague_hide",
@@ -331,7 +357,8 @@
     715
    ],
    "tile": "MU7-2",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_blight_blightborn",
@@ -357,7 +384,8 @@
     743
    ],
    "tile": "MU7-3",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_frost_frost_breath",
@@ -383,7 +411,8 @@
     706
    ],
    "tile": "MU6-1",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_frost_rime_horns",
@@ -409,7 +438,8 @@
     774
    ],
    "tile": "MU6-2",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_frost_winter_crown",
@@ -435,7 +465,8 @@
     771
    ],
    "tile": "MU6-3",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_holy_halo",
@@ -461,7 +492,8 @@
     711
    ],
    "tile": "MU6-4 take 2",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_holy_wings_of_light",
@@ -487,7 +519,8 @@
     716
    ],
    "tile": "MU6-5 take 2",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   },
   {
    "id": "mutation_holy_radiant_glory",
@@ -513,7 +546,8 @@
     716
    ],
    "tile": "MU6-6 take 2",
-   "status": "passed"
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
   }
  ]
 }

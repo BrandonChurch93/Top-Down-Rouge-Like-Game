@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { ASKED, HOLD_FIELD, MENUS, pictureSize } from '../../src/app/doorways/picture-memory.mjs';
-import { MUTATIONS, ROWS, buildMutations, checkMutations, drawnOf, makeRecipe, readRecipe, rowsOf, sizesOf, stagesOfData } from '../../pipeline/mutation-pictures.mjs';
+import { MUTATIONS, REGISTER, ROWS, buildMutations, checkMutations, drawnOf, makeRecipe, readRecipe, rowsOf, sizesOf, stagesOfData } from '../../pipeline/mutation-pictures.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
@@ -232,4 +232,21 @@ describe('the mutation pictures: the lines the ledger is owed', () => {
   it('the script\'s own check passes on the tree: the recipe, the folder and the lines are the ones it makes', () => {
     expect((checkMutations(ROOT) as { faults: string[] }).faults).toEqual([]);
   }, CUTS_THE_PICTURES_MS);
+});
+
+describe('the mutation pictures: a stand-in where another mount is picked', () => {
+  it('every stage is shown on one mount alone by the index\'s own note, the data names more mounts, and the register keeps each stage\'s part a stand-in', () => {
+    const standIn = (recipe as unknown as { stand_in: { shown_on: string[]; mounts: { count: number }; register: { file: string; kind: string; state: string } } }).stand_in;
+    expect(standIn.shown_on.length).toBe(1);
+    const mounts = (JSON.parse(readFileSync(join(ROOT, 'src/data/tables.json'), 'utf8')) as { tables: { mounts: { order: string[] } } }).tables.mounts.order;
+    expect(standIn.mounts.count).toBe(mounts.length);
+    expect(mounts.length).toBeGreaterThan(1);
+    expect(standIn.register).toEqual(REGISTER);
+    const parts = (JSON.parse(readFileSync(join(ROOT, REGISTER.file), 'utf8')) as { parts: { id: string; kind: string; state: string }[] }).parts;
+    for (const s of recipe.stages) {
+      const of = parts.filter((p) => p.kind === REGISTER.kind && p.id === s.id);
+      expect(of.length, s.id).toBe(1);
+      expect(of[0]!.state, `${s.id}: its picture shows ${standIn.shown_on[0]} alone, so its part stays a stand-in until a stage can be shown on the picked mount`).toBe(REGISTER.state);
+    }
+  }, READS_CARRIED_FILES_MS);
 });
