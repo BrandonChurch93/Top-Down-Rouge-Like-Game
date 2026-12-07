@@ -7,6 +7,46 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## AFTER THE ONE SHA: the whole replay on 0e9bcff5, a red of the gate that is mine, the Phial row; written Dec 7, 2026, 5:55 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+**The whole `npm run replay` on 0e9bcff56b2f6606f6c9ecdecacc9db6fc7abf9d (MEASURED, alone on my machine, real node_modules, the tree clean before and after).** Exit 0, 4:13:41 to 5:34:17 AM (80.6 minutes; my forecast said 75): "PASS 17 of 17 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second"; 0 red. 645,164 steps in the 17 rides (replays/ 6, la7-5 among them; judged/ 11). Record out/work/replay/replay.json, sha256 6a7ac2a48808d59cc79b707213a8aa0943b83a0ce844c556c5a0da17d99e8ac2. Free disk 2,641 MB. Mailed 5:34 AM. NOT MEASURED: the same on the joined head 86ef8dca (its src/app/game.ts and src/app/world.ts differ from my tree; no line of the simulation, by the lead's measure).
+- A slip of mine in the 4:57 AM mail: I wrote "the replay stands at 8 of 17 PASS" from a count read at 4:48 AM (7) and not read again; read at 4:57:48 AM it stood at 9. Nothing red by it; a figure is read before it is written.
+
+**A RED OF THE WHOLE GATE, MINE (the scaffold's whole gate on main 6315bbcc, step JUDGED, 4:54 AM): "1 fault: 1 view set in part: screens-menus.clip (level, second)".**
+- The cause, read in the code: `node tools/judged.mjs --set` writes a clip of a route with a seed, a route and a ride and with no level and no second (tools/lib/views-read.mjs refused both on such a clip); the gate's reader, tools/lib/gate2.mjs viewStands (the tools builder's), holds a view that names a seed and lacks a level or a second as set in part, a fault at every gate. It stands since my commit 766a09c4c of T54 (Dec 6, 4:57 PM). My own check and my tests passed the clip by its route; I never held the config against the gate's own reader.
+- MEASURED 4:57 AM by viewStands over config/showcase.json of 0e9bcff5 (the same file as in the joined head 86ef8dca): 31 views set of a ride, 6 of a screen, 42 not set, 1 in part: that clip. The six waiting stills of screens-run read "not set": no fault by them.
+- The lead's ruling of 4:59 AM: it rides in the round after, as ONE commit whose parent is the landed main of T56; the cure as I worded it.
+- THE CURE, WRITTEN AND NOT HANDED (it waits on the landed main). A rehearsal on 0e9bcff5's tree, 5:40 to 5:54 AM, nothing committed, the tree put back clean: STATED, not a measure of the commit to come.
+  - tools/lib/views-read.mjs: `ROUTE_LEVEL_SECOND` (0, PICK: kit/07-QUALITY-BAR.md l.97 gives every view a seed, a level, a second and a window; a clip of a route shows the level it enters from that level's first step; undone by one line); viewLacks asks a clip of a route for its level and that second, and still refuses a replay.
+  - tools/judged.mjs: the set writes `level` (the level the built page enters by the route's walk) and `second` into the clip; the check holds the level the page enters against the config's; `Last recorded` of judged/README.md stands as it was where a set rode nothing (the rehearsal's first set wrote "build 0e9bcff56" over the line though it recorded no replay: a file names the build that recorded it).
+  - tools/views.mjs: a route that enters another level than the view's is refused. tools/lib/judged-list.mjs: the row of the clip says its level and its second.
+  - Tests: tests/capture/judged-gate.test.ts (new: every view of the config against the gate's own viewStands: none in part; set to the gate where whole to the capture's reader; a route's clip as the set writes it reads as a view of a ride that is set), and judged-route, clip-route, views, judged-set changed with the rule.
+  - The rehearsal's order and counts: the tests alone, red (12 of the changed cases and the new file); the tools in, 56 of 57 green, the one red the config's own clip in part, as the gate said; `--set screens-menus` (20 s, 0 rides): config/showcase.json moved by two fields of one view (level null to LA1.1, second null to 0) and the note's stamp, judged/README.md not moved; viewStands over the config then: 32 of a ride, 6 of a screen, 42 not set, 0 in part; six files of tests/capture 153 of 153; tsc 0. NOT RUN in the rehearsal: `--check`, the whole of tests/capture, the views tool's clip, the gate itself.
+
+**THE PHIAL ROW (the lead's 4:59 AM: one sideways-phone judged ride that meets a Stillwater Phial; "say what it would take before recording anything").** Nothing recorded. Mailed 5:51 AM.
+- A probe of mine (STATED until a test holds it; out/work/peak/phials.mjs, 5:34:50 to 5:51:27 AM, alone): each of the 17 stored rides of 0e9bcff5 played again by the rules; the events itemDropped, pickupCollected and statusLaid freeze counted.
+
+| Ride | Steps | Phials born | taken | Most freezes laid in one step |
+|---|---|---|---|---|
+| judged LA1.1 none 20261202 iPad | 48170 | 0 | 0 | 0 |
+| judged LA1.1 none 20261202 sideways phone | 49111 | 0 | 0 | 0 |
+| judged LA1.1 none 20261202 upright phone | 48260 | 1 (step 39464) | 0 | 1 |
+| judged LA1.1 none 20261202 wide | 48097 | 1 (step 12355) | 1 (step 12385) | 76 |
+| judged LA1.1 none 20261203 upright phone | 39553 | 3 | 2 | 42 |
+| judged LA1.1 none 20261203 wide | 39739 | 3 | 3 | 60 |
+| judged LA1.10 all 20261203 iPad | 61083 | 5 | 4 | 82 |
+| judged LA1.5 none 20261202, all four windows | 26912, 17327, 25457, 43117 | 0 | 0 | 0 |
+| replays la1-1-all-seed-0 | 39304 | 3 | 3 | 51 |
+| replays la1-1-death, la1-1-death-revive | 13599, 15053 | 1 each | 1 each | 13 each |
+| replays la1-1-none-seed-0 | 42146 | 2 | 2 | 41 |
+| replays la1-5-all-seed-0 | 41835 | 5 | 5 | 63 (its rider's weapons lay freezes too) |
+| replays la7-5-all-seed-0 | 46401 | 4 | 3 | 99 (its rider's weapons lay freezes too) |
+
+- What it would take: a ride of its own; no other level and no other build of the rider. LA1.1, rider none, the sideways phone, seed 20261203 (the seed the rides apart stand on; its two rides of this head bear three Phials each). One ride of about 40,000 steps, about 4 minutes, a file of about 0.3 MB. UNKNOWN until ridden whether that seed's sideways ride takes one; else the seed after.
+- Its home needs the lead's word, since judged/ holds only rides a view names. A (my pick): screens-run.still4 (sideways phone: Results), the one view that names the LA1.1 sideways ride, rides APART by the plan's own way from the first seed after 20261202 whose ride takes a Phial, a rule held by a test, red first; one view moves, the 20261202 sideways file of LA1.1 goes. B: the ride into a folder the bodies builder names, by `--ride` taught first to wait through the first chest's show; no view moves.
+
+**The rows of the round after, in my order:** (1) the JUDGED cure, ONE commit over the landed main; (2) the six views of Defeat in a ring by way A; (3) the Phial ride by the lead's word; then the rows below as they stood.
+
 ## T56, THE MOVERS' ROUND, THE ONE SHA OVER THE JOIN: 0e9bcff5 over trial/t56-join f53f743e (and over the lead's cures aaae4d6a): the 17 stored rides recorded anew on the data set 136ea754261b, the peak rule of the still chestOpening, the Defeat in a ring waits; written Dec 7, 2026, 4:14 AM MT (sandbox clock by `TZ=America/Boise date`: 4:14:07 AM)
 
 **The head.** 0e9bcff56b2f6606f6c9ecdecacc9db6fc7abf9d (tree b360066ee5d3e596f003073bd17fae5bb29f1063), branch agent/capture-chest-wait. Its line: d6e3fbc8 (the waiting rider, in the join) → 295ab6c6 (the peak rule) → 0e7026a4 (merge of the join f53f743e) → cb8affd6 (the recording and the wait) → 0e9bcff5 (merge of 50a82d13, the early iPad ride over the lead's aaae4d6a). Against 50a82d13 it differs in 25 paths: config/showcase.json, judged/ (10 rides and the README; the iPad ride of LA1.1 is byte for byte the early commit's), replays/ (6 rides and the README, by the lead's word of 2:10 AM), tests/capture (3 files), tools/judged.mjs, tools/lib/judged-find.mjs, tools/lib/judged-ride.mjs. No src. src/data/MANIFEST.json not moved by me.
