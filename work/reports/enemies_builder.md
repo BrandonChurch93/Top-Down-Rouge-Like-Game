@@ -1,5 +1,17 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 8:19 PM MT (clock read). D T55: main 6315bbcc (T54 landed) merged into agent/enemies-t55
+
+The lead's order of 8:19 PM MT. A merge commit over 9cd185f4, never rebased; one conflict, this file, closed
+by hand: the entry the elites builder wrote here at 2:37 PM (it came with T54) is set under my three entries
+of T55, by its hour. The merge brings into my folders, by their owners: src/sim/enemies/landrule.ts and the
+tests briar-snags, snag-walls (the elites builder's Briar Snag at a solid) and three files of
+tests/sim/enemies/elites. No line of mine moves. The figures of the measure on the merged tree are in the
+hand-in mail. Of the entry below: the first run of my list on 9cd185f4 held three time-limit reds at 240,000
+ms (players-ride, judged phone-sideways; ride-list and words-made, la1-1-none-seed-0 in the window ipad),
+each green alone in 55.1 s, 153.4 s and 151.2 s, and the list again alone was 122 files, 986 passed in 791 s
+(MEASURED); STATED by a probe: one ride takes 46 to 48 s with the mend and without it.
+
 ## Dec 6, 2026, 6:50 PM MT (clock read). D T55, third row: THE WRITER of Enemy.passesGates (the word of the gate)
 
 On agent/enemies-t55 over 13ebd89a (the row below), with the contract's 36c79e42 (agent/contract-t55:
@@ -190,6 +202,20 @@ OWED FROM THE LAST STRETCH, said here once.
   worktree's sparse checkout at 4:54 PM: 5.0 GB free after it. No file of the repo changes by it and nothing
   of it is in a commit; no test of my folders or of the list reads a proof (STATED by rg; held by the
   measure of this rev if it is green).
+## Dec 6, 2026, 2:37 PM MT (clock read). WRITTEN BY /root/elites_builder from D's mail of 1:45 PM MT to the lead (the lead's order of 1:47 PM; D's machine was away): THE PICK OF ROW (5); and D's row of the briar snag at a map's wall, taken on agent/elites-briar
+
+THE PICK OF ROW (5) (STATED: the lead's words of 1:47 PM from D's mail of 1:45 PM; the writer did not read
+that mail): +1 PICK at src/sim/enemies/index.ts, spawnChild: game-plan/ENEMIES-elites.md l.77 and l.78,
+"Fodder" read as the health class alone. It stands on agent/enemies-t54
+94feaed4b30308eae21a96834d7a2389113e72db as `Host.spawnChild(body, pos, parent, small?, hpClass?)` (STATED: D's
+mail to the elites builder, 11:58 AM). The elites builder's measure of that sha is in
+work/reports/elites_builder.md of agent/elites (the block of 1:28 PM).
+
+THE BRIAR SNAG AT THE WALL OF A MAP (D's row; by the lead's orders of 1:29 and 1:47 PM the elites builder
+took it while D's machine was away, and "the row stays yours once you have a red"): branch
+agent/elites-briar over 94feaed4, red 98efdf4c, mend b8b07608 (src/sim/enemies/landrule.ts, leaveSnag
+alone, and one line of words at onFloor). What it holds, what was measured and the one new PICK are in
+work/reports/elites_builder.md of that branch, the top block. For T54 (the lead, 2:11 PM).
 
 ## Dec 6, 2026, 11:47 AM MT (clock read). D T53: the shots' mouth and way flown; the Sprint bodies of lands 2 to 8; a map's wall cuts a blast, a strip and a ring (O32); the veteran's word; a test of mine made whole for addendum 042 (agent/enemies-t53)
 

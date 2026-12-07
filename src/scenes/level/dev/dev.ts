@@ -4,10 +4,11 @@
 // It reads no clock: the still script times the draws from outside the page.
 import { Container, Point } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { settingNumber, settingNumbers } from '../../../data/index';
+import { levels, settingNumber, settingNumbers } from '../../../data/index';
 import { STEER_GRID, addHazard, solidCapsule, solidCircle, wayForward } from '../../../sim/contract/index';
 import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
+import { HEAD_OFF_KEY, headOff } from '../../../sim/boss/runner-la1';
 import { fieldNumbersPt } from '../../../app/field-numbers';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../ui/window-rule';
@@ -26,6 +27,8 @@ import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
 import { aimAngle } from '../aim';
+import { musterAttack, musterRowOf } from '../muster-band';
+import { foxTrailOf } from '../fox-trail';
 import { laidBoxOf, laidStrongest } from '../measure';
 import { MOUNT_BAR_ID, mountBar } from '../mount-bar';
 import type { LaidBox } from '../measure';
@@ -1627,6 +1630,262 @@ function aimRide(row: string, seed: number, weapon: string, form: string, line: 
   };
 }
 
+/** The role a Runner's fight is named by in the levels' table (src/data/levels.ts, Fight.role). */
+const RUNNER_ROLE = 'Runner';
+
+/**
+ * THE FOX'S TRAIL'S RIDE (dev/fox-trail-still.mjs; the lead's order of Dec 6, 2026, 1:47 PM MT: "one still"):
+ * a run of the real rules on the level of the Fox's fight (the land of the signature, src/sim/boss/
+ * runner-la1.ts, headOff; its Runner that is no stronger form), the fights before it marked done and the
+ * wave's clock put one tick before it (the recipe of tests/scenes/level/fox-trail.test.ts), the knight kept
+ * alive, ridden by the dev rider to the first tick on which the fight's bag holds a trail of `places` places
+ * at the least and the Runner's body and the trail's far end both stand in the window, `edge` of his radii
+ * inside it; or `most` steps. What it gives: the level, the tick, how many places the trail holds, and where
+ * the Runner, the trail's far end and the knight stand on the canvas at the tick's own picture (alpha 1).
+ * A page's ride for a still: nothing of it is the game's.
+ */
+function foxRide(row: string, seed: number, hudTopShare: number, places: number, edge: number, most: number): Record<string, number | string | boolean> {
+  const land = levels.find((l) => l.number === headOff().land);
+  const lv = land?.levels.find((l) => l.fights.some((f) => f.role === RUNNER_ROLE && !f.strongerForm));
+  if (!land || !lv) throw new Error('foxRide: the data holds no fight of the Fox');
+  const fightAt = lv.fights.findIndex((f) => f.role === RUNNER_ROLE && !f.strongerForm);
+  const level = `LA${land.number}.${lv.level}` as ReturnType<typeof firstRideStart>['level'];
+  replayInputs = null;
+  run = createSim({ ...firstRideStart(), level, firstRun: false, view: viewOf(width / height, undefined, hudTopShare), keptAlive: true }, seed, capRow(row), buildModules());
+  const sim = run;
+  const state = sim.state;
+  state.fightsDone = lv.fights.map((_, i) => i).filter((i) => i < fightAt);
+  state.clock.wave = ticksOf(sim.data.level(level).fights[fightAt]!.atS) - 1;
+  scene.reset();
+  shown = state;
+  const perL = (): number => Math.max(width / state.view.w, height / state.view.h);
+  const on = (x: number, y: number): { x: number; y: number } => ({ x: width / 2 + (x - state.view.x) * perL(), y: height / 2 + (y - state.view.y) * perL() });
+  const inside = (p: { x: number; y: number }, room: number): boolean => p.x >= room && p.x <= width - room && p.y >= room && p.y <= height - room;
+  const until = (): boolean => {
+    const fight = state.boss;
+    const trail = foxTrailOf(fight);
+    if (fight === null || trail === null || trail.length < places) return false;
+    const body = state.enemies.find((e) => e.id === fight.enemyId);
+    if (!body) return false;
+    const room = edge * body.radius * perL();
+    const far = trail[trail.length - 1]!;
+    return inside(on(body.pos.x, body.pos.y), room) && inside(on(far.x, far.y), room);
+  };
+  const out = rideUntil(sim, settingNumber('sim_step_hz'), most, until, (st, events) => scene.tick(st, events));
+  const fight = state.boss;
+  const trail = foxTrailOf(fight) ?? [];
+  const body = fight ? state.enemies.find((e) => e.id === fight.enemyId) : undefined;
+  const far = trail.length > 0 ? trail[trail.length - 1]! : { x: NaN, y: NaN };
+  const b = body ? on(body.pos.x, body.pos.y) : { x: NaN, y: NaN };
+  const f = on(far.x, far.y);
+  const k = on(state.rider.pos.x, state.rider.pos.y);
+  return {
+    found: out.end === 'reached', end: out.end, steps: out.steps, level, tick: state.clock.tick, places: trail.length, zoom: state.view.zoom, pxPerL: perL(),
+    runnerX: b.x, runnerY: b.y, runnerR: body ? body.radius : 0, farX: f.x, farY: f.y, knightX: k.x, knightY: k.y,
+    stage: fight ? fight.stage : 'none', hazards: state.hazards.length, enemies: state.enemies.length,
+  };
+}
+
+/**
+ * THE PROOF THAT THE TRAIL IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
+ * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the state
+ * stands and with the list of the fight's bag held aside for that one picture (the page's own doing, put back
+ * before it answers: the rules never see it), and the pixels that differ are counted, with the box they lie
+ * in. No trail in the bag: nothing is drawn and the count is -1.
+ */
+function foxTrailProof(): { differ: number; x0: number; y0: number; x1: number; y1: number } {
+  const state = need();
+  const fight = state.boss;
+  const none = { differ: -1, x0: 0, y0: 0, x1: 0, y1: 0 };
+  if (fight === null || foxTrailOf(fight) === null) return none;
+  const bag = fight.own[HEAD_OFF_KEY] as { trail: unknown[] };
+  const read = (): Uint8Array => {
+    sceneDev.show(1, 'none');
+    const px = new Uint8Array(width * height * 4);
+    stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const withTrail = read();
+  const kept = bag.trail;
+  bag.trail = [];
+  const without = read();
+  bag.trail = kept;
+  const out = { differ: 0, x0: width, y0: height, x1: -1, y1: -1 };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (withTrail[i] === without[i] && withTrail[i + 1] === without[i + 1] && withTrail[i + 2] === without[i + 2]) continue;
+      // The graphics card counts the rows from the bottom.
+      const row = height - 1 - y;
+      out.differ++;
+      out.x0 = Math.min(out.x0, x); out.x1 = Math.max(out.x1, x); out.y0 = Math.min(out.y0, row); out.y1 = Math.max(out.y1, row);
+    }
+  }
+  return out;
+}
+
+/**
+ * The demo state with a Muster Line laid on it by hand, as the Warlord's role lays one (src/sim/boss/warlord.ts,
+ * startMuster, rowOf, sideMark; card W4, game-plan/ENEMIES-bosses.md l.519 to l.528): for the builder's own
+ * look at the row's band (dev/muster-still.mjs; muster-band.ts). It is NO ride of the rules and no still of
+ * the game: the band is the scene's stand-in and is never shown as art (the lead's ruling of Dec 6, 2026,
+ * 3:19 PM MT). The march runs to the right across the demo's ring; `share` under 0: the tell, half run (the
+ * way-out lanes, the marks from the start wall); else the strike, the row's front that share of the way
+ * across. The aisle's place and breadth and the row's depth are the page's own, in shares of the ring's
+ * radius, no number of the game. Gives the two bands' box in px of the canvas.
+ */
+function loadMuster(row: string, share: number): Record<string, number | string> {
+  load('demo', row, 0);
+  const state = need();
+  const ring = state.boss?.ring;
+  if (!ring) throw new Error('the demo state has no ring');
+  const MUSTER = { aisleAt: -1 / 6, aisle: 1 / 6, deep: 1 / 10 };
+  state.hazards = [];
+  const tick = state.clock.tick;
+  const span = devMarkTicks();
+  const live = share >= 0;
+  const front = -ring.r + ring.r * 2 * Math.max(0, Math.min(1, share));
+  const deep = ring.r * MUSTER.deep;
+  const to = Math.min(Math.max(front, -ring.r), ring.r);
+  const from = Math.min(Math.max(front - deep, -ring.r), to);
+  const r = (to - from) / 2;
+  const along = to - r;
+  const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  for (const side of [-1, 1]) {
+    // Across the march, counted outward on this side: the aisle's edge.
+    const edge = side * ring.r * MUSTER.aisleAt + (ring.r * MUSTER.aisle) / 2;
+    const far = Math.sqrt(Math.max(0, (ring.r - r) * (ring.r - r) - along * along));
+    const wide = ring.r - edge;
+    const across = side * (ring.r - wide / 2);
+    const back = live ? from : -ring.r;
+    const rowShape = { kind: 'capsule' as const, x0: ring.x + along, y0: ring.y + side * (edge + r), x1: ring.x + along, y1: ring.y + side * far, r };
+    const lane = { kind: 'capsule' as const, x0: ring.x - ring.r, y0: ring.y + side * (edge + ring.r), x1: ring.x + ring.r, y1: ring.y + side * (edge + ring.r), r: ring.r };
+    addHazard(state, {
+      ownerId: state.boss!.enemyId, owner: 'boss', attack: musterAttack(), class: 'Hit', phase: live ? 'live' : 'tell',
+      shape: live ? rowShape : lane, liveAt: live ? tick - span : tick + span, endAt: tick + span * 2, once: false, own: {},
+      tellAt: live ? tick - span * 3 : tick - span,
+      mark: { kind: 'stampede', shape: { kind: 'box', x: ring.x + (back + ring.r) / 2, y: ring.y + across, hx: (ring.r - back) / 2, hy: 0, w: wide / 2 }, from: live ? tick - span * 3 : tick - span },
+    });
+    box.x0 = Math.min(box.x0, rowShape.x0 - r); box.x1 = Math.max(box.x1, rowShape.x0 + r);
+    box.y0 = Math.min(box.y0, rowShape.y0, rowShape.y1); box.y1 = Math.max(box.y1, rowShape.y0, rowShape.y1);
+  }
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / state.view.w, height / state.view.h);
+  const sx = (v: number): number => width / 2 + (v - state.view.x) * px;
+  const sy = (v: number): number => height / 2 + (v - state.view.y) * px;
+  return { phase: live ? 'live' : 'tell', share, x0: sx(box.x0), x1: sx(box.x1), y0: sy(box.y0 - r), y1: sy(box.y1 + r), halfPx: r * px, pxPerL: px, ringX: sx(ring.x), ringY: sy(ring.y), ringPx: ring.r * px, tick: state.clock.tick };
+}
+
+/**
+ * THE PROOF THAT THE BAND IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
+ * the state): the picture in hand at alpha 0 is read from the graphics card twice, as the state stands and
+ * with the row's hazards under another name for that one picture (the page's own doing, put back before it
+ * answers), so that the scene lists their marks and no band; the pixels that differ are counted, with the
+ * box they lie in. No live row in the state: the count is -1.
+ */
+function musterProof(): { differ: number; x0: number; y0: number; x1: number; y1: number } {
+  const state = need();
+  const rows = state.hazards.filter((h) => musterRowOf(h) !== null);
+  if (rows.length === 0) return { differ: -1, x0: 0, y0: 0, x1: 0, y1: 0 };
+  const read = (): Uint8Array => {
+    sceneDev.show(0, 'none');
+    const px = new Uint8Array(width * height * 4);
+    stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const withBand = read();
+  const name = rows[0]!.attack;
+  for (const h of rows) h.attack = '';
+  const without = read();
+  for (const h of rows) h.attack = name;
+  const out = { differ: 0, x0: width, y0: height, x1: -1, y1: -1 };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (withBand[i] === without[i] && withBand[i + 1] === without[i + 1] && withBand[i + 2] === without[i + 2]) continue;
+      // The graphics card counts the rows from the bottom.
+      const at = height - 1 - y;
+      out.differ++;
+      out.x0 = Math.min(out.x0, x); out.x1 = Math.max(out.x1, x); out.y0 = Math.min(out.y0, at); out.y1 = Math.max(out.y1, at);
+    }
+  }
+  sceneDev.show(0, 'none');
+  return out;
+}
+
+/** What the last step of the ash's ride heard of a clearing: the event's own counts, and the tick; null where none was heard. */
+let ashHeard: { tick: number; left: number; removed: number } | null = null;
+
+/** The ash's ride as it stands: the tick, the ashes the scene keeps, the living bodies, and the clearing heard. */
+function ashNow(): Record<string, number | string | boolean> {
+  const state = need();
+  const model = (scene as unknown as { model: { ashes(): readonly unknown[] } }).model;
+  return {
+    tick: state.clock.tick, ashes: model.ashes().length, enemies: state.enemies.filter((e) => !e.gone).length,
+    clearedAt: ashHeard ? ashHeard.tick : -1, left: ashHeard ? ashHeard.left : 0, removed: ashHeard ? ashHeard.removed : 0,
+    stage: state.boss ? state.boss.stage : 'none', zoom: state.view.zoom, pxPerL: Math.max(width / state.view.w, height / state.view.h),
+  };
+}
+
+/**
+ * THE RIDE TO A BOSS'S WARNING WITH A CROWD ON THE FIELD (the lead's order of Dec 6, 2026, 2:14 PM MT, the ash
+ * of the cleared crowd: "a film"; game-plan/ENEMIES-bosses.md l.67). A run of the real rules on the first
+ * level, the wave's clock put before its first fight by the director's own quiet before a boss
+ * (`ev_boss_clear_s`) so that the ride is short and a crowd stands, the knight kept alive (the contract's
+ * switch of a test), ridden by the dev rider to the tick `toTick` (or, where it is under 0, to the tick the
+ * rules say fieldCleared), or `most` steps. A page's ride for a film: nothing of it is the game's.
+ */
+function ashRide(row: string, seed: number, hudTopShare: number, toTick: number, most: number): Record<string, number | string | boolean> {
+  const start = firstRideStart();
+  replayInputs = null;
+  run = createSim({ ...start, firstRun: false, view: viewOf(width / height, undefined, hudTopShare), keptAlive: true }, seed, capRow(row), buildModules());
+  const sim = run;
+  const state = sim.state;
+  state.clock.wave = Math.max(0, ticksOf(sim.data.level(start.level).fights[0]!.atS) - ticksOf(settingNumber('ev_boss_clear_s')));
+  scene.reset();
+  shown = state;
+  ashHeard = null;
+  const out = rideUntil(sim, settingNumber('sim_step_hz'), most, () => (toTick < 0 ? ashHeard !== null : state.clock.tick >= toTick), ashEach);
+  return { ...ashNow(), found: out.end === 'reached', end: out.end, steps: out.steps, level: start.level };
+}
+
+function ashEach(state: State, events: readonly SimEvent[]): void {
+  for (const e of events) if (e.type === 'fieldCleared') ashHeard = { tick: e.tick, left: e.left, removed: e.removed };
+  scene.tick(state, events);
+}
+
+/** One more tick of the ash's ride, the scene ticked with its events as the app ticks it. */
+function ashStep(): Record<string, number | string | boolean> {
+  if (!run) throw new Error('ashStep: no run is started');
+  rideUntil(run, settingNumber('sim_step_hz'), 1, () => false, ashEach);
+  return ashNow();
+}
+
+/**
+ * THE PROOF THAT THE ASH IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
+ * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the scene
+ * stands and with the ashes it keeps held aside for that one picture (the page's own doing, put back before
+ * it answers), and the pixels that differ are counted. No ash kept: nothing is held aside and the count is -1.
+ */
+function ashProof(): { differ: number } {
+  const moments = (scene as unknown as { model: { moments: { ashes: unknown[] } } }).model.moments;
+  if (moments.ashes.length === 0) return { differ: -1 };
+  const read = (): Uint8Array => {
+    sceneDev.show(1, 'none');
+    const px = new Uint8Array(width * height * 4);
+    stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const withAsh = read();
+  const kept = moments.ashes.splice(0, moments.ashes.length);
+  const without = read();
+  moments.ashes.push(...kept);
+  let differ = 0;
+  for (let i = 0; i < withAsh.length; i += 4) if (withAsh[i] !== without[i] || withAsh[i + 1] !== without[i + 1] || withAsh[i + 2] !== without[i + 2]) differ++;
+  return { differ };
+}
+
 /** One step of the stored ride in hand with the file's inputs, the scene ticked with its events; nothing of the state is written. */
 function replayOne(sim: Sim): void {
   if (!replayInputs) throw new Error('No stored ride is started: call sceneDev.startReplay first');
@@ -2001,6 +2260,8 @@ const sceneDev = {
   loadGoing,
   loadCleared,
   loadLane,
+  loadMuster,
+  musterProof,
   loadNeutral,
   loadPoint,
   loadClip,
@@ -2084,6 +2345,12 @@ const sceneDev = {
   startRun,
   startReplay,
   aimRide,
+  foxRide,
+  foxTrailProof,
+  ashRide,
+  ashStep,
+  ashNow,
+  ashProof,
   replayTo,
   replayOn,
   groundNow,

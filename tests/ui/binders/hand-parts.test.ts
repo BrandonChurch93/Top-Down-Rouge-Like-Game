@@ -18,6 +18,8 @@ import type { Carried } from './g2-kit';
 const HAND = 'level_up';
 /** The keys of the tools' helper lines begin so (game-plan/GAME-PLAN-text.md, `run.card.help_reroll` and its three fellows). */
 const HELPER = 'run.card.help_';
+/** The one setting the hand's parts read: the sizes the words LEVEL UP pass through (kit/addenda/037). */
+const WORD_SIZES = 'level_up_heading_scales';
 /** Shares: none, the whole, the middle; and how many steps of a share a test walks. Units and the tests' own counts, none of the game's. */
 const NONE = 0;
 const WHOLE = 1;
@@ -303,7 +305,7 @@ describe('the hand\'s parts on a frame of the Level Up moment, by shares alone',
     }
   }, G2_READS_FILES_MS);
 
-  it('says a share that is none by its name, changes nothing it is given, and reads no setting, no clock and no file of the app', () => {
+  it('says a share that is none by its name, changes nothing it is given, and reads no clock, no file of the app and no setting but the sizes of the words', () => {
     const h = hands.find((x) => x.at.endsWith('bound'))!;
     const n = h.cards.length;
     for (const bad of [-HALF, WHOLE + HALF, Number.NaN]) {
@@ -322,7 +324,15 @@ describe('the hand\'s parts on a frame of the Level Up moment, by shares alone',
     const source = readFileSync(new URL('../../../src/ui/binders/hand-parts.ts', import.meta.url), 'utf8');
     const from = [...source.matchAll(/^import .* from '([^']+)';$/gm)].map((m) => m[1]!);
     expect(from.length).toBeGreaterThan(0);
-    expect(from.filter((path) => !['../bind', '../layouts'].includes(path))).toEqual([]);
-    expect(/\b(Date|performance|settingNumber|setting)\b/.test(source.replace(/^\s*(\/\/|\*|\/\*).*$/gm, ''))).toBe(false);
+    // The data is read for ONE thing (the lead's order of Dec 6, 2026, 12:16 PM MT: the drop of the words "by the
+    // share words and the settings of addendum 037 ..., read from the data, no number written in your file"):
+    // the sizes the words pass through, by their name; no length and no other setting.
+    // Beside it: the kit's ring of a thing in focus (styles.json, for the lit slot), the list of the weapons (which
+    // side of the strip an item's slot lies on) and the id of a fallback's picture (src/ui/item-art.ts).
+    expect(from.filter((path) => !['../bind', '../layouts', '../../data/index', '../../data/ui/styles.json', '../item-art'].includes(path))).toEqual([]);
+    const code = source.replace(/^\s*(\/\/|\*|\/\*).*$/gm, '');
+    expect(/\b(Date|performance|settingNumber|setting)\b/.test(code)).toBe(false);
+    expect([...code.matchAll(/\bsetting[A-Za-z]*\(([^)]*)\)/g)].map((m) => m[1])).toEqual([`'${WORD_SIZES}'`]);
+    expect(from.some((path) => path.includes('/app'))).toBe(false);
   }, G2_READS_FILES_MS);
 });
