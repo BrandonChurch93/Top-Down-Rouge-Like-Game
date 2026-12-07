@@ -8,6 +8,37 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 7, 2026, 2:49 PM MT, THE PHIAL'S RECORD MADE ANEW OVER THE LANDED MAIN OF ROUND T57; THE RIDE PLAYS WHOLE ON IT (the lead's mails of 12:39 PM and 2:13 PM MT). Branch agent/world-bodies-t57-phial; main d84a114ef638213131950148c2f37b699f84ab89 merged under it as 3f3bec28c9ee0d2cc8d640a841630e7ad128f9f4. Working minutes 6065. No take made. No ride recorded by me.
+
+THE CHECK IS STILL WEAKER THAN IT WAS, in one plain line: the heaviest real Freeze by a Stillwater Phial this record holds is 41 bodies held in view (the computer); the heaviest ever measured was 94 held in view on the sideways phone on an older data set, and no ride of this tree gives it.
+
+WHAT IS NEW over 7b972cbb (the entry below), each commit with the trailer:
+- 31f5fef0: RED FIRST. `tests/world/bodies/ice-phial.test.ts` asks by which count the heaviest case is the heaviest (`heaviest.countedBy`) and the real case that holds the most in all beside it with both counts (`heaviest.mostHeldInAll`): the lead's ruling of 12:39 PM. MEASURED on it alone, 12:41:17 to 12:41:20 PM: 1 file failed, 1 failed, 9 passed.
+- 25e31024 and e08cd8eb: `assets-src/body-ice/phial-proof.py` writes both fields and says it in the sheets' legend where the two cases differ ('fewer in view' only where it is fewer).
+- 3f3bec28: the merge of main d84a114e (round T57 landed), closed by hand with the trailer; no conflict.
+- the last commit: `assets-src/body-ice/proof/phial-measures.json` and the three sheets anew on 3f3bec28 (those of main c1274b26 removed); this entry.
+
+THE RUNS, each alone, niced, in a full tree of 3f3bec28 (non-body proof pictures left out of it; a whole npm test on that tree stays NOT RUN):
+- `node src/world/bodies/dev/ice-phial.mjs` exit 0, 2:16:02 to 2:47:53 PM; free space 2,147 MB before, 2,048 MB after.
+- THE RIDE PLAYS WHOLE ON THE LANDED MAIN, MEASURED 2:48:00 to 2:48:56 PM: `node tools/replay.mjs src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json` exit 0, word for word: "PASS ... 39309 steps, 121 checkpoints, clear at tick 38371, end hash 557c50064a3172b8"; "checkpoints: 121 of 121 checkpoints equal, the end equal". The file is the one committed in c09483ff, 295,483 bytes, sha256 c4f71e1c19dfa78e95b53022372e297190c54c8cb250586bf8a7ab0d2c64cd91, not touched.
+- `python3 assets-src/body-ice/phial-proof.py` in the builder's checkout on 3f3bec28.
+
+MEASURED (phial-measures.json; record tree 3f3bec28, no uncommitted file of src/ or assets-src/; a software drawing, what a phone's own chip makes of it UNKNOWN). The counts and the draw calls are those of the record on c7b52d26 to the last figure; the times are of this run:
+- sideways phone, the measure's own ride, touch at step 30951 (held 0 to 43), drawn at step 30963: 40 held in view (40 baked) of 40, 43 held in all; draw calls 25 (the colour alone), 111 (every held body, 43 added pictures), 25 (as built); every held body 1.015 / 1.140 of the colour alone (median / 95th), as built 1.008 / 1.000.
+- the computer, replays/la1-1-none-seed-0.json, step 11305: 41 held in view (40 baked) of 42; draw calls 7, 87, 7; every held body 1.088 / 1.099; as built 0.996 / 1.033.
+- upright phone, judged/la1-1-none-seed-20261203-phone-upright.json, step 30318: 38 held in view (38 baked) of 42, 40 in all; draw calls 26, 104, 26; every held body 1.011 / 1.026; as built 1.008 / 0.959.
+- the stand-in (judged/la1-1-none-seed-20261202-wide.json, step 44283): 178 held in view (177 baked) of 178; draw calls 15, 369, 15; every held body 1.159 / 1.156; as built 1.003 / 0.964.
+- `heaviest.now`: the computer, 41 held in view, madeAnew true, ofThisTree true; `countedBy` 'held in view'; `mostHeldInAll`: the sideways phone, 43 in all, 40 in view; `everMeasured` 94, madeAnew false, ofThisTree false; `weakerThanEverMeasured` true. `notHad` is empty.
+- the two judged rides of the sideways phone and the judged upright ride of seed 20261202 touch no Phial on this tree either (the scan of this run).
+
+WHAT MOVES: src/data/MANIFEST.json does not (no file of src/data differs between c7b52d26 and d84a114e either, asked of git). This branch moves no stored ride of replays/ or judged/; it adds ONE, in my own folder. The landed main itself holds other files than c7b52d26 for all six stored rides my cases name (asked of git), and the cases found the same steps and counts in them.
+
+THE SHEETS (JPEG 92, each under 3 MB; looked at: the sideways phone's legend at full size and its cuts at half, the two others at half): `assets-src/body-ice/proof/Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial), <window>, main d84a114e - <W>x<H>.jpg`: sideways phone 2340x2195, upright phone 2340x2195, wide 2240x2114. SAID OF THE SIDEWAYS SHEET: the cut of the darkest floor shows a number, 1212: it is the game's own floating number of that tick, drawn by the level, not a mark on a generated picture. What a fresh eye would fault (kit/FAULTS.md), as before: in the fifth way on every held body the body's own colours show warm through the ice (one thing reads as another: held or not); the trial reads colder and paler.
+
+A FAULT OF MINE ON THE SHARED DISK, 2:13 to 2:14 PM, told to the lead at 2:16 PM: the checkout of the merge in my scratch worktree wrote 1,163 proof pictures of other parts (2,018 MB) and the disk stood at 0 MB free for about a minute; the checkout died for space, nothing of the repo was lost and nothing was pushed. Cured: those pictures and my own scratch stills removed (no tmp_pack file existed, none removed), and the worktree's own sparse list now leaves non-body proof pictures out, so no checkout of mine writes them again.
+
+OWED AND SAID: clause 3 (the stand-in at 99 held on the sideways window) not done until the lead rules it; `phial-faults.txt` not written anew; a ride as heavy as 94 is a search of the capture builder's, not ordered; the tougher row waits on the lead's head. THE MEASURE OF THE LAST COMMIT is in the mail that hands it in; the whole npm test is NOT RUN.
+
 ## Dec 7, 2026, 12:29 PM MT, THE PHIAL'S MEASURE HAS ITS SIDEWAYS PHONE'S CASE AGAIN, ON A RIDE OF ITS OWN (the lead's rulings of 5:54 AM and 11:53 AM MT). Branch agent/world-bodies-t57-phial, over the joined head of the movers of round T57, c7b52d2602a17839a6836648be77210ce1a33e25. Working minutes 5925. No take made. No ride recorded by me.
 
 THE CHECK IS STILL WEAKER THAN IT WAS, in one plain line: the heaviest real Freeze by a Stillwater Phial this record holds is 41 bodies held in view (the computer); the heaviest ever measured was 94 held in view (99 held after the touch) on the sideways phone on an older data set, and no ride of this tree gives it.

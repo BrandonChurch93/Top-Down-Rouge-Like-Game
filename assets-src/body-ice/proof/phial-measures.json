@@ -1,5 +1,5 @@
 {
- "tree": "c09483ff6f9b865049c319aecc8ff216d2916871, no uncommitted file of src/ or assets-src/",
+ "tree": "3f3bec28c9ee0d2cc8d640a841630e7ad128f9f4, no uncommitted file of src/ or assets-src/",
  "into": 12,
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
@@ -28,73 +28,73 @@
    "drawCalls": {
     "game": {
      "draws": 7,
-     "indices": 3414,
+     "indices": 3420,
      "frost": 0
     },
     "built": {
      "draws": 7,
-     "indices": 3414,
+     "indices": 3420,
      "frost": 0
     },
     "tint": {
      "draws": 7,
-     "indices": 3414,
+     "indices": 3420,
      "frost": 0
     },
     "all": {
      "draws": 87,
-     "indices": 3654,
+     "indices": 3660,
      "frost": 41
     },
     "shape": {
      "draws": 87,
-     "indices": 3654,
+     "indices": 3660,
      "frost": 41
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 1.036,
+    "aCallIntoThePage": 1.288,
     "game": {
      "pictures": 120,
-     "median": 262.283,
-     "ninetyFifth": 352.981,
-     "worst": 433.44
+     "median": 259.457,
+     "ninetyFifth": 363.447,
+     "worst": 495.41
     },
     "built": {
      "pictures": 120,
-     "median": 255.447,
-     "ninetyFifth": 351.655,
-     "worst": 387.925
+     "median": 261.1,
+     "ninetyFifth": 363.545,
+     "worst": 426.019
     },
     "tint": {
      "pictures": 120,
-     "median": 256.069,
-     "ninetyFifth": 345.654,
-     "worst": 370.165
+     "median": 262.121,
+     "ninetyFifth": 352.084,
+     "worst": 486.83
     },
     "all": {
      "pictures": 120,
-     "median": 269.002,
-     "ninetyFifth": 372.728,
-     "worst": 445.613
+     "median": 285.147,
+     "ninetyFifth": 386.811,
+     "worst": 474.403
     },
     "shape": {
      "pictures": 120,
-     "median": 272.181,
-     "ninetyFifth": 366.951,
-     "worst": 439.26
+     "median": 274.721,
+     "ninetyFifth": 373.365,
+     "worst": 442.198
     },
     "builtOverTint": {
-     "median": 0.998,
-     "ninetyFifth": 1.017
+     "median": 0.996,
+     "ninetyFifth": 1.033
     },
     "allOverTint": {
-     "median": 1.051,
-     "ninetyFifth": 1.078
+     "median": 1.088,
+     "ninetyFifth": 1.099
     },
     "shapeOverTint": {
-     "median": 1.063,
-     "ninetyFifth": 1.062
+     "median": 1.048,
+     "ninetyFifth": 1.06
     }
    },
    "held": {
@@ -104,27 +104,27 @@
    },
    "stills": {
     "tint": {
-     "sha256": "fc3d0db6ba3e8a01f4cf089c045fb66c4746c55b3d90dd40aebc38563a54c3e8",
+     "sha256": "f0440f6172a4876e984a61f26a63b6b86b3605688f19eb8c026ca57d992c7376",
      "addedPictures": 0,
      "drawCalls": 7
     },
     "all": {
-     "sha256": "1f94d96e5db10de80ee0dcbb412f69b660e778a91fb6062037c694a63da191bf",
+     "sha256": "c7f950a9596bd7272a606824c1493cae668e8e0cef58b469cd24dcdb085bcb21",
      "addedPictures": 41,
      "drawCalls": 87
     },
     "shape": {
-     "sha256": "06534d9bbb5edb4f6fe58b51c475ed296723e47d8d2e78f513ee206d6b0c965b",
+     "sha256": "7fc7adc11f0889e138e3495eb71b761eda357fab4345fc8df97f340cff863789",
      "addedPictures": 41,
      "drawCalls": 87
     },
     "built": {
-     "sha256": "fc3d0db6ba3e8a01f4cf089c045fb66c4746c55b3d90dd40aebc38563a54c3e8",
+     "sha256": "f0440f6172a4876e984a61f26a63b6b86b3605688f19eb8c026ca57d992c7376",
      "addedPictures": 0,
      "drawCalls": 7
     },
     "floor": {
-     "sha256": "e5f549e15e44a352cf5b8872950a6edbc9108d9e9baa1597be5865b634a806db",
+     "sha256": "50b8c678e1bb15dd99ff7e876b5ce636a2f96f6c4018d756bf74325cfc25effe",
      "addedPictures": 0,
      "drawCalls": 7
     }
@@ -165,7 +165,7 @@
      "look": "enemy_la1_boar_raider",
      "form": "elite",
      "part": "body-la1-boar-raider-elite",
-     "floorLuminance": 0.1934,
+     "floorLuminance": 0.1933,
      "cutPx": [
       1169,
       403,
@@ -177,20 +177,20 @@
      "figures": {
       "tint": {
        "luminance": 0.1093,
-       "blueLessRed": -4.74
+       "blueLessRed": -4.77
       },
       "all": {
-       "luminance": 0.1423,
+       "luminance": 0.142,
        "blueLessRed": -6.14
       },
       "shape": {
-       "luminance": 0.2263,
-       "blueLessRed": 13.81
+       "luminance": 0.2252,
+       "blueLessRed": 13.61
       }
      }
     }
    },
-   "sheet": "Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial), wide, main c1274b26 - 2240x2087.jpg"
+   "sheet": "Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial), wide, main d84a114e - 2240x2114.jpg"
   },
   "phoneUpright": {
    "window": "phoneUpright",
@@ -209,73 +209,73 @@
    "drawCalls": {
     "game": {
      "draws": 26,
-     "indices": 8118,
+     "indices": 8220,
      "frost": 0
     },
     "built": {
      "draws": 26,
-     "indices": 8118,
+     "indices": 8220,
      "frost": 0
     },
     "tint": {
      "draws": 26,
-     "indices": 8118,
+     "indices": 8220,
      "frost": 0
     },
     "all": {
      "draws": 104,
-     "indices": 8352,
+     "indices": 8454,
      "frost": 39
     },
     "shape": {
      "draws": 104,
-     "indices": 8352,
+     "indices": 8454,
      "frost": 39
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 0.972,
+    "aCallIntoThePage": 1.16,
     "game": {
      "pictures": 120,
-     "median": 397.918,
-     "ninetyFifth": 485.779,
-     "worst": 579.089
+     "median": 415.856,
+     "ninetyFifth": 512.838,
+     "worst": 643.361
     },
     "built": {
      "pictures": 120,
-     "median": 397.385,
-     "ninetyFifth": 478.84,
-     "worst": 517.517
+     "median": 415.201,
+     "ninetyFifth": 501.296,
+     "worst": 557.977
     },
     "tint": {
      "pictures": 120,
-     "median": 395.402,
-     "ninetyFifth": 510.967,
-     "worst": 562.675
+     "median": 411.963,
+     "ninetyFifth": 522.515,
+     "worst": 556.053
     },
     "all": {
      "pictures": 120,
-     "median": 403.071,
-     "ninetyFifth": 515.758,
-     "worst": 584.738
+     "median": 416.674,
+     "ninetyFifth": 535.895,
+     "worst": 558.957
     },
     "shape": {
      "pictures": 120,
-     "median": 407.651,
-     "ninetyFifth": 495.149,
-     "worst": 565.686
+     "median": 414.695,
+     "ninetyFifth": 519.711,
+     "worst": 544.483
     },
     "builtOverTint": {
-     "median": 1.005,
-     "ninetyFifth": 0.937
+     "median": 1.008,
+     "ninetyFifth": 0.959
     },
     "allOverTint": {
-     "median": 1.019,
-     "ninetyFifth": 1.009
+     "median": 1.011,
+     "ninetyFifth": 1.026
     },
     "shapeOverTint": {
-     "median": 1.031,
-     "ninetyFifth": 0.969
+     "median": 1.007,
+     "ninetyFifth": 0.995
     }
    },
    "held": {
@@ -285,27 +285,27 @@
    },
    "stills": {
     "tint": {
-     "sha256": "4f5a758f42affa5cdbef30b802846308c343582e40288064ca970491d0858047",
+     "sha256": "cf19b2b81ccdb5991e56d38407e70d97f2df154fbe3482d69eb638d3211c7399",
      "addedPictures": 0,
      "drawCalls": 26
     },
     "all": {
-     "sha256": "dba715abbe23d978f2c4cc162d40fd60fa6578bfd7bed99a50a77934f1af4637",
+     "sha256": "afb09987bc92d8b8f44ded076b5330073160bf6e5f38d1eb4f758c3f4cdfed8a",
      "addedPictures": 39,
      "drawCalls": 104
     },
     "shape": {
-     "sha256": "a21d927cc5e29be55aaaa6b05a3fe22552fb835ae0d674ae012684dda1e01b29",
+     "sha256": "738016d0d061922c0a3fbc64e3b001d433a9c8bdef43ea1e659fa0b5d7f09f9b",
      "addedPictures": 39,
      "drawCalls": 104
     },
     "built": {
-     "sha256": "4f5a758f42affa5cdbef30b802846308c343582e40288064ca970491d0858047",
+     "sha256": "cf19b2b81ccdb5991e56d38407e70d97f2df154fbe3482d69eb638d3211c7399",
      "addedPictures": 0,
      "drawCalls": 26
     },
     "floor": {
-     "sha256": "7c9891f36029ef17b2c405d119254b262df436b7541bd5902b0d88e0c26e8fb2",
+     "sha256": "5c412725e24ecd630a597216d6e02b3c8dc64c2c6074fc2d20267adbba8bd9d1",
      "addedPictures": 0,
      "drawCalls": 26
     }
@@ -371,7 +371,7 @@
      }
     }
    },
-   "sheet": "Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial), upright phone, main c1274b26 - 2340x2167.jpg"
+   "sheet": "Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial), upright phone, main d84a114e - 2340x2195.jpg"
   },
   "phoneSideways": {
    "window": "phoneSideways",
@@ -390,73 +390,73 @@
    "drawCalls": {
     "game": {
      "draws": 25,
-     "indices": 7050,
+     "indices": 7158,
      "frost": 0
     },
     "built": {
      "draws": 25,
-     "indices": 7050,
+     "indices": 7158,
      "frost": 0
     },
     "tint": {
      "draws": 25,
-     "indices": 7050,
+     "indices": 7158,
      "frost": 0
     },
     "all": {
      "draws": 111,
-     "indices": 7308,
+     "indices": 7416,
      "frost": 43
     },
     "shape": {
      "draws": 111,
-     "indices": 7308,
+     "indices": 7416,
      "frost": 43
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 0.906,
+    "aCallIntoThePage": 0.941,
     "game": {
      "pictures": 120,
-     "median": 396.626,
-     "ninetyFifth": 497.637,
-     "worst": 576.126
+     "median": 425.994,
+     "ninetyFifth": 575.303,
+     "worst": 647.907
     },
     "built": {
      "pictures": 120,
-     "median": 401.67,
-     "ninetyFifth": 498.77,
-     "worst": 618.7
+     "median": 425.776,
+     "ninetyFifth": 518.357,
+     "worst": 650.419
     },
     "tint": {
      "pictures": 120,
-     "median": 400.775,
-     "ninetyFifth": 504.745,
-     "worst": 609.801
+     "median": 422.565,
+     "ninetyFifth": 518.226,
+     "worst": 646.38
     },
     "all": {
      "pictures": 120,
-     "median": 412.221,
-     "ninetyFifth": 520.296,
-     "worst": 638.531
+     "median": 428.96,
+     "ninetyFifth": 590.959,
+     "worst": 680.145
     },
     "shape": {
      "pictures": 120,
-     "median": 412.966,
-     "ninetyFifth": 514.014,
-     "worst": 560.565
+     "median": 429.135,
+     "ninetyFifth": 557.905,
+     "worst": 604.538
     },
     "builtOverTint": {
-     "median": 1.002,
-     "ninetyFifth": 0.988
+     "median": 1.008,
+     "ninetyFifth": 1
     },
     "allOverTint": {
-     "median": 1.029,
-     "ninetyFifth": 1.031
+     "median": 1.015,
+     "ninetyFifth": 1.14
     },
     "shapeOverTint": {
-     "median": 1.03,
-     "ninetyFifth": 1.018
+     "median": 1.016,
+     "ninetyFifth": 1.077
     }
    },
    "held": {
@@ -466,27 +466,27 @@
    },
    "stills": {
     "tint": {
-     "sha256": "f5bef3fba9dcd6eef9a5c521a2d58b668d3723cf36529b73e6aacc1881849211",
+     "sha256": "764484df0c2c5204872208ddae1047d00dd7eef52562d7fb8021e9fc36caa6df",
      "addedPictures": 0,
      "drawCalls": 25
     },
     "all": {
-     "sha256": "8cbad591e9f78644b883530cbe5d5adcfba0c987d892e2c3515f309146a151cf",
+     "sha256": "7a98d0fa1169afe2cbaf6e5cfe155ea4789d5f7a2c63e6b03b6e9a790aa06509",
      "addedPictures": 43,
      "drawCalls": 111
     },
     "shape": {
-     "sha256": "d93bb8d4d30bb190fd89054d1c83b58be6d2ada2e2ba8e04ddd29a443e5b3702",
+     "sha256": "76d22be5fc8d6ce3cb32b5283d101f06cad99aaef79de5ee891aaa27700f156b",
      "addedPictures": 43,
      "drawCalls": 111
     },
     "built": {
-     "sha256": "f5bef3fba9dcd6eef9a5c521a2d58b668d3723cf36529b73e6aacc1881849211",
+     "sha256": "764484df0c2c5204872208ddae1047d00dd7eef52562d7fb8021e9fc36caa6df",
      "addedPictures": 0,
      "drawCalls": 25
     },
     "floor": {
-     "sha256": "a4073e4c6a0daebda397ddbe008bf90a61d35b293175a4303ec65e5affb62112",
+     "sha256": "c77b9b6c0767d26fe40999f2101cc90bd96402194ee1b2ddd3aa21ab4f77532b",
      "addedPictures": 0,
      "drawCalls": 22
     }
@@ -498,61 +498,61 @@
      "look": "enemy_la1_gargoyle_hound",
      "form": "regular",
      "part": "body-la1-gargoyle-hound",
-     "floorLuminance": 0.2456,
+     "floorLuminance": 0.2352,
      "cutPx": [
       781,
       284,
       231,
       231
      ],
-     "pairsLeastPx": 5755,
-     "touchedPx": 5755,
+     "pairsLeastPx": 5753,
+     "touchedPx": 5753,
      "figures": {
       "tint": {
-       "luminance": 0.1149,
-       "blueLessRed": 2.89
+       "luminance": 0.1139,
+       "blueLessRed": 2.3
       },
       "all": {
-       "luminance": 0.1474,
-       "blueLessRed": 2.52
+       "luminance": 0.1457,
+       "blueLessRed": 1.86
       },
       "shape": {
-       "luminance": 0.2323,
-       "blueLessRed": 20.81
+       "luminance": 0.2293,
+       "blueLessRed": 19.95
       }
      }
     },
     "darkest": {
-     "id": 3638,
+     "id": 3604,
      "look": "enemy_la1_boar_raider",
      "form": "regular",
      "part": "body-la1-boar-raider",
-     "floorLuminance": 0.2139,
+     "floorLuminance": 0.2119,
      "cutPx": [
-      748,
-      101,
+      992,
+      168,
       231,
       231
      ],
-     "pairsLeastPx": 6037,
-     "touchedPx": 6037,
+     "pairsLeastPx": 6399,
+     "touchedPx": 6399,
      "figures": {
       "tint": {
-       "luminance": 0.1126,
-       "blueLessRed": 2.07
+       "luminance": 0.0951,
+       "blueLessRed": -9.45
       },
       "all": {
-       "luminance": 0.147,
-       "blueLessRed": 1.67
+       "luminance": 0.1228,
+       "blueLessRed": -11.32
       },
       "shape": {
-       "luminance": 0.2338,
-       "blueLessRed": 20.63
+       "luminance": 0.2045,
+       "blueLessRed": 8.49
       }
      }
     }
    },
-   "sheet": "Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial), sideways phone, main c1274b26 - 2340x2167.jpg"
+   "sheet": "Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial), sideways phone, main d84a114e - 2340x2195.jpg"
   },
   "cap": {
    "window": "wide",
@@ -571,73 +571,73 @@
    "drawCalls": {
     "game": {
      "draws": 15,
-     "indices": 8754,
+     "indices": 8772,
      "frost": 0
     },
     "built": {
      "draws": 15,
-     "indices": 8754,
+     "indices": 8772,
      "frost": 0
     },
     "tint": {
      "draws": 15,
-     "indices": 8754,
+     "indices": 8772,
      "frost": 0
     },
     "all": {
      "draws": 369,
-     "indices": 9816,
+     "indices": 9834,
      "frost": 179
     },
     "shape": {
      "draws": 369,
-     "indices": 9816,
+     "indices": 9834,
      "frost": 179
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 0.972,
+    "aCallIntoThePage": 0.987,
     "game": {
      "pictures": 120,
-     "median": 302.189,
-     "ninetyFifth": 400.439,
-     "worst": 486.15
+     "median": 309.317,
+     "ninetyFifth": 425.442,
+     "worst": 530.963
     },
     "built": {
      "pictures": 120,
-     "median": 292.008,
-     "ninetyFifth": 382.912,
-     "worst": 441.06
+     "median": 298.917,
+     "ninetyFifth": 400.012,
+     "worst": 462.829
     },
     "tint": {
      "pictures": 120,
-     "median": 294.527,
-     "ninetyFifth": 384.438,
-     "worst": 433.807
+     "median": 298.118,
+     "ninetyFifth": 414.948,
+     "worst": 440.608
     },
     "all": {
      "pictures": 120,
-     "median": 344.307,
-     "ninetyFifth": 448.14,
-     "worst": 545.156
+     "median": 345.587,
+     "ninetyFifth": 479.887,
+     "worst": 552.541
     },
     "shape": {
      "pictures": 120,
-     "median": 338.723,
-     "ninetyFifth": 459.976,
-     "worst": 545.731
+     "median": 355.367,
+     "ninetyFifth": 493.681,
+     "worst": 536.116
     },
     "builtOverTint": {
-     "median": 0.991,
-     "ninetyFifth": 0.996
+     "median": 1.003,
+     "ninetyFifth": 0.964
     },
     "allOverTint": {
-     "median": 1.169,
-     "ninetyFifth": 1.166
+     "median": 1.159,
+     "ninetyFifth": 1.156
     },
     "shapeOverTint": {
-     "median": 1.15,
-     "ninetyFifth": 1.196
+     "median": 1.192,
+     "ninetyFifth": 1.19
     }
    },
    "held": {
@@ -677,6 +677,15 @@
    "from": "copied by script, no figure typed, out of assets-src/body-ice/proof/phial-measures.json as commit 5ed261c8eddca67fbdce8cb5b681ba3f2667f9d6 held it (Dec 6, 2026), the case phoneSideways",
    "statedByTheLead": "the ledger of Dec 6, 1:27 PM MT, the builder's scan on 2d2148fd: the heaviest Freeze by a Phial 99 held (98 in view), sideways phone, seed 20261202 (STATED; the copy below is the record's own)"
   },
-  "weakerThanEverMeasured": true
+  "weakerThanEverMeasured": true,
+  "countedBy": "held in view",
+  "mostHeldInAll": {
+   "case": "phoneSideways",
+   "window": "phoneSideways",
+   "heldInAll": 43,
+   "heldInView": 40,
+   "inView": 40,
+   "ride": "src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json"
+  }
  }
 }
