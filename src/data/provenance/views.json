@@ -13741,6 +13741,12 @@
             "file": "game-plan/ENEMIES-behaviours.md",
             "how": "the plan's words \"The wind-up is the warning, <n> s.\"",
             "line": 81
+          },
+          "tougher_cooldown_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^Tougher tier Fodder to Light, with a <n> s recovery-to-next-tell cooldown\"",
+            "line": 88
           }
         }
       },
@@ -15622,6 +15628,12 @@
         "how": "the plan's words \"`flanker_side_offset_L` <n> L\" (pipeline/views.where.tsv line 8)",
         "line": 125,
         "words": "`flanker_side_offset_L` 0.85 L"
+      },
+      "flanker_tougher_tier_lead_time_s": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"Tougher tier Light to Medium, lead time <n> s with the same cap\" (pipeline/views.where.tsv line 142)",
+        "line": 137,
+        "words": "Tougher tier Light to Medium, lead time 0.52 s with the same cap"
       },
       "flash_hit_pulse_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
