@@ -2,6 +2,20 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 3:13 AM MT: a caught boss that leaves, in the land after the first ride's (code def5da7b6 on 88b9a065; no data moved by this rev)
+
+**`tests/data/caught-runner-in-play.test.ts`, 15 tests (10 were there, the same 5 on a third ride):** the land after the first ride's, its first level of more fights than the first level's (land 2's level 3, read, not typed: the home land's number and one). A gold amount is credited times the land's factor (BALANCE.md l.412, `land_gold_step` 0.25) and the gold's multiplier of that step. The pile's ask is now exact in its count: the fights won are the caught one's place and one (none got away, none stands), where it asked for more than one before; in land 2 the caught one is the level's first fight.
+
+**MEASURED, seed 1 (the test's own print):** land 2, level 3: Reliquary Hart caught 19.2 s of steps after its warning; the war chest holds 3 and stores 450; the line `chest_gold` rose by 731.3 at its Collect (450 x 1.625 = 731.25; 1.625 is 1.25 of the land times 1.3 of the build); `boss_gold_pile` 65.0 for 1 fight won (40 x 1.625). Lands 1's two rides print as before (585.0 and 715.0; 104.0).
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): with the land's factor left out of what the test expects, the land after fails twice ("expected 731.25 to be close to 585", "expected 65 to be less than or equal to 52.000000001"); its other 3 pass.
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:09:23 to 3:12:42 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 105 files, 538 passed, 0 failed, 0 skipped (the list ran 3:09:40 to 3:12:16 AM); pipeline tests 288 of 288. The file alone ran 101.7 s for its 15. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**Two rows sent low to the mapper at 3:05 AM MT**, and one correction of my own words after: (1) BALANCE.md l.406's "in the land 8 lord level" against ENEMIES-bosses.md l.1164 and l.1156 (the plan's wording); (2) the order among events waiting on the gap on the lord level. THE CORRECTION: my block of 2:48 AM below says the ambush and the ring both "had been due" less long than the gold runner; by the plan's own table (BALANCE.md l.326 and l.327: ring first at 4:00 then every 150 s, ambush first at 5:00 then every 120 s) the ambush of 680.0 s was due at 660 s, before his 675 s, and the ring of 700.0 s at 690 s, after it. So one event went out of due order, the ring. The due times are the plan's cadence counted from its first time, STATED; whether the director counts so I did not read.
+
+**NOT DONE:** stored rides not played; a plain war chest of 5 in play; the stronger form on a land other than the first; a land past the second; what a screen shows.
+
 ## Dec 7, 2026, 3:04 AM MT: the stronger form of the boss that leaves, caught on its own level, in play (code ab3e34f6b on 17825a77; no data moved by this rev)
 
 **`tests/data/caught-runner-in-play.test.ts`, 10 tests (5 were there, the same 5 on a second level):** the five asks are now made twice, once on the plain form's level (land 1's level 3, as before) and once on the home land's level whose fight of that role is in its stronger form. The level is read, not typed: the role from the data's levels at the fight the plain ride met, then the one level of the home land whose fight of that role has `strongerForm` (one such row is asked for). There the count the chest may hold is `runner.dread_chest` alone (BALANCE.md l.1072: "Items in the stronger Runner's chest, always 5 (LR66)"; exact rules D1, l.47; ENEMIES-bosses.md l.186 and l.585), and its stored gold is `chest_gold` of that count with `war_chest_gold` over it. The rides are kept by level, so the stronger form's tests ride the plain level once and no more.
