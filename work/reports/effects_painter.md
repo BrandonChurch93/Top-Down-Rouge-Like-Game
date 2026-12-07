@@ -1,5 +1,30 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 4:11 PM MT: A LOOK: the hoof-dust's kick drawn by the GAME ITSELF through the scene's own item (closes my NOT DONE of 2:48 PM; nothing built, rides in no round)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHAT IT IS. The 2:48 PM hand-in said the dev page was not opened on the joined tree. This look opens it: the same ride (level 1.5, seed 20261202, ticks 13676 to 13805, reins let go at 13766) drawn twice per window, once with the six fx-hoof frames in the pack and once with the landed pack that has none, on the computer (1920x1080) and the upright phone (1179x2556). Script: assets-src/fx-hoof/kick_scene_look.py. Measures: assets-src/fx-hoof/proof/kick-scene-look-measures.json. Strip: assets-src/fx-hoof/proof/"Dusk Knight - The Badgers hoof-dust drawn by the game itself through the scenes own item, beside the same tree with no frame of it, one kick picture by picture, computer and upright phone at true size, a look - main d84a114e - 1336x1250.png" (2,053,824 B).
+
+MEASURED (by the script, on the stills themselves, both windows alike unless said):
+- The two rides are one: on every tick the page lays no kick, the game with the frames IS the game without them, pixel for pixel.
+- The game with the frames draws a kick on 48 ticks; the page's stand-in lays one on the same 48 (strides told at 13685, 13710, 13736, 13762, twelve pictures each). No kick on any other tick.
+- The box of the px the stand-in changes, laid over the game's own kick, parts from the box of the game's own kick by 2 px at the most on the computer and 1 px on the upright phone (2 px left as the hold: the same piece on the same place).
+- The built film's own proofs (kick_built_film.py, run on these stills with the game's own kick as the built way): the cut equals the whole picture; the knight is inside the cut on every tick; no px differs further from the root than the piece reaches (0.0 px past it); the growth and the going hold on the drawn pictures; he is counted standing from tick 13770 and the last kick is gone from 13774; the stride tick 13788 fell with no kick (the rules: not told, not rode, standing 19 ticks).
+- Said, not held: the stand-in changes at the most 27 px (computer) and 46 px (upright phone) that the game's own kick did not.
+- The strip: its two rows of each window are proved to differ on every cell shown (735 to 1,356 px on the computer, 1,048 to 1,947 px on the upright phone), read from the drawn stills.
+
+TWO HOLDS OF MINE THAT DIED AND WERE WRONG, NOT THE GAME. (1) That a whole kick with the stand-in laid over it is the game alone pixel for pixel: 278 of 735 px differ on the first tick, because the piece's part see-through px are laid twice. (2) That every px the stand-in changes is a px the game's own kick changed: dust the colour of the earth under it moves no px laid once and moves it laid twice. Both are written in the script's head.
+
+NO FAULT OF THE GAME FOUND. What a fresh eye would fault on the strip, by the kinds of kit/FAULTS.md:
+- one thing reads as another: the level's own pale curls painted on the floor and the kick's dust are near one colour on this floor; where a kick falls on a curl it is hard to tell them apart (the computer's pictures 10 and 12).
+- empty or unfinished area: none seen. flicker or pop: not read from a strip; the built film of 2:48 PM is the measure of that.
+- the going (pictures 10 and 12) is faint at true size on the computer; that is the kick as ruled, said so it is not taken for a miss.
+
+MY SLIPS, said plainly. (a) STATED from my notes of this session, not measured again: the computer's pair ran wholly on tree 0e8c114d; the upright phone's pages were loaded on 0e8c114d and I then switched the branch under the running server to the crank scratch, which holds 0e8c114d merged and differs from it in three dev files of the crank draft only. (b) The pack with the frames was a scratch graft, not the packer's whole pack: public/assets copied to a temp folder plus the six fx-hoof frames cut from the packer's own sheet (my sparse clone's packer lacks 292 frames of two big bodies), the same px a L; both scratch packs are removed. So this look proves the painter and the scene's item on the joined tree; it does not prove Q1's pack, which is his to measure.
+
+RAN: the look's script alone (python3, no tsc, no test, no build: no code of the game moves in this commit). The stills (about 500 MB) are removed after this commit.
+
 ## Dec 7, 2026, 3:40 PM MT: THE OWED ROW OF THE HOOF-DUST'S TAKE IN ASSETS.md (one commit over 5d7d1b52; handed to the sheets builder and the lead), and the crank film MAILED
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
