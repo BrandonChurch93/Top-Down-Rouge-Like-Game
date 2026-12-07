@@ -570,6 +570,8 @@ export class LevelView implements LevelScene {
   setSinceEnd(steps: number | null): void {
     if (steps !== null && !(steps >= 0 && Number.isFinite(steps))) throw new Error(`setSinceEnd: the steps since the end are a number of zero or more, or null; got ${steps}.`);
     this.toldSinceEnd = steps;
+    // The model's marks age by the same count after the end (model.ts, stoodFor): a body's flash, a spark, a number.
+    this.model.setSinceEnd(steps);
   }
 
   /** The word of the Damage numbers in force (setDamageNumbers; the setting's start where none was handed): for a test that sets it in Settings and reads it on the field. */

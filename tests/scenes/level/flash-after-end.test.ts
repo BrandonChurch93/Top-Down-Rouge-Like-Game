@@ -30,7 +30,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { FLAG, FLASHING, hitFlashS } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
-import { SceneModel } from '../../../src/scenes/level/model';
+import { SceneModel, shareOf } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, windowPx } from './run';
 
@@ -102,7 +102,8 @@ describe('a body\'s flash and the scene\'s own marks after a run\'s end', () => 
       const list = copy(model.list(state, 0));
       expect(flashed(bodyOf(list, id)), `${k} steps after the end: the flash`).toBe(k < FLASH);
       expect(sparks(list).length, `${k} steps after the end: the spark`).toBe(k < SPARK ? 1 : 0);
-      if (k < SPARK) expect(sparks(list)[0]!.t, `${k} steps after the end: the spark's share`).toBeCloseTo(k / SPARK, 9);
+      // Its share: its age in steps and the share the picture is drawn at (a world that stands: model.ts, shareOf).
+      if (k < SPARK) expect(sparks(list)[0]!.t, `${k} steps after the end: the spark's share`).toBeCloseTo(Math.min(1, (k + shareOf(state, 0)) / SPARK), 9);
     }
     // The word is taken back (a new run's first pictures): nothing the end aged comes back at the same tick.
     model.setSinceEnd(most);

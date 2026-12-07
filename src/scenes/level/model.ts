@@ -379,6 +379,8 @@ export class SceneModel {
   private worldTickSeen = -1;
   private gateAtWorldTick = 0;
   private stoodBefore = 0;
+  /** The app's count of its steps since the run's end (setSinceEnd); null: not told. */
+  private endSteps: number | null = null;
   /**
    * The rider's moments, for a painter that keeps no memory (the lead's R9): the tick of his last hit (-1:
    * none), the way that hit threw him, the side he faced at the last tick (0: not yet seen) and the tick his
@@ -1163,10 +1165,11 @@ export class SceneModel {
 
   /**
    * The steps of the app's loop since the step that ended the run, as the app counts them (view.ts,
-   * setSinceEnd); null where none is told.
+   * setSinceEnd, which hands its word on); null where none is told. Read by stoodFor, after an end alone.
    */
   setSinceEnd(steps: number | null): void {
     if (steps !== null && !(steps >= 0 && Number.isFinite(steps))) throw new Error(`setSinceEnd: the steps since the end are a number of zero or more, or null; got ${steps}.`);
+    this.endSteps = steps;
   }
 
   /** After each tick of the rules, with the events of that tick. */
@@ -2292,7 +2295,19 @@ export class SceneModel {
    * was not ticked with (it is looked at as it stands).
    */
   private stoodFor(state: State): number {
-    return this.worldTickSeen === state.clock.tick ? Math.max(0, state.run.gateTick - this.gateAtWorldTick) : 0;
+    const byGate = this.worldTickSeen === state.clock.tick ? Math.max(0, state.run.gateTick - this.gateAtWorldTick) : 0;
+    // AFTER A RUN'S END ON THE PAGE THE GATE STANDS (the lead's ruling of Dec 6, 2026, 6:08 PM MT, on the knight's
+    // painter's finding: every enemy hit in the last ticks before the knight's death stayed a flat white shape
+    // through the death moment; "the flash of a body runs out after the end as it does before it (by the clock
+    // that runs on after the end, as the fall does)"): the app takes no step of the rules after the one that
+    // ends the run (src/app/core.ts), so the gate's count told nothing of the time since, and a flash, a
+    // spark, a burst, a ring and a number of the last ticks stood as they were. The app's own count of its
+    // steps since the end (setSinceEnd) is that clock.
+    // PICK (the ruling names the flash; every mark of the scene's own ages on this one count, Effect): all of
+    // them run out by it, not the flash alone, so no spark or number hangs under Defeat either. Where the gate
+    // counts on as well (a tool or a replay that steps the rules past the end) the two say one time: the
+    // greater is taken, never their sum. To undo: return `byGate`.
+    return state.run.end !== null && this.endSteps !== null ? Math.max(byGate, this.endSteps) : byGate;
   }
 
   /** The code of the land of the level last listed ("LA1"); empty before the first list. */
