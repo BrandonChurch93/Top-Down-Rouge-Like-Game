@@ -1,3 +1,215 @@
+## Dec 6, 2026, 7:50 PM MT: THE WAY OUT'S LIST TYPED BY HazardShape (O1300's named limit); O447 (c) HANDED IN WITH ITS WHOLE RUN; slowShare under the same run
+
+Branch `agent/rider-field-o447`. THE MEASURED HEAD IS 3f299f18779906b89dc3e409ca80eee547c17124; this report is
+the one commit over it, no code and no test in it. Over the T54 piece (33f9e0c9, taken): 0c52e001 and
+a037789d (slowShare, red and cure), 11d8c324 (its report), 1c271a73 (the red of this row), 3f299f18 (its
+cure). MANIFEST not moved by me. Never rebased, never forced. Free disk 3.9 GB.
+
+PART 1. THE WAY OUT'S LIST TYPED BY HazardShape (the lead's row of 5:29 PM, yes to build it now at 5:42 PM)
+THE ROW: "your way out reads a hazard whole until its owner types HazardShape. THE ROW: your way out types
+its list by HazardShape, red first, BEFORE the first holed hazard rides."
+WHAT STOOD: the way out TESTS the hole already (tests/sim/rider/holed.test.ts, 15 tests, the lead's ruling
+of Dec 4, 1:41 AM), but only for a shape handed PAST the type by a cast: its list was the contract's
+LaidShape, whose shape is an AnyShape. So a hand could lay no holed shape without a cast (and filled it to
+pass), and the day the contract turns `Hazard.shape` to HazardShape the gathering would not compile.
+AS BUILT (src/sim/rider/way-out.ts): `Laid` is my own word now, the contract's LaidShape with `shape:
+HazardShape` (`interface Laid extends Omit<LaidShape, 'shape'>`); the lists of the probe (the shapes that
+hurt, the slow patches, the solids to be, and the two near lists) are all of it. Every LaidShape is one, so
+the module as the contract types it (`ctx.modules.rider.wayOut`) takes what it took. No rule moved: the
+change is of types alone.
+RED FIRST: 1c271a73, tests/sim/rider/holed-list.test.ts. MEASURED on it, 5:42 PM: `npx tsc --noEmit`, 2
+lines of that file (l.46 "Type 'true' is not assignable to type 'false'": the list's shape is not
+HazardShape; l.61 "Type 'HazardShape' is not assignable to type 'AnyShape'": a holed shape laid with no
+cast); its 4 scenes green at run time (vitest reads no type). Green by 3f299f18: tsc 0 lines.
+THE TEST, 4 clauses: (a) the shape of the list is the contract's HazardShape, no narrower and no wider (a
+line tsc holds); (b) a holed band laid with no cast, he in its strip: a way out as he stands; the hole
+filled, none; (c) the answer with no cast is the cast's answer to the bit; (d) a LaidShape is one of the
+list (a line tsc holds), and the module's door gives the same answer for the same list.
+MEASURED, THE FLIP PROBED (a copy of src and tests in /tmp, the one word `Hazard.shape: HazardShape` turned
+there, never in the repo; `npx tsc --noEmit -p .`; the copy thrown away after):
+- before (on 11d8c324, 5:40 PM): 5 lines of mine: src/sim/rider/way-out.ts l.321, l.323, l.328, l.345 (all
+  in gather) and tests/sim/rider/walls-clip.test.ts l.191.
+- after (the cure's way-out.ts and the new test in the copy, 5:43 PM): NO line of src/sim/rider,
+  src/sim/field, tests/sim/rider or tests/sim/field. (The copy held src and tests alone, so its lines of
+  missing modules are the copy's and mean nothing; the other owners' lines I did not sort.)
+NOT MINE, NAMED: the contract's `LaidShape.shape` is still an AnyShape (src/sim/contract/modules.ts l.201),
+so a hand that asks through `ctx.modules.rider.wayOut` hands a holed shape only when the contract's builder
+widens that word; and `Hazard.shape` is still an AnyShape (types.ts l.1321). My side prints nothing on
+either flip (the second not probed: STATED from the types, a wider parameter takes the narrower list).
+NOT TESTED AS SCENES: a holed slow patch and a holed solid to be in the way out's widths (they ride the same
+shapeGap and shapeAway that holed.test.ts holds as lengths). PICKS: none new.
+
+PART 2. THE WHOLE RUN on 3f299f18 (ALONE: no other run beside it on my machine from its first second to its
+last; niced; 5:44:10 to 7:29:20 PM MT)
+- `npm test`, 5:44:10 to 7:19:55 PM: the plan-values check passed and tsc 0 (vitest began); vitest 1,837
+  files: 1,719 passed, 113 failed, 5 skipped; 30,023 tests: 29,251 passed, 579 failed, 32 expected fail, 145
+  skipped, 16 todo; 5,727.75 s; exit 1. Beside it on the machine: light reads of its own log, the writing of
+  this entry's draft in /tmp and one mail; no other run.
+- MY FOLDERS in that run (tests/sim/rider, tests/sim/field): 94 files, all passed; 2,026 tests in them, none
+  failed, none skipped (5 of them the expected fails: STATED from the folders' run on a037789d).
+- THE 113 RED FILES, SORTED BY A BASELINE. MEASURED: the same 113 files run on main d76bc4f5 in this clone
+  (a detached checkout, 7:29:32 to 7:39:14 PM, niced, alone): 109 failed, 4 passed; 573 tests failed. The
+  names of the failing tests compared line by line (598 lines against 591; a file that fails as a whole is
+  a line): every red of main is a red of the whole run, and the whole run has SEVEN more, in the 4 files.
+  - 109 files: RED ON MAIN TOO IN THIS CLONE, not this branch's. They read pictures and scripts of
+    assets-src that my sparse checkout does not hold: tests/world 106 (bodies 29, kit 31, rider 22, effects
+    11, floors 8, sheets 5), tests/ui/paint-title.test.ts, tests/ui/binders/codex_bestiary.test.ts,
+    tests/sim/cards/outside-rides.test.ts. UNKNOWN on a whole checkout: not run by me there.
+  - THE SEVEN, each sorted:
+    1-3. tests/capture/players-ride.test.ts, 3 tests: the three judged rides of the upright phone that the
+       ring-top lever moves (la1-1-none-seed-20261202, la1-1-none-seed-20261203, la1-5-none-seed-20261202).
+       Told at 4:38 PM; the capture builder stores them anew on the joined head. RED BY MY LEVER, KNOWN.
+    4-5. tests/scenes/level/mark-fronts.test.ts, 2 tests ("sweep.beam ... its fan begins 0.36 from its
+       point"; "the live beam begins 0 from the fan's point"): the guard that says it is
+       src/sim/contract/marks.ts l.253 (frontStrays), which came with the contract's 700a5c41 that I merged
+       on the lead's order of 4:06 PM. MEASURED by git: the line is in 700a5c41 and in my merge e61d5c05,
+       not in main d76bc4f5 and not in my 98387feb before the merge; the test file is the same blob on
+       700a5c41, on main and here, and src/scenes/level and src/sim/contract do not differ between 700a5c41
+       and my head. MEASURED again alone on my head (7:39 to 7:49 PM): the same 2 red. NOT A LINE OF MINE:
+       the contract's rule of a beam met by the scene's test of main; its cure is the scene's or the
+       contract's (STATED: I did not run 700a5c41 itself). It is inside my T54 piece 33f9e0c9 too.
+    6. tests/page/boot-mark-scripts.test.ts, "the game's own build" (the vite build to /dev/shm failed in
+       the whole run): MEASURED alone on my head, 7:39 to 7:49 PM: 9 of 9 passed. A red of the whole run's
+       load, not of the code.
+    7. tests/ui/ride-list.test.ts, la1-1-all-seed-0.json in the window ipad ("Test timed out in
+       240000ms"): MEASURED alone on my head in the same run: 25 of 25 passed (572 s the file). A red of the
+       whole run's load on two cores, not of the code; the limit is its owner's.
+- NO RED OF ANOTHER OWNER BY O447 (c), BY slowShare OR BY THE TYPED LIST: no file of tests/sim/enemies,
+  tests/sim/boss, tests/sim/weapons, tests/bots or tests/scenes is red but mark-fronts above. The two files
+  042 had turned red this morning (tests/sim/enemies/hazard-ended.test.ts,
+  tests/sim/weapons/made_7e_grid.test.ts) are green in this run.
+- `node tools/replay.mjs replays/*.json judged/*.json`, 7:19:55 to 7:28:58 PM: 12 of 15 equal at every
+  checkpoint and at the end; the 3 moved are the upright-phone judged rides of the lever, with the same end
+  hashes as on 54f196ff and a037789d (753e3d03d8e83a73, 18af2c00e449df02, cfdc0b9466a44c63).
+- `npm run build`: exit 0 (7:29:20 PM).
+NOT RUN: `npm run bots`, the play proof, the real page; the whole run on a whole checkout (the art).
+
+PART 3. O447 (c) HANDED IN: A SECOND, CLOSER LOOK AT A THIRD OF THE STEP WHERE THE FIRST LOOK ANSWERS NONE
+Its commits: f4aef9a4 (the red test), 479551d9 (the rule and the measure's tests), f7018f7b (one test of
+mine that the rule turned red, held for both looks). All three are inside the T54 piece's history
+(33f9e0c9) and so ride T54 already; this is the report and the whole run the lead asked for it.
+
+THE ORDER (the lead, 11:54 AM): "(c) YES: a second, closer look at a third of the step ONLY where the
+squares answer none; the first wanted test turns to the plan's own width; the it.fail (every door wider
+than his body) stays a named limit. BOUND: the cost of a none under (c) is MEASURED on the four rides before
+it is kept: the worst under 0.833 thousandths of a second, or the look is spread over steps."
+
+WHAT IS BUILT (src/sim/rider/way-out.ts)
+- `wayOut` rides the probe by the plan's step (`route_probe_step_s`) as before. Where that look answers
+  none, and only there, it rides the same probe once more with the step, and so the squares, a third
+  (`CLOSER_PARTS`). A way the first look finds is the answer, to the bit, and costs no more than before.
+- `wayOutFirstLook` is the first look alone (the way out as it stood), exported for the measure's tests; no
+  hand of the game asks it. `closerParts()` gives the tests the count.
+- THE PICK, BY NAME: **the third** (`CLOSER_PARTS = 3`, src/sim/rider/way-out.ts; the plan,
+  ENEMIES-behaviours.md l.39, names one step and no second look; that `route_probe_step_s` names the first
+  look's step is the lead's reading). A count of the code, no number of the game. Why three: by the made
+  doors a third is the least that finds the plan's own width at every place at both of the mount's speeds;
+  a half misses it at 2 of 396 (the morning's bench, STATED). To undo: one part.
+
+RED FIRST. f4aef9a4 turns the second `it.fails` of tests/sim/rider/way-out-door.test.ts into an `it`
+(the plan's own width, `way_out_clear_L`, as a door, found at every place at both speeds). MEASURED on it,
+1:34 PM: 1 failed, 6 passed, 1 expected fail ("expected 32 to be 33"). Green by 479551d9.
+
+THE TESTS (all in tests/sim/rider)
+- way-out-door.test.ts, 10 tests (9 pass, 1 expected fail): shut doors are no way as built, by the first
+  look and by the closer look alone; a door half a step or more wider is found by the first look alone at
+  every place; THE FIRST LOOK'S LIMIT is held (it misses open doors the answer as built finds), on the sweep
+  and on the plan's own width; where the first look finds a way the answer as built is that answer to the
+  bit; where it answers none the answer as built is the closer look's alone to the bit; the closer look
+  alone finds no fewer places than the first, row by row; THE PLAN'S OWN WIDTH IS FOUND AT EVERY PLACE AT
+  BOTH SPEEDS (the wanted test, an `it` now); and `it.fails`, A NAMED LIMIT, stays: every door wider than his
+  padded body found at every place.
+- way-out-door-rides.test.ts: on rides of real levels every asking is answered as built and by the first
+  look alone; neither writes the state; a way the first look finds is never moved.
+- way-out.test.ts, ONE EXPECT OF MY OWN TEST MOVED, and a test added. The rule turned one of its 85 tests
+  red (MEASURED on 479551d9, the focused run): "a solid to be ... from the tick it stands it stops the swept
+  travel as a wall does ... and he has no way out". The scene: a ridge to be that stands from the end of the
+  plan's first step, across his way, his side hurting a step after. The first look answers none because its
+  one stride ends at the tick the ridge stands. The closer look finds the way he does have: over the
+  footprint while the ridge is still in its tell (the plan: "No solid collision in the tell"), clear of it
+  before the tick it stands. So the old expect held the first look's coarse step, not the rule. Now the
+  test holds the first look's none by `wayOutFirstLook`, and a new test beside it holds the answer as built
+  (there before the ridge stands, clear of the ridge and of the lane). The wall's own clause (a ridge that
+  stands stops the travel, none as built) is still held by the twin of "when it has ended" in the same file.
+  THIS IS A CHANGE A RIDGE'S OWNER SHOULD KNOW: a Sand Ridge that the first look would have sent to the
+  harmless crumble may now stand, where he can truly ride out in less than one step of the plan.
+
+MEASURED, THE MADE DOORS (`WAY_OUT_DOOR_SAY=1 npx vitest run tests/sim/rider/way-out-door.test.ts`, on the
+build, 1:36 PM; 33 places a row):
+- open doors (1/8 to 8/8 of a step wider than his padded body, 48 rows, 1,584 places): missed by the first
+  look alone 244; MISSED AS BUILT 14 (all in two rows: a long door 1/8 of a step wider, turned a quarter and
+  a half of a bearing's part: 28 and 24 of 33 found). That is the named limit that stays.
+- the plan's own width (12 rows, 396 places): missed by the first look alone 88; AS BUILT 0.
+- shut doors (6 rows, 198 places): found by no look. A door exactly as wide as his padded body: found at 2
+  of 198 as built and by the first look alone (as before; no test claims it).
+
+MEASURED, THE BOUND: THE COST OF A NONE (a hand's bench, not committed, held by no test: a time is this
+machine's, so the figures are MEASURED here and STATED to any other machine). Whole rides in the real loop,
+the all-upgrades rider, the riders' own mind; every asking timed as built and by the first look alone,
+three times each, the least kept (the machine's pauses left out). The bar: 1,000 / sim_step_hz / 20 = 0.833
+ms. Run on the build 479551d9, 1:40:47 to 1:51:12 PM, not niced, alone.
+- THE FOUR RIDES (LA1.6, LA2.6, LA3.6, LA4.6, seed 1; 511 + 656 + 592 + 645 = 2,404 askings; most bodies
+  128, 128, 140, 148): the first look answers none at 0, 0, 4 and 2 askings. A NONE AS BUILT, BOTH LOOKS:
+  THE WORST 0.068 ms (LA3.6) and 0.157 ms (LA4.6); the same askings by the first look alone 0.034 and 0.056
+  ms. UNDER THE BAR: the look is kept and not spread over steps.
+  Every asking as built, by ride: median 0.040, 0.048, 0.050, 0.048; the worst 0.310, 0.690, 0.555, 0.439
+  ms; none over the bar.
+- FOUR MORE RIDES of the land that held most nones (LA4.5 seed 2, LA4.6 seed 2, LA4.1 by both riders):
+  nones 2, 2, 0, 0; a none as built 0.390 and 0.226 ms at the worst. Under the bar.
+- NOT OF (c), SEEN BESIDE IT: on LA4.5 seed 2 one asking that FINDS a way costs 1.17 ms as built and 1.15
+  ms by the first look alone (191 bodies on the field): over the bar as the code stood before today. The
+  morning's worst as built was 0.846 ms. It is the first look's cost and this change does not move it.
+- THE SAME BENCH BEFORE THE BUILD (the closer look made by a changed ctx, 1:18 to 1:34 PM): the same counts
+  and every ride ended at the same tick as after the build: on these eight rides the closer look found no
+  way, so no ride moved.
+- THE MADE DOORS ARE FAR DEARER, AND I SAY IT PLAINLY (the same bench, the doors of the sweep up to half a
+  step, both speeds: 1,285 askings the first look answers none, 453 of them found by the closer look): a
+  none as built costs median 6.48 ms, the worst 25.5 ms; the first look alone on the same askings median
+  1.41, the worst 3.89 ms. A made door is the worst a hand can make: open ground on every side, a wall far
+  longer than any ride, and a shape that hurts only after twice the ride's steps, so both looks ride every
+  square of a wide reach to the end. No ride showed an asking like it (the worst none of the eleven rides timed,
+  before and after the build: 0.43 ms). UNKNOWN: whether a level holds one. See QUESTION 1.
+
+MEASURED, WHAT THE CLOSER LOOK IS WORTH ON RIDES (`WAY_OUT_DOOR=whole npx vitest run
+tests/sim/rider/way-out-door-rides.test.ts`, 2:15:50 to 2:37:09 PM, niced, alone; 20 rides, 1 passed):
+asked 8,035 (nothing laid 1,139); none by the first look alone 7 (nothing laid 0); FOUND BY THE CLOSER LOOK
+1 (LA6.1, a new save's rider, seed 1); none as built 6; a way of the first look moved 0. By land: land 1
+1 none (0 found), land 4 4 (0), land 6 2 (1 found), the others none. (The Dec 5 measure counted 72 nones
+in 8,810 askings on the rides of that day; the rides have moved since with the landings.)
+
+MEASURED on 479551d9 (the focused run, 1:52:09 to 2:15:50 PM, niced, alone):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/enemies/hazard-ended.test.ts
+  tests/sim/weapons/made_7e_grid.test.ts`: 92 files, 89 passed, 3 failed; 2,581 passed, 3 failed, 5
+  expected fail; 867.5 s. The three: the two known reds of 042 (with their owners), and the one of
+  way-out.test.ts told above, cured in f7018f7b (MEASURED after: `npx vitest run
+  tests/sim/rider/way-out.test.ts`, 86 passed; run beside the replay, so a look and not the measure).
+- `npm run build`: exit 0.
+- `node tools/replay.mjs replays/*.json judged/*.json`: PASS, 14 of 14 replays equal at every checkpoint and
+  at the end. NO STORED OR JUDGED RIDE MOVES UNDER (c).
+THE WHOLE RUN FOR IT IS PART 2 ABOVE (on 3f299f18, which holds (c) with everything since). What the
+narrow run could not rule out is ruled out there: no test of another owner that holds a none of the first
+look is red (the enemies', the elites', the boss's and the cards' tests ran whole).
+UNKNOWN: whether a level holds an asking as dear as a made door (QUESTION 1); whether a test of another
+owner pins a crumble that the closer look now lets stand.
+
+PICKS: 1 new, src/sim/rider/way-out.ts (`CLOSER_PARTS`, the third).
+
+QUESTIONS, each with my pick
+1. THE COST OF A NONE ON OPEN GROUND WITH A LONG WAIT (the made doors: up to 25.5 ms here, thirty times the
+   bar; no ride shows one). My pick: KEEP AS BUILT, since the bound was the four rides' and they hold it
+   by a wide margin; and if you want a ceiling whatever the scene, the closer look stops after a count of
+   squares and answers none (it errs the old way, to no way out), the count a PICK measured to hold the bar
+   on this machine. I do not build the ceiling without your word: it would turn the wanted test of the
+   plan's own width red again on the made doors unless their shape is made to hurt sooner.
+2. O931 (prev a stride off under a closed gate). STATED: the drawing's cure is built and held
+   (src/scenes/level/model.ts, shareOf: "A WORLD THAT STANDS IS DRAWN AT ALPHA 1", by your ruling of Dec 4,
+   12:44 AM: "no rule of the sim moves for those four"; tests/scenes/level/stands-at-one.test.ts). What is
+   left on my side is four `it.fails` of tests/sim/rider/prev-at-rest.test.ts that still say "WANTED BY THE
+   LEAD'S WORD, NOT SO TODAY". My pick: retire the four (the ruling is that the rules do not move), keep
+   the four AS BUILT pins beside them, name the ruling and the scene's test in the head, and close O931.
+   The words of your 8:02 AM order for O931 are no longer before me: say if it asked more.
+
 ## Dec 6, 2026, 5:38 PM MT: A SLOW PATCH THE WALLS CUT AT HIS PIVOT DOES NOT SLOW HIM (slowShare and the way out); O1770 IS BUILT ALREADY
 
 Branch `agent/rider-field-o447`. The measured head is a037789de8838ec2b0b8a9e8dbbb87233aa36d88, two commits
