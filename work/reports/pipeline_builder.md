@@ -2,6 +2,24 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 2:07 AM MT: OWED rev 165 read for the data's rows; a defeat in the last land (code 7c5b9dcc3 on 2c45cb57; no data moved by this rev)
+
+My pick of the 2:01 AM mail. **OWED rev 165** (the mapper's, written 1:25 AM MT, read by the API from `agent/phase2-map` e85d5845, no fetch): the section "DATA pipeline_builder (7)" holds O143 (not owed, by its own words), O445 and O819 (the sound side's and the lead's after my answers), O1074 (not built by my decision, which stands by the lead), O1254 (built and handed in), O1448 (my pick stands, the name is no setting) and O1858 (the view `views.landRuleNames` is built and rides the movers round; the binder's line is G2's after it lands). **No row of the seven is open for me to build.** STATED by that file; the rows' own state is the mapper's reading, not measured again by me.
+
+**tests/data/first-level-defeat-in-play.test.ts, now 15 tests (about 12 s alone):** the five tests on land 1, land 2 and the roster's last land (land 8, the land's gold factor 2.75, BALANCE.md l.412: "land 8 pays 2.75 times land 1").
+
+| Land | Gold x | MEASURED: falls at (seeds 1 to 4) | Gold collected (whole) | Banked |
+|---|---|---|---|---|
+| 1 | 1 | 30.6, 98.7, 85.3, 36.2 s | 0, 6, 3, 3 | 10, 14, 12, 12 |
+| 2 | 1.25 | 14.6, 28.5, 42.4, 15.7 s | 0, 1, 0, 1 | 12, 12, 12, 12 |
+| 8 | 2.75 | 13.2, 19.8, 10.5, 11.7 s | 0, 2, 0, 2 | 27, 29, 27, 29 (floor(2.75 x 0.75) 2 + floor(10 x 2.75) 27) |
+
+The two asks that need gold in hand (the share makes whole gold less; a pickup is credited by its setting) are required of land 1 and held wherever a later land's knight has any. Not red first; the same scratch moves as at 1:56 AM would fail it (not run again for this rev: the tests' bodies did not change, the list of lands did).
+
+**ABOUT THE PIECE AS A WHOLE, said once more so that no mail of mine misleads:** "MANIFEST not moved" in my mails of this night means not moved by that rev over the sha taken before it. The piece over main 82bb6099 DOES move src/data/MANIFEST.json, by the revs handed in and taken before the landing (`views.landRuleNames` and the others; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7), which is why the stored rides are recorded anew on the lead's join.
+
+**MEASURED own list on this tree, alone (nothing beside it on my machine), 2:03:33 to 2:05:54 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; tests/data with the two of every quick list: 104 files, 521 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule).
+
 ## Dec 7, 2026, 2:01 AM MT: the lord level of land 1 measured whole by a scratch ride (report only, on f0350a49; no code, no data moved)
 
 My pick of the 1:56 AM mail ("the lord level of land 1 measured whole by a scratch ride ... committed as a test only if it rides in about 90 s, else its figures in the report"). It rides in 207.6 s here (106,372 steps), so NO test is committed: the figures stand here, MEASURED once, seed 1, the first start laid on level 10 of land 1, kept alive, real modules, a knight who stands; the scratch file is removed.
