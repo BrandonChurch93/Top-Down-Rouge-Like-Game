@@ -45,6 +45,8 @@ import { eliteTimesS, quarterBonusMarksS, settingNumber, settingNumbers, setting
 import { buildData, firstRideStart } from '../../src/sim/contract/index';
 import type { EndRoute, Gold, RunEnd, RunStart, SimEvent } from '../../src/sim/contract/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
+import { GOLD_EVENT } from '../../src/sim/director/index';
+import { goldRunner } from '../../src/sim/director/plan-of-level';
 import { buildModules, createSim } from '../../src/sim/index';
 import { EveryTickRider } from '../sim/integration/bed';
 
@@ -177,6 +179,9 @@ describe('the first level comes to its end where the data says, in play', () => 
     const started = of(events, 'eventStarted');
     const warnings = of(events, 'bossWarning');
     expect(started.length).toBeGreaterThan(0);
+    // kit/addenda/004-the-model-corrected.md, rule 4: no gold runner runs before the level that first meets him.
+    expect(goldRunner(data, level)).toBeNull();
+    expect(started.filter((s) => s.e.kind === GOLD_EVENT).length).toBe(0);
     console.log(`first level whole, seed ${SEED}: events (wave clock): ${started.map((s) => `${s.e.kind} ${seconds(s.wave)}`).join(', ')}`);
     const firstOf = new Map<string, number>();
     for (const s of started) if (!firstOf.has(s.e.kind)) firstOf.set(s.e.kind, s.wave);

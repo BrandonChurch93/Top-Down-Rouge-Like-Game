@@ -16,19 +16,26 @@
 //   he is not asked to rise: the game's first start has bought no revive (G1, l.93: the prompt is shown
 //     "If a charge remains").
 //
-// THE BED: the game's own first start (`firstRideStart`), NOT kept alive, the real modules. He rides a
+// THE SAME ON THE FIRST LEVEL OF THE LAND AFTER, where gold is worth more (game-plan/BALANCE.md l.412: "Every
+// amount is multiplied by the land's gold factor `1 + 0.25 x (land - 1)` (`land_gold_step`)"; G3: "Apply the
+// land and Gold gain multipliers at earning, not again at settlement"): the same four tests with that land's
+// factor, and one more on both lands: a coin, a pouch or a pile picked up is credited as its setting times
+// the land's factor and the rider's Gold gain of that step.
+//
+// THE BED: the game's own first start (`firstRideStart`), NOT kept alive, the real modules; for the land
+// after, the same start laid on that land's level of the same number. He rides a
 // circle, the test's own steer and no rider of the game's judging, and his weapons cut what comes to him;
 // an overlay is answered as the test bed's rider does (tests/sim/integration/bed.ts, EveryTickRider). A few
 // seeds, the test's own: one at least has gold in hand when it falls, so that the share is asked of gold.
 //
-// NOT held here, MEASURED on Dec 7, 2026 and printed by the test: when he falls (30 to 99 s of the level on
-// seeds 1 to 4) and how much he had (0 to 6 gold). No one of these knights reached the first quarter mark,
+// NOT held here, MEASURED on Dec 7, 2026 and printed by the test: when he falls (30 to 99 s of the first
+// land's level on seeds 1 to 4) and how much he had (0 to 6 gold). No one of these knights reached the first quarter mark,
 // so the quarters' part is asked with none earned; tests/sim/field/settle.test.ts asks it of the field alone
 // with a mark earned. How long a player who steers well lasts is the riders' table's, not this test's.
 // No number of the game is typed.
 import { describe, expect, it } from 'vitest';
-import { quarterBonusMarksS, settingNumber } from '../../src/data/index';
-import { buildData, firstRideStart } from '../../src/sim/contract/index';
+import { quarterBonusMarksS, settingNumber, settings } from '../../src/data/index';
+import { buildData, firstRideStart, levelId } from '../../src/sim/contract/index';
 import type { EndRoute, Gold, RunEnd, RunStart, SimEvent } from '../../src/sim/contract/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { buildModules, createSim } from '../../src/sim/index';
@@ -43,12 +50,20 @@ const ROUND_S = 6;
 /** The contract's word for a run a fall ended (src/sim/contract/types.ts, EndRoute): tsc holds it to that list. */
 const FELL: EndRoute = 'death';
 
-interface Ride { seed: number; events: SimEvent[]; end: RunEnd | null; gold: Gold; wave: number; earned: Record<string, number> }
+/** An event with what gold was multiplied by on its step: the land's factor and the rider's Gold gain. */
+interface Stamped { e: SimEvent; by: number }
+interface Ride { seed: number; stamped: Stamped[]; events: SimEvent[]; end: RunEnd | null; gold: Gold; wave: number; earned: Record<string, number> }
 
-describe('a defeat on the first level banks what the plan says, in play', () => {
-  const data = buildData();
-  const start = firstRideStart(data) as RunStart;
+const S = settings as unknown as Record<string, { value: unknown } | undefined>;
+const data = buildData();
+const home = data.level(firstRideStart(data).level);
+
+// The game's first land, and the land after it.
+describe.each([home.land, home.land + 1])('a defeat on the first level of land %i banks what the plan says, in play', (landNo) => {
+  const start = { ...firstRideStart(data), level: levelId({ land: landNo, level: home.level }) } as RunStart;
   const level = data.level(start.level);
+  /** The land's gold factor (BALANCE.md l.412). */
+  const land = 1 + settingNumber('land_gold_step') * (level.land - 1);
 
   let kept: Ride[] | null = null;
   function rides(): Ride[] {
@@ -57,7 +72,7 @@ describe('a defeat on the first level banks what the plan says, in play', () => 
       const sim = createSim(start, seed, 'computer', buildModules());
       const state = sim.state;
       const answers = new EveryTickRider(seed);
-      const events: SimEvent[] = [];
+      const stamped: Stamped[] = [];
       // The lines as they stood on the last step before the end: what he earned in play, before the settlement.
       let earned: Record<string, number> = {};
       // The cap: a knight who never falls clears the level, and the steps never outrun its length threefold.
@@ -66,18 +81,19 @@ describe('a defeat on the first level banks what the plan says, in play', () => 
         earned = { ...state.gold.lines };
         const turn = (state.clock.tick / ticksOf(ROUND_S)) * 2 * Math.PI;
         const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: Math.cos(turn), y: Math.sin(turn) }]);
-        for (const e of report.events) events.push(e);
+        for (const e of report.events) stamped.push({ e, by: land * state.build.derived.goldMult });
       }
-      return { seed, events, end: state.run.end, gold: state.gold, wave: state.clock.wave, earned };
+      return { seed, stamped, events: stamped.map((x) => x.e), end: state.run.end, gold: state.gold, wave: state.clock.wave, earned };
     });
     return kept;
   }
 
   it('starts with no revive bought, and one knight at least falls with gold in hand', () => {
+    expect(level.land).toBe(landNo);
     expect(start.purchases.revive).toBe(false);
     expect(start.keptAlive ?? false).toBe(false);
     const all = rides();
-    console.log(`first level, a knight who circles and can fall: ${all.map((r) => `seed ${r.seed}: ${r.end?.route} at ${(r.wave / ticksOf(1)).toFixed(1)} s, ${Math.floor(r.gold.collected)} gold collected, ${r.gold.banked} banked`).join('; ')}`);
+    console.log(`first level of land ${level.land} (gold x ${land}), a knight who circles and can fall: ${all.map((r) => `seed ${r.seed}: ${r.end?.route} at ${(r.wave / ticksOf(1)).toFixed(1)} s, ${Math.floor(r.gold.collected)} gold collected, ${r.gold.banked} banked`).join('; ')}`);
     const fell = all.filter((r) => r.end?.route === FELL);
     expect(fell.length).toBeGreaterThan(0);
     // The share is asked of gold: a knight whose whole gold the share makes less.
@@ -86,7 +102,6 @@ describe('a defeat on the first level banks what the plan says, in play', () => 
   }, RUNS_THE_LOOP_MS);
 
   it('banks the death share of the gold collected, the quarters reached and defeat_floor', () => {
-    const land = 1 + settingNumber('land_gold_step') * (level.land - 1);
     const marks = quarterBonusMarksS(level.lengthS).map((s) => ticksOf(s));
     for (const r of rides().filter((x) => x.end?.route === FELL)) {
       const reached = marks.filter((m) => m <= r.wave).length;
@@ -105,7 +120,6 @@ describe('a defeat on the first level banks what the plan says, in play', () => 
   }, RUNS_THE_LOOP_MS);
 
   it('keeps the lines earned in play, adds defeat_floor, and pays no line of a clear and no chest left closed', () => {
-    const land = 1 + settingNumber('land_gold_step') * (level.land - 1);
     for (const r of rides().filter((x) => x.end?.route === FELL)) {
       const inPlay = Object.values(r.earned).reduce((a, b) => a + b, 0);
       expect(r.gold.collected, `seed ${r.seed}`).toBeCloseTo(inPlay, 9);
@@ -116,6 +130,21 @@ describe('a defeat on the first level banks what the plan says, in play', () => 
       expect(r.gold.lines['chest_gold_at_end'], `seed ${r.seed}`).toBeUndefined();
       expect(r.gold.chestGoldAtEnd, `seed ${r.seed}`).toBe(0);
     }
+  }, RUNS_THE_LOOP_MS);
+
+  it('credits a coin, a pouch or a pile picked up as its setting times the land\'s factor and his Gold gain', () => {
+    let asked = 0;
+    for (const r of rides()) {
+      for (const { e, by } of r.stamped) {
+        if (e.type !== 'pickupCollected') continue;
+        // The pickup's kind is its gold line, by the plan's setting name; a kind with no such number is not asked.
+        const raw = S[e.kind]?.value;
+        if (typeof raw !== 'number' || r.earned[e.kind] === undefined && r.gold.lines[e.kind] === undefined) continue;
+        asked += 1;
+        expect(e.amount, `seed ${r.seed} ${e.kind}`).toBeCloseTo(raw * by, 9);
+      }
+    }
+    expect(asked).toBeGreaterThan(0);
   }, RUNS_THE_LOOP_MS);
 
   it('asks no knight to rise who has no charge', () => {
