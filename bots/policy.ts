@@ -12,7 +12,7 @@
 // rider reacts in time. An attack he did not react to is not in his steering while it lasts.
 import { Stream } from '../src/core/rng';
 import { STEER_GRID, solidsOf } from '../src/sim/contract/index';
-import { wholeOf } from '../src/sim/contract/index';
+import { thingOf, wholeOf } from '../src/sim/contract/index';
 import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, HazardShape, InputBody, SimData, State, Vec } from '../src/sim/contract/index';
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
@@ -131,7 +131,7 @@ export interface Mind {
   ownDraws: boolean;
   /** Whether the level's last fight is a lord (dodge_lord). */
   lord: boolean;
-  /** Each mark or shot met: whether he reacted. By the hazard's id. */
+  /** Each mark or shot met: whether he reacted. By the id of the drawn thing (thingOf): the hazard's own id, or the id of the first piece of a thing laid as several hazards. */
   marks: Map<number, boolean>;
   /** Each mark he was shown: the shape it held when he last saw it in its tell. By the hazard's id. */
   shown: Map<number, AnyShape>;
@@ -400,6 +400,8 @@ export function see(state: State, mind: Mind): Seen {
   const shapes: AnyShape[] = [];
   const margin = senses.hurtR + senses.bodyR;
   const live = new Set<number>();
+  const things = new Set<number>();
+  const met: { thing: number; shape: AnyShape; lane: AnyShape | undefined }[] = [];
   for (const h of state.hazards) {
     if (h.phase === 'spent') continue;
     // A hazard that carries an effect never hurts (src/sim/contract/types.ts, Hazard.effect: "step 10 skips
@@ -413,10 +415,21 @@ export function see(state: State, mind: Mind): Seen {
     // hazard's shape to the solids he steers round, here.
     if (h.effect !== undefined) continue;
     live.add(h.id);
+    // One drawn thing is one attack met (ruling O10: one draw for each attack met). A thing the rules lay as
+    // several hazards (src/sim/contract/types.ts, Hazard.pieceOf: a bolt bent into pieces) gets ONE draw, kept
+    // under the thing (thingOf: the id of its first piece, which may be over and out of the list while the
+    // rest stand), when he first comes within his own width of any piece of it; then every piece of it is
+    // steered by, or none is. A hazard that says no thing is a thing of one piece: its draw is kept under its
+    // own id, as it was. PICK (game-plan/boss-cards/LA7-gloaming-glade.md l.76, "Three curved Bolt lines",
+    // counts the bolts and does not say how a rider meets one laid in pieces): the pieces of a thing he did
+    // not come near stay unread until he nears one; a drawn thing is never half read. To undo: keep the draw
+    // under `h.id` here and steer by `h` alone below.
+    const thing = thingOf(h);
+    things.add(thing);
     const shape = threatShape(h, senses);
     const lane = laneOf(h, mind);
-    let reacted = mind.marks.get(h.id);
-    if (reacted === undefined) {
+    met.push({ thing, shape, lane });
+    if (mind.marks.get(thing) === undefined) {
       // PICK (ruling O10, "an attack that would land", gives no test): the attack would land when the rider
       // stands in it, or within his own width of it.
       // PICK (the lead's ruling of Dec 4, 2026, 5:24 AM MT, on the lane he was shown, does not say when a
@@ -424,14 +437,16 @@ export function see(state: State, mind: Mind): Seen {
       // it when he comes within his own width of the lane. To undo: measure `shape` alone here.
       const near = lane === undefined ? shapeDistance(shape, rider.x, rider.y) : Math.min(shapeDistance(shape, rider.x, rider.y), shapeDistance(lane, rider.x, rider.y));
       if (near >= margin) continue;
-      reacted = draw(mind, h.owner === 'boss' ? (mind.lord && state.boss?.last ? 'lord' : 'boss') : 'tell');
-      mind.marks.set(h.id, reacted);
+      mind.marks.set(thing, draw(mind, h.owner === 'boss' ? (mind.lord && state.boss?.last ? 'lord' : 'boss') : 'tell'));
     }
-    if (!reacted) continue;
-    shapes.push(shape);
-    if (lane !== undefined) shapes.push(lane);
   }
-  for (const id of mind.marks.keys()) if (!live.has(id)) mind.marks.delete(id);
+  // What he steers by, in the list's order: every piece of a thing he reacted to, whichever piece he drew at.
+  for (const piece of met) {
+    if (!mind.marks.get(piece.thing)) continue;
+    shapes.push(piece.shape);
+    if (piece.lane !== undefined) shapes.push(piece.lane);
+  }
+  for (const id of mind.marks.keys()) if (!things.has(id)) mind.marks.delete(id);
   for (const id of mind.shown.keys()) if (!live.has(id)) mind.shown.delete(id);
 
   const bodies: Seen['bodies'] = [];
