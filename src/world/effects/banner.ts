@@ -34,7 +34,7 @@
 // No length, speed or time of the game is typed here: every figure below is a share (of the footprint's
 // radius, of the line's width, of a turn, of the tell, of an opacity).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { settingWord } from '../../data/index';
+import { BONE } from './bone';
 import { CUE, NEUTRAL, paintNumbers } from '../marks/numbers';
 import { widths } from '../marks/paint';
 
@@ -45,21 +45,8 @@ const HALF = Math.PI / 2;
 export const RALLY_LOOK = 'rally';
 export const RALLY_OCTAGON = 'octagon';
 
-function rgb(word: string): number { return parseInt(word.replace('#', ''), 16); }
-/** `share` of the way from one colour to another, a channel at a time. */
-function mix(from: number, to: number, share: number): number {
-  const ch = (s: number): number => Math.round(((from >> s) & 255) + (((to >> s) & 255) - ((from >> s) & 255)) * share);
-  return (ch(16) << 16) | (ch(8) << 8) | ch(0);
-}
-
-/**
- * PICK B1, the bone (l.415 "warm bone", no value; RULED "warm bone, your pick"): the plan's one bone with a
- * value is game-plan/LEAD-RULINGS.md l.259, LR202, "bone-white #F2EBDD", in the data as
- * `veteran_ring_light_rgb`; its one gold is the same line's "gold #D9A441", `elite_rim_gold_rgb`
- * (ENEMIES-elites.md l.43 words the Captain's aura "warm bone-gold"): the bone-white a third of the way to
- * the gold. The dark edge of every piece is the cue's own graphite (GAME-PLAN-settings.md l.120).
- */
-export const BONE = mix(rgb(settingWord('veteran_ring_light_rgb')), rgb(settingWord('elite_rim_gold_rgb')), 1 / 3);
+/** PICK B1, the bone: said in ./bone.ts, a file of its own (a painter takes the colour without loading this file); the dark edge of every piece is the cue's own graphite (GAME-PLAN-settings.md l.120). */
+export { BONE };
 
 // PICKS B2 to B7 of the outline, each with the plan's line or the ruling above:
 export const AURA = {

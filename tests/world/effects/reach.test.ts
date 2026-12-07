@@ -286,7 +286,10 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
     longs.forEach((v, i) => expect(v).toBeCloseTo(out - (LANE.size * REACH.bandSoft * i) / (REACH.bandLayers - 1), 9));
     expect(new Set(l.map((s) => s.colour))).toEqual(new Set([REACH.colour]));
   });
-  it('lies under the thrust: on the line of the register the band is laid before the thrust, live and kept', () => {
+  // The scene builder's row of Dec 6, 2026, 1:15 PM MT (agent/scene-t54 e4a4f23a, the lead's row of 12:16 PM for the short round): the Lance's
+  // capsule is listed a SECOND time with the state `reach`, on the ground under the bodies and under the danger marks, "with every other word
+  // the first's"; "on the item of state 'reach' the band alone; on the first item the thrust alone, no band".
+  it('is laid for the item of the state `reach` and for no other; the thrust is laid for every other state and never for `reach`, live and kept', () => {
     const order: string[] = [];
     const spy = (who: string) => (): WorldPainter => () => { order.push(who); };
     const painters = {
@@ -296,10 +299,15 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
     } as unknown as ShapePainters;
     const paint = shapeLines(painters, bright, FACTS).find((l) => l.look === 'knight_lance')!.painter;
     run(paint, item({ ...LANE, state: 'live', t: 0.5 }), 205);
-    expect(order).toEqual(['band', 'lance']);
-    // kept: the thrust's light is gone before the band's (AFTER.share of its life); the band is still called
+    expect(order).toEqual(['lance']);
+    order.length = 0;
+    run(paint, item({ ...LANE, state: REACH_STATE, t: 0.5 }), 205);
+    expect(order).toEqual(['band']);
+    // kept: the thrust's light is gone before the band's (AFTER.share of its life); the band of the ground's item is still called
     order.length = 0;
     run(paint, item({ ...LANE, state: 'live', t: 1, endAt: 211, keptUntil: 219 }), 218);
+    expect(order).toEqual([]);
+    run(paint, item({ ...LANE, state: REACH_STATE, t: 1, endAt: 211, keptUntil: 219 }), 218);
     expect(order).toEqual(['band']);
     // the burst of the evolved line (a circle) has no band
     order.length = 0;
@@ -320,12 +328,16 @@ describe('the lines of the game', () => {
     expect(stacked(l.shapes)).toBeCloseTo(REACH.alpha, 12);
     expect(l.pictures).toEqual([]);
   });
-  it("the Lance's line of the game lays the band with the thrust's pictures and no band where the pack holds no thrust (a band with no thrust is no weapon)", () => {
+  it("the Lance's line of the game lays the thrust's pictures for the first item and the band alone for the ground's, and no band where the pack holds no thrust (a band with no thrust is no weapon)", () => {
     const withPack = weaponLines(frames).find((l) => l.look === 'knight_lance')!.painter;
     const live = run(withPack, item({ ...LANE, state: 'live', t: 0.5 }), 205);
-    expect(live.shapes.length).toBe(REACH.bandLayers);
+    expect(live.shapes).toEqual([]);
     expect(live.pictures.length).toBeGreaterThan(0);
+    const ground = run(withPack, item({ ...LANE, state: REACH_STATE, t: 0.5 }), 205);
+    expect(ground.shapes.length).toBe(REACH.bandLayers);
+    expect(ground.pictures).toEqual([]);
     const bare = weaponLines(() => null).find((l) => l.look === 'knight_lance')!.painter;
     expect(run(bare, item({ ...LANE, state: 'live', t: 0.5 }), 205)).toEqual({ shapes: [], pictures: [] });
+    expect(run(bare, item({ ...LANE, state: REACH_STATE, t: 0.5 }), 205)).toEqual({ shapes: [], pictures: [] });
   });
 });
