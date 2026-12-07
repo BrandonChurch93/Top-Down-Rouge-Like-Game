@@ -10,7 +10,7 @@
 // `bossOpen`), the same payment through the cards, the same record of a body that left. What a lord needs and
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, hitKindTold, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
+import { HAZARD_SEENS, addEnemy, addHazard, enemyById, firstHit, hitKindTold, moveRound, noteDeparture, placeFree, solidCircle, solidsOf, seenSpent } from '../../contract/index';
 import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
@@ -317,6 +317,26 @@ export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick,
   });
   c.own.hazards.push(h.id);
   return h;
+}
+
+/** The contract's word of a hazard laid to be seen to the end of its strike (types.ts, HAZARD_SEENS: its first). */
+const [SEEN_HURTING] = HAZARD_SEENS;
+/** The key of a hazard's own bag that says the frame has counted its one hit (noteLanded). No word of the contract. */
+const HIT_NOTED = 'hitNoted';
+
+/**
+ * The hazard is to be SEEN TO THE END OF ITS STRIKE, whether its hit lands or not (the contract's Hazard.seen;
+ * the lead's order of Dec 6, 2026, 3:30 PM MT: "a hazard that is seen and hurts no more stays in the lists to
+ * the end of its strike"). The plan: "One damage event per card" (l.34) ends the hurt at the hit, and the
+ * strike goes on before the player's eyes: "The blade crosses a 115-degree fan" (V1, l.66), "sweeps the
+ * marked angle at steady pace; only the beam hurts" (F1, l.389), "Marks that outlast the wind-up remain as an
+ * active outline until the last damaging frame" (l.31). The maker writes 'hurting' as it lays the hazard; the
+ * rider's rule, and no other hand, writes 'spent' at the hit and leaves the phase; the frame then counts the
+ * hit (noteLanded) and the card goes on rewriting the shape to the strike's last tick. Of a hazard a hit
+ * spends alone (`once`; the contract's guard seenStrays).
+ */
+export function seenToItsEnd(h: Hazard): void {
+  h.seen = SEEN_HURTING;
 }
 
 /**
@@ -821,8 +841,19 @@ function noteLanded(c: CardCtx): void {
     const h = state.hazards.find((x) => x.id === id);
     // Spent by the rider's step, or spent and already swept away by the clean-up: it landed. (A mark the
     // frame or a card ends itself leaves this list as it is ended.)
-    if (!h || h.phase === 'spent') landed.push(own.card);
-    else still.push(id);
+    if (!h || h.phase === 'spent') {
+      landed.push(own.card);
+      continue;
+    }
+    // Seen and hurting no more (the contract's Hazard.seen, read by its ONE reading, seenSpent): its hit
+    // landed as well, and the rider's rule left its phase so that it is seen to the strike's end. The hit is
+    // counted ONCE, on the tick after it (the hazard's own bag remembers it), and the hazard stays this
+    // card's: `laid` goes on giving it to the strike, which rewrites its shape, and the strike's end ends it.
+    if (seenSpent(h) && h.own[HIT_NOTED] !== true) {
+      h.own[HIT_NOTED] = true;
+      landed.push(own.card);
+    }
+    still.push(id);
   }
   own.hazards = still;
   // The marks kept past their card (hold): landed the same way, or drained at their tick.
@@ -837,13 +868,31 @@ function noteLanded(c: CardCtx): void {
   if (landed.length === 0) return;
   own.landedAt = tick;
   // "the same one-hit cap applies" (D6, l.356): the fellows of a mark that landed end, kept or not.
-  if (landed.includes(own.card)) endHazards(c);
+  if (landed.includes(own.card)) endFellows(c);
   own.held = own.held.filter((m) => {
     if (!landed.includes(m.card)) return true;
     const h = state.hazards.find((x) => x.id === m.id);
     if (h) h.phase = 'spent';
     return false;
   });
+}
+
+/**
+ * The marks of the card under way end at its one hit, but those laid to be seen to the end of their strike
+ * (seenToItsEnd): such a one stays the card's, to be rewritten by the strike and ended with it. Whether it
+ * hurts still is the rider's rule's to write, not the frame's ("written by the rider's rule, and by no other
+ * hand": the hazard that was hit says 'spent' already, and the group's rule of the rider spends its fellows).
+ * Today no card lays more than one hazard of this kind.
+ */
+function endFellows(c: CardCtx): void {
+  const stay: number[] = [];
+  for (const id of c.own.hazards) {
+    const h = c.state.hazards.find((x) => x.id === id);
+    if (!h) continue;
+    if (h.seen !== undefined) stay.push(id);
+    else h.phase = 'spent';
+  }
+  c.own.hazards = stay;
 }
 
 /** The grid of places the way-out check tries: a fineness of the check, no number of the game. */

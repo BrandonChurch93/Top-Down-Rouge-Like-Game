@@ -102,6 +102,20 @@ export interface LayoutElement {
   children?: LayoutElement[];
   /** Set by a screen's binder, never by a file: leave the element and its children out. */
   hidden?: boolean;
+  /**
+   * Set by a screen's binder, never by a file: A DEPTH OF THE PICTURE, by a name. The composer tells where in
+   * the order of what it lays this element begins and ends and its box in the window (compose.ts `Depth`),
+   * so that a thing which is not the layout's (the paint of the Level Up moment, kit/addenda/037 rule 11) can
+   * be drawn there by the painter. An element with a depth and nothing to draw is a mark: it lays nothing.
+   */
+  depth?: string;
+  /**
+   * Set by a screen's binder, never by a file: this element and its children are laid AT the depth of this
+   * name, straight after where that depth begins, and not where the file has them; where no depth of the
+   * name follows in the file, last of all. What was drawn about its holder (a turn, a window's cut) is not
+   * drawn about it.
+   */
+  at_depth?: string;
   /** On a child: its words are part of its parent's label, drawn as the label is under a dead state (SCHEMA.md l.59). */
   as_label?: boolean;
   /** Set by a screen's binder: the control takes no press. */

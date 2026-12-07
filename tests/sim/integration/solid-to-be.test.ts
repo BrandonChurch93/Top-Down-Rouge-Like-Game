@@ -4,8 +4,8 @@
 // nothing is red by that fault. No number is typed: each is read from the data, the state or what was laid.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { HAZARD_EFFECTS, addHazard, makeFixture, solidCircle, solidsOf, stubModules } from '../../../src/sim/index';
-import type { AnyShape, Ctx, Hazard, HazardEffect, Modules, State } from '../../../src/sim/index';
+import { HAZARD_EFFECTS, addHazard, makeFixture, shapeBox, shapeHoled, solidCircle, solidsOf, stubModules, wholeOf } from '../../../src/sim/index';
+import type { AnyShape, Ctx, Hazard, HazardEffect, HazardShape, Modules, State } from '../../../src/sim/index';
 import { BED_SEEDS, bedRun, factLines, realModules } from './bed';
 import { isWallOf, newSolidFacts, newSolidWatch, solidFaults, solidLine } from './solid-to-be';
 import { rideLimit } from './limits';
@@ -41,7 +41,7 @@ function lay(state: State, shape: AnyShape, ticks: number, effect?: HazardEffect
 
 /** The barrier a maker owes the hazard: a circle about the shape's own (x, y) or a capsule's middle, until the hazard's end. */
 function raise(state: State, ctx: Ctx, modules: Modules, h: Hazard, until = h.endAt): number {
-  const s = h.shape;
+  const s = wholeOf(h.shape);
   const at = s.kind === 'capsule' ? { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 } : { x: s.x, y: s.y };
   return modules.field.raise!(state, ctx, { shape: solidCircle(at.x, at.y, BODY), until, owner: 'enemies' });
 }
@@ -110,6 +110,26 @@ describe('the bed: a hazard that will be a solid has its barrier', () => {
       const wall = solidsOf(f.state).filter((solid) => solid.id === id && solid.class === 'barrier');
       expect(wall.length).toBe(f.state.hazards.length);
       expect(isWallOf(f.state.field.barriers![0]!, h)).toBe(true);
+    }
+  });
+
+  it('O1300, step one: a solid to be whose shape has a hole is watched by its whole shape, the barrier on the whole\'s middle its wall', () => {
+    for (const shape of shapes(beside(makeFixture().state))) {
+      const f = makeFixture();
+      const at = beside(f.state);
+      const h = lay(f.state, shape, CALLS, 'solid');
+      /** A strip across the wall, written on the hazard as its maker will write it after the flip (until then by the wider view of the hazard). */
+      (h as { shape: HazardShape }).shape = shapeHoled(shape, shapeBox(at.x, at.y - BODY, at.x, at.y + BODY, BODY / CALLS));
+      /** A barrier that stands until the hazard's end and lies elsewhere is not its wall: the fault names the hazard. */
+      f.modules.field.raise!(f.state, f.ctx, { shape: solidCircle(at.x + CALLS * BODY, at.y, BODY), until: h.endAt, owner: 'enemies' });
+      const bare = solidFaults(f.state, newSolidWatch(), newSolidFacts());
+      expect([shape.kind, bare.length]).toEqual([shape.kind, f.state.hazards.length]);
+      expect(bare[0]).toContain(`hazard ${h.id} `);
+      expect(f.state.field.barriers!.map((barrier) => isWallOf(barrier, h))).toEqual(f.state.field.barriers!.map(() => false));
+      /** The barrier on the middle of the whole shape is. */
+      f.modules.field.raise!(f.state, f.ctx, { shape: solidCircle(at.x, at.y, BODY), until: h.endAt, owner: 'enemies' });
+      expect([shape.kind, solidFaults(f.state, newSolidWatch(), newSolidFacts())]).toEqual([shape.kind, []]);
+      expect(f.state.field.barriers!.filter((barrier) => isWallOf(barrier, h)).length).toBe(f.state.hazards.length);
     }
   });
 

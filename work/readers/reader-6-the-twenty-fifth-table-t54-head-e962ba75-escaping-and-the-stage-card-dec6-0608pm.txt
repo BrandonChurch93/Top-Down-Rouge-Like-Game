@@ -1,0 +1,124 @@
+READER 6, TABLE 25. Head of round T54: trial/t54 e962ba75c77e4f9792a787d091bdc48c9725fc5b (tree 1f30d5d2...), over main d76bc4f5.
+Fetched by its full sha, checked out detached with the ten sparse lines in place, built (exit 0). Nothing changed,
+committed or pushed. Every figure is MEASURED unless marked STATED, LOOKED or UNKNOWN.
+
+BEFORE = bb603347 (T53's tested head, my walk t53b).  AFTER = e962ba75 (my walk t54).
+Driven stills at TRUE SIZE (computer 1920 x 1080, iPad 2048 x 1536, upright 1179 x 2556, sideways 2556 x 1179): the walk's
+stills are drawn whole at true size here; only a played page is not.
+
+METHOD (the lead's, 4:05 AM, 4:09 AM, 6:41 AM, 2:20 PM, 3:01 PM): the bound is the lit flat face (rows whose light stands
+within 4 of the face's own, read in clear columns of the same still). The words' ink is the capital E from its top row to
+its baseline; the tail is the lowest ink row of p and g; clear rows are counted from the tail to the face's last row.
+"Against the middle" = how far the capitals' middle stands from the face's middle. "Against the line of the rule" = how far
+the capitals stand from the line the rule gives (capitals in the middle where a tail then keeps 2 clear rows, else the
+highest line that leaves a tail exactly 2).
+
+1. THE WORD "ESCAPING" (boss_bar / bar_runner_escaping)
+
+ window     lit face          BEFORE capitals / tail              AFTER capitals / tail               against     against the
+            (rows)            (against the middle; clear rows)    (gaps above / below; clear rows)    the middle  line of the rule
+ computer   y227..266 (40)    y234..255 / y263 (2.0 high; 3)      y235..256 / y264 (T8 B10; 2)        1.0 high    exact
+ iPad       y346..411 (66)    y358..393 / y406 (3.0 high; 5)      y360..395 / y408 (T14 B16; 3)       1.0 high    1.0 high
+ upright    y549..607 (59)    y558..591 / y603 (3.5 high; 4)      y560..593 / y605 (T11 B14; 2)       1.5 high    exact
+ sideways   y316..375 (60)    y326..359 / y371 (3.0 high; 4)      y328..361 / y373 (T12 B14; 2)       1.0 high    exact
+
+ - The word moved straight down: computer 1 row, iPad 2, upright 2, sideways 2. Left to right nothing moved (the ink's
+   columns are the same in both heads; iPad x884..1242). The plate's face is pixel for pixel the same in both heads.
+ - iPad: the rule's line is the middle (a tail there keeps 2 clear rows); the word stands 1.0 above it, tail 3 clear.
+   E1 (3.0 high, your ruling of 2:56 PM) is CURED by my figure: within 1.
+ - Computer, upright, sideways: capitals in the middle would leave the tail 1, 0 and 1 clear rows, so the rule's line is
+   the highest that leaves exactly 2: the word stands ON it in all three. E2 and R6 are CLOSED by my figure: exact.
+ - The third helper STATED iPad 1.5, upright 2.0, sideways 1.0, the computer's tail 2 clear. Mine: 1.0, 1.5, 1.0, 2 clear.
+   We differ by half a pixel on two; both readings are inside the mark.
+ - Upright: the row y608 under the face is 5.6 lighter than the face and is not counted (D1); the gold line begins y609.
+
+ S1. NEW WITH THE CURE, FOR YOUR RULING: the letters' own shadow under the tails p and g now lies ON the lower gold line.
+     The tail's ink keeps its clear rows (above); the shadow is what reaches the line.
+     Columns of the gold line, under the word, darker than 60% of the line's own light (and the darkest pixel there):
+       window     line row (its light)   BEFORE              AFTER
+       computer   y267 (167)             0 cols (least 111)  20 cols (least 43)       y268 untouched in both
+       iPad       y412 (165)             30 cols (least 68)  39 cols (least 15)
+                  y413 (186)             0 cols (least 134)  35 cols (least 31)
+                  y414 (173)             0 cols (least 156)  28 cols (least 72)
+       upright    y609 (137)             0 cols (least 99)   32 cols (least 21)
+                  y610 (183)             0 cols (least 167)  25 cols (least 74)
+       sideways   y377 (172)             0 cols (least 130)  32 cols (least 24)
+                  y378 (181)             0 cols (least 166)  25 cols (least 73)
+     LOOKED at true size: a small dark nick in the gold line under the p and under the g on the iPad and both phones;
+     on the computer I do not see it without enlarging. Pictures A and B (true size above, x4 beneath).
+     Your rule of 4:09 AM says "a tail may not touch a rim"; it speaks of the tail, and no ruling I hold speaks of a
+     shadow. I name it and call it nothing.
+
+ The other nine stills of boss_bar, all four windows: seven are pixel-exact as BEFORE (dread, giant, level_clear,
+ lord_guarded, lord_phase, got_away, twin). bar_runner_running and bar_runner_paused differ in the bar's fill alone
+ (computer y223..232, iPad y347..379, upright y547..579, sideways y311..343); no word stands there. LOOKED: the fill's
+ paint; not judged.
+
+2. THE STAGE CARD AS THE LEVEL UP CARD
+
+ 2a. DRIVEN STILLS (level_up, its eight moments, computer and iPad): NO still shows the stage card (the sheet over a card
+     with the stage word, the stage's name and its one line).
+     Computer: all eight stills pixel-exact as BEFORE. iPad: three exact; five differ in 1,000 pixels, one place only
+     (x426..501, y748..776: the word in the pale pill "Steel", row 2c).
+
+ 2b. THE CARD THAT TELLS OF THE MOUNT'S STAGE, as the hand shows it: SAW, driven and played. It is the Level Up card of
+     the earlier layout with a tag "Mutation" (a horseshoe before the word) and a line "Your mount gains {stage}." (a
+     horseshoe before it). Driven: hand_standard, card 1 "Greatsword", "Your mount gains War Barding."
+     COMPUTER (pixel-exact as BEFORE)
+       tag, left to right : ink x476..618 on the face x467..626: gaps 9 / 8: within 0.5.
+       tag, up and down   : capitals y417..433 between the gold lines y414..441: T3 B8, 2.5 high against the middle.
+                            The tag beside it, "Weapon", stands on the same line and its tail p ends y439: 2 clear rows
+                            exactly. So the tags stand on the line of the rule: against that line exact. One plate, one line.
+       the mount's line   : ink x276..688 on the card's face x269..696: gaps 7 / 8: within 0.5. (It fills the card to
+                            7 pixels of the frame on each side.)
+     iPAD (the tags and the line pixel-exact as BEFORE)
+       tag, left to right : ink x357..534 on the face x345..546 (at the plate's middle rows): gaps 12 / 12: within 1.
+       tag, up and down   : capitals y612..633 between the gold lines y608..644: T4 B11, 3.5 high against the middle.
+                            "Weapon" beside it: tail p ends y641, 3 clear rows. The line of the rule (tail exactly 2) is
+                            one row lower: 1.0 high against that line. LISTED.
+       the mount's line   : ink x108..616 on the card's face x68..660: gaps 40 / 44: 2.0 left. At the mark, not over. LISTED.
+     Pictures E and F.
+
+ 2c. iPAD, the pale pill "Steel" on that card (the row of G1, yours of 3:14 PM, "iPad: 4 low"): the word stands 4 rows
+     higher than BEFORE (its ink y754..776 before, y750..772 now); the pill is pixel for pixel the same. LOOKED (picture G):
+     it now stands at the height of "Holy" on the card beside it. I took no figure against the pill's face in this mail:
+     the pill's face on parchment needs a slower reading than I gave it. UNKNOWN by figure; the third helper's row 382.
+
+ 2d. PLAYED PAGE of e962ba75, upright phone, real touch, 786 x 1704 (two thirds of true size, as in table 24; pictures
+     are the browser's own record). One short ride, two hands.
+     SAW: the first hand (clock 0:09) held two cards with the tag "Mutation" ("Your mount gains Halo.", "Your mount gains
+     Blight Veins."), the second hand one ("Your mount gains Frost Breath."). Picture D.
+     NOT SEEN: the stage card, nor any sheet over a card. I put a finger down on the first card 0.9 s after the tools stood
+     in the page's own list of controls and kept it down 2 seconds, in both hands:
+       hand 1: finger down at 25.02 s. Six pictures over 1.6 s show the hand unchanged, no sheet. At 26.91 s, the finger
+               still down, the pick began (that card's frame pulsing, the others dimmed and falling). Finger lifted at
+               27.7 s, 0.8 s after the pick's first picture.
+       hand 2: finger down at 39.98 s. Five pictures over 1.3 s unchanged, no sheet. At 41.60 s, the finger still down,
+               the pick began. Finger lifted at 42.3 s.
+     So on this head a finger resting on a card CHOOSES it and opens nothing. Picture C.
+     The rule as src/ui/binders/hand-detail.ts quotes it (kit/addenda/037, rule 4): "the sheet over the card, wherever a
+     finger rests on a card for level_up_long_press_s, on every shape. A long press never chooses, and lifting the
+     finger closes the sheet".
+     READ in the source of this head, not looked (STATED): the drawing `handDetail` stands in
+     src/ui/binders/hand-detail.ts and no file of src calls it (src/ui/binders/level_up.ts does not import it);
+     `level_up_long_press_s` (0.40 s in src/data/settings.json) is read by no file of src/app. So no hand of this head,
+     driven or played, can show the stage card. Whether T54 was to land the call and the finger I do not know: yours.
+     NOT TRIED: a tool held under the finger (the caption over a tool); the computer's pointer.
+     LOOKED in passing, same ride: the words LEVEL UP stand left of the middle with no pill beside them, as P1 of
+     table 24; one stall Pause came by itself (the software card's).
+
+UNKNOWN STILL: the Treasure show on a played page (no chest reached, table 24); a tailed boss name on a ride's bar.
+
+DISK: before the fetch I removed 684 stills (2,172 MB) of my T53 walks that no open row needs, my pick: t53b_text and
+t53b_text2 all but chest_war_chest and hud_wave; t53b_c3 and t53b_c2 all but outfitter, store, resume_panel and
+codex_bestiary (the screens of M1 to M3 and L1 to L3, which wait for your ruling); t53b_c1 all but evolution, fusion and
+mount_won (F1). List: /home/user/look/drop_before_t54.lst. Free 4,777 MB at the fetch (over 4 GB), 4,405 MB at 6:05 PM.
+
+PICTURES
+ A  Escaping, iPad and computer, before above after at true size; the tails over the gold line at x4
+ B  the same, upright and sideways phone
+ C  played upright hand 1: five pictures, the finger down on the first card throughout (half of the played size)
+ D  played upright hand 1: the card with the tag Mutation, at the played size
+ E  driven computer: the card with the tag Mutation, true size
+ F  driven iPad: the same, true size
+ G  iPad pale pill "Steel" before, after, and "Holy" beside it, x4

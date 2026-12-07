@@ -1734,7 +1734,7 @@ function foxTrailProof(): { differ: number; x0: number; y0: number; x1: number; 
  * across. The aisle's place and breadth and the row's depth are the page's own, in shares of the ring's
  * radius, no number of the game. Gives the two bands' box in px of the canvas.
  */
-function loadMuster(row: string, share: number): Record<string, number | string> {
+function loadMuster(row: string, share: number, guards = false): Record<string, number | string> {
   load('demo', row, 0);
   const state = need();
   const ring = state.boss?.ring;
@@ -1760,11 +1760,21 @@ function loadMuster(row: string, share: number): Record<string, number | string>
     const back = live ? from : -ring.r;
     const rowShape = { kind: 'capsule' as const, x0: ring.x + along, y0: ring.y + side * (edge + r), x1: ring.x + along, y1: ring.y + side * far, r };
     const lane = { kind: 'capsule' as const, x0: ring.x - ring.r, y0: ring.y + side * (edge + ring.r), x1: ring.x + ring.r, y1: ring.y + side * (edge + ring.r), r: ring.r };
+    // THE GUARDS (`guards`; Hazard.figures; row-figures.ts): three a side, side by side from the aisle's edge to
+    // the wall, on the row's middle line; in the tell at the start wall's side, where the row forms. The
+    // bodies are land 1's three guards (src/sim/boss/warlord.ts, GUARDS: the land's Swarmer, Pack Flanker and
+    // Heavy Shieldbearer), one of each a side: the page's own laying, not the role's.
+    const stand = live ? along : -ring.r + deep;
+    const reach = Math.sqrt(Math.max(0, ring.r * ring.r - stand * stand));
+    const figures = guards
+      ? MUSTER_GUARDS.map((body, k) => ({ body, x: ring.x + stand, y: ring.y + side * (edge + ((k + 1 / 2) / MUSTER_GUARDS.length) * Math.max(0, reach - edge)) }))
+      : undefined;
     addHazard(state, {
       ownerId: state.boss!.enemyId, owner: 'boss', attack: musterAttack(), class: 'Hit', phase: live ? 'live' : 'tell',
       shape: live ? rowShape : lane, liveAt: live ? tick - span : tick + span, endAt: tick + span * 2, once: false, own: {},
       tellAt: live ? tick - span * 3 : tick - span,
       mark: { kind: 'stampede', shape: { kind: 'box', x: ring.x + (back + ring.r) / 2, y: ring.y + across, hx: (ring.r - back) / 2, hy: 0, w: wide / 2 }, from: live ? tick - span * 3 : tick - span },
+      ...(figures ? { figures } : {}),
     });
     box.x0 = Math.min(box.x0, rowShape.x0 - r); box.x1 = Math.max(box.x1, rowShape.x0 + r);
     box.y0 = Math.min(box.y0, rowShape.y0, rowShape.y1); box.y1 = Math.max(box.y1, rowShape.y0, rowShape.y1);
@@ -1775,6 +1785,49 @@ function loadMuster(row: string, share: number): Record<string, number | string>
   const sx = (v: number): number => width / 2 + (v - state.view.x) * px;
   const sy = (v: number): number => height / 2 + (v - state.view.y) * px;
   return { phase: live ? 'live' : 'tell', share, x0: sx(box.x0), x1: sx(box.x1), y0: sy(box.y0 - r), y1: sy(box.y1 + r), halfPx: r * px, pxPerL: px, ringX: sx(ring.x), ringY: sy(ring.y), ringPx: ring.r * px, tick: state.clock.tick };
+}
+
+/** The bodies of the guards the page lays on a Muster Line (loadMuster): land 1's three, by their ids of the catalogue. */
+const MUSTER_GUARDS = ['enemy_la1_boar_raider', 'enemy_la1_gargoyle_hound', 'enemy_la1_ogre_knight'] as const;
+
+/**
+ * THE PROOF THAT THE GUARDS ARE IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never
+ * from the state): the picture in hand at alpha 0 is read from the graphics card twice, as the state stands
+ * and with every hazard's figures held aside for that one picture (put back before it answers); the pixels
+ * that differ are counted, with the box they lie in. No figure in the state: the count is -1.
+ */
+function guardsProof(): { differ: number; x0: number; y0: number; x1: number; y1: number; figures: number } {
+  const state = need();
+  const rows = state.hazards.filter((h) => h.figures !== undefined && h.figures.length > 0);
+  const count = rows.reduce((n, h) => n + h.figures!.length, 0);
+  if (rows.length === 0) return { differ: -1, x0: 0, y0: 0, x1: 0, y1: 0, figures: 0 };
+  const read = (): Uint8Array => {
+    sceneDev.show(0, 'none');
+    const px = new Uint8Array(width * height * 4);
+    stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const withGuards = read();
+  const kept = rows.map((h) => h.figures);
+  for (const h of rows) delete h.figures;
+  const without = read();
+  rows.forEach((h, k) => { h.figures = kept[k]!; });
+  const out = { differ: 0, x0: width, y0: height, x1: -1, y1: -1, figures: count };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (withGuards[i] === without[i] && withGuards[i + 1] === without[i + 1] && withGuards[i + 2] === without[i + 2]) continue;
+      // The graphics card counts the rows from the bottom.
+      const top = height - 1 - y;
+      out.differ++;
+      if (x < out.x0) out.x0 = x;
+      if (x > out.x1) out.x1 = x;
+      if (top < out.y0) out.y0 = top;
+      if (top > out.y1) out.y1 = top;
+    }
+  }
+  sceneDev.show(0, 'none');
+  return out;
 }
 
 /**
@@ -2262,6 +2315,7 @@ const sceneDev = {
   loadLane,
   loadMuster,
   musterProof,
+  guardsProof,
   loadNeutral,
   loadPoint,
   loadClip,
