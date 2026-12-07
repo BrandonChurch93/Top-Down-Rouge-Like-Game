@@ -115,3 +115,35 @@ describe('(B) WorldItem.shape: a flown circle carries the way of its last move',
     expect(ring.look).toBe(LOOK);
   });
 });
+
+// (C) T55 (the lead's loan of Dec 6, 2026, 6:01 PM MT: "on a flown circle the word arc is that way in L,
+// 0 = not told or nought; red first by you in src/contracts/world.ts, the scene builder the writer; one
+// sentence, no key"; the effects' painter's pick and the scene builder's, 5:46 PM MT): the rules' word
+// WeaponShape.sinceTurn handed on, so that the trace behind a stone does not lie on the new way past a corner.
+describe('(C) WorldItem.shape: a flown circle says how far it has flown since its way last turned', () => {
+  it('the word it leans on is the rules\' own: a shape of a weapon says `sinceTurn`, a number (held by tsc)', () => {
+    const optional: undefined extends WeaponShape['sinceTurn'] ? true : false = true;
+    const length: [NonNullable<WeaponShape['sinceTurn']>] extends [number] ? true : false = true;
+    expect([optional, length]).toEqual([true, true]);
+  });
+
+  it('the contract says so over `shape`: on a flown circle `arc` is that way in L, to its place on this tick, the rules\' WeaponShape.sinceTurn', () => {
+    const words = clauseFrom(sentenceOver('shape?: string | undefined;'), /on a flown circle arc/);
+    expect(words).toMatch(/arc how far it has flown since its way last turned, in L/);
+    expect(words).toMatch(/to its place on this tick/);
+    expect(words).toMatch(/WeaponShape\.sinceTurn/);
+  });
+
+  it('0 says not told or nought, the trace is then drawn as before the word, and a circle of no flight carries 0', () => {
+    const words = clauseFrom(sentenceOver('shape?: string | undefined;'), /on a flown circle arc/);
+    expect(words).toMatch(/arc 0: not told or nought/);
+    expect(words).toMatch(/the trace is then drawn as before the word/);
+    expect(words).toMatch(/as on a circle of no flight/);
+  });
+
+  it('the sentence stands after the clause of the last move, which is not moved', () => {
+    const words = sentenceOver('shape?: string | undefined;');
+    expect(words.indexOf('A circle of no flight carries 0 in both, as before the words')).toBeGreaterThan(-1);
+    expect(words.search(/on a flown circle arc/)).toBeGreaterThan(words.indexOf('A circle of no flight carries 0 in both, as before the words'));
+  });
+});

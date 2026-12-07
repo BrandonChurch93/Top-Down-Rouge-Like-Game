@@ -847,6 +847,44 @@ function rideToHit(seconds: number, part: string, form: 'regular' | 'elite', alo
   return null;
 }
 /**
+ * Ride on, a tick at a time, until THE RULES LAND A HIT on a living body of `part` in `form` THE ICE HOLDS (Enemy.shown
+ * holds `frozen` and Enemy.stunUntil is past the tick: rideToFrozen's word of a held body) well inside the view and
+ * clear of the knight (rideToFrozen's framing). The picture of that tick is shown and what the scene handed the body's
+ * painter is read: `flash`, whether its item came WITH THE FLASH (FLAG.flash). The ride stops at the first such hit
+ * handed with the flash; where `tries` such hits came without it, at the last of them (`flash` false), and `said`
+ * names each hit tried. At most `seconds` more of the rules' clock. The page sets no flag: the hit and the hold are
+ * the rules', the flash the scene's. (rideToHit asks the same of a body the ice does not hold.)
+ */
+function rideToHeldHit(seconds: number, part: string, form: 'regular' | 'elite', tries: number): { tick: number; clockS: number; id: number; look: string; form: string; part: string; px: number; py: number; pxPerL: number; until: number; weapon: string; key: string; flash: boolean; tried: number; said: { tick: number; id: number; flash: boolean; weapon: string }[] } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  const b = bodyOf(part);
+  const said: { tick: number; id: number; flash: boolean; weapon: string }[] = [];
+  let last: { tick: number; clockS: number; id: number; look: string; form: string; part: string; px: number; py: number; pxPerL: number; until: number; weapon: string; key: string; flash: boolean } | null = null;
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
+    const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
+    for (const ev of report.events) {
+      if (ev.type !== 'enemyHit' || ev.guarded === true) continue;
+      const e = st.enemies.find((x) => x.id === ev.id);
+      if (!e || e.hp <= 0 || e.body !== b.id || e.form !== form || !(e.stunUntil > now) || e.shown?.includes('frozen') !== true) continue;
+      if (!inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
+      show(0);
+      const h = handed.find((it) => it.id === e.id);
+      if (!h) continue;
+      const weapon = String(ev.weapon ?? '');
+      said.push({ tick: now, id: e.id, flash: h.flash === true, weapon });
+      last = { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k, until: e.stunUntil, weapon, key: h.key, flash: h.flash === true };
+      if (last.flash || said.length >= tries) return { ...last, tried: said.length, said };
+    }
+  }
+  return last === null ? null : { ...last, tried: said.length, said };
+}
+/**
  * Ride on, a tick at a time, until a painted body stands well inside the view and clear of the knight
  * (rideToFrozen's framing) as the proof asks: `elite`, an elite (who wears a health mark); `danger`, a body
  * whose place lies in a mark of danger on the ground that still warns (a hazard of the rules in its tell,
@@ -1325,7 +1363,7 @@ function partsSaid(): Record<string, PartsNote> { return partsNote; }
  * His id and the tick, or `found: null` with where the ride stopped and how many of that look and form the level
  * then holds (none: the level has not sent him yet).
  */
-function rideToSeen(seconds: number, look: string, form: string): { found: { tick: number; id: number } | null; tick: number; end: string | null; held: number } {
+function rideToSeen(seconds: number, look: string, form: string): { found: { tick: number; id: number } | null; tick: number; waveS: number; end: string | null; held: number } {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
@@ -1336,10 +1374,22 @@ function rideToSeen(seconds: number, look: string, form: string): { found: { tic
     follow(sim.state);
     const st = sim.state, v = st.view;
     const e = st.enemies.find((x) => his(x) && Math.abs(x.pos.x - v.x) < (INSIDE * v.w) / 2 && Math.abs(x.pos.y - v.y) < (INSIDE * v.h) / 2);
-    if (e) return { found: { tick: st.clock.tick, id: e.id }, tick: st.clock.tick, end: null, held: st.enemies.filter(his).length };
+    if (e) return { found: { tick: st.clock.tick, id: e.id }, tick: st.clock.tick, waveS: st.clock.wave / hz, end: null, held: st.enemies.filter(his).length };
   }
   const st = sim.state;
-  return { found: null, tick: st.clock.tick, end: st.run.end === null ? null : String((st.run.end as { kind?: unknown }).kind ?? 'ended'), held: st.enemies.filter(his).length };
+  return { found: null, tick: st.clock.tick, waveS: st.clock.wave / hz, end: st.run.end === null ? null : String((st.run.end as { kind?: unknown }).kind ?? 'ended'), held: st.enemies.filter(his).length };
+}
+/** How many living bodies of a look the run holds at the tick it stands at, by their form (tougher-level.mjs: a seed that showed no regular of him says what it held). */
+function formsOf(look: string): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const e of need().state.enemies) if (e.body === look && !e.gone && e.hp > 0) out[e.form] = (out[e.form] ?? 0) + 1;
+  return out;
+}
+/** What the rules say a body does at the tick the run stands at (Enemy.act: its card, its state and that state's ticks); null where it plays no card or is gone. */
+function actOf(id: number): { tick: number; look: string; form: string; card: string; state: string; since: number; until: number } | null {
+  const st = need().state, e = st.enemies.find((x) => x.id === id);
+  if (!e || !e.act) return null;
+  return { tick: st.clock.tick, look: e.body, form: e.form, card: e.act.card, state: e.act.state, since: e.act.since, until: e.act.until };
 }
 /**
  * The word of the player's Flashing, handed to the page's scene as the app hands it (src/contracts/level-scene.ts,
@@ -2196,7 +2246,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToSeen, fullestThrough, crowdNow,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToSeen, actOf, fullestThrough, crowdNow,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
