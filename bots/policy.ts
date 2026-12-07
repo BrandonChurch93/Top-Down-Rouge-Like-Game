@@ -13,7 +13,7 @@
 import { Stream } from '../src/core/rng';
 import { STEER_GRID, solidCircle, solidGap, solidsOf } from '../src/sim/contract/index';
 import { thingOf, wholeOf } from '../src/sim/contract/index';
-import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, HazardShape, InputBody, SimData, Solid, State, Vec } from '../src/sim/contract/index';
+import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, HazardShape, InputBody, SimData, Solid, State, Vec, WeaponShape } from '../src/sim/contract/index';
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
 import { atan2, cos, hypot, sin } from '../src/core/math';
@@ -159,6 +159,8 @@ export interface Mind {
   laneDread: boolean;
   /** Whether the bodies he fights are counted inside a side cut that stands, for every heading alike (MindOptions.keptArc); false: ahead of each heading on every step, the rider of every stored ride. */
   keptArc: boolean;
+  /** Whether he aims for the step a cut's wind-up begins and counts the kept arc on the other steps an arc stands (MindOptions.aimArc); false: as keptArc says. */
+  aimArc: boolean;
   /** Whether the body of the fight's boss stops him in his own sums of where a heading takes him (MindOptions.bossBody); false: he reckons through it, the rider of every stored ride. */
   bossBody: boolean;
 }
@@ -207,6 +209,18 @@ export interface MindOptions {
    */
   keptArc?: boolean;
   /**
+   * A named switch, off when absent (the lead's ruling of Dec 7, 2026, 5:20 AM MT, the new wording of (1), "a
+   * switch of its own or in place of the first, your pick": "the rule reads the facing on the step a cuts
+   * wind-up begins, so he AIMS FOR THAT STEP. On the steps from K before the next wind-up of his first weapon
+   * can begin, to that step, he counts the bodies ahead of the heading he chooses, whether an arc stands or
+   * not. On every other step on which an arc stands he counts the bodies inside the kept arc for every heading
+   * alike. With no arc standing, as today. K is your pick by how long he needs to turn a quarter"). A switch of
+   * its own: on, it is the whole of that wording, whatever keptArc says; off, keptArc alone says what he
+   * counts. It is his mind's alone: nothing of the rules moves. No command of bots/ turns it on (`aimsNow`
+   * holds the two picks of it).
+   */
+  aimArc?: boolean;
+  /**
    * A named switch, off when absent (the same ruling: "(2) THE BOSS BODY: where a heading takes him is where a
    * boss body leaves him, as bots/solids.ts does for the field solids"). Off, the place a heading takes him to
    * is reckoned through the boss's body, which the rules hold him at the rim of: a way out of a mark that leads
@@ -246,6 +260,7 @@ export function makeMind(options: MindOptions): Mind {
     laneClock: options.laneClock ?? false,
     laneDread: options.laneDread ?? false,
     keptArc: options.keptArc ?? false,
+    aimArc: options.aimArc ?? false,
     bossBody: options.bossBody ?? false,
   };
 }
@@ -815,15 +830,48 @@ export function facedOn(state: State, sx: number, sy: number): Vec {
  * not a round shape, no other slot's.
  */
 export function keptArcs(state: State): AnyShape[] {
+  return keptCuts(state).map((w) => w.shape);
+}
+
+/** The shapes of keptArcs as the weapons wrote them: each with its phase and the last tick it stands. */
+function keptCuts(state: State): WeaponShape[] {
   const first = state.build.weapons[0];
   if (!first) return [];
-  const arcs: AnyShape[] = [];
+  const cuts: WeaponShape[] = [];
   for (const w of state.shapes) {
     if (w.slot !== 0 || w.weapon !== first.item || w.show || w.flight) continue;
     if (w.phase !== 'tell' && w.phase !== 'live') continue;
-    if (w.shape.kind === 'sector') arcs.push(w.shape);
+    if (w.shape.kind === 'sector') cuts.push(w);
   }
-  return arcs;
+  return cuts;
+}
+
+/**
+ * Whether, with arcs of his first weapon standing (`cuts`, of keptCuts, not empty), the heading he chooses now
+ * can be the one he holds on the step the next wind-up begins: the steps on which he aims (MindOptions.aimArc).
+ * PICK (the lead's ruling of Dec 7, 2026, 5:20 AM MT, "K is your pick by how long he needs to turn a quarter";
+ * game-plan/BALANCE-feel.md l.263, `rider_turn_instant`, turns him at once): K is the steps from one thought
+ * of his to the next (thoughtSteps). A turn costs him no step, so all he needs is to choose: of any K steps
+ * running he thinks on exactly one, and the heading of that thought is the one he holds on the step after the
+ * K. A larger K would have him aim on a thought whose heading he leaves before the facing is read. To undo:
+ * another count of steps for `k`.
+ * PICK (the same ruling, "the next wind-up of his first weapon can begin"; the state shows no shape before its
+ * wind-up and says of none which cut follows; game-plan/BALANCE-weapons.md l.124 gives the cuts their times):
+ * read from the arcs that stand and from nothing the weapon keeps to itself. No tell standing and the last of
+ * the live arcs on one of its last K steps (its last tick less than K ticks on): the step after it is the
+ * first on which a wind-up can begin, and the heading he chooses now is the one he holds on it. A tell that
+ * stands is a wind-up begun, its facing read: the next can begin only after its cut, so he aims at nothing
+ * while it stands. After the last cut of an attack the next wind-up may begin later than this reads; from
+ * that step on no arc stands and he counts the bodies ahead as today. To undo: `false`.
+ */
+function aimsNow(state: State, mind: Mind, cuts: readonly WeaponShape[]): boolean {
+  const k = thoughtSteps(mind);
+  let last = state.clock.tick;
+  for (const w of cuts) {
+    if (w.phase === 'tell') return false;
+    if (w.until > last) last = w.until;
+  }
+  return last - state.clock.tick < k;
 }
 
 /**
@@ -939,7 +987,14 @@ export function steerOf(state: State, mind: Mind): Vec {
   // whose cut turns with him on every step this counts a pack he could still turn at as out of his cut. A
   // body is inside an arc where the arc reaches its rim, at the place he looks ahead to (Seen.foes).
   // To undo: `kept` always empty.
-  const kept = mind.keptArc && strike > 0 ? keptArcs(state) : [];
+  // THE AIMED ARC (the switch Mind.aimArc, off in every stored, judged and table ride; the lead's ruling of
+  // Dec 7, 2026, 5:20 AM MT, the new wording of the kept arc): the facing is read on the step a cut's wind-up
+  // begins, so on the steps his choice can be the one held on that step (aimsNow) he counts the bodies ahead
+  // of the heading, whether an arc stands or not; on every other step an arc stands, the kept arc as above.
+  // To undo: drop `aims`.
+  const cuts = (mind.keptArc || mind.aimArc) && strike > 0 ? keptCuts(state) : [];
+  const aims = mind.aimArc && cuts.length > 0 && aimsNow(state, mind, cuts);
+  const kept = aims ? [] : cuts.map((w) => w.shape);
   let inKept = 0;
   for (const f of kept.length > 0 ? seen.foes : []) {
     if (kept.some((arc) => shapeDistance(arc, f.x, f.y) < f.r)) inKept += OWN.fightPull * (f.elite ? OWN.eliteWeight : 1);
@@ -997,6 +1052,11 @@ export function steerOf(state: State, mind: Mind): Vec {
 // ---------------------------------------------------------------------------------------------------
 // One call of step(): what the rider's device sends
 
+/** The steps from one thought of his to the next: he chooses a heading OWN.thinksPerS times a second and holds it between. */
+export function thoughtSteps(mind: Mind): number {
+  return Math.max(1, Math.round(mind.senses.hz / OWN.thinksPerS));
+}
+
 /** The inputs the rider gives before one call of step(). He never opens Pause; a Pause he finds, he leaves. */
 export function decide(state: State, mind: Mind): InputBody[] {
   const run = state.run;
@@ -1014,7 +1074,7 @@ export function decide(state: State, mind: Mind): InputBody[] {
     return [{ type: 'prompt', prompt: 'revive', rise: true }];
   }
   // He chooses a heading some times a second and holds it between.
-  if (state.clock.tick % Math.max(1, Math.round(mind.senses.hz / OWN.thinksPerS)) !== 0) return [];
+  if (state.clock.tick % thoughtSteps(mind) !== 0) return [];
   const steer = steerOf(state, mind);
   if (steer.x === mind.steer.x && steer.y === mind.steer.y) return [];
   mind.steer = steer;
