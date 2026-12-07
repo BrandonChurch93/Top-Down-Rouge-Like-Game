@@ -2,7 +2,7 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
-## Dec 6, 2026, 5:45 PM MT: 9b23475d TAKEN FOR THE ROUND AFTER T54; the stand-in's row is a YES after T54 lands
+## Dec 6, 2026, 5:44 PM MT: 9b23475d TAKEN FOR THE ROUND AFTER T54; the stand-in's row is a YES after T54 lands
 
 - THE LEAD'S WORDS (5:44 PM, STATED): 9b23475d received at 5:42 PM, after the cut of T54 (made 5:33 PM, on trial since 5:35 PM with my 543bcd60, d3de8f3e and 79346309): TAKEN FOR THE ROUND AFTER T54. Both picks stand. He names the joined head of T54 when it is pushed; then I merge the landed main when he names it and measure again.
 - THE NEXT ROW, a YES, not begun: cardTold and chests/after.ts leave their stand-in (copyOf, collecting) for the weapons' pure forms, after T54 lands, red first, with one line to the apps builder before his test is touched.
