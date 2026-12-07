@@ -2,6 +2,31 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 8:52 PM MT: MU rev 2, ONE SHA FOR T55 (the lead's order of 8:42 PM): d2c9fdb174c76b533f4c1b88fa1c22ef6498ad4e, the mutation pictures over main 6315bbcc with the lead's 18 rows; rights and marks green
+
+What it is: d2c9fdb1 = MU rev 1 (e4bfeb86) + main 6315bbcc (by f1228401, merge 5d756213) + the lead's rows 77e532e6d17f0fcf1cc0b670abc00e87177d07ba (merge 2879010c, no conflict; ASSETS.md alone) + one commit of mine. The closer props (4d93822a) are NOT in it, by the lead's word. src/data is not moved: data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0, 99 files. This report commit sits over it and changes this file alone.
+
+New in the one commit over rev 1 (all in my four paths):
+
+- `assets-src/mutations/recipe.json` gains `stand_in`: on whom each stage is shown (read from the index's note of each piece: "the knight and Destrier", 18 of 18; the script stops by name if a note no longer says so), the data's count of mounts (9), the register's file, kind and state.
+- `tests/data/mutation-pictures.test.ts`, one test more (15): each stage's part of kind `mutation_stage` in `parts/PARTS.json` is `stand-in`. RED FIRST at 8:45:16 PM MT against the recipe as it stood ("Cannot read properties of undefined (reading 'shown_on')").
+- The proof sheet made again with one line more (2086 by 2304 px, 1,886,428 B): the dark brown boxes are the sheet's own ground. MEASURED on the 18 files of the stall: the four corners of each are clear and at least 68 in 100 of its pixels are wholly clear; no file holds a ground. No picture moved (the 36 WebP are byte for byte those of rev 1; pack.json moved by the recipe's sum alone).
+- `assets-src/mutations/RECIPE.md`: the register, the lead's look, the sheet's ground.
+
+WHERE THE STAND-IN STANDS (asked by the lead): (1) the register, `parts/PARTS.json`: the 18 parts of kind `mutation_stage` (the ids of the 18 stages), each `"state":"stand-in"`, `"file":null`; MEASURED 18 of 18, `node pipeline/parts.mjs --check` PASS; I moved no state and my test holds the 18. (2) `assets-src/mutations/recipe.json`, `stand_in` and each stage's `shown_on`. (3) `assets-src/mutations/RECIPE.md`, "What the plan wants where another mount is picked" and "A stand-in in the register". (4) The proof sheet's third line.
+
+MEASURED on d2c9fdb1's own tree, alone, 8:46:17 to 8:52:03 PM (the tree was staged whole before the run and committed after it with no change):
+
+- `npm run data:check` exit 0; `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 85 files, 406 passed, 0 failed, 0 skipped.
+- `npx vitest run tests/doorways tests/world/sheets tests/tools/marks.test.ts tests/tools/parts-rule.test.ts`: 41 files, 411 passed, 0 failed, 3 expected fail. `tests/doorways/rights.test.ts` (M12.13 in it): 5 of 5.
+- `npm run marks` (`node tools/marks.mjs`): PASS, 0 faults; 1,042 pictures read, 1,032 named by a row of ASSETS.md.
+- The picture ledger `--check`: PASS, peak 284.0 MB of 300 MB on LA1.10 (129.4 MB); the played row 241.7 MB of 290 (ipad 112.3 MB at chest/chest_open, the played check's own file, not measured again with these pictures). With the closer props joined the forecast is 285.3 MB (MEASURED on a trial line at 8:33:47 PM, the block below).
+- `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files. The 18 lines of ASSETS-ROWS.md stand whole in ASSETS.md at l.1006 to l.1023 (MEASURED line by line).
+- The whole `npm test`: NOT RUN (the readers' on the cut, by the lead's word).
+
+PICKS: 3 as in rev 1, in assets-src/mutations/RECIPE.md; the cue at the computer's size stands as a working pick by the lead's word. NOT DONE: a stage on another mount's art; the binders (rows of the round after T55, not mine).
+
 ## Dec 6, 2026, 8:34 PM MT: THE PEAK OF THE MUTATION PICTURES AND THE CLOSER PROPS TOGETHER (the lead's order of 8:33 PM): 285.3 MB of 300, PASS
 
 A trial line of my own, not committed and not pushed: be019363 (this branch's head, the mutation pictures over main 6315bbcc) merged with the sheets builder's 4d93822a8b3c8896ceac3b980549c462d1301b43 (fetched by its full sha; 4,177 MB free before, 4,165 MB after). One conflict, pipeline/PICTURE-MEMORY.tsv, written anew by `node src/app/doorways/picture-memory.mjs`. The merge was then given up (`git merge --abort`); this branch is as it was.
