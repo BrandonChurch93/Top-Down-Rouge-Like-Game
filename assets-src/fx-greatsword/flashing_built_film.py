@@ -15,6 +15,9 @@ player's word; computer and upright phone, each at true speed and then at a quar
     beside them, for the disk: python3 assets-src/fx-greatsword/flashing_built_film_compact.py (each picture cut to the film's
     own cut about him, lossless; it waits on /tmp/gs/fbf/queue.done)
   DK_MAIN=<the main the tree holds> python3 -u assets-src/fx-greatsword/flashing_built_film.py
+  THE SECOND FILM, iPad and sideways phone (the lead's word of Dec 6, 10:28 PM MT), on a trial's head with its own committed pack
+  (--packed public/assets): DK_WINDOWS=ipad,phoneSideways DK_HEAD_WORD="T55 trial" DK_MAIN=<the head> python3 -u ...; its measures
+  to proof/flashing-built-film-measures-ipad-phoneSideways.json
     the film to out/work/mail (committed nowhere) and proof/flashing-built-film-measures.json
 
 PROVES before it writes, on the drawn pictures, and dies otherwise: the six of a window are one ride (picture for picture the
@@ -47,9 +50,16 @@ MAIN = os.environ.get('DK_MAIN', '')
 CAP_B = 3_000_000
 LINE = FB.S.LINE
 LOOK = 'greatsword'
-WINDOWS = [('wide', 'COMPUTER, the window 1920x1080'), ('phoneUpright', 'UPRIGHT PHONE, the window 1179x2556')]
+ALL_WINDOWS = {'wide': ('COMPUTER, the window 1920x1080', 'computer'), 'phoneUpright': ('UPRIGHT PHONE, the window 1179x2556', 'upright phone'),
+               'ipad': ('IPAD, the window 2048x1536', 'iPad'), 'phoneSideways': ('SIDEWAYS PHONE, the window 2556x1179', 'sideways phone')}
+# DK_WINDOWS: the two windows of this film, in their order (the first film: wide,phoneUpright; the second: ipad,phoneSideways)
+ASKED = os.environ.get('DK_WINDOWS', 'wide,phoneUpright').split(',')
+WINDOWS = [(w, ALL_WINDOWS[w][0]) for w in ASKED]
+# DK_HEAD_WORD: what the head the tree holds is called in the film's name and bar (main, or a trial's name)
+HEAD_WORD = os.environ.get('DK_HEAD_WORD', 'main')
 # the film's own cut of each window's picture (left, top, right, bottom), made by the compactor for the disk: about him, at 100 percent
-CUT = {'wide': (640, 215, 1280, 935), 'phoneUpright': (263, 1530, 903, 2250)}
+# (the iPad's and the sideways phone's: about his ground point as the page's facts gave it on a first short run, 1018, 953 and 1272, 636)
+CUT = {'wide': (640, 215, 1280, 935), 'phoneUpright': (263, 1530, 903, 2250), 'ipad': (698, 534, 1338, 1254), 'phoneSideways': (952, 216, 1592, 936)}
 CW, CH, BAR = 640, 720, 80
 WAYS = (('on', 'today', 'bareon', 'none', 'ON'), ('red', 'today-flashing-reduced', 'barered', 'none-flashing-reduced', 'REDUCED'),
         ('off', 'today-flashing-off', 'bareoff', 'none-flashing-off', 'OFF'))
@@ -177,7 +187,7 @@ def window_case(window):
 def main():
     if not MAIN:
         die('say the main the tree holds as DK_MAIN')
-    measures = {'main': MAIN, 'cut': CUT, 'windows': {}}
+    measures = {'main': MAIN, 'headWord': HEAD_WORD, 'cut': {w: CUT[w] for w in ASKED}, 'windows': {}}
     films = []
     for window, title in WINDOWS:
         m, P, pics, span = window_case(window)
@@ -200,7 +210,7 @@ def main():
     total = sum((x[5][1] - x[5][0]) * (1 + SLOW) for x in films)
     MAIL.mkdir(parents=True, exist_ok=True)
     W, H = 3 * CW, CH + BAR
-    stem = f'Dusk Knight - The Greatsword\'s cut under Flashing, the built rule, ON beside REDUCED beside OFF, on the palest paving, true speed then a quarter, computer and upright phone - main {MAIN[:8]} - {W}x{H}'
+    stem = f'Dusk Knight - The Greatsword\'s cut under Flashing, the built rule, ON beside REDUCED beside OFF, on the palest paving, true speed then a quarter, {" and ".join(ALL_WINDOWS[w][1] for w in ASKED)} - {HEAD_WORD} {MAIN[:8]} - {W}x{H}'
     out = MAIL / f'{stem}.mp4'
     if out.exists():
         die(f'{out.name} exists: a film already made is not made again')
@@ -223,7 +233,7 @@ def main():
                 for k in (1, 2):
                     d.line([(k * CW, 0), (k * CW, CH)], fill=BG, width=2)
                 what = f'THE CUT, picture {cut_of[i][0]} of {cut_of[i][1]} of its life by the rules' if i in cut_of else 'no cut listed by the rules'
-                line = f'{title}, cut about him at 100 percent. {speed}. Step {P[i]["step"]} of the scene, tick {P[i]["tick"]}: {what}. The game\'s own painter; the page lays nothing. Main {MAIN[:8]}.'
+                line = f'{title}, cut about him at 100 percent. {speed}. Step {P[i]["step"]} of the scene, tick {P[i]["tick"]}: {what}. The game\'s own painter; the page lays nothing. {HEAD_WORD[0].upper() + HEAD_WORD[1:]} {MAIN[:8]}.'
                 if d.textlength(line, font=f_small) > W - 24 or d.textlength(LINE, font=f_small) > W - 24:
                     die('a line of the bar is wider than the film')
                 d.text((12, CH + 32), line, font=f_small, fill=INK)
@@ -248,8 +258,9 @@ def main():
         out.unlink()
         die(f'the film is {size} B, over {CAP_B}')
     measures['film'] = {'name': out.name, 'bytes': size, 'seconds': round(seconds, 2), 'pictures_a_second': PER_SECOND, 'kbit_a_second_asked': rate,
-                        'order': 'each window at true speed, then at a quarter (each picture four times); the computer first'}
-    (HERE / 'proof' / 'flashing-built-film-measures.json').write_text(json.dumps(measures, indent=1) + '\n')
+                        'order': f'each window at true speed, then at a quarter (each picture four times); the {ALL_WINDOWS[ASKED[0]][1]} first'}
+    name = 'flashing-built-film-measures.json' if ASKED == ['wide', 'phoneUpright'] else f'flashing-built-film-measures-{"-".join(ASKED)}.json'
+    (HERE / 'proof' / name).write_text(json.dumps(measures, indent=1) + '\n')
     print(f'{out}  {size} B  {seconds:.2f} s')
 
 
