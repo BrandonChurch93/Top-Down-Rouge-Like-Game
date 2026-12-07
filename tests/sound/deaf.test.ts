@@ -106,7 +106,7 @@ import { readerOf } from '../../src/sound/match';
 import { BED_SEEDS, EveryTickRider, data, start } from '../sim/integration/bed';
 import { AtRider } from './arms';
 import type { Way } from './arms';
-import { SOUND_TEST_LIMIT_MS } from './limits';
+import { SOUND_KEPT_LAST_LIMIT_MS, SOUND_KEPT_LIMIT_MS, SOUND_TEST_LIMIT_MS } from './limits';
 import { UndoneWatch, undoneLine } from './undone';
 import type { Undone } from './undone';
 
@@ -315,6 +315,14 @@ const PLANS: readonly Plan[] = [
   ...KEPT_RIDDEN.flatMap((level) => KEPT_WAYS.map((way) => ({ level, way, kept: true, seed: BED_SEEDS[0] }))),
   ...KEPT_AWAY_RIDDEN.flatMap((level) => KEPT_AWAY_WAYS.map((way) => ({ level, way, kept: true, seed: BED_SEEDS[0] }))),
 ];
+/** Every level of the data, and the last level of each land, by the data. */
+const EVERY_LEVEL: LevelId[] = levels.flatMap((land) => land.levels.map((row) => levelId({ land: land.number, level: row.level })));
+const LAST_LEVELS: LevelId[] = levels.map((land) => levelId({ land: land.number, level: land.levels[land.levels.length - 1]!.level }));
+/**
+ * The limit of a ride's own test, in milliseconds (tests/sound/limits.ts).
+ * RED: as it stands, every ride under the sound's one limit, the kept rides too.
+ */
+const limitOf = (_plan: Pick<Plan, 'level' | 'kept'>): number => SOUND_TEST_LIMIT_MS;
 /** The rides ridden so far, in the plans' order: each is put here by its own test. */
 const ridden: LandRide[] = [];
 /** The rides, all of them: asked for by a test that stands after the rides' own. */
@@ -389,9 +397,29 @@ describe('the rides, each a test of its own (the map\'s row O1556)', () => {
     expect(new Set(PLANS.map(nameOf)).size, 'two rides of one name').toBe(PLANS.length);
   });
 
+  it('a ride of a knight kept alive has a named limit of its own, a land\'s last level the longer, and a ride of a knight who may fall the sound\'s', () => {
+    // HIS RULING (the lead's mail of Dec 6, 2026, 8:51 PM MT; tests/sound/limits.ts). Held with no ride, on every
+    // level of the data: the kept rides ride only under their switches.
+    expect(SOUND_KEPT_LIMIT_MS).toBeGreaterThan(SOUND_TEST_LIMIT_MS);
+    expect(SOUND_KEPT_LAST_LIMIT_MS).toBeGreaterThan(SOUND_KEPT_LIMIT_MS);
+    expect(LAST_LEVELS.length).toBe(levels.length);
+    expect(LAST_LEVELS.filter((level) => !EVERY_LEVEL.includes(level) || FIRST_LEVELS.includes(level))).toEqual([]);
+    const faults: string[] = [];
+    for (const level of EVERY_LEVEL) {
+      const may = limitOf({ level, kept: false });
+      if (may !== SOUND_TEST_LIMIT_MS) faults.push(`${level}, a knight who may fall: ${may} ms, not the sound's ${SOUND_TEST_LIMIT_MS}`);
+      const want = LAST_LEVELS.includes(level) ? SOUND_KEPT_LAST_LIMIT_MS : SOUND_KEPT_LIMIT_MS;
+      const kept = limitOf({ level, kept: true });
+      if (kept !== want) faults.push(`${level}, kept alive: ${kept} ms, not ${want}`);
+    }
+    expect(faults, `rides whose test has not the limit ruled for it:\n${faults.join('\n')}\n`).toEqual([]);
+  });
+
   const fitting = readerOf(TABLE, 'The sound');
   for (const plan of PLANS) {
-    it(`rides ${nameOf(plan)}, and the sound hears some of the ride and not all`, () => {
+    it(`rides ${nameOf(plan)}, and the sound hears some of the ride and not all`, ({ task }) => {
+      // The limit this test stands under is the one ruled for its ride, and no other.
+      expect(task.timeout, `${nameOf(plan)}: the limit of its test`).toBe(limitOf(plan));
       const ride = landRide(plan.level, plan.way, plan.kept, plan.seed);
       ridden.push(ride);
       const deaf = ride.kinds.filter((signal) => fitting(signal).length === 0).length;
