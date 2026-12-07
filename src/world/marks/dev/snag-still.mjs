@@ -13,6 +13,9 @@
 //   tell          the snag half its tell in
 //   live          the snag in its live time, as the game paints it
 //   fade-NN       the snag handed on as on the tick NN of its fade (dev/snag-hand.ts), every tick of it
+//   wired-NN      (--wired) the same tick with nothing handed: the scene's own listing (its row O1898) and
+//                 the game's own row; wired-after, the first tick it is listed no more; last, the snag's
+//                 last live tick
 // HAND-SET, every one: no carrier stands, nothing is slowed; the land rule lays such a snag, the page lays
 // it by the same fields. The fade's `endAt` and `keptUntil` are handed BY HAND: on main no scene lists a
 // patch on after its end. The page is served by the pinned Vite from the source, with no build: nothing
@@ -43,6 +46,9 @@ const floors = SET === 'floor'
   ? (typeof a.floors === 'string' ? a.floors.split(',') : ['LA1.1']).map((id) => floorOf(id))
   : Object.entries(JSON.parse(readFileSync(at(a.places), 'utf8'))).map(([name, p]) => floorOf(p.floor, name, { x: p.x, y: p.y }));
 const nn = (n) => String(n).padStart(2, '0');
+// `--ticks 0,6,12`: the ticks of the fade to shoot (left out: every tick of it).
+const TICKS = typeof a.ticks === 'string' || typeof a.ticks === 'number' ? String(a.ticks).split(',').map((t) => Number(t)) : null;
+if (TICKS && TICKS.some((t) => !Number.isInteger(t) || t < 0)) { console.error(`snag still: --ticks asks whole ticks from 0 on, with commas between: "${a.ticks}"`); process.exit(1); }
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -90,7 +96,7 @@ try {
       const handed = (await page.evaluate(() => window.packDev.fadesHanded())) - before;
       const key = await page.evaluate(() => window.packDev.fadeKeyLaid());
       // The page hands a patch on in its fade where a tick of the fade is asked and a snag stands, and never else.
-      const wanted = asked.fade !== undefined && loaded.hazards > 0;
+      const wanted = asked.fade !== undefined && asked.wired !== true && loaded.hazards > 0;
       if (wanted ? handed === 0 : handed !== 0) throw new Error(`${file}: the page handed ${handed} patches on in a fade`);
       if (wanted && key < 0) throw new Error(`${file}: the painter wore no key on the tick ${asked.fade} of the fade`);
       facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, fade: ask.fade ?? null, key: wanted ? key : null, hazards: loaded.hazards, handed, pxPerL: loaded.pxPerL, at: loaded.packs[0], place: place ?? null, card, sha256: sha });
@@ -101,7 +107,14 @@ try {
       await shoot(floor, 'bare', { marks: 'none' });
       await shoot(floor, 'tell', { marks: 'tell', step: Math.floor(card.tell / 2) });
       await shoot(floor, 'live', { step: Math.floor(card.live / 2) });
-      for (let t = 0; t < card.fade; t++) await shoot(floor, `fade-${nn(t)}`, { step: card.live - 1, fade: t });
+      for (let t = 0; t < card.fade; t++) if (!TICKS || TICKS.includes(t)) await shoot(floor, `fade-${nn(t)}`, { step: card.live - 1, fade: t });
+      // `--wired`: the same ticks with NOTHING handed: the page takes the snag off as the rules do and the
+      // scene lists its fade (dev/pack.ts); and the first tick after the fade, the floor alone.
+      if (a.wired) {
+        for (let t = 0; t < card.fade; t++) if (!TICKS || TICKS.includes(t)) await shoot(floor, `wired-${nn(t)}`, { step: card.live - 1, fade: t, wired: true });
+        await shoot(floor, 'wired-after', { step: card.live - 1, fade: card.fade, wired: true });
+        await shoot(floor, 'last', { step: card.live - 1 });
+      }
     }
     const faults = await page.evaluate(() => window.packDev.faults());
     if (faults.length) { failed = true; console.error(`snag still: faults of the world's door: ${faults.join(' | ')}`); }

@@ -229,6 +229,9 @@ export interface Asked {
    * after it was laid; 'live' (and left out), the snag in its live time, `step` ticks after it went live;
    * 'none', the floor alone. Read by the page and not the state (dev/snag-hand.ts): `fade`, the patch is
    * handed on as on that tick of its harmless fade (0 its first; left out: as the game paints it, live).
+   * With `wired` true and `fade` (dev/pack.ts): NOTHING is handed; the state is the snag's last live tick
+   * (ask `step` so), the page then takes the snag off as the rules do and shows the tick `fade` ticks after
+   * its end, and the scene lists the fade itself (its row O1898).
    */
   fade?: number;
   /**

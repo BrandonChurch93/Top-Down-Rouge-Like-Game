@@ -97,7 +97,9 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   // The snag's fade by hand (dev/snag-hand.ts): asked of the lay `snag` alone, with `fade`.
-  fadeOver(asked.lay === 'snag' && asked.fade !== undefined ? { tick: asked.fade, ticks: snagCard().fadeTicks } : null);
+  // `wired`: nothing is handed; the scene lists the fade itself (below, after the state was shown).
+  const snagWired = asked.lay === 'snag' && asked.wired === true && asked.fade !== undefined;
+  fadeOver(asked.lay === 'snag' && asked.fade !== undefined && !snagWired ? { tick: asked.fade, ticks: snagCard().fadeTicks } : null);
   // `still`: the picture held still (dev/cut.ts, MARKS 60): the player's Screen shake handed as none; a dev
   // page's own setting, the game's is the player's (game-plan/GAME-PLAN-settings.md l.35).
   (scene as { setScreenShake?: (pct: number | null) => void }).setScreenShake?.(asked.still === true ? STILL : null);
@@ -109,6 +111,24 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   state.clock.wave = tick;
   state.run.gateTick = tick;
   scene.tick(state, []);
+  if (snagWired) {
+    // THE SCENE'S OWN FADE (its row O1898, src/scenes/level/patch-fades.ts): the scene has now seen the snag
+    // on its last live tick. The rules take a snag out in the clean-up of the tick its live time ends, so
+    // the state of that tick is the first without it: the page takes it off the same way and shows the
+    // state `fade` ticks after that end. Nothing is handed to the painter: the scene lists the patch on
+    // with `endAt` and `keptUntil`, and the game's own row lays it.
+    const name = snagCard().name;
+    const snags = state.hazards.filter((h) => h.attack === name);
+    if (snags.length === 0) throw new Error('The lay snag, wired: no snag stands in the state');
+    const end = Math.max(...snags.map((h) => h.endAt));
+    if (end !== tick + 1) throw new Error(`The lay snag, wired: the state must be the snag's last live tick (its live time ends on the tick ${end}, the state's is ${tick}): ask the step of its live ticks less one`);
+    for (let i = state.hazards.length - 1; i >= 0; i--) if (state.hazards[i]!.attack === name) state.hazards.splice(i, 1);
+    const later = end + (asked.fade ?? 0);
+    state.clock.tick = later;
+    state.clock.wave = later;
+    state.run.gateTick = later;
+    scene.tick(state, []);
+  }
   shown = state;
   const px = Math.max(width / v.w, height / v.h);
   return {

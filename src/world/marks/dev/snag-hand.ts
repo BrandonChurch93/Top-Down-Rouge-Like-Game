@@ -1,14 +1,16 @@
 // THE SNAG'S FADE BY HAND, for the marks' dev page of a pack (dev/pack.ts, the lay `snag`): the sheet of the
 // three keys of a neutral patch's harmless fade (the mapper's row O1883; numbers.ts, FADE).
 //
-// NOTHING OF THE GAME IS CHANGED AND NOTHING IS WIRED: FADE.inGame is false, so the game's row lays a patch
-// in its fade as it stood live. On main no scene lists a patch on after the rules ended it (the scene's row
-// O1898 is not landed); so this page HANDS THE WORD BY HAND: it stands on the register's line of the neutral
-// marks (the row `warning`, the look `neutral`) and, asked a tick of the fade, gives a patch's item on with
-// what O1898 writes on it: `endAt`, the tick the rules ended it (here: so many ticks before the picture's),
-// and `keptUntil`, the first tick it is listed no more (the card's Recovery after that). The item goes to the
-// painter's door by hand (paint.ts, fadeByHand), which lays the keys; every other item goes to the game's
-// painter as it came.
+// BY HAND, AND BESIDE THE GAME'S OWN WAY: the keys are wired (FADE.inGame is true since the lead's ruling of
+// Dec 7, 2026, 2:33 AM MT) and the scene lists a snag on through its fade itself (its row O1898,
+// src/scenes/level/patch-fades.ts). This hand is the dev page's way to ask ONE tick of a fade of a state
+// that stands still: it stands on the register's line of the neutral marks (the row `warning`, the look
+// `neutral`) and, asked a tick of the fade, gives a patch's item on with what O1898 writes on it: `endAt`,
+// the tick the rules ended it (here: so many ticks before the picture's), and `keptUntil`, the first tick
+// it is listed no more (the card's Recovery after that). The item goes to the painter's door by hand
+// (paint.ts, fadeByHand), which lays the keys; every other item goes to the game's painter as it came.
+// The page's other way (dev/pack.ts, `wired`) hands nothing: the snag is taken off the state as the rules
+// take it off, and the scene lists its fade.
 import type { WorldPainter } from '../../../contracts/world';
 import { NEUTRAL_LOOK, fadeByHand, fadeKeyOf, patchWord } from '../paint';
 import { lookFor, register } from '../../index';
