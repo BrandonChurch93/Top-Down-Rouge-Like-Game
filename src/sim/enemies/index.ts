@@ -30,7 +30,7 @@ import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSn
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
-import { classOrNone, markTougher, marked, tougher } from './reads';
+import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
 import { onPost, outward, postOf } from './post';
@@ -934,10 +934,18 @@ function shareOf(state: State, ctx: Ctx, e: Enemy): number {
   return ai.rallyPush !== undefined && rallied(state, ai) ? Math.min(own, ai.rallyPush) : own;
 }
 
-/** The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125). */
-function leadPoint(state: State): Vec {
+/**
+ * The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125), as the body `e` reckons
+ * it: a tougher Pack Flanker by the tougher tier's lead time (l.137, "Tougher tier Light to Medium, lead time
+ * 0.52 s with the same cap"; the lead's ruling of Dec 7, 2026, 9:37 AM MT; ./reads.ts, tougher: the
+ * director's word of the body).
+ * PICK (l.137 stands in the Cut-in's Changes and says "lead time"; the plan holds one lead time of the role,
+ * l.125, which its pursuit and its Cut-in's lock, l.129, both read): the tougher lead time is read by both, as
+ * the plain one is. To undo: the plain time at the call of `goal`.
+ */
+function leadPoint(state: State, e: Enemy): Vec {
   const v = state.rider.vel;
-  const t = planNumber('flanker_lead_time_s');
+  const t = planNumber(tougher(e) ? 'flanker_tougher_lead_time_s' : 'flanker_lead_time_s');
   let lx = v.x * t;
   let ly = v.y * t;
   const len = hypot(lx, ly);
@@ -1134,7 +1142,7 @@ function goal(state: State, e: Enemy, def: BodyDef): Vec {
   // PICK (ENEMIES-behaviours.md l.125, "within 1.70 L seek the attack or continue at Run toward that side"):
   // inside flank_near_L the body heads for its side of the rider himself; outside it, for its side of the
   // lead point, to cut the riding line off.
-  const to = dist(e.pos, rider.pos) <= planNumber('flank_near_L') ? rider.pos : leadPoint(state);
+  const to = dist(e.pos, rider.pos) <= planNumber('flank_near_L') ? rider.pos : leadPoint(state, e);
   return { x: to.x - hy * off, y: to.y + hx * off };
 }
 
@@ -1267,7 +1275,7 @@ function aim(state: State, e: Enemy, card: CardDef, second: boolean, solids: rea
     const across = (e.pos.y - rider.y) * line.x - (e.pos.x - rider.x) * line.y;
     if (!(across * ai.side > 0)) return null;
   }
-  const to = second ? rider : leadPoint(state);
+  const to = second ? rider : leadPoint(state, e);
   const len = dist(e.pos, to);
   const dir = len > 0 ? { x: (to.x - e.pos.x) / len, y: (to.y - e.pos.y) / len } : { x: ai.fx, y: ai.fy };
   // "If the intercept would cross a blocked surface, wait and use the next sampled location" (l.129); the
@@ -1630,7 +1638,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       if (card.pair && ai.cut === 0) cardEnded(state, ctx, e, card, short);
       ai.st = 'move';
       ai.cut = 0;
-      ai.cds[ai.card] = tick + ctx.ticks(card.cooldownS);
+      // A tougher body waits the tougher tier's cooldown where its card names one (l.88, the Hook: "Tougher
+      // tier ... with a 1.85 s recovery-to-next-tell cooldown"; ./reads.ts, tierNum: the body's own word).
+      ai.cds[ai.card] = tick + ctx.ticks(tougher(e) && has(card.heading, 'tougher_cooldown_s') ? num(card.heading, 'tougher_cooldown_s') : card.cooldownS);
       active.set(card.name, (active.get(card.name) ?? 1) - 1);
     }
   }

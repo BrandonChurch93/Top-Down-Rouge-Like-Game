@@ -263,6 +263,11 @@ const rolesFor = (r: Ride, a: Arrival): string[] => {
   const block = tierPlan(data, r.level)[a.minute];
   return block === undefined ? [] : a.fought ? block.after : block.tough;
 };
+/** True for a set of roles that holds two or more: a second stands in it. */
+const hasTwo = (roles: Set<string>): boolean => {
+  const [, second] = [...roles];
+  return second !== undefined;
+};
 /** The arrivals of the roles of the waves (a slot of the rows names the role), whatever brought them. */
 const ofWaves = (r: Ride): Arrival[] => r.arrivals.filter((a) => (a.form === 'regular' || a.form === 'event') && slotRoles().has(a.role));
 
@@ -274,7 +279,7 @@ describe('the director\'s word on each body, in rides of the first land', () => 
     // A whole level of the tier with no rider to thin it takes minutes of the machine: each ride stops where
     // its clauses are met. The level before the tier's: into the block the tier's first level begins with,
     // by the beat's own seconds. The two of the tier: through that block and the one after it, the first
-    // middle fight of each between them (MEASURED alone, Dec 7, 2026: the three rides together under 200,000 ms).
+    // middle fight of each between them. The reaper of `ride` keeps the field under its cap.
     under = ride(before, startS(before, firstPastPursuit(data, before)) + data.number('tier_first_beat_s'));
     for (const level of [first, route]) {
       const [, , end] = profilesByMinute(data, level).map((_, m) => m).filter((m) => m >= firstPastPursuit(data, level));
@@ -324,10 +329,11 @@ describe('the director\'s word on each body, in rides of the first land', () => 
         const firsts: { role: string; tick: number }[] = [];
         for (const a of ofWaves(r)) if (a.tough && !firsts.some((f) => f.role === a.role)) firsts.push({ role: a.role, tick: a.tick });
         firsts.forEach((f, i) => {
-          const next = firsts[i + [f].length];
+          const [, next] = firsts.slice(i);
           if (next) expect(next.tick - f.tick, `${f.role} then ${next.role}`).toBeGreaterThanOrEqual(r.beat);
         });
-        expect(r.book).toEqual({ shown: firsts.map((f) => f.role), until: firsts[firsts.length - [r].length]!.tick + r.beat });
+        const last = [...firsts].pop()!;
+        expect(r.book).toEqual({ shown: firsts.map((f) => f.role), until: last.tick + r.beat });
         expect(r.written.map((w) => w.tick)).toEqual(firsts.map((f) => f.tick));
       });
 
@@ -357,19 +363,19 @@ describe('the director\'s word on each body, in rides of the first land', () => 
   it('the pick 3: on the tier\'s first level the tougher bodies of a block are of one role', { timeout: LEVEL_RIDE_LIMIT_MS }, () => {
     const byMinute = new Map<number, Set<string>>();
     for (const a of ofWaves(six)) if (a.tough) byMinute.set(a.minute, (byMinute.get(a.minute) ?? new Set()).add(a.role));
-    expect([...byMinute.values()].filter((roles) => [...roles].slice(-roles.size).some((_, i) => i > 0))).toEqual([]);
+    expect([...byMinute.values()].filter(hasTwo).map((roles) => [...roles])).toEqual([]);
     expect(byMinute.size).toBeGreaterThan(0);
   });
 
   it('l.719: on a level after the cap\'s two roles or more of one block arrive tougher after the first middle fight has ended, and none do before it', { timeout: LEVEL_RIDE_LIMIT_MS }, () => {
-    const roles = (fought: boolean): number[] => {
+    const roles = (fought: boolean): Set<string>[] => {
       const byMinute = new Map<number, Set<string>>();
       for (const a of ofWaves(nine)) if (a.tough && a.fought === fought) byMinute.set(a.minute, (byMinute.get(a.minute) ?? new Set()).add(a.role));
-      return [...byMinute.values()].map((s) => s.size);
+      return [...byMinute.values()];
     };
-    expect(Math.max(...roles(true))).toBeGreaterThan(Math.max(...roles(false)));
+    expect(roles(true).some(hasTwo)).toBe(true);
     expect(roles(false).length).toBeGreaterThan(0);
-    expect(new Set(roles(false)).size).toBe([nine].length);
+    expect(roles(false).filter(hasTwo).map((s) => [...s])).toEqual([]);
   });
 
   it('the pick 10: on a level after the cap\'s every gold runner is tougher', { timeout: LEVEL_RIDE_LIMIT_MS }, () => {
