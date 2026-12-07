@@ -1,3 +1,99 @@
+## Dec 7, 2026, 5:00 AM MT: THE SIDE AT THE LET-GO, SAID WHOLE (the lead's rulings of 3:58 AM and 4:11 AM), ONE SHA OVER db3a56ce
+
+Branch `agent/rider-field-let-go-side`, made from db3a56ceeab307efed7e095e6ecaa36d96befc7b (O199's sender).
+MANIFEST not moved. No word of the contract. Never rebased, never forced. Free disk 3215 MB (MEASURED, `df -m`,
+5:00 AM; under 4 GB). For the round after, to be joined BEFORE that round's one recording of the stored rides.
+
+THE COMMITS
+1. 92e5a4fe, RED FIRST: `tests/sim/rider/let-go.test.ts` gains (k) to (o).
+2. 77a20b36, the rule: `src/sim/rider/index.ts` (Rode, letGo, remember, three lines of move) and R102 (c)'s
+   narrowed compare in `tests/sim/rider/face-told.test.ts`.
+3. 300618e2, the lead's clause of 4:11 AM: two more tests in face-told.test.ts.
+4. this entry.
+
+THE RULE (the lead, 3:58 AM: "Each kept step remembers the side his PICTURE showed at its end and the side
+told on it if any; at the let-go his picture is the one of the step looked back at, with any telling since
+laid over it; a side told that stands rules after it, as now.")
+- Rode.f is now rider.facing as the step left it (it was the steering's own carried side, or none); Rode.t is
+  rider.faceTold on that step, a key absent where none was told. NO_SIDE is gone.
+- letGo: where he is turned back (as before: his last step steered, the step rider_stop_s before it ridden),
+  his picture is the side of that step, or the last side told on a step since. Where the way is kept as built
+  (a tap, the first ride after a carry, one who never rode) nothing of his picture is touched.
+- It is rule 5 of addendum 046 said whole and closes its line 41. One rule for: a turn to the other side (as
+  before), THE CASE SEEN (a ride straight up or down, a sideways roll at the lift), and the two I named at
+  3:56 AM: a side a telling left him, with a roll toward the side he once rode to (i) and toward the side the
+  telling left (ii; there the old letGo itself turned his picture, a fault of my pick 2 of Dec 6).
+PICKS: none new. ONE PICK RETIRED: the second PICK of letGo's comment (the side goes back with the way) is now
+the lead's ruling, quoted there; the first (the way kept is his heading whole) stands as it was.
+
+THE TESTS
+`tests/sim/rider/let-go.test.ts` (16 tests; (a) to (j) untouched):
+- (k) THE CASE SEEN: he stood with the start's side, or with a side he rode to and stood on; straight up and
+  straight down; every roll of the file's steerings that shows a side; 1 to rider_stop_s steps: his picture
+  shows the roll's side while he steers and the side he stood with from the lift on; the way is the straight.
+- (l) rode to a side, a telling left him the other, straight on, a roll toward the side once ridden: the side
+  the telling left. (m) the same with a roll toward the side the telling left: nothing turns (no riderTurned).
+- (n) THE STILL KNIGHT: he who never rode, with either side, nothing told: his side, his way and no memory
+  through twice the longest look back; no riderTurned. It holds on the old tree too (a guard, not a red).
+- (o) a telling since is laid over it: a side told for some of his last steps and taken away, then a roll or
+  straight on, all inside the look back: he keeps the told side.
+`tests/sim/rider/face-told.test.ts`, R102 (c) (the lead's (A) of 4:11 AM; MY OWN test, ONE EXPECT NARROWED):
+- as written the compare is RED under the rule (MEASURED 4:11 AM, the file alone: 1 failed, 9 passed): the
+  memory lies in state.rider.own and holds the told side. The compare now leaves out, by name, `f` and `t`
+  of each kept step, and nothing else; the ways of the kept steps and every other key of him stay compared,
+  and the test counts that there were kept steps to compare. R102 (c)'s words stand: his place, his speed,
+  his heading, his rear hoof point and the view are the ride's.
+- new: on a ride with NO side told all of state.rider compares equal on every tick, the memory whole with it.
+- new: on a ride with a side told every kept step holds that side as `f` and as `t`.
+MY WRONG LINE OF 3:56 AM (corrected 4:07 AM): I wrote that R102 (c)'s test does not read the memory. It does.
+
+MEASURED (Dec 7, 2026, MT; each run alone, niced, nothing beside it)
+- RED on db3a56ce, 4:09 AM, let-go.test.ts alone: 4 failed ((k), (l), (m), (o)), 12 passed.
+- GREEN, 4:13 AM, face-told and let-go: 2 files, 28 passed.
+- THE GATE on 300618e2, 4:40:28 to 4:52:28 AM: `npx tsc --noEmit` 0; `npx vitest run tests/sim/rider
+  tests/sim/field` 100 files passed, 2086 tests passed, 1 expected fail, 0 failed; `npm run build` 0.
+- `npx vitest run tests/sim/integration tests/sim/contract` on 300618e2, 4:52:41 to 4:59:30 AM: 135 files,
+  134 passed, 1 failed; 1113 tests: 1071 passed, 37 skipped, 4 todo, 1 failed. THE ONE RED is
+  stored-rides.test.ts, replays/la1-1-death.json, 18 against 40: the red already under this branch, the
+  let-go of Dec 6 against rides recorded before it (MEASURED 4:12 AM: with letGo and remember made to do
+  nothing, a mutant thrown away, that file is green, 2 passed). The lead's word of 4:17 AM: leave it; the
+  rides recorded with the let-go land with the round; after the landing I merge main and run it alone.
+
+THE STORED RIDES, MEASURED BY A PROBE I PLAYED (never committed; I recorded none)
+The inputs of all 16 stored rides of my tree (11 of judged/, 5 of replays/; all of data set 0d23a57c, recorded
+before the let-go) through createSim with every real module, the state's hash and his facing taken at EVERY
+step, on db3a56ce's rider (4:27:10 to 4:39:51 AM) and on this rule (4:13:57 to 4:27:00 AM); 540,683 steps.
+- THE ENDS: 16 of 16 the same (route, tick, gold, level, kills), and the last step's hash the same.
+- A CHECKPOINT MOVES IN 1 OF 16: replays/la1-5-all-seed-0.json, 1 of its 50 (gate tick 6925, livePlay): it
+  falls on a step where the memory differs. In the other 15, 0 checkpoints move.
+- THE STATE'S HASH DIFFERS on 513 of 540,683 steps, in 10 of the 16 rides, in runs of 7 to 34 steps (42 runs):
+  judged/ la1-1 ipad 16, la1-1 phone-upright (1202) 10, la1-1 wide (1202) 13, la1-1 phone-upright (1203) 29,
+  la1-10 ipad 111, la1-5 phone-upright 7, la1-5 wide 31; replays/ la1-1-all 106, la1-1-none 16, la1-5-all 174.
+  No step differs in 6: judged/ la1-1 phone-sideways, la1-1 wide (1203), la1-5 ipad, la1-5 phone-sideways;
+  replays/ la1-1-death-revive, la1-1-death.
+- HIS PICTURE DIFFERS on 18 steps of one ride: replays/la1-5-all-seed-0.json, steps 7367 to 7384 (the case
+  seen, met once: the old rule showed the roll's side, this rule the side he had), until his next sideways
+  steering. In the other 15 his facing is the same on every step. No ride tells a side (0 inputs `face`).
+- MY GUESS OF 3:56 AM ("most of the eleven" move) WAS WRONG: one checkpoint of one ride.
+- WHAT THIS DOES NOT MEASURE: these rides are already parted from their files by the let-go of Dec 6, on both
+  trees, so I measured tree against tree, not tree against file. The 17 rides recorded with the let-go (the
+  capture builder's, build 0e7026a4d, data set 136ea754) are not on my tree: NOT PLAYED, UNKNOWN which of
+  them move; by the above I expect few, a guess.
+
+THE WIDER HASHES, in my own words (STATED from the code, and the probe above agrees)
+- Every step of a ride from rest while his steering has shown no side yet, and for rider_stop_s + 1 steps
+  more at most: the memory holds his picture's side there where it held none before.
+- Every let-go that meets a case: his facing is other than the old rule's from that step until his next
+  sideways steering past facing_flip_deadzone.
+- Every kept step on which a side is told (the key `t`), and every kept step where his picture's side is not
+  the side his steering last showed (a telling, or one that left).
+- A state in which he has stood for more than rider_stop_s steps holds no memory, as before ((i) holds).
+
+NOT RUN: the whole `npm test` (the plan-values check, and vitest beyond tests/sim/rider, tests/sim/field,
+tests/sim/integration, tests/sim/contract); the contract builder's tests/sim/integration/let-go-ride.test.ts
+(not on this tree; his clause turns on this sha); `npm run replay`; `npm run bots`; no page, no film.
+UNKNOWN: how it looks under a thumb; which of the 17 rides recorded with the let-go move.
+
 ## Dec 7, 2026, 4:05 AM MT: O199, THE SENDER OF THE PLACE A HIT CAME FROM (riderHit.pos), ONE SHA OVER 65b58c12 (the lead's word of 3:37 AM)
 
 Branch `agent/rider-field-o199-sender`, made from 65b58c120118d92e9f44601d5adc5f103433a8ef. The contract's part
