@@ -42,7 +42,7 @@ import { bodyBoxOf, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiu
 import { QUARREL as GAME_QUARREL } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
-import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, rotBurst, trailFire } from '../mutations';
+import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, flashOf, rotBurst, trailFire } from '../mutations';
 import { flareLaid } from '../flare';
 import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
@@ -85,7 +85,7 @@ import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
-import { lightLeft } from '../weapons';
+import { lightLeft, listed } from '../weapons';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
 import { pyreRing } from '../pyre';
 import { BELL_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
@@ -167,7 +167,9 @@ function inputs(state: State, hz: number): InputBody[] {
   }
   // `meet`: from that tick the rider steers at the middle of the living bodies nearest him (MEET_BODIES of them): he rides INTO the crowd in place of round it, so
   // that a blow aimed by his way forward has bodies in it (for the sheet of where his weapons strike; another ride from that tick on, said in the facts).
-  if (meetFrom >= 0 && state.clock.tick >= meetFrom) {
+  // (where `halt` is named for a tick at or after `meet`'s, he rides into the crowd and then STANDS from the halt's tick: steered at the bodies tick by tick his
+  // facing turns right and left on single ticks once he stands on one, and a blow aimed by his facing turns with it.)
+  if (meetFrom >= 0 && state.clock.tick >= meetFrom && !(haltFrom >= meetFrom && state.clock.tick >= haltFrom)) {
     const at = state.rider.pos;
     const near = state.enemies.filter((e) => (e as unknown as { hp: number }).hp > 0).map((e) => ({ x: e.pos.x - at.x, y: e.pos.y - at.y })).sort((p, q) => Math.hypot(p.x, p.y) - Math.hypot(q.x, q.y)).slice(0, MEET_BODIES);
     if (near.length) {
@@ -2913,7 +2915,9 @@ const effectsDev = {
    */
   sparksAs(way: 'small' | 'foes', keep: number[], paint: number): { way: string; keep: number[]; paint: number } {
     sparkWords = { way, keep, paint };
-    register('shape', MUTATION_STORM, ANY, sparkTrial(frameInfo, effects, () => ({ ...sparkWords!, foes: sparkFoes })));
+    // wrapped as the game's own is (mutations.ts, mutationShapeLines): the share of the shown life read from the item's kept time, and LISTED (dimmed in a mark)
+    const trial = sparkTrial(frameInfo, effects, () => ({ ...sparkWords!, foes: sparkFoes }));
+    register('shape', MUTATION_STORM, ANY, listed(flashOf(trial, { flashLifeTicks: sunderLifeTicks() })));
     return { way, keep, paint };
   },
   /** The foes the last stand-in scan of `flashHere` reached: id, place in L and px, radius (for the still's facts). */

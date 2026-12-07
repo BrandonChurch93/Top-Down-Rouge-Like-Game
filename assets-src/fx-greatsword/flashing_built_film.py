@@ -8,7 +8,7 @@ player's word; computer and upright phone, each at true speed and then at a quar
 
   the pictures, one a step of the scene (two jobs at a time, never beside a tsc; the pack is the main's own, copied to
   out/work/pack_t54/assets), for <W> of wide, phoneUpright and each word and its twin with the blow's painter laying nothing:
-    node src/world/effects/dev/still.mjs --windows <W> --level 1.5 --zoom 0.75 --meet 900 --starter greatsword --reach greatsword
+    node src/world/effects/dev/still.mjs --windows <W> --level 1.5 --zoom 0.75 --meet 900 --halt 926 --starter greatsword --reach greatsword
       --reachfrom 924 --reachfilm 64 --packed out/work/pack_t54/assets
       --reachstate today [--flashing reduced|off]   --out out/work/fbf_<W>_<on|red|off>
       --reachstate none  [--flashing reduced|off]   --out out/work/fbf_<W>_<bareon|barered|bareoff>
@@ -49,7 +49,7 @@ LINE = FB.S.LINE
 LOOK = 'greatsword'
 WINDOWS = [('wide', 'COMPUTER, the window 1920x1080'), ('phoneUpright', 'UPRIGHT PHONE, the window 1179x2556')]
 # the film's own cut of each window's picture (left, top, right, bottom), made by the compactor for the disk: about him, at 100 percent
-CUT = {'wide': (640, 215, 1280, 935), 'phoneUpright': (263, 840, 903, 1560)}
+CUT = {'wide': (640, 215, 1280, 935), 'phoneUpright': (263, 1530, 903, 2250)}
 CW, CH, BAR = 640, 720, 80
 WAYS = (('on', 'today', 'bareon', 'none', 'ON'), ('red', 'today-flashing-reduced', 'barered', 'none-flashing-reduced', 'REDUCED'),
         ('off', 'today-flashing-off', 'bareoff', 'none-flashing-off', 'OFF'))

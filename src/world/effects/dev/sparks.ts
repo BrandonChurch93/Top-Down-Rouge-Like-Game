@@ -17,7 +17,7 @@
 //            none laid where its box would touch the box of his picture or of his bar.
 //   `foes`   one crackle on each living foe whose ground point the scan reaches (the places are handed by the
 //            page from the state at the scan's tick: the scan's item carries no foe's place today), on its chest,
-//            as wide as the body; none laid where its box would touch the box of his picture or of his bar. A
+//            a little under the body's width; none laid where its white middle would touch the box of his picture or of his bar. A
 //            STAND-IN of the Shock mark of the plan (status.ts l.13: the painted status marks wait on Brandon's
 //            reference).
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -53,7 +53,9 @@ export const SPARK_TRIAL = {
   /** `small`: its middle lies between this share of the way to the rim and the whole way (the crackle wholly inside). */
   ringFrom: 0.72,
   /** `foes`: a crackle is this many of the body's radius wide, and at the most this share of the size the pack holds it; its middle this many radii above the ground point. */
-  foeWide: 2.4, foeMost: 0.5, foeUp: 1.3,
+  foeWide: 1.8, foeMost: 0.5, foeUp: 1.3,
+  /** `foes`: the share of a crackle's box held off him (a PICK for its white middle; the sheet's script measures on the drawn still that no white middle lies on him). */
+  core: 0.45,
   /** A crackle begins within this share of the shown life (by its own number) and lasts this share of it. */
   begin: 0.6, lasts: 0.3,
   /** It is this share of its size where it begins and whole at its end; from this share of its own life it goes out. */
@@ -82,9 +84,10 @@ export function sparkTrial(book: FrameBook, settings: SettingsOf, words: () => S
     const t = clamp01(item.t);
     const bright = Math.min(1, settings(sink).brightness);
     const id = Number(item.id) || 0;
-    const lay = (x: number, y: number, k: number, n: number): void => {
+    const lay = (x: number, y: number, k: number, n: number, first: boolean): void => {
       // its own life inside the scan's: begun at its own share, a snap that goes out
-      const begin = T.begin * shareOf(id, 50 + n);
+      // the first of a scan snaps on the scan's own tick (its sound is of that tick); the others each at its own share
+      const begin = first ? 0 : T.begin * shareOf(id, 50 + n);
       const u = (t - begin) / T.lasts;
       if (u < 0 || u >= 1) return;
       const alpha = (1 - clamp01((u - T.fadeFrom) / (1 - T.fadeFrom))) * bright;
@@ -98,16 +101,20 @@ export function sparkTrial(book: FrameBook, settings: SettingsOf, words: () => S
       if (light) sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * T.glow, f.ax, f.ay, true);
     };
     if (w.way === 'foes') {
+      let some = false;
       for (const foe of w.foes) {
         const k = Math.min(T.foeMost, (T.foeWide * foe.r) / f.wL);
         const half = (Math.max(f.wL, f.hL) * k) / 2;
         const x = foe.x, y = foe.y - T.foeUp * foe.r;
-        if (onKnight(x - item.x, y - item.y, half, w.keep)) continue;
-        lay(x, y, k, foe.id);
+        // its white middle (`core` of its box) never on him or his bar; its thin outer rays may cross his outline
+        if (onKnight(x - item.x, y - item.y, half * T.core, w.keep)) continue;
+        lay(x, y, k, foe.id, !some);
+        some = true;
       }
       return;
     }
     const n = shareOf(id, 0) < 0.5 ? T.count[0] : T.count[1];
+    let some = false;
     for (let i = 0; i < n; i++) {
       const k = T.scale[0] + (T.scale[1] - T.scale[0]) * shareOf(id, 20 + i);
       const half = (Math.max(f.wL, f.hL) * k) / 2;
@@ -118,7 +125,8 @@ export function sparkTrial(book: FrameBook, settings: SettingsOf, words: () => S
       // held off him: out along its own way as far as the rim lets it; where it still touched him it is not laid
       if (onKnight(Math.cos(a) * ring, Math.sin(a) * ring, half, w.keep)) ring = most;
       if (onKnight(Math.cos(a) * ring, Math.sin(a) * ring, half, w.keep)) continue;
-      lay(item.x + Math.cos(a) * ring, item.y + Math.sin(a) * ring, k, i);
+      lay(item.x + Math.cos(a) * ring, item.y + Math.sin(a) * ring, k, i, !some);
+      some = true;
     }
   };
 }

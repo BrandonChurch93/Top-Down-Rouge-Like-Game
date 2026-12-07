@@ -1,7 +1,7 @@
 # crops the film's finished pictures in place to the film's own cut about him (lossless), for the disk; stops when the queue is done and all are cut
 import os, time, glob
 from PIL import Image
-BOX = {'wide': (640, 215, 1280, 935), 'phoneUpright': (263, 840, 903, 1560)}
+BOX = {'wide': (640, 215, 1280, 935), 'phoneUpright': (263, 1530, 903, 2250)}
 os.chdir('/home/user/workspace/dusk-knight')
 while True:
     done = os.path.exists('/tmp/gs/fbf/queue.done')
