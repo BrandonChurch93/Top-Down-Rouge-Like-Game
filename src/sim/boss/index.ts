@@ -101,14 +101,6 @@ export type BossOwn = {
    * locked with the tell, null with none. The band is ONE hazard, `hazard`, the strip its hole (quakeHole).
    */
   lee: BreakerLee | null;
-  /**
-   * Always empty. The band was laid in pieces before the contract held a shape with a hole (3C), and these
-   * were the further pieces' ids.
-   * PICK (work/OWED.md, row O1300, names the rule and not the bag): the key is kept, empty, so that the
-   * state of no stored ride moves by this change. To undo: drop the key and its reader (sayMarks' call)
-   * in a round that records the stored rides anew.
-   */
-  pieces: number[];
   /** Warcry Rally: the entry marks on the ring wall, locked with the tell. */
   marks: { x: number; y: number }[];
   /** Where the body faces, in radians: the locked aim of its last tell; a Breaker turns it to the rider while it rests (l.249). */
@@ -3978,9 +3970,9 @@ function sayFight(state: State, ctx: Ctx, fight: BossFight, hit: boolean, acts: 
   if (mem === undefined) return;
   const body = fight.enemyId >= 0 ? enemyById(state, fight.enemyId) : undefined;
   if (mem.who === null && body) mem.who = { id: body.id, body: body.body };
-  // No hazard of the frame is a further piece of another's mark (`pieces` is empty: the Quake's band is one
-  // hazard, the strip its hole).
-  sayMarks(state, ctx, mem, own.pieces, hit);
+  // No hazard of the frame is a further piece of another's mark (the Quake's band is one hazard, the strip
+  // its hole), so none is silent and the bag holds no list of them.
+  sayMarks(state, ctx, mem, [], hit);
   if (acts && body && fight.stage === 'fight') sayAct(ctx, body, mem, playingOf(state, ctx, fight, body));
 }
 
@@ -4039,7 +4031,6 @@ const unsaid: BossModule = {
       endRing: -1,
       gapMid: 0,
       lee: null,
-      pieces: [],
       marks: [],
       face: 0,
       sign: '',

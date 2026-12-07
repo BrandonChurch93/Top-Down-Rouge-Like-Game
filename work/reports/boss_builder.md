@@ -1,5 +1,67 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 86: THE KEY `pieces` OF THE FIGHT'S BAG IS DROPPED (the lead's word of 6:08 AM: NOW); A MOVER OF STORED RIDES: 14 OF THE 16 MOVE, FROM THE BOSS'S WARNING ON (Dec 7, 2026, 6:29 AM MT)
+
+THE HEAD: agent/boss-39, ONE commit over J 85 (90246c48): the drop, its tests and this report together.
+Its code and tests are 4 files, all mine: src/sim/boss/index.ts, src/sim/boss/beats.ts,
+tests/sim/boss/beats.test.ts, tests/sim/boss/breaker-la7.test.ts. Not src/data/MANIFEST.json. Never rebased,
+never forced. Every figure below was MEASURED on the working tree that this commit holds, before the commit
+was made (nothing but this report was written after the runs).
+
+THE WORD (the lead, 6:08 AM): "Build the key pieces drop now as ONE more sha over J 85, so that it stands
+before the capture builders ONE recording of the stored rides, and name it to him and to me when it is
+pushed."
+
+WHAT IS DROPPED (index.ts): the key `pieces` of BossOwn (always empty since the Quake's band became one
+hazard with a hole), its `pieces: []` where the bag is made, and its one reader: sayFight now hands
+sayMarks an empty list. With it goes the PICK that kept the key (the old l.107): one PICK fewer.
+No rule of the fight moves: no hazard, no clock, no place, no word said. What moves is the SHAPE of the
+state from the tick the bag is made (the boss's warning), so the hash of every stored ride that reaches a
+boss.
+
+RED FIRST (MEASURED, the tests alone over J 85's rule): the five asks of breaker-la7.test.ts that read
+`own(f).pieces` as empty now ask that the bag holds no such key (`not.toHaveProperty('pieces')`):
+`npx vitest run tests/sim/boss/breaker-la7.test.ts tests/sim/boss/beats.test.ts`: 1 file failed, 1 passed;
+11 failed, 67 passed (78). With the drop: 2 files passed, 78 passed. One mutant (the key put back where the
+bag is made): breaker-la7.test.ts 11 failed, 29 passed (40); restored (cmp with the kept copy: same).
+beats.test.ts: its helper `standing` no longer reads the key (it read an empty list): no ask of it changed.
+
+THE STORED RIDES (MEASURED, tests/capture/players-ride.test.ts in the lists run): 14 of the 16 fail, each at
+its checkpoint `bossWarning`, the first after the bag is made; the 2 that pass never reach a boss
+(replays/la1-1-death-revive.json, replays/la1-1-death.json). The 14, by name:
+replays/la1-1-all-seed-0, replays/la1-1-none-seed-0, replays/la1-5-all-seed-0;
+judged/la1-1-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide;
+judged/la1-1-none-seed-20261203-phone-upright, -wide; judged/la1-10-all-seed-20261203-ipad;
+judged/la1-5-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide.
+J 82's three (judged/la1-1-none-seed-20261202-ipad, judged/la1-1-none-seed-20261202-wide and
+judged/la1-1-none-seed-20261203-phone-upright, as J 84 names them) are among the 14 and now fail earlier, at
+the warning. All 14 are for the capture builder's ONE recording.
+
+THE LISTS (MEASURED, alone, 6:11 to 6:24 AM): `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`: 291 files: 285 passed,
+1 failed, 5 skipped; 4,979 passed, 14 failed, 40 skipped, 12 todo; 804.69 s. The 14 are the 14 rides above
+and nothing else. (J 85: 4,990 passed, 3 failed: the 11 more are the 11 rides this rev moves.)
+
+THE LATTICE OF LAND 8 (MEASURED, alone, 6:24 to 6:28 AM): `STILL_KNIGHT=all nice npx vitest run
+tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`: 5 passed, 17 skipped, 192.33 s. The longest
+waits are J 85's to the figure: LA8.3 8.95 s, LA8.6 8.95 s, LA8.8 7.50 s, LA8.9 10.05 s; the drum lying
+6.80 s all four; none lying 3.10, 3.10, 4.20, 3.25 s; loops with nothing told 80, 80, 0, 9.
+
+tsc: `nice npx tsc --noEmit` exit 0. Build: `nice npm run build` exit 0, 987 files in dist.
+Picks: `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: 7 of index.ts in the code and not in the lead's
+file (l.757, l.1438, l.1462, l.1636, l.2563, l.2849, l.2864): J 85's 8 less the one dropped, each 8 lines
+higher. Free disk 6,385 MB.
+
+NOT DONE / NOT RUN:
+- The whole `npm test`: NOT RUN (the lead's standing word).
+- The other readers of stored rides outside my lists (tests/sim/integration/stored-rides.test.ts,
+  tests/sim/director/walls-ride.test.ts, tests/capture/views.test.ts, the tools that replay): NOT RUN.
+  STATED: any of them that holds a ride to its checkpoints is red with this rev until the recording.
+- sayMarks keeps its parameter `silent` (beats.ts): the frame hands it an empty list, and a test of J2's
+  (tests/sim/boss/marksman-la7-lure.test.ts) calls it with five arguments, so dropping the parameter needs
+  a line of J2's. My pick: leave it; it is no state and moves no ride.
+- This rev does not go to A before the recording makes the branch green.
+
 ## J 85: THE KEPT TURN IS LOCAL (the lead's ruling of 5:23 AM), RED FIRST AT THE PLACE OF LA8.3; A RULE MOVER; NO STORED RIDE MOVED BY IT (Dec 7, 2026, 6:06 AM MT)
 
 THE HEAD: agent/boss-39, ONE sha over J 84 (f50044b6): 4ea10833 (the tests, red), 946874fb (the rule and

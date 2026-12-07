@@ -510,7 +510,7 @@ function floor(f: BossFixture): Vec[] {
 function wholeBand(f: BossFixture): void {
   expect(s(f).lee).toBeNull();
   expect(own(f).lee).toBeNull();
-  expect(own(f).pieces).toEqual([]);
+  expect(own(f)).not.toHaveProperty('pieces');
   const tells = marks(f, 'tell');
   expect(tells).toHaveLength(1);
   const shape = tells[0]!.shape;
@@ -563,7 +563,7 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     expect(tells).toHaveLength(1);
     expect(tells[0]!.id).toBe(own(f).hazard);
     expect(tells[0]!.group).toBeUndefined();
-    expect(own(f).pieces).toEqual([]);
+    expect(own(f)).not.toHaveProperty('pieces');
     const shape = tells[0]!.shape;
     if (shape.kind !== 'holed') throw new Error(`the mark of a Quake with a strip is a ${shape.kind}, no shape with a hole`);
     // The whole: the kit's band, as a Quake with no strip lays it (wholeBand).
@@ -771,7 +771,7 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     expect(own(f).phase).toBe('recovery');
     expect(marks(f, 'live')).toHaveLength(0);
     expect(marks(f, 'tell')).toHaveLength(0);
-    expect(own(f).pieces).toEqual([]);
+    expect(own(f)).not.toHaveProperty('pieces');
     // The band is one mark and one hazard (beats.ts): one tell and one strike, and one end; no other hazard
     // was ever of its cast.
     const beats = events(f, 'attackBeat').flatMap((e) => (e.type === 'attackBeat' ? [e] : []));
@@ -1168,7 +1168,7 @@ describe('Standing Stone: a Rise again in a Quake with a strip (ENEMIES-bosses.m
     expect(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent')).toEqual([]);
     expect(s(f)).toEqual(bare(f));
     expect(own(f).lee).toBeNull();
-    expect(own(f).pieces).toEqual([]);
+    expect(own(f)).not.toHaveProperty('pieces');
     expect(barriers(f)).toHaveLength(0);
     expect(own(f).phase).toBe('rest');
     expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(f.data.number('revive_boss_rest_s')));
@@ -1194,7 +1194,7 @@ describe('Standing Stone: a Rise again in a Quake with a strip (ENEMIES-bosses.m
     expect(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent')).toEqual([]);
     expect(s(f)).toEqual(bare(f));
     expect(own(f).lee).toBeNull();
-    expect(own(f).pieces).toEqual([]);
+    expect(own(f)).not.toHaveProperty('pieces');
     expect(barriers(f)).toHaveLength(0);
     expect(f.state.boss!.open).toBe(false);
     const seen = toOpening(f);
