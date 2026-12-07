@@ -164,12 +164,14 @@ describe('the banner of the boss warning: the plate runs with the name inside it
   const said = (row: Row): string => `${row.held.name}: ${row.one.name}`;
   const told = (faults: string[]): string[] => faults.slice().sort();
   const unit = (row: Row): number => row.name.unit!;
+  /** The side of a plate of one line: the studs and the air, on the carry's half unit as every box of the carry is (the planner's module, `side`). */
+  const side = (row: Row): number => Math.round((row.air + row.stud) / unit(row) / HALF) * HALF * unit(row);
   /**
    * What a name on one line at a size asks of its plate: itself or the kind word's row, and at each end the air and the studs
    * (never less than the register's own room for the name keeps); and never less than the kind word at its size asks in the room
    * the register names for it (tests/ui/warning-plate.test.ts: "the kind word is one size in a window").
    */
-  const asks = (row: Row, wide: number): number => Math.max(Math.max(wide, row.span) + TWO * Math.max(row.air + row.stud, row.nameSide), row.kindAsks);
+  const asks = (row: Row, wide: number): number => Math.max(Math.max(wide, row.span) + TWO * Math.max(side(row), row.nameSide), row.kindAsks);
   const onOne = (row: Row): boolean => asks(row, row.one1) <= row.room + SAME;
   const steps = (row: Row): boolean => !onOne(row) && (T.step?.[row.own.part] ?? []).includes(row.family) && asks(row, row.oneStep) <= row.room + SAME;
   /** The width of the plate of one line: as wide as the name asks, never shorter than the bar, never wider than the room. */
@@ -268,14 +270,14 @@ describe('the banner of the boss warning: the plate runs with the name inside it
     expect(faults.length).toBe(0);
   }, ROOM_MS);
 
-  it('no line of a name stands outside the room its plate keeps for the name, and a name on one line keeps the carry\'s air from the studs of its plate', () => {
+  it('no line of a name stands outside the room its plate keeps for the name, and a name on one line keeps the side from each end of its plate: the studs and the carry\'s air, on the carry\'s half unit', () => {
     const faults: string[] = [];
     for (const row of rows) {
       const widest = blockOf(row.name, byKey(row.held.file.elements, NAME_KEY)[0]!, row.lines).rect.width;
       const inRoom = (row.nameRoom.width - widest) / TWO;
-      const fromStud = (row.plate.rect.width - widest) / TWO - row.stud;
+      const fromEnd = (row.plate.rect.width - widest) / TWO;
       if (inRoom < -SAME) faults.push(`${said(row)}: ${(-inRoom).toFixed(1)} px out of the name's room at each end, on ${row.lines.length} line${row.lines.length === 1 ? '' : 's'}`);
-      else if (row.lines.length === 1 && fromStud < row.air - SAME) faults.push(`${said(row)}: ${fromStud.toFixed(1)} px between a stud and the name, the carry keeps ${row.air.toFixed(1)}`);
+      else if (row.lines.length === 1 && fromEnd < side(row) - SAME) faults.push(`${said(row)}: ${fromEnd.toFixed(1)} px from an end of the plate to the name, the side is ${side(row).toFixed(1)} (a stud's end ${row.stud.toFixed(1)}, the air ${row.air.toFixed(1)})`);
     }
     expect(told(faults).slice(0, TENTH)).toEqual([]);
     expect(faults.length).toBe(0);

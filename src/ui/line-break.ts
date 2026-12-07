@@ -900,8 +900,9 @@ export function platedWords<F extends Pick<LayoutFile, 'shape' | 'text_scale'> &
       return true;
     };
     if (room !== null && air !== undefined && least !== undefined) {
-      // The side a name keeps from an end of the plate: the studs and the air, and never less than the room the register names for the name.
-      const side = Math.max(air + studEnd(own.studs ?? [], pw), own.name.x, pw - own.name.x - own.name.width);
+      // The side a name keeps from an end of the plate: the studs and the air, on the carry's half unit as every box of the carry is
+      // (the planner's module lays the side so: `side`), and never less than the room the register names for the name.
+      const side = Math.max(toHalf(air + studEnd(own.studs ?? [], pw)), own.name.x, pw - own.name.x - own.name.width);
       // The kind word at its size in the room the register names for it: the plate is never too narrow for it.
       const kindAsks = kindWide(said(kind.el)!, sizeAt(kind.el, file)) + 2 * Math.max(own.kind.x, pw - own.kind.x - own.kind.width);
       const asks = (wide: number): number => Math.max(Math.max(wide, span) + 2 * side, kindAsks);
