@@ -476,3 +476,11 @@ No take, no still made anew, no line of `src/`. The ride is the rules' own on a 
 - THE FILMS are not committed and were not made anew or changed: their records say so.
 - A FAULT THAT STAYS: the sweep's sheet says HAND-SET in its title and `no state set by hand` in its third line. Both are true (the list's word against the plain one) and a fresh eye would read them as words that contradict; the body of a sheet cannot be laid anew without its stills.
 
+## A WING THAT TRULY BEATS AT HOLY STAGE 3: a LOOK, nothing cut, nothing wired (the lead, Dec 7, 2026, 9:17 AM MT: `THE LOOK at a wing that truly beats at stage 3: YES, words pushed before any take, nothing cut`)
+
+The beat at stage 3 is ONE picture a wing, moved and turned by the rig (a working pick). Its named faults that a picture would cure: `one stiff board`; the wing no longer at whole than at rest. What is asked of a take: the two ENDS of one beat of the spread wing, the top (the wing lifted, its feathers gathered) and the bottom (the wing struck down, its feathers fanned and bent by the air); the spread piece the game holds is the middle of that beat.
+
+- Tool and model as for the takes of the wing above: `generate_image`, `model: "gpt_image_2_6_flare"` named in the call, `aspect_ratio: "16:9"`, `background: "transparent"`.
+- The prompt, whole, written and pushed before the call (9:33 AM MT, Dec 7, 2026): `prompts/t4_wing.txt` (two figures of the near wing, the top and the bottom of one beat; passed in: `original/t1_wing.png`, the kept take whose right figure is the spread wing the game raises).
+- NOTHING IS CUT AND NOTHING IS WIRED by this section: no frame, no `part.json`, no key, no rig, no word of `src/`. The takes, the look's script and what I saw are written under this line after they are made.
+
