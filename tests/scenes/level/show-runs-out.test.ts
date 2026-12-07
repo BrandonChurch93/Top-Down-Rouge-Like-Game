@@ -3,12 +3,18 @@
 // its own clock while the hand is open"). READ by the effects' painter on main bb9f84f1: the rules stop on
 // the step a level is earned, the scene went on laying the knight's stroke that the stopped clock never
 // ends, and it hung behind the cards for the whole hand (the ride of la1-1 at the closer view).
+// TURNED by the lead's order of Dec 7, 2026, 2:23 AM MT (kinds.ts, SHOW_RUNS_OUT_WHEN; show-stands.test.ts): a
+// show that ran out under the hand still struck when the world went on, with no picture ("a look of a shape
+// stands by the WORLD's ticks while the world stands under a hand, a pause or a chest, and goes on from where
+// it stood"). So a show WITH LIFE LEFT stands with the world; what still runs out by the gate's ticks is a
+// show ON ITS LAST TICK when the world stops, which the rules list no more after the stand.
 // What is held here: a weapon's shape whose end the rules have told and whose whole life is short
-// (kinds.ts, shortShowTicks) runs on by the gate's ticks under a held world, as the scene's own marks do
-// (marks-held.test.ts): its `t` goes on, it ends, it is kept on for the scene's short time and is gone; when
-// the world goes on it does not come back, and one the hand closed on halfway never goes back. A shape kept
-// on (gone from the rules' list) runs its kept time out the same way. A thing that stands in the world (a
-// shape whose `until` is rewritten each tick, a shot in flight, a shape whose life is long) stands with it.
+// (kinds.ts, shortShowTicks), caught on its last tick, runs out by the gate's ticks under a held world, as
+// the scene's own marks do (marks-held.test.ts): it ends, it is kept on for the scene's short time and is
+// gone; when the world goes on it does not come back. One the hand closed on halfway stands and goes on from
+// where it stood. A shape kept on (gone from the rules' list) runs its kept time out by the gate's ticks. A
+// thing that stands in the world (a shape whose `until` is rewritten each tick, a shot in flight, a shape
+// whose life is long) stands with it.
 // No tick of a life is typed: each is read from the scene's own names and the data.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -33,7 +39,10 @@ const RIDE = 'replays/la1-1-none-seed-0.json';
 /** The longest life a short show has, in ticks, and the scene's short kept time. */
 const SHORT = shortShowTicks();
 const KEPT = ticksOf(SHAPE_KEPT_S);
-/** The ticks a burst is listed: a mutation line's flash of one tick is kept a tick less (R91). */
+/**
+ * The ticks a mutation line's flash of one tick is listed in all, its tick among them (R91; the lead's ruling of
+ * Dec 7, 2026, 3:12 AM MT: "LIFE_S.burst less one again" after its tick, apart from the life of a death's burst).
+ */
 const BURST = ticksOf(LIFE_S.burst);
 const lines = shapeCases().map(([look]) => look).filter((look) => look.startsWith('mutation_'));
 const LINE = lines[0]!;
@@ -91,9 +100,10 @@ describe('a short show of the rules where the world stands', () => {
     expect(BURST - 1).toBeGreaterThan(0);
   });
 
-  it('a stroke caught on the step the world stops runs out by the gate\'s ticks, told of the held steps or not: its t goes on, it ends, it is kept the scene\'s short time and is gone; it stands where the gate stands too (RED CONTROL)', () => {
+  it('a stroke caught on its last tick by the step the world stops runs out by the gate\'s ticks, told of the held steps or not: it ends, it is kept the scene\'s short time and is gone; it stands where the gate stands too (RED CONTROL)', () => {
     for (const told of [true, false]) {
-      for (const caught of [1, Math.ceil(SHORT / 2), SHORT]) {
+      // Its last tick alone: caught sooner it has life left and stands with the world (show-stands.test.ts).
+      for (const caught of [SHORT]) {
         const bed = begin();
         const sh = stroke(bed, SHORT);
         let first: DrawItem[] = [];
@@ -135,7 +145,9 @@ describe('a short show of the rules where the world stands', () => {
   it('when the world goes on a stroke that ran out does not come back, in the rules\' list or after it, and a new stroke runs whole by the world\'s ticks', () => {
     const bed = begin();
     const sh = stroke(bed, SHORT);
-    step(bed);
+    // To its last tick: the loop's bound is the stroke's own life.
+    for (let n = 0; n < SHORT; n++) step(bed);
+    expect(bed.state.clock.tick).toBe(sh.until);
     for (let n = 0; n < SHORT + KEPT + 1; n++) held(bed, n % 2 === 0);
     expect(of(shapesOf(bed), sh.id)).toBeUndefined();
     const next = stroke(bed, SHORT);
@@ -159,17 +171,14 @@ describe('a short show of the rules where the world stands', () => {
     expect(seen.length).toBe(SHORT + KEPT);
   }, TEST_MS);
 
-  it('a stroke the hand closed on halfway never goes back: its t only grows over the stand and after it, and it ends that much sooner', () => {
+  it('a stroke the hand closed on halfway stands and goes on from where it stood: its t is the same over the stand, grows by the world\'s tick after it, and it ends on the rules\' own last tick', () => {
     const bed = begin();
     const sh = stroke(bed, SHORT);
     step(bed);
     const stood = Math.floor(SHORT / 2);
-    let last = of(shapesOf(bed), sh.id)!.t;
-    for (let n = 0; n < stood; n++) {
-      const item = of(held(bed, true), sh.id)!;
-      expect(item.t).toBeGreaterThan(last);
-      last = item.t;
-    }
+    const first = of(shapesOf(bed), sh.id)!;
+    for (let n = 0; n < stood; n++) expect(of(held(bed, true), sh.id), `held step ${n}`).toEqual(first);
+    let last = first.t;
     let listed = 0;
     for (let n = 0; n < SHORT + KEPT; n++) {
       const item = of(step(bed), sh.id);
@@ -177,15 +186,15 @@ describe('a short show of the rules where the world stands', () => {
       if (!item) continue;
       listed++;
       if (item.endAt === undefined) {
-        expect(item.t, `tick ${now}`).toBeCloseTo((now + stood - sh.from) / (sh.until - sh.from));
+        expect(item.t, `tick ${now}`).toBeCloseTo((now - sh.from) / (sh.until - sh.from));
         expect(item.t, `tick ${now}`).toBeGreaterThan(last);
         last = item.t;
       } else {
-        expect(item.endAt, `tick ${now}`).toBe(sh.until - stood);
+        expect(item.endAt, `tick ${now}`).toBe(sh.until);
       }
     }
-    // Its whole time on the list after the stand: what was left of its life and the kept time, less what it ran while the world stood.
-    expect(listed).toBe(SHORT - 1 + KEPT - stood);
+    // Its whole time on the list after the stand: what was left of its life and the kept time, whatever the stand's length.
+    expect(listed).toBe(SHORT - 1 + KEPT);
   }, TEST_MS);
 
   it('a thing that stands in the world stands with it: a shape whose end the rules rewrite each tick, a shot in flight, and a shape whose life is a tick longer than a short show\'s are listed as they are at every held step, and go on as the rules give them', () => {
@@ -209,7 +218,7 @@ describe('a short show of the rules where the world stands', () => {
     STANDS.delete(standing.id);
   }, TEST_MS);
 
-  it('a shape kept on runs its kept time out under a held world and does not come back: one of the scene\'s short time, and a line\'s flash of one tick caught on the very step, kept as long as a burst', () => {
+  it('a shape kept on runs its kept time out under a held world and does not come back: one of the scene\'s short time, and a line\'s flash of one tick caught on the very step, kept its own life', () => {
     // The stroke left the rules' list a tick before the world stood.
     const bed = begin();
     const sh = stroke(bed, 2);
@@ -247,7 +256,7 @@ describe('a short show of the rules where the world stands', () => {
     for (let n = 0; n < BURST; n++) expect(of(step(line), flash.id)).toBeUndefined();
   }, TEST_MS);
 
-  it('on the stored ride of land 1: a level is earned on a step a short stroke of the knight\'s is in the rules\' list, and it is gone from the picture before the hand closes, changing at every held step until then, and is not back while the rules still list it', () => {
+  it('on the stored ride of land 1: a level is earned on a step a short stroke of the knight\'s is in the rules\' list with life left, and it stands in the picture at every held step of the hand, and is in the picture on every tick the rules list it when the world goes on', () => {
     const file = JSON.parse(readFileSync(RIDE, 'utf8')) as ReplayFile;
     const sim = createSim(file.start, file.seed, file.capRow, buildModules());
     const byTick = new Map<number, ReplayFile['inputs']>();
@@ -260,7 +269,7 @@ describe('a short show of the rules where the world stands', () => {
     const shapesNow = (): DrawItem[] => copy(model.list(sim.state, 0)).filter((it) => it.kind === 'shape');
     /** A short stroke whose end the rules have told: it has ticks of its life left, and its whole life is a short show's. */
     const short = (sh: WeaponShape): boolean => sh.flight !== true && sh.until > sim.state.clock.tick && sh.until - sh.from < SHORT;
-    let found: { id: number; until: number; heldSteps: number; goneAt: number; backAt: number[] } | null = null;
+    let found: { id: number; until: number; heldSteps: number; goneAt: number; seenAt: number[]; listedAt: number[] } | null = null;
     for (let n = 0; n < file.steps && found === null; n++) {
       const report = sim.step(byTick.get(sim.state.run.gateTick) ?? []);
       model.tick(sim.state, report.events);
@@ -268,7 +277,7 @@ describe('a short show of the rules where the world stands', () => {
       const sh = (sim.state.shapes ?? []).find(short);
       if (!sh) continue;
       const world = sim.state.clock.tick;
-      let before = of(shapesNow(), sh.id);
+      const before = of(shapesNow(), sh.id);
       expect(before, 'the stroke is in the picture of the step the level is earned').toBeDefined();
       let heldSteps = 0;
       let goneAt = -1;
@@ -280,23 +289,24 @@ describe('a short show of the rules where the world stands', () => {
         heldSteps++;
         const item = of(shapesNow(), sh.id);
         if (item === undefined) { if (goneAt < 0) goneAt = heldSteps; continue; }
-        expect(goneAt, `the stroke is back at held step ${heldSteps}`).toBe(-1);
-        expect(item, `held step ${heldSteps}: the stroke is not the picture it was a step before`).not.toEqual(before);
-        before = item;
+        expect(item, `held step ${heldSteps}: the stroke is the picture it was on the step the world stopped`).toEqual(before);
       }
-      // The world goes on: the rules list the stroke to its last tick, and the picture does not.
-      const backAt: number[] = [];
+      // The world goes on: the rules list the stroke to its last tick, and the picture does, live.
+      const seenAt: number[] = [];
+      const listedAt: number[] = [];
       for (; n < file.steps && sim.state.clock.tick <= sh.until + KEPT; n++) {
-        if (of(shapesNow(), sh.id) !== undefined) backAt.push(sim.state.clock.tick);
+        if ((sim.state.shapes ?? []).some((s) => s.id === sh.id)) listedAt.push(sim.state.clock.tick);
+        if (of(shapesNow(), sh.id)?.endAt === undefined && of(shapesNow(), sh.id) !== undefined) seenAt.push(sim.state.clock.tick);
         const next = sim.step(byTick.get(sim.state.run.gateTick) ?? []);
         model.tick(sim.state, next.events);
       }
-      found = { id: sh.id, until: sh.until, heldSteps, goneAt, backAt };
+      found = { id: sh.id, until: sh.until, heldSteps, goneAt, seenAt, listedAt };
     }
     expect(found, 'no level of the ride was earned with a short stroke in the list').not.toBeNull();
-    // The hand of the ride is longer than the stroke's rest and its kept time: it runs out whole behind the cards.
-    expect(found!.goneAt).toBeGreaterThan(0);
-    expect(found!.goneAt).toBeLessThanOrEqual(found!.heldSteps);
-    expect(found!.backAt).toEqual([]);
+    // The hand of the ride has held steps, and the stroke is gone at none of them; the rules list it after the hand, and so does the picture.
+    expect(found!.heldSteps).toBeGreaterThan(0);
+    expect(found!.goneAt).toBe(-1);
+    expect(found!.listedAt.length).toBeGreaterThan(0);
+    expect(found!.seenAt).toEqual(found!.listedAt);
   }, RIDE_MS);
 });
