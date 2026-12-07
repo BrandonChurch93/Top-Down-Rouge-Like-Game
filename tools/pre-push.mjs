@@ -308,7 +308,7 @@ export function wordsOf(argv) {
  * that lets it by was given, and then the last line prints the word (the lead's ruling of Dec 6, 2026, 6:34
  * PM MT); a data set that was not read refuses whatever the word.
  * @param {{ ok: boolean, lines: string[] }} joined what `joinedOf` gave
- * @param {{ state: string, rides: number }} data what `dataLineOf` gave @param {boolean} moves
+ * @param {{ state: string, rides: number, words?: string }} data what `dataLineOf` gave @param {boolean} moves
  * @returns {{ ok: boolean, last: string }}
  */
 export function closingOf(joined, data, moves) {
