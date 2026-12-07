@@ -15,7 +15,7 @@ import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
-import { allOf, bandsOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
+import { allOf, bandsOf, behind, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
@@ -1185,9 +1185,11 @@ function lapOf(sink: WorldSink): number {
  * of the grown shape ends (the contract: "a painter that reads it reads `cut` no more"; the lead's ruling of
  * Dec 4, 2026, 8:53 AM MT).
  */
-function cutsOf(it: WorldItem, centred: boolean, n: PaintNumbers, tol: number): { walls: Cutter[] | null; all: Cutter[]; hole: ReturnType<typeof holeOf> } {
+function cutsOf(it: WorldItem, centred: boolean, n: PaintNumbers, tol: number, card: Card | null = null): { walls: Cutter[] | null; all: Cutter[]; hole: ReturnType<typeof holeOf> } {
   const walls = it.paintCut ? wallsOf(it, centred, it.size + n.outsetL, tol) : NO_CUT;
-  const hole = holeOf(it);
+  // The hole as the paint is cut by it: the rules' own, longer at an end behind which the growth marks no danger (hole.ts, behind).
+  const own = holeOf(it);
+  const hole = own && card ? behind(own, card, n.outsetL) : own;
   return { walls, hole, all: hole ? [...(walls ?? NO_CUT), lessOf(sidesOf(hole))] : (walls ?? NO_CUT) };
 }
 const NO_CUT: Cutter[] = [];
@@ -1211,7 +1213,7 @@ function dangerOf(it: WorldItem, sink: WorldSink, byHand = false): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const tol = w.pale * STRIP.rimOff;
-  const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol);
+  const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol, card);
   if (!walls) return;
   // A striped patch is cut as every mark is, by the same sink; a patch of a cast lays its share of the
   // cast's field alone, and its arc drains about the cast's middle.
@@ -1279,7 +1281,7 @@ function lineOf(it: WorldItem, sink: WorldSink, byHand = false): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const tol = w.pale * STRIP.rimOff;
-  const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol);
+  const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol, card);
   if (!walls) return;
   // The line of a patch of a cast is the field's: its share of the union's outline alone (dangerOf).
   const cast = patchOf(it, card) ? castOf(it, card) : null;
