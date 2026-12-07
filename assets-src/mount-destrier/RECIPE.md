@@ -279,3 +279,15 @@ MEASURED on each file's own `caBX` block: `gpt-image-2.6-flare`. The folder's co
 - STATED (no packer run): the cost at today's cut of the part 37,248 B at four bytes a pixel (the folded wing 3,848, the beat's four 32,664, the ring 736), at the closer cut 64,672 B (6,664, 56,808, 1,200); the fewer beat 11,832 and 20,568 B. Five pictures of the wing and the ring's one; two root marks and the ring's place on each of the horse's ten keys, two keys marked here.
 - FAULTS a fresh eye would name: on the page of words, by the kinds of kit/FAULTS.md.
 - NOT DONE: no key cut, nothing in part.json, the rig or `src/`; eight of the horse's ten keys not marked; no film of the beat; the wing's dark edge not tried; stage 3 not shown.
+
+## THE TRUE WING, the second sheet: the rig's dark edge and a shade, and the film of the beat (the lead's ruling of Dec 6, 2026, 11:45 PM MT; a LOOK, nothing cut, nothing wired, no take)
+
+- WHAT IT IS: the two takes of the first sheet with, laid by the script alone, the rig's dark line round each wing (the plan's `edge_dark_rgb`, `edge_dark_L`, `edge_dark_inside_L` by name), a shade of the wing's own form, a soft shade under the near wing on the horse alone, the far wing dimmed; the spread of stage 2 drawn smaller than the take. Every such value is a PICK in `wing-edge-marks.json`, read by nothing of the game.
+- THE ROOT MARKS: a wing rides the withers of `src/world/rider/rig.json` on every key (`fromWithersL`, one for the halt, one for the gallop), with a turn for the gait. Told by eye on the script's grid.
+- THE ORDER, from the repo's root (python alone; no build, no stills of the game, no packer):
+  1. `python3 assets-src/mount-destrier/wing-edge-look.py grid out/work/wing/grid.png` (scratch: the seven keys by the three states at 300 px a L, the head's paint under the near wing marked)
+  2. `python3 assets-src/mount-destrier/wing-edge-look.py film "out/work/wing/<name>.mp4"` (the film is scratch and is never committed; its facts go to `proof/wing-edge-film.json`)
+  3. `python3 assets-src/mount-destrier/wing-edge-look.py sheet` (four pages of stills, a page of words, `proof/wing-edge-look.json`; it reads the film's facts for its words)
+- WHAT IT PROVES before it writes: every pair of stills of a row differs; facing left is facing right mirrored; the wing changes no pixel of the rider; on all six keys of the gallop, and on every pose of the film, no pixel of the near wing lies on the horse's head. NOT PROVEN stops it, and so does a page of 3 MB or more.
+- THE FILM'S TIMES are read, not typed: the sweep's period and the cue's length out of `game-plan/SOUND.md` (row X023), the gallop's keys a second out of `src/data/plan-tables/ENEMIES-behaviours.json` as `src/world/rider/index.ts` reads them. The beat's three shares are a PICK.
+
