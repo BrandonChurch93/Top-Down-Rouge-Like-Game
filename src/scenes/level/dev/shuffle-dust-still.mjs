@@ -17,7 +17,8 @@
 //   --puffs 3   --round 2.3 (the rider's round, in the Ogre's radii)   --falls (he rides the way the bearing falls;
 //   the way it grows where not given)   --most 9000
 // The whole window is a PNG of some millions of bytes; beside it the same canvas is written as a JPEG (the
-// browser's own, quality JPEG_QUALITY), a LOSSY copy for a mail, named so; the cut is a PNG.
+// browser's own, quality JPEG_QUALITY), a LOSSY copy for a mail, named so; the cut is a PNG. And THE TWIN: the
+// same tick with the scene's puffs held aside, the whole window, for a sheet that sets the two side by side.
 // The packs are loaded (the land's and the shared one), so that the effects' painter answers the look where
 // one is named for it; where none is, the scene's stand-in is what the still shows, and the script SAYS so.
 // The pixels of a point are the app's (src/scenes/test/plan-values.json). The strip of the HUD is not drawn
@@ -126,14 +127,17 @@ try {
       c.imageSmoothingEnabled = false;
       window.sceneDev.show(1, 'none');
       c.drawImage(stage, x0, y0, x1 - x0, y1 - y0, 0, 0, cut.width, cut.height);
-      return { whole, lossy: stage.toDataURL('image/jpeg', q), cut: cut.toDataURL('image/png'), box: [x0, y0, x1, y1], listed };
+      const lossy = stage.toDataURL('image/jpeg', q);
+      // The twin: the same tick with the scene's puffs held aside (dev.ts, dustTwin), the whole window.
+      const twin = window.sceneDev.dustTwin();
+      return { whole, lossy, twin, cut: cut.toDataURL('image/png'), box: [x0, y0, x1, y1], listed };
     }, [got, TIMES, ROOM, JPEG_QUALITY]);
     if (shot.listed.differ <= 0) { failed = true; console.error(`shuffle dust still: ${name}: the picture is the same with the puffs held aside (${shot.listed.differ}): no dust is drawn`); }
-    for (const [url, percent, w, h, kind] of [[shot.whole, 100, width, height, STILL_KIND], [shot.lossy, 100, width, height, 'jpg'], [shot.cut, TIMES * 100, (shot.box[2] - shot.box[0]) * TIMES, (shot.box[3] - shot.box[1]) * TIMES, STILL_KIND]]) {
+    for (const [url, percent, w, h, kind] of [[shot.whole, 100, width, height, STILL_KIND], [shot.lossy, 100, width, height, 'jpg'], [shot.twin, 100, width, height, 'twin'], [shot.cut, TIMES * 100, (shot.box[2] - shot.box[0]) * TIMES, (shot.box[3] - shot.box[1]) * TIMES, STILL_KIND]]) {
       const bytes = kind === 'jpg' ? jpegBytes(url) : pngBytes(url);
-      const file = `${OUT}/Dusk Knight - the Ogre's shuffle dust, ${got.puffs} puffs at once${painted ? '' : ' (THE STAND-IN, no painter)'} - ${got.level} tick ${got.tick} ${name}${percent === 100 ? '' : ` cut at ${percent} percent`}${kind === 'jpg' ? ' (a lossy copy for the mail)' : ''} - main ${main} ${branch} ${head} - ${w}x${h}.${kind}`;
+      const file = `${OUT}/Dusk Knight - the Ogre's shuffle dust, ${got.puffs} puffs at once${painted ? '' : ' (THE STAND-IN, no painter)'} - ${got.level} tick ${got.tick} ${name}${percent === 100 ? '' : ` cut at ${percent} percent`}${kind === 'jpg' ? ' (a lossy copy for the mail)' : kind === 'twin' ? ' (THE TWIN, the puffs held aside)' : ''} - main ${main} ${branch} ${head} - ${w}x${h}.${kind === 'twin' ? STILL_KIND : kind}`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, ride: ride.file, seed: ride.replay.seed, playersRide: true, lossy: kind === 'jpg', keptAlive: ride.replay.start?.keptAlive === true, percent, cutBox: percent === 100 ? null : shot.box, proof: shot.listed, capRow: ride.replay.capRow, painted, round: ROUND, grows: GROWS, ...got, drawing, browser: version, main, branch, head });
+      facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, ride: ride.file, seed: ride.replay.seed, playersRide: true, lossy: kind === 'jpg', twin: kind === 'twin', keptAlive: ride.replay.start?.keptAlive === true, percent, cutBox: percent === 100 ? null : shot.box, proof: shot.listed, capRow: ride.replay.capRow, painted, round: ROUND, grows: GROWS, ...got, drawing, browser: version, main, branch, head });
       console.log(`shuffle dust still: ${file}  ${w}x${h} at ${percent} percent, ${bytes.length} B; ${ride.file} to tick ${got.takenAt}, then round the Ogre; ${got.level} tick ${got.tick} (${got.steps} steps), stage ${got.stage}, pose ${got.pose}, ${got.puffs} puffs at once (steps of the ticks ${got.since}; ways ${got.ways}), ${painted ? 'a painter answers the look' : 'NO PAINTER: the stand-in'}; ${shot.listed.differ} pixels differ with the puffs held aside, in ${shot.listed.x0}, ${shot.listed.y0} to ${shot.listed.x1}, ${shot.listed.y1}; Ogre at ${Math.round(got.ogreX)}, ${Math.round(got.ogreY)}, knight ${Math.round(got.knightX)}, ${Math.round(got.knightY)}; zoom ${got.zoom}`);
     }
   }

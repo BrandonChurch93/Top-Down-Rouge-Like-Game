@@ -1813,6 +1813,22 @@ function dustProof(): { differ: number; x0: number; y0: number; x1: number; y1: 
 }
 
 /**
+ * THE DUST'S TWIN (dev/shuffle-dust-still.mjs): the picture of the ride in hand at alpha 1 with the scene's
+ * puffs held aside for that one picture (the page's own doing, put back before it answers: the rules never
+ * see it), as a PNG; the picture as the state stands is shown again after it.
+ */
+function dustTwin(): string {
+  need();
+  const model = (scene as unknown as { model: DustModel }).model;
+  const kept = model.effects;
+  model.effects = kept.filter((fx) => !isPuff(fx));
+  const twin = sceneDev.png(1, 'none');
+  model.effects = kept;
+  sceneDev.show(1, 'none');
+  return twin;
+}
+
+/**
  * THE PROOF THAT THE TRAIL IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
  * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the state
  * stands and with the list of the fight's bag held aside for that one picture (the page's own doing, put back
@@ -2529,6 +2545,7 @@ const sceneDev = {
   foxTrailProof,
   dustRide,
   dustProof,
+  dustTwin,
   /** The level of the Ogre's fight, as the data names it (the stored ride the still's script picks is of it). */
   dustLevel(): string {
     return dustFight().level;
