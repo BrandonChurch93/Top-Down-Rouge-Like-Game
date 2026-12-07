@@ -15,8 +15,8 @@
    "file": "la1-1.webp",
    "width": 2048,
    "height": 1232,
-   "bytes": 2353176,
-   "sha256": "284a197feb056336901c0a2b50c7e8ca9315a6952e3cd3b2830c6c2f90f86c43"
+   "bytes": 2356984,
+   "sha256": "cc820722f32c6b3700b0e7294aa06063ac007e9778ca1f9a204a184021ba1bc3"
   },
   {
    "file": "la1-2.webp",
@@ -36414,8 +36414,8 @@
   "assets-src/walls-la1/run_left_3.png": "2bba1f61779abbe8986046d43c315ecf6fa8baf12da56108a75a6c7b546cecb8",
   "assets-src/walls-la1/run_left_3_foot.png": "6e4c37b421f5f3a112fa885976b807ecb1010fde9ded4bec0c2cbac31bd9cd28",
   "assets-src/walls-la1/run_low_0.png": "5c432312c1b10c4dfcb24ac5190ff9d3c5744f628cf32f3bd2e057a3c524e373",
-  "assets-src/walls-la1/run_low_1.png": "1fcc9766dcf62107e24c94c0926e41840209fa81ee8acb80607d68f786b1f8ea",
-  "assets-src/walls-la1/run_low_2.png": "c3bb59ab584029cc08e4a10fb4ed90324fa4e5fd967de555d56e02ee4536cdd4",
+  "assets-src/walls-la1/run_low_1.png": "3360f080162bae3590f9bbd01e06d1f8862fa513801adb4853a84e65f539f752",
+  "assets-src/walls-la1/run_low_2.png": "af2117c48936e21f4bd45e6e170e03fda9d89e055dba7be7422818d078b7a7a0",
   "assets-src/walls-la1/run_low_3.png": "d2b93ba3d73726ca1188c9eca1311572fff63101b68bd7a7d13bfbcfefedd61b",
   "assets-src/walls-la1/run_right_0.png": "5b60bef0a3c0637e9e7ac1473caa11e5ca639e387fa41f11b963123dde8ad4fb",
   "assets-src/walls-la1/run_right_0_foot.png": "da68cca736ab6b218350088fce4d41d0a5f4eff56d3fa6fec33c22a5b5045228",
@@ -36427,9 +36427,9 @@
   "assets-src/walls-la1/run_right_3_foot.png": "da68cca736ab6b218350088fce4d41d0a5f4eff56d3fa6fec33c22a5b5045228",
   "assets-src/walls-la1/run_top_0.png": "0fea9e7c10eb027de25e8d7848ae0a557d36969248b136e7abd223935c46a93e",
   "assets-src/walls-la1/run_top_0_foot.png": "318bb35b1eca6775025e1069b75aa2f03b6f69b8f9efbe66aa910ff6368e0b84",
-  "assets-src/walls-la1/run_top_1.png": "c6abc9a337d46f78d95040844f40d0d9dc84ef0de3aae9c1f037acb19027890e",
+  "assets-src/walls-la1/run_top_1.png": "a0880513631cbe60d480155afff6885b180d132fb3b0e67583764b74cdbf4af8",
   "assets-src/walls-la1/run_top_1_foot.png": "8794b5bc88c3552e1495a05b23ab3ff864fd69237d450f6ef814a2432832f6db",
-  "assets-src/walls-la1/run_top_2.png": "a3e9541d1d7f6b63a1260d56bc3657ccb1cf73a946c1cbc73b2494e2dfc802ed",
+  "assets-src/walls-la1/run_top_2.png": "849440d9bf8b92818a487b593441cef131f9967b2b2da36d1d5256164fa01fb3",
   "assets-src/walls-la1/run_top_2_foot.png": "955ab5f87a15e0c48681e41c27060533080b15505ff097d5475c2a6fc515a01b",
   "assets-src/walls-la1/run_top_3.png": "1eb0dab69cde3f813ea4bc564c9bb514c594aa967d87a8a4068ff47cc9f65f9a",
   "assets-src/walls-la1/run_top_3_foot.png": "7a6aab3b9c07c923df4afc6b99ca81bae1f503de57e0ff722545787e6e6eab1a"
