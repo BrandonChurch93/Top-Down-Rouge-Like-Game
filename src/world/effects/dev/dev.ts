@@ -225,7 +225,7 @@ const markSeen = new Map<number, number>();
  * (BUILD-44 10: whether a mark reads through the Censer's smoke). `on`: shown or not, so that one tick gives
  * the still with the mark and the still without it.
  */
-let marked: { tick: number; hazard: MarkCopy; on: boolean } | null = null;
+let marked: { tick: number; hazard: MarkCopy; on: boolean; until?: number } | null = null;
 /**
  * `bannerHere`: a stand-in of the War Banner's own outline (src/sim/enemies/banner.ts: the hazard its tell
  * adds, typed here field for field as that file's `addHazard` call writes it, with the tick its tell began),
@@ -627,9 +627,49 @@ function reachLineOf(item: WorldItem, sink: WorldSink, dir: number, half: number
  * would carry: the tell's shape, its place as the scene shows the twin's, the state `tell`. WHERE a tell lies among the bodies and the marks is the scene's row
  * to come; this shows my pick of it (under every mark and every body). Taken out when the weapons builder's shapes and the scene's row stand.
  */
-type TellWords = { look: string; shape: 'sector' | 'circle' | 'box'; x: number; y: number; x2: number; y2: number; size: number; angle: number; arc: number; trial?: 'half' | 'rim' };
+type TellWords = { look: string; shape: 'sector' | 'circle' | 'box'; x: number; y: number; x2: number; y2: number; size: number; angle: number; arc: number; trial?: 'half' | 'rim'; round?: 'rim' };
 const tellTwins = new Map<number, TellWords>();
 const tellPainter = tellFill();
+/** THE GAME'S OWN RIM (reach.ts, tellFill('rim'); the lead's ruling of Dec 6, 2026, 6:38 PM MT), for a twin whose words say `round: 'rim'`; `trial: 'rim'` stays the sheet's trial of it, so that a still proves the two alike. */
+const tellRimPainter = tellFill('rim');
+/** A twin painted: the place as the scene shows the twin's (between two ticks it follows him as the scene moves it), the rest the tell's own words. */
+function paintTwin(item: WorldItem, sink: WorldSink, w: TellWords): void {
+  (w.round === 'rim' ? tellRimPainter : tellPainter)({ ...item, look: w.look, shape: w.shape, x: item.x, y: item.y, x2: item.x + (w.x2 - w.x), y2: item.y + (w.y2 - w.y), size: w.size, size2: 0, angle: w.angle, arc: w.arc, state: TELL } as WorldItem, w.trial ? tellTrial(w.trial, sink) : sink);
+}
+/**
+ * THE TELL AHEAD OF THE PYRE NOVA'S RING, A FILM'S STAND-IN, NOTHING OF THE GAME (the lead's order of Dec 6, 2026, 6:38 PM MT: "ONE film, true speed then a
+ * quarter, ... the tell and then the strike in a crowd, RIM beside HALF"). The rules list no tell yet (the weapons builder builds it), so while the ride's
+ * OWN Pyre Nova winds a ring up (src/sim/weapons/pyre_nova.ts: a ring of the slot's own list `rings` whose tick `at` is reached and whose first live tick,
+ * `at` and the wind-up's ticks, is not) the page lists a twin at the knight's place, the round of the ring's last radius (the row's by its rank, no Area,
+ * under the weapon's cap), and the tell's painter paints it the way named: `whole` as the dive's, `half` the sheet's trial, `rim` THE GAME'S OWN RIM,
+ * `rimTrial` the sheet's trial of the rim. Every other ring of the look is painted by the game's painter of the Pyre Nova (../pyre.ts), which is on no
+ * line of the register yet. The wind-up's ticks are the data's with no hurry of the attack (STATED here; the film's script proves on the ride that the
+ * ring's first shape begins on the tick after the last twin). Nothing of the rules' state is written.
+ */
+let tellAheadWay: 'whole' | 'half' | 'rim' | 'rimTrial' | null = null;
+const TELL_AHEAD_BASE = Number.MAX_SAFE_INTEGER - 6000;
+const tellAheadSaid: { tick: number; at: number; no: number; r: number }[] = [];
+function withTellAhead(st: State): State {
+  if (!tellAheadWay) return st;
+  for (const id of [...tellTwins.keys()]) if (id <= TELL_AHEAD_BASE && id > TELL_AHEAD_BASE - 100) tellTwins.delete(id);
+  const now = st.clock.tick, at = st.rider.pos;
+  const from = ticksOf(settingNumber('w_pyre_windup_s'));
+  const twins: unknown[] = [];
+  for (const slot of st.build.weapons) {
+    if (slot.item !== PYRE_LOOK) continue;
+    const evolved = slot.form !== 'base';
+    const radius = evolved ? settingNumber('w_pyre_radius_L_evolved') : settingNumbers('w_pyre_radius_L')[slot.rank - 1] ?? 0;
+    const last = Math.min(radius, settingNumber('w_pyre_radius_cap_L'));
+    for (const r of ((slot.own as { rings?: { at: number; no: number }[] }).rings ?? [])) {
+      if (now < r.at || now >= r.at + from) continue;
+      const id = TELL_AHEAD_BASE - r.no;
+      tellTwins.set(id, { look: PYRE_LOOK, shape: 'circle', x: at.x, y: at.y, x2: at.x, y2: at.y, size: last, angle: 0, arc: 0, ...(tellAheadWay === 'half' ? { trial: 'half' as const } : tellAheadWay === 'rimTrial' ? { trial: 'rim' as const } : tellAheadWay === 'rim' ? { round: 'rim' as const } : {}) });
+      twins.push({ id, slot: 0, weapon: PYRE_LOOK, form: slot.form, from: r.at, until: r.at + from - 1, phase: TELL, shape: { kind: 'ring', x: at.x, y: at.y, rInner: 0, rOuter: last } });
+      if (!tellAheadSaid.some((x) => x.tick === now && x.no === r.no)) tellAheadSaid.push({ tick: now, at: r.at, no: r.no, r: last });
+    }
+  }
+  return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
+}
 /**
  * A TRIAL OF THE ROUND, A SHEET'S ALONE, NOTHING OF THE GAME (my pick of Dec 6, 2026, 6:27 PM MT, mailed to the lead with the first sheets: the whole round
  * at the Greatsword's 0.5 reads as fog over a sixth of the picture). Two other ways of the SAME painter's layers, made by a sink that stands between the
@@ -668,9 +708,11 @@ function withReachTwins(st: State): State {
 }
 
 function shownState0(): State {
-  const real = withReachTwins(need().state);
+  const real = withTellAhead(withReachTwins(need().state));
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
-  const st1 = marked && marked.on && marked.tick === real.clock.tick ? ({ ...st0, hazards: [...st0.hazards, marked.hazard] } as unknown as State) : st0;
+  // `markStand`: the stand-in mark stands where it was laid from its tell's first tick to the tick before its end, live from its own `liveAt` (a film's)
+  const markNow = marked && marked.on && (marked.tick === real.clock.tick || (marked.until !== undefined && real.clock.tick > marked.tick && real.clock.tick < marked.until));
+  const st1 = marked && markNow ? ({ ...st0, hazards: [...st0.hazards, marked.until !== undefined ? { ...marked.hazard, phase: real.clock.tick >= marked.hazard.liveAt ? 'live' : TELL } : marked.hazard] } as unknown as State) : st0;
   // the Banner's stand-in is laid FIRST of the two, as the rules would have laid an outline whose tell began before the mark's
   const st = bannered && bannered.on && bannered.tick === real.clock.tick ? ({ ...st1, hazards: [bannered.hazard as unknown as State['hazards'][number], ...st1.hazards] } as unknown as State) : st1;
   if (!held.length && !iced.length && !striking && !bare && !slowedShown) return st;
@@ -1333,6 +1375,31 @@ const effectsDev = {
   },
   /** The pennants of `pennantsHere` shown or not. */
   pennantsShown(on: boolean): boolean { if (pennants) pennants.on = on; return pennants !== null && pennants.on; },
+  /** For a film's stand-in mark laid EARLIER in a ride than its enemies lay one (see `markStand`): the copies `markHere` holds, as they are, and one of an earlier pass of the same ride given back (`markGive`). Nothing of the rules' state. */
+  markCopies(): { kind: string; seen: number; hazard: unknown }[] { return [...lastMark.entries()].map(([kind, m]) => ({ kind, seen: m.seen, hazard: m.hazard })); },
+  markGive(kind: string, hazard: unknown, seen: number): number { lastMark.set(kind, { hazard: JSON.parse(JSON.stringify(hazard)) as MarkCopy, seen }); return lastMark.size; },
+  /**
+   * A FILM'S STAND-IN MARK (the lead's order of Dec 6, 2026, 6:38 PM MT: "with a danger mark of a foe lying beside and across the round"): `markHere` with
+   * its tell begun on this tick, and the copy STANDS where it was laid, in the world, from this tick to the tick before its end, live from its own
+   * `liveAt`, whatever the knight does after. Nothing of the rules' state is touched: it hurts nobody.
+   */
+  markStand(kind: string, dxL: number, dyL: number): { kind: string; attack: string; class: string; tellAt: number; liveAt: number; endAt: number; shape: Record<string, number | string>; px: [number, number]; rPx: number } {
+    const m = this.markHere(kind, dxL, dyL, 0);
+    if (marked) marked.until = marked.hazard.endAt;
+    return { kind: m.kind, attack: m.attack, class: m.class, tellAt: m.tellAt, liveAt: m.liveAt, endAt: m.endAt, shape: m.shape, px: m.px, rPx: m.rPx };
+  },
+  /**
+   * A FILM'S STAND-IN (see `withTellAhead`): from now on, while the ride's own Pyre Nova winds a ring up, the tell's round is shown the way named, and
+   * the ring itself is painted by the game's painter of the Pyre Nova; null: neither. Answers the way and what was said of the twins shown so far.
+   */
+  tellAhead(way: 'whole' | 'half' | 'rim' | 'rimTrial' | null): { way: string | null; shown: typeof tellAheadSaid } {
+    tellAheadWay = way;
+    if (way) {
+      const built = pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING));
+      register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = tellTwins.get(item.id); if (w) paintTwin(item, sink, w); else built(item, sink); });
+    } else unregister('shape', PYRE_LOOK, ANY);
+    return { way, shown: tellAheadSaid };
+  },
   /** The stand-in mark of `markHere` shown or not, on its own tick. */
   markShown(on: boolean): boolean { if (marked) marked.on = on; return marked !== null && marked.on; },
   /**
@@ -1425,6 +1492,8 @@ const effectsDev = {
         if (what === 'tellPyre') layTell(what, { look: PYRE_LOOK, shape: 'circle', ...here, size: Math.min(first('w_pyre_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0 });
         // the trial of the round (see `tellTrial`)
         if (what === 'tellPyreHalf') layTell(what, { look: PYRE_LOOK, shape: 'circle', ...here, size: Math.min(first('w_pyre_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0, trial: 'half' });
+        // `tellPyreRimBuilt`: THE GAME'S OWN RIM (reach.ts, tellFill('rim')), beside the sheet's trial of it above
+        if (what === 'tellPyreRimBuilt') layTell(what, { look: PYRE_LOOK, shape: 'circle', ...here, size: Math.min(first('w_pyre_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0, round: 'rim' });
         if (what === 'tellPyreRim') layTell(what, { look: PYRE_LOOK, shape: 'circle', ...here, size: Math.min(first('w_pyre_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0, trial: 'rim' });
         if (what === 'tellMaelstrom') layTell(what, { look: 'frostfire_maelstrom', shape: 'circle', ...here, size: Math.min(settingNumber('f_frostfire_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0 });
         if (what === 'tellDive') layTell(what, { look: 'storm_falcons', shape: 'circle', x: near.x, y: near.y, x2: near.x, y2: near.y, size: settingNumber('w_falcons_strike_radius_L'), angle: 0, arc: 0 });
@@ -1560,7 +1629,7 @@ const effectsDev = {
       register('shape', PYRE_LOOK, ANY, (item, sink) => {
         const w = tellTwins.get(item.id);
         // the place as the scene shows the twin's (between two ticks it follows him as the scene moves it), the rest the tell's own words
-        if (w) tellPainter({ ...item, look: w.look, shape: w.shape, x: item.x, y: item.y, x2: item.x + (w.x2 - w.x), y2: item.y + (w.y2 - w.y), size: w.size, size2: 0, angle: w.angle, arc: w.arc, state: TELL } as WorldItem, w.trial ? tellTrial(w.trial, sink) : sink);
+        if (w) paintTwin(item, sink, w);
       });
     }
     scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, events as never);

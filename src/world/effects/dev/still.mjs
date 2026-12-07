@@ -1525,6 +1525,63 @@ try {
       await w.context.close();
     }
   }
+  // --tellfilm 240 --tellfrom 900 --tellway rim|half|whole|rimTrial [--tellmark circle,<dxL>,<dyL>,<tick>] (with --starter pyre_nova --meet 900): THE TELL AND THEN
+  // THE STRIKE, A FILM'S PICTURES, NOTHING OF IT IN THE GAME (the lead's order of Dec 6, 2026, 6:38 PM MT; dev.ts, tellAhead, withTellAhead, markStand): a ride with
+  // the Pyre Nova from the start; while the RULES wind a ring of it up the page shows the tell's round the way named, then the rules' own ring is painted by the
+  // game's painter of the Pyre Nova; from the tick named every STEP of the scene is one picture, <out>/tellfilm-<window>-<way>/NNNN.png, and
+  // <out>/tellfilm-<window>-<way>.json says each picture's tick and step, the twins shown and the ring's shapes the rules list. --tellmark: on the tick named a
+  // stand-in danger mark (a copy of the ride's last of that shape) begins its tell so far from the knight's place of that tick, and stands there to its end.
+  // --tellscan 900,2400: no picture: rides so far and says, tick by tick, the wind-ups, the ring's shapes, the bodies within the round and the marks seen.
+  if (typeof a.tellfilm === 'string' || typeof a.tellscan === 'string') {
+    const way = typeof a.tellway === 'string' ? a.tellway : 'rim';
+    const scan = typeof a.tellscan === 'string' ? a.tellscan.split(',').map(Number) : null;
+    const from = scan ? scan[0] : typeof a.tellfrom === 'string' ? Number(a.tellfrom) : 900;
+    const frames = scan ? 0 : Number(a.tellfilm);
+    const mark = typeof a.tellmark === 'string' ? a.tellmark.split(',') : null;
+    // --tellstep 200: the scan says every so many ticks alone (to find when the ride's enemies first lay a danger mark); --tellmarkfrom <a scan's json>: the
+    // film's stand-in mark is a copy of the mark that scan of the SAME ride saw (its tick is said), where the film begins before the ride's enemies lay one
+    const scanStep = typeof a.tellstep === 'string' ? Number(a.tellstep) : 1;
+    const given = typeof a.tellmarkfrom === 'string' ? JSON.parse(readFileSync(at(a.tellmarkfrom), 'utf8')).copies ?? [] : [];
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(([x]) => window.effectsDev.tellAhead(x), [way]);
+      let got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      if (scan) {
+        const said = [];
+        for (let t = from + scanStep; t <= scan[1] && got.end === 'reached'; t += scanStep) {
+          got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+          const now = await w.page.evaluate(() => { const d = window.effectsDev; d.show(0); const b = d.blowNow('pyre_nova', 3); return { shapes: b.shapes, near: b.near, bodies: b.bodies, rider: d.riderNow(), twins: d.tellAhead('rim').shown.length }; });
+          if (now.shapes.length || said.length === 0 || said[said.length - 1].twins !== now.twins) said.push({ tick: got.tick, step: got.step, ...now });
+        }
+        const marks = await w.page.evaluate(() => window.effectsDev.marksSeen());
+        const copies = await w.page.evaluate(() => window.effectsDev.markCopies());
+        const shown = await w.page.evaluate(() => window.effectsDev.tellAhead(null).shown);
+        writeFileSync(at(`${OUT}/tellscan-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, from, to: scan[1], end: got.end, pxPerL: got.pxPerL, marks, copies, shown, ticks: said }, null, 1) + '\n');
+        console.log(`effects still: ${OUT}/tellscan-${name}.json: ${said.length} ticks said, ${shown.length} twins shown, marks seen: ${marks.map((m) => m.kind).join(', ') || 'none'}`);
+        await w.context.close();
+        continue;
+      }
+      const dir = `${OUT}/tellfilm-${name}-${way}`;
+      for (const c of given) await w.page.evaluate(([k, h, n]) => window.effectsDev.markGive(k, h, n), [c.kind, c.hazard, c.seen]);
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      const said = [];
+      let laidMark = null;
+      for (let i = 0; i < frames && got.end === 'reached'; i++) {
+        got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
+        if (mark && !laidMark && got.tick >= Number(mark[3])) laidMark = { ...(await w.page.evaluate(([k, x, y]) => window.effectsDev.markStand(k, x, y), [mark[0], Number(mark[1]), Number(mark[2])])), laidAtTick: got.tick, frame: i };
+        const shot = await w.page.evaluate(() => { const d = window.effectsDev; const url = d.png(0); const b = d.blowNow('pyre_nova', 3); return { url, shapes: b.shapes, near: b.near, rider: d.riderNow() }; });
+        writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
+        said.push({ frame: i, tick: got.tick, step: got.step, shapes: shot.shapes, near: shot.near, rider: shot.rider });
+      }
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
+      const shown = await w.page.evaluate(() => window.effectsDev.tellAhead(null).shown);
+      writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, way, by: 'a ride of the page with the Pyre Nova: the rules\' own rings and hits; the tell\'s round is the page\'s twin over the rules\' own wind-up ticks (dev.ts, withTellAhead), the mark a stand-in that hurts nobody (dev.ts, markStand)', from, frames: said.length, perSecond: got.hz ?? null, pxPerL: got.pxPerL, mark: laidMark, markFrom: given.map((c) => ({ kind: c.kind, seenAtTick: c.seen, attack: c.hazard.attack })), twins: shown, pictures: said }, null, 1) + '\n');
+      console.log(`effects still: ${dir}: ${said.length} pictures, one a step, from tick ${from}; ${shown.length} twins shown${laidMark ? `; the mark laid at tick ${laidMark.laidAtTick}` : ''}`);
+      await w.context.close();
+    }
+  }
   // --reach greatsword --starter greatsword --reachfrom 900 --reachages 1,4,8,11 [--reachnear 2.5 --reachcrowd 6] [--reachstate today|ground|none] [--reachalpha 0]:
   // WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT), A BLOW OF A REAL RIDE: the page's own rider with that weapon from the start; from
   // the tick named the ride goes on a tick at a time until the RULES list a shape of the weapon they did not list the tick before (a blow begins) while --reachcrowd bodies
