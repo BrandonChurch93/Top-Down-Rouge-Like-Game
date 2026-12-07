@@ -15,7 +15,7 @@ MEASURED:
 - of my 24 parts with a `part.json`, the 27 originals their frames name each have a row now (a script over `rowsOf`); none other is owed.
 - NOT MEASURED BY ME: the sheets builder's red itself gone: my tree holds no pack with the six frames, so `rights.test.ts` was green here before the row too. His to measure over his pack.
 
-ASKED OF THE LEAD (3:41 PM MT): whether 0e8c114d takes 5d7d1b52's place for the scene builder's merge or rides under the pack alone; my pick: it takes its place.
+ASKED OF THE LEAD (the mail sent at 3:40 PM MT by the clock; my mail to the sheets builder wrote "3:41 PM MT (clock read)", a minute ahead of the clock I had read: my slip, nothing sent is rewritten): whether 0e8c114d takes 5d7d1b52's place for the scene builder's merge or rides under the pack alone; my pick: it takes its place.
 
 THE CRANK FILM: mailed to the lead at 3:25 PM MT with the film and the strip (sha 17a2ff1f of this branch: the report's line of ONE RIDE made to say the script's own boxes, 32.8 and 38.9 px, 9.5 and 10.8 px; no code moved since 6c68f6fa). This branch now holds 0e8c114d merged under it (ASSETS.md alone). Nothing wired for the crank before the lead's word on the film.
 
