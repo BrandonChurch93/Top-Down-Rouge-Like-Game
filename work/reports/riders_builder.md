@@ -8,7 +8,7 @@ read from `TZ=America/Boise date`.
 Asked by the second boss roles' builder (2:15 PM), ordered by the lead after the lord (3:56 PM, 4:16 PM, 4:46 PM). All
 figures STATED: my own probe (scratch /tmp/t53h/courtier.mjs and courtier1.mjs, never committed), held by no test.
 Ridden on agent/boss-2 ca0de0f7cde8bebba12b27c2103414aded4ce812 (it holds main 7e5612b0; data de035cc1), four side by
-side, nothing else running: 4:13:01 to 4:49:02 PM (bent and straight, 240 rides) and 4:50:54 to 5:04:13 PM (bent with
+side, no other ride or test beside them (I read files beside them; no time of theirs is a figure): 4:13:01 to 4:49:02 PM (bent and straight, 240 rides) and 4:50:54 to 5:04:13 PM (bent with
 one draw for each bolt, 80 rides). Levels LA7.5 (the Lantern Courtier, fight 1 at 210 s) and LA7.8 (the Dread Lantern
 Courtier, fight 2 at 420 s; game-plan/ENEMIES-bosses.md l.1114, l.1124); riders all (50 ranks), expected (the bank is
 the model's gold at the end of land 6, game-plan/model/balance_model_output.txt l.16: 171,550, which buys 43 ranks) and
