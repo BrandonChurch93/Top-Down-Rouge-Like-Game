@@ -4,6 +4,90 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE PICTURE OF A BODY BY ITS OWN WORD, Enemy.tougher (the lead's order of Dec 7, 9:40 AM MT, made the first row at 2:56 PM MT; written Dec 7, 3:26 PM MT by my clock)
+
+BRANCH scene-hoof (origin: agent/scene-hoof). THE HAND-IN: 4b84428389a (its full sha in the mail), over my head
+905be58a with the effects' painter's 5d7d1b52 merged under it (bb1d3044, one merge, nothing of mine moved), red
+first (ccae4ff9). Main under it: d84a114e (T57). The enemies' a9d95747 is NOT under it. The commit over it holds
+this file alone.
+
+THE FAULT: the scene said the further picture of EVERY regular on a level from `tier2_from_level` on, by the
+level's number (model.ts, pictureOf; level-looks.ts). The tougher forms come one role at a time beside plain
+ones (src/sim/contract/modules.ts, SpawnRequest.tougher), so a plain body of levels 6 to 10 would wear the
+tougher picture, and a tougher body of an event none.
+
+THE CURE:
+- model.ts, pictureOf: the further picture where the body carries the word, read bare (`e.tougher === true`,
+  src/sim/contract/types.ts l.823). The level's number is read for no picture any more.
+- A body that is on the state's list no more keeps the picture it lived with: the word is kept in the scene's
+  records (bodies.ts: the memo of a living body, DeadBody, BlastBody, AshBody; gate-leaving.ts: GateLeaver). A
+  body killed while the list still holds it says the state's own word.
+- level-looks.ts (the list the door loads a level's sheets by): on a level from `tier2_from_level` on each row of
+  the form regular is said twice, the first picture then the further (THE LEAD'S RULING of 3:07 PM MT). Before it:
+  the further alone.
+- kinds.ts: two comments; `tougherFromLevel` stays exported (the sheets' builder's test reads it).
+
+PICKS, each with its undo at its line:
+1. NO FORM IS ASKED: any body that carries the word says the further picture (a body of an event, a child). The
+   contract says who takes the word; the scene keeps no second list. Undo: `tougher && form === 'regular'`
+   (model.ts, pictureOf).
+2. IN THE LIST OF A LEVEL the form regular alone is said twice (the ruling names it). Undo or widen: one word in
+   TOUGHER_FORMS (level-looks.ts).
+3. THE ELITE'S GOING (the record of an elite that goes off at a boss's warning) keeps no word: no elite takes it.
+
+MEASURED (my clone, Dec 7, 3:08 to 3:25 PM MT):
+- RED on ccae4ff9: `npx vitest run tests/scenes/level/tougher-word.test.ts tests/scenes/level/picture.test.ts
+  tests/scenes/level/level-looks.test.ts`: 14 tests, 11 failed, 3 passed; every failure is the rule's (a
+  picture, or the rows of the list), none a fault of the bed.
+- On 4b844283: `npx tsc --noEmit` exit 0. `npx vitest run tests/scenes/level tests/world/effects
+  tests/no-clock.test.ts tests/app/world-looks.test.ts tests/world/sheets/groups.test.ts` exit 0: 249 files of
+  249; 1,826 passed, 0 failed, 5 expected fail, 3 skipped (1,834); 640.40 s. `npm run build` exit 0: dist/ 996
+  files, 158,167,962 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- tests/scenes/level/tougher-word.test.ts (new, 7 tests), each on the level under the tier's first, on its first
+  and on the land's last: a living regular; a body of an event and a child; a dead body; a body killed on the
+  tick the scene first sees it; one that perished at its own blast; the ash of a cleared field; one that left
+  through a gate. In each the body with the word says the further picture and the plain one beside it none.
+- WHAT THE LIST ADDS (a throwaway test, not committed): levels 6 to 10 of every land, 18 rows become 27 (LA1) or
+  28 (LA2 to LA8). With the committed pack of LA1 the door's groups go from 20 to 21 at LA1.6, LA1.8, LA1.9 and
+  LA1.10 and from 19 to 20 at LA1.7: one group more, body-la1-brigand-crossbowman; none dropped. The bytes: NOT
+  measured by me (the sheets' builder's ledger).
+- MANIFEST: src/data/MANIFEST.json NOT moved; replays/ and public/ not moved (`git diff d84a114e 4b844283 --stat
+  -- src/data/MANIFEST.json replays public`: nothing). No ride stored by me.
+- The expected fails are 5 where bc2d23c7 had 6: STATED from the effects' painter's 5d7d1b52, which turned his
+  `it.fails` of hoof-order.test.ts into a held test.
+
+NOT MEASURED: a whole `npm test`; the bots; `node tools/picks.mjs`; any picture of a tougher body in the game
+(my tree bears none: the enemies' a9d95747 is not under it, and the demo state asks for none); the step script.
+
+LIMITS, STATED:
+- A body that is born and leaves inside one tick, never on the list when the scene looks, has no record and no
+  picture at all, as before.
+- The flock of LA1 (enemy_la1_carrion_crow_swarm, form event) is on levels 6 to 10 and is no regular there
+  (MEASURED: the one such row of the eight lands). The enemies' tier gives it the word from level 6 on (STATED,
+  src/sim/director/tier.ts on a9d95747). Its row is said once, with no picture, as before this row; if the pack
+  holds a further part of it, that part comes at its first sight. One word in TOUGHER_FORMS would say it twice.
+- OUT OF STEP WITH THE WORD, not mine: src/contracts/world.ts, the comment of WorldItem.picture ("A regular: 2 on
+  a level of its land from the setting tier2_from_level on"); the sheets' builder's needsOf (src/world/sheets/
+  levels.ts), shownOf (pipeline/art/dev/levels.mjs) and pipeline/art/LEVELS.tsv, which the lead has ordered of him.
+
+## THE HOOF DUST ON THE UPRIGHT PHONE AND WITH A SECOND SEED (the lead's order of Dec 7, 2:41 PM MT; sent about 3:04 PM MT)
+
+No new sha: no fault showed. The step script run anew on bc2d23c7 (detached), SCRATCH PACK. MEASURED, read
+again from the logs (/tmp/hoof-a, -c, -d, -e.log) at 3:27 PM MT, every run exit 0:
+- run a, the upright phone: 32 steps, kicks born on ticks 288 and 313, the rules' standing count 0 on both;
+- runs c and d, the computer's window with the first seed and the second: kicks born on ticks 288 and 313; the 16
+  stills of d are those of c byte for byte (sha1 of each);
+- run e, the seed 20261202 with a longer ride and a stand: kicks born on ticks 288, 313, 339 and 365; none born
+  on a tick he stands (step 102, tick 390: a stride falls, the standing count is 19, no kick listed).
+STATED from my mail of 3:04 PM MT, seen in the stills then and not looked at again: the knight looks left in the
+phone's cuts and at the last two kicks of run e. One sheet of 16 cuts was sent (2,670 by 2,996 pixels, each cut
+at 300 percent of the window's pixels); the stills lie in out/work/scene/hoof-a, hoof-c, hoof-d, hoof-e (not
+committed).
+A SMALL FACT (MEASURED, run e): the strides fall 25 or 26 ticks apart and an item lives `strideTicks()` = 25
+ticks, so the tick before a stride that came 26 ticks after the last lists no kick (ticks 338 and 364).
+THE LEAD'S LOOK (3:07 PM MT): no fault of the lay seen; it reads as a small pink cloud at this size, which is
+the painter's look, ruled at true size once the pack is in.
+
 ## THE BADGER'S HOOF DUST, the scene's row (the lead's row of Dec 7, 12:39 PM MT; written Dec 7, 2:14 PM MT by my clock)
 
 BRANCH scene-hoof (origin: agent/scene-hoof) over 350c7457, with the effects' painter's a6f2edbf merged under it
