@@ -22,6 +22,8 @@ const ROOT = path.resolve(__dirname, '../../..');
 /** Ticks of this file: when a part came to stand so, and when a lying one stands again. */
 const SINCE = 3;
 const UNTIL = SINCE + 2;
+/** The two sides a lying part can fall to, as `facing` says its sides: to the right, to the left. No number of the game. */
+const SIDES = [1, -1] as const;
 
 type ItemStand = NonNullable<WorldItem['stand']>;
 
@@ -93,6 +95,44 @@ describe('WorldItem.stand: the item of a boss\'s part says how the part stands',
     expect(dead.deadAt).toBeGreaterThan(lay.since);
     // The tick it would have stood again may lie past its death: the word is kept, not mended.
     expect(dead.stand?.until).toBeGreaterThan(dead.deadAt ?? UNTIL);
+  });
+
+  // THE SIDE IT FELL TO (the lead's ruling of Dec 6, 2026, 3:05 PM MT: "the word on the item of the world is
+  // the contract builder pen and the carrying is the scene builder"; PartStand.fall of the rules, the same key).
+  it('a lying part\'s item says the side it fell to, the rules\' key handed on as it is: 1 or -1, optional, never written by a reader (held by tsc)', () => {
+    const sides: NonNullable<ItemStand['fall']> extends 1 | -1 ? true : false = true;
+    const both: 1 | -1 extends NonNullable<ItemStand['fall']> ? true : false = true;
+    const optional: undefined extends ItemStand['fall'] ? true : false = true;
+    const sameAsRules: NonNullable<PartStand['fall']> extends NonNullable<ItemStand['fall']> ? true : false = true;
+    expect([sides, both, optional, sameAsRules]).toEqual([true, true, true, true]);
+    for (const fall of SIDES) {
+      const ofState: NonNullable<Enemy['stand']> = { how: 'lie', since: SINCE, until: UNTIL, fall };
+      const item: WorldItem = { ...part, stand: ofState };
+      expect(item.stand).toBe(ofState);
+      expect(item.stand?.fall).toBe(fall);
+    }
+    const none: WorldItem = { ...part, stand: { how: 'lie', since: SINCE } };
+    expect('fall' in (none.stand ?? {})).toBe(false);
+    const lay: ItemStand = { how: 'lie', since: SINCE, fall: SIDES[0] };
+    // @ts-expect-error the side is the rules': a reader reads it and never writes it
+    lay.fall = SIDES[0];
+    // A dead part's item keeps the side with the rest of its last word.
+    const dead: WorldItem = { ...part, stand: lay, deadAt: SINCE + 1 };
+    expect(dead.stand?.fall).toBe(SIDES[0]);
+  });
+
+  it('the contract says so over `stand`: the side is a sign of its own and not the item\'s `facing`, on a lying part alone, absent as before the key', () => {
+    const words = sentenceOfStand();
+    for (const bound of [
+      'fall, on a lying part alone',
+      'the side it fell to, 1 to the right and -1 to the left',
+      'a sign of its own, not the item\'s facing',
+      'PartStand.fall',
+      'a toppled standard never falls on the rider',
+      'Absent on a lying part whose maker names no side',
+      'which a painter lays as it did before the key',
+      'how, since, until and fall as they stood',
+    ]) expect(words, bound).toContain(bound);
   });
 
   it('an item with no word is the item as before: the key is a may, on a part and on every other thing', () => {
