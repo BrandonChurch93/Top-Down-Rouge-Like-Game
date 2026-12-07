@@ -2,6 +2,20 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 8:54 PM MT: the table of parts made again for the kit's cap.stick (the ONE sha for T55, in the place of 1e7a891a)
+
+HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). Over 1e7a891a: the merge e8901597a of the kit builder's a81b0c39db09adffd774b9eba7decd0c68809003 (cap.stick, the stick cap of the first lesson for a controller; over main 6315bbcc; no conflict), then `src/ui/part-edges.json` made again by `python3 tests/ui/fit/part-edges.py`.
+
+HEARD: the lead's 8:46 PM MT: "Your table of parts made again for it: as ONE child over your 1e7a891a with a81b0c39 merged in, your list MEASURED on it, by 9:35 PM"; the kit builder's 8:44 PM MT. Free disk said before the fetch (3,905 MB at 8:47 PM MT); the fetch by the full sha.
+
+WHAT MOVED (MEASURED): the table holds 216 parts where it held 215: ONE row added, `cap.stick` (size 99 by 102, the register's), no other row moved (the diff is one line). `python3 tests/ui/fit/part-edges.py --check` before: "src/ui/part-edges.json is not what the pictures give"; after: "216 parts, as carried". Narrow, 8:54 PM MT: tests/ui/part-edges-size.test.ts and tests/ui/kit_lacking.test.ts, 2 files, 4 tests passed; tsc clean.
+
+WHAT GOES RED ON A JOIN WITHOUT IT (MEASURED by the script's check, STATED for the test): tests/ui/caps-on-plates.test.ts, the clause that runs `part-edges.py --check` and expects "as carried".
+
+The 8:39 PM MT hand-in of 1e7a891a: whole run 8:21:10 to 8:39:22 PM MT, alone: tsc 0, build 0, 331 files (330 passed, 1 skipped, 0 failed), 4,319 tests passed; free 3,906 MB.
+
+THE BANNER (not in this sha): red and cure stand on the local branch agent/screens-3-banner over 1e7a891a (narrow, 8:46 PM MT: warning-room, warning-plate, warning-names, plated-words: 4 files, 23 tests passed); its own sha and its whole run after this one.
+
 ## Dec 6, 2026, 8:21 PM MT: the got-away notice over the landed main of T54 (for T55)
 
 HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). The merge e48af04ab joins d477694b (the got-away notice, which holds the boss names fb17d4ff and the mount cue 50d319e5) and main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (round T54 landed); no conflict; fetched by its full sha, free disk 3,088 MB said to the lead before the fetch.
