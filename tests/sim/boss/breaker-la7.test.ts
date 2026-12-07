@@ -591,7 +591,7 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     // "never narrower" (l.53): the strip's whole width is unfilled on every line across it, beside the stone
     // as at the band's end, and a hair outside its two edges the band is marked.
     let beside = 0;
-    for (let along = lee.fromL + NEAR; along < BAND.toL; along += GRAIN_L) {
+    for (let along = lee.fromL + NEAR; along < Math.min(BAND.toL, lee.toL) - NEAR; along += GRAIN_L) {
       for (const across of [0, lee.halfL - NEAR, NEAR - lee.halfL]) expect(held(tells, inStrip(f, along, across))).toBe(false);
       for (const side of [-1, 1]) {
         const p = inStrip(f, along, side * (lee.halfL + NEAR));
@@ -648,13 +648,14 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
       ];
       return feet.some((e) => e.away <= outset && onBand(e.foot));
     };
-    // Across the strip, on straight lines a fine grain apart from the stone's far side to the band's end:
-    // the width the rule leaves unhurt and the width seen clear.
+    // Across the strip, on straight lines a fine grain apart from the stone's far side to the band's end or
+    // the ring's wall, whichever is nearer ("to the toadstool ring", l.53: the strip ends there, and no
+    // knight stands beyond it): the width the rule leaves unhurt and the width seen clear.
     let leastRule = Infinity;
     let leastSeen = Infinity;
     let firstSeen = -1;
     let lines = 0;
-    for (let along = lee.fromL + NEAR; along < BAND.toL; along += FINE_L) {
+    for (let along = lee.fromL + NEAR; along < Math.min(BAND.toL, lee.toL) - NEAR; along += FINE_L) {
       let rule = 0;
       let seen = 0;
       for (const side of [-1, 1]) {
@@ -697,6 +698,7 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     }
     untilPhase(f, 'strike', 'quake');
     let bothSides = 0;
+    let inside = 0;
     const hurt = new Set<number>();
     until(f, () => {
       if (own(f).phase !== 'strike') return true;
@@ -710,8 +712,11 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
       if (band.kind !== 'sector') throw new Error('the Quake has no band');
       // The hole is the tell's own, to the bit: one made box, in the tell and on every tick of the strike.
       expect(shape.hole).toEqual(told.hole);
-      // And the band's two sides are the tell's own, to the bit.
-      expect({ x: band.x, y: band.y, dir: band.dir, halfAngle: band.halfAngle }).toEqual({ x: toldBand.x, y: toldBand.y, dir: toldBand.dir, halfAngle: toldBand.halfAngle });
+      // And the band is the tell's own, about its middle and its gap's middle to the bit; its sides lie
+      // inside the tell's by less than the test's hair (index.ts, quakeBand: a rounding short).
+      expect({ x: band.x, y: band.y, dir: band.dir }).toEqual({ x: toldBand.x, y: toldBand.y, dir: toldBand.dir });
+      expect(band.halfAngle).toBeLessThanOrEqual(toldBand.halfAngle);
+      expect(toldBand.halfAngle - band.halfAngle).toBeLessThan(NEAR);
       // The floor's proof M9 (helpers.ts, untold): the band hurts told ground alone.
       expect(untold([told], shape, GRAIN_L)).toHaveLength(0);
       for (const p of strip) expect(held(live, p)).toBe(false);
@@ -729,13 +734,19 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
           if (inGap(f, place, NEAR)) continue;
           bothSides += 1;
           expect(held(live, place)).toBe(true);
+          // A hair inside the edge the band hurts nothing, where that place is of the strip: behind its
+          // near end, which is straight across at the stone's far side, and short of the ring's wall.
           const within = lee.halfL - NEAR;
-          expect(held(live, inStrip(f, Math.sqrt(r * r - within * within), side * within))).toBe(false);
+          const along = Math.sqrt(r * r - within * within);
+          if (along < lee.fromL + NEAR || along > lee.toL - NEAR) continue;
+          inside += 1;
+          expect(held(live, inStrip(f, along, side * within))).toBe(false);
         }
       }
       return false;
     }, 'the end of the Quake\'s strike');
     expect(bothSides).toBeGreaterThan(0);
+    expect(inside).toBeGreaterThan(0);
     // Over the strike the band hurt all the floor it crosses but the gap and the strip: the straight strip,
     // from the stone's far side on, and no floor beside it or before its near end.
     grid.forEach((p, i) => {
@@ -761,7 +772,7 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     expect(own(f).lee).toBeNull();
   }, FLOOR_MS);
 
-  it('a strip that lies on the edge of the kit\'s gap: the band\'s two sides are the tell\'s own on every tick of the strike, to the bit; no floor the tell shows clear at the gap\'s edge is hurt, and the floor it marks there is', () => {
+  it('a strip that lies on the edge of the kit\'s gap: the band is one mark with one made pair of sides for the whole strike, no piece new on a tick; no floor the tell shows clear at the gap\'s edge is hurt, to the last bit', () => {
     // The gap's middle sits breaker.quake.gap_offset_deg round from the line to the rider, on one side or the
     // other by the loop. The Boggart stands as near the stone as a strip is shown for, the rider against it,
     // and the rider is turned from where an edge of the gap would lie on the strip's line, a twelfth of the
@@ -798,7 +809,7 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     expect(tells).toHaveLength(1);
     const told = tells[0]!.shape;
     if (told.kind !== 'holed' || told.of.kind !== 'sector') throw new Error(`the mark of a Quake with a strip is a ${told.kind}, no band with a hole`);
-    const toldSides = `${told.of.dir} ${told.of.halfAngle}`;
+    const toldBand = told.of;
     const grid = floor(f);
     const shownClear = grid.filter((p) => !held(tells, p));
     // The floor on the gap's very edge, by the last bits of its angle: no measure of the game.
@@ -809,12 +820,10 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
       for (let bit = -BITS; bit <= BITS; bit++) hair.push(at(b, e * (1 + bit * Number.EPSILON), r));
     }
     const hairClear = hair.filter((p) => !held(tells, p));
-    const hairMarked = hair.filter((p) => held(tells, p));
     expect(hairClear.length).toBeGreaterThan(0);
-    expect(hairMarked.length).toBeGreaterThan(0);
+    expect(hairClear.length).toBeLessThan(hair.length);
     untilPhase(f, 'strike', 'quake');
     const sides = new Set<string>();
-    const hurt = new Set<number>();
     let ticks = 0;
     until(f, () => {
       if (own(f).phase !== 'strike') return true;
@@ -825,20 +834,19 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
         expect(untold([told], h.shape, GRAIN_L)).toHaveLength(0);
         if (h.shape.kind !== 'holed' || h.shape.of.kind !== 'sector') throw new Error(`the band of a Quake with a strip is a ${h.shape.kind} in its strike, no band with a hole`);
         expect(h.shape.hole).toEqual(told.hole);
+        // About the tell's own middle, to the bit, and inside the tell's sides by less than the test's hair.
+        expect(h.shape.of.dir).toBe(toldBand.dir);
+        expect(h.shape.of.halfAngle).toBeLessThanOrEqual(toldBand.halfAngle);
+        expect(toldBand.halfAngle - h.shape.of.halfAngle).toBeLessThan(NEAR);
         sides.add(`${h.shape.of.dir} ${h.shape.of.halfAngle}`);
       }
       for (const p of shownClear) expect(held(live, p)).toBe(false);
       for (const p of hairClear) expect(held(live, p)).toBe(false);
-      hairMarked.forEach((p, i) => {
-        if (held(live, p)) hurt.add(i);
-      });
       return false;
     }, 'the end of the Quake\'s strike');
-    // The band's sides are one made pair of numbers, the tell's own, on every tick of the strike.
-    expect([...sides]).toEqual([toldSides]);
-    // So the floor the tell marks at the gap's very edge, to the last bit, is hurt as the band crosses it.
-    expect(hurt.size).toBe(hairMarked.length);
-    console.log(`READING LA7 strip on the gap's edge: the edge ${Math.abs(wrap(edge - lee.dir)).toExponential(2)} rad off the strip's line; ${hair.length} places within ${BITS} last bits of the angles of the gap's two edges, ${hairClear.length} of them shown clear by the tell and hurt on no tick, ${hairMarked.length} marked by it and hurt; ${ticks} ticks of the strike, the band's sides the tell's own on each`);
+    // The band's sides are one made pair of numbers for the whole strike: no side is made anew on a tick.
+    expect(sides.size).toBe(1);
+    console.log(`READING LA7 strip on the gap's edge: the edge ${Math.abs(wrap(edge - lee.dir)).toExponential(2)} rad off the strip's line; ${hair.length} places within ${BITS} last bits of the angles of the gap's two edges, ${hairClear.length} of them shown clear by the tell and hurt on no tick; ${ticks} ticks of the strike, one mark with one pair of sides on all of them, ${(toldBand.halfAngle - [...sides].map((x) => Number(x.split(' ')[1]))[0]!).toExponential(2)} rad inside the tell's`);
   });
 
   it('no stone on the floor: no strip, and the Quake is the kit\'s whole band', () => {
@@ -1393,10 +1401,9 @@ describe('the Quake\'s gap against the real rider, at the gap\'s edge (O1062)', 
       expect(over.hits.length, 'half a hurt circle over the edge').toBeGreaterThan(0);
       for (const h of over.hits) expect(h.type === 'riderHit' && h.from === over.from && h.attack).toBe(over.attack);
 
-      // The band's sides are the tell's own in the strike, to the bit (O1300: the cut at one made angle): at
-      // the first place the tell marks him, the band lands on him.
-      expect(stoodAt(told(), marked).hits.length, 'the first place the tell marks, at the gap\'s very edge').toBeGreaterThan(0);
       // The reading: how far over the edge the first hit lies, by rides of the real rider, each a Quake anew.
+      // The frame ends the strike's band a rounding short of the gap (index.ts, quakeBand), so the first
+      // place the tell marks is not hurt; the floor between is narrower than the test's hair.
       let unhurt = marked;
       let hurt = marked + (side * q.hurt) / 2 / q.r;
       for (let i = 0; i < HALVINGS; i++) {

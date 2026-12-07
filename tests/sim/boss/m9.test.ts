@@ -32,7 +32,8 @@ interface Seen { card: string; kind: string; firstPhase: string; toldTicks: numb
 const GRAIN_L = 1 / 16;
 
 /**
- * The floor's proof of the marks that are a group (Hazard.group: the hazards of one cast): how many pieces
+ * The floor's proof of the marks that are a group (Hazard.group: the hazards of one cast) or carry a hole
+ * (one piece, a cast of its own): how many pieces
  * that hurt were held against their group's tell (a piece on a tick), how many places of the floor that
  * took, how many of those places no piece of the group's tell had shown, and how many pieces were too thin
  * for the grid to hold a place of.
@@ -205,7 +206,7 @@ const INHERITED = [...new Set(GIANTS.flatMap((b) => b.attacks.filter((a) => a.ki
 /** The cards that laid a mark before their hit, over every boss played. */
 const laid = new Set<string>();
 let bossesWithMark = 0;
-/** The floor's proof over every boss played, and the bosses that laid a mark in pieces. */
+/** The floor's proof over every boss played, and the bosses that laid a mark in pieces or with a hole. */
 const proved: Floor = { groups: 0, pieces: 0, places: 0, untold: 0, late: 0, thin: 0 };
 const inPieces: string[] = [];
 
@@ -287,7 +288,7 @@ describe('M9: a boss of this folder lays the ground mark of every attack of its 
     const some: AnyShape = { kind: 'circle', x: 0, y: 0, r: GRAIN_L * 4 };
     expect(untold([], some, GRAIN_L).length).toBe(groundOf(some, GRAIN_L).length);
     expect(untold([some], some, GRAIN_L)).toHaveLength(0);
-    console.log(`M9 control (${b.land} ${b.name}): as laid ${whole.groups} casts in pieces, ${whole.pieces} pieces that hurt, ${whole.places} places, ${whole.untold} untold; one piece turned across the gap: ${turned.untold} untold; one piece laid in the strip: ${inStrip.untold} untold; one piece of a tell laid a tick late: ${laidLate.untold} untold, ${laidLate.late} late`);
+    console.log(`M9 control (${b.land} ${b.name}): as laid ${whole.groups} casts with a hole, ${whole.pieces} pieces that hurt (the mark on a tick), ${whole.places} places, ${whole.untold} untold; the band turned across the gap on one tick: ${turned.untold} untold; its hole filled on one tick: ${inStrip.untold} untold; its tell laid a tick late: ${laidLate.untold} untold, ${laidLate.late} late`);
   });
 
   it('M9: the count of the cards of this folder with a ground mark and without, each beside the list\'s', () => {
@@ -301,12 +302,12 @@ describe('M9: a boss of this folder lays the ground mark of every attack of its 
     expect(BREAKERS.length).toBe(levels.length);
     for (const heading of INHERITED) expect(attackCardHas('behaviours', heading), heading).toBe(true);
     expect(bossesWithMark).toBe(GIANTS.length + BREAKERS.length);
-    // The floor's proof was no empty one: a boss laid a mark in pieces, places of the floor were held, none untold.
+    // The floor's proof was no empty one: a boss laid a mark in pieces or with a hole, places of the floor were held, none untold.
     expect(proved.groups).toBeGreaterThan(0);
     expect(proved.places).toBeGreaterThan(0);
     expect(proved.untold).toBe(0);
     expect(proved.late).toBe(0);
-    console.log(`M9: marks laid in pieces (${inPieces.join('; ')}): ${proved.groups} casts, ${proved.pieces} pieces that hurt (a piece on a tick), ${proved.places} places of the floor held against their cast's tell, ${proved.untold} untold (shown on no tick of the tell), ${proved.late} late (not shown on some tick of it); ${proved.thin} pieces too thin for the grid of ${GRAIN_L} L`);
+    console.log(`M9: marks laid in pieces or with a hole (${inPieces.join('; ')}): ${proved.groups} casts, ${proved.pieces} pieces that hurt (a piece on a tick), ${proved.places} places of the floor held against their cast's tell, ${proved.untold} untold (shown on no tick of the tell), ${proved.late} late (not shown on some tick of it); ${proved.thin} pieces too thin for the grid of ${GRAIN_L} L`);
     const withMark = bossesWithMark + cards.filter((c) => laid.has(c)).length;
     const without = 0;
     console.log(`M9: the bosses' loop (${GIANTS.length} giants, ${BREAKERS.length} Breakers, the kit's ${KIT.join(' ')}, the ${INHERITED.length} inherited giant moves): with a ground mark ${withMark}, without ${without}; ${withMark + without} rows played`);
