@@ -4,6 +4,74 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## G2 FOR T55 rev 1: ONE SHA OVER THE LANDED MAIN 6315bbcc, with the seals' named gap (Dec 6, 2026, 8:42 PM MT, clock read)
+
+The lead's mail of 8:19 PM MT: "A hand-in for the round after is ONE sha over this main"; "THE NAMED-GAP ROW
+(ruled 7:19 PM) now, on this main, red first, ONE sha". Branch `agent/screens-2-t55`.
+
+### What the one sha holds (each merged, none rebased; every commit with the trailer once)
+
+- main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (round T54 landed), merged into my stack (clean);
+- my stack as it stood on `agent/screens-2-detail-strip` (each mailed and taken before): the Longbow aslant
+  45eca938, the chest's list on the phone f4a0b5a0, the tools' reasons by the door 38132476, the list's line at
+  its middle 96aad900, the detail strip f2bdee97, and the two reports of looks (39809586, 74143286);
+- the results' fold rev 1 33d152f8 (merged; one conflict, this file, both sides kept);
+- the caption's rest rev 1 afed07b0 (merged; two conflicts: this file, and tests/ui/binders/hand-detail.test.ts
+  where two tests stood at one place: both kept);
+- the cards builder's child over the landed main 019ad5ff610d553390a3aff49f2d6e7a6114a730 (his mail of
+  8:33 PM MT; clean);
+- NEW, the seals' named gap (below).
+
+A TEST SET RIGHT after the merges (efaec4206): hand-strip.test.ts, "A TOOL IN FOCUS", was red on the merged
+tree (1 failed, MEASURED: 95 files, 800 passed, 1 failed). The caption's rest makes a tool's plate rest on the
+borders of what is drawn about it; the test drew the finger's plate on a hand whose strip room was drawn and the
+strip's plate on one whose room was not. Now both are drawn on the hand with the room not drawn. No code changed.
+
+### THE SEALS STAND A NAMED GAP UNDER THE BANNER'S FOOT (the lead's row of 7:19 PM MT, (1))
+
+RED FIRST: a9703241a (the first red measured from the title's word, wrong: the banner's foot is its plate's),
+set right in the next commit: tests/ui/binders/chest-seal-gap.test.ts, 1 failed: 9 seals of 4 of the 36 peak
+files stood nearer than the gap: chest_peak_five_ipad and _t125 (0: the seal on the plate's foot),
+chest_peak_one_ipad_t150 (-1.5: over the foot), chest_peak_five_upright_phone (-4: over the foot).
+THE CURE (src/ui/binders/chest.ts, `clearOfChest`): the lift stops the gap under the banner's foot; the third
+step (a seal riding over a foot by the half of itself) now draws the rows closer only and lifts nothing nearer
+the banner. tests/ui/binders/chest-one-size.test.ts, CLEAR OF THE CHEST: a chest that has left is under nothing
+(it printed 6 covered showings before; IT LEAVES ONCE held them already).
+
+PICK D31 (a working pick, to be said in PICKS by the lead): THE GAP IS THE FAMILY'S OWN, read as the chest's
+foot reads it (`footGap`: the room the family's composed pair of Redraw and COLLECT keeps), none typed.
+Neither the plan nor the composed look's rule names air under the head for a seal: game-plan/SCREENS-run.md
+l.525, l.566; research/round7/compose/look/chest/RULES.md l.113 (rule 24), l.115 (rule 26), l.116 (rule 27
+names `gap` for the note under the cards). WHAT SPEAKS FOR IT (MEASURED by the test's print): the carried
+files themselves compose it: on 20 of the 36 peaks, bound after the cure (the four cured files stand as
+composed again), the highest seal stands exactly that gap under the plate's foot (11 on the computer, 8 on the
+iPad and the phones, in the files' units), and none stands nearer.
+
+WHAT IT COSTS (MEASURED, the test's print; 120 showings):
+- TWO PEAKS LOSE THE CHEST that drew it before: the iPad's peak of one at Text 150 (55% of the chest under the
+  card) and the upright phone's peak of five at Text 100 (73%). The cards stand as their files lay them.
+- the iPad's peak of five at Text 100 and 125 keeps the chest: the first row stands as composed, the second
+  14 higher, its seals over the first row's cards by 6 of their 22; the chest is exactly half under the cards.
+- every other peak stands as it stood.
+
+### MEASURED on c0f735529ded18a5d787b419a79b2a38ceaea5e4 (the code's head; this report is the one commit over it)
+
+- vitest, 137 files, 1523 passed, 0 failed, 2 skipped, 5 expected fail: tests/ui/binders (96 files),
+  tests/tools/git-reads.test.ts, tests/sim/cards, tests/sim/chests, and the twelve tests outside the binders'
+  folder that read chest.ts, results.ts or the hand's detail (tests/app/flow, results, results-rise, reveal,
+  defeat-art, mount-road, hand-moment/strike, chest-show/wiring; tests/world/kit/ui_kit.defeat_look,
+  ui_kit.element_marks; tests/doorways/mount-won-hold; tests/ui/chest-extras);
+- tsc --noEmit 0; plan-values --check 0; npm run build 0.
+- NOT RUN: the whole `npm test` (the lead's rule of the disk; 5.1 GB free). A run of the rest of tests/ui was
+  begun and stopped by me after eight minutes with three files done (all three green): not a figure.
+- src/data/MANIFEST.json not moved by me.
+
+### NOT DONE
+
+- the looks on the landed main (O1793, O1796, with the +0 plate on the upright phone at Text 150): begun on
+  the build of this head after the hand-in; no still is claimed here;
+- the three also-seen went to the mapper as lines, cause UNKNOWN until read.
+
 ## THE SAME LOOKS AT TEXT 125 AND TEXT 150 (O1793, O1796) on the scratch build, Dec 6, 2026, 8:05 PM MT (clock read)
 
 The lead's order of 7:19 PM MT, item (3). No file of the game changed; this section is the whole commit.
