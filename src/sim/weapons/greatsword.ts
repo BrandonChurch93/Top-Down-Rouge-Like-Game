@@ -4,7 +4,7 @@
 // a third cut, a full circle, a hit of its own. Every cut that lands adds Bleed. Area scales the radius, not
 // the arc; a crit rolls for each cut on each foe.
 import { proseNumber } from '../../data/index';
-import type { Json } from '../contract/index';
+import type { AnyShape, Json } from '../contract/index';
 import { addBleed, animScale, cycle, DEG, facingAngle, foes, hit, inSector, inWindow, LEFT, num, ownList, ownNumber, periodS, row, rowFlag, show, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial } from './shapes';
@@ -49,9 +49,15 @@ function tick(f: Fire): void {
   const side = ownList<number>(f.own, 'side');
   const round = ownList<number>(f.own, 'circle');
   const cuts = sideCuts + (circle ? 1 : 0);
+  // The tick the wind-up of a cut begins: the attack's start for the first, the end of the cut before for the rest.
+  let waitsFrom = startAt;
   for (let i = 0; i < cuts; i++) {
     const [from, to] = cutWindow(i);
-    if (!inWindow(f, startAt, from * scale, to * scale)) continue;
+    const hitFrom = startAt + f.ctx.ticks(from * scale);
+    const tellFrom = waitsFrom;
+    waitsFrom = startAt + f.ctx.ticks(to * scale);
+    const told = f.now >= tellFrom && f.now < hitFrom;
+    if (!told && !inWindow(f, startAt, from * scale, to * scale)) continue;
     const isCircle = i >= sideCuts;
     // Cut 1 is the left side, cut 2 the right, and so on by turns (l.124). A side cut reaches from half the
     // overlap past the facing to (arc - half the overlap) on its own side: the plan's angles, positive to
@@ -64,10 +70,21 @@ function tick(f: Fire): void {
     const lo = isCircle ? facing : grows ? facing - over : facing - arc + over;
     const hi = isCircle ? facing + TURN : grows ? facing + arc - over : facing + over;
     const taken = isCircle ? round : side;
+    const arcOf: AnyShape = { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: radius, dir: (lo + hi) / 2, halfAngle: (hi - lo) / 2 };
+    if (told) {
+      // THE TELL (the lead's ruling of Dec 6, 2026, 5:41 PM MT: "one show ... as the Lance has it, in the place
+      // and shape the strike takes, from the first tick of the wind-up; where the place can still move in the
+      // wind-up the show goes with it"): the arc this cut will be, as it lies round the knight on his facing on
+      // this tick. A shape of its own beside the cut's (`tell<cut>@`, phase `tell` for its whole life): no rule
+      // reads it and the cut keeps its start. To undo: this one `show`.
+      // PICK (BALANCE-weapons.md l.124 gives each cut its window, "hit from 0.12 to 0.27 s; cut 2 ...", and no
+      // wind-up of its own to the later cuts): the first cut is told from the attack's start; each later cut
+      // from the tick the cut before it ends, so one arc is told at a time, each on its own side.
+      show(f, `tell${i}@${startAt}`, arcOf, { from: tellFrom, until: hitFrom - 1, phase: 'tell' });
+      continue;
+    }
     // For the scene (contract 3, W1): the cut's whole arc for its whole window, one sector a cut.
-    show(f, `cut${i}@${startAt}`, { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: radius, dir: (lo + hi) / 2, halfAngle: (hi - lo) / 2 }, {
-      from: startAt + f.ctx.ticks(from * scale), until: startAt + f.ctx.ticks(to * scale) - 1,
-    });
+    show(f, `cut${i}@${startAt}`, arcOf, { from: hitFrom, until: startAt + f.ctx.ticks(to * scale) - 1 });
     strikeProps(f, (b) => inSector(b, at.x, at.y, radius, lo, hi));
     for (const e of foes(f.state)) {
       if (taken.includes(e.id) || !inSector(e, at.x, at.y, radius, lo, hi)) continue;
