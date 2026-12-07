@@ -54,7 +54,10 @@ function lanes(state: Parameters<SceneModel['tick']>[0], ids: readonly number[])
   const model = new SceneModel();
   model.tick(state, []);
   // A copy: the scene's items are its own, used again at the next picture.
-  const list = model.list(state, 0).filter((it) => it.kind === 'hazard' && ids.includes(it.id)).map((it) => structuredClone(it) as WorldItem);
+  // Less the mark's listing once more as its EDGES over the weapons' shapes (the scene's flip of
+  // MARK_EDGES_LISTED, src/scenes/level/kinds.ts, DrawItem.edges; the lead's order of Dec 6, 2026, 10:03 PM
+  // MT): this test reads how the mark is listed ON THE GROUND; its edges are held by edges.test.ts.
+  const list = model.list(state, 0).filter((it) => it.kind === 'hazard' && ids.includes(it.id) && it.edges !== true).map((it) => structuredClone(it) as WorldItem);
   expect(list.map((it) => it.id).sort()).toEqual([...ids].sort());
   return list;
 }

@@ -19,7 +19,7 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame, lookFor } from '../../world/index';
-import { endGateTick, shotLiftL, groundAlphaMax, groundShownAt, isGroundShape, listedInMarkShare, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
+import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, isGroundShape, listedInMarkShare, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { WashGate, WASH_TURN } from './wash';
@@ -72,7 +72,8 @@ function holdsMark(list: readonly DrawItem[]): boolean {
 }
 
 function isGroundLook(it: DrawItem): boolean {
-  return it.kind === 'shape' && isGroundShape(it.look);
+  // But the light of the wing sweep, which is listed outside the cap (kinds.ts, DrawItem.noCap).
+  return it.kind === 'shape' && isGroundShape(it.look) && it.noCap !== true;
 }
 
 /**
@@ -138,6 +139,8 @@ export const dimFacts = { runs: 0, relaid: 0, stencilParts: 0, turns: 0 };
 
 /** No list: between two pictures nothing is being laid. */
 const NO_ITEMS: readonly DrawItem[] = [];
+/** The one row of the knight's own store of boxes (LaidBoxes asks an id of a row; he is one): a name, no number of the game. */
+const RIDER_ROW = 0;
 
 /**
  * The most shapes made for their numbers kept before the view lets some go; past it the shapes the last
@@ -295,6 +298,35 @@ export class LevelView implements LevelScene {
   private bodyLaying = false;
   private bodyId = 0;
   /**
+   * The box of the knight's own pictures (src/contracts/world.ts, WorldSink.riderBox; the lead's order of Dec
+   * 6, 2026, 10:03 PM MT: "a way to ask the knights laid box", for a mark's `edges`, which are "never over
+   * the rider", game-plan/ENEMIES-lords.md l.31): of the tick's picture, and of the picture before a cut
+   * apart, as the bodies' boxes are kept. A store of his own and no row of the bodies': his item's id is 0,
+   * which an enemy may carry too. `riderLaid`: of the one being laid. `riderLaying`: whether the item being
+   * laid is the knight's own (kinds.ts, isKnight: not the ring of his safety), so that its pictures are noted.
+   */
+  private readonly riderWorld = new LaidBoxes();
+  private readonly riderGhost = new LaidBoxes();
+  private riderLaid = this.riderWorld;
+  private riderLaying = false;
+  /**
+   * The boxes a mark's edges are left out of (src/contracts/world.ts, WorldSink.coverBox; the lead's ruling of
+   * Dec 7, 2026, 3:12 AM MT, row (a): "both lines left out of the box of EVERY body laid in the picture and of
+   * every health mark, so over a foe stands only what addendum 029 ruled"): one row for each item of the kind
+   * `enemy` or `health` that laid a picture, in the order laid, of the tick's picture and of the picture
+   * before a cut apart, as the bodies' boxes are kept. A store of its own beside `laid`: that one is asked by
+   * a body's id and holds no health mark, this one is walked by its rows; a body's picture is noted in both
+   * (four compares a picture). `coverLaying`: whether the item being laid is of the two kinds.
+   * PICK (the ruling names no kept box; the contract's sentence marks it as mine): this picture's box alone,
+   * of a mark's maker too; the grown box of a maker stays `laidBox`. To undo: answer `grown.of` for a row
+   * whose body is a maker.
+   */
+  private readonly coverWorld = new LaidBoxes();
+  private readonly coverGhost = new LaidBoxes();
+  private cover = this.coverWorld;
+  private coverLaying = false;
+  private coverId = 0;
+  /**
    * What the standing solids laid at full strength (stood-cut.ts; the lead's ruling of Dec 5, 2026, 7:43 AM
    * MT: "no line where a raised solid stands"): of the tick's picture, and of the picture before a cut apart,
    * as the bodies' boxes are kept. `stood`: of the one being laid. `solidLaying`: whether the item being
@@ -310,7 +342,7 @@ export class LevelView implements LevelScene {
    * 13: this one word). The game sets it nowhere.
    */
   lineCut = true;
-  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']> } = {
+  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']>; riderBox: NonNullable<PictureSink['riderBox']>; coverBox: NonNullable<PictureSink['coverBox']> } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     // The twelfth number, `cutFoot` (cutFootOf below; src/contracts/world.ts, WorldSink.picture): a call with
@@ -332,6 +364,10 @@ export class LevelView implements LevelScene {
     markOver: (x0, y0, x1, y1) => markOver(this.marksLaying(), x0, y0, x1, y1, this.markOutset),
     // Of the pictures laid so far in the picture that is being laid (kit/REQUESTS.md R123; laid-box.ts).
     laidBox: (id) => this.boxOf(id),
+    // Of the knight's own pictures laid so far in the picture that is being laid (WorldSink.riderBox).
+    riderBox: () => this.riderLaid.of(RIDER_ROW),
+    // Of the pictures laid so far for each body and each health mark of the picture that is being laid (WorldSink.coverBox).
+    coverBox: (i) => this.cover.row(i),
     pointL: 0,
     pixelL: 0,
     widthPx: 0,
@@ -523,8 +559,9 @@ export class LevelView implements LevelScene {
   /**
    * The player's `highlight_enemy_attacks` (true: on) and the word of his `danger_mark_palette`, for the
    * painters of the danger marks (`sink.highlightAttacks`, `sink.markPalette`; kit/REQUESTS.md R30); null
-   * takes one back. Handed by the one who shows the scene, as the blood and the brightness are. Not in the
-   * contract of the scene yet.
+   * takes one back. Handed by the one who shows the scene, as the blood and the brightness are: the
+   * contract's two members (src/contracts/level-scene.ts, setHighlightAttacks and setMarkPalette; the lead's
+   * ruling of Dec 7, 2026, 12:28 AM MT). Both are the player's words and stand through reset().
    */
   setHighlightAttacks(on: boolean | null): void {
     if (on === null) delete this.sink.highlightAttacks;
@@ -639,6 +676,29 @@ export class LevelView implements LevelScene {
    */
   laidBox(id: number): LaidBox | null {
     return this.laidWorld.of(id);
+  }
+
+  /**
+   * The box on the ground, in L, about every picture the last draw() laid for the knight's own item, or null
+   * where it laid none for him (a stand-in's shapes, or he was not drawn). What `sink.riderBox` answers a
+   * painter at the picture's end (src/contracts/world.ts, WorldSink.riderBox), kept until the next draw():
+   * for the one who must know of a still where a mark's edges were left out (the marks' painter's ask of Dec
+   * 6, 2026, 11:54 PM MT). The box is the view's own, written again at the next asking: read it, do not keep it.
+   */
+  riderBox(): LaidBox | null {
+    return this.riderWorld.of(RIDER_ROW);
+  }
+
+  /**
+   * The box on the ground, in L, about the pictures the last draw() laid for ONE item of the kind `enemy` or
+   * `health`, the `i`-th of them counted from 0 in the order laid, in the tick's picture; null where `i` is
+   * no place of one (past the last, under 0, no whole number). What `sink.coverBox` answers a painter at the
+   * picture's end (src/contracts/world.ts, WorldSink.coverBox), kept until the next draw(): for the one who
+   * must know of a still where a mark's edges were left out. The box is the view's own, written again at the
+   * next asking: read it, do not keep it.
+   */
+  coverBox(i: number): LaidBox | null {
+    return this.coverWorld.row(i);
   }
 
   /**
@@ -818,6 +878,10 @@ export class LevelView implements LevelScene {
     this.marksGathered = false;
     this.laid = layer === this.ghost ? this.laidGhost : this.laidWorld;
     this.laid.reset();
+    this.riderLaid = layer === this.ghost ? this.riderGhost : this.riderWorld;
+    this.riderLaid.reset();
+    this.cover = layer === this.ghost ? this.coverGhost : this.coverWorld;
+    this.cover.reset();
     this.stood = layer === this.ghost ? this.stoodGhost : this.stoodWorld;
     this.stood.reset();
     const grown = layer === this.ghost ? null : this.grown;
@@ -840,6 +904,9 @@ export class LevelView implements LevelScene {
       this.item = i;
       this.bodyLaying = it.kind === 'enemy';
       this.bodyId = it.id;
+      this.riderLaying = isKnight(it);
+      this.coverLaying = it.kind === 'enemy' || it.kind === 'health';
+      this.coverId = it.id;
       this.solidLaying = standsWhole(it);
       if (this.solidLaying) this.stood.begin();
       // A mark with a maker stands in this picture: its maker's box is kept from picture to picture (GrownBoxes).
@@ -858,6 +925,8 @@ export class LevelView implements LevelScene {
     }
     if (this.run) this.endRun();
     this.bodyLaying = false;
+    this.riderLaying = false;
+    this.coverLaying = false;
     this.solidLaying = false;
     // After the last part of a layer that wrote the dim's bit, the bit is cleared.
     if (layer.ground && layer.ground.dimWritten) {
@@ -873,6 +942,8 @@ export class LevelView implements LevelScene {
     this.marksGathered = false;
     this.bodyLaying = false;
     this.laid = this.laidWorld;
+    this.riderLaid = this.riderWorld;
+    this.cover = this.coverWorld;
     // After every part of a picture that laid a wash, its count is ended.
     if (layer.tail) layer.tail.node.visible = layer.washed;
     this.hide(layer, layer.used);
@@ -1214,8 +1285,12 @@ export class LevelView implements LevelScene {
       this.dimTurn('write');
       const before = layer.used;
       const body = this.bodyLaying;
+      const rider = this.riderLaying;
+      const cover = this.coverLaying;
       const item = this.item;
       this.bodyLaying = false;
+      this.riderLaying = false;
+      this.coverLaying = false;
       this.stencilling = true;
       const sink = this.stencilSinkNow();
       const clear = this.shotClear;
@@ -1226,6 +1301,8 @@ export class LevelView implements LevelScene {
       }
       this.stencilling = false;
       this.bodyLaying = body;
+      this.riderLaying = rider;
+      this.coverLaying = cover;
       this.item = item;
       dimFacts.stencilParts += layer.used - before;
       this.dimTurn('written');
@@ -1244,7 +1321,11 @@ export class LevelView implements LevelScene {
     const run = this.run!;
     this.keeping = false;
     const body = this.bodyLaying;
+    const rider = this.riderLaying;
+    const cover = this.coverLaying;
     this.bodyLaying = false;
+    this.riderLaying = false;
+    this.coverLaying = false;
     this.dimTurn('in');
     const share = this.dimShare;
     for (const k of run) {
@@ -1255,6 +1336,8 @@ export class LevelView implements LevelScene {
     dimFacts.relaid += run.length;
     this.dimTurn('off');
     this.bodyLaying = body;
+    this.riderLaying = rider;
+    this.coverLaying = cover;
     this.run = null;
   }
 
@@ -1332,7 +1415,7 @@ export class LevelView implements LevelScene {
     pic.flat = flat;
     const anchor = texture.defaultAnchor;
     pic.anchor.set(ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5);
-    if (this.bodyLaying || (this.solidLaying && !add)) {
+    if (this.bodyLaying || this.riderLaying || this.coverLaying || (this.solidLaying && !add)) {
       // A body's picture, for `sink.laidBox` (R123): the stretch the frame holds of the picture (a trimmed
       // frame's `trim`, as `piece` holds a piece to it), about the picture's place, mirrored where it is.
       // A standing solid's, for the cut of a mark's line (stood-cut.ts): the same stretch.
@@ -1347,8 +1430,11 @@ export class LevelView implements LevelScene {
       const v0 = trim ? trim.y : 0;
       const u1 = trim ? trim.x + trim.width : w;
       const v1 = trim ? trim.y + trim.height : h;
+      // A body's and a health mark's, for `sink.coverBox` (the boxes a mark's edges are left out of): the same stretch.
+      if (this.coverLaying) this.cover.note(this.coverId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
       if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
-      else this.stood.picture(x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+      else if (this.riderLaying) this.riderLaid.note(RIDER_ROW, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
+      else if (this.solidLaying && !add) this.stood.picture(x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
     }
     pic.position.set(x, y);
     // The whole frame at the width and the height asked, in L, whatever its pixels; a negative one mirrors.
@@ -1495,7 +1581,9 @@ export class LevelView implements LevelScene {
     // The piece's own corner about the picture's place, turned with the picture.
     const ox = (u0 - px) * kx;
     const oy = (v0 - py) * ky;
+    if (this.coverLaying) this.cover.note(this.coverId, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
     if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
+    else if (this.riderLaying) this.riderLaid.note(RIDER_ROW, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
     else if (this.solidLaying && !add) this.stood.picture(x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
     if (rot === 0) pic.position.set(x + ox, y + oy);
     else {

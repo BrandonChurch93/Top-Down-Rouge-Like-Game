@@ -1,0 +1,154 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/wing-frost-proof.py. A LOOK: nothing cut, nothing wired, no take. MEASURED on the game's own stills (src/world/rider/dev/proof.mjs --wing with --frost <rank>), inside the sheet's cell: how many pixels the wing changes against the still of the same tick without it, under each rank of the frost; and the least number of pixels by which two stills the sheets set side by side differ.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "treeData": "0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0",
+ "replay": "replays/la1-1-none-seed-0.json",
+ "stage": 2,
+ "keys": {
+  "halt": "halt-1",
+  "gallop": "gallop-4"
+ },
+ "closeBoxL": [
+  -1.0,
+  -1.3,
+  1.0,
+  0.1
+ ],
+ "windows": {
+  "wide": {
+   "name": "wide screen",
+   "pxPerL": 106.66666666666667,
+   "ranks": {
+    "1": {
+     "the palest floor, halt": {
+      "foldedChangesPx": 817,
+      "spreadChangesPx": 1501
+     },
+     "the palest floor, gallop": {
+      "foldedChangesPx": 887,
+      "spreadChangesPx": 1432
+     },
+     "the darkest floor, halt": {
+      "foldedChangesPx": 823,
+      "spreadChangesPx": 1502
+     },
+     "the darkest floor, gallop": {
+      "foldedChangesPx": 901,
+      "spreadChangesPx": 1432
+     }
+    },
+    "2": {
+     "the palest floor, halt": {
+      "foldedChangesPx": 817,
+      "spreadChangesPx": 1501
+     },
+     "the palest floor, gallop": {
+      "foldedChangesPx": 887,
+      "spreadChangesPx": 1432
+     },
+     "the darkest floor, halt": {
+      "foldedChangesPx": 823,
+      "spreadChangesPx": 1502
+     },
+     "the darkest floor, gallop": {
+      "foldedChangesPx": 901,
+      "spreadChangesPx": 1432
+     }
+    },
+    "3": {
+     "the palest floor, halt": {
+      "foldedChangesPx": 817,
+      "spreadChangesPx": 1501
+     },
+     "the palest floor, gallop": {
+      "foldedChangesPx": 887,
+      "spreadChangesPx": 1432
+     },
+     "the darkest floor, halt": {
+      "foldedChangesPx": 823,
+      "spreadChangesPx": 1502
+     },
+     "the darkest floor, gallop": {
+      "foldedChangesPx": 901,
+      "spreadChangesPx": 1432
+     }
+    }
+   },
+   "theWingChangesTheSamePixelsUnderEveryRank": true
+  },
+  "phoneUpright": {
+   "name": "upright phone",
+   "pxPerL": 128.5889229720473,
+   "ranks": {
+    "1": {
+     "the palest floor, halt": {
+      "foldedChangesPx": 1211,
+      "spreadChangesPx": 2200
+     },
+     "the palest floor, gallop": {
+      "foldedChangesPx": 1284,
+      "spreadChangesPx": 2065
+     },
+     "the darkest floor, halt": {
+      "foldedChangesPx": 1194,
+      "spreadChangesPx": 2204
+     },
+     "the darkest floor, gallop": {
+      "foldedChangesPx": 1302,
+      "spreadChangesPx": 2077
+     }
+    },
+    "2": {
+     "the palest floor, halt": {
+      "foldedChangesPx": 1211,
+      "spreadChangesPx": 2200
+     },
+     "the palest floor, gallop": {
+      "foldedChangesPx": 1284,
+      "spreadChangesPx": 2065
+     },
+     "the darkest floor, halt": {
+      "foldedChangesPx": 1194,
+      "spreadChangesPx": 2204
+     },
+     "the darkest floor, gallop": {
+      "foldedChangesPx": 1302,
+      "spreadChangesPx": 2077
+     }
+    },
+    "3": {
+     "the palest floor, halt": {
+      "foldedChangesPx": 1211,
+      "spreadChangesPx": 2200
+     },
+     "the palest floor, gallop": {
+      "foldedChangesPx": 1284,
+      "spreadChangesPx": 2065
+     },
+     "the darkest floor, halt": {
+      "foldedChangesPx": 1194,
+      "spreadChangesPx": 2204
+     },
+     "the darkest floor, gallop": {
+      "foldedChangesPx": 1302,
+      "spreadChangesPx": 2077
+     }
+    }
+   },
+   "theWingChangesTheSamePixelsUnderEveryRank": true
+  }
+ },
+ "sheets": [
+  {
+   "file": "proof/Dusk Knight - The wing beside the frost, drawn by the game, wide screen, true size and 300 percent - 3263x2414.jpg",
+   "bytes": 2365643,
+   "quality": 92
+  },
+  {
+   "file": "proof/Dusk Knight - The wing beside the frost, drawn by the game, upright phone, true size and 300 percent - 3923x2742.jpg",
+   "bytes": 2967482,
+   "quality": 92
+  }
+ ],
+ "leastPixelsApartOfTwoStillsSideBySide": 441
+}

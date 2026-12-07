@@ -6,10 +6,10 @@
 // (src/sim/weapons/mutation.ts, the stage 3 of `blight`: "the spread's circle about the fallen body, on its
 // one tick"). Every expected number is read from the data or from the made run itself; none is typed.
 import { describe, expect, it } from 'vitest';
-import { planTable } from '../../../src/data/index';
+import { planTable, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, WeaponShape } from '../../../src/sim/contract/index';
-import { riderRadius, shapeCases } from '../../../src/scenes/level/kinds';
+import { deathBurstTicks, riderRadius, shapeCases } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
@@ -105,11 +105,19 @@ describe('the word of a mutation line on a death\'s burst', () => {
     expect(seen.size).toBe(SORTS);
   }, TEST_MS);
 
-  it('the burst lives no longer than the shortest death of the plan\'s clip table, so a flash on it lasts no longer than the death', () => {
+  // TURNED (the lead's ruling of Dec 7, 2026, 12:31 AM MT; before it: "the burst lives no longer than the
+  // shortest death of the plan's clip table"): the burst lives the plan's Steel fade, which is longer than
+  // every death of the clip table, so the spray outlives the fall; the stand-in's own figure stays no longer
+  // than the shortest death (the chest ring's sum reads it).
+  it('the burst at a death lives the plan\'s Steel fade, longer than every death of the plan\'s clip table; the stand-in\'s own figure stays no longer than the shortest', () => {
     const table = planTable('ENEMIES-behaviours').tables.find((t) => t.header[0] === 'Clip')!;
     const row = table.rows.find((cells) => cells[0] === 'Death')!;
     const lengths = row.slice(1).map((cell) => Number(/over ([0-9.]+) s/.exec(cell)![1]));
     expect(lengths.length).toBe(table.header.length - 1);
-    for (const s of lengths) expect(ticksOf(LIFE_S.burst)).toBeLessThanOrEqual(ticksOf(s));
+    expect(deathBurstTicks()).toBe(ticksOf(settingNumber('steel_blood_fade_s')));
+    for (const s of lengths) {
+      expect(deathBurstTicks()).toBeGreaterThan(ticksOf(s));
+      expect(ticksOf(LIFE_S.burst)).toBeLessThanOrEqual(ticksOf(s));
+    }
   }, TEST_MS);
 });

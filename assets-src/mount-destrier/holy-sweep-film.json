@@ -1,0 +1,40 @@
+{
+ "note": "PICKS of the film `the sweep's beat at Holy stage 3, as built beside ONE offer` (holy-sweep-film.mjs, holy-sweep-film.py; the lead's row of Dec 7, 2026, 8:09 AM MT): a film's picks and an OFFER's, no number of the game, NOTHING READ BY THE GAME. RULED on the film by the lead, Dec 7, 2026, 8:50 AM MT: `THE OFFER GOES INTO THE RIG AT BOTH GAITS AS MARKED (assets-src/mount-destrier/holy-sweep-film.json l.10), a WORKING PICK`: the rig's own marks (holy-three-rig-marks.json `sweep`, `beat`) now hold these figures and a test holds the two alike (tests/world/rider/sweep-at.test.ts); this file stays the record of the film of that ruling, whose AS BUILT is the rig of 65e24079 (run anew, the driver stops: an offer that is the rig's own differs from it on no tick). The film is scratch and is never committed. `window`: the window of the film. `boxL`: the cut round him, in L from his place on the ground. `floors`: which of the two pieces of floor found by measure (assets-src/rider/moment-proof.py floor-pick: 0 the palest, 1 the darkest). `leadTicks`, `tailTicks`: the ticks before and after each beat with the wing at rest. `sweeps`: how many beats one after the other. `slowTimes`: how many times slower the second pass is. `offer`: what the page lays in the place of the rig's `wing.raised.sweep` where the beat is whole, a wing and a gait: [L to the right, L down, degrees about the wing's root (clockwise for a rider looking right: the wing rises; LESS THAN NOTHING: the wing turns down)]; the ring is not moved. `tries`: the offers I looked at on stills before I picked (holy-sweep-film.mjs --tries).",
+ "window": "phoneUpright",
+ "boxL": [-1.6, -1.75, 1.1, 0.75],
+ "floors": [0, 1],
+ "leadTicks": 24,
+ "tailTicks": 24,
+ "sweeps": 2,
+ "slowTimes": 4,
+ "offer": {"near": {"gallop": [-0.06, 0.05, -30], "halt": [-0.08, -0.06, -14]}, "far": {"gallop": [0, 0, 0], "halt": [-0.1, 0, -40]}},
+ "tries": [
+  {"name": "A", "near": {"gallop": [0, 0, -25], "halt": [0, 0, 24]}, "far": {"gallop": [0, 0, 0], "halt": [0, 0, 24]}},
+  {"name": "B", "near": {"gallop": [0, 0, -40], "halt": [0, 0, 32]}, "far": {"gallop": [0, 0, 0], "halt": [0, 0, 32]}},
+  {"name": "C", "near": {"gallop": [0, 0, -55], "halt": [0, 0, 40]}, "far": {"gallop": [0, 0, 20], "halt": [0, 0, 40]}},
+  {"name": "D", "near": {"gallop": [-0.05, 0.05, -70], "halt": [0, 0, 32]}, "far": {"gallop": [0, 0, -30], "halt": [0, 0, 48]}},
+  {"name": "E", "near": {"gallop": [0, 0, -20], "halt": [0, 0, -30]}, "far": {"gallop": [0, 0, 0], "halt": [0, 0, 20]}},
+  {"name": "F", "near": {"gallop": [0, 0, -30], "halt": [0, 0, -45]}, "far": {"gallop": [0, 0, 0], "halt": [0, 0, 25]}},
+  {"name": "G", "near": {"gallop": [-0.06, 0.05, -30], "halt": [0, 0, -30]}, "far": {"gallop": [0, 0, 0], "halt": [0, 0, -30]}},
+  {"name": "H", "near": {"gallop": [-0.1, 0.02, -32], "halt": [0, 0, -20]}, "far": {"gallop": [0, 0, 12], "halt": [0, 0, 32]}},
+  {"name": "I", "near": {"gallop": [-0.06, 0.05, -30], "halt": [0, 0, 10]}, "far": {"gallop": [0, 0, 0], "halt": [0, 0, -30]}},
+  {"name": "J", "near": {"gallop": [-0.06, 0.05, -30], "halt": [0, 0, 16]}, "far": {"gallop": [0, 0, 0], "halt": [0, 0, -45]}},
+  {"name": "K", "near": {"gallop": [-0.06, 0.05, -30], "halt": [0, 0, 0]}, "far": {"gallop": [0, 0, 0], "halt": [0, 0, -35]}},
+  {"name": "L", "near": {"gallop": [-0.06, 0.05, -30], "halt": [-0.08, -0.06, -14]}, "far": {"gallop": [0, 0, 0], "halt": [-0.1, 0, -40]}}
+ ],
+ "offerWhy": "PICK, the painter's eye (the angles and the moves of `offer` above; NOT BUILT, a proof page's hand). GALLOP: the near wing turned the OTHER way about its root, down and out from the flank, and its root set a little back and down so that it clears his leg and the cape; of -20, -25, -30, -40, -55 and -70 degrees tried, -30 keeps the wing off the hooves (from -40 on it reads as a wing dragged on the ground). The far wing is NOT MOVED at the gallop: turned up it is the dark fan over the cape the lead faulted, turned down the horse hides it. HALT: the lead asked `a wider turn of the raised wings, the angle your pick`. Wider the SAME way (+24, +32, +40 tried: tries A, B, C) takes both wings behind his plume and makes them smaller, the gallop's fault again. So my pick turns them the OTHER way here too, out from his back: the near wing -14 degrees and set a little out from under the cape, the far wing -40 degrees and set back, so that the two fan open and the pale one grows to the eye.",
+ "verdict": "WHAT I SAW (my eye, STATED): I cannot play a film; I read it as its own pictures tick by tick at true size (four ticks of each gait on both floors, and the sheet). GALLOP: as built the near wing lifts under the cape and about half of it is lost where the beat is whole; in the offer it swings down across the hind quarter and stays whole and clear of the cape, the largest pale shape of the rider through the whole beat, and the dark fan over the cape is gone. It is NOT LONGER than at rest (one picture, never drawn larger than the pack holds it): it grows to the eye only against the built beat, not against the rest. HALT: as built the fan nods and one tick is hard to tell from the next; in the offer the pale wing leans out from his back and the dark one opens under it: the beat is told on both floors. MY PICK: the offer at both gaits, still a working pick: a wing that truly beats is a new picture.",
+ "faults": [
+  "one thing reads as another: at the gallop the wing turned down over the hind legs can read as a wing hung or let fall, or as a pale cloth of the horse, not as a wing struck out; at the halt the dark far wing under the pale one can read as its shade; at the halt the wings still read as the knight's own (the lead's known difference).",
+  "empty or unfinished area: at the gallop the far wing is not moved and not seen, so the beat is of one wing; the wing is no longer at WHOLE than at rest.",
+  "parts pass through each other: at the gallop the wing lies over the horse's hind legs and hides their stride where the beat is whole, and its tips come near the hind hooves on the keys the legs are gathered; its root slides a little under his leg; at the halt the root slides under the cape.",
+  "flat or plastic material: each wing turns as one stiff board about its root as before; no feather bends; no shade moves on the horse.",
+  "picture and light out of step: as built (the beat's ticks are not changed by the offer): the scene's light begins on the sweep's own tick, the wing is whole from the first whole tick after the beat's first share.",
+  "flicker or pop: none found on the film's pictures (the wing starts and ends slowly both ways; with the wing at rest the offer's picture is the built one byte for byte); UNKNOWN to my eye in motion.",
+  "blurry where it should be sharp: none found at true size.",
+  "does not match the approved picture: UNKNOWN to me (MU6-6 shows the wings still)."
+ ],
+ "paper": "18161C",
+ "crf": 20,
+ "most": 10000000
+}

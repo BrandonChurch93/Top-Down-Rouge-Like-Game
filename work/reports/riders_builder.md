@@ -3,6 +3,524 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BD: THE TRACE OF (2) THROUGH THE POWDER RING; THE CURE TRIED DID NOT REACH ITS BAR (LA1.5: 5 OF 20, THE BAR 13); RIDES_WITH EMPTY, THE SWITCH KEPT AND OFF (Dec 7, 2026, 7:14 AM MT)
+
+The lead's rulings of 6:39 AM and 6:53 AM MT: the cause first; then ONE sha, "EITHER the cure with (2) on, green,
+with the same twenty of LA1.5 and LA1.1 on the joins rules not under the rows with it off; OR RIDES_WITH empty,
+the switch kept and off". This sha is the second. The code is commit c89e0f39 over RIDERS-BC 3ece1769 (bots/policy.ts,
+tests/bots/boss-body.test.ts, one row in work/OWED.md); the sha handed in is that tree with this report over it.
+
+### 1. What this sha holds
+
+- `RIDES_WITH` (bots/policy.ts) is `{}`: every rider a file of bots/ makes rides with bossBody, keptArc and aimArc
+  OFF. He is the rider of RIDERS-BA bd54a2cc in every ride. The five makers of bots/ and the six owners' calls
+  outside still spread `RIDES_WITH` by name: nothing of theirs changes.
+- The switches `bossBody`, `keptArc`, `aimArc` stay built in the mind, off when absent, with their tests.
+- `RIDER_NOTE` (the line under the tables) says he reckons his way through a boss's body and that the switch is off.
+- tests/bots/boss-body.test.ts: the case that held `RIDES_WITH` to `{ bossBody: true }` holds it to `{}` and the
+  three switches off in a mind made with it; the count of makers that spread it is as it was. This is the ruling
+  turned, not an expect weakened: no other case of the file is touched.
+- tests/bots/courtier-ride.test.ts is not edited and is green again: the stored ride is the rider's again.
+- work/OWED.md: one row at the end of table H, id `RIDERS-BD-ii`, for (ii) below; the counts the mapper's script
+  wrote are not touched by me.
+
+### 2. MEASURED on this tree (c89e0f39, alone, 7:08:13 to 7:13:49 AM; 4,432 MB free at its start)
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `NO_COLOR=1 npx vitest run tests/bots`: 35 files passed of 35, 414 tests passed of 414, exit 0
+  (tests/bots/courtier-ride.test.ts among them, green again; tests/bots/boss-body.test.ts and kept-arc.test.ts too).
+- `npm run build`: exit 0 ("built in 9.28s").
+- A RUN THROWN AWAY, both times named: the same three commands on the same head, 7:02:26 to 7:07:53 AM, came out
+  the same (414 of 414, exits 0), but I read two scratch files with a script beside it, so it is not counted.
+
+NOT RUN: the whole `npm test` (no owner runs it before handing in); the twenty of LA1.1 with the cure; the tables
+of bots/out anew (after the landed sha); the campaign's record (not begun); no ride stored by me.
+
+### 3. The trace (all STATED: scratch probes on the join's rules 55cba148 with my policy 3ece1769, LA1.5, seed 2; no test holds a figure)
+
+- THE PARTING: tick 12,958 (step 13,118), in fight 1, no keg laid. 1.34 L off the Badger's rim the
+  rider with (2) on steers (-1000, 0), the rider with it off (-924, 383). ON dies at tick 19,049 after five Powder
+  Ring hits of 21.8; OFF clears the level with one.
+- THE PLUS: four kegs of radius 1.5 L, their middles 2.5 L from the Badger's middle, at -68, 22, 112 and -158
+  degrees in that ring; his body 0.6 L, the rider's 0.36, the rider's hurt radius 0.32; the tell 132 ticks (2.20 s).
+- ON, THE FIRST RING: tell from tick 13,470, live at 13,602. He stands 1.72 L from the Badger's middle on the arm at
+  -68. He has read that keg alone (ruling O10: a keg is read when he comes
+  within his own width of it). His seventeen headings by his own sums: standing 2,395; out sideways 1,116 to 1,386;
+  the heading (-707, 707) AT the body 855, the cheapest: by his sums it lands 1.03 L from the Badger's middle on
+  the far side (-157 degrees), and the marks of that way are read on the straight line there, a line through the
+  body. The rules take him to the rim at 13,488; he slides round it, crosses the free diagonal at 13,518 to
+  13,524, rides on and from 13,572 STANDS (steer 0, 0) at 41 degrees, 0.20 L inside
+  a keg by the rules' reach. It hits at 13,602.
+- AT 13,572, 0.50 s left, he has read all four kegs. By his own width about a mark (0.68 L:
+  hurt plus body) the pocket on the diagonal lies inside TWO kegs and costs more than a place inside ONE.
+- OFF, THE SAME RING (tell from 13,474): he steers at the body's middle, is held at the
+  rim on the diagonal between two arms, free by 0.03 to 0.2 L, and stays pressed there: unhurt. His error of
+  taking the middle for free ground parks him in the one free pocket.
+- THE QUESTION THAT DECIDES: YES. At the tell's start a place free of every mark, on a straight ride that crosses
+  no body, lay 1.12 L off: 0.27 s of the 2.20 s (by the rules' reach); by his own wider width 2.21 L, 0.54 s. At
+  13,572: 0.37 L, 0.09 s of the 0.50 s by the rules' reach; by his own width 2.24 L, 0.54 s, more than is left.
+  The fault is the rider's steering. Nothing went to the boss roles' builder.
+
+### 4. The cure tried, and why it is not in this sha
+
+- THE CURE (i), ruled YES at 6:53 AM: with (2) on, a mark is read at the places the slide leaves him after each
+  share of the look ahead (the way as ridden), not on the straight line to the slid place.
+- It is built on a branch of its own, NOT handed: `agent/riders-t56-way`, 98c24631 (bots/policy.ts: `wayAsRidden`,
+  `wayOf`, `BodyStop`, one PICK) and 20a255bc (tests/bots/boss-body.test.ts: four cases more). MEASURED there: red first,
+  7:00:27 AM, 2 failed and 9 passed with the cure's line given back as null; with the cure, 7:00:36 AM, 1 failed
+  and 10 passed. THE ONE RED IS THE NAMED TEST: "the Badger's first ring of LA1.5, seed 2: on, he leaves the arm
+  sideways and does not ride at the body". With the way as ridden he still takes the heading (924, -383), slid at
+  the body, in the scene laid from the data (the body's radius, card Bo3's four kegs, its tell). That branch is
+  red by that one test and is mailed as no hand-in.
+- THE BAR, MEASURED AS A PROBE (STATED until a test holds it): the same twenty first rides of LA1.5 on the join's
+  rules with (2) on and the cure, alone, 6:55:37 to 6:59:39 AM: 5 clears of 20 (seeds 4, 6, 8, 15, 18). Under 13.
+- MY FORECAST WAS WRONG: I wrote "ring hits fall well under 71"; they are 68. Read one keg at a time, the way out
+  of the arm he stands on leads past the body into the next arm, and at the rim (ii) holds him in a keg.
+- (ii), NOT TOUCHED (the lead's ruling): by his own width of 0.68 L no place at the rim is free, so standing in
+  one keg is his cheapest place; and a mark that does not hurt yet costs him what it costs while it hurts. It is
+  the OFF rider's too. Row `RIDERS-BD-ii` in work/OWED.md.
+
+### 5. The two twenties on the join's rules (all STATED: probes; the plan's row is game-plan/BALANCE.md l.509, level 5 of land 1, 88 percent of 40 seeds)
+
+| The same twenty first rides | LA1.5 clears | LA1.5 falls, by the fight that holds them | Powder Ring hits, fight 1 | LA1.1 clears |
+|---|---|---|---|---|
+| The plan (BALANCE.md l.509) | 88 percent | | | |
+| (2) OFF: the rider of this sha | 13 of 20 (65 percent) | 2 before fight 1; 2 in fight 1 (the Badger); 1 after fight 1; 2 in fight 2 | 27 | 17 of 20 |
+| (2) ON (3ece1769) | 5 of 20 (25 percent) | 2 before fight 1; 9 in fight 1 (the Badger); 3 after fight 1; 1 after fight 2 | 71 | 17 of 20 |
+| (2) ON with the cure (i) (98c24631) | 5 of 20 (25 percent) | 2 before fight 1; 10 in fight 1; 3 after fight 1 | 68 | NOT RUN |
+| (2) ON with aimArc (17635091) | 9 of 20 (45 percent) | 9 in fight 1; 2 after fight 1 | 71 | 18 of 20 |
+
+The test rider is blind to a wind-up with no mark. Fight 1 of LA1.5 is the Badger's (Powder Ring, Keg Lob, Fuse
+Roll). Of the ten of the cure's row that died in fight 1 the last hit was a Powder Ring 8 times, a Keg Lob twice.
+No number of BALANCE.md moves on these rows. Ridden when: off 6:28:21 to 6:35:00 AM, on 6:16:14 to 6:21:56 AM, the
+cure 6:55:37 to 6:59:39 AM, aimArc 6:21:57 to 6:27:41 AM; LA1.1 in RIDERS-BC below.
+
+### 6. What stored thing moves, and who makes it anew
+
+- By this sha: no stored ride should move against RIDERS-BA bd54a2cc, the rider being that rider with every
+  switch off (STATED). MEASURED of it only what tests/bots holds: the stored rides' tests of this tree are green
+  in the run of section 2, the Lantern Courtier's ride among them. The stored rides were not ridden anew by me.
+- Against 8df94fc8 and 3ece1769, which stand as handed and do not join: nothing of theirs was stored.
+- STATED by the lead's mail of 6:53 AM: the enemies' builder's rev 5 (23b274a0, `stepInView`) moves the stored
+  ride replays/la7-5-all-seed-0.json at step 4,241; it is made anew by the capture builder in his ONE recording
+  on the join. Not measured by me.
+- The six owners' calls (STATED by their mails: capture, tools/lib/judged-ride.mjs and tools/playproof.mjs; the
+  enemies' two tests; the scene's three dev scripts, d67f7aea, mailed 7:08 AM; the rider and field's, the marks'
+  painter's, the boss roles') take `RIDES_WITH` by name whatever it holds: with it empty their rider is the rider
+  they had. Not run by me.
+
+### 7. PICKs
+
+None new in this sha. On `agent/riders-t56-way` one: bots/policy.ts, `wayAsRidden` (the shares a mark is read at
+on a slid way are the ones of a straight way, each slid by itself).
+
+### 8. Over the landed main (added 7:26 AM MT, Dec 7)
+
+The lead's mail of 7:18 AM: round T56 is landed on main, c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9; "ONE sha over
+c1274b26 with the landed main merged under your work (merge, never rebase, never force), measured anew on the
+merged tree, src/data/MANIFEST.json said moved or not, every stored ride that moves named".
+
+- The merge is 6f8e31c8 (fetched by its full sha, 4,432 MB free before, 4,197 MB after the merge). Two conflicts
+  closed by hand: work/OWED.md (the landed table H taken whole, my one row RIDERS-BD-ii after it: one line differs
+  from the landed file) and this file (RIDERS-AY, written on the join, set between AZ and AX).
+- MEASURED on 6f8e31c8, alone, 7:19:49 to 7:26:23 AM: `npx tsc --noEmit -p .` exit 0; `NO_COLOR=1 npx vitest run
+  tests/bots` 35 files of 35, 415 tests of 415 passed, exit 0; `npm run build` exit 0 ("built in 10.55s").
+- src/data/MANIFEST.json: NOT MOVED by me. MEASURED: `git diff --quiet c1274b26 -- work/PICKS.md src/data` on the
+  merged tree, exit 0. Against the landed main the merged tree differs in bots/ (nine files and the campaign's
+  record of RIDERS-AX), tests/bots/ (five files), work/OWED.md and this file, and in nothing else.
+- Stored rides: none named as moving by this sha. MEASURED only so far: the stored rides' tests of tests/bots are
+  green on the merged tree (the Lantern Courtier's among them). The rides were not ridden anew by me, and
+  bots/out/LA1.1.md is not made anew or checked on this tree (it waits for the head the lead names).
+- NOT RUN: the whole `npm test`; the tables; the campaign.
+
+## RIDERS-BC: THE NEW WORDING OF THE KEPT ARC (HE AIMS FOR THE STEP A WIND-UP BEGINS), A SWITCH OF ITS OWN, OFF; AND A FINDING: ON THE JOIN'S RULES THE BOSS'S BODY ON MAKES LA1.5 FALL FROM 13 TO 5 (Dec 7, 2026, 6:36 AM MT)
+
+The lead's ruling of 5:20 AM ("THE NEW WORDING OF (1), a switch of its own or in place of the first, your pick: the
+rule reads the facing on the step a cuts wind-up begins, so he AIMS FOR THAT STEP. On the steps from K before the
+next wind-up of his first weapon can begin, to that step, he counts the bodies ahead of the heading he chooses,
+whether an arc stands or not. On every other step on which an arc stands he counts the bodies inside the kept arc
+for every heading alike. With no arc standing, as today. K is your pick by how long he needs to turn a quarter,
+logged as a pick. Red first on the policy alone"). The code is commit 17635091 (bots/policy.ts,
+tests/bots/kept-arc.test.ts), over RIDERS-BB 8df94fc8; the sha handed in is that tree with this report over it.
+
+### 1. What is built
+
+- `MindOptions.aimArc` (bots/policy.ts), a switch of its own, off when absent, named by no file of bots/ but
+  policy.ts and not in RIDES_WITH. On, it is the whole of the new wording, whatever keptArc says:
+  with no arc of his first weapon standing he counts the bodies ahead of a heading, as today; with a tell standing,
+  or a live arc that has K steps or more to its last, he counts the bodies inside the kept arcs for every heading
+  alike; with live arcs alone and the last of them on one of its last K steps he counts the bodies ahead of the
+  heading he chooses (`aimsNow`).
+- `thoughtSteps(mind)`: the steps from one thought of his to the next, the sum `decide` held inline (no sum moved).
+- keptArc is as it was (the first wording), and both are off in every rider of bots/.
+
+TWO PICKS, each marked in the code at `aimsNow`:
+- K (the ruling: "your pick by how long he needs to turn a quarter"; game-plan/BALANCE-feel.md l.263,
+  `rider_turn_instant`): K is thoughtSteps, the steps between two thoughts. A turn costs him no step, so all he
+  needs is to choose: of any K steps running he thinks on exactly one, and the heading of that thought is the one he
+  holds on the step after them. Computed from the data's step rate and OWN.thinksPerS; no number typed.
+- THE STEP THE NEXT WIND-UP CAN BEGIN (the state shows no shape before its wind-up and says of none which cut
+  follows; the weapon's own timers are the weapons' and are not read): read from the arcs that stand. No tell
+  standing and the last live arc within K steps of its last tick: the step after it is the first on which a wind-up
+  can begin. A tell that stands is a wind-up begun and its facing read: he aims at nothing while it stands. After
+  the last cut of an attack the next wind-up may begin later than this reads; from that step on no arc stands and he
+  counts ahead as today.
+
+RED FIRST, MEASURED (`NO_COLOR=1 npx vitest run tests/bots/kept-arc.test.ts`):
+- 5:54:35 AM, the switch named and plumbed, the change not written: 4 failed, 11 passed of 15 (the four: a live cut
+  with K steps or more left is the kept arc; a tell is the kept arc on every step; the last arc to end says it; on
+  beside the first switch the new wording rules).
+- 5:55:31 AM, the change written, with tests/bots/boss-body.test.ts beside it: 22 of 22.
+
+MEASURED on 17635091, alone, 5:57:01 to 6:02:18 AM: `NO_COLOR=1 npx vitest run tests/bots` 35 files, 413 passed,
+1 failed (tests/bots/courtier-ride.test.ts, the stored ride of RIDERS-BB, which the lead ruled goes green by the
+capture builder's one recording); `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0. The whole npm test: NOT
+RUN.
+
+### 2. Ridden on the join's rules (STATED: my probe, not a test)
+
+The same twenty first rides, each ride of twenty alone, four abreast. The rules: riders-t56-join 55cba148 (the join
+aaae4d6a; its src/sim/weapons/greatsword.ts is byte for byte that of the trial's head fb988620, read by gh api), with
+bots/policy.ts and bots/solids.ts of 17635091 laid over it. LA1.5 starts as the campaign's record has it (the gold
+banked on arrival 5,129.47; /tmp/t56/harm2.mjs). These are NOT the landed rules: the rides the ruling asks for are
+ridden again on the sha the lead sends.
+
+| Level, rules | bossBody | aimArc | Clears of 20 | Where the rides fall | Other |
+|---|---|---|---|---|---|
+| LA1.1, join | off | off | 17 | seeds 1, 3, 18, all before fight 1 | touch 302, tell 26, boss 44, hound Cut-in 15 (the 5:06 AM mail) |
+| LA1.1, join | ON | off | 17 | seeds 1, 3, 18, all before fight 1 | touch 293, tell 20, boss 24, hound Cut-in 13 (6:02:36 to 6:08:32 AM) |
+| LA1.1, join | ON | ON | 18 | seed 2 in fight 1, seed 3 before fight 1 | touch 285, tell 10, boss 36, hound Cut-in 3 (6:08:34 to 6:15:38 AM) |
+| LA1.5, join | off | off | 13 | 2 before fight 1, 2 in fight 1, 1 after it, 2 in fight 2 | Powder Ring hits 27 (6:28:21 to 6:35:00 AM) |
+| LA1.5, join | ON | off | 5 | 2 before fight 1, 9 in fight 1, 3 after it, 1 after fight 2 | Powder Ring hits 71 (6:16:14 to 6:21:56 AM) |
+| LA1.5, join | ON | ON | 9 | 9 in fight 1, 2 after it | Powder Ring hits 71 (6:21:57 to 6:27:41 AM) |
+| LA1.5, main 82bb6099 | off | off | 7 | 1 before fight 1, 9 in fight 1, 3 after it | (RIDERS-BA) |
+| LA1.5, main 82bb6099 | ON | off | 14 | 1 before fight 1, 2 in fight 1, 3 after it | (RIDERS-BA) |
+
+The fights of LA1.5: 1 the Bombardier, 2 the Skylord, 3 the Breaker.
+
+BY THE LEAD'S RULE FOR (1) ("ON only if LA1.1 rises over 17 and LA1.5 does not fall under the row of (2) alone"), on
+these rules: LA1.1 18 over 17, by one ride of twenty (two deaths turn to clears, one clear to a death in fight 1);
+LA1.5 9 against 5 for (2) alone. Both hold on the join's rules. Not decided here: the rides on the landed sha decide.
+
+### 3. THE FINDING: the boss's body ON, on the join's rules, makes LA1.5 fall
+
+On main's rules the switch took LA1.5 from 7 to 14 clears, and the lead ruled it ON on that. On the join's rules it
+takes LA1.5 from 13 to 5: nine of twenty die in the Bombardier's fight (last hit: Powder Ring 6, Keg Lob 2, Fuse
+Roll 1), and the Powder Ring's hits go from 27 to 71. Mailed to the lead at 6:35 AM.
+- What moved between the two rules, STATED from `git diff riders-t56 riders-t56-join`: src/sim/boss/bombardier.ts on
+  the join walks him in toward the ring's middle before a Powder Ring, so that the plus of four rings is whole
+  (`walksIn`, `ringNow`; the lead's ruling of Dec 6, 4:52 PM). src/sim/rider/index.ts holds the let-go.
+- Why the switch then harms: UNKNOWN. A guess, not measured: beside the boss's body is the gap of the plus; the
+  rider with the switch off rides at the body and is held at its rim by the rules, in the gap; the rider with it on
+  knows he cannot pass and turns away, into a keg.
+- Nothing is pulled back: 8df94fc8 stands as handed. To undo (2): RIDES_WITH empty, one line.
+
+### 4. The riders made outside bots/: each owner's answer (the lead's ruling of 5:54 AM), file by file
+
+Each owner was sent one line at 5:56 AM with his file and call. No file of theirs is written by me.
+- tools/lib/judged-ride.mjs l.78 and tools/playproof.mjs l.1394 (the capture builder, 5:56 AM): TAKEN, both his;
+  in his one commit of the round after, over the head that holds 8df94fc8, red first; then the one recording.
+- tests/sim/enemies/flanker-weight.test.ts l.101 and tests/sim/enemies/sapper-boss-wave.test.ts l.93 (the enemies
+  builder, 5:57 AM): both TAKEN; not built yet; one rev over 8df94fc8, the Sapper test's seeds measured anew.
+- tests/sim/rider/way-out-door-rides.test.ts l.130 (the rider and field builder, 5:58 AM): TAKEN; owed by him, one
+  line, when a head that holds 8df94fc8 is under his tree.
+- src/world/marks/dev/ride.mjs l.54 (the marks painter, 5:58 AM): TAKEN; not edited yet, in his first hand-in over a
+  main that holds 8df94fc8; not run until the lead gives him a ride.
+- src/scenes/level/dev/dim-proof.mjs l.61, ground-cap.mjs l.68, ground-textures.mjs l.213 (the scene builder,
+  5:58 AM): all three TAKEN; in his next sha, over 19f51796.
+- tests/sim/boss/runner-chase.measure.test.ts l.182 (the boss roles builder, 6:02 AM): TAKEN; written when a main
+  that holds RIDES_WITH is under his branch; the file is skipped unless RUNNER_CHASE is set.
+None keeps it off. Each of them waits on the lead's word on the finding of section 3.
+
+### 5. NOT DONE
+
+- The rides of twenty on the landed rules, the row of LA1.5 beside the plan's 88 and the tables of bots/out: they
+  wait on the landed sha.
+- The cause of section 3: not traced. The campaign: not begun. The whole npm test: not run. Free disk: 4452 MB.
+
+## RIDERS-BB: THE BOSS'S BODY IS ON FOR EVERY RIDER A FILE OF bots/ MAKES; ONE RED, NAMED (THE COURTIER'S STORED RIDE) (Dec 7, 2026, 5:50 AM MT)
+
+The lead's ruling of 5:20 AM ("bossBody: GOES ON for every rider the tables are made by ... ONE more sha over
+bd54a2cc that turns it on where the riders are made, red first") and of 5:23 AM ("With the ON sha name every red one
+by one: the test, the stored thing it reads, who makes that anew and how long it takes"). The code is commit bf8a0fbd
+(bots/policy.ts, command.ts, campaign-ride.ts, stand-ride.ts, record.ts, levels-ride.ts, tests/bots/boss-body.test.ts,
+tests/bots/courtier-ride.test.ts); the sha handed in is that tree with this report over it and nothing else.
+
+### 1. What is built
+
+- `RIDES_WITH` (bots/policy.ts): the switches every rider of bots/ rides with, named once: `{ bossBody: true }`.
+  The five files of bots/ that make a rider (command.ts, campaign-ride.ts, stand-ride.ts, record.ts, levels-ride.ts)
+  each make him as `makeMind({ ...RIDES_WITH, ... })`. makeMind's own default stays off, and the kept arc stays off
+  (no file of bots/ but policy.ts names it). RIDER_NOTE, the line every table carries, says he takes the boss's body
+  as solid.
+- No number of the game moves; nothing outside bots/ and tests/bots/ is touched.
+- RED FIRST, MEASURED (`NO_COLOR=1 npx vitest run tests/bots/boss-body.test.ts`): 5:22:19 AM, the new case written
+  and the change not: 1 failed, 12 passed. 5:23:00 AM, the change written: 13 of 13.
+
+### 2. Every red, one by one (MEASURED on bf8a0fbd, alone, 5:44:37 to 5:50:02 AM)
+
+`NO_COLOR=1 npx vitest run tests/bots`: 35 files, 404 passed, 1 failed, exit 1. `npx tsc --noEmit -p .`: exit 0.
+`npm run build`: exit 0 ("built in 10.10s"). The whole npm test: NOT RUN.
+
+THE ONE RED: tests/bots/courtier-ride.test.ts, "is the ride this tree's rider rides: his inputs to the end of her
+fight are the file's".
+- The stored thing it reads: replays/la7-5-all-seed-0.json (level LA7.5, rider all, seed 0), stored on build
+  d98a70f4e by a rider who rode into her body.
+- Why it is red: the test makes the rider as bots/record.ts makes him (now with RIDES_WITH) and rides the stored
+  start and seed anew. His inputs are the file's up to input 1,746 of 2,150 (tick 13,272, 672 steps after the
+  file's first boss warning at tick 12,600); there he steers another way. The fight still ends with her killed.
+  With the mind of the test made as before (no RIDES_WITH) the same case is green (5:23:10 to 5:27:54 AM, the tree
+  of this sha but for that one line of the test: 35 files, 405 of 405): the red is the stored ride alone, not a
+  fault of the rule.
+- Who makes it anew: the capture builder (the lead's word of 12:53 AM, "Record no stored rides yourselves"), by
+  `node bots/run.mjs --record replays` on the tree of the round.
+- How long: the six of replays/ took 563 s when I last recorded them into scratch (9:36:05 to 9:45:28 PM, Dec 6, on
+  37e4a399, MEASURED then); the capture builder's own checks over them are UNKNOWN to me.
+
+NO OTHER TEST OF tests/bots IS RED. The tests outside tests/bots that ride through a maker of bots/, run alone on the
+tree of this sha before its commit, 5:30:56 to 5:44:16 AM, MEASURED: tests/world/rider/ride-view.test.ts,
+tests/sim/rider/camera-knight-clear.test.ts, tests/capture/judged-ride.test.ts, tests/capture/players-ride.test.ts,
+tests/capture/barrier-rides.test.ts, tests/capture/judged-set.test.ts, tests/tools/gate-record.test.ts,
+tests/tools/picks-unnamed.test.ts, tests/tools/picks.test.ts: 9 files, 326 of 326, exit 0. Every other test outside
+tests/bots: NOT RUN, UNKNOWN.
+
+### 3. Stored things no test reds on, that the switch makes stale (STATED)
+
+- replays/: the other five rides (la1-1-none-seed-0, la1-1-death, la1-1-all-seed-0, la1-1-death-revive,
+  la1-5-all-seed-0). Each still plays equal from its file (tests/capture/players-ride.test.ts above, played whole),
+  but the README's line that each is the run the rider of this tree rides holds only after the record is made anew.
+  The capture builder's, the same command and the same 563 s.
+- bots/out/LA1.1.md: mine (20 seeds a rider, build ca24bd00d). About 34 minutes when last made
+  (`node bots/run.mjs --level LA1.1 --seeds 20 --out bots/out/LA1.1.md`, STATED from my notes), made anew on the
+  tree that lands.
+- bots/out/levels.md and bots/out/held.md: the capture builder's; how long is UNKNOWN to me.
+- bots/records/campaign-la1-0d23a57c-2026-12-07.json: mine; the whole campaign, 12,019 s (3 h 20 min) when last
+  run. NOT begun, by the lead's word.
+- The gate records (tools/gate.mjs rides through bots/levels.mjs and bots/run.mjs): the tools builder's and the
+  lead's; NOT RUN by me.
+
+### 4. Riders made outside bots/, which this sha does not turn (not mine to write)
+
+Each makes its own mind by `makeMind(` without RIDES_WITH, so each still rides into a boss's body:
+tools/lib/judged-ride.mjs (the judged rides), tools/playproof.mjs, src/world/marks/dev/ride.mjs,
+src/scenes/level/dev/dim-proof.mjs, ground-cap.mjs, ground-textures.mjs, and four tests of tests/sim
+(boss/runner-chase.measure, rider/way-out-door-rides, enemies/sapper-boss-wave, enemies/flanker-weight). To turn
+one, its owner spreads `RIDES_WITH` of bots/policy.ts into its `makeMind(`.
+
+### 5. NOT DONE
+
+- The new wording of (1) (he aims for the step a wind-up begins): the next sha.
+- The rides of twenty and the tables of bots/out on the landed tree: after the lead sends its sha.
+- The campaign: not begun. The whole npm test: not run. Free disk at this stamp: 4454 MB.
+
+## RIDERS-BA: TWO SWITCHES OF THE RIDER, BOTH OFF (THE KEPT ARC; THE BOSS'S BODY), RED FIRST, AND RIDDEN ON: LA1.5 CLEARS 14 OF 20 WITH THE BOSS'S BODY ON; LA1.1 STAYS AT 17 WITH THE KEPT ARC ON (Dec 7, 2026, 5:05 AM MT)
+
+The lead's order of 4:11 AM ("YES TO BOTH, bots/ alone, as you worded them ... each behind a switch of its own, OFF as
+the default ... red first, on the policy alone ... then ridden with the same probe and the same twenty ... ONE sha over
+2ea13c14"). The code is commit 816db3bd (bots/policy.ts, bots/solids.ts, tests/bots/kept-arc.test.ts,
+tests/bots/boss-body.test.ts); the sha handed in is that tree with this report over it and nothing else.
+
+### 1. What is built
+
+- `MindOptions.keptArc` (bots/policy.ts), off when absent. On: while an arc of his first weapon stands in
+  state.shapes as a tell or live (`keptArcs`: slot 0, his first weapon, a sector, no show of one step, no shot in
+  flight), the bodies he fights are counted INSIDE that arc, once, for every heading alike; the bodies ahead of a
+  heading are counted only on the steps no such arc stands. Counted for every heading alike, the cut turns him
+  nowhere: on those steps his goal, the marks and what lies loose steer him.
+- `MindOptions.bossBody` (bots/policy.ts), off when absent. On: the place a heading takes him to (`ridesTo`, the
+  place steerOf judges a heading by) is where the body of the fight's boss leaves him: the body is one more round
+  solid in the slide of bots/solids.ts (`slideTo`), after the field's. The way to his goal (`wayRound`) is as it was.
+- OFF IS TODAY: no file of bots/ but policy.ts names either switch (each test file holds that), so no command, no
+  stored ride and no table can turn one on. With both off the sums are the ones of 2ea13c14 (the slide is the same
+  call; section 2 and 3, the rides with both off).
+- bots/solids.ts: `slideTo` and `solidsWithin` take a thing by its shape alone (`Stop`), so that a body can stand in
+  the list beside a solid. No sum of it moves.
+
+RED FIRST, MEASURED (`NO_COLOR=1 npx vitest run tests/bots/kept-arc.test.ts tests/bots/boss-body.test.ts`):
+- 4:19:35 AM, the switches named and plumbed, the change not written: 4 failed, 8 passed of 12. The four are the
+  cases with a switch ON (kept arc: "the pack turns him no more", "the step the cut is over he counts the bodies ahead
+  again"; boss body: "the heading at the body's middle takes him to its rim and no farther", "in a mark he has read
+  ... on he steers for a place that is out of the mark and off the body"). The eight that held are the cases with the
+  switch OFF equal to today, and the scenes.
+- 4:20:48 AM, the change written: 12 of 12.
+- A run before it, 4:18:46 AM (5 failed, 7 passed), is not the red I count: one of its five was my own comment in
+  bots/solids.ts naming the switch, and the last boss-body case did not yet tell ON from OFF. Both mended in the
+  tests before the change was written.
+
+### 2. LA1.1, the twenty first rides, on the JOIN's rules
+
+Tree: 55cba148 (the join aaae4d6a under my RIDERS-AY; data 136ea754) with bots/policy.ts and bots/solids.ts of
+816db3bd laid over it in the working tree, put back after each (git status clean after each). The probe is
+/tmp/t56/harm2.mjs as in RIDERS-AZ, with the switches read from the environment into its own makeMind. The join's
+rules are the ones that hold the Greatsword's facing through a cut and show its tells; main's do neither.
+
+| Rider | Ridden | Clears | Touch hits | Tell hits | Boss hits | Hound touches | Hound Cut-in hits |
+|---|---|---|---|---|---|---|---|
+| The table before (data 0d23a57c) | STATED from the table | 19 | 268 | 10 | 39 | 230 | 4 |
+| The join (RIDERS-AZ) | 2:34 to 2:39 AM | 17 (deaths seeds 1, 3, 18) | 302 | 26 | 44 | 260 | 15 |
+| Both switches OFF, the new code | 4:22:09 to 4:27:44 AM | 17 (deaths seeds 1, 3, 18) | 302 | 26 | 44 | 260 | 15 |
+| (1) the kept arc ON | 4:27:45 to 4:33:34 AM | 17 (deaths seeds 1, 3, 4) | 261 | 17 | 54 | 226 | 11 |
+| (1) and (2) ON | 4:33:35 to 4:39:06 AM | 17 (deaths seeds 1, 3, 4) | 244 | 21 | 32 | 206 | 12 |
+
+- Both off: 20 of 20 rides equal the join's in route, steps and kills.
+- THE KEPT ARC DOES NOT BRING THE 19 BACK. Seed 18 clears again; seed 4, which cleared on the join, dies at 146.6 s
+  (before the first fight); seeds 1 and 3 die as on the join. All three deaths lie before the first fight, so the
+  boss's body moves none of them (the same three seeds, the same seconds, with both on).
+- The tell hits come down from 26 to 17 and the hound's Cut-in from 15 to 11; the old table's are 10 and 4. Touch
+  hits come down from 302 to 261 (hound touches 260 to 226). The median of kills falls from 4,334 to 3,828 a ride:
+  he turns at fewer packs.
+- WHY HE STILL RIDES OTHERWISE THAN BEFORE THE HELD FACING, my reading, one ride looked at (seed 0 on the join,
+  switches off, 4:57 AM): an arc of his first weapon stands on 26,191 of his 42,146 steps (62.1%); the steps with
+  none come in 669 stretches, 30 steps long at the median (half a second; he thinks 20 times a second). The next
+  cut reads its facing on the first step of its own wind-up, which is a step an arc stands on. So with (1) on he
+  aims a cut only in those stretches, and the facing the cut takes is the one he last rode in. On main's rules the
+  same count is 15,774 of 41,266 steps (38.2%), live arcs alone.
+
+### 3. LA1.5, the twenty first rides, on the rules of this sha's own tree (main 82bb6099, data 0d23a57c)
+
+The probe is /tmp/t56/harm3.mjs as in RIDERS-AZ (the gold banked on arrival read from the campaign's record), with the
+switches read from the environment.
+
+| Rider | Ridden | Clears | Deaths before / in / after fight 1 | Powder Ring hits he had read (health) | All Powder Ring hits (health) | Health lost in fight 1, all rides |
+|---|---|---|---|---|---|---|
+| RIDERS-AZ (8d1edad1) | 4:02 to 4:07 AM | 7 | 1 / 9 / 3 | 38 (820.4) | 57 (1,231.6) | 1,872.0 |
+| Both switches OFF, the new code | 4:39:06 to 4:43:36 AM | 7 | 1 / 9 / 3 | 38 (820.4) | 57 (1,231.6) | 1,872.0 |
+| (2) the boss's body ON | 4:43:37 to 4:50:46 AM | 14 | 1 / 2 / 3 | 20 (432.0) | 35 (756.0) | 1,377.6 |
+| (1) and (2) ON | 4:50:46 to 4:57:14 AM | 14 | 0 / 3 / 3 | 26 (559.8) | 39 (836.2) | 1,281.0 |
+
+- Both off: 20 of 20 rides equal the campaign's record (route, steps, kills, level, gold).
+- (2) ON: seeds 0, 2, 10, 12, 13, 14, 16 and 19 clear that died; seed 5 dies (after the first fight) that cleared.
+  The two deaths left in the first fight both end on a Powder Ring. One ride of twenty is as with the switch off
+  (seed 3, which dies before the fight). The first fight lasts 88.7 s at the median (68.0 s off): more rides live
+  through it.
+- (1) and (2) ON: 14 as well, by other seeds (0, 3, 9, 13, 16, 17, 18, 19 clear that died; seed 1 dies that
+  cleared). THIS ROW RIDES A RULE THE TREE DOES NOT HAVE: on main's rules the cut turns with him on every step and
+  shows no tell, so (1) takes for kept an arc that is not. It says what both do together on today's main and
+  nothing of the join's rules at LA1.5. NOT RUN: LA1.5 on the join's rules (the record of the campaign is of
+  0d23a57c; the join's data is 136ea754).
+
+### 4. The plan's own line for the expected rider at level 5 of land 1
+
+| Whose | Where | First-attempt clears, LA1.5, expected rider |
+|---|---|---|
+| The plan's model, the campaign | game-plan/BALANCE.md l.509 (the table under l.505, "Campaign, expected rider, 40 seeds per attempt. First-attempt clear rate by level (%)"), land 1, column L5 | 88% (l.505: about 15 points either way for one level at 40 seeds) |
+| The plan's model, the cell | game-plan/BALANCE.md l.530 (300 seeds; expected, 10 ranks) | 92% |
+| The plan's target | game-plan/BALANCE.md l.47 | "55 to 85% for the land mean of levels 5 to 9 (LR88); single levels are reported beside it" |
+| The riders, switches off (the campaign's record) | bots/records/campaign-la1-0d23a57c-2026-12-07.json | 7 of 20 |
+| The riders, the boss's body ON | section 3, a probe | 14 of 20 |
+
+By my reading the cause of the 7 is the rider: 9 of the 13 deaths fall in the first fight, on rings he had read and
+rode into the Badger's body (RIDERS-AZ, 2), and with his own sums knowing that body 7 of those 9 rides live through
+the fight. What is left between 14 of 20 and the model's 88% is UNKNOWN: twenty rides tell 14 from 17 or 18 poorly.
+
+### 5. PICKs (each in a comment of bots/policy.ts, with its plan line)
+
+- THE KEPT ARC (steerOf; game-plan/GAME-PLAN-systems.md l.92): the state says of no shape whether its facing is
+  kept, so every arc his first weapon shows as a tell or live is taken for a cut whose facing is read and kept. On
+  rules whose cut turns with him this counts a pack he could still turn at as out of his cut. To undo: `kept` empty.
+- THE BOSS'S BODY (stops; game-plan/BALANCE-feel.md l.250, game-plan/ENEMIES-bosses.md l.128): the body he takes is
+  the ONE the fight names (state.boss.enemyId), as a round solid of its own radius. The rules' fuller word (a giant,
+  a lord, no part, not the Herald of LA7 on its wide stilts, none while the safety after a hit runs) is the rider
+  module's own (src/sim/rider/stand.ts) and no word of the contract. To undo: the lines under `mind.bossBody`.
+
+### 6. MEASURED, STATED, NOT RUN
+
+- MEASURED on 816db3bd, alone, 4:59:50 to 5:05:07 AM (`bash /tmp/t54/final.sh`): `NO_COLOR=1 npx vitest run tests/bots` 35 files,
+  404 of 404, 271.17 s, exit 0; `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0 (built in 10.88 s; paths in
+  dist/index.html that are not relative: 0; outside addresses that could be loaded: 0). Free space 4461 MB.
+  `node tools/picks.mjs --check`: 5 picks of bots/policy.ts in the code and not in work/PICKS.md, the two of this
+  sha among them (the file is the lead's; I wrote nothing of it).
+- STATED: every figure of sections 2 to 4 that is a ride's (scratch probes of mine in /tmp/t56 and /tmp/t57, in no
+  commit; no test holds one). Beside the rides I read files and ran the summaries of finished rides (seconds each);
+  the rides with both switches off came out ride for ride as before (20 of 20 twice).
+- NOT RUN: the whole `npm test` (the lead's rule: no owner runs it before handing in); (1) alone on LA1.5 and (2)
+  alone on LA1.1 (not ordered); sixty seeds; both pieces of the join out together; LA1.5 on the join's rules; where
+  the 20 read Powder Ring hits that are left with (2) on come from; any level but LA1.1 and LA1.5 with a switch on;
+  replays.test.ts and courtier-ride.test.ts against the capture builder's new rides (they are not on this tree's
+  main). No table moves (bots/out/LA1.1.md is as it was: the data set of this tree did not move). No stored ride is
+  recorded. No number of the game is changed.
+- Every table of mine that counts harm keeps its two lines: the test rider is blind to a wind-up with no mark, and a
+  table with a Marksman counts harm of his steering. With these switches off both stay true as they were.
+
+## RIDERS-AZ: WHAT MOVED LA1.1 ON THE JOIN OF T56 (THE GREATSWORD'S HELD FACING); LA1.5, THE HARM SPLIT BY ITS SOURCE (THE RIDER RIDES A POWDER RING HE READ INTO THE BADGER'S MIDDLE); LA1.3, THE CHESTS (Dec 7, 2026, 4:09 AM MT)
+
+The lead's orders of 1:35, 1:48, 2:41, 3:29 and 3:45 AM. A report alone: no file of bots/ or tests/ moves with it.
+Every figure here is of a scratch probe of mine (/tmp/t56/harm.mjs, harm2.mjs, harm3.mjs: the campaign's first ride
+of a level ridden anew through bots/campaign-ride.ts with every hit that took health written down). The probes are
+in no commit and no test holds a figure of them: by the lead's rule each is STATED until a test holds it. What I
+ran, and when, is said with each.
+
+### 1. LA1.1 on the join: one piece out of the working tree at a time
+
+Tree 55cba148 (the join aaae4d6a with my RIDERS-AY over it), the twenty first rides of LA1.1 of the expected rider
+(nothing banked, first ride). The probe's figures on the join are the table's own (bots/out/LA1.1.md of 55cba148:
+17 of 20, touch 302, tell 26, boss 44). A piece was taken out by `git checkout SHA -- files`, the rides ridden four
+abreast, the files put back (git status clean after each).
+
+| Tree | Ridden | Clears | Touch hits | Tell hits | Boss hits | Hound touches | Hound Cut-in hits |
+|---|---|---|---|---|---|---|---|
+| The table before (data 0d23a57c) | STATED from the table | 19 | 268 | 10 | 39 | 230 | 4 |
+| The join | 2:34 to 2:39 AM | 17 (deaths seeds 1, 3, 18) | 302 | 26 | 44 | 260 | 15 |
+| The Greatsword's held facing out (greatsword.ts of efa23834: the tells kept) | 3:28:48 to 3:34:15 AM | 19 (death seed 3) | 250 | 21 | 35 | 221 | 10 |
+| The enemies' piece 66f0b04d out (its 10 files of src/sim/enemies as on main 82bb6099) | 3:34:36 to 3:40:02 AM | 17 | 302 | 26 | 44 | 260 | 15 |
+| src/sim/rider/index.ts of main 82bb6099 | 3:51:41 to 3:57:04 AM | 17 (deaths seeds 1, 3, 19) | 311 | 16 | 39 | 251 | 8 |
+| The whole greatsword.ts of main 82bb6099 | 3:57:05 to 4:02:27 AM | 19 | 250 | 21 | 35 | 221 | 10 |
+
+- The clears, 19 to 17 of 20: the Greatsword's held facing, alone. With it out seeds 1 and 18 clear.
+- The enemies' piece moves no ride of the twenty (20 of 20 equal the join's in route, steps and kills). The weapons
+  builder's tells move none either (the whole greatsword.ts of main equals the held facing out, 20 of 20).
+- The tell hits, 10 to 26: no one piece. The hound's Cut-in is 0 to 3 hits a ride; the held facing out gives 10,
+  the rider module out 8, neither 4, and each of the two moves all twenty rides. On twenty rides that is not told
+  from scatter. NOT RUN: both out together; more seeds.
+- The hound's touches before the first fight do not move with the held facing (182 in, 185 out); after it they do.
+- DOES THE RIDER KNOW THE RULE: NO. Each step he counts the bodies ahead of the heading he is choosing (facedOn,
+  bots/policy.ts); he reads neither the step a wind-up begins nor the kept arc (state.shapes). He rides as before.
+  ONE SMALL CHANGE, NOT BUILT: while a side cut of his first weapon stands in state.shapes, count the bodies inside
+  that kept arc for every heading alike, and count bodies ahead of a heading only on the steps no cut stands. What
+  it does to the 17 is UNKNOWN until ridden. It moves every stored ride: a switch, OFF until the lead's word.
+
+### 2. LA1.5: the harm of the first ride, split by its source
+
+Tree 8d1edad1 (main 82bb6099's rules, data 0d23a57c), `bash /tmp/t56/harm.sh LA1.5 LA1.3` 3:41:09 to 3:51:27 AM and
+the same rides once more with the places written down (harm3) 4:02:39 to 4:07:14 AM. All 20 rides of each level
+equal the campaign's record (bots/records/campaign-la1-0d23a57c-2026-12-07.json) in route, steps, kills, level
+and gold. My first run of this probe (2:22 AM) sorted the boss's marks wrongly and is thrown away; no figure of it
+was mailed.
+
+- 7 of 20 clear. The 13 deaths: 1 before the first fight, 9 IN the first fight (the Bombardier, the Powder
+  Badger), 3 after it. Of the 9, the last hit is a Powder Ring 7 times, a Fuse Roll once, a Keg Lob once.
+- The 13 dying rides lose 115.0 health a ride in the first fight (the 7 clearing rides 53.9). Of their 1,495.0:
+  Powder Ring 928.4 (62%), Keg Lob 340.8 (23%), Fuse Roll 182.8 (12%), touches and the boar's Hook 43.0.
+- By what he knew: a mark he had READ 647.0 (43%; all of it Powder Ring), marks his draw failed on 631.6 (42%),
+  both together 173.4.
+- THE POWDER RING HE READ (38 hits over the twenty rides, 820.4 health): in 38 of 38 he stood inside the ring that
+  hit him when it was shown. The tell is 2.0 s; the straight way out was 1.82 L at most, 0.44 s at his speed
+  (4.12 L a second). No ring was out of reach. Where all four rings were written down (24 hits), he rode toward
+  the Badger in 24 of 24 and ended 0.96 L from the middle of the four rings in 22: the Badger's body stopped him
+  there, his own body (0.36 L) still 0.28 L inside the ring (the median).
+- THE READING: this is a fault of the RIDER, not shown to be one of the level. He takes the gap in the middle for
+  clear ground and the body that fills it for nothing. The plan says of that middle "There is no room beside it
+  that a rider can count on" (ENEMIES-bosses.md, card Bo3).
+- The rest is the rider's model of a missed read (the draw): Keg Lob 16 of 17 hits and Fuse Roll 23 of 23 on a
+  mark his draw failed on. Whether that share of misses is the plan's is NOT measured here.
+- The dying rides also come to the fight weaker: level 10 against 13 (medians), weapon ranks 9.5 against 11; their
+  fight lasts 75 s against 41 s, so the loop comes round to the Powder Ring more often.
+- ONE SMALL CHANGE, NOT BUILT: where a heading takes him is where a boss's body leaves him (as bots/solids.ts
+  does for the solids of the field). What it does to the 7 of 20 is UNKNOWN until ridden. It moves the stored
+  rides with a Bombardier at least: a switch, OFF until the lead's word.
+- The same shows at LA1.3 (its third fight is the Badger): Powder Ring on a mark he read 6 hits, 115.6 health.
+
+### 3. LA1.3: the chests a rider who fights reaches (the lead's line of 1:48 AM)
+
+The same run, 20 rides, 19 clear. The 19 clearing rides collect 6 chests (12 rides), 7 (6 rides: those that kill
+the Runner of the second fight) or 5 (1 ride: 6 dropped, one left). Dropped in all 122, collected 121. The plan's
+6 or 7 (BALANCE.md l.55) is met by a rider who fights; the standing knight's 4 is of standing.
+
+### Not run
+
+Whole `npm test`, the gate, any table, `tests/bots` on this sha (it moves this report alone). No level but LA1.1,
+LA1.3 and LA1.5. Nothing built for the two changes named.
+
 ## RIDERS-AY: ON THE JOIN OF T56 (aaae4d6a): THE CAMPAIGN'S CASE TURNED, THE TABLE OF LA1.1 ANEW ON THE DATA SET 136ea754; A FINDING ON LEVEL 1 (Dec 7, 2026, 3:26 AM MT)
 
 The lead's orders of 2:26, 2:32 and 2:41 AM. ONE sha over the joined head aaae4d6a77dd7021bbdb163804767a49400fd175
@@ -90,6 +608,88 @@ rows of its targets table are there; 28 moved in a figure. The words that moved 
   rides is UNKNOWN until they exist; on this tree they read the rides of the data set 0d23a57c and are 14 of 14 green and 3 of 4 green (the one red above).
 - The measure of LA1.5 by the source of harm: ridden once (20 rides, each equal to the campaign's record), but my
   probe left the boss's own marks out of its sorting; it is mended and is ridden again before a figure is mailed.
+## RIDERS-AX: THE OTHER READING OF THE CLOCK, BEHIND A SECOND SWITCH THAT IS OFF (laneDread); THE CAMPAIGN'S RECORD KEPT AT bots/records/ (Dec 7, 2026, 2:20 AM MT)
+
+The lead's orders: 9:47 PM Dec 6 ("the other reading (a mark about to hurt charged more, none less) is your next row
+after the campaign, red first, with the same three rows of the probe") and 1:23 AM Dec 7 (the record of every ride
+may lie at bots/records/campaign-la1-DATASET8-DATE.json, one line in bots/README.md, one commit with the next sha).
+ONE sha over main 82bb6099 (T55): agent/riders-t56, the sha of this report's commit = e7ead2c2 (RIDERS-AW) + two commits. No switch is asked
+ON: both switches of the clock are off in every stored, judged and table ride, and no command of bots/ names either.
+
+### What is built
+
+- `MindOptions.laneDread` (bots/policy.ts), absent = off; `Mind.laneDread`. On, `placeCost` charges a place he
+  would be at while a read mark hurts (or within one stretch of the way of it: the same test as the first reading's)
+  one over `OWN.earlyShare` times what it costs today, and every other place what it costs today. PICK, marked in
+  the code: how much more is the first reading's share turned over, so that either switch sets "in a mark that
+  hurts" and "in a mark that does not hurt yet" as far apart as the other; no new weight is typed. To undo: the
+  switch off. The two switches are apart: each may be on alone (both on was not probed).
+- tests/bots/lane-dread.test.ts, 4 tests, RED FIRST: 1:15:24 AM, 2 of 4 red before the build (the switch not there;
+  between two read lanes he did not ride away from the one about to fly), 4 of 4 green after. They hold: off when
+  not named and named by no file of bots/ but policy.ts; off, he steers by where the lanes lie alone; on, between
+  two read lanes he crosses the one that flies later; on, where neither lane hurts within his look ahead, or both
+  do, he steers as with the switch off.
+- `node bots/campaign.mjs --keep YYYY-MM-DD` (bots/campaign-ride.ts `keptRecordOf`, `KEPT_FOLDER`): the record is
+  written under bots/records/ as well, named by the land, the first 8 of the data set and that day; the day is a
+  word of the command, never read from the machine. tests/bots/campaign.test.ts holds the word and the name.
+  MEASURED: `node bots/campaign.mjs --to LA1.1 --seeds 2 --keep 2000-01-01`, 2:02:32 to 2:04:37 AM, exit 0, wrote
+  bots/records/campaign-la1-0d23a57c-2000-01-01.json, byte for byte the record under out/ (cmp); the trial file is
+  removed.
+- bots/records/campaign-la1-0d23a57c-2026-12-07.json: the record of the campaign of RIDERS-AW (674,673 bytes,
+  sha256 afbaea1a...c5d0d, the same as the file the campaign wrote under out/ on 814a07d4), with its line in
+  bots/README.md. It was written under out/ by the command and laid here byte for byte: --keep did not exist when it
+  rode. No test and no code reads it.
+
+### The probe, the same three rows (STATED: a builder's own probe, /tmp/t55/clock.mjs, no test holds a figure of it)
+
+On 4f868d54 (the first of the two commits; the second moves nothing the rider reads), 20 whole rides a row for
+each side, 4 abreast, nothing else on the machine: LA1.4 1:16:09 to 1:43:15 AM, LA7.5 1:43:15 to 2:00:50 AM. The
+"off" side gave the very figures it gave on 37e4a399 (RIDERS-AV), ride for ride. "First reading" is the row of
+RIDERS-AV with laneClock on.
+
+| Row | Side | Bolts read and hit | Bolts unread and hit | Burst hits | Health lost to the burst | Died in her fight | Clears of 20 |
+|---|---|---|---|---|---|---|---|
+| LA1.4, rider all | off | 13 | 3 | 16 | 114.6 | 0 | 20 |
+| | first reading | 1 | 5 | 6 | 47.4 | 0 | 20 |
+| | other reading | 0 | 5 | 5 | 37.1 | 0 | 20 |
+| LA1.4, rider none | off | 31 | 16 | 47 | 506.3 | 2 | 15 |
+| | first reading | 12 | 32 | 43 | 441.7 | 0 | 17 |
+| | other reading | 0 | 14 | 14 | 149.6 | 1 | 18 |
+| LA7.5, rider all | off | 0 | 6 | 6 | 133.7 | 1 | 18 |
+| | first reading | 1 | 12 | 13 | 288.8 | 0 | 18 |
+| | other reading | 1 | 7 | 8 | 177.6 | 0 | 18 |
+
+- My reading, STATED: the other reading mends the read bolts of the Marksman (13 to 0 and 31 to 0) and does NOT
+  double the unread ones, which the first reading did (16 to 32; here 16 to 14). At the Courtier (LA7.5) it is
+  about level with off (6 to 8 burst hits; twenty rides, no interval drawn) where the first reading doubled them.
+  Of the two it is the one I would ask ON, in a round that stores the rides anew; I do not ask it now.
+- Every table that counts harm still carries the two lines (blind to a wind-up with no mark; the Marksman's
+  steering): both switches are off, so nothing of them is mended in a table.
+- NOT TRACED: why the unread bolts hit as they do with either switch; both switches on together.
+
+### MEASURED on afe608fa (the tree of the hand-in but for this report), alone
+
+- Tree fcda18e731376c177fcb26957c8823c315aaecec, commit afe608faa2639c1c19e563e4a1f2d42ce75bb44b, `git status`
+  clean but for the scratch out/t54/.
+- BOTH SWITCHES OFF MOVE NO STORED RIDE: `GIT_NO_LAZY_FETCH=1 node bots/run.mjs --record out/t54/rec8` (scratch,
+  never committed; nothing of replays/ is written), 2:04:56 to 2:14:27 AM, exit 0, 6 runs in 568.8 s: each of the
+  six equals its stored file in its inputs, its steps and its end (6 of 6). The checkpoints' hashes and
+  buildCommit differ, as in every recording: they carry the commit.
+- `NO_COLOR=1 npx vitest run tests/bots`, 2:14:27 AM on: 33 files, 390 tests, all green, 265.2 s (384 on the merge
+  ff9ea356; the six more: lane-dread 4, campaign 1, limits 1 for the new file). `npx tsc --noEmit -p .` exit 0.
+  `npm run build` exit 0 (dist/ 988 files; paths not relative 0; outside addresses that could be loaded 0). End
+  2:19:27 AM.
+- The record: `sha256sum bots/records/campaign-la1-0d23a57c-2026-12-07.json` = the sum of /tmp's copy of the
+  campaign's own file (afbaea1aae035a74360f7d921fd12eb7e701e981c8d1b7b0bb503da4c28c5d0d); its own head names commit
+  814a07d48e2aed1cd5250e73f5a8a3e27c7b5263 and the data set 0d23a57c1cc6...; 674,673 bytes, under the 2 MB of a
+  replay and far under 50 MB.
+
+### NOT RUN, NOT DONE
+
+- The whole npm test (no owner runs it before a hand-in); the gate; replay --all-rates; determinism.
+- The campaign on T55's main; lands 2 to 8. No stored ride is recorded anew (the lead records once on the join).
+- The measure of LA1.5 that splits the harm by its source (the lead's yes of 1:35 AM): next, after this sha.
+- The chests a rider who fights reaches on LA1.3 (the lead's line of 1:48 AM): with the next ride of level 3.
 
 ## RIDERS-AW: THE CAMPAIGN OF LAND 1 ON MAIN 6315bbcc (T54) WITH MY TWO PIECES, THE SWITCH OFF; THE LORD'S ROW O1888 (Dec 7, 2026, 1:14 AM MT)
 

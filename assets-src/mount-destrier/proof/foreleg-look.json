@@ -1,0 +1,672 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/foreleg-look.py: A LOOK, nothing cut, nothing wired. MEASURED at the horse key's own pixels: how much of the forelegs' paint (the horse's paint below the key's elbow line, foreleg-marks.json) the wing covers on each key of the gallop, three ways; and, laid in the rig at the window's px a L, how many pixels of the game the wing changes (what is seen of it beside the cape and the knight).",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "window": "wide screen",
+ "pxPerL": 106.56397613266097,
+ "floors": {
+  "the palest": {
+   "patch": "wear e",
+   "meanLight": 0.2309
+  },
+  "the darkest": {
+   "patch": "grass 2",
+   "meanLight": 0.1982
+  }
+ },
+ "marks": {
+  "legs": {
+   "below": {
+    "gallop-1": [
+     [
+      186,
+      153
+     ],
+     [
+      168,
+      172
+     ],
+     [
+      170,
+      200
+     ],
+     [
+      210,
+      215
+     ],
+     [
+      315,
+      215
+     ],
+     [
+      315,
+      126
+     ],
+     [
+      262,
+      126
+     ],
+     [
+      234,
+      134
+     ]
+    ],
+    "gallop-2": [
+     [
+      178,
+      150
+     ],
+     [
+      160,
+      168
+     ],
+     [
+      160,
+      198
+     ],
+     [
+      200,
+      215
+     ],
+     [
+      300,
+      215
+     ],
+     [
+      300,
+      122
+     ],
+     [
+      266,
+      122
+     ],
+     [
+      241,
+      128
+     ]
+    ],
+    "gallop-3": [
+     [
+      276,
+      157
+     ],
+     [
+      320,
+      139
+     ],
+     [
+      346,
+      122
+     ],
+     [
+      452,
+      122
+     ],
+     [
+      452,
+      266
+     ],
+     [
+      276,
+      266
+     ]
+    ],
+    "gallop-4": [
+     [
+      238,
+      166
+     ],
+     [
+      288,
+      150
+     ],
+     [
+      326,
+      136
+     ],
+     [
+      416,
+      136
+     ],
+     [
+      416,
+      294
+     ],
+     [
+      238,
+      294
+     ]
+    ],
+    "gallop-5": [
+     [
+      176,
+      175
+     ],
+     [
+      215,
+      178
+     ],
+     [
+      264,
+      166
+     ],
+     [
+      300,
+      166
+     ],
+     [
+      300,
+      311
+     ],
+     [
+      120,
+      311
+     ],
+     [
+      140,
+      205
+     ]
+    ],
+    "gallop-6": [
+     [
+      176,
+      170
+     ],
+     [
+      160,
+      192
+     ],
+     [
+      160,
+      215
+     ],
+     [
+      205,
+      232
+     ],
+     [
+      300,
+      240
+     ],
+     [
+      300,
+      140
+     ],
+     [
+      264,
+      140
+     ],
+     [
+      246,
+      150
+     ]
+    ]
+   },
+   "reachPx": 3
+  },
+  "back": {
+   "gallop": {
+    "fromWithersL": [
+     -0.02,
+     0.17
+    ],
+    "turnDeg": -6
+   },
+   "halt": {
+    "fromWithersL": [
+     0.03,
+     0.164
+    ],
+    "turnDeg": -10
+   },
+   "canvasPadPx": 140
+  }
+ },
+ "measures": [
+  {
+   "key": "gallop-1",
+   "state": "folded",
+   "legsPaintPx": 6481,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 6418,
+    "onTheForelegsPx": 1787,
+    "forelegsCoveredPct": 27.6,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1263
+   },
+   "legs": {
+    "wingPx": 4404,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1132
+   },
+   "back": {
+    "wingPx": 6432,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1261
+   }
+  },
+  {
+   "key": "gallop-1",
+   "state": "spread",
+   "legsPaintPx": 6481,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 12795,
+    "onTheForelegsPx": 4075,
+    "forelegsCoveredPct": 62.9,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1863
+   },
+   "legs": {
+    "wingPx": 8311,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1692
+   },
+   "back": {
+    "wingPx": 12820,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1880
+   }
+  },
+  {
+   "key": "gallop-2",
+   "state": "folded",
+   "legsPaintPx": 6074,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 6420,
+    "onTheForelegsPx": 1805,
+    "forelegsCoveredPct": 29.7,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1285
+   },
+   "legs": {
+    "wingPx": 4261,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1138
+   },
+   "back": {
+    "wingPx": 6433,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1278
+   }
+  },
+  {
+   "key": "gallop-2",
+   "state": "spread",
+   "legsPaintPx": 6074,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 22
+   },
+   "today": {
+    "wingPx": 12781,
+    "onTheForelegsPx": 3824,
+    "forelegsCoveredPct": 63.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1869
+   },
+   "legs": {
+    "wingPx": 8373,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1700
+   },
+   "back": {
+    "wingPx": 12825,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1916
+   }
+  },
+  {
+   "key": "gallop-3",
+   "state": "folded",
+   "legsPaintPx": 6669,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 6436,
+    "onTheForelegsPx": 1637,
+    "forelegsCoveredPct": 24.5,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1286
+   },
+   "legs": {
+    "wingPx": 4649,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1186
+   },
+   "back": {
+    "wingPx": 6430,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1245
+   }
+  },
+  {
+   "key": "gallop-3",
+   "state": "spread",
+   "legsPaintPx": 6669,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 12782,
+    "onTheForelegsPx": 4219,
+    "forelegsCoveredPct": 63.3,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1812
+   },
+   "legs": {
+    "wingPx": 7626,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1653
+   },
+   "back": {
+    "wingPx": 12785,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1825
+   }
+  },
+  {
+   "key": "gallop-4",
+   "state": "folded",
+   "legsPaintPx": 6985,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 6402,
+    "onTheForelegsPx": 445,
+    "forelegsCoveredPct": 6.4,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1265
+   },
+   "legs": {
+    "wingPx": 5805,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1197
+   },
+   "back": {
+    "wingPx": 6430,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1239
+   }
+  },
+  {
+   "key": "gallop-4",
+   "state": "spread",
+   "legsPaintPx": 6985,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 12783,
+    "onTheForelegsPx": 1419,
+    "forelegsCoveredPct": 20.3,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1931
+   },
+   "legs": {
+    "wingPx": 11086,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1793
+   },
+   "back": {
+    "wingPx": 12765,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1802
+   }
+  },
+  {
+   "key": "gallop-5",
+   "state": "folded",
+   "legsPaintPx": 8469,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 6405,
+    "onTheForelegsPx": 153,
+    "forelegsCoveredPct": 1.8,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1232
+   },
+   "legs": {
+    "wingPx": 6186,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1197
+   },
+   "back": {
+    "wingPx": 6432,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1218
+   }
+  },
+  {
+   "key": "gallop-5",
+   "state": "spread",
+   "legsPaintPx": 8469,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 12782,
+    "onTheForelegsPx": 764,
+    "forelegsCoveredPct": 9.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1858
+   },
+   "legs": {
+    "wingPx": 11857,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1787
+   },
+   "back": {
+    "wingPx": 12803,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1853
+   }
+  },
+  {
+   "key": "gallop-6",
+   "state": "folded",
+   "legsPaintPx": 6286,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 6421,
+    "onTheForelegsPx": 1633,
+    "forelegsCoveredPct": 26.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1251
+   },
+   "legs": {
+    "wingPx": 4537,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1115
+   },
+   "back": {
+    "wingPx": 6425,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1256
+   }
+  },
+  {
+   "key": "gallop-6",
+   "state": "spread",
+   "legsPaintPx": 6286,
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 12800,
+    "onTheForelegsPx": 3848,
+    "forelegsCoveredPct": 61.2,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1853
+   },
+   "legs": {
+    "wingPx": 8452,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1677
+   },
+   "back": {
+    "wingPx": 12817,
+    "onTheForelegsPx": 0,
+    "forelegsCoveredPct": 0.0,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1872
+   }
+  },
+  {
+   "key": "halt-1",
+   "state": "folded",
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 6412,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1241
+   },
+   "back": {
+    "wingPx": 6427,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1255
+   }
+  },
+  {
+   "key": "halt-1",
+   "state": "spread",
+   "paintOffTheKeyPx": {
+    "today": 2083,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 10870,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1688
+   },
+   "back": {
+    "wingPx": 12811,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1876
+   }
+  },
+  {
+   "key": "halt-2",
+   "state": "folded",
+   "paintOffTheKeyPx": {
+    "today": 0,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 6409,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1228
+   },
+   "back": {
+    "wingPx": 6419,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1199
+   }
+  },
+  {
+   "key": "halt-2",
+   "state": "spread",
+   "paintOffTheKeyPx": {
+    "today": 1420,
+    "back": 0
+   },
+   "today": {
+    "wingPx": 11512,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1726
+   },
+   "back": {
+    "wingPx": 12786,
+    "onTheHeadPx": 0,
+    "pixelsOfTheGameTheWingChanges": 1856
+   }
+  }
+ ],
+ "pages": [
+  {
+   "file": "proof/Dusk Knight - The wing and the forelegs at the gallop LOOK, wide screen, the palest floor of land 1 - 1604x4955.jpg",
+   "bytes": 2854542
+  },
+  {
+   "file": "proof/Dusk Knight - The wing and the forelegs at the gallop LOOK, wide screen, the darkest floor of land 1 - 1604x4955.jpg",
+   "bytes": 2769433
+  },
+  {
+   "file": "proof/Dusk Knight - The wing and the forelegs at the gallop LOOK, the words, what was measured and the faults - 1900x710.png",
+   "bytes": 153376
+  }
+ ]
+}

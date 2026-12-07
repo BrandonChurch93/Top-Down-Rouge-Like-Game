@@ -63,9 +63,9 @@ describe('a unit\'s views, by name from the config', () => {
         const view = unit.views[entry.name];
         if (view === null) { expect(lacks, `${id}.${entry.name}`).toEqual(['the whole view (it is null)']); continue; }
         const nulls = Object.keys(view).filter((k) => view[k] === null);
-        // A clip of a route (tools/lib/views-read.mjs, CLIP_ROUTES) is of no replay: it needs its seed, and no level, second or replay.
+        // A clip of a route (tools/lib/views-read.mjs, CLIP_ROUTES) is of no replay: it needs its seed, the level its route enters and that level's first second, and no replay.
         const ofARoute = entry.kind === 'clip' && typeof view.route === 'string';
-        const ofARun = typeof view.screen === 'string' && entry.kind === 'still' ? [] : ofARoute ? ['seed'] : ['seed', 'level', 'second'];
+        const ofARun = typeof view.screen === 'string' && entry.kind === 'still' ? [] : ['seed', 'level', 'second'];
         expect(lacks, `${id}.${entry.name}`).toEqual(['window', ...ofARun, 'lengthSeconds', ...(ofARoute ? [] : ['replay'])].filter((k) => nulls.includes(k)));
       }
     }

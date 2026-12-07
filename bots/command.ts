@@ -11,7 +11,7 @@ import type { BarKind, BarRule } from './bar-view';
 import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
-import { RIDER_NOTE, makeMind } from './policy';
+import { RIDER_NOTE, RIDES_WITH, makeMind } from './policy';
 import { riderStart } from './riders';
 import { harmNotes, holdsElites, printTable, show, withoutElites } from './table';
 import type { RiderRuns, TableInput } from './table';
@@ -435,7 +435,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
         }
         try {
           const run: SimLike = createSim(structuredClone(start), seed, CAP_ROW, sim.buildModules(), { data, buildCommit });
-          const mind = makeMind({ data, seed, score, recipes, modelWay, lord: level.lord });
+          const mind = makeMind({ ...RIDES_WITH, data, seed, score, recipes, modelWay, lord: level.lord });
           const tell = barView.teller();
           record = playRun(run, mind, { data, aliveAtS, tell });
           records.push(record);
