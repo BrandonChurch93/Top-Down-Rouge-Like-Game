@@ -3,6 +3,81 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BB: THE BOSS'S BODY IS ON FOR EVERY RIDER A FILE OF bots/ MAKES; ONE RED, NAMED (THE COURTIER'S STORED RIDE) (Dec 7, 2026, 5:50 AM MT)
+
+The lead's ruling of 5:20 AM ("bossBody: GOES ON for every rider the tables are made by ... ONE more sha over
+bd54a2cc that turns it on where the riders are made, red first") and of 5:23 AM ("With the ON sha name every red one
+by one: the test, the stored thing it reads, who makes that anew and how long it takes"). The code is commit bf8a0fbd
+(bots/policy.ts, command.ts, campaign-ride.ts, stand-ride.ts, record.ts, levels-ride.ts, tests/bots/boss-body.test.ts,
+tests/bots/courtier-ride.test.ts); the sha handed in is that tree with this report over it and nothing else.
+
+### 1. What is built
+
+- `RIDES_WITH` (bots/policy.ts): the switches every rider of bots/ rides with, named once: `{ bossBody: true }`.
+  The five files of bots/ that make a rider (command.ts, campaign-ride.ts, stand-ride.ts, record.ts, levels-ride.ts)
+  each make him as `makeMind({ ...RIDES_WITH, ... })`. makeMind's own default stays off, and the kept arc stays off
+  (no file of bots/ but policy.ts names it). RIDER_NOTE, the line every table carries, says he takes the boss's body
+  as solid.
+- No number of the game moves; nothing outside bots/ and tests/bots/ is touched.
+- RED FIRST, MEASURED (`NO_COLOR=1 npx vitest run tests/bots/boss-body.test.ts`): 5:22:19 AM, the new case written
+  and the change not: 1 failed, 12 passed. 5:23:00 AM, the change written: 13 of 13.
+
+### 2. Every red, one by one (MEASURED on bf8a0fbd, alone, 5:44:37 to 5:50:02 AM)
+
+`NO_COLOR=1 npx vitest run tests/bots`: 35 files, 404 passed, 1 failed, exit 1. `npx tsc --noEmit -p .`: exit 0.
+`npm run build`: exit 0 ("built in 10.10s"). The whole npm test: NOT RUN.
+
+THE ONE RED: tests/bots/courtier-ride.test.ts, "is the ride this tree's rider rides: his inputs to the end of her
+fight are the file's".
+- The stored thing it reads: replays/la7-5-all-seed-0.json (level LA7.5, rider all, seed 0), stored on build
+  d98a70f4e by a rider who rode into her body.
+- Why it is red: the test makes the rider as bots/record.ts makes him (now with RIDES_WITH) and rides the stored
+  start and seed anew. His inputs are the file's up to input 1,746 of 2,150 (tick 13,272, 672 steps after the
+  file's first boss warning at tick 12,600); there he steers another way. The fight still ends with her killed.
+  With the mind of the test made as before (no RIDES_WITH) the same case is green (5:23:10 to 5:27:54 AM, the tree
+  of this sha but for that one line of the test: 35 files, 405 of 405): the red is the stored ride alone, not a
+  fault of the rule.
+- Who makes it anew: the capture builder (the lead's word of 12:53 AM, "Record no stored rides yourselves"), by
+  `node bots/run.mjs --record replays` on the tree of the round.
+- How long: the six of replays/ took 563 s when I last recorded them into scratch (9:36:05 to 9:45:28 PM, Dec 6, on
+  37e4a399, MEASURED then); the capture builder's own checks over them are UNKNOWN to me.
+
+NO OTHER TEST OF tests/bots IS RED. The tests outside tests/bots that ride through a maker of bots/, run alone on the
+tree of this sha before its commit, 5:30:56 to 5:44:16 AM, MEASURED: tests/world/rider/ride-view.test.ts,
+tests/sim/rider/camera-knight-clear.test.ts, tests/capture/judged-ride.test.ts, tests/capture/players-ride.test.ts,
+tests/capture/barrier-rides.test.ts, tests/capture/judged-set.test.ts, tests/tools/gate-record.test.ts,
+tests/tools/picks-unnamed.test.ts, tests/tools/picks.test.ts: 9 files, 326 of 326, exit 0. Every other test outside
+tests/bots: NOT RUN, UNKNOWN.
+
+### 3. Stored things no test reds on, that the switch makes stale (STATED)
+
+- replays/: the other five rides (la1-1-none-seed-0, la1-1-death, la1-1-all-seed-0, la1-1-death-revive,
+  la1-5-all-seed-0). Each still plays equal from its file (tests/capture/players-ride.test.ts above, played whole),
+  but the README's line that each is the run the rider of this tree rides holds only after the record is made anew.
+  The capture builder's, the same command and the same 563 s.
+- bots/out/LA1.1.md: mine (20 seeds a rider, build ca24bd00d). About 34 minutes when last made
+  (`node bots/run.mjs --level LA1.1 --seeds 20 --out bots/out/LA1.1.md`, STATED from my notes), made anew on the
+  tree that lands.
+- bots/out/levels.md and bots/out/held.md: the capture builder's; how long is UNKNOWN to me.
+- bots/records/campaign-la1-0d23a57c-2026-12-07.json: mine; the whole campaign, 12,019 s (3 h 20 min) when last
+  run. NOT begun, by the lead's word.
+- The gate records (tools/gate.mjs rides through bots/levels.mjs and bots/run.mjs): the tools builder's and the
+  lead's; NOT RUN by me.
+
+### 4. Riders made outside bots/, which this sha does not turn (not mine to write)
+
+Each makes its own mind by `makeMind(` without RIDES_WITH, so each still rides into a boss's body:
+tools/lib/judged-ride.mjs (the judged rides), tools/playproof.mjs, src/world/marks/dev/ride.mjs,
+src/scenes/level/dev/dim-proof.mjs, ground-cap.mjs, ground-textures.mjs, and four tests of tests/sim
+(boss/runner-chase.measure, rider/way-out-door-rides, enemies/sapper-boss-wave, enemies/flanker-weight). To turn
+one, its owner spreads `RIDES_WITH` of bots/policy.ts into its `makeMind(`.
+
+### 5. NOT DONE
+
+- The new wording of (1) (he aims for the step a wind-up begins): the next sha.
+- The rides of twenty and the tables of bots/out on the landed tree: after the lead sends its sha.
+- The campaign: not begun. The whole npm test: not run. Free disk at this stamp: 4454 MB.
+
 ## RIDERS-BA: TWO SWITCHES OF THE RIDER, BOTH OFF (THE KEPT ARC; THE BOSS'S BODY), RED FIRST, AND RIDDEN ON: LA1.5 CLEARS 14 OF 20 WITH THE BOSS'S BODY ON; LA1.1 STAYS AT 17 WITH THE KEPT ARC ON (Dec 7, 2026, 5:05 AM MT)
 
 The lead's order of 4:11 AM ("YES TO BOTH, bots/ alone, as you worded them ... each behind a switch of its own, OFF as
