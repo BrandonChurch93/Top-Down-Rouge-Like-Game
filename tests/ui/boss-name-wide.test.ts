@@ -14,6 +14,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { levels } from '../../src/data/index';
+import rules from '../../src/data/ui/rules.json';
 import { buildData, levelId } from '../../src/sim/contract/index';
 import { fightName } from '../../src/ui/binders/boss_warning';
 import type { Item } from '../../src/ui/compose';
@@ -21,7 +22,7 @@ import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import clears from '../../src/ui/name-plates.json';
 import { LINE_HEIGHT, lineMeasure } from '../../src/ui/own-words';
 import edges from '../../src/ui/part-edges.json';
-import { baseUnder, capsOf, wordInk } from '../../src/ui/strip-words';
+import { baseUnder, capsOf, deepTail, litRows, tailOf, wordInk } from '../../src/ui/strip-words';
 import ink from '../../src/ui/face-ink.json';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { sizeAt } from '../../src/ui/text-size';
@@ -49,6 +50,12 @@ const NAME_BARS = (tailPlates as unknown as { names: Record<string, string> }).n
 const CLEAR = (clears as unknown as { clear: Record<string, Record<string, number>> }).clear;
 const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; flat?: [number, number]; flat_ends?: [number, number] }> }).parts;
 const LINE = ink as unknown as { rise: number; fall: number };
+/** By family: the floor of text, in the file's units (src/data/ui/rules.json `shapes.<family>.text_min`; LR125, the text floor; LR515 (g), the smallest text promised on a touch window). */
+const FLOORS = rules.shapes as unknown as Record<string, { text_min: number }>;
+/** The clear rows a tail keeps over the last row of the lit flat face (the lead's ruling of Dec 6, 2026, 4:09 AM MT). */
+const TAIL_CLEAR = 2;
+/** How high a line may stand at the most, in rows: half of the rows under its baseline less the rows over its capitals (the lead's ruling: "it may stand 2.5 high at the most; 3.0 and more is a fault"). */
+const HIGH_MOST = 2.5;
 
 const right = (r: Rect): number => r.x + r.width;
 const foot = (r: Rect): number => r.y + r.height;
@@ -68,6 +75,8 @@ interface Laid {
   barDown: number; under: number[]; others: number;
   /** Whether the carry pins everything in the bar's columns under the plate as it pins the plate. */
   pinned: boolean;
+  /** In px: the size the name is drawn at, the size its file sets it at, the family's floor of text; its weight; the middle of its box up and down; whether the composer sets it by its capitals, and how far it lifts it. */
+  drawnPx: number; fullPx: number; floorPx: number; weight: number; boxMid: number; marked: boolean; lift: number;
 }
 const laid: Laid[] = [];
 /** By window: the clear room of every carried plate of one line, at each end, in the file's units, with its file. */
@@ -177,6 +186,8 @@ beforeAll(async () => {
           others: items.length !== ownItems.length ? Number.NaN : downs.filter((d, i) => i !== now.plateAt && i !== now.wordAt && !inColumns(ownItems[i]!.rect) && Math.abs(d) > SUM_PX).length,
           pinned: file.elements.every((el) => !boxed(el) || el === plate || el === word || el.pin === pin
             || !(el.box[0] >= bar.box[0]! - SUM_PX && el.box[0] + el.box[2] <= bar.box[0]! + bar.box[2]! + SUM_PX && el.box[1] + el.box[3] / HALF > plate.box[1]! + plate.box[3]!)),
+          drawnPx: sizePx * fit, fullPx: size * unit, floorPx: FLOORS[file.shape]!.text_min * unit, weight: now.word.weight, boxMid: mid(now.word.rect).y,
+          marked: (now.word as { caps?: boolean }).caps === true, lift: (now.word as { lift?: number }).lift ?? 0,
         });
       }
     }
@@ -263,5 +274,89 @@ describe('a boss\'s name and its plate: the plate runs with the name, and a name
     console.log(`boss-name-wide: THE KIT'S ROW, two lines on the plate of one line more: ${[...new Set(two.map((l) => l.shape))].map((s) => { const l = two.find((t) => t.shape === s)!; return `${s} face ${px(l.faceFoot - l.faceTop)} px high, ink ${px(l.inkFoot - l.inkTop)} px high, ${px(l.faceTop - l.inkTop)} over and ${px(l.inkFoot - l.faceFoot)} under it`; }).join('; ')}`);
     const off = two.filter((l) => Math.abs((l.inkTop + l.inkFoot) / HALF - (l.faceTop + l.faceFoot) / HALF) > WHOLE_PX).map((l) => `${l.file} ${l.name}: ink's middle ${px((l.inkTop + l.inkFoot) / HALF - (l.faceTop + l.faceFoot) / HALF)} px under the face's`);
     expect(few(off)).toEqual(few([]));
+  }, WIDE_MS);
+});
+
+/**
+ * A name on its plate IN WHOLE ROWS, as a reader counts them on the still (src/ui/strip-words.ts `litRows`, `tailRow`): the row under its last
+ * line's capitals (a name of one line the composer sets by its capitals: the capitals' middle at the middle of its box on a whole pixel, less
+ * the lift), the first row of its first line's capitals, the clear rows over them and under the baseline on the lit flat face, the rows the
+ * face's deepest tail at the drawn size leaves clear, how high the line stands, and the baseline's row under the plate's top.
+ */
+function rowsOf(l: Laid): { over: number; under: number; clear: number; high: number; row: number } {
+  const lit = litRows({ top: l.faceTop, foot: l.faceFoot });
+  const caps = capsOf(l.drawnPx, l.weight) ?? 0;
+  const tail = Math.round(deepTail(l.drawnPx, l.weight) ?? 0);
+  const base = l.lines === 1 && l.marked ? Math.round(l.boxMid + caps / HALF) - l.lift : Math.round(l.inkFoot);
+  const top = l.lines === 1 ? base - Math.round(caps) : Math.round(l.inkTop);
+  const over = top - lit.first;
+  const under = lit.last - base + 1;
+  return { over, under, clear: under - tail, high: (under - over) / HALF, row: base - l.plate.y };
+}
+const told = (l: Laid): string => { const r = rowsOf(l); return `${l.file} ${l.name}: ${l.lines} lines at ${px(l.drawnPx)} px of ${px(l.fullPx)}, T${r.over} B${r.under}, ${px(r.high)} high, its tail ${r.clear} clear`; };
+
+// THE LEAD'S RULINGS OF DEC 7, 2026, 3:22 AM MT on the sixth reader's table 28 (the play copy of main 82bb6099), rows R1 and R2.
+// R2 (the computer): "ONE PLATE, ONE LINE, fixed by the plate and the text size, never by the word; the line is the middle of the lit flat
+// face where a tail keeps 2 clear rows, else the highest line that leaves a tail exactly 2, and it may stand 2.5 high at the most; 3.0 and
+// more is a fault. So the lift of 4.5 is a fault and a line by the word is a fault. THE CURE: make room by the plate (a taller face) or by
+// the text size until the one line stands no more than 2.5 high with a tail of 2 clear rows; then every name, with a tail or without, stands
+// on that one line. [...] the bound is the lit flat face [...], and capitals may not begin above it."
+// R1 (the upright phone, a name on two lines, 31 rows of words on a face of 28): "a name on that plate stands inside the LIT FLAT FACE with
+// its tails 2 clear rows off the rim. The cure, in my order: (a) ONE line set smaller, as the warning plate already does, down to a floor you
+// name (the smallest size a name still reads at on the true phone); (b) where a name does not fit at that floor: two lines on a plate grown
+// until its lit flat face holds both lines and their tails."
+// PICK (R1 (a), "a floor you name"): the family's floor of text, rules.json `shapes.<family>.text_min`.
+describe('ONE PLATE, ONE LINE: every name of a boss stands inside the lit flat face of its plate', () => {
+  it('in a file every name of one line at its full size stands on one row of its plate, a name with a tail as a name without one', () => {
+    const one = laid.filter((l) => l.lines === 1 && Math.abs(l.drawnPx - l.fullPx) <= SUM_PX);
+    const tailed = one.filter((l) => tailOf(l.name, l.drawnPx, l.weight) !== null).length;
+    expect(tailed).toBeGreaterThan(0);
+    expect(one.length - tailed).toBeGreaterThan(0);
+    const byFile = new Map<string, Map<number, string>>();
+    for (const l of one) { const of = byFile.get(l.file) ?? new Map<number, string>(); byFile.set(l.file, of); if (!of.has(rowsOf(l).row)) of.set(rowsOf(l).row, l.name); }
+    console.log(`boss-name-wide: ONE LINE: ${one.length} names of one line at their full size in ${byFile.size} files, ${tailed} with a tail and ${one.length - tailed} with none; files whose names stand on more rows than one: ${[...byFile.values()].filter((of) => of.size > 1).length}`);
+    const off = [...byFile].filter(([, of]) => of.size > 1).map(([file, of]) => `${file}: ${[...of].map(([row, name]) => `${name} on row ${px(row)}`).join(', ')}`);
+    expect(few(off)).toEqual(few([]));
+  }, WIDE_MS);
+
+  it('a name of one line stands no more than 2.5 rows high, its capitals on the lit flat face, the deepest tail of its size 2 clear rows over the face\'s last row', () => {
+    const one = laid.filter((l) => l.lines === 1);
+    expect(one.length).toBeGreaterThan(0);
+    const worst = one.reduce((a, b) => (Math.abs(rowsOf(b).high) > Math.abs(rowsOf(a).high) ? b : a));
+    console.log(`boss-name-wide: ONE LINE: the highest of ${one.length}: ${told(worst)}`);
+    const off = one.filter((l) => { const r = rowsOf(l); return r.over < 0 || r.clear < TAIL_CLEAR || Math.abs(r.high) > HIGH_MOST; }).map(told);
+    expect(few(off)).toEqual(few([]));
+  }, WIDE_MS);
+
+  it('a name the bar does not hold on one line at its full size is set smaller on one line, never under the family\'s floor of text and never squeezed; two lines only where one line at the floor does not fit', () => {
+    const small = laid.filter((l) => l.lines === 1 && l.drawnPx < l.fullPx - SUM_PX);
+    expect(small.length).toBeGreaterThan(0);
+    const room = (l: Laid): number => l.bar.width - (EDGES[PART]!.flat_ends![0] + EDGES[PART]!.flat_ends![1]) * (oneHigh(l.shape) / EDGES[PART]!.size[1]) - HALF * CLEAR[PART]![l.shape]! * l.unit;
+    const off = [
+      ...laid.filter((l) => l.fit < 1 || l.drawnPx < l.floorPx - SUM_PX).map((l) => `under the floor or squeezed: ${told(l)}, floor ${px(l.floorPx)}, fit ${px(l.fit)}`),
+      ...small.filter((l) => l.wide <= room(l) + SUM_PX).map((l) => `set smaller with room for its full size: ${told(l)}, ${px(l.wide)} wide in ${px(room(l))}`),
+      ...laid.filter((l) => l.lines !== 1 && l.wide * (l.floorPx / l.fullPx) <= room(l) + SUM_PX).map((l) => `on two lines with room for one at the floor: ${told(l)}, ${px(l.wide * (l.floorPx / l.fullPx))} wide at the floor in ${px(room(l))}`),
+    ];
+    expect(few(off)).toEqual(few([]));
+  }, WIDE_MS);
+
+  it('a name on two lines stands inside the lit flat face: its first line\'s capitals on the face, its last line\'s deepest tail 2 clear rows over the face\'s last row', () => {
+    const two = laid.filter((l) => l.lines !== 1);
+    expect(two.length).toBeGreaterThan(0);
+    const off = two.filter((l) => { const r = rowsOf(l); return l.lines !== HALF || r.over < 0 || r.clear < TAIL_CLEAR; }).map(told);
+    expect(few(off)).toEqual(few([]));
+  }, WIDE_MS);
+
+  it('THE TABLE FROM THE DATA: how every name the game writes on the bar falls, by window', () => {
+    const shapes = [...new Set(laid.map((l) => l.shape))].sort();
+    for (const shape of shapes) {
+      const by = new Map<string, Laid>();
+      for (const l of laid) if (l.shape === shape && !l.sample && !by.has(l.name)) by.set(l.name, l);
+      const all = [...by.values()];
+      const small = all.filter((l) => l.lines === 1 && l.drawnPx < l.fullPx - SUM_PX).sort((a, b) => a.drawnPx - b.drawnPx);
+      const two = all.filter((l) => l.lines !== 1).sort((a, b) => a.drawnPx - b.drawnPx);
+      console.log(`boss-name-wide: TABLE ${shape}: ${all.length} names; one line at the full size ${all.filter((l) => l.lines === 1 && l.drawnPx >= l.fullPx - SUM_PX).length}; one line set smaller ${small.length}${small.length === 0 ? '' : ` (${small.map((l) => `${l.name} ${px(l.drawnPx / l.unit)}`).join('; ')})`}; two lines ${two.length}${two.length === 0 ? '' : ` (${two.map((l) => `${l.name} ${px(l.drawnPx / l.unit)}`).join('; ')})`}`);
+    }
+    expect(shapes.length).toBeGreaterThan(0);
   }, WIDE_MS);
 });
