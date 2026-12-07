@@ -88,6 +88,15 @@ const reach = settingNumber('aim_reach_nearest_L');
 const body = settingNumber('rider_body_radius_L');
 
 /**
+ * True where a circle lies at a body's place: the tell of a dive, which the flock says AT THE FOE the dive goes
+ * for beside the dive's own shape (storm_falcons.ts, `flock`; dive_tell.test.ts; the lead's row of Dec 6, 2026,
+ * 5:41 PM MT). A dive's own shape, the witness of its start and of its flight, lies at the falcon.
+ */
+function atFoe(fx: Fixture, s: { shape: { kind: string; x?: number; y?: number } }): boolean {
+  return s.shape.kind === 'circle' && fx.state.enemies.some((e) => e.pos.x === s.shape.x && e.pos.y === s.shape.y);
+}
+
+/**
  * Still bodies for every weapon to act on: one a body's width ahead, one half the aim's reach ahead, one
  * beside, one where the first snare of a line drops and one on the Maw's first jaw (iron_snares.test.ts,
  * `behind` and `jaw`).
@@ -488,7 +497,8 @@ describe('contract 3: the weapons the helper built', () => {
       expect(seen.fired.filter((b) => b.beat === 'summon').every((b) => b.tick === seen.ticks[0])).toBe(true);
       expect(count(seen, 'fire')).toBe(fx.slot.own['attackNo']);
       expect(count(seen, 'land')).toBeGreaterThan(0);
-      expect(count(seen, 'fire') - count(seen, 'land')).toBe(seen.shapes.at(-1)!.filter((s) => s.flight === true || s.phase === 'tell').length);
+      // The dives still out, by their own shapes (a tell while the bird rises, a shot in flight): the tell each says at its foe is not one more dive.
+      expect(count(seen, 'fire') - count(seen, 'land')).toBe(seen.shapes.at(-1)!.filter((s) => (s.flight === true || s.phase === 'tell') && !atFoe(fx, s)).length);
       for (const b of seen.fired.filter((x) => x.beat === 'land')) expect(fx.hits.some((h) => h.tick === b.tick)).toBe(true);
     });
   }
@@ -511,9 +521,12 @@ describe('contract 3: the weapons the helper built', () => {
       const tick = seen.ticks.at(-1)!;
       const fresh = seen.shapes.at(-1)!.filter((s) => !known.has(s.id));
       for (const s of fresh) known.add(s.id);
-      const began = fresh.filter((s) => s.shape.kind === 'circle');
+      const circles = fresh.filter((s) => s.shape.kind === 'circle');
+      // A dive that begins says two circles on its first tick: its own, at the falcon, and its tell at the foe.
+      const began = circles.filter((s) => !atFoe(fx, s));
       const left = fresh.filter((s) => s.shape.kind === 'capsule');
-      for (const s of began) expect({ from: s.from, phase: s.phase }).toEqual({ from: tick, phase: 'tell' });
+      for (const s of circles) expect({ from: s.from, phase: s.phase }).toEqual({ from: tick, phase: 'tell' });
+      expect(circles.length - began.length, `tells at the foe new at tick ${tick}`).toBe(began.length);
       for (const s of left) expect({ from: s.from, flight: s.flight }).toEqual({ from: tick, flight: true });
       const said = seen.fired.filter((b) => b.tick === tick);
       // A dive's start, and nothing else, says `fire`; arrows leaving, and nothing else, say `volley`, once a loosing.
