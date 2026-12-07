@@ -15,11 +15,17 @@
 //     as broad as the piece: another part on the same sides, whose long sides the rasteriser rounds its own
 //     way, so some pixel whose middle lies on a side is painted by the listing and not by the ground's line.
 //     And the stretch is another box at every step of the body.
-//     THE LAW (1): A WHOLE STRETCH OF A CUT STRAIGHT PIECE LIES INSIDE THE LINE AS IT CAME BY THE LAP ON
+//     THE LAW (1): A WHOLE STRETCH OF A CUT STRAIGHT PIECE LIES INSIDE THE BARE PART OF ITS LINE AS IT CAME
+//     (what of the line no later line covers: the pale line lies over a part of the dark one) BY THE LAP ON
 //     EITHER SIDE ACROSS (numbers.ts, STRIP.lap of a device pixel: the lap the whole stretches already reach
-//     along the line), about the same middle, and by no more. So where the ground's own line lies under
-//     the listing no pixel is painted that the ground's line does not paint, whatever the rounding; over a
-//     weapon's shape the line is narrower by a quarter of a device pixel.
+//     along the line), and by no more. So where the ground's own lines lie under the listing no pixel is
+//     painted in a colour the ground's lines do not paint it in, whatever the rounding; over a weapon's
+//     shape each line is narrower by a quarter of a device pixel, and between the dark and the pale one a
+//     quarter of a device pixel shows the weapon's look over the ground's line.
+//     THE FIRST CURE WAS WRONG AND IS SAID (the rev before this law's: each stretch inside its WHOLE piece):
+//     the dark stretch still lay under the pale one, and the pale one drawn in bared it: dark pixels in the
+//     pale line (STATED: the dev stills of the walk over the sides, the computer, the step 0: 28 pixels pale
+//     in the picture with the lines not listed and dark as built).
 //     PICK (no line of the plan names a hairline of the listing; kit/FAULTS.md, "flicker or pop"): the lap.
 //     To undo: lay the stretches `over` as broad as before in edge-fade.ts (fadedLine, `inside`).
 //     NOT ASKED, AND SAID: a ring's whole stretches (a `sector` and straight boxes: what the scene's made
@@ -59,6 +65,8 @@ const WINDOWS: [string, number, number][] = [['the computer', 106.66666666666667
 const LIVE_AT = 500;
 const LATER = LIVE_AT + ACCENT_TICKS + 7;
 const SAME = 1e-9;
+// How many places after the point two ways across a line are one (L): far under the lap of either window.
+const CLOSE = 7;
 const BODY = { halfWide: 0.39, halfHigh: 0.26 } as const;
 const AT = { x: 10.3, y: 8.1 } as const;
 const LIVE: Partial<WorldItem> = { form: 'live', t: 1, liveAt: LIVE_AT };
@@ -79,7 +87,7 @@ const bodyAt = (x: number, y: number): LaidBox => ({ x0: x - BODY.halfWide, y0: 
 const same = (a: Part, b: Part): boolean => a.shape === b.shape && a.x === b.x && a.y === b.y && a.sx === b.sx && a.sy === b.sy && a.rot === b.rot && a.colour === b.colour && a.alpha === b.alpha && a.p0 === b.p0 && a.p1 === b.p1;
 const wholeBox = (p: Part): boolean => p.shape === 'box' && p.alpha === 1;
 
-describe('a whole stretch of a cut straight piece lies inside the line as it came, by the lap on either side (law 1)', () => {
+describe('a whole stretch of a cut straight piece lies inside the bare part of its line as it came, by the lap on either side (law 1)', () => {
   // Marks with straight sides longer than a body: a lane, a cone, a lane with round ends.
   const MARKS: Record<string, WorldItem> = {
     'a lane with square ends': item('hazard', { look: 'capsule.Heavy', ...AT, x2: AT.x + 1.6, y2: AT.y + 0.6, size: 0.3, ...LIVE }),
@@ -98,9 +106,28 @@ describe('a whole stretch of a cut straight piece lies inside the line as it cam
     return { along: dx * Math.cos(p.rot) + dy * Math.sin(p.rot), across: -dx * Math.sin(p.rot) + dy * Math.cos(p.rot) };
   };
 
+  /**
+   * The bare part of a straight piece: its two sides across, from its middle, less what the pieces of the
+   * lines laid after it cover (a later piece lies along it over one of its sides, or not on it at all).
+   */
+  const bareOf = (side: Part, later: readonly Part[]): [number, number] => {
+    let lo = -Math.abs(side.sy) / 2;
+    let hi = Math.abs(side.sy) / 2;
+    for (const q of later) {
+      const at = against(side, q.x, q.y);
+      const half = Math.abs(q.sy) / 2;
+      if (Math.abs(Math.sin(side.rot - q.rot)) > SAME || at.across - half >= hi || at.across + half <= lo) continue;
+      if (Math.abs(at.along) > (Math.abs(side.sx) + Math.abs(q.sx)) / 2) continue;
+      if (at.across + half >= hi) hi = at.across - half;
+      else if (at.across - half <= lo) lo = at.across + half;
+      else throw new Error('a later line lies in the middle of an earlier one: the test knows no such mark');
+    }
+    return [lo, hi];
+  };
+
   for (const [window, px, points] of WINDOWS) {
     for (const [name, mark] of Object.entries(MARKS)) {
-      it(`${name}, on ${window}: every whole stretch a box leaves of a side is narrower than the side by the lap on either side, about the same middle`, () => {
+      it(`${name}, on ${window}: every whole stretch a box leaves of a side lies inside the side's bare part by the lap on either side, and by no more`, () => {
         const lap = STRIP.lap / px;
         const whole = edges(mark, px, points, null);
         let stretches = 0;
@@ -110,6 +137,8 @@ describe('a whole stretch of a cut straight piece lies inside the line as it cam
           const side = pieces[0]!;
           for (const share of ALONG) {
             const cut = edges(mark, px, points, bodyAt(side.x + Math.cos(side.rot) * side.sx * share, side.y + Math.sin(side.rot) * side.sx * share));
+            const bare = bareOf(side, colour === N.edge ? piecesOf(whole, N.palette.bright) : []);
+            expect(bare[1] - bare[0], 'the side has a bare part broader than two laps').toBeGreaterThan(lap * 2);
             // The side itself is laid no more as it came: the box cuts it.
             expect(cut.some((p) => same(p, side)), 'the box cuts the side').toBe(false);
             let mine = 0;
@@ -120,9 +149,8 @@ describe('a whole stretch of a cut straight piece lies inside the line as it cam
               const at = against(side, p.x, p.y);
               if (Math.abs(Math.sin(side.rot - p.rot)) > SAME || Math.abs(at.across) > Math.abs(side.sy) / 2 || Math.abs(at.along) > Math.abs(side.sx) / 2 + Math.abs(p.sx)) continue;
               mine++;
-              expect(Math.abs(at.across), 'about the same middle').toBeLessThanOrEqual(SAME);
-              expect(Math.abs(p.sy), 'inside by the lap on either side').toBeLessThanOrEqual(Math.abs(side.sy) - 2 * lap + SAME);
-              expect(Math.abs(p.sy), 'and by no more').toBeGreaterThanOrEqual(Math.abs(side.sy) - 2 * lap - SAME);
+              expect(at.across - Math.abs(p.sy) / 2, 'inside the bare part by the lap on the one side, and by no more').toBeCloseTo(bare[0] + lap, CLOSE);
+              expect(at.across + Math.abs(p.sy) / 2, 'inside the bare part by the lap on the other side, and by no more').toBeCloseTo(bare[1] - lap, CLOSE);
             }
             expect(mine, 'the box leaves a whole stretch of the side').toBeGreaterThan(0);
             stretches += mine;
