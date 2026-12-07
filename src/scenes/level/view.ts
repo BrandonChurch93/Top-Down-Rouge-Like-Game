@@ -605,6 +605,19 @@ export class LevelView implements LevelScene {
   }
 
   /**
+   * The switch of the edges over the weapons' shapes of this view (kinds.ts, MARK_EDGES_LISTED, by which it
+   * starts; model.ts, SceneModel.markEdges): whether every danger mark that hurts is listed once more, after
+   * the last weapon's shape, as its two edge lines. For a test and a dev page's measure with and without the
+   * edges; the game sets it nowhere.
+   */
+  get markEdges(): boolean {
+    return this.model.markEdges;
+  }
+  set markEdges(on: boolean) {
+    this.model.markEdges = on;
+  }
+
+  /**
    * Whether a mark's line is cut at a map's walls in this view (model.ts, SceneModel.lineWallCut, which starts
    * on): for a test and a dev page's measure with and without the cut; the game sets it nowhere.
    */

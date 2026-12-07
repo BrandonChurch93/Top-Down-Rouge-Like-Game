@@ -52,6 +52,12 @@ export interface RiderHit {
   from: number;
   /** True for a body's touch: it is also held by contact_damage_interval_s (ruling O13). */
   contact: boolean;
+  /**
+   * O199: the place the hit came from, on the state's ground, where its maker knows one: the body's place
+   * for a touch, hitPlace(shape, x, y) of hits.ts for a mark or a shot. The rider sends it on as the event
+   * riderHit's `pos`, a pair of its own, and reads it for nothing else. Absent = no place is named.
+   */
+  pos?: Vec;
 }
 
 export interface RiderHitResult {

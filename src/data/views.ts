@@ -223,6 +223,10 @@ export type MoveGait =
   | "Walk";
 /** The poses a second of a regular's walk, by its gait: the plan's own name (name; no setting of the data) in code marks in a cell of its table of clips (file, line and how it was read stand in provenance/views.json under regularMovePoseRate). */
 export interface RegularMovePoseRate { name: string; unit: string; row: string; column: string; order: MoveGait[]; perS: Record<MoveGait, number> }
+/** The name of a land's rule as a key of the text, by the land's code: what fills the blank views.landRuleNames.blank (file, line and how it was read stand in provenance/views.json under landRuleNames). */
+export interface LandRuleName { land: string; number: number; key: TextKey }
+/** The run of keys the row of a blank gives in the plan's table of blanks (run, as written), a key a land; without: the lands of the plan the run leaves out, which have no rule to name. */
+export interface LandRuleNames { blank: string; run: string; order: string[]; byLand: Record<string, LandRuleName>; without: string[] }
 /** Where across the design box the fixed touch stick stands, in the words of the where table for the places of the ruling's sentence (pipeline/touch-stick-place.where.tsv). */
 export type TouchStickAcross =
   | "left"
@@ -867,6 +871,7 @@ export interface Views {
   touchStickPlace: TouchStickPlace;
   hitFlashMostPerS: HitFlashMostPerS;
   regularMovePoseRate: RegularMovePoseRate;
+  landRuleNames: LandRuleNames;
   cardOverrides: { cell: string; noneWord: string; order: string[]; pairs: Record<string, CardOverride>; byBody: Record<string, string[]> };
   unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
@@ -974,6 +979,13 @@ export function regularMovePoseRatePerS(gait: MoveGait): number {
   const n = (views.regularMovePoseRate.perS as Record<string, number | undefined>)[gait];
   if (n === undefined) throw new Error('the plan names no pose rate of a walk at the gait ' + gait + ' (' + views.regularMovePoseRate.name + ')');
   return n;
+}
+/** The text key of the name of a land's rule, by the land's code (LA1 to LA8): what fills the blank views.landRuleNames.blank. null for a land the plan's run of keys leaves out (it has no rule to name). Throws for a code that is no land of the plan. */
+export function landRuleNameKey(land: string): TextKey | null {
+  const e = (views.landRuleNames.byLand as Record<string, LandRuleName | undefined>)[land];
+  if (e !== undefined) return e.key;
+  if (views.landRuleNames.without.includes(land)) return null;
+  throw new Error('the plan holds no land ' + land);
 }
 /** Where the centre of the touch stick stands for a window family when its place is fixed (the word views.touchStickPlace.mode of the setting views.touchStickPlace.ofSetting): pt inside the design box's bottom edge, and where across. null for a family the ruling's sentence does not name (no touch stick there). The place is the same at every size of the stick. */
 export function touchStickPlace(family: FieldNumberFamily): TouchStickPlaceOf | null {
