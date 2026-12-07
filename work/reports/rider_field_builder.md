@@ -1,4 +1,4 @@
-## Dec 7, 2026, 5:20 AM MT: THE HOLED HAZARD'S RIDE TESTS (the lead's word of 3:37 AM, item 4), ONE SHA OVER 0c7d8544, TESTS ALONE
+## Dec 7, 2026, 5:19 AM MT: THE HOLED HAZARD'S RIDE TESTS (the lead's word of 3:37 AM, item 4), ONE SHA OVER 0c7d8544, TESTS ALONE
 
 Branch `agent/rider-field-holed-rides`, made from 0c7d8544e5d89bb0cdb1551bd7db3919e36d3c8d (the side at the
 let-go). MANIFEST not moved. No file of src/ touched: tests alone. Never rebased, never forced. Free disk
