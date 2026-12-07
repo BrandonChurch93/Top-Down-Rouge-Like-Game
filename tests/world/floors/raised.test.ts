@@ -264,16 +264,22 @@ describe('the fallen block of land 1: one chunk that fell, whole, cracked, then 
   const at = { x: -3, y: 4 };
   const size = (name: string): { wL: number; hL: number; ax: number; ay: number } => (partPack().frames[block(name)] as { wL: number; hL: number; ax: number; ay: number });
 
-  it('stands whole on the contact shadow of every solid, at the pack\'s size, its ground pivot on the place the rules hold', { timeout: READ_MS }, () => {
+  // THE LEAD'S RULING of Dec 7, 2026, 3:00 PM MT, (5) ("the fallen block as it stands ... lay their shadow among the
+  // bodies and so over a mark. THE SAME CURE: the grounds painter lays those shadows flat with the ground and the
+  // solids painters lay none"), built by his word of 3:02 PM MT on the block alone: the block's foot is listed by the
+  // scene after the ground and before the danger marks (src/scenes/level/model.ts, "The feet of the raised barriers"),
+  // so the shadow is the foot's and the standing block's painter lays the block alone.
+  it('stands whole at the pack\'s size, its ground pivot on the place the rules hold, and lays NO shadow among the bodies: the contact shadow of every solid is its foot\'s, flat with the ground under every mark', { timeout: READ_MS }, () => {
     const laid = laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500 }), 100);
     const pics = pictures(laid);
     expect(pics.length).toBe(1);
+    expect(laid, 'the standing block lays its picture and nothing else').toEqual(pics);
     const f = size(FALLEN_BLOCK.whole);
     expect(f, 'the walls\' part holds the block').toBeDefined();
     expect(pics[0]!.what).toBe(block(FALLEN_BLOCK.whole));
     expect([pics[0]!.x, pics[0]!.y, pics[0]!.sx, pics[0]!.sy, pics[0]!.rot, pics[0]!.alpha, pics[0]!.ax, pics[0]!.ay]).toEqual([at.x, at.y, f.wL, f.hL, 0, 1, f.ax, f.ay]);
-    // The shadow lies under it: laid first, about the place, as wide as the solids' (look.ts, SOLID_SHADOW).
-    const shadow = laid.slice(0, laid.indexOf(pics[0]!));
+    // The shadow is the foot's: about the place, as wide as the solids' (look.ts, SOLID_SHADOW), and no picture of the block.
+    const shadow = laidFor(paintRaisedFoot, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500, form: RAISED.foot }), 100);
     expect(shadow.length).toBeGreaterThan(0);
     for (const s of shadow) {
       expect(s.kind).toBe('shape');
@@ -281,8 +287,17 @@ describe('the fallen block of land 1: one chunk that fell, whole, cracked, then 
       expect(s.sx).toBeLessThanOrEqual(R * SOLID_SHADOW.wide + 1e-9);
     }
     expect(Math.max(...shadow.map((s) => s.sx))).toBeCloseTo(R * SOLID_SHADOW.wide, 9);
-    // It has no foot of its own under the bodies.
-    expect(laidFor(paintRaisedFoot, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500, form: RAISED.foot }), 100)).toEqual([]);
+    // The cracked block's is the same shadow, and it moves by nothing: the same at any tick of the rules.
+    const cracked = laidFor(paintRaisedFoot, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500, lanedAt: 120, form: RAISED.foot }), 300);
+    expect(cracked).toEqual(shadow);
+    expect(pictures(laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500, lanedAt: 120 }), 300)).length).toBe(1);
+    expect(laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500, lanedAt: 120 }), 300).length).toBe(1);
+    // Where the pack holds no picture of the block the plain round is laid with no shadow, as it was: the foot lays none.
+    expect(laidFor(paintRaisedFoot, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500, form: RAISED.foot }), 100, false)).toEqual([]);
+    for (const l of laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500 }), 100, false)) expect([l.kind, l.what]).toEqual(['shape', 'disc']);
+    // A block that is gone keeps no foot, and the standing painter lays nothing of a foot's item.
+    expect(laidFor(paintRaisedFoot, raised(at.x, at.y, R, 0, 0, { brokenAt: 300, t: 0.1, state: 'shattered', form: RAISED.foot }), 301)).toEqual([]);
+    expect(laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 10, until: 500, form: RAISED.foot }), 100)).toEqual([]);
   });
 
   it('is cracked from the step a lane ends at it, the same chunk at the same place and size', { timeout: READ_MS }, () => {
@@ -491,7 +506,10 @@ describe('the falling block\'s shadow of land 1: on the ground under every body,
   });
 
   it('grows evenly, in width and in darkness, from the look\'s share at the tell\'s first tick to the lying block\'s own shadow at the landing: nothing jumps', { timeout: READ_MS }, () => {
-    const lying = laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 229, until: 500 }), 300).filter((l) => l.kind === 'shape');
+    const lying = laidFor(paintRaisedFoot, raised(at.x, at.y, R, 0, 0, { since: 229, until: 500, form: RAISED.foot }), 300);
+    expect(lying.length).toBeGreaterThan(0);
+    // At the landing the falling block's shadow IS the lying block's: the same things laid, one for one.
+    expect(under(1)).toEqual(lying);
     const w: number[] = [], a: number[] = [];
     for (let i = 0; i <= STEPS; i++) { w.push(widest(under(i / STEPS))); a.push(darkest(under(i / STEPS))); }
     for (let i = 1; i <= STEPS; i++) {
@@ -515,8 +533,9 @@ describe('the falling block\'s shadow of land 1: on the ground under every body,
     expect(under(0.4, 150, false)).toEqual(under(0.4));
   });
 
-  it('is the falling block\'s alone: a round foot that does not fall lays nothing (a block that lies has no band), nor one that is gone, nor a long one that falls', { timeout: READ_MS }, () => {
-    expect(laidFor(paintRaisedFoot, foot(0.5, { state: '' }), 150)).toEqual([]);
+  it('grows for the falling block alone: a round foot that does not fall lays the lying block\'s whole shadow whatever share it carries, one that is gone lays nothing, nor a long one that falls', { timeout: READ_MS }, () => {
+    expect(laidFor(paintRaisedFoot, foot(0.5, { state: '' }), 150)).toEqual(under(1));
+    expect(laidFor(paintRaisedFoot, foot(0.1, { state: '' }), 150)).toEqual(under(1));
     expect(laidFor(paintRaisedFoot, foot(0.5, { brokenAt: 140 }), 150)).toEqual([]);
     expect(laidFor(paintRaisedFoot, raised(at.x, at.y, R, 1, 0, { form: RAISED.foot, state: RAISED.falling, stateSince: 100, until: 229, t: 0.5 }), 150)).toEqual([]);
     // The painter of every form lays nothing of the foot's item.
