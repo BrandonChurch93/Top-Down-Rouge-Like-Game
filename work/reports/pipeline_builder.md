@@ -2,6 +2,43 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 2:48 AM MT: A FAULT OF MINE MENDED (the defeat test's knight rode at the least speed); a caught Runner in play; the lord level's third gold runner (code a0b873207 on fd59f054; no data moved by this rev)
+
+**THE FAULT, mine, found by me while reading the boss roles builder's measure test.** A `steer` holds whole numbers on the contract's grid (src/sim/contract/inputs.ts l.10 to l.13, `STEER_GRID`; the rider rounds what it is given, src/sim/rider/index.ts l.1976). My `tests/data/first-level-defeat-in-play.test.ts` of the revs 944816d2 to fd59f054 gave the cosine and the sine themselves, so the game took a tilt of one step of the grid. MEASURED now: that knight did ride his circle, at the game's least speed (`steer_min_speed_ratio`), and came 1.8 L from his start at the farthest; at full tilt he comes 7.6 L. What I wrote of him in the mails of 1:36, 1:56 and 2:07 AM ("a circling knight") was true in the letter and wrong in what it let a reader think: he was nearly a standing knight. No figure of those mails was wrong as a figure: each is that slow knight's, and the test prints the same ones still. No assertion was wrong: every one held the plan's sum.
+
+**The mend, 15 tests still:** the steer is laid on the grid; two knights a seed (the whole tilt, and one step of the grid, said so in the file); each knight is asked to have ridden more than 1 L from his start (the test's own measure); and on the first land one knight at least must have passed a quarter mark, so the quarters' part of the sum is asked with a mark earned (it was asked with none before). NOT RED FIRST. Shown able to fail on a scratch copy (the quarters' part dropped from the sum): "seed 1: expected 35 to be 10"; the copy removed.
+
+| Land | Gold x | Full tilt: falls at (seeds 1 to 4) | Collected | Banked | The least tilt: falls at | Collected | Banked |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 155.3, 143.2, 101.9, 176.7 s | 0, 2, 4, 0 | 35, 11, 13, 35 | 30.6, 98.7, 85.3, 36.2 s | 0, 6, 3, 3 | 10, 14, 12, 12 |
+| 2 | 1.25 | 139.9, 74.1, 73.5, 98.3 s | 1, 13, 0, 0 | 12, 22, 12, 12 | 14.6, 28.5, 42.4, 15.7 s | 0, 1, 0, 1 | 12, 12, 12, 12 |
+| 8 | 2.75 | 63.5, 72.8, 65.0, 85.9 s | 0, 0, 0, 0 | 27, 27, 27, 27 | 13.2, 19.8, 10.5, 11.7 s | 0, 2, 0, 2 | 27, 29, 27, 29 |
+
+MEASURED, all of it, by the test's own print. The 35 of land 1 is 10 (`defeat_floor`) and 25 (`quarter_bonus`, the mark of 150 s passed). In land 8 no knight at full tilt had gold in hand when he fell, so a pickup's credit there (2.75) is asked of the slow knights alone. The test takes about 76 s now (it was 12 s).
+
+**The same fault in a scratch ride of 2:23 to 2:30 AM, never mailed:** a "chaser" of mine at the Fox Plunder-Rider on level 3 steered off the grid too, so he was no chaser; its figures are dropped and none is used anywhere.
+
+**A caught Runner in play (the lead's YES of 2:32 AM): `tests/data/caught-runner-in-play.test.ts`, new, 5 tests, about 41 s.** The plan's rider with every upgrade, by the riders' own start and mind, read and not changed (`bots/riders.ts` riderStart, `bots/policy.ts` makeMind and decide; the boss roles builder's `tests/sim/boss/runner-chase.measure.test.ts` rides him so), kept alive; while the boss that leaves can be fought he steers straight at it, on the grid. The level is found from the view of `boss_times_s` (the home land's first level of three fights) and the fight from the contract's escape clock (`BossFight.escapeLeft`), so no name of the game is typed. HELD: one boss that leaves is met, not the last, killed and never escaped; one chest drops on that step and its source is the war chest's, the only one of the ride; it stores `chest_gold` of a count of `war_chest_odds` plus `war_chest_gold` (BALANCE.md l.406, l.400; exact rules D1, l.47; ENEMIES-bosses.md l.544); opened, it holds the count its gold is the gold of; at Collect the line `chest_gold` rises by what it stored times the gold's multiplier of that step (G3, l.97); the boss's pile is paid for each fight won (l.399).
+
+MEASURED, seed 1 (the committed) and seeds 2 and 3 (scratch copies, removed): the Fox caught 13.3, 18.6 and 15.2 s of steps after its warning; the war chest stores 450 (150 for 3 items and 300) and holds 3 on all three; the line rose by 585.0 (450 x 1.3, this rider's Gold gain); `boss_gold_pile` 104.0 for 2 fights won. By his own mind with no chase (scratch, seed 1) he caught it about 24 s after the warning. NOT RED FIRST: the game agrees. Shown able to fail on a scratch copy (the extra left out of what a war chest may store): "expected [ 150, 250 ] to include 450". NOT MEASURED: a chest of 5; the stronger form's chest; the odds.
+
+**The lord level's third gold runner (the lead's ask of 2:32 AM: "say in your next report which event stood before it").** MEASURED, a scratch ride of level 10 of land 1 to 740 s of the wave clock (seed 1, a kept-alive knight who stands; removed). The plan's times are 180, 510 and 675 s; `ev_min_gap_s` 20, `ev_boss_clear_s` 20; the fights at 300, 600, 900 s.
+
+| Wave clock | Event |
+|---|---|
+| 600.0 s | the second fight's warning; the stampede starts on the tick the fight ends |
+| 660.0 s | stampede |
+| 675 s | the gold runner is due: 15 s after the stampede, inside the gap |
+| 680.0 s | ambush (the gap is over; the gold runner, due for 5 s, is passed) |
+| 700.0 s | ring (the gold runner is passed again) |
+| 720.0 s | gold runner, 45 s after its time |
+
+So TWO things stood before it: the gap after the stampede of 660.0 s (5 s of the 45), and then an ambush and a ring that started before it though it had been due longer (40 s of the 45). The first is the rule the lead ruled on (l.330). The second is the order among events that are due together: SEEN, not judged; which line of the plan gives that order, if any, I did not read. The first two times were met (180.0 and 510.0 s). The whole list of the ride to 720 s: stampede 120, gold runner 180, stampede 210, ring 240, stampede 300, ambush 320, stampede 390, ring 410, ambush 430, stampede 480, gold runner 510, ring 540, ambush 560, stampede 600, stampede 660, ambush 680, ring 700, gold runner 720.
+
+**The row to the mapper** (ruled by the lead at 2:32 AM): sent low at 2:35 AM MT, the gold runner's times against the plan's own gap, the plan's wording, no builder owes a change.
+
+**MEASURED on this tree, alone, 2:44:29 to 2:47:26 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; own list 105 files, 527 passed, 0 failed, 0 skipped (129 s); pipeline tests 288 of 288. The whole npm test NOT run (the lead's rule). The data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved by this rev.
+
 ## Dec 7, 2026, 2:21 AM MT: the joined head of the movers round checked; seeds 2 and 3; each chest's stored gold in play (code f446950b6 on 6615d12b; no data moved by this rev)
 
 **The lead's order of 2:10 AM, on the joined head f53f743e7c0ea3d1e0f1402cf2f5981d4dc941b8** (tree eb853338, fetched by its full name, checked out detached; my f0350a49 is an ancestor of it). MEASURED, the five lists alone on my machine, 2:11:20 to 2:13:47 AM MT, the tree clean after:
