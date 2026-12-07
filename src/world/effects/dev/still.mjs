@@ -1144,6 +1144,45 @@ try {
   }
   // THE KEGS OF A REAL FIGHT, THE KEGS' SHEET 2, NOTHING OF THEM IN THE GAME (the lead's ruling of Dec 5, 2026, 8:21 AM MT and his word of
   // 8:25 AM MT: the Powder-Badger is called on land 1's level 5, first fight; dev.ts, watchKegs, kegsRide; dev/kegs.ts, draft 2).
+  // THE OGRE'S SHUFFLE DUST, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the mapper's row O1459; dev.ts, watchSteps).
+  // --ogre scan:<to> rides to that tick and writes every shuffle step the page heard of the rules (ogre-scan-<window>.json): the beat B016 of the fight's body.
+  if (typeof a.ogre === 'string' && a.ogre.startsWith('scan:')) {
+    for (const name of names) {
+      const w = await open(name);
+      const to = Number(a.ogre.slice(5));
+      const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [to]);
+      const log = await w.page.evaluate(() => window.effectsDev.stepsLog());
+      writeFileSync(`${OUT}/ogre-scan-${name}.json`, JSON.stringify({ window: name, seed, level: typeof a.level === 'string' ? a.level : null, end: got.end, ...log }));
+      console.log(`effects still: ${name}: ${log.steps.length} shuffle steps heard to tick ${log.tick} (${got.end}); a fight's body stood from tick ${log.stoodAt} (${log.card})`);
+      await w.context.close();
+    }
+  }
+  // --ogre 15585[,..] makes four stills of each tick of one ride: `bare` (this main: no dust) and the sheet's offers `A`, `B`, `C` (dev/ogre.ts) laid on every
+  // step alive at that tick; the facts say where each boot stands in the picture, so that a sheet's script can read the dust back from the DRAWN px.
+  if (typeof a.ogre === 'string' && !a.ogre.startsWith('scan:')) {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const by = 'the dev page on a real fight: the rules\' own steps (the beat B016 the page heard); the dust is the draft painter of dev/ogre.ts on a stand-in twin shown to the scene\'s draw in a copy of the state (dev.ts, withOgreDust); nothing of it in the game';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const ticks = a.ogre.split(',').map(Number).sort((x, y) => x - y);
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        for (const way of [null, 'A', 'B', 'C']) {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.ogreDustAs(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow(), log: window.effectsDev.stepsLog() }; }, [way]);
+          const file = save(`ogre-${name}-t${t}-${way ?? 'bare'}.png`, shot.url);
+          facts.push({ ...base, file, what: way ?? 'bare', laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight, boss: shot.log.boss, card: shot.log.card, steps: shot.log.steps.length });
+          console.log(`effects still: ${file}`);
+        }
+        await w.page.evaluate(() => window.effectsDev.ogreDustAs(null));
+      }
+      writeFileSync(`${OUT}/ogre-${name}.json`, JSON.stringify(facts));
+      await w.context.close();
+    }
+  }
   // --kegsride scan:<to> rides to that tick and writes every ring and rolling keg the page saw of his bag (kegsride-scan-<window>.json);
   // --kegsride 13000[,..] makes three stills of each tick: `bare` (this main: the rules' rings and lane, no keg), `kegs` (the draft's kegs) and `alone` (each keg's own picture and nothing else of it: what a size is measured on).
   if (typeof a.kegsride === 'string') {
