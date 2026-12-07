@@ -146,6 +146,74 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE FIGURES OF THE MUSTER LINE'S ROW (J2b's 6961e14e) READ AND RUN, joined over the wall's 3be3d85c; the sixteen rides on the seat's three (the lead's words of Dec 6, 2026, 9:00 and 10:24 PM MT; written 11:38 PM MT)
+
+Signed J2. The lead at 10:24 PM: 3be3d85c (the Powder Ring and the wall) "TAKEN for the round after T55";
+"one sha of your seat, the figures over J2, then T55s head merged over it when I name it, measured by you";
+"your replay on your own join says which rides your seat moves and at which first ticks, and stores
+nothing"; "The other ten rides on your tree: run them with the figures sha, YES." This block is the figures
+over main 6315bbcc, before T55's head is merged under; the join is the next block.
+
+THE HEAD is this report's commit (its sha is in the mail). The code and the tests are those of
+5e8eb07b5aa4c623a0670a485f265a9dfb2ca56b, the merge of J2b's 6961e14ed9ee65df558f2913a80dc72ba3c2c3d7 into
+3be3d85c53f5aa110618cc63ba7dd2a400ef3e3d; this commit adds this file alone. The merge moves
+src/sim/boss/warlord.ts, tests/sim/boss/warlord-muster-figures.test.ts (new) and this report (the one
+conflict: blocks added at one place, all kept, newest on top). The contract's 700a5c41 that J2b merged is
+main's since T54: no file of the contract, of src/data or of another seat is moved by this sha.
+
+READ, by the diff of src/sim/boss/warlord.ts against 3be3d85c: `guardLooks` (the land's regular body of each
+of the guards' behaviours and the body radius of its health class, read by name; a cache by data set and
+land, no part of the state) and `figuresOf` (the guards of one side that show on a tick); two callers: the
+tell's first tick (`startMuster`) and each tick of the march, where the list is written anew beside the
+shape and the mark. No rule reads the key, no helper is called, no key of the bag is added, nothing is said
+by hand; of Math the new lines use max and round alone (no sin, cos, atan2, hypot). No number of the game
+is typed: the halves are of a space and of the card's depth.
+
+THE BITE, MEASURED 10:24:58 to 10:25:02 PM: the test of db96a22c9faf93cbc5e26b893af11d54c9215aa7 (1 test) on
+the warlord.ts of 3be3d85c: 1 failed of 1, "tick 367: side 1 says its figures: expected undefined to be
+defined", J2b's words. The file put back from the index; then tsc 0 and the figures' and the wall's files
+2 files, 8 passed.
+
+MEASURED on 5e8eb07b's tree, each alone on the machine, niced 15, nothing beside it:
+- tsc --noEmit: 0 (10:25 PM).
+- tests/sim/boss: 10:25:41 to 10:33:18 PM, exit 0. 284 files (280 passed, 4 skipped); 4,702 passed,
+  37 skipped, 12 todo, 0 failed. Over the wall's folder: one file and one test more, the figures'.
+- the quick list (the eight paths of the block below): 10:33:18 to 10:46:32 PM, exit 0. 167 files;
+  1,444 passed, 37 skipped, 4 todo, 0 failed.
+- npm run build: 10:46:32 to 10:47:00 PM, exit 0; dist 945 files, 145,717,100 B.
+- npm run replay, all sixteen: 10:47:00 to 11:37:13 PM, exit 1, 10 of 16 equal. Nothing stored.
+- Free disk 2,692 MB at 11:37 PM.
+
+WHICH RIDES THE SEAT MOVES over main 6315bbcc (the three pieces together), each twice the same:
+- THE POWDER RING moves the five la1-5, at the same first unequal world ticks on 339a5205, on the wall's
+  ec878c2d and here: replays/la1-5-all-seed-0 13800; judged/la1-5-none-seed-20261202 ipad 14588,
+  phone-sideways 13920, phone-upright 13914, wide 13912. Their ends differ.
+- THE WALL moves none (the six run on ec878c2d; the other ten pass here with the wall in).
+- THE FIGURES move ONE: judged/la1-10-all-seed-20261203-ipad. It PASSED on the wall's ec878c2d (10:07 to
+  10:22 PM) and fails here at checkpoint 66 of 191, step 19297, world tick 18793 (recorded d8fea7c44f806ede,
+  played 332f5b31b809c759); two plays give 191 equal checkpoints; THE END IS THE SAME, clear at tick 59711,
+  end hash ec2eb1d200386294, at 30, 60 and 120 pictures a second. So the ride goes as it went and a
+  checkpoint's hash differs. STATED, not probed: the checkpoint falls where a row of a Muster Line stands
+  and the contract hashes `Hazard.figures` where it is given (J2b's block: "The hash on a tick where a row
+  stands: NOT MEASURED"). UNKNOWN: how many of the 191 checkpoints differ (the tool names the first).
+- The ten of la1-1 (four of replays/, six judged): PASS, every checkpoint, the end, twice, the three rates.
+
+NOT RUN on this tree: the whole npm test (the rule of T51); the built page in a browser. The sheet of the
+row (J2b's, w4-figures-sheet-scene-869a69d7-maker-6961e14e.jpg, 5,732,827 B, sent by him to the lead and to
+me at 7:22 PM) was NOT OPENED by me: 5856 x 4020, over my reader's limit, and nothing is decoded beside a
+run. His counts of it are STATED by him: the tell 2 of 6, the middle 6 of 6, near the far wall 4 of 6; his
+word "the row reads thin at the start wall". The lead's look and ruling are owed (his word of 8:19 PM).
+
+PICKS, 6, J2b's, all in src/sim/boss/warlord.ts over `figuresOf`, each with its undo: six by `perGuard` of
+the three kinds; the six shared between the sides as their floors are long; the kinds in turn along the row
+in the order of GUARDS; on the row's middle line; a figure shows where its whole body lies inside the wall;
+a spent row keeps its last list. The lead ruled five YES at 7:22 PM by J2b's word (3 and 5 working picks):
+STATED by J2b, the lead's mail is his.
+
+MY LINE: the figures are as J2b says them in his block below, and his RED bites as he says. One thing his
+block does not say and this measure does: the figures are a MOVER of a stored ride, the LA1.10 iPad judged
+ride, by a checkpoint's hash and not by its end.
+
 ## J2: THE STANDARD AT THE RING'S WALL (J2b's 4f9d19ee) READ AND RUN, joined over the Powder Ring's 339a5205; the eleven of 1d2f9725 (the lead's word of Dec 6, 2026, 9:00 PM MT; written 10:23 PM MT)
 
 Signed J2. The lead's word of 9:00 PM: "NEXT FOR YOU: J2bs wall 4f9d19ee and the figures 6961e14e, each a sha
