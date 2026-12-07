@@ -3,6 +3,94 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AS: THE LANTERN COURTIER'S BENT BOLTS AGAINST A STRAIGHT BURST; A FAULT OF THE RIDER'S OWN READING (Dec 6, 2026, 5:06 PM MT)
+
+Asked by the second boss roles' builder (2:15 PM), ordered by the lead after the lord (3:56 PM, 4:16 PM, 4:46 PM). All
+figures STATED: my own probe (scratch /tmp/t53h/courtier.mjs and courtier1.mjs, never committed), held by no test.
+Ridden on agent/boss-2 ca0de0f7cde8bebba12b27c2103414aded4ce812 (it holds main 7e5612b0; data de035cc1), four side by
+side, nothing else running: 4:13:01 to 4:49:02 PM (bent and straight, 240 rides) and 4:50:54 to 5:04:13 PM (bent with
+one draw for each bolt, 80 rides). Levels LA7.5 (the Lantern Courtier, fight 1 at 210 s) and LA7.8 (the Dread Lantern
+Courtier, fight 2 at 420 s; game-plan/ENEMIES-bosses.md l.1114, l.1124); riders all (50 ranks), expected (the bank is
+the model's gold at the end of land 6, game-plan/model/balance_model_output.txt l.16: 171,550, which buys 43 ranks) and
+none; seeds 0 to 19, wide, cap row computer; each ride stopped at the end of her fight.
+
+THE TEST RIDER IS BLIND TO A WIND-UP THAT LAYS NO MARK (RIDERS-AQ): every count of harm below holds for that rider.
+
+THE THREE WAYS: (1) bent, the head as it is: each bolt of the Tracking Burst is 9 or 10 capsules, one bolt
+(game-plan/boss-cards/LA7-gloaming-glade.md l.76); (2) bent, and the rider draws ONCE for each bolt: three lines of
+bots/policy.ts changed in the loader's memory (the mark is kept under `h.pieceOf ?? h.id`), no file written; (3)
+straight: the line `lines: lureLines,` of src/sim/boss/marksman-la7.ts cut in the loader's memory, so the kit's own
+straight line stands (game-plan/ENEMIES-bosses.md l.323 to l.329), no file written.
+
+| Level; rider | The bolts | Rides that reach her fight; die in it; she is killed | Bursts; cancelled by the way-out reader; bolts | Draws a bolt (most) | Bolts wholly unread | Bolts that hit; a fight | Hit of the bolts read; of the bolts unread (wholly); of the bolts half read | Health taken in her fight, share of his most (mean); the share of it that is the burst | He stood: while a burst was in the lists; while a bolt flew |
+|---|---|---|---|---|---|---|---|---|---|
+| LA7.5; all | bent, as the rider is (a draw for each piece) | 19 of 20; 1; 18 | 195; 0; 580 | 3.61 (9) | 2 (0.3%) | 7; 0.37 | 2 of 354; 0 of 2; 5 of 224 | 0.27; 20% | 0.22; 0.27 |
+| LA7.5; all | bent, ONE draw for each bolt (in memory) | 19 of 20; 1; 18 | 206; 0; 615 | 1.00 (1) | 86 (14.0%) | 5; 0.26 | 0 of 529; 5 of 86; 0 of 0 | 0.27; 13% | 0.29; 0.36 |
+| LA7.5; all | straight (the join cut in memory) | 19 of 20; 1; 18 | 196; 0; 583 | 1.00 (1) | 89 (15.3%) | 32; 1.68 | 20 of 493; 12 of 89; 0 of 0 | 0.48; 50% | 0.30; 0.45 |
+| LA7.5; expected | bent, as the rider is (a draw for each piece) | 20 of 20; 0; 20 | 296; 0; 880 | 3.65 (9) | 5 (0.6%) | 14; 0.70 | 3 of 534; 1 of 5; 10 of 341 | 0.31; 31% | 0.22; 0.28 |
+| LA7.5; expected | bent, ONE draw for each bolt (in memory) | 20 of 20; 0; 20 | 286; 0; 855 | 1.00 (1) | 102 (11.9%) | 9; 0.45 | 0 of 753; 9 of 102; 0 of 0 | 0.31; 22% | 0.29; 0.37 |
+| LA7.5; expected | straight (the join cut in memory) | 20 of 20; 0; 20 | 288; 0; 860 | 1.00 (1) | 127 (14.8%) | 52; 2.60 | 35 of 733; 17 of 127; 0 of 0 | 0.59; 64% | 0.31; 0.45 |
+| LA7.5; none | bent, as the rider is (a draw for each piece) | 12 of 20; 9; 3 | 191; 0; 573 | 3.51 (9) | 4 (0.7%) | 8; 0.67 | 5 of 366; 0 of 4; 3 of 203 | 0.48; 31% | 0.21; 0.30 |
+| LA7.5; none | bent, ONE draw for each bolt (in memory) | 12 of 20; 10; 2 | 181; 0; 541 | 1.00 (1) | 82 (15.2%) | 8; 0.67 | 0 of 459; 8 of 82; 0 of 0 | 0.56; 29% | 0.27; 0.37 |
+| LA7.5; none | straight (the join cut in memory) | 12 of 20; 12; 0 | 77; 0; 230 | 1.00 (1) | 35 (15.2%) | 20; 1.67 | 11 of 195; 9 of 35; 0 of 0 | 0.58; 73% | 0.31; 0.49 |
+| LA7.8; all | bent, as the rider is (a draw for each piece) | 12 of 20; 0; 12 | 72; 0; 216 | 3.44 (8) | 0 (0.0%) | 1; 0.08 | 0 of 130; 0 of 0; 1 of 86 | 0.30; 4% | 0.23; 0.30 |
+| LA7.8; all | bent, ONE draw for each bolt (in memory) | 12 of 20; 1; 11 | 75; 0; 223 | 1.00 (1) | 24 (10.8%) | 8; 0.67 | 0 of 199; 8 of 24; 0 of 0 | 0.44; 24% | 0.29; 0.36 |
+| LA7.8; all | straight (the join cut in memory) | 12 of 20; 0; 12 | 75; 0; 225 | 1.00 (1) | 25 (11.1%) | 9; 0.75 | 3 of 200; 6 of 25; 0 of 0 | 0.41; 28% | 0.28; 0.40 |
+| LA7.8; expected | bent, as the rider is (a draw for each piece) | 6 of 20; 2; 4 | 22; 0; 66 | 3.50 (7) | 1 (1.5%) | 1; 0.17 | 0 of 39; 0 of 1; 1 of 26 | 0.23; 12% | 0.18; 0.19 |
+| LA7.8; expected | straight (the join cut in memory) | 6 of 20; 2; 4 | 29; 0; 87 | 1.00 (1) | 16 (18.4%) | 1; 0.17 | 1 of 71; 0 of 16; 0 of 0 | 0.22; 11% | 0.37; 0.54 |
+| LA7.8; none | bent, as the rider is (a draw for each piece) | 0 of 20 | | | | | | | |
+| LA7.8; none | straight (the join cut in memory) | 0 of 20 | | | | | | | |
+
+### What it says
+
+- THEY REACH HER AND COME THROUGH, AND A BENT BURST COSTS THEM LESS THAN A STRAIGHT ONE. With one draw for each bolt
+  (the fair reading) the bent bolts hit 5, 9 and 8 times at LA7.5 (riders all, expected, none) where the straight
+  bolts hit 32, 52 and 20; at LA7.8, rider all, 8 against 9.
+- A BENT BOLT HE HAS READ NEVER HIT HIM: 0 of 1,940 read bolts (529, 753, 459, 199). A STRAIGHT bolt he has read hit
+  70 of 1,692 (20 of 493, 35 of 733, 11 of 195, 3 of 200, 1 of 71). WHY a read straight bolt lands on him is UNKNOWN:
+  not traced. A bolt he did not read hit 30 of 294 bent (one draw) and 44 of 292 straight.
+- DEATHS IN HER FIGHT: rider all 1 of 19 at LA7.5 every way (seed 10, who came to her with 5% of his health);
+  expected 0 of 20 every way; none 9, 10 and 12 of 12 (bent, bent with one draw, straight), and she was killed by 3, 2
+  and 0 of them. At LA7.8: all 0, 1 (seed 4) and 0 of 12; expected 2 of 6 bent and straight (seeds 6 and 17; the
+  one-draw way NOT RUN); rider none never reaches her (20 of 20 die before 420 s), and 8 of 20 of rider all and 14 of
+  20 of the expected rider die before her fight there.
+- NOT HELD BY THE PIECES: the share of ticks in which he did not move while a burst was in the lists is 0.27 to 0.29
+  bent (one draw) against 0.28 to 0.31 straight in the same four sets; while a bolt flew, 0.36 to 0.37 against 0.40
+  to 0.49.
+- THE WAY-OUT READER OF THE RULES says of the pieces what it says of a line: no burst was cancelled, in 2,189 bursts
+  (776 bent as the head is, 748 bent with one draw, 665 straight; read from her own bag: burst.cancelled). A burst
+  showed fewer than three lines 0 to 5 times in a set, both ways; why is NOT READ.
+- WHAT THE RIDER'S OWN READER SAYS OF A PIECE THAT IT DOES NOT SAY OF A LINE: a bolt in flight is read forward along
+  its own line for the look ahead (bots/policy.ts, threatShape; `lookS` of the senses); for a piece that is the
+  tangent of the arc, up to 22.5 L long where the flown bit is 0.73 L, and it points off the arc. It cost him nothing
+  that the counts show (no read bent bolt hit). A straight bolt is read 21.9 L forward too, along its
+  true line. riderBumped in her fights at LA7.5: 2, 5 and 10 with the bent bolts as the head is, 0, 5 and 9 with one
+  draw, none with the straight ones; into what was NOT READ.
+- HER OTHER ATTACKS (LA7.5, bent, one draw): Fall Back takes 34%, 52% and 52% of the health he loses in her fight
+  (29, 49 and 28 hits; riders all, expected, none), the Fan Volley 52%, 27% and 18%; 30 of the 35 Fan Volleys that hit
+  were ones he did not read.
+
+### THE FAULT, MINE: THE RIDER DRAWS FOR EACH PIECE OF ONE BOLT
+
+bots/policy.ts (see) draws once for each HAZARD he comes within his width of. A bent bolt is 9 or 10 hazards, so he
+drew 3.4 to 3.7 times a bolt (up to 9), and a bolt went wholly unread 0.0% to 1.5% of the time where a straight bolt
+goes unread 11% to 18% (the share of his draws that fail): he reads a bent bolt far better than ruling O10 gives him, and steers by a bolt
+of which he sees some pieces and not others (224 of 580 bolts at LA7.5, rider all). On the head as it is this hides
+most of her burst from every table of mine in land 7: LA7.8, rider all, 1 hit as the rider is and 8 with one draw.
+
+THE MEND (NOT BUILT): the mark of a draw kept under the drawn thing (`thingOf` of src/sim/contract/pieces.ts), so a
+thing of many pieces is one attack met: three lines of bots/policy.ts and a test, ridden above in memory. It needs
+`Hazard.pieceOf` (commit e3661a3b1, on agent/boss-2, not on main d76bc4f5), so it waits for the head that holds it.
+It moves no ride of land 1 so long as no hazard there says the word (to be MEASURED then: the five stored rides and
+the table of sixty).
+
+### Not run
+
+Whole npm test, tsc, build, tests/bots on ca0de0f7 or on this merge (this commit is the report alone over main
+d76bc4f5). LA7.8 with one draw for the expected rider. A second seed set. The upright window. Why a read straight
+bolt hits. Into what he bumped. No ride of her fight is stored: a ride stored now would hold the rider's fault above;
+the right proof is one ride of LA7.5 stored AFTER the mend, on the head that holds `Hazard.pieceOf`.
+
 ## RIDERS-AR: WHY THE GATE THRUST AND THE GATE SWEEP NEVER LAND ON A FAILED DRAW; THE ROW FOR PHASE 3; THE TAPE FOR THE EYE (Dec 6, 2026, 4:11 PM MT)
 
 The lead's rulings of 3:56 PM. All figures STATED: my own probe (scratch /tmp/t53h/lord3.mjs, never committed), held
