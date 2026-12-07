@@ -2,6 +2,29 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 12:48 AM MT: every "not measured" of the three hand-reading lists, measured or said why not (code 220e561e over 65c95cf9; no data moved)
+
+My own next pick of the 12:40 AM mail, built on with no word against it: "every note of my three hand-reading lists that says 'not measured' or 'not read', each measured or said why it cannot be; a test where one holds; no mover." The data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; src/data/MANIFEST.json is not moved.
+
+**Nine notes said so: six of the settings' list (`rider_hit_push_L`, `lord_arrival_s`, `price_armour_sets`, `language`, `RUN_REACH`, `land_rule_damage_share`), two of the data's (`soundEndLines`, `views.landRuleDamageShare`), one of the wordings' (`run.card.hint_read_all`). The land rule's share is one thing in two lists, so eight rows:**
+
+| The note | Now | How |
+|---|---|---|
+| `rider_hit_push_L`: "not measured that no code pushes the rider on a hit" | MEASURED in play and HELD | NEW tests/data/rider-hit-push-in-play.test.ts (3 tests): the game's first start, kept alive, the real modules, a knight who gives no steer, ridden for two fifths of the time to the level's first fight (120 s), seeds 1 and 2: 81 and 78 hits, the most a hit's tick moved him 0 L, and no other tick moved him. Not red first; shown able to fail on a scratch copy (a knight who steers: 2 of 2 failed at the first hit, 0.015 L and 0.017 L). Not measured: a knight who steers; a hit inside a boss's ring. |
+| `lord_arrival_s`: "at what time the lord's fight starts was not read" | READ and HELD | tests/data/worked-settings-equal.test.ts +1 (13 in the file): on the one lord level of each of the 8 lands the lord's fight is due at the setting (900 s), as the contract reads the plan's table (`data.level(id).fights`). Not red first; shown able to fail on a scratch copy (1 failed, 12 passed). |
+| `price_armour_sets`: "not measured that each set's cell equals the view's row" | HELD (the block of 12:39 AM) | the same file. |
+| `language`: "not measured that the Settings screen hides the row" | MEASURED as files, not seen on a screen | no carried layout names it (`rg -l -i language src/ui/layouts`: 0 files) and no file names its label. |
+| `soundEndLines`: "where the sound itself ends a loop was not read" | READ and MEASURED | the sound ends a loop by its own file src/sound/ends.json (src/sound/ends.ts l.7); that file and the data's sound-ends.json name the same 83 loops with the same lines (compared by a script); the sound's own test holds the two together (tests/sound/ends.test.ts l.39 to l.44). |
+| `RUN_REACH`: "src/ui/compose.ts not read" | READ | it takes an element's own `slice_pt` where its file gives one (l.28) and holds no rule of a run's reach. |
+| `run.card.hint_read_all`: "his T53 head NOT READ" | READ on the second head of T55 under this tree | still named by no file; row O1786. |
+| `land_rule_damage_share` and `views.landRuleDamageShare`: "not measured that it comes to this share" | NOT MEASURED, and why | the share is the model's outcome over whole levels of lands 2 to 8 and no rule of play (the plan's own words); it takes rides of those lands by a rider who plays as a player does, which is the bots'. No row asked. |
+
+**Notes:** eight rows (five of pipeline/settings-unread.read.tsv, two of data-unread, one of words-unread), the seventh column alone. The three tools: 139, 24 and 128 hand readings all stand.
+
+**MEASURED on the staged tree of this code, alone on this machine, 12:45:42 to 12:46:58 AM:** data:check 0; plan-values 0; tsc 0; build 0; my list 99 files, 479 passed, 0 failed, 0 skipped (one file and four tests more than before); pipeline tests 288 of 288. The whole npm test was not run, by the standing order.
+
+**PICKS: none of the game. Of the new test, its own and marked in it:** two seeds, two fifths of the time to the first fight, at least ten hits. **NOT DONE:** nothing seen on a screen; the 16 stored rides stay NOT PLAYED on my tree. Disk read at the push.
+
 ## Dec 7, 2026, 12:39 AM MT: the tables and the wordings no file of the game names, read for the first ten minutes (code 78cdf0db over 72225742; no data moved)
 
 The lead's word of 12:31 AM: "YOUR NEXT: yes (the tables and wordings no file of the game names, rows to the mapper, one counting line to me)." Read on this tree (the second head of T55, 657fe240, under it) against work/OWED.md rev 164 (agent/phase2-map, by the API; no fetch). The data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; src/data/MANIFEST.json is not moved.
