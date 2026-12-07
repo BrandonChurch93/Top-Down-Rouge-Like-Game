@@ -1,0 +1,335 @@
+{
+ "note": "MADE BY assets-src/rider/build-rig.py. Each frame of the near wing (and its white shape `flash-`): the tool's untouched take the wing is cut from, that take's sha256, the wing's box on the take and how much it was scaled.",
+ "keys": {
+  "wing-folded-horse-gallop-1": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.28379,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-folded-horse-gallop-2": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.28379,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-folded-horse-gallop-3": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.28379,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-folded-horse-gallop-4": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.28379,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-folded-horse-gallop-5": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.28379,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-folded-horse-gallop-6": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.28379,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-folded-horse-halt-1": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.28379,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-folded-horse-halt-2": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.28379,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-folded-horse-rear-1": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.28379,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-folded-horse-rear-2": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.28379,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-opening-horse-gallop-1": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.35474,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-opening-horse-gallop-2": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.35474,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-opening-horse-gallop-3": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.35474,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-opening-horse-gallop-4": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.35474,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-opening-horse-gallop-5": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.35474,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-opening-horse-gallop-6": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.35474,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-opening-horse-halt-1": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.35474,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-opening-horse-halt-2": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.35474,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-opening-horse-rear-1": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.35474,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-opening-horse-rear-2": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "scale": 0.35474,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-spread-horse-gallop-1": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "scale": 0.30152,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-spread-horse-gallop-2": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "scale": 0.30152,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-spread-horse-gallop-3": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "scale": 0.30152,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-spread-horse-gallop-4": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "scale": 0.30152,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-spread-horse-gallop-5": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "scale": 0.30152,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-spread-horse-gallop-6": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "scale": 0.30152,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-spread-horse-halt-1": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "scale": 0.30152,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-spread-horse-halt-2": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "scale": 0.30152,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-spread-horse-rear-1": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "scale": 0.30152,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "wing-spread-horse-rear-2": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "scale": 0.30152,
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  }
+ }
+}

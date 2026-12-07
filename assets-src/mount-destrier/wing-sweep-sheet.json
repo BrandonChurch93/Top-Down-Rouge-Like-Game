@@ -1,0 +1,156 @@
+{
+ "note": "THE WING OPENING WITH THE SWEEP, A PROOF ON A SCRATCH PAGE (the lead's order of Dec 7, 2026, 1:41 AM MT: `the wing opening with the sweep as a proof on a scratch page (no src), one sheet`). The picks of a sheet, no number of the game: read by wing-sweep-ride.mjs (the ride), wing-sweep.mjs (the stills) and wing-sweep-proof.py (the sheet).",
+ "ride": {
+  "note": "PICKS. `from`: the stored ride whose start (the computer's view, the level, the cap row) is taken. `starter`: a weapon of the Holy line in the place of the start's own, so that the rules reach Holy stage 2 by themselves (the weapon at the rank the data names). `seed`: of the seeds 0 to 11 tried with the three Holy weapons, a ride that shows no other line of the mount's mutation when the wings first sweep. `holds`: the automated rider takes that weapon whenever a hand offers it (bots/policy.ts, Mind.holds). `haltSweep`: which sweep of the ride (counted from 1) he meets standing; `haltBefore`, `haltAfter`: the ticks before and after it over which the stick is let go, an input of the ride like any other. `sweeps`: how many sweeps the ride holds; `after`: the ticks ridden on after the last.",
+  "from": "replays/la1-1-none-seed-0.json",
+  "starter": "saints_ray",
+  "seed": 4,
+  "holds": "saints_ray",
+  "haltSweep": 3,
+  "haltBefore": 150,
+  "haltAfter": 70,
+  "sweeps": 4,
+  "after": 70
+ },
+ "stills": {
+  "note": "PICKS. `window`: the window of the stills (the ride's own, so that the page plays the recorded ride step for step). `sweeps`: which sweeps of the ride are shown, each with a word, the cut round him in L from where his picture stands (wide enough for the sweep's two boxes the way he rides there) and, where he stands and the camera with him (`bareL`), a piece of bare ground the light crosses, in L from him, for the measure of the light's life. `ages`: the ticks after the sweep's tick at which stills are cut (a tick before it first; every tick while the game's light is on). `shown`: the ages laid on the sheet at true size. `big`: the stills of the enlarged row (which of the two, and the age), `closeBoxL` their cut out of the still and `times` how much they are enlarged. `lightOver`: a pixel of the bare piece counts as lit where a channel differs from the still of the tick before the sweep by more than this (of 255).",
+  "window": "wide",
+  "sweeps": [
+   {
+    "n": 2,
+    "word": "at the gallop",
+    "boxL": [
+     -1.5,
+     -2.5,
+     1.7,
+     2.0
+    ]
+   },
+   {
+    "n": 3,
+    "word": "standing",
+    "boxL": [
+     -1.9,
+     -1.5,
+     2.1,
+     1.0
+    ],
+    "bareL": [
+     0.7,
+     -0.9,
+     2.0,
+     0.3
+    ]
+   }
+  ],
+  "ages": [
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   21,
+   32,
+   41,
+   42
+  ],
+  "shown": [
+   -1,
+   0,
+   3,
+   11,
+   32,
+   42
+  ],
+  "big": [
+   [
+    "today",
+    0
+   ],
+   [
+    "told",
+    0
+   ],
+   [
+    "told",
+    11
+   ]
+  ],
+  "closeBoxL": [
+   -0.9,
+   -1.3,
+   0.9,
+   0.5
+  ],
+  "times": 3,
+  "lightOver": 10
+ },
+ "words": {
+  "note": "The words of the sheet. `{...}` is filled by wing-sweep-proof.py from what the ride's maker and the stills say; a word left unfilled stops the script.",
+  "title": "THE WING OPENING WITH THE SWEEP: a proof on a scratch page, drawn by the game, wide screen, true size",
+  "intro": [
+   "The lead's order of Dec 7, 2026, 1:41 AM MT: \"the wing opening with the sweep as a proof on a scratch page (no src), one sheet\". NOTHING UNDER src/ IS CHANGED: the build stays as handed in; the painter already takes the sweep's tick from its proof page, and the item that would tell it in the game is a row of kit/REQUESTS.md, not built on a guess.",
+   "THE RIDE IS THE RULES' OWN, no state set by hand: the stored start of land 1's first level with the weapon {starter} and seed {seed}, the automated rider at the stick. The rules bring the Holy line to stage {stage} by themselves at tick {stageTick}; from then they sweep every {period} ticks and say so by their own event. The ride is {steps} steps long, to tick {lastTick}; the page plays it step for step (same step and same place on each sweep's tick, proven).",
+   "EACH TICK IS CUT TWICE. TODAY: the painter is told of no sweep, as in the build, so the wing lies folded through the sweep. TOLD: the painter is told how many ticks ago the rules swept, so the wing runs its beat (opening, spread from {spreadAt} ticks, opening again from {closeAt}, folded at {cue}). The pale crescents are the game's own light of the sweep (the effects painter's), the same in both. Cells are the window's own pixels ({px} to the L), nothing scaled but each sweep's last row."
+  ],
+  "rows": {
+   "sweep": "SWEEP {n}, {word}: the rules' tick {tick} (step {step}), his speed {speed} L a second, {foes} foes on the field",
+   "today": "TODAY, as the build draws it: the painter is told of no sweep.",
+   "told": "TOLD the rules' tick of the sweep: the wing opens with it.",
+   "big": "The same stills round the wing at {times} percent (nearest pixel, no smoothing): the build today beside the wing told of the sweep."
+  },
+  "ages": {
+   "before": "{n} tick before",
+   "at": "the sweep's tick",
+   "after": "{n} ticks after"
+  },
+  "big": {
+   "today": "TODAY",
+   "told": "TOLD"
+  },
+  "foot": [
+   [
+    "MEASURED on these stills (assets-src/mount-destrier/proof/wing-sweep.json), proven by the script before the sheet was laid",
+    [
+     "On each sweep's tick the page stood at the ride's own step and place (off by nothing), and the ride shows the Holy line of stage {stage} alone.",
+     "One tick before the sweep the two stills are the same pixel for pixel; on every tick cut inside the wing's cue (the sweep's tick to {cueLast} ticks after) they differ; from {cue} ticks after they are the same again. Every pixel that differs lies inside the enlarged row's cut: the telling changes the wing and nothing else.",
+     "The telling changes {s2_changedLeast} to {s2_changedMost} pixels of a still of {s2_cellPixels} at the gallop (over {s2_keys} keys of the horse) and {s3_changedLeast} to {s3_changedMost} of {s3_cellPixels} standing (over {s3_keys} keys).",
+     "THE GAME'S LIGHT OF THE SWEEP IS ON FOR {lightTicks} TICKS, THE WING'S BEAT FOR {cue}: on a bare piece of ground beside him, standing, the light is on from the sweep's tick to {lightLast} ticks after and gone at {lightDark}. The wing stands open for {openAfter} ticks after the light has gone."
+    ]
+   ],
+   [
+    "WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md), by eye on this sheet",
+    [
+     "Motion that floats: the light is gone before the wing has spread (the spread begins at {spreadAt} ticks, the light ends at {lightLast}); from then the wing hangs open over nothing. The beat is the ruled one (a quarter, a half, a quarter of the cue).",
+     "Does not match, standing: the rules lay the light across the way he last rode (by eye the grey mark under him points along it), the picture stands side on; the two crescents leave before the horse's chest and behind its tail, not from the flank where the wing is. At the gallop to the side they leave above and below him, as the wing does.",
+     "One thing reads as another: the light is two long pale crescents, the wing one small cream feathered shape at the near flank; at the size of the game the eye takes the light and may miss that the wing moved at all. The far wing is not drawn at this stage (ruled).",
+     "Flicker or pop: from folded to opening in one tick, and from spread back to opening in one tick; three pictures in all.",
+     "Parts pass through each other: at the gallop the open wing lies over the near foreleg (the known fault of the cut, said in its row).",
+     "Flat material beside the light: the wing is opaque paint with a dark line, the light a clear wash of gold; nothing of the light falls on the wing."
+    ]
+   ],
+   [
+    "NOT DONE, UNKNOWN",
+    [
+     "NOT DONE: the iPad and the two phones; stage 3 (the far wing with it); a sweep while he looks left or turns; the wing in the game by the item's own word (it waits on the row of kit/REQUESTS.md); no test, for no code of the build changed.",
+     "UNKNOWN: what sounds with the sweep and whether the wing's beat is in step with it (nothing was heard). UNKNOWN: how the two read in motion; these are stills."
+    ]
+   ],
+   [
+    "QUESTIONS, each with my pick",
+    [
+     "The wing's beat against the light's {lightTicks} ticks: keep the ruled beat of {cue} ticks (the wing opens on the light's first tick and folds after it), or cut it to the light's life? My pick: keep it; in {lightTicks} ticks three pictures would be a flicker. The longer light, if wanted, is the effects painter's to say.",
+     "Standing, the light leaves across his last way, not from the pictured flank. My pick: it is the rules' truth (the boxes that hit are there) and stays; the wing is not turned to it."
+    ]
+   ]
+  ]
+ }
+}
