@@ -1,3 +1,28 @@
+## THE TELLS ROW WITH THE SECOND TRIAL HEAD OF T55 MERGED UNDER IT (the lead's mail of 11:33 PM MT, Dec 6, 2026)
+
+Written at 00:38:52 MT, Dec 7, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No file of the tree written by me but this report; no stored ride made anew. What the row holds and its five PICKS stand as written in the sections below; the section next below is the same row on the FIRST head (e559d401), whole and green, kept as it was measured.
+
+### The merge
+
+- ed258a1521967ecea907cdc6d3b9b28f10f7108c: the second head trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52 merged under the row (a merge commit with the trailer; no clash). THE CODE IS THIS SHA; every figure below is of its tree.
+- MY FAULT, SAID: the disk read 3,998 MB free before that fetch, 2 MB under your line of 4 GB, and I fetched in the same breath without saying so first. Free after the fetch and the merge: 3,998 MB. (It stood at 4,451 MB before the fetch of the first head; what took the rest is the merge of the first head and the builds.)
+- WHETHER THE MERGE TOUCHED A FILE OF MY PIECE: NO. MEASURED by name (`git diff --name-only --no-renames 9909ab68 657fe240`): the six paths you named, none under src/sim/weapons/ or tests/sim/weapons/. ONE TEST OF MINE READS ONE OF THEM: tests/sim/weapons/rune_stones_box.test.ts reads the windows of judged/*.json, so the judged ride recorded anew (la1-10-all-seed-20261203-ipad) is read by it; it is green in both folder runs below.
+
+### MEASURED on ed258a15, one chain, each run alone on the machine (beside it only mail and text under /tmp)
+
+- `npx tsc --noEmit`: exit 0.
+- My folder at 0.75, `npx vitest run tests/sim/weapons`, 23:37:23 to 23:54:50 MT: 108 files passed, 3,225 tests passed, 0 failed, 1 skipped. The carrier hits_before is in it: NO HIT MOVED, no row written anew.
+- My folder with the ONE line 1.00 laid over src/data/settings.json (l.2746; put back, committed nowhere), 23:54:50 to 00:12:21 MT: 108 files passed, 3,225 tests passed, 0 failed, 1 skipped.
+- `npm run build`: exit 0, 00:12:21 to 00:12:50 MT.
+- WHETHER A STORED RIDE MOVES: YES, ALL SIXTEEN (the Greatsword's tell; each starts with it), the judged ride recorded anew on this head among them. `node tools/replay.mjs`, 00:12:50 to 00:23:49 MT: 0 of 16 equal at every checkpoint, each from its checkpoint 2, all 16 end hashes moved; the END FACTS of all 16 (route, tick, banked gold, run level, kills) are equal to the stored ones. NONE MADE ANEW. Whether the sixteen are equal on this head without my row: NOT RUN by me.
+- THE READERS OF SHAPES OUTSIDE MY FOLDER (tests/sim/contract, tests/sim/cards/relics.test.ts, tests/sim/enemies/glamour*, tests/sim/integration/contract3-fills.test.ts, tests/scenes/level, tests/world/effects, tests/sound, tests/capture/walk.test.ts, tests/capture/playproof-frames.test.ts, tests/bots): 00:23:49 to 00:38:35 MT: 374 files passed, 0 failed; 3,486 tests: 3,478 passed, 0 failed, 5 expected fail, 3 skipped.
+
+### NOT DONE, NOT RUN, UNKNOWN
+
+- NOT RUN on ed258a15: `npm test` whole; `node tools/plan-values.mjs --check`; tests/sim/cards outside relics.test.ts (the list of outside rides the second head mends is not in my lists); any bot's ride or the play proof; the built page's checks; tests/ui, tests/app, tests/world outside effects, tests/capture outside the two files named.
+- UNKNOWN: whether the painter's lines for the tells of the Greatsword and the Frost Horn stand on this head (until they do, those two are drawn as the blow: STATED by him at 5:58 PM, Dec 6).
+- sinceTurn: no writer built; it waits on the lead's order.
+
 ## THE TELLS ROW WITH THE TRIAL HEAD OF T55 MERGED UNDER IT (the lead's order of 10:31 PM MT, Dec 6, 2026)
 
 Written at 23:36:51 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No file of the tree written by me but this report; no stored ride made anew. What the row holds and its five PICKS stand as written in the sections below.
