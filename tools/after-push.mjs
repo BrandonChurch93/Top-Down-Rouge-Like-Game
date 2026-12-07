@@ -171,6 +171,10 @@ export function main(argv) {
     say(`REFUSED: ${head === null ? 'HEAD' : main} is no commit of this clone (fetch it by its full sha first): nothing ridden`);
     return 1;
   }
+  // PICK (the lead's ruling by mail of Dec 6, 2026, 6:34 PM MT says "a diff against the landed main"; it
+  // does not say what is read where the head does not hold that main): the diff is from where the two part,
+  // so that what main gained since is not counted as the round's, and the head's line says so. Easy to
+  // undo: diff `mainSha` against `head`.
   const base = one(['merge-base', mainSha, head]);
   if (base === null) {
     say(`REFUSED: the head ${head} and ${main} (${mainSha}) share no commit: nothing ridden`);

@@ -306,7 +306,10 @@ export function wordsOf(argv) {
 /**
  * The last line of a call: the rides and the data set together. A moved data set refuses unless the word
  * that lets it by was given, and then the last line prints the word (the lead's ruling of Dec 6, 2026, 6:34
- * PM MT); a data set that was not read refuses whatever the word.
+ * PM MT).
+ * PICK (that ruling names a data set EQUAL and one MOVED; it names no head or stored ride whose data set
+ * could not be read): a data set that was not read refuses whatever the word, since a line that compared
+ * nothing is no leave to push. Easy to undo: the line of 'NOT READ' below.
  * @param {{ ok: boolean, lines: string[] }} joined what `joinedOf` gave
  * @param {{ state: string, rides: number, words?: string }} data what `dataLineOf` gave @param {boolean} moves
  * @returns {{ ok: boolean, last: string }}
@@ -364,6 +367,10 @@ export async function main(argv) {
     say(`REFUSED: ${asked.fault}: no push`);
     return 1;
   }
+  // PICK (the lead's ruling by mail of Dec 6, 2026, 6:34 PM MT, "the guards as a third run", does not say
+  // whether a call that names its folders rides them): the guards ride on the call with no folder named,
+  // the one the trial's script makes; a call with folders named rides those alone and says so in a line.
+  // Easy to undo: let `whole` be true on every call.
   const whole = asked.folders.length === 0;
   const folders = whole ? PRE_PUSH.folders : asked.folders;
   // Every folder is read before any run: a folder that holds no test file starts no run of any.

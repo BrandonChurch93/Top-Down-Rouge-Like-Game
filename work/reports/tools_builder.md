@@ -1,5 +1,114 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T56 (FOR THE CUT OF T55): THE QUICK CHECK HOLDS THE CONTRACT, THE GUARDS AND THE DATA SET; THE STEP AFTER A PUSH; THE LIST OF SKIPS REFILLED (Dec 6, 2026; written 8:26 PM MT)
+
+ONE sha over the landed main of T54, 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8, held by a merge (838ec485, the
+trailer in its message). It carries the kept list of skips too (tools/skips.mjs, tests/tools/skips.test.ts,
+tests/tools/skips.list.ts of 18061cc0 and the owners' entry of d42b35cf), which T54 did not take. No file of
+src; src/data/MANIFEST.json does not move. The line `"skips": "node tools/skips.mjs"` of package.json is the
+lead's to lay. The sha, and the figures on its own tree, stand in the mail; the figures below are of the tree
+one commit before it, 7cb96db3, which this entry and three comments of the tools (the PICKs 2, 3 and 5 below,
+no code) are laid over.
+
+### What it holds
+
+- tools/pre-push.mjs, the quick check before a push. `node tools/pre-push.mjs` now rides THREE runs, each on
+  its own lines: tests/tools, then the whole of tests/sim/contract (the lead's ruling of 6:08 PM MT), then THE
+  GUARDS (6:34 PM, (a) and (b)): the files of the kept list tests/tools/guards.list.ts in one run of the
+  runner. The calling line is as it was. A guard that rode over 60 s is named `NO GUARD` with its seconds,
+  and not refused. The list at fault (not read, a file that does not stand, a file twice, no owner, a word
+  of `reads` that is none of tree, record, register, stored rides, build) refuses before any run.
+- tests/tools/guards.list.ts, seeded as ruled: pikes-what (lords_builder), boot-mark (owner UNKNOWN),
+  boss-flash (bodies_builder), boot-mark-scripts (sheets_builder). The owners are READ from the folders and
+  the reports, confirmed by no owner. A builder names a row by one mail line to the lead or to me.
+- THE DATA SET, on every call (6:34 PM, (c)): the head's (src/data/MANIFEST.json, dataSetHash) against the
+  `dataHash` each stored ride of replays/ and judged/ names. EQUAL is said; MOVED refuses, and is let by only
+  with `--data-moves`, which the last line then prints.
+- tools/after-push.mjs, the step after a push for testing, not in the pre-push. `node tools/after-push.mjs
+  <main>` PRINTS ALONE: the folders of tests the head moved against the landed main, a line a folder with its
+  count of test files and how many paths of src and of tests moved under it, the folders the quick check
+  rode already (said, not ridden again), the paths of src with no folder of tests, and the sum. `--ride`
+  rides each as a run of its own and ends GREEN or RED with the folders that were red; `--ride <folder>`
+  rides those alone, and a folder that is not of the list is refused.
+- tests/tools/skips.list.ts refilled on this main: 135 places, 135 rows (4 new, 6 gone: a todo of
+  marksman-la7-lure and a fails of way-out-door under new titles, a second fails of way-out-door gone, the
+  three fails of sweep-beam-wired lifted, a skipIf of tests/capture/clip-held and the measure
+  tests/sim/boss/role-corners.measure new). The 44 owners that stood UNKNOWN are carried in (the lead's yes
+  of 5:41 PM): no owner is UNKNOWN now; the row that lifts it is UNKNOWN for 127.
+
+### Red first
+
+- 83fe47be: RED, tests/tools/pre-push.test.ts 9 failed, 13 passed of 22 (the second folder). Cure 9ae0d8ac.
+- fd479ee4: RED, 3 files failed (pre-push.test.ts, pre-push-guards.test.ts, after-push.test.ts): 25 failed,
+  15 passed of 40. Cure 9a5d2d75, cbe2d714 (a type of the tool, tsc 0).
+- Before the merge one test stayed red on the branch, as it should: the list's row
+  tests/world/bodies/boss-flash.test.ts named a file that only T54 brings. Green over this main.
+
+### MEASURED on 7cb96db3, alone (ps read first: nothing beside), 8:20 to 8:24 PM MT, /tmp/g/t56/measure3.log
+
+- `nice npx tsc --noEmit -p .`: exit 0, 27 s.
+- `node tools/pre-push.mjs`: exit 0, 163 s, the working tree clean, `PASS: the push may go`.
+  tests/tools 35 files, 675 tests, 675 passed, 0 failed, 0 skipped (111 s);
+  tests/sim/contract 89 files, 652 tests, 652 passed (22 s);
+  the guards 4 files, 42 tests, 42 passed (30 s);
+  the data set: the head says 0d23a57c1cc6, 16 stored rides (replays/ 5, judged/ 11) name it: EQUAL.
+- `node tools/skips.mjs --check`: exit 0; 135 places in 87 files of 2,123 read: 12 skip, 54 skipIf, 32 runIf,
+  19 todo, 18 fails; 135 rows; PASS.
+- `node tools/after-push.mjs d76bc4f5...` (this head against the main before T54): exit 0, nothing ridden;
+  TO RIDE: 18 folders, 1,556 test files.
+- `nice npm run build`: exit 0, 39 s. Free disk 4,008 MB before, 3,978 MB after (df -m /).
+- THE COST, said plainly: the quick check is 163 s here, not the 61 s of 9ae0d8ac on the main before T54.
+  The contract's folder adds 22 s and the guards 30 s; tests/tools itself went from 46 s to 111 s. Why is
+  UNKNOWN until its files are timed one by one (the mail says if that is done).
+
+### MEASURED: the head of T54 as it was pushed, e962ba75, with these tools laid over its tree (6:43 to 6:45 PM MT, alone, /tmp/g/t56/replay2.log)
+
+- `node tools/pre-push.mjs`: exit 1 in 115 s. tests/sim/contract 1 red (world-bolt-path); the guards 4 files,
+  43 tests, 4 failed, each of the four named; `THE DATA SET MOVED: the head says 0d23a57c1cc6; 16 of 16
+  stored rides (replays/ 5, judged/ 11) name another (133022e5c3c7)`; tests/tools 2 reds, both of
+  skips.test.ts (the list was not yet refilled for that tree). Last line: `REFUSED: 3 of 3 folders refused
+  (tests/tools, tests/sim/contract, the guards); the data set moved under 16 stored rides (--data-moves
+  lets by a round that means it): no push`. So five of the six reds found 15 to 29 minutes after that push,
+  and the moved data set, are named before it.
+- `node tools/pre-push.mjs --data-moves tests/tools/pre-push-fixture`: exit 0, `PASS: the push may go
+  (--data-moves: the data set moved, 16 stored rides are to be stored anew)`.
+- `node tools/after-push.mjs d76bc4f5...`: 558 paths moved: 104 of src, 144 of tests, 310 other; TO RIDE: 17
+  folders, 1,553 test files, tests/sim/weapons (104 files; the red of burrower_loop) and tests/sim/enemies
+  (176) among them. A round as wide as T54 names nearly every folder: the print is there so the lead rides
+  the ones he picks.
+
+### PICKS (6 new against this main, each marked in the code)
+
+1. tools/pre-push.mjs `main`: every folder is ridden though one before it was red, so one call names every
+   red of the head.
+2. tools/pre-push.mjs `main`: the guards ride on the call with no folder named (the trial's own); a call
+   with folders named rides those alone and says so.
+3. tools/pre-push.mjs `closingOf`: a data set that was not read refuses whatever the word.
+4. tools/after-push.mjs `foldersOf`: a moved path of tests/ names its folder too, counted apart on the line.
+5. tools/after-push.mjs `main`: the diff is from where the head and the named main part.
+6. tools/skips.mjs `SKIPS` (of 18061cc0, new to main with this sha): `.runIf`, a test that skips itself by
+   its context and one skipped by its settings are places too; a row knows its place by file, how and name.
+Not marked, a reading inside the ruling: the tests of the step's own fixtures call it with `--data-moves`, so
+a round that moves the data set does not turn tests/tools red beside the line that already says it.
+
+### The 15 owners that are STATED (read from another file's word; no owner has said yes)
+
+- contract_builder, 13: tests/sim/integration/fight.ts l.24, l.29, l.42; run-wall.test.ts l.28;
+  stored-rides.test.ts l.97; suite.ts l.69, l.87, l.120, l.123, l.127, l.133, l.137, l.141.
+- cards_chests_builder, 1: tests/app/hand-moment/stage.test.ts l.451.
+- screens_app_builder, 1: tests/ui/carry-screen.test.ts l.57.
+The other 29 of the 44 are MEASURED from the history (the entry below). The 4 new rows: clip-held is the
+capture builder's by its folder and its commit's words; role-corners.measure the roles' builder's, whose
+report alone names it; the two under new titles keep the owner their old rows had. All four STATED.
+
+### NOT DONE, NOT RUN
+
+- The whole `npm test`: NOT RUN (no file of src is touched; the quick check, tsc and the build are run).
+- `node tools/after-push.mjs <main> --ride` on a real folder: NOT RUN by me (a ride of the real loop is the
+  lead's to start); its riding path is held by the tests of nothing moved and of a folder not of the list.
+- `npm run picks -- --check`: NOT RUN (work/PICKS.md is the lead's).
+- No owner was asked for a yes on the guards' rows or the 15 owners.
+
 ## T55, THE ROW BEFORE THE CUT: WHO WROTE THE 44 PLACES OF OWNER UNKNOWN, AND WHAT THE 12 SKIPS AND THE 22 EXPECTED FAILS WOULD HOLD (Dec 6, 2026; written 5:38 PM MT)
 
 The lead's order of 5:29 PM MT. No code of src, no mail to an owner, no change of tests/tools/skips.list.ts: this
