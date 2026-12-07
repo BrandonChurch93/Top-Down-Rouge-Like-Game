@@ -17,9 +17,10 @@ import { STEER_GRID, ZOOM_NONE, makeFixture, stubModules } from '../../../src/si
 import type { Enemy, EnemyForm, Fixture, InputBody } from '../../../src/sim/index';
 import * as bed from './bed';
 import type { BedRider } from './bed';
-import { readLimit } from './limits';
+import { rideLimit } from './limits';
 
-readLimit();
+// It reads the bed's own file, which rides the loop: the ride's limit by the folder's rule (limits.test.ts), though no test here rides.
+rideLimit();
 
 /** The bed's rider of this file, taken by name as tests/sim/integration/fight-rider.test.ts takes him. */
 const FightRider = (bed as unknown as { FightRider: new () => BedRider }).FightRider;
