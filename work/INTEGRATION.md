@@ -1741,3 +1741,28 @@ THE PRICE, for Brandon once in a status (the lead's): Save and leave, then Resum
 - THIS CUT MOVES NOTHING: two optional words and their sentences; nobody writes them, the contract's stub copies nothing. `src/data/MANIFEST.json` does not move; no stored ride moves. The rev that fills the words is the enemies builder's.
 - MEASURED on `8ebbe2fa`, the code's commit (each run alone, niced): 42 files (the contract's and the loop's tests that read a body, a spawn or the README; the director's two file tests and the weapons' burrower loop, which hand an asking; picks, pre-push-guards, gate-keys, limits, engine-math, no-clock), 9:51:43 to 9:52:51 AM MT, exit 0, 42 files passed, 425 passed; the whole tree's tsc 9:53:08 to 9:53:25 AM MT, exit 0, 0 lines. The words stand at `src/sim/contract/modules.ts` l.173 and `src/sim/contract/types.ts` l.823. NOT RUN: the seam set, the bed's wide set, the whole `npm test`, `npm run build`, the rides (no line that runs moved).
 - NOT HELD: who is tougher and when (the director's and the enemies' own tests); that the enemies copy the word at the spawn and never after (theirs, when built); the scene's picture.
+
+### The chests of the level rides (`agent/door-cover`; my own list; Dec 7, 2026, 10:14 AM MT)
+
+- WHY: the bed's whole rides of LA1.1 with the every-tick rider drop chests and open none; the fighter of the level files opens them, and no clause of the bed held what the plan says of a chest: "Touch opens it" (`game-plan/GAME-PLAN-exact-rules.md` l.47, D1), "show each as a distinct choice plus Not now" (D3, l.51), "A chosen evolution or fusion uses the first position instead of a rank" (D4, l.53).
+- RED FIRST (`da435a87`: `tests/sim/integration/level-chests.test.ts` alone, 9:59:01 to 9:59:04 AM MT, exit 1, 6 failed of 6: the reader was not there).
+- THE CURE (`5df07777`; `level-ride.ts` and `bed.ts`, no file of the game): `chestEnds(chests, made)` of `level-ride.ts` reads what the bed counted by the ride's events and says what is wrong: more chests opened than dropped, a chest opened and not collected (or the other way), more recipes chosen than chests opened, a recipe chosen and not made or one made that no chest chose. The level's fourth test is that list empty, and the choices that named a recipe and those that named none together as many as the event `chestChoice` was told. The bed's facts gained `chests.chosen` and `chests.notNow`: facts alone, no guard. A chest dropped and never touched is no fault of the clause: the fighter rides at bodies, not at chests.
+- THE CONTROL (`level-chests.test.ts`, 6 tests, no ride, made counts): no chest and chests left where they fell are no fault; opened and each collected, with a recipe chosen and made, is none; each of the four faults above is called.
+- MEASURED (alone, niced, the bed's wide set of 37 files: the 33 of the run on `736408c8`, the level files 6 and 7, `level-ends.test.ts`, `level-chests.test.ts`; 10:00:00 to 10:13:26 AM MT, exit 0, 37 files passed, 354 passed, 16 skipped, 0 failed; on the tree of `5df07777`, then uncommitted over `da435a87`). The nine levels, each by the fighter, kept alive, the first seed, a view of 1, 0 faults each:
+
+| Level | Chests dropped | Opened | Collected | Recipes chosen | Not now | Evolved | Fused |
+|---|---|---|---|---|---|---|---|
+| LA1.2 | 6 | 6 | 6 | 1 | 0 | 1 | 0 |
+| LA1.3 | 7 | 7 | 7 | 2 | 0 | 2 | 0 |
+| LA1.4 | 7 | 7 | 7 | 0 | 0 | 0 | 0 |
+| LA1.5 | 7 | 6 | 6 | 1 | 0 | 1 | 0 |
+| LA1.6 | 6 | 5 | 5 | 1 | 0 | 1 | 0 |
+| LA1.7 | 6 | 5 | 5 | 1 | 0 | 1 | 0 |
+| LA1.8 | 7 | 6 | 6 | 2 | 0 | 2 | 0 |
+| LA1.9 | 7 | 7 | 7 | 2 | 0 | 2 | 0 |
+| LA1.10 | 7 | 6 | 6 | 2 | 0 | 2 | 0 |
+
+- The other figures of the nine lines (steps, the Clear's tick, the fights' ticks, the Fox's two escapes, kills, hands) are those of the tables above, printed again unchanged.
+- MEASURED beside it on `5df07777`, the code's commit (each run alone, niced, on the whole tree): the whole tree's tsc 10:14:05 to 10:14:24 AM MT, exit 0, 0 lines; the 217 files of the seam set 10:15:17 to 10:23:08 AM MT, exit 0, 217 files passed, 2,822 passed, 2 expected to fail, 0 failed. THROWN AWAY by the rule of a run alone: a first run of the seam set, begun 10:14:28 AM MT and stopped by me at 10:15:11 AM MT, for I ran `tests/tools/picks.test.ts` beside it. NOT RUN: the whole `npm test`; `npm run build`; the rides.
+- STATED, held by no test: on five of the nine levels one chest lay unopened at the Clear. The plan gives a chest on the ground no expiry (D1) and the fighter does not ride at chests, so the clause calls it no fault; which body dropped the one left was not read.
+- NOT HELD: a chest ridden to across the field; Not now (the fighter answers a choice with its first, so no ride chose it); a fusion (none met: 0 fused on all nine); the Redraw; that a chest's count of positions and its gold are the rolled ones; the war chest of a caught Runner (the fighter caught none); the second seed; a ride that is not kept alive; any land but the first.
