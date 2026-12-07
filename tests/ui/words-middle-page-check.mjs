@@ -37,6 +37,7 @@ const VIEW = { width: 1280, height: 720 };
 const LOOKS = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks.json'), 'utf8')).looks;
 const register = JSON.parse(readFileSync(at('public', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).parts;
 const edges = JSON.parse(readFileSync(at('src', 'ui', 'part-edges.json'), 'utf8')).parts;
+const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8')).weights;
 const judgedWindows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object').map(([name]) => name);
 const windows = WINDOW === 'all' ? judgedWindows.filter((name) => LOOKS[name] !== undefined) : [WINDOW];
 
@@ -81,7 +82,7 @@ for (const name of windows) {
     if (got.fault !== undefined) { say(false, `${title}: does not open: ${got.fault}`); continue; }
     if (!got.same) { say(false, `${title}: the look with its words and the look without were not composed alike`); continue; }
     opened += 1;
-    const { rows } = judge(got, register, edges);
+    const { rows } = judge(got, register, edges, faces);
     for (const row of rows) {
       if (!row.judged) continue;
       words += 1;

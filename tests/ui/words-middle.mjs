@@ -19,6 +19,7 @@
 const OFF_PX = 2;
 const PICTURES = ['icon.', 'art.', 'item.', 'portrait.'];
 const LETTER = /[A-Za-z0-9]/;
+const HANGING = ['Q'];
 const HALF = 2;
 const SMALL_TIMES = 3;
 const ONE_ROW_SHARE = 0.5;
@@ -38,7 +39,13 @@ const agreed = (list) => (Math.max(...list) < 0 || Math.min(...list) > 0 ? least
  * Gives `rows` (one a word or a row of words on a container; `down` the capitals' body from the face's middle, more than
  * 0 too low; `judged` whether the rule judges it down) and `aside` (the counts of what is set aside).
  */
-export function judge(look, register, edges) {
+export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null)) {
+  // THE BODY OF THE CAPITALS: of a word on one line, no more rows over its line than a capital of its size and weight stands on (src/ui/face-ink.json `caps`, and the row
+  // over them that holds their ink too). A stem of a small letter, the flag of a figure and an accent stand over the capitals and are not counted, as a tail under the line is not.
+  const capOf = (k, t) => {
+    const face = faces?.[String(t.weight)];
+    return face === undefined || face === null ? k.cap : Math.max(k.cap, k.base - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1));
+  };
   const { items, inks, w: W, h: H } = look;
   const kindOf = (it) => {
     if (it.piece === undefined || it.piece === null) return (it.fill?.alpha ?? 0) > 0 ? 'shape' : null;
@@ -49,6 +56,9 @@ export function judge(look, register, edges) {
   const aside = {};
   const count = (why, n = 1) => { aside[why] = (aside[why] ?? 0) + n; };
   const found = new Map();
+  /** By container: the rooms of its words that are set aside (a row of it is then not all of its rows). */
+  const lost = new Map();
+  const lose = (cont, t) => { if (cont !== null) lost.set(cont[0], [...(lost.get(cont[0]) ?? []), t.rect]); };
   for (const k of inks) {
     const n = k.n; const t = items[n]; const tr = t.rect;
     if (k.out) { count('out of the window'); continue; }
@@ -69,16 +79,18 @@ export function judge(look, register, edges) {
       cont = [j, kd]; break;
     }
     const base = cont ? area(items[cont[0]].rect) : HALF * HALF * area(tr);
-    if (items.slice(n + 1).some((c) => seen(c) && meets(c.rect, tr) && area(c.rect) >= base)) { count('under a thing drawn over them'); continue; }
-    if (k.none) { count('no ink found'); continue; }
+    if (items.slice(n + 1).some((c) => seen(c) && meets(c.rect, tr) && area(c.rect) >= base)) { lose(cont, t); count('under a thing drawn over them'); continue; }
+    if (k.none) { lose(cont, t); count('no ink found'); continue; }
     if (t.clip && !within(tr, t.clip)) { count('cut by the window of a list'); continue; }
     if (cont === null || area(items[cont[0]].rect) >= GROUND_SHARE * W * H) { count('bare words'); continue; }
     if (items[cont[0]].turn || t.turn) { count('on a tilted thing'); continue; }
-    if (k.edge) { count('ink at the edge of where it was looked for'); continue; }
+    if (k.edge) { lose(cont, t); count('ink at the edge of where it was looked for'); continue; }
     if (inks.some((o) => o.n !== n && o.ink !== undefined && o.ink[0] < k.ink[2] && o.ink[2] > k.ink[0] && o.ink[1] < k.ink[3] && o.ink[3] > k.ink[1]
       && (Math.max(o.ink[1], k.ink[1]) < tr.y || Math.min(o.ink[3], k.ink[3]) > tr.y + tr.height || Math.max(o.ink[0], k.ink[0]) < tr.x || Math.min(o.ink[2], k.ink[2]) > tr.x + tr.width))) { count('ink outside its room where another word\'s ink stands'); continue; }
     const high = k.ink[3] - k.ink[1]; const wide = k.ink[2] - k.ink[0];
-    if (high > (HALF * SMALL_TIMES) * t.sizePx || high > tr.height + t.sizePx || wide > tr.width + t.sizePx || (high < t.sizePx / (HALF * HALF) && LETTER.test(t.text))) { count('ink that is not the word'); continue; }
+    if (high > (HALF * SMALL_TIMES) * t.sizePx || high > tr.height + t.sizePx || wide > tr.width + t.sizePx || (high < t.sizePx / (HALF * HALF) && LETTER.test(t.text))) { lose(cont, t); count('ink that is not the word'); continue; }
+    // A capital that hangs under its line alone on its container (Q): its tail is the fullest of its rows and reads as its line.
+    if (HANGING.includes(t.text.trim())) { count('a lone capital with a tail'); continue; }
     const key = `${cont[0]} ${cont[1]}`;
     if (!found.has(key)) found.set(key, { j: cont[0], kd: cont[1], words: [] });
     found.get(key).words.push([k, t]);
@@ -96,6 +108,8 @@ export function judge(look, register, edges) {
       g.words.push([k, t]); g.y0 = Math.min(g.y0, k.ink[1]); g.y1 = Math.max(g.y1, k.ink[3]);
     }
     const Y0 = Math.min(...groups.map((g) => g.y0)); const Y1 = Math.max(...groups.map((g) => g.y1));
+    // A row whose container holds another row that is set aside is not the whole of what the container carries.
+    const partial = groups.length === 1 && (lost.get(j) ?? []).some((r) => Math.min(r.y + r.height, Y1) - Math.max(r.y, Y0) < ONE_ROW_SHARE * Math.min(r.height, Y1 - Y0));
     const small = kd !== 'plate' && groups.length === 1 && cr.height <= SMALL_TIMES * (Y1 - Y0);
     const airDown = (ws, y0, y1) => {
       const Ts = []; const Bs = [];
@@ -119,10 +133,13 @@ export function judge(look, register, edges) {
       // A picture over or under the word on the same container (a lock under a number, a seal over a name): the two share it.
       const stack = block ? [] : items.slice(j + 1).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && p.piece && !partOf(p).startsWith('bar.') && area(p.rect) < PICTURE_SHARE * area(cr)
         && p.rect.x < x1 && p.rect.x + p.rect.width > x0 && (p.rect.y >= y1 - OFF_PX || p.rect.y + p.rect.height <= y0 + OFF_PX)
-        && cr.y - OFF_PX <= p.rect.y + p.rect.height / HALF && p.rect.y + p.rect.height / HALF <= cr.y + cr.height + OFF_PX && cr.x <= p.rect.x + p.rect.width / HALF && p.rect.x + p.rect.width / HALF <= cr.x + cr.width).map((p) => p.rect);
+        && cr.y - OFF_PX <= p.rect.y + p.rect.height / HALF && p.rect.y + p.rect.height / HALF <= cr.y + cr.height + OFF_PX && cr.x <= p.rect.x + p.rect.width / HALF && p.rect.x + p.rect.width / HALF <= cr.x + cr.width);
+      const overs = stack.map((p) => `${partOf(p)} ${[p.rect.x, p.rect.y, p.rect.width, p.rect.height].join(' ')}`);
       const stacked = stack.length > 0;
+      // A plate of the kit beside the word on the container (a banner's lines over its button) makes it a panel of several rows, not a word and a picture.
+      const panel = stack.some((p) => kindOf(p) === 'plate');
       let [T, B] = airDown(ws, y0, y1);
-      for (const p of stack) {
+      for (const { rect: p } of stack) {
         if (p.y >= y1 - OFF_PX) B = Math.min(B, Math.max(0, p.y - y1));
         else T = Math.min(T, Math.max(0, y0 - (p.y + p.height)));
       }
@@ -133,16 +150,16 @@ export function judge(look, register, edges) {
       const downs = stacked ? [fy] : [fy, dy];
       if (flat !== null && flat !== undefined && !stacked) downs.push(dy - ((flat[0] - flat[1]) / HALF) * (cr.height / e.size[1]));
       // The capitals' body (from the capitals' top to the line the letters stand on) in place of the ink box.
-      const cap = Math.min(...ws.filter(([k]) => k.ink[1] - y0 <= OFF_PX).map(([k]) => k.cap));
+      const cap = Math.min(...ws.filter(([k]) => k.ink[1] - y0 <= OFF_PX).map(([k, t]) => (block ? k.cap : capOf(k, t))));
       const line = Math.max(...ws.filter(([k]) => y1 - k.ink[3] <= OFF_PX).map(([k]) => k.base));
       const shift = (cap + line) / HALF - (y0 + y1) / HALF;
       const down = agreed(downs.map((d) => d + shift));
       const text = ws.map(([, t]) => t.text).join(block ? ' / ' : ' + ');
       const low = !LETTER.test(text) || (block && ws.some(([, t]) => !LETTER.test(t.text)));
       const cls = kd === 'plate' ? 'P' : small ? 'S' : '-';
-      const judged = !low && cls !== '-' && (block || groups.length === 1);
-      if (!judged) count(low ? 'no letter or figure' : 'in a box of several rows that is no plate');
-      rows.push({ text, part, kind: kd, block, stacked, size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], ink: [x0, y0, x1, y1], cap, line, readings: downs.map((d) => Math.round((d + shift) * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX });
+      const judged = !low && !partial && !panel && cls !== '-' && (block || groups.length === 1);
+      if (!judged) count(low ? 'no letter or figure' : panel ? 'on a container that holds a plate beside the word' : partial ? 'one row of a container whose other row is set aside' : 'in a box of several rows that is no plate');
+      rows.push({ text, part, kind: kd, block, stacked, size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], over: overs, rooms: ws.map(([, t]) => ({ box: [t.rect.x, t.rect.y, t.rect.width, t.rect.height], valign: t.valign, lines: t.lines, told: t.told?.length ?? 0, caps: t.caps === true, lift: t.lift ?? 0, icon: t.icon?.side ?? null, size: t.sizePx })), ink: [x0, y0, x1, y1], cap, line, readings: downs.map((d) => Math.round((d + shift) * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX });
     }
   }
   return { rows, aside };

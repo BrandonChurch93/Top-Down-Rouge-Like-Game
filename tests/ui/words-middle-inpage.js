@@ -57,7 +57,7 @@
       const own = it.rect;
       const inOwn = (x, y) => x >= own.x && x < own.x + own.width && y >= own.y && y < own.y + own.height;
       const overl = others.filter((r) => r.x < own.x + own.width && r.x + r.width > own.x && r.y < own.y + own.height && r.y + r.height > own.y).length;
-      let max = [0, 0], cnt = [0, 0];
+      let max = [0, 0], cnt = [0, 0], ground = 0;
       const d = new Uint8Array((x1 - x0) * (y1 - y0)), cls = new Uint8Array((x1 - x0) * (y1 - y0));
       for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) {
         if (!inOwn(x + 0.5, y + 0.5) && others.some((r) => x + 0.5 >= r.x && x + 0.5 < r.x + r.width && y + 0.5 >= r.y && y + 0.5 < r.y + r.height)) continue;
@@ -67,8 +67,14 @@
         const k = a[p] * 0.299 + a[p + 1] * 0.587 + a[p + 2] * 0.114 >= b[p] * 0.299 + b[p + 1] * 0.587 + b[p + 2] * 0.114 ? 0 : 1;
         const q = (y - y0) * (x1 - x0) + (x - x0);
         d[q] = dd; cls[q] = k + 1; cnt[k] += 1; if (dd > max[k]) max[k] = dd;
+        ground += b[p] * 0.299 + b[p + 1] * 0.587 + b[p + 2] * 0.114;
       }
-      const k = cnt[0] >= cnt[1] ? 0 : 1;
+      // The letters are the pixels of the word's own shade: lighter than the ground under them where its colour is, darker where it is darker; its
+      // shadow or its rim is the other kind (white letters with a heavy black shade on a red button read as the shade by the count alone). Where the
+      // word's colour has no pixel of its kind, the kind with more.
+      const c = it.color?.color;
+      const mine = typeof c === 'number' && cnt[0] + cnt[1] > 0 ? (((c >> 16) & 255) * 0.299 + ((c >> 8) & 255) * 0.587 + (c & 255) * 0.114 >= ground / (cnt[0] + cnt[1]) ? 0 : 1) : -1;
+      const k = mine >= 0 && cnt[mine] > 0 ? mine : cnt[0] >= cnt[1] ? 0 : 1;
       if (cnt[k] === 0) { inks.push({ n, none: true, overl }); continue; }
       const cut = Math.max(THR, SHARE * max[k]);
       let ix0 = 1e9, iy0 = 1e9, ix1 = -1, iy1 = -1, px = 0;

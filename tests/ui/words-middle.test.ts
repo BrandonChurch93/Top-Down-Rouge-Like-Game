@@ -14,6 +14,7 @@ const LIMIT_MS = 60_000;
 const at = (...parts: string[]): string => new URL(`../../${parts.join('/')}`, import.meta.url).pathname;
 const register = JSON.parse(readFileSync(at('public', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).parts as Record<string, { kind?: string }>;
 const edges = JSON.parse(readFileSync(at('src', 'ui', 'part-edges.json'), 'utf8')).parts as Record<string, { flat?: number[]; face?: number[]; size: number[] }>;
+const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8')).weights as Record<string, { caps: number }>;
 const config = JSON.parse(readFileSync(at('config', 'showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const table = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks.json'), 'utf8')) as { looks: Record<string, { screen: string; moment: string; live?: boolean; kinds: string[] }[]> };
 
@@ -85,6 +86,42 @@ describe('the verdict of a word on its container', () => {
     const { rows, aside } = rowsOf([word('ABC', MIDDLE - BODY / 2, MIDDLE + BODY / 2)]);
     expect(rows).toEqual([]);
     expect(Object.values(aside).reduce((a, b) => a + b, 0)).toBe(1);
+  }, LIMIT_MS);
+
+  it('a lone capital with a tail is set aside and counted, not judged', () => {
+    const { rows, aside } = rowsOf([piece(PLATE, BOX), word('Q', MIDDLE - BODY / 2, MIDDLE + BODY / 2)]);
+    expect(rows).toEqual([]);
+    expect(Object.values(aside).reduce((a, b) => a + b, 0)).toBe(1);
+    expect(rowsOf([piece(PLATE, BOX), word('QA', MIDDLE - BODY / 2, MIDDLE + BODY / 2)]).rows.map((r) => r.judged)).toEqual([true]);
+  }, LIMIT_MS);
+
+  it('a stem or a flag that stands over the capitals is not counted: the body is no higher than a capital of the word size and weight', () => {
+    const capitals = Math.round(faces['700']!.caps * SIZE) + 1;
+    const stem = OFF * 3;
+    // The capitals about the middle, and a stem over them: off by the ink's own rows, not off by the capitals' body.
+    const things = [piece(PLATE, BOX), word('Abl', MIDDLE - capitals / 2 - stem, MIDDLE + capitals / 2)];
+    expect(judge(look(things), register, edges).rows.map((r: Row) => [r.off, r.down])).toEqual([[true, -stem / 2]]);
+    expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('a word over a plate of the kit on its container stands on a panel of several rows: it is not judged, where over a picture it is', () => {
+    const tall = { ...BOX, height: BOX.height * 3 };
+    const under = { x: 200, y: BOX.y + BOX.height * 2, width: 200, height: BOX.height / 2 };
+    const over = rowsOf([piece(PLATE, tall), piece(PLATE, under), word('ABC', MIDDLE - BODY / 2, MIDDLE + BODY / 2)]).rows;
+    expect(over.map((r) => [r.stacked, r.judged])).toEqual([[true, false]]);
+    const picture = rowsOf([piece(PLATE, tall), piece(PICTURE, under), word('ABC', MIDDLE - BODY / 2, MIDDLE + BODY / 2)]).rows;
+    expect(picture.map((r) => [r.stacked, r.judged])).toEqual([[true, true]]);
+  }, LIMIT_MS);
+
+  it('a row of a container whose other row was set aside is not judged: half a container is no container', () => {
+    const tall = { ...BOX, height: BOX.height * 2 };
+    const first = word('ABC', MIDDLE - BODY / 2, MIDDLE + BODY / 2);
+    const second = word('DEF', MIDDLE + BOX.height - BODY / 2, MIDDLE + BOX.height + BODY / 2);
+    const whole = rowsOf([piece(PLATE, tall), first, second]).rows;
+    expect(whole.filter((r) => r.judged).map((r) => r.block)).toEqual([true]);
+    // The second row's ink is not found on the picture: it is set aside, and the first is half of what the container carries.
+    const half = rowsOf([piece(PLATE, tall), first, { item: second.item, ink: { none: true } } as unknown as typeof second]).rows;
+    expect(half.filter((r) => r.judged)).toEqual([]);
   }, LIMIT_MS);
 
   it('a word with a thing drawn over it is set aside and counted, not judged', () => {

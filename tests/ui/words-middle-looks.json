@@ -237,13 +237,6 @@
     ]
    },
    {
-    "screen": "main_menu",
-    "moment": "other_tab_not_approved",
-    "kinds": [
-     "banner.save"
-    ]
-   },
-   {
     "screen": "outfitter",
     "moment": "tab_horse_cloth",
     "kinds": [
