@@ -43,7 +43,7 @@
 // prompt; what the app says under a chest; a real thumb.
 // No number of the game is typed: the times are settings and the level's row, the ways are the rider's own
 // steers, the seed is the bed's, and every count is of what the rides met.
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
 import { NO_TICK, ZOOM_NONE, ticksOf } from '../../../src/sim/index';
@@ -51,7 +51,7 @@ import type { InputBody, RunStart, State } from '../../../src/sim/index';
 import * as bed from './bed';
 import { BED_SEEDS, bedRun, level, start } from './bed';
 import type { BedRider } from './bed';
-import { rideLimit } from './limits';
+import { BED_MS, rideLimit } from './limits';
 
 rideLimit();
 
@@ -162,6 +162,12 @@ function ticksFrom(m: Met, from: number): number[] {
 const restFrom = (m: Met): number => m.openAt + STOP;
 
 describe('the thumb under the first chest, on the real loop: lifted he halts on the way he rode, held he rides on', () => {
+  // The eight rides are ridden here, under the bed's own limit: alone they take a quarter of a ride's limit,
+  // and a loaded machine must not make a clause of the thumb fail by the clock.
+  beforeAll(() => {
+    beds();
+  }, BED_MS);
+
   it('the rides are whole: every knight met the run\'s first chest riding, on his bed\'s one tick, said what his thumb did, and was watched after it', () => {
     const BEDS = beds();
     expect(BEDS.length).toBe(VIEWS.length);
