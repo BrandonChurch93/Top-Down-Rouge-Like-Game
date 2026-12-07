@@ -1,3 +1,18 @@
+## THE LEAD'S RULINGS ON DUST rev 1 (his mail of Dec 7, 2026, 8:42 AM MT; logged 8:43 AM MT by my clock)
+
+- (1) 350c7457 is taken in place of SPIN rev 1 for round T57 ONLY TOGETHER WITH the effects' painter's child of it
+  that draws the look, handed by 10:00 AM with a still the lead has looked at; else T57 takes SPIN rev 1 c90d4ef1
+  and DUST rev 1 rides the round after with its look. "No player meets the stand-in ring."
+- (2) THE SIGN, PICK (a) of kinds.ts at RING_SHUFFLE_DUST: THE LEAD'S RULING AT MY PICK: "NOT NOW; YES to your
+  pick, the reckoning from the places of the tick and the tick before stands. WHY: 12 of 12 equal to the rules
+  own on the ride you measured, and a word of an event is a key of the frozen contract, not bought for a case
+  not shown. If you ever find a tick where the reckoned sign differs from the rules own, mail the level, the
+  seed and the tick, and the contract builder gets the order that hour." The comment in kinds.ts is brought to
+  say so with my next sha (no commit for a comment alone over a handed sha).
+- (3) Owed by the lead still: my six picks and the WING_LOOK picks.
+- (4) MY NEXT, at my pick: once the effects' painter's child stands, ride the three quick steps of Wrong Foot in
+  the game and make ONE still of them at true size, computer and upright phone, and say what I see.
+
 ## DUST rev 1: the Ogre's shuffle dust, one item a step where the step fell (the effects' painter's row of Dec 7, 2026, 7:10 AM MT) (Dec 7, 2026, 8:36 AM MT by my clock)
 
 ONE sha: **350c7457550c74de7fbe3312858fd4b6dc24c57c** (agent/scene-t55), over the landed main
