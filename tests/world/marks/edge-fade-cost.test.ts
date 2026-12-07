@@ -1,16 +1,24 @@
 // THE COST OF THE FADE AT A CUT END, IN PARTS (the lead's order of Dec 7, 2026, 3:12 AM MT: "Say the cost in
 // parts at each cut and in a crowd"; his rule of Dec 5, 2026, 2:20 AM MT: "a figure of a builders own probe
 // is STATED until a test holds it"). A part is one shape handed to the sink (WorldSink.add). The lines of
-// the edges' listing are laid less a list of boxes (src/world/marks/paint.ts, edgesLess; box-fade.ts): with
-// no step the cut ends square at a box, as before the fade; with the steps of EDGE_FADE each end fades.
+// the edges' listing are laid less a list of boxes (src/world/marks/paint.ts, edgesLess): with no step the
+// cut ends square at a box, as before the fade; with the steps of EDGE_FADE each end fades.
+// SINCE THE CURE of Dec 7, 2026 (the lead's ruling of 5:20 AM MT: "THE CURE IS THE FADING BOX ... one part an
+// end in place of the three steps"; src/world/marks/edge-fade.ts) a fade is the scene's shape `fade` along
+// the line and the lines are laid once: the faded cut is FEWER parts than the square one. A mark whose line
+// holds a shape that is no piece of a line (the kite of a closing wedge: here the ring with its gap) keeps
+// the steps of before (box-fade.ts) and their ceilings.
 //
 // HELD HERE, of every shape a mark has:
 //   - no box: the whole lines, the same parts whatever the steps;
 //   - boxes that lie farther from every line than the fade's length: not one part more than the whole lines;
 //   - one body across the outline, six, six with their health marks, twelve: no more parts than the
-//     ceilings named below, square and faded, and the faded parts under full strength are counted with them.
-// The ceilings are this test's own, set over what it counted on the day (the report, MARKS 107): a cut
-// that grows past one is a red to look at, not a law of the game. The sizes and places are the test's own.
+//     ceilings named below, square and faded, and the parts of a fade are counted with them; where the
+//     square cut takes something of the lines the faded one lays a fade, and, laid by the fading box, no
+//     more parts than the square one.
+// The ceilings are this test's own, set over what it counted on the day (the report, MARKS 107 for the
+// square cut and the steps, MARKS 111 for the fading box): a cut that grows past one is a red to look at,
+// not a law of the game. The sizes and places are the test's own.
 import { describe, expect, it, vi } from 'vitest';
 import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world';
 import { cardOf, paintNumbers } from '../../../src/world/marks/index';
@@ -32,13 +40,16 @@ const BODY = { halfWide: 0.25, halfHigh: 0.35 } as const;
 const BAR = { halfWide: 0.3, halfHigh: 0.04, over: 0.5 } as const;
 const FIRST = 0.3;
 // The most parts one mark's two lines may be, by how many bodies stand across its outline: with the cut
-// square at each box, and with the fade.
+// square at each box, with the fade laid by the fading box, and with the fade in the steps of before (a
+// closing wedge).
 const MOST = {
-  one: { square: 80, faded: 320 },
-  six: { square: 300, faded: 1400 },
-  sixBars: { square: 430, faded: 1700 },
-  twelve: { square: 560, faded: 2300 },
+  one: { square: 80, faded: 40, steps: 320 },
+  six: { square: 300, faded: 100, steps: 1400 },
+  sixBars: { square: 430, faded: 110, steps: 1700 },
+  twelve: { square: 560, faded: 140, steps: 2300 },
 } as const;
+// The shape whose line holds a kite: it keeps the steps.
+const CLOSING = 'a ring with its gap';
 
 const N = paintNumbers();
 const AT = { x: 10.3, y: 8.1 } as const;
@@ -72,7 +83,8 @@ function ring(mark: WorldItem, n: number, r: number, halfWide: number, halfHigh:
 }
 /** The radius of a mark's outline: its card grown by the outset. */
 const outline = (mark: WorldItem): number => cardOf(mark).r + N.outsetL;
-const faint = (parts: readonly Part[]): number => parts.filter((p) => p.alpha < 1).length;
+/** The parts of a fade: the scene's fading box, and every flat part under full strength. */
+const faint = (parts: readonly Part[]): number => parts.filter((p) => p.shape === 'fade' || p.alpha < 1).length;
 
 describe('the cost of the fade at a cut end, in parts (edgesLess; numbers.ts, EDGE_FADE)', () => {
   for (const [name, mark] of Object.entries(SHAPES)) {
@@ -95,15 +107,28 @@ describe('the cost of the fade at a cut end, in parts (edgesLess; numbers.ts, ED
         ['sixBars', [...bodies(6), ...ring(mark, 6, r, BAR.halfWide, BAR.halfHigh, BAR.over)]],
         ['twelve', bodies(12)],
       ];
+      const whole = lay(mark, [], 0);
+      let fadedSome = 0;
       for (const [word, boxes] of crowds) {
         const square = lay(mark, boxes, 0);
         const faded = lay(mark, boxes, EDGE_FADE.steps);
-        // The square cut lays nothing under full strength; the fade lays some, and the whole of it is counted.
+        // The square cut lays nothing of a fade. Where it takes something of the lines, the faded cut lays
+        // a fade, and the whole of it is counted; boxes that take nothing leave the lines as they are.
         expect(faint(square), word).toBe(0);
-        expect(faint(faded), word).toBeGreaterThan(0);
         expect(square.length, word).toBeLessThanOrEqual(MOST[word].square);
+        if (square.length === whole.length) continue;
+        fadedSome++;
+        expect(faint(faded), word).toBeGreaterThan(0);
+        if (name === CLOSING) {
+          expect(faded.some((p) => p.shape === 'fade'), word).toBe(false);
+          expect(faded.length, word).toBeLessThanOrEqual(MOST[word].steps);
+          continue;
+        }
+        expect(faded.some((p) => p.shape === 'fade'), word).toBe(true);
         expect(faded.length, word).toBeLessThanOrEqual(MOST[word].faded);
+        expect(faded.length, word).toBeLessThanOrEqual(square.length);
       }
+      expect(fadedSome, 'crowds that take something of the lines').toBeGreaterThan(0);
     });
   }
 });

@@ -17,8 +17,11 @@
 // boxes close the line and the parts FALL); and OVER THE BAND, the same bodies in rows across the whole band,
 // as a crowd stands on a mark. A body's box is this test's own (as edge-fade-cost.test.ts has it).
 //
-// HELD: the counts of the day, part for part (the report, MARKS 108). A change is a red to look at and to
-// count again, not a law of the game.
+// HELD: the counts of the day, part for part (the report: the square cut as counted for MARKS 108; the fade
+// since the cure of Dec 7, 2026, 5:20 AM MT, the fading box of src/world/marks/edge-fade.ts, MARKS 111:
+// before it the fade was the steps of box-fade.ts, 300 to 356 parts along the outline under a cap, 1,063 to
+// 2,268 over the band, and 3,926 at the dearest crowd of 24 along the outline). A change is a red to look
+// at and to count again, not a law of the game.
 import { describe, expect, it, vi } from 'vitest';
 import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world';
 import { kitCardNumber, settingNumber } from '../../../src/data/index';
@@ -78,26 +81,29 @@ function over(n: number): LaidBox[] {
 }
 const count = (boxes: readonly LaidBox[]): { square: number; faded: number } => ({ square: lay(boxes, 0).length, faded: lay(boxes, EDGE_FADE.steps).length });
 
-// The counts of the day (MARKS 108), the caps in the order of CAPS.
+// The counts of the day (the head), the caps in the order of CAPS.
 const WHOLE = 16;
 const ALONG: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 62, faded: 346 },
-  cap_ipad: { square: 58, faded: 300 },
-  cap_event_phone: { square: 58, faded: 300 },
-  cap_computer: { square: 58, faded: 302 },
-  cap_event_ipad: { square: 58, faded: 302 },
-  cap_event_computer: { square: 62, faded: 356 },
+  cap_phone: { square: 62, faded: 28 },
+  cap_ipad: { square: 58, faded: 26 },
+  cap_event_phone: { square: 58, faded: 26 },
+  cap_computer: { square: 58, faded: 26 },
+  cap_event_ipad: { square: 58, faded: 26 },
+  cap_event_computer: { square: 62, faded: 26 },
 };
 const OVER: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 1020, faded: 2268 },
-  cap_ipad: { square: 104, faded: 1063 },
-  cap_event_phone: { square: 104, faded: 1063 },
-  cap_computer: { square: 128, faded: 1137 },
-  cap_event_ipad: { square: 128, faded: 1137 },
-  cap_event_computer: { square: 108, faded: 1328 },
+  cap_phone: { square: 1020, faded: 156 },
+  cap_ipad: { square: 104, faded: 44 },
+  cap_event_phone: { square: 104, faded: 44 },
+  cap_computer: { square: 128, faded: 42 },
+  cap_event_ipad: { square: 128, faded: 42 },
+  cap_event_computer: { square: 108, faded: 40 },
 };
-// The dearest count of bodies along the outer outline, of every count from one to the largest cap.
-const DEAREST = { n: 24, square: 1030, faded: 3926 } as const;
+// The dearest count of bodies along the outer outline by its faded parts, of every count from one to the
+// largest cap; and the crowd that was the dearest by the steps of before, which the lead's ruling of
+// Dec 7, 2026, 5:20 AM MT was made on ("24 along the rim").
+const DEAREST = { n: 38, square: 1255, faded: 186 } as const;
+const RULED_ON = { n: 24, square: 1030, faded: 152 } as const;
 
 describe('the worst rim of the game with and without the fade, in parts (the Quake Stomp\'s tell under each cap of bodies)', () => {
   it('the mark is the kit card\'s: a band from its inner radius to the ring wall with its gap, and its outline is whole with nobody on it', () => {
@@ -128,5 +134,10 @@ describe('the worst rim of the game with and without the fade, in parts (the Qua
     }
     expect(dear).toEqual(DEAREST);
     for (const cap of CAPS) expect(ALONG[cap]!.faded).toBeLessThanOrEqual(DEAREST.faded);
+    expect(count(along(RULED_ON.n, OUTER + N.outsetL))).toEqual({ square: RULED_ON.square, faded: RULED_ON.faded });
+    // The fade is one part an end: every faded part of that crowd is the scene's fading box or whole.
+    const parts = lay(along(RULED_ON.n, OUTER + N.outsetL), EDGE_FADE.steps);
+    expect(parts.filter((p) => p.shape !== 'fade' && p.alpha < 1)).toEqual([]);
+    expect(parts.filter((p) => p.shape === 'fade').length).toBeGreaterThan(0);
   });
 });
