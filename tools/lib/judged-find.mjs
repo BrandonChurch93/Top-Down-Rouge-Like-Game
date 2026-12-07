@@ -425,6 +425,9 @@ export const FINDERS = {
    * PICK (the table names the phase and not the moment in it; l.97 leaves it to the Builder): the first step
    * of the most of his marks lying on the ground as a warning, as the boss's stills take theirs (bossMarks):
    * the phase's own attack is what tells it from the first. To undo: the score below.
+   * Not a step at which his body may show the white of a hit (`boss.flash` of the trace:
+   * tools/lib/judged-ride.mjs, fightFlash): the still of T54 caught him as a white shape (the lead's word of
+   * Dec 6, 2026, 5:29 PM MT: "a step where the lord is not in his white flash").
    */
   lordLaterPhase(trace) {
     const lord = (t) => t.boss !== null && t.boss.phases > 1;
@@ -437,9 +440,11 @@ export const FINDERS = {
     }
     const seen = (t) => later(t) && t.boss.whole === true;
     if (!trace.some(seen)) throw new Error('the lord never stands whole in the view while the ride fights him in a phase after the first');
-    const found = best(trace, seen, (t) => t.bossMarks, 0);
+    const plain = (t) => seen(t) && t.boss.flash !== true;
+    if (!trace.some(plain)) throw new Error('the lord is never out of the white of a hit while he stands whole in the view in a phase after the first');
+    const found = best(trace, plain, (t) => t.bossMarks, 0);
     if (found === null) throw new Error('the lord never lays a mark on the ground while he stands whole in the view in a phase after the first');
-    return { step: found.step, words: `the lord (fight ${found.at.boss.fight + 1}) in phase ${found.at.boss.phase} of ${found.at.boss.phases}, whole in the view, with ${found.score} of his marks on the ground, the most of his phases after the first` };
+    return { step: found.step, words: `the lord (fight ${found.at.boss.fight + 1}) in phase ${found.at.boss.phase} of ${found.at.boss.phases}, whole in the view and not in the white of a hit, with ${found.score} of his marks on the ground, the most of his phases after the first` };
   },
   /** "the opening", "the first minutes": the ride's first step. */
   opening(trace) {

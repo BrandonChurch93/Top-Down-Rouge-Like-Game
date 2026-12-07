@@ -1,12 +1,12 @@
 {
- "tree": "95e207d17482079d180ba933f0528fb3cd80e45f, no uncommitted file of src/ or assets-src/",
+ "tree": "7f6bf9d233f4789d98b14dd69d19e0287d1d2632, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
  "sources": {
   "src/world/bodies/plan.ts": "789a37d57bc28b16ce7087c7dc971733068e91fe3430e57c6cbb6fd1c2471f5d",
   "src/world/bodies/index.ts": "189c3aae4b6dc6d002a4fdefa23a0a254dea02a035db7c232516e6b611a02bce",
-  "src/world/bodies/big/index.ts": "cd9e2517933d0dca93c9bad1dd75da7691a07de3c4528ff67cd9bdee8bf96c8b"
+  "src/world/bodies/big/index.ts": "32cf8e9cb1042d0a115f3c0cbbf91a319aea3bb43c23e405da88d7fe86671dbe"
  },
  "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",
  "window": "phoneUpright",
@@ -42,6 +42,19 @@
  },
  "white": 250,
  "seen": 0.01,
+ "whiteNotOfTheFlash": {
+  "what": "white in the frame of Flashing off at the same step: the level's own, counted out of every way",
+  "shareMost": 0.0245,
+  "steps": [
+   15741,
+   15742,
+   15743,
+   15744,
+   15745,
+   15746,
+   15747
+  ]
+ },
  "theSecond": {
   "built": "000001110000000000000000001110000000000000000011100000000000",
   "white": "000001110000000000000000001110000000000000000011100000000000",
@@ -62,9 +75,9 @@
    "fullestSecond": 9,
    "secondFlagged": 9,
    "secondFramesWhite": 0,
-   "whiteShareMost": 0.0082,
-   "spreadInShapeLeast": 0.1759,
-   "spreadInShapeMost": 0.2666
+   "whiteShareMost": 0.0025,
+   "spreadInShapeLeast": 0.1754,
+   "spreadInShapeMost": 0.2193
   },
   "white": {
    "lever": {
@@ -79,9 +92,9 @@
    "fullestSecond": 9,
    "secondFlagged": 9,
    "secondFramesWhite": 9,
-   "whiteShareMost": 0.0953,
-   "spreadInShapeLeast": 0.004,
-   "spreadInShapeMost": 0.0055
+   "whiteShareMost": 0.0954,
+   "spreadInShapeLeast": 0.0038,
+   "spreadInShapeMost": 0.0057
   },
   "reduced": {
    "lever": {
@@ -96,9 +109,9 @@
    "fullestSecond": 3,
    "secondFlagged": 3,
    "secondFramesWhite": 0,
-   "whiteShareMost": 0.0056,
-   "spreadInShapeLeast": 0.1216,
-   "spreadInShapeMost": 0.2832
+   "whiteShareMost": 0.0,
+   "spreadInShapeLeast": 0.1206,
+   "spreadInShapeMost": 0.1979
   },
   "off": {
    "lever": {
@@ -113,10 +126,10 @@
    "fullestSecond": 0,
    "secondFlagged": 0,
    "secondFramesWhite": 0,
-   "whiteShareMost": 0.0059,
-   "spreadInShapeLeast": 0.0969,
-   "spreadInShapeMost": 0.2763
+   "whiteShareMost": 0.0,
+   "spreadInShapeLeast": 0.096,
+   "spreadInShapeMost": 0.1825
   }
  },
- "sheet": "Dusk Knight - A boss when hit, the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, each step of the thickest second of a fight, upright phone, main 7e5612b0 - 2410x2462.jpg"
+ "sheet": "Dusk Knight - A boss when hit, the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, each step of the thickest second of a fight, upright phone, main d76bc4f5 - 2410x2518.jpg"
 }

@@ -16,7 +16,12 @@
 //   scale  the family's reference window (shapes.<family>.pt) laid whole in the window, a touch family's
 //          capped at window_rule.s_max_touch (src/ui/window-rule.ts `layoutWindow`, `touchScale`)
 //   well   where the fill lies in the track: `well` and `size` of the part bar.groove.track of the kit's
-//          register (public/assets/ui/kit/register.json)
+//          register (public/assets/ui/kit/register.json). The page's --wx is the well's left and its --wy the
+//          well's TOP; the two ENDS are held alike (right equals left). THE ROW LEFT OPEN (the lead's ruling
+//          of Dec 6, 2026, 6:10 PM MT, for round T54; the kit builder's KIT 90, d1d9dafb: "the wells of the
+//          larger groove begin and end on a row", the well [22, 15, 22, 15] made [22, 15, 22, 16]): the FOOT
+//          of the well may be its top or ONE row of the picture more, no further, and the page's line does
+//          not carry the foot. Whether a pixel of the fill differs by it is a row of the round after.
 //   track  the pixel at the middle of the groove's picture; fill: the middle row of the ramp bar.fill.gold
 //
 // PICK (src/ui/window-rule.ts l.133, `layoutWindow`, chooses a family by sums CSS cannot do before a script:
@@ -215,7 +220,10 @@ describe('the boot mark: the page is not one colour while its files come', () =>
     const middle = rows[Math.floor(high / 2)]!;
     const fill = `#${middle.toString(16).padStart(6, '0').toUpperCase()}`;
     const [left, top, right, bottom] = part.well;
-    expect([right, bottom], 'the well is the same at both ends and at both sides').toEqual([left, top]);
+    expect(right, 'the well is the same at both ends').toBe(left);
+    // the foot: the top, or one row of the picture more (the whole-row rule of KIT 90), no further
+    const ROW = 1;
+    expect([top, top + ROW], 'the foot of the well is its top or one row more, no further').toContain(bottom);
     expect(css).toContain(`#${MARK} { --track: ${track}; --fill: ${fill}; --wx: ${left}; --wy: ${top}; --high: ${high}; }`);
     expect(css).toContain('padding: calc(var(--h) * var(--k) * var(--wy) / var(--high)) calc(var(--h) * var(--k) * var(--wx) / var(--high)); border-radius: calc(var(--h) * var(--k)); background: var(--track); }');
     expect(css).toContain(`#${MARK} i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--fill); }`);
