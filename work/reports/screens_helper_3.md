@@ -2,6 +2,30 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 11:00 PM MT: H2, TWO WORDS STACKED ON ONE BUTTON (Skip over "+18 XP"; the menu's LEVEL SELECT over its land), over the kit's three rows
+
+HEAD: see the mail. Branch agent/screens-3-banner: red 09cd328f1, cure 24c7afb39, over 425c2dfc (pushed 10:47 PM MT after its whole run alone, 10:29:06 to 10:46:53 PM MT on 425c2dfc: tsc 0, build 0, tests/ui + tests/app 332 files: 331 passed, 0 failed, 1 skipped; 4,328 tests passed; 3,627 MB free; beside that run: file reads, one niced reading of the carried files' JSON by a scratch script, a scratch file under /tmp, nothing else).
+
+WHY NOW: the eighth of the lead's nine crops, "Skip with +18 XP NOT MOVED (two lines; 6/16 the reader)", my row H2, left since T51. A player meets it at the first Level Up. MEASURED on my own still of main 6315bbcc lineage (level_up/hand_standard, upright phone, Text 100, rows by light): face rows 2256..2381, the capital S from row 2262, the figure's last row 2366: 6 over, 15 under, 4.5 high.
+
+THE RULE (src/ui/strip-words.ts `capsOnPlates`; the table src/ui/tail-plates.json `stacks`; tests/ui/stacked-words.test.ts, 5 clauses): on a button of the table (button.disabled, button.gold, button.second2, button.small.iron) two words of one line, the one wholly over the other and nothing else on the plate, are moved alike by whole points so that the middle of their ink (the upper word's capitals' top to the lower word's baseline) stands on the middle of the lit flat face. Where the lower word holds a tail that so keeps fewer than 2 clear rows, the block rises a point at a time while it then stands under 3.0 rows high with its capitals on the face (THE WORD HOLDS: "Where that line would stand 3.0 or more high, the plate is too short for its letters: list it [...] and leave the line"); else it keeps the middle and is listed.
+
+MEASURED by the test over all 3,411 carried files, 435 stacks (button.disabled 132, button.gold 96, button.second2 123, button.small.iron 84):
+- the lower word with no tail (Skip over +18 XP; level_up, banish_confirm, teach_captions): 144 blocks; farther than 2 px off the middle 132 before, 0 after; the farthest 4.8 px before, 1.4 after.
+- the lower word with a tail (LEVEL SELECT over "Borderland Keep • Level 4"; main_menu, resume_panel, abandon_confirm, save_notices): 291 blocks; more than 2 px UNDER the middle 83 before, 0 after; over it with no need 22 before, 0 after; lifted for the tail 8.
+- LISTED, NOT CURED (the kit builder's or the planner's rows): 153 blocks whose tail keeps fewer than 2 clear rows of the lit flat face on a face too short for two lines and a tail (177 before; the least -11 rows, -13 before): button.second2 73, button.gold 38, button.disabled 42. The tail stands on the plate's bottom shade there, not on its rim (STATED, from the still below).
+
+PICKS:
+1. THE TABLE NAMES THE BUTTONS (the rule of a word in its box, Dec 6, 1:50 AM MT, speaks of a word alone on a plate; no line of the plan says how two words share one). Named: the four buttons on which a carried file stacks two words. LEFT, named in the table's `left` and held by the test (a piece with a face and two stacked words that is in neither list is a red): banner.danger (the boss warning's name and kind word, laid by the banner's own rule) and plate.stat (a label over its figure).
+2. THE BLOCK'S INK is the upper capitals' top to the lower baseline (as the kit builder's pick 2 for a name of two lines, the lead's yes of 6:44 PM MT); a tail of the UPPER word hangs into the room between the lines.
+3. THE MIDDLE IS THE LIT FLAT FACE'S (the lead's bound), not the middle between the rims. STATED from my still (main_menu/saved, upright phone, Text 100; one column, by light): the face's own light 47 holds from row 1812 to about 1968, the shade under it falls to 35 by row 1980, the rim begins at 1986; the table's face ends at 1969. BEFORE, the block's ink stood within 1.5 px of the middle BETWEEN THE RIMS and 6.5 under the middle of the lit face; AFTER it stands on the lit face's middle, about 5 px over the middle between the rims. A one-line word on these buttons (RIDE, START) is laid by the same face since T51. If the lead reads the eye otherwise: the table's `parts` loses button.gold and button.second2 and the menu's blocks stand as on main.
+
+THE SHEET (not committed; /tmp/b/h2-sheet.py PROVES each pair differs and writes the count): stacked-words_main-6315bbcc_425c2dfc-to-24c7afb3.png, eight pairs: Skip on the upright phone at Text 100 and 150 and on the sideways phone (13,402 / 13,402 / 13,431 px differ); LEVEL SELECT on the upright phone at Text 100 and 150, the sideways phone, the iPad and the computer (50,141 / 48,240 / 50,073 / 27,323 / 14,050). LOOKED AT: Skip's block stands in the middle; the menu's block stands higher than before in all five.
+
+NARROW, MEASURED 10:56 to 11:00 PM MT, nothing beside: tsc exit 0; 10 files (stacked-words, caps-on-plates, tall-kinds, like-plates-line, boxed-plates, plate-groups, turned-groups, turned-pieces, key-legend-line, line-frames): 9 passed, 1 skipped, 0 failed; 159 tests passed, 3 skipped.
+
+NOT DONE: no reader has measured it; the stacks on plate.stat and the settings' rows of two lines (a label over its value on the upright phone) are not looked at; a block whose word the painter draws smaller than its size is left as laid.
+
 ## Dec 6, 2026, 10:06 PM MT: THE KIT BUILDER'S THREE ROWS of the chest's names (over the banner, for the round after T55)
 
 HEAD: see the mail. Branch agent/screens-3-banner, over the banner's 4273020c: three pairs, red first.
