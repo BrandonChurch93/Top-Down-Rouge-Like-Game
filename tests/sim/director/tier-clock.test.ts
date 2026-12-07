@@ -9,7 +9,7 @@ import { levels, roleCaps } from '../../../src/data/index';
 import { levelId } from '../../../src/sim/contract/index';
 import type { DataId, EnemyForm, LevelData, SimEvent, State } from '../../../src/sim/contract/index';
 import {
-  TOUGH_KEY, firstPastPursuit, goldRunner, learnedRoles, profilesByMinute, shownNow, slotRoles, taughtBodies, tierOfArrival, tierPlan,
+  firstPastPursuit, goldRunner, learnedRoles, profilesByMinute, shownNow, slotRoles, taughtBodies, tierOfArrival, tierPlan,
 } from '../../../src/sim/director/index';
 import type { TierBook } from '../../../src/sim/director/index';
 import { sweepBody } from '../../../src/sim/director/sweep';
@@ -231,13 +231,14 @@ function ride(level: LevelData, toS: number): Ride {
       const e = state.enemies.find((x) => x.id === ev.id);
       // A child (a Splitter's, a Summoner's) is no arrival of the director's.
       if (!e || e.parent !== undefined) continue;
-      const tough = e.ai[TOUGH_KEY] === true;
+      // The word of the body (the contract's Enemy.tougher), read bare.
+      const tough = e.tougher === true;
       born.set(e.id, tough);
       out.arrivals.push({ id: e.id, tick, minute: state.clock.minute, role: e.role, form: e.form, tough, lesson: tick < lessonUntil, fought, shown: held?.shown ?? [], until: held?.until ?? 0 });
     }
     for (const e of state.enemies) {
       const was = born.get(e.id);
-      if (was !== undefined && (e.ai[TOUGH_KEY] === true) !== was && !out.turned.includes(e.id)) out.turned.push(e.id);
+      if (was !== undefined && (e.tougher === true) !== was && !out.turned.includes(e.id)) out.turned.push(e.id);
     }
     // The reaper: the director's bed holds no rider who thins the field, and a field at its cap takes no
     // arrival more (the first ride of this file stood at the cap from its fourth minute). Each body of the

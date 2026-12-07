@@ -14,15 +14,6 @@ import type { Ctx, DataId, EnemyForm, JsonObject, LevelData, SimData, State } fr
 import { minutePlan, minuteRule, newRoles, profilesByMinute, slotRoles, taughtBodies } from './plan-of-level';
 
 /**
- * The key of a body's own bag that says it is the tougher form of its role: `true` on a tougher body, absent
- * on a plain one. The director writes it at the body's birth, as it writes a file's word (./file.ts,
- * FILE_KEY); the enemies read it (src/sim/enemies/reads.ts, TOUGH_KEY: the same word).
- * A stand-in until the contract names the word of a body (the contract builder's row: `SpawnRequest.tougher`
- * and `Enemy.tougher`): the scene cannot read a body's bag.
- */
-export const TOUGH_KEY = 'tough';
-
-/**
  * The step of the tier a level stands on, by the plan's four sentences:
  *  - `none`: a level under the tier's first (l.703).
  *  - `first`: the tier's first level, `tier2_from_level` (l.717, "Level 6").

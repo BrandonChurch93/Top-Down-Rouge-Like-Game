@@ -1,6 +1,6 @@
 // THE TIER IS A WORD OF THE BODY (the lead's order of Dec 7, 2026, 9:35 AM MT, "THE TOUGHER TIER BY THE
 // CLOCK"; game-plan/ENEMIES-behaviours.md l.717 to l.719, l.643, l.645). The director says which arrivals of
-// a level are the tougher form of their role (src/sim/director/tier.ts) and writes one word on each at its
+// a level are the tougher form of their role (src/sim/director/tier.ts) and asks for each by one word at its
 // birth; the enemies read that word and no number of the level. What a tougher body does is its cards'
 // (l.717, "Changes are in each card"): each card's `tougher_<name>` measure, read here from the data's views.
 // No number of the game is typed: the levels are the setting's and the view's, the measures the cards' own.
@@ -8,9 +8,8 @@ import { describe, expect, it } from 'vitest';
 import { roleCaps, views } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import type { DataId, Enemy } from '../../../src/sim/contract/index';
-import { TOUGH_KEY as DIRECTORS_KEY } from '../../../src/sim/director/index';
-import { bodyId, hostOf } from '../../../src/sim/enemies/index';
-import { TOUGH_KEY, markTougher, num, tierNum, tougher } from '../../../src/sim/enemies/reads';
+import { bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
+import { markTougher, num, tierNum, tougher } from '../../../src/sim/enemies/reads';
 import { childClassOf, splitter } from '../../../src/sim/enemies/splitter';
 import { summoner } from '../../../src/sim/enemies/summoner';
 import { VIEW_OF_ONE, makeBed } from './driver';
@@ -20,6 +19,9 @@ import type { HandBed } from './handbed';
 
 /** The time limit of a test of this file, in milliseconds: a made bed and a few steps; no number of the game. */
 const LIMIT_MS = 240_000;
+
+/** A body's health asked as its class has it: the multiplier that changes nothing (the driver's own default). */
+const NO_GROWTH = 1;
 
 const SPLIT = 'Split, Splitter on death';
 const BROOD = 'Backlog Brood, elite Splitter on death';
@@ -50,8 +52,23 @@ function onLevel<B extends { state: Bed['state'] }>(bed: B, level: number): B {
 const hp = (bed: { data: Bed['data'] }, cls: string): number => bed.data.number(`hp_${cls.toLowerCase()}` as SettingName);
 
 describe('the tier is a word of the body, no number of the level', () => {
-  it('one word: the key the enemies read is the key the director writes', { timeout: LIMIT_MS }, () => {
-    expect(TOUGH_KEY).toBe(DIRECTORS_KEY);
+  it('the word at the spawn (the contract\'s SpawnRequest.tougher, Enemy.tougher): a body asked for tougher carries `tougher`, a body asked for plain no such key, and the bag of neither moves by it', { timeout: LIMIT_MS }, () => {
+    const bed = makeBed(undefined, VIEW_OF_ONE);
+    const body = bodyId(bed.data, WRAITH.land, WRAITH.name);
+    const pos = { x: bed.state.rider.pos.x + bed.state.view.w, y: bed.state.rider.pos.y };
+    const plain = enemies.spawn(bed.state, bed.ctx, { body, form: 'regular', pos, hpMult: NO_GROWTH, hp: null, slot: -1 });
+    const asked = enemies.spawn(bed.state, bed.ctx, { body, form: 'regular', pos, hpMult: NO_GROWTH, hp: null, slot: -1, tougher: true });
+    expect(['tougher' in plain, plain.tougher === true, tougher(plain)]).toEqual([false, false, false]);
+    expect([asked.tougher, tougher(asked)]).toEqual([true, true]);
+    expect(Object.keys(asked.ai)).toEqual(Object.keys(plain.ai));
+  });
+
+  it('the word in the test\'s hand: `markTougher` writes what the spawn writes', { timeout: LIMIT_MS }, () => {
+    const bed = makeBed(undefined, VIEW_OF_ONE);
+    const e = bed.put(bodyId(bed.data, WRAITH.land, WRAITH.name), 'regular', { x: bed.state.rider.pos.x + bed.state.view.w, y: bed.state.rider.pos.y });
+    const bag = Object.keys(e.ai);
+    markTougher(e);
+    expect([e.tougher, tougher(e), Object.keys(e.ai)]).toEqual([true, true, bag]);
   });
 
   it('the data: cards name measures of the tougher tier, each beside its plain one and not equal to it', { timeout: LIMIT_MS }, () => {
@@ -64,7 +81,7 @@ describe('the tier is a word of the body, no number of the level', () => {
       const bed = onLevel(makeBed(undefined, VIEW_OF_ONE), level);
       const e = bed.put(bodyId(bed.data, WRAITH.land, WRAITH.name), 'regular', { x: bed.state.rider.pos.x + bed.state.view.w, y: bed.state.rider.pos.y });
       expect(tougher(e), `level ${level}`).toBe(false);
-      expect(TOUGH_KEY in e.ai, `level ${level}`).toBe(false);
+      expect('tougher' in e, `level ${level}`).toBe(false);
     }
   });
 

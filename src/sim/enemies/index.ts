@@ -2441,6 +2441,9 @@ export const enemies: EnemiesModule = {
       spawnTick: state.clock.tick, onScreenTick: -1, targetable: true, contact: false, contactClass: def.contactClass,
       slowMult: 1, stunUntil: 0, carriesGold: carries, gone: false, status: {}, ai: ai as unknown as Enemy['ai'],
     });
+    // The word of the body (the contract's SpawnRequest.tougher, copied to Enemy.tougher here and nowhere
+    // after): who asks says it, the director by its clock of the tier (ENEMIES-behaviours.md l.717 to l.719).
+    if (request.tougher === true) markTougher(e);
     // A hand's body: its hand keeps each card's cooldown by the card's place in its own list, from one on.
     if (handOf(e)) ai.cds = [0];
     // Contract 3 (E1, SpawnRequest.heading; ENEMIES-behaviours.md l.117): the way the body rides in from its

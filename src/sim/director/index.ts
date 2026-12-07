@@ -16,7 +16,7 @@ import type { RingAsk, RingPlan } from './ring';
 import { ruleActing } from './rule-met';
 import { SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, slideInside, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
 import type { SweepBook } from './sweep';
-import { TOUGH_KEY, shownNow, tierOfArrival } from './tier';
+import { shownNow, tierOfArrival } from './tier';
 import type { TierBook } from './tier';
 
 export * from './plan-of-level';
@@ -959,10 +959,11 @@ function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec
   const own = ownOf(state);
   const level = levelOf(state, ctx);
   const tier = tierOfArrival(state, ctx, level, body, form, own.tier ?? null, state.clock.tick < own.lessonUntil);
-  const e = ctx.modules.enemies.spawn(state, ctx, { body, form, pos, hpMult: mult, hp, slot, ...way });
-  // The word of the body, written at its birth and never after (l.643, l.645): a stand-in in the body's own
-  // bag, as a file's word is (sendFile), until the contract's `SpawnRequest.tougher` is in this tree.
-  if (tier !== 'plain') e.ai[TOUGH_KEY] = true;
+  // The word of the body (the contract's SpawnRequest.tougher: "Who asks writes it ...; the enemies read it at
+  // the spawn and copy it to Enemy.tougher"): asked here and never written on the body by this module; a
+  // plain asking leaves the word out (l.643, l.645: a body keeps the tier it came with).
+  const word = tier === 'plain' ? {} : { tougher: true as const };
+  const e = ctx.modules.enemies.spawn(state, ctx, { body, form, pos, hpMult: mult, hp, slot, ...way, ...word });
   // The first showing of a role's tougher form on this level: the role noted, the beat begun (the pick 8).
   if (tier === 'first') own.tier = shownNow(state, ctx, level, body, own.tier ?? null);
   return e;
