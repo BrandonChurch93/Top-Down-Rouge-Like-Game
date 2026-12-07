@@ -23,6 +23,7 @@ import { LANDS, paintGround } from '../../../../src/world/floors/index';
 import { PAINTED_L, PART, TILE_L, decalsBy, feetOf, keepShare, tiles } from '../../../../src/world/floors/layout';
 import type { FloorPart } from '../../../../src/world/floors/layout';
 import { DECALS } from '../../../../src/world/floors/look';
+import frames from '../../../../src/world/floors/frames.json';
 import { PARTS, PILLAR, partOf, pillarsOf, rideToCrowd, rideToward, startCourtyard } from './courtyard-ride';
 import type { Crowd, CrowdWay, Part, PillarAt, Ridden } from './courtyard-ride';
 
@@ -103,10 +104,48 @@ type Tuft = Pick<FloorPart, 'frame' | 'x' | 'y' | 'sx' | 'sy' | 'rot' | 'alpha'>
  * THE OFFER'S ROW, kind for kind where the game's stands. The offer of Dec 7, 2026 (sizes, a lean, the violet as often
  * as the yellow) WAS CUT IN by the lead's ruling of 2:33 AM MT: the game's row is that offer now, so until a new
  * offer is written here the page's two lays are one, and proof_tufts.py's proof that the two stills differ fails, as
- * it should: that sheet is of its own tree (23c601e4d954a87ecbc1555eab9dbab7e6ceec43).
+ * it should: that sheet is of its own tree (23c601e4d954a87ecbc1555eab9dbab7e6ceec43). An offer of MORE PICTURES
+ * (MORE below) needs no row here: it is the game's row with the pictures more.
  */
 const TUFTS_OFFER: typeof DECALS = DECALS;
-const TUFT = new RegExp(`^${PART}/(stones|flowers)_[a-z]+$`);
+const TUFT = new RegExp(`^${PART}/(stones|flowers)_[a-z_]+$`);
+/**
+ * MORE PICTURES OF TUFTS, AN OFFER (the lead's ruling of Dec 7, 2026, 2:33 AM MT: "two or three more pictures of
+ * tufts on ONE sheet first, nothing of them cut in before my look"). The pictures are no frames of the game: they
+ * come from a folder under out/ (assets-src/floor-la1/offer_tufts.py; courtyard-still.mjs --offer <folder> --tufts
+ * packs them with the game's packer and hands their rows, names and sides in L to pngTufts). The layout knows the
+ * sides of the game's frames alone, so the lay a cut-in would give is read from it in two passes: a row with the
+ * new pictures at its end picks a cell's frame by the cell's number over the row's length (layout.ts, spotOf), so
+ * the game's row is laid twice at that length with frames of its own standing in for the new ones, another pair
+ * of them each time; a tuft whose two frames differ is a new picture's, and which pair says which. Its cell, its
+ * mirror, its size and its lean are the lay's own; its sides are the new picture's, and its place in its cell is
+ * summed from them as the layout sums it (groundTufts below). ONE THING IS NOT the cut-in's:
+ * the reach by which the lay takes a tuft whose middle lies outside the ground's box is the game's frames', not
+ * the larger new picture's.
+ */
+interface MoreTuft { readonly row: string; readonly name: string; readonly wL: number; readonly hL: number }
+let MORE: readonly MoreTuft[] = [];
+const SIDES = frames.frames as Readonly<Record<string, { readonly wL: number; readonly hL: number }>>;
+function rowsWithMore(): { one: typeof DECALS; two: typeof DECALS; offer: typeof DECALS; pairs: Map<string, MoreTuft> } {
+  const pairs = new Map<string, MoreTuft>();
+  const one: (typeof DECALS)[number][] = [];
+  const two: (typeof DECALS)[number][] = [];
+  const offer: (typeof DECALS)[number][] = [];
+  for (const kind of DECALS) {
+    const more = MORE.filter((m) => m.row === kind.name);
+    if (more.length === 0) { one.push(kind); two.push(kind); offer.push(kind); continue; }
+    if (kind.name !== 'stones' && kind.name !== 'flowers') throw new Error(`A picture more for the row ${kind.name}, which is no row of tufts`);
+    const own = [...new Set(kind.frames)];
+    const stand: [string, string][] = [];
+    for (const a of own) for (const b of own) if (a !== b) stand.push([a, b]);
+    if (more.length > stand.length) throw new Error(`${more.length} pictures more for the row ${kind.name}: its ${own.length} frames stand in for ${stand.length} at most`);
+    more.forEach((m, j) => pairs.set(`${PART}/${stand[j]![0]}|${PART}/${stand[j]![1]}`, m));
+    one.push({ ...kind, frames: [...kind.frames, ...more.map((_, j) => stand[j]![0])] });
+    two.push({ ...kind, frames: [...kind.frames, ...more.map((_, j) => stand[j]![1])] });
+    offer.push({ ...kind, frames: [...kind.frames, ...more.map((m) => m.name)] });
+  }
+  return { one, two, offer, pairs };
+}
 const TUFTS: { today: Tuft[]; offer: Tuft[]; others: number } = { today: [], offer: [], others: 0 };
 const groundTufts: WorldPainter = (item, sink) => {
   const held: Parameters<WorldSink['picture']>[] = [];
@@ -122,7 +161,43 @@ const groundTufts: WorldPainter = (item, sink) => {
   const feet = feetOf((item as WorldItem & { readonly bounds?: Parameters<typeof feetOf>[0] }).bounds);
   const lay = (kinds: typeof DECALS): FloorPart[] => decalsBy(kinds, item.x, item.y, item.x2, item.y2, keep, tiles(item.x, item.y, item.x2, item.y2), feet);
   const today = lay(DECALS);
-  const offer = lay(TUFTS_OFFER);
+  let offer = lay(TUFTS_OFFER);
+  if (MORE.length > 0) {
+    const rows = rowsWithMore();
+    const two = lay(rows.two);
+    offer = lay(rows.one);
+    if (offer.length !== two.length) throw new Error(`The two passes of the offer's lay hold ${offer.length} and ${two.length} pictures`);
+    offer = offer.map((p, i) => {
+      const q = two[i]!;
+      if (p.rot !== q.rot || p.alpha !== q.alpha) throw new Error(`Picture ${i} of the two passes of the offer's lay is not turned as one`);
+      if (p.frame === q.frame) {
+        if (p.x !== q.x || p.y !== q.y) throw new Error(`Picture ${i} of the two passes of the offer's lay is not at one place`);
+        return p;
+      }
+      const m = rows.pairs.get(`${p.frame}|${q.frame}`);
+      const was = SIDES[p.frame.slice(PART.length + 1)];
+      const other = SIDES[q.frame.slice(PART.length + 1)];
+      const kind = DECALS.find((k) => k.name === m?.row);
+      if (m === undefined || was === undefined || other === undefined || kind === undefined || !TUFT.test(p.frame)) throw new Error(`Picture ${i} of the offer's lay changes its frame (${p.frame}, ${q.frame}) and is no new picture`);
+      // ITS PLACE: the lay keeps a tuft inside its cell by its own sides (layout.ts, spotOf: its middle lies anywhere
+      // in the cell that leaves its box in the cell), so a new picture lies elsewhere in the cell than the frame that
+      // stands in for it. The cell and the share of the way across it are read from the first pass and held against
+      // the second, whose frame has other sides; then the new picture's own sides give its place.
+      const c = kind.cellL;
+      const scale = Math.abs(p.sx) / was.wL;
+      const cos = Math.abs(Math.cos(p.rot));
+      const sin = Math.abs(Math.sin(p.rot));
+      const at = (v1: number, v2: number, along: boolean): number => {
+        const span = (s: { readonly wL: number; readonly hL: number }): number => (along ? s.wL * cos + s.hL * sin : s.wL * sin + s.hL * cos) * scale;
+        const cell = Math.floor(v1 / c) * c;
+        const share = (v1 - cell - span(was) / 2) / (c - span(was));
+        if (Math.abs(cell + span(other) / 2 + (c - span(other)) * share - v2) > 1e-9) throw new Error(`Picture ${i}: the page reads the place of a tuft in its cell otherwise than the layout sums it`);
+        if (span(m) >= c) throw new Error(`The new picture ${m.name} is larger than its row's cell`);
+        return cell + span(m) / 2 + (c - span(m)) * share;
+      };
+      return { ...p, frame: `${PART}/${m.name}`, x: at(p.x, q.x, true), y: at(p.y, q.y, false), sx: (p.sx / was.wL) * m.wL, sy: (p.sy / was.hL) * m.hL };
+    });
+  }
   if (today.length !== held.length) throw new Error(`The page's lay of the game's row has ${today.length} pictures, the game's painter drew ${held.length}`);
   today.forEach((p, i) => {
     const [frame, x, y, sx, sy, rot, , alpha] = held[i]!;
@@ -270,12 +345,14 @@ const courtyardDev = {
   /**
    * The same picture with THE OFFER FOR THE TUFTS (groundTufts): `part` as pngBefore's. Through the door only. It
    * gives the picture and the tufts of that drawing's box, as the game lays them and by the offer, with the rows.
+   * `more`: pictures more for the rows of tufts, from an offer's folder (MoreTuft above); none, the offer's row alone.
    */
-  pngTufts(alpha: number, part: string, id: number): { url: string; today: Tuft[]; offer: Tuft[]; others: number; rows: unknown } {
+  pngTufts(alpha: number, part: string, id: number, more: readonly MoreTuft[] = []): { url: string; today: Tuft[]; offer: Tuft[]; others: number; rows: unknown } {
     if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
+    MORE = more;
     const url = laidBy(groundTufts, () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
     const row = (kinds: typeof DECALS): unknown => kinds.filter((k) => k.name === 'stones' || k.name === 'flowers').map((k) => ({ name: k.name, frames: k.frames, cellL: k.cellL, share: k.share, turns: k.turns, sizes: k.sizes ?? null, lean: k.lean ?? null }));
-    return { url, today: TUFTS.today, offer: TUFTS.offer, others: TUFTS.others, rows: { today: row(DECALS), offer: row(TUFTS_OFFER) } };
+    return { url, today: TUFTS.today, offer: TUFTS.offer, others: TUFTS.others, rows: { today: row(DECALS), offer: row(MORE.length > 0 ? rowsWithMore().offer : TUFTS_OFFER) } };
   },
   /** The side of the base tile in L as the game lays it, and as pngDense lays it. */
   tileL(): { today: number; dense: number } {

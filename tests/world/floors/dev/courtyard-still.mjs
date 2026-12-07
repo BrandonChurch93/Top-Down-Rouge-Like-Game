@@ -31,6 +31,8 @@
 //                    bare field with the offer's row of small stones and flowers (...-tufts-whole, -tufts-bare), for
 //                    the sheet of assets-src/floor-la1/proof_tufts.py; then the whole once more, which must be the
 //                    still to the byte. FACTS names the tufts of each lay in the still's box.
+//                    With --offer <folder> whose offer.json names `more` (assets-src/floor-la1/offer_tufts.py):
+//                    MORE PICTURES OF TUFTS, the game's row with those pictures at its end (courtyard.ts, MORE).
 //   --offer <folder> AN OFFER FOR A SHEET (assets-src/floor-la1/offer_base.py): assets-src/ as it is
 //                    but for the files of the offer's part found in <folder> (a folder under out/: its PNGs, and its
 //                    part.json where it brings frames more), laid under out/ by links and packed by the game's own
@@ -214,7 +216,7 @@ try {
     if (a.tufts) {
       const id = way ? way.pillar : toward[0];
       for (const [word, call, part] of [['today-bare', 'pngOf', 'bare'], ['tufts-whole', 'pngTufts', 'whole'], ['tufts-bare', 'pngTufts', 'bare']]) {
-        const drawn = await page.evaluate(([c, p, i]) => window.courtyardDev[c](0.5, p, i), [call, part, id]);
+        const drawn = await page.evaluate(([c, p, i, m]) => (c === 'pngTufts' ? window.courtyardDev[c](0.5, p, i, m) : window.courtyardDev[c](0.5, p, i)), [call, part, id, offered?.more ?? []]);
         const bytes = pngBytes(typeof drawn === 'string' ? drawn : drawn.url);
         const file = `${OUT}/courtyard-${name}${way ? CROWD : AT}-${word}.png`;
         writeFileSync(at(file), bytes);
