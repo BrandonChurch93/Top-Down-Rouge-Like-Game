@@ -141,6 +141,15 @@ describe('the first level comes to its end where the data says, in play', () => 
     if (closed === 0) expect(line).toBe(0);
   }, RUNS_THE_LOOP_MS);
 
+  it('drops no more chests than the level has elites and fights before its last', () => {
+    // game-plan/BALANCE.md l.55, "Chests per clear": "The spine's count: 5 elites plus middle bosses";
+    // game-plan/BALANCE-build.md l.128: "Each eligible killed elite and middle boss, not the last boss".
+    const { events } = ride();
+    const dropped = of(events, 'chestDropped').length;
+    expect(dropped).toBeGreaterThan(0);
+    expect(dropped).toBeLessThanOrEqual(eliteTimesS(level.level).length + fights.filter((f) => !f.last).length);
+  }, RUNS_THE_LOOP_MS);
+
   it('warns of each fight with the wave clock on its time, kills each, and drops a boss\'s chest at every kill but the last', () => {
     const { events } = ride();
     const warnings = of(events, 'bossWarning');
