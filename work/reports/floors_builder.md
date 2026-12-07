@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 6, 2026, 7:44 PM MT: THE TENTH SHEET OF LAND 2'S RIM (the lead's word of 7:30 PM MT): take 10 of the right side cut in scratch, the join of two strips mended. WORKING, not approved; nothing cut into a piece, nothing packed, the rim rides nothing
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE PAGE: `assets-src/walls-la2/proof/Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, tenth sheet, take 10 of the right side cut in scratch and the join of two strips mended, the bodies as on main d76bc4f5 - 1698x5345.jpg` (2,604,593 B, JPEG of quality 92) with `assets-src/walls-la2/proof/tenth-sheet.json`; made by `python3 assets-src/walls-la2/proof_tenth.py` on the tree fb8869875cb15f1022a7be70d198ef3127dfe6cf. I looked at the whole page in parts and at the stills at their full size before I kept it.
+- TAKES: none made. The rim 10 made, 10 kept as working; land 2 in all 21 made, 21 kept as working, 0 approved.
+- WHAT I DID: take 10 is cut by `make.py`'s own way into a scratch folder (stones, trunks and roots across its line dropped in 10 stretches read by eye, leaves laid over them; one figure on every px brings its runs to the left side's lightness). `make.py` got one switch, `twice`, off unless asked for; run again it wrote every piece and `make.json` as they were (MEASURED 7:29 PM MT by `git status`). The join: a strip's first 60 px cut ragged by its own leaves and laid over the end of the strip before.
+- MEASURED (the script's asserts hold, on the DRAWN stills of the upright phone, the view read from the data): every two stills set side by side differ; take 10 cut is 38.15 of 255 past its line (left 38.95, right now 37.43, not cut 49.24); the step of lightness at the join's row falls from 19.01 to 11.52, the size of a step between two rows near it (12.31). The figures whole: `assets-src/walls-la2/RECIPE.md` (TENTH SHEET) and the json.
+- WHAT THE PAGE SHOWS, said plainly. THE RIGHT WALL CUT reads as one dark wood with the left: leaves alone at the line, trunks behind them. The level line at the join is gone to my eye in the close cut. WHAT IS STILL WRONG: two grey standing stones stay whole inside the wood and still read as gravestones; leaves laid twice bring the same violet flowers back; small square steps in the foot's outline; take 10's leaf and bark are not the left's; its foot reaches more than twice as far inside the line as the left's. All seven faults: `assets-src/walls-la2/tenth-sheet-faults.txt`.
+- A FIRST DRY PAGE (7:34 to 7:38 PM MT) showed lone px of leaf as dust over the mended join; the script now leaves out a patch of fewer than 40 px that hangs on nothing (JOIN_SPECK). The dry page is not kept.
+- MY PICKS FOR THE LEAD: (1) take 10's cut takes the place of take 5's on the right in `make.py` only after the lead's look, and then with one more take asked for with no stone, since no cut drops a stone that stands inside the wood; (2) the ragged start is cut into every side's pieces at the same time, with the corner laid on a sheet first; (3) nothing packed until then.
+- NOT DONE: all that the RECIPE block lists. The reading by type (9e31e6ec) waits for the landed main of T54.
+
 ## Dec 6, 2026, 7:23 PM MT: THE NINTH SHEET OF LAND 2'S RIM (the lead's ruling of 4:48 PM MT and word of 6:51 PM MT): take 8 held to today's reach and lapped over the wall; take 10 of the right side, not cut. WORKING, not approved; nothing cut, nothing packed, the rim rides nothing
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
