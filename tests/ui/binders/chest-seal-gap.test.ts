@@ -18,7 +18,8 @@
 // WHAT IS HELD, on the peak of every count the data names, in the four windows at the three Text sizes, bound
 // as the page binds it:
 //   1. the top of everything that stands out over a card (its seal) stands that gap or more under the foot of
-//      the banner (the plate of the chest's title);
+//      the banner (the plate the chest's title stands on). The carried files themselves keep it: on the files
+//      whose first row stands nearest the banner the seals are composed that gap under the plate's foot;
 //   2. the test meets seals: every peak of the files shows one a card.
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -76,6 +77,8 @@ function chestOfCount(sim: Sim, n: number): { state: State; overlay: ChestOverla
 const box = (el: LayoutElement): number[] => el.box ?? [0, 0, 0, 0];
 const bottom = (el: LayoutElement): number => box(el)[Y]! + box(el)[H]!;
 const right = (el: LayoutElement): number => box(el)[X]! + box(el)[W]!;
+/** Whether a thing's box holds another's whole. */
+const holds = (a: LayoutElement, b: LayoutElement): boolean => box(a)[X]! <= box(b)[X]! + NEAR && box(a)[Y]! <= box(b)[Y]! + NEAR && right(a) >= right(b) - NEAR && bottom(a) >= bottom(b) - NEAR;
 /** The gap a file's pair of Redraw and COLLECT keeps: across where they stand side by side, down where one stands over the other. */
 function pairGap(file: LayoutFile | null): number | null {
   const pair = (file?.elements ?? []).filter((el) => el.text_key === KEY_COLLECT || el.text_key === KEY_REDRAW);
@@ -105,15 +108,19 @@ describe('THE SEALS UNDER THE BANNER: a named gap of air under the banner\'s foo
           const elements = structuredClone(c.file.elements);
           const rows = rewardRows(elements);
           bind(elements, { screen: SCREEN, state: structuredClone(state), ui: freshRunUi(), file: c.file, sibling: fileOf });
-          const banner = elements.find((el) => el.hidden !== true && find([el], (d) => d.text_key === KEY_TITLE) !== null);
-          expect([c.name, banner !== undefined]).toEqual([c.name, true]);
           const tops = rows.filter((row) => row.hidden !== true).map((row) => elements.find((top) => find([top], (d) => d === row) !== null)!);
+          // The banner: the title's word and the plate it stands on (what holds the word's box and holds no card).
+          const word = elements.find((el) => el.hidden !== true && find([el], (d) => d.text_key === KEY_TITLE) !== null);
+          expect([c.name, word !== undefined]).toEqual([c.name, true]);
+          const banner = elements.filter((el) => el.hidden !== true && el.box !== undefined && holds(el, word!) && !tops.some((top) => holds(el, top)));
+          expect([c.name, banner.length > FIRST]).toEqual([c.name, true]);
+          const foot = Math.max(...banner.map(bottom));
           let least = Infinity;
           for (const top of tops) {
             const out = Math.max(0, ...(top.children ?? []).filter((k) => k.hidden !== true && k.box !== undefined).map((k) => -box(k)[Y]!));
             if (out <= NEAR) { bare++; continue; }
             seals++;
-            const room = box(top)[Y]! - out - bottom(banner!);
+            const room = box(top)[Y]! - out - foot;
             least = Math.min(least, room);
             if (room < gap! - NEAR) faults.push(`${c.name}, a chest of ${n}: the seal of ${top.name} stands ${room} under the banner's foot, the gap is ${gap!}`);
           }
