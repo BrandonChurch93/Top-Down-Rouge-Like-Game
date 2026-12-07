@@ -28,7 +28,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { settings } from '../../../src/data/index';
 import type { DataId, Enemy, Vec } from '../../../src/sim/contract/index';
-import { ROOT, run, still, weaponFixture } from './helper';
+import { forward, ROOT, run, still, weaponFixture } from './helper';
 import type { Form, WeaponFixture } from './helper';
 
 /** A weapon and the form it is carried in. */
@@ -42,6 +42,16 @@ export const ROWS: HitsRow[] = [
   ['storm_falcons', 'base'],
   ['storm_falcons', 'evolved'],
   ['the_wild_hunt', 'fusion'],
+  ['greatsword', 'base'],
+  ['greatsword', 'evolved'],
+  ['frost_horn', 'base'],
+  ['frost_horn', 'evolved'],
+  ['pyre_nova', 'base'],
+  ['pyre_nova', 'evolved'],
+  ['saints_ray', 'base'],
+  ['saints_ray', 'evolved'],
+  ['cathedral_of_dawn', 'fusion'],
+  ['frostfire_maelstrom', 'fusion'],
 ];
 
 /** The time limit of a test that makes a ride, in ms: a rule of the tests (no number of the game), kept wide for a loaded machine. */
@@ -68,10 +78,27 @@ export function crowd(fx: WeaponFixture): Enemy[] {
   return bodies;
 }
 
+/**
+ * THE ROWS WHOSE SHAPE AHEAD IS NARROW (the builder's, Dec 6, 2026): a cone on the way forward narrower than
+ * the eighth of a turn between two ways of the crowd finds ONE body of it (the Frost Horn: w_horn_angle_deg,
+ * w_horn_length_L), and the hold asks for hits on more than one. For these rows two more bodies stand ahead,
+ * AFTER the crowd in its order (so the ride of no other row moves): a quarter of the reach along the way
+ * forward and half of that to each side of it. No number of the game is typed: the reach is the data's.
+ */
+const FLANKED: DataId[] = ['frost_horn'];
+
+/** The two bodies of a narrow row, in their order: to the one side of the way forward, then to the other. */
+function flank(fx: WeaponFixture): Enemy[] {
+  const way = forward(fx);
+  const ahead = half(half(setting('aim_reach_strongest_L')));
+  const aside = half(ahead);
+  return [1, -1].map((side) => still(fx, way.x * ahead - side * way.y * aside, way.y * ahead + side * way.x * aside));
+}
+
 /** The bed of the ride and its crowd, before the first tick: for a test that reads more of the same ride than its hits. */
 export function rideBed(id: DataId, form: Form): { fx: WeaponFixture; bodies: Enemy[]; span: number } {
   const fx = weaponFixture(id, setting('rank_cap'), form);
-  const bodies = crowd(fx);
+  const bodies = FLANKED.includes(id) ? [...crowd(fx), ...flank(fx)] : crowd(fx);
   return { fx, bodies, span: fx.ctx.ticks(setting('run_checkpoint_s')) };
 }
 
