@@ -85,7 +85,7 @@ bedSuite({
     // Addendum 048 aims it at the knight through the warning and brings it to the locked centre by the
     // glide's length a tick (its rule 2: "until the lock, and through the glide after it, the faint ring may
     // stand off the picture's middle by its slide"), so the ring whole in the picture is the plan's line 176
-    // from the camera's rest alone (./ring.ts, RingRest and REST_DUE), on the locked wall.
+    // from the camera's rest alone (./ring.ts, RingRest and dueTicks), on the locked wall.
     // The clause that stood beside it is turned into this one and the two of ./ring-aim.ts. It was the lead's
     // bound of Dec 3, 2026, 2:28 AM MT under rule 6 of addendum 007: "the locked wall is cut only while the
     // drawn ring stands off it, and by no more than the gap left on that tick". With the camera aimed at the

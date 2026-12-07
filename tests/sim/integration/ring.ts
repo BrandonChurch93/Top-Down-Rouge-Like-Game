@@ -132,8 +132,23 @@ export interface RingComing {
   /** Rule 1: the watched ticks of a warning, walled or not, in which the knight's place lay outside the HUD-clear rectangle, and the first. */
   knightOutTicks: number;
   firstKnightOut: string;
+  /**
+   * Rule 2 ("until the lock, and through the glide after it, the faint ring may stand off the picture's
+   * middle by its slide"; the lead's ruling of Dec 7, 2026, 2:42 AM MT: "the drawn ring stands off it by no
+   * more than its slide"): of warnTicks, those in which the fight carried a shown spot; the farthest the
+   * drawn ring's centre stood from the knight in them; the ticks in which that was more than one whole slide
+   * (slideMost) and the rounding, and the first.
+   */
+  drawnTicks: number;
+  drawnOffMost: number;
+  drawnFarTicks: number;
+  firstDrawnFar: string;
   /** Rule 3: the watched ticks from the lock's own to the rest (RingRest), the aim's way. */
   wayTicks: number;
+  /** Rule 3: the locks seen with a gap to spend, the largest gap on a lock's own tick between the knight and the locked centre, and the most ticks one took (RingWatch.due). */
+  gapLocks: number;
+  aimGapAtLock: number;
+  dueMost: number;
   /** Rule 3: the most the view's middle came nearer the locked centre, side to side, in one watched tick after the lock. */
   aimStepMost: number;
   /** Rule 3: the watched ticks after the lock in which it came nearer by more than the glide's length (glideLength) and the rounding, and the first. */
@@ -146,10 +161,12 @@ export interface RingComing {
 
 /**
  * The camera at rest: the stand of the HUD-clear rectangle on the locked ring, the wall's own, in the watched
- * ticks more than REST_DUE after the lock's own. These are the ticks the plan's "the camera locks onto the
- * ring centre" (game-plan/BALANCE-feel.md l.176) and the rules 1 to 3 of addendum 019 are held in, since
- * addendum 048 (its rule 2: "until the lock, and through the glide after it, the faint ring may stand off
- * the picture's middle by its slide"). The measures are those of the facts above, on the wall.
+ * ticks from the one by which the aim's gap is spent (RingWatch.due; the lead's ruling of Dec 7, 2026, 2:42
+ * AM MT: "from the lock the old clauses hold from the step the gap is spent"). These are the ticks the
+ * plan's "the camera locks onto the ring centre" (game-plan/BALANCE-feel.md l.176) and the rules 1 to 3 of
+ * addendum 019 are held in, since addendum 048 (its rule 2: "until the lock, and through the glide after it,
+ * the faint ring may stand off the picture's middle by its slide"). The measures are those of the facts
+ * above, on the wall.
  */
 export interface RingRest {
   ticks: number;
@@ -173,7 +190,8 @@ export interface RingRest {
 export function newRingComing(): RingComing {
   return {
     warnTicks: 0, walledTicks: 0, knightOffTicks: 0, knightOffMost: 0, firstKnightOff: '', knightOutTicks: 0, firstKnightOut: '',
-    wayTicks: 0, aimStepMost: 0, aimFastTicks: 0, firstAimFast: '', aimGrewTicks: 0, firstAimGrew: '',
+    drawnTicks: 0, drawnOffMost: 0, drawnFarTicks: 0, firstDrawnFar: '',
+    wayTicks: 0, gapLocks: 0, aimGapAtLock: 0, dueMost: 0, aimStepMost: 0, aimFastTicks: 0, firstAimFast: '', aimGrewTicks: 0, firstAimGrew: '',
   };
 }
 
@@ -216,12 +234,14 @@ export interface RingWatch {
   room: number;
   /** The world ticks since the lock's own tick, nothing on it; NO_LOCK before a lock. */
   since: number;
+  /** The ticks after the lock's own by which the aim's gap is spent (dueTicks of the gap on the lock's own tick); nothing before a lock. */
+  due: number;
   /** How far the view's middle stood off the locked centre, side to side, on the last tick; NO_GAP before a lock's first tick. */
   side: number;
 }
 
 export function newRingWatch(room = 0): RingWatch {
-  return { fight: null, seen: 0, locked: false, glideRun: 0, gap: NO_GAP, waiting: [], counted: [], room, since: NO_LOCK, side: NO_GAP };
+  return { fight: null, seen: 0, locked: false, glideRun: 0, gap: NO_GAP, waiting: [], counted: [], room, since: NO_LOCK, due: 0, side: NO_GAP };
 }
 
 const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
@@ -238,16 +258,29 @@ export function glideLength(r: number): number {
 }
 
 /**
- * The ticks after a lock's own by which the aim rests on the locked centre.
- * PICK (kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md l.21, rule 3, names the glide's
- * length a tick and no tick by which the aim rests): the ticks one whole slide takes at the glide's length.
- * A slide is at most the ring's radius less `boss_arena_slide_keep_inside_L` (the knight is kept that far
- * inside the wall, ENEMIES-bosses.md l.78), so its ticks are `boss_arena_slide_keep_inside_L` over
- * `knight_ride_speed_L_s`, whatever the radius. The camera runs before the boss in a tick, so the lock's own
- * tick still shows the warning's aim and the way begins a tick after it; the rest is counted from the tick
- * after the due one, which leaves a tick for the last step's rounding. To undo: another count here, one line.
+ * One whole slide of a ring of the radius `r`: the radius less `boss_arena_slide_keep_inside_L`, the knight
+ * being kept that far inside the wall (game-plan/ENEMIES-bosses.md l.78: "it slides the shortest way to the
+ * nearest legal spot that keeps the knight at least 2 L inside its wall"). The farthest a ring's centre, the
+ * would-be one or the drawn one on its way to it from the knight, stands from the knight on a map with no wall.
  */
-export const REST_DUE = ticksOf(settingNumber('boss_arena_slide_keep_inside_L') / settingNumber('knight_ride_speed_L_s'));
+export function slideMost(r: number): number {
+  return Math.max(0, r - settingNumber('boss_arena_slide_keep_inside_L'));
+}
+
+/**
+ * The ticks after a lock's own by which the aim's gap is spent, the bed's own sum: the aim stands on the
+ * knight on the lock's own tick (addendum 048, rule 1; the camera runs before the boss in a tick, so that
+ * tick still shows the warning's aim) and goes the glide's length a tick from the tick after, so a gap of
+ * `gap` L is spent in its whole glides and one tick more for what is left of it; none where there is no gap.
+ * PICK (kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md l.21, rule 3, names the glide's
+ * length a tick and no tick by which the aim rests): a gap that is a whole number of glides to the last bit
+ * is given one tick more than its glides, so that the rounding of the last step never falls inside the rest.
+ * On a walled map the aim is the knight held inside the walls, which lies no farther from a centre inside
+ * them than the knight does: the sum from his own place is then the same or later. To undo: another count here.
+ */
+export function dueTicks(gap: number, r: number, rounding: number): number {
+  return gap <= rounding ? 0 : Math.floor(gap / glideLength(r)) + 1;
+}
 /** The band beyond the ring's radius that the outer ring holds (BALANCE-feel.md l.132), the data's view of it. */
 export const RING_BAND_L = proseNumber('boss_arena_band_L');
 
@@ -436,7 +469,7 @@ function watchAim(facts: RingFacts, watch: RingWatch, state: State, fightId: num
       if (coming.firstAimGrew === '') coming.firstAimGrew = `${at}: the view's middle stands ${watch.side} L off the locked centre side to side, ${sideBefore} L the tick before`;
     }
   }
-  if (watch.since <= REST_DUE) {
+  if (watch.since < watch.due) {
     coming.wayTicks += 1;
     return;
   }

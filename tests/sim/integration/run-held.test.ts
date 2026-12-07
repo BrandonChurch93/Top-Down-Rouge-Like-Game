@@ -11,7 +11,7 @@
 // lead's order of Dec 7, 2026, 2:23 AM MT: "the watch of the rules of addendum 019 begins where the aim
 // rests on the locked centre, not in the warning"): through the warning the camera is aimed at the knight
 // and from the lock it goes to the locked centre by the glide's length a tick (its rules 1 and 3), so the
-// stand on the ring is a rule from the rest alone (./ring.ts, RingRest and REST_DUE), on the locked wall.
+// stand on the ring is a rule from the rest alone (./ring.ts, RingRest and dueTicks), on the locked wall.
 // The zoom is no part of the aim and is held from the ease's end as before. The way itself is held by the
 // two clauses of ./ring-aim.ts.
 // PICK: "a held window" is read as the showcase's wide window under the bar with a row of words, the window
