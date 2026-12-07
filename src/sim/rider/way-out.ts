@@ -40,17 +40,32 @@
 //    shape IS is read with the hole filled (wholeOf): a circle about it, its thickest, its centre.
 import { clipCentre, clipCuts, clipWalls, firstHit, placeFree, pushOut, seenSpent, solidCircle, solidGap, solidsOf, stepSeconds, wholeOf } from '../contract/index';
 import { WAY_OUT_OUTCOMES } from '../contract/index';
-import type { Bounds, Ctx, Hazard, HazardShape, LaidShape as Laid, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
+import type { Bounds, Ctx, Hazard, HazardShape, LaidShape, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
 import { settingNumber } from '../../data/index';
 import { cos, hypot, sin } from '../../core/math';
 import { holeRide, shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from './geometry';
 import { bodiesShare, passed, standOf } from './stand';
 import { hurts } from './words';
 
-// The four words of the way out are the contract's (Contract 3A5, src/sim/contract/modules.ts: LaidShape,
-// WayOut, WayOutOutcome, WAY_OUT_OUTCOMES); a damage shape as a hand lays it is `Laid` here.
+// The words of the way out are the contract's (Contract 3A5, src/sim/contract/modules.ts: LaidShape, WayOut,
+// WayOutOutcome, WAY_OUT_OUTCOMES).
 export { WAY_OUT_OUTCOMES };
-export type { Laid, WayOut, WayOutOutcome };
+export type { WayOut, WayOutOutcome };
+
+/**
+ * A damage shape as a hand lays it, and the one type of every list the probe keeps (the shapes that hurt,
+ * the slow patches, the solids to be): the contract's LaidShape with its shape as wide as a hazard's may come
+ * to be, the contract's HazardShape (the lead's row of Dec 6, 2026, 5:29 PM MT, the named limit of O1300:
+ * "your way out types its list by HazardShape ... BEFORE the first holed hazard rides"). So a holed shape is
+ * handed here with no cast and its hole is TESTED (this file's head), and the day `Hazard.shape` is a
+ * HazardShape the gathering compiles as it stands. Every LaidShape is one, so the rider's module as the
+ * contract types it takes what it took. The ticks are the contract's own, word for word.
+ * (The contract's LaidShape itself still names an AnyShape: a hand that asks through `ctx.modules.rider`
+ * hands a holed shape only when its owner widens that word; tests/sim/rider/holed-list.test.ts.)
+ */
+export interface Laid extends Omit<LaidShape, 'shape'> {
+  shape: HazardShape;
+}
 
 let stepS: number | null = null;
 let bearings: readonly Vec[] | null = null;
