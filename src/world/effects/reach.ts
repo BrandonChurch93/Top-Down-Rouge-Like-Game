@@ -76,7 +76,27 @@ export const REACH = {
    * Dec 6, 2026, 2:40 PM MT: 378 and 335 px of the band lay outside the rules' lane at the two corners of its far end; 0 since).
    */
   bandSoft: 0.5,
+  /**
+   * THE RIM of a round about him (the Pyre Nova, the Pyre of Kings, the Maelstrom): THE LEAD'S RULING of Dec 6, 2026, 6:38 PM MT on the sheet of the
+   * round three ways (assets-src/fx-tell/proof/, the round as it is, half, the rim): "RULED, a working value until Brandon has seen it move: YOUR PICK,
+   * RIM, for a round about him ...; the small round of the dive stays whole. AS IT IS is dropped for a round about him ...; HALF is the fallback."
+   * Each layer of the round is a ring of its own outer radius; its inner share goes evenly from `rimFrom` (the first layer) to `rimTo` (the last), so
+   * the middle is clear, the fill rises evenly and stands whole from `rimTo` of the radius out to the soft rim. PICKS, both, of the sheet's trial
+   * (no plan line gives a tell a look); MEASURED on that sheet's stills: nothing laid inside 0.40 of the radius.
+   */
+  rimFrom: 0.45,
+  rimTo: 0.8,
 } as const;
+
+/**
+ * The rounds about him, by the weapon's or the fusion's id of the data: the looks whose tell's round is laid as the rim (the lead's ruling above: "a
+ * round about him (Pyre Nova, Pyre of Kings, the Maelstroms)"; the Pyre of Kings is the Pyre Nova's evolved form, one look). A dive's round at a foe
+ * (the Falcons, the Eagles, the Wild Hunt) is not among them and stays whole. Read by the line that names a tell's painter, when one is switched on.
+ */
+export const ROUND_ABOUT_HIM: readonly string[] = ['pyre_nova', 'frostfire_maelstrom'];
+
+/** How a tell's round is laid: `whole`, the fill all the way round (a dive's small round); `rim`, the middle clear (a round about him). */
+export type TellRound = 'whole' | 'rim';
 
 /** One layer's strength, for `n` layers of one strength to stand at `whole` where they all lie over each other. */
 function each(whole: number, n: number): number {
@@ -133,24 +153,46 @@ function layersOf(whole: number, most: number): number {
 export function greatswordReach(left: (item: WorldItem, sink: WorldSink) => number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(item.arc > 0)) return;
-    const whole = REACH.alpha * left(item, sink);
-    if (!(whole > 0)) return;
-    const n = layersOf(whole, REACH.layers);
-    const a = each(whole, n);
-    const round = item.arc >= Math.PI;
-    const soft = round ? 0 : Math.min(REACH.softRad, item.arc / 2);
-    const half = round ? Math.PI : item.arc - soft;
-    const dealt = DEALT[n]!;
-    const near = DEALT_NEAR[n]!;
-    const ax = Math.cos(item.angle), ay = Math.sin(item.angle);
-    for (let i = 0; i < n; i++) {
-      const turn = n > 1 ? soft * ((2 * i) / (n - 1) - 1) : 0;
-      // the point set forward by `d` along the middle line; the radius shorter by the same, so the layer's rim on the middle line lies where it lay
-      const d = n > 1 && !round ? (item.size * REACH.softNear * near[i]!) / (2 * Math.ceil(n / 2) - 1) : 0;
-      const r = (n > 1 ? item.size * (1 - (REACH.softR * dealt[i]!) / (n - 1)) : item.size) - d;
-      sink.add('sector', item.x + ax * d, item.y + ay * d, r, r, item.angle + turn, REACH.colour, a, half, 0);
-    }
+    layWedge(item, item.arc, sink, REACH.alpha * left(item, sink));
   };
+}
+
+/** The wedge of `item` (its point, its radius, its way) of the half angle `arc`, filled to the strength `whole`: the layers of greatswordReach. */
+function layWedge(item: WorldItem, arc: number, sink: WorldSink, whole: number): void {
+  if (!(whole > 0)) return;
+  const n = layersOf(whole, REACH.layers);
+  const a = each(whole, n);
+  const round = arc >= Math.PI;
+  const soft = round ? 0 : Math.min(REACH.softRad, arc / 2);
+  const half = round ? Math.PI : arc - soft;
+  const dealt = DEALT[n]!;
+  const near = DEALT_NEAR[n]!;
+  const ax = Math.cos(item.angle), ay = Math.sin(item.angle);
+  for (let i = 0; i < n; i++) {
+    const turn = n > 1 ? soft * ((2 * i) / (n - 1) - 1) : 0;
+    // the point set forward by `d` along the middle line; the radius shorter by the same, so the layer's rim on the middle line lies where it lay
+    const d = n > 1 && !round ? (item.size * REACH.softNear * near[i]!) / (2 * Math.ceil(n / 2) - 1) : 0;
+    const r = (n > 1 ? item.size * (1 - (REACH.softR * dealt[i]!) / (n - 1)) : item.size) - d;
+    sink.add('sector', item.x + ax * d, item.y + ay * d, r, r, item.angle + turn, REACH.colour, a, half, 0);
+  }
+}
+
+/**
+ * The round of `item` (its middle, its radius) laid as THE RIM to the strength `whole`: the layers of the whole round (layWedge all the way round:
+ * as many, of the same radii in the same order, of the same strength each), each a ring whose inner share of its own radius goes evenly from
+ * REACH.rimFrom to REACH.rimTo. Every layer lies inside the rules' round; where they all lie (from rimTo of the radius to the soft rim) the fill
+ * stands at `whole`; no two begin at one radius, so no ruled line shows inside.
+ */
+function layRim(item: WorldItem, sink: WorldSink, whole: number): void {
+  if (!(whole > 0)) return;
+  const n = layersOf(whole, REACH.layers);
+  const a = each(whole, n);
+  const dealt = DEALT[n]!;
+  for (let i = 0; i < n; i++) {
+    const r = n > 1 ? item.size * (1 - (REACH.softR * dealt[i]!) / (n - 1)) : item.size;
+    const inner = n > 1 ? REACH.rimFrom + ((REACH.rimTo - REACH.rimFrom) * i) / (n - 1) : REACH.rimTo;
+    sink.add('annulus', item.x, item.y, r, r, 0, REACH.colour, a, inner);
+  }
 }
 
 /**
@@ -181,21 +223,66 @@ export function lanceBand(ready: () => boolean): WorldPainter {
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const lane = Math.hypot(dx, dy);
     if (!(lane > 0) || !(item.size > 0) || !ready()) return;
-    const whole = REACH.alpha * REACH.band * keptLeft(item, sink);
-    if (!(whole > 0)) return;
-    const out = lanceOutL(item);
-    if (!(out > 0)) return;
-    const n = layersOf(whole, REACH.bandLayers);
-    const a = each(whole, n);
-    const ux = dx / lane, uy = dy / lane;
-    const rot = Math.atan2(dy, dx);
-    for (let i = 0; i < n; i++) {
-      const less = n > 1 ? (REACH.bandSoft * i) / (n - 1) : 0;
-      // no paint outside the rules' lane: the lane ends round, so a layer's far corners stand on the round end or before it
-      const wide = 1 - less;
-      const long = Math.min(out - item.size * less, lane + item.size * Math.sqrt(Math.max(0, 1 - wide * wide)));
-      if (!(long > 0)) continue;
-      sink.add('box', item.x + (ux * long) / 2, item.y + (uy * long) / 2, long, item.size * 2 * (1 - less), rot, REACH.colour, a);
-    }
+    layBand(item, sink, REACH.alpha * REACH.band * keptLeft(item, sink), lanceOutL(item));
+  };
+}
+
+/** The lane of `item` (its two ends, its half width) as a pale band of the strength `whole`, from its near end as far as `out` along it: the layers of lanceBand. */
+function layBand(item: WorldItem, sink: WorldSink, whole: number, out: number): void {
+  const dx = item.x2 - item.x, dy = item.y2 - item.y;
+  const lane = Math.hypot(dx, dy);
+  if (!(lane > 0) || !(item.size > 0) || !(whole > 0) || !(out > 0)) return;
+  const n = layersOf(whole, REACH.bandLayers);
+  const a = each(whole, n);
+  const ux = dx / lane, uy = dy / lane;
+  const rot = Math.atan2(dy, dx);
+  for (let i = 0; i < n; i++) {
+    const less = n > 1 ? (REACH.bandSoft * i) / (n - 1) : 0;
+    // no paint outside the rules' lane: the lane ends round, so a layer's far corners stand on the round end or before it
+    const wide = 1 - less;
+    const long = Math.min(out - item.size * less, lane + item.size * Math.sqrt(Math.max(0, 1 - wide * wide)));
+    if (!(long > 0)) continue;
+    sink.add('box', item.x + (ux * long) / 2, item.y + (uy * long) / 2, long, item.size * 2 * (1 - less), rot, REACH.colour, a);
+  }
+}
+
+/**
+ * A beam of the rules, a BOX (the scene's item of it: `x`, `y` its middle, `x2`, `y2` its far end, `size` its half width, `angle` its way): the band's own
+ * layers about the box's middle, each narrower by its share of the band's softening and shorter at BOTH ends by the same length, so all four sides are soft
+ * alike, no two layers end on one line and nothing lies outside the box.
+ */
+function layBeam(item: WorldItem, sink: WorldSink, whole: number): void {
+  const long = 2 * Math.hypot(item.x2 - item.x, item.y2 - item.y);
+  const wide = item.size * 2;
+  if (!(long > 0) || !(wide > 0) || !(whole > 0)) return;
+  const n = layersOf(whole, REACH.bandLayers);
+  const a = each(whole, n);
+  for (let i = 0; i < n; i++) {
+    const less = n > 1 ? (wide * REACH.bandSoft * i) / (n - 1) : 0;
+    if (!(long - less > 0)) continue;
+    sink.add('box', item.x, item.y, long - less, wide - less, item.angle, REACH.colour, a);
+  }
+}
+
+/**
+ * THE TELL BEFORE THE HIT (the lead's row of Dec 6, 2026, 5:41 PM MT: "Their look is yours, the reach fill as
+ * ruled for the Greatsword (fill 0.5, no line) as the start"): the shape the rules list for a tell, filled
+ * with the reach's own picks, whole for as long as the tell is listed. A wedge (`sector`) as the Greatsword's
+ * fill; a round (`circle`) as that fill all the way round, its rim alone softened; a lane (`capsule`) as the
+ * Lance's band along the whole lane, to its round end. Any other shape: nothing (my PICK until the weapons
+ * builder says what he lists). It reads no setting of the player and no tick: it says where the blow will
+ * land. `round`: how a round is laid, said by the line that names the painter: `whole` (and where none is
+ * said), the fill all the way round, a dive's small round at a foe; `rim`, a round about him (ROUND_ABOUT_HIM),
+ * its middle clear (REACH.rimFrom, REACH.rimTo; the lead's ruling of Dec 6, 2026, 6:38 PM MT). The word moves
+ * nothing of a wedge, a lane or a beam. NAMED ON NO LINE OF THE REGISTER: it is switched on only after the
+ * weapons builder's sha is named and the lead has looked at the sheet.
+ */
+export function tellFill(round: TellRound = 'whole'): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0)) return;
+    if (item.shape === 'sector') { if (item.arc > 0) layWedge(item, item.arc, sink, REACH.alpha); }
+    else if (item.shape === 'circle') { if (round === 'rim') layRim(item, sink, REACH.alpha); else layWedge(item, Math.PI, sink, REACH.alpha); }
+    else if (item.shape === 'capsule') layBand(item, sink, REACH.alpha * REACH.band, Math.hypot(item.x2 - item.x, item.y2 - item.y) + item.size);
+    else if (item.shape === 'box') layBeam(item, sink, REACH.alpha * REACH.band);
   };
 }

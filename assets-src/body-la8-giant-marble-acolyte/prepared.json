@@ -1,0 +1,1056 @@
+{
+ "state": "BUILT: 16 takes made, 33 keys cut of 33 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la8_giant_marble_acolyte",
+ "name": "Giant Marble Acolyte",
+ "land": 8,
+ "landName": "Dawnreach Terrace",
+ "giantOf": "Swarmer",
+ "card": {
+  "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+  "from": 209,
+  "to": 221,
+  "head": {
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 209,
+   "quote": "## Giant Marble Acolyte (giant of the Swarmer)"
+  }
+ },
+ "parent": {
+  "key": "EN38-3",
+  "name": "Giant Marble Acolyte",
+  "where": "only",
+  "sheet": "references/drafts/round-5/clean/Rouge lite Game - Round 5 EN38-3 - Clean - 1024x1536.webp",
+  "blob": "94f90ef4b7522d426d5c87e0f29e49f4e923af66",
+  "seed": [
+   523,
+   719
+  ],
+  "box": [
+   180,
+   11,
+   867,
+   1428
+  ],
+  "paintPx": 606482,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN38-3-marble-acolyte-cut.png",
+   "w": 687,
+   "h": 1417,
+   "bytes": 1364105,
+   "sha256": "883428c1ec0b9cc12fd908b5bac6640082dde540d78c9cff643d3d54a785e228"
+  },
+  "crop": {
+   "file": "passed-in/EN38-3-marble-acolyte-crop.png",
+   "w": 735,
+   "h": 1465,
+   "bytes": 1197997,
+   "sha256": "68cd05649371a6561c678a624996e512892e409f054006457b59c32849328aa6"
+  },
+  "working": {
+   "style": "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+   "styleBlob": "b9d5c63e6f706eab3ac0eb7da9473aa999f1e016",
+   "styleIs": "the elites and giants of its first land",
+   "round": "Round 5",
+   "rule": {
+    "file": "kit/06-ASSETS.md",
+    "line": 309,
+    "quote": "Working: every picture of Rounds 5, 6 and 7"
+   },
+   "use": {
+    "file": "kit/06-ASSETS.md",
+    "line": 313,
+    "quote": "A working picture is what a part is built from"
+   }
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-marble-acolyte-crop.png",
+  "of": "original/t2_look.png",
+  "ofSha256": "12013a33de973828b0babad7d0110896d2e0cd25171a4a68bf1731501e134db7",
+  "box": [
+   355,
+   39,
+   934,
+   1191
+  ],
+  "w": 627,
+  "h": 1200,
+  "bytes": 880402,
+  "sha256": "fb2744985e7c858956549f9337819b29ef90d390e6d58faa545da09ce78cf414",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Walk",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 212,
+   "quote": "Walks at the rider"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 215,
+   "quote": "Opening pose: it kneels with the sword's point on the floor and both hands on the pommel, hood bowed. Held and breathing"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 618,
+   "quote": "leans on its cleaver, snout down, sides heaving, shield dragging"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+  "line": 212,
+  "quote": "Painted apart: the sword arm; the hood (tilts and eases); the robe hem"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+  "line": 211,
+  "quote": "Picture: to be drawn"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "hook-tell",
+   "keys": [
+    "hook-tell-1",
+    "hook-tell-2",
+    "hook-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 218,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "hook-strike",
+   "keys": [
+    "hook-strike-1",
+    "hook-strike-2",
+    "hook-strike-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 218,
+    "quote": "Strike 3"
+   }
+  },
+  {
+   "clip": "hook-recovery",
+   "keys": [
+    "hook-recovery-1",
+    "hook-recovery-2",
+    "hook-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 218,
+    "quote": "Recovery 3"
+   }
+  },
+  {
+   "clip": "cry-tell",
+   "keys": [
+    "cry-tell-1",
+    "cry-tell-2",
+    "cry-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 219,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "cry-strike",
+   "keys": [
+    "cry-strike-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 219,
+    "quote": "Strike 1"
+   }
+  },
+  {
+   "clip": "cry-recovery",
+   "keys": [
+    "cry-recovery-1",
+    "cry-recovery-2",
+    "cry-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 219,
+    "quote": "Recovery 3"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN38-3-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Marble Acolyte's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the walk, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 212,
+     "quote": "a slow processional walker, sword always upright. Walks at the rider"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "three keys of the walk (near step, passing, far step); the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624). The tilt of the hood and the sway of the hem between them are small motion by code: the parts the card names as painted apart are not prepared as layers. The file it enters in under the land's rule reuses these keys and the entry's (the card, l.220).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 213,
+     "quote": "Entry: 1, it steps through the ring of light; 2, it raises the sword to its face in a salute; 3, it lowers the sword to its chest"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 4,
+   "keys": [
+    "rest-1",
+    "rest-2",
+    "rest-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 214,
+     "quote": "Rest: 1, sword upright; 2, head bowed; 3, head raised to the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the sway of the hem and the glint of the gold between them are small motion by code.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 215,
+     "quote": "Opening pose: it kneels with the sword's point on the floor and both hands on the pommel, hood bowed. Held and breathing"
+    }
+   ],
+   "pick": "two keys of the card's one held pose: the breath in and the breath out (\"Held and breathing\"). The floor is not painted.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 4,
+   "keys": [
+    "flinch-1",
+    "flinch-2",
+    "flinch-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 216,
+     "quote": "Flinch: 1, the hood snaps back; 2, a step back; 3, the sword upright again"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_hooktell",
+   "piece": "hook-tell",
+   "figures": 4,
+   "keys": [
+    "hook-tell-1",
+    "hook-tell-2",
+    "hook-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Hook",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 218,
+     "quote": "Tell 3: the sword drawn from upright down to the hip; the free hand raised in blessing; weight on the back foot (held)"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_hookstrike",
+   "piece": "hook-strike",
+   "figures": 4,
+   "keys": [
+    "hook-strike-1",
+    "hook-strike-2",
+    "hook-strike-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Hook",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 218,
+     "quote": "Strike 3 (the behaviours file's 3/3/3 set): the sword snapped out from the hip; the hooking cut through the fan as the damage starts; the sword drawn through past the far edge"
+    }
+   ],
+   "pick": "three keys, the card's three poses (\"the behaviours file's 3/3/3 set\"); the fan is the mark's and the swing trail the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_hookrecovery",
+   "piece": "hook-recovery",
+   "figures": 4,
+   "keys": [
+    "hook-recovery-1",
+    "hook-recovery-2",
+    "hook-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Hook",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 218,
+     "quote": "Recovery 3: sword low; a step forward; sword upright at the chest"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_crytell",
+   "piece": "cry-tell",
+   "figures": 4,
+   "keys": [
+    "cry-tell-1",
+    "cry-tell-2",
+    "cry-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of Warcry Rally",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 219,
+     "quote": "Tell 3: it raises the sword overhead; strikes the flat on its hood; holds it high, singing (held)"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_crystrike",
+   "piece": "cry-strike",
+   "figures": 2,
+   "keys": [
+    "cry-strike-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of Warcry Rally",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 219,
+     "quote": "Strike 1: a deep chanted note as the band starts"
+    }
+   ],
+   "pick": "one key, the card's one pose; the ring and the six entry marks are the marks'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cryrecovery",
+   "piece": "cry-recovery",
+   "figures": 4,
+   "keys": [
+    "cry-recovery-1",
+    "cry-recovery-2",
+    "cry-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of Warcry Rally",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 219,
+     "quote": "Recovery 3: lowers the sword; bows; walks on"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 217,
+     "quote": "Death: 1, the sword drops; 2, it kneels; 3, it cracks down the middle; 4, slate dust and gold flakes, fading"
+    }
+   ],
+   "pick": "three keys of the card's four poses: the fourth is \"slate dust and gold flakes, fading\", the effects' dust and the code's fade over the third key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong. First: the peak of the hood touched the top edge of the picture. Paint the whole figure a little smaller, so that a clear empty margin stands above the peak of the hood, under both boots and on both sides. Second: the last try painted a visor inside the hood, a plate with one upright slit. There is no visor, no helmet and no plate. Inside the hood is the BLANK face of an unfinished statue: one smooth, rounded oval of plain dark slate with nothing on it at all, no slit, no eyes, no nose, no mouth and no gold (leave out the two narrow slits asked above); the hood's shadow lies across its brow."
+  },
+  {
+   "file": "t2_hooktell",
+   "piece": "hook-tell",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the sword. In figures 2, 3 and 4 the last try painted a long narrow blade with a row of notches along it, a different sword from image 1. In every figure the sword is exactly the short-sword of image 1 and of figure 1, the same size and the same shape: a SHORT, BROAD blade of plain bronze, no longer than the statue's forearm and hand together and as wide as its wrist, with two straight smooth edges, a short point and ONE small round bite out of one edge beside the guard; where the words above say notched they mean that one bite and no other. Never a longer blade, never a narrower one, never a saw edge and never a row of notches. Drawn back at the hip in figures 2, 3 and 4 it is that same short broad blade, seen whole, its point no farther from the hand than in figure 1."
+  },
+  {
+   "file": "t2_crytell",
+   "piece": "cry-tell",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: there is ONE short-sword in every figure and never two. In figure 3 the only sword is the one laid flat across the top of the hood in both hands; nothing is held at the chest and no second sword stands in front of the body."
+  }
+ ],
+ "built": {
+  "keys": 33,
+  "keyNames": [
+   "cry-recovery-1",
+   "cry-recovery-2",
+   "cry-recovery-3",
+   "cry-strike-1",
+   "cry-tell-1",
+   "cry-tell-2",
+   "cry-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "hook-recovery-1",
+   "hook-recovery-2",
+   "hook-recovery-3",
+   "hook-strike-1",
+   "hook-strike-2",
+   "hook-strike-3",
+   "hook-tell-1",
+   "hook-tell-2",
+   "hook-tell-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "rest-1",
+   "rest-2",
+   "rest-3"
+  ],
+  "sheets": [
+   "original/t1_cryrecovery.png",
+   "original/t1_crystrike.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_hookrecovery.png",
+   "original/t1_hookstrike.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_rest.png",
+   "original/t2_crytell.png",
+   "original/t2_hooktell.png"
+  ],
+  "clips": {
+   "move": 3,
+   "entry": 3,
+   "rest": 3,
+   "open": 2,
+   "flinch": 3,
+   "hook-strike": 3,
+   "hook-recovery": 3,
+   "cry-strike": 1,
+   "cry-recovery": 3,
+   "death": 3,
+   "cry-tell": 3,
+   "hook-tell": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-marble-acolyte-crop.png",
+   "measure": "height",
+   "px": 662,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "feet"
+ },
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:12 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN38-3-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1100693,
+   "sha256": "8958d238dbefc493f163fc93f7cbef5b77d80e00b6e7542f828c1c0d8cc4b4c5",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 6, 2026, 5:23 PM MT (it was kept as the first look and stands so on the sheet of 5:15 PM MT, beside the plan's painting EN38-3): the peak of its hood touches the top edge of the canvas (MEASURED: 9 px of paint on the top row) and the face inside the hood is a plate with one upright slit, like a visor, not the card's blank slate face. Take 2 is the look. As it was booked: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-3 of Round 5: the same hooded statue of dark slate in the navy stone robe with gilded bands and thin gold cracks. STATED, my eye: it stands on both boots, turned to the right in three-quarter view where EN38-3 is nearer full front; the notched bronze short-sword is upright at the chest in both hands and crosses neither leg; both boots show whole under a stiff hem; the face in the hood is a dark slate plate with one upright slit, like a helm's visor, not the smooth blank face with two slits asked. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; 9 solid pixels on the canvas's TOP edge (the hood's peak touches it), none on the other three."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 6, 2026, 5:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN38-3-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1068986,
+   "sha256": "12013a33de973828b0babad7d0110896d2e0cd25171a4a68bf1731501e134db7",
+   "kept": true,
+   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys, the second take the lead ruled on Dec 6, 2026, 5:21 PM MT (\"the hood clear of the canvas edge, the blank face of the card\"): the same hooded statue of dark slate in the navy stone robe banded with gilded bronze, the notched bronze short-sword upright at its chest in both hands. STATED, my eye: the face inside the hood is one smooth blank oval of dark slate with nothing on it; the hood's peak stands clear of the canvas; it is turned a little to the right, both boots whole under the hem; it is broader at the hem than take 1 and its robe spreads like a bell. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1518698,
+   "sha256": "0d5b6b28ec911e2efc2ac9117d69ce6b2566b81588f966425b6112078b1c2ebe",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1680182,
+   "sha256": "fbd82b4d7a720a46395c13f9d7a9d717bdff3227602fcd2eecd701e327a799b6",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2001,
+   "h": 786,
+   "bytes": 1698900,
+   "sha256": "a275f926653a5910249f8ab77b92fa7aff5c86f72d4b2a8c3b70d1a59d317073",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2001x786 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1434752,
+   "sha256": "104e0a8e4cdfffe40dd8b896249d8c6187e4665f889edf562a0ee716839d2a79",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2038,
+   "h": 771,
+   "bytes": 1793979,
+   "sha256": "f8d47f3810c5800d551fa000ff99ff125b5ecf1dfaabbfb3190443d834a5bb5a",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2038x771 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hooktell",
+   "piece": "hook-tell",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_hooktell",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1395793,
+   "sha256": "26aebb7801f0691a6938cb3de1c3c37d81c9c641813c13802b75ce1ecdbb93ed",
+   "kept": false,
+   "why": "NOT KEPT from Dec 6, 2026, 7:59 PM MT (it was kept and its three keys were cut at 6:28 PM MT): the lead's look of Dec 6, 2026, 6:51 PM MT, \"in the three keys of hook-tell the sword is long and notched, a different blade from the short plain one of every other key\". Take 2 is the sheet. As it was booked: the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookstrike",
+   "piece": "hook-strike",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_hookstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1628911,
+   "sha256": "1a5ca9e04ac8b29dbb8105e4eb826f138de3879a7c1f90ee7d968f72e731201d",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookrecovery",
+   "piece": "hook-recovery",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_hookrecovery",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1546279,
+   "sha256": "f96bae9911f557d6dd0b3d2e2ef8d481ce71b0a63a8a60197c3094cde327948f",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crystrike",
+   "piece": "cry-strike",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_crystrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1426435,
+   "sha256": "10b3774fd15fa957e23a4b9ea4316b1f7bdf87df336e4b8355d91f02936f6898",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cryrecovery",
+   "piece": "cry-recovery",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_cryrecovery",
+   "w": 2079,
+   "h": 756,
+   "bytes": 1736763,
+   "sha256": "f4b19f20bd03677d2b0ddb7c859b4418293189444ca49753151d459b9ef4e16e",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1448923,
+   "sha256": "a11a7ef248c4f7fe96a186eafa0c7d3282db89c55048aab19ac77ddd9c3e41fe",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crytell",
+   "piece": "cry-tell",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_crytell",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1587583,
+   "sha256": "a4d23d95eeac787619f0ee8bd141f633d8065c0f8eb8fe03c37f151fe31751ec",
+   "kept": false,
+   "why": "figure 3 holds two swords: one laid across the hood and a second upright at the chest; the body carries one short-sword MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_crytell",
+   "piece": "cry-tell",
+   "take": 2,
+   "at": "Dec 6, 2026, 6:26 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_crytell",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1547109,
+   "sha256": "3fb92a0790af454d3c740d48d1a125653dd9a39bfbc00c89aaed25d8cff61ca3",
+   "kept": true,
+   "why": "one sword in every figure; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_hooktell",
+   "piece": "hook-tell",
+   "take": 2,
+   "at": "Dec 6, 2026, 7:59 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_hooktell",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1492538,
+   "sha256": "99ea59863ca0a20b7aed563f41b7955e0eb4b2c1d512a3c5343dd06ad655293f",
+   "kept": true,
+   "why": "the sword of figures 2, 3 and 4 is the short broad plain blade of the kept look and of every other key (the lead's look of Dec 6, 2026, 6:51 PM MT: take 1 painted it long and notched); STATED, my eye: the one small bite of the look's blade is not painted on it in figures 2, 3 and 4; the four figures stand apart and whole MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "cry-recovery-1",
+  "cry-recovery-2",
+  "cry-recovery-3",
+  "cry-strike-1",
+  "cry-tell-1",
+  "cry-tell-2",
+  "cry-tell-3",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "flinch-3",
+  "hook-recovery-1",
+  "hook-recovery-2",
+  "hook-recovery-3",
+  "hook-strike-1",
+  "hook-strike-2",
+  "hook-strike-3",
+  "hook-tell-1",
+  "hook-tell-2",
+  "hook-tell-3",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "rest-1",
+  "rest-2",
+  "rest-3"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

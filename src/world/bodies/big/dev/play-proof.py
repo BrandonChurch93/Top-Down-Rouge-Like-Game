@@ -52,6 +52,9 @@ BODIES = [
     ('Giant Frost Draugr', 'body-la5-giant-frost-draugr', 'Draugr', GIANT),
     ('Giant Snow Stalker', 'body-la5-giant-snow-stalker', 'Stalker', GIANT),
     ('Giant Glacial Ram', 'body-la5-giant-glacial-ram', 'Glacial Ram', GIANT),
+    ('Giant Redcap Cutthroat', 'body-la7-giant-redcap-cutthroat', 'Redcap', GIANT),
+    ('Giant Gloam Hound', 'body-la7-giant-gloam-hound', 'Gloam Hound', GIANT),
+    ('Giant Blackthorn Knight', 'body-la7-giant-blackthorn-knight', 'Blackthorn Knight', GIANT),
 ]
 
 

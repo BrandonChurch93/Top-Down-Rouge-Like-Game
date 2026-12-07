@@ -11,8 +11,12 @@ import type { TriggerFacts } from '../../src/sound/index';
 import { EVENT_NAMES, madeFor, theRest } from './events';
 import { BED_SEEDS, ride, start } from './ride';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { nothingRiddenAtTheRead } from './read';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
+
+// The map's row O1556 (tests/sound/read.ts): no ride of this file is ridden where it is read.
+nothingRiddenAtTheRead();
 
 /**
  * The attacks the sound has a name for: the body and the attack of every line of an attack's beat (at any beat),

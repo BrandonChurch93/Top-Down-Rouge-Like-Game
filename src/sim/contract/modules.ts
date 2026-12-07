@@ -14,7 +14,7 @@ import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { AnyShape, Barrier, BarrierLowerHow, BarrierWhat, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, FieldGate, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec, WeaponShape } from './types';
+import type { Barrier, BarrierLowerHow, BarrierWhat, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, FieldGate, GroundChest, HazardShape, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec, WeaponShape } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -52,6 +52,12 @@ export interface RiderHit {
   from: number;
   /** True for a body's touch: it is also held by contact_damage_interval_s (ruling O13). */
   contact: boolean;
+  /**
+   * O199: the place the hit came from, on the state's ground, where its maker knows one: the body's place
+   * for a touch, hitPlace(shape, x, y) of hits.ts for a mark or a shot. The rider sends it on as the event
+   * riderHit's `pos`, a pair of its own, and reads it for nothing else. Absent = no place is named.
+   */
+  pos?: Vec;
 }
 
 export interface RiderHitResult {
@@ -198,7 +204,8 @@ export interface ShoveWay {
  * the same, so B's own type fits until he turns his import. To undo: nothing.
  */
 export interface LaidShape {
-  shape: AnyShape;
+  /** A shape with a hole among them (O1300, step two): a hazard's shape goes in as it is, and the way out reads the hole. */
+  shape: HazardShape;
   from: Tick;
   to: Tick;
 }

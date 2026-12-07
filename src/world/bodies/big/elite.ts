@@ -23,6 +23,7 @@ import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook, Line } from '../regular';
 import { SHADOW_FRAME, eliteLines, mixRgb, veteranBit } from '../regular';
 import { boxOf } from './painter';
+import { hitPulseRgb } from './plan';
 import { layShape } from './shape';
 
 /** The three clips of one card of an elite, with the card's times in ticks as the rules count them. */
@@ -291,7 +292,7 @@ function towards(to: number, share: number): number {
  * where given, says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test).
  */
 export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: WorldItem) => EliteMoment = eliteMomentOf): WorldPainter {
-  const look = edgeAndShadow(), tint = reducedHitTint();
+  const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
   // The lines by code of an elite as the bodies' painter reads them (regular.ts, eliteLines): the rim's two and,
   // outside them, the veteran ring's two. His rim is painted (the part's `rim-` frames); the ring's two lines
   // are laid here by code, outside it. `veteran`: the bit of an item's flags that says a veteran (R46).
@@ -347,12 +348,12 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
     lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
     if (pose.rim > 0) lay(`${body.part}/rim-${pose.frame}`, towards(body.rimDarkRgb, pose.rimDark), alpha * pose.rim);
-    // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the white
-    // shape; under `flashing` reduced the bodies' tint in its place, for the tint's own time from the hit
+    // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the whole
+    // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047); under `flashing` reduced the bodies' tint in its place, for the tint's own time from the hit
     // where the moment gives the hit's tick, else for the flag's length; under off nothing.
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
-      if (hit === 'white') shape(WHITE, alpha);
+      if (hit === 'white') shape(pulse, alpha);
       else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) shape(tint.rgb, alpha * tint.alpha);
     }
     // A stunned elite tells the box of the key he stands in (src/world/bodies/ice.ts, noteBody): the scene's

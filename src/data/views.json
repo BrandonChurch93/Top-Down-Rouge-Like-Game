@@ -7914,6 +7914,59 @@
     },
     "setting": "land_rule_damage_share"
   },
+  "landRuleNames": {
+    "blank": "rule",
+    "byLand": {
+      "LA2": {
+        "key": "menu.codex.rule_la2",
+        "land": "LA2",
+        "number": 2
+      },
+      "LA3": {
+        "key": "menu.codex.rule_la3",
+        "land": "LA3",
+        "number": 3
+      },
+      "LA4": {
+        "key": "menu.codex.rule_la4",
+        "land": "LA4",
+        "number": 4
+      },
+      "LA5": {
+        "key": "menu.codex.rule_la5",
+        "land": "LA5",
+        "number": 5
+      },
+      "LA6": {
+        "key": "menu.codex.rule_la6",
+        "land": "LA6",
+        "number": 6
+      },
+      "LA7": {
+        "key": "menu.codex.rule_la7",
+        "land": "LA7",
+        "number": 7
+      },
+      "LA8": {
+        "key": "menu.codex.rule_la8",
+        "land": "LA8",
+        "number": 8
+      }
+    },
+    "order": [
+      "LA2",
+      "LA3",
+      "LA4",
+      "LA5",
+      "LA6",
+      "LA7",
+      "LA8"
+    ],
+    "run": "`menu.codex.rule_la2` to `_la8`",
+    "without": [
+      "LA1"
+    ]
+  },
   "landRuleTargets": {
     "levels": {
       "from": 4,
@@ -11620,7 +11673,8 @@
       "enemy_turn_hold_s",
       "neutral_aura_inner_rgb",
       "chest_reward_weapon_laid_on_side_ratio_min",
-      "warchief.standard_lie_reach_L"
+      "warchief.standard_lie_reach_L",
+      "warchief.standard_lie_reach_strong_L"
     ],
     "values": {
       "chest_reward_weapon_laid_on_side_ratio_min": {
@@ -11649,6 +11703,12 @@
         "source": "PICK: how far the Warchief's toppled standard reaches from the foot of its pole to its farthest ink (pole, cloth and skull, the dark edge with it), in L, as the game draws it at the item's size `warchief.standard_radius_L`; the rules read it to choose the side of the fall at the wall of the ring (the second boss roles builder). The lead's ruling to the giants' painter of Dec 6, 2026, 3:56 PM MT, as his mail of 3:59 PM MT gives it: \"THE ONE DATUM, the reach of the lying pole: you measure it on your cut picture at the game size … and ask the data builder for the one row with that figure; the rules read the row; no number is typed in the rules or in your painter\". The name is the giants' painter's pick, in the form of addendum 012's `warchief.standard_radius_L`. The figure is his measure, not the data builder's: agent/world-giants fc5ae4722abbeff39e8c8806b22c75cfda091121, src/world/bodies/big/tops.json, part body-la1-warchief-standard, key lie-1, second number 2.616016 (read there by the data builder by the raw path, Dec 6, 2026), made by src/world/bodies/big/tops.mjs from keys/lie-1.png and edge/lie-1.png: \"724 px from the anchor's column (x 700) to the last drawn px (alpha not 0), at the part's 1.85 L a 512 px\"; rounded to two decimals. The stronger form's toppled key is in no pack and has no row. A test of the giants' painter's folder holds the row against the picture's reach.",
         "unit": null,
         "value": "2.62"
+      },
+      "warchief.standard_lie_reach_strong_L": {
+        "number": 3.14,
+        "source": "PICK: how far the toppled standard of the Warchief's stronger form reaches from the foot of its pole to its farthest ink, in L, as the game draws it at the item's size `warchief.standard_radius_strong_L`; the rules read it beside `warchief.standard_lie_reach_L` to choose the side of the fall for the stronger form (the plan: game-plan/boss-cards/LA1-borderland-keep.md l.151, \"a toppled standard never falls on the rider\"; the second boss roles builder). The name is the data builder's pick, in the form of addendum 012's `warchief.standard_radius_strong_L`; the row is the data builder's pick too, on the lead's word of Dec 6, 2026, 10:58 PM and 11:08 PM MT (\"then dreadlie-1\"; \"Go on with dreadlie-1\"), under the lead's ruling to the giants' painter of Dec 6, 2026, 3:56 PM MT (\"THE ONE DATUM, the reach of the lying pole ... the rules read the row; no number is typed in the rules or in your painter\"). The figure is worked from the giants' painter's own measure and is not measured by the data: src/world/bodies/big/tops.json, part body-la1-warchief-standard, key lie-1, second number 2.616016, times 0.6 over 0.5 (`warchief.standard_radius_strong_L` over `warchief.standard_radius_L`: the game draws a standard larger by its target's share, src/world/bodies/big/standard.ts, standardPainter), rounded to two decimals. It is the PLAIN toppled key at the stronger size, because that is what the game shows today: public/assets/la1/pack.json holds no key of the stronger form's standard (dreadlie-1 is in no pack and is to be cut again, standard.ts). With the stronger form's own keys in the pack the painter lays the toppled key as long as the planted one stands tall (the giants' painter's word of Dec 6, 2026, 11:15 PM MT, who said yes to this row and its reading), and the figure would be about 3.79 by his file of today. tests/data/standard-reach-strong.test.ts holds both rows against the painter's file and the pack, and turns red with the figure to lay when a key is cut again or taken into the pack.",
+        "unit": null,
+        "value": "3.14"
       }
     }
   },

@@ -19,6 +19,10 @@
 //                 made so shows the painter, and is no claim of what the game shows at play;
 //   where()       the rules' tick, the view, and the words the page last handed a boss's part: answered after a
 //                 fight has ended too, when fight() says null;
+//   wall(on)      under 'rules', a LYING part is handed two words more, that no rules and no scene write on this
+//                 tree (`walled`): `fall`, the side away from the rider, and `room`, how far the ring's wall
+//                 stands on that side. A picture made so shows the painter at the wall (../standard.ts,
+//                 standardRestTurn), and is no claim of what the game shows at play;
 //   fight()       what the rules say of the fight now;
 //   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain,
 //                 the Houndmaster);
@@ -49,9 +53,11 @@ import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } fr
 import { installBodies } from '../../index';
 import { levelLooks } from '../../../../scenes/level/level-looks';
 import { packsToEnter } from './packs';
-import { LINES as BODIES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
+import { LINES as BODIES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LANCER_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
 import { partKeys } from '../plan';
+import { proseNumber } from '../../../../data/views';
+import { RING_WALL } from '../../../floors/look';
 import type { PartName } from '../plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -64,7 +70,9 @@ const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)
   giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART),
   giantBody(GIANT_SKITTERER_PART), flankerGiantBody(GIANT_JACKAL_PART), heavyGiantBody(GIANT_GOLEM_PART),
   giantBody(GIANT_DRAUGR_PART), flankerGiantBody(GIANT_STALKER_PART), chargerGiantBody(GIANT_RAM_PART),
-  quarrelmasterBody(QUARRELMASTER_PART), badgerBody(BADGER_PART), warchiefBody(WARCHIEF_PART), foxBody(FOX_PART)];
+  quarrelmasterBody(QUARRELMASTER_PART), badgerBody(BADGER_PART), warchiefBody(WARCHIEF_PART), foxBody(FOX_PART),
+  giantBody(GIANT_REDCAP_PART), flankerGiantBody(GIANT_GLOAM_PART), heavyGiantBody(GIANT_KNIGHT_PART),
+  giantBody(GIANT_ACOLYTE_PART), flankerGiantBody(GIANT_WHEEL_PART), chargerGiantBody(GIANT_LANCER_PART)];
 /** A body in layers (../layered.ts): its painter is the layers' own, and its item needs the aim. */
 const layered = (b: BigBody): b is LayeredBody => 'layers' in b;
 /** The painter of a big body: the layers' own where the body stands in layers. */
@@ -300,14 +308,47 @@ function partFromRules(item: WorldItem): WorldItem {
   return worded({ how: LIES, since: LAY, ...(bag.phase === 'raise' && typeof bag.until === 'number' ? { until: bag.until } : {}) });
 }
 
+/**
+ * THE WALL'S WORDS, handed by the page where `wall(true)` asked them: on a part that lies, `fall` and `room` of
+ * its `stand` (../standard.ts, standardFallSide and standardRoom), where the item carries neither.
+ *  - `fall`: the side AWAY FROM THE RIDER as he stood on the first tick the page drew the part lying since that
+ *    `since` (the card, game-plan/boss-cards/LA1-borderland-keep.md l.151). THE PAGE'S OWN RULE, not the
+ *    rules': on this tree no rules write the word; the rules that do (the floor reader's line of Dec 6, 2026,
+ *    5:38 PM MT) name that side only where the other would lay the pole over him.
+ *  - `room`: from the item's place to the foot line of the wall's stakes on that side, on the item's own line
+ *    across the screen, by the rules' ring: its radius and the share of the band the stakes' feet stand at
+ *    (src/world/floors/ring-wall.ts, `foot`; the lead's ruling of Dec 6, 2026, 6:36 PM MT: "measured by the
+ *    scene at the foot line of the stakes").
+ */
+let WALL = false;
+let FELL: { since: number; fall: 1 | -1 } | null = null;
+function wall(on: boolean): boolean {
+  WALL = on;
+  FELL = null;
+  return WALL;
+}
+type WallWords = Stand & { fall?: 1 | -1; room?: number };
+function walled(item: WorldItem): WorldItem {
+  const stand = item.stand as WallWords | undefined;
+  if (stand?.how !== LIES) { FELL = null; return item; }
+  if (!WALL || stand.fall !== undefined || stand.room !== undefined) return item;
+  const state = calls.gameState(), ring = state?.boss?.ring;
+  if (!state || !ring) return item;
+  if (FELL === null || FELL.since !== stand.since) FELL = { since: stand.since, fall: state.rider.pos.x > item.x ? -1 : 1 };
+  const foot = ring.r + proseNumber('boss_arena_band_L') * RING_WALL.footInBand;
+  const dy = item.y - ring.y, half = Math.sqrt(Math.max(0, foot * foot - dy * dy));
+  const room = Math.max(0, FELL.fall * (ring.x + FELL.fall * half - item.x));
+  return { ...item, stand: { ...stand, fall: FELL.fall, room } as Stand };
+}
+
 /** The rules' tick, the view, and the words the page last handed a boss's part (null where it handed none): answered after a fight has ended too. */
-function where(): { tick: number; view: { x: number; y: number; w: number; h: number }; part: { state: string | null; stateSince: number | null; until: number | null; deadAt: number | null } | null } | null {
+function where(): { tick: number; view: { x: number; y: number; w: number; h: number }; part: { state: string | null; stateSince: number | null; until: number | null; deadAt: number | null; fall: number | null; room: number | null } | null } | null {
   const state = calls.gameState();
   if (!state) return null;
   const v = state.view;
   return {
     tick: state.clock.tick, view: { x: v.x, y: v.y, w: v.w, h: v.h },
-    part: PART ? { state: standOf(PART.item)?.how ?? null, stateSince: standOf(PART.item)?.since ?? null, until: standOf(PART.item)?.until ?? null, deadAt: PART.item.deadAt ?? null } : null,
+    part: PART ? { state: standOf(PART.item)?.how ?? null, stateSince: standOf(PART.item)?.since ?? null, until: standOf(PART.item)?.until ?? null, deadAt: PART.item.deadAt ?? null, fall: (standOf(PART.item) as WallWords | undefined)?.fall ?? null, room: (standOf(PART.item) as WallWords | undefined)?.room ?? null } : null,
   };
 }
 
@@ -324,7 +365,7 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     // under `rules`: the part's item with the rules' words of it, remembered for its boss's death
     paint(part.pack, 'enemy', part.look, part.form, mode !== 'rules' ? own : (item, sink) => {
       // a copy: the scene's items are its own to use again (src/scenes/level/model.ts, item)
-      PART = { item: { ...partFromRules(item) }, painter: own };
+      PART = { item: { ...walled(partFromRules(item)) }, painter: own };
       own(PART.item, sink);
     });
   }
@@ -552,7 +593,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold,
+  load, says, fight, elite, where, strip, moments, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

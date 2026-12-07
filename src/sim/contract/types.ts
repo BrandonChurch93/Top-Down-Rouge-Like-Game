@@ -544,6 +544,22 @@ export interface Build {
  *    shapeShowStrays of shapes.ts, which the bed asks of every state of every ride. The word is hashed
  *    with its shape (hash.ts, rule 9: no word of the state is left out of the hash for a look's sake), so
  *    the rev that fills it moves the end hash of every ride that lays such a shape.
+ *  - `sinceTurn`: on a shape that says `flight` alone, how far it has flown since its way last turned, in
+ *    L: the length of the straight way from the place it last turned (the place it was released, where
+ *    it has never turned) to its place on this tick. Nought on a tick it stands on its turn or its
+ *    release. (The lead's yes of Dec 6, 2026, 5:41 PM MT; the effects painter's ask through the scene
+ *    builder, 5:46 PM MT.) Why: a Rune Stone turns at a foe and at its box's edge (BALANCE-weapons.md
+ *    l.703, "then bounce off foes and off the edges of a fixed 10.0 x 10.0 L box"), and the trace the
+ *    scene draws behind a shape in flight must not lie along the new way past the corner. Written on
+ *    every tick the shape is listed, by the weapon that lays it; never under nought. Absent on every
+ *    shape reads as before the word: the trace as the scene draws it today. The weapons fill it; no rule
+ *    reads it. The guard is sinceTurnStrays of shapes.ts, which the bed asks of every state of every
+ *    ride. Hashed with its shape (hash.ts, rule 9), so the rev that fills it moves the end hash of every
+ *    ride that lays such a shape.
+ *    PICK (BALANCE-weapons.md l.703 names the bounce and no measure of a trace): the far end is the
+ *    shape's place on THIS tick, not the place of the tick before (as `flown` of a hazard's shot is), since
+ *    a weapon's shape in flight is listed as a circle at its place and not as the piece flown. To undo:
+ *    the word's sentence, and its writer takes the last step off.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
  * PICK (work/CONTRACT-3-ASKS.md, section 4, "One habit for a box and a capsule in Shape, SolidShape and
@@ -562,6 +578,7 @@ export interface WeaponShape {
   phase: 'tell' | 'armed' | 'live';
   flight?: true;
   show?: true;
+  sinceTurn?: number;
   shape: AnyShape;
 }
 
@@ -869,6 +886,74 @@ export interface Enemy {
    * undo: the one comparison of partStandStrays.
    */
   stand?: PartStand;
+  /**
+   * A body that passes a gate (the weapons builder's ask of Dec 6, 2026, 5:31 PM MT, by the lead's order of
+   * 5:29 PM MT). True on a body for which its owner asks stopsGround(solid, GATE_PASSER): the escaping
+   * Plunderer whose clock is over (BALANCE-feel.md l.307, "passable only by an escaping Plunderer once its
+   * chase timer ends"; ENEMIES-behaviours.md l.488, "Do not escape before that clock expires"). Absent on
+   * every other body, and on him until then: a gate stops it as it stops all. The clock stays its owner's;
+   * the contract keeps none, and this word is the owner's answer handed on, for a module that must reckon
+   * where the owner will put the body (the weapons' reckoned end of a push) and cannot read that clock.
+   * WRITTEN by the body's owner alone, in its own step, on every tick: set where it asks the gates for the
+   * body as their passer on that step, taken off (deleted, never false) where it does not. READ through
+   * passerOf(enemy) of gate-pass.ts, the one reading: stopsGround(solid, passerOf(enemy)) is the question
+   * the owner asks. No rule of the owner's reads its own word back. Hashed where given (rule 5 of hash.ts:
+   * an absent key is not hashed, so a ride with no such body hashes as before the word).
+   * gatePassStrays(enemies) of gate-pass.ts names what a list breaks of this form; the bed holds it on every ride.
+   * PICK (ENEMIES-behaviours.md l.488 names the clock and no tick of a reader): the word is the owner's
+   * answer of its LAST step. A module that steps before the owner on the tick the clock runs out reads the
+   * tick before, and reckons the gate shut for that one tick. To undo: the owner writes the word a step
+   * ahead, from its own clock; no reader changes.
+   */
+  passesGates?: true;
+  /**
+   * A helper its boss sends to a place (OWED O297; ASKS N5, the boss roles builder's ask; the lead's order
+   * of Dec 6, 2026, 9:00 PM MT; boss-cards/LA3-blighted-mire.md l.141, "Already risen guards walk to the
+   * indicated bank, harmless while moving"). The place, on the state's ground: the body walks to it at its
+   * own pace and stands there, in place of its chase. Absent = it is sent nowhere: its normal walk.
+   * WRITTEN by its boss alone (the roles of the Warlord, in boss.move), on every tick the sending stands,
+   * and taken off (deleted, never null) on the tick it ends. READ through sentTo(enemy) of sent.ts, the one
+   * reading, by the body's owner in its walk, one tick later (step 6 calls enemies.move before boss.move).
+   * The word moves no body by itself and holds back no attack: that is Enemy.holdAttackUntil, which the
+   * same boss writes beside it. No event and no call go with it. Hashed where given (rule 5 of hash.ts: an
+   * absent key is not hashed, so a ride with no sent body hashes as before the word).
+   * sentStrays(enemies) of sent.ts names what a list breaks of this form; the bed holds it on every ride.
+   * PICK (LA3-blighted-mire.md l.141 names a bank and no point for each guard): one place for a body, a
+   * pair, as its boss names it; where several are sent to the same place they stand about it by their
+   * owner's own keeping apart. To undo: the boss writes a place for each; no reader changes.
+   */
+  goTo?: Vec;
+  /**
+   * A helper whose touch deals nothing for a time (OWED O297; ASKS N5; boss-cards/LA3-blighted-mire.md
+   * l.141, "Already risen guards walk to the indicated bank, harmless while moving"). The tick the time
+   * ends: on every tick before it the body's touch (Enemy.contact) lands no hit on the rider. Absent = no
+   * such time: its touch is its own. WRITTEN by its boss alone, in boss.move, a tick ahead for as long as
+   * the body is to be harmless (it ends by itself if the boss writes no more), and taken off (deleted) or
+   * left to pass. READ through harmlessAt(enemy, tick) of sent.ts, the one reading, where a body's touch is
+   * tested against the rider. Enemy.contact is not written for it: that stays the body's own word.
+   * Hashed where given (rule 5 of hash.ts). sentStrays(enemies) of sent.ts names what a list breaks of this
+   * form (a whole tick from nought on; never NO_TICK); the bed holds it on every ride.
+   * PICK (LA3-blighted-mire.md l.141 says "harmless" of the walk and names no strike under way): the touch
+   * alone. A strike the body began before it was sent runs out as it stands; that it begins none after is
+   * Enemy.holdAttackUntil. To undo: the reader of a hazard's hit asks harmlessAt of its owner too.
+   */
+  harmlessUntil?: Tick;
+  /**
+   * A helper its boss stands still for a time (OWED O297; ASKS N6; boss-cards/LA4-scorched-wastes.md l.158,
+   * "pauses that opposite flank's guards for 1.0 s"). The tick the pause ends: on every tick before it the
+   * body does not walk. Absent = no pause. WRITTEN by its boss alone, in boss.move, once, with the tick
+   * the pause ends (it ends by itself), and taken off (deleted) or left to pass. READ through
+   * pausedAt(enemy, tick) of sent.ts, the one reading, by the body's owner in its walk, one tick later.
+   * It is no stun: no status is shown for it (Enemy.shown), Enemy.stunUntil stays the weapons', and a push
+   * or a carry of the rider's moves the body as on any tick. That it begins no attack is
+   * Enemy.holdAttackUntil, which the same boss writes beside it. Hashed where given (rule 5 of hash.ts).
+   * sentStrays(enemies) of sent.ts names what a list breaks of this form (a whole tick from nought on;
+   * never NO_TICK); the bed holds it on every ride.
+   * PICK (LA4-scorched-wastes.md l.158 says "pauses" and no more): the feet alone, by its own walk; a
+   * paused body that is also sent (goTo) stands until the pause ends and walks on then. To undo: one line
+   * of the owner's walk.
+   */
+  pausedUntil?: Tick;
 }
 
 /** A push asked of a body (revision 1): the whole displacement in L, and the world tick it was asked on. */
@@ -973,9 +1058,9 @@ export interface HoledShape {
 }
 
 /**
- * Contract 3C: every shape a hazard may come to carry, the holed one among them. Laid BESIDE AnyShape and
- * read by nothing yet: `Hazard.shape` stays an AnyShape until every reader of it that is not the
- * contract's takes this type (the way the box went: contract 3 laid it, 3B flipped the field). A reader
+ * Contract 3C: every shape a hazard may carry, the holed one among them. Laid BESIDE AnyShape, and
+ * `Hazard.shape` is of this type since the flip (O1300, step two; the way the box went: contract 3 laid
+ * it, 3B flipped the field). A hazard's printed mark stays an AnyShape (`HazardMark.shape`). A reader
  * that takes a HazardShape answers the hole in one of two ways, both by name: it tests the hole
  * (touchesHoled, bodyInBox), or it says that it fills it (wholeOf). There is no third way that compiles.
  */
@@ -1309,7 +1394,13 @@ export interface HazardFigure {
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
 export interface Hazard {
   id: number;
-  /** The enemy that made it (its id), or -1 for one of the field. */
+  /**
+   * The enemy that made it (its id), or -1 for one of the field. The enemy is any body of state.enemies:
+   * an enemy's own, a boss, a lord, or a helper of either; so a boss's and a lord's mark name their body
+   * as an enemy's does (the lead's order of Dec 6, 2026, 10:03 PM MT, for the scene's `maker` and the
+   * marks' edges). -1 is NO_MAKER: no body made it (one of the field, an event's warning of the
+   * director's, a flock's sweep). The ONE reading: makerOf (maker.ts); the guard: makerStrays.
+   */
   ownerId: number;
   owner: 'enemies' | 'boss';
   /** The attack's name on its card, for the mark and the results. */
@@ -1317,8 +1408,8 @@ export interface Hazard {
   class: DamageClass;
   /** `tell` cannot hurt yet; `live` hurts on a touch; `spent` is taken out at the clean-up. */
   phase: 'tell' | 'live' | 'spent';
-  /** Contract 3B: any shape, the box among them (AnyShape). */
-  shape: AnyShape;
+  /** Contract 3B: any shape, the box among them (AnyShape). Contract 3C, the flip (O1300): or a shape with a hole (HazardShape). */
+  shape: HazardShape;
   /** The tick the tell ends and the strike is live; the tick the hazard ends. */
   liveAt: Tick;
   endAt: Tick;

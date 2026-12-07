@@ -14,7 +14,7 @@
 // levels; every place is measured from the field's own bounds and gates, every length is the data's.
 import { describe, expect, it } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
-import { SOLID_STOPS, firstRideStart, gatesNear, levelId, makeFixture, solidCapsule, solidCircle } from '../../../src/sim/contract/index';
+import { GATE_PASSER, SOLID_STOPS, firstRideStart, gatePassStrays, gatesNear, levelId, makeFixture, passerOf, solidCapsule, solidCircle } from '../../../src/sim/contract/index';
 import type { Bounds, DataId, Enemy, FieldGate, Fixture, SimEvent, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
 import { mapShapes, walledLevel } from '../../../src/sim/director/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
@@ -22,6 +22,7 @@ import { enemies, pastEdge } from '../../../src/sim/enemies/index';
 import * as plunder from '../../../src/sim/enemies/plunderer';
 import { num } from '../../../src/sim/enemies/reads';
 import { field } from '../../../src/sim/field/index';
+import { VIEW_OF_ONE } from './driver';
 
 /** The limit of a test of this file, in ms: it rides no whole level; no number of the game. */
 const LIMIT_MS = 240_000;
@@ -55,11 +56,14 @@ interface GateBed extends Fixture {
   gates(at?: Vec): readonly FieldGate[];
 }
 
-function bedOn(level: number): GateBed {
-  const start = { ...firstRideStart(), level: levelId({ land: LAND.number, level }) };
+/** `zoom`: the zoom the bed's field starts at (the driver's VIEW_OF_ONE); the data's setting when not given. */
+function bedOn(level: number, zoom?: number): GateBed {
+  const start = { ...firstRideStart(), level: levelId({ land: LAND.number, level }), ...(zoom === undefined ? {} : { fieldZoomStart: zoom }) };
   const f = makeFixture({ start, modules: { enemies, field } });
   const { state, ctx } = f;
   const events: SimEvent[] = [];
+  // No walls on an Open Field: the bed's middle is then where the rider starts, and no test of one reads `walls`.
+  const open = state.field.bounds === undefined;
   const walls = state.field.bounds as Walls;
   let held: Vec | null = null;
   const view = (): void => {
@@ -70,7 +74,7 @@ function bedOn(level: number): GateBed {
   };
   const bed: GateBed = {
     ...f, events, walls,
-    mid: { x: walls.x0 === null || walls.x1 === null ? state.rider.pos.x : (walls.x0 + walls.x1) / 2, y: (walls.y0 + walls.y1) / 2 },
+    mid: open ? { ...state.rider.pos } : { x: walls.x0 === null || walls.x1 === null ? state.rider.pos.x : (walls.x0 + walls.x1) / 2, y: (walls.y0 + walls.y1) / 2 },
     step(n = 1, each) {
       for (let i = 0; i < n; i++) {
         state.clock.tick += 1;
@@ -461,5 +465,101 @@ describe('the gate is the wall to every other body (BALANCE-feel.md l.307)', () 
     expect(e.gone).toBe(false);
     expect(out(bed.walls, e)).toBeLessThanOrEqual(ROUND);
     expect(escapesOf(bed, e)).toBe(0);
+  }, LIMIT_MS);
+});
+
+// THE WORD OF THE GATE (the lead's order of Dec 6, 2026, 5:50 PM MT; the contract's Enemy.passesGates and
+// passerOf, src/sim/contract/gate-pass.ts, types.ts: "WRITTEN by the body's owner alone, in its own step, on
+// every tick: set where it asks the gates for the body as their passer on that step, taken off (deleted,
+// never false) where it does not"). The module says on the body what it rules of the gates for it: true on
+// the escaping Plunderer between walls whose clock is over (l.488; BALANCE-feel.md l.307), the key absent on
+// every other body and on him until then. Not a test of the view: a view of 1 by name.
+describe('the word of the gate: Enemy.passesGates says what the module rules of the gates for the body', () => {
+  /** What a body says of the gates as a tick ends: the key itself, and the contract's one reading of it. */
+  const said = (e: Enemy): [boolean, boolean] => ['passesGates' in e, passerOf(e) === GATE_PASSER];
+
+  for (const [name, level] of [['Walled Courtyard', COURT], ['Bridge', BRIDGE]] as const) {
+    it(`${name}: the Plunderer says nothing until its clock is over, and true from that tick to the tick it leaves by its gate`, () => {
+      const bed = bedOn(level, VIEW_OF_ONE);
+      const g = bed.gates().reduce((a, o) => (far(o, bed.mid) < far(a, bed.mid) ? o : a));
+      const way = sideOf(bed.walls, g);
+      // As the escape's own test lays it: a few strides before the gate, the rider FAR behind it and a little aside.
+      const m = mouth(bed.walls, g, RIDER_R);
+      const at = { x: m.x - way.x * FAR, y: m.y - way.y * FAR };
+      bed.rider({ x: at.x - way.x * FAR + way.y * RIDER_R, y: at.y - way.y * FAR + way.x * RIDER_R });
+      const e = bed.put(PLUNDERER, at);
+      expect(said(e)).toEqual([false, false]);
+      let seen = -1;
+      let early = 0;
+      let late = 0;
+      const limit = clockTicks(bed) * 2;
+      for (let i = 0; i < limit && !e.gone; i++) {
+        bed.step();
+        if (seen < 0) seen = bed.state.clock.tick;
+        // The form of the word, on every tick (the contract's guard: true, or the key taken off).
+        expect(gatePassStrays(bed.state.enemies), `tick ${i}`).toEqual([]);
+        if (e.gone) break;
+        // The word is the module's own answer of this tick (./plunderer.ts, passesGates), neither sooner nor later.
+        const rules = plunder.passesGates(bed.state, bed.ctx, e);
+        expect(said(e), `tick ${i}`).toEqual([rules, rules]);
+        if (bed.state.clock.tick < seen + clockTicks(bed)) {
+          expect(rules, `tick ${i}: the clock is not over`).toBe(false);
+          early += 1;
+        } else if (rules) late += 1;
+      }
+      // It said nothing for the clock's length, it said true after it, and it left by the gate saying so.
+      expect(early).toBeGreaterThan(0);
+      expect(late).toBeGreaterThan(0);
+      expect(e.gone, 'it left').toBe(true);
+      expect(escapesOf(bed, e)).toBe(1);
+    }, LIMIT_MS);
+  }
+
+  it('an ordinary ground body between walls never says it, though it stands at a gate for longer than the clock', () => {
+    const bed = bedOn(COURT, VIEW_OF_ONE);
+    const g = bed.gates()[0]!;
+    const way = sideOf(bed.walls, g);
+    const m = mouth(bed.walls, g, RIDER_R);
+    bed.rider({ x: g.x + way.x * FAR, y: g.y + way.y * FAR });
+    bed.look(m);
+    const e = bed.put(SWARMER, { x: m.x - way.x * FAR, y: m.y - way.y * FAR });
+    for (let i = 0; i < clockTicks(bed) + bed.data.stepHz; i++) {
+      bed.step();
+      expect(said(e), `tick ${i}`).toEqual([false, false]);
+    }
+    expect(e.gone).toBe(false);
+  }, LIMIT_MS);
+
+  it('a Plunderer on a field with no walls never says it, before its clock is over or after: his way out there is off the camera, by no gate', () => {
+    const open = mapShapes().map((r) => r.level).filter((l) => !walledLevel(l)).sort((a, b) => a - b)[0]!;
+    const bed = bedOn(open, VIEW_OF_ONE);
+    expect(bed.state.field.bounds).toBeUndefined();
+    const from = { ...bed.state.rider.pos };
+    const e = bed.put(PLUNDERER, { x: from.x + FAR, y: from.y });
+    let seen = -1;
+    let late = 0;
+    for (let i = 0; i < clockTicks(bed) * 2 && !e.gone; i++) {
+      bed.step();
+      if (seen < 0) seen = bed.state.clock.tick;
+      if (e.gone) break;
+      expect(said(e), `tick ${i}`).toEqual([false, false]);
+      if (bed.state.clock.tick >= seen + clockTicks(bed)) late += 1;
+    }
+    // He lived past his clock on the field (the rider stands, the camera with him): the silence after it is no accident.
+    expect(late).toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('the word is taken off, never written false: a body the module does not ask the gates for loses a word that stood on it, on its next step', () => {
+    const bed = bedOn(COURT, VIEW_OF_ONE);
+    const g = bed.gates()[0]!;
+    const e = before(bed, g, 1 / 2);
+    const other = bed.put(SWARMER, { x: bed.mid.x, y: bed.mid.y });
+    // A word laid by the test on each, where the module rules none: the Plunderer's clock has not run, the other is no Plunderer.
+    e.passesGates = true;
+    other.passesGates = true;
+    bed.step();
+    expect(plunder.passesGates(bed.state, bed.ctx, e)).toBe(false);
+    expect([said(e), said(other)]).toEqual([[false, false], [false, false]]);
+    expect(gatePassStrays(bed.state.enemies)).toEqual([]);
   }, LIMIT_MS);
 });

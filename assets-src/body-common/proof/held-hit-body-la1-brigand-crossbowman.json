@@ -1,0 +1,315 @@
+{
+ "tree": "8d92b4960774b37b81f33b91523ff60b945ee965, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "Vite's dev server, not the built site",
+ "part": "body-la1-brigand-crossbowman",
+ "seed": 20261202,
+ "level": "LA1.2",
+ "starter": "longbow",
+ "rider": "meet",
+ "from": 5,
+ "within": 600,
+ "tries": 40,
+ "boxL": 1.6,
+ "hitColour": "#FFF4DE",
+ "blownFromL": 90,
+ "seenOver": 15,
+ "cases": [
+  {
+   "window": "wide",
+   "word": "on",
+   "hit": {
+    "tick": 30652,
+    "id": 1957,
+    "key": "recovery-1",
+    "weapon": "longbow",
+    "until": 30697,
+    "flash": true,
+    "tried": 1,
+    "pxPerL": 80
+   },
+   "handedWithTheFlash": true,
+   "flashesAtBody": [
+    "white"
+   ],
+   "stills": {
+    "held": {
+     "file": "heldhit-body-la1-brigand-crossbowman-wide-on-held.png",
+     "sha256": "782954b1bb0f872a8edcf074c30773aa4076e4b6cec18eefae6dba0a9dfb99df",
+     "tick": 30655,
+     "box": [
+      649,
+      814,
+      128,
+      128
+     ],
+     "meanL": 52.3,
+     "blownPct": 4.0
+    },
+    "hit": {
+     "file": "heldhit-body-la1-brigand-crossbowman-wide-on-hit.png",
+     "sha256": "f1c01f17c5953077623f751dc09476b5d6ece0bd3505b73d9720ce83e3eef8ef",
+     "tick": 30652,
+     "box": [
+      652,
+      798,
+      128,
+      128
+     ],
+     "meanL": 70.8,
+     "blownPct": 28.5
+    },
+    "withheld": {
+     "file": "heldhit-body-la1-brigand-crossbowman-wide-on-withheld.png",
+     "sha256": "f0981d3a9c4209acd694404594d3ce3edebf5af585154e1083aa2610727ae627",
+     "tick": 30652,
+     "box": [
+      652,
+      798,
+      128,
+      128
+     ],
+     "meanL": 49.8,
+     "blownPct": 2.3
+    }
+   },
+   "flashLaidPx": {
+    "differ": 1675,
+    "seen": 1446
+   },
+   "hitBesideHeldPx": {
+    "differ": 16361,
+    "seen": 10282
+   }
+  },
+  {
+   "window": "wide",
+   "word": "reduced",
+   "hit": {
+    "tick": 30652,
+    "id": 1957,
+    "key": "recovery-1",
+    "weapon": "longbow",
+    "until": 30697,
+    "flash": true,
+    "tried": 1,
+    "pxPerL": 80
+   },
+   "handedWithTheFlash": true,
+   "flashesAtBody": [
+    "white"
+   ],
+   "stills": {
+    "held": {
+     "file": "heldhit-body-la1-brigand-crossbowman-wide-reduced-held.png",
+     "sha256": "2632715d0bfebf4316c7b28d3d93c64241b6869f7be326a903875767813dc73a",
+     "tick": 30655,
+     "box": [
+      649,
+      814,
+      128,
+      128
+     ],
+     "meanL": 49.3,
+     "blownPct": 0.7
+    },
+    "hit": {
+     "file": "heldhit-body-la1-brigand-crossbowman-wide-reduced-hit.png",
+     "sha256": "46daa574521b27e357bf47552afb60d6bd08a30f315db7bab729412a810fe08e",
+     "tick": 30652,
+     "box": [
+      652,
+      798,
+      128,
+      128
+     ],
+     "meanL": 56.0,
+     "blownPct": 0.1
+    },
+    "withheld": {
+     "file": "heldhit-body-la1-brigand-crossbowman-wide-reduced-withheld.png",
+     "sha256": "1c847c4370d76f609726c1d40bcdca16f9a641d032cf2ac8c94db7823ecaf5fe",
+     "tick": 30652,
+     "box": [
+      652,
+      798,
+      128,
+      128
+     ],
+     "meanL": 47.8,
+     "blownPct": 0.1
+    }
+   },
+   "flashLaidPx": {
+    "differ": 1615,
+    "seen": 1398
+   },
+   "hitBesideHeldPx": {
+    "differ": 16377,
+    "seen": 10255
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "word": "on",
+   "hit": {
+    "tick": 30443,
+    "id": 1750,
+    "key": "windup-1",
+    "weapon": "longbow",
+    "until": 30488,
+    "flash": true,
+    "tried": 1,
+    "pxPerL": 96.44169222903548
+   },
+   "handedWithTheFlash": true,
+   "flashesAtBody": [
+    "white"
+   ],
+   "stills": {
+    "free": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-on-free.png",
+     "sha256": "3d07735c04fb5cfdcbb195349e393e0571f868e2e2a9e322db32f77905d3c935",
+     "tick": 30489,
+     "box": [
+      415,
+      699,
+      154,
+      154
+     ],
+     "meanL": 42.2,
+     "blownPct": 1.1
+    },
+    "held": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-on-held.png",
+     "sha256": "c106932381041692c5375936838675bfedf4e5d0bd7bf4163f8ba0e39fe2ee84",
+     "tick": 30446,
+     "box": [
+      167,
+      818,
+      154,
+      154
+     ],
+     "meanL": 53.7,
+     "blownPct": 8.1
+    },
+    "hit": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-on-hit.png",
+     "sha256": "5604957a6566b871a2770e8a8b87485885f5b6c40ea71483683d99610ce5c964",
+     "tick": 30443,
+     "box": [
+      152,
+      831,
+      154,
+      154
+     ],
+     "meanL": 68.0,
+     "blownPct": 30.3
+    },
+    "withheld": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-on-withheld.png",
+     "sha256": "ee809c414182d930ffd15ead0a0b644c896575e6c05487fbab70c78540b08680",
+     "tick": 30443,
+     "box": [
+      152,
+      831,
+      154,
+      154
+     ],
+     "meanL": 49.2,
+     "blownPct": 4.7
+    }
+   },
+   "flashLaidPx": {
+    "differ": 2517,
+    "seen": 2200
+   },
+   "hitBesideHeldPx": {
+    "differ": 23671,
+    "seen": 16347
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "word": "reduced",
+   "hit": {
+    "tick": 30443,
+    "id": 1750,
+    "key": "windup-1",
+    "weapon": "longbow",
+    "until": 30488,
+    "flash": true,
+    "tried": 1,
+    "pxPerL": 96.44169222903548
+   },
+   "handedWithTheFlash": true,
+   "flashesAtBody": [
+    "white"
+   ],
+   "stills": {
+    "free": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-reduced-free.png",
+     "sha256": "b3740d2106e47befe45ef2b7e426bf0bdab84375ea38f05cbc2ff6ab469ee969",
+     "tick": 30489,
+     "box": [
+      415,
+      699,
+      154,
+      154
+     ],
+     "meanL": 42.2,
+     "blownPct": 1.1
+    },
+    "held": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-reduced-held.png",
+     "sha256": "74319a53173f85f4629e336f71f7404cfcc6084ec3c2cccbd8f8baa88ab3415d",
+     "tick": 30446,
+     "box": [
+      167,
+      818,
+      154,
+      154
+     ],
+     "meanL": 49.9,
+     "blownPct": 2.7
+    },
+    "hit": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-reduced-hit.png",
+     "sha256": "c3a06c78a4a4223dc890ead31e8af115edcd70b6af87609f4eeb27b39198c5e1",
+     "tick": 30443,
+     "box": [
+      152,
+      831,
+      154,
+      154
+     ],
+     "meanL": 54.2,
+     "blownPct": 1.6
+    },
+    "withheld": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-reduced-withheld.png",
+     "sha256": "36ff147d403b400155a3dcf13943bee0058a1bc1067cbcd067716985aa40c16e",
+     "tick": 30443,
+     "box": [
+      152,
+      831,
+      154,
+      154
+     ],
+     "meanL": 46.5,
+     "blownPct": 1.3
+    }
+   },
+   "flashLaidPx": {
+    "differ": 2411,
+    "seen": 2160
+   },
+   "hitBesideHeldPx": {
+    "differ": 23703,
+    "seen": 16400
+   }
+  }
+ ],
+ "sheet": "Dusk Knight - A hit on a Brigand Crossbowman the ice holds, the body free, held, hit, and the hit with its flash held back by the page, Flashing on and reduced, computer and upright phone, main 6315bbcc - 2608x2738.jpg"
+}

@@ -4,6 +4,615 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O1887 THE KEY CAPS OF THE BANISH PROMPT (Dec 6, 2026, 11:16 PM MT, clock read)
+
+The lead's order of 10:23 PM and his yes of 10:42 PM; the pieces as the apps builder's mail of 10:27 PM names them.
+Branch `agent/screens-2-banish-caps`: the piece over main 6315bbcc, the T55 trial head 9909ab68 merged under
+it (clean; no file of the piece is touched by that head), and my report commit cf77a7a7.
+
+WHAT IS LAID. `pipeline/compose/moments/banish_confirm.py` lays the planning's two moments again as
+`banish_carried_not_approved` and `banish_new_not_approved`, 24 files, lint PASS, the `--prove` gate first (12
+equal, 12 equal but for the root of a path, 0 differ). Carried by `CARRY.json`'s `build` list (MANIFEST names
+each `notApproved`). On the computer and the iPad each button holds two children at its trailing end:
+`CANCEL cap keys` (key.wide, Esc), `CANCEL cap pad` (cap.round, B), `BANISH cap keys` (key.wide, Enter),
+`BANISH cap pad` (cap.round, A). The two phones are the planning's layout under the build's name.
+
+WHY THE PANEL IS WIDER. In the planning's plates no word holds beside a cap at any step of its ladder (12 of 12
+capped files). So the library plans the prompt again with each plate's ends grown by its widest cap and the
+small room, and the prompt is asked one step of the library's own ladder wider until the pair stands side by
+side (LR354; the library would stack the pair). The words keep their sizes (held by the test).
+
+WHAT THE CAP COSTS (read from the committed files; the room figures STATED from the lay's own measure):
+
+| file | panel, planning to capped | plates CANCEL, BANISH | caps Esc, Enter, round |
+|---|---|---|---|
+| computer carried T100 | 505.5x483.5 to 672x411.5 | 219, 219 to 296, 309 | 63, 91, 35.5 |
+| computer carried T125 | 588x530.5 to 784x440.5 | 260.5 to 358.5 | 73, 108, 43 |
+| computer carried T150 | 672x577.5 to 784x523.5 | 302.5 to 358.5 | 83, 125, 51 |
+| computer new T100, T125, T150 | 505.5x411.5 to 672x375.5; 505.5x485.5 to 784x395.5; 588x523.5 to 784x469.5 | as above | as above |
+| iPad carried T100 | 361x324 to 480x300 | 163.5, 149.5 to 216, 216 | 45, 59, 28 |
+| iPad carried T125 | 361x379.5 to 560x319.5 | to 256, 256 | 48, 69, 28 |
+| iPad carried T150 | 420x411 to 560x375 | 186 to 256 | 54, 80, 33 |
+| iPad new T100, T125, T150 | 361x300 to 480x276; 361x349.5 to 560x289.5; 420x375 to 560x339 | as above | as above |
+
+At Text 150 on the computer the word's room beside its widest cap is 173.7 (CANCEL, 211.7 with no cap in the
+planning's plate) and 154.4 (BANISH, 234.4); on the iPad 123.4 (115.4) and 115.2 (133.2). No word shrinks.
+
+THE WORD'S PLACE. A button whose cap the sample shows (the computer's CANCEL) keeps the cap's room by `pad`;
+a button with no cap shown keeps its word in the middle of its plate. In the game G3's `capRooms` ends the
+room at whichever cap is shown, so: BANISH's word stands in the middle while it has no cap and steps aside
+when it takes the focus (about half the cap and the small room: 51 px by the keyboard at Text 100 on the
+computer, 23 px by a controller; STATED, reckoned from the caps' widths). KNOWN: on the computer by the finger
+CANCEL's word stands aside of an empty room (the `pad` of the sample), the one state that is lopsided.
+
+THE SHEETS (scratch, not committed; mailed): `sheet-caps-t100.jpg`, `-t125.jpg`, `-t150.jpg`, each the two
+buttons at true size on the computer and the iPad, CANCEL in focus and BANISH in focus, by the keyboard and by
+a controller, and by the finger. The binder is not built: the states are set on the loaded file's own pieces
+by `hidden` and `focus` on the game's own page (dev server), drawn by the game's renderer. The script compared
+every two crops of one window and Text size: 60 pairs, none equal, the least 3,123 px differing.
+
+TESTS. `tests/ui/banish-caps.test.ts` (new, red first: 1 of 1 red before the files; 12 of 25 red before the
+word's place was laid; 25 green now). `tests/ui/turned-pieces.test.ts`: the held count 3719 to 3791 (the 24
+files hold 72 turned field tiles, as the planning's 24 do).
+
+MEASURED on ba7cc67f (the piece with the T55 trial head 9909ab68 and cf77a7a7 merged; this report's commit moves
+no file of code or test), ended 11:31 PM MT (clock read):
+- tests/ui (binders with it), tests/tools/git-reads.test.ts, the twelve outside tests, tests/sim/cards,
+  tests/sim/chests: 277 files, 275 passed, 1 failed, 1 skipped; 3,422 tests, 3,408 passed, 1 failed, 6 expected
+  fail, 7 skipped. THE ONE RED IS THE T55 HEAD'S OWN (the lead's mail of 10:49 PM): tests/sim/cards/
+  outside-rides.test.ts wants a row for assets-src/rider/death-white.mjs, cured by fe30b362, which this head
+  does not hold. No file of the piece is in it.
+- Before the merge, on the piece alone over main 6315bbcc: tests/ui without the binders, 140 files, 2 failed
+  (the held count of turned elements, put right in the commit), 137 passed, 2 skipped.
+- tsc --noEmit 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+- No stored ride moves: the piece changes no file of src/sim, src/data or src/app and no replay.
+
+PUT RIGHT: I said 36 carried files of banish_confirm earlier; the planning's are 24.
+
+PICKS: D36 the caps at the plates' trailing ends with the prompt wider (ruling (A) of the tool row; LR354),
+not under the buttons. D37 a button with no cap shown keeps its word in the middle (SCREENS-run.md l.1050).
+D38 the iPad's sample shows no cap (it holds no focus: by the finger). D39 the caps grow with Text as the
+tools' do (key.wide and cap.round at the small bold size).
+
+## THE TREASURE SHOW, A LOOK (nothing wired) and the 36 stills of O1793 (Dec 6, 2026, 10:42 PM MT, clock read); no new rev
+
+Report only: no file of code or test moved since 594c480b.
+
+### The look (the lead's row of 9:35 PM and his ruling of 9:43 PM)
+
+Method, MEASURED: the game's own page under the vite dev server (`?mode=capture&window=<w>&scene=game`), the code
+of 594c480b with `chest_lock_in` carried on a LOCAL scratch branch (CARRY.json and the twelve files by
+`node src/ui/carry-layouts.mjs`; never pushed). The real ride, seed 1, is stepped to its first chest (7,338
+steps on the computer, 7,224 on the upright phone); the chest holds knight_lance, greatsword and
+relic_gilded_spurs; `stats.chests` is set past the lesson. A scratch hook stands on the renderer's draw: it finds
+the painter's root, MOVES the painter's own children (the chest, the items) and lays its own containers of light
+meshes and coin meshes among them (under the heading and items; coins over), and takes all away after the
+draw. The lights are the kit's gold to its palest (`lightBytes` of `src/app/level-up-show.ts`), blend add; the
+coin is one face cut from `icon.coin`. The schedule is read from `chestShow(ask, showData())`: lands 0 to 47,
+lid 48 to 107, rise 108 to 197, locks at 198, 228, 258 (30 each), peak 288 to 359, the summary at 360; flashes
+at 198, 228, 258, 288, 318, 348 with Flashing on, none with it off. The page's moments met the schedule step
+for step (0 misses), both windows. Under Reduce Motion the schedule is one calm moment of 12 steps.
+
+Films (not committed; each true speed, half a second held, then every step four pictures long; 60 a second;
+1,942 pictures, the Reduce Motion ones 202), MEASURED bytes: computer 1280x720 moving 2,472,230, Flashing off
+2,151,989, Reduce Motion 155,294; upright phone 590x1278 moving 2,473,835, Flashing off 2,210,679, Reduce
+Motion 168,124. Strips of 12 steps, as built over the look; the script dies where two stills of the look are
+equal (moving and Flashing off passed); as built 4 neighbours of 11 are one picture in each strip.
+
+What the look shows: lands (a fall of 1.7 chest heights, the strike at step 13, a squash, a ring of dust, a
+glow at the keyhole); lid (the chest springs, the mouth glows, a flare with Flashing on, a steady ring
+otherwise, nine coins leap); rise (a pillar and nine thin rays, the items rise from the mouth one after
+another, a fountain of coins); locks (the composed chest_lock_in: the tile swells and settles in 10 steps, a
+flash and a ring on its first step, a stream of coins on an arc into the counter); peak (a beam a card on the
+schedule's beat; for five a turning wheel is coded, not filmed). Every figure of the look is a PICK of a
+scratch, none a number of the data (D32 to D35 in the mail of 10:41 PM).
+
+Flashing off (GAME-PLAN-settings.md l.36): no flare, no beat, a steady mouth glow, a steady ring on each
+locked tile; the motion stays. Reduce Motion (l.98, quoted in the mail): the calm frame with a steady glow.
+
+Found as built, STATED (one probe, no test holds them):
+- Reduce Motion: the summary comes whole on step 21 where the schedule's calm moment is 12 steps, and no
+  opacity fade is drawn between the calm frame and the summary (a pop). Both windows. The apps builder's.
+- Reduce Motion, computer: between neighbour stills as built something moves in the box 897,427 to 1096,574
+  (over the chest: the field behind the dim layer). UNKNOWN what; not a piece of the show.
+- Upright phone: the three items of chest_burst lie over one another.
+- The locked tile of chest_lock_in is drawn as a plain dark square: its part is `well.art.chosen` (three in
+  the file), not held at that moment; the lead's ruling of 9:43 PM moves the hold.
+
+Faults F1 to F13 by the kinds of kit/FAULTS.md: in the mail of 10:41 PM (grave is my reading; no reviewers).
+
+The wiring, after the lead's look (red first, one sha): a pure drawer under src/ui that takes shares and no
+setting (G3's rule of 9:40 PM), CARRY.json and the twelve files. Needs of others: `ui.chestShow` gives part,
+locked and gold but no step inside the moment; a seam in paint.ts to lay a drawer's children among the
+painter's.
+
+### O1793, the 36 stills (mailed 9:51 PM)
+
+Three peaks (one, three, five) by four windows by three Text sizes on the dist of 594c480b: 36 stills looked
+at, 36 YES by my eye (STATED). PUT RIGHT: the script proved each still of Text 125 and of Text 150 differs
+from its still of Text 100; it did not compare 125 with 150. Also seen (to the mapper, 9:52 PM; now O1869):
+upright phone, Text 125, the peak of one with the first chest's lesson: the lesson's plate touches the
+chest's foot.
+
+### Leave given
+
+tests/ui/turned-groups.test.ts (my K1): YES at 10:29 PM to G3's patch (`unmarked`: `caps` and `lift` left
+out of the two compares, nothing else), read and not run by me; he commits it in his hand-in.
+
+## G2 FOR T55 rev 1: ONE SHA OVER THE LANDED MAIN 6315bbcc, with the seals' named gap (Dec 6, 2026, 8:42 PM MT, clock read)
+
+The lead's mail of 8:19 PM MT: "A hand-in for the round after is ONE sha over this main"; "THE NAMED-GAP ROW
+(ruled 7:19 PM) now, on this main, red first, ONE sha". Branch `agent/screens-2-t55`.
+
+### What the one sha holds (each merged, none rebased; every commit with the trailer once)
+
+- main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (round T54 landed), merged into my stack (clean);
+- my stack as it stood on `agent/screens-2-detail-strip` (each mailed and taken before): the Longbow aslant
+  45eca938, the chest's list on the phone f4a0b5a0, the tools' reasons by the door 38132476, the list's line at
+  its middle 96aad900, the detail strip f2bdee97, and the two reports of looks (39809586, 74143286);
+- the results' fold rev 1 33d152f8 (merged; one conflict, this file, both sides kept);
+- the caption's rest rev 1 afed07b0 (merged; two conflicts: this file, and tests/ui/binders/hand-detail.test.ts
+  where two tests stood at one place: both kept);
+- the cards builder's child over the landed main 019ad5ff610d553390a3aff49f2d6e7a6114a730 (his mail of
+  8:33 PM MT; clean);
+- NEW, the seals' named gap (below).
+
+A TEST SET RIGHT after the merges (efaec4206): hand-strip.test.ts, "A TOOL IN FOCUS", was red on the merged
+tree (1 failed, MEASURED: 95 files, 800 passed, 1 failed). The caption's rest makes a tool's plate rest on the
+borders of what is drawn about it; the test drew the finger's plate on a hand whose strip room was drawn and the
+strip's plate on one whose room was not. Now both are drawn on the hand with the room not drawn. No code changed.
+
+### THE SEALS STAND A NAMED GAP UNDER THE BANNER'S FOOT (the lead's row of 7:19 PM MT, (1))
+
+RED FIRST: a9703241a (the first red measured from the title's word, wrong: the banner's foot is its plate's),
+set right in the next commit: tests/ui/binders/chest-seal-gap.test.ts, 1 failed: 9 seals of 4 of the 36 peak
+files stood nearer than the gap: chest_peak_five_ipad and _t125 (0: the seal on the plate's foot),
+chest_peak_one_ipad_t150 (-1.5: over the foot), chest_peak_five_upright_phone (-4: over the foot).
+THE CURE (src/ui/binders/chest.ts, `clearOfChest`): the lift stops the gap under the banner's foot; the third
+step (a seal riding over a foot by the half of itself) now draws the rows closer only and lifts nothing nearer
+the banner. tests/ui/binders/chest-one-size.test.ts, CLEAR OF THE CHEST: a chest that has left is under nothing
+(it printed 6 covered showings before; IT LEAVES ONCE held them already).
+
+PICK D31 (a working pick, to be said in PICKS by the lead): THE GAP IS THE FAMILY'S OWN, read as the chest's
+foot reads it (`footGap`: the room the family's composed pair of Redraw and COLLECT keeps), none typed.
+Neither the plan nor the composed look's rule names air under the head for a seal: game-plan/SCREENS-run.md
+l.525, l.566; research/round7/compose/look/chest/RULES.md l.113 (rule 24), l.115 (rule 26), l.116 (rule 27
+names `gap` for the note under the cards). WHAT SPEAKS FOR IT (MEASURED by the test's print): the carried
+files themselves compose it: on 20 of the 36 peaks, bound after the cure (the four cured files stand as
+composed again), the highest seal stands exactly that gap under the plate's foot (11 on the computer, 8 on the
+iPad and the phones, in the files' units), and none stands nearer.
+
+WHAT IT COSTS (MEASURED, the test's print; 120 showings):
+- TWO PEAKS LOSE THE CHEST that drew it before: the iPad's peak of one at Text 150 (55% of the chest under the
+  card) and the upright phone's peak of five at Text 100 (73%). The cards stand as their files lay them.
+- the iPad's peak of five at Text 100 and 125 keeps the chest: the first row stands as composed, the second
+  14 higher, its seals over the first row's cards by 6 of their 22; the chest is exactly half under the cards.
+- every other peak stands as it stood.
+
+### MEASURED on c0f735529ded18a5d787b419a79b2a38ceaea5e4 (the code's head; this report is the one commit over it)
+
+- vitest, 137 files, 1523 passed, 0 failed, 2 skipped, 5 expected fail: tests/ui/binders (96 files),
+  tests/tools/git-reads.test.ts, tests/sim/cards, tests/sim/chests, and the twelve tests outside the binders'
+  folder that read chest.ts, results.ts or the hand's detail (tests/app/flow, results, results-rise, reveal,
+  defeat-art, mount-road, hand-moment/strike, chest-show/wiring; tests/world/kit/ui_kit.defeat_look,
+  ui_kit.element_marks; tests/doorways/mount-won-hold; tests/ui/chest-extras);
+- tsc --noEmit 0; plan-values --check 0; npm run build 0.
+- NOT RUN: the whole `npm test` (the lead's rule of the disk; 5.1 GB free). A run of the rest of tests/ui was
+  begun and stopped by me after eight minutes with three files done (all three green): not a figure.
+- src/data/MANIFEST.json not moved by me.
+
+### NOT DONE
+
+- the looks on the landed main (O1793, O1796, with the +0 plate on the upright phone at Text 150): begun on
+  the build of this head after the hand-in; no still is claimed here;
+- the three also-seen went to the mapper as lines, cause UNKNOWN until read.
+
+## THE SAME LOOKS AT TEXT 125 AND TEXT 150 (O1793, O1796) on the scratch build, Dec 6, 2026, 8:05 PM MT (clock read)
+
+The lead's order of 7:19 PM MT, item (3). No file of the game changed; this section is the whole commit.
+Scratch build: `npm run build` of b5370c17b6a42f67c2b984cbdf40284cd8d78ef1 (the cure under f2bdee97), served
+from /tmp, capture mode, the four windows. NOT the landed main of T54: those looks stay owed.
+Every figure below is STATED (a probe of mine, no test holds it). Every YES is my own look at the still.
+
+### O1793, the chest's peak (24 stills: four windows x one, three, five x Text 125, 150)
+
+What the probe set by hand: the place of the chests and how many (as at Text 100), nothing else.
+YES all 24: every seal whole, under the banner's foot, none over the banner. The banner did not move with the
+Text size. Px from the last row of the banner's shadow down to the highest seal:
+
+| window   | T125 one / three / five | T150 one / three / five |
+|----------|-------------------------|-------------------------|
+| wide     | 19 / 36 / 63            | 19 / 20 / 48            |
+| iPad     | 26 / 72 / 10            | 7 / 72 / 26             |
+| upright  | 88 / 45 / 88            | 88 / 36 / 88            |
+| sideways | 33 / 43 / 33            | 33 / 33 / 33            |
+
+Least: iPad one at Text 150, 7 px; iPad five at Text 125, 10 px (Text 100's least was upright five, 0 px:
+the seals begin on the row where the shadow ends). These are the rooms the named-gap row will be red on.
+
+ALSO SEEN (not ruled, said as seen):
+- no chest at the peak: upright three (T125, T150; one card a row, no hint either), upright five (T125, T150),
+  sideways one (T125, T150), iPad five (T150; no hint either);
+- wide five (T125, T150): the hint is not drawn;
+- upright one at T125: the hint plate's top stands about 6 px under the chest's foot (clear, tight).
+
+### O1796, Victory's Damage by weapon (four windows x Text 125, 150; two runs each: `own`, `six`)
+
+What the probe set by hand: the run ended by End the run was told to have ended by Clear
+(`run.end.route`), and for `six` six weapons with totals six down to one. `own` is the run's own one weapon.
+
+| window   | T125                                        | T150                                        |
+|----------|---------------------------------------------|---------------------------------------------|
+| wide     | YES: six lines whole, total and rate each   | YES: the same                               |
+| iPad     | YES: the same                               | YES: the same                               |
+| sideways | YES: three lines at rest, the rest by wheel | YES BY THE WHEEL ONLY (at rest: not in view) |
+| upright  | YES BY THE WHEEL ONLY (at rest: not in view) | YES BY THE WHEEL ONLY (at rest: not in view) |
+
+BY THE WHEEL ONLY: at rest the fold shows time, kills, level, the gold lines and its scroll bar; the head
+"Damage by weapon" and its lines stand under the fold's scroll (upright T150: the +0 plate is cut by the
+fold's foot at rest). A second probe turned a wheel over the fold, a still a turn (upright five turns,
+sideways T150 four, sideways T125 two): all six lines came into view, each whole at some turn, each with
+its total and its rate; the last line (Fireball) whole at the list's end in all four. Sheets of the turns
+made by a script that proves the stills of one sheet differ.
+
+ALSO SEEN: sideways T125, the list at its end: a row's worth of empty room (about 95 px) stands under the
+last line. Cause UNKNOWN (the probe's hand-set weapons, or the list's measure of its rows): results.ts is
+mine, I look at it on the landed main.
+
+### Scratch (none committed)
+
+/tmp/one/peakt.sh (32 runs, log ended exit 0, no page fault), victory-scroll.mjs, vscroll.sh, seals-t.py,
+sheet-looks-t.py; sheets looks-o1793-peaks-t125.jpg, -t150.jpg, looks-o1796-victory-t125.jpg, -t150.jpg,
+v-scroll-upright-t125.jpg, -t150.jpg, v-scroll-sideways-t125.jpg, -t150.jpg (each under 1.3 MB, mailed).
+
+## THE LOOKS OWED: O1793 (the chest's peak) and O1796 (Victory's weapons list), Dec 6, 2026, 7:11 PM MT (clock read)
+
+No file of src or of tests changed; this section is the one thing added. The lead's order, 6:48 PM MT: "Next as
+you say: the looks you owe (O1793, O1796)". The mapper closes rows; this is the looker's word and its pictures.
+
+THE BUILD LOOKED AT: a scratch build of my head b5370c17b6a42f67c2b984cbdf40284cd8d78ef1 (main d76bc4f5 with my
+pieces for the round after T54 on it: the results fold, aslant, the chest on the phones, toolTold, the line at
+its middle, the detail strip, and the cards builder's 9b23475d). It is under no branch that is main or a trial:
+the looks hold for these pieces, and are owed again on the landed main. Text size 100 only.
+
+O1793, "every seal whole under the banner's foot, none over it". 12 stills: the peaks of one, three and five in
+the four windows (LR515). WHAT THE PROBE SET BY HAND: the chest of the ride it reached (seed as the earlier
+looks, a chest of three) had its places and its count written over, before and after every step, to one
+(Longbow), three (Longbow, Plague Mire, Hourglass) or five (those, Reliquary, Greatsword), each a rank; the
+show ran by the game's own steps from there. The moments the page told: chest_lands, chest_open, chest_burst,
+chest_peak_one / chest_peak_three / chest_peak_five, then chest_summary_one / chest_summary_no_redraw /
+chest_war_chest; each still is of the moment its name says.
+LOOKED AT, each of the 12: YES. Every seal is whole (none cut by a card, the banner or an edge) and stands
+under the banner's foot. The gap, in px of the still, from the last row of the banner's shadow to the first
+row of the highest seal (STATED: read off the stills by a scratch script, /tmp/one/seals.py and a column read;
+no test holds them):
+- wide (1920x1080): banner's frame ends at row 303, its shadow at 306; highest seal at row 325 at every peak.
+- iPad (2048x1536): frame 419, shadow 424; highest seal 450 (one), 496 (three), 434 (five). Least gap 10.
+- sideways phone (2556x1179): frame 267, shadow 272; highest seal 305 (one, three), 357 (five).
+- upright phone (1179x2556): frame 594, shadow 599; highest seal 687 (one, three) and 599 (five).
+THE THIN ONE: on the upright phone at a peak of five the two first seals begin on the row where the banner's
+shadow ends: 5 px under the frame, no px over it, no gap to the shadow. Not over the banner, so YES by the
+row's words; a player sees the seals touch the banner's shade. Offered as a row (red first) if the lead wants
+air there: the first line of cards a few points lower on that window at five.
+ALSO SEEN, not the row's matter: (1) at five on the iPad and at three and five on the upright phone the lower
+cards stand over the open lid of the chest (the lid is hidden behind them; the chest's body shows whole);
+(2) at five on the sideways phone the hint by Skip is not drawn (the cards take its room), as built.
+
+O1796, "each total with its rate", Victory. 8 stills: Victory in the four windows, with the run's own weapon
+and with six. WHAT THE PROBE SET BY HAND: a ride was ended by Pause, Leave, End the run (twice), which lays
+Defeat; then run.end.route was written to clear, and the page laid Victory (moment victory_first_clear). So the
+gold lines all read 0 and the time 00:05: those are of the probe's hand, not of a ride won. For the six: the
+build's weapons and the damage by weapon were written to six weapons with totals 6 down to 1.
+LOOKED AT, each of the 8: YES. Every line shows the weapon's picture, its name, its total above nought and its
+rate (DPS) beside it; nothing cut, nothing over another. wide and iPad show the six lines whole; the upright
+phone shows three lines and the sideways phone four, the rest under the list's own scroll (the bar is drawn),
+as the results fold lays it. Not looked at: the lines under the scroll (the probe did not scroll), Victory of a
+ride truly won, the moments victory_unopened_chests and victory_weapon_revealed, Text 125 and 150.
+
+SHEETS (scratch, mailed, never committed): /tmp/one/looks-o1793-peaks.jpg (1.2 MB; the 12 peaks and two crops
+at whole size of the banner's foot at five) and /tmp/one/looks-o1796-victory.jpg (0.6 MB; Victory with six in
+the four windows). The script that made them (/tmp/one/sheet-looks.py) first proves the 16 stills differ.
+
+## THE DETAIL STRIP rev 1 (handStrip: what a card says on demand, in the room the file names, from ui.handFocus), Dec 6, 2026, 6:47 PM MT (clock read)
+
+Branch `agent/screens-2-detail-strip`, over my 96aad900 (the list's line at its middle). For the round after T54.
+The lead's order, 6:12 PM MT: "then the detail strip from ui.handFocus"; his ruling of 6:38 PM MT: "the place of
+the strip is read from an element the file names for it; where a file names none, no strip is drawn; for a tool
+the focus draws the plate over the top edge of the tool. So nothing new shows on the built page until the files
+of the new Level Up layout name the room". The apps builder's word, 6:40 PM MT: "build on `detail strip`; no
+file and no script of mine names that room otherwise".
+
+WHAT IT HOLDS (src/ui/binders/hand-detail.ts, tests/ui/binders/hand-strip.test.ts, new):
+- `handStrip(elements, { state, file }, focus, tell = cardTold, tools = toolTold)`, the fact in the kinds of
+  `handDetail` (`{ card } | { tool } | null`). One line calls it from the hand's binder after the hand is
+  bound: `handStrip(elements, ctx, ui.handFocus)`. That line is the apps builder's (level_up.ts).
+- A file that names no element `detail strip` at its top: nothing drawn, nothing changed, null.
+- A card in focus: the room is drawn, where the file lays it and as wide, with what the card says on demand
+  (rule 4 of 037: `New` or the rank, the element, every stat line, the stage card whole, the evolve line), in
+  columns; a bare line of words the file lays inside the room (the hint line, rule 8) is hidden.
+- A tool in focus: the room is not drawn; the plate over the tool's top edge is laid last, the same as a
+  finger at rest lays it (`handDetail`, with the door's reason).
+- No focus, no hand open, a card or a tool the file does not lay: the room is not drawn; the line in its place
+  stays.
+- The sheet's groups moved into `saysOf`, read by both drawings; the sheet says what it said (its nine tests
+  stand).
+RED FIRST: e0f0e12dc527067307e5464d1c3343b167114d7c (6 failed, 1 passed; tsc 1 fault: no exported member
+handStrip), cure b5370c17b6a42f67c2b984cbdf40284cd8d78ef1.
+
+MEASURED on b5370c17:
+- hand-strip.test.ts 7 passed. No carried file names the room, so the test lays one from each file's own boxes
+  (under its cards, as wide as their row, twice a card's own line high, on the cards' part) and a line of the
+  file's own words inside it: 36 strips on 12 files (the four shapes at the three Text sizes), three columns
+  each; every line whole inside its strip, none over another, each in the lines its words ask; the strip says
+  exactly the owed lines and no word more; the stage card of every stage of `LINES` in one column, word over
+  name over line; a tool's plate deep-equal to the finger's. 32 of the 36 strips are higher than the room the
+  test lays (D28).
+- hand-detail.test.ts 9 passed. tests/ui/binders with tests/tools/git-reads.test.ts: 94 files, 789 passed,
+  0 failed, 2 skipped, 5 expected fail. npx tsc --noEmit -p . 0; node tools/plan-values.mjs --check 0;
+  npm run build 0. The whole npm test NOT run (the disk rule). src/data/MANIFEST.json not moved.
+
+PICKS (hand-detail.ts):
+- D27 (rule 4 names what stands on demand, not how the strip lays it; 038 l.35 gives a room wide and low): the
+  groups stand side by side as columns of one width with the card's own air about each: what it is; every stat
+  line; the stage card and the evolve line. The card's name is not said again (the card stands by its strip).
+- D28 (no line says what a strip does whose lines ask more than its room): it keeps the room's top, left and
+  width and is as high as its tallest column asks, never lower than the room.
+- D29 (037 rule 8, 038 rule 7: the strip "stands where the hint line stands"): where the strip is drawn, a
+  bare line of words the file lays inside its room is hidden; with no focus the line stays.
+- D30 (rule 4 has `New` or the rank and the element on demand; the card's face of 037 holds neither): in the
+  strip they are set as the strip's own line is set where the card lays no piece of theirs. The sheet still
+  leaves them out there, as it stood: a row for the sheet when the new files come.
+
+NOT DONE, each by name:
+- No still: no file names the room and level_up.ts does not call handStrip, so nothing of this shows on the
+  built page (the lead's ruling says so).
+- The measure of the strip's fit in the real room (640 by 42 pt on the computer, 038 l.35) with the letters
+  of the new layout: UNKNOWN until the files stand. With today's letters most strips ask more than two lines.
+- The kit names no part for the strip (rule 17 of 037: the kit builder's form); the strip is drawn on
+  whatever part the file gives the room.
+
+## THE LIST'S LINE AT ITS MIDDLE rev 1 (chest, both phones: a line's words stand at its middle), Dec 6, 2026, 6:36 PM MT (clock read)
+
+Branch `agent/screens-2-chest-line-room`, over my newest head 38132476 (the tools' reasons). For the round after
+T54. The lead's row, 6:12 PM MT: "The fault you saw on the sideways phone at Text 100 (the second line of the
+list some 4 units higher than the others): a row of yours after those, red first."
+
+THE CAUSE (STATED from the file and the code, then MEASURED by the test): a file's line is composed for its
+sample's rows of tags. In chest_war_chest_sideways_phone.json and chest_war_chest_upright_phone.json line 2 is
+composed for two rows (56 high, its words from its top to its foot), the other lines for one (48 high, their
+words 3.5 or 4 under the top). `layLine` kept each line's words where its sample had them and made the line
+as high as the tags' foot counted from the line's top: a line 2 with one row of tags kept its words at the top
+of a line of 48 (0 over them, 7.5 under); a line 1, 3, 4 or 5 with two rows kept the air over its words and
+stood 59.5 or 60 high where line 2 of the same file, composed for two rows, is 56.
+
+WHAT IT HOLDS (src/ui/binders/chest.ts, tests/ui/binders/chest-list.test.ts):
+- A line is as high as its words ask, from the highest of its name, its pill and its tags to the lowest foot of
+  them, never lower than the file's lowest line (`layLine`).
+- The block of its words stands at the line's middle (`wordsMid`), as `lineHigh` sets its picture; a block
+  less than a half of a unit off the middle stays where the file has it, so a line bound as its sample was does
+  not move.
+- A line the window's rest makes higher (`restList`, LR494 (2)(h)) holds its words at its middle too: they
+  stood at its top with all the room it grew by under them.
+RED FIRST: 3d69f9a7fcf11bd8c3a9aa9a603c87321576c8eb (1 failed, 4 passed: 54 composed lines of the 16 lists all
+stand so; of 2760 bound lines 150 faults: sideways 60, upright Text 100 84, upright Text 150 6), cure
+87024920b74d391e990f6c7dcd197968d993a41f.
+
+MEASURED on 87024920:
+- npx vitest run tests/ui/binders/chest-list.test.ts: 5 passed. Lines: 54 composed, 2760 bound (1854 not as
+  their sample was, 64 lists in a window), 0 faults. The three tests of f4a0b5a0 stand with the same counts:
+  names 1620 on 16 lists, 75 that ask two lines, 0 faults; frames 859 whole, 41 scroll, 0 faults; rooms 74
+  centred, 7 as low as the box lets, 39 scroll, 89 nothing over, 120 with the note, 0 faults.
+- tests/ui/binders with tests/tools/git-reads.test.ts: 93 files, 782 passed, 0 failed, 2 skipped, 5 expected
+  fail. npx tsc --noEmit -p . 0; node tools/plan-values.mjs --check 0; npm run build 0. The whole npm test NOT
+  run (the disk rule). src/data/MANIFEST.json not moved.
+- Stills of the built page (the probe sets the five items by hand on the open chest; the figures of a rank
+  change are the probe's, e.g. "Rank 3 to 2"), before c40d5d48 | after 87024920, proven by pixels:
+  sideways Text 100 30562 px differ, box (368, 329, 1750, 461): line 2 alone; upright Text 100 31667 px, box
+  (239, 834, 1107, 968): line 2 alone; upright Text 100 with Fireball and Rime Glaive first (two rows of tags
+  on lines 1 and 2) 310667 px. Text 125 and 150 on both phones with the five items of the lead's row: 0 px
+  (those files compose every line for the rows it gets). LOOKED at: Plague Mire's name and tag stand in their
+  line as Longbow's and Hourglass's do; nothing lies on a hairline.
+
+PICKS:
+- D25 (no line of the plan names the place; the carried files do: every composed line holds its words' block at
+  its middle to the half of a unit, some 3.5 over and 4 under, some 4 and 3.5): a block the binder moves stands
+  the lower half of a unit higher where the room is odd, as `lineHigh` already sets the picture.
+- D26 (game-plan/LEAD-RULINGS.md l.653, LR494 (2)(h), says the rows grow and not where their words go; no
+  carried file composes a grown line): the words of a grown line stand at its middle with its picture.
+
+NOT DONE: no still of a grown line in a window (the items of the lead's row do not make one; the test holds
+it on rime_glaive at upright Text 150). The look is the lead's.
+
+## THE TOOLS' REASONS BY THE RULES' DOOR rev 1 (toolTold bound; the stage card's id read from the door), Dec 6, 2026, 6:21 PM MT (clock read)
+
+Branch `agent/screens-2-tool-told`, over my newest head f4a0b5a0 (the chest's list on the phone) with the cards
+builder's 9b23475da727ade32d095d81a6659778be87aff6 merged in (his word of 6:15 PM MT: "Build over 9b23475d";
+main d76bc4f5 and his 6e4c5b19 are under it, and my own f2a9f506, the sheet that rests on borders). For the
+round after T54. The lead's row, 1:47 PM MT: "used to run.card.tool_dim_used; noItem to run.card.tool_dim_hold,
+_banish or _skip by the tool; fixed to run.card.tool_dim_reroll; held to the words of _used [...] Bind when
+his sha comes, red first."
+
+WHAT IT HOLDS (my files over the merge: src/ui/binders/hand-detail.ts, tests/ui/binders/hand-detail.test.ts):
+- THE PLATE OVER A TOOL SAYS THE DOOR'S REASON. `handDetail` takes the door of the tools (`toolTold` by default)
+  as it takes the door of a card; `toolPlate` reads the tool's word and says the plan's line of it (`REASON`):
+  ready none, used and held the words of run.card.tool_dim_used, noItem the line of the tool's own name, fixed
+  run.card.tool_dim_reroll. PICK D5 (the reason read off the tool's own dim, the spent charge alone) ENDS.
+- THE STAGE CARD ON A SHEET IS THE ONE WHOSE ID THE DOOR TELLS (`MountTold.id`, new in 9b23475d): the binder
+  works out no id from the element and the stage, and reads ./stable no more. Not asked by name; built on my
+  pick (D24), because the file's own rule is that it works out no rule.
+RED FIRST: 9aa2020b (the tools: 2 failed, 6 passed; tsc 1 fault, the door not taken), cure b7f7b00f;
+99c75122 (the id: 1 failed, 8 passed), cure 1ee51c64ce86176e06cc390390976e72b7be0de4.
+
+MEASURED on 1ee51c64:
+- hand-detail.test.ts 9 passed. The plate holds the mapping for every tool, every one of the door's five words
+  and both ways of the tool's own dim, on 12 files; and through the rules' own door on four hands (as it
+  stands, every charge spent, fallbacks alone, a reserve going out): the door told held, noItem, ready, used.
+  `fixed` is held by the handed-in door alone: no hand of this test makes the rules tell it.
+- tests/ui/binders with tests/tools/git-reads.test.ts: 93 files, 781 passed, 0 failed, 2 skipped, 5 expected fail
+  (git-reads 39 of the passed).
+- tsc 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule). The cards
+  builder's own tests (tests/sim/cards, tests/sim/chests) NOT run by me.
+
+NOT DONE:
+- No still. The fact that calls the plate (ui.handDetail) and the one line of level_up.ts that reads it are in
+  the apps builder's da6fdc9f, not under this head; the plate is held by the test alone.
+- The line 135 and the line 153 of the cards builder's count in hand-detail.test.ts came in by the merge with
+  his word `id`; I did not edit them (they stand at l.153 and l.171 now, my lines over them).
+
+FAULT I SEE, not mine to cure (STATED from src/ui/binders/level_up.ts l.634 to 636; no test of mine holds it):
+the hand dims a tool where its charge is spent and nowhere else. A tool the door tells noItem, fixed or held
+is not dimmed, and Skip is never dimmed; so on a hand of fallbacks alone the four tools stand lit, refuse the
+press, and say their reason on demand only. 037 rule 5: "A tool with no charge left and a tool that cannot act
+keep today's dimmed states".
+
+PICKS:
+- D23 Reroll's noItem takes run.card.tool_dim_reroll (the lead's mapping names no line of Reroll's on a hand of
+  fallbacks alone; the plan gives Reroll one dim line; told.ts: "both words take the same line of the screen").
+- D24 The stage card's id is read from the door (src/sim/cards/told.ts, `MountTold`: "the id its card's text
+  keys hold"); a stage whose id has no words draws no stage card.
+QUESTION (the lead's): who dims a tool that cannot act? My pick: the owner of level_up.ts sets `off` where
+`toolTold` tells any word but ready, in the three lines that read the charges today.
+
+## THE CHEST'S LIST ON THE PHONE rev 1 (a name takes its lines, the frame as high as its lines, centred in its room), Dec 6, 2026, 6:08 PM MT (clock read)
+
+Branch `agent/screens-2-chest-phone-text`, over the Longbow aslant 45eca938 (itself over the wells efd12d93, taken
+for T54). For the round after T54. The lead's row, 3:56 PM MT: "the faults of the upright phone at Text 150 are a
+row of yours in chest.ts (the picture of the chest not drawn at 125 and 150, the figures of the Reliquary a bare
+line, the bare band under the last row, Plague Mire in two lines)"; 5:41 PM MT: "NEXT as you named, red first".
+
+WHAT IT HOLDS (paths over 45eca938: src/ui/binders/chest.ts, tests/ui/binders/chest-list.test.ts NEW):
+- A NAME TAKES THE LINES ITS WORDS ASK, on every line of a list (`nameRoom`, called in `bindRow`): the lines are
+  those `needOf` of own-words.ts says for the name in its cell; the name, its rank's pill and its tags are laid
+  as the file's own line of that many name lines is; where the file holds no such line, the name keeps its top,
+  is as high as its lines, the tags follow it and the pill stays. So the Reliquary's figures stand right under
+  its name (its line was composed for a name of two), and a name of two on a line composed for one is no longer
+  pressed into its tags.
+- THE FRAME IS AS HIGH AS ITS LINES (`restack` for a list, `ownWindow`): it ends under its last line by as much
+  as it keeps over its first; the file's own window ends on the foot of the last thing it shows.
+- ON A FILE THAT HOLDS NO CHEST THE FRAME STANDS CENTRED IN ITS ROOM (`centred`): between the foot of what is
+  shown over it and the top of what is shown under it, never into the box of the thing under it; the note of
+  more rewards rides with the frame; where the lines ask more than the room, it is a window from the room's top.
+  Where nothing stands over the frame (the sideways phone) its middle stays where the file has it and it never
+  rises over the file's top.
+- NOT TOUCHED: a file that holds the chest (the upright phone at Text 100, the computer, the iPad).
+
+RED FIRST: e6ed7c80 (3 failed, 1 passed). That first test bound fewer ranks than a file's lines by hand, which
+the app never does (src/ui/chest-extras.ts closes those lines before the binder), so its figures of frames and
+rooms were too high; set right in a second red, 82d77564, MEASURED on the binder of 45eca938: 3 failed, 1 passed;
+names 1620 on 16 lists, 75 that ask two lines, 75 faults; frames 26 faults; rooms 149 faults, 0 centred.
+CURE c40d5d484db9f61512cff5961b6d5996c2c341ac.
+
+MEASURED on c40d5d48:
+- chest-list.test.ts 4 passed: names 1620 on 16 lists, 75 that ask two lines, 0 faults; frames 859 with every
+  line whole, 41 that scroll, 0 faults; rooms 74 centred between two things, 7 as low as the box under them
+  lets, 39 that scroll, 89 with nothing over them, 120 with the note, 0 faults.
+- tests/ui/binders with tests/tools/git-reads.test.ts: 93 files, 778 passed, 0 failed, 2 skipped, 5 expected fail
+  (git-reads 39 of the passed; the binders alone 92 files, 739 passed).
+- tsc 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+
+STILLS (scratch, not committed; the Treasure summary, five rewards set by my probe's hand: Longbow, Plague Mire,
+Hourglass, Reliquary, Greatsword, each to rank 2; before 747b8cde built, after c40d5d48 built). A script proves by
+pixels what differs (a pixel differs where any channel differs by more than 8):
+- upright phone, Text 100: 0 px (the file holds the chest; untouched).
+- upright phone, Text 125: 508472 px (16.87%), box 48, 714 to 1131, 1812: the same list, centred in its room.
+- upright phone, Text 150: 825962 px (27.41%), box 48, 635 to 1131, 1958.
+- upright phone, Text 150, Cinder Hatchets first: 784776 px (26.04%), box 48, 627 to 1131, 1958.
+- sideways phone, Text 100, 125, 150: 289317 px (9.60%), 483523 px (16.05%), 615851 px (20.44%).
+LOOKED AT, both sheets and the lists at their own pixels:
+- upright, Text 150, before: the frame from under the title to the gold, the Reliquary's figures a bare line
+  under its name, a bare band under the Greatsword. After: every line its own height, the frame ends under the
+  Greatsword, the band is gone, the frame stands midway between the title and the gold.
+- upright, Text 150, Cinder Hatchets first, before: "Cinder Hatchets" in two lines over its own tag (the two run
+  into each other), "Plague Mire" in two lines over "Damage +33%" (the same), the Reliquary and the Hourglass
+  with a bare line. After: none of the four.
+- upright, Text 125: before the list hung under the title with all the bare room under it; after it is centred.
+- sideways, all three sizes: the same lines, the frame a little shorter and on its old middle; nothing new cut,
+  the frame clear of the gold and of COLLECT.
+
+FAULTS I SEE, not cured here:
+- Sideways phone, Text 100: the second line of the list is some 4 of the file's units higher than the others
+  (the file composes it for two lines of tags; with one line of tags the binder keeps the room). It was so
+  before this rev; STATED from the still and the file, no test holds it.
+- Growth on the sideways phone still goes down only (nothing stands over the frame to centre it on).
+- The lines of a place that pays gold are closed by src/ui/chest-extras.ts, not by this binder (not my file).
+- No still of the list with the note of more rewards or of a place that pays gold: the test holds both (120
+  frames with the note, the way of gold bound through `chestFile`), the look is owed.
+- The stills are of my probe's five rewards; no still of the computer or the iPad was made (their files hold
+  the chest and the test's figures say they are not lists).
+
+PICKS (D18 to D22):
+- D18 "The picture of the chest not drawn at 125 and 150" is NOT cured by drawing it. RULES.md l.105 (rule 16):
+  "The panel is as high as its lines ask and stands centred in its room. The opened chest is not drawn"; the
+  lead's 4:31 AM ruling (no chest on a file that holds none) stands; and the composed files of Text 125 and 150
+  hold no chest themselves (STATED from the files: at 125 the frame is composed from 238 to 630 between the
+  title's foot at 203.5 and the gold at 665, midway, with no room for a chest). What the player sees of that
+  fault, the bare room under the list, is cured by the centring. QUESTION to the lead, my pick: the chest stays
+  undrawn on those two files.
+- D19 "Plague Mire in two lines" STANDS: RULES.md l.100 (rule 11), the name "is never shrunk to its cell; it
+  takes two lines first". What is cured is that every name gets the room of its lines.
+- D20 The room's foot is the top of what is SHOWN under the frame (the gold block without the war chest's pill
+  begins at its plate), but the frame never enters the box of the thing under it (rule 16; chest-lines.test.ts
+  "the rewards lies on chest gold" holds it).
+- D21 On the sideways phone, where nothing stands over the frame, its middle stays where the file has it and it
+  does not rise over the file's top (rule 16 names a room; the file gives it no thing over the frame).
+- D22 A file with no line of that many name lines: the name keeps its top, is as high as its lines, its tags
+  follow, the pill stays (rule 11; no carried file is edited).
+
+## THE LONGBOW ASLANT rev 1 (wired, by the table of the ink held to the pack's record), Dec 6, 2026, 5:38 PM MT (clock read)
+
+Branch `agent/screens-2-aslant`, over the wells over main efd12d93 (taken for T54). For the round after T54.
+The lead's rulings: 3:56 PM MT ("THE THIRD, aslant and 1.2 times as long [...] Wired only when the data gives the
+shape of the ink [...], red first; no number typed") and 4:12 PM MT ("the shape is read from the record of the
+item pack (public/assets/items/pack.json, or the table your item-shapes.ts holds made from it by a script), NOT
+from src/data; one test holds your table to the pack record, row by row").
+
+WHAT IT HOLDS (paths over efd12d93: src/ui/binders/chest.ts, src/ui/item-shapes.ts, src/ui/item-ink.json NEW,
+tests/ui/binders/item-ink.py NEW, tests/ui/binders/item-ink.test.ts NEW, tests/ui/binders/chest-tile.test.ts):
+- THE TABLE `src/ui/item-ink.json`, made by `tests/ui/binders/item-ink.py` (Pillow) from the pack's 56 files: a
+  row a file with the size and the sha256 the pack's row has, and `aslant`: from the picture's middle to its
+  ink's left, top, right and foot when the picture is turned till its file's diagonal stands at the half of a
+  quarter turn. The pack's record gives a file's size alone; where the ink lies when the file is turned is
+  measured on the file. `--check` says whether the table is the one the script makes (MEASURED: it is).
+- THE TEST of the table, `item-ink.test.ts`: every picture of the pack has a row, every row holds the pack's size
+  and sha256, no row is of no picture; no ink lies further from the middle than the turned file reaches. A
+  picture made anew turns it red till the script is run again (the test does not run Python).
+- THE BINDER, `layFields`: in a room NOT broader than high, a weapon taller than the data's measure is turned by
+  the half of a quarter turn less the lean of its file's diagonal, and is as large as its ink fills the room,
+  the ink's middle on the room's; on a card of the fan the card's turn is added. In a broad room it lies as
+  before. No number of it is typed: the turn is of the file's shape, the size of the table's row.
+RED b6b150cb: item-ink.test.ts 2 failed (56 pictures, 0 rows); chest-tile.test.ts 1 failed, 3 passed (147 faults
+in 49 rooms: the Longbow stands). CURE 747b8cde.
+
+MEASURED on 747b8cde:
+- chest-tile.test.ts 4 passed, item-ink.test.ts 2 passed: the Longbow aslant in 49 rooms not broader than high,
+  1.217 times as long as the room is high (432 of its pixels high, its ink aslant 343 by 355); 56 rows, 0 faults.
+- tests/ui/binders: 91 files, 735 passed, 0 failed, 2 skipped, 5 expected fail. git-reads 39 passed.
+- tsc 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+
+STILLS (scratch, not committed; the Treasure summary, five rewards set by my probe's hand; before efd12d93 built,
+after 747b8cde built). A script proves by pixels what differs:
+- upright phone, Text 100: 1875 px (0.06%), all inside the Longbow's tile (box 90, 678 to 198, 792).
+- sideways phone, Text 100: 1884 px (0.06%), all inside the Longbow's tile (box 218, 161 to 328, 274).
+- computer and iPad, Text 100: the same still, 0 px (the bow lies there, as before).
+LOOKED AT, both phones' sheets: the bow runs from the tile's lower left to its upper right, as the Greatsword
+does, its tips inside the well's rim.
+
+MY FAULTS:
+- the bow is thin: aslant it is longer, not broader; in the small tile it is still a faint thing beside the
+  Greatsword.
+- NOT BUILT, as before: in a window that cuts (the upright phone at Text 125 and 150) the picture stands.
+- NOT SHOT: the peak's fan on the phones (the test holds the card's turn; no still), Text 125 and 150.
+- a row of the table is measured for all 56 pictures; only the one weapon over the data's measure is turned.
+
+PICKS:
+- D14 (the ruling says the ink's shape is read from the pack's record; the record holds no ink): a table made
+  from the pack's own files by a script, each row tied to the pack's row by its sha256.
+- D15 (what is ink): every pixel not wholly clear; of the turned picture, every pixel covered by the half or more.
+- D16 (the ruling says 1.2 times as long and no number typed): as large as the ink fills the room, which the
+  table makes 1.217.
+- D17 (a script in Python under tests/ui/binders, as tests/ui/fit/part-edges.py is): it needs Pillow and is not
+  run by npm test.
+
 ## THE WELLS OVER MAIN (chest tile, ONE child over d76bc4f5), Dec 6, 2026, 5:14 PM MT (clock read)
 
 The lead's word of 5:11 PM MT: the Treasure summary's painted wells ride T54 as one child over main d76bc4f5.
@@ -34,7 +643,131 @@ free), no tmp_pack was left. THE LESSON: no grep of a whole tree in a partial cl
 Also: the stamp "5:09 PM (clock read)" of my mail on the wells was reckoned, not read; the clock read 5:08 PM
 right after it.
 
+## THE RESULTS FOLD rev 1 (what scrolls rests on whole rows in every window), Dec 6, 2026, 5:23 PM MT (clock read)
+
+Branch `agent/screens-2-results-fold`, over my damage rows f41f30c9, with main d76bc4f5 merged in (b6cd6cff, clean,
+no file edited by hand). For the round after T54 (the lead's yes of 4:46 PM MT). Files of mine moved over
+f41f30c9, two: `src/ui/binders/results.ts`, `tests/ui/binders/results-sum-in-view.test.ts` (and this report).
+
+THE ROWS, each red first:
+1. Reader 6's first row (the lead's 4:12 PM MT: "by my rule of 8:50 AM (what scrolls rests on whole rows)"; the
+   fold cut the gold's sum through its figures and a row of the damage on the upright phone). RED 4ff0d9bd:
+   results-sum-in-view.test.ts 1 failed, 2 passed; 57 rows cut in 68 windows that scroll. CURE 79986a6d:
+   `listsAtRest` rests every window that scrolls on whole things, not the sideways phone's alone
+   (`restWhole(pane, true, true)`: things side by side, no row's frame grown where the things are not rows).
+2. The lead's yes of 3:52 PM MT to my question (b): "the picture keeps its size in a grown row". RED 4d4703b8:
+   2 failed, 2 passed; 10 faults (a picture 28 x 36 for 28 x 28 on the sideways phone). CURE in 79986a6d:
+   `tallerRow`: the words and the picture go down by the half of what the row grew and never grow.
+3. Reader 6's second row ("on the computer Defeat at 150 keeps Base pay 10 under the fold with about 60 bare rows
+   beneath the list"). RED f1c5700b: 1 failed, 4 passed; of 19 windows of the gold's lines over a sum 16 ended
+   over a bare band (3 to 52.5 units). CURE ef271967: `linesToTheSum`: where a window of the gold's lines hides a
+   line and the block of the sum stands under it, the window takes the bare room down to that block and its
+   whole lines stand apart alike in it. Base pay stays under the fold, with the fade: it does not fit whole.
+
+MEASURED on b6cd6cff (over main d76bc4f5):
+- tests/ui/binders: 90 files, 739 passed, 0 failed, 2 skipped, 5 expected fail.
+- tests/tools/git-reads.test.ts: 39 passed. tsc 0; plan-values --check 0; npm run build 0. Whole npm test NOT run.
+- by results-sum-in-view.test.ts: 0 rows cut in 68 windows that scroll, in 4 families, 72 files; 19 windows of the
+  gold's lines over a sum, 0 with a bare band; 432 rows with a picture, 73 higher than any composed, 0 faults.
+
+STILLS (scratch, not committed; Defeat outside a ring, seed 1, ended by End the run at 00:05; two states: the
+run's own, and six weapons set by my probe's hand). BEFORE is f41f30c9 built, AFTER is ef271967 built (both
+shot BEFORE the merge of main; no still of b6cd6cff). A script proves by pixels whether after differs:
+- computer Text 150: differs (2.23% own, 8.82% six). Text 100 and 125: the same still, 0 px.
+- iPad Text 150: differs (1.25%, 4.61%). Text 125: differs (1.86%).
+- upright phone Text 100: differs (7.67%). Text 125: 324 px, Text 150: 108 px (the bar's thumb alone).
+- sideways phone Text 100: differs (0.77%, 0.89%). Text 150: the same still, 0 px.
+Victory NOT SHOT (my probe does not reach it): the first clear at Text 150 and the unopened chests at 125 of
+reader 6's row are held by the test alone.
+
+MY FAULTS, looked for in every sheet:
+- upright phone Text 100: the fold now rests under the head "Damage by weapon"; no row of the damage shows
+  before a scroll, where before the first row showed with its frame's foot under the fold (its words whole).
+- iPad Text 150, six weapons: two rows show where three showed; the first row's frame grew to about one and a
+  half its height with bare room over and under its words (LR494 (2)(h): the rows grow alike).
+- iPad Text 150 and sideways phone Text 100, the run's own: two lines of the gold stand far apart (about a
+  line's height of air) where a bare band was.
+- seen in BEFORE and AFTER alike (not of this child; cause UNKNOWN): iPad Text 125, six weapons: the second row
+  stands higher than the others.
+- NOT BUILT: on the upright phone at Text 150 Defeat shows the banner and two lines of the gold in its window;
+  the record's own room, not moved.
+
+PICKS:
+- D12 (no line gives the room between the gold's lines and the sum where the lines scroll): none; the window
+  ends where the block of the sum begins, whose own top keeps its rule's room.
+- D13 (LR494 (2)(h) speaks of rows; the upright phone's window holds things that are not rows): they stand
+  apart alike and none grows.
+
+QUESTIONS, each with my pick:
+1. Upright phone Text 100: the head alone at the fold. (a) as built; (b) the head goes under the fold with its
+   rows; (c) the things over it stand closer by what the first row lacks, where it lacks less than the plan's
+   third of a row. MY PICK: (a), as the rule reads; (c) is the one a player would like best and needs your word.
+2. iPad Text 150: a frame grown by a half. MY PICK: it stands (LR494 (2)(h)); the other way is air between the
+   rows and no frame grown, on your word.
+
 ## Revs (newest on top)
+
+### G2 T54 CAPTION REST rev 1: a tool's plate rests as the sheet does (Dec 6, 2026, 4:34 PM MT)
+
+The lead's ruling of 2:16 PM MT on the fault "the tool's caption lies over the last line of the card above it":
+"it rests as the sheet does, its top on a border of a line of the card above; red first". Branch
+`agent/screens-2-t54-caption-rest`, over 0a3bf342 (the hand sheet, TAKEN). Files of mine only:
+`src/ui/binders/hand-detail.ts`, `tests/ui/binders/hand-detail.test.ts`, this file. No line of level_up.ts,
+compose.ts, paint.ts or src/app was written.
+
+RED FIRST, four times, each red measured over the commit before it (hand-detail.test.ts, 1 failed, 7 passed):
+89a2461f8 (the strict rule: 69 of 96 plates cut a line), 4cfdfd025 (rows of words, bounded by a line: 49 faults)
+with its cure f04f42f7b; 57b68a7be (25 faults) with da339643c; adb083032 (22 faults) with 3b856debb; 8c39252ca
+(15 faults) with a8aa777ed, the head's code. The three later reds each came from a STILL that showed a fault the
+green test did not see:
+- the computer: the plate's top through the upper row of "Your mount gains / Ember Hooves". The line stands
+  beside an icon; the painter breaks it in the room the icon leaves, so the rows my sum gave were not the rows
+  drawn. Now words beside an icon, and words that ask more than their box, stand WHOLE: no edge inside their box.
+- the upright phone: a plate moved up through the pips for half a unit of a line's air under it. Now a row is as
+  high as its letters (the leading is air an edge may stand in) and a small picture (no taller than a tool: a pip,
+  a picture beside a line) is a thing as a row is.
+- the upright phone again: to clear a picture by half a unit the plate grew over whole rows, onto the foot of
+  the card's picture. Now the plate may stand tighter about its words by half the air of a side.
+
+WHAT HOLDS (`restOver`, `thingsUnderPlate`, `rowsIn`; the test of the name "A TOOL'S PLATE RESTS AS THE SHEET
+DOES"): over every tool of the twelve carried hands (four windows, Text 100, 125, 150), with a charge and without,
+the plate's top and foot cut the fewest things any of its places cuts (none where one cuts none); of places that
+cut as little its foot is the nearest to its tool, then its top the nearest to where its lines ask it; its words
+stand together in its middle. Its places: the foot where it was laid or on a border up to a line of its words
+over that; the top where its lines ask, on a border up to the height of its words over that, or lower by half the
+air of a side. The test also holds that it meets both plates that stand as laid and plates that gave, and that
+more plates cut nothing than cut something.
+
+FIGURES (STATED: the test's own counts printed by a line added for the run and taken out again; no test holds the
+numbers themselves): of 96 plates 88 cut nothing (27 on 0a3bf342 by the first, strict count of whole boxes: another sum, not to be set beside this one), 8 cut one thing; 35
+stand as laid, 61 gave: 15 stand tighter, 12 grew by more than a line of their words. The 8: the iPad at Text 125,
+Hold and Banish without a charge (a line beside an icon of the card above, which is whole and taller than the
+give); the sideways phone at Text 125 and 150, six plates of Banish and Skip (a row of the ride's pane or the
+tool Hold). The most grown: the computer at Text 150, Hold and Banish without a charge, 113.5 over 184.75.
+
+STILLS (scratch, not committed: the built game with the two call lines the apps builder writes, in a scratch
+patch of level_up.ts never committed; six plates a window, before = 0a3bf342's code, after = a8aa777ed; the script
+proves every still differs from the hand at rest and that a plate moved in every window). Four sheets mailed.
+MY FAULTS ON THEM, all SEEN, none measured:
+1. Sideways phone, Banish without a charge: to stand clear of the tool Reroll (its foot was cut by the plate's
+   top) the plate grew over Reroll whole: a slab about twice its words high, bare air over and under them. By the
+   rule; my question to the lead is whether a bare slab is better than a cut foot of a tool.
+2. The computer, Reroll and Hold with a charge: the plate hides the row "Your mount gains" whole and stands under
+   the card's rule; the second row of that line ("Ember Hooves") is hidden with it. Nothing is cut, but a line of
+   the card above is unread while the finger rests there (as with a sheet).
+3. The iPad without a charge: the plate hides "Chills." of the row "ahead. Chills." from its side (a plate is
+   narrower than the card it lies over: a row is hidden in part sideways, never cut along its length).
+4. Text 125 and 150 were not shot: the eight plates the count names are known by the sum only.
+
+PICKS (the ruling of 2:16 PM names the top and no bound): D8 the foot rests too, upward only (under it the finger
+rests on the tool); D9 a plate may hide a whole row of anything; D10 the foot gives by a line of its words at the
+most, the top by the height of its words; D11 the plate may stand tighter by half the air of a side; and: its
+words stand together in its middle; a small picture is one no taller than a tool; where rows are not sure the
+whole box stands.
+
+MEASURED on a8aa777ed: tests/ui/binders 89 files, 731 passed, 0 failed, 2 skipped, 5 expected fail
+(the four hand tests among them); tsc 0; plan-values --check 0; npm run build 0.
+NOT RUN: the whole `npm test` (the lead's rule of the disk).
 
 ### G2 T54: THE DAMAGE'S WINDOW RESTS ON WHOLE ROWS WHERE THE HINT MADE IT SHORTER (Dec 6, 2026, 3:44 PM MT)
 
@@ -351,6 +1084,50 @@ three are measured; a sheet of the built moment in the four windows with your ow
 of 12:19 PM MT (the stage card whole on the detail on demand). Branch `agent/screens-2-lent-hand`, over my T53
 sha 21aa95ce. Files of mine: `src/ui/binders/hand-parts.ts`, `src/ui/binders/hand-detail.ts` (new), their tests.
 No line of level_up.ts, compose.ts or src/app was written.
+
+#### LENT HAND REV 3 CHILD, `handWordsDrop` FOR THE PAINT'S FRAME (Dec 6, 2026, 2:31 PM MT)
+
+The apps builder's ask of 2:19 PM MT: "the paint's frame wants [...] HOW FAR OVER IT THEIR FALL BEGINS [...] your
+`roomOver(elements, word)` in src/ui/binders/hand-parts.ts, which is not exported. Will you export it under a
+name of yours (say `handWordsDrop(elements, word): number` [...]), no line else changed?" Two commits over
+f2a9f506 on `agent/screens-2-hand-sheet`: RED 20a2b240 (1 failed, 9 passed; tsc red on the missing name), then
+the export: `handWordsDrop(elements, word)` returns `roomOver`, no other line of hand-parts.ts changed;
+`wordsEased` not touched. The test (tests/ui/binders/hand-words.test.ts) holds that it is the very lift of the
+words where their fall is none, that it changes nothing it is given, and that it is over none on the computer
+and the iPad. MEASURED on the export's commit: the four hand tests (hand-words, hand-parts, hand-detail,
+hand-flight) 4 files, 37 passed, 0 failed; tsc 0; plan-values 0; build 0. The binders' folder NOT RUN again (one
+exported name; its last whole run was on 55466751). No still: nothing drawn changes.
+
+#### LENT HAND REV 3, THE SHEET RESTS ON BORDERS (Dec 6, 2026, 2:13 PM MT; newest of this row, set here so that it meets no other branch's lines of this file)
+
+The lead's fault (3) of 1:23 PM MT: "on the upright phone the sheet over the first card ends through the name
+of the second card [...]: the sheet ends on a border of a card or between two cards, never through a line of
+words." Branch `agent/screens-2-hand-sheet`, a child of 424979d5. Files: `src/ui/binders/hand-detail.ts`, its test.
+RED 0a54dd23 (1 failed, 6 passed), CURE 69351724; RED c129c711 (1 failed, 6 passed: the shortest rest rose over
+the title and the ride's figures on the iPad at T150), CURE 55466751, the head's code.
+WHAT HOLDS (`rest`, `thingsAbout`): a sheet's top and foot cut through no other card (with its tags), no tool, no
+strip of the build and no line of words; it hides whole only a card, a tool or the strip, never a line of the
+title or of the ride's figures; its own card stays whole under it; it stays on the page. Where the sheet as first
+laid (begun at its card, as tall as its lines) does all that, it stands as it stood (held by the test; the
+computer's and the iPad's stills are the same pixel for pixel before and after, MEASURED by the sheet's script).
+PICK D7 (hand-detail.ts, `rest`; the lead's words name a border and a place between two cards, no line says
+which): else the SHORTEST rest stands; of two as short, the one nearest the card's top.
+MEASURED on 55466751: tests/ui/binders 89 files passed; 728 passed, 5 expected fail, 3 skipped, 0 failed (the
+third skip: chest-lesson's record against its source, the new clone held no blob of research/; the 96 blobs
+fetched, chest-lesson alone: 5 passed, 0 skipped). The four hand tests: 4 files, 36 passed. tsc 0. plan-values 0.
+build 0. NOT RUN: the whole npm test.
+STILLS (scratch, mailed): four windows, before (424979d5's hand-detail.ts) over after, the sheet over each card
+of a pick that brings a stage and the plain sheet over the first. STATED: a scratch build with the two call
+lines in level_up.ts (never committed); the fact and what the pick tells are set by the probe's hand.
+MY LIST OF FAULTS. (a) Upright phone, the second card with a stage: the sheet hides the third card too and a
+third of it is bare (78.5 of 279.5 units). (b) The first card with a stage hides the strip of the build (upright
+and sideways phone): the sheet begins under the title. (c) Upright, the last card with a stage hides the first row
+of tools whole. (d) Larger Text sizes on the phones: a plain sheet already hides a second card (the cards are
+short there); sideways T150 with a stage hides all three cards. (e) The apps builder's two, seen on the upright
+phone: the sheet's lines stand tight under the name (`New`, the element's plate, the text: no air between them),
+which is of the plain look the lead keeps for Brandon's letter; and the tool's caption lies over the last line of
+the card above it: the caption is NOT rested by this cure (PICK D6 stands), a row if the lead wants it.
+(f) Not shot: T125 and T150 (held by the test on every file of hand_standard).
 
 ROW A, THE DROP OF THE WORDS. RED 7d4f8a1c (tests/ui/binders/hand-words.test.ts, 8 of 9 failed). CURE 3415c92f:
 `handParts(elements, shares, steady, frame)` draws the frame's `stage`: the words LEVEL UP (the element of

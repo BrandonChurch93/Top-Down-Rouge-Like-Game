@@ -30,6 +30,8 @@ import { FlatPicture } from './flat-picture';
 import { GroundCap } from './ground-cap';
 import { GrownBoxes, LaidBoxes } from './laid-box';
 import { StoodPictures, standsWhole } from './stood-cut';
+import { OwnMarks } from './own-marks';
+import type { OwnMark } from './own-marks';
 import type { LaidBox } from '../../contracts/world';
 
 /** The name of the scene's one picture that no pixel shows (LevelView, `warm`; R134): the scene's child, after the field and before the frame. */
@@ -570,6 +572,8 @@ export class LevelView implements LevelScene {
   setSinceEnd(steps: number | null): void {
     if (steps !== null && !(steps >= 0 && Number.isFinite(steps))) throw new Error(`setSinceEnd: the steps since the end are a number of zero or more, or null; got ${steps}.`);
     this.toldSinceEnd = steps;
+    // The model's marks age by the same count after the end (model.ts, stoodFor): a body's flash, a spark, a number.
+    this.model.setSinceEnd(steps);
   }
 
   /** The word of the Damage numbers in force (setDamageNumbers; the setting's start where none was handed): for a test that sets it in Settings and reads it on the field. */
@@ -598,6 +602,19 @@ export class LevelView implements LevelScene {
   }
   set markLine(on: boolean) {
     this.model.markLine = on;
+  }
+
+  /**
+   * The switch of the edges over the weapons' shapes of this view (kinds.ts, MARK_EDGES_LISTED, by which it
+   * starts; model.ts, SceneModel.markEdges): whether every danger mark that hurts is listed once more, after
+   * the last weapon's shape, as its two edge lines. For a test and a dev page's measure with and without the
+   * edges; the game sets it nowhere.
+   */
+  get markEdges(): boolean {
+    return this.model.markEdges;
+  }
+  set markEdges(on: boolean) {
+    this.model.markEdges = on;
   }
 
   /**
@@ -710,7 +727,11 @@ export class LevelView implements LevelScene {
     // its end (src/sim/contract/types.ts, CapRow), the same three words. To undo: a word handed by the app.
     this.sink.capRow = state.meta.capRow.name;
     this.fade(state, alpha);
-    this.lay(this.world, this.model.list(state, alpha));
+    const list = this.model.list(state, alpha);
+    this.lay(this.world, list);
+    // What ownMarks answers from: this picture's list, who laid its marks, and the container as it was set.
+    const box = this.world.box;
+    this.own.picture(state, list, box.scale.x, box.pivot.x, box.pivot.y, box.rotation, box.position.x, box.position.y);
   }
 
   /**
@@ -1257,6 +1278,26 @@ export class LevelView implements LevelScene {
     pixi.state.forceState(this.believed);
   }
 
+  /** What ownMarks answers from (own-marks.ts): the last picture's marks and who laid them. */
+  private readonly own = new OwnMarks();
+
+  /**
+   * THE MARKS OF ONE BODY IN THE LAST PICTURE, AS PAINTED (ROW A of the lead's mail of Dec 6, 2026, 6:34 PM MT,
+   * for the apps builder's edge marker that gives way; own-marks.ts says the picks): for the id of a body
+   * (an enemy's or a boss's own id of the rules), every danger mark it laid that stood in the last draw(),
+   * each with the rules' id of its hazard, its `phase` (`tell` or `live`) and its own place `x`, `y` as the
+   * picture has it, in the canvas's pixels as resize() gave them (a fan's apex, a round mark's middle, a
+   * lane's first end; the shake counted). With a box of the canvas in the same pixels (two corners, either
+   * way round), `over` says of each whether the box touches THAT mark as painted (the mark's shape grown by
+   * the paint's outset, its cuts kept), never false where its paint lies under the box; with no box, false.
+   * An empty list: the body laid no mark that stands, or no picture was drawn yet. Read only: it changes
+   * nothing of a picture. The list and its entries are the scene's own, used again at the next asking and
+   * true until the next draw(): copy what you keep.
+   */
+  ownMarks(id: number, x0?: number, y0?: number, x1?: number, y1?: number): readonly OwnMark[] {
+    return this.own.of(id, this.markOutset, x0, y0, x1, y1);
+  }
+
   /** The list of the last picture laid, kept for `inMarkOf` alone. */
   private lastList: readonly DrawItem[] = NO_ITEMS;
 
@@ -1535,6 +1576,8 @@ export class LevelView implements LevelScene {
     if (this.ghostOf >= 0) this.dropGhost();
     // A level's end: the makers' kept boxes are forgotten (laid-box.ts, GrownBoxes).
     this.grown.clear();
+    // And the marks of the last picture (own-marks.ts): no picture stands.
+    this.own.reset();
   }
 
   /** How many parts the last picture laid, and how many the pool holds: for the measure of the dev page. */
