@@ -356,6 +356,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * that stood. Null: none is.
    */
   let pick: { pointer: number; id: string; screen: string; along: number | undefined } | null = null;
+  /**
+   * The finger pressed on a button of the Banish prompt and not yet lifted (the lead's ruling of Dec 6, 2026,
+   * 9:25 PM MT: CANCEL and BANISH answer at the lift, not at the finger down): its pointer. Null: none is.
+   */
+  let answer: number | null = null;
   /** The pointer heard last was a finger's, not the mouse's: the mouse's place, if it ever had one, is stale and has no focus. */
   let fingerLast = false;
   /** A finger's press on a control inside a list that scrolls, held until it lifts or drags (src/app/inputs/tap.ts). */
@@ -1269,6 +1274,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const on = core.ui().handFocus ?? null;
     return on !== null && 'card' in on;
   };
+  /** True while the Banish prompt stands over the open hand (the rules' own word, `banishAsk`). */
+  const prompted = (): boolean => {
+    const overlay = core.state()?.run.overlay ?? null;
+    return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
+  };
   const onPointerDown = (e: PointerEvent): void => {
     if (!core.pressed()) return;
     lastDevice = 'pointer';
@@ -1308,6 +1318,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (under !== null && core.handRest({ id: under.id, name: under.name })) {
       taps.begin({ pointer: e.pointerId, id: under.id, screen: screenKey(), x: p.x, y: p.y, along });
       rest = e.pointerId;
+      e.preventDefault();
+      return;
+    }
+    // A FINGER ON A BUTTON OF THE BANISH PROMPT answers at its lift, as a card is chosen (reader 6's table 27:
+    // "CANCEL and BANISH both answer at the finger down", ruled a fault by the lead, Dec 6, 2026, 9:25 PM MT;
+    // kit/addenda/037-level-up-is-a-moment.md l.112 says it of a card: "a press and a release on the same card").
+    // The lift answers where the finger stayed on its landing, on the button pressed.
+    // PICK (the ruling names the finger): the mouse, the keys and the controller answer the prompt at the press
+    // as they did (game-plan/SCREENS-run.md l.1050: "Mouse click, touch tap, keyboard ... or controller `A`").
+    if (!byMouse && hit !== null && prompted()) {
+      taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
+      answer = e.pointerId;
       e.preventDefault();
       return;
     }
@@ -1354,6 +1376,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // that slides): a finger that leaves its landing, by the stick's dead zone as a tap in a list is told,
       // chooses nothing at its lift; the rest is still counted and the sheet stands until the lift, which alone
       // closes it as the rule says.
+      const p = toCanvas(e);
+      taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
+      return;
+    }
+    if (answer === e.pointerId) {
+      // A finger that leaves its landing on a button of the prompt answers nothing at its lift (as on a card).
       const p = toCanvas(e);
       taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
       return;
@@ -1410,6 +1438,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
       return;
     }
+    if (answer === e.pointerId) {
+      answer = null;
+      const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
+      taps.drop();
+      if (tap !== null && core.pressed() && tap.screen === screenKey()) {
+        const hit = controlAt(tap);
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+      }
+      return;
+    }
     if (drag !== null && drag.pointer === e.pointerId) {
       drag = null;
       // The finger lifted where it landed: a tap. The control under the landing acts now, if it is still the one
@@ -1433,6 +1471,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     drag = null;
     taps.drop();
     pick = null;
+    answer = null;
     if (rest !== null) { rest = null; core.handLift(); }
     mouse.held = false;
     core.steer(0, 0);
