@@ -8,6 +8,48 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 7, 2026, 5:20 AM MT, THE TWO RECORDS THAT PLAY A STORED RIDE MADE ANEW OVER THE JOINED HEAD, BOTH it.fails OUT; THE PHIAL'S MEASURE LOST ITS HEAVIEST CASE (the lead's order of 4:18 AM and ruling of 4:54 AM MT). Branch agent/world-bodies-t56-rides, over trial/t56-join 86ef8dcadbe95dd3b3af5cf2ae5905d693b57d3d. Working minutes 5496. No take made. No ride recorded by me.
+
+THE CHECK THAT IS WEAKER TONIGHT, in one plain line: the measure of what a Freeze by the Stillwater Phial costs has lost its heaviest case (the sideways phone, 94 held in view, 99 held after the touch): the rides recorded anew give no Phial on the sideways phone at all, and the heaviest real Freeze the record now holds is 41 held in view (the computer).
+
+WHAT THE BRANCH HOLDS over 86ef8dca, four commits, each with the trailer:
+- 1ceb878a: `assets-src/body-common/boss-flash-proof.py` and `src/world/bodies/dev/boss-flash.mjs` as they stood at aa3e464f (the tool names the hit's colour; the proof measures by lightness).
+- e3eda53a: `src/world/bodies/dev/ice-phial.mjs` no longer stops where a case's rides touch no Phial: it leaves the case out and says it in the facts (`notHad`); it stops where no real case is had at all. The sideways phone's case now names both stored rides of that window.
+- 2dd06996: `assets-src/body-common/proof/boss-flash.json` and its sheet anew; `tests/world/bodies/boss-flash.test.ts` with its sums case an `it` again; `assets-src/body-ice/phial-proof.py` writes `notHad` and `heaviest`; `assets-src/body-ice/phial-heaviest.json`, a copy by script (no figure typed) of the sideways phone's case out of the record as commit 5ed261c8 held it.
+- this commit: `assets-src/body-ice/proof/phial-measures.json` and its two sheets anew (the sideways phone's sheet of main 7e5612b0 is removed: its case is not of this tree); `tests/world/bodies/ice-phial.test.ts` with its sums case an `it` again, the real cases two, the case not had held by name, and the heaviest held; my two `it.fails` rows out of `tests/tools/skips.list.ts`; this entry.
+BETWEEN THE COMMITS, said as it is: 2dd06996 alone is red in `tests/tools/skips` (the boss's row still listed, its it.fails gone); the handed sha is the last.
+
+THE RUNS THAT MADE THE RECORDS, each alone, niced, in a full tree (non-body proof pictures cleared from it, the lead's ruling of 12:44 AM MT):
+- on 1ceb878a: tsc 0 (4:20:58 AM); `node src/world/bodies/dev/boss-flash.mjs` 0 (4:32:55 AM): the stored ride judged/la1-5-none-seed-20261202-phone-upright.json PLAYED, not refused. `node src/world/bodies/dev/ice-phial.mjs` 1 (4:37:40 AM), word for word: "no ride of the case "phoneSideways" touches a Stillwater Phial (judged/la1-1-none-seed-20261202-phone-sideways.json): it needs another ride".
+- `node src/world/bodies/dev/phial-scan.mjs` on that tree, every stored ride with the rules alone (4:38 to about 4:53 AM): judged/la1-1-none-seed-20261202-phone-sideways.json "phials born at never" in 49111 steps; judged/la1-5-none-seed-20261202-phone-sideways.json "phials born at never" in 17327 steps. Named to the lead at 4:53 AM; his ruling of 4:54 AM: my pick, yes, with four clauses.
+- on e3eda53a: `node src/world/bodies/dev/ice-phial.mjs` 0 (4:54:49 to 5:18:42 AM); then the two proof scripts in the builder's checkout.
+
+MEASURED, boss-flash.json (stills of 1ceb878a; upright phone 1179x2556; the boss enemy_la1_powder_badger): THE COLOUR READ: the capped pulse #FFF4DE as the page's painters hand it (`colours.cappedPulse`), and the whole shape of the lever measured #FFF4DE, 75.1 percent of its blown out pixels (`colours.wholeShapeMeasured`, `wholeShapeShare` 0.7515); white counted from L* 90. As built the boss is a whole white shape in 0 of the 60 frames of the thickest second; as it stood in 3; reduced 0; off 0. The flag stands on 286 of the fight's 7261 steps (3.9 percent), at most 9 of 60 in one second; reduced 199 steps, off 0.
+
+MEASURED, phial-measures.json (stills of e3eda53a; 120 pictures a way; A SOFTWARE DRAWING, a phone's own chip UNKNOWN):
+| case | ride | held in view (baked) of in view | draws: colour alone, on every held body, game as built | on every held body over the colour alone, median / 95th | as built over the colour alone |
+|---|---|---|---|---|---|
+| wide | replays/la1-1-none-seed-0.json, step 11293 | 41 (40) of 42 | 7, 87, 7 | 1.036 / 1.023 | 0.993 / 0.991 |
+| upright phone | judged/la1-1-none-seed-20261203-phone-upright.json, step 30306 | 38 (38) of 42 | 26, 104, 26 | 1.028 / 1.084 | 0.996 / 0.982 |
+| the stand-in (computer, every body of the fullest view held) | judged/la1-1-none-seed-20261202-wide.json, step 44283 | 178 (177) of 178 | 15, 369, 15 | 1.149 / 1.145 | 0.989 / 0.979 |
+| sideways phone | NOT HAD | no stored ride of this window touches a Phial | | | |
+`heaviest.now`: wide, 41 held in view. `heaviest.everMeasured`: 94 held in view of 95 on the sideways phone ("held 0 before the step, 99 after"), record tree 75824f66, `madeAnew` false, `ofThisTree` false; `weakerThanEverMeasured` true. The test holds each of these by name.
+
+THE LEAD'S CLAUSE 3 (a set case of 99 held on the sideways window, only if under ten minutes): NOT DONE, and why: the page's stand-in holds EVERY living body of a view or none (`dev.ts`, standInAll); a set count wants a new lever of the page, its test and a second run of the probe (24 minutes this morning).
+
+WHAT A FRESH EYE WOULD FAULT (the painter's word, by the kinds of kit/FAULTS.md; no picture gets a number):
+- the boss's sheet: `flicker or pop`, milder than the white: a pale wash comes and goes on him three frames at a time. `one thing reads as another`: the knight's pale blade arc crosses the boss in every way, Flashing off too, and at a glance reads as a flash; it is the level's own and is counted out.
+- the Phial's sheets: `one thing reads as another`: with the colour alone a held Boar Raider stays brown inside his ice, and the held state is read by the crystals, not by the body. The trial: `flat or plastic material`, the body's lights pressed under one colour, and its dark edge gone pale. On the upright phone a held body stands half behind a chest and a pick-up: `parts pass through each other` is not it (they are laid in order), but the body is hard to find there.
+- `assets-src/body-ice/phial-faults.txt` is of the stills of Dec 6 and is NOT written anew.
+
+A STEP OF MINE OUTSIDE A FILE, said: my clone's `origin/main` still named 6315bbcc, and a first boss sheet took that name. I read the remote's main without a pack (`git ls-remote`: 82bb6099), saw that commit already in my clone and an ancestor of my head, set the ref to it by `git update-ref`, and made the sheet again as "main 82bb6099". No fetch.
+
+DISK, MEASURED free: 2,453 MB (4:19 AM), 2,253 MB (4:53 AM), 2,191 MB (5:18 AM).
+
+NOT RUN: the whole `npm test`. THE MEASURES OF THE HANDED SHA (the two tests, tests/world/bodies whole, tests/tools/skips, tsc, the quick list, the build) are made on it after this commit and stand in the mail of the hand-in: a commit cannot hold its own measure.
+
+OWED, not mine: a sideways-phone judged ride that meets a Stillwater Phial (the lead orders it of the capture builder for the round after). OWED, mine, the day it is stored: the record anew, the case back among the real ones in the test, `phial-heaviest.json` left as the older measure or dropped if the new one is as heavy.
+
 ## Dec 7, 2026, 2:33 AM MT, THE OUTLINE'S RECORD MADE ANEW ONCE ON THE JOINED HEAD OF THE MOVERS ROUND (the lead's rulings of 12:44 AM and 2:10 AM MT). Branch agent/world-bodies-t56-judge, ONE commit over trial/t56-join f53f743e7c0ea3d1e0f1402cf2f5981d4dc941b8. Working minutes 5329. No take made.
 
 WHAT IT HOLDS: `assets-src/body-common/proof/outline-judge.json` made anew by its own tools on the clean tree f53f743e, and this entry. Nothing else: no code, no test, no picture; public/assets and packs.json untouched.
