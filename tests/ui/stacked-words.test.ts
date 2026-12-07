@@ -65,8 +65,20 @@ interface Stack {
   unit: number;
   /** The row of like plates the block stands in (its file, its piece, its plate's top), and the baselines of its two words. */
   row: string; lines: [number, number];
+  /** The block's ink down the still: the head of the upper word's capitals and the lower word's line; and the middle of the plate's lit flat face. */
+  ink: [number, number]; middle: number;
 }
 const stacks: Stack[] = [];
+/** The blocks of the cells of a stat's plate: a plate with more words than two, each a label over its figure in a box of its own. */
+const celled: Stack[] = [];
+/** The words of a plate as cells, a label over its figure in each: every box across holds two words, one over the other, each told on one line; null where they are no such cells. */
+function cellsOf(words: readonly Word[]): [Word, Word][] | null {
+  const boxes = new Map<string, Word[]>();
+  for (const word of words) boxes.set(`${word.rect.x} ${word.rect.width}`, [...(boxes.get(`${word.rect.x} ${word.rect.width}`) ?? []), word]);
+  const cells = [...boxes.values()].map((pair) => [...pair].sort((p, q) => p.rect.y - q.rect.y));
+  if (cells.length < HALF || cells.some((pair) => pair.length !== HALF || pair.some((word) => (word.told?.length ?? 1) > 1 || word.valign !== 'middle'))) return null;
+  return cells as [Word, Word][];
+}
 /** The pieces with a face on which a carried file stacks two words, each with a file that does. */
 const seen = new Map<string, string>();
 let files = 0;
@@ -107,10 +119,13 @@ beforeAll(async () => {
       const dying = new Set<string>();
       for (const [i, words] of on) {
         const plate = items[i]!;
-        if (plate.kind === 'text' || plate.piece === undefined || words.length !== HALF) continue;
+        if (plate.kind === 'text' || plate.piece === undefined) continue;
+        // THE CELLS OF A STAT'S PLATE: more words than two on a plate whose figure may carry a mark (`figures`), every one a label over its figure in a box of its own.
+        const cells = words.length > HALF && STACKS.figures[plate.piece.part] !== undefined ? cellsOf(words) : null;
+        if (words.length !== HALF && cells === null) continue;
         const edge = EDGES[plate.piece.part];
-        const [upper, lower] = [...words].sort((p, q) => p.rect.y - q.rect.y) as [Word, Word];
-        if (edge?.flat === undefined || upper.lines !== 1 || lower.lines !== 1 || (upper.told?.length ?? 1) > 1 || (lower.told?.length ?? 1) > 1) continue;
+        for (const [upper, lower] of cells ?? [[...words].sort((p, q) => p.rect.y - q.rect.y) as [Word, Word]]) {
+        if (edge?.flat === undefined || (cells === null && (upper.lines !== 1 || lower.lines !== 1)) || (upper.told?.length ?? 1) > 1 || (lower.told?.length ?? 1) > 1) continue;
         // One over the other: the lower word's box under the upper's; on a plate whose block closes for its figure's mark (`figures`) the two boxes may lap, and the lower's middle is under the upper's foot.
         const lap = upper.rect.y + upper.rect.height - lower.rect.y;
         const closes = STACKS.figures[plate.piece.part] !== undefined;
@@ -130,14 +145,15 @@ beforeAll(async () => {
         if (marks !== undefined && (hang === null || figure === null || deep === null || edge.face === undefined)) throw new Error(`${screen}/${name}: the mark of "${lower.text}" or its plate's ground is not told`);
         const ground = edge.face === undefined ? null : litRows({ top: plate.rect.y + edge.face[1] * scale, foot: plate.rect.y + plate.rect.height - edge.face[3] * scale });
         if (first === null || last === null || caps === null || upper.unit === undefined) throw new Error(`${screen}/${name}: the line of "${upper.text}" or of "${lower.text}" is not told`);
-        stacks.push({
+        (cells === null ? stacks : celled).push({
           file: `${screen}/${name}`, part: plate.piece.part, words: [upper.text, lower.text], unit: upper.unit,
           over: first - Math.round(caps) - rows.first, under: rows.last - (last - 1),
           off: (first - caps + last) / HALF - (face.top + face.foot) / HALF,
           clear: tail === null ? null : rows.last - tailRow(last, tail),
           mark: marks === undefined || last === null || first === null ? null : { clear: ground!.last - tailRow(last, hang!), gap: last - figure! - first, least: deep! + TAIL_CLEAR_PX, lap },
-          row: `${screen}/${name} ${plate.piece.part} y${plate.rect.y}`, lines: [first, last],
+          row: `${screen}/${name} ${plate.piece.part} y${plate.rect.y}`, lines: [first, last], ink: [first - caps, last], middle: (face.top + face.foot) / HALF,
         });
+        }
       }
       if (dying.size === 0) continue;
       const ys = (list: readonly Item[], word: string): number[] => list.filter((item) => item.kind === 'text' && item.text === word).map((item) => item.rect.y);
@@ -242,6 +258,27 @@ describe('two words, one over the other, alone on one button', () => {
     expect(near.slice(0, 6).map(said), `${near.length}`).toEqual([]);
     expect(tight.slice(0, 6).map(said), `${tight.length}`).toEqual([]);
     expect(wide.slice(0, 6).map(said), `${wide.length}`).toEqual([]);
+  }, STACKS_MS);
+
+  it('THE CELLS OF A STAT\'S PLATE (the pause\'s four: Time, Gold so far, Hits taken, Kills): the labels over their figures are one block in the middle of the plate\'s lit flat face, the cells of one row on the same two lines, the mark\'s room kept', () => {
+    const plates = new Map<string, Stack[]>();
+    for (const s of celled) plates.set(s.row, [...(plates.get(s.row) ?? []), s]);
+    // The block of a plate is all its cells: from the head of the capitals of its first row of labels to the line of its last row of figures.
+    const blocks = [...plates.entries()].map(([row, cells]) => {
+      const lines = [...new Set(cells.map((s) => s.lines[0]))].sort((p, q) => p - q);
+      return { row, rows: lines.length, off: (Math.min(...cells.map((s) => s.ink[0])) + Math.max(...cells.map((s) => s.ink[1]))) / HALF - cells[0]!.middle, uneven: lines.some((line) => new Set(cells.filter((s) => s.lines[0] === line).map((s) => s.lines[1])).size !== 1), cells };
+    });
+    const off = blocks.filter((b) => Math.abs(b.off) > MIDDLE_PX + HAIR);
+    const uneven = blocks.filter((b) => b.uneven || b.cells.length % b.rows !== 0);
+    const near = celled.filter((s) => s.mark === null || s.mark.clear < TAIL_CLEAR_PX * s.unit || s.mark.gap < s.mark.least - HAIR);
+    const screens = [...new Set(celled.map((s) => s.file.split('/')[0]!))].sort();
+    const byRows = [...new Set(blocks.map((b) => b.rows))].sort().map((n) => `${n}: ${blocks.filter((b) => b.rows === n).length}`).join(', ');
+    console.log(`stacked-words: the cells of a stat's plate: ${celled.length} cells on ${blocks.length} plates of ${screens.join(', ')}; plates by their rows of cells: ${byRows}; farther than ${MIDDLE_PX} px off the middle: ${off.length}, the farthest ${Math.max(0, ...blocks.map((b) => Math.abs(b.off))).toFixed(1)} px; plates whose cells of a row are not on the same lines: ${uneven.length}; the least clear rows of the ground under the mark ${Math.min(Infinity, ...celled.map((s) => s.mark?.clear ?? Infinity))}`);
+    if (off.length > 0) console.log(`stacked-words: the cells off: ${off.map((b) => `${b.row} ${b.rows} rows ${b.off.toFixed(1)}`).join(' | ')}`);
+    expect(celled.length).toBeGreaterThan(0);
+    expect(off.slice(0, 6).map((b) => `${b.row}: ${b.rows} rows of cells, the ink ${Math.abs(b.off).toFixed(1)} px ${b.off < 0 ? 'over' : 'under'} the middle`)).toEqual([]);
+    expect(uneven.slice(0, 6).map((b) => b.row)).toEqual([]);
+    expect(near, few(near)).toEqual([]);
   }, STACKS_MS);
 
   it('A BUTTON A BINDER TURNS OFF KEEPS ITS BLOCK WHERE IT STOOD: on the dead plate each of the two words stands on the rows it stood on alive', () => {
