@@ -11,7 +11,7 @@
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { buildData, buildModules, createSim } from '../../../sim/index';
-import { enemyById } from '../../../sim/index';
+import { enemyById, wholeOf } from '../../../sim/index';
 import type { InputBody, InputEvent, LevelId, ReplayFile, Sim } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
@@ -486,7 +486,7 @@ const riderLevel = {
     const marks = sim.state.hazards
       .filter((h) => h.phase !== 'spent' && (h.phase === 'tell' || !h.once))
       .map((h) => {
-        const s = h.shape;
+        const s = wholeOf(h.shape);
         let edge = Infinity;
         if (s.kind === 'circle') edge = Math.abs(Math.hypot(s.x - r.x, s.y - r.y) - s.r);
         else if (s.kind === 'ring') edge = Math.abs(Math.hypot(s.x - r.x, s.y - r.y) - s.rOuter);
