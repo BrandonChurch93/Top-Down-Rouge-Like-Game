@@ -1,3 +1,28 @@
+## Dec 6, 2026, THE WARCHIEF'S STANDARD AT THE RING'S WALL: THE MEASURE OF THE LYING POLE, RED FIRST, AND A LOOK OF THE CUT. NO FILE UNDER AN `edge/` IS ADDED OR CHANGED (branch agent/world-giants, 938e18aa over e2bdcda6)
+
+Start: 2:32 AM MT of Dec 3. Written at 6:21 PM MT of Dec 6 (5269 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move by a file of mine. No file under an `edge/` of a body is added or changed. No picture of the game is made or changed; no take. THE GAME DRAWS WHAT IT DREW: the measure cuts nothing (a test holds it call for call).
+- WHY: the floor reader, Dec 6, 2026, 5:38 PM MT: "where the other side would lay the pole over the rider, stand.fall is away from him and the lying pole reaches out through the ring's wall: the pole's picture wants cutting at the wall." The lead, 6:13 PM MT: "the measure of the lying pole of the standard cut at the wall of the ring, red first, in your folder".
+- RED FIRST, MEASURED at 6:14 PM MT before a line of code: tests/world/bodies/big/standard.test.ts, five new tests: 1 file failed, 5 tests failed, 20 passed.
+- THE CODE (`src/world/bodies/big/standard.ts`):
+  - `standardRoom(item)`: the L from the item's place to the wall on the side the standard fell to, by the word `room` of the item's `stand`; null where none is said. THE WORD IS ASKED AND NOT WRITTEN YET: no rules and no scene write it, so every standard answers null today. Read through a type of my own (`RoomWord`), as `FallWord` is.
+  - `standardLieInside(body, frames, item)`: of the toppled key as the painter lays it (its foot on the rim of the item's circle, as long as the planted key stands tall, at the item's size): the foot's distance, the reach, what of the reach lies before the wall, and that as a share. No wall said: whole.
+  - IT CUTS NOTHING, and cannot yet: the sink cuts a picture from its foot alone (`cutFoot`), and the pole's foot is the end that stays.
+- THE MEASURE OF THE PICTURE (MEASURED by a script on `keys/lie-1.png`, alpha over 40; the key holds 65,650 px of paint and reaches 720 px from its foot; the standard's circle is the data's `warchief.standard_radius_L`). The floor reader's two distances of his rides, read by me as from the solid edge (UNKNOWN which line he measured from):
+  - cut at the solid edge: 0.10 and 0.27 L of the pole are left, 1.6 and 3.8 percent of the key's paint;
+  - cut at the foot line of the stakes (the floors' `RING_WALL.footInBand` of the band, farther out): 0.30 and 0.47 L are left, 4.1 and 6.1 percent of the paint.
+  - The paint is more than twice as tall as the bare pole only from 0.76 L from the foot on: every such cut leaves BARE POLE AND NOTHING ELSE. The cloth and the skull are wholly past the wall.
+- THE LOOK, made by `src/world/bodies/big/dev/standard-wall-look.py` of the part's own keys and the wall's own stakes, NOT by the game (the ground, the red line and the white circle are marks of the look): `assets-src/body-la1-warchief-standard/proof/Dusk Knight - Work In Progress - Skull-Banner Warchief standard at the wall of the ring, cut or resting on the stakes, a look made by a script of the keys and not by the game - 1298x1216.jpg`, 183,627 B, sha256 `aad6d0242a14525dba08d0b40a44fb7a8fb44843311db284af715363f8d3722c`. Looked at by me whole at its own size. Four panels: (1) today, whole through the wall; (2) and (3) cut at the stakes' foot line at the two distances; (4) not cut: the planted key tipped until the pole rests on the tips of the stakes (30 degrees at the farther distance), the cloth and the skull hanging over the wall.
+- STATED, my eye on the look: cut, the toppled standard is a stub of pole a player will not read as his standard, in the floor reader's 3 of 8 plain topples. Resting on the stakes it reads as a standard knocked onto the fence, with no new picture and no cut of the sink: the tip stops at the turn where the pole meets the stakes' tips, which needs the same one word (`room`) and the stakes' height.
+- THE ROWS ASKED (for kit/REQUESTS.md, the lead's to write): (a) `stand.room` on a lying part: the L from the item's place to the wall's line on the side it fell to; (b) only if the cut is ruled: a cut of a picture's far side by the sink, as `cutFoot` cuts its foot.
+- MEASURED alone on 938e18aa (6:18 to 6:20 PM MT, nothing beside it): tsc 0; tests/world/bodies/big 36 files, 793 passed, 27 skipped; build 0; marks PASS (1071 pictures read, 1058 named); pack --check exit 1, 6 faults, the same six as on e2bdcda6 (two of the pack of `la7`, four of the standard's cut, all the sheets builder's packing).
+- NOT RUN on this sha: tests/world/sheets and tests/packs (run on b1a5b440: 2 failed, the two named in the entry below; this sha changes no part.json, no key and no line of a body). NOT RUN: the whole `npm test` (the lead's order).
+- NOT DONE: the painter's cure of the wall case (waits on the ruling between the cut and the rest on the stakes, and on the word); the sheet by the game of both falls.
+- Free disk at the writing: 1,441 MB (MEASURED by df).
+
 ## Dec 6, 2026, LAND 7'S THREE GIANTS IN CODE, RED FIRST, AND THE DOOR OF A LENT CLIP. NO FILE UNDER AN `edge/` IS ADDED OR CHANGED (branch agent/world-giants, b1a5b440 over a4f54893)
 
 Start: 2:32 AM MT of Dec 3. Written at 6:10 PM MT of Dec 6 (5258 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
