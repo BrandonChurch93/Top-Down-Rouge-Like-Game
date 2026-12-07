@@ -1,0 +1,757 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_start.py",
+ "tree": "7f2d3aa604d0d065fd193e3339222981d8de49f4",
+ "the_stills_tree": "3639026a058dc7d094c655f2ef4d4084fa25994d",
+ "main": "main 82bb6099",
+ "the_datas_start_of_the_view": 0.75,
+ "dry": false,
+ "px_a_L_of_the_cut": {
+  "game": 98.534446,
+  "offer": 131.379261
+ },
+ "the_offer": {
+  "made": "python3 assets-src/floor-la1/offer_start.py <folder>",
+  "proved": "the same sums at the game's px a L make the game's 53 files px for px",
+  "carried_by_the_ratio": {
+   "the twins' fine blur, px": 2.0,
+   "a piece grown into its neighbour, px": 2
+  },
+  "frames_added": 0,
+  "not_cut": "the base tile, the worn earth, the solids",
+  "kinds": {
+   "the flowers": {
+    "frames": 2,
+    "bytes_of_the_game": 21540,
+    "bytes_of_the_offer": 38948
+   },
+   "the small stones": {
+    "frames": 4,
+    "bytes_of_the_game": 48360,
+    "bytes_of_the_offer": 84300
+   },
+   "the paving's six groups": {
+    "frames": 6,
+    "bytes_of_the_game": 418176,
+    "bytes_of_the_offer": 739160
+   },
+   "their six quiet twins": {
+    "frames": 6,
+    "bytes_of_the_game": 418176,
+    "bytes_of_the_offer": 739160
+   },
+   "the lots' pieces": {
+    "frames": 35,
+    "bytes_of_the_game": 421012,
+    "bytes_of_the_offer": 761436
+   }
+  },
+  "all": {
+   "frames": 53,
+   "bytes_of_the_game": 1327264,
+   "bytes_of_the_offer": 2363004,
+   "what": "the kept boxes at 4 bytes a px: the frames' own sum, NOT the picture memory (a sheet of the pack is counted whole: the still's script packs, the kit's check counts)"
+  },
+  "fit": {
+   "what": "the lay draws each frame at the sides in L, and each piece at the place, that frames.json names for the game's cut; the furthest the offer's own box lies from that",
+   "a side of a frame, in px of the offer": 2.333,
+   "one piece of a lot from another, in px of the offer": 1.604,
+   "a side, in parts of 100": 3.448,
+   "pairs_of_pieces_in_one_lot_read": 710,
+   "lots": 116,
+   "pieces": 35
+  }
+ },
+ "picture_memory": {
+  "made": "node tests/world/floors/dev/start-memory.mjs --today out/work/floors/assets --offer out/work/floors/start-cut-pack --out out/work/floors/start-memory",
+  "by": "measure and playedJudged of src/app/doorways/picture-memory.mjs; tableOf of pipeline/art/dev/levels.mjs; the page's and the played records of pipeline/PICTURE-MEMORY.page.json as they stand (not played anew)",
+  "theLedgerOfPublic": {
+   "folder": "public",
+   "pictures": 367,
+   "peakBytes": 285323265,
+   "peakMb": "285.3",
+   "peakWith": "LA1",
+   "played": {
+    "withTheHeaviestLandBytes": 243342140,
+    "mb": "243.3"
+   },
+   "faults": []
+  },
+  "today": {
+   "folder": "out/work/floors/start-memory/today",
+   "pictures": 367,
+   "peakBytes": 285323265,
+   "peakMb": "285.3",
+   "peakWith": "LA1",
+   "peakWords": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10",
+   "dangerMb": 300,
+   "theHeaviestLand": {
+    "land": "LA1",
+    "level": "LA1.10",
+    "bytesOfThatLevel": 130754704,
+    "whole": 194832528
+   },
+   "theLandsBaseSheets": [
+    {
+     "file": "la1-0.webp",
+     "width": 2048,
+     "height": 2032,
+     "bytes": 16646144
+    },
+    {
+     "file": "la1-1.webp",
+     "width": 2048,
+     "height": 1232,
+     "bytes": 10092544
+    },
+    {
+     "file": "la1-2.webp",
+     "width": 1094,
+     "height": 1094,
+     "bytes": 4787344
+    }
+   ],
+   "played": {
+    "window": "ipad",
+    "besideItsLandBytes": 112587436,
+    "at": "chest/chest_open",
+    "withTheHeaviestLandBytes": 243342140,
+    "mb": "243.3",
+    "tripwireMb": 290
+   },
+   "faults": []
+  },
+  "offer": {
+   "folder": "out/work/floors/start-memory/offer",
+   "pictures": 367,
+   "peakBytes": 284962817,
+   "peakMb": "285.0",
+   "peakWith": "LA1",
+   "peakWords": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10",
+   "dangerMb": 300,
+   "theHeaviestLand": {
+    "land": "LA1",
+    "level": "LA1.10",
+    "bytesOfThatLevel": 130394256,
+    "whole": 194472080
+   },
+   "theLandsBaseSheets": [
+    {
+     "file": "la1-0.webp",
+     "width": 2048,
+     "height": 2004,
+     "bytes": 16416768
+    },
+    {
+     "file": "la1-1.webp",
+     "width": 2048,
+     "height": 1216,
+     "bytes": 9961472
+    },
+    {
+     "file": "la1-2.webp",
+     "width": 1094,
+     "height": 1094,
+     "bytes": 4787344
+    }
+   ],
+   "played": {
+    "window": "ipad",
+    "besideItsLandBytes": 112587436,
+    "at": "chest/chest_open",
+    "withTheHeaviestLandBytes": 242981692,
+    "mb": "243.0",
+    "tripwireMb": 290
+   },
+   "faults": []
+  },
+  "todayIsTheLedgers": true,
+  "more": {
+   "peakBytes": -360448,
+   "theLandsBaseSheetsBytes": -360448,
+   "playedBytes": -360448
+  }
+ },
+ "no_take_and_no_file_the_game_loads": true,
+ "views": {
+  "ipad": {
+   "tick": 59,
+   "clock_s": 0.98,
+   "the_view": {
+    "x": 0,
+    "y": -4.322903732061257,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "the_start_of_the_view": 0.75,
+   "px_of_the_window_a_L": 131.38,
+   "drawn_times_larger_than_cut": {
+    "today": 1.333,
+    "the offer": 1.0
+   },
+   "the_whole_stills_differ_px": 233828,
+   "the_bare_fields_differ_px": 235034,
+   "a_change_is_more_than_of_255": 1,
+   "the_whole_stills_change_px": 213699,
+   "the_bare_fields_change_px": 214968,
+   "px_that_change_away_from_every_slab_and_tuft": 0,
+   "px_one_step_off_away_from_every_slab_and_tuft": {
+    "the bare fields": 1667,
+    "the whole stills": 1808
+   },
+   "slab_px_as_drawn": {
+    "today": 168586,
+    "offer": 169389
+   },
+   "slab_px_further_than_GROW_from_the_others": {
+    "the offer's slabs from today's": 0,
+    "today's slabs from the offer's": 0
+   },
+   "of_the_slabs_px_today_those_that_differ_parts_of_100": 93.9,
+   "tufts_whole_in_the_window": {
+    "stones": 4,
+    "flowers": 12
+   },
+   "of_them_drawn_changed": 16,
+   "the_fine_step_over_the_slabs_px_of_255": {
+    "today": 9.2,
+    "offer": 11.134
+   },
+   "the_fine_step_the_offer_of_today": 1.21,
+   "px_the_fine_step_is_read_on": 117258,
+   "tufts": [
+    {
+     "kind": "stones",
+     "frame": "stones_b",
+     "box_px": [
+      1631,
+      361,
+      1704,
+      430
+     ],
+     "px_that_change_about_it": 2381,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "stones",
+     "frame": "stones_a",
+     "box_px": [
+      866,
+      715,
+      934,
+      760
+     ],
+     "px_that_change_about_it": 1408,
+     "px_of_a_body_or_a_solid_in_its_small_part": 29680
+    },
+    {
+     "kind": "stones",
+     "frame": "stones_b",
+     "box_px": [
+      1728,
+      810,
+      1801,
+      879
+     ],
+     "px_that_change_about_it": 2407,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "stones",
+     "frame": "stones_b",
+     "box_px": [
+      927,
+      1124,
+      1000,
+      1193
+     ],
+     "px_that_change_about_it": 3633,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      520,
+      89,
+      601,
+      152
+     ],
+     "px_that_change_about_it": 2750,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      57,
+      339,
+      138,
+      403
+     ],
+     "px_that_change_about_it": 2808,
+     "px_of_a_body_or_a_solid_in_its_small_part": 9047
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_yellow",
+     "box_px": [
+      656,
+      483,
+      733,
+      544
+     ],
+     "px_that_change_about_it": 2381,
+     "px_of_a_body_or_a_solid_in_its_small_part": 4992
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      1038,
+      343,
+      1119,
+      407
+     ],
+     "px_that_change_about_it": 3555,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_yellow",
+     "box_px": [
+      127,
+      770,
+      204,
+      831
+     ],
+     "px_that_change_about_it": 2370,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_yellow",
+     "box_px": [
+      334,
+      611,
+      411,
+      672
+     ],
+     "px_that_change_about_it": 2355,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      739,
+      636,
+      820,
+      699
+     ],
+     "px_that_change_about_it": 2745,
+     "px_of_a_body_or_a_solid_in_its_small_part": 17360
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      1279,
+      805,
+      1360,
+      868
+     ],
+     "px_that_change_about_it": 2897,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      1681,
+      664,
+      1762,
+      728
+     ],
+     "px_that_change_about_it": 2894,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      52,
+      967,
+      133,
+      1031
+     ],
+     "px_that_change_about_it": 2898,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_yellow",
+     "box_px": [
+      1270,
+      1222,
+      1347,
+      1283
+     ],
+     "px_that_change_about_it": 2412,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_yellow",
+     "box_px": [
+      1861,
+      1017,
+      1938,
+      1078
+     ],
+     "px_that_change_about_it": 2412,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    }
+   ],
+   "stills": {
+    "today": {
+     "whole": {
+      "file": "out/work/floors/start-today/courtyard-ipad-at-data-through-the-door.png",
+      "sha256": "3eaa5654834e8053464d64c2ac74cc701ed54d483068ad321f6e80a08c04b31c"
+     },
+     "bare": {
+      "file": "out/work/floors/start-today/courtyard-ipad-at-data-paving-bare.png",
+      "sha256": "0a2c1ad70d5d11132f21c2e40bd516ff800f98ab9c51aaccb9b205ff31c107c7"
+     },
+     "earth": {
+      "file": "out/work/floors/start-today/courtyard-ipad-at-data-paving-earth.png",
+      "sha256": "1de5244fd5269920cd9a7e6646414107dbffd19fb9224c9619afc5eeba660e75"
+     }
+    },
+    "offer": {
+     "whole": {
+      "file": "out/work/floors/start-offer/courtyard-ipad-at-data-through-the-door.png",
+      "sha256": "b510d214d562bfcb41d5901e77729223e03f90388726a5a2c2a0e0dfd0459e17"
+     },
+     "bare": {
+      "file": "out/work/floors/start-offer/courtyard-ipad-at-data-paving-bare.png",
+      "sha256": "86a9848cee413fdea50ab565188555dcfcb4d11bfcd238d6d904941515fe74c5"
+     },
+     "earth": {
+      "file": "out/work/floors/start-offer/courtyard-ipad-at-data-paving-earth.png",
+      "sha256": "9a732469845453fc786d9a9de17b4675028fff93fb286056d6dfcf18c2f82528"
+     }
+    }
+   }
+  },
+  "phoneUpright": {
+   "tick": 59,
+   "clock_s": 0.98,
+   "the_view": {
+    "x": 0,
+    "y": -3.258931153670189,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "the_start_of_the_view": 0.75,
+   "px_of_the_window_a_L": 128.59,
+   "drawn_times_larger_than_cut": {
+    "today": 1.305,
+    "the offer": 0.979
+   },
+   "the_whole_stills_differ_px": 236020,
+   "the_bare_fields_differ_px": 236020,
+   "a_change_is_more_than_of_255": 1,
+   "the_whole_stills_change_px": 214825,
+   "the_bare_fields_change_px": 214825,
+   "px_that_change_away_from_every_slab_and_tuft": 0,
+   "px_one_step_off_away_from_every_slab_and_tuft": {
+    "the bare fields": 1719,
+    "the whole stills": 1719
+   },
+   "slab_px_as_drawn": {
+    "today": 179250,
+    "offer": 179919
+   },
+   "slab_px_further_than_GROW_from_the_others": {
+    "the offer's slabs from today's": 0,
+    "today's slabs from the offer's": 0
+   },
+   "of_the_slabs_px_today_those_that_differ_parts_of_100": 93.3,
+   "tufts_whole_in_the_window": {
+    "stones": 5,
+    "flowers": 7
+   },
+   "of_them_drawn_changed": 12,
+   "the_fine_step_over_the_slabs_px_of_255": {
+    "today": 9.42,
+    "offer": 11.121
+   },
+   "the_fine_step_the_offer_of_today": 1.181,
+   "px_the_fine_step_is_read_on": 124670,
+   "tufts": [
+    {
+     "kind": "stones",
+     "frame": "stones_d",
+     "box_px": [
+      413,
+      143,
+      494,
+      233
+     ],
+     "px_that_change_about_it": 3537,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "stones",
+     "frame": "stones_a",
+     "box_px": [
+      435,
+      1090,
+      501,
+      1134
+     ],
+     "px_that_change_about_it": 1352,
+     "px_of_a_body_or_a_solid_in_its_small_part": 29680
+    },
+    {
+     "kind": "stones",
+     "frame": "stones_b",
+     "box_px": [
+      494,
+      1490,
+      566,
+      1557
+     ],
+     "px_that_change_about_it": 3505,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "stones",
+     "frame": "stones_a",
+     "box_px": [
+      589,
+      1954,
+      655,
+      1998
+     ],
+     "px_that_change_about_it": 1410,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "stones",
+     "frame": "stones_b",
+     "box_px": [
+      904,
+      2205,
+      976,
+      2273
+     ],
+     "px_that_change_about_it": 2250,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      96,
+      476,
+      176,
+      539
+     ],
+     "px_that_change_about_it": 2676,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_yellow",
+     "box_px": [
+      229,
+      863,
+      304,
+      922
+     ],
+     "px_that_change_about_it": 2272,
+     "px_of_a_body_or_a_solid_in_its_small_part": 5080
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      603,
+      725,
+      682,
+      787
+     ],
+     "px_that_change_about_it": 3398,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      310,
+      1012,
+      390,
+      1074
+     ],
+     "px_that_change_about_it": 2701,
+     "px_of_a_body_or_a_solid_in_its_small_part": 17360
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_violet",
+     "box_px": [
+      839,
+      1177,
+      918,
+      1239
+     ],
+     "px_that_change_about_it": 2758,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_yellow",
+     "box_px": [
+      830,
+      1585,
+      906,
+      1645
+     ],
+     "px_that_change_about_it": 2267,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    },
+    {
+     "kind": "flowers",
+     "frame": "flowers_yellow",
+     "box_px": [
+      647,
+      1916,
+      723,
+      1976
+     ],
+     "px_that_change_about_it": 2356,
+     "px_of_a_body_or_a_solid_in_its_small_part": 0
+    }
+   ],
+   "stills": {
+    "today": {
+     "whole": {
+      "file": "out/work/floors/start-today/courtyard-phoneUpright-at-data-through-the-door.png",
+      "sha256": "5200e0f15e40e03c6ab4374218aff83a7f16c140487e0ddadf757b0dda2da56d"
+     },
+     "bare": {
+      "file": "out/work/floors/start-today/courtyard-phoneUpright-at-data-paving-bare.png",
+      "sha256": "5200e0f15e40e03c6ab4374218aff83a7f16c140487e0ddadf757b0dda2da56d"
+     },
+     "earth": {
+      "file": "out/work/floors/start-today/courtyard-phoneUpright-at-data-paving-earth.png",
+      "sha256": "4bbe0db107eb17593f3177d4cb11ba5eb7bcc780d0146e540f8fdb115eb81ace"
+     }
+    },
+    "offer": {
+     "whole": {
+      "file": "out/work/floors/start-offer/courtyard-phoneUpright-at-data-through-the-door.png",
+      "sha256": "73549d098858335274005242e3d6243abee0dec811484b8bb6a8bb872a525ecd"
+     },
+     "bare": {
+      "file": "out/work/floors/start-offer/courtyard-phoneUpright-at-data-paving-bare.png",
+      "sha256": "73549d098858335274005242e3d6243abee0dec811484b8bb6a8bb872a525ecd"
+     },
+     "earth": {
+      "file": "out/work/floors/start-offer/courtyard-phoneUpright-at-data-paving-earth.png",
+      "sha256": "de8cf93f6fe702320252c328808ba367dbc8530e1dc3327c7050a4fc40529cc9"
+     }
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The paving, the stones and the flowers cut for the closer start, an offer beside today, LA1.3, the iPad and the upright phone at the closer start, main 82bb6099, page 1 of 2, the iPad - 2070x3118.jpg",
+   "bytes": 1918339,
+   "quality": 92,
+   "size": [
+    2070,
+    3118
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The paving, the stones and the flowers cut for the closer start, an offer beside today, LA1.3, the iPad and the upright phone at the closer start, main 82bb6099, page 2 of 2, the upright phone - 2070x3118.jpg",
+   "bytes": 1921319,
+   "quality": 92,
+   "size": [
+    2070,
+    3118
+   ]
+  }
+ ],
+ "fault": "(1) BLURRY WHERE IT SHOULD BE SHARP, HALF MENDED: the offer makes the slabs' joints and rims, the stones' facets and the flowers' petals finer, and the grass and the worn earth under them stay as soft as today (they are not cut anew, by the order). So the sharper slabs lie on a softer ground: at 300 percent the two do not read as one drawing, and a fresh eye may still say \"the ground looks soft and larger\" of the offer, since the ground is most of the picture. (2) THE GAIN IS SMALL AT TRUE SIZE: at 100 percent the two large panels are hard to tell apart without the enlarged parts; the fine step over the slabs grows by about a fifth. The slabs are painted soft (worn rims, moss in the joints), so a cut one third larger shows little that was not there. (3) THE COST SHOWN IS THE PACKER'S LUCK: the picture memory falls by the offer, because the land's sheets are laid anew and come out smaller. The frames' own sum grows by about a megabyte, and another lay of the same frames could cost that much. The played row is the kit's record, not played anew. (4) THE SHEET SHOWS LESS THAN A CUT-IN WOULD: the lay draws every frame at the sides today's cut names, so the offer's own box is off by up to a few px a frame and one piece of a lot by a px or two from its neighbour. No seam was seen at 300 percent in these parts; the rest of the field was not searched. (5) THE PAVING'S PART AND THE STONES' PART SHOW THE SAME LOT on both pages: the stones the game lays whole in the window, clear of the knight, lie on that lot. A flower tuft lies on the corner of a group of slabs in the large panels, today and by the offer alike (the tufts sheet's fault 5). On the iPad's page the knight is cut by the large panel's right edge: the part was chosen by where the stills change most, not by him. (6) NOT SHOWN: the computer at the whole view (the offer's frames are drawn smaller than cut there, as the solids are today; no shimmer was looked for), a ride in motion, the sideways phone, any land but LA1, and the pillars and walls, which stay today's.",
+ "the_stills_made_by": {
+  "today": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad,phoneUpright --toward 0,1 --share 0.5 --seconds 20 --view data --paving",
+  "the offer": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad,phoneUpright --toward 0,1 --share 0.5 --seconds 20 --view data --paving --offer out/work/floors/start-cut --packed"
+ },
+ "seed": 20261202,
+ "the_panels": {
+  "ipad": {
+   "stones": "stones_b",
+   "flowers": "flowers_yellow",
+   "large": [
+    72,
+    472,
+    1072,
+    1232
+   ],
+   "small": {
+    "paving": [
+     834,
+     1034,
+     1046,
+     1174
+    ],
+    "stones": [
+     857,
+     1088,
+     1069,
+     1228
+    ],
+    "flowers": [
+     266,
+     571,
+     478,
+     711
+    ]
+   }
+  },
+  "phoneUpright": {
+   "stones": "stones_b",
+   "flowers": "flowers_violet",
+   "large": [
+    0,
+    872,
+    1000,
+    1632
+   ],
+   "small": {
+    "paving": [
+     401,
+     1399,
+     613,
+     1539
+    ],
+    "stones": [
+     424,
+     1453,
+     636,
+     1593
+    ],
+    "flowers": [
+     772,
+     1138,
+     984,
+     1278
+    ]
+   }
+  }
+ }
+}
