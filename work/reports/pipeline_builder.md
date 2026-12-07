@@ -2,6 +2,26 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 1:08 AM MT: the first card and the first chest of the first level, measured in play; the last kinds of the settings' list (report alone on 7be97e17; no code, no data moved)
+
+**CORRECTS my line of 12:40 AM** ("seen, not judged: first hand at 262 to 302 s, no chest in 600 s on seeds 1 to 3, the bed's kiter"). That was the kiter's doing, not the game's: he flees and kills next to nothing. MEASURED now by scratch rides that are NOT committed (the game's first start, level 1 of land 1, kept alive, the real modules, seeds 1, 2 and 3):
+
+| Rider | First hand | Second hand | First elite in | First elite dead, its chest's show opens |
+|---|---|---|---|---|
+| a knight who stands and lets the Greatsword cut | 8.2 s, 9.0 s, 7.8 s | 19.1 s, 21.2 s, 16.6 s | 90.0 s on all three (Heavy Shieldbearer + Aura, a named elite) | 126.4 s, 117.1 s, 118.6 s (the same tick) |
+| the bed's kiter | none in 120 s | | | |
+| the bed's gatherer | none in 120 s | | | |
+
+The plan: "The first card comes at about 11 seconds (target 8 to 17 s, `xp_first` in `BALANCE.md`); the first chest, if the first elite is killed, at about two minutes with three items (a target; the model's median is 2:06; LR88)" (game-plan/GAME-PLAN-systems.md l.580). So a knight who fights meets his first card and his first chest where the plan puts them, but for seed 3's first card, 0.2 s under the target's low end, by a rider who never moves (no player's way; the plan's model is the bots' to ride). NOT measured: a knight who steers as a player does; how many items the chest held; anything on a screen. No row asked, no test committed (a rider's pace is the bots').
+
+**The last kinds of pipeline/settings-unread.read.tsv against work/OWED.md rev 164** (the list's header is the one line counted as `kind`; there is no such kind):
+- rule (12): 12 built as words, each with a test in play named in its note (four of them mine in tests/data). No row.
+- outside (37): 37 = 30 the model's or the plan's own words, no rule of play (18 of game-plan/BALANCE.md l.964 to l.1039 and BALANCE-weapons.md l.990, the seven `wk_` budgets, five more) + 7 held by a tool or a test (`RUN_REACH`, `build_total_size_under_MB`, `picture_memory_danger_MB`, `sprite_sheet_side_max_px`, `shipped_picture_side_max_px`, `edge_ivory_strength`, `gem_edge_px`). No row.
+
+So the settings' list is read through: of its 139 hand readings, the only ones with a fault open are the seven typed and unbuilt (12:59 AM) and the three of the tougher tier (O1772).
+
+**MEASURED:** nothing run again: this sha differs from 7be97e17 by this report alone (the figures of 1:02:07 to 1:03:30 AM stand for the code under it: 99 files, 480 passed, 0 failed, 0 skipped; tsc 0; build 0).
+
 ## Dec 7, 2026, 1:05 AM MT: the settings of the kinds pick and other against the owed list; snare_root_s held (code e26bdfa4 on 0190e3f2; no data moved)
 
 My pick of the 1:00 AM mail, built on with no word against it. The data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; src/data/MANIFEST.json is not moved.
