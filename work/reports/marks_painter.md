@@ -4,6 +4,64 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 97: THE SPENT LOOK IN THE GAME ON THE UPRIGHT PHONE, V1 AND F1 THROUGH A HIT: THREE SHEETS, NO CODE, NO RUN (Dec 6, 2026; written 10:57 PM MT, clock read)
+
+My own row, named in MARKS 96 and said YES by the lead at 10:54 PM MT. Branch `agent/world-marks-upright-strip`,
+over the rim-px branch's f6fa5604 (not rewritten; that branch is RED by its own test, said in MARKS 96, and
+rides in no round). This sha adds three pictures and this report: NO CODE, NO TEST, so no list, no tsc and no
+build were run for it. The whole npm test: NOT RUN.
+
+THE STILLS (MEASURED, 10:53 to 10:54 PM MT, each alone, niced, SwiftShader; the GPU stays UNKNOWN):
+- the lords builder's filming probe, unchanged, in no sha: V1 with the arguments phoneUpright LA1.10 -1 none,
+  F1 with CARD=F1 and phoneUpright LA5.10 -1 none. The game's own run, nothing set by hand; the rider stands.
+- the tree filmed: MARKS 95's game code (merge 5f1fb44c: the T55 trial head 9909ab68 under the spent look);
+  the probe built dist anew first. The rim-px branch over it adds a dev probe and a test only.
+- window 1179x2556, 96.44 px a length, zoom 1. V1's fan 251 px long; F1's 627 px long, its corners at
+  x 187 and 992 of 1179: the whole mark stands in the window and clear of the HUD in both.
+
+THE SHEETS (made by src/world/marks/dev/spent-game-sheet.py, which proves before it writes; NOT HELD, said
+on each sheet: the game's own camera and shake):
+1. V1 Gate Sweep, 6 tiles: strike-07 (hurting), strike-08 THE HIT (100.000 to 72.568), strike-12, -16, -20
+   (the strike's last), after-21 (no mark). PROVED (MEASURED): neighbours differ by 206,475, 205,728,
+   208,247, 206,148, 208,560 px; the first spent step is the step the health falls on; no step before it
+   says spent, every mark from it on says spent.
+2. F1 Boreal Sweep, 11 tiles: strike-14 (hurting), strike-15 THE HIT (100.000 to 60.335), every fourth to
+   strike-43, strike-44 (the last), after-45 (no mark). PROVED (MEASURED): neighbours differ by 430,293,
+   61,917, 95,823, 83,044, 66,717, 106,446, 86,265, 79,385, 75,488, 79,128 px; the same law of the word.
+3. F1's far rim alone, a crop of the still strike-31 at true size, 1000x330, nothing drawn on it.
+
+LOOKED AT: sheet 1 whole at 100 percent; sheet 2 whole at 37.5 percent and its first two tiles and the
+rim of strike-31 at 100 percent; both whole windows (F1 strike-19, V1 strike-12) at 37.5 percent.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds):
+- visible seam or edge: F1's far rim on the phone is a row of straight pieces with plain corners, about
+  a dozen across the arc (by look); it is the plainest fault of the three sheets and is clear at true size
+  without a lens. The dev probe on these stills (STATED, a builder's probe): a wave every 7.10 to 7.25
+  degrees, 0.53 px high, where a polygon of such chords sags 1.30 to 1.33 px at this radius (the line read
+  at r 665 to 678 px). This is the fault MARKS 96's red test holds; the cure is the scene's one line
+  (ruled 10:54 PM MT). On the wide window it was 0.34 px at r 445: THE UPRIGHT PHONE SHOWS IT WORST.
+- parts pass through each other: in V1 strike-12 and strike-16 the rider's own Greatsword cut is drawn
+  OVER the shell's two lines at the upper right (and over a pickup). It is the fault of the lead's row of
+  10:03 PM MT (the marks' edges over weapon effects), here in a still of the game not set by hand; it
+  waits for the contract's word.
+- one thing reads as another: none seen. The shell reads as "this hit is paid": the fill and the front go
+  in one step on the hit, the dark and the pale line stay to the strike's end, the mark is gone the step
+  after. In F1 the lines are thin beside so big a fan (a 627 px fan; by look the lines are as wide as on V1's 251 px
+  one); they read, but a tired eye could lose the far rim on the pale ice. NOT a fault I would cure
+  without the lead's look: F1 stays as ruled until then (10:46 PM MT).
+- flat or plastic material, blurry, stretched: none seen. Flicker and stutter cannot be read from stills.
+
+PICKS: none new. Takes: 0 made, 0 kept (code; kit/03 l.114). Start 2:32 AM MT Dec 3.
+Free space: 14 GB (read 10:56 PM MT).
+
+NOT RUN: the list, tsc, build (no code moved); the whole npm test; a film; a real GPU; the phone on its
+side; a ride where the rider moves (the probe's steer was none); V5 and W2 on the phone.
+
+NOT DONE (carried, no order): the rim-px branch's green ONE sha (waits on the scene's line over a later
+head); the second T55 head or the landed main under my piece when named; the 10:03 PM row; the rows of
+MARKS 96's list unchanged.
+
+
 ## MARKS 96: THE READ OF THE RIM PX, CLOSED: THE FAR ARC OF A FAN OF THE GAME IS A POLYGON OF 7.5-DEGREE CHORDS AT MOST; THE RED TEST THAT HOLDS IT; THE CURE IS THE SCENE'S, ONE LINE (Dec 6, 2026; written 10:52 PM MT, clock read)
 
 My own row, and the lead's word of 10:46 PM MT: "YES, the read of the rim px, the test that holds the fault
