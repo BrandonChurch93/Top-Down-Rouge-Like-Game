@@ -6,19 +6,23 @@
 // animScale) and each weapon's own code asks it; this test writes the plan's sentence out for itself and asks
 // the game one thing: the tick the first hit lands on a still foe.
 //
-// WHICH WEAPONS, read and not typed: every weapon of src/data/weapons.json whose settings hold a
-// `<key>_cooldown_s` and whose key has a `<key>_windup_s` and a `<key>_anim_s` (the plan's table "Attack
+// WHICH WEAPONS, read and not typed: every weapon of src/data/weapons.json whose settings hold a period
+// (a `<key>_cooldown_s`; the Iron Bulwark's `<key>_pulse_s` and the Storm Falcons' `<key>_dive_s`, the two the
+// plan's table of what attack speed shortens names so: BALANCE-weapons.md l.1229 "pulse and recharge", l.1233
+// "dive cooldown") and whose key has a `<key>_windup_s` and a `<key>_anim_s` (the plan's table "Attack
 // timing, all weapons", BALANCE-weapons.md l.120 on), and whose wind-up is shorter than its end time, and
 // whose first hit on a still foe comes within the window. What that leaves out is told by the last test.
 //
 // TWO KINDS OF HIT, told apart by measure:
 //   the wind-up kind: the first hit comes as the wind-up ends, or a flight later that attack speed does not
 //     change (l.80); it lands earlier by exactly the ticks the wind-up lost.
-//   the span kind: the weapon has a `<key>_hit_s` and its first hit comes later on a farther foe, so the hit
-//     lies inside the hit span (a ring that grows); the whole time to the hit is multiplied, which is the
-//     plan's "every timing", and the wind-up's share alone would not bring it so early.
-// NOT measured: the end of the attack itself (nothing in play lands on it); a weapon whose period is not a
-// cooldown. No number of the game is typed: every length is read; the attack speeds tried are shares of the
+//   the span kind: the weapon has a `<key>_hit_s`, no flight speed of its own (`<key>_..._speed_L_s`) and
+//     its first hit comes later on a farther foe, so the hit lies inside the hit span (a ring that grows); the
+//     whole time to the hit is multiplied, which is the plan's "every timing", and the wind-up's share alone
+//     would not bring it so early. A weapon with a flight speed (the Falcons' dive) comes later on a farther
+//     foe by its flight, which is no timing of the attack: it is of the wind-up kind.
+// NOT measured: the end of the attack itself (nothing in play lands on it); a weapon whose period is none of
+// the three. No number of the game is typed: every length is read; the attack speeds tried are shares of the
 // end time, the two spots are shares of the reach, the test's own probes.
 import { describe, expect, it } from 'vitest';
 import { dataTableNumber, proseNumber, settingNumber, settings } from '../../src/data/index';
@@ -41,6 +45,9 @@ const numberOf = (name: string): number => {
 };
 const WEAPONS = (weaponsJson as unknown as { weapons: Record<string, { settings: string[] }> }).weapons;
 const COOLDOWN = '_cooldown_s';
+/** The endings of a period's name: the cooldown, the Bulwark's pulse, the Falcons' dive cooldown (BALANCE-weapons.md l.1229, l.1233). */
+const PERIODS = [COOLDOWN, '_pulse_s', '_dive_s'];
+const FLIGHT = '_speed_L_s';
 const reach = settingNumber('aim_reach_nearest_L');
 const shortest = settingNumber('cooldown_min_s');
 /** The two spots a still foe stands on: the far one the Longbow's test uses, and half of it. */
@@ -60,13 +67,15 @@ interface Swing { id: string; key: string; cooldownName: string; windup: number;
 const swings: Swing[] = [];
 const leftOut: string[] = [];
 for (const id of Object.keys(WEAPONS)) {
-  const cooldownName = WEAPONS[id]!.settings.find((n) => n.endsWith(COOLDOWN));
-  const key = cooldownName?.slice(0, -COOLDOWN.length);
-  if (!cooldownName || !key || !has(`${key}_windup_s`) || !has(`${key}_anim_s`)) { leftOut.push(`${id}: no cooldown, wind-up and end time together`); continue; }
+  const cooldownName = WEAPONS[id]!.settings.find((n) => PERIODS.some((e) => n.endsWith(e)));
+  const ending = PERIODS.find((e) => cooldownName?.endsWith(e));
+  const key = cooldownName && ending ? cooldownName.slice(0, -ending.length) : undefined;
+  if (!cooldownName || !key || !has(`${key}_windup_s`) || !has(`${key}_anim_s`)) { leftOut.push(`${id}: no period (a cooldown, a pulse or a dive cooldown), wind-up and end time together`); continue; }
   const windup = numberOf(`${key}_windup_s`);
   const anim = numberOf(`${key}_anim_s`);
   if (!(windup < anim)) { leftOut.push(`${id}: its wind-up ${windup} s is not shorter than its end time ${anim} s`); continue; }
-  swings.push({ id, key, cooldownName, windup, anim, span: has(`${key}_hit_s`) });
+  const flies = Object.keys(S).some((n) => n.startsWith(`${key}_`) && n.endsWith(FLIGHT));
+  swings.push({ id, key, cooldownName, windup, anim, span: has(`${key}_hit_s`) && !flies });
 }
 
 const cooldownOf = (w: Swing, r: CheckRow) => rowSetting(w.cooldownName, r);
