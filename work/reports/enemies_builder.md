@@ -1,5 +1,143 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 7, 2026, 11:22 AM MT (clock read). THE TOUGHER TIER BY THE CLOCK, BUILT: 522f1b706c9e70112b82d34c70ea761864c2d9c9
+
+The lead's order of 9:35 AM MT ("YES, BUILD IT"), his ruling of 9:37 AM MT (the two numbers, over the
+pipeline builder's sha) and his clause of 9:44 AM MT (the 180 s held by a test). Three commits over my
+pushed 5e4e8073 (main c1274b26 under it):
+
+- 2d2c46e62a: the director says which arrivals are tougher (src/sim/director/tier.ts, new; index.ts wired);
+  the enemies read the BODY's word and no number of the level.
+- b182666d88: the pipeline builder's a3434cc0ac15641161ded81dd73f26787d6e1891 merged (no conflict; trailer).
+  src/data/MANIFEST.json MOVES by this merge: data set facc23d8... (was 136ea754...).
+- 522f1b706c: the two numbers read (part (ii)).
+
+WHAT IT HOLDS
+
+- The schedule (src/sim/director/tier.ts): `tierStep` (none, first, pair, cap, route: no level typed, the
+  tier's first is `tier2_from_level`, the cap's `roleCaps().capstoneLevels.from`), `learnedRoles`,
+  `firstPastPursuit`, `tierPlan` (a block a minute: the roles tougher before the first middle fight has
+  ended and after), `tierOfArrival` (plain, tough, first) and the book of the beat (`TierBook`, `shownNow`).
+  It draws no random number and reads no clock but the world's ticks.
+- The wiring (src/sim/director/index.ts, `request()`): each arrival of the waves, of an event or of a file
+  is asked; a tougher body gets the word at its birth; a first showing writes the book (`own.tier`).
+- The enemies: every read of the tier is by the body (`tougher(e)`, `tierNum(e, heading, name)` of
+  src/sim/enemies/reads.ts). Shieldbearer's arc (index.ts, guardHalfOf), Charger, Flier, Banner, Sapper,
+  Burrower, Skirmisher, Summoner, Splitter (the brood by the parent), Plunderer (`burstOf(_state, ctx, e?)`).
+  A body sent plain on a level of the tier is plain in every card.
+- The two numbers: a tougher body's cooldown at its card's recovery end is the card's `tougher_cooldown_s`
+  where the card names one (today "Hook, Swarmer": 1.85 s, l.88); a tougher Pack Flanker's lead is
+  `flanker_tougher_tier_lead_time_s` (0.52 s, l.137) with the same cap.
+- NOT BUILT, by the ruling of 9:22 AM MT: the health class of l.88 and l.137 (Fodder to Light, Light to
+  Medium); no multiplier on health, damage or experience; `tier2_hp`, `tier2_dmg`, `tier2_xp` read by no rule.
+
+THE TABLE OF THE PICKS (lines of game-plan/ENEMIES-behaviours.md). Each stands at its line as a PICK.
+
+| No. | Plan line | The pick, as built | Where |
+|---|---|---|---|
+| 1 | l.717 "From minute 3" | 180 s of the wave clock, found by the rows: the first row that writes a role other than a lesson's name or the pursuit pair; no number typed | tier.ts, firstPastPursuit |
+| 2 | l.717 "keep its introductory form plain" | the role new on a level is plain the whole of that level | tier.ts, learnedRoles |
+| 3 | l.717 "one previously learned role at a time" | one role A BLOCK tougher, every arrival of that role in the block | tier.ts, tierPlan |
+| 4 | no line says which role | the learned role tougher in the fewest earlier blocks, ties by the row's slot order; no random stream | tier.ts, tierPlan |
+| 5 | l.718 "Level 7 reuses familiar two-role pairs" | from the first block that sends two roles (the row at 60 s); the cap's level alike | tier.ts, tierPlan |
+| 6 | l.718 "Keep a plain member with a tougher version" | on the cap's level every learned role of a block but one | tier.ts, tierPlan |
+| 7 | l.719 "Start with plain pursuit ... only after the first middle fight" | opening pursuit rows plain; one a block from the block past them until a fight of the level has ended; after it every learned role; "known" = first met before this level | tier.ts, tierPlan, learnedRoles |
+| 8 | l.717 `tier_first_beat_s` | a clock of the director: while a role's first showing's beat runs, no OTHER role's tougher form is first shown; a role already shown stays tougher | tier.ts, tierOfArrival |
+| 9 | l.646 "Recolours wait" | no tougher arrival while a lesson's beat runs | tier.ts, tierOfArrival |
+| 10 | l.647, l.121, l.500 | the gold runner and a Crow Sweep's flock are no role of a block: tougher from the tier's first level on a level after the one that first met them; they neither start the beat nor wait for it | tier.ts, tierOfArrival |
+| 11 | l.347, l.373 | a tougher Splitter's brood is Light and carries the word; a plain one's Fodder; a Summoner's adds plain | splitter.ts, childClassOf; index.ts, spawnChild |
+
+Fixed by the plan, no pick: l.703 (plain alone under the tier's first level); l.643, l.645 (a body on the
+field keeps the tier it came with).
+
+PICKS THAT ARE NOT AMONG THE ELEVEN (new in this build; each cheap to undo, said here for the lead's word)
+
+- A body of a role of the waves that an EVENT brings (a ring's, a stampede's, an ambush's; BALANCE.md l.325
+  to l.327 say nothing of its tier): it is what an arrival of the waves of its role would be on that tick,
+  by the same block and the same beat. To undo: `form !== 'regular'` answers plain (tier.ts, tierOfArrival).
+- l.137 stands in the Cut-in's Changes and says "lead time": the tougher lead is read by the Flanker's
+  pursuit AND by its Cut-in's lock, as the plain one is by both (index.ts, leadPoint).
+- "The first middle fight has ended" is `state.fightsDone.length > 0`: any fight of the level, the first
+  that ends (tier.ts, tierOfArrival).
+- The beat counts the ticks of the world, as a lesson's beat does.
+- The old PICK at index.ts (guardHalfOf) is written anew: BALANCE.md l.958 and the ruling of 9:22 AM MT.
+
+WHAT MOVES IN PLAY, SAID PLAINLY
+
+- On levels 6 to 10 a body is tougher only where the schedule says so. As built before, EVERY regular body
+  of those levels was tougher from step 0, the level's new role too.
+- An ELITE Splitter's brood is Fodder on every level. As built before it was Light on levels 6 and up
+  (the class went by the level's number). l.351 names no tier of the elite. If the lead reads l.347
+  otherwise, the turn is one line (`tough` in `died`).
+- `childClass(_state, _ctx)` of splitter.ts is kept for the elites' tests (tests/sim/enemies/elites/
+  rallies.test.ts asks it on the first level); it answers the plain brood's class and reads neither argument.
+- STATED by the data's arithmetic and printed by tests/sim/enemies/tier-two-numbers.test.ts: at the knight's
+  riding speed of 4 L/s both leads are capped at 1.25 L, so the tougher Flanker differs from the plain one
+  only when the rider moves slower than 3.125 L/s. Held by a test below that speed; not a fault, a fact of
+  the plan's two numbers.
+- The clause of 9:44 AM MT (tests/sim/director/tier-plan.test.ts): the read gives 180 s on level 6 of Land
+  1, held; printed for LA1.7, LA1.8, LA1.9, LA1.10: 180 s each (MEASURED in the whole run).
+
+THE STAND-IN FOR THE BODY'S WORD
+
+The contract's word (`SpawnRequest.tougher?: true`, `Enemy.tougher?: true`; the contract builder's 67a294a0)
+is not in this tree: the lead's word of 10:39 AM MT, no merge of it now. Until a main holds it the word is
+a key of the body's own bag, `e.ai['tough']` (`TOUGH_KEY`, written twice: director/tier.ts and
+enemies/reads.ts; tier-body.test.ts holds the two equal). The scene cannot read a body's bag: until the turn
+and the scene's read, the scene paints by the level's number while the rule goes by the body, so a plain body
+of level 6 wears the tougher picture. That is why this sha lands with the others and not alone.
+THE TURN, when a main holds the word (small, NOT DONE): the director hands `tougher: true` on the
+SpawnRequest; `spawn` of the enemies writes `e.tougher = true`; `tougher(e)` reads `e.tougher === true`;
+`TOUGH_KEY` goes from both files.
+
+MEASURED, alone, on 522f1b706c9e70112b82d34c70ea761864c2d9c9 (10:30:56 AM to 11:09:32 AM MT; beside it one
+`ls` and one clock read at 11:08:56 AM MT, nothing else on the machine)
+
+- tsc --noEmit: 0 (run after the whole run, 11:13 AM MT, same tree).
+- My own list (tests/sim/enemies, tests/sim/director) at field_zoom_start 0.75: 227 files, 6,229 passed,
+  0 failed, 1 skipped, 1 todo (686.83 s). At 1.00 (the setting overlaid, then restored): 227 files, 6,227
+  passed, 0 failed, 1 skipped, 1 todo (713.68 s). The skip and the todo are the two standing ones
+  (elites/glamour-pair, mark-none); none is new.
+- The neighbours' list of /tmp/zz126/measure3.sh (33 paths): 128 files, 125 passed, 3 failed; 1,144 passed,
+  38 failed, 1 skipped. THE 38 ARE THE STORED KIND, red by the moved data set alone: tests/capture/
+  players-ride.test.ts (26), tests/ui/ride-list.test.ts (6), tests/ui/words-made.test.ts (6). Word for word:
+  "refused (ReplayDataSetError): This replay was made on the data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7;
+  the data set here is facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. It is refused and
+  not played." The same three files and the same counts the pipeline builder measured on his sha alone
+  (his mail of 10:46 AM MT, STATED by him). Not mine to cure: the ONE recording by the capture builder.
+- npm run build: exit 0 (built in 12.76 s).
+- Red first, MEASURED in the build: tier-plan.test.ts red before tier.ts stood; `tierOfArrival` answering
+  plain: 7 of the 12 unit clauses red; the enemies' tests against the old src: 11 files, 28 failed, 149
+  passed, on the new 177 passed; tier-two-numbers.test.ts without the two reads: 2 failed, 6 passed
+  ("expected 126 to be 111" and the tougher Flanker's heading).
+- On the head of the lead's cut d95c206c3efc6b34bb507cf1cd57ed89138be61b (his ask of 10:39 AM MT), alone,
+  11:14:24 to 11:19:00 AM MT: tsc 0; tests/sim/enemies 185 files, 5,634 passed, 0 failed, 1 skipped, 1 todo.
+  That head does not hold this build.
+
+NOT RUN, by name
+
+- `npm test` whole (every folder): not run on this tree; the two lists above are what ran.
+- The contract builder's integration rides of levels 6 to 10 under this rule; the machine riders' tables of
+  levels 6 to 10 (the lead's condition (c): run anew on the round).
+- tests/sim/director/walls-ride.test.ts, the clause of the stored ride replays/la1-1-death.json: it passes
+  and prints "REFUSED as a ride of another data set, NOT JUDGED here": NOT JUDGED on this data set until
+  the one recording.
+- No stored ride was made anew by me, and none was played against this rule: every ride of replays/ and
+  judged/ is refused on the new data set before a step is played. Which of them the tier itself moves is
+  therefore UNKNOWN by measure on this tree; by the rule, a ride moves if it reaches a level of 6 or more
+  (judged/la1-10-all-seed-20261203-ipad.json: STATED, my earlier measure before the data set moved).
+- The view of 1.00 for the neighbours' list; the build at 1.00.
+
+WHAT IT MUST LAND TOGETHER WITH
+
+The pipeline builder's sha (a3434cc0, or his handed 3e9f8709: the same code and data; it is under mine); the
+contract's word of a body (in T57's cut); my small turn to that word; the scene's read of the word; the
+bodies builder's proof; then ONE recording by the capture builder.
+
+FILES OUTSIDE MY FOLDERS: none by my hand. The merge b182666d88 brings the pipeline builder's own files
+(his sha, unchanged). PICK lines in my folders (a grep count of lines, the lent files of other owners left
+out): 211 in 25 files; before this build 196 in 24.
+
 ## Dec 7, 2026, 9:26 AM MT (clock read). THE TOUGHER TIER BY THE CLOCK (tier_first_beat_s): my reading before any build
 
 The lead's order of 9:22 AM MT: reading (a) stands (a tougher body changes what its cards change and nothing
