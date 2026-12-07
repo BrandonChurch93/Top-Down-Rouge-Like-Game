@@ -37,7 +37,7 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
-import { AURA_BAR_GAP_L, AURA_MARK, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, WING_LOOK, WING_SHAPE, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { AURA_BAR_GAP_L, AURA_MARK, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -48,6 +48,7 @@ import { aimAngle, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
+import { crankSpinOf } from './crank-wind';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterSide, musterWay } from './muster-band';
 import { NO_FADES, PatchFades } from './patch-fades';
@@ -126,6 +127,8 @@ interface Effect {
    */
   wayTold?: boolean;
   since?: number;
+  /** A puff of the shuffle dust (kinds.ts, RING_SHUFFLE_DUST): the sign of the body's turn on the step's tick, 1 as the angle grows. Absent on every other mark. */
+  way?: 1 | -1;
   /**
    * A number whose body is on the field (O1633; the lead's ruling of Dec 5, 2026, 12:21 PM MT: "while its
    * body lives a numbers foot starts at the pills top over the BODYS own place, never the blows"): the body's
@@ -556,6 +559,8 @@ export class SceneModel {
   private readonly wing = { fired: -1, born: -1, tick: -1, boxes: [] as WingBox[], swept: new Set<number>() };
   /** How many steps the wing's light is listed: the steps the knight's wing is open (kinds.ts, wingOpenSteps). */
   private readonly wingLife = wingOpenSteps();
+  /** How many ticks a puff of the shuffle dust is listed (kinds.ts, shuffleDustTicks). */
+  private readonly dustLife = shuffleDustTicks();
   /** The words of the mount's mutation in the knight's item (mount-look.ts; kit/REQUESTS.md R120). */
   private readonly mountLook = new MountLook();
   /** The moment of the picture being listed, in ticks of the rules and the share between two (list). */
@@ -1807,6 +1812,23 @@ export class SceneModel {
         // two names moves with them and types no number. To undo: drop the last argument.
         this.ring('chest', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose * RATIO.chest, false, this.life.burst + this.life.ring);
         break;
+      case 'bossBeat': {
+        // The Ogre's shuffle step (kinds.ts, RING_SHUFFLE_DUST: the effects' painter's row of Dec 7, 2026,
+        // 7:10 AM MT): one puff where the step fell, for the life of the step's cue. Its place, its size and
+        // its bearing are the state's own of this tick and are never moved after; its sign is reckoned from
+        // the places of this tick and of the tick before (the PICK (a) there).
+        if (e.moment !== SHUFFLE_STEP_CUE) break;
+        const body = enemyById(state, e.id);
+        if (!body) break;
+        const r = state.rider;
+        const bearing = atan2(r.pos.y - body.pos.y, r.pos.x - body.pos.x);
+        const before = atan2(r.prev.y - body.prev.y, r.prev.x - body.prev.x);
+        const fx = this.add('ring', RING_SHUFFLE_DUST, e.tick + this.stoodBefore, this.dustLife, body.pos.x, body.pos.y, 0, 0, body.radius, 0, 0, false);
+        fx.since = e.tick;
+        fx.angle = bearing;
+        fx.way = halfTurn(bearing - before) < 0 ? -1 : 1;
+        break;
+      }
       case 'weaponFired': {
         // The shield's flash of the Unbroken Charge (kinds.ts, CHARGE_BLOCK): from the tick of the fusion's
         // beat `block`. No other beat and no other weapon's block is read.
@@ -2961,7 +2983,7 @@ export class SceneModel {
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
-    it.pose = undefined; it.poseSince = undefined;
+    it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
     // lead's row of Dec 5, 2026, 4:11 PM MT, MARKS 27), as on the rider's item and on every spark and ring.
@@ -3383,6 +3405,10 @@ export class SceneModel {
     // PICK (the ruling names no order with a line's splash, the one other thing listed here): over the
     // splash, a ring about the knight over a stain of a death. To undo: move this one line above the splash's.
     for (const fx of this.effects) if (isRingUnderMarks(fx)) this.effect(fx, flashNow, a, rx, ry);
+    // The Ogre's shuffle dust (kinds.ts, RING_SHUFFLE_DUST; the lead's rulings of Dec 7, 2026, 5:57 and 6:47
+    // AM MT: "under the marks and under the bodies"): here, where the step fell, over the floor and before
+    // the first mark's fill. PICK (d) there: over the Level Up ring, under the knight's weapons' shapes.
+    for (const fx of this.effects) if (isShuffleDust(fx)) this.effect(fx, flashNow, a, rx, ry);
     // The knight's weapons' shapes that lie on the ground under the marks (kinds.ts, SHAPES_UNDER_THE_MARKS: the
     // Pyre Nova's ring; the effects' painter's ask of Dec 6, 2026, 2:18 AM MT): after the floor and what lies
     // flat on it, before the first mark's fill, so under every hazard's fill, every body and the knight.
@@ -3903,6 +3929,14 @@ export class SceneModel {
         it.pose = poseWord(e.pose);
         it.poseSince = this.moments.poseSinceOf(e.id, it.pose);
       }
+      // THE TICKS ITS CRANK STILL SPINS (src/contracts/world.ts, WorldItem.spin; the lead's row of Dec 7, 2026,
+      // 6:56 AM MT): on the fight's own body, the rules' count on every tick the rules say the crank spins
+      // (crank-wind.ts: the one reading of the bag, by name). A body listed here lives: a dead one is listed
+      // by its own row and says none.
+      // PICK (the contract's "a living body of a fight that keeps the Crank Wind"; the card's l.65 has one
+      // crank, the Quarrelmaster's): the fight's own body alone (`enemyId`), no part and no helper of it. To
+      // undo: the condition.
+      if (fight && fight.enemyId === e.id) it.spin = crankSpinOf(fight);
       // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
       const act = e.act;
       if (act) {
@@ -4375,7 +4409,7 @@ export class SceneModel {
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
-    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
     // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
     const cutNumbers = numbersCut(state);
     for (const fx of this.effects) {
@@ -5325,13 +5359,15 @@ export class SceneModel {
     it.value = fx.value;
     // The player's word on motion, on the marks a painter moves (the effects' painter's ask of Dec 3, 2026,
     // 2:43 PM MT: "set the bit on every `ring` item while the option is on (also `spark` and `burst`)").
-    it.flags = this.reduceMotion && STILLED.includes(fx.kind) ? fx.flags | FLAG.reduceMotion : fx.flags;
+    // But the shuffle dust (kinds.ts, RING_SHUFFLE_DUST: "Under Reduce Motion ...: the same item, unchanged").
+    it.flags = this.reduceMotion && STILLED.includes(fx.kind) && !isShuffleDust(fx) ? fx.flags | FLAG.reduceMotion : fx.flags;
     // A number: how far it starts over its body. A spark: the radius of the body it struck (onEvent, enemyHit).
     // The ring of a stone's bounce: whether its `angle` tells a way (kinds.ts, WAY_TOLD), and the bounce's tick.
     it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : fx.kind === 'spark' ? fx.overR : fx.wayTold === undefined ? 0 : fx.wayTold ? WAY_TOLD : WAY_NOT_TOLD;
     if (fx.since !== undefined) it.stateSince = fx.since;
     it.form = fx.form;
     it.angle = fx.angle;
+    if (fx.way !== undefined) it.facing = fx.way;
     if (fx.line !== undefined) it.state = fx.line;
     return it;
   }
@@ -5786,6 +5822,20 @@ function shapeLayer(look: string, kind: string | undefined): ShapeLayer {
   // On the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS): the Pyre Nova's ring.
   if (isShapeUnderTheMarks(look, kind)) return SHAPE_LAYER.underMarks;
   return isShapeUnderTheKnight(look, kind) ? SHAPE_LAYER.underKnight : SHAPE_LAYER.over;
+}
+
+/** True for a puff of the Ogre's shuffle dust (kinds.ts, RING_SHUFFLE_DUST): listed on the ground under the marks (list). */
+function isShuffleDust(fx: { kind: string; look: string }): boolean {
+  return fx.kind === 'ring' && fx.look === RING_SHUFFLE_DUST;
+}
+
+/** An angle brought into the half turn each way, as the rules bring a turn (src/sim/boss/breaker-la1.ts, wrap). */
+function halfTurn(a: number): number {
+  const turn = 2 * Math.PI;
+  let r = a % turn;
+  if (r > Math.PI) r -= turn;
+  if (r <= -Math.PI) r += turn;
+  return r;
 }
 
 /** True for a ring that lies on the ground under the marks (kinds.ts, RINGS_UNDER_THE_MARKS): the Level Up ring. */

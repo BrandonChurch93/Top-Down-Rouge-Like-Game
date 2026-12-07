@@ -17,6 +17,7 @@ import type { Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
+import tailPlates from '../../src/ui/tail-plates.json';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 import { TIMES_OVER } from './fit/patience';
@@ -28,6 +29,8 @@ import { TIMES_OVER } from './fit/patience';
  * number kept. The limit is this many times over, as every walk's (tests/ui/fit/patience.ts, TIMES_OVER).
  */
 const WALK_TOOK_MS = { carried: 1_212, turnedOff: 300 };
+/** The kit's key caps, by the beginnings of their parts' names (src/ui/tail-plates.json `caps`). */
+const KEY_CAPS = (tailPlates as unknown as { caps: string[] }).caps;
 
 function composed(file: LayoutFile) {
   const family = file.shape as Family;
@@ -92,7 +95,12 @@ describe('the words of a dead control that lie in its children', () => {
           expect(now.length, `${name} ${kid.name}`).toBe(was.length);
           if (now.length === 0) continue; // drawn as a mark of the code
           seen += 1;
-          expect(now.map((t) => [t.rect, t.alpha]), `${name} ${kid.name}`).toEqual(was.map((t) => [t.rect, t.alpha]));
+          // Beside a key cap on its plate the lines stand across in the room from the plate's own inner rim to the cap (the lead's ruling (A) of Dec 6, 2026,
+          // 10:35 AM MT: "lit and dimmed alike"; src/ui/cap-lines.ts, held by tests/ui/cap-lines.test.ts), and a plate painted dead has a rim of its own: there
+          // the words keep their rows and their width, and where they stand across is that test's.
+          const capped = (el.children ?? []).some((c) => c.hidden !== true && c.part !== undefined && KEY_CAPS.some((cap) => c.part!.startsWith(cap)));
+          const place = (t: (typeof now)[number]): unknown => (capped ? [t.rect.y, t.rect.width, t.rect.height, t.alpha] : [t.rect, t.alpha]);
+          expect(now.map(place), `${name} ${kid.name}`).toEqual(was.map(place));
           for (const t of now) expect(t.color, `${name} ${kid.name}`).toEqual(ink);
         }
       }

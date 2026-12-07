@@ -1,7 +1,7 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, dataTableIds, enemyCards, fusions, hitFlashMostPerS as planHitFlashMostPerS, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
-import type { FlashingWord } from '../../data/index';
+import { catalogue, dataTableIds, enemyCards, soundCues, fusions, hitFlashMostPerS as planHitFlashMostPerS, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
+import type { FlashingWord, SoundCueId } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
 import { stepHz } from '../../sim/contract/ticks';
@@ -224,6 +224,13 @@ export interface DrawItem {
    */
   pose: EnemyPose | undefined;
   poseSince: number | undefined;
+  /**
+   * kind enemy: THE TICKS ITS CRANK STILL SPINS (src/contracts/world.ts, WorldItem.spin; the lead's row of
+   * Dec 7, 2026, 6:56 AM MT): on the fight's own living body, the rules' count of the Crank Wind on every
+   * tick the rules say the crank spins (crank-wind.ts, crankSpinOf). A count of the rules' ticks, no tick
+   * of a clock. Undefined where it does not spin, on every other body and on every other kind.
+   */
+  spin: number | undefined;
   /** kind shape: the kind of its geometry (src/contracts/world.ts, WorldItem.shape; kit/REQUESTS.md R24). */
   shape: string | undefined;
   /** kinds hazard and warning: the kind of the printed footprint it is drawn from (src/contracts/world.ts, WorldItem.mark). */
@@ -543,7 +550,7 @@ export function blankItem(): DrawItem {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
-    pose: undefined, poseSince: undefined,
+    pose: undefined, poseSince: undefined, spin: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
@@ -1207,6 +1214,51 @@ export const SHOW_RUNS_OUT_WHEN: ShowRunsOut = SHOW_RUNS_OUT.spent;
 export const RUNE_STONES_LOOK = 'rune_stones';
 export const RUNE_STONES_BOUNCE = 'bounce' satisfies WeaponBeat;
 export const RING_STONE_BOUNCE = 'stoneBounce';
+
+/**
+ * THE OGRE'S SHUFFLE DUST (the effects' painter's row of Dec 7, 2026, 7:10 AM MT, by the lead's rulings of
+ * 5:57 AM and 6:47 AM MT: "under the marks and under the bodies"; card game-plan/boss-cards/
+ * LA1-borderland-keep.md l.37: "It turns to face the rider on heavy shuffle steps, one step for every 30
+ * degrees ... every step kicks a puff of dust"):
+ * "on each tick the rules say the event `bossBeat` with moment `B016` for the fight's body ..., the scene
+ * says ONE item of that step and keeps it for the life of that cue (the cue B016's `length_s` of the sound
+ * list in src/data, in ticks; no number typed), then drops it. The item says: (1) x, y: his ground point ON
+ * THE STEP'S TICK, never moved after ...; (2) r: his body radius; (3) his bearing to the rider on that tick;
+ * (4) way: the sign of his turn on that tick (+1 as the angle grows, the rules' own sign) ...; (5) from: the
+ * step's tick ... More than one lives at once ...: each its own item. Under Reduce Motion and with Flashing
+ * off: the same item, unchanged ... The item's kind and the look's name are yours".
+ * THE ITEM: kind `ring`, look `shuffleDust`, a look of its own on the kind and in no list of the effects'
+ * (as RING_STONE_BOUNCE is; a painter is named for it by ('ring', RING_SHUFFLE_DUST)): `x`, `y` his place
+ * of the step's tick; `size` his radius; `angle` his bearing to the rider on that tick, as atan2(dy, dx) on
+ * the state's ground; `facing` the sign of his turn on that tick, 1 as the angle grows (clockwise as the
+ * player sees it, the word's own sense on a shape), -1 the other way; `stateSince` the step's tick; `t` the
+ * share of its life gone; `id` its own; `flags` 0, under Reduce motion too.
+ * The cue is named by its id of the plan's sound list, as the rules name the moment (src/sim/boss/
+ * breaker-la1.ts, `sayMoment(ctx, boss, 'B016')`): an id, no measure, held a cue of the data by its type.
+ * PICKS, each with what undoes it:
+ *  (a) THE SIGN. The event tells no way and the scene reads no bag for it: the sign is reckoned from the
+ *      places of the state, his bearing to the rider on the step's tick less the bearing of their places of
+ *      the tick before (Enemy.prev, Rider.prev), brought into the half turn; no turn at all reads 1. The
+ *      rules count the same turn tick by tick and step when its sum reaches the stride, so the tick's turn
+ *      has the step's sign (tests/scenes/level/shuffle-dust.test.ts holds the two equal on a real ride). A
+ *      need of the contract stands (the report): the step's way as a word of the event. To undo: model.ts,
+ *      onEvent, bossBeat.
+ *  (b) WHOSE STEP: any body the rules say the moment for (the data pairs the cue with the Ogre alone); a
+ *      body that is not on the field on that tick lays none.
+ *  (c) THE CLOCK: the gate's count, as every mark of the scene's own ages (Effect.born): where the world
+ *      stands the puff settles on. `stateSince` is the rules' tick of the step, as the stone's bounce says its.
+ *  (d) THE ORDER among what lies there: after the Level Up ring and before the knight's weapons' shapes
+ *      that lie under the marks (the Pyre Nova's ring, the wing's light): his fire over the dust. To undo:
+ *      move the one line of model.ts, list.
+ *  (e) THE STAND-IN, where no painter is named: the stone bounce's own, a harmless ring of dashes in a
+ *      spark's white. No new colour and no new length.
+ */
+export const RING_SHUFFLE_DUST = 'shuffleDust';
+export const SHUFFLE_STEP_CUE = 'B016' satisfies SoundCueId;
+/** How many ticks a puff of the shuffle dust is listed: the length of the step's cue in the data's sound list. */
+export function shuffleDustTicks(): number {
+  return ticksOf(Number(soundCues[SHUFFLE_STEP_CUE].length_s));
+}
 /**
  * WHETHER `angle` TELLS A WAY, in `size2` of a ring of the look `stoneBounce` (src/contracts/world.ts, the
  * sentence at that look: "`size2` 1 where `angle` is told, `size2` 0 and `angle` 0 where it is not. So a

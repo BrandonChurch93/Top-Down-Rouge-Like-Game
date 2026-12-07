@@ -97,6 +97,10 @@ export const ROWS: readonly Row[] = [
     reason: 'The dev page of the cut: it draws a state at a tick it names, and writes the tick, the wave\'s clock and the gate\'s tick for the scene\'s model.',
   },
   {
+    file: 'src/world/marks/dev/edge-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['place'],
+    reason: 'The lay of the sheets of the cut ends of a mark\'s edge lines (the fade at a box; the list of boxes): on pack-state.ts\'s state it lays a danger disk and one cut of the Greatsword by hand and places the rider on the disk\'s outline.',
+  },
+  {
     file: 'src/world/marks/dev/entry-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['boss', 'place'],
     reason: 'The lay of the sheet of the entry marks (cards W1 and S3): it lays a boss\'s fight with its call in the role\'s bag by hand and places the rider in the ring.',
   },

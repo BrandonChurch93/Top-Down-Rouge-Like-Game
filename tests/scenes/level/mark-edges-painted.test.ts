@@ -53,6 +53,7 @@ function laid(item: DrawItem, state: State, pixelL: number, asks: Asks): Part[] 
   const rec = recorder();
   const sink: PictureSink = Object.assign(rec.sink, { now: state.clock.tick, pixelL });
   if ('rider' in asks) sink.riderBox = () => asks.rider ?? null;
+  sink.coverBox = () => null;
   if ('maker' in asks) sink.laidBox = () => asks.maker ?? null;
   expect(layItem(item, sink), 'a painter of the tree laid it').toBe(true);
   return rec.parts;
@@ -66,7 +67,7 @@ const SAMPLES = 64;
  * `box`) its own middle. A shape the test does not know throws, so that nothing is passed unread.
  */
 function placesOf(p: Part): { x: number; y: number }[] {
-  if (p.shape === 'tri' || p.shape === 'box') return [{ x: p.x, y: p.y }];
+  if (p.shape === 'tri' || p.shape === 'box' || p.shape === 'fade') return [{ x: p.x, y: p.y }];
   if (p.shape !== 'annulus' && p.shape !== 'sector') throw new Error(`a piece of a line of a shape the test does not read: ${p.shape}`);
   const half = p.shape === 'annulus' ? Math.PI : p.p0;
   const inner = p.shape === 'annulus' ? p.p0 : p.p1;

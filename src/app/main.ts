@@ -53,7 +53,7 @@ async function startGame(canvas: HTMLCanvasElement, address: Address, ask: GameA
   // PICK (the order names "the play copy" and no page of it): every page of that build that makes the game
   // holds the door, the live page and a still's alike. Undone by asking `ask.save` here as well.
   const review = import.meta.env.VITE_REVIEW_COPY === '1' ? (await import('./review-door')).reviewDoor() : undefined;
-  const game = createAppGame({ canvas, drive: ask.drive, ...(address.window !== null ? { window: address.window } : {}) }, saves, { standIns: ask.standIns === true, ...(review === undefined ? {} : { review }) });
+  const game = createAppGame({ canvas, drive: ask.drive, ...(address.window !== null ? { window: address.window } : {}) }, saves, { standIns: ask.standIns === true, ...(ask.itemsAtHand === true ? { itemsAtHand: true } : {}), ...(review === undefined ? {} : { review }) });
   const page = window as unknown as { game: AppGame; showcase: unknown };
   page.game = game;
   let drawn = 0;
