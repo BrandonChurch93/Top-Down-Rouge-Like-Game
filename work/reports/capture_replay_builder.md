@@ -7,6 +7,32 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## A LOOK, IN NO ROUND: THE GIANT GARGOYLE HOUND (LA1.2, ITS FIRST BOSS, AT 5:00; A GIANT), ITS TWO ATTACKS AT 60 A SECOND, on main 6315bbcc; written Dec 6, 2026, 9:53 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+The lead's 9:35 PM: "Go on with the Hound of LA1.2." Nothing of it is in a commit but this block; the files lie under out/work/mail/hound/ (git ignores it): two clips, two sheets, two whole views.
+
+**How it was made.**
+- THE RIDE is no ride of the repo: `node tools/judged.mjs --ride LA1.2 --rider none --window wide --seed 20261202 --out out/work/hound/ride`, 9:22:31 to 9:26:21 PM, alone, PASS: a clear at step 46073, 125 checkpoints equal from its file, end hash 5b616b759ae6559d. It is in no commit (replays/ is the riders builder's, judged/ is written by its command alone).
+- Two clips by `npm run view -- --replay ... --tick <step> --clock step --window wide --clip <s> --no-still --keep-frames`, each PASS, each ALONE, on the build of main 6315bbcc (made 8:23 PM):
+  - Giant Cut-in 1: steps 18490 to 18669 (world ticks 18270 to 18449), 180 pictures, 9:45:25 to 9:47:34 PM, sha256 da7436580890.
+  - Pounce Chain 1, three pounces: steps 18845 to 19084 (ticks 18605 to 18844), 240 pictures, 9:47:41 to 9:50:24 PM, 13a044adf51b.
+- EVERY STILL: a kept picture of a clip, drawn by the recorder through the capture door (`gamePng`, alpha 1) at its own whole step, the interface on, Flashing on. None by window.game.draw().
+- THE TWO SHEETS, MEASURED by the script that made them (out/work/fox/sheet.mjs): "PASS 10 crops 360x260 ... each different from every other (sha256 of its pixels)" (ff6bac147afe) and "PASS 15 crops 300x220 ... each different from every other" (67698a320e51).
+- DISK: said before as at most 1.2 GB of kept pictures at a time; deleted after each sheet; free 3,400 MB after (3,429 MB before).
+- A SLIP OF MINE: the chain was first set off at 9:27 PM and never ran ("Permission denied" on the script, which I did not read until 9:44 PM); 17 minutes went by with nothing recorded. Set off again at 9:44:54 PM.
+
+**What the scouts read (STATED: probes of mine over the ride's own states, out/work/boar/span.mjs and out/work/ogre/lane.mjs, held by no test).**
+- Giant Cut-in 1: tell at world tick 18279 for 66 ticks, strike 18345 for 18 ticks, recovery to 18399. The lane 2.25 L of travel, half width 0.65 L; the hound ran 2.25 L. The knight stood 1.3 L beside the lane and was not hit.
+- Pounce Chain 1: three lanes of 2.25 L, each marked 66 ticks before it goes live: marked at ticks 18615, 18642 and 18669, live at 18681, 18708 and 18735, each strike 18 ticks. Lanes 2 and 3 start where the pounce before lands and are aimed at the knight's place as they are marked. The hound's own state between two pounces is a tell of 9 ticks (a crouch at the next lane's start): the mark of that lane has then stood 57 ticks already. Recovery 18753 to 18812. The knight was not hit.
+- The view in both: 29.58 L wide (64.9 px a L), held on the ring's middle.
+
+**What the pictures show (STATED, by my eye).**
+- A. BOTH WIND-UPS ARE DRAWN AND READ. Each lane is a rounded bar with two chevrons that point the way of the run, laid from the first tick of its mark; in the tell the hound goes down into a crouch, and in the strike he is drawn in a leap. Through the strike the red mark is the part of the lane still ahead of him and shrinks as he runs.
+- B. THE CHAIN SHOWS ITS NEXT LANE BEFORE THE HOUND IS THERE: two and three marks lie at once, each with its own chevrons. Where two lanes cross their chevrons cross too; each lane still reads by its outline.
+- C. THE HOUND FACES THE SIDE OF HIS AIM in every tell and strike (a body has a left and a right picture): in the first pounce he runs up the window and is drawn facing right, the side his aim leans to.
+- D. NOT UNDER THE BARS: the fight's ring lies under the boss's bar and both spans are in its middle.
+- E. A HIT ON THE HOUND IS STILL WHOLE WHITE (ticks 18362, 18363 and 18726 in the sheets): the giant that does not take the cap, ruled by the lead at 9:13 PM and with the bodies builder. No new fault of the first ten minutes is seen in these two spans.
+
 ## A LOOK, IN NO ROUND: THE SIEGE-BREAKER OGRE (LA1.1, THE LAST BOSS OF THE FIRST LEVEL, AT 10:00), ITS THREE ATTACKS AT 60 A SECOND; written Dec 6, 2026, 9:21 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 The lead's YES of 8:19 PM (4). Nothing of it is in a commit but this block; the files lie under out/work/mail/ogre/ (git ignores it): four clips, four sheets, four whole views.
