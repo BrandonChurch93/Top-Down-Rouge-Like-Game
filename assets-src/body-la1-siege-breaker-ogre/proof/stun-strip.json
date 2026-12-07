@@ -1,0 +1,294 @@
+{
+ "body": "Siege-Breaker Ogre",
+ "tree": "4e63a3f5aa29679b46bae792bed02d59a9462164",
+ "words": "on the second T55 trial head 657fe240 over main 6315bbcc, the keys timed anew",
+ "ride": {
+  "level": "LA1.1",
+  "seed": 0,
+  "steps": 41266,
+  "dataHash": "d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889",
+  "recorded": "on this tree, played again equal from its file (dev/stun-strip.mjs); under out/, not committed"
+ },
+ "span": {
+  "from": 40538,
+  "to": 40645,
+  "steps": 108,
+  "keys": {
+   "wallstun-1": {
+    "from": 40538,
+    "to": 40541,
+    "steps": 4
+   },
+   "wallstun-2": {
+    "from": 40542,
+    "to": 40591,
+    "steps": 50
+   },
+   "wallstun-3": {
+    "from": 40592,
+    "to": 40642,
+    "steps": 51
+   },
+   "wallstun-4": {
+    "from": 40643,
+    "to": 40645,
+    "steps": 3
+   }
+  }
+ },
+ "every": 6,
+ "rows": [
+  {
+   "step": 40538,
+   "since": 0,
+   "key": "wallstun-1",
+   "before": "wallstun-1",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "19ece2d00a92b57c7850ea8ff474e4fe3fce9abaf427c59e328eeab5639f9b49"
+  },
+  {
+   "step": 40544,
+   "since": 6,
+   "key": "wallstun-2",
+   "before": "wallstun-1",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "4705ec67ddab995429951a649f70a54e1d4f756dc721d24cc927a43a778bb0e4"
+  },
+  {
+   "step": 40550,
+   "since": 12,
+   "key": "wallstun-2",
+   "before": "wallstun-1",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "e5dd5562627920380c9937a37f57276ff3d4b2f25e90dd283344d414feeb4eef"
+  },
+  {
+   "step": 40556,
+   "since": 18,
+   "key": "wallstun-2",
+   "before": "wallstun-1",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "3227f0714bfa2a7332c32e9ea78f9ad79eef8cbb899ff2aa26bdd3c62c07a119"
+  },
+  {
+   "step": 40562,
+   "since": 24,
+   "key": "wallstun-2",
+   "before": "wallstun-1",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "d701878123ba94917b81fddb15ef07fa41bbe7b18b8c02cd213e86463a6056ff"
+  },
+  {
+   "step": 40568,
+   "since": 30,
+   "key": "wallstun-2",
+   "before": "wallstun-2",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "ed7aa6ba5a02fc893398e7d557e2327d99cf89272c2201ebd07a54621b44064e"
+  },
+  {
+   "step": 40574,
+   "since": 36,
+   "key": "wallstun-2",
+   "before": "wallstun-2",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "ad5d076e0c48c1bd15963fea978dbe332dbb8d9afc2375ab6ff4747875315ce0"
+  },
+  {
+   "step": 40580,
+   "since": 42,
+   "key": "wallstun-2",
+   "before": "wallstun-2",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "2e6ff1625b1f34b5ab195810b372ad1a32784f06ccace07256284d3969f520a5"
+  },
+  {
+   "step": 40586,
+   "since": 48,
+   "key": "wallstun-2",
+   "before": "wallstun-2",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "233af4fcef8aa693df3f7dd393a34a3eec01db5892ddf80a2e55b024fcbbeefa"
+  },
+  {
+   "step": 40592,
+   "since": 54,
+   "key": "wallstun-3",
+   "before": "wallstun-3",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "f349e55061451cc7df9f0c8b20fa3e36d00b0e9b6beb0d9fe1b09ecdf4010537"
+  },
+  {
+   "step": 40598,
+   "since": 60,
+   "key": "wallstun-3",
+   "before": "wallstun-3",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "e0a1ebdb327f6bffdcc09bcae6223ce1f4d3b8a25fc47e4449ccee72b3a7ac04"
+  },
+  {
+   "step": 40604,
+   "since": 66,
+   "key": "wallstun-3",
+   "before": "wallstun-3",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "6ab98aaab5275270bb273361811f811400b9be2d296d05ae6233a3447e4ff861"
+  },
+  {
+   "step": 40610,
+   "since": 72,
+   "key": "wallstun-3",
+   "before": "wallstun-3",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "f7552010176588557e8b0265ac1aa1182c20bb5e8860b7ba4cea786459a955bb"
+  },
+  {
+   "step": 40616,
+   "since": 78,
+   "key": "wallstun-3",
+   "before": "wallstun-3",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "4b93cc20084c260f5153e3c1391c3c3ae7b4f83aa4697865dda11038df188525"
+  },
+  {
+   "step": 40622,
+   "since": 84,
+   "key": "wallstun-3",
+   "before": "wallstun-4",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "fce02c8c688ece18fe86914d4c9903e797bd3a117387ad1ab32704764f9ade1b"
+  },
+  {
+   "step": 40628,
+   "since": 90,
+   "key": "wallstun-3",
+   "before": "wallstun-4",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "d1c0731257f0338b5de1df636144adf03bb60306043d5197dd207555a78dd557"
+  },
+  {
+   "step": 40634,
+   "since": 96,
+   "key": "wallstun-3",
+   "before": "wallstun-4",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "3202e2446522a63ad5076a83da6678852fde706f4cafb646c636cbc219fd1233"
+  },
+  {
+   "step": 40640,
+   "since": 102,
+   "key": "wallstun-3",
+   "before": "wallstun-4",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "73806b624bdd7761e6cc9ec843c81d19fe8a9c8883d01e3ae2a7470259662135"
+  },
+  {
+   "step": 40645,
+   "since": 107,
+   "key": "wallstun-4",
+   "before": "wallstun-4",
+   "box": [
+    1028,
+    743,
+    198,
+    244
+   ],
+   "still_sha256": "139a2f94e1985b0a2879303ea5516f016d513979ab5c5a3548b2b7faeb8af214"
+  }
+ ],
+ "sheet": {
+  "file": "Dusk Knight - Siege-Breaker Ogre, the Wall Stun every 6th step from the wall to its end, on the second T55 trial head 657fe240 over main 6315bbcc, the keys timed anew, wide window, level LA1.1, 100 and 200 percent - 4048x1688.jpg",
+  "bytes": 2239602,
+  "sha256": "8eb822fe553424e9d1f7145f5f9f0724f896f26d8a943659763832802dd0b8b9"
+ }
+}

@@ -674,15 +674,52 @@ export interface WorldItem {
    */
   readonly line?: true | undefined;
   /**
-   * kind hazard (R123, as `line`: "the maker's id, optional (a boss's mark or a field's has none)"): the id
-   * of the body that laid the mark, the `id` of its own item of the kind enemy: the rules' `Hazard.ownerId`
-   * (src/sim/contract/types.ts) where `Hazard.owner` is 'enemies' and a body made it. On both listings of
-   * the hazard, the same number. Absent: on a boss's mark and on one of the field (no body of the row enemy
-   * made it), and on every other kind; a reader never takes an absent maker for the id 0. It is the id the
-   * sink's `laidBox` is asked with. The body may be gone from the picture while its mark still stands: the
-   * id is given all the same, and `laidBox` then answers null.
+   * kind hazard (R123, as `line`: "the maker's id, optional (a boss's mark or a field's has none)"; turned
+   * for the marks' edges, see `edges`, by the lead's order of Dec 6, 2026, 10:03 PM MT: "maker on a bosss
+   * and a lords mark (Hazard.ownerId names the body)"): the id of the body that laid the mark, the `id` of
+   * its own item of the kind enemy: the rules' `makerOf(hazard)` (src/sim/contract/maker.ts), which is
+   * `Hazard.ownerId` wherever it names a body, whichever module owns the mark. So it stands on an enemy's
+   * mark and on a boss's and a lord's mark alike, and on one a helper of theirs made, from the scene's rev
+   * that lists the edges. On every listing of the hazard, the same number. Absent: where `makerOf` reads
+   * null (no body made the mark: one of the field, an event's warning, a flock's sweep), and on every
+   * other kind; a reader never takes an absent maker for the id 0. It is the id the sink's `laidBox` is
+   * asked with. The body may be gone from the picture while its mark still stands: the id is given all
+   * the same, and `laidBox` then answers null. A boss in parts and a lord's helper are whatever ids their
+   * own items carry (the scene's builder's caution of 10:07 PM MT): `laidBox` answers for the item of the
+   * kind enemy with that id, and null where the view laid none under it.
    */
   readonly maker?: number | undefined;
+  /**
+   * kind hazard: THE EDGES OVER THE WEAPONS' EFFECTS (the lead's order of Dec 6, 2026, 10:03 PM MT; the
+   * plan, game-plan/ENEMIES-lords.md l.31, Danger marks: "draw marks above weapon effects, never over the
+   * rider"; the two edges are GAME-PLAN-settings.md l.118, "a dark outer edge and a pale inner edge painted
+   * inward"). The scene lists every item of the kind hazard that is a mark that hurts (an enemy's, the
+   * field's, a boss's, a lord's; in its tell and in its strike; never a shot, never a `warning`) ONCE MORE,
+   * after the last weapon's shape; on that LAST listing, and on it alone, `edges` is true: a painter
+   * paints of it the dark outer edge and the pale inner edge of the mark and nothing else of it: no wash,
+   * no fill and no front (the lead's ruling of 10:03 PM MT, as the scene's builder wrote it down at 10:07
+   * PM MT: "the dark outer and the pale inner line, no fill, no front").
+   * The item is the first with two words: it says `line` too (true), and every field of the mark stands
+   * on it as on the first and as `line` has it (its places and sizes, `look`, `form`, `t`, `liveAt`,
+   * `endAt`, `mark`, `cut`, `hole`, `paintCut` with the map's walls as the line's has them, `maker`,
+   * `cast`), so a painter keeps no memory of an earlier listing. It is the third listing of a mark that
+   * has a line and the second of one that has none (a boss's).
+   * WHY IT says `line` too (the scene's builder's caution of 10:07 PM MT, "it fails soft"): a painter that
+   * does not read `edges` yet reads `line`, and lays the pale line of it and never the whole mark over the
+   * knight. A painter that reads `edges` reads it BEFORE `line`.
+   * NEVER OVER THE RIDER, and off the maker's own painted body: where the edges are left out is the marks'
+   * painter's, by two askings of the sink: `riderBox()` for the knight and `laidBox(maker)` for the body
+   * that made the mark (a lord's fan has its apex in his body). Where the sink has no `riderBox` the
+   * painter lays NOTHING of an item with `edges`.
+   * Absent: on every other listing of a hazard and on every other kind; there is no false. Which marks are
+   * listed so, and in which pictures, is the scene's to say: while its switch is off no item says it.
+   * PICK (the order: "WorldItem.edges, or line as edges; your pick, say which"; ENEMIES-lords.md l.31 names
+   * no word of an item): a word of its own beside `line`, not `line` turned to a second meaning. `line`
+   * already tells a painter the pale edge alone, between the bodies and the health marks; one word for
+   * two listings would have a painter ask where in the list its item stands. To undo: take the field out,
+   * and the listing is a second `line`.
+   */
+  readonly edges?: true | undefined;
   /**
    * kinds hazard and warning (the lead's ruling of Dec 5, 2026, 4:45 AM MT; the scene's builder's words of
    * 4:46 and 6:23 AM MT, written as sent): on a LIVE item with `mark` 'patch' whose hazard shares its
@@ -1046,6 +1083,25 @@ export interface WorldSink {
    * The box is the sink's own, used again at the next asking: read it, do not keep it.
    */
   laidBox?(id: number): LaidBox | null;
+  /**
+   * The box on the ground about every picture laid SO FAR in this picture for the knight, the item of the
+   * kind rider (the lead's order of Dec 6, 2026, 10:03 PM MT: "a way to ask the knights laid box"; the
+   * plan, game-plan/ENEMIES-lords.md l.31: "draw marks above weapon effects, never over the rider"; asked
+   * by the marks' painter for a hazard's `edges`; built on the view's side by the scene's builder, to his
+   * wording of 10:07 PM MT). As `laidBox` answers for a body: the sink's PICTURES alone (what `picture`
+   * laid for his item: his painted body, not his body of the rules, not the coded shadow nor any other
+   * shape of `add`), and only what was laid before the asking. As the scene lists a hazard's item with
+   * `edges` after the last weapon's shape, his box is whole by then. This picture's box alone: nothing of
+   * an earlier picture is kept in it.
+   * WHY IT IS NO ASKING OF `laidBox`: his item's `id` is 0 ("0 where there is one only"), and an item of
+   * the kind enemy may carry that id too; so the knight has a word of his own, which takes no id.
+   * null: no picture of him was laid in this picture (he is drawn by the stand-in's shapes alone, or he is
+   * not drawn); what the painter does then is its own. Absent: the one who lays cannot say, and the marks'
+   * painter then lays NOTHING of an item with `edges`.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture.
+   * The box is the sink's own, used again at the next asking: read it, do not keep it.
+   */
+  riderBox?(): LaidBox | null;
 }
 
 /**
