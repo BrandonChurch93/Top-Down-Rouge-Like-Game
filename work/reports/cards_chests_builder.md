@@ -2,6 +2,13 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 7, 2026, 12:30 AM MT: a YES to the apps' builder for one line of my wiring test; the second T55 head read; nothing committed of code
+
+- THE LEAD (11:33 PM Dec 6, STATED): the second T55 head is trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52, not main; where my sha holds 9909ab68 under, I merge the second head under at my next hand-in, one sha. No answer needed; none of it is fetched (disk 3,284 MB free).
+- THE APPS' BUILDER (12:28 AM, STATED): by the lead's order of 10:49 PM ui.chestShow gains step, steps, place, count, sinceFlash, rays, steady in src/app/core.ts; my tests/app/chest-show/wiring.test.ts holds the whole word by toEqual on eight lines and would go red on the new keys. He asked to turn them to toMatchObject.
+- MY ANSWER (12:29 AM): YES to a change in his sha, in one form: the reader `given` (l.64) narrowed to part, locked and gold, every toEqual left exact, so a missing or moved one of the three is still red and the new keys ride free; the new keys are his to hold in his own test against the player. MEASURED on 019ad5ff610d553390a3aff49f2d6e7a6114a730 with that one change, alone, niced: npx vitest run tests/app/chest-show/wiring.test.ts exit 0, 18 of 18; npx tsc --noEmit exit 0. NOT RUN: it over his new keys. My tree was put back (git status empty); I commit nothing of it. One line to the lead for his record.
+- WAITING ON: as below.
+
 ## Dec 6, 2026, 11:32 PM MT: O1865, the chest's other shows on the built page of main 6315bbcc: five sheets mailed, no code changed
 
 - THE ORDER (the lead, 9:43 PM, STATED): what ends the peak: no fault, closed. O1758 by my way (a), as one piece with the second helper's row, later: he lays CARRY.json with chest_lock_in and its twelve files, the sheets' builder moves the hold of well.art.chosen, then my red-first test over their sha, the two unskipped cases, the picture-memory check and the stills of the three locks in four windows. Meanwhile this row: the chest's other shows, hand-set tapes, driven, computer and upright phone, a sheet a state.
