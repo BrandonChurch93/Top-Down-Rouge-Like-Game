@@ -36,6 +36,41 @@ const flows = new Map<string, Flow>();
 /** The bytes that have come of a file asked for ahead of its load (`warm`, `ahead`): 0 where it was not asked for so, or did not come. */
 export const cameAhead = (url: string): number => flows.get(url)?.got ?? 0;
 
+/**
+ * THE UNPACKED PICTURE OF A SHEET IS LET GO ONCE THE SHEET IS ON THE CARD, AND WHEN THE SHEET IS PARTED WITH
+ * (the lead's ruling of Dec 6, 2026, 9:00 PM MT, on the prober's finding of 8:56 PM: "each sheet closed once
+ * it is on the card and at part, and the forced-loss test must still pass with the pictures loaded again from
+ * their files"). The engine's loader makes a bitmap of a sheet's file, sends it to the card at the sheet's
+ * first use and keeps it for as long as the sheet stands: a second copy of every sheet, four bytes a pixel,
+ * beside the card's (STATED by the prober, his scratch, LA1.1 on the iPad: 11 bitmaps, 83,152,016 B). READ in
+ * pixi.js 8.23.0: `Assets.unload` destroys the picture and closes nothing (loadTextures.unload), so a parted
+ * sheet's bitmap lay until the browser collected it.
+ * WHAT STANDS IN ITS PLACE: one blank bitmap of one pixel, the same for every sheet, never closed. The engine
+ * reads a picture's own bitmap again only when it sends the picture to a card anew: after a lost context. A
+ * closed bitmap there is a fault of the card (MEASURED, Chromium 156.0.8078.48: texImage2D and texSubImage2D
+ * of a closed bitmap write INVALID_VALUE and a warning, nothing is thrown); the blank is none (MEASURED, the
+ * same run: no error), the sheet is empty on the new card until `again` has brought its picture back.
+ * PICK (the ruling names no stand-in): the blank, over the closed bitmap left where it was; easiest to undo:
+ * `carded` closes and writes nothing to the source.
+ * No number of the game is here: one pixel is the smallest bitmap there is.
+ */
+interface Unpacked { close(): void }
+let blankAsked: Promise<Unpacked | null> | null = null;
+let blank: Unpacked | null = null;
+/** The blank is made once, at the first pack's load; none where the browser makes no bitmap (Node, a browser of before), and nothing is let go early there. */
+const askBlank = (): void => {
+  if (blankAsked !== null) return;
+  blankAsked = typeof createImageBitmap === 'function' && typeof ImageData === 'function'
+    ? createImageBitmap(new ImageData(1, 1)).then((made) => (blank = made), () => null)
+    : Promise.resolve(null);
+};
+/** A sheet's bitmap is closed; the blank never, and nothing that cannot be closed (an image element, where the browser makes no bitmap). */
+const shut = (picture: unknown): void => {
+  if (picture === null || picture === undefined || picture === blank) return;
+  const close = (picture as Partial<Unpacked>).close;
+  if (typeof close === 'function') close.call(picture);
+};
+
 export interface LoadedPack {
   readonly json: PackJson;
   /** The textures of the frames whose sheets stand, by name (`<part>/<frame>`): a group's enter with `add` and leave with `drop`. */
@@ -55,6 +90,19 @@ export interface LoadedPack {
   add(group: string, tally?: Tally | null): Promise<boolean>;
   /** Let one group's sheets go; the pack stays. Safe for a group that does not stand. */
   drop(group: string): void;
+  /**
+   * THE SHEET IS ON THE CARD: ITS UNPACKED PICTURE IS LET GO (`unpacked`, above). Told by the one who sent it
+   * (the door's `carded`), after the sending. Nothing for a sheet that is not this pack's, that does not stand,
+   * whose picture is let go already, or where the browser makes no bitmap.
+   */
+  carded(sheet: Texture): void;
+  /**
+   * THE CARD WAS LOST AND IS BACK: every sheet that stands and whose picture was let go is loaded again from
+   * its file and given to the engine anew. Answers once each holds its picture (at once where none was let
+   * go); rejects where a file did not come, and that sheet stays as it was (ask again). The sender sends the
+   * sheets after it and tells `carded` anew. Asked twice at once it is one load.
+   */
+  again(): Promise<void>;
   /** Milliseconds are not measured here (no clock in src/): pipeline/art/measure.mjs times a load from outside. */
   release(): void;
 }
@@ -169,6 +217,19 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const slots: (Texture | null)[] = json.sheets.map(() => null);
   const textures = new Map<string, Texture>();
   const whole: Texture[] = [];
+  /** The places whose unpacked picture was let go (`carded`): the card holds the sheet, the source the blank. */
+  const closed = new Set<number>();
+  /** The sheets loading again after a lost card (`again`), by place: asked twice is one load. */
+  const returning = new Map<number, Promise<void>>();
+  askBlank();
+  /** A sheet is let go by the engine's loader, and its bitmap closed after it (the loader closes none). */
+  const unload = (i: number, sheet: Texture | null): void => {
+    const picture: unknown = sheet === null || closed.has(i) ? null : sheet.source.resource;
+    closed.delete(i);
+    returning.delete(i);
+    const over = (): void => shut(picture);
+    void Promise.resolve(Assets.unload(names[i]!)).then(over, over);
+  };
   let released = false;
   /** The counts that wait for a sheet on its way, by the sheet's place, each with the bytes of the sheet it has been told of: each is told once that the sheet has answered. */
   const flight = new Map<number, Map<Tally, number>>();
@@ -222,7 +283,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     }));
     const bad = got.find((g) => g.status === 'rejected');
     if (bad || !kept()) {
-      got.forEach((g, k) => { if (g.status === 'fulfilled') void Assets.unload(names[at[k]!]!); });
+      got.forEach((g, k) => { if (g.status === 'fulfilled') unload(at[k]!, g.value); });
       if (bad) throw (bad as PromiseRejectedResult).reason instanceof Error ? (bad as PromiseRejectedResult).reason : new Error(String((bad as PromiseRejectedResult).reason));
       return false;
     }
@@ -252,7 +313,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       textures.get(name)?.destroy(false);
       textures.delete(name);
     }
-    for (const i of mine) { slots[i] = null; void Assets.unload(names[i]!); }
+    for (const i of mine) { const sheet = slots[i]!; slots[i] = null; unload(i, sheet); }
     whole.length = 0;
     for (const s of slots) if (s) whole.push(s);
   };
@@ -317,6 +378,36 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       here.clear();
       coming.clear();
       part(json.sheets.map((_, i) => i));
+    },
+    carded(sheet) {
+      const i = slots.indexOf(sheet);
+      if (i < 0 || closed.has(i) || blank === null) return;
+      const picture: unknown = sheet.source.resource;
+      if (typeof (picture as Partial<Unpacked> | null)?.close !== 'function') return;
+      sheet.source.resource = blank;
+      closed.add(i);
+      shut(picture);
+    },
+    again() {
+      return Promise.all([...closed].map((i) => {
+        const on = returning.get(i);
+        if (on) return on;
+        const sheet = slots[i]!;
+        const mine: Promise<void> = fetch(urls[i]!).then((answer) => {
+          if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not load again (${answer.status}).`);
+          return answer.blob();
+        }).then((packed) => createImageBitmap(packed)).then((picture) => {
+          // parted with, or asked anew, while it came: this picture is no one's
+          if (returning.get(i) !== mine || slots[i] !== sheet) { shut(picture); return; }
+          returning.delete(i);
+          closed.delete(i);
+          sheet.source.resource = picture;
+          // the engine's own word for a picture changed by another hand: a card that holds the sheet takes it anew
+          sheet.source.update();
+        }, (e: unknown) => { if (returning.get(i) === mine) returning.delete(i); throw e; });
+        returning.set(i, mine);
+        return mine;
+      })).then(() => undefined);
     },
   };
 }

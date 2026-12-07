@@ -1152,6 +1152,27 @@ export const TRACK = {
   ghostOf: { LA5: 0.65 } as Readonly<Record<string, number>>,
 } as const;
 
+// THE LOOK OF A SPENT STRIKE (paint.ts, paintSpent; src/contracts/world.ts, WorldItem.seen; the lead's ruling
+// of Dec 6, 2026, 3:30 PM MT: "a hazard seen and hurting no more stays to the end of its strike ... the look
+// of a spent strike: yours, a sheet first when the word stands"). The plan: game-plan/LEAD-RULINGS.md,
+// LR279, "A mark's outline stays whole and fixed from its first tell frame until its own strike ends";
+// game-plan/ENEMIES-behaviours.md l.37, "Fade spent marks as the danger passes"; the lead's bound of Dec 6,
+// 10:16 AM MT, "THE PART THAT HURTS NOW is the strongest thing in the mark". Nothing hurts now in a spent
+// mark, so nothing of the strike's fill is laid; the outline stands.
+//   `word`: the contract's word of an item that is spent. Any other is no word.
+//   THE LOOK (the lead's ruling of Dec 6, 2026, 5:56 PM MT, from the sheet of MARKS 83: "THE LOOK IS shell
+//     ... the two edge lines whole and still, nothing inside. It is the reading of LR279 ... cold and dark
+//     are DROPPED"): the mark's two edge lines, nothing inside them; still (no `t`, no time, no part read).
+//     The two looks dropped (the wash at the tell's first strength under the two edges, or under the dark
+//     edge alone) are in no code of this head: "by my eye cold reads as a tell and dark as a stain".
+//   WIRED (the lead's order of Dec 6, 2026, 9:50 PM MT: "the marks read the word and paint the shell ... in
+//     every mark that can turn spent (ring, lane, fan, the beams fan, the bent bolt)"): every danger mark
+//     whose item says the word wears the look, in its tell and in its strike, the mark and its line; a
+//     lingering patch never. No lever stands: to undo, the word's two readings in paint.ts (spentAsked).
+//     The turn is hard, in one step, no fade (his look of MARKS 84, the same mail). No number of the game
+//     is typed here.
+export const SPENT = { word: 'spent' } as const;
+
 let trackSurround: number | undefined;
 /** How far the dark surround lies beside the lit stretch, in L: the data's `bolt_lit_surround_L` (l.156), read once. */
 export function trackSurroundL(): number {

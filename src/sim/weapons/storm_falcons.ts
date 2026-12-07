@@ -232,6 +232,21 @@ export function flock(f: Fire, spec: Flock): void {
     show(f, `dive${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.radius }, {
       from: d.born, until: d.until < 0 ? f.now : d.until - 1, phase: f.now < d.flyAt ? 'tell' : 'live', flight: d.until < 0 && f.now >= d.flyAt,
     });
+    // THE TELL AT THE FOE (the lead's row of Dec 6, 2026, 5:41 PM MT: "a show at the foe for the dives of the
+    // Falcons, Eagles and the Wild Hunt"; the shape as the weapons builder settled it, as the Lance has its
+    // tell, knight_lance.ts): a shape of its own beside the dive's (`tell...`, phase `tell` for its whole
+    // life), said on every tick from the one the dive begins to the one before its strike opens: a circle
+    // of the dive's own strike radius where the strike will open, at the foe as he stands on this tick. No
+    // rule reads it and no hit moves (tests/sim/weapons/hits_before.test.ts); no new setting.
+    // PICK (the row names no place for a foe that is gone; l.137 and the PICK of `advance`: the dive goes on
+    // to where its target last stood and strikes there): the tell lies at the place the dive keeps for him
+    // (tx, ty), where the strike will open. The kept place is read and not written here: while the bird
+    // rises it is the foe's place of the dive's first tick, as `advance` leaves it. To undo: this one `show`.
+    if (d.until < 0) {
+      const t = f.state.enemies.find((e) => e.id === d.target);
+      const foe = standing(t) ? t.pos : { x: d.tx, y: d.ty };
+      show(f, `tell${d.falcon}@${d.born}`, { kind: 'circle', x: foe.x, y: foe.y, r: d.radius }, { from: d.born, until: f.now, phase: 'tell' });
+    }
   }
   f.own['dives'] = kept as Json;
   f.own['quiver'] = quiver;
