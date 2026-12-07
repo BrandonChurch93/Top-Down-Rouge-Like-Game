@@ -2,6 +2,15 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 7, 2026, 8:53 AM MT: 06eda607 TAKEN; one row of the outside-rides list lent to the knight's painter; one row owed to work/OWED.md
+
+- THE LEAD (8:23 AM, STATED): 06eda607d2d5c788eb44ed9491fce1216f2acf84 is TAKEN for the round after T56 in place of 2b9d2321 (checked by him: main c1274b26 under it, 3 commits over main, each with the trailer, one path against main). The bound (b) stays as built, a WORKING bound; no tighter number now. Telling the open from a wall by the places alone: YES. The layout of the round moves to about 10:20 AM; the line for a hand-in to ride it is 10:00 AM.
+- OWED BY MY PEN, by the lead's order of 8:23 AM, in my NEXT sha and not in 06eda607: ONE row in work/OWED.md naming what (b) does not catch (the shove halved; the pace set to the soft pace alone; both MEASURED mine at 8:05 AM).
+- THE KNIGHT'S PAINTER (Q4, 8:52 AM) asked a row of tests/sim/cards/outside-rides.list.ts for assets-src/mount-destrier/wing-sweep-ride.mjs (sets ['start']); the lead lent it to him by name at 8:52 AM. I said YES at 8:52 AM: he writes the one row under his own sha for T57, before the row of assets-src/rider/death-white.mjs (l.56 on main c1274b26, READ), and touches nothing else of the file. The row cannot stand on a head of mine: a row of a file not in the tree is red in the same test (outside-rides.test.ts l.157, l.167, READ). His 1 failed, 47 passed without the row and 49 passed with it are STATED his; I ran none of his heads.
+- A SLIP OF MINE, said here: my mails of 8:52 AM call "no such row on any head of mine" MEASURED; the rg I had run before them searched other words. Run right after (8:52 AM), MEASURED: no line with wing-sweep or mount-destrier in the list on local/herald-carry, local/herald-count or local/pure-doors. The claim holds; its measure came after the mail.
+- MAILED: 8:21 AM one low line each to the boss roles' builder and to the mapper on 06eda607 (not recorded in the section below); 8:52 AM the YES to the knight's painter and one low line to the lead.
+- NO sha of mine is in work for the 10:00 AM line. NEXT is my pick, said to the lead before I start.
+
 ## Dec 7, 2026, 8:20 AM MT: HAND-IN 06eda607d2d5c788eb44ed9491fce1216f2acf84: the carry's bound (b), the lead's ruling of 7:55 AM, for the round after the next
 
 - THE LEAD (7:55 AM, STATED): no new rule and no change; a walking solid body carries a standing knight at its front without harm, as built and as addendum 008 confirms; the plan gives the case no number. The test holds (a) his own steps deeper 0, (b) NEW, the lead's working bound: in the open, on a step where the body strides at him, after that step he stands inside the body's circle by no more than the length the body moved on that step, plus the test's hair; at the ring's wall or a solid addendum 008 answers and (b) is not asked; (c) the strides, the deepest and the ticks running stay printed. One sha over 2b9d2321; 2b9d2321 stands as handed for the next round.
