@@ -256,17 +256,17 @@
       "file": "kit/art.defeat.knight.png",
       "size": [
         410,
-        141
+        153
       ],
       "frame": {
         "x": 0,
         "y": 0,
         "w": 410,
-        "h": 141
+        "h": 153
       },
       "kind": "piece",
       "status": "not approved",
-      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 559, the fallen knight whole without the sword below him (cut B of the working sheet for the upright phone, whose box lies). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat background: the knight here`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
+      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 421 to 574, the fallen knight whole without the sword below him (cut B of the working sheet for the upright phone, whose box lies; until KIT 88 its y 418 to 559 under a soft matte). Nothing is generated, scaled or repainted. KIT 88 (the lead's rulings of Dec 6, 2026, 2:58 PM and 3:25 PM MT, after the sheets of KIT 79 and KIT 84: \"with the field at 0.60 the upright phone takes the knight cut free at 91.0 as the working look too, so the four windows wear one look\"; \"THE PIECE cut free on the upright phone: yours, red first, as KIT 78 made the other\"): THE KNIGHT ALONE IS CUT FREE OF HIS OWN GROUND in this piece too, as the other piece is since KIT 78: whole inside the knight's outline set by hand on the picture (free/outline.json; no net, no model), over a shadow of the outline's own shape (one ink, 0.80 of whole at its darkest) and a pool of the same ink as broad as the box (0.45 of whole, to nothing at the four sides), made by free/cut.py. His sword lies under the box's foot and is no part of the piece. The box is the one the sheets drew by hand: its foot 15 px lower than the matte's, which cut his lower hand, and its top 3 px lower; 410 x 153 where the matte was 410 x 141. Every colour of the knight is the picked picture's px; the ground's px are gone. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat background: the knight here`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking; the binder lays it lower, its foot on the panel's frame (src/ui/binders/results.ts, by the lead's leave by name).",
       "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
       "from": "assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
       "asked_by": [
@@ -288,7 +288,7 @@
       },
       "kind": "piece",
       "status": "not approved",
-      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 612, the fallen knight whole with his sword (cut B of the working sheet for the iPad and the sideways phone; the wide window's box is tall too and takes the same). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat art`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
+      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 612, the fallen knight whole with his sword (cut B of the working sheet for the iPad and the sideways phone; the wide window's box is tall too and takes the same). Nothing is generated, scaled or repainted. KIT 78 (the lead's rulings of Dec 6, 2026, 12:56 PM, 1:00 PM and 1:15 PM MT, after the sheets of KIT 75 and KIT 77): THE KNIGHT WITH HIS SWORD IS CUT FREE OF HIS OWN GROUND in this piece, which the computer, the iPad and the sideways phone draw; the upright phone's piece keeps its ground and its matte. The same box of the picture, so the layout's box holds it as before. The alpha alone is new: whole inside an outline set by hand on the picture (free/outline.json: points typed in the picture's px, and hand-set thresholds of colour that clear the grass in the outline's innermost 2 px; no net, no model: a net was tried first and dropped for its licence, RECIPE.md KIT 77), over a shadow of the outline's own shape (one ink, 0.80 of whole at its darkest) and a pool of the same ink as broad as the box (0.45 of whole, to nothing at the four sides), made by free/cut.py. Every colour of the knight and of his sword is the picked picture's px; the ground's px are gone. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat art`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
       "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
       "from": "assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
       "asked_by": [
@@ -986,7 +986,7 @@
       "way": 3,
       "well": [
         30,
-        15,
+        16,
         27,
         16
       ],
@@ -1066,7 +1066,7 @@
         22,
         15,
         22,
-        15
+        16
       ],
       "clear_from": [
         27,
@@ -3394,6 +3394,33 @@
         "level_up",
         "abandon_confirm",
         "banish_confirm",
+        "resume_panel"
+      ],
+      "hold": "run"
+    },
+    "icon.close.light": {
+      "file": "kit/icon.close.png",
+      "size": [
+        86,
+        86
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 86,
+        "h": 86
+      },
+      "kind": "piece",
+      "status": "kept by the lead",
+      "bound": "The slicing record holds no row of this name; the kit holds no close mark. Take 2 (gpt_image_2_6_flare, UI17-1 and the kit's icon.pause, icon.skip, icon.coin and icon.banish passed in, RECIPE.md, Takes) was shown to the lead beside the kit's icons at the game's size and kept laid smaller by his word of Dec 3, 2026, 6:36 AM MT. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once so that its line is the part of the square that the kit's icon.banish's line is of that icon, laid in the middle of a clear square: at the layout's height the two lines are equally wide and the layout is untouched. The whole words of the take's call are not kept (RECIPE.md, The close icon, takes 2 to 4).",
+      "take": "original/takes/icon_close_t2.png",
+      "from": "assets-src/ui-kit/original/takes/icon_close_t2.png",
+      "copy_of": "icon.close",
+      "ink": true,
+      "ink_colour": "#f4ecd8",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
         "resume_panel"
       ],
       "hold": "run"

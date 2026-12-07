@@ -29,16 +29,21 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { soundCues } from '../../src/data/index';
-import { ANY, KEY_JOIN, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
+import { ANY, KEY_JOIN, TRIGGERS, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
-import type { Pair } from '../../src/sound/index';
+import type { Pair, TriggerName } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
+import { crackedStepPlates } from '../../src/sim/boss/breaker-la6';
+import { CUT_LOOSE } from '../../src/sim/boss/runner-la5';
+import { BUCK_THE_DOWNDRAFT } from '../../src/sim/boss/skylord-la4';
+import { SLAB_SHARD } from '../../src/sim/boss/skylord-la6';
 import { PLATFORM_CREW } from '../../src/sim/boss/warlord-la5';
 import { EMBER_RIFT } from '../../src/sim/boss/warlord-la6';
 import { actedRides } from './acts';
 import { bossRide, middleBosses } from './bosses';
 import type { BossRide } from './bosses';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { undoneLine, undoneOf } from './undone';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
@@ -127,18 +132,39 @@ const BEAT = 'attackBeat';
  * silence\" is measured and not said". The names are the rules' own; the cues are the ruling's and the plan's
  * rows (game-plan/sound/cues.tsv: B236 "release or travel of Platform Crew", B237 "signature or counter
  * moment: Platform Crew", B263 the rift flame, B264 "signature or counter moment: Empty the Banner").
+ *
+ * THE FOUR OLDER NAMES of the list (SOUND 44). No ruling names their cues.
+ * PICK (the lead's ruling of Dec 6, 2026, 8:16 AM MT names cues for the two Warlords only; game-plan/sound/cues.tsv
+ * l.496, l.551, l.563, l.564, l.572, l.573 and l.892 are the rows): the cues of a name are every moment its own
+ * file says by a cue's code, read there: src/sim/boss/skylord-la4.ts (B184, the stall of Buck the Downdraft),
+ * src/sim/boss/runner-la5.ts (B239, the trace-snap of Cut Loose), src/sim/boss/breaker-la6.ts (B251 the hot
+ * crack, B252 the shattered plate), src/sim/boss/skylord-la6.ts (B260 the shards fire, B590 the slab breaks,
+ * B261 the smoke reaches the Wyrm). To undo: a row's list.
  */
 const SIGNATURES: readonly { word: string; cues: readonly string[] }[] = [
   { word: PLATFORM_CREW, cues: ['B236', 'B237'] },
   { word: EMBER_RIFT, cues: ['B263', 'B264'] },
+  { word: BUCK_THE_DOWNDRAFT, cues: ['B184'] },
+  { word: CUT_LOOSE, cues: ['B239'] },
+  { word: crackedStepPlates().name, cues: ['B251', 'B252'] },
+  { word: SLAB_SHARD, cues: ['B260', 'B590', 'B261'] },
 ];
 /** The bosses whose rides send a beat of an attack of this name. */
 const sendersOf = (word: string): Boss[] => bosses.filter((boss) => boss.rides.some((ride) => ride.events.some((event) => event.type === BEAT && event.attack === word)));
 /** A body's moment of one cue's code, as the rules tell it. */
 const isMoment = (event: SimEvent, cue: string): boolean => event.type === MOMENT && event.moment === cue;
-/** The words of the list of the deaf at an attack's beat (a line is a trigger, a part and a word, which may hold spaces). */
-const deafNames = (): string[] => (existsSync(DEAF_FILE) ? (JSON.parse(readFileSync(DEAF_FILE, 'utf8')) as { words: string[] }).words : [])
-  .filter((line) => line.split(' ')[0] === BEAT).map((line) => line.split(' ').slice(2).join(' '));
+/** The sound's own word for the part of a key that holds an attack's name, and the triggers whose key has it (src/sound/triggers.ts). */
+const ATTACK_PART = 'attack';
+const NAMED_AT: readonly TriggerName[] = (Object.keys(TRIGGERS) as TriggerName[]).filter((trigger) => TRIGGERS[trigger].key.split(KEY_JOIN).includes(ATTACK_PART));
+/**
+ * The names of attacks the list of the deaf holds at one trigger. A line of the list is a trigger, the place
+ * of the part in the key counted from one, and the word, which may hold spaces (tests/sound/deaf.test.ts, lineOf).
+ */
+const deafNames = (trigger: TriggerName): string[] => {
+  const head = `${trigger} ${TRIGGERS[trigger].key.split(KEY_JOIN).indexOf(ATTACK_PART) + 1} `;
+  return (existsSync(DEAF_FILE) ? (JSON.parse(readFileSync(DEAF_FILE, 'utf8')) as { words: string[] }).words : [])
+    .filter((line) => line.startsWith(head)).map((line) => line.slice(head.length));
+};
 
 const count = (of: readonly string[]): Record<string, number> => {
   const out: Record<string, number> = {};
@@ -158,6 +184,12 @@ describe('the middle bosses, ridden', () => {
       }
       if (boss.lines.length === 0) faults.push(`${boss.name}: no line of the pairing is its own`);
     }
+    expect(faults, faults.join('\n')).toEqual([]);
+  });
+
+  it('no end of a loop finds it not sounding and is followed by its start on that tick, on any ride (tests/sound/undone.ts)', () => {
+    const faults = bosses.flatMap((boss) => boss.rides.flatMap((ride) =>
+      undoneOf(ride.events, ride.start).map((fault) => undoneLine(`${boss.name} (${ride.level}, ${ride.rider}${ride.act === undefined ? '' : ` ${ride.act}`}, ${ride.end})`, fault))));
     expect(faults, faults.join('\n')).toEqual([]);
   });
 
@@ -193,12 +225,19 @@ describe('a signature listed as deaf by its name is sounded by its body\'s momen
   it('each name is a beat\'s on a boss\'s rides, no line names it, and the list of the deaf holds it', () => {
     expect(SIGNATURES.length).toBeGreaterThan(0);
     const named = new Set<string>(Object.values(pairing).flatMap((pairs) => pairs.flatMap((pair) => pair.key.split(KEY_JOIN))));
-    const listed = deafNames();
+    const listed = deafNames(BEAT);
     for (const { word } of SIGNATURES) {
       expect(sendersOf(word).length, `"${word}": no ride of a middle boss sends a beat of an attack of this name`).toBeGreaterThan(0);
       expect(named.has(word), `"${word}": a line of the pairing names it now. Remove its row from SIGNATURES and its lines from tests/sound/deaf.json.`).toBe(false);
       expect(listed, `"${word}": not in tests/sound/deaf.json at ${BEAT}`).toContain(word);
     }
+  });
+
+  it('every name of an attack that the list of the deaf holds has a row here: none is listed and left unsounded', () => {
+    expect(NAMED_AT).toContain(BEAT);
+    const rows = new Set<string>(SIGNATURES.map((row) => row.word));
+    const bare = NAMED_AT.flatMap((trigger) => deafNames(trigger).filter((word) => !rows.has(word)).map((word) => `${trigger}: "${word}" is listed as deaf and no row of SIGNATURES names the cues that sound it`));
+    expect(bare, bare.join('\n')).toEqual([]);
   });
 
   it('each of its cues is a line of that boss at its own moment, and a ride asks for it', () => {

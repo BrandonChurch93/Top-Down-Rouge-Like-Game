@@ -1,0 +1,514 @@
+{
+ "made_by": "assets-src/floor-la1/reading_packet.py --packet 3",
+ "layouts_sha256": "d7ce46e6bc502294fd4dac0207c7391e5a44541bfd1db5b9008ac5afc3441c54",
+ "seed": 20261204,
+ "packet": 3,
+ "base_repeat": true,
+ "shuffle": "Fisher and Yates on a linear congruential generator (1664525, 1013904223, 32 bits), the seed its first state",
+ "frames_sha256": {
+  "base.png": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+  "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
+  "flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
+  "paving_a.png": "0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d",
+  "paving_a_p1.png": "ad87ac32ef9df5fecb93af2c81e95a08a7c7a63559909bec7d49040dcfa2cbc4",
+  "paving_a_p2.png": "519b9fe116bb4decf08e976042b5105a4ae10c24bde10ca05e206cddf4770220",
+  "paving_a_p3.png": "982b3a919db06ecdb2b9ca2aa7005cf6997ccce8593052e06adb3a863ba88904",
+  "paving_a_p4.png": "fe1a5c0d0e92af1fd33fd7d7b60d4ef0d58cec4c9214fbd0155fbac4946653d5",
+  "paving_a_p5.png": "ca82d31f7684bd92853fe7a5f35699ca4e063364582550e0d8a03f0edc65092f",
+  "paving_a_p6.png": "666693b55568cf8651250fe03cd0fe227343c0310db8766718283fbb4341291b",
+  "paving_a_p7.png": "8e521d34cb33364fa169f36ae140cb20e93b3e7a0c95dae6304d4aaacebca0b2",
+  "paving_a_p8.png": "814779690756236a17b277568569c6c0ff5bc731ef350018271a7bf3398f5e66",
+  "paving_a_quiet.png": "6d7107f67906b69189ce8f5078ad1cb63e3446a62186d4ca5dd1787d2c9eeff0",
+  "paving_b.png": "92a0fcac4db7eaec1c3d602b384e4e7a0fa66439d008d01e1bb9118b822a92aa",
+  "paving_b_p1.png": "6f11f98976c293da3f9e03b70168fee042fd5cd7fce72c3a8e788a46759edb4f",
+  "paving_b_p2.png": "9ad68ef1d42d17392fbfc038c918c595dffb3309b76d19b19216b7d463a6a537",
+  "paving_b_p3.png": "40bf69128206c7bfcf9c4fee45ea31f51ce746510a553aadd3e6d3d545d3e105",
+  "paving_b_p4.png": "a98479a9997d9df70768314f073601b8df0189bd63aba87aaf676b223b95a834",
+  "paving_b_p5.png": "f6cc8bc0339eb1a9ab819ff896ea33875ac26397e81b219cc39e93379ff072a2",
+  "paving_b_p6.png": "6d83fd007d62c30d87971f9ab0302b94d4951298a24d70aa57d29d2aff36c4db",
+  "paving_b_p7.png": "3616af3305cd3c982c5904245a1a60b6babdc2c790dd249d106b58a1c7f29e47",
+  "paving_b_quiet.png": "5c5f5fc4bb0f482235bd61b60a0c10b093bdc022fb5f633de5615220e1db6788",
+  "paving_c.png": "c9eeb70d443bd6f5c46f3516047e7c9177c1b2d1e8fe3e74d05ed0fcecb80987",
+  "paving_c_p1.png": "10d1e90f6e84c3b044357be2c3d2c65e7510409fa8f7242106ac1d5f0839444c",
+  "paving_c_p2.png": "34bf2beb93b7d82194ddc5f06a12ee7272492fae34a06ae932b320c5421bdefd",
+  "paving_c_p3.png": "a5fb153ef00a975a2d58bbff4bf8199f0afedac67e03b5a9f14906f5d0479a46",
+  "paving_c_p4.png": "43affbb19c7e40c7981df8b0a5dd634b83137d536d1e2cf8cd145a7446bf0db9",
+  "paving_c_p5.png": "a351634279b0ab2d8a6af748dea93f90afcad63e6425e819e7a1a2fdae0a9c1b",
+  "paving_c_p6.png": "a0b21d9028f83d52910e40c126ef60f4b151150ad6e13269e7c2da85a4f19fd4",
+  "paving_c_p7.png": "eed8e26b76582492de8cf5eed264da1f6480d8e3e04d053ba29d3e8c77c782aa",
+  "paving_c_quiet.png": "f3f8bdd7f2a962ff60b961407961d621e7484ae9dd01d901bfbbccf188741e52",
+  "paving_d.png": "f8a7af12bd6055503fbb811b145e0503dd866a1f04982a62406922dd00369f2d",
+  "paving_d_p1.png": "8902e0be8e4d31891ae4a44b7f778080fc20a93a323425b2453db7916d853dfb",
+  "paving_d_p2.png": "16485fa51c90e96a95e6ef7857e5f9263148155fb04f6ec2c823066424101859",
+  "paving_d_p3.png": "80af382d360d31d97478c3acfe74968e37fb9543bc43eb1a064aa6c91bc34f61",
+  "paving_d_p4.png": "5da25da0971bb87a6946f6a5c75672ecf7fa3fe3cb04fe021294dc89c75795d6",
+  "paving_d_p5.png": "0ae81b2931eaee3c63c4d8abbf4d6aa253542f7ab7199dfd8bc56c1a897ec329",
+  "paving_d_p6.png": "1c84d8e9ecfde3173218ee070bcb12bbc6b0f1b9d6585abb5cd511a432d0fa8b",
+  "paving_d_quiet.png": "77219e3f115d2e355327b9eb91c250c71732d3ab37af3d62063eb13b704ae09c",
+  "paving_e.png": "f10da6f787de01e759d20706b91f0c7855bec12b3b2e3173dc2fbbced39fc5ba",
+  "paving_e_p1.png": "3981de9c7eec04eb63928b677a4db51e49c8704338d8a4cc4df884bb89fd25a0",
+  "paving_e_p2.png": "97c4a314b255f8dc5fcc3fb7a08d346799b882ddd4efa287080fe04fa0d21138",
+  "paving_e_p3.png": "6e17696b9508db40945efb29f55de7a4728ed6ef4aa62ef27a989019224e95de",
+  "paving_e_p4.png": "70ae811201a1b146e60f578823d73edb1c793629d4f62177ad0a757b8e1ede07",
+  "paving_e_quiet.png": "8b70450322311c4ee00a85dcab0cb35f0c476c5385a58aa9011c8bcb894705eb",
+  "paving_f.png": "cebfffb7fbac8c3841cd7aa63a5609d835a9af1ad00c1f38129855a20f4a2488",
+  "paving_f_p1.png": "d201d08fe5df480b6176200cbc5b7582f8c23dc9825977efe01eacdd7e517770",
+  "paving_f_p2.png": "13f0286131a95ac225300bc260109c8b2b54ab01fa1d9f5bbcc9a6860ed0a9ed",
+  "paving_f_p3.png": "46c4813dc8f322cf03a1920268b46545dcc2385fd0f1c37a2be437eb0cf60268",
+  "paving_f_quiet.png": "fc7d9bd0a15da8a6738775ec51f75b32ecc7673212af23993e6029164c2aad80",
+  "solid_long_a.png": "c2d00e8b13396147123f8ff22c0595dfa9e6b839b435ed315f21a31f8eae18d1",
+  "solid_long_b.png": "8f411d50e0b060c9be64649c38e3b93541588580e99ea1964e1348e836bdc244",
+  "solid_long_c.png": "bb0bc8db9207bbf3e8377ef43d5e3abc5568fe7ca1ee37e40cb6c800af1bd98e",
+  "solid_long_d.png": "837499eca0eb1d646764c422e061a425149376e168784de684dd7f6581cf063c",
+  "solid_long_e.png": "b6385be85c67cbd3c0c98d73fe7ae1973706f711d5adf5a1ac597442c21e2d39",
+  "solid_medium_rubble.png": "a8e14a63744e6e5878919fdc0f6ffe747ca6a6c061fe7c7d058813866028610a",
+  "solid_medium_tower.png": "10d7e233c52cf9ebd81e7c11ce2bfa82c31e385bdeb47e69db7a12a44a39f99a",
+  "solid_pillar_a.png": "28af6d19218a4057d2cdffd147faa13260e63619a19d1c81940991b9f2c67151",
+  "solid_pillar_b.png": "104a9fc9b583920c7290427e23eeb4b81ee87e2130200883a9f4dd36708ad47a",
+  "solid_pillar_c.png": "09ceb9b15b1ad376c34f0b9eca800e15db2efebfe8f43e50f9a7cdd3ffc8d90a",
+  "solid_small_pillar.png": "afee2ee382ed38f7614a55a585e563a6073f127b928a6bcdcdaee6b3ea1bbc1f",
+  "solid_small_stone.png": "93fe6d9993476d171640cefd49d4acdf864319d79d06dabb1880480719c726c5",
+  "solid_small_stump.png": "e6093b79c391cfa82c8bfc5a2235b7eb347cd2ea48b323c6c096564e6d823bd4",
+  "stones_a.png": "11756ee5347439265632c1b128482f7eefe4ea947a39404e1211ce9c2a5fe2f7",
+  "stones_b.png": "22bee1839af59b287850343c149caa0f5d2dd23347ccd61af50fd72b6c9e99ef",
+  "stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
+  "stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f",
+  "wear_a.png": "26538ee5a2e55b9797dedcac0756a96c6d3a796dc4afc4ece213959021230d2d",
+  "wear_b.png": "09e5bc37fe714975a810be8e42032878a130c983e07fbda1ac98be11d2b213ea",
+  "wear_c.png": "cfb5c0c783828441e2e92a702454dc08b4cd3d8f3a25535efffc2f93e10b6127",
+  "wear_d.png": "9047b3ea473e11af54855abda84089167a3d487f2a3aa64723e72dbd28bd0759",
+  "wear_e.png": "aff5c898de2a2aad7c8c5a979969bfaa2acbb41842eacddbe3bf3c6d4a4aa854"
+ },
+ "a_step": "for each line, the mean step of colour across it as a multiple of the median step of the picture that way (a planted seam: on its own stretch, against every other line on the same stretch)",
+ "a_rank": "that step's rank among all the steps of the picture that way (1 = the greatest); ranks_of = how many there are (x, y)",
+ "a_line_px": "the first pixel after the line, counted from the picture's left (x) or top (y); the first pixel is 0",
+ "pictures": [
+  {
+   "name": "reading-3-01.png",
+   "lay": "plain",
+   "what": "laid plainly: THE FLOOR AS THE GAME LAYS IT TODAY, the base denser, the paving as lots, the decals as painted",
+   "window": "ipad",
+   "width": 2048,
+   "height": 1536,
+   "cx": 41.9,
+   "cy": -52.4,
+   "px_per_L": 98.534446,
+   "tile_px": 820,
+   "lines_are": "tile lines (the tile joins itself there: no seam is painted)",
+   "lines_x_px": [
+    177,
+    998,
+    1818
+   ],
+   "lines_y_px": [
+    188,
+    1008
+   ],
+   "steps_x": [
+    0.944,
+    1.058,
+    1.041
+   ],
+   "steps_y": [
+    0.955,
+    0.914
+   ],
+   "ranks_x": [
+    1692,
+    390,
+    541
+   ],
+   "ranks_y": [
+    1100,
+    1295
+   ],
+   "ranks_of": [
+    2047,
+    1535
+   ],
+   "bytes": 5603838,
+   "sha256": "3abdd326788770ffd2e7c07372519d0173402ac88de21f6f2a9f10d926d07552"
+  },
+  {
+   "name": "reading-3-02.png",
+   "lay": "plain",
+   "what": "laid plainly: THE FLOOR AS THE GAME LAYS IT TODAY, the base denser, the paving as lots, the decals as painted",
+   "window": "phoneSideways",
+   "view": "start",
+   "width": 2556,
+   "height": 1179,
+   "cx": -48.7,
+   "cy": 83.9,
+   "px_per_L": 128.588923,
+   "tile_px": 1071,
+   "lines_are": "tile lines (the tile joins itself there: no seam is painted)",
+   "lines_x_px": [
+    45,
+    1116,
+    2186
+   ],
+   "lines_y_px": [
+    509
+   ],
+   "steps_x": [
+    1.209,
+    1.076,
+    1.059
+   ],
+   "steps_y": [
+    0.834
+   ],
+   "ranks_x": [
+    36,
+    483,
+    617
+   ],
+   "ranks_y": [
+    1152
+   ],
+   "ranks_of": [
+    2555,
+    1178
+   ],
+   "bytes": 4917907,
+   "sha256": "615e4d690e731ef2f4e1780380f49b8ae5a07b515cd54447ac60bda12c026fa1"
+  },
+  {
+   "name": "reading-3-03.png",
+   "lay": "plain",
+   "what": "laid plainly: THE FLOOR AS THE GAME LAYS IT TODAY, the base denser, the paving as lots, the decals as painted",
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "cx": -71.6,
+   "cy": -44.1,
+   "px_per_L": 96.441692,
+   "tile_px": 803,
+   "lines_are": "tile lines (the tile joins itself there: no seam is painted)",
+   "lines_x_px": [
+    152,
+    956,
+    1759
+   ],
+   "lines_y_px": [
+    24,
+    827
+   ],
+   "steps_x": [
+    1.101,
+    1.102,
+    1.049
+   ],
+   "steps_y": [
+    0.93,
+    1.04
+   ],
+   "ranks_x": [
+    161,
+    157,
+    578
+   ],
+   "ranks_y": [
+    955,
+    406
+   ],
+   "ranks_of": [
+    2555,
+    1178
+   ],
+   "bytes": 5492861,
+   "sha256": "9c9ca782828dabe252c4c374096490e18e46d8e95b0c35a8985979607197a2d4"
+  },
+  {
+   "name": "reading-3-04.png",
+   "lay": "plain",
+   "what": "laid plainly: THE FLOOR AS THE GAME LAYS IT TODAY, the base denser, the paving as lots, the decals as painted",
+   "window": "ipad",
+   "width": 2048,
+   "height": 1536,
+   "cx": -37.3,
+   "cy": 14.6,
+   "px_per_L": 98.534446,
+   "tile_px": 820,
+   "lines_are": "tile lines (the tile joins itself there: no seam is painted)",
+   "lines_x_px": [
+    597,
+    1417
+   ],
+   "lines_y_px": [
+    150,
+    970
+   ],
+   "steps_x": [
+    1.116,
+    1.01
+   ],
+   "steps_y": [
+    0.918,
+    1.113
+   ],
+   "ranks_x": [
+    68,
+    900
+   ],
+   "ranks_y": [
+    1317,
+    157
+   ],
+   "ranks_of": [
+    2047,
+    1535
+   ],
+   "bytes": 5601546,
+   "sha256": "aff5b84bd28095384f3775724a69c7727c02cb61a4831b959658d2c8246ed506"
+  },
+  {
+   "name": "reading-3-05.png",
+   "lay": "plain",
+   "what": "laid plainly: THE FLOOR AS THE GAME LAYS IT TODAY, the base denser, the paving as lots, the decals as painted",
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "cx": 63.2,
+   "cy": 33.7,
+   "px_per_L": 96.441692,
+   "tile_px": 803,
+   "lines_are": "tile lines (the tile joins itself there: no seam is painted)",
+   "lines_x_px": [
+    1,
+    804,
+    1607,
+    2411
+   ],
+   "lines_y_px": [
+    552
+   ],
+   "steps_x": [
+    1.013,
+    1.039,
+    1.024,
+    1.03
+   ],
+   "steps_y": [
+    0.973
+   ],
+   "ranks_x": [
+    1066,
+    672,
+    882,
+    807
+   ],
+   "ranks_y": [
+    728
+   ],
+   "ranks_of": [
+    2555,
+    1178
+   ],
+   "bytes": 5473703,
+   "sha256": "53cbbf00e7f93acfeda5963e9e4a3120adca3e74e37a53cdaf20a6fd36b0def8"
+  },
+  {
+   "name": "reading-3-06.png",
+   "lay": "dummy",
+   "what": "THE DUMMY with a hard seam: that floor with a square part of its base shifted, cut in straight. Not the floor",
+   "window": "ipad",
+   "width": 2048,
+   "height": 1536,
+   "cx": 10,
+   "cy": 28.49,
+   "px_per_L": 98.534446,
+   "tile_px": 820,
+   "lines_are": "PLANTED SEAMS: the four sides of the shifted part (the lines down run from the first line across to the second, the lines across from the first line down to the second)",
+   "lines_x_px": [
+    696,
+    1106
+   ],
+   "lines_y_px": [
+    563,
+    973
+   ],
+   "steps_x": [
+    2.115,
+    2.367
+   ],
+   "steps_y": [
+    2.266,
+    2.477
+   ],
+   "ranks_x": [
+    2,
+    1
+   ],
+   "ranks_y": [
+    2,
+    1
+   ],
+   "ranks_of": [
+    2047,
+    1535
+   ],
+   "floor_lines_x_px": [
+    39,
+    859,
+    1680
+   ],
+   "floor_lines_y_px": [
+    422,
+    1243
+   ],
+   "floor_steps_x": [
+    0.995,
+    1.0,
+    1.026
+   ],
+   "floor_steps_y": [
+    1.035,
+    0.925
+   ],
+   "planted": {
+    "x0": 696,
+    "y0": 563,
+    "x1": 1106,
+    "y1": 973,
+    "shift_px": [
+     254,
+     -222
+    ]
+   },
+   "bare_x": [
+    0.834,
+    0.905
+   ],
+   "bare_y": [
+    0.978,
+    0.537
+   ],
+   "bytes": 5489583,
+   "sha256": "6ee8e067a6e87703d3584624bd14cee1887762eb06d3ea56bb1f3536fec9ef00"
+  },
+  {
+   "name": "reading-3-07.png",
+   "lay": "dummy",
+   "what": "THE DUMMY with a hard seam: that floor with a square part of its base shifted, cut in straight. Not the floor",
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "cx": -25.45,
+   "cy": -28.84,
+   "px_per_L": 96.441692,
+   "tile_px": 803,
+   "lines_are": "PLANTED SEAMS: the four sides of the shifted part (the lines down run from the first line across to the second, the lines across from the first line down to the second)",
+   "lines_x_px": [
+    1077,
+    1479
+   ],
+   "lines_y_px": [
+    389,
+    791
+   ],
+   "steps_x": [
+    1.947,
+    2.36
+   ],
+   "steps_y": [
+    2.146,
+    2.073
+   ],
+   "ranks_x": [
+    2,
+    1
+   ],
+   "ranks_y": [
+    1,
+    2
+   ],
+   "ranks_of": [
+    2555,
+    1178
+   ],
+   "floor_lines_x_px": [
+    520,
+    1323,
+    2126
+   ],
+   "floor_lines_y_px": [
+    159,
+    962
+   ],
+   "floor_steps_x": [
+    1.011,
+    1.032,
+    1.034
+   ],
+   "floor_steps_y": [
+    0.966,
+    1.043
+   ],
+   "planted": {
+    "x0": 1077,
+    "y0": 389,
+    "x1": 1479,
+    "y1": 791,
+    "shift_px": [
+     249,
+     -217
+    ]
+   },
+   "bare_x": [
+    0.609,
+    1.0
+   ],
+   "bare_y": [
+    1.0,
+    0.968
+   ],
+   "bytes": 5501929,
+   "sha256": "9dafa91cb20c5f084227ed47beacf6e28f2bf00bb53bb9f1690683858a0aa98e"
+  },
+  {
+   "name": "reading-3-08.png",
+   "lay": "plain",
+   "what": "laid plainly: THE FLOOR AS THE GAME LAYS IT TODAY, the base denser, the paving as lots, the decals as painted",
+   "window": "ipad",
+   "view": "start",
+   "width": 2048,
+   "height": 1536,
+   "cx": 5.4,
+   "cy": 71.3,
+   "px_per_L": 131.379261,
+   "tile_px": 1094,
+   "lines_are": "tile lines (the tile joins itself there: no seam is painted)",
+   "lines_x_px": [
+    315,
+    1409
+   ],
+   "lines_y_px": [
+    153,
+    1247
+   ],
+   "steps_x": [
+    1.128,
+    1.059
+   ],
+   "steps_y": [
+    1.096,
+    1.217
+   ],
+   "ranks_x": [
+    204,
+    505
+   ],
+   "ranks_y": [
+    312,
+    62
+   ],
+   "ranks_of": [
+    2047,
+    1535
+   ],
+   "bytes": 4603742,
+   "sha256": "ef349a2fb145c89159710dc7af7f266f3f3375e6d4a412be72c7a6ed7229aa85"
+  }
+ ]
+}
