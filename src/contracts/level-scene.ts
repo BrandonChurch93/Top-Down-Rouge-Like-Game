@@ -110,6 +110,28 @@ export interface LevelScene {
    */
   setMountHealthBar?(on: boolean | null): void;
   /**
+   * The player's Highlight enemy attacks, on or off (game-plan/GAME-PLAN-settings.md l.44,
+   * `highlight_enemy_attacks`): the scene hands it to its painters of the danger marks
+   * (src/contracts/world.ts, `highlightAttacks`) from its next picture on. Called once before the first
+   * picture and again at each change; null takes it back to the setting's start (the scene then says
+   * nothing and a painter reads the setting). It is the player's word and stands through `reset()`. Its
+   * caller is the screens' app (src/app/), with the stored setting. Absent on a scene that reads no such
+   * word. (The lead's ruling of Dec 7, 2026, 12:28 AM MT, on a fault the effects' painter named: the
+   * scene's member had no caller, so the setting moved nothing on the field; the member is the scene's
+   * builder's, in the form the app's builder asked at 12:29 AM MT.)
+   */
+  setHighlightAttacks?(on: boolean | null): void;
+  /**
+   * The word of the player's Danger mark colour (game-plan/GAME-PLAN-settings.md l.43,
+   * `danger_mark_palette`: `default`, `red_green`, `blue_yellow`), the stored choice's own value: the scene
+   * hands it to its painters of the danger marks (src/contracts/world.ts, `markPalette`) from its next
+   * picture on. Called once before the first picture and again at each change; null takes it back to the
+   * setting's start, as above. An empty word throws; whether a word is one of the setting's is its
+   * painter's to say. It is the player's word and stands through `reset()`. Its caller is the screens' app
+   * (src/app/), with the stored setting. Absent on a scene that reads no such word. (The same ruling.)
+   */
+  setMarkPalette?(word: string | null): void;
+  /**
    * The player's Guide arrows, on or off (game-plan/GAME-PLAN-settings.md l.39, `offscreen_arrows`: the edge
    * arrows for off-screen chests and elites; game-plan/GAME-PLAN-exact-rules.md l.236, J30; the manager's
    * BUILD-37, point 3 (f): the scene's own gold cues of an elite going off and coming on are the plan's elite

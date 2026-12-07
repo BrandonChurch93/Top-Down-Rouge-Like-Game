@@ -1,0 +1,141 @@
+{
+ "note": "Marks for the wing LOOK (assets-src/mount-destrier/wing-look.py). Told by eye on a grid (the takes at 500 percent, the rig at 600 px a L): STATED, not measured. Nothing here is read by the game. Every value is a PICK of the painter for the look alone; the row is not wired and no line of the plan sizes the wing in L.",
+ "takes": {
+  "near": {
+   "file": "original/t1_wing.png",
+   "pxPerL": 950,
+   "pieces": [
+    "folded",
+    "opening",
+    "spread"
+   ],
+   "root": {
+    "folded": [
+     66,
+     385
+    ],
+    "opening": [
+     530,
+     386
+    ],
+    "spread": [
+     1032,
+     380
+    ]
+   },
+   "turnDeg": {
+    "folded": 0,
+    "opening": 4,
+    "spread": 7
+   }
+  },
+  "far": {
+   "file": "original/t2_wing.png",
+   "shareOfNear": 1.0,
+   "pieces": [
+    "opening",
+    "spread",
+    "ring"
+   ],
+   "root": {
+    "opening": [
+     50,
+     574
+    ],
+    "spread": [
+     540,
+     602
+    ]
+   },
+   "turnDeg": {
+    "opening": 0,
+    "spread": 0
+   }
+  }
+ },
+ "piecePadPx": 14,
+ "ringWideL": 0.21,
+ "keys": {
+  "gallop-1": {
+   "nearRoot": [
+    0.09,
+    -0.6
+   ],
+   "farRoot": [
+    0.12,
+    -0.7
+   ],
+   "ring": [
+    0.32,
+    -0.805
+   ]
+  },
+  "halt-1": {
+   "nearRoot": [
+    0.09,
+    -0.615
+   ],
+   "farRoot": [
+    0.12,
+    -0.74
+   ],
+   "ring": [
+    0.255,
+    -0.97
+   ]
+  }
+ },
+ "states": [
+  "folded",
+  "opening",
+  "spread"
+ ],
+ "windows": [
+  "wide",
+  "phoneUpright"
+ ],
+ "cutL": {
+  "side": 0.98,
+  "up": 1.42,
+  "down": 0.4
+ },
+ "times": 3,
+ "differBy": 6,
+ "mu": {
+  "pxPerL": 558,
+  "pictures": [
+   {
+    "name": "MU6-5 (stage 2, Wings of Light)",
+    "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-5 take 2 - Clean - 1450x1085.png",
+    "box": [
+     600,
+     270,
+     1120,
+     760
+    ],
+    "wingBox": [
+     735,
+     480,
+     912,
+     590
+    ]
+   },
+   {
+    "name": "MU6-6 (stage 3, Radiant Glory)",
+    "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-6 take 2 - Clean - 1450x1085.png",
+    "box": [
+     560,
+     190,
+     1220,
+     760
+    ],
+    "wingBox": [
+     738,
+     500,
+     1118,
+     708
+    ]
+   }
+  ]
+ }
+}

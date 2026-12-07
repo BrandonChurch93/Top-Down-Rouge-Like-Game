@@ -28,7 +28,7 @@ import { describe, expect, it } from 'vitest';
 import { levelFactsOf, weaponIdsByName } from '../../../bots/command';
 import { readCardScore, readRecipes } from '../../../bots/plan';
 import type { RiderName } from '../../../bots/plan';
-import { decide, makeMind } from '../../../bots/policy';
+import { RIDES_WITH, decide, makeMind } from '../../../bots/policy';
 import { riderStart } from '../../../bots/riders';
 import { firstRideStart, hashState, levelId } from '../../../src/sim/contract/index';
 import type { Ctx, LaidShape, LevelId, Modules, State } from '../../../src/sim/contract/index';
@@ -127,7 +127,10 @@ function ride(r: Ride): { counts: Counts; end: string; ticks: number } {
   const start = riderStart(r.rider, { level: r.level, view: firstRideStart(data).view, modelWay: false, data });
   const sim = createSim(structuredClone(start), r.seed, 'computer', watched);
   const state = sim.state;
-  const mind = makeMind({ data, seed: r.seed, score, recipes, modelWay: false, lord: facts.lord });
+  // The riders' own mind as every maker of bots/ makes it (RIDES_WITH, bots/policy.ts; the lead's ruling of
+  // Dec 7, 2026, 5:54 AM MT and its yes of 6:01 AM): this measure is of the askings of the way out on the rides
+  // the riders ride, and needs no knight at the boss's body, so it rides with whatever that object holds.
+  const mind = makeMind({ ...RIDES_WITH, data, seed: r.seed, score, recipes, modelWay: false, lord: facts.lord });
   const cap = TWO * Math.round(sim.data.level(r.level).lengthS * sim.data.stepHz);
   for (let i = 0; i < cap && state.run.end === null; i++) sim.step(decide(state, mind));
   return { counts, end: state.run.end === null ? 'the cap of steps' : state.run.end.route, ticks: state.clock.tick };

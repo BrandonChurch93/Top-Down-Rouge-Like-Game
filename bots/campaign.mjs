@@ -2,12 +2,14 @@
 // game-plan/BALANCE.md l.39):
 //
 //   node bots/campaign.mjs                       land 1 of the data, every level in order
-//   node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE]
+//   node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE] [--keep YYYY-MM-DD]
 //
 // It rides the levels of a land in order by the rider of bots/policy.ts; before every attempt the gold banked
 // so far buys his ranks in the model's buy order (bots/campaign-ride.ts, bots/riders.ts). It prints the table and
 // writes every ride to out/work/bots/campaign/campaign.json, which is never committed; --out writes the table
-// to a file as well. No replay is stored: a ride is made again from its seed, its level and the gold banked.
+// to a file as well; --keep DAY writes the record under bots/records/ as well, by the land, the data set and
+// that day (a record that may be committed, by the lead's ruling of Dec 7, 2026, 1:23 AM MT: no test and no
+// code reads it). No replay is stored: a ride is made again from its seed, its level and the gold banked.
 //
 // The rides of an attempt are ridden side by side by as many commands as the machine has cores (--jobs N for
 // another count; --jobs 1 rides them all here). Each ride is its own run from its own seed, so the table is the
@@ -96,7 +98,7 @@ try {
   } else {
     // PICK (no line of the plan; as bots/levels.mjs): as many commands side by side as the machine has cores, and never more than an attempt's rides.
     const jobs = Math.max(1, Math.min(args.jobs ?? os.availableParallelism(), args.seeds));
-    const own = words.filter((word, i) => word !== '--jobs' && words[i - 1] !== '--jobs' && word !== '--out' && words[i - 1] !== '--out');
+    const own = words.filter((word, i) => !['--jobs', '--out', '--keep'].includes(word) && !['--jobs', '--out', '--keep'].includes(words[i - 1]));
     const parts = Array.from({ length: jobs }, (_, index) => ({ index, of: jobs }));
     const rideAttempt = async (ask) => {
       let rides;
@@ -118,8 +120,11 @@ try {
     const text = bots.campaignText(setup, result, rulesOf(sim.MODULE_NAMES));
     process.stdout.write(text);
     if (args.out !== null) io.write(args.out, text);
-    io.write(bots.CAMPAIGN_RECORD, bots.campaignRecordOf(setup, result, { ...made, table: args.out }));
-    process.stderr.write(`The campaign in ${seconds()} s of wall time, ${jobs} side by side; record: ${bots.CAMPAIGN_RECORD}${args.out === null ? '' : `; table: ${args.out}`}\n`);
+    const record = bots.campaignRecordOf(setup, result, { ...made, table: args.out });
+    io.write(bots.CAMPAIGN_RECORD, record);
+    const kept = args.keep === null ? null : bots.keptRecordOf(setup.land, setup.data.hash, args.keep);
+    if (kept !== null) io.write(kept, record);
+    process.stderr.write(`The campaign in ${seconds()} s of wall time, ${jobs} side by side; record: ${bots.CAMPAIGN_RECORD}${kept === null ? '' : ` and ${kept}`}${args.out === null ? '' : `; table: ${args.out}`}\n`);
   }
 } catch (error) {
   process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);

@@ -210,7 +210,10 @@ try {
       start.keptAlive = true;
       start.fieldZoomStart = view;
       const run = sim.createSim(structuredClone(start), seed, ws.capRow, sim.buildModules(), { data, buildCommit: '' });
-      const mind = bots.makeMind({ data, seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(level, data).lord });
+      // The rider takes the fight's boss body as solid, as every rider the tables are made by (bots/policy.ts,
+      // RIDES_WITH; the riders' builder's line of Dec 7, 2026, 5:56 AM MT): this page needs him nowhere at her body.
+      // Before RIDERS-BB joins the name is absent and the spread lays nothing.
+      const mind = bots.makeMind({ ...bots.RIDES_WITH, data, seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(level, data).lord });
       const st = run.state;
       const seen = {};
       let steps = 0, most = 0, stillStep = 0, groundSteps = 0;

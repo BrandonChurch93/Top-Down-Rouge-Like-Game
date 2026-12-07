@@ -16,6 +16,7 @@ import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
+import { capRoomLines } from './cap-lines';
 import { clearOf, COMMITTED, lay as layPart, plateRooms, rowOf } from './kit-register';
 import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
@@ -1656,6 +1657,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // A key cap on the plate ends the word's room: the word stands in the middle between the inner rim of the plate's lit
   // flat face and the cap (the lead's ruling (A) of Dec 6, 2026, 10:35 AM MT, the computer's tool row; `capRooms`).
   capRooms(items, plateWords);
+  // The lines of a plate that holds more than one beside its key cap stand in the same room (reader 6's table 27,
+  // C4: Skip's two lines; src/ui/cap-lines.ts, the stand-in in the screens' own file).
+  capRoomLines(items, plateWords);
   // Then an icon and its word that stand alone in the middle of a plate are one group by their ink (the lead's
   // rule of a word in its box, point 2; his order of Dec 6, 2026, 9:11 AM MT, (b); `besideInk`): by the kit's
   // whole picture of the icon. An icon of a plate's seat stands in its socket (src/ui/seat.ts) and is no group.
