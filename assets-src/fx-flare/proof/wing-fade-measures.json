@@ -1,0 +1,799 @@
+{
+ "main": "c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9",
+ "head": "a1b28bfda78dab72a4508d5d1d8f7c7377edfada",
+ "picks": {
+  "SLACK": 4,
+  "CUT_L": [
+   1.5,
+   3.6
+  ]
+ },
+ "sheet": {
+  "file": "Dusk Knight - The wings light by the listing, the sweep then the whole crescent thinning to nothing at the closing step, computer and upright phone at true size - main c1274b26 - 1616x1181.png",
+  "bytes": 2349750,
+  "px": [
+   1616,
+   1181
+  ]
+ },
+ "windows": {
+  "THE COMPUTER": {
+   "sweepTick": 910,
+   "strongestStep": 4,
+   "lastListedStep": 31,
+   "closingStep": 32,
+   "rows": [
+    {
+     "tick": 910,
+     "step": 0,
+     "listed": 2,
+     "pxDiffer": 3626,
+     "lightAdded": 558961,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      951,
+      583
+     ],
+     "shaken": false,
+     "box": [
+      897,
+      487,
+      1004,
+      679
+     ],
+     "tipsFromHimPx": [
+      95.7,
+      95.0
+     ],
+     "offHimPx": 0.4,
+     "lightOfTheTwoWings": [
+      56230,
+      502731
+     ],
+     "cutBox": [
+      871,
+      391,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 0.233
+    },
+    {
+     "tick": 912,
+     "step": 2,
+     "listed": 2,
+     "pxDiffer": 9028,
+     "lightAdded": 1529523,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      950,
+      583
+     ],
+     "shaken": false,
+     "box": [
+      896,
+      441,
+      1018,
+      727
+     ],
+     "tipsFromHimPx": [
+      141.5,
+      139.4
+     ],
+     "offHimPx": 1.0,
+     "lightOfTheTwoWings": [
+      421017,
+      1108506
+     ],
+     "cutBox": [
+      870,
+      391,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 0.637
+    },
+    {
+     "tick": 914,
+     "step": 4,
+     "listed": 2,
+     "pxDiffer": 13261,
+     "lightAdded": 2401807,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      950,
+      582
+     ],
+     "shaken": false,
+     "box": [
+      896,
+      407,
+      1017,
+      760
+     ],
+     "tipsFromHimPx": [
+      179.1,
+      179.4
+     ],
+     "offHimPx": 0.2,
+     "lightOfTheTwoWings": [
+      944705,
+      1457102
+     ],
+     "cutBox": [
+      870,
+      390,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 1.0
+    },
+    {
+     "tick": 918,
+     "step": 8,
+     "listed": 2,
+     "pxDiffer": 12077,
+     "lightAdded": 1204410,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      949,
+      583
+     ],
+     "shaken": false,
+     "box": [
+      908,
+      405,
+      1003,
+      760
+     ],
+     "tipsFromHimPx": [
+      178.5,
+      177.3
+     ],
+     "offHimPx": 0.6,
+     "lightOfTheTwoWings": [
+      425429,
+      778981
+     ],
+     "cutBox": [
+      869,
+      391,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 0.501
+    },
+    {
+     "tick": 922,
+     "step": 12,
+     "listed": 2,
+     "pxDiffer": 12052,
+     "lightAdded": 1043895,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      948,
+      583
+     ],
+     "shaken": false,
+     "box": [
+      908,
+      405,
+      1002,
+      760
+     ],
+     "tipsFromHimPx": [
+      178.5,
+      177.3
+     ],
+     "offHimPx": 0.6,
+     "lightOfTheTwoWings": [
+      356299,
+      687596
+     ],
+     "cutBox": [
+      868,
+      391,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 0.435
+    },
+    {
+     "tick": 926,
+     "step": 16,
+     "listed": 2,
+     "pxDiffer": 12054,
+     "lightAdded": 876622,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      948,
+      583
+     ],
+     "shaken": false,
+     "box": [
+      907,
+      405,
+      1002,
+      760
+     ],
+     "tipsFromHimPx": [
+      178.5,
+      176.4
+     ],
+     "offHimPx": 1.1,
+     "lightOfTheTwoWings": [
+      297179,
+      579443
+     ],
+     "cutBox": [
+      868,
+      391,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 0.365
+    },
+    {
+     "tick": 930,
+     "step": 20,
+     "listed": 2,
+     "pxDiffer": 11626,
+     "lightAdded": 644209,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      948,
+      583
+     ],
+     "shaken": false,
+     "box": [
+      907,
+      406,
+      1001,
+      759
+     ],
+     "tipsFromHimPx": [
+      178.3,
+      176.2
+     ],
+     "offHimPx": 1.1,
+     "lightOfTheTwoWings": [
+      215108,
+      429101
+     ],
+     "cutBox": [
+      868,
+      391,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 0.268
+    },
+    {
+     "tick": 934,
+     "step": 24,
+     "listed": 2,
+     "pxDiffer": 11074,
+     "lightAdded": 430202,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      947,
+      583
+     ],
+     "shaken": false,
+     "box": [
+      908,
+      407,
+      1000,
+      758
+     ],
+     "tipsFromHimPx": [
+      177.1,
+      174.5
+     ],
+     "offHimPx": 1.3,
+     "lightOfTheTwoWings": [
+      144599,
+      285603
+     ],
+     "cutBox": [
+      867,
+      391,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 0.179
+    },
+    {
+     "tick": 938,
+     "step": 28,
+     "listed": 2,
+     "pxDiffer": 9599,
+     "lightAdded": 211445,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      947,
+      583
+     ],
+     "shaken": true,
+     "box": [
+      906,
+      401,
+      994,
+      749
+     ],
+     "tipsFromHimPx": [
+      182.8,
+      166.3
+     ],
+     "offHimPx": 8.2,
+     "lightOfTheTwoWings": [
+      69450,
+      141995
+     ],
+     "cutBox": [
+      867,
+      391,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 0.088
+    },
+    {
+     "tick": 941,
+     "step": 31,
+     "listed": 2,
+     "pxDiffer": 7081,
+     "lightAdded": 44082,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      947,
+      583
+     ],
+     "shaken": true,
+     "box": [
+      913,
+      413,
+      990,
+      758
+     ],
+     "tipsFromHimPx": [
+      170.6,
+      174.8
+     ],
+     "offHimPx": 2.1,
+     "lightOfTheTwoWings": [
+      12163,
+      31919
+     ],
+     "cutBox": [
+      867,
+      391,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 0.018
+    },
+    {
+     "tick": 942,
+     "step": 32,
+     "listed": 0,
+     "pxDiffer": 0,
+     "lightAdded": 0,
+     "pxDarker": 0,
+     "pxPerL": 106.66666666666667,
+     "knightPx": [
+      947,
+      583
+     ],
+     "shaken": true,
+     "cutBox": [
+      867,
+      391,
+      160,
+      384
+     ],
+     "shareOfTheStrongest": 0.0
+    }
+   ]
+  },
+  "THE UPRIGHT PHONE": {
+   "sweepTick": 910,
+   "strongestStep": 4,
+   "lastListedStep": 31,
+   "closingStep": 32,
+   "rows": [
+    {
+     "tick": 910,
+     "step": 0,
+     "listed": 2,
+     "pxDiffer": 5264,
+     "lightAdded": 806117,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      579,
+      1201
+     ],
+     "shaken": false,
+     "box": [
+      515,
+      1085,
+      641,
+      1317
+     ],
+     "tipsFromHimPx": [
+      115.1,
+      115.1
+     ],
+     "offHimPx": 0.0,
+     "lightOfTheTwoWings": [
+      76449,
+      729668
+     ],
+     "cutBox": [
+      482,
+      970,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 0.25
+    },
+    {
+     "tick": 912,
+     "step": 2,
+     "listed": 2,
+     "pxDiffer": 13047,
+     "lightAdded": 2167210,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      578,
+      1201
+     ],
+     "shaken": false,
+     "box": [
+      515,
+      1030,
+      658,
+      1374
+     ],
+     "tipsFromHimPx": [
+      169.9,
+      168.4
+     ],
+     "offHimPx": 0.7,
+     "lightOfTheTwoWings": [
+      556973,
+      1610237
+     ],
+     "cutBox": [
+      482,
+      970,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 0.673
+    },
+    {
+     "tick": 914,
+     "step": 4,
+     "listed": 2,
+     "pxDiffer": 18976,
+     "lightAdded": 3221462,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      577,
+      1201
+     ],
+     "shaken": false,
+     "box": [
+      525,
+      987,
+      646,
+      1417
+     ],
+     "tipsFromHimPx": [
+      215.4,
+      215.5
+     ],
+     "offHimPx": 0.1,
+     "lightOfTheTwoWings": [
+      1077242,
+      2144220
+     ],
+     "cutBox": [
+      480,
+      970,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 1.0
+    },
+    {
+     "tick": 918,
+     "step": 8,
+     "listed": 2,
+     "pxDiffer": 17897,
+     "lightAdded": 1853753,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      576,
+      1201
+     ],
+     "shaken": false,
+     "box": [
+      525,
+      987,
+      644,
+      1416
+     ],
+     "tipsFromHimPx": [
+      215.3,
+      214.1
+     ],
+     "offHimPx": 0.6,
+     "lightOfTheTwoWings": [
+      619897,
+      1233856
+     ],
+     "cutBox": [
+      480,
+      970,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 0.575
+    },
+    {
+     "tick": 922,
+     "step": 12,
+     "listed": 2,
+     "pxDiffer": 17665,
+     "lightAdded": 1600812,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      575,
+      1201
+     ],
+     "shaken": false,
+     "box": [
+      525,
+      987,
+      642,
+      1415
+     ],
+     "tipsFromHimPx": [
+      215.2,
+      213.4
+     ],
+     "offHimPx": 0.9,
+     "lightOfTheTwoWings": [
+      549927,
+      1050885
+     ],
+     "cutBox": [
+      478,
+      970,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 0.497
+    },
+    {
+     "tick": 926,
+     "step": 16,
+     "listed": 2,
+     "pxDiffer": 17577,
+     "lightAdded": 1291069,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      575,
+      1201
+     ],
+     "shaken": false,
+     "box": [
+      525,
+      987,
+      641,
+      1414
+     ],
+     "tipsFromHimPx": [
+      215.0,
+      213.4
+     ],
+     "offHimPx": 0.8,
+     "lightOfTheTwoWings": [
+      450234,
+      840835
+     ],
+     "cutBox": [
+      478,
+      970,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 0.401
+    },
+    {
+     "tick": 930,
+     "step": 20,
+     "listed": 2,
+     "pxDiffer": 16927,
+     "lightAdded": 949038,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      575,
+      1200
+     ],
+     "shaken": false,
+     "box": [
+      525,
+      987,
+      640,
+      1414
+     ],
+     "tipsFromHimPx": [
+      213.8,
+      213.4
+     ],
+     "offHimPx": 0.2,
+     "lightOfTheTwoWings": [
+      325225,
+      623813
+     ],
+     "cutBox": [
+      478,
+      968,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 0.295
+    },
+    {
+     "tick": 934,
+     "step": 24,
+     "listed": 2,
+     "pxDiffer": 16162,
+     "lightAdded": 634674,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      574,
+      1200
+     ],
+     "shaken": false,
+     "box": [
+      524,
+      989,
+      641,
+      1412
+     ],
+     "tipsFromHimPx": [
+      212.4,
+      211.6
+     ],
+     "offHimPx": 0.4,
+     "lightOfTheTwoWings": [
+      220019,
+      414655
+     ],
+     "cutBox": [
+      478,
+      968,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 0.197
+    },
+    {
+     "tick": 938,
+     "step": 28,
+     "listed": 2,
+     "pxDiffer": 14955,
+     "lightAdded": 331742,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      574,
+      1200
+     ],
+     "shaken": true,
+     "box": [
+      521,
+      980,
+      633,
+      1400
+     ],
+     "tipsFromHimPx": [
+      220.5,
+      200.6
+     ],
+     "offHimPx": 9.9,
+     "lightOfTheTwoWings": [
+      127431,
+      204311
+     ],
+     "cutBox": [
+      478,
+      968,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 0.103
+    },
+    {
+     "tick": 941,
+     "step": 31,
+     "listed": 2,
+     "pxDiffer": 10816,
+     "lightAdded": 67979,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      574,
+      1200
+     ],
+     "shaken": true,
+     "box": [
+      527,
+      996,
+      630,
+      1412
+     ],
+     "tipsFromHimPx": [
+      205.1,
+      212.2
+     ],
+     "offHimPx": 3.6,
+     "lightOfTheTwoWings": [
+      22697,
+      45282
+     ],
+     "cutBox": [
+      478,
+      968,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 0.021
+    },
+    {
+     "tick": 942,
+     "step": 32,
+     "listed": 0,
+     "pxDiffer": 0,
+     "lightAdded": 0,
+     "pxDarker": 0,
+     "pxPerL": 128.5889229720473,
+     "knightPx": [
+      574,
+      1200
+     ],
+     "shaken": true,
+     "cutBox": [
+      478,
+      968,
+      193,
+      463
+     ],
+     "shareOfTheStrongest": 0.0
+    }
+   ]
+  }
+ }
+}
