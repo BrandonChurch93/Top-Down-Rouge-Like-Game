@@ -265,60 +265,6 @@
    ],
    "stance": 172.0
   },
-  "hook-tell-1": {
-   "sheet": "original/t1_hooktell.png",
-   "sheetSha256": "26aebb7801f0691a6938cb3de1c3c37d81c9c641813c13802b75ce1ecdbb93ed",
-   "sheetBox": [
-    386,
-    189,
-    780,
-    728
-   ],
-   "factor": 1.18214,
-   "box": [
-    245,
-    327,
-    466,
-    637
-   ],
-   "stance": 267.0
-  },
-  "hook-tell-2": {
-   "sheet": "original/t1_hooktell.png",
-   "sheetSha256": "26aebb7801f0691a6938cb3de1c3c37d81c9c641813c13802b75ce1ecdbb93ed",
-   "sheetBox": [
-    794,
-    184,
-    1228,
-    728
-   ],
-   "factor": 1.18214,
-   "box": [
-    227,
-    321,
-    513,
-    643
-   ],
-   "stance": 285.0
-  },
-  "hook-tell-3": {
-   "sheet": "original/t1_hooktell.png",
-   "sheetSha256": "26aebb7801f0691a6938cb3de1c3c37d81c9c641813c13802b75ce1ecdbb93ed",
-   "sheetBox": [
-    1248,
-    217,
-    1745,
-    728
-   ],
-   "factor": 1.18214,
-   "box": [
-    214,
-    360,
-    588,
-    604
-   ],
-   "stance": 297.5
-  },
   "hook-strike-1": {
    "sheet": "original/t1_hookstrike.png",
    "sheetSha256": "1a5ca9e04ac8b29dbb8105e4eb826f138de3879a7c1f90ee7d968f72e731201d",
@@ -606,6 +552,60 @@
     890
    ],
    "stance": 191.0
+  },
+  "hook-tell-1": {
+   "sheet": "original/t2_hooktell.png",
+   "sheetSha256": "99ea59863ca0a20b7aed563f41b7955e0eb4b2c1d512a3c5343dd06ad655293f",
+   "sheetBox": [
+    461,
+    143,
+    815,
+    725
+   ],
+   "factor": 1.05079,
+   "box": [
+    333,
+    352,
+    372,
+    612
+   ],
+   "stance": 179.0
+  },
+  "hook-tell-2": {
+   "sheet": "original/t2_hooktell.png",
+   "sheetSha256": "99ea59863ca0a20b7aed563f41b7955e0eb4b2c1d512a3c5343dd06ad655293f",
+   "sheetBox": [
+    884,
+    160,
+    1285,
+    730
+   ],
+   "factor": 1.05079,
+   "box": [
+    318,
+    365,
+    421,
+    599
+   ],
+   "stance": 194.0
+  },
+  "hook-tell-3": {
+   "sheet": "original/t2_hooktell.png",
+   "sheetSha256": "99ea59863ca0a20b7aed563f41b7955e0eb4b2c1d512a3c5343dd06ad655293f",
+   "sheetBox": [
+    1292,
+    215,
+    1757,
+    728
+   ],
+   "factor": 1.05079,
+   "box": [
+    296,
+    425,
+    489,
+    539
+   ],
+   "stance": 216.5
   }
  }
 }

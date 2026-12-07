@@ -68,8 +68,8 @@
   "take": 1,
   "at": "Dec 6, 2026, 6:23 PM MT",
   "model": "gpt_image_2_6_flare",
-  "kept": true,
-  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  "kept": false,
+  "why": "NOT KEPT from Dec 6, 2026, 7:59 PM MT (it was kept and its three keys were cut at 6:28 PM MT): the lead's look of Dec 6, 2026, 6:51 PM MT, \"in the three keys of hook-tell the sword is long and notched, a different blade from the short plain one of every other key\". Take 2 is the sheet. As it was booked: the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
  },
  {
   "file": "t1_hookstrike",
@@ -133,5 +133,14 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "one sword in every figure; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_hooktell",
+  "piece": "hook-tell",
+  "take": 2,
+  "at": "Dec 6, 2026, 7:59 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the sword of figures 2, 3 and 4 is the short broad plain blade of the kept look and of every other key (the lead's look of Dec 6, 2026, 6:51 PM MT: take 1 painted it long and notched); STATED, my eye: the one small bite of the look's blade is not painted on it in figures 2, 3 and 4; the four figures stand apart and whole MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
  }
 ]

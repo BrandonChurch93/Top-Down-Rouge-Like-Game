@@ -1,5 +1,5 @@
 {
- "state": "BUILT: 15 takes made, 33 keys cut of 33 by src/world/bodies/big/dev/build.py; part.json stands",
+ "state": "BUILT: 16 takes made, 33 keys cut of 33 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la8_giant_marble_acolyte",
  "name": "Giant Marble Acolyte",
  "land": 8,
@@ -559,6 +559,12 @@
    "adds": "Mind this above all, since the last try got it wrong. First: the peak of the hood touched the top edge of the picture. Paint the whole figure a little smaller, so that a clear empty margin stands above the peak of the hood, under both boots and on both sides. Second: the last try painted a visor inside the hood, a plate with one upright slit. There is no visor, no helmet and no plate. Inside the hood is the BLANK face of an unfinished statue: one smooth, rounded oval of plain dark slate with nothing on it at all, no slit, no eyes, no nose, no mouth and no gold (leave out the two narrow slits asked above); the hood's shadow lies across its brow."
   },
   {
+   "file": "t2_hooktell",
+   "piece": "hook-tell",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the sword. In figures 2, 3 and 4 the last try painted a long narrow blade with a row of notches along it, a different sword from image 1. In every figure the sword is exactly the short-sword of image 1 and of figure 1, the same size and the same shape: a SHORT, BROAD blade of plain bronze, no longer than the statue's forearm and hand together and as wide as its wrist, with two straight smooth edges, a short point and ONE small round bite out of one edge beside the guard; where the words above say notched they mean that one bite and no other. Never a longer blade, never a narrower one, never a saw edge and never a row of notches. Drawn back at the hip in figures 2, 3 and 4 it is that same short broad blade, seen whole, its point no farther from the hand than in figure 1."
+  },
+  {
    "file": "t2_crytell",
    "piece": "cry-tell",
    "take": 2,
@@ -610,11 +616,11 @@
    "original/t1_flinch.png",
    "original/t1_hookrecovery.png",
    "original/t1_hookstrike.png",
-   "original/t1_hooktell.png",
    "original/t1_move.png",
    "original/t1_opening.png",
    "original/t1_rest.png",
-   "original/t2_crytell.png"
+   "original/t2_crytell.png",
+   "original/t2_hooktell.png"
   ],
   "clips": {
    "move": 3,
@@ -622,13 +628,13 @@
    "rest": 3,
    "open": 2,
    "flinch": 3,
-   "hook-tell": 3,
    "hook-strike": 3,
    "hook-recovery": 3,
    "cry-strike": 1,
    "cry-recovery": 3,
    "death": 3,
-   "cry-tell": 3
+   "cry-tell": 3,
+   "hook-tell": 3
   },
   "reference": {
    "file": "passed-in/look-giant-marble-acolyte-crop.png",
@@ -822,8 +828,8 @@
    "h": 887,
    "bytes": 1395793,
    "sha256": "26aebb7801f0691a6938cb3de1c3c37d81c9c641813c13802b75ce1ecdbb93ed",
-   "kept": true,
-   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+   "kept": false,
+   "why": "NOT KEPT from Dec 6, 2026, 7:59 PM MT (it was kept and its three keys were cut at 6:28 PM MT): the lead's look of Dec 6, 2026, 6:51 PM MT, \"in the three keys of hook-tell the sword is long and notched, a different blade from the short plain one of every other key\". Take 2 is the sheet. As it was booked: the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
   },
   {
    "file": "t1_hookstrike",
@@ -985,6 +991,29 @@
    "sha256": "3fb92a0790af454d3c740d48d1a125653dd9a39bfbc00c89aaed25d8cff61ca3",
    "kept": true,
    "why": "one sword in every figure; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_hooktell",
+   "piece": "hook-tell",
+   "take": 2,
+   "at": "Dec 6, 2026, 7:59 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_hooktell",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1492538,
+   "sha256": "99ea59863ca0a20b7aed563f41b7955e0eb4b2c1d512a3c5343dd06ad655293f",
+   "kept": true,
+   "why": "the sword of figures 2, 3 and 4 is the short broad plain blade of the kept look and of every other key (the lead's look of Dec 6, 2026, 6:51 PM MT: take 1 painted it long and notched); STATED, my eye: the one small bite of the look's blade is not painted on it in figures 2, 3 and 4; the four figures stand apart and whole MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

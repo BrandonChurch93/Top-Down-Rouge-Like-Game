@@ -82,21 +82,6 @@
       "from": "original/t1_flinch.png"
     },
     {
-      "name": "hook-tell-1",
-      "file": "keys/hook-tell-1.png",
-      "from": "original/t1_hooktell.png"
-    },
-    {
-      "name": "hook-tell-2",
-      "file": "keys/hook-tell-2.png",
-      "from": "original/t1_hooktell.png"
-    },
-    {
-      "name": "hook-tell-3",
-      "file": "keys/hook-tell-3.png",
-      "from": "original/t1_hooktell.png"
-    },
-    {
       "name": "hook-strike-1",
       "file": "keys/hook-strike-1.png",
       "from": "original/t1_hookstrike.png"
@@ -177,6 +162,21 @@
       "from": "original/t2_crytell.png"
     },
     {
+      "name": "hook-tell-1",
+      "file": "keys/hook-tell-1.png",
+      "from": "original/t2_hooktell.png"
+    },
+    {
+      "name": "hook-tell-2",
+      "file": "keys/hook-tell-2.png",
+      "from": "original/t2_hooktell.png"
+    },
+    {
+      "name": "hook-tell-3",
+      "file": "keys/hook-tell-3.png",
+      "from": "original/t2_hooktell.png"
+    },
+    {
       "name": "edge-move-1",
       "file": "edge/move-1.png",
       "from": "original/t1_move.png"
@@ -245,21 +245,6 @@
       "name": "edge-flinch-3",
       "file": "edge/flinch-3.png",
       "from": "original/t1_flinch.png"
-    },
-    {
-      "name": "edge-hook-tell-1",
-      "file": "edge/hook-tell-1.png",
-      "from": "original/t1_hooktell.png"
-    },
-    {
-      "name": "edge-hook-tell-2",
-      "file": "edge/hook-tell-2.png",
-      "from": "original/t1_hooktell.png"
-    },
-    {
-      "name": "edge-hook-tell-3",
-      "file": "edge/hook-tell-3.png",
-      "from": "original/t1_hooktell.png"
     },
     {
       "name": "edge-hook-strike-1",
@@ -340,6 +325,21 @@
       "name": "edge-cry-tell-3",
       "file": "edge/cry-tell-3.png",
       "from": "original/t2_crytell.png"
+    },
+    {
+      "name": "edge-hook-tell-1",
+      "file": "edge/hook-tell-1.png",
+      "from": "original/t2_hooktell.png"
+    },
+    {
+      "name": "edge-hook-tell-2",
+      "file": "edge/hook-tell-2.png",
+      "from": "original/t2_hooktell.png"
+    },
+    {
+      "name": "edge-hook-tell-3",
+      "file": "edge/hook-tell-3.png",
+      "from": "original/t2_hooktell.png"
     }
   ],
   "looks": [
@@ -372,11 +372,6 @@
           "flinch-2",
           "flinch-3"
         ],
-        "hook-tell": [
-          "hook-tell-1",
-          "hook-tell-2",
-          "hook-tell-3"
-        ],
         "hook-strike": [
           "hook-strike-1",
           "hook-strike-2",
@@ -404,6 +399,11 @@
           "cry-tell-1",
           "cry-tell-2",
           "cry-tell-3"
+        ],
+        "hook-tell": [
+          "hook-tell-1",
+          "hook-tell-2",
+          "hook-tell-3"
         ]
       }
     }
