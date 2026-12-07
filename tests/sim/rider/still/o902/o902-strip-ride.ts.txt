@@ -1,0 +1,47 @@
+// A THROWAWAY, NEVER COMMITTED: the ride of the O902 strip (the lead's order of Dec 6, 2026, 10:49 PM MT).
+// The judged start of a window, the bed's rider on every step, kept alive, to 60 steps past the first lock.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
+import { buildModules, createSim } from '../../../src/sim/index';
+import type { ReplayFile } from '../../../src/sim/index';
+import { EveryTickRider } from '../integration/bed';
+import { LEVEL_LIMIT_MS } from './ride-limit';
+
+vi.setConfig({ testTimeout: LEVEL_LIMIT_MS });
+const WINDOWS = (process.env['STRIP_WINDOWS'] ?? 'wide,phone-upright').split(',');
+const SEEDS = (process.env['STRIP_SEEDS'] ?? '20261202').split(',').map(Number);
+const START = process.env['STRIP_START'] ?? '20261202';
+const AFTER = 60;
+const CAP = 30000;
+
+describe('strip ride', () => {
+  for (const SEED of SEEDS) for (const window of WINDOWS) {
+    it(`${window} ${SEED}`, () => {
+      const file = JSON.parse(readFileSync(`judged/la1-1-none-seed-${START}-${window}.json`, 'utf8')) as ReplayFile;
+      const sim = createSim({ ...file.start, firstRun: false, keptAlive: true }, SEED, file.capRow, buildModules());
+      const state = sim.state;
+      const bot = new EveryTickRider(SEED);
+      const rows: unknown[] = [];
+      let steps = 0;
+      let lockedAt = -1;
+      let first = -1;
+      while (state.run.end === null && steps < CAP && (lockedAt < 0 || steps < lockedAt + AFTER)) {
+        sim.step(bot.inputs(state));
+        steps += 1;
+        const b = state.boss;
+        if (b !== null && b.ring !== null && b.stage !== 'dead') {
+          if (first < 0) first = steps;
+          if (b.ring.locked && lockedAt < 0) lockedAt = steps;
+          const k = state.rider.pos;
+          const cam = (state.rider.own as unknown as { cam: { ax: number; ay: number } }).cam;
+          const v = state.view;
+          rows.push({ step: steps, t: state.clock.tick, locked: b.ring.locked, r: b.ring.r, card: b.card, kx: k.x, ky: k.y, rx: b.ring.x, ry: b.ring.y, sx: b.ringShown?.x ?? null, sy: b.ringShown?.y ?? null, ax: cam.ax, ay: cam.ay, vx: v.x, vy: v.y, vw: v.w, vh: v.h, zoom: v.zoom });
+        }
+      }
+      mkdirSync('out/work/o902', { recursive: true });
+      writeFileSync(`out/work/o902/ride-${window}-b${SEED}.json`, JSON.stringify(sim.replay()));
+      writeFileSync(`out/work/o902/rows-${window}-b${SEED}.json`, JSON.stringify({ window, seed: SEED, steps, first, lockedAt, rows }));
+      expect(lockedAt).toBeGreaterThan(0);
+    });
+  }
+});
