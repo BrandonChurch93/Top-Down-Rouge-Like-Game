@@ -35,6 +35,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `solids.ts` | Contract 2: the one shared helper of the solid props: `solidGap`, `solidNormal`, `pushOut`, `solidTouch`, `slideStep`, `moveRound`, `placeFree`, `nearestSolid`, `firstHit`; `solidCircle`, `solidCapsule`; `solidsReach` |
 | `clip.ts` | The walls' clip: `isHazardClip`, `clipCentre`, `clipStrays` (the guard), `clipWalls`, `clipCuts`, `clippedAt` (the one reading of `Hazard.clip`), `cutFrom` (the same reading from a place that is no hazard's centre) |
 | `pieces.ts` | A piece of one drawn thing: `thingOf`, `piecesOf` (the one reading of `Hazard.pieceOf`), `pieceEndsOf` (a piece's two ends), `piecePathOf` (the raw middle line of a thing, each joint once), `pieceStrays` (the guard, which the bed asks of every ride). |
+| `gate-pass.ts` | A body that passes a gate: `passerOf` (the one reading of `Enemy.passesGates`), `gatePassStrays` (the guard) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 | `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded` |
 
@@ -1336,3 +1337,15 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - PICK (`types.ts`, at `FightGround`; LA2-blackwood-weald.md l.32, l.33): `kind` and `state` are open words their owner gives, as `role` and `pose` are, and `side` is the one fact of a line the plan asks beside them. To undo: a closed list and one clause of the guard.
 - Who: the boss's builder writes it (Crossed Graft's seam first; the Hart's arrow, R45, may follow); the scene's builder lists it; the marks' painter has the look. No line of theirs is moved here.
 - Held by `tests/sim/contract/fight-grounds.test.ts` (8 tests). Red first: 7 of 8 and tsc 2 lines (05f531de).
+
+### A body that passes a gate: `Enemy.passesGates` (Dec 6, 2026, 5:34 PM MT; the weapons builder's ask of 5:31 PM MT, by the lead's order of 5:29 PM MT)
+
+- WHY: the weapons reckon where a pushed body's owner will put it (the end of a push), and for the escaping Plunderer whose clock is over that place may lie past a gate (`BALANCE-feel.md` l.307; `ENEMIES-behaviours.md` l.488). His clock is in his owner's bag, so no other module can know that a gate does not stop him.
+- THE KEY (`types.ts`, on `Enemy`): `passesGates?: true`. Its owner sets it on the body on every step it asks `stopsGround(solid, GATE_PASSER)` for it, and takes it off (never false) where it does not.
+- THE ONE READING (`gate-pass.ts`): `passerOf(enemy)`, the passer to hand `stopsGround`: `GATE_PASSER` for a body that says the word, none for every other. A reader asks `stopsGround(solid, passerOf(enemy))`.
+- THE GUARD (`gate-pass.ts`, `gatePassStrays(enemies)`): the word is true, or the key is absent. A row of the bed.
+- Additive. Hashed where given, so a ride moves from the commit of the owner that first writes it, and only a ride with a Plunderer whose clock runs out.
+- PICK (`types.ts`, at `passesGates`; `ENEMIES-behaviours.md` l.488): the word is the owner's answer of its last step; a module that steps before the owner reads the tick before. To undo: the owner writes the word a step ahead.
+- Not picked: a door of the contract that reckons it (the contract would need the owner's clock).
+- Who: the enemies' builder writes it (`src/sim/enemies/index.ts`, `solidsFor`); the weapons' builder reads it (`src/sim/weapons/frame.ts`, `pushEnd`). No line of theirs is moved here.
+- Held by `tests/sim/contract/enemy-passes-gates.test.ts` (7 tests). Red first: 5 of 7 and tsc 2 lines (74ea36fd).

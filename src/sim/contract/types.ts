@@ -869,6 +869,26 @@ export interface Enemy {
    * undo: the one comparison of partStandStrays.
    */
   stand?: PartStand;
+  /**
+   * A body that passes a gate (the weapons builder's ask of Dec 6, 2026, 5:31 PM MT, by the lead's order of
+   * 5:29 PM MT). True on a body for which its owner asks stopsGround(solid, GATE_PASSER): the escaping
+   * Plunderer whose clock is over (BALANCE-feel.md l.307, "passable only by an escaping Plunderer once its
+   * chase timer ends"; ENEMIES-behaviours.md l.488, "Do not escape before that clock expires"). Absent on
+   * every other body, and on him until then: a gate stops it as it stops all. The clock stays its owner's;
+   * the contract keeps none, and this word is the owner's answer handed on, for a module that must reckon
+   * where the owner will put the body (the weapons' reckoned end of a push) and cannot read that clock.
+   * WRITTEN by the body's owner alone, in its own step, on every tick: set where it asks the gates for the
+   * body as their passer on that step, taken off (deleted, never false) where it does not. READ through
+   * passerOf(enemy) of gate-pass.ts, the one reading: stopsGround(solid, passerOf(enemy)) is the question
+   * the owner asks. No rule of the owner's reads its own word back. Hashed where given (rule 5 of hash.ts:
+   * an absent key is not hashed, so a ride with no such body hashes as before the word).
+   * gatePassStrays(enemies) of gate-pass.ts names what a list breaks of this form; the bed holds it on every ride.
+   * PICK (ENEMIES-behaviours.md l.488 names the clock and no tick of a reader): the word is the owner's
+   * answer of its LAST step. A module that steps before the owner on the tick the clock runs out reads the
+   * tick before, and reckons the gate shut for that one tick. To undo: the owner writes the word a step
+   * ahead, from its own clock; no reader changes.
+   */
+  passesGates?: true;
 }
 
 /** A push asked of a body (revision 1): the whole displacement in L, and the world tick it was asked on. */

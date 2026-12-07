@@ -10,7 +10,7 @@ import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
-  figureStrays, frontStrays, groundStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, seenStrays, shapeShowStrays, shotStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
+  figureStrays, frontStrays, gatePassStrays, groundStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, seenStrays, shapeShowStrays, shotStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -325,6 +325,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   if (entryMarksStray(state.boss, state.clock.tick)) faults.push(`the fight's entry marks stray: ${state.boss!.entryMarks!.marks.length} points, from ${state.boss!.entryMarks!.from}, live at ${state.boss!.entryMarks!.liveAt}, end at ${state.boss!.entryMarks!.endAt}, at the world tick ${state.clock.tick}`);
   // R26, BossFight.grounds: a signature's neutral grounds hold their form, and none stands past its end (grounds.ts, groundStrays).
   for (const fault of groundStrays(state.boss, state.clock.tick)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
+  // Enemy.passesGates: a body its owner asks the gates for as their passer says true or nothing (gate-pass.ts, gatePassStrays).
+  for (const fault of gatePassStrays(state.enemies)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
   // T50, Rider.dir: the last direction ridden is a pair of length 1 in every state (GAME-PLAN-systems.md l.92).
   if (riderDirStrays(state)) faults.push(`the rider's last direction ridden is no pair of length 1: ${JSON.stringify(state.rider.dir)}`);
   // T51, Rider.faceToldDir: a told direction stands only beside a told side and is of length 1.
