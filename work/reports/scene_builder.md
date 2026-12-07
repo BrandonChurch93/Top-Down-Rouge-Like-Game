@@ -1,3 +1,48 @@
+## THE WRONG FOOT STILL (the lead's row of 8:42 AM MT, (4)): the three quick steps in the game, at true size, computer and upright phone (Dec 7, 2026, 9:41 AM MT by my clock)
+
+### The head: 38f73fcc2151358a1a6ed4383d2bc1db8622b89f (agent/scene-t55; NOT a hand-in for a round)
+417597d0 (the still's tool) -> 7d35b96df401502c6510b9ef8accb7add45c0f0c (the merge of the effects painter's child
+0b50ad4fc16b3510d0c3f9e76f639cedf53634c6, fetched by its full sha at 1,819 MB free, said to the lead at 9:34 AM
+MT) -> 38f73fcc (dev alone: `dustTwin`, the same tick with the puffs held aside, written beside the still).
+
+### The still
+out/work/scene/dust-sheet/"Dusk Knight - the Ogre's shuffle dust at the three quick steps of Wrong Foot in the
+game at true size, each beside its twin, computer and upright phone, a player's ride - main c1274b26 scene-t55
+38f73fcc - 1700x1300.png", 1,802,620 B, sha256 58152ad0c37db598f8df534e27b11c9b507f06e2cde7198e2210ef98dae901ec.
+Made by out/work/scene/dust-sheet/compose.py (committed nowhere) from the stills of
+`node src/scenes/level/dev/shuffle-dust-still.mjs --window wide|phoneUpright --main c1274b26` (out/work/scene/dust/,
+with FACTS <window>.json). The composer stops where a still is its twin pixel for pixel.
+- A PLAYER'S RIDE (facts: playersRide true, keptAlive false): judged/la1-1-none-seed-20261202-wide.json and
+  ...-phone-upright.json, each from its own start by its own inputs to the tick the Ogre stands (wide 44391,
+  phone 44357), then the page's rider round him through inputs alone, 2.3 of his radii off, the way the bearing
+  grows. The stored rides' inputs are played on THIS tree's rules; no checkpoint of theirs is read.
+- For each window: a 1:1 cut of the window as drawn (760x520 about the Ogre), and the dust's own place at 300
+  percent beside its twin. The HUD's strip is not drawn by the dev page: the field alone.
+- MEASURED from the drawn pictures against the twin: computer, LA1.1 tick 44664 (his steps of the ticks 44641
+  44653 44664, ways 1 1 1, his pose rest): 2,088 px differ, in x 1016 to 1085, y 862 to 903; mean change of
+  light 27.7 of 255, the most 109.9; 90 percent of those px lighter, 0 darker. Upright phone, tick 44832 (44809
+  44821 44832, ways 1 1 1, his pose wrongFoot: the trip's own tick): 3,216 px differ, in x 669 to 755, y 1544
+  to 1607; mean change 15.8 of 255, the most 67.2; 77 percent lighter, 0 darker.
+- WHAT I SEE, plainly. COMPUTER: the three puffs lie as ONE pale smear about 70 by 40 px at the lower left of
+  his boot, partly under the pale blue ring at his feet. Three steps are not told apart: nothing says "three".
+  With the twin beside it the smear is plain; at true size alone it reads as a lighter patch of grass. The
+  knight's own tan curls (outlined, about as large) lie all round and are far stronger. PHONE: weaker still: a
+  grey haze at the right of his boot, crossed by an arrow lying on the ground; I would not have found it without
+  the twin. The knight's sweep and hit flash are over the Ogre on that tick (the ride's own).
+- FAULTS, mine and the look's as the game shows it: (1) three quick steps read as one smudge, not as three
+  stamps (the painter's fault 6, now seen in a real Wrong Foot). (2) On the phone the dust is near nothing
+  (15.8 of 255). (3) The dust is of one family with the knight's ground curls and loses to them (his fault 3).
+  (4) All three steps of both stills turn one way (1 1 1): the other way is not shown. (5) The rider is close in
+  and striking: a still of a calmer tick was not found, since three puffs at once are three steps within 23
+  ticks, 90 degrees of turn, the edge of the trip. (6) The 300 percent pane of the phone looks softer than the
+  computer's: the phone draws 3 px a point at zoom 1, so the art is already enlarged in the window.
+- NOT DONE: no film; the other way of the turn; Reduce motion; any floor but his arena's grass.
+- MEASURED on 38f73fcc: npx tsc --noEmit -p . printed nothing. npx vitest run tests/sim/cards/outside-rides.test.ts
+  tests/scenes/level/standins.test.ts tests/no-clock.test.ts tests/scenes/level/shuffle-dust.test.ts
+  tests/world/effects/shuffle-dust.test.ts: 4 files passed, 1 failed; 78 passed, 1 failed (the known red alone:
+  assets-src/mount-destrier/wing-sweep-ride.mjs, the knight painter's). Quick list, build: NOT RUN (no hand-in).
+  Free disk 1,776 MB.
+
 ## GUARDS SHEET 2 (owed since 3:25 AM MT), and the tool of the dust's still: 417597d0 (Dec 7, 2026, 9:31 AM MT by my clock)
 
 ### 417597d06ee3946ea00f9aae96aa7de183a55e45 (over 350c7457; dev tools and one comment; NOT a hand-in for a round)
