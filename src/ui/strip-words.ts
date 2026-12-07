@@ -1149,6 +1149,8 @@ const SHADE_PLATES = new Set((tailPlates as unknown as { shade: string[] }).shad
 /** The plates whose lit face fades to its foot (src/ui/tail-plates.json `fades`: the chest's tall ribbon): a clear row of such a face is a row wholly on it (`litRows`). */
 const FADE_PLATES = new Set((tailPlates as unknown as { fades: string[] }).fades);
 /** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`), each as its screen and its part. */
+/** THE BUTTONS ON WHICH TWO WORDS STAND ONE OVER THE OTHER AS ONE BLOCK (src/ui/tail-plates.json `stacks`; held by tests/ui/stacked-words.test.ts). */
+const STACK_PLATES = new Set((tailPlates as unknown as { stacks: { parts: string[] } }).stacks.parts);
 /** From how many rows high a block is not lifted for its tail (the lead's ruling THE WORD HOLDS: "Where that line would stand 3.0 or more high, the plate is too short for its letters: list it [...] and leave the line"). */
 export const TOO_HIGH_ROWS = 3;
 const BOXED_PLATES = new Set(Object.entries((tailPlates as unknown as { boxed: Record<string, string[]> }).boxed).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
@@ -1369,7 +1371,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     }
     return first;
   };
-  if (!items.some((item) => item.kind === 'text' && (item.caps === true || (item.told?.length ?? 0) > 1))) return;
+  if (!items.some((item) => (item.kind === 'text' && (item.caps === true || (item.told?.length ?? 0) > 1)) || (item.kind !== 'text' && item.piece !== undefined && STACK_PLATES.has(item.piece.part)))) return;
   type Text = Item & { kind: 'text' };
   const stands = items.map((item, n) => (item.kind === 'text' && item.alpha > 0 ? under(n) : -1));
   const count = new Map<number, number>();
@@ -1395,6 +1397,39 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     const ink = item.rect.y + (item.rect.height - high) / HALF + under - caps / HALF + (high - line) / HALF;
     item.rect = { ...item.rect, y: item.rect.y + (face.top + face.foot) / HALF - ink };
   });
+  // TWO WORDS, ONE OVER THE OTHER, ALONE ON ONE BUTTON ARE ONE BLOCK IN THE MIDDLE OF ITS LIT FLAT FACE (`STACK_PLATES`; the lead's rule of a word in its box, Dec 6, 2026,
+  // 1:50 AM MT; the eighth of his nine crops, the hand's Skip with "+18 XP" under it: 6 rows over, 16 under on the upright phone). The files lay the two boxes in the plate's
+  // middle; the upper line holds its leading and its tail's room and the lower ends on its baseline, so the ink stood up to 5.5 px over the middle, and on the menu's button
+  // of two lines up to 6.5 under it. Both boxes are moved alike, by whole points (the painter puts a baseline on a whole point), so that the middle of the ink, the upper
+  // word's capitals' top to the lower word's baseline, stands on the middle of the face. WHERE THE LOWER WORD HOLDS A TAIL that so keeps fewer than 2 clear rows, the block
+  // rises a point at a time until it keeps them, as long as it then stands less than `TOO_HIGH_ROWS` high (half of the rows under its baseline less the rows over its
+  // capitals) with its capitals on the face; a plate that asks more is too short for two lines and a tail (listed by the test): the block keeps the middle.
+  // Left as laid: a word of more lines than one, a word not in its box's middle, a word the painter draws smaller than its size, a plate that tells no face.
+  for (const [on, n] of count) {
+    const plate = items[on]!;
+    if (n !== HALF || plate.kind === 'text' || plate.piece === undefined || !STACK_PLATES.has(plate.piece.part)) continue;
+    const [upper, lower] = items.filter((item, i): item is Text => item.kind === 'text' && stands[i] === on).sort((p, q) => p.rect.y - q.rect.y) as [Text, Text];
+    if ([upper, lower].some((word) => word.lines !== 1 || (word.told?.length ?? 1) > 1 || word.valign !== 'middle' || (word.fit ?? 1) !== 1) || lower.rect.y < upper.rect.y + upper.rect.height - FILL_HAIR_PX) continue;
+    const face = kit.face(plate);
+    const caps = capsOf(upper.sizePx, upper.weight);
+    const [first, last] = [lineBase(upper, 1), lineBase(lower, 1)];
+    const unit = upper.unit;
+    if (face === null || caps === null || first === null || last === null || unit === undefined) continue;
+    let dy = Math.round(((face.top + face.foot) / HALF - (first - caps + last) / HALF) / unit) * unit;
+    const tail = tailOf(lower.text, lower.sizePx, lower.weight);
+    if (tail !== null) {
+      const lit = litRows(face, FADE_PLATES.has(plate.piece.part));
+      const short = (by: number): boolean => lit.last - tailRow(last + by, tail) < TAIL_CLEAR_PX;
+      // Rows over the capitals and under the baseline with the block moved so far.
+      const high = (by: number): number => (lit.last - (last + by - 1) - (first + by - Math.round(caps) - lit.first)) / HALF;
+      let up = dy;
+      while (short(up) && first + up - unit - Math.round(caps) >= lit.first && high(up - unit) < TOO_HIGH_ROWS) up -= unit;
+      if (!short(up)) dy = up;
+    }
+    if (dy === 0) continue;
+    upper.rect = { ...upper.rect, y: upper.rect.y + dy };
+    lower.rect = { ...lower.rect, y: lower.rect.y + dy };
+  }
   // A WORD AND THE FIGURE AFTER IT ARE ONE GROUP ON THEIR PLATE (the buy button: its word, the coins, the price; `pairWords`): the two stand as a word alone does.
   const grouped = new Set<number>();
   for (const [on, n] of count) {
