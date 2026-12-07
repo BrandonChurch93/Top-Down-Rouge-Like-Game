@@ -1,5 +1,52 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 6:50 PM MT (clock read). D T55, third row: THE WRITER of Enemy.passesGates (the word of the gate)
+
+On agent/enemies-t55 over 13ebd89a (the row below), with the contract's 36c79e42 (agent/contract-t55:
+Enemy.passesGates, passerOf, gatePassStrays) merged in by a merge commit, f0da5a42, never rebased. The lead's
+order of 5:50 PM MT: "your solidsFor sets the word and takes it off, so that it says what your module already
+rules about who may pass a gate". src/data/MANIFEST.json does not move. It lands together with the contract's
+36c79e42 (the word and its guard are his). No file outside my folders is touched. The figures of the whole
+measure are in the hand-in mail.
+
+- RED FIRST: the commit before the mend holds the tests alone. tests/sim/enemies/gate.test.ts, a describe of
+  five tests more (23 in the file), a view of 1 by name, every loop bounded: (1, 2) Walled Courtyard and
+  Bridge: the Plunderer says nothing until its clock is over and true from that tick to the tick it leaves
+  by its gate, the word equal on every tick to the module's own answer (plunderer.ts, passesGates) and to
+  the contract's reading (passerOf gives GATE_PASSER), gatePassStrays empty on every tick; (3) an ordinary
+  ground body held at a gate for longer than the clock never says it; (4) a Plunderer on a field with no
+  walls never says it, past his clock too; (5) a word that stands where the module rules none is taken off
+  on the body's next step, never written false.
+- MEASURED, the file alone: without the mend 3 failed, 20 passed (1, 2 and 5); with it 23 passed. In the
+  red-first commit the count reads 4 failed: the fourth was (4), red by a fault of my bed (it read the walls
+  of a field that has none), mended in the bed in the mend's commit; (3) and (4) are green without a writer,
+  as they must be.
+- THEIR TEETH (probe edits of solidsFor, put back, the file alone): the word set on every ground body: 5 of
+  5 red; the word never taken off: 1 red (5).
+- THE MEND, one place: src/sim/enemies/index.ts, solidsFor. Where it leaves the gates out for the body (the
+  escaping Plunderer between walls whose clock is over) it sets e.passesGates = true; everywhere else,
+  fliers too, it deletes the key. Every body of the module comes through it on every tick (move's last pass,
+  after the crowd's push), so the word as a tick ends is the answer of that tick. No rule of mine reads the
+  word back; no rule moves, so no place, no count and no event of any ride moves.
+- THE RIDES: the word is hashed where given, so a hash moves only at a checkpoint taken while an escaping
+  Plunderer between walls is past his clock and not yet out. STATED by a scratch probe (deleted, 539 s,
+  6:41 to 6:50 PM MT; no test holds all of it): each of the 15 stored rides (5 of replays/, 10 of judged/;
+  LA1.1 and LA1.5) played on the real loop with the mend meets every checkpoint of its file and its end, and
+  on no tick of any does a body say the word. NOT RUN: the riders' table (bots); it holds counts, and no
+  count moves.
+- NOT DONE: nothing reads the word yet (the weapons builder's push is the first reader); no test of mine on
+  a whole level with a Plunderer past his clock (the bed of tests/sim/integration holds the form of the word
+  on every ride).
+- PICKS: none new. 189 marks in 24 files of src under my folders (STATED by count).
+- THE BURROWERS OF T54's HEAD (the lead's 6:19 PM; nothing built): my reading stood beside the weapons
+  builder's measured cause (the test's staging, moved by the Briar Snag laid at a solid). The far removal of
+  a plain Burrower alive with no credit is the plan's rule (BALANCE-feel.md l.400; ENEMIES-behaviours.md
+  l.29; index.ts, cleanUp). STATED by my probe: on the head the body met at tick 3625 at 11.3 L was gone at
+  4032 and never went under; with main's landrule.ts it dug at 4006 and 4767 and was gone at 7727.
+- A RUN THROWN AWAY: the whole measure of 13ebd89a was worked beside from 6:22 PM MT (the reading above) and
+  killed near 6:25 PM in its third part. Its first two parts ran alone, 5:46:37 to 6:07:33 PM, and stand
+  (own folders at 0.75 and at 1.00); its list and its build were not measured.
+
 ## Dec 6, 2026, 5:46 PM MT (clock read). D T55, second row: "three from LA6 when the safe gap remains" (ENEMIES-behaviours.md l.242)
 
 On agent/enemies-t55 over 37def257 (the it.todo of the entry below). The lead's YES of 5:44 PM MT ("the safe

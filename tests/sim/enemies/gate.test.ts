@@ -62,6 +62,8 @@ function bedOn(level: number, zoom?: number): GateBed {
   const f = makeFixture({ start, modules: { enemies, field } });
   const { state, ctx } = f;
   const events: SimEvent[] = [];
+  // No walls on an Open Field: the bed's middle is then where the rider starts, and no test of one reads `walls`.
+  const open = state.field.bounds === undefined;
   const walls = state.field.bounds as Walls;
   let held: Vec | null = null;
   const view = (): void => {
@@ -72,7 +74,7 @@ function bedOn(level: number, zoom?: number): GateBed {
   };
   const bed: GateBed = {
     ...f, events, walls,
-    mid: { x: walls.x0 === null || walls.x1 === null ? state.rider.pos.x : (walls.x0 + walls.x1) / 2, y: (walls.y0 + walls.y1) / 2 },
+    mid: open ? { ...state.rider.pos } : { x: walls.x0 === null || walls.x1 === null ? state.rider.pos.x : (walls.x0 + walls.x1) / 2, y: (walls.y0 + walls.y1) / 2 },
     step(n = 1, each) {
       for (let i = 0; i < n; i++) {
         state.clock.tick += 1;
@@ -531,17 +533,20 @@ describe('the word of the gate: Enemy.passesGates says what the module rules of 
   it('a Plunderer on a field with no walls never says it, before its clock is over or after: his way out there is off the camera, by no gate', () => {
     const open = mapShapes().map((r) => r.level).filter((l) => !walledLevel(l)).sort((a, b) => a - b)[0]!;
     const bed = bedOn(open, VIEW_OF_ONE);
-    expect(bed.gates(bed.state.rider.pos)).toEqual([]);
-    const from = bed.state.rider.pos;
+    expect(bed.state.field.bounds).toBeUndefined();
+    const from = { ...bed.state.rider.pos };
     const e = bed.put(PLUNDERER, { x: from.x + FAR, y: from.y });
-    let steps = 0;
+    let seen = -1;
+    let late = 0;
     for (let i = 0; i < clockTicks(bed) * 2 && !e.gone; i++) {
       bed.step();
+      if (seen < 0) seen = bed.state.clock.tick;
       if (e.gone) break;
       expect(said(e), `tick ${i}`).toEqual([false, false]);
-      steps += 1;
+      if (bed.state.clock.tick >= seen + clockTicks(bed)) late += 1;
     }
-    expect(steps).toBeGreaterThan(0);
+    // He lived past his clock on the field (the rider stands, the camera with him): the silence after it is no accident.
+    expect(late).toBeGreaterThan(0);
   }, LIMIT_MS);
 
   it('the word is taken off, never written false: a body the module does not ask the gates for loses a word that stood on it, on its next step', () => {
