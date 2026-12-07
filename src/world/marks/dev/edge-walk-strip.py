@@ -14,6 +14,11 @@
 # has not. The same is counted of the edge uncut: what the walking bodies alone do to a line that no box
 # cuts (a line over a body differs from the body under it); the cut's own share is the first less the second.
 # THE PIECES: the runs of edge pixels that hang together (eight neighbours), and how many of them are short.
+# WITH --lay closing (the stills of dev/edge-still.mjs --closing N [--closing-from F]: one hound walking across
+# the place where a closing wedge's two sides meet; [--from A] [--to B] the steps laid on the strip, the
+# counts are of all the steps; [--zoom Z] each pixel Z by Z): WHAT JUMPS, the pixels in which what the listing
+# lays changes by more than a tenth of the scale from a step to the next, and THE PLACE OF THE GREATEST JUMP
+# with its strength a step (a pop is a place that goes from one strength to another in one step).
 # IT PROVES before it writes that no two steps next to each other are one picture, and that every step has
 # an edge; else no strip is written.
 # The numbers here are the strip's own and none is a number of the game.
@@ -169,25 +174,27 @@ def main():
             f"pieces a step: {' '.join(map(str, pieces))}, of them {SHORT_PX} px or fewer: {' '.join(map(str, short))}; "
             f"px that are edge for ONE step alone: {' '.join(map(str, blink))}; px bare for one step alone: {' '.join(map(str, gap))}; the longest piece of {BAR_AREA} px or fewer, corner to corner of its box, a step: {' '.join(map(str, longest))} px")
         if a.lay == "closing":
-            # WHAT JUMPS: the pixels in which what the listing lays changes by more than a tenth of the scale
-            # from a step to the next, however the edge's outline stays. THE JOIN, read from the drawn
-            # pictures: the pixels of the edge that come in the one step of the greatest jump (the join's
-            # return). Its strength a step: how far the picture as built stands there on the way from the
-            # picture with no edges' listing to the picture with the lines uncut.
-            jump = [int((np.abs(laid[i] - laid[i - 1]).max(axis=2) > MUCH * 255).sum()) for i in range(1, len(steps))]
-            at = 1 + int(np.argmax(jump))
-            join = edge[at] & ~edge[at - 1]
-            if not join.any():
-                sys.exit(f"walk strip: {name}: no pixel of the edge comes at the step of the greatest jump ({steps[at]}): the join is not found, no strip is written")
+            # WHAT JUMPS: the pixels in which what the listing lays changes by more than MUCH of the scale from
+            # a step to the next, however the edge's outline stays. THE PLACE OF THE GREATEST JUMP, read from
+            # the drawn pictures: the pixels that jump in the one step in which the most do. Its strength a
+            # step: how far the picture as built stands there on the way from the picture with no edges'
+            # listing to the picture with the lines uncut.
+            moved = [np.abs(laid[i] - laid[i - 1]).max(axis=2) > MUCH * 255 for i in range(1, len(steps))]
+            jump = [int(m.sum()) for m in moved]
+            at = int(np.argmax(jump))
+            place = moved[at]
+            if not place.any():
+                sys.exit(f"walk strip: {name}: nothing of the listing jumps from any step to the next: no place to measure, no strip is written")
             strength = []
             for i in range(len(steps)):
-                way = uncut_laid[i][join].astype(np.float64)
+                way = uncut_laid[i][place].astype(np.float64)
                 span = float((way * way).sum())
-                strength.append("none" if span == 0 else f"{float((laid[i][join] * way).sum()) / span:.2f}")
+                strength.append("none" if span == 0 else f"{float((laid[i][place] * way).sum()) / span:.2f}")
+            ys, xs = np.nonzero(place)
             measured.append(
                 f"{name} floor, WHAT JUMPS: px in which what the listing lays changes by more than a tenth of the scale from a step to the next: {' '.join(map(str, jump))}. "
-                f"THE JOIN: the {int(join.sum())} px of the edge that come in the step of the greatest jump, from the step {steps[at - 1]} to {steps[at]}. Its strength a step, from the step {steps[0]} on, "
-                f"as the share of the way from the picture with no edges' listing to the picture with the lines uncut: {' '.join(strength)}.")
+                f"THE PLACE OF THE GREATEST JUMP: the {int(place.sum())} px that jump from the step {steps[at]} to {steps[at + 1]} ({int(xs.max() - xs.min() + 1)} by {int(ys.max() - ys.min() + 1)} px about them). "
+                f"Its strength a step, from the step {steps[0]} on, as the share of the way from the picture with no edges' listing to the picture with the lines uncut: {' '.join(strength)}.")
         rows.append((name, floor, px, steps, built, edge, by[(steps[0], None)]))
     f_title, f_text, f_small, f_head = font(22, True), font(15), font(12), font(15, True)
     # What is shown: the steps from --from on, each pixel --zoom by --zoom.
