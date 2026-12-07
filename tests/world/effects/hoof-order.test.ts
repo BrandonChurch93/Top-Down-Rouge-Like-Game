@@ -9,20 +9,24 @@
 // Keg Lob the RULES begin for the Powder-Badger (the Bombardier of land 1 with its signature Hold Still,
 // src/sim/boss/bombardier-la1.ts), the rider riding and then standing, as tests/sim/boss/bombardier-la1.test.ts rides him.
 //
-// FOUR TESTS. The first says the bed is true. The second is an EXPECTED FAIL until the scene lists the ring (the word proposed
-// for kit/REQUESTS.md: the look `hoofDust`): the day it does, it passes, vitest calls that a failure, and `it.fails` is made
-// `it`. The third and the fourth are the two rules themselves: they hold for every ring of the look the list holds, which is
-// none today (the second test alone says so); from that day on they bite. Each rule is shown to bite on lists made by hand.
+// FOUR TESTS. The first says the bed is true. The second says the scene lists the ring on a tick he rides through the tell (an
+// EXPECTED FAIL until the scene handed the item; RESTATED Dec 7, 2026 on the scene's hand-in bc2d23c7, which lists it: now
+// `it`). The third and the fourth are the two rules themselves: they hold for every ring of the look the list holds, and the
+// second and the fourth say that the lists hold one, beside a danger mark. Each rule is shown to bite on lists made by hand.
 //
-// THE TEST'S RIDER: the stub of the rider moves nobody, so a rider who rides is put at another place before every tick, and one
-// who stands is left where he is (as the rules' own test does).
+// THE TEST'S RIDER: the stub of the rider moves nobody, so a rider who rides is put at another place before every tick WITH THE
+// SPEED the rules would give him, and one who stands is left where he is at no speed (as the scene's own test rides him,
+// tests/scenes/level/hoof-dust.test.ts: the scene kicks no dust for a knight whose own item says no speed, src/scenes/level/
+// hoof-dust.ts, `rides`; the bed of this file before the restating moved him with no speed, so the scene listed none for it).
+// THE TELL: the scene takes a ring of the Keg Lob standing in its phase `tell` for the throw's tell, not the wind-up (the same
+// file, `lobTold`): so he rides from the wind-up until a mark of the Badger's stands in its tell, two strides more, then stands.
 import { describe, expect, it } from 'vitest';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
 import { holdStill, holdStillOwn } from '../../../src/sim/boss/bombardier-la1';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { HOOF_DUST_LOOK } from '../../../src/world/effects/hoof';
+import { HOOF_DUST_LOOK, strideFallsOn } from '../../../src/world/effects/hoof';
 import { riderPlan } from '../../../src/world/rider/index';
 import RIG from '../../../src/world/rider/rig.json';
 import { rideTo, roleFixture, standing, tick, until } from '../../sim/boss/role-helpers';
@@ -37,22 +41,33 @@ const RING = 'ring';
 const OVER_IT = ['warning', 'hazard', 'enemy', 'rider'];
 const isKick = (it0: Listed): boolean => it0.kind === RING && it0.look === HOOF_DUST_LOOK;
 
-/** The lists of the scene from the first tick of a Keg Lob's wind-up: the rider rides two strides of his gallop, then stands two. */
-function listsOfALob(): { rode: Seen[]; stood: Seen[] } {
+/** The lists of the scene from the first tick of a Keg Lob's wind-up: the rider rides until a mark of the Badger's stands in its tell and two strides of his gallop more, then stands two.
+ * `speedSaid`: the standing knight is left where he is with his speed still said, so that of the scene's reads the rules' count ALONE says he stands. */
+function listsOfALob(speedSaid = false): { rode: Seen[]; stood: Seen[] } {
   const f: F = roleFixture((frame) => bombardier(frame, [holdStill()]), 'Bombardier', false, holdStill().land);
   const model = new SceneModel();
+  const none = [].length, two = [f, f].length;
   // one stride of the gallop in ticks: a whole turn of its painted keys at the knight's painter's own rate (no number typed)
   const stride = Math.max(1, Math.floor((RIG.gallop.length / riderPlan().gallopRate) * f.data.stepHz));
-  const step = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
-  const stir = (): void => { const p = f.state.rider.pos; rideTo(f, { x: p.x, y: p.y + (f.state.clock.tick % [f, f].length === [].length ? step : -step) }); };
-  until(f, () => { if (bombardierOwn(f.fight).phase === 'windup') return true; stir(); return false; }, 'the wind-up of the Keg Lob');
+  const speed = f.data.number('knight_ride_speed_L_s');
+  const stir = (): void => {
+    const p = f.state.rider.pos, way = f.state.clock.tick % two === none ? speed : -speed;
+    rideTo(f, { x: p.x, y: p.y + way / f.data.stepHz });
+    f.state.rider.vel = { x: none, y: way };
+  };
+  const halt = (): void => { rideTo(f, f.state.rider.pos); f.state.rider.vel = { x: none, y: speedSaid ? speed : none }; };
+  const told = (): boolean => standing(f).some((h) => h.phase === 'tell');
+  until(f, () => { model.tick(f.state, []); if (bombardierOwn(f.fight).attack === 'lob' && bombardierOwn(f.fight).phase === 'windup') return true; stir(); return false; }, 'the wind-up of the Keg Lob');
   const see = (): Seen => {
     model.tick(f.state, []);
-    return { tick: f.state.clock.tick, still: holdStillOwn(f.fight).still, told: standing(f).length > [].length, list: model.list(f.state, 0).map((it0) => ({ kind: it0.kind, look: it0.look, stateSince: (it0 as unknown as { stateSince?: number }).stateSince })) };
+    return { tick: f.state.clock.tick, still: holdStillOwn(f.fight).still, told: told(), list: model.list(f.state, 0).map((it0) => ({ kind: it0.kind, look: it0.look, stateSince: (it0 as unknown as { stateSince?: number }).stateSince })) };
   };
   const rode: Seen[] = [], stood: Seen[] = [];
-  for (let i = 0; i < stride * [f, f].length; i++) { stir(); tick(f); rode.push(see()); }
-  for (let i = 0; i < stride * [f, f].length; i++) { tick(f); stood.push(see()); }
+  // a bound of the test (the level's own length in ticks, as the helpers' `until` bounds itself), no number of the game
+  const limit = f.ctx.ticks(f.data.number('level_length_s'));
+  for (let i = none; !told(); i++) { if (i >= limit) throw new Error('never reached: a mark of the Keg Lob in its tell'); stir(); tick(f); rode.push(see()); }
+  for (let i = 0; i < stride * two; i++) { stir(); tick(f); rode.push(see()); }
+  for (let i = 0; i < stride * two; i++) { halt(); tick(f); stood.push(see()); }
   return { rode, stood };
 }
 
@@ -76,20 +91,28 @@ describe('the hoof-dust in the scene\'s list', () => {
     for (const s of [...rode, ...stood]) expect(s.list.filter((it0) => it0.kind === 'rider'), `tick ${s.tick}`).toHaveLength(1);
   });
 
-  it.fails('the scene lists a ring of the kick on a tick he rides through the Keg Lob (EXPECTED FAIL until the scene hands the item: then `it`)', () => {
+  it('the scene lists a ring of the kick on a tick he rides through the Keg Lob\'s tell (the EXPECTED FAIL of before the scene\'s hand-in, now held), born on a tick the rules counted him riding', () => {
     const { rode } = listsOfALob();
-    expect(rode.some((s) => s.list.some(isKick))).toBe(true);
+    expect(rode.some((s) => s.told && s.list.some(isKick))).toBe(true);
+    // none before a mark stood in its tell
+    for (const s of rode) if (!rode.some((o) => o.tick <= s.tick && o.told)) expect(s.list.some(isKick), `tick ${s.tick}`).toBe(false);
   });
 
-  it('NO KICK WHILE HE STANDS BY THE RULES: on every tick, no ring of the kick the scene lists was born on a tick the rules counted him standing', () => {
-    const { rode, stood } = listsOfALob();
-    const still = new Map<number, number>([...rode, ...stood].map((s) => [s.tick, s.still]));
-    for (const s of [...rode, ...stood]) expect(noneBornStanding(s.list, still), `tick ${s.tick}`).toBe(true);
+  it('NO KICK WHILE HE STANDS BY THE RULES: on every tick, no ring of the kick the scene lists was born on a tick the rules counted him standing; at no speed, and with his speed still said (the rules\' count alone)', () => {
+    for (const speedSaid of [false, true]) {
+      const { rode, stood } = listsOfALob(speedSaid);
+      const still = new Map<number, number>([...rode, ...stood].map((s) => [s.tick, s.still]));
+      for (const s of stood) expect(s.still, `tick ${s.tick}`).toBeGreaterThan([].length);
+      // the rule has something to refuse: a stride of the gallop's count falls on a tick he stands while a mark stands in its tell
+      expect(stood.some((s) => s.told && strideFallsOn(s.tick)), `speed said ${speedSaid}`).toBe(true);
+      for (const s of [...rode, ...stood]) expect(noneBornStanding(s.list, still), `tick ${s.tick}, speed said ${speedSaid}`).toBe(true);
+    }
   });
 
-  it('NO KICK OVER A WARNING: on every tick the scene lists it, the kick lies under every danger mark, every body and the rider', () => {
+  it('NO KICK OVER A WARNING: on every tick the scene lists it, the kick lies under every danger mark, every body and the rider; and a list holds the kick and a danger mark together', () => {
     const { rode, stood } = listsOfALob();
     for (const s of [...rode, ...stood]) expect(underTheMarks(s.list), `tick ${s.tick}`).toBe(true);
+    expect([...rode, ...stood].some((s) => s.list.some(isKick) && s.list.some((o) => o.kind === 'warning' || o.kind === 'hazard'))).toBe(true);
   });
 
   it('the rules bite: lists made by hand', () => {

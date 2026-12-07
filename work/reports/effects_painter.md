@@ -1,5 +1,28 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 2:48 PM MT: THE SCENE BUILDER'S JOIN bc2d23c7 OF MY FOUR FILES READ: YES; and ONE test of mine restated on it (branch agent/world-effects-hoof-order, one child of bc2d23c7)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ORDER (the lead, 2:41 PM MT): "READ the join of the four on bc2d23c7 (fetch it by its sha; do not merge it into your own branch for this), run your own folders tests on that tree, and answer YES or name what is wrong, with the start and end of the run by your clock. Say also in one line whether your own branch holds anything over a6f2edbf that this join lacks."
+
+THE JOIN OF THE FOUR: YES (MEASURED, each file of bc2d23c7 against the same file of main d84a114e and of my a6f2edbf, line by line with counts)
+- `src/world/effects/index.ts`: every line of both sides but the one count line of each; the join's count line holds one more for the Ogre's dust and one more for the hoof dust; the Ogre's line stands after the bounce's, the hoof's after the kegs'.
+- `src/world/effects/dev/dev.ts`: every line of both sides but the one line `const real = ...` of each; the join's wraps both stand-ins (`withHoofDust(withShuffleStand(withOgreDust(...)))`).
+- `tests/world/effects/rings.test.ts`: every line of both sides but the one list of each; the join's list holds both looks in the order the painters are named, with one line of his saying so.
+- `work/reports/effects_painter.md`: 174 entries = the 166 of main and the 172 of a6f2edbf joined (2 only on main, 8 only on mine), each once, the order of both kept, no stamped head out of time order, no line in the join that is in neither.
+- Three more files of mine joined by git with no word of his (`dev/still.mjs`, `dev/ogre.ts`, `tests/world/effects/steel.test.ts`): the tests hold the last; the two dev files pass tsc and `node --check`. The dev page NOT opened in a browser on this tree.
+- THE RUN ON bc2d23c7 ITSELF (MEASURED, start 2:42:54 PM, end 2:43:38 PM): tsc exit 0; vitest (tests/engine-math.test.ts, tests/no-clock.test.ts, tests/world/effects/) 44 files, 763 passed, 0 failed, 0 skipped, 6 expected fail.
+
+WHAT THE RUN SHOWED, OF MINE AND NOT OF THE JOIN: the sixth expected fail is my own `tests/world/effects/hoof-order.test.ts`, "the scene lists a ring of the kick ... (EXPECTED FAIL until the scene hands the item)". The scene HAS handed the item on this tree, and my test still failed as expected: its bed moved the knight with no speed said and stood him in the wind-up, and the scene (src/scenes/level/hoof-dust.ts) kicks no dust for a knight whose own item says no speed (`rides`) nor before a ring of the Keg Lob stands in its phase `tell` (`lobTold`). So on bc2d23c7 my two rules of that file (none while he stands; under every warning) held over NO ring at all. The scene's own tests/scenes/level/hoof-dust.test.ts holds its item there; my file said nothing true.
+THE CURE (this sha, the one file `tests/world/effects/hoof-order.test.ts`, nothing of the scene's touched): the bed rides him with the speed the rules would give him, from the Keg Lob's wind-up until a mark stands in its tell and two strides more, then stands him two; `it.fails` is `it` (a ring of the kick is listed on a tick he rides through the tell, and none before a mark stood in its tell); the rule of the still knight is run twice, at no speed and with his speed still said (so the rules' count ALONE says he stands), and says that a stride of the count falls while he stands in a tell; the rule of the order says a list holds the kick and a danger mark together.
+- FOUR CHANGES OF THE SCENE BY HAND, each put back, nothing of them committed (MEASURED): the scene forgets the rules' count: 1 red (the still knight, speed said); forgets the tell: 1 red; lists the kick with the other effects instead of under the marks: 1 red; forgets that he rides: NOT caught by my file (5 passed): that pick is the scene's own and its own test holds it ("none where his painter draws a halt").
+- MEASURED on this tree (start 2:46:42 PM, end 2:47:44 PM): tsc exit 0; vitest (the quick list, tests/world/effects/, tests/scenes/level/hoof-dust.test.ts, tests/scenes/level/shuffle-dust.test.ts, tests/sim/contract/world-shuffle-dust.test.ts, tests/scenes/level/seam.test.ts; --testTimeout 240000) 48 files, 797 passed, 0 failed, 0 skipped, 5 expected fail; node tools/build.mjs exit 0. src/data/MANIFEST.json not moved from main d84a114e. No stored ride moves (a test alone).
+
+WHAT MY BRANCHES HOLD THAT THIS JOIN LACKS: agent/world-effects is a6f2edbf itself, nothing over it. The Ogre's trip built (agent/world-effects-trip-build, 5c34df2c, over 36397b64) is NOT in it: `src/world/effects/ogre.ts`, `tests/world/effects/shuffle-dust.test.ts`, `shuffle-order.test.ts`, its proofs under assets-src/fx-ogre/ and three entries of this report (10:08 AM, 12:08 PM, 1:48 PM). It stands for a later round by the lead's word; where it meets this tree only `src/world/effects/index.ts` (a comment) and this report meet.
+THE DISK: 2,015 MB free before the fetch of bc2d23c7, 1,861 MB after it (said to the lead at 2:42 PM before the fetch).
+NOT DONE: the dev page not opened on the joined tree; no still made on it (the six frames of fx-hoof are in no pack yet).
+
 ## Dec 7, 2026, 12:42 PM MT: THE HOOF-DUST rev 2 (the stride said once for the scene) AND THE FILM OF THE BUILT KICK (the lead's orders of 11:53 AM and 12:39 PM)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
