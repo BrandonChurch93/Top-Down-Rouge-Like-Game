@@ -308,9 +308,41 @@ describe('the bound of the notes: an unfit host never turns a step green', () =>
   });
 
   it('reads the count of a run\'s print where there is no report by name', () => {
-    expect(host.printCounts(' Test Files  2 passed | 1 skipped (3)\n      Tests  10 passed | 4 skipped | 2 todo (16)\n')).toEqual({ skipped: 4, todo: 2 });
-    expect(host.printCounts(' Test Files  2 passed (2)\n      Tests  10 passed (10)\n')).toEqual({ skipped: 0, todo: 0 });
+    expect(host.printCounts(' Test Files  2 passed | 1 skipped (3)\n      Tests  10 passed | 4 skipped | 2 todo (16)\n')).toEqual({ skipped: 4, todo: 2, asMarked: 0 });
+    expect(host.printCounts(' Test Files  2 passed (2)\n      Tests  10 passed (10)\n')).toEqual({ skipped: 0, todo: 0, asMarked: 0 });
     expect(host.printCounts('no such line')).toBeNull();
+  });
+
+  // Dec 6, 2026, 11:19 PM MT, the lead's order: the gate on main 6315bbcc said "30630 tests passed" in M1
+  // where its own report by name held 30,665 passed. No test was lost: the runner's print leaves out of
+  // "passed" each test marked it.fails that failed as marked and names it apart ("35 expected fail"); its
+  // report by name counts each as passed. The line now says both, each by its own words.
+  it('says the counts of a run\'s print: the passed, the failed as marked apart from them, the failed', () => {
+    const marked = `failed as marked (${host.AS_MARKED})`;
+    expect(host.AS_MARKED).toBe('it.fails; the report by name counts them passed');
+    // The print of the order: the passed and the failed as marked are the report's passed, 30,665.
+    expect(host.printWords(' Test Files  1882 passed (1882)\n      Tests  30630 passed | 35 expected fail | 143 skipped | 16 todo (30824)\n'))
+      .toBe(`, 30630 tests passed, 35 ${marked}`);
+    // A print with none marked reads as it always did, to the letter.
+    expect(host.printWords(' Test Files  2 passed (2)\n      Tests  10 passed (10)\n')).toBe(', 10 tests passed');
+    expect(host.printWords(' Test Files  2 passed | 1 skipped (3)\n      Tests  10 passed | 4 skipped | 2 todo (16)\n')).toBe(', 10 tests passed');
+    // A red print, the failed first: as it always read, and the failed as marked before the failed.
+    expect(host.printWords(' Test Files  1 failed | 2 passed (3)\n      Tests  2 failed | 10 passed (12)\n')).toBe(', 2 failed');
+    expect(host.printWords(' Test Files  1 failed | 2 passed (3)\n      Tests  2 failed | 10 passed | 1 expected fail (13)\n')).toBe(`, 1 ${marked}, 2 failed`);
+    // A file's line of the print is never read for a test's: "Test Files  3 passed" holds no count of tests.
+    expect(host.printWords(' Test Files  3 passed (3)\n')).toBe('');
+    expect(host.printWords('no such line')).toBe('');
+    expect(host.printWords(undefined)).toBe('');
+  });
+
+  it('counts the failed as marked beside the skipped and the todo of a print', () => {
+    expect(host.printCounts('      Tests  10 passed | 3 expected fail | 4 skipped | 2 todo (19)\n')).toEqual({ skipped: 4, todo: 2, asMarked: 3 });
+  });
+
+  it('is laid in the line M1 by the gate: no count of the print is read in the gate\'s own file', () => {
+    const gate = readFileSync(resolve(ROOT, 'tools/gate.mjs'), 'utf8');
+    expect(gate).toContain('npm test exit code ${test.code} (${test.seconds.toFixed(1)} s${printWords(test.out)}); at commit ${head}');
+    expect(gate).not.toMatch(/tests passed/);
   });
 
   it('lays the host\'s notes at the record\'s end: the first minutes, each red\'s kind, the end, and the lines it could not measure', () => {
