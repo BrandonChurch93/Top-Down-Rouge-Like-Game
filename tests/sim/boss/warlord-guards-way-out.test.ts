@@ -105,6 +105,8 @@ interface Asking {
   tick: number;
   laid: readonly LaidShape[];
   open: boolean;
+  /** Where and when the reader answered, as it answered; null for none. */
+  place: { x: number; y: number; at: number; still: boolean } | null;
   /** The guard at whose place the first laid shape starts, or null. */
   guard: number | null;
   /** The shapes of the Warlord's that hurt and had not ended as it was asked. */
@@ -168,6 +170,7 @@ function watch(who: number): Watch {
           const guard = at === null ? undefined : guardsOf(state, fight).find((e) => Math.abs(e.pos.x - at.x) <= HAIR && Math.abs(e.pos.y - at.y) <= HAIR);
           w.askings.push({
             tick, laid, open: way !== null, guard: guard?.id ?? null,
+            place: way === null ? null : { x: way.place.x, y: way.place.y, at: way.at, still: way.still },
             beside: state.hazards.filter((h) => h.owner === 'boss' && hurtsAt(h, tick)).length,
             openBare: w.bare && way === null ? ask(state, ctx, []) !== null : null,
           });
@@ -379,9 +382,13 @@ interface LastGap {
   whileBegun: number;
   whileUnasked: number;
   whileNone: number;
-  /** Of those cards, the ones whose shape would first hurt before the ring ended; and the ticks the ring had left as each began. */
-  whileHurtsInRing: number;
-  whileLeft: number[];
+  /**
+   * Of those cards, the ones whose answer was a disk in the ring's own band while the ring still stood
+   * (nearer to the ring's shape than a disk's half, at the answer's own tick); and for each card what
+   * the reader was asked and what it answered, to be read.
+   */
+  whileInBand: number;
+  whileLeft: string[];
   /** And after the ring ended: the ticks until a guard's card began again, or null. */
   after: number | null;
 }
@@ -390,9 +397,10 @@ function lastGap(land: number, seed: number): LastGap {
   const { w, sim, state, who, cap } = rideOf(land, true, seed);
   const got: LastGap = {
     found: false, tick: 0, kind: '', mark: '', plainBegan: false, plainOpen: false, ringedAnswer: null, ringedBare: null, ringedBegan: false, ringedActs: false,
-    ringedShapes: 0, ringedHeld: false, ringedTold: { begun: 0, delayed: 0, cancelled: 0, begunWithNone: 0 }, whileBegun: 0, whileUnasked: 0, whileNone: 0, whileHurtsInRing: 0, whileLeft: [], after: null,
+    ringedShapes: 0, ringedHeld: false, ringedTold: { begun: 0, delayed: 0, cancelled: 0, begunWithNone: 0 }, whileBegun: 0, whileUnasked: 0, whileNone: 0, whileInBand: 0, whileLeft: [], after: null,
   };
-  const pocket = data.number('EscapeGap') / 2 + data.number('ClearancePad');
+  const half = data.number('EscapeGap') / 2;
+  const pocket = half + data.number('ClearancePad');
   let seen: Hazard | null = null;
   let fought = 0;
   for (let steps = 0; state.run.end === null && fought < cap && steps < 4 * cap; steps++) {
@@ -470,10 +478,18 @@ function lastGap(land: number, seed: number): LastGap {
               again = true;
               if (!stands) continue;
               got.whileBegun += 1;
-              got.whileLeft.push(ring.endAt - then);
               const answer = asked.find((a) => a.guard === e.id && a.tick === then && a.open);
-              if (answer === undefined) got.whileUnasked += 1;
-              else if (answer.laid.some((l) => l.from < ring.endAt)) got.whileHurtsInRing += 1;
+              if (answer === undefined || answer.place === null) {
+                got.whileUnasked += 1;
+                got.whileLeft.push(`the ring ${ring.endAt - then} ticks from its end, no open answer`);
+                continue;
+              }
+              const way = answer.place;
+              const first = answer.laid[0]!;
+              const far = Math.min(...answer.laid.map((l) => shapeGap(l.shape, ringed.rider.pos.x, ringed.rider.pos.y)));
+              const room = shapeGap(shape, way.x, way.y);
+              if (way.at < ring.endAt && room < half - HAIR) got.whileInBand += 1;
+              got.whileLeft.push(`the ring ${ring.endAt - then} ticks from its end, the card's shape to hurt from ${first.from - then} to ${first.to - then} ticks on and ${far.toFixed(2)} L from his pivot, the answer a disk ${way.at - then} ticks on (${way.at < ring.endAt ? 'the ring still standing' : 'the ring ended'}, ${way.still ? 'where he stands' : 'ridden to'}) with its middle ${room.toFixed(2)} L from the ring's shape`);
             }
             if (stands) got.whileNone += asked.filter((a) => a.guard !== null && !a.open).length;
             else if (again) {
@@ -496,7 +512,7 @@ describe('the last gap beside a live mark of the Warlord\'s: a guard\'s card tha
     for (const seed of BED_SEEDS) {
       it(`land ${land}, the stronger form, seed ${seed}, the still knight: with a mark of the Warlord's standing live as a ring about the knight, its hole the last way out, the guard whose card began on that step begins none, lays no shape and shows no wind-up, and its start is told as delayed`, () => {
         const got = lastGap(land, seed);
-        console.log(`THE LAST GAP, land ${land}, the stronger form, seed ${seed}: cut on tick ${got.tick}, the guard a ${got.kind}, the mark copied the Warlord's ${got.mark}; the plain copy: its card began ${got.plainBegan}, asked and answered open ${got.plainOpen}; the ringed copy: its asking answered ${got.ringedAnswer === null ? 'not asked' : got.ringedAnswer ? 'open' : 'none'} (with nothing laid ${got.ringedBare ? 'open' : 'none'}), its card began ${got.ringedBegan}, under way ${got.ringedActs}, shapes of its laid ${got.ringedShapes}, its start held ${got.ringedHeld}, told on the step: begun ${got.ringedTold.begun}, delayed ${got.ringedTold.delayed}, cancelled ${got.ringedTold.cancelled}, begun with none ${got.ringedTold.begunWithNone}; while the ring stood on: ${got.whileBegun} cards of guards begun (${got.whileUnasked} with no open answer, ${got.whileHurtsInRing} whose shape would hurt before the ring ended; the ring had ${got.whileLeft.join(', ') || 'no'} ticks left as each began), ${got.whileNone} askings of guards answered none; after the ring ended a guard's card began again ${got.after === null ? 'never' : `${got.after} ticks later`}`);
+        console.log(`THE LAST GAP, land ${land}, the stronger form, seed ${seed}: cut on tick ${got.tick}, the guard a ${got.kind}, the mark copied the Warlord's ${got.mark}; the plain copy: its card began ${got.plainBegan}, asked and answered open ${got.plainOpen}; the ringed copy: its asking answered ${got.ringedAnswer === null ? 'not asked' : got.ringedAnswer ? 'open' : 'none'} (with nothing laid ${got.ringedBare ? 'open' : 'none'}), its card began ${got.ringedBegan}, under way ${got.ringedActs}, shapes of its laid ${got.ringedShapes}, its start held ${got.ringedHeld}, told on the step: begun ${got.ringedTold.begun}, delayed ${got.ringedTold.delayed}, cancelled ${got.ringedTold.cancelled}, begun with none ${got.ringedTold.begunWithNone}; while the ring stood on: ${got.whileBegun} cards of guards begun (${got.whileUnasked} with no open answer, ${got.whileInBand} answered with a disk in the ring's band while it stood; each: ${got.whileLeft.join('; ') || 'none'}), ${got.whileNone} askings of guards answered none; after the ring ended a guard's card began again ${got.after === null ? 'never' : `${got.after} ticks later`}`);
         // The fixture stands: a cut was found, and the plain copy is the ride.
         expect(got.found).toBe(true);
         expect(got.plainBegan).toBe(true);
@@ -511,12 +527,12 @@ describe('the last gap beside a live mark of the Warlord\'s: a guard\'s card tha
         expect(got.ringedHeld).toBe(true);
         expect(got.ringedTold.delayed).toBeGreaterThan(0);
         expect(got.ringedTold.begunWithNone).toBe(0);
-        // While the ring stands no guard's card begins without an open answer, and none whose shape would
-        // hurt before the ring has ended (a card begun in the ring's last ticks strikes after it: the
-        // reader counts a shape "not ended as he comes", src/sim/rider/way-out.ts); after it the guards
-        // attack again.
+        // While the ring stands no guard's card begins without an open answer, and no answer it begins on
+        // is a disk in the ring's own band while the ring stands (the reader counts a shape "not ended as
+        // he comes", src/sim/rider/way-out.ts: a way may be the pocket again once the card's shape has
+        // ended, or a ride out once the ring has); after it the guards attack again.
         expect(got.whileUnasked).toBe(0);
-        expect(got.whileHurtsInRing).toBe(0);
+        expect(got.whileInBand).toBe(0);
         expect(got.after).not.toBeNull();
       }, REAL_RIDE_MS);
     }
