@@ -38,8 +38,16 @@
 // pixel shows that look over the ground's line. With no device pixel said the lap is nothing and a stretch
 // is as broad as its piece, under the later strokes too. A FADE OF A STRAIGHT PIECE, and each flat step of
 // one, is drawn in the same way: so the dark fade and the pale one beside it share their side but for a
-// quarter of a device pixel (said to the lead: his word was "one shared straight side"). A ring's whole
-// stretches and fades are not drawn in (not asked), nor the shapes of a join.
+// quarter of a device pixel (said to the lead: his word was "one shared straight side"; his ruling of
+// Dec 7, 2026, 3:58 PM MT: KEEP). The shapes of a join are not drawn in.
+// A CUT RING'S PART LIES ON THE RING'S OWN CORNERS (law 3; tests/world/marks/edge-fade-ring-pixels.test.ts).
+// The scene makes a ring and a sector as outlines of straight steps (numbers.ts, RING_MADE; `roundOf` says
+// the corners of a laid shape), and the ground's line is that outline. So a whole stretch is laid as
+// sectors of WHOLE STEPS of those corners, begun on one, a quarter turn at most, each said a hair short so
+// that the scene makes it in just those steps: the ring's own outline there, side for side. What is left
+// beside a cut, and every fade, is a straight box ON THE RING'S OWN SIDE of the step it lies in (`sideRun`),
+// a box a step, drawn in by the lap across as a straight piece's (above). A laid shape whose corners are
+// not known (`roundOf` null) keeps the ladder and the runs of before.
 // BESIDE THE MARK'S OWN CUT (a hole, a wall: the sink given cuts) a `fade` would be laid whole (hole.ts,
 // cut), so there a run is laid in `steps` flat boxes, which the cut cuts (law 9).
 // A JOIN (the lead's word of Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"): where the
@@ -58,6 +66,7 @@
 import type { LaidBox, WorldShape, WorldSink } from '../../contracts/world';
 import { edgeEnds, lengthOf, pieceOf, type EdgePiece, type Joint, type Span } from './edge-ends';
 import { cutting } from './hole';
+import { RING_MADE } from './numbers';
 import type { Lay } from './shapes';
 
 /** A shape as a stroke laid it, and the piece of a line it is (null: none). */
@@ -88,6 +97,11 @@ const BEND_MOST = Math.PI / 8;
 // How near two breadths, places or ways of two strokes are the same, as a share of the piece's size: the
 // shares of a made shape are kept in steps (shapes.ts, share), so two strokes' sides differ by a step.
 const NEAR = 1 / 1024;
+// How much short of whole steps a sector's half angle is said, as a share of it, so that the scene's count
+// of its steps (it rounds up) comes to those steps and not to one more. Geometry's own: far under any pixel.
+const SHORT = 1e-12;
+// The most steps one walk along a ring's corners takes: a guard, so that a number that is none ends it.
+const MOST_STEPS = 4096;
 
 /** The shapes a stroke lays, each with the piece of a line it is. */
 export function recorded(lays: (lay: Lay) => void): Laid[] {
@@ -241,6 +255,58 @@ function arcRun(p: Extract<EdgePiece, { kind: 'arc' }>, a: number, b: number, in
   const ex = Math.cos(am);
   const ey = Math.sin(am);
   return { ox: p.x, oy: p.y, tx: -ey, ty: ex, ex, ey, c, t0: -c * (in0 ? p.inner : p.outer) * th, t1: c * (in1 ? p.inner : p.outer) * th, rot: am + Math.PI / 2 };
+}
+
+/** The corners the scene makes of a round laid shape: the way round of the first, the way from one to the next, and how many steps lie between the first and the last (a whole ring: none, they go round). */
+interface Corners { readonly from: number; readonly step: number; readonly count: number }
+
+/** In how many steps the scene makes a sector of this span (numbers.ts, RING_MADE). */
+function stepsMade(span: number): number {
+  const steps = Math.max(RING_MADE.leastSteps, Math.ceil(span / RING_MADE.stepRad));
+  const bands = Math.max(1, Math.ceil(span / RING_MADE.bandRad));
+  return bands * Math.max(1, Math.ceil(steps / bands));
+}
+
+/** The corners of a ring or a sector as it was laid; null: a shape whose corners are not known. */
+function roundOf(l: Laid): Corners | null {
+  if (l.shape === 'annulus' && l.p0 !== undefined && l.p0 > 0) return { from: l.rot, step: RING_MADE.stepRad, count: Infinity };
+  if (l.shape === 'sector' && l.p0 !== undefined && l.p0 > 0) {
+    const half = Math.min(l.p0, Math.PI);
+    const count = stepsMade(half * 2);
+    return { from: l.rot - half, step: (half * 2) / count, count };
+  }
+  return null;
+}
+
+/** A ring's part from the way round `a` to `b`, step by step of its corners: of each step the two ways and the step's middle way. */
+function stepsOf(g: Corners, a: number, b: number): (readonly [number, number, number])[] {
+  const out: (readonly [number, number, number])[] = [];
+  let k = Math.max(0, Math.floor((a - g.from) / g.step + SAME));
+  if (k >= g.count) k = g.count - 1;
+  let u = a;
+  for (let i = 0; i < MOST_STEPS && b - u > SAME; i++) {
+    const v = k + 1 >= g.count ? b : Math.min(b, g.from + (k + 1) * g.step);
+    if (v - u > SAME) out.push([u, v, g.from + (k + 0.5) * g.step]);
+    u = v;
+    k += 1;
+  }
+  return out;
+}
+
+/**
+ * The straight run on the ring's own side of one step of its corners: `am` the step's middle way, `h` half
+ * the step, from the way round `u` to `v` (both in the step). Its sides lie on the two straight sides the
+ * scene makes of that step. An end reaches its way on the band's whole breadth (so it lies over the part
+ * beside it by a sliver, never apart from it), or with `in0`, `in1` stops where the way first meets the
+ * band (no corner beyond the way: a fade's end at a box).
+ */
+function sideRun(p: Extract<EdgePiece, { kind: 'arc' }>, am: number, h: number, u: number, v: number, in0: boolean, in1: boolean): Run {
+  const c = Math.cos(h);
+  const ex = Math.cos(am);
+  const ey = Math.sin(am);
+  const r0 = u - am >= 0 === in0 ? p.outer : p.inner;
+  const r1 = v - am >= 0 === in1 ? p.inner : p.outer;
+  return { ox: p.x, oy: p.y, tx: -ey, ty: ex, ex, ey, c, t0: c * r0 * Math.tan(u - am), t1: c * r1 * Math.tan(v - am), rot: am + Math.PI / 2 };
 }
 
 /** A breadth drawn in by `lap` on either side; as it came where it is no broader than twice the lap. */
@@ -424,24 +490,33 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
   for (let i = 0; i < pieces.length; i++) {
     const p = pieces[i]!;
     for (const r of ends[i]!.ramps) {
-      const runs: { run: Run; s0: number; s1: number }[] = [];
+      const runs: { run: Run; s0: number; s1: number; on?: boolean }[] = [];
       if (p.kind === 'bar') runs.push({ run: barRun(p, r.from, r.to), s0: r.at, s1: r.end });
       else {
         const mid = (p.outer + p.inner) / 2;
         const a0 = p.from + r.from / mid;
         const a1 = p.from + r.to / mid;
-        const n = Math.max(1, Math.ceil((a1 - a0) / bendOf(p.outer, ask.pad) - SAME));
+        const g = roundOf(band[placeOf[i]!]!);
+        // On the ring's own corners: a run a step, each on the ring's own side there (the file's head).
+        if (g && a1 - a0 > SAME) {
+          for (const [u, v, am] of stepsOf(g, a0, a1)) {
+            const s0 = r.at + ((r.end - r.at) * (u - a0)) / (a1 - a0);
+            const s1 = r.at + ((r.end - r.at) * (v - a0)) / (a1 - a0);
+            runs.push({ run: sideRun(p, am, g.step / 2, u, v, !(s0 > SAME), !(s1 > SAME)), s0, s1, on: true });
+          }
+        }
+        const n = g ? 0 : Math.max(1, Math.ceil((a1 - a0) / bendOf(p.outer, ask.pad) - SAME));
         for (let j = 0; j < n; j++) {
           const s0 = r.at + ((r.end - r.at) * j) / n;
           const s1 = r.at + ((r.end - r.at) * (j + 1)) / n;
           runs.push({ run: arcRun(p, a0 + ((a1 - a0) * j) / n, a0 + ((a1 - a0) * (j + 1)) / n, !(s0 > SAME), !(s1 > SAME)), s0, s1 });
         }
       }
-      for (const { run, s0, s1 } of runs) {
+      for (const { run, s0, s1, on } of runs) {
         for (let k = 0; k < strokes.length; k++) {
           const over = faded[k]![i];
-          // On a straight piece inside the bare part by the lap, as the whole stretch beside it (the file's head).
-          if (over) fadeOn(sink, run, p.kind === 'bar' ? inside(over, ask.lap) : over, strokes[k]!.colour, s0, s1, ask.steps);
+          // On a straight piece, and on a ring's own side, inside the bare part by the lap, as the whole stretch beside it (the file's head).
+          if (over) fadeOn(sink, run, p.kind === 'bar' || on ? inside(over, ask.lap) : over, strokes[k]!.colour, s0, s1, ask.steps);
         }
       }
     }
@@ -491,6 +566,52 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
         const bend = bendOf(p.outer, ask.pad);
         const A = p.from + a / mid;
         const B = p.from + b / mid;
+        const g = roundOf(l);
+        if (g) {
+          // ON THE RING'S OWN CORNERS (the file's head): sectors of whole steps, and a straight box a step
+          // on the ring's own side for what is left, inside the bare part by the lap.
+          const sides = (u: number, v: number, at0: boolean, at1: boolean): void => {
+            if (!within) return;
+            const steps = stepsOf(g, u, v);
+            steps.forEach(([su, sv, am], j) => {
+              const run = sideRun(p, am, g.step / 2, su, sv, false, false);
+              boxOn(sink, 'box', run, run.t0 - (j > 0 || at0 ? ask.lap : 0), run.t1 + (j < steps.length - 1 || at1 ? ask.lap : 0), within, s.colour, 1);
+            });
+          };
+          const i0 = Math.max(0, Math.ceil((A - g.from) / g.step - SAME));
+          const i1 = Math.min(g.count, Math.floor((B - g.from) / g.step + SAME));
+          if (!(i1 > i0)) {
+            sides(A, B, out0, out1);
+            continue;
+          }
+          // The half angle of a sector the scene makes in just `m` steps of this ring's; null: it makes none so.
+          // As long as it is where the numbers give the steps so, else shorter by a hair (never a step more).
+          const halfOf = (m: number): number | null => {
+            const half = (m * g.step) / 2;
+            if (stepsMade(half * 2) === m) return half;
+            return stepsMade(half * (1 - SHORT) * 2) === m ? half * (1 - SHORT) : null;
+          };
+          sides(A, g.from + i0 * g.step, out0, true);
+          for (let at = i0, n = 0; at < i1 && n < MOST_STEPS; n++) {
+            // The longest sector from here that leaves no single step behind it (a single step is a box).
+            let m = i1 - at;
+            let half: number | null = null;
+            for (; m >= RING_MADE.leastSteps; m--) {
+              if (i1 - at - m === 1) continue;
+              half = halfOf(m);
+              if (half !== null) break;
+            }
+            if (half === null) {
+              sides(g.from + at * g.step, g.from + (at + 1) * g.step, true, true);
+              at += 1;
+              continue;
+            }
+            sink.add('sector', l.x, l.y, l.sx, l.sy, g.from + at * g.step + (m * g.step) / 2, s.colour, 1, half, l.shape === 'annulus' ? l.p0 : l.p1);
+            at += m;
+          }
+          sides(g.from + i1 * g.step, B, true, out1);
+          continue;
+        }
         /** Straight boxes from the way round `u` to `v`, laid out over what lies beside at the ends that say so. */
         const straight = (u: number, v: number, at0: boolean, at1: boolean): void => {
           if (!(v - u > SAME)) return;
