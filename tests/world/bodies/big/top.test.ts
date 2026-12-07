@@ -12,7 +12,8 @@ import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED
 import type { KeyMotion } from '../../../../src/world/bodies/big/index';
 import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
-import { corners, entryOf, groundOf, keyOf, mark, markOf, reach, reachOfFile } from '../../../../src/world/bodies/big/tops.mjs';
+import { cleanAlpha } from '../../../../pipeline/art/lib/image.mjs';
+import { corners, entryOf, groundOf, keyOf, mark, markOf, reach, reachKept, reachKeptOfFile, reachOfFile } from '../../../../src/world/bodies/big/tops.mjs';
 import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 
 interface Part { pack: string; size: { px: number; L: number }; anchor: [number, number]; frames: { name: string; file: string; canvas?: string; anchor?: [number, number] }[] }
@@ -157,6 +158,28 @@ describe('the picture reader of tops.mjs', () => {
     expect(reach(picture(8, 8, [[3, 5], [5, 4]]), [4, 7])).toEqual({ topPx: 3, sidePx: 2 });
     // a pixel barely not clear counts; a clear picture has no reach
     expect(reach(picture(8, 8, []), [4, 7])).toBeNull();
+  });
+
+  it('reads what the pack keeps of a picture: a row of alpha the pack clears is in no reach, the faintest it keeps is', () => {
+    // the pack's own cleaner says which alpha it clears: the faintest it keeps, found by asking it, no number typed
+    const one = (alpha: number): number => cleanAlpha({ width: 1, height: 1, data: new Uint8Array([0, 0, 0, alpha]) }).data[3]!;
+    let keeps = 1;
+    while (one(keeps) === 0) keeps += 1;
+    expect(keeps).toBeGreaterThan(1);
+    const ringed = (outer: number) => {
+      // a solid block of 2x2 over the anchor and, a row higher and a column farther, pixels of alpha `outer`
+      const p = picture(8, 8, [[3, 5], [4, 5], [3, 6], [4, 6]]);
+      for (const [x, y] of [[3, 4], [4, 4], [5, 5], [5, 6]] as [number, number][]) p.data[(y * p.width + x) * 4 + 3] = outer;
+      for (const [x, y] of [[3, 5], [4, 5], [3, 6], [4, 6]] as [number, number][]) p.data[(y * p.width + x) * 4 + 3] = 255;
+      return p;
+    };
+    // the ring the pack clears: the plain reader counts it, the pack's does not
+    expect(reach(ringed(keeps - 1), [4, 7])).toEqual({ topPx: 3, sidePx: 2 });
+    expect(reachKept(ringed(keeps - 1), [4, 7])).toEqual({ topPx: 2, sidePx: 1 });
+    // red control: the faintest ring the pack keeps is in both
+    expect(reachKept(ringed(keeps), [4, 7])).toEqual({ topPx: 3, sidePx: 2 });
+    // a picture the pack clears whole has no reach
+    expect(reachKept(picture(8, 8, [[3, 5]]), [4, 7])).toBeNull();
   });
 
   it('keeps of a key\'s frames the corners no other reaches both higher and farther, the highest first', () => {
@@ -395,6 +418,14 @@ for (const b of BIG) {
       // ground is sized by its length, and stands lower than it is long
       if (b.lying === true) expect(kept.topL).toBeLessThan(part.size.L);
       else expect(kept.topL).toBeGreaterThan(part.size.L);
+    }, FILES_MS);
+
+    it('the frames tops.json names reach its numbers AS THE PACK KEEPS THEM: no row or column of alpha the pack clears is in a number', () => {
+      // needs no sheet: the pack's own cleaner (pipeline/art/lib/image.mjs, cleanAlpha) over the part's files.
+      // Red on Dec 6, 2026 for the Redcap Cutthroat and the Gloam Hound, whose outlines ended in a ring of alpha 3 to 4.
+      const frame = (name: string): Part['frames'][number] => part.frames.find((f) => f.name === name)!;
+      expect(reachKeptOfFile(process.cwd(), b.part, frame(kept.topFrame).file, groundOf(part, frame(kept.topFrame)))!.topPx).toBe(kept.topPx);
+      expect(reachKeptOfFile(process.cwd(), b.part, frame(kept.sideFrame).file, groundOf(part, frame(kept.sideFrame)))!.sidePx).toBe(kept.sidePx);
     }, FILES_MS);
 
     it.skipIf(!packed)('holds every frame of the committed sheet, and the sheet reaches it', () => {
