@@ -22,6 +22,7 @@ import { backOf, beamLine, headAt, layLord, laySweep, sweepCardOf } from './swee
 import type { SweepWhich } from './sweep-lay';
 import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
+import { laySnag, snagCard } from './snag-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -93,7 +94,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -222,6 +223,14 @@ export interface Asked {
   heap?: boolean;
   washed?: boolean;
   cure?: 'pointed' | 'small';
+  /**
+   * Of the lay `snag` alone (dev/snag-lay.ts: a Briar Snag at `place`, in L of the world (left out: the
+   * world's origin), as the land rule lays it; the window looks at it): `marks` 'tell', the snag `step` ticks
+   * after it was laid; 'live' (and left out), the snag in its live time, `step` ticks after it went live;
+   * 'none', the floor alone. Read by the page and not the state (dev/snag-hand.ts): `fade`, the patch is
+   * handed on as on that tick of its harmless fade (0 its first; left out: as the game paints it, live).
+   */
+  fade?: number;
   /**
    * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
    * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
@@ -566,6 +575,17 @@ export function packState(asked: Asked, aspect: number): PackState {
     const point = { x: apex.x - u.x * back, y: apex.y - u.y * back };
     const end = (a: number): { x: number; y: number } => ({ x: point.x + Math.cos(a) * (card.reach + back), y: point.y + Math.sin(a) * (card.reach + back) });
     return { state, tick, at: [point, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
+  } else if (asked.lay === 'snag') {
+    const card = snagCard();
+    const mid = asked.place ?? { x: 0, y: 0 };
+    // The window looks at the snag: the rider stands where the level began, in the picture or out of it.
+    state.view.x = mid.x;
+    state.view.y = mid.y;
+    if (asked.marks !== 'none') {
+      const step = Math.max(0, Math.round(asked.step ?? 0));
+      laySnag(state, card, mid, asked.marks === 'tell' ? tick - step : tick - card.tellTicks - step, tick);
+    }
+    return { state, tick, at: [mid] };
   } else if (asked.lay === 'spark') {
     const card = sparkCard();
     const mid = asked.place ?? { x: 0, y: 0 };
