@@ -1,3 +1,57 @@
+## T55, FOURTH REV: agent/scene-t55 at 60bb07dd0a387cb0222185bc70749a5c1de9b86f (Dec 6, 2026, 6:23 PM MT by my clock)
+
+Over rev 3 (869a69d7, taken for the round after T54). The lead's yes of 5:41 PM and his word of 5:56 PM: "the stoneBounce
+row red first with angle, size2 AND stateSince written as the contract words". src/data/MANIFEST.json is not moved.
+
+### What it holds
+
+1. THE RING OF A STONE'S BOUNCE SAYS ITS WAY AND ITS TICK (src/contracts/world.ts, the sentence at the look
+   `stoneBounce`). Red 80314394 (2 of 5), cure 60bb07dd. model.ts (onEvent, weaponFired; effect()), kinds.ts
+   (WAY_TOLD, WAY_NOT_TOLD: the contract's two words of `size2`), tests/scenes/level/rune-stones.test.ts (C), (D).
+   - `angle` = the event's own `way` (src/sim/contract/events.ts, weaponFired.way) and `size2` = WAY_TOLD where the
+     rules tell one; `angle` 0 and `size2` WAY_NOT_TOLD where they tell none (a return on a lone target). A way
+     straight to the right (0) is TOLD: held by (C).
+   - `stateSince` = the event's tick on every such ring.
+   - (D) rides the weapon's REAL rules on the weapons' own bed (tests/sim/weapons/helper.ts, read, not written):
+     every bounce of a stone's life with no foe (each tells a way) and with one lone foe (the return tells none);
+     the test fails where either kind is not met.
+2. A CLASS ADDED TO NO LIST another part's test reads. WAY_TOLD and WAY_NOT_TOLD are new names of kinds.ts only.
+
+### MEASURED on 60bb07dd
+
+- Quick list (tests/scenes tests/no-clock.test.ts tests/world/marks tests/world/effects tests/sim/contract tests/app)
+  at the data's view 0.75: 472 files, 5,938 passed, 0 failed, 3 skipped, 5 expected fail, 1 todo (5:56 to 6:09 PM).
+- The same with field_zoom_start 1.00 laid over src/data/settings.json, committed nowhere, put back: 472 files,
+  5,937 passed, 0 failed, 3 skipped, 5 expected fail, 1 todo (6:09 to 6:21 PM). Beside this second run I wrote one
+  test file of the next row in my own folder (no src touched); it was moved out of the tree before tsc and build.
+- `npx tsc --noEmit -p .`: no line. `nice -n 15 npm run build`: exit 0, 944 files, 145,796,335 B.
+- Picks: 243 rows in my folders (`node tools/picks.mjs`, PICKS.md put back), 1 new.
+- Whole npm test NOT RUN (the lead's rule: no owner runs it before handing in). Free disk 1,699 MB.
+
+### PICK (new, 1)
+
+- model.ts, at the bounce: `stateSince` is the RULES' tick of the event (e.tick), not the gate's count the ring ages
+  on (Effect.born). The sentence says "the bounce's tick" and names no count; the two are one while the world runs.
+  To undo: `born`.
+
+### NOT DONE
+
+- No still: the ring's stand-in does not show the way (the effects' painter's ring does, his c7ea7e0e, not merged).
+- `arc` on the flown circle (the contract's c7f761dd, world.ts l.388 to l.392): not built; waits for the lead's word
+  that the sha is taken. My pick: merge it by its full sha then and write `arc` = WeaponShape.sinceTurn, 0 where absent.
+- The tell of a knight's weapon listed once on the ground (the effects' painter's ask of 5:58 PM): waits for the row.
+
+### WHICH TEST WOULD HOLD THE FIGURES OF THE FOUR LOOKS (the lead's ask of 5:56 PM)
+
+- O1797 (no warning paint past the fence): a test of mine, tests/scenes/level/, that plays la1-5-all-seed-0 to tick
+  13480 by `createSim` and reads the laid parts of hazards 94 to 97 from the sink: each part's mask is the ring's
+  inner line. It holds the cut, not the pixels; the pixels are the capture builder's proof.
+- O1798 (the Rally's ring open over the bar): tests/scenes/level/aura-clear-of-bar.test.ts holds the word the scene
+  writes (`size2`, the far corner of the bar); the painted gap is the marks' painter's (tests/world/marks).
+- O1799 (the fan fills the sector): the effects' painter's, tests/world/effects: his painter's parts against the
+  shape's sector. None of mine.
+- O1801: no figure of mine to hold; the knight's painter's reading.
+
 ## THE FOUR LOOKS OF T53 ON THE BUILT PAGE OF MAIN d76bc4f5 (Dec 6, 2026, 5:52 PM MT by my clock; no code moved)
 
 The lead's order of 5:11 PM (2) and 5:41 PM: O1797, O1798, O1799, O1801, each yes or no with the frame named.
