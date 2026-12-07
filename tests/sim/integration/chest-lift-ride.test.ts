@@ -36,8 +36,8 @@
 //     his ride;
 //   and the bed's guards on every such ride.
 // THE VIEWS (the lead's rule of Dec 5, 2026, 7:56 PM MT): the clauses are no clauses of the view, and are
-// ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE), on the bed's first seed.
-// NOT HELD HERE: the bed's second seed (a ride to a chest is five times a ride to a hand); a chest with a
+// ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE), on each of the bed's seeds.
+// NOT HELD HERE: a chest with a
 // recipe's choice (the first chest of a first run has none ready); a chest he rides to across the field;
 // a turn in the last steps before the chest (hand-lift-ride holds the look back under a hand); the revive
 // prompt; what the app says under a chest; a real thumb.
@@ -67,8 +67,8 @@ const NONE = 0;
 const ONCE = 1;
 const TWO = ONCE + ONCE;
 
-/** The bed's first seed. */
-const SEED = BED_SEEDS[NONE];
+/** The bed's seeds, each ridden at each view. */
+const SEEDS = BED_SEEDS;
 /** His time to a halt, in his steps: the look back of the let-go's rule too (the addendum's one setting). */
 const STOP = ticksOf(settingNumber('rider_stop_s'));
 /** His time to full ride, in his steps. */
@@ -95,7 +95,7 @@ interface Seen { tick: number; dir: string; vel: string; x: number; y: number }
 interface Met { name: string; openAt: number; backAt: number; backStep: number; kinds: string[]; stages: string[]; under: number[]; lean: Steer | null; told: number; rows: Map<number, Seen>; hash: string; faults: number; firstFault: string; ridden: number }
 
 /** One ride on the real modules, to so many steps. */
-function rideOf(name: string, st: RunStart, steps: number, tells: boolean, under: (lean: Steer) => readonly Steer[], held: boolean): Met {
+function rideOf(name: string, seed: number, st: RunStart, steps: number, tells: boolean, under: (lean: Steer) => readonly Steer[], held: boolean): Met {
   const rows = new Map<number, Seen>();
   const underTicks: number[] = [];
   const stages: string[] = [];
@@ -113,7 +113,7 @@ function rideOf(name: string, st: RunStart, steps: number, tells: boolean, under
     if (rider.openAt !== NO_TICK && backStep === NO_TICK && open === null) backStep = state.run.gateTick;
     if (!rows.has(state.clock.tick)) rows.set(state.clock.tick, { tick: state.clock.tick, dir: `${r.dir.x},${r.dir.y}`, vel: `${r.vel.x},${r.vel.y}`, x: r.pos.x, y: r.pos.y });
   }, OVER);
-  const run = bedRun(name, SEED, rider, { start: st, capSteps: steps });
+  const run = bedRun(name, seed, rider, { start: st, capSteps: steps });
   return { name, openAt: rider.openAt, backAt: rider.backAt, backStep, kinds, stages, under: underTicks, lean: rider.lean, told: rider.told, rows, hash: run.hash, faults: run.faultCount, firstFault: run.faults[NONE] ?? '', ridden: run.steps };
 }
 
@@ -124,9 +124,9 @@ interface Bed { name: string; steps: number; never: Met; lifted: Met; rolled: Me
 let ridden: Bed[] | null = null;
 function beds(): Bed[] {
   if (ridden === null) {
-    ridden = VIEWS.map(([view, st]): Bed => {
-      const name = `${view}, seed ${SEED}`;
-      const never = rideOf(`${name}, never told`, st, SCOUT_STEPS, false, NO_ROLL, false);
+    ridden = VIEWS.flatMap(([view, st]) => SEEDS.map((seed): Bed => {
+      const name = `${view}, seed ${seed}`;
+      const never = rideOf(`${name}, never told`, seed, st, SCOUT_STEPS, false, NO_ROLL, false);
       // The knights after him ride to the end of the watch and no farther: the steps to the ride's coming back, and the watch.
       if (never.backStep === NO_TICK) throw new Error(`${never.name}: no chest opened and closed under him in ${SCOUT_STEPS} steps (the rewards he met: "${never.kinds.join(', ')}")`);
       const steps = never.backStep + WATCH + TWO;
@@ -134,11 +134,11 @@ function beds(): Bed[] {
         name,
         steps,
         never,
-        lifted: rideOf(`${name}, lifted under the chest`, st, steps, true, NO_ROLL, false),
-        rolled: rideOf(`${name}, rolled under the chest and lifted`, st, steps, true, ROLL, false),
-        held: rideOf(`${name}, held through the chest`, st, steps, true, NO_ROLL, true),
+        lifted: rideOf(`${name}, lifted under the chest`, seed, st, steps, true, NO_ROLL, false),
+        rolled: rideOf(`${name}, rolled under the chest and lifted`, seed, st, steps, true, ROLL, false),
+        held: rideOf(`${name}, held through the chest`, seed, st, steps, true, NO_ROLL, true),
       };
-    });
+    }));
   }
   return ridden;
 }
@@ -162,7 +162,7 @@ function ticksFrom(m: Met, from: number): number[] {
 const restFrom = (m: Met): number => m.openAt + STOP;
 
 describe('the thumb under the first chest, on the real loop: lifted he halts on the way he rode, held he rides on', () => {
-  // The eight rides are ridden here, under the bed's own limit: alone they take a quarter of a ride's limit,
+  // The rides are ridden here, under the bed's own limit: alone they take a good share of a ride's limit,
   // and a loaded machine must not make a clause of the thumb fail by the clock.
   beforeAll(() => {
     beds();
@@ -170,7 +170,7 @@ describe('the thumb under the first chest, on the real loop: lifted he halts on 
 
   it('the rides are whole: every knight met the run\'s first chest riding, on his bed\'s one tick, said what his thumb did, and was watched after it', () => {
     const BEDS = beds();
-    expect(BEDS.length).toBe(VIEWS.length);
+    expect(BEDS.length).toBe(VIEWS.length * SEEDS.length);
     for (const b of BEDS) {
       expect(b.never.ridden, b.name).toBe(SCOUT_STEPS);
       for (const m of everyRide(b)) {
@@ -194,7 +194,7 @@ describe('the thumb under the first chest, on the real loop: lifted he halts on 
       // The roll had room under the chest: more askings under it than the roll and its nought.
       expect(b.never.under.length, b.name).toBeGreaterThan(TWO);
     }
-    console.log(`  the thumb under the first chest: ${BEDS.length} beds (${VIEWS.length} views, seed ${SEED}), ${BEDS.reduce((n, b) => n + everyRide(b).length, NONE)} rides; the chest opened on the world's ticks ${BEDS.map((b) => b.never.openAt).join(', ')}, the ride was back on the steps ${BEDS.map((b) => b.never.backStep).join(', ')}, after ${BEDS.map((b) => b.never.under.length).join(', ')} askings under ${BEDS.map((b) => `${b.never.kinds.join(' then ')} (the chest's ${b.never.stages.join(' and ')})`).join('; ')}`);
+    console.log(`  the thumb under the first chest: ${BEDS.length} beds (${VIEWS.length} views, the seeds ${SEEDS.join(' and ')}), ${BEDS.reduce((n, b) => n + everyRide(b).length, NONE)} rides; the chest opened on the world's ticks ${BEDS.map((b) => b.never.openAt).join(', ')}, the ride was back on the steps ${BEDS.map((b) => b.never.backStep).join(', ')}, after ${BEDS.map((b) => b.never.under.length).join(', ')} askings under ${BEDS.map((b) => `${b.never.kinds.join(' then ')} (the chest's ${b.never.stages.join(' and ')})`).join('; ')}`);
   });
 
   it('F1: no world tick runs while a reward is open: every asking under the chest, and under a hand that follows it, stands on the tick the chest opened on, and the ride is back on the tick after', () => {
