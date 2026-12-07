@@ -25,7 +25,7 @@ import { hazardLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../../../src/scenes/level/muster-band';
-import { lookFor, register, unregister } from '../../../src/world/index';
+import { ANY, lookFor, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (a named number of its own). */
@@ -220,10 +220,27 @@ describe('the Muster Line\'s band as a picture of the effects\' painter (kind bu
   /** The way out from the gap as the item says it. */
   const outOf = (o: DrawItem): [number, number] => [-Math.sin(o.angle) * o.value, Math.cos(o.angle) * o.value];
 
-  it('the names are the ones said to the painter, and no painter of the game answers them yet: the plain capsule stands', () => {
+  it('the names are the ones said to the painter', () => {
     expect([MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM]).toEqual(['burst', 'muster.band', 'live']);
     expect(lookFor(MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM)).toBeNull();
   });
+
+  // The effects' painter's finding of Dec 6, 2026, 5:04 PM MT: the effects name the death's painter for the
+  // kind `burst` in every look and every form, so the register answers 'muster.band' with the death's
+  // painter on every tree with the effects installed. That line is no band's painter.
+  it('RED FIRST: a painter named for EVERY look of the kind (the death\'s) is no painter of the band: the plain capsule stands; the band\'s own line beside it is', () => {
+    const every = (): undefined => undefined;
+    register(MUSTER_BAND_KIND, ANY, ANY, every);
+    try {
+      expect(lookFor(MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM)).toBe(every);
+      const m = made('live');
+      for (const h of m.sides) expect(itemsOf(m.model.list(m.state, 0), h).map((o) => [o.kind, o.mark]), `side ${h.id}`).toEqual([['hazard', h.mark!.kind], ['hazard', undefined]]);
+      paint();
+      for (const h of m.sides) expect(itemsOf(m.model.list(m.state, 0), h).map((o) => [o.kind, o.mark]), `side ${h.id}`).toEqual([['hazard', h.mark!.kind], [MUSTER_BAND_KIND, undefined]]);
+    } finally {
+      unregister(MUSTER_BAND_KIND, ANY, ANY);
+    }
+  }, TEST_MS);
 
   it('RED FIRST: with a painter each live side is its printed mark and ONE band of the painter\'s in place of the plain capsule: ends, radius, the march\'s way, the share of the march, the side', () => {
     paint();

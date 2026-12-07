@@ -24,7 +24,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
 import type { PictureSink } from '../../../src/scenes/level/table';
-import { register, unregister } from '../../../src/world/index';
+import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (a named number of its own). */
@@ -201,5 +201,18 @@ describe('the figures of a row are laid as bodies of their look, washed (Hazard.
     got = sinkOf(true);
     expect(layItem({ ...fig, pale: undefined }, got.sink)).toBe(true);
     expect(got.laid.map((l) => [l.what, l.alpha])).toEqual([['picture', 1], ['shape', 1]]);
+  }, TEST_MS);
+  // A line named for every look of the kind (a dev page's stand-in of all bodies) is no pack that holds the
+  // body (the lead's yes of Dec 6, 2026, 4:46 PM MT: "only where its lands pack holds the regular look").
+  it('RED FIRST: a painter named for EVERY look of the kind is no painter of the body: no figure; the body\'s own line beside it gives the figures', () => {
+    register('enemy', ANY, ANY, () => undefined);
+    try {
+      const bare = made('live', 1, undefined, false);
+      expect(figuresOf(bare.model.list(bare.state, 0))).toEqual([]);
+      const own = made('live');
+      expect(figuresOf(own.model.list(own.state, 0)).length).toBe(own.figures.length);
+    } finally {
+      unregister('enemy', ANY, ANY);
+    }
   }, TEST_MS);
 });
