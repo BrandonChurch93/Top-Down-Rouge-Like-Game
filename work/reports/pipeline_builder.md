@@ -2,6 +2,20 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 11:39 PM MT: THE HAND-IN OF THE MOVER, one sha: the second T55 trial head merged under the data views. Merge 12178a7f345269e279558040acd38318951c4ff0 (over 19be34ace92b85920e165c8a163ad70761e39997; the second parent trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52, the lead's word of 11:33 PM MT). The data set of this tree: 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7 (the mover's, block below; the merge itself moves no data).
+
+1. THE MERGE. Free disk said to the lead before the fetch (3,718 MB, 11:33 PM MT); the head fetched by its full sha; its tree read 8af647f6e850fb1dcddfdbb18c733967aac6b264, as the lead named it; the first head 9909ab68 is under it. The merge changes six paths on my branch and no other, MEASURED (`git diff --name-only` over the first parent): judged/README.md, judged/la1-10-all-seed-20261203-ipad.json, pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv, tests/sim/cards/outside-rides.list.ts, work/reports/sandbox_prober.md. No file of kit/addenda/ came with it, so no row is owed by the addenda habit. The merge commit carries the trailer. One thing said: the merge would not close with lazy fetching off (it asked for one object of the second head), so it was run again without that guard, nothing running beside it.
+
+2. AFTER THE MERGE, MEASURED on 12178a7f's own tree, alone, nothing beside it.
+- `npm run data`, 11:34 to 11:35 PM MT: exit 0, 0 settings differ from the plan, 0 between two places of the plan, the data set 136ea754, and no file of the tree changed by it.
+- The three lists made again (settings, data, words): exit 0 each, no file changed; the settings list 139 of 139 rows stand.
+- 11:36:10 to 11:37:36 PM MT: data:check 0; plan-values 0; tsc 0; build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 97 files, 463 passed, 0 failed, 0 skipped.
+- `node --test pipeline/tests/`: 288 of 288. `node pipeline/mutation-pictures.mjs --check`: exit 0.
+
+3. THE STORED RIDES ON THIS TREE, MEASURED 11:38:35 PM MT: `tests/capture/players-ride.test.ts` alone: 28 tests, 25 failed, 3 passed, the same list line for line as on the two trees of the block below. All 16 stored rides, the LA1.10 iPad ride recorded anew on the second head among them, name the data set 0d23a57c (the trial head's own, read from its MANIFEST.json) and are refused and NOT PLAYED here. My branch left 0d23a57c before this row (a79c99d3, then d4e5fbe5 with `HitFlash_rgb`), so the row adds no ride to those already to be made anew: it is all 16, with it or without it. I make none anew (the standing pick: their owners make them once on the trial of the round that takes the data).
+
+4. NOT MEASURED: the whole `npm test` (the lead's rule: no owner runs it before handing in); a ride played on the new data set.
+
 ## Dec 6, 2026, 11:32 PM MT: A MOVER: the reach of the toppled standard of the Warchief's stronger form, `warchief.standard_lie_reach_strong_L` = 3.14 L. Code 37bd48245ae00dd8e573f6c00c7d4acc8714580d (over 53a81743897a1bb5af8de30a16fb22ba12c9c3c8). `src/data/MANIFEST.json` MOVES: the data set d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889 to 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7.
 
 1. THE ORDER: the lead, Dec 6, 2026, 10:58 PM MT ("then dreadlie-1") and 11:08 PM MT ("Go on with dreadlie-1"), under his ruling to the giants' painter of 3:56 PM MT that the reach of the lying pole is one datum of the data and no number is typed in the rules or in the painter.
