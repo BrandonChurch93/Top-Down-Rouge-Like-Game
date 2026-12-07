@@ -15,6 +15,9 @@
 // The film: the cut at TRUE SIZE beside the same enlarged (`times`), at the game's own steps a second, the sweeps one
 // after the other; the pictures trimmed at their right and lower side to the least of them (a pixel at most).
 // after the other. Into out/work/rider/film/ (scratch: NO FILM IS COMMITTED); its facts into proof/wing-beat-film.json.
+// NO PLAYER'S RIDE: what this script makes hangs on wing-sweep-ride.mjs (tests/sim/cards/outside-rides.list.ts). After it,
+// `python3 assets-src/mount-destrier/hand-set.py` lays HAND-SET and the facts line (playersRide: false) into its record;
+// tests/world/rider/hand-set.test.ts is red until then.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';

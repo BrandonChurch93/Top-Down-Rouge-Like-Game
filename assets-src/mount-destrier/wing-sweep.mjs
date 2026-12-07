@@ -13,6 +13,9 @@
 // The packs: the game's own of public/assets/ with the shared pack packed anew from this tree's parts (the wing's
 // frames are in no pack of the game yet): see RECIPE.md, THE WING OPENING WITH THE SWEEP.
 // Into out/work/rider/sweep/stills/ (scratch, never committed) with stills.json.
+// NO PLAYER'S RIDE: what this script makes hangs on wing-sweep-ride.mjs (tests/sim/cards/outside-rides.list.ts). After it,
+// `python3 assets-src/mount-destrier/hand-set.py` lays HAND-SET and the facts line (playersRide: false) into its record;
+// tests/world/rider/hand-set.test.ts is red until then.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config } from '../../tools/lib.mjs';

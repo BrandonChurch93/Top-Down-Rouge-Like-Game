@@ -14,6 +14,9 @@
 //   node assets-src/mount-destrier/wing-between-film.mjs --tag film
 //   python3 assets-src/mount-destrier/wing-between.py films
 // Into out/work/rider/between/pictures-<tag>/ (scratch: NO FILM AND NO PICTURE OF IT IS COMMITTED).
+// NO PLAYER'S RIDE: what this script makes hangs on wing-sweep-ride.mjs (tests/sim/cards/outside-rides.list.ts). After it,
+// `python3 assets-src/mount-destrier/hand-set.py` lays HAND-SET and the facts line (playersRide: false) into its record;
+// tests/world/rider/hand-set.test.ts is red until then.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createServer } from 'vite';
