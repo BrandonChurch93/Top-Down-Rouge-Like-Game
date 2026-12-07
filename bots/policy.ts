@@ -78,7 +78,8 @@ export const OWN = {
   roundSolids: 1,
   /**
    * The share of a mark's cost a place keeps where the mark he has read will not be live yet when he is there
-   * (the switch Mind.laneClock; row RIDERS-P3-2). It weighs nothing while the switch is off.
+   * (the switch Mind.laneClock; row RIDERS-P3-2); and, turned over, how many times its cost a place costs where
+   * the mark will hurt when he is there (the switch Mind.laneDread). It weighs nothing while both are off.
    */
   earlyShare: 0.25,
   /** How far off a solid's edge the place lies that he rides round it over, beyond his own body, as a multiple of his body's radius. */
@@ -153,6 +154,8 @@ export interface Mind {
   holds: string | null;
   /** Whether a mark he has read is charged by when it is live (MindOptions.laneClock); false: by where it lies alone, the rider of every stored ride. */
   laneClock: boolean;
+  /** Whether a place he would be at while a read mark hurts is charged more than where it lies alone asks (MindOptions.laneDread); false: the rider of every stored ride. */
+  laneDread: boolean;
 }
 
 export interface MindOptions {
@@ -179,6 +182,14 @@ export interface MindOptions {
    * RIDERS-AT). It is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
    */
   laneClock?: boolean;
+  /**
+   * A named switch, off when absent: the OTHER reading of the clock (the lead's word of Dec 6, 2026, 9:47 PM MT:
+   * "the other reading (a mark about to hurt charged more, none less) is your next row ... red first"). On, a
+   * place he would be at while a read mark hurts is charged more than today (placeCost) and no place is
+   * charged less. It stands beside laneClock, which charges the other places less; each may be on alone. It is
+   * his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
+   */
+  laneDread?: boolean;
 }
 
 export function makeMind(options: MindOptions): Mind {
@@ -198,6 +209,7 @@ export function makeMind(options: MindOptions): Mind {
     strikeOf: strikes(options.data),
     holds: options.holds ?? null,
     laneClock: options.laneClock ?? false,
+    laneDread: options.laneDread ?? false,
   };
 }
 
@@ -686,7 +698,7 @@ export function bodyGap(from: Vec, to: Vec, b: Seen['bodies'][number], senses: S
  * The cost of riding from where he is to a place after the look ahead: the marks on the way there (so that of
  * two ways out of a mark the shorter one costs less), the bodies and the locked ring at the place itself.
  */
-function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean): number {
+function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean): number {
   let cost = 0;
   const margin = senses.hurtR + senses.bodyR;
   const p = state.rider.pos;
@@ -712,8 +724,16 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
       // was, not where he is", is the card's answer to the burst): no place costs more than it did, so the
       // switch makes him no shyer of any mark, only less shy of one that cannot hurt him yet. To undo: the
       // switch off.
+      // THE OTHER READING (the switch Mind.laneDread, off in every stored, judged and table ride; the lead's
+      // word of Dec 6, 2026, 9:47 PM MT): the place he would be at while the mark hurts costs more than it does
+      // with the switch off, and every other place what it does. PICK (the same line of the plan, which gives
+      // the rider no rule of steering): how much more is the first reading's share turned over (one over
+      // OWN.earlyShare), so that either switch sets a place in a mark that hurts and a place in one that does
+      // not yet hurt as far apart as the other does. To undo: the switch off.
       const at = state.clock.tick + t * way;
-      cost += laneClock && (at < clock.from - between || at > clock.to + between) ? whole * OWN.earlyShare : whole;
+      const safe = at < clock.from - between || at > clock.to + between;
+      if (safe) cost += laneClock ? whole * OWN.earlyShare : whole;
+      else cost += laneDread ? whole / OWN.earlyShare : whole;
     }
   }
   // A body is judged along the way too, where it will be at each moment if it holds its course: the nearest the
@@ -822,7 +842,7 @@ export function steerOf(state: State, mind: Mind): Vec {
       x = at.x;
       y = at.y;
     }
-    let cost = placeCost(x, y, seen, state, senses, mind.laneClock);
+    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread);
     for (const t of loose) if (dist(x, y, t.x, t.y) < t.at) cost -= OWN.gatherPull;
     for (const t of far) {
       const d = dist(x, y, t.x, t.y);
