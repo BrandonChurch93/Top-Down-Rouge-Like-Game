@@ -88,6 +88,21 @@ export function mutationOf(picture: string): string | null {
   return id !== stem && MUTATION_IDS.has(id) ? id : null;
 }
 
+/**
+ * The address of the single picture an element shows whole in its box, or null where it shows none. An item's
+ * picture is its one file; NOT BUILT: a `crop` of an item's picture (two places of the carried layouts) is
+ * counted in the pixels of the planning's own file, which the site does not hold, so such a place tells none. A
+ * stage of the mount's mutations is its stall's file where the layout shows it whole and its cue's where the
+ * layout cuts the cue out of it: the cue's file IS that cut, made as a file of its own, so it is shown whole.
+ */
+export function artAddress(el: { picture?: string; crop?: unknown }): string | null {
+  if (el.picture === undefined) return null;
+  const id = el.crop === undefined ? itemOf(el.picture) : null;
+  if (id !== null) return itemAddress(id);
+  const stage = mutationOf(el.picture);
+  return stage === null ? null : el.crop === undefined ? stallAddress(stage) : cueAddress(stage);
+}
+
 /** The picture a layout names for an item. */
 export const composedPicture = (id: string): string => `${COMPOSED_AT}${id}${KIND}`;
 

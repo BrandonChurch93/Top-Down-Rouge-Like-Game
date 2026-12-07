@@ -42,22 +42,24 @@ const STALLS = new Set(STAGES.map(stallAddress));
 const CUES = new Set(STAGES.map(cueAddress));
 
 /** A stage's picture as a layout lays it, with what is in sight of it: cut (a cue) or whole (the stall's). */
-interface Laid { el: LayoutElement; id: string; cut: boolean }
-function laidIn(elements: readonly LayoutElement[], out: Laid[] = []): Laid[] {
+interface Laid { el: LayoutElement; id: string; cut: boolean; paned: boolean }
+/** `paned`: under a pane that shows a part of what it holds (`clip`), so the picture may be out of its sight. */
+function laidIn(elements: readonly LayoutElement[], paned = false, out: Laid[] = []): Laid[] {
   for (const el of elements) {
     if (el.hidden === true) continue;
     const id = el.picture !== undefined && el.fit === WHOLE ? mutationOf(el.picture) : null;
-    if (id !== null) out.push({ el, id, cut: el.crop !== undefined });
-    laidIn(el.children ?? [], out);
+    if (id !== null) out.push({ el, id, cut: el.crop !== undefined, paned });
+    laidIn(el.children ?? [], paned || el.clip !== undefined, out);
   }
   return out;
 }
+const addressOf = ({ id, cut }: Laid): string => (cut ? cueAddress(id) : stallAddress(id));
 
 function composedOf(file: LayoutFile) {
   const family = file.shape as Family;
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
-  return { scale: ref.pxPerPt, items: compose(file, layoutWindow(win), { overScene: true, words, nameOf, deviceScale: win.deviceScale }).items };
+  return { items: compose(file, layoutWindow(win), { overScene: true, words, nameOf, deviceScale: win.deviceScale }).items };
 }
 /** The single pictures of a stage the painter is told of a file, in their order. */
 const toldOf = (items: readonly Item[]): { address: string; fit: string; item: Item }[] =>
@@ -94,15 +96,22 @@ describe('the pictures of the mount\'s mutation stages', () => {
 
   it('a stage laid whole is told by the stall\'s file and a cue cut out of it by the cue\'s, each whole in its box, in every carried file', () => {
     const counts: Record<string, number> = {};
+    let out = 0;
     expect(WITH.length).toBeGreaterThan(0);
     for (const { held, laid } of WITH) {
       const told = toldOf(composedOf(held.file).items);
       const who = `${held.screen}/${held.name}`;
-      expect(told.map((art) => art.address).sort(), who).toEqual(laid.map(({ id, cut }) => (cut ? cueAddress(id) : stallAddress(id))).sort());
+      // Every picture in the open is told; one under a pane is told where the pane has it in sight, and nothing else is.
+      const open = laid.filter((one) => !one.paned).map(addressOf).sort();
+      const left = told.map((art) => art.address);
+      for (const address of open) { const at = left.indexOf(address); expect(at, `${who} ${address}`).toBeGreaterThanOrEqual(0); left.splice(at, 1); }
+      const paned = laid.filter((one) => one.paned).map(addressOf);
+      for (const address of left) { const at = paned.indexOf(address); expect(at, `${who} ${address}`).toBeGreaterThanOrEqual(0); paned.splice(at, 1); }
       for (const art of told) expect(art.fit, who).toBe(WHOLE);
-      for (const { cut } of laid) { const k = `${held.screen} ${cut ? 'cue' : 'stall'}`; counts[k] = (counts[k] ?? 0) + 1; }
+      for (const art of told) { const k = `${held.screen} ${CUES.has(art.address) ? 'cue' : 'stall'}`; counts[k] = (counts[k] ?? 0) + 1; }
+      out += paned.length;
     }
-    console.log(`mutation-art: ${WITH.length} of ${HELD.length} carried files lay a stage's picture in sight: ${tally(counts)}`);
+    console.log(`mutation-art: ${WITH.length} of ${HELD.length} carried files lay a stage's picture; told the painter: ${tally(counts)}; out of a pane's sight ${out}`);
     expect(Object.keys(counts).some((k) => k.endsWith(' cue'))).toBe(true);
     expect(Object.keys(counts).some((k) => k.endsWith(' stall'))).toBe(true);
   });
@@ -121,10 +130,9 @@ describe('the pictures of the mount\'s mutation stages', () => {
     let seen = 0;
     let fullest = 0;
     for (const { held } of WITH) {
-      const { scale, items } = composedOf(held.file);
-      for (const { address, item } of toldOf(items)) {
-        if (item.kind === 'text') continue;
-        const box = { width: item.rect.width * scale, height: item.rect.height * scale };
+      for (const { address, item } of toldOf(composedOf(held.file).items)) {
+        // The painter's own box (src/ui/paint.ts `art`: `artSize(item.rect, texture)`), in the window's pixels.
+        const box = { width: item.rect.width, height: item.rect.height };
         // The same box holds every stage in its turn (the binder names the stage; the file shows its sample's).
         for (const file of CUES.has(address) ? CUES : STALLS) {
           const size = sizes.get(fileOf(file))!;
@@ -145,7 +153,7 @@ describe('the pictures of the mount\'s mutation stages', () => {
     for (const { held, laid } of WITH) {
       if (!laid.some(({ cut }) => cut)) continue;
       const file = structuredClone(held.file);
-      for (const { el } of laidIn(file.elements)) if (el.crop !== undefined) { el.hidden = true; hid++; }
+      for (const { el, cut } of laidIn(file.elements)) if (cut) { el.hidden = true; hid++; }
       expect(toldOf(composedOf(file).items).filter((art) => CUES.has(art.address)), `${held.screen}/${held.name}`).toEqual([]);
     }
     expect(hid).toBeGreaterThan(0);

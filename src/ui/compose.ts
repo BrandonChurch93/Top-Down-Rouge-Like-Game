@@ -7,7 +7,7 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
-import { itemAddress, itemOf } from './item-art';
+import { artAddress } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
 import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
@@ -1096,7 +1096,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     return { lines, starts, ends, size, weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
   };
   // A picture is drawn where its file is told below (an item's own file, whole): every other is the stand-in plate alone and no ink of a group.
-  const file = plateGroups(lined, linesIn, (el) => el.picture !== undefined && el.fit === FIT_WHOLE && el.crop === undefined && itemOf(el.picture) !== null);
+  const file = plateGroups(lined, linesIn, (el) => el.fit === FIT_WHOLE && artAddress(el) !== null);
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
@@ -1235,8 +1235,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
       } else if (el.picture !== undefined) {
         // NOT BUILT: a `crop` of an item's picture (two places of the committed layouts) is counted in the
         // pixels of the planning's own file, which the site does not hold: such a place stays the plate.
-        const id = el.fit === FIT_WHOLE && el.crop === undefined ? itemOf(el.picture) : null;
-        if (id !== null) art = { address: itemAddress(id), fit: FIT_WHOLE, darken: el.darken ?? 0 };
+        // A stage of the mount's mutations (src/ui/item-art.ts): whole, its stall's file; cut by a `crop`, the
+        // cue's file, which IS that cut made as a file of its own, so it is drawn whole and the crop is not applied.
+        const address = el.fit === FIT_WHOLE ? artAddress(el) : null;
+        if (address !== null) art = { address, fit: FIT_WHOLE, darken: el.darken ?? 0 };
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
           // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
