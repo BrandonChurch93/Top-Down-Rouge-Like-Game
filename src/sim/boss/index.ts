@@ -2476,18 +2476,25 @@ function solidsFor(state: State, boss: Enemy): readonly Solid[] {
   return all.filter((s) => !(s.class === 'barrier' && ((s as Barrier).passing?.includes(boss.id) ?? false)));
 }
 
+/**
+ * The solids a run of the Ogre is asked by (runMeets) and set out of at its end (endOnRim): those that stop
+ * its body, less the low things of the land's signature.
+ * A low thing of the land's signature clips no mark (breaker.ts, BreakerSeams.low).
+ * PICK (LA8-dawnreach-terrace.md l.56 "It is solid to bodies ... It is low: it does not clip marks" names
+ * no Titan that runs its lane over its own drum): the run goes the lane's whole length, over the drum,
+ * which lies on. To undo: the filter.
+ */
+function runSolids(state: State, fight: BossFight, boss: Enemy): readonly Solid[] {
+  const low = signOf(state)?.seams.low?.(fight) ?? [];
+  return low.length === 0 ? solidsFor(state, boss) : solidsFor(state, boss).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
+}
+
 /** The first solid a run along the locked aim meets, by the Ogre's body (runLane); null where it meets none in the Charge's length. */
 function runMeets(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): SolidHit | null {
   const own = bossOwn(fight);
   const c = kitFor(state, ctx).breaker.charge;
   const far = { x: boss.pos.x + cos(own.aim) * c.lengthL, y: boss.pos.y + sin(own.aim) * c.lengthL };
-  // A low thing of the land's signature clips no mark (breaker.ts, BreakerSeams.low).
-  // PICK (LA8-dawnreach-terrace.md l.56 "It is solid to bodies ... It is low: it does not clip marks" names
-  // no Titan that runs its lane over its own drum): the run goes the lane's whole length, over the drum,
-  // which lies on. To undo: the filter.
-  const low = signOf(state)?.seams.low?.(fight) ?? [];
-  const solids = low.length === 0 ? solidsFor(state, boss) : solidsFor(state, boss).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
-  return firstHit(solids, boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
+  return firstHit(runSolids(state, fight, boss), boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
 }
 
 /**
@@ -2500,9 +2507,13 @@ function runMeets(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): SolidH
  * The slide's own setting-out (the contract's moveRound with no step, as every walk of the body ends) puts
  * it on the rim, over the solids the lunge was asked by; a body clear of them stands where it stood, bit
  * for bit.
- * NOT DONE, the Breaker's Charge, which a solid stops the same way (runLane): its rim moves two of the nine
- * stored rides (MEASURED, Dec 4, 2026), and no place was measured where the Ogre told nothing for it (its
- * Smash and its Stomp need no run); it waits for the lead's word (run-stop.test.ts, the todo).
+ * THE BREAKER'S CHARGE, which a solid stops the same way (runLane), ends on the rim too (the mapper's row
+ * O1827, Dec 7, 2026), over the solids its run was asked by (runSolids: a low thing of the land's signature,
+ * which the run goes over, sets it out of nothing). MEASURED before it (run-stop.test.ts): the Ogre stood in
+ * the prop by the arithmetic's width in 48 of 48 ways, and with the knight against its other side its next
+ * Charge, away from the prop, was rested for in 27 of the 48: while he stood there it charged no more.
+ * A MOVER OF STORED RIDES: a ride in which a solid stops the Ogre's Charge ends that run a rounding nearer
+ * (built once on Dec 4, 2026, it moved two of the nine stored rides then, and was taken out for that).
  */
 function endOnRim(solids: readonly Solid[], boss: Enemy): void {
   const at = moveRound(solids, boss.pos.x, boss.pos.y, boss.radius, 0, 0);
@@ -3348,6 +3359,8 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
         boss.pos.y += sin(own.aim) * stride;
         // How far the front has gone from the lane's start, this tick's stride with it.
         if (hazard) hazard.shape = leadingEdge(boss, own.aim, kit, stride * (tick - own.from + 1));
+        // The run's last tick: on the rim of the solid that stopped it (endOnRim).
+        if (tick + 1 >= own.until) endOnRim(runSolids(state, fight, boss), boss);
       } else if (isLunge(own.attack)) {
         // A lunge: the body travels its lane in the strike's ticks and stands at its end; what hurts is the
         // leading body on the ground it swept in this tick.

@@ -55,13 +55,13 @@ function houndFight(): { level: LevelId; fight: number } {
   throw new Error('land 1 has no giant of the Pack Flanker');
 }
 
-/** The first fight of land 1 that is the plain Breaker's. */
-function ogreFight(): { level: LevelId; fight: number } {
+/** The first fight of land 1 that is the Breaker's, the plain body or the stronger. */
+function ogreFight(strong = false): { level: LevelId; fight: number } {
   for (const lv of levels.find((l) => l.number === 1)!.levels) {
-    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && x.strongerForm !== true && x.giantOf === undefined);
+    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && (x.strongerForm === true) === strong && x.giantOf === undefined);
     if (fight >= 0) return { level: `LA1.${lv.level}` as LevelId, fight };
   }
-  throw new Error('land 1 has no plain Breaker');
+  throw new Error(`land 1 has no ${strong ? 'stronger' : 'plain'} Breaker`);
 }
 
 function place(f: BossFixture, pos: Vec): void {
@@ -184,9 +184,76 @@ describe('a run that a solid stops ends on the solid\'s rim', () => {
       expect(own(f).step, what).toBe(0);
       expect(own(f).phase, `${what}: the next Charge is told`).toBe('tell');
       expect(own(f).attack, what).toBe('charge');
-      // Its whole lane: the Charge's length, or to the ring's wall from its front where that is nearer.
-      expect(own(f).lane, `${what}: with its whole lane`).toBeCloseTo(Math.min(long, ring.r + Math.hypot(b.pos.x - ring.x, b.pos.y - ring.y) - b.radius));
+      // Its whole lane: the Charge's length, or to the ring's wall from its front where that is nearer (the
+      // front is the body's hurt radius from its middle: index.ts, front; the run crosses the ring's middle).
+      expect(own(f).lane, `${what}: with its whole lane`).toBeCloseTo(Math.min(long, ring.r + Math.hypot(b.pos.x - ring.x, b.pos.y - ring.y) - b.hurtRadius));
     }
     expect(stopped).toBe(WAYS);
+  });
+
+  it('the first run of a Twin Charge stopped by a prop: it leans on the prop, in it by nothing', () => {
+    const where = ogreFight(true);
+    const probe = bossFixture({ level: where.level });
+    const front = probe.data.number('boss_leading_edge_L');
+    const long = probe.data.number('breaker.charge.length_L');
+    const body = probe.data.number('rider_body_radius_L');
+    const r = probe.data.number('prop_medium_radius_L');
+    for (let k = 0; k < WAYS; k++) {
+      const f = bossFixture({ level: where.level });
+      const b = enter(f, where.fight);
+      const ring = f.state.boss!.ring!;
+      const way = (k * 2 * Math.PI) / WAYS + k / WAYS;
+      // The last tick of the rest before the Twin Charge, the loop's last place on the stronger body.
+      until(f, () => {
+        rideTo(f, b.pos);
+        return own(f).phase === 'rest' && own(f).attack === 'quake' && own(f).until - f.state.clock.tick <= 1;
+      }, 'the last tick of the rest before the Twin Charge');
+      const most = Math.min(long, ring.r - b.radius - 2 * r - 2 * body);
+      const room = front + ((most - front) * (k + 1)) / (WAYS + 2);
+      place(f, ring);
+      const prop = at(ring, way, room + b.radius + r);
+      f.state.field.solids = [{ id: 1, class: 'medium', shape: solidCircle(prop.x, prop.y, r) }];
+      rideTo(f, at(ring, way, room + b.radius + 2 * r + body + NEAR));
+      tick(f);
+      const what = `way ${k}`;
+      expect(own(f).phase, what).toBe('tell');
+      expect(own(f).attack, what).toBe('twin');
+      expect(own(f).run, what).toBe(0);
+      expect(own(f).lane, `${what}: the prop cuts the lane`).toBeCloseTo(room);
+      untilPhase(f, 'wallStun', 'twin');
+      const gap = solidGap(f.state.field.solids[0]!.shape, b.pos.x, b.pos.y, b.radius);
+      expect(gap, `${what}: in the prop by nothing`).toBeGreaterThanOrEqual(-HAIR_L);
+      expect(gap, `${what}: on the prop`).toBeLessThanOrEqual(HAIR_L);
+    }
+  });
+
+  it('a Charge that no solid stops ends where its lane ends: a prop its body passes clear of moves its end by nothing, to the bit', () => {
+    const where = ogreFight();
+    const end = (withProp: boolean): Vec => {
+      const f = bossFixture({ level: where.level });
+      const b = enter(f, where.fight);
+      const ring = f.state.boss!.ring!;
+      until(f, () => {
+        rideTo(f, b.pos);
+        return own(f).phase === 'entry' && own(f).until - f.state.clock.tick <= 1;
+      }, 'the last tick of the entry');
+      place(f, ring);
+      // A Medium prop beside the lane, its edge a hair clear of the body's way all along the run.
+      const r = f.data.number('prop_medium_radius_L');
+      const beside = { x: ring.x + ring.r / 2, y: ring.y + b.radius + r + NEAR };
+      f.state.field.solids = withProp ? [{ id: 1, class: 'medium', shape: solidCircle(beside.x, beside.y, r) }] : [];
+      rideTo(f, { x: ring.x + ring.r / 2, y: ring.y });
+      tick(f);
+      expect(own(f).phase).toBe('tell');
+      expect(own(f).attack).toBe('charge');
+      untilPhase(f, 'strike', 'charge');
+      until(f, () => own(f).phase !== 'strike', 'the run\'s end');
+      if (withProp) expect(solidGap(f.state.field.solids[0]!.shape, b.pos.x, b.pos.y, b.radius)).toBeGreaterThan(0);
+      return { x: b.pos.x, y: b.pos.y };
+    };
+    const open = end(false);
+    const passed = end(true);
+    expect(passed.x).toBe(open.x);
+    expect(passed.y).toBe(open.y);
   });
 });
