@@ -1,3 +1,54 @@
+## Dec 6, 2026, 8:44 PM MT: THE PIECE FOR T55 OVER THE LANDED MAIN OF T54 (6315bbcc): merged, measured on its own tree
+
+Branch `agent/rider-field-o447`. THE MEASURED HEAD IS d9b959136f934e16caa4f65fc7f57920c29eeba9, the merge of main
+6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (round T54 landed; the lead's mail of 8:19 PM) into be4e46cc (taken for
+T55 in the place of 701a9955). This report is the one commit over it, no code and no test in it. MANIFEST not
+moved by me (the merge takes main's). Never rebased, never forced. Free disk 3,510 MB (MEASURED, `df -BM`,
+8:44 PM); under 4 GB, said to the lead at 8:19 PM before the fetch.
+
+WHAT THE PIECE HOLDS OVER MAIN 6315bbcc (MEASURED: `git diff --no-renames --stat 6315bbcc d9b95913`, 7 files,
+706 lines in, 24 out; nothing outside src/sim/rider, tests/sim/rider and this report)
+- slowShare: a slow patch the walls cut at his pivot does not slow him (0c52e001 red, a037789d cure;
+  src/sim/rider/words.ts, way-out.ts; tests/sim/rider/slow-clip.test.ts).
+- The way out's own list typed by HazardShape (1c271a73 red, 3f299f18 cure; src/sim/rider/way-out.ts `Laid`;
+  tests/sim/rider/holed-list.test.ts): the lead's row of 5:29 PM, O1300's named limit.
+- O931: prev under a closed gate is ruled as built (5a5e58a3; tests/sim/rider/prev-at-rest.test.ts alone).
+- O447 (c) is in main already (inside 33f9e0c9, landed with T54).
+
+THE MERGE (8:19 to 8:21 PM)
+- The fetch by full sha: exit 0. The merge needed 356 blobs of main inside my sparse paths; fetched by their
+  own shas, as a list (no branch name, no lazy fetch): exit 0; free disk 3,564 MB before, 3,543 MB after.
+- `git merge --no-commit --no-ff 6315bbcc...`: "Automatic merge went well"; no file changed on both sides
+  (MEASURED: the two name lists against the merge base 33f9e0c9, `comm -12`, empty). Committed with the trailer.
+- THE TRAILER CHECK (the lead's word of 8:19 PM), MEASURED before the push: `git log origin/main..HEAD
+  --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"`: 9 lines, no empty middle field,
+  the merge included.
+
+MEASURED, THE GATES ON d9b95913 (no other run beside it, niced; /tmp/o-box/rt7.log; 8:21:15 to 8:44:15 PM)
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field`: 94 files passed of 94; 2,022 tests: 2,021 passed, 1
+  expected fail (tests/sim/rider/way-out-door.test.ts), 0 failed, 0 skipped; 673.77 s; exit 0.
+- `npm run build`: exit 0.
+- `npx vitest run tests/scenes/level/mark-fronts.test.ts`: 1 file passed, 5 of 5. The two sweep.beam reds
+  of my whole run on 3f299f18 (l.137 and l.189; the guard of src/sim/contract/marks.ts l.253) are green on
+  this tree: main carries the cure. Said to the scene builder and the contract builder at 8:34 PM.
+- `node tools/replay.mjs replays/*.json judged/*.json`: 16 of 16 replays equal at every checkpoint and at the
+  end; exit 0. The three judged rides of the upright phone that the lever moved (12 of 15 on 3f299f18) are
+  equal again: the capture builder's new records are in main.
+NOT RUN on this head: the whole `npm test` (the last whole run of mine is on 3f299f18, before this main; the
+round's whole test is the lead's), the bots, the play proof, the built page checks.
+UNKNOWN: whether any test outside my two folders and mark-fronts is moved by my seven files on this main; the
+whole run on 3f299f18 found none but the lever's three rides and the two files rerun green alone.
+
+RULED BY THE LEAD, 8:19 PM (STATED): QUESTION 1 (the cost of a made door's "none"): yes, keep (c). O1513:
+closed as the plan writes it (ENEMIES-behaviours.md l.564). O1701: built and in main; said to the mapper at
+8:22 PM. O838's first half: named to the mapper as waiting for an owner.
+NOT DONE, mine to leave or take: `past` in tests/sim/rider/holed.test.ts (l.54) stays until the contract's flip
+of `Hazard.shape` to HazardShape is main (MEASURED on this tree: src/sim/contract/types.ts still says
+`shape: AnyShape`).
+PICKS: none new in this piece over the ones the lead holds (way-out.ts, the probe reads the cut as his step
+does: stands by the lead's word of 5:42 PM).
+
 ## Dec 6, 2026, 8:05 PM MT: O931 RETIRED ON MY PICK (prev under a closed gate is ruled as built); the rows of mine in work/OWED.md, where each stands
 
 Branch `agent/rider-field-o447`. THE MEASURED HEAD IS 5a5e58a3a53c91bfb1fd4bcfe145b334549257e0 (one commit over
