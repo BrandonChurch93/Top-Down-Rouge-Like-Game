@@ -1,0 +1,27 @@
+{
+ "note": "PICKS of the film `the gallop of Holy stage 3, AS IT WAS beside THE ARC SHORTER` (gallop-arc-film.mjs, gallop-arc-film.py; the lead's ruling of Dec 7, 2026, 10:43 AM MT: `a film by the games page of the gallop as built beside (2), upright phone and computer at true size, true speed then a quarter, on the palest and the darkest floor`): a film's picks, no number of the game, NOTHING READ BY THE GAME. The films are scratch and are never committed. `windows`: the windows of the films, a film a window (the upright phone and the computer's wide screen). `boxL`: the cut round him, in L from his place on the ground (the box of the film of 8:50 AM MT, holy-sweep-film.json). `floors`: which of the two pieces of floor found by measure (assets-src/rider/moment-proof.py floor-pick: 0 the palest, 1 the darkest). `leadTicks`, `tailTicks`: the ticks before and after each beat with the wing at rest. `sweeps`: how many beats one after the other. `slowTimes`: how many times slower the second pass is. `wasFrom`, `wasKey`: where the near wing's beat at the gallop AS IT WAS is read by name (the offer ruled into the rig at 8:50 AM MT, the rig of b528fba9 and of a9fe44fa); it is typed nowhere here. `leastPx`: the sheet's own, by how many pixels two stills set side by side must differ at least. `paper`, `crf`, `most`: the film's ground, its quality and its most bytes.",
+ "windows": [
+  "phoneUpright",
+  "wide"
+ ],
+ "boxL": [
+  -1.6,
+  -1.75,
+  1.1,
+  0.75
+ ],
+ "floors": [
+  0,
+  1
+ ],
+ "leadTicks": 24,
+ "tailTicks": 24,
+ "sweeps": 2,
+ "slowTimes": 4,
+ "wasFrom": "holy-sweep-film.json",
+ "wasKey": "offer",
+ "leastPx": 200,
+ "paper": "18161C",
+ "crf": 20,
+ "most": 10000000
+}

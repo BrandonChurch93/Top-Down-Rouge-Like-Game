@@ -281,7 +281,7 @@ for i in M['sweepFloors']:
         rows.append((f'{FLOORS[i].upper()} of land 1, the {how}: THE WING OPENS', [cell(t) for t in ticks if t <= opened]))
         rows.append((f'the {how}: IT CLOSES (between, from tick {opened} to tick {closing - 1}, it holds whole: the two cells are one picture)', [cell(t) for t in ticks if t >= closing - 1]))
 made.append(sheet(f'HOLY STAGE {STAGE} DRAWN BY THE GAME: THE SWEEP\'S BEAT STEP BY STEP, {r["window"]}, {r["width"]}x{r["height"]}',
-                  f'A WORKING PICK, not approved (the offer of the film, ruled Dec 7, 2026, 8:50 AM MT): ONE picture a wing, moved and turned about its root by the rig through the beat, the near wing down and out, no new picture. His item is made to say a sweep that many ticks ago by the proof page '
+                  f'A WORKING PICK, not approved (the offer of the film, ruled Dec 7, 2026, 8:50 AM MT; since then the far wing still at the halt, 9:58 AM MT, and the arc shorter at the gallop, 10:43 AM MT): ONE picture a wing, moved and turned about its root by the rig through the beat, the near wing down and out, no new picture. His item is made to say a sweep that many ticks ago by the proof page '
                   f'(the item\'s own sweepAt); the cue is {num(r["cueTicks"])} ticks long. ONE tick of the ride in every cell, so the horse\'s key holds and the wing alone moves: in the game the horse '
                   f'gallops on under it. The light of the sweep (the effects\' painter\'s) is not on this sheet. {TRUE}',
                   rows, [STATUS], f'{HEAD}, the sweep\'s beat step by step, {r["window"]}'))

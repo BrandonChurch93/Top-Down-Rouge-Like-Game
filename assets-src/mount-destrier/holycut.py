@@ -31,6 +31,8 @@ speed lost adds to that on a key of the gallop. Its picks are holy-three-rig-mar
 a gait: how far it is moved and turned about its root); the ring is not moved. THE FAR WING is moved by no beat, at
 the gallop as the offer had it and at the halt by the lead's ruling of Dec 7, 2026, 9:58 AM MT (`the far wing is not
 moved by the beat at the halt, as at the gallop, tone as built`): on the standing keys and on the rearing keys alike.
+THE NEAR WING AT THE GALLOP has the arc shorter, by the lead's ruling of Dec 7, 2026, 10:43 AM MT (`YOUR PICK (2) YES,
+the arc shorter, as the working trade`): turned half as far as the offer turned it, on every key of the gallop.
 """
 import json, math, os
 
