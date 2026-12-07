@@ -716,8 +716,8 @@ function groupMoved(frame: LayoutElement, kids: readonly LayoutElement[], wideOf
 
 /** The plates on which the pictures before the words and the words are one group, as "screen part" (src/ui/tail-plates.json `groups`; held by tests/ui/plate-groups.test.ts). */
 const GROUP_PLATES = new Set(Object.entries((tailPlates as unknown as { groups: Record<string, string[]> }).groups).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
-/** What `plateGroups` is told of a word: the lines it is drawn on, where the ink of each ends right of the word's left, its size, its weight and how high a line of it stands, in the file's units. */
-export interface GroupLines { lines: readonly string[]; ends: readonly number[]; size: number; weight: number; line: number }
+/** What `plateGroups` is told of a word: the lines it is drawn on, where the ink of each begins and ends right of the word's left, its size, its weight and how high a line of it stands, in the file's units. */
+export interface GroupLines { lines: readonly string[]; starts: readonly number[]; ends: readonly number[]; size: number; weight: number; line: number }
 
 /**
  * THE PICTURES BEFORE A PLATE'S WORDS AND THE WORDS ARE ONE GROUP IN THE MIDDLE OF THE PLATE (the lead's order of
@@ -734,6 +734,12 @@ export interface GroupLines { lines: readonly string[]; ends: readonly number[];
  * from the first picture's left to the last ink of the word's widest line (`linesOf`: the breaker's lines, each
  * line's ink end). The word's box keeps its right end where the breaker tells the same lines of the narrower box,
  * else its width: THE LINES ARE THE FILE'S, none is broken anew.
+ * A PICTURE THE WINDOW DOES NOT DRAW IS NO INK (`drawnOf`: whether the composer tells the picture's file; PICK, the
+ * rule of the round, nothing rides that makes a thing worse than main): the mount's pictures are owed, and the
+ * place of an owed picture is the composer's stand-in, a dark plate at half strength that shows nothing on the
+ * plate's dark face; counted, it set the words 32 to 126 px right of the middle of a plate that shows words
+ * alone. Such a picture stays where the file lays it, and the group's ink begins at the first picture that is
+ * drawn, else at the first ink of the words; the day a picture is drawn it is the group's first ink.
  * UP AND DOWN, a word on more lines than one that names no place in its box stands by its ink: the middle between
  * its first line's capitals' top and its last line's baseline at the middle of the plate's lit flat face (`flat`).
  * PICK (that order, "the middle of the face they have"; the rule of a word alone on a plate is by the capitals'
@@ -743,15 +749,15 @@ export interface GroupLines { lines: readonly string[]; ends: readonly number[];
  * figure), with more words than one, a word not set left (the pictures over the words), a picture that does not
  * end before the word, lines not known.
  */
-export function plateGroups<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, linesOf: (word: LayoutElement) => GroupLines | null): F {
+export function plateGroups<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, linesOf: (word: LayoutElement) => GroupLines | null, drawnOf: (picture: LayoutElement) => boolean): F {
   if (![...GROUP_PLATES].some((key) => key.startsWith(`${file.screen_id} `))) return file;
-  const laid = plateGroupsIn(file.screen_id, file.elements, linesOf);
+  const laid = plateGroupsIn(file.screen_id, file.elements, linesOf, drawnOf);
   return laid === null ? file : { ...file, elements: laid };
 }
-function plateGroupsIn(screen: string, elements: readonly LayoutElement[], linesOf: (word: LayoutElement) => GroupLines | null): LayoutElement[] | null {
+function plateGroupsIn(screen: string, elements: readonly LayoutElement[], linesOf: (word: LayoutElement) => GroupLines | null, drawnOf: (picture: LayoutElement) => boolean): LayoutElement[] | null {
   let laid: LayoutElement[] | null = null;
   elements.forEach((el, at) => {
-    const under = el.children === undefined ? null : plateGroupsIn(screen, el.children, linesOf);
+    const under = el.children === undefined ? null : plateGroupsIn(screen, el.children, linesOf, drawnOf);
     if (under === null) return;
     laid ??= elements.slice();
     laid[at] = { ...el, children: under };
@@ -769,12 +775,13 @@ function plateGroupsIn(screen: string, elements: readonly LayoutElement[], lines
     if (word.kid.part !== undefined || word.kid.align !== 'left' || word.kid.size === undefined || word.kid.icon !== undefined) return;
     if (pictures.some((k) => k.kid.picture === undefined || k.kid.part !== undefined || k.box[0] + k.box[2] > word.box[0])) return;
     const told = linesOf(word.kid);
-    if (told === null || told.ends.length === 0) return;
+    if (told === null || told.ends.length === 0 || told.starts.length === 0) return;
     // A plate in slices is drawn on its whole box, its picture's rows and its ends by the box's height.
     const times = own[3] / row.size[1];
     const [rimL, rimR] = row.flat_ends ?? [0, 0];
     const [flatTop, flatFoot] = row.flat ?? [0, 0];
-    const from = Math.min(...pictures.map((k) => k.box[0]));
+    const seen = pictures.filter((k) => drawnOf(k.kid));
+    const from = Math.min(word.box[0] + Math.min(...told.starts), ...seen.map((k) => k.box[0]));
     const to = word.box[0] + Math.max(...told.ends);
     const dx = (own[0] + rimL * times + own[0] + own[2] - rimR * times) / HALF - (from + to) / HALF;
     // Up and down: the lines' block stands in the middle of the word's box; its ink's middle stands over the block's by half the capitals' height less what the baseline stands under the line's middle.
@@ -784,7 +791,7 @@ function plateGroupsIn(screen: string, elements: readonly LayoutElement[], lines
       : (own[1] + flatTop * times + own[1] + own[3] - flatFoot * times) / HALF + told.line / HALF + caps / HALF - under - midY(word.box);
     if (dx === 0 && dy === 0) return;
     laid ??= elements.slice();
-    for (const k of pictures) laid[k.index] = { ...k.kid, box: [k.box[0] + dx, k.box[1], k.box[2], k.box[3]] };
+    for (const k of seen) laid[k.index] = { ...k.kid, box: [k.box[0] + dx, k.box[1], k.box[2], k.box[3]] };
     const whole: LayoutElement = { ...word.kid, box: [word.box[0] + dx, word.box[1] + dy, word.box[2], word.box[3]] };
     const kept: LayoutElement = { ...whole, box: [word.box[0] + dx, word.box[1] + dy, word.box[2] - dx, word.box[3]] };
     const again = dx > 0 && word.box[2] - dx > 0 ? linesOf(kept) : null;

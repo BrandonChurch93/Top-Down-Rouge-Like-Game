@@ -28,7 +28,7 @@ import { COMMITTED, lay } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { linesTold } from '../../src/ui/line-break';
 import edges from '../../src/ui/part-edges.json';
-import { baseUnder, capsOf, tailOf, TAIL_CLEAR_PX, wordInk } from '../../src/ui/strip-words';
+import { baseUnder, capsOf, plateGroups, tailOf, TAIL_CLEAR_PX, wordInk, type GroupLines } from '../../src/ui/strip-words';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { composed, lineBoxes, linesOf, ready, type Word } from './warning-walk';
 
@@ -61,9 +61,28 @@ function faceOf(plate: Thing): { left: number; right: number; top: number; foot:
   return { left: on.x + edge.flat_ends[0] * sx, right: on.x + on.width - edge.flat_ends[1] * sx, top: on.y + edge.flat[0] * sy, foot: on.y + on.height - edge.flat[1] * sy };
 }
 
+/** A file's plates of the parts named that hold exactly one word, with what else stands on them, in the file's order. */
+function laidOn(file: Pick<LayoutFile, 'elements'>, parts: readonly string[]): { el: LayoutElement; word: LayoutElement; pieces: LayoutElement[] }[] {
+  const laid: { el: LayoutElement; word: LayoutElement; pieces: LayoutElement[] }[] = [];
+  const walk = (els: LayoutElement[]): void => {
+    els.forEach((el, at) => {
+      if (el.part !== undefined && parts.includes(el.part) && el.box !== undefined && el.hidden !== true) {
+        const on = els.filter((other, k) => k > at && other.box !== undefined && other.hidden !== true && boxIn(el.box as Box, other.box as Box));
+        const words = on.filter(isWordEl);
+        if (words.length === 1) laid.push({ el, word: words[0]!, pieces: on.filter((other) => other !== words[0]) });
+      }
+      walk(el.children ?? []);
+    });
+  };
+  walk(file.elements);
+  return laid;
+}
+
 /** A plate of the table as a file lays it and as the composer draws it: the pictures and the words that stand on it. */
 interface Plate {
   file: string; part: string;
+  /** The carried file, and which of its plates of the table this is (of `laidOn`). */
+  source: LayoutFile; nth: number;
   /** The carried boxes: the plate's, its pictures', its word's, and how the word is set. */
   laid: { plate: Box; pieces: Box[]; word: Box; align: string | undefined };
   /** The composed: the plate, the pictures, the word, its lines as drawn and each line's box. */
@@ -90,19 +109,7 @@ beforeAll(async () => {
       const file = JSON.parse(readFileSync(new URL(name, dir), 'utf8')) as LayoutFile;
       const parts = GROUPS[file.screen_id];
       if (parts === undefined) continue;
-      // The file's plates of the table that hold exactly one word, with what else stands on them, in the file's order.
-      const laid: { el: LayoutElement; word: LayoutElement; pieces: LayoutElement[] }[] = [];
-      const walk = (els: LayoutElement[]): void => {
-        els.forEach((el, at) => {
-          if (el.part !== undefined && parts.includes(el.part) && el.box !== undefined && el.hidden !== true) {
-            const on = els.filter((other, k) => k > at && other.box !== undefined && other.hidden !== true && boxIn(el.box as Box, other.box as Box));
-            const words = on.filter(isWordEl);
-            if (words.length === 1) laid.push({ el, word: words[0]!, pieces: on.filter((other) => other !== words[0]) });
-          }
-          walk(el.children ?? []);
-        });
-      };
-      walk(file.elements);
+      const laid = laidOn(file, parts);
       const items = composed(file);
       // The same plates as drawn: a plate of the table with exactly one word wholly on it, in the order drawn.
       const drawn = items.flatMap((plate, at) => {
@@ -122,7 +129,7 @@ beforeAll(async () => {
         const lines = linesOf(d.word, l.word, file);
         const group = l.word.align === 'left' && l.pieces.every((piece) => piece.box![0]! + piece.box![2]! <= l.word.box![0]! + HAIR);
         plates.push({
-          file: `${screen}/${name}`, part: l.el.part!, laid: { plate: l.el.box as Box, pieces: l.pieces.map((piece) => piece.box as Box), word: l.word.box as Box, align: l.word.align },
+          file: `${screen}/${name}`, part: l.el.part!, source: file, nth: laid.indexOf(l), laid: { plate: l.el.box as Box, pieces: l.pieces.map((piece) => piece.box as Box), word: l.word.box as Box, align: l.word.align },
           plate: d.plate, pieces: d.pieces, seen: d.pieces.map((piece) => piece.art !== undefined), word: d.word, lines, boxes: lineBoxes(d.word, l.word, lines), group, fileLines: linesTold(l.word, file, d.word.text),
         });
         const key = `${file.screen_id} ${l.el.part!}`;
@@ -228,6 +235,36 @@ describe('the pictures before a plate\'s words and the words are one group in th
       return wrong;
     });
     expect(moved).toEqual([]);
+  }, GROUPS_MS);
+
+  it('THE DAY A PICTURE IS DRAWN it is the group\'s first ink: the rule, told that every picture is drawn, moves the pictures and the word as one, the room between them and the pictures\' rows the file\'s, and their ink has its middle at the middle between the plate\'s inner rims', () => {
+    const groups = plates.filter((p) => p.group);
+    const wrong = groups.flatMap((p) => {
+      const px = p.plate.rect.width / p.laid.plate[2];
+      const sides = p.lines.map((line) => wordInk(line, p.word.sizePx, p.word.weight));
+      const told: GroupLines = {
+        lines: p.lines, starts: sides.map((side) => (side?.left ?? 0) / px), ends: p.lines.map((_, i) => (p.boxes[i]!.width - (sides[i]?.right ?? 0)) / px),
+        size: p.word.sizePx / px, weight: p.word.weight, line: p.boxes[0]!.height / px,
+      };
+      const key = laidOn(p.source, GROUPS[p.source.screen_id]!)[p.nth]!.word.text_key;
+      const after = laidOn(plateGroups(p.source, (el) => (el.text_key === key ? told : null), () => true), GROUPS[p.source.screen_id]!)[p.nth];
+      if (after === undefined) return [`${p.file}: the plate is not found after the rule`];
+      const [plate, word, pieces] = [after.el.box as Box, after.word.box as Box, after.pieces.map((piece) => piece.box as Box)];
+      const edge = EDGES[p.part]!;
+      const times = plate[3] / edge.size[1];
+      const middle = (plate[0] + edge.flat_ends![0] * times + plate[0] + plate[2] - edge.flat_ends![1] * times) / HALF;
+      const by = (Math.min(...pieces.map((b) => b[0])) + word[0] + Math.max(...told.ends)) / HALF - middle;
+      const dx = word[0] - p.laid.word[0];
+      const bad: string[] = [];
+      if (Math.abs(by) * px > HAIR) bad.push(`${p.file}: the group's middle ${(by * px).toFixed(2)} px right of the plate's`);
+      if (Math.abs(dx) * px <= MARK_PX) bad.push(`${p.file}: the group is not moved (${(dx * px).toFixed(2)} px)`);
+      pieces.forEach((b, i) => {
+        if (Math.abs(b[0] - p.laid.pieces[i]![0] - dx) * px > HAIR || b[1] !== p.laid.pieces[i]![1]) bad.push(`${p.file}: picture ${i + 1} moved ${(b[0] - p.laid.pieces[i]![0]).toFixed(2)} for the word's ${dx.toFixed(2)}, down ${(b[1] - p.laid.pieces[i]![1]).toFixed(2)}`);
+      });
+      return bad;
+    });
+    expect(groups.length).toBeGreaterThan(0);
+    expect(wrong).toEqual([]);
   }, GROUPS_MS);
 
   it('THE LINES ARE THE FILE\'S: a group\'s word is drawn on the lines the breaker tells of it in the box the file gives it, none broken anew by the move', () => {

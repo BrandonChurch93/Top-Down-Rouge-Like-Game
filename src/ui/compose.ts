@@ -1070,10 +1070,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     if (said === null || el.size === undefined || measure === null) return null;
     const [size, weight] = [sizeAt(el, lined), textPaint(el.style).weight];
     const lines = linesTold(el, lined, said) ?? [said];
+    const starts = lines.map((line) => wordInk(line, size, weight)?.left ?? 0);
     const ends = lines.map((line) => measure(line, size) - (wordInk(line, size, weight)?.right ?? 0));
-    return { lines, ends, size, weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+    return { lines, starts, ends, size, weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
   };
-  const file = plateGroups(lined, linesIn);
+  // A picture is drawn where its file is told below (an item's own file, whole): every other is the stand-in plate alone and no ink of a group.
+  const file = plateGroups(lined, linesIn, (el) => el.picture !== undefined && el.fit === FIT_WHOLE && el.crop === undefined && itemOf(el.picture) !== null);
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
