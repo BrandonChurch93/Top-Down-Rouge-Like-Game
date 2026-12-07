@@ -2,6 +2,51 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 50 for T55: ONE sha, ELITES 49 with main 6315bbcc (T54 as landed) merged in, measured again; it turns TWO stored rides on this tree (Dec 6, 2026, 9:11 PM MT, clock read)
+
+THE CODE SHA 6e79e2d40ed61607b98cb02de7b478662484220f on agent/elites = ELITES 49 (906ab271, code 9e976ead)
++ a merge of main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (clean, no conflict; merge, no rebase, no force;
+the merge commit ends with the trailer; the trailer check of the lead's mail over origin main..HEAD: four
+commits, no empty middle field). This block is a report-only commit over it. src/data/MANIFEST.json equal
+to main's. Against main the sha moves 7 paths: src/sim/enemies/elites/cards.ts, play.ts, reads.ts,
+words.ts (new); tests/sim/enemies/elites/children-class.test.ts (new), children-loop.test.ts; this report.
+
+MEASURED on 6e79e2d4, each run alone, niced, one at a time (8:19:32-8:36:46 PM and 8:49:18-9:10:34 PM;
+between them main alone, below):
+- tsc --noEmit: exit 0.
+- the list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock)
+  at 0.75: 270 files, 6,199 passed, 0 failed, 1 skipped; 268 s.
+- tests/sim/enemies/elites at 1.00 (overlay of the setting, put back, committed nowhere): 55 files,
+  2,730 passed, 0 failed, 1 skipped.
+- npm run build: exit 0.
+- tests/capture without players-ride: 27 files, 509 passed, 0 failed; 380 s.
+- tests/sim/integration, tests/sim/loop, tests/sim/boss: 326 files passed, 4 skipped; 5,180 passed,
+  0 failed, 74 skipped, 15 todo; 892 s. No hash of these turned.
+- tests/capture/players-ride.test.ts: 2 FAILED, 26 passed; 660 s. The two reds are the turned rides.
+
+THE STORED RIDES IT TURNS ON THIS TREE: TWO (one more than on ELITES 49's tree: the second file came to
+main with T54).
+- replays/la1-5-all-seed-0.json: 85 of 140 checkpoints equal; checkpoint 86 of 140: recorded beforeHand
+  at step 25903 (world tick 25256) hash 773b859fd07a931e, played beforeHand at step 25867 (world tick
+  25220) hash ab926983d65c17b3; the end differs.
+- judged/la1-10-all-seed-20261203-ipad.json, A JUDGED RIDE: 149 of 191 checkpoints equal; checkpoint 150
+  of 191: recorded livePlay at step 46465 (world tick 45413) hash c9e9130b7451ef47, played livePlay at
+  the same step and tick hash 58b55d4836f90810; the end differs.
+- Shown both ways, the file alone: on main 6315bbcc (8:37:06-8:49:02 PM) 28 passed, 0 failed; on 6e79e2d4
+  2 failed, 26 passed. The other four replays and the other eleven judged rides play equal.
+- I changed no stored file and kept no value out of a hash. By the lead's rule the capture builder stores
+  them anew on the joined head; whether a judged ride stored anew is still the ride that was judged is
+  the lead's and Brandon's to say, not mine.
+
+NOT RUN on 6e79e2d4: the whole npm test (the lead's rule); tests/sim/director whole and tests/sim/enemies
+whole at 1.00; tests/world/marks, tests/bots, tests/app (run on 9e976ead before the merge, block below);
+the tools' tests; the pictures. Free disk 4.1G.
+
+NOT STARTED since ELITES 49 (the lead's next, 6:44 PM): the child's gait (Walk; Run for the hounds), the
+hounds' Pack Flanker pursuit with Cut-in, and the trace of which death moves the hand 36 steps sooner.
+
+PICKS: 85 PICK lines in src/sim/enemies/elites, as at ELITES 49 (none new).
+
 ## ELITES 49, for the round after T54: every summon card's child is born of the health class its Strike line names (Dec 6, 2026, 6:43 PM MT, clock read)
 
 THE CODE SHA 9e976ead2d4b2d0fed15532632f522e1454fff9d on agent/elites, over ELITES 48 (68cb2d8b, taken for
