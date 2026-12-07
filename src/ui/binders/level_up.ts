@@ -2,8 +2,8 @@
 import { settingNumber } from '../../data/index';
 import { views } from '../../data/views';
 import { SKIP_FLOOR_XP } from '../../sim/cards/index';
-import { cardTold } from '../../sim/cards/told';
-import type { CardTold } from '../../sim/cards/told';
+import { cardTold, toolTold } from '../../sim/cards/told';
+import type { CardTold, ToolWord } from '../../sim/cards/told';
 import { factsOf } from '../../sim/weapons/recipes';
 import type { HandCard, State } from '../../sim/contract/index';
 import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
@@ -616,6 +616,9 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
   strip.children = [...kids(strip).filter((el) => !slots.includes(el)), ...made];
 }
 
+/** The word the rules' door tells of a tool that takes its press (src/sim/cards/told.ts `ToolWord`). */
+const TOOL_READY: ToolWord = 'ready';
+
 function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
@@ -634,8 +637,12 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: Bind
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
   if (state.xp.handQueue.length === 0) for (const el of byKey(elements, 'run.card.queue')) el.hidden = true;
   const c = state.charges;
+  // A TOOL IS OFF WHERE THE RULES' DOOR TELLS ANY WORD BUT READY (the lead's yes of Dec 6, 2026, 6:38 PM MT;
+  // src/sim/cards/told.ts `toolTold`: used, noItem, fixed, held): no charge is asked here and no rule worked
+  // out. Skip is never dimmed (the same yes), so it is not asked.
+  const tools = toolTold(state, overlay);
   for (const [tool, left] of [['reroll', c.reroll], ['hold', c.hold], ['banish', c.banish]] as const) {
-    for (const el of byKey(elements, `run.card.tool_${tool}`)) { el.vars = { charges: left }; if (left <= 0) el.off = true; }
+    for (const el of byKey(elements, `run.card.tool_${tool}`)) { el.vars = { charges: left }; if (tools[tool] !== TOOL_READY) el.off = true; }
   }
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
