@@ -120,6 +120,8 @@ const TABLE = 1 << 14;
 
 interface Patch extends Laid {
   share: number;
+  /** The hazard, where it carries the walls' clip: the patch slows nothing and bears on no disk where a wall cuts it from the place. */
+  cut?: Hazard;
 }
 
 /** A solid to be, with a circle about its whole shape: what lies farther from it than that circle is not asked of the shape. */
@@ -163,7 +165,7 @@ interface Hurt extends Laid {
 /** The ground of one asking: every thing the probe reads, gathered once. */
 interface Ground {
   damage: Hurt[];
-  /** The walls a clip is cut by (the contract's clipWalls); none where no hazard that hurts carries the key. */
+  /** The walls a clip is cut by (the contract's clipWalls); none where no hazard that hurts or slows carries the key. */
   walls: readonly Solid[];
   patches: Patch[];
   /** The solids to be: each shape with the tick it stands from and the tick it stands until. */
@@ -322,7 +324,19 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
         clipped = true;
       }
     }
-    else if (h.effect === 'slow') patches.push({ shape: h.shape, from, to: h.endAt, share: h.share !== undefined && h.share > 0 && h.share < 1 ? h.share : 1 });
+    else if (h.effect === 'slow') {
+      const p: Patch = { shape: h.shape, from, to: h.endAt, share: h.share !== undefined && h.share > 0 && h.share < 1 ? h.share : 1 };
+      // The walls' cut of a slow patch (words.ts, slowShare: his own step reads it at his pivot).
+      // PICK (the lead's row of Dec 6, 2026, 2:41 PM MT names slowShare alone; game-plan/ENEMIES-behaviours.md
+      // l.39, the way out is probed "at the rider's actual speed after any crowd yield or Briar Snags slow"):
+      // the probe reads the cut as his step does, at each place it rides from, and a patch cut from a pivot
+      // bears on no disk about it, as a damage shape cut from it bears on none. To undo: no `cut` on a patch.
+      if (h.clip !== undefined) {
+        p.cut = h;
+        clipped = true;
+      }
+      patches.push(p);
+    }
     // A solid to be (the Sand Ridges, ENEMIES-behaviours.md l.561, l.562: "No solid collision in the tell",
     // then "its exact footprint is solid"): in its tell it is read from the tick it will stand to the tick
     // it stands until. Once it stands, the field's barrier is read and the hazard is not (solidsAbout).
@@ -407,7 +421,7 @@ function paceAt(ctx: Ctx, g: Ground, x: number, y: number, tick: Tick, flanks: n
   let slow = 1;
   for (const p of g.patches) {
     if (p.share >= slow || p.from > tick || p.to <= tick) continue;
-    if (!(shapeGap(p.shape, x, y) > HAIR)) slow = p.share;
+    if (!(shapeGap(p.shape, x, y) > HAIR) && !(p.cut !== undefined && clipCuts(g.walls, p.cut, x, y))) slow = p.share;
   }
   let free = small > 0 ? bodiesShare(ctx, small, false) : 1;
   free *= slow;
@@ -591,7 +605,10 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
     if (!(gap > g.fromDamage - g.fromSolid - HAIR)) return null;
     if (gap < g.fromDamage + span) nearDamage[damageNear++] = s;
   }
-  for (const s of g.patches) if (s.to > tick && shapeGap(s.shape, px, py) < g.fromSolid + span) nearPatches[patchesNear++] = s;
+  // (A patch cut off from his pivot by a wall bears on no disk about it, as a damage shape so cut.)
+  for (const s of g.patches) {
+    if (s.to > tick && shapeGap(s.shape, px, py) < g.fromSolid + span && !(s.cut !== undefined && clipCuts(g.walls, s.cut, px, py))) nearPatches[patchesNear++] = s;
+  }
   // A solid to be counts for the widths as a patch does: from the asking until it ends.
   for (const s of g.ridges) {
     if (!(s.to > tick)) continue;
@@ -773,6 +790,13 @@ function ask(state: State, ctx: Ctx, laid: readonly Laid[], closer: boolean): Wa
     // The hole moves no centre: the clip is read from the whole shape's (wholeOf).
     const centre = clipCentre(wholeOf(s.cut.shape));
     if (centre === null || firstHit(g.walls, centre.x, centre.y, g.at.x, g.at.y, width) === null) delete s.cut;
+  }
+  // A clipped patch no wall can cut at any place he can come to slows as the same patch with no key, by the
+  // same reckoning.
+  for (const p of g.patches) {
+    if (p.cut === undefined) continue;
+    const centre = clipCentre(wholeOf(p.cut.shape));
+    if (centre === null || firstHit(g.walls, centre.x, centre.y, g.at.x, g.at.y, width) === null) delete p.cut;
   }
   // The soonest a disk can count: for each shape, when it ends or when his pivot can first be as far from it
   // as a disk's pivot lies, whichever is sooner; and of those the latest. At or past the latest end, none.

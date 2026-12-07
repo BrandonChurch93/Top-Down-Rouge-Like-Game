@@ -17,7 +17,8 @@
 //  (6) a patch whose share is no share throws, cut at his pivot or not (words.ts: a fault of the data);
 //  (7) the way out, its pace and its widths: behind the wall the clipped patch slows no ride of the probe
 //      and bears on no disk, so the way out of a pool laid about him is the one with no patch at all;
-//  (8) the way out with no key, with a pillar for the wall, with the wall out of the line: as before.
+//  (8) the way out with no key, with a pillar for the wall: as before; with the wall out of the line he is
+//      slowed where he stands and the way out lies in that wall's own shadow.
 // No number of the game is typed: every length is a setting or reckoned from settings and his mount's speed.
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -195,8 +196,20 @@ describe('the way out reads the walls\' clip of a slow patch: its pace and its w
     expect(asked(behind('wall', undefined)).out).toBeNull();
   });
 
-  it('behind a pillar or any solid that cuts no mark, behind a wall out of the line, behind nothing: no way out', () => {
-    for (const shadow of [...OTHERS, 'aside', 'none'] as Shadow[]) expect(asked(behind(shadow, 'walls')).out, shadow).toBeNull();
+  it('behind a pillar or any solid that cuts no mark, behind nothing: no way out', () => {
+    for (const shadow of [...OTHERS, 'none'] as Shadow[]) expect(asked(behind(shadow, 'walls')).out, shadow).toBeNull();
+  });
+
+  it('a wall out of the line cuts nothing where he stands: he rides slowed, and the one way out lies in that wall\'s own shadow, later than on the ground with no patch', () => {
+    const plain = asked(behind('aside', 'walls', false)).out!;
+    const s = behind('aside', 'walls');
+    expect(clippedAt(s.f.state, s.h!, s.o.x, s.o.y)).toBe(false);
+    const { out } = asked(s);
+    expect(out).not.toBeNull();
+    expect(clippedAt(s.f.state, s.h!, out!.place.x, out!.place.y)).toBe(true);
+    expect(out!.at).toBeGreaterThan(plain.at);
+    // With no key the same wall casts no shadow: no way out.
+    expect(asked(behind('aside', undefined)).out).toBeNull();
   });
 
   it('the key on a shape the contract names no centre for cuts nothing: the lane counts whole, as with no key', () => {
