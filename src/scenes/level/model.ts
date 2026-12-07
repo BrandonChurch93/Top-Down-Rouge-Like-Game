@@ -37,7 +37,7 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
-import { AURA_BAR_GAP_L, AURA_MARK, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { AURA_BAR_GAP_L, AURA_MARK, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, WING_LOOK, WING_SHAPE, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -489,6 +489,46 @@ export class SceneModel {
     if (sh.until - sh.from >= this.shortShow) return false;
     return sh.until > now || wasOne || isLineFlash(it);
   }
+  /**
+   * A SWEEP OF THE WINGS (kinds.ts, WING_LOOK, PICK (a)): the Holy line's event `weaponFired` on a tick on
+   * which the rules list a box of the look begun on that tick. Asked after the events and the shapes of a
+   * tick are read; a tick the scene is told again while the world stands sweeps once.
+   */
+  private wingSwept(state: State, now: number): void {
+    const wing = this.wing;
+    if (wing.fired !== now || wing.tick === now) return;
+    let n = 0;
+    const way = wayForward(state);
+    for (const sh of state.shapes ?? NO_SHAPES) {
+      const s = sh.shape;
+      if (sh.weapon !== WING_LOOK || s.kind !== WING_SHAPE || sh.from !== now) continue;
+      if (n === 0) wing.boxes.length = 0;
+      n++;
+      // Out to which side of his way it lies: across is a quarter turn from the way forward (mutation.ts, holy).
+      const out = s.hx * -way.y + s.hy * way.x;
+      wing.boxes.push({ id: sh.id, slot: sh.slot, form: sh.form, half: Math.hypot(s.hx, s.hy), wide: s.w, side: out < 0 ? -1 : 1 });
+      wing.swept.add(sh.id);
+    }
+    if (n === 0) return;
+    wing.tick = now;
+    wing.born = now + this.stoodBefore;
+  }
+  /**
+   * What the scene's own clock is ahead of the world's tick for the last sweep: the gate's ticks the world
+   * has stood since it (kinds.ts, WING_LOOK, PICK (c)). `stood` is what the world has stood by the picture
+   * in hand. To undo the pick: return 0.
+   */
+  private wingOff(stood: number): number {
+    return stood - (this.wing.born - this.wing.tick);
+  }
+  /** True where the wing's light is listed by the row: with Flashing on alone (kinds.ts, WING_LOOK, PICK (d)). */
+  private wingLit(): boolean {
+    return this.flashing === FLASHING.on;
+  }
+  /** True for a shape of the rules that is a box of a sweep, where the row lists the light in its place. */
+  private isSweptBox(id: number): boolean {
+    return this.wingLit() && this.wing.swept.has(id);
+  }
   private keptAfter(it: DrawItem): number {
     // The Charge's shield is not kept on (kinds.ts, CHARGE_ARMED): it ends on the first tick the rules list it no more.
     if (isChargeShield(it)) return 0;
@@ -504,6 +544,18 @@ export class SceneModel {
    * fusion, by the marks' own count (stoodBefore), or -1; the rules' own tick of it, its slot and the slot's form.
    */
   private chargeBlock = { born: -1, tick: -1, slot: 0, form: '' };
+  /**
+   * THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the rules' tick of the
+   * last event `weaponFired` of the Holy line (`fired`, -1: none), and the last SWEEP: its tick by the
+   * marks' own count (`born`, as the Charge's block is counted), the rules' own tick of it (`tick`, -1:
+   * none), and the two boxes as the rules laid them on that tick: the rules' id, slot and form of each, its
+   * half length and its half width, and the side of his way it lies out to. `swept`: the rules' ids of the
+   * boxes of every sweep the scene still keeps as seen (shapesSeen), the last one's and an earlier one's a
+   * second sweep overtook: none of them is listed as the rules laid it while the row lists the light.
+   */
+  private readonly wing = { fired: -1, born: -1, tick: -1, boxes: [] as WingBox[], swept: new Set<number>() };
+  /** How many steps the wing's light is listed: the steps the knight's wing is open (kinds.ts, wingOpenSteps). */
+  private readonly wingLife = wingOpenSteps();
   /** The words of the mount's mutation in the knight's item (mount-look.ts; kit/REQUESTS.md R120). */
   private readonly mountLook = new MountLook();
   /** The moment of the picture being listed, in ticks of the rules and the share between two (list). */
@@ -980,6 +1032,11 @@ export class SceneModel {
     this.gateAtWorldTick = 0;
     this.stoodBefore = 0;
     this.chargeBlock.born = -1;
+    this.wing.fired = -1;
+    this.wing.born = -1;
+    this.wing.tick = -1;
+    this.wing.boxes.length = 0;
+    this.wing.swept.clear();
     this.riderHitAt = -1;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
@@ -1528,8 +1585,9 @@ export class SceneModel {
       }
       seen.tick = now;
     }
+    this.wingSwept(state, now);
     for (const [id, seen] of this.shapesSeen) {
-      if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) this.shapesSeen.delete(id);
+      if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) { this.shapesSeen.delete(id); this.wing.swept.delete(id); }
       // What the world had stood when the shape left the rules' list: its kept time is counted from there.
       else if (seen.tick < now && seen.left < 0) seen.left = this.stoodBefore;
     }
@@ -1770,6 +1828,9 @@ export class SceneModel {
           if (e.way !== undefined) fx.angle = e.way;
           break;
         }
+        // The Holy line fired (kinds.ts, WING_LOOK): whether it was a sweep of the wings is told by the
+        // shapes of the same tick (tick, wingSwept): the line fires at a Radiant Glory's flash too.
+        if (e.weapon === WING_LOOK) { this.wing.fired = e.tick; break; }
         if (e.weapon !== CHARGE_LOOK || e.beat !== CHARGE_BLOCK) break;
         const b = this.chargeBlock;
         b.born = e.tick + this.stoodBefore;
@@ -4038,6 +4099,9 @@ export class SceneModel {
       r.angle = this.riderHitAngle;
       r.endAt = this.riderHitSafeUntil;
     }
+    // His last wing sweep (kinds.ts, DrawItem.sweepAt; the lead's row of Dec 7, 2026, 5:29 AM MT, (2)): its
+    // tick, earlier by what the world has stood since, as its light's ticks are (shapes).
+    if (this.wing.tick >= 0) r.sweepAt = this.wing.tick - this.wingOff(this.stoodBefore + this.stoodFor(state));
     // His fall and the safety after a rise, by the three fields a body says its act by (the lead's ruling
     // of Dec 3, 2026, 12:37 PM MT: "NO new field where the three that stand can say it"; src/contracts/world.ts,
     // `state`, kit/REQUESTS.md R75). Each is read from the rules' state at every picture, so a list drawn
@@ -4349,6 +4413,8 @@ export class SceneModel {
     const stood = this.stoodBefore + this.stoodFor(state);
     for (const sh of state.shapes ?? NO_SHAPES) {
       if (!ofThis(sh.weapon, sh.shape.kind)) continue;
+      // A box of the wing sweep is listed by the row alone (below; kinds.ts, WING_LOOK).
+      if (this.isSweptBox(sh.id)) continue;
       // THE TELL OF A KNIGHT'S WEAPON HAS NO REACH TWIN (ROW B of the lead's mails of Dec 6, 2026, 6:34 PM and
       // 7:19 PM MT: "a tell listed once, on its own layer, no reach twin"): while it warns it is listed once,
       // where its first listing stands, with the rules' own phase; the reach is listed from its strike on.
@@ -4414,6 +4480,7 @@ export class SceneModel {
     }
     for (const [id, seen] of this.shapesSeen) {
       if (seen.tick >= now || !ofThis(seen.item.look, seen.item.shape)) continue;
+      if (this.isSweptBox(id)) continue;
       const from = seen.item;
       // A tell that left the rules' list before it struck: kept as it was last listed, with no reach twin.
       if (reach && from.state === SHAPE_TELL) continue;
@@ -4456,6 +4523,38 @@ export class SceneModel {
       it.angle = aimAngle(state);
       it.facing = 1;
       it.t = clamp01((blockAge + a) / this.life.spark);
+    }
+    // THE LIGHT OF THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the two
+    // boxes of the last sweep, from its tick to the last step before the knight's wing begins to close, each
+    // listed anew on every picture as the rules would lay it there: from the knight's shown place out across
+    // his way of this step, as long and as wide as the rules laid it on the sweep's tick. On the ground
+    // under the marks, after the Pyre Nova's ring, and outside the ground looks' cap (`noCap`).
+    const wing = this.wing;
+    if (!reach && layer === SHAPE_LAYER.underMarks && wing.tick >= 0 && this.wingLit()) {
+      const off = this.wingOff(stood);
+      const age = now - wing.tick + off;
+      if (age >= 0 && age < this.wingLife) {
+        const way = wayForward(state);
+        for (const b of wing.boxes) {
+          // Half its length out across his way: its middle from him, and its far short side from its middle.
+          const hx = -way.y * b.side * b.half;
+          const hy = way.x * b.side * b.half;
+          const it = this.item('shape', b.id, rx + hx, ry + hy, b.wide);
+          it.x2 = it.x + hx; it.y2 = it.y + hy;
+          it.angle = Math.atan2(hy, hx);
+          it.look = WING_LOOK;
+          it.form = b.form;
+          it.value = b.slot;
+          it.shape = WING_SHAPE;
+          it.state = SHAPE_LIVE;
+          it.facing = 1;
+          // The scene's clock laid back into the world's count, as a show's that runs is (above).
+          it.stateSince = wing.tick - off;
+          it.until = it.stateSince + this.wingLife;
+          it.t = clamp01((age + a) / this.wingLife);
+          it.noCap = true;
+        }
+      }
     }
   }
 
@@ -5297,6 +5396,9 @@ function showRunsOut(spent: boolean, ended: boolean): boolean {
   if (ended) return true;
   return SHOW_RUNS_OUT_WHEN === SHOW_RUNS_OUT.spent && spent;
 }
+
+/** A box of the last wing sweep as the rules laid it on the sweep's tick (model.ts, wing; kinds.ts, WING_LOOK). */
+interface WingBox { id: number; slot: number; form: string; half: number; wide: number; side: 1 | -1 }
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
