@@ -424,7 +424,7 @@ export function notePushes(facts: RingFacts, watch: RingWatch, state: State): vo
 
 /**
  * A watched tick of the camera on its way to a ring and at rest on it (addendum 048, rules 1 and 3):
- * RingComing through the warning and from the lock's own tick to the due one, RingRest after it.
+ * RingComing through the warning and from the lock's own tick to the one its gap is spent on, RingRest from it.
  * `sideBefore` is the watch's `side` of the tick before.
  */
 function watchAim(facts: RingFacts, watch: RingWatch, state: State, fightId: number, stage: string, ring: { x: number; y: number; r: number; locked: boolean }, sideBefore: number): void {
@@ -448,6 +448,17 @@ function watchAim(facts: RingFacts, watch: RingWatch, state: State, fightId: num
       return;
     }
     coming.warnTicks += 1;
+    // Rule 2. The drawn ring off the knight by no more than one whole slide, where the fight carries a shown spot.
+    const shown = shownSpot(state);
+    if (shown !== null) {
+      coming.drawnTicks += 1;
+      const far = hypot(shown.x - knight.x, shown.y - knight.y);
+      if (far > coming.drawnOffMost) coming.drawnOffMost = far;
+      if (far > slideMost(ring.r) + rounding) {
+        coming.drawnFarTicks += 1;
+        if (coming.firstDrawnFar === '') coming.firstDrawnFar = `${at}: the drawn ring's centre stands ${far} L from the knight, one whole slide ${slideMost(ring.r)} L`;
+      }
+    }
     const off = Math.abs(v.x - knight.x);
     if (off > rounding) {
       coming.knightOffTicks += 1;
@@ -555,6 +566,7 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
     watch.glideRun = 0;
     watch.gap = NO_GAP;
     watch.since = NO_LOCK;
+    watch.due = 0;
     watch.side = NO_GAP;
     return;
   }
@@ -565,12 +577,28 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
     watch.glideRun = 0;
     watch.gap = NO_GAP;
     watch.since = NO_LOCK;
+    watch.due = 0;
     watch.side = NO_GAP;
   }
   watch.seen += 1;
   // The camera's way (addendum 048, rule 3): the ticks since the lock's own, and how far the view's middle
   // stands off the locked centre side to side, kept through the ease as the gap below is.
+  const locking = ring.locked && watch.since === NO_LOCK;
   watch.since = !ring.locked ? NO_LOCK : watch.since === NO_LOCK ? 0 : watch.since + 1;
+  if (!ring.locked) watch.due = 0;
+  if (locking) {
+    // The gap the aim has to spend: on the lock's own tick it stands on the knight (rule 1) and the ring has
+    // locked where the boss put it. A ring first seen locked is aimed at its centre at once (rule 6): no gap.
+    const knight = state.rider.pos;
+    const aimGap = hypot(knight.x - ring.x, knight.y - ring.y);
+    const round = Number.EPSILON * (Math.abs(knight.x) + Math.abs(knight.y) + Math.abs(ring.x) + Math.abs(ring.y)) * TERMS;
+    watch.due = watch.seen === 1 ? 0 : dueTicks(aimGap, ring.r, round);
+    if (watch.due > 0) {
+      facts.coming.gapLocks += 1;
+      if (aimGap > facts.coming.aimGapAtLock) facts.coming.aimGapAtLock = aimGap;
+      if (watch.due > facts.coming.dueMost) facts.coming.dueMost = watch.due;
+    }
+  }
   const sideBefore = watch.side;
   watch.side = ring.locked ? Math.abs(state.view.x - ring.x) : NO_GAP;
   // The ring as drawn: the fight's shown spot where it carries one; else the wall after the lock and the
@@ -673,7 +701,8 @@ export function ringLine(f: RingFacts): string {
   const aim = f.watched === 0
     ? ''
     : `; the camera's way (addendum 048): ${c.warnTicks} ticks of a warning after the ease on a map with no wall (${c.walledTicks} on a walled one, not judged), the view's middle off the knight side to side in ${c.knightOffTicks} (${c.knightOffMost} L at the most)${first(c.firstKnightOff)}, `
-      + `the knight outside the HUD-clear rectangle in ${c.knightOutTicks}${first(c.firstKnightOut)}; ${c.wayTicks} ticks from a lock's own to the rest, the view's middle nearer the locked centre by ${c.aimStepMost} L in a tick at the most, by more than the glide's length in ${c.aimFastTicks}${first(c.firstAimFast)}, `
+      + `the knight outside the HUD-clear rectangle in ${c.knightOutTicks}${first(c.firstKnightOut)}, a shown spot in ${c.drawnTicks} of them, the drawn ring's centre off the knight by ${c.drawnOffMost} L at the most, by more than one whole slide in ${c.drawnFarTicks}${first(c.firstDrawnFar)}; `
+      + `${c.gapLocks} locks with a gap to spend (${c.aimGapAtLock} L at the most, ${c.dueMost} ticks), ${c.wayTicks} ticks from a lock's own to the rest, the view's middle nearer the locked centre by ${c.aimStepMost} L in a tick at the most, by more than the glide's length in ${c.aimFastTicks}${first(c.firstAimFast)}, `
       + `farther off it than the tick before in ${c.aimGrewTicks}${first(c.firstAimGrew)}; the rest on the locked wall: ${r.ticks} ticks, its outer ring inside the HUD-clear rectangle by ${r.slackLeast} L at the least (tick ${r.slackTick}), cut in ${r.cutTicks}${first(r.firstCut)}, `
       + `the lower edge past its lowest point in ${r.lowerPastTicks}${first(r.firstLowerPast)}, the upper edge past the knight's room in ${r.upperPastTicks}${first(r.firstUpperPast)}, off its centre side to side in ${r.sideOffTicks} (${r.sideOffMost} L at the most)${first(r.firstSideOff)}`;
   return `  the ring: the camera: ${camera}${stand}${aim}; pushes that waited ${f.asked}, while a locked ring stood ${f.inFight}, on bodies inside its wall ${f.pushes}, that would end past it ${f.atWall} (${by}; ${f.solidFirst} of them with a solid on the way), not judged ${f.notJudged}, `
