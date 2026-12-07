@@ -8,7 +8,7 @@
 import { execFile } from 'node:child_process';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { AFTER_PUSH, closingOf, foldersOf, linesOf, proofOf, proofRides } from '../../tools/after-push.mjs';
+import { AFTER_PUSH, closingOf, foldersOf, leftRides, linesOf, proofOf, proofRides } from '../../tools/after-push.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
@@ -66,7 +66,7 @@ describe('the step after a push: the folders a round moved', () => {
       'tests/sim/enemies: 40 test files; moved: 1 of src, 0 of tests',
       'tests/sim/weapons: 102 test files; moved: 1 of src, 1 of tests',
       'of src with no folder of tests of its own: 1 path (src/main.ts)',
-      'TO RIDE: 2 folders, 142 test files; and the proof build of the packs (node tools/packs.mjs), which no run of the tests builds',
+      'TO RIDE: 2 folders, 142 test files; and 1 test file the quick check leaves (tests/tools/build-same.test.ts); and the proof build of the packs (node tools/packs.mjs), which no run of the tests builds',
     ]);
     expect(linesOf(foldersOf([], filesOf, QUICK))).toEqual(['0 paths moved', 'TO RIDE: 0 folders, 0 test files']);
   });
@@ -96,7 +96,7 @@ describe('the step after a push: the proof build of the packs', () => {
     expect(moved.folders).toEqual([]);
     expect(proofRides(moved, [])).toBe(true);
     expect(proofRides(none, [])).toBe(false);
-    expect(linesOf(moved).at(-1)).toBe('TO RIDE: 0 folders, 0 test files; and the proof build of the packs (node tools/packs.mjs), which no run of the tests builds');
+    expect(linesOf(moved).at(-1)).toBe('TO RIDE: 0 folders, 0 test files; and 1 test file the quick check leaves (tests/tools/build-same.test.ts); and the proof build of the packs (node tools/packs.mjs), which no run of the tests builds');
   });
 
   it('rides alone by its word, and not where folders are named without it', () => {
@@ -131,6 +131,45 @@ describe('the step after a push: the proof build of the packs', () => {
     // With no proof build asked, the last line reads to the letter as it did.
     expect(closingOf(folders)).toEqual({ ok: true, last: 'GREEN: the 2 folders the round moved passed' });
     expect(closingOf([], null)).toEqual({ ok: true, last: 'NOTHING TO RIDE: the round moved no folder of tests beyond the quick check\'s' });
+  });
+});
+
+describe('the step after a push: the tests the quick check leaves', () => {
+  // The lead's yes by mail of Dec 7, 2026, 5:23 AM MT: "build-same out of the quick check into the step
+  // after a push".
+  const LEFT = 'tests/tools/build-same.test.ts';
+  const moved = foldersOf(['pipeline/art/boot-list.mjs'], filesOf, QUICK);
+  const none = foldersOf([], filesOf, QUICK);
+
+  it('names them as one run of their own', () => {
+    expect(AFTER_PUSH.left).toEqual({ name: 'the tests the quick check leaves' });
+  });
+
+  it('rides them where the round moved any path at all, and not where nothing moved', () => {
+    expect(leftRides(moved, [])).toEqual([LEFT]);
+    expect(leftRides(none, [])).toEqual([]);
+  });
+
+  it('rides one alone by its own path after the word of the ride, and none where other things are named without it', () => {
+    expect(leftRides(none, [LEFT])).toEqual([LEFT]);
+    expect(leftRides(moved, ['tests/sim/weapons', LEFT])).toEqual([LEFT]);
+    expect(leftRides(moved, ['tests/sim/weapons'])).toEqual([]);
+    expect(leftRides(moved, ['packs'])).toEqual([]);
+  });
+
+  it('ends the ride with the folders and the proof build: GREEN with them, RED by them alone, and alone where nothing else rode', () => {
+    const ok = { ok: true, lines: ['PASS: the push may go'] }, no = { ok: false, lines: ['REFUSED: 6 reds: no push'] };
+    const folders = [{ folder: 'tests/sim/enemies', seconds: 300, verdict: ok }, { folder: 'tests/sim/weapons', seconds: 900, verdict: ok }];
+    const proof = { ok: true, line: '' }, proofRed = { ok: false, line: '' };
+    expect(closingOf(folders, proof, { ok: true }).last).toBe('GREEN: the 2 folders the round moved passed, and the tests the quick check leaves, and the proof build of the packs');
+    expect(closingOf(folders, proof, { ok: false })).toEqual({ ok: false, last: 'RED: the tests the quick check leaves red; the 2 folders the round moved passed, and the proof build of the packs' });
+    expect(closingOf(folders, proofRed, { ok: false }).last).toBe('RED: the tests the quick check leaves red; the proof build of the packs red; the 2 folders the round moved passed');
+    expect(closingOf([{ ...folders[0]!, verdict: no }, folders[1]!], proof, { ok: false }).last).toBe('RED: 1 of 2 folders red (tests/sim/enemies); the tests the quick check leaves red; the proof build of the packs passed');
+    expect(closingOf([], proof, { ok: true })).toEqual({ ok: true, last: 'GREEN: the tests the quick check leaves and the proof build of the packs passed' });
+    expect(closingOf([], proofRed, { ok: true })).toEqual({ ok: false, last: 'RED: the proof build of the packs red; the tests the quick check leaves passed' });
+    expect(closingOf([], null, { ok: true })).toEqual({ ok: true, last: 'GREEN: the tests the quick check leaves passed' });
+    expect(closingOf([], null, { ok: false })).toEqual({ ok: false, last: 'RED: the tests the quick check leaves red' });
+    expect(closingOf(folders, null, { ok: true }).last).toBe('GREEN: the 2 folders the round moved passed, and the tests the quick check leaves');
   });
 });
 
