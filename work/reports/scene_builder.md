@@ -1,3 +1,81 @@
+## DUST rev 1: the Ogre's shuffle dust, one item a step where the step fell (the effects' painter's row of Dec 7, 2026, 7:10 AM MT) (Dec 7, 2026, 8:36 AM MT by my clock)
+
+ONE sha: **350c7457550c74de7fbe3312858fd4b6dc24c57c** (agent/scene-t55), over the landed main
+c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56; merged under at c90d4ef1). It holds SPIN rev 1 (c90d4ef1) and
+the wing sweep (d67f7aea) under it.
+The chain over c90d4ef1b7f55d6f3c5ef622d28ed00134f418f5: e6ad031c10f24b74eb6cb028d8dd4b6e94a2b382 (RED: the
+names in kinds.ts and tests/scenes/level/shuffle-dust.test.ts, 8 of 9 failed: no item for the step) →
+e2c726bcf338d49308e2baf0820865c798c3b917 (the cure) → the contract builder's two, 55a0eb9d (his red) and 350c7457
+(src/contracts/world.ts alone: my sentence at `look` and my clause at `facing`, word for word; his test
+tests/sim/contract/world-shuffle-dust.test.ts), joined by a fast-forward.
+src/contracts/world.ts moved by HIS hand alone. src/data/MANIFEST.json NOT moved.
+
+### What it holds
+- THE ITEM: kind `ring`, look `shuffleDust` (kinds.ts, RING_SHUFFLE_DUST; a look of its own on the kind, in no
+  list of the effects', as `stoneBounce` is). On each event `bossBeat` of the rules whose moment is the step's
+  cue `B016` (kinds.ts, SHUFFLE_STEP_CUE: the cue's id, held a cue of the data by its type), for a body on the
+  field: ONE item, listed from that tick for the cue's `length_s` of the data's sound list in ticks
+  (shuffleDustTicks(); 0.4 s today, read, not typed) and then dropped.
+  `x`, `y` his ground point on the step's tick, never moved after; `size` his radius; `angle` his bearing to the
+  rider on that tick (atan2(dy, dx) on the state's ground); `facing` the sign of his turn on that tick, 1 as the
+  angle grows, -1 the other way; `stateSince` the step's tick; `t` the share of the life gone; `flags` 0.
+- THE PLACE: under the danger marks and under the bodies, over the floor: listed right after the Level Up ring
+  and before the knight's weapons' shapes that lie under the marks; left out of the pass of the scene's own
+  marks over the bodies.
+- UNDER REDUCE MOTION AND EVERY WORD OF FLASHING: the same item, unchanged (the bit FLAG.reduceMotion, which
+  every other ring carries with the option on, is NOT set on it).
+- More than one at once: each step its own item and id (two steps said on one tick: two items).
+- THE STAND-IN (table.ts), where no painter is named for ('ring', 'shuffleDust'): the stone bounce's own, a ring
+  of dashes in a spark's white. PLAINLY: until the effects' painter's child of this sha is joined, a player sees
+  that dashed ring under the Ogre for 0.4 s at each step. It is a stand-in and no art.
+- A CLASS ADDED TO A LIST ANOTHER PART'S TEST READS: `shuffleDust` joins casesOf('ring') (table.ts), which
+  tests/world/marks/looks.test.ts and marks.test.ts read. Both green (MEASURED below); told to the marks'
+  painter and the effects' painter in this rev's mails.
+
+### MEASURED
+- RED first: on e6ad031c, `npx vitest run tests/scenes/level/shuffle-dust.test.ts`: 8 failed, 1 passed of 9
+  (the one that passed is the red control: no puff where none is due).
+- The ride on real modules (the same file, on the handed sha): "shuffle-dust: LA1.1 Breaker: 13381 steps of the
+  game, 12 shuffle steps said, 12 with a sign in the rules (8 as the angle grows, 4 the other way)": every step
+  the rules said is one item at his place of that tick, with his radius, his bearing and the step's tick, and
+  each of the 12 signs equals the sign of what the rules' own count kept of the turn (WrongFootOwn.stepped, read
+  by the TEST from the fight's bag; the scene reads no bag).
+- THE QUICK LIST AT BOTH VIEWS on 350c7457 (tests/scenes tests/no-clock.test.ts tests/world/marks
+  tests/world/effects tests/sim/contract tests/app), alone on my machine but for reading the logs, one mail of
+  the lead's and writing this report's draft in a folder git ignores (out/work/): the data's view 0.75, 8:03:14
+  to 8:20:07 AM: 525 files passed, 6,588 passed, 0 failed, 5 expected fail, 3 skipped, 1 todo. The view 1.00
+  (the one line laid over src/data/settings.json, committed nowhere, put back), 8:20:07 to 8:35:43 AM: 525
+  files passed, 6,587 passed, 0 failed, 5 expected fail, 3 skipped, 1 todo.
+- `npx tsc --noEmit -p .`: clean. `npm run build`: exit 0, "dist/ holds 996 files, 157874769 bytes".
+- PICKS: 256 under src/scenes/level and tests/scenes/level (`node tools/picks.mjs`, counted, work/PICKS.md put
+  back): 254 of SPIN rev 1 and two of this row as the tool counts them (the block of kinds.ts, the line of
+  model.ts).
+- Free disk after it all: 1,966 MB (`df -m .`).
+- NOT RUN: the whole `npm test` (not ordered); a ride of any stored recording; the game in a browser.
+
+### Does a stored ride or a picture of the game move?
+- NO STORED RIDE MOVES (STATED): no file of the rules is touched; the scene writes nothing into the state.
+- A PICTURE MOVES (STATED, not looked at): in the Ogre's fight alone, on the ticks after a shuffle step, the
+  stand-in ring lies under him until a painter is named. A stored picture of those ticks moves; the stored
+  pictures the quick list holds did not (MEASURED: green at both views).
+
+### PICKS (kinds.ts at RING_SHUFFLE_DUST, (a) to (e))
+- (a) THE SIGN: the event tells no way and the scene reads no bag: the sign is the bearing of this tick less the
+  bearing of the places of the tick before (Enemy.prev, Rider.prev), in the half turn; no turn reads 1.
+- (b) WHOSE STEP: any body the rules say the moment for; a body not on the field on that tick lays none.
+- (c) THE CLOCK: the life runs on the gate's count as every mark of the scene's own; `stateSince` is the rules' tick.
+- (d) THE ORDER: after the Level Up ring, before the knight's weapons' shapes under the marks.
+- (e) THE STAND-IN: the stone bounce's own; no new colour, no new length.
+
+### NEED of the contract (the lead's to rule; src/sim/contract is frozen)
+- The step's way as a word of the event `bossBeat`; then the reckoning of (a) goes.
+
+### NOT DONE
+- No still (a stand-in of the row is not shown as art; the effects' painter paints it as a child of this sha).
+- `angle` and the sign are of the state's places at the tick's end; the rules watch the bearing inside the tick.
+  The ride held the two signs equal 12 of 12; a tick on which they would differ was not met and is not excluded.
+- The ride meets 12 steps of one seed; the Wrong Foot's three quick steps at once are held by hand, not ridden.
+
 ## SPIN rev 1: the Quarrelmaster's item says the ticks its crank still spins (the lead's row of Dec 7, 2026, 6:56 AM MT) (Dec 7, 2026, 7:54 AM MT by my clock)
 
 ONE sha: **c90d4ef1b7f55d6f3c5ef622d28ed00134f418f5** (agent/scene-t55), the landed main
