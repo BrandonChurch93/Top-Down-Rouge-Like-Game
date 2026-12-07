@@ -130,7 +130,7 @@ def case(what, f, window):
     ys, xs = np.nonzero(place)
     kn = st['knight'][0]
     measured = {'widePx': int(xs.max() - xs.min() + 1), 'highPx': int(ys.max() - ys.min() + 1),
-                'middleOffKnightPx': [round((xs.min() + xs.max() + 1) / 2 + cut[0] - kn['px'], 1), round((ys.min() + ys.max() + 1) / 2 + cut[1] - kn['py'], 1)]}
+                'middleOffKnightPx': [float(round((xs.min() + xs.max() + 1) / 2 + cut[0] - kn['px'], 1)), float(round((ys.min() + ys.max() + 1) / 2 + cut[1] - kn['py'], 1))]}
     lw, lh = listed_px(st)
     if measured['widePx'] > lw + 24 or measured['highPx'] > lh + 24:
         S.die(f'{where}: the place measured on the still ({measured}) is larger than the shapes the page listed ({lw} x {lh} px)')
@@ -173,15 +173,29 @@ def case(what, f, window):
     true = [('WITHOUT THEM (the twin under on).', twins[('on', at)][y0:y1, x0:x1])]
     big = [('WITHOUT THEM, 300 percent.', close(twins[('on', at)]))]
     side = [(f'bare {where}', true[0][1]), (f'bare close {where}', big[0][1])]
-    # REDUCED and OFF lay the same paint: where the two pieces are equal pixel for pixel they are shown ONCE and said so (two equal pictures are never set side by side as two)
-    same_two = np.array_equal(pics[('red', at)][y0:y1, x0:x1], pics[('off', at)][y0:y1, x0:x1])
-    out['reducedEqualsOffInThePiece'] = bool(same_two)
-    for w, title in (WORDS[:1] + (('red', 'REDUCED AND OFF, equal pixel for pixel in this piece (MEASURED), shown once'),) if same_two else WORDS):
+    # REDUCED and OFF lay the same paint: where two pieces are equal pixel for pixel they are shown ONCE and said so (two equal pictures are never set side by side as
+    # two). The piece at true size and the close piece are asked each for itself: a body's own white of a hit (the scene's, dimmed under reduced, none under off) may
+    # stand in the one and not in the other.
+    ONCE = 'REDUCED AND OFF, equal pixel for pixel in this piece (MEASURED), shown once'
+    same_true = np.array_equal(pics[('red', at)][y0:y1, x0:x1], pics[('off', at)][y0:y1, x0:x1])
+    same_close = np.array_equal(close(pics[('red', at)]), close(pics[('off', at)]))
+    out['reducedEqualsOffInThePiece'] = {'trueSize': bool(same_true), 'close': bool(same_close)}
+    for w, title in (WORDS[:1] + (('red', ONCE),) if same_true else WORDS):
         v = words[w]
         true.append((f'{title}. MEASURED over their own place: {v["offMean"]:.0f} of 255 off the picture without them in the mean, {v["offMost"]:.0f} at the most; found ({FOUND} or more off) on {v["foundShare"] * 100:.0f} percent of it.', pics[(w, at)][y0:y1, x0:x1]))
+        side.append((f'{w} {where}', true[-1][1]))
+    for w, title in (WORDS[:1] + (('red', ONCE),) if same_close else WORDS):
         big.append((f'{title}, 300 percent.', close(pics[(w, at)])))
-        side += [(f'{w} {where}', true[-1][1]), (f'{w} close {where}', big[-1][1])]
+        side.append((f'{w} close {where}', big[-1][1]))
     return out, true, big, side
+
+
+def lighter(mine):
+    px = max(max(c['lighterThanOnPx'].values()) for c in mine)
+    if not px:
+        return 'under reduced and off no pixel is lighter than under on by more than 1 of 255. '
+    most = max(max(c['lighterThanOnAtMost'].values()) for c in mine)
+    return f'under reduced and off {px} pixels at the most are lighter than under on by more than 1 of 255 (by {most:.1f} at the most; why any is, UNKNOWN). '
 
 
 def main():
@@ -238,15 +252,15 @@ def main():
             f'The page\'s own ride in a crowd on {flong}, seed 20261202, no interface, the main\'s own pack of pictures, main {S.MAIN[:8]}. WITHOUT THEM: the same tick with the shapes of this look painted by nothing. '
             f'The step shown: of the six ticks shot after the shapes are laid, the one where they stand the most off under ON.',
             f'MEASURED on the drawn stills, {len(mine) * 36} read (three words and their twins, two windows, six ticks): the six of a case are the same ticks with the knight on the same pixel and the same shapes laid; no still shown equals its twin; '
-            f'no two pictures set side by side are equal (the least differ by {least:,} px); under reduced and off {max(max(c["lighterThanOnPx"].values()) for c in mine)} pixels at the most are lighter than under on by more than 1 of 255 (by {max(max(c["lighterThanOnAtMost"].values()) for c in mine):.1f} at the most; why any is, UNKNOWN). '
-            f'THEIR PLACE, where ON differs from its twin: ' + '; '.join(f'{c["measured"]["widePx"]} px wide and {c["measured"]["highPx"]} high (the shapes the page listed reach {c["listedPx"][0]:.0f} by {c["listedPx"][1]:.0f}), its middle {c["measured"]["middleOffKnightPx"]} px off the knight\'s point of that still '
+            f'no two pictures set side by side are equal (the least differ by {least:,} px); ' + lighter(mine) +
+            f'THEIR PLACE, where ON differs from its twin: ' + '; '.join(f'{c["measured"]["widePx"]} px wide and {c["measured"]["highPx"]} high (the shapes the page listed reach {c["listedPx"][0]:.0f} by {c["listedPx"][1]:.0f}), its middle {c["measured"]["middleOffKnightPx"][0]:+.1f} px across and {c["measured"]["middleOffKnightPx"][1]:+.1f} px down off the knight\'s point of that still '
                                                                     f'(they lie where they were laid and he rides on)' for c in mine) + '.',
             f'HOW FAR THEY STAND OFF THE PICTURE WITHOUT THEM, in the mean over their own place, of 255 (FOUND, a PICK of the script: {FOUND} or more): ON {rng([c["words"]["on"]["offMean"] for c in mine])}, found on {rng([c["words"]["on"]["foundShare"] * 100 for c in mine])} percent of it; '
             f'REDUCED {rng([c["words"]["red"]["offMean"] for c in mine])}, found on {rng([c["words"]["red"]["foundShare"] * 100 for c in mine])} percent; OFF {rng([c["words"]["off"]["offMean"] for c in mine])}, found on {rng([c["words"]["off"]["foundShare"] * 100 for c in mine])} percent. '
             f'The floor\'s own unevenness in that place: {rng([c["floorUneven"] for c in mine])} of 255.',
             S.LINE,
         ]
-        im = S.build_sheet(f'{short} under Flashing, the built rule, on {fshort} - WITHOUT THEM, ON, REDUCED, OFF', head, rows, faults)
+        im = S.build_sheet(f'{short} under Flashing, the built rule, on {fshort}', head, rows, faults)
         name, size = S.save(im, f'Dusk Knight - {short} under Flashing, the built rule, on, reduced and off, {fshort}, computer and upright phone at true size and 300 percent, a stand-in - main {S.MAIN[:8]}')
         measures['sheets'].append({'file': name, 'bytes': size, 'leastDiffer': least})
     (S.OUT / 'measures.json').write_text(json.dumps(measures, indent=1) + '\n')
