@@ -4,6 +4,78 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 92: THE DARK PX READ (NO FAULT); THE T-JOINS OF A CUT MARK'S TRANSLUCENT LAYERS: THE FAULT AS IT STANDS, HELD BY A TEST, A SHEET, AND WHY I CANNOT CURE IT IN MY FOLDERS (Dec 6, 2026; written 9:31 PM MT, clock read)
+
+The lead, 9:13 PM MT: "YOUR PICK OF 11: YES, in that order: the dark pixel read first (red first if it is a
+fault), then the T-joins of the unlapped translucent layers, a sheet first." Branch `agent/world-marks-strip-end`,
+over MARKS 91 012030b1. In no round. No source of the marks is changed in this rev: a test, a dev tool, a sheet.
+
+1. THE DARK PX: NO FAULT. STATED (read from the held still of MARKS 91's closing lay, the upright phone's
+   narrow strike, its px colours printed as a grid): the px at 669, 512 is the tip of the dark line's pointed
+   cusp where the rounds of two corners meet beside the island's near point. It touches its own colour at
+   669, 513, and the pale line's cusp tip runs out the same way two rows above (rows 507 and 508). It is the
+   last px of a point, not a lone px. No test: nothing is changed.
+
+2. THE T-JOINS OF A CUT MARK'S TRANSLUCENT LAYERS (kit/FAULTS.md: a visible seam or edge).
+   WHAT IS SEEN, STATED (counted by the new tool dev/lone-px-sheet.py on HELD stills of the dev lay, drawn in
+   software; a real GPU UNKNOWN; no test holds a count): single px in the flat paint of a mark cut by the
+   stand-in stone's strip that are one layer weaker or one layer stronger than all eight px round them.
+   Kept strike half through, cut / plain: W2 on the computer 10 / 5; W2 on the upright phone 20 / 6; V1 on the
+   computer 39 / 3; V5 on the upright phone 43 / 8. The farthest of a cut mark parts by 25 to 65 of 255; of a
+   plain mark by 21 at most (those are not of the cut; I read them earlier as lying over the floor's own
+   darkest joint px, STATED).
+   THE CAUSE, MEASURED by tests/world/marks/cut-join.test.ts (8 clauses, a time limit of its own): W2 by its
+   card, cut by a strip: in EVERY translucent layer laid through `add` (the tell's fill, each layer of its glow,
+   the strike's core) pieces end on the middle of another piece's side; the plain strike and the plain glow
+   have none. STATED by a probe now removed: 10 to 37 such pairs a layer, 18 to 53 pieces a layer.
+   WHY, STATED (read in hole.ts): what a cut leaves is a shape with any corners; the scene's only three-sided
+   piece is the unit `tri` (its point over the middle of its base, src/contracts/world.ts, WorldShape), so
+   `triangle` lays a three-sided shape as two to four of them, parted by the foot of a height and the middles
+   of sides, and a foot or a middle lands on the middle of the neighbour's side. `minus` and `evenSided` leave
+   more such corners. A piece at full strength or of the wash is laid over its neighbour there (PICK 27's lap);
+   a translucent piece cannot be (twice is darker): MEASURED, the cut lays every translucent piece number for
+   number as with no lap.
+
+3. A RULE I CANNOT BUILD AS WRITTEN, SAID BEFORE I BUILD ROUND IT: the cure in my folders. I know no laying in
+   unit `tri`, `box` and `sector` pieces that shares every side whole for any cut shape; the wash word cannot
+   carry the strike's core (its cap would hold the core back, against BUILD-56 and "THE PART THAT HURTS NOW is
+   the strongest thing in the mark"). The cure I can name needs ONE WORD OF THE SCENE: a three-sided unit shape
+   with a free third corner, inside `add`'s own words (corner A at x, y; side A to B of length sx along rot;
+   the third corner at p0 times sx along and sy across). With it a cut piece is laid as whole triangles about a
+   point inside it and every corner on a side is a corner of both pieces.
+   MY PICK: (a) the one line for kit/REQUESTS.md to the scene builder; until the word stands the row stays
+   listed and the test holds the fault. The other way, (b): leave it listed until a still of a real GPU shows it.
+
+4. FOUND BESIDE IT, NEW, a row for the list: THE PLAIN TELL OF A CONE WITH GROWN SIDES has the same kind of join
+   in its fill: the fill is a part of a ring and a box along each grown side (paint.ts, front), and a box ends
+   short of the ring's straight side at both its ends. MEASURED: two pairs, W2's plain tell, no more. Whether a
+   px shows on a still is UNKNOWN (not looked for). No cure built; no order.
+
+THE SHEET (HELD; made by the tool, which proves each row's cut still and plain still differ and the two
+floors are one picture): `assets-src/marks/proof/Dusk Knight - marks lone px of a cut mark as they stand HELD - 1672x2423.png`,
+450,537 B. MEASURED by the tool: the two stills of the four rows differ in 13,328, 19,366, 19,305 and 31,669 px.
+Looked at whole at about 53 percent, and its first row's enlarged px at 100 percent. What a fresh eye would
+fault: the lone px are single px and the rings, not the px, are what is seen at this size; three of the
+enlarged pictures show a line or the knight beside the px.
+
+MEASURED on this tree (alone, niced, nothing beside): LIST 9:26 to 9:29 PM MT, 178 files, 3,148 passed, 0
+failed, 0 skipped; tsc 0; build 0. Free space 14,932 MB.
+NOT RUN: the whole npm test; a still of the game; a real GPU; a mutation of hole.ts (no source is changed).
+EDITED AFTER ITS FIRST RUN, said plainly: cut-join.test.ts ran 2 red of 8 as first written, both faults of the
+test: its plain clause asked no join in the plain tell (there are two, row 4), and its last clause compared
+with a nought and a nought below it as two numbers.
+
+PICKS: none new of the game. The tool's AGREE 3, PAINT 12, APART 8 are steps of a byte of a picture, its own.
+Takes 0 made, 0 kept.
+
+NOT DONE (carried, and two changed): the cure of the T-joins of a cut mark's translucent layers (waits on the
+scene's word, or on (b)); the plain tell's two side boxes (row 4, new); a still of a strip across a straight
+side; the crescent (left, a pick); a line across a seen strip's near end; the tell's front on a closing wedge;
+a closing wedge with a closed hole beyond the foot; one bare px in V1's wash with the old stone on the upright
+phone; 21 to 112 px of the rim far from the strip changing in MARKS 87's sheet (cause unread); whether
+field.ts closes a narrow lee wedge of the Quake (UNKNOWN).
+
+
 ## MARKS 91: THE STRAIGHT BITS OF A LINE ARE LAID OVER THEIR NEIGHBOURS (THE LAP OF A LINE'S PIECES AT EACH MEETING); A SHEET FIRST, IN NO ROUND (Dec 6, 2026; written 9:13 PM MT, clock read)
 
 The lead, 8:42 PM MT: "the side line of the T-join at the rim, red first, a sheet first; then the lap of a
