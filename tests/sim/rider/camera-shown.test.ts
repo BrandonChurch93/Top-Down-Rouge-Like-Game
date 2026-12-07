@@ -7,7 +7,7 @@
 // pick of 1:30 AM MT): the offset moves a fixed length a tick at most, in the warning toward the would-be
 // spot's offset from the knight, from the lock on toward none.
 // The boss's own test of the law is tests/sim/boss/ringshown.test.ts; here it is only the camera's read.
-// TURNED BY THE LEAD'S RULING OF DEC 6, 2026, 10:05 PM MT (O902: in 22 of 25 warnings measured the would-be
+// TURNED BY THE LEAD'S RULING OF DEC 6, 2026, 10:05 PM MT (O902: in 22 of 26 warnings measured the would-be
 // spot jumped from one side of a prop to the other and the picture went after it; "through the warning the
 // camera aims at the knight held inside the maps walls and takes no props slide; from the lock it goes ONCE
 // to the locked centre at the glides own length"). The boss's part played here is what it was: the drawn
