@@ -7,6 +7,32 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## A LOOK, IN NO ROUND: THE FOX PLUNDER-RIDER'S KNIFE FLICK AT 60 A SECOND ON trial/t54 aa73b7e9; written Dec 6, 2026, 7:39 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+My open row, taken with the landing head's two figures handed (the lead's YES of 7:27 PM: the clip thrown away after the sheet, my floor of 1 GB held). Nothing of it is in a commit but this block; no file of the repo moved; the ride, the clips and the sheets lie under out/work/ (git ignores it).
+
+**How it was made.**
+- MEASURED, alone: `node tools/judged.mjs --ride LA1.6 --rider all --window wide --out out/work/fox/ride`, 7:21:48 to 7:24:53 PM, PASS: la1-6-all-seed-20261202-wide.json, 276,306 bytes, clear at step 43189, 136 checkpoints equal, data 0d23a57c1cc6. In no commit.
+- MEASURED, each alone: `npm run view -- --replay <that ride> --tick 13298 --clock step --window wide --clip 5 --no-still --keep-frames`, 7:25:51 to 7:29:12 PM, PASS: 1920 x 1080, 300 pictures at 60 a second, steps 13298 to 13597 (world ticks 13017 to 13316), 41 checkpoints met, 13,593,864 bytes, sha256 9cf28fba079c. And `--tick 14225 --clip 3`, 7:35:11 to 7:37:22 PM, PASS: 180 pictures, steps 14225 to 14404 (world ticks 13944 to 14123), 42 checkpoints met, 7,985,109 bytes, sha256 562d53635f2e. No hand is held in either (the recorder's `held` is empty).
+- Every still and crop is a kept picture of a clip: drawn by the recorder through the capture door at alpha 1 at its own whole step, the interface on; none by a bare window.game.draw().
+- MEASURED by the script that makes them (out/work/fox/sheet.mjs, a scout, not of the repo): the sheet of Knife Flick 1, "10 crops 220x170 ..., each different from every other (sha256 of its pixels)"; the sheet of Knife Flick 3, "8 crops 180x190 ..., each different from every other". The crops follow the fox by the ride's own state, so the ground under it moves from crop to crop: the proof says the crops are not one picture twice, it does not say the POSE differs. The poses are read by eye.
+- Disk: 2,097 MB free with the first clip's 300 pictures kept (1,505 MB; I had said about 2,600 MB at the least, STATED, and it was 500 MB less), 2,684 MB with the second's; both sets of pictures deleted; 3,564 MB free now.
+
+**What the ride does (STATED: figures of my own scouts out/work/fox/scout*.mjs, which step the stored ride through the rules; no test holds them).**
+- LA1.6's first boss is the Fox Plunder-Rider (Runner), warned at step 12861, fought from step 13061. Its loop as seen: Caltrop Spill, Knife Flick, Wheel and Gore. Four Knife Flicks before step 14760: tell from world tick 13047 (66 ticks), 13519, 13969, 14369 (54 ticks each); strike 15 ticks; recovery 24 ticks. Why the first tell is 12 ticks longer: UNKNOWN, not sought.
+- The knives leave the place the fox stood when the tell began (src/sim/boss/runner.ts l.742 to l.745, the lead's PICK of Dec 5, 12:39 PM, "keeps the look open"). At the release the fox has run on: 3.69 L from the knives' mouth in Flick 1 (236 px in the computer window at 64 px a L), 3.61 L in Flick 3.
+- Flick 1 is run along the top of the ring: the body's centre is 327 to 338 px under the top of the 1080 px window from the tell's first tick to the recovery's first.
+
+**What a player reads (STATED, by eye on the sheets and the clips).**
+1. THE WIND-UP IS DRAWN AND READS, where the fox is in the open (Flick 3): hand to the belt, three knives fanned over its head, the throw, the turn forward. Not one pose held, as the Shield Shove was.
+2. THE WHOLE MOUNT TURNS TO THE AIM AND RUNS BACKWARD. In Flick 3 the boar travels to the right in every crop (3.2 to 2.5 L a second); from the tell's first ticks to the strike's last its snout points LEFT, at the rider behind it, and it gallops on to the right tail first; in the recovery it is turned forward again. The card (game-plan/boss-cards/LA1-borderland-keep.md l.170) says "the fox twists round in the saddle": the fox does not twist against the boar, fox and boar face the aim together.
+3. THE KNIVES COME OUT OF THE GROUND, NOT OUT OF THE HAND. The three lanes are told from the locked root and stay there while the fox rides on; at the release the knives are born 3.6 to 3.7 L from the fox (Flick 1: beside the knight, the fox far to the left; the still of world tick 13114).
+4. IN FLICK 1 THE FOX IS UNDER THE BOSS'S BARS from the tell to the recovery: the boar's body shows under the bar, the fox and its knives do not. The lanes on the floor are read whole. A body that runs the top of the ring stands taller than the room the view leaves under the bars.
+5. The lanes are painted about 72 px wide where the hazard is 0.25 L (16 px): by eye that is LR333's footprint (grown by 0.47 L a side), no fault.
+- UNKNOWN: whether a player meets 2, 3 or 4 in the first ten minutes of play (LA1.6 is the sixth level; I did not look for a Runner earlier). Whose row each is, is the lead's to say: 2 and 4 look like the scene's (which way a body is turned; the room under the bars), 3 is the PICK's own look.
+
+**Files (out/work/mail/fox/, each "... - trial t54 aa73b7e9").** Sheet "Knife Flick 3 in the open the mount turned to the aim" (2192x1319, sha256 182a4e1911d8); sheet "Knife Flick 1 the fox under the boss bar" (2240x824, 04ecb0231efa); whole views: Flick 1 in the tell, world tick 13091 (2ecfb405eb00), Flick 1 at the release, world tick 13114 (86bf121a00c2), Flick 3 at the release, world tick 14024 (6331f35323ef); the two clips (9cf28fba079c, 562d53635f2e).
+
 ## T54, THE LANDING HEAD aa73b7e9: tests/capture AND --check ON IT, BOTH GREEN; written Dec 6, 2026, 7:20 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 The lead's order of 6:59 PM: trial/t54 = aa73b7e9f403b2664d2dfdc6378907be9469f0f1 (tree 76adb56c; e962ba75 plus eight merges, my 8e283edd whole in it; 14 paths over mine, none of judged/, config/, tools/, tests/capture or src/capture, MEASURED by the diff). Mailed 7:11 PM and 7:20 PM.
