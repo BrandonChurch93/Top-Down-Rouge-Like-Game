@@ -2,6 +2,224 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 8:12 PM MT: THE PEAK ROW OVER THE NEW MAIN 6315bbcc (T54 landed): merged, a red of the merge found and mended, handed to the apps builder
+
+THE APPS BUILDER'S ASK of 5:26 PM: "YOUR 86743bcb51ad44029379611e1614965eea782810 DOES NOT MERGE OVER THE NEW MAIN
+d76bc4f5 ... CONFLICT in pipeline/PICTURE-MEMORY.tsv alone ... ASK: a child of yours over d76bc4f5 with the table
+recorded anew on the merged tree, its full sha to me; I join it into my one sha of the round after T54."
+
+1. THE MERGE f83378ac (5:36 PM): agent/packs-t53 e18a4919 (the handed 86743bcb and three report commits) with
+   a9f6e780 (main d76bc4f5 and the played row). Two files stood against one another, pipeline/PICTURE-MEMORY.page.json
+   and .tsv: taken as a9f6e780 holds them and the table made again by its tool, no line by hand; src/app/game.ts and
+   src/ui/paint.ts merged by themselves. The tree is a9f6e780's and my 7 paths (MEASURED, `git diff --stat`).
+   MEASURED on it, alone, 5:36:14 to 6:08:03 PM: tsc 0; the quick list 34 files, 228 passed, 0 failed, 3 expected
+   fail; build 0; the played check with --write 5:37:10 to 6:00:13 PM exit 0, 110 PASS, 0 FAIL, and NO file moved
+   (played ipad 112.3 MB beside its land at chest/chest_open, with LA1.10 241.6 MB of 290); the lost-context check
+   exit 0; THE STAND-IN CHECK RED, 6:00:14 to 6:07:11 PM, exit 1: line 2 on ride 1 of wide, ipad and phoneUpright:
+   "0 asked again; 67 asked for the first time ...: 0 before the ride stood, 0 in the ride, 67 from its end on ...
+   THE BYTES WAITED FOR THE RIDE'S END", the way back 84,243 ms waited for the hold.
+2. THE CAUSE, MEASURED 6:35 to 6:41 PM with a scratch copy of the check that printed the rules' steps frame by frame
+   (not in the tree): wide, 6:35 to 6:37 PM, green: the ride took its first step in the frame before the check's
+   Pause; ipad, 6:37 to 6:39 PM, RED: the ride stood 10 frames with no step, was paused, left and ended with no step
+   taken, and all 67 rows were asked from its end on; ipad again with the check as committed, 6:39 to 6:41 PM, green:
+   left after 2 steps. So: my block in src/app/game.ts hung `Kit.bring` on `riding.clock.tick > 0` (the lead's ruling
+   of 12:29 PM, "from the first step of the ride"), and a ride left before its first step never asked. Which comes
+   first, the check's Pause or the first step, is a race on this machine; the new main did not cause it (the text of
+   the cure merged whole in both files, read line by line), it moved the race.
+3. d4137d31 (tests/doorways/stand-in-check.mjs): line 2 prints the steps a ride had taken when it was left; no
+   assertion moved. 8c8b39dc (src/app/game.ts, ONE line of my own block in the apps builder's file, and its words):
+   PICK, marked in the file with the ruling's line: the bytes are asked from the first picture on which the ride may
+   step (its land entered: `!world.entering()`, the loop's own condition for a step), or at its end where it ends
+   before that. Easiest to undo: the step's count in the place of the two.
+   RED FIRST, as far as it goes: the red is the check's own line 2 on f83378ac, measured twice; it is a race, so no
+   run is red for certain before the mend. After it, the corner itself was met and held: ipad, ride 1, "left after 0
+   of the rules' steps", 12 of the 67 rows asked in the ride (7:38 to 7:45 PM, below).
+   MEASURED on 8c8b39dc, alone, 6:42:51 to 6:57:27 PM: tsc 0; quick list 34 files, 228 passed, 0 failed, 3 expected
+   fail; build 0 (944 files, 145,783,807 B); the stand-in check twice, exit 0, 54 PASS each: in all four windows of
+   both runs 12 or 13 of the 67 rows asked in the ride, none before it stood; the lost-context check exit 0, 21 PASS.
+   Its played ride was begun at 6:57 PM and KILLED at 7:02 PM, its 5th minute, for the lead's ride on the landing
+   head: thrown away.
+   THE WAY BACK IN THIS CHECK is 74 to 80 s (ride 1; 87 to 88 s on 86743bcb over the old main, 16 s on a head without
+   the cut): the check's ride is a second or two long and its line 200,000 B/s, so the bytes cannot have come; the
+   way back after a real ride is the ride-first measure's (round T53, below), NOT RUN again on this tree.
+4. THE BASE MOVED UNDER THE ASK: T54's landing head trial/t54 aa73b7e9 was pushed at 6:59 PM and main became
+   6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 at 8:06 PM (tree 4f1f29bd; against aa73b7e9 it differs by work/PICKS.md
+   alone, MEASURED by `git diff-tree`). T54 moved pipeline/PICTURE-MEMORY.tsv again, so a child over d76bc4f5 would
+   have met the apps builder with the same clash a second time: said to him at 7:32 PM, the child is over the new main.
+   cb350d69 (LOCAL, never pushed, a trial head merged for the measure alone): 8c8b39dc merged with aa73b7e9, no file
+   against another; its tree is aa73b7e9's and my 7 paths.
+   MEASURED on cb350d69, alone on my machine, 7:31:33 to 8:09:44 PM: tsc 0; the quick list 34 files, 228 passed, 0
+   failed, 0 skipped, 3 expected fail; build exit 0 (dist 945 files, 145,715,337 B); the ledger --check PASS, peak
+   281.1 MB of 300; the stand-in check twice, 7:32:24 to 7:38:47 and 7:38:47 to 7:45:18 PM, exit 0, 54 PASS, 0 FAIL
+   each; ride 1 by window (wide, ipad, phoneUpright, phoneSideways), rows asked in the ride of the 67 left and the
+   steps the ride had taken when it was left: first run 12 (2 steps), 13 (1), 18 (2), 18 (3); second run 12 (1),
+   12 (0 STEPS: the corner itself, held), 12 (2), 12 (1); none before the ride stood, none asked again; the way
+   back's first frame 74,156 to 79,599 ms on the check's line; the lost-context check exit 0, 21 PASS, 0 FAIL;
+   THE PLAYED RIDE with --write, 7:46:11 to 8:09:44 PM, exit 0, 110 PASS, 0 FAIL, and NO FILE MOVED: the table and
+   page.json stand to the byte as main holds them (played ipad 112.3 MB beside its land at chest/chest_open, with
+   LA1.10 (129.4 MB) 241.7 MB of the tripwire's 290).
+5. THE HANDED TREE: d0410c33 = 8c8b39dc merged with main 6315bbcc, no file against another; against cb350d69 it
+   differs by work/PICKS.md alone (MEASURED, `git diff-tree`), against main by my 7 paths: src/app/game.ts,
+   src/ui/paint.ts, tests/doorways/picture-forecast.test.ts, ride-first-kit.test.ts, ride-first-measure.mjs,
+   stand-in-check.mjs and this report. MEASURED on d0410c33, alone, 8:10:42 to 8:11:12 PM: tsc 0; the quick list 34
+   files, 228 passed, 0 failed, 3 expected fail; the ledger --check PASS. The build, the stand-in check, the
+   lost-context check and the played ride were NOT run again on it: they stand from cb350d69, whose tree differs by
+   work/PICKS.md alone. This report's commit comes after and moves no other file.
+NOT RUN on the handed tree or its twin: the whole npm test, the page check, the draw-cost check, the ride-first
+measure (the way back after a real ride, the frames with and without the asking: figures of 86743bcb, round T53).
+PICKS: 1 new, src/app/game.ts (the block beside `brought`): the bytes asked when the land is entered or at the
+ride's end (the lead's ruling of 12:29 PM MT, "from the first step of the ride", names no ride that takes none).
+The picks of 86743bcb stand as mailed then. MANIFEST not moved. Free disk 4.1 GB.
+THE LEAD'S WORD of 4:50 PM stands as it was: "the peak row 86743bcb rides through the apps builders one sha ...;
+you merge nothing into it": 86743bcb itself is untouched; this child is made on the apps builder's ask.
+
+## Dec 6, 2026, 7:30 PM MT: T54, THE LANDING HEAD trial/t54 aa73b7e9: the played ride PASS, 110 of 110; no file moved
+
+THE LEAD'S ORDER of 6:59 PM: "THE LANDING HEAD OF T54 IS PUSHED: trial/t54 = aa73b7e9f403b2664d2dfdc6378907be9469f0f1
+(tree 76adb56cf686a1c8994070c2979687dc6679dc82 ...; it is e962ba75 plus eight merges of cures ...). NO RED IS EXPECTED
+on it ... K1: your played ride on this head as on e962ba75 ...: the two should pass now. Mail PASS and FAIL counts with
+every FAIL by name, high. If a file of yours must move, ONE commit over this head, named to me."
+The order came at the 5th minute of my own played ride on the mended peak row (8c8b39dc): killed at 7:02 PM, thrown
+away. The head fetched by its full sha (free disk 3.99 GB before, 3.87 GB after), its tree read back as 76adb56c.
+MEASURED, alone on my machine: 7:03:18 to 7:04:15 PM tsc 0; the quick list 33 files, 218 passed, 0 failed, 0
+skipped, 3 expected fail; build exit 0 (dist 945 files, 145,714,199 B); the ledger --check PASS, peak 281.1 MB of 300.
+THE PLAYED RIDE with --write, 7:04:15 to 7:27:19 PM: exit 0, 110 PASS, 0 FAIL; the two lines red on e962ba75 green
+(ipad: the change by Next, LA1.1 to LA1.2, peak 181.3 MB; by Retry 178.8 MB; the lord's Victory by Retry 240.6 MB).
+NO FILE MOVED, no commit of mine over the head: played ipad 112.3 MB beside its land at chest/chest_open, with
+LA1.10 (129.4 MB) 241.7 MB of 290. Mailed at 7:27 PM.
+AFTER IT, 7:27:25 to 7:30:42 PM: the stand-in check exit 0, 54 PASS, 0 FAIL (the menu's first frame after the press,
+ride 1: 16,573; 15,996; 15,942; 16,112 ms); the lost-context check exit 0, 21 PASS, 0 FAIL.
+NOT RUN on this head: the whole npm test, the page check, the draw-cost check. MAIN became 6315bbcc at 8:06 PM (read
+from origin): THE DRAW-COST ROW ON IT IS OWED (packs moved), next on my bench.
+
+## Dec 6, 2026, 6:34 PM MT: T54, THE FIRST HEAD trial/t54 e962ba75: my list all green; the played ride RED BY THE JUDGED SET ALONE; no file moved
+
+THE LEAD'S ORDER of 5:49 PM: "trial/t54 e962ba75c77e4f9792a787d091bdc48c9725fc5b (over main d76bc4f5; 31 merges and
+one commit of the trial that moves pipeline/PICTURE-MEMORY.tsv alone ...). YOUR ORDER, as for T53: your list on this
+head; the played ledger with its write; ONE commit over the head if a file moves, named to me with its files;
+a9f6e780 is in it."
+LATE BY 19 MINUTES: the order met the played ride of the apps builder's ask (the entry above) at its 13th minute; I
+let it end (6:08 PM) rather than throw it away. Said to the lead.
+THE HEAD: fetched by its full sha (free disk 4.13 GB before, 3.88 GB after the checkout), tree
+1f30d5d248c2d3f99ce631d2066d744530fd08be; a9f6e780 is its ancestor (MEASURED, `git merge-base --is-ancestor`).
+
+MY LIST, MEASURED, alone on my machine, 6:08:55 to 6:13:00 PM: `npx tsc --noEmit` 0; the quick list 33 files, 218
+passed, 0 failed, 0 skipped, 3 expected fail; `npm run build` exit 0 (dist 944 files, 145,714,103 B); the ledger
+`--check` PASS, peak 281.1 MB of 300 (the base 71.2, LA1.10 129.4, whole 193.5, 327 pictures); the stand-in check
+6:09:48 to 6:12:07 PM, exit 0, 54 PASS, 0 FAIL (the menu's first frame after the press, ride 1: 16,276; 15,556;
+16,151; 16,114 ms); the lost-context check exit 0, 21 PASS, 0 FAIL.
+
+THE PLAYED RIDE, `node tests/doorways/picture-memory-check.mjs --write`, MEASURED, alone, 6:13:00 to 6:34:24 PM:
+exit 1; 104 lines PASS, 2 FAIL, both one refusal: "ipad: the change of level by Next
+(judged/la1-1-none-seed-20261202-ipad.json) was not ridden: This replay was made on the data set
+133022e5c3c785c4268157044180b2667a52f00a4d95a51affffc7837d3a38de; the data set here is
+0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0. It is refused and not played", and the same by
+Retry. No other line red in any of the four windows. src/data/MANIFEST.json on the head says dataSetHash
+0d23a57c... (read); on main d76bc4f5 the same check rode the same file green (my ride of 5:37 to 6:00 PM). Which
+piece of T54 moved src/data: UNKNOWN, not searched.
+By the lead's standing word ("If a test of yours that reads replays/ or judged/ is red on the head, tell me and do
+not mend it") told at 6:23 PM, nothing mended. The lead at 6:34 PM: the judged set recorded anew is the capture
+builder's 646955063e389c62e766c7398e8e74f0a3bc5422; "When I name the landing head, ride your played ride once more
+on it".
+NO FILE MOVED: the check wrote pipeline/PICTURE-MEMORY.page.json from the 4 of 4 windows and the ledger was made
+again; `git status` showed no change (played ipad 112.3 MB beside its land at chest/chest_open, with LA1.10
+241.7 MB of 290). NO ROW is claimed from it: the ride was red.
+NOT RUN on this head: the whole npm test, the page check, the draw-cost check. Free disk 3,871,289,344 B.
+
+## Dec 6, 2026, 5:35 PM MT: DEFEAT ON BLACK ON THE WAY BACK: the two ways measured, a sheet first; my pick STILL; nothing committed
+
+THE LEAD'S RULING of 12:49 PM: "on the way back nothing of Defeat stands alone on black. Either the whole of
+Defeat is held as it stood at the press (its stilled field under it) until the menu is laid, or panel and picture
+leave together with the field. Which costs less in picture memory and in frames is yours to measure; name your
+pick with one still of each way"; 3:14 PM: "the two ways after T53, a sheet first"; YES at 4:50 PM.
+
+THE CAUSE (read on main d76bc4f5, src/app/game.ts `paint` and `refresh`): at the press the ride is left; the land
+is let go (`world.end()`) and the field hidden, while the composed Defeat stays (the screen is `stale`) until the
+menus' pictures are made. The wait is the making of pictures: 0 files are asked after the ride's end (the menus'
+files come in the wait after RIDE).
+
+HOW IT WAS MEASURED. EVERY FIGURE OF THIS ENTRY IS STATED: a scratch patch of src/app/game.ts (the apps builder's
+file; the way named in the address, `?way=leave|still|hold`, none: today's) and a scratch tool (a copy of
+tests/doorways/ride-first-measure.mjs with a press on Defeat, a still in the page and the line THE WAY BACK), both
+outside the tree and in no commit; no test holds a figure. The build of the patched tree against the true build of
+d76bc4f5 for `today`. Chromium 159.0.8154.6, SwiftShader, 4 cores; LA1.1, a ride of 2 s, the press 8 s after Defeat.
+
+THE FOUR WAYS, the iPad window 2048x1536, the slow line (1,500,000 B/s); the card held 171.5 MB on the result
+screen and 87.5 MB with the menu laid, in every way:
+
+| way | what the player sees | card in the wait | card with the kit's bitmaps, from the second frame, at most | press to menu |
+|---|---|---|---|---|
+| today | Defeat (panel and fallen knight) alone on black | 76.8 MB | 201.5 MB | 2.3 to 2.6 s |
+| leave | all black: panel and picture leave with the field | 72.0 MB | 212.3 MB | 1.5 to 2.3 s |
+| still | Defeat whole over ONE picture of its field, as at rest | 89.3 MB | 214.1 MB | 2.7 to 3.7 s |
+| hold | Defeat over the land, kept and drawn live | 145.1 MB | 269.8 MB | 2.9 to 3.8 s |
+
+- still: one RenderTexture of the canvas's size (12.5 MB on this window), made in the first frame after the press,
+  laid under the composed Defeat; the land let go as today; destroyed when the menu is laid (1 made a ride).
+- hold: the land's 10 textures (68.3 MB on LA1.1) stay until the menu; with LA1.10's land (129.3 MB) about 331 MB
+  by sum, over the tripwire's 290; and it delays the let-go the lead ruled on ("under Defeat nothing of the land is
+  let go" stands; this holds it BEYOND the press).
+- the frames of this window are 0.7 to 1.5 s each on this card: they say nothing of an iPad's.
+
+FRAMES, the window 320x180, a fast line, three rides of each way, ALONE, 5:31:28 to 5:34:04 PM:
+
+| way | frames press to menu | ms press to menu | frames over 33 ms | longest frame | card with bitmaps, from the second frame, at most |
+|---|---|---|---|---|---|
+| today | 10, 11, 12 | 249, 191, 270 | 3, 0, 2 | 56.4 ms | 246.7 MB |
+| leave | 10, 10, 10 | 185, 194, 196 | 2, 2, 1 | 51.6 ms | 273.0 MB (one ride of three; 238.9, 232.7 the others) |
+| still | 14, 10, 11 | 279, 176, 287 | 3, 0, 4 | 52.3 ms | 248.2 MB |
+| hold | 10, 9, 10 | 370, 185, 269 | 3, 1, 4 | 145.6 ms | 314.7 MB |
+
+Today, leave and still lie inside one another's spread; hold has the one long frame and the memory.
+At 1024x768 today's way back is about 0.8 s (Defeat alone on black 390 to 679 ms).
+
+MY PICK: STILL. Leave costs least (4.8 MB under today in the wait, and the quickest), but it is a wholly black
+screen for 1.5 to 2.3 s on this card; still costs 12.5 MB more than today at the card's LOW point (89.3 MB against
+171.5 MB on the result screen), far under every line, and the player sees Defeat as it stood. Hold is out by memory.
+Both still and leave keep the ruling's letter; the pick is the lead's to take.
+
+THE SHEET: one JPG of six stills (929,351 B): Defeat at rest, today, leave, still, hold on the way back, the menu
+laid; mailed to the lead at 5:34 PM and, with the scratch text, to the apps builder at 5:35 PM in one line (the
+file is his). Not committed: a new proof is the lead's to order.
+
+THE LEAD'S RULING of 5:42 PM: "RULED, your pick: STILL. Defeat stands whole over ONE picture of its field of the
+size of the canvas from the press until the menu is laid; the land is let go as today; the picture is let go when
+the menu is laid. LEAVE is out ...; HOLD is out by memory ... The cost is accepted: 12.5 MB at the low point of the
+card ... It is the row of the apps builder, red first, for the round after T54: a test holds that between the press
+and the first frame of the menu no frame draws the panel without the picture of its field, and that the picture is
+let go with the menu laid; Victory goes the same way and is measured too." Passed to the apps builder at 5:44 PM in
+one line, with the word that the figures are mine and STATED.
+THE SIDE FINDING ruled a fault (the same mail), its owner to be named by me: by my reading the apps builder, not G2:
+src/ui/binders/results.ts `rise` lays the shares the app tells (`resultsRise`; "the three lengths ... are the
+app's"), and after the press src/app/game.ts holds the stale screen and composes no more, so the last shares stand.
+Said to him (5:44 PM) and to the lead (6:13 PM). Also seen on the sheet and known before (the lead's word): on the
+iPad the picture of the fallen knight lies alone at the left edge of the field, off the panel.
+
+THE SIDE FINDING as I found it: a press made while Defeat still rises freezes the half-risen panel for the way back (the
+rise lives in the composed screen; src/ui/binders/results.ts `rise`).
+
+NOT RUN: Victory; the three other windows; any land but LA1.1; a real iPad; the whole npm test. One leave ride of
+5:24 PM was worked beside (a picture converted) and is thrown away; its second, 5:26 to 5:27 PM, stands.
+
+## Dec 6, 2026, 5:31 PM MT: THE LEAD'S QUESTION of 5:29 PM: the room under the 297 line on main d76bc4f5
+
+MEASURED, 5:30 PM, the ledger's own `measure` on d76bc4f5's public/ (the same measure as `--check`, and as the
+sheets builder's): the peak 281,046,759 B, the base's loaded bytes 71,229,772 B; the room under 297,000,000 B is
+15,953,241 B. A base picture of 278,640 B more fits (15,674,601 B left); one of 1,218,240 B more fits (14,735,001 B
+left); both together fit (14,456,361 B left). The ledger was not made to read dist/. Mailed at 5:31 PM.
+
+## Dec 6, 2026, 5:03 PM MT: THE DRAW-COST ROW on main d76bc4f5 (T53 landed: packs moved)
+
+`node tests/doorways/draw-cost-check.mjs`, MEASURED, alone, 4:49 to 5:03 PM: exit 0, PASS. The densest stored ride
+of the iPad window's own: judged/la1-1-none-seed-20261202-ipad.json, 154 bodies at step 39385; 100 pictures after
+20 that warm the page; 2048x1536, SwiftShader.
+- draw calls a frame 31.73 (the same in each of 3 runs; median 30, 24 to 46); main 7e5612b0: 31.61;
+- the frame's time at the 95th of 100: 508.50 ms, the middle of 520.30, 508.50, 485.90 (7e5612b0: 510.70 ms);
+- by the body 3.90 ms (107 to 154 bodies);
+- the step of the rules: mean 3.00 ms (2.95, 3.06, 2.99), the 95th 4.70, the worst 13.10; 0 of 300 over the step's time;
+- state equal at step 39434 in each run.
+No second site was named: nothing is judged beside it. It stays out of every seams list (the lead's word).
+
 ## Dec 6, 2026, 4:48 PM MT: T54, THE PLAYED ROW HANDED IN: a9f6e780c2b050b5cf5c07ef1f0f2a0b8b9a1094 (agent/packs-t53-row), one child of the new main
 
 THE LEAD'S ORDER of 4:46 PM: main is d76bc4f5fa369c3bba11f42389b0def180772ee1 since 4:33 PM (T53 landed: the
