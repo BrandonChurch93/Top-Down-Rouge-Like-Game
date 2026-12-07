@@ -3,6 +3,89 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AX: THE OTHER READING OF THE CLOCK, BEHIND A SECOND SWITCH THAT IS OFF (laneDread); THE CAMPAIGN'S RECORD KEPT AT bots/records/ (Dec 7, 2026, 2:20 AM MT)
+
+The lead's orders: 9:47 PM Dec 6 ("the other reading (a mark about to hurt charged more, none less) is your next row
+after the campaign, red first, with the same three rows of the probe") and 1:23 AM Dec 7 (the record of every ride
+may lie at bots/records/campaign-la1-DATASET8-DATE.json, one line in bots/README.md, one commit with the next sha).
+ONE sha over main 82bb6099 (T55): agent/riders-t56, the sha of this report's commit = e7ead2c2 (RIDERS-AW) + two commits. No switch is asked
+ON: both switches of the clock are off in every stored, judged and table ride, and no command of bots/ names either.
+
+### What is built
+
+- `MindOptions.laneDread` (bots/policy.ts), absent = off; `Mind.laneDread`. On, `placeCost` charges a place he
+  would be at while a read mark hurts (or within one stretch of the way of it: the same test as the first reading's)
+  one over `OWN.earlyShare` times what it costs today, and every other place what it costs today. PICK, marked in
+  the code: how much more is the first reading's share turned over, so that either switch sets "in a mark that
+  hurts" and "in a mark that does not hurt yet" as far apart as the other; no new weight is typed. To undo: the
+  switch off. The two switches are apart: each may be on alone (both on was not probed).
+- tests/bots/lane-dread.test.ts, 4 tests, RED FIRST: 1:15:24 AM, 2 of 4 red before the build (the switch not there;
+  between two read lanes he did not ride away from the one about to fly), 4 of 4 green after. They hold: off when
+  not named and named by no file of bots/ but policy.ts; off, he steers by where the lanes lie alone; on, between
+  two read lanes he crosses the one that flies later; on, where neither lane hurts within his look ahead, or both
+  do, he steers as with the switch off.
+- `node bots/campaign.mjs --keep YYYY-MM-DD` (bots/campaign-ride.ts `keptRecordOf`, `KEPT_FOLDER`): the record is
+  written under bots/records/ as well, named by the land, the first 8 of the data set and that day; the day is a
+  word of the command, never read from the machine. tests/bots/campaign.test.ts holds the word and the name.
+  MEASURED: `node bots/campaign.mjs --to LA1.1 --seeds 2 --keep 2000-01-01`, 2:02:32 to 2:04:37 AM, exit 0, wrote
+  bots/records/campaign-la1-0d23a57c-2000-01-01.json, byte for byte the record under out/ (cmp); the trial file is
+  removed.
+- bots/records/campaign-la1-0d23a57c-2026-12-07.json: the record of the campaign of RIDERS-AW (674,673 bytes,
+  sha256 afbaea1a...c5d0d, the same as the file the campaign wrote under out/ on 814a07d4), with its line in
+  bots/README.md. It was written under out/ by the command and laid here byte for byte: --keep did not exist when it
+  rode. No test and no code reads it.
+
+### The probe, the same three rows (STATED: a builder's own probe, /tmp/t55/clock.mjs, no test holds a figure of it)
+
+On 4f868d54 (the first of the two commits; the second moves nothing the rider reads), 20 whole rides a row for
+each side, 4 abreast, nothing else on the machine: LA1.4 1:16:09 to 1:43:15 AM, LA7.5 1:43:15 to 2:00:50 AM. The
+"off" side gave the very figures it gave on 37e4a399 (RIDERS-AV), ride for ride. "First reading" is the row of
+RIDERS-AV with laneClock on.
+
+| Row | Side | Bolts read and hit | Bolts unread and hit | Burst hits | Health lost to the burst | Died in her fight | Clears of 20 |
+|---|---|---|---|---|---|---|---|
+| LA1.4, rider all | off | 13 | 3 | 16 | 114.6 | 0 | 20 |
+| | first reading | 1 | 5 | 6 | 47.4 | 0 | 20 |
+| | other reading | 0 | 5 | 5 | 37.1 | 0 | 20 |
+| LA1.4, rider none | off | 31 | 16 | 47 | 506.3 | 2 | 15 |
+| | first reading | 12 | 32 | 43 | 441.7 | 0 | 17 |
+| | other reading | 0 | 14 | 14 | 149.6 | 1 | 18 |
+| LA7.5, rider all | off | 0 | 6 | 6 | 133.7 | 1 | 18 |
+| | first reading | 1 | 12 | 13 | 288.8 | 0 | 18 |
+| | other reading | 1 | 7 | 8 | 177.6 | 0 | 18 |
+
+- My reading, STATED: the other reading mends the read bolts of the Marksman (13 to 0 and 31 to 0) and does NOT
+  double the unread ones, which the first reading did (16 to 32; here 16 to 14). At the Courtier (LA7.5) it is
+  about level with off (6 to 8 burst hits; twenty rides, no interval drawn) where the first reading doubled them.
+  Of the two it is the one I would ask ON, in a round that stores the rides anew; I do not ask it now.
+- Every table that counts harm still carries the two lines (blind to a wind-up with no mark; the Marksman's
+  steering): both switches are off, so nothing of them is mended in a table.
+- NOT TRACED: why the unread bolts hit as they do with either switch; both switches on together.
+
+### MEASURED on afe608fa (the tree of the hand-in but for this report), alone
+
+- Tree fcda18e731376c177fcb26957c8823c315aaecec, commit afe608faa2639c1c19e563e4a1f2d42ce75bb44b, `git status`
+  clean but for the scratch out/t54/.
+- BOTH SWITCHES OFF MOVE NO STORED RIDE: `GIT_NO_LAZY_FETCH=1 node bots/run.mjs --record out/t54/rec8` (scratch,
+  never committed; nothing of replays/ is written), 2:04:56 to 2:14:27 AM, exit 0, 6 runs in 568.8 s: each of the
+  six equals its stored file in its inputs, its steps and its end (6 of 6). The checkpoints' hashes and
+  buildCommit differ, as in every recording: they carry the commit.
+- `NO_COLOR=1 npx vitest run tests/bots`, 2:14:27 AM on: 33 files, 390 tests, all green, 265.2 s (384 on the merge
+  ff9ea356; the six more: lane-dread 4, campaign 1, limits 1 for the new file). `npx tsc --noEmit -p .` exit 0.
+  `npm run build` exit 0 (dist/ 988 files; paths not relative 0; outside addresses that could be loaded 0). End
+  2:19:27 AM.
+- The record: `sha256sum bots/records/campaign-la1-0d23a57c-2026-12-07.json` = the sum of /tmp's copy of the
+  campaign's own file (afbaea1aae035a74360f7d921fd12eb7e701e981c8d1b7b0bb503da4c28c5d0d); its own head names commit
+  814a07d48e2aed1cd5250e73f5a8a3e27c7b5263 and the data set 0d23a57c1cc6...; 674,673 bytes, under the 2 MB of a
+  replay and far under 50 MB.
+
+### NOT RUN, NOT DONE
+
+- The whole npm test (no owner runs it before a hand-in); the gate; replay --all-rates; determinism.
+- The campaign on T55's main; lands 2 to 8. No stored ride is recorded anew (the lead records once on the join).
+- The measure of LA1.5 that splits the harm by its source (the lead's yes of 1:35 AM): next, after this sha.
+- The chests a rider who fights reaches on LA1.3 (the lead's line of 1:48 AM): with the next ride of level 3.
+
 ## RIDERS-AW: THE CAMPAIGN OF LAND 1 ON MAIN 6315bbcc (T54) WITH MY TWO PIECES, THE SWITCH OFF; THE LORD'S ROW O1888 (Dec 7, 2026, 1:14 AM MT)
 
 The lead's order (5:11 PM and 9:47 PM, Dec 6). `GIT_NO_LAZY_FETCH=1 node bots/campaign.mjs --out
