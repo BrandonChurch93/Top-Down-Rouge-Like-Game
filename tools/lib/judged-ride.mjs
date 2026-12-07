@@ -401,6 +401,21 @@ export function namedWhole(state, picture) {
   return names;
 }
 
+/**
+ * Whether the body of a state's fight stands WHOLE in the view: the fight's own enemy (BossFight.enemyId; -1
+ * in a boss's warning, before it stands), its picture under the top strip, inside the view's sides and foot
+ * and under no part of the interface. False where no fight stands or its body is not in the field.
+ */
+export function fightWhole(state, picture) {
+  const fight = state.boss;
+  if (fight === null || fight === undefined) return false;
+  const own = state.enemies.find((e) => e.id === fight.enemyId);
+  if (!own) return false;
+  const { parts, bodyBox, whole, under } = pictureBoxes(state, picture, []);
+  const box = bodyBox(own.pos, own.radius);
+  return whole(box) && !under(box, parts);
+}
+
 /** The places the knight's pace is kept to: a share of the mount's speed, so that a last bit lost in a sum is no slower ride. A measure of this tool. */
 const PACE_PLACES = 6;
 
@@ -466,7 +481,7 @@ export function factsOf(state, step, measures = {}, events = [], dying = []) {
   const standing = barriersOf(state);
   return {
     step, inView, overlay: overlay === null ? null : overlay.kind, stage: overlay !== null && typeof overlay.stage === 'string' ? overlay.stage : null,
-    paused: state.run.pause !== null, boss: boss === null ? null : { fight: boss.fight, last: boss.last, stage: boss.stage }, bossMarks, ended: state.run.end !== null,
+    paused: state.run.pause !== null, boss: boss === null ? null : { fight: boss.fight, last: boss.last, stage: boss.stage, phase: boss.phase ?? 1, phases: boss.phases ?? 1, whole: measures.picture ? fightWhole(state, measures.picture) : false }, bossMarks, ended: state.run.end !== null,
     pace: mountSpeed > 0 ? Number((Math.hypot(state.rider.vel.x, state.rider.vel.y) / mountSpeed).toFixed(PACE_PLACES)) : 0,
     held: state.build.weapons.map((w) => `${w.item}:${w.rank}:${w.form}`).join(','),
     mutation: stages.map(([element, stage]) => `${element}:${stage}`).join(','),
