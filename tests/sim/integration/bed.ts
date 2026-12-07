@@ -514,6 +514,14 @@ export interface Facts {
   weapons: { hits: number; dealt: number; byWeapon: Record<string, number>; carried: string[]; relics: string[]; evolved: number; fused: number };
   boss: {
     warnings: number; fieldCleared: number; ringsLocked: number; openings: number; killed: number; startTicks: number[]; killTicks: number[];
+    /**
+     * The fights that ended with no kill (the event bossEscaped; CONTRACT 3, B5), in the order told: the
+     * fight's place in the level's row, its card, the world's tick as it stood after the step that told
+     * it, and the health of the fight's own body as the bed last saw it standing (`bodyLast`: after the
+     * step before, since the body is out of the list by the telling); null where the bed saw none.
+     */
+    escapes: { fight: number; card: string; tick: number; hp: number | null; maxHp: number | null }[];
+    bodyLast: { hp: number; maxHp: number } | null;
     /** The tick of each opening's start, and each tick on which helpers were called (a rally). */
     openTicks: number[]; rallyTicks: number[];
     /** In a fight: the most helpers standing at once, how many stood at each opening's start, and the rider's hits by attack and class. */
@@ -555,7 +563,7 @@ function newFacts(): Facts {
     director: { spawned: {}, mostBodies: 0, elitesArrived: 0, events: 0 },
     enemies: { hazards: 0, killed: 0, helpersKilled: 0, removed: 0, kills: 0, leftAtEnd: 0 },
     weapons: { hits: 0, dealt: 0, byWeapon: {}, carried: [], relics: [], evolved: 0, fused: 0 },
-    boss: { warnings: 0, fieldCleared: 0, ringsLocked: 0, openings: 0, killed: 0, startTicks: [], killTicks: [], openTicks: [], rallyTicks: [], mostHelpers: 0, helpersAtOpen: [], hitsBy: {}, takenBy: {}, marks: [], lastHazard: -1, standing: [], helpersLast: 0 },
+    boss: { warnings: 0, fieldCleared: 0, ringsLocked: 0, openings: 0, killed: 0, startTicks: [], killTicks: [], escapes: [], bodyLast: null, openTicks: [], rallyTicks: [], mostHelpers: 0, helpersAtOpen: [], hitsBy: {}, takenBy: {}, marks: [], lastHazard: -1, standing: [], helpersLast: 0 },
     cards: { xp: 0, levels: 0, runLevel: 0, hands: 0, picks: 0, skips: 0, tools: 0 },
     chests: { dropped: 0, opened: 0, collected: 0 },
     field: { pickups: {}, quarters: 0, gold: 0, banked: 0, lines: {}, gemsLeft: 0, coinsLeft: 0 },
@@ -653,6 +661,18 @@ function round(n: number): number {
 }
 
 /** What a fight did to the rider and how many helpers stood: read after each call, while a boss stands in its ring. */
+/** The fights that ended with no kill, each with its body's health as last seen (Facts, boss.escapes). */
+function escapeFacts(facts: Facts, events: readonly SimEvent[], state: State): void {
+  for (const e of events) {
+    if (e.type !== 'bossEscaped') continue;
+    const last = facts.boss.bodyLast;
+    facts.boss.escapes.push({ fight: e.fight, card: e.card, tick: state.clock.tick, hp: last === null ? null : last.hp, maxHp: last === null ? null : last.maxHp });
+  }
+  const fight = state.boss;
+  const own = fight === null ? undefined : state.enemies.find((e) => e.id === fight.enemyId && !e.gone);
+  facts.boss.bodyLast = own === undefined ? null : { hp: own.hp, maxHp: own.maxHp };
+}
+
 function fightFacts(facts: Facts, events: readonly SimEvent[], state: State): void {
   if (state.boss === null || state.boss.stage !== 'fight') return;
   let helpers = 0;
@@ -1464,6 +1484,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     note(solidFaults(state, solidWatch, facts.solids));
     note(postFaults(state, postWatch, facts.posts));
     countEvents(facts, report.events);
+    escapeFacts(facts, report.events, state);
     fightFacts(facts, report.events, state);
     watchRing(facts.ring, ringWatch, state, report.worldTick);
     noteWay(facts.way, state);
