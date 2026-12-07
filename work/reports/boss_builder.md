@@ -1,5 +1,104 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 85: THE KEPT TURN IS LOCAL (the lead's ruling of 5:23 AM), RED FIRST AT THE PLACE OF LA8.3; A RULE MOVER; NO STORED RIDE MOVED BY IT (Dec 7, 2026, 6:06 AM MT)
+
+THE HEAD: agent/boss-39, ONE sha over J 84 (f50044b6): 4ea10833 (the tests, red), 946874fb (the rule and
+the tests as they stand), and this report. `git diff --stat f50044b6 946874fb` names 2 files, both mine:
+src/sim/boss/index.ts and tests/sim/boss/kept-turn.test.ts (new). Not src/data/MANIFEST.json. Never
+rebased, never forced.
+THE BRANCH STILL HOLDS J 82'S THREE REDS (the three stored rides J 82 moves, to be made anew by the
+capture builder in the round after): it does not go to A before they are green.
+
+THE RULING (the lead, 5:23 AM): "RULED: YES, CURE 4, your pick: the kept turn is dropped where the kept
+solid lies beyond the feelers length, the number read by name; red first at the place of LA8.3."
+
+THE RULE (index.ts, wayRound, l.2877; one line, `near`, l.2883): a boss or a giant that keeps a turn round
+a solid keeps it only while the clear ground between its body's rim and the solid's is no more than
+`ground_enemy_feeler_ahead_L` (the kit's `feelerAheadL`, read by name; no figure typed). Farther off the
+turn is dropped (the turn, its solid, and that it was turned once) and the way is felt for anew on the same
+tick. Within the feelers' length nothing is changed.
+  PICK, NEW (index.ts l.2872; BALANCE-feel.md l.331 and the ruling name the feelers' length and not from
+  where the solid's distance is taken): from the body's rim to the solid's rim, as every gap of a ground
+  body and a solid is taken (solidGap). To undo: drop `near`. HELD by a test and a mutant (K5).
+
+RED FIRST (4ea10833, `npx vitest run tests/sim/boss/kept-turn.test.ts`: 2 failed of 2):
+  - a boss put back from the solid it keeps a turn round walked square to the way at the knight (fight 0,
+    off -1: 0.153 of its step along the way, 1 asked);
+  - the place of LA8.3 (the knight still at (12.36, -17.64), the worst place of J 83's lattice): the Titan
+    ended the two rests farther from him than it began them: 5.149 to 5.156 L, 5.156 to 5.173 L.
+THE TESTS AS THEY STAND (946874fb, tests/sim/boss/kept-turn.test.ts, 3 tests; the bound is the kit's
+number read by name, the places are a grid of the test's own):
+  1. beyond the feelers' reach by one step of the grid (2 fights, the solid on the way and to either side):
+     the next step it walks is straight at the knight, the solid still between them;
+  2. within the feelers' reach by one step of the grid: the turn is kept, a side the ring's wall turned it
+     to as well (the turn, its solid and "turned once" stand, and the step goes along that side);
+  3. the place of LA8.3 on the level's real field, 4 loops: every rest in an attack's place, not given
+     ground in, begun with the drum beyond the feelers, ends nearer the knight than it began. MEASURED now:
+     1 such rest, 5.109 L from him, then 2.548 L.
+  MUTANTS (/tmp/j82/mut85.py over kept-turn, steer, charge-short-lane; 11 tests): 5 of 5 RED. K1 the turn
+  kept however far (the cure undone): 2 failed. K2 kept only beyond the feelers: 3 failed. K3 no turn kept
+  at all: 1 failed. K4 kept only in touch: 1 failed. K5 the distance taken from the body's middle: 1
+  failed. (Before test 2 was written K3, K4 and K5 lived: that is why it was written.)
+
+CLAUSE (a), THE WHOLE LATTICE OF LAND 8 AGAIN, ALONE, niced, on 946874fb: `STILL_KNIGHT=all nice npx
+vitest run tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`: 5 passed, 17 skipped, 188.58 s.
+NO WAIT GROWS. Beside J 83's (and J 84's, the same):
+  | field | longest wait, J 83 | now | with the drum lying | with none lying, J 83 | now | a loop with nothing told, J 83 | now |
+  | LA8.3 | 8.95 s | 8.95 s (the knight at (-12.64, -16.64)) | 6.80, 6.80 | 3.10 | 3.10 | 80 | 80 |
+  | LA8.6 | 8.95 s | 8.95 s | 6.80, 6.80 | 3.10 | 3.10 | 80 | 80 |
+  | LA8.8 | 7.50 s | 7.50 s | 6.80, 6.80 | 4.20 | 4.20 | 0 | 0 |
+  | LA8.9 | 11.15 s | 10.05 s (the knight at (-16.64, -13.64)) | 6.80, 6.80 | 4.35 | 3.25 | 10 | 9 |
+  The bounds of J 83 are unmoved (6.80; 4.75, 4.75, 5.85, 5.85). The 8.95 s of LA8.3 stands, now read at
+  another place: the place of the trace, (12.36, -17.64), is no longer the worst.
+
+CLAUSE (b), WHAT MOVES IN MY LISTS, BY NAME (the printed lines of the lists on f50044b6's tree, bf165a80,
+set beside those on 946874fb, every line but the times):
+  - NO TEST CHANGES ITS RESULT. The lists: 291 files (290 and the new one), the same three reds.
+  - tests/sim/boss/breaker-la2-ride.test.ts, the played ride of LA2.7, fight 0, seed 20261202: it plays on
+    otherwise from the seam shown at world tick 54695 on (the next was at 56088, now at 56217); its states
+    still come to "crossed", "returned"; the test passes. So the kept turn from afar is met in land 2 as
+    well: my UNKNOWN of J 84 is answered.
+  - tests/sim/boss/steer.test.ts, its printed line: "the longest walk round took 21% of a walk once
+    round" is now 23%. ONE of its 72 cases walks longer (STATED, a scratch): the giant, a Long prop lying
+    square to the way, its middle on the way, walking up: 103 ticks walked before, 112 now, of 487 allowed.
+    It is the ruling at work: beyond the feelers the giant drops the turn, walks at the knight and feels
+    the prop anew. Said here because it is a walk that grew, though no wait of the lattice did.
+  - STORED RIDES: NONE MOVED BY THIS REV. Of the 16, 13 play as recorded (tests/capture/players-ride.test.ts,
+    green, MEASURED). The three that J 82 moves fail at the same checkpoints with the same played hashes
+    as on J 84 (MEASURED: 5f7b5956d8cc0b3a at step 45459, f6be606dff4e04a8 at step 43979,
+    ccb14d6fae38f388 at step 38377); played to their last step with the cure and without it they end in
+    the same hash each (STATED, a scratch: f8d40f490a12dceb, 8ba1b6873affb2bd, 6271c35cb66dffb0).
+
+CLAUSE (c): one sha over J 84, this head.
+
+CLAUSE (d), ONE LINE: wayRound of src/sim/boss/index.ts (l.2877) is the bosses' alone: walk() alone calls
+it (l.2826), for the Breaker in its rests and a giant in its rests and its approach; the five roles keep
+their turns by roundSolids of role.ts (J2's), and every other ground foe by the enemies' module's own
+wayRound (src/sim/enemies/index.ts l.1056, D's), which keeps a turn "until the goal opens" with no bound
+of distance either. Neither is touched. Whether either shows the fault is UNKNOWN: read, not run. D's
+walks straight at a goal that lies in the kept solid (goalIn), which is the case that made mine a stand.
+
+MEASURED ON 946874fb (the report commit over it holds no code):
+  - the lattice: above.
+  - MY LISTS, ALONE, niced, after it: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+    tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`: 291 files: 285 passed,
+    1 failed, 5 skipped; 4,990 passed, 3 failed, 40 skipped, 12 todo; 750.80 s. The three reds are J 82's
+    three stored rides, as on J 84.
+  - `nice npx tsc --noEmit`: 0. `nice npm run build`: 0, 987 files in dist.
+  - `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: 8 of src/sim/boss/index.ts not in the lead's file
+    (l.107, l.765, l.1446, l.1470, l.1644, l.2571, l.2857, l.2872): the 6 of J 84, the NEW one (l.2872),
+    and wayRound's old PICK (l.2857), worded no otherwise but counted anew because the ruling's note now
+    follows it in the same comment.
+  - The trailer check over main 82bb6099: no commit with an empty field (read before each push).
+  - Free disk 6,387 MB.
+NOT RUN: the whole `npm test` (the lead's order of Dec 6, 3:36 AM).
+SAID PLAINLY: 946874fb was pushed at 5:42 AM (the time of the push in my clone), before its lattice and lists were run, for the rule of a push
+every 30 minutes; it was handed to nobody before this report.
+
+NOT DONE: the key `pieces` stays (index.ts l.107) until the round that records rides anew is called;
+O1512's rest; the lattice of the places with no room for each later land with a lunging giant; the twins
+of the kept turn in role.ts and in the enemies' module are not mine and not looked into beyond reading.
+
 ## J 84: THE TWIN'S SECOND RUN HELD BY ITS OWN TEST; THE THREE RED RIDES PROBED; THE TRACE OF THE PLACES RESTED FOR WITH NO DRUM LYING (MY READING WAS WRONG); A LOOSE WORD MENDED (Dec 7, 2026, 5:19 AM MT)
 
 THE HEAD: agent/boss-39, over J 82 (33c87d95, the rule mover and mover of stored rides) with J 83
