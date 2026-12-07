@@ -2,6 +2,26 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 3:32 AM MT: the hands of the first level ridden whole, in play (code 3720e0c87 on 913c9669; no data moved by this rev)
+
+**`tests/data/first-level-end-in-play.test.ts`, 11 tests (one new, on the ride already kept: no ride more):** exact rules B1 (l.21), B2 (l.23), B3 (l.25) and F4 (l.85), in the whole game. Before this my tests asked of a hand only that the first one opens before the first elite. Now:
+
+- the hands' numbers run 1, 2, 3 ... with none left out;
+- the ticks of the hands opened are the ticks of the levels earned before the Clear, one for one (a level earned in live play opens its hand on its own tick), and the levels of the Clear's tick open none (F4: "Do not queue or open any hand here.");
+- a hand is closed once, by a pick or a skip, before the next opens;
+- a hand holds `hand_size` places where it holds an item, never more; no item twice; a fallback kind once at most;
+- a card that is new is of no carried item, and a card's rank is the carried rank and one, read from the build on the step the hand opened;
+- each of the first `early_new_weapon_hands` hands holds a new weapon;
+- a pick names the card at its position, and after it the build holds that item at the rank the card showed.
+
+**MEASURED, seed 1 (the test's own print):** 13 hands opened, one for each of the 13 levels earned before the Clear and none for the 17 of its tick; 13 picked (13 an item's), 0 skipped, 0 fallback places shown; the first 2 each held a new weapon. By a scratch print (removed): the levels' ticks 490, 1149, 2257, 3512, 4347, 5093, 6016, 6791, 7606, 9026, 10703, 19510, 19510 and the hands' the same; the Clear at tick 43030 with 17 levels on it (a standing knight leaves his gems lying; the Clear settles them).
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): the new weapon asked of six hands more fails at "hand 3: expected false to be true"; so the first 2 are the plan's, not every hand's.
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:28:38 to 3:31:56 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 105 files, 540 passed, 0 failed, 0 skipped (the list ran 3:28:55 to 3:31:30 AM); pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**NOT DONE, said plainly:** B2's carried upgrade from the third hand on (not asked: which upgrade is legal I cannot tell from outside the cards); a fallback place, a skip, a Reroll, a Hold, a Banish in play (the bed's rider picks every hand; none met); `card_weights`; stored rides not played.
+
 ## Dec 7, 2026, 3:21 AM MT: each killed elite's one chest on the tick he dies, in play (code 86153e3ec on f46a2ce5; no data moved by this rev)
 
 **`tests/data/first-level-end-in-play.test.ts`, 10 tests (one new):** exact rules D1 (l.47): "Each killed elite and middle boss drops its one chest, not the last boss." Before this the file held the count from above only ("no more chests than the level has elites and fights before its last") and a fight's chest on its kill's tick. Now, of the first level ridden whole: for each elite that came (`eliteArrived`), no more than one death; if he died, one `chestDropped` of the contract's source `elite` on the tick of his death; the chests of that source are as many as the elites that died; the chests of the source `boss` are as many as the fights killed before the last; and there is no chest of another kind. The two sources are the contract's words (ChestSource), typed so that tsc holds them.
