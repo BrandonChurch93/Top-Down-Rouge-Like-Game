@@ -1,5 +1,26 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 3:40 PM MT: THE OWED ROW OF THE HOOF-DUST'S TAKE IN ASSETS.md (one commit over 5d7d1b52; handed to the sheets builder and the lead), and the crank film MAILED
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE FAULT, MINE: the hoof-dust's one take (`assets-src/fx-hoof/original/t1_hoof_kick.png`, Dec 7, 10:11 AM MT) was committed with its recipe and NO row in `ASSETS.md` (the ledger's rule: "A row is added by the agent that keeps the picture, in the same commit as the picture and its recipe"). It stayed unseen because no pack held the six frames until the sheets builder packed land 1 over 5d7d1b52 (his mail of 3:37 PM MT, STATED: `tests/doorways/rights.test.ts` red, 1 failed: "its original assets-src/fx-hoof/original/t1_hoof_kick.png has no row in ASSETS.md").
+
+THE CURE: 0e8c114d0a138ea91fa81eac8c6eb499a8eba070, branch `agent/world-effects-hoof-row`, ONE commit over 5d7d1b52839e3e330b9241347c7823545cec071a, ONE path: `ASSETS.md`, one line at the end of the table Pictures (l.1125), in the shape of the keg's row (l.897); the row says it was added late. Pushed 3:40 PM MT; the trailer check clean. MANIFEST not moved; no ride.
+
+MEASURED:
+- by the ledger's own reader (`tools/marks.mjs`, `rowsOf` and `check`, given `ASSETS.md` and `assets-src/fx-hoof/` alone): the path has its row at l.1125; block `caBX`, 23,588 bytes; model `gpt-image-2.6-flare`; the row names it; no fault. The row's first cell names that one file alone under the kept folders, so it speaks for no other picture.
+- the whole `npm run marks` DOES NOT RUN in this sparse clone (it reads every owner's originals; the first it lacks ends it). Not a measure of mine.
+- on that tree, 3:39 PM MT: 47 files, 837 passed, 0 failed, 0 skipped, 5 expected fail (`tests/doorways/rights.test.ts`, `tests/data/assets-rows.test.ts`, `tests/tools/marks.test.ts`, `tests/world/effects/`, the quick list). No code moved; tsc and build not run anew.
+- of my 24 parts with a `part.json`, the 27 originals their frames name each have a row now (a script over `rowsOf`); none other is owed.
+- NOT MEASURED BY ME: the sheets builder's red itself gone: my tree holds no pack with the six frames, so `rights.test.ts` was green here before the row too. His to measure over his pack.
+
+ASKED OF THE LEAD (3:41 PM MT): whether 0e8c114d takes 5d7d1b52's place for the scene builder's merge or rides under the pack alone; my pick: it takes its place.
+
+THE CRANK FILM: mailed to the lead at 3:25 PM MT with the film and the strip (sha 17a2ff1f of this branch: the report's line of ONE RIDE made to say the script's own boxes, 32.8 and 38.9 px, 9.5 and 10.8 px; no code moved since 6c68f6fa). This branch now holds 0e8c114d merged under it (ASSETS.md alone). Nothing wired for the crank before the lead's word on the film.
+
+WHAT I CHECK FROM NOW ON: a take kept gets its row in the commit that keeps it; before any hand-in of a part, the script over `rowsOf` above.
+
 ## Dec 7, 2026, 3:23 PM MT: THE CRANK GLINT, THE FILM OF OFFER C BESIDE ONE OTHER FORM, before any build (a scratch, branch agent/world-effects-crank-film; nothing wired)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
