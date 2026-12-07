@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 5:05 PM MT: THE FALLBACK OF T54 (the lead's mail of 5:03 PM): 615f86da merged with main, measured
+
+The fallback is 12d661c898684dadf669f4973b0fd0d119dadaf6: the merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1 into DV-T54k 615f86da5be76e2cf76dbdf4f6f6c3dcef32fb7f, and nothing else (it is the first parent of DV-T54l's code commit 96e7ca8f; no B137 row, no change of the hand lists). It stands on origin under agent/data-views (as an ancestor of 0a0c299f) and by its own name agent/data-views-t54-fallback.
+
+MEASURED on a checkout of 12d661c8, each run alone:
+
+- `npm run data` 5:03:30 to 5:04:08 PM, exit 0: 270 node tests pass, 0 fail; 0 settings differ; data set a5efab5418701455f2322947268de2386aa3900bf86a05678d74d0ad67c8c3c2 (unmoved from 615f86da); the tree clean after.
+- Own list 5:04:09 to 5:05:16 PM: data:check 0, plan-values 0, tsc 0, vitest tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts = 84 files, 388 passed, 0 failed, 0 skipped; build 0.
+- `npx vitest run tests/sound/pairing.test.ts` 5:05:23 to 5:05:29 PM: 1 file, 9 passed, 0 failed (the two clauses that are red over DV-T54l are green here).
+- NOT RUN: the whole npm test, the page check, the rest of tests/sound on this sha.
+- Known of it: the two hand lists are the ones of 615f86da, so the settings tool names 6 readings that no longer stand and 29 of names the list now places on this tree (no gate holds either list; DV-T54l cures both).
+
 ## Dec 6, 2026, 5:01 PM MT: DV-T54l, B137 FROM THE ENTRY ON (the sound builder's row of 4:36 PM by the lead's word of 1:04 PM), THE MERGE OF MAIN d76bc4f5, THE TWO HAND LISTS READ AGAIN
 
 The code commit is 96e7ca8f8da94aa11fe80075cdcba9cb0791928b, on 12d661c8 (the merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1 into 615f86da, DV-T54k). The data set moved: a5efab54 to 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0. src/data/MANIFEST.json moved.
