@@ -4,6 +4,64 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE SAME LOOKS AT TEXT 125 AND TEXT 150 (O1793, O1796) on the scratch build, Dec 6, 2026, 8:05 PM MT (clock read)
+
+The lead's order of 7:19 PM MT, item (3). No file of the game changed; this section is the whole commit.
+Scratch build: `npm run build` of b5370c17b6a42f67c2b984cbdf40284cd8d78ef1 (the cure under f2bdee97), served
+from /tmp, capture mode, the four windows. NOT the landed main of T54: those looks stay owed.
+Every figure below is STATED (a probe of mine, no test holds it). Every YES is my own look at the still.
+
+### O1793, the chest's peak (24 stills: four windows x one, three, five x Text 125, 150)
+
+What the probe set by hand: the place of the chests and how many (as at Text 100), nothing else.
+YES all 24: every seal whole, under the banner's foot, none over the banner. The banner did not move with the
+Text size. Px from the last row of the banner's shadow down to the highest seal:
+
+| window   | T125 one / three / five | T150 one / three / five |
+|----------|-------------------------|-------------------------|
+| wide     | 19 / 36 / 63            | 19 / 20 / 48            |
+| iPad     | 26 / 72 / 10            | 7 / 72 / 26             |
+| upright  | 88 / 45 / 88            | 88 / 36 / 88            |
+| sideways | 33 / 43 / 33            | 33 / 33 / 33            |
+
+Least: iPad one at Text 150, 7 px; iPad five at Text 125, 10 px (Text 100's least was upright five, 0 px:
+the seals begin on the row where the shadow ends). These are the rooms the named-gap row will be red on.
+
+ALSO SEEN (not ruled, said as seen):
+- no chest at the peak: upright three (T125, T150; one card a row, no hint either), upright five (T125, T150),
+  sideways one (T125, T150), iPad five (T150; no hint either);
+- wide five (T125, T150): the hint is not drawn;
+- upright one at T125: the hint plate's top stands about 6 px under the chest's foot (clear, tight).
+
+### O1796, Victory's Damage by weapon (four windows x Text 125, 150; two runs each: `own`, `six`)
+
+What the probe set by hand: the run ended by End the run was told to have ended by Clear
+(`run.end.route`), and for `six` six weapons with totals six down to one. `own` is the run's own one weapon.
+
+| window   | T125                                        | T150                                        |
+|----------|---------------------------------------------|---------------------------------------------|
+| wide     | YES: six lines whole, total and rate each   | YES: the same                               |
+| iPad     | YES: the same                               | YES: the same                               |
+| sideways | YES: three lines at rest, the rest by wheel | YES BY THE WHEEL ONLY (at rest: not in view) |
+| upright  | YES BY THE WHEEL ONLY (at rest: not in view) | YES BY THE WHEEL ONLY (at rest: not in view) |
+
+BY THE WHEEL ONLY: at rest the fold shows time, kills, level, the gold lines and its scroll bar; the head
+"Damage by weapon" and its lines stand under the fold's scroll (upright T150: the +0 plate is cut by the
+fold's foot at rest). A second probe turned a wheel over the fold, a still a turn (upright five turns,
+sideways T150 four, sideways T125 two): all six lines came into view, each whole at some turn, each with
+its total and its rate; the last line (Fireball) whole at the list's end in all four. Sheets of the turns
+made by a script that proves the stills of one sheet differ.
+
+ALSO SEEN: sideways T125, the list at its end: a row's worth of empty room (about 95 px) stands under the
+last line. Cause UNKNOWN (the probe's hand-set weapons, or the list's measure of its rows): results.ts is
+mine, I look at it on the landed main.
+
+### Scratch (none committed)
+
+/tmp/one/peakt.sh (32 runs, log ended exit 0, no page fault), victory-scroll.mjs, vscroll.sh, seals-t.py,
+sheet-looks-t.py; sheets looks-o1793-peaks-t125.jpg, -t150.jpg, looks-o1796-victory-t125.jpg, -t150.jpg,
+v-scroll-upright-t125.jpg, -t150.jpg, v-scroll-sideways-t125.jpg, -t150.jpg (each under 1.3 MB, mailed).
+
 ## THE LOOKS OWED: O1793 (the chest's peak) and O1796 (Victory's weapons list), Dec 6, 2026, 7:11 PM MT (clock read)
 
 No file of src or of tests changed; this section is the one thing added. The lead's order, 6:48 PM MT: "Next as
