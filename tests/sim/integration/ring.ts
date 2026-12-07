@@ -77,6 +77,10 @@ export interface RingFacts {
   sideOffMost: number;
   /** The most the sums of a watched view may round by: what a bound on the measures above is held to. */
   roundingMost: number;
+  /** The camera on its way to a ring (addendum 048, rules 1 and 3): the warning and the aim's one way after the lock. */
+  coming: RingComing;
+  /** The camera at rest on a locked ring (addendum 048, rule 3): the stand the plan's line 176 and addendum 019 ask. */
+  rest: RingRest;
   /** Every push that waited on a body at a call's end, in a fight or out of one. */
   asked: number;
   /** Of them: those asked while a locked ring stood, wherever the body stood. */
@@ -105,6 +109,82 @@ export interface RingFacts {
   atWallBy: Record<string, number>;
 }
 
+/**
+ * The camera on its way to a ring, in the watched ticks (kit/addenda/048-the-camera-keeps-the-knight-through-
+ * a-warning.md). Rule 1: "Through the warning. The camera's rule at a ring is aimed at the knight, held
+ * inside the map's walls". Rule 3: "From the lock, where line 176 locks the camera on the ring's centre: the
+ * aim goes once to the locked centre, from where the warning left it, by the glide's own length a tick, and
+ * rests on it. Nothing of the knight's ride after the lock moves it." The aim itself is the rider's own and
+ * no field of the contract: the watch reads the picture, the view's middle side to side.
+ */
+export interface RingComing {
+  /** The watched ticks of a warning on a map with no wall, where the knight held inside the walls is the knight. */
+  warnTicks: number;
+  /**
+   * The watched ticks of a warning on a walled map (state.field.bounds), not judged here: the hold is the
+   * rider's twin of the boss's sum, held on a walled level by tests/sim/rider/camera-warning-aim.test.ts.
+   */
+  walledTicks: number;
+  /** Rule 1: of warnTicks, those in which the view's middle stood off the knight side to side by more than the rounding; the most, and the first. */
+  knightOffTicks: number;
+  knightOffMost: number;
+  firstKnightOff: string;
+  /** Rule 1: the watched ticks of a warning, walled or not, in which the knight's place lay outside the HUD-clear rectangle, and the first. */
+  knightOutTicks: number;
+  firstKnightOut: string;
+  /** Rule 3: the watched ticks from the lock's own to the rest (RingRest), the aim's way. */
+  wayTicks: number;
+  /** Rule 3: the most the view's middle came nearer the locked centre, side to side, in one watched tick after the lock. */
+  aimStepMost: number;
+  /** Rule 3: the watched ticks after the lock in which it came nearer by more than the glide's length (glideLength) and the rounding, and the first. */
+  aimFastTicks: number;
+  firstAimFast: string;
+  /** Rule 3: the watched ticks after the lock in which it stood farther off the locked centre, side to side, than on the tick before, and the first. */
+  aimGrewTicks: number;
+  firstAimGrew: string;
+}
+
+/**
+ * The camera at rest: the stand of the HUD-clear rectangle on the locked ring, the wall's own, in the watched
+ * ticks more than REST_DUE after the lock's own. These are the ticks the plan's "the camera locks onto the
+ * ring centre" (game-plan/BALANCE-feel.md l.176) and the rules 1 to 3 of addendum 019 are held in, since
+ * addendum 048 (its rule 2: "until the lock, and through the glide after it, the faint ring may stand off
+ * the picture's middle by its slide"). The measures are those of the facts above, on the wall.
+ */
+export interface RingRest {
+  ticks: number;
+  slackLeast: number;
+  slackTick: number;
+  cutTicks: number;
+  firstCut: string;
+  aboveLeast: number;
+  aboveMost: number;
+  belowLeast: number;
+  belowMost: number;
+  lowerPastTicks: number;
+  firstLowerPast: string;
+  upperPastTicks: number;
+  firstUpperPast: string;
+  sideOffTicks: number;
+  sideOffMost: number;
+  firstSideOff: string;
+}
+
+export function newRingComing(): RingComing {
+  return {
+    warnTicks: 0, walledTicks: 0, knightOffTicks: 0, knightOffMost: 0, firstKnightOff: '', knightOutTicks: 0, firstKnightOut: '',
+    wayTicks: 0, aimStepMost: 0, aimFastTicks: 0, firstAimFast: '', aimGrewTicks: 0, firstAimGrew: '',
+  };
+}
+
+export function newRingRest(): RingRest {
+  return {
+    ticks: 0, slackLeast: Infinity, slackTick: -1, cutTicks: 0, firstCut: '',
+    aboveLeast: Infinity, aboveMost: -Infinity, belowLeast: Infinity, belowMost: -Infinity,
+    lowerPastTicks: 0, firstLowerPast: '', upperPastTicks: 0, firstUpperPast: '', sideOffTicks: 0, sideOffMost: 0, firstSideOff: '',
+  };
+}
+
 export function newRingFacts(): RingFacts {
   return {
     watched: 0, ringR: 0, zoomLeast: Infinity, zoomMost: -Infinity, slackLeast: Infinity, slackTick: -1, cutTicks: 0, firstCut: '',
@@ -112,6 +192,7 @@ export function newRingFacts(): RingFacts {
     wallCutPastGap: 0, wallCutPastGapMost: 0, gapGrewTicks: 0, firstGapGrew: '',
     aboveLeast: Infinity, aboveMost: -Infinity, belowLeast: Infinity, belowMost: -Infinity,
     lowerPastTicks: 0, firstLowerPast: '', upperPastTicks: 0, firstUpperPast: '', sideOffTicks: 0, sideOffMost: 0, roundingMost: 0,
+    coming: newRingComing(), rest: newRingRest(),
     asked: 0, inFight: 0, pushes: 0, atWall: 0, solidFirst: 0, notJudged: 0, pastWall: 0, farthestPast: 0, firstPast: '', farthestFromMeet: 0, farthestBeyondStep: 0, atWallBy: {},
   };
 }
@@ -133,13 +214,40 @@ export interface RingWatch {
   counted: string[];
   /** The knight's room above a ring (knightRoom of the run's data), which the upper edge is held against; none where the watch is given none. */
   room: number;
+  /** The world ticks since the lock's own tick, nothing on it; NO_LOCK before a lock. */
+  since: number;
+  /** How far the view's middle stood off the locked centre, side to side, on the last tick; NO_GAP before a lock's first tick. */
+  side: number;
 }
 
 export function newRingWatch(room = 0): RingWatch {
-  return { fight: null, seen: 0, locked: false, glideRun: 0, gap: NO_GAP, waiting: [], counted: [], room };
+  return { fight: null, seen: 0, locked: false, glideRun: 0, gap: NO_GAP, waiting: [], counted: [], room, since: NO_LOCK, side: NO_GAP };
 }
 
 const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
+
+/**
+ * The length the camera's aim goes in a tick on its way to a locked ring's centre (addendum 048, the fact
+ * "The glide": "the length the drawn ring glides in a tick", `knight_ride_speed_L_s` x (the ring's radius
+ * less `boss_arena_slide_keep_inside_L`) / `boss_arena_slide_keep_inside_L`, a tick's share of it). The
+ * bed's own sum of the two settings, not the rider's nor the boss's.
+ */
+export function glideLength(r: number): number {
+  const keep = settingNumber('boss_arena_slide_keep_inside_L');
+  return ((settingNumber('knight_ride_speed_L_s') * (r - keep)) / keep) * stepSeconds();
+}
+
+/**
+ * The ticks after a lock's own by which the aim rests on the locked centre.
+ * PICK (kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md l.21, rule 3, names the glide's
+ * length a tick and no tick by which the aim rests): the ticks one whole slide takes at the glide's length.
+ * A slide is at most the ring's radius less `boss_arena_slide_keep_inside_L` (the knight is kept that far
+ * inside the wall, ENEMIES-bosses.md l.78), so its ticks are `boss_arena_slide_keep_inside_L` over
+ * `knight_ride_speed_L_s`, whatever the radius. The camera runs before the boss in a tick, so the lock's own
+ * tick still shows the warning's aim and the way begins a tick after it; the rest is counted from the tick
+ * after the due one, which leaves a tick for the last step's rounding. To undo: another count here, one line.
+ */
+export const REST_DUE = ticksOf(settingNumber('boss_arena_slide_keep_inside_L') / settingNumber('knight_ride_speed_L_s'));
 /** The band beyond the ring's radius that the outer ring holds (BALANCE-feel.md l.132), the data's view of it. */
 export const RING_BAND_L = proseNumber('boss_arena_band_L');
 
@@ -223,6 +331,8 @@ export function ringStand(v: StandView, cx: number, cy: number, r: number): Ring
 
 /** No gap is kept: the ring is not locked, or this is the lock's own tick. */
 const NO_GAP = -1;
+/** No lock was seen in this fight yet. */
+const NO_LOCK = -1;
 
 /**
  * The one spot the ring is drawn on and the camera aims at, where the fight carries it (addendum 007, rule 6:
