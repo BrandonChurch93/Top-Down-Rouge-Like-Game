@@ -166,8 +166,11 @@ function piecesBy(lays: (lay: Lay) => void): EdgePiece[] {
   return out;
 }
 
+/** The ways of a line: the way along it to the nearest covered place, asked of any place near it, and whether a box covers a place of it at all. */
+interface Ways { (x: number, y: number): number | null; covered: boolean }
+
 /** The way along a line to the nearest covered place, asked of any place near the line: the oracle's walk (edge-walk.ts), the nearest walked place. */
-function waysOf(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], pad: number, wide: number): (x: number, y: number) => number | null {
+function waysOf(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], pad: number, wide: number): Ways {
   const walked = walk(pieces, boxes, pad, { step: WALK_STEP, across: WALK_ACROSS, joint: wide / 4 });
   const cell = wide * 2;
   const cells = new Map<string, Walked[]>();
@@ -177,7 +180,7 @@ function waysOf(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], pad: nu
     if (list) list.push(w);
     else cells.set(key, [w]);
   }
-  return (x, y) => {
+  const at = (x: number, y: number): number | null => {
     let best: Walked | null = null;
     let least = Infinity;
     const cx = Math.floor(x / cell);
@@ -192,9 +195,10 @@ function waysOf(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], pad: nu
     }
     return best ? best.way : null;
   };
+  return Object.assign(at, { covered: walked.some((w) => w.covered) });
 }
 
-interface Seen { inside: number; whole: number; faded: number[]; clear: number; colours: Set<number>; beside: number }
+interface Seen { inside: number; whole: number; faded: number[]; clear: number; colours: Set<number>; beside: number; covered: boolean }
 
 /** What a mark's listing is held by: the mark, its numbers and widths, the fade's length, and how near the law a strength is to be. */
 interface Held { readonly n: typeof N; readonly w: typeof W; readonly length: number; readonly near: number; readonly accent: boolean; readonly sets: Partial<WorldSink> }
@@ -206,8 +210,8 @@ const PLAIN: Held = { n: N, w: W, length: LENGTH, near: NEAR, accent: false, set
  * line's colour there (the parts of the colour on it, laid over one another) against the oracle's: the way
  * along the line to the nearest covered place over the length. Under a faded pale line no other colour
  * lies (law 8). Gives what it saw: the places in a box, the places of the whole line, the places of each
- * share of a fade, the clear places, the colours it met in a fade, and the places beside an end of a
- * faded part that were not judged.
+ * share of a fade, the clear places, the colours it met in a fade, the places beside an end of a faded
+ * part that were not judged, and whether a box covers a place of a line at all.
  */
 function held(mark: WorldItem, whole: readonly Part[], cut: readonly Part[], boxes: readonly LaidBox[], by: Held = PLAIN): Seen {
   const { n, w, length, near: nearBy } = by;
@@ -247,7 +251,7 @@ function held(mark: WorldItem, whole: readonly Part[], cut: readonly Part[], box
     }
     return false;
   };
-  const seen: Seen = { inside: 0, whole: 0, faded: Array.from({ length: SHARES }, () => 0), clear: 0, colours: new Set(), beside: 0 };
+  const seen: Seen = { inside: 0, whole: 0, faded: Array.from({ length: SHARES }, () => 0), clear: 0, colours: new Set(), beside: 0, covered: band.covered || (side !== null && side.covered) };
   const faults: string[] = [];
   /** The faults of one place, asked as it lies. */
   const judge = (x: number, y: number, count: boolean): string[] => {
@@ -298,6 +302,16 @@ function held(mark: WorldItem, whole: readonly Part[], cut: readonly Part[], box
   }
   expect(faults).toEqual([]);
   return seen;
+}
+
+/** The first of a mark's three boxes that covers a place of its two lines (the oracle's word): a fade begins at a covered place alone. */
+function coveringOf(mark: WorldItem, n: typeof N = N, w: typeof W = W): LaidBox {
+  const card = cardOf(mark);
+  const breadth = w.dark + w.pale;
+  const pieces = piecesBy((lay) => stroke(lay, card, n.outsetL, breadth));
+  const box = boxesOn(mark).find((b) => waysOf(pieces, [b], w.pale * STRIP.rimOff, breadth).covered);
+  if (!box) throw new Error('no box of the three covers a place of the mark\'s lines');
+  return box;
 }
 
 /** The places of a fade that were asked, of every share of it. */
@@ -408,6 +422,7 @@ describe('a line cut at the knight\'s box ends in a fade (the lead\'s order of D
       const faded = Array.from({ length: SHARES }, () => 0);
       const colours = new Set<number>();
       let wholeSeen = 0;
+      let coveredBy = 0;
       for (const box of boxesOn(mark)) {
         const cut = edges(mark, LATER, rider(box));
         const seen = held(mark, whole, cut, [box]);
@@ -415,8 +430,14 @@ describe('a line cut at the knight\'s box ends in a fade (the lead\'s order of D
         wholeSeen += seen.whole;
         seen.faded.forEach((n, k) => { faded[k]! += n; });
         for (const c of seen.colours) colours.add(c);
-        // Every part laid is whole, or the scene's fading box, or a flat part under one (law 6).
+        // A box that covers no place of a line changes nothing (law 7); one that does ends the lines in the
+        // scene's fading box. Every part laid is whole, or the fading box, or a flat part under one (law 6).
         const fades = cut.filter((p) => p.shape === 'fade');
+        if (!seen.covered) {
+          expect(cut).toEqual(whole);
+          continue;
+        }
+        coveredBy++;
         expect(fades.length, 'the fade is laid as the scene\'s fading box').toBeGreaterThan(0);
         for (const p of cut) {
           expect(p.alpha, 'a strength').toBeGreaterThan(0);
@@ -426,6 +447,7 @@ describe('a line cut at the knight\'s box ends in a fade (the lead\'s order of D
           expect(fades.some((f) => f.colour === p.colour && inPart(f, p.x, p.y)), 'a flat part under the whole strength lies under a fading box').toBe(true);
         }
       }
+      expect(coveredBy, 'boxes that cover a place of a line').toBeGreaterThan(0);
       expect(wholeSeen, 'places of the whole lines beyond the length were asked').toBeGreaterThan(0);
       for (let k = 0; k < SHARES; k++) expect(faded[k], `places of the share ${k} of a fade were asked`).toBeGreaterThan(0);
       // Both lines fade: the dark edge and the pale one.
@@ -552,7 +574,7 @@ describe('all that the edges\' listing lays fades alike', () => {
     for (const mark of Object.values(SHAPES)) {
       const whole = edges(mark, LIVE_AT, NO_RIDER);
       expect(new Set(whole.map((p) => p.colour))).toEqual(new Set([N.palette.bright]));
-      const box = boxesOn(mark)[1]!;
+      const box = coveringOf(mark);
       const cut = edges(mark, LIVE_AT, rider(box));
       const faded = cut.filter(fadedPart);
       expect(faded.length).toBeGreaterThan(0);
@@ -580,7 +602,7 @@ describe('all that the edges\' listing lays fades alike', () => {
     const w = widths(n, POINT_L, true);
     expect(lengthOf(w)).toBeGreaterThan(LENGTH);
     const whole = edges(mark, LATER, { ...NO_RIDER, ...sets });
-    const box = boxesOn(mark)[1]!;
+    const box = coveringOf(mark, n, w);
     const seen = held(mark, whole, edges(mark, LATER, { ...rider(box), ...sets }), [box], { n, w, length: lengthOf(w), near: NEAR, accent: false, sets });
     for (let k = 0; k < SHARES; k++) expect(seen.faded[k]).toBeGreaterThan(0);
     expect(seen.whole).toBeGreaterThan(0);

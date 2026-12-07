@@ -16,6 +16,7 @@ import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
 import { boxFade } from './box-fade';
+import { fadedLine, recorded } from './edge-fade';
 import { allOf, bandsOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
@@ -1373,6 +1374,26 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
   const length = EDGE_FADE.inLines * (w.dark + w.pale);
   const boxes = read.filter((b) => reaches(b, card, n.outsetL, length));
   const accent = !spent && strikesNow(it, sink);
+  // THE FADING BOX (the lead's ruling of Dec 7, 2026, 5:20 AM MT; edge-fade.ts): the lines laid once, each
+  // cut end one `fade` along the line. Where a line holds a shape that is no piece of a line (the kite of a
+  // closing wedge) or its strokes are not one another's shape for shape, the steps of before (below) lay
+  // the whole mark: `fadedLine` says so before it lays a thing. No step: the cut square, as before the fade.
+  if (steps >= 1 && length > 0 && boxes.length > 0) {
+    const own = (cutters: Cutter[]): WorldSink => (cutters.length > 0 ? cutSink(sink, allOf(cutters), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink);
+    const ask = { boxes, length, pad: tol, lap, steps };
+    const dark = accent && flashes(sink.flashing) ? n.palette.bright : n.edge;
+    const lines = [
+      { colour: dark, laid: recorded((lay) => stroke(lay, card, n.outsetL, darkWide(w))) },
+      { colour: n.palette.bright, laid: recorded((lay) => stroke(lay, card, n.outsetL - w.dark, w.pale)) },
+    ];
+    const band = recorded((lay) => stroke(lay, card, n.outsetL, w.dark + w.pale));
+    const side = hole ? recorded((lay) => sideLines(lay, hole, card, n.outsetL, w.pale)) : null;
+    // Asked of both before either is laid: a mark is laid one way whole.
+    if (band.every((l) => l.piece) && (!side || side.every((l) => l.piece)) && fadedLine(own(share.length > 0 ? [...all, ...share] : all), band, lines, ask)) {
+      if (side) fadedLine(own(walls), side, [{ colour: STRIP.line, laid: side }], ask);
+      return;
+    }
+  }
   for (const step of boxFade(boxes, length, steps)) {
     const less = (cutters: Cutter[]): WorldSink => {
       const by = step.cutters.length > 0 ? [...cutters, ...step.cutters] : cutters;
