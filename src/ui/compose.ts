@@ -1135,6 +1135,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const shutEls = new Set<LayoutElement>();
   /** The plates drawn dead in the place of a live one (`DEAD_PLATE`: a control its binder turned off), each with the part it stood as alive. */
   const stoodAs = new Map<Item, string>();
+  /** How wide a word's letters are on one line with the picture beside it and their gap, by the breaker's measure, in the window's pixels (`PlateWords.wide`). */
+  const wides = new WeakMap<Item, number>();
   const isOff = (el: LayoutElement): boolean => el.off === true || shutEls.has(el);
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
@@ -1441,6 +1443,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           ...((el.tracking_em ?? paint.tracking) !== null ? { tracking: (el.tracking_em ?? paint.tracking)! } : {}),
           ...((ink !== null ? inkOf : paint.treatment) !== null ? { treatment: (ink !== null ? inkOf : paint.treatment)! } : {}),
         });
+        const wideOf = mark !== null ? null : lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+        if (wideOf !== null) wides.set(items[items.length - 1]!, wideOf(words, sizeAt(el, file)) * scale + (beside === null || beside.side === 'top' ? 0 : iconWidth(COMMITTED, beside.piece, beside.h) + beside.gap));
       }
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
         const id = controlId(el, cards);
@@ -1614,6 +1618,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     },
     ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
     ends: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceEnds(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    wide: (item) => wides.get(item) ?? null,
     across: (item) => {
       const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
       return drawn !== null && drawn.kind === 'whole' ? { left: drawn.x, right: drawn.x + drawn.width } : { left: item.rect.x, right: item.rect.x + item.rect.width };

@@ -158,6 +158,9 @@ function faceMid(plate: Thing): number {
 
 /** The words of such groups in the middle of a plate of the kit, counted; and those of them that are not marked. */
 let grouped = 0;
+/** The plates whose figure may carry a mark (src/ui/tail-plates.json `stacks.figures`: a stat's plate); and the marked words of their cells, a label over its figure in a box of its own. */
+const FIGURES = new Set(Object.keys((tailPlates as unknown as { stacks: { figures: Record<string, string> } }).stacks.figures));
+let celled = 0;
 const ungrouped: string[] = [];
 const bare: string[] = [];
 const crowded: string[] = [];
@@ -256,6 +259,9 @@ beforeAll(async () => {
           continue;
         }
         marked += 1;
+        // A WORD OF A CELL OF A STAT'S PLATE (more words than two on a plate whose figure may carry a mark) is marked in its own box, on no plate alone, a dash with the figures
+        // of its row: counted here and judged by tests/ui/stacked-words.test.ts ("THE CELLS OF A STAT'S PLATE", "A FIGURE AND THE PICTURE BESIDE IT").
+        if (plate !== null && plate.kind !== 'text' && plate.piece !== undefined && FIGURES.has(plate.piece.part) && beside.length >= HALF) { celled += 1; continue; }
         if (!LETTER.test(item.text)) { dashes.push(told); continue; }
         if (plate !== null && hasWell(plate) && items.slice(on + 1, n).some((it) => it.kind !== 'text' && inside(it, plate) && holds(it.rect, item.rect))) overFill += 1;
         if (!onPlate || plate === null || plate.piece === undefined) { bare.push(told); continue; }
@@ -524,6 +530,11 @@ describe('a word is set up and down by its capitals only where it stands alone i
 
   it('NOTHING WORSE THAN MAIN on a plate too low for its letters: a tail short of its 2 clear rows hangs no lower than on the line main draws the word on', () => {
     expect(told(lower)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('the words of the cells of a stat\'s plate (the pause\'s four) are marked each in its own box: counted here, judged by stacked-words.test.ts', () => {
+    console.log(`caps-on-plates: marked words of the cells of a stat's plate: ${celled}`);
+    expect(celled).toBeGreaterThan(0);
   }, CAPS_MS);
 
   it('a word with no letter and no figure (a dash) is not marked: it has no capital to stand by, and keeps the file\'s own line', () => {

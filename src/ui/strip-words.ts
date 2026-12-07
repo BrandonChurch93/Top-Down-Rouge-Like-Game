@@ -1306,6 +1306,8 @@ export interface PlateWords {
   ground(item: Item): { top: number; foot: number } | null;
   /** The plate's lit flat face as laid, across: its inner rims (`faceEnds`); null where the table does not tell it. */
   ends(item: Item): { left: number; right: number } | null;
+  /** How wide a word stands on one line, its letters with the picture beside it and their gap (the breaker's measure); null where the measure is not told. */
+  wide?(item: Item): number | null;
   /** Where a piece's picture is drawn across, as the register lays it in its box. */
   across(item: Item): { left: number; right: number };
 }
@@ -1430,9 +1432,52 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   // capitals) with its capitals on the face; a plate that asks more is too short for two lines and a tail (listed by the test): the block keeps the middle.
   // On a plate whose figure may carry a mark that hangs (`STACK_FIGURES`: a stat's count and its comma) the block keeps the middle and CLOSES for the mark's room instead.
   // Left as laid: a word of more lines than one, a word not in its box's middle, a word the painter draws smaller than its size, a plate that tells no face.
+  /** The words of the cells of a stat's plate: each keeps its mark to stand by its capitals in its own box. */
+  const celled = new Set<Text>();
   for (const [on, n] of count) {
     const plate = items[on]!;
-    if (n !== HALF || plate.kind === 'text' || plate.piece === undefined || !STACK_PLATES.has(plate.piece.part)) continue;
+    if (plate.kind === 'text' || plate.piece === undefined) continue;
+    if (n > HALF && STACK_FIGURES[plate.piece.part] !== undefined) {
+      // THE CELLS OF A STAT'S PLATE (the pause's four: Time, Gold so far, Hits taken, Kills; a row of four on the phones, two rows of two on the wide windows): every box
+      // across the plate holds a label over its figure, each told on one line.
+      // (1) EVERY WORD OF A CELL STANDS BY ITS CAPITALS in the middle of its own box (the mark `caps`, kept for it below): the painter stands a figure's picture by the
+      // middle of the box, so the figure and its picture share one middle (on main the figure stood on its line's box, its capitals over the picture's middle).
+      // (2) THE CELLS ARE ONE BLOCK: from the head of the capitals of the first row of labels to the line of the last row of figures, in the middle of the plate's lit flat
+      // face, every cell moved by the same whole points, so the cells of a row keep their two lines; where the mark a figure may carry would come nearer the plate's ground
+      // than its room, the block goes up for it (tests/ui/stacked-words.test.ts "THE CELLS", "A FIGURE AND THE PICTURE").
+      const boxes = new Map<string, Text[]>();
+      items.forEach((item, i) => {
+        if (item.kind === 'text' && stands[i] === on) boxes.set(`${item.rect.x} ${item.rect.width}`, [...(boxes.get(`${item.rect.x} ${item.rect.width}`) ?? []), item]);
+      });
+      const cells = [...boxes.values()].map((pair) => [...pair].sort((p, q) => p.rect.y - q.rect.y));
+      if (cells.length < HALF || cells.some((pair) => pair.length !== HALF || pair.some((word) => (word.told?.length ?? 1) > 1 || word.valign !== 'middle' || (word.fit ?? 1) !== 1))) continue;
+      const [face, ground, unit] = [kit.face(plate), kit.ground(plate), cells[0]![0]!.unit];
+      // A PLATE TOO NARROW FOR ITS FIGURES IS LEFT AS MAIN LAYS IT: where a figure with its picture would stand outside the plate's lit flat face across (the wide window at
+      // Text 150: the 4 of 2,504 on the plate's gold line), the cells keep their lines, for a block that comes down there comes down into the plate's cut corner. Listed
+      // by the test for the kit builder (the lead's rule of a word in its box, point 4: no ink on a border).
+      const ends = kit.ends(plate);
+      if (ends !== null && cells.some(([, lower]) => {
+        const wide = kit.wide?.(lower!) ?? null;
+        return wide !== null && (midOf(lower!.rect).x - wide / HALF < ends.left || midOf(lower!.rect).x + wide / HALF > ends.right);
+      })) continue;
+      const inks = cells.map(([upper, lower]) => {
+        const [high, low, hang] = [capsOf(upper!.sizePx, upper!.weight), capsOf(lower!.sizePx, lower!.weight), hangOf(lower!.text + STACK_FIGURES[plate.piece!.part]!, lower!.sizePx, lower!.weight)];
+        // The line of a word set by its capitals, as the painter rounds it (`inkRow`).
+        return high === null || low === null || hang === null ? null : { head: Math.round(midOf(upper!.rect).y + high / HALF) - high, last: Math.round(midOf(lower!.rect).y + low / HALF), hang };
+      });
+      if (face === null || ground === null || unit === undefined || inks.some((ink) => ink === null)) continue;
+      const [head, foot] = [Math.min(...inks.map((ink) => ink!.head)), Math.max(...inks.map((ink) => ink!.last))];
+      let dy = Math.round(((face.top + face.foot) / HALF - (head + foot) / HALF) / unit) * unit;
+      const floor = litRows(ground).last;
+      while (inks.some((ink) => floor - tailRow(ink!.last + dy, ink!.hang) < TAIL_CLEAR_PX * unit) && head + dy - unit >= litRows(face).first) dy -= unit;
+      for (const pair of cells) for (const word of pair) {
+        word.caps = true;
+        celled.add(word);
+        if (dy !== 0) word.rect = { ...word.rect, y: word.rect.y + dy };
+      }
+      continue;
+    }
+    if (n !== HALF || !STACK_PLATES.has(plate.piece.part)) continue;
     const [upper, lower] = items.filter((item, i): item is Text => item.kind === 'text' && stands[i] === on).sort((p, q) => p.rect.y - q.rect.y) as [Text, Text];
     if ([upper, lower].some((word) => word.lines !== 1 || (word.told?.length ?? 1) > 1 || word.valign !== 'middle' || (word.fit ?? 1) !== 1) || lower.rect.y < upper.rect.y + upper.rect.height - FILL_HAIR_PX) continue;
     // A BUTTON ITS BINDER TURNED OFF KEEPS ITS BLOCK WHERE IT STOOD: its dead plate's lit face is not the live plate's to the row, and a part of a row is a whole point after
@@ -1486,6 +1531,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   items.forEach((item, n) => {
     if (item.kind !== 'text') return;
     if (item.caps !== true) { delete item.fit; return; }
+    // A word of a cell of a stat's plate keeps its mark: it stands by its capitals in its own box, on no plate alone (`celled`).
+    if (celled.has(item)) return;
     const on = item.alpha > 0 ? stands[n]! : under(n);
     const plate = on >= 0 ? items[on]! : null;
     const alone = plate !== null && ((count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0) || (item.alpha > 0 && grouped.has(on)));
