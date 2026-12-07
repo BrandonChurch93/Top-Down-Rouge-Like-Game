@@ -1634,16 +1634,29 @@ describe('the Warlord\'s own seams', () => {
     }
   });
 
-  it('a Warlord that sends no guard and pauses none writes none of the three words: through two whole loops no body of the ring carries Enemy.goTo, Enemy.harmlessUntil or Enemy.pausedUntil (OWED O297: a ride with no sent and no paused guard hashes as before)', () => {
+  // Reworded with the guards' keep of the Warlord's own tells (ENEMIES-bosses.md l.485; the lead's rulings
+  // of Dec 7, 2026, 3:08 AM and 3:11 AM MT): what stood here ("writes none of the three words ... through two
+  // whole loops") holds on every tick outside a tell of its own as it did, and in a tell no body but a guard
+  // of its own carries a word. No check is taken away: the tells' own words are held in
+  // tests/sim/boss/warlord.test.ts and tests/sim/boss/warlord-guards-keep.test.ts.
+  it('a Warlord that sends no guard in a beat and pauses none writes no word outside its own tells: through two whole loops no body of the ring carries Enemy.goTo or Enemy.harmlessUntil on a tick that is no tell of its own, none carries Enemy.pausedUntil ever, and in its tells its own living guards alone carry the two words of the keep (OWED O297; ENEMIES-bosses.md l.485)', () => {
     const f = make({});
     let guarded = 0;
+    let keeps = 0;
     until(f, () => {
       if (own(f).loop > 1) return true;
-      for (const e of f.state.enemies) expect(['goTo' in e, 'harmlessUntil' in e, 'pausedUntil' in e]).toEqual([false, false, false]);
+      const tell = own(f).phase === 'tell';
+      const mine = new Set(own(f).guards.map((g) => g.id));
+      for (const e of f.state.enemies) {
+        const kept = tell && mine.has(e.id) && !e.gone;
+        expect(['goTo' in e, 'harmlessUntil' in e, 'pausedUntil' in e]).toEqual([kept, kept, false]);
+        if (kept) keeps += 1;
+      }
       if (own(f).guards.length > 0) guarded += 1;
       return false;
     }, 'the third loop');
     expect(guarded).toBeGreaterThan(0);
+    expect(keeps).toBeGreaterThan(0);
   });
 });
 

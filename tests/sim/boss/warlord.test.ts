@@ -11,7 +11,8 @@ const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
-import type { HazardShape, Shape, Vec } from '../../../src/sim/contract/index';
+import { harmlessAt, sentStrays, sentTo } from '../../../src/sim/contract/index';
+import type { Enemy, HazardShape, Shape, Vec } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { NEAR, at, events, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
@@ -711,5 +712,141 @@ describe('the Warlord\'s loop (l.481, l.483)', () => {
   });
 
   it.todo('a hasted guard moves one speed step faster (l.502): the rally\'s link is the enemies\' own bag; the contract has no word by which a boss lays it (CONTRACT 3, E7 (a), words only)');
-  it.todo('guards keep warlord.guard_keep_L from the rider in the Warlord\'s tells, and one guard attacks at a time (l.485): a guard\'s walk and its attacks\' turn are the enemies\' own; no word of the contract');
+  // THE GUARDS' KEEP (l.485 "During the Warlord's own tells, guards keep their distance (2 L) and do not
+  // attack"; the lead's rulings of Dec 7, 2026, 3:08 AM MT, from the KNIGHT, and 3:11 AM MT, harmless by
+  // touch as a sent guard is). What was a todo here ("a guard's walk ... no word of the contract") is held
+  // in two halves since OWED O297 gave the word (Enemy.goTo): the words the role writes, here; that the
+  // bodies they are written on walk out and stand, in the real loop, in
+  // tests/sim/boss/warlord-guards-keep.test.ts.
+  /** The Warlord's living guards and the keep of the data, with the fight stepped to a rest after the first guards. */
+  const kept = (f: F) => {
+    until(f, () => own(f).guards.length > 1, 'the first guards');
+    untilPhase(f, 'rest');
+    tick(f);
+    const o = own(f);
+    const guards = (): Enemy[] => o.guards.map((g) => f.state.enemies.find((e) => e.id === g.id && !e.gone)!);
+    return { o, guards, keep: n(f, 'warlord.guard_keep_L'), ring: f.fight.ring! };
+  };
+  const said = (e: Enemy) => ['goTo' in e, 'harmlessUntil' in e];
+  const away = (a: Vec, b: Vec) => Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+
+  it('in the Warlord\'s own tells each living guard carries, on every tick, the place warlord.guard_keep_L from the knight on its own side of him, a pair of its own (Enemy.goTo), and a touch that deals nothing on that tick (Enemy.harmlessUntil, a tick ahead); the place follows a knight who rides; a guard on the knight\'s own place takes the side of the ring\'s middle; and the tick the tell ends both words are taken off, never nulled (l.485)', () => {
+    const f = fixture();
+    const { o, guards, keep, ring } = kept(f);
+    // In a rest no guard carries a word of a sending.
+    for (const e of guards()) expect(said(e)).toEqual([false, false]);
+    // The knight a keep off the ring's middle; a guard nearer him than the keep, one farther, and where
+    // there is a third, one on his own place.
+    const k = { x: ring.x + keep, y: ring.y };
+    rideTo(f, k);
+    const [near, off, on] = guards();
+    near!.pos = { x: k.x + keep / 2, y: k.y };
+    off!.pos = { x: k.x, y: k.y - keep * 2 };
+    if (on !== undefined) on.pos = { ...k };
+    untilPhase(f, 'tell');
+    expect(guards().length).toBeGreaterThan(1);
+    let stood = 0;
+    let rode = false;
+    until(f, () => {
+      if (o.phase !== 'tell') return true;
+      const now = f.state.clock.tick;
+      const knight = f.state.rider.pos;
+      for (const e of guards()) {
+        const place = sentTo(e)!;
+        expect(place).toBeDefined();
+        const far = away(e.pos, knight);
+        // Its own side of him; a guard on his place, the side of the ring's middle.
+        const side = far > 0 ? { x: (e.pos.x - knight.x) / far, y: (e.pos.y - knight.y) / far } : { x: (ring.x - knight.x) / away(ring, knight), y: (ring.y - knight.y) / away(ring, knight) };
+        expect(place.x).toBeCloseTo(knight.x + side.x * keep, 9);
+        expect(place.y).toBeCloseTo(knight.y + side.y * keep, 9);
+        expect(away(place, knight)).toBeCloseTo(keep, 9);
+        expect(e.harmlessUntil).toBe(now + 1);
+        expect(harmlessAt(e, now)).toBe(true);
+        expect(e.holdAttackUntil).toBe(o.until);
+        expect('pausedUntil' in e).toBe(false);
+      }
+      // A pair of its own: no two guards are handed one pair.
+      const pairs = guards().map((e) => e.goTo);
+      expect(new Set(pairs).size).toBe(pairs.length);
+      expect(sentStrays(f.state.enemies)).toEqual([]);
+      stood += 1;
+      // The knight rides once in the tell: the places of the next tick are read from where he stands then.
+      if (!rode) {
+        rideTo(f, { x: k.x - keep / 2, y: k.y + keep / 2 });
+        rode = true;
+      }
+      return false;
+    }, 'the tell\'s end');
+    expect(stood).toBeGreaterThan(1);
+    for (const e of guards()) {
+      expect(said(e)).toEqual([false, false]);
+      expect(e.holdAttackUntil).toBeUndefined();
+    }
+  });
+
+  it('a guard whose side of the knight ends at the ring\'s wall nearer than warlord.guard_keep_L is sent to the wall, where its body meets it, and no farther (l.485; the ring is the fight\'s ground)', () => {
+    const f = fixture();
+    const { o, guards, keep, ring } = kept(f);
+    const k = { x: ring.x + ring.r - keep / 2, y: ring.y };
+    rideTo(f, k);
+    const [outer, inner] = guards();
+    outer!.pos = { x: k.x + keep / 4, y: k.y };
+    inner!.pos = { x: k.x - keep / 4, y: k.y };
+    untilPhase(f, 'tell');
+    tick(f);
+    expect(o.phase).toBe('tell');
+    const wall = sentTo(outer!)!;
+    expect(wall.x).toBeCloseTo(ring.x + ring.r - outer!.radius, 9);
+    expect(wall.y).toBeCloseTo(ring.y, 9);
+    expect(away(wall, k)).toBeLessThan(keep);
+    expect(away(wall, ring)).toBeLessThanOrEqual(ring.r - outer!.radius + NEAR);
+    // The guard on his other side has the whole keep.
+    const free = sentTo(inner!)!;
+    expect(free.x).toBeCloseTo(k.x - keep, 9);
+    expect(free.y).toBeCloseTo(k.y, 9);
+  });
+
+  it('a Rise again in a tell and the Warlord\'s death in it each take the keep\'s place and the harmless touch off its guards at once (l.485; Enemy.goTo, Enemy.harmlessUntil)', () => {
+    for (const how of ['a Rise again', 'the death'] as const) {
+      const f = fixture();
+      const { o, guards } = kept(f);
+      untilPhase(f, 'tell');
+      tick(f);
+      expect(o.phase, how).toBe('tell');
+      const all = guards();
+      expect(all.length, how).toBeGreaterThan(0);
+      for (const e of all) expect(said(e), how).toEqual([true, true]);
+      if (how === 'the death') f.role.died!(f.state, f.ctx, f.fight, f.body);
+      else f.role.rest(f.state, f.ctx, f.fight, f.body, extra(f));
+      for (const e of all) expect(said(e), how).toEqual([false, false]);
+    }
+  });
+
+  it('a data set that names no warlord.guard_keep_L sends no guard in a tell: no guard carries a place or a harmless touch, and each is held from a new attack as before (l.485; namedOrNull)', () => {
+    const f = fixture();
+    const real = f.ctx.data;
+    (f.ctx as { data: typeof real }).data = {
+      ...real,
+      number: (asked) => {
+        if (asked === 'warlord.guard_keep_L') throw new Error('no such setting');
+        return real.number(asked);
+      },
+    };
+    const { o, guards } = kept(f);
+    untilPhase(f, 'tell');
+    let stood = 0;
+    until(f, () => {
+      if (o.phase !== 'tell') return true;
+      for (const e of guards()) {
+        expect(said(e)).toEqual([false, false]);
+        expect(e.holdAttackUntil).toBe(o.until);
+      }
+      stood += 1;
+      return false;
+    }, 'the tell\'s end');
+    expect(stood).toBeGreaterThan(1);
+  });
+
+  it.todo('only one guard attack is allowed at a time (l.485): which guard\'s card is under way is the enemies\' own; the contract has no word by which a boss reads it or gives a guard its turn (CONTRACT 3, E7 (b): the hold alone)');
+  it.todo('no guard may cut off the rider\'s way out (l.485): the plan names no measure of a way out cut off; no number is typed for it');
 });
