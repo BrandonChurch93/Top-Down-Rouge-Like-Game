@@ -14,6 +14,7 @@ import type { BehaviourAttackCard, EnemyAttackCard } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { KEEP } from '../floors/look';
+import { eliteClipTable, regularClipTable } from '../bodies/plan';
 import { greatswordCut } from './greatsword';
 import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, CURSE_PART_SETTING, FIREBALL_PART_SETTING, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust } from './open';
 import type { DeathFacts, EffectSettings, FrameBook } from './steel';
@@ -44,6 +45,7 @@ import { shotPainter } from './shots';
 import { pyreRing } from './pyre';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
+import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
 import { unbrokenWave } from './unbroken';
 import { lightLeft, shapeLines } from './weapons';
@@ -229,9 +231,26 @@ export function dustKept(quality: string): number {
 export const STONE: ReadonlySet<string> = new Set([
   'enemy_la1_gargoyle_hound', 'enemy_la1_giant_gargoyle_hound', 'enemy_la1_rookery_gargoyle', 'enemy_la1_battlement_gargoyle',
 ]);
-/** What a death's painter is told of the bodies. */
+/**
+ * The share of a death's shown burst the death itself takes: the shortest death of the plan's Clip table
+ * (game-plan/ENEMIES-behaviours.md l.629, the row Death: a regular's and an elite's) against the life the scene
+ * shows a death's burst for, the plan's Steel fade (`steel_blood_fade_s`, l.63; src/scenes/level/kinds.ts,
+ * deathBurstTicks). Each read by its name; 1 where the fade is no longer than the death.
+ * PICK (src/scenes/level/kinds.ts l.2073, deathBurstTicks; game-plan/ENEMIES-behaviours.md l.63): the setting is
+ * read here by the name the scene reads, not imported from the scene, which itself builds on this folder; a test
+ * holds the two equal (tests/world/effects/flashes.test.ts). To undo: this function.
+ * PICK (game-plan/ENEMIES-behaviours.md l.629; O1056, "last no longer than the death"): the SHORTEST death for
+ * every form, as the burst lived before Dec 7, 2026 (one life for every death, the scene's word), so that the
+ * cut, the fan and the rot stand tick for tick as they were approved. To undo: read the form's own row.
+ */
+export function deathClipShare(): number {
+  const life = ticksOf(settingNumber('steel_blood_fade_s'));
+  const death = Math.min(ticksOf(regularClipTable().deathS), ticksOf(eliteClipTable().deathS));
+  return life > death && death > 0 ? death / life : 1;
+}
+/** What a death's painter is told of the bodies, and of the life the scene shows the burst for. */
 export function deathFacts(): DeathFacts {
-  return { dry: STONE, upToL: packedUpToL() };
+  return { dry: STONE, upToL: packedUpToL(), clipShare: deathClipShare() };
 }
 
 /**
@@ -251,7 +270,7 @@ export const bodyBoxOf: BodyBoxOf = (look, form) => {
  */
 export function deathPainter(book: FrameBook, boxOf: BodyBoxOf = bodyBoxOf): WorldPainter {
   const death = steelDeath(book, effects, paintedForL(), deathFacts());
-  const rot = rotBurst(book, effects, boxOf);
+  const rot = rotBurst(book, effects, boxOf, deathClipShare());
   return (item, sink): void => { death(item, sink); rot(item, sink); };
 }
 
@@ -528,6 +547,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // its own, none of RING_LOOKS (src/scenes/level/kinds.ts l.1034 to l.1037: "a painter is named for it by ('ring',
   // RING_STONE_BOUNCE)"). The bell's own frames of the shared pack, cut for the bell's radius.
   paint(PACK, 'ring', STONE_BOUNCE_LOOK, any, stoneBounce(frameInfo, settingNumber(STONE_PART_SETTING), settingNumber(BELL_PART_SETTING), (sink) => effects(sink).brightness));
+  // The dust of one shuffle step of the Ogre (ogre.ts, shuffleDust; the lead's order of Dec 7, 2026, 8:42 AM MT, the look T as ruled 7:55 AM):
+  // the scene's ring of a look of its own, none of RING_LOOKS (src/scenes/level/kinds.ts, RING_SHUFFLE_DUST: "a painter is named for it by
+  // ('ring', RING_SHUFFLE_DUST)"), from the scene's DUST rev 1 on; on a tree before it no item carries the look and the line answers nothing.
+  // The steel part's two kept dust pieces of the shared pack: no new frame.
+  paint(PACK, 'ring', SHUFFLE_DUST_LOOK, any, shuffleDust(frameInfo));
   // The Powder-Badger's kegs (kegs.ts; the lead's rulings of Dec 5, 2026, 8:21, 9:10 and 9:29 AM MT; the kind and the
   // four looks are the scene builder's words of 10:12 AM, from the scene's T49 on: on a tree before it no item carries
   // them and the lines answer nothing). PICK: the lines are named for the pack every land shares although the kegs'
@@ -576,7 +600,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + 1 + KEG_LOOKS.length + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
 }
 
 export { PART };

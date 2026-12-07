@@ -8,7 +8,9 @@
 // last weapon shape with line true and your word edges true, behind the one switch MARK_EDGES_LISTED, OFF in
 // this sha, so nothing of the page moves by it").
 // Held here, in every window of Phase 1 and at each part of a picture:
-//  - the switch stands OFF, and with it off the list is as it is with no such word: no item says `edges`;
+//  - the switch stands ON since the flip (the lead's order of Dec 6, 2026, 11:22 PM MT: "flip the switch red
+//    first ... your flip and his painter ride ONE round"; the view's side of it: mark-edges-view.test.ts); with
+//    it off (a dev page's measure) the list is as it is with no such word: no item says `edges`;
 //  - with it on, every item of the kind hazard (an enemy's mark, the field's, a boss's, a holed one; a tell
 //    and a strike) is listed once more AFTER the last of the knight's weapons' shapes, the cut's arc among
 //    them, with `edges` and `line` and every other field of its first listing; a shot and an event's warning
@@ -24,7 +26,7 @@
 // length is the knight's radius by a count of the test's own.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { ZOOM_NONE, addHazard, shapeBox, shapeHoled, ticksOf } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, addHazard, makerOf, shapeBox, shapeHoled, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, HazardShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import { greatsword } from '../../../src/sim/weapons/greatsword';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
@@ -99,15 +101,17 @@ const bare = (it: DrawItem): DrawItem => ({ ...it, line: undefined, edges: undef
 const partsOf = (it: DrawItem): Part[] => { const rec = recorder(); layRow(it, { ...rec.sink, laidBox: () => null }); return rec.parts; };
 
 describe('the edges of a danger mark over the weapons\' shapes', () => {
-  it('the switch stands off, and with it off no item says the word: the list is the list as it was', () => {
-    expect(MARK_EDGES_LISTED).toBe(false);
+  it('the switch stands ON (the flip, in one round with the two lines of the painter of the marks), and the list as it stands is the list with it on; with it off no item says the word', () => {
+    expect(MARK_EDGES_LISTED).toBe(true);
     for (const name of PHASE_1_WINDOWS) {
       for (const a of ALPHAS) {
         const asItStands = bed(name, true, undefined);
+        const on = bed(name, true, true);
         const off = bed(name, true, false);
         const list = copy(asItStands.model.list(asItStands.state, a));
-        expect(list.some((it) => it.edges !== undefined), `${name}, ${a}`).toBe(false);
-        expect(list, `${name}, ${a}`).toEqual(copy(off.model.list(off.state, a)));
+        expect(list.filter(isEdges).length, `${name}, ${a}`).toBe(asItStands.hurting.length);
+        expect(list, `${name}, ${a}`).toEqual(copy(on.model.list(on.state, a)));
+        expect(copy(off.model.list(off.state, a)).some((it) => it.edges !== undefined), `${name}, ${a}`).toBe(false);
       }
     }
   }, TEST_MS);
@@ -131,6 +135,11 @@ describe('the edges of a danger mark over the weapons\' shapes', () => {
           expect(it.line, where).toBe(true);
           expect(bare(it), `${where}: mark ${it.id}`).toEqual(bare(first));
         }
+        // The maker: the body that made the mark, a boss's as an enemy's, by the rules' own reading; none on the field's.
+        for (const h of on.hurting) {
+          expect(edges.find((it) => it.id === h.id)!.maker, `${where}: the maker of mark ${h.id}`).toBe(makerOf(h) ?? undefined);
+        }
+        expect(on.hurting.filter((h) => makerOf(h) !== null).length, `${where}: the bed holds a body's mark and a boss's`).toBeGreaterThan(1);
         // WHERE: after the last of the weapons' shapes, the cut's arc among them, and in one run right after it.
         const lastShape = list.map((it) => it.kind).lastIndexOf('shape');
         const arc = list.findIndex((it) => it.kind === 'shape' && it.id === ARC && it.state !== SHAPE_REACH);

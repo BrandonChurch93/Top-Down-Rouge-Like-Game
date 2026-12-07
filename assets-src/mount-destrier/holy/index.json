@@ -1,0 +1,17 @@
+{
+ "note": "MADE BY assets-src/rider/build-rig.py. Each of the three pictures of Holy stage 3: the tool's untouched take it is cut from and that take's sha256.",
+ "keys": {
+  "raised-wing": {
+   "sheet": "assets-src/mount-destrier/original/t1_wing.png",
+   "sheetSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "far-wing": {
+   "sheet": "assets-src/mount-destrier/original/t2_wing.png",
+   "sheetSha256": "5f1de91f5bb7d222ebd4b308b5e81ebfb90c30bffd1546a6257e97838eb7c358"
+  },
+  "rayed-ring": {
+   "sheet": "assets-src/mount-destrier/original/t3_halo.png",
+   "sheetSha256": "4346e4ea48622a6c5d4dbff0d9bdfb090ba6142da0cf54ed9c10289a80ba3fae"
+  }
+ }
+}

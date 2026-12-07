@@ -102,7 +102,10 @@ function ride(): Seen[] {
     const marks = hazards(f);
     expect(marks, `${o.step} ${counts[o.step]}: the card's one hazard`).toHaveLength(1);
     const rule = marks[0]!;
-    const items = ALPHAS.map((alpha) => model.list(f.state, alpha).filter((it) => it.id === rule.id && (it.kind === 'hazard' || it.kind === 'shot')).map(copy));
+    // Less the mark's listing once more as its EDGES over the weapons' shapes (the scene's flip of
+    // MARK_EDGES_LISTED, src/scenes/level/kinds.ts, DrawItem.edges; the lead's order of Dec 6, 2026, 10:03 PM
+    // MT): this test reads how the mark is listed ON THE GROUND; its edges are held by edges.test.ts.
+    const items = ALPHAS.map((alpha) => model.list(f.state, alpha).filter((it) => it.id === rule.id && it.edges !== true && (it.kind === 'hazard' || it.kind === 'shot')).map(copy));
     seen.push({ step: o.step, t: counts[o.step]++, rule: structuredClone(rule), items });
     step();
   }
