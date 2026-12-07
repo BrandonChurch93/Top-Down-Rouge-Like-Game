@@ -50,6 +50,11 @@ function expectSame(got: readonly unknown[], want: readonly unknown[]): void {
   for (const [at, one] of want.entries()) expect(got[at] === one, `place ${at}`).toBe(true);
 }
 
+/** A frame's moment without its count since the hand's first step: that count has its own tests below. */
+const bare = (moment: Moment<Card> | null): object | null => (moment === null ? null : Object.fromEntries(Object.entries(moment).filter(([key]) => key !== 'since')));
+/** The count since the hand's first step that a frame carries; a frame of no hand carries none. */
+const sinceOf = (went: Went): number | null => (went.moment === null ? null : went.moment.since);
+
 /** A moment that carries cards, held part by part: the cards by their place in memory. */
 function expectCarries(moment: Moment<Card> | null, want: { name: 'swap' | 'choice'; step: number; steps: number; by: Cause; chosen: number | null }, cards: readonly Card[]): void {
   if (moment === null || moment.name !== want.name) throw new Error(`The frame is ${moment === null ? 'no moment' : moment.name}, not ${want.name}`);
@@ -86,10 +91,10 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
   /** No part is longer than every length together and two guards. */
   const LIMIT = c.opens + c.calm + c.choice + c.swap + c.settle + c.guard + c.guard;
   const lengthOf = (calm: boolean): number => (calm ? c.calm : c.opens);
-  const entranceMoment = (step: number, calm = false): Moment<Card> => (step < lengthOf(calm) ? { name: 'entrance', step, steps: lengthOf(calm) } : { name: 'rest' });
+  const entranceMoment = (step: number, calm = false): object => (step < lengthOf(calm) ? { name: 'entrance', step, steps: lengthOf(calm) } : { name: 'rest' });
   const CHAIN = c.swap + c.settle;
   /** The frame of a swap's step that carries no cards: the new cards standing, or the hand at rest. */
-  const settleMoment = (step: number): Moment<Card> => (step < CHAIN ? { name: 'settle', step: step - c.swap, steps: c.settle } : { name: 'rest' });
+  const settleMoment = (step: number): object => (step < CHAIN ? { name: 'settle', step: step - c.swap, steps: c.settle } : { name: 'rest' });
 
   /** A page with its first hand open and its gate open, nothing told. */
   function rested(over: Partial<Rules> = {}, levels = 1): Page {
@@ -102,14 +107,14 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
   /** After a step that changed the cards with the hand open: the swap, the settle and the gate, step by step. */
   function expectSwapOn(page: Page, first: Went, old: readonly Card[], by: Cause, chosen: number | null, world: number): void {
     if (c.swap > 0) expectCarries(first.moment, { name: 'swap', step: 0, steps: c.swap, by, chosen }, old);
-    else expect(first.moment).toEqual(settleMoment(0));
+    else expect(bare(first.moment)).toEqual(settleMoment(0));
     const length = Math.max(CHAIN, c.guard), held = Math.max(0, CHAIN - c.guard);
     for (let k = 1; k <= length; k++) {
       const went = pageStep(page);
       expect(went.answer.open, `asking ${k}`).toBe(k === length);
       expect(went.answer.hold, `asking ${k}`).toBe(k <= held);
       if (k < c.swap) expectCarries(went.moment, { name: 'swap', step: k, steps: c.swap, by, chosen }, old);
-      else expect(went.moment, `asking ${k}`).toEqual(settleMoment(k));
+      else expect(bare(went.moment), `asking ${k}`).toEqual(settleMoment(k));
     }
     expect(page.rules.worldTicks).toBe(world);
     expect(holds(s.data, false).swap).toBe(held);
@@ -129,7 +134,7 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
       const page = pageOf(s, {}, { reduceMotion: calm });
       const first = gain(page);
       expect(first.answer.hold).toBe(false);
-      expect(first.moment).toEqual(entranceMoment(0, calm));
+      expect(bare(first.moment)).toEqual(entranceMoment(0, calm));
       const world = page.rules.worldTicks;
       const from = handOf(page).inputFrom;
       for (let k = 1; k <= whole; k++) {
@@ -137,7 +142,7 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
         expect(went.answer.open, `asking ${k}`).toBe(k === whole);
         expect(went.answer.hold, `asking ${k}`).toBe(k <= held);
         expect(went.gateAfter - went.gateBefore, `asking ${k}`).toBe(k <= held ? 0 : 1);
-        expect(went.moment, `asking ${k}`).toEqual(entranceMoment(k, calm));
+        expect(bare(went.moment), `asking ${k}`).toEqual(entranceMoment(k, calm));
         if (went.answer.open) expect(went.gateBefore).toBeGreaterThanOrEqual(from);
       }
       expect(page.rules.worldTicks).toBe(world);
@@ -192,7 +197,7 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
       if (k > LIMIT) throw new Error('The gate did not open');
       const went = pageStep(page);
       expect(went.answer.open, `asking ${k}`).toBe(k >= c.calm && went.gateBefore >= from);
-      expect(went.moment, `asking ${k}`).toEqual(entranceMoment(k, true));
+      expect(bare(went.moment), `asking ${k}`).toEqual(entranceMoment(k, true));
       if (went.answer.open) break;
     }
   });
@@ -205,7 +210,7 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
     const went = pageStep(page, [kept, through]);
     expect(went.answer.hold).toBe(false);
     expectSame(went.answer.send, [kept, through]);
-    expect(went.moment).toEqual(entranceMoment(1));
+    expect(bare(went.moment)).toEqual(entranceMoment(1));
     const rest = toOpen(page, LIMIT);
     const opened = rest[rest.length - 1]!;
     expect(rest.length + 1).toBeLessThanOrEqual(Math.max(c.opens, c.guard));
@@ -222,19 +227,19 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
     expect(first.answer.hold).toBe(false);
     expectSame(first.answer.send, [paused]);
     expect(page.rules.pause).toBe(true);
-    expect(first.moment).toEqual(entranceMoment(1));
+    expect(bare(first.moment)).toEqual(entranceMoment(1));
     // Under Pause the guard runs out: the gate's clock counts every step of the rules.
     for (let n = 0; n <= c.guard; n++) {
       const went = pageStep(page, [reroll()]);
       expect(went.answer).toMatchObject({ hold: false, open: false, send: [] });
-      expect(went.moment).toEqual(entranceMoment(1));
+      expect(bare(went.moment)).toEqual(entranceMoment(1));
     }
     const resumed = resume();
     const back = pageStep(page, [resumed]);
     expectSame(back.answer.send, [resumed]);
     expect(back.answer).toMatchObject({ hold: false, open: false });
     expect(page.rules.pause).toBe(false);
-    expect(back.moment).toEqual(entranceMoment(1));
+    expect(bare(back.moment)).toEqual(entranceMoment(1));
     // The count goes on where it stood: the asking after Pause's own is the second of the entrance.
     let k = 1;
     for (;;) {
@@ -242,7 +247,7 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
       if (k > LIMIT) throw new Error('The gate did not open');
       const went = pageStep(page);
       expect(went.answer.open, `asking ${k}`).toBe(k >= c.opens);
-      expect(went.moment, `asking ${k}`).toEqual(entranceMoment(k));
+      expect(bare(went.moment), `asking ${k}`).toEqual(entranceMoment(k));
       if (went.answer.open) break;
     }
     expect(handOf(page).op).toBe(op);
@@ -391,7 +396,7 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
     const went = pageStep(page, [pressed]);
     expect(went.answer.hold).toBe(false);
     expectSame(went.answer.send, [pressed]);
-    expect(went.moment).toEqual({ name: 'rest' });
+    expect(bare(went.moment)).toEqual({ name: 'rest' });
     expect(page.rules.hand).not.toBeNull();
     expect(pageStep(page).answer.open).toBe(true);
   });
@@ -402,7 +407,7 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
     for (let k = 1; k <= c.choice; k++) pageStep(page);
     const first = page.went[page.went.length - 1]!;
     expect(handOf(page).handNo).toBe(page.rules.handsShown);
-    expect(first.moment).toEqual(entranceMoment(0));
+    expect(bare(first.moment)).toEqual(entranceMoment(0));
     const went = toOpen(page, LIMIT);
     expect(went.length).toBe(Math.max(c.opens, c.guard));
     expect(went.filter((one) => one.answer.hold).length).toBe(holds(s.data, false).entrance);
@@ -421,7 +426,7 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
     const refused = reroll();
     const went = pageStep(page, [refused]);
     expectSame(went.answer.send, [refused]);
-    expect(went.moment).toEqual({ name: 'rest' });
+    expect(bare(went.moment)).toEqual({ name: 'rest' });
     expect(pageStep(page).answer).toMatchObject({ hold: false, open: true });
   });
 
@@ -431,13 +436,13 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
     const asks = banish(LAST);
     const asking = pageStep(page, [asks]);
     expectSame(asking.answer.send, [asks]);
-    expect(asking.moment).toEqual({ name: 'rest' });
+    expect(bare(asking.moment)).toEqual({ name: 'rest' });
     expect(handOf(page).banishAsk).toBe(LAST);
     const under = pick(FIRST);
     const refused = pageStep(page, [under]);
     expect(refused.answer.hold).toBe(false);
     expectSame(refused.answer.send, [under]);
-    expect(refused.moment).toEqual({ name: 'rest' });
+    expect(bare(refused.moment)).toEqual({ name: 'rest' });
     expect(page.rules.closed).toEqual([]);
     const back = cancel();
     expectSame(pageStep(page, [back]).answer.send, [back]);
@@ -458,7 +463,7 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
     const went = pageStep(page, [pressed]);
     expect(went.answer.hold).toBe(false);
     expectSame(went.answer.send, [pressed]);
-    expect(went.moment).toEqual({ name: 'rest' });
+    expect(bare(went.moment)).toEqual({ name: 'rest' });
     expect(page.rules.heldCards).toBe(1);
     expect(pageStep(page).answer.open).toBe(true);
   });
@@ -544,18 +549,73 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
     const r = rules(DEALT, { rerolls: DEALT });
     rulesStep(r, [], 1);
     const page: Page = { data: s.data, rules: r, player: atRest(seenOf(r)), went: [], reduceMotion: false, stored: false };
-    expect(shown(page.player, seenOf(r), false, s.data)).toEqual({ name: 'rest' });
+    // The count since the hand's first step begins with the restore (PICK P19).
+    expect(shown(page.player, seenOf(r), false, s.data)).toEqual({ name: 'rest', since: 0 });
     const from = handOf(page).inputFrom;
     for (;;) {
       const early = reroll();
       const went = pageStep(page, [early]);
       expect(went.answer.hold).toBe(false);
       expect(went.answer.open).toBe(went.gateBefore >= from);
-      expect(went.moment).toEqual(went.answer.open && (c.swap > 0 || c.settle > 0) ? expect.objectContaining({ step: 0 }) : { name: 'rest' });
+      expect(bare(went.moment)).toEqual(went.answer.open && (c.swap > 0 || c.settle > 0) ? expect.objectContaining({ step: 0 }) : { name: 'rest' });
       if (went.answer.open) break;
       expect(went.answer.send).toEqual([]);
     }
     expect(atRest(seenOf(rules(DEALT)))).toEqual(start());
+  });
+
+  // THE COUNT SINCE THE HAND'S FIRST STEP (kit/addenda/044, rules 1 and 2: the turn and the breath go round "for
+  // as long as the hand stands"; PICK P19, the lead's YES of Dec 6, 2026, 12:00 PM MT: "the count since on the
+  // Player and every Moment, standing under Pause, not reset by a chain, a Reroll, the rest or the choice; a
+  // ride restored into a hand begins at 0").
+  it('counts the page steps since the hand\'s first step, through the entrance, its gate and the rest', () => {
+    const page = pageOf(s);
+    expect(sinceOf(gain(page))).toBe(0);
+    for (let k = 1; k <= LIMIT + LIMIT; k++) expect(sinceOf(pageStep(page)), `asking ${k}`).toBe(k);
+  });
+
+  it('does not begin the count again in a Reroll, a refill, a chain or the choice; a hand the choice brings begins it', () => {
+    const page = rested({ rerolls: 1, skipBrings: 1 }, 1 + 1);
+    let since = sinceOf(page.went[page.went.length - 1]!)!;
+    const on = (bodies: InputBody[] = []): Went => {
+      const went = pageStep(page, bodies);
+      since += 1;
+      expect(sinceOf(went), `${bodies.map((body) => body.type).join()} at ${since}`).toBe(since);
+      return went;
+    };
+    const through = (): void => { for (let k = 0; k < LIMIT; k++) on(); };
+    const first = handOf(page).handNo;
+    const op = handOf(page).op;
+    on([reroll()]);
+    through();
+    expect(handOf(page).op).toBeGreaterThan(op);
+    on([banish(FIRST)]);
+    on([confirm()]);
+    through();
+    expect(page.rules.hands).toBe(1);
+    on([pick(FIRST)]);
+    through();
+    expect(handOf(page).handNo).toBeGreaterThan(first);
+    // The choice: a Skip, held before it is sent; its XP brings a hand the dim lifted before (./index.ts, PICK P2).
+    const second = handOf(page).handNo;
+    let last = pageStep(page, [skip()]);
+    for (let k = 1; k <= c.choice; k++) {
+      expect(last.moment, `the choice's step ${k}`).toMatchObject({ name: 'choice', since: since + k });
+      last = pageStep(page);
+    }
+    expect(handOf(page).handNo).toBeGreaterThan(second);
+    expect(sinceOf(last)).toBe(0);
+    expect(sinceOf(pageStep(page))).toBe(1);
+  });
+
+  it.each([{ word: 'Pause', stop: pause, go: resume }, { word: 'the freeze', stop: freeze, go: thaw }])('holds the count since the hand\'s first step under $word, as every count stands, and goes on from there', ({ stop, go }) => {
+    const page = rested();
+    // The step that tells of it is counted: it stands from the step after.
+    const stood = sinceOf(pageStep(page, [stop()]))!;
+    expect(stood).toBeGreaterThan(0);
+    for (let n = 0; n <= c.guard; n++) expect(sinceOf(pageStep(page))).toBe(stood);
+    expect(sinceOf(pageStep(page, [go()]))).toBe(stood);
+    expect(sinceOf(pageStep(page))).toBe(stood + 1);
   });
 
   it('lets go where the hand is gone from under it, and sends what it kept', () => {

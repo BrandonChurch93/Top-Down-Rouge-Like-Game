@@ -1,8 +1,9 @@
 // The bed's watch of `weaponFired.way` (T52; src/sim/contract/events.ts, the sentence beside the event;
 // the scene's builder's need of Dec 6, 2026, 5:14 AM MT). The contract says the way is "in radians as a
 // sector's dir, from -PI to PI": the watch (fills.ts, fillFaults) names an event whose way is no number of
-// that span, at every tick of a whole run, and says nothing of an event that carries none. Nobody writes the
-// way yet: the watch is at rest until its maker does.
+// that span, at every tick of a whole run, and says nothing of an event that carries none. From T52 the
+// weapons' builder writes the way on the Rune Stones' bounce (src/sim/weapons/rune_stones.ts): the watch reads
+// every one a ride of the bed sends.
 // No number is typed: the bounds are the core's PI and TAU.
 import { describe, expect, it } from 'vitest';
 import { PI, TAU } from '../../../src/core/math';

@@ -10,6 +10,7 @@
 // The lead's order of Dec 5, 2026, 7:49 PM MT (a row of the first ten minutes for a player by touch).
 //
 // This file says WHAT is drawn, as circles in the canvas's px; src/app/game.ts draws them. It holds no state.
+import { settingNumber } from '../data/index';
 import { proseNumber, touchStickPlace } from '../data/views';
 import styles from '../data/ui/styles.json';
 import type { WindowLayout } from '../ui/window-rule';
@@ -109,11 +110,11 @@ export const FIXED = 'fixed';
  * mode, while NO finger is down, the whole stick (ring, its dark line, the inside, the knob and its rim) is
  * drawn at half the plans strength; from the step a finger lands it is drawn at the plans strength, and at half
  * again from the step the finger lifts; no easing. The floating stick is untouched").
- * STAND-IN, A ROW OWED TO THE DATA (the same ruling: "The half is ONE named value in one place of your folder",
- * "a row owed to the data, it goes into the sticks addendum with the rest"): the share of the plan's strength
- * (BALANCE-feel.md l.274, l.275) each part is drawn at. To undo: 1.
+ * THE HALF IS THE DATA'S (the same ruling: "The half is ONE named value in one place of your folder", "a row
+ * owed to the data"; laid by the data builder as `touch_stick_rest_strength`, his mail of Dec 6, 2026, 10:12 AM
+ * MT): the share of the plan's strength (BALANCE-feel.md l.274, l.275) each part is drawn at, read by its name.
  */
-export const REST_STRENGTH = 0.5;
+export const REST_STRENGTH = settingNumber('touch_stick_rest_strength');
 
 /**
  * The stick as drawn now, or nothing (LR338). Floating: nothing until a finger is on it, then the ring where

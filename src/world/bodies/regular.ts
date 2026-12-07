@@ -10,11 +10,17 @@ import type { BodyClips, Moment } from './clip';
 import { APART_SHARE, clipsOf, frameOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
-import { glassStands, iceOverMark, iceVeil, layIce, noteBody } from './ice';
+import { glassStands, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
-export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
+/**
+ * A frame's facts, as the sheets answer them. `baked`: the frame is of a part whose dark edge is baked into its
+ * keys (the pack's word `edge: 'baked'` of the part, the lead's ruling of Dec 6, 2026, 12:49 AM MT; the sheets'
+ * frameInfo says it of every frame of such a part): the part holds no `edge-` frame, and its key's shape reaches
+ * to the dark edge's outer side.
+ */
+export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number; readonly baked?: boolean }
 export type FrameBook = (name: string) => FrameFacts | null;
 
 /** The part of the sheets every body shares, and its one frame (assets-src/body-common/). */
@@ -244,6 +250,9 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const f = frames(`${body.part}/${key}`);
     if (!f) return;
     const scale = radiusL > 0 && item.size > 0 ? item.size / radiusL : 1;
+    // THE BAKED EDGE (FrameFacts.baked): the key holds its dark edge, so the body is ONE picture, and no `edge-`
+    // frame is laid even where a book should hold one.
+    const baked = f.baked === true;
     const gone = (item.flags & FLAG.untargetable) !== 0 ? look.contourAlpha : 1;
     const alpha = pose.alpha * gone;
     // A sweep's bird is drawn loose off its place by its id, its shadow with it (looseOf): every picture below is
@@ -279,13 +288,14 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // asked of the sink by the plain frame's own numbers (flash.ts: a made flash's box, size and anchor are its
     // plain frame's), in the flash's place of the order. A SINK WITHOUT THE WORD LAYS NO SUCH FLASH: there is no
     // stored frame to lay in its stead. The layers of FLASH.stored are laid by `picture`, as before.
-    const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0): void => {
+    const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0, add = false): void => {
       const frame = `${body.part}/${name}`;
       const from = name.startsWith(FLASH.prefix) ? madeOf(frame) : null;
       const p = frames(from ?? frame);
       if (!p) return;
       const w = p.wL * scale * facing, h = p.hL * scale * (1 + pose.squash), ax = p.ax - sx / p.wL, ay = p.ay - sy / p.hL;
-      if (from === null) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
+      if (from === null && add) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay, true);
+      else if (from === null) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
       else if (sink.shapeOf !== undefined) sink.shapeOf(from, x, y, w, h, rot, rgb, a, ax, ay);
     };
     // One layer of the key (`kind` empty, `edge-` or `flash-`): the whole key's, or, while the head travels,
@@ -322,14 +332,24 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
           // to the body's own dark edge, so that it is gone when the body starts to fade: a rim that stayed
           // its whole width would stand as a black band wider than any line of the picture and then drop
           // at one tick (seen on the strips of Dec 3, 4:20 AM MT).
-          const r = look.darkOutsideL * scale + (pixelL > 0 ? line.px * pixelL : line.l * scale) * (1 - dark);
+          // A line's reach is counted from the dark edge's outer side. The shape laid is the key's: of a key with
+          // its edge baked in it reaches there already; of a plain key it ends the edge's outer strip short of it.
+          // (The two layers of a head that travels are stored shapes of their own, as they were: crest.py.)
+          const outside = baked && !shift ? 0 : look.darkOutsideL * scale;
+          const r = outside + (pixelL > 0 ? line.px * pixelL : line.l * scale) * (1 - dark);
           for (const [dx, dy] of RIM_ROUND) lay('flash-', gx + dx * r, iy + dy * r, rgb, 1);
         }
       }
     }
+    // THE VEIL OF A BAKED BODY (the lead's ruling of Dec 6, 2026, 6:58 AM MT: "the veil laid so that the edge stays
+    // dark"): a wash laid over a key that holds its dark edge pales the edge with the body, and a held body without an
+    // edge over a danger mark is the fault the ice's allowance forbids. Such a body held in its ice is DRAWN IN THE
+    // ICE'S COLOUR (ice.ts, iceTint: the colour times the key, so a dark pixel stays dark) and no wash is laid on it
+    // below; over a danger mark it is laid once more there, added (the fifth way). The trial and its measures: assets-src/body-common/proof/edge-dark.json.
+    const tinted = baked && !shift && within;
     if (!shift) {
-      lay('', gx, iy, WHITE, alpha);
-      lay('edge-', gx, iy, WHITE, alpha);
+      lay('', gx, iy, tinted ? iceTint() : WHITE, alpha);
+      if (!baked) lay('edge-', gx, iy, WHITE, alpha);
     } else {
       // what stays, then the head over it: each holds its own share of the outline pair (crest.py)
       one(`nohead-${key}`, gx, iy, WHITE, alpha);
@@ -357,8 +377,19 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       if (within) {
         // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
         // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
-        const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
-        lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
+        const overMark = glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id);
+        const veil = iceVeil(frames, overMark);
+        if (!tinted) lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
+        // THE FIFTH WAY of the trial (the lead's order of Dec 6, 2026, 7:53 AM MT: "the tint AND the key added at the
+        // wash's opacity"): a baked body wears its veil as its own colour, above, and no wash; the colour alone reads
+        // as shaded, not iced. So it is laid ONCE MORE, ADDED, in the same colour at the opacity its wash had: frost
+        // on its lit parts, and a dark pixel added to itself stays dark. It ends a batch before and after it: two draw
+        // calls a held baked body. OVER A DANGER MARK ALONE (his order of 8:18 AM MT: "if it costs more than a tenth of
+        // the frame, the added lay only over a mark"; MEASURED in the real level at a Phial's Freeze, laid on every
+        // held body it cost more: assets-src/body-ice/proof/phial-measures.json, tests/world/bodies/ice-phial.test.ts):
+        // there, where its cluster gives way, at the wash's whole strength (ice.ts, iceVeil); clear of a mark a held
+        // baked body is its one picture in the ice's colour and adds no draw.
+        else if (overMark) one(key, gx, iy, iceTint(), veil.alpha * alpha, 0, 0, true);
         layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }

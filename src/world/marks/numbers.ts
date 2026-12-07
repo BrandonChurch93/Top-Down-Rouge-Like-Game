@@ -1014,11 +1014,17 @@ export const BRACKET = { along: (0.75 - 0.43) / 0.75, mostOfRoom: 0.138 / 0.225,
 // the game. To undo a look: its row here and its case in paint.ts (brokenMark); the plain neutral comes back.
 // PICK 21 (game-plan/ENEMIES-behaviours.md l.303: "a neutral broken spark at the death point ... Chain links
 // show a growing neutral spark during their 0.10 s delay"; no fixture and no picture draws it): `rays`
-// separate strokes on the bearings of a star about the death point, long and short by turns, each from
-// `from` of the footprint's radius out to `long` or `short` of it; in a tell they grow from their inner ends
-// (the chain link's "growing"), from `grown` of their length at its first step, so that the mark is on the
-// floor from the first picture of a tell six steps long; in the strike they are whole.
-export const SPARK = { rays: 8, from: 0.3, long: 0.8, short: 0.55, grown: 1 / 3 } as const;
+// separate LOZENGES, pointed at both ends, on the bearings of a star about the death point, long and short
+// by turns, each from `from` of the footprint's radius out to `long` or `short` of it and `broad` of the
+// cue's line across at its middle; in a tell they grow from their inner ends (the chain link's "growing"),
+// from `grown` of their length at its first step, so that the mark is on the floor from the first picture
+// of a tell six steps long; in the strike they are whole. Each star is turned by its own place (the plan's
+// line names no bearing), by a share of the two rays' turn after which a star is itself again.
+// The lead's ruling of Dec 6, 2026, 9:58 AM MT on the sheet of MARKS 57 (the bars with square ends, 0.3 to
+// 0.8 and 0.55 of the radius, "reads as dominoes"): "CURE 2 (the lozenges, the star half as large): YES";
+// "Each star turned by its place ONLY if the plan's line ... names no bearing". The shares are the sheet's
+// (dev/spark-hand.ts, the cure `small`). To undo: this row and the case `spark` of paint.ts (brokenMark).
+export const SPARK = { rays: 8, from: 0.12, long: 0.42, short: 0.28, grown: 1 / 3, broad: 1.3 } as const;
 // PICK 22 (research/round6/tools/mark_paint.py l.377 to l.379, fixture FX9-5, "for a in range(0, 360, 30):
 // s.arc(3, a + 5, a + 22, 19)", its l.92 "3.00 L aura reach; short segmented edge"; ENEMIES-elites.md l.43:
 // "Broken ... circle, radius 3.00 L, expands with notched shield-rim ticks ... for 0.90 s";
@@ -1204,6 +1210,18 @@ export function trackGhost(land?: string): number {
 //     whole once the edge is that near the card's side. Under 1, so a pixel's rounding shows no seam.
 //   Reduce Motion: the edge and its fill stand at the last of the data's three steps the tell has reached
 //     (chevronStep above), as a lane's chevrons do.
+//   `asBeam`: THE BEAM (the Winter Sovereign's F1 Boreal Sweep; the lead's ruling of Dec 6, 2026, 4:36 AM MT:
+//     "F1 Boreal Sweep: SWEPT, a stripe 0.75 L broad in the thin edge's place and NO fill behind it: only the
+//     beam hurts (l.389)"; game-plan/ENEMIES-lords.md l.387: "A 0.75 L bright preview stripe turns from the
+//     start edge to the stop edge inside the fan"; l.389: "A 0.75 L wide fixed-length beam sweeps the marked
+//     angle at steady pace; only the beam hurts"). With this word after the sweep's, and the beam's breadth
+//     handed beside it (the item's `part.wide`, in L: a number of the card, read by its maker), the tell
+//     wears a STRIPE of the beam's own breadth and length in the thin edge's place and no fill, and the
+//     strike the core on the beam alone (`part.angle`: its middle line then). PICK (no line says what the
+//     stripe is painted in but "bright"; GAME-PLAN-settings.md l.154 has the Bolt's own narrow beam "in the
+//     palette's `Bright interior motion` colour ... at full strength", l.137 "with the dark surround", l.146
+//     "Do not widen the hitbox"): `Bright interior motion` at full strength in the front's dark surround,
+//     the card's breadth, not grown. A sheet to the lead first, NOTHING IS WIRED: no builder writes the word.
 //   `fadeOf`: THE EDGE FADES INTO THE RIM (the lead's ruling of Dec 6, 2026, 7:53 AM MT, on the swept cones'
 //     sheets: "The fade of the edge's line and its surround into the rim over the last tenth of the tell: YES
 //     on V1, V5, W2 and A6 ... (at 300 percent the doubled rim of today reads as two lines to the end; with
@@ -1216,10 +1234,49 @@ export const SWEEP = {
   asAgainst: 'against',
   asBare: 'bare',
   asFilled: 'filled',
+  asBeam: 'beam',
+  asHead: 'head',
   filled: true as boolean,
   sliceRad: Math.PI / 48,
   hideOf: 0.6,
   fadeOf: 0.1,
+} as const;
+
+// THE ORDER NOTCHES (the Ashen Monarch's A6 Hung Chain; notch.ts). game-plan/ENEMIES-lords.md l.531: "One
+// Landing ring and one reverse Cone, 1.50 s ... One notch marks the disk, two the sweep" (the disk hurts
+// first, the sweep second). The lead's ruling of Dec 6, 2026, 4:36 AM MT: "A6 Hung Chain's cone: SWEPT, the
+// strike's blade decides, the card's two notches kept on it". NO ORDER NOTCH WAS PAINTED before this (READ), so the
+// card's notches are built here. PICK (mine until ruled; a sheet to the lead first, NOTHING IS WIRED: no
+// builder writes the word). Its name is not NOTCH: tests/world/marks/entry.test.ts holds that numbers.ts names
+// no NOTCH (the entry mark's notch, ruled out by the lead on Dec 5, 2026, 8:19 AM MT, is another thing):
+//   `word`, `counts`: an item's `mark` that ends, after a point where other words stand before it, with the
+//     word and after a point the word of a count wears so many notches in its tell.
+//   `spanDeg`, `atL`: a notch is as long, from tip to tip, as the Landing ring's own fixture draws its rim
+//     notch (research/round6/tools/mark_paint.py l.292, FX6-6: "s.arc(1.11, 259, 281, p, s.td)": an arc of
+//     so many degrees on so long a radius; GAME-PLAN-settings.md l.136: "A glyph's own size ... [is] not
+//     scaled": a length, so a notch on a cone's far rim is no longer than one on a disk).
+//   `gapDeg`: the bare rim between two notches, tip to tip, on the notch's radius (the same fixture's ticks,
+//     l.294: "for da in (-17, 0, 17)"). PICK: no fixture draws two notches.
+//   Its breadth and how far inside the painted outline it lies are the fuse marks' (FUSE.cordOfPale,
+//     FUSE.insetL: the lead's ruling of Dec 5, 2026, 5:11 AM MT on a line beside the rim that "read as the
+//     rim's line laid twice": "about twice as broad as the rim's pale line and set a little further in").
+//   Where they stand: about 12 o'clock on a round mark (the fixture's place), about its middle line on a cone.
+// THE HEAD (SWEEP.asHead above; l.533: "its leading head, a 13 degree wedge ..., enters the marked fan ...
+// the opposite elbow catches the shaft at the far edge, ending damage"): only the head hurts, so the strike
+// of a swept cone with this word lays the core ONCE on the head's wedge alone (the item's `part`: its middle
+// and its half angle, anywhere inside the card's angle), on the whole fan's wash and rim. PICK (no line says
+// what a strike that crosses as a wedge wears inside; the beam's rule above: only what hurts wears the core).
+// THE FADING EDGE (SWEEP.fadeOf above) was first offered behind a word of its own on A6's sheet (the lead's
+// word of Dec 6, 2026, 6:58 AM MT: "offer one cure on the next sheet: the edge's line fades into the rim over
+// the last tenth, or the rim yields where the edge stands on it"); ruled at 7:53 AM MT, it is the rule of every
+// swept cone (the hole's and the head's too) and the word is gone: a cone named with it wears its crescent,
+// as with every part sweep.ts does not know. The beam wears no thin edge and so has none to fade.
+export const ORDER_NOTCH = {
+  word: 'notch',
+  counts: { one: 1, two: 2 },
+  spanDeg: 22,
+  atL: 1.11,
+  gapDeg: 17,
 } as const;
 
 // A LANE'S TEETH (Castellan Vane's V3 Pike Wall; the mapper's row O1474, the marks' table of land 1, row 33:

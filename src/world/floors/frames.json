@@ -46,6 +46,86 @@
       "original": "assets-src/floor-la1/original/floor_decals_t6.png",
       "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
     },
+    "paving_a_p1": {
+      "px": [
+        52,
+        52
+      ],
+      "wL": 0.527734,
+      "hL": 0.527734,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_a_p2": {
+      "px": [
+        78,
+        37
+      ],
+      "wL": 0.791601,
+      "hL": 0.375503,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_a_p3": {
+      "px": [
+        36,
+        46
+      ],
+      "wL": 0.365354,
+      "hL": 0.466842,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_a_p4": {
+      "px": [
+        59,
+        48
+      ],
+      "wL": 0.598775,
+      "hL": 0.487139,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_a_p5": {
+      "px": [
+        78,
+        68
+      ],
+      "wL": 0.791601,
+      "hL": 0.690114,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_a_p6": {
+      "px": [
+        65,
+        35
+      ],
+      "wL": 0.659668,
+      "hL": 0.355206,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_a_p7": {
+      "px": [
+        71,
+        69
+      ],
+      "wL": 0.72056,
+      "hL": 0.700263,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_a_p8": {
+      "px": [
+        51,
+        54
+      ],
+      "wL": 0.517585,
+      "hL": 0.548032,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
     "paving_a_quiet": {
       "px": [
         215,
@@ -63,6 +143,76 @@
       ],
       "wL": 2.222573,
       "hL": 1.035171,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_b_p1": {
+      "px": [
+        61,
+        47
+      ],
+      "wL": 0.619073,
+      "hL": 0.476991,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_b_p2": {
+      "px": [
+        46,
+        33
+      ],
+      "wL": 0.466842,
+      "hL": 0.334908,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_b_p3": {
+      "px": [
+        68,
+        45
+      ],
+      "wL": 0.690114,
+      "hL": 0.456693,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_b_p4": {
+      "px": [
+        59,
+        54
+      ],
+      "wL": 0.598775,
+      "hL": 0.548032,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_b_p5": {
+      "px": [
+        42,
+        30
+      ],
+      "wL": 0.426247,
+      "hL": 0.304462,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_b_p6": {
+      "px": [
+        48,
+        53
+      ],
+      "wL": 0.487139,
+      "hL": 0.537883,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_b_p7": {
+      "px": [
+        69,
+        44
+      ],
+      "wL": 0.700263,
+      "hL": 0.446544,
       "original": "assets-src/floor-la1/original/floor_decals_t6.png",
       "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
     },
@@ -86,6 +236,76 @@
       "original": "assets-src/floor-la1/original/floor_decals_t6.png",
       "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
     },
+    "paving_c_p1": {
+      "px": [
+        75,
+        55
+      ],
+      "wL": 0.761155,
+      "hL": 0.55818,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_c_p2": {
+      "px": [
+        53,
+        45
+      ],
+      "wL": 0.537883,
+      "hL": 0.456693,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_c_p3": {
+      "px": [
+        53,
+        51
+      ],
+      "wL": 0.537883,
+      "hL": 0.517585,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_c_p4": {
+      "px": [
+        48,
+        40
+      ],
+      "wL": 0.487139,
+      "hL": 0.405949,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_c_p5": {
+      "px": [
+        59,
+        37
+      ],
+      "wL": 0.598775,
+      "hL": 0.375503,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_c_p6": {
+      "px": [
+        71,
+        64
+      ],
+      "wL": 0.72056,
+      "hL": 0.649519,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_c_p7": {
+      "px": [
+        64,
+        46
+      ],
+      "wL": 0.649519,
+      "hL": 0.466842,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
     "paving_c_quiet": {
       "px": [
         242,
@@ -103,6 +323,66 @@
       ],
       "wL": 1.796326,
       "hL": 0.974279,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_d_p1": {
+      "px": [
+        91,
+        58
+      ],
+      "wL": 0.923535,
+      "hL": 0.588627,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_d_p2": {
+      "px": [
+        60,
+        46
+      ],
+      "wL": 0.608924,
+      "hL": 0.466842,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_d_p3": {
+      "px": [
+        19,
+        13
+      ],
+      "wL": 0.192826,
+      "hL": 0.131934,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_d_p4": {
+      "px": [
+        51,
+        31
+      ],
+      "wL": 0.517585,
+      "hL": 0.314611,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_d_p5": {
+      "px": [
+        65,
+        61
+      ],
+      "wL": 0.659668,
+      "hL": 0.619073,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_d_p6": {
+      "px": [
+        56,
+        55
+      ],
+      "wL": 0.568329,
+      "hL": 0.55818,
       "original": "assets-src/floor-la1/original/floor_decals_t6.png",
       "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
     },
@@ -126,6 +406,46 @@
       "original": "assets-src/floor-la1/original/floor_decals_t6.png",
       "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
     },
+    "paving_e_p1": {
+      "px": [
+        62,
+        45
+      ],
+      "wL": 0.629222,
+      "hL": 0.456693,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_e_p2": {
+      "px": [
+        61,
+        36
+      ],
+      "wL": 0.619073,
+      "hL": 0.365354,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_e_p3": {
+      "px": [
+        62,
+        65
+      ],
+      "wL": 0.629222,
+      "hL": 0.659668,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_e_p4": {
+      "px": [
+        75,
+        71
+      ],
+      "wL": 0.761155,
+      "hL": 0.72056,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
     "paving_e_quiet": {
       "px": [
         145,
@@ -143,6 +463,36 @@
       ],
       "wL": 1.583203,
       "hL": 0.781453,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_f_p1": {
+      "px": [
+        94,
+        52
+      ],
+      "wL": 0.953981,
+      "hL": 0.527734,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_f_p2": {
+      "px": [
+        40,
+        29
+      ],
+      "wL": 0.405949,
+      "hL": 0.294313,
+      "original": "assets-src/floor-la1/original/floor_decals_t6.png",
+      "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
+    },
+    "paving_f_p3": {
+      "px": [
+        84,
+        52
+      ],
+      "wL": 0.852494,
+      "hL": 0.527734,
       "original": "assets-src/floor-la1/original/floor_decals_t6.png",
       "original_sha256": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563"
     },
@@ -382,16 +732,51 @@
     "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
     "flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
     "paving_a.png": "0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d",
+    "paving_a_p1.png": "ad87ac32ef9df5fecb93af2c81e95a08a7c7a63559909bec7d49040dcfa2cbc4",
+    "paving_a_p2.png": "519b9fe116bb4decf08e976042b5105a4ae10c24bde10ca05e206cddf4770220",
+    "paving_a_p3.png": "982b3a919db06ecdb2b9ca2aa7005cf6997ccce8593052e06adb3a863ba88904",
+    "paving_a_p4.png": "fe1a5c0d0e92af1fd33fd7d7b60d4ef0d58cec4c9214fbd0155fbac4946653d5",
+    "paving_a_p5.png": "ca82d31f7684bd92853fe7a5f35699ca4e063364582550e0d8a03f0edc65092f",
+    "paving_a_p6.png": "666693b55568cf8651250fe03cd0fe227343c0310db8766718283fbb4341291b",
+    "paving_a_p7.png": "8e521d34cb33364fa169f36ae140cb20e93b3e7a0c95dae6304d4aaacebca0b2",
+    "paving_a_p8.png": "814779690756236a17b277568569c6c0ff5bc731ef350018271a7bf3398f5e66",
     "paving_a_quiet.png": "6d7107f67906b69189ce8f5078ad1cb63e3446a62186d4ca5dd1787d2c9eeff0",
     "paving_b.png": "92a0fcac4db7eaec1c3d602b384e4e7a0fa66439d008d01e1bb9118b822a92aa",
+    "paving_b_p1.png": "6f11f98976c293da3f9e03b70168fee042fd5cd7fce72c3a8e788a46759edb4f",
+    "paving_b_p2.png": "9ad68ef1d42d17392fbfc038c918c595dffb3309b76d19b19216b7d463a6a537",
+    "paving_b_p3.png": "40bf69128206c7bfcf9c4fee45ea31f51ce746510a553aadd3e6d3d545d3e105",
+    "paving_b_p4.png": "a98479a9997d9df70768314f073601b8df0189bd63aba87aaf676b223b95a834",
+    "paving_b_p5.png": "f6cc8bc0339eb1a9ab819ff896ea33875ac26397e81b219cc39e93379ff072a2",
+    "paving_b_p6.png": "6d83fd007d62c30d87971f9ab0302b94d4951298a24d70aa57d29d2aff36c4db",
+    "paving_b_p7.png": "3616af3305cd3c982c5904245a1a60b6babdc2c790dd249d106b58a1c7f29e47",
     "paving_b_quiet.png": "5c5f5fc4bb0f482235bd61b60a0c10b093bdc022fb5f633de5615220e1db6788",
     "paving_c.png": "c9eeb70d443bd6f5c46f3516047e7c9177c1b2d1e8fe3e74d05ed0fcecb80987",
+    "paving_c_p1.png": "10d1e90f6e84c3b044357be2c3d2c65e7510409fa8f7242106ac1d5f0839444c",
+    "paving_c_p2.png": "34bf2beb93b7d82194ddc5f06a12ee7272492fae34a06ae932b320c5421bdefd",
+    "paving_c_p3.png": "a5fb153ef00a975a2d58bbff4bf8199f0afedac67e03b5a9f14906f5d0479a46",
+    "paving_c_p4.png": "43affbb19c7e40c7981df8b0a5dd634b83137d536d1e2cf8cd145a7446bf0db9",
+    "paving_c_p5.png": "a351634279b0ab2d8a6af748dea93f90afcad63e6425e819e7a1a2fdae0a9c1b",
+    "paving_c_p6.png": "a0b21d9028f83d52910e40c126ef60f4b151150ad6e13269e7c2da85a4f19fd4",
+    "paving_c_p7.png": "eed8e26b76582492de8cf5eed264da1f6480d8e3e04d053ba29d3e8c77c782aa",
     "paving_c_quiet.png": "f3f8bdd7f2a962ff60b961407961d621e7484ae9dd01d901bfbbccf188741e52",
     "paving_d.png": "f8a7af12bd6055503fbb811b145e0503dd866a1f04982a62406922dd00369f2d",
+    "paving_d_p1.png": "8902e0be8e4d31891ae4a44b7f778080fc20a93a323425b2453db7916d853dfb",
+    "paving_d_p2.png": "16485fa51c90e96a95e6ef7857e5f9263148155fb04f6ec2c823066424101859",
+    "paving_d_p3.png": "80af382d360d31d97478c3acfe74968e37fb9543bc43eb1a064aa6c91bc34f61",
+    "paving_d_p4.png": "5da25da0971bb87a6946f6a5c75672ecf7fa3fe3cb04fe021294dc89c75795d6",
+    "paving_d_p5.png": "0ae81b2931eaee3c63c4d8abbf4d6aa253542f7ab7199dfd8bc56c1a897ec329",
+    "paving_d_p6.png": "1c84d8e9ecfde3173218ee070bcb12bbc6b0f1b9d6585abb5cd511a432d0fa8b",
     "paving_d_quiet.png": "77219e3f115d2e355327b9eb91c250c71732d3ab37af3d62063eb13b704ae09c",
     "paving_e.png": "f10da6f787de01e759d20706b91f0c7855bec12b3b2e3173dc2fbbced39fc5ba",
+    "paving_e_p1.png": "3981de9c7eec04eb63928b677a4db51e49c8704338d8a4cc4df884bb89fd25a0",
+    "paving_e_p2.png": "97c4a314b255f8dc5fcc3fb7a08d346799b882ddd4efa287080fe04fa0d21138",
+    "paving_e_p3.png": "6e17696b9508db40945efb29f55de7a4728ed6ef4aa62ef27a989019224e95de",
+    "paving_e_p4.png": "70ae811201a1b146e60f578823d73edb1c793629d4f62177ad0a757b8e1ede07",
     "paving_e_quiet.png": "8b70450322311c4ee00a85dcab0cb35f0c476c5385a58aa9011c8bcb894705eb",
     "paving_f.png": "cebfffb7fbac8c3841cd7aa63a5609d835a9af1ad00c1f38129855a20f4a2488",
+    "paving_f_p1.png": "d201d08fe5df480b6176200cbc5b7582f8c23dc9825977efe01eacdd7e517770",
+    "paving_f_p2.png": "13f0286131a95ac225300bc260109c8b2b54ab01fa1d9f5bbcc9a6860ed0a9ed",
+    "paving_f_p3.png": "46c4813dc8f322cf03a1920268b46545dcc2385fd0f1c37a2be437eb0cf60268",
     "paving_f_quiet.png": "fc7d9bd0a15da8a6738775ec51f75b32ecc7673212af23993e6029164c2aad80",
     "solid_long_a.png": "c2d00e8b13396147123f8ff22c0595dfa9e6b839b435ed315f21a31f8eae18d1",
     "solid_long_b.png": "8f411d50e0b060c9be64649c38e3b93541588580e99ea1964e1348e836bdc244",
@@ -494,6 +879,5228 @@
         "spreadAfter": 77.9
       }
     }
+  },
+  "lots": {
+    "pick": {
+      "pieces": {
+        "paving_a": 8,
+        "paving_b": 7,
+        "paving_c": 7,
+        "paving_d": 6,
+        "paving_e": 4,
+        "paving_f": 3
+      },
+      "lum": 120,
+      "warm": 12,
+      "slab": 40,
+      "full": 165,
+      "grow": 1,
+      "touch": 3,
+      "least": 4,
+      "alike": 0.8,
+      "cell_l": 2.3,
+      "shuffle": 977
+    },
+    "cellL": 2.3,
+    "step": [
+      2,
+      13
+    ],
+    "again_weight": 0.002251,
+    "groups": {
+      "paving_a": {
+        "slabs": 15,
+        "touch": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "pieces": [
+          {
+            "frame": "paving_a_p1",
+            "slabs": 1,
+            "paint_px": 1584
+          },
+          {
+            "frame": "paving_a_p2",
+            "slabs": 2,
+            "paint_px": 1582
+          },
+          {
+            "frame": "paving_a_p3",
+            "slabs": 2,
+            "paint_px": 780
+          },
+          {
+            "frame": "paving_a_p4",
+            "slabs": 2,
+            "paint_px": 1375
+          },
+          {
+            "frame": "paving_a_p5",
+            "slabs": 3,
+            "paint_px": 3067
+          },
+          {
+            "frame": "paving_a_p6",
+            "slabs": 1,
+            "paint_px": 1155
+          },
+          {
+            "frame": "paving_a_p7",
+            "slabs": 3,
+            "paint_px": 2700
+          },
+          {
+            "frame": "paving_a_p8",
+            "slabs": 1,
+            "paint_px": 1299
+          }
+        ]
+      },
+      "paving_b": {
+        "slabs": 12,
+        "touch": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "pieces": [
+          {
+            "frame": "paving_b_p1",
+            "slabs": 2,
+            "paint_px": 1730
+          },
+          {
+            "frame": "paving_b_p2",
+            "slabs": 1,
+            "paint_px": 707
+          },
+          {
+            "frame": "paving_b_p3",
+            "slabs": 3,
+            "paint_px": 1697
+          },
+          {
+            "frame": "paving_b_p4",
+            "slabs": 2,
+            "paint_px": 1357
+          },
+          {
+            "frame": "paving_b_p5",
+            "slabs": 1,
+            "paint_px": 627
+          },
+          {
+            "frame": "paving_b_p6",
+            "slabs": 1,
+            "paint_px": 1164
+          },
+          {
+            "frame": "paving_b_p7",
+            "slabs": 2,
+            "paint_px": 1799
+          }
+        ]
+      },
+      "paving_c": {
+        "slabs": 14,
+        "touch": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "pieces": [
+          {
+            "frame": "paving_c_p1",
+            "slabs": 2,
+            "paint_px": 1628
+          },
+          {
+            "frame": "paving_c_p2",
+            "slabs": 1,
+            "paint_px": 1148
+          },
+          {
+            "frame": "paving_c_p3",
+            "slabs": 2,
+            "paint_px": 1353
+          },
+          {
+            "frame": "paving_c_p4",
+            "slabs": 2,
+            "paint_px": 805
+          },
+          {
+            "frame": "paving_c_p5",
+            "slabs": 2,
+            "paint_px": 985
+          },
+          {
+            "frame": "paving_c_p6",
+            "slabs": 3,
+            "paint_px": 2131
+          },
+          {
+            "frame": "paving_c_p7",
+            "slabs": 2,
+            "paint_px": 1583
+          }
+        ]
+      },
+      "paving_d": {
+        "slabs": 12,
+        "touch": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "pieces": [
+          {
+            "frame": "paving_d_p1",
+            "slabs": 3,
+            "paint_px": 2239
+          },
+          {
+            "frame": "paving_d_p2",
+            "slabs": 2,
+            "paint_px": 1541
+          },
+          {
+            "frame": "paving_d_p3",
+            "slabs": 0,
+            "paint_px": 149
+          },
+          {
+            "frame": "paving_d_p4",
+            "slabs": 1,
+            "paint_px": 788
+          },
+          {
+            "frame": "paving_d_p5",
+            "slabs": 3,
+            "paint_px": 2129
+          },
+          {
+            "frame": "paving_d_p6",
+            "slabs": 3,
+            "paint_px": 1552
+          }
+        ]
+      },
+      "paving_e": {
+        "slabs": 6,
+        "touch": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "pieces": [
+          {
+            "frame": "paving_e_p1",
+            "slabs": 1,
+            "paint_px": 1391
+          },
+          {
+            "frame": "paving_e_p2",
+            "slabs": 1,
+            "paint_px": 1190
+          },
+          {
+            "frame": "paving_e_p3",
+            "slabs": 2,
+            "paint_px": 1656
+          },
+          {
+            "frame": "paving_e_p4",
+            "slabs": 2,
+            "paint_px": 2615
+          }
+        ]
+      },
+      "paving_f": {
+        "slabs": 5,
+        "touch": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "pieces": [
+          {
+            "frame": "paving_f_p1",
+            "slabs": 2,
+            "paint_px": 2240
+          },
+          {
+            "frame": "paving_f_p2",
+            "slabs": 1,
+            "paint_px": 694
+          },
+          {
+            "frame": "paving_f_p3",
+            "slabs": 2,
+            "paint_px": 2162
+          }
+        ]
+      }
+    },
+    "row": [
+      {
+        "group": "paving_f",
+        "pieces": [
+          0,
+          1,
+          2
+        ],
+        "slabs": 5,
+        "paintL2": 0.587692,
+        "wL": 1.583203,
+        "hL": 0.781453,
+        "parts": [
+          {
+            "frame": "paving_f",
+            "wL": 1.583203,
+            "hL": 0.781453,
+            "xL": 0.0,
+            "yL": 0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          0,
+          1,
+          2
+        ],
+        "slabs": 6,
+        "paintL2": 0.464713,
+        "wL": 1.127087,
+        "hL": 0.768374,
+        "parts": [
+          {
+            "frame": "paving_b_p1",
+            "wL": 0.642545,
+            "hL": 0.501578,
+            "xL": -0.242271,
+            "yL": -0.133398
+          },
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": 0.205404,
+            "yL": -0.165414
+          },
+          {
+            "frame": "paving_b_p3",
+            "wL": 0.716279,
+            "hL": 0.480234,
+            "xL": 0.205404,
+            "yL": 0.14407
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          1,
+          2
+        ],
+        "slabs": 4,
+        "paintL2": 0.270239,
+        "wL": 0.716279,
+        "hL": 0.725687,
+        "parts": [
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": 0.0,
+            "yL": -0.186758
+          },
+          {
+            "frame": "paving_b_p3",
+            "wL": 0.716279,
+            "hL": 0.480234,
+            "xL": 0.0,
+            "yL": 0.122726
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "slabs": 12,
+        "paintL2": 1.217343,
+        "wL": 2.107833,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.778521,
+            "yL": 0.117003
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.492534,
+            "yL": 0.021273
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.222435,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.153586,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.402501,
+            "yL": 0.143595
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.783817,
+            "yL": -0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2
+        ],
+        "slabs": 4,
+        "paintL2": 0.266114,
+        "wL": 0.826186,
+        "hL": 0.744566,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": 0.0,
+            "yL": -0.175505
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": 0.222435,
+            "yL": 0.12764
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "slabs": 11,
+        "paintL2": 1.192557,
+        "wL": 2.107833,
+        "hL": 0.978572,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.778521,
+            "yL": 0.053183
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.492534,
+            "yL": -0.042547
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.153586,
+            "yL": 0.12764
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.222435,
+            "yL": -0.303145
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.402501,
+            "yL": 0.079775
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.783817,
+            "yL": -0.06382
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "slabs": 12,
+        "paintL2": 1.192332,
+        "wL": 2.181978,
+        "hL": 1.031756,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.677896,
+            "yL": -0.3191
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.455461,
+            "yL": -0.015955
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.116513,
+            "yL": 0.154231
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.259507,
+            "yL": -0.276553
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.439573,
+            "yL": 0.106367
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.82089,
+            "yL": -0.037228
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "slabs": 12,
+        "paintL2": 1.180164,
+        "wL": 2.181978,
+        "hL": 1.063666,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.741449,
+            "yL": 0.138277
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.677896,
+            "yL": -0.260598
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.455461,
+            "yL": 0.042547
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.185362,
+            "yL": -0.276553
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.259507,
+            "yL": -0.218051
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.439573,
+            "yL": 0.164868
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.82089,
+            "yL": 0.021273
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "slabs": 9,
+        "paintL2": 0.713409,
+        "wL": 1.796326,
+        "hL": 0.899334,
+        "parts": [
+          {
+            "frame": "paving_d_p1",
+            "wL": 0.967253,
+            "hL": 0.620969,
+            "xL": -0.414537,
+            "yL": 0.139183
+          },
+          {
+            "frame": "paving_d_p2",
+            "wL": 0.637749,
+            "hL": 0.492492,
+            "xL": -0.281672,
+            "yL": -0.160595
+          },
+          {
+            "frame": "paving_d_p3",
+            "wL": 0.201954,
+            "hL": 0.139183,
+            "xL": -0.021258,
+            "yL": -0.380076
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": 0.148808,
+            "yL": -0.198068
+          },
+          {
+            "frame": "paving_d_p6",
+            "wL": 0.595232,
+            "hL": 0.58885,
+            "xL": 0.600547,
+            "yL": 0.058885
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slabs": 8,
+        "paintL2": 0.624113,
+        "wL": 1.337757,
+        "hL": 0.97114,
+        "parts": [
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": -0.310739,
+            "yL": -0.309484
+          },
+          {
+            "frame": "paving_b_p3",
+            "wL": 0.716279,
+            "hL": 0.480234,
+            "xL": -0.310739,
+            "yL": 0.0
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.094802,
+            "yL": -0.037352
+          },
+          {
+            "frame": "paving_b_p5",
+            "wL": 0.442408,
+            "hL": 0.320156,
+            "xL": 0.110602,
+            "yL": 0.261461
+          },
+          {
+            "frame": "paving_b_p6",
+            "wL": 0.505609,
+            "hL": 0.565609,
+            "xL": 0.416074,
+            "yL": 0.202765
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          4
+        ],
+        "slabs": 5,
+        "paintL2": 0.433421,
+        "wL": 0.942699,
+        "hL": 0.776476,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.280691,
+            "yL": -0.143595
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.058257,
+            "yL": 0.026592
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "slabs": 7,
+        "paintL2": 0.493265,
+        "wL": 1.074419,
+        "hL": 0.907109,
+        "parts": [
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": -0.17907,
+            "yL": -0.277469
+          },
+          {
+            "frame": "paving_b_p3",
+            "wL": 0.716279,
+            "hL": 0.480234,
+            "xL": -0.17907,
+            "yL": 0.032016
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.226471,
+            "yL": -0.005336
+          },
+          {
+            "frame": "paving_b_p5",
+            "wL": 0.442408,
+            "hL": 0.320156,
+            "xL": 0.242271,
+            "yL": 0.293476
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          7
+        ],
+        "slabs": 9,
+        "paintL2": 0.875969,
+        "wL": 2.181978,
+        "hL": 0.946662,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.741449,
+            "yL": 0.196778
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.677896,
+            "yL": -0.202096
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.455461,
+            "yL": 0.101048
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.185362,
+            "yL": -0.218051
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.259507,
+            "yL": -0.15955
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.82089,
+            "yL": 0.079775
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          2
+        ],
+        "slabs": 5,
+        "paintL2": 0.444575,
+        "wL": 0.826186,
+        "hL": 0.872206,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.063553,
+            "yL": 0.15955
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": 0.0,
+            "yL": -0.239325
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": 0.222435,
+            "yL": 0.06382
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "slabs": 7,
+        "paintL2": 0.478036,
+        "wL": 1.290971,
+        "hL": 0.891599,
+        "parts": [
+          {
+            "frame": "paving_c_p2",
+            "wL": 0.556272,
+            "hL": 0.477642,
+            "xL": 0.36735,
+            "yL": -0.206978
+          },
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": 0.07347,
+            "yL": -0.079607
+          },
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": -0.173179,
+            "yL": -0.0
+          },
+          {
+            "frame": "paving_c_p5",
+            "wL": 0.619246,
+            "hL": 0.392728,
+            "xL": -0.335862,
+            "yL": 0.249435
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          3,
+          4
+        ],
+        "slabs": 4,
+        "paintL2": 0.199414,
+        "wL": 0.724203,
+        "hL": 0.658085,
+        "parts": [
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": 0.110205,
+            "yL": -0.116757
+          },
+          {
+            "frame": "paving_c_p5",
+            "wL": 0.619246,
+            "hL": 0.392728,
+            "xL": -0.052479,
+            "yL": 0.132678
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          0,
+          1,
+          2
+        ],
+        "slabs": 5,
+        "paintL2": 0.459988,
+        "wL": 1.259484,
+        "hL": 0.764228,
+        "parts": [
+          {
+            "frame": "paving_c_p1",
+            "wL": 0.787178,
+            "hL": 0.583785,
+            "xL": 0.236153,
+            "yL": -0.090221
+          },
+          {
+            "frame": "paving_c_p2",
+            "wL": 0.556272,
+            "hL": 0.477642,
+            "xL": -0.057726,
+            "yL": -0.015921
+          },
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": -0.351606,
+            "yL": 0.11145
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          3,
+          5,
+          6
+        ],
+        "slabs": 6,
+        "paintL2": 0.589237,
+        "wL": 1.313424,
+        "hL": 1.063666,
+        "parts": [
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.344244,
+            "yL": -0.276553
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.100625,
+            "yL": -0.218051
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.280691,
+            "yL": 0.164868
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2,
+          3,
+          5,
+          7
+        ],
+        "slabs": 8,
+        "paintL2": 0.697508,
+        "wL": 2.181978,
+        "hL": 0.840296,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.677896,
+            "yL": -0.148913
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.455461,
+            "yL": 0.154231
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.185362,
+            "yL": -0.164868
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.259507,
+            "yL": -0.106367
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.82089,
+            "yL": 0.132958
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "slabs": 6,
+        "paintL2": 0.458612,
+        "wL": 1.49871,
+        "hL": 0.802977,
+        "parts": [
+          {
+            "frame": "paving_d_p2",
+            "wL": 0.637749,
+            "hL": 0.492492,
+            "xL": -0.430481,
+            "yL": -0.112417
+          },
+          {
+            "frame": "paving_d_p3",
+            "wL": 0.201954,
+            "hL": 0.139183,
+            "xL": -0.170066,
+            "yL": -0.331897
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": 0.0,
+            "yL": -0.149889
+          },
+          {
+            "frame": "paving_d_p6",
+            "wL": 0.595232,
+            "hL": 0.58885,
+            "xL": 0.451739,
+            "yL": 0.107064
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "slabs": 12,
+        "paintL2": 1.201119,
+        "wL": 1.832438,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.640824,
+            "yL": 0.117003
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.354836,
+            "yL": 0.021273
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.084737,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.015888,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.360132,
+            "yL": -0.239325
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.540198,
+            "yL": 0.143595
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "slabs": 15,
+        "paintL2": 1.525707,
+        "wL": 2.181978,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a",
+            "wL": 2.181978,
+            "hL": 1.106212,
+            "xL": 0.0,
+            "yL": 0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          3,
+          4,
+          5
+        ],
+        "slabs": 7,
+        "paintL2": 0.436816,
+        "wL": 1.04957,
+        "hL": 0.753613,
+        "parts": [
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": 0.272888,
+            "yL": -0.164521
+          },
+          {
+            "frame": "paving_c_p5",
+            "wL": 0.619246,
+            "hL": 0.392728,
+            "xL": 0.110205,
+            "yL": 0.084914
+          },
+          {
+            "frame": "paving_c_p6",
+            "wL": 0.745195,
+            "hL": 0.679314,
+            "xL": -0.152188,
+            "yL": 0.03715
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slabs": 9,
+        "paintL2": 0.687739,
+        "wL": 1.485227,
+        "hL": 0.949796,
+        "parts": [
+          {
+            "frame": "paving_b_p1",
+            "wL": 0.642545,
+            "hL": 0.501578,
+            "xL": -0.421341,
+            "yL": -0.224109
+          },
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": 0.026334,
+            "yL": -0.256125
+          },
+          {
+            "frame": "paving_b_p3",
+            "wL": 0.716279,
+            "hL": 0.480234,
+            "xL": 0.026334,
+            "yL": 0.053359
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.431874,
+            "yL": 0.016008
+          },
+          {
+            "frame": "paving_b_p5",
+            "wL": 0.442408,
+            "hL": 0.320156,
+            "xL": 0.447675,
+            "yL": 0.31482
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          5,
+          6,
+          7
+        ],
+        "slabs": 5,
+        "paintL2": 0.580674,
+        "wL": 1.175726,
+        "hL": 0.936026,
+        "parts": [
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": -0.243619,
+            "yL": -0.281871
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": -0.063553,
+            "yL": 0.101048
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.317764,
+            "yL": -0.042547
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          4,
+          5,
+          7
+        ],
+        "slabs": 6,
+        "paintL2": 0.800483,
+        "wL": 2.107833,
+        "hL": 0.978572,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.778521,
+            "yL": 0.053183
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.153586,
+            "yL": 0.12764
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.222435,
+            "yL": -0.303145
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.783817,
+            "yL": -0.06382
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7
+        ],
+        "slabs": 10,
+        "paintL2": 1.133633,
+        "wL": 2.181978,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.741449,
+            "yL": 0.117003
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.677896,
+            "yL": -0.281871
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.185362,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.116513,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.259507,
+            "yL": -0.239325
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.82089,
+            "yL": -0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          4,
+          5,
+          6
+        ],
+        "slabs": 7,
+        "paintL2": 0.523489,
+        "wL": 1.374937,
+        "hL": 0.721771,
+        "parts": [
+          {
+            "frame": "paving_c_p5",
+            "wL": 0.619246,
+            "hL": 0.392728,
+            "xL": 0.377845,
+            "yL": 0.026536
+          },
+          {
+            "frame": "paving_c_p6",
+            "wL": 0.745195,
+            "hL": 0.679314,
+            "xL": 0.115453,
+            "yL": -0.021229
+          },
+          {
+            "frame": "paving_c_p7",
+            "wL": 0.671725,
+            "hL": 0.488257,
+            "xL": -0.351606,
+            "yL": 0.116757
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          2,
+          3,
+          5
+        ],
+        "slabs": 7,
+        "paintL2": 0.477813,
+        "wL": 1.322458,
+        "hL": 0.891599,
+        "parts": [
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": 0.383093,
+            "yL": -0.175136
+          },
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": 0.136444,
+            "yL": -0.095528
+          },
+          {
+            "frame": "paving_c_p6",
+            "wL": 0.745195,
+            "hL": 0.679314,
+            "xL": -0.288632,
+            "yL": 0.106143
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          3
+        ],
+        "slabs": 4,
+        "paintL2": 0.33315,
+        "wL": 1.218095,
+        "hL": 0.510559,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.195954,
+            "yL": 0.015955
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.29658,
+            "yL": 0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "slabs": 9,
+        "paintL2": 0.920246,
+        "wL": 1.69474,
+        "hL": 1.031756,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.49783,
+            "yL": 0.079775
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.434277,
+            "yL": -0.3191
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.211843,
+            "yL": -0.015955
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.127106,
+            "yL": 0.154231
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.503126,
+            "yL": -0.276553
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          0,
+          2,
+          3
+        ],
+        "slabs": 7,
+        "paintL2": 0.537781,
+        "wL": 1.485227,
+        "hL": 0.779046,
+        "parts": [
+          {
+            "frame": "paving_b_p1",
+            "wL": 0.642545,
+            "hL": 0.501578,
+            "xL": -0.421341,
+            "yL": -0.138734
+          },
+          {
+            "frame": "paving_b_p3",
+            "wL": 0.716279,
+            "hL": 0.480234,
+            "xL": 0.026334,
+            "yL": 0.138734
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.431874,
+            "yL": 0.101383
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "slabs": 6,
+        "paintL2": 0.641739,
+        "wL": 1.69474,
+        "hL": 0.946662,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.49783,
+            "yL": 0.196778
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.434277,
+            "yL": -0.202096
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.058257,
+            "yL": -0.218051
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.503126,
+            "yL": -0.15955
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "slabs": 14,
+        "paintL2": 1.073157,
+        "wL": 2.455994,
+        "hL": 1.156956,
+        "parts": [
+          {
+            "frame": "paving_c",
+            "wL": 2.455994,
+            "hL": 1.156956,
+            "xL": 0.0,
+            "yL": 0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          4,
+          5
+        ],
+        "slabs": 6,
+        "paintL2": 0.418896,
+        "wL": 1.073544,
+        "hL": 0.760151,
+        "parts": [
+          {
+            "frame": "paving_d_p5",
+            "wL": 0.690895,
+            "hL": 0.653088,
+            "xL": -0.191325,
+            "yL": 0.053532
+          },
+          {
+            "frame": "paving_d_p6",
+            "wL": 0.595232,
+            "hL": 0.58885,
+            "xL": 0.239156,
+            "yL": -0.085651
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          1,
+          3,
+          4
+        ],
+        "slabs": 4,
+        "paintL2": 0.302502,
+        "wL": 0.95855,
+        "hL": 0.907109,
+        "parts": [
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": -0.237004,
+            "yL": -0.277469
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.168536,
+            "yL": -0.005336
+          },
+          {
+            "frame": "paving_b_p5",
+            "wL": 0.442408,
+            "hL": 0.320156,
+            "xL": 0.184337,
+            "yL": 0.293476
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          2,
+          3
+        ],
+        "slabs": 4,
+        "paintL2": 0.24041,
+        "wL": 0.776682,
+        "hL": 0.562556,
+        "parts": [
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": 0.110205,
+            "yL": -0.010614
+          },
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": -0.136444,
+            "yL": 0.068993
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          3,
+          5
+        ],
+        "slabs": 5,
+        "paintL2": 0.327083,
+        "wL": 1.04957,
+        "hL": 0.753613,
+        "parts": [
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": 0.272888,
+            "yL": -0.164521
+          },
+          {
+            "frame": "paving_c_p6",
+            "wL": 0.745195,
+            "hL": 0.679314,
+            "xL": -0.152188,
+            "yL": 0.03715
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "slabs": 10,
+        "paintL2": 0.892531,
+        "wL": 1.461713,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.540198,
+            "yL": 0.021273
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.270099,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.20125,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.354836,
+            "yL": 0.143595
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "slabs": 6,
+        "paintL2": 0.551382,
+        "wL": 1.620595,
+        "hL": 0.946662,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.534902,
+            "yL": 0.196778
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.248915,
+            "yL": 0.101048
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.021184,
+            "yL": -0.218051
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.466054,
+            "yL": -0.15955
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          2,
+          3
+        ],
+        "slabs": 5,
+        "paintL2": 0.421254,
+        "wL": 1.14395,
+        "hL": 0.946662,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.29658,
+            "yL": 0.196778
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.010592,
+            "yL": 0.101048
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.259507,
+            "yL": -0.218051
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "slabs": 13,
+        "paintL2": 1.217118,
+        "wL": 2.181978,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.677896,
+            "yL": -0.281871
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.455461,
+            "yL": 0.021273
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.185362,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.116513,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.439573,
+            "yL": 0.143595
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.82089,
+            "yL": -0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "slabs": 9,
+        "paintL2": 0.883968,
+        "wL": 1.737109,
+        "hL": 0.840296,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.677896,
+            "yL": -0.111685
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.338948,
+            "yL": 0.058502
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.217139,
+            "yL": 0.010637
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.598455,
+            "yL": -0.132958
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slabs": 9,
+        "paintL2": 0.659402,
+        "wL": 1.700303,
+        "hL": 1.01897,
+        "parts": [
+          {
+            "frame": "paving_c_p1",
+            "wL": 0.787178,
+            "hL": 0.583785,
+            "xL": 0.456563,
+            "yL": -0.217593
+          },
+          {
+            "frame": "paving_c_p2",
+            "wL": 0.556272,
+            "hL": 0.477642,
+            "xL": 0.162683,
+            "yL": -0.143293
+          },
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": -0.131196,
+            "yL": -0.015921
+          },
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": -0.377845,
+            "yL": 0.063686
+          },
+          {
+            "frame": "paving_c_p5",
+            "wL": 0.619246,
+            "hL": 0.392728,
+            "xL": -0.540529,
+            "yL": 0.313121
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "slabs": 7,
+        "paintL2": 0.551156,
+        "wL": 1.69474,
+        "hL": 0.819022,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.434277,
+            "yL": -0.138277
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.211843,
+            "yL": 0.164868
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.058257,
+            "yL": -0.154231
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.503126,
+            "yL": -0.09573
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "slabs": 7,
+        "paintL2": 0.809046,
+        "wL": 1.620595,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.534902,
+            "yL": 0.117003
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.021184,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.090033,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.466054,
+            "yL": -0.239325
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          3
+        ],
+        "slabs": 4,
+        "paintL2": 0.242793,
+        "wL": 0.773225,
+        "hL": 0.819022,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.195954,
+            "yL": 0.164868
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.074145,
+            "yL": -0.154231
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2,
+          4
+        ],
+        "slabs": 7,
+        "paintL2": 0.611657,
+        "wL": 1.387569,
+        "hL": 1.031756,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.280691,
+            "yL": -0.3191
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.058257,
+            "yL": -0.015955
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.280691,
+            "yL": 0.154231
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          6,
+          7
+        ],
+        "slabs": 4,
+        "paintL2": 0.450547,
+        "wL": 1.027436,
+        "hL": 0.797749,
+        "parts": [
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": -0.137698,
+            "yL": 0.03191
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.243619,
+            "yL": -0.111685
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "slabs": 10,
+        "paintL2": 1.136562,
+        "wL": 1.906583,
+        "hL": 1.031756,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.603751,
+            "yL": 0.079775
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.540198,
+            "yL": -0.3191
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.021184,
+            "yL": 0.154231
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.397205,
+            "yL": -0.276553
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.577271,
+            "yL": 0.106367
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          4
+        ],
+        "slabs": 6,
+        "paintL2": 0.70224,
+        "wL": 1.387569,
+        "hL": 1.031756,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.344244,
+            "yL": 0.079775
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.280691,
+            "yL": -0.3191
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.280691,
+            "yL": 0.154231
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "slabs": 5,
+        "paintL2": 0.43335,
+        "wL": 1.221888,
+        "hL": 0.97114,
+        "parts": [
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": -0.368673,
+            "yL": -0.309484
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.036867,
+            "yL": -0.037352
+          },
+          {
+            "frame": "paving_b_p5",
+            "wL": 0.442408,
+            "hL": 0.320156,
+            "xL": 0.052668,
+            "yL": 0.261461
+          },
+          {
+            "frame": "paving_b_p6",
+            "wL": 0.505609,
+            "hL": 0.565609,
+            "xL": 0.35814,
+            "yL": 0.202765
+          }
+        ]
+      },
+      {
+        "group": "paving_e",
+        "pieces": [
+          0,
+          1,
+          2
+        ],
+        "slabs": 4,
+        "paintL2": 0.487192,
+        "wL": 1.023699,
+        "hL": 0.862642,
+        "parts": [
+          {
+            "frame": "paving_e_p1",
+            "wL": 0.661139,
+            "hL": 0.485236,
+            "xL": 0.18128,
+            "yL": -0.005392
+          },
+          {
+            "frame": "paving_e_p2",
+            "wL": 0.650475,
+            "hL": 0.388189,
+            "xL": 0.037322,
+            "yL": -0.237227
+          },
+          {
+            "frame": "paving_e_p3",
+            "wL": 0.661139,
+            "hL": 0.700897,
+            "xL": -0.18128,
+            "yL": 0.080873
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          4,
+          5
+        ],
+        "slabs": 6,
+        "paintL2": 0.563549,
+        "wL": 1.249871,
+        "hL": 0.978572,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.434277,
+            "yL": -0.042547
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.095329,
+            "yL": 0.12764
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.280691,
+            "yL": -0.303145
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          2,
+          3
+        ],
+        "slabs": 5,
+        "paintL2": 0.343307,
+        "wL": 1.074419,
+        "hL": 0.576281,
+        "parts": [
+          {
+            "frame": "paving_b_p3",
+            "wL": 0.716279,
+            "hL": 0.480234,
+            "xL": -0.17907,
+            "yL": 0.037352
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.226471,
+            "yL": 0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "slabs": 7,
+        "paintL2": 0.603706,
+        "wL": 1.413677,
+        "hL": 0.974279,
+        "parts": [
+          {
+            "frame": "paving_d_p1",
+            "wL": 0.967253,
+            "hL": 0.620969,
+            "xL": -0.223212,
+            "yL": 0.10171
+          },
+          {
+            "frame": "paving_d_p3",
+            "wL": 0.201954,
+            "hL": 0.139183,
+            "xL": 0.170066,
+            "yL": -0.417548
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": 0.340133,
+            "yL": -0.23554
+          },
+          {
+            "frame": "paving_d_p5",
+            "wL": 0.690895,
+            "hL": 0.653088,
+            "xL": 0.361391,
+            "yL": 0.160595
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "slabs": 11,
+        "paintL2": 1.043051,
+        "wL": 2.181978,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.677896,
+            "yL": -0.281871
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.455461,
+            "yL": 0.021273
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.185362,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.116513,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.259507,
+            "yL": -0.239325
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.82089,
+            "yL": -0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "slabs": 9,
+        "paintL2": 0.823467,
+        "wL": 1.737109,
+        "hL": 1.063666,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.677896,
+            "yL": 0.042547
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.407797,
+            "yL": -0.276553
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.037072,
+            "yL": -0.218051
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.217139,
+            "yL": 0.164868
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.598455,
+            "yL": 0.021273
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "slabs": 10,
+        "paintL2": 1.043276,
+        "wL": 2.107833,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.778521,
+            "yL": 0.117003
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.492534,
+            "yL": 0.021273
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.222435,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.153586,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.222435,
+            "yL": -0.239325
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.783817,
+            "yL": -0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slabs": 12,
+        "paintL2": 0.955688,
+        "wL": 1.796326,
+        "hL": 0.974279,
+        "parts": [
+          {
+            "frame": "paving_d",
+            "wL": 1.796326,
+            "hL": 0.974279,
+            "xL": 0.0,
+            "yL": 0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slabs": 6,
+        "paintL2": 0.536792,
+        "wL": 1.318014,
+        "hL": 0.899334,
+        "parts": [
+          {
+            "frame": "paving_d_p1",
+            "wL": 0.967253,
+            "hL": 0.620969,
+            "xL": -0.175381,
+            "yL": 0.139183
+          },
+          {
+            "frame": "paving_d_p2",
+            "wL": 0.637749,
+            "hL": 0.492492,
+            "xL": -0.042517,
+            "yL": -0.160595
+          },
+          {
+            "frame": "paving_d_p3",
+            "wL": 0.201954,
+            "hL": 0.139183,
+            "xL": 0.217898,
+            "yL": -0.380076
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": 0.387964,
+            "yL": -0.198068
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "slabs": 10,
+        "paintL2": 0.915852,
+        "wL": 1.906583,
+        "hL": 1.031756,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.540198,
+            "yL": -0.3191
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.317764,
+            "yL": -0.015955
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.021184,
+            "yL": 0.154231
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.577271,
+            "yL": 0.106367
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          3,
+          5,
+          6,
+          7
+        ],
+        "slabs": 9,
+        "paintL2": 0.913824,
+        "wL": 2.181978,
+        "hL": 1.063666,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.677896,
+            "yL": -0.260598
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.185362,
+            "yL": -0.276553
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.259507,
+            "yL": -0.218051
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.439573,
+            "yL": 0.164868
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.82089,
+            "yL": 0.021273
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slabs": 10,
+        "paintL2": 0.945032,
+        "wL": 1.387569,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.344244,
+            "yL": 0.117003
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.280691,
+            "yL": -0.281871
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.058257,
+            "yL": 0.021273
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.211843,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.280691,
+            "yL": 0.19146
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "slabs": 6,
+        "paintL2": 0.519272,
+        "wL": 1.737109,
+        "hL": 0.840296,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.677896,
+            "yL": 0.154231
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.407797,
+            "yL": -0.164868
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.037072,
+            "yL": -0.106367
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.598455,
+            "yL": 0.132958
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          4,
+          5,
+          7
+        ],
+        "slabs": 7,
+        "paintL2": 0.709901,
+        "wL": 1.737109,
+        "hL": 0.978572,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.677896,
+            "yL": -0.042547
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.338948,
+            "yL": 0.12764
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.037072,
+            "yL": -0.303145
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.598455,
+            "yL": -0.06382
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "slabs": 6,
+        "paintL2": 0.496975,
+        "wL": 1.485227,
+        "hL": 0.949796,
+        "parts": [
+          {
+            "frame": "paving_b_p1",
+            "wL": 0.642545,
+            "hL": 0.501578,
+            "xL": -0.421341,
+            "yL": -0.224109
+          },
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": 0.026334,
+            "yL": -0.256125
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.431874,
+            "yL": 0.016008
+          },
+          {
+            "frame": "paving_b_p5",
+            "wL": 0.442408,
+            "hL": 0.320156,
+            "xL": 0.447675,
+            "yL": 0.31482
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          2,
+          3,
+          4
+        ],
+        "slabs": 6,
+        "paintL2": 0.350144,
+        "wL": 0.997092,
+        "hL": 0.796071,
+        "parts": [
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": 0.22041,
+            "yL": -0.127371
+          },
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": -0.026239,
+            "yL": -0.047764
+          },
+          {
+            "frame": "paving_c_p5",
+            "wL": 0.619246,
+            "hL": 0.392728,
+            "xL": -0.188923,
+            "yL": 0.201671
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "slabs": 7,
+        "paintL2": 0.776936,
+        "wL": 1.620595,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.466054,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.397205,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": -0.021184,
+            "yL": -0.239325
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.540198,
+            "yL": -0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "slabs": 10,
+        "paintL2": 0.763367,
+        "wL": 1.796326,
+        "hL": 0.888628,
+        "parts": [
+          {
+            "frame": "paving_d_p1",
+            "wL": 0.967253,
+            "hL": 0.620969,
+            "xL": -0.414537,
+            "yL": 0.058885
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": 0.148808,
+            "yL": -0.278365
+          },
+          {
+            "frame": "paving_d_p5",
+            "wL": 0.690895,
+            "hL": 0.653088,
+            "xL": 0.170066,
+            "yL": 0.11777
+          },
+          {
+            "frame": "paving_d_p6",
+            "wL": 0.595232,
+            "hL": 0.58885,
+            "xL": 0.600547,
+            "yL": -0.021413
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "slabs": 9,
+        "paintL2": 0.762115,
+        "wL": 1.413677,
+        "hL": 0.931453,
+        "parts": [
+          {
+            "frame": "paving_d_p1",
+            "wL": 0.967253,
+            "hL": 0.620969,
+            "xL": -0.223212,
+            "yL": 0.080298
+          },
+          {
+            "frame": "paving_d_p2",
+            "wL": 0.637749,
+            "hL": 0.492492,
+            "xL": -0.090348,
+            "yL": -0.21948
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": 0.340133,
+            "yL": -0.256953
+          },
+          {
+            "frame": "paving_d_p5",
+            "wL": 0.690895,
+            "hL": 0.653088,
+            "xL": 0.361391,
+            "yL": 0.139183
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          2,
+          4
+        ],
+        "slabs": 6,
+        "paintL2": 0.611883,
+        "wL": 1.313424,
+        "hL": 0.776476,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.381317,
+            "yL": -0.047865
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.095329,
+            "yL": -0.143595
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.243619,
+            "yL": 0.026592
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          3,
+          4,
+          6
+        ],
+        "slabs": 11,
+        "paintL2": 1.161349,
+        "wL": 1.906583,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.603751,
+            "yL": 0.117003
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.540198,
+            "yL": -0.281871
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.047665,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.021184,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.577271,
+            "yL": 0.143595
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "slabs": 8,
+        "paintL2": 0.926217,
+        "wL": 1.620595,
+        "hL": 0.978572,
+        "parts": [
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.397205,
+            "yL": 0.12764
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": -0.021184,
+            "yL": -0.303145
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.158882,
+            "yL": 0.079775
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.540198,
+            "yL": -0.06382
+          }
+        ]
+      },
+      {
+        "group": "paving_e",
+        "pieces": [
+          1,
+          2,
+          3
+        ],
+        "slabs": 5,
+        "paintL2": 0.627934,
+        "wL": 1.322277,
+        "hL": 0.862642,
+        "parts": [
+          {
+            "frame": "paving_e_p2",
+            "wL": 0.650475,
+            "hL": 0.388189,
+            "xL": 0.335901,
+            "yL": -0.237227
+          },
+          {
+            "frame": "paving_e_p3",
+            "wL": 0.661139,
+            "hL": 0.700897,
+            "xL": 0.117299,
+            "yL": 0.080873
+          },
+          {
+            "frame": "paving_e_p4",
+            "wL": 0.799764,
+            "hL": 0.765595,
+            "xL": -0.261256,
+            "yL": -0.026958
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "slabs": 9,
+        "paintL2": 0.748104,
+        "wL": 1.748565,
+        "hL": 1.013827,
+        "parts": [
+          {
+            "frame": "paving_b_p1",
+            "wL": 0.642545,
+            "hL": 0.501578,
+            "xL": -0.55301,
+            "yL": -0.256125
+          },
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": -0.105335,
+            "yL": -0.28814
+          },
+          {
+            "frame": "paving_b_p3",
+            "wL": 0.716279,
+            "hL": 0.480234,
+            "xL": -0.105335,
+            "yL": 0.021344
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.300205,
+            "yL": -0.016008
+          },
+          {
+            "frame": "paving_b_p6",
+            "wL": 0.505609,
+            "hL": 0.565609,
+            "xL": 0.621478,
+            "yL": 0.224109
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "slabs": 7,
+        "paintL2": 0.627823,
+        "wL": 1.748565,
+        "hL": 1.013827,
+        "parts": [
+          {
+            "frame": "paving_b_p1",
+            "wL": 0.642545,
+            "hL": 0.501578,
+            "xL": -0.55301,
+            "yL": -0.256125
+          },
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": -0.105335,
+            "yL": -0.28814
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.300205,
+            "yL": -0.016008
+          },
+          {
+            "frame": "paving_b_p5",
+            "wL": 0.442408,
+            "hL": 0.320156,
+            "xL": 0.316006,
+            "yL": 0.282804
+          },
+          {
+            "frame": "paving_b_p6",
+            "wL": 0.505609,
+            "hL": 0.565609,
+            "xL": 0.621478,
+            "yL": 0.224109
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          4,
+          5
+        ],
+        "slabs": 5,
+        "paintL2": 0.347136,
+        "wL": 0.944613,
+        "hL": 0.679314,
+        "parts": [
+          {
+            "frame": "paving_c_p5",
+            "wL": 0.619246,
+            "hL": 0.392728,
+            "xL": 0.162683,
+            "yL": 0.047764
+          },
+          {
+            "frame": "paving_c_p6",
+            "wL": 0.745195,
+            "hL": 0.679314,
+            "xL": -0.099709,
+            "yL": 0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          2,
+          3,
+          5
+        ],
+        "slabs": 4,
+        "paintL2": 0.283247,
+        "wL": 1.020398,
+        "hL": 0.802977,
+        "parts": [
+          {
+            "frame": "paving_d_p3",
+            "wL": 0.201954,
+            "hL": 0.139183,
+            "xL": -0.409222,
+            "yL": -0.331897
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": -0.239156,
+            "yL": -0.149889
+          },
+          {
+            "frame": "paving_d_p6",
+            "wL": 0.595232,
+            "hL": 0.58885,
+            "xL": 0.212583,
+            "yL": 0.107064
+          }
+        ]
+      },
+      {
+        "group": "paving_e",
+        "pieces": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slabs": 6,
+        "paintL2": 0.787878,
+        "wL": 1.471567,
+        "hL": 0.862642,
+        "parts": [
+          {
+            "frame": "paving_e",
+            "wL": 1.471567,
+            "hL": 0.862642,
+            "xL": 0.0,
+            "yL": 0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slabs": 9,
+        "paintL2": 0.700891,
+        "wL": 1.49871,
+        "hL": 0.974279,
+        "parts": [
+          {
+            "frame": "paving_d_p2",
+            "wL": 0.637749,
+            "hL": 0.492492,
+            "xL": -0.430481,
+            "yL": -0.198068
+          },
+          {
+            "frame": "paving_d_p3",
+            "wL": 0.201954,
+            "hL": 0.139183,
+            "xL": -0.170066,
+            "yL": -0.417548
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": 0.0,
+            "yL": -0.23554
+          },
+          {
+            "frame": "paving_d_p5",
+            "wL": 0.690895,
+            "hL": 0.653088,
+            "xL": 0.021258,
+            "yL": 0.160595
+          },
+          {
+            "frame": "paving_d_p6",
+            "wL": 0.595232,
+            "hL": 0.58885,
+            "xL": 0.451739,
+            "yL": 0.021413
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          5,
+          6
+        ],
+        "slabs": 4,
+        "paintL2": 0.434323,
+        "wL": 0.900331,
+        "hL": 0.936026,
+        "parts": [
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": -0.105921,
+            "yL": -0.281871
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.074145,
+            "yL": 0.101048
+          }
+        ]
+      },
+      {
+        "group": "paving_e",
+        "pieces": [
+          2,
+          3
+        ],
+        "slabs": 4,
+        "paintL2": 0.491102,
+        "wL": 1.109007,
+        "hL": 0.841076,
+        "parts": [
+          {
+            "frame": "paving_e_p3",
+            "wL": 0.661139,
+            "hL": 0.700897,
+            "xL": 0.223934,
+            "yL": 0.07009
+          },
+          {
+            "frame": "paving_e_p4",
+            "wL": 0.799764,
+            "hL": 0.765595,
+            "xL": -0.154621,
+            "yL": -0.037741
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "slabs": 10,
+        "paintL2": 0.855351,
+        "wL": 1.906583,
+        "hL": 1.063666,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.540198,
+            "yL": -0.260598
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.317764,
+            "yL": 0.042547
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.047665,
+            "yL": -0.276553
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.397205,
+            "yL": -0.218051
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.577271,
+            "yL": 0.164868
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "slabs": 11,
+        "paintL2": 0.763899,
+        "wL": 1.752782,
+        "hL": 0.934056,
+        "parts": [
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": 0.598255,
+            "yL": -0.196364
+          },
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": 0.351606,
+            "yL": -0.116757
+          },
+          {
+            "frame": "paving_c_p5",
+            "wL": 0.619246,
+            "hL": 0.392728,
+            "xL": 0.188923,
+            "yL": 0.132678
+          },
+          {
+            "frame": "paving_c_p6",
+            "wL": 0.745195,
+            "hL": 0.679314,
+            "xL": -0.07347,
+            "yL": 0.084914
+          },
+          {
+            "frame": "paving_c_p7",
+            "wL": 0.671725,
+            "hL": 0.488257,
+            "xL": -0.540529,
+            "yL": 0.2229
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2,
+          3
+        ],
+        "slabs": 6,
+        "paintL2": 0.421028,
+        "wL": 1.218095,
+        "hL": 0.819022,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.195954,
+            "yL": -0.138277
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": 0.02648,
+            "yL": 0.164868
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.29658,
+            "yL": -0.154231
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "slabs": 9,
+        "paintL2": 0.916077,
+        "wL": 1.832438,
+        "hL": 0.776476,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.640824,
+            "yL": -0.047865
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.354836,
+            "yL": -0.143595
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.015888,
+            "yL": 0.026592
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.540198,
+            "yL": -0.021273
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          0,
+          1,
+          3,
+          5,
+          6
+        ],
+        "slabs": 8,
+        "paintL2": 0.75957,
+        "wL": 2.222573,
+        "hL": 1.035171,
+        "parts": [
+          {
+            "frame": "paving_b_p1",
+            "wL": 0.642545,
+            "hL": 0.501578,
+            "xL": -0.790014,
+            "yL": -0.266797
+          },
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": -0.342339,
+            "yL": -0.298812
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.063201,
+            "yL": -0.02668
+          },
+          {
+            "frame": "paving_b_p6",
+            "wL": 0.505609,
+            "hL": 0.565609,
+            "xL": 0.384474,
+            "yL": 0.213437
+          },
+          {
+            "frame": "paving_b_p7",
+            "wL": 0.726813,
+            "hL": 0.469562,
+            "xL": 0.74788,
+            "yL": 0.282804
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "slabs": 10,
+        "paintL2": 0.787071,
+        "wL": 2.02567,
+        "hL": 1.114499,
+        "parts": [
+          {
+            "frame": "paving_c_p1",
+            "wL": 0.787178,
+            "hL": 0.583785,
+            "xL": 0.619246,
+            "yL": -0.265357
+          },
+          {
+            "frame": "paving_c_p2",
+            "wL": 0.556272,
+            "hL": 0.477642,
+            "xL": 0.325367,
+            "yL": -0.191057
+          },
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": 0.031487,
+            "yL": -0.063686
+          },
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": -0.215162,
+            "yL": 0.015921
+          },
+          {
+            "frame": "paving_c_p6",
+            "wL": 0.745195,
+            "hL": 0.679314,
+            "xL": -0.640238,
+            "yL": 0.217593
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "slabs": 9,
+        "paintL2": 0.93478,
+        "wL": 1.3452,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.328356,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.259507,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.116513,
+            "yL": -0.239325
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.29658,
+            "yL": 0.143595
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "slabs": 9,
+        "paintL2": 0.75586,
+        "wL": 1.811766,
+        "hL": 0.992484,
+        "parts": [
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": -0.547743,
+            "yL": -0.320156
+          },
+          {
+            "frame": "paving_b_p3",
+            "wL": 0.716279,
+            "hL": 0.480234,
+            "xL": -0.547743,
+            "yL": -0.010672
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": -0.142203,
+            "yL": -0.048023
+          },
+          {
+            "frame": "paving_b_p6",
+            "wL": 0.505609,
+            "hL": 0.565609,
+            "xL": 0.17907,
+            "yL": 0.192094
+          },
+          {
+            "frame": "paving_b_p7",
+            "wL": 0.726813,
+            "hL": 0.469562,
+            "xL": 0.542476,
+            "yL": 0.261461
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "slabs": 12,
+        "paintL2": 1.16901,
+        "wL": 1.737109,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.677896,
+            "yL": 0.021273
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.407797,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.338948,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.037072,
+            "yL": -0.239325
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.217139,
+            "yL": 0.143595
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.598455,
+            "yL": -0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "slabs": 10,
+        "paintL2": 0.782058,
+        "wL": 2.046662,
+        "hL": 1.029585,
+        "parts": [
+          {
+            "frame": "paving_c_p2",
+            "wL": 0.556272,
+            "hL": 0.477642,
+            "xL": 0.745195,
+            "yL": -0.275971
+          },
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": 0.451315,
+            "yL": -0.1486
+          },
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": 0.204666,
+            "yL": -0.068993
+          },
+          {
+            "frame": "paving_c_p6",
+            "wL": 0.745195,
+            "hL": 0.679314,
+            "xL": -0.22041,
+            "yL": 0.132678
+          },
+          {
+            "frame": "paving_c_p7",
+            "wL": 0.671725,
+            "hL": 0.488257,
+            "xL": -0.687468,
+            "yL": 0.270664
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "slabs": 7,
+        "paintL2": 0.525526,
+        "wL": 1.073544,
+        "hL": 0.974279,
+        "parts": [
+          {
+            "frame": "paving_d_p3",
+            "wL": 0.201954,
+            "hL": 0.139183,
+            "xL": -0.382649,
+            "yL": -0.417548
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": -0.212583,
+            "yL": -0.23554
+          },
+          {
+            "frame": "paving_d_p5",
+            "wL": 0.690895,
+            "hL": 0.653088,
+            "xL": -0.191325,
+            "yL": 0.160595
+          },
+          {
+            "frame": "paving_d_p6",
+            "wL": 0.595232,
+            "hL": 0.58885,
+            "xL": 0.239156,
+            "yL": 0.021413
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          2,
+          3,
+          5,
+          7
+        ],
+        "slabs": 7,
+        "paintL2": 0.697733,
+        "wL": 2.107833,
+        "hL": 0.946662,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.778521,
+            "yL": 0.196778
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.492534,
+            "yL": 0.101048
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.222435,
+            "yL": -0.218051
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.222435,
+            "yL": -0.15955
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.783817,
+            "yL": 0.079775
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          2,
+          3,
+          4
+        ],
+        "slabs": 4,
+        "paintL2": 0.348909,
+        "wL": 0.690895,
+        "hL": 0.974279,
+        "parts": [
+          {
+            "frame": "paving_d_p3",
+            "wL": 0.201954,
+            "hL": 0.139183,
+            "xL": -0.191325,
+            "yL": -0.417548
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": -0.021258,
+            "yL": -0.23554
+          },
+          {
+            "frame": "paving_d_p5",
+            "wL": 0.690895,
+            "hL": 0.653088,
+            "xL": 0.0,
+            "yL": 0.160595
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          3,
+          4
+        ],
+        "slabs": 5,
+        "paintL2": 0.500457,
+        "wL": 0.826186,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.068849,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.0,
+            "yL": 0.19146
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          3,
+          5,
+          6
+        ],
+        "slabs": 5,
+        "paintL2": 0.485621,
+        "wL": 1.358824,
+        "hL": 0.832406,
+        "parts": [
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": -0.368673,
+            "yL": -0.128062
+          },
+          {
+            "frame": "paving_b_p6",
+            "wL": 0.505609,
+            "hL": 0.565609,
+            "xL": -0.047401,
+            "yL": 0.112055
+          },
+          {
+            "frame": "paving_b_p7",
+            "wL": 0.726813,
+            "hL": 0.469562,
+            "xL": 0.316006,
+            "yL": 0.181422
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          3,
+          5,
+          6
+        ],
+        "slabs": 7,
+        "paintL2": 0.503436,
+        "wL": 1.479894,
+        "hL": 0.796071,
+        "parts": [
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": 0.48805,
+            "yL": -0.18575
+          },
+          {
+            "frame": "paving_c_p6",
+            "wL": 0.745195,
+            "hL": 0.679314,
+            "xL": 0.062974,
+            "yL": 0.015921
+          },
+          {
+            "frame": "paving_c_p7",
+            "wL": 0.671725,
+            "hL": 0.488257,
+            "xL": -0.404084,
+            "yL": 0.153907
+          }
+        ]
+      },
+      {
+        "group": "paving_e",
+        "pieces": [
+          0,
+          1,
+          3
+        ],
+        "slabs": 4,
+        "paintL2": 0.597463,
+        "wL": 1.471567,
+        "hL": 0.787161,
+        "parts": [
+          {
+            "frame": "paving_e_p1",
+            "wL": 0.661139,
+            "hL": 0.485236,
+            "xL": 0.405214,
+            "yL": 0.032349
+          },
+          {
+            "frame": "paving_e_p2",
+            "wL": 0.650475,
+            "hL": 0.388189,
+            "xL": 0.261256,
+            "yL": -0.199486
+          },
+          {
+            "frame": "paving_e_p4",
+            "wL": 0.799764,
+            "hL": 0.765595,
+            "xL": -0.335901,
+            "yL": 0.010783
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "slabs": 13,
+        "paintL2": 1.200894,
+        "wL": 1.906583,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.540198,
+            "yL": -0.281871
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.317764,
+            "yL": 0.021273
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.047665,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.021184,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.397205,
+            "yL": -0.239325
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.577271,
+            "yL": 0.143595
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          4,
+          6,
+          7
+        ],
+        "slabs": 10,
+        "paintL2": 1.152786,
+        "wL": 2.181978,
+        "hL": 1.031756,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.741449,
+            "yL": 0.079775
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.677896,
+            "yL": -0.3191
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.116513,
+            "yL": 0.154231
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.439573,
+            "yL": 0.106367
+          },
+          {
+            "frame": "paving_a_p8",
+            "wL": 0.540198,
+            "hL": 0.574379,
+            "xL": 0.82089,
+            "yL": -0.037228
+          }
+        ]
+      },
+      {
+        "group": "paving_d",
+        "pieces": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "slabs": 6,
+        "paintL2": 0.524274,
+        "wL": 1.116061,
+        "hL": 0.974279,
+        "parts": [
+          {
+            "frame": "paving_d_p2",
+            "wL": 0.637749,
+            "hL": 0.492492,
+            "xL": -0.239156,
+            "yL": -0.198068
+          },
+          {
+            "frame": "paving_d_p3",
+            "wL": 0.201954,
+            "hL": 0.139183,
+            "xL": 0.021258,
+            "yL": -0.417548
+          },
+          {
+            "frame": "paving_d_p4",
+            "wL": 0.542087,
+            "hL": 0.331897,
+            "xL": 0.191325,
+            "yL": -0.23554
+          },
+          {
+            "frame": "paving_d_p5",
+            "wL": 0.690895,
+            "hL": 0.653088,
+            "xL": 0.212583,
+            "yL": 0.160595
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          2,
+          3,
+          5,
+          6
+        ],
+        "slabs": 9,
+        "paintL2": 0.855576,
+        "wL": 1.832438,
+        "hL": 1.063666,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.640824,
+            "yL": 0.138277
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.354836,
+            "yL": 0.042547
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.084737,
+            "yL": -0.276553
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.360132,
+            "yL": -0.218051
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.540198,
+            "yL": 0.164868
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          4,
+          5,
+          6
+        ],
+        "slabs": 4,
+        "paintL2": 0.40356,
+        "wL": 1.253489,
+        "hL": 0.586953,
+        "parts": [
+          {
+            "frame": "paving_b_p5",
+            "wL": 0.442408,
+            "hL": 0.320156,
+            "xL": -0.405541,
+            "yL": 0.048023
+          },
+          {
+            "frame": "paving_b_p6",
+            "wL": 0.505609,
+            "hL": 0.565609,
+            "xL": -0.100068,
+            "yL": -0.010672
+          },
+          {
+            "frame": "paving_b_p7",
+            "wL": 0.726813,
+            "hL": 0.469562,
+            "xL": 0.263338,
+            "yL": 0.058695
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          2,
+          3,
+          5
+        ],
+        "slabs": 6,
+        "paintL2": 0.474155,
+        "wL": 1.337757,
+        "hL": 0.811062,
+        "parts": [
+          {
+            "frame": "paving_b_p3",
+            "wL": 0.716279,
+            "hL": 0.480234,
+            "xL": -0.310739,
+            "yL": -0.080039
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": 0.094802,
+            "yL": -0.117391
+          },
+          {
+            "frame": "paving_b_p6",
+            "wL": 0.505609,
+            "hL": 0.565609,
+            "xL": 0.416074,
+            "yL": 0.122726
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          1,
+          2,
+          3
+        ],
+        "slabs": 5,
+        "paintL2": 0.368302,
+        "wL": 1.070561,
+        "hL": 0.658085,
+        "parts": [
+          {
+            "frame": "paving_c_p2",
+            "wL": 0.556272,
+            "hL": 0.477642,
+            "xL": 0.257145,
+            "yL": -0.090221
+          },
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": -0.036735,
+            "yL": 0.03715
+          },
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": -0.283384,
+            "yL": 0.116757
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "slabs": 8,
+        "paintL2": 0.808821,
+        "wL": 1.69474,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.434277,
+            "yL": -0.281871
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.058257,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": 0.127106,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.503126,
+            "yL": -0.239325
+          }
+        ]
+      },
+      {
+        "group": "paving_c",
+        "pieces": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slabs": 10,
+        "paintL2": 0.715438,
+        "wL": 1.616338,
+        "hL": 0.987127,
+        "parts": [
+          {
+            "frame": "paving_c_p2",
+            "wL": 0.556272,
+            "hL": 0.477642,
+            "xL": 0.530033,
+            "yL": -0.254743
+          },
+          {
+            "frame": "paving_c_p3",
+            "wL": 0.556272,
+            "hL": 0.541328,
+            "xL": 0.236153,
+            "yL": -0.127371
+          },
+          {
+            "frame": "paving_c_p4",
+            "wL": 0.503794,
+            "hL": 0.424571,
+            "xL": -0.010496,
+            "yL": -0.047764
+          },
+          {
+            "frame": "paving_c_p5",
+            "wL": 0.619246,
+            "hL": 0.392728,
+            "xL": -0.173179,
+            "yL": 0.201671
+          },
+          {
+            "frame": "paving_c_p6",
+            "wL": 0.745195,
+            "hL": 0.679314,
+            "xL": -0.435572,
+            "yL": 0.153907
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "slabs": 12,
+        "paintL2": 1.020816,
+        "wL": 2.222573,
+        "hL": 1.035171,
+        "parts": [
+          {
+            "frame": "paving_b",
+            "wL": 2.222573,
+            "hL": 1.035171,
+            "xL": 0.0,
+            "yL": 0.0
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "slabs": 8,
+        "paintL2": 0.718463,
+        "wL": 1.249871,
+        "hL": 1.106212,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.434277,
+            "yL": 0.021273
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.164178,
+            "yL": -0.297826
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.095329,
+            "yL": 0.19146
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.280691,
+            "yL": -0.239325
+          }
+        ]
+      },
+      {
+        "group": "paving_b",
+        "pieces": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "slabs": 7,
+        "paintL2": 0.635579,
+        "wL": 1.695897,
+        "hL": 0.992484,
+        "parts": [
+          {
+            "frame": "paving_b_p2",
+            "wL": 0.484542,
+            "hL": 0.352172,
+            "xL": -0.605677,
+            "yL": -0.320156
+          },
+          {
+            "frame": "paving_b_p4",
+            "wL": 0.621478,
+            "hL": 0.576281,
+            "xL": -0.200137,
+            "yL": -0.048023
+          },
+          {
+            "frame": "paving_b_p5",
+            "wL": 0.442408,
+            "hL": 0.320156,
+            "xL": -0.184337,
+            "yL": 0.250789
+          },
+          {
+            "frame": "paving_b_p6",
+            "wL": 0.505609,
+            "hL": 0.565609,
+            "xL": 0.121135,
+            "yL": 0.192094
+          },
+          {
+            "frame": "paving_b_p7",
+            "wL": 0.726813,
+            "hL": 0.469562,
+            "xL": 0.484542,
+            "yL": 0.261461
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          3,
+          5
+        ],
+        "slabs": 5,
+        "paintL2": 0.37292,
+        "wL": 1.249871,
+        "hL": 0.819022,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.434277,
+            "yL": 0.164868
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": -0.164178,
+            "yL": -0.154231
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.280691,
+            "yL": -0.09573
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slabs": 7,
+        "paintL2": 0.599489,
+        "wL": 1.218095,
+        "hL": 0.946662,
+        "parts": [
+          {
+            "frame": "paving_a_p1",
+            "wL": 0.550791,
+            "hL": 0.553106,
+            "xL": -0.259507,
+            "yL": 0.196778
+          },
+          {
+            "frame": "paving_a_p2",
+            "wL": 0.826186,
+            "hL": 0.393556,
+            "xL": -0.195954,
+            "yL": -0.202096
+          },
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": 0.02648,
+            "yL": 0.101048
+          },
+          {
+            "frame": "paving_a_p4",
+            "wL": 0.624935,
+            "hL": 0.510559,
+            "xL": 0.29658,
+            "yL": -0.218051
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          4,
+          6
+        ],
+        "slabs": 6,
+        "paintL2": 0.649738,
+        "wL": 1.3452,
+        "hL": 0.776476,
+        "parts": [
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.259507,
+            "yL": 0.026592
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.29658,
+            "yL": -0.021273
+          }
+        ]
+      },
+      {
+        "group": "paving_a",
+        "pieces": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "slabs": 9,
+        "paintL2": 0.867744,
+        "wL": 1.461713,
+        "hL": 0.978572,
+        "parts": [
+          {
+            "frame": "paving_a_p3",
+            "wL": 0.381317,
+            "hL": 0.489286,
+            "xL": -0.540198,
+            "yL": -0.042547
+          },
+          {
+            "frame": "paving_a_p5",
+            "wL": 0.826186,
+            "hL": 0.723293,
+            "xL": -0.20125,
+            "yL": 0.12764
+          },
+          {
+            "frame": "paving_a_p6",
+            "wL": 0.688488,
+            "hL": 0.372283,
+            "xL": 0.17477,
+            "yL": -0.303145
+          },
+          {
+            "frame": "paving_a_p7",
+            "wL": 0.752041,
+            "hL": 0.733929,
+            "xL": 0.354836,
+            "yL": 0.079775
+          }
+        ]
+      }
+    ]
   },
   "source_px_per_L": {
     "flowers": 473.333,

@@ -802,6 +802,11 @@ describe('npm run gate, the last line and the exit code', () => {
     expect(unchecked.code).toBe(1);
     expect(unchecked.line).toContain(': FAIL (M6); pass: M3, M15; fail: M6; not checked: M1; the other lines');
     expect(gate.summary('0', [line('M1', 'NOT CHECKED')]).line).toContain(': NOT GREEN; pass: none; fail: none; not checked: M1;');
+    // A line this host could not measure truthfully is red and is named apart (the lead, Dec 6, 2026, 3:48 AM MT).
+    const unfit = gate.summary('0', [line('M1', 'NOT MEASURED ON THIS HOST'), line('M3', 'PASS')]);
+    expect(unfit.code).toBe(1);
+    expect(unfit.line).toContain(': NOT GREEN; pass: M3; fail: none; not checked: none; not measured on this host: M1;');
+    expect(all.line).not.toContain('not measured on this host');
   });
 
   it('is green in phase 1 only when every line passes', () => {

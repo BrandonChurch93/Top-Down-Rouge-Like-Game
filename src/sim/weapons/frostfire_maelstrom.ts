@@ -67,4 +67,7 @@ function tick(f: Fire): void {
   f.own['rings'] = rings.filter((r) => f.now < r.at + span - 1) as Json;
 }
 
-export const frostfireMaelstrom: WeaponDef = { id: 'frostfire_maelstrom', key: 'frostfire', prefix: 'f', tick };
+export const frostfireMaelstrom: WeaponDef = {
+  id: 'frostfire_maelstrom', key: 'frostfire', prefix: 'f', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};

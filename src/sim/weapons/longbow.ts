@@ -8,7 +8,7 @@ import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
   addChill, aimable, animScale, byNearThenOld, cycle, wayForward, foes, freeze, hit, inCapsule, isBig, nameOf, nearestFirst, num,
-  ownList, ownNumber, periodS, row, rowFlag, rowHas, shotStop, show, strikeProps,
+  ownList, ownNumber, periodS, row, rowFlag, rowHas, shotStop, show, strikeProps, wallStop,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -79,6 +79,14 @@ function tick(f: Fire): void {
       a.y = stop.y;
       a.left = 0;
     }
+    // A map's wall ends the arrow where its middle meets the wall's face (frame.ts, wallStop: the lead's
+    // ruling of Dec 6, 2026, 9:58 AM MT, the plan silent): what stood in the stretch before the face is hit.
+    const wall = wallStop(f, from.x, from.y, a.x, a.y);
+    if (wall) {
+      a.x = wall.x;
+      a.y = wall.y;
+      a.left = 0;
+    }
     // For the scene (contract 3, W1): the arrow in flight, from where it was to where it is on this tick.
     show(f, `arrow${a.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: a.x, y1: a.y, r: radius }, { from: a.born, until: f.now, flight: true });
     const met = foes(f.state).filter((e) => !a.taken.includes(e.id) && inCapsule(e, from.x, from.y, a.x, a.y, radius)).sort(byNearThenOld(from));
@@ -109,4 +117,7 @@ function tick(f: Fire): void {
   f.own['quiver'] = quiver;
 }
 
-export const longbow: WeaponDef = { id: 'longbow', key: 'longbow', prefix: 'w', tick };
+export const longbow: WeaponDef = {
+  id: 'longbow', key: 'longbow', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
+};
