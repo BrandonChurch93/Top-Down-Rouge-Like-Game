@@ -1361,7 +1361,8 @@ export interface PlateWords {
  * moves with "Reroll 2"): a word alone in the middle of a piece painted as the dead form of a plate, no plate
  * of the kit's register itself (`dead`: a spent tool's dashed box), keeps its mark where a marked word of the same size and weight stands on a plate of the kit of
  * the same size, its box as far under the plate's top and as high: it is drawn on that word's line, with its
- * lift.
+ * lift. Where no such word stands on its screen (the chest's spent Redraw), it keeps its mark if it has no letter
+ * with a tail, and is held by its middle alone, as its lit plate's word is in the screen's other moment.
  * A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of Dec 6, 2026, 9:11 AM MT, over (iii) of
  * 6:41 AM: "line (ii) binds a plate only where the word carries a letter with a tail; capitals with no tail are
  * held by the middle alone"; his order of 10:06 AM on the seventh reader's rows 310 and 311: the one large
@@ -1677,7 +1678,12 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   for (const twin of twins) {
     const like = marks.find((m) => m.word.weight === twin.word.weight && same(m.size, twin.size) && same(m.plate.rect.width, twin.plate.rect.width) && same(m.plate.rect.height, twin.plate.rect.height)
       && same(m.word.rect.y - m.plate.rect.y, twin.word.rect.y - twin.plate.rect.y) && same(m.word.rect.height, twin.word.rect.height));
-    if (like === undefined) { delete twin.word.caps; delete twin.word.fit; continue; }
+    // A TWIN WITH NO LIT LIKE PLATE ON ITS SCREEN (the chest's spent Redraw: its lit plate is another moment of the screen) keeps its mark where it has no letter with a tail: a
+    // word with no tail is held by its middle alone, so it stands where its lit plate's word stands, and the picture beside it at the box's middle with its capitals.
+    if (like === undefined) {
+      if (tailOf(twin.word.text, twin.size, twin.word.weight) !== null) { delete twin.word.caps; delete twin.word.fit; }
+      continue;
+    }
     if (like.row.lift > 0) twin.word.lift = like.row.lift;
   }
   // A KEY CAP STANDS ON THE LINE OF ITS LEGEND (the lead's ruling (4) of Dec 6, 2026, 12:29 PM MT on the sixth reader's N2: "The word stands in the middle of its cap AND on the baseline of the label
