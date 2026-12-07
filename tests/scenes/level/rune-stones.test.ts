@@ -13,6 +13,13 @@
 //     the event's `way` (src/sim/contract/events.ts, weaponFired) and that it is told; a bounce whose event
 //     tells none says 0 and not told; either says the tick of the bounce.
 //     RED before the row: `angle` 0 and `size2` 0 on every such ring, no `stateSince`.
+// (E) HOW FAR A STONE HAS FLOWN SINCE ITS TURN (T55; the lead's yes of Dec 6, 2026, 6:34 PM MT: "build arc =
+//     WeaponShape.sinceTurn, 0 where absent, red first"; src/contracts/world.ts, at `shape`: "on a flown circle
+//     `arc` how far it has flown since its way last turned, in L, to its place on this tick
+//     (WeaponShape.sinceTurn ..., handed on as the rules say it) ...; `arc` 0: not told or nought, as on a
+//     circle of no flight"): the item's `arc` is the shape's own word at every picture; 0 where the rules say
+//     none, and on a circle of no flight whatever it says.
+//     RED before the row: `arc` 0 on every circle.
 // (D) the same against the weapon's REAL rules (the weapons' own bed, tests/sim/weapons/helper.ts): every bounce
 //     the stones make in a stone's life, one that tells a way and one that tells none.
 // The state is the scene's demo state; every length is the knight's radius, every time a named one. Neither
@@ -211,4 +218,42 @@ describe('the Rune Stones\' two lines', () => {
     expect(seen.told, 'a bounce that tells a way').toBeGreaterThan(0);
     expect(seen.notTold, 'a bounce that tells none').toBeGreaterThan(0);
   }, REAL_MS);
+
+  it('(E) a circle in flight says in `arc` how far the rules say it has flown since its turn; 0 where they say none, at a turn, and on a circle of no flight', () => {
+    const { state, model, events } = bed();
+    const { x, y } = state.rider.pos;
+    const tick = state.clock.tick;
+    const shape = (id: number, flight: boolean): WeaponShape => ({
+      id, slot: 0, weapon: RUNE_STONES_LOOK, form: 'base', from: tick, until: tick + ticksOf(1), phase: 'live',
+      ...(flight ? { flight: true as const } : {}), shape: { kind: 'circle', x, y, r: R },
+    });
+    // ID.stone says its way since the turn; ID.still flies and says none (as every stone before the weapon writes it).
+    state.shapes.push(shape(ID.stone, true), shape(ID.still, true), shape(ID.notFlown, false));
+    const arcOf = (id: number, alpha: number): number => copy(model.list(state, alpha)).find((it) => it.kind === 'shape' && it.id === id)!.arc;
+    const stone = state.shapes.find((sh) => sh.id === ID.stone)!;
+    // Lengths of the bed, in the knight's radius: flown on, then nought at a turn, then on again.
+    const flown = [R, R + R, 0, R / [R, R].length];
+    model.tick(state, events);
+    expect(arcOf(ID.stone, 0), 'no word yet').toBe(0);
+    for (const [n, far] of flown.entries()) {
+      state.clock.tick++;
+      stone.sinceTurn = far;
+      // A circle of no flight that said the word (the rules' guard forbids it: shapes.ts, sinceTurnStrays) is read as none.
+      state.shapes.find((sh) => sh.id === ID.notFlown)!.sinceTurn = far;
+      (stone.shape as { x: number }).x += R;
+      model.tick(state, []);
+      // At the tick and between two ticks: the rules' word, handed on as they say it.
+      for (const alpha of [0, 0.5]) {
+        expect(arcOf(ID.stone, alpha), `step ${n}, alpha ${alpha}`).toBe(far);
+        // RED CONTROLS: a stone whose shape says none, and a circle of no flight.
+        expect(arcOf(ID.still, alpha), `step ${n}, alpha ${alpha}: no word`).toBe(0);
+        expect(arcOf(ID.notFlown, alpha), `step ${n}, alpha ${alpha}: no flight`).toBe(0);
+      }
+    }
+    // The word taken off again: 0, as before the word.
+    state.clock.tick++;
+    delete stone.sinceTurn;
+    model.tick(state, []);
+    expect(arcOf(ID.stone, 0), 'the word taken off').toBe(0);
+  }, TEST_MS);
 });
