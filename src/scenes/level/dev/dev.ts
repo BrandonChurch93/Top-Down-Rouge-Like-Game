@@ -9,6 +9,7 @@ import { STEER_GRID, addHazard, solidCapsule, solidCircle, wayForward } from '..
 import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { HEAD_OFF_KEY, headOff } from '../../../sim/boss/runner-la1';
+import { wrongFoot } from '../../../sim/boss/breaker-la1';
 import { fieldNumbersPt } from '../../../app/field-numbers';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../ui/window-rule';
@@ -20,7 +21,7 @@ import { CAP_SHOWN, CAP_TURN } from '../ground-cap';
 import type { LevelView } from '../view';
 import { install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
-import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, isGroundShape, shotLiftL } from '../kinds';
+import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_SHUFFLE_DUST, SHUFFLE_STEP_CUE, isGroundShape, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
 import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
@@ -34,7 +35,7 @@ import { MOUNT_BAR_ID, mountBar } from '../mount-bar';
 import type { LaidBox } from '../measure';
 import { rowOf } from '../table';
 import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './demo-state';
-import { rideUntil } from './ride';
+import { rideUntil, roundInputs } from './ride';
 import { atRing } from './ring-reach';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -1686,6 +1687,131 @@ function foxRide(row: string, seed: number, hudTopShare: number, places: number,
   };
 }
 
+/** The scene's own list of the picture, and its marks in hand: read by the page, never by the game. */
+type DustModel = { effects: { kind: string; look: string }[]; list(state: State, alpha: number): readonly DrawItem[] };
+const isPuff = (it: { kind: string; look: string }): boolean => it.kind === 'ring' && it.look === RING_SHUFFLE_DUST;
+
+/** The level of the Ogre's fight and the fight's place in it: the land and the role of the signature (src/sim/boss/breaker-la1.ts, wrongFoot), its Breaker that is no stronger form. */
+function dustFight(): { level: string; fightAt: number } {
+  const sign = wrongFoot();
+  const land = levels.find((l) => l.number === sign.land);
+  const lv = land?.levels.find((l) => l.fights.some((f) => f.role === sign.role && !f.strongerForm));
+  if (!land || !lv) throw new Error('dustRide: the data holds no fight of the Ogre');
+  return { level: `LA${land.number}.${lv.level}`, fightAt: lv.fights.findIndex((f) => f.role === sign.role && !f.strongerForm) };
+}
+
+/**
+ * THE OGRE'S SHUFFLE DUST'S RIDE (dev/shuffle-dust-still.mjs; the lead's row of Dec 7, 2026, 8:42 AM MT:
+ * "ride the three quick steps of Wrong Foot in the game and make ONE still of them at true size, computer and
+ * upright phone"): A PLAYER'S RIDE, nothing of the state written by hand. A stored ride of the level of the
+ * Ogre's fight (a replay file of judged/: the land and the role of the signature, src/sim/boss/
+ * breaker-la1.ts, wrongFoot) is started on the real rules with the file's own WHOLE start, seed and row, and
+ * ridden by the file's own inputs to the tick the Ogre's body stands; from that tick on the page's rider
+ * rides ROUND him through inputs alone (ride.ts, roundInputs: `round` of his radii from his middle, the way
+ * the bearing grows where `grows`), to the first tick on which the scene's own list of the tick's picture
+ * (alpha 1) holds `wanted` puffs of the look at the least, with the Ogre and every puff in the window, `edge`
+ * of his radii inside it; or `most` steps after his body stood; or the run's end (the knight is NOT kept
+ * alive). What it gives: the level, the tick, the tick the rider was taken over at, how many puffs the list
+ * holds, the most it held on any tick and how many steps the rules said, and where the Ogre, the knight and
+ * the puffs' box stand on the canvas. The page's window must be the ride's.
+ */
+function dustRide(file: ReplayFile, wanted: number, round: number, grows: boolean, edge: number, most: number): Record<string, number | string | boolean> {
+  const { level, fightAt } = dustFight();
+  if (file.start.level !== level) throw new Error(`dustRide: the stored ride is of ${file.start.level}, the Ogre's fight is of ${level}`);
+  startReplay(file);
+  const stored = replayInputs!;
+  replayInputs = null;
+  const sim = run!;
+  const state = sim.state;
+  const model = (scene as unknown as { model: DustModel }).model;
+  const hz = settingNumber('sim_step_hz');
+  const perL = (): number => Math.max(width / state.view.w, height / state.view.h);
+  const on = (x: number, y: number): { x: number; y: number } => ({ x: width / 2 + (x - state.view.x) * perL(), y: height / 2 + (y - state.view.y) * perL() });
+  const inside = (p: { x: number; y: number }, room: number): boolean => p.x >= room && p.x <= width - room && p.y >= room && p.y <= height - room;
+  const ogre = (): Enemy | undefined => (state.boss && state.boss.fight === fightAt ? state.enemies.find((e) => e.id === state.boss!.enemyId) : undefined);
+  const puffs = (): DrawItem[] => model.list(state, 1).filter(isPuff).map((it) => ({ ...it }));
+  let steps = 0;
+  let mostAtOnce = 0;
+  let said = 0;
+  let takenAt = -1;
+  let rode = 0;
+  let end = 'stepCap';
+  for (; rode < most; steps++) {
+    const body = ogre();
+    if (body && takenAt < 0) takenAt = state.clock.tick;
+    const now = body ? puffs() : [];
+    mostAtOnce = Math.max(mostAtOnce, now.length);
+    if (body && now.length >= wanted) {
+      const room = edge * body.radius * perL();
+      if (inside(on(body.pos.x, body.pos.y), room) && now.every((p) => inside(on(p.x, p.y), room))) { end = 'reached'; break; }
+    }
+    if (state.run.end !== null) { end = 'runOver'; break; }
+    if (takenAt >= 0) rode++;
+    const report = sim.step(takenAt >= 0 ? roundInputs(state, hz, body, round, grows) : stored.get(state.run.gateTick) ?? []);
+    for (const e of report.events) if (e.type === 'bossBeat' && e.moment === SHUFFLE_STEP_CUE) said++;
+    scene.tick(state, report.events);
+  }
+  const body = ogre();
+  const now = puffs();
+  const b = body ? on(body.pos.x, body.pos.y) : { x: NaN, y: NaN };
+  const k = on(state.rider.pos.x, state.rider.pos.y);
+  const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  for (const p of [...now.map((q) => ({ ...on(q.x, q.y), r: q.size * perL() })), ...(body ? [{ ...b, r: body.radius * perL() }] : [])]) {
+    box.x0 = Math.min(box.x0, p.x - p.r);
+    box.y0 = Math.min(box.y0, p.y - p.r);
+    box.x1 = Math.max(box.x1, p.x + p.r);
+    box.y1 = Math.max(box.y1, p.y + p.r);
+  }
+  return {
+    found: end === 'reached', end, steps, level, tick: state.clock.tick, takenAt, puffs: now.length, mostAtOnce, said, zoom: state.view.zoom, pxPerL: perL(),
+    ogreX: b.x, ogreY: b.y, ogreR: body ? body.radius : 0, knightX: k.x, knightY: k.y, x0: box.x0, y0: box.y0, x1: box.x1, y1: box.y1,
+    since: now.map((p) => p.stateSince ?? -1).join(' '), ways: now.map((p) => p.facing).join(' '),
+    stage: state.boss ? state.boss.stage : 'none', pose: state.boss ? String(state.boss.pose) : 'none', hp: state.rider.hp, runEnd: state.run.end === null ? 'none' : JSON.stringify(state.run.end),
+    hazards: state.hazards.length, enemies: state.enemies.length,
+  };
+}
+
+/**
+ * THE PROOF THAT THE DUST IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
+ * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the scene
+ * stands and with its puffs held aside for that one picture (the page's own doing, put back before it
+ * answers: the rules never see it), and the pixels that differ are counted, with the box they lie in. No puff
+ * in the scene's hand: the count is -1.
+ */
+function dustProof(): { differ: number; x0: number; y0: number; x1: number; y1: number; puffs: number } {
+  need();
+  const model = (scene as unknown as { model: DustModel }).model;
+  const kept = model.effects;
+  const count = kept.filter(isPuff).length;
+  if (count === 0) return { differ: -1, x0: 0, y0: 0, x1: 0, y1: 0, puffs: 0 };
+  const read = (): Uint8Array => {
+    sceneDev.show(1, 'none');
+    const px = new Uint8Array(width * height * 4);
+    stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const withDust = read();
+  model.effects = kept.filter((fx) => !isPuff(fx));
+  const without = read();
+  model.effects = kept;
+  const out = { differ: 0, x0: width, y0: height, x1: -1, y1: -1, puffs: count };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (withDust[i] === without[i] && withDust[i + 1] === without[i + 1] && withDust[i + 2] === without[i + 2]) continue;
+      // The graphics card counts the rows from the bottom.
+      const row = height - 1 - y;
+      out.differ++;
+      if (x < out.x0) out.x0 = x;
+      if (x > out.x1) out.x1 = x;
+      if (row < out.y0) out.y0 = row;
+      if (row > out.y1) out.y1 = row;
+    }
+  }
+  sceneDev.show(1, 'none');
+  return out;
+}
+
 /**
  * THE PROOF THAT THE TRAIL IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
  * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the state
@@ -2401,6 +2527,16 @@ const sceneDev = {
   aimRide,
   foxRide,
   foxTrailProof,
+  dustRide,
+  dustProof,
+  /** The level of the Ogre's fight, as the data names it (the stored ride the still's script picks is of it). */
+  dustLevel(): string {
+    return dustFight().level;
+  },
+  /** Whether a painter is named for the shuffle dust's look (false: the scene's stand-in draws it). */
+  dustPainted(): boolean {
+    return lookFor('ring', RING_SHUFFLE_DUST, '') !== null;
+  },
   ashRide,
   ashStep,
   ashNow,

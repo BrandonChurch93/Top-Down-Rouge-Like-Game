@@ -1240,9 +1240,11 @@ export const RING_STONE_BOUNCE = 'stoneBounce';
  *      places of the state, his bearing to the rider on the step's tick less the bearing of their places of
  *      the tick before (Enemy.prev, Rider.prev), brought into the half turn; no turn at all reads 1. The
  *      rules count the same turn tick by tick and step when its sum reaches the stride, so the tick's turn
- *      has the step's sign (tests/scenes/level/shuffle-dust.test.ts holds the two equal on a real ride). A
- *      need of the contract stands (the report): the step's way as a word of the event. To undo: model.ts,
- *      onEvent, bossBeat.
+ *      has the step's sign (tests/scenes/level/shuffle-dust.test.ts holds the two equal on a real ride).
+ *      THE LEAD'S RULING of Dec 7, 2026, 8:42 AM MT, at this pick: the step's way as a word of the event is
+ *      "NOT NOW", and "the reckoning from the places of the tick and the tick before stands"; a tick where
+ *      the reckoned sign differs from the rules' own is mailed to him with the level, the seed and the tick.
+ *      To undo: model.ts, onEvent, bossBeat.
  *  (b) WHOSE STEP: any body the rules say the moment for (the data pairs the cue with the Ogre alone); a
  *      body that is not on the field on that tick lays none.
  *  (c) THE CLOCK: the gate's count, as every mark of the scene's own ages (Effect.born): where the world

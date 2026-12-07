@@ -106,6 +106,29 @@ export function rideInputs(state: State, hz: number): InputBody[] {
   return [{ type: 'steer', x: Math.round((x / n) * STEER_GRID) + 0, y: Math.round((y / n) * STEER_GRID) + 0 }];
 }
 
+/** How hard the rider who rides round a body is drawn to his round, against his way along it. */
+const ROUND_PULL = 2;
+
+/**
+ * The inputs of one step of a rider who rides ROUND a body (dev.ts, dustRide: the Ogre turns to face him and
+ * steps): along the round about it, `round` of its radii from its middle, the way the bearing from the body
+ * to him grows (`grows`) or the other, drawn back to that round where he is off it. With no such body, or
+ * before an overlay, he rides as the dev rider does (rideInputs). Through inputs alone, as every rider here.
+ */
+export function roundInputs(state: State, hz: number, body: { pos: { x: number; y: number }; radius: number } | undefined, round: number, grows: boolean): InputBody[] {
+  if (state.run.overlay !== null || body === undefined) return rideInputs(state, hz);
+  const dx = state.rider.pos.x - body.pos.x;
+  const dy = state.rider.pos.y - body.pos.y;
+  const d = Math.hypot(dx, dy) || 1;
+  const pull = Math.max(-1, Math.min(1, (round * body.radius - d) / body.radius)) * ROUND_PULL;
+  const side = grows ? 1 : -1;
+  const x = (side * -dy) / d + (dx / d) * pull;
+  const y = (side * dx) / d + (dy / d) * pull;
+  const n = Math.hypot(x, y) || 1;
+  // `+ 0` so that no minus zero goes into an input.
+  return [{ type: 'steer', x: Math.round((x / n) * STEER_GRID) + 0, y: Math.round((y / n) * STEER_GRID) + 0 }];
+}
+
 /** Why a ride stopped. */
 export type RideEnd = 'reached' | 'runOver' | 'stepCap';
 
