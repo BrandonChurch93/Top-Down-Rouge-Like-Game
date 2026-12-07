@@ -278,4 +278,64 @@ describe('the list of a chest: its names, its frame, its place', () => {
     expect(noted).toBeGreaterThan(0);
     expect(told.slice(0, SHOWN), `${told.length} faults`).toEqual([]);
   }, G2_READS_FILES_MS);
+
+  it('the words of a line stand at the line\'s middle and the line is no higher than they ask, as every composed line of the files has them', () => {
+    // The lead's row of Dec 6, 2026, 6:12 PM MT: "the second line of the list some 4 units higher than the others".
+    // What a line says: its name, the plate of its rank change, its tags; and beside them its picture.
+    const wordsIn = (row: LayoutElement, name: LayoutElement | undefined): LayoutElement[] => [name, plateIn(row), ...tagsIn(row)].filter((el): el is LayoutElement => el !== undefined && shown(el));
+    const tileIn = (row: LayoutElement): LayoutElement | undefined => kids(row).find((k) => k !== plateIn(row) && (k.picture !== undefined || kids(k).some((d) => d.picture !== undefined)));
+    /** Off the middle: by a half of a unit or more (the boxes stand on halves; a thing is as near the middle as a half lets it). */
+    const off = (over: number, under: number): boolean => Math.abs(over - under) * HALF >= HALF;
+    /**
+     * What is wrong with a line whose file's lowest line is `least` high: nothing where it stands as the files' own lines do.
+     * `grown`: a line of a window, which the window's rest may make higher than its words ask (LR494 (2)(h)).
+     */
+    const wrong = (row: LayoutElement, name: LayoutElement | undefined, least: number, grown = false): string[] => {
+      const out: string[] = [];
+      const said = wordsIn(row, name);
+      const high = box(row)[H]!;
+      const [over, foot] = [Math.min(...said.map((el) => box(el)[Y]!)), Math.max(...said.map(bottom))];
+      const under = high - foot;
+      if (off(over, under)) out.push(`its words stand ${over} under its top and ${under} over its foot`);
+      if (!grown && high > Math.max(least, foot - over) + NEAR) out.push(`it is ${high} high; its words ask ${foot - over} and the file's lowest line is ${least}`);
+      const tile = tileIn(row);
+      if (tile !== undefined && off(box(tile)[Y]!, high - bottom(tile))) out.push(`its picture stands ${box(tile)[Y]} under its top and ${high - bottom(tile)} over its foot`);
+      return out;
+    };
+    // The files' own lines: every one stands so (the rule is theirs, read here, not typed).
+    let composed = 0;
+    for (const c of LISTS) {
+      const rows = rewardRows(c.file.elements);
+      const least = Math.min(...rows.map((row) => box(row)[H]!));
+      for (const row of rows) { composed += FIRST; expect([c.name, row.name, wrong(row, nameIn(row), least)]).toEqual([c.name, row.name, []]); }
+    }
+    const told: string[] = [];
+    let seen = 0;
+    let moved = 0;
+    let windows = 0;
+    for (const c of LISTS) {
+      const sample = rewardRows(c.file.elements);
+      const least = Math.min(...sample.map((row) => box(row)[H]!));
+      for (const way of waysOf(c.file)) {
+        for (const pay of all) {
+          const { elements, rows, names } = boundWith(c.file, sim, pay.item, pay.rank, way);
+          const holder = framed(elements, rows)?.holder;
+          const grown = holder !== undefined && isPane(holder);
+          if (grown) windows += FIRST;
+          rows.forEach((row, i) => {
+            if (!shown(row) || names[i] === undefined) return;
+            seen += FIRST;
+            // A line that is not as its sample was: other lines of tags, or another count of the name's lines.
+            if (Math.abs(box(row)[H]! - box(sample[i]!)[H]!) > NEAR || tagsIn(row).length !== tagsIn(sample[i]!).length) moved += FIRST;
+            for (const fault of wrong(row, names[i], least, grown)) told.push(`${c.name}${way ? ', a place that pays gold' : ''}, ${pay.item}, ${row.name}: ${fault}`);
+          });
+        }
+      }
+    }
+    const by = new Map<string, number>();
+    for (const line of told) { const file = line.slice(0, line.indexOf(',')); by.set(file, (by.get(file) ?? 0) + FIRST); }
+    console.info(`[chest-list] lines: ${composed} composed lines stand so; ${seen} bound lines, ${moved} not as their sample was, ${windows} lists in a window; ${told.length} faults${[...by].map(([file, n]) => `; ${file} ${n}`).join('')}`);
+    expect(moved).toBeGreaterThan(0);
+    expect(told.slice(0, SHOWN), `${told.length} faults`).toEqual([]);
+  }, G2_READS_FILES_MS);
 });
