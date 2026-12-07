@@ -3,6 +3,85 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AZ: WHAT MOVED LA1.1 ON THE JOIN OF T56 (THE GREATSWORD'S HELD FACING); LA1.5, THE HARM SPLIT BY ITS SOURCE (THE RIDER RIDES A POWDER RING HE READ INTO THE BADGER'S MIDDLE); LA1.3, THE CHESTS (Dec 7, 2026, 4:09 AM MT)
+
+The lead's orders of 1:35, 1:48, 2:41, 3:29 and 3:45 AM. A report alone: no file of bots/ or tests/ moves with it.
+Every figure here is of a scratch probe of mine (/tmp/t56/harm.mjs, harm2.mjs, harm3.mjs: the campaign's first ride
+of a level ridden anew through bots/campaign-ride.ts with every hit that took health written down). The probes are
+in no commit and no test holds a figure of them: by the lead's rule each is STATED until a test holds it. What I
+ran, and when, is said with each.
+
+### 1. LA1.1 on the join: one piece out of the working tree at a time
+
+Tree 55cba148 (the join aaae4d6a with my RIDERS-AY over it), the twenty first rides of LA1.1 of the expected rider
+(nothing banked, first ride). The probe's figures on the join are the table's own (bots/out/LA1.1.md of 55cba148:
+17 of 20, touch 302, tell 26, boss 44). A piece was taken out by `git checkout SHA -- files`, the rides ridden four
+abreast, the files put back (git status clean after each).
+
+| Tree | Ridden | Clears | Touch hits | Tell hits | Boss hits | Hound touches | Hound Cut-in hits |
+|---|---|---|---|---|---|---|---|
+| The table before (data 0d23a57c) | STATED from the table | 19 | 268 | 10 | 39 | 230 | 4 |
+| The join | 2:34 to 2:39 AM | 17 (deaths seeds 1, 3, 18) | 302 | 26 | 44 | 260 | 15 |
+| The Greatsword's held facing out (greatsword.ts of efa23834: the tells kept) | 3:28:48 to 3:34:15 AM | 19 (death seed 3) | 250 | 21 | 35 | 221 | 10 |
+| The enemies' piece 66f0b04d out (its 10 files of src/sim/enemies as on main 82bb6099) | 3:34:36 to 3:40:02 AM | 17 | 302 | 26 | 44 | 260 | 15 |
+| src/sim/rider/index.ts of main 82bb6099 | 3:51:41 to 3:57:04 AM | 17 (deaths seeds 1, 3, 19) | 311 | 16 | 39 | 251 | 8 |
+| The whole greatsword.ts of main 82bb6099 | 3:57:05 to 4:02:27 AM | 19 | 250 | 21 | 35 | 221 | 10 |
+
+- The clears, 19 to 17 of 20: the Greatsword's held facing, alone. With it out seeds 1 and 18 clear.
+- The enemies' piece moves no ride of the twenty (20 of 20 equal the join's in route, steps and kills). The weapons
+  builder's tells move none either (the whole greatsword.ts of main equals the held facing out, 20 of 20).
+- The tell hits, 10 to 26: no one piece. The hound's Cut-in is 0 to 3 hits a ride; the held facing out gives 10,
+  the rider module out 8, neither 4, and each of the two moves all twenty rides. On twenty rides that is not told
+  from scatter. NOT RUN: both out together; more seeds.
+- The hound's touches before the first fight do not move with the held facing (182 in, 185 out); after it they do.
+- DOES THE RIDER KNOW THE RULE: NO. Each step he counts the bodies ahead of the heading he is choosing (facedOn,
+  bots/policy.ts); he reads neither the step a wind-up begins nor the kept arc (state.shapes). He rides as before.
+  ONE SMALL CHANGE, NOT BUILT: while a side cut of his first weapon stands in state.shapes, count the bodies inside
+  that kept arc for every heading alike, and count bodies ahead of a heading only on the steps no cut stands. What
+  it does to the 17 is UNKNOWN until ridden. It moves every stored ride: a switch, OFF until the lead's word.
+
+### 2. LA1.5: the harm of the first ride, split by its source
+
+Tree 8d1edad1 (main 82bb6099's rules, data 0d23a57c), `bash /tmp/t56/harm.sh LA1.5 LA1.3` 3:41:09 to 3:51:27 AM and
+the same rides once more with the places written down (harm3) 4:02:39 to 4:07:14 AM. All 20 rides of each level
+equal the campaign's record (bots/records/campaign-la1-0d23a57c-2026-12-07.json) in route, steps, kills, level
+and gold. My first run of this probe (2:22 AM) sorted the boss's marks wrongly and is thrown away; no figure of it
+was mailed.
+
+- 7 of 20 clear. The 13 deaths: 1 before the first fight, 9 IN the first fight (the Bombardier, the Powder
+  Badger), 3 after it. Of the 9, the last hit is a Powder Ring 7 times, a Fuse Roll once, a Keg Lob once.
+- The 13 dying rides lose 115.0 health a ride in the first fight (the 7 clearing rides 53.9). Of their 1,495.0:
+  Powder Ring 928.4 (62%), Keg Lob 340.8 (23%), Fuse Roll 182.8 (12%), touches and the boar's Hook 43.0.
+- By what he knew: a mark he had READ 647.0 (43%; all of it Powder Ring), marks his draw failed on 631.6 (42%),
+  both together 173.4.
+- THE POWDER RING HE READ (38 hits over the twenty rides, 820.4 health): in 38 of 38 he stood inside the ring that
+  hit him when it was shown. The tell is 2.0 s; the straight way out was 1.82 L at most, 0.44 s at his speed
+  (4.12 L a second). No ring was out of reach. Where all four rings were written down (24 hits), he rode toward
+  the Badger in 24 of 24 and ended 0.96 L from the middle of the four rings in 22: the Badger's body stopped him
+  there, his own body (0.36 L) still 0.28 L inside the ring (the median).
+- THE READING: this is a fault of the RIDER, not shown to be one of the level. He takes the gap in the middle for
+  clear ground and the body that fills it for nothing. The plan says of that middle "There is no room beside it
+  that a rider can count on" (ENEMIES-bosses.md, card Bo3).
+- The rest is the rider's model of a missed read (the draw): Keg Lob 16 of 17 hits and Fuse Roll 23 of 23 on a
+  mark his draw failed on. Whether that share of misses is the plan's is NOT measured here.
+- The dying rides also come to the fight weaker: level 10 against 13 (medians), weapon ranks 9.5 against 11; their
+  fight lasts 75 s against 41 s, so the loop comes round to the Powder Ring more often.
+- ONE SMALL CHANGE, NOT BUILT: where a heading takes him is where a boss's body leaves him (as bots/solids.ts
+  does for the solids of the field). What it does to the 7 of 20 is UNKNOWN until ridden. It moves the stored
+  rides with a Bombardier at least: a switch, OFF until the lead's word.
+- The same shows at LA1.3 (its third fight is the Badger): Powder Ring on a mark he read 6 hits, 115.6 health.
+
+### 3. LA1.3: the chests a rider who fights reaches (the lead's line of 1:48 AM)
+
+The same run, 20 rides, 19 clear. The 19 clearing rides collect 6 chests (12 rides), 7 (6 rides: those that kill
+the Runner of the second fight) or 5 (1 ride: 6 dropped, one left). Dropped in all 122, collected 121. The plan's
+6 or 7 (BALANCE.md l.55) is met by a rider who fights; the standing knight's 4 is of standing.
+
+### Not run
+
+Whole `npm test`, the gate, any table, `tests/bots` on this sha (it moves this report alone). No level but LA1.1,
+LA1.3 and LA1.5. Nothing built for the two changes named.
+
 ## RIDERS-AX: THE OTHER READING OF THE CLOCK, BEHIND A SECOND SWITCH THAT IS OFF (laneDread); THE CAMPAIGN'S RECORD KEPT AT bots/records/ (Dec 7, 2026, 2:20 AM MT)
 
 The lead's orders: 9:47 PM Dec 6 ("the other reading (a mark about to hurt charged more, none less) is your next row
