@@ -1,0 +1,198 @@
+// node tests/world/sheets/bitmaps-check.mjs [windows=ipad,wide] [ridden=<ms>]      (DIST=<built site>, else dist/)
+// THE COUNT OF THE SHEETS' BITMAPS NOT CLOSED (the lead's ruling of Dec 6, 2026, 9:00 PM MT: "a row for the
+// sheets builder ... red first (a count of the bitmaps not closed after a land is laid and after it is left;
+// the two sheets alive under the Main menu named in it): each sheet closed once it is on the card and at part").
+// The count and its road are the prober's (his scratch of Dec 6, 2026, 8:56 PM MT, placed here by his word;
+// the road is tests/doorways/ride-first-measure.mjs's: the Title, RIDE, the ride, the run ended by the pause's
+// own buttons, the Defeat screen, its way back to the Main menu). What his scratch measured beside the count
+// (the line's speed, the frames' times, the menus' files) is not here.
+//
+// THE COUNT, said at FIVE MOMENTS (the Title stands; a land is laid: the rules' first step; in the ride,
+// `ridden` ms later; the Defeat screen; back at the Main menu): every ImageBitmap that was handed to the card
+// (texImage2D or texSubImage2D of either WebGL context) and is still alive and not closed, after the browser's
+// own collecting (three rounds of HeapProfiler.collectGarbage over the DevTools line), each with its size,
+// told apart by who made it: "page" (window.createImageBitmap on the page: the kit's, src/ui/paint.ts `keptIo`;
+// a sheet loaded again after a lost card, src/world/sheets/load.ts `again`) or "worker" (not made by the
+// page's call: the canvas library's worker, which makes the land's sheets and the common sheet for
+// src/world/sheets/load.ts). A size is named by the ledger's rows of that size (pipeline/PICTURE-MEMORY.tsv);
+// "on the card xN" is the ledger's own count of textures of that size at that moment.
+// NOT SEEN by it: a bitmap that was never sent to the card. The blank that stands in for a closed sheet
+// (load.ts `Unpacked`) is the page's, one pixel, and goes to a card only after a lost one.
+//
+// THE LINES IT JUDGES (exit 1 where one fails; all others are said, not judged):
+//   1. a land is laid, in the ride, the Defeat screen: no bitmap made by the library's worker (a land's sheet,
+//      the common sheet) that was sent to the card is alive and not closed;
+//   2. back at the Main menu: none is alive, and each one whose picture the card no longer holds is named.
+// A PICK of the prober, kept: the common sheet (assets/common/, group base, the same loader) is judged with the
+// land's: it is on the card at every one of the moments. Easiest to undo: leave its files out of SHEET_FILES.
+// The page is the played game's (the address a player opens, the clock's drive, presses by the pointer).
+// It reads the game through window.game (src/contracts/game.ts), the canvas's own calls and the browser's
+// DevTools line, nothing inner. Last line `bitmaps: PASS` or `bitmaps: <n> FAIL`.
+import { existsSync, readFileSync } from 'node:fs';
+import { join, normalize, resolve } from 'node:path';
+import { launch, serveDist } from '../../../tools/browser.mjs';
+import { at, config } from '../../../tools/lib.mjs';
+import { LEDGER, MENUS, TALLY_SCRIPT } from '../../../src/app/doorways/picture-memory.mjs';
+import { liveScreens } from '../../doorways/live-screens.mjs';
+
+const arg = (name, fallback = null) => process.argv.find((a) => a.startsWith(`${name}=`))?.slice(name.length + 1) ?? fallback;
+const dir = process.env.DIST ? normalize(resolve(process.cwd(), process.env.DIST)) : at('dist');
+/** The check's own: its patience, the rest between two askings, how long the ride goes before it is left. No number of the game. */
+const ONLY = arg('windows')?.split(',') ?? null;
+const PATIENCE_MS = 600000;
+const REST_MS = 20;
+const RIDDEN_MS = Number(arg('ridden', '2000'));
+const SETTLE_MS = 1500;
+const AGAIN_MS = 2000;
+const PIXEL_BYTES = 4;
+const COLLECTINGS = 3;
+if (!existsSync(join(dir, 'index.html'))) { console.log(`bitmaps: no built site at ${dir}`); process.exit(1); }
+
+// Each bitmap the page's own call makes is known as the page's until it is closed: the others are a worker's.
+const MADE_SCRIPT = `(() => {
+  if (typeof createImageBitmap !== 'function' || typeof ImageBitmap === 'undefined') return;
+  const made = new WeakSet(); window.__mainMade = made;
+  const real = window.createImageBitmap;
+  window.createImageBitmap = function (...a) {
+    return real.apply(this, a).then((bitmap) => { try { made.add(bitmap); } catch (e) { /* the count never breaks the page */ } return bitmap; });
+  };
+})();`;
+// THE COUNT: each bitmap handed to the card, kept by a weak word (it holds nothing alive), with its size and who made it. A closed bitmap is of no width.
+const SENT_SCRIPT = `(() => {
+  const seen = new WeakSet(); const refs = [];
+  window.__sent = { count: () => { const by = {}; for (const r of refs) { const b = r.ref.deref(); if (b === undefined) continue; let w = 0; try { w = b.width; } catch (e) { w = 0; } if (w === 0) continue; const k = r.kind + ' ' + r.key; by[k] = (by[k] ?? 0) + 1; } return { by, ever: refs.length }; } };
+  const hook = (proto) => { if (!proto) return; for (const word of ['texImage2D', 'texSubImage2D']) { const real = proto[word]; if (!real) continue; proto[word] = function (...a) { try { for (const x of a) { if (typeof ImageBitmap !== 'undefined' && x instanceof ImageBitmap && !seen.has(x)) { seen.add(x); refs.push({ ref: new WeakRef(x), key: x.width + 'x' + x.height, kind: window.__mainMade && window.__mainMade.has(x) ? 'page' : 'worker' }); } } } catch (e) { /* the count never breaks the page */ } return real.apply(this, a); }; } };
+  hook(typeof WebGL2RenderingContext !== 'undefined' ? WebGL2RenderingContext.prototype : null);
+  hook(typeof WebGLRenderingContext !== 'undefined' ? WebGLRenderingContext.prototype : null);
+})();`;
+
+// The ledger's rows name a size's files; the files the sheets' loader loads: every land's, and the common sheet (group base; PICK, above).
+const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, width, height]) => ({ group, file, size: `${width}x${height}` }));
+const KIT_GROUPS = ['base', 'over', 'asked', MENUS];
+const SHEET_FILES = new Set(rows.filter((r) => r.file.startsWith('assets/common/') || !KIT_GROUPS.includes(r.group)).map((r) => r.file));
+let failed = 0;
+const judge = (ok, line) => { if (!ok) failed += 1; console.log(`bitmaps: ${ok ? 'PASS' : 'FAIL'}  ${line}`); };
+
+const LIVE = liveScreens();
+const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
+const [TITLE_RIDE, RESULT, WAY_BACK, MENU] = ['menu.title.ride', 'defeat', 'run.result.main_menu', 'main_menu'];
+const JUDGED_STANDING = ['a land is laid', 'in the ride', 'the Defeat screen'];
+
+const site = await serveDist(dir);
+const { browser, version, drawing } = await launch({});
+console.log(`bitmaps: ${dir}: Chromium ${version}, ${drawing}; the ride left ${RIDDEN_MS} ms after its first step`);
+const windows = Object.entries(config().windows).filter(([name, w]) => typeof w === 'object' && (ONLY === null || ONLY.includes(name)));
+try {
+  for (const [name, win] of windows) {
+    const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    await context.addInitScript(TALLY_SCRIPT);
+    await context.addInitScript(MADE_SCRIPT);
+    await context.addInitScript(SENT_SCRIPT);
+    const page = await context.newPage();
+    const faults = []; page.on('pageerror', (e) => faults.push(String(e.message).slice(0, 160)));
+    page.on('crash', () => faults.push('the page crashed')); page.on('close', () => faults.push('the page was closed'));
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('HeapProfiler.enable').catch(() => undefined);
+    const moments = [];
+    const count = async (moment) => {
+      for (let i = 0; i < COLLECTINGS; i += 1) await cdp.send('HeapProfiler.collectGarbage').catch((e) => console.log(`bitmaps: ${name}: the collecting failed: ${e.message}`));
+      const c = await page.evaluate(() => ({ sent: window.__sent.count(), held: { ...window.__pictureMemory.held }, card: window.__pictureMemory.liveBytes, laid: window.game.laid ? window.game.laid() : window.game.screen().id }));
+      const list = Object.entries(c.sent.by).map(([k, n]) => {
+        const [kind, key] = k.split(' '); const [w, h] = key.split('x').map(Number);
+        const all = rows.filter((r) => r.size === key); const sheetsOf = all.filter((r) => SHEET_FILES.has(r.file));
+        const named = kind === 'worker' && sheetsOf.length > 0 ? sheetsOf : all;
+        return { kind, key, n, bytes: w * h * PIXEL_BYTES * n, onCard: c.held[key] ?? 0, files: named.map((r) => r.file) };
+      }).sort((x, y) => y.bytes - x.bytes);
+      const of = (kind) => list.filter((e) => e.kind === kind);
+      const total = (l) => ({ n: l.reduce((t, e) => t + e.n, 0), bytes: l.reduce((t, e) => t + e.bytes, 0) });
+      // Every bitmap not made by the page's call is a sheet's: the kit makes its own (`keptIo`).
+      const [pages, sheets] = [of('page'), of('worker')];
+      const row = { moment, laid: c.laid, card: c.card, ever: c.sent.ever, page: total(pages), worker: total(sheets), sheets, gone: sheets.filter((e) => e.onCard === 0) };
+      moments.push(row);
+      console.log(`bitmaps: ${name}: ${moment} (${c.laid}): the card ${c.card} B; SENT TO THE CARD, ALIVE AND NOT CLOSED: the page's ${row.page.n}, ${row.page.bytes} B; the worker's ${row.worker.n}, ${row.worker.bytes} B (${c.sent.ever} ever sent)`);
+      for (const e of sheets) console.log(`bitmaps: ${name}: ${moment}:   worker ${e.key} x${e.n} ${e.bytes} B, on the card x${e.onCard}: ${e.files.length === 0 ? 'no row of the ledger' : e.files.slice(0, 4).join(' | ')}`);
+      return row;
+    };
+    const lost = (why) => { failed += 1; console.log(`bitmaps: FAIL  ${name}: ${why}; faults ${JSON.stringify(faults)}`); };
+    await page.goto(site.url, { waitUntil: 'commit' });
+    const stood = await page.evaluate(async (patience) => {
+      const until = Date.now() + patience;
+      while (!(window.game && window.game.controls) && Date.now() < until) await new Promise((d) => setTimeout(d, 10));
+      if (!(window.game && window.game.controls)) return { fault: 'no window.game' };
+      try { await window.showcase?.ready; } catch (e) { return { fault: String(e?.message ?? e) }; }
+      return { at: Date.now() };
+    }, PATIENCE_MS).catch((e) => ({ fault: String(e.message ?? e).slice(0, 200) }));
+    if (stood.fault) { lost(`the Title did not stand: ${stood.fault}`); await context.close(); continue; }
+    await count('the Title stands');
+
+    // A press as a player makes it: the pointer on the control's box, when the screen laid holds it live.
+    const boxOf = (id) => page.evaluate((c) => {
+      const stage = document.getElementById('stage'); const k = window.game.controls().find((b) => b.id === c && b.enabled);
+      if (!k || !stage) return null;
+      const r = stage.getBoundingClientRect();
+      return { x: r.left + r.width * (k.x + k.width / 2) / stage.width, y: r.top + r.height * (k.y + k.height / 2) / stage.height };
+    }, id);
+    // `leaves`: the press is made again while the screen it was made on still stands (a press that fell in a
+    // frame that took none is no player's road ended). `later`: the screens further down the road: one of them
+    // standing already is taken as reached (the ride pauses itself where the page's frames come far apart).
+    const press = async (screens, id, leaves = true, later = []) => {
+      const until = Date.now() + PATIENCE_MS;
+      const mine = [screens].flat();
+      let last = null;
+      while (Date.now() < until) {
+        const on = await page.evaluate(() => window.game.screen().id);
+        if (last !== null && !mine.includes(on)) return last;
+        if (later.includes(on)) return Date.now();
+        const box = mine.includes(on) ? await boxOf(id) : null;
+        if (box !== null) {
+          last = Date.now();
+          await page.mouse.click(box.x, box.y);
+          if (!leaves) return last;
+          const turned = Date.now() + AGAIN_MS;
+          while (Date.now() < turned && mine.includes(await page.evaluate(() => window.game.screen().id))) await page.waitForTimeout(REST_MS);
+          continue;
+        }
+        await page.waitForTimeout(REST_MS);
+      }
+      return null;
+    };
+    const wait = async (ask, word) => {
+      const until = Date.now() + PATIENCE_MS;
+      while (Date.now() < until) { const got = await page.evaluate(ask, word); if (got !== null && got !== false) return got; await page.waitForTimeout(REST_MS); }
+      return null;
+    };
+
+    const pressed = await press('title', TITLE_RIDE, false);
+    const step = pressed === null ? null : await wait(() => { const s = window.game.state(); return s !== null && s.clock.tick > 0 ? Date.now() : null; });
+    if (step === null) { lost(`the ride did not begin (RIDE pressed: ${pressed !== null})`); await context.close(); continue; }
+    await count('a land is laid');
+    await page.waitForTimeout(RIDDEN_MS);
+    await count('in the ride');
+    let walked = true;
+    for (const [i, [screens, id]] of END.entries()) { if (await press(screens, id, true, END.slice(i + 1).flatMap(([on]) => on)) === null) { walked = false; break; } }
+    const result = walked ? await wait((id) => (window.game.screen().id === id && window.game.controls().some((k) => k.enabled) ? Date.now() : null), RESULT) : null;
+    if (result !== null) await count('the Defeat screen');
+    const back = result === null ? null : await press(RESULT, WAY_BACK, false);
+    const menu = back === null ? null : await wait((id) => ((window.game.laid ? window.game.laid().startsWith(`${id}/`) : window.game.screen().id === id) && window.game.controls().some((k) => k.enabled) ? Date.now() : null), MENU);
+    if (menu === null) { lost(`the road was not walked to the ${MENU} (the run ended: ${walked}, the ${RESULT} screen: ${result !== null}, its way back pressed: ${back !== null})`); await context.close(); continue; }
+    await page.waitForTimeout(SETTLE_MS);
+    await count('back at the Main menu');
+
+    const sumOf = (m) => m.sheets.reduce((x, e) => ({ n: x.n + e.n, bytes: x.bytes + e.bytes }), { n: 0, bytes: 0 });
+    for (const m of moments.filter((r) => JUDGED_STANDING.includes(r.moment))) {
+      const t = sumOf(m);
+      judge(t.n === 0, `${name}: ${m.moment}: no sheet's bitmap that is on the card is alive and not closed: ${t.n} are, ${t.bytes} B${t.n === 0 ? '' : `: ${m.sheets.map((e) => `${e.files[0]?.split('/').pop() ?? e.key} ${e.bytes} B`).join(', ')}`}`);
+    }
+    {
+      const m = moments.at(-1); const t = sumOf(m);
+      judge(t.n === 0, `${name}: ${m.moment}: no sheet's bitmap is alive and not closed: ${t.n} are, ${t.bytes} B; of a size the card no longer holds: ${m.gone.length === 0 ? 'none' : m.gone.map((e) => `${e.files[0] ?? e.key} ${e.bytes} B`).join(', ')}`);
+    }
+    judge(faults.length === 0, `${name}: the page threw nothing on the road: ${faults.length === 0 ? 'nothing' : JSON.stringify(faults)}`);
+    await context.close();
+  }
+} finally {
+  await browser.close();
+  await site.close();
+}
+console.log(`bitmaps: ${failed === 0 ? 'PASS' : `${failed} FAIL`}`);
+process.exitCode = failed === 0 ? 0 : 1;
