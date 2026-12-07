@@ -2,6 +2,26 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 1:05 AM MT: the settings of the kinds pick and other against the owed list; snare_root_s held (code e26bdfa4 on 0190e3f2; no data moved)
+
+My pick of the 1:00 AM mail, built on with no word against it. The data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; src/data/MANIFEST.json is not moved.
+
+**The three comparisons a script alone had made: each was held by a test already, found by reading, so no test is added for them.**
+
+| The comparison | Held by |
+|---|---|
+| the 83 loops of the sound are the loops of the data's ends (`soundCueIsLoop`) | tests/data/sound-ends.test.ts l.27 (the view's answer is the plan's own word of the column `loop`, cue by cue); tests/sound/ends.test.ts l.43 to l.44 and l.61 to l.62 (the sound's loops are the loops of its ends, which are the view's) |
+| the quarter's bonus marks (`views.quarterBonusMarks`) | tests/sim/contract/state.test.ts l.73 (each level's marks are the view's for its length); tests/data/views.test.ts l.64 |
+| the Summoner's raise count against the roster's line (`views.rosterRaises`) | tests/data/roster-raises-in-play.test.ts (the same count and the same body raised, five bodies) |
+
+**The settings' hand readings of the kind pick (5) against work/OWED.md rev 164:** 5 = 1 held by a test in play (`rider_hit_push_L`, 12:48 AM) + 3 with a row (`tier2_hp`, `tier2_dmg`, `tier2_xp`: O1772, the question with the planner) + 1 with no effect at the plan's values and no row asked (`w_mire_anim_s`: 0.25 s against periods of 3 s at every rank).
+
+**Of the kind other (23):** 23 = 21 held by a test + 2 that hold no number to compare (`key_remap_enabled`, a flag that mirrors `key_bindings`, whose view is built, src/ui/binders/remap_keys.ts, rows O66, O355, O543; `w_curse_pest_window_s`, the words "the Rot timer"). The 21: twenty by tests/data/worked-settings-equal.test.ts, `snare_root_s` the twentieth, NEW in this rev (the plan's base root, game-plan/BALANCE-build.md l.108, is the first rank of `w_snares_root_s`, the row the Iron Snares root by; not red first; shown able to fail on a scratch copy that asked the second rank, 1 failed, not committed); `boss_times_s` by tests/data/views.test.ts l.54. No new row for the mapper.
+
+**MEASURED on e26bdfa4's staged tree, alone, 1:02:07 to 1:03:30 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; my list (tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts) 99 files, 480 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. 139 and 24 hand readings stand. The whole `npm test` not run, by the order.
+
+**PICKS:** none. **NOT DONE:** nothing seen on a screen; the 16 stored rides NOT PLAYED on my tree.
+
 ## Dec 7, 2026, 12:59 AM MT: main 82bb6099 (T55 landed) merged under; the typed and unbuilt settings read against the owed list (code 28a1a790, merge 1787e646; no data moved)
 
 **The landing.** The lead's notice of 12:53 AM: T55 is origin main 82bb60995024b81c7349015be89c2c66b506280a. Disk said to him before the fetch (3,704 MB free, under 4 GB). Fetched by its full sha, nothing beside it. The merge failed once with lazy fetching off ("could not fetch c49ed781 from promisor remote") and was run again with it on, nothing beside it: merge 1787e646ae24e164e2a7a9b162bb3c00ce394eb6, one path changed (work/PICKS.md, main's own; nothing of it is mine). No new file of kit/addenda (48 files, the last 047; 046 and 047 are the lead's own heads, merged earlier by his order). After the merge, MEASURED: `npm run data` 0, 0 settings differ, the data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, the tree clean after it; the three lists of unread things say 139, 24 and 128 hand readings stand, 0 do not.
