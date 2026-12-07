@@ -556,6 +556,8 @@ export class SceneModel {
   private ringDiedAt = -1;
   /** Where in the list of the picture being made the marks stand that are listed once more as their line (list; R123). */
   private readonly lined: number[] = [];
+  /** Where in the list of the picture being made the marks stand that are listed once more as their edges (list; kinds.ts, DrawItem.edges). */
+  private readonly edged: number[] = [];
   /** The casts of this picture's patches, by the cast's number (castsOf), and the patches they are made of. */
   private readonly casts = new Map<number, CastDisc[]>();
   private readonly castMembers: Hazard[] = [];
@@ -3298,14 +3300,19 @@ export class SceneModel {
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underMarks, true);
     // Each mark of rule 6 is listed once more as its line, after the bodies (below; R123, addendum 029): where
     // its items stand in the list is kept.
+    // And every mark that hurts once more as its edges, after the last of the weapons' shapes (below;
+    // kinds.ts, DrawItem.edges, MARK_EDGES_LISTED).
     const lined = this.lined;
     lined.length = 0;
+    const edged = this.edged;
+    edged.length = 0;
     this.castsOf(marks);
     this.fenceOf(state);
     for (const h of marks) {
       const from = this.out.length;
       this.hazard(h, now, a, false, state.enemies);
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
+      if (this.markEdges) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') edged.push(i);
     }
     if (fight) this.wallMarks(state, fight, now, a);
     if (fight) this.gust(state, fight, now, a);
@@ -4151,6 +4158,23 @@ export class SceneModel {
     // a solid never blocks "player weapons"): over the bodies, the knight and the shots, so that none hides
     // where a weapon hits; under the scene's own marks of a hit.
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
+
+    // THE EDGES of every danger mark that hurts, over the weapons' shapes (kinds.ts, DrawItem.edges; the
+    // lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT, on game-plan/ENEMIES-lords.md l.31, "draw marks
+    // above weapon effects, never over the rider": "the cut's arc stays over the bodies, and the two edge
+    // lines of every danger mark (the dark outer and the pale inner) are drawn above every weapon effect, the
+    // cut's arc included; the fill stays on the floor"): every item of the kind `hazard` of this picture (an
+    // enemy's, the field's, a boss's and a lord's mark, its tell and its strike, holed or whole; never a shot
+    // nor a `warning`, which hurt nobody where they lie), once more, in the order the marks were laid in (the
+    // soonest last, on top), with every field of the first, the word `edges` and the word `line` (a painter
+    // that knows `line` alone lays the pale line and never the mark again), and the map's walls that cut a
+    // line. With the switch off (markEdges; kinds.ts, MARK_EDGES_LISTED) none is listed and the list is as it
+    // was.
+    // PICK (the ruling of 10:03 PM MT: "the sparks, traces and bursts of a hit stay over the lines, only the
+    // weapons' shapes go under"; no plan line orders the edges against the gold cues, the keg in the air and
+    // the numbers): right after the last weapon's shape, under all that is listed after it. To undo: move
+    // this one line.
+    for (const i of this.edged) this.lineOf(i, bounds !== undefined).edges = true;
 
     // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
     // on the kind `ring`, the look `going`, at his shown place, with his way, his radius and his form; `t`

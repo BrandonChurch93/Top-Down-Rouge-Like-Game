@@ -609,11 +609,23 @@ function hazardLine(it: DrawItem, s: PartSink): void {
   if (!row) throw new Error(`The scene has no row for the hazard look "${it.look}" (hazard ${it.id})`);
   if (!lineStands(it, s)) return;
   if (it.cut) return;
+  // THE EDGES over the weapons' shapes (kinds.ts, DrawItem.edges): the two edge lines and nothing else, the
+  // dark outer one on the mark's own edge and the pale inner one right inside it, each as wide as the
+  // stand-in's line. PICK (the stand-in has no dark line of a mark: the painted marks have, src/world/marks):
+  // the stand-in's rim colour, at the pale line's strength. The shapes are the line's (hazardLine, above):
+  // a sector and a lane with round ends lay none. The knight's box is not asked: a stand-in's sink has no
+  // word for it (the NEED of DrawItem.edges).
+  const edges = it.edges === true;
   if (row.shape === 'circle' || row.shape === 'ring') {
-    markLine(s, 'edgeThin', it.x, it.y, it.size, COLOUR.warning, ALPHA.warningEdge);
+    if (edges) markLine(s, 'edgeThin', it.x, it.y, it.size, COLOUR.rim, ALPHA.warningEdge);
+    markLine(s, 'edgeThin', it.x, it.y, edges ? it.size * (1 - LINE_SHARE.edgeThin) : it.size, COLOUR.warning, ALPHA.warningEdge);
   } else if (row.shape === 'capsule' && it.size2 > 0) {
     const line = Math.max(it.size * RATIO.warningEdge, lineFloorL(s));
-    rectEdge(s, (it.x + it.x2) / 2, (it.y + it.y2) / 2, it.size2, it.size, it.angle, line, COLOUR.warning, ALPHA.warningEdge, false);
+    const x = (it.x + it.x2) / 2;
+    const y = (it.y + it.y2) / 2;
+    if (edges) rectEdge(s, x, y, it.size2, it.size, it.angle, line, COLOUR.rim, ALPHA.warningEdge, false);
+    const inset = edges ? line : 0;
+    rectEdge(s, x, y, it.size2 - inset, it.size - inset, it.angle, line, COLOUR.warning, ALPHA.warningEdge, false);
   }
 }
 
