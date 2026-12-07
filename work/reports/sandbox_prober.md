@@ -2,6 +2,145 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 11:04 PM MT: THE T55 TRIAL HEAD 9909ab68 MERGED UNDER THE REPORT; THE PLAYED ROW MADE AGAIN (it was stale by 3 tenths in two windows); the hand-paint check on main and on the head
+
+THE LEAD'S ORDER of 10:31 PM: "fetch the head by its full sha ... where a piece of yours for the round after
+stands over main 6315bbcc, merge this head under it (never rebase, never force), run your own list, and mail me
+ONE sha with: whether the merge touched a file of your piece, your measures with their hours, and whether a
+stored ride moves. Make no stored ride anew ... YOURS BESIDE: your check on this head, and
+tests/doorways/hand-paint-check.mjs on main 6315bbcc and on this head, both results in one mail."
+
+THE PIECE: this report alone (the trial head already holds this branch up to 3bc2c8ed, the peak row with it).
+The red commit 86b14f90 is not in it: it rides in the sheets builder's one sha (the lead's ruling of 10:11 PM).
+
+THE SHAS, in their order on `agent/packs-t53`:
+- `91732da98ccdc3bfd414a0503fb52ab69ddb5658`: the merge of trial/t55 `9909ab68e4cf39ee658bd6d89d853088275ffc59`
+  under c660fdfc. It merged by itself. It touched NO file of the piece and none under src/app/doorways,
+  src/packs, tests/doorways or tests/packs (856 paths, among them pipeline/PICTURE-MEMORY.tsv and package.json,
+  one script line). Its tree differs from the head's by `work/reports/sandbox_prober.md` alone (62 lines), so a
+  measure on it is a measure of the head's code, tests and data.
+- `7d4ddefddde5f60db9d1858db293af10a7bdacd3`: a commit of its own after the merge: the played row written by
+  the played ride and the ledger made again (pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv).
+- `259e6f20452481c5af8de95947169b758a6c426e` and the commit over it: the report (the second mends this entry's
+  stamp, written 11:05 PM off a clock that read 11:04:29 PM).
+
+MEASURED on 91732da9's tree, alone, one at a time, niced (Chromium 159.0.8154.6, SwiftShader):
+
+| what | hours (PM MT) | result |
+|---|---|---|
+| tsc | 10:35:29 to 10:35:50 | exit 0 |
+| the quick list | 10:35:50 to 10:36:21 | 34 files, 228 passed, 0 failed, 3 expected fail |
+| build | 10:36:21 to 10:36:49 | exit 0, 987 files, 151,854,489 B |
+| the ledger `--check` | 10:36:49 to 10:36:50 | PASS: peak 285.3 MB of 300; played ipad 112.3 MB, 243.0 of 290 |
+| the lost-context check (the head's own, 21 clauses) | 10:36:50 to 10:37:46 | exit 0, 21 PASS |
+| the hand-paint check | 10:37:46 to 10:38:31 | exit 1, FAIL (3): see below |
+| the played ride `--write` | 10:38:31 to 11:01:18 | exit 0, 110 PASS; ONE FILE MOVED: the played row |
+
+THE PLAYED ROW WAS STALE ON THE HEAD. What a ride holds beside its land at its heaviest moment, bytes:
+
+| window | the head's row | measured | apart | at |
+|---|---|---|---|---|
+| wide | 105,784,544 | 106,070,700 | 286,156 | pause/pause_build (the row: end_run_confirm/end_run_confirm) |
+| ipad | 112,284,900 | 112,587,436 | 302,536 | chest/chest_open (the same) |
+| phoneUpright | 117,056,724 | 117,097,116 | 40,392 | leave_prompt/leave_prompt (the same) |
+| phoneSideways | 114,140,372 | 114,180,764 | 40,392 | end_run_confirm/end_run_confirm (the same) |
+
+Wide and ipad are a tenth of a MB or more over the row. WORKED OUT, NOT RUN: the played ride without `--write`
+would be red on the head by those two lines ("the heavy ride holds no tenth of a MB more beside its land than
+the ledger's row says"); I did not ride it a second time without the word. THE MEND, as ruled: `--write` and
+the ledger made again, no hand's edit (11:02 PM, `node src/app/doorways/picture-memory.mjs`, then `--check`
+PASS): ipad 112.6 MB beside its land, 243.3 MB of the tripwire of 290 MB (243.0 before); the forecast lines move
+by the same 0.3 MB; the ledger's peak stands at 285.3 MB of 300 MB. Which piece of the cut added the 0.3 MB is
+UNKNOWN (not looked for); wide's heaviest moment moved to the Pause's build.
+
+MEASURED AGAIN on the tree with the two files moved (7d4ddefd's): tsc exit 0 (11:02:26 to 11:02:47 PM); the quick
+list 34 files, 228 passed, 0 failed, 3 expected fail (to 11:03:19 PM); build exit 0, 987 files, 151,854,489 B
+(to 11:03:44 PM).
+
+THE HAND-PAINT CHECK (`node tests/doorways/hand-paint-check.mjs`, no `--write`: that waits for the new Level Up),
+on main 6315bbcc (its own tree and build, 10:32:32 to 10:33:50 PM) and on the head (91732da9's tree, hours
+above). Both exit 1, `hand-paint: FAIL (3)`, the same three lines red; the first hand opens at the same step
+in both (wide 471, ipad 539, phoneUpright 474, phoneSideways 473). Wide, ipad, phoneUpright, phoneSideways:
+
+| line | main 6315bbcc | the T55 head | |
+|---|---|---|---|
+| pictures worked out in script and laid on the card (of 0) | 2, 2, 4, 2 | 2, 2, 4, 2 | FAIL both |
+| textures made (of 20) | 44, 44, 43, 38 | 46, 45, 46, 41 | FAIL both, 1 to 3 more |
+| texts written on a canvas (of 100) | 218, 203, 187, 186 | 226, 211, 195, 194 | FAIL both, 8 more each |
+| draws (of 30, 42, 46, 38) | 19, 23, 26, 21 | 22, 26, 28, 24 | PASS both, 2 or 3 more |
+| the picture after it: textures, layings, texts (of 0) | 0, 0, 0, 0 | 0, 0, 0, 0 | PASS both |
+
+So the head's first hand costs more than main's on every counted line that moved, and none less. The three reds
+are the known ones that wait for the new Level Up; the row file was not written.
+
+NO STORED RIDE MOVED and none was made: nothing under replays/ or judged/ is touched by these commits.
+src/data/MANIFEST.json not moved by me. NOT RUN: npm test (readers 1 to 4 ride it on the head), the stand-in
+check, the draw cost, the page check, the played ride without `--write`, the red lost-context check of 86b14f90
+on this head. Free disk 3,877,662,720 B (11:03 PM), under 4 GB since the head's files were checked out
+(4,349,644,800 B after the fetch); two scratch folders of out/work were deleted before the fetch.
+
+## Dec 6, 2026, 10:11 PM MT: THE LOST-CONTEXT CHECK HOLDS THAT THE LAND COMES BACK: a third page, RED BY DESIGN, handed to the sheets builder alone (row A); a finding beside it
+
+ASKED by the sheets builder, his Q1 of 9:52 PM: "not one flat colour passes with the floor alone or with the kit
+alone, so it does not hold that the land's sheets came back. After the return and before any press ... THE CARD
+HOLDS THE LAND AGAIN ... and the picture the player sees is the picture of the same pause before the loss ...
+And after the fresh press: no sheet's bitmap that is on the card is alive and not closed".
+
+THE SHA: `86b14f90b580e7b4df6a5449e2b9b9088ba459b8`, ONE commit over main `6315bbcc`, on a NEW branch
+`agent/packs-lost-bitmaps` (pushed), holding `tests/doorways/lost-context-check.mjs` alone (181 lines added, 2
+moved in the head's last sentence). It is NOT this branch and does not hold the peak row (cb0ebfaa). NOT A
+HAND-IN: it is red, and it rides under the sheets builder's cure in his one sha. MANIFEST not moved.
+
+WHAT IT ADDS. No clause that stood is moved (the 21 stand as they were). A third page, the played game PAUSED BY
+THE PLAYER (the HUD's `pause`) before the loss, so that the same pause stands before the loss and after the
+return. Six clauses, each named "paused:":
+
+| # | the clause | on main's build today (MEASURED) |
+|---|---|---|
+| 1 | a run rides by the clock, the player pauses it, the picture stands still, the card holds the sheets | PASS: 11 textures of the ledger's sheets' sizes |
+| 2 | the loss is answered and the context comes back | PASS |
+| 3 | THE CARD HOLDS THE LAND AGAIN before any press: each sheet held at the pause is sent anew at its own size | **FAIL: 4 of 11**; not sent again: la1-1, la1-6, la1-17, la1-18, la1-20, la1-23, la1-28 |
+| 4 | nothing stepped since the loss and the ride's clock stands where the player paused it | PASS (tick the same before and after) |
+| 5 | the picture after the return is the picture of the pause before the loss, byte for byte | PASS (0 pixels apart) |
+| 6 | after one fresh press the ride goes on and no sheet's bitmap sent to the card is alive and not closed; of the page's own making, of a sheet's size, no more than at the pause | **FAIL: 11 alive, 83,152,016 B** |
+
+MEASURED on the commit's own tree (main 6315bbcc and the one file), alone, one at a time, niced, Chromium
+159.0.8154.6, 1280x720: tsc exit 0 (10:06:22 to 10:06:36 PM); the quick list 33 files, 218 passed, 0 failed, 3
+expected fail (to 10:06:59 PM); build exit 0 (to 10:07:24 PM); `node tests/doorways/lost-context-check.mjs stills`
+exit 1, 25 PASS, 2 FAIL (10:07:24 to 10:09:53 PM). Three scratch runs before it on the build of this branch's
+code (9:54 to 10:05 PM, /tmp/t54h/run1..3.log) gave the same two reds each time.
+
+A FINDING BESIDE ROW A (MEASURED, clause 3): after a lost context under Pause, the canvas library sends a sheet to
+the card only at the picture that first draws it. Before the press 4 of LA1's 11 sheets are on the card again;
+the other 7 are sent in the ride, after the press. So the page's own rule in src/app/game.ts (`world.card`: "each
+sheet of a land on the card before its first step") does not hold for the first step after a return. What a
+player would see of it is UNKNOWN (no frame was timed here); it is not a first-ten-minutes fault.
+
+PICKS (2). P1: the clause "every sheet the card held at the pause is sent anew before the press"
+(game-plan/GAME-PLAN-exact-rules.md l.195, "the pictures load again"; src/app/game.ts `world.card`). Without it
+the last clause can be passed by a sheet that is loaded again from its file and never sent: its bitmap is alive
+beside the card and no count of sent bitmaps sees it. P2: "sent anew" is counted at texImage2D and texSubImage2D
+by the size of the source, not by `window.__pictureMemory.held`: the lost card's textures are never given back
+by a call, so `held` cannot tell an old texture from a new one. A size is not a name: two pictures of one size
+are one line (as in the ledger's own reading by size).
+
+THE CHECK'S OWN NUMBERS (none of the game): LAND_AGAIN_MS 60,000 (the wait for the sheets after the return,
+which may decode pictures); COLLECTINGS 3; SETTLE_TRIES 20 and SETTLE_FRAMES 10 (a picture is taken until two
+looks in a row are the same); PIXEL_BYTES 4. The ride's rate, the screens of the live ride and the pause's rows
+are read by name as before.
+
+A THING SEEN AND NOT JUDGED: under the player's pause the record's `steps` go on rising a picture at a time
+(554 at the pause, 567 at the loss in one run) while the ride's clock tick stands (361, 361). The first writing
+of clause 4 held the steps against the pause and was red by that; it now holds the steps against the loss, as
+the played part above it does, and the clock's tick against the pause.
+
+NOT RUN: the check with the sheets builder's cure (I do not hold it); the iPad window; npm test; the stand-in;
+the played ledger; the draw cost. Free disk 4,098,240,512 B (10:10 PM). `dist/` now holds the build of main's
+tree with the one file.
+
+A STAMP MENDED: the entry below headed "8:43 PM" was committed at 8:42:39 PM, a minute ahead of the clock; its
+figures stand.
+
 ## Dec 6, 2026, 9:05 PM MT: THE BITMAPS NOT CLOSED, COUNTED AT FIVE MOMENTS: a scratch the sheets builder takes as his red (16 FAIL today); the ruling passed on; A CORRECTION of the entry below
 
 THE LEAD'S RULING of 9:00 PM: "(1) THE FILES IN THE WAIT: closed. ... (2) THE BITMAPS BESIDE THE CARD: taken as
