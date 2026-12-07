@@ -4,6 +4,115 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 120: THE CURE OF LAW 3: A CUT RING'S LINES LAID ON THE RING'S OWN CORNERS; GREEN; DEV ALONE (Dec 7, 2026; written 4:56 PM MT, clock read)
+
+The lead's word of 4:09 PM MT on MARKS 119 (Q1 YES): "build the cure dev alone on your branch, red to green,
+sectors on the rings own corners and the straight runs on its own sides, the sheet before and after to me
+first, nothing rides a round before I have looked." Branch agent/world-marks-slivers, over MARKS 119
+508305505e0d72c463f8fbec3fe30cf9b4f39429 (main NOT merged). RIDES NOWHERE.
+
+THE REVS, each with the trailer:
+- 2ab7778a0a rev 1: RING_MADE (numbers.ts) and the cure (edge-fade.ts); law 3 green, 24 older clauses red.
+- e1d9393a33 rev 2: the cure's ends (square, and on the line's own breadth), law 9's sharing; the older laws
+  said anew in four test files; all of tests/world/marks green.
+- d2c4c8276f the sheet script (two folders of a walk; --title; one count more) and the two proofs.
+- this commit: this section. No code moves in it.
+
+WHAT WAS BUILT (src/world/marks/edge-fade.ts; the scene's making read in src/scenes/level/shapes.ts l.202 to
+224, not edited; its three figures said again by name as RING_MADE in numbers.ts with the file and line):
+- A WHOLE STRETCH of a cut ring's line is sectors that begin and end on corners of the ring's own outline,
+  each a span the scene makes into the very steps of the ring there (so its outline IS the ground's), and
+  at each end a straight run on the ring's own side in the step the cut falls in.
+- A FADE on a ring is a run a step of the ring's corners, each on the ring's own side, drawn in across by
+  the lap as a straight piece's (MARKS 117). A run ends OUT (to its corner's way), IN (at a box) or SQUARE
+  (two fades that meet in the midst of one step lie side by side).
+- An end out or in meets the corner's way on the breadth of the LINE LAID, not of the whole band: the
+  sliver two runs share at a corner is no broader than its line.
+- To undo: roundOf gives null, and the ladder of before is laid, part for part (checked by a scratch count
+  of the day against the old tables: the same).
+
+MEASURED on d2c4c8276f65eb42ba5860a258eeddad3ec9b128, each run alone, niced, nothing beside it:
+- the quick list (tests/world/marks and the lent and named files, tests/engine-math.test.ts and
+  tests/no-clock.test.ts in it): 194 files, 3,412 passed / 0 failed / 0 skipped (188 s).
+  On MARKS 119: 3,388 / 24 / 0: the 24 reds of law 3 are green, no clause was taken out.
+- tsc exit 0; build exit 0. Free space 9.7 GB.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT Dec 6); any ride; any film.
+
+THE STILLS (dev/edge-still.mjs --walk 12, EDGE_LAY, HELD; software drawer: the GPU is UNKNOWN), read by
+dev/edge-stray-sheet.py from the drawn pictures; it PROVED one scene, that the steps shown differ, that the
+counts differ, before it wrote:
+- stray pixels (the cut listing paints a pixel the whole listing does not change): computer 431 over 12
+  steps (33 to 41 a step) -> 0; upright phone 807 (65 to 71) -> 0.
+- THE PRICE IN PIXELS (after differs from before and was no stray pixel): computer 506 over 12 steps (9 to
+  190 a step), upright phone 653 (7 to 254). All lie where the whole lines' listing shows. In 60 / 62 of
+  them the picture after is the picture with the lines uncut (holes of before, closed). 84 / 75 moved by
+  more than a quarter of the scale: 7 and 6 to 8 single pixels a step on the border of dark and pale (my
+  scratch read of step 5: five of nine on the computer were holes of before in the dark line, now dark as
+  the whole line; three stand as the picture with the listing not laid where a fade is drawn in by the
+  lap: the quarter pixel of MARKS 117, now on a ring too; one moved by 2 of 255). The many of steps 0 and 9 to 11 are the
+  fades under the Greatsword's bright cut: there the pictures differ by 33 to 40 of 255 at most, 2 to 3
+  in the mean (my scratch read of step 11 on the computer, STATED).
+
+THE PRICE IN PARTS (held by tests/world/marks/edge-fade-cost.test.ts and edge-fade-worst.test.ts, both
+figures named in their heads). A fade on a ring is a run a step now, and a run that does not end in nothing
+is two parts (the flat box under its fading one):
+- the greatest of the eight shapes, before -> after: one body 34 -> 44; six 78 -> 204; six with their
+  health marks 94 -> 220; twelve 104 -> 240; beside the outline, six 148 -> 322, twelve 280 -> 612.
+- the worst rim (the Quake Stomp's tell): along the outline under a cap 40-46 -> 114-130 (MORE than the
+  square cut's 58-62 now); over the band 160-200 -> 352-368; the dearest crowd 182 (37 bodies) -> 341
+  (40); the crowd ruled on (24) 166 -> 314.
+- the laying's time by the scratch count (STATED; the test holds only "no more than 2 ms over the square
+  one"): dearest crowd square 1.37 ms, faded 1.50; over the band 8.33 and 2.74.
+- the slivers laid twice (edge-fade-pixels.test.ts, ceilings unchanged; the figures a scratch print's,
+  STATED): computer / upright phone at most 22 / 42 pixels a lay, 4 / 7 at one meeting; before: 36 / 48
+  and 11 / 15. With the ends on the band's whole breadth it was 39 / 69 and was not kept.
+
+THE OLDER LAWS SAID ANEW (each in its file's head; no clause taken out):
+- edge-fade.test.ts law 6: at each end and line a fading part A STEP of the ring's corners, none twice on
+  a step, the steps side by side (was: one part an end). Law 9: the flat steps of a fade shared among its
+  runs. The closed ring's lap: across by the cosine of half a step; a run's ends by the lap's tangent of
+  half a step. The dark box and the pale one of an end: turned alike, side on side, AS LONG BUT FOR the
+  two lines' breadth by the tangent of half a step at an end (each meets the corner's way on its own
+  breadth). THIS BENDS the word of 5:44 AM ("one shared straight side") on a ring by that much along, as
+  the ruling of 3:58 PM bent it across on a straight piece: QUESTION 2.
+- edge-fade-pixels.test.ts: the quarter pixel across the line between the dark fade and the pale one is no
+  gap between two runs.
+- edge-fade-cost.test.ts, edge-fade-worst.test.ts: ceilings and tables, above.
+
+THE SHEETS (assets-src/marks/proof/, made HELD, true size, three steps of twelve each; a row: before, its
+map, after, its map):
+- Dusk Knight - marks 120 the single pixels where the lines of a cut ring are laid, before and after law
+  3, computer, HELD - 1632x1726.png
+- the same, upright phone, HELD - 1936x1871.png
+LOOKED AT at true size in crops of at most 1000 px: the computer's sheet, the three rows whole and its
+head as first made (one note changed after: read on the phone's head); the phone's sheet, its head and
+the row of step 11. NOT LOOKED AT: the phone's rows of steps 0 and 6 (about half of that sheet). Red on a
+map read by pixel: before 1,158 / 1,065 / 1,178 px of red (squares and pixels) a row on the computer, after
+none; blue 55 / 9 / 190. Two places of step 11 on the computer close up at eight times, before beside after.
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): at true size nothing in the after picture that is not in
+the before one: the two read as one picture. Close up: the fade under the bright cut is one flat dim
+patch (one thing reads as another; ruled, stays); before, a darker dot stood in it (the sliver laid
+twice), after none at that place. Not shown and UNKNOWN: a real GPU; the game itself; motion.
+
+QUESTIONS, each with my pick:
+- Q1. THE PRICE IN PARTS (about two to three times on a ring's faded cut). PICK: KEEP as built: the time
+  of the laying did not move by the count, and the stray pixels are gone. Two cheaper ways, neither built:
+  (a) one line for kit/REQUESTS.md: "the scene's shape `fade` takes the strength of its weak end too, so a
+  run that does not end in nothing is one part" (about half the parts of a fade back); (b) flat steps a
+  run in place of fading ones (bands in the fade: flicker or pop where a body moves).
+- Q2. The dark and the pale box of a ring's fade are as long but for the lines' breadth by the tangent of
+  half a step at an end (some hundredths of a device pixel). PICK: KEEP: it is what makes the sliver at a
+  corner no broader than its line.
+
+NOT DONE: law 3 on a lane's round ends and a card's round corners in a test (the code lays every sector so;
+no clause holds it: UNKNOWN); the same stills on a pale floor, with elites, on the closing lay; the phone
+sheet's two rows looked at; the price in pixels held by a test (the sheet's script counts it, no test);
+the laying's time on a real GPU and a phone; all older rows of this report.
+
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,446 at the writing.
+PICKS: 2 (the questions above), both in src/world/marks/edge-fade.ts and its tests; the order's line is the
+lead's mail of 4:09 PM MT Dec 7 (kit/03 l.114: this part is code).
+
 ## MARKS 119: THE SINGLE PIXELS WHERE THE LINES OF A CUT RING ARE LAID, COUNTED, RED, A SHEET BEFORE ANY CURE; DEV ALONE (Dec 7, 2026; written 4:05 PM MT, clock read)
 
 The row I named with MARKS 117 ("the same count where a body crosses an ARC, a sheet before any cure, red
