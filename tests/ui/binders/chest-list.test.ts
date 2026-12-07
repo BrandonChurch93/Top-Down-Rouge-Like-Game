@@ -9,13 +9,17 @@
 //      the file's sample on that line was; the tags stand under it as close as the file stands them under a
 //      name, and never on it. So no name is squeezed into one line and none keeps a bare line under it.
 //   2. THE FRAME IS AS HIGH AS ITS LINES ASK: where every line stands whole, the frame ends under the last line
-//      by what it keeps over the first; a window ends on the last line's foot (RULES.md l.126, rule 37: "never
-//      a bare band under the last whole row").
+//      by what it keeps over the first; a window ends on the foot of the last thing it shows (RULES.md l.126,
+//      rule 37: "never a bare band under the last whole row").
 //   3. THE FRAME STANDS CENTRED IN ITS ROOM on a file that holds no chest: between what stands over it and what
-//      is SHOWN under it, as much over as under, to the half of a unit; where its lines ask more than the room
-//      it takes the room from what stands over it, as far as it keeps from what stands under it. Where nothing
-//      stands over it (the sideways phone, the rail beside it) and it is no higher than composed, its middle
-//      is where the file's was.
+//      is SHOWN under it (the gold block without the war chest's pill begins at its plate), as much over as
+//      under, to the half of a unit, or it ends as low as the box under it lets it, nearer to that than to
+//      what stands over it. Where its lines ask more than the room it is a window that begins as near to what
+//      stands over it as it keeps its own lines. Where nothing stands over it (the sideways phone, the rail
+//      beside it) and it is no higher than composed, its middle is where the file's was.
+// Both as the file is carried, every place a rank, and as the app lays the file before the binder
+// (src/ui/chest-extras.ts `chestFile`) for a chest of which one place has no rank to give: the lines of the
+// places that rank, and the overflow's note under them, which goes with the frame.
 // No number of the game is typed: the items are the data's, the widths the composer's table.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -24,6 +28,7 @@ import { buildModules, createSim, firstRideStart } from '../../../src/sim/index'
 import type { ChestPlace, DataId, Modules, Sim } from '../../../src/sim/index';
 import { kids } from '../../../src/ui/bind';
 import { bind, chestOf, rewardRows } from '../../../src/ui/binders/chest';
+import { chestFile } from '../../../src/ui/chest-extras';
 import { relicTags } from '../../../src/ui/card-lines';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -95,28 +100,42 @@ function shownTop(el: LayoutElement): number {
 }
 const acrossOf = (a: LayoutElement, b: LayoutElement): boolean => box(a)[X]! < right(b) - NEAR && box(b)[X]! < right(a) - NEAR;
 /** What stands over the file's frame and under it, across it, at the file's top: the lowest foot over it, the highest shown top under it. */
-function roomOf(elements: LayoutElement[], frame: LayoutElement, holder: LayoutElement, was: number[]): { over: number | null; under: number | null } {
-  const rest = elements.filter((el) => el !== frame && el !== holder && shown(el) && el.pin === undefined && el.box !== undefined && acrossOf(el, { box: was } as LayoutElement));
+interface Room { over: number | null; under: number | null; box: number | null; note: LayoutElement | undefined }
+function roomOf(elements: LayoutElement[], frame: LayoutElement, holder: LayoutElement, was: number[]): Room {
+  const note = elements.find(isNote);
+  const rest = elements.filter((el) => el !== frame && el !== holder && el !== note && shown(el) && el.pin === undefined && el.box !== undefined && acrossOf(el, { box: was } as LayoutElement));
   const over = rest.filter((el) => bottom(el) <= was[Y]! + NEAR).map(bottom);
-  const under = rest.filter((el) => box(el)[Y]! >= was[Y]! + was[H]! - NEAR).map(shownTop);
-  return { over: over.length > 0 ? Math.max(...over) : null, under: under.length > 0 ? Math.min(...under) : null };
+  const under = rest.filter((el) => box(el)[Y]! >= was[Y]! + was[H]! - NEAR);
+  return { over: over.length > 0 ? Math.max(...over) : null, under: under.length > 0 ? Math.min(...under.map(shownTop)) : null, box: under.length > 0 ? Math.min(...under.map((el) => box(el)[Y]!)) : null, note };
 }
+/** The overflow's note at a file's top (the app lays it under the frame; in a window it stands among the lines). */
+const KEY_NOTE = 'run.chest.overflow';
+const isNote = (el: LayoutElement): boolean => shown(el) && (el.text_key === KEY_NOTE || kids(el).some((k) => k.text_key === KEY_NOTE));
 /** A file holds a chest where an element at its top is a picture and no part. */
 const holdsChest = (file: LayoutFile): boolean => file.elements.some((el) => el.pin === undefined && el.part === undefined && el.picture !== undefined);
 
-interface Bound { elements: LayoutElement[]; rows: LayoutElement[]; names: (LayoutElement | undefined)[] }
-function boundWith(file: LayoutFile, sim: Sim, item: DataId, rank: number, places: number): Bound {
+/** Every carried file of the chest, by its moment, family and Text size: what the app's laying takes its note from. */
+const ALL = carried(SCREEN);
+const borrowed = (shape: string) => (moment: string, scale: number): LayoutFile | null => ALL.find((c) => c.moment === moment && c.file.shape === shape && c.file.text_scale === scale)?.file ?? null;
+
+interface Bound { elements: LayoutElement[]; rows: LayoutElement[]; names: (LayoutElement | undefined)[]; file: LayoutFile }
+/** A file bound with a rank of one item on every row; `gold`: the last place has no rank to give, and the file is the app's laying of it. */
+function boundWith(carriedFile: LayoutFile, sim: Sim, item: DataId, rank: number, gold = false): Bound {
   const state = structuredClone(sim.state);
   const overlay = chestOf(state)!;
   const pattern = overlay.places.find((p) => p.kind === 'rank')!;
+  const ranks = Array.from({ length: rewardRows(carriedFile.elements).length }, (): ChestPlace => ({ ...pattern, item, rank }));
+  overlay.places = gold ? [...ranks.slice(FIRST), { kind: 'gold', item: null, rank: FIRST - FIRST, gold: settingNumber('chest_overflow_gold') }] : ranks;
+  overlay.count = overlay.places.length;
+  const file = gold ? chestFile(carriedFile, state, borrowed(carriedFile.shape))! : carriedFile;
   const elements = structuredClone(file.elements);
   const rows = rewardRows(elements);
   const names = rows.map(nameIn);
-  overlay.places = Array.from({ length: places }, (): ChestPlace => ({ ...pattern, item, rank }));
-  overlay.count = overlay.places.length;
   bind(elements, { screen: SCREEN, state, ui: freshRunUi(), file });
-  return { elements, rows, names };
+  return { elements, rows, names, file };
 }
+/** The ways a file is bound here: every place a rank; one place with no rank to give, where the file holds more lines than one. */
+const waysOf = (file: LayoutFile): boolean[] => (rewardRows(file.elements).length > FIRST ? [false, true] : [false]);
 
 describe('the list of a chest: its names, its frame, its place', () => {
   const sim = firstChest();
@@ -151,7 +170,7 @@ describe('the list of a chest: its names, its frame, its place', () => {
       // As close as the file stands tags under a name, and as far: its own rows say.
       const gaps = sample.map((row) => Math.min(...tagsIn(row).map((t) => box(t)[Y]!)) - bottom(nameIn(row)!)).filter(Number.isFinite);
       for (const pay of all) {
-        const { rows, names } = boundWith(c.file, sim, pay.item, pay.rank, sample.length);
+        const { rows, names } = boundWith(c.file, sim, pay.item, pay.rank);
         rows.forEach((row, i) => {
           const name = names[i];
           if (!shown(row) || name === undefined) return;
@@ -178,78 +197,85 @@ describe('the list of a chest: its names, its frame, its place', () => {
     expect(told.slice(0, SHOWN), `${told.length} faults`).toEqual([]);
   }, G2_READS_FILES_MS);
 
-  it('the frame is as high as its lines ask: under the last line what it keeps over the first, and a window ends on a line\'s foot', () => {
+  it('the frame is as high as its lines ask: under the last line what it keeps over the first, and a window ends on the foot of the last thing it shows', () => {
     const told: string[] = [];
     let whole = 0;
     let scrolls = 0;
-    for (const c of LISTS) {
-      const most = rewardRows(c.file.elements).length;
-      for (const pay of all) for (let places = FIRST; places <= most; places++) {
-        const { elements, rows } = boundWith(c.file, sim, pay.item, pay.rank, places);
-        const lines = rows.filter(shown);
-        const f = framed(elements, lines);
-        const at = `${c.name}, ${places} of ${pay.item}`;
-        if (f === null) { told.push(`${at}: no frame`); continue; }
-        const { holder, frame } = f;
-        const [first, last] = [Math.min(...lines.map((r) => box(r)[Y]!)), Math.max(...lines.map(bottom))];
-        if (holder === frame) {
-          whole += FIRST;
-          const [over, under] = [first, box(frame)[H]! - last];
-          if (Math.abs(over - under) > NEAR) told.push(`${at}: the frame keeps ${over} over its first line and ${under} under its last`);
-          continue;
-        }
-        const [over, under] = [box(holder)[Y]! - box(frame)[Y]!, bottom(frame) - bottom(holder)];
-        if (Math.abs(over - under) > NEAR) told.push(`${at}: the frame keeps ${over} over its window and ${under} under it`);
-        if (last > box(holder)[H]! + NEAR) { scrolls += FIRST; continue; }
+    for (const c of LISTS) for (const pay of all) for (const gold of waysOf(c.file)) {
+      const { elements, rows } = boundWith(c.file, sim, pay.item, pay.rank, gold);
+      const lines = rows.filter(shown);
+      const f = framed(elements, lines);
+      const at = `${c.name}${gold ? ', a place that pays gold' : ''}, ${pay.item}`;
+      if (f === null) { told.push(`${at}: no frame`); continue; }
+      const { holder, frame } = f;
+      if (holder === frame) {
         whole += FIRST;
-        if (last < box(holder)[H]! - NEAR) told.push(`${at}: a bare band of ${(box(holder)[H]! - last).toFixed(2)} under the last line, every line whole`);
+        const [over, under] = [Math.min(...lines.map((r) => box(r)[Y]!)), box(frame)[H]! - Math.max(...lines.map(bottom))];
+        if (Math.abs(over - under) > NEAR) told.push(`${at}: the frame keeps ${over} over its first line and ${under} under its last`);
+        continue;
       }
+      const [over, under] = [box(holder)[Y]! - box(frame)[Y]!, bottom(frame) - bottom(holder)];
+      if (Math.abs(over - under) > NEAR) told.push(`${at}: the frame keeps ${over} over its window and ${under} under it`);
+      const last = Math.max(...kids(holder).filter(shown).map(bottom));
+      if (last > box(holder)[H]! + NEAR) { scrolls += FIRST; continue; }
+      whole += FIRST;
+      if (last < box(holder)[H]! - NEAR) told.push(`${at}: a bare band of ${(box(holder)[H]! - last).toFixed(2)} under the last thing the window shows, all of it whole`);
     }
     console.info(`[chest-list] frames: ${whole} with every line whole, ${scrolls} that scroll; ${told.length} faults`);
     expect(whole).toBeGreaterThan(0);
+    expect(scrolls).toBeGreaterThan(0);
     expect(told.slice(0, SHOWN), `${told.length} faults`).toEqual([]);
   }, G2_READS_FILES_MS);
 
-  it('on a file that holds no chest the frame stands centred in its room, and takes the room where its lines ask more', () => {
+  it('on a file that holds no chest the frame stands centred in its room, and is a window from the room\'s top where its lines ask more', () => {
     const told: string[] = [];
     let between = 0;
+    let low = 0;
     let full = 0;
     let kept = 0;
-    for (const c of LISTS.filter((l) => !holdsChest(l.file))) {
-      const sample = rewardRows(c.file.elements);
-      const was = box(framed(c.file.elements, sample)!.frame);
-      for (const pay of all) for (let places = FIRST; places <= sample.length; places++) {
-        const { elements, rows } = boundWith(c.file, sim, pay.item, pay.rank, places);
-        const lines = rows.filter(shown);
-        const f = framed(elements, lines);
-        const at = `${c.name}, ${places} of ${pay.item}`;
-        if (f === null) { told.push(`${at}: no frame`); continue; }
-        const { holder, frame } = f;
-        const room = roomOf(elements, frame, holder, was);
-        const scrolls = holder !== frame && Math.max(...lines.map(bottom)) > box(holder)[H]! + NEAR;
-        if (room.over === null || room.under === null) {
-          // Nothing over it: where it is no higher than composed, its middle is the file's.
-          if (scrolls || box(frame)[H]! > was[H]! + NEAR) continue;
-          kept += FIRST;
-          const [mid, stood] = [box(frame)[Y]! + box(frame)[H]! / (FIRST + FIRST), was[Y]! + was[H]! / (FIRST + FIRST)];
-          if (Math.abs(mid - stood) > HALF + NEAR) told.push(`${at}: the frame's middle is at ${mid}, the file's at ${stood}`);
-          continue;
-        }
-        const [over, under] = [box(frame)[Y]! - room.over, room.under - bottom(frame)];
-        if (over < -NEAR || under < -NEAR) { told.push(`${at}: the frame lies on what stands ${over < 0 ? 'over' : 'under'} it`); continue; }
-        if (scrolls) {
-          full += FIRST;
-          // The room is taken: no further from what stands over it than from what stands under it.
-          if (over > under + HALF + NEAR) told.push(`${at}: a window that scrolls keeps ${over} over its frame and ${under} under it`);
-          continue;
-        }
-        between += FIRST;
-        if (Math.abs(over - under) > HALF + NEAR) told.push(`${at}: ${over} over the frame and ${under} under it`);
+    let noted = 0;
+    for (const c of LISTS.filter((l) => !holdsChest(l.file))) for (const pay of all) for (const gold of waysOf(c.file)) {
+      const { elements, rows, file } = boundWith(c.file, sim, pay.item, pay.rank, gold);
+      // The frame as the binder was given it: the carried file's, or the app's laying of it.
+      const was = box(framed(file.elements, rewardRows(file.elements))!.frame);
+      const lines = rows.filter(shown);
+      const f = framed(elements, lines);
+      const at = `${c.name}${gold ? ', a place that pays gold' : ''}, ${pay.item}`;
+      if (f === null) { told.push(`${at}: no frame`); continue; }
+      const { holder, frame } = f;
+      const room = roomOf(elements, frame, holder, box(framed(c.file.elements, rewardRows(c.file.elements))!.frame));
+      // The frame and the note under it are one thing in the room.
+      const foot = room.note === undefined ? bottom(frame) : Math.max(bottom(frame), bottom(room.note));
+      if (room.note !== undefined) {
+        noted += FIRST;
+        if (box(room.note)[Y]! < bottom(frame) - NEAR) told.push(`${at}: the note lies on the frame`);
       }
+      const scrolls = holder !== frame && Math.max(...kids(holder).filter(shown).map(bottom)) > box(holder)[H]! + NEAR;
+      if (room.over === null || room.under === null || room.box === null) {
+        // Nothing over it: where it is no higher than it was given, its middle is where it was given.
+        if (scrolls || room.note !== undefined || box(frame)[H]! > was[H]! + NEAR) continue;
+        kept += FIRST;
+        const [mid, stood] = [box(frame)[Y]! + box(frame)[H]! / (FIRST + FIRST), was[Y]! + was[H]! / (FIRST + FIRST)];
+        if (Math.abs(mid - stood) > HALF + NEAR) told.push(`${at}: the frame's middle is at ${mid}, the file's at ${stood}`);
+        continue;
+      }
+      const [over, under, inset] = [box(frame)[Y]! - room.over, room.under - foot, holder === frame ? Math.min(...lines.map((r) => box(r)[Y]!)) : box(holder)[Y]! - box(frame)[Y]!];
+      if (over < inset - NEAR || room.box - foot < inset - NEAR) { told.push(`${at}: the frame keeps ${inset} of its lines, ${over} of what stands over it and ${room.box - foot} of the box under it`); continue; }
+      if (scrolls) {
+        full += FIRST;
+        // The room is taken from its top: the window begins as near to what stands over it as it keeps its lines.
+        if (Math.abs(over - inset) > NEAR) told.push(`${at}: a window that scrolls begins ${over} under what stands over it; it keeps ${inset} of its lines`);
+        continue;
+      }
+      if (Math.abs(over - under) <= HALF + NEAR) { between += FIRST; continue; }
+      // Not centred: only where the box under it lets it end no lower.
+      if (over < under && Math.abs(room.box - foot - inset) <= NEAR) { low += FIRST; continue; }
+      told.push(`${at}: ${over} over the frame and ${under} under it, ${room.box - foot} over the box under it`);
     }
-    console.info(`[chest-list] rooms: ${between} frames between two things, ${full} that scroll, ${kept} with nothing over them; ${told.length} faults`);
+    console.info(`[chest-list] rooms: ${between} frames centred between two things, ${low} as low as the box under them lets, ${full} that scroll, ${kept} with nothing over them, ${noted} with the note; ${told.length} faults`);
     expect(between).toBeGreaterThan(0);
     expect(kept).toBeGreaterThan(0);
+    expect(noted).toBeGreaterThan(0);
     expect(told.slice(0, SHOWN), `${told.length} faults`).toEqual([]);
   }, G2_READS_FILES_MS);
 });
