@@ -255,6 +255,19 @@ function formOf(it: WorldItem, card: Card): Form {
 }
 
 /**
+ * HOW WIDE THE DARK EDGE LINE IS LAID, in L (tests/world/marks/line-join.test.ts; the lead, Dec 6, 2026,
+ * 6:34 PM MT): the dark edge and, under the pale line, on to the pale line's middle, where the wash and the
+ * core end too (paintDanger, `under`). The pale line is laid over it at full strength, so the mark looks as
+ * it did; but a ring's inner side is kept in steps (shapes.ts, `share`) and a cut lays a line's round side
+ * straight (hole.ts), and where the two lines only met, either left single pixels of bare floor between
+ * them. PICK (no line of the plan says how the two lines meet; GAME-PLAN-settings.md l.137 orders them
+ * "dark edge, pale edge"): to the middle, no new number. To undo: give `w.dark` here.
+ */
+export function darkWide(w: Widths): number {
+  return w.dark + w.pale / 2;
+}
+
+/**
  * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
  * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
  * `shade`: the falling block's shadow (shadeOf), laid on the wash and under the front and the edges.
@@ -282,7 +295,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
-  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, darkWide(w));
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
 }
 
@@ -295,7 +308,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
 export function paintSpent(card: Card, sink: WorldSink): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
-  stroke(layer(sink, n.edge, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, n.edge, 1), card, n.outsetL, darkWide(w));
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
 }
 
@@ -568,7 +581,7 @@ export function paintPatch(card: Extract<Card, { kind: 'round' }>, spent: number
     arcLine(layer(sink, n.edge, 1), card.x, card.y, at, from - cap, to + cap, line + w.surround * 2);
     arcLine(layer(sink, n.palette.bright, 1), card.x, card.y, at, from, to, line);
   }
-  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, darkWide(w));
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
 }
 
@@ -1157,7 +1170,7 @@ export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
 
 /** The widest bar of a danger mark's lines, in L: a box at full strength no wider is cut as a bar of a line (hole.ts, `straight`). */
 function barOf(w: Widths): number {
-  return Math.max(w.dark, w.pale, w.surround);
+  return Math.max(darkWide(w), w.pale, w.surround);
 }
 
 /** How far a straight piece of a cut is laid out over its neighbours, in L (numbers.ts, PICK 28): 0 on a sink that says no device pixel. */

@@ -233,7 +233,9 @@ describe('the pieces of a bent bolt are painted as one line, each its share, ask
       for (const [x, y] of rimOf(LINE, k, n.outsetL - w.dark / 2)) {
         // How deep the place lies in another piece's painted body.
         const deep = Math.max(...PIECES.map((_, j) => (j === k ? -Infinity : R + n.outsetL - onPiece(LINE, j, x, y).off)));
-        if (Math.abs(deep - w.dark / 2) < w.dark / 2 + SEAM) continue;
+        // The dark line is laid on under the pale line to the pale line's middle (line-join.test.ts): a
+        // place no deeper than that in another piece may lie in that piece's own outline, and is not asked.
+        if (Math.abs(deep - (w.dark + w.pale / 2) / 2) < (w.dark + w.pale / 2) / 2 + SEAM) continue;
         const laid = at.reduce((sum, on) => sum + (on(x, y) > 0 ? 1 : 0), 0);
         if (deep < 0) { expect(laid).toBe(1); outline++; } else { expect(laid).toBe(0); inside++; }
       }
