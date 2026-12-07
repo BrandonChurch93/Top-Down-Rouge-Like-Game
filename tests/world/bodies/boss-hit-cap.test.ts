@@ -8,6 +8,12 @@
 // WHERE: one place for every painted body, src/world/bodies/plan.ts (hitLookOf, HIT_CAPPED_FORM, paintedAs): the
 // lines the register is handed (index.ts, bodyLines) carry their form to the hit's look, so no painter of a boss,
 // of a lord or of a great body is edited, and a painter asked by itself (not as a line of a form) lays as before.
+//
+// A GIANT TAKES THE SAME CAP AS A BOSS (the lead's ruling of Dec 6, 2026, 9:13 PM MT, "as a working value of mine that
+// Brandon may change: A GIANT TAKES THE SAME CAP AS A BOSS (the capped forms: boss and giant); a regular, an elite and
+// a captain keep the whole white of the plan (HitFlash 0.05 s, GAME-PLAN-settings.md l.97)". WHY, his words: "the
+// giant of minute 5 is the first big fight a player meets, and the reason of 3:36 PM (his drawing gone in each white
+// frame under many hits) holds for him as for a boss").
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingWord } from '../../../src/data/index';
@@ -15,12 +21,14 @@ import { FLAG } from '../../../src/world/index';
 import { bodyLines } from '../../../src/world/bodies/index';
 import type { BodyLine } from '../../../src/world/bodies/index';
 import { BATTLEMENT } from '../../../src/world/bodies/battlement';
+import { BODIES as GREAT } from '../../../src/world/bodies/big/index';
 import { LORDS, LORD_FORM } from '../../../src/world/bodies/lord';
-import { FLASHING_OFF, FLASHING_REDUCED, HIT_CAPPED_FORM, hitLookOf, paintedAs, reducedHitTint } from '../../../src/world/bodies/plan';
+import { FLASHING_OFF, FLASHING_REDUCED, HIT_CAPPED_FORM, HIT_CAPPED_FORMS, hitCapped, hitLookOf, paintedAs, reducedHitTint } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { withWord } from './made';
 
-const WHITE = 0xffffff;
+/** The colour of a hit's pulse: the setting HitFlash_rgb of the data as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md), read by its name here and not from the painter. */
+const PULSE = parseInt(settingWord('HitFlash_rgb').slice(1), 16);
 /** Every frame a painter asks for is there: the test reads what is laid, not where. */
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 1 });
 /** The player's word of Flashing as the game starts with it (on), read by name. */
@@ -44,23 +52,29 @@ function hitOf(paint: WorldPainter, look: string, form: string, flashing: string
   return laid.filter((l) => l.frame.includes('/flash-'));
 }
 const of = (line: BodyLine, flashing: string | undefined): Laid[] => hitOf(line.painter(every), line.look, line.form, flashing);
-/** The layers that are the hit's: the shape in white (whole under on, capped under reduced). A line round an elite is in a colour of its own. */
-const ofHit = (laid: Laid[]): Laid[] => laid.filter((l) => l.tint === WHITE);
+/** The layers that are the hit's: the shape in the pulse's colour (whole under on, capped under reduced). A line round an elite is in a colour of its own. */
+const ofHit = (laid: Laid[]): Laid[] => laid.filter((l) => l.tint === PULSE);
 const name = (line: BodyLine): string => `${line.look} as ${line.form}`;
 
-describe('THE HIT ON A BOSS, A CAPPED PULSE WITH FLASHING ON (plan.ts, hitLookOf; the ruling of Dec 6, 2026, 3:36 PM MT)', () => {
-  const lines = bodyLines();
-  const bosses = lines.filter((l) => l.form === HIT_CAPPED_FORM), others = lines.filter((l) => l.form !== HIT_CAPPED_FORM);
+/** The scene's form of a giant (src/contracts/world.ts, WorldItem.form): a word of the contract's forms, not a number of the game. */
+const GIANT_FORM = 'giant';
 
-  it('the look by the word of Flashing and the form: a boss is capped under on, every other form whole white; reduced and off as before for all', () => {
+describe('THE HIT ON A BOSS AND ON A GIANT, A CAPPED PULSE WITH FLASHING ON (plan.ts, hitLookOf; the rulings of Dec 6, 2026, 3:36 PM and 9:13 PM MT)', () => {
+  const lines = bodyLines();
+  const capped = lines.filter((l) => hitCapped(l.form)), others = lines.filter((l) => !hitCapped(l.form));
+  const bosses = capped.filter((l) => l.form === HIT_CAPPED_FORM), giants = capped.filter((l) => l.form === GIANT_FORM);
+
+  it('the look by the word of Flashing and the form: a boss and a giant are capped under on, every other form whole white; reduced and off as before for all', () => {
     expect(HIT_CAPPED_FORM).toBe('boss');
+    expect([...HIT_CAPPED_FORMS]).toEqual([HIT_CAPPED_FORM, GIANT_FORM]);
     for (const on of [undefined, ON]) {
-      expect(hitLookOf(on, HIT_CAPPED_FORM)).toBe('tint');
-      for (const form of ['regular', 'elite', 'event', 'helper', 'giant', '']) expect(hitLookOf(on, form), form).toBe('white');
+      for (const form of HIT_CAPPED_FORMS) { expect(hitCapped(form), form).toBe(true); expect(hitLookOf(on, form), form).toBe('tint'); }
+      for (const form of ['regular', 'elite', 'namedElite', 'event', 'helper', '']) { expect(hitCapped(form), form).toBe(false); expect(hitLookOf(on, form), form).toBe('white'); }
+      expect(hitCapped(undefined)).toBe(false);
       // asked with no form, outside a line of the register: as before
       expect(hitLookOf(on)).toBe('white');
     }
-    for (const form of [HIT_CAPPED_FORM, 'regular', 'elite', undefined]) {
+    for (const form of [...HIT_CAPPED_FORMS, 'regular', 'elite', 'namedElite', undefined]) {
       expect(hitLookOf(FLASHING_REDUCED, form)).toBe('tint');
       expect(hitLookOf(FLASHING_OFF, form)).toBe('none');
     }
@@ -76,9 +90,20 @@ describe('THE HIT ON A BOSS, A CAPPED PULSE WITH FLASHING ON (plan.ts, hitLookOf
     expect(others.length).toBeGreaterThan(0);
   });
 
-  it('EVERY LINE OF THE FORM BOSS lays, with Flashing on, what it lays under reduced: the capped shape, never the whole white', () => {
+  it('the lines of the form giant are there, every one of the great bodies\' among the capped, and no line of another form is', () => {
+    const great = GREAT.filter((l) => l.form === GIANT_FORM);
+    expect(great.length).toBeGreaterThan(0);
+    for (const line of great) expect(giants.map((l) => l.look), line.look).toContain(line.look);
+    expect(capped.length).toBe(bosses.length + giants.length);
+    // the three that keep the whole white of the plan are all there: a regular, an elite, a captain (an elite by name)
+    const kept = new Set(others.map((l) => l.form));
+    for (const form of ['regular', 'elite', 'namedElite']) expect([...kept], form).toContain(form);
+    for (const form of HIT_CAPPED_FORMS) expect([...kept], form).not.toContain(form);
+  });
+
+  it('EVERY LINE OF THE FORM BOSS AND OF THE FORM GIANT lays, with Flashing on, what it lays under reduced: the capped shape, never the whole white', () => {
     const tint = reducedHitTint();
-    for (const line of bosses) {
+    for (const line of capped) {
       const reduced = of(line, FLASHING_REDUCED);
       // the test says something of this line: its painter lays a hit's shape for this item
       expect(ofHit(reduced).length, name(line)).toBeGreaterThan(0);
@@ -95,7 +120,7 @@ describe('THE HIT ON A BOSS, A CAPPED PULSE WITH FLASHING ON (plan.ts, hitLookOf
     }
   });
 
-  it('EVERY OTHER LINE (a regular, an elite, a giant, a captain) keeps the whole white of the plan with Flashing on, and its capped shape under reduced', () => {
+  it('EVERY OTHER LINE (a regular, an elite, a captain) keeps the whole white of the plan with Flashing on, and its capped shape under reduced', () => {
     const tint = reducedHitTint();
     for (const line of others) {
       const reduced = of(line, FLASHING_REDUCED);
@@ -105,7 +130,7 @@ describe('THE HIT ON A BOSS, A CAPPED PULSE WITH FLASHING ON (plan.ts, hitLookOf
         // the same layers in the same order, an elite's lines among them unchanged
         expect(laid.map((l) => `${l.frame} ${l.tint}`), name(line)).toEqual(reduced.map((l) => `${l.frame} ${l.tint}`));
         laid.forEach((l, n) => {
-          if (l.tint !== WHITE) { expect(l, name(line)).toEqual(reduced[n]); return; }
+          if (l.tint !== PULSE) { expect(l, name(line)).toEqual(reduced[n]); return; }
           // on lays the shape whole; reduced the same shape at the capped share of it
           expect(reduced[n]!.alpha, name(line)).toBeCloseTo(l.alpha * tint.alpha);
           expect(l.alpha, name(line)).toBeGreaterThan(reduced[n]!.alpha);
@@ -114,10 +139,12 @@ describe('THE HIT ON A BOSS, A CAPPED PULSE WITH FLASHING ON (plan.ts, hitLookOf
     }
   });
 
-  it('the form does not stay behind: a regular drawn right after a boss is whole white, also after a boss\'s painter that threw', () => {
-    const boss = bosses[0]!, regular = others.find((l) => l.form === 'regular')!;
+  it('the form does not stay behind: a regular drawn right after a boss or a giant is whole white, also after a boss\'s painter that threw', () => {
+    const boss = bosses[0]!, giant = giants[0]!, regular = others.find((l) => l.form === 'regular')!;
     const white = of(regular, ON);
     of(boss, ON);
+    expect(of(regular, ON)).toEqual(white);
+    of(giant, ON);
     expect(of(regular, ON)).toEqual(white);
     expect(hitLookOf(ON)).toBe('white');
     const thrower = paintedAs(HIT_CAPPED_FORM, ((): void => { expect(hitLookOf(ON)).toBe('tint'); throw new Error('a painter that throws'); }) as WorldPainter);
@@ -126,12 +153,15 @@ describe('THE HIT ON A BOSS, A CAPPED PULSE WITH FLASHING ON (plan.ts, hitLookOf
     expect(of(regular, ON)).toEqual(white);
   });
 
-  it('a line that is not of the form boss is handed on untouched, and a boss\'s painter keeps the words it carries for the scene', () => {
+  it('a line that is not of a capped form is handed on untouched, and a capped line\'s painter keeps the words it carries for the scene', () => {
     const plain: WorldPainter = () => { /* lays nothing */ };
     expect(paintedAs('regular', plain)).toBe(plain);
     const worded = Object.assign((() => { /* lays nothing */ }) as WorldPainter, { wholeOverFoes: true as const });
-    const as = paintedAs(HIT_CAPPED_FORM, worded);
-    expect(as).not.toBe(worded);
-    expect(as.wholeOverFoes).toBe(true);
+    for (const form of HIT_CAPPED_FORMS) {
+      const as = paintedAs(form, worded);
+      expect(as, form).not.toBe(worded);
+      expect(as.wholeOverFoes, form).toBe(true);
+    }
+    for (const form of ['elite', 'namedElite']) expect(paintedAs(form, plain), form).toBe(plain);
   });
 });

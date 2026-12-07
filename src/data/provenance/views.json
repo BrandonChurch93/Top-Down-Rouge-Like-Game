@@ -14734,6 +14734,42 @@
     "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",
     "line": 1040
   },
+  "landRuleNames": {
+    "file": "game-plan/GAME-PLAN-text.md",
+    "how": "the row of the plan's table of blanks whose cell gives a run of keys of the text in code marks, \"`<first key>` to `_<end of the last>`\", the ends being codes of lands in small letters; each key between the two is made of the first key's stem and a land's code, and is a string of the text",
+    "keys": {
+      "LA2": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 614
+      },
+      "LA3": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 615
+      },
+      "LA4": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 616
+      },
+      "LA5": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 617
+      },
+      "LA6": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 618
+      },
+      "LA7": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 619
+      },
+      "LA8": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 620
+      }
+    },
+    "line": 82,
+    "words": "`menu.codex.rule_la2` to `_la8`"
+  },
   "landRuleTargets": {
     "file": "game-plan/ENEMIES-behaviours.md",
     "headingLine": 521,
@@ -15200,6 +15236,20 @@
             "file": "game-plan/boss-cards/LA1-borderland-keep.md",
             "line": 151,
             "words": "a toppled standard never falls on the rider"
+          }
+        ]
+      },
+      "warchief.standard_lie_reach_strong_L": {
+        "file": "pipeline/picks.where.tsv",
+        "laid": {
+          "how": "a number laid by an order: the figures of the row's own value cell; no line of the plan gives it and the plan lends none"
+        },
+        "line": 7,
+        "plan": [
+          {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "line": 153,
+            "words": "The taller standard is a larger target"
           }
         ]
       }

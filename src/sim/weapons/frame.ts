@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { firstHit, fliersSolids, LAID_STATUSES, leftOf, SHOWN_STATUSES, solidsOf, wayForward } from '../contract/index';
+import { firstHit, fliersSolids, LAID_STATUSES, leftOf, passerOf, SHOWN_STATUSES, solidsOf, stopsGround, wayForward } from '../contract/index';
 import type {
   AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, Solid, SolidHit, State, Tick, Vec,
   WeaponBeat, WeaponShape,
@@ -1309,15 +1309,25 @@ const FLIER_ROLE = 'Flier';
  * that has landed (Enemy.role; ENEMIES-behaviours.md l.434): its owner clips it as a flier on the ground
  * too, by the body's kind and not its pose (src/sim/enemies/index.ts, solidsFor), MEASURED on the real loop
  * (tests/sim/weapons/steel_pulse_landed.test.ts: its owner carried a landed Flier over a barrier by the
- * whole push, where this stopped the capsule). Every other body is stopped by all of them. One thing the
- * owner knows and this does not: the escaping Plunderer at its gate (his clock is his owner's). To undo:
- * drop the role, or a word of the contract for either.
+ * whole push, where this stopped the capsule). Every other body is stopped by all of them. To undo: drop
+ * the role, or a word of the contract for it.
+ * THE ESCAPING PLUNDERER AT ITS GATE (BALANCE-feel.md l.307, "passable only by an escaping Plunderer once its
+ * chase timer ends"; his clock is his owner's): the contract's word Enemy.passesGates, which the body's owner
+ * alone writes, read through the contract's one reading passerOf. A body that says it is asked of the solids
+ * as the gates' one passer, stopsGround(solid, passerOf(body)), which is its owner's own question
+ * (src/sim/enemies/index.ts, solidsFor); every other ground body is stopped by all of them, as there. Until
+ * the owner writes the word no body says it and this reads as before. The contract's PICK goes with it
+ * (types.ts, Enemy.passesGates): the word is the owner's answer of its LAST step, so on the one tick his
+ * clock runs out the gate is reckoned shut here.
  */
 export function pushEnd(f: Pick<Fire, 'now' | 'state'>, e: Enemy): Vec | undefined {
   const asked = pushed(f, e);
   if (!asked) return undefined;
   const flies = e.pose === 'air' || e.role === FLIER_ROLE;
-  const share = Math.min(ringLeaves(f.state, e, asked), solidsLeave(flies ? fliersSolids(solidsOf(f.state)) : solidsOf(f.state), e, asked));
+  const passer = passerOf(e);
+  const all = solidsOf(f.state);
+  const ground = passer === undefined ? all : all.filter((s) => stopsGround(s, passer));
+  const share = Math.min(ringLeaves(f.state, e, asked), solidsLeave(flies ? fliersSolids(all) : ground, e, asked));
   return { x: e.pos.x + asked.x * share, y: e.pos.y + asked.y * share };
 }
 

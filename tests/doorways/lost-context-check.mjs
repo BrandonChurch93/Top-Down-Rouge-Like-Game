@@ -26,14 +26,27 @@
 // flat colour); after one fresh press the steps advance, and the run's record (`window.game.replay()`),
 // played again headless, meets every checkpoint and ends at the page's state.
 //
+// THE LAND COMES BACK (a third page, the played game paused by the player before the loss; the lead's ruling of
+// Dec 6, 2026, 9:00 PM MT on the sheets' bitmaps: "each sheet closed once it is on the card and at part, and the
+// forced-loss test must still pass with the pictures loaded again from their files"). "Not one flat colour"
+// holds with the floor alone or with the kit alone; it does not hold that the land's sheets came back. There
+// the proof holds when: after the return and before any press every sheet the card held at the pause is sent
+// to the card again at its own size (PICK, l.195 "the pictures load again" and src/app/game.ts `world.card`,
+// "each sheet of a land on the card before its first step": the step after the fresh press is a first step
+// too, so a sheet is not left to the picture that first draws it); nothing stepped and the ride's clock stood;
+// the picture the player sees is the picture of the same pause before the loss, byte for byte; and after one
+// fresh press the run rides on and no sheet's bitmap that was sent to the card is alive and not closed (a sheet
+// sent a second time is closed a second time), nor one more of the page's own making of a sheet's size.
+//
 // It reads the game through window.game (src/contracts/game.ts) and the canvas, nothing inner. Last line:
-// `lost-context: PASS` or `lost-context: FAIL`; exit code 0 only on PASS. With `stills` the two pictures are
-// kept under out/work/lost-context/.
+// `lost-context: PASS` or `lost-context: FAIL`; exit code 0 only on PASS. With `stills` the pictures are kept
+// under out/work/lost-context/.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { checkFile, differenceWords, openRules } from '../../tools/lib/replay-run.mjs';
+import { LEDGER, MENUS, TALLY_SCRIPT } from '../../src/app/doorways/picture-memory.mjs';
 import { liveScreens } from './live-screens.mjs';
 
 const stills = process.argv.includes('stills');
@@ -55,6 +68,39 @@ const RUN_STANDS_MS = 120000;
 // a player presses to ride on.
 const RIDE = liveScreens();
 const RESUME = 'run.pause.resume';
+// The row of the HUD a player presses to pause, and the folder of the common sheets under public/.
+const PAUSE = 'pause';
+const COMMON_SHEETS = 'assets/common/';
+// THE SHEETS (the third page below): the ledger's rows a sheets' loader loads, every land's group and the common
+// sheet (the kit's groups are not sheets), by their sizes; a size is named by its files.
+const KIT_GROUPS = ['base', 'over', 'asked', MENUS];
+const SHEET_ROWS = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, width, height]) => ({ group, file, size: `${width}x${height}` })).filter((r) => r.file.startsWith(COMMON_SHEETS) || !KIT_GROUPS.includes(r.group));
+const SHEET_SIZES = [...new Set(SHEET_ROWS.map((r) => r.size))];
+const SHEET_NAMES = Object.fromEntries(SHEET_SIZES.map((k) => [k, SHEET_ROWS.filter((r) => r.size === k).map((r) => r.file.split('/').pop()).join(' | ')]));
+// The count of the bitmaps (the third page): every ImageBitmap handed to the card, kept by a weak word that
+// holds nothing alive, told apart by who made it: the page's own call (the kit's pictures, src/ui/paint.ts
+// `keptIo`) or not (the canvas library's worker: the sheets of src/world/sheets/load.ts). Counted alive and not
+// closed after the browser's own collecting (COLLECTINGS rounds over the DevTools line). And every picture
+// sent to the card is counted by its size (`sends`), whoever made it: a sheet sent anew is one more of its size.
+const SENT_SCRIPT = `(() => {
+  const mine = new WeakSet();
+  if (typeof createImageBitmap === 'function') { const real = window.createImageBitmap; window.createImageBitmap = function (...a) { return real.apply(this, a).then((bitmap) => { try { mine.add(bitmap); } catch (e) { /* the count never breaks the page */ } return bitmap; }); }; }
+  const seen = new WeakSet(); const refs = [];
+  const sends = {};
+  window.__sent = { sends, count: () => { const by = {}; for (const r of refs) { const b = r.ref.deref(); if (b === undefined) continue; let w = 0; try { w = b.width; } catch (e) { w = 0; } if (w === 0) continue; const k = r.kind + ' ' + r.key; by[k] = (by[k] ?? 0) + 1; } return { by, ever: refs.length }; } };
+  const hook = (proto) => { if (!proto) return; for (const word of ['texImage2D', 'texSubImage2D']) { const real = proto[word]; if (!real) continue; proto[word] = function (...a) { try { for (const x of a) { if (x !== null && typeof x === 'object' && x.width > 0 && x.height > 0) { const k = x.width + 'x' + x.height; sends[k] = (sends[k] ?? 0) + 1; } if (typeof ImageBitmap !== 'undefined' && x instanceof ImageBitmap && !seen.has(x)) { seen.add(x); refs.push({ ref: new WeakRef(x), key: x.width + 'x' + x.height, kind: mine.has(x) ? 'page' : 'worker' }); } } } catch (e) { /* the count never breaks the page */ } return real.apply(this, a); }; } };
+  hook(typeof WebGL2RenderingContext !== 'undefined' ? WebGL2RenderingContext.prototype : null);
+  hook(typeof WebGLRenderingContext !== 'undefined' ? WebGLRenderingContext.prototype : null);
+})();`;
+// The check's own (no number of the game): the bytes of a pixel, the rounds of the browser's collecting, and how
+// often and how many pictures apart the player's picture is looked at until it stands still.
+const PIXEL_BYTES = 4;
+const COLLECTINGS = 3;
+// How long the third page waits for the land's sheets to be on the card again after the return: they may be
+// loaded again from their files and decoded, which is no work of one picture (a number of the check's own).
+const LAND_AGAIN_MS = 60000;
+const SETTLE_TRIES = 20;
+const SETTLE_FRAMES = 10;
 
 /** A page in a run, stepped `before` steps of the rules. */
 async function ride(before) {
@@ -275,6 +321,139 @@ try {
   const seen = await colours(page, `data:image/png;base64,${shot.toString('base64')}`);
   say(seen > 1, `played: the picture the player sees after the press is not one flat colour (${seen} colours)`);
   await context.close();
+
+  // THE LAND COMES BACK (the lead's ruling of Dec 6, 2026, 9:00 PM MT on the bitmaps beside the card: "each
+  // sheet closed once it is on the card and at part, and the forced-loss test must still pass with the pictures
+  // loaded again from their files"; the sheets builder's ask of 9:52 PM MT: "not one flat colour passes with the
+  // floor alone or with the kit alone, so it does not hold that the land's sheets came back"). A third page, the
+  // played game again, PAUSED BY THE PLAYER BEFORE THE LOSS, so that the same pause stands before the loss and
+  // after the return and its two pictures can be held against each other. The proof holds when: after the
+  // return and before any press every sheet the card held at the pause is on the card again, sent anew at its
+  // own size (a picture standing in for a closed one is not its size); the picture the player sees is the
+  // picture of the pause before the loss, byte for byte; and after the fresh press no sheet's bitmap that was
+  // sent to the card is alive and not closed (a sheet sent a second time is closed a second time).
+  // The sheets are told by the ledger's rows (every land's group and the common sheet: SHEETS above); the card's
+  // textures by the ledger's own count (TALLY_SCRIPT); the bitmaps by SENT_SCRIPT, after the browser's own
+  // collecting. The waits are pictures of the browser under the check's own patience, no time of the game.
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    await context.addInitScript(TALLY_SCRIPT);
+    await context.addInitScript(SENT_SCRIPT);
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    await page.goto(site.url);
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('HeapProfiler.enable').catch(() => undefined);
+    const frames = (n) => page.evaluate((count) => new Promise((done) => {
+      let left = count;
+      const next = () => { left -= 1; if (left <= 0) done(); else requestAnimationFrame(next); };
+      requestAnimationFrame(next);
+    }), n);
+    const told = () => page.evaluate(() => { const g = window.game; const r = g.replay(); return { hash: g.stateHash(), screen: g.screen().id, steps: r ? r.steps : null, inputs: r ? r.inputs.length : null, last: r && r.inputs.length ? r.inputs[r.inputs.length - 1].type : null, tick: g.state()?.clock.tick ?? null }; });
+    // The sheets on the card: of each size a sheet of the ledger has, how many textures the card holds; the count of all it has made; and the pictures sent to it so far, by size.
+    const card = () => page.evaluate((sizes) => { const m = window.__pictureMemory; return { made: m.made, held: Object.fromEntries(sizes.map((k) => [k, m.held[k] ?? 0]).filter(([, n]) => n > 0)), sends: { ...window.__sent.sends } }; }, SHEET_SIZES);
+    // The picture the player sees, taken until two in a row are the same picture (a screen that rises has risen).
+    const settled = async () => {
+      let last = await page.screenshot({ type: 'png' });
+      for (let i = 0; i < SETTLE_TRIES; i += 1) {
+        await frames(SETTLE_FRAMES);
+        const next = await page.screenshot({ type: 'png' });
+        if (sha(next) === sha(last)) return { picture: next, tries: i + 1, still: true };
+        last = next;
+      }
+      return { picture: last, tries: SETTLE_TRIES, still: false };
+    };
+    // The bitmaps sent to the card that are alive and not closed, after the browser's own collecting: the sheets'
+    // (not of the page's own making), by size and bytes; and those of the page's own making that have a sheet's size.
+    const bitmaps = async () => {
+      for (let i = 0; i < COLLECTINGS; i += 1) await cdp.send('HeapProfiler.collectGarbage').catch(() => undefined);
+      const open = await page.evaluate(() => window.__sent.count());
+      const of = (kind) => Object.entries(open.by).filter(([k]) => k.startsWith(kind + ' ')).map(([k, n]) => { const key = k.split(' ')[1]; const [w, h] = key.split('x').map(Number); return { key, n, bytes: w * h * PIXEL_BYTES * n }; }).sort((x, y) => y.bytes - x.bytes);
+      const sum = (list) => list.reduce((t, e) => ({ n: t.n + e.n, bytes: t.bytes + e.bytes }), { n: 0, bytes: 0 });
+      const sheets = of('worker');
+      const pages = of('page').filter((e) => SHEET_SIZES.includes(e.key));
+      return { ever: open.ever, sheets, sheetsSum: sum(sheets), pages, pagesSum: sum(pages) };
+    };
+    const begun = await page.evaluate(async (patienceMs) => {
+      try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
+      const g = window.game;
+      g.openScreen('title', 'first_ride');
+      g.pressControl('menu.title.ride');
+      let late = false;
+      const limit = setTimeout(() => { late = true; }, patienceMs);
+      while ((g.state() === null || !(g.state().clock.tick > 0)) && !late) await new Promise((done) => requestAnimationFrame(done));
+      clearTimeout(limit);
+      return { run: g.state() !== null && g.state().clock.tick > 0 };
+    }, RUN_STANDS_MS);
+    if (!begun.fault && begun.run) await frames(STEPS);
+    const paused = begun.fault || !begun.run ? { taken: false } : await page.evaluate((id) => { try { return { taken: window.game.pressControl(id) }; } catch (e) { return { taken: false, fault: String(e.message ?? e) }; } }, PAUSE);
+    const before = await settled();
+    const heldBefore = await told();
+    const cardBefore = await card();
+    const sheetsBefore = Object.values(cardBefore.held).reduce((n, k) => n + k, 0);
+    const openBefore = await bitmaps();
+    say(!begun.fault && begun.run === true && paused.taken === true && !RIDE.includes(heldBefore.screen) && before.still && sheetsBefore > 0, `paused: a run rides by the clock and the player pauses it (${PAUSE}, ${paused.taken ? 'taken' : 'not taken'}${paused.fault ? ', ' + paused.fault : ''}): the screen is ${heldBefore.screen} at step ${heldBefore.steps}, its picture stands still (${before.tries} looks), and the card holds ${sheetsBefore} textures of the sizes of the ledger's sheets (${JSON.stringify(cardBefore.held)})${begun.fault ? ': ' + begun.fault : ''}`);
+    if (stills) { mkdirSync(at('out', 'work', 'lost-context'), { recursive: true }); writeFileSync(at('out', 'work', 'lost-context', 'paused-before-the-loss.png'), before.picture); }
+    const gone = await page.evaluate(async () => {
+      const canvas = document.getElementById('stage');
+      const gl = canvas.getContext('webgl2');
+      const ext = gl?.getExtension('WEBGL_lose_context');
+      if (!ext) return { fault: 'The browser gives no WEBGL_lose_context.' };
+      window.__lostProof = { ext, answered: null };
+      const told = new Promise((done) => canvas.addEventListener('webglcontextlost', (e) => setTimeout(() => { window.__lostProof.answered = e.defaultPrevented; done(); }, 0), { once: true }));
+      ext.loseContext();
+      await told;
+      return { lost: gl.isContextLost(), answered: window.__lostProof.answered };
+    });
+    // The page's own listeners have run: what the rules hold at the loss (the page keeps the ride as for a page out of sight, one input of the rules).
+    const heldGone = await told();
+    await frames(STEPS);
+    const cardGone = await card();
+    const back = await page.evaluate(async (patienceMs) => {
+      const canvas = document.getElementById('stage');
+      const told = new Promise((done) => { canvas.addEventListener('webglcontextrestored', () => done(true), { once: true }); setTimeout(() => done(false), patienceMs); });
+      try { window.__lostProof.ext.restoreContext(); } catch (e) { return { fault: String(e.message ?? e) }; }
+      return { restored: await told, lost: canvas.getContext('webgl2')?.isContextLost() ?? null };
+    }, PATIENCE_MS);
+    say(!gone.fault && gone.lost === true && gone.answered === true && !back.fault && back.restored === true && back.lost === false, `paused: the context is lost under the pause, the page answers it, and the context comes back (${JSON.stringify({ gone, back })})`);
+    // THE CARD HOLDS THE LAND AGAIN: waited for by the browser's pictures (the sheets may be loaded again from
+    // their files, which is no work of one picture), under the check's own patience; then held.
+    const again = await page.evaluate(async ({ was, patienceMs }) => {
+      const sends = window.__sent.sends;
+      // Sent anew: the pictures of a size sent to the card since the context went (the lost card's textures are never given back by a call, so the card's own count of a size cannot tell an old one from a new one).
+      const anew = () => Object.fromEntries(Object.keys(was.held).map((k) => [k, (sends[k] ?? 0) - (was.sends[k] ?? 0)]));
+      const whole = () => { const now = anew(); return Object.entries(was.held).every(([k, n]) => now[k] >= n); };
+      let late = false; let waited = 0;
+      const limit = setTimeout(() => { late = true; }, patienceMs);
+      while (!whole() && !late) { await new Promise((done) => requestAnimationFrame(done)); waited += 1; }
+      clearTimeout(limit);
+      return { whole: whole(), waited, anew: anew(), made: window.__pictureMemory.made };
+    }, { was: { held: cardBefore.held, sends: cardGone.sends }, patienceMs: LAND_AGAIN_MS });
+    const lacking = Object.entries(cardBefore.held).filter(([k, n]) => again.anew[k] < n).map(([k, n]) => `${SHEET_NAMES[k]} (${k}): ${again.anew[k]} of ${n}`);
+    say(again.whole === true, `paused: THE CARD HOLDS THE LAND AGAIN after the return, before any press: of the ${sheetsBefore} textures of the sheets' sizes the card held at the pause, ${sheetsBefore - lacking.length} are sent anew at their own size (${again.waited} pictures of the browser waited under the check's own patience of ${LAND_AGAIN_MS} ms, ${again.made - cardGone.made} textures made since the loss)${lacking.length ? '; NOT SENT AGAIN: ' + lacking.join('; ') : ''}`);
+    const after = await settled();
+    const heldAfter = await told();
+    if (stills) writeFileSync(at('out', 'work', 'lost-context', 'paused-after-the-return.png'), after.picture);
+    say(faults.length === 0 && heldAfter.steps === heldGone.steps && heldAfter.inputs === heldGone.inputs && heldAfter.hash === heldGone.hash && heldAfter.screen === heldBefore.screen && heldAfter.tick === heldBefore.tick, `paused: nothing stepped and the ride's clock stood: since the loss the steps stand at ${heldGone.steps} (${heldAfter.steps}), the inputs at ${heldGone.inputs} (${heldAfter.inputs}, the last \`${heldGone.last}\`), the hash at ${heldGone.hash} (${heldAfter.hash}); the screen is ${heldAfter.screen} as at the pause, and the ride's clock stands where the player paused it (tick ${heldBefore.tick}, ${heldAfter.tick}; the rules' steps at the pause ${heldBefore.steps})${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
+    const apart = sha(after.picture) === sha(before.picture) ? 0 : await page.evaluate(async ([a, b]) => {
+      const read = async (url) => { const img = new Image(); img.src = url; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
+      const [p, q] = [await read(a), await read(b)];
+      if (p.length !== q.length) return -1;
+      let n = 0;
+      for (let i = 0; i < p.length; i += 4) if (p[i] !== q[i] || p[i + 1] !== q[i + 1] || p[i + 2] !== q[i + 2] || p[i + 3] !== q[i + 3]) n += 1;
+      return n;
+    }, [before.picture, after.picture].map((b) => `data:image/png;base64,${b.toString('base64')}`));
+    say(after.still && apart === 0, `paused: the pictures load again: what the player sees after the return, before any press, is the picture of the same pause before the loss, byte for byte (sha256 ${sha(before.picture).slice(0, 12)} and ${sha(after.picture).slice(0, 12)}; ${apart} pixels apart; the picture stood still after ${after.tries} looks)`);
+    // One fresh press, the run rides on, and the sheets sent a second time are closed a second time.
+    const fresh = await page.evaluate((resume) => { try { return { taken: window.game.pressControl(resume) }; } catch (e) { return { taken: false, fault: String(e.message ?? e) }; } }, RESUME);
+    await frames(STEPS);
+    const rides = await told();
+    const openAfter = await bitmaps();
+    const named = (list) => list.map((e) => `${SHEET_NAMES[e.key] ?? e.key} x${e.n} ${e.bytes} B`).join(', ');
+    say(fresh.taken === true && rides.steps !== null && rides.steps > heldGone.steps + 1 && rides.tick > heldBefore.tick && openAfter.sheetsSum.n === 0 && openAfter.pagesSum.n <= openBefore.pagesSum.n, `paused: after one fresh press (${RESUME}, ${fresh.taken ? 'taken' : 'not taken'}) the run rides on (tick ${heldBefore.tick} to ${rides.tick}) and no sheet's bitmap that was sent to the card is alive and not closed: ${openAfter.sheetsSum.n} are, ${openAfter.sheetsSum.bytes} B (at the pause before the loss ${openBefore.sheetsSum.n}, ${openBefore.sheetsSum.bytes} B; ${openAfter.ever} bitmaps ever sent); and of the page's own making, of a sheet's size, no more are than at the pause (${openAfter.pagesSum.n}, ${openAfter.pagesSum.bytes} B; at the pause ${openBefore.pagesSum.n}, ${openBefore.pagesSum.bytes} B)${openAfter.sheetsSum.n ? ': ' + named(openAfter.sheets) : ''}`);
+    await context.close();
+  }
 } finally {
   await browser.close();
   await site.close();

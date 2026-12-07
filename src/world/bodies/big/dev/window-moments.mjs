@@ -85,6 +85,9 @@ const BODIES = {
   draugr: { part: 'body-la5-giant-frost-draugr', elite: false, said: 'Giant Frost Draugr' },
   stalker: { part: 'body-la5-giant-snow-stalker', elite: false, said: 'Giant Snow Stalker' },
   glacialRam: { part: 'body-la5-giant-glacial-ram', elite: false, said: 'Giant Glacial Ram' },
+  redcap: { part: 'body-la7-giant-redcap-cutthroat', elite: false, said: 'Giant Redcap Cutthroat' },
+  gloamHound: { part: 'body-la7-giant-gloam-hound', elite: false, said: 'Giant Gloam Hound' },
+  blackthorn: { part: 'body-la7-giant-blackthorn-knight', elite: false, said: 'Giant Blackthorn Knight' },
   warchief: { part: 'body-la1-skull-banner-warchief', elite: false, said: 'Skull-Banner Warchief' },
 };
 for (const b of Object.values(BODIES)) { b.look = KEYS[b.part].look; b.top = TOPS[b.part]; b.L = JSON.parse(readFileSync(at(`assets-src/${b.part}/part.json`), 'utf8')).size.L; }
@@ -122,8 +125,9 @@ const MOMENTS = [
   { words: 'Hound hit', body: 'hound', hit: true },
   { words: 'Rammer hit', body: 'rammer', hit: true },
   { words: 'Houndmaster hit', body: 'houndmaster', hit: true },
-  // the giants of lands 4 and 5, each in its own level of its land (--level): a tell of any attack of its fight, and its hit
-  ...[['Jackal', 'jackal'], ['Skitterer', 'skitterer'], ['Golem', 'golem'], ['Draugr', 'draugr'], ['Stalker', 'stalker'], ['Glacial Ram', 'glacialRam']].flatMap(([word, body]) => [
+  // the giants of lands 4, 5 and 7, each in its own level of its land (--level): a tell of any attack of its fight, and its hit
+  ...[['Jackal', 'jackal'], ['Skitterer', 'skitterer'], ['Golem', 'golem'], ['Draugr', 'draugr'], ['Stalker', 'stalker'], ['Glacial Ram', 'glacialRam'],
+    ['Redcap', 'redcap'], ['Gloam Hound', 'gloamHound'], ['Blackthorn Knight', 'blackthorn']].flatMap(([word, body]) => [
     { words: `${word} giant tell`, body, attack: null, loop: (n) => true, loopWords: 'any loop' },
     { words: `${word} giant hit`, body, hit: true },
     // a hit that lands while the fight rests or walks up: there alone the flinch's own keys show (big.ts, poseAt)

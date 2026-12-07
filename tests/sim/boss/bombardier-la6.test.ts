@@ -216,7 +216,8 @@ describe('Crossfire (LA6-ashen-citadel.md l.79 to l.85), the Twin Forge-Wardens\
       rideTo(f, at(cannon(f).pos, way(cannon(f).pos, middle(f)), mid));
       const before = far(cannon(f).pos, f.state.rider.pos);
       expect(before).toBeCloseTo(mid);
-      until(f, () => own(f).phase !== 'rest', 'that rest\'s end');
+      // The ruling O1807 (bombardier.ts, `walksIn`): past this rest's own time he may walk in before a Powder Ring, so the length he keeps is read at the last tick of the rest's own time.
+      until(f, () => own(f).phase !== 'rest' || now(f) + ONE >= own(f).until, 'that rest\'s end');
       return far(cannon(f).pos, f.state.rider.pos);
     };
     const f = open(wardens());
@@ -273,8 +274,9 @@ describe('Crossfire (LA6-ashen-citadel.md l.79 to l.85), the Twin Forge-Wardens\
     const stood = new Set<string>();
     const going = turns(f);
     while (going() && own(f).loop === [].length) {
-      // From his first attack on the knight stands in the ring's middle, away from him: he would walk.
-      if (own(f).attack === 'roll') rideTo(f, middle(f));
+      // From his first attack on the knight stands by the ring's middle, away from him: he would walk.
+      // The ruling O1807 (bombardier.ts, `walksIn`): the Cannon Warden walks in before the Slam and that rest is the longer by his walk, so the knight stands off the middle to the side, a touch and a half: the Hammer Warden is still on his way at the Slam, and the Cannon Warden still walks in.
+      if (own(f).attack === 'roll') rideTo(f, at(middle(f), HALF * Math.PI, (ONE + HALF) * touch(f)));
       const h = hammerOf(f.state, f.fight);
       const word = own(f).phase === 'opening' ? 'opening' : `${own(f).attack} ${own(f).phase}`;
       const was = h ? { ...h.pos } : null;

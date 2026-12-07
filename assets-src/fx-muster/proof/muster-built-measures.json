@@ -1,0 +1,755 @@
+{
+ "made": "assets-src/fx-muster/muster_built.py; no take",
+ "main": "d76bc4f5fa369c3bba11f42389b0def180772ee1",
+ "palette": "default",
+ "mark_paint_outset_L": 0.47,
+ "rows": [
+  {
+   "set": "the palest paving",
+   "floor": "level 1.5",
+   "dir": "out/work/mu_g",
+   "share": 0.06,
+   "window": "wide",
+   "still": [
+    1920,
+    1080
+   ],
+   "tick": 300,
+   "seed": 20261202,
+   "level": "1.5",
+   "pxPerL": 106.66666666666667,
+   "differPx": {
+    "none/mark": 887041,
+    "none/Bg": 887041,
+    "none/game": 887041,
+    "mark/Bg": 13035,
+    "mark/game": 13053,
+    "Bg/game": 13033
+   },
+   "looks": {
+    "Bg": {
+     "sides": [
+      {
+       "side": 1,
+       "noRow": "the row has no depth on this side at this share (the rules cut it at the ring)"
+      },
+      {
+       "side": -1,
+       "paintPx": 13035,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.0,
+       "gapEndSquareWithinPx": 0.9,
+       "frontPastTheCapsulesPx": 50.1,
+       "backPastTheCapsulesPx": -0.0,
+       "depthPx": 126.1,
+       "capsulesDepthPx": 76.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 35.7,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 3,
+       "zones": {
+        "front": {
+         "strength": 0.394,
+         "stepOf255": 51.0
+        },
+        "middle": {
+         "strength": 0.25,
+         "stepOf255": 34.3
+        },
+        "back": {
+         "strength": 0.063,
+         "stepOf255": 11.7
+        }
+       }
+      }
+     ],
+     "readThrough": {
+      "passed": true,
+      "pairs": 2378,
+      "read": 2378,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     }
+    },
+    "game": {
+     "sides": [
+      {
+       "side": 1,
+       "noRow": "the row has no depth on this side at this share (the rules cut it at the ring)"
+      },
+      {
+       "side": -1,
+       "paintPx": 13053,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.0,
+       "gapEndSquareWithinPx": 0.9,
+       "frontPastTheCapsulesPx": 50.1,
+       "backPastTheCapsulesPx": -0.0,
+       "depthPx": 126.1,
+       "capsulesDepthPx": 76.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 35.7,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 3,
+       "zones": {
+        "front": {
+         "strength": 0.408,
+         "stepOf255": 51.0
+        },
+        "middle": {
+         "strength": 0.26,
+         "stepOf255": 35.0
+        },
+        "back": {
+         "strength": 0.079,
+         "stepOf255": 12.3
+        }
+       }
+      }
+     ],
+     "readThrough": {
+      "passed": true,
+      "pairs": 2378,
+      "read": 2378,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     }
+    }
+   },
+   "builtLessTheTrial": [
+    {
+     "side": 1,
+     "noRow": true
+    },
+    {
+     "side": -1,
+     "paintPx": 18,
+     "gapEndFromTheAislesEdgePx": 0.0,
+     "gapEndSquareWithinPx": 0.0,
+     "frontPastTheCapsulesPx": 0.0,
+     "backPastTheCapsulesPx": 0.0,
+     "farEndPastTheSecondMiddlePx": 0.0,
+     "strength_front": 0.014,
+     "strength_middle": 0.01,
+     "strength_back": 0.016
+    }
+   ],
+   "sha256": {
+    "none": "2e1c66faed2af2b7dd164fab89cdbf75532fb2d2f4b73ab9840e8e205162670e",
+    "mark": "47f5cdd9fb6b8c6b33147753ece365131ffe7142092f520df0c4c223c310d46c",
+    "Bg": "40e837619f5ea287eca305010e88d6a127daa10671347a91d94553094aa25e6a",
+    "game": "9cdef9b34e04bab691032350d0408da2ae92703280db2d359b0663e673edeb0c"
+   }
+  },
+  {
+   "set": "the palest paving",
+   "floor": "level 1.5",
+   "dir": "out/work/mu_g",
+   "share": 0.3,
+   "window": "wide",
+   "still": [
+    1920,
+    1080
+   ],
+   "tick": 300,
+   "seed": 20261202,
+   "level": "1.5",
+   "pxPerL": 106.66666666666667,
+   "differPx": {
+    "none/mark": 597675,
+    "none/Bg": 597746,
+    "none/game": 597744,
+    "mark/Bg": 134774,
+    "mark/game": 134843,
+    "Bg/game": 132689
+   },
+   "looks": {
+    "Bg": {
+     "sides": [
+      {
+       "side": 1,
+       "paintPx": 55742,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.0,
+       "gapEndSquareWithinPx": 0.9,
+       "frontPastTheCapsulesPx": 50.1,
+       "backPastTheCapsulesPx": -0.0,
+       "depthPx": 178.1,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 48.2,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 3,
+       "zones": {
+        "front": {
+         "strength": 0.471,
+         "stepOf255": 53.0
+        },
+        "middle": {
+         "strength": 0.32,
+         "stepOf255": 36.7
+        },
+        "back": {
+         "strength": 0.116,
+         "stepOf255": 12.3
+        }
+       }
+      },
+      {
+       "side": -1,
+       "paintPx": 79032,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.0,
+       "gapEndSquareWithinPx": 0.9,
+       "frontPastTheCapsulesPx": 50.1,
+       "backPastTheCapsulesPx": 0.0,
+       "depthPx": 178.1,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 48.2,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 4,
+       "zones": {
+        "front": {
+         "strength": 0.47,
+         "stepOf255": 51.7
+        },
+        "middle": {
+         "strength": 0.317,
+         "stepOf255": 37.0
+        },
+        "back": {
+         "strength": 0.093,
+         "stepOf255": 11.7
+        }
+       }
+      }
+     ],
+     "readThrough": {
+      "passed": true,
+      "pairs": 10534,
+      "read": 10534,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     }
+    },
+    "game": {
+     "sides": [
+      {
+       "side": 1,
+       "paintPx": 55788,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.0,
+       "gapEndSquareWithinPx": 0.9,
+       "frontPastTheCapsulesPx": 50.1,
+       "backPastTheCapsulesPx": -0.0,
+       "depthPx": 178.1,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 48.2,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 6,
+       "zones": {
+        "front": {
+         "strength": 0.479,
+         "stepOf255": 53.0
+        },
+        "middle": {
+         "strength": 0.338,
+         "stepOf255": 37.7
+        },
+        "back": {
+         "strength": 0.108,
+         "stepOf255": 12.7
+        }
+       }
+      },
+      {
+       "side": -1,
+       "paintPx": 79055,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.0,
+       "gapEndSquareWithinPx": 0.9,
+       "frontPastTheCapsulesPx": 50.1,
+       "backPastTheCapsulesPx": 0.0,
+       "depthPx": 178.1,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 48.2,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 5,
+       "zones": {
+        "front": {
+         "strength": 0.478,
+         "stepOf255": 51.7
+        },
+        "middle": {
+         "strength": 0.324,
+         "stepOf255": 38.0
+        },
+        "back": {
+         "strength": 0.106,
+         "stepOf255": 12.3
+        }
+       }
+      }
+     ],
+     "readThrough": {
+      "passed": true,
+      "pairs": 10534,
+      "read": 10534,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     }
+    }
+   },
+   "builtLessTheTrial": [
+    {
+     "side": 1,
+     "paintPx": 46,
+     "gapEndFromTheAislesEdgePx": 0.0,
+     "gapEndSquareWithinPx": 0.0,
+     "frontPastTheCapsulesPx": 0.0,
+     "backPastTheCapsulesPx": 0.0,
+     "farEndPastTheSecondMiddlePx": 0.0,
+     "strength_front": 0.008,
+     "strength_middle": 0.018,
+     "strength_back": -0.008
+    },
+    {
+     "side": -1,
+     "paintPx": 23,
+     "gapEndFromTheAislesEdgePx": 0.0,
+     "gapEndSquareWithinPx": 0.0,
+     "frontPastTheCapsulesPx": 0.0,
+     "backPastTheCapsulesPx": 0.0,
+     "farEndPastTheSecondMiddlePx": 0.0,
+     "strength_front": 0.008,
+     "strength_middle": 0.007,
+     "strength_back": 0.013
+    }
+   ],
+   "sha256": {
+    "none": "2e1c66faed2af2b7dd164fab89cdbf75532fb2d2f4b73ab9840e8e205162670e",
+    "mark": "2d323244d7ed54d2da8cc844ded7db18c70874ff8f27f5f867583086c75a47ac",
+    "Bg": "dc32efc1a549697e0cdcd76eabaf65e53024671a3b806554de5d255d0db22978",
+    "game": "a7a720a72ce239ff520a8a6fd9b53957cae95b242e3188b5db54b524b31d2378"
+   }
+  },
+  {
+   "set": "the palest paving",
+   "floor": "level 1.5",
+   "dir": "out/work/mu_g",
+   "share": 0.45,
+   "window": "wide",
+   "still": [
+    1920,
+    1080
+   ],
+   "tick": 300,
+   "seed": 20261202,
+   "level": "1.5",
+   "pxPerL": 106.66666666666667,
+   "differPx": {
+    "none/mark": 386988,
+    "none/Bg": 387076,
+    "none/game": 387075,
+    "mark/Bg": 163865,
+    "mark/game": 163947,
+    "Bg/game": 161462
+   },
+   "looks": {
+    "Bg": {
+     "sides": [
+      {
+       "side": 1,
+       "paintPx": 59712,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.1,
+       "gapEndSquareWithinPx": 0.9,
+       "frontPastTheCapsulesPx": 50.1,
+       "backPastTheCapsulesPx": -0.0,
+       "depthPx": 178.1,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 40.0,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 5,
+       "zones": {
+        "front": {
+         "strength": 0.471,
+         "stepOf255": 55.3
+        },
+        "middle": {
+         "strength": 0.32,
+         "stepOf255": 37.7
+        },
+        "back": {
+         "strength": 0.117,
+         "stepOf255": 12.0
+        }
+       }
+      },
+      {
+       "side": -1,
+       "paintPx": 104153,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.0,
+       "gapEndSquareWithinPx": 1.6,
+       "frontPastTheCapsulesPx": 50.2,
+       "backPastTheCapsulesPx": 0.0,
+       "depthPx": 178.2,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 48.2,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 6,
+       "zones": {
+        "front": {
+         "strength": 0.47,
+         "stepOf255": 52.0
+        },
+        "middle": {
+         "strength": 0.319,
+         "stepOf255": 36.3
+        },
+        "back": {
+         "strength": 0.117,
+         "stepOf255": 12.3
+        }
+       }
+      }
+     ],
+     "readThrough": {
+      "passed": true,
+      "pairs": 10628,
+      "read": 10628,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     }
+    },
+    "game": {
+     "sides": [
+      {
+       "side": 1,
+       "paintPx": 59745,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.1,
+       "gapEndSquareWithinPx": 0.9,
+       "frontPastTheCapsulesPx": 50.1,
+       "backPastTheCapsulesPx": -0.0,
+       "depthPx": 178.1,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 40.3,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 5,
+       "zones": {
+        "front": {
+         "strength": 0.484,
+         "stepOf255": 55.7
+        },
+        "middle": {
+         "strength": 0.338,
+         "stepOf255": 39.0
+        },
+        "back": {
+         "strength": 0.106,
+         "stepOf255": 12.3
+        }
+       }
+      },
+      {
+       "side": -1,
+       "paintPx": 104202,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.0,
+       "gapEndSquareWithinPx": 1.6,
+       "frontPastTheCapsulesPx": 50.2,
+       "backPastTheCapsulesPx": 0.0,
+       "depthPx": 178.2,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 48.2,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 6,
+       "zones": {
+        "front": {
+         "strength": 0.48,
+         "stepOf255": 52.0
+        },
+        "middle": {
+         "strength": 0.338,
+         "stepOf255": 37.3
+        },
+        "back": {
+         "strength": 0.106,
+         "stepOf255": 12.3
+        }
+       }
+      }
+     ],
+     "readThrough": {
+      "passed": true,
+      "pairs": 10628,
+      "read": 10628,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     }
+    }
+   },
+   "builtLessTheTrial": [
+    {
+     "side": 1,
+     "paintPx": 33,
+     "gapEndFromTheAislesEdgePx": 0.0,
+     "gapEndSquareWithinPx": 0.0,
+     "frontPastTheCapsulesPx": 0.0,
+     "backPastTheCapsulesPx": 0.0,
+     "farEndPastTheSecondMiddlePx": 0.3,
+     "strength_front": 0.013,
+     "strength_middle": 0.018,
+     "strength_back": -0.011
+    },
+    {
+     "side": -1,
+     "paintPx": 49,
+     "gapEndFromTheAislesEdgePx": 0.0,
+     "gapEndSquareWithinPx": 0.0,
+     "frontPastTheCapsulesPx": 0.0,
+     "backPastTheCapsulesPx": 0.0,
+     "farEndPastTheSecondMiddlePx": 0.0,
+     "strength_front": 0.01,
+     "strength_middle": 0.019,
+     "strength_back": -0.011
+    }
+   ],
+   "sha256": {
+    "none": "2e1c66faed2af2b7dd164fab89cdbf75532fb2d2f4b73ab9840e8e205162670e",
+    "mark": "33ecdf021d902c9a588c4e311e43004adc7b7cb1ab5051e8b67cd27310f987ef",
+    "Bg": "c96a47f3f2cd220b371633df388559030745c6b2337edc2372c7f290c4efd0e9",
+    "game": "5d4cddc0c8ce6f1767c28343bb18be32f99c15ebfb01fbab63bdc74c38a42fab"
+   }
+  },
+  {
+   "set": "the darkest floor",
+   "floor": "level 1.1",
+   "dir": "out/work/mu_gd",
+   "share": 0.3,
+   "window": "wide",
+   "still": [
+    1920,
+    1080
+   ],
+   "tick": 300,
+   "seed": 20261202,
+   "level": "1.1",
+   "pxPerL": 106.66666666666667,
+   "differPx": {
+    "none/mark": 1162643,
+    "none/Bg": 1162656,
+    "none/game": 1162657,
+    "mark/Bg": 155726,
+    "mark/game": 155796,
+    "Bg/game": 154970
+   },
+   "looks": {
+    "Bg": {
+     "sides": [
+      {
+       "side": 1,
+       "paintPx": 55753,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.1,
+       "gapEndSquareWithinPx": 1.0,
+       "frontPastTheCapsulesPx": 50.1,
+       "backPastTheCapsulesPx": 0.0,
+       "depthPx": 178.1,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 48.2,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 8,
+       "zones": {
+        "front": {
+         "strength": 0.469,
+         "stepOf255": 58.3
+        },
+        "middle": {
+         "strength": 0.318,
+         "stepOf255": 40.0
+        },
+        "back": {
+         "strength": 0.116,
+         "stepOf255": 13.0
+        }
+       }
+      },
+      {
+       "side": -1,
+       "paintPx": 99973,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.1,
+       "gapEndSquareWithinPx": 0.9,
+       "frontPastTheCapsulesPx": 50.2,
+       "backPastTheCapsulesPx": 0.0,
+       "depthPx": 178.2,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 48.2,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 7,
+       "zones": {
+        "front": {
+         "strength": 0.47,
+         "stepOf255": 58.7
+        },
+        "middle": {
+         "strength": 0.318,
+         "stepOf255": 40.0
+        },
+        "back": {
+         "strength": 0.116,
+         "stepOf255": 13.7
+        }
+       }
+      }
+     ],
+     "readThrough": {
+      "passed": true,
+      "pairs": 10178,
+      "read": 10178,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     }
+    },
+    "game": {
+     "sides": [
+      {
+       "side": 1,
+       "paintPx": 55786,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.1,
+       "gapEndSquareWithinPx": 1.0,
+       "frontPastTheCapsulesPx": 50.1,
+       "backPastTheCapsulesPx": 0.0,
+       "depthPx": 178.1,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 48.2,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 8,
+       "zones": {
+        "front": {
+         "strength": 0.485,
+         "stepOf255": 61.3
+        },
+        "middle": {
+         "strength": 0.338,
+         "stepOf255": 41.7
+        },
+        "back": {
+         "strength": 0.107,
+         "stepOf255": 13.0
+        }
+       }
+      },
+      {
+       "side": -1,
+       "paintPx": 100010,
+       "outsideTheMarksPaintPx": 0,
+       "gapEndFromTheAislesEdgePx": -40.1,
+       "gapEndSquareWithinPx": 0.9,
+       "frontPastTheCapsulesPx": 50.2,
+       "backPastTheCapsulesPx": 0.0,
+       "depthPx": 178.2,
+       "capsulesDepthPx": 128.0,
+       "marksOutsetPx": 50.1,
+       "farEndPastTheSecondMiddlePx": 48.2,
+       "overTheMarksDarkEdgePx": 0,
+       "overTheMarksPaleEdgePx": 9,
+       "zones": {
+        "front": {
+         "strength": 0.486,
+         "stepOf255": 61.3
+        },
+        "middle": {
+         "strength": 0.338,
+         "stepOf255": 42.0
+        },
+        "back": {
+         "strength": 0.107,
+         "stepOf255": 13.3
+        }
+       }
+      }
+     ],
+     "readThrough": {
+      "passed": true,
+      "pairs": 10178,
+      "read": 10178,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     }
+    }
+   },
+   "builtLessTheTrial": [
+    {
+     "side": 1,
+     "paintPx": 33,
+     "gapEndFromTheAislesEdgePx": 0.0,
+     "gapEndSquareWithinPx": 0.0,
+     "frontPastTheCapsulesPx": 0.0,
+     "backPastTheCapsulesPx": 0.0,
+     "farEndPastTheSecondMiddlePx": 0.0,
+     "strength_front": 0.016,
+     "strength_middle": 0.02,
+     "strength_back": -0.009
+    },
+    {
+     "side": -1,
+     "paintPx": 37,
+     "gapEndFromTheAislesEdgePx": 0.0,
+     "gapEndSquareWithinPx": 0.0,
+     "frontPastTheCapsulesPx": 0.0,
+     "backPastTheCapsulesPx": 0.0,
+     "farEndPastTheSecondMiddlePx": 0.0,
+     "strength_front": 0.016,
+     "strength_middle": 0.02,
+     "strength_back": -0.009
+    }
+   ],
+   "sha256": {
+    "none": "46ea99cd4b3ba5472d58ebe6220b5b6fea91ed8623f3cc8843fb0db7d08c8bce",
+    "mark": "ca3d30f8d41f161498dafb5b403ef5e959a3d81207c69509f270a960a23deac3",
+    "Bg": "7d342c0892fe67a16da1a33c1c4a13ce13c7dbf986d67d3f1e92f5e21b1b09ff",
+    "game": "b3ef11b6b4ca20688c2afb50d4c7cede52fb1b2e0374e9cca251a7d9c5d84454"
+   }
+  }
+ ],
+ "page": {
+  "file": "assets-src/fx-muster/proof/Dusk Knight - The pale band of the Muster Line as built, the game's own line beside the sheet's look B grown, stand-in row, computer, 300 percent - main d76bc4f5 - 1370x4186.png",
+  "bytes": 889956,
+  "sha256": "6b6ce29a978627ff7196a0e5add7d81d07189560cc9a932ad340666f6de0fcea",
+  "size": [
+   1370,
+   4186
+  ]
+ }
+}
