@@ -1,5 +1,5 @@
 {
- "tree": "28782089f7113516133920d3ae06f1144c98eddb, no uncommitted file of src/ or assets-src/",
+ "tree": "e1bfb3be07431a8f6d48b4259fb171e19b7a00e9, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -7,12 +7,12 @@
   {
    "name": "plain",
    "rgb": 16777215,
-   "key": "the shape as the painters lay it today (src/world/bodies/regular.ts, WHITE; plan.ts, HIT_SHAPE_RGB)"
+   "key": "no tint, the white the painters laid before addendum 047 (the page's lever)"
   },
   {
-   "name": "deadFuse",
+   "name": "pulse",
    "rgb": 16774366,
-   "key": "DEAD_FUSE.warmWhite (src/world/effects/deadfuse.ts)"
+   "key": "HitFlash_rgb, the setting of addendum 047, as the game lays the hit (src/world/bodies/plan.ts, hitPulseRgb; no lever)"
   },
   {
    "name": "ringLight",
@@ -26,11 +26,12 @@
   }
  ],
  "capped": {
-  "rgb": 16777215,
+  "rgb": 16774366,
   "alpha": 0.35,
   "ticks": 3
  },
- "nearWhiteFrom": 230,
+ "deadFuse": 16774366,
+ "blownFromL": 90,
  "seenOver": 15,
  "bodyFrom": 0.5,
  "windows": {
@@ -44,7 +45,7 @@
      "palest": {
       "floorMeanL": 56.5,
       "none": {
-       "nearWhitePct": 0.0,
+       "blownPct": 0.0,
        "meanL": 25.1,
        "meanB": 11.2,
        "meanRgb": [
@@ -55,7 +56,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 88.5,
+        "blownPct": 89.3,
         "meanL": 97.3,
         "meanB": 0.3,
         "meanRgb": [
@@ -69,8 +70,8 @@
          "seen": 2096
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 87.0,
         "meanL": 93.9,
         "meanB": 11.8,
         "meanRgb": [
@@ -89,7 +90,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 83.5,
         "meanL": 90.8,
         "meanB": 7.7,
         "meanRgb": [
@@ -108,7 +109,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 79.0,
         "meanL": 88.8,
         "meanB": 2.8,
         "meanRgb": [
@@ -129,7 +130,7 @@
       },
       "reduced": {
        "plain": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.1,
         "meanL": 52.4,
         "meanB": 6.4,
         "meanRgb": [
@@ -143,8 +144,8 @@
          "seen": 2033
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.1,
         "meanL": 51.1,
         "meanB": 11.0,
         "meanRgb": [
@@ -163,7 +164,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.0,
         "meanL": 49.9,
         "meanB": 9.4,
         "meanRgb": [
@@ -182,7 +183,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.0,
         "meanL": 49.1,
         "meanB": 7.4,
         "meanRgb": [
@@ -200,12 +201,16 @@
          "seen": 0
         }
        }
+      },
+      "onFromReducedPx": {
+       "differ": 2312,
+       "seen": 2064
       }
      },
      "darkest": {
       "floorMeanL": 51.1,
       "none": {
-       "nearWhitePct": 0.0,
+       "blownPct": 0.0,
        "meanL": 24.9,
        "meanB": 12.0,
        "meanRgb": [
@@ -216,7 +221,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 88.3,
+        "blownPct": 89.4,
         "meanL": 97.2,
         "meanB": 0.5,
         "meanRgb": [
@@ -230,8 +235,8 @@
          "seen": 2103
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 87.0,
         "meanL": 93.9,
         "meanB": 12.0,
         "meanRgb": [
@@ -250,7 +255,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 83.5,
         "meanL": 90.7,
         "meanB": 7.9,
         "meanRgb": [
@@ -269,7 +274,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 79.0,
         "meanL": 88.8,
         "meanB": 3.0,
         "meanRgb": [
@@ -290,7 +295,7 @@
       },
       "reduced": {
        "plain": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.1,
         "meanL": 52.3,
         "meanB": 6.9,
         "meanRgb": [
@@ -304,8 +309,8 @@
          "seen": 2047
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.1,
         "meanL": 51.0,
         "meanB": 11.6,
         "meanRgb": [
@@ -324,7 +329,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.0,
         "meanL": 49.7,
         "meanB": 10.0,
         "meanRgb": [
@@ -343,7 +348,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.0,
         "meanL": 48.9,
         "meanB": 8.0,
         "meanRgb": [
@@ -361,6 +366,10 @@
          "seen": 0
         }
        }
+      },
+      "onFromReducedPx": {
+       "differ": 2331,
+       "seen": 2072
       }
      }
     }
@@ -374,7 +383,7 @@
      "palest": {
       "floorMeanL": 56.5,
       "none": {
-       "nearWhitePct": 0.1,
+       "blownPct": 0.2,
        "meanL": 30.6,
        "meanB": 17.5,
        "meanRgb": [
@@ -385,7 +394,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 79.7,
+        "blownPct": 80.1,
         "meanL": 92.1,
         "meanB": 6.3,
         "meanRgb": [
@@ -399,8 +408,8 @@
          "seen": 12205
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 79.2,
         "meanL": 89.2,
         "meanB": 16.4,
         "meanRgb": [
@@ -419,7 +428,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 77.9,
         "meanL": 86.4,
         "meanB": 12.8,
         "meanRgb": [
@@ -438,7 +447,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 76.3,
         "meanL": 84.7,
         "meanB": 8.5,
         "meanRgb": [
@@ -459,7 +468,7 @@
       },
       "reduced": {
        "plain": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.4,
         "meanL": 53.8,
         "meanB": 12.6,
         "meanRgb": [
@@ -473,8 +482,8 @@
          "seen": 11956
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.3,
         "meanL": 52.7,
         "meanB": 16.7,
         "meanRgb": [
@@ -493,7 +502,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.2,
         "meanL": 51.6,
         "meanB": 15.3,
         "meanRgb": [
@@ -512,7 +521,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.2,
         "meanL": 50.9,
         "meanB": 13.6,
         "meanRgb": [
@@ -530,12 +539,16 @@
          "seen": 0
         }
        }
+      },
+      "onFromReducedPx": {
+       "differ": 13210,
+       "seen": 12083
       }
      },
      "darkest": {
       "floorMeanL": 51.1,
       "none": {
-       "nearWhitePct": 0.1,
+       "blownPct": 0.2,
        "meanL": 30.6,
        "meanB": 17.5,
        "meanRgb": [
@@ -546,7 +559,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 79.7,
+        "blownPct": 80.1,
         "meanL": 92.1,
         "meanB": 6.4,
         "meanRgb": [
@@ -560,8 +573,8 @@
          "seen": 12205
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 79.2,
         "meanL": 89.1,
         "meanB": 16.4,
         "meanRgb": [
@@ -580,7 +593,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 77.9,
         "meanL": 86.4,
         "meanB": 12.8,
         "meanRgb": [
@@ -599,7 +612,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 76.3,
         "meanL": 84.7,
         "meanB": 8.5,
         "meanRgb": [
@@ -620,7 +633,7 @@
       },
       "reduced": {
        "plain": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.4,
         "meanL": 53.7,
         "meanB": 12.6,
         "meanRgb": [
@@ -634,8 +647,8 @@
          "seen": 11956
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.3,
         "meanL": 52.6,
         "meanB": 16.7,
         "meanRgb": [
@@ -654,7 +667,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.2,
         "meanL": 51.5,
         "meanB": 15.3,
         "meanRgb": [
@@ -673,7 +686,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.2,
         "meanL": 50.8,
         "meanB": 13.6,
         "meanRgb": [
@@ -691,6 +704,10 @@
          "seen": 0
         }
        }
+      },
+      "onFromReducedPx": {
+       "differ": 13213,
+       "seen": 12083
       }
      }
     }
@@ -704,7 +721,7 @@
      "palest": {
       "floorMeanL": 56.5,
       "none": {
-       "nearWhitePct": 0.0,
+       "blownPct": 0.1,
        "meanL": 28.9,
        "meanB": 13.2,
        "meanRgb": [
@@ -715,81 +732,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 91.2,
-        "meanL": 95.6,
-        "meanB": 0.4,
-        "meanRgb": [
-         244,
-         243,
-         243
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 22649,
-         "seen": 21284
-        }
-       },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
-        "meanL": 92.3,
-        "meanB": 11.7,
-        "meanRgb": [
-         244,
-         233,
-         211
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 22506,
-         "seen": 21245
-        },
-        "fromPlainPx": {
-         "differ": 21900,
-         "seen": 20516
-        }
-       },
-       "ringLight": {
-        "nearWhitePct": 0.0,
-        "meanL": 89.2,
-        "meanB": 7.6,
-        "meanRgb": [
-         231,
-         224,
-         211
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 22496,
-         "seen": 21215
-        },
-        "fromPlainPx": {
-         "differ": 22056,
-         "seen": 20540
-        }
-       },
-       "edgeIvory": {
-        "nearWhitePct": 0.0,
-        "meanL": 87.3,
-        "meanB": 2.8,
-        "meanRgb": [
-         221,
-         220,
-         214
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 22523,
-         "seen": 21224
-        },
-        "fromPlainPx": {
-         "differ": 22136,
-         "seen": 20449
-        }
-       }
-      },
-      "reduced": {
-       "plain": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.5,
         "meanL": 54.0,
         "meanB": 7.7,
         "meanRgb": [
@@ -803,8 +746,8 @@
          "seen": 20921
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.4,
         "meanL": 52.7,
         "meanB": 12.3,
         "meanRgb": [
@@ -823,7 +766,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.3,
         "meanL": 51.5,
         "meanB": 10.7,
         "meanRgb": [
@@ -842,7 +785,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.2,
         "meanL": 50.7,
         "meanB": 8.7,
         "meanRgb": [
@@ -860,12 +803,90 @@
          "seen": 0
         }
        }
+      },
+      "reduced": {
+       "plain": {
+        "blownPct": 0.5,
+        "meanL": 54.0,
+        "meanB": 7.7,
+        "meanRgb": [
+         144,
+         126,
+         117
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 21870,
+         "seen": 20921
+        }
+       },
+       "pulse": {
+        "blownPct": 0.4,
+        "meanL": 52.7,
+        "meanB": 12.3,
+        "meanRgb": [
+         144,
+         123,
+         106
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 21781,
+         "seen": 20789
+        },
+        "fromPlainPx": {
+         "differ": 21541,
+         "seen": 0
+        }
+       },
+       "ringLight": {
+        "blownPct": 0.3,
+        "meanL": 51.5,
+        "meanB": 10.7,
+        "meanRgb": [
+         140,
+         120,
+         106
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 21778,
+         "seen": 20720
+        },
+        "fromPlainPx": {
+         "differ": 21617,
+         "seen": 0
+        }
+       },
+       "edgeIvory": {
+        "blownPct": 0.2,
+        "meanL": 50.7,
+        "meanB": 8.7,
+        "meanRgb": [
+         136,
+         118,
+         107
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 21786,
+         "seen": 20736
+        },
+        "fromPlainPx": {
+         "differ": 21647,
+         "seen": 0
+        }
+       }
+      },
+      "onFromReducedPx": {
+       "differ": 0,
+       "seen": 0
       }
      },
      "darkest": {
       "floorMeanL": 51.1,
       "none": {
-       "nearWhitePct": 0.0,
+       "blownPct": 0.1,
        "meanL": 28.8,
        "meanB": 13.2,
        "meanRgb": [
@@ -876,81 +897,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 91.2,
-        "meanL": 95.6,
-        "meanB": 0.4,
-        "meanRgb": [
-         243,
-         243,
-         243
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 22706,
-         "seen": 21293
-        }
-       },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
-        "meanL": 92.3,
-        "meanB": 11.7,
-        "meanRgb": [
-         243,
-         233,
-         211
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 22590,
-         "seen": 21249
-        },
-        "fromPlainPx": {
-         "differ": 21923,
-         "seen": 20516
-        }
-       },
-       "ringLight": {
-        "nearWhitePct": 0.0,
-        "meanL": 89.2,
-        "meanB": 7.6,
-        "meanRgb": [
-         231,
-         224,
-         210
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 22584,
-         "seen": 21221
-        },
-        "fromPlainPx": {
-         "differ": 22006,
-         "seen": 20541
-        }
-       },
-       "edgeIvory": {
-        "nearWhitePct": 0.0,
-        "meanL": 87.3,
-        "meanB": 2.8,
-        "meanRgb": [
-         221,
-         220,
-         214
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 22600,
-         "seen": 21227
-        },
-        "fromPlainPx": {
-         "differ": 22028,
-         "seen": 20448
-        }
-       }
-      },
-      "reduced": {
-       "plain": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.5,
         "meanL": 53.9,
         "meanB": 7.7,
         "meanRgb": [
@@ -964,8 +911,8 @@
          "seen": 20925
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.4,
         "meanL": 52.7,
         "meanB": 12.3,
         "meanRgb": [
@@ -984,7 +931,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.3,
         "meanL": 51.4,
         "meanB": 10.7,
         "meanRgb": [
@@ -1003,7 +950,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.2,
         "meanL": 50.7,
         "meanB": 8.8,
         "meanRgb": [
@@ -1021,6 +968,84 @@
          "seen": 0
         }
        }
+      },
+      "reduced": {
+       "plain": {
+        "blownPct": 0.5,
+        "meanL": 53.9,
+        "meanB": 7.7,
+        "meanRgb": [
+         144,
+         126,
+         117
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 21940,
+         "seen": 20925
+        }
+       },
+       "pulse": {
+        "blownPct": 0.4,
+        "meanL": 52.7,
+        "meanB": 12.3,
+        "meanRgb": [
+         144,
+         123,
+         106
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 21820,
+         "seen": 20797
+        },
+        "fromPlainPx": {
+         "differ": 21577,
+         "seen": 0
+        }
+       },
+       "ringLight": {
+        "blownPct": 0.3,
+        "meanL": 51.4,
+        "meanB": 10.7,
+        "meanRgb": [
+         140,
+         120,
+         105
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 21815,
+         "seen": 20724
+        },
+        "fromPlainPx": {
+         "differ": 21634,
+         "seen": 0
+        }
+       },
+       "edgeIvory": {
+        "blownPct": 0.2,
+        "meanL": 50.7,
+        "meanB": 8.8,
+        "meanRgb": [
+         136,
+         118,
+         107
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 21833,
+         "seen": 20739
+        },
+        "fromPlainPx": {
+         "differ": 21636,
+         "seen": 0
+        }
+       }
+      },
+      "onFromReducedPx": {
+       "differ": 0,
+       "seen": 0
       }
      }
     }
@@ -1036,7 +1061,7 @@
      "palest": {
       "floorMeanL": 56.2,
       "none": {
-       "nearWhitePct": 0.0,
+       "blownPct": 0.1,
        "meanL": 24.9,
        "meanB": 11.6,
        "meanRgb": [
@@ -1047,7 +1072,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 88.7,
+        "blownPct": 89.6,
         "meanL": 97.4,
         "meanB": 0.4,
         "meanRgb": [
@@ -1061,8 +1086,8 @@
          "seen": 3047
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 87.2,
         "meanL": 94.1,
         "meanB": 11.9,
         "meanRgb": [
@@ -1081,7 +1106,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 83.5,
         "meanL": 90.9,
         "meanB": 7.8,
         "meanRgb": [
@@ -1100,7 +1125,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 79.9,
         "meanL": 89.0,
         "meanB": 2.8,
         "meanRgb": [
@@ -1121,7 +1146,7 @@
       },
       "reduced": {
        "plain": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.1,
         "meanL": 52.4,
         "meanB": 6.6,
         "meanRgb": [
@@ -1135,8 +1160,8 @@
          "seen": 2964
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.1,
         "meanL": 51.1,
         "meanB": 11.3,
         "meanRgb": [
@@ -1155,7 +1180,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.1,
         "meanL": 49.8,
         "meanB": 9.7,
         "meanRgb": [
@@ -1174,7 +1199,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.1,
         "meanL": 49.0,
         "meanB": 7.7,
         "meanRgb": [
@@ -1192,12 +1217,16 @@
          "seen": 0
         }
        }
+      },
+      "onFromReducedPx": {
+       "differ": 3365,
+       "seen": 3006
       }
      },
      "darkest": {
       "floorMeanL": 51.3,
       "none": {
-       "nearWhitePct": 0.0,
+       "blownPct": 0.1,
        "meanL": 24.7,
        "meanB": 11.6,
        "meanRgb": [
@@ -1208,7 +1237,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 88.6,
+        "blownPct": 89.5,
         "meanL": 97.4,
         "meanB": 0.4,
         "meanRgb": [
@@ -1222,8 +1251,8 @@
          "seen": 3051
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 87.1,
         "meanL": 94.0,
         "meanB": 11.9,
         "meanRgb": [
@@ -1242,7 +1271,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 83.5,
         "meanL": 90.8,
         "meanB": 7.8,
         "meanRgb": [
@@ -1261,7 +1290,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 79.9,
         "meanL": 88.9,
         "meanB": 2.8,
         "meanRgb": [
@@ -1282,7 +1311,7 @@
       },
       "reduced": {
        "plain": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.1,
         "meanL": 52.3,
         "meanB": 6.6,
         "meanRgb": [
@@ -1296,8 +1325,8 @@
          "seen": 2966
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.1,
         "meanL": 51.0,
         "meanB": 11.3,
         "meanRgb": [
@@ -1316,7 +1345,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.1,
         "meanL": 49.7,
         "meanB": 9.7,
         "meanRgb": [
@@ -1335,7 +1364,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.1,
         "meanL": 48.9,
         "meanB": 7.7,
         "meanRgb": [
@@ -1353,6 +1382,10 @@
          "seen": 0
         }
        }
+      },
+      "onFromReducedPx": {
+       "differ": 3384,
+       "seen": 3013
       }
      }
     }
@@ -1366,7 +1399,7 @@
      "palest": {
       "floorMeanL": 56.2,
       "none": {
-       "nearWhitePct": 0.1,
+       "blownPct": 0.2,
        "meanL": 30.2,
        "meanB": 17.0,
        "meanRgb": [
@@ -1377,7 +1410,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 81.4,
+        "blownPct": 81.8,
         "meanL": 92.9,
         "meanB": 5.6,
         "meanRgb": [
@@ -1391,8 +1424,8 @@
          "seen": 17745
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 80.9,
         "meanL": 89.9,
         "meanB": 15.8,
         "meanRgb": [
@@ -1411,7 +1444,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 79.6,
         "meanL": 87.1,
         "meanB": 12.2,
         "meanRgb": [
@@ -1430,7 +1463,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 78.0,
         "meanL": 85.4,
         "meanB": 7.8,
         "meanRgb": [
@@ -1451,7 +1484,7 @@
       },
       "reduced": {
        "plain": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.4,
         "meanL": 53.8,
         "meanB": 12.0,
         "meanRgb": [
@@ -1465,8 +1498,8 @@
          "seen": 17375
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.3,
         "meanL": 52.7,
         "meanB": 16.2,
         "meanRgb": [
@@ -1485,7 +1518,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.2,
         "meanL": 51.5,
         "meanB": 14.7,
         "meanRgb": [
@@ -1504,7 +1537,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.2,
         "meanL": 50.8,
         "meanB": 13.0,
         "meanRgb": [
@@ -1522,12 +1555,16 @@
          "seen": 0
         }
        }
+      },
+      "onFromReducedPx": {
+       "differ": 19197,
+       "seen": 17541
       }
      },
      "darkest": {
       "floorMeanL": 51.3,
       "none": {
-       "nearWhitePct": 0.1,
+       "blownPct": 0.2,
        "meanL": 30.1,
        "meanB": 17.0,
        "meanRgb": [
@@ -1538,7 +1575,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 81.4,
+        "blownPct": 81.8,
         "meanL": 92.9,
         "meanB": 5.6,
         "meanRgb": [
@@ -1552,8 +1589,8 @@
          "seen": 17745
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 80.9,
         "meanL": 89.9,
         "meanB": 15.9,
         "meanRgb": [
@@ -1572,7 +1609,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 79.6,
         "meanL": 87.1,
         "meanB": 12.2,
         "meanRgb": [
@@ -1591,7 +1628,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 78.0,
         "meanL": 85.4,
         "meanB": 7.8,
         "meanRgb": [
@@ -1612,7 +1649,7 @@
       },
       "reduced": {
        "plain": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.4,
         "meanL": 53.8,
         "meanB": 12.0,
         "meanRgb": [
@@ -1626,8 +1663,8 @@
          "seen": 17375
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.3,
         "meanL": 52.6,
         "meanB": 16.2,
         "meanRgb": [
@@ -1646,7 +1683,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.2,
         "meanL": 51.5,
         "meanB": 14.7,
         "meanRgb": [
@@ -1665,7 +1702,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.2,
         "meanL": 50.8,
         "meanB": 13.0,
         "meanRgb": [
@@ -1683,6 +1720,10 @@
          "seen": 0
         }
        }
+      },
+      "onFromReducedPx": {
+       "differ": 19205,
+       "seen": 17541
       }
      }
     }
@@ -1696,7 +1737,7 @@
      "palest": {
       "floorMeanL": 56.2,
       "none": {
-       "nearWhitePct": 0.0,
+       "blownPct": 0.2,
        "meanL": 28.9,
        "meanB": 13.2,
        "meanRgb": [
@@ -1707,81 +1748,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 91.3,
-        "meanL": 95.7,
-        "meanB": 0.4,
-        "meanRgb": [
-         244,
-         243,
-         243
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 32877,
-         "seen": 30921
-        }
-       },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
-        "meanL": 92.3,
-        "meanB": 11.7,
-        "meanRgb": [
-         244,
-         233,
-         212
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 32673,
-         "seen": 30857
-        },
-        "fromPlainPx": {
-         "differ": 31822,
-         "seen": 29837
-        }
-       },
-       "ringLight": {
-        "nearWhitePct": 0.0,
-        "meanL": 89.2,
-        "meanB": 7.6,
-        "meanRgb": [
-         231,
-         224,
-         211
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 32666,
-         "seen": 30813
-        },
-        "fromPlainPx": {
-         "differ": 32053,
-         "seen": 29858
-        }
-       },
-       "edgeIvory": {
-        "nearWhitePct": 0.0,
-        "meanL": 87.3,
-        "meanB": 2.8,
-        "meanRgb": [
-         221,
-         220,
-         214
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 32682,
-         "seen": 30823
-        },
-        "fromPlainPx": {
-         "differ": 32161,
-         "seen": 29732
-        }
-       }
-      },
-      "reduced": {
-       "plain": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.6,
         "meanL": 54.0,
         "meanB": 7.7,
         "meanRgb": [
@@ -1795,8 +1762,8 @@
          "seen": 30410
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.4,
         "meanL": 52.7,
         "meanB": 12.2,
         "meanRgb": [
@@ -1815,7 +1782,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.3,
         "meanL": 51.5,
         "meanB": 10.6,
         "meanRgb": [
@@ -1834,7 +1801,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.2,
         "meanL": 50.7,
         "meanB": 8.7,
         "meanRgb": [
@@ -1852,12 +1819,90 @@
          "seen": 0
         }
        }
+      },
+      "reduced": {
+       "plain": {
+        "blownPct": 0.6,
+        "meanL": 54.0,
+        "meanB": 7.7,
+        "meanRgb": [
+         144,
+         126,
+         117
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 31772,
+         "seen": 30410
+        }
+       },
+       "pulse": {
+        "blownPct": 0.4,
+        "meanL": 52.7,
+        "meanB": 12.2,
+        "meanRgb": [
+         144,
+         123,
+         106
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 31635,
+         "seen": 30237
+        },
+        "fromPlainPx": {
+         "differ": 31300,
+         "seen": 0
+        }
+       },
+       "ringLight": {
+        "blownPct": 0.3,
+        "meanL": 51.5,
+        "meanB": 10.6,
+        "meanRgb": [
+         140,
+         120,
+         106
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 31628,
+         "seen": 30125
+        },
+        "fromPlainPx": {
+         "differ": 31405,
+         "seen": 0
+        }
+       },
+       "edgeIvory": {
+        "blownPct": 0.2,
+        "meanL": 50.7,
+        "meanB": 8.7,
+        "meanRgb": [
+         136,
+         118,
+         107
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 31644,
+         "seen": 30130
+        },
+        "fromPlainPx": {
+         "differ": 31430,
+         "seen": 0
+        }
+       }
+      },
+      "onFromReducedPx": {
+       "differ": 0,
+       "seen": 0
       }
      },
      "darkest": {
       "floorMeanL": 51.3,
       "none": {
-       "nearWhitePct": 0.0,
+       "blownPct": 0.2,
        "meanL": 28.8,
        "meanB": 13.2,
        "meanRgb": [
@@ -1868,81 +1913,7 @@
       },
       "on": {
        "plain": {
-        "nearWhitePct": 91.3,
-        "meanL": 95.6,
-        "meanB": 0.4,
-        "meanRgb": [
-         243,
-         243,
-         243
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 32962,
-         "seen": 30930
-        }
-       },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
-        "meanL": 92.3,
-        "meanB": 11.7,
-        "meanRgb": [
-         243,
-         233,
-         211
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 32789,
-         "seen": 30864
-        },
-        "fromPlainPx": {
-         "differ": 31812,
-         "seen": 29838
-        }
-       },
-       "ringLight": {
-        "nearWhitePct": 0.0,
-        "meanL": 89.2,
-        "meanB": 7.6,
-        "meanRgb": [
-         231,
-         224,
-         210
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 32783,
-         "seen": 30825
-        },
-        "fromPlainPx": {
-         "differ": 31930,
-         "seen": 29865
-        }
-       },
-       "edgeIvory": {
-        "nearWhitePct": 0.0,
-        "meanL": 87.3,
-        "meanB": 2.8,
-        "meanRgb": [
-         221,
-         220,
-         214
-        ],
-        "hitLays": 1,
-        "fromNoHitPx": {
-         "differ": 32812,
-         "seen": 30831
-        },
-        "fromPlainPx": {
-         "differ": 31945,
-         "seen": 29734
-        }
-       }
-      },
-      "reduced": {
-       "plain": {
-        "nearWhitePct": 0.1,
+        "blownPct": 0.6,
         "meanL": 53.9,
         "meanB": 7.7,
         "meanRgb": [
@@ -1956,8 +1927,8 @@
          "seen": 30416
         }
        },
-       "deadFuse": {
-        "nearWhitePct": 0.0,
+       "pulse": {
+        "blownPct": 0.4,
         "meanL": 52.7,
         "meanB": 12.3,
         "meanRgb": [
@@ -1976,7 +1947,7 @@
         }
        },
        "ringLight": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.3,
         "meanL": 51.4,
         "meanB": 10.7,
         "meanRgb": [
@@ -1995,7 +1966,7 @@
         }
        },
        "edgeIvory": {
-        "nearWhitePct": 0.0,
+        "blownPct": 0.2,
         "meanL": 50.7,
         "meanB": 8.8,
         "meanRgb": [
@@ -2013,6 +1984,84 @@
          "seen": 0
         }
        }
+      },
+      "reduced": {
+       "plain": {
+        "blownPct": 0.6,
+        "meanL": 53.9,
+        "meanB": 7.7,
+        "meanRgb": [
+         144,
+         126,
+         117
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 31859,
+         "seen": 30416
+        }
+       },
+       "pulse": {
+        "blownPct": 0.4,
+        "meanL": 52.7,
+        "meanB": 12.3,
+        "meanRgb": [
+         144,
+         123,
+         106
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 31701,
+         "seen": 30248
+        },
+        "fromPlainPx": {
+         "differ": 31359,
+         "seen": 0
+        }
+       },
+       "ringLight": {
+        "blownPct": 0.3,
+        "meanL": 51.4,
+        "meanB": 10.7,
+        "meanRgb": [
+         140,
+         120,
+         105
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 31696,
+         "seen": 30133
+        },
+        "fromPlainPx": {
+         "differ": 31430,
+         "seen": 0
+        }
+       },
+       "edgeIvory": {
+        "blownPct": 0.2,
+        "meanL": 50.7,
+        "meanB": 8.8,
+        "meanRgb": [
+         136,
+         118,
+         107
+        ],
+        "hitLays": 1,
+        "fromNoHitPx": {
+         "differ": 31709,
+         "seen": 30137
+        },
+        "fromPlainPx": {
+         "differ": 31442,
+         "seen": 0
+        }
+       }
+      },
+      "onFromReducedPx": {
+       "differ": 0,
+       "seen": 0
       }
      }
     }
@@ -2024,57 +2073,57 @@
    "window": "wide",
    "word": "on",
    "floor": "palest",
-   "file": "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged, Flashing on, computer, the palest floor, main 6315bbcc - 3069x2692.jpg",
-   "bytes": 1901808
+   "file": "Dusk Knight - The hit's colour as wired, HitFlash_rgb beside the white of before and two other warm whites, regular, elite and giant, at 100 percent and enlarged, Flashing on, computer, the palest floor, main 6315bbcc - 3033x2692.jpg",
+   "bytes": 2180049
   },
   {
    "window": "wide",
    "word": "on",
    "floor": "darkest",
-   "file": "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged, Flashing on, computer, the darkest floor, main 6315bbcc - 3069x2692.jpg",
-   "bytes": 1900011
+   "file": "Dusk Knight - The hit's colour as wired, HitFlash_rgb beside the white of before and two other warm whites, regular, elite and giant, at 100 percent and enlarged, Flashing on, computer, the darkest floor, main 6315bbcc - 3033x2692.jpg",
+   "bytes": 2178349
   },
   {
    "window": "wide",
    "word": "reduced",
    "floor": "palest",
-   "file": "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged, Flashing reduced, computer, the palest floor, main 6315bbcc - 3069x2692.jpg",
-   "bytes": 2238913
+   "file": "Dusk Knight - The hit's colour as wired, HitFlash_rgb beside the white of before and two other warm whites, regular, elite and giant, at 100 percent and enlarged, Flashing reduced, computer, the palest floor, main 6315bbcc - 3033x2692.jpg",
+   "bytes": 2301684
   },
   {
    "window": "wide",
    "word": "reduced",
    "floor": "darkest",
-   "file": "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged, Flashing reduced, computer, the darkest floor, main 6315bbcc - 3069x2692.jpg",
-   "bytes": 2235170
+   "file": "Dusk Knight - The hit's colour as wired, HitFlash_rgb beside the white of before and two other warm whites, regular, elite and giant, at 100 percent and enlarged, Flashing reduced, computer, the darkest floor, main 6315bbcc - 3033x2692.jpg",
+   "bytes": 2297707
   },
   {
    "window": "phoneUpright",
    "word": "on",
    "floor": "palest",
-   "file": "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged, Flashing on, upright phone, the palest floor, main 6315bbcc - 3518x3134.jpg",
-   "bytes": 2324403
+   "file": "Dusk Knight - The hit's colour as wired, HitFlash_rgb beside the white of before and two other warm whites, regular, elite and giant, at 100 percent and enlarged, Flashing on, upright phone, the palest floor, main 6315bbcc - 3514x3134.jpg",
+   "bytes": 2694030
   },
   {
    "window": "phoneUpright",
    "word": "on",
    "floor": "darkest",
-   "file": "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged, Flashing on, upright phone, the darkest floor, main 6315bbcc - 3518x3134.jpg",
-   "bytes": 2310880
+   "file": "Dusk Knight - The hit's colour as wired, HitFlash_rgb beside the white of before and two other warm whites, regular, elite and giant, at 100 percent and enlarged, Flashing on, upright phone, the darkest floor, main 6315bbcc - 3514x3134.jpg",
+   "bytes": 2680871
   },
   {
    "window": "phoneUpright",
    "word": "reduced",
    "floor": "palest",
-   "file": "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged, Flashing reduced, upright phone, the palest floor, main 6315bbcc - 3518x3134.jpg",
-   "bytes": 2769842
+   "file": "Dusk Knight - The hit's colour as wired, HitFlash_rgb beside the white of before and two other warm whites, regular, elite and giant, at 100 percent and enlarged, Flashing reduced, upright phone, the palest floor, main 6315bbcc - 3514x3134.jpg",
+   "bytes": 2852378
   },
   {
    "window": "phoneUpright",
    "word": "reduced",
    "floor": "darkest",
-   "file": "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged, Flashing reduced, upright phone, the darkest floor, main 6315bbcc - 3518x3134.jpg",
-   "bytes": 2754203
+   "file": "Dusk Knight - The hit's colour as wired, HitFlash_rgb beside the white of before and two other warm whites, regular, elite and giant, at 100 percent and enlarged, Flashing reduced, upright phone, the darkest floor, main 6315bbcc - 3514x3134.jpg",
+   "bytes": 2836936
   }
  ]
 }
