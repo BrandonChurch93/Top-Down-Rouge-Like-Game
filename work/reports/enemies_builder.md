@@ -1,5 +1,48 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 10:22 PM MT (clock read). D T56, second rev (in place of 4d221598 when the lead calls): the data's two swaps, and O297 in the walk
+
+On agent/enemies-t56, children of 4d221598 (handed 10:10 PM MT, taken by the lead at 10:11 PM MT). The
+lead's word of 10:11 PM MT: Q1 yes (the two swaps), then O297 in my walk over the contract builder's
+4b88ec4a. src/data/MANIFEST.json does not move. No file outside my folders is touched by my own commits;
+the merge brings the contract builder's files as he wrote them.
+
+THE DATA'S TWO SWAPS (no play moved; each red first)
+- castCount (src/sim/enemies/summoner.ts): for the card Raise the count is `rosterRaise(the body's roster
+  name).count` of src/data/index; where the view names no raise for the body, the plan's lesser count
+  (ENEMIES-behaviours.md l.366, "up to two ... unless the roster names three"). The stand-in (the roster
+  line read for the count's word before the swarm body's name) is gone.
+  tests/sim/enemies/summoner-count.test.ts, 2 tests: every Summoner that plays Raise casts the view's count
+  and both counts are met; with the words of every roster line emptied a body of the greater count still
+  casts it. MEASURED: without the mend 1 failed (Mirage Priest: 2, not 3), 1 passed; with it 2 passed.
+- The Briar Snag's numbers (src/sim/enemies/landrule.ts): snagRadius is half of
+  `landRuleAttackNumber(card, 'diameter_L')`; snagTimes' tell and live are the view's `tell_s` and
+  `live_s`; the rest of the site stays the shared card's `snagSiteRest_s` (the view's `recovery_s` is
+  another time and is not read). SNAG_RULE, snagRadius and snagTimes stay exported.
+  tests/sim/enemies/snag-numbers.test.ts, 3 tests, the view's function watched by a spy: the numbers are
+  the view's and are asked of it by the key's name. MEASURED: without the mend 2 failed, 1 passed; with
+  it 3 passed. glamour.ts and formation.ts are their owner's and are not touched.
+
+O297 IN THE WALK (src/sim/enemies/index.ts; the merge of the contract's 4b88ec4a first, no conflict)
+- pursue(): a body the boss stands still (`pausedAt`) takes no step before the tick; a body the boss sends
+  (`sentTo`) has the place for its goal in place of the rider, in the same walk (its own gait, round a
+  solid, in the room of the crowd), the last step onto the very place, and stands there. Neither word is
+  written or taken off by the walk. separate(): the crowd does not shift a paused body.
+- tests/sim/enemies/sent-walk.test.ts, 8 tests on the real module's move, a view of 1 by name: the walk to
+  the place; the stand on it while the rider rides off; the chase again when the word is taken off; no
+  step before the pause's tick and a stride on it; paused and sent; the crowd; the rider's push; a body
+  whose pause has passed tick for tick as its twin with no word. MEASURED: without the mend 7 failed,
+  1 passed (the twin); with it 8 passed. TEETH of the crowd's line, a probe edit put back: 1 failed.
+- PICKS (3, index.ts at pursue): a body with a post keeps to its post before a place; walking to the
+  place it faces the way it walks, standing on it the rider; its gait is its own. Each with its undo.
+- NOT DONE, said plainly: a hand's OWN walk does not read the two words. A body a hand plays (a
+  Skirmisher's retreat and strafe, a Summoner's walk in its band, a Banner's march, a Flier, a Burrower
+  under the soil) is walked by its hand on the ticks the hand says busy; the two words bind it only on the
+  ticks its hand says free. The module's own roles (Swarmer, Pack Flanker, Heavy Shieldbearer) are bound
+  whole. The same holds of `Enemy.post` today. The far removal does not ask the words either (a helper of
+  a ring does not stand past the edge). `harmlessUntil` is the rider field builder's reading, not mine.
+- THE STORED RIDES: the figures of players-ride are in the hand-in mail.
+
 ## Dec 6, 2026, 9:24 PM MT (clock read). D T56 (for the round after T55): Backlog Brood's second cue says its moment (O1380)
 
 On agent/enemies-t56, a child of 6aa52b42 (the hand-in of T55, taken by the lead at 9:18 PM MT). The row named

@@ -165,7 +165,7 @@ describe('a helper its boss stands still does not walk before the tick (Enemy.pa
     expect(dist(other.pos, from)).toBeGreaterThan(0);
   }, RIDE_LIMIT_MS);
 
-  it('a push of the rider\'s moves a paused body as on any tick (types.ts: "It is no stun ... a push or a carry of the rider\'s moves the body")', () => {
+  it('a push of the rider\'s moves a paused body as on any tick (types.ts: "It is no stun ... a push or a carry of the rider\'s moves the body"): it goes as far as a twin that walks the push\'s way, less the twin\'s own stride', () => {
     const paused = makeBed(undefined, VIEW_OF_ONE);
     const plain = makeBed(undefined, VIEW_OF_ONE);
     const moved: number[] = [];
@@ -174,18 +174,17 @@ describe('a helper its boss stands still does not walk before the tick (Enemy.pa
       const from = { ...e.pos };
       const ticks = bed.ctx.ticks(bed.data.number('arrival_grace_s'));
       holdBack(e, bed.state.clock.tick + ticks + ticks);
-      // The plain body is held from its walk by a place it stands on, so that the push alone moves either.
-      if (bed === paused) e.pausedUntil = bed.state.clock.tick + ticks;
-      else e.goTo = { x: from.x, y: from.y };
-      bed.step();
-      expect(e.pos).toEqual(from);
+      // The twin is sent west, the way the push goes and past where it ends, so that its stride and the push lie on one line.
       const push = bed.data.number('control_push_cap_L');
+      if (bed === paused) e.pausedUntil = bed.state.clock.tick + ticks;
+      else e.goTo = { x: from.x - push - far(bed), y: from.y };
       bed.modules.enemies.push!(bed.state, bed.ctx, { x: from.x + push, y: from.y }, push + push, push);
       bed.step();
+      expect(e.pos.y).toBe(from.y);
       moved.push(from.x - e.pos.x);
     }
     expect(moved[0]).toBeGreaterThan(0);
-    expect(moved[0]).toBe(moved[1]);
+    expect(moved[1]! - moved[0]!).toBeCloseTo(gaitSpeed(paused.data, bodyDef(paused.data, paused.state.enemies[0]!.body, 'helper').gait) / paused.data.stepHz);
   }, RIDE_LIMIT_MS);
 });
 
