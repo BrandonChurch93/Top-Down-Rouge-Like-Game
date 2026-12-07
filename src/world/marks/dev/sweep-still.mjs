@@ -49,6 +49,9 @@
 //                  part crossed beside it, in the look of today by name
 //   kept-NN        the same tick, in the look that keeps the tell's fill
 // --nolord: no lord stands at the apex in the set `look` (a card laid on another lord's land).
+// --held: every picture of any set is held still (pack-state.ts, `still`: the player's Screen shake handed as
+// none). A strike that hits the rider shakes the picture; the same set shot with and without this word says
+// which of its pictures the shake moves (dev/shake-of.py).
 // --only filled-25,filled-50: of the set's shots, these alone (the floor is always shot).
 // --lord: the lord stands at the apex in the sheet's set too. --shares 0,3,97,100: the sheet's set at those
 // hundredths of the tell in the place of its five.
@@ -79,6 +82,7 @@ const SET = typeof a.set === 'string' ? a.set : 'sheet';
 if (!['sheet', 'look', 'clip', 'chain', 'stripe', 'kept'].includes(SET)) { console.error(`sweep still: there is no set "${SET}": sheet, look, clip, chain, stripe, kept`); process.exit(1); }
 const LORD = (SET !== 'sheet' || Boolean(a.lord)) && !a.nolord;
 const ONLY = typeof a.only === 'string' ? a.only.split(',') : null;
+const HELD = a.held ? { still: true } : {};
 const nn = (pc) => String(pc).padStart(2, '0');
 const SHOTS = [['floor', { marks: 'none', pack: 'none', lord: LORD }]];
 if (SET === 'sheet') {
@@ -184,7 +188,7 @@ try {
           let hazards = 0;
           let enemies = 0;
           for (const ask of asks) {
-            const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'sweep', sweep: card, pack: 'none', lord: true, ...ask });
+            const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'sweep', sweep: card, pack: 'none', lord: true, ...ask, ...HELD });
             hazards += loaded.hazards;
             enemies = loaded.enemies;
             const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
@@ -201,7 +205,7 @@ try {
           if (ONLY && shot !== 'floor' && !ONLY.includes(shot)) continue;
           const ask = { ...(a.nolord ? { ...given, lord: false } : given), ...(a.stone && given.marks !== 'none' ? { stone: true } : {}) };
           const before = await page.evaluate(() => window.packDev.sweepsHanded());
-          const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'sweep', sweep: card, ...ask });
+          const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'sweep', sweep: card, ...ask, ...HELD });
           const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
           const file = `${OUT}/${land}-${name}-${card}-${shot}.png`;
           writeFileSync(at(file), bytes);
