@@ -2,6 +2,143 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE GREATSWORD'S AIM WHEN HE TURNS MID-SWING: A MEASURE AND A LOOK (Dec 7, 2026, 12:16 AM MT)
+
+The lead's order of Dec 6, 11:19 PM MT (OWED O1901). NO HAND-IN: this commit holds this report alone; no file
+of the game or of a test is moved. Everything below was run on a DETACHED tree at main
+6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 with scratch files that were removed again (kept outside the repo,
+under /tmp/gs on my machine; the patch and the strip went to the lead by mail). A figure of a probe of mine
+is a probe's figure until a test holds it: every MEASURED below is of that kind.
+
+### (1) WHERE THE FACING IS READ TODAY, AND A RIDE BY HAND
+
+STATED (read on main 6315bbcc): src/sim/weapons/greatsword.ts l.44, `const facing = facingAngle(f.state);`,
+runs on EVERY step the weapon is ticked. Each cut's arc (l.64, l.65), its shape for the scene (l.68), its hits
+on things (l.71) and on bodies (l.72 to l.78) use that step's facing; the centre is `f.state.rider.pos` of
+the same step (l.43). The lists of who a cut has hit are kept for the attack (l.34 to l.37), so a body is
+hit once by the side cuts and once by the circle whatever the facing does. facingAngle is frame.ts l.483, of
+wayForward (src/sim/contract/state.ts l.207: rider.dir, or the told side or bearing).
+
+MEASURED (a scratch test, tests/sim/weapons helper's weaponFixture('greatsword', 1, 'base') on BED_VIEW, the
+knight standing, 24 still bodies every 15 degrees round him at half the radius, the facing turned half
+a turn by `ridden` before one step's fire; `npx vitest run tests/sim/weapons/zz_gs_turn.scratch.test.ts`,
+1 passed; angles in the plan's sense from the attack's first facing, positive to his left; the steps are
+the fixture's own, 60 a second):
+- no turn: cut 1 is live on steps 8 to 16 and hits the 7 bodies at 0 to 90 degrees on step 8; cut 2 is live
+  on steps 24 to 32 and hits the 6 at -15 to -90 on step 24.
+- a turn on the middle step of cut 1 (12): the SAME shape jumps from 45 to -135 degrees (half a turn) on
+  that step and hits 7 MORE bodies, at -90 to -165 and 180. One cut has hit 14 of the 24, on two opposite
+  sides. Cut 2 then lies at 135 and finds only the 5 at 105 to 165 not yet hit.
+- a turn on the second step (9) or the last step (16) of cut 1: the same jump, the same 7 more on that step.
+- a turn on a step of cut 2 (25, 28 or 32): cut 2 jumps from -45 to 135 and hits 6 more, at 105 to 180.
+- a turn in cut 1's wind-up (step 4): the whole attack lies on the new facing.
+- a turn between the cuts (step 20): cut 1 on the old facing, cut 2 on the new.
+- evolved (the circle): all 24 are hit on the circle's first step (42) whatever the facing does on steps 43,
+  49 or 56; only the shape's `dir` (where the picture's round begins) jumps half a turn.
+MEASURED on the dev page (the real rules, the ride of (2)): one steer input turns the way forward from
+(1, 0) to (-1, 0) on the very step it is given; so a half turn inside a hit span is one push of a stick.
+
+### (2) THE LOOK (scratch only, nothing committed; the strip is with the lead by mail)
+
+/tmp/gs/greatsword-turn-two-ways-LA2.1-wide-main-6315bbcc.png, 2910 x 1026 px, 1,585,227 B: two rows of six
+cells, AS BUILT over HELD FROM THE WIND-UP, each cell a square of 480 px about the knight cut from a still
+of the window `wide` (1920 x 1080, device scale 1, no scaling: 106.67 px a L, the view 18 L wide, zoom
+0.75 as the data has it), the cap row `computer`, seed 20261202, steps 342 to 347 of one ride. How it was
+made (MEASURED, `node out/work/scene/gs/gs-turn.mjs --level LA2.1 --stand`, exit 0; the script and three
+scratch functions in dev.ts, both removed again): a run of the real rules on LA2.1 with the knight kept
+alive and the Greatsword alone at rank 1, the knight STANDING while the field's bodies come to him, then one
+steer input (-1, 0) on step 343, the middle step of the hit span of a first cut (live 339 to 347) with 7
+bodies within 3 L. THE FLOOR: land 2, which src/world/marks/dev/print-sheet.py l.34 names the darkest floor
+(STATED); on it the darkest of 169 places of a grid 2.5 L apart by the mean light of the drawn ground in the
+cell, (-2.5, 5) L from the start, light 73.6 of 255 (the palest 81.9; on LA1.1 the same grid gave 113.1 to
+123.2). The land's pack did not enter (enterWorld gave land false: public/assets holds la1, la4 and la5), so
+the bodies are the scene's plain marks; the knight and the cut are the game's own.
+What the strip shows, in numbers (MEASURED, the page's facts):
+- AS BUILT: on step 343 the cut's shape goes from -45 to 135 degrees (the state's angles) and 2 more bodies
+  are hit on that step, behind where the cut was shown for four steps; it stays there to step 347.
+- HELD: the shape stays at -45 degrees to its end with its centre on the knight each step (he moved 0.2 L
+  in the six steps); 0 hits on step 343, 1 on step 347 (a body that walked into the arc).
+- A thing the strip shows that nobody asked: held, the knight's picture turns on step 343 and the cut's
+  light stays behind his back for the last five steps of the cut. That is the painters' to judge.
+
+THE SECOND WAY AS I BUILT IT FOR THE LOOK (/tmp/gs/second-way-on.patch, a scratch patch of greatsword.ts alone): a list
+`faced` in the slot's own state, emptied at the attack's start; cut i's facing is pushed once, on the first
+step of its wind-up, and that cut's arc, shape and hits read it to the cut's end; the centre is still
+rider.pos of each step.
+PICK (the plan gives one wind-up, w_greatsword_windup_s, and no wind-up for a later cut): cut 1's wind-up
+begins on the attack's first step; a later cut's on the step after the cut before it ends. It is the same
+clock as the weapons builder's PICK for his tell on c028ec20 (`waitsFrom`), so a tell and its cut cannot
+part. By hand (the same scratch test, held): no turn, equal to as built to the hit; a turn on any step of
+cut 1 or of cut 2 moves no hit and no shape of that cut; a turn in cut 1's wind-up (step 4) leaves cut 1 on
+the OLD facing and puts cut 2 on the new; a turn between the cuts (step 20) leaves BOTH cuts on the old
+facing, since cut 2's wind-up had begun on step 17.
+
+### (3) WHAT THE SECOND WAY WOULD MOVE
+
+THE STORED RIDES, BY THE PLAYERS-RIDE TEST (MEASURED on the scratch tree, the second way on, 11:30 to 11:32
+PM MT Dec 6: `npx vitest run tests/capture/players-ride.test.ts`): 28 tests, 17 failed, 11 passed. ALL 16
+stored rides fail (the 5 of replays/ and the 11 of judged/), each "plays again otherwise than its
+checkpoints: 1 of N checkpoints equal" (the start's alone), and the seventeenth is the test that cuts a
+stored ride at a checkpoint. Two causes, each measured apart:
+- THE KEPT WORD ALONE moves every checkpoint: with `faced` kept in the slot's state and the cuts read as
+  built (a slip of my first scratch, kept as a control), replays/la1-1-death.json played its first
+  checkpoint equal and the ones after it otherwise (the test's own diff, its first 19 lines read) while its
+  Greatsword hits stayed the same at every 2,000th step (32, 90, 316, 640, 897, 1,239). The state's hash
+  reads a weapon's own words.
+- THE PLAY moves too, in all 16 (a scratch test that plays each stored ride twice through the real loop, as
+  built and held, and lists the Greatsword's hits; its control, as built equals the file's checkpoints,
+  passed for all 16; `npx vitest run tests/sim/weapons/zz_gs_rides.scratch.test.ts`, 16 passed, 11:50 PM to
+  12:02 AM MT): the first hit that differs falls between step 98 and step 405 in every ride. After it the
+  stored inputs no longer fit the world (held, all 10 of the rides that clear as built end in death or with
+  no end), so
+  nothing later in a held play is a fact about balance: all 16 would be recorded anew.
+HOW OFTEN THE STORED RIDES TURN IN A CUT TODAY (MEASURED, the same test run again as built alone, 16 passed,
+all 16 rides; bots' rides, not a player's): of 21,001 cuts, 14,702 had the facing turn on a step inside the hit span; 8,145 by more
+than 30 degrees on one step; 3,484 by more than 90 degrees on one step. Of 9,060 attacks, 4,511 had turned
+between the attack's first step and cut 1's first hit step (835 by more than 90 degrees); of the later cuts,
+7,004 had turned between the end of the cut before and their first hit step (1,405 by more than 90).
+THE TESTS (MEASURED on the scratch tree, the second way on, in one script with the pass above, 12:02 to
+12:14 AM MT Dec 7): greatsword.test.ts, the
+four facing_*.test.ts, aim.test.ts, aim_proof.test.ts, part_aim.test.ts, contract3.test.ts of
+tests/sim/weapons and tests/bots/replays.test.ts: 10 files, 493 passed, 0 failed. So NO test of those holds
+on which step the facing is read: whatever is ruled wants a test of its own, red first.
+NOT RUN: the whole npm test, the weapons folder whole, the quick list, tsc and the build on a tree with the
+second way (tsc alone was run on the scratch tree: exit 0).
+
+THE OTHER WEAPONS THAT READ THE FACING (STATED, read on main 6315bbcc, nothing run):
+- EVERY STEP OF A HIT, as the Greatsword: knight_lance.ts l.82 (wayForward; the tell l.102, the lane l.106
+  and its hits lie on that step's way; the plan, l.125: "the lane is fixed to the knight while it is
+  live"); unbroken_charge.ts l.32 (the couched shape l.66, the tell l.91, the lane l.98 and its hits l.99);
+  frost_horn.ts l.23 (the cone l.33 and its hits l.36 on, for the whole of w_horn_hit_s).
+- EVERY STEP, BUT NOT FOR A HIT: storm_falcons.ts l.87 (the place a waiting falcon stands, where a dive
+  leaves from); mutation.ts l.435 (the storm line: the gallop's forward speed).
+- ONCE: saints_ray.ts l.60 (on the step the beam appears, as the plan's l.139 says); spiked_flail.ts l.24
+  (kept only as the ball's first angle, l.25); cinder_hatchets.ts l.55 (the loose, l.96); rune_stones.ts
+  l.76 (the loose); longbow.ts l.40, the_wild_hunt.ts l.75 and rime_glaive.ts l.45 (the loose, and only for
+  a foe on the knight himself); fireball.ts l.32 (the children's places at the cast); iron_snares.ts l.33
+  (the lay, l.112); cathedral_of_dawn.ts l.53 (a flash of one step); mutation.ts l.484 (the frost breath,
+  one step) and l.547 (the holy wings, one step).
+
+### MY PICK, WITH ITS REASONS
+
+THE FACING HELD FROM EACH CUT'S OWN WIND-UP, THE CENTRE FOLLOWING: with the lead's lean. Why:
+1. One cut is one arc. Today one cut can hit two opposite arcs (14 of 24 bodies where its arc holds 7), and
+   which one depends on the step of a thumb's push: nobody can tell that ahead, the player least.
+2. A warning can be true. The tell on c028ec20 is drawn on the facing of each step of the wind-up; with the
+   facing held it is the cut, to the degree, from its first step.
+3. It is not rare: 70 in 100 cuts of the stored rides turn inside the hit span today.
+4. It costs the player little: the longest he is held to a facing is one wind-up and one hit span, and the
+   plan's own words, "both cuts are centred on the knight every frame" (l.124), stay true.
+5. Each cut by its own wind-up, not one facing for the whole attack: the second cut still answers a turn
+   made before the first cut ends, so the weapon is not deaf for the whole of the attack. (With my PICK of
+   the wind-up's start a turn AFTER the first cut ends no longer moves the second: say so if that is wrong.)
+WHAT IT COSTS, to rule with it: (a) all 16 stored rides are recorded anew, and the T55 head's new LA1.10
+ride with them; (b) a kept word in the slot's state; (c) the builder's tell must read the same held facing,
+one clock for both, or the tell lies in the wind-up step the facing turns; (d) the picture of (2), the cut
+behind his back; (e) OPEN, not mine to settle: whether the Lance, the Unbroken Charge and the Frost Horn go
+the same way. The Horn's cone has the Greatsword's fault as it stands; of the Lance the plan says the lane
+is fixed to the knight while it is live, which can be read either way. Not measured tonight.
+
 ## THE TELLS, MY HALF, ON THE LANDED T54 MAIN (Dec 6, 2026, 8:56 PM MT)
 
 THE ONE SHA: the head of agent/helper-ring, this report's commit, whose one parent is the measured merge
