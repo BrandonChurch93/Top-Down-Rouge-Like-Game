@@ -2,6 +2,101 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 12:52 AM MT: O1902, THE SPLIT of the one-time work at the first Level Up hand's opening on main 6315bbcc, four windows (a scratch measure, nothing built)
+
+THE QUESTION (the lead, 12:31 AM): of the one-time work at the first hand's opening (my 112.0 to 138.3 ms of the
+entry below), which part is (a) the making of the programs of the moment's light meshes (blend add and max,
+src/app/level-up-show.ts), (b) the first upload of the cards' pictures, (c) the first canvases of the hand's
+words: the three the apps builder names as what is left after his warmPicture (STATED by him, not measured).
+My record of 12:10 AM did not hold the split (no counting script lay under the page then), so it is measured new.
+
+HOW. A scratch, `/tmp/t54j/hand-split.mjs` (18,934 B, sha256 41bb9bbe5e695f17... as it stands at the end; not in
+the tree), on the road of tests/doorways/hand-paint-check.mjs and of the scratch below: main 6315bbcc's own tree
+(a detached checkout) and its own build (945 files), a fresh page a ride, six steps before the hand, the step the
+hand opens in, ten pictures after. Hooks under the page time, by the page's own clock, every draw of the card,
+every laying of a picture or a canvas on the card, every call that makes a program, and every call of a 2D canvas
+that measures or writes words. THE CARD IS MADE TO FINISH INSIDE EACH HOOKED CALL (a read of one dot; the card's
+own "finish" is only a flush in this browser and held nothing in a first try), so each call's time holds what the
+card did for it. Each draw of the opening's picture is set against the draw of the same place in the hand standing
+(the median of the pictures after that match it draw for draw); the opening's layings, words and program calls
+have no like in the hand standing (it lays and writes nothing), so they count whole.
+THE RUNS, each alone, niced, exit 0, HEAD read 6315bbcc in each log:
+ 1. 12:36:16 to 12:41:10 AM, five rides a window, the card made to finish in each call: THE TABLE.
+ 2. 12:42:35 to 12:47:18 AM, five rides a window, NO finish inside a call: the page's side of each call alone.
+ 3. 12:48:07 to 12:51:08 AM, three rides a window, finish in each call, the history of draws kept through the
+    page's WHOLE life (in run 1 it began six steps before the hand): to say what "never drawn with before" means.
+The scratch was edited twice between the runs (a switch for the finish; the history's beginning); the way run 1
+times a call was not touched. I kept no sum of its two earlier states: that is a gap, said here.
+THE MACHINE: 4 cores, NO GRAPHICS CARD (SwiftShader), Chromium 159.0.8154.6. With the finishes every picture is
+longer than in the entry below (the one-time work reads 152 to 210 ms here against 112 to 138 there): the PARTS'
+SHARE is the finding, not the ms. A median of parts does not sum to the median of the whole.
+
+MEASURED, run 1, ms, the median of five rides:
+
+| | wide | ipad | phoneUpright | phoneSideways |
+|---|---|---|---|---|
+| the picture the hand opens in / the hand standing | 634.8 / 424.4 | 820.2 / 639.2 | 959.2 / 780.6 | 806.3 / 656.6 |
+| THE ONE-TIME WORK (the first over the second) | 210.4 | 171.6 | 176.3 | 151.7 |
+| (a) programs made in the opening (linked; calls; ms) | 0; 0; 0.0 | 0; 0; 0.0 | 0; 0; 0.0 | 0; 0; 0.0 |
+| (a) draws of blend add in the picture (blend max: 0 in every window); their ms over the hand standing | 2; -0.3 | 4; 0.0 | 5; 0.0 | 3; 0.0 |
+| (a') ONE draw of the colour matrix's program (blend normal), over the hand standing | 14.4 | 14.4 | 15.3 | 14.5 |
+| (b) pictures first laid on the card (count; ms) | 0; 0.0 | 0; 0.0 | 0; 0.0 | 0; 0.0 |
+| (b') worked out in script and laid (count; ms) / empty textures made (count; ms) | 2; 0.8 / 3; 2.1 | 2; 0.8 / 3; 1.9 | 4; 2.2 / 3; 1.7 | 2; 0.8 / 4; 2.6 |
+| (c) words measured + written (calls of a 2D canvas; ms) | 269 + 218; 7.6 | 256 + 203; 10.3 | 242 + 187; 12.5 | 245 + 186; 14.2 |
+| (c) canvases of words laid on the card (count; ms) | 55; 58.3 | 47; 59.6 | 43; 60.9 | 42; 53.8 |
+| (c) together | 65.9 | 69.9 | 73.4 | 68.0 |
+| the other draws over the hand standing (nothing new in them: the software card's own spread) | 67.4 | 24.3 | -0.6 | 5.7 |
+| THE REST: the script that builds the hand, and what no hook holds | 69.3 | 61.0 | 83.1 | 57.2 |
+
+MEASURED, run 2 (no finish inside a call; the page's side alone), median of five: the one-time work 143.9, 161.9,
+131.8, 125.7; words measured and written 8.8, 9.9, 11.1, 13.6; the canvases' laying 20.9, 21.3, 18.2, 18.3 (the
+page's copy alone; the card's own part falls out of the call); every draw 0.0 (the card draws later); the rest
+113.2, 130.3, 101.5, 93.9 (it holds here what the card did after the calls).
+MEASURED, run 3 (the history kept through the page's whole life), three rides a window: 0 programs linked, 0 draws
+with a program never drawn with before, 0 draws of a known program in a blend new to it, in all four windows. The
+colour matrix's draw all the same, opening / hand standing, the twelve rides: 14.3 to 22.5 ms against 0.3 to 0.4;
+the second draw of the same program in the same picture 0.3 to 0.4. The canvases' laying 58.9, 59.9, 53.8, 57.0;
+the words 8.3, 9.1, 11.5, 13.6. (Its "other draws" 25.6, 29.6, 33.7, 105.2 and its one-time work 151.0, 167.8,
+144.1, 236.5: three rides, the software card's spread; phoneSideways' is one slow ride.)
+
+WHAT IT SAYS, each MEASURED on main unless marked:
+ (a) NOTHING of the one-time work is the making of a program, and nothing is the light's blend. No program is
+     compiled or linked in the opening (0 calls). The picture holds 2 to 5 draws of blend add and none of blend
+     max; they are drawn with the library's batch program (uniforms uProjectionMatrix uWorldTransformMatrix
+     uWorldColorAlpha uResolution uTextures), which had drawn in blend add before in the page's life (run 3), and
+     they cost nothing over the hand standing. src/app/level-up-show.ts line 129 sets 'max' for the mesh named
+     sparks and 'add' for the others; no draw of blend max reached the card in the opening's picture or the ten
+     after. WHY none: UNKNOWN (not looked for: the sparks may come later in the moment, or be batched otherwise).
+ (a') What IS there: one draw of the colour matrix's program (uniforms uInputSize uOutputFrame uOutputTexture
+     uColorMatrix uAlpha uTexture: the library's ColorMatrixFilter, which src/ui/paint.ts gives to a part in a
+     state, to a glow and to an icon's ink), 14 to 17 ms in the opening against 0.3 to 0.4 after, in every one of
+     the 32 rides. The program was linked AND drawn with before the hand (run 3; warmPicture draws a thing under a
+     colour matrix, 16 px wide: that it is the one that did it is my reading, STATED). So warmPicture does not
+     take this away as it stands. WHY it is slow once: UNKNOWN; my pick of the likeliest is the filter's first
+     texture of the hand's size (3 to 4 empty textures are made in the opening) or the card's own first use of
+     the program at that size; I did not split it further.
+ (b) NOTHING: no card's picture is uploaded at the opening (0 in every ride). They are on the card before the
+     hand. 2 to 4 small pictures worked out in script are laid (0.8 to 2.2 ms; the hand-paint check's "script
+     pictures 2,2,4,2 of 0") and 3 to 4 empty textures made (1.7 to 2.6 ms).
+ (c) THE LARGEST NAMED PART: 66 to 73 ms. The writing itself (242 to 269 measures, 186 to 218 writings) is 8 to
+     14 ms; the laying of 42 to 55 canvases of words on the card is 54 to 61 ms with the card made to finish, of
+     which 18 to 21 ms is the page's own side (run 2).
+ THE REST, 57 to 83 ms: script (the hand built: its containers, its layout, the library's first walk of them) and
+     what no hook holds. Not split further; a split of script needs the browser's own profile, NOT RUN.
+ In one line: of the three named, (c) is real and the largest; (a) and (b) are 0 on main; one filter's first
+     draw (14 to 17 ms) and the script that builds the hand (57 to 83 ms) are the two parts not on the list.
+
+STATED, not held by a test: every figure here is a scratch's, on a machine with no graphics card. Whether a player
+feels the opening on an iPad: UNKNOWN (no iPad, no graphics card here). On a real card the laying of 42 to 55 small
+canvases and a filter's first draw are likely far smaller than here and the script's share larger: STATED, my
+reading, not measured.
+
+NOT RUN: the T55 head (its hand is src/app/hand-show.ts, not on main; its counts in the entry below are 2 to 3
+draws and 8 writings more); the second hand of a ride; the page's own loop (the pictures are drawn one at a time by
+the driven drive); a browser profile of the script; npm test, tsc, a build of my branch (nothing of the tree
+moved: the report alone). Nothing was built and no file of the tree was touched; src/data/MANIFEST.json not moved.
+Logs: /tmp/t54j/main.log, main-nosync.log, whole-life.log, sig.log. Free disk at the end: 3.7 GB.
+
 ## Dec 7, 2026, 12:10 AM MT: O1902, THE LONGEST STEP OF THE FIRST LEVEL UP HAND'S OPENING ON MAIN 6315bbcc, four windows, in ms (a scratch measure, nothing built); and the played row held twice without `--write`
 
 THE ROW (the mapper's O1902, OWED rev 163, by the lead's mail to him of 11:22 PM; the lead's YES to me, 11:58 PM):
