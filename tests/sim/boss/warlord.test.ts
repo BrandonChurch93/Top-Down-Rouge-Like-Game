@@ -847,6 +847,6 @@ describe('the Warlord\'s loop (l.481, l.483)', () => {
     expect(stood).toBeGreaterThan(1);
   });
 
-  it.todo('only one guard attack is allowed at a time (l.485): which guard\'s card is under way is the enemies\' own; the contract has no word by which a boss reads it or gives a guard its turn (CONTRACT 3, E7 (b): the hold alone)');
+  it.todo('only one guard attack is allowed at a time (l.485): the plan names no order of the guards\' turns; whose card is under way a boss can read (Enemy.act, E15) and a turn it can give by the hold (Enemy.holdAttackUntil)');
   it.todo('no guard may cut off the rider\'s way out (l.485): the plan names no measure of a way out cut off; no number is typed for it');
 });

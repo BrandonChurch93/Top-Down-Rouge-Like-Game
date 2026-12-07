@@ -55,7 +55,8 @@
 //   began runs out as it stands (the hold is asked where a card begins; his ruling of 3:11 AM MT: l.485 is
 //   read as BEGIN NO ATTACK). The rest of l.485, "Only
 //   one guard attack is allowed at a time, and none may cut off the rider's way out", is not built: the
-//   contract shows no boss which guard's card is under way, and the plan names no measure of a way cut off.
+//   plan names no order of the guards' turns and no measure of a way cut off. Whose card is under way a
+//   boss can read (`Enemy.act`, E15) and a turn it can give by the hold (`Enemy.holdAttackUntil`).
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
