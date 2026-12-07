@@ -1518,3 +1518,46 @@ UNKNOWN: how long the walk in from the edge is on each view; whether those owner
 - Set to say so, comments alone: `src/contracts/world.ts` at the item's `shape` (lent by name), the sentence over `WeaponShape` in `src/sim/contract/types.ts`, the README of the contract at T51. No type, no guard, no rule and no hash moves.
 - ONE TEST HELD THE OLD SENTENCE, mine: `tests/sim/contract/shape-show.test.ts` ("since the scene first saw the show"). Turned first (red: 2 failed of 8), then the words; 8 of 8.
 - MEASURED on the words' tree (3:13:11 to 3:13:55 AM MT): the compiler in my clone, filtered, 0 lines; `tests/sim/contract` whole with the two outside readers of the seam's text, the quick list and the new bed file: 103 files, 791 passed, 0 failed.
+
+## The lead's rulings of 3:22 AM MT, the door `coverBox`, and `keptUntil` on a warning (`agent/door-cover`; Dec 7, 2026, 3:27 AM MT)
+
+### What the lead ruled (his two mails of 3:22 AM MT)
+
+- O158: READING 1, THE LETTER, yes to all eight points. No code before the round that puts Resume on its road (O154, O156). The row for the mapper stands below.
+- The bed's four picks of the 048 turn (a3e8598f): each yes. (1) `dueTicks`, whole glides and one tick more. (2) The walled warning not judged side to side, "by rule 1 of 048 (the aim is held inside the walls of the map); the knight inside the HUD-clear rectangle stays judged there". (3) The bound of Dec 3, 2:28 AM MT no longer held on the camera's way; "hold in its place that the cut ends no later than dueTicks after the lock, and say if your third clause already does". IT DOES, STATED from the files: the rest begins on the tick `dueTicks` after the lock (`ring.ts`, `watch.since < watch.due` is the way, all after is the rest), and `run-wide.test.ts` and `run-wide-block.test.ts` hold of every wide ride that the rest's `cutTicks` is nought and its `firstCut` empty. `run-held.test.ts` holds the opposite of its window by name (the phone's rectangle cannot hold the wall: a cut there is expected and printed). (4) "its slide" as one whole slide.
+- 52040dea (`agent/bed-042`): for the round after, not the second join: the show's words land with the scene's code. a3e8598f stays the piece of this round.
+- The still knight's first hit on the step the caption's time is out (3 of 12 rides at 0.75): no fault by addendum 042, logged by the lead.
+
+### O158, the row for the mapper (words alone; no code before the round of O154 and O156)
+
+THE ROW: a take-up of a saved run from the store lays the field anew, by `game-plan/GAME-PLAN-exact-rules.md` l.125 (H4), l.119 (H1), l.225 (J19), l.265; the lead's ruling of Dec 7, 2026, 3:22 AM MT. Six owners, each one clause:
+1. THE LOOP AND THE CONTRACT (mine): `resumeSim` stays exact, for the tests, the bed and a return in one sitting. A second door `resumeRide(state, modules, options)` takes the state up and calls one new optional door of each module, `resumed?(state, ctx)`, once, in the order of `MODULE_NAMES`. A guard of the bed: after a take-up no hazard of an enemy, no shot and no weapon's shape under way stands, every body keeps its id, kind and health, and the same save taken up twice gives the same state.
+2. THE ENEMIES, WITH THE DIRECTOR: every body is moved to the director's own spawn place at the screen's edge, body after body in id order, with its id, kind and health kept; its strike in progress, a status on it and a knock on it are dropped ("a respawn by H4"). A warned event of the director begins its warning again whole. The director's stream stands in the save, so one save gives one field.
+3. THE BOSS: the fight is made anew at its full warning with the boss at full health and the opening phase, `fieldClearAt` behind it and the warning's loot marked paid; the Runner's budget and an escaping Runner as H4 says; a Revive decision first.
+4. THE BOSS ROLES and 5. THE LORDS: their helpers, marks and calling cards go with the fight; none of an old helper's places is kept.
+6. THE WEAPONS: every shape under way is dropped and its cooldown begins anew; a cooldown that was running stands as saved (the lead's reading; the weapons' builder names in the row any clock of a weapon that cannot be read so). A pool that lingers goes too.
+AND THE APP (the lead's seat): it calls `resumeRide` for a take-up from the store alone; a return from the background or from Pause in one sitting is no resume of H4.
+THE KNIGHT: keeps what H1 and H4 name (health, build, position, facing, XP, gold, remaining safety time, charges); a status on him is dropped.
+NO STORED RIDE MOVES: none takes a save up.
+THE PRICE, for Brandon once in a status (the lead's): Save and leave, then Resume, is a way out of a ring of bodies in the waves; the plan's choice at l.265.
+
+### The door `WorldSink.coverBox` (the lead's ruling of 3:12 AM MT, row (a); the scene builder's mail of 3:20 AM MT; the lead's lend, 3:22 AM MT)
+
+- `agent/door-cover` = `agent/bed-042` 52040dea + a merge of the scene's head 25d226a7 (agent/scene-t55, fetched by its full sha; 48 files, none of mine but by his side `src/contracts/level-scene.ts`) + the door. For the round after.
+- THE DOOR: `coverBox?(i: number): LaidBox | null` on the sink beside `laidBox` and `riderBox`: the box of the i-th item of the kind enemy or health laid in this picture, null past the last. The sentence over `edges` names it as the third asking. The README of the contract has its section.
+- RED FIRST, MEASURED: 16b941c8, `tests/sim/contract/world-cover-box.test.ts` 3 failed of 8 and the compiler 7 lines (3:23:07 to 3:23:12 AM MT). GREEN: 01073720, 8 of 8, with `world-mark-edges`, `world-laid-box` and the picks' test 50 passed (3:24:46 to 3:24:51 AM MT); the compiler in my clone, filtered, 0 lines.
+- A PICK: the scene builder's name, a number in and no count beside it. To undo: a second word `coverCount?(): number`.
+- Carried in the door's sentence, the scene builder's own pick: this picture's box alone, of a mark's maker too.
+- The scene's builder answers it in `view.ts` and holds it by `tests/scenes/level/cover-box.test.ts`, red over this head; the marks' painter walks it.
+
+### `WorldItem.keptUntil` said of a warning too (the lead's word of 3:22 AM MT)
+
+- Words alone in `src/contracts/world.ts` and the README: a land rule's patch in its harmless fade (the scene's `patch-fades.ts`, row O1898) carries the word on an item of the kind warning, and there it is the FIRST tick the scene lists it no more, where on a kept shape it is the last it does.
+- RED FIRST, MEASURED: 9087041f, `tests/sim/contract/world-kept-until.test.ts` 1 failed of 7 (3:26:01 to 3:26:04 AM MT). GREEN: c4ba43cc, 7 of 7.
+- SAID TO THE SCENE'S BUILDER: his `kinds.ts` at `DrawItem.keptUntil` still says "A NEED of the contract ... gives the word to a kept shape alone"; his to turn.
+
+### MEASURED on c4ba43cc, and a probe that is only STATED
+
+- 3:26:41 to 3:27:01 AM MT, exit 0: `tests/sim/contract` whole, `tests/tools/after-push.test.ts`, `tests/world/marks/own-words.test.ts`, `tests/sim/rider/contract3.test.ts`, `tests/scenes/level/show-word.test.ts`, the picks' test, the quick list and `limits`: 105 files, 828 passed, 0 failed.
+- STATED, a probe thrown away and held by no test (3:17:55 to 3:20:00 AM MT, on 52040dea): the bed rode land 1 level 3 (the Walled Courtyard) to clear with the rider who gathers, 46,872 ticks, 0 faults of any guard, 3 rings locked, each with a gap to spend (7.85 L the largest, 43 ticks its due). The view is held by the walls there and its middle did not move side to side on the way, so the glide side to side is still held on made views alone. In fight 1 the warning's drawn ring was cut by 0.36 L for 54 ticks at the zoom 1.08: the walled warning, not judged (the lead's yes to pick 2).
+- NOT RUN: the bed's rides, the whole `tests/sim/integration`, the scene's folder, the whole `npm test`, the build, any ride.
