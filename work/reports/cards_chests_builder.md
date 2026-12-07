@@ -2,6 +2,16 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 6:24 PM MT: the two reds of outside-rides on the head of T54 cured as 549dfb27 (the list's two rows)
+
+- THE ORDER (the lead, 6:21 PM, STATED): tests/sim/cards/outside-rides.test.ts 2 red of 46 on trial/t54 e962ba75; say which file lacks its row and what of dev.ts moved, and cure it as one commit over the head.
+- MEASURED on e962ba75 (fetched by its full sha; disk 4,004 MB before, 3,750 MB after), the file alone, 6:21:37-43 PM: 2 failed, 44 passed. (1) assets-src/body-la1-brigand-crossbowman/landed-ride.mjs has no row (commit 996cadd76, the knight's painter's (Q4) tool, joined by the trial's merge 2a95ce13b); (2) src/scenes/level/dev/dev.ts now writes fightsDone and clock.wave by hand (foxRide l.1657-1658, commit be595bd2e; ashRide l.1845, commit cbfcefe29; joined by the trial's merge 05e96a103).
+- THE CURE: 549dfb273adb7d7b11c946d9a1dc8b8769fe3b10 (origin agent/signs-a-t54-list), one commit over e962ba75, one file, tests/sim/cards/outside-rides.list.ts: a new row for landed-ride.mjs (Q4, start); dev.ts's row to start, fights, wave, health, place, its reason naming the two rides and HAND-SET.
+- MEASURED on it, each alone, niced: the file 47 passed, 0 failed (the new row is one more test), 6:22:48-52 PM; tsc 0; tests/sim/cards and tests/sim/chests 23 files, 557 passed, 0 failed, 6:22:58-6:23:25 PM.
+- NOT RUN: the whole npm test, the rest of the quick list, the build.
+- SAID BY RULE: the branch stands over the trial's head, whose src/data tree (14058454) is not main's (d5b83002), by the lead's order; my commit moves no data.
+- PICK: both rows written by my pen without asking Q4 or F (the list is mine; their files untouched).
+
 ## Dec 6, 2026, 6:16 PM MT: two tests of bombardier-la5 re-seated for the role's row O1807, as c2d19355 (asked by J2, the roles builder)
 
 - THE ASK (J2, 6:06 PM, STATED): on his agent/boss-2 21d3cbbd the Bombardier, in a locked ring, walks in before a Powder Ring where it stands farther from the ring's middle than ring.r less kit.ring.awayL (the lead's ruling of 4:52 PM on O1807, as J2 states it); two tests of mine that hold the signature against the plain kit go red, a cluster standing on his way in.
