@@ -63,7 +63,7 @@ STEM = "Dusk Knight - The tougher Crossbowman's darks lifted at two strengths be
 STATUS = ("Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line "
           "before Brandon's word in writing.")
 # What a fresh eye sees, written after the look at the sheet at its full size (the painter's word, no measure).
-EYE = ''
+EYE = "WHAT A FRESH EYE SEES (the painter's word after a look at this sheet at its full size, Dec 6, 2026, 7:29 PM MT; no measure, by the kinds of kit/FAULTS.md): AT 100 PERCENT, on both floors and in both windows, the three tougher figures read as one and the same: a black body under pale trims; the lift is not seen at the game's size. AT 3 TIMES the lift is seen as a greyer cloth: at a third the folds of the cloak and the bend of the rear leg begin to part, at two thirds the hood, the arm and the legs are four shapes, and the body turns from black to charcoal. TODAY'S FORM is not a fault of a kind by this sheet: its shape is carried by the pale trims and the dark edge on the palest and on the darkest floor alike; what a fresh eye would fault is that the cloth between the trims is one flat black (flat or plastic material), at 3 times and not at 100 percent. THE COST is the plan's own: the tougher form is told from the plain by its darkness, and both strengths put keys under the pair gate. THE PAINTER'S PICK: NO LIFT BY SCRIPT; today's form stays. Should Brandon want the cloth to show its folds, that is asked of the takes (a paler trim-work or a lit fold inside the cloak, the darks as dark), not of a recolour."
 
 
 def stop(why):
