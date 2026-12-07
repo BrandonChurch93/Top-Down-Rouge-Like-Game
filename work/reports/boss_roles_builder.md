@@ -146,6 +146,191 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE GUARDS' KEEP: in the Warlord's own tells each guard is sent to the place `warlord.guard_keep_L` from the knight, harmless on its way (ENEMIES-bosses.md l.485; the lead's words of Dec 7, 2026, 3:08 and 3:11 AM MT; written 4:39 AM MT)
+
+Signed J2. Built over the seat's O297 hand-in `a001a4c30cc51c16e211ed8bd723ea5ca40c0e51`, red first,
+`src/sim/boss/warlord.ts` and its tests alone. NOT A HAND-IN YET, by the lead's word of 3:11 AM MT: "when this
+round lands (the landing mail names the main; it holds the reader ...), merge that main, turn the todo into
+the test of THE STILL KNIGHT whole ..., then ONE sha." Everything below is measured on the tree of
+`dfcf63b2c6476b67c9350c916e3eb412c8a9a295` and is measured again on the join.
+
+### What it holds
+
+| Sha | What |
+| --- | --- |
+| `02c02540c8…` (the commit under the cure) | RED: tests alone (`tests/sim/boss/beat.test.ts`, `tests/sim/boss/warlord.test.ts`, new `tests/sim/boss/warlord-guards-keep.test.ts`) |
+| `dfcf63b2c6476b67c9350c916e3eb412c8a9a295` | the cure: `src/sim/boss/warlord.ts` alone |
+| this report's commit | the block you read; no code |
+
+The plan's line (l.485, "How the guards behave"): "During the Warlord's own tells, guards keep their
+distance (2 L) and do not attack." Until now the second half alone was built (`Enemy.holdAttackUntil`); the
+first waited for a word of the contract by which a boss sends a helper, which O297 gave (`Enemy.goTo`).
+
+What the role does now, in `writeGuards` and the new `keepPlace` of `src/sim/boss/warlord.ts`:
+
+- On every tick of a tell of the Warlord's own, where no beat sends the guards (`Beat.guardsTo` stands
+  before the keep), each living guard of its own carries as `Enemy.goTo` the place `warlord.guard_keep_L`
+  (the data's, read `namedOrNull`) from the KNIGHT on the guard's own side of him, a pair of its own, read
+  anew on every tick, so it follows a knight who rides. A guard on the knight's own place takes the side of
+  the ring's middle. The place is put clear of a prop and inside the map's walls by `freeSpot` of role.ts.
+- With it `Enemy.harmlessUntil`, a tick ahead, as a sending writes it.
+- Both are deleted, never nulled, on the tick the tell ends, at a Rise again and at the Warlord's death.
+- A data set that names no `warlord.guard_keep_L` sends no guard; the hold stands as before.
+- The walk is the enemies' own, on the word, a tick later, as for a sending (their 2f0fc1dc, under a001a4c3).
+
+### The lead's rulings this stands on
+
+- 3:08 AM MT: "YES, and the distance is from the KNIGHT (the sentence before it is about the way out of the
+  rider; the line keeps guards off him while he reads a tell of the Warlord)."
+- 3:11 AM MT, (a): "YES: the keep writes Enemy.harmlessUntil as a sending does; a guard sent off in a tell of
+  the Warlord hurts nobody by touch, the knight who rides into it included."
+- 3:11 AM MT, (b): "YES as built today: l.485 is read as BEGIN NO ATTACK; a card of a guard already under way
+  at the first step of the tell runs out with its own warning and may strike in the tell; no change, and no
+  row to the enemies builder now."
+
+### The tests (red first)
+
+RED, `02c02540`, the three files alone, 3:16:28 to 3:16:36 AM MT: 16 failed, 152 passed, 4 todo. On the cure
+the same three, 3:16:58 to 3:17:06 AM MT (the tree of dfcf63b2 less comment lines written after): 168
+passed, 4 todo, 0 failed; then the whole folder on dfcf63b2 itself (below).
+
+- `tests/sim/boss/warlord-guards-keep.test.ts` (new; the real loop with every real module; its limit the
+  named `REAL_RIDE_MS` of 240,000): land 1, both forms of its Warlord, both seeds of the bed, a knight who
+  rides (the bed's kiter) and THE STILL KNIGHT (no input but his answers to a hand or a chest): eight rides,
+  each through eight tells with living guards. The hand of the measure is that of
+  `warlord-sent-ride.test.ts` (the wave's clock put a tick before the fight, his health filled before every
+  tick), said at the file's head.
+  - Eight tests, one a ride: on every tick of a tell each living guard carries the place the keep from the
+    knight (or the place on the ring's wall, below) and a harmless touch; no step of a walking guard leaves
+    the place its step read farther but where a body presses on it; no guard begins a card at a step that
+    read the hold; the tick the tell ends no guard is sent, held or harmless.
+  - CASE (1), THE STILL KNIGHT, four tests: a guard that walks and stands nearer than the keep when a tell
+    begins ends the tell farther off than it began and no farther than the keep; some stand on their place,
+    the keep from him to a hair, at a tell's last tick; a walking guard no body presses is never nearer him
+    than it began and than the keep; after the tell guards come nearer him than they stood at its last tick
+    and begin cards again (no guard stays sent).
+  - Its middle, "no guard hurts him to the last step of the tell": for the cards it is the test above (none
+    begun); for TOUCH it is an `it.todo` BY NAME, as ordered, until the reader of `harmlessAt` is on the
+    join. The word itself (`harmlessAt` true on every guard on every tick of a tell) is held now.
+  - CASE (2), one test: a guard whose own card is under way when the tell begins plays it out in its order
+    (tell, strike, recovery) and walks only after; every strike of a guard that lands inside a tell is of a
+    card under way when the tell began; the counts are printed ride by ride (below).
+- `tests/sim/boss/warlord.test.ts`, on the fixture: the todo of l.485 is four tests (the place of each
+  guard on every tick, on its side, a pair of its own, harmless a tick ahead, following a knight who rides,
+  the guard on his own place, both words off at the tell's end; the ring's wall; a Rise again and the death
+  in a tell; a data set that names no `warlord.guard_keep_L`) and two todos by name (below).
+- `tests/sim/boss/beat.test.ts`, ONE TEST REWORDED, NO CHECK TAKEN AWAY: "a Warlord that sends no guard and
+  pauses none writes none of the three words" through two whole loops is now: no body carries `goTo` or
+  `harmlessUntil` on a tick that is no tell of its own, none carries `pausedUntil` ever, and in its tells
+  its own living guards alone carry the two. Why: the keep writes the two words in every tell with guards.
+  WHAT THIS UNSAYS of the O297 block below: "a ride with no sent and no paused guard hashes as before" is
+  true of a001a4c3 and NOT of this tree: every ride with a Warlord's tell among living guards moves (the
+  replay, below).
+
+### CASE (2) and the two things to state (MEASURED by the test's own print on dfcf63b2, in the folder's run)
+
+The eight rides, 64 tells with living guards (eight a ride):
+
+- STRIKES OF GUARDS THAT LANDED ON THE KNIGHT INSIDE A TELL: 3, in 3 of the 64 tells, all in the plain form,
+  seed 20261202, each of a card under way at the tell's first tick; none of a card begun in a tell.
+  - the knight who rides: the roar's tell 1763 to 1816: guard 3, already in its strike, lands Hook on 1763.
+  - THE STILL KNIGHT: the call's tell 1393 to 1452: guard 5, in its own tell, lands Shield Shove on 1449.
+  - THE STILL KNIGHT: the roar's tell 1537 to 1590: guard 3, in its own tell, lands Hook on 1569.
+  In the other six rides: 0. goTo breaks no card off (the enemies' reader: "a card under way runs out").
+  This is the lead's reading (b); the count is here so that it can be judged later.
+- TOUCHES OF GUARDS INSIDE A TELL, on this tree, which has no reader of `harmlessAt`: THE STILL KNIGHT 10, 9,
+  11 and 11 in his four rides (41 in 32 tells); the knight who rides 0 in his four. They are guards that
+  stood on him or were pressed on him by the crowd as the tell began and walk out. With the reader (the
+  rider and field builder's `65b58c120118d92e9f44601d5adc5f103433a8ef`, not on this tree) they deal
+  nothing; that is the todo.
+- A KNIGHT WHO RIDES INTO A SENT GUARD IN A TELL: meets a body that is harmless by touch for that tick
+  (`harmlessAt`), as ruled in (a); on this tree, with no reader, its touch still hurts (STATED from the code:
+  `src/sim/rider/index.ts` asks `e.contact` and `e.gone` alone). The guard does not give way to him beyond
+  its walk to its place, which lies the keep from where he stands on that tick.
+
+### NOT BUILT, todo by name in `tests/sim/boss/warlord.test.ts`
+
+- "Only one guard attack is allowed at a time" (l.485): the plan names no order of the guards' turns. Whose
+  card is under way a boss can read (`Enemy.act`, E15) and a turn it can give by the hold
+  (`Enemy.holdAttackUntil`); asked of the lead as the next row, with my pick.
+- "none may cut off the rider's way out" (l.485): the plan names no measure of a way out cut off.
+
+### MEASURED on `dfcf63b2c6476b67c9350c916e3eb412c8a9a295`, each alone, niced 15, one after another
+
+| What | When (AM MT, Dec 7) | Result |
+| --- | --- | --- |
+| tsc --noEmit | before the commit | exit 0 |
+| `tests/sim/boss` | 3:17:54 to 3:26:09 | 289 files (285 passed, 4 skipped); 4,750 passed, 37 skipped, 13 todo, 0 failed |
+| the quick list | 3:26:36 to 3:37:22 | 174 files; 1,687 passed, 37 skipped, 4 todo, 0 failed |
+| `tests/sim/enemies` | 3:37:48 to 3:42:14 | 182 files; 5,574 passed, 1 skipped, 1 todo, 0 failed |
+| `npm run build` | 3:42:29 to 3:42:55 | exit 0; dist 987 files, 151,858,719 B |
+| the whole replay, sixteen rides, twice, all rates | 3:43:06 to 4:33:59 | exit 1; 10 of 16 equal; the log is line for line that of the O297 hand-in (c58c1da5 under a001a4c3) but for the name of the record |
+
+Against a001a4c3's folder (288 files, 4,733 passed, 11 todo): one file, 17 tests and 2 todos more. Beside
+the folder's run I pushed the two commits (one git push, `GIT_NO_LAZY_FETCH=1`); nothing else ran beside any
+of the five.
+
+### THE MOVERS (the replay; nothing stored by me)
+
+THE KEEP MOVES NONE OF THE SIXTEEN STORED RIDES. MEASURED: the replay's log on dfcf63b2 against the log of
+the O297 hand-in (the cure c58c1da5 under a001a4c3; 1:59:50 to 2:51:50 AM MT), by `diff`: one line differs, the
+last, in the name of the record's file. Every first unequal checkpoint and every played hash is the same.
+I expected `judged/la1-10-all-seed-20261203-ipad` to move earlier than its checkpoint 66 and it does not.
+
+WHY, STATED from a probe of mine that is not committed (the ride's file played on this tree's loop, the
+fight's bag read after every step, 107 s): LA1.10's Warchief fight stands from world tick 18180 to 19131 and
+holds four tells of his own (the call at 18240, the roar at 18500, the muster at 18710, the call at 19115);
+at the first tick of each NO guard of his lives (0 of 0 in the bag; four at the most between them): the
+rider of that ride (`all`) fells them before the next tell. So no guard carries the keep in it.
+
+So the sha moves what the line under it moves and no more: the SIX of 0c9cf86c, at the same first ticks.
+
+| Ride | First unequal checkpoint | Step | World tick |
+| --- | --- | --- | --- |
+| `judged/la1-10-all-seed-20261203-ipad` | 66 of 191 | 19297 | 18793 (recorded 698a68b76199b52c, played c92404c10d3af460; two plays equal, end hash 9972a6f037d51de4) |
+| `replays/la1-5-all-seed-0` | 47 of 140 | 14121 | 13800 |
+| `judged/la1-5-none-seed-20261202-ipad` | 37 of 43 | 14728 | 14588 |
+| `judged/la1-5-none-seed-20261202-phone-sideways` | 37 of 42 | 14080 | 13920 |
+| `judged/la1-5-none-seed-20261202-phone-upright` | 36 of 43 | 14054 | 13914 |
+| `judged/la1-5-none-seed-20261202-wide` | 36 of 40 | 14052 | 13912 |
+
+The ten of la1-1 PASS. A ride made anew with a rider who leaves guards alive into a tell WILL differ from
+one made on a001a4c3 (the eight rides of the test above are such). Free disk at the replay's end: 2,217 MB.
+
+### One commit over the measured tree, no code in it
+
+`3d9185c8b9c138e4ecf3869ab29303b630d47e54`: three comment lines of `warlord.ts` and the name of one `it.todo`. They
+said "the contract shows no boss which guard's card is under way". That was WRONG and mine: `Enemy.act` (E15)
+shows it, and a turn can be given by the hold. What l.485's "only one guard attack is allowed at a time"
+lacks is the plan's order of the turns; it is asked of the lead as the next row. On 3d9185c8, 4:37:59 to
+4:38:07 AM MT: tsc exit 0; the three files of the keep 168 passed, 4 todo, 0 failed. The folder, the quick
+list, the enemies' folder, the build and the replay were NOT run again on it; the join is measured whole.
+
+### PICKS
+
+One new, marked in the code with its undo: `src/sim/boss/warlord.ts` at `keepPlace` (ENEMIES-bosses.md l.485
+names no place for a guard whose side of the knight ends at the ring's wall nearer than the keep): the
+place on the wall where its body meets it, on the line from the ring's middle through the place asked. Two
+that were picks of mine at 3:10 AM MT are the lead's rulings now and stand in the code as such (from the
+knight; harmless by touch).
+
+THE COUNT, said straight: my blocks below say 15 for the seat (4 `bombardier.ts`, 1 `warlord-la1.ts`, 10
+`warlord.ts`). MEASURED now by `git diff 82bb6099..HEAD`, lines added that open a PICK: 19 (4, 1, 14). One of
+the 14 is the new one; the other three over my 10 are among the four of the standard's fall and the heave's
+facing (c4c9bd0a, 0626ef28), which are in the diff over this main. UNKNOWN which count the landing's tool
+gives; I do not run it.
+
+### NOT RUN
+
+The whole `npm test` (the lead's rule of T51); plan-values --check. No stored ride recorded.
+
+### A STAMP SLIP
+
+My line to the lead stamped 3:04 AM MT said the rider and field builder had his mail at 3:03 AM MT; it had
+gone to `/root/riders_builder` (the test riders' builder, who wrote nothing and said so at 3:06 AM MT). Sent
+again to `/root/rider_field_builder` at 3:06:19 AM MT, the lead told at 3:07 AM MT.
+
+
 ## J2: O297, THE WRITER'S PART: the Warlord writes `Enemy.goTo`, `Enemy.harmlessUntil` and `Enemy.pausedUntil` on its guards; a sent guard is held at its next step (the lead's words of Dec 7, 2026, 1:13 and 1:23 AM MT; written written 2:53 AM MT)
 
 Signed J2. ONE sha for the round after the movers round (T56). It stands over the seat's `0c9cf86c93cd319b3c2eae414397e31423ddc764`
