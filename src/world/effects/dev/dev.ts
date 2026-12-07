@@ -63,6 +63,7 @@ import { lanceTimes } from '../../../sim/weapons/knight_lance';
 import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
 import { MUSTER_TRIAL, musterBandTrial } from './muster';
+import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../muster';
 import type { MusterLook } from './muster';
 import { KEG as KEG_LOOK, KEG2 as KEG2_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll, kegSize, kegView, kegViewAt, rollFrame } from './kegs';
 import { BOMBARDIER_KEY } from '../../../sim/boss/bombardier';
@@ -363,7 +364,7 @@ let quarrelled: Quarrelled | null = null;
  * capsule the scene lists today in its place; `mark`: the marks alone.
  */
 const MUSTER_STAND_IN_ID = Number.MAX_SAFE_INTEGER - 7100;
-type MusterShow = MusterLook | 'Ag' | 'Bg' | 'Cg' | 'today' | 'mark';
+type MusterShow = MusterLook | 'Ag' | 'Bg' | 'Cg' | 'today' | 'mark' | 'game';
 type Mustered = { tick: number; hazards: unknown[]; items: WorldItem[]; show: MusterShow; was: { kind: WorldKind; look: string; form: string; painter: WorldPainter }[] };
 let mustered: Mustered | null = null;
 
@@ -2159,7 +2160,9 @@ const effectsDev = {
     const list = (scene as unknown as { model: { out: DrawItem[] } }).model.out;
     const mine = list.filter((it) => it.id === MUSTER_STAND_IN_ID || it.id === MUSTER_STAND_IN_ID - 1);
     const last = mine.length ? mine[mine.length - 1]!.id : -1;
-    const band = opts.show === 'today' || opts.show === 'mark' ? null : musterBandTrial(opts.show.charAt(0) as MusterLook, opts.show.endsWith('g'));
+    // `game`: the game's own line of the band as the register answers it for the scene's words (src/world/effects/muster.ts), not a trial
+    const band = opts.show === 'today' || opts.show === 'mark' ? null : opts.show === 'game' ? lookFor(MUSTER_BAND_KIND as WorldKind, MUSTER_BAND_LOOK, MUSTER_BAND_FORM)
+      : musterBandTrial(opts.show.charAt(0) as MusterLook, opts.show.endsWith('g'));
     const seen = new Set<string>();
     for (const it of mine) {
       const key = `${it.kind}|${it.look}|${it.form}`;

@@ -21,6 +21,7 @@ import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
 import { SMITE, smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_FRAMES, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
+import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterBand } from './muster';
 import { greatswordReach, lanceBand } from './reach';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 import { WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
@@ -561,11 +562,17 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // The pennant of a body the Rally stands on (status.ts; RULED 5 and 6 of the same mail). The look is the
   // scene's when it lists it; on a tree before it no item carries this look and the line answers nothing.
   paint(PACK, STATUS_KIND as WorldKind, RALLIED_LOOK, any, rallyPennant(pennantFacts()));
+  // The pale band of the Muster Line (muster.ts; the lead's ruling of Dec 6, 2026, 4:51 PM MT: look B, grown). The kind, the look and the form
+  // are the scene builder's words of 4:15 PM MT: on a tree before the scene lists the row no item carries them and the line answers nothing.
+  // Named in the form `live` alone, the form the scene lists. NOTE for the scene: the death's line of every look above answers this look too, so
+  // `lookFor` is never null for it; the band's own line is known by these exported words, or by a painter other than that of a look no one names.
+  paint(PACK, MUSTER_BAND_KIND as WorldKind, MUSTER_BAND_LOOK, MUSTER_BAND_FORM, musterBand());
   // An enemy's shot in flight (shots.ts; the lead's ruling of Dec 5, 2026, 6:15 AM MT: "YES, build arrowed ...
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
 }
 
 export { PART };
+export { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK };
