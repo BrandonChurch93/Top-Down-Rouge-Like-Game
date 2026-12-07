@@ -21,6 +21,13 @@
 // It is a STAND-IN (rowOf: "a STAND-IN, a capsule across the march whose far round end touches the wall
 // from inside"), never shown as art: the band's own picture is the effects' painter's, in a round he names.
 //
+// THE BAND'S OWN PICTURE (the answers to the effects' painter of Dec 6, 2026, 4:16 PM MT; his ask of 4:50 PM
+// MT): where a painter answers the kind `burst`, the look 'muster.band' and the form 'live', the band is
+// listed for it in place of the plain capsule, in the same place of the order, under the hazard's id: the
+// capsule's two ends and its radius, the march's way in `angle` (musterWay), the share of the march done in
+// `t`, the side in `value` (musterSide: 1 or -1, the way out from the gap is (-sin(angle), cos(angle)) *
+// value; on a disc too), the hazard's two ticks. No painter answers it today: the plain capsule stands.
+//
 // WHAT IS READ, and nothing of the fight's bag: the hazard alone (its owner, its name, its phase, its shape).
 // PICKS (each the easiest to undo):
 //  - THE ROW IS KNOWN BY ITS NAME (`attack`, the kit card's: as the Great Barrel is, kegs.ts, standingKegOf):
@@ -62,4 +69,39 @@ export function musterRowOf(h: Hazard): MusterRow | null {
   const s = h.shape;
   if (s.kind !== 'capsule' || !(s.r > 0)) return null;
   return s;
+}
+
+/**
+ * The march's way of a row, in radians as atan2(y, x) measures it: the way of the hazard's printed mark,
+ * whose box runs along the march (src/sim/boss/warlord.ts, sideMark).
+ * PICK (a hazard says no way of its march): with no box, a quarter turn back from the way out of the gap
+ * (the capsule's first end to its second), so that a side of 1 is the way out; a disc with no box: 0.
+ */
+export function musterWay(h: Hazard, row: MusterRow): number {
+  const s = h.mark?.shape;
+  if (s !== undefined && s.kind === 'box' && (s.hx !== 0 || s.hy !== 0)) return Math.atan2(s.hy, s.hx);
+  const ax = row.x1 - row.x0;
+  const ay = row.y1 - row.y0;
+  return ax !== 0 || ay !== 0 ? Math.atan2(-ax, ay) : 0;
+}
+
+/**
+ * The side of a row (the effects' painter's ask of Dec 6, 2026, 4:50 PM MT): 1 or -1, so that the way out
+ * from the gap is (-sin(way), cos(way)) * side. From the capsule where it has a length: the way from its
+ * first end, the gap's, to its second, the wall's (the role's maker's word of 4:56 PM MT: "the first end the
+ * gap's, the second the wall's"). A capsule the rules cut to a disc says no way.
+ * PICK (the hazard says no side, and the fight's bag is not read): then by the printed mark, the side of the
+ * march's line through the ring's middle (`cx`, `cy`) on which the middle of its box lies: a side's floor
+ * runs from the gap's edge to the wall on its own side. 0 where neither says it (no box, or its middle on
+ * that line): the painter then draws the band as of 1.
+ */
+export function musterSide(h: Hazard, row: MusterRow, way: number, cx: number, cy: number): number {
+  const nx = -Math.sin(way);
+  const ny = Math.cos(way);
+  let across = nx * (row.x1 - row.x0) + ny * (row.y1 - row.y0);
+  if (across === 0) {
+    const s = h.mark?.shape;
+    if (s !== undefined && s.kind === 'box') across = nx * (s.x - cx) + ny * (s.y - cy);
+  }
+  return across > 0 ? 1 : across < 0 ? -1 : 0;
 }

@@ -49,7 +49,7 @@ import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
-import { musterRowOf } from './muster-band';
+import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterSide, musterWay } from './muster-band';
 import { arenaBandL } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
@@ -3243,7 +3243,7 @@ export class SceneModel {
     if (fight) this.gust(state, fight, now, a);
     // The Muster Line's row where it hurts (muster-band.ts; the lead's rulings of Dec 6, 2026, 3:14 and
     // 3:19 PM MT): over every mark's fill, the gust's too, and under every body.
-    if (fight) this.musterBands(state);
+    if (fight) this.musterBands(state, now, a);
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
     // 2026, 9:02 AM MT: "those two looks before the bodies"; kinds.ts, GROUND_SHAPE_LOOKS): under every body,
@@ -4446,20 +4446,36 @@ export class SceneModel {
    * floor still to be struck, is listed before it among the marks (hazard). A STAND-IN, never shown as art.
    * The locked ring's fence is said on it as on every mark of the ground (hazard, fenceOf).
    */
-  private musterBands(state: State): void {
+  private musterBands(state: State, now: number, a: number): void {
+    // THE BAND AS THE EFFECTS' PAINTER'S PICTURE (muster-band.ts, MUSTER_BAND_LOOK; the scene's answers to him
+    // of Dec 6, 2026, 4:16 PM MT and his ask of 4:50 PM MT): where a painter answers it, the band is listed
+    // for it IN PLACE OF the plain capsule, in the same place of the order: the capsule's two ends and its
+    // radius, the march's way in `angle`, the share of the march done in `t` (from the tick the side went
+    // live to its end, at this picture), the side in `value` (musterSide), the hazard's two ticks.
+    const painted = lookFor(MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM) !== null;
+    const ring = state.boss?.ring;
     for (const h of state.hazards) {
       const row = musterRowOf(h);
       if (row === null) continue;
-      const it = this.item('hazard', h.id, row.x0, row.y0, row.r);
+      const it = this.item(painted ? MUSTER_BAND_KIND : 'hazard', h.id, row.x0, row.y0, row.r);
       it.x2 = row.x1;
       it.y2 = row.y1;
-      it.form = h.phase;
-      it.t = 1;
-      it.look = hazardLook('capsule', h.class);
       it.liveAt = h.liveAt;
       it.endAt = h.endAt;
-      // Seen and hurting no more (WorldItem.seen): the band says it as the side's mark does.
-      if (seenSpent(h)) it.seen = 'spent';
+      if (painted) {
+        it.look = MUSTER_BAND_LOOK;
+        it.form = MUSTER_BAND_FORM;
+        it.angle = musterWay(h, row);
+        it.value = ring ? musterSide(h, row, it.angle, ring.x, ring.y) : musterSide(h, row, it.angle, row.x0, row.y0);
+        it.t = h.endAt > h.liveAt ? clamp01((now + a - h.liveAt) / (h.endAt - h.liveAt)) : 1;
+        if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+      } else {
+        it.form = h.phase;
+        it.t = 1;
+        it.look = hazardLook('capsule', h.class);
+        // Seen and hurting no more (WorldItem.seen, on the rows hazard and warning): the band says it as the side's mark does.
+        if (seenSpent(h)) it.seen = 'spent';
+      }
       if (this.fenceStands) {
         const f = this.fence;
         if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, true) > f.r) it.paintCut = this.fenceCut;
