@@ -13,6 +13,24 @@ and A 41deb661, taken for the round after T55, are not touched). The sha adds on
 picture and this report: NO CODE OF THE GAME, NO TEST, so the list, tsc and the build were NOT RUN for it.
 The whole npm test: NOT RUN. Stored rides: NOT PLAYED. Takes: 0 made, 0 kept.
 
+ADDED 12:01 AM MT Dec 7 (clock read), a second sha on this branch, the script alone and this note; no mail:
+the script made ready for a boss's mark and for the computer's window before the flip. All figures STATED.
+- `--bare <label>`: a still of the same ride with no mark; a flat colour that still wears about the mark's
+  place there is not the lines'. Needed where a prop of flat colour stands by: about the Giant Gargoyle
+  Hound's lanes (card G2, LA1.2, my old stills of MARKS 95's probe, computer 1920x1080) the arena's wall
+  wears two flat colours on more px than the pale line, and the script first took the wall's dark for the
+  pale line. With `--bare after-next` it reads dark #240812 and pale #ff9eb5 there too, one patch of 2,821 px.
+- `--about x0,y0,x1,y1`: the mark's whereabouts in px by hand, where a probe's JSON holds no places (my G2
+  probe wrote none; it writes them now, in /tmp, in no sha).
+- a tile's place on the sheet is as wide as the words under it where the mark is small.
+- On G2's lanes (no weapon's shape over them in these stills): c-010 0 px gone; c-012 92, c-020 307, c-024
+  247 px gone under the giant's and the knight's bodies: the px the two boxes must hold on the flip. On the
+  strike's first tick (c-028) 1,724 dark px count as gone: the dark line is laid pale on that tick (the rim
+  accent), so a still of a first tick is no still for this count; said here, not cured.
+- V1 on the computer's window (the stills of MARKS 95, 1920x1080): the loop is 4,828 px; strike-02 to -08
+  count 0 gone, strike-09 to -20 count 131 to 669 px gone, the same 12 ticks as on the upright phone.
+- The sheet of MARKS 102 made again by the changed script is the committed file byte for byte (cmp).
+
 THE SCRIPT, `src/world/marks/dev/edges-game-sheet.py` (MEASURED that it ran, 11:45 to 11:52 PM MT, alone,
 niced; its figures are STATED: the script's own read, no test holds them):
 - it reads the stills of a filming probe and the JSON beside them; no number of the game is typed in it;

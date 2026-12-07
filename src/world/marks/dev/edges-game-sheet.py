@@ -3,7 +3,7 @@
 
     python3 -B src/world/marks/dev/edges-game-sheet.py --dir <stills> --stem <window>-<steer>
         --without <label> [<label> ...] --with <label> [<label> ...] [--expect red|none]
-        [--title <words> --out <sheet.png> [--note <words>] ...]
+        [--bare <label>] [--about <x0>,<y0>,<x1>,<y1>] [--title <words> --out <sheet.png> [--note <words>] ...]
 
 The lead's order of Dec 6, 2026, 10:03 PM MT: "the two edge lines of every danger mark are drawn above every
 weapon shape"; its acceptance: "a strip of the game through a Greatsword cut over V1s fan with the switch on,
@@ -11,12 +11,15 @@ the lines equal with and without the weapon"; his word of 11:41 PM MT: "the scri
 px of the two lines, red on the stills of MARKS 97, none outside the two boxes on his flip".
 
 It reads the stills of a filming probe and the JSON beside them (stills[]: label, tick, view, marks[] with
-`places`, and `boxes` where the probe wrote them). Everything else is read from the DRAWN pictures:
+`places`, and `boxes` where the probe wrote them; a probe that writes no places is helped by --about, the
+mark's whereabouts in px of the first still, by hand). Everything else is read from the DRAWN pictures:
 
   the lines' two colours   the two colours most px wear about the mark in the first still of --without (the
-                           lines are flat colour; the fill, the ground and the bodies are not);
-  the lines                the largest joined patch of those two colours there: the dark outer line and the
-                           pale inner one, a loop about the mark;
+                           lines are flat colour; the fill, the ground and the bodies are not). Where a
+                           prop of flat colour stands by (an arena's wall), --bare names a still of the
+                           same ride with no mark: a colour that still wears there is not the mark's;
+  the lines                the largest joined patch of those two colours: the dark outer line and the pale
+                           inner one, a loop about the mark;
   a still's shift and turn the picture of the game moves and leans from tick to tick (the shake at a strike
                            and a hit), so the lines are laid on each other still turned about their own
                            middle and shifted by whole px, at the turn and the shift at which most of their
@@ -54,6 +57,8 @@ ap.add_argument('--expect', choices=('red', 'none'))
 ap.add_argument('--title')
 ap.add_argument('--out')
 ap.add_argument('--note', action='append', default=[])
+ap.add_argument('--bare', help='a still of the same ride with no mark: its flat colours are not the lines\'')
+ap.add_argument('--about', help='x0,y0,x1,y1 in px of the first still: where the mark lies, where the JSON holds no places')
 # Reaches of the PICTURE, none of the game.
 ap.add_argument('--reach', type=int, default=2, help='how near a px of the same colour must lie, in px')
 ap.add_argument('--shift', type=int, default=48, help='how far a still is tried against the first, in px')
@@ -63,6 +68,10 @@ if (a.title is None) != (a.out is None):
 
 # The turns tried: so many steps of so many degrees either way, then each step in so many finer ones.
 TURN_STEP, TURN_STEPS, TURN_FINE = 0.1, 20, 5
+# The lines' colours are looked for among so many of the colours most px wear about the mark; the lesser of
+# the two holds at least this share of their patch (a line beside a line, not a speck beside a slab); with
+# --bare a colour is the mark's own where the still with no mark wears at most this share of its px.
+FLAT, LESSER, BARE = 8, 0.15, 0.1
 PAD = 14                 # the px of picture left about the lines' box in a tile
 MARKER = (255, 226, 0)   # a gone px on the lower tiles: a colour of the sheet, not of the game
 GREY = {0: (96, 96, 104), 1: (222, 222, 226)}  # the dark line and the pale one where they stand
@@ -82,30 +91,44 @@ def still(label):
 # THE FIRST STILL WITHOUT: where the mark lies (the JSON's places, widened by half its own size each way).
 first, first_rgb, first_key = still(a.without[0])
 H, W = first_key.shape
-marks = [m for m in first['marks'] if m.get('places')]
-if not marks:
-    raise SystemExit(f'{WHO}: REFUSED: the still "{a.without[0]}" holds no mark with its places')
-view = first['view']
-k = W / view['w']
-px = [((p['x'] - (view['x'] - view['w'] / 2)) * k, (p['y'] - (view['y'] - view['h'] / 2)) * k) for p in marks[0]['places'].values()]
-xs, ys = [p[0] for p in px], [p[1] for p in px]
-grow = max(max(xs) - min(xs), max(ys) - min(ys)) / 2
-bx0, bx1 = max(0, int(min(xs) - grow)), min(W, int(max(xs) + grow))
-by0, by1 = max(0, int(min(ys) - grow)), min(H, int(max(ys) + grow))
+if a.about:
+    # By hand: the JSON of this probe holds no places of the mark.
+    bx0, by0, bx1, by1 = (int(v) for v in a.about.split(','))
+    if not (0 <= bx0 < bx1 <= W and 0 <= by0 < by1 <= H):
+        raise SystemExit(f'{WHO}: REFUSED: --about {a.about} is no box of a still of {W}x{H}')
+else:
+    marks = [m for m in first['marks'] if m.get('places')]
+    if not marks:
+        raise SystemExit(f'{WHO}: REFUSED: the still "{a.without[0]}" holds no mark with its places: name the mark\'s whereabouts by hand with --about')
+    view = first['view']
+    k = W / view['w']
+    px = [((p['x'] - (view['x'] - view['w'] / 2)) * k, (p['y'] - (view['y'] - view['h'] / 2)) * k) for p in marks[0]['places'].values()]
+    xs, ys = [p[0] for p in px], [p[1] for p in px]
+    grow = max(max(xs) - min(xs), max(ys) - min(ys)) / 2
+    bx0, bx1 = max(0, int(min(xs) - grow)), min(W, int(max(xs) + grow))
+    by0, by1 = max(0, int(min(ys) - grow)), min(H, int(max(ys) + grow))
 near = first_key[by0:by1, bx0:bx1]
 colours, counts = np.unique(near, return_counts=True)
-two = colours[np.argsort(counts)[-2:]]
+flat = [(int(c), int(n)) for c, n in zip(colours[np.argsort(counts)[-FLAT:]], np.sort(counts)[-FLAT:])]
+if a.bare:
+    # The colours the mark brings: worn about it with the mark, and by next to no px there with none.
+    bare_key = still(a.bare)[2][by0:by1, bx0:bx1]
+    flat = [(c, n) for c, n in flat if np.count_nonzero(bare_key == c) <= BARE * n]
+if len(flat) < 2:
+    raise SystemExit(f'{WHO}: REFUSED: fewer than two flat colours about the mark are the mark\'s own: no two lines are read')
 lum = lambda c: (c >> 16) + ((c >> 8) & 255) + (c & 255)
-DARK, PALE = sorted((int(c) for c in two), key=lum)
+DARK, PALE = sorted((c for c, _ in flat[-2:]), key=lum)
 labels, n = ndimage.label(np.isin(near, (DARK, PALE)), structure=np.ones((3, 3)))
 sizes = ndimage.sum(np.ones_like(labels), labels, range(1, n + 1))
 loop = labels == 1 + int(np.argmax(sizes))
+both = [int(np.count_nonzero(loop & (near == c))) for c in (DARK, PALE)]
+if min(both) < LESSER * sum(both):
+    raise SystemExit(f'{WHO}: REFUSED: the largest patch of the two colours most px wear about the mark (#{DARK:06x}, #{PALE:06x}) is of one of them alone '
+                     f'({both[0]} and {both[1]} px): no two lines are read' + ('' if a.bare else '; a prop of flat colour may stand by: name a still of the same ride with no mark by --bare'))
 LY, LX = np.nonzero(loop)
 LY, LX = LY + by0, LX + bx0
 REF = first_key[LY, LX]
 CLASS = (REF == PALE).astype(int)  # 0 the dark line, 1 the pale
-if not (CLASS == 0).any() or not (CLASS == 1).any():
-    raise SystemExit(f'{WHO}: REFUSED: the largest patch of the two colours about the mark holds one colour only: no two lines are read')
 print(f'{WHO}: the lines as drawn in "{a.without[0]}": dark #{DARK:06x} {int((CLASS == 0).sum())} px, pale #{PALE:06x} {int((CLASS == 1).sum())} px, '
       f'one patch of {len(REF)} px in x {LX.min()}..{LX.max()}, y {LY.min()}..{LY.max()} ({n} patches of the two colours about the mark)')
 if LX.min() - a.shift - PAD < 0 or LX.max() + a.shift + PAD >= W or LY.min() - a.shift - PAD < 0 or LY.max() + a.shift + PAD >= H:
@@ -168,7 +191,8 @@ def read(label):
 
 def says(r, short=False):
     g, out = r['gone'], r['gone'] & ~r['inside']
-    seen = (r['s']['marks'][0].get('seen') if r['s']['marks'] else None) or 'no mark'
+    m = r['s']['marks']
+    seen = (m[0].get('seen') or m[0].get('phase') or 'a mark') if m else 'no mark'
     line = f'{seen}: {int(g.sum()):,} px gone' if short else f'{r["label"]}, tick {r["s"]["tick"]}, {seen}: {int(g.sum()):,} px of the lines gone ({int((g & (CLASS == 0)).sum()):,} dark, {int((g & (CLASS == 1)).sum()):,} pale)'
     if r['boxes']:
         line += f', {int(out.sum()):,} outside the boxes'
@@ -224,7 +248,12 @@ if a.out:
     TW, TH = x1 - x0, y1 - y0
     foot = [f'Lower tiles: the two lines as drawn in "{a.without[0]}", laid at each still\'s own shift and turn.',
             f'Grey: a px of the line\'s colour stands within {a.reach} px. Yellow: none does (gone). Blue: a box of the JSON.', verdict + '.']
-    SW = GAP + (TW + GAP) * len(tiles)
+    upper = lambda r: ('WITHOUT the weapon: ' if r in without else 'WITH: ') + f'{r["label"]}, tick {r["s"]["tick"]}, shift ({r["dx"]}, {r["dy"]}) px, turn {math.degrees(r["turn"]):+.2f}'
+    rows = [(tiles, [upper(r) for r in without + with_]), (lines_only, [says(r, True) for r in without + with_])]
+    measure = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    # A tile's place is as wide as the tile, or as the widest words under a tile where the mark is small.
+    SLOT = max(TW, max(int(measure.textlength(w, font=font)) + 1 for _, words in rows for w in words))
+    SW = GAP + (SLOT + GAP) * len(tiles)
     SH = 12 + LINE + 4 + LINE * len(a.note) + 8 + 2 * (TH + LINE + 12) + LINE * len(foot) + 12
     sheet = Image.new('RGB', (SW, SH), BG)
     dr = ImageDraw.Draw(sheet)
@@ -234,15 +263,11 @@ if a.out:
         dr.text((GAP, y), note, font=font, fill=DIM)
         y += LINE
     y += 8
-    for row, name in ((tiles, lambda r: ('WITHOUT the weapon: ' if r in without else 'WITH: ') + f'{r["label"]}, tick {r["s"]["tick"]}, shift ({r["dx"]}, {r["dy"]}) px, turn {math.degrees(r["turn"]):+.2f}'),
-                      (lines_only, lambda r: says(r, True))):
-        for i, (r, t) in enumerate(zip(without + with_, row)):
-            x = GAP + i * (TW + GAP)
+    for row, words in rows:
+        for i, (t, say) in enumerate(zip(row, words)):
+            x = GAP + i * (SLOT + GAP)
             sheet.paste(t if isinstance(t, Image.Image) else Image.fromarray(t), (x, y))
-            words = name(r)
-            if dr.textlength(words, font=font) > TW:
-                raise SystemExit(f'{WHO}: REFUSED: the words under a tile are wider than the tile: "{words}"')
-            dr.text((x, y + TH + 3), words, font=font, fill=INK)
+            dr.text((x, y + TH + 3), say, font=font, fill=INK)
         y += TH + LINE + 12
     for i, line in enumerate(foot):
         dr.text((GAP, y + i * LINE), line, font=font, fill=INK)
