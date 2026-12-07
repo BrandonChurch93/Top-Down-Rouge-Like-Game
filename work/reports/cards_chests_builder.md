@@ -2,6 +2,14 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 7, 2026, 6:22 AM MT: 85ef0b75 TAKEN for the round after; the standing knight waits on the lead's ruling; my owed rows read
+
+- THE LEAD (6:21 AM, STATED): 85ef0b75002470a96ec8e9bd088072472b24b36b is TAKEN for the round after; my correction of the line numbers is read; the standing knight's figures are taken as STATED and his ruling is owed (he reads ENEMIES-bosses.md l.128 and BALANCE-feel.md l.250 first, then one mail to me and to J2). I build no number on it before that.
+- MY OWED ROWS, read in OWED rev 167 (agent/phase2-map 86ca4995e0be781dc9b6b8c046f80d69a1795f44, work/OWED.md, by the API, no fetch; STATED): ten rows under E, none waits on me alone: O53 and O54 on the weapons' builder; O196 on the scaffold's and the apps' builders; O336 on the lead (Phase 4); O1383 and O1865 on the lead; O1580 not owed; O1758 and O1785 on the second screens' helper (and the sheets' builder).
+- O946, ONE THING OF MINE FOUND DONE (READ on the tree of 85ef0b75, whose one commit over main 82bb6099 does not touch these files): the PICK mark's comment says RULED BUILD-41B 3 at src/sim/boss/marksman-la3.ts l.30 and src/sim/boss/marksman-la2.ts l.30. What stays of the row is the play review of Acid Backwash, not mine to run. One line to the mapper.
+- OWED BY ME, NOT YET DUE: the two stale WAITS comments of warlord-la3.ts and warlord-la4.ts when J2's a001a4c3 is on main; O1856's one line after the apps' builder's fact; O1758's test over the helper's and the sheets' builder's sha.
+- NOT RUN: anything since the hand-in. Disk 2,812 MB free at my last reading.
+
 ## Dec 7, 2026, 6:11 AM MT: HAND-IN 85ef0b75002470a96ec8e9bd088072472b24b36b: the Herald's stride at a standing knight is no step of his (warlord-la7-ride.test.ts)
 
 - THE LEAD (5:49 AM, STATED): YES to my pick: I mend ride() myself as J2 words it; the body's strides counted beside and printed; the two checks stand as worded; red first on one of my two seeds; ONE sha over main 82bb60995024b81c7349015be89c2c66b506280a, J2 merges it under his; one measure added: the standing knight (deepest inside the body circle, steps running), a number held only where a line of the plan says it.
