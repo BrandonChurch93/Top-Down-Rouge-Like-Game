@@ -227,7 +227,9 @@ describe.skipIf(!ASKED)('O790, a measure: the corners of a card\'s rectangle bes
       const u = unitOf(warlordOwn(f.fight).aim);
       const model = new SceneModel();
       model.tick(f.state, []);
-      const items = model.list(f.state, 0).filter((it) => of.some((h) => h.id === it.id) && (it.kind === 'hazard' || it.kind === 'shot' || it.kind === 'warning'));
+      // (A mark listed once more as its edges, kinds.ts, DrawItem.edges, is no second hazard: not counted; the
+      // scene builder's list, the lead's word of Dec 7, 2026, 11:53 AM MT.)
+      const items = model.list(f.state, 0).filter((it) => of.some((h) => h.id === it.id) && (it.kind === 'hazard' || it.kind === 'shot' || it.kind === 'warning') && it.edges !== true);
       return `${items.length} items of ${of.length} hazards: ` + items.map((it) => {
         const far = Math.max(away({ x: it.x, y: it.y }), away({ x: it.x2, y: it.y2 })) + it.size - ring.r;
         const mid = ((it.x + it.x2) / 2 - ring.x) * u.x + ((it.y + it.y2) / 2 - ring.y) * u.y;
