@@ -17,6 +17,8 @@ at every weight a style of src/data/ui/styles.json names, with the features the 
   ascent the height of the highest small letter with a stem (b, d, f, h, k, l) over the baseline, in em: higher
          than a capital in this face; the box of a word on a plate laid by its word's box is counted from it
   tails  for each letter with a tail (g, y, p, q, j), how far its ink reaches under the baseline, in em;
+  hangs  for every other character whose ink hangs under the baseline (a comma, a bracket, this face's capital J
+         and Q), how far, in em: deeper than HANG_TIMES the dip of the round capital, which stands on the line;
   rise, fall  the face's own line (hhea), in em: what the browser lays a line of it by.
 A character with no ink (the space) has its whole advance as its right side. Nothing here is a number of the
 game: ROUND is how fine the table is kept.
@@ -35,6 +37,8 @@ AXIS = 'wght'
 CAPITAL = 'H'                               # a capital with a flat head and foot
 FIGURES = '0123456789'
 TAILS = 'gypqj'                             # the letters with a tail (the lead's ruling of Dec 6, 2026, 4:09 AM MT)
+ROUND_CAPITAL = 'O'                         # a capital that dips under the line by its curve alone
+HANG_TIMES = 2                              # a character hangs where it dips more than so many times that curve's dip
 STEMS = 'bdfhkl'                            # the small letters that stand higher than a capital (the kit's rows (v), (w), (x) of Dec 6, 2026: a reader counts a word's height from them)
 
 
@@ -88,12 +92,17 @@ def main():
             if got is None: continue
             bounds, adv = got
             sides[ch] = [0, round(adv / em, ROUND)] if bounds is None else [round(bounds[0] / em, ROUND), round((adv - bounds[2]) / em, ROUND)]
+        def dip(ch):
+            got = ink(ch)
+            return 0 if got is None or got[0] is None else max(0, -got[0][1])
+
         table[str(weight)] = {
             'caps': round(ink(CAPITAL)[0][3] / em, ROUND),
             'figures': round(sorted(ink(ch)[0][3] for ch in FIGURES)[len(FIGURES) // 2] / em, ROUND),
             'ascent': round(max(ink(ch)[0][3] for ch in STEMS if ink(ch) is not None and ink(ch)[0] is not None) / em, ROUND),
             'sides': sides,
             'tails': {ch: round(-ink(ch)[0][1] / em, ROUND) for ch in TAILS if ink(ch) is not None and ink(ch)[0] is not None},
+            'hangs': {ch: round(dip(ch) / em, ROUND) for ch in chars if ch not in TAILS and dip(ch) > HANG_TIMES * dip(ROUND_CAPITAL)},
         }
     made = {
         '_note': 'Made by tests/ui/fit/face-ink.py; never edited by hand. Lengths in em.',

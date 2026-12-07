@@ -53,8 +53,9 @@ export function guarded(kind: WorldKind, painter: WorldPainter, plain: boolean =
           console.warn(`The marks' painter of the row ${kind} threw and the picture goes on: ${said}`);
         }
         // The pale line of a danger mark (addendum 029) has no plainest form: the mark itself stands under
-        // the bodies, and nothing but its pale edge is ever laid above them.
-        if (plain && it.size > 0 && !it.line) sink.add('edge', it.x, it.y, it.size, it.size, 0, NEUTRAL.outer, 1);
+        // the bodies, and nothing but its pale edge is ever laid above them. Nor have its edges above the
+        // weapons (WorldItem.edges): a plain rim there could lie over the rider.
+        if (plain && it.size > 0 && !it.line && !it.edges) sink.add('edge', it.x, it.y, it.size, it.size, 0, NEUTRAL.outer, 1);
       } catch {
         // Nothing more can be laid or said of this item: the picture goes on without it.
       }

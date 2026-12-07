@@ -13,6 +13,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
 import { PAINTED } from '../../../src/world/bodies/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
+import { settingWord } from '../../../src/data/index';
 import { regularBody, regularPainter, SHADOW_FRAME } from '../../../src/world/bodies/regular';
 import { GLASS, ICE, glassStands, iceVeil } from '../../../src/world/bodies/ice';
 import type { FrameBook, FrameFacts } from '../../../src/world/bodies/regular';
@@ -24,6 +25,8 @@ vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 /** The tint that leaves a picture as it is (the contract's plain tint). */
 const WHITE = 0xffffff;
+/** The colour of a hit's pulse: the setting HitFlash_rgb of the data as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md), read by its name here and not from the painter. */
+const PULSE = parseInt(settingWord('HitFlash_rgb').slice(1), 16);
 const BOAR = PAINTED[0]!;
 const ELITE = PAINTED.find((b) => b.elite === true)!;
 const item = (look: string, form: string, over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: 0, ...over });
@@ -103,9 +106,9 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     const s = sink(0);
     regularPainter(body, baked)(item(BOAR.id, 'regular'), s.sink);
     expect(s.laid.filter((l) => l.frame.startsWith(`${BOAR.part}/`)).map((l) => l.tint)).toEqual([WHITE]);
-    // a held baked body at a hit: the hit's white shape over the key in the ice's colour, and still no wash
+    // a held baked body at a hit: the hit's shape in the pulse's colour over the key in the ice's colour, and still no wash
     const h = heldOf(baked, 'regular', { flags: FLAG.stunned | FLAG.flash });
-    expect(h.filter((l) => !l.add).map((l) => [l.frame.includes('/flash-'), l.tint])).toEqual([[false, ice], [true, WHITE]]);
+    expect(h.filter((l) => !l.add).map((l) => [l.frame.includes('/flash-'), l.tint])).toEqual([[false, ice], [true, PULSE]]);
   });
 
   it('THE FIFTH WAY (the lead\'s order of Dec 6, 2026, 7:53 AM MT: "the tint AND the key added at the wash\'s opacity") OVER A MARK ALONE (his order of 8:18 AM MT: "if it costs more than a tenth of the frame, the added lay only over a mark"): a held baked body over a danger mark is laid once more, ADDED, in the ice\'s colour at the opacity its wash had; clear of a mark it is its one picture in the ice\'s colour', () => {
@@ -128,10 +131,10 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
       expect(plain.some((l) => l.add)).toBe(false);
       expect(plain.filter((l) => l.frame.includes('/flash-') && l.tint === ice).map((l) => l.alpha)).toEqual([wash]);
     }
-    // at a hit the added key is the last picture still, over the hit's white shape (white added to stays white)
+    // at a hit the added key is the last picture still, over the hit's shape in the pulse's colour
     const hit = heldOn(baked, true, FLAG.stunned | FLAG.flash);
-    expect(hit.map((l) => [l.frame.includes('/flash-'), l.tint, l.add])).toEqual([[false, ice, false], [true, WHITE, false], [false, ice, true]]);
-    expect(heldOn(baked, false, FLAG.stunned | FLAG.flash).map((l) => [l.frame.includes('/flash-'), l.tint, l.add])).toEqual([[false, ice, false], [true, WHITE, false]]);
+    expect(hit.map((l) => [l.frame.includes('/flash-'), l.tint, l.add])).toEqual([[false, ice, false], [true, PULSE, false], [false, ice, true]]);
+    expect(heldOn(baked, false, FLAG.stunned | FLAG.flash).map((l) => [l.frame.includes('/flash-'), l.tint, l.add])).toEqual([[false, ice, false], [true, PULSE, false]]);
     // RED CONTROL: a baked body that is not held lays nothing added
     const free = sink(0, { markOver: () => true });
     regularPainter(body, baked)(item(BOAR.id, 'regular'), free.sink);

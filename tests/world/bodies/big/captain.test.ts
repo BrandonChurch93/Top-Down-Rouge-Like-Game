@@ -16,7 +16,7 @@ import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteRim,
 import { SHADOW_FRAME, veteranBit } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { CAPTAIN_PART, captainBody, elitePainter, elitePoseAt, eliteRingSteps } from '../../../../src/world/bodies/big/index';
-import { bigLineColour, bigLineNumber, eliteClipTable, eliteShadowShare } from '../../../../src/world/bodies/big/plan';
+import { bigLineColour, bigLineNumber, eliteClipTable, eliteShadowShare, hitPulseRgb } from '../../../../src/world/bodies/big/plan';
 
 /**
  * The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT: such a test names
@@ -210,8 +210,9 @@ describe('the Captain\'s painter', () => {
       elitePainter(body, every)(item({ flags, ...more }), { ...s.sink, flashing } as WorldSink);
       return s.laid.find((l) => l.frame.startsWith(`${P}/flash-`));
     };
-    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
-    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
+    // the pulse's colour is the data's (addendum 047, `HitFlash_rgb`), read by the big bodies' one reader
+    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: hitPulseRgb(), alpha: 1 });
+    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: hitPulseRgb(), alpha: 1 });
     // the tint is the bodies' own (src/world/bodies/plan.ts, reducedHitTint): its colour and its strength are held
     // there and by the bodies' own tests, and this painter lays whatever it gives (the lead's ruling of Dec 4, 2026,
     // 6:12 AM MT changes them; the bodies' painter's mail of 6:22 AM MT)
@@ -236,8 +237,8 @@ describe('the Captain\'s painter', () => {
     expect(hitAt('reduced', T + tint.ticks)).toBeUndefined();
     expect(hitAt('reduced', T + tint.ticks + 1)).toBeUndefined();
     // the white shape stands as long as the scene's flag does
-    expect(hitAt('on', T + tint.ticks + 1)).toMatchObject({ tint: 0xffffff });
-    expect(hitAt(undefined, T + tint.ticks + 1)).toMatchObject({ tint: 0xffffff });
+    expect(hitAt('on', T + tint.ticks + 1)).toMatchObject({ tint: hitPulseRgb() });
+    expect(hitAt(undefined, T + tint.ticks + 1)).toMatchObject({ tint: hitPulseRgb() });
   });
 
   it('lays no ice itself and tells a stunned body\'s box, so that the scene\'s frozen item lays the ice round the body as drawn', () => {
@@ -460,7 +461,7 @@ describe('the Captain\'s veteran ring (LR202), by code outside his painted rim',
     const l = laid(item({ flags: VET | FLAG.flash, hitAt: 0 }), 0, { flashing: 'on' } as Partial<WorldSink>);
     expect(ringOf(l).length).toBe(2 * N);
     expect(l[l.length - 1]!.frame.startsWith(`${P}/flash-`)).toBe(true);
-    expect(l[l.length - 1]).toMatchObject({ x: 3, y: 4, tint: 0xffffff });
+    expect(l[l.length - 1]).toMatchObject({ x: 3, y: 4, tint: hitPulseRgb() });
   });
 
   it('is the same asked twice', () => {

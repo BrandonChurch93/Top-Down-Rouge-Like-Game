@@ -9,7 +9,8 @@
 import { cos, hypot } from '../../core/math';
 import type { SimEventBody } from './events';
 import type { EnemyHit } from './modules';
-import type { State, Vec } from './types';
+import { wholeOf } from './shapes';
+import type { HazardShape, State, Vec } from './types';
 
 /**
  * The place this hit comes from, for a guard; null when it has none.
@@ -75,4 +76,40 @@ export function hitKindTold(hit: Pick<EnemyHit, 'kind'>): { kind?: 'status' } {
  */
 export function hitKindStrays(event: SimEventBody): boolean {
   return event.type === 'enemyHit' && 'kind' in event && event.kind !== 'status';
+}
+
+/**
+ * O199: the place a mark's or a shot's hit comes from for a body at (x, y), the one reading (the event
+ * riderHit's `pos`; BALANCE-feel.md l.252, his flinch is "away from the attacker"). A pair of its own.
+ *  - a circle, a ring: its middle (a blast throws him out from its middle; a shot's circle is the shot).
+ *  - a sector: its apex (the place the cone is cast from).
+ *  - a capsule, a box (a lane, a beam, a shot's flight of one tick): the point of its middle line nearest
+ *    the body, an end where the body lies past it, so he is thrown to the lane's side.
+ *  - a shape with a hole: that of its whole (the hole moves no place).
+ * A lane of no length is its one point. A body that stands on the place itself has no side of it: the
+ * reader then reads the hit as it did with no place.
+ */
+export function hitPlace(of: HazardShape, x: number, y: number): Vec {
+  const shape = wholeOf(of);
+  if (shape.kind === 'circle' || shape.kind === 'ring' || shape.kind === 'sector') return { x: shape.x, y: shape.y };
+  const a = shape.kind === 'capsule' ? { x: shape.x0, y: shape.y0 } : { x: shape.x - shape.hx, y: shape.y - shape.hy };
+  const b = shape.kind === 'capsule' ? { x: shape.x1, y: shape.y1 } : { x: shape.x + shape.hx, y: shape.y + shape.hy };
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const along = (x - a.x) * dx + (y - a.y) * dy;
+  const whole = dx * dx + dy * dy;
+  if (along <= 0 || whole <= 0) return a;
+  if (along >= whole) return b;
+  return { x: a.x + (dx * along) / whole, y: a.y + (dy * along) / whole };
+}
+
+/**
+ * O199: true when an event riderHit carries the key `pos` with anything but a pair of finite numbers (a
+ * key that holds nothing among them: the key is left out where no place is named). False for every other
+ * event. The bed asks it of every event of every ride.
+ */
+export function riderHitPosStrays(event: SimEventBody): boolean {
+  if (event.type !== 'riderHit' || !('pos' in event)) return false;
+  const pos = (event as { pos?: unknown }).pos as { x?: unknown; y?: unknown } | null | undefined;
+  return pos === null || typeof pos !== 'object' || typeof pos.x !== 'number' || typeof pos.y !== 'number' || !Number.isFinite(pos.x) || !Number.isFinite(pos.y);
 }

@@ -1,5 +1,5 @@
 {
- "tree": "TREE: 9627f7df41611dbbb0371b3bcee6412ec506b40a, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: f53f743e7c0ea3d1e0f1402cf2f5981d4dc941b8, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -37,25 +37,28 @@
    "enemy_la7_giant_redcap_cutthroat.giant",
    "enemy_la7_giant_gloam_hound.giant",
    "enemy_la7_giant_blackthorn_knight.giant",
+   "enemy_la8_giant_marble_acolyte.giant",
+   "enemy_la8_giant_brazen_eye_wheel.giant",
+   "enemy_la8_giant_dawn_lancer.giant",
    "enemy_la1_skull_banner_warchief.part (a boss's part, no body)"
   ]
  },
  "floorPictures": {
   "wide": {
-   "palest": "5d5c3425d8dafe30b6d69e4e1fa18b76ee04ac49a99c488e48565cede6874e65",
-   "darkest": "5d5c3425d8dafe30b6d69e4e1fa18b76ee04ac49a99c488e48565cede6874e65"
+   "palest": "806a49d1daa1f5f7ef227218370b2cd51f7f2262020ee93cdbdf9d3e7ddc5e6f",
+   "darkest": "806a49d1daa1f5f7ef227218370b2cd51f7f2262020ee93cdbdf9d3e7ddc5e6f"
   },
   "ipad": {
-   "palest": "10aea39fa34f7a3ebf4a2487f65376e6cd0a57d50959bfb9d861b5458c27360b",
-   "darkest": "10aea39fa34f7a3ebf4a2487f65376e6cd0a57d50959bfb9d861b5458c27360b"
+   "palest": "bd4a2fc066b3031093dffa320db68d7a0b8eccda6d9d6dd490c96c153e5ca93b",
+   "darkest": "bd4a2fc066b3031093dffa320db68d7a0b8eccda6d9d6dd490c96c153e5ca93b"
   },
   "phoneUpright": {
-   "palest": "a019676f4eea87cccbbf6b6b9a9d4ddebc56fe685d2d66b9924899a07b7e64f0",
-   "darkest": "a019676f4eea87cccbbf6b6b9a9d4ddebc56fe685d2d66b9924899a07b7e64f0"
+   "palest": "c3c823dd108898858aaf17115900d861059ad81d59de2eb7ab03dc5c29676710",
+   "darkest": "c3c823dd108898858aaf17115900d861059ad81d59de2eb7ab03dc5c29676710"
   },
   "phoneSideways": {
-   "palest": "f156561cdc6d481b494682eaa699248824f2ec61dece7397ee8d1447d0aed033",
-   "darkest": "f156561cdc6d481b494682eaa699248824f2ec61dece7397ee8d1447d0aed033"
+   "palest": "a1513d1b30a8597dba834ecaee2da2c8a79e494a1eb4020f83670e5678c65105",
+   "darkest": "a1513d1b30a8597dba834ecaee2da2c8a79e494a1eb4020f83670e5678c65105"
   }
  },
  "bodies": {
@@ -16432,7 +16435,7 @@
      1152,
      0
     ],
-    "file": "out/work/bodies/judge-floors/floor-palest-wide.png"
+    "file": "out/work/bodies/floors/floor-palest-wide.png"
    },
    "darkest": {
     "sidePx": 576,
@@ -16442,7 +16445,7 @@
      72,
      144
     ],
-    "file": "out/work/bodies/judge-floors/floor-darkest-wide.png"
+    "file": "out/work/bodies/floors/floor-darkest-wide.png"
    }
   },
   "ipad": {
@@ -16454,7 +16457,7 @@
      1246,
      178
     ],
-    "file": "out/work/bodies/judge-floors/floor-palest-ipad.png"
+    "file": "out/work/bodies/floors/floor-palest-ipad.png"
    },
    "darkest": {
     "sidePx": 709,
@@ -16464,7 +16467,7 @@
      1335,
      623
     ],
-    "file": "out/work/bodies/judge-floors/floor-darkest-ipad.png"
+    "file": "out/work/bodies/floors/floor-darkest-ipad.png"
    }
   },
   "phoneUpright": {
@@ -16476,7 +16479,7 @@
      174,
      174
     ],
-    "file": "out/work/bodies/judge-floors/floor-palest-phoneUpright.png"
+    "file": "out/work/bodies/floors/floor-palest-phoneUpright.png"
    },
    "darkest": {
     "sidePx": 694,
@@ -16486,7 +16489,7 @@
      348,
      1392
     ],
-    "file": "out/work/bodies/judge-floors/floor-darkest-phoneUpright.png"
+    "file": "out/work/bodies/floors/floor-darkest-phoneUpright.png"
    }
   },
   "phoneSideways": {
@@ -16498,7 +16501,7 @@
      1479,
      0
     ],
-    "file": "out/work/bodies/judge-floors/floor-palest-phoneSideways.png"
+    "file": "out/work/bodies/floors/floor-palest-phoneSideways.png"
    },
    "darkest": {
     "sidePx": 694,
@@ -16508,7 +16511,7 @@
      174,
      87
     ],
-    "file": "out/work/bodies/judge-floors/floor-darkest-phoneSideways.png"
+    "file": "out/work/bodies/floors/floor-darkest-phoneSideways.png"
    }
   }
  },
@@ -16629,7 +16632,7 @@
    {
     "still": "first",
     "file": "out/work/bodies/floor-painted-wide.png",
-    "sha256": "5d5c3425d8dafe30b6d69e4e1fa18b76ee04ac49a99c488e48565cede6874e65",
+    "sha256": "806a49d1daa1f5f7ef227218370b2cd51f7f2262020ee93cdbdf9d3e7ddc5e6f",
     "over": null,
     "riderPx": [
      960.0,
@@ -16755,7 +16758,7 @@
    {
     "still": "first",
     "file": "out/work/bodies/floor-painted-ipad.png",
-    "sha256": "10aea39fa34f7a3ebf4a2487f65376e6cd0a57d50959bfb9d861b5458c27360b",
+    "sha256": "bd4a2fc066b3031093dffa320db68d7a0b8eccda6d9d6dd490c96c153e5ca93b",
     "over": null,
     "riderPx": [
      1024.0,
@@ -16868,7 +16871,7 @@
    {
     "still": "first",
     "file": "out/work/bodies/floor-painted-phoneUpright.png",
-    "sha256": "a019676f4eea87cccbbf6b6b9a9d4ddebc56fe685d2d66b9924899a07b7e64f0",
+    "sha256": "c3c823dd108898858aaf17115900d861059ad81d59de2eb7ab03dc5c29676710",
     "over": null,
     "riderPx": [
      589.5,
@@ -17007,7 +17010,7 @@
    {
     "still": "first",
     "file": "out/work/bodies/floor-painted-phoneSideways.png",
-    "sha256": "f156561cdc6d481b494682eaa699248824f2ec61dece7397ee8d1447d0aed033",
+    "sha256": "a1513d1b30a8597dba834ecaee2da2c8a79e494a1eb4020f83670e5678c65105",
     "over": null,
     "riderPx": [
      1278.0,
