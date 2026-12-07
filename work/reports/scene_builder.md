@@ -1,3 +1,112 @@
+## ROWS (c), GUARDS wire, (a) the cover door: ONE sha 7b68dc99 (Dec 7, 2026, 5:33 AM MT by my clock)
+
+ONE sha: **7b68dc99e65fecd6621f5f21cc8ed8afa0d17022** (agent/scene-t55) = 2fce0e337c5d42e6568a8b815d0a05f39b7b1a8c
+(SHOW 1 e7bda9f3, rows (c) and the guards wire, the merge 181a40b9 of the contract builder's door
+28cead568a9e3877bd992d3f70c815b0e86a352f, the cover door answered) + the merge of the third joined head
+86ef8dcadbe95dd3b3af5cf2ae5905d693b57d3d (trial/t56-join), by the lead's word of 4:31 AM MT, pick (A).
+The marks' painter's cut (MARKS 107, 08dbfbb76e98b0af5df26dedc53a8fff64ca396d) stands over 2fce0e33: STATED, his mail of 4:04 AM MT.
+
+### The bed, the rides and the data set
+The door's base is agent/bed-042, 538 commits over main 82bb6099. The merge of the door moved
+src/data/MANIFEST.json on my branch: THE BED'S, none of it mine. On 2fce0e33 the six stored rides refused
+("0 rows of field_zoom_start_choices make the checkpoints the file names; the ride is not of this data"):
+they were recorded on d98a70f4 for the data set 0d23a57c and the bed's data had moved after (ec0ffc10,
+37bd4824). MEASURED on 2fce0e33, quick list alone: 0.75 4:10:03 to 4:19:38: 516 files, 7 failed; 6,527
+passed, 13 failed; 1.00 4:19:38 to 4:29:19: 516 files, 7 failed; 6,526 passed, 13 failed; all 13 that one
+error (bar-eases 2, bar-over-body 1, fence-cut-ride 1, marks-under-rider 6, measure-no-memory 1, numbers-cut
+1, show-stands 1). The merge of 86ef8dca (41 files, clean; the rides recorded anew by the capture builder
+on 0e7026a4d) cures it: the data set of my tree after it reads 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7
+(src/data/MANIFEST.json, dataSetHash), the one replays/la1-1-none-seed-0.json names.
+
+### Row (c): a Blight's stain is a one-tick circle of a line LIFE_S.burst less one (the ruling of 3:12 AM MT)
+751071e5 (RED: 2 failed, 7 passed of 9: line-stain, show-runs-out) then 25d226a793b55b6e9e6e7b8446ce232c4c8cd1b7
+(the cure; MEASURED then: 7 files, 23 passed). model.ts, keptAfter: a one-tick circle of a line is kept
+LIFE_S.burst less one tick (17, computed from the data, typed nowhere).
+SAID PLAINLY: R91's own sentence, "the blight's stain on the floor lasts as long as the splash on the dying
+body", IS NO LONGER SO. The stain ends 17 ticks after its tick; the burst at a death lives
+steel_blood_fade_s (30 ticks). The Blight's burst at a death is drawn from the item `burst`, not from the
+kept circle (STATED: the effects painter's reading of src/world/effects/index.ts l.270 to l.274 and l.526 and
+mutations.ts rotBurst), so no circle is kept 29 ticks for it.
+
+### The guards wire (the ruling of 3:25 AM MT, C)
+8473d885930fd77071590043805ad94aa7c7d59d (RED: tests/scenes/level/row-figures.test.ts reads the strength
+from the data, 4 of 8 failed) then 709e13feb579ebbe9c30c3070d8cd9c7cc6a2ec3 (the cure, 8 of 8).
+src/scenes/level/row-figures.ts, figureStrength: `settingNumber('shot_tail_alpha')` (0.60) where it read
+`effect_in_mark_alpha` (0.40). One line turns both shares, as the row is washed by paleBy (table.ts): of
+what is seen the body's colours are the strength and the pale the rest (so a pixel: ground 0.40, pale 0.24,
+body 0.36; before: 0.60, 0.24, 0.16).
+PICK MOVED, not new: the strength borrows the name of a setting of the shots; it WANTS A SETTING OF ITS OWN
+(the lead writes the row in kit/REQUESTS.md). The comment says so, with the ruling's words.
+At the first step on the fence it stays weak: accepted by the lead for now, to be judged in a film.
+
+### Row (a): the door `coverBox` answered (the ruling of 3:12 AM MT; the contract's door 28cead56)
+c816dede (RED: tests/scenes/level/cover-box.test.ts, 1 of 1 failed: "coverBox stands on its sink: expected
+false to be true") then 2fce0e33 (the cure).
+- src/scenes/level/laid-box.ts: `LaidBoxes.row(i)`: the box of the i-th row, O(1), the store's own answer
+  object; null past the last, under 0, at no whole number.
+- src/scenes/level/view.ts: a store of its own beside `laid` (coverWorld, coverGhost): one row for each
+  item of the kind `enemy` or `health` that laid a PICTURE, in the order laid, of this picture; reset with
+  the picture; the flag is put down while a run of the dim lays its stencil and while it is laid again, as
+  the bodies' is. `sink.coverBox`, and the view's own door `coverBox(i)` (the tick's picture, kept until
+  the next draw).
+- src/scenes/level/table.ts: PictureSink carries the word, so the line-cut sink (stood-cut.ts) reads it
+  through: an item with `line` and `edges` has it.
+- src/scenes/level/kinds.ts: the comment at DrawItem.keptUntil turned to the contract's sentence (the word
+  is said of the kind warning too). The contract builder's sentence is what I built, the dropped patch
+  included (patch-fades.ts, the PICK there): no word of his to change.
+THE TEST WAS WRONG IN TWO PLACES AT THE RED and is mended in the cure, said in the commit: (1) the scene
+measures a look's top by calling the enemy painter into a sink of its own (measure.ts; 480 calls a picture
+on the bed for the boss's look) that is no picture of the view: such a call is in no row; (2) the grown box
+of a maker is about BOTH pictures (a trimmed frame's stretch moves with the size), not the first alone.
+PICK (new, 1): this picture's box alone in a row, of a mark's maker too; `laidBox(maker)` keeps the grown
+box. The contract's sentence names it as mine. To undo: answer `grown.of` for a row whose body is a maker.
+A line lent: tests/scenes/level/mark-edges-painted.test.ts, after l.55, `sink.coverBox = () => null;`, to
+the marks' painter, committed under his cure (e14125b9f): the test's own sink had no door, and his painter
+lays nothing of `edges` without one, as the contract says.
+
+### The cost
+NOT MEASURED. The door lays no part and counts nothing: one more note a picture of a body or a health mark
+(four compares), STATED. My script (src/scenes/level/dev/mark-edges-cost.mjs --steps 240) was started on
+2fce0e33 at 3:37 AM and stopped at 4:10 AM with no figure: over 33 minutes beside nothing and the timed
+stretch not begun (and, as found after, the ride it plays was not of that tree's data). The parts of the
+cut are the marks' painter's own figures (his mails of 4:04 AM and the lead's of 5:20 AM: 3,926 parts for
+24 bodies on one mark), and the cure of that is the fading box, the row in hand. OWED: the script on the
+head that holds the fading box and his cut, with --from.
+
+### MEASURED on 2fce0e33
+- Quick list (tests/scenes, tests/no-clock.test.ts, tests/world/marks, tests/world/effects, tests/sim/contract,
+  tests/app), niced, ALONE (beside it: one push, reading of files, this report's draft; nothing run):
+  0.75 (as the data stands) 5:00:39 to 5:17:13: 517 files passed, 0 failed; 6,548 passed, 5 expected
+  fail, 3 skipped, 1 todo. 1.00 (the one line laid over src/data/settings.json, committed nowhere, put
+  back) 5:17:13 to 5:32:10: 517 files passed, 0 failed; 6,547 passed, 5 expected fail, 3 skipped, 1 todo.
+- tsc --noEmit: clean (printed nothing) after the merge.
+- npm run build: exit 0, "dist/ holds 996 files, 157870933 bytes (150.56 MiB)".
+- The whole npm test: NOT RUN (not ordered).
+- A SECOND FIGURE, on a tree COMMITTED NOWHERE (709e13fe, over main 82bb6099, with src/scenes/level,
+  tests/scenes/level, src/contracts/world.ts and the door's two tests of 2fce0e33 laid over it): 0.75
+  4:30:39 to 4:45:10: 513 files, 511 passed, 2 failed; 6,471 passed, 2 failed. 1.00 4:45:10 to 4:58:48: 513
+  files, 2 failed; 6,470 passed, 2 failed. The two reds are of the scratch itself, files of the contract I
+  did not lay (tests/sim/contract/shape-show.test.ts reads the show's sentences of main against the bed's
+  world.ts; world-cover-box.test.ts reads the contract's README for the door). Every ride test green there.
+- Free disk 2,221 MB after the build.
+
+### PICKS
+252 by tools/picks.mjs under src/scenes/level and tests/scenes/level (250 at SHOW 1). New: view.ts, the
+cover store (this picture's box alone, of a maker too). Moved: row-figures.ts, figureStrength (reads
+`shot_tail_alpha`, wants a setting of its own).
+
+### NOT DONE
+- The cost in parts (above).
+- The fading box (the lead's row of 5:20 AM MT, FIRST) and the two rows of the wing sweep (5:29 AM MT) behind it.
+- GUARDS sheet 2 (from the wired build, both windows, the first step and mid march): owed, behind the fading box.
+- The sheet of the hung stroke behind the cards of Level Up (e7bda9f3 beside c97c7aa1), low.
+- The sheet of a giant's, a boss's or a lord's mark with the line left out of its maker's box (3:22 AM MT), low.
+- Still open from before: the reader of riderHit `pos` (O1881; the sender is handed in by the rider and
+  field builder, db3a56ce, not landed), BossFight.grounds (O1835), the stale comment in model.ts about the
+  holed shape, the cast in holed.test.ts, FightGround, the tell's layer (the lead's to rule; no test of mine
+  pins it), the Giant Boar's white (nothing before his figure), no reader turned before the Quake; R95 not ordered.
+
+
 ## SHOW 1: a look that ran out under a Level Up hand (the lead's row of Dec 7, 2:23 AM MT) (Dec 7, 2026, 3:06 AM MT by my clock)
 
 ONE sha over c97c7aa18a990f8d47bdd5030c63e1ed2dbf8ecb: **e7bda9f32c0cf84be5697ef3ce8871df2cf39f32** (agent/scene-t55). Two commits: b780dcad (RED) and e7bda9f3 (the cure).
