@@ -1,0 +1,359 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_shadow.py out/work/floors/shadow-ipad-b out/work/floors/shadow-wide-ab \"main c1274b26\"",
+ "dry": false,
+ "the_tree_of_the_stills": "2e2f55a309e64aaee2531616b1514cb6afdf449c",
+ "the_tree_of_this_script": "4ad23cdb72012c3f828e2bd5c9b9d6c8a0ebcb4f",
+ "main": "main c1274b26",
+ "PACKS_APART_of_255": 0,
+ "GROW_px": 8,
+ "SEEN_of_255": 8,
+ "windows": [
+  {
+   "window": "ipad",
+   "folder": "out/work/floors/shadow-ipad-b",
+   "today": "out/work/floors/shadow-ipad-b/courtyard-ipad-at-data-through-the-door.png",
+   "sha256_today": "d0d1c4f45763f5f5da54713ec87216dfc9db920797b8cb2db86446b60250f182",
+   "made": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad --toward 1 --share 0.6 --seconds 20 --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 98,
+   "bodies": 4,
+   "view": {
+    "x": 4.5647582132577345,
+    "y": -5.032411931301332,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "px_a_L": 131.379,
+   "the_games_width": 1.15,
+   "pillars_whole_in_the_window": [
+    {
+     "pillar": 1,
+     "picture": "solid_pillar_b",
+     "at_px": [
+      1409.6,
+      443.8
+     ],
+     "picture_box_px": [
+      1324,
+      289,
+      1492,
+      487
+     ]
+    }
+   ],
+   "widths": [
+    {
+     "wide": 0,
+     "file": "out/work/floors/shadow-ipad-b/courtyard-ipad-at-data-shadow-0.png",
+     "sha256": "a686a23485016544488811ccf1276847cbe586d71a4361a6f89040fa35455852",
+     "shadows_laid": 2,
+     "px_that_differ_from_todays": 77,
+     "px_darker": 0,
+     "px_lighter": 77,
+     "darkest_by_of_255": null,
+     "ends_px": {
+      "5": [
+       2066.5,
+       2066.5
+      ],
+      "1": [
+       1409.6,
+       1409.6
+      ]
+     },
+     "todays_shadow_darkens_px": 77,
+     "of_them_by_SEEN_or_more": 0,
+     "todays_shadow_darkens_at_most_by_of_255": 3.7
+    },
+    {
+     "wide": 1.5,
+     "file": "out/work/floors/shadow-ipad-b/courtyard-ipad-at-data-shadow-1_5.png",
+     "sha256": "ec3cff3a8f8cf238b5cbccf44394d946d34601543343e596bb8c39c794bbaf5e",
+     "shadows_laid": 2,
+     "px_that_differ_from_todays": 2928,
+     "px_darker": 2928,
+     "px_lighter": 0,
+     "darkest_by_of_255": 23.5,
+     "ends_px": {
+      "5": [
+       1958.1,
+       2174.9
+      ],
+      "1": [
+       1301.2,
+       1518.0
+      ]
+     }
+    },
+    {
+     "wide": 1.9,
+     "file": "out/work/floors/shadow-ipad-b/courtyard-ipad-at-data-shadow-1_9.png",
+     "sha256": "5cac1c5eb56ae817920b41844746265d6695f0252f5769ba5340a77b86cd4b1f",
+     "shadows_laid": 2,
+     "px_that_differ_from_todays": 9144,
+     "px_darker": 9144,
+     "px_lighter": 0,
+     "darkest_by_of_255": 40.3,
+     "ends_px": {
+      "5": [
+       1929.2,
+       2203.8
+      ],
+      "1": [
+       1272.3,
+       1546.9
+      ]
+     }
+    },
+    {
+     "wide": 2.3,
+     "file": "out/work/floors/shadow-ipad-b/courtyard-ipad-at-data-shadow-2_3.png",
+     "sha256": "5146980445edfcb217325422c416b59d30f664df245ac90e5d9e9bdd81e96531",
+     "shadows_laid": 2,
+     "px_that_differ_from_todays": 17328,
+     "px_darker": 17328,
+     "px_lighter": 0,
+     "darkest_by_of_255": 46.2,
+     "ends_px": {
+      "5": [
+       1900.3,
+       2232.7
+      ],
+      "1": [
+       1243.4,
+       1575.8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "window": "wide",
+   "folder": "out/work/floors/shadow-wide-ab",
+   "today": "out/work/floors/shadow-wide-ab/courtyard-wide-at-one-through-the-door.png",
+   "sha256_today": "d2fc5ef7a4d012396c647010e7cbaa9910508830f96cf06513da3f4fa40eda8f",
+   "made": "node tests/world/floors/dev/courtyard-still.mjs --windows wide --toward 0,1 --share 1 --seconds 20 --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 115,
+   "bodies": 5,
+   "view": {
+    "x": 0,
+    "y": -8.37887497546818,
+    "w": 24,
+    "h": 13.5
+   },
+   "px_a_L": 80.0,
+   "the_games_width": 1.15,
+   "pillars_whole_in_the_window": [
+    {
+     "pillar": 0,
+     "picture": "solid_pillar_a",
+     "at_px": [
+      360.0,
+      610.3
+     ],
+     "picture_box_px": [
+      307,
+      507,
+      411,
+      637
+     ]
+    },
+    {
+     "pillar": 1,
+     "picture": "solid_pillar_b",
+     "at_px": [
+      1560.0,
+      610.3
+     ],
+     "picture_box_px": [
+      1508,
+      516,
+      1610,
+      637
+     ]
+    }
+   ],
+   "widths": [
+    {
+     "wide": 0,
+     "file": "out/work/floors/shadow-wide-ab/courtyard-wide-at-one-shadow-0.png",
+     "sha256": "06277b1956978f2d4625abda273779aacb7b38b56219e5bd8812010ff10a9e32",
+     "shadows_laid": 4,
+     "px_that_differ_from_todays": 101,
+     "px_darker": 0,
+     "px_lighter": 101,
+     "darkest_by_of_255": null,
+     "ends_px": {
+      "4": [
+       -40.0,
+       -40.0
+      ],
+      "5": [
+       1960.0,
+       1960.0
+      ],
+      "0": [
+       360.0,
+       360.0
+      ],
+      "1": [
+       1560.0,
+       1560.0
+      ]
+     },
+     "todays_shadow_darkens_px": 101,
+     "of_them_by_SEEN_or_more": 0,
+     "todays_shadow_darkens_at_most_by_of_255": 3.1
+    },
+    {
+     "wide": 1.5,
+     "file": "out/work/floors/shadow-wide-ab/courtyard-wide-at-one-shadow-1_5.png",
+     "sha256": "8c5581a8b2b0c9f9b89b04dd1ee0a699752c0fbed9f7e688acacae2e125d0b4a",
+     "shadows_laid": 4,
+     "px_that_differ_from_todays": 3077,
+     "px_darker": 3077,
+     "px_lighter": 0,
+     "darkest_by_of_255": 22.8,
+     "ends_px": {
+      "4": [
+       -106.0,
+       26.0
+      ],
+      "5": [
+       1894.0,
+       2026.0
+      ],
+      "0": [
+       294.0,
+       426.0
+      ],
+      "1": [
+       1494.0,
+       1626.0
+      ]
+     }
+    },
+    {
+     "wide": 1.9,
+     "file": "out/work/floors/shadow-wide-ab/courtyard-wide-at-one-shadow-1_9.png",
+     "sha256": "a53d53de988ae29f6803536ae97b9e274a65c3082f98650b5192777eb8527d65",
+     "shadows_laid": 4,
+     "px_that_differ_from_todays": 9427,
+     "px_darker": 9427,
+     "px_lighter": 0,
+     "darkest_by_of_255": 40.1,
+     "ends_px": {
+      "4": [
+       -123.6,
+       43.6
+      ],
+      "5": [
+       1876.4,
+       2043.6
+      ],
+      "0": [
+       276.4,
+       443.6
+      ],
+      "1": [
+       1476.4,
+       1643.6
+      ]
+     }
+    },
+    {
+     "wide": 2.3,
+     "file": "out/work/floors/shadow-wide-ab/courtyard-wide-at-one-shadow-2_3.png",
+     "sha256": "8c5045dc79a885b3beb3034a23e05d3ebee282136d2f907793683d0ea219119e",
+     "shadows_laid": 4,
+     "px_that_differ_from_todays": 17908,
+     "px_darker": 17908,
+     "px_lighter": 0,
+     "darkest_by_of_255": 56.1,
+     "ends_px": {
+      "4": [
+       -141.2,
+       61.2
+      ],
+      "5": [
+       1858.8,
+       2061.2
+      ],
+      "0": [
+       258.8,
+       461.2
+      ],
+      "1": [
+       1458.8,
+       1661.2
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The pillar's shadow, today beside the same shadow laid wider, LA1.3, the iPad at the closer start and the computer at the whole view, main c1274b26 - 2338x3800.jpg",
+   "bytes": 2608639,
+   "quality": 92,
+   "size": [
+    2338,
+    3800
+   ]
+  }
+ ],
+ "the_panels_cuts": [
+  {
+   "window": "ipad",
+   "pillar": 1,
+   "cut_px": [
+    1158,
+    188,
+    1658,
+    588
+   ],
+   "close_cut_px": [
+    1268,
+    265,
+    1548,
+    511
+   ]
+  },
+  {
+   "window": "wide",
+   "pillar": 0,
+   "cut_px": [
+    119,
+    422,
+    599,
+    722
+   ],
+   "close_cut_px": [
+    271,
+    491,
+    447,
+    653
+   ]
+  },
+  {
+   "window": "wide",
+   "pillar": 1,
+   "cut_px": [
+    1319,
+    426,
+    1799,
+    726
+   ],
+   "close_cut_px": [
+    1472,
+    500,
+    1646,
+    653
+   ]
+  }
+ ]
+}
