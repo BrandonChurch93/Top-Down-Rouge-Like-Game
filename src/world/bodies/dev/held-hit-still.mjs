@@ -56,6 +56,8 @@ const server = await createServer({
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 const cases = [];
 let failed = false;
+/** The colour the game lays a hit's shape in, as the page's painters hand it (dev.ts, hitColours: the setting HitFlash_rgb, addendum 047). */
+let pulse = null;
 try {
   mkdirSync(at(OUT), { recursive: true });
   await server.listen();
@@ -75,6 +77,7 @@ try {
     await page.goto(`${base}/src/world/bodies/dev/index.html`);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
     await page.evaluate(() => window.bodiesDev.load('/out/work/bodies/pack/'));
+    pulse = await page.evaluate(() => window.bodiesDev.hitColours().pulse);
     const game = await page.evaluate(() => { window.bodiesDev.floorOn(); window.bodiesDev.marksOn(); return window.bodiesDev.gameOn(); });
     for (const word of WORDS) {
       const got = await page.evaluate(([s, r, f, w, st, rd, part, lv, wd, tries, near, after]) => {
@@ -143,7 +146,7 @@ try {
   }
   writeFileSync(at(`${OUT}/HELDHIT-${a.part}.json`), JSON.stringify({
     tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`,
-    browser: version, drawing, page: 'Vite\'s dev server, not the built site', seed, starter, rider, level, from, within, tries: TRIES, nearPx: NEAR_PX, part: a.part, windows: WINDOWS, words: WORDS, keptAlive: true, cases,
+    browser: version, drawing, page: 'Vite\'s dev server, not the built site', pulse, seed, starter, rider, level, from, within, tries: TRIES, nearPx: NEAR_PX, part: a.part, windows: WINDOWS, words: WORDS, keptAlive: true, cases,
   }, null, 1) + '\n');
   console.log(`bodies held hit: ${version}, ${drawing}`);
 } finally {
