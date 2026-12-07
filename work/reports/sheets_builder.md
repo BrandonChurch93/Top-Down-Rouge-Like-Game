@@ -12,6 +12,57 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE KNIGHT'S WING IN THE COMMON PACK, THE REAL PACK: agent/world-sheets-wing e856e655d70045293df393ba2173dd3a412154bd (handed by mail 8:11 AM MT Dec 7, clock read; 6198 working minutes; free 10,884 MB)
+
+ONE sha over main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56 landed, the lead's mail of 7:18 AM): the merge
+9d71a46c of the knight painter's 7edbdf4874aff4da3d1797cf4cefb01820298006 and one pack commit.
+
+WHICH SHA THE PACK WAS MADE OVER: 7edbdf48. The knight painter's later f9c286ba (head of agent/knight-wing-tips)
+and 3191c0af (agent/knight-holy-three-look, mailed to me 7:22 AM) move no frame of
+assets-src/mount-destrier/wing/, read by the compare of the shas (the lead's rule of 4:52 AM).
+
+| What | Before (c1274b26) | After (e856e655) |
+|---|---|---|
+| Frames of the common pack | 238 | 298 (60 of mount-destrier, 30 of them flash- frames) |
+| Sheets | 1 | 1 |
+| common-0.webp, height in rows | 1812 | 1924 (+112) |
+| On the card | 14,843,904 B | 15,761,408 B (+917,504) |
+| The file | 4,018,128 B | 4,234,226 B |
+| Filled, in 100 | 96.8 | 96.5 |
+| The ledger's peak (land 1's, LA1.10) | 288,210,185 B | 289,127,689 B; 7,872,311 B under 297.0 MB |
+
+The dry pack of f633fb0d had +100 rows (+819,200 B); the wing tips of 7edbdf48 take +112.
+
+THE 15 LAYS at 2048 wide, rows (filled in 100), by `layBy` of pipeline/art/lib/image.mjs (scratch
+/tmp/closer/wing-lays.mjs):
+- Before: height/snug 1812 (96.8) the best; height/low, height/rows 1816; area/snug, side/low, side/rows,
+  round/low, round/rows, round/snug 1820; area/low, area/rows 1824; side/snug 1828; width/snug 1832;
+  width/low, width/rows 1880 (93.3).
+- After: height/low, height/rows, height/snug 1924 (96.5); round/snug 1928 (96.3); width/snug, side/low,
+  side/rows, round/low, round/rows 1932 (96.1); area/snug, side/snug 1936 (95.9); area/low, area/rows,
+  width/low, width/rows 1940 (95.7).
+
+MEASURED on e856e655's tree:
+- RED FIRST on the merge alone: held.test.ts 1 failed, 2 passed, 0 skipped; passed.test.ts 1 failed, 2 passed,
+  0 skipped (the pack behind its sources). After the pack 3 passed, 0 failed, 0 skipped in each.
+- `npm run art` exit 0; levels, rows, `pack.mjs --check` whole (73 parts, 6 packs, 47 sheets, 3,221 frames);
+  `picture-memory.mjs --check` PASS; the TSV's ledger part committed, 289.1 MB of 300.
+- tsc 0; build 0 (to /dev/shm); boot check 58 PASS three times; first load on the iPad 60 files,
+  10,369,737 B; bitmaps-check 20 PASS, 0 FAIL; lost-context 27 PASS, 0 FAIL. Chromium 156.0.8078.48.
+- The list of 12 paths (not npm test whole): 337 files, 5 failed, 5,258 passed, 8 expected fail, 53 skipped,
+  1 todo. The 5 are tests/world/bodies (boss-flash, giant-hit, held-strip, tougher-level, warm-hit): each
+  asks for a proof JPEG my sparse tree had not written out. Run again alone with the files written: 5 files,
+  29 passed, 0 failed. /tmp/closer/proofs-jpg-all.txt now lists every proof JPEG (1,063) for the next list.
+- Played check: 115 PASS, 4 FAIL, expected and named: the played row of each of the four windows is
+  917,504 B behind, the wing's bytes; the prober writes it. The iPad's highest played figure 245.1 MB of 290.
+- src/data/MANIFEST.json not moved (no diff c1274b26..e856e655). No stored ride stored or read by me.
+
+NOT RUN: npm test whole, npm run packs, npm run gate, hostcheck.
+
+QUESTIONS to the lead, each with my pick: (1) the knight painter's 3191c0af, three frames more in common
+(his scratch: 301 frames, still 2048x1924, STATED): one merge and one pack commit on top of e856e655 on the
+lead's order. (2) The floors builder's two tufts (d2129cac, not handed in): packed in that same new sha.
+
 ## LAND 1'S PACK DRY WITH THE FLOORS BUILDER'S TWO TUFTS (mailed to the floors builder 5:45 and 6:08 AM MT Dec 7, clock read; local, never pushed)
 
 The floors builder's ask of 5:45 AM (the lead's ruling of 5:44 AM, as he says it): two pictures of tufts more in
