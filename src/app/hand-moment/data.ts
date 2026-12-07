@@ -31,6 +31,10 @@ export function stageData(): StageData {
   };
 }
 
+/** The length a finger rests on a card or a tool before its full words open (kit/addenda/037, rule 4). */
+export interface RestData { longPressS: number }
+export function restData(): RestData { return { longPressS: settingNumber('level_up_long_press_s') }; }
+
 /** The lengths every other part of the moment moves by (rules 11 to 14), over the stage's own. */
 export function partsData(): PartsData {
   return {

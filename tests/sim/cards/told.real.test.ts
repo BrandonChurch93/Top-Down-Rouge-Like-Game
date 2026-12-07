@@ -17,7 +17,7 @@ import { partnerRelic } from '../../../src/sim/cards/pool';
 import { cardTold, slotReady } from '../../../src/sim/cards/told';
 import type { CardTold } from '../../../src/sim/cards/told';
 import { xpNeed } from '../../../src/sim/cards/xp';
-import { scripted } from './helpers';
+import { scripted, stageTold } from './helpers';
 import type { Script } from './helpers';
 import { REAL_RIDE_MS } from './helpers';
 
@@ -67,7 +67,7 @@ function choose(sim: Sim, cards: HandCard[], told: CardTold[]): number {
 }
 
 const evolutions = (sim: Sim) => sim.ctx.modules.weapons.readyRecipes(sim.state, sim.ctx).filter((recipe) => recipe.kind === 'evolve').map((recipe) => recipe.from[0]!);
-const stagesOf = (events: SimEvent[]) => events.flatMap((e) => (e.type === 'mutationStage' ? [{ element: e.element, stage: e.stage }] : []));
+const stagesOf = (events: SimEvent[]) => events.flatMap((e) => (e.type === 'mutationStage' ? [stageTold(e.element, e.stage)] : []));
 
 describe('the door of the hand on rides of the real rules', () => {
   const seen = { hands: 0, mounts: 0, readies: 0, quiet: 0 };

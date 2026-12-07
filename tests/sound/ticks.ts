@@ -32,6 +32,7 @@ import { weapons } from '../../src/sim/weapons/index';
 import { LANDS, lordRide } from '../sim/boss/lords/union-ride';
 import { BED_SEEDS, EveryTickRider, data, start } from '../sim/integration/bed';
 import { checkRows, rowSetting } from '../sim/weapons/helper';
+import { rideBegun } from './read';
 
 /**
  * Who lands the hit and tells it; for the enemies, each place and state they tell it in: a body that is a
@@ -182,6 +183,7 @@ class Heard {
  * after one checkpoint of the run.
  */
 export function commonRides(): TickRide[] {
+  rideBegun();
   const modules: Modules = { ...buildModules(), weapons: bare() };
   const sim = createSim(start, SEED, 'computer', modules);
   const state = sim.state;
@@ -246,6 +248,7 @@ function rideAt(name: string, form: Enemy['form'], away: number): { sim: Sim; of
  * The ride is one checkpoint of the run long, or ends at the first hand or at the run's end.
  */
 export function partRides(): TickRide[] {
+  rideBegun();
   const { sim, of, e: holder } = rideAt(PLANTER, 'namedElite', half(eliteNumber(PLANTS, 'rangeFrom_L') + eliteNumber(PLANTS, 'range_L')));
   const state = sim.state;
   const heard = new Heard('part', of);
@@ -275,6 +278,7 @@ export function partRides(): TickRide[] {
  * gone, at the first hand or at the run's end.
  */
 export function unseenRides(): TickRide[] {
+  rideBegun();
   const { sim, of, e } = rideAt(DIGGER, 'regular', half(num(DIGS, 'digFrom_L') + num(DIGS, 'digTo_L')));
   const state = sim.state;
   const heard = new Heard('unseen', of);
@@ -313,6 +317,7 @@ function middleFight(): { level: LevelId; fight: number } {
  * body once, when it is a target in its fight, and the ride goes on for their whole time.
  */
 export function bossRides(): TickRide[] {
+  rideBegun();
   const where = middleFight();
   const of: RunStart = { ...start, level: where.level, firstRun: false };
   const modules: Modules = { ...buildModules(), weapons: bare() };
@@ -351,6 +356,7 @@ export function bossRides(): TickRide[] {
  * once and the ride goes on for their whole time.
  */
 export function lordRides(): TickRide[] {
+  rideBegun();
   const land = LANDS[0];
   if (land === undefined) throw new Error('the data holds no lord');
   const r = lordRide(land, 1);
