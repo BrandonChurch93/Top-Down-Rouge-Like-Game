@@ -1,0 +1,102 @@
+{
+ "tree": "0de369bf0161db64a92c5c5b8791a49d9b1a0dd5, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "Vite's dev server, not the built site",
+ "sources": {
+  "src/world/bodies/index.ts": "189c3aae4b6dc6d002a4fdefa23a0a254dea02a035db7c232516e6b611a02bce"
+ },
+ "seed": 20261202,
+ "stepHz": 60,
+ "tier2FromLevel": 6,
+ "window": "phoneUpright",
+ "width": 1179,
+ "height": 2556,
+ "capRow": "phone",
+ "within": 600,
+ "after": 12,
+ "levels": {
+  "first": {
+   "level": "LA1.5",
+   "said": {
+    "enemy_la1_brigand_crossbowman": {
+     "first": "body-la1-brigand-crossbowman",
+     "further": "body-la1-brigand-crossbowman-tougher",
+     "draws": 14,
+     "pictures": {
+      "none": 14
+     },
+     "parts": {
+      "body-common": 14,
+      "body-la1-brigand-crossbowman": 14
+     }
+    }
+   },
+   "stills": [
+    {
+     "look": "enemy_la1_brigand_crossbowman",
+     "form": "regular",
+     "id": 185,
+     "tick": 11284,
+     "sha256": "dbe1ad082bd165ef42378f1ce70ef445e8ff015a2352fdcacd690c4bfbc9eb11",
+     "side": 185,
+     "radiusPx": 23.146006134968516,
+     "pxPerL": 96.44169222903548,
+     "file": "first-enemy_la1_brigand_crossbowman.png"
+    }
+   ]
+  },
+  "tougher": {
+   "level": "LA1.6",
+   "said": {
+    "enemy_la1_brigand_crossbowman": {
+     "first": "body-la1-brigand-crossbowman",
+     "further": "body-la1-brigand-crossbowman-tougher",
+     "draws": 154,
+     "pictures": {
+      "2": 154
+     },
+     "parts": {
+      "body-common": 154,
+      "body-la1-brigand-crossbowman-tougher": 154
+     }
+    }
+   },
+   "stills": [
+    {
+     "look": "enemy_la1_brigand_crossbowman",
+     "form": "regular",
+     "id": 217,
+     "tick": 15014,
+     "sha256": "c74e86f7615f6f599215064b872e25feaaff4cb8aea766583ada129aba840f5a",
+     "side": 185,
+     "radiusPx": 23.146006134968516,
+     "pxPerL": 96.44169222903548,
+     "file": "tougher-enemy_la1_brigand_crossbowman.png"
+    }
+   ]
+  }
+ },
+ "stillsDiffer": {
+  "enemy_la1_brigand_crossbowman": 32454
+ },
+ "notMet": {
+  "enemy_la1_warhorn_herald": [
+   {
+    "level": "LA1.5",
+    "withinS": 600,
+    "rideStoodAtTick": 36000,
+    "runEnded": null,
+    "heldThen": 0
+   },
+   {
+    "level": "LA1.6",
+    "withinS": 600,
+    "rideStoodAtTick": 36000,
+    "runEnded": null,
+    "heldThen": 0
+   }
+  ]
+ },
+ "sheet": "Dusk Knight - The tougher form in the real level, a regular Crossbowman in the level before the tougher tier and in the first level of it, at 100 percent and enlarged, upright phone, main d76bc4f5 - 2060x1052.jpg"
+}

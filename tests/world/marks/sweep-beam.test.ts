@@ -13,11 +13,15 @@
 // colour ... at full strength"; l.103, Reduce Motion: "a steady positional step at 0%, 50% and 90% of the
 // authored tell").
 //
-// THE FAN AS THE RULES LAY IT (src/sim/boss/lords/sovereign.ts, borealSweep, READ): the mark is "the cone of
-// the beam's whole sweep, its two straight edges half a beam's width outside the beam's first and last middle
-// lines. That is the same cone drawn from a point behind the foot": its apex lies half the beam's breadth
-// over the sine of the fan's half angle behind the foot the beam turns about, and its reach is the beam's
-// length and that way more. So a painter that knows the fan and the beam's breadth knows the beam.
+// THE FAN AND THE BEAM AS THE RULES LAY THEM (the THIRD reading, Dec 6, 2026: the lead's order of 11:59 AM MT
+// and the contract builder's mails of 11:58 AM and 12:03 PM MT; src/sim/boss/lords/sovereign.ts on
+// agent/lords-f1-beam, borealSweep, READ): the item's fan is the plan's own cone from the point the beam
+// starts at; the beam turns about that POINT, a capsule whose middle line runs from half its breadth to the
+// radius less half its breadth along its line, from one side of the fan to the other, the sides included.
+// Half of it hurts outside the cone at each side: the mark's wash and edges are the PRINT's, the cone
+// widened by half the breadth a side and round about its point (sweep-beam-print.test.ts holds where they
+// lie). Before this reading the fan was the wider cone "drawn from a point behind the foot" and the beam
+// turned about a foot up its middle: this file asked that until MARKS 66.
 //
 // THE LAW ASKED (src/world/marks/numbers.ts, SWEEP.asBeam; sweep.ts; paint.ts):
 //   A cone with no hole whose item carries the word of the sweep with the word of the beam, and beside it
@@ -28,16 +32,17 @@
 //     of the track's width, and the surround follows round them"): as broad as the beam, from the foot the
 //     beam turns about to the beam's length, round at both ends; under it the dark surround, that shape
 //     grown by the front's surround;
-//   - at the tell's first frame its outer side lies on the card's entering side, at its end on the card's
-//     far side; between them its middle line turns about the foot at a steady pace: with the state's
-//     growing angle for the plain word, against it for the word `against`;
+//   - at the tell's first frame its MIDDLE line lies on the card's entering side, at its end on the card's
+//     far side; between them it turns about the fan's point at a steady pace: with the state's growing
+//     angle for the plain word, against it for the word `against`;
 //   - NO fill behind it: no part of the core's colour at any share of the tell;
-//   - the wash and the two edges of the cone without the word; nothing outside the two edge lines;
+//   - the wash and the two edges of the print, the same at every share but for the wash's strength;
+//     nothing outside the two edge lines;
 //   - with the row's bit of Reduce Motion, what it lays without the bit at the last of the data's three
 //     steps the tell has reached.
-//   In its STRIKE, with the beam's middle line handed beside the breadth (`part.angle`), the whole fan's wash
-//   and rim stand as the swept cone's strike wears them (no crescent), and the core at its whole strength
-//   lies ONCE on the beam alone: only the beam hurts.
+//   In its STRIKE, with the beam's middle line handed beside the breadth (`part.angle`), the print's wash
+//   and rim stand as at the tell's end (no crescent, no stripe), and the core at its whole strength lies
+//   ONCE on the beam alone: only the beam hurts.
 //   Where no breadth is handed, where the fan can hold no such beam, on a cone with a hole and on every
 //   other mark: as without the word. It never throws.
 //
@@ -51,7 +56,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { REDUCE_MOTION_BIT, SWEEP, chevronStep, paintNumbers } from '../../../src/world/marks/numbers';
 import { hazard, widths } from '../../../src/world/marks/paint';
-import { count, item, outside, recorder, type Part } from './raster';
+import { count, item, recorder, type Part } from './raster';
+import { outsidePrint } from './beam-print';
 import { READ_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
@@ -61,7 +67,7 @@ const POINT_L = 1 / 96;
 const EPS = 1e-6;
 const DEG = Math.PI / 180;
 
-/** A beam's fan: the foot the beam turns about, its middle, the fan's half angle, the beam's length and breadth. */
+/** A beam's fan: its point, which the beam turns about; its middle; its half angle; its radius, the beam's length; the beam's breadth. */
 interface Beam { fx: number; fy: number; dir: number; half: number; reach: number; wide: number }
 const BEAMS: Record<string, Beam> = {
   // F1 Boreal Sweep (l.387: "80-degree Cone to 6.5 L"; l.389: "A 0.75 L wide fixed-length beam").
@@ -69,12 +75,8 @@ const BEAMS: Record<string, Beam> = {
   // A short broad one, up the screen.
   short: { fx: -2.4, fy: 3.3, dir: -Math.PI / 2 - 0.2, half: 25 * DEG, reach: 2.2, wide: 0.5 },
 };
-/** borealSweep: how far behind the foot the fan's apex lies. */
-const backOf = (b: Beam): number => b.wide / 2 / Math.sin(b.half);
-const cardOf = (b: Beam) => {
-  const back = backOf(b);
-  return { kind: 'wedge' as const, x: b.fx - Math.cos(b.dir) * back, y: b.fy - Math.sin(b.dir) * back, r: b.reach + back, hole: 0, dir: b.dir, half: b.half };
-};
+/** The item's fan: the plan's cone from the point the beam turns about. */
+const cardOf = (b: Beam) => ({ kind: 'wedge' as const, x: b.fx, y: b.fy, r: b.reach, hole: 0, dir: b.dir, half: b.half });
 
 const BEAM = `${SWEEP.word}.${SWEEP.asBeam}`;
 const BEAM_AGAINST = `${SWEEP.word}.${SWEEP.asAgainst}.${SWEEP.asBeam}`;
@@ -113,12 +115,34 @@ function own(it: WorldItem, other: WorldItem): Part[] {
     return true;
   });
 }
+/**
+ * What stands still through a beam's tell, the wash apart: the print's two edges, in the order laid. (The
+ * print is not the cone's without the word, so the stripe is no more "what the plain cone does not lay".)
+ */
+function stillOf(b: Beam, word: string): string[] {
+  const late = new Set(laid(row(b, 0.9, word)).map(key));
+  return laid(row(b, 0.1, word)).map(key).filter((k) => late.has(k));
+}
+/** What an item of a beam lays beside the print's two edges, the wash apart: its stripe in the tell; its core and its own line in the strike. */
+function beside(it: WorldItem, b: Beam, word: string): Part[] {
+  const still = new Set(stillOf(b, word));
+  return laid(it).filter((p) => !still.has(key(p)));
+}
 
 const n = paintNumbers();
 const w = widths(n, POINT_L, true);
 const isPale = (p: Part): boolean => p.colour === n.palette.bright && Math.abs(p.alpha - 1) < EPS;
-const isDark = (p: Part): boolean => p.colour === n.edge && Math.abs(p.alpha - 1) < EPS;
 const isCore = (p: Part): boolean => p.colour === n.palette.core;
+/**
+ * The share of its strength a beam's tell lays its stripe and the stripe's surround at IN THE GAME (the
+ * lead's ruling of Dec 6, 2026, 2:14 PM MT: "SOFTER, 0.3: YES ... BUILD IT as the look of the game for the
+ * tell of every beam (no word of a builder needed)"; numbers.ts, SWEEP.stripeInGame names the look and
+ * SWEEP.stripeOf its share). NaN where the painter does not say it yet.
+ */
+const TELL_STRIPE: number = ((s) => (s.stripeOf && s.stripeInGame !== undefined ? s.stripeOf[s.stripeInGame] : undefined) ?? Number.NaN)(SWEEP as unknown as { stripeOf?: Record<string, number>; stripeInGame?: string });
+/** The tell's stripe and its surround: at the game's share of their strength. */
+const isStripe = (p: Part): boolean => p.colour === n.palette.bright && Math.abs(p.alpha - TELL_STRIPE) < EPS;
+const isSurround = (p: Part): boolean => p.colour === n.edge && Math.abs(p.alpha - TELL_STRIPE) < EPS;
 
 /** The beam's middle line at a share of its sweep. */
 const lineAt = (b: Beam, turn: 1 | -1, p: number): number => b.dir - turn * b.half + turn * 2 * b.half * p;
@@ -170,14 +194,14 @@ describe("a swept cone's beam: the words", () => {
 describe("a swept cone's beam: the stripe of the tell", () => {
   for (const [name, b] of Object.entries(BEAMS)) {
     for (const [word, turn] of WAYS) {
-      it(`${name}, "${word}": one stripe in the shape of the rules' beam, round at both ends, bright at full strength and laid once, over its dark surround, turning about the foot at a steady pace`, () => {
+      it(`${name}, "${word}": one stripe in the shape of the rules' beam, round at both ends, bright at the game's share of its strength (numbers.ts, SWEEP.stripeInGame) and laid once, over its dark surround at that share, turning about the foot at a steady pace`, () => {
         const c = cardOf(b);
         const r = b.wide / 2;
         for (let k = 0; k <= 10; k++) {
           const t = k / 10;
-          const parts = own(row(b, t, word), row(b, t, undefined));
-          const pale = parts.filter(isPale);
-          const dark = parts.filter(isDark);
+          const parts = beside(row(b, t, word), b, word);
+          const pale = parts.filter(isStripe);
+          const dark = parts.filter(isSurround);
           expect(pale.length).toBeGreaterThan(0);
           expect(dark.length).toBeGreaterThan(0);
           expect(pale.length + dark.length).toBe(parts.length);
@@ -188,35 +212,37 @@ describe("a swept cone's beam: the stripe of the tell", () => {
             if (Math.abs(q.d - r) > AWAY) expect(count(pale, q.x, q.y), `t ${t}, the stripe at ${q.x.toFixed(3)}, ${q.y.toFixed(3)}`).toBe(q.d < r ? 1 : 0);
             if (Math.abs(q.d - r - w.surround) > AWAY) expect(count(dark, q.x, q.y) > 0, `t ${t}, the surround at ${q.x.toFixed(3)}, ${q.y.toFixed(3)}`).toBe(q.d < r + w.surround);
             // Nothing of it outside the two edge lines.
-            if (q.d < r + w.surround - AWAY) expect(outside(c, q.x, q.y)).toBeLessThan(under);
+            if (q.d < r + w.surround - AWAY) expect(outsidePrint(c, b.wide, q.x, q.y)).toBeLessThan(under);
           }
         }
       });
-      it(`${name}, "${word}": at the first frame its outer side lies on the card's entering side, at the end on the card's far side`, () => {
+      it(`${name}, "${word}": at the first frame its middle line lies on the card's entering side, at the end on the card's far side, half its breadth outside the plan's cone`, () => {
         const c = cardOf(b);
         for (const [t, side] of [[0, -turn], [1, turn]] as [number, number][]) {
-          const pale = own(row(b, t, word), row(b, t, undefined)).filter(isPale);
+          const pale = beside(row(b, t, word), b, word).filter(isStripe);
           // A place at the middle of the card's straight side, and across it: `off` out of the fan.
           const line = c.dir + side * c.half;
           const at = (off: number): [number, number] => [c.x + (Math.cos(line) * c.r) / 2 + Math.cos(line + (side * Math.PI) / 2) * off, c.y + (Math.sin(line) * c.r) / 2 + Math.sin(line + (side * Math.PI) / 2) * off];
-          expect(count(pale, ...at(AWAY))).toBe(0);
-          expect(count(pale, ...at(-AWAY))).toBe(1);
-          expect(count(pale, ...at(-b.wide + AWAY))).toBe(1);
-          expect(count(pale, ...at(-b.wide - AWAY))).toBe(0);
+          expect(count(pale, ...at(b.wide / 2 + AWAY))).toBe(0);
+          expect(count(pale, ...at(b.wide / 2 - AWAY))).toBe(1);
+          expect(count(pale, ...at(-b.wide / 2 + AWAY))).toBe(1);
+          expect(count(pale, ...at(-b.wide / 2 - AWAY))).toBe(0);
         }
       });
       it(`${name}, "${word}": NO fill behind it: no part of the core's colour at any tick of a tell of 87`, () => {
         for (let k = 0; k <= 87; k++) expect(laid(row(b, k / 87, word)).filter(isCore)).toHaveLength(0);
       });
-      it(`${name}, "${word}": the wash and the two edges are the cone's without the word, and the crescent is gone`, () => {
+      it(`${name}, "${word}": the two edges are the print's, the same at every share, laid after the stripe, and the crescent is gone`, () => {
+        const still = stillOf(b, word);
+        expect(still.length).toBeGreaterThan(0);
+        // The cone without the word wears a crescent that moves: a part of it at one share is none at another.
+        expect(own(row(b, 0.3, undefined), row(b, 0.77, undefined)).length).toBeGreaterThan(0);
         for (const t of [0, 0.3, 0.77, 1]) {
-          expect(washOf(row(b, t, word))).toEqual(washOf(row(b, t, undefined)));
-          const plain = laid(row(b, t, undefined));
-          const beam = laid(row(b, t, word));
-          const stripe = own(row(b, t, word), row(b, t, undefined)).map(key);
-          const crescent = own(row(b, t, undefined), row(b, t, word)).map(key);
-          expect(crescent.length).toBeGreaterThan(0);
-          expect(beam.map(key).filter((k) => !stripe.includes(k))).toEqual(plain.map(key).filter((k) => !crescent.includes(k)));
+          const beam = laid(row(b, t, word)).map(key);
+          const stripe = beside(row(b, t, word), b, word).map(key);
+          // What is laid is the stripe and then the two edges, and nothing else: no crescent.
+          expect(beam).toEqual([...stripe, ...still]);
+          expect(washOf(row(b, t, word)).length).toBeGreaterThan(0);
         }
       });
     }
@@ -237,20 +263,24 @@ describe("a swept cone's beam: its strike (only the beam hurts)", () => {
           for (const q of about(b, line)) if (Math.abs(q.d - r) > AWAY) expect(count(core, q.x, q.y), `tick ${k}, at ${q.x.toFixed(3)}, ${q.y.toFixed(3)}`).toBe(q.d < r ? 1 : 0);
         }
       });
-      it(`${name}, "${word}": the whole fan's wash and rim stand as the swept cone's strike wears them: no crescent and no line of the tell`, () => {
-        // The strike of the thin edge on the same fan (sweep.test.ts holds its rim to be the strike's without
-        // the word, the crescent gone): the whole fan crossed.
-        const c = cardOf(b);
-        const thin = row(b, 1, SWEEP.word, { form: 'live', part: { angle: c.dir, arc: c.half } });
-        const plain = row(b, 1, undefined, { form: 'live' });
-        expect(own(plain, thin).length).toBeGreaterThan(0);
+      it(`${name}, "${word}": the print's wash and its two edges stand as at the tell's end: no crescent and no stripe of the tell`, () => {
+        const still = stillOf(b, word);
+        const end = row(b, 1, word);
+        const stripe = new Set(beside(end, b, word).map(key));
+        expect(stripe.size).toBeGreaterThan(0);
         for (const s of [0, 0.4, 1]) {
           const it0 = live(lineAt(b, turn, s));
-          expect(washOf(it0)).toEqual(washOf(plain));
-          // but for the live beam's own pale line (the clause below), which the thin edge's strike does not lay
-          const rest = laid(it0).filter((p) => !isCore(p)).map(key);
-          for (const k of own(it0, thin).filter((p) => !isCore(p)).map(key)) rest.splice(rest.indexOf(k), 1);
-          expect(rest).toEqual(laid(thin).filter((p) => !isCore(p)).map(key));
+          expect(washOf(it0)).toEqual(washOf(end));
+          const all = laid(it0);
+          // the two edges, whole and in their order, after the beam's own parts (the clauses above and below)
+          expect(all.map(key).filter((k) => still.includes(k))).toEqual(still);
+          const mine = beside(it0, b, word);
+          expect(all.map(key)).toEqual([...mine.map(key), ...still]);
+          // no part of the tell's stripe, and none that is not the core or the beam's own pale line
+          for (const p of mine) {
+            expect(isCore(p) || isPale(p), key(p)).toBe(true);
+            if (s !== 1) expect(stripe.has(key(p)), key(p)).toBe(false);
+          }
         }
       });
       // THE BOUND (the lead's ruling of Dec 6, 2026, 10:16 AM MT: "THE PART THAT HURTS NOW is the strongest
@@ -260,12 +290,10 @@ describe("a swept cone's beam: its strike (only the beam hurts)", () => {
       // beam hurts in (GAME-PLAN-settings.md l.146, "Do not widen the hitbox").
       it(`${name}, "${word}": the live beam wears a live lane's pale line: the rim's pale breadth inward from the beam's own outline, at full strength, over the core, and nothing else of its own`, () => {
         const r = b.wide / 2;
-        const c = cardOf(b);
-        const thin = row(b, 1, SWEEP.word, { form: 'live', part: { angle: c.dir, arc: c.half } });
         for (let k = 0; k < 45; k += 11) {
           const line = lineAt(b, turn, k / 44);
           const all = laid(live(line));
-          const mine = own(live(line), thin).filter((p) => !isCore(p));
+          const mine = beside(live(line), b, word).filter((p) => !isCore(p));
           expect(mine.length, `tick ${k}: the beam's own line`).toBeGreaterThan(0);
           for (const p of mine) expect(isPale(p), `tick ${k}: ${key(p)}`).toBe(true);
           // over the core
@@ -307,9 +335,9 @@ describe("a swept cone's beam: Reduce Motion, and what is no such cone", () => {
       for (const [word] of WAYS) {
         for (let k = 0; k <= 30; k++) {
           const t = k / 30;
-          // The stripe alone: what the cone without the word does not lay (its rim's straight lines are boxes too).
-          const still = own(row(b, chevronStep(t), word), row(b, chevronStep(t), undefined)).map(key);
-          const stepped = own(row(b, t, word, { flags: REDUCE_MOTION_BIT }), row(b, t, undefined, { flags: REDUCE_MOTION_BIT })).map(key);
+          // The stripe alone: what is laid beside the print's two edges.
+          const still = beside(row(b, chevronStep(t), word), b, word).map(key);
+          const stepped = beside(row(b, t, word, { flags: REDUCE_MOTION_BIT }), b, word).map(key);
           expect(still.length).toBeGreaterThan(0);
           expect(stepped).toEqual(still);
         }
@@ -321,7 +349,7 @@ describe("a swept cone's beam: Reduce Motion, and what is no such cone", () => {
       for (const [word] of WAYS) {
         for (const t of [0, 0.5, 1]) {
           const plain = laid(row(b, t, undefined)).map(key);
-          for (const part of [undefined, {}, { wide: 0 }, { wide: -1 }, { wide: Number.NaN }, { wide: Infinity }, { wide: 'broad' }, { wide: 2 * (b.reach + backOf(b)) }]) {
+          for (const part of [undefined, {}, { wide: 0 }, { wide: -1 }, { wide: Number.NaN }, { wide: Infinity }, { wide: 'broad' }, { wide: 2 * b.reach }]) {
             expect(laid(row(b, t, word, { part })).map(key)).toEqual(plain);
           }
         }
