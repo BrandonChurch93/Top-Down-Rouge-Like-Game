@@ -4,6 +4,138 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 84: THE SPENT STRIKE IS THE SHELL ALONE, ON A BEAM'S FAN AND A BENT BOLT; THE TURN STEP BY STEP ON A RING AND A FAN; ONE SHEET, NOTHING WIRED (Dec 6, 2026; written 6:09 PM MT, clock read)
+
+The lead's ruling of 5:56 PM MT on MARKS 83: "(1) THE LOOK IS shell, your pick: the two edge lines whole and
+still, nothing inside. It is the reading of LR279 ... cold and dark are DROPPED: take them off the dev lay when
+you next touch it. (2) A spent item still in its tell wears the same look: YES as a working value; read the
+line of the plan on a tell whose attacker is gone and say it in your report; where the plan clears such a tell
+at once, the plan wins. YOUR NEXT ROW, changed: shell ALONE on the beam of a lord and on the bent bolt (dev
+lay, held, red first), AND one strip step by step across the turn from the strike that hurts to spent on the
+ring and the fan (the pop you name as UNKNOWN), one sheet to me."
+
+BRANCH `agent/world-marks-spent-lords`, made from MARKS 83's head f4dd8725. Main was d76bc4f5 when written;
+nothing of this branch is in it; main is not merged here (no hand-in of a round is due: this is a sheet).
+NOT MERGED HERE: the scene's 869a69d7 that writes the word. So the word is still handed by hand on the dev page.
+
+THE PLAN ON A TELL WHOSE ATTACKER IS GONE (read by me, as ordered):
+- game-plan/ENEMIES-behaviours.md l.37: "Cancel an unlaunched strike when the enemy dies or a required warning
+  is hidden; once released, projectiles already seen by the rider persist through shooter death".
+- game-plan/ENEMIES-behaviours.md l.59: "On health reaching zero, stop body contact at once, cancel unreleased
+  harmful attacks".
+- So THE PLAN CLEARS SUCH A TELL AT ONCE, and the plan wins there: a tell whose attacker died is taken off the
+  rules' list, the scene lists no item, and no painter is asked. The spent look is NOT a look for it. STATED:
+  I read the plan's two lines; I did not read the rules' code that cancels the strike, and no test of mine
+  holds it.
+- What is left of "spent in its tell" is the contract's own case (src/sim/contract/seen.ts l.25: a mark "laid
+  under a spent group is 'spent' in its tell"): the later pieces of a chain or of a bent bolt whose hit has
+  landed. There the working value stands: the same look as in the strike (a clause of spent.test.ts holds it).
+- ONE MORE LINE OF THE PLAN, said because it reads against the ruling: ENEMIES-behaviours.md l.37 also says
+  "Fade spent marks as the danger passes"; LEAD-RULINGS.md l.366 (LR279) says "Spent lanes are not drawn
+  faded" and "A mark's outline stays whole and fixed ... until its own strike ends, then clears all at once".
+  The look as built follows LR279 (the lead's reading): nothing fades, the outline stays, then the mark is gone.
+
+RED FIRST: fd9024590, tests/world/marks/spent-lords.test.ts (7 clauses, as first written with three looks).
+MEASURED 5:52 PM MT on the painter of MARKS 83: 1 failed, 6 passed. The red: "A BEAM'S FAN whose beam is not
+handed a line, or stands outside the fan: the spent outline is the print's still". The other six stood GREEN
+at the writing (the painter of MARKS 83 already laid a spent swept cone, a spent beam's fan with a line
+inside it, and a spent bent bolt rightly); they are kept as the proof of what the sheet shows.
+
+THE CURE AND THE DROP (cef2d422f):
+- paint.ts, `printed(it, card, spent)`: for a spent item the pad of a beam's fan lies wherever the beam's
+  breadth is handed and the fan can hold it, with no line of the beam asked. Before, a spent beam's fan with
+  no line, or with its line outside the fan, lost the pad and its outline shrank to the bare fan.
+- numbers.ts, SPENT: the word and the lever alone (`looks` and `look` are gone). paint.ts: `paintSpent(card,
+  sink)` lays the two edge lines and nothing else; `spentByHand(it, sink)` takes no look; the line above the
+  bodies is always the mark's own (the `dark` look that laid none is gone).
+- THE LEVER `SPENT.inGame` IS OFF, as before. Nothing of the game calls `spentByHand`.
+
+TEST EDITS AFTER THE RED, said plainly (both by the ruling of 5:56 PM MT, none to turn a red green):
+- tests/world/marks/spent.test.ts: the clauses COLD and DARK are taken out (11 clauses become 9); the lever's
+  clause asks that SPENT holds `word` and `inGame` and no other key; every other clause asks the look by no
+  name.
+- tests/world/marks/spent-lords.test.ts (the red of this rev): what it asked of `cold` and `dark` is taken
+  out; the clause of the wash lying once on a bent bolt is now "no edge line of one piece lies inside the body
+  of the line, and nothing is laid there" (7 clauses still).
+
+THE DEV LAY (src/world/marks/dev/; no file of the game reads it):
+- pack-state.ts: the page's word `seen: 'spent'` in the place of `spentLook`; of the lay `pair` alone, `age`
+  (how many ticks the strike has run; 0 is the tick that wears the accent) and `share` of its tell.
+- sweep-hand.ts (`sweptAs`) and bolt-hand.ts (`boltAs`) hand their item on, and spent-hand.ts lays each mark
+  as `boltAs(sweptAs(it))` with the word: one view stands on a mark's line at a time (dev/own-mark.ts), so
+  the spent hand composes the two others. MEASURED before the drop: the 12 stills shared with MARKS 83 came
+  out with the same sha256 after this change; after the drop, pair-spent and v1-spent on the palest floor,
+  computer, have the sha256 of MARKS 83's pair-shell and v1-shell (the look is the same picture as ruled).
+- spent-still.mjs: 19 shots a land and a window, every one asked held still. spent-sheet.py: the one sheet;
+  the sheet script of MARKS 83's three looks is replaced by it, and the trial script of the lords' sheet was
+  never committed.
+
+THE SHEET (one a land and a window; four files; made 6:04 PM MT after the last change of code; EVERY PICTURE
+HELD: the page hands the Screen shake as none, and the script refuses a still not asked held):
+1. THE TURN on a ring under a pack: its tell's last moment | its strike's first tick (the accent) | a later
+   tick, hurting | the next tick, SPENT | its strike ended: no mark.
+2. THE TURN on a lord's swept cone (V1): its tell's last moment | its strike's first tick | its strike part
+   run, hurting (the kept look) | the next tick, SPENT, the whole fan as locked | ended: no mark.
+3. The Winter Sovereign's cone of a beam (F1): its tell's last moment | its strike part run | SPENT: the print
+   of the fan, nothing of the beam.
+4. A bent bolt of three pieces: its tell as ONE line, half told | SPENT, one outline round the whole line |
+   SPENT with no list handed (each piece whole, as the game hands a bolt today) | SPENT, the first piece over.
+5. Made 3 times larger, the bolt's first bend: the tell | SPENT | SPENT with no list handed.
+A spent mark is one picture from its turn to its strike's end (spent.test.ts, "a spent mark is STILL"), so a
+strip holds it once and says so in its caption: two steps of it would be the same picture, which the sheet's
+script refuses.
+MEASURED: every two pictures of each sheet differ (rows.py, refuse_equal: 190 lines of "differ" a sheet, none
+of any other kind; logs out/work/marks/run/spent-sheet-84-*.log).
+LOOKED AT by me: all four at half size, whole; the last row again after its bend was changed, at half size.
+
+THE TURN IN FIGURES (STATED: a probe of the sheet's script on the stills, held by no test): of each step to
+the next, the share of the mark's cut whose pixels change.
+- The ring, palest floor, computer: tell to first tick 14.8 percent; first tick to later tick 4.7; HURTING TO
+  SPENT 52.0; spent to no mark 7.2.
+- The fan (V1), palest floor, computer: 11.6; 19.0; HURTING TO SPENT 50.7; spent to no mark 5.8.
+- The other three sheets say the same within 2 percent (the logs hold every line).
+So the turn to spent is the largest step of the mark's whole life by area: about half the cut changes in one
+tick, two and a half to eleven times any other step. Its change a pixel is smaller than the accent's (about 66 to 94 of
+255 on the average, against about 206 for the accent's leaving on the ring).
+THE POP ITSELF IS UNKNOWN: no film was made and nothing was seen in motion.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds):
+- FLICKER OR POP: the whole inside of the mark empties in one tick (the figures above). UNKNOWN in motion.
+- ONE THING READS AS ANOTHER: with the rider standing inside it, the bare outline of a spent fan or ring can
+  read as a mark that has not begun or as a safe place marked out, most on the palest floor where the two
+  thin lines are the weakest thing in the picture.
+- VISIBLE SEAM OR EDGE: a spent bent bolt with no list handed (as the game hands a bolt today, BOLT_ONE off)
+  is three whole outlines crossing each other at the bends, a round end inside the line (row 4, picture 3;
+  row 5, picture 3). With the list it is one outline.
+- DOES NOT MATCH THE APPROVED PICTURE: none known; no approved picture of a spent mark exists but the ruled
+  sheet of MARKS 83, whose shell these stills equal by sha256 on the two shots compared.
+
+PICKS (working picks, each for the lead's ruling):
+1. A spent beam's fan keeps the PRINT (the fan and the pad at the lord's foot) whether or not a line of the
+   beam is handed, and never shows the beam (LEAD-RULINGS.md l.366, LR279: the outline whole and fixed).
+2. A spent piece of a bent bolt with no list handed is laid whole, as its tell is laid today; the seam above
+   goes when BOLT_ONE goes on (the lead's word of 2:25 PM MT: "the lever stays off until both words stand").
+3. cold and dark are taken out of the painter and its numbers too, not only off the dev lay (the ruling says
+   "DROPPED"; a look no page can ask is dead code).
+4. The strip's last step is the floor with no mark (LR279, l.366: "then clears all at once").
+5. The sheet's enlarged row shows the bolt's FIRST bend: its second lies under the rider on the upright phone.
+
+MEASURED 6:04 to 6:07 PM MT, each ALONE on this machine, niced, on the tree of cef2d422f (the sheets and this
+report are the only files added after it):
+- THE LIST (tests/world/marks, standins, outside-rides, tests/sim/contract, aura-clear-of-bar, no-clock,
+  engine-math, mark-floor): 171 files, 2,923 passed / 0 failed / 0 skipped (137.2 s). Log
+  out/work/marks/run/list-84.log.
+- tsc --noEmit: exit 0, no line. npm run build: exit 0.
+- Free space: 15,258 MB.
+NOT RUN: the whole npm test (the rule of 3:36 AM MT); no ride; no film; no still of the game (the word is in
+no main I hold); no real GPU (the stills are drawn in software, SwiftShader; the GPU stays UNKNOWN).
+
+NOT DONE: the wiring (waits on the scene's 869a69d7 in a main I hold, then a still of the game with a spent
+mark to the lead before the lever goes on); the pop in motion; T-joins; the closing wedge with an open hole.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026. Working minutes: 5,079.
+
+
 ## MARKS 83: THE LOOK OF A SPENT STRIKE (WorldItem.seen 'spent'), THREE LOOKS BY HAND; A SHEET FIRST, NOTHING WIRED (Dec 6, 2026; written 5:46 PM MT, clock read)
 
 The lead's ruling of 3:30 PM MT: "a hazard seen and hurting no more stays to the end of its strike (the word:
