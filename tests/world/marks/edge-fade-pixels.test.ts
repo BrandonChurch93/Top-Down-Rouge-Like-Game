@@ -36,17 +36,23 @@
 //     side any more by a quarter of a device pixel (the lead's word of Dec 7, 2026, 5:44 AM MT, "the dark
 //     box as broad as the dark line alone, the pale box beside it, one shared straight side", is bent by
 //     that much where a device pixel is said: SAID TO THE LEAD with the hand-in, his to rule).
-//     NOT ASKED, AND SAID: a ring's whole stretches and fades (a `sector` and straight boxes: what the
-//     scene's made shape rounds off a ring is the scene's, UNKNOWN here); the shapes of a join (`tri`).
+//     A RING'S WHOLE STRETCHES AND FADES are asked since by edge-fade-ring-pixels.test.ts (law 3: they lie
+//     on the ring's own corners, a box a step on the ring's own side, drawn in by the lap as here).
+//     NOT ASKED, AND SAID: the shapes of a join (`tri`).
 //
 // (2) THE SLIVER WHERE TWO STRAIGHT RUNS OF A FADE MEET ON A BEND (edge-fade.ts, the file's head: "Two
 //     straight boxes that meet on a bend lie over one another ... by a sliver beside their ends and are
 //     nowhere apart (arcRun): KNOWN"). The report said "about 1 to 3 px" (STATED). COUNTED HERE: the device
 //     pixels whose middle two runs of one colour lie on, how many of them hang together at one meeting, how
 //     much stronger such a pixel stands than the stronger run alone, and that no pixel deep in the line is
-//     left bare between two runs. The ceilings are this test's own, set over what it counted on the day
-//     (computer / upright phone: at most 36 / 48 pixels a lay, 11 / 15 at one meeting): a count that grows
-//     past one is a red to look at, not a law of the game. The strength is arithmetic's: two runs of the
+//     left bare between two runs (the quarter of a device pixel ACROSS the line between the dark fade and
+//     the pale one, which law 3 lays on a ring as law 2 does on a straight piece, is no gap between two
+//     runs and is not counted as one). The ceilings are this test's own, set over what it counted on the day
+//     (computer / upright phone: at most 36 / 48 pixels a lay, 11 / 15 at one meeting, on the ladder of
+//     before law 3; with the runs on the ring's own corners, each end on its own line's breadth, 22 / 42
+//     and 4 / 7, printed by a scratch copy of this clause on Dec 7, 2026; with the ends on the band's whole
+//     breadth it was 39 / 69, over the ceiling, and was not kept): a count that grows past one is a red to
+//     look at, not a law of the game. The strength is arithmetic's: two runs of the
 //     strengths a and b lie together as 1 - (1 - a)(1 - b), over the stronger alone by no more than a
 //     quarter of the scale.
 //     NO CURE HERE: a box cannot be cut askew; a mitre would be one part more a meeting and a line, laid
@@ -262,13 +268,17 @@ describe('the sliver where two straight runs of a fade meet on a bend: counted, 
           got.over = Math.max(got.over, 1 - each.reduce((a, b) => a * (1 - b), 1) - Math.max(...each));
         }
         // Bare: nothing of the cut lay where the whole line lies, off the box, a line on either side along
-        // the rim and the whole line on either side across it.
+        // the rim and the whole line on either side across it; and nothing of the cut lay twice the lap
+        // nearer the mark's middle or farther from it either (the file's head: between the dark fade and the
+        // pale one a quarter of a device pixel is bare across the line, by law).
         if (strengthOf(cut, x, y) > 0 || !(strengthOf(whole, x, y) > 0)) continue;
         if (x > box.x0 - BOXES / px && x < box.x1 + BOXES / px && y > box.y0 - BOXES / px && y < box.y1 + BOXES / px) continue;
         const r = Math.hypot(x - card.x, y - card.y);
         const a = Math.atan2(y - card.y, x - card.x);
         const at = (parts: readonly Part[], far: number, way: number): number => strengthOf(parts, card.x + far * Math.cos(way), card.y + far * Math.sin(way));
         const d = BESIDE / px / r;
+        const seam = (STRIP.lap * 2) / px;
+        if (at(cut, r - seam, a) > 0 || at(cut, r + seam, a) > 0) continue;
         if (at(cut, r, a - d) > 0 && at(cut, r, a + d) > 0 && at(whole, r - DEEP / px, a) > 0 && at(whole, r + DEEP / px, a) > 0) got.bare++;
       }
     }

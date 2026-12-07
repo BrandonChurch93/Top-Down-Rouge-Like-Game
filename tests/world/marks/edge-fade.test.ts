@@ -36,9 +36,13 @@
 //   (4) with two boxes a place wears the weaker of the two: its way is the lesser;
 //   (5) both lines fade, and a hole's side line with them; the accent of a strike's first tick is worn by the
 //       faded dark edge as by the whole one;
-//   (6) a fade is ONE part an end of a line where the line is straight or bends little (a ring's rim), the
-//       scene's `fade`; where a fade does not end in nothing (it runs on round a corner) a flat part of one
-//       strength lies under it; parts of one colour lie over one another nowhere else but beside their ends;
+//   (6) a fade is the scene's `fade`: ONE part an end of a straight line; ON A RING, A PART A STEP OF THE
+//       RING'S OWN CORNERS that the fade lies in (law 3 of edge-fade-ring-pixels.test.ts, the lead's word of
+//       Dec 7, 2026, 4:09 PM MT: "sectors on the rings own corners and the straight runs on its own sides";
+//       before it ONE part an end where the rim bends little, and single pixels beside the scene's own
+//       outline). Where a part of a fade does not end in nothing (it runs on round a corner, or it is a
+//       later step of a ring's fade) a flat part of one strength lies under it; parts of one colour lie over
+//       one another nowhere else but beside their ends;
 //   (7) a box that stands farther from every line than the fade's length changes nothing: the whole lines,
 //       part for part; one that stands nearer and covers no place takes nothing whole, and fades the line
 //       beside it to its gap over the length;
@@ -51,7 +55,8 @@
 //       are pale, lays that half twice. So: where the whole pale line lies, a faded stretch holds ONE part,
 //       the pale line's;
 //   (9) beside the mark's own cut (a hole, a wall) the scene's `fade` cannot be laid (the cut lays it whole:
-//       hole.ts, cut), and there the fade is the steps of before, each a flat part the cut cuts;
+//       hole.ts, cut), and there the fade is the steps of before, each a flat part the cut cuts (on a ring
+//       the steps of the whole fade are shared out among its runs, a flat part a run at least: law 3);
 //  (10) A JOIN (the lead's word of Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part, red
 //       first"): where the two sides of a closing wedge meet, the lines hold a kite of two triangles, no
 //       piece of a line (shapes.ts, stroke). The kite is ONE place of the line with no length: a fade runs
@@ -67,7 +72,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingWord } from '../../../src/data/index';
 import { cardOf, paintNumbers, widths } from '../../../src/world/marks/index';
-import { ACCENT_TICKS, EDGE_FADE, SPENT, STRIP } from '../../../src/world/marks/numbers';
+import { ACCENT_TICKS, EDGE_FADE, RING_MADE, SPENT, STRIP } from '../../../src/world/marks/numbers';
 import { hazard } from '../../../src/world/marks/paint';
 import { stroke, type Lay } from '../../../src/world/marks/shapes';
 import { holeOf, sideLines } from '../../../src/world/marks/hole';
@@ -100,12 +105,16 @@ const MAKER = 31;
 // quarter); the oracle's walk (edge-walk.ts): its step along a line (L) and how many points it asks across;
 // into how many equal shares of the fade the judged places are counted, so that every stretch of a fade is
 // asked; how near an end of a faded part a place is not judged, in breadths of the two lines (where two
-// straight parts meet on a bend they lie over one another or apart by a sliver).
+// straight parts meet on a bend they lie over one another or apart by a sliver), and of a faded part that
+// lies on a round's own side (across the way from the mark's middle, or from a lane's end), in shares of its
+// own length where that is less (a ring's fade is a run a step of its corners, law 3: the middle half of
+// every run is judged).
 const NEAR = 0.1;
 const WALK_STEP = 0.004;
 const WALK_ACROSS = 41;
 const SHARES = 3;
 const END_SHARE = 0.4;
+const RUN_SHARE = 1 / 4;
 // How far from a line's middle toward its side a place is asked that lies in the one line of the two alone, in shares of half the breadth.
 const EDGE_SHARE = 0.85;
 // The closing wedge's trials: the places asked on a join, so many to the pale line's breadth.
@@ -292,12 +301,16 @@ function held(mark: WorldItem, whole: readonly Part[], cut: readonly Part[], box
     for (const p of on) if (p.colour === colour) bare *= 1 - strengthAt(p, x, y);
     return 1 - bare;
   };
+  // The middles a round of the mark's lines may lie about: the card's, and a lane's far end.
+  const rounds: readonly (readonly [number, number])[] = card.kind === 'lane' ? [[card.x, card.y], [card.x2, card.y2]] : [[card.x, card.y]];
   /** Whether a place lies beside an end of a faded part (law 6); a join's triangle has no end along a line, and every place of it is judged. */
   const besideEnd = (on: readonly Part[], x: number, y: number): boolean => {
     for (const p of on) {
       if (!fadedPart(p) || p.shape === 'tri') continue;
       const u = ((x - p.x) * Math.cos(-p.rot) - (y - p.y) * Math.sin(-p.rot)) / p.sx;
-      if (0.5 - Math.abs(u) < (breadth * END_SHARE) / Math.abs(p.sx)) return true;
+      const run = rounds.some(([cx, cy]) => Math.abs((p.x - cx) * Math.cos(p.rot) + (p.y - cy) * Math.sin(p.rot)) <= Math.hypot(p.x - cx, p.y - cy) * Math.sin(RING_MADE.stepRad));
+      const share = (breadth * END_SHARE) / Math.abs(p.sx);
+      if (0.5 - Math.abs(u) < (run ? Math.min(share, RUN_SHARE) : share)) return true;
     }
     return false;
   };
@@ -484,28 +497,58 @@ describe('a line cut at the knight\'s box ends in a fade (the lead\'s order of D
     });
   }
 
-  it('a ring and one box across its rim: ONE fading part an end and a line, and no flat part under the whole strength (law 6)', () => {
+  it('a ring and one box across its rim: at each end and line a fading part a step of the ring\'s own corners, none twice on a step, and a flat part under the whole strength only under a fading part (law 6)', () => {
     const mark = SHAPES['a ring']!;
     const card = cardOf(mark);
     // A box across the rim's rightmost place, narrow: the two lines end at it twice, above it and under it.
     const box = boxAbout(card.x + card.r + N.outsetL - (W.dark + W.pale) / 2, card.y, 0.2, 0.15);
     const cut = edges(mark, LATER, rider(box));
     const fades = cut.filter((p) => p.shape === 'fade');
-    expect(fades.filter((p) => p.colour === N.edge).length).toBe(2);
-    expect(fades.filter((p) => p.colour === N.palette.bright).length).toBe(2);
-    expect(cut.filter((p) => p.shape !== 'fade' && p.alpha < 1)).toEqual([]);
-    // The dark box and the pale one of an end share one straight side: as long, turned alike, and the one's
-    // side on the other's.
+    // The steps of the ring's corners a fade may lie in: its length along the rim over a step's, and the
+    // two it may begin and end in the midst of.
+    const rim = card.r + N.outsetL;
+    const most = Math.ceil(LENGTH / ((rim - (W.dark + W.pale)) * RING_MADE.stepRad)) + 2;
+    for (const colour of [N.edge, N.palette.bright]) {
+      const mine = fades.filter((p) => p.colour === colour);
+      // Two ends, a part at least each; the two ends alike in their count by no more than a step.
+      const over = mine.filter((p) => p.y > card.y);
+      const under = mine.filter((p) => p.y < card.y);
+      expect(over.length + under.length).toBe(mine.length);
+      for (const end of [over, under]) {
+        expect(end.length).toBeGreaterThanOrEqual(1);
+        expect(end.length).toBeLessThanOrEqual(most);
+        // Each on a step of the ring's own corners (its turn is the middle way of a step, a quarter turn
+        // on), no two on one step, and the steps side by side.
+        const steps = end.map((p) => (p.rot - Math.PI / 2) / RING_MADE.stepRad - 0.5).sort((a, b) => a - b);
+        for (const k of steps) expect(Math.abs(k - Math.round(k))).toBeLessThan(1e-6);
+        for (let i = 1; i < steps.length; i++) expect(Math.round(steps[i]!) - Math.round(steps[i - 1]!)).toBe(1);
+      }
+    }
+    expect(fades.filter((p) => p.colour === N.edge).length).toBe(fades.filter((p) => p.colour === N.palette.bright).length);
+    // A flat part under the whole strength lies under a fading part of its colour alone: about the same
+    // middle, turned alike, as long and as broad.
+    const flat = cut.filter((p) => p.shape !== 'fade' && p.alpha < 1);
+    for (const f of flat) {
+      const on = fades.filter((p) => p.colour === f.colour && Math.hypot(p.x - f.x, p.y - f.y) <= SAME && Math.abs(p.rot - f.rot) <= SAME && Math.abs(Math.abs(p.sx) - Math.abs(f.sx)) <= SAME && Math.abs(p.sy - f.sy) <= SAME);
+      expect(on.length).toBe(1);
+    }
+    expect(flat.length).toBeLessThan(fades.length);
+    // The dark box and the pale one of an end share one straight side: turned alike, the one's side on the
+    // other's, and as long but for where each meets the way of a corner on its OWN breadth (so that the
+    // sliver two runs share at a corner is no broader than the line): the two lines' breadth by the
+    // tangent of half a step at an end, at most (geometry's own).
+    const ENDS = (W.dark + W.pale) * Math.tan(RING_MADE.stepRad / 2);
     for (const d of fades.filter((p) => p.colour === N.edge)) {
-      const pale = fades.filter((p) => p.colour === N.palette.bright && Math.abs(p.rot - d.rot) <= SAME && Math.abs(p.sx - d.sx) <= SAME);
+      const pale = fades.filter((p) => p.colour === N.palette.bright && Math.abs(p.rot - d.rot) <= SAME && Math.abs(p.sx - d.sx) <= ENDS * 2 + SAME && Math.sign(p.y - card.y) === Math.sign(d.y - card.y));
       expect(pale.length).toBe(1);
       const q = pale[0]!;
-      // Across: the two middles lie apart by half the one's breadth and half the other's; along: not at all.
+      // Across: the two middles lie apart by half the one's breadth and half the other's; along: by no
+      // more than the ends may differ.
       const dx = q.x - d.x;
       const dy = q.y - d.y;
       const along = dx * Math.cos(d.rot) + dy * Math.sin(d.rot);
       const across = Math.abs(-dx * Math.sin(d.rot) + dy * Math.cos(d.rot));
-      expect(Math.abs(along)).toBeLessThanOrEqual(SAME);
+      expect(Math.abs(along)).toBeLessThanOrEqual(ENDS + SAME);
       expect(across).toBeCloseTo((Math.abs(d.sy) + Math.abs(q.sy)) / 2, 9);
     }
     held(mark, edges(mark, LATER, NO_RIDER), cut, [box]);
@@ -699,7 +742,7 @@ describe('all that the edges\' listing lays fades alike', () => {
     }
   });
 
-  it('a fade that runs into the mark\'s own cut: flat parts in the fade\'s steps, each at the strength of its middle, and no fading box there (law 9)', () => {
+  it('a fade that runs into the mark\'s own cut: flat parts where the cut is near, each at the strength of its middle and the nearer the box the weaker, and no fading box reaches the cut (law 9)', () => {
     const bare = SHAPES['a disk']!;
     const hole = holeAt(bare);
     const mark = { ...bare, hole } as WorldItem;
@@ -714,14 +757,24 @@ describe('all that the edges\' listing lays fades alike', () => {
     expect(fadedIn(held(mark, whole, cut, [box], { ...PLAIN, near: NEAR + 1 / (2 * STEPS) }))).toBeGreaterThan(0);
     const turnOf = (p: Part): number => Math.atan2(p.y - c.y, p.x - c.x);
     for (const colour of [N.edge, N.palette.bright]) {
-      // The steps the strip leaves, by the strength each wears: the middle of its share of the fall.
-      const flat = cut.filter((p) => p.colour === colour && p.shape !== 'fade' && p.alpha < 1 - SAME);
-      expect(new Set(flat.map((p) => Math.round(p.alpha * 2 * STEPS)))).toEqual(new Set(Array.from({ length: Math.ceil(STEPS_SEEN) }, (_, k) => 2 * k + 1)));
-      for (const p of flat) expect(Math.abs(p.alpha * 2 * STEPS - Math.round(p.alpha * 2 * STEPS))).toBeLessThan(SAME * STEPS);
-      // The one fading box of the colour lies on the box's other side, away from the strip.
+      // The flat parts the strip leaves (a flat part UNDER a fading box is that box's own: law 6): on a ring
+      // a run a step of its corners is one flat part where the cut is near (law 3), cut by the strip. Each
+      // wears the strength of its middle (`held` above, by the oracle); the nearer the box the weaker.
       const fades = cut.filter((p) => p.colour === colour && p.shape === 'fade');
-      expect(fades.length).toBe(1);
-      expect(turnOf(fades[0]!)).toBeGreaterThan(at);
+      const under = (f: Part): boolean => fades.some((p) => Math.hypot(p.x - f.x, p.y - f.y) <= SAME && Math.abs(p.rot - f.rot) <= SAME && Math.abs(Math.abs(p.sx) - Math.abs(f.sx)) <= SAME);
+      const flat = cut.filter((p) => p.colour === colour && p.shape !== 'fade' && p.alpha < 1 - SAME && !under(p));
+      expect(flat.length).toBeGreaterThanOrEqual(1);
+      for (const p of flat) expect(turnOf(p)).toBeLessThan(at);
+      const fall = [...flat].sort((x, y) => turnOf(y) - turnOf(x));
+      for (let i = 1; i < fall.length; i++) {
+        // The pieces the strip cuts of one flat part wear one strength; a part farther from the box is no weaker.
+        expect(fall[i]!.alpha).toBeGreaterThan(fall[i - 1]!.alpha - SAME);
+      }
+      // Fading boxes lie on the box's other side, away from the strip, and on this side only where the cut
+      // is not near: none reaches the strip's side.
+      expect(fades.some((p) => turnOf(p) > at)).toBe(true);
+      const side = hole.angle! + Math.asin(hole.size / rim);
+      for (const p of fades) expect(turnOf(p) - Math.atan(Math.abs(p.sx) / 2 / Math.hypot(p.x - c.x, p.y - c.y))).toBeGreaterThan(side);
       for (const p of flat) expect(turnOf(p)).toBeLessThan(at);
     }
   });
@@ -974,25 +1027,52 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
     expect(narrowed).toBeGreaterThanOrEqual(4);
   });
 
-  it('a closed ring, the same: every straight part of its whole stretch is longer by the lap at each end, about the same middle', () => {
+  it('a closed ring, the same: every straight part of its whole stretch is longer by the lap at each end and inside the bare part of its line by the lap on either side; a fade is drawn in alike (law 3)', () => {
     const mark = SHAPES['a disk']!;
     const box = boxesOn(mark)[1]!;
     const bare = edges(mark, LATER, rider(box));
     const over = lapped(mark, box);
     expect(over.length).toBe(bare.length);
+    // The lap across a box on a ring's own side: the box is as broad as the ring between two corners is
+    // across the side, the ring's breadth by the cosine of half a step (geometry's own).
+    const ACROSS = LAP * Math.cos(RING_MADE.stepRad / 2);
     let grown = 0;
+    let narrowed = 0;
     over.forEach((p, i) => {
       const b = bare[i]!;
       if (!wholeBox(b)) {
-        expect(p).toEqual(b);
+        // A sector of whole steps as it was; a fade, and the flat part under one, as it was but for its
+        // breadth, drawn in by the lap on either side about the same middle, and for its ends, each where
+        // the way of a corner meets the breadth so drawn in: the lap by the tangent of half a step, at most.
+        if (p.shape !== 'fade' && p.shape !== 'box') {
+          expect(p).toEqual(b);
+          return;
+        }
+        const ENDS = LAP * Math.tan(RING_MADE.stepRad / 2);
+        expect({ ...p, sx: 0, sy: 0, x: 0, y: 0 }).toEqual({ ...b, sx: 0, sy: 0, x: 0, y: 0 });
+        expect(Math.abs(Math.abs(p.sx) - Math.abs(b.sx))).toBeLessThanOrEqual(ENDS * 2 + SAME);
+        expect(Math.hypot(p.x - b.x, p.y - b.y)).toBeLessThanOrEqual(ENDS + SAME);
+        expect(Math.abs(b.sy) - Math.abs(p.sy)).toBeCloseTo(ACROSS * 2, 9);
+        narrowed++;
         return;
       }
       grown++;
-      butPlace(p, b);
+      butPlace({ ...p, sy: 0 }, { ...b, sy: 0 });
       expect(p.sx - b.sx).toBeCloseTo(2 * LAP, 9);
-      expect(Math.hypot(p.x - b.x, p.y - b.y)).toBeLessThan(SAME);
+      // Along: about the same middle. Across: each side drawn in by the lap, or by what a later line covers
+      // of it and the lap (the dark line's side under the pale one).
+      const ux = Math.cos(b.rot);
+      const uy = Math.sin(b.rot);
+      const along = (p.x - b.x) * ux + (p.y - b.y) * uy;
+      const across = -(p.x - b.x) * uy + (p.y - b.y) * ux;
+      expect(Math.abs(along)).toBeLessThan(SAME);
+      const less = (Math.abs(b.sy) - Math.abs(p.sy)) / 2;
+      expect(Math.min(less + across, less - across)).toBeCloseTo(ACROSS, 9);
+      if (p.colour === N.palette.bright) expect(Math.max(less + across, less - across)).toBeCloseTo(ACROSS, 9);
+      else expect(Math.max(less + across, less - across)).toBeGreaterThan(ACROSS);
     });
     expect(grown).toBeGreaterThan(0);
+    expect(narrowed).toBeGreaterThan(0);
   });
 
   it('a small ring in a far view, where the lines are broad against it: no straight part stands for more than a sixteenth of a turn', () => {

@@ -43,13 +43,20 @@
 // A CUT RING'S PART LIES ON THE RING'S OWN CORNERS (law 3; tests/world/marks/edge-fade-ring-pixels.test.ts).
 // The scene makes a ring and a sector as outlines of straight steps (numbers.ts, RING_MADE; `roundOf` says
 // the corners of a laid shape), and the ground's line is that outline. So a whole stretch is laid as
-// sectors of WHOLE STEPS of those corners, begun on one, a quarter turn at most, each said a hair short so
-// that the scene makes it in just those steps: the ring's own outline there, side for side. What is left
-// beside a cut, and every fade, is a straight box ON THE RING'S OWN SIDE of the step it lies in (`sideRun`),
-// a box a step, drawn in by the lap across as a straight piece's (above). A laid shape whose corners are
-// not known (`roundOf` null) keeps the ladder and the runs of before.
+// sectors of WHOLE STEPS of those corners, begun on one, each the longest the scene makes in just so many
+// steps (said a hair short only where the numbers would give a step more), never one step left alone: the
+// ring's own outline there, side for side. What is left beside a cut, and every fade, is a straight box ON
+// THE RING'S OWN SIDE of the step it lies in (`sideRun`), a box a step, drawn in by the lap across as a
+// straight piece's (above): so on a cut ring too the dark and the pale share their side but for a quarter
+// of a device pixel there. Two runs that meet on a corner lie over one another by a sliver beside their
+// ends, each line's no broader than its own breadth asks (KNOWN, counted in edge-fade-pixels.test.ts);
+// two fades that meet in the midst of one step lie side by side. THE PRICE, SAID: a fade is a run a step, and a run whose weaker end is not
+// nothing is two parts (a flat box under its `fade`), where the ladder laid one run a fade. A laid shape
+// whose corners are not known (`roundOf` null) keeps the ladder and the runs of before.
 // BESIDE THE MARK'S OWN CUT (a hole, a wall: the sink given cuts) a `fade` would be laid whole (hole.ts,
-// cut), so there a run is laid in `steps` flat boxes, which the cut cuts (law 9).
+// cut), so there a run is laid in `steps` flat boxes, which the cut cuts (law 9); on a ring's own sides
+// the flat steps of the whole fade are shared out among its runs by their share of the way, one a run at
+// least.
 // A JOIN (the lead's word of Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"): where the
 // two sides of a closing wedge meet, the stroke lays a kite of two `tri` (shapes.ts, stroke), no piece of a
 // line. The band's kite JOINS the two ends of the pieces that lie on its sides: the line runs through it and
@@ -293,19 +300,26 @@ function stepsOf(g: Corners, a: number, b: number): (readonly [number, number, n
   return out;
 }
 
+/** How a run on a ring's own side ends at a way round (`sideRun`). */
+type RunEnd = 'out' | 'in' | 'square';
+
 /**
  * The straight run on the ring's own side of one step of its corners: `am` the step's middle way, `h` half
  * the step, from the way round `u` to `v` (both in the step). Its sides lie on the two straight sides the
- * scene makes of that step. An end reaches its way on the band's whole breadth (so it lies over the part
- * beside it by a sliver, never apart from it), or with `in0`, `in1` stops where the way first meets the
- * band (no corner beyond the way: a fade's end at a box).
+ * scene makes of that step. An end `out` reaches its way on the whole breadth from the radius `lo` to `hi`
+ * (the breadth of what is laid on the run: so it lies over the part beside it by a sliver no broader than
+ * that breadth asks, never apart from it); `in`, it stops where the way first meets that breadth (no
+ * corner beyond the way: a fade's end at a box); `square`, it is cut square to the side where the way
+ * crosses the band's middle: two runs of ONE step that meet at one way so lie side by side, neither over
+ * the other nor apart (two fades that meet between two bodies).
  */
-function sideRun(p: Extract<EdgePiece, { kind: 'arc' }>, am: number, h: number, u: number, v: number, in0: boolean, in1: boolean): Run {
+function sideRun(p: Extract<EdgePiece, { kind: 'arc' }>, am: number, h: number, u: number, v: number, e0: RunEnd, e1: RunEnd, lo = p.inner, hi = p.outer): Run {
   const c = Math.cos(h);
   const ex = Math.cos(am);
   const ey = Math.sin(am);
-  const r0 = u - am >= 0 === in0 ? p.outer : p.inner;
-  const r1 = v - am >= 0 === in1 ? p.inner : p.outer;
+  const mid = (p.outer + p.inner) / 2;
+  const r0 = e0 === 'square' ? mid : u - am >= 0 === (e0 === 'in') ? hi : lo;
+  const r1 = e1 === 'square' ? mid : v - am >= 0 === (e1 === 'in') ? lo : hi;
   return { ox: p.x, oy: p.y, tx: -ey, ty: ex, ex, ey, c, t0: c * r0 * Math.tan(u - am), t1: c * r1 * Math.tan(v - am), rot: am + Math.PI / 2 };
 }
 
@@ -490,8 +504,12 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
   for (let i = 0; i < pieces.length; i++) {
     const p = pieces[i]!;
     for (const r of ends[i]!.ramps) {
-      const runs: { run: Run; s0: number; s1: number; on?: boolean }[] = [];
-      if (p.kind === 'bar') runs.push({ run: barRun(p, r.from, r.to), s0: r.at, s1: r.end });
+      // Of each run: the run itself by the breadth laid on it, its two strengths, and its own count of flat steps.
+      const runs: { of: (wide: Across) => Run; s0: number; s1: number; on?: boolean; steps?: number }[] = [];
+      if (p.kind === 'bar') {
+        const run = barRun(p, r.from, r.to);
+        runs.push({ of: () => run, s0: r.at, s1: r.end });
+      }
       else {
         const mid = (p.outer + p.inner) / 2;
         const a0 = p.from + r.from / mid;
@@ -499,24 +517,37 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
         const g = roundOf(band[placeOf[i]!]!);
         // On the ring's own corners: a run a step, each on the ring's own side there (the file's head).
         if (g && a1 - a0 > SAME) {
+          // How a run ends at a way: at an end of the ramp where another ramp of the piece ends, in the
+          // midst of a step, square (the two lie side by side); at nothing, in; else out over what lies beside.
+          const meets = (at: number): boolean => ends[i]!.ramps.some((o) => o !== r && (o.from === at || o.to === at));
+          const endOf = (way: number, am: number, s: number, at: number | null): RunEnd => {
+            if (at !== null && meets(at) && Math.abs(way - am) < g.step / 2 - SAME) return 'square';
+            return s > SAME ? 'out' : 'in';
+          };
           for (const [u, v, am] of stepsOf(g, a0, a1)) {
             const s0 = r.at + ((r.end - r.at) * (u - a0)) / (a1 - a0);
             const s1 = r.at + ((r.end - r.at) * (v - a0)) / (a1 - a0);
-            runs.push({ run: sideRun(p, am, g.step / 2, u, v, !(s0 > SAME), !(s1 > SAME)), s0, s1, on: true });
+            // Through a sink that cuts so near: the flat steps of the whole fade, shared out by the run's share of the fall (one at least).
+            const e0 = endOf(u, am, s0, u === a0 ? r.from : null);
+            const e1 = endOf(v, am, s1, v === a1 ? r.to : null);
+            runs.push({ of: (wide) => sideRun(p, am, g.step / 2, u, v, e0, e1, wide[0], wide[1]), s0, s1, on: true, steps: Math.max(1, Math.round((ask.steps * (v - u)) / (a1 - a0))) });
           }
         }
         const n = g ? 0 : Math.max(1, Math.ceil((a1 - a0) / bendOf(p.outer, ask.pad) - SAME));
         for (let j = 0; j < n; j++) {
           const s0 = r.at + ((r.end - r.at) * j) / n;
           const s1 = r.at + ((r.end - r.at) * (j + 1)) / n;
-          runs.push({ run: arcRun(p, a0 + ((a1 - a0) * j) / n, a0 + ((a1 - a0) * (j + 1)) / n, !(s0 > SAME), !(s1 > SAME)), s0, s1 });
+          const run = arcRun(p, a0 + ((a1 - a0) * j) / n, a0 + ((a1 - a0) * (j + 1)) / n, !(s0 > SAME), !(s1 > SAME));
+          runs.push({ of: () => run, s0, s1 });
         }
       }
-      for (const { run, s0, s1, on } of runs) {
+      for (const { of, s0, s1, on, steps } of runs) {
         for (let k = 0; k < strokes.length; k++) {
           const over = faded[k]![i];
+          if (!over) continue;
           // On a straight piece, and on a ring's own side, inside the bare part by the lap, as the whole stretch beside it (the file's head).
-          if (over) fadeOn(sink, run, p.kind === 'bar' || on ? inside(over, ask.lap) : over, strokes[k]!.colour, s0, s1, ask.steps);
+          const wide = p.kind === 'bar' || on ? inside(over, ask.lap) : over;
+          fadeOn(sink, of(wide), wide, strokes[k]!.colour, s0, s1, steps ?? ask.steps);
         }
       }
     }
@@ -574,7 +605,7 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
             if (!within) return;
             const steps = stepsOf(g, u, v);
             steps.forEach(([su, sv, am], j) => {
-              const run = sideRun(p, am, g.step / 2, su, sv, false, false);
+              const run = sideRun(p, am, g.step / 2, su, sv, 'out', 'out');
               boxOn(sink, 'box', run, run.t0 - (j > 0 || at0 ? ask.lap : 0), run.t1 + (j < steps.length - 1 || at1 ? ask.lap : 0), within, s.colour, 1);
             });
           };
