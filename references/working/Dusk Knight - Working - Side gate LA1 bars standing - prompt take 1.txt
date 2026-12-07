@@ -1,0 +1,18 @@
+A sprite for a top-down 16-bit action game, on a fully transparent background. The picture is tall: 9:16.
+
+THE FIRST IMAGE is a stretch of a low ruined castle wall seen from high above. The wall runs straight from the top of the picture to the bottom. Its flat walk of worn flags lies in the middle of its width, and square merlon blocks stand along both of its edges, each showing its lit top and its near face. The field of the game lies to the RIGHT of the wall. In the middle of the stretch the merlons stop and leave a GATEWAY through the wall. Today that gateway holds only one thin dark iron rod lying along it, and a player reads it as a pipe on a pavement, not as a gate. That is the one fault to cure.
+
+THE SECOND IMAGE is the gate of the same castle in the wall that faces the viewer: two leaves of wrought iron, upright round bars each ending in a spear point, two level rails, a gently arched top rail, dark blue-grey iron, with two stone faces of the wall beside it and a threshold of worn flags under it.
+
+PAINT THE FIRST IMAGE AGAIN, the same stretch of wall in the same place and at the same size, with ONE thing changed: the gateway is closed by THAT iron gate, and the gate READS AT ONCE AS IRON BARS STANDING UPRIGHT in a gap of the wall.
+- The gate stands in the line of the wall, so the viewer sees it from the field's side at a slant and a little from above, as a side door is drawn in a classic top-down adventure game: a narrow leaning face, not a flat front and not a single line.
+- Every bar is its own upright stroke with its own spear point at the top, the bars standing one behind the other from the lower end of the gateway to the upper end, with clear gaps between them; the two level rails run through all of them; where the two leaves meet in the middle the two meeting bars are thicker.
+- The gate is about as tall as two merlons are high, so its spear points rise clearly over the walk.
+- At each end of the gateway stands a GATE PIER: the merlon blocks there are one stout squared pier of the same mossy stone, a little taller than the merlons, and the gate hangs on it.
+- Under the gate lies the threshold of worn flags of the first image. The thin rod lying on the flags is GONE.
+
+KEEP: the wall above and below the gateway as it is in the first image: the same stones, the same merlons in the same places, the same width, the same moss. The wall still fills the picture from its top edge to its bottom edge.
+
+NOTHING else: no ground, no grass, no field, no cast shadow on the ground beside the wall, no characters. Everything that is not stone, moss or iron is fully transparent, and the gaps between the bars are transparent wherever no stone lies behind them.
+
+Style: exactly the two images: crisp hand-pixelled 16-bit look, thin dark outlines, warm low light from the upper left, muted dusk colours. No text, no labels, no frame.
