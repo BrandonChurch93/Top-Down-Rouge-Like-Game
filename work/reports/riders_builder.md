@@ -3,6 +3,111 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BC: THE NEW WORDING OF THE KEPT ARC (HE AIMS FOR THE STEP A WIND-UP BEGINS), A SWITCH OF ITS OWN, OFF; AND A FINDING: ON THE JOIN'S RULES THE BOSS'S BODY ON MAKES LA1.5 FALL FROM 13 TO 5 (Dec 7, 2026, 6:36 AM MT)
+
+The lead's ruling of 5:20 AM ("THE NEW WORDING OF (1), a switch of its own or in place of the first, your pick: the
+rule reads the facing on the step a cuts wind-up begins, so he AIMS FOR THAT STEP. On the steps from K before the
+next wind-up of his first weapon can begin, to that step, he counts the bodies ahead of the heading he chooses,
+whether an arc stands or not. On every other step on which an arc stands he counts the bodies inside the kept arc
+for every heading alike. With no arc standing, as today. K is your pick by how long he needs to turn a quarter,
+logged as a pick. Red first on the policy alone"). The code is commit 17635091 (bots/policy.ts,
+tests/bots/kept-arc.test.ts), over RIDERS-BB 8df94fc8; the sha handed in is that tree with this report over it.
+
+### 1. What is built
+
+- `MindOptions.aimArc` (bots/policy.ts), a switch of its own, off when absent, named by no file of bots/ but
+  policy.ts and not in RIDES_WITH. On, it is the whole of the new wording, whatever keptArc says:
+  with no arc of his first weapon standing he counts the bodies ahead of a heading, as today; with a tell standing,
+  or a live arc that has K steps or more to its last, he counts the bodies inside the kept arcs for every heading
+  alike; with live arcs alone and the last of them on one of its last K steps he counts the bodies ahead of the
+  heading he chooses (`aimsNow`).
+- `thoughtSteps(mind)`: the steps from one thought of his to the next, the sum `decide` held inline (no sum moved).
+- keptArc is as it was (the first wording), and both are off in every rider of bots/.
+
+TWO PICKS, each marked in the code at `aimsNow`:
+- K (the ruling: "your pick by how long he needs to turn a quarter"; game-plan/BALANCE-feel.md l.263,
+  `rider_turn_instant`): K is thoughtSteps, the steps between two thoughts. A turn costs him no step, so all he
+  needs is to choose: of any K steps running he thinks on exactly one, and the heading of that thought is the one he
+  holds on the step after them. Computed from the data's step rate and OWN.thinksPerS; no number typed.
+- THE STEP THE NEXT WIND-UP CAN BEGIN (the state shows no shape before its wind-up and says of none which cut
+  follows; the weapon's own timers are the weapons' and are not read): read from the arcs that stand. No tell
+  standing and the last live arc within K steps of its last tick: the step after it is the first on which a wind-up
+  can begin. A tell that stands is a wind-up begun and its facing read: he aims at nothing while it stands. After
+  the last cut of an attack the next wind-up may begin later than this reads; from that step on no arc stands and he
+  counts ahead as today.
+
+RED FIRST, MEASURED (`NO_COLOR=1 npx vitest run tests/bots/kept-arc.test.ts`):
+- 5:54:35 AM, the switch named and plumbed, the change not written: 4 failed, 11 passed of 15 (the four: a live cut
+  with K steps or more left is the kept arc; a tell is the kept arc on every step; the last arc to end says it; on
+  beside the first switch the new wording rules).
+- 5:55:31 AM, the change written, with tests/bots/boss-body.test.ts beside it: 22 of 22.
+
+MEASURED on 17635091, alone, 5:57:01 to 6:02:18 AM: `NO_COLOR=1 npx vitest run tests/bots` 35 files, 413 passed,
+1 failed (tests/bots/courtier-ride.test.ts, the stored ride of RIDERS-BB, which the lead ruled goes green by the
+capture builder's one recording); `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0. The whole npm test: NOT
+RUN.
+
+### 2. Ridden on the join's rules (STATED: my probe, not a test)
+
+The same twenty first rides, each ride of twenty alone, four abreast. The rules: riders-t56-join 55cba148 (the join
+aaae4d6a; its src/sim/weapons/greatsword.ts is byte for byte that of the trial's head fb988620, read by gh api), with
+bots/policy.ts and bots/solids.ts of 17635091 laid over it. LA1.5 starts as the campaign's record has it (the gold
+banked on arrival 5,129.47; /tmp/t56/harm2.mjs). These are NOT the landed rules: the rides the ruling asks for are
+ridden again on the sha the lead sends.
+
+| Level, rules | bossBody | aimArc | Clears of 20 | Where the rides fall | Other |
+|---|---|---|---|---|---|
+| LA1.1, join | off | off | 17 | seeds 1, 3, 18, all before fight 1 | touch 302, tell 26, boss 44, hound Cut-in 15 (the 5:06 AM mail) |
+| LA1.1, join | ON | off | 17 | seeds 1, 3, 18, all before fight 1 | touch 293, tell 20, boss 24, hound Cut-in 13 (6:02:36 to 6:08:32 AM) |
+| LA1.1, join | ON | ON | 18 | seed 2 in fight 1, seed 3 before fight 1 | touch 285, tell 10, boss 36, hound Cut-in 3 (6:08:34 to 6:15:38 AM) |
+| LA1.5, join | off | off | 13 | 2 before fight 1, 2 in fight 1, 1 after it, 2 in fight 2 | Powder Ring hits 27 (6:28:21 to 6:35:00 AM) |
+| LA1.5, join | ON | off | 5 | 2 before fight 1, 9 in fight 1, 3 after it, 1 after fight 2 | Powder Ring hits 71 (6:16:14 to 6:21:56 AM) |
+| LA1.5, join | ON | ON | 9 | 9 in fight 1, 2 after it | Powder Ring hits 71 (6:21:57 to 6:27:41 AM) |
+| LA1.5, main 82bb6099 | off | off | 7 | 1 before fight 1, 9 in fight 1, 3 after it | (RIDERS-BA) |
+| LA1.5, main 82bb6099 | ON | off | 14 | 1 before fight 1, 2 in fight 1, 3 after it | (RIDERS-BA) |
+
+The fights of LA1.5: 1 the Bombardier, 2 the Skylord, 3 the Breaker.
+
+BY THE LEAD'S RULE FOR (1) ("ON only if LA1.1 rises over 17 and LA1.5 does not fall under the row of (2) alone"), on
+these rules: LA1.1 18 over 17, by one ride of twenty (two deaths turn to clears, one clear to a death in fight 1);
+LA1.5 9 against 5 for (2) alone. Both hold on the join's rules. Not decided here: the rides on the landed sha decide.
+
+### 3. THE FINDING: the boss's body ON, on the join's rules, makes LA1.5 fall
+
+On main's rules the switch took LA1.5 from 7 to 14 clears, and the lead ruled it ON on that. On the join's rules it
+takes LA1.5 from 13 to 5: nine of twenty die in the Bombardier's fight (last hit: Powder Ring 6, Keg Lob 2, Fuse
+Roll 1), and the Powder Ring's hits go from 27 to 71. Mailed to the lead at 6:35 AM.
+- What moved between the two rules, STATED from `git diff riders-t56 riders-t56-join`: src/sim/boss/bombardier.ts on
+  the join walks him in toward the ring's middle before a Powder Ring, so that the plus of four rings is whole
+  (`walksIn`, `ringNow`; the lead's ruling of Dec 6, 4:52 PM). src/sim/rider/index.ts holds the let-go.
+- Why the switch then harms: UNKNOWN. A guess, not measured: beside the boss's body is the gap of the plus; the
+  rider with the switch off rides at the body and is held at its rim by the rules, in the gap; the rider with it on
+  knows he cannot pass and turns away, into a keg.
+- Nothing is pulled back: 8df94fc8 stands as handed. To undo (2): RIDES_WITH empty, one line.
+
+### 4. The riders made outside bots/: each owner's answer (the lead's ruling of 5:54 AM), file by file
+
+Each owner was sent one line at 5:56 AM with his file and call. No file of theirs is written by me.
+- tools/lib/judged-ride.mjs l.78 and tools/playproof.mjs l.1394 (the capture builder, 5:56 AM): TAKEN, both his;
+  in his one commit of the round after, over the head that holds 8df94fc8, red first; then the one recording.
+- tests/sim/enemies/flanker-weight.test.ts l.101 and tests/sim/enemies/sapper-boss-wave.test.ts l.93 (the enemies
+  builder, 5:57 AM): both TAKEN; not built yet; one rev over 8df94fc8, the Sapper test's seeds measured anew.
+- tests/sim/rider/way-out-door-rides.test.ts l.130 (the rider and field builder, 5:58 AM): TAKEN; owed by him, one
+  line, when a head that holds 8df94fc8 is under his tree.
+- src/world/marks/dev/ride.mjs l.54 (the marks painter, 5:58 AM): TAKEN; not edited yet, in his first hand-in over a
+  main that holds 8df94fc8; not run until the lead gives him a ride.
+- src/scenes/level/dev/dim-proof.mjs l.61, ground-cap.mjs l.68, ground-textures.mjs l.213 (the scene builder,
+  5:58 AM): all three TAKEN; in his next sha, over 19f51796.
+- tests/sim/boss/runner-chase.measure.test.ts l.182 (the boss roles builder, 6:02 AM): TAKEN; written when a main
+  that holds RIDES_WITH is under his branch; the file is skipped unless RUNNER_CHASE is set.
+None keeps it off. Each of them waits on the lead's word on the finding of section 3.
+
+### 5. NOT DONE
+
+- The rides of twenty on the landed rules, the row of LA1.5 beside the plan's 88 and the tables of bots/out: they
+  wait on the landed sha.
+- The cause of section 3: not traced. The campaign: not begun. The whole npm test: not run. Free disk: 4452 MB.
+
 ## RIDERS-BB: THE BOSS'S BODY IS ON FOR EVERY RIDER A FILE OF bots/ MAKES; ONE RED, NAMED (THE COURTIER'S STORED RIDE) (Dec 7, 2026, 5:50 AM MT)
 
 The lead's ruling of 5:20 AM ("bossBody: GOES ON for every rider the tables are made by ... ONE more sha over
