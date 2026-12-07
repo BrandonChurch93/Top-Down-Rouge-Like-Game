@@ -27,19 +27,43 @@
 // Sentinel and takes the loop up again.
 //
 // The seam is neutral ground: it is no hazard, it hurts nobody, stops nobody and slows nobody, and nothing of
-// it is written among the fight's marks. The picture reads it from this signature's state
-// (fight.own['breaker.la2']: shown, seam, crossings, from, until).
+// it is written among the fight's marks. The rule keeps it in this signature's state
+// (fight.own['breaker.la2']: shown, seam, crossings, from, until), which no picture reads; what the picture
+// reads is the seam said among the fight's grounds (the contract's BossFight.grounds, FightGround;
+// kit/REQUESTS.md R26, the mapper's row O275): one ground of the kind SEAM_KIND from the lock to the fill's
+// end, a line between the seam's two ends, its state the crossings ridden (SEAM_STATES), its side the
+// rider's at the lock (l.32 "light the nearer side's ticks first"). No rule reads that key.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { hypot } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
-import type { BossFight, Ctx, Enemy, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, Enemy, FightGround, State, Tick, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
+import { groundAt, hideGround, showGround } from './grounds';
 import { laySignOwn, signOwn } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
 export const CROSSED_GRAFT_KEY = 'breaker.la2';
+
+/** The seam's word among the fight's grounds (FightGround.kind: "an open word its owner gives and lists"). */
+export const SEAM_KIND = 'seam';
+
+/**
+ * The seam's states after its first, in their order (FightGround.state; absent: no crossing yet): the first
+ * crossing is ridden (l.33 "the far ticks turn into return arrows"), then the return (l.33 "the second root
+ * ... loops across the first").
+ */
+export const SEAM_STATES = ['crossed', 'returned'] as const;
+
+/**
+ * The seam's id among the fight's grounds.
+ * PICK (src/sim/contract/types.ts, FightGround `id`: "a whole number its owner gives"; LA2-blackwood-weald.md
+ * l.32 "Once after B3 recovery": one seam stands at a time): every seam of the fight says this one id, the
+ * first there is; the seam of a later loop is told from the one before by its `since`. To undo: a count of
+ * the fight's fills in GraftOwn in its place.
+ */
+export const SEAM_ID = 0;
 
 export type GraftOwn = {
   /** True while the seam is shown: from its lock to the end of its fill. */
@@ -63,6 +87,30 @@ export function graftOwn(fight: BossFight): GraftOwn {
 }
 
 type Seam = GraftOwn['seam'];
+
+/**
+ * The seam as the fight's ground, on the tick it is locked (FightGround). A line: a capsule of no radius.
+ * Its side is the rider's at the lock; on the line itself no side is told (FightGround.side "Absent: no
+ * side is told"), which the seam's own place never comes to (it is locked sentinel.graft.reach_L from him).
+ * PICK (LA2-blackwood-weald.md l.33, l.34: the ticks, the arrows and the roots are the fill's; "Hold that
+ * split for `sentinel.graft.open_s`" names the Sentinel's hands, shown by its pose, and no seam): the ground
+ * stands for the fill alone, as `shown` does, and not through the hold the return earns. To undo: `until`
+ * moved to the hold's end in `resolved`, and the ground taken out in `closed`.
+ */
+function seamGround(seam: Seam, side: number, from: Tick, until: Tick): FightGround {
+  const ground: FightGround = { id: SEAM_ID, kind: SEAM_KIND, shape: { kind: 'capsule', ...seam, r: 0 }, since: from, until };
+  if (side === 1 || side === -1) ground.side = side;
+  return ground;
+}
+
+/** The seam's ground takes the state of a crossing just ridden, with its tick. */
+function seamCrossed(fight: BossFight, crossings: number, tick: Tick): void {
+  const ground = groundAt(fight, SEAM_ID);
+  const state = SEAM_STATES[crossings - 1];
+  if (ground === undefined || state === undefined) return;
+  ground.state = state;
+  ground.stateSince = tick;
+}
 
 /** The side of the seam's line a place lies on: 1, -1, or 0 on the line itself. */
 function sideOf(seam: Seam, p: Vec): number {
@@ -156,10 +204,17 @@ export function crossedGraft(): BreakerSignature {
       poses: { earned: 'graftSplit', beat: 'graft' },
       begin(_state, _ctx, fight) {
         laySignOwn(fight, CROSSED_GRAFT_KEY, none());
+        hideGround(fight, SEAM_ID);
       },
       // A Rise again spends the fill with every tell (LR34): no seam is left on the floor.
       rose(_state, _ctx, fight) {
         laySignOwn(fight, CROSSED_GRAFT_KEY, none());
+        hideGround(fight, SEAM_ID);
+      },
+      // The Sentinel's death in the fill: the seam leaves with it (FightGround: "at once where the fight
+      // gives it up (a Rise again, the death, the fight's end)").
+      over(_state, _ctx, fight) {
+        hideGround(fight, SEAM_ID);
       },
       after(state, ctx, fight, boss, now) {
         // "Once after B3 recovery": the loop plays the Quake Stomp once. A Quake Stomp that gave way to the
@@ -170,10 +225,13 @@ export function crossedGraft(): BreakerSignature {
         if (seam === null) return null;
         const rider = state.rider.pos;
         const tick = state.clock.tick;
+        const until = tick + ctx.ticks(fillS);
+        const side = sideOf(seam, rider);
         laySignOwn(fight, CROSSED_GRAFT_KEY, {
-          shown: true, seam, from: tick, until: tick + ctx.ticks(fillS), crossings: 0,
-          side: sideOf(seam, rider), left: 0, last: { x: rider.x, y: rider.y },
+          shown: true, seam, from: tick, until, crossings: 0,
+          side, left: 0, last: { x: rider.x, y: rider.y },
         });
+        showGround(fight, seamGround(seam, side, tick, until));
         // What it says (game-plan/sound/cues.tsv l.934, "tell of the signature Crossed Graft ... once a loop
         // after B3 recovery: a root shoot creeps over the floor from each hand"): the fill lays no hazard, so
         // its tell is said here, at the Sentinel whose hands the roots leave, going live as the fill ends.
@@ -196,8 +254,10 @@ export function crossedGraft(): BreakerSignature {
             if (own.crossings === 0) {
               own.crossings = 1;
               own.left = own.side;
+              seamCrossed(fight, own.crossings, state.clock.tick);
             } else if (own.crossings === 1 && side === own.left) {
               own.crossings = 2;
+              seamCrossed(fight, own.crossings, state.clock.tick);
             }
           }
           own.side = side;
@@ -208,6 +268,8 @@ export function crossedGraft(): BreakerSignature {
         const own = graftOwn(fight);
         const crossed = own.shown && own.crossings >= 2;
         own.shown = false;
+        // The fill is over on this tick, the ground's `until`: it is taken out in this step (FightGround).
+        hideGround(fight, SEAM_ID);
         // PICK (l.34 "cross it back before the fill closes ... Hold that split for `sentinel.graft.open_s`";
         // l.36 "replaces the next plain rest, not a kit opening or Wall Stun"): the hold begins as the fill
         // ends, whenever in it the return was ridden. On the stronger body it stands in place of the rest

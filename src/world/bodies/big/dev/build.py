@@ -46,7 +46,7 @@ length read from the plan's table, the edge's widths and colours from src/world/
 The pale line is laid at the data's strength (src/data/settings.json, edge_ivory_strength, 0 to 1): its share of a
 pixel is multiplied by it and the dark edge does not move.
 Nothing reads a clock and nothing is random: run twice, the files are the same bytes."""
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
 
 import numpy as np
 from PIL import Image
@@ -301,6 +301,17 @@ def strength():
     return held['value']
 
 
+def pack_clears():
+    """The faintest alpha the pack clears from a frame before it trims it, read from the pack's own cleaner
+    (pipeline/art/lib/image.mjs, cleanAlpha: alpha at or under its `lo` comes out 0). The script stops where the
+    cleaner is not written as it was read here."""
+    text = open(os.path.join(ROOT, 'pipeline/art/lib/image.mjs')).read()
+    found = re.search(r'export function cleanAlpha\(img, lo = (\d+), hi = \d+\)', text)
+    if found is None:
+        raise SystemExit('pipeline/art/lib/image.mjs: cleanAlpha(img, lo = ..., hi = ...) is not found: what the pack clears cannot be read')
+    return int(found.group(1))
+
+
 def band(s, lo, hi):
     return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
 
@@ -317,6 +328,7 @@ def derive(folder, part, names, index):
     ivory = value('edge_ivory_L') * px_per_l
     pale_share = strength()
     level = value('edge_contour_alpha_pct') / 100 * 255
+    clears = pack_clears()
     dark, pale = np.array(rgb('edge_dark_rgb'), float), np.array(rgb('edge_ivory_rgb'), float)
     for sub in ('edge', 'flash'):
         os.makedirs(os.path.join(folder, sub), exist_ok=True)
@@ -334,7 +346,11 @@ def derive(folder, part, names, index):
         w = np.maximum(cd + ci, 1e-9)[..., None]
         out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
         out[..., 3] = np.round(np.clip(cd + ci, 0, 1) * 255).astype(np.uint8)
-        out[out[..., 3] == 0] = 0
+        # NO PIXEL THE PACK CLEARS IS LAID. A band whose width falls a hair past a whole pixel ends in a ring one
+        # pixel wide of alpha 3 to 4 of 255 (MEASURED by the sheets builder on Dec 6, 2026, 7:27 PM MT on the
+        # Redcap Cutthroat and the Gloam Hound); the pack clears it before it trims, so the file reached a pixel
+        # farther than the sheet and tops.json stood a pixel off the pack (tests/world/bodies/big/top.test.ts).
+        out[out[..., 3] <= clears] = 0
         if out[0].any() or out[-1].any() or out[:, 0].any() or out[:, -1].any():
             raise SystemExit(f'{name}: the edge touches the canvas; the canvas is too small')
         Image.fromarray(out, 'RGBA').save(os.path.join(folder, 'edge', name + '.png'), optimize=True)

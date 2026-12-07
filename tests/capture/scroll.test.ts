@@ -3,8 +3,16 @@
 // them: the hand that turns the wheel, turned here on a list made up for the test, and the wheel's place and
 // size as the hand asks them of a page. The pictures themselves are drawn in the machine's Chromium
 // (`npm run view -- --replay <file> --tick <n> --scroll end`), not here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SCROLLS, TURNS_MOST, turnBack, turnToEnd, wheelHand, windowsAsked } from '../../tools/lib/game-page.mjs';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: none of this folder's files stands on the runner's own limit, which a loaded machine has run a test
+ * of seven times over (the lead's rule of Dec 4, 2026, 1:22 AM MT; tests/capture/time-limits.test.ts).
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 /** A list made up for the test: it stands at one of `places` places and its picture is its place's name. */
 function listOf(places: number, start = 0): { hand: { picture(): Promise<string>; turn(way: number): Promise<void> }; turns: number[]; at(): number } {

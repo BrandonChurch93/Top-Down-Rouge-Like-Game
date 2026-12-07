@@ -1,0 +1,463 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la7-giant-gloam-hound/keys/move-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_move.png",
+   "sha256": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/move-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_move.png",
+   "sha256": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/move-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_move.png",
+   "sha256": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/move-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_move.png",
+   "sha256": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/move-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_move.png",
+   "sha256": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/move-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_move.png",
+   "sha256": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/move-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_move.png",
+   "sha256": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/move-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_move.png",
+   "sha256": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/move-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_move.png",
+   "sha256": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/pace-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png",
+   "sha256": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/pace-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png",
+   "sha256": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/pace-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png",
+   "sha256": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/pace-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png",
+   "sha256": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/pace-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png",
+   "sha256": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/pace-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png",
+   "sha256": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/pace-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png",
+   "sha256": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/pace-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png",
+   "sha256": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/pace-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png",
+   "sha256": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/entry-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png",
+   "sha256": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/entry-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png",
+   "sha256": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/entry-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png",
+   "sha256": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/entry-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png",
+   "sha256": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/entry-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png",
+   "sha256": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/entry-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png",
+   "sha256": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/entry-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png",
+   "sha256": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/entry-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png",
+   "sha256": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/entry-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png",
+   "sha256": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/rest-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png",
+   "sha256": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/rest-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png",
+   "sha256": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/rest-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png",
+   "sha256": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/rest-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png",
+   "sha256": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/rest-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png",
+   "sha256": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/rest-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png",
+   "sha256": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/rest-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png",
+   "sha256": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/rest-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png",
+   "sha256": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/rest-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png",
+   "sha256": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/open-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png",
+   "sha256": "7395a20111bc4cf6b62b6e132f80f3e1f5523d8e63df37c214fcc30b25afb69a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/open-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png",
+   "sha256": "7395a20111bc4cf6b62b6e132f80f3e1f5523d8e63df37c214fcc30b25afb69a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/open-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png",
+   "sha256": "7395a20111bc4cf6b62b6e132f80f3e1f5523d8e63df37c214fcc30b25afb69a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/open-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png",
+   "sha256": "7395a20111bc4cf6b62b6e132f80f3e1f5523d8e63df37c214fcc30b25afb69a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/open-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png",
+   "sha256": "7395a20111bc4cf6b62b6e132f80f3e1f5523d8e63df37c214fcc30b25afb69a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/open-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png",
+   "sha256": "7395a20111bc4cf6b62b6e132f80f3e1f5523d8e63df37c214fcc30b25afb69a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/flinch-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png",
+   "sha256": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/flinch-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png",
+   "sha256": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/flinch-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png",
+   "sha256": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/flinch-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png",
+   "sha256": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/flinch-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png",
+   "sha256": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/flinch-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png",
+   "sha256": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/flinch-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png",
+   "sha256": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/flinch-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png",
+   "sha256": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/flinch-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png",
+   "sha256": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-tell-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png",
+   "sha256": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-tell-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png",
+   "sha256": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/cutin-tell-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png",
+   "sha256": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-tell-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png",
+   "sha256": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-tell-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png",
+   "sha256": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/cutin-tell-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png",
+   "sha256": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-tell-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png",
+   "sha256": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-tell-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png",
+   "sha256": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/cutin-tell-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png",
+   "sha256": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-strike-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png",
+   "sha256": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-strike-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png",
+   "sha256": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/cutin-strike-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png",
+   "sha256": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-strike-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png",
+   "sha256": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-strike-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png",
+   "sha256": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/cutin-strike-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png",
+   "sha256": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-strike-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png",
+   "sha256": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-strike-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png",
+   "sha256": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/cutin-strike-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png",
+   "sha256": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png",
+   "sha256": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png",
+   "sha256": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/cutin-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png",
+   "sha256": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png",
+   "sha256": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png",
+   "sha256": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/cutin-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png",
+   "sha256": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png",
+   "sha256": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png",
+   "sha256": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/cutin-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png",
+   "sha256": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/step-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_step.png",
+   "sha256": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/step-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_step.png",
+   "sha256": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/step-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_step.png",
+   "sha256": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/step-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_step.png",
+   "sha256": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/step-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_step.png",
+   "sha256": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/step-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_step.png",
+   "sha256": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/step-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_step.png",
+   "sha256": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/step-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_step.png",
+   "sha256": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/step-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_step.png",
+   "sha256": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-tell-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png",
+   "sha256": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-tell-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png",
+   "sha256": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/pounce-tell-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png",
+   "sha256": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-tell-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png",
+   "sha256": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-tell-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png",
+   "sha256": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/pounce-tell-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png",
+   "sha256": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-tell-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png",
+   "sha256": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-tell-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png",
+   "sha256": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/pounce-tell-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png",
+   "sha256": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png",
+   "sha256": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png",
+   "sha256": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/pounce-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png",
+   "sha256": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png",
+   "sha256": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png",
+   "sha256": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/pounce-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png",
+   "sha256": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png",
+   "sha256": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png",
+   "sha256": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/pounce-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png",
+   "sha256": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/death-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_death.png",
+   "sha256": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/death-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_death.png",
+   "sha256": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/death-1.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_death.png",
+   "sha256": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/death-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_death.png",
+   "sha256": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/death-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_death.png",
+   "sha256": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/death-2.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_death.png",
+   "sha256": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/keys/death-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_death.png",
+   "sha256": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/edge/death-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_death.png",
+   "sha256": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a"
+  },
+  "assets-src/body-la7-giant-gloam-hound/flash/death-3.png": {
+   "original": "assets-src/body-la7-giant-gloam-hound/original/t1_death.png",
+   "sha256": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a"
+  }
+ }
+}

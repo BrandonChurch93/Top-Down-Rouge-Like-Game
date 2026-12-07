@@ -15,6 +15,7 @@
 // sets a marked word by `inkPlace` (src/ui/paint.ts). No Pixi here: plain data and sums.
 import ink from './face-ink.json';
 import edges from './part-edges.json';
+import namePlateRooms from './name-plates.json';
 import tailPlates from './tail-plates.json';
 import type { Item } from './compose';
 import type { LayoutElement } from './layouts';
@@ -316,10 +317,20 @@ const TALL_KINDS = (tailPlates as unknown as { tall: Record<string, Record<strin
  * is taken. Wire it in the four chest moments ... the name's line laid in the taller face by your line rule so that
  * the capital has its clear rows over and a tail its room under"; the picture and the sheet he looked at are the
  * kit's, KIT 71: "made as much higher as the tall picture is higher than the kept one (its box's height times the two
- * pictures' heights, raised to the layout's next half unit) ... IT GROWS ABOUT ITS OWN MIDDLE (the upper half of what
- * it grows cut down to a half unit) and NOTHING ELSE IS MOVED"). A part of the file, at any depth, that the table
- * names a tall kind for on the file's screen is laid as the tall part, with no state, so much higher and so far up;
- * its width, its place across and everything else of the file are as they were. `highOf`: how high a part's picture
+ * pictures' heights, raised to the layout's next half unit)"). A part of the file, at any depth, that the table
+ * names a tall kind for on the file's screen is laid as the tall part, with no state, so much higher.
+ * IT GROWS UPWARD ALONE (the lead's order of Dec 6, 2026, 2:20 PM MT on the seventh reader's row 388, the ribbon
+ * that grew about its middle over the gold diamond rule under it: "the diamond rule shows as many rows as on f957cb44;
+ * whether the ribbon grows upward or the rule moves down with it is your pick"; "no boxed or tall plate takes rows
+ * from the thing under it"). PICK (that order): upward; under the rule the card's lines end at the card's foot and
+ * have no row to give. So its foot is the kept plate's foot, and of the pieces beside it in the file:
+ *  what stood at or under its foot is not moved;
+ *  what stood on it (its name) keeps its middle;
+ *  what stood over it with its foot in the rows it now takes (the picture's tile, whose foot is the ribbon's top)
+ *    gives those rows: it ends where the plate begins, and of what it holds, what crosses its middle row (the
+ *    picture) is made as much lower, what stands under that row is moved as far up, what stands over it is left.
+ *    The picture is drawn whole in a lower tile: none of it is covered.
+ * Its width, its place across and everything else of the file are as they were. `highOf`: how high a part's picture
  * stands in the committed register (the kept part with its state, the tall part with none; null where the register
  * holds no such row): no height stands here. The tall part's face is in src/ui/part-edges.json, and it is no plate of
  * `SHADE_PLATES`, so `capsOnPlates` lays its name by the rule of every plate. A file of another screen, and one that
@@ -328,8 +339,20 @@ const TALL_KINDS = (tailPlates as unknown as { tall: Record<string, Record<strin
 export function tallKinds<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, highOf: (part: string, state?: string) => number | null): F {
   const kinds = TALL_KINDS[file.screen_id];
   if (kinds === undefined) return file;
+  /** A piece made `cut` lower at its foot: what crosses its middle row is made as much lower, what stands under it is moved as far up, what stands over it is left. */
+  const lower = (el: LayoutElement, box: Box, cut: number): LayoutElement => {
+    const middle = box[3] / HALF;
+    const children = el.children?.map((child) => {
+      const own = boxOf(child);
+      if (own === null) return child;
+      if (own[1] >= middle) return { ...child, box: [own[0], own[1] - cut, own[2], own[3]] as Box };
+      return own[1] + own[3] > middle ? lower(child, own, cut) : child;
+    });
+    return { ...el, box: [box[0], box[1], box[2], box[3] - cut], ...(children !== undefined ? { children } : {}) };
+  };
   const grown = (els: LayoutElement[]): LayoutElement[] => {
     let laid: LayoutElement[] | null = null;
+    const plates: { at: number; box: Box; more: number }[] = [];
     els.forEach((el, at) => {
       const children = el.children === undefined ? undefined : grown(el.children);
       const tall = el.part === undefined ? undefined : kinds[el.state === undefined ? el.part : `${el.part} ${el.state}`];
@@ -340,12 +363,27 @@ export function tallKinds<F extends { screen_id: string; elements: LayoutElement
         return;
       }
       const high = Math.ceil(((box[3] * taller) / kept) * HALF) / HALF;
-      const up = Math.floor(((high - box[3]) / HALF) * HALF) / HALF;
-      const out: LayoutElement = { ...el, part: tall, box: [box[0], box[1] - up, box[2], high], ...(children !== undefined ? { children } : {}) };
+      const out: LayoutElement = { ...el, part: tall, box: [box[0], box[1] + box[3] - high, box[2], high], ...(children !== undefined ? { children } : {}) };
       delete out.state;
       (laid ??= els.slice())[at] = out;
+      if (high > box[3]) plates.push({ at, box, more: high - box[3] });
     });
-    return laid ?? els;
+    const all = laid as LayoutElement[] | null;
+    if (all === null) return els;
+    for (const plate of plates) {
+      const [x, y, w, h] = plate.box;
+      const top = y - plate.more;
+      all.forEach((el, at) => {
+        const own = at === plate.at ? null : boxOf(el);
+        if (own === null || own[0] + own[2] <= x || own[0] >= x + w) return;
+        const foot = own[1] + own[3];
+        // What stood on the plate keeps the plate's middle.
+        if (own[1] >= y && foot <= y + h) all[at] = { ...el, box: [own[0], own[1] - plate.more / HALF, own[2], own[3]] };
+        // What stood over it, its foot in the rows the plate now takes, ends where the plate begins.
+        else if (foot <= y && foot > top && own[1] < top) all[at] = lower(el, own, foot - top);
+      });
+    }
+    return all;
   };
   const elements = grown(file.elements);
   return elements === file.elements ? file : { ...file, elements };
@@ -675,6 +713,295 @@ function groupMoved(frame: LayoutElement, kids: readonly LayoutElement[], wideOf
   const moved = kids.slice();
   for (const k of members) moved[k.index] = { ...k.kid, box: [k.box[0] + dx, k.box[1], k.box[2], k.box[3]] };
   return moved;
+}
+
+/** The plates on which the pictures before the words and the words are one group, as "screen part" (src/ui/tail-plates.json `groups`; held by tests/ui/plate-groups.test.ts). */
+const GROUP_PLATES = new Set(Object.entries((tailPlates as unknown as { groups: Record<string, string[]> }).groups).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
+/** What `plateGroups` is told of a word: the lines it is drawn on, where the ink of each begins and ends right of the word's left, its size, its weight and how high a line of it stands, in the file's units. */
+export interface GroupLines { lines: readonly string[]; starts: readonly number[]; ends: readonly number[]; size: number; weight: number; line: number }
+
+/**
+ * THE PICTURES BEFORE A PLATE'S WORDS AND THE WORDS ARE ONE GROUP IN THE MIDDLE OF THE PLATE (the lead's order of
+ * Dec 6, 2026, 4:12 PM MT on the sixth reader's row of 4:08 PM, the mount's plate of the card a change is shown
+ * on, Evolution and Fusion: "lay the words by the middle of the face they have"; his rule of a word in its box,
+ * 1:50 AM MT, point 2: an icon and its word stand as one group). The files lay the pictures at the plate's left
+ * end and the words after them in a box that runs on to the plate's right end, cut to the layout tool's measure of
+ * the words; the lines a window draws are shorter, so the group stood up to 123 px left of the plate's middle,
+ * and the words, set by their lines' boxes, stood 2 to 6 px high on it.
+ * A plate the table names for the file's screen (src/ui/tail-plates.json `groups`), at any depth, with the pieces
+ * laid after it on it: where those are pictures and ONE word, the word set left and every picture ending before
+ * it, they are moved as one, the room between them and the pictures' rows as the file lays them, so that THE
+ * GROUP'S INK has its middle at the middle between the plate's inner rims (src/ui/part-edges.json `flat_ends`):
+ * from the first picture's left to the last ink of the word's widest line (`linesOf`: the breaker's lines, each
+ * line's ink end). The word's box keeps its right end where the breaker tells the same lines of the narrower box,
+ * else its width: THE LINES ARE THE FILE'S, none is broken anew.
+ * A PICTURE THE WINDOW DOES NOT DRAW IS NO INK (`drawnOf`: whether the composer tells the picture's file; PICK, the
+ * rule of the round, nothing rides that makes a thing worse than main): the mount's pictures are owed, and the
+ * place of an owed picture is the composer's stand-in, a dark plate at half strength that shows nothing on the
+ * plate's dark face; counted, it set the words 32 to 126 px right of the middle of a plate that shows words
+ * alone. Such a picture stays where the file lays it, and the group's ink begins at the first picture that is
+ * drawn, else at the first ink of the words; the day a picture is drawn it is the group's first ink.
+ * UP AND DOWN, a word on more lines than one that names no place in its box stands by its ink: the middle between
+ * its first line's capitals' top and its last line's baseline at the middle of the plate's lit flat face (`flat`).
+ * PICK (that order, "the middle of the face they have"; the rule of a word alone on a plate is by the capitals'
+ * height, and a block's capitals are its first line's, its foot its last line's baseline). A word on one line is
+ * the composer's, by its capitals, as every such word.
+ * Left as laid: a plate with no picture or with any other piece on it (the strip's pills: a kit piece and a
+ * figure), with more words than one, a word not set left (the pictures over the words), a picture that does not
+ * end before the word, lines not known.
+ */
+export function plateGroups<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, linesOf: (word: LayoutElement) => GroupLines | null, drawnOf: (picture: LayoutElement) => boolean): F {
+  if (![...GROUP_PLATES].some((key) => key.startsWith(`${file.screen_id} `))) return file;
+  const laid = plateGroupsIn(file.screen_id, file.elements, linesOf, drawnOf);
+  return laid === null ? file : { ...file, elements: laid };
+}
+function plateGroupsIn(screen: string, elements: readonly LayoutElement[], linesOf: (word: LayoutElement) => GroupLines | null, drawnOf: (picture: LayoutElement) => boolean): LayoutElement[] | null {
+  let laid: LayoutElement[] | null = null;
+  elements.forEach((el, at) => {
+    const under = el.children === undefined ? null : plateGroupsIn(screen, el.children, linesOf, drawnOf);
+    if (under === null) return;
+    laid ??= elements.slice();
+    laid[at] = { ...el, children: under };
+  });
+  elements.forEach((plate, at) => {
+    const own = boxOf(plate);
+    const row = plate.part === undefined ? undefined : EDGES[plate.part];
+    if (own === null || row === undefined || !GROUP_PLATES.has(`${screen} ${plate.part}`)) return;
+    const on = (laid ?? elements).map((kid, index) => ({ kid, index, box: boxOf(kid) }))
+      .filter((k): k is { kid: LayoutElement; index: number; box: Box } => k.index > at && k.box !== null && k.box[0] >= own[0] && k.box[1] >= own[1] && k.box[0] + k.box[2] <= own[0] + own[2] && k.box[1] + k.box[3] <= own[1] + own[3]);
+    const words = on.filter((k) => isWord(k.kid));
+    const pictures = on.filter((k) => !isWord(k.kid));
+    const word = words[0];
+    if (words.length !== 1 || word === undefined || pictures.length === 0) return;
+    if (word.kid.part !== undefined || word.kid.align !== 'left' || word.kid.size === undefined || word.kid.icon !== undefined) return;
+    if (pictures.some((k) => k.kid.picture === undefined || k.kid.part !== undefined || k.box[0] + k.box[2] > word.box[0])) return;
+    const told = linesOf(word.kid);
+    if (told === null || told.ends.length === 0 || told.starts.length === 0) return;
+    // A plate in slices is drawn on its whole box, its picture's rows and its ends by the box's height.
+    const times = own[3] / row.size[1];
+    const [rimL, rimR] = row.flat_ends ?? [0, 0];
+    const [flatTop, flatFoot] = row.flat ?? [0, 0];
+    const seen = pictures.filter((k) => drawnOf(k.kid));
+    const from = Math.min(word.box[0] + Math.min(...told.starts), ...seen.map((k) => k.box[0]));
+    const to = word.box[0] + Math.max(...told.ends);
+    const dx = (own[0] + rimL * times + own[0] + own[2] - rimR * times) / HALF - (from + to) / HALF;
+    // Up and down: the lines' block stands in the middle of the word's box; its ink's middle stands over the block's by half the capitals' height less what the baseline stands under the line's middle.
+    const caps = capsOf(told.size, told.weight);
+    const under = baseUnder(told.line, { rise: Math.round(LINE.rise * told.size), fall: Math.round(LINE.fall * told.size), unit: 1 });
+    const dy = told.lines.length < HALF || caps === null || word.kid.valign === 'top' || word.kid.valign === 'bottom' ? 0
+      : (own[1] + flatTop * times + own[1] + own[3] - flatFoot * times) / HALF + told.line / HALF + caps / HALF - under - midY(word.box);
+    if (dx === 0 && dy === 0) return;
+    laid ??= elements.slice();
+    for (const k of seen) laid[k.index] = { ...k.kid, box: [k.box[0] + dx, k.box[1], k.box[2], k.box[3]] };
+    const whole: LayoutElement = { ...word.kid, box: [word.box[0] + dx, word.box[1] + dy, word.box[2], word.box[3]] };
+    const kept: LayoutElement = { ...whole, box: [word.box[0] + dx, word.box[1] + dy, word.box[2] - dx, word.box[3]] };
+    const again = dx > 0 && word.box[2] - dx > 0 ? linesOf(kept) : null;
+    laid[word.index] = again !== null && again.lines.length === told.lines.length && again.lines.every((line, i) => line === told.lines[i]) ? kept : whole;
+  });
+  return laid;
+}
+
+/** THE PLATES THAT RUN WITH A NAME (src/ui/tail-plates.json `names`): each with the beginning of the parts of the bar it stands on. */
+const NAME_BARS = (tailPlates as unknown as { names: Record<string, string> }).names;
+/** By such a plate, then window: the room the carry keeps clear between a name's end and the plate's inner rim, at each end, in the file's units (src/ui/name-plates.json). */
+const NAME_CLEAR = (namePlateRooms as unknown as { clear: Record<string, Record<string, number>> }).clear;
+/** The carry lays its boxes on half units. */
+const GRID = 1 / HALF;
+/** What a sum of the file's units may be off by before it is taken up or down to the half unit: a sum's rounding, far under any unit. */
+const ROUNDING = 1e-6;
+/** What `namePlates` is told of a name: its width on one line at its full size, its size, its weight and how high a line of it stands, in the file's units. */
+export interface NameWide { wide: number; size: number; weight: number; line: number }
+/**
+ * A BOSS'S NAME AND ITS PLATE: THE PLATE RUNS WITH THE NAME (the lead's ruling of Dec 6, 2026, 5:41 PM MT: "the
+ * plate as wide as the name and the margin of the carry, never wider than the bar; a wider name on two lines on a
+ * bar-wide plate, the bar and its floor moved down one line; the one name on the three wide windows on two lines
+ * too (one rule everywhere)"; his rule of a word in its box of 1:50 AM MT, point 4: "No ink on a border"; the
+ * seventh reader's row 389, the longest stronger form's name on the computer 21 px past each end of its plate).
+ * The files lay the plate for their sample's name and the game writes every boss's name on it: a longer name ran
+ * over the plate's ends, a shorter stood on a plate too long, and where the word's box holds two lines a long
+ * name broke onto two over a plate one line high.
+ * A plate the table names (src/ui/tail-plates.json `names`) with ONE word on it and a bar of the table's parts in
+ * the file (the widest such piece) is laid anew for the name it shows (`wordOf`):
+ *  - THE MARGIN OF THE CARRY: at each end the plate's own end inside its inner rim (src/ui/part-edges.json
+ *    `flat_ends`, at the plate's height) and the room the carried plates keep clear between their samples' names
+ *    and that rim (src/ui/name-plates.json, by window);
+ *  - a name that the bar's width holds with that margin stands on ONE line: the plate as high as the file's plate
+ *    of one line, as wide as the name and the margin, up to the carry's half unit, about the bar's middle;
+ *  - a wider name stands on TWO lines: the plate as wide as the bar, over the bar, one line of the name higher
+ *    (the line's box up to the half unit, as the files of the upright phone lay their names of two lines), the
+ *    name's box between the same margins; up and down the name stands by its ink, the middle between its first
+ *    line's capitals' top and its last line's baseline at the middle of the plate's lit flat face (`flat`; the
+ *    lead's yes of 6:38 PM MT to a block's line by its ink's middle);
+ *  - what hangs under the plate (pinned to the window as the plate is, in the bar's columns, its middle under
+ *    the plate's foot: the bar, its floor, its notches, the pills and the gate's clock under it) moves down or up
+ *    by as much as the plate has grown or shrunk, so each keeps its place under the plate's foot.
+ * A file that lays its plate for two lines (as high as two lines of its name or higher) has its plate of one line
+ * one line lower: a short name on it stands on one line and the bar comes up.
+ * PICK (the lead's ruling names no picture for the plate of two lines): the kept plate on the higher box, as the
+ * carried files of the upright phone draw it; the kit's taller picture is not approved (KIT 53).
+ * The file is not changed: a copy is laid. Left as laid: a plate with no word or more than one, no bar, no row
+ * of the tables, a name not known.
+ */
+export function namePlates<F extends { shape: string; elements: LayoutElement[] }>(file: F, wordOf: (word: LayoutElement) => NameWide | null): F {
+  let laid: LayoutElement[] | null = null;
+  file.elements.forEach((plate, at) => {
+    const own = boxOf(plate);
+    const barParts = plate.part === undefined ? undefined : NAME_BARS[plate.part];
+    if (own === null || barParts === undefined) return;
+    const row = EDGES[plate.part!];
+    const clear = NAME_CLEAR[plate.part!]?.[file.shape];
+    if (row?.flat_ends === undefined || clear === undefined) return;
+    const now = laid ?? file.elements;
+    const said = now.map((el, index) => ({ el, index, box: boxOf(el) }))
+      .filter((k): k is { el: LayoutElement; index: number; box: Box } => k.index > at && k.box !== null && isWord(k.el) && midX(k.box) >= own[0] && midX(k.box) <= own[0] + own[2] && midY(k.box) >= own[1] && midY(k.box) <= own[1] + own[3]);
+    const bar = now.map((el) => ({ el, box: boxOf(el) })).filter((k): k is { el: LayoutElement; box: Box } => k.box !== null && k.el.part?.startsWith(barParts) === true).sort((a, b) => b.box[2] - a.box[2])[0];
+    const word = said[0];
+    if (said.length !== 1 || word === undefined || bar === undefined) return;
+    const name = wordOf(word.el);
+    if (name === null || !(name.line > 0)) return;
+    const half = (units: number): number => Math.ceil(units / GRID - ROUNDING) * GRID;
+    // The plate's two ends inside its inner rims, at a height: a plate in slices is drawn on its whole box at its height over its picture's.
+    const ends = (high: number): number => (row.flat_ends![0] + row.flat_ends![1]) * (high / row.size[1]);
+    const step = half(name.line);
+    const oneHigh = own[3] >= name.line * HALF ? own[3] - step : own[3];
+    const one = name.wide + clear * HALF + ends(oneHigh);
+    const two = half(one) > bar.box[2];
+    const high = two ? oneHigh + step : oneHigh;
+    const wide = two ? bar.box[2] : half(one);
+    const x = two ? bar.box[0] : Math.floor((midX(bar.box) - wide / HALF) / GRID + ROUNDING) * GRID;
+    const lines = two ? HALF : 1;
+    const room = wide - ends(high) - clear * HALF;
+    const tall = half(name.line * lines);
+    // Up and down: one line by the box's middle (the composer sets it by its capitals); two by their ink, the block's middle under the ink's by what the baseline stands under a line's middle less half the capitals.
+    const caps = capsOf(name.size, name.weight);
+    const under = baseUnder(name.line, { rise: Math.round(LINE.rise * name.size), fall: Math.round(LINE.fall * name.size), unit: 1 });
+    const [flatTop, flatFoot] = row.flat ?? [0, 0];
+    const times = high / row.size[1];
+    const middle = !two || caps === null ? own[1] + high / HALF : (own[1] + flatTop * times + own[1] + high - flatFoot * times) / HALF + name.line / HALF + caps / HALF - under;
+    const grown = high - own[3];
+    const out = laid ?? (laid = file.elements.slice());
+    out[at] = { ...plate, box: [x, own[1], wide, high] };
+    const named: LayoutElement = { ...word.el, box: [x + (wide - room) / HALF, middle - tall / HALF, room, tall], lines };
+    delete (named as { valign?: unknown }).valign;
+    out[word.index] = named;
+    if (grown === 0) return;
+    file.elements.forEach((el, index) => {
+      const box = boxOf(el);
+      if (index === at || index === word.index || box === null || el.pin !== plate.pin) return;
+      if (box[0] < bar.box[0] - ROUNDING || box[0] + box[2] > bar.box[0] + bar.box[2] + ROUNDING || midY(box) <= own[1] + own[3]) return;
+      out[index] = { ...out[index]!, box: [box[0], box[1] + grown, box[2], box[3]] };
+    });
+  });
+  return laid === null ? file : { ...file, elements: laid };
+}
+
+/** THE PLATES THAT RUN WITH A SENTENCE WHICH NAMES A BOSS (src/ui/tail-plates.json `notices`): each with the beginning of the parts of the bar it stands over. */
+const NOTICE_BARS = (tailPlates as unknown as { notices: Record<string, string> }).notices;
+/** By such a plate, then window: the nearest a carried stud's end stands to the words' room, in the file's units (src/ui/name-plates.json `near`). */
+const NOTICE_NEAR = (namePlateRooms as unknown as { near: Record<string, Record<string, number>> }).near;
+/** What `noticePlates` is told of a sentence: as a name, and the fewest lines the record's breaker makes of it at its full size in a room of so many of the file's units. */
+export interface SentenceWide extends NameWide { linesIn: (room: number) => number }
+/**
+ * THE GOT-AWAY NOTICE AND ITS PLATE: THE PLATE RUNS WITH THE SENTENCE (the lead's order of Dec 6, 2026, 7:30 PM MT:
+ * "the got-away notice and the banner of the boss warning by the same rule"; the rule is his ruling of 5:41 PM MT:
+ * "the plate as wide as the name and the margin of the carry, never wider than the bar; a wider name on two lines
+ * on a bar-wide plate, the bar and its floor moved down one line"; his rule of a word in its box, point 4: "No
+ * ink on a border"). The files lay the plate for their sample's Runner and the game writes every Runner's name in
+ * the sentence: a longer name was drawn smaller on one line, and where the words wrap they stood on more lines
+ * than the plate is high.
+ * A plate the table names (src/ui/tail-plates.json `notices`) that holds ONE word and TWO studs as its children
+ * (the studs: its own parts, at one distance from its two ends), with a bar of the table's parts in the file (the
+ * widest such piece), is laid anew for the sentence it shows (`wordOf`), by the carry's own way:
+ *  - THE STUDS' AIR (the carried plate's note STUD AIR: "the stud a capital's height from the words"): the words'
+ *    room begins a capital's height from each stud's end, up to the carry's half unit; the file's own distance
+ *    where the file keeps that air;
+ *  - a sentence that the bar's width holds on one line with that air and the room the carry keeps clear at each
+ *    end of its sample (src/ui/name-plates.json `clear`) stands on ONE line on a plate as wide as that, about the
+ *    bar's middle; a window whose carried plates are all as wide as the bar has no such row and no such plate;
+ *  - a wider sentence stands on a plate AS WIDE AS THE BAR, over the bar, on the lines the record's breaker makes
+ *    of it at its full size; where the studs' air would cost a line more, the studs stand as near to the words as
+ *    the carry ever sets them in that window and no nearer (src/ui/name-plates.json `near`; the same note: "this
+ *    plate would take a line more (or lose its lead's size); the stud stands as near as before");
+ *  - the plate is AS HIGH AS ITS LINES and what the file's own plate keeps over its own (the words' note: "the
+ *    got-away plate follows its words, as high as the lines of the sentence it shows"), up to the half unit, its
+ *    top kept; each stud keeps its distance from its end and stands at the middle of the plate's height;
+ *  - up and down the sentence stands by its ink: the middle between its first line's capitals' top and its last
+ *    line's baseline at the plate's middle (the plate's face is level from rim to rim);
+ *  - what hangs under the plate (pinned to the window as the plate is, in the bar's columns, its middle under the
+ *    plate's foot: the bar) moves down or up by as much as the plate has grown or shrunk.
+ * PICK (the ruling says "two lines"; the bar of the upright phone holds the longest sentences on no fewer than
+ * three lines at the larger Text sizes, four at the largest): as many lines as the sentence needs at its full
+ * size, never a smaller size.
+ * The file is not changed: a copy is laid. Left as laid: a plate with no word or more than one, with studs other
+ * than a pair at one distance, no bar, no row of the tables, a sentence not known.
+ */
+export function noticePlates<F extends { shape: string; elements: LayoutElement[] }>(file: F, wordOf: (word: LayoutElement) => SentenceWide | null): F {
+  let laid: LayoutElement[] | null = null;
+  file.elements.forEach((plate, at) => {
+    const own = boxOf(plate);
+    const barParts = plate.part === undefined ? undefined : NOTICE_BARS[plate.part];
+    const kids = plate.children;
+    if (own === null || barParts === undefined || kids === undefined) return;
+    const near = NOTICE_NEAR[plate.part!]?.[file.shape];
+    if (near === undefined) return;
+    const boxes = kids.map((el, index) => ({ el, index, box: boxOf(el) })).filter((k): k is { el: LayoutElement; index: number; box: Box } => k.box !== null);
+    const said = boxes.filter((k) => isWord(k.el));
+    const studs = boxes.filter((k) => !isWord(k.el) && k.el.part?.startsWith(plate.part!) === true).sort((a, b) => a.box[0] - b.box[0]);
+    const now = laid ?? file.elements;
+    const bar = now.map((el) => ({ el, box: boxOf(el) })).filter((k): k is { el: LayoutElement; box: Box } => k.box !== null && k.el.part?.startsWith(barParts) === true).sort((a, b) => b.box[2] - a.box[2])[0];
+    const [word] = said;
+    const [first, last] = studs;
+    if (said.length !== 1 || word === undefined || studs.length !== HALF || first === undefined || last === undefined || bar === undefined) return;
+    const studEnd = first.box[0] + first.box[2];
+    const lastEnd = own[2] - last.box[0];
+    if (Math.abs(studEnd - lastEnd) > ROUNDING) return;
+    const name = wordOf(word.el);
+    const caps = name === null ? null : capsOf(name.size, name.weight);
+    if (name === null || caps === null || !(name.line > 0)) return;
+    const half = (units: number): number => Math.ceil(units / GRID - ROUNDING) * GRID;
+    // The studs' air: the file's own distance where the file keeps a capital's height (to its half unit), else that height up to the half unit.
+    const fullPad = Math.abs(word.box[0] - studEnd - caps) <= GRID + ROUNDING ? word.box[0] : half(studEnd + caps);
+    const nearPad = Math.min(fullPad, studEnd + near);
+    const clear = NAME_CLEAR[plate.part!]?.[file.shape];
+    const one = clear === undefined ? Number.POSITIVE_INFINITY : half(name.wide + clear * HALF) + fullPad * HALF;
+    let wide = one;
+    let pad = fullPad;
+    let lines = 1;
+    if (one > bar.box[2]) {
+      wide = bar.box[2];
+      const full = name.linesIn(wide - fullPad * HALF);
+      const fewest = name.linesIn(wide - nearPad * HALF);
+      pad = fewest < full ? nearPad : fullPad;
+      lines = Math.min(full, fewest);
+    }
+    if (!(lines >= 1) || !Number.isFinite(lines)) return;
+    // As high as its lines and what the file's plate keeps over its own lines; the carry lays both on half units.
+    const over = Math.floor((own[3] - (word.el.lines ?? 1) * name.line) / GRID + ROUNDING) * GRID;
+    const high = half(lines * name.line + over);
+    const x = wide === bar.box[2] ? bar.box[0] : Math.floor((midX(bar.box) - wide / HALF) / GRID + ROUNDING) * GRID;
+    // Up and down by the ink: the block's middle under the ink's by what the baseline stands under a line's middle less half the capitals.
+    const under = baseUnder(name.line, { rise: Math.round(LINE.rise * name.size), fall: Math.round(LINE.fall * name.size), unit: 1 });
+    const tall = lines * name.line;
+    const middle = high / HALF + name.line / HALF + caps / HALF - under;
+    const children = kids.slice();
+    const named: LayoutElement = { ...word.el, box: [pad, middle - tall / HALF, wide - pad * HALF, tall], lines, ...(lines > 1 && word.el.break === undefined ? { break: 'sentence' } : {}) };
+    delete (named as { valign?: unknown }).valign;
+    children[word.index] = named;
+    const studAt = (stud: Box): number => (high === own[3] ? stud[1] : Math.round((high - stud[3]) / HALF / GRID) * GRID);
+    children[first.index] = { ...first.el, box: [first.box[0], studAt(first.box), first.box[2], first.box[3]] };
+    children[last.index] = { ...last.el, box: [wide - lastEnd, studAt(last.box), last.box[2], last.box[3]] };
+    const out = laid ?? (laid = file.elements.slice());
+    out[at] = { ...plate, box: [x, own[1], wide, high], children };
+    const grown = high - own[3];
+    if (grown === 0) return;
+    file.elements.forEach((el, index) => {
+      const box = boxOf(el);
+      if (index === at || box === null || el.pin !== plate.pin) return;
+      if (box[0] < bar.box[0] - ROUNDING || box[0] + box[2] > bar.box[0] + bar.box[2] + ROUNDING || midY(box) <= own[1] + own[3]) return;
+      out[index] = { ...out[index]!, box: [box[0], box[1] + grown, box[2], box[3]] };
+    });
+  });
+  return laid === null ? file : { ...file, elements: laid };
 }
 
 /**
