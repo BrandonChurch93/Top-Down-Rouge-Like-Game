@@ -4,6 +4,32 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE DARK BLOT ON THE PHONE SHEET OF THE HOOF DUST IS THE KEG'S SHADOW (the lead's ask of Dec 7, 4:05 PM MT; written Dec 7, 4:19 PM MT by my clock)
+
+No commit of the tree: a check of my own in out/work/scene/blot-step.mjs (git ignores it), on the tree of b41cfdef.
+MEASURED (4:06 to 4:18 PM MT; the sheet's own ride: phoneUpright, seed 1, scratch pack, 30 steps ridden, then stood):
+- The same pictures: the cuts of steps 0, 40 and 56 as they stand have the sha256 of the sheet's stills
+  (out/work/scene/hoof-a/FACTS.json): bad4c365..., 81638c02..., ac217215....
+- Each picture drawn twice, as it stands and with a painter that lays nothing named for (burst, keg_lob) for
+  that one picture, then put back (0 pixels differ after). The pixels of the cut that differ (at 100 percent):
+  step 0: 151, one oval; step 40: 433, two ovals; step 56: 753, two ovals. Nothing else of the cut differs.
+  The blot of the sheet (right of the horse, steps 40 and 56) is one of the ovals: 329 pixels, then 538; at
+  its darkest 75, then 123 steps of 255 darker than the picture without it. With the painter's line held
+  aside the blot is gone (looked at).
+- STATED (src/world/effects/kegs.ts l.58 to l.63 and l.203, read): the effects' painter lays the keg's shadow
+  on the ring's middle from the throw on, growing and darkening with the share of the tell spent. The item is
+  mine (model.ts, the keg in the air over each told ring of the Keg Lob).
+A FAULT OF THE LOOK NAMED, NOT CURED: the keg's item is laid over every body (my pick: it is in the air), and its
+shadow is laid by that same item, so the shadow lies OVER a body that stands on or in front of the ring's middle.
+MEASURED on the same pictures: step 0, the oval lies on the knight's saddle (up to 52 of 255 darker); steps 40
+and 56, the second oval lies across the horse's fore hooves (up to 41, then 58). The ring is laid where the
+rider is at the throw (game-plan/ENEMIES-bosses.md l.375), so a knight who stands still has it on his horse.
+A cure would be the foot's habit: the shadow as an item of its own under the bodies, the keg over them; it needs
+the effects' painter's line and the lead's word.
+NOT MEASURED: the last ticks of a tell, where the shadow is darkest; the other windows; where the kegs
+themselves are (none is inside these cuts).
+
+
 ## THE FOOT LINE OF THE STANDING STONES (the lead's order of Dec 7, 3:47 PM MT; written Dec 7, 4:03 PM MT by my clock)
 
 THE HAND-IN: b41cfdef438841244a67a2e4e423479e5f878e2d on scene-hoof, ONE row over the scene head 7f70de04 (between
