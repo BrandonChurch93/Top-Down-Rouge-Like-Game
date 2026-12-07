@@ -50,7 +50,9 @@ interface Plan {
   look?: { file: string; of: string; ofSha256: string; box: [number, number, number, number]; w: number; h: number; bytes: number; sha256: string; margin: number; paintOnEdge: Record<string, number> };
   state: string; id: string; name: string; land: number; landName: string; giantOf: string;
   card: { file: string; from: number; to: number; head: Quote };
-  parent: { key: string; name: string; where: string; sheet: string; blob: string; seed: [number, number]; box: [number, number, number, number]; paintPx: number; margin: number; cut: Cut; crop: Cut };
+  parent: { key: string; name: string; where: string; sheet: string; blob: string; seed: [number, number]; box: [number, number, number, number]; paintPx: number; margin: number; cut: Cut; crop: Cut;
+    /** A land with no approved sheet of its bodies: the parent is a WORKING picture of the plan, and the style is passed from an approved sheet. */
+    working?: { round: string; style: string; styleBlob: string; styleIs: string; rule: Quote; use: Quote } };
   gait: { card: string; rest: string; from: Quote; rule: string; pick?: string };
   opening: { keys: string[]; from: Quote; idea: Quote; owed: Quote };
   apart: Quote; size: Quote;
@@ -79,7 +81,7 @@ function lineOf(q: Quote): string {
   return fileLines.get(q.file)![q.line - 1] ?? '';
 }
 function quotesOf(plan: Plan): Quote[] {
-  return [plan.card.head, ...(plan.drawnBy ? [plan.drawnBy] : []), ...(plan.toDraw ? [plan.toDraw] : []), plan.gait.from, plan.opening.from, plan.opening.idea, plan.opening.owed, plan.apart, plan.size,
+  return [plan.card.head, ...(plan.drawnBy ? [plan.drawnBy] : []), ...(plan.toDraw ? [plan.toDraw] : []), ...(plan.parent.working ? [plan.parent.working.rule, plan.parent.working.use] : []), plan.gait.from, plan.opening.from, plan.opening.idea, plan.opening.owed, plan.apart, plan.size,
     ...plan.counts.map((c) => c.from), ...plan.takes.flatMap((t) => t.card ?? [])];
 }
 function countIn(quote: string): number {
@@ -161,7 +163,15 @@ describe('the giants prepared up to the take', () => {
       expect(p.seed[0]).toBeLessThan(p.box[2]);
       expect(p.seed[1]).toBeGreaterThanOrEqual(p.box[1]);
       expect(p.seed[1]).toBeLessThan(p.box[3]);
-      expect(p.sheet).toMatch(/^references\/approved\/Dusk Knight - Approved - /);
+      // the parent is an APPROVED sheet; where the land has none, a clean original of a WORKING round of the plan,
+      // said so by the kit's two lines (quoted, checked with every quote), with an approved sheet passed for the style
+      if (p.working) {
+        expect(p.sheet, folder).toMatch(/^references\/drafts\/round-[567]\/clean\/Rouge lite Game - Round [567] /);
+        expect(p.working.style, folder).toMatch(/^references\/approved\/Dusk Knight - Approved - /);
+        expect(p.working.styleBlob, folder).toMatch(/^[0-9a-f]{40}$/);
+        expect(p.working.rule.quote, folder).toContain(`Working: every picture of Rounds`);
+        expect(readFileSync(join(SRC, folder, 'RECIPE.md'), 'utf8'), `${folder}: the recipe says the parent is a working picture`).toContain('a WORKING picture of the plan');
+      } else expect(p.sheet).toMatch(/^references\/approved\/Dusk Knight - Approved - /);
       expect(p.blob).toMatch(/^[0-9a-f]{40}$/);
       // THE ONLY PICTURES of the folder are the two cuts and the takes its book names, each the tool's file by its
       // sha256 (proof sheets, made by script of these, lie under proof/); no key, no part
@@ -235,7 +245,7 @@ describe('the giants prepared up to the take', () => {
         const look = plan.takes[0]!;
         expect(plan.takes.length - sheets.length, folder).toBe(1);
         expect([look.piece, look.figures, look.keys, look.aspect_ratio]).toEqual(['look', 1, [], '1:1']);
-        expect(look.passedIn.slice(0, 2)).toEqual([plan.parent.crop.file, plan.parent.sheet]);
+        expect(look.passedIn.slice(0, 2)).toEqual([plan.parent.crop.file, plan.parent.working?.style ?? plan.parent.sheet]);
         expect(existsSync(join(ROOT, look.passedIn[2]!)), look.passedIn[2]).toBe(true);
         // the recipe says in the card's words that the giant is to be drawn: by the card's own quoted line (`toDraw`),
         // or, with none, by the two phrases the recipe then types, which must stand on that very card
@@ -286,7 +296,7 @@ describe('the giants prepared up to the take', () => {
         expect(numbered, `${folder} ${t.file}: the poses numbered once each, in their order`).toEqual(Array.from({ length: t.figures }, (_, i) => i + 1));
         expect(text).toContain('1. The exact pose of image 1, copied unchanged (the reference pose).');
         expect(t.aspect_ratio).toBe('16:9');
-        expect(t.passedIn[1]).toBe(plan.parent.sheet);
+        expect(t.passedIn[1]).toBe(plan.parent.working?.style ?? plan.parent.sheet);
         expect((t.card ?? []).length, `${folder} ${t.file}: a line of the card`).toBeGreaterThan(0);
         // a sheet whose reference pose is itself a key of the clip names it (`calKey`): cut from figure 1
         all.push(...t.keys, ...(t.calKey !== undefined ? [t.calKey] : []));
@@ -340,7 +350,13 @@ describe('the giants prepared up to the take', () => {
       // every clip a giant plays is asked for: entry, rest, flinch, death, and tell, strike and recovery of both attacks
       const clips = new Set(plan.keys.map((k) => k.replace(/-\d+$/, '')));
       for (const clip of ['move', 'entry', 'rest', 'opening', 'flinch', 'death']) expect(clips.has(clip), `${folder}: ${clip}`).toBe(true);
-      for (const part of ['tell', 'strike', 'recovery']) expect([...clips].filter((c) => c.endsWith(`-${part}`)).length, `${folder}: ${part}`).toBe(2);
+      // a card may give one attack the other's keys in its own words (land 7's hound, the bounds of its chain: "Strike
+      // 3 per bound, the Cut-in set"): the one sheet then stands on both lines of the card, each quoted and checked
+      for (const part of ['tell', 'strike', 'recovery']) {
+        const of = [...clips].filter((c) => c.endsWith(`-${part}`));
+        const lines = new Set(plan.takes.filter((t) => of.includes(t.piece)).flatMap((t) => (t.card ?? []).map((q) => q.line)));
+        expect(of.length === 1 && lines.size >= 2 ? 2 : of.length, `${folder}: ${part}`).toBe(2);
+      }
     }
   }, READ_MS);
 
