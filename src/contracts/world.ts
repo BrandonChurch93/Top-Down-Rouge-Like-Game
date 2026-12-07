@@ -718,6 +718,10 @@ export interface WorldItem {
    * painter's, by two askings of the sink: `riderBox()` for the knight and `laidBox(maker)` for the body
    * that made the mark (a lord's fan has its apex in his body). Where the sink has no `riderBox` the
    * painter lays NOTHING of an item with `edges`.
+   * NOR OVER A FOE OR A HEALTH MARK (the lead's ruling of Dec 7, 2026, 3:12 AM MT, row (a)): a third
+   * asking, `coverBox(i)` walked from 0 until null, gives the box of every body laid in the picture and of
+   * every health mark, and both edges are left out of each; where the sink has no `coverBox` the painter
+   * lays NOTHING of an item with `edges`, as with `riderBox`.
    * Absent: on every other listing of a hazard and on every other kind; there is no false. Which marks are
    * listed so, and in which pictures, is the scene's to say: while its switch is off no item says it.
    * PICK (the order: "WorldItem.edges, or line as edges; your pick, say which"; ENEMIES-lords.md l.31 names
@@ -1109,6 +1113,35 @@ export interface WorldSink {
    * The box is the sink's own, used again at the next asking: read it, do not keep it.
    */
   riderBox?(): LaidBox | null;
+  /**
+   * The box on the ground about every picture laid SO FAR in this picture for ONE item of the kind enemy
+   * or of the kind health: the i-th of them, counted from 0, in the order they were laid; null past the
+   * last. A painter walks i from 0 until null (the lead's ruling of Dec 7, 2026, 3:12 AM MT, row (a), as
+   * the scene's builder mailed it at 3:20 AM MT: "both lines left out of the box of EVERY body laid in the
+   * picture and of every health mark, so over a foe stands only what addendum 029 ruled"; asked by the
+   * marks' painter for a hazard's `edges`; built on the view's side by the scene's builder, to his
+   * wording of 3:20 AM MT). The edges are laid after the last weapon's shape, so over every body and every
+   * health mark; addendum 029 (kit/addenda/029-the-pale-line-of-a-danger-mark.md, rules 3 and 5) lets the
+   * pale line alone stand over a body and nothing of a mark over a health bar, and that line is the
+   * listing with `line`, not this one.
+   * As `laidBox` answers: the sink's PICTURES alone (what `picture` laid for that item, not the coded
+   * shadow nor any other shape of `add`), and only what was laid before the asking; an item drawn by the
+   * stand-in's shapes alone has no box and is not counted. As the scene lists a hazard's item with
+   * `edges` after the last weapon's shape, every box is whole by then.
+   * One box an item, not one a body: a body laid by two items has two boxes, and a health mark has its
+   * own. The mount's bar is of the kind health and is among them. The knight is not among them:
+   * `riderBox` stays his word.
+   * This picture's box alone, of a mark's maker too: the grown box of a maker whose mark stands is asked
+   * by `laidBox(maker)` as before (PICK, the scene's builder's, of 3:20 AM MT; the ruling names no kept
+   * box: easiest to undo, and the maker's cut does not move. To undo: answer the grown box for a maker).
+   * WHY A NUMBER IN AND NO COUNT BESIDE IT: the walk ends at the first null, so a painter holds no count
+   * that could part from the boxes, and the sink keeps no list for a reader.
+   * null: i is past the last such item laid in this picture (or under 0, or no whole number). Absent: the
+   * one who lays cannot say, and the marks' painter then lays NOTHING of an item with `edges`.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture.
+   * The box is the sink's own, used again at the next asking: read it, do not keep it.
+   */
+  coverBox?(i: number): LaidBox | null;
 }
 
 /**
