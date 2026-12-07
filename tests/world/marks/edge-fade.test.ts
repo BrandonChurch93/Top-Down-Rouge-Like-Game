@@ -88,8 +88,8 @@ function edges(mark: WorldItem, now: number, more: Partial<WorldSink>, with_: Pa
 const boxAbout = (x: number, y: number, half: number, wide: number): LaidBox => ({ x0: x - half, y0: y - wide, x1: x + half, y1: y + wide });
 /** How far a place lies outside a box, straight out from its sides; 0 in it. */
 const outOf = (b: LaidBox, x: number, y: number): number => Math.max(b.x0 - x, x - b.x1, b.y0 - y, y - b.y1, 0);
-const rider = (box: LaidBox | null): Partial<WorldSink> => ({ riderBox: () => box }) as Partial<WorldSink>;
-const both = (riderBox: LaidBox | null, makerBox: LaidBox | null): Partial<WorldSink> => ({ riderBox: () => riderBox, laidBox: () => makerBox }) as Partial<WorldSink>;
+const rider = (box: LaidBox | null): Partial<WorldSink> => ({ riderBox: () => box, coverBox: () => null }) as Partial<WorldSink>;
+const both = (riderBox: LaidBox | null, makerBox: LaidBox | null): Partial<WorldSink> => ({ riderBox: () => riderBox, laidBox: () => makerBox, coverBox: () => null }) as Partial<WorldSink>;
 const NO_RIDER = rider(null);
 
 /** Three boxes about a mark as a body's that stands on it: across its middle, on its rim, over its top (edges.test.ts). */

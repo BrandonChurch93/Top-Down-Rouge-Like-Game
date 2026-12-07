@@ -1112,8 +1112,13 @@ export const FADE = {
 //     from the box, is worn at k parts of `steps` + 1. Both lines, and a hole's side line, fade alike.
 //   WHERE: outside the box alone. Inside it nothing is laid, as ruled; the fade is the last `inLines` of
 //     the line before the box, measured straight out from the box's sides (its corners stay square).
+//   `mostBoxes`: the most boxes read of the sink's list of bodies and health marks for one mark
+//     (src/contracts/world.ts, WorldSink.coverBox: "A painter walks i from 0 until null"). No number of the
+//     game: a guard, so that a door that never says null cannot hold the picture; the walk that reaches it
+//     lays NOTHING of the item, as a sink that cannot say its boxes. Far above any crowd of the plan with a
+//     bar each. To undo: this field and its one reading in paint.ts, edgesOf.
 // To undo: `steps` 0 lays the cut as it was, square at the box.
-export const EDGE_FADE = { inLines: 3, steps: 3 } as const;
+export const EDGE_FADE = { inLines: 3, steps: 3, mostBoxes: 4096 } as const;
 
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
 // table of src/data carries a tan; research/round6/tools/mark_paint.py l.69, the palette `neutral` of the

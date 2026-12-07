@@ -111,7 +111,7 @@ const shell = (it: WorldItem): WorldItem => ({ ...it, seen: SPENT.word }) as Wor
 const boxAbout = (x: number, y: number, half: number, wide: number): LaidBox => ({ x0: x - half, y0: y - wide, x1: x + half, y1: y + wide });
 const inBox = (b: LaidBox, x: number, y: number, by: number): boolean => x > b.x0 + by && x < b.x1 - by && y > b.y0 + by && y < b.y1 - by;
 /** A sink that says the knight's box, and counts the askings. */
-const rider = (box: LaidBox | null, asked: { n: number } = { n: 0 }): Partial<WorldSink> => ({ riderBox: () => { asked.n++; return box; } }) as Partial<WorldSink>;
+const rider = (box: LaidBox | null, asked: { n: number } = { n: 0 }): Partial<WorldSink> => ({ riderBox: () => { asked.n++; return box; }, coverBox: () => null }) as Partial<WorldSink>;
 /** A sink that says the knight's box and a maker's. */
 const both = (riderBox: LaidBox | null, makerBox: LaidBox | null, asked: number[] = []): Partial<WorldSink> => ({ ...rider(riderBox), laidBox: (id: number) => { asked.push(id); return makerBox; } });
 /** No picture of the knight is laid: the edges whole (the PICK above). */
@@ -344,7 +344,7 @@ describe('never over the rider (ENEMIES-lords.md l.31; WorldSink.riderBox)', () 
   it('the sink\'s box is read and not kept: the same object with other numbers at the next asking cuts by the new numbers', () => {
     const mark = { ...SHAPES['a disk']!, ...LIVE } as WorldItem;
     const own = { x0: 0, y0: 0, x1: 0, y1: 0 };
-    const sinkOf = (b: LaidBox): Partial<WorldSink> => ({ riderBox: () => Object.assign(own, b) }) as Partial<WorldSink>;
+    const sinkOf = (b: LaidBox): Partial<WorldSink> => ({ riderBox: () => Object.assign(own, b), coverBox: () => null }) as Partial<WorldSink>;
     const a = boxAbout(AT.x - 0.9, AT.y, 0.5, 0.5);
     const b = boxAbout(AT.x + 0.9, AT.y, 0.5, 0.5);
     const first = edgesOf(mark, LATER, sinkOf(a));
@@ -354,7 +354,7 @@ describe('never over the rider (ENEMIES-lords.md l.31; WorldSink.riderBox)', () 
     expect(first).not.toEqual(then);
     // One object for both words (the contract: "the sink's own, used again at the next asking"): each box cuts by the numbers of its own asking.
     const made = { ...mark, maker: MAKER } as WorldItem;
-    const oneObject: Partial<WorldSink> = { riderBox: () => Object.assign(own, a), laidBox: () => Object.assign(own, b) } as Partial<WorldSink>;
+    const oneObject: Partial<WorldSink> = { riderBox: () => Object.assign(own, a), laidBox: () => Object.assign(own, b), coverBox: () => null } as Partial<WorldSink>;
     const got = edgesOf(made, LATER, oneObject);
     expect(got).toEqual(edgesOf(made, LATER, both(a, b)));
     expect(got).not.toEqual(first);
@@ -484,7 +484,7 @@ describe('the edges are never more than the edges', () => {
 
   it('a throw of either word of the sink never stops the picture and lays nothing above the weapons', () => {
     const throwing: Partial<WorldSink>[] = [
-      { riderBox: () => { throw new Error('the test\'s sink cannot say the knight'); } } as Partial<WorldSink>,
+      { riderBox: () => { throw new Error('the test\'s sink cannot say the knight'); }, coverBox: () => null } as Partial<WorldSink>,
       { ...NO_RIDER, laidBox: () => { throw new Error('the test\'s sink cannot say the maker'); } },
     ];
     for (const more of throwing) {

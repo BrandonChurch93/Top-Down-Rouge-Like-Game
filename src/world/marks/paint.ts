@@ -1313,10 +1313,24 @@ function reaches(b: LaidBox, card: Card, outset: number, g: number): boolean {
  *    A spent strike wears none, as under the weapons. To undo: give `false` to edgeLines.
  *  - a hole's two sides are an edge of the mark: laid as the first listing lays them last, in the strip's
  *    thin ivory, cut by the walls and the two boxes.
- * A throw of either word of the sink is caught by the row's guard (index.ts), which lays nothing for it.
+ * OFF EVERY BODY AND EVERY HEALTH MARK (the lead's order of Dec 7, 2026, 3:12 AM MT, row (2): "both lines are
+ * to be left out of the box of EVERY body laid in the picture and of every health mark (addendum 029 rules 3
+ * and 5: today the rim crosses the foes and their bars) ... your cut then reads a list of boxes where it
+ * reads two today, each end with the fade"; src/contracts/world.ts, WorldSink.coverBox): the sink's
+ * `coverBox` is walked from 0 to the first null, each answer read at once (the box is the sink's own, used
+ * again at the next asking), and the lines are laid less every one, each end with the fade. Over a foe
+ * stands then only what addendum 029 ruled: the pale line of the listing with `line` (lineOf), not this.
+ * A sink without `coverBox` cannot say the boxes: NOTHING is laid (the contract's sentence). The maker's
+ * own box of this picture is among the door's; its grown box is asked of `laidBox` as before.
+ * PICKS (the contract and the order name no such case):
+ *  - a box of the door whose numbers are no numbers: NOTHING of the item, as either other box.
+ *  - a door that never says null: the walk ends past EDGE_FADE.mostBoxes and NOTHING is laid (numbers.ts).
+ *  - a box that reaches no line of this mark, grown by the fade's length, is dropped before the cut
+ *    (edgesLess, reaches), so a crowd far from a mark costs it one test of four numbers a box.
+ * A throw of any word of the sink is caught by the row's guard (index.ts), which lays nothing for it.
  */
 function edgesOf(it: WorldItem, sink: WorldSink): void {
-  if (!sink.riderBox) return;
+  if (!sink.riderBox || !sink.coverBox) return;
   const read: LaidBox[] = [];
   const rider = sink.riderBox();
   if (rider && !boxInto(rider, read)) return;
@@ -1324,6 +1338,13 @@ function edgesOf(it: WorldItem, sink: WorldSink): void {
     if (!sink.laidBox) return;
     const made = sink.laidBox(it.maker);
     if (made && !boxInto(made, read)) return;
+  }
+  // Every body laid in the picture and every health mark: from 0 to the first null, each read at once.
+  let i = 0;
+  for (let b = sink.coverBox(i); b; b = sink.coverBox(i)) {
+    if (!boxInto(b, read)) return;
+    i += 1;
+    if (i > EDGE_FADE.mostBoxes) return;
   }
   edgesLess(it, sink, read, EDGE_FADE.steps);
 }
