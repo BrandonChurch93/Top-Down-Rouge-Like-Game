@@ -334,7 +334,7 @@ const tailRoom = (word) => (dir, cell, text) => {
  * degrees is one face: the letters' row is on it where the last row so read leads to it with no step of light. The figure is the lesser of the
  * rows clear over the capital and under the tail's room, each less TAIL_CLEAR, and holds at 0 or more.
  */
-const plateHolds = (word, cellsOf) => {
+export const plateHolds = (word, cellsOf) => {
   const shares = new Map();
   const lines = (dir, cell, text) => {
     const r = read(dir, cell, text);
