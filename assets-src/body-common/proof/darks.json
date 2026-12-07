@@ -1,0 +1,1034 @@
+{
+ "made": "assets-src/body-common/darks-proof.py --sheet",
+ "seed": 20261202,
+ "zoom": 3,
+ "shares": {
+  "third": 0.3333333333333333,
+  "twothirds": 0.6666666666666666
+ },
+ "stages": {
+  "regular": {
+   "part": "body-la1-brigand-crossbowman",
+   "share": null,
+   "lifted": null,
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       368,
+       46
+      ],
+      "sidePx": 182,
+      "luminance": 0.2621558935756877
+     },
+     "darkest": {
+      "atPx": [
+       644,
+       1656
+      ],
+      "sidePx": 182,
+      "luminance": 0.190583061886155
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       0,
+       228
+      ],
+      "sidePx": 151,
+      "luminance": 0.26515523332717855
+     },
+     "darkest": {
+      "atPx": [
+       114,
+       76
+      ],
+      "sidePx": 151,
+      "luminance": 0.191225346897483
+     }
+    }
+   },
+   "cellL": 1.1641975308641974,
+   "tree": "TREE: a2d003f52404e3ad8cd2c61671322fd1cfd9df77, no uncommitted file of src/ or assets-src/"
+  },
+  "today": {
+   "part": "body-la1-brigand-crossbowman-tougher",
+   "share": null,
+   "lifted": null,
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       368,
+       46
+      ],
+      "sidePx": 182,
+      "luminance": 0.2621558935756877
+     },
+     "darkest": {
+      "atPx": [
+       644,
+       1656
+      ],
+      "sidePx": 182,
+      "luminance": 0.190583061886155
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       0,
+       228
+      ],
+      "sidePx": 151,
+      "luminance": 0.26515523332717855
+     },
+     "darkest": {
+      "atPx": [
+       114,
+       76
+      ],
+      "sidePx": 151,
+      "luminance": 0.191225346897483
+     }
+    }
+   },
+   "cellL": 1.1641975308641974,
+   "tree": "TREE: a2d003f52404e3ad8cd2c61671322fd1cfd9df77, no uncommitted file of src/ or assets-src/"
+  },
+  "third": {
+   "part": "body-la1-brigand-crossbowman-tougher",
+   "share": 0.3333333333333333,
+   "lifted": {
+    "made_by": "assets-src/body-common/darks-trial.py",
+    "part": "body-la1-brigand-crossbowman-tougher",
+    "share": 0.3333333333333333,
+    "toward": "body-la1-brigand-crossbowman",
+    "keys": {
+     "arrival-1": {
+      "middleL": 21.47,
+      "meanLBefore": 20.18,
+      "meanLAfter": 23.36
+     },
+     "arrival-2": {
+      "middleL": 20.53,
+      "meanLBefore": 20.3,
+      "meanLAfter": 23.24
+     },
+     "arrival-3": {
+      "middleL": 22.18,
+      "meanLBefore": 20.57,
+      "meanLAfter": 23.84
+     },
+     "death-1": {
+      "middleL": 20.84,
+      "meanLBefore": 20.27,
+      "meanLAfter": 23.42
+     },
+     "death-2": {
+      "middleL": 21.05,
+      "meanLBefore": 20.55,
+      "meanLAfter": 23.69
+     },
+     "death-3": {
+      "middleL": 22.62,
+      "meanLBefore": 19.56,
+      "meanLAfter": 23.01
+     },
+     "hit-1": {
+      "middleL": 21.1,
+      "meanLBefore": 18.59,
+      "meanLAfter": 21.71
+     },
+     "hit-2": {
+      "middleL": 21.75,
+      "meanLBefore": 18.85,
+      "meanLAfter": 22.16
+     },
+     "idle-1": {
+      "middleL": 21.15,
+      "meanLBefore": 19.39,
+      "meanLAfter": 22.52
+     },
+     "idle-2": {
+      "middleL": 21.61,
+      "meanLBefore": 19.49,
+      "meanLAfter": 22.68
+     },
+     "move-1": {
+      "middleL": 21.45,
+      "meanLBefore": 19.62,
+      "meanLAfter": 23.05
+     },
+     "move-2": {
+      "middleL": 21.42,
+      "meanLBefore": 20.36,
+      "meanLAfter": 23.67
+     },
+     "move-3": {
+      "middleL": 21.28,
+      "meanLBefore": 19.75,
+      "meanLAfter": 23.09
+     },
+     "move-4": {
+      "middleL": 21.4,
+      "meanLBefore": 20.04,
+      "meanLAfter": 23.39
+     },
+     "recovery-1": {
+      "middleL": 20.55,
+      "meanLBefore": 21.34,
+      "meanLAfter": 24.21
+     },
+     "recovery-2": {
+      "middleL": 20.12,
+      "meanLBefore": 20.95,
+      "meanLAfter": 23.78
+     },
+     "recovery-3": {
+      "middleL": 23.01,
+      "meanLBefore": 21.33,
+      "meanLAfter": 24.76
+     },
+     "strike-1": {
+      "middleL": 21.75,
+      "meanLBefore": 19.72,
+      "meanLAfter": 23.18
+     },
+     "strike-2": {
+      "middleL": 20.59,
+      "meanLBefore": 19.15,
+      "meanLAfter": 22.38
+     },
+     "strike-3": {
+      "middleL": 21.56,
+      "meanLBefore": 19.29,
+      "meanLAfter": 22.74
+     },
+     "windup-1": {
+      "middleL": 21.95,
+      "meanLBefore": 19.89,
+      "meanLAfter": 23.19
+     },
+     "windup-2": {
+      "middleL": 21.31,
+      "meanLBefore": 19.78,
+      "meanLAfter": 22.89
+     },
+     "windup-3": {
+      "middleL": 20.8,
+      "meanLBefore": 19.81,
+      "meanLAfter": 22.79
+     }
+    },
+    "meanLBefore": 19.95,
+    "meanLAfter": 23.16
+   },
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       368,
+       46
+      ],
+      "sidePx": 182,
+      "luminance": 0.2621558935756877
+     },
+     "darkest": {
+      "atPx": [
+       644,
+       1656
+      ],
+      "sidePx": 182,
+      "luminance": 0.190583061886155
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       0,
+       228
+      ],
+      "sidePx": 151,
+      "luminance": 0.26515523332717855
+     },
+     "darkest": {
+      "atPx": [
+       114,
+       76
+      ],
+      "sidePx": 151,
+      "luminance": 0.191225346897483
+     }
+    }
+   },
+   "cellL": 1.1641975308641974,
+   "tree": "TREE: 51092fcc429ab88deef1aa54da1567e900a0d7fa, no uncommitted file of src/ or assets-src/"
+  },
+  "twothirds": {
+   "part": "body-la1-brigand-crossbowman-tougher",
+   "share": 0.6666666666666666,
+   "lifted": {
+    "made_by": "assets-src/body-common/darks-trial.py",
+    "part": "body-la1-brigand-crossbowman-tougher",
+    "share": 0.6666666666666666,
+    "toward": "body-la1-brigand-crossbowman",
+    "keys": {
+     "arrival-1": {
+      "middleL": 21.47,
+      "meanLBefore": 20.18,
+      "meanLAfter": 26.51
+     },
+     "arrival-2": {
+      "middleL": 20.53,
+      "meanLBefore": 20.3,
+      "meanLAfter": 26.17
+     },
+     "arrival-3": {
+      "middleL": 22.18,
+      "meanLBefore": 20.57,
+      "meanLAfter": 27.13
+     },
+     "death-1": {
+      "middleL": 20.84,
+      "meanLBefore": 20.27,
+      "meanLAfter": 26.57
+     },
+     "death-2": {
+      "middleL": 21.05,
+      "meanLBefore": 20.55,
+      "meanLAfter": 26.82
+     },
+     "death-3": {
+      "middleL": 22.62,
+      "meanLBefore": 19.56,
+      "meanLAfter": 26.44
+     },
+     "hit-1": {
+      "middleL": 21.1,
+      "meanLBefore": 18.59,
+      "meanLAfter": 24.83
+     },
+     "hit-2": {
+      "middleL": 21.75,
+      "meanLBefore": 18.85,
+      "meanLAfter": 25.48
+     },
+     "idle-1": {
+      "middleL": 21.15,
+      "meanLBefore": 19.39,
+      "meanLAfter": 25.63
+     },
+     "idle-2": {
+      "middleL": 21.61,
+      "meanLBefore": 19.49,
+      "meanLAfter": 25.86
+     },
+     "move-1": {
+      "middleL": 21.45,
+      "meanLBefore": 19.62,
+      "meanLAfter": 26.46
+     },
+     "move-2": {
+      "middleL": 21.42,
+      "meanLBefore": 20.36,
+      "meanLAfter": 26.95
+     },
+     "move-3": {
+      "middleL": 21.28,
+      "meanLBefore": 19.75,
+      "meanLAfter": 26.4
+     },
+     "move-4": {
+      "middleL": 21.4,
+      "meanLBefore": 20.04,
+      "meanLAfter": 26.72
+     },
+     "recovery-1": {
+      "middleL": 20.55,
+      "meanLBefore": 21.34,
+      "meanLAfter": 27.08
+     },
+     "recovery-2": {
+      "middleL": 20.12,
+      "meanLBefore": 20.95,
+      "meanLAfter": 26.58
+     },
+     "recovery-3": {
+      "middleL": 23.01,
+      "meanLBefore": 21.33,
+      "meanLAfter": 28.16
+     },
+     "strike-1": {
+      "middleL": 21.75,
+      "meanLBefore": 19.72,
+      "meanLAfter": 26.65
+     },
+     "strike-2": {
+      "middleL": 20.59,
+      "meanLBefore": 19.15,
+      "meanLAfter": 25.62
+     },
+     "strike-3": {
+      "middleL": 21.56,
+      "meanLBefore": 19.29,
+      "meanLAfter": 26.17
+     },
+     "windup-1": {
+      "middleL": 21.95,
+      "meanLBefore": 19.89,
+      "meanLAfter": 26.49
+     },
+     "windup-2": {
+      "middleL": 21.31,
+      "meanLBefore": 19.78,
+      "meanLAfter": 25.98
+     },
+     "windup-3": {
+      "middleL": 20.8,
+      "meanLBefore": 19.81,
+      "meanLAfter": 25.79
+     }
+    },
+    "meanLBefore": 19.95,
+    "meanLAfter": 26.37
+   },
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       368,
+       46
+      ],
+      "sidePx": 182,
+      "luminance": 0.2621558935756877
+     },
+     "darkest": {
+      "atPx": [
+       644,
+       1656
+      ],
+      "sidePx": 182,
+      "luminance": 0.190583061886155
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       0,
+       228
+      ],
+      "sidePx": 151,
+      "luminance": 0.26515523332717855
+     },
+     "darkest": {
+      "atPx": [
+       114,
+       76
+      ],
+      "sidePx": 151,
+      "luminance": 0.191225346897483
+     }
+    }
+   },
+   "cellL": 1.1641975308641974,
+   "tree": "TREE: 51092fcc429ab88deef1aa54da1567e900a0d7fa, no uncommitted file of src/ or assets-src/"
+  }
+ },
+ "windows": {
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "zoom": 0.75,
+   "frames": {
+    "regular": [
+     "body-la1-brigand-crossbowman/move-1"
+    ],
+    "today": [
+     "body-la1-brigand-crossbowman-tougher/move-1"
+    ],
+    "third": [
+     "body-la1-brigand-crossbowman-tougher/move-1"
+    ],
+    "twothirds": [
+     "body-la1-brigand-crossbowman-tougher/move-1"
+    ]
+   },
+   "body": {
+    "regular": {
+     "meanL": 23.41,
+     "medianL": 20.75,
+     "tenthL": 6.71
+    },
+    "today": {
+     "meanL": 19.25,
+     "medianL": 13.33,
+     "tenthL": 4.68
+    },
+    "third": {
+     "meanL": 21.93,
+     "medianL": 16.62,
+     "tenthL": 7.22
+    },
+    "twothirds": {
+     "meanL": 24.29,
+     "medianL": 19.49,
+     "tenthL": 8.18
+    }
+   },
+   "differ": [
+    {
+     "floor": "palest",
+     "of": [
+      "regular",
+      "today"
+     ],
+     "differPx": 18986
+    },
+    {
+     "floor": "palest",
+     "of": [
+      "today",
+      "third"
+     ],
+     "differPx": 3691
+    },
+    {
+     "floor": "palest",
+     "of": [
+      "third",
+      "twothirds"
+     ],
+     "differPx": 3659
+    },
+    {
+     "floor": "darkest",
+     "of": [
+      "regular",
+      "today"
+     ],
+     "differPx": 18990
+    },
+    {
+     "floor": "darkest",
+     "of": [
+      "today",
+      "third"
+     ],
+     "differPx": 3681
+    },
+    {
+     "floor": "darkest",
+     "of": [
+      "third",
+      "twothirds"
+     ],
+     "differPx": 3674
+    }
+   ]
+  },
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "zoom": 0.75,
+   "frames": {
+    "regular": [
+     "body-la1-brigand-crossbowman/move-1"
+    ],
+    "today": [
+     "body-la1-brigand-crossbowman-tougher/move-1"
+    ],
+    "third": [
+     "body-la1-brigand-crossbowman-tougher/move-1"
+    ],
+    "twothirds": [
+     "body-la1-brigand-crossbowman-tougher/move-1"
+    ]
+   },
+   "body": {
+    "regular": {
+     "meanL": 23.35,
+     "medianL": 20.76,
+     "tenthL": 6.71
+    },
+    "today": {
+     "meanL": 19.28,
+     "medianL": 13.71,
+     "tenthL": 4.66
+    },
+    "third": {
+     "meanL": 21.96,
+     "medianL": 16.66,
+     "tenthL": 7.18
+    },
+    "twothirds": {
+     "meanL": 24.31,
+     "medianL": 19.5,
+     "tenthL": 8.25
+    }
+   },
+   "differ": [
+    {
+     "floor": "palest",
+     "of": [
+      "regular",
+      "today"
+     ],
+     "differPx": 13079
+    },
+    {
+     "floor": "palest",
+     "of": [
+      "today",
+      "third"
+     ],
+     "differPx": 2544
+    },
+    {
+     "floor": "palest",
+     "of": [
+      "third",
+      "twothirds"
+     ],
+     "differPx": 2538
+    },
+    {
+     "floor": "darkest",
+     "of": [
+      "regular",
+      "today"
+     ],
+     "differPx": 13065
+    },
+    {
+     "floor": "darkest",
+     "of": [
+      "today",
+      "third"
+     ],
+     "differPx": 2537
+    },
+    {
+     "floor": "darkest",
+     "of": [
+      "third",
+      "twothirds"
+     ],
+     "differPx": 2523
+    }
+   ]
+  }
+ },
+ "gates": {
+  "tool": "research/round6/tools/tougher_check.py",
+  "floor": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+  "readAt": "d76bc4f5fa369c3bba11f42389b0def180772ee1",
+  "lines": {
+   "pairGreyPct": 34.6,
+   "floorSepPct": 10.0
+  },
+  "stages": {
+   "today": {
+    "keys": {
+     "arrival-1": {
+      "pairGreyPct": 43.0,
+      "floorSepPct": 85.4,
+      "passes": true
+     },
+     "arrival-2": {
+      "pairGreyPct": 40.1,
+      "floorSepPct": 85.6,
+      "passes": true
+     },
+     "arrival-3": {
+      "pairGreyPct": 48.0,
+      "floorSepPct": 85.3,
+      "passes": true
+     },
+     "death-1": {
+      "pairGreyPct": 41.6,
+      "floorSepPct": 85.3,
+      "passes": true
+     },
+     "death-2": {
+      "pairGreyPct": 40.7,
+      "floorSepPct": 82.9,
+      "passes": true
+     },
+     "death-3": {
+      "pairGreyPct": 47.0,
+      "floorSepPct": 86.8,
+      "passes": true
+     },
+     "hit-1": {
+      "pairGreyPct": 42.3,
+      "floorSepPct": 87.9,
+      "passes": true
+     },
+     "hit-2": {
+      "pairGreyPct": 49.4,
+      "floorSepPct": 86.0,
+      "passes": true
+     },
+     "idle-1": {
+      "pairGreyPct": 46.9,
+      "floorSepPct": 86.7,
+      "passes": true
+     },
+     "idle-2": {
+      "pairGreyPct": 41.5,
+      "floorSepPct": 85.9,
+      "passes": true
+     },
+     "move-1": {
+      "pairGreyPct": 44.7,
+      "floorSepPct": 85.5,
+      "passes": true
+     },
+     "move-2": {
+      "pairGreyPct": 46.6,
+      "floorSepPct": 83.8,
+      "passes": true
+     },
+     "move-3": {
+      "pairGreyPct": 41.5,
+      "floorSepPct": 85.4,
+      "passes": true
+     },
+     "move-4": {
+      "pairGreyPct": 42.0,
+      "floorSepPct": 84.7,
+      "passes": true
+     },
+     "recovery-1": {
+      "pairGreyPct": 39.9,
+      "floorSepPct": 83.1,
+      "passes": true
+     },
+     "recovery-2": {
+      "pairGreyPct": 36.8,
+      "floorSepPct": 83.9,
+      "passes": true
+     },
+     "recovery-3": {
+      "pairGreyPct": 46.6,
+      "floorSepPct": 84.0,
+      "passes": true
+     },
+     "strike-1": {
+      "pairGreyPct": 50.0,
+      "floorSepPct": 84.8,
+      "passes": true
+     },
+     "strike-2": {
+      "pairGreyPct": 40.8,
+      "floorSepPct": 85.7,
+      "passes": true
+     },
+     "strike-3": {
+      "pairGreyPct": 47.5,
+      "floorSepPct": 85.5,
+      "passes": true
+     },
+     "windup-1": {
+      "pairGreyPct": 40.3,
+      "floorSepPct": 85.3,
+      "passes": true
+     },
+     "windup-2": {
+      "pairGreyPct": 37.2,
+      "floorSepPct": 86.3,
+      "passes": true
+     },
+     "windup-3": {
+      "pairGreyPct": 38.8,
+      "floorSepPct": 86.1,
+      "passes": true
+     }
+    },
+    "pairGreyPct": [
+     36.8,
+     50.0
+    ],
+    "floorSepPct": [
+     82.9,
+     87.9
+    ],
+    "under": []
+   },
+   "third": {
+    "keys": {
+     "arrival-1": {
+      "pairGreyPct": 37.4,
+      "floorSepPct": 84.2,
+      "passes": true
+     },
+     "arrival-2": {
+      "pairGreyPct": 35.0,
+      "floorSepPct": 84.6,
+      "passes": true
+     },
+     "arrival-3": {
+      "pairGreyPct": 43.1,
+      "floorSepPct": 84.1,
+      "passes": true
+     },
+     "death-1": {
+      "pairGreyPct": 36.4,
+      "floorSepPct": 83.2,
+      "passes": true
+     },
+     "death-2": {
+      "pairGreyPct": 36.2,
+      "floorSepPct": 82.1,
+      "passes": true
+     },
+     "death-3": {
+      "pairGreyPct": 39.3,
+      "floorSepPct": 85.5,
+      "passes": true
+     },
+     "hit-1": {
+      "pairGreyPct": 35.6,
+      "floorSepPct": 86.9,
+      "passes": true
+     },
+     "hit-2": {
+      "pairGreyPct": 42.0,
+      "floorSepPct": 85.1,
+      "passes": true
+     },
+     "idle-1": {
+      "pairGreyPct": 41.5,
+      "floorSepPct": 85.1,
+      "passes": true
+     },
+     "idle-2": {
+      "pairGreyPct": 36.0,
+      "floorSepPct": 84.6,
+      "passes": true
+     },
+     "move-1": {
+      "pairGreyPct": 37.5,
+      "floorSepPct": 83.8,
+      "passes": true
+     },
+     "move-2": {
+      "pairGreyPct": 40.0,
+      "floorSepPct": 82.4,
+      "passes": true
+     },
+     "move-3": {
+      "pairGreyPct": 35.3,
+      "floorSepPct": 83.7,
+      "passes": true
+     },
+     "move-4": {
+      "pairGreyPct": 36.1,
+      "floorSepPct": 83.1,
+      "passes": true
+     },
+     "recovery-1": {
+      "pairGreyPct": 36.6,
+      "floorSepPct": 82.2,
+      "passes": true
+     },
+     "recovery-2": {
+      "pairGreyPct": 32.9,
+      "floorSepPct": 82.8,
+      "passes": false
+     },
+     "recovery-3": {
+      "pairGreyPct": 41.6,
+      "floorSepPct": 82.1,
+      "passes": true
+     },
+     "strike-1": {
+      "pairGreyPct": 43.2,
+      "floorSepPct": 83.5,
+      "passes": true
+     },
+     "strike-2": {
+      "pairGreyPct": 33.9,
+      "floorSepPct": 84.4,
+      "passes": false
+     },
+     "strike-3": {
+      "pairGreyPct": 42.2,
+      "floorSepPct": 84.4,
+      "passes": true
+     },
+     "windup-1": {
+      "pairGreyPct": 33.1,
+      "floorSepPct": 84.3,
+      "passes": false
+     },
+     "windup-2": {
+      "pairGreyPct": 30.9,
+      "floorSepPct": 85.4,
+      "passes": false
+     },
+     "windup-3": {
+      "pairGreyPct": 34.7,
+      "floorSepPct": 85.3,
+      "passes": true
+     }
+    },
+    "pairGreyPct": [
+     30.9,
+     43.2
+    ],
+    "floorSepPct": [
+     82.1,
+     86.9
+    ],
+    "under": [
+     "recovery-2",
+     "strike-2",
+     "windup-1",
+     "windup-2"
+    ]
+   },
+   "twothirds": {
+    "keys": {
+     "arrival-1": {
+      "pairGreyPct": 39.3,
+      "floorSepPct": 83.0,
+      "passes": true
+     },
+     "arrival-2": {
+      "pairGreyPct": 35.8,
+      "floorSepPct": 83.3,
+      "passes": true
+     },
+     "arrival-3": {
+      "pairGreyPct": 44.5,
+      "floorSepPct": 82.2,
+      "passes": true
+     },
+     "death-1": {
+      "pairGreyPct": 37.7,
+      "floorSepPct": 81.9,
+      "passes": true
+     },
+     "death-2": {
+      "pairGreyPct": 37.2,
+      "floorSepPct": 80.9,
+      "passes": true
+     },
+     "death-3": {
+      "pairGreyPct": 37.5,
+      "floorSepPct": 83.9,
+      "passes": true
+     },
+     "hit-1": {
+      "pairGreyPct": 36.1,
+      "floorSepPct": 86.1,
+      "passes": true
+     },
+     "hit-2": {
+      "pairGreyPct": 41.2,
+      "floorSepPct": 84.1,
+      "passes": true
+     },
+     "idle-1": {
+      "pairGreyPct": 41.0,
+      "floorSepPct": 84.1,
+      "passes": true
+     },
+     "idle-2": {
+      "pairGreyPct": 36.5,
+      "floorSepPct": 83.5,
+      "passes": true
+     },
+     "move-1": {
+      "pairGreyPct": 36.4,
+      "floorSepPct": 81.7,
+      "passes": true
+     },
+     "move-2": {
+      "pairGreyPct": 39.0,
+      "floorSepPct": 80.8,
+      "passes": true
+     },
+     "move-3": {
+      "pairGreyPct": 32.8,
+      "floorSepPct": 81.6,
+      "passes": false
+     },
+     "move-4": {
+      "pairGreyPct": 35.0,
+      "floorSepPct": 81.7,
+      "passes": true
+     },
+     "recovery-1": {
+      "pairGreyPct": 39.9,
+      "floorSepPct": 80.8,
+      "passes": true
+     },
+     "recovery-2": {
+      "pairGreyPct": 34.1,
+      "floorSepPct": 81.8,
+      "passes": false
+     },
+     "recovery-3": {
+      "pairGreyPct": 42.3,
+      "floorSepPct": 79.5,
+      "passes": true
+     },
+     "strike-1": {
+      "pairGreyPct": 44.1,
+      "floorSepPct": 82.2,
+      "passes": true
+     },
+     "strike-2": {
+      "pairGreyPct": 34.4,
+      "floorSepPct": 83.4,
+      "passes": false
+     },
+     "strike-3": {
+      "pairGreyPct": 40.9,
+      "floorSepPct": 83.3,
+      "passes": true
+     },
+     "windup-1": {
+      "pairGreyPct": 31.8,
+      "floorSepPct": 82.3,
+      "passes": false
+     },
+     "windup-2": {
+      "pairGreyPct": 31.0,
+      "floorSepPct": 84.4,
+      "passes": false
+     },
+     "windup-3": {
+      "pairGreyPct": 33.6,
+      "floorSepPct": 84.1,
+      "passes": false
+     }
+    },
+    "pairGreyPct": [
+     31.0,
+     44.5
+    ],
+    "floorSepPct": [
+     79.5,
+     86.1
+    ],
+    "under": [
+     "move-3",
+     "recovery-2",
+     "strike-2",
+     "windup-1",
+     "windup-2",
+     "windup-3"
+    ]
+   }
+  },
+  "todayAgreesWithThePartsRecord": true
+ },
+ "sheet": {
+  "file": "Dusk Knight - The tougher Crossbowman's darks lifted at two strengths beside today and the plain form, a cure's sheet and nothing built, upright phone and computer, main d76bc4f5 - 2434x2445.jpg",
+  "bytes": 1653762
+ },
+ "eye": "WHAT A FRESH EYE SEES (the painter's word after a look at this sheet at its full size, Dec 6, 2026, 7:29 PM MT; no measure, by the kinds of kit/FAULTS.md): AT 100 PERCENT, on both floors and in both windows, the three tougher figures read as one and the same: a black body under pale trims; the lift is not seen at the game's size. AT 3 TIMES the lift is seen as a greyer cloth: at a third the folds of the cloak and the bend of the rear leg begin to part, at two thirds the hood, the arm and the legs are four shapes, and the body turns from black to charcoal. TODAY'S FORM is not a fault of a kind by this sheet: its shape is carried by the pale trims and the dark edge on the palest and on the darkest floor alike; what a fresh eye would fault is that the cloth between the trims is one flat black (flat or plastic material), at 3 times and not at 100 percent. THE COST is the plan's own: the tougher form is told from the plain by its darkness, and both strengths put keys under the pair gate. THE PAINTER'S PICK: NO LIFT BY SCRIPT; today's form stays. Should Brandon want the cloth to show its folds, that is asked of the takes (a paler trim-work or a lit fold inside the cloak, the darks as dark), not of a recolour."
+}
