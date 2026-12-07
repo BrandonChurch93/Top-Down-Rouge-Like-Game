@@ -23,7 +23,7 @@ THE FIGURES WRITTEN ON THE STRIPS (the ride's own rows; STATED, no test holds th
 | upright phone, slide (1179 px wide) | 2.32 L | 2.66 px | 6.43 px | 8.28 px | 5.88 px (it follows him) |
 | upright phone, open | 0.00 L | 2.95 px | 6.57 px | 8.85 px | 6.44 px (it follows him) |
 
-CORRECTED 11:27 PM MT (the lead's question of 11:22 PM, numbers only; read from the ride's rows; STATED): my
+CORRECTED 11:24 PM MT (the lead's question of 11:22 PM, numbers only; read from the ride's rows; STATED): my
 mail of 11:20 PM said "8.66 px a step for 12 steps". It is 8 steps of 8.656 px (steps 18221 to 18228) and a
 ninth of 1.264 px (18229), then 0: a way of 1.086 L, the ring's 1.08 L off him at the lock. The camera runs
 before the boss in a tick, so the lock's own step (18220) still shows the warning's aim. 8.656 px is 0.13333 L
