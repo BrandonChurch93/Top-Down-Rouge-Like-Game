@@ -1,5 +1,108 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 81: O1826, LAND 8'S DRUM ON A STILL KNIGHT IS HELD BY A TEST (Dec 7, 2026, 3:58 AM MT)
+
+THE HEAD: agent/boss-39. Over J 80 (c5e09c9d, RECEIVED for the round after by the lead's mail of 3:22 AM):
+aba6f8a1 (the tests) and this report. Never rebased, never forced. For the round after T56.
+`git diff --name-only c5e09c9d aba6f8a1` names 2 files, both tests of my piece. TESTS ALONE: no source
+file, no rule, no stored ride and not src/data/MANIFEST.json is moved. My pick of my rows was said to the
+lead in one line at 3:23 AM, as his mail of 3:22 AM asked.
+
+THE ROW (work/OWED.md, O1826): "Land 8's drum on a still knight is printed and not held by a test." The
+finding is the lead's ruled one (Dec 4, 2026, 1:01 PM MT, as the test file's head has it: "it stands as
+built"): the Titan's drum comes to
+lie on a knight who stands at a wall, no attack has its way out while it lies, and a loop passes with
+nothing told. Until now tests/sim/boss/still-knight-lands.test.ts held of land 8 only "no tell without its
+way out" and "no fight with nothing told in any loop", and printed the rest.
+
+WHAT IT HOLDS
+- tests/sim/boss/still-knight-measure.ts: the ride reads, beside the tells, the ticks of each loop in which
+  a LOW SOLID OF THE BREAKER'S OWN lay on the knight's body (`Ride.under`), from the signature's own list
+  (breaker.ts, BreakerSeams.low: no name of a drum and no number in the measure); `Field` carries its land.
+  `still(..., after)` and `measure(..., after)`: where the last loop of the count told nothing the ride
+  goes on through ONE loop more, so the loop after a bare loop is always ridden and the time between two
+  attacks is not cut off by the ride's end. `Tally` gains `under`, `bareClear`, `twice`, `more`, `cause`;
+  `sayLow` prints them. A ride without `after` reads as before (tells, time, faults, moved: the same code).
+- tests/sim/boss/still-knight-lands.test.ts, the four fights of the low land, held from every place:
+  1. THE CAUSE: a loop with nothing told is a loop in which the low solid lay on the knight's body
+     (`bareClear` 0): no loop passes bare for anything else.
+  2. THE END: never two loops running with nothing told (`twice` 0): the knight under the drum is attacked
+     again in the next loop.
+  The other lands are held, beside what they were, to `under` 0: no low solid in them, so the reading is
+  the low land's alone.
+- A CONTROL, new, 1 test: on the low land's first walled field, on the lattice every run rides, the finding
+  IS met (the low solid on him, a loop with nothing told, a last loop of the count ridden on), so the two
+  holds are not empty there. A day the drum shuts no way out it goes red and says so.
+- NO TIME IS HELD, and that is said in the file's head: the plan gives the drum its life
+  (`titan.drum_life_s`) and no bound of the time between two attacks; no line of mine types one.
+
+MEASURED ON aba6f8a1
+- THE WHOLE LATTICE OF LAND 8, alone, niced, 3:40 to 3:43 AM:
+  `STILL_KNIGHT=all nice npx vitest run tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`:
+  5 passed, 17 skipped, 185.87 s (/tmp/j81/all8b.log).
+
+  | Fight | Places | A loop with nothing told | The low solid on him | Such a loop with no low solid on him | Two such loops running | Ridden a loop more | Longest between two attacks |
+  |---|---|---|---|---|---|---|---|
+  | LA8.3 fight 2, the Breaker, Courtyard | 1,345 | 80 | 182 | 0 | 0 | 58 | 8.95 s, the knight at (12.36, -17.64) |
+  | LA8.6 fight 1, the Breaker, Courtyard | 1,345 | 80 | 182 | 0 | 0 | 58 | 8.95 s, the same place |
+  | LA8.8 fight 0, the stronger, Bridge | 293 | 0 | 26 | 0 | 0 | 0 | 7.50 s, (-6.00, 10.64) |
+  | LA8.9 fight 1, the stronger, Courtyard | 1,345 | 11 | 198 | 0 | 0 | 11 | 11.15 s, (-16.64, 13.36) |
+
+  Tells without their counted way out 0 and fights with nothing told in any loop 0, in all four.
+- THE LATTICE EVERY RUN RIDES (the walls' band, 4 L along the walls; the lists' run below): LA8.3 and
+  LA8.6 36 places, 20 with a loop with nothing told, the low solid on him at 32, 14 ridden a loop more,
+  7.85 s; LA8.8 8 places, 0, 8, 0, 7.50 s; LA8.9 36 places, 0, 30, 0, 7.50 s; the two holds 0 in all.
+- THE BITE, 7 mutants, each against `still-knight-lands.test.ts -t "LA8|control"` on the thin lattice
+  (/tmp/j81/mut.py, /tmp/j81/mut.log), 7 of 7 RED:
+  the drum lies four lives long (src/sim/boss/breaker-la8.ts): 5 failed, "never two loops running";
+  a rest in an attack's place gives no ground (index.ts, restInstead): 4 failed, the cause;
+  a Charge at a wall never gives ground (index.ts, leansOnWall): 4 failed, the cause;
+  the drum is not named low (breaker-la8.ts, `low`): 5 failed, the cause and the control;
+  the measure reads no low solid on him: 3 failed; the measure reads it a body further off: 3 failed;
+  the ride never goes on a loop: 1 failed, the control.
+  BEFORE THIS REV THE TWO MUTANTS OF index.ts WERE GREEN IN LAND 8, MEASURED: with the two test files as
+  c5e09c9d has them, `still-knight-lands.test.ts -t "LA8"` under each: 4 passed, 0 failed.
+- THE LISTS, ALONE, niced, 3:43 to 3:56 AM: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts` (/tmp/g200.log):
+  290 files: 284 passed, 1 failed, 5 skipped; 4,984 passed, 1 failed, 40 skipped, 13 todo; 751.97 s.
+  One test more than J 80's 4,983: the control. still-knight-lands.test.ts: 22 tests, 30.3 s in that run.
+  THE ONE RED is J 75's, unmoved: tests/capture/players-ride.test.ts, judged/la1-1-none-seed-20261202-wide.json,
+  118 of 121 checkpoints equal, checkpoint 119 at step 44579, played hash 5391d85ed4ce3c6f. It waits on the
+  recording of T56. Not mine to record.
+- `nice npx tsc --noEmit`: exit 0. `nice npm run build`: exit 0, 987 files in dist.
+- `node tools/picks.mjs --check`: the same 6 in the code and not in the file as J 80 (src/sim/boss/index.ts
+  l.107, l.765, l.1446, l.1470, l.1644, l.2560). NO PICK is new in this rev.
+- Free disk 6,405 MB (`df -m /`, 3:58 AM). The whole `npm test`: NOT RUN (the lead's order of Dec 6, 3:36 AM).
+
+READINGS THAT MOVED, AND WHY
+- THE LONGEST TIME BETWEEN TWO ATTACKS ON THE WHOLE LATTICE IS LONGER THAN J 49 PRINTED: 8.95 s (LA8.3,
+  LA8.6) and 11.15 s (LA8.9), where J 49 said 7.85 s and 10.05 s. MEASURED on c5e09c9d by a scratch of the
+  old measure over the whole lattice (not kept): the longest 7.85 s and 10.05 s, as J 49 said; with the ride
+  gone on a loop where its last loop told nothing, 8.95 s and 11.15 s. So the old rides ended with the
+  count of loops, in the middle of a wait, and the time was cut off there. Both are longer than the drum's
+  life. STATED, my reading and not traced tick by tick: the wait runs on after the drum is gone, through the
+  rests the refused places laid.
+- THE COUNTS OF PLACES WITH A BARE LOOP ARE NOT J 49's: 80, 80, 0, 11 now; 74, 74, 0, 2 then (Dec 4). The
+  ride's going on does not move this count (it only adds a loop after a bare one). STATED, not traced: the
+  rules that landed since moved it.
+- THE STRICTER CAUSE DOES NOT HOLD AND IS NOT CLAIMED: "every place refused in a bare loop was refused
+  under the drum" fails at LA8.9 (MEASURED by the scratch: a bare loop of 4 refused places, 3 of them with
+  the drum on him and 1 with none). What is held is the loop, not each place of it.
+
+STATED, NOT MEASURED
+- That the same holds on a field of the real loop (the bed): the measure plays the boss's fixture with the
+  field's own solids and the game's own rider, as every test of the still knight does.
+- That a player meets this: land 8, a knight standing still at a wall through a Smash. Nothing of it was
+  seen in a browser.
+
+NOT DONE
+- A bound of the time itself: the plan names none (above). If the lead wants one, it is a number of the
+  plan's, not mine.
+- O1827 (the Breaker's Charge stopped by a prop ends on the prop's rim): next, red first, a mover of stored
+  rides by its own history, for the next round that records rides anew; the key `pieces` dropped with it.
+- O1512's rest (whether a stored ride carries a land's rule): a read after T56's recording.
+- The no-room lattice of each later land with a lunging giant: when that land is played (the lead, 2:32 AM).
+
 ## J 80: O1300, THE QUAKE OF LAND 7 IS ONE MARK WITH THE STRIP AS ITS HOLE, RED FIRST; O1849, MY READERS THAT FILL A HOLE (Dec 7, 2026, 2:38 AM MT)
 
 THE HEAD: agent/boss-39. Over J 79 (f1e46056, RECEIVED for the round after by the lead's mail of 2:32 AM):
