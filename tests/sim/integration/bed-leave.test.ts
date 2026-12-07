@@ -15,9 +15,11 @@ import { describe, expect, it } from 'vitest';
 import type { State } from '../../../src/sim/index';
 import * as bed from './bed';
 import { data } from './bed';
-import { readLimit } from './limits';
+import { rideLimit } from './limits';
 
-readLimit();
+// The ride's limit by the rule of limits.test.ts: a file that reads the bed, which rides the loop, names it,
+// though no test of this file rides.
+rideLimit();
 
 type Body = Pick<State['enemies'][number], 'id' | 'owner' | 'form' | 'targetable'>;
 type Fight = Pick<NonNullable<State['boss']>, 'enemyId' | 'phases'>;
