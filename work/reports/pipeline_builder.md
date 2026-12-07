@@ -2,6 +2,24 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 9:55 PM MT: MEASURED: the hand's count of a Summoner's cast is the data's `rosterRaise` for the five Summoners; 00194364ba9190d84d895dfcad20df8f5dd14b52 (the lead's yes of 9:51 PM; tests/data and one row of the third list; THE DATA SET IS NOT MOVED)
+
+Finding 1 of the block below said NOT MEASURED. Now MEASURED by `tests/data/roster-raises-in-play.test.ts` (2 tests), which calls the game's own `castCount`, `summonerCard` and `swarmBody` (src/sim/enemies/summoner.ts) on the game's own data (`buildData()`), for every body of `views.rosterRaises.order`:
+
+| Summoner | the hand's count (`castCount`) | the view's (`rosterRaise(body).count`) |
+|---|---|---|
+| Coven Hexer | 2 | 2 |
+| Mirage Priest | 3 | 3 |
+| Dread Herald | 3 | 3 |
+| Ring-Weaver | 2 | 2 |
+| Gate Prelate | 3 | 3 |
+
+and the body the hand adds (`swarmBody`) is the body the view names as raised, for all five. So the stand-in may be swapped for `rosterRaise(body).count` with no change of play on this plan; the swap is the enemies' builder's (src/sim/ is not mine).
+
+RED: the test was NOT red first: it is a measure whose answer I did not know. It was green at its first run (9:51 PM). That it can fail: run once with the view's count of the first body raised by one, 9:51:58 PM MT: "Coven Hexer: ... expected 2 to be 3", 1 failed, 1 passed; the line put back, 2 passed. One mend after: the type `Ctx` is imported from src/sim/contract/index (tsc said so; vitest does not check types).
+
+MEASURED on this sha's own tree (staged whole, committed after with no change), alone, 9:52:49 to 9:54:20 PM MT: `npm run data:check` 0; `node tools/plan-values.mjs --check` 0; `npx tsc --noEmit` 0; `npm run build` 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 87 files, 411 passed, 0 failed, 0 skipped (86 and 409 before); `node --test pipeline/tests/` (9:55 PM): 287 of 287; `node pipeline/data-unread.mjs`: 24 of 24 rows stand. The whole `npm test`: NOT RUN (the lead's rule).
+
 ## Dec 6, 2026, 9:50 PM MT: THE THIRD LIST: what the data offers that no file of the game takes; cf8a61dd325d5d1c3df08b684a4b43939cbd37c4 (my own row, told to the lead at 9:37 PM; a list and no gate; pipeline/ alone; THE DATA SET IS NOT MOVED: a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722)
 
 Why: the two older lists ask whether the game NAMES a setting or a key of the words. Neither asks whether the game TAKES what the data built for it: 56 views and 298 exports, many of them made on an agent's asking. A view nobody reads is either the model's, or a number the game still gets by a way of its own (a pattern over the plan's words, a stand-in, a typed number).
