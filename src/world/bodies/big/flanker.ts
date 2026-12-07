@@ -3,8 +3,9 @@
 // hound, bottom left), the Giant Dire Wolf of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.194 to
 // l.201), the Giant Marsh Leech of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.196 to l.201), the Giant
 // Jackal Raider of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.222 to l.238), the Giant Snow Stalker of
-// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.184 to l.196) and the Giant Gloam Hound of land 7
-// (game-plan/boss-cards/LA7-gloaming-glade.md l.217 to l.229). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
+// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.184 to l.196), the Giant Gloam Hound of land 7
+// (game-plan/boss-cards/LA7-gloaming-glade.md l.217 to l.229) and the Giant Brazen Eye-Wheel of land 8
+// (game-plan/boss-cards/LA8-dawnreach-terrace.md l.223 to l.234). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
@@ -23,6 +24,7 @@ export const GIANT_LEECH_PART: PartName = 'body-la3-giant-marsh-leech';
 export const GIANT_JACKAL_PART: PartName = 'body-la4-giant-jackal-raider';
 export const GIANT_STALKER_PART: PartName = 'body-la5-giant-snow-stalker';
 export const GIANT_GLOAM_PART: PartName = 'body-la7-giant-gloam-hound';
+export const GIANT_WHEEL_PART: PartName = 'body-la8-giant-brazen-eye-wheel';
 
 /** The names the boss module gives a giant Pack Flanker's two attacks and the state between two lunges (src/sim/boss/index.ts). */
 const CUT_IN = 'cutin';
@@ -80,7 +82,9 @@ function pounceOf(base: BigAttack, impacts: number, travel: number, strikeTicks:
  * THE DOOR OF A LENT CLIP (the lead's ruling of Dec 6, 2026, 5:50 PM MT: "a part may name the keys of another clip
  * for a clip it lacks (the Hound: pounce-strike reads the three cutin-strike keys) ... no new picture").
  * A part that paints no strike of its Pounce Chain (the Giant Gloam Hound; its card, LA7-gloaming-glade.md l.228:
- * "Strike 3 per bound, the Cut-in set: drive; travel; landing crouch") shows the keys of its Cut-in's strike in
+ * "Strike 3 per bound, the Cut-in set: drive; travel; landing crouch"; and the Giant Brazen Eye-Wheel; its card,
+ * LA8-dawnreach-terrace.md l.233: "Strike 3 per roll, the Cut-in set: drive; travel; skid entry"; the lead's word
+ * of Dec 6, 2026, 6:51 PM MT: "no pounce-strike sheet, the door of the Hound serves: yes") shows the keys of its Cut-in's strike in
  * every bound, in their order, each for the same share of the bound: one run of frames for every lane. The
  * strike's clip is counted by the lent clip's keys, and no frame of the clip the part lacks is ever asked.
  */

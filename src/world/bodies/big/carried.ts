@@ -37,7 +37,7 @@ import { STRONGER_PICTURE, bigMomentOf } from './big';
 import type { BigBody } from './painter';
 import { bigPainter } from './painter';
 import type { PartName } from './plan';
-import { bigTimes, codeMotionOfBig, landOf, partKeys } from './plan';
+import { bigTimes, codeMotionOfBig, hitPulseRgb, landOf, partKeys } from './plan';
 import { layShape } from './shape';
 import type { StandardBody } from './standard';
 import { STANDARD_PART, forgetCarried, plantedStandardKey, standardKeyAt, strongerStandardKey, tellCarried } from './standard';
@@ -143,11 +143,11 @@ function layCarried(body: BigBody, standard: StandardBody, frames: FrameBook, ho
   // under the player's `flashing` reduced the bodies' tint for the tint's own time; under off nothing. The
   // planted standard's own hits are its painter's (./standard.ts). To undo: these lines.
   if ((item.flags & FLAG.flash) !== 0) {
-    const hit = hitLookOf(sink.flashing), tint = reducedHitTint();
+    const hit = hitLookOf(sink.flashing), tint = reducedHitTint(), pulse = hitPulseRgb();
     const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
     // (a frame the book answers hangs on the grip: the key's own for a sink that makes the shape, the stored shape's else)
     const hung: FrameBook = (name) => { const g = frames(name); return g ? { ...g, ay: g.ay - grip / g.hL } : g; };
-    if (shown) layShape(sink, hung, standard.part, key, hung(`${standard.part}/${key}`)!, (g) => [g.wL * scale * item.facing, g.hL * scale], x, y, turn, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? alpha * tint.alpha : alpha);
+    if (shown) layShape(sink, hung, standard.part, key, hung(`${standard.part}/${key}`)!, (g) => [g.wL * scale * item.facing, g.hL * scale], x, y, turn, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
   }
   tellCarried(sink, item.look);
 }

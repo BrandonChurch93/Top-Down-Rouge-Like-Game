@@ -1,0 +1,574 @@
+{
+ "main": "6315bbcc97e4cf4e9a13a6d21c09ab17534590d8",
+ "found": 8,
+ "patches": {
+  "trial": "trial/cure-1.patch",
+  "trial2": "trial/cure-2.patch"
+ },
+ "cases": {
+  "holy p wide": {
+   "tick": 964,
+   "pxPerL": 106.65,
+   "cells": {
+    "today": {
+     "offMean": 5.4,
+     "offMost": 19.7,
+     "foundShare": 0.28,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9
+    },
+    "0.5": {
+     "offMean": 9.2,
+     "offMost": 32.4,
+     "foundShare": 0.44,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "reduced"
+    },
+    "0.8": {
+     "offMean": 9.2,
+     "offMost": 32.4,
+     "foundShare": 0.44,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "off"
+    },
+    "1": {
+     "offMean": 9.2,
+     "offMost": 32.4,
+     "foundShare": 0.44,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "reduced"
+    },
+    "0xf2b632": {
+     "offMean": 3.9,
+     "offMost": 21.0,
+     "foundShare": 0.187,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "reduced"
+    },
+    "0xd9980f": {
+     "offMean": 2.4,
+     "offMost": 12.6,
+     "foundShare": 0.05,
+     "darker": 0.024,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.7,
+     "word": "off"
+    },
+    "on": {
+     "offMean": 17.1,
+     "offMost": 48.6,
+     "foundShare": 0.554,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0
+    }
+   },
+   "oneP": [
+    "0.5",
+    "0.8",
+    "1"
+   ]
+  },
+  "holy p phoneUpright": {
+   "tick": 964,
+   "pxPerL": 128.59,
+   "cells": {
+    "today": {
+     "offMean": 5.4,
+     "offMost": 20.5,
+     "foundShare": 0.279,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0003,
+     "lighterThanOnMost": 7.3
+    },
+    "0.5": {
+     "offMean": 9.2,
+     "offMost": 35.0,
+     "foundShare": 0.443,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0001,
+     "lighterThanOnMost": 4.1,
+     "word": "reduced"
+    },
+    "0.8": {
+     "offMean": 9.2,
+     "offMost": 35.0,
+     "foundShare": 0.443,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0001,
+     "lighterThanOnMost": 4.1,
+     "word": "off"
+    },
+    "1": {
+     "offMean": 9.2,
+     "offMost": 35.0,
+     "foundShare": 0.443,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0001,
+     "lighterThanOnMost": 4.1,
+     "word": "reduced"
+    },
+    "0xf2b632": {
+     "offMean": 4.0,
+     "offMost": 23.1,
+     "foundShare": 0.181,
+     "darker": 0.001,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "reduced"
+    },
+    "0xd9980f": {
+     "offMean": 2.6,
+     "offMost": 13.8,
+     "foundShare": 0.059,
+     "darker": 0.025,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "off"
+    },
+    "on": {
+     "offMean": 17.1,
+     "offMost": 49.0,
+     "foundShare": 0.559,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0
+    }
+   },
+   "oneP": [
+    "0.5",
+    "0.8",
+    "1"
+   ]
+  },
+  "holy d wide": {
+   "tick": 965,
+   "pxPerL": 106.67,
+   "cells": {
+    "today": {
+     "offMean": 5.6,
+     "offMost": 18.8,
+     "foundShare": 0.312,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.7
+    },
+    "0.5": {
+     "offMean": 12.4,
+     "offMost": 40.7,
+     "foundShare": 0.54,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.7,
+     "word": "reduced"
+    },
+    "0.8": {
+     "offMean": 12.4,
+     "offMost": 40.7,
+     "foundShare": 0.54,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.7,
+     "word": "off"
+    },
+    "1": {
+     "offMean": 12.4,
+     "offMost": 40.7,
+     "foundShare": 0.54,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.7,
+     "word": "reduced"
+    },
+    "0xf2b632": {
+     "offMean": 7.0,
+     "offMost": 28.7,
+     "foundShare": 0.346,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.7,
+     "word": "reduced"
+    },
+    "0xd9980f": {
+     "offMean": 3.2,
+     "offMost": 19.0,
+     "foundShare": 0.13,
+     "darker": 0.001,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.7,
+     "word": "off"
+    },
+    "on": {
+     "offMean": 19.8,
+     "offMost": 54.1,
+     "foundShare": 0.605,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0
+    }
+   },
+   "oneP": [
+    "0.5",
+    "0.8",
+    "1"
+   ]
+  },
+  "holy d phoneUpright": {
+   "tick": 964,
+   "pxPerL": 128.59,
+   "cells": {
+    "today": {
+     "offMean": 7.3,
+     "offMost": 24.4,
+     "foundShare": 0.41,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9
+    },
+    "0.5": {
+     "offMean": 12.4,
+     "offMost": 39.9,
+     "foundShare": 0.518,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "reduced"
+    },
+    "0.8": {
+     "offMean": 12.4,
+     "offMost": 39.9,
+     "foundShare": 0.518,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "off"
+    },
+    "1": {
+     "offMean": 12.4,
+     "offMost": 39.9,
+     "foundShare": 0.518,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "reduced"
+    },
+    "0xf2b632": {
+     "offMean": 7.2,
+     "offMost": 27.8,
+     "foundShare": 0.37,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "reduced"
+    },
+    "0xd9980f": {
+     "offMean": 3.4,
+     "offMost": 18.1,
+     "foundShare": 0.15,
+     "darker": 0.001,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.9,
+     "word": "off"
+    },
+    "on": {
+     "offMean": 20.9,
+     "offMost": 55.1,
+     "foundShare": 0.6,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0
+    }
+   },
+   "oneP": [
+    "0.5",
+    "0.8",
+    "1"
+   ]
+  },
+  "storm p wide": {
+   "tick": 966,
+   "pxPerL": 106.65,
+   "cells": {
+    "today": {
+     "offMean": 12.3,
+     "offMost": 66.2,
+     "foundShare": 0.424,
+     "darker": 0.108,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": -0.1
+    },
+    "0.5": {
+     "offMean": 17.5,
+     "offMost": 94.4,
+     "foundShare": 0.524,
+     "darker": 0.168,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0,
+     "word": "reduced"
+    },
+    "0.7": {
+     "offMean": 24.5,
+     "offMost": 132.3,
+     "foundShare": 0.611,
+     "darker": 0.223,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0,
+     "word": "reduced"
+    },
+    "1": {
+     "offMean": 35.1,
+     "offMost": 189.6,
+     "foundShare": 0.699,
+     "darker": 0.281,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.1,
+     "word": "off"
+    },
+    "on": {
+     "offMean": 53.3,
+     "offMost": 220.0,
+     "foundShare": 0.723,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0
+    },
+    "offer": {
+     "offMean": 21.1,
+     "offMost": 200.0,
+     "foundShare": 0.305,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.2485,
+     "lighterThanOnMost": 235.9,
+     "knightDiscLit": {
+      "today": 31.8,
+      "offer": 0.0
+     },
+     "changedPx": {
+      "today": 30662,
+      "offer": 21982
+     },
+     "knightDiscRadiusPx": 38.4
+    }
+   }
+  },
+  "storm p phoneUpright": {
+   "tick": 965,
+   "pxPerL": 128.59,
+   "cells": {
+    "today": {
+     "offMean": 12.6,
+     "offMost": 70.6,
+     "foundShare": 0.447,
+     "darker": 0.134,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": -0.1
+    },
+    "0.5": {
+     "offMean": 18.0,
+     "offMost": 100.9,
+     "foundShare": 0.539,
+     "darker": 0.188,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0,
+     "word": "reduced"
+    },
+    "0.7": {
+     "offMean": 25.3,
+     "offMost": 141.4,
+     "foundShare": 0.623,
+     "darker": 0.239,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0,
+     "word": "reduced"
+    },
+    "1": {
+     "offMean": 36.2,
+     "offMost": 202.5,
+     "foundShare": 0.7,
+     "darker": 0.289,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.1,
+     "word": "off"
+    },
+    "on": {
+     "offMean": 53.3,
+     "offMost": 221.0,
+     "foundShare": 0.721,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0
+    },
+    "offer": {
+     "offMean": 21.6,
+     "offMost": 205.2,
+     "foundShare": 0.289,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.2406,
+     "lighterThanOnMost": 248.6,
+     "knightDiscLit": {
+      "today": 25.7,
+      "offer": 0.0
+     },
+     "changedPx": {
+      "today": 42805,
+      "offer": 30436
+     },
+     "knightDiscRadiusPx": 46.3
+    }
+   }
+  },
+  "storm d wide": {
+   "tick": 964,
+   "pxPerL": 106.67,
+   "cells": {
+    "today": {
+     "offMean": 13.4,
+     "offMost": 72.0,
+     "foundShare": 0.42,
+     "darker": 0.082,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": -0.1
+    },
+    "0.5": {
+     "offMean": 19.1,
+     "offMost": 102.7,
+     "foundShare": 0.503,
+     "darker": 0.123,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0,
+     "word": "reduced"
+    },
+    "0.7": {
+     "offMean": 26.8,
+     "offMost": 143.9,
+     "foundShare": 0.58,
+     "darker": 0.168,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0,
+     "word": "reduced"
+    },
+    "1": {
+     "offMean": 38.4,
+     "offMost": 206.0,
+     "foundShare": 0.66,
+     "darker": 0.218,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0,
+     "word": "off"
+    },
+    "on": {
+     "offMean": 56.7,
+     "offMost": 224.6,
+     "foundShare": 0.72,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0
+    },
+    "offer": {
+     "offMean": 20.3,
+     "offMost": 194.1,
+     "foundShare": 0.272,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.2237,
+     "lighterThanOnMost": 250.8,
+     "knightDiscLit": {
+      "today": 27.6,
+      "offer": 0.0
+     },
+     "changedPx": {
+      "today": 27968,
+      "offer": 19608
+     },
+     "knightDiscRadiusPx": 38.4
+    }
+   }
+  },
+  "storm d phoneUpright": {
+   "tick": 966,
+   "pxPerL": 128.59,
+   "cells": {
+    "today": {
+     "offMean": 12.3,
+     "offMost": 66.7,
+     "foundShare": 0.405,
+     "darker": 0.073,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": -0.1
+    },
+    "0.5": {
+     "offMean": 17.5,
+     "offMost": 95.3,
+     "foundShare": 0.492,
+     "darker": 0.118,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0,
+     "word": "reduced"
+    },
+    "0.7": {
+     "offMean": 24.6,
+     "offMost": 133.7,
+     "foundShare": 0.574,
+     "darker": 0.167,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0,
+     "word": "reduced"
+    },
+    "1": {
+     "offMean": 35.2,
+     "offMost": 191.4,
+     "foundShare": 0.657,
+     "darker": 0.221,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.1,
+     "word": "off"
+    },
+    "on": {
+     "offMean": 54.9,
+     "offMost": 221.9,
+     "foundShare": 0.73,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.0,
+     "lighterThanOnMost": 0.0
+    },
+    "offer": {
+     "offMean": 21.7,
+     "offMost": 186.7,
+     "foundShare": 0.31,
+     "darker": 0.0,
+     "lighterThanOnShare": 0.2412,
+     "lighterThanOnMost": 252.0,
+     "knightDiscLit": {
+      "today": 30.7,
+      "offer": 0.0
+     },
+     "changedPx": {
+      "today": 44562,
+      "offer": 31999
+     },
+     "knightDiscRadiusPx": 46.3
+    }
+   }
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - The holy line's wings, a cure by paint alone under Reduced and Off, three shares beside today and ON, both floors, computer and upright phone, a trial not built - main 6315bbcc - 1914x3307.png",
+   "bytes": 2064447,
+   "leastDiffer": 9476
+  },
+  {
+   "file": "Dusk Knight - The storm line's sparks, a cure by paint alone under Reduced and Off, three shares beside today and ON, and an offer of smaller sparks under ON, both floors, computer and upright phone, a trial not built - main 6315bbcc - 2641x2562.jpg",
+   "bytes": 2666404,
+   "leastDiffer": 19608
+  }
+ ]
+}

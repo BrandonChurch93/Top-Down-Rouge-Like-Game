@@ -322,6 +322,10 @@ function gateStep(state: State, ctx: Ctx, e: Enemy, play: Play, eligible: boolea
 }
 
 export const plunderer: Hand = {
+  // O297 (Hand.walks): the flight from the rider and the way to a gate (l.488) are the body's walk between
+  // its cards; a boss's pause and sending take them (no boss's list names a Plunderer today).
+  walks: true,
+
   // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36), and
   // for the strike (l.496, "feet anchor stays until Recovery"; the manager's BUILD-31, item 7 (f): no push in a pose
   // written planted). The Recovery takes the class's push.

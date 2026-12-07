@@ -399,6 +399,12 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   wall: boolean;
   /** The turn it keeps round a solid prop in its way (role.ts, roundSolids). */
   round: Round;
+  /**
+   * The walk in before a Powder Ring (`walksIn`, `ringNow`): the ticks of walking it has left, and whether
+   * the ring's joint was asked before the walk began (the walk of `ringNow`). Left out while it walks in
+   * for none: the bag of a fight in which it never stood too far out is as it was.
+   */
+  inward?: { left: number; asked: boolean };
 };
 
 export function bombardierOwn(fight: BossFight): BombardierOwn {
@@ -452,6 +458,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     own.phase = name;
     own.from = state.clock.tick;
     own.until = state.clock.tick + ctx.ticks(seconds);
+    // A phase that begins is no walk in (`ringNow` writes its walk after the phase it begins).
+    if (own.inward !== undefined) delete own.inward;
     // The kegs off the frame come back in a rest or an opening (LR106, l.370; `kegsBack`).
     own.kegs.of = name === 'rest' || name === 'opening' ? own.kegs.out : 0;
   }
@@ -1126,6 +1134,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const own = bombardierOwn(fight);
       switch (next) {
         case 'rest':
+          // What broke into a walk in whose ring was asked for already is over: the walk goes on (`ringNow`).
+          if (own.inward?.asked === true) return ringNow(state, ctx, fight, body, own.step + 1);
           if (!instead) return restNow(state, ctx, fight, body);
           return beginStep(state, ctx, fight, body, own.step + 1);
         case 'opening':
@@ -1223,9 +1233,84 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     switch (attack) {
       case 'lob': return startLob(state, ctx, fight);
       case 'roll': return startRoll(state, ctx, fight, body);
-      case 'ring': return startRing(state, ctx, fight, body);
+      case 'ring': return ringNow(state, ctx, fight, body, step);
       case 'barrel': return startBarrel(state, ctx, fight, body);
     }
+  }
+
+  /**
+   * How far outside the place a Powder Ring may be told from it stands, in L: nought or less where it may
+   * tell. The place: no farther from the middle of a locked ring than the ring's radius less the card's
+   * length to its kegs, so that the middle of every keg of the plus lies inside the wall.
+   */
+  function tooFarOut(fight: BossFight, body: Enemy, kit: BombardierKit): number {
+    const ring = fight.ring!;
+    if (!ring.locked) return 0;
+    return dist(body.pos, ring) - Math.max(0, ring.r - kit.ring.awayL);
+  }
+
+  /** The ticks a walk in may last: those of a walk across the whole ring at its Walk (`walksIn`, the last PICK). */
+  function walkInTicks(ctx: Ctx, fight: BossFight, kit: BombardierKit): number {
+    return kit.walkLs > 0 ? ctx.ticks((2 * fight.ring!.r) / kit.walkLs) : 0;
+  }
+
+  /**
+   * The rest before a Powder Ring is over: true while it walks in and the rest goes on.
+   * PICK (ENEMIES-bosses.md l.397 "four Landing rings ... centred 2.5 L from the Bombardier straight ahead,
+   * behind, left and right of it (a plus shape, one ring on each side)" names no place the plus is laid
+   * from by a ring's wall, and l.127 has it "No attack lands from outside the ring"; the lead's ruling of
+   * Dec 6, 2026, 4:52 PM MT, the boss builder's pick): "the plus stays whole and its middle is drawn in:
+   * with the ring locked, before the tell he walks toward the rings middle until he stands no farther from
+   * it than r less the cards away ..., then tells; the loops order stands (l.395)". Both lengths are read:
+   * the ring's own radius and the card's `away_L` (`tooFarOut`).
+   * PICK (the ruling names no phase of the walk; l.135 "The boss stands or walks at Walk and does not
+   * attack" is the rest): the rest before the Powder Ring goes on past its own time for as long as the
+   * walk lasts, its place in the loop the one before the ring's, so every reader sees a boss that rests and
+   * walks, and a Freeze holds the walk as it holds a rest (LR67). Through the rest's own time it rides as
+   * in any rest (the band, the flight); on the walk it keeps no band and flees nobody: it walks at Walk
+   * toward the ring's middle, round the props. What the land's signature has to say at the ring's joint
+   * (a beat, a stand `before`) is asked after the walk, as it was asked after the rest.
+   * PICK (the ruling names no last stride): whole strides; it stops on the first tick it stands no farther
+   * out than the ruling's length, so less than a stride nearer than it had to come.
+   * PICK (the ruling names no end of a walk that does not arrive; l.144 and l.145, the plain attack in the
+   * place of an attack that cannot be made fairly): when it has walked for as many ticks as a walk across
+   * the whole ring takes at its Walk and still stands too far out, the Keg Lob takes the Powder Ring's
+   * place (`ringNow`, `plainInstead`). No keg is laid outside the wall and the loop does not stop.
+   */
+  function walksIn(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean {
+    const kit = kitFor(state, ctx);
+    const own = bombardierOwn(fight);
+    if (orderOf(own)[own.step + 1] !== 'ring') return false;
+    if (tooFarOut(fight, body, kit) <= 0) return false;
+    own.inward ??= { left: walkInTicks(ctx, fight, kit), asked: false };
+    return own.inward.left > 0;
+  }
+
+  /**
+   * The Powder Ring's turn has come, its joint asked: it tells from where it stands, or, where it stands
+   * too far out for the plus (`walksIn`), it walks in first. That is so where no rest stood before the
+   * ring (a stand took the rest's place) and where what was asked at the joint moved it out again (a stand
+   * `before` at a place by the wall): the loop's place is set back to the one before the ring's, a rest of
+   * no time of its own begins, and when the walk is over the ring is told with no second asking of its
+   * joint. A walk that has used its ticks (`walksIn`, the last PICK) ends in the plain attack.
+   */
+  function ringNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy, step: number): void {
+    const kit = kitFor(state, ctx);
+    const own = bombardierOwn(fight);
+    const walked = own.inward;
+    own.step = step;
+    if (tooFarOut(fight, body, kit) <= 0) {
+      delete own.inward;
+      return startRing(state, ctx, fight, body);
+    }
+    if (walked !== undefined && walked.left <= 0) {
+      delete own.inward;
+      return plainInstead(state, ctx, fight);
+    }
+    own.step = step - 1;
+    own.attack = '';
+    phase(state, ctx, own, 'rest', 0);
+    own.inward = { left: walked?.left ?? walkInTicks(ctx, fight, kit), asked: true };
   }
 
   /** What follows an attack: the land's rest, or after the loop's last attack the opening (l.366). */
@@ -1311,6 +1396,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       case 'rest':
         // After a Rise again the loop starts again from its first attack (LR34), its helpers called.
         if (own.step < 0) return loopStart(state, ctx, fight, body);
+        // Before a Powder Ring it walks in where it stands too far out for the plus: the rest goes on.
+        if (walksIn(state, ctx, fight, body)) return;
+        // The walk of a ring whose joint was asked before it (`ringNow`): the ring, asked for no second time.
+        if (own.inward?.asked === true) return ringNow(state, ctx, fight, body, own.step + 1);
         return beginStep(state, ctx, fight, body, own.step + 1);
       case 'opening':
         setOpen(state, ctx, fight, false, tick);
@@ -1418,7 +1507,13 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const band = seamsFor(state)?.keeps?.(state, ctx, fight, body) ?? null;
       const keepFromL = band ? band.fromL : kit.keepFromL;
       const keepToL = band ? band.toL : kit.keepToL;
-      if (kit.fleeL !== null && away < kit.fleeL) flee(rider, run);
+      if (own.inward !== undefined) {
+        // The walk in before a Powder Ring (`walksIn`): toward the ring's middle at Walk, a whole stride.
+        if (own.inward.left > 0 && tooFarOut(fight, body, kit) > 0) {
+          rideToward(footing, ring, body, { x: ring.x, y: ring.y }, Math.min(walk, dist(body.pos, ring)), own.round);
+          own.inward.left -= 1;
+        }
+      } else if (kit.fleeL !== null && away < kit.fleeL) flee(rider, run);
       else if (keepFromL !== null && away < keepFromL) flee(rider, Math.min(walk, keepFromL - away));
       else if (keepToL !== null && away > keepToL) rideToward(footing, ring, body, rider, Math.min(walk, away - keepToL), own.round);
     }

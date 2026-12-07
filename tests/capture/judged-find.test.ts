@@ -2,7 +2,7 @@
 // where the step it must find is known by how the trace was made. No rules of the game are run here, and no
 // number of the game stands here: the counts below are of this file's own traces.
 import { describe, expect, it, vi } from 'vitest';
-import { FINDERS, SEVERAL, SEVERAL_LEAST, SEVERAL_SAID, findMoment } from '../../tools/lib/judged-find.mjs';
+import { FINDERS, SEVERAL, SEVERAL_LEAST, SEVERAL_SAID, SHOW_PEAK, findMoment } from '../../tools/lib/judged-find.mjs';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -13,7 +13,7 @@ const FILE_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 type Boss = { fight: number; last: boolean; stage: string; phase?: number; phases?: number; whole?: boolean; flash?: boolean };
-type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string; mutation?: string; mutationFinal?: string; pickupsInView?: number; statusInView?: number; named?: string; namedWhole?: string; chests?: string; drops?: string; bare?: string };
+type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string; mutation?: string; mutationFinal?: string; pickupsInView?: number; statusInView?: number; named?: string; namedWhole?: string; chests?: string; drops?: string; bare?: string; show?: { moment: string; place: number | null; step: number; of: number } };
 type Part = Partial<Omit<Step, 'step'>>;
 
 /** A trace from its parts in order: `[count, part]` is that many following steps alike. */
@@ -93,6 +93,33 @@ describe('the chest', () => {
 
   it('a chest opening: the middle of the first chest\'s reveal', () => {
     expect(findMoment('chestOpening', trace)).toEqual({ step: 5, words: "the middle of the first chest's reveal (steps 3 to 7)" });
+  });
+
+  /** A step of the first chest's reveal with the app's show on it, as the trace holds it: the moment by the app's word, the show's step and its length. */
+  const shown = (moment: string, step: number, of: number, paused = false): [number, Part] => [1, { ...chest('reveal'), paused, show: { moment, place: null, step, of } }];
+  /** A made-up show of nine steps: four before its peak, three of the peak, and its end told on step 9. */
+  const OF = 9;
+  const before = [0, 1, 2, 3].map((step) => shown('rise', step, OF));
+
+  it('a chest opening where the trace holds the show of the first chest: the first picture of its peak, with the step of the show, its length and the rule in the words', () => {
+    // Two steps of the ride, then the show from its step 0: its peak begins on the ride's step 2 + 4.
+    const withShow = traceOf([2, {}], ...before, shown(SHOW_PEAK, 4, OF), shown(SHOW_PEAK, 5, OF), shown(SHOW_PEAK, 6, OF), [2, chest('reveal')], [3, chest('summary')]);
+    const found = findMoment('chestOpening', withShow);
+    expect(found.step).toBe(2 + 4);
+    expect(found.words).toBe(`the peak of the first chest's show at its first picture: step 4 of the show's ${OF}, found by the name of the app's moment "${SHOW_PEAK}" (the ride's steps 6 to 8 hold it)`);
+  });
+
+  it('a picture of the peak under Pause is passed over: the first of the peak with no pause on it, and the words say the show\'s step it stands on', () => {
+    // Pause falls on the step the peak begins on; the show's count stands under it and the picture after it holds the same step of the show.
+    const paused = traceOf([2, {}], ...before, shown(SHOW_PEAK, 4, OF, true), shown(SHOW_PEAK, 4, OF, true), shown(SHOW_PEAK, 4, OF), shown(SHOW_PEAK, 5, OF), [2, chest('summary')]);
+    const found = findMoment('chestOpening', paused);
+    expect(found.step).toBe(2 + 4 + 2);
+    expect(found.words).toContain(`step 4 of the show's ${OF}`);
+  });
+
+  it('a first chest whose show reaches no peak (its rider did not wait, or a change stood ready) gives the middle of its reveal as before, and the words say that no peak stood', () => {
+    const cut = traceOf([2, {}], ...before, [3, chest('summary')]);
+    expect(findMoment('chestOpening', cut)).toEqual({ step: 4, words: `the middle of the first chest's reveal (steps 2 to 5): its show reaches no peak in this ride (it stood ${before.length} of its ${OF} steps)` });
   });
 
   it('a chest that opens with no reveal gives its first picture', () => {
