@@ -3,8 +3,9 @@
 // from rank 3. Evolved (Hellfire Barrage): five blasts at once, one on the spot and four
 // w_fireball_child_offset_L from it in a plus turned to the facing. Quiver: before evolving one more ball
 // at the next densest spot for each extra (the plan's gap from every ball of the cast before it: quiverSpots,
-// below), after evolving one more child blast on a diagonal, at quiver_extra_hit_share. Flight speed shortens
-// the lob; Area scales the blast and the child offset.
+// below), after evolving one more child blast on a diagonal, at quiver_extra_hit_share; of the Quiver's blasts
+// of one cast a foe takes no more hits than quiver_extra_same_target_cap (asQuiver, below). Flight speed
+// shortens the lob; Area scales the blast and the child offset.
 import { cos, sin } from '../../core/math';
 import type { Json, Vec } from '../contract/index';
 import {
@@ -24,6 +25,27 @@ export interface Blast {
   taken: number[];
   /** The tick it was cast, and its own number for the scene (frame.ts, nameOf). */
   cast: number; n: number;
+  // `quiver`: true, only on a blast of the Fireball's Quiver extras (asQuiver, below; read by isQuiver): the
+  // cap of the Quiver's hits on one foe holds for it. No other blast carries the key.
+}
+
+/** True for a blast of the Quiver's extras. */
+const isQuiver = (b: Blast): boolean => b['quiver'] === true;
+
+/**
+ * The blasts as the Quiver's extras of their cast: of them all a foe takes no more hits than
+ * quiver_extra_same_target_cap (`burst`). THE LEAD'S RULING of Dec 7, 2026, 11:58 AM MT (the plan's letter,
+ * game-plan/BALANCE-build.md l.24: "On a single target, `quiver_extra_same_target_cap` = 1 Quiver hit per weapon
+ * cycle, in spawn order; unused extras can still hit other enemies"; "without tripling a boss build"; "Extra
+ * shots preserve normal weapon limits"): "THE CAP HOLDS FOR THE FIREBALL, before and after evolving. Of the
+ * Quivers extras of one cast a foe takes at most ONE hit at the share, from the first extra in spawn order
+ * that holds it; the later extras pass that foe by and still hit every other foe they hold. The first balls
+ * whole hit is untouched, and so are the evolved weapons own four outer blasts". The mark stands on the
+ * Quiver's blasts alone, so a cast without the Quiver is written as it was. The Comet Flail's blasts carry no
+ * mark (comet_flail.ts; the ruling: "Nothing built on any other weapon before my word").
+ */
+function asQuiver(blasts: Blast[]): Blast[] {
+  return blasts.map((b) => ({ ...b, quiver: true }));
 }
 
 /** The blasts of one ball landing on a spot, live after the cast and the lob. Shared with the Comet Flail. */
@@ -53,6 +75,10 @@ export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, 
     strikeProps(f, (p) => inCircle(p, b.x, b.y, radius));
     for (const e of foes(f.state)) {
       if (b.taken.includes(e.id) || !inCircle(e, b.x, b.y, radius)) continue;
+      // The Quiver's hits on one foe of one cast (quiver_extra_same_target_cap): a Quiver's blast passes by a
+      // foe the Quiver's blasts of its cast have struck that often, and strikes every other foe it holds. The
+      // blasts of a cast land together and are read in the order they were thrown ("in spawn order").
+      if (isQuiver(b) && blasts.filter((o) => isQuiver(o) && o.cast === b.cast && o.taken.includes(e.id)).length >= num('quiver_extra_same_target_cap')) continue;
       b.taken.push(e.id);
       // For a guard: a burst, an area hit from the blast's centre.
       const result = hit(f, e, damage, { local: b.share, from: b, area: true });
@@ -107,10 +133,10 @@ function tick(f: Fire): void {
       const children = row(f, 'blasts') - 1;
       const all = blastsAt(f, spot, landsAt, 1, children, offset, 0);
       const diagonals = blastsAt(f, spot, landsAt, share, children, offset, TURN / children / 2).slice(1, 1 + f.d.extraCount);
-      blasts.push(...all, ...diagonals);
+      blasts.push(...all, ...asQuiver(diagonals));
     } else {
       blasts.push(...blastsAt(f, spot, landsAt, 1, 0, offset, 0));
-      for (const next of quiverSpots(f, spot, radius)) blasts.push(...blastsAt(f, next, landsAt, share, 0, offset, 0));
+      for (const next of quiverSpots(f, spot, radius)) blasts.push(...asQuiver(blastsAt(f, next, landsAt, share, 0, offset, 0)));
     }
   }
   f.own['blasts'] = burst(f, blasts, radius, row(f, 'damage'), row(f, 'push_L'), rowFlag(f, 'burn'));

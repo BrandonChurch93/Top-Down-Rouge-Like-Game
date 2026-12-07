@@ -12,6 +12,16 @@
 //     ruling took no ball at all (the extra ball fell beside the first, on the fuller group again);
 //   the fallback: a lone foe that no spot far enough holds takes every extra ball as the search was built;
 //   a lone boss: no extra ball is lost on it.
+//
+// THE CAP OF THE QUIVER'S HITS ON ONE FOE (game-plan/BALANCE-build.md l.24: "On a single target,
+// `quiver_extra_same_target_cap` = 1 Quiver hit per weapon cycle, in spawn order; unused extras can still hit
+// other enemies"; "something at every rank without tripling a boss build"; the lead's ruling of Dec 7, 2026,
+// 11:58 AM MT: "THE CAP HOLDS FOR THE FIREBALL, before and after evolving. Of the Quivers extras of one cast a
+// foe takes at most ONE hit at the share, from the first extra in spawn order that holds it; the later extras
+// pass that foe by and still hit every other foe they hold. The first balls whole hit is untouched, and so are
+// the evolved weapons own four outer blasts"). Held on every bed above, and on two beds of its own: before
+// evolving and after, a body laid where a later extra ball alone holds it takes that ball's hit, though the
+// ball passes by the bodies an extra ball before it has struck.
 // No number of the game is typed: every length is read from the data.
 import { describe, expect, it, vi } from 'vitest';
 import { hypot } from '../../../src/core/math';
@@ -39,8 +49,10 @@ const grid = settingNumber('aim_densest_grid_L');
 const HALF = grid * Math.round(reach / 2 / grid);
 /** The arms of the bed's cross are short of the ball's radius by this part of a step of the grid. A number of the bed, none of the game. */
 const ARM_SHORT = 4;
-/** What a foe takes at the share of the extra balls that hold it: a hit of each. */
-const atShareOf = (extraBalls: number): number => extraBalls;
+/** The Quiver's hits one foe takes of one cast (BALANCE-build.md l.24). */
+const cap = settingNumber('quiver_extra_same_target_cap');
+/** What a foe takes at the share of the extra balls that hold it: no more than the cap. */
+const atShareOf = (extraBalls: number): number => Math.min(extraBalls, cap);
 
 /** The Quiver's ranks: the extras each gives and the share of an extra's hit, as the plan's two rows give them. */
 function quiverRanks(): { label: string; rank: number; extras: number; share: number }[] {
@@ -65,20 +77,31 @@ function bed(r: CheckRow, quiverRank: number): WeaponFixture {
   return fx;
 }
 
-/**
- * One cast and no second: the first tick throws (the cooldown is over at the start), and the bed runs to the
- * tick after its blasts end, which is before the cooldown is over. Told: the cast as the bars read it.
- */
-function oneCast(fx: WeaponFixture, r: CheckRow): CastRead {
+/** A cast as these beds read it: the bars' reading, and every blast's share of the hit (the first is whole, an extra's is the Quiver's). */
+interface Thrown extends CastRead { shares: number[] }
+
+/** The first tick throws (the cooldown is over at the start): the cast as the bars read it, its balls not yet landed. */
+function throwCast(fx: WeaponFixture, r: CheckRow): Thrown {
   const seen = seenBy(fx.state);
   const at = { ...fx.state.rider.pos };
   const tick = fx.state.clock.tick;
   run(fx, 1);
-  const balls = ((fx.slot.own['blasts'] ?? []) as unknown as Blast[]).map((b) => ({ x: b.x, y: b.y }));
+  const blasts = (fx.slot.own['blasts'] ?? []) as unknown as Blast[];
+  return { tick, radius: radiusOf(r), at, seen, balls: blasts.map((b) => ({ x: b.x, y: b.y })), shares: blasts.map((b) => b.share) };
+}
+
+/** The thrown cast lands and no second is thrown: to the tick after its blasts end, which is before the cooldown is over. */
+function landCast(fx: WeaponFixture, r: CheckRow): void {
   const whole = fx.ctx.ticks(settingNumber('w_fireball_windup_s')) + fx.ctx.ticks(settingNumber('w_fireball_lob_s')) + fx.ctx.ticks(settingNumber('w_fireball_hit_s')) + 1;
   expect(whole).toBeLessThan(fx.ctx.ticks(rowSetting('w_fireball_cooldown_s', r)));
   run(fx, whole - 1);
-  return { tick, radius: radiusOf(r), at, seen, balls };
+}
+
+/** One cast and no second, thrown and landed. */
+function oneCast(fx: WeaponFixture, r: CheckRow): Thrown {
+  const cast = throwCast(fx, r);
+  landCast(fx, r);
+  return cast;
 }
 
 /** What a foe took: the blasts whole, the blasts at the share, and whatever else. */
@@ -93,7 +116,20 @@ function took(fx: WeaponFixture, id: number, r: CheckRow, share: number): { whol
 /** The balls whose circle holds a body's centre. */
 const holding = (cast: CastRead, e: Enemy): number[] => cast.balls.map((b, i) => (far(b, e.pos) <= cast.radius ? i : -1)).filter((i) => i >= 0);
 
+/** The whole blasts and the Quiver's blasts whose circle holds a body's centre. */
+function heldBy(cast: Thrown, e: Enemy): { whole: number[]; extra: number[] } {
+  const all = holding(cast, e);
+  return { whole: all.filter((i) => cast.shares[i] === 1), extra: all.filter((i) => cast.shares[i]! < 1) };
+}
+
+/** A body takes a whole hit of every whole blast that holds it and, of the Quiver's blasts that hold it, the cap. */
+function expectTaken(fx: WeaponFixture, cast: Thrown, e: Enemy, r: CheckRow, share: number, told: string): void {
+  const by = heldBy(cast, e);
+  expect(took(fx, e.id, r, share), `${told}; body ${e.id} held by the whole blasts ${by.whole.join(' ')} and the Quiver's ${by.extra.join(' ')}`).toEqual({ whole: by.whole.length, atShare: atShareOf(by.extra.length), other: 0 });
+}
+
 const before = checkRows(ID).filter((r) => r.form === 'base');
+const after = checkRows(ID).filter((r) => r.form !== 'base');
 
 describe('the Fireball\'s Quiver ball goes to the next densest spot, the plan\'s gap from every ball of the cast before it', () => {
   it('the beds hold rows before evolving, the Quiver gives every rank an extra, and the gap is wider than a ball and narrower than two', () => {
@@ -143,19 +179,12 @@ describe('the Fireball\'s Quiver ball goes to the next densest spot, the plan\'s
         // Every ball by the ruling, and what the bodies took of it.
         expect(judge([cast]).faults, told).toEqual([]);
         for (const e of cross) expect(took(fx, e.id, r, q.share).whole, told).toBe(1);
-        for (const e of [...cross, ...pair]) {
-          const mine = took(fx, e.id, r, q.share);
-          expect(mine.other, told).toBe(0);
-          expect(mine.atShare, told).toBe(atShareOf(holding(cast, e).filter((i) => i > 0).length));
-        }
-        for (const e of pair) {
-          expect(took(fx, e.id, r, q.share).whole, told).toBe(0);
-          expect(took(fx, e.id, r, q.share).atShare, told).toBeGreaterThan(0);
-        }
+        for (const e of [...cross, ...pair]) expectTaken(fx, cast, e, r, q.share, told);
+        for (const e of pair) expect(took(fx, e.id, r, q.share), told).toEqual({ whole: 0, atShare: cap, other: 0 });
       }
     });
 
-    it(`${r.label}, the fallback: a lone foe that no spot the gap from the first ball holds takes every extra ball as the search was built, each on a spot of its own`, () => {
+    it(`${r.label}, the fallback: a lone foe that no spot the gap from the first ball holds has every extra ball land on it as the search was built, each on a spot of its own, and takes of them the Quiver's cap`, () => {
       const radius = radiusOf(r);
       for (const q of quiverRanks()) {
         const fx = bed(r, q.rank);
@@ -179,7 +208,7 @@ describe('the Fireball\'s Quiver ball goes to the next densest spot, the plan\'s
       }
     });
 
-    it(`${r.label}, a lone boss: every ball of the cast holds it, the extra balls by the ruling, and it takes the whole ball and a hit at the share of every extra ball`, () => {
+    it(`${r.label}, a lone boss: every ball of the cast holds it, the extra balls by the ruling, and it takes the whole ball and of the extra balls the Quiver's cap`, () => {
       for (const form of ['boss', 'giant'] as const) {
         for (const q of quiverRanks()) {
           const fx = bed(r, q.rank);
@@ -193,6 +222,74 @@ describe('the Fireball\'s Quiver ball goes to the next densest spot, the plan\'s
           expect(took(fx, big.id, r, q.share), told).toEqual({ whole: 1, atShare: atShareOf(q.extras), other: 0 });
         }
       }
+    });
+  }
+
+  for (const r of before) {
+    it(`${r.label}, the cap before evolving: an extra ball passes by the bodies an extra ball before it struck and still strikes a body it alone holds`, () => {
+      const radius = radiusOf(r);
+      let read = 0;
+      for (const q of quiverRanks()) {
+        if (q.extras <= cap) continue;
+        read += 1;
+        const fx = bed(r, q.rank);
+        // Two bodies on one place: the first ball takes them, and every extra ball lands on them again from a
+        // spot the gap away or, where none is left, from the next spot of the grid.
+        const pair = [still(fx, HALF, 0), still(fx, HALF, 0)];
+        const cast = throwCast(fx, r);
+        const told = `${q.label}: the balls ${JSON.stringify(cast.balls)}`;
+        expect(cast.balls.length, told).toBe(1 + q.extras);
+        for (const e of pair) expect(heldBy(cast, e), told).toEqual({ whole: [0], extra: cast.balls.map((_, i) => i).slice(1) });
+        // THE BODY A LATER BALL ALONE HOLDS, laid while the balls fly: past the last extra ball, on the line from
+        // the pair through that ball's spot, short of its edge.
+        const last = cast.balls.at(-1)!;
+        const away = far(last, pair[0]!.pos);
+        expect(away, told).toBeGreaterThan(0);
+        const reachOut = radius - grid / ARM_SHORT;
+        const lone = still(fx, last.x - cast.at.x + ((last.x - pair[0]!.pos.x) / away) * reachOut, last.y - cast.at.y + ((last.y - pair[0]!.pos.y) / away) * reachOut);
+        expect(heldBy(cast, lone), told).toEqual({ whole: [], extra: [cast.balls.length - 1] });
+        landCast(fx, r);
+        // The pair: the whole ball and the cap, though every extra ball holds it. The lone body: its one ball's hit.
+        for (const e of pair) expect(took(fx, e.id, r, q.share), told).toEqual({ whole: 1, atShare: cap, other: 0 });
+        expect(took(fx, lone.id, r, q.share), told).toEqual({ whole: 0, atShare: 1, other: 0 });
+      }
+      expect(read, 'ranks of the Quiver with more extras than the cap').toBeGreaterThan(0);
+    });
+  }
+
+  for (const r of after) {
+    it(`${r.label}, the cap after evolving: the body at the middle takes every blast of the row whole and of the Quiver's child blasts the cap; a body one later child alone holds takes that child's hit`, () => {
+      const blasts = rowSetting('w_fireball_blasts', r);
+      const radius = radiusOf(r);
+      let read = 0;
+      for (const q of quiverRanks()) {
+        const fx = bed(r, q.rank);
+        // The cross: a body at the middle and four arms so far from it that no other spot of the grid holds all five.
+        const arm = radius - grid / ARM_SHORT;
+        expect(arm + grid).toBeGreaterThan(radius);
+        const middle = still(fx, HALF, 0);
+        const arms = ([[arm, 0], [-arm, 0], [0, arm], [0, -arm]] as const).map(([dx, dy]) => still(fx, HALF + dx, dy));
+        const cast = throwCast(fx, r);
+        const told = `${q.label}: the blasts ${JSON.stringify(cast.balls)}`;
+        // The row's blasts whole, then one child of the Quiver for each extra, at the share.
+        expect(cast.shares, told).toEqual([...Array.from({ length: blasts }, () => 1), ...Array.from({ length: q.extras }, () => q.share)]);
+        expect(cast.balls[0], told).toEqual({ x: middle.pos.x, y: middle.pos.y });
+        expect(heldBy(cast, middle), told).toEqual({ whole: cast.balls.map((_, i) => i).slice(0, blasts), extra: cast.balls.map((_, i) => i).slice(blasts) });
+        // THE BODY THE LAST CHILD OF THE QUIVER ALONE HOLDS, laid while the balls fly: past that child, on the
+        // line from the middle through it, short of its edge.
+        const last = cast.balls.at(-1)!;
+        const away = far(last, middle.pos);
+        expect(away, told).toBeGreaterThan(0);
+        const reachOut = radius - grid / ARM_SHORT;
+        const lone = still(fx, last.x - cast.at.x + ((last.x - middle.pos.x) / away) * reachOut, last.y - cast.at.y + ((last.y - middle.pos.y) / away) * reachOut);
+        expect(heldBy(cast, lone), told).toEqual({ whole: [], extra: [cast.balls.length - 1] });
+        if (q.extras > cap) read += 1;
+        landCast(fx, r);
+        expect(took(fx, middle.id, r, q.share), told).toEqual({ whole: blasts, atShare: Math.min(q.extras, cap), other: 0 });
+        for (const e of arms) expectTaken(fx, cast, e, r, q.share, told);
+        expect(took(fx, lone.id, r, q.share), told).toEqual({ whole: 0, atShare: 1, other: 0 });
+      }
+      expect(read, 'ranks of the Quiver with more extras than the cap').toBeGreaterThan(0);
     });
   }
 });
