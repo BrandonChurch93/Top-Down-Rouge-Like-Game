@@ -95,7 +95,7 @@
 //  - a signal that fits a line of the wrong cue: that side is the owed lists'.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { attackCards, kitCards, levels, views } from '../../src/data/index';
 import { ATTACK_BEATS, ENEMY_BEATS, LAID_STATUSES, buildModules, createSim, levelId, ticksOf } from '../../src/sim/index';
 import type { EndRoute, LevelId, RunStart } from '../../src/sim/index';
@@ -157,12 +157,18 @@ interface LandRide {
   undone: Undone[];
 }
 
+/** How many rides this file has ridden, and how many of them before its first test began (the map's row O1556). */
+let rode = 0;
+let rodeAtRead = -1;
+beforeAll(() => { rodeAtRead = rode; });
+
 /**
  * One ride of a level from the bed's first start, on a seed of the bed (its first, if none is named): for the
  * level's own length or till the run ends. A kept ride says so in its start, as the contract asks of a run
  * that uses the switch.
  */
 function landRide(level: LevelId, way: Way, kept = false, seed: number = BED_SEEDS[0]): LandRide {
+  rode += 1;
   const begun: RunStart = kept ? { ...start, level, keptAlive: true } : { ...start, level };
   const sim = createSim(begun, seed, 'computer', buildModules());
   const rider = way === 'away' ? new EveryTickRider(seed) : new AtRider(seed);
@@ -355,6 +361,14 @@ const unnamedCards: string[] = allCards.filter((heading) => !beatNames.has(nameO
 
 interface Lists { words: string[]; cards: string[] }
 const readLists = (): Lists => (existsSync(DEAF_FILE) ? (JSON.parse(readFileSync(DEAF_FILE, 'utf8')) as Lists) : { words: [], cards: [] });
+
+describe('the rides, each a test of its own (the map\'s row O1556)', () => {
+  // HIS RULING (the lead's mail of Dec 6, 2026, 6:54 PM MT): "each ride of the deaf list a test of its own under
+  // SOUND_TEST_LIMIT_MS, nothing ridden at the read".
+  it('nothing is ridden where the file is read: no ride stands outside a test and its named limit', () => {
+    expect(rodeAtRead, `${rodeAtRead} rides were ridden before the first test of the file began, under no test's limit of time`).toBe(0);
+  });
+});
 
 describe('the first level of every land, and under the switch the levels the plan\'s review samples, ridden and heard', () => {
   it('rides the first level of each land of the data both ways, the sampled levels too under the switch, and the sound hears some of each ride and not all', () => {
