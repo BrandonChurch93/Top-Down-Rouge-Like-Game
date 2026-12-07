@@ -133,24 +133,28 @@ function layersOf(whole: number, most: number): number {
 export function greatswordReach(left: (item: WorldItem, sink: WorldSink) => number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(item.arc > 0)) return;
-    const whole = REACH.alpha * left(item, sink);
-    if (!(whole > 0)) return;
-    const n = layersOf(whole, REACH.layers);
-    const a = each(whole, n);
-    const round = item.arc >= Math.PI;
-    const soft = round ? 0 : Math.min(REACH.softRad, item.arc / 2);
-    const half = round ? Math.PI : item.arc - soft;
-    const dealt = DEALT[n]!;
-    const near = DEALT_NEAR[n]!;
-    const ax = Math.cos(item.angle), ay = Math.sin(item.angle);
-    for (let i = 0; i < n; i++) {
-      const turn = n > 1 ? soft * ((2 * i) / (n - 1) - 1) : 0;
-      // the point set forward by `d` along the middle line; the radius shorter by the same, so the layer's rim on the middle line lies where it lay
-      const d = n > 1 && !round ? (item.size * REACH.softNear * near[i]!) / (2 * Math.ceil(n / 2) - 1) : 0;
-      const r = (n > 1 ? item.size * (1 - (REACH.softR * dealt[i]!) / (n - 1)) : item.size) - d;
-      sink.add('sector', item.x + ax * d, item.y + ay * d, r, r, item.angle + turn, REACH.colour, a, half, 0);
-    }
+    layWedge(item, item.arc, sink, REACH.alpha * left(item, sink));
   };
+}
+
+/** The wedge of `item` (its point, its radius, its way) of the half angle `arc`, filled to the strength `whole`: the layers of greatswordReach. */
+function layWedge(item: WorldItem, arc: number, sink: WorldSink, whole: number): void {
+  if (!(whole > 0)) return;
+  const n = layersOf(whole, REACH.layers);
+  const a = each(whole, n);
+  const round = arc >= Math.PI;
+  const soft = round ? 0 : Math.min(REACH.softRad, arc / 2);
+  const half = round ? Math.PI : arc - soft;
+  const dealt = DEALT[n]!;
+  const near = DEALT_NEAR[n]!;
+  const ax = Math.cos(item.angle), ay = Math.sin(item.angle);
+  for (let i = 0; i < n; i++) {
+    const turn = n > 1 ? soft * ((2 * i) / (n - 1) - 1) : 0;
+    // the point set forward by `d` along the middle line; the radius shorter by the same, so the layer's rim on the middle line lies where it lay
+    const d = n > 1 && !round ? (item.size * REACH.softNear * near[i]!) / (2 * Math.ceil(n / 2) - 1) : 0;
+    const r = (n > 1 ? item.size * (1 - (REACH.softR * dealt[i]!) / (n - 1)) : item.size) - d;
+    sink.add('sector', item.x + ax * d, item.y + ay * d, r, r, item.angle + turn, REACH.colour, a, half, 0);
+  }
 }
 
 /**
@@ -181,21 +185,44 @@ export function lanceBand(ready: () => boolean): WorldPainter {
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const lane = Math.hypot(dx, dy);
     if (!(lane > 0) || !(item.size > 0) || !ready()) return;
-    const whole = REACH.alpha * REACH.band * keptLeft(item, sink);
-    if (!(whole > 0)) return;
-    const out = lanceOutL(item);
-    if (!(out > 0)) return;
-    const n = layersOf(whole, REACH.bandLayers);
-    const a = each(whole, n);
-    const ux = dx / lane, uy = dy / lane;
-    const rot = Math.atan2(dy, dx);
-    for (let i = 0; i < n; i++) {
-      const less = n > 1 ? (REACH.bandSoft * i) / (n - 1) : 0;
-      // no paint outside the rules' lane: the lane ends round, so a layer's far corners stand on the round end or before it
-      const wide = 1 - less;
-      const long = Math.min(out - item.size * less, lane + item.size * Math.sqrt(Math.max(0, 1 - wide * wide)));
-      if (!(long > 0)) continue;
-      sink.add('box', item.x + (ux * long) / 2, item.y + (uy * long) / 2, long, item.size * 2 * (1 - less), rot, REACH.colour, a);
-    }
+    layBand(item, sink, REACH.alpha * REACH.band * keptLeft(item, sink), lanceOutL(item));
+  };
+}
+
+/** The lane of `item` (its two ends, its half width) as a pale band of the strength `whole`, from its near end as far as `out` along it: the layers of lanceBand. */
+function layBand(item: WorldItem, sink: WorldSink, whole: number, out: number): void {
+  const dx = item.x2 - item.x, dy = item.y2 - item.y;
+  const lane = Math.hypot(dx, dy);
+  if (!(lane > 0) || !(item.size > 0) || !(whole > 0) || !(out > 0)) return;
+  const n = layersOf(whole, REACH.bandLayers);
+  const a = each(whole, n);
+  const ux = dx / lane, uy = dy / lane;
+  const rot = Math.atan2(dy, dx);
+  for (let i = 0; i < n; i++) {
+    const less = n > 1 ? (REACH.bandSoft * i) / (n - 1) : 0;
+    // no paint outside the rules' lane: the lane ends round, so a layer's far corners stand on the round end or before it
+    const wide = 1 - less;
+    const long = Math.min(out - item.size * less, lane + item.size * Math.sqrt(Math.max(0, 1 - wide * wide)));
+    if (!(long > 0)) continue;
+    sink.add('box', item.x + (ux * long) / 2, item.y + (uy * long) / 2, long, item.size * 2 * (1 - less), rot, REACH.colour, a);
+  }
+}
+
+/**
+ * THE TELL BEFORE THE HIT (the lead's row of Dec 6, 2026, 5:41 PM MT: "Their look is yours, the reach fill as
+ * ruled for the Greatsword (fill 0.5, no line) as the start"): the shape the rules list for a tell, filled
+ * with the reach's own picks, whole for as long as the tell is listed. A wedge (`sector`) as the Greatsword's
+ * fill; a round (`circle`) as that fill all the way round, its rim alone softened; a lane (`capsule`) as the
+ * Lance's band along the whole lane, to its round end. Any other shape: nothing (my PICK until the weapons
+ * builder says what he lists). It reads no setting of the player and no tick: it says where the blow will
+ * land. NAMED ON NO LINE OF THE REGISTER: it is switched on only after the weapons builder's sha is named and
+ * the lead has looked at the sheet.
+ */
+export function tellFill(): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0)) return;
+    if (item.shape === 'sector') { if (item.arc > 0) layWedge(item, item.arc, sink, REACH.alpha); }
+    else if (item.shape === 'circle') layWedge(item, Math.PI, sink, REACH.alpha);
+    else if (item.shape === 'capsule') layBand(item, sink, REACH.alpha * REACH.band, Math.hypot(item.x2 - item.x, item.y2 - item.y) + item.size);
   };
 }

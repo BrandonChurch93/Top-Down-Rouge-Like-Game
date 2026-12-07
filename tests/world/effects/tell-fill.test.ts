@@ -130,16 +130,17 @@ describe('the bounds of a tell', () => {
     expect(run(tellFill(), item({ ...ROUND, shape: undefined })).shapes).toEqual([]);
   });
   it('is switched on nowhere in the game: installEffects names it on no line (it waits on the weapons builder\'s sha and the lead\'s look at the sheet)', () => {
-    const named: WorldPainter[] = [];
-    const n = installEffects({ paint: (_pack: string, _kind: string, _look: string, _form: string, painter: WorldPainter) => { named.push(painter); }, frameInfo: () => null, ANY: '*' } as never);
-    expect(named.length).toBe(n);
+    // every line of the kind `shape` (where the rules' shapes of the weapons are painted), asked for a tell of its own look in each of the three shapes
+    const named: { look: string; painter: WorldPainter }[] = [];
+    const n = installEffects({ paint: (_pack: string, kind: string, look: string, _form: string, painter: WorldPainter) => { if (kind === 'shape') named.push({ look, painter }); }, frameInfo: () => null, ANY: '*' } as never);
     expect(n).toBeGreaterThan(0);
+    expect(named.length).toBeGreaterThan(0);
     let fills = 0;
-    for (const p of named) {
+    for (const line of named) {
       for (const shape of [WEDGE, ROUND, LANE]) {
         let laid: Laid = { shapes: [], pictures: [] };
-        try { laid = run(p, item(shape)); } catch { continue; }
-        if (laid.shapes.length > 0 && laid.shapes.every((s) => s.colour === REACH.colour)) fills++;
+        try { laid = run(line.painter, item({ ...shape, look: line.look })); } catch { continue; }
+        if (laid.shapes.some((s) => s.colour === REACH.colour)) fills++;
       }
     }
     expect(fills).toBe(0);
