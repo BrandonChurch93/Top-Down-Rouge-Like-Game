@@ -4,6 +4,7 @@ sheet of the tougher form in the real level: "one sheet of a cure, the darks of 
 strengths beside today, on the palest and the darkest floor of land 1").
 
   python3 assets-src/body-common/darks-trial.py --part <a body's folder> --share <0 to 1> --out out/work/bodies/<name>
+                                                [--toward <another body's folder>]
 
 THE LIFT, a PICK of this script (no line of the plan names a lift; the plan's two gates of the tougher tier,
 game-plan/ENEMIES-rosters.md, `Tougher tier from level 6`, are measured on what it makes, by darks-proof.py): on each
@@ -11,6 +12,9 @@ key's own paint the lightness (CIE L*, D65) of every pixel DARKER THAN THE KEY'S
 paint, each pixel weighed by its coverage) is moved toward that middle by `share` of the way; its hue and its
 chroma (a*, b*) stay, and a pixel as light as the middle or lighter is not touched. So the darkest folds rise the
 most, the middle tones and the lights stay where they are, and the order of the tones never turns round.
+WITH --toward <part> THE MIDDLE IS ANOTHER BODY'S: the median L* of that part's key of the same name (a tougher form
+lifted toward its plain form's middle tone: the first trial, toward the key's own middle, changed too little to be
+seen, MEASURED by darks-proof.py and kept in proof/darks-own-middle.json).
 THE DARK EDGE IS NOT LIFTED (the dark outline is the choice of Brandon and stays): the key is lifted without its
 edge and its edge is laid over it anew, as bake.py lays it.
 
@@ -63,14 +67,22 @@ def middle(l, weight):
     return float(l[order][np.searchsorted(cum, cum[-1] / 2)])
 
 
-def lifted(key, share):
-    """(the key with its darks lifted, its middle L*, the mean L* of its paint before and after)."""
+def middle_of(key):
+    """The middle lightness of a key's paint."""
+    px = np.asarray(key.convert('RGBA'), float) / 255
+    on = px[..., 3] > 0
+    return middle(to_lab(px[..., :3])[..., 0][on], px[..., 3][on])
+
+
+def lifted(key, share, mid=None):
+    """(the key with its darks lifted, the middle L* they are lifted toward, the mean L* of its paint before and after)."""
     px = np.asarray(key.convert('RGBA'), float) / 255
     alpha = px[..., 3]
     on = alpha > 0
     lab = to_lab(px[..., :3])
     l = lab[..., 0]
-    mid = middle(l[on], alpha[on])
+    if mid is None:
+        mid = middle(l[on], alpha[on])
     new = lab.copy()
     new[..., 0] = np.where(on & (l < mid), l + share * (mid - l), l)
     out = px.copy()
@@ -82,7 +94,7 @@ def lifted(key, share):
 
 def main():
     arg = lambda name: sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
-    name, share, to = arg('--part'), arg('--share'), arg('--out')
+    name, share, to, toward = arg('--part'), arg('--share'), arg('--out'), arg('--toward')
     if not (name and share and to):
         sys.exit('darks-trial: --part <a body\'s folder> --share <0 to 1> --out out/... are needed')
     share = float(share)
@@ -129,10 +141,13 @@ def main():
             elif r not in made:
                 os.symlink(os.path.join(folder, r), os.path.join(out, name, r))
     link('')
-    facts = {'made_by': 'assets-src/body-common/darks-trial.py', 'part': name, 'share': share, 'keys': {}}
+    facts = {'made_by': 'assets-src/body-common/darks-trial.py', 'part': name, 'share': share, 'toward': toward or 'the key\'s own middle', 'keys': {}}
     for file, (key, edge) in sorted(made.items()):
         k, e = Image.open(os.path.join(folder, key)).convert('RGBA'), Image.open(os.path.join(folder, edge)).convert('RGBA')
-        up, mid, before, after = lifted(k, share)
+        other = os.path.join(SRC, toward, key) if toward else None
+        if other and not os.path.isfile(other):
+            sys.exit(f'{toward}: holds no key {key}: the lift has no middle to go toward')
+        up, mid, before, after = lifted(k, share, middle_of(Image.open(other)) if other else None)
         if not after > before:
             sys.exit(f'{name}: {key}: the mean lightness went from {before:.2f} to {after:.2f}: nothing was lifted')
         bake.over(e, up).save(os.path.join(out, name, file))

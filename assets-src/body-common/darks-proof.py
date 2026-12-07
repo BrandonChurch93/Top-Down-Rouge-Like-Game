@@ -13,7 +13,7 @@ Ogre-Knight's look-proof.py, places; out/work/bodies/FLOOR-PAINTED.json: node sr
 (src/world/bodies/dev/darks-still.mjs: the tougher form is a further picture of its regular and is laid as the level
 lays it), on flat black and flat white with no shadow (for the measure) and with its shadow on both places.
 `regular` is the plain form's part, `today` the tougher form's as it lies; `third` and `twothirds` are the tougher
-form's with its darks lifted by darks-trial.py (a trial's sources under out/, packed by the sheets' own packer; nothing
+form's with its darks lifted toward the plain form's middle tone by darks-trial.py (a trial's sources under out/, packed by the sheets' own packer; nothing
 under assets-src/, public/ or src/ is written by a stage).
 
 THE PLAN'S TWO GATES OF THE TOUGHER TIER (game-plan/ENEMIES-rosters.md, `Tougher tier from level 6`) are measured anew
@@ -48,7 +48,10 @@ OUT = 'out/work/bodies'
 KEPT = 'darks'
 SHOWN = ('phoneUpright', 'wide')
 NAMES = {'phoneUpright': 'upright phone', 'wide': 'computer'}
-# The two strengths: a PICK of the trial (the row names two strengths and no measure): a third and two thirds of the way.
+# The two strengths: a PICK of the trial (the row names two strengths and no measure): a third and two thirds of the way
+# from each dark pixel to THE PLAIN FORM'S MIDDLE TONE (the median L* of the plain form's key of the same name). The first
+# trial lifted toward the tougher key's own middle (darker by far): too little to be seen; its record is FIRST.
+FIRST = 'darks-own-middle.json'
 SHARES = {'third': 1 / 3, 'twothirds': 2 / 3}
 STAGES = (('regular', 'the plain form'), ('today', 'the tougher form today'), ('third', 'its darks lifted a third of the way'), ('twothirds', 'its darks lifted two thirds of the way'))
 ZOOM = look.ZOOM
@@ -99,7 +102,7 @@ def stage(which):
     lifted, src = None, []
     if which in SHARES:
         to = f'{OUT}/{KEPT}-src-{which}'
-        run = subprocess.run([sys.executable, os.path.join(HERE, 'darks-trial.py'), '--part', TOUGHER, '--share', repr(SHARES[which]), '--out', to], cwd=ROOT, capture_output=True, text=True)
+        run = subprocess.run([sys.executable, os.path.join(HERE, 'darks-trial.py'), '--part', TOUGHER, '--share', repr(SHARES[which]), '--toward', REGULAR, '--out', to], cwd=ROOT, capture_output=True, text=True)
         sys.stdout.write(run.stdout)
         if run.returncode != 0:
             sys.exit(f'STOPPED: darks-trial.py failed:\n{run.stderr[-1500:]}')
@@ -237,13 +240,19 @@ def sheet():
     def gate_line(which):
         s = g['stages'][which]
         return f"pair {s['pairGreyPct'][0]:.1f} to {s['pairGreyPct'][1]:.1f}, floor {s['floorSepPct'][0]:.1f} to {s['floorSepPct'][1]:.1f}" + (f", UNDER A GATE: {', '.join(s['under'])}" if s['under'] else ', no key under a gate')
+    first = json.load(open(os.path.join(PROOF, FIRST)))
+    fg, fb = first['gates']['stages'], first['windows']['phoneUpright']['body']
+    first_line = ("THE FIRST TRIAL (kept in proof/" + FIRST + "): the darks lifted toward the tougher key's OWN middle tone: too little to be seen (the body's mean L* on the upright phone "
+                  + ', '.join(f"{fb[w]['meanL']:.1f}" for w in ('today', *SHARES)) + " for today, a third, two thirds), and already "
+                  + ', '.join(f"{len(fg[w]['under'])} keys under a gate at {dict(STAGES)[w].split('lifted ')[1]}" for w in SHARES) + '.')
     seen = lambda w: '; '.join(f"{name} {facts['windows'][w]['body'][which]['meanL']:.1f} (its darkest tenth under {facts['windows'][w]['body'][which]['tenthL']:.1f})" for which, name in STAGES)
     words = [
         f"THE BODY ALONE, living, at tick 0, as the game's own line lays it (the bodies' page; the tougher form as the level lays it from the tougher tier on), at the game's size: the upright phone {facts['windows']['phoneUpright']['pxPerL']:.2f} and the computer {facts['windows']['wide']['pxPerL']:.2f} px a L at the view {facts['windows']['wide']['zoom']} of a level of land 1; seed {facts['seed']}. Left to right: the plain form (the first part's picture), the tougher form as it lies today, and the tougher form with its darks lifted a third and two thirds of the way.",
         "HOW THE TOUGHER PART IS MADE (the knight painter's folder, its RECIPE.md and make.py; read, not changed): BY TAKES, not by a recolour: the plain form's own sheets were painted again figure for figure in the approved tougher figure's colours (EN7-4) by gpt_image_2_6_flare (18 takes made, 7 kept), then cut, coloured, edged and baked by the plain form's own scripts. Its darks are as dark as the approved figure's (STATED by that RECIPE).",
-        "THE LIFT is a recolour BY SCRIPT of the keys as they lie, a trial under out/ and nothing built (darks-trial.py): on each key every pixel darker than the key's own middle lightness (the median L* of its paint) is moved toward that middle by the share; hue, chroma, the middle tones, the lights and THE DARK EDGE are not touched. " + ' '.join(f"{dict(STAGES)[w].capitalize()}: the keys' mean L* {lift[w]['meanLBefore']} to {lift[w]['meanLAfter']}." for w in SHARES),
+        "THE LIFT is a recolour BY SCRIPT of the keys as they lie, a trial under out/ and nothing built (darks-trial.py): on each key every pixel darker than THE PLAIN FORM'S MIDDLE TONE (the median L* of the plain form's key of the same name) is moved toward it by the share; hue, chroma, the lights and THE DARK EDGE are not touched. " + ' '.join(f"{dict(STAGES)[w].capitalize()}: the keys' mean L* {lift[w]['meanLBefore']} to {lift[w]['meanLAfter']}." for w in SHARES),
         f"MEASURED on the stills on flat black, the mean L* of the body's own opaque pixels as drawn (its dark edge among them). Upright phone: {seen('phoneUpright')}. Computer: {seen('wide')}.",
         f"THE PLAN'S TWO GATES OF THE TOUGHER TIER on all {len(g['stages']['today']['keys'])} keys against the plain form's (the plan's own tool; the lines: pair at least {g['lines']['pairGreyPct']}, floor at least {g['lines']['floorSepPct']}): today {gate_line('today')}; a third {gate_line('third')}; two thirds {gate_line('twothirds')}." + ('' if g['todayAgreesWithThePartsRecord'] else " TODAY'S FIGURES DO NOT AGREE WITH THE PART'S OWN RECORD (gates.json)."),
+        first_line,
         EYE or 'WHAT A FRESH EYE SEES: not yet looked at.',
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it: the palest and the darkest place of each window's still of it.",
         STATUS,
