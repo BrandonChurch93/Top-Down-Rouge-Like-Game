@@ -1435,3 +1435,11 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Additive, and no hash moves by it: no key of the state is added and no rule reads it. What moves is a picture, from the commits of the scene (the boxes) and of the marks' painter (the cut).
 - Who: the scene's builder answers it in his view (`src/scenes/level/view.ts`) and holds it by `tests/scenes/level/cover-box.test.ts`; the marks' painter walks it for an item with `edges`. No line of theirs is moved here.
 - Held by `tests/sim/contract/world-cover-box.test.ts` (8 tests). Red first: 3 of 8 and tsc 7 lines (16b941c8).
+
+### `WorldItem.keptUntil` said of a warning too: a land rule's patch in its harmless fade (Dec 7, 2026, 3:26 AM MT; the lead's word of 3:22 AM MT; the mapper's row O1898, the scene builder's)
+
+- WORDS ALONE (`src/contracts/world.ts`, the sentence over `keptUntil`): no type moves, the word was a number on every kind already. The sentence gave it to a kept shape alone; the scene lays it on an item of the kind warning too (`src/scenes/level/patch-fades.ts`), so a painter that read the seam alone would not look for it there.
+- WHICH TICK: on a kept shape `keptUntil` is the LAST tick the scene lists it; on a patch in its fade it is the FIRST tick the scene lists it no more, as `endAt` on a mark is the first tick the rules list it no more. The share spent reads the same on both, `sink.now` less `endAt` over `keptUntil` less `endAt`: on the patch 0 at its first kept picture and under 1 at its last.
+- Absent on a patch the rules still list, on one the rules took off before its `endAt` (dropped, no fade: the scene's pick) and on a mark whose card names no such fade.
+- Who: the scene's builder lists the patch on (built); the marks' painter lays the fade (his row O1883). No line of theirs is moved here.
+- Held by `tests/sim/contract/world-kept-until.test.ts` (7 tests, 3 of them new). Red first: 1 of 7 (9087041f).

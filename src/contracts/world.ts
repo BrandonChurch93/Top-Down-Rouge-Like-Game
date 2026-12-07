@@ -424,13 +424,25 @@ export interface WorldItem {
    */
   readonly shape?: string | undefined;
   /**
-   * kind shape, on a kept shape alone (kit/REQUESTS.md R94; see `shape`): the last tick the scene lists it.
+   * kind shape, on a kept shape (kit/REQUESTS.md R94; see `shape`): the last tick the scene lists it.
    * `endAt` is the last tick it was in the RULES' list; this is the end of the time the scene lists it on,
    * whichever length of the scene's that is, so a painter reads a kept shape's life from the item and knows
    * no length of the scene's: the share of its kept time that is spent is `sink.now` less `endAt` over
    * `keptUntil` less `endAt`, 0 at `endAt` and 1 at `keptUntil`. Never before `endAt`; where the two are
    * one tick the kept time has no length and is spent whole (a reader divides by nothing). Absent while the
-   * shape is in the rules' list, and on every other kind.
+   * shape is in the rules' list, and on every other kind but one:
+   * kind warning, on a land rule's patch in its harmless fade (the lead's word of Dec 7, 2026, 3:22 AM
+   * MT; the mapper's row O1898, built by the scene's builder: src/scenes/level/patch-fades.ts; the plan,
+   * game-plan/ENEMIES-behaviours.md l.543, the Briar Snag's card, Recovery: "0.30 s harmless fade"). The
+   * scene lists such a patch on, where and as it stood in its last live picture, from the tick the rules
+   * ended it, which stands in `endAt` as on every mark (there the FIRST tick the rules list it no more),
+   * through the ticks of its card's Recovery. `keptUntil` is here the FIRST tick the scene lists it no
+   * more, not the last it does: so the share of the fade that is spent reads the same way, `sink.now`
+   * less `endAt` over `keptUntil` less `endAt`, and is 0 at its first kept picture and under 1 at its
+   * last. Absent on a patch the rules still list, on a patch the rules took off before its `endAt` (it
+   * was dropped and has no fade: the scene's pick, in patch-fades.ts), and on a mark whose card names no
+   * such fade. A painter that does not read the word lays the patch as it stood at its last live tick:
+   * more is shown than slows, never less.
    */
   readonly keptUntil?: number | undefined;
   /**
