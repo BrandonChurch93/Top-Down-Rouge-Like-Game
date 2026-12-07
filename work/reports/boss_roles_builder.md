@@ -146,6 +146,135 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE KEGS OF THE POWDER RING LIE INSIDE A LOCKED RING (O1807; ENEMIES-bosses.md l.397, l.127; over main 6315bbcc; written Dec 6, 2026, 8:56 PM MT)
+
+The lead's row of Dec 6, 2026, 4:52 PM MT (found on the judged ride la1-5, seed 20261202, wide, step 13518)
+and his word of 5:56 PM MT ("YOUR PICK YES: the Powder Ring (O1807, red first) on top of bdac28a6").
+The plan: game-plan/ENEMIES-bosses.md l.397 (the plus of Bo3, "The middle is the Bombardier's own"), l.127
+("No attack lands from outside the ring"), l.395 (the loop's order), l.135 (a rest walks at Walk), l.144 and
+l.145 (the plain attack instead). The ruling: the plus stays whole and its middle is drawn in.
+
+THE HEAD is this report's commit (its sha is in the mail: a commit cannot name itself). The code and the
+tests are those of 1d2f97259831c0f0977a8fb0ca8a929477203475, the merge of main
+6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (round T54 landed) into e7070d8e4319249e82bcdaec8db82e1565b33b0a;
+the figures of the hand-in were measured on 1d2f9725's tree and this commit adds this file alone. Over that
+main the branch moves ten files: src/sim/boss/bombardier.ts, src/sim/boss/warlord.ts (J2b's fall c4c9bd0a
+and facing 0626ef28, handed in as bdac28a6), eight of tests/sim/boss and this report. src/data is main's
+own (git diff of src/data against 6315bbcc: nothing); src/data/MANIFEST.json is not moved by me.
+
+THE COMMITS, oldest first:
+- 930619fe8e0faeb1d21791f39c07cc1f095911c3 RED: tests/sim/boss/bombardier-ring-wall.test.ts alone.
+  MEASURED 5:56:16 to 5:56:20 PM: 10 failed, 3 passed of 13.
+- 21d3cbbd2be8972b1ffa388299cc75d0ded70bb0 the cure, src/sim/boss/bombardier.ts (`walksIn`, `tooFarOut`,
+  `walkInTicks`, `ringNow`, the bag's `inward?: { left, asked }`), one count of my new test set right, and six
+  tests of my own tests/sim/boss/bombardier.test.ts re-seated (they play the walk in where they staged a
+  Bombardier by the wall).
+- 33b62900da8661d4d2df9f77f8e65c4f23a0f578 SIGNS B's file alone, tests/sim/boss/bombardier-la6.test.ts, made
+  by me on his leave of 6:09 PM and the lead's of 6:12 PM, within his bounds; his word at 6:34 PM: "YES on
+  33b62900 ... Within my bounds; no expect loosened. NOT RUN by me". The two tests: "Body: the Cannon Warden
+  keeps warden.gunner_keep_L from the knight in a rest ..." (the same rest, read at the last tick of its own
+  time) and "Body: he stands through his own attacks ..." (the knight a touch and a half off the middle to
+  the side, where he stood in the middle).
+- a2e87f10e0592efd6929a0fea3cfa9f01c22ac97 the merge of SIGNS A's
+  c2d193553f0b9d5df639d5f84671b8192b2741c3 (one commit over main d76bc4f5, tests/sim/boss/bombardier-la5.test.ts
+  alone: a helper `drawnIn` stands the Bombardier where a Powder Ring may be told from, in both runs of her
+  two tests; every check kept).
+- e7070d8e4319249e82bcdaec8db82e1565b33b0a my ring-wall test rides five riders in each of the eight lands with
+  every signature on (it rode two) and holds where the body stood when its ring locked; one test marked todo
+  (the Citadel, below).
+- 1d2f97259831c0f0977a8fb0ca8a929477203475 the merge of main 6315bbcc (no conflict).
+
+WHAT THE CURE DOES. With the ring locked, when the rest before a Powder Ring is over and the Bombardier stands
+farther from the ring's middle than the ring's radius less the card's length to its kegs (both read: the
+fight's ring, the kit's `ring.awayL`), the rest goes on: it walks whole strides of Walk toward the middle,
+round the props as every ride of the role goes, and tells on the tick it stands near enough. The phase stays
+`rest`, the loop's place the one before the ring's, no attack is named, nothing is said by hand. A Freeze
+holds it as it holds a rest. Where it stands near enough when the rest ends, nothing is changed, bit for bit.
+A walk that has not arrived after the ticks of a walk across the whole ring ends in the plain attack (the Keg
+Lob) and the loop goes on. A ring that is not locked draws nothing in.
+
+PICKS, 4, all in src/sim/boss/bombardier.ts at `walksIn`, each with its undo:
+1. (l.397, l.127) it walks in before the tell until it stands no farther out than r less the card's length.
+2. (l.135) the walk is the rest going on, at Walk: no band is kept on it and nobody is fled.
+3. (l.397) the last stride is a whole stride: it stops within a stride inside the length, never short of it.
+4. (l.144, l.145) a walk shut in ends in the plain attack after the ticks of a walk across the ring.
+
+MEASURED on 1d2f9725 (over main 6315bbcc), each run alone on the machine, niced 15, one after the other:
+- tsc --noEmit: exit 0 (8:27 PM).
+- tests/sim/boss: 8:27:58 to 8:35:47 PM, exit 0, 282 files (278 passed, 4 skipped), 4,694 passed, 0 failed,
+  37 skipped, 12 todo.
+- the quick list (tests/sim/contract, tests/sim/integration, tests/sim/loop, tests/sound, engine-math,
+  no-clock, tests/bots/replays.test.ts, tests/sim/rider/walls-clip.test.ts): 8:35:47 to 8:49:01 PM, exit 0,
+  167 files, 1,444 passed, 0 failed, 37 skipped, 4 todo.
+- npm run build: 8:49:01 to 8:49:30 PM, exit 0; dist 945 files, 145,715,443 B.
+- the replay, in two calls of node tools/replay.mjs --twice --all-rates (what npm run replay calls), the
+  sixteen stored and judged files split five and eleven so that the rides of level 5 were known first:
+  the five of la1-5, 8:49:30 to 8:55:09 PM, exit 1: 0 of 5 equal, all five MOVE (below), each played twice
+  the same. The eleven others: begun after this commit; their line goes by mail and into the next block.
+The trailer check before the push (the lead's word of 8:19 PM): 17 commits over main, each with the trailer
+once, none with an empty field.
+
+MEASURED before, on the old main d76bc4f5 (no figure of the hand-in):
+- e7070d8e: tests/sim/boss 6:33:12 to 6:40:08 PM, exit 0, 281 files (277 passed, 4 skipped), 4,691 passed,
+  37 skipped, 12 todo; the quick list 6:40:08 to 6:53:23 PM, exit 0, 160 files, 1,400 passed, 37 skipped,
+  4 todo.
+- 21d3cbbd (before the owners' re-seats): tests/sim/boss 6:05:49 to 6:12:46 PM, 281 files, 2 failed, 4,687
+  passed, 4 failed (the four owners' tests named below and no other); the quick list 6:12:46 to 6:26:03 PM,
+  160 files, 1,400 passed, 0 failed.
+- bdac28a6: tests/sim/boss 5:33:05 to 5:40:19 PM, 280 files, 4,678 passed, 0 failed, 37 skipped, 11 todo;
+  the quick list 5:40:19 to 5:53:25 PM, 160 files, 1,400 passed.
+THROWN AWAY, both times named: a replay on bdac28a6 stopped by hand 41 s in at 5:54 PM (the lead's order on
+T54's head); one on 21d3cbbd stopped 8 s in at 6:26 PM (to make SIGNS B's commit in a quiet tree); one on
+e7070d8e begun 6:53:23 PM and stopped at 7:03 PM (the lead's order on T54's landing head); one on e7070d8e
+begun 7:58:10 PM and stopped at 8:26:58 PM (main moved; it had shown 8 PASS and replays/la1-5-all-seed-0
+moved); the eleven's call on 1d2f9725 begun 8:55:09 PM and stopped at 8:55:52 PM (to commit this file in a
+quiet tree; begun anew after the push).
+
+THE OWNERS' FOUR TESTS the cure reddened, and who turned them: bombardier-la5.test.ts, two (SIGNS A, her
+c2d19355); bombardier-la6.test.ts, two (SIGNS B's file, my commit 33b62900 on his leave, his yes).
+
+THE RIDES THAT MOVE, MEASURED on 1d2f9725 against the rides main 6315bbcc stores: the five of level 5 and,
+of the sixteen, UNKNOWN for the other eleven until their call ends. Each moves in the Powder-Badger's fight
+and is the same on two plays:
+- replays/la1-5-all-seed-0: first unequal checkpoint 47 of 140, step 14121 (world tick 13800); no end played.
+- judged/la1-5-none-seed-20261202-ipad: checkpoint 37 of 43, step 14728 (world tick 14588); death at 16372
+  where the record says 18026.
+- judged/la1-5-none-seed-20261202-phone-sideways: checkpoint 37 of 42, step 14080 (world tick 13920); death
+  at 14471 where the record says 16685.
+- judged/la1-5-none-seed-20261202-phone-upright: checkpoint 36 of 43, step 14054 (world tick 13914); death
+  at 15275 where the record says 17844.
+- judged/la1-5-none-seed-20261202-wide: checkpoint 36 of 40, step 14052 (world tick 13912); death at 14742
+  where the record says 15721.
+They are the capture builder's to record anew on the head that carries this piece.
+
+THE CITADEL (land 6), NOT HELD, a question to the lead. The Citadel's card lays the Slam's plus round the
+Hammer Warden (LA6-ashen-citadel.md l.76, the signature's `rings`), who walks at the knight; the Cannon
+Warden's walk in does not draw that plus in. STATED by a probe of mine (not committed): against a knight who
+stands at the wall the farthest keg's middle lay 7.17 and 7.24 L from the middle of a ring of 6 L. Not new
+with the cure. One test marked todo in bombardier-ring-wall.test.ts says it. SIGNS B (6:34 PM): the file is
+his; if the lead makes it a row he takes it red first. My pick: a row of its own, the Hammer Warden drawn in
+the same way before the Slam.
+A CONSEQUENCE ON THAT LAND, STATED by a probe: a knight who stands in the ring's middle through the rest
+before the Slam has the Hammer Warden by him, and the Slam then catches the Cannon Warden, drawn in at 3.48
+L: a Crossfire where there was none before the ruling. SIGNS B judges it the card's own (l.82 baits it).
+
+STATED, held by no test: a walk a land's props shut in (the Fastness's clusters) lasts at most the ticks of a
+walk across the ring and then ends in the Keg Lob; SIGNS A probed no such walk (her word, 6:16 PM: UNKNOWN).
+Contact in a rest is harmless (l.128), so a Bombardier that walks in at a knight in its way hurts nobody.
+
+T54, the replays the lead ordered. On e962ba75c77e4f9792a787d091bdc48c9725fc5b: MEASURED 5:54:47 to 5:54:50
+PM, exit 1, 0 of 16, every ride REFUSED by the data set (ReplayDataSetError) and by nothing else. On the
+landing head aa73b7e9f403b2664d2dfdc6378907be9469f0f1 (tree 76adb56c): MEASURED 7:03:37 to 7:57:52 PM, alone, exit 0, "PASS
+16 of 16 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second" (mailed
+7:58 PM). The 41 minutes I had said for it were a guess of mine and wrong: it took 54.
+
+SLIPS of mine: two mails to SIGNS A and SIGNS B went out about 6:05 PM stamped "6:06 PM (clock read)" with no
+fresh read of the clock; a line to the lead stamped 6:27 PM went out at 6:26 PM. No figure rests on either.
+J2b's wall 4f9d19ee and his figures 6961e14e are NOT in this head: each is read and run by me after it.
+
+NOT RUN: the whole npm test (the lead's word of T51); the built page in a browser; any head over main beyond
+6315bbcc. Free disk: 2,694 MB at 8:55 PM (under 3 GB, said to the lead at 5:57 PM: no new clone, no new tree).
+
 ## J2: THE STANDARD'S FALL AND THE HEAVE'S FACING (J2b's c4c9bd0a, 0626ef28) READ AND RUN, joined over main d76bc4f5; the measure of e386b3a3 (the lead's words of Dec 6, 2026, 4:46 and 5:29 PM MT; written 5:32 PM MT)
 
 Signed J2. The code head of this block is the merge `93d4835824a91ee97cfadd68ba528937b9d40a79`: the seat's
