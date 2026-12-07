@@ -14,7 +14,8 @@
 // the war chest's; the gold it stores is `chest_gold` of a count of `war_chest_odds` plus `war_chest_gold`;
 // opened, it holds the count its gold is the gold of; collected, the line `chest_gold` rises by what it
 // stored times the gold's multiplier of that step; and the boss's pile is paid for each fight won so far.
-// The same five on the home land's level whose fight of that role is in its stronger form (the data's
+// The same five in the land after the first ride's, where a gold amount is credited times the land's factor
+// (BALANCE.md l.412, `land_gold_step`), and on the home land's level whose fight of that role is in its stronger form (the data's
 // levels): there the count is `runner.dread_chest` alone (BALANCE.md l.1072: "Items in the stronger Runner's
 // chest, always 5 (LR66)"; exact rules D1: "The stronger Runner always uses `runner.dread_chest`").
 //
@@ -62,9 +63,15 @@ const S = settings as unknown as Record<string, { value: unknown } | undefined>;
 /** The rides, kept by level: the stronger form's tests read the plain form's ride for the role, and ride it once. */
 const RIDES = new Map<string, unknown>();
 
-describe.each([['in its plain form', false], ['in its stronger form', true]] as const)('a boss that leaves, caught %s, pays its war chest and its pile as the data says, in play', (_form, strong) => {
+describe.each([
+  ['in its plain form', false, 0],
+  ['in its stronger form', true, 0],
+  ['in its plain form in the land after', false, 1],
+] as const)('a boss that leaves, caught %s, pays its war chest and its pile as the data says, in play', (_form, strong, landsOn) => {
   const data = buildData();
-  const first = data.level(firstRideStart(data).level);
+  // The land ridden: the first ride's, or the one after it, where the land's gold factor is over 1.
+  const first = { ...data.level(firstRideStart(data).level) };
+  first.land += landsOn;
   // The plain form's level: the lowest number the view of boss_times_s gives more fights than the first level's.
   const more = views.bossTimes.rows.filter((r) => r.times_s.length > bossTimesS(first.level).length).flatMap((r) => r.levels);
   const plain = levelId({ land: first.land, level: Math.min(...more) });
@@ -171,7 +178,7 @@ describe.each([['in its plain form', false], ['in its stronger form', true]] as 
     expect(killed.length).toBe(1);
     expect(killed[0]!.e.last).toBe(false);
     expect(of(events, 'bossEscaped').length).toBe(0);
-    console.log(`level ${level.level}, seed ${SEED}: ${killed[0]!.e.card} caught ${seconds(killed[0]!.step - warned[0]!.step)} s of steps after its warning`);
+    console.log(`land ${level.land}, level ${level.level}, seed ${SEED}: ${killed[0]!.e.card} caught ${seconds(killed[0]!.step - warned[0]!.step)} s of steps after its warning`);
   }, RUNS_THE_LOOP_MS);
 
   it('drops one war chest on the step it dies, and no other chest of that kind in the ride', () => {
@@ -204,7 +211,7 @@ describe.each([['in its plain form', false], ['in its stronger form', true]] as 
     expect(opened.indexOf(mine!)).toBeGreaterThan(0);
     expect(hold).toContain(mine!.e.count);
     expect(golds[counts.indexOf(mine!.e.count)]! + settingNumber('war_chest_gold')).toBe(stored.get(war.e.id));
-    console.log(`level ${level.level}, seed ${SEED}: the war chest stores ${stored.get(war.e.id)} gold and holds ${mine!.e.count}; the plan's counts ${hold.join(', ')}, their gold with the extra ${may.join(', ')}`);
+    console.log(`land ${level.land}, level ${level.level}, seed ${SEED}: the war chest stores ${stored.get(war.e.id)} gold and holds ${mine!.e.count}; the plan's counts ${hold.join(', ')}, their gold with the extra ${may.join(', ')}`);
   }, RUNS_THE_LOOP_MS);
 
   it('credits it at Collect as what it stored times the gold\'s multiplier, on the line of a chest', () => {
@@ -220,17 +227,18 @@ describe.each([['in its plain form', false], ['in its stronger form', true]] as 
     const later = [...before.keys()].filter((s) => s > got!.step).sort((a, b) => a - b)[0];
     const now = (later === undefined ? lines : before.get(later)!)['chest_gold'] ?? 0;
     expect(now - was).toBeCloseTo(base * got!.by, 9);
-    console.log(`level ${level.level}, seed ${SEED}: the line chest_gold rose by ${(now - was).toFixed(1)} at its Collect (${base} stored, gold x ${got!.by})`);
+    console.log(`land ${level.land}, level ${level.level}, seed ${SEED}: the line chest_gold rose by ${(now - was).toFixed(1)} at its Collect (${base} stored, gold x ${got!.by})`);
   }, RUNS_THE_LOOP_MS);
 
   it('pays the boss\'s pile for each fight won, the caught one among them', () => {
     const level = data.level(levelRidden());
-    const { events, lines, least, most } = ride();
+    const { events, leavers, lines, least, most } = ride();
     const won = of(events, 'bossKilled').length;
-    expect(won).toBeGreaterThan(1);
+    // Every fight to the caught one and the caught one: none got away, none stands.
+    expect(won).toBe(leavers[0]! + 1);
     const raw = won * settingNumber('boss_gold_pile');
     expect(lines['boss_gold_pile'] ?? 0).toBeGreaterThanOrEqual(raw * least - 1e-9);
     expect(lines['boss_gold_pile'] ?? 0).toBeLessThanOrEqual(raw * most + 1e-9);
-    console.log(`level ${level.level}, seed ${SEED}: boss_gold_pile ${(lines['boss_gold_pile'] ?? 0).toFixed(1)} for ${won} fights won (gold x ${least} to ${most})`);
+    console.log(`land ${level.land}, level ${level.level}, seed ${SEED}: boss_gold_pile ${(lines['boss_gold_pile'] ?? 0).toFixed(1)} for ${won} fights won (gold x ${least} to ${most})`);
   }, RUNS_THE_LOOP_MS);
 });
