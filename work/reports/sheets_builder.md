@@ -12,6 +12,49 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE WING AND HOLY STAGE 3 IN THE COMMON PACK: agent/world-sheets-wing 383485a82d7484ffce7d4eda0b90ed64c0f96cc6, IN PLACE OF e856e655 (handed by mail 9:16 AM MT Dec 7, clock read; 6263 working minutes; free 10,798 MB)
+
+The lead's order of 8:21 AM: one merge of the knight painter's handed Q4 65e240791a7ac93a680f29966400cc06be0b7fd8
+(cea1e704) and one pack commit (383485a8) on top of e856e655. ONE sha over main c1274b26, 76 commits over main,
+none without the trailer. The line for a hand-in moved to 10:00 AM (the lead, 8:23 AM), so the whole went in one mail.
+
+| What | Main c1274b26 | e856e655 (the wing) | 383485a8 (and Holy stage 3) |
+|---|---|---|---|
+| Frames of the common pack | 238 | 298 | 301 (far-wing 78x56, raised-wing 114x64, rayed-ring 53x27; no flash- frame of them) |
+| common-0.webp, height in rows | 1812 | 1924 | 1924 |
+| On the card | 14,843,904 B | 15,761,408 B | 15,761,408 B |
+| The file | 4,018,128 B | 4,234,226 B | 4,255,190 B |
+| Filled, in 100 | 96.8 | 96.5 | 96.9 |
+| The ledger's peak (land 1's) | 288,210,185 B | 289,127,689 B | 289,127,689 B; 7,872,311 B under 297.0 MB |
+
+The 15 lays after, rows at 2048 wide: height/snug 1924 (96.9) kept; height/low, height/rows 1928; area/snug,
+round/snug 1936; width/low, width/rows, side/snug 1940; area/low, area/rows, round/low, round/rows 1944;
+side/low, side/rows 1948; width/snug 1952.
+
+MEASURED on 383485a8's tree:
+- RED FIRST on the merge alone: held.test.ts 1 failed, 2 passed, 0 skipped; passed.test.ts the same. After the
+  pack 3 passed, 0 failed, 0 skipped in each.
+- `npm run art` exit 0; `pack.mjs --check` whole (73 parts, 6 packs, 47 sheets, 3,224 frames);
+  `picture-memory.mjs --check` PASS; the TSV not moved by this commit.
+- ASSETS.md: the merge laid the wing's four rows twice (Q4 holds them higher in the table than 7edbdf48 did,
+  two of them reworded; `assets-rows.mjs --write` took out the two that were alike to the letter and left the
+  two older wordings). In the pack commit the file is Q4's own again, byte for byte;
+  tests/data/assets-rows.test.ts 3 passed.
+- tsc 0; build 0 (to /dev/shm); boot check 58 PASS three times; first load on the iPad 60 files,
+  10,377,822 B; bitmaps-check 20 PASS, 0 FAIL; lost-context 27 PASS, 0 FAIL. Chromium 156.0.8078.48.
+- The list of 12 paths: 339 files, 0 failed, 5,293 passed, 8 expected fail, 53 skipped, 1 todo (proof files
+  written out by /tmp/closer/proofs-now3.txt, 737 paths, 175 of them JPEGs).
+- Played check: 115 PASS, 4 FAIL, expected and named: the played row of each window 917,504 B behind, the
+  prober's. The iPad's highest played figure 245.1 MB of 290.
+- tests/sim/cards/outside-rides.test.ts alone: 1 failed, 47 passed (assets-src/mount-destrier/wing-sweep-ride.mjs
+  has no row in the list): the knight painter's, cured in his 1d7a04f4 (the lead's mail of 8:55 AM); no row
+  written by me.
+- src/data/MANIFEST.json not moved (no diff c1274b26..383485a8). No ride stored or read by me.
+
+NOT RUN: npm test whole, npm run packs, npm run gate, hostcheck.
+NOT IN IT: the floors builder's two tufts (no hand-in known to me when the pack began, 8:22 AM). The knight
+painter's b528fba9 (mailed 9:12 AM): no frame of the pack changes, his word, STATED.
+
 ## THE KNIGHT'S WING IN THE COMMON PACK, THE REAL PACK: agent/world-sheets-wing e856e655d70045293df393ba2173dd3a412154bd (handed by mail 8:11 AM MT Dec 7, clock read; 6198 working minutes; free 10,884 MB)
 
 ONE sha over main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56 landed, the lead's mail of 7:18 AM): the merge
