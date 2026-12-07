@@ -10,6 +10,10 @@
 // clause a test:
 //   rule 3, "Kept as built: a tap from a standstill turns him to the tap": from the step after the tap's
 //     first on, through his let-go and while he stands, his way is the twin's to the bit;
+//   rule 3, "Kept as built: ... the first ride of a run": the knight who stood from the run's first step
+//     and whose first ride is the tap stands the twin's way from the tap on, and his weapon strikes as the
+//     twin's (the plan's l.92: "Each run starts facing right ... so the first forward attack goes where the
+//     player expects": before it his way is the way of the run's start, the same for every such knight);
 //   the plan's l.92 (game-plan/GAME-PLAN-systems.md), "Facing is the last direction ridden; he keeps it
 //     while standing still. Forward weapons use it": every weapon's shape born after the tap's let-go has
 //     the form and the aim of the twin's shape of the same id;
@@ -29,8 +33,8 @@
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE).
 // NOT ASKED: the side after a tap straight up or down (he keeps the side he has: a marked pick of the
 // rider's, held by his tests/sim/rider/face-told.test.ts; counted and said here).
-// NOT HELD HERE: rule 3's "the first ride of a run" and "the first ride after a carry"; rule 6 (the told
-// side); a tap inside the dead zone; a real thumb.
+// NOT HELD HERE: rule 3's "the first ride after a carry"; rule 6 (the told side); a tap inside the dead
+// zone; a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // seed is the bed's first, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
@@ -79,6 +83,8 @@ const VIEWS: readonly (readonly [string, RunStart])[] = [
 ];
 /** A knight at rest, as his velocity is written here. */
 const AT_REST = `${NONE},${NONE}`;
+/** The steer of a thumb that is off the glass. */
+const REST: Steer = { type: 'steer', x: NONE, y: NONE };
 
 /** What one step of a ride showed, read before the step that follows it. */
 interface Seen { tick: number; dir: string; vel: string; facing: number; fwd: string }
@@ -93,12 +99,16 @@ function aimOf(shape: object): string {
   return JSON.stringify(rest);
 }
 
-/** One ride on the real modules: `way` for RIDE steps, a let-go, STAND steps, `tap` for `taps` steps (none where `tap` is null), a let-go, and he stands. */
-function rideOf(view: string, st: RunStart, way: Steer, tap: Steer | null, taps: number): Met {
+/**
+ * One ride on the real modules: `way` for RIDE steps, a let-go, STAND steps, `tap` for `taps` steps (none
+ * where `tap` is null), a let-go, and he stands. Where `way` is null he rides no step before the tap and
+ * stands the ride's steps too: the knight whose first ride of the run is the tap, tapping on the same step.
+ */
+function rideOf(view: string, st: RunStart, way: Steer | null, tap: Steer | null, taps: number): Met {
   const steps: Seen[] = [];
   const shapes: Born[] = [];
   let newest = NONE;
-  const rider = new TapRider(way, RIDE, STAND, tap, taps, (state) => {
+  const rider = new TapRider(way ?? REST, way === null ? NONE : RIDE, way === null ? RIDE + STAND : STAND, tap, taps, (state) => {
     const r = state.rider;
     const fwd = wayForward(state);
     steps.push({ tick: state.clock.tick, dir: `${r.dir.x},${r.dir.y}`, vel: `${r.vel.x},${r.vel.y}`, facing: r.facing, fwd: `${fwd.x},${fwd.y}` });
@@ -108,7 +118,7 @@ function rideOf(view: string, st: RunStart, way: Steer, tap: Steer | null, taps:
       shapes.push({ id: s.id, from: s.from, weapon: s.weapon, form: `${s.form} ${s.phase}`, kind: s.shape.kind, aim: aimOf(s.shape) });
     }
   });
-  const name = `${view}, the way ${way.x},${way.y}, ${tap === null ? 'no tap' : `a tap to ${tap.x},${tap.y} for ${taps}`}`;
+  const name = `${view}, ${way === null ? 'no ride' : `the way ${way.x},${way.y}`}, ${tap === null ? 'no tap' : `a tap to ${tap.x},${tap.y} for ${taps}`}`;
   const run = bedRun(name, BED_SEEDS[NONE], rider, { start: st, capSteps: STEPS });
   return { name, letGoAt: rider.letGoAt, tapAt: rider.tapAt, tapLetGoAt: rider.tapLetGoAt, steps, shapes, faults: run.faultCount, firstFault: run.faults[NONE] ?? '', ridden: run.steps };
 }
@@ -116,10 +126,14 @@ function rideOf(view: string, st: RunStart, way: Steer, tap: Steer | null, taps:
 /** A tap beside its two knights: the twin who rode the tap's way from the first, and the knight who never tapped. */
 interface Trio { name: string; tap: Steer; tapper: Met; twin: Met; never: Met }
 
-/** Every tap of a view of `taps` steps. */
-function triosOf(view: string, st: RunStart, taps: number): Trio[] {
+/** A first ride of a run that is a tap, beside the twin who rode the tap's way before it. */
+interface First { name: string; tap: Steer; first: Met; twin: Met }
+
+/** Every tap of a view of `taps` steps, and every first ride of a run that is such a tap. */
+function tapsOf(view: string, st: RunStart, taps: number): { trios: Trio[]; firsts: First[] } {
   const twins = new Map(WAYS.map((way) => [`${way.x},${way.y}`, rideOf(view, st, way, way, taps)] as const));
   const trios: Trio[] = [];
+  const firsts: First[] = [];
   for (const way of WAYS) {
     const never = rideOf(view, st, way, null, taps);
     for (const [, turned] of TURNS) {
@@ -127,8 +141,10 @@ function triosOf(view: string, st: RunStart, taps: number): Trio[] {
       const tapper = rideOf(view, st, way, tap, taps);
       trios.push({ name: tapper.name, tap, tapper, twin: twins.get(`${tap.x},${tap.y}`)!, never });
     }
+    const first = rideOf(view, st, null, way, taps);
+    firsts.push({ name: first.name, tap: way, first, twin: twins.get(`${way.x},${way.y}`)! });
   }
-  return trios;
+  return { trios, firsts };
 }
 
 /** The steps of a ride from the tap on: the step after the one its first sample was asked on, and all after. */
@@ -147,11 +163,15 @@ function bornAfter(m: Met): Born[] {
 }
 
 /** The rides of this file, ridden once at the first asking. */
-let ridden: Trio[] | null = null;
-function rides(): Trio[] {
-  ridden ??= VIEWS.flatMap(([view, st]) => TAPS.flatMap((taps) => triosOf(view, st, taps)));
+let ridden: { trios: Trio[]; firsts: First[] } | null = null;
+function all(): { trios: Trio[]; firsts: First[] } {
+  if (ridden === null) {
+    const each = VIEWS.flatMap(([view, st]) => TAPS.map((taps) => tapsOf(view, st, taps)));
+    ridden = { trios: each.flatMap((e) => e.trios), firsts: each.flatMap((e) => e.firsts) };
+  }
   return ridden;
 }
+const rides = (): Trio[] => all().trios;
 
 describe('addendum 046, rules 3 and 7, on the real loop: a tap from a standstill turns the knight and his weapon to the tap', () => {
   it('the rides are whole: every tapper rode, stood at rest past the look back, tapped on his two knights\' step, was watched after it, and a weapon struck after it', () => {
@@ -187,6 +207,30 @@ describe('addendum 046, rules 3 and 7, on the real loop: a tap from a standstill
 
   it('the plan\'s l.92: every weapon\'s shape born after the tap\'s let-go has the form and the aim of the twin\'s shape of the same id', () => {
     for (const { name, tapper, twin } of rides()) expect(bornAfter(tapper), name).toEqual(bornAfter(twin));
+  });
+
+  it('rule 3: the first ride of a run, however short, turns him to its way, and his weapon strikes as the twin\'s who rode that way before', () => {
+    const FIRSTS = all().firsts;
+    expect(FIRSTS.length).toBe(VIEWS.length * TAPS.length * WAYS.length);
+    const before = new Set<string>();
+    let turned = NONE;
+    for (const { name, first, twin } of FIRSTS) {
+      expect(first.ridden, name).toBe(STEPS);
+      expect([first.tapAt, first.tapLetGoAt], name).toEqual([twin.tapAt, twin.tapLetGoAt]);
+      // He never rode before it: at every step up to the tap's first he is at rest, the way of the run's start.
+      const still = first.steps.filter((s) => s.tick <= first.tapAt);
+      expect(still.length, name).toBeGreaterThan(STOP);
+      expect(still.map((s) => s.vel), name).toEqual(still.map(() => AT_REST));
+      for (const s of still) before.add(s.dir);
+      expect(fromTap(first).map((s) => `${s.tick}: ${s.dir}`), name).toEqual(fromTap(twin).map((s) => `${s.tick}: ${s.dir}`));
+      expect(bornAfter(first), name).toEqual(bornAfter(twin));
+      if (!before.has(fromTap(first)[NONE]!.dir)) turned += ONCE;
+    }
+    // One way for every knight who has not ridden: the run's start.
+    expect(before.size).toBe(ONCE);
+    // And the taps had a way to turn him from: all but the taps along the start's own way.
+    expect(turned).toBe(FIRSTS.length - VIEWS.length * TAPS.length);
+    console.log(`  the first ride of a run: ${FIRSTS.length} taps of ${TAPS.join(' and ')} steps; before them every knight stands the way ${[...before].join(' ')}; ${turned} turned him, ${FIRSTS.length - turned} lay along the way he stood`);
   });
 
   it('the readers: when he stands again the way forward that the Pack Flanker\'s line and the director\'s heading read of a standing knight is the twin\'s', () => {
@@ -233,5 +277,6 @@ describe('addendum 046, rules 3 and 7, on the real loop: a tap from a standstill
     for (const { name, tapper, twin, never } of rides()) {
       for (const m of [tapper, twin, never]) expect([name, m.faults, m.firstFault], m.name).toEqual([name, NONE, '']);
     }
+    for (const { name, first } of all().firsts) expect([name, first.faults, first.firstFault], name).toEqual([name, NONE, '']);
   });
 });
