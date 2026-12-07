@@ -12,6 +12,21 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## AT_ONCE 6 (handed 5:35 PM MT Dec 6, 5322 working minutes, disk free 12,093 MB) AND THE ROOM UNDER THE 297 LINE
+
+ONE SHA: agent/world-sheets-atonce 9e3bd8bedc7b9a07e9779a7ae7e1a61356a5572e = main d76bc4f5fa369c3bba11f42389b0def180772ee1 + one commit, one file, src/app/boot-mark.ts (`AT_ONCE` 3 to 6; the measure in its comment). Taken by the lead as my next row at 4:57 PM. Browser: Chromium 156.0.8078.48, software drawing. All MEASURED.
+
+1. THE MEASURE, 4:59:02 to 5:24:18 PM, alone: two builds of main in /dev/shm that differ by the word alone; tests/page/boot-mark-check.mjs by turns (the check reads the word from the source, so the source stood at the build's word while its check ran); four windows (wide, iPad, upright, sideways). The Title's seconds, three at a time beside six at a time:
+   - 1,000,000 B a second, no round trip, runs 1 to 3: three 10.7 10.7 10.5 10.5 / 10.8 10.7 10.5 10.6 / 10.8 10.6 10.5 10.5; six 10.8 10.7 10.5 10.5 / 10.7 10.7 10.6 10.5 / 10.8 10.7 10.4 10.5.
+   - `rtt=100`: three 11.2 11.1 10.9 11.0 / 11.2 11.1 10.9 11.0 / 11.2 11.1 10.9 10.9; six 11.1 11.1 10.9 10.9 / 11.1 11.1 10.8 10.9 / 11.1 11.0 11.0 10.9.
+   - `rtt=300`: three 12.8 12.7 12.6 12.6 / 12.8 12.7 12.6 12.4 / 12.9 12.6 12.4 12.6; six 12.4 12.5 12.2 12.3 / 12.7 12.4 12.2 12.2 / 12.5 12.4 12.2 12.2.
+   - 500,000 B a second, `rtt=100`, runs 1 and 2: three 21.2 21.2 20.9 21.0 / 21.3 21.3 21.0 21.1; six 21.1 21.3 20.9 21.0 / 21.2 21.2 20.9 21.1.
+   - The fill's longest stand: 0.8 to 1.2 s with three, 0.8 to 1.3 s with six (the 1.3 in the one run on the handed sha's build); at the slow rate 2.0 to 2.3 s against 2.0 to 2.1 s. Its place moves (29.8 in 100 with three; 7.7, 12.1, 23.1 or 49.5 with six).
+   - Every run exit 0, 58 clauses PASS, 0 FAIL; "at most on the line at a time" read 3 in every 3-run and 6 in every 6-run.
+2. ON THE HANDED SHA: tsc 0; its build's files byte for byte those of the measured 6-build (`diff -rq`, 0 differ, twice: before and after two comment lines were set right); the boot check plain (10.9 10.9 10.6 10.6 s) and `rtt=100` (10.9 11.1 10.8 10.8 s) exit 0; the list with git-reads 298 files, 4,692 passed, 0 failed, 53 skipped, 8 expected fail, 1 todo (5:25:36 to 5:33:45 PM, before the comment's last two lines; after them tsc 0 and tests/page with git-reads 4 files, 80 passed). The first load's bytes unchanged: 59 files, 10,243,934 / 10,188,113 / 10,073,816 / 10,147,406 B.
+3. RED FIRST was not possible: tests/page/boot-mark.test.ts and the check read the word by name. NOT RUN: the whole `npm test`, hostcheck, the played check, tests/app/title-line-measure.mjs (the tool the count of three was first ruled by).
+4. THE ROOM UNDER THE 297 LINE (the lead's question of 5:11 PM; mailed to him and the kit builder 5:22 PM): on main d76bc4f5 the ledger's peak is 281,046,759 B (MEASURED, `measure().peakBytes`, `--check` PASS), so 15,953,241 B stand under 297.0 MB; with 579eded5 281,186,023 B, so 15,813,977 B. A picture of the base counts once at width x height x 4; the cut of 270 x 258 (278,640 B) fits (STATED: a sum on the measured peak, no packed tree). The 297 line itself is ruled by the packs checker's tool on the built tree.
+
 ## T54: LA1 PACKED ANEW OVER THE GIANTS PAINTER'S STANDARD (handed 4:57 PM MT Dec 6, 5284 working minutes, disk free 12,082 MB)
 
 ONE SHA: agent/world-sheets-la1b 579eded50699af7b10fb27f5531afb3d32e3769e (tree 81a70146deeaeefd83e309910ee03e330b60daef) = dd340acd + the giants painter's b231d15a969ac98a8a4f9c93458f0867345086a7 (5f911588, a clean join) + the pack (ebb8ee80) + main d76bc4f5fa369c3bba11f42389b0def180772ee1 (one conflict, pipeline/PICTURE-MEMORY.tsv, made anew by its script). The order: the lead's mail of 4:06 PM. Browser for every check: Chromium 156.0.8078.48, software drawing. All MEASURED unless marked.
