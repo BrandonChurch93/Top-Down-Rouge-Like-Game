@@ -17,7 +17,7 @@ under the line. The commit over it holds this file alone.
   (both imports; the count of the lines one more for each), tests/world/effects/rings.test.ts (the list: the
   bounce, the shuffle dust, the hoof dust), src/world/effects/dev/dev.ts (withHoofDust over withShuffleStand),
   work/reports/effects_painter.md (the entries of both, newest on top).
-- MEASURED ON bc2d23c7 (my clone, Dec 7, 2:16 to 2:40 PM MT): `npx tsc --noEmit` exit 0; `npx vitest run
+- MEASURED ON bc2d23c7 (my clone, Dec 7, 2:16 to 2:35 PM MT): `npx tsc --noEmit` exit 0; `npx vitest run
   tests/scenes/level tests/world/effects tests/no-clock.test.ts` exit 0: 246 files of 246; 1,786 passed, 0 failed,
   6 expected fail, 3 skipped (1,795); 1,109.82 s (the machine was loaded); the four files of the row are in it
   (hoof-dust of the scene, seam, hoof-dust and hoof-order of the effects). `npm run build` exit 0: dist/ 996
