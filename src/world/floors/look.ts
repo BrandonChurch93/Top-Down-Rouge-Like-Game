@@ -294,6 +294,9 @@ export const SOLID_SHADOW = { wide: 1.15 } as const;
  * TWO FAULTS THAT STAY, named with the ruling: the shadow is the plan's oval and the pillar's base a square block
  * seen cornerwise, so the dark shows as two wings beside the base and not before its near corner; and it darkens
  * the lit side of the pillar as much as the far side.
+ * WHO LAYS IT (the lead's ruling of Dec 7, 2026, 11:18 AM MT, on the builder's finding that a danger mark
+ * across the shadow was dimmed by it): the GROUND's painter, flat with the ground and under every mark and
+ * every body (solids.ts, pillarShadows; index.ts, paintGround); the pillar's own painter lays none.
  */
 export const PILLAR_SHADOW = { wide: 1.9 } as const;
 

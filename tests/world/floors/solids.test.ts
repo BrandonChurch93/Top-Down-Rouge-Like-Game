@@ -271,18 +271,20 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
       // the painted classes: an owed class has no painter of this part to leave by
       expect(PAINTED.length).toBeGreaterThan(0);
       for (const c of PAINTED) {
-        const whole = paintOne(solid(c, 4), 500)[SHADOW_STEPS]!;
+        // the solid is the LAST its painter lays; before it the shadow of its own call (a pillar has none there: the ground lays it)
+        const under = c === 'pillar' ? 0 : SHADOW_STEPS;
+        const whole = paintOne(solid(c, 4), 500)[under]!;
         // `t` without `clearedAt` is no leaving: a solid that stands is whole whatever its `t`
         expect(leftOf(solid(c, 4, { t: 0.7 }))).toBe(1);
         // at the lock's tick (t 0) it is whole
-        expect(paintOne(solid(c, 4, { clearedAt: 500, t: 0 }), 500)[SHADOW_STEPS]).toEqual(whole);
+        expect(paintOne(solid(c, 4, { clearedAt: 500, t: 0 }), 500)[under]).toEqual(whole);
         let before = 1;
         const steps = 30;
         for (let k = 1; k < steps; k++) {
           const got = paintOne(solid(c, 4, { clearedAt: 500, t: k / steps }), 500 + k);
-          const pic = got[SHADOW_STEPS]!;
+          const pic = got[under]!;
           // the same picture, in the same place, as wide, lower and fainter each step; nothing else is laid
-          expect(got).toHaveLength(SHADOW_STEPS + 1);
+          expect(got).toHaveLength(under + 1);
           expect([pic.what, pic.x, pic.y, pic.sx, pic.rot, pic.ax, pic.ay]).toEqual([whole.what, whole.x, whole.y, whole.sx, whole.rot, whole.ax, whole.ay]);
           expect(pic.alpha).toBeLessThan(before);
           expect(pic.sy / whole.sy).toBeCloseTo(pic.alpha, 12);
