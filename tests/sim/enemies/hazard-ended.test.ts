@@ -181,6 +181,14 @@ describe('hazardEnded: the end of a Skirmisher\'s shot (SOUND.md E066)', () => {
   it('the real loop and the real rider: a bolt that lands on the standing knight says a hit, with his riderHit before it', () => {
     const modules: Modules = { ...stubModules(), enemies, rider: riderModule };
     const sim = createSim(firstRideStart(), SEED, 'computer', modules);
+    // The lead's addendum 042 (kit/addenda/042-no-hurt-before-the-first-steer.md; the rider's builder's mail of
+    // Dec 6, 2026, 11:07 AM MT): no hit lands on the knight from a level's first step until his first steer
+    // that is not nought, or until ticks(teach_ride_caption_s) of the level. This knight stands, so the level
+    // is ridden past that caption before the Crossbowman is born; without the addendum the wait changes
+    // nothing (the director is a stub and no body is in play).
+    const stood = { x: sim.state.rider.pos.x, y: sim.state.rider.pos.y };
+    for (let i = sim.ctx.ticks(settingNumber('teach_ride_caption_s')); i > 0; i--) sim.step();
+    expect(sim.state.rider.pos).toEqual(stood);
     const rider = sim.state.rider.pos;
     const e = enemies.spawn(sim.state, sim.ctx, { body: bodyId(sim.data, 'LA1', 'Brigand Crossbowman'), form: 'regular', pos: { x: rider.x + MID, y: rider.y }, hpMult: 1, hp: null, slot: -1 });
     const events: SimEvent[] = [];

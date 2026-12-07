@@ -1,0 +1,289 @@
+{
+ "tree": "5c0561528e5575d32429023b8e8c7188e4d5fd5e, no uncommitted file of src/ or assets-src/",
+ "main": "054cb0ea",
+ "cap": {
+  "MB": 300.0,
+  "where": "game-plan/STORES.md l.175",
+  "peak": 294.0,
+  "under": 6.0,
+  "counts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10",
+  "heaviestLevel": "LA1.10",
+  "heaviestLevelMB": 143.1,
+  "played": "judged: ipad 112.2 MB beside its land, with the heaviest land (LA1, its heaviest level LA1.10, 143.1 MB): 255.3 MB of the tripwire of 290 MB"
+ },
+ "byKind": {
+  "MEASURED from the packs, each land whole as sheets": {
+   "LA1": {
+    "ground": 30.74,
+    "regular": 11.89,
+    "boss": 36.96,
+    "eliteForm": 28.02,
+    "unlisted": 3.38,
+    "lord": 33.84,
+    "giant": 26.94,
+    "namedElite": 18.71
+   },
+   "LA4": {
+    "ground": 0.0,
+    "giant": 23.54
+   },
+   "LA5": {
+    "ground": 0.0,
+    "giant": 22.45
+   }
+  },
+  "floors, walls and props (the lands' own base sheets)": 30.7,
+  "bodies: regulars, their tougher and elite forms, named elites": 62.0,
+  "giants and bosses": 109.9,
+  "lords": 33.8,
+  "the common sheet, by its frames' share": {
+   "the knight and his mount": 1.93,
+   "effects of the weapons (fx-)": 10.33,
+   "the ice, the shadow and the marks": 0.91
+  },
+  "kit, screens, title, map and items": {
+   "kit and screens, held: base": 58.3,
+   "kit and screens, held: menus": 37.2,
+   "kit and screens, held: over": 21.4,
+   "the items' pictures (asked)": 36.3,
+   "the map (land, node: by their names)": 7.5,
+   "the title (art.title, the heaviest window's; the other windows' are in no sum)": 14.3
+  },
+  "the kept bytes of the let-go files": 19.7,
+  "the page's own textures in a ride": 2.0,
+  "the page's own textures with the menus shown": 27.8,
+  "the ledger's sums": {
+   "base": 71.5,
+   "over": 21.4,
+   "asked": 36.3,
+   "menus": 58.9,
+   "LA1": 190.5,
+   "LA2": 0.0,
+   "LA3": 0.0,
+   "LA4": 23.5,
+   "LA5": 22.4,
+   "LA6": 0.0,
+   "LA7": 0.0,
+   "LA8": 0.0
+  }
+ },
+ "owed": {
+  "how": "STATED, an estimate of this script: a line owed costs the mean of LA1's made lines of its kind (frames, from the ledger's forecast rows) over LA1's fill 0.819; the ground as LA1's base sheets",
+  "meanFramesMBOfAKind": {
+   "regular": 0.91,
+   "eliteForm": 5.88,
+   "namedElite": 7.85,
+   "giant": 6.87,
+   "boss": 7.55,
+   "lord": 28.5
+  },
+  "madeLinesOfAKind": {
+   "regular": 10,
+   "eliteForm": 4,
+   "namedElite": 2,
+   "giant": 3,
+   "boss": 4,
+   "lord": 1
+  },
+  "linesALand": {
+   "regular": 10,
+   "eliteForm": 4,
+   "namedElite": 2,
+   "giant": 3,
+   "boss": 6,
+   "lord": 1
+  },
+  "lands": {
+   "LA1": {
+    "linesOwed": {
+     "boss": 2
+    },
+    "bodiesAsSheetsMB": 18.4,
+    "groundAsSheetsMB": 0
+   },
+   "LA2": {
+    "linesOwed": {
+     "regular": 10,
+     "eliteForm": 4,
+     "namedElite": 2,
+     "giant": 3,
+     "boss": 6,
+     "lord": 1
+    },
+    "bodiesAsSheetsMB": 174.2,
+    "groundAsSheetsMB": 30.7
+   },
+   "LA3": {
+    "linesOwed": {
+     "regular": 10,
+     "eliteForm": 4,
+     "namedElite": 2,
+     "giant": 3,
+     "boss": 6,
+     "lord": 1
+    },
+    "bodiesAsSheetsMB": 174.2,
+    "groundAsSheetsMB": 30.7
+   },
+   "LA4": {
+    "linesOwed": {
+     "regular": 10,
+     "eliteForm": 4,
+     "namedElite": 2,
+     "boss": 6,
+     "lord": 1
+    },
+    "bodiesAsSheetsMB": 149.1,
+    "groundAsSheetsMB": 30.7
+   },
+   "LA5": {
+    "linesOwed": {
+     "regular": 10,
+     "eliteForm": 4,
+     "namedElite": 2,
+     "boss": 6,
+     "lord": 1
+    },
+    "bodiesAsSheetsMB": 149.1,
+    "groundAsSheetsMB": 30.7
+   },
+   "LA6": {
+    "linesOwed": {
+     "regular": 10,
+     "eliteForm": 4,
+     "namedElite": 2,
+     "giant": 3,
+     "boss": 6,
+     "lord": 1
+    },
+    "bodiesAsSheetsMB": 174.2,
+    "groundAsSheetsMB": 30.7
+   },
+   "LA7": {
+    "linesOwed": {
+     "regular": 10,
+     "eliteForm": 4,
+     "namedElite": 2,
+     "giant": 3,
+     "boss": 6,
+     "lord": 1
+    },
+    "bodiesAsSheetsMB": 174.2,
+    "groundAsSheetsMB": 30.7
+   },
+   "LA8": {
+    "linesOwed": {
+     "regular": 10,
+     "eliteForm": 4,
+     "namedElite": 2,
+     "giant": 3,
+     "boss": 6,
+     "lord": 1
+    },
+    "bodiesAsSheetsMB": 174.2,
+    "groundAsSheetsMB": 30.7
+   }
+  },
+  "allLandsAsSheetsMB": 1402.5
+ },
+ "denser": {
+  "level": "LA1.10",
+  "groupsAsSheetsMB": 112.3,
+  "fill": 0.828,
+  "framesMB": {
+   "key": 49.0,
+   "edge": 39.4,
+   "flash": 4.6
+  },
+  "landWholeFramesMB": {
+   "key": 93.3,
+   "edge": 58.1,
+   "flash": 4.6
+  },
+  "edgeAsSheetsMB": 47.5,
+  "peakWithoutEdgeFramesMB": 246.5,
+  "atFill92MB": 11.2,
+  "bake": {
+   "key": "body-la1-castellan-vane/p2-v6-strike-1",
+   "anchorShiftPx": [
+    0.943,
+    0.933
+   ],
+   "keyPx": [
+    215,
+    336
+   ],
+   "edgePx": [
+    217,
+    338
+   ],
+   "edgePaintedShare": 0.126,
+   "edgeColours": 10,
+   "alpha 1": {
+    "pxDiffer": 454,
+    "pxOver15": 0,
+    "most": 1,
+    "of": 74460,
+    "psnr": 73.9
+   },
+   "alpha 0.5": {
+    "pxDiffer": 5128,
+    "pxOver15": 1733,
+    "most": 45,
+    "of": 74460,
+    "psnr": 38.1
+   }
+  }
+ },
+ "lossy": {
+  "keptFiles": 170,
+  "keptNowMB": 19.7,
+  "webp": {
+   "quality 90": {
+    "MB": 7.8,
+    "savedMB": 11.9,
+    "worstPsnrDb": 27.6,
+    "worstFile": "assets/ui/kit/icon.single.chest.png"
+   },
+   "quality 75": {
+    "MB": 5.0,
+    "savedMB": 14.7,
+    "worstPsnrDb": 26.5,
+    "worstFile": "assets/ui/kit/icon.single.chest.png"
+   }
+  },
+  "note": "the loaded bytes (width x height x 4) do not move with a file's quality: only the kept bytes do",
+  "sixteenBit": {
+   "bitsAChannel": 4,
+   "savedMB": 56.2,
+   "sheets": 22,
+   "worstPsnrDb": 32.1,
+   "worstSheet": "body-la1-skull-banner-warchief, sheet 28",
+   "medianPsnrDb": 32.9,
+   "peakMB": 237.8
+  }
+ },
+ "byFight": {
+  "level": "LA1.10",
+  "kindsMB": {
+   "regular": 10.9,
+   "eliteForm": 23.2,
+   "unlisted": 3.4,
+   "lord": 33.8,
+   "namedElite": 18.7,
+   "boss": 22.3
+  },
+  "bossesLetGoMB": 23.2,
+  "lordMB": 33.8,
+  "beforeTheLordMB": 109.3,
+  "withTheLordAloneOfTheFightsMB": 119.9,
+  "nextHeaviestLevel": [
+   "LA1.8",
+   110.4
+  ],
+  "landRowMB": 119.9,
+  "peakMB": 270.8,
+  "countedBesideALandMB": 150.9
+ },
+ "sheet": "Dusk Knight - Picture room, three ways to make room at 300 percent (main 054cb0ea) - 1348x1641.jpg"
+}

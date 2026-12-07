@@ -6,6 +6,7 @@ import * as world from '../index';
 import { poseAt } from './clip';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { FROZEN_ITEM, THAWED_ITEM, frozenMarkOf, thawMarkOf } from './ice';
+import { FURTHER_FROM, furtherPainter } from './further';
 import { LORDS, LORD_FORM, lordBody, lordPainter } from './lord';
 import { BATTLEMENT, battlementPainter } from './battlement';
 import type { FrameBook } from './regular';
@@ -32,8 +33,12 @@ export const STATUS_FORM = world.ANY;
  * The Ogre-Knight is a regular of the Heavy row (plan.ts, bodyOfPlan: `heavy`): the Heavy column's 27 keys.
  * The Brigand Crossbowman and the Warhorn Herald are 1x regulars from the knight's painter's parts.
  * The regular Battering Rammer is a regular of the Heavy row from the giants' painter's part.
+ * `further`: the parts of the body's further pictures, in the order of its Bestiary entry's column, each with the
+ * forms the pack names it for (further.ts; the mapper's row O1438): a regular's tougher form is the form `regular`
+ * in the first of them (src/contracts/world.ts, WorldItem.picture; pipeline/art/PACK.md, "A body's form"). Held
+ * against the packs by tests/world/bodies/tougher.test.ts.
  */
-export const PAINTED: readonly { readonly id: string; readonly pack: string; readonly part: string; readonly forms: readonly string[]; readonly elite?: true }[] = [
+export const PAINTED: readonly { readonly id: string; readonly pack: string; readonly part: string; readonly forms: readonly string[]; readonly elite?: true; readonly further?: readonly { readonly part: string; readonly forms: readonly string[] }[] }[] = [
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider', forms: ['regular', 'event', 'helper'] },
   { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound', forms: ['regular', 'event', 'helper'] },
   // THE FORMS (the lead's word of Dec 5, 2026, 3:56 AM MT: "the forms' lines are YOURS, a line a form ... and no
@@ -56,9 +61,10 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // `First met: Level 4`.) In the three forms, as the Ogre-Knight: THE FORMS above.
   // NOT THIS PAINTER'S: the quarrel in flight (the Crossbowman's keys hold it on the bow and off it; the shot
   // is the scene's missile) and the Rally's ring and links (marks of the ground).
-  { id: 'enemy_la1_brigand_crossbowman', pack: 'la1', part: 'body-la1-brigand-crossbowman', forms: ['regular', 'event', 'helper'] },
+  // THE TOUGHER FORM of both (the knight's painter's parts `<part>-tougher`; O1438): the first further picture, for the form `regular`.
+  { id: 'enemy_la1_brigand_crossbowman', pack: 'la1', part: 'body-la1-brigand-crossbowman', forms: ['regular', 'event', 'helper'], further: [{ part: 'body-la1-brigand-crossbowman-tougher', forms: ['regular'] }] },
   { id: 'enemy_la1_brigand_crossbowman', pack: 'la1', part: 'body-la1-brigand-crossbowman-elite', forms: ['elite'], elite: true },
-  { id: 'enemy_la1_warhorn_herald', pack: 'la1', part: 'body-la1-warhorn-herald', forms: ['regular', 'event', 'helper'] },
+  { id: 'enemy_la1_warhorn_herald', pack: 'la1', part: 'body-la1-warhorn-herald', forms: ['regular', 'event', 'helper'], further: [{ part: 'body-la1-warhorn-herald-tougher', forms: ['regular'] }] },
   // THE REGULAR BATTERING RAMMER, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT ("packed
   // (81 frames) and still a disc"); settled with the giants' painter at 3:52 AM MT: painted by the giants' painter,
   // in its folder (assets-src/body-la1-battering-rammer/), his line is this folder's. A regular of the Heavy row
@@ -124,6 +130,11 @@ export interface BodyLine {
  */
 const BIG = import.meta.glob<{ BODIES?: readonly BodyLine[] }>('./big/index.ts', { eager: true });
 
+/** Every further picture of the painted bodies: the body, the form, the picture's number in its entry and its part. */
+export function furtherPictures(): { id: string; form: string; picture: number; part: string }[] {
+  return PAINTED.flatMap((b) => (b.further ?? []).flatMap((f, n) => f.forms.map((form) => ({ id: b.id, form, picture: FURTHER_FROM + n, part: f.part }))));
+}
+
 /**
  * Every line `installBodies()` names: the regulars' here, then the lords' (lord.ts: a lord's body in the scene's
  * form of it, by his phase), then the boss that flies (battlement.ts), then the big bodies'.
@@ -131,7 +142,12 @@ const BIG = import.meta.glob<{ BODIES?: readonly BodyLine[] }>('./big/index.ts',
 export function bodyLines(): BodyLine[] {
   const own = PAINTED.flatMap((b) => {
     const body = regularBody(b.id, b.part, b.elite === true);
-    return b.forms.map((form): BodyLine => ({ pack: b.pack, look: b.id, form, painter: (frames) => regularPainter(body, frames) }));
+    // the further pictures (further.ts): the same body from another part, for the forms the row names it for
+    const further = (b.further ?? []).map((f) => ({ forms: f.forms, body: regularBody(b.id, f.part, b.elite === true) }));
+    return b.forms.map((form): BodyLine => {
+      const mine = further.map((f) => (f.forms.includes(form) ? f.body : null));
+      return { pack: b.pack, look: b.id, form, painter: mine.some((m) => m !== null) ? (frames) => furtherPainter(body, mine, frames) : (frames) => regularPainter(body, frames) };
+    });
   });
   const lords = LORDS.map((l): BodyLine => {
     const body = lordBody(l.id, l.part, l.land);

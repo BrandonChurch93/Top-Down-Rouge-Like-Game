@@ -121,6 +121,9 @@ const leadS = typeof a.lead === 'string' ? Number(a.lead) : 1;
 /** `--clip-box 640x460:320:330`: the clip's frames are written cut to a box of that many px, the body's feet that far from its left and its top. */
 // --interface off: the clip's frames are drawn without the interface over the field (the game's own call, gamePng)
 const clipFace = a.interface !== 'off';
+// `--hold off`: the page hands the painter no word of a hold (dev.ts, hold): a held body as it was drawn before
+// the ruling of Dec 6, 2026 ("A HELD GIANT HOLDS HIS KEY"), for a sheet of before beside after.
+const HOLD = a.hold !== 'off';
 const clipBox = typeof a['clip-box'] === 'string' ? (([size, left, above]) => { const [w, h] = size.split('x').map(Number); return { w, h, left: Number(left), above: Number(above) }; })(a['clip-box'].split(':')) : null;
 if (clipBox && !(clipBox.w > 0 && clipBox.h > 0 && clipBox.left >= 0 && clipBox.above >= 0)) { console.error(`big still: --clip-box takes WxH:left:above in px, not "${a['clip-box']}"`); process.exit(1); }
 const probeS = typeof a.probe === 'string' ? Number(a.probe) : 0;
@@ -203,6 +206,7 @@ try {
     await page.waitForFunction(() => Boolean(window.bigDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the big bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     // the packs that stand in the folder the page is given: a land the packer passes by has none, and the page names it
     const loaded = await page.evaluate(([b, more, standing]) => window.bigDev.load(b, more, standing), [PACK_URL, MORE, standingPacks(at(PACK_DIR))]);
+    if (!HOLD) console.log(`big still: ${name}: the hold's word is NOT handed to the painter (--hold off): ${await page.evaluate(() => window.bigDev.hold(false))}`);
     if (loaded.absent.length) console.log(`big still: packs of big bodies that do not stand in ${PACK_DIR} and are not entered: ${loaded.absent.join(', ')}`);
     const info = await page.evaluate(([f]) => window.showcase.loadReplay(f), [file]);
     // the fight asked: step to its warning (a fight stands, its number is the one asked)

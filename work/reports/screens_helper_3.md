@@ -3,6 +3,40 @@
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
 
+
+## Dec 6, 2026, 2:24 PM MT: the child of 239bda98 for the second head of T53: the grown plates PUT BACK as on f957cb44
+
+The lead's orders of 2:14 and 2:20 PM MT (reader 6: R1, R2; reader 7, nineteenth table: rows 386, 387, 388, 310, 311 reopened).
+- PUT BACK, the tables `tall` and `boxed` of src/ui/tail-plates.json empty: the chest's and the lesson's tall ribbon (row 388: it grew downward over the gold diamond rule; rows 310, 311: Greatsword 5.0 to 6.5 high), the pale pill of a Level Up card (R2: it lay on the line under it; row 387), the pills under a boss's bar and the hud's phase tag (R1, row 386). The code of both rules stays and reads empty tables; tests/ui/tall-kinds.test.ts and tests/ui/boxed-plates.test.ts skip their clauses while their table is empty (skipped, not passed).
+- The kit's row (x) is out of CURED again (tests/world/kit/ui_kit.lay.test.ts: 'c', 'e', 'h', 'r'), as on f957cb44: I put it in at 1:16 PM with the kit builder's yes, and take it out with the plates.
+- STAYS of 239bda98: the boss name by the ruling of 12:35 PM (N1, row 383: closed by both readers), the key caps on their legends' line (N2: closed by both readers), the merges of the kit's eb582fea, 1adf5a5a, 3e3a19f6.
+- NOT in this sha: row 382 (like plates of one screen on one line), built and green in its own tests on the local branch t54-like, no whole run yet; it rides T54.
+- FOR T54, by the lead's ruling of 2:20 PM: a boxed plate's line by the rule of 6:41 AM MT (capitals in the middle of the lit flat face where a tail then keeps 2 clear rows, else the highest line leaving a tail exactly 2; 3.0 and more high: listed for the kit builder, the line left as on f957cb44); a test that no boxed or tall plate takes rows from the thing under it; the tall ribbon grown upward or the rule moved down with it.
+- STATED: bar.escape.track on the iPad at 1.3 times its cut is the rule of row (e) (the register's `words_tall`, src/ui/strip-words.ts `tallPlates`, commit 446d9fc13): the plate was meant to grow there.
+
+## THE CHILD OVER f957cb44 (the lead's orders of 12:03, 12:29, 12:32 and 12:35 PM MT, Dec 6): the tall chest ribbon wired; the plates laid by their word's box (the kit's rows (x), (v), (w)); the boss's name on one line wherever it is drawn; the key caps on their legend's line (N2)
+
+Branch `agent/screens-3-ink`. The sha is in the mail; this entry is in it; the whole run's figures are in the mail (taken on the sha that holds this entry). It holds f957cb44 whole and the kit's 3e3a19f6 merged (eb582fea and 1adf5a5a before it). Written 1:18 PM MT.
+
+WHAT IT HOLDS OVER f957cb44, a row a line, each cure after a commit that shows it red:
+- THE TALL CHEST RIBBON (94bb180ed red, 893c391c2): `src/ui/tail-plates.json` `tall` names, by screen, the kept part and the tall part drawn in its place; `tallKinds` (src/ui/strip-words.ts, called by compose.ts) swaps the part before anything is laid. PICK: on EVERY moment of the chest and on the lesson's Treasure summary (teach_captions), not on four moments alone: one ribbon, one kind, wherever a chest's name is drawn. No carried layout moved.
+- THE PLATES LAID BY THEIR WORD'S BOX (e87f476fc red, 1f8a57cae, 7eec13e2f): `tail-plates.json` `boxed`: the chest's tall ribbon, the pale pill of a Level Up card (C21), the pill and the plain dark pill under a boss's bar (the kit's row (x)). A word of small letters on such a plate asks of the lit flat face: its stems, a tail's room, and 2 clear rows over and under, counted as a reader counts rows on a still (the face's last row is the last one wholly on the face). A plate too low grows about its own middle, a row up and a row down at a step, and keeps its run across; the word then stands with that block in the middle of the face. `face-ink.json` gained `ascent` (the stems, by tests/ui/fit/face-ink.py). No new picture.
+- THE BOSS'S NAME (9269f0225 red, 7eec13e2f; the lead's ruling whole of 12:35 PM): the name plate is no turning plate any more. A name with no tail stands in the middle of the face in BOTH moments (boss_bar and hud); a name with a tail is lifted to keep 2 clear rows to the inner rim, in both alike. tests/ui/boss-name-one-line.test.ts: every name of the data on the four windows, both screens equal; the names with no tail within 1 px of the face's middle.
+- N2, THE KEY CAPS (a7a6c40d1 red: 511 pairs in 396 files, the cap's word 0 to 6 px under its legend's line; 17b4c3c3c): the cap is lifted with its word onto the baseline of the legend beside it; the word is not moved inside the cap. PICK, the legend: the nearest bare word of one line, of the cap's letters and weight, in a box as high as the cap, on the cap's rows, no further off across than the cap is high. No pair was left for want of room (a lift of more than a quarter of the cap's height would be left; none is).
+- tests/ui/caps-on-plates.test.ts (118e62262): the words on a boxed plate are counted there and judged by tests/ui/boxed-plates.test.ts.
+- CURED of tests/world/kit/ui_kit.lay.test.ts gains 'x' (by the kit builder's word of 11:45 AM and 12:07 PM).
+
+MEASURED ON STILLS of this code (the kit's lay_measure.mjs of 3e3a19f6, Text 100 and 150, four windows; rooms: the lit flat face, top row to last row, as his measure reads it):
+- (x) 16 cells, 0 faults (before: 16 of 16).
+- (w) 48 cells, 2 faults (before, of the first 20 cells: 19). The two: chest_peak_three sideways phone Text 150, "Knight's Lance" on two lines: 2 rows of the capital over the face's top, 2 clear under (the face 4 rows too low; main had 19 over). chest_overflow iPad Text 100 "Gilded Spurs": face y711..761, 5 rows clear over, 1 under a tail's room: the face is high enough and the word stands 2 rows low of the middle (my model reads this face's foot 3 rows lower than his measure does).
+- (v) 16 cells, 1 fault (before: 11): computer Text 150 "Knight's Lance kind": face y403..446, 6 over, 1 under: high enough, the word 2 rows low, the same disagreement of the foot.
+- LOOKED AT: chest_peak_three computer, chest_overflow iPad, end_run_confirm computer (Enter beside CONFIRM), the boss's name in boss_bar/bar_twin and hud/hud_chest_arrow on the computer. No plate that grew lies over a neighbour in these. The other windows' stills were measured and not looked at.
+- THE PILLS GREW (STATED, composed figures): the pale pill on the computer 36 to 48 px high at Text 100 and 54 to 64 at Text 150; the pill under a boss's bar 47 to 53 on the computer, 66 to 76 on the sideways phone.
+
+NOT DONE: row 382 (Relics on the line of Weapons; a column of like plates) is not in this sha: it changes the row rule for every column of like plates and wants its own red and a whole run; T54. (w) and (v) are not CURED (the cells above). H3: in a live fight the name is laid on the sample's plate and 39 of 128 name and kind pairs on the computer are wider than its run (STATED, a probe; worst "Dread Gold-Thief on a Sand Strider" 560.9 px on 318.7): the tall name plate's work. H1, H2, the Evolved Forms chip, the bestiary's cut badge, the HUD under the hand, rows 364 to 379 and 385: after this child.
+
+A RED OF THE RUN BESIDE (12:44 to 1:09 PM, tests/ui + tests/app, on 7eec13e2f): tests/ui/carry.test.ts "the carry writes nothing under pipeline/compose/ ..." read 1,729 of 3,411 names laid aside; alone at 1:10 PM it passed. UNKNOWN why; the folder aside (out/work/carry-aside) is one folder for the whole run.
+
 ## T53, ONE SHA OVER THE LANDED MAIN 7e5612b0: reader 7's rows 310, 311, 361 to 363; reader 6's (A), (B), (C); bound (2); the cards clear of the slots; words_tall; G2's band that follows the scroll (written 11:19 AM MT, Dec 6, 2026)
 
 Branch `agent/screens-3-ink`. The sha is in the mail; this entry is in it. The whole run's figures are in the mail (taken on the sha that holds this entry). It takes 6a4b27d5 with it (that sha is an ancestor) and has main 7e5612b0 merged in (326e4f620; a merge, no rebase).

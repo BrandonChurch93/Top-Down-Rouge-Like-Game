@@ -54,6 +54,16 @@
 // A PUSH ON ITS OWN POINT: a body that stands on the very point its push comes from is pushed no way (a PICK,
 // ruled as built: see the clause). Where a weapon's push finds the body there on every bed that reaches the
 // stretch, that is the cell, and it reads that none is laid; a bed on which a push is laid is taken first.
+// THE START'S WINDOW IS STOOD OUT (rev f, Dec 6, 2026; the rider and field builder's finding of 11:07 AM MT
+// on his build of the lead's addendum 042, and the lead's word of 11:16 AM MT that the cure is this test's,
+// by its pick of his two ways). By the addendum's rule 1 a knight who has never steered takes no hurt in a
+// level's first teach_ride_caption_s seconds. The Steel line's pulse comes "on a hit that takes the rider's
+// health": before such a rider the made hit of this grid is turned away, no pulse comes, and a state a body
+// shows only inside that window (the Splitter's and the Burrower's first recovery) is beyond every bed
+// (MEASURED on his tree 2639947f: 638 cells, those two not reached). So every ride of the grid, a twin's
+// too, begins when that window is out: the rider has stood it out on the point the run starts him on, on
+// the empty bed (made_loop.ts, standOutStart, which says why it is not a touch of the stick), and the body
+// is put then. The steps of a ride are counted from there; no cell's step, bed or reading moved by it.
 // A STRETCH NO WEAPON WAS BROUGHT TO on any bed is no cell and is named, with why, in the grid's second line.
 // THE HARD SLOW of a giant is no behaviour of a roster: ./made_7e_hard_slow.test.ts.
 // Every number here is the data's, the state's or one the test itself hands in and reads back.
@@ -72,7 +82,7 @@ import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { checkRows, fusionRow, rowSetting } from './helper';
 import type { CheckRow } from './helper';
-import { LOOP_MS, carry, holdDrops, laySnare, made, put, snaresOf, step, whole } from './made_loop';
+import { LOOP_MS, carry, holdDrops, laySnare, made, put, snaresOf, standOutStart, step, whole } from './made_loop';
 import type { Made } from './made_loop';
 
 /** What the rounding may leave: a bound of the arithmetic, no number of the game. */
@@ -251,6 +261,8 @@ function layDown(m: Made): void {
 function ride(b: Behaviour, lay: Lay | null, at: number, end: number | null, steps: number | null, bed: Bed = HOME): Ride {
   const m = made(levelId({ land: b.land, level: FIRST }), null);
   const { state, ctx } = m.sim;
+  // Rev f: the start's window is stood out before a body is put.
+  standOutStart(m);
   const rider = state.rider.pos;
   // The body's health is its own times the rider's full health (the spawn's own scale): a case asks what a control
   // does, not who lives, and no tick of a weapon's row fells such a body; it is made whole before every step besides.
