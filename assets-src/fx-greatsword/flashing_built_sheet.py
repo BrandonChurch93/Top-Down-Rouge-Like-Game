@@ -49,6 +49,7 @@ S.OUT = HERE / 'proof'
 LUM = np.array([0.2126, 0.7152, 0.0722])
 FOUND = 8      # PICK of this script: the blow counts as found where it stands this much of 255 off the picture with no blow, in the mean across the shape
 LIGHTER = 0.005   # PICK of this script: the share of the blow's pixels that may be lighter (by more than 1 of 255) without the added light than with it before the script dies
+OTHER = 1.5    # PICK of this script: an earlier blow's place left out of the measures is its listed shape by this much of its width (a capsule) or of its arc (a sector)
 FAR = 0.8      # PICK of this script: the far end is the reach from this share of it to its end
 WHITE = 230    # PICK of this script (as on the sheet of four ways): a pixel is white where each channel is this or more
 BOX = (1.7, 1.7, 3.2, 0.1)   # PICK (as on the sheet of four ways): the box about a body, in its radius of the rules, about its ground point
@@ -74,6 +75,15 @@ def shape_of(still, look):
     return items[0] if items else None
 
 
+def others_of(still, look, item):
+    """The weapon's OTHER shapes the page listed as drawn on this still (an earlier blow whose picture still fades): one of each id."""
+    seen = {}
+    for i in still['drawn']['items']:
+        if i['look'] == look and i['id'] != item['id']:
+            seen.setdefault(i['id'], i)
+    return list(seen.values())
+
+
 def along_across(item, kind, shape, cut):
     """For every pixel of the piece: its place ALONG the reach as a share of it (0 at the knight's point or the capsule's start, 1 at the far end) and whether it lies INSIDE the shape."""
     h, w = shape[:2]
@@ -92,11 +102,18 @@ def along_across(item, kind, shape, cut):
     return s / length, across <= item['sizePx'], (ux, uy)
 
 
-def far_end(a, twin, item, kind, cut):
+def far_end(a, twin, item, kind, cut, others=()):
     """On the drawn still against its twin: the blow's lift (lum of 255, signed mean) in the far end and in the near half; the floor's own unevenness in the far end (the twin's);
     how far along the reach the blow is found; and the way the paint lies from the shape's start (the middle of what differs), against the shape's own way."""
     share, inside, way = along_across(item, kind, a.shape, cut)
     lift = (a.astype(float) - twin.astype(float)) @ LUM
+    # an earlier blow whose picture still fades on the still is not this blow: its own place (the shape the page listed, by OTHER of its width or arc) is left out of every measure
+    other = np.zeros(a.shape[:2], dtype=bool)
+    for o in others:
+        wide = dict(o, sizePx=o['sizePx'] * OTHER) if kind != 'sector' else dict(o, arc=o['arc'] * OTHER)
+        sh, ins, _ = along_across(wide, kind, a.shape, cut)
+        other |= ins & (sh >= -0.2) & (sh <= 1.3)
+    inside = inside & ~other
     far = inside & (share >= FAR) & (share <= 1.0)
     near = inside & (share >= 0.3) & (share < 0.6)
     if int(far.sum()) < 200 or int(near.sum()) < 200:
@@ -108,7 +125,7 @@ def far_end(a, twin, item, kind, cut):
     den = np.maximum(np.bincount(bins[ok], minlength=66), 1)
     prof = num / den
     found = np.nonzero(prof[:65] >= FOUND)[0]
-    moved = np.any(a != twin, axis=2)
+    moved = np.any(a != twin, axis=2) & ~other
     ys, xs = np.nonzero(moved)
     if len(xs) == 0:
         return None
@@ -117,7 +134,7 @@ def far_end(a, twin, item, kind, cut):
     return {'farLift': round(float(lift[far].mean()), 1), 'farLiftAbs': round(float(np.abs(lift[far]).mean()), 1), 'nearLift': round(float(lift[near].mean()), 1),
             'floorUneven': round(float((twin[far].astype(float) @ LUM).std()), 1), 'floorLum': round(float((twin[far].astype(float) @ LUM).mean()), 1),
             'foundTo': round(float((found.max() + 1) / 50), 2) if len(found) else 0.0, 'farPx': int(far.sum()),
-            'wayDot': round(float((mx * way[0] + my * way[1]) / norm), 3) if norm > 0 else 0.0, 'movedPx': int(moved.sum())}
+            'wayDot': round(float((mx * way[0] + my * way[1]) / norm), 3) if norm > 0 else 0.0, 'movedPx': int(moved.sum()), 'otherBlowsPx': int(other.sum())}
 
 
 def box_white(a, twin, b, cut):
@@ -155,7 +172,7 @@ def case(w, f, window):
             it = shape_of(js[key]['stills'][i], look)
             if (it is None) != (item is None) or (item and (abs(it['px'] - item['px']) > 1e-6 or abs(it['sizePx'] - item['sizePx']) > 1e-6)):
                 S.die(f'{where} {key} step {st["age"]}: the shape listed is not the one listed under ON')
-            m = far_end(pics[(key, i)], twins[(key, i)], item, kind, st['cut']) if item else None
+            m = far_end(pics[(key, i)], twins[(key, i)], item, kind, st['cut'], others_of(st, look, item)) if item else None
             steps[key].append(None if m is None else {'step': st['age'], 'tick': st['tick'], **m})
     # the step shown: where the far end stands the most off the picture with no blow under ON
     have = [i for i in range(n) if all(steps[key][i] for key in steps)]
@@ -281,7 +298,7 @@ def main():
             f'THE FAR END (a PICK of the script): the reach from {FAR * 100:.0f} percent of it to its end, inside the shape the page listed as drawn (a sector\'s radius from the knight\'s point, a capsule\'s length from its start). '
             f'FOUND (a PICK of the script): the furthest place along the reach where the blow stands, in the mean across the shape, {FOUND} or more of 255 off the picture with no blow. The step shown: of the steps shot, the one whose far end stands the most off under ON.',
             f'MEASURED on the drawn stills, {len(mine) * 6 * 4} read (three words and their twins with the blow\'s painter laying nothing, two floors, two windows, four steps of each blow): the six of a case are the same blow at the same ticks with the knight on the same pixel; '
-            f'no still shown equals its twin; no two pictures set side by side are equal (the least differ by {least:,} px); the paint lies the way the page listed the shape; under reduced and off {max(max(c["lighterThanOnPx"].values()) for c in mine.values())} pixels at the most are lighter than under on by more than 1 of 255 '
+            f'no still shown equals its twin; no two pictures set side by side are equal (the least differ by {least:,} px); the paint lies the way the page listed the shape (where an earlier blow\'s picture still fades on the still, its own listed place is left out of every measure); under reduced and off {max(max(c["lighterThanOnPx"].values()) for c in mine.values())} pixels at the most are lighter than under on by more than 1 of 255 '
             f'(by {max(max(c["lighterThanOnAtMost"].values()) for c in mine.values()):.1f} at the most), and ON is lighter by up to {rng([max(c["onLighterAtMost"].values()) for c in mine.values()])} of 255: the added light, which the rule takes away.',
             f'THE FAR END, of 255 off the picture with no blow, at the step shown: ON THE PALEST PAVING on {rng(shown("on", "farLiftAbs", "p"))}, reduced {rng(shown("red", "farLiftAbs", "p"))}, off {rng(shown("off", "farLiftAbs", "p"))} '
             f'(the paving\'s own unevenness there {rng(shown("on", "floorUneven", "p"))}); found out to {rng([v * 100 for v in shown("on", "foundTo", "p")])} percent of the reach under on, {rng([v * 100 for v in shown("red", "foundTo", "p")])} under reduced, '
