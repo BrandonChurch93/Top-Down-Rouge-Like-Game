@@ -170,7 +170,7 @@ def case(what, f, window, built):
         if what == 'holy':
             held = ([share], pic, m, word, lighter)
         else:
-            cells.append((f'THE CURE, A TRIAL: the paint at {share}, shot under {WORD[word]}. {m["offMean"]:.0f} off in the mean; found on {m["foundShare"] * 100:.0f} percent; {lighter}.', piece(pic)))
+            cells.append((f'THE CURE, A TRIAL: the paint at {share}, shot under {WORD[word]}. {m["offMean"]:.0f} off in the mean, {m["offMost"]:.0f} at the most; found on {m["foundShare"] * 100:.0f} percent; {lighter}.', piece(pic)))
     if held is not None:
         shares_held, pic, m, word, lighter = held
         if len(shares_held) != 3:
@@ -187,7 +187,7 @@ def case(what, f, window, built):
                           f'{lighter}.', piece(pic)))
     m = measure(on, 'on')
     out['cells']['on'] = m
-    cells.append((f'ON, BUILT, unchanged by the cure. {m["offMean"]:.0f} off in the mean; found on {m["foundShare"] * 100:.0f} percent.', piece(on)))
+    cells.append((f'ON, BUILT, unchanged by the cure. {m["offMean"]:.0f} off in the mean, {m["offMost"]:.0f} at the most; found on {m["foundShare"] * 100:.0f} percent.', piece(on)))
     if what == 'storm':
         pic = get('trial2', 'on', 'shown')
         m = measure(pic, 'on')
@@ -199,7 +199,7 @@ def case(what, f, window, built):
         lit = {k: round(float(((p.astype(float) - twin['on'].astype(float)) @ LUM)[disc].mean()), 1) for k, p in (('today', on), ('offer', pic))}
         whole = {k: int(np.any(p != twin['on'], axis=2).sum()) for k, p in (('today', on), ('offer', pic))}
         out['cells']['offer'] = dict(m, knightDiscLit=lit, changedPx=whole, knightDiscRadiusPx=round(kn['sizeL'] * ref['pxPerL'], 1))
-        cells.append((f'AN OFFER THAT CHANGES ON (a trial): the crackles at {offer()} of today\'s size, more of them on the same rim. Over the knight\'s own disc the picture is lighter by {lit["offer"]:.0f} of 255 in the mean (today {lit["today"]:.0f}); '
+        cells.append((f'AN OFFER THAT CHANGES ON (a trial): the crackles at {offer()} of today\'s size, more of them on the same rim. Over the knight\'s own disc (the one the page lists for him, {kn["sizeL"] * ref["pxPerL"]:.0f} px about his point) the picture is lighter by {lit["offer"]:.0f} of 255 in the mean (today {lit["today"]:.0f}); '
                       f'{whole["offer"]:,} px changed (today {whole["today"]:,}).', piece(pic)))
     return out, cells
 
