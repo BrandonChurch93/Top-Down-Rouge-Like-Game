@@ -79,6 +79,21 @@ def most_perS():
     return v, {w: f"{p[w]['file']} l.{p[w]['line']}" for w in v}
 
 
+def holds():
+    """The plan's lengths of a hold by their names (src/data/settings.json, made from the plan): the status' freeze, the
+    time no freeze takes him after it, the Phial's freeze; and the rules' ticks a second."""
+    s = json.load(open(os.path.join(ROOT, 'src', 'data', 'settings.json')))
+    return {k: s[k]['value'] for k in ('status_freeze_s', 'status_freeze_immunity_s', 'phial_freeze_s', 'sim_step_hz')}
+
+
+def most_in(seconds, per_s):
+    """The most flashes that can begin in a hold of `seconds` where one may begin every 1 / per_s seconds."""
+    n = 0
+    while per_s > 0 and n / per_s < seconds:
+        n += 1
+    return n
+
+
 def case_of(c, font, probe):
     """One window and one word: (the record's case, the picture of it, the line of its measure)."""
     window, word, hit = WINDOWS.get(c['window'], c['window']), c['word'], c['hit']
@@ -90,6 +105,9 @@ def case_of(c, font, probe):
     starts = begun(flags)
     # the most flashes begun in any one second of the ticks noted
     most = max(sum(1 for s in starts if n <= s < n + second) for n in range(max(1, len(ticks) - second + 1)))
+    # the flashes begun on a tick the rules hold him, and the length of each run of flagged ticks
+    in_hold = [s for s in starts if held[s]]
+    runs = sorted({next((m for m in range(s, len(flags)) if not flags[m]), len(flags)) - s for s in starts})
     cells = []
     for t in ticks[:second]:
         if 'file' not in t:
@@ -117,7 +135,7 @@ def case_of(c, font, probe):
         'hit': {k: hit[k] for k in ('tick', 'id', 'key', 'weapon', 'until', 'flash', 'tried', 'pxPerL')},
         'ticksNoted': len(ticks), 'ended': c.get('ended'),
         'withTheFlag': sum(flags), 'held': sum(held), 'heldWithTheFlag': sum(1 for f, h in zip(flags, held) if f and h),
-        'flashesBegun': len(starts), 'flashesBegunAt': starts, 'mostBegunInOneSecond': most,
+        'flashesBegun': len(starts), 'flashesBegunAt': starts, 'mostBegunInOneSecond': most, 'flashesBegunWhileHeld': len(in_hold), 'ticksOfAFlash': runs,
         'firstSecond': {
             'stills': len(cells), 'withTheFlag': sum(1 for x in cells if x['flash']), 'held': sum(1 for x in cells if x['held']), 'flashesBegun': len(in_second),
             'heldWithTheFlag': {'ticks': len(fh), 'meanL': mean([x['meanL'] for x in fh]), 'nearWhitePctMean': mean([x['nearWhitePct'] for x in fh]), 'nearWhitePctMost': max([x['nearWhitePct'] for x in fh], default=None)},
@@ -132,7 +150,7 @@ def case_of(c, font, probe):
     fact['firstSecond']['meanLFlagOverNoFlagHeld'] = dl
     line = (f"{window}, Flashing {word}, from tick {hit['tick']} (body {hit['id']}, hit by {hit['weapon']}): {len(ticks)} ticks noted"
             + (f" (ended: {c['ended']['why']})" if c.get('ended') else '')
-            + f": {sum(flags)} with the flag of a hit, {sum(held)} held, {len(starts)} flashes begun, the most in any one second {most}."
+            + f": {sum(flags)} with the flag of a hit, {sum(held)} held, {len(starts)} flashes begun (each of {' or '.join(str(r) for r in runs)} ticks), {len(in_hold)} of them while the rules held him, the most in any one second {most}."
             + f" The first second: {fs['flashesBegun']} begun, {fs['withTheFlag']} of {fs['stills']} ticks with the flag ({round(100 * fs['withTheFlag'] / fs['stills'], 1)} %), {fs['held']} held;"
             + f" held with the flag: mean L* {fs['heldWithTheFlag']['meanL']}, near white {fs['heldWithTheFlag']['nearWhitePctMean']} % (the most {fs['heldWithTheFlag']['nearWhitePctMost']} %);"
             + f" held without it: mean L* {fs['heldWithout']['meanL']}, near white {fs['heldWithout']['nearWhitePctMean']} %"
@@ -195,6 +213,7 @@ def main():
     font = ImageFont.load_default(size=17)
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
     per, lines_of = most_perS()
+    hold = holds()
     cases, blocks, lines = [], [], []
     for c in said['cases']:
         fact, block, line = case_of(c, font, probe)
@@ -204,10 +223,10 @@ def main():
             blocks.append((c['window'], c['word'], block, line))
     if not blocks:
         stop(f'no case of {PART} holds a hit on a held body: ' + ' '.join(lines))
-    return said, cases, blocks, lines, per, lines_of
+    return said, cases, blocks, lines, per, lines_of, hold
 
 
-def write(said, cases, blocks, lines, per, lines_of, fault=None):
+def write(said, cases, blocks, lines, per, lines_of, hold, fault=None):
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):
@@ -221,6 +240,7 @@ def write(said, cases, blocks, lines, per, lines_of, fault=None):
             "MEASURED (this sheet): " + line,
             "MEASURED (the other three): " + ' '.join(l for l in lines if l != line),
             f"THE PLAN: the scene lets one body begin at most {per['on']} flashes a second with Flashing on and {per['reduced']} with Flashing reduced (src/data/views.json, hitFlashMostPerS; {lines_of['on']} and {lines_of['reduced']}); game-plan/GAME-PLAN-settings.md l.96, \"0.05 s local warm-white hit pulse\"; l.97, \"enemy HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse\". Near white: a pixel whose darkest channel is at least {NEAR_WHITE}; mean L* and near white are of the inner half of the box.",
+            f"THE MOST THE PLAN LETS IN ONE HOLD (reckoned from the plan's names, not seen in this ride): a hold of the status lasts status_freeze_s = {hold['status_freeze_s']} s and he cannot be held again for status_freeze_immunity_s = {hold['status_freeze_immunity_s']} s; a Phial's lasts phial_freeze_s = {hold['phial_freeze_s']} s (src/data/settings.json). So at most {most_in(hold['status_freeze_s'], per['on'])} flashes can begin in one hold of the status with Flashing on and {most_in(hold['status_freeze_s'], per['reduced'])} with reduced; {most_in(hold['phial_freeze_s'], per['on'])} and {most_in(hold['phial_freeze_s'], per['reduced'])} in a Phial's.",
             "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): not yet said: the sheet is looked at whole first.",
             "THE SHEET'S FLOOR is land 1's painted floor as the game draws it.",
             STATUS,
@@ -235,7 +255,9 @@ def write(said, cases, blocks, lines, per, lines_of, fault=None):
         print(f'WROTE {file} ({size} bytes)')
     record = {'tree': said['tree'], 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'], 'part': PART, 'seed': said['seed'], 'level': said['level'], 'starter': said['starter'], 'rider': said['rider'],
               'from': said['from'], 'within': said['within'], 'tries': said['tries'], 'seconds': said['seconds'], 'boxL': said['boxL'], 'nearWhiteFrom': NEAR_WHITE, 'seenOver': D.SEEN,
-              'mostPerS': per, 'mostPerSFrom': lines_of, 'cases': cases, 'sheets': sheets}
+              'mostPerS': per, 'mostPerSFrom': lines_of, 'holds': hold,
+              'mostBegunInOneHold': {'status': {w: most_in(hold['status_freeze_s'], per[w]) for w in ('on', 'reduced')}, 'phial': {w: most_in(hold['phial_freeze_s'], per[w]) for w in ('on', 'reduced')}},
+              'cases': cases, 'sheets': sheets}
     name = f'held-strip-{PART}.json'
     json.dump(record, open(os.path.join(PROOF, name), 'w'), indent=1)
     open(os.path.join(PROOF, name), 'a').write('\n')
