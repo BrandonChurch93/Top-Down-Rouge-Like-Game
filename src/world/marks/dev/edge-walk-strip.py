@@ -90,6 +90,8 @@ def wrap(draw, text, f, width):
 def steps_word(a):
     if a.first is not None and a.last is not None:
         return f"from {a.first} to {a.last}"
+    if a.first is None and a.last is None:
+        return "of the walk"
     return f"from {a.first} on" if a.first is not None else f"up to {a.last}"
 
 
@@ -105,6 +107,8 @@ def main():
     # --to N: the strip shows the steps up to N (every count is still of all the steps).
     ap.add_argument("--to", dest="last", type=int, default=None)
     ap.add_argument("--zoom", type=int, default=1)
+    # Every so many steps a column, counted from the first step shown (the counts stay of all the steps).
+    ap.add_argument("--every", type=int, default=1)
     # --lay closing: the stills are of dev/edge-still.mjs --closing N (the disk with a notch and one hound
     # walking across the place where its two sides meet): the strip's title and its word of the lay say so.
     ap.add_argument("--lay", default="walk", choices=["walk", "closing"])
@@ -212,13 +216,14 @@ def main():
     # What is shown: the steps from --from on, each pixel --zoom by --zoom.
     big = lambda im: np.repeat(np.repeat(im, a.zoom, axis=0), a.zoom, axis=1)
     cell_w = max(r[4][0].shape[1] for r in rows) * a.zoom
-    shown = lambda t: (a.first is None or t >= a.first) and (a.last is None or t <= a.last)
+    began = a.first if a.first is not None else min(t for r in rows for t in r[3])
+    shown = lambda t: (a.first is None or t >= a.first) and (a.last is None or t <= a.last) and (t - began) % a.every == 0
     n_steps = max(len([t for t in r[3] if shown(t)]) for r in rows)
     width = EDGE * 2 + n_steps * cell_w + (n_steps - 1) * GAP
     probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     s0 = rows[0][6]
     notes = [
-        f"{CLOSING_WORD.format(way=WAYS[way]) if a.lay == 'closing' else WALK_WORD} {WINDOWS.get(a.window, a.window)} {s0['width']}x{s0['height']}, {s0['pxPerL']:.1f} px to one L, {'TRUE SIZE' if a.zoom == 1 else f'AT {a.zoom}00 PERCENT (each pixel {a.zoom} by {a.zoom}, nothing smoothed)'}{'' if a.first is None and a.last is None else f', the steps {steps_word(a)} (the counts are of all the steps)'}. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
+        f"{CLOSING_WORD.format(way=WAYS[way]) if a.lay == 'closing' else WALK_WORD} {WINDOWS.get(a.window, a.window)} {s0['width']}x{s0['height']}, {s0['pxPerL']:.1f} px to one L, {'TRUE SIZE' if a.zoom == 1 else f'AT {a.zoom}00 PERCENT (each pixel {a.zoom} by {a.zoom}, nothing smoothed)'}{'' if a.first is None and a.last is None and a.every == 1 else f', {"the steps" if a.every == 1 else f"every {a.every} steps"} {steps_word(a)} (the counts are of all the steps)'}. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
         "Each floor, two rows, a column a step of the game's clock: ABOVE the picture as built; UNDER it THE EDGE read from the drawn pictures (every pixel in which the picture differs from the same with the edges' listing not laid): black where it stood at the step before too, red where it came, blue where it went.",
         "MEASURED by this script before it wrote the strip (two steps that are one picture, or a step with no edge, stop it):",
     ] + measured + ([a.word] if a.word else [])

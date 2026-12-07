@@ -4,6 +4,95 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 116 (DEV ALONE, RIDES IN NO ROUND): THE HOUND'S WAYS UP, ACROSS AND OVER THE SIDES ON SHEETS, HELD, ON THE CURE (Dec 7, 2026; written 2:09 PM MT, clock read)
+
+The lead's word of Dec 7, 11:01 AM MT ("YOUR SHEETS of the hound from under the tip and across the sides: YES, on
+their own branch, dev files alone; they do not ride") and of 1:43 PM ("Q2: YES, the hounds ways on sheets, their
+own branch, dev alone"). Branch agent/world-marks-join-ways, ONE commit over MARKS 115's hand-in
+1db8eb28a8287f99031b5fc81ad386cefd597ecd (handed in, not yet looked at: this branch is NOT a hand-in for a
+round and nothing builds on it). The painter is MARKS 115's, untouched: no file of src/world/marks but
+dev/edge-walk-strip.py moves, no test moves, no data, no MANIFEST, no ride.
+
+WHAT MOVED
+- src/world/marks/dev/edge-walk-strip.py: `--every K` (a column every K steps, counted from the first step
+  shown; every count stays of all the steps; the strip's head says so), and the head says "of the walk" where
+  neither --from nor --to is given.
+- Six sheets in assets-src/marks/proof/ (each under 3 MB, added with git add --sparse), every one HELD (the
+  Screen shake handed as none, said on the sheet), hand-set on the dev lay (dev/edge-lay.ts, CLOSING_LAY: a disk
+  with a notch by the numbers of the Toll Returns' card, NOT the lord's own mark; one cut of the Greatsword
+  over the join, its time held; one plain hound at the data's walking speed), dark floor LA1.1, drawn in
+  software (SwiftShader): the GPU is UNKNOWN.
+  - `Dusk Knight - marks 115 the hound up onto the tip from under it, wide, step by step, the cure, HELD - 3130x874.png`
+    and `..., phoneUpright, ... - 3750x958.png`: the steps -4 to 15 of 32 (from -16), every step.
+  - `Dusk Knight - marks 115 the hound from the left across the join, wide, step by step, the cure, HELD - 4302x596.png`
+    and `..., phoneUpright, ... - 5166x628.png`: 48 steps (from -16), a column every 4.
+  - `Dusk Knight - marks 115 the hound from the left across the two sides, wide, step by step, the cure, HELD - 4302x614.png`
+    and `..., phoneUpright, ... - 5166x628.png`: 48 steps (from -16), a column every 4.
+  Each sheet: above, the picture as built at TRUE SIZE; under it THE EDGE read back from the DRAWN pictures
+  (every pixel in which the picture differs from the same with the edges' listing not laid): black where it
+  stood at the step before too, red where it came, blue where it went. On the sheets of every 4 steps the red
+  and the blue are against the step just before the column, which is not on the sheet (said on the sheet).
+
+MEASURED (the strip script, before it wrote each sheet): no two steps of a walk are one picture and no step is
+without an edge: the script stops and writes no sheet otherwise; six sheets written, none stopped.
+
+STATED (the script's own counts of the drawn stills, all the steps of each walk; no test holds them; computer /
+upright phone; the logs out/work/marks/run/ways-strip-<way>-<window>.log, not committed):
+- UP (from under the tip, out of the mark, onto the tip): the edge holds 258 to 1303 / 378 to 1889 px a step;
+  the most edge px that change in one step 240 / 350 (the step 13 to 14, the last of the tip going under the
+  body); px in which what the listing lays moves by more than a tenth of the scale in one step: at most 11
+  (the step 2 to 3) / 10 (the step 3 to 4). 70 / 98 px are bare for the step 7 alone and 70 / 97 px are edge
+  for the step 8 alone (the blue ends of the step 7, the red ends of the step 8, the blue of the step 9 on both
+  sheets): the lines' ends go, come and go again in three steps.
+- ACROSS (from the left over the join itself): 685 to 1070 / 983 to 1538 px; the most that change in one step
+  174 / 247 (the step 7 to 8); the steps -3 to -2, 13 to 14 and 20 to 21 hold 153 / 216, 97 / 141 and 152 / 217;
+  more than a tenth of the scale in one step: at most 6 / 8 px. The join stands in two pieces from the step -3
+  to the step 21 and is one piece before and after.
+- OVER THE SIDES (from the left across the two sides above the join): 626 to 1015 / 932 to 1502 px; the most
+  that change in one step 128 / 195 (the step 7 to 8); more than a tenth of the scale: at most 8 / 17 px.
+  Here the edge UNCUT changes too (0 to 138 / 202 px a step): the hound's body under a line.
+- No place of more than 17 px moves by more than a tenth of the scale in any one step of the three ways. The
+  "strength a step" series printed on the sheets are of those few scattered single pixels along a line's side
+  (they read above 1 and under 0): they tell nothing of a pop and I claim nothing from them.
+
+WHAT THE SHEETS SHOW (looked at; see LOOKED)
+- The step 7 to 8 is the greatest change of ACROSS and of OVER THE SIDES and the one back-and-forth of UP (and
+  it is the one step left of the walk DOWN in MARKS 115, Q1). STATED from the counts and the red of the step 8.
+  That it is the hound's box following his drawn frame is my reading of MARKS 115's figure (his box's upper
+  side moves 11.3 px in that step, his walk 4.3 px): not measured anew here, UNKNOWN on these ways. The cause
+  of ACROSS's three other great steps (-3 to -2, 13 to 14, 20 to 21) is UNKNOWN.
+- OVER THE SIDES: where no weapon's shape lies over the line, a hound crossing a side shows no cut and no fade:
+  the listing's line beside him is the ground's own line again, pixel for pixel, and his body covers it as a
+  body covers the ground. The fade is seen only above a weapon's shape. What changes on this sheet is at the
+  end of the listed line where the cut's rim crosses the right side (the blue patch of the step 8) and single
+  pixels far up the sides.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds; the pictures as built on the sheets)
+- parts pass through each other: UP, the steps 11 to 15: the pale line of the tip is drawn over the hound's
+  back while the dark line stops short of him (named before; (c) LEAVE IT was said of a crowd).
+- visible seam or edge: UP the steps 4 to 10 and ACROSS the steps -3 to 21: the dark line ends short of the
+  hound in a dim stretch and the wedge's point stands open while the pale line under it is whole.
+- flicker or pop: the step 7 to 8, in the counts; whether a player sees it is UNKNOWN (no film of these ways,
+  none watched in motion).
+- NOT SEEN ANEW here: the line dim beside a body that does not touch it (named in 115): the edge row of these
+  sheets is on or off and shows no dimness.
+
+LOOKED: UP wide, both halves at 100 percent and the steps 8 to 15 at 200; UP phone, the right half at 100;
+ACROSS wide, all three thirds at 100 and five columns cut out at 100; ACROSS phone, the middle third; OVER THE
+SIDES wide, all three thirds; phone, the middle third. NOT LOOKED AT: the left halves and outer thirds of the
+three phone sheets; no sheet in motion.
+
+RUN on this tree (the script's change aside, MARKS 115's tree), each alone and niced, nothing beside it on the
+machine: the LIST 192 files, 3,376 passed / 0 failed / 0 skipped (182 s); tsc exit 0, no line. NOT RUN: the
+whole npm test; the build (no file the build reads moved); tests/world/marks alone (it is inside the LIST); no
+ride (NOT PLAYED). src/data/MANIFEST.json not moved. Free space 4.3 GB.
+
+Takes: 0 made, 0 kept (code alone). Start 2:32 AM MT Dec 3; 6,279 working minutes at the writing.
+
+NOT DONE: these ways as a film; the ways with elites, on the phone lying, on a pale floor; a test that holds
+any count above; the sheets of the walk DOWN remade with --every; everything of MARKS 115's NOT DONE list.
+
+
 ## MARKS 115: THE POP CURED BY THE NEAREST-BOX LAW; THE LAYING'S TIME CURED; ONE FILM, AS BUILT BESIDE THE CURE (Dec 7, 2026; written 1:40 PM MT, clock read)
 
 The lead's order of Dec 7, 11:01 AM MT: "THE POP ... BUILD IT, YOUR PICK. The strength of a place by the nearest
