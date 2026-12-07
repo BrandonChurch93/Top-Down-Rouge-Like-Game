@@ -1151,6 +1151,16 @@ const FADE_PLATES = new Set((tailPlates as unknown as { fades: string[] }).fades
 /** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`), each as its screen and its part. */
 /** THE BUTTONS ON WHICH TWO WORDS STAND ONE OVER THE OTHER AS ONE BLOCK (src/ui/tail-plates.json `stacks`; held by tests/ui/stacked-words.test.ts). */
 const STACK_PLATES = new Set((tailPlates as unknown as { stacks: { parts: string[] } }).stacks.parts);
+/**
+ * THE MARKS THE LOWER WORD OF SUCH A PLATE MAY CARRY WHATEVER IT READS NOW, by part (src/ui/tail-plates.json `stacks.figures`: a stat's figure is a count, and a count
+ * carries its thousands' mark from a thousand on). The kit builder's reader on e458d8bb (Dec 7, 2026, 12:40 AM MT): the comma of "2,014" on the Kills plate of Defeat,
+ * its foot at the plate's lower gold line. THE BLOCK CLOSES: on such a plate the block keeps the middle of the face, and where the mark's foot would keep fewer than
+ * `TAIL_CLEAR_PX` whole points of the plate's ground over its gold line, the two words come a point nearer each other (the upper down, the lower up, so the middle of
+ * their ink holds) until it keeps them, as long as the upper word keeps the room of the face's deepest tail and `TAIL_CLEAR_PX` rows over the lower word's capitals.
+ * The room is left whatever the figure reads, so that like plates in one row keep one line and a figure that grows does not move its plate's words (the lead's ruling
+ * THE WORD HOLDS: "fixed by the plate and the Text size, never by the letters of the word"). Held by tests/ui/stacked-words.test.ts.
+ */
+const STACK_FIGURES = (tailPlates as unknown as { stacks: { figures?: Record<string, string> } }).stacks.figures ?? {};
 /** From how many rows high a block is not lifted for its tail (the lead's ruling THE WORD HOLDS: "Where that line would stand 3.0 or more high, the plate is too short for its letters: list it [...] and leave the line"). */
 export const TOO_HIGH_ROWS = 3;
 const BOXED_PLATES = new Set(Object.entries((tailPlates as unknown as { boxed: Record<string, string[]> }).boxed).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
@@ -1418,6 +1428,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   // word's capitals' top to the lower word's baseline, stands on the middle of the face. WHERE THE LOWER WORD HOLDS A TAIL that so keeps fewer than 2 clear rows, the block
   // rises a point at a time until it keeps them, as long as it then stands less than `TOO_HIGH_ROWS` high (half of the rows under its baseline less the rows over its
   // capitals) with its capitals on the face; a plate that asks more is too short for two lines and a tail (listed by the test): the block keeps the middle.
+  // On a plate whose figure may carry a mark that hangs (`STACK_FIGURES`: a stat's count and its comma) the block keeps the middle and CLOSES for the mark's room instead.
   // Left as laid: a word of more lines than one, a word not in its box's middle, a word the painter draws smaller than its size, a plate that tells no face.
   for (const [on, n] of count) {
     const plate = items[on]!;
@@ -1432,6 +1443,20 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     const unit = upper.unit;
     if (face === null || caps === null || first === null || last === null || unit === undefined) continue;
     let dy = Math.round(((face.top + face.foot) / HALF - (first - caps + last) / HALF) / unit) * unit;
+    const marks = STACK_FIGURES[plate.piece.part];
+    if (marks !== undefined) {
+      // THE BLOCK CLOSES for the mark its figure may carry (`STACK_FIGURES`): the middle holds.
+      const [ground, hang, under] = [kit.ground(plate), hangOf(lower.text + marks, lower.sizePx, lower.weight), capsOf(lower.sizePx, lower.weight)];
+      let close = 0;
+      if (ground !== null && hang !== null && under !== null) {
+        const foot = litRows(ground).last;
+        const least = (deepTail(upper.sizePx, upper.weight) ?? 0) + TAIL_CLEAR_PX;
+        while (foot - tailRow(last + dy - close, hang) < TAIL_CLEAR_PX * unit && last - close - unit - under - (first + close + unit) >= least) close += unit;
+      }
+      if (dy + close !== 0) upper.rect = { ...upper.rect, y: upper.rect.y + dy + close };
+      if (dy - close !== 0) lower.rect = { ...lower.rect, y: lower.rect.y + dy - close };
+      continue;
+    }
     const tail = tailOf(lower.text, lower.sizePx, lower.weight);
     if (tail !== null) {
       const lit = litRows(face, FADE_PLATES.has(plate.piece.part));

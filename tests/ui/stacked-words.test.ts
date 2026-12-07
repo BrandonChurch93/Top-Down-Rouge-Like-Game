@@ -58,9 +58,9 @@ interface Stack {
   /**
    * On a plate whose figure may carry a mark that hangs (`figures`): the clear rows of the plate's ground, to the last row before its gold line, under that mark's foot
    * whatever the figure reads; the rows between the upper word's line and the lower word's capitals; and the least such rows the upper word's line asks (the room of
-   * the face's deepest tail and 2 rows). null on every other plate.
+   * the face's deepest tail and 2 rows); and how far the two words' boxes lap (the files lay them apart: boxes that lap are a block that closed). null on every other plate.
    */
-  mark: { clear: number; gap: number; least: number } | null;
+  mark: { clear: number; gap: number; least: number; lap: number } | null;
   /** The pixels of a point in the file's window. */
   unit: number;
   /** The row of like plates the block stands in (its file, its piece, its plate's top), and the baselines of its two words. */
@@ -111,7 +111,10 @@ beforeAll(async () => {
         const edge = EDGES[plate.piece.part];
         const [upper, lower] = [...words].sort((p, q) => p.rect.y - q.rect.y) as [Word, Word];
         if (edge?.flat === undefined || upper.lines !== 1 || lower.lines !== 1 || (upper.told?.length ?? 1) > 1 || (lower.told?.length ?? 1) > 1) continue;
-        if (upper.valign !== 'middle' || lower.valign !== 'middle' || lower.rect.y < upper.rect.y + upper.rect.height - HAIR) continue;
+        // One over the other: the lower word's box under the upper's; on a plate whose block closes for its figure's mark (`figures`) the two boxes may lap, and the lower's middle is under the upper's foot.
+        const lap = upper.rect.y + upper.rect.height - lower.rect.y;
+        const closes = STACKS.figures[plate.piece.part] !== undefined;
+        if (upper.valign !== 'middle' || lower.valign !== 'middle' || (closes ? lower.rect.y + lower.rect.height / HALF < upper.rect.y + upper.rect.height - HAIR : lap > HAIR)) continue;
         seen.set(plate.piece.part, seen.get(plate.piece.part) ?? `${screen}/${name}`);
         if (STACKS.parts.includes(plate.piece.part) && DEAD_PLATE[plate.piece.part] !== undefined) for (const word of [upper, lower]) dying.add(word.text);
         if (!STACKS.parts.includes(plate.piece.part) && plate.piece.part !== STAT_PLATE) continue;
@@ -132,7 +135,7 @@ beforeAll(async () => {
           over: first - Math.round(caps) - rows.first, under: rows.last - (last - 1),
           off: (first - caps + last) / HALF - (face.top + face.foot) / HALF,
           clear: tail === null ? null : rows.last - tailRow(last, tail),
-          mark: marks === undefined || last === null || first === null ? null : { clear: ground!.last - tailRow(last, hang!), gap: last - figure! - first, least: deep! + TAIL_CLEAR_PX },
+          mark: marks === undefined || last === null || first === null ? null : { clear: ground!.last - tailRow(last, hang!), gap: last - figure! - first, least: deep! + TAIL_CLEAR_PX, lap },
           row: `${screen}/${name} ${plate.piece.part} y${plate.rect.y}`, lines: [first, last],
         });
       }
@@ -231,9 +234,9 @@ describe('two words, one over the other, alone on one button', () => {
     const said = (s: Stack): string => `${told(s)}; ${s.mark!.clear} clear rows of the ground under the mark, ${s.mark!.gap.toFixed(1)} rows between the two words (least ${s.mark!.least.toFixed(1)})`;
     const near = marked.filter((s) => s.mark!.clear < TAIL_CLEAR_PX * s.unit);
     const tight = marked.filter((s) => s.mark!.gap < s.mark!.least - HAIR);
-    // Closed a point too far: a point wider the mark would still keep its rows (no carried plate has such room unclosed; one that comes to have it is told here and named apart then).
-    const wide = marked.filter((s) => s.mark!.clear - s.unit >= TAIL_CLEAR_PX * s.unit);
-    console.log(`stacked-words: the mark of a figure (${Object.entries(STACKS.figures).map(([part, marks]) => `${part} "${marks}"`).join(', ')}): ${marked.length} blocks; the least clear rows of the ground under it ${Math.min(Infinity, ...marked.map((s) => s.mark!.clear))} (asked: ${TAIL_CLEAR_PX} points); the least rows between the two words ${Math.min(Infinity, ...marked.map((s) => s.mark!.gap)).toFixed(1)}; e.g. ${marked.filter((_, i) => i % (HALF + 1) === 1).slice(0, HALF + 1).map(said).join(' | ')}`);
+    // Closed a point too far: its boxes lap, and a point wider the mark would still keep its rows.
+    const wide = marked.filter((s) => s.mark!.lap > HAIR && s.mark!.clear - s.unit >= TAIL_CLEAR_PX * s.unit);
+    console.log(`stacked-words: the mark of a figure (${Object.entries(STACKS.figures).map(([part, marks]) => `${part} "${marks}"`).join(', ')}): ${marked.length} blocks; the least clear rows of the ground under it ${Math.min(Infinity, ...marked.map((s) => s.mark!.clear))} (asked: ${TAIL_CLEAR_PX} points); the least rows between the two words ${Math.min(Infinity, ...marked.map((s) => s.mark!.gap)).toFixed(1)}; closed (their boxes lap): ${marked.filter((s) => s.mark!.lap > HAIR).length}; e.g. ${marked.filter((_, i) => i % (HALF + 1) === 1).slice(0, HALF + 1).map(said).join(' | ')}`);
     expect(marked.length).toBeGreaterThan(0);
     expect(marked.filter((s) => s.part === STAT_PLATE).length).toBeGreaterThan(0);
     expect(near.slice(0, 6).map(said), `${near.length}`).toEqual([]);
