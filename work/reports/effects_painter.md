@@ -1,5 +1,37 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 9:30 AM MT: THE OGRE'S SHUFFLE DUST IN THE GAME: the painter of the look T for the ring `shuffleDust`, red first, ONE child of the scene's DUST rev 1 350c7457, with one sheet of the game
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ORDER (the lead, 8:42 AM MT): "YOURS: look T AS IT IS (ruled 7:55 AM) for shuffleDust, red first, ONE sha over 350c7457 and over nothing else: do NOT lay ab036377 under it ... WITH IT: one still of the GAME at true size, a real step of the Siege-Breaker Ogre in a ride of land 1 ..., on the darkest floor and the palest paving, computer and upright phone, and your own list of faults."
+
+THE BRANCH: `agent/world-effects-dust`, made from 350c7457550c74de7fbe3312858fd4b6dc24c57c alone (main c1274b26 under it by the scene builder; nothing of ab036377, nothing of my drafts on `agent/world-effects`). This report file is therefore the landed main's older one with this entry on top; the newer entries live on `agent/world-effects` and a later merge of the two closes by hand, both kept.
+
+WHAT IT HOLDS
+- RED FIRST: commit b1521458f, tests/world/effects/shuffle-dust.test.ts (MEASURED red: 1 file failed, no test run: no module of the look).
+- THE PAINTER: commit 69aa54131, src/world/effects/ogre.ts (`shuffleDust`, `shuffleBoot`, `SHUFFLE_DUST_LOOK`, `SHUFFLE_DUST_FRAMES`, the look's shares in `SHUFFLE_DUST`) and one line in src/world/effects/index.ts for ('ring', 'shuffleDust'), right after the stone bounce's. NO TAKE, NO NEW FRAME: the steel part's two kept dust pieces (`fx-steel/dust-1`, `fx-steel/dust-2`). No number of the game typed: place, radius and life are the item's.
+- IT IS T: MEASURED by a one-off test (not committed) that the game's painter lays what the dev page's way T laid, call for call (5,400 calls: 3 radii, 6 bearings, both ways, 41 shares of the life).
+- THE SETTINGS: Reduce motion: the cloud whole, the same lay (ruling 5:57 AM (c): "under Reduce Motion the cloud whole, the clods dropped"; the clods are out by the ruling of 6:47 AM; the item carries flags 0 and the painter reads none). Flashing Reduced and Off: the same lay as On (PICK by game-plan/GAME-PLAN-settings.md l.36, which names pulses of light and bright flashes: this is paint, laid by no adding; the scene lists the same item under every word).
+- THIS COMMIT: two older tests of my folder restated for the one line more on the kind `ring` (tests/world/effects/rings.test.ts, steel.test.ts: they hold the list of lines; MEASURED red before the restating, 2 failed), one test more that the line named is the look's own painter; the dev page's readers for the sheet (src/world/effects/dev/dev.ts: shuffleDustSaid, shuffleDustTwin, shuffleStandHere; still.mjs: --dustride, --duststand); the sheet's script, the sheet, its measures and the faults (assets-src/fx-ogre/).
+- src/data/MANIFEST.json: NOT MOVED. No stored ride touched. public/assets and packs.json: not touched.
+
+THE SHEET (assets-src/fx-ogre/shuffle_dust_game_sheet.py; proof/Dusk Knight - The Ogres shuffle dust IN THE GAME ... - main c1274b26 - 2486x1918.png, 2,791,342 B; cuts at 100 percent)
+- HIS REAL STEP: a ride of level 1.3 of the dev page (seed 20261202), his own fight. The SCENE listed the rings: computer 3 steps in ticks 15380 to 15679 (15434, 15580, 15609), upright phone 2 in ticks 14950 to 15149 (15015, 15046). Shown: the last of each, 4 and 10 ticks on, each still with its twin (the same tick, the look painted by nothing).
+- THE TWO OTHER FLOORS ARE A STAND-IN, SAID PLAINLY: a real step of his happens only in his own fight, on his arena's floor; the dev page's ride reaches no Ogre on level 1.1 or 1.5 (MEASURED on the earlier sheets by a scan to ticks 30000 and 45000: 0 steps heard). There the game's own painter is laid on a twin ring beside the rider, NO OGRE STANDS, and every measure is read back from the drawn picture. The scene tests of the scene builder ride LA1.1 in the rules; no picture of that ride exists on the dev page. NOT DONE: a real step on those two floors.
+- MEASURED by the script on the drawn stills, 12 sets (2 windows x (2 real + 4 stand-in)): each still differs from its twin (2,113 to 3,477 px), and is its twin pixel for pixel outside 4 radii of the boot; no px darker than the twin by the found mark or more (0 in all 12); THE PLACE: the middle of the light the dust adds stands 1.8 to 4.8 px off the place the painter lays it (0 wanted), all downward: computer real step 3.3 and 3.5 px, phone real step 4.7 and 4.8 px, stand-ins 1.8 to 3.7 px; THE BREADTH: 58 to 66 px of 76.8 allowed (computer), 71 to 79 of 92.6 (phone); the stand-in is drawn at the px a L and the radius in px of the real fight (80 and 48 px computer; 96.44 and 57.87 px phone); THE FLOOR under the dust, light of 255: his arena 97.3 to 118.8 (his shadow lies in that box), level 1.1 118.8 to 119.7, level 1.5 145.9 to 148.0. So level 1.1's grass is NOT darker than his own arena's floor under him: the darkest floor measured on this sheet is his own.
+- The titles say "4 ticks on" and "10 ticks on"; the pictures are drawn at the end of that tick, so the scene's item says t 0.2083 and 0.4583 (5 and 11 of 24); the stand-in wears the same words.
+- A THING SEEN IN THE MAKING: all five steps the scene listed in these two rides turn one way (facing 1); the scene builder's own test counts 8 one way and 4 the other on its ride. The other way is not on this sheet.
+
+FAULTS (assets-src/fx-ogre/faults/shuffle-dust-game.txt, by the kinds of kit/FAULTS.md, no number): pale wisp reads as mist on grass in its first third; near the paving's own lightness at 10 ticks on (the weakest of the six); of one family with the knight's pale ground swirls where they lie near; a soft airbrushed smudge beside outlined bodies; no outline where the game's things wear one; every step the same piece; motion not judged (stills); lies beside and just below the boot, not under it.
+
+MEASURED on this tree before the commit (9:25 to 9:28 AM): `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/effects/ tests/scenes/level/shuffle-dust.test.ts tests/tools/parts-rule.test.ts`: 43 files, 751 passed, 0 failed, 0 skipped, 5 expected fail (as the tree came); `npx vitest run tests/scenes/level/rune-stones.test.ts tests/sim/contract/world-shuffle-dust.test.ts tests/sim/contract/world-stone-ways.test.ts` (the other readers of the lines): 3 files, 22 passed, 0 failed, 0 skipped; `npm run build` exit 0. Not the whole npm test.
+
+OWED, by my pen after the landing: three quick puffs counted in a real Wrong Foot (the row stays OPEN in work/OWED.md).
+NEXT: the hoof-dust film (K beside the game as it is), on `agent/world-effects`.
+
+Written 9:30 AM MT Dec 7 (clock read). Takes: 36 made in all (STATED), none new. Working minutes since the start (Dec 3, 2:32 AM MT): 6178.
+
 ## Dec 7, 2026, 1:20 AM MT: THE RUNE STONES JOIN DIM_IN_MARK (the lead's ruling of 1:13 AM on the sheet of O1895), red first, in the ONE sha of the sparks over main 82bb6099
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

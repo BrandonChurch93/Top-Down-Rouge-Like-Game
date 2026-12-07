@@ -1,0 +1,654 @@
+{
+ "main": "c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9",
+ "head": "69aa54131c4a6beff0496055496122778853244e",
+ "picks": {
+  "FOUND": 8,
+  "FAR_radii": 4.0,
+  "PLACE_MOST_radii": 0.5,
+  "SLACK": 2,
+  "CUT_L": 4.2
+ },
+ "read_from_ogre_ts": {
+  "side": 0.45,
+  "flat": 0.8,
+  "back": 0.5,
+  "rise": 0.2,
+  "wide": 1.6,
+  "born": 0.7,
+  "pieceFrom": 0.3333333333333333,
+  "pieceBy": 0.5
+ },
+ "lifeTicks_read_from_src_data": 24,
+ "windows": {
+  "wide": {
+   "realFight": [
+    {
+     "what": "wide real fight tick 15613",
+     "game": "dust-wide-t15613-game.png",
+     "twin": "dust-wide-t15613-twin.png",
+     "age": 4,
+     "lifeTicks": 24,
+     "radiusPx": 48,
+     "shareOfTheLifeTheItemSaid": 0.2083,
+     "differPx": 2153,
+     "lighterPx": 1888,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 323,
+     "meanRiseOf255": 36.4,
+     "bootPx": [
+      688.88,
+      476.09
+     ],
+     "laidPx": [
+      680.38,
+      470.25
+     ],
+     "middlePx": [
+      680.89,
+      473.55
+     ],
+     "offPx": [
+      0.51,
+      3.3
+     ],
+     "offLongPx": 3.34,
+     "widePx": 58,
+     "mayBeWidePx": 76.8,
+     "tallPx": 44,
+     "floorLightOf255": 99.7,
+     "floorRGB": [
+      119,
+      100,
+      41
+     ],
+     "tick": 15613,
+     "level": "1.3",
+     "pxPerL": 80,
+     "stepTick": 15609,
+     "itemT": 0.20833333333333334,
+     "facing": 1,
+     "unpainted": {}
+    },
+    {
+     "what": "wide real fight tick 15619",
+     "game": "dust-wide-t15619-game.png",
+     "twin": "dust-wide-t15619-twin.png",
+     "age": 10,
+     "lifeTicks": 24,
+     "radiusPx": 48,
+     "shareOfTheLifeTheItemSaid": 0.4583,
+     "differPx": 2387,
+     "lighterPx": 2099,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 270,
+     "meanRiseOf255": 31.6,
+     "bootPx": [
+      688.88,
+      476.09
+     ],
+     "laidPx": [
+      672.78,
+      465.04
+     ],
+     "middlePx": [
+      672.84,
+      468.52
+     ],
+     "offPx": [
+      0.05,
+      3.48
+     ],
+     "offLongPx": 3.49,
+     "widePx": 66,
+     "mayBeWidePx": 76.8,
+     "tallPx": 43,
+     "floorLightOf255": 118.8,
+     "floorRGB": [
+      136,
+      124,
+      45
+     ],
+     "tick": 15619,
+     "level": "1.3",
+     "pxPerL": 80,
+     "stepTick": 15609,
+     "itemT": 0.4583333333333333,
+     "facing": 1,
+     "unpainted": {}
+    }
+   ],
+   "standIn": [
+    {
+     "what": "wide stand-in level 1.1 age 4",
+     "game": "duststand-wide-t18480-a4-game.png",
+     "twin": "duststand-wide-t18480-a4-twin.png",
+     "age": 4,
+     "lifeTicks": 24,
+     "radiusPx": 48,
+     "shareOfTheLifeTheItemSaid": 0.2083,
+     "differPx": 2150,
+     "lighterPx": 1957,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 393,
+     "meanRiseOf255": 50.4,
+     "bootPx": [
+      1560.94,
+      635.63
+     ],
+     "laidPx": [
+      1563.3,
+      638.97
+     ],
+     "middlePx": [
+      1563.19,
+      640.76
+     ],
+     "offPx": [
+      -0.1,
+      1.8
+     ],
+     "offLongPx": 1.8,
+     "widePx": 59,
+     "mayBeWidePx": 76.8,
+     "tallPx": 45,
+     "floorLightOf255": 119.7,
+     "floorRGB": [
+      135,
+      126,
+      44
+     ],
+     "tick": 18480,
+     "level": "1.1",
+     "pxPerL": 80,
+     "standIn": true,
+     "facing": 1
+    },
+    {
+     "what": "wide stand-in level 1.1 age 10",
+     "game": "duststand-wide-t18480-a10-game.png",
+     "twin": "duststand-wide-t18480-a10-twin.png",
+     "age": 10,
+     "lifeTicks": 24,
+     "radiusPx": 48,
+     "shareOfTheLifeTheItemSaid": 0.4583,
+     "differPx": 2393,
+     "lighterPx": 2178,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 322,
+     "meanRiseOf255": 37.3,
+     "bootPx": [
+      1560.94,
+      635.63
+     ],
+     "laidPx": [
+      1565.4,
+      641.94
+     ],
+     "middlePx": [
+      1565.42,
+      644.96
+     ],
+     "offPx": [
+      0.02,
+      3.02
+     ],
+     "offLongPx": 3.02,
+     "widePx": 66,
+     "mayBeWidePx": 76.8,
+     "tallPx": 45,
+     "floorLightOf255": 118.8,
+     "floorRGB": [
+      134,
+      125,
+      44
+     ],
+     "tick": 18480,
+     "level": "1.1",
+     "pxPerL": 80,
+     "standIn": true,
+     "facing": 1
+    },
+    {
+     "what": "wide stand-in level 1.5 age 4",
+     "game": "duststand-wide-t13080-a4-game.png",
+     "twin": "duststand-wide-t13080-a4-twin.png",
+     "age": 4,
+     "lifeTicks": 24,
+     "radiusPx": 48,
+     "shareOfTheLifeTheItemSaid": 0.2083,
+     "differPx": 2113,
+     "lighterPx": 1883,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 298,
+     "meanRiseOf255": 34.6,
+     "bootPx": [
+      1170.61,
+      810.41
+     ],
+     "laidPx": [
+      1168.59,
+      799.85
+     ],
+     "middlePx": [
+      1167.9,
+      801.72
+     ],
+     "offPx": [
+      -0.69,
+      1.87
+     ],
+     "offLongPx": 2.0,
+     "widePx": 58,
+     "mayBeWidePx": 76.8,
+     "tallPx": 44,
+     "floorLightOf255": 148.0,
+     "floorRGB": [
+      188,
+      141,
+      79
+     ],
+     "tick": 13080,
+     "level": "1.5",
+     "pxPerL": 80,
+     "standIn": true,
+     "facing": 1
+    },
+    {
+     "what": "wide stand-in level 1.5 age 10",
+     "game": "duststand-wide-t13080-a10-game.png",
+     "twin": "duststand-wide-t13080-a10-twin.png",
+     "age": 10,
+     "lifeTicks": 24,
+     "radiusPx": 48,
+     "shareOfTheLifeTheItemSaid": 0.4583,
+     "differPx": 2343,
+     "lighterPx": 2047,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 235,
+     "meanRiseOf255": 23.8,
+     "bootPx": [
+      1170.61,
+      810.41
+     ],
+     "laidPx": [
+      1166.79,
+      790.41
+     ],
+     "middlePx": [
+      1166.37,
+      792.89
+     ],
+     "offPx": [
+      -0.43,
+      2.48
+     ],
+     "offLongPx": 2.52,
+     "widePx": 64,
+     "mayBeWidePx": 76.8,
+     "tallPx": 43,
+     "floorLightOf255": 146.4,
+     "floorRGB": [
+      184,
+      140,
+      79
+     ],
+     "tick": 13080,
+     "level": "1.5",
+     "pxPerL": 80,
+     "standIn": true,
+     "facing": 1
+    }
+   ],
+   "stepsTheSceneListed": [
+    {
+     "id": 1191,
+     "stepTick": 15434,
+     "firstListedAtTick": 15434,
+     "x": -7.267236166977249,
+     "y": 8.626197582973107,
+     "size": 0.6,
+     "angle": 1.860773140994674,
+     "facing": 1
+    },
+    {
+     "id": 1192,
+     "stepTick": 15580,
+     "firstListedAtTick": 15580,
+     "x": -8.18248066002667,
+     "y": 8.446107893713751,
+     "size": 0.6,
+     "angle": -1.7645539583426355,
+     "facing": 1
+    },
+    {
+     "id": 1193,
+     "stepTick": 15609,
+     "firstListedAtTick": 15609,
+     "x": -8.685345338436422,
+     "y": 7.452498142089312,
+     "size": 0.6,
+     "angle": -1.2504181288177665,
+     "facing": 1
+    }
+   ],
+   "stepsWithBothAges": [
+    15434,
+    15580,
+    15609
+   ],
+   "stepShown": 15609,
+   "floorLightDarkest": 99.7,
+   "floorLightPalest": 148.0
+  },
+  "phoneUpright": {
+   "realFight": [
+    {
+     "what": "phoneUpright real fight tick 15050",
+     "game": "dust-phoneUpright-t15050-game.png",
+     "twin": "dust-phoneUpright-t15050-twin.png",
+     "age": 4,
+     "lifeTicks": 24,
+     "radiusPx": 57.87,
+     "shareOfTheLifeTheItemSaid": 0.2083,
+     "differPx": 2850,
+     "lighterPx": 2489,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 328,
+     "meanRiseOf255": 39.2,
+     "bootPx": [
+      548.22,
+      1685.17
+     ],
+     "laidPx": [
+      537.44,
+      1680.35
+     ],
+     "middlePx": [
+      538.61,
+      1684.92
+     ],
+     "offPx": [
+      1.17,
+      4.57
+     ],
+     "offLongPx": 4.72,
+     "widePx": 71,
+     "mayBeWidePx": 92.6,
+     "tallPx": 52,
+     "floorLightOf255": 97.3,
+     "floorRGB": [
+      113,
+      99,
+      39
+     ],
+     "tick": 15050,
+     "level": "1.3",
+     "pxPerL": 96.44169222903548,
+     "stepTick": 15046,
+     "itemT": 0.20833333333333334,
+     "facing": 1,
+     "unpainted": {}
+    },
+    {
+     "what": "phoneUpright real fight tick 15056",
+     "game": "dust-phoneUpright-t15056-game.png",
+     "twin": "dust-phoneUpright-t15056-twin.png",
+     "age": 10,
+     "lifeTicks": 24,
+     "radiusPx": 57.87,
+     "shareOfTheLifeTheItemSaid": 0.4583,
+     "differPx": 3468,
+     "lighterPx": 3025,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 306,
+     "meanRiseOf255": 32.3,
+     "bootPx": [
+      515.71,
+      1705.16
+     ],
+     "laidPx": [
+      495.31,
+      1696.02
+     ],
+     "middlePx": [
+      496.92,
+      1700.58
+     ],
+     "offPx": [
+      1.62,
+      4.56
+     ],
+     "offLongPx": 4.83,
+     "widePx": 79,
+     "mayBeWidePx": 92.6,
+     "tallPx": 51,
+     "floorLightOf255": 114.6,
+     "floorRGB": [
+      130,
+      120,
+      43
+     ],
+     "tick": 15056,
+     "level": "1.3",
+     "pxPerL": 96.44169222903548,
+     "stepTick": 15046,
+     "itemT": 0.4583333333333333,
+     "facing": 1,
+     "unpainted": {}
+    }
+   ],
+   "standIn": [
+    {
+     "what": "phoneUpright stand-in level 1.1 age 4",
+     "game": "duststand-phoneUpright-t18480-a4-game.png",
+     "twin": "duststand-phoneUpright-t18480-a4-twin.png",
+     "age": 4,
+     "lifeTicks": 24,
+     "radiusPx": 57.87,
+     "shareOfTheLifeTheItemSaid": 0.2083,
+     "differPx": 3120,
+     "lighterPx": 2851,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 372,
+     "meanRiseOf255": 49.8,
+     "bootPx": [
+      800.13,
+      1098.25
+     ],
+     "laidPx": [
+      802.97,
+      1102.27
+     ],
+     "middlePx": [
+      802.93,
+      1104.61
+     ],
+     "offPx": [
+      -0.04,
+      2.34
+     ],
+     "offLongPx": 2.34,
+     "widePx": 72,
+     "mayBeWidePx": 92.6,
+     "tallPx": 55,
+     "floorLightOf255": 119.1,
+     "floorRGB": [
+      135,
+      126,
+      44
+     ],
+     "tick": 18480,
+     "level": "1.1",
+     "pxPerL": 96.44169222903548,
+     "standIn": true,
+     "facing": 1
+    },
+    {
+     "what": "phoneUpright stand-in level 1.1 age 10",
+     "game": "duststand-phoneUpright-t18480-a10-game.png",
+     "twin": "duststand-phoneUpright-t18480-a10-twin.png",
+     "age": 10,
+     "lifeTicks": 24,
+     "radiusPx": 57.87,
+     "shareOfTheLifeTheItemSaid": 0.4583,
+     "differPx": 3477,
+     "lighterPx": 3140,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 318,
+     "meanRiseOf255": 37.4,
+     "bootPx": [
+      800.13,
+      1098.25
+     ],
+     "laidPx": [
+      805.51,
+      1105.85
+     ],
+     "middlePx": [
+      805.48,
+      1109.59
+     ],
+     "offPx": [
+      -0.03,
+      3.74
+     ],
+     "offLongPx": 3.74,
+     "widePx": 79,
+     "mayBeWidePx": 92.6,
+     "tallPx": 53,
+     "floorLightOf255": 118.8,
+     "floorRGB": [
+      134,
+      126,
+      44
+     ],
+     "tick": 18480,
+     "level": "1.1",
+     "pxPerL": 96.44169222903548,
+     "standIn": true,
+     "facing": 1
+    },
+    {
+     "what": "phoneUpright stand-in level 1.5 age 4",
+     "game": "duststand-phoneUpright-t13080-a4-game.png",
+     "twin": "duststand-phoneUpright-t13080-a4-twin.png",
+     "age": 4,
+     "lifeTicks": 24,
+     "radiusPx": 57.87,
+     "shareOfTheLifeTheItemSaid": 0.2083,
+     "differPx": 3064,
+     "lighterPx": 2754,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 295,
+     "meanRiseOf255": 34.2,
+     "bootPx": [
+      352.13,
+      2015.02
+     ],
+     "laidPx": [
+      349.7,
+      2002.28
+     ],
+     "middlePx": [
+      349.01,
+      2004.56
+     ],
+     "offPx": [
+      -0.69,
+      2.28
+     ],
+     "offLongPx": 2.38,
+     "widePx": 71,
+     "mayBeWidePx": 92.6,
+     "tallPx": 54,
+     "floorLightOf255": 147.9,
+     "floorRGB": [
+      187,
+      141,
+      79
+     ],
+     "tick": 13080,
+     "level": "1.5",
+     "pxPerL": 96.44169222903548,
+     "standIn": true,
+     "facing": 1
+    },
+    {
+     "what": "phoneUpright stand-in level 1.5 age 10",
+     "game": "duststand-phoneUpright-t13080-a10-game.png",
+     "twin": "duststand-phoneUpright-t13080-a10-twin.png",
+     "age": 10,
+     "lifeTicks": 24,
+     "radiusPx": 57.87,
+     "shareOfTheLifeTheItemSaid": 0.4583,
+     "differPx": 3411,
+     "lighterPx": 2976,
+     "darkerPxByFoundOrMore": 0,
+     "greatestRiseOf765": 246,
+     "meanRiseOf255": 23.9,
+     "bootPx": [
+      352.13,
+      2015.02
+     ],
+     "laidPx": [
+      347.53,
+      1990.9
+     ],
+     "middlePx": [
+      347.34,
+      1993.8
+     ],
+     "offPx": [
+      -0.19,
+      2.89
+     ],
+     "offLongPx": 2.9,
+     "widePx": 77,
+     "mayBeWidePx": 92.6,
+     "tallPx": 52,
+     "floorLightOf255": 145.9,
+     "floorRGB": [
+      183,
+      139,
+      78
+     ],
+     "tick": 13080,
+     "level": "1.5",
+     "pxPerL": 96.44169222903548,
+     "standIn": true,
+     "facing": 1
+    }
+   ],
+   "stepsTheSceneListed": [
+    {
+     "id": 1533,
+     "stepTick": 15015,
+     "firstListedAtTick": 15015,
+     "x": -7.767645886311858,
+     "y": 8.636162698471633,
+     "size": 0.6,
+     "angle": -2.0257617569037367,
+     "facing": 1
+    },
+    {
+     "id": 1534,
+     "stepTick": 15046,
+     "firstListedAtTick": 15046,
+     "x": -8.639804950207031,
+     "y": 7.836072422762632,
+     "size": 0.6,
+     "angle": -1.512255990298122,
+     "facing": 1
+    }
+   ],
+   "stepsWithBothAges": [
+    15015,
+    15046
+   ],
+   "stepShown": 15046,
+   "floorLightDarkest": 97.3,
+   "floorLightPalest": 147.9
+  }
+ },
+ "sheet": "Dusk Knight - The Ogres shuffle dust IN THE GAME, his real step and a stand-in step on the darkest floor and the palest paving of land 1, computer and upright phone at true size - main c1274b26 - 2486x1918.png"
+}

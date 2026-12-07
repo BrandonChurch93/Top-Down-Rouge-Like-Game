@@ -92,6 +92,13 @@ describe('the Ogre\'s shuffle dust in the register', () => {
     expect(lines.filter((l) => l === mine).length).toBe(1);
     expect(lines.indexOf(mine)).toBe(lines.indexOf(`${PACK}|ring|${STONE_BOUNCE_LOOK}|*`) + 1);
   });
+  it('the line named is the look\'s own painter: it lays what shuffleDust lays, on every tick of the life', () => {
+    for (const age of AGES) {
+      const s = sink(BORN + age);
+      shuffleDust(book)(ring({ t: age / LIFE }), s.sink);
+      expect(puff(age).pics, `age ${age}`).toEqual(s.laid.pics);
+    }
+  });
   it('its pieces are the steel part\'s two kept dust pieces, of the pack every land shares: no new frame', () => {
     expect(SHUFFLE_DUST_FRAMES).toEqual([`${PART}/dust-1`, `${PART}/dust-2`]);
     for (const name of SHUFFLE_DUST_FRAMES) expect(book(name), name).not.toBeNull();
