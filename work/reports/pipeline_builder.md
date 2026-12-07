@@ -2,6 +2,40 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:13 PM MT: MEASURED: the 16 second doors of the third list, in a table and read by hand; one finding; 2af8926b47c2ea474b2ac17066486f0fae6418f4 (over 19acec44). The data set is not moved
+
+WHAT. The third list counted 16 exports "another door to a view the game takes otherwise" and named them on one line. It now tells each in a table: the export, the view, by which other export and in which file by its name after `views` the game takes that view, and the code outside the game that takes the export (`secondDoors` of pipeline/lib/dataunread.mjs; pipeline/data-unread.mjs stops if the table's exports are not the ones it counted). No row by hand is asked of a second door: the view is read.
+
+RED FIRST: test 8 of pipeline/tests/dataunread.test.mjs, red at 10:09:28 PM MT by the missing export, green with the function. Its third case (a view the game takes by another export names that export) was written with the function and was not red alone.
+
+READ BY HAND, 16 of 16 (each: what the game takes in the door's place, MEASURED by reading the lines named):
+
+| The door | The game takes | Fault |
+|---|---|---|
+| `bossTimeMarks` | the lord's time from the level's own fights (`levels`, `at_s` where `lord`; src/sim/contract/data.ts l.154 to l.161); tests/data/views.test.ts l.54 to l.56 holds the view equal to them | none |
+| `hitFlashMostPerS` | `views.hitFlashMostPerS.order` in three files for the WORDS; the COUNT by a reader of the scene's own (below) | THE FINDING |
+| `bossHelperCaps` | `bossHelperCap(role)` in the boss's role files | none |
+| `bestiaryHealthCaps`, `lordClassCaps` | `bestiaryClasses(id)` (src/ui/binders/codex_bestiary.ts l.167); tests/data/bestiary-classes.test.ts l.26 and l.29 hold them equal | none |
+| `eliteTrimClasses` | `eliteTrimOfCard`, `eliteTrimClass` (src/sim/enemies/elites/reads.ts) | none |
+| `lordFight` | `lordFightOfLand` (tests/data/lord-fights.test.ts l.20: the same object) | none |
+| `courtyardPillarRing` | `courtyardPillars` | none |
+| `eliteAttack`, `eliteAttackHas` | `eliteAttackNumber` and `views.eliteAttacks.cards` (src/sim/enemies/elites/reads.ts l.23) | none |
+| `inheritedAttack` | `inheritedAttackNumber` | none |
+| `behaviourAttack`, `behaviourAttackHas` | `behaviourAttackNumber` and `views.behaviourAttacks.cards` (src/sim/enemies/reads.ts l.16, src/world/bodies/plan.ts l.603) | none |
+| `kitNumberHas` | `kitNumber` | none |
+| `eliteMoveSoundLines` | `eliteMoveDeathLines` and `views.eliteMoveSounds` (src/sound/elite.ts l.16, l.19; src/sound/low.ts l.23) | none |
+| `fieldNumberUnit` | `fieldNumberSize` (src/app/field-numbers.ts l.19, under a marked PICK on the unit) | none |
+
+THE FINDING (a row for the mapper, the scene's owner's; no fault a player meets). src/scenes/level/kinds.ts l.1976 to l.1984 (`planFlashesMostPerS`) finds the cell of the plan's table that holds "flashes/s" and takes the number by a pattern; its comment says "the number has no name of its own there yet, which is asked of the lead". The data names it since: `hitFlashMostPerS(word)` of src/data (view `hitFlashMostPerS`, game-plan/GAME-PLAN-settings.md l.353 and l.96). MEASURED by tests/data/hit-flash-most-in-play.test.ts (1 test): the scene's reader and the data's give the same count for each word of the setting, on 3 and 3, reduced 1 and 1, off 0 and 0. So the scene may ask the data on a measured line and drop the pattern. Not red first (a measure, green at its first run, 10:05:43 PM MT); shown able to fail by a wrong expectation right after (1 failed: "expected 3 to be 4"; no stamp read), restored.
+
+ALSO, for addendum 047 (the lead's question of 10:05 PM): the hit's warm white #FFF4DE stands nowhere in the plan or the data, only typed as 0xfff4de at src/world/effects/deadfuse.ts l.82. My pick of the name, taken by the lead at 10:08 PM: `HitFlash_rgb`, under one heading "The setting". Its row of pipeline/addenda.where.tsv is written red first when 047 is on main.
+
+ALSO, by the lead's order of 10:08 PM (T55's trial stopped at tests/tools/git-reads.test.ts): the tools' builder has the paths my two readers of the mutation pictures can ask of the commit. pipeline/mutation-pictures.mjs l.82: research/round7/compose/art/art_index.json, research/round7/compose/dk/art.py, research/round7/compose/art/artlib.py; tests/data/mutation-pictures.test.ts l.48: the index alone; both only where the tree has not written the file out. MEASURED on my clone: none of the three is written out, all three objects are in the store. UNKNOWN: whether a fresh clone of the gate holds them.
+
+MEASURED on 2af8926b's own tree (staged whole, committed after with no change), alone, 10:11:36 to 10:13:03 PM MT: data:check 0 (data set a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722); plan-values 0; tsc 0; build 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 90 files, 418 passed, 0 failed, 0 skipped. `node --test pipeline/tests/`: 288 of 288 (run before the staging, on the same files). `node pipeline/data-unread.mjs`: 24 of 24 rows stand.
+
+NOT DONE: the whole `npm test` (the lead's rule); the scene's reader is not changed (not my folder); the eight rules of words, addendum 022's row, LA1's gold, `dreadlie-1` as before.
+
 ## Dec 6, 2026, 10:03 PM MT: MEASURED: the land rules' own cards and three rows of the table of attacks, beside what the game reads; 19acec449a8856f3d9c981a6dfa536a9431573ff (over c4a0808df020e4d8be06933ecff0a46bd4685caa; the lead's yes of 9:57 PM; tests/data and two rows of the third list; THE DATA SET IS NOT MOVED)
 
 Two rows of the third list said "not measured". Each has a test now, written to call the game's own readers.
