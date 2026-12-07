@@ -29,3 +29,7 @@ MEASURED ON THE DRAWN PICTURES (the films' script proves these before it writes 
 NOT DONE: the evolved forms (Pyre of Kings, Frostfire Maelstrom) in a ride. No start gives an evolved form: the starter is the base weapon at its first rank and an evolved form comes only by the recipes in a long earned ride; the dev page writes nothing into a state. MY PICK: taken when the scene lists a rules' tell of the weapon, or in a long ride later; nothing is built for it.
 
 MY PICK: the RIM stays the working value as ruled until Brandon has seen it move; faults 1 to 4 are named for that look, nothing is built on them.
+
+CORRECTION, Dec 7, 2026, 5:16 AM MT (said to the lead at 4:46 AM MT; his word of 4:47 AM MT: "read as NOT JUDGED"). Nothing above is rewritten.
+- Fault 5 is NOT PROVEN and is not judged. Its count is every rose-leaning px of the whole cut, the floor included, so it says nothing of the mark's own edge; and the mark's two edge lines are laid ABOVE the weapons' looks on this tree (MARK_EDGES_LISTED, src/scenes/level/kinds.ts l.477, STATED; seen by eye on the stills). It is replaced by THE EDGE COUNT, faults/edge-count.txt (the lead's word of 4:47 AM MT), which counts the mark's dark edge and its pale line on the drawn pictures, under the round's light against beside it.
+- The line of "MEASURED ON THE DRAWN PICTURES" that reads the mark back by rose-leaning px stands as a proof that a mark is drawn; it is no measure of how well its edge reads.

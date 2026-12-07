@@ -44,6 +44,7 @@ import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
 import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
 import { flareLaid } from '../flare';
+import { installRider } from '../../rider/index';
 import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
 import { wingOffer } from './wings';
@@ -3042,6 +3043,22 @@ const effectsDev = {
     });
     const f = wayForward(need().state);
     return { way, at, spread, out, keptSteps: ticksOf(SHAPE_KEPT_S), second: WING_LAST.second, wayForward: { x: f.x, y: f.y } };
+  },
+  /**
+   * THE KNIGHT'S WING PLAYING ITS BEAT, FOR A SCRATCH FILM ALONE (the lead's order of Dec 7, 2026, 3:45 AM MT), nothing of it in the game: the rider's
+   * painter (src/world/rider/, the knight painter's) is named anew with a proof page's hand that writes the Holy line's word and `stage` into the look of the
+   * item it is given (as the scene writes it: the line's name without its kind, then the stage) and tells the tick `at` of the sweep from that tick on. On a
+   * tree whose rider cuts no wing (this one) it paints nothing more; laid over the knight painter's tree of the wing it plays his beat. The state is not touched.
+   */
+  wingBeat(stage: number, at: number): { word: string; at: number } {
+    const line = MUTATION_HOLY.slice(MUTATION_HOLY.indexOf('_') + 1);
+    const word = `${line}${stage}`;
+    const proof = {
+      alter: (item: WorldItem): WorldItem => ({ ...item, look: [...item.look.split(' ').filter((w) => w !== '' && !w.startsWith(line)), word].sort().join(' ') }),
+      sweepAt: (now: number): number | undefined => (now >= at ? at : undefined),
+    };
+    installRider(undefined, undefined, undefined, undefined, proof);
+    return { word, at };
   },
   /**
    * A SHEET'S STAND-IN MARKS, SEVERAL AT ONCE, nothing of them in the game: each a copy of the last danger mark of the shape `kind` the ride's own enemies

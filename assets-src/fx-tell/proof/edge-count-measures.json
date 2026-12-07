@@ -1,0 +1,679 @@
+{
+ "main": "82bb60995024b81c7349015be89c2c66b506280a",
+ "head": "2b66ad4ab03903b8f6bd1c9f7e5addd669c5cbe1",
+ "floor": "the darkest floor of land 1 (level 1.1)",
+ "picksOfTheScript": {
+  "found": 8,
+  "edgeDark": 70,
+  "edgeDrop": 50,
+  "paleRise": 40,
+  "near": 4,
+  "box": 340
+ },
+ "windows": {
+  "wide": {
+   "px_per_L": 106.66666666666667,
+   "size": [
+    1920,
+    1080
+   ],
+   "tell_ticks": [
+    961,
+    975
+   ],
+   "mark": {
+    "kind": "sector",
+    "attack": "Heavy Cleave",
+    "class": "Heavy",
+    "tellAt": 958,
+    "liveAt": 1015,
+    "endAt": 1025
+   },
+   "ways": {
+    "rim": {
+     "tick": 975,
+     "the_light_added_at_each_tell_tick": {
+      "961": 8890152,
+      "962": 8809766,
+      "963": 8905734,
+      "964": 8827167,
+      "965": 8905295,
+      "966": 8831872,
+      "967": 8911049,
+      "968": 8828899,
+      "969": 8945742,
+      "970": 8861207,
+      "971": 8970392,
+      "972": 8901721,
+      "973": 9014652,
+      "974": 8931378,
+      "975": 9034922
+     },
+     "its_own_strongest_tick_and_this_ticks_share_of_it": [
+      975,
+      1.0
+     ],
+     "the_states_differ_px": {
+      "the mark alone against neither": 104269,
+      "the round alone against neither": 242296,
+      "the mark and the round against the mark alone": 232602,
+      "the mark and the round against the round alone": 104259
+     },
+     "px_under_the_rounds_light": 234395,
+     "the_light_there_mean_and_most": [
+      38.5,
+      91.3
+     ],
+     "beside_the_light_px_the_round_changes": 31,
+     "dark_edge": {
+      "under_the_light": {
+       "px": 6248,
+       "still_read": 6248,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -151.6,
+       "the_same_before_the_round_mean": -103.1
+      },
+      "beside_it": {
+       "px": 2943,
+       "still_read": 2943,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -104.8,
+       "the_same_before_the_round_mean": -104.6
+      }
+     },
+     "pale_line": {
+      "under_the_light": {
+       "px": 2964,
+       "still_read": 257,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 19.1,
+       "the_same_before_the_round_mean": 69.9
+      },
+      "beside_it": {
+       "px": 1382,
+       "still_read": 1380,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 72.5,
+       "the_same_before_the_round_mean": 72.7
+      }
+     }
+    },
+    "half": {
+     "tick": 975,
+     "the_light_added_at_each_tell_tick": {
+      "961": 6247069,
+      "962": 6220869,
+      "963": 6253275,
+      "964": 6225153,
+      "965": 6247022,
+      "966": 6222833,
+      "967": 6232437,
+      "968": 6193842,
+      "969": 6231564,
+      "970": 6196790,
+      "971": 6231303,
+      "972": 6208100,
+      "973": 6252366,
+      "974": 6217232,
+      "975": 6263476
+     },
+     "its_own_strongest_tick_and_this_ticks_share_of_it": [
+      975,
+      1.0
+     ],
+     "the_states_differ_px": {
+      "the mark alone against neither": 104269,
+      "the round alone against neither": 278870,
+      "the mark and the round against the mark alone": 264742,
+      "the mark and the round against the round alone": 104194
+     },
+     "px_under_the_rounds_light": 268158,
+     "the_light_there_mean_and_most": [
+      23.3,
+      49.1
+     ],
+     "beside_the_light_px_the_round_changes": 170,
+     "dark_edge": {
+      "under_the_light": {
+       "px": 9175,
+       "still_read": 9175,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -129.3,
+       "the_same_before_the_round_mean": -103.7
+      },
+      "beside_it": {
+       "px": 16,
+       "still_read": 16,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -69.1,
+       "the_same_before_the_round_mean": -69.1
+      }
+     },
+     "pale_line": {
+      "under_the_light": {
+       "px": 4307,
+       "still_read": 2472,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 43.9,
+       "the_same_before_the_round_mean": 70.1
+      },
+      "beside_it": {
+       "px": 39,
+       "still_read": 39,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 143.3,
+       "the_same_before_the_round_mean": 144.0
+      }
+     }
+    }
+   },
+   "tick_counted": 975,
+   "the_proofs_cut": [
+    288,
+    288,
+    628,
+    628
+   ]
+  },
+  "ipad": {
+   "px_per_L": 131.37926125559483,
+   "size": [
+    2048,
+    1536
+   ],
+   "tell_ticks": [
+    961,
+    975
+   ],
+   "mark": {
+    "kind": "sector",
+    "attack": "Heavy Cleave",
+    "class": "Heavy",
+    "tellAt": 958,
+    "liveAt": 1015,
+    "endAt": 1025
+   },
+   "ways": {
+    "rim": {
+     "tick": 962,
+     "the_light_added_at_each_tell_tick": {
+      "961": 13486353,
+      "962": 13617401,
+      "963": 13485448,
+      "964": 13585131,
+      "965": 13442660,
+      "966": 13587497,
+      "967": 13448429,
+      "968": 13595157,
+      "969": 13453569,
+      "970": 13577153,
+      "971": 13429338,
+      "972": 13532834,
+      "973": 13381989,
+      "974": 13502122,
+      "975": 13344527
+     },
+     "its_own_strongest_tick_and_this_ticks_share_of_it": [
+      962,
+      1.0
+     ],
+     "the_states_differ_px": {
+      "the mark alone against neither": 156399,
+      "the round alone against neither": 361583,
+      "the mark and the round against the mark alone": 348868,
+      "the mark and the round against the round alone": 156400
+     },
+     "px_under_the_rounds_light": 351588,
+     "the_light_there_mean_and_most": [
+      38.6,
+      94.0
+     ],
+     "beside_the_light_px_the_round_changes": 4,
+     "dark_edge": {
+      "under_the_light": {
+       "px": 8277,
+       "still_read": 8277,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -151.3,
+       "the_same_before_the_round_mean": -101.7
+      },
+      "beside_it": {
+       "px": 3182,
+       "still_read": 3182,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -98.3,
+       "the_same_before_the_round_mean": -98.1
+      }
+     },
+     "pale_line": {
+      "under_the_light": {
+       "px": 4004,
+       "still_read": 362,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 21.3,
+       "the_same_before_the_round_mean": 72.2
+      },
+      "beside_it": {
+       "px": 1613,
+       "still_read": 1613,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 82.7,
+       "the_same_before_the_round_mean": 82.8
+      }
+     }
+    },
+    "half": {
+     "tick": 962,
+     "the_light_added_at_each_tell_tick": {
+      "961": 9442101,
+      "962": 9472980,
+      "963": 9499450,
+      "964": 9459084,
+      "965": 9432913,
+      "966": 9435568,
+      "967": 9420619,
+      "968": 9414455,
+      "969": 9384393,
+      "970": 9394514,
+      "971": 9361038,
+      "972": 9373616,
+      "973": 9342864,
+      "974": 9369699,
+      "975": 9327854
+     },
+     "its_own_strongest_tick_and_this_ticks_share_of_it": [
+      963,
+      0.9972
+     ],
+     "the_states_differ_px": {
+      "the mark alone against neither": 156399,
+      "the round alone against neither": 414603,
+      "the mark and the round against the mark alone": 396810,
+      "the mark and the round against the round alone": 156313
+     },
+     "px_under_the_rounds_light": 401763,
+     "the_light_there_mean_and_most": [
+      23.5,
+      48.6
+     ],
+     "beside_the_light_px_the_round_changes": 214,
+     "dark_edge": {
+      "under_the_light": {
+       "px": 11457,
+       "still_read": 11457,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -126.6,
+       "the_same_before_the_round_mean": -100.8
+      },
+      "beside_it": {
+       "px": 2,
+       "still_read": 2,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -56.0,
+       "the_same_before_the_round_mean": -51.4
+      }
+     },
+     "pale_line": {
+      "under_the_light": {
+       "px": 5443,
+       "still_read": 3409,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 46.7,
+       "the_same_before_the_round_mean": 73.0
+      },
+      "beside_it": {
+       "px": 174,
+       "still_read": 174,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 143.5,
+       "the_same_before_the_round_mean": 144.1
+      }
+     }
+    }
+   },
+   "tick_counted": 962,
+   "the_proofs_cut": [
+    379,
+    412,
+    719,
+    752
+   ]
+  },
+  "phoneSideways": {
+   "px_per_L": 128.58892297204727,
+   "size": [
+    2556,
+    1179
+   ],
+   "tell_ticks": [
+    961,
+    975
+   ],
+   "mark": {
+    "kind": "sector",
+    "attack": "Heavy Cleave",
+    "class": "Heavy",
+    "tellAt": 958,
+    "liveAt": 1015,
+    "endAt": 1025
+   },
+   "ways": {
+    "rim": {
+     "tick": 972,
+     "the_light_added_at_each_tell_tick": {
+      "961": 12679538,
+      "962": 12782867,
+      "963": 12693200,
+      "964": 12777556,
+      "965": 12700976,
+      "966": 12800344,
+      "967": 12705449,
+      "968": 12795243,
+      "969": 12728121,
+      "970": 12806424,
+      "971": 12729334,
+      "972": 12832518,
+      "973": 12747198,
+      "974": 12803009,
+      "975": 12717497
+     },
+     "its_own_strongest_tick_and_this_ticks_share_of_it": [
+      972,
+      1.0
+     ],
+     "the_states_differ_px": {
+      "the mark alone against neither": 152595,
+      "the round alone against neither": 344823,
+      "the mark and the round against the mark alone": 332463,
+      "the mark and the round against the round alone": 152596
+     },
+     "px_under_the_rounds_light": 334924,
+     "the_light_there_mean_and_most": [
+      38.2,
+      88.7
+     ],
+     "beside_the_light_px_the_round_changes": 15,
+     "dark_edge": {
+      "under_the_light": {
+       "px": 8029,
+       "still_read": 8029,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -152.2,
+       "the_same_before_the_round_mean": -103.1
+      },
+      "beside_it": {
+       "px": 4623,
+       "still_read": 4623,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -102.0,
+       "the_same_before_the_round_mean": -101.9
+      }
+     },
+     "pale_line": {
+      "under_the_light": {
+       "px": 3917,
+       "still_read": 298,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 19.3,
+       "the_same_before_the_round_mean": 69.3
+      },
+      "beside_it": {
+       "px": 2227,
+       "still_read": 2227,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 78.1,
+       "the_same_before_the_round_mean": 78.1
+      }
+     }
+    },
+    "half": {
+     "tick": 972,
+     "the_light_added_at_each_tell_tick": {
+      "961": 8996184,
+      "962": 9046373,
+      "963": 9005390,
+      "964": 9043213,
+      "965": 8998731,
+      "966": 9038641,
+      "967": 8983811,
+      "968": 9016787,
+      "969": 8977733,
+      "970": 9027248,
+      "971": 8989103,
+      "972": 9053850,
+      "973": 9062620,
+      "974": 9026286,
+      "975": 8955611
+     },
+     "its_own_strongest_tick_and_this_ticks_share_of_it": [
+      973,
+      0.999
+     ],
+     "the_states_differ_px": {
+      "the mark alone against neither": 152595,
+      "the round alone against neither": 398074,
+      "the mark and the round against the mark alone": 378571,
+      "the mark and the round against the round alone": 152522
+     },
+     "px_under_the_rounds_light": 385345,
+     "the_light_there_mean_and_most": [
+      23.4,
+      48.9
+     ],
+     "beside_the_light_px_the_round_changes": 207,
+     "dark_edge": {
+      "under_the_light": {
+       "px": 12646,
+       "still_read": 12646,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -128.5,
+       "the_same_before_the_round_mean": -102.7
+      },
+      "beside_it": {
+       "px": 6,
+       "still_read": 6,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -76.7,
+       "the_same_before_the_round_mean": -76.7
+      }
+     },
+     "pale_line": {
+      "under_the_light": {
+       "px": 5954,
+       "still_read": 3235,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 43.8,
+       "the_same_before_the_round_mean": 70.2
+      },
+      "beside_it": {
+       "px": 190,
+       "still_read": 190,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 143.6,
+       "the_same_before_the_round_mean": 144.1
+      }
+     }
+    }
+   },
+   "tick_counted": 972,
+   "the_proofs_cut": [
+    398,
+    127,
+    738,
+    467
+   ]
+  },
+  "phoneUpright": {
+   "px_per_L": 128.5889229720473,
+   "size": [
+    1179,
+    2556
+   ],
+   "tell_ticks": [
+    961,
+    975
+   ],
+   "mark": {
+    "kind": "sector",
+    "attack": "Heavy Cleave",
+    "class": "Heavy",
+    "tellAt": 958,
+    "liveAt": 1015,
+    "endAt": 1025
+   },
+   "ways": {
+    "rim": {
+     "tick": 963,
+     "the_light_added_at_each_tell_tick": {
+      "961": 13040643,
+      "962": 12880155,
+      "963": 13059662,
+      "964": 12890895,
+      "965": 13054286,
+      "966": 12875788,
+      "967": 13040348,
+      "968": 12861950,
+      "969": 13025637,
+      "970": 12845556,
+      "971": 12994320,
+      "972": 12827442,
+      "973": 12978598,
+      "974": 12825949,
+      "975": 12969319
+     },
+     "its_own_strongest_tick_and_this_ticks_share_of_it": [
+      963,
+      1.0
+     ],
+     "the_states_differ_px": {
+      "the mark alone against neither": 180397,
+      "the round alone against neither": 347835,
+      "the mark and the round against the mark alone": 339359,
+      "the mark and the round against the round alone": 180397
+     },
+     "px_under_the_rounds_light": 337904,
+     "the_light_there_mean_and_most": [
+      38.6,
+      93.4
+     ],
+     "beside_the_light_px_the_round_changes": 1,
+     "dark_edge": {
+      "under_the_light": {
+       "px": 5528,
+       "still_read": 5528,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -140.0,
+       "the_same_before_the_round_mean": -109.8
+      },
+      "beside_it": {
+       "px": 5866,
+       "still_read": 5866,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -109.5,
+       "the_same_before_the_round_mean": -109.4
+      }
+     },
+     "pale_line": {
+      "under_the_light": {
+       "px": 2492,
+       "still_read": 989,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 34.1,
+       "the_same_before_the_round_mean": 65.7
+      },
+      "beside_it": {
+       "px": 2948,
+       "still_read": 2948,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 74.0,
+       "the_same_before_the_round_mean": 74.1
+      }
+     }
+    },
+    "half": {
+     "tick": 963,
+     "the_light_added_at_each_tell_tick": {
+      "961": 9131955,
+      "962": 9012637,
+      "963": 9130567,
+      "964": 8992073,
+      "965": 9084809,
+      "966": 8945791,
+      "967": 9059680,
+      "968": 8923621,
+      "969": 9048522,
+      "970": 8922862,
+      "971": 9043820,
+      "972": 8930824,
+      "973": 9047661,
+      "974": 8933363,
+      "975": 9045033
+     },
+     "its_own_strongest_tick_and_this_ticks_share_of_it": [
+      961,
+      0.9998
+     ],
+     "the_states_differ_px": {
+      "the mark alone against neither": 180397,
+      "the round alone against neither": 398828,
+      "the mark and the round against the mark alone": 388256,
+      "the mark and the round against the round alone": 180377
+     },
+     "px_under_the_rounds_light": 386293,
+     "the_light_there_mean_and_most": [
+      23.6,
+      49.1
+     ],
+     "beside_the_light_px_the_round_changes": 49,
+     "dark_edge": {
+      "under_the_light": {
+       "px": 6611,
+       "still_read": 6611,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -129.3,
+       "the_same_before_the_round_mean": -105.3
+      },
+      "beside_it": {
+       "px": 4783,
+       "still_read": 4783,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": -115.7,
+       "the_same_before_the_round_mean": -115.6
+      }
+     },
+     "pale_line": {
+      "under_the_light": {
+       "px": 3169,
+       "still_read": 1743,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 47.3,
+       "the_same_before_the_round_mean": 71.8
+      },
+      "beside_it": {
+       "px": 2271,
+       "still_read": 2268,
+       "changed_by_the_round_at_all": 0,
+       "off_the_picture_without_the_mark_mean": 68.0,
+       "the_same_before_the_round_mean": 68.1
+      }
+     }
+    }
+   },
+   "tick_counted": 963,
+   "the_proofs_cut": [
+    362,
+    398,
+    702,
+    738
+   ]
+  }
+ },
+ "proof": {
+  "name": "Dusk Knight - A danger marks dark edge and pale line alone, under the RIM and under the HALF of the rounds tell, the four windows, the darkest floor - main 82bb6099 under 2b66ad4a - 1060x1590.png",
+  "bytes": 1703864,
+  "size": [
+   1060,
+   1590
+  ]
+ }
+}
