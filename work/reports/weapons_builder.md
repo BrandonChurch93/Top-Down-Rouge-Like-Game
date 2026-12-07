@@ -1,3 +1,33 @@
+## THE TELLS ROW OVER THE LANDED MAIN OF T54, for the round T55 (the lead's order of 8:19 PM MT, Dec 6, 2026)
+
+Written at 21:24:17 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No number typed; no setting added or moved; no file outside src/sim/weapons/, tests/sim/weapons/ and this report written by me. What the row holds, its PICKS (five) and the red-first figures are in the section below this one and stand as written there; this section is the measure of the row on its own tree over the landed main.
+
+### What is merged (each a merge commit with the trailer, each with no clash)
+
+- 236a2003690daf44864ee06ab5b45badcf3fa7c6: the landed main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (free disk read before the fetch: 4,622 MB).
+- 260ebd5597db8717d1d42889f14605754b2cbeaf: the contract's c7f761ddfa4e6aaf3f3cb9b17b3e836a86f6461a (WeaponShape.sinceTurn). THE CODE OF THE ROW IS THIS SHA; every figure below is of its tree.
+- 25788ebb0035fc67cf88c39dd497c7741ac842d3: the helper's 390e8465c0153a1105254fe5e0ba3d275a161a16 (his half over the same main). MEASURED by name (`git diff --name-only --no-renames 260ebd55 25788ebb`): work/reports/weapons_helper.md alone differs; no code.
+- The landed main holds my cure of burrower_loop (f20e2eb0): the file is green in the folder runs below.
+
+### MEASURED on 260ebd55, each run alone on the machine (one chain, one run after the other; beside it only mail and text under /tmp)
+
+- `npx tsc --noEmit`: exit 0. `node tools/plan-values.mjs --check`: exit 0.
+- The carrier: tests/sim/weapons/hits_before.test.ts green on the merge with every row as written before the tells (mine of 61544047, the helper's three of aac0cdd5): NO ROW MOVED, none written anew. With it at 20:19:46 to 20:20:49: contract3, hits_before, dive_tell, hunt_rise_cut, burrower_loop, push_gate, tests/sound/hunt.test.ts, tests/scenes/level/mark-fronts.test.ts, tests/sim/contract/shape-since-turn.test.ts: 9 files, 344 passed, 0 failed.
+- My folder at 0.75, `npx vitest run tests/sim/weapons`, 20:21:03 to 20:38:32 MT: 108 files passed, 3,225 tests passed, 0 failed, 1 skipped.
+- My folder with the ONE line 1.00 laid over src/data/settings.json (l.2746 on this tree: the key stands on l.2742; put back, committed nowhere), 20:38:33 to 20:55:50 MT: 108 files passed, 3,225 tests passed, 0 failed, 1 skipped.
+- `npm run build`: exit 0, 20:55:51 to 20:56:15 MT.
+- THE STORED AND JUDGED RIDES, `node tools/replay.mjs`, 20:56:15 to 21:06:57 MT: the landed main holds SIXTEEN (one more than my count of 7:42 PM: judged/la1-10-all-seed-20261203-ipad.json). 0 of 16 equal at every checkpoint: each fails first at its checkpoint 2, the end hash of all 16 moved, and the END FACTS of all 16 (route, tick, banked gold, run level, kills) are equal to the stored ones. All sixteen start with the Greatsword. MEASURED before the tells (the weapons folder of 61544047 put under this tree, put back after), two of the sixteen, 21:23:29 to 21:23:58: replays/la1-1-death.json and judged/la1-5-none-seed-20261202-wide.json, 2 of 2 equal at every checkpoint and at the end. The other fourteen before the tells: STATED (the lead landed them on the main).
+- THE SIXTEEN, for the capture builder to store anew: replays/ la1-1-all-seed-0, la1-1-death-revive, la1-1-death, la1-1-none-seed-0, la1-5-all-seed-0; judged/ la1-1-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide; la1-1-none-seed-20261203-phone-upright, -wide; la1-10-all-seed-20261203-ipad; la1-5-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide.
+- THE READERS OF SHAPES OUTSIDE MY FOLDER (tests/sim/contract, tests/sim/cards/relics.test.ts, tests/sim/enemies/glamour*, tests/sim/integration/contract3-fills.test.ts, tests/scenes/level, tests/world/effects, tests/sound, tests/capture/walk.test.ts, tests/capture/playproof-frames.test.ts, tests/bots): 21:06:57 to 21:23:16 MT: 365 files passed, 0 failed; 3,237 tests: 3,229 passed, 0 failed, 5 expected fail, 3 skipped.
+- THE RED I MAILED AT 7:42 PM IS GONE ON THIS TREE: tests/scenes/level/mark-fronts.test.ts, 5 of 5 (in the nine files above).
+
+### NOT DONE, NOT RUN, UNKNOWN
+
+- NOT RUN on 260ebd55: `npm test` whole (about 1,800 files; what of it ran is the three lists above, the plan-values check and tsc); any bot's ride or the play proof; the built page's checks; tests/ui, tests/app, tests/world outside effects, tests/capture outside the two files named.
+- STATED by the painter (5:58 PM): until his lines for the Greatsword and the Frost Horn stand on the tree, a tell of those two is drawn as the blow. Whether they stand on the landed main: UNKNOWN to me, not looked at.
+- UNKNOWN: how each tell looks on the page (the painter's); PICKS 4 and 5 (a tell for the Cathedral and the Maelstrom, to which the plan gives no wind-up) wait on the lead's word.
+- sinceTurn: the contract's word is on the tree by the merge; no writer of it is built (the Rune Stones are mine to write when the row is ordered).
+
 ## THE TELLS OF THE WIND-UP, group C (the lead's ruling of 5:41 PM MT, Dec 6, 2026), and the red of burrower_loop on the head of T54 (the lead's order of 6:19 PM MT)
 
 Written at 19:41:58 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No number typed; no setting added or moved; no file outside src/sim/weapons/, tests/sim/weapons/ and this report written by me.
