@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 164, for the round after T55 (11:51 PM MT, Dec 6, 2026): HANDED IN
+
+- THE SHA: `agent/phase2-map` 0af697a094c386a12a76ec0e96a9caee13c46a64, pushed 11:50 PM MT and handed in by mail in that minute. One commit over 2d5d518f, the merge of the second head of T55's trial under rev 163; `work/OWED.md` alone (MEASURED by `git diff --name-only HEAD^ HEAD`); no merge of its own; the trailer check clean; main 6315bbcc by `git ls-remote origin main` before the push (MEASURED). `src/data/MANIFEST.json` not moved by me. No stored ride moves by this commit.
+- THE LEAD, 11:39 PM MT (STATED, his mail): rev 163 with the second head under it, 2d5d518f, is TAKEN in the place of rev 162 for the round after T55; Q1 YES, his row B is the status's tick, O1879; the two picks of rev 163 YES; the fault of section 6 taken as said.
+- HOLDS three mails, each kept as a file and quoted: the cards and chests' builder's of 11:32 PM, the lead's of 11:33 PM and 11:39 PM MT (the last came after the fetch); one whole fetch, ended 11:38 PM MT. MEASURED from the store: 1,022 open of 1,904 ids; 0 new, 0 closed, 1 under another wait (O1865). Waits: nothing 397, the lead 281, another owner 199, not owed 64, Brandon 60, UNKNOWN 18, the data 2, CONTRACT 4 1.
+- O1685: the second head `trial/t55` 657fe240 is named by the lead; MEASURED by me: its tree 8af647f6 (by `git rev-parse`), the three merges of fe30b362, f169399d and 1e87cbec over the first head 9909ab68 (by ancestry), six paths between the two heads, the six the lead names; the merge 2d5d518f differs from the second head in `work/OWED.md` alone and from rev 163 in those six paths; no file of `src/data` differs from main's. The three reds of the first head are run again by me on no line.
+- O1865 (the chest's other shows on the built page): done on its owner's side, by his mail; f6769a5b is the head of `agent/signs-a-b093` and does not hold main (MEASURED); his report's top section stands at l.5 with the heading his mail gives, read at the heading alone. The row moves from nothing to the lead: his look at the five sheets. One state, a chest of source war, is not reached by a hand-set tape (STATED, its owner).
+- O1879: the lead's row B is this row, by his own line; the words of rev 163 that no line said so stand no longer.
+- MEASURED on 0af697a0, checked out detached in my clone, nothing beside it, 11:50 PM MT: `npm run parts -- --check` exit 0 (built 245, stand-in 2,064, fallback 1); `npx vitest run tests/tools/parts*.test.ts` 7 files, 54 passed, 0 failed, 0 skipped. The whole npm test, tsc and the build: NOT RUN. Free disk 1,970 MB (MEASURED by `df`), under 3 GB: no new tree.
+- PICKS OF REV 164: none. FAULTS since rev 163: none that I know of.
+- OWNERS MAILED: none; no row came under nothing in this rev.
+- NOT DONE: the reports read anew at T55's landing, the newest section of each; the sweep by RULE G2 of the rows that wait on T55, at its landing; the twelfth cut of `work/LAND1.md`, at that landing.
+
 ## OWED rev 163 and its merge with the second head of T55's trial, for the round after T55 (11:38 PM MT, Dec 6, 2026): HANDED IN as ONE sha
 
 - THE ONE SHA: `agent/phase2-map` 2d5d518fc7529dbcc1aaffb38609794f87b5b418, pushed 11:37 PM MT and handed in by mail in that minute. It is the merge of `trial/t55` 657fe2408c68602f7e04ca25c07482bc87446e52 (tree 8af647f6, as the lead named it at 11:33 PM MT) under rev 163; never rebased, never forced; the trailer check clean (MEASURED); main 6315bbcc by `git ls-remote origin main` before the push (MEASURED). The disk was said to the lead first (1,996 MB, under 4 GB), then the head fetched by its full sha.
