@@ -12,6 +12,44 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## BOTH PICTURES OF A REGULAR FROM LEVEL 6 ON: A MEASURE, READ ONLY, NO SHA (the lead's order of 9:35 AM MT Dec 7; mailed 9:39 AM MT, clock read)
+
+The question: the plan wants the tougher forms to arrive one role at a time beside plain ones (game-plan/ENEMIES-behaviours.md l.717 to l.719); the list today names ONE picture of a regular a level (src/world/sheets/levels.ts l.110, `needsOf`). What does a level cost that lists BOTH?
+
+HOW IT WAS MEASURED. On the tree of 383485a8 (`agent/world-sheets-wing`, clean), by a scratch script outside the repo that loads `groupsOf` and `needsOf` of levels.ts, the levels of src/data and the scene's own `shownOf` (pipeline/art/dev/levels.mjs), and for each level from `tier2_from_level` on hands `groupsOf` the scene's list plus every listed regular in its first picture too. Bytes are `groups[g].memoryBytes` of public/assets/la1/pack.json plus the pack's base (31,526,032 B). Nothing was written. No test, no build, no ledger and no played ride ran for it.
+
+MEASURED
+- The pack holds a tougher picture for TWO of land 1's ten learned regulars: `body-la1-brigand-crossbowman-tougher` (512,000 B) and `body-la1-warhorn-herald-tougher` (753,664 B). The other eight have no picture-2 row and fall back to their plain part, which is listed already.
+- The Herald's plain part (765,952 B) is listed today at LA1.6 to LA1.10 beside its tougher one. The Crossbowman's plain part (540,672 B) is not. So the whole cost of both pictures is +540,672 B at each level.
+
+| Level | Today, B | Both, B | More |
+|---|---|---|---|
+| LA1.6 | 100,223,120 | 100,763,792 | +540,672 |
+| LA1.7 | 103,540,880 | 104,081,552 | +540,672 |
+| LA1.8 | 98,388,112 | 98,928,784 | +540,672 |
+| LA1.9 | 104,384,656 | 104,925,328 | +540,672 |
+| LA1.10 | 130,754,704 | 131,295,376 | +540,672 |
+
+- The highest level today is LA1.10 and with both it is LA1.10. Its groups today, MB: Castellan Vane 33.12, Skull-Banner Warchief 11.50 and his standard 1.07, Houndmaster 10.16, Siege-Breaker Ogre 9.90, Ironclad Captain 8.27, Ogre-Knight elite 7.01, Boar Raider elite 5.87, Gargoyle Hound elite 4.08, Battering Rammer 2.26, Ogre-Knight 1.50, Warhorn Herald 0.77 and tougher 0.75, Gargoyle Hound 0.57, Crossbowman tougher 0.51, Boar Raider 0.50, Camp Looter 0.45, Rookery Gargoyle 0.43, Siege Sapper 0.31, Crow Swarm 0.21.
+- The two painted pairs, 23 baked keys each (assets-src/<part>/baked against assets-src/<part>-tougher/baked, same names, same sizes): Crossbowman 77.5% of the painted pixels differ by more than 8 of 255, outline differs in 11.1% of the joined silhouette, mean colour step 37.1 of 255 where both are painted; Herald 78.7%, 12.8%, 40.3.
+
+STATED (sums on measured bytes; the ledger was not run on a changed list)
+- The card: peak 289,127,689 B becomes 289,668,361 B, 10,331,639 B under 300 MB and 7,331,639 B under the 297 line.
+- The iPad played: the highest played on 383485a8 is 245.1 MB of 290 (the lord's Victory, LA1.10); with +0.54 about 245.6 MB.
+- Forecast (a), all ten tougher pictures painted as game-plan/ENEMIES-rosters.md l.23 wants (`Every regular enemy gains a tougher tier`), each at its plain part's bytes (the eight unpainted: 6,216,704 B), both listed: peak about 295,885,065 B, 4.11 MB under 300, 1.11 MB under 297.
+- Forecast (b), the eight regulars at the closer cut (local `agent/world-sheets-closer-eight` d56c596b, waiting on the lead; ten plain parts 12,435,456 B against 7,523,328 B today) with today's two tougher pictures, both listed: about 294,580,489 B.
+- Forecast (c), the closer cut AND all ten tougher pictures at the closer cut's sizes, both listed: at least 304,738,569 B, 4.74 MB over 300.
+
+UNKNOWN: the iPad's played peak with both listed (not played); every land from 2 on (no groups in the pack yet).
+
+THE CURES
+- The lead's thought, the repainted edge as a layer over the plain picture: no cure for the two pairs as painted. They are whole repaints (the figures above), as the plan's first gate asks (at least 34.6% of the overlapping silhouette moved in lightness, rosters l.23). A layer would be as large as the picture and cost a second draw a body.
+- Mine, cheapest first. (i) None is needed for the question as asked. (ii) For forecast (c): the peak is LA1.10 alone (levels 6 to 9 stay 26 MB under it), and it lists TWO middle fights (`row.fights` of LA1.10, read by a second scratch script: the Skull-Banner Warchief 11.50 MB with his standard 1.07 MB, and the Siege-Breaker Ogre 9.90 MB; 22.47 MB together) beside the lord's 33.12 MB all level long; letting a fight's group go when its fight has ended frees more than the tougher pictures of forecast (c) cost (10.16 MB for the eight unpainted). It is work of the scene and the door, and its cost is UNKNOWN. The Houndmaster (10.16 MB) and the Ironclad Captain (8.27 MB) are NAMED ELITES of the level's elite slots, not fights; when they can be let go is the director's to say, UNKNOWN to me.
+- WHAT THE CURE NEEDS TO LOWER THE PEAK (not in the mails of 9:39 and 9:40 AM; owed in my next mail): a group let go only frees room for what is asked AFTER it. As long as the lord's 33.12 MB is asked at the level's start, the moment of the first middle fight still holds everything and the peak does not move. So the cure is a STAGED level 10: the lord's group asked when the last middle fight has ended and its group is gone (or the fights' groups asked late). STATED by sum, forecast (c) would then stand at about 282.3 MB at the lord's fight and about 271.6 MB before it (304.74 less the lord's 33.12); the kept bytes of a let-go file on the card and the wait at the lord's door are UNKNOWN.
+- A CORRECTION (mailed 9:40 AM MT, clock read): my mail of 9:39 AM called all four `four middle fights`. That was a guess by their sizes, not read; the line above is the read one. No figure of the measure moves. (iii) One sheet for a regular's two pictures saves padding alone.
+
+MY PICK, mailed: yes on both pictures. The list is mine (levels.ts l.110, tests/world/sheets/groups.test.ts l.204, pipeline/art/LEVELS.tsv, the picture-memory TSV): ONE sha over the landed main, on the lead's word, not before.
+
 ## THE WING AND HOLY STAGE 3 IN THE COMMON PACK: agent/world-sheets-wing 383485a82d7484ffce7d4eda0b90ed64c0f96cc6, IN PLACE OF e856e655 (handed by mail 9:16 AM MT Dec 7, clock read; 6263 working minutes; free 10,798 MB)
 
 The lead's order of 8:21 AM: one merge of the knight painter's handed Q4 65e240791a7ac93a680f29966400cc06be0b7fd8
