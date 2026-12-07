@@ -18,13 +18,16 @@
 //     id, to the bit;
 //   rule 4, "He comes to rest along the way he keeps ... So no reader hears two ways": from his let-go on
 //     his velocity is the twin's to the bit;
-//   rule 5, "The side his picture shows goes back with the way": from his let-go on his side is the twin's;
+//   rule 5, "The side his picture shows goes back with the way": from his let-go on his side is the twin's,
+//     on every ride with a part sideways;
 //   THE RED CONTROL, the rider's clause (b), "a turn of more than rider_stop_s steps is kept, as built": the
 //     knight whose turn lasted one step more keeps the turn's way, and his weapon strikes there and not
 //     where the twin's does: so the clauses above are held by the rule and not by a weapon that reads no way;
 //   and the bed's guards on every such ride.
 // THE VIEWS (the lead's rule of Dec 5, 2026, 7:56 PM MT): the clauses are no clauses of the view, and are
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE).
+// NOT REACHED BY THE BUILT RULE and so not asked here (the addendum, What is UNKNOWN): the side of a knight
+// who rode straight up or down and rolled sideways; the test counts such lifts and says them.
 // NOT HELD HERE: rule 2's "a weapon that fires inside the roll strikes the roll's way"; rule 3 (a tap from a
 // standstill, a carry); rule 6 (the told side); a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
@@ -105,7 +108,7 @@ function rideOf(view: string, st: RunStart, way: Steer, turn: Steer | null, roll
 }
 
 /** A lift and its twin: the knight who rolled, and the knight who rode the same steps straight. */
-interface Pair { name: string; lift: Met; twin: Met }
+interface Pair { name: string; way: Steer; lift: Met; twin: Met }
 
 /** Every lift of a view whose roll is `roll` steps, each beside its twin. */
 function pairsOf(view: string, st: RunStart, roll: number): Pair[] {
@@ -114,7 +117,7 @@ function pairsOf(view: string, st: RunStart, roll: number): Pair[] {
     const twin = rideOf(view, st, way, null, roll);
     for (const [, turned] of TURNS) {
       const lift = rideOf(view, st, way, turned(way), roll);
-      pairs.push({ name: lift.name, lift, twin });
+      pairs.push({ name: lift.name, way, lift, twin });
     }
   }
   return pairs;
@@ -183,7 +186,16 @@ describe('addendum 046 on the real loop: after a roll of no more than rider_stop
 
   it('rule 5: from his let-go on the side his picture shows is the twin\'s', () => {
     const NOT_KEPT = rides().notKept;
-    for (const { name, lift, twin } of NOT_KEPT) expect(after(lift).map((s) => s.facing), name).toEqual(after(twin).map((s) => s.facing));
+    // NOT REACHED BY THE BUILT RULE, as the addendum says of it (What is UNKNOWN: "a ride straight up or down
+    // since he last stood whose last steps pass facing_flip_deadzone: the picture still flips, the way is
+    // kept. Left until it is seen; a cure needs a word of the contract"): such rides are counted and said,
+    // and nothing is asked of them here.
+    const sideways = NOT_KEPT.filter((p) => p.way.x !== NONE);
+    const straight = NOT_KEPT.filter((p) => p.way.x === NONE);
+    expect(sideways.length).toBeGreaterThan(straight.length);
+    for (const { name, lift, twin } of sideways) expect(after(lift).map((s) => s.facing), name).toEqual(after(twin).map((s) => s.facing));
+    const flipped = straight.filter((p) => after(p.lift).some((s, i) => s.facing !== after(p.twin)[i]!.facing));
+    console.log(`  the side at a let-go: the twin's in all ${sideways.length} lifts of a ride with a part sideways; of the ${straight.length} lifts of a ride straight up or down, ${flipped.length} keep the roll's side (not reached by the built rule, said in the addendum)`);
   });
 
   it('THE RED CONTROL: a turn of one step more than rider_stop_s is kept, and his weapon strikes the turn\'s way and not the twin\'s', () => {
@@ -195,7 +207,9 @@ describe('addendum 046 on the real loop: after a roll of no more than rider_stop
       const mine = bornAfter(lift);
       const his = bornAfter(twin);
       expect(mine.map((s) => s.id), name).toEqual(his.map((s) => s.id));
-      for (let i = NONE; i < mine.length; i += ONCE) expect(mine[i]!.aim, `${name}, the shape ${mine[i]!.id}`).not.toBe(his[i]!.aim);
+      // Not shape for shape: after a quarter turn that also turns his side, a cut on his other hand may lie
+      // where a cut of the twin's lies. The two strike two ways, so the lists part.
+      expect(mine.map((s) => s.aim), name).not.toEqual(his.map((s) => s.aim));
     }
   });
 

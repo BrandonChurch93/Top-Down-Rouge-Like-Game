@@ -9,7 +9,7 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, directorWordsStray, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
+  EVENT_TYPES, MODULE_NAMES, NO_TICK, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, directorWordsStray, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
   figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
@@ -35,6 +35,9 @@ export const BED_SEEDS = [20261202, 20261203] as const;
 
 /** A second of ticks: a unit of time. */
 const SECOND = ticksOf(1);
+
+/** The word of a LiftRider who has not let go yet: the contract's word for no tick. */
+export const LIFT_NOT_YET = NO_TICK;
 
 /**
  * The stated cap of a run, in calls of step(): twice the level's length. A run that reaches it has not ended
@@ -853,6 +856,41 @@ export class StandRider implements BedRider {
     if (this.asked === 1) return [this.hold];
     if (this.asked === 2) return [{ type: 'steer', x: 0, y: 0 }];
     return [];
+  }
+}
+
+/**
+ * The knight who rides one way, turns for a few steps as a lifting thumb rolls, and lets go
+ * (kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md, rule 1: "On the tick the steering falls silent
+ * after a ride"). He answers a hand, a chest and the prompt as the other riders of the bed do. At his
+ * askings with no overlay open he sends `way` for `ride` of them, `turn` for `roll` more (`way` on, where
+ * `turn` is null: the twin who never rolled), a steer of nought at the next, and nothing ever after.
+ * `letGoAt` is the world's tick he was asked on when he sent the nought, LIFT_NOT_YET until then. `seen`,
+ * where it is given, is handed the state at every asking, before anything is answered.
+ */
+export class LiftRider implements BedRider {
+  private readonly answers = new Answers();
+  private asked = 0;
+  letGoAt: number = LIFT_NOT_YET;
+
+  constructor(
+    private readonly way: InputBody & { type: 'steer' },
+    private readonly ride: number,
+    private readonly turn: (InputBody & { type: 'steer' }) | null,
+    private readonly roll: number,
+    private readonly seen: ((state: State) => void) | null = null,
+  ) {}
+
+  inputs(state: State): InputBody[] {
+    this.seen?.(state);
+    const answer = this.answers.answer(state);
+    if (answer !== null) return answer;
+    this.asked += 1;
+    if (this.asked <= this.ride) return [this.way];
+    if (this.asked <= this.ride + this.roll) return [this.turn ?? this.way];
+    if (this.asked > this.ride + this.roll + 1) return [];
+    this.letGoAt = state.clock.tick;
+    return [{ type: 'steer', x: 0, y: 0 }];
   }
 }
 
