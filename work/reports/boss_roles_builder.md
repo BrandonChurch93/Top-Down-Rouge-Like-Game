@@ -146,6 +146,66 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE STANDARD'S FALL AND THE HEAVE'S FACING (J2b's c4c9bd0a, 0626ef28) READ AND RUN, joined over main d76bc4f5; the measure of e386b3a3 (the lead's words of Dec 6, 2026, 4:46 and 5:29 PM MT; written 5:32 PM MT)
+
+Signed J2. The code head of this block is the merge `93d4835824a91ee97cfadd68ba528937b9d40a79`: the seat's
+e386b3a3 (TAKEN for T54, the lead's mail of 5:29 PM MT), J2b's `0626ef2842c6723a30203663c457a277d3886a29`
+(merge 79d1f9df; it holds his fall `c4c9bd0a70755682852c63a7fd51c753e99bbccc` and, by his merge 7dbe84ee, the
+contract's `3cc9457d85d8375e78762102d192d64d1bea0043`, PartStand.fall), and main
+`d76bc4f5fa369c3bba11f42389b0def180772ee1` (round T53 landed). The commit that carries this block differs
+from that merge by this file alone. src/data/MANIFEST.json: NOT MOVED against main (MEASURED, `git diff
+--stat d76bc4f5 HEAD -- src/data/MANIFEST.json` prints nothing). One conflict in the two merges, this file:
+every block kept, newest on top.
+
+### The measure of e386b3a3 (W4's mark with my line), as mailed 5:25 PM MT: MEASURED
+
+Each run alone, nice -n 15; beside them reads of files, gh api reads and mails, nothing run.
+- the quick list, 4:31:02 to 4:44:38 PM MT: 158 files, 1,370 passed, 0 failed, 37 skipped, 4 todo; exit 0.
+- `npm run replay`, 4:44:38 to 5:24:48 PM MT: PASS 14 of 14, equal at every checkpoint and at the end, at
+  30, 60 and 120 pictures a second; exit 0.
+- `npm run build`, 5:24:48 to 5:25:15 PM MT: exit 0; dist 3,785 files, 145,967,797 B.
+- A SLIP OF MINE in the W4 mail, set right in the mail of 5:25 PM MT: J2b's pick is that l.524 says the
+  mark clears behind the row and NOT who clears it.
+
+### My line on J2b's fall c4c9bd0a and facing 0626ef28: READ AND RUN
+
+- READ, by gh api and in the tree: the red c2af13b7 (tests/sim/boss/warlord-standard-fall.test.ts) and the
+  cure ce3745f0 (`fallSide`: 1, -1 or no side, counted from the pole's foot on the topple tick; `sayStand`
+  writes it once, on the tick `how` becomes 'lie'); the red bc8fc0e9
+  (tests/sim/boss/warlord-heave-facing.test.ts) and the cure 10296502 (`sayFacing`: through the phase
+  `raise` his body's `facing` is the level way to `stand.fall`, untold again the tick the heave is over).
+  tests/sim/boss/warlord-standard-stand.test.ts: four expects WIDENED by the key `fall`, none taken away.
+  warlord.ts alone of src/ is written by the two cures; role.ts, roles.ts, beats.ts are not. No number of the
+  game typed (the signs 1 and -1 are the contract's sides).
+- THE REDS, by me, 5:27:35 to 5:28:14 PM MT, on the merge 79d1f9df: warlord.ts of c2af13b7 (before the
+  fall's cure): the fall's file 3 failed, 1 passed ("expected undefined to be -1"). warlord.ts of bc8fc0e9
+  (before the facing's cure, the fall's in): the facing's file 4 failed, 1 passed ("expected undefined to
+  deeply equal { x: -1, y: +0 }"). The file set back: both files and the stand's, 3 files, 15 passed.
+- THREE BITES, by me, 5:28 PM MT, each set back after: the fall's side turned (`from < foot ? -1 : 1`): 7
+  failed of 9 in the two files; the heave faces the other side (`x: -fall`): 3 failed of 5; the way kept
+  after the heave (the `delete` taken out): 4 failed of 5.
+- tsc --noEmit on 93d48358: exit 0 (5:29 PM MT).
+- PICKS: 4, all src/sim/boss/warlord.ts, J2b's: two in `fallSide` (the rider on the pole's own line: away
+  from the Warlord's body; both on the line: no side named), two in `sayFacing` (no side named: the bag's
+  `aim`, his back to the rider; the run to the pole is not told).
+- NOT RUN when this block was written: the folder, the quick list, `npm run replay` and `npm run build` on
+  this head: they follow, alone, on the commit that carries this block, and their figures go into the mail
+  and into the next block. The whole `npm test` is not run (T51).
+- NOT IN THIS HEAD: the wall cure of the standard (J2b builds it on the data builder's 615f86da; it moves
+  MANIFEST.json and the rides will be REFUSED until they are recorded anew: it comes as a sha of its own).
+
+### The Powder Ring row (O1807, the lead's mail of 4:52 PM MT): where it stands, STATED
+
+Not in this head. A red test and a cure are drafted and were tried once in the tree, 5:29 to 5:31 PM MT, then
+taken out again (nothing of them is committed): the test red on the head as it is (the rider who stands
+still in the ring's middle: the Bombardier tells 4.00 L from the middle and its farthest keg's middle lies
+6.50 L out, ring 6 L), green with the cure (farthest 5.98 L, both forms, the eight lands signed). THE
+COST, seen in that one try: 25 tests of 4 of the Bombardier's files turn red with the cure (bombardier.test.ts 20,
+bombardier-la5 2, bombardier-la6 2 (one of them the Cannon Warden's band), bombardier-la8 1): their
+fixtures lay the Bombardier by the wall, so it now walks in before the ring. Each is to be seated anew with
+its check kept; the signature files' tests are their owners' and are asked of them. All of it STATED until
+the red and the cure are committed and run.
+
 ## J2b: THE WARCHIEF HEAVES THE STANDARD UP FACING THE SIDE IT FELL TO: the rules write his `facing` through the raise (LA1 l.149; Dec 6, 2026, 4:52 PM MT)
 
 Signed J2b. The lead's ruling of 3:56 PM MT, (1), on the giants painter's still of 3:45 PM MT (with the pole
