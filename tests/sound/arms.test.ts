@@ -33,7 +33,7 @@ import type { SimEvent } from '../../src/sim/index';
 import { ARMS, armRide, level, start } from './arms';
 import type { Arm, ArmRide, Way } from './arms';
 import { SOUND_TEST_LIMIT_MS } from './limits';
-import { nothingRiddenAtTheRead } from './read';
+import { nothingRiddenAtTheRead, once } from './read';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
@@ -95,8 +95,15 @@ function silentOf(one: Pick<Ridden, 'arm' | 'lines'>, signals: readonly Signal[]
   return one.lines.filter((line) => !asked.has(line));
 }
 
-/** The arms, ridden as the file is read (as tests/sound/owed.test.ts rides its bosses): no test's clock runs on the rides. */
-const ridden: Ridden[] = ARMS.map((arm) => {
+/** The arms ridden so far, in the order of ARMS: each is put here by its own test. */
+const riddenSoFar: Ridden[] = [];
+/** The arms, all of them ridden: asked for by a test that stands after the arms' own. */
+const ridden = once((): readonly Ridden[] => {
+  if (riddenSoFar.length !== ARMS.length) throw new Error(`${riddenSoFar.length} of ${ARMS.length} arms are ridden: an arm's own test failed or was not run. Run tests/sound/arms.test.ts whole, not one test by its name.`);
+  return riddenSoFar;
+});
+/** One arm, ridden: by the rides of RIDES in order, the next only where the rides before left a line of it silent. */
+function rideArm(arm: Arm): Ridden {
   const lines = Object.entries(pairing).flatMap(([cue, pairs]) => pairs.filter((pair) => wordOf(pair.key) === arm.word).map((pair) => lineOf(cue, pair)));
   const rides: ArmRide[] = [];
   const signals: Signal[] = [];
@@ -107,10 +114,25 @@ const ridden: Ridden[] = ARMS.map((arm) => {
     signals.push(...signalsOfRide(ride));
   }
   return { arm, rides, lines, signals };
-});
-const silent = new Map<string, string[]>(ridden.map((one) => [one.arm.word, silentOf(one, one.signals)]));
+}
+const silent = once(() => new Map<string, string[]>(ridden().map((one) => [one.arm.word, silentOf(one, one.signals)])));
 
 const readOwed = (): Record<string, string[]> => (existsSync(OWED_FILE) ? (JSON.parse(readFileSync(OWED_FILE, 'utf8')) as { arms: Record<string, string[]> }).arms : {});
+
+describe('the arms, each ridden by a test of its own (the map\'s row O1556)', () => {
+  // None is ridden where the file is read: each arm's rides stand inside its own test, under the sound's limit.
+  for (const arm of ARMS) {
+    it(`rides ${arm.word}`, () => {
+      const one = rideArm(arm);
+      riddenSoFar.push(one);
+      expect(one.rides.length, arm.word).toBeGreaterThan(0);
+    });
+  }
+
+  it('every arm of the data was ridden by its own test, in the data\'s order', () => {
+    expect(ridden().map((one) => one.arm.word)).toEqual(ARMS.map((arm) => arm.word));
+  });
+});
 
 describe('the weapons as the sound hears them on a ride', () => {
   it('rides every word of a weapon the pairing names, and no ride ends before its time', () => {
@@ -119,7 +141,7 @@ describe('the weapons as the sound hears them on a ride', () => {
     const words = ARMS.map((arm) => arm.word);
     expect(new Set(words).size).toBe(words.length);
     expect([...named].filter((word) => !words.includes(word))).toEqual([]);
-    for (const one of ridden) {
+    for (const one of ridden()) {
       expect(one.lines.length, one.arm.word).toBeGreaterThan(0);
       for (const ride of one.rides) {
         expect(ride.start.level, one.arm.word).toBe(start.level);
@@ -135,7 +157,7 @@ describe('the weapons as the sound hears them on a ride', () => {
     // pairing names the evolved weapon's cues by its evolved id (game-plan/SOUND.md, section 9.3, the weapons'
     // table: `storm_falcons; evolved_storm_eagles; the_wild_hunt`).
     const faults: string[] = [];
-    for (const [one, ride] of ridden.filter((r) => r.arm.form === 'evolved').flatMap((r) => r.rides.map((ride) => [r, ride] as const))) {
+    for (const [one, ride] of ridden().filter((r) => r.arm.form === 'evolved').flatMap((r) => r.rides.map((ride) => [r, ride] as const))) {
       const fired = ride.events.filter((event) => event.type === 'weaponFired' && event.weapon === one.arm.item);
       for (const event of fired) if (event.type === 'weaponFired' && event.form !== 'evolved') faults.push(`${one.arm.word}: a beat ${event.beat} of form ${event.form}`);
       const ofWeapon = signalsOfRide(ride).filter((signal) => OF_A_WEAPON.includes(signal.trigger));
@@ -157,7 +179,7 @@ describe('the weapons as the sound hears them on a ride', () => {
   it('knows an evolved weapon by the event of its evolution: with the event struck out it is heard by its base', () => {
     // The control of the test above, and the edge of the pick in src/sound/signals.ts (`named`): the rules make
     // a slot evolved in one place and say `evolved` there, on the same tick.
-    for (const one of ridden.filter((r) => r.arm.form === 'evolved')) {
+    for (const one of ridden().filter((r) => r.arm.form === 'evolved')) {
       const first = one.rides[0]!;
       const untold = signalsOfRide({ ...first, events: first.events.filter((event) => event.type !== 'evolved') });
       const words = new Set(untold.filter((signal) => OF_A_WEAPON.includes(signal.trigger)).map((signal) => wordOf(signal.key)));
@@ -167,10 +189,10 @@ describe('the weapons as the sound hears them on a ride', () => {
   });
 
   it('finds a sender struck out: with no weaponFired in the rides, the lines of weaponFired are silent and no other is', () => {
-    for (const one of ridden) {
+    for (const one of ridden()) {
       const without = silentOf(one, one.rides.flatMap((ride) => signalsOfRide(ride, (event) => event.type !== 'weaponFired')));
       const fired = one.lines.filter((line) => line.split(' ')[1]!.startsWith('weaponFired'));
-      const before = new Set(silent.get(one.arm.word));
+      const before = new Set(silent().get(one.arm.word));
       expect(without.filter((line) => !before.has(line)).sort(), one.arm.word).toEqual(fired.filter((line) => !before.has(line)).sort());
     }
   });
@@ -180,7 +202,7 @@ describe('the lines of the weapons that nothing asks for, as an owed list that o
   if (process.env.SOUND_ARMS_WRITE) {
     it('writes tests/sound/owed-arms.json anew, and only lower', () => {
       const out: Record<string, string[]> = {};
-      for (const one of ridden) if (silent.get(one.arm.word)!.length > 0) out[one.arm.word] = silent.get(one.arm.word)!;
+      for (const one of ridden()) if (silent().get(one.arm.word)!.length > 0) out[one.arm.word] = silent().get(one.arm.word)!;
       if (existsSync(OWED_FILE)) {
         const old = readOwed();
         const added: string[] = [];
@@ -196,7 +218,7 @@ describe('the lines of the weapons that nothing asks for, as an owed list that o
   it('no line outside the owed list is silent: no sender was dropped', () => {
     const owed = readOwed();
     const faults: string[] = [];
-    for (const one of ridden) for (const line of silent.get(one.arm.word)!) if (!(owed[one.arm.word] ?? []).includes(line)) faults.push(`${one.arm.word}: ${line}`);
+    for (const one of ridden()) for (const line of silent().get(one.arm.word)!) if (!(owed[one.arm.word] ?? []).includes(line)) faults.push(`${one.arm.word}: ${line}`);
     expect(faults, `lines of a weapon that no ride asks for and the owed list does not hold; a sender was dropped:\n${faults.join('\n')}\n`).toEqual([]);
   });
 
@@ -204,12 +226,12 @@ describe('the lines of the weapons that nothing asks for, as an owed list that o
     const owed = readOwed();
     const faults: string[] = [];
     for (const [word, lines] of Object.entries(owed)) {
-      const one = ridden.find((r) => r.arm.word === word);
+      const one = ridden().find((r) => r.arm.word === word);
       if (!one) {
         faults.push(`${word}: no weapon of the data. Remove its list from tests/sound/owed-arms.json.`);
         continue;
       }
-      const now = new Set(silent.get(word));
+      const now = new Set(silent().get(word));
       for (const line of lines) {
         if (now.has(line)) continue;
         faults.push(one.lines.includes(line) ? `${word}: ${line} is asked for now. Remove it from tests/sound/owed-arms.json.` : `${word}: ${line} is no line of the pairing now. Remove it from tests/sound/owed-arms.json.`);
@@ -221,9 +243,9 @@ describe('the lines of the weapons that nothing asks for, as an owed list that o
   it('says what is owed', () => {
     const owed = readOwed();
     const lines = Object.values(owed).flat();
-    const all = ridden.flatMap((one) => one.lines);
-    const again = ridden.filter((one) => one.rides.length > [one].length);
-    console.log(`sound owed, the weapons: ${lines.length} lines in ${new Set(lines.map(cueOf)).size} cues of ${Object.keys(owed).length} of ${ridden.length} arms are asked for by nothing on the rides of this test (tests/sound/owed-arms.json), of ${all.length} lines; ${again.length} arms were ridden again at the bodies, ${ridden.filter((one) => one.rides.length === RIDES.length).length} of them for the level's length too; ${ridden.flatMap((one) => one.rides).filter((ride) => ride.end !== null).length} rides ended before their time`);
+    const all = ridden().flatMap((one) => one.lines);
+    const again = ridden().filter((one) => one.rides.length > [one].length);
+    console.log(`sound owed, the weapons: ${lines.length} lines in ${new Set(lines.map(cueOf)).size} cues of ${Object.keys(owed).length} of ${ridden().length} arms are asked for by nothing on the rides of this test (tests/sound/owed-arms.json), of ${all.length} lines; ${again.length} arms were ridden again at the bodies, ${ridden().filter((one) => one.rides.length === RIDES.length).length} of them for the level's length too; ${ridden().flatMap((one) => one.rides).filter((ride) => ride.end !== null).length} rides ended before their time`);
     for (const [word, list] of Object.entries(owed)) console.log(`  ${word}: ${list.join('; ')}`);
     for (const [word, list] of Object.entries(owed)) expect(new Set(list).size, word).toBe(list.length);
   });

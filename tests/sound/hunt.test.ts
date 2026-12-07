@@ -14,7 +14,7 @@ import { fusionRow, run, still, weaponFixture } from '../sim/weapons/helper';
 import { HUNT, huntRide, start } from './hunt';
 import type { HuntRide } from './hunt';
 import { SOUND_TEST_LIMIT_MS } from './limits';
-import { nothingRiddenAtTheRead, rideBegun } from './read';
+import { nothingRiddenAtTheRead, once, rideBegun } from './read';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
@@ -100,10 +100,12 @@ const riding = (): HuntRide => {
 };
 
 describe('The Wild Hunt on a ride: each of its two attacks tells its own start', () => {
-  const ride = riding();
+  /** The ride, ridden once, by the first test that asks for it and inside its limit. */
+  const theRide = once(riding);
   const sum = (of: Map<number, number>) => [...of.values()].reduce((a, b) => a + b, 0);
 
   it('asks for W044 at each dive\'s start and at no pair of arrows, for W076 at each pair of arrows and at no dive', () => {
+    const ride = theRide();
     const heard = hear(ride, ride.events, cuesOf);
     console.log(`SOUND the Wild Hunt's ride: ${ride.events.length} events; ${sum(ride.dives)} dives begin on ${ride.dives.size} ticks, ${sum(ride.arrows)} arrows leave on `
       + `${ride.arrows.size} ticks; ticks of a dive alone ${heard.diveOnly}, of arrows alone ${heard.arrowsOnly}, of both ${heard.both}; ${DIVE} asked for ${heard.dive} times, `
@@ -117,6 +119,7 @@ describe('The Wild Hunt on a ride: each of its two attacks tells its own start',
   });
 
   it('red control: the same ride is not held by the pairing as it stood, W076 on the Hunt\'s fire', () => {
+    const ride = theRide();
     const heard = hear(ride, ride.events, before);
     console.log(`SOUND the Wild Hunt's ride, the pairing of before: faults ${heard.faults.length}; ${ARROWS} asked for ${heard.arrows} times`);
     // Every dive would sound the arrows, and no pair of arrows would.
@@ -126,6 +129,7 @@ describe('The Wild Hunt on a ride: each of its two attacks tells its own start',
   });
 
   it('red control: a ride whose Hunt tells its two starts the other way round is not held', () => {
+    const ride = theRide();
     const heard = hear(ride, swapped(ride.events), cuesOf);
     console.log(`SOUND the Wild Hunt's ride, the two beats swapped: faults ${heard.faults.length}`);
     expect(heard.faults.length).toBeGreaterThanOrEqual(heard.diveOnly + heard.arrowsOnly);
