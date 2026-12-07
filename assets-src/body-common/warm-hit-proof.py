@@ -15,6 +15,13 @@ veil of Reduced read the same colour, and name the owner of each file you would 
       the record assets-src/body-common/proof/warm-hit.json and the sheets, from what warm-hit-still.mjs wrote
 
 It stops, and writes nothing, where the stills are not of a clean tree, or two cells it sets side by side are one picture.
+
+MADE ANEW WITH THE WIRING (addendum 047, kit/addenda/047-a-hits-pulse-is-warm-white.md; the lead's mails of Dec 6, 2026,
+10:42, 10:50 and 10:52 PM MT: "Your records that count near white are made anew with the wiring and say the colour they
+read", "measure by lightness"). The game now lays the hit's shape in the setting HitFlash_rgb: the column `pulse` is the
+game's own lay (no lever), and the script stops where the tool's stills name no such column. `plain` is the white laid
+before the addendum, by the page's lever, and the two other warm whites stand as they stood. A pixel is BLOWN OUT where
+its L* is at least BLOWN_L: the count of before (darkest channel at least 230) reads 0 for a warm white whose blue is 222.
 """
 import importlib.util, json, os, sys
 import numpy as np
@@ -27,13 +34,15 @@ import sheet as S
 import differ as D
 
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged"
+STEM = "Dusk Knight - The hit's colour as wired, HitFlash_rgb beside the white of before and two other warm whites, regular, elite and giant, at 100 percent and enlarged"
+# the sheets of before the wiring, which this script takes away (their figures were of the plain white as the game's own)
+STEM_BEFORE = "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
-# THE SHEET'S OWN, no number of the game: the enlarged cell; a pixel is NEAR WHITE where its darkest channel is at least
-# this (the measure of the held hit's sheets, held-hit-proof.py); a pixel is the body's where the body covers half of it;
+# THE SHEET'S OWN, no number of the game: the enlarged cell; a pixel is BLOWN OUT where its L* is at least this (a measure
+# by lightness, as the held hit's sheets, held-hit-proof.py); a pixel is the body's where the body covers half of it;
 # the clear floor kept round the body's own pixels in a cell at 100 percent and in an enlarged cell, in px (the enlarged
 # cells are most of a sheet's bytes: the limit of 3 MB a sheet).
-LARGE, NEAR_WHITE, BODY_FROM, ROOM, ROOM_LARGE = 3, 230, 0.5, 10, 2
+LARGE, BLOWN_L, BODY_FROM, ROOM, ROOM_LARGE = 3, 90, 0.5, 10, 2
 PAD, GAP = 10, 14
 GROUND, WORDS, HEAD = (24, 24, 26), (236, 236, 236), (255, 214, 120)
 WINDOWS = {'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone', 'wide': 'computer', 'ipad': 'iPad'}
@@ -85,7 +94,7 @@ def hexa(rgb):
 def facts_of(im, mask):
     a = np.asarray(im.convert('RGB'), dtype=np.float64)[mask]
     l = lab(a)
-    return {'nearWhitePct': round(float((a.min(axis=1) >= NEAR_WHITE).mean()) * 100, 1), 'meanL': round(float(l[:, 0].mean()), 1), 'meanB': round(float(l[:, 2].mean()), 1),
+    return {'blownPct': round(float((l[:, 0] >= BLOWN_L).mean()) * 100, 1), 'meanL': round(float(l[:, 0].mean()), 1), 'meanB': round(float(l[:, 2].mean()), 1),
             'meanRgb': [round(float(v)) for v in a.mean(axis=0)]}
 
 
@@ -98,6 +107,8 @@ def main(out_at):
         stop(f"the stills are not of a clean tree: {said['dirty']}")
     by = {(s['body'], s['window'], s['ground'], s['how']): s for s in said['stills']}
     colours = said['colours']
+    if [c['name'] for c in colours][:2] != ['plain', 'pulse'] or said.get('deadFuse') is None:
+        stop('the stills are of a tool of before the wiring of addendum 047: no column `pulse`')
     windows = list(dict.fromkeys(s['window'] for s in said['stills']))
     font = ImageFont.load_default(size=17)
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
@@ -144,10 +155,14 @@ def main(out_at):
                         else:
                             D.must_differ(im.crop(box), none.crop(box), f'{w}, {floor}, {name}, {word}: plain and no hit')
                         at.setdefault(word, {})[c['name']] = f
+                        if word == 'reduced' and c['name'] == 'pulse':
+                            # the game's own lay under on beside reduced: nought where the body's painter caps the pulse with Flashing on
+                            d = D.measure(im, still(floor, 'on-pulse')[0])
+                            at['onFromReducedPx'] = {'differ': d[0], 'seen': d[1]}
                         label = f"{c['name']} {hexa(c['rgb'])}"
                         cells += [(im.crop(box), f'{label}, 100 %', None), (im.crop(big).resize(((big[2] - big[0]) * LARGE, (big[3] - big[1]) * LARGE), Image.NEAREST), f'{label}, each pixel {LARGE} times', None)]
                     title = f"{WINDOWS.get(w, w)}, {s0['pxPerL']:.1f} px a L, the {floor} place of the floor (mean L* {floor_l}), {BODIES[name]}, Flashing {word}: " + '; '.join(
-                        f"{c['name']} near white {at[word][c['name']]['nearWhitePct']} %, L* {at[word][c['name']]['meanL']}, b* {at[word][c['name']]['meanB']}" for c in colours) + f"; no hit L* {at['none']['meanL']}"
+                        f"{c['name']} blown out {at[word][c['name']]['blownPct']} %, L* {at[word][c['name']]['meanL']}, b* {at[word][c['name']]['meanB']}" for c in colours) + f"; no hit L* {at['none']['meanL']}"
                     widths = [max(im.width, int(probe.textlength(t, font=font)) + 4) for im, t, _ in cells]
                     width = sum(widths) + GAP * (len(cells) - 1)
                     head = S.wrap(probe, title, font, width)
@@ -178,39 +193,50 @@ def span(record, w, floor, word, colour, what):
 def write(said, colours, record, sheets, fault=None):
     names = '; '.join(f"{c['name']} = {hexa(c['rgb'])}, {c['key']}" for c in colours)
     capped = said['capped']
+    pulse = next(c['rgb'] for c in colours if c['name'] == 'pulse')
+    if capped['rgb'] != pulse:
+        stop(f"the capped pulse is laid in {hexa(capped['rgb'])}, the hit's whole shape in {hexa(pulse)}: two colours")
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
-        if f.startswith(STEM):
+        if f.startswith(STEM) or f.startswith(STEM_BEFORE):
             os.remove(os.path.join(PROOF, f))
     files = []
     for (w, word, floor), body in sheets.items():
         measured = ' '.join(
-            f"{c['name']} {hexa(c['rgb'])}: near white {span(record, w, floor, word, c['name'], 'nearWhitePct')} % of the body's pixels, mean L* {span(record, w, floor, word, c['name'], 'meanL')}, b* {span(record, w, floor, word, c['name'], 'meanB')}"
+            f"{c['name']} {hexa(c['rgb'])}: blown out {span(record, w, floor, word, c['name'], 'blownPct')} % of the body's pixels, mean L* {span(record, w, floor, word, c['name'], 'meanL')}, b* {span(record, w, floor, word, c['name'], 'meanB')}"
             + ('' if c['name'] == 'plain' else f"; pixels that differ from plain by more than {D.SEEN} of 255: {span_seen(record, w, floor, word, c['name'])}") + '.' for c in colours)
         words = [
-            f"NOTHING IS WIRED: a lever of the bodies' dev page lays the hit's own shape in the colour named (src/world/bodies/dev/dev.ts, outlineStill, hit); the game lays plain. Each body alone, living, at tick 0, by its own painter, its item carrying the flag of a hit; seed {said['seed']}; Vite's dev server, not the built site. Every cell is cut round the body's own pixels with {ROOM} px of floor.",
-            "THE PLAN: game-plan/GAME-PLAN-settings.md l.96, with Flashing on \"0.05 s local warm-white hit pulse\"; l.97, under Reduce Motion \"enemy HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse\"; l.36, \"reduced caps luminance pulses\". The plan gives the warm white no value.",
+            f"WIRED (kit/addenda/047-a-hits-pulse-is-warm-white.md): the game lays the hit's shape in the setting HitFlash_rgb, read by its name and typed nowhere (src/world/bodies/plan.ts, hitPulseRgb; tests/world/bodies/hit-colour.test.ts). The column `pulse` is THE GAME'S OWN LAY, no lever. The other columns are a lever of the bodies' dev page, which lays the hit's own shape in the colour named (src/world/bodies/dev/dev.ts, outlineStill, hit): `plain` is the white the painters laid before the addendum. Each body alone, living, at tick 0, by its own painter, its item carrying the flag of a hit; seed {said['seed']}; Vite's dev server, not the built site. Every cell is cut round the body's own pixels with {ROOM} px of floor.",
+            f"THE PLAN: game-plan/GAME-PLAN-settings.md l.96, with Flashing on \"0.05 s local warm-white hit pulse\"; l.97, under Reduce Motion \"enemy HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse\"; l.36, \"reduced caps luminance pulses\". The value is the addendum's: HitFlash_rgb = {hexa(pulse)}. The dead fuse's own warm white (src/world/effects/deadfuse.ts, DEAD_FUSE.warmWhite, read and not edited) is {hexa(said['deadFuse'])}: {'the same value, held under a name of its own' if said['deadFuse'] == pulse else 'another value'}.",
             f"THE COLOURS, each read by its name, none typed: {names}. NOT SHOWN: #FFD6C2, the pale colour of the danger marks' blue_yellow palette (GAME-PLAN-settings.md l.199): a danger colour goes on no body.",
-            f"MEASURED over the three bodies of this sheet (near white: a pixel of the body whose darkest channel is at least {NEAR_WHITE}; b* is the yellow of CIE L*a*b*, 0 for a grey): {measured} Every figure is measured on the stills as the browser gave them (PNG), not on this JPEG; every figure of every cell: assets-src/body-common/proof/warm-hit.json.",
-            f"THE CAPPED PULSE OF A BOSS AND THE PALE VEIL OF REDUCED are ONE lay and one colour today: both are plan.ts reducedHitTint(), the hit's own colour ({hexa(capped['rgb'])}) at {capped['alpha']} of on's (HIT_LOOK.reducedAlpha) for {capped['ticks']} ticks; tests/world/bodies/boss-hit-door.test.ts holds that a boss under on lays what reduced lays. They would stay one under any colour here, if the one name HIT_SHAPE_RGB is changed. The sheets of Flashing reduced show that lay in each colour (no boss is drawn: the page's still calls a painter outside the game's line that says its form).",
-            "THE FILES A WIRING WOULD TOUCH, AND WHOSE: src/world/bodies/plan.ts (HIT_SHAPE_RGB, the one name; the bodies builder's), regular.ts and battlement.ts (the white lay reads it; the bodies builder's); src/world/bodies/lord.ts and big/painter.ts, elite.ts, standard.ts, carried.ts, layered.ts (each lays its own WHITE at the hit: one line each; the giants' painter's); tests/world/bodies/ (red first; the bodies builder's) and the record boss-flash.json anew (it holds plan.ts's hash). If the colour is to be a value of the plan: game-plan/ and src/data by npm run data (the planner's and the lead's, not a builder's). If it is DEAD_FUSE.warmWhite: src/world/effects/deadfuse.ts is read, not edited (the effects' seat's). UNKNOWN: whether the scene's stand-ins lay a hit's flash of their own colour (src/scenes/level/, the scene builder's; not read for this sheet).",
-            "THE GIANT: by the lead's ruling of Dec 6, 2026, 9:13 PM MT a giant takes the cap of a boss (not yet landed when these stills were made). Each painter is asked here by itself, so the giant under Flashing on stands the whole shape as it stood, and the giant under Flashing reduced is the capped pulse it will lay with Flashing on too.",
+            f"MEASURED over the three bodies of this sheet (blown out: a pixel of the body whose L* is at least {BLOWN_L}, a measure by lightness; the count of before, a pixel whose darkest channel is at least 230, reads 0 for a warm white whose blue is 222; b* is the yellow of CIE L*a*b*, 0 for a grey): {measured} Every figure is measured on the stills as the browser gave them (PNG), not on this JPEG; every figure of every cell: assets-src/body-common/proof/warm-hit.json.",
+            f"THE CAPPED PULSE OF A BOSS AND OF A GIANT AND THE PALE VEIL OF REDUCED are ONE lay and one colour: plan.ts reducedHitTint(), the pulse's colour ({hexa(capped['rgb'])}) at {capped['alpha']} of on's (HIT_LOOK.reducedAlpha) for {capped['ticks']} ticks; tests/world/bodies/boss-hit-door.test.ts holds that a boss under on lays what reduced lays. The sheets of Flashing reduced show that lay in each colour (no boss is drawn: the page's still calls a painter outside the game's line that says its form).",
+            "WHAT IS WIRED ON THIS TREE AND WHAT IS NOT: the bodies builder's plan.ts, regular.ts and battlement.ts read the setting. src/world/bodies/lord.ts and big/painter.ts, elite.ts, standard.ts, carried.ts, layered.ts are the giants' painter's: where they lay the capped pulse they read plan.ts and so the setting; where they lay their own whole shape they lay it as they did until his wiring. UNKNOWN: whether the scene's stand-ins lay a hit's flash of their own colour (src/scenes/level/, the scene builder's; not read for this sheet).",
+            f"THE GIANT, MEASURED: {giant_line(record, w, floor)}",
             "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): not yet said: the sheet is looked at whole first.",
             STATUS,
         ]
         if fault:
             words = [x if not x.startswith('WHAT A FRESH EYE') else fault for x in words]
-        out = S.legend(body, f"THE HIT'S COLOUR, Flashing {word}, {WINDOWS.get(w, w)}: plain white as the game lays it today beside the warm whites the game holds; a regular, an elite and a giant; the {floor} place of land 1's floor; a sheet, nothing wired", words)
+        out = S.legend(body, f"THE HIT'S COLOUR AS WIRED, Flashing {word}, {WINDOWS.get(w, w)}: the setting HitFlash_rgb {hexa(pulse)} as the game lays it (`pulse`) beside the plain white of before and the other warm whites the game holds; a regular, an elite and a giant; the {floor} place of land 1's floor", words)
         file = f"{STEM}, Flashing {word}, {WINDOWS.get(w, w)}, the {floor} floor, {S.main_of()} - {out.width}x{out.height}.jpg"
         # not `fine`: the sheet is about the flat colour of a whole shape, not about lines of one pixel, and it must stay under the limit
         size = S.write(out, os.path.join(PROOF, file))
         files.append({'window': w, 'word': word, 'floor': floor, 'file': file, 'bytes': size})
         print(f'WROTE {file} ({size} bytes)')
-    rec = {'tree': f"{said['tree']}, no uncommitted file of src/ or assets-src/", 'browser': said['browser'], 'drawing': said['drawing'], 'seed': said['seed'], 'colours': colours, 'capped': capped,
-           'nearWhiteFrom': NEAR_WHITE, 'seenOver': D.SEEN, 'bodyFrom': BODY_FROM, **record, 'sheets': files}
+    rec = {'tree': f"{said['tree']}, no uncommitted file of src/ or assets-src/", 'browser': said['browser'], 'drawing': said['drawing'], 'seed': said['seed'], 'colours': colours, 'capped': capped, 'deadFuse': said['deadFuse'],
+           'blownFromL': BLOWN_L, 'seenOver': D.SEEN, 'bodyFrom': BODY_FROM, **record, 'sheets': files}
     json.dump(rec, open(os.path.join(PROOF, 'warm-hit.json'), 'w'), indent=1)
     open(os.path.join(PROOF, 'warm-hit.json'), 'a').write('\n')
     print('WROTE warm-hit.json')
+
+
+def giant_line(record, w, floor):
+    """What the giant's own lay under Flashing on is beside its lay under reduced, by the pixels."""
+    d = record['windows'][w]['giant']['floors'][floor]['onFromReducedPx']
+    if d['differ'] == 0:
+        return "with Flashing on the giant's own painter lays the capped pulse: its still under on is the still under reduced, not one pixel apart (the lead's ruling of Dec 6, 2026, 9:13 PM MT: a giant takes the cap of a boss). The column `pulse` of the giant is that capped lay under both words; the lever's columns show the same lay in the other colours."
+    return f"with Flashing on the giant's own lay differs from its lay under reduced in {d['differ']} px ({d['seen']} by more than {D.SEEN} of 255): each painter is asked here by itself, outside the game's line that says its form."
 
 
 def span_seen(record, w, floor, word, colour):

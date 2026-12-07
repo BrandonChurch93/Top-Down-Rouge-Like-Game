@@ -35,8 +35,9 @@ PROOF = os.path.join(HERE, 'proof')
 STEM = f"Dusk Knight - A {WHO} the ice holds under many hits, every tick of one second at 100 percent and one hit enlarged"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # THE SHEET'S OWN, no number of the game: the cells of a row; the enlarged cell and how many ticks from the hit it
-# shows; the width of one tick of the line of ticks; a pixel is NEAR WHITE where its darkest channel is at least this.
-PER_ROW, LARGE, LARGE_TICKS, TICK_W, NEAR_WHITE = 20, 3, 4, 10, 230   # 4 ticks enlarged: a sheet stays under its 3 MB
+# shows; the width of one tick of the line of ticks; a pixel is BLOWN OUT where its L* is at least this (a measure by lightness:
+# the lead's ruling of Dec 6, 2026, 10:52 PM MT; the count of before, darkest channel at least 230, reads 0 for a warm white).
+PER_ROW, LARGE, LARGE_TICKS, TICK_W, BLOWN_L = 20, 3, 4, 10, 90   # 4 ticks enlarged: a sheet stays under its 3 MB
 PAD, GAP, MARK = 10, 16, 8
 GROUND, WORDS, GOLD = (24, 24, 26), (236, 236, 236), (255, 214, 120)
 FLAG, HELD, NONE = (255, 255, 255), (96, 190, 230), (62, 62, 66)
@@ -52,16 +53,27 @@ def stop(why):
 
 
 def light(im):
-    """(mean L* of the picture, share of its pixels that are near white), each of the inner half of the box: the body."""
+    """(mean L* of the picture, share of its pixels that are blown out: L* at least BLOWN_L), each of the inner half of the box: the body."""
     a = np.asarray(im.convert('RGB'), dtype=np.float64)
     h, w = a.shape[:2]
     a = a[h // 4: h - h // 4, w // 4: w - w // 4]
-    near = float((a.min(axis=2) >= NEAR_WHITE).mean())
     c = a / 255
     lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
     y = lin @ np.array([0.2126, 0.7152, 0.0722])
     l = np.where(y > 216 / 24389, 116 * np.cbrt(y) - 16, y * 24389 / 27)
+    near = float((l >= BLOWN_L).mean())
     return round(float(l.mean()), 1), round(near * 100, 1)
+
+
+def hexa(rgb):
+    return f'#{rgb:06X}'
+
+
+def colour_read(said):
+    """The colour the game lays a hit's shape in, as the tool read it of the page (the setting HitFlash_rgb, addendum 047)."""
+    if said.get('pulse') is None:
+        stop('the stills name no colour of the hit: made by a tool of before the wiring of addendum 047')
+    return hexa(said['pulse'])
 
 
 def begun(flags):
@@ -117,7 +129,7 @@ def case_of(c, font, probe):
             stop(f"{t['file']} is not the still the record names")
         im = Image.open(f).convert('RGB')
         l, near = light(im)
-        cells.append({'n': t['n'], 'im': im, 'flash': t['flash'], 'held': t['held'], 'meanL': l, 'nearWhitePct': near})
+        cells.append({'n': t['n'], 'im': im, 'flash': t['flash'], 'held': t['held'], 'meanL': l, 'blownPct': near})
     if len(cells) < LARGE_TICKS or not cells[0]['flash']:
         stop(f"{window}, Flashing {word}: the first second holds {len(cells)} stills, the first of them {'with' if cells and cells[0]['flash'] else 'without'} the flag")
     after = next((x for x in cells if not x['flash']), None)
@@ -138,11 +150,11 @@ def case_of(c, font, probe):
         'flashesBegun': len(starts), 'flashesBegunAt': starts, 'mostBegunInOneSecond': most, 'flashesBegunWhileHeld': len(in_hold), 'ticksOfAFlash': runs,
         'firstSecond': {
             'stills': len(cells), 'withTheFlag': sum(1 for x in cells if x['flash']), 'held': sum(1 for x in cells if x['held']), 'flashesBegun': len(in_second),
-            'heldWithTheFlag': {'ticks': len(fh), 'meanL': mean([x['meanL'] for x in fh]), 'nearWhitePctMean': mean([x['nearWhitePct'] for x in fh]), 'nearWhitePctMost': max([x['nearWhitePct'] for x in fh], default=None)},
-            'heldWithout': {'ticks': len(nh), 'meanL': mean([x['meanL'] for x in nh]), 'nearWhitePctMean': mean([x['nearWhitePct'] for x in nh])},
+            'heldWithTheFlag': {'ticks': len(fh), 'meanL': mean([x['meanL'] for x in fh]), 'blownPctMean': mean([x['blownPct'] for x in fh]), 'blownPctMost': max([x['blownPct'] for x in fh], default=None)},
+            'heldWithout': {'ticks': len(nh), 'meanL': mean([x['meanL'] for x in nh]), 'blownPctMean': mean([x['blownPct'] for x in nh])},
             'freeWithout': {'ticks': len(nf), 'meanL': mean([x['meanL'] for x in nf])},
             'flagBesideNoFlagPx': {'differ': laid[0], 'seen': laid[1], 'ticks': [hit['tick'], hit['tick'] + after['n']]},
-            'byTick': [{'n': x['n'], 'flash': x['flash'], 'held': x['held'], 'meanL': x['meanL'], 'nearWhitePct': x['nearWhitePct']} for x in cells],
+            'byTick': [{'n': x['n'], 'flash': x['flash'], 'held': x['held'], 'meanL': x['meanL'], 'blownPct': x['blownPct']} for x in cells],
         },
     }
     fs = fact['firstSecond']
@@ -152,8 +164,8 @@ def case_of(c, font, probe):
             + (f" (ended: {c['ended']['why']})" if c.get('ended') else '')
             + f": {sum(flags)} with the flag of a hit, {sum(held)} held, {len(starts)} flashes begun (each of {' or '.join(str(r) for r in runs)} ticks), {len(in_hold)} of them while the rules held him, the most in any one second {most}."
             + f" The first second: {fs['flashesBegun']} begun, {fs['withTheFlag']} of {fs['stills']} ticks with the flag ({round(100 * fs['withTheFlag'] / fs['stills'], 1)} %), {fs['held']} held;"
-            + f" held with the flag: mean L* {fs['heldWithTheFlag']['meanL']}, near white {fs['heldWithTheFlag']['nearWhitePctMean']} % (the most {fs['heldWithTheFlag']['nearWhitePctMost']} %);"
-            + f" held without it: mean L* {fs['heldWithout']['meanL']}, near white {fs['heldWithout']['nearWhitePctMean']} %"
+            + f" held with the flag: mean L* {fs['heldWithTheFlag']['meanL']}, blown out {fs['heldWithTheFlag']['blownPctMean']} % (the most {fs['heldWithTheFlag']['blownPctMost']} %);"
+            + f" held without it: mean L* {fs['heldWithout']['meanL']}, blown out {fs['heldWithout']['blownPctMean']} %"
             + ('' if dl is None else f"; the flag lifts the held body's mean L* by {dl}")
             + f"; tick {hit['tick']} beside tick {hit['tick'] + after['n']}: {laid[0]} px of the box differ, {laid[1]} by more than {D.SEEN}.")
     # ---- the picture ----
@@ -239,7 +251,7 @@ def write(said, cases, blocks, lines, per, lines_of, hold, fault=None):
             f"THE REAL LEVEL: land 1, {said['level']}, as the game draws it in the bodies' page (the game's painted floor, marks, knight and weapons), seed {said['seed']}, the starter that chills ({said['starter']}), the page's rider ({said['rider']}), the knight kept alive; {WINDOWS.get(window, window)}. The rules were ridden to their first hit on a regular {WHO} the ice holds that the scene hands with the flag of a hit; from that tick on the page noted, A TICK AT A TIME, what the scene hands of that one body and whether the rules hold it, and cut his box ({said['boxL']} L a side) on each tick of the first second. The page changes no rule and writes no state.",
             "MEASURED (this sheet): " + line,
             f"The other three sheets' figures stand on those sheets and in proof/held-strip-{PART}.json.",
-            f"THE PLAN: the scene lets one body begin at most {per['on']} flashes a second with Flashing on and {per['reduced']} with Flashing reduced (src/data/views.json, hitFlashMostPerS; {lines_of['on']} and {lines_of['reduced']}); game-plan/GAME-PLAN-settings.md l.96, \"0.05 s local warm-white hit pulse\"; l.97, \"enemy HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse\". Near white: a pixel whose darkest channel is at least {NEAR_WHITE}; mean L* and near white are of the inner half of the box.",
+            f"THE PLAN: the scene lets one body begin at most {per['on']} flashes a second with Flashing on and {per['reduced']} with Flashing reduced (src/data/views.json, hitFlashMostPerS; {lines_of['on']} and {lines_of['reduced']}); game-plan/GAME-PLAN-settings.md l.96, \"0.05 s local warm-white hit pulse\"; l.97, \"enemy HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse\". BLOWN OUT: a pixel whose L* is at least {BLOWN_L}, a measure by lightness (the lead's ruling of Dec 6, 2026, 10:52 PM MT; the count of before, a pixel whose darkest channel is at least 230, reads 0 for a warm white whose blue is 222); mean L* and blown out are of the inner half of the box. THE COLOUR OF THE HIT'S SHAPE, READ of the page's painters: {colour_read(said)}, the setting HitFlash_rgb (src/world/bodies/plan.ts, hitPulseRgb; kit/addenda/047-a-hits-pulse-is-warm-white.md); under reduced the same colour at the capped share.",
             f"THE MOST THE PLAN LETS IN ONE HOLD (reckoned from the plan's names, not seen in this ride): a hold of the status lasts status_freeze_s = {hold['status_freeze_s']} s and he cannot be held again for status_freeze_immunity_s = {hold['status_freeze_immunity_s']} s; a Phial's lasts phial_freeze_s = {hold['phial_freeze_s']} s (src/data/settings.json). So at most {most_in(hold['status_freeze_s'], per['on'])} flashes can begin in one hold of the status with Flashing on and {most_in(hold['status_freeze_s'], per['reduced'])} with reduced; {most_in(hold['phial_freeze_s'], per['on'])} and {most_in(hold['phial_freeze_s'], per['reduced'])} in a Phial's.",
             "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): not yet said: the sheet is looked at whole first.",
             "THE SHEET'S FLOOR is land 1's painted floor as the game draws it.",
@@ -254,7 +266,7 @@ def write(said, cases, blocks, lines, per, lines_of, hold, fault=None):
         sheets.append({'window': window, 'word': word, 'file': file, 'bytes': size})
         print(f'WROTE {file} ({size} bytes)')
     record = {'tree': said['tree'], 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'], 'part': PART, 'seed': said['seed'], 'level': said['level'], 'starter': said['starter'], 'rider': said['rider'],
-              'from': said['from'], 'within': said['within'], 'tries': said['tries'], 'seconds': said['seconds'], 'boxL': said['boxL'], 'nearWhiteFrom': NEAR_WHITE, 'seenOver': D.SEEN,
+              'from': said['from'], 'within': said['within'], 'tries': said['tries'], 'seconds': said['seconds'], 'boxL': said['boxL'], 'hitColour': colour_read(said), 'blownFromL': BLOWN_L, 'seenOver': D.SEEN,
               'mostPerS': per, 'mostPerSFrom': lines_of, 'holds': hold,
               'mostBegunInOneHold': {'status': {w: most_in(hold['status_freeze_s'], per[w]) for w in ('on', 'reduced')}, 'phial': {w: most_in(hold['phial_freeze_s'], per[w]) for w in ('on', 'reduced')}},
               'cases': cases, 'sheets': sheets}

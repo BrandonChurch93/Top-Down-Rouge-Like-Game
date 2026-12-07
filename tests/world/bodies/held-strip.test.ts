@@ -13,7 +13,7 @@ import { settingNumber } from '../../../src/data/index';
 import { hitFlashMostPerS } from '../../../src/data/views';
 import { reducedHitTint } from '../../../src/world/bodies/plan';
 
-type Light = { ticks: number; meanL: number | null; nearWhitePctMean?: number | null; nearWhitePctMost?: number | null };
+type Light = { ticks: number; meanL: number | null; blownPctMean?: number | null; blownPctMost?: number | null };
 type Case = {
   window: string; word: 'on' | 'reduced'; hz: number; hit: { tick: number; flash: boolean } | null; ticksNoted: number; withTheFlag: number; held: number;
   flashesBegun: number; flashesBegunAt: number[]; mostBegunInOneSecond: number; flashesBegunWhileHeld: number; ticksOfAFlash: number[];
@@ -57,7 +57,7 @@ describe('A HELD BODY UNDER MANY HITS: THE SHEETS\' MEASURE (assets-src/body-com
       const s = c.firstSecond, at = c.window;
       expect(s.heldWithTheFlag.ticks, at).toBeGreaterThan(0);
       expect(s.heldWithout.ticks, at).toBeGreaterThan(0);
-      expect(s.heldWithTheFlag.nearWhitePctMean!, at).toBeGreaterThan(s.heldWithout.nearWhitePctMean! * 10);
+      expect(s.heldWithTheFlag.blownPctMean!, at).toBeGreaterThan(s.heldWithout.blownPctMean! * 10);
       expect(s.heldWithTheFlag.meanL!, at).toBeGreaterThan(s.heldWithout.meanL!);
       expect(s.flagBesideNoFlagPx.seen, at).toBeGreaterThan(0);
     }
@@ -69,7 +69,7 @@ describe('A HELD BODY UNDER MANY HITS: THE SHEETS\' MEASURE (assets-src/body-com
       const s = c.firstSecond, at = c.window;
       expect(s.meanLFlagOverNoFlagHeld!, at).toBeGreaterThan(0);
       expect(s.meanLFlagOverNoFlagHeld!, at).toBeLessThan(on.firstSecond.meanLFlagOverNoFlagHeld!);
-      expect(s.heldWithTheFlag.nearWhitePctMost!, at).toBeLessThan(on.firstSecond.heldWithTheFlag.nearWhitePctMean!);
+      expect(s.heldWithTheFlag.blownPctMost!, at).toBeLessThan(on.firstSecond.heldWithTheFlag.blownPctMean!);
     }
   });
 
