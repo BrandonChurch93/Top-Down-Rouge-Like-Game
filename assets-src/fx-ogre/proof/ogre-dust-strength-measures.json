@@ -1,0 +1,452 @@
+{
+ "main": "82bb60995024b81c7349015be89c2c66b506280a",
+ "head": "a9024e0c20f637a5f762b0be4f3e65b98daf3352",
+ "picks": {
+  "FOUND": 8,
+  "FAR_radii": 4.0,
+  "BODY": 48,
+  "BAND_radii": 0.3,
+  "SLACK": 2,
+  "CUT_L": 2.4
+ },
+ "picks_read_from_dev_ogre_ts": {
+  "ruledWide": 1.6,
+  "ruledPale": 0.8,
+  "ruledPiece": 0.5,
+  "ruledPieceFrom": 0.3333333333333333,
+  "ruledPieceBy": 0.5,
+  "strongTimes": 2.0,
+  "strongPale": 1.0,
+  "strongPiece": 0.8
+ },
+ "windows": {
+  "wide": {
+   "realFight": [
+    {
+     "tick": 15614,
+     "level": "1.3",
+     "age": 4,
+     "lifeTicks": 24,
+     "pxPerL": 80,
+     "radiusPx": 48,
+     "bootPx": {
+      "px": 691.17,
+      "py": 472.26
+     },
+     "ogreStands": true,
+     "mayBeWidePx": 76.8,
+     "S": {
+      "differPx": 2087,
+      "px": 1634,
+      "box": [
+       655,
+       447,
+       710,
+       486
+      ],
+      "wide": 56,
+      "high": 40,
+      "sum": 106967,
+      "most": 187,
+      "darker": 0,
+      "meanRiseOf255": 21.8
+     },
+     "T": {
+      "differPx": 2144,
+      "px": 1890,
+      "box": [
+       654,
+       445,
+       711,
+       488
+      ],
+      "wide": 58,
+      "high": 44,
+      "sum": 204897,
+      "most": 310,
+      "darker": 0,
+      "meanRiseOf255": 36.1
+     },
+     "TdiffersFromSPx": 2140,
+     "strongerBy": 1.92,
+     "TBroaderThanSPx": 2,
+     "floorLightOf255": 125.5,
+     "hisTwoBootsPx": 72
+    },
+    {
+     "tick": 15620,
+     "level": "1.3",
+     "age": 10,
+     "lifeTicks": 24,
+     "pxPerL": 80,
+     "radiusPx": 48,
+     "bootPx": {
+      "px": 691.17,
+      "py": 472.26
+     },
+     "ogreStands": true,
+     "mayBeWidePx": 76.8,
+     "S": {
+      "differPx": 2318,
+      "px": 1804,
+      "box": [
+       644,
+       442,
+       706,
+       482
+      ],
+      "wide": 63,
+      "high": 41,
+      "sum": 105326,
+      "most": 176,
+      "darker": 0,
+      "meanRiseOf255": 19.5
+     },
+     "T": {
+      "differPx": 2393,
+      "px": 2098,
+      "box": [
+       642,
+       441,
+       707,
+       483
+      ],
+      "wide": 66,
+      "high": 43,
+      "sum": 199990,
+      "most": 287,
+      "darker": 0,
+      "meanRiseOf255": 31.8
+     },
+     "TdiffersFromSPx": 2385,
+     "strongerBy": 1.9,
+     "TBroaderThanSPx": 3,
+     "floorLightOf255": 126.2,
+     "hisTwoBootsPx": 66
+    }
+   ],
+   "floors": [
+    {
+     "tick": 18480,
+     "level": "1.1",
+     "age": 10,
+     "lifeTicks": 24,
+     "pxPerL": 80,
+     "radiusPx": 48,
+     "bootPx": {
+      "px": 1560.94,
+      "py": 635.64
+     },
+     "ogreStands": false,
+     "mayBeWidePx": 76.8,
+     "S": {
+      "differPx": 2348,
+      "px": 1881,
+      "box": [
+       1534,
+       622,
+       1596,
+       662
+      ],
+      "wide": 63,
+      "high": 41,
+      "sum": 127535,
+      "most": 202,
+      "darker": 0,
+      "meanRiseOf255": 22.6
+     },
+     "T": {
+      "differPx": 2393,
+      "px": 2172,
+      "box": [
+       1533,
+       620,
+       1598,
+       664
+      ],
+      "wide": 66,
+      "high": 45,
+      "sum": 241975,
+      "most": 324,
+      "darker": 0,
+      "meanRiseOf255": 37.1
+     },
+     "TdiffersFromSPx": 2393,
+     "strongerBy": 1.9,
+     "TBroaderThanSPx": 3,
+     "floorLightOf255": 118.8,
+     "hisTwoBootsPxOfTheRealFight": 66
+    },
+    {
+     "tick": 13080,
+     "level": "1.5",
+     "age": 10,
+     "lifeTicks": 24,
+     "pxPerL": 80,
+     "radiusPx": 48,
+     "bootPx": {
+      "px": 1170.69,
+      "py": 810.24
+     },
+     "ogreStands": false,
+     "mayBeWidePx": 76.8,
+     "S": {
+      "differPx": 2286,
+      "px": 1707,
+      "box": [
+       1136,
+       771,
+       1196,
+       810
+      ],
+      "wide": 61,
+      "high": 40,
+      "sum": 74090,
+      "most": 138,
+      "darker": 0,
+      "meanRiseOf255": 14.5
+     },
+     "T": {
+      "differPx": 2343,
+      "px": 2041,
+      "box": [
+       1135,
+       769,
+       1198,
+       811
+      ],
+      "wide": 64,
+      "high": 43,
+      "sum": 145908,
+      "most": 233,
+      "darker": 0,
+      "meanRiseOf255": 23.8
+     },
+     "TdiffersFromSPx": 2342,
+     "strongerBy": 1.97,
+     "TBroaderThanSPx": 3,
+     "floorLightOf255": 146.4,
+     "hisTwoBootsPxOfTheRealFight": 66
+    }
+   ]
+  },
+  "phoneUpright": {
+   "realFight": [
+    {
+     "tick": 15619,
+     "level": "1.3",
+     "age": 4,
+     "lifeTicks": 24,
+     "pxPerL": 96.44169222903548,
+     "radiusPx": 57.87,
+     "bootPx": {
+      "px": 405.66,
+      "py": 1626.04
+     },
+     "ogreStands": true,
+     "mayBeWidePx": 92.6,
+     "S": {
+      "differPx": 3029,
+      "px": 2365,
+      "box": [
+       362,
+       1595,
+       429,
+       1643
+      ],
+      "wide": 68,
+      "high": 49,
+      "sum": 156867,
+      "most": 189,
+      "darker": 0,
+      "meanRiseOf255": 22.1
+     },
+     "T": {
+      "differPx": 3118,
+      "px": 2729,
+      "box": [
+       361,
+       1593,
+       430,
+       1645
+      ],
+      "wide": 70,
+      "high": 53,
+      "sum": 300402,
+      "most": 316,
+      "darker": 0,
+      "meanRiseOf255": 36.7
+     },
+     "TdiffersFromSPx": 3105,
+     "strongerBy": 1.92,
+     "TBroaderThanSPx": 2,
+     "floorLightOf255": 125.3,
+     "hisTwoBootsPx": 108
+    },
+    {
+     "tick": 15625,
+     "level": "1.3",
+     "age": 10,
+     "lifeTicks": 24,
+     "pxPerL": 96.44169222903548,
+     "radiusPx": 57.87,
+     "bootPx": {
+      "px": 368.38,
+      "py": 1634.52
+     },
+     "ogreStands": true,
+     "mayBeWidePx": 92.6,
+     "S": {
+      "differPx": 3373,
+      "px": 2584,
+      "box": [
+       312,
+       1599,
+       386,
+       1644
+      ],
+      "wide": 75,
+      "high": 46,
+      "sum": 157646,
+      "most": 173,
+      "darker": 0,
+      "meanRiseOf255": 20.3
+     },
+     "T": {
+      "differPx": 3471,
+      "px": 3014,
+      "box": [
+       310,
+       1595,
+       388,
+       1646
+      ],
+      "wide": 79,
+      "high": 52,
+      "sum": 298555,
+      "most": 278,
+      "darker": 0,
+      "meanRiseOf255": 33.0
+     },
+     "TdiffersFromSPx": 3459,
+     "strongerBy": 1.89,
+     "TBroaderThanSPx": 4,
+     "floorLightOf255": 126.6,
+     "hisTwoBootsPx": 100
+    }
+   ],
+   "floors": [
+    {
+     "tick": 18480,
+     "level": "1.1",
+     "age": 10,
+     "lifeTicks": 24,
+     "pxPerL": 96.44169222903548,
+     "radiusPx": 57.87,
+     "bootPx": {
+      "px": 800.13,
+      "py": 1098.25
+     },
+     "ogreStands": false,
+     "mayBeWidePx": 92.6,
+     "S": {
+      "differPx": 3398,
+      "px": 2734,
+      "box": [
+       768,
+       1083,
+       843,
+       1131
+      ],
+      "wide": 76,
+      "high": 49,
+      "sum": 186172,
+      "most": 199,
+      "darker": 0,
+      "meanRiseOf255": 22.7
+     },
+     "T": {
+      "differPx": 3479,
+      "px": 3139,
+      "box": [
+       766,
+       1080,
+       845,
+       1132
+      ],
+      "wide": 80,
+      "high": 53,
+      "sum": 352596,
+      "most": 324,
+      "darker": 0,
+      "meanRiseOf255": 37.4
+     },
+     "TdiffersFromSPx": 3479,
+     "strongerBy": 1.89,
+     "TBroaderThanSPx": 4,
+     "floorLightOf255": 118.8,
+     "hisTwoBootsPxOfTheRealFight": 100
+    },
+    {
+     "tick": 13080,
+     "level": "1.5",
+     "age": 10,
+     "lifeTicks": 24,
+     "pxPerL": 96.44169222903548,
+     "radiusPx": 57.87,
+     "bootPx": {
+      "px": 352.15,
+      "py": 2015.58
+     },
+     "ogreStands": false,
+     "mayBeWidePx": 92.6,
+     "S": {
+      "differPx": 3336,
+      "px": 2482,
+      "box": [
+       311,
+       1968,
+       382,
+       2015
+      ],
+      "wide": 72,
+      "high": 48,
+      "sum": 108079,
+      "most": 134,
+      "darker": 0,
+      "meanRiseOf255": 14.5
+     },
+     "T": {
+      "differPx": 3404,
+      "px": 2971,
+      "box": [
+       309,
+       1966,
+       385,
+       2017
+      ],
+      "wide": 77,
+      "high": 52,
+      "sum": 212857,
+      "most": 237,
+      "darker": 0,
+      "meanRiseOf255": 23.9
+     },
+     "TdiffersFromSPx": 3404,
+     "strongerBy": 1.97,
+     "TBroaderThanSPx": 5,
+     "floorLightOf255": 146.3,
+     "hisTwoBootsPxOfTheRealFight": 100
+    }
+   ]
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Ogres shuffle dust, the films strength beside one stronger, a real step and the darkest and palest floor of land 1, computer and upright phone at true size, a draft on the dev page - main 82bb6099 - 1488x1508.png",
+  "bytes": 936443,
+  "px": [
+   1488,
+   1508
+  ]
+ }
+}

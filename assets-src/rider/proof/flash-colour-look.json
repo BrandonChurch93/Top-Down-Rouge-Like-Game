@@ -1,0 +1,1204 @@
+{
+ "note": "MADE BY assets-src/rider/flash-colour-look.py. A LOOK: nothing of it is wired; the stills are laid by the script after the code's own order, not drawn by the game (STATED). What is counted on the stills is MEASURED by this script.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "built": {
+  "colour": "#FFFFFF",
+  "at": "src/world/rider/index.ts l.114"
+ },
+ "warm": {
+  "setting": "HitFlash_rgb",
+  "colour": "#FFF4DE",
+  "from": "flash-colour-marks.json, typed from the addendum (STATED): the data of this tree holds no such setting",
+  "addendum": "kit/addenda/047-a-hits-pulse-is-warm-white.md",
+  "addendumAt": "8fb771138ae855a7863cf72ca9156dcb4b2b7378 of agent/lead-addenda-047 (not on main 6315bbcc; the one file read through the host's API on Dec 6, 2026, 11:45 PM MT, nothing fetched)"
+ },
+ "reducedShare": 0.45,
+ "outline": {
+  "fromL": 0.0103,
+  "widestL": 0.0518,
+  "darkRimL": 0.0104,
+  "pale": "#E7E6E1",
+  "dark": "#141516",
+  "lays": 12
+ },
+ "windows": {
+  "wide screen": 106.564,
+  "upright phone": 128.588
+ },
+ "floors": {
+  "wide screen": {
+   "the palest": {
+    "patch": "wear a",
+    "meanLight": 0.2339
+   },
+   "the darkest": {
+    "patch": "paving c p4",
+    "meanLight": 0.1976
+   }
+  },
+  "upright phone": {
+   "the palest": {
+    "patch": "wear a",
+    "meanLight": 0.2338
+   },
+   "the darkest": {
+    "patch": "paving c p4",
+    "meanLight": 0.1976
+   }
+  }
+ },
+ "stills": [
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "before",
+   "colour": null,
+   "share": 0,
+   "shapePixels": 9814,
+   "shapeMeanRgb": [
+    96.5,
+    49.8,
+    35.8
+   ],
+   "shapeMiddleRgb": [
+    85,
+    31,
+    24
+   ],
+   "shapeOverFloorLight": 0.16
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "on built",
+   "colour": "#FFFFFF",
+   "share": 1,
+   "shapePixels": 9814,
+   "shapeMeanRgb": [
+    251.3,
+    251.0,
+    250.8
+   ],
+   "shapeMiddleRgb": [
+    254,
+    253,
+    253
+   ],
+   "shapeOverFloorLight": 4.28
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "on warm",
+   "colour": "#FFF4DE",
+   "share": 1,
+   "shapePixels": 9814,
+   "shapeMeanRgb": [
+    251.3,
+    240.2,
+    218.5
+   ],
+   "shapeMiddleRgb": [
+    254,
+    243,
+    221
+   ],
+   "shapeOverFloorLight": 3.92
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "reduced built",
+   "colour": "#FFFFFF",
+   "share": 0.45,
+   "shapePixels": 9814,
+   "shapeMeanRgb": [
+    175.9,
+    153.4,
+    146.3
+   ],
+   "shapeMiddleRgb": [
+    178,
+    146,
+    134
+   ],
+   "shapeOverFloorLight": 1.38
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "reduced warm",
+   "colour": "#FFF4DE",
+   "share": 0.45,
+   "shapePixels": 9814,
+   "shapeMeanRgb": [
+    175.9,
+    147.9,
+    129.8
+   ],
+   "shapeMiddleRgb": [
+    178,
+    141,
+    119
+   ],
+   "shapeOverFloorLight": 1.3
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "before",
+   "colour": null,
+   "share": 0,
+   "shapePixels": 9814,
+   "shapeMeanRgb": [
+    96.2,
+    49.8,
+    35.7
+   ],
+   "shapeMiddleRgb": [
+    84,
+    31,
+    24
+   ],
+   "shapeOverFloorLight": 0.2
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "on built",
+   "colour": "#FFFFFF",
+   "share": 1,
+   "shapePixels": 9814,
+   "shapeMeanRgb": [
+    251.3,
+    251.0,
+    250.8
+   ],
+   "shapeMiddleRgb": [
+    254,
+    253,
+    253
+   ],
+   "shapeOverFloorLight": 5.12
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "on warm",
+   "colour": "#FFF4DE",
+   "share": 1,
+   "shapePixels": 9814,
+   "shapeMeanRgb": [
+    251.3,
+    240.2,
+    218.5
+   ],
+   "shapeMiddleRgb": [
+    254,
+    243,
+    221
+   ],
+   "shapeOverFloorLight": 4.69
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "reduced built",
+   "colour": "#FFFFFF",
+   "share": 0.45,
+   "shapePixels": 9814,
+   "shapeMeanRgb": [
+    175.9,
+    153.4,
+    146.3
+   ],
+   "shapeMiddleRgb": [
+    178,
+    146,
+    134
+   ],
+   "shapeOverFloorLight": 1.65
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "reduced warm",
+   "colour": "#FFF4DE",
+   "share": 0.45,
+   "shapePixels": 9814,
+   "shapeMeanRgb": [
+    175.9,
+    147.9,
+    129.8
+   ],
+   "shapeMiddleRgb": [
+    178,
+    141,
+    119
+   ],
+   "shapeOverFloorLight": 1.56
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "before",
+   "colour": null,
+   "share": 0,
+   "shapePixels": 10542,
+   "shapeMeanRgb": [
+    97.8,
+    47.1,
+    32.2
+   ],
+   "shapeMiddleRgb": [
+    82,
+    27,
+    22
+   ],
+   "shapeOverFloorLight": 0.15
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "on built",
+   "colour": "#FFFFFF",
+   "share": 1,
+   "shapePixels": 10542,
+   "shapeMeanRgb": [
+    250.3,
+    249.7,
+    249.6
+   ],
+   "shapeMiddleRgb": [
+    254,
+    253,
+    253
+   ],
+   "shapeOverFloorLight": 4.31
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "on warm",
+   "colour": "#FFF4DE",
+   "share": 1,
+   "shapePixels": 10542,
+   "shapeMeanRgb": [
+    250.3,
+    239.0,
+    217.5
+   ],
+   "shapeMiddleRgb": [
+    254,
+    242,
+    220
+   ],
+   "shapeOverFloorLight": 3.93
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "reduced built",
+   "colour": "#FFFFFF",
+   "share": 0.45,
+   "shapePixels": 10542,
+   "shapeMeanRgb": [
+    170.8,
+    143.2,
+    135.8
+   ],
+   "shapeMiddleRgb": [
+    167,
+    131,
+    127
+   ],
+   "shapeOverFloorLight": 1.18
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "reduced warm",
+   "colour": "#FFF4DE",
+   "share": 0.45,
+   "shapePixels": 10542,
+   "shapeMeanRgb": [
+    170.8,
+    138.1,
+    120.5
+   ],
+   "shapeMiddleRgb": [
+    167,
+    126,
+    113
+   ],
+   "shapeOverFloorLight": 1.1
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "before",
+   "colour": null,
+   "share": 0,
+   "shapePixels": 10542,
+   "shapeMeanRgb": [
+    97.5,
+    47.0,
+    32.0
+   ],
+   "shapeMiddleRgb": [
+    82,
+    27,
+    22
+   ],
+   "shapeOverFloorLight": 0.18
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "on built",
+   "colour": "#FFFFFF",
+   "share": 1,
+   "shapePixels": 10542,
+   "shapeMeanRgb": [
+    250.3,
+    249.7,
+    249.6
+   ],
+   "shapeMiddleRgb": [
+    254,
+    253,
+    253
+   ],
+   "shapeOverFloorLight": 5.17
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "on warm",
+   "colour": "#FFF4DE",
+   "share": 1,
+   "shapePixels": 10542,
+   "shapeMeanRgb": [
+    250.3,
+    239.0,
+    217.5
+   ],
+   "shapeMiddleRgb": [
+    254,
+    242,
+    220
+   ],
+   "shapeOverFloorLight": 4.72
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "reduced built",
+   "colour": "#FFFFFF",
+   "share": 0.45,
+   "shapePixels": 10542,
+   "shapeMeanRgb": [
+    170.8,
+    143.2,
+    135.8
+   ],
+   "shapeMiddleRgb": [
+    167,
+    131,
+    127
+   ],
+   "shapeOverFloorLight": 1.41
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "reduced warm",
+   "colour": "#FFF4DE",
+   "share": 0.45,
+   "shapePixels": 10542,
+   "shapeMeanRgb": [
+    170.8,
+    138.1,
+    120.5
+   ],
+   "shapeMiddleRgb": [
+    167,
+    126,
+    113
+   ],
+   "shapeOverFloorLight": 1.33
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "before",
+   "colour": null,
+   "share": 0,
+   "shapePixels": 14309,
+   "shapeMeanRgb": [
+    96.5,
+    49.8,
+    35.9
+   ],
+   "shapeMiddleRgb": [
+    85,
+    30,
+    23
+   ],
+   "shapeOverFloorLight": 0.16
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "on built",
+   "colour": "#FFFFFF",
+   "share": 1,
+   "shapePixels": 14309,
+   "shapeMeanRgb": [
+    251.4,
+    251.1,
+    250.9
+   ],
+   "shapeMiddleRgb": [
+    254,
+    253,
+    253
+   ],
+   "shapeOverFloorLight": 4.3
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "on warm",
+   "colour": "#FFF4DE",
+   "share": 1,
+   "shapePixels": 14309,
+   "shapeMeanRgb": [
+    251.4,
+    240.3,
+    218.6
+   ],
+   "shapeMiddleRgb": [
+    254,
+    242,
+    221
+   ],
+   "shapeOverFloorLight": 3.93
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "reduced built",
+   "colour": "#FFFFFF",
+   "share": 0.45,
+   "shapePixels": 14309,
+   "shapeMeanRgb": [
+    176.0,
+    153.4,
+    146.4
+   ],
+   "shapeMiddleRgb": [
+    178,
+    145,
+    134
+   ],
+   "shapeOverFloorLight": 1.38
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "reduced warm",
+   "colour": "#FFF4DE",
+   "share": 0.45,
+   "shapePixels": 14309,
+   "shapeMeanRgb": [
+    176.0,
+    147.9,
+    129.8
+   ],
+   "shapeMiddleRgb": [
+    178,
+    140,
+    119
+   ],
+   "shapeOverFloorLight": 1.3
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "before",
+   "colour": null,
+   "share": 0,
+   "shapePixels": 14309,
+   "shapeMeanRgb": [
+    96.2,
+    49.8,
+    35.8
+   ],
+   "shapeMiddleRgb": [
+    85,
+    30,
+    23
+   ],
+   "shapeOverFloorLight": 0.19
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "on built",
+   "colour": "#FFFFFF",
+   "share": 1,
+   "shapePixels": 14309,
+   "shapeMeanRgb": [
+    251.4,
+    251.1,
+    250.9
+   ],
+   "shapeMiddleRgb": [
+    254,
+    253,
+    253
+   ],
+   "shapeOverFloorLight": 5.12
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "on warm",
+   "colour": "#FFF4DE",
+   "share": 1,
+   "shapePixels": 14309,
+   "shapeMeanRgb": [
+    251.4,
+    240.3,
+    218.6
+   ],
+   "shapeMiddleRgb": [
+    254,
+    242,
+    221
+   ],
+   "shapeOverFloorLight": 4.68
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "reduced built",
+   "colour": "#FFFFFF",
+   "share": 0.45,
+   "shapePixels": 14309,
+   "shapeMeanRgb": [
+    176.0,
+    153.4,
+    146.4
+   ],
+   "shapeMiddleRgb": [
+    178,
+    145,
+    134
+   ],
+   "shapeOverFloorLight": 1.65
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "reduced warm",
+   "colour": "#FFF4DE",
+   "share": 0.45,
+   "shapePixels": 14309,
+   "shapeMeanRgb": [
+    176.0,
+    147.9,
+    129.8
+   ],
+   "shapeMiddleRgb": [
+    178,
+    140,
+    119
+   ],
+   "shapeOverFloorLight": 1.55
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "before",
+   "colour": null,
+   "share": 0,
+   "shapePixels": 15364,
+   "shapeMeanRgb": [
+    97.9,
+    47.2,
+    32.2
+   ],
+   "shapeMiddleRgb": [
+    82,
+    27,
+    22
+   ],
+   "shapeOverFloorLight": 0.15
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "on built",
+   "colour": "#FFFFFF",
+   "share": 1,
+   "shapePixels": 15364,
+   "shapeMeanRgb": [
+    250.4,
+    249.9,
+    249.7
+   ],
+   "shapeMiddleRgb": [
+    254,
+    253,
+    253
+   ],
+   "shapeOverFloorLight": 4.31
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "on warm",
+   "colour": "#FFF4DE",
+   "share": 1,
+   "shapePixels": 15364,
+   "shapeMeanRgb": [
+    250.4,
+    239.1,
+    217.6
+   ],
+   "shapeMiddleRgb": [
+    254,
+    242,
+    220
+   ],
+   "shapeOverFloorLight": 3.93
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "reduced built",
+   "colour": "#FFFFFF",
+   "share": 0.45,
+   "shapePixels": 15364,
+   "shapeMeanRgb": [
+    170.9,
+    143.3,
+    135.9
+   ],
+   "shapeMiddleRgb": [
+    167,
+    131,
+    127
+   ],
+   "shapeOverFloorLight": 1.18
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "reduced warm",
+   "colour": "#FFF4DE",
+   "share": 0.45,
+   "shapePixels": 15364,
+   "shapeMeanRgb": [
+    170.9,
+    138.2,
+    120.6
+   ],
+   "shapeMiddleRgb": [
+    167,
+    126,
+    113
+   ],
+   "shapeOverFloorLight": 1.1
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "before",
+   "colour": null,
+   "share": 0,
+   "shapePixels": 15364,
+   "shapeMeanRgb": [
+    97.6,
+    47.1,
+    32.1
+   ],
+   "shapeMiddleRgb": [
+    82,
+    27,
+    22
+   ],
+   "shapeOverFloorLight": 0.18
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "on built",
+   "colour": "#FFFFFF",
+   "share": 1,
+   "shapePixels": 15364,
+   "shapeMeanRgb": [
+    250.4,
+    249.9,
+    249.7
+   ],
+   "shapeMiddleRgb": [
+    254,
+    253,
+    253
+   ],
+   "shapeOverFloorLight": 5.16
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "on warm",
+   "colour": "#FFF4DE",
+   "share": 1,
+   "shapePixels": 15364,
+   "shapeMeanRgb": [
+    250.4,
+    239.1,
+    217.6
+   ],
+   "shapeMiddleRgb": [
+    254,
+    242,
+    220
+   ],
+   "shapeOverFloorLight": 4.71
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "reduced built",
+   "colour": "#FFFFFF",
+   "share": 0.45,
+   "shapePixels": 15364,
+   "shapeMeanRgb": [
+    170.9,
+    143.3,
+    135.9
+   ],
+   "shapeMiddleRgb": [
+    167,
+    131,
+    127
+   ],
+   "shapeOverFloorLight": 1.41
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "reduced warm",
+   "colour": "#FFF4DE",
+   "share": 0.45,
+   "shapePixels": 15364,
+   "shapeMeanRgb": [
+    170.9,
+    138.2,
+    120.6
+   ],
+   "shapeMiddleRgb": [
+    167,
+    126,
+    113
+   ],
+   "shapeOverFloorLight": 1.32
+  }
+ ],
+ "pairs": [
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "flashing": "on",
+   "pixelsThatDiffer": 10394,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 33,
+   "meanDifferenceRgb": [
+    0.0,
+    10.8,
+    32.3
+   ]
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "flashing": "reduced",
+   "pixelsThatDiffer": 10346,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 30,
+   "meanDifferenceRgb": [
+    0.0,
+    5.5,
+    16.5
+   ]
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "flashing": "on",
+   "pixelsThatDiffer": 10394,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 33,
+   "meanDifferenceRgb": [
+    0.0,
+    10.8,
+    32.3
+   ]
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "flashing": "reduced",
+   "pixelsThatDiffer": 10346,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 30,
+   "meanDifferenceRgb": [
+    0.0,
+    5.5,
+    16.5
+   ]
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "flashing": "on",
+   "pixelsThatDiffer": 11301,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 33,
+   "meanDifferenceRgb": [
+    0.0,
+    10.7,
+    32.1
+   ]
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "flashing": "reduced",
+   "pixelsThatDiffer": 11234,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 28,
+   "meanDifferenceRgb": [
+    0.0,
+    5.1,
+    15.3
+   ]
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "flashing": "on",
+   "pixelsThatDiffer": 11301,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 33,
+   "meanDifferenceRgb": [
+    0.0,
+    10.7,
+    32.1
+   ]
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "flashing": "reduced",
+   "pixelsThatDiffer": 11234,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 28,
+   "meanDifferenceRgb": [
+    0.0,
+    5.1,
+    15.3
+   ]
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "flashing": "on",
+   "pixelsThatDiffer": 15089,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 33,
+   "meanDifferenceRgb": [
+    0.0,
+    10.8,
+    32.3
+   ]
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "flashing": "reduced",
+   "pixelsThatDiffer": 15021,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 30,
+   "meanDifferenceRgb": [
+    0.0,
+    5.5,
+    16.5
+   ]
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "flashing": "on",
+   "pixelsThatDiffer": 15089,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 33,
+   "meanDifferenceRgb": [
+    0.0,
+    10.8,
+    32.3
+   ]
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "flashing": "reduced",
+   "pixelsThatDiffer": 15021,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 30,
+   "meanDifferenceRgb": [
+    0.0,
+    5.5,
+    16.5
+   ]
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "flashing": "on",
+   "pixelsThatDiffer": 16355,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 33,
+   "meanDifferenceRgb": [
+    0.0,
+    10.7,
+    32.1
+   ]
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "flashing": "reduced",
+   "pixelsThatDiffer": 16262,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 28,
+   "meanDifferenceRgb": [
+    0.0,
+    5.1,
+    15.3
+   ]
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "flashing": "on",
+   "pixelsThatDiffer": 16355,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 33,
+   "meanDifferenceRgb": [
+    0.0,
+    10.7,
+    32.1
+   ]
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "flashing": "reduced",
+   "pixelsThatDiffer": 16262,
+   "offHisShape": 0,
+   "shareOfHisShapePct": 100.0,
+   "mostChannelDifference": 28,
+   "meanDifferenceRgb": [
+    0.0,
+    5.1,
+    15.3
+   ]
+  }
+ ],
+ "facts": {
+  "built": "#FFFFFF",
+  "builtAt": "src/world/rider/index.ts l.114",
+  "warm": "#FFF4DE",
+  "setting": "HitFlash_rgb",
+  "warmFrom": "flash-colour-marks.json, typed from the addendum (STATED): the data of this tree holds no such setting",
+  "addendum": "kit/addenda/047-a-hits-pulse-is-warm-white.md",
+  "addendumAt": "8fb771138ae855a7863cf72ca9156dcb4b2b7378 of agent/lead-addenda-047 (not on main 6315bbcc; the one file read through the host's API on Dec 6, 2026, 11:45 PM MT, nothing fetched)",
+  "cap": "45",
+  "lays": 12,
+  "pale": "#E7E6E1",
+  "dark": "#141516",
+  "outlinePxWide": "6.62",
+  "outlinePxPhone": "7.99",
+  "onShare": "100",
+  "onMost": 33,
+  "reducedMost": 30,
+  "offShape": 0,
+  "rgbOnBuilt": "251, 250, 250",
+  "rgbOnWarm": "251, 240, 218",
+  "rgbReducedBuilt": "173, 148, 141",
+  "rgbReducedWarm": "173, 143, 125",
+  "lightOnBuiltPalest": "4.28 to 4.31",
+  "lightOnWarmPalest": "3.92 to 3.93",
+  "lightOnBuiltDarkest": "5.12 to 5.17",
+  "lightOnWarmDarkest": "4.68 to 4.72",
+  "lightReducedBuiltPalest": "1.18 to 1.38",
+  "lightReducedWarmPalest": "1.1 to 1.3",
+  "lightReducedBuiltDarkest": "1.41 to 1.65",
+  "lightReducedWarmDarkest": "1.32 to 1.56",
+  "lightBefore": "0.15 to 0.2"
+ },
+ "pages": [
+  {
+   "file": "proof/Dusk Knight - The knight's flash at a hit, white as built beside the warm white of addendum 047, LOOK, wide screen, the palest floor of land 1 - 4378x1462.jpg",
+   "bytes": 1581822
+  },
+  {
+   "file": "proof/Dusk Knight - The knight's flash at a hit, white as built beside the warm white of addendum 047, LOOK, wide screen, the darkest floor of land 1 - 4378x1462.jpg",
+   "bytes": 1559413
+  },
+  {
+   "file": "proof/Dusk Knight - The knight's flash at a hit, white as built beside the warm white of addendum 047, LOOK, upright phone, the palest floor of land 1 - 5258x1702.jpg",
+   "bytes": 2041714
+  },
+  {
+   "file": "proof/Dusk Knight - The knight's flash at a hit, white as built beside the warm white of addendum 047, LOOK, upright phone, the darkest floor of land 1 - 5258x1702.jpg",
+   "bytes": 2012411
+  },
+  {
+   "file": "proof/Dusk Knight - The knight's flash at a hit in the warm white of addendum 047, LOOK, the words, what was measured and the faults - 1900x923.png",
+   "bytes": 213075
+  }
+ ]
+}

@@ -35,6 +35,17 @@
 // locked the knight is the bed's rider; from then on the test's hand steers him (RingHand below), and nothing
 // else is the test's. The wall's witness is asked of these rides together; the second ride keeps what it
 // showed more than once at its picking: bodies pushed in the locked ring, and a body in the air.
+// THE FIRST LEVEL'S WITNESSES ARE ASKED OF ITS RIDES TOGETHER, one ride a seed of the bed (the weapons'
+// helper's turn of Dec 7, 2026, with the weapons' builder's yes of 2:17 AM MT; `onTheLevel` below). WHY: the
+// line's weapon is the Greatsword, and the lead's ruling of Dec 7, 2026, 12:28 AM MT (each side cut reads the
+// facing once, on the first step of its own wind-up, and holds it to the cut's end) moved the first seed's
+// ride, no rule failed: on it 57 bodies took the push whole and 0 were stopped short (a probe's figures at the
+// turning; the test prints each ride's own), so the witness of a body stopped short hung on one seed. The
+// asking is not moved: a body moved whole and a body stopped short are both still demanded on the real loop.
+// THE BOUND OF EACH RIDE (`ride` below): a ride ends when the run ends, or at twice its level's ticks of
+// steps at the most, the bed's own bound (a reward's pause is a step and no tick); no ride loops without it.
+// The rides: the first level under each seed of the bed (the first seed's twice, probed and its twin); the
+// last level of a land under the first seed; the hand's level under each seed of the bed.
 // No number of the game is typed here: every one is read from the data or from the ride.
 import { describe, expect, it, vi } from 'vitest';
 import { catalogue, levels, rosters, settingNumber } from '../../../src/data/index';

@@ -2414,6 +2414,32 @@ const sceneDev = {
     (scene as LevelView).markLine = on;
     return (scene as LevelView).markLine;
   },
+  /** The switch of the edges over the weapons' looks of the page's view (view.ts, LevelView.markEdges; kinds.ts, MARK_EDGES_LISTED): for the picture before the flip and now, and what the edges cost (dev/mark-edges-cost.mjs). The game's own stays as it is. */
+  markEdges(on: boolean): boolean {
+    (scene as LevelView).markEdges = on;
+    return (scene as LevelView).markEdges;
+  },
+  /**
+   * The ride in hand as it stands (its tick, the bodies not gone, the rules' hazards, the screen over the field,
+   * whether it has ended) and, where `drawn`, what the edges add to its picture: the parts the view lays with
+   * the edges' switch off and on (the scene's own draw, nothing sent to the canvas); the switch is left as it
+   * was. For dev/mark-edges-cost.mjs.
+   */
+  edgesNow(drawn: boolean): Record<string, number | string | boolean> {
+    const st = need();
+    const facts = { tick: st.clock.tick, bodies: st.enemies.filter((e) => !e.gone).length, hazards: st.hazards.length, overlay: st.run.overlay ? st.run.overlay.kind : 'none', ended: st.run.end !== null };
+    if (!drawn) return facts;
+    const view = scene as LevelView;
+    const was = view.markEdges;
+    view.markEdges = false;
+    scene.draw(st, 1);
+    const partsBefore = view.counts().parts;
+    view.markEdges = true;
+    scene.draw(st, 1);
+    const partsAfter = view.counts().parts;
+    view.markEdges = was;
+    return { ...facts, partsBefore, partsAfter };
+  },
   /** The switch of the line's cut at a map's walls (view.ts, LevelView.lineWallCut): for the picture before the ruling and now. */
   lineWallCut(on: boolean): boolean {
     (scene as LevelView).lineWallCut = on;
