@@ -1,3 +1,67 @@
+## THE FADING BOX: the unit shape `fade` (the lead's row of Dec 7, 2026, 5:20 AM MT) (Dec 7, 2026, 6:17 AM MT by my clock)
+
+ONE sha: **19f5179644e783327d2c094c582425b9b0a55dfd** (agent/scene-t55), over 7b68dc99e65fecd6621f5f21cc8ed8afa0d17022.
+b41a920c4df34710257258aa71ac5c2b0a63567b (RED: tests/scenes/level/fade-shape.test.ts, 2 of 2 failed: "expected
+[ 'disc', … ] to include 'fade'", "The scene has no shape "fade"") → the contract builder's two
+commits, 81a6afaa (his red) and 78702cc0a31abc175b3ab69af5e6279d23a753a6 (the one name `'fade'` in WorldShape and
+its sentence, src/contracts/world.ts l.921 to l.926; his test tests/sim/contract/world-shape-fade.test.ts),
+joined by a fast-forward, no merge commit → 19f51796 (the cure). src/contracts/world.ts moved by HIS hand alone.
+
+### What it is
+- NAME: `fade`, among the unit shapes (the lead's yes of 5:29 AM MT). No new door and no new word of the sink:
+  `sink.add('fade', x, y, sx, sy, rot, colour, alpha)` (and `wash` the same), ONE part, one Graphics.
+- A box as `box` lies, one long (x) and one wide (y) about its middle. Its NEAR end is x = -1/2 before the turn:
+  there the part's `alpha` stands whole. Its FAR end is x = +1/2: nothing. Evenly between. `sx` is its length;
+  a negative `sx` turns the fall about; `rot` turns it as every shape.
+- HOW: src/scenes/level/shapes.ts, BUILD.fade: the box filled by a ramp of the scene's own making, a texture of
+  two steps made of bytes by code (white whole, then nothing; premultiplied; smoothed by the card), one for all
+  views; the fill's matrix lays the box's near edge on the middle of the first step and the far edge on the
+  middle of the last, so no stretch stands flat. No canvas, no picture file, no clock.
+- src/scenes/level/table.ts: `'fade'` in STATIC_SHAPES. src/scenes/level/measure.ts, over(): a fade measures as
+  a box. view.ts: not touched (a static shape as every other).
+- PICK (no plan line; the row says "full strength at its near end and nothing at its far end"): the fall is EVEN
+  (a straight line in strength). To undo: the ramp's bytes in shapes.ts. PICK: for the stencil and the dim (the
+  paths that read a part's outline) a fade is its whole box.
+
+### The still, read back from the DRAWN picture (out/work/scene/fade/fade-still.png, 900x420, software card)
+Made by out/work/scene/fade/fade-still.mjs (the pinned Vite serving the repo, the machine's Chromium, a pixi
+Application drawing `makeStaticShapes()` itself; committed nowhere). MEASURED from the PNG by python:
+- row 1, a white fade 600 px long, whole: 255 at its first pixel, 0 at its last, 256 distinct values, never a
+  rise; the worst pixel is 0.49 of 255 off the even line; one value down its whole width (191 at x=300).
+- row 2, the three steps it stands in place of (3/4, 2/4, 1/4): 191, 127, 63, flat.
+- row 3, a fade of colour ffd27f at 3/4 over a grey 404040: (207,173,111) at the near end, which is the sum
+  0.75 colour + 0.25 ground to the byte; the ground alone (64,64,64) at the far end; no dark seam between.
+- row 4, a negative length: the same fall the other way (0 at the left, 255 at the right).
+- row 5, turned by a sixth of a half turn, green: falls along its own length.
+WHAT I SEE: row 1 a smooth ramp from white to black with no band; row 2 three plain grey blocks with two hard
+steps; row 3 gold melting into the grey bar, no dark or bright line at either end; row 4 the mirror of row 1;
+row 5 a slanted green bar bright at its upper left end, gone at its lower right. FAULT OF MY PAGE, not of the
+shape: row 5's upper end overlaps row 4 by a few pixels, and its far end runs off the bottom of the page.
+One console error on the page: a 404 (the page's favicon; STATED, playwright shows no address for it).
+
+### For the marks' painter
+A `fade` laid through the cutting sink of src/world/marks/hole.ts is laid WHOLE today (cut(): every shape but
+`box` and `tri` goes to whole()); his test raster (tests/world/marks/raster.ts) throws "the test reads no shape"
+for it. Both his.
+
+### MEASURED on 19f5179644e783327d2c094c582425b9b0a55dfd
+- The quick list (tests/scenes tests/no-clock.test.ts tests/world/marks tests/world/effects tests/sim/contract
+  tests/app), ALONE on my machine but for reading files and three mails (said plainly: light work, no edit of
+  src/ or tests/): as the data stands (0.75) 5:44:00 to 6:00:16: 519 files passed, 0 failed; 6,553 passed, 5
+  expected fail, 3 skipped, 1 todo. With 1.00 laid over src/data/settings.json and put back: 6:00:16 to
+  6:16:09: 519 files passed, 0 failed; 6,552 passed, 5 expected fail, 3 skipped, 1 todo.
+- tsc --noEmit: clean. npm run build: exit 0, dist/ holds 996 files, 157,871,334 bytes.
+- PICKS of the scene (node tools/picks.mjs, then put back): 252, as before. Free disk: 2,200 MB.
+- NOT RUN: the whole npm test (by the standing rule); the cost in parts on a ride with the marks' cut over it.
+
+### NOT DONE, still owed
+The wing sweep's two rows (next, ONE sha over this one); the cost in parts; GUARDS sheet 2; the hung stroke
+sheet; the giant's, boss's and lord's mark sheet. The RIDERS' ask of 5:56 AM MT (the three dev tools of the
+scene take `...bots.RIDES_WITH`): taken, goes into the wing sweep's sha.
+
+### SLIP, said plainly
+My line to the knight's painter was stamped 5:44 AM without a clock read; the clock read 5:40 right after.
+
 ## ROWS (c), GUARDS wire, (a) the cover door: ONE sha 7b68dc99 (Dec 7, 2026, 5:33 AM MT by my clock)
 
 ONE sha: **7b68dc99e65fecd6621f5f21cc8ed8afa0d17022** (agent/scene-t55) = 2fce0e337c5d42e6568a8b815d0a05f39b7b1a8c
