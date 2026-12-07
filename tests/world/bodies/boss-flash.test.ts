@@ -103,7 +103,11 @@ describe('A BOSS WHEN HIT, THE CAPPED PULSE AND THE WHOLE WHITE MEASURED IN THE 
     }
     // off: another picture than on in a frame on flags
     expect(M.ways.off.flaggedFramesAsBuilt).toBeLessThan(count(M.theSecond.built));
-    // more of his picture is left inside his shape under off than under the capped pulse
-    expect(M.ways.off.spreadInShapeMost).toBeGreaterThan(M.ways.built.spreadInShapeMost);
+    // his picture is read inside his shape under both words: in every flagged frame of on it spreads more than the whole
+    // white's flat cutout does in any. (Until the head of round T54 this line set off's widest spread over the capped
+    // pulse's, 0.2763 to 0.2666: that held by the level's own white inside the shape, which the proof now counts out
+    // (boss-flash-proof.py, THE FLASH'S WHITE); a wash toward white does not narrow a spread of linear luminance, so
+    // the order of the two is no measure of the picture left. Dec 6, 2026, 6:40 PM MT.)
+    for (const word of ['reduced', 'off'] as const) expect(M.ways[word].spreadInShapeLeast).toBeGreaterThan(M.ways.white.spreadInShapeMost);
   });
 });
