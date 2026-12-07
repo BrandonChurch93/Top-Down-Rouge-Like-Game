@@ -196,6 +196,36 @@ export interface Kit {
    * loads nothing; a kit given no call sends nothing and holds as before.
    */
   card?(send: (picture: Texture) => void): void;
+  /**
+   * THE ITEM PICTURES GO TO THE CARD AT THE HAND THAT SHOWS THEM (`ITEMS_AT_THE_HAND`; the lead's order of
+   * Dec 7, 2026, 4:28 AM MT). The page tells here, once a picture drawn and before its painter is shown, every
+   * single picture the interface shows or is about to show: what the knight holds, and what the hand, the
+   * chest or the reveal that stands open names, from its first step, before a card of it has risen. More than
+   * is shown costs a sending; less is caught by `beat`. Heard in a ride alone, of the ride's list alone.
+   */
+  shows?(coming: readonly string[]): void;
+  /**
+   * The painter's word, once a picture drawn (`ScreenPainter.show`), of the single pictures it has laid. With
+   * the switch on, in a ride: a picture of the list laid and not on the card is sent now (the library would
+   * lay it in this picture's drawing: never an empty well); else the first picture told as coming that is not
+   * on the card is sent, ONE a picture drawn; and each picture sent here that is neither told nor laid any
+   * more is let go (its copy on the card freed by the library's own call, the picture the kit's as before).
+   */
+  beat?(laid: Iterable<string>): void;
+  /** What the kit handed to the card at the hands, since it was made (`Handed`): for the page's measure and the played check. */
+  handed?(): Handed;
+}
+
+/** The count of `Kit.handed`. */
+export interface Handed {
+  /** The pictures sent at a picture drawn. */
+  sent: number;
+  /** The most sent at one picture drawn. */
+  most: number;
+  /** Those sent in the very picture that laid them: they were not told as coming in time. */
+  drawnFirst: number;
+  /** Those let go. */
+  freed: number;
 }
 
 /** The word of a ride: the time its list of single pictures is told with. */
@@ -242,6 +272,17 @@ export const RIDE_LEFT_FREES_SINGLES = true;
  * software GL alone (no cost seen over the spread of the frames; 3 pictures, 0.5 MB); a phone's time UNKNOWN.
  */
 export const CARD_FREED_AT_RIDE = true;
+
+/**
+ * THE SWITCH of the item pictures (the lead's order of Dec 7, 2026, 4:28 AM MT: "item pictures are sent to the
+ * card at the hand that shows them, not at the hold ... behind ONE named switch, OFF by default until measured;
+ * with it OFF the build draws and sends byte for byte as today"). THE FINDING (the sandbox's prober, his report
+ * of Dec 7, 4:03 AM MT): at the hold of a ride every single picture of the ride's list is kept on the card and
+ * sent, whether a hand ever shows it or not. Off: as before (`Kit.card`). On: a ride's telling sends none of the
+ * list's single pictures and frees their copies on the card; they go there at the hand that shows them
+ * (`Kit.shows`, `Kit.beat`), one a picture drawn, and are let go when it closes.
+ */
+export const ITEMS_AT_THE_HAND = false;
 
 /** A colour's channel at its whole (the white a tint leaves a picture as it is). */
 const WHITE_LEVEL = 0xff;
@@ -424,9 +465,11 @@ export type WindowTeller = () => Family | null;
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND): Kit {
   // THE ROW'S WORD OF ITS WINDOW (`WindowTeller`): the family now, read at boot and at every telling; null where none is told.
   const family = (): Family | null => (teller === null ? null : teller());
+  // RED: the switch's word is taken and not yet heeded.
+  void atHand;
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
