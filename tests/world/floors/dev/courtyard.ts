@@ -424,15 +424,16 @@ const courtyardDev = {
     return rideToward(need(), [id], 1 - besideL / far, seconds, (state, events) => scene.tick(state, events));
   },
   /**
-   * THE RIDE TO A DANGER MARK ACROSS THE PILLAR'S SHADOW (courtyard-ride.ts, rideToMark): a ring by the pillar
-   * until an enemy's mark in its tell lies on the shadow and beside it. The shadow's half width is the game's:
-   * the pillar's painted body (solids.json) times look.ts PILLAR_SHADOW.wide, halved.
+   * THE RIDE TO A DANGER MARK ACROSS THE PILLAR'S SHADOW (courtyard-ride.ts, rideToMark): the wide ring `first`
+   * until an enemy's hazard in its tell is in the field, then the ring `ring` close by the pillar until such a
+   * mark lies on the shadow and beside it. The shadow's half width is the game's: the pillar's painted body
+   * (solids.json) times look.ts PILLAR_SHADOW.wide, halved.
    */
-  rideToMark(id: number, ring: Ring, seconds: number, share: number): { round: Ridden; mark: MarkAcross | null; halfL: number } {
+  rideToMark(id: number, first: Ring, ring: Ring, seconds: number, share: number): { first: Ridden; round: Ridden; mark: MarkAcross | null; halfL: number } {
     const row = SOLIDS.find((r) => r.class === PILLAR);
     if (!row) throw new Error('no picture of the pillar is made');
     const halfL = row.bodyL * PILLAR_SHADOW.wide / 2;
-    return { ...rideToMark(need(), id, ring, seconds, halfL, share, (state, events) => scene.tick(state, events)), halfL };
+    return { ...rideToMark(need(), id, first, ring, seconds, halfL, share, (state, events) => scene.tick(state, events)), halfL };
   },
   /**
    * THE MARK ON THE SHADOW, IN FOUR DRAWINGS OF ONE STATE (for the measure of assets-src/floor-la1/proof_pillar_cut.py,

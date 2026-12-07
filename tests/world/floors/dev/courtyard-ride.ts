@@ -276,12 +276,19 @@ export function markAcross(state: State, id: number, halfL: number, seen: Map<nu
   return found;
 }
 
-/** The ride to that still: a ring by the pillar `id` (rideRound) until a mark lies across its shadow, or `seconds` of the rules' clock. */
-export function rideToMark(sim: Sim, id: number, ring: Ring, seconds: number, halfL: number, share: number, each: Step = NO_STEP): { round: Ridden; mark: MarkAcross | null } {
+/**
+ * The ride to that still, in two parts, both rings by the pillar `id` (rideRound) and both capped at `seconds` of
+ * the rules' clock: FIRST the ring `first` (a wide one, on which the knight lives: the crowd's own way) until an
+ * enemy's hazard in its tell is in the field at all (in the first land's Courtyard the bodies that lay one come
+ * late); THEN the ring `ring`, close by the pillar, until a mark lies across its shadow (markAcross). The rings
+ * are the rider's way, no number of the game.
+ */
+export function rideToMark(sim: Sim, id: number, first: Ring, ring: Ring, seconds: number, halfL: number, share: number, each: Step = NO_STEP): { first: Ridden; round: Ridden; mark: MarkAcross | null } {
   const seen = new Map<number, number>();
   let mark: MarkAcross | null = null;
+  const before = rideRound(sim, id, first, seconds, each, (state) => state.hazards.some((h) => h.owner === 'enemies' && h.phase === 'tell'));
   const round = rideRound(sim, id, ring, seconds, each, (state) => { mark = markAcross(state, id, halfL, seen, share); return mark !== null; });
-  return { round, mark };
+  return { first: before, round, mark };
 }
 
 /** A state for ONE drawing with no hazard of the rules in it (so no danger mark is listed): a new object beside the state, as partOf's. */

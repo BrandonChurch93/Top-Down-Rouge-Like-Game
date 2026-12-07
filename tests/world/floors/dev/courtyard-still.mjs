@@ -50,10 +50,11 @@
 //                    until the lead's ruling of Dec 7, 2026; `0`: no shadow laid.
 //   --beside 1.2     the knight rides toward the FIRST pillar of --toward until he stands that many L from its
 //                    middle (in place of --share): his shadow and the pillar's in one picture. The names say -beside.
-//   --mark [share]   A DANGER MARK ACROSS THE PILLAR'S SHADOW (courtyard-ride.ts, rideToMark): after the ride, a
-//                    ring by the first pillar of --toward (the ring of courtyard-crowd-closer.json for the window)
-//                    until an enemy's mark, `share` of its tell run (default a half), lies on the shadow and beside
-//                    it. Then the one state in four drawings (courtyard.ts, pngMark): the whole (...-mark-whole), no
+//   --mark [share]   A DANGER MARK ACROSS THE PILLAR'S SHADOW (courtyard-ride.ts, rideToMark; the way of
+//                    courtyard-mark.json): after the ride, the crowd's wide ring by the first pillar of --toward
+//                    until an enemy's hazard in its tell is in the field, then the way's own close ring until
+//                    such a mark, `share` of its tell run (default the way's), lies on the shadow and beside it.
+//                    Then the one state in four drawings (courtyard.ts, pngMark): the whole (...-mark-whole), no
 //                    mark listed (-mark-bare), and both with no pillar's shadow laid (-mark-whole-no-shadow,
 //                    -mark-bare-no-shadow), for the measure of assets-src/floor-la1/proof_pillar_cut.py; then the
 //                    whole once more, which must be the first to the byte. FACTS names the mark of the rules.
@@ -87,10 +88,12 @@ const wayAll = a.crowd ? JSON.parse(readFileSync(at(`tests/world/floors/dev/cour
 const CROWD = CLOSER ? '-crowd-closer' : '-crowd';
 /** The stills' word for the start of the field asked by --view. */
 const BESIDE = typeof a.beside === 'string' ? Number(a.beside) : null;
-const MARK = a.mark ? (typeof a.mark === 'string' ? Number(a.mark) : 0.5) : null;
+/** --mark: the way to a danger mark across the pillar's shadow (the rider's way; no number of the game). */
+const markWay = a.mark ? JSON.parse(readFileSync(at('tests/world/floors/dev/courtyard-mark.json'), 'utf8')) : null;
+const MARK = a.mark ? (typeof a.mark === 'string' ? Number(a.mark) : markWay.tell) : null;
 const AT = (!a.crowd && typeof a.view === 'string' ? `-at-${a.view}` : '') + (BESIDE !== null ? '-beside' : '');
-/** --mark: the ring of the crowd's closer way, for the window (the rider's way; no number of the game). */
-const markWay = MARK !== null ? JSON.parse(readFileSync(at('tests/world/floors/dev/courtyard-crowd-closer.json'), 'utf8')) : null;
+/** --mark: the wide ring before it is the crowd's closer way's, for the window. */
+const markFirst = MARK !== null ? JSON.parse(readFileSync(at('tests/world/floors/dev/courtyard-crowd-closer.json'), 'utf8')) : null;
 const PACK_OUT = 'out/work/floors/assets';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/courtyard';
 const PAGE = '/tests/world/floors/dev/courtyard.html';
@@ -180,8 +183,8 @@ try {
     }
     let marked = null;
     if (MARK !== null) {
-      const ring = markWay.rings && markWay.rings[name] ? markWay.rings[name] : markWay.ring;
-      marked = await page.evaluate(([id, r, cap, sh]) => window.courtyardDev.rideToMark(id, r, cap, sh), [toward[0], ring, markWay.capS, MARK]);
+      const first = markFirst.rings && markFirst.rings[name] ? markFirst.rings[name] : markFirst.ring;
+      marked = await page.evaluate(([id, f, r, cap, sh]) => window.courtyardDev.rideToMark(id, f, r, cap, sh), [toward[0], first, markWay.ring, markWay.capS, MARK]);
       got = marked.round;
       if (marked.mark === null) { failed = true; console.error(`courtyard still: ${name}: no mark lay across the shadow of pillar ${toward[0]} within ${markWay.capS} s (${got.end} at tick ${got.tick})`); }
       else console.log(`courtyard still: ${name}: the mark "${marked.mark.attack}" (${marked.mark.kind}) lies across the shadow of pillar ${toward[0]} at tick ${marked.mark.tick}, ${(marked.mark.tellShare * 100).toFixed(0)} percent of its tell, on the ${marked.mark.side < 0 ? 'left' : 'right'}`);
