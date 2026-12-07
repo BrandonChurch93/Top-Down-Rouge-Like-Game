@@ -2,6 +2,401 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE KEEP OF THE WORD: A FALCON'S DIVE WRITES `sinceTurn`, EVERY FLOWN CIRCLE IS HELD TO IT, THE HUNT'S ARROW IS MEASURED (Dec 7, 2026, 10:33 AM MT)
+
+FIRST LINE: THIS MOVES NO STORED RIDE (MEASURED by playing them: 17 of 17 play whole equal to their checkpoints
+on this tree). src/data/MANIFEST.json: NOT MOVED. No ride stored by me. It is a mover of the hash of any ride on
+which a falcon dives (the Storm Falcons, the Storm Eagles, The Wild Hunt); the rides T57 records are not on my
+tree and are NOT PLAYED by me. FOR THE ROUND AFTER T57 (the lead's condition).
+
+The lead's yes of Dec 7, 9:40 AM MT (the row as changed; the lend of src/sim/weapons/storm_falcons.ts for the
+ONE writer of the dive; ONE sha over 5b119230; one low line went to the weapons builder at 9:41 AM MT before I
+touched it). The code is 6b4cf162b4fb6417c9ee56ad2d5ff3acbd61f191; this report is one commit on top and moves no
+code; the head is named in my mail.
+
+### A CORRECTION OF MY OWN MAIL
+
+My mail of 9:38 AM MT said the weapons lay a shot in flight at FIVE sites. WRONG: there are SIX. The sixth is the
+falcon's dive (storm_falcons.ts, the shape `dive<n>@<born>`, `flight` while it flies), a circle at its place
+that said no word. I said so at 9:39 AM MT. The keep test below is what found it and now holds the count.
+
+### WHAT IS IN IT (over 5b119230, 5 files)
+
+| file | what |
+|---|---|
+| src/sim/weapons/storm_falcons.ts | the writer: a dive keeps the perch it left (`rx`, `ry`, set on every tick of its rise) and, while it is a shot in flight, its shape says the straight way from there. No rule, no hit, no flight is moved |
+| tests/sim/weapons/since_turn_keep.test.ts | new, 43 tests: every weapon at its first rank and evolved and every fusion that has a file is run, and every shape in flight laid as a circle says the word; the weapons that lay one are the four named and no other |
+| tests/sim/weapons/falcon_dive_since_turn.test.ts | new, 12 tests: four rules on the Storm Falcons, the Storm Eagles and The Wild Hunt's flock |
+| tests/sim/weapons/wild_hunt_arrow_way.test.ts | new, 1 test: a measure with no bar, printed |
+| work/reports/weapons_helper.md | this file |
+
+### THE RULE AS BUILT (the lead's working pick of 9:40 AM MT, marked at its line with its undo)
+
+- A DIVE HAS NO TURN. It flies toward its foe's place of each tick; the bends toward a foe that moves are none.
+- THE RELEASE is the perch it left: its place on its circle on the last tick of its rise.
+- IN FLIGHT its shape says the straight length from that perch to its place on this tick: one step on the first
+  tick of the flight, as the glaive on the tick of its throw (the same pick, accepted at 9:37 AM MT).
+- RISING (a tell) and STRIKING it is no shot in flight and says none (the guard sinceTurnStrays forbids it).
+- The Wild Hunt's flock is the same code (`flock` of storm_falcons.ts), so its dives say it too.
+- To undo: say no `sinceTurn` at the dive's `show`, and take `rx`, `ry` off the dive.
+
+### THE TWO ANGLES (the lead's ask: printed, no bar). BOTH ARE OVER 20 DEGREES.
+
+Each is the greatest angle between the shot's way on a tick and the straight line from its release to its place
+on that tick, at a lone foe that runs across the knight's way at the build's mount speed, the knight standing.
+No test holds either figure: each test holds only its bed and prints.
+
+| shot | row | greatest angle | at tick | printed by |
+|---|---|---|---|---|
+| the dive | Storm Falcons Rank 1, Storm Eagles, The Wild Hunt's flock (the three are equal) | 24.39 degrees | 33 | falcon_dive_since_turn.test.ts, rule (3), `FALCON DIVE, ...` |
+| the Hunt's arrow | The Wild Hunt | 25.54 degrees | 23 | wild_hunt_arrow_way.test.ts, `WILD HUNT ARROW, ...` (60 arrow ticks read, 28 with a turn) |
+
+For the dive the word is the straight line and tells no lie of its length; the bend is the look's to draw, as
+the glaive's back leg (the lead's ruling of 8:50 AM MT). UNKNOWN: whether any look draws a trace behind a dive
+or an arrow today (I read no line of src/world).
+
+### MY PICK ON THE ARROW: NO WORD. IT STANDS AS IT IS.
+
+- Its shape is a capsule: the piece it flew on this tick, both ends. A look that wants a trace has the true way
+  tick by tick from the capsules themselves, bends and all, and needs no word.
+- The contract's own PICK at `sinceTurn` (types.ts) rests on "a weapon's shape in flight is listed as a circle
+  at its place and not as the piece flown". A capsule IS the piece flown; the word has no one place to end at.
+- The Longbow's arrow and the Cinder Hatchets are capsules in flight and say none: one habit for capsules.
+- Its way turns on up to every tick (28 of 60 here; BALANCE-weapons.md l.1122, "turning up to 360 deg a
+  second"). A word set to nought at each turn would be one step for ever; a word from the hand lies by 25.54
+  degrees here and by more at a foe that passes behind.
+- The other way, if the lead rules it: the straight way from the hand on the capsule, as the dive; it moves the
+  hash of every ride on which the Hunt looses, and the contract's sentence wants a line for capsules first
+  (the contract builder's file, not mine).
+
+### FINDING
+
+- The contract's sentence at `sinceTurn` says "on a shape that says `flight` alone" and its PICK presumes a
+  circle. Three capsules in flight (longbow.ts, cinder_hatchets.ts, the_wild_hunt.ts) say no word and the guard
+  lets them. since_turn_keep.test.ts holds the circles alone and names that in its head. If the contract
+  builder wants the sentence to say "a circle in flight", it is one line of his.
+
+### MEASURED (all on head 6b4cf162, the code's own commit, over 5b119230 over main c1274b26)
+
+| what | command | result |
+|---|---|---|
+| red first, the two tests alone (commit da166ca4) | `npx vitest run tests/sim/weapons/since_turn_keep.test.ts tests/sim/weapons/falcon_dive_since_turn.test.ts` | 15 red of 55: the dive's 12 of 12, and the keep's 3 rows (storm_falcons Rank 1, storm_falcons Evolved, the_wild_hunt), each by the word's absence |
+| the two files with the writer | the same command | 55 of 55 green, exit 0 |
+| the test's teeth: three made faults of the writer, each laid and undone | the same command on each | the word said while it rises: 3 of 55 red; the perch not kept (the release = the knight's place): 6 of 55 red; the sum of the steps in place of the straight way: 3 of 55 red. I read the counts alone, not which rows: the rows are UNKNOWN |
+| the arrow's measure | `npx vitest run tests/sim/weapons/wild_hunt_arrow_way.test.ts` | 1 of 1 green, the line printed |
+| the falcons' and the Hunt's own tests beside it | `npx vitest run tests/sim/weapons/dive_tell.test.ts tests/sim/weapons/shape_show.test.ts tests/sim/weapons/storm_falcons tests/sim/weapons/the_wild_hunt` | 8 files, 159 of 159 green |
+| my folder | `nice npx vitest run tests/sim/weapons` | exit 0: 114 files, 3,396 tests, 3,395 passed, 1 skipped, 0 failed (9:45:49 to 10:04:59 AM MT; before it 111 files and 3,340 tests: the 3 new files and their 56 tests) |
+| the quick list | `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0: 177 files, 1,780 tests, 1,739 passed, 37 skipped, 4 todo, 0 failed (10:04:59 to 10:15:54 AM MT) |
+| the stored rides, played | `nice npx vitest run tests/capture/players-ride.test.ts` | exit 0: 29 of 29 green, of them the 17 rows "<ride> passes the guard, played whole" (6 of replays/, 11 of judged/), 0 failed (10:15:54 to 10:32:43 AM MT) |
+| tsc | `nice npx tsc --noEmit -p .` | exit 0 |
+| the build | `nice npm run build` | exit 0 (tsc and the build 10:32:43 to 10:33:24 AM MT; dist/ removed after) |
+| the three new files at the start view of 1.00 | `/tmp/lay1.sh` (field_zoom_start 1.00, undone after, never committed), then the three files | 56 of 56 green, the two angles the same to the last digit (the folder run is at the data's 0.75) |
+| trailers | `git log 82bb6099..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"` | 0 lines with an empty middle field, read before this report's commit and again after it, before the push |
+
+THE WHOLE `npm test`: NOT RUN (the lead's rule). tests/scenes, tests/world: NOT RUN (not my folders).
+STATED: `storm_falcons` and `the_wild_hunt` are in no stored ride's list of weapons (the table of the Rune
+Stones' section below, my probe of 8:11 AM MT on 8c08e4d3), which is why none moves; the dive's kept perch
+(`rx`, `ry`, the slot's own state, from the tick a dive begins) and the shape's word are hashed (hash.ts, rules
+1 and 9), so a ride that holds the Falcons or the Hunt would hash anew from its first dive.
+
+### OPEN
+
+- UNKNOWN: how the trace looks in the game with the word (no still made).
+- The scene's nought (finding 1 of the Rune Stones' section below) cannot meet a dive: its word in flight is one
+  step or more on the first tick (STATED from the rule; rule (2) of the test holds the one step at a still foe).
+
+The chain ran alone on my machine (nothing beside it), each step on a clean tree at 6b4cf162 (its begin file: the head, no line of `git status --short`). Main was c1274b26 still at 10:33 AM MT (`git ls-remote origin refs/heads/main`), so no main is merged under this.
+
+## THE RIME GLAIVE WRITES `WeaponShape.sinceTurn`: THE STRAIGHT WAY FROM THE RELEASE, THEN FROM ITS TURN (Dec 7, 2026, 9:37 AM MT)
+
+FIRST LINE: THIS MOVES NO STORED RIDE (MEASURED by playing them: 17 of 17 play whole equal to their checkpoints
+on this tree). src/data/MANIFEST.json: NOT MOVED. No ride stored by me. It is a mover of the hash of any ride on
+which a Rime Glaive flies; the rides T57 records on c7b52d26 are not on my tree and are NOT PLAYED by me.
+
+The lead's yes of Dec 7, 8:42 AM MT (the writer next, red first, ONE sha over 10cec985; he lends
+src/sim/weapons/rime_glaive.ts for this one writer; one low line went to the weapons builder at 8:43 AM MT before
+I touched it). The code is 34c45a22dc6a0f219a56163dde6c5a28e280813b; this report is one commit on top and moves
+no code; the head is named in my mail.
+
+### WHAT IS IN IT (over 10cec985, 3 files)
+
+| file | what |
+|---|---|
+| src/sim/weapons/rime_glaive.ts | the writer: each glaive keeps the place its way last turned (`tx`, `ty`) and its shape says the straight way from there on every tick it is listed. No rule, no hit, no flight is moved |
+| tests/sim/weapons/rime_glaive_since_turn.test.ts | new, 14 tests: six rules on the first row and the evolved one (rule (5) on each of the two walled levels) |
+| work/reports/weapons_helper.md | this file |
+
+### THE RULE AS BUILT (the lead's pick of 8:42 AM MT, point 3)
+
+- THE RELEASE: the knight's place at the throw. On the way out the word is the straight length from there.
+- THE TURN: the far end, where the throw runs out, or a wall's face where the glaive's middle meets it
+  (frame.ts, wallStop). One line in the one branch that begins the back leg. On the way back the word is the
+  straight length from that place.
+- THE BENDS of the way back toward a riding knight are no turns: the place is not moved.
+- EACH GLAIVE says its own: the row's second (Winter's Crescent, thrown the opposite way, its own throw) and
+  Quiver's.
+- A glaive a barrier ends, and a glaive caught, has no shape on that tick (as before) and says nothing.
+
+### PICK (marked `PICK` at its line in rime_glaive.ts, with its undo)
+
+THE TICK OF THE THROW AND OF THE TURN. The lead's line has "nought on the tick of the release and of the turn";
+the contract's own sentence has the length of the straight way, nought where the shape STANDS on its turn or
+its release. A glaive flies on within the tick it is thrown and within the tick it turns, so on those ticks it
+does not stand there. MY PICK: its shape says the piece flown since: one step on the tick of the throw; under
+one step on the tick of the turn (nought only where the throw ran out exactly with the step). It is the Rune
+Stones' pick 1 and 3 of the section below, kept the same for both weapons. Why not nought: the scene reads a
+nought as "not told" (finding 1 of the section below), so a nought would draw the old trace on those two ticks.
+To undo: say nought at `show` on the tick `born` and on the tick the turn's line runs.
+
+### THE ANGLE (the lead's ask, point 4): OVER 20 DEGREES. RULED 8:50 AM MT: IT STANDS AS BUILT.
+
+PRINTED by rule (4) of the new test on running it; the test holds only that the angle is over nought, so no
+test holds these figures. The ride: a lone still foe half the row's throw ahead, the knight riding straight
+across the glaive's way at the build's mount speed from the tick of the throw. The angle is between the
+glaive's way on a tick (toward the knight's place of that tick) and the straight line from its far end to its
+place.
+
+| row | glaive | turn at tick | last tick flown | greatest angle | over 20 degrees |
+|---|---|---|---|---|---|
+| Rank 1 | 1 | 34 | 84 | 33.77 at tick 84 | from tick 68: the last 17 of 50 ticks of the way back |
+| Evolved | 1 | 32 | 71 | 36.46 at tick 71 | from tick 62: the last 10 of 39 |
+| Evolved | 2 (the opposite way) | 24 | 52 | 35.46 at tick 52 | from tick 46: the last 7 of 28 |
+
+The greatest of each row is the test's own print (`RIME GLAIVE, ...`); the per tick rows (the first tick over
+20, the counts, the second glaive) are my probe's, a print laid in the test by hand and taken out again, in no
+commit: STATED until a test holds them. The angle grows evenly from under 1 degree after the turn (about 10 at
+half the way back): it is the last third of the chase. Mailed to the lead at 8:47 AM MT with MY PICK: let it
+stand as built (a bend counted as a turn past some angle needs a number the plan does not hold; the word is
+the straight line and tells no lie; a bent trace is the look's to draw). THE LEAD'S RULING of 8:50 AM MT: "YES, it stands
+as built ... the look of the glaive as it is on main (src/world/effects/glaive.ts l.150) draws its trace on
+the way out alone, where the way is straight, and each sliver lasts 18 ticks (traceTicks l.68); so the bend of
+the back leg meets no trace today. The angle stays a printed measure and no bar. If the look ever draws a
+trace on the way back, the bend is the effects painters to draw and mine to rule then." (STATED his; I read
+no line of src/world for it.)
+
+### MEASURED (all on head 34c45a22, the code's own commit, over 10cec985 over main c1274b26)
+
+| what | command | result |
+|---|---|---|
+| red first, the test alone (commit bd425558) | `npx vitest run tests/sim/weapons/rime_glaive_since_turn.test.ts` | 14 of 14 red, each by the word's absence |
+| the new file with the writer | the same command | 14 of 14 green, exit 0 |
+| the test's teeth: four made faults of the writer, each laid and undone | the same command on each | the turn keeps the release: rows (3) (4) (5) red, 8 of 14; every bend a turn: rows (3) (4) (5) red, 8 of 14; nought on the throw: rows (2) to (6) red, 12 of 14; the first glaive's place for all: 5 of 14 red (rows (3) and (6) on both rows, (4) on the evolved) |
+| my folder | `nice npx vitest run tests/sim/weapons` | exit 0; 111 files, 3,340 tests: 3,339 passed, 0 failed, 1 skipped (the old OWED skip of blight_curse.real.test.ts); 8:47:27 to 9:07:14 AM MT |
+| the quick list | `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0; 177 files, 1,780 tests: 1,739 passed, 0 failed, 37 skipped, 4 todo; 9:07:14 to 9:18:32 AM MT |
+| the stored rides, played | `nice npx vitest run tests/capture/players-ride.test.ts` | exit 0; 29 of 29 passed, 0 failed; every one of the 17 stored rides (6 of replays/, 11 of judged/) passes the guard, played whole; 9:18:32 to 9:35:52 AM MT |
+| tsc | `nice npx tsc --noEmit -p .` | exit 0, no line of output |
+| the build | `nice npm run build` | exit 0 (dist/ 996 files, 157,868,382 B; removed after, it is in no commit); tsc and build 9:35:52 to 9:36:38 AM MT |
+| the new file at the start view of 1.00 | `/tmp/lay1.sh` (field_zoom_start 1.00, undone after, never committed), then the file | 14 of 14 green, 8:47:18 AM MT (the folder run is at the data's 0.75) |
+| trailers | `git log 82bb6099..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"` | 0 lines with an empty middle field, read before this report's commit and again after it, before the push |
+
+THE WHOLE `npm test`: NOT RUN (the lead's rule). tests/scenes, tests/world: NOT RUN (not my folders).
+STATED: `rime_glaive` is in no stored ride's list of weapons (the table of the section below, my probe of
+8:11 AM MT on 8c08e4d3), which is why none moves; the glaive's kept place (`tx`, `ty`, the slot's own state)
+and the shape's word are hashed (hash.ts, rules 1 and 9), so a ride on which a glaive flies would hash anew.
+
+### OPEN
+
+- UNKNOWN: how the trace looks in the game with the word (no look reads it yet; no still made).
+- The scene's nought (finding 1 of the section below) stands for this weapon too: on a tick a throw runs out
+  exactly with the step the word is nought.
+
+## THE RUNE STONES WRITE `WeaponShape.sinceTurn`: HOW FAR EACH STONE HAS FLOWN SINCE ITS WAY LAST TURNED (Dec 7, 2026, 8:28 AM MT)
+
+FIRST LINE: THIS MOVES NO STORED RIDE (MEASURED: 17 of 17 play whole equal to their checkpoints; none of them
+ever holds the Rune Stones). src/data/MANIFEST.json: NOT MOVED. No ride stored by me. It is a mover of the hash
+of any ride on which a Rune Stone flies; no such ride is stored today.
+
+The lead's yes of Dec 7, 2:23 AM MT ("the writer of WeaponShape.sinceTurn in src/sim/weapons/rune_stones.ts,
+red first, as ONE sha over the main that lands from the movers round; the weapons builder lends the file on
+this word"). ONE sha over main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56), merged under my work, no
+conflict: the head of agent/helper-ring named in my mail (the code is 8c08e4d372be7f4780f3bbafcf2696258ffb9671;
+this report is one commit on top and moves no code).
+
+### WHAT IS IN IT (over main c1274b26: `git diff --stat c1274b26 HEAD`, 5 files)
+
+| file | what |
+|---|---|
+| src/sim/weapons/rune_stones.ts | the writer: each stone keeps the place its way last turned at (`tx`, `ty`) and its shape says the straight way from there on every tick it is listed |
+| src/sim/weapons/frame.ts | `show` takes `sinceTurn` and writes it on the shape (the one door of the weapons to the shapes' list) |
+| tests/sim/weapons/rune_stones_since_turn.test.ts | new, 12 tests: six rules on the first row and the evolved one |
+| tests/sim/weapons/steel_pulse_loop.test.ts | a comment alone in its header (the weapons builder's wish of 2:17 AM MT): why the first level's witnesses are asked of two rides, and each ride's bound |
+| work/reports/weapons_helper.md | this file |
+
+### THE RULE AS BUILT
+
+The contract's word (src/sim/contract/types.ts, at `sinceTurn`): "the length of the straight way from the place
+it last turned (the place it was released, where it has never turned) to its place on this tick. Nought on a
+tick it stands on its turn or its release ... Written on every tick the shape is listed ... never under nought."
+
+- THE RELEASE: the knight's place at the throw. A stone flies its first step in the tick it is thrown, so the
+  first word its shape says is that one step, not nought (it never stands on its release on a tick it is listed).
+- A TURN AT A FOE: the place the stone stands when it turns to the next foe; its shape says nought on that
+  tick. A stone whose way to the next foe is exactly the way it already flies by has not turned and keeps its place.
+- A TURN AT AN EDGE (the plan's box, the window's edge, a wall's face): PICK, below.
+- A STONE AN EDGE SET ON ITSELF: PICK, below.
+- A stone whose returns are being drawn has no shape (as before) and says nothing.
+
+### PICKS (each marked `PICK` at its line in rune_stones.ts, with its undo)
+
+1. THE PLACE OF AN EDGE'S TURN. The contract says the place of a turn and not where it lies for a stone an edge
+   turned in the middle of its step; the contract's README says, shorter, "Nought on the tick of a turn". MY
+   PICK: the turn's place is where the stone's old way met the edge, so on the tick of the turn the shape says
+   the piece flown since the edge (over nought, under one step), and the trace behind the stone ends at the edge
+   itself and not short of it. At a corner the later of the two edges is the turn. Why not nought: the scene
+   reads a nought as "not told" (finding 1 below), so a nought on every edge turn would draw the old trace for
+   that tick. To undo: `since` of nought in `edge`.
+2. A STONE SET ON AN EDGE (held on the window's edge or a wall's, the knight outriding it; or past the edge
+   before its step, the edge having come to it; or the box too narrow for the piece). The contract names a turn
+   and a release, not this. MY PICK: it has flown no straight way to a place it is set on, so that place is the
+   near end from then and its shape says nought on that tick. To undo: leave the kept place where the axis set
+   the stone and turned nothing.
+3. THE FIRST WORD IS ONE STEP, NOT NOUGHT (the release above): the README's short sentence reads "Nought on the
+   tick of a turn or of the release"; the contract's own definition gives one step. I followed the definition.
+   To undo: lay the kept place at the stone's place after its first step.
+
+### MEASURED (all on the merged tree, head 8c08e4d3, the code's own commit; the report's commit on top moves no code)
+
+| what | command | result |
+|---|---|---|
+| red first, before the writer, on the merge of main | `npx vitest run tests/sim/weapons/rune_stones_since_turn.test.ts` with the two src files stashed | 12 of 12 red |
+| the new file with the writer | the same command | 12 of 12 green, exit 0 |
+| the test's teeth: four made faults of the writer, each laid and undone | the same command on each | edge turn's place = the stone's own: rows (4) red, 2 of 12; a held stone keeps its place: rows (5) red, 2 of 12; a foe turn keeps its place: rows (3) red, 2 of 12; nought on the throw: rows (2) red, 2 of 12 |
+| my folder | `nice npx vitest run tests/sim/weapons` | exit 0; 110 files, 3,326 tests: 3,325 passed, 0 failed, 1 skipped (the old OWED skip of blight_curse.real.test.ts); 7:21:53 to 7:41:56 AM MT |
+| the quick list | `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0; 177 files, 1,780 tests: 1,739 passed, 0 failed, 37 skipped, 4 todo; 7:41:57 to 7:52:56 AM MT |
+| the stored rides | `nice npx vitest run tests/capture/players-ride.test.ts` | exit 0; 29 of 29 passed, 0 failed; every one of the 17 stored rides (6 of replays/, 11 of judged/) passes the guard, played whole; 7:52:56 to 8:09:39 AM MT |
+| tsc | `nice npx tsc --noEmit -p .` | exit 0, no line of output |
+| the build | `nice npm run build` | exit 0 (dist/ 996 files, 157,868,319 B; removed after, it is in no commit); tsc and build 8:09:39 to 8:10:28 AM MT |
+| the new file at the start view of 1.00 | `/tmp/lay1.sh` (field_zoom_start 1.00, undone after, never committed), then the file | 12 of 12 green, exit 0; 8:12:45 AM MT (the folder run above is at the data's 0.75) |
+| trailers | `git log 82bb6099..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"` | 0 lines with an empty middle field, read before this report's commit and again after it, before the push |
+
+THE WHOLE `npm test`: NOT RUN (the lead's rule: no owner runs it before handing in).
+tests/scenes, tests/world: NOT RUN (not my folders). STATED: no line of src/scenes or src/world is moved; the
+scene already hands the word on as `arc` (src/scenes/level/model.ts, `if (sh.flight === true && sh.sinceTurn
+!== undefined) it.arc = sh.sinceTurn;`), so from this sha a flown stone's item carries a number where it carried 0.
+
+### THE STORED RIDES: NONE MOVES
+
+MEASURED twice. (a) `nice npx vitest run tests/capture/players-ride.test.ts`: each of the 17 stored rides plays
+whole equal to its own checkpoints (above); tests/bots/replays.test.ts of the quick list holds too. (b) A probe
+of my own, in no commit (a test file laid in tests/sim/weapons and removed after; `nice npx vitest run` on it,
+exit 0, 8:11:38 to 8:28:18 AM MT): every stored ride played whole through `createSim`, each step asked which
+weapons the build holds and whether a listed shape says `sinceTurn`. Steps on which a shape said the word: 0 in
+every ride. `rune_stones` is in no ride's list:
+
+| ride | steps | weapons the build ever held (item/form) |
+|---|---|---|
+| replays/la1-1-all-seed-0.json | 39304 | censer/base, censer/evolved, fireball/base, greatsword/base, greatsword/evolved, knight_lance/base, knight_lance/evolved, longbow/base, spiked_flail/base |
+| replays/la1-1-death-revive.json | 15053 | blight_curse/base, fireball/base, greatsword/base |
+| replays/la1-1-death.json | 13599 | blight_curse/base, fireball/base, greatsword/base |
+| replays/la1-1-none-seed-0.json | 42146 | blight_curse/base, censer/base, censer/evolved, greatsword/base, greatsword/evolved, knight_lance/base, knight_lance/evolved, longbow/base, spiked_flail/base |
+| replays/la1-5-all-seed-0.json | 41835 | blight_curse/base, censer/base, censer/evolved, greatsword/base, greatsword/evolved, knight_lance/base, knight_lance/evolved, longbow/base, longbow/evolved, spiked_flail/base |
+| replays/la7-5-all-seed-0.json | 46401 | censer/base, frost_horn/base, greatsword/base, greatsword/evolved, knight_lance/base, knight_lance/evolved, longbow/base, spiked_flail/base |
+| judged/la1-1-none-seed-20261202-ipad.json | 48170 | censer/base, censer/evolved, greatsword/base, greatsword/evolved, knight_lance/base, longbow/base, thunder_bell/base |
+| judged/la1-1-none-seed-20261202-phone-sideways.json | 49111 | blight_curse/base, censer/base, censer/evolved, greatsword/base, knight_lance/base |
+| judged/la1-1-none-seed-20261202-phone-upright.json | 48260 | censer/base, censer/evolved, greatsword/base, greatsword/evolved, knight_lance/base, longbow/base |
+| judged/la1-1-none-seed-20261202-wide.json | 48097 | censer/base, censer/evolved, greatsword/base, greatsword/evolved, knight_lance/base, longbow/base |
+| judged/la1-1-none-seed-20261203-phone-upright.json | 39553 | comet_flail/fusion, fireball/base, greatsword/base, greatsword/evolved, knight_lance/base, spiked_flail/base, spiked_flail/evolved, thunder_bell/base, thunder_bell/evolved |
+| judged/la1-1-none-seed-20261203-wide.json | 39739 | comet_flail/fusion, fireball/base, greatsword/base, greatsword/evolved, knight_lance/base, spiked_flail/base, spiked_flail/evolved, thunder_bell/base, thunder_bell/evolved |
+| judged/la1-10-all-seed-20261203-ipad.json | 61083 | blight_curse/base, blight_curse/evolved, comet_flail/fusion, fireball/base, greatsword/base, greatsword/evolved, knight_lance/base, knight_lance/evolved, longbow/base, spiked_flail/base, spiked_flail/evolved, thunder_bell/base, thunder_bell/evolved |
+| judged/la1-5-none-seed-20261202-ipad.json | 26912 | censer/base, greatsword/base, knight_lance/base |
+| judged/la1-5-none-seed-20261202-phone-sideways.json | 17327 | censer/base, greatsword/base, knight_lance/base |
+| judged/la1-5-none-seed-20261202-phone-upright.json | 25457 | censer/base, greatsword/base, knight_lance/base |
+| judged/la1-5-none-seed-20261202-wide.json | 43117 | blight_curse/base, censer/base, censer/evolved, greatsword/base, knight_lance/base |
+
+I HAD SAID BEFORE THE MEASURE that it would move rides (my own forecast, in no mail): it was wrong for the rides
+stored today, and the cause is the table, not the hash. STATED (read, not run): the stone's kept place (`tx`,
+`ty`, in the slot's own state) and the shape's word are both hashed (src/sim/contract/hash.ts, rules 1 and 9),
+so a ride on which a Rune Stone flies would hash otherwise from this sha on. No test holds that figure, since
+no such ride is stored. No hit, no place and no number of the game is moved: the folder's older tests hold
+unturned (MEASURED, the folder row above). I recorded no ride.
+
+### FINDINGS FOR OTHERS (STATED: read, not run)
+
+1. THE SCENE'S NOUGHT. src/contracts/world.ts (at `shape`) and model.ts: `arc` 0 "reads both as not told and
+   as nought, and the trace is then drawn as before the word". With this writer a nought is said on the tick of
+   a foe's turn and on a tick a stone is set on an edge, so on those ticks the look (the effects painter's,
+   not yet built on the word as far as I read: no file of src/world reads a flown circle's `arc`) would draw
+   the old trace for one tick; a stone held on the window's edge tick after tick would draw it for as long. MY
+   PICK for its owner: the look draws NO trace on a nought once a weapon writes the word (a second word of the
+   item is the lead's key). Not built: not my folder.
+2. THE RIME GLAIVE is the other flown circle whose way turns (it comes back). It says no `sinceTurn` after this
+   sha: its trace is as before the word. MY PICK: its writer next, red first, on the lead's word. Not built.
+
+### OPEN
+
+- UNKNOWN: how the trace looks in the game with the word (no look reads it yet; no still made).
+
+## THE SHEET FOR BRANDON: ONE GREATSWORD CUT THROUGH A HALF TURN, BEFORE AND AFTER (Dec 7, 2026, 2:15 AM MT)
+
+The lead's order of Dec 7, 1:48 AM and 2:10 AM MT. A sheet and this report alone; no code, no test, no stored
+ride. The sheet rides in no round and is in no commit (4,801,800 B); it went to the lead as the mail's
+attachment: greatsword-one-cut-through-a-half-turn-before-and-after.png, 2958 x 1667 px, sha256
+d40dbd4600ccd71f8baec42b5aa1a1309972ff104e98d75f21c9dc72698a6b4f.
+
+### WHAT IT SHOWS
+
+Two rows of six pictures, the game's own stills, no picture generated, nothing scaled: each cell is a 480 px
+square cut out of the computer window (1920 x 1080, one screen pixel a picture pixel, the field's start view
+as the data has it) about the knight. Above: the game on main 82bb60995024b81c7349015be89c2c66b506280a. Below:
+the game on the joined head of the movers round f53f743e7c0ea3d1e0f1402cf2f5981d4dc941b8 (trial/t56-join; it
+holds my 5bfa5b72 after the weapons builder's efa23834; its src/sim/weapons/greatsword.ts is byte for byte my
+handed-in one, MEASURED: `git diff --quiet 5bfa5b72 f53f743e -- src/sim/weapons/greatsword.ts`, exit 0).
+
+THE RIDE, the same on both heads: level LA1.1 (Land 1, the painted floor, the level's own foes), seed
+20261202, the computer row, the first Greatsword alone; the knight stands and the foes come to him; on the
+fifth step of the left cut of his sixth attack he is steered round to the left. The six pictures are that cut's
+first step, the step before the turn, the turn, the two steps after it, and the cut's last step.
+
+### FIGURES (MEASURED; the runs' own facts, /tmp/gs/before and /tmp/gs/after on my machine)
+
+Command, on each head in turn (detached, the scratch dev functions applied, undone after):
+`node out/work/scene/gs/gs-sheet.mjs --level LA1.1 --stand --tick 339 --tag <before-339|after-339>`, exit 0
+both, no page error, the world's faults list empty on both.
+
+| | before (main 82bb6099) | after (join f53f743e) |
+|---|---|---|
+| the cut's hit span | steps 339 to 347 (9 steps) | the same |
+| the cut's middle line before the turn | -45.0 degrees | -45.0 degrees |
+| the cut's middle line from the turn's step (343) on | 135.0 degrees (it swung round) | -45.0 degrees (held) |
+| foes hit by this cut before the turn | 3 | 3 |
+| foes hit by this cut from the turn on | 2 (those behind him) | 0 |
+| foes hit by the next cut of the attack (355 to 363) | 1 | 3 |
+| foes hit over both cuts | 6 | 6 |
+
+With no turn the ride is the same on both heads in what the scout reads, to the first Level Up (each cut's
+first step, the foes alive and near, the hits: 15 rows, MEASURED by a diff of the two logs, the shapes' ids aside).
+STATED, not measured by a test: every count above is of this one probe; the rule itself is held by
+tests/sim/weapons/facing_step.test.ts (88 tests, in the hand-in below). The "sixty steps are one second" of
+the sheet is STATED from the cut's own times in the data (0.12 s to 0.27 s) and its 9 measured steps.
+
+### MY OWN LIST OF FAULTS (the same five are written on the sheet, in a player's words)
+
+1. After the turn the cut's white light stays behind his back to the cut's end (lower row, pictures 3 to 6).
+   The effects painter's to judge on a film (named to him 12:35 AM).
+2. In the same pictures the drawn knight and blade point left across the foes there, and this cut does not
+   touch them; they take the next cut (3 hits). The drawn blade and the hit disagree for those steps. The
+   total of the attack is the same here (6 and 6).
+3. NOT DRAWN: a turn inside the wind-up also leaves the cut where he faced on the wind-up's first step. That
+   is the part of the rule a player could feel as the sword not going where he pointed. Brandon's to refuse.
+4. Stills only: the cut is 9 steps. What a player sees at speed is not shown; it wants a film.
+5. One case: base Greatsword, left cut, one level, one seed, a stand and then a turn. The right cut, the
+   evolved circle (untouched) and the tell before the cut (it ends before picture 1) are not on the sheet.
+
+ALSO SEEN, not on the sheet: the two rows differ a little inside the cut's light even in pictures 1 and 2
+(the first differing pixels lie in a box about the knight and the cut; MEASURED by a pixel compare). CAUSE
+UNKNOWN to me: another piece of the round's paint, not read.
+
+### HOW IT WAS MADE (nothing of it committed)
+
+- Scratch dev functions (gsStart, gsStep, gsGround) laid into src/scenes/level/dev/dev.ts by a patch on each
+  head and taken out again (`git checkout -- src/scenes/level/dev/dev.ts`; tree clean after, MEASURED).
+- The joined head fetched by its full sha (free space read first: 4,209 MB; after its checkout 3,629 MB) and
+  checked out detached; my branch checked out again after. No trial branch merged into mine.
+- The sheet composed by a scratch script; every count written in the picture is computed from the two runs'
+  facts, none typed.
+
+NOT RUN: any test, tsc, the build (no code moved).
+
 ## THE GREATSWORD'S HELD FACING: A MOVER, ONE SHA OVER MAIN 82bb6099, FOR THE MOVERS ROUND (Dec 7, 2026, 1:46 AM MT)
 
 The lead's ruling of Dec 7, 12:28 AM MT and order of 12:53 AM and 1:23 AM MT (OWED O1901). **IT IS A MOVER:

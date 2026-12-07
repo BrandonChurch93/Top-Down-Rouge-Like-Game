@@ -37,6 +37,13 @@ interface Dive extends JsonObject {
   share: number; extra: boolean; round: number;
   /** The tick the dive began: the shape's start for the scene. */
   born: Tick;
+  /**
+   * The perch it left: its place on its circle on the tick its flight began. The near end of the word its
+   * shape says in flight (src/sim/contract/types.ts, WeaponShape.sinceTurn: "the length of the straight way
+   * from the place it last turned (the place it was released, where it has never turned) to its place on
+   * this tick").
+   */
+  rx: number; ry: number;
 }
 
 /**
@@ -97,6 +104,9 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
       const p = perch(f, d);
       d.x = p.x;
       d.y = p.y;
+      // The release of the dive: the perch as it stands on this tick, the last of them the one it leaves.
+      d.rx = p.x;
+      d.ry = p.y;
       if (f.now < d.flyAt) return true;
     }
     // The flight: at its target's place of each tick.
@@ -214,6 +224,7 @@ export function flock(f: Fire, spec: Flock): void {
       damage: spec.damage, step: num('w_falcons_dive_speed_L_s') * stepSeconds(), radius: sized(f, num('w_falcons_strike_radius_L')),
       shock: spec.shock, bolt: bolts ? spec.bolt : 0, boltRadius: bolts ? spec.boltRadius : 0,
       share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, round, born: f.now,
+      rx: f.state.rider.pos.x, ry: f.state.rider.pos.y,
     });
     aimed.push([round, target.id]);
     // A dive is an attack of the weapon: counted and timed as the frame's cycle counts one.
@@ -229,8 +240,19 @@ export function flock(f: Fire, spec: Flock): void {
   const kept = dives.filter((d) => advance(f, d, quiver, spec.struck));
   // For the scene (contract 3, W1): a dive, a tell while the bird rises, a shot in flight, then its strike.
   for (const d of kept) {
+    // WHAT A TURN IS FOR A DIVE (the lead's working pick of Dec 7, 2026, 9:40 AM MT, his pick for the glaive
+    // of 8:42 AM MT read on the dive; BALANCE-weapons.md l.137, "flies to the target", names no trace): a dive
+    // has NO turn. It flies toward its foe's place of each tick, and the bends of its way toward a foe that
+    // moves are no turns, since a word set to nought at every bend would take the trace away on the whole
+    // dive. So while it is a shot in flight its shape says the straight length from the perch it left to its
+    // place on this tick: one step on the first tick of the flight (it has flown that step when it is listed
+    // in flight), as the glaive on the tick of its throw (rime_glaive.ts). Rising (a tell) and striking it is
+    // no shot in flight and says none (shapes.ts, sinceTurnStrays: the word is a shape's in flight alone).
+    // To undo: say no `sinceTurn` here, and take `rx`, `ry` off the dive.
+    const flies = d.until < 0 && f.now >= d.flyAt;
     show(f, `dive${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.radius }, {
-      from: d.born, until: d.until < 0 ? f.now : d.until - 1, phase: f.now < d.flyAt ? 'tell' : 'live', flight: d.until < 0 && f.now >= d.flyAt,
+      from: d.born, until: d.until < 0 ? f.now : d.until - 1, phase: f.now < d.flyAt ? 'tell' : 'live', flight: flies,
+      ...(flies ? { sinceTurn: hypot(d.x - d.rx, d.y - d.ry) } : {}),
     });
     // THE TELL AT THE FOE (the lead's row of Dec 6, 2026, 5:41 PM MT: "a show at the foe for the dives of the
     // Falcons, Eagles and the Wild Hunt"; the shape as the weapons builder settled it, as the Lance has its
