@@ -2,6 +2,156 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 4:03 AM MT: LA1's forecast of 296.5 to 297.4 MB: whose cap it is, what is held at the played peak and what is drawn there (a measure and a list, nothing built)
+
+THE ORDER (the lead, 3:41 AM): the forecast of LA1 at 296.5 to 297.4 MB of 300: (1) whose number the cap is, (2)
+the twelve largest pictures held at LA1's peak, each drawn at that moment or only held, (3) which pictures are held
+through a whole ride and drawn in one show or one screen only, (4) my pick: what frees the most with the least
+risk, and its cost to the player, (5) the same peak line for the land with the highest forecast after LA1.
+
+HOW IT WAS MEASURED. Tree fc6d1c90 (the handed sha), `dist/` the build of that tree (996 files, 157,878,418 B),
+the ipad's window alone (2048 by 1536), the software card, alone on my machine, niced, 3:45:51 to 3:57:38 AM. A
+scratch copy of tests/doorways/picture-memory-check.mjs (never `--write`, the ipad alone) with one script more in
+the page; both are scratch and in no commit: /tmp/t56/zz-drawn-scratch.mjs (71,113 B, sha256 62abc1fc69b0b42c...)
+and /tmp/t56/drawn-script.js (3,390 B, sha256 2dadbb8f5512ddb6...); what the page told: /tmp/t56/drawn.json
+(2,059,334 B). The scratch stood in tests/doorways/ for the run (its imports are of that folder) and was taken out
+at 4:02 AM: `git status` empty. Its exit was 1 by design (42 PASS; the two FAIL lines are "measured in 1 of the 4
+windows"); nothing was written to the tree, no row, no ledger.
+The script: the library (pixi.js 8.23.0) writes `_gcLastUsed` on a picture's source each time it binds it for the
+card (READ: GlTextureSystem.bindSource); the script notes that write and, after each `g.draw()` of the check,
+marks every source that holds a texture on the card (`_gpuData`) as DRAWN in that picture or ONLY HELD.
+THE INSTRUMENT AGREES WITH THE PAGE'S OWN COUNT at the peak: the sum of width times height times 4 over the
+sources it holds is 244,176,052 B, and `window.__pictureMemory.liveBytes` there is 244,176,052 B. At three of
+the fifteen highest moments it kept (one a page and a level) it is UNDER the page's count: by 2,260,992 B at the
+chest of LA1.1, by 65,536 B at the start of LA1.10's ride, by 49,152 B on the World Map; which textures those
+are is UNKNOWN (the page counts them, the library never bound them through the road the script watches).
+WHAT IT CANNOT SEE (named): (a) a picture is told only where the check draws one: the heavy ride is 34 pictures (hud
+10, level_up 10, chest 2, pause 2, settings 7, leave_prompt 1, end_run_confirm 1, defeat 1), not every frame of a
+ride, so "drawn in none of them" is no proof of "never drawn in a ride"; (b) a ride's telling SENDS its pictures
+to the card (`Kit.card`, src/ui/paint.ts), which binds each once: 2 pictures at the ride's start and 1 at
+leave_prompt bind all 122 base pictures, and are taken off as sends, so leave_prompt's own drawings are UNKNOWN;
+(c) a picture the page loads with no address is named by its size against the ledger's rows: where two rows share
+a size the pair is named, not the one.
+
+(1) WHOSE NUMBER THE 300 IS: THE PLAN'S. game-plan/STORES.md l.175, quoted: "Sprite sheets are 4096 px a side at
+most, loaded per land and released. A written ledger of picture memory, with a danger line at about 300 MB. Why:
+one developer measured iOS ending the graphics process at about 300 MB (STATED, [Anderson
+Mancini](https://andersonmancini.dev/blog/endurance-racing-iphone-gpu-memory)). Proved by: the ledger file, and
+the peak shown on the measurement's results screen." It is typed nowhere: `planLine()` of
+src/app/doorways/picture-memory.mjs (l.224 to 232) reads the number out of that sentence, and the ledger prints it
+(pipeline/PICTURE-MEMORY.tsv line 4, "# danger line 300 MB"). The data holds no setting for it (the PICK there
+cites kit/PROGRESS.md l.609). The 290 is not the plan's: it is the lead's tripwire of Dec 4 for the iPad's PLAYED
+peak (`TRIPWIRE`, l.152 of the same file).
+
+WHAT THE 296.5 TO 297.4 IS (STATED, the ledger's own lines 416 and 470): a SUM, not a moment. It is "the 157.5 MB
+this ledger counts beside a land" (the base 74.2, the kept bytes of the let-go files 21.4, the pictures marked
+over 22.2, the pictures marked asked 37.4, the page's own 2.2) and the forecast of LA1.10 as sheets, 139.0 to
+139.9 MB (today's pack 130.8). Its played twin is line 471: 254.5 to 255.4 MB of the tripwire of 290.
+MEASURED beside it: at the played peak the card holds 113.4 MB beside the land, not 157.5: of the pictures marked
+over 1,064,064 B (four, all drawn there), not 22.2 MB (a ride's telling frees them from the card,
+`CARD_FREED_AT_RIDE`); of the pictures marked asked 26,452,864 B (the ride's list of 42), not the 74 files' 37.4
+MB; the kept 21.4 MB are fetched files and no textures (the ledger's own word); the page's own 10,698,760 B (70
+textures, 69 drawn: the words of the Victory), not 2.2 MB.
+
+(2) THE PLAYED PEAK OF LA1 AND ITS TWELVE LARGEST (MEASURED). The highest moment the check rides is the lord's
+Victory on LA1.10 (victory/victory_first_clear, reached by the riders' own ride of 70,411 steps): 244,176,052 B,
+244.2 MB, 264 textures; DRAWN in that picture 65,802,828 B (94 textures), ONLY HELD 178,373,224 B (170).
+(The ride of LA1.10 itself holds 234.0 MB at its start and 239.2 MB at its peak, the check's own line.)
+
+| # | picture | what it is | bytes | at the Victory |
+|---|---|---|---|---|
+| 1 | assets/la1/la1-0.webp | the land's ground: floor, walls, props | 16,646,144 | drawn |
+| 2 | assets/la1/la1-14.webp | Castellan Vane, the lord | 16,220,160 | only held |
+| 3 | assets/la1/la1-13.webp | Castellan Vane, the lord | 15,859,712 | only held |
+| 4 | assets/common/common-0.webp | the common pack | 14,843,904 | drawn |
+| 5 | assets/la1/la1-30.webp | Skull-Banner Warchief | 11,501,568 | only held |
+| 6 | assets/la1/la1-22.webp | Houndmaster | 10,158,080 | only held |
+| 7 | assets/la1/la1-1.webp | the land's outer wall runs (low, right, top) | 10,092,544 | only held |
+| 8 | assets/la1/la1-28.webp | Siege-Breaker Ogre | 9,895,936 | only held |
+| 9 | assets/la1/la1-23.webp | Ironclad Captain | 8,273,920 | only held |
+| 10 | assets/la1/la1-25.webp | Ogre-Knight, elite form | 7,012,352 | only held |
+| 11 | assets/ui/kit/floor.iron.webp (by its size) | the kit's iron floor | 6,291,456 | drawn |
+| 12 | assets/ui/kit/floor.parchment.webp (by its size) | the kit's parchment floor | 5,930,280 | only held |
+
+The twelve: 132,726,056 B, of them drawn 37,781,504 B. By group at that picture:
+
+| group | held | drawn | only held |
+|---|---|---|---|
+| LA1, the level's 25 sheets | 130,754,704 B | 21,433,488 B (2: la1-0, la1-2) | 109,321,216 B |
+| base (119 and 3 named by a shared size) | 74,157,084 B | 28,438,828 B (13) | 45,718,256 B |
+| asked, the ride's list (42) | 26,452,864 B | 3,119,116 B (5) | 23,333,748 B |
+| the page's own (70) | 10,698,760 B | 10,698,756 B (69) | 4 B |
+| over (4) and menus (1) | 2,112,640 B | 2,112,640 B | 0 B |
+
+The bodies' sheets are only held there because the ride is over: the lord and his fight are gone from the field.
+la1-1 was drawn in none of the pictures of any ride: its frames are the field's outer walls, drawn where the
+camera reaches an edge (READ in the pack's listing; the rides stayed inside).
+For the chest's moment of LA1.1 (chest/chest_open, 185,093,188 B by the page's count, the row's own highest
+beside the land): the script holds 248 textures, 182,832,196 B, of them drawn 61,525,116 B (55), only held
+121,307,080 B.
+
+(3) HELD THROUGH A WHOLE RIDE, DRAWN IN ONE SHOW OR ONE SCREEN (MEASURED on the heavy ride of LA1.1, 34 pictures;
+177 textures, 170,228,800 B, are held at every one of them).
+THE LEAD'S GUESS HOLDS AND IS NOT THE LARGEST. The Treasure show's four (chest.front.half, light.ray, coin.edge,
+coin.face: 2,886,920 B, the base) are held at all 34 pictures; the ray and the two coins are drawn in none of
+them, and of the two fronts of 816 by 674 px (the half-open and the open one share a size) one is drawn at the
+chest and one in none: by the moments' names (chest_open, chest_summary_one: after the show) the half-open one
+is the one not drawn. That the four are drawn in the show's middle is STATED by their names, no picture of mine
+saw it. The chest's whole family is 6,934,136 B (the three
+fronts 6,247,152 B, the ray 602,112 B, the two coins 84,872 B): one front of 2,199,936 B is drawn at the chest
+(2 pictures), the other five pictures in none.
+Larger families of the same kind:
+- THE RIDE'S LIST OF ITEM PICTURES (asked, 42 pictures, 26,452,864 B): 25 of them (16,889,576 B) drawn in none of
+  the 34 pictures, 11 (6,354,392 B) at Level Up alone, 2 (1,100,736 B) at Settings alone (the Pause's build
+  behind it), 4 (2,108,160 B) on two screens or more.
+- THE BASE: 53 pictures (22,490,092 B) drawn in none of the 34: among them the boss bar's family (the two dread
+  bars, the track and its rim, the two name plates and four small parts: 6,581,500 B, drawn where a boss
+  stands: STATED by name, the heavy ride of LA1.1 took no picture with one), banner.save 1,524,180 B,
+  section.strip.iron 1,501,632 B, button.disabled.run970 1,241,280 B, plate.notice 773,396 B, the escape bar's
+  track and rim 1,373,632 B. On ONE screen only: 6 pictures at the chest (4,710,748 B), 14 at Settings
+  (3,633,888 B), 8 at Level Up (1,180,200 B), 1 at Defeat (384,000 B). On two screens or more: 40 pictures,
+  41,758,156 B.
+- THE LAND: 5 sheets of LA1.1's ten (38,846,464 B) drawn in none of the 34: la1-1 (the outer walls), la1-28
+  (Siege-Breaker Ogre), la1-20 (Giant Boar Raider), la1-6 (Boar Raider, elite), la1-18 (Gargoyle Hound, elite).
+  That is no finding of waste: 34 pictures of a ride do not show every body of its level.
+WHY THEY ARE ON THE CARD (READ, src/ui/paint.ts `Kit.card`): a ride's telling sends every picture the ride can
+show to the card before it settles and holds it there through the ride, so that no first use waits for it:
+"at the first Level up seven pictures of the kit went to the card in that frame, 33 ms of it in the wide window
+and 56.5 ms on the iPad" (STATED there, measured before the send was built, software card).
+
+(4) MY PICK. First the plain fact: by the played line nothing need be freed: 254.5 to 255.4 MB of 290 leaves
+34.6 MB, and the 296.5 to 297.4 counts 43.6 MB (over 22.2, kept 21.4) that are not on the card with a land
+(MEASURED: 1.1 MB of over at the peak; the kept bytes are no textures).
+If bytes must leave the card, PICK: THE RIDE'S ITEM PICTURES GO TO THE CARD AT THE HAND THAT SHOWS THEM, not all
+at the ride's telling; the knight's own build stays. At the played peak 23,333,748 B of the 26,452,864 B were
+only held (37 of 42); with every item unlocked the ledger's row is 37.4 MB for 74. No wait: the kit keeps the
+pictures, nothing is fetched. THE COST: the hitch the send was built to take away, at the opening of a Level Up
+or a chest (the ride stands still there): 56.5 ms on the iPad's window for seven pictures (STATED in
+src/ui/paint.ts, software card); a phone's time UNKNOWN. It falls on the same first Level Up whose one-time work
+O1902 weighs (171.6 ms on the iPad, my split of 12:52 AM), so it is against that row's grain: say which weighs
+more. It touches the Level Up's cards, so by the order of Dec 5 it waits for the new Level Up in any case.
+NOT PICKED: (a) the lord's three sheets (la1-13, la1-14, la1-15: 33,120,256 B) loaded at his coming, or the two
+bosses' sheets (Warchief and its standard, Siege-Breaker Ogre: 22,470,656 B) let go at their death: more bytes,
+but a load or a decode inside a live fight, the fault the level's list was built against; (b) the bodies let go
+at the Victory's first picture (109,321,216 B only held there): it lowers the Victory, 244.2 MB, to under the
+ride's own peak of 239.2 MB, so the peak falls by 5.0 MB only, and Retry would load them again; (c) the Treasure
+show's four: 2,886,920 B, a hitch at the chest's opening for 1% of the peak; (d) the boss bar's family,
+6,581,500 B: its first use is a boss's coming, inside a live ride.
+Nothing of this is built.
+
+(5) THE LAND WITH THE HIGHEST FORECAST AFTER LA1: LA4 (STATED, the ledger's lines 522 and 523): its heaviest level
+4, 167.2 MB of 300 MB beside the ledger's 157.5, and 125.2 MB of the tripwire of 290 beside the played 115.5.
+Then LA5 166.0 and 124.1 (level 1), LA8 165.8 and 123.8 (level 2), LA7 165.6 and 123.6 (level 1); LA2, LA3 and
+LA6 hold no pack. THE LINE IS HOLLOW: LA4's pack holds three giants alone (22.8 MB as sheets; LA4.4 loads 9.9
+MB), its ground is 0 frames and 33 of its bodies are "UNKNOWN and in no sum", the lord and every boss among them.
+What LA4 will weigh with its bodies made is UNKNOWN; were it made as LA1 is, its lord's level would stand where
+LA1's does.
+
+NOT RUN: the three other windows (the iPad alone, the window the tripwire judges); a ride of LA1.10 drawn at
+heavy moments (the riders' ride is drawn at its start and its end: what LA1.10's fight draws of its sheets is
+not measured); no phone, no real card; tsc, the quick list and the build were not run again (the tree is
+fc6d1c90 as handed, and this commit moves this report alone). Free disk 3,389,534,208 B (3.39 GB).
+
 ## Dec 7, 2026, 3:37 AM MT: T56, THE PLAYED ROW WRITTEN on the interim joined head c65c0860 from a GREEN ride; my 291.1 MB of the red ride was a double count
 
 THE ORDERS (the lead). 2:36 AM: (A), no row of a red ride; the capture builder records the stored iPad ride anew.
