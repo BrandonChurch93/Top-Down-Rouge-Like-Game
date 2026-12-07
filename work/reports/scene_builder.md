@@ -1,3 +1,224 @@
+## THE FLIP of MARK_EDGES_LISTED (row O1895) with its cost on a ride; the two doors of the danger marks in the scene's contract; O1898, the Briar Snag's fade; the Steel spray's life from the data: ONE sha over main 82bb6099 (Dec 7, 2026, 2:08 AM MT by my clock)
+
+**c97c7aa18a990f8d47bdd5030c63e1ed2dbf8ecb**, agent/scene-t55, over main 82bb60995024b81c7349015be89c2c66b506280a (merged under) and over
+681ea6245998f446024fe062bb63151c8a52a740 (taken by the lead at 12:28 AM MT).
+THE TREE'S src/data/MANIFEST.json DIFFERS FROM MAIN'S, by the data builder's 65f097d5 that 681ea624 carries, and
+by nothing of mine (`git diff --name-only 82bb6099 HEAD -- src/data`: MEASURED, seven paths; `git log
+--no-merges 82bb6099..HEAD -- src/data` names two commits, both under his 65f097d5: MEASURED by `git merge-base --is-ancestor`).
+
+### (1) What lies over 681ea624, in order
+
+- d4106bf87ec5edd11c315d0198486459deeefa7b: MERGE of the marks painter's MARKS 101
+  6fd18d0c2b20b47da543881ab4c11276527e78af (his painter of a mark's edges, with the contract's 6da2950b under it).
+- a7141da4b71c23499ec9831a2f247410424b19b3: RED. 5 of 12 tests of 3 files (mark-edges-view.test.ts new,
+  mark-edges.test.ts, mark-line.test.ts), and tsc red on the view's door `riderBox`, not yet built.
+- ec359a5b4589f86eb0b94f3f1e3c8a908f6dabc4: THE FLIP.
+- 7305773153369ca4e8273f8c263f2740d666ab20: RED by tsc alone (mark-doors.test.ts: LevelScene names neither door).
+- dd1daf6e9918cb8f71710dadeec138bc6883d480: the two members in src/contracts/level-scene.ts.
+- 6f15268ce6fbb39a4208d8197a5517712f691e4b: MERGE of main 82bb60995024b81c7349015be89c2c66b506280a. One path,
+  work/PICKS.md, main's own blob c49ed781 as it stands there (MEASURED: `git diff --cached --name-status`
+  before the commit, `git ls-files -s work/PICKS.md` after it). The fetch was by the full sha, and the one
+  blob by its name after the merge asked for it (GIT_NO_LAZY_FETCH=1).
+- (the thrown run: a quick list begun 12:49 AM on dd1daf6e was killed 3.5 minutes in for the merge of main; one
+  begun 12:54 AM on 6f15268c ended RED at the data's view, 5 files and 44 tests of tests/world/marks, each
+  counting a model's rows of a mark and finding its `edges` once more: the marks' painter's to cure.)
+- 44e11d7d924397e3b4584e13521d46d146f89823: RED. O1898: 3 of 6 tests of snag-fade.test.ts (the scene lists
+  nothing of a Briar Snag from its endAt); patch-fades.ts, the memory, not yet read.
+- 24dd4185a539f7eef0859e057bd34ac9a7e05eb1: O1898, the cure (model.ts, kinds.ts): 7 of 7.
+- 0cbc66cee691fd5301998ca1e4f5f59fe3be5b56: RED. The Steel spray: 8 tests of 7 files (death-burst-life.test.ts
+  new; burst-line, held, model, numbers-cut, marks-held, numbers-end, line-stain, show-runs-out turned);
+  kinds.ts `deathBurstTicks()`, not yet read by the model.
+- 24727498cecbc45fba2bc063a1e901af67cae67d: the cure (model.ts): the 8 green.
+- 7e3b636cc01cd4169169ca95bd800f19b4ae71bf: MERGE of the marks' painter's MARKS 103
+  44a8176c215c9383444f1bab72d811fa31d1e765 (his five test files read the rows less the edges' listing; one
+  commit over my 6f15268c). Six paths: his five tests and his report. Fetched by its full sha, the six blobs
+  by their names after the merge asked for the first (GIT_NO_LAZY_FETCH=1).
+- c97c7aa18a990f8d47bdd5030c63e1ed2dbf8ecb: the cost's script, src/scenes/level/dev/mark-edges-cost.mjs, and two doors of the dev page
+  for it (dev.ts: `sceneDev.markEdges(on)`, `sceneDev.edgesNow(drawn)`). Nothing of the game.
+- (a second thrown run: a quick list begun 1:17:55 AM on 7e3b636c was killed at 1:25:57 AM, in the data's
+  view, with no red read, to lay the script before the one run on the head that is handed in.)
+
+### (2) The flip
+
+- kinds.ts: `MARK_EDGES_LISTED = true`. Every mark that hurts is listed once more, as its `edges`, right
+  after the last of the weapons' shapes; that item is the mark's first with `edges: true`, and the painter
+  of the marks lays of it the two edge lines alone (src/world/marks/paint.ts, edgesOf).
+- model.ts: a hazard's `maker` is the rules' own reading, makerOf (src/sim/contract/maker.ts), on every
+  listing of a mark that hurts: an enemy's, a boss's and a lord's alike; none where no body made it.
+- view.ts: `sink.riderBox`, the box about the pictures of the knight's own item laid so far in this picture
+  (null where none), kept apart for the world and for the ghost; the door `LevelView.riderBox()` beside
+  `laidBox(id)`. table.ts: `PictureSink.riderBox`.
+- NOT TURNED, by name: the line above the bodies (R123, addendum 029) and its `isLined`; the hidden mark's
+  `entry.maker`. QUESTION 1 below.
+- THE SWITCH OF THE VIEW: `markEdges` (true); a test that asks a mark's listing on the ground and not its
+  edges takes a model with the edges off BY NAME (tests/scenes/level/less-edges.ts, modelLessEdges).
+
+### (3) The tests
+
+- mark-edges-view.test.ts (new, red first): through the view and a painter registered by the test: a
+  hurting mark's lines are listed once and only once more; the sink of that listing answers the maker's laid
+  box and the knight's box; both are the boxes of the DRAWN pictures (read back from the parts laid).
+- mark-edges-painted.test.ts (new): THE TREE'S OWN PAINTER of the marks (installMarks) through layItem and a
+  recording sink. Free: the two lines whole, in both halves of the mark. The knight's box about the whole
+  mark: nothing. His box over one half: no place of a line lies in that half, and lines stand in the other.
+  The same for the maker's box. Both halves at once: nothing. A place of a line is read from the part as the
+  contract says its shape (an `annulus`'s round, a `sector`'s arc, a `tri`'s or a `box`'s middle); a shape
+  the test does not know throws.
+- mark-edges.test.ts, mark-line.test.ts: turned for the switch.
+- TURNED, the O1378 guard, marks-under-rider.test.ts: every listing of a mark stands under the knight BUT
+  its `edges` item, which must stand after him, with the mark's first listing before him; the stored ride
+  expects edges where MARK_EDGES_LISTED says so. Said to the lead in the mail.
+- 12 tests take modelLessEdges(): box-no-length, box-square, hazard-mark, holed, lane-ride, line-wall-cut,
+  mark-fronts, mark-line-on, muster-band, ring-fence-cut, stampede, wall-clip. laid-box-grown,
+  row-figures and weapon-shapes hold the edges by name (off, or over the last shape).
+
+### (4) The two doors (the lead's ruling of 12:28 AM MT, the app builder's ask of 12:29 AM MT)
+
+- src/contracts/level-scene.ts: `setHighlightAttacks?(on: boolean | null): void` and
+  `setMarkPalette?(word: string | null): void`, in the form of the five. The word of the palette is the stored
+  choice's own value (default, red_green, blue_yellow); null takes it back to the setting's start; an empty
+  word throws; both stand through reset(). The view carried both already (R30): nothing of it moves.
+- mark-doors.test.ts: the scene held by the contract's type takes both; red by tsc before the members.
+- THE CALLER is the app's (src/app/display-doors.ts), not mine: until it calls, a player's safe palette
+  still moves nothing on the field. NOT DONE by me.
+
+### (5) O1898: a Briar Snag that ran out is listed on through its card's harmless fade (the lead's order of 12:28 AM MT)
+
+- WHAT THE VIEW HANDS, AND UNDER WHICH WORD: the patch's own item, listed on as it last stood (kind `warning`,
+  the neutral look, form `live`, its place, size, `liveAt` and `mark`), with `endAt` the rules' own
+  Hazard.endAt (the first tick the rules list it no more) and **`keptUntil`** = endAt + the ticks of the
+  card's Recovery (`landRuleAttack(card).numbers.recovery_s`, 0.30 s for the Briar Snag: 18 ticks at the
+  rules' 60), the first tick it is listed no more. The share of the fade spent at a picture is
+  (sink.now - endAt) / (keptUntil - endAt). No event is read; no Hazard.own is read.
+- src/scenes/level/patch-fades.ts (new): the memory. A patch is one whose card is of the land rules' attacks
+  (`views.landRuleAttacks.order`), a plain neutral, with the printed mark of the family of the lingering
+  patch; seen live, and gone from the rules' list on its own endAt, it is kept for the card's Recovery.
+  model.ts reads it in tick() and list(); kinds.ts: `DrawItem.keptUntil` said of a warning, and the switch
+  `PATCH_FADE_LISTED` (true; `SceneModel.patchFade`): off, the list is as it was before the row.
+- UNTIL THE MARKS' PAINTER READS THE WORD (his row O1883) the patch is laid on as it stood at its last live
+  tick: MEASURED by a probe of mine, thrown away, not held by a test, so STATED: his painter lays the same 27
+  boxes at alpha 1.00 on each of the 18 ticks of the fade as on the live ticks. So today more is shown than
+  slows, for 0.30 s. A PLAYER SEES a snag that no longer slows for 0.30 s: the fault of this sha alone.
+- tests/scenes/level/snag-fade.test.ts (7): the rules' own bed (tests/sim/enemies/driver.ts, at a view of 1
+  by name) and the rules' own leaveSnag. The card names the fade in the data and the site's rest is no
+  shorter; listed by the rules to the tick before endAt, then by the scene to keptUntil as it last stood,
+  then no more; a snag the rules take off before its endAt, in its tell or live, gets no fade; a patch on no
+  card of the land rules ends as before; the switch off by name lists nothing on; reset() forgets.
+- NEED, one line of src/contracts/world.ts asked of the lead: `keptUntil` is said there of a kept shape
+  alone. MY PICK, built: the same word on a warning. Nothing of the contract is edited by me.
+
+### (6) The Steel fall's spray lives the data's steel_blood_fade_s (the lead's ruling of 12:31 AM MT)
+
+- kinds.ts: `deathBurstTicks()` = `ticksOf(settingNumber('steel_blood_fade_s'))`, exported for the effects'
+  painters (agreed with the effects' painter by mail, 1:02 AM MT: the item's `t` alone times his picture,
+  he reckons the shares of the cut, the fan and the spray inside it; no contract line).
+- model.ts: the burst at a death lives it, and the kept circle of a mutation line's one tick beside it one
+  tick less (R91). 30 ticks where 18 stood (computed from the data, not typed in the tree).
+- ONE LIFE FOR EVERY DEATH, as the effects' painter asked to be told: a regular's, an elite's, a giant's, a
+  part's, a child's, a helper's, a lord's and a boss's burst live the same ticks (death-burst-life.test.ts
+  rides every form of ENEMY_FORMS).
+- `LIFE_S.burst` (standin-style.ts) stays the stand-in's own figure, read by the chest ring's sum alone.
+- WHAT MOVES BESIDE IT: `held(look, form)` holds a dead body's look to the later end of the dead body's
+  listing and the burst's (30 ticks where the longest death of the clip table is 27): held.test.ts turned.
+- THE BURST IS THE EFFECTS' PAINTER'S by our split (his deathPainter, src/world/effects/steel.ts): his
+  tests/world/effects/flashes.test.ts l.370 and keys.test.ts l.297 and his dev.ts l.844 still read
+  LIFE_S.burst. They are GREEN on this sha (MEASURED in the quick list below) and say a thing that is no
+  longer so; he cures them over this sha, red first, as agreed.
+
+### (7) O1895, the cost of the edges on the heaviest moment of a ride, before and after (the lead's order of 1:13 AM MT)
+
+`node src/scenes/level/dev/mark-edges-cost.mjs --steps 240`, alone on the machine, 1:32:52 to 1:39:24 AM MT,
+on this sha's tree. Facts: out/work/scene/edges/COST.json (git ignores it).
+- THE RIDE: the stored ride replays/la1-5-all-seed-0.json (land 1's fifth level, the one of the repo with a
+  boss), played again on the dev page by the real rules, window wide 1920 x 1080, the page BUILT as the site
+  is, the game's packs entered. The dev page's own rider meets too few marks to weigh them (0 to 2 hazards
+  at every stop of a ride of land 1's first level, MEASURED by an earlier try).
+- THE HEAVIEST MOMENT: the scout drew the ride at 1,404 stops, every 30 ticks, with the edges' switch off
+  and on; an edge was laid at 270 of them; the most parts of the edges at a stop were 453, at the tick
+  35,088 (3 hazards, 100 bodies). The 240 ticks about it were timed, tick by tick, 228 of them (12 were
+  read back from the canvas instead).
+- DRAW CALLS: the same before and after on every one of the 240 steps; the most a picture 69 and 69; at the
+  step of the most edges 50 and 50. The edges ride the batches that stand.
+- PARTS: the most the edges added to one picture 612 (tick 35,085: 1,833 before, 2,445 after, a third
+  more); an edge was laid on 56 of the 240 steps; on those, 394 parts more a picture in the mean.
+- THOUSANDTHS OF A SECOND, a picture drawn and put on the canvas, ON A SOFTWARE RENDERER (SwiftShader: this
+  machine has no card; a card's times are UNKNOWN): median 612.373 before, 614.718 after; 95th 786.469
+  and 812.050; worst 864.928 and 858.384. On the 53 timed steps with an edge: median 664.354 before,
+  679.777 after; after less before, step by step: mean 14.391, median 8.944. On the 175 timed steps with NO
+  edge the same difference is mean 5.876, median 5.998: so some 6 of those thousandths are the measure's own
+  and not the edges' (the two pictures are one there). What is left is some 3 to 9 thousandths on a picture
+  of some 660, between one half and one and a half hundredths of it.
+- THE TWO STATES DIFFER: of the 12 steps read back, 3 had an edge and each of those differed (7,158, 6,160
+  and 3,854 pixels); the 9 with no edge differed in none. The script fails where no step read differs.
+- WHAT I TOLD THE LEAD AT 1:15 AM AND WAS WRONG: "no part is painted twice". The contract's word
+  (src/contracts/world.ts, WorldItem.edges) is that the mark is listed WHOLE first, its two lines with it,
+  under the weapons, and its two lines ONCE MORE over them. So the lines are laid twice, and the parts above
+  are the second laying.
+
+MY OWN LIST OF FAULTS of the edges as built:
+1. The two lines are laid twice, under the weapons and over them. Where a line is not opaque it reads denser
+   than before, with no weapon near. UNKNOWN how much: no still of mine; the after sheet is the effects'
+   painter's.
+2. The edges lie over every body but the knight and the mark's maker: the dark outer line now crosses a
+   third body that stands on the mark, as the pale line already did (R123).
+3. The knight and the maker are left out by a BOX about their laid pictures, not by their outline: the lines
+   stop at the box's side, a little short of the body.
+4. A third more parts in the heaviest picture read. No draw call more; the time on a card is UNKNOWN.
+5. The edges lie under the sparks, traces and bursts of a hit, the gold cues, the keg in the air and the
+   numbers (the ruling of Dec 6, 10:03 PM MT names the first three; the rest is a PICK of model.ts).
+
+### (8) MEASURED on c97c7aa1's own tree
+
+- QUICK LIST (tests/scenes tests/no-clock.test.ts tests/world/marks tests/world/effects tests/sim/contract
+  tests/app; `nice -n 15 npx vitest run <the list>`), one run after the other, nothing else of mine running
+  but light work (this report drafted in /tmp; model.ts read for one line to the mapper at 2:07 AM):
+  - at the data's view (field_zoom_start 0.75), 1:40:22 to 1:54:11 AM MT: 510 files passed, 0 failed; 6,455
+    tests passed, 0 failed, 5 expected fail, 3 skipped, 1 todo.
+  - at a view of 1.00 (the one line laid over src/data/settings.json, committed nowhere, put back), 1:54:11
+    to 2:06:59 AM MT: 510 files passed, 0 failed; 6,454 passed, 0 failed, 5 expected fail, 3 skipped, 1 todo.
+- `npx tsc --noEmit -p .`: clean (no line), after the last commit.
+- `nice -n 15 npm run build`, 2:07:32 to 2:07:53 AM MT: exit 0; "dist/ holds 987 files, 151858638 bytes".
+- `node src/scenes/level/dev/mark-edges-cost.mjs --steps 240`: exit 0; its figures are section (7).
+- PICKS: `node tools/picks.mjs` (2,907 picks in 626 files), `rg -c` of the lines of src/scenes/level and
+  tests/scenes/level: 249 (247 on 681ea624); work/PICKS.md put back by `git checkout`, in no commit of mine.
+- THE TRAILER CHECK over main 82bb6099: 75 commits, no line with an empty middle field.
+- NOT RUN: the whole `npm test` (the standing order); no ride of the bots; no stored ride recorded.
+- Free disk at the hand-in: 2,721 MB (`df -m /`). Under 3 GB, said once already; no new clone or tree made.
+- THROWN AWAY, with their times: the quick lists of 12:49 AM (killed at 3.5 minutes for the merge of main),
+  of 12:54 AM to 1:07:54 AM (RED at the data's view: the marks' painter's five files, 44 tests; cured by his
+  MARKS 103), and of 1:17:55 to 1:25:57 AM (killed with no red read, to lay the cost's script first).
+
+### (9) PICKS, NOT DONE, QUESTIONS
+
+PICKS of this sha (each in its comment, with the plan's file and line):
+- patch-fades.ts: a patch the rules take off before its endAt gets no fade (game-plan/ENEMIES-elites.md
+  l.143 and ENEMIES-behaviours.md l.543 name the fade at the end of the live time alone).
+- kinds.ts, deathBurstTicks: the record of a death names no element, so every death's burst lives the Steel
+  row's figure (game-plan/ENEMIES-behaviours.md l.59, l.63 to l.68).
+- model.ts: the edges lie right after the last weapon's shape, under the cues, the keg and the numbers (as
+  on 3b36797c; not new).
+- THE TELL'S LAYER and FORMS_OF_KIND stay working picks, as ruled; no test of mine pins the tell's layer.
+
+NOT DONE:
+- The caller of setMarkPalette and setHighlightAttacks: the app's (the screens' app builder's).
+- The fade's three keys of a Briar Snag: the marks' painter's (O1883); he is told the word `keptUntil`.
+- The effects' painter's cure of his own tests and dev page over this sha (the Steel spray).
+- The one line of src/contracts/world.ts that says `keptUntil` of a warning: asked, not edited by me.
+- A time on a real card for the edges: UNKNOWN; this machine draws by software.
+- No still and no sheet in this sha: the after sheet of O1895 is the effects' painter's, the edges' sheet the
+  marks' painter's (he films on this sha once the lead has it).
+- Later rows, untouched: the reader of riderHit `pos` (O1881), BossFight.grounds (O1835), the Giant Boar's
+  white, no reader turned before the boss builder's Quake.
+
+QUESTIONS, each with my pick, built on it:
+1. Addendum 029 rule 6, "no line above the bodies until its maker can be named": every hurting mark names
+   its maker now where makerOf reads one. MY PICK: `isLined` and the hidden mark's `entry.maker` stay as
+   they are in this sha; turned only on the lead's word.
+2. `keptUntil` on a warning in src/contracts/world.ts. MY PICK: the same word as a kept shape's.
+3. THE FLIP rides with O1898 and the Steel spray in this ONE sha (they were built over it before the order
+   of 1:23 AM said "the round after"). MY PICK: one sha, since each is green on it and each has its own
+   switch (MARK_EDGES_LISTED, PATCH_FADE_LISTED) or its one function (deathBurstTicks) to undo.
+
 ## THE SECOND SHA FOR THE ROUND AFTER T55: the stand-ins' pulse of a hit reads HitFlash_rgb (addendum 047); ring-spot's one part; the sector's step; O1886; the data builder's 65f097d5 and the SECOND T55 head merged under (Dec 7, 2026, 12:18 AM MT by my clock)
 
 **681ea6245998f446024fe062bb63151c8a52a740**, agent/scene-t55, over 3b36797ca87432893972ee45016e8c13ff7aab20 (taken by the lead at 11:22 PM MT).
