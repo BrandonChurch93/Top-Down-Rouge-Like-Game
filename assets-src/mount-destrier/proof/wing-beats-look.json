@@ -1,0 +1,195 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/wing-beats-look.py. A LOOK laid by a script, not the game: a wing that truly beats at Holy stage 3. Nothing is cut and nothing is wired. `pictures`: each picture of the near wing as small as the pack would hold it (`memoryBytes`: its own box, four bytes a pixel; no packer was run). `changesPx`: how many pixels of the cell differ from the rig without wings on the same floor; `leastApartPx`: the fewest pixels by which two cells of a row differ.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "packPxPerL": 131.312,
+ "spreadReachL": 0.8701,
+ "pictures": {
+  "middle": {
+   "px": [
+    116,
+    68
+   ],
+   "paintPx": 4003,
+   "memoryBytes": 31552,
+   "takePxPerL": 760.0,
+   "reachL": 0.8701,
+   "take": "original/t1_wing.png"
+  },
+  "top": {
+   "px": [
+    119,
+    125
+   ],
+   "paintPx": 7245,
+   "memoryBytes": 59500,
+   "takePxPerL": 644.68,
+   "reachL": 0.8701,
+   "take": "original/t4_wing.png"
+  },
+  "bottom": {
+   "px": [
+    120,
+    72
+   ],
+   "paintPx": 4435,
+   "memoryBytes": 34560,
+   "takePxPerL": 853.86,
+   "reachL": 0.8701,
+   "take": "original/t4_wing.png"
+  }
+ },
+ "wouldAdd": {
+  "pictures": 2,
+  "memoryBytes": 94060
+ },
+ "cells": [
+  "AS BUILT, at rest: the spread piece (the MIDDLE of the beat by pictures)",
+  "AS BUILT, the beat whole: the same picture moved and turned by the rig",
+  "BY PICTURES, the TOP of the beat: the wing lifted",
+  "BY PICTURES, the BOTTOM of the beat: the wing struck down"
+ ],
+ "windows": {
+  "phoneUpright": {
+   "name": "upright phone",
+   "pxPerL": 128.58777552565698,
+   "drawnOfThePack": 0.979,
+   "floors": [
+    "wear a",
+    "grass 1"
+   ],
+   "turnedDeg": {
+    "top": {
+     "gallop-1": -20,
+     "halt-1": -45
+    },
+    "bottom": {
+     "gallop-1": -30.0,
+     "halt-1": -14.0
+    }
+   },
+   "rows": [
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "changesPx": [
+      7065,
+      7323,
+      9161,
+      7755
+     ],
+     "leastApartPx": 4718
+    },
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "changesPx": [
+      5331,
+      5202,
+      8409,
+      5527
+     ],
+     "leastApartPx": 3701
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "changesPx": [
+      7024,
+      7268,
+      9121,
+      7693
+     ],
+     "leastApartPx": 4692
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "changesPx": [
+      5312,
+      5188,
+      8399,
+      5509
+     ],
+     "leastApartPx": 3672
+    }
+   ]
+  },
+  "wide": {
+   "name": "wide screen",
+   "pxPerL": 106.56397613266097,
+   "drawnOfThePack": 0.812,
+   "floors": [
+    "wear a",
+    "grass 1"
+   ],
+   "turnedDeg": {
+    "top": {
+     "gallop-1": -20,
+     "halt-1": -45
+    },
+    "bottom": {
+     "gallop-1": -30.0,
+     "halt-1": -14.0
+    }
+   },
+   "rows": [
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "changesPx": [
+      4809,
+      4990,
+      6255,
+      5293
+     ],
+     "leastApartPx": 3242
+    },
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "changesPx": [
+      3689,
+      3617,
+      5791,
+      3826
+     ],
+     "leastApartPx": 2533
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "changesPx": [
+      4789,
+      4958,
+      6228,
+      5261
+     ],
+     "leastApartPx": 3226
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "changesPx": [
+      3677,
+      3593,
+      5783,
+      3810
+     ],
+     "leastApartPx": 2516
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "proof/Dusk Knight - A wing that truly beats at Holy stage 3, a LOOK laid by a script, upright phone - 2606x2460.jpg",
+   "bytes": 2070257,
+   "quality": 92
+  },
+  {
+   "file": "proof/Dusk Knight - A wing that truly beats at Holy stage 3, a LOOK laid by a script, wide screen - 2174x2304.jpg",
+   "bytes": 1725196,
+   "quality": 92
+  }
+ ]
+}

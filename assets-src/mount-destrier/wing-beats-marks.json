@@ -1,0 +1,58 @@
+{
+ "note": "THE PICKS OF assets-src/mount-destrier/wing-beats-look.py: a LOOK at a wing that truly beats at Holy stage 3 (the lead, Dec 7, 2026, 9:17 AM MT: `THE LOOK at a wing that truly beats at stage 3: YES, words pushed before any take, nothing cut`). Nothing is cut, nothing is wired. Every figure below is MY PICK for the look and no number of the game.",
+ "take": "original/t4_wing.png",
+ "pieces": [
+  "top",
+  "bottom"
+ ],
+ "root": {
+  "top": [
+   133,
+   391
+  ],
+  "bottom": [
+   919,
+   430
+  ]
+ },
+ "rootSaid": "the middle of the small rounded joint at the left end of each figure, as the root of the spread piece is told in wing-cut-marks.json",
+ "piecePadPx": 22,
+ "asLongAs": "spread",
+ "asLongAsSaid": "each end is drawn as long, from its root to its furthest painted point, as the spread piece the game raises: the script measures both and types no size",
+ "turnDeg": {
+  "top": {
+   "gallop": -20,
+   "halt": -45
+  },
+  "bottom": "asBuilt"
+ },
+ "turnSaid": "what the rig would add to the rest's turn while it shows that end, in degrees, clockwise (the wing rises). The top: MY PICK a gait, set by eye on the grid so that the lifted wing is not drawn over the rider. The bottom: `asBuilt`, what the built beat adds to the one picture on that key (rig.json `wing.raised.sweep`), so that the cell beside it differs by the picture alone",
+ "farWhole": {
+  "top": 0,
+  "bottom": 1
+ },
+ "farSaid": "how far the far wing and the near wing's place stand in the beat AS BUILT while that end is shown: at the top as at rest, at the bottom as where the beat is whole",
+ "windows": [
+  "phoneUpright",
+  "wide"
+ ],
+ "boxL": [
+  -1.35,
+  -1.6,
+  1.1,
+  0.1
+ ],
+ "times": 2,
+ "leastPx": 12,
+ "order": "at rest the spread piece; as the sweep is told, the top for the ticks the built beat takes to become whole; the bottom for the ticks the built beat is whole; the spread piece again as it ends. No picture between: each change is a step, as the beat of stage 2 changes its pictures.",
+ "verdict": "THE TOP IS THE PICTURE THAT MAKES A BEAT; THE BOTTOM ADDS LITTLE. At true size on both windows the bottom's picture in the place of the turned spread piece is hard to tell from it: the same wing a little more bowed, its tips a little further apart; the feathers bent by the air are not read at this size. The top is told at once at both gaits: the wing gathers, taller and broader than at rest, before it strikes, and with it the beat is no longer one board turned. What it costs: the top is the largest of the three pictures and shows the most wing. At the gallop its upper part lies under the cape, so what is seen is a broad fan hung below the cape over the horse's flank and hind quarters, not a wing standing high. At the halt it stands behind the rider's back, its tips beside the plume, and its lower feathers come out from under the cape. Each change is a step with no picture between: how the step from the top to the bottom reads in motion is UNKNOWN, a still cannot show it. MY PICK, if a beat by pictures is wanted: ONE picture more, the top, and the bottom left to the rig's turn as built; and before any cut a film of the steps drawn by the game's own page, because the fault a step makes is seen only in motion. The far wing is not touched by this look: it stays the one picture turned.",
+ "faults": [
+  "one thing reads as another: at the gallop the top's upper part is under the cape; the broad pale fan below the cape reads as a second, larger wing or a skirt of feathers, not as the same wing lifted.",
+  "one thing reads as another: at the halt the top's tips stand close behind the helm beside the red plume and read as a crest on the rider.",
+  "parts pass through each other: at the halt the top's lower feathers come out from under the cape over the horse's flank; at the gallop the top lies over the hind legs as the built beat does.",
+  "flicker or pop: UNKNOWN from stills and named so: the top is far larger than the spread piece and the change is one step; the wing may jump in size.",
+  "flat or plastic material: the top's long feathers are broad plain ivory blades at true size, with less inner line than the spread piece's; and no picture of the three casts a shade on the horse.",
+  "does not match the approved picture: nothing of stage 3 is approved by Brandon; the bottom beside the built beat is the same reading, so it would buy little for its memory.",
+  "empty or unfinished area: the far wing has no picture of a beat; beside a near wing that beats by pictures it would still be the one picture turned, a beat of one wing and a half."
+ ]
+}
