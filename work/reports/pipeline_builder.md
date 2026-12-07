@@ -2,6 +2,31 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:48 PM MT: MEASURED: `HitFlash_rgb` is in the data (addendum 047's row, red first). Code ec0ffc103e1fd3aaee0095f05338f63a5a6aa6e1 (over merge c52355f77880912b275eff277491ca61d019363e of 8fb771138ae855a7863cf72ca9156dcb4b2b7378 under e8b2d59bb9230ae1a522a28ccded22860d09c0ff). THE DATA SET IS MOVED: d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889 (was a79c99d3).
+
+1. THE MERGE (c52355f7, 10:43 PM MT, automatic; the head the lead's mail of 10:42 PM names): three paths, kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md, kit/addenda/047-a-hits-pulse-is-warm-white.md and kit/addenda/README.md; no file of my piece. Under it stand the T55 trial head 9909ab68 (merge 6af18ca2) and my piece.
+
+2. THE TWO NEW FILES OF kit/addenda/ READ FOR A SETTING.
+- 046 (at a let-go he keeps the way he rode): "## The settings: None new"; it reads `rider_stop_s` (game-plan/BALANCE-feel.md l.262), which the data holds from the plan. NO ROW.
+- 047 (a hit's pulse is warm white): "## The setting", one list line at l.11, `HitFlash_rgb` = #FFF4DE. ONE ROW, below.
+
+3. THE ROW, RED FIRST. tests/data/hit-flash-colour.test.ts (2 tests; no name and no value typed in it: the name and the writing are the list line's, the kind is the one the data gives the plan's other names of that ending). RED at 10:43:18 PM MT, 2 failed ("the one row of pipeline/addenda.where.tsv that names addendum 047: expected [] to have a length of 1"). Then the row of `pipeline/addenda.where.tsv` (l.19: 047-a-hits-pulse-is-warm-white.md, `## The setting`, why) and `npm run data`: 1,357 settings read (1,356 before; 76 from the kit's addenda, 75 before), 0 settings differ from the plan plus the overrides, 0 differ between two places of the plan. GREEN at 10:44:26 PM MT, 2 passed.
+
+What the data holds now (ADDITIVE ONLY: the diff of src/data/settings.json is six lines added and none changed; src/data/settings.ts one name more in `SettingName`; no export renamed):
+- src/data/settings.json: `"HitFlash_rgb": { "kind": "colour", "parsed": true, "raw": "#FFF4DE", "value": "#FFF4DE" }`, the kind of the plan's 12 other colours (`edge_ivory_rgb`, `contact_shadow_rgb`, ...).
+- src/data/provenance/settings.json: file kit/addenda/047-a-hits-pulse-is-warm-white.md, line 11, heading `## The setting`, source addendum, where pipeline/addenda.where.tsv line 19.
+- HOW A PAINTER READS IT: `settingWord('HitFlash_rgb')` of src/data (the string "#FFF4DE"), as src/world/marks/facing.ts l.76 reads `contact_shadow_rgb` (`rgb(settingWord(...))`) and src/scenes/level/kinds.ts l.1357 reads it by its own pattern. The test asks that door too.
+
+4. THE LIST OF THE UNREAD SETTINGS: a row of the kind `unbuilt` for `HitFlash_rgb` in `pipeline/settings-unread.read.tsv` (MEASURED 10:45 PM MT: no file under src/ but the data's own names it; drawn today by typed values, src/world/bodies/plan.ts l.405 `const HIT_SHAPE_RGB = 0xffffff;` and src/world/bodies/regular.ts l.28 `const WHITE = 0xffffff;`). 139 of 139 rows stand; offers 24 of 24. The row goes when the painters' wiring is merged under my piece.
+
+5. MEASURED on ec0ffc103e1fd3aaee0095f05338f63a5a6aa6e1's own tree (staged whole, committed after with no change), alone, 10:45:33 to 10:47:00 PM MT: data:check 0 (data set d4e5fbe5...); plan-values 0; tsc 0; build 0; tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts: 93 files, 430 passed, 0 failed, 0 skipped (10:45:56 to 10:46:29 PM). `node --test pipeline/tests/`: 288 of 288 (10:47:15 to 10:48 PM, on the staged tree). `node src/app/doorways/touch-wordings.mjs --check`: current (text.json not changed). `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files (10:48 PM).
+
+A STORED RIDE: no file of src/sim, bots/, replays/ or judged/ is changed, and the rule is paint alone (the addendum's rule 6, STATED). But the data set's hash moves, and MEASURED at 10:48 PM MT by `git grep` over this head: all 16 stored rides (the files of replays/ and judged/ that hold a `dataHash`) name 0d23a57c, the trial head's; my head's is d4e5fbe5 (and was a79c99d3 since d4d6a887). So the line of the data set of tools/pre-push.mjs (l.246 to l.275: MOVED where a stored ride names another data set than the head's) reads MOVED for 16 of 16 on this head. Not run by me: that tool, and any replay. I made no ride anew (the lead's word: once, on his join of the movers).
+
+DISK: 3,730 MB free at the fetch of 8fb77113 (under 4 GB; said to the lead at 10:43 PM, after the fetch and not before it: my slip). No gc, no repack.
+
+NOT DONE: the whole `npm test` (the lead's rule); the painters' wiring and its test (theirs); the dead fuse's own value as a setting (the addendum's rule 5: a row of the open list); `weapon_mark_colour_rule`, `dreadlie-1`, addendum 022's row (ruled no).
+
 ## Dec 6, 2026, 10:41 PM MT: MEASURED: the five checks on trial/t55 9909ab68, that head merged under my piece, the swing's pace measured apart from the hand, LA1's gold read. Code a1624646a0943e730c64312634611a2a57aa06d6 (over merge 6af18ca2bd1b4d99e5c76f36ee6cd12a420d86e7 of 9909ab68e4cf39ee658bd6d89d853088275ffc59 under 66f75e69835177f84879895c30c46dc91a900906). The data set is not moved: a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722.
 
 1. THE FIVE CHECKS ON trial/t55 9909ab68e4cf39ee658bd6d89d853088275ffc59 (tree af3f8ad4ca556c909c8a5f8a1e9bdcb4c039b688, read back from my fetch by full sha at 10:32:04 PM MT; a detached checkout of a clean tree, nothing beside it on my machine, GIT_NO_LAZY_FETCH=1). MEASURED, 10:32:52 to 10:34:12 PM MT:
