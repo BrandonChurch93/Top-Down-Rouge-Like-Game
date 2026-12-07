@@ -4,6 +4,36 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE WELLS OVER MAIN (chest tile, ONE child over d76bc4f5), Dec 6, 2026, 5:14 PM MT (clock read)
+
+The lead's word of 5:11 PM MT: the Treasure summary's painted wells ride T54 as one child over main d76bc4f5.
+This head is `agent/screens-2-chest-tile` 09c3845c (code ed37c590, handed in as 15eb60d7) with main d76bc4f5
+merged in (cbae5103); the merge was clean, no file edited by hand.
+
+MEASURED on cbae5103 (the code is the same on this report's commit):
+- tests/ui/binders: 90 files, 733 passed, 0 failed, 2 skipped, 5 expected fail.
+- tests/tools/git-reads.test.ts: 39 passed, 0 failed.
+- tsc --noEmit 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+- one still looked at, the built page of this head, wide window, Text 100, the Treasure summary of a war chest
+  with the probe's five items: five wells painted, the Longbow laid on its side, the Greatsword and the two
+  relics standing (scratch, not committed).
+
+PATHS OVER MAIN (38): mine: src/ui/binders/chest.ts, hand-detail.ts, hand-parts.ts, src/ui/item-shapes.ts,
+tests/ui/binders/chest-tile, hand-detail, hand-flight, hand-parts, hand-words (.test.ts), this report.
+The data builder's c12baf57, carried: 17 paths of pipeline/, 4 of src/data (MANIFEST.json MOVES, by his
+sha alone; src/data is as c12baf57 lays it, measured by git diff), 6 of tests/data, his report.
+NOT MEASURED by me: tests/data and pipeline/tests (the data builder's).
+
+FAULTS THAT RIDE: the Longbow is a sliver on both phones until the aslant row is wired; two frames stand round
+the picture on the computer and the iPad; on the upright phone at Text 125 and 150 the faults of the lead's
+3:56 PM ruling (a later row of chest.ts). hand-detail.ts is called by no file of src on this head.
+
+A FAULT OF MY WORK, said plainly: at about 5:07 PM I ran `git grep` over three whole trees with no path in this
+partial clone; it began to fetch every blob. I killed it; about 400 MB of the disk went (10,337 to 9,937 MB
+free), no tmp_pack was left. THE LESSON: no grep of a whole tree in a partial clone; name the path.
+Also: the stamp "5:09 PM (clock read)" of my mail on the wells was reckoned, not read; the clock read 5:08 PM
+right after it.
+
 ## Revs (newest on top)
 
 ### G2 THE LONGBOW ASLANT, ONE SHEET, NOTHING WIRED; and the tile at Text 125 and 150 (Dec 6, 2026, 3:51 PM MT)
