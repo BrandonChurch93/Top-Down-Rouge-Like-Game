@@ -20,7 +20,8 @@
  * rests in the Charge's place, gives no ground, walks round the prop and charges when its lane is clear; the
  * first run of a Twin Charge the same; a second run so cut is cancelled with the skid (index.ts, secondRun,
  * as built for a second lane with no run); a lane of the front's length and more is told with its clipped
- * length, run, and ended on the prop in a Wall Stun (BALANCE-feel.md l.326), as before.
+ * length, run, and ended on the prop in a Wall Stun (BALANCE-feel.md l.326), as before; and a lane that the
+ * ring's wall alone cuts under the front is told as before (the PICK of runLane).
  *
  * Every number of the game is read by name. The shares of the front, the places in the ring and the widths
  * the lengths are held to are the test's own.
@@ -174,6 +175,34 @@ describe('the Breaker Charge (card B1): a lane a prop cuts shorter than the fron
     const from = { ...b.pos };
     until(f, () => own(f).phase !== 'tell' && own(f).phase !== 'strike', 'the end of the run');
     expect(away(b.pos, from)).toBeGreaterThanOrEqual(frontL(f) - NEAR);
+  });
+});
+
+describe('the Breaker Charge at the ring\'s wall: the stun the rider baits is his (ENEMIES-bosses.md l.253, l.263 "stand between the Ogre and the wall to bait the stun")', () => {
+  it('a lane that the ring wall alone cuts under the front is told as before and ends in the Wall Stun (the PICK of runLane: the ruling\'s line asks a solid)', () => {
+    const f = breaker(false);
+    const b = bossBody(f);
+    const ring = f.state.boss!.ring!;
+    const body = f.data.number('rider_body_radius_L');
+    const lane = (9 / 10) * frontL(f);
+    beforeFirst(f);
+    // The Ogre's front the lane's length from the wall, east; the knight against its body, between it and the wall, in the ring.
+    const ogre = { x: ring.x + ring.r - lane - b.hurtRadius, y: ring.y };
+    const knight = { x: ogre.x + b.radius + body, y: ring.y };
+    expect(away(knight, ring) + body).toBeLessThanOrEqual(ring.r);
+    b.pos = { ...ogre };
+    b.prev = { ...ogre };
+    f.state.field.solids = [];
+    rideTo(f, knight);
+    rideTo(f, knight);
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('charge');
+    expect(own(f).toWall).toBe(true);
+    expect(Math.abs(own(f).lane - lane), `the lane told is ${own(f).lane} L`).toBeLessThanOrEqual(NEAR);
+    expect(own(f).lane).toBeLessThan(frontL(f));
+    until(f, () => own(f).phase !== 'tell' && own(f).phase !== 'strike', 'the end of the run');
+    expect(own(f).phase).toBe('wallStun');
   });
 });
 

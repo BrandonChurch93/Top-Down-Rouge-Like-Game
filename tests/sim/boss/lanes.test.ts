@@ -152,11 +152,15 @@ describe('the Charge is told by its card\'s rectangle (ENEMIES-bosses.md l.153, 
     const pillarR = bossBody(f).hurtRadius;
     let short = 0;
     for (let i = 0; i < RIDE_S * f.data.stepHz && short === 0; i++) {
-      // The rider keeps a place; a pillar stands in the Ogre's way to him, less than the lane's width from its body.
+      // The rider keeps a place; a pillar stands in the Ogre's way to him, less than the lane's width from its body
+      // and no less than the front that hurts: a lane under that front is no run and is not told (the lead's
+      // ruling of Dec 6, 2026, 9:35 PM MT; charge-short-lane.test.ts). The gap: midway between the two lengths.
       const b = bossBody(f);
       rideTo(f, { x: ring.x + ring.r / 2, y: ring.y });
       const aim = Math.atan2(f.state.rider.pos.y - b.pos.y, f.state.rider.pos.x - b.pos.x);
-      const gap = b.hurtRadius;
+      const front = f.data.number('boss_leading_edge_L');
+      expect(front).toBeLessThan(b.hurtRadius * 2);
+      const gap = (front + b.hurtRadius * 2) / 2;
       const p = at(b.pos, aim, b.radius + gap + pillarR);
       f.state.field.solids = own(f).phase === 'tell' || own(f).phase === 'strike' ? f.state.field.solids : [{ id: 1, class: 'pillar', shape: { kind: 'circle', x: p.x, y: p.y, r: pillarR } }];
       const was = own(f).phase;

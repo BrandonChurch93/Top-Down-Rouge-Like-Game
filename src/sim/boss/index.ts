@@ -2470,15 +2470,25 @@ function runLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): Lane | 
   const soft = met !== null && met.solid.class === 'barrier' && met.t * c.lengthL < wall && (signOf(state)?.seams.soft?.(fight) ?? []).includes(met.solid.id);
   own.toWall = end <= c.lengthL && !soft;
   own.lane = Math.min(c.lengthL, end);
-  // PICK (ENEMIES-behaviours.md l.25 "A Breaker whose charge meets a pillar is stunned as on a wall" names
-  // a charge that runs into a pillar, and no line names an Ogre that already leans on one; the lead's order
-  // of Dec 3, 2026, 1:15 AM MT): a solid that leaves the lane shorter than one tick of the run at the
-  // Charge's pace leaves no run to tell. The Ogre takes its rest in the Charge's place, as where the plain
-  // attack fails its check (l.145; restInstead), and walks round the solid in it. Told all the same, the
-  // Charge ended at once in a Wall Stun that takes the next rest's place, so an Ogre leaning on a solid
-  // with the knight behind it never walked again: MEASURED on the bed, 24,104 ticks against one solid.
-  // To undo: drop the line.
-  if (met !== null && own.lane < c.paceLs / ctx.data.stepHz) return null;
+  // A LANE SHORTER THAN THE FRONT THAT HURTS IS NO RUN (the lead's ruling of Dec 6, 2026, 9:35 PM MT, on the
+  // capture builder's finding: the judged wide ride of LA1.1, the Ogre's second Charge told with a lane
+  // 0.35 L long and 1.6 L wide, a bar lying across the aim that reads as a lane running the other way).
+  // ENEMIES-bosses.md l.262 "Only its leading edge hurts (the front 1 L of the lane at that moment)"; l.155
+  // the same band, `boss_leading_edge_L`, the kit's number read here: a solid that leaves the lane shorter
+  // than that front leaves no run to tell. The Ogre takes its rest in the Charge's place, as where the plain
+  // attack fails its check (l.145; restInstead), and walks round the solid in it; a second run of a Twin
+  // Charge so cut is cancelled with the skid (secondRun). A lane of the front's length or more is told and
+  // run as before.
+  // Before the ruling the line asked one tick of the run at the Charge's pace (the lead's order of Dec 3,
+  // 2026, 1:15 AM MT; ENEMIES-behaviours.md l.25 names a charge that runs into a pillar and no Ogre that
+  // already leans on one): told all the same, the Charge ended at once in a Wall Stun that takes the next
+  // rest's place, so an Ogre leaning on a solid with the knight behind it never walked again: MEASURED on
+  // the bed, 24,104 ticks against one solid. The front is longer than that step, so that stall stays mended.
+  // PICK (the ruling names "the line that today returns null": that line asks a solid; ENEMIES-bosses.md
+  // l.253 and l.263, "stand between the Ogre and the wall to bait the stun"): a lane that the RING WALL
+  // alone cuts under the front is told as before, and ends in the Wall Stun the rider baited. To undo: drop
+  // `met !== null`.
+  if (met !== null && own.lane < kitFor(state, ctx).leadingEdgeL) return null;
   // The card's rectangle: from the body's front (l.153), the lane's length long, as wide as the body (l.260).
   return { x0: f.x, y0: f.y, x1: f.x + cos(own.aim) * own.lane, y1: f.y + sin(own.aim) * own.lane, r: boss.hurtRadius };
 }
