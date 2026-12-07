@@ -311,6 +311,8 @@ export function tallPlates<F extends { elements: LayoutElement[] }>(file: F, tim
 
 /** THE PLATES DRAWN AS THEIR TALL KIND (src/ui/tail-plates.json `tall`): by screen, then the kept part and its state, the tall part. */
 const TALL_KINDS = (tailPlates as unknown as { tall: Record<string, Record<string, string>> }).tall;
+/** The tall parts so drawn, of every screen. */
+const TALL_PARTS = new Set(Object.values(TALL_KINDS).flatMap((kinds) => Object.values(kinds)));
 
 /**
  * A PLATE DRAWN AS ITS TALL KIND (the lead's order of Dec 6, 2026, 12:03 PM MT on the chest's ribbon: "section.strip.iron.tall
@@ -1365,11 +1367,32 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     }
     return first;
   };
-  if (!items.some((item) => item.kind === 'text' && item.caps === true)) return;
+  if (!items.some((item) => item.kind === 'text' && (item.caps === true || (item.told?.length ?? 0) > 1))) return;
   type Text = Item & { kind: 'text' };
   const stands = items.map((item, n) => (item.kind === 'text' && item.alpha > 0 ? under(n) : -1));
   const count = new Map<number, number>();
   for (const on of stands) if (on >= 0) count.set(on, (count.get(on) ?? 0) + 1);
+  // A NAME ON MORE LINES THAN ONE WHOSE LAST LINE HOLDS NO TAIL STANDS BY ITS MIDDLE on a plate drawn as its tall kind (`TALL_PARTS`: the chest's ribbon; the lead's word of
+  // Dec 6, 2026, 6:44 PM MT on the kit builder's pick, told by him at 8:24 PM MT: "a name of two lines whose last line has no tail, by its middle"; the first line's tail
+  // hangs into the gap of the lines). The painter sets the lines' block in the middle of the word's box, so the ink (the first line's capitals' top to the last line's
+  // baseline) stood over the middle by half the leading and what the face keeps under its baseline: 7 to 7.5 px on the phones. The box is moved so that the middle of that
+  // ink stands on the middle of the lit flat face; the painter then puts the first baseline on a whole point. A name whose last line holds a tail is left as laid: so
+  // lowered its tail would leave the face (a plate too low for two lines with a tail is a row of the kit's). A block the painter draws smaller than its size is left too.
+  items.forEach((item, n) => {
+    if (item.kind !== 'text' || item.alpha <= 0 || item.told === undefined || item.told.length < HALF || item.valign !== 'middle') return;
+    const plate = stands[n]! >= 0 ? items[stands[n]!]! : null;
+    if (plate === null || plate.kind === 'text' || plate.piece === undefined || !TALL_PARTS.has(plate.piece.part) || count.get(stands[n]!) !== 1) return;
+    const face = kit.face(plate);
+    const caps = capsOf(item.sizePx, item.weight);
+    const line = item.sizePx * Math.max(item.lineHeight, 1);
+    const high = line * item.told.length;
+    if (face === null || caps === null || high > Math.max(item.rect.height, item.sizePx * item.lines) + FILL_HAIR_PX || tailOf(item.told[item.told.length - 1]!, item.sizePx, item.weight) !== null) return;
+    const unit = item.unit ?? 1;
+    const under = baseUnder(line, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit });
+    // The ink's middle as the painter would lay it: the block's top, down to the first baseline, half the capitals up and half the lines after the first down.
+    const ink = item.rect.y + (item.rect.height - high) / HALF + under - caps / HALF + (high - line) / HALF;
+    item.rect = { ...item.rect, y: item.rect.y + (face.top + face.foot) / HALF - ink };
+  });
   // A WORD AND THE FIGURE AFTER IT ARE ONE GROUP ON THEIR PLATE (the buy button: its word, the coins, the price; `pairWords`): the two stand as a word alone does.
   const grouped = new Set<number>();
   for (const [on, n] of count) {
