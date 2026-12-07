@@ -381,6 +381,8 @@ describe('a shot a signature\'s ground sends along a lane says its mouth and how
         // A tell of no length is none only after the first loop (role.ts, tellSeconds: the first loop's is longer).
         }, undefined, (fx) => loopOf(fx).loop >= 1, (fx) => {
           const h = fx.state.hazards.find((x) => x.attack === NAME);
+          // What the shape is, piece by piece of its lane: read WHOLE, by name (the contract's 3C, wholeOf;
+          // row O1849). A ground's lane has no hole; were one laid, the pieces' own asserts below would not hold it.
           if (h) seen.push({ tick: fx.state.clock.tick, phase: h.phase, shape: { ...wholeOf(h.shape) } });
         });
         const label = `${how}, as a ${as}`;

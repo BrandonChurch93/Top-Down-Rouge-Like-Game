@@ -20,7 +20,7 @@ import { BUILD_FILE, MODEL_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readR
 import type { RiderName } from './plan';
 import { playRun } from './play';
 import type { SimLike } from './play';
-import { makeMind } from './policy';
+import { RIDES_WITH, makeMind } from './policy';
 import { riderStart } from './riders';
 
 /** One line of the README: a committed replay, what run it is and what it is kept for. */
@@ -200,7 +200,7 @@ export function recordCommand(folder: string, sim: SimApi, io: CommandIo, buildC
       const promptCalls = (want.promptS ?? 0) * data.stepHz;
       if (!Number.isInteger(promptCalls)) throw new Error(`"${PROMPT_WORDS} ${want.promptS} s" is no whole count of calls at ${data.stepHz} a second`);
       const run = scriptedSim(sim.createSim!(structuredClone(start), want.seed, capRow, sim.buildModules(), { data, buildCommit }), { pauses: pauseTicks(want.pauses, data.stepHz), letGo: want.letGo, promptCalls });
-      const mind = makeMind({ data, seed: want.seed, score, recipes, modelWay: false, lord: levelFactsOf(want.level, data).lord });
+      const mind = makeMind({ ...RIDES_WITH, data, seed: want.seed, score, recipes, modelWay: false, lord: levelFactsOf(want.level, data).lord });
       const replay = playRun(run, mind, { data, aliveAtS: [], tell }).replay;
       const text = `${JSON.stringify(replay)}\n`;
       const end = replay.end;

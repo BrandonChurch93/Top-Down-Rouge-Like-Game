@@ -72,7 +72,8 @@ function holdsMark(list: readonly DrawItem[]): boolean {
 }
 
 function isGroundLook(it: DrawItem): boolean {
-  return it.kind === 'shape' && isGroundShape(it.look);
+  // But the light of the wing sweep, which is listed outside the cap (kinds.ts, DrawItem.noCap).
+  return it.kind === 'shape' && isGroundShape(it.look) && it.noCap !== true;
 }
 
 /**

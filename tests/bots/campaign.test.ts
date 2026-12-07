@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import { levelId } from '../../src/sim/contract/index';
 import type { LevelId } from '../../src/sim/contract/index';
-import { CAMPAIGN_USAGE, attemptSeeds, attemptStart, campaignSetup, campaignText, clearRowOf, ofLandMean, parseCampaignArgs, playAttempt, rideCampaign, shareWords } from '../../bots/campaign-ride';
+import { CAMPAIGN_USAGE, KEPT_FOLDER, attemptSeeds, attemptStart, campaignSetup, campaignText, clearRowOf, keptRecordOf, ofLandMean, parseCampaignArgs, playAttempt, rideCampaign, shareWords } from '../../bots/campaign-ride';
 import type { AttemptAsk, AttemptRide, CampaignArgs } from '../../bots/campaign-ride';
 import { sightFights } from '../../bots/campaign-ride';
 import type { FightSight } from '../../bots/campaign-ride';
@@ -48,7 +48,20 @@ const rowOf = (text: string, level: LevelId): string => text.split('\n').find((l
 
 describe('the words of the campaign command', () => {
   it('rides the first land with the gate\'s count of seeds when no word is given', () => {
-    expect(parseCampaignArgs([])).toMatchObject({ land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, play: null, part: null });
+    expect(parseCampaignArgs([])).toMatchObject({ land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, keep: null, play: null, part: null });
+  }, PACK_MS);
+
+  it('keeps the record under bots/records/ only when a day is named, by the land, the data set and that day', () => {
+    const day = '2026-12-07';
+    expect(parseCampaignArgs(['--keep', day]).keep).toBe(day);
+    expect(() => parseCampaignArgs(['--keep', 'today'])).toThrow(/--keep takes a day/);
+    const name = keptRecordOf(setupOf().land, data.hash, day);
+    expect(name.startsWith(`${KEPT_FOLDER}/campaign-la${setupOf().land}-`)).toBe(true);
+    expect(name.endsWith(`-${day}.json`)).toBe(true);
+    const dataWord = name.slice(`${KEPT_FOLDER}/campaign-la${setupOf().land}-`.length, -`-${day}.json`.length);
+    expect(dataWord.length).toBeGreaterThan(0);
+    expect(data.hash.startsWith(dataWord)).toBe(true);
+    expect(name).toBe(name.toLowerCase());
   }, PACK_MS);
 
   it('refuses a word it does not know, and a share of an attempt named by halves', () => {

@@ -52,7 +52,7 @@ import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { entriesOf, gitReadList, holdBlobs, holdShas, layBlobs, namedNotWritten, offTheList, redsOfTheClone, tracedReads } from './lib/git-hold.mjs';
-import { boundOf, endWords, freeMbOf, hostOf, hostWords, NOT_MEASURED, printCounts, redWords, tailOf } from './lib/gate-host.mjs';
+import { boundOf, endWords, freeMbOf, hostOf, hostWords, NOT_MEASURED, printCounts, printWords, redWords, tailOf } from './lib/gate-host.mjs';
 import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
@@ -1348,8 +1348,6 @@ let freshNote = '';
       if (words) { console.log(`gate: (M1, ${mt()}) ${words}`); log.push(`===== M1, of the clone, ${mt()}: ${words}`); }
     }
   }
-  const count = test.out.match(/Tests\s+(\d+) passed(?:.*?\((\d+)\))?/);
-  const failedTests = test.out.match(/Tests\s+.*?(\d+) failed/);
   // The approved pictures against their manifest: a clone that could not check them is not green.
   let configFault = null;
   let notChecked = null;
@@ -1368,8 +1366,8 @@ let freshNote = '';
   // Where no report by name was read (phases 0 and 1 write none), the count of the run's own print.
   const counted = two && testReport && !testReport.fault ? null : printCounts(test.out);
   say('M1', bound.state,
-    `npm run build exit code ${build.code} (${build.seconds.toFixed(1)} s); npm test exit code ${test.code} (${test.seconds.toFixed(1)} s` +
-    `${count ? `, ${count[1]} tests passed` : ''}${failedTests ? `, ${failedTests[1]} failed` : ''}); at commit ${head}` +
+    // The counts of the run's print, the failed as marked apart from the passed (tools/lib/gate-host.mjs, printWords).
+    `npm run build exit code ${build.code} (${build.seconds.toFixed(1)} s); npm test exit code ${test.code} (${test.seconds.toFixed(1)} s${printWords(test.out)}); at commit ${head}` +
     `${dirty ? `, with ${dirty} uncommitted paths in the working tree (not a clean clone)` : ', working tree clean'}; ` +
     `${configFault ? `the config is not valid: ${configFault}` : approvedNote}; ${bound.words}${counted ? `; the run's print counts ${counted.skipped} skipped and ${counted.todo} todo` : ''}; log out/work/gate/phase-${phase}.log`);
   // A red run of the tests, by the kind of its reds: a note under the line, which stands as it reads. A run

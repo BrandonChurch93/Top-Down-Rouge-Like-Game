@@ -1,13 +1,16 @@
 // The helpers of the boss's tests that ask a place of a hazard's shape answer a shape with a hole (the
 // contract's HazardShape; LA7-gloaming-glade.md l.53, the Standing Stone's strip in the Quake's band): a place
 // in the hole is not in the shape, and the ground of the shape by samples lays no place in the hole. The
-// helpers that judge "does this place hurt" test the hole; none fills it.
+// helpers that judge "does this place hurt" test the hole; none fills it. So does the count of the marks a
+// knight sees (marks-seen.ts, by marks-window.ts, bodyGap; row O1849): a strike does not reach a knight
+// who lies wholly inside its hole.
 //
 // No number of the game is typed here: the shapes are the test's own, in lengths of the test.
 import { describe, expect, it, vi } from 'vitest';
 import { shapeBox, wholeOf } from '../../../src/sim/contract/index';
 import type { AnyShape, HazardShape, HoledShape, Vec } from '../../../src/sim/contract/index';
 import { NEAR, groundOf, held, inside, untold } from './helpers';
+import { bodyGap, gapTo } from './marks-window';
 
 /**
  * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
@@ -69,5 +72,27 @@ describe('the helpers that ask a place of a hazard\'s shape answer a shape with 
     for (const p of late) expect(p.x >= 0 && Math.abs(p.y) <= HALF_STRIP).toBe(true);
     expect(untold(tell, holed, GRAIN)).toHaveLength(0);
     expect(untold([band], holed, GRAIN)).toHaveLength(0);
+  });
+
+  it('bodyGap (marks-seen.ts, "did the strike reach him"): a body wholly inside the strip is not reached, by its rim\'s way to the strip\'s edge; over the edge, beside the strip and with no hole it is the whole\'s gap', () => {
+    /** A body's radius of the test's own: narrower than the strip. */
+    const BODY = HALF_STRIP / 2;
+    // On the strip's middle line in the band: the whole band reaches him, the holed one does not.
+    expect(gapTo(band, middle, 0) - BODY).toBeLessThanOrEqual(0);
+    expect(bodyGap(band, middle, 0, BODY)).toBe(gapTo(band, middle, 0) - BODY);
+    expect(bodyGap(holed, middle, 0, BODY)).toBeCloseTo(HALF_STRIP - BODY, 9);
+    // Against the strip's edge, wholly inside: his rim a hair from it.
+    const against = bodyGap(holed, middle, HALF_STRIP - BODY - NEAR, BODY);
+    expect(against).toBeGreaterThan(0);
+    expect(against).toBeLessThan(NEAR * 2);
+    // A hair over the edge: reached, as by the whole band.
+    expect(bodyGap(holed, middle, HALF_STRIP - BODY + NEAR, BODY)).toBe(gapTo(band, middle, HALF_STRIP - BODY + NEAR) - BODY);
+    expect(bodyGap(holed, middle, HALF_STRIP - BODY + NEAR, BODY)).toBeLessThanOrEqual(0);
+    // Beside the strip and behind the middle: the whole's gap.
+    expect(bodyGap(holed, -middle, 0, BODY)).toBeLessThanOrEqual(0);
+    // In the strip but out of the band, farther from the band than from the strip's edge: the band's own gap.
+    const out = OUTER + HALF_STRIP * 2;
+    expect(bodyGap(holed, out, 0, BODY)).toBe(gapTo(band, out, 0) - BODY);
+    expect(bodyGap(holed, out, 0, BODY)).toBeGreaterThan(HALF_STRIP - BODY);
   });
 });

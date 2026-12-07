@@ -1,0 +1,431 @@
+{
+ "main": "82bb60995024b81c7349015be89c2c66b506280a",
+ "head": "978020eb4317a46b22994ed65b6d3404897f9f1c",
+ "floor": "the darkest floor of land 1",
+ "cut": {
+  "phoneSideways": [
+   796,
+   136,
+   1756,
+   1136
+  ],
+  "phoneUpright": [
+   108,
+   701,
+   1068,
+   1701
+  ]
+ },
+ "windows": {
+  "phoneSideways": {
+   "pictures": 100,
+   "ticks": [
+    937,
+    1016
+   ],
+   "px_per_L": 128.58892297204727,
+   "the_round_L": 3,
+   "the_round_across_px_by_the_page": 771.5,
+   "tell_ticks": [
+    961,
+    975
+   ],
+   "ring_ticks_by_the_rules": [
+    976,
+    1011
+   ],
+   "steps": [
+    937,
+    1036
+   ],
+   "the_rules_stand_at_tick_for_so_many_steps_a_hand_of_cards_open": {
+    "976": 20
+   },
+   "the_two_ways_differ_outside_the_tell_px": 0,
+   "the_two_ways_differ_in_the_tell": {
+    "ticks": 15,
+    "pixels_least": 406696,
+    "pixels_most": 410762,
+    "wide_px": [
+     771,
+     772
+    ],
+    "high_px": [
+     771,
+     772
+    ],
+    "middle_of_the_drawn_round_off_the_knights_point_of_that_picture_px_each_tick": [
+     [
+      0.2,
+      -0.2
+     ],
+     [
+      -0.3,
+      -0.1
+     ],
+     [
+      0.2,
+      -0.1
+     ],
+     [
+      0.0,
+      0.2
+     ],
+     [
+      0.2,
+      0.1
+     ],
+     [
+      -0.0,
+      0.2
+     ],
+     [
+      0.0,
+      0.2
+     ],
+     [
+      0.2,
+      0.1
+     ],
+     [
+      -0.2,
+      0.0
+     ],
+     [
+      -0.1,
+      -0.2
+     ],
+     [
+      0.2,
+      0.1
+     ],
+     [
+      0.2,
+      -0.1
+     ],
+     [
+      0.2,
+      0.0
+     ],
+     [
+      -0.2,
+      0.2
+     ],
+     [
+      -0.1,
+      -0.3
+     ]
+    ],
+    "the_listed_twin_off_the_knights_point_px_each_tick": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "bodies_in_the_round_as_the_ring_begins": 2,
+   "mark": {
+    "a_copy_of": [
+     {
+      "kind": "sector",
+      "seenAtTick": 11896,
+      "attack": "Heavy Cleave"
+     },
+     {
+      "kind": "capsule",
+      "seenAtTick": 15228,
+      "attack": "Fuse Roll"
+     },
+     {
+      "kind": "circle",
+      "seenAtTick": 15228,
+      "attack": "Fuse Roll"
+     }
+    ],
+    "attack": "Heavy Cleave",
+    "class": "Heavy",
+    "laid_at_tick": 958,
+    "tell_from": 958,
+    "live_from": 1015,
+    "end": 1025,
+    "pixels_that_lean_toward_rose_in_the_cut": {
+     "the tick before it is laid": 39130,
+     "the tick it is laid": 125184,
+     "the last tick before the round's tell": 128214,
+     "in the round's tell (the rim)": 175399,
+     "in the round's tell (the half)": 190826,
+     "live": 202502,
+     "gained by the last tick before the round's tell": 89084,
+     "the sector as the page says it laid it": 99202
+    }
+   },
+   "rideAs": "NOT a stored ride: the page's own rider on level 1.1, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun), the field's zoom at the start 0.75, begun with the weapon pyre_nova in the place of the first ride's starter, from tick 900 steered at the bodies nearest him (dev.ts, meet)",
+   "level": "1.1"
+  },
+  "phoneUpright": {
+   "pictures": 100,
+   "ticks": [
+    937,
+    1016
+   ],
+   "px_per_L": 128.5889229720473,
+   "the_round_L": 3,
+   "the_round_across_px_by_the_page": 771.5,
+   "tell_ticks": [
+    961,
+    975
+   ],
+   "ring_ticks_by_the_rules": [
+    976,
+    1011
+   ],
+   "steps": [
+    937,
+    1036
+   ],
+   "the_rules_stand_at_tick_for_so_many_steps_a_hand_of_cards_open": {
+    "976": 20
+   },
+   "the_two_ways_differ_outside_the_tell_px": 0,
+   "the_two_ways_differ_in_the_tell": {
+    "ticks": 15,
+    "pixels_least": 413300,
+    "pixels_most": 419024,
+    "wide_px": [
+     771,
+     772
+    ],
+    "high_px": [
+     771,
+     772
+    ],
+    "middle_of_the_drawn_round_off_the_knights_point_of_that_picture_px_each_tick": [
+     [
+      -0.2,
+      0.1
+     ],
+     [
+      -0.0,
+      0.1
+     ],
+     [
+      -0.1,
+      -0.0
+     ],
+     [
+      -0.2,
+      0.2
+     ],
+     [
+      -0.0,
+      -0.1
+     ],
+     [
+      0.2,
+      -0.1
+     ],
+     [
+      -0.1,
+      0.0
+     ],
+     [
+      0.2,
+      -0.1
+     ],
+     [
+      0.1,
+      -0.1
+     ],
+     [
+      -0.2,
+      -0.1
+     ],
+     [
+      0.1,
+      0.1
+     ],
+     [
+      0.2,
+      0.1
+     ],
+     [
+      -0.0,
+      -0.2
+     ],
+     [
+      0.2,
+      -0.2
+     ],
+     [
+      -0.2,
+      -0.2
+     ]
+    ],
+    "the_listed_twin_off_the_knights_point_px_each_tick": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "bodies_in_the_round_as_the_ring_begins": 4,
+   "mark": {
+    "a_copy_of": [
+     {
+      "kind": "sector",
+      "seenAtTick": 11769,
+      "attack": "Heavy Cleave"
+     },
+     {
+      "kind": "capsule",
+      "seenAtTick": 14942,
+      "attack": "Crow Sweep"
+     },
+     {
+      "kind": "circle",
+      "seenAtTick": 14748,
+      "attack": "Powder Ring"
+     }
+    ],
+    "attack": "Heavy Cleave",
+    "class": "Heavy",
+    "laid_at_tick": 958,
+    "tell_from": 958,
+    "live_from": 1015,
+    "end": 1025,
+    "pixels_that_lean_toward_rose_in_the_cut": {
+     "the tick before it is laid": 43293,
+     "the tick it is laid": 158455,
+     "the last tick before the round's tell": 146824,
+     "in the round's tell (the rim)": 208226,
+     "in the round's tell (the half)": 218483,
+     "live": 204523,
+     "gained by the last tick before the round's tell": 103531,
+     "the sector as the page says it laid it": 99202
+    }
+   },
+   "rideAs": "NOT a stored ride: the page's own rider on level 1.1, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun), the field's zoom at the start 0.75, begun with the weapon pyre_nova in the place of the first ride's starter, from tick 900 steered at the bodies nearest him (dev.ts, meet)",
+   "level": "1.1"
+  }
+ },
+ "film": {
+  "name": "Dusk Knight - The tell of a round about him then the strike in a crowd, RIM beside HALF, a foe's danger mark across it, true speed then a quarter, sideways and upright phone, the darkest floor, a stand-in - main 82bb6099 under 978020eb - 1920x1080.mp4",
+  "bytes": 2915236,
+  "seconds": 16.67,
+  "pictures_a_second": 60,
+  "kbit_a_second_asked": 1382,
+  "order": "each window at true speed, then at a quarter (each picture four times), in the order named"
+ }
+}

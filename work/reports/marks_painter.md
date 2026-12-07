@@ -4,6 +4,55 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 118: MARKS 115 WITH THE LANDED MAIN OF T57 MERGED UNDER IT, ONE SHA, MEASURED ANEW (Dec 7, 2026; written 3:01 PM MT, clock read)
+
+The lead's order of Dec 7, 2:55 PM MT: "MARKS 115 1db8eb28... is taken for the round of the tougher foes ...
+NEXT FOR YOU: ONE new sha, main d84a114ef638213131950148c2f37b699f84ab89 merged under 1db8eb28 (one merge, no
+rebase), your LIST, tsc and the build on it, each alone and niced; the mail names what moves against main
+(MANIFEST, stored rides, the judged stills by your reading)." His rulings of that mail, kept here: my four
+picks of MARKS 115 (NEAR_LAW a part in 32, OVER_SQUARE_MS 2, the test's own hairs, the film's ways) YES as
+working picks; Q1 LEAVE IT (no steady box is asked of the scene builder, no second law is built; it comes
+back only if a film of the game itself shows it to an eye); the faults named as the cure's own (the line dim
+beside a body, the flat dim patch of a join partly faded, the sliver laid twice on a tight bend) stay as
+they are; MARKS 116 stays dev alone on its branch and rides no round.
+
+WHAT THIS SHA IS. Branch `agent/world-marks-gap-law`: ONE merge commit, its parents 1db8eb28 (MARKS 115) and
+d84a114e (main, T57; fetched by its full sha, 13 GB free read before the fetch). The merge went with no
+conflict. It holds the merge and this section of the report, nothing else.
+- Main brought nothing into `src/world/marks/`, `tests/world/marks/`, `assets-src/marks/proof/` nor this
+  report (git diff of the merged tree against 1db8eb28 over those paths: no line). The lines lent to others
+  stand as main has them (tests/world/marks/rim.test.ts l.120, the scene builder's; I read it).
+- AGAINST MAIN d84a114e the merged tree moves 38 files (2,754 lines in, 414 out), every one in
+  `src/world/marks/`, `tests/world/marks/`, `assets-src/marks/proof/` or this report (git diff --name-only,
+  none outside): MARKS 114 and MARKS 115 together, as their sections below say (edge-ends.ts, edge-fade.ts,
+  numbers.ts, paint.ts, the dev tools, the tests, the proofs).
+
+MEASURED on the merged tree, each alone and niced, nothing beside on my machine:
+- MY LIST (the command in MARKS 115's section): 196 files, 3,394 passed / 0 failed / 0 skipped, 180 s.
+  (On 1db8eb28 it was 192 files, 3,376: main brought four files and 18 tests into tests/sim/contract.)
+- tsc --noEmit: exit 0, no line. npm run build: exit 0 (dist/ 996 files, 150.85 MiB).
+- NOT RUN: the whole npm test (the lead, 3:36 AM MT Dec 6); no ride; no still, no sheet, no film made on
+  this tree; no real GPU (UNKNOWN). Stored rides: NOT PLAYED.
+
+WHAT MOVES AGAINST MAIN.
+- src/data/MANIFEST.json: NOT MOVED (git diff of the merged tree against d84a114e and against 1db8eb28 over
+  that path: no line). package.json and the lock: not moved.
+- Stored rides: none moves (STATED: the files touched are painters, tests, dev tools, proofs alone; the paint
+  moves no step of the game). None played, none stored by me.
+- The judged stills, by my reading (STATED, no ride): as MARKS 115's section says under "THE JUDGED STILLS
+  THAT WOULD MOVE": five WOULD MOVE where a live danger mark's edge line lies under a weapon's look within
+  the fade's length of a box (sample still2, land-1 still2, land-1 still3, game still3, screens-run still1);
+  the crowd stills and the stills under a screen UNKNOWN until played; the menus and the views with no
+  second do not move. The judged rides main recorded anew in T57 are main's (13 files of judged/ and
+  config/showcase.json differ between 1db8eb28 and the merged tree, all by main); I read none of them.
+
+TAKES: 0 made, 0 kept. No picture made for this sha.
+
+MY NEXT ROW (named in the mail): MARKS 117, the single pixels along a cut side, on its own branch
+`agent/world-marks-slivers` over 1db8eb28 (four revs pushed, not handed in: a red, a first cure that the
+drawn check showed WRONG, a red again, a second cure). It rides nowhere without the lead's word.
+
+
 ## MARKS 115: THE POP CURED BY THE NEAREST-BOX LAW; THE LAYING'S TIME CURED; ONE FILM, AS BUILT BESIDE THE CURE (Dec 7, 2026; written 1:40 PM MT, clock read)
 
 The lead's order of Dec 7, 11:01 AM MT: "THE POP ... BUILD IT, YOUR PICK. The strength of a place by the nearest

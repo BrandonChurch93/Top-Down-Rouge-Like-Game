@@ -9,7 +9,7 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, directorWordsStray, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
+  EVENT_TYPES, MODULE_NAMES, NO_TICK, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, directorWordsStray, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
   figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
@@ -35,6 +35,12 @@ export const BED_SEEDS = [20261202, 20261203] as const;
 
 /** A second of ticks: a unit of time. */
 const SECOND = ticksOf(1);
+
+/** The word of a LiftRider who has not let go yet: the contract's word for no tick. */
+export const LIFT_NOT_YET = NO_TICK;
+
+/** The word of a PocketRider for no tick of his own: none to stand from (the scout), none met yet. The contract's word for no tick. */
+export const POCKET_NEVER = NO_TICK;
 
 /**
  * The stated cap of a run, in calls of step(): twice the level's length. A run that reaches it has not ended
@@ -236,6 +242,60 @@ const FAR_MARGIN = data.number('despawn_far_margin_L');
  */
 const FAR_TICKS = 2 * ticksOf(data.number('despawn_far_delay_s'));
 
+/** The plan's word of the role that runs with its loot (game-plan/ENEMIES-behaviours.md l.486). */
+const PLUNDERER = 'Plunderer';
+/** "One live Plunderer in a level at a time" (game-plan/ENEMIES-behaviours.md l.488): the plan's own count. */
+const ONE_RUNNER = 1;
+
+/**
+ * WHY A BODY AT NO HEALTH MAY STAND IN THE LIST, by the plan; null where it may not, and the bed calls it.
+ * Found Dec 7, 2026 on the fighter's rides of the levels after the fifth: the guard was written on the first
+ * level, which sends neither thing, and called both.
+ * - A boss's part (src/sim/boss/role.ts, PART_FORM; CONTRACT 3, B15; the Warchief's planted standard,
+ *   game-plan/boss-cards/LA1-borderland-keep.md l.148, l.149): "its bar is its hp over its maxHp ... the
+ *   frame's boss.damage lowers its health by the hit and never removes it". Toppled, the standard lies at
+ *   no health until it is raised "with a full bar".
+ * - A lord whose victory is locked (game-plan/ENEMIES-lords.md l.43: "On reaching zero in the final phase,
+ *   lock victory immediately, ... stop damage globally and play its six death keys ... in lord_death_s"):
+ *   the fight's own body, in a fight that has phases (BossFight.phases: "Absent ... a boss or a giant"),
+ *   and no target any more. A lord at no health who is still a target is called as before.
+ * Everything else at no health and not gone is called as before: a body of the waves, a helper, a boss or
+ * a giant. It reads the fight and the body alone, so that a test hands it both.
+ */
+export function zeroHealthLeave(
+  fight: Pick<NonNullable<State['boss']>, 'enemyId' | 'phases'> | null,
+  enemy: Pick<State['enemies'][number], 'id' | 'owner' | 'form' | 'targetable'>,
+): string | null {
+  if (enemy.owner !== 'boss') return null;
+  if (enemy.form === 'part') return 'a part of a boss: its bar is its health, and it is never removed for it';
+  if (fight !== null && fight.enemyId === enemy.id && fight.phases !== undefined && !enemy.targetable) return 'a lord whose victory is locked';
+  return null;
+}
+
+/**
+ * WHY A BODY OF THE WAVES MAY STAND FAR PAST THE SCREEN'S EDGE, by the plan; null where the far removal is
+ * its rule, and the bed calls a body left out longer than twice its delay. A Plunderer
+ * (game-plan/ENEMIES-behaviours.md l.488: "Do not escape before that clock expires ... When eligible, only
+ * crossing an authored gate on a walled field or reaching off-camera in Open Field finishes the escape ...
+ * no disappearance short of it"; game-plan/BALANCE.md l.197): on a walled field he runs from the rider past
+ * the screen's edge and stands off until his clock lets him go out by a gate, longer than the far
+ * removal's delay. Found Dec 7, 2026 on the fighter's rides of the levels after the fifth. NOT HELD by the
+ * bed in its place: that he goes at all; "One live Plunderer in a level at a time" is.
+ */
+export function farLeave(enemy: Pick<State['enemies'][number], 'role'>): string | null {
+  return enemy.role === PLUNDERER ? 'a Plunderer: he leaves by his own escape, never by the far removal' : null;
+}
+
+/**
+ * "One live Plunderer in a level at a time" (game-plan/ENEMIES-behaviours.md l.488): the fault where more
+ * than one body of the waves of that role stands not gone, else null. The guard the bed holds of a
+ * Plunderer in the place of the far removal's.
+ */
+export function runnersFault(enemies: readonly Pick<State['enemies'][number], 'id' | 'body' | 'owner' | 'role' | 'gone'>[]): string | null {
+  const runners = enemies.filter((e) => e.owner === 'enemies' && e.role === PLUNDERER && !e.gone);
+  return runners.length > ONE_RUNNER ? `${runners.length} Plunderers live at once: ${runners.map((e) => `enemy ${e.id} (${e.body})`).join(', ')}` : null;
+}
+
 /** The watch of one run: what it remembers from tick to tick. */
 interface Watch {
   far: Map<number, number>;
@@ -300,7 +360,7 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   for (const enemy of state.enemies) {
     if (!(enemy.maxHp > 0) || enemy.hp > enemy.maxHp) faults.push(`enemy ${enemy.id} (${enemy.body}) has ${enemy.hp} health of ${enemy.maxHp}`);
     if (live && worldTick && enemy.gone) faults.push(`enemy ${enemy.id} (${enemy.body}) is gone and still in the list after the clean-up`);
-    else if (live && worldTick && enemy.hp <= 0) faults.push(`enemy ${enemy.id} (${enemy.body}) is at ${enemy.hp} health, not gone, after the tick`);
+    else if (live && worldTick && enemy.hp <= 0 && zeroHealthLeave(state.boss, enemy) === null) faults.push(`enemy ${enemy.id} (${enemy.body}) is at ${enemy.hp} health, not gone, after the tick`);
     if (!(enemy.radius > 0) || !(enemy.hurtRadius > 0)) faults.push(`enemy ${enemy.id} (${enemy.body}) has the radius ${enemy.radius} and the hurt radius ${enemy.hurtRadius}`);
   }
   if (live && worldTick) for (const hazard of state.hazards) if (hazard.phase === 'spent') faults.push(`hazard ${hazard.id} (${hazard.attack}) is spent and still in the list after the clean-up`);
@@ -381,7 +441,7 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
     const halfH = state.view.h / 2 + FAR_MARGIN;
     const seen = new Set<number>();
     for (const enemy of state.enemies) {
-      if (enemy.owner !== 'enemies' || enemy.form !== 'regular') continue;
+      if (enemy.owner !== 'enemies' || enemy.form !== 'regular' || farLeave(enemy) !== null) continue;
       const out = Math.abs(enemy.pos.x - state.view.x) > halfW + enemy.radius || Math.abs(enemy.pos.y - state.view.y) > halfH + enemy.radius;
       if (!out) continue;
       seen.add(enemy.id);
@@ -392,6 +452,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
       }
     }
     for (const id of watch.far.keys()) if (!seen.has(id)) watch.far.delete(id);
+    const runners = runnersFault(state.enemies);
+    if (runners !== null) faults.push(runners);
   }
   return faults;
 }
@@ -452,6 +514,14 @@ export interface Facts {
   weapons: { hits: number; dealt: number; byWeapon: Record<string, number>; carried: string[]; relics: string[]; evolved: number; fused: number };
   boss: {
     warnings: number; fieldCleared: number; ringsLocked: number; openings: number; killed: number; startTicks: number[]; killTicks: number[];
+    /**
+     * The fights that ended with no kill (the event bossEscaped; CONTRACT 3, B5), in the order told: the
+     * fight's place in the level's row, its card, the world's tick as it stood after the step that told
+     * it, and the health of the fight's own body as the bed last saw it standing (`bodyLast`: after the
+     * step before, since the body is out of the list by the telling); null where the bed saw none.
+     */
+    escapes: { fight: number; card: string; tick: number; hp: number | null; maxHp: number | null }[];
+    bodyLast: { hp: number; maxHp: number } | null;
     /** The tick of each opening's start, and each tick on which helpers were called (a rally). */
     openTicks: number[]; rallyTicks: number[];
     /** In a fight: the most helpers standing at once, how many stood at each opening's start, and the rider's hits by attack and class. */
@@ -467,7 +537,11 @@ export interface Facts {
     lastHazard: number; standing: number[]; helpersLast: number;
   };
   cards: { xp: number; levels: number; runLevel: number; hands: number; picks: number; skips: number; tools: number };
-  chests: { dropped: number; opened: number; collected: number };
+  /**
+   * The chests of the ride by its events. `chosen`: the choices that named a recipe (the event
+   * chestChoice with a choice; exact-rules D3); `notNow`: those that named none.
+   */
+  chests: { dropped: number; opened: number; collected: number; chosen: number; notNow: number };
   field: { pickups: Record<string, number>; quarters: number; gold: number; banked: number; lines: Record<string, number>; gemsLeft: number; coinsLeft: number };
   events: Record<string, number>;
   nested: Record<string, number>;
@@ -493,9 +567,9 @@ function newFacts(): Facts {
     director: { spawned: {}, mostBodies: 0, elitesArrived: 0, events: 0 },
     enemies: { hazards: 0, killed: 0, helpersKilled: 0, removed: 0, kills: 0, leftAtEnd: 0 },
     weapons: { hits: 0, dealt: 0, byWeapon: {}, carried: [], relics: [], evolved: 0, fused: 0 },
-    boss: { warnings: 0, fieldCleared: 0, ringsLocked: 0, openings: 0, killed: 0, startTicks: [], killTicks: [], openTicks: [], rallyTicks: [], mostHelpers: 0, helpersAtOpen: [], hitsBy: {}, takenBy: {}, marks: [], lastHazard: -1, standing: [], helpersLast: 0 },
+    boss: { warnings: 0, fieldCleared: 0, ringsLocked: 0, openings: 0, killed: 0, startTicks: [], killTicks: [], escapes: [], bodyLast: null, openTicks: [], rallyTicks: [], mostHelpers: 0, helpersAtOpen: [], hitsBy: {}, takenBy: {}, marks: [], lastHazard: -1, standing: [], helpersLast: 0 },
     cards: { xp: 0, levels: 0, runLevel: 0, hands: 0, picks: 0, skips: 0, tools: 0 },
-    chests: { dropped: 0, opened: 0, collected: 0 },
+    chests: { dropped: 0, opened: 0, collected: 0, chosen: 0, notNow: 0 },
     field: { pickups: {}, quarters: 0, gold: 0, banked: 0, lines: {}, gemsLeft: 0, coinsLeft: 0 },
     events: {},
     nested: {},
@@ -548,6 +622,7 @@ function countEvents(facts: Facts, events: readonly SimEvent[]): void {
       case 'chestDropped': facts.chests.dropped += 1; break;
       case 'chestOpened': facts.chests.opened += 1; break;
       case 'chestCollected': facts.chests.collected += 1; break;
+      case 'chestChoice': if (e.choice === null) facts.chests.notNow += 1; else facts.chests.chosen += 1; break;
       case 'bossWarning': facts.boss.warnings += 1; break;
       case 'fieldCleared': facts.boss.fieldCleared += 1; break;
       case 'ringLocked': facts.boss.ringsLocked += 1; break;
@@ -591,6 +666,18 @@ function round(n: number): number {
 }
 
 /** What a fight did to the rider and how many helpers stood: read after each call, while a boss stands in its ring. */
+/** The fights that ended with no kill, each with its body's health as last seen (Facts, boss.escapes). */
+function escapeFacts(facts: Facts, events: readonly SimEvent[], state: State): void {
+  for (const e of events) {
+    if (e.type !== 'bossEscaped') continue;
+    const last = facts.boss.bodyLast;
+    facts.boss.escapes.push({ fight: e.fight, card: e.card, tick: state.clock.tick, hp: last === null ? null : last.hp, maxHp: last === null ? null : last.maxHp });
+  }
+  const fight = state.boss;
+  const own = fight === null ? undefined : state.enemies.find((e) => e.id === fight.enemyId && !e.gone);
+  facts.boss.bodyLast = own === undefined ? null : { hp: own.hp, maxHp: own.maxHp };
+}
+
 function fightFacts(facts: Facts, events: readonly SimEvent[], state: State): void {
   if (state.boss === null || state.boss.stage !== 'fight') return;
   let helpers = 0;
@@ -857,6 +944,326 @@ export class StandRider implements BedRider {
 }
 
 /**
+ * The knight who rides one way, turns for a few steps as a lifting thumb rolls, and lets go
+ * (kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md, rule 1: "On the tick the steering falls silent
+ * after a ride"). He answers a hand, a chest and the prompt as the other riders of the bed do. At his
+ * askings with no overlay open he sends `way` for `ride` of them, `turn` for `roll` more (`way` on, where
+ * `turn` is null: the twin who never rolled), a steer of nought at the next, and nothing ever after.
+ * `letGoAt` is the world's tick he was asked on when he sent the nought, LIFT_NOT_YET until then. `seen`,
+ * where it is given, is handed the state at every asking, before anything is answered.
+ */
+export class LiftRider implements BedRider {
+  private readonly answers = new Answers();
+  private asked = 0;
+  letGoAt: number = LIFT_NOT_YET;
+
+  constructor(
+    private readonly way: InputBody & { type: 'steer' },
+    private readonly ride: number,
+    private readonly turn: (InputBody & { type: 'steer' }) | null,
+    private readonly roll: number,
+    private readonly seen: ((state: State) => void) | null = null,
+  ) {}
+
+  inputs(state: State): InputBody[] {
+    this.seen?.(state);
+    const answer = this.answers.answer(state);
+    if (answer !== null) return answer;
+    this.asked += 1;
+    if (this.asked <= this.ride) return [this.way];
+    if (this.asked <= this.ride + this.roll) return [this.turn ?? this.way];
+    if (this.asked > this.ride + this.roll + 1) return [];
+    this.letGoAt = state.clock.tick;
+    return [{ type: 'steer', x: 0, y: 0 }];
+  }
+}
+
+/**
+ * The knight who rides one way, lets go, stands, and taps a way (kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md,
+ * rule 3: "a tap from a standstill turns him to the tap"). He answers a hand, a chest and the prompt as the
+ * other riders of the bed do. At his askings with no overlay open he sends `way` for `ride` of them, a steer
+ * of nought at the next, nothing until `stand` of them have passed since his last sample of the ride, `tap`
+ * for `taps` of them, a steer of nought at the next, and nothing ever after. Where `tap` is null he sends
+ * nothing at the tap's askings and none of its noughts: the knight who never tapped, on the same steps.
+ * `letGoAt`, `tapAt` and `tapLetGoAt` are the world's ticks he was asked on when he sent the ride's nought,
+ * the tap's first sample and the tap's nought (or would have), LIFT_NOT_YET until then. `seen`, where it is
+ * given, is handed the state at every asking, before anything is answered.
+ */
+export class TapRider implements BedRider {
+  private readonly answers = new Answers();
+  private asked = 0;
+  letGoAt: number = LIFT_NOT_YET;
+  tapAt: number = LIFT_NOT_YET;
+  tapLetGoAt: number = LIFT_NOT_YET;
+
+  constructor(
+    private readonly way: InputBody & { type: 'steer' },
+    private readonly ride: number,
+    private readonly stand: number,
+    private readonly tap: (InputBody & { type: 'steer' }) | null,
+    private readonly taps: number,
+    private readonly seen: ((state: State) => void) | null = null,
+  ) {}
+
+  inputs(state: State): InputBody[] {
+    this.seen?.(state);
+    const answer = this.answers.answer(state);
+    if (answer !== null) return answer;
+    this.asked += 1;
+    const tapFrom = this.ride + this.stand;
+    if (this.asked <= this.ride) return [this.way];
+    if (this.asked === this.ride + 1) {
+      this.letGoAt = state.clock.tick;
+      return [{ type: 'steer', x: 0, y: 0 }];
+    }
+    if (this.asked <= tapFrom) return [];
+    if (this.asked <= tapFrom + this.taps) {
+      if (this.asked === tapFrom + 1) this.tapAt = state.clock.tick;
+      return this.tap === null ? [] : [this.tap];
+    }
+    if (this.asked > tapFrom + this.taps + 1) return [];
+    this.tapLetGoAt = state.clock.tick;
+    return this.tap === null ? [] : [{ type: 'steer', x: 0, y: 0 }];
+  }
+}
+
+/**
+ * The knight who fights and meets a hand of Level Up (game-plan/BALANCE.md l.59, the first card "8 to 17 s
+ * into a run"), with the thumb the app tells the rules of (tests/app/page-check.mjs, "the finger on the
+ * stick through a hand: no steer off the ride, the steer again when the ride comes back"). Until the run's
+ * first hand opens he rides at the nearest body, at full tilt on the steer's grid, and sends nothing while
+ * no body is on the field. He answers a hand, a chest and the prompt as the other riders of the bed do. At
+ * his askings under that hand (and under what opens after it with no live step between) he sends the steers
+ * of `under`, one an asking, and then, where `tells`, a steer of nought once: the app's word when a hand
+ * opens. Where `held`, he sends his last steer of the ride again at his first asking after it: the app's
+ * word when the ride is back and the finger never left. And nothing ever after. `openAt` and `backAt` are
+ * the world's ticks he was asked on when that hand was first open and first gone, LIFT_NOT_YET until then;
+ * `lean` is his last steer of the ride, null while he has sent none; `told` counts the steers he sent under
+ * the hand. `turnAt`, where it is a tick, is the world's tick from whose asking on he rides a quarter turn
+ * off his last steer at the body, until the hand opens: a turn in the last steps before it. `seen`, where
+ * it is given, is handed the state at every asking, before anything is answered. `over` is the reward he
+ * waits for: the run's first hand, or its first chest (a reward of the other kind that opens before it he
+ * answers, and the ride goes on); he seeks no chest: he meets one that drops in his touch.
+ */
+export class HandRider implements BedRider {
+  private readonly answers = new Answers();
+  private words: (InputBody & { type: 'steer' })[] | null = null;
+  private turned = false;
+  openAt: number = LIFT_NOT_YET;
+  backAt: number = LIFT_NOT_YET;
+  lean: (InputBody & { type: 'steer' }) | null = null;
+  told = 0;
+
+  constructor(
+    private readonly tells: boolean,
+    private readonly under: (lean: InputBody & { type: 'steer' }) => readonly (InputBody & { type: 'steer' })[],
+    private readonly held: boolean,
+    private readonly turnAt: number = LIFT_NOT_YET,
+    private readonly seen: ((state: State) => void) | null = null,
+    private readonly over: 'hand' | 'chest' = 'hand',
+  ) {}
+
+  inputs(state: State): InputBody[] {
+    this.seen?.(state);
+    const answer = this.answers.answer(state);
+    if (this.openAt === LIFT_NOT_YET) {
+      if (answer === null) {
+        if (this.turnAt !== LIFT_NOT_YET && state.clock.tick >= this.turnAt && this.lean !== null) {
+          if (!this.turned) this.lean = { type: 'steer', x: -this.lean.y + 0, y: this.lean.x };
+          this.turned = true;
+          return [this.lean];
+        }
+        const way = bodyWay(state);
+        if (way === null) return [];
+        this.lean = way;
+        return [way];
+      }
+      // A reward of another kind, or the prompt, before the one he waits for is answered, and the ride goes on.
+      if (state.run.overlay?.kind !== this.over) return answer;
+      this.openAt = state.clock.tick;
+      this.words = this.lean === null ? [] : [...this.under(this.lean)];
+      if (this.tells) this.words.push({ type: 'steer', x: 0, y: 0 });
+    }
+    if (this.backAt === LIFT_NOT_YET) {
+      if (answer !== null) {
+        const word = this.words?.shift();
+        if (word === undefined) return answer;
+        this.told += 1;
+        return [word, ...answer];
+      }
+      this.backAt = state.clock.tick;
+      return this.held && this.lean !== null ? [this.lean] : [];
+    }
+    return answer ?? [];
+  }
+}
+
+/** The steer at the nearest body, at full tilt on the steer's grid (the first of the list where two are as near); null with no body on the field. */
+function bodyWay(state: State): (InputBody & { type: 'steer' }) | null {
+  let near = Infinity;
+  let way: readonly [number, number] | null = null;
+  for (const enemy of state.enemies) {
+    const dx = enemy.pos.x - state.rider.pos.x;
+    const dy = enemy.pos.y - state.rider.pos.y;
+    const d = hypot(dx, dy);
+    if (d <= 0 || d >= near) continue;
+    near = d;
+    way = [dx / d, dy / d];
+  }
+  // `+ 0` so that no minus zero goes into an input, as the kiter's steer.
+  return way === null ? null : { type: 'steer', x: Math.round(way[0] * STEER_GRID) + 0, y: Math.round(way[1] * STEER_GRID) + 0 };
+}
+
+/**
+ * THE BED'S FIGHTER: a rider who is in every fight a level sends. At every asking with no reward open he
+ * says one thing, the steer at the nearest body at full tilt on the steer's grid (bodyWay), to the ride's
+ * end; with no body on the field he says nothing; a hand, a chest and the prompt he answers as the bed's
+ * riders do, and gives no steer under them. He seeks no gem and turns from no body and round no solid: a
+ * ride of his that is not kept alive ends where the bodies end it. HandRider is NOT he: that rider steers
+ * at the nearest body only until the reward he waits for and gives no steer after it.
+ * tests/sim/integration/fight-rider.test.ts holds that he is what this says. A rider of the bed and no
+ * rule of the game.
+ */
+export class FightRider implements BedRider {
+  private readonly answers = new Answers();
+
+  inputs(state: State): InputBody[] {
+    const answer = this.answers.answer(state);
+    if (answer !== null) return answer;
+    const way = bodyWay(state);
+    return way === null ? [] : [way];
+  }
+}
+
+/**
+ * The kiter who stands in a prop's pocket through a boss's warning (kit/addenda/007-a-ring-and-the-solids.md,
+ * rules 2 and 6: through the warning BossRing's x and y are "where the ring would lock on this tick", slid
+ * off a prop that would make a pocket at its wall). He rides as EveryTickRider does, and answers a hand, a
+ * chest and the prompt as he does. Through the first warning he reads, as a player reads the faint ring, how
+ * far the ring that would lock stands off him SIDE TO SIDE (the way the view has to cross after the lock:
+ * kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md, rule 3), and keeps the farthest and the
+ * world's tick he was asked on (`most`, `mostAt`). From the world's tick `standFrom` on, while that ring is
+ * not locked, he lets go and stands (`stood` askings); with POCKET_NEVER he rides on: the scout. `lockAt`:
+ * the first tick he saw the ring locked, and `sideAtLock` how far its centre stood off him side to side
+ * then. After it he rides as the kiter again. A rider's reading and no rule: it writes nothing.
+ */
+export class PocketRider implements BedRider {
+  private readonly kiter: EveryTickRider;
+  most = 0;
+  mostAt: number = POCKET_NEVER;
+  lockAt: number = POCKET_NEVER;
+  sideAtLock = 0;
+  stood = 0;
+
+  constructor(seed: number, private readonly standFrom: number = POCKET_NEVER) {
+    this.kiter = new EveryTickRider(seed);
+  }
+
+  inputs(state: State): InputBody[] {
+    const ridden = this.kiter.inputs(state);
+    const ring = state.boss === null ? null : state.boss.ring;
+    if (ring === null || state.run.overlay !== null || this.lockAt !== POCKET_NEVER) return ridden;
+    const off = Math.abs(ring.x - state.rider.pos.x);
+    if (ring.locked) {
+      this.lockAt = state.clock.tick;
+      this.sideAtLock = off;
+      return ridden;
+    }
+    if (off > this.most) {
+      this.most = off;
+      this.mostAt = state.clock.tick;
+    }
+    if (this.standFrom === POCKET_NEVER || state.clock.tick < this.standFrom) return ridden;
+    this.stood += 1;
+    return [{ type: 'steer', x: 0, y: 0 }];
+  }
+}
+
+/**
+ * The knight who stands in a pillar's pocket through a boss's warning on a walled map
+ * (kit/addenda/007-a-ring-and-the-solids.md, rule 2: the ring that would lock is slid off a solid that would
+ * make a pocket at its wall; game-plan/BALANCE-feel.md l.305, the Walled Courtyard's pinned pillars). A
+ * PocketRider finds his pocket where the kiter's ride happens to pass one; on a walled level the bed's kiter
+ * passes none in the warning, so this rider goes to one. He rides as EveryTickRider does, and answers a hand,
+ * a chest and the prompt as he does, until the world's tick `goFrom`. From then, while no ring is told, he
+ * rides to the spot on the map's middle line, side to side, that lies on the level of a pillar: of the
+ * pillars nearest the map's middle, the one nearest him on that tick (`pillar`). He slows inside his own
+ * body's radius of the spot and stands on it. Through the warning he rides at full tilt straight at the
+ * pillar, side to side alone, so that a ring that slides off it slides the way the view has to cross
+ * (kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md, rule 3), and reads as a PocketRider
+ * does how far the ring that would lock stands off him side to side (`most`, `mostAt`). `offLevel`: how far
+ * he stood from that spot when he first saw the warning's ring. From the world's tick `standFrom` on, while
+ * the ring is not locked, he lets go and stands (`stood` askings); with POCKET_NEVER he rides on to the
+ * pillar: the scout. `lockAt`, `sideAtLock`: as a PocketRider's. After the lock he is the kiter again. On a
+ * map with no walls or no pillar he is the kiter throughout. A rider's reading and no rule: it writes nothing.
+ */
+export class PillarRider implements BedRider {
+  private readonly kiter: EveryTickRider;
+  pillar: Vec | null = null;
+  offLevel = Infinity;
+  most = 0;
+  mostAt: number = POCKET_NEVER;
+  lockAt: number = POCKET_NEVER;
+  sideAtLock = 0;
+  stood = 0;
+
+  constructor(seed: number, private readonly goFrom: number, private readonly standFrom: number = POCKET_NEVER) {
+    this.kiter = new EveryTickRider(seed);
+  }
+
+  inputs(state: State): InputBody[] {
+    // The kiter is asked every tick, so that his answers and his stream go on as in a ride of his own.
+    const ridden = this.kiter.inputs(state);
+    const bounds = state.field.bounds;
+    if (state.run.overlay !== null || state.clock.tick < this.goFrom || this.lockAt !== POCKET_NEVER) return ridden;
+    if (bounds === undefined || bounds.x0 === null || bounds.x1 === null || bounds.y0 === null || bounds.y1 === null) return ridden;
+    const at = state.rider.pos;
+    const mid = { x: (bounds.x0 + bounds.x1) / 2, y: (bounds.y0 + bounds.y1) / 2 };
+    if (this.pillar === null) {
+      let least = Infinity;
+      let near = Infinity;
+      for (const solid of solidsOf(state)) {
+        if (solid.class !== 'pillar' || solid.shape.kind !== 'circle') continue;
+        const fromMid = hypot(solid.shape.x - mid.x, solid.shape.y - mid.y);
+        const fromHim = hypot(solid.shape.x - at.x, solid.shape.y - at.y);
+        // Nearer the map's middle wins; of those as near it (to a thousandth of his body), the one nearer him.
+        if (fromMid < least - BODY_L / STEER_GRID || (fromMid <= least + BODY_L / STEER_GRID && fromHim < near)) {
+          least = Math.min(least, fromMid);
+          near = fromHim;
+          this.pillar = { x: solid.shape.x, y: solid.shape.y };
+        }
+      }
+      if (this.pillar === null) return ridden;
+    }
+    const ring = state.boss === null ? null : state.boss.ring;
+    if (ring === null) {
+      const dx = mid.x - at.x;
+      const dy = this.pillar.y - at.y;
+      const d = hypot(dx, dy);
+      if (!(d > 0)) return [{ type: 'steer', x: 0, y: 0 }];
+      const tilt = Math.min(1, d / BODY_L);
+      return [{ type: 'steer', x: Math.round((dx / d) * tilt * STEER_GRID) + 0, y: Math.round((dy / d) * tilt * STEER_GRID) + 0 }];
+    }
+    if (this.offLevel === Infinity) this.offLevel = hypot(mid.x - at.x, this.pillar.y - at.y);
+    const off = Math.abs(ring.x - at.x);
+    if (ring.locked) {
+      this.lockAt = state.clock.tick;
+      this.sideAtLock = off;
+      return ridden;
+    }
+    if (off > this.most) {
+      this.most = off;
+      this.mostAt = state.clock.tick;
+    }
+    if (this.standFrom !== POCKET_NEVER && state.clock.tick >= this.standFrom) {
+      this.stood += 1;
+      return [{ type: 'steer', x: 0, y: 0 }];
+    }
+    return [{ type: 'steer', x: (this.pillar.x < at.x ? -STEER_GRID : STEER_GRID) + 0, y: 0 }];
+  }
+}
+
+/**
  * The riders' kind of input: a new steering every tick. The rider wanders by a draw of his own stream and
  * turns away from the bodies that come near, as a player who reads the screen would. A solid in his way
  * he rides round, and he does not ride on into a corner of a solid and a ring's wall (clearSteer).
@@ -1082,6 +1489,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     note(solidFaults(state, solidWatch, facts.solids));
     note(postFaults(state, postWatch, facts.posts));
     countEvents(facts, report.events);
+    escapeFacts(facts, report.events, state);
     fightFacts(facts, report.events, state);
     watchRing(facts.ring, ringWatch, state, report.worldTick);
     noteWay(facts.way, state);
