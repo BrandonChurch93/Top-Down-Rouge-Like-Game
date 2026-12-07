@@ -19,7 +19,7 @@ import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import { thinUnder } from '../ui/slots-thin';
 import type { BarKind } from '../ui/hud-top';
-import type { Composed, Scroll } from '../ui/compose';
+import type { Composed, Depth, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { faultView } from '../ui/fault-plate';
@@ -61,6 +61,11 @@ import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
 import { stickDrawn, stickRest } from './stick-look';
+import { handShowFrame } from './hand-show';
+import { levelUpShow, levelUpShown } from './level-up-show';
+import type { LevelUpPart, LevelUpShowLayers } from './level-up-show';
+import { HAND_DEPTHS } from '../ui/hand-moment';
+import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
 import { createLevelScene } from './scene';
@@ -120,6 +125,14 @@ export interface AppGame extends Game {
   displayDoors(): (DoorTold & { values: (string | number)[] })[];
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
+  /**
+   * THE LEVEL UP MOMENT'S PAINT AS IT STANDS, for a check on the built page: which of its five parts hold a
+   * light on this picture, where each of its four Containers is seated among what the screen's painter laid
+   * (its place on the painter's root, its holder's where it is cut to the words' letters, -1 where it is in no
+   * picture; `laid` is how many stand there), whether it lies straight on that root, under no mask, and the
+   * depths the composed screen names.
+   */
+  handShow(): { lights: Record<LevelUpPart, boolean>; seats: Record<keyof LevelUpShowLayers, number>; straight: Record<keyof LevelUpShowLayers, boolean>; laid: number; depths: Depth[] };
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
   handLimitSteps(): number;
   /**
@@ -279,8 +292,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // The touch stick's ring and knob, drawn by code (src/app/stick-look.ts): over the field, under every screen.
   const stickFace = new Graphics();
   root.addChild(scene.root, stickFace, painter.root);
+  // THE LEVEL UP MOMENT'S PAINT (kit/addenda/037, rule 11 and 17; kit/addenda/044, rule 7: the wiring is the
+  // app's): the effects painter's four Containers (src/app/level-up-show.ts), seated in the screen's picture
+  // at the depths the hand's binder names (src/ui/binders/level_up.ts `layPaint`). The one over the words is
+  // drawn on the words' own letters; the others lie straight on the painter's root, under no mask and no
+  // filter (his word of Dec 6, 2026, 1:45 PM MT: the sparks' blend needs the frame under it).
+  const handPaint: LevelUpShowLayers = { ring: new Container(), behindWords: new Container(), behindPip: new Container(), overWords: new Container() };
+  painter.guest(HAND_DEPTHS.ring, handPaint.ring);
+  painter.guest(HAND_DEPTHS.behindWords, handPaint.behindWords);
+  painter.guest(HAND_DEPTHS.behindPip, handPaint.behindPip);
+  painter.guest(HAND_DEPTHS.overWords, handPaint.overWords, HAND_DEPTHS.words);
   /** The composing's key of the plate of a loop that threw. */
   const RIDE_STOPPED_KEY = 'ride stopped';
+  /** The screen of the hand: the one screen the moment's paint is drawn on (src/ui/flow.ts). */
+  const HAND_SCREEN = 'level_up';
   const focus = new Focus();
   const keys = new KeySteer();
   const pad = new PadReader();
@@ -931,6 +956,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
     const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
     painter.show(composed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+    // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
+    const state = core.state();
+    levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({
+      composed, state, moment: (core.ui() as RunUiFacts).handMoment, window: core.layout(), flashing: core.flashing(),
+      reduceMotion: state !== null ? optionOn(state, core.data, 'reduceMotion') : core.options().reduceMotion,
+    }));
     showStick();
     stage.renderer.render(root);
   }
@@ -1525,6 +1556,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       try { return core.act(id) !== 'none'; } finally { core.onLandAsk = ask; }
     },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
+    handShow() {
+      const shown = levelUpShown(handPaint);
+      const lights = Object.fromEntries((Object.keys(shown) as LevelUpPart[]).map((part) => [part, shown[part] !== null])) as Record<LevelUpPart, boolean>;
+      const seat = (layer: Container): number => (layer.parent === null ? -1 : layer.parent === painter.root ? painter.root.getChildIndex(layer) : layer.parent.parent === painter.root ? painter.root.getChildIndex(layer.parent) : -1);
+      const names = Object.keys(handPaint) as (keyof LevelUpShowLayers)[];
+      const each = <T>(of: (layer: Container) => T): Record<keyof LevelUpShowLayers, T> => Object.fromEntries(names.map((name) => [name, of(handPaint[name])])) as Record<keyof LevelUpShowLayers, T>;
+      return { lights, seats: each(seat), straight: each((layer) => layer.parent === painter.root), laid: painter.root.children.length, depths: (composed?.depths ?? []).map((d) => ({ ...d, rect: { ...d.rect } })) };
+    },
     destroy() {
       dead = true;
       cancelAnimationFrame(raf);
@@ -1544,6 +1583,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       window.removeEventListener('gamepaddisconnected', onPadGone);
       scene.destroy();
       painter.destroy();
+      // The paint's four Containers are the app's: let go after the painter has taken them out of its picture.
+      for (const layer of Object.values(handPaint)) layer.destroy({ children: true });
       stage?.renderer.destroy();
     },
   };

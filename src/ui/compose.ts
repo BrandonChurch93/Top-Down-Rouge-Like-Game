@@ -1073,6 +1073,18 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   };
   const file = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: aloneWide(iconPart(el.icon), el.icon_h ?? el.box[3]! / 2) }));
   const items: Item[] = [];
+  /** The depths a binder named (`LayoutElement.depth`), and what waits to be laid at one (`at_depth`), in the file's order. */
+  const depths: Depth[] = [];
+  const putOff: { to: string; lay: () => void }[] = [];
+  /** The element laid now from `putOff`: it is not put off again. */
+  let laidLate: LayoutElement | null = null;
+  /** Lay what waits for the depth of this name; every one that still waits, where no name is given (the file's end). */
+  const meet = (name: string | null): void => {
+    for (let i = 0; i < putOff.length;) {
+      if (name === null || putOff[i]!.to === name) putOff.splice(i, 1)[0]!.lay();
+      else i += 1;
+    }
+  };
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
@@ -1108,6 +1120,15 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   }
   function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null; words: boolean } = { ink: null, label: null, grey: false, piece: null, words: false }): void {
     if (el.hidden === true) return;
+    // LAID AT A DEPTH (`at_depth`, a binder's): not here, but where the depth of that name begins; `meet` lays it.
+    if (el.at_depth !== undefined && laidLate !== el) {
+      putOff.push({ to: el.at_depth, lay: () => { laidLate = el; walk(el, origin, k, alpha, top, within, above); } });
+      return;
+    }
+    laidLate = null;
+    // A DEPTH BEGINS HERE (`depth`, a binder's): what waited for it is laid first, then the element's own.
+    const depthAt = items.length;
+    if (el.depth !== undefined) meet(el.depth);
     const first = items.length;
     // A line has no box of its own: it is placed by the record's box of its two points (lineOf).
     const drawnLine = lineOf(el);
@@ -1140,6 +1161,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     }
     // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
     if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
+    const depth: Depth | null = el.depth === undefined ? null : { name: el.depth, at: depthAt, from: first, to: first, rect };
+    if (depth !== null) depths.push(depth);
     // A control a binder turned off asks the kit's dead state: its dead plate and the dead label's ink, whole.
     // What it holds stays dim (half: the STAND-IN of the state's grey, which no item carries yet), but the
     // words that are part of its label (`as_label`, SCHEMA.md l.59), which are drawn as the label is.
@@ -1508,9 +1531,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     // and so does the box of a control inside a turned piece (NOT BUILT: a turned hit box; the one role the
     // carried files give inside a turned piece is `read`, a card that is read).
     if (el.rotate !== undefined && el.rotate !== 0) tellTurn(items, first, el.rotate, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 });
+    if (depth !== null) depth.to = items.length;
   }
 
   for (const el of file.elements) if (!spentFade(el, file.elements)) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
+  // What waited for a depth no element named: last of all.
+  meet(null);
   readFaces(items, plainFaces);
   // A stepper at an end: the arrow of that end takes no press (its id ends in the end's name, STEPPER_ENDS).
   const spent = (f: { el: LayoutElement; id: string }): boolean => f.el.role === 'stepper' && ((f.el.at_start === true && f.id.endsWith(`:${STEPPER_ENDS[0]}`)) || (f.el.at_end === true && f.id.endsWith(`:${STEPPER_ENDS[STEPPER_ENDS.length - 1]}`)));
@@ -1561,5 +1587,5 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const row = rowOf(COMMITTED, icon.piece)?.row;
     return row === undefined || row.bleed !== undefined || row.turned === true || seat.includes(icon.piece.part) ? null : iconWidth(COMMITTED, icon.piece, icon.h);
   });
-  return { items, controls, scrolls };
+  return depths.length > 0 ? { items, controls, scrolls, depths } : { items, controls, scrolls };
 }

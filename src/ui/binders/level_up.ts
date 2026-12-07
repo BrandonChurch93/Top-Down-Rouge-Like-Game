@@ -18,7 +18,8 @@ import { showItem, shownItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { handDetail } from './hand-detail';
-import { handParts, laysNew } from './hand-parts';
+import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
+import { HAND_DEPTHS } from '../hand-moment';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -646,12 +647,73 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: Bind
   // the list as laid: a still's page and a test's core draw the hand at rest. The fourth is THE MOMENT ITSELF
   // (his word of 12:53 PM MT: the words' drop and the strip's centre by its `stage`; the flight in a chain and
   // Reduce Motion's lit slot by who was `chosen` of the cards `before`).
+  // THE DEPTHS OF THE MOMENT'S PAINT, named on the hand as laid, before the frame moves it (`layPaint`).
+  layPaint(elements);
   elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment));
   // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
   // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
   // Null or absent: nothing changes.
   handDetail(elements, { state, file }, (ui as RunUiFacts).handDetail);
 }
+
+/** The list an element lies in: the file's own, or the children of the element that holds it; null where it is in none. */
+function listOf(elements: LayoutElement[], el: LayoutElement): LayoutElement[] | null {
+  if (elements.includes(el)) return elements;
+  for (const other of elements) {
+    const found = other.children === undefined ? null : listOf(other.children, el);
+    if (found !== null) return found;
+  }
+  return null;
+}
+/** A mark: an element that lays nothing and names a depth (src/ui/layouts.ts `depth`); with a box, the depth's place is that box. */
+const mark = (depth: string, box?: number[]): LayoutElement => ({ name: depth, depth, ...(box !== undefined ? { box } : {}) });
+/** A box of the file's four numbers, and its second: how far down it lies. */
+const DOWN = 1;
+
+/**
+ * WHERE THE MOMENT'S PAINT LIES IN THE HAND (kit/addenda/037, rule 11; kit/addenda/044, rule 5: "the ring over
+ * the field ..., the rays and the sparks behind the words, the sweep on the words, the halo behind the newest
+ * pip"). The paint is the effects painter's and is drawn by the app (src/app/level-up-show.ts); this names
+ * its depths on the hand as laid (`HAND_DEPTHS`), and the composer tells each one's place (compose.ts `Depth`):
+ *  - the ring: straight over the hand's dim layer, under everything the hand lays over the field;
+ *  - behind the words and over them: before and after the words LEVEL UP, in the words' own list;
+ *  - the words themselves, their box at rest and their box where the fall begins (`handWordsDrop`, the
+ *    second screens helper's measure: the drop is his, not worked out here);
+ *  - behind the newest pip: after the cards, with each card's newest pip (the last one filled) laid over it.
+ * A mark lays nothing; a hand with no words, no dim layer or no filled pip has no mark for it. No rule is
+ * worked out here: a name is laid on an element the file has, or beside one.
+ */
+function layPaint(elements: LayoutElement[]): void {
+  const dim = elements.findIndex((el) => el.dim === PLAY_DIM);
+  if (dim >= 0) elements.splice(dim + 1, 0, mark(HAND_DEPTHS.ring));
+  const heading = handHeading(elements)[0];
+  const list = heading === undefined ? null : listOf(elements, heading);
+  if (heading !== undefined && list !== null) {
+    const rest = heading.box;
+    // The drop is measured on the hand as laid, before a mark stands in it.
+    const drop = handWordsDrop(elements, heading);
+    heading.depth = HAND_DEPTHS.words;
+    const at = list.indexOf(heading);
+    list.splice(at + 1, 0, mark(HAND_DEPTHS.overWords));
+    list.splice(at, 0, ...(rest === undefined ? [] : [mark(HAND_DEPTHS.rest, [...rest]), mark(HAND_DEPTHS.strike, rest.map((n, i) => (i === DOWN ? n - drop : n)))]), mark(HAND_DEPTHS.behindWords));
+  }
+  const cards = handCards(elements);
+  // PICK K3 (kit/addenda/037-level-up-is-a-moment.md l.70, "Five rank pips, the newest one pulsing", and
+  // kit/addenda/044-the-level-up-paint-keeps-time.md l.16, "the newest pip": neither says of which card, nor
+  // which pip is the newest): THE NEWEST PIP IS THE LAST FILLED PIP OF EACH CARD SHOWN, as the file's states
+  // stand (src/ui/bind.ts `setPips`); a card with no filled pip has none. To undo: this one filter.
+  const newest = cards.flatMap((card) => {
+    const pip = cardParts(card).pips.filter((p) => p.hidden !== true && p.state?.includes(FILLED) === true).pop();
+    return pip === undefined ? [] : [pip];
+  });
+  const last = cards[cards.length - 1];
+  const held = last === undefined ? null : listOf(elements, last);
+  if (newest.length === 0 || last === undefined || held === null) return;
+  for (const pip of newest) { pip.depth = HAND_DEPTHS.pip; pip.at_depth = HAND_DEPTHS.behindPip; }
+  held.splice(held.indexOf(last) + 1, 0, mark(HAND_DEPTHS.behindPip));
+}
+/** The word of a filled pip's state in the hand's files (src/ui/bind.ts `setPips`). */
+const FILLED = 'filled';
 
 function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }): void {
   bindHud(elements, state);

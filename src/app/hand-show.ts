@@ -23,7 +23,9 @@
 // Pure: no Pixi, no page, no clock.
 import type { State } from '../sim/contract/index';
 import type { Composed } from '../ui/compose';
+import { HAND_DEPTHS } from '../ui/hand-moment';
 import type { HandMomentNow } from '../ui/hand-moment';
+import { wordsEased } from '../ui/binders/hand-parts';
 import type { Rect } from '../ui/window-rule';
 import type { LevelUpShowFrame } from './level-up-show';
 
@@ -54,7 +56,25 @@ export interface HandPaintTold {
 }
 
 /** The frame the paint is told for this picture; null where nothing of it is painted (no run, no moment counted, no screen). */
-export function handShowFrame(_told: HandPaintTold): LevelUpShowFrame | null {
-  // RED REV: declared, tells nothing; the cure is the next commit.
-  return null;
+export function handShowFrame(told: HandPaintTold): LevelUpShowFrame | null {
+  const { composed, state, moment } = told;
+  if (composed === null || state === null || moment === null || moment === undefined) return null;
+  const depths = composed.depths ?? [];
+  const words = depths.find((d) => d.name === HAND_DEPTHS.words && d.to > d.at) ?? null;
+  const rest = depths.find((d) => d.name === HAND_DEPTHS.rest) ?? null;
+  const strike = depths.find((d) => d.name === HAND_DEPTHS.strike) ?? null;
+  const pips = depths.filter((d) => d.name === HAND_DEPTHS.pip && d.to > d.at).map((d) => d.rect);
+  const said = moment.stage.words;
+  const drawn = said === null ? null : wordsEased(said);
+  return {
+    window: { width: told.window.widthPx, height: told.window.heightPx },
+    knight: knightBox(state, told.window),
+    // The words at rest and how far over it their fall begins (the binder's two marks): the sparks are struck from there.
+    words: words === null || drawn === null ? null : { box: words.rect, light: drawn.light, ...(rest !== null && strike !== null ? { rest: rest.rect, drop: rest.rect.y - strike.rect.y } : {}) },
+    pip: pips[0] ?? null,
+    pips,
+    flashing: told.flashing,
+    reduceMotion: told.reduceMotion,
+    moment: { parts: moment.parts, stage: { words: drawn } },
+  };
 }
