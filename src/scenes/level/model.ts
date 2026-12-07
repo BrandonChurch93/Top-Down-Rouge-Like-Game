@@ -48,6 +48,7 @@ import { aimAngle, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
+import { crankSpinOf } from './crank-wind';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterSide, musterWay } from './muster-band';
 import { NO_FADES, PatchFades } from './patch-fades';
@@ -3903,6 +3904,14 @@ export class SceneModel {
         it.pose = poseWord(e.pose);
         it.poseSince = this.moments.poseSinceOf(e.id, it.pose);
       }
+      // THE TICKS ITS CRANK STILL SPINS (src/contracts/world.ts, WorldItem.spin; the lead's row of Dec 7, 2026,
+      // 6:56 AM MT): on the fight's own body, the rules' count on every tick the rules say the crank spins
+      // (crank-wind.ts: the one reading of the bag, by name). A body listed here lives: a dead one is listed
+      // by its own row and says none.
+      // PICK (the contract's "a living body of a fight that keeps the Crank Wind"; the card's l.65 has one
+      // crank, the Quarrelmaster's): the fight's own body alone (`enemyId`), no part and no helper of it. To
+      // undo: the condition.
+      if (fight && fight.enemyId === e.id) it.spin = crankSpinOf(fight);
       // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
       const act = e.act;
       if (act) {
