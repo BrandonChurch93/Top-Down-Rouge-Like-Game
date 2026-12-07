@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 6, 2026, 6:29 PM MT: T54 HAND-IN `a8faeb7e55c5b146c499bc9521f07690d47a55a5`, the merge of main `d76bc4f5fa369c3bba11f42389b0def180772ee1`: the mend of the stretch, row (c) behind its cast, the records of packet 3 and of the rim's eighth sheet; its whole run
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE SHA: `a8faeb7e55c5b146c499bc9521f07690d47a55a5` on `agent/world-floors`, pushed 4:49 PM MT; a clean merge of main `d76bc4f5fa369c3bba11f42389b0def180772ee1` (named by the lead at 4:46 PM MT); `src/data/MANIFEST.json` is main's. TAKEN for T54 by the lead's mail of 4:50 PM MT on the figures of 4:47 to 4:49 PM MT, the whole run to follow.
+- MEASURED on it, 4:47 to 4:49 PM MT: `npx tsc --noEmit` exit 0, alone; `npm run build` exit 0 (dist 944 files); `npx vitest run tests/world/floors tests/sim/cards/outside-rides.test.ts tests/data/assets-rows.test.ts`: 17 files, 395 passed, 0 failed, 0 skipped; `python3 assets-src/floor-la1/make.py --check` exit 0.
+- THE WHOLE RUN (MEASURED): `nice -n 15 npm test` on `a8faeb7e`, ALONE (nothing beside it on my machine but a few reads of the clock, of the free space and of its log), 4:49:40 PM to 6:28:52 PM MT, exit 0. Files 1,822: 1,817 passed, 0 failed, 5 skipped. Tests 30,057: 29,865 passed, 0 failed, 39 expected fail, 137 skipped, 16 todo. The five files skipped whole: `tests/sim/boss/lords/live-shape.measure.test.ts`, `tests/ui/tall-kinds.test.ts`, `tests/sim/boss/runner-chase.measure.test.ts`, `tests/ui/boxed-plates.test.ts`, `tests/sim/boss/marks-in-window.measure.test.ts` (none of mine). Free space 1,602 MB at its start, 1,272 MB at its end (the run's own scratch under `out/work/tests`, 777 MB).
+- THE LEAD'S RULINGS ON IT (4:50 PM MT): (1) it rides T54 on the figures above; (2) a solid whose foot lies just outside the band: hold to the ruling's band only. On the eighth sheet (4:48 PM MT): none of the three takes is cut as it is; take 8 with its reach held to today's and lapped a few px over the wall, on a ninth sheet first; the second figure dropped, one new take of the right side, a sheet first. Packet 3: the same brief as packet 2; three fresh readers spawned by the lead.
+- DISK, SAID ONCE: at 4:49 PM MT I threw away four folders of my own stills of landed rounds under `out/work/floors/` (`l4a8-one`, `l6a7-one`, `l6a8-one`, `rim-seventh`; 173 MB; no file of the repo). A second clean-up of old scratch under `/tmp` was NOT done (stopped by the machine's guard: I could not show each file there was mine).
+- NEXT, for the round after T54: my reading of `WorldItem.solids` by its type over the contract's `e05eb983`, red first (the cast in `ring-wall.ts` dropped); then the rim's ninth sheet (take 8 lapped over the wall, one new take of the right side).
+
 ## Dec 6, 2026, 4:45 PM MT: THE RIM'S EIGHTH SHEET (land 2): three takes of leaves alone for the feet and a second figure for the right wall (the lead's ruling of 9:45 AM MT). A sheet, nothing cut, nothing packed
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
