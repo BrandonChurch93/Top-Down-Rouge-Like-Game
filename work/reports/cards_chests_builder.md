@@ -2,6 +2,17 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 7, 2026, 7:34 AM MT: HAND-IN 2b9d2321813730d6d671260000be0bea918819ad for the round after T56: main c1274b26 merged under the Herald's count
+
+- THE LEAD (7:18 AM, STATED): round T56 is main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9; for the round after, ONE sha over it with the landed main merged under the work, measured anew on the merged tree, MANIFEST said, every stored ride that moves named; no ride stored by an owner.
+- THE SHA: 2b9d2321813730d6d671260000be0bea918819ad, pushed as agent/signs-a-herald-count (ls-remote read equal); a merge, parents 85ef0b75002470a96ec8e9bd088072472b24b36b and main c1274b26; no conflict; it replaces 85ef0b75. Main fetched by its full sha with the blob filter.
+- AGAINST MAIN c1274b26, MEASURED by git diff --name-only: one path, tests/sim/boss/warlord-la7-ride.test.ts. src/data/MANIFEST.json does not move against main (T56 moved it against 82bb6099: the head says 136ea754261b). No stored ride moves; none stored by me. T56 touched src/sim/boss/warlord.ts, warlord-la1.ts, index.ts and bombardier.ts (J2's), read by name alone.
+- MEASURED on 2b9d2321, the tree clean, each run alone on my machine and niced: `npx vitest run tests/sim/boss/warlord-la7-ride.test.ts` exit 0, 14 of 14 (7:19:37 to 7:19:49 AM), the two seeds green on T56's rules; `npx tsc --noEmit -p .` exit 0 (7:19:50 to 7:20:30 AM); `npx vitest run tests/sim/boss tests/sim/cards tests/sim/chests tests/app/chest-show tests/app/hand-moment` exit 0: 325 files passed, 4 skipped (the four .measure files), 0 failed; 6,027 tests passed, 37 skipped, 13 todo, 0 failed (7:20:36 to 7:30:57 AM); `node tools/pre-push.mjs` (7:31:06 to 7:33:01 AM): tests/tools 35 of 35 files, 674 passed, 1 skipped, 0 failed; tests/sim/contract 96 of 96 files, 724 passed; the guards 4 of 4 files; the data set EQUAL (17 stored rides); the tool's exit is 1, REFUSED on the one skip of tests/tools/review.test.ts that needs references/ (not on my disk: not measured on this host, no red); `npm run build` exit 0 (7:33:07 to 7:33:46 AM).
+- THE STANDING KNIGHT ON T56'S RULES, the committed test's own print (MEASURED, held by no check): seed 20261207: 3 strides, once laid over him, deepest 0.00256 L, 3 ticks running; seed 20261252: 1 stride, once, deepest 0.00855 L, 1 tick: the same as on main 82bb6099. The survey of 240 rides was not run anew: its figures stay those of 82bb6099, STATED.
+- MAILED: 7:19 AM the disk (2,234 MB free after the merge's checkout, under the 2,500 the lead named); 7:34 AM the hand-in.
+- NOT RUN: the whole npm test; the 240 rides on this tree; J2's head. PICKS: none. Disk: 2,172 MB free.
+- WAITING ON: the lead's ruling on the standing knight; his word on the O1865 sheets; O1758's and O1856's shas; J2's a001a4c3 on main for the two stale WAITS comments.
+
 ## Dec 7, 2026, 6:22 AM MT: 85ef0b75 TAKEN for the round after; the standing knight waits on the lead's ruling; my owed rows read
 
 - THE LEAD (6:21 AM, STATED): 85ef0b75002470a96ec8e9bd088072472b24b36b is TAKEN for the round after; my correction of the line numbers is read; the standing knight's figures are taken as STATED and his ruling is owed (he reads ENEMIES-bosses.md l.128 and BALANCE-feel.md l.250 first, then one mail to me and to J2). I build no number on it before that.
