@@ -4,7 +4,7 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
-## THE PICTURE OF A BODY BY ITS OWN WORD, Enemy.tougher (the lead's order of Dec 7, 9:40 AM MT, made the first row at 2:56 PM MT; written Dec 7, 3:26 PM MT by my clock)
+## THE PICTURE OF A BODY BY ITS OWN WORD, Enemy.tougher (the lead's order of Dec 7, 9:40 AM MT, made the first row at 2:56 PM MT; written Dec 7, 3:25 PM MT by my clock)
 
 BRANCH scene-hoof (origin: agent/scene-hoof). THE HAND-IN: 4b84428389a (its full sha in the mail), over my head
 905be58a with the effects' painter's 5d7d1b52 merged under it (bb1d3044, one merge, nothing of mine moved), red
@@ -73,7 +73,7 @@ LIMITS, STATED:
 ## THE HOOF DUST ON THE UPRIGHT PHONE AND WITH A SECOND SEED (the lead's order of Dec 7, 2:41 PM MT; sent about 3:04 PM MT)
 
 No new sha: no fault showed. The step script run anew on bc2d23c7 (detached), SCRATCH PACK. MEASURED, read
-again from the logs (/tmp/hoof-a, -c, -d, -e.log) at 3:27 PM MT, every run exit 0:
+again from the logs (/tmp/hoof-a, -c, -d, -e.log) at 3:25 PM MT, every run exit 0:
 - run a, the upright phone: 32 steps, kicks born on ticks 288 and 313, the rules' standing count 0 on both;
 - runs c and d, the computer's window with the first seed and the second: kicks born on ticks 288 and 313; the 16
   stills of d are those of c byte for byte (sha1 of each);
