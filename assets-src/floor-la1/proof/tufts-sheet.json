@@ -1,0 +1,1994 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_tufts.py",
+ "tree": "23c601e4d954a87ecbc1555eab9dbab7e6ceec43",
+ "the_stills_tree": "23c601e4d954a87ecbc1555eab9dbab7e6ceec43",
+ "main": "main 82bb6099",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "dry": false,
+ "the_stills_made_by": {
+  "start": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad --toward 0,1 --share 0.5 --seconds 20 --view data --tufts",
+  "whole": "node tests/world/floors/dev/courtyard-still.mjs --windows wide --toward 0,1 --share 0.5 --seconds 20 --packed --view one --tufts"
+ },
+ "no_take_no_pack_no_file_the_game_loads": true,
+ "views": {
+  "ipad at the start": {
+   "tick": 59,
+   "clock_s": 0.98,
+   "the_view": {
+    "x": 0,
+    "y": -4.322903732061257,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "the_start_of_the_view": 0.75,
+   "px_a_L": 131.38,
+   "the_whole_stills_differ_px": 46193,
+   "the_bare_fields_differ_px": 47693,
+   "px_that_differ_further_than_GROW_from_a_tuft": 0,
+   "tufts_the_lay_names_in_the_views_box": {
+    "today": 17,
+    "offer": 17,
+    "other_pictures_of_the_ground": 137
+   },
+   "tufts_whole_in_the_window_in_both_lays": 16,
+   "of_them_changed_as_drawn": 16,
+   "read_on_the_bare_field_today": {
+    "yellow flower": 5,
+    "violet flower": 7,
+    "stones": 4
+   },
+   "read_on_the_bare_field_by_the_offer": {
+    "yellow flower": 6,
+    "violet flower": 6,
+    "stones": 4
+   },
+   "violet_px_of_a_violet_flower_today": [
+    328,
+    342
+   ],
+   "violet_px_of_a_violet_flower_by_the_offer": [
+    168,
+    312
+   ],
+   "the_offers_shares_of_the_painted_sides_by_the_lay": [
+    0.72,
+    0.998
+   ],
+   "the_offers_leans_radians_by_the_lay": [
+    -0.17,
+    0.191
+   ],
+   "rows": {
+    "today": [
+     {
+      "name": "stones",
+      "frames": [
+       "stones_a",
+       "stones_b",
+       "stones_c",
+       "stones_d"
+      ],
+      "cellL": 3.1,
+      "share": 0.3,
+      "turns": "none",
+      "sizes": null,
+      "lean": null
+     },
+     {
+      "name": "flowers",
+      "frames": [
+       "flowers_yellow",
+       "flowers_violet",
+       "flowers_yellow"
+      ],
+      "cellL": 2.9,
+      "share": 0.34,
+      "turns": "none",
+      "sizes": null,
+      "lean": null
+     }
+    ],
+    "offer": [
+     {
+      "name": "stones",
+      "frames": [
+       "stones_a",
+       "stones_b",
+       "stones_c",
+       "stones_d"
+      ],
+      "cellL": 3.1,
+      "share": 0.3,
+      "turns": "none",
+      "sizes": [
+       0.72,
+       1
+      ],
+      "lean": 0.2
+     },
+     {
+      "name": "flowers",
+      "frames": [
+       "flowers_yellow",
+       "flowers_violet"
+      ],
+      "cellL": 2.9,
+      "share": 0.34,
+      "turns": "none",
+      "sizes": [
+       0.72,
+       1
+      ],
+      "lean": 0.2
+     }
+    ]
+   },
+   "tufts": {
+    "today": [
+     {
+      "frame": "stones_b",
+      "box_px": [
+       1631,
+       361,
+       1704,
+       430
+      ],
+      "at_px": [
+       1668,
+       396
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 2628
+     },
+     {
+      "frame": "stones_a",
+      "box_px": [
+       866,
+       715,
+       934,
+       760
+      ],
+      "at_px": [
+       900,
+       738
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 1551
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       1728,
+       810,
+       1801,
+       879
+      ],
+      "at_px": [
+       1764,
+       844
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 2786
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       927,
+       1124,
+       1000,
+       1193
+      ],
+      "at_px": [
+       964,
+       1158
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 2696
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       520,
+       89,
+       601,
+       152
+      ],
+      "at_px": [
+       560,
+       120
+      ],
+      "violet_px_as_drawn": 330,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 3309
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       57,
+       339,
+       138,
+       403
+      ],
+      "at_px": [
+       98,
+       371
+      ],
+      "violet_px_as_drawn": 330,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 3391
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       656,
+       483,
+       733,
+       544
+      ],
+      "at_px": [
+       694,
+       514
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 3161
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1038,
+       343,
+       1119,
+       407
+      ],
+      "at_px": [
+       1078,
+       375
+      ],
+      "violet_px_as_drawn": 334,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 3416
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       127,
+       770,
+       204,
+       831
+      ],
+      "at_px": [
+       166,
+       800
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 2761
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       334,
+       611,
+       411,
+       672
+      ],
+      "at_px": [
+       372,
+       642
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 2988
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       739,
+       636,
+       820,
+       699
+      ],
+      "at_px": [
+       780,
+       668
+      ],
+      "violet_px_as_drawn": 328,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 3250
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1279,
+       805,
+       1360,
+       868
+      ],
+      "at_px": [
+       1320,
+       836
+      ],
+      "violet_px_as_drawn": 342,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 3147
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1681,
+       664,
+       1762,
+       728
+      ],
+      "at_px": [
+       1722,
+       696
+      ],
+      "violet_px_as_drawn": 334,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 3196
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       52,
+       967,
+       133,
+       1031
+      ],
+      "at_px": [
+       92,
+       999
+      ],
+      "violet_px_as_drawn": 335,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 3220
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       1270,
+       1222,
+       1347,
+       1283
+      ],
+      "at_px": [
+       1308,
+       1252
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 3082
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       1861,
+       1017,
+       1938,
+       1078
+      ],
+      "at_px": [
+       1900,
+       1048
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 3111
+     }
+    ],
+    "offer": [
+     {
+      "frame": "stones_b",
+      "box_px": [
+       1636,
+       367,
+       1701,
+       428
+      ],
+      "at_px": [
+       1668,
+       398
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.846,
+      "lean_radians_by_the_lay": -0.05,
+      "mirrored": true,
+      "px_that_differ_about_it": 2628
+     },
+     {
+      "frame": "stones_a",
+      "box_px": [
+       866,
+       713,
+       934,
+       762
+      ],
+      "at_px": [
+       900,
+       738
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.948,
+      "lean_radians_by_the_lay": -0.109,
+      "mirrored": false,
+      "px_that_differ_about_it": 1551
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       1741,
+       821,
+       1799,
+       877
+      ],
+      "at_px": [
+       1770,
+       849
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.758,
+      "lean_radians_by_the_lay": 0.058,
+      "mirrored": true,
+      "px_that_differ_about_it": 2786
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       938,
+       1131,
+       999,
+       1189
+      ],
+      "at_px": [
+       968,
+       1160
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.751,
+      "lean_radians_by_the_lay": -0.114,
+      "mirrored": false,
+      "px_that_differ_about_it": 2696
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       522,
+       85,
+       601,
+       153
+      ],
+      "at_px": [
+       562,
+       119
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.91,
+      "lean_radians_by_the_lay": 0.191,
+      "mirrored": false,
+      "px_that_differ_about_it": 3309
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       58,
+       339,
+       137,
+       404
+      ],
+      "at_px": [
+       98,
+       372
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.969,
+      "lean_radians_by_the_lay": 0.081,
+      "mirrored": false,
+      "px_that_differ_about_it": 3391
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       655,
+       473,
+       741,
+       545
+      ],
+      "at_px": [
+       698,
+       509
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.998,
+      "lean_radians_by_the_lay": -0.159,
+      "mirrored": false,
+      "px_that_differ_about_it": 3161
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       1038,
+       341,
+       1119,
+       409
+      ],
+      "at_px": [
+       1078,
+       375
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.967,
+      "lean_radians_by_the_lay": -0.13,
+      "mirrored": true,
+      "px_that_differ_about_it": 3416
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       139,
+       777,
+       201,
+       827
+      ],
+      "at_px": [
+       170,
+       802
+      ],
+      "violet_px_as_drawn": 168,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.72,
+      "lean_radians_by_the_lay": -0.078,
+      "mirrored": true,
+      "px_that_differ_about_it": 2761
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       333,
+       610,
+       416,
+       679
+      ],
+      "at_px": [
+       374,
+       644
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.995,
+      "lean_radians_by_the_lay": 0.111,
+      "mirrored": true,
+      "px_that_differ_about_it": 2988
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       740,
+       635,
+       818,
+       701
+      ],
+      "at_px": [
+       779,
+       668
+      ],
+      "violet_px_as_drawn": 254,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.87,
+      "lean_radians_by_the_lay": 0.169,
+      "mirrored": true,
+      "px_that_differ_about_it": 3250
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1279,
+       804,
+       1360,
+       869
+      ],
+      "at_px": [
+       1320,
+       836
+      ],
+      "violet_px_as_drawn": 312,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.974,
+      "lean_radians_by_the_lay": 0.027,
+      "mirrored": false,
+      "px_that_differ_about_it": 3147
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1695,
+       667,
+       1761,
+       722
+      ],
+      "at_px": [
+       1728,
+       694
+      ],
+      "violet_px_as_drawn": 179,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.728,
+      "lean_radians_by_the_lay": 0.153,
+      "mirrored": false,
+      "px_that_differ_about_it": 3196
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       62,
+       967,
+       125,
+       1019
+      ],
+      "at_px": [
+       94,
+       993
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.785,
+      "lean_radians_by_the_lay": 0.055,
+      "mirrored": false,
+      "px_that_differ_about_it": 3220
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1267,
+       1217,
+       1348,
+       1283
+      ],
+      "at_px": [
+       1308,
+       1250
+      ],
+      "violet_px_as_drawn": 284,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.906,
+      "lean_radians_by_the_lay": 0.131,
+      "mirrored": false,
+      "px_that_differ_about_it": 3082
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1859,
+       1015,
+       1942,
+       1086
+      ],
+      "at_px": [
+       1900,
+       1050
+      ],
+      "violet_px_as_drawn": 280,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.919,
+      "lean_radians_by_the_lay": -0.17,
+      "mirrored": true,
+      "px_that_differ_about_it": 3111
+     }
+    ]
+   },
+   "stills": {
+    "today": {
+     "file": "out/work/floors/tufts-data/courtyard-ipad-at-data-through-the-door.png",
+     "sha256": "3eaa5654834e8053464d64c2ac74cc701ed54d483068ad321f6e80a08c04b31c"
+    },
+    "today_bare": {
+     "file": "out/work/floors/tufts-data/courtyard-ipad-at-data-today-bare.png",
+     "sha256": "0a2c1ad70d5d11132f21c2e40bd516ff800f98ab9c51aaccb9b205ff31c107c7"
+    },
+    "offer": {
+     "file": "out/work/floors/tufts-data/courtyard-ipad-at-data-tufts-whole.png",
+     "sha256": "5529983303f0e9ffa030ffcf559ee45f8a74db58445ef06d5e51827900b8156b"
+    },
+    "offer_bare": {
+     "file": "out/work/floors/tufts-data/courtyard-ipad-at-data-tufts-bare.png",
+     "sha256": "ac695dd2d1498bc2878918b1fe54bd09262c8c53348cafa72a361622f778b775"
+    }
+   }
+  },
+  "wide at the whole": {
+   "tick": 59,
+   "clock_s": 0.98,
+   "the_view": {
+    "x": 0,
+    "y": -4.643893594597745,
+    "w": 24,
+    "h": 13.5
+   },
+   "the_start_of_the_view": 1,
+   "px_a_L": 80.0,
+   "the_whole_stills_differ_px": 30203,
+   "the_bare_fields_differ_px": 30767,
+   "px_that_differ_further_than_GROW_from_a_tuft": 0,
+   "tufts_the_lay_names_in_the_views_box": {
+    "today": 33,
+    "offer": 34,
+    "other_pictures_of_the_ground": 231
+   },
+   "tufts_whole_in_the_window_in_both_lays": 26,
+   "of_them_changed_as_drawn": 26,
+   "read_on_the_bare_field_today": {
+    "yellow flower": 10,
+    "violet flower": 8,
+    "stones": 8
+   },
+   "read_on_the_bare_field_by_the_offer": {
+    "yellow flower": 9,
+    "violet flower": 9,
+    "stones": 8
+   },
+   "violet_px_of_a_violet_flower_today": [
+    114,
+    131
+   ],
+   "violet_px_of_a_violet_flower_by_the_offer": [
+    66,
+    129
+   ],
+   "the_offers_shares_of_the_painted_sides_by_the_lay": [
+    0.72,
+    0.998
+   ],
+   "the_offers_leans_radians_by_the_lay": [
+    -0.17,
+    0.191
+   ],
+   "rows": {
+    "today": [
+     {
+      "name": "stones",
+      "frames": [
+       "stones_a",
+       "stones_b",
+       "stones_c",
+       "stones_d"
+      ],
+      "cellL": 3.1,
+      "share": 0.3,
+      "turns": "none",
+      "sizes": null,
+      "lean": null
+     },
+     {
+      "name": "flowers",
+      "frames": [
+       "flowers_yellow",
+       "flowers_violet",
+       "flowers_yellow"
+      ],
+      "cellL": 2.9,
+      "share": 0.34,
+      "turns": "none",
+      "sizes": null,
+      "lean": null
+     }
+    ],
+    "offer": [
+     {
+      "name": "stones",
+      "frames": [
+       "stones_a",
+       "stones_b",
+       "stones_c",
+       "stones_d"
+      ],
+      "cellL": 3.1,
+      "share": 0.3,
+      "turns": "none",
+      "sizes": [
+       0.72,
+       1
+      ],
+      "lean": 0.2
+     },
+     {
+      "name": "flowers",
+      "frames": [
+       "flowers_yellow",
+       "flowers_violet"
+      ],
+      "cellL": 2.9,
+      "share": 0.34,
+      "turns": "none",
+      "sizes": [
+       0.72,
+       1
+      ],
+      "lean": 0.2
+     }
+    ]
+   },
+   "tufts": {
+    "today": [
+     {
+      "frame": "stones_c",
+      "box_px": [
+       1651,
+       57,
+       1701,
+       105
+      ],
+      "at_px": [
+       1676,
+       81
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1283
+     },
+     {
+      "frame": "stones_a",
+      "box_px": [
+       57,
+       272,
+       99,
+       299
+      ],
+      "at_px": [
+       78,
+       286
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 582
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       1330,
+       318,
+       1374,
+       360
+      ],
+      "at_px": [
+       1352,
+       339
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 966
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       9,
+       470,
+       54,
+       512
+      ],
+      "at_px": [
+       32,
+       491
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 948
+     },
+     {
+      "frame": "stones_a",
+      "box_px": [
+       864,
+       533,
+       905,
+       561
+      ],
+      "at_px": [
+       884,
+       547
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 581
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       1389,
+       591,
+       1433,
+       633
+      ],
+      "at_px": [
+       1411,
+       612
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1026
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       137,
+       699,
+       181,
+       741
+      ],
+      "at_px": [
+       159,
+       720
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 980
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       901,
+       782,
+       945,
+       825
+      ],
+      "at_px": [
+       923,
+       804
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 1005
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       653,
+       152,
+       703,
+       191
+      ],
+      "at_px": [
+       678,
+       172
+      ],
+      "violet_px_as_drawn": 120,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 1217
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       1351,
+       46,
+       1398,
+       84
+      ],
+      "at_px": [
+       1374,
+       65
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1011
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       1589,
+       46,
+       1636,
+       84
+      ],
+      "at_px": [
+       1612,
+       65
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 1056
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       189,
+       311,
+       236,
+       349
+      ],
+      "at_px": [
+       212,
+       330
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1177
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       371,
+       304,
+       421,
+       344
+      ],
+      "at_px": [
+       396,
+       324
+      ],
+      "violet_px_as_drawn": 121,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 1265
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       735,
+       392,
+       783,
+       430
+      ],
+      "at_px": [
+       759,
+       411
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 1185
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       968,
+       307,
+       1018,
+       346
+      ],
+      "at_px": [
+       993,
+       326
+      ],
+      "violet_px_as_drawn": 126,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1269
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       191,
+       534,
+       238,
+       572
+      ],
+      "at_px": [
+       214,
+       553
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1019
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       414,
+       567,
+       461,
+       604
+      ],
+      "at_px": [
+       438,
+       586
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1021
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       540,
+       470,
+       587,
+       507
+      ],
+      "at_px": [
+       564,
+       488
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1109
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       786,
+       485,
+       836,
+       524
+      ],
+      "at_px": [
+       811,
+       504
+      ],
+      "violet_px_as_drawn": 114,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1205
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1115,
+       588,
+       1165,
+       627
+      ],
+      "at_px": [
+       1140,
+       608
+      ],
+      "violet_px_as_drawn": 129,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 1161
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1360,
+       502,
+       1409,
+       541
+      ],
+      "at_px": [
+       1384,
+       522
+      ],
+      "violet_px_as_drawn": 131,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 1185
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1730,
+       545,
+       1780,
+       584
+      ],
+      "at_px": [
+       1755,
+       564
+      ],
+      "violet_px_as_drawn": 125,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1157
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       368,
+       687,
+       418,
+       726
+      ],
+      "at_px": [
+       393,
+       706
+      ],
+      "violet_px_as_drawn": 121,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 1182
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       1110,
+       842,
+       1157,
+       879
+      ],
+      "at_px": [
+       1134,
+       860
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": false,
+      "px_that_differ_about_it": 1130
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       1469,
+       717,
+       1516,
+       755
+      ],
+      "at_px": [
+       1492,
+       736
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1155
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       1703,
+       984,
+       1750,
+       1021
+      ],
+      "at_px": [
+       1726,
+       1002
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 1.0,
+      "lean_radians_by_the_lay": 0,
+      "mirrored": true,
+      "px_that_differ_about_it": 1103
+     }
+    ],
+    "offer": [
+     {
+      "frame": "stones_c",
+      "box_px": [
+       1661,
+       64,
+       1701,
+       102
+      ],
+      "at_px": [
+       1681,
+       83
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.747,
+      "lean_radians_by_the_lay": -0.058,
+      "mirrored": true,
+      "px_that_differ_about_it": 1283
+     },
+     {
+      "frame": "stones_a",
+      "box_px": [
+       57,
+       270,
+       100,
+       301
+      ],
+      "at_px": [
+       78,
+       286
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.977,
+      "lean_radians_by_the_lay": -0.113,
+      "mirrored": true,
+      "px_that_differ_about_it": 582
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       1333,
+       321,
+       1372,
+       359
+      ],
+      "at_px": [
+       1352,
+       340
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.846,
+      "lean_radians_by_the_lay": -0.05,
+      "mirrored": true,
+      "px_that_differ_about_it": 966
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       9,
+       470,
+       54,
+       512
+      ],
+      "at_px": [
+       32,
+       491
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.98,
+      "lean_radians_by_the_lay": -0.023,
+      "mirrored": true,
+      "px_that_differ_about_it": 948
+     },
+     {
+      "frame": "stones_a",
+      "box_px": [
+       864,
+       532,
+       906,
+       562
+      ],
+      "at_px": [
+       885,
+       547
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.948,
+      "lean_radians_by_the_lay": -0.109,
+      "mirrored": false,
+      "px_that_differ_about_it": 581
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       1396,
+       598,
+       1432,
+       632
+      ],
+      "at_px": [
+       1414,
+       615
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.758,
+      "lean_radians_by_the_lay": 0.058,
+      "mirrored": true,
+      "px_that_differ_about_it": 1026
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       138,
+       699,
+       181,
+       740
+      ],
+      "at_px": [
+       160,
+       720
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.855,
+      "lean_radians_by_the_lay": -0.133,
+      "mirrored": false,
+      "px_that_differ_about_it": 980
+     },
+     {
+      "frame": "stones_b",
+      "box_px": [
+       908,
+       786,
+       945,
+       822
+      ],
+      "at_px": [
+       926,
+       804
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "stones",
+      "share_of_its_painted_sides_by_the_lay": 0.751,
+      "lean_radians_by_the_lay": -0.114,
+      "mirrored": false,
+      "px_that_differ_about_it": 1005
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       654,
+       150,
+       703,
+       191
+      ],
+      "at_px": [
+       678,
+       170
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.91,
+      "lean_radians_by_the_lay": 0.191,
+      "mirrored": false,
+      "px_that_differ_about_it": 1217
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       1360,
+       49,
+       1397,
+       79
+      ],
+      "at_px": [
+       1378,
+       64
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.725,
+      "lean_radians_by_the_lay": 0.098,
+      "mirrored": true,
+      "px_that_differ_about_it": 1011
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       1589,
+       46,
+       1636,
+       85
+      ],
+      "at_px": [
+       1612,
+       66
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.916,
+      "lean_radians_by_the_lay": -0.127,
+      "mirrored": false,
+      "px_that_differ_about_it": 1056
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       190,
+       312,
+       236,
+       348
+      ],
+      "at_px": [
+       213,
+       330
+      ],
+      "violet_px_as_drawn": 111,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.93,
+      "lean_radians_by_the_lay": -0.006,
+      "mirrored": true,
+      "px_that_differ_about_it": 1177
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       372,
+       304,
+       420,
+       344
+      ],
+      "at_px": [
+       396,
+       324
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.969,
+      "lean_radians_by_the_lay": 0.081,
+      "mirrored": false,
+      "px_that_differ_about_it": 1265
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       735,
+       386,
+       788,
+       430
+      ],
+      "at_px": [
+       762,
+       408
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.998,
+      "lean_radians_by_the_lay": -0.159,
+      "mirrored": false,
+      "px_that_differ_about_it": 1185
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       968,
+       305,
+       1018,
+       347
+      ],
+      "at_px": [
+       993,
+       326
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.967,
+      "lean_radians_by_the_lay": -0.13,
+      "mirrored": true,
+      "px_that_differ_about_it": 1269
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       193,
+       535,
+       238,
+       571
+      ],
+      "at_px": [
+       216,
+       553
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.926,
+      "lean_radians_by_the_lay": 0.036,
+      "mirrored": true,
+      "px_that_differ_about_it": 1019
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       421,
+       571,
+       459,
+       602
+      ],
+      "at_px": [
+       440,
+       586
+      ],
+      "violet_px_as_drawn": 71,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.72,
+      "lean_radians_by_the_lay": -0.078,
+      "mirrored": true,
+      "px_that_differ_about_it": 1021
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       539,
+       469,
+       590,
+       512
+      ],
+      "at_px": [
+       564,
+       490
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.995,
+      "lean_radians_by_the_lay": 0.111,
+      "mirrored": true,
+      "px_that_differ_about_it": 1109
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       787,
+       485,
+       835,
+       525
+      ],
+      "at_px": [
+       811,
+       505
+      ],
+      "violet_px_as_drawn": 96,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.87,
+      "lean_radians_by_the_lay": 0.169,
+      "mirrored": true,
+      "px_that_differ_about_it": 1205
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1115,
+       588,
+       1165,
+       627
+      ],
+      "at_px": [
+       1140,
+       608
+      ],
+      "violet_px_as_drawn": 129,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.974,
+      "lean_radians_by_the_lay": 0.027,
+      "mirrored": false,
+      "px_that_differ_about_it": 1161
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1368,
+       504,
+       1409,
+       538
+      ],
+      "at_px": [
+       1388,
+       521
+      ],
+      "violet_px_as_drawn": 66,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.728,
+      "lean_radians_by_the_lay": 0.153,
+      "mirrored": false,
+      "px_that_differ_about_it": 1185
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1730,
+       545,
+       1779,
+       584
+      ],
+      "at_px": [
+       1754,
+       564
+      ],
+      "violet_px_as_drawn": 120,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.974,
+      "lean_radians_by_the_lay": -0.013,
+      "mirrored": true,
+      "px_that_differ_about_it": 1157
+     },
+     {
+      "frame": "flowers_yellow",
+      "box_px": [
+       374,
+       687,
+       413,
+       718
+      ],
+      "at_px": [
+       394,
+       702
+      ],
+      "violet_px_as_drawn": 0,
+      "read_as": "yellow flower",
+      "share_of_its_painted_sides_by_the_lay": 0.785,
+      "lean_radians_by_the_lay": 0.055,
+      "mirrored": false,
+      "px_that_differ_about_it": 1182
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1108,
+       839,
+       1157,
+       880
+      ],
+      "at_px": [
+       1132,
+       860
+      ],
+      "violet_px_as_drawn": 100,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.906,
+      "lean_radians_by_the_lay": 0.131,
+      "mirrored": false,
+      "px_that_differ_about_it": 1130
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1468,
+       716,
+       1519,
+       759
+      ],
+      "at_px": [
+       1494,
+       738
+      ],
+      "violet_px_as_drawn": 107,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.919,
+      "lean_radians_by_the_lay": -0.17,
+      "mirrored": true,
+      "px_that_differ_about_it": 1155
+     },
+     {
+      "frame": "flowers_violet",
+      "box_px": [
+       1704,
+       985,
+       1747,
+       1019
+      ],
+      "at_px": [
+       1726,
+       1002
+      ],
+      "violet_px_as_drawn": 97,
+      "read_as": "violet flower",
+      "share_of_its_painted_sides_by_the_lay": 0.872,
+      "lean_radians_by_the_lay": -0.011,
+      "mirrored": true,
+      "px_that_differ_about_it": 1103
+     }
+    ]
+   },
+   "stills": {
+    "today": {
+     "file": "out/work/floors/tufts-one/courtyard-wide-at-one-through-the-door.png",
+     "sha256": "88d8ba917e00c3a67953e5878a38caed7647f0cf6f742e6df4a0b21a997048f1"
+    },
+    "today_bare": {
+     "file": "out/work/floors/tufts-one/courtyard-wide-at-one-today-bare.png",
+     "sha256": "c3ec36ad327c6b3efe9fd45ae7d4d529c310311c948678709be069e726705eeb"
+    },
+    "offer": {
+     "file": "out/work/floors/tufts-one/courtyard-wide-at-one-tufts-whole.png",
+     "sha256": "c4da8e7ccc2e23c71e4141b6f79040e9469fb4b98084b1969211cbd847720537"
+    },
+    "offer_bare": {
+     "file": "out/work/floors/tufts-one/courtyard-wide-at-one-tufts-bare.png",
+     "sha256": "ff4e37d7445f8fea217cf4162914f250a215e352d00dc163f1d6befcf7f23dd9"
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The tufts not all alike, an offer beside today, LA1.3, the iPad at the closer start and the computer at the whole view, main 82bb6099, page 1 of 2, the iPad - 2104x4139.jpg",
+   "bytes": 2726987,
+   "quality": 92,
+   "size": [
+    2104,
+    4139
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The tufts not all alike, an offer beside today, LA1.3, the iPad at the closer start and the computer at the whole view, main 82bb6099, page 2 of 2, the computer - 1976x3461.jpg",
+   "bytes": 2585669,
+   "quality": 92,
+   "size": [
+    1976,
+    3461
+   ]
+  }
+ ],
+ "fault": "(1) THE REPEAT IS LESSENED, NOT ENDED (no kind of the list names a repeat; the nearest is ONE THING READS AS ANOTHER: growing things read as one stamp set down again): there are still two pictures of flowers and four of stones. A smaller yellow tuft is the same tuft, its blooms in the same places; on the computer at the whole view nine or ten of one flower stand in one window in both lays. What the eye takes from the offer is the size; the lean, at most about eleven degrees, is hardly seen at this size. My pick: cut the offer in as it is, since it costs nothing, and hold the lasting cure, further pictures of tufts from one take, for the lead's word (he ruled: no new take yet). (2) IN THIS FIELD THE COLOURS WERE NEAR EVEN ALREADY: by chance of the place the game lays 7 violet to 5 yellow on the iPad here and 8 to 10 on the computer, so this sheet shows little of \"the violet as often as the yellow\". Over a large field the game names the violet for about a third of the flowers and the offer for about half (tests/world/floors/tufts.test.ts); the reader's picture was of another place. (3) BLURRY WHERE IT SHOULD BE SHARP: on the iPad at the closer start every tuft is drawn larger than it was cut, today and by the offer; the offer's smaller tufts are a little less soft, its largest as soft as today's. That is the second finding's matter and has its own sheet next. (4) EMPTY OR UNFINISHED AREA: on the computer at the whole view the offer's smallest tufts, the violet above all, are a few px of colour and read as specks; a least size nearer the painted one would lose less. (5) PARTS PASS THROUGH EACH OTHER: a flower tuft lies on the corner of a group of slabs (the iPad, upper middle; the computer, upper right and by the knight), today and by the offer alike: it reads as laid on the stone, not grown between. The offer keeps every tuft in its cell and so does not mend it. (6) THE FLOWERS AT THE PILLARS' FEET are the pillar's own painted picture and the walls' own lay: the offer does not touch them, and a yellow tuft there reads as one more of the same.",
+ "the_offers_row": {
+  "rows": {
+   "today": [
+    {
+     "name": "stones",
+     "frames": [
+      "stones_a",
+      "stones_b",
+      "stones_c",
+      "stones_d"
+     ],
+     "cellL": 3.1,
+     "share": 0.3,
+     "turns": "none",
+     "sizes": null,
+     "lean": null
+    },
+    {
+     "name": "flowers",
+     "frames": [
+      "flowers_yellow",
+      "flowers_violet",
+      "flowers_yellow"
+     ],
+     "cellL": 2.9,
+     "share": 0.34,
+     "turns": "none",
+     "sizes": null,
+     "lean": null
+    }
+   ],
+   "offer": [
+    {
+     "name": "stones",
+     "frames": [
+      "stones_a",
+      "stones_b",
+      "stones_c",
+      "stones_d"
+     ],
+     "cellL": 3.1,
+     "share": 0.3,
+     "turns": "none",
+     "sizes": [
+      0.72,
+      1
+     ],
+     "lean": 0.2
+    },
+    {
+     "name": "flowers",
+     "frames": [
+      "flowers_yellow",
+      "flowers_violet"
+     ],
+     "cellL": 2.9,
+     "share": 0.34,
+     "turns": "none",
+     "sizes": [
+      0.72,
+      1
+     ],
+     "lean": 0.2
+    }
+   ]
+  },
+  "look_ts_lines": {
+   "sizes": 188,
+   "flowers": 189,
+   "offer": 191,
+   "game": 171
+  }
+ },
+ "the_panels_rows": {
+  "ipad": [
+   0,
+   0,
+   2048,
+   1536
+  ],
+  "wide": [
+   0,
+   0,
+   1920,
+   1080
+  ]
+ }
+}

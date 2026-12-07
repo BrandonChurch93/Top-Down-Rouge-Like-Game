@@ -2,6 +2,21 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 7, 2026, 1:59 AM MT: SHEET A OF THREE, THE TUFTS NOT ALL ALIKE (AN OFFER, NOTHING OF IT IN THE GAME)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ORDER: the lead, Dec 7, 1:35 AM MT: a7e0301f TAKEN for the movers round as a line of its own; FINDING 1, the cure that costs no byte on ONE sheet before it is cut in (the same field before and after, iPad at the closer start, the computer at the whole view, true size, no new take); FINDING 2, one sheet of the cut for the start with its cost; the small page of the lower gate after that. None rides a round.
+- THE SHAS: df0b961c7e28b1c4f484f7b06315d7a7beac85d4 (`offer_threshold.py --as-it-was`, for the lower gate's page; pushed 1:39 AM MT); 23c601e4d954a87ecbc1555eab9dbab7e6ceec43 (the offer, its test, the dev page's lay, the sheet's script and its faults); this block's commit holds the two pages, `tufts-sheet.json`, the recipe and this report. `src/data/MANIFEST.json` does not move.
+- WHAT IT HOLDS: `look.ts`: a kind of decal may name `sizes` and `lean` (no row of the game does); `TUFTS_OFFER` (l.191). `layout.ts`: the size and the lean from a third number of the cell, so neither follows the picture, the place or the mirror; `decalsBy` lays any row. `tests/world/floors/tufts.test.ts` (5 tests): no row the game lays names a size or a lean; the lay that takes a row by name gives the game's lay part for part for the game's row; the offer touches the small stones and the flowers alone and names no picture the game does not hold; it lays a tuft in the very cells the game does, moves nothing else, each size and lean within the row's words, the violet about as often as the yellow; a size and a lean follow neither the picture nor the mirror. The dev page lays the offer for the one drawing (`courtyardDev.pngTufts`); the game's painter is not touched.
+- PICKS (3, all `src/world/floors/look.ts`): the sizes 0.72 to 1 (l.188, l.189); the lean 0.2 radians (the same lines); the flowers' row yellow, violet (l.189, beside the game's l.171).
+- MEASURED: tsc 0; `npx vitest run` of tufts, floor, reading, pillar-slabs and `tests/sim/cards/outside-rides.test.ts`: 5 files, 102 tests passed, 0 failed, 0 skipped. NO whole run on this rev: it is a sheet, it rides no round, and no file the game runs draws differently (the test holds the game's lay as it was). The stills made twice, before and after the commit, are equal to the byte. A STORED RIDE: NOT PLAYED.
+- MEASURED BY THE SHEET'S SCRIPT, from the drawn picture: THE SCRIPT PROVED THE STILLS DIFFER (iPad 46,193 px, computer 30,203 px, none further than 4 px from a tuft's box; every tuft whole in the window drawn changed: 16 and 26); colours as read: iPad TODAY 5 yellow, 7 violet, BY THE OFFER 6, 6; computer 10, 8 and 9, 9.
+- THE HONEST READING: the offer lessens the repeat and does not end it. Two pictures of flowers and four of stones are still what stands in a window; a smaller tuft is the same tuft; the lean is hardly seen at these sizes; in this field the colours were near even by chance, so the third part of the cure shows little here. MY PICK: cut it in as it is, since it costs nothing and harms nothing, and hold the lasting cure (further pictures of tufts, cut by script from the one take's two clumps or from one new take) for the lead's word.
+- CORRECTION to the block of 1:33 AM MT below: `BASE_LAY` stands at `look.ts` l.29, not l.28.
+- TAKES: 0 made, 0 kept. DISK: 2,032 MB free at 1:57 AM MT.
+- NOT DONE: nothing of the offer is cut in; sheet B (the cut for the closer start, with its cost) and page C (the lower gate) follow.
+
 ## Dec 7, 2026, 1:33 AM MT: MAIN 82bb6099 (T55 LANDED) MERGED UNDER THE PIECE, AND THE TWO FINDINGS OF BLIND READING 3
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
