@@ -23,16 +23,25 @@
 //   the gold (game-plan/BALANCE.md l.391 to l.403): banked is the sum of the lines and what the end says;
 //     `quarter_bonus` times the marks, `clear_bonus`, `first_clear_bonus` (the start says the level was not
 //     cleared before), and `boss_gold_pile` times the fights KILLED (an escape pays no pile), each times
-//     what gold is multiplied by (`land_gold_step` and the rider's Gold gain, read at every step).
+//     what gold is multiplied by (`land_gold_step` and the rider's Gold gain, read at every step);
+//   the gems (game-plan/BALANCE.md l.947, "Experience per kill"; game-plan/BALANCE-build.md l.126; watched
+//     and asked by tests/data/gems-asked.ts, which says at its head what is asked of each kind of step): at
+//     every step of live play the experience on the ground, with what was told collected, moves by the
+//     setting of each body he killed and by nothing else; and what the first level cannot show, the step a
+//     Runner escapes (game-plan/BALANCE.md l.407: "the ring breaks into gems worth 0.75 of a level
+//     (`runner.escape_payout_levels`"): it lays that setting times the cost of the level he stands at, the
+//     cost as the plan's model printed it (game-plan/model/balance_model_output.txt l.5).
 //
 // THE BED: the game's own first start laid on that level, kept alive (CONTRACT 3, RunStart.keptAlive), the
 // real modules, a knight who gives no steer, an overlay answered as the test bed's rider does
 // (tests/sim/integration/bed.ts, EveryTickRider). One seed, the test's own: some fifty thousand ticks.
 //
 // NOT held here, MEASURED on Dec 7, 2026 and printed by the test: how long each fight takes a knight who
-// stands (53.2 s, an escape 36.5 s after its warning, 160.4 s), the gold banked (916), the chests dropped
-// (4: he kills three of the five elites; the plan's 7 is the expected rider's, the riders' table's to
-// judge). A knight who steers. What a screen shows.
+// stands (53.2 s, an escape 36.5 s after its warning, 123.3 s), the gold banked (916), the chests dropped
+// (4; the level has 5 elites and 2 fights before its last, and the plan's 7 is the expected rider's, the
+// riders' table's to judge). A knight who steers. What a screen shows. Of the gems: 64 kills of a called
+// body that paid nothing, 99 steps in which a body gone by no kill of his laid 342 in all, 8 steps not asked
+// (a body that came and was killed inside one step), the escape's 160.50 (0.75 of level 13's 214).
 // No number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { bossTimesS, eliteTimesS, quarterBonusMarksS, settingNumber, settings, views } from '../../src/data/index';
@@ -41,6 +50,8 @@ import type { EndRoute, Gold, RunEnd, RunStart, SimEvent } from '../../src/sim/c
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { buildModules, createSim } from '../../src/sim/index';
 import { EveryTickRider } from '../sim/integration/bed';
+import { GemWatch, askGems, gemsTold } from './gems-asked';
+import type { GemStep } from './gems-asked';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
@@ -68,7 +79,7 @@ describe('the first level of three fights comes to its end where the data says, 
   const seconds = (ticks: number): string => (ticks / ticksOf(1)).toFixed(1);
 
   /** The one ride, kept: every event, each with the wave clock of its step; the end; the gold; the least and the most the gold was multiplied by. */
-  interface Ride { events: Stamped[]; end: RunEnd | null; gold: Gold; least: number; most: number }
+  interface Ride { events: Stamped[]; end: RunEnd | null; gold: Gold; least: number; most: number; gems: GemStep[] }
   let kept: Ride | null = null;
   function ride(): Ride {
     if (kept) return kept;
@@ -84,14 +95,18 @@ describe('the first level of three fights comes to its end where the data says, 
     const land = 1 + settingNumber('land_gold_step') * (state.meta.level.land - 1);
     let least = land * state.build.derived.goldMult;
     let most = least;
+    // The experience on the ground, watched step by step (tests/data/gems-asked.ts).
+    const watch = new GemWatch(state);
     for (let steps = 0; state.run.end === null && steps < cap; steps += 1) {
+      watch.before();
       const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: 0, y: 0 }]);
+      watch.after(report.events);
       for (const e of report.events) events.push({ e, wave: state.clock.wave });
       const by = land * state.build.derived.goldMult;
       if (by < least) least = by;
       if (by > most) most = by;
     }
-    kept = { events, end: state.run.end, gold: state.gold, least, most };
+    kept = { events, end: state.run.end, gold: state.gold, least, most, gems: watch.steps };
     return kept;
   }
 
@@ -196,5 +211,17 @@ describe('the first level of three fights comes to its end where the data says, 
       const next = warnings.find((w) => w.e.tick > s.e.tick);
       if (next) expect(next.wave - s.wave, `${s.e.kind} at ${seconds(s.wave)} s`).toBeGreaterThanOrEqual(clear);
     }
+  }, RUNS_THE_LOOP_MS);
+
+  it('lays for each body he kills a gem of its own setting, and for each escape runner.escape_payout_levels of a level', () => {
+    const { events, gems } = ride();
+    // Every step is asked by tests/data/gems-asked.ts (askGems), which says at its head what is asked of each kind of step.
+    const tally = askGems(gems);
+    expect(tally.exact).toBeGreaterThan(0);
+    expect(tally.settlingSteps).toBeGreaterThan(0);
+    expect(tally.settled).toBeCloseTo(0, 6);
+    // Every escape the ride told is asked: none fell past the end of the model's list of levels.
+    expect(tally.escapes.length).toBe(of(events, 'bossEscaped').length);
+    console.log(`three-fight level whole, seed ${SEED}: the gems: ${gemsTold(tally)}`);
   }, RUNS_THE_LOOP_MS);
 });

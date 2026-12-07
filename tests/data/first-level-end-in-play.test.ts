@@ -35,7 +35,7 @@
 //   the gems (game-plan/BALANCE.md l.947: "`xp_fodder`, `xp_light`, `xp_medium`, `xp_heavy`, `xp_elite` |
 //     1, 2, 4, 8, 30 | Experience per kill"; game-plan/BALANCE-build.md l.126: "One per eligible ordinary,
 //     Plunderer or elite death; boss or lord pays the one ring-break reward ... no helper or no-loot child
-//     drops"): at every step of live play the experience that lies on the ground, with what the step told
+//     drops"; watched and asked by tests/data/gems-asked.ts): at every step of live play the experience that lies on the ground, with what the step told
 //     collected, moves by the setting of each body he killed in that step and by nothing else, whatever the
 //     merge (`gem_merge_over`) joins. Two kinds of step are asked otherwise. The step a warning clears the
 //     field (game-plan/GAME-PLAN-exact-rules.md l.81, F2: "leave their gems and carried coins where they
@@ -64,54 +64,22 @@
 // was due on the first fight's own time starts on the tick the boss dies, inside the breath after a boss
 // (`post_boss_dip_s`, which the plan lays on the minimum and the flow, not on events).
 // No number of the game is typed.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { eliteTimesS, quarterBonusMarksS, settingNumber, settingNumbers, settings } from '../../src/data/index';
 import { buildData, firstRideStart } from '../../src/sim/contract/index';
-import type { ChestSource, EndRoute, EnemyForm, Gold, RunEnd, RunPhase, RunStart, SimEvent } from '../../src/sim/contract/index';
+import type { ChestSource, EndRoute, Gold, RunEnd, RunStart, SimEvent } from '../../src/sim/contract/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { GOLD_EVENT } from '../../src/sim/director/index';
 import { goldRunner } from '../../src/sim/director/plan-of-level';
 import { buildModules, createSim } from '../../src/sim/index';
 import { EveryTickRider } from '../sim/integration/bed';
+import { GemWatch, LIVE, askGems, gemsTold, levelCosts } from './gems-asked';
+import type { GemStep } from './gems-asked';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
 /** The seed ridden: the test's own, no number of the game. */
 const SEED = 1;
-/** The plan's model as it printed its results, and how the line of the levels' costs starts: the test stops by name where the line no longer reads so. */
-const MODEL_OUTPUT = 'game-plan/model/balance_model_output.txt';
-const NEEDS_LINE = 'XP needed for each level-up';
-/** The contract's word for play that goes on (src/sim/contract/types.ts, RunPhase): tsc holds it to that list. */
-const LIVE: RunPhase = 'live';
-/**
- * What a body leaves by its kind, in the contract's words (src/sim/contract/types.ts, EnemyForm; tsc holds
- * them to that list): an ordinary body and an event's a gem of its health class, an elite a gem of
- * `xp_elite`, a helper, a giant, a boss and a part none (BALANCE-build.md l.126). A kind not named here is
- * not asked, and the test says how many such kills it met.
- */
-const BY_CLASS: readonly EnemyForm[] = ['regular', 'event'];
-const BY_ELITE: readonly EnemyForm[] = ['elite', 'namedElite'];
-const NO_GEM: readonly EnemyForm[] = ['helper', 'giant', 'boss', 'part'];
-/** One body as it stood before a step. */
-interface Body { form: EnemyForm; hpClass: string }
-/** One step that moved the experience on the ground, told a gem collected, killed a body or cleared the field. */
-interface GemStep {
-  tick: number;
-  /** The experience on the ground after the step less before it, with what the step told collected. */
-  moved: number;
-  /** The bodies the step told killed with the rider's credit, and without it. */
-  killed: Body[];
-  uncredited: Body[];
-  /** A body the step told killed that did not stand before the step. */
-  unknown: number;
-  /** True on a step that told the field cleared; then `left` holds every body that stood before it and not after. */
-  cleared: boolean;
-  left: Body[];
-  /** True when play no longer goes on after the step (the settling and the end). */
-  settling: boolean;
-}
 /** The contract's word for a level won (src/sim/contract/types.ts, EndRoute): tsc holds it to that list. */
 const WON: EndRoute = 'clear';
 /** The contract's words for whose chest it is (src/sim/contract/types.ts, ChestSource): tsc holds them to that list. */
@@ -172,14 +140,13 @@ describe('the first level comes to its end where the data says, in play', () => 
     const xp: Ride['xp'] = [];
     const xpFirst = { level: state.xp.level, current: state.xp.current };
     let told = 0;
-    const gems: GemStep[] = [];
-    const onGround = (): number => state.field.gems.reduce((sum, g) => sum + g.xp, 0);
+    // The experience on the ground, watched step by step (tests/data/gems-asked.ts).
+    const watch = new GemWatch(state);
     const hitAfterClose: number[] = [];
     const closes: Ride['closes'] = [];
     let closedAt = -1;
     for (let steps = 0; state.run.end === null && steps < cap; steps += 1) {
-      const lay = onGround();
-      const stood = new Map<number, Body>(state.enemies.map((e) => [e.id, { form: e.form, hpClass: e.hpClass }]));
+      watch.before();
       const open = state.run.overlay !== null;
       const tickBefore = state.clock.tick;
       const safeBefore = state.rider.safetyUntil;
@@ -204,26 +171,12 @@ describe('the first level comes to its end where the data says, in play', () => 
       // same step may move the world one tick on: the safety is counted from the tick of the close.
       if (open && state.run.overlay === null && state.run.phase === LIVE) { closedAt = tickBefore; closes.push({ tick: tickBefore, safeBefore, safeAfter: state.rider.safetyUntil }); }
       if (gave) xp.push({ tick: state.clock.tick, told, level: state.xp.level, current: state.xp.current });
-      const step: GemStep = { tick: state.clock.tick, moved: onGround() - lay, killed: [], uncredited: [], unknown: 0, cleared: false, left: [], settling: state.run.phase !== LIVE };
-      for (const e of report.events) {
-        if (e.type === 'pickupCollected' && e.size !== undefined) step.moved += e.amount;
-        if (e.type === 'fieldCleared') step.cleared = true;
-        if (e.type === 'enemyKilled') {
-          const body = stood.get(e.id);
-          if (!body) step.unknown += 1;
-          else (e.credit ? step.killed : step.uncredited).push(body);
-        }
-      }
-      if (step.cleared) {
-        const stands = new Set(state.enemies.map((e) => e.id));
-        for (const [id, body] of stood) if (!stands.has(id)) step.left.push(body);
-      }
-      if (step.moved !== 0 || step.cleared || step.unknown > 0 || step.killed.length + step.uncredited.length > 0) gems.push(step);
+      watch.after(report.events);
       const by = land * state.build.derived.goldMult;
       if (by < least) least = by;
       if (by > most) most = by;
     }
-    kept = { events, end: state.run.end, gold: state.gold, least, most, stored, carried, picked, xp, xpFirst, gems, hitAfterClose, closes };
+    kept = { events, end: state.run.end, gold: state.gold, least, most, stored, carried, picked, xp, xpFirst, gems: watch.steps, hitAfterClose, closes };
     return kept;
   }
 
@@ -469,13 +422,8 @@ describe('the first level comes to its end where the data says, in play', () => 
 
   it('charges each level what the plan\'s experience curve asks, at every step that gives experience', () => {
     const { events, xp, xpFirst } = ride();
-    const lines = readFileSync(join(__dirname, '..', '..', MODEL_OUTPUT), 'utf8').split('\n').filter((l) => l.startsWith(NEEDS_LINE));
-    if (lines.length !== 1) throw new Error(`${MODEL_OUTPUT} holds ${lines.length} lines that start "${NEEDS_LINE}"`);
-    const numbers = (text: string): number[] => (text.match(/\d[\d,]*/g) ?? []).map((n) => Number(n.replace(/,/g, '')));
-    const colon = lines[0]!.indexOf(':');
-    const [from, to] = numbers(lines[0]!.slice(0, colon)) as [number, number];
-    const needs = numbers(lines[0]!.slice(colon + 1));
-    expect(needs.length).toBe(to - from + 1);
+    // The levels' costs as the plan's model printed them (tests/data/gems-asked.ts, levelCosts: it stops by name where the line no longer reads so).
+    const { from, to, needs } = levelCosts();
     expect(needs.length).toBeGreaterThan(0);
     // He starts at the list's first level with nothing held.
     expect(xpFirst.level).toBe(from);
@@ -503,60 +451,12 @@ describe('the first level comes to its end where the data says, in play', () => 
 
   it('lays for each body he kills a gem of its own setting, and makes or loses no experience on the ground', () => {
     const { gems } = ride();
-    /** The setting a body's gem is worth, by its kind; null where the kind is not asked. It stops by name where the plan gives the class no setting. */
-    const names = new Map<string, number>();
-    let notAsked = 0;
-    const worth = (body: Body, count: boolean): number | null => {
-      if (NO_GEM.includes(body.form)) return 0;
-      const name = BY_ELITE.includes(body.form) ? 'xp_elite' : BY_CLASS.includes(body.form) ? `xp_${body.hpClass.toLowerCase()}` : null;
-      if (name === null) return null;
-      const value = S[name]?.value;
-      if (typeof value !== 'number') throw new Error(`a ${body.form} of the health class "${body.hpClass}" left the field and the data holds no number \`${name}\``);
-      if (count) names.set(name, (names.get(name) ?? 0) + 1);
-      return value;
-    };
-    /** The sum of what the bodies are worth; null where one of them is of a kind not asked. `count` keeps the tally of the settings asked by a kill. */
-    const sum = (bodies: readonly Body[], count = false): number | null => {
-      let total = 0;
-      for (const body of bodies) {
-        const w = worth(body, count);
-        if (w === null) { notAsked += 1; return null; }
-        total += w;
-      }
-      return total;
-    };
-    let exact = 0;
-    let clearings = 0;
-    let laidByClearings = 0;
-    let settled = 0;
-    let settlingSteps = 0;
-    for (const step of gems) {
-      const at = `tick ${step.tick}`;
-      const due = sum(step.killed, true);
-      if (due === null) continue;
-      if (step.settling) {
-        // A gem is told collected on one step of the settling and leaves the ground on a later one.
-        expect(step.uncredited.length + step.unknown, at).toBe(0);
-        settled += step.moved - due;
-        settlingSteps += 1;
-      } else if (step.cleared) {
-        const most = sum([...step.uncredited, ...step.left]);
-        if (most === null) continue;
-        expect(step.moved - due, at).toBeGreaterThanOrEqual(-1e-6);
-        expect(step.moved - due, at).toBeLessThanOrEqual(most + 1e-6);
-        clearings += 1;
-        laidByClearings += step.moved - due;
-      } else {
-        // In live play no body leaves a gem but by a kill the rider earned, and each stood before its step.
-        expect(step.uncredited.length + step.unknown, at).toBe(0);
-        expect(step.moved, `${at}: ${step.killed.map((b) => `${b.form} ${b.hpClass}`).join(', ')}`).toBeCloseTo(due, 6);
-        exact += 1;
-      }
-    }
-    expect(exact).toBeGreaterThan(0);
-    expect(settlingSteps).toBeGreaterThan(0);
-    expect(settled).toBeCloseTo(0, 6);
-    console.log(`first level whole, seed ${SEED}: the gems: ${exact} steps of live play asked to the setting (${[...names].map(([name, n]) => `\`${name}\` ${n}`).join(', ')}); ${clearings} clearings of the field laid ${laidByClearings.toFixed(1)} in all; ${settlingSteps} steps of the settling, ${settled.toFixed(6)} made or lost in them; ${notAsked} steps not asked for a kind the test does not name`);
+    // Every step is asked by tests/data/gems-asked.ts (askGems), which says at its head what is asked of each kind of step.
+    const tally = askGems(gems);
+    expect(tally.exact).toBeGreaterThan(0);
+    expect(tally.settlingSteps).toBeGreaterThan(0);
+    expect(tally.settled).toBeCloseTo(0, 6);
+    console.log(`first level whole, seed ${SEED}: the gems: ${gemsTold(tally)}`);
   }, RUNS_THE_LOOP_MS);
 
   it('lets no hit land on him sooner after a hand or a chest closes than overlay_safety_s, and holds him safe no longer than it', () => {
