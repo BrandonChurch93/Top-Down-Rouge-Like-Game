@@ -1,5 +1,866 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 87: THE LANDED MAIN (T56, c1274b26) MERGED UNDER J 79 TO J 86, MEASURED ANEW ON THE MERGED TREE; 15 OF THE 17 STORED RIDES MOVE (Dec 7, 2026, 7:41 AM MT)
+
+THE HEAD: agent/boss-39, this report over the merge bf9ee694aa1e510b6074fe02d13788e677daf9e7 (parents: J 86
+bfbb0491 and main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9). The merge was automatic: no path closed by
+hand, no conflict marker (rg over src/sim/boss, tests/sim/boss and this file: none). Never rebased, never
+forced. Every figure below was MEASURED on bf9ee694; this report is the one thing written after.
+
+WHAT THE ONE SHA HOLDS OVER MAIN (`git diff --stat c1274b26 bf9ee694`: 20 files, all mine; MEASURED):
+J 79 (the last resort of a refused giant), J 80 (O1300 the Quake of LA7 as one mark with its hole; O1849
+the readers), J 81 (O1826, tests), J 82 (O1827, a Charge ends on the solid's rim), J 83 (tests), J 84
+(tests), J 85 (the kept turn is local), J 86 (the key `pieces` dropped). Files of src: src/sim/boss/index.ts,
+beats.ts, breaker.ts, breaker-la7.ts. src/data/MANIFEST.json: NOT MOVED by me (the diff against main does
+not name it; main's own change of it came in with the merge).
+
+THE STORED RIDES (MEASURED, tests/capture/players-ride.test.ts in the lists run; main now stores 17):
+15 of the 17 fail, each at its checkpoint `bossWarning` (the tick the fight's bag is made: J 86's drop of
+the key). The 2 that pass never reach a boss: replays/la1-1-death-revive.json, replays/la1-1-death.json.
+The 15, by name:
+replays/la1-1-all-seed-0, replays/la1-1-none-seed-0, replays/la1-5-all-seed-0, replays/la7-5-all-seed-0
+(new on main with T56);
+judged/la1-1-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide;
+judged/la1-1-none-seed-20261203-phone-upright, -wide; judged/la1-10-all-seed-20261203-ipad;
+judged/la1-5-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide.
+NOT DONE: which of the 15 would move by PLAY alone (J 79, J 80, J 82, J 85) on the rides as T56 stored
+them anew: UNKNOWN. The count of J 86 (J 82's three by play) was MEASURED on the rides of main 82bb6099,
+which T56 has since made anew; the first fault of each ride now hides what comes after it. A scratch with
+the key put back tells it; it is run after this hand-in and said in one line.
+
+THE LISTS (MEASURED, alone, 7:19 to 7:36 AM): `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`: 296 files: 290 passed,
+1 failed, 5 skipped; 5,010 passed, 15 failed, 40 skipped, 13 todo; 989.17 s. The 15 are the 15 rides above
+and nothing else (no other FAIL line in the log).
+
+THE LATTICE OF LAND 8 (MEASURED, alone, 7:37 to 7:41 AM with the build): `STILL_KNIGHT=all nice npx vitest
+run tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`: 5 passed, 17 skipped, 190.72 s. The
+longest waits are J 85's and J 86's to the figure: LA8.3 8.95 s, LA8.6 8.95 s, LA8.8 7.50 s, LA8.9
+10.05 s; the drum lying 6.80 s all four; none lying 3.10, 3.10, 4.20, 3.25 s; loops with nothing told 80,
+80, 0, 9.
+
+tsc: `nice npx tsc --noEmit` exit 0. Build: `nice npm run build` exit 0, 996 files in dist.
+Picks: `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: 6 of index.ts in the code and not in the lead's
+file (l.757, l.1438, l.1462, l.1636, l.2849, l.2864), 6 in the file and no more in the code (l.783, l.789,
+l.794, l.1510, l.1680, l.2873); 2,977 picks in 635 files on both sides. Free disk 6012 MB.
+
+NOT DONE / NOT RUN:
+- The whole `npm test`: NOT RUN (the lead's standing word).
+- The other readers of stored rides outside my lists: NOT RUN; STATED red where they hold a ride to its
+  checkpoints, until the recording.
+- No ride stored by me. Not sent to A: the branch is red until the ONE recording.
+- Said plainly: the merge bf9ee694 was pushed at 7:19 AM before its runs (the 30-minute rule); nothing was
+  built on it.
+
+## J 86: THE KEY `pieces` OF THE FIGHT'S BAG IS DROPPED (the lead's word of 6:08 AM: NOW); A MOVER OF STORED RIDES: 14 OF THE 16 MOVE, FROM THE BOSS'S WARNING ON (Dec 7, 2026, 6:29 AM MT)
+
+THE HEAD: agent/boss-39, ONE commit over J 85 (90246c48): the drop, its tests and this report together.
+Its code and tests are 4 files, all mine: src/sim/boss/index.ts, src/sim/boss/beats.ts,
+tests/sim/boss/beats.test.ts, tests/sim/boss/breaker-la7.test.ts. Not src/data/MANIFEST.json. Never rebased,
+never forced. Every figure below was MEASURED on the working tree that this commit holds, before the commit
+was made (nothing but this report was written after the runs).
+
+THE WORD (the lead, 6:08 AM): "Build the key pieces drop now as ONE more sha over J 85, so that it stands
+before the capture builders ONE recording of the stored rides, and name it to him and to me when it is
+pushed."
+
+WHAT IS DROPPED (index.ts): the key `pieces` of BossOwn (always empty since the Quake's band became one
+hazard with a hole), its `pieces: []` where the bag is made, and its one reader: sayFight now hands
+sayMarks an empty list. With it goes the PICK that kept the key (the old l.107): one PICK fewer.
+No rule of the fight moves: no hazard, no clock, no place, no word said. What moves is the SHAPE of the
+state from the tick the bag is made (the boss's warning), so the hash of every stored ride that reaches a
+boss.
+
+RED FIRST (MEASURED, the tests alone over J 85's rule): the five asks of breaker-la7.test.ts that read
+`own(f).pieces` as empty now ask that the bag holds no such key (`not.toHaveProperty('pieces')`):
+`npx vitest run tests/sim/boss/breaker-la7.test.ts tests/sim/boss/beats.test.ts`: 1 file failed, 1 passed;
+11 failed, 67 passed (78). With the drop: 2 files passed, 78 passed. One mutant (the key put back where the
+bag is made): breaker-la7.test.ts 11 failed, 29 passed (40); restored (cmp with the kept copy: same).
+beats.test.ts: its helper `standing` no longer reads the key (it read an empty list): no ask of it changed.
+
+THE STORED RIDES (MEASURED, tests/capture/players-ride.test.ts in the lists run): 14 of the 16 fail, each at
+its checkpoint `bossWarning`, the first after the bag is made; the 2 that pass never reach a boss
+(replays/la1-1-death-revive.json, replays/la1-1-death.json). The 14, by name:
+replays/la1-1-all-seed-0, replays/la1-1-none-seed-0, replays/la1-5-all-seed-0;
+judged/la1-1-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide;
+judged/la1-1-none-seed-20261203-phone-upright, -wide; judged/la1-10-all-seed-20261203-ipad;
+judged/la1-5-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide.
+J 82's three (judged/la1-1-none-seed-20261202-ipad, judged/la1-1-none-seed-20261202-wide and
+judged/la1-1-none-seed-20261203-phone-upright, as J 84 names them) are among the 14 and now fail earlier, at
+the warning. All 14 are for the capture builder's ONE recording.
+
+THE LISTS (MEASURED, alone, 6:11 to 6:24 AM): `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`: 291 files: 285 passed,
+1 failed, 5 skipped; 4,979 passed, 14 failed, 40 skipped, 12 todo; 804.69 s. The 14 are the 14 rides above
+and nothing else. (J 85: 4,990 passed, 3 failed: the 11 more are the 11 rides this rev moves.)
+
+THE LATTICE OF LAND 8 (MEASURED, alone, 6:24 to 6:28 AM): `STILL_KNIGHT=all nice npx vitest run
+tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`: 5 passed, 17 skipped, 192.33 s. The longest
+waits are J 85's to the figure: LA8.3 8.95 s, LA8.6 8.95 s, LA8.8 7.50 s, LA8.9 10.05 s; the drum lying
+6.80 s all four; none lying 3.10, 3.10, 4.20, 3.25 s; loops with nothing told 80, 80, 0, 9.
+
+tsc: `nice npx tsc --noEmit` exit 0. Build: `nice npm run build` exit 0, 987 files in dist.
+Picks: `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: 7 of index.ts in the code and not in the lead's
+file (l.757, l.1438, l.1462, l.1636, l.2563, l.2849, l.2864): J 85's 8 less the one dropped, each 8 lines
+higher. Free disk 6,385 MB.
+
+NOT DONE / NOT RUN:
+- The whole `npm test`: NOT RUN (the lead's standing word).
+- The other readers of stored rides outside my lists (tests/sim/integration/stored-rides.test.ts,
+  tests/sim/director/walls-ride.test.ts, tests/capture/views.test.ts, the tools that replay): NOT RUN.
+  STATED: any of them that holds a ride to its checkpoints is red with this rev until the recording.
+- sayMarks keeps its parameter `silent` (beats.ts): the frame hands it an empty list, and a test of J2's
+  (tests/sim/boss/marksman-la7-lure.test.ts) calls it with five arguments, so dropping the parameter needs
+  a line of J2's. My pick: leave it; it is no state and moves no ride.
+- This rev does not go to A before the recording makes the branch green.
+
+## J 85: THE KEPT TURN IS LOCAL (the lead's ruling of 5:23 AM), RED FIRST AT THE PLACE OF LA8.3; A RULE MOVER; NO STORED RIDE MOVED BY IT (Dec 7, 2026, 6:06 AM MT)
+
+THE HEAD: agent/boss-39, ONE sha over J 84 (f50044b6): 4ea10833 (the tests, red), 946874fb (the rule and
+the tests as they stand), and this report. `git diff --stat f50044b6 946874fb` names 2 files, both mine:
+src/sim/boss/index.ts and tests/sim/boss/kept-turn.test.ts (new). Not src/data/MANIFEST.json. Never
+rebased, never forced.
+THE BRANCH STILL HOLDS J 82'S THREE REDS (the three stored rides J 82 moves, to be made anew by the
+capture builder in the round after): it does not go to A before they are green.
+
+THE RULING (the lead, 5:23 AM): "RULED: YES, CURE 4, your pick: the kept turn is dropped where the kept
+solid lies beyond the feelers length, the number read by name; red first at the place of LA8.3."
+
+THE RULE (index.ts, wayRound, l.2877; one line, `near`, l.2883): a boss or a giant that keeps a turn round
+a solid keeps it only while the clear ground between its body's rim and the solid's is no more than
+`ground_enemy_feeler_ahead_L` (the kit's `feelerAheadL`, read by name; no figure typed). Farther off the
+turn is dropped (the turn, its solid, and that it was turned once) and the way is felt for anew on the same
+tick. Within the feelers' length nothing is changed.
+  PICK, NEW (index.ts l.2872; BALANCE-feel.md l.331 and the ruling name the feelers' length and not from
+  where the solid's distance is taken): from the body's rim to the solid's rim, as every gap of a ground
+  body and a solid is taken (solidGap). To undo: drop `near`. HELD by a test and a mutant (K5).
+
+RED FIRST (4ea10833, `npx vitest run tests/sim/boss/kept-turn.test.ts`: 2 failed of 2):
+  - a boss put back from the solid it keeps a turn round walked square to the way at the knight (fight 0,
+    off -1: 0.153 of its step along the way, 1 asked);
+  - the place of LA8.3 (the knight still at (12.36, -17.64), the worst place of J 83's lattice): the Titan
+    ended the two rests farther from him than it began them: 5.149 to 5.156 L, 5.156 to 5.173 L.
+THE TESTS AS THEY STAND (946874fb, tests/sim/boss/kept-turn.test.ts, 3 tests; the bound is the kit's
+number read by name, the places are a grid of the test's own):
+  1. beyond the feelers' reach by one step of the grid (2 fights, the solid on the way and to either side):
+     the next step it walks is straight at the knight, the solid still between them;
+  2. within the feelers' reach by one step of the grid: the turn is kept, a side the ring's wall turned it
+     to as well (the turn, its solid and "turned once" stand, and the step goes along that side);
+  3. the place of LA8.3 on the level's real field, 4 loops: every rest in an attack's place, not given
+     ground in, begun with the drum beyond the feelers, ends nearer the knight than it began. MEASURED now:
+     1 such rest, 5.109 L from him, then 2.548 L.
+  MUTANTS (/tmp/j82/mut85.py over kept-turn, steer, charge-short-lane; 11 tests): 5 of 5 RED. K1 the turn
+  kept however far (the cure undone): 2 failed. K2 kept only beyond the feelers: 3 failed. K3 no turn kept
+  at all: 1 failed. K4 kept only in touch: 1 failed. K5 the distance taken from the body's middle: 1
+  failed. (Before test 2 was written K3, K4 and K5 lived: that is why it was written.)
+
+CLAUSE (a), THE WHOLE LATTICE OF LAND 8 AGAIN, ALONE, niced, on 946874fb: `STILL_KNIGHT=all nice npx
+vitest run tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`: 5 passed, 17 skipped, 188.58 s.
+NO WAIT GROWS. Beside J 83's (and J 84's, the same):
+  | field | longest wait, J 83 | now | with the drum lying | with none lying, J 83 | now | a loop with nothing told, J 83 | now |
+  | LA8.3 | 8.95 s | 8.95 s (the knight at (-12.64, -16.64)) | 6.80, 6.80 | 3.10 | 3.10 | 80 | 80 |
+  | LA8.6 | 8.95 s | 8.95 s | 6.80, 6.80 | 3.10 | 3.10 | 80 | 80 |
+  | LA8.8 | 7.50 s | 7.50 s | 6.80, 6.80 | 4.20 | 4.20 | 0 | 0 |
+  | LA8.9 | 11.15 s | 10.05 s (the knight at (-16.64, -13.64)) | 6.80, 6.80 | 4.35 | 3.25 | 10 | 9 |
+  The bounds of J 83 are unmoved (6.80; 4.75, 4.75, 5.85, 5.85). The 8.95 s of LA8.3 stands, now read at
+  another place: the place of the trace, (12.36, -17.64), is no longer the worst.
+
+CLAUSE (b), WHAT MOVES IN MY LISTS, BY NAME (the printed lines of the lists on f50044b6's tree, bf165a80,
+set beside those on 946874fb, every line but the times):
+  - NO TEST CHANGES ITS RESULT. The lists: 291 files (290 and the new one), the same three reds.
+  - tests/sim/boss/breaker-la2-ride.test.ts, the played ride of LA2.7, fight 0, seed 20261202: it plays on
+    otherwise from the seam shown at world tick 54695 on (the next was at 56088, now at 56217); its states
+    still come to "crossed", "returned"; the test passes. So the kept turn from afar is met in land 2 as
+    well: my UNKNOWN of J 84 is answered.
+  - tests/sim/boss/steer.test.ts, its printed line: "the longest walk round took 21% of a walk once
+    round" is now 23%. ONE of its 72 cases walks longer (STATED, a scratch): the giant, a Long prop lying
+    square to the way, its middle on the way, walking up: 103 ticks walked before, 112 now, of 487 allowed.
+    It is the ruling at work: beyond the feelers the giant drops the turn, walks at the knight and feels
+    the prop anew. Said here because it is a walk that grew, though no wait of the lattice did.
+  - STORED RIDES: NONE MOVED BY THIS REV. Of the 16, 13 play as recorded (tests/capture/players-ride.test.ts,
+    green, MEASURED). The three that J 82 moves fail at the same checkpoints with the same played hashes
+    as on J 84 (MEASURED: 5f7b5956d8cc0b3a at step 45459, f6be606dff4e04a8 at step 43979,
+    ccb14d6fae38f388 at step 38377); played to their last step with the cure and without it they end in
+    the same hash each (STATED, a scratch: f8d40f490a12dceb, 8ba1b6873affb2bd, 6271c35cb66dffb0).
+
+CLAUSE (c): one sha over J 84, this head.
+
+CLAUSE (d), ONE LINE: wayRound of src/sim/boss/index.ts (l.2877) is the bosses' alone: walk() alone calls
+it (l.2826), for the Breaker in its rests and a giant in its rests and its approach; the five roles keep
+their turns by roundSolids of role.ts (J2's), and every other ground foe by the enemies' module's own
+wayRound (src/sim/enemies/index.ts l.1056, D's), which keeps a turn "until the goal opens" with no bound
+of distance either. Neither is touched. Whether either shows the fault is UNKNOWN: read, not run. D's
+walks straight at a goal that lies in the kept solid (goalIn), which is the case that made mine a stand.
+
+MEASURED ON 946874fb (the report commit over it holds no code):
+  - the lattice: above.
+  - MY LISTS, ALONE, niced, after it: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+    tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`: 291 files: 285 passed,
+    1 failed, 5 skipped; 4,990 passed, 3 failed, 40 skipped, 12 todo; 750.80 s. The three reds are J 82's
+    three stored rides, as on J 84.
+  - `nice npx tsc --noEmit`: 0. `nice npm run build`: 0, 987 files in dist.
+  - `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: 8 of src/sim/boss/index.ts not in the lead's file
+    (l.107, l.765, l.1446, l.1470, l.1644, l.2571, l.2857, l.2872): the 6 of J 84, the NEW one (l.2872),
+    and wayRound's old PICK (l.2857), worded no otherwise but counted anew because the ruling's note now
+    follows it in the same comment.
+  - The trailer check over main 82bb6099: no commit with an empty field (read before each push).
+  - Free disk 6,387 MB.
+NOT RUN: the whole `npm test` (the lead's order of Dec 6, 3:36 AM).
+SAID PLAINLY: 946874fb was pushed at 5:42 AM (the time of the push in my clone), before its lattice and lists were run, for the rule of a push
+every 30 minutes; it was handed to nobody before this report.
+
+NOT DONE: the key `pieces` stays (index.ts l.107) until the round that records rides anew is called;
+O1512's rest; the lattice of the places with no room for each later land with a lunging giant; the twins
+of the kept turn in role.ts and in the enemies' module are not mine and not looked into beyond reading.
+
+## J 84: THE TWIN'S SECOND RUN HELD BY ITS OWN TEST; THE THREE RED RIDES PROBED; THE TRACE OF THE PLACES RESTED FOR WITH NO DRUM LYING (MY READING WAS WRONG); A LOOSE WORD MENDED (Dec 7, 2026, 5:19 AM MT)
+
+THE HEAD: agent/boss-39, over J 82 (33c87d95, the rule mover and mover of stored rides) with J 83
+(b55afb65) merged in: 17f85bf1 (the merge), bf165a80 (the tests of this rev), and this report. TESTS
+ALONE since J 82: `git diff --stat 33c87d95 bf165a80 -- src` names nothing. No rule moved in this rev, no
+stored ride, not src/data/MANIFEST.json. Never rebased, never forced after a push.
+SAID PLAINLY, THE MERGE: my first merge commit (bd1f114f, never pushed) held the conflict's markers in
+this report, because a step of my script failed and the commit went on. I rebuilt the report's top from
+both sides and amended the commit before any push: what was pushed is 17f85bf1 alone. My scripts now stop
+at a failed step.
+THE BRANCH STILL HOLDS J 82'S THREE REDS (the three stored rides it moves): it does not go to A.
+
+(a) THE TWIN'S SECOND RUN (the lead, 4:28 AM: "the Twins second run gets a test of its own").
+tests/sim/boss/run-stop.test.ts, "the second run of a Twin Charge stopped by a prop: it leans on the prop,
+in it by nothing": 48 ways; the first run is told from the ring's west at a knight on its middle and runs
+free; on the first run's last tick a Medium prop is put in the second way and the knight beyond it; the
+second run is told (`own.run` 1), stopped by the prop, and at the Wall Stun the Titan's rim is on the
+prop's rim within the arithmetic's own width. No number of the game typed.
+  MEASURED (before the commit, the same two files): `npx vitest run tests/sim/boss/run-stop.test.ts`:
+  5 passed. MUTANTS (/tmp/j82/mut84.py over run-stop, breaker-la8, charge-short-lane and the twin tests,
+  60 tests): 3 of 3 RED. S1 no rim at a Twin's second run's end: 1 failed (the new test). S2 none at its
+  first run's end: 1 failed. S3 none at all: 3 failed.
+
+(b) THE THREE RED RIDES (the lead, 4:28 AM: "where in each of the three red rides the Charge is stopped,
+probed and not stated, one line each (step, the solid, the lane)"). Each ride played from its file on the
+tree WITHOUT J 82's mend, by a scratch (no test holds it: STATED by the lead's rule of Dec 5). "After step
+N" = N calls of step() played when the run ended. In each the Ogre's Charge is stopped by a prop between
+the last equal checkpoint and the first that differs, the Ogre is left in the prop by about 9.31e-10 L,
+and the Wall Stun follows:
+  - judged/la1-1-none-seed-20261202-ipad.json: after step 44919 (world tick 44271); the LONG prop id 473
+    (a capsule); the lane 5.6204 L, aim 1.4798, toWall; it ends at (131.171, 47.954), in the prop by
+    9.3112e-10 L. Checkpoints 117 at step 44859 (equal), 118 at step 45459 (the first to differ).
+  - judged/la1-1-none-seed-20261202-wide.json: after step 43711 (world tick 43001); the LONG prop id 19
+    (a capsule); the lane 1.7380 L, aim -0.1359, toWall; it ends at (-10.023, 24.370), in the prop by
+    9.3133e-10 L. Checkpoints 117 at step 43379, 118 at step 43979 (before J 75's own red at 119, step
+    44579).
+  - judged/la1-1-none-seed-20261203-phone-upright.json: after step 38134 (world tick 37222); the MEDIUM
+    prop id 3 (a circle, r 1); the lane 7.0502 L, aim -2.6855, toWall; it ends at (13.064, 2.088), in the
+    prop by 9.3134e-10 L. Checkpoints 124 at step 37777, 125 at step 38377.
+
+(c) THE TRACE (the lead, 4:52 AM: "trace why at the two worst places the Charges and the Twins places are
+rested for with no drum lying; your reading (no run at the wall) is not a finding until traced").
+MY READING WAS WRONG. It is no wall. Traced tick by tick by a scratch on bf165a80 (no test holds it:
+STATED), the knight still at the two worst places, times since the fight began:
+  THE NEAR CAUSE, both places: the Titan stands against a PILLAR of the Courtyard, and the pillar cuts the
+  lane under the front that hurts (`boss_leading_edge_L`, 1 L): no run, by the lead's ruling of Dec 6,
+  9:35 PM (index.ts l.2575; ENEMIES-bosses.md l.262). A pillar is no wall, so it does not give ground
+  (leansOnWall): it walks on round the pillar in the rest.
+  LA8.3, the knight at (11.632, -17.640), pillar 5 a circle at (12.5, -12.5), r 0.55:
+  - 17.08 s and 19.63 s (the drum lying, at (11.418, -17.539), beside him): the Quake's place and the
+    Charge's fail the way out; the Titan gives ground toward the ring's middle. The ring's middle lies
+    0.959 L from pillar 5's middle, nearer than the two radii (1.15 L): it ends leaning on the pillar,
+    at (11.350, -12.499), at 20.73 s.
+  - 20.73 s (the Smash's place, he is 5.15 L off, beyond its 3.5 L: a Charge) and 21.83 s (the Quake's
+    place: no way out, the plain Charge in its place): lane 0, the body's side would pass 0.0018 and
+    0.0022 L into the pillar; no run, not given. In these two rests (1.65 s) it is to walk at him and
+    walks 0.024 L: `round` -1, `roundOf` 2, the DRUM. See F1.
+  - 22.38 s: the opening, it stands. The drum is gone at 23.33 s.
+  - 24.38 s (THE PLACE ASKED FOR, the Charge's, no drum lying): it still stands on the pillar, at
+    (11.349, -12.515); the pillar's middle is 0.0477 L along the aim and 1.149707 L beside it, the two
+    radii 1.15: the body's side would pass 0.00029 L into it, 87.6 degrees off the aim. Lane 0: no run.
+    The turn round the drum is dropped (the drum is gone), it walks at once (0.04 L a tick), and the
+    Smash is told at 25.48 s from (11.492, -15.111).
+  LA8.9, the knight at (-17.148, 12.613) after a shove, pillar 7 a circle at (-12.5, 12.5), r 0.55:
+  - 22.42 s to 24.62 s (the drum lying by him): `roundOf` 1, the DRUM, 5.8 L away: the Titan walks
+    from (-11.350, 12.483) to (-11.880, 14.965), 2.5 L square to the way at him. See F1.
+  - 24.62 s: the Quake's place fails the way out: it gives ground toward the ring's middle, back past
+    pillar 7. The drum is gone at 25.02 s.
+  - 25.72 s (THE TWIN'S PLACE, no drum lying): the Titan at (-11.364, 12.683), pillar 7 between it and
+    him (8.8 degrees off the aim, the body would be 0.97 L in it): lane 0, no run. It walks round in the
+    rest, then the opening (2 s, it stands).
+  - 28.27 s (THE CHARGE'S PLACE, no drum lying): the Titan at (-12.181, 13.629), 0.0234 L from pillar 7,
+    which lies beside the aim (62.9 degrees off, the body's side 0.106 L in it): lane 0.0484 L, under the
+    front: no run. It walks on, and the Smash is told at 29.37 s. From the drum's end to that tell 4.35 s:
+    the figure of J 83's test.
+  - The same pillar refusal with no drum ever laid: 4.77 s, the first loop's second place (he is 5.36 L
+    off, a Charge): the first Charge ended in a Wall Stun on pillar 7, which stands between them (10
+    degrees off the aim): no run; it walks round, the Quake is told at 5.87 s. The rule as ruled.
+
+SAID APART: WHAT IN THIS IS A FAULT OF THE RULE. NO CURE IS BUILT.
+  F1, A FAULT, MINE (index.ts, wayRound, l.2867; its PICK at l.2862 to l.2863: "The side is kept as the
+  turn round that solid until the goal opens"). The kept turn is walked however far the body stands from
+  the kept solid. Where the kept solid is the drum lying at the knight, the goal (the Titan's stop by him)
+  lies in the drum and cannot open while the drum lies; a Titan that gave ground and comes back to its
+  walk goes along the drum's edge from 5 L away, which is square to the way at him: at LA8.3 into pillar
+  5, where it stood for 1.65 s of rests; at LA8.9 2.5 L sideways. The plan: ENEMIES-behaviours.md l.25
+  "walks straight if clear, and otherwise keeps the nearer free side of a solid object until the goal
+  opens"; BALANCE-feel.md l.331 "lightweight local avoidance (tangent slide plus two forward feeler rays
+  at `1.2 L` ahead"; boss-cards/LA8-dawnreach-terrace.md l.58 "The Titan walks at you along that line".
+  The plan's avoidance is local, by feelers 1.2 L long; a turn kept round a solid 5 L off is not.
+  MY PICK OF A CURE (not built, on the lead's word alone): the kept turn is dropped on a tick on which
+  the kept solid lies farther from the body than the feelers' length (the kit's number); red first at
+  LA8.3's place. A rule mover; whether it moves a stored ride is UNKNOWN until it is run. Whether the
+  kept turn from afar is met in a land without the drum is UNKNOWN: with a prop the goal opens once the
+  body is round it, so there it would be a wide way round and no stand.
+  F2, NOT A FAULT OF THE RULE'S LETTER, A READING FOR THE LEAD: at 24.38 s of LA8.3 the Charge is refused
+  for a pillar that lies beside the body (87.6 degrees off the aim) and that the run would graze by
+  0.00029 L. The ruling's letter holds it ("a solid that leaves the lane shorter than that front leaves no
+  run"); runMeets already forgives the arithmetic's own width (9.3e-10 L) and no more. MY PICK: leave it;
+  with F1 cured the Titan no longer stands there.
+  F3, NOT A FAULT: giving ground toward the ring's middle parks the Titan on a pillar where the middle
+  lies in the pillar's reach (LA8.3: 0.959 L against 1.15). BUILD-55 leaves the how to the builder. MY
+  PICK: leave it.
+
+(d) THE LOOSE WORD: tests/sim/boss/still-knight-lands.test.ts prints "held to X s at the most" (it said
+"held under"), and its head says "at the most". The bound is unmoved.
+
+MEASURED ON bf165a80 (the tree of this rev; the report commit over it holds no code):
+  - THE WHOLE LATTICE OF LAND 8, ALONE, niced: `STILL_KNIGHT=all nice npx vitest run
+    tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`: 1 file passed; 5 passed, 17 skipped;
+    185.67 s. With the low solid lying 6.80 s at the most in all four (held to 6.80); with none lying
+    3.10, 3.10, 4.20, 4.35 s (held to 4.75, 4.75, 5.85, 5.85); the longest waits 8.95 (LA8.3), 8.95
+    (LA8.6), 7.50 (LA8.8), 11.15 s (LA8.9). The same figures as on J 83's tree: J 82's mend moves none.
+  - MY LISTS, ALONE, niced, after it: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+    tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`: 290 files: 284 passed,
+    1 failed, 5 skipped; 4,987 passed, 3 failed, 40 skipped, 12 todo; 759.13 s. THE THREE REDS are J 82's
+    three stored rides (tests/capture/players-ride.test.ts): 20261202-ipad (checkpoint 118 of 120, step
+    45459), 20261202-wide (118 of 121, step 43979), 20261203-phone-upright (125 of 127, step 38377).
+  - `nice npx tsc --noEmit`: 0. `nice npm run build`: 0, 987 files in dist.
+  - `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: the same 6 of src/sim/boss/index.ts not in the
+    lead's file (l.107, l.765, l.1446, l.1470, l.1644, l.2571). No new PICK in this rev.
+  - The trailer check over main 82bb6099: no commit with an empty field (read before each push).
+  - Free disk 6,392 MB.
+NOT RUN: the whole `npm test` (the lead's order of Dec 6, 3:36 AM).
+STATED, NOT MEASURED BY A TEST: every figure of (b) and of (c): a scratch's, kept in /tmp and not in the
+tree.
+
+NOT DONE: no cure of F1 (the lead's word first); the key `pieces` stays (index.ts l.107) until the round
+that records rides anew is called; O1512's rest; the lattice of the places with no room for each later
+land with a lunging giant.
+
+## J 83: THE LEAD'S TWO CLAUSES ON LAND 8'S DRUM: THE WAIT HELD IN ITS TWO PARTS BY THE KIT'S NUMBERS; J 49's TIMES SET RIGHT (Dec 7, 2026, 4:51 AM MT)
+
+THE HEAD: agent/boss-j83, ONE sha over J 81 (321c4565, TAKEN by the lead's mail of 4:25 AM), apart from
+J 82 (agent/boss-39, a mover of stored rides) so that it can be taken without it: dd64b495 (the tests) and
+this report. TESTS ALONE: `git diff --stat 321c4565 dd64b495` names 2 files, both tests of my piece
+(tests/sim/boss/still-knight-lands.test.ts, tests/sim/boss/still-knight-measure.ts). No source file, no
+rule, no stored ride, not src/data/MANIFEST.json. Never rebased, never forced.
+
+CLAUSE 1 (the lead, 4:25 AM: "the bound in your test is made from the numbers of the kit (the life of the
+drum and the longest way to the next tell), no figure of the game typed in the test: say in one line that
+it is so, or make it so red first").
+- IT WAS NOT SO: J 81's test held no time at all (its head said "No time is held"), and typed none.
+- IT IS SO NOW (dd64b495). A time between two attacks is held in its two parts, in ticks, each under a
+  bound made of numbers read by name (still-knight-lands.test.ts, `waitBounds`, l.80):
+  - with the low solid lying in the field: `titan.drum_life_s` less the Smash's recovery (the kit's
+    `breaker.smash.recoveryS`). The drum is laid as the Smash's strike ends, the recovery follows, and the
+    measure counts a wait from the recovery's end;
+  - with none lying (once it is gone, or none laid): one whole loop of places rested for: for each place
+    but the last the rest that takes its place and the loop's own rest, at the last the rest and the
+    opening (the land's rest of `boss_rest_by_land_s`, `boss_opening_s`; the count of places read on the
+    ride, the bag's step).
+  The measure (still-knight-measure.ts) gains `Ride.steps`, `Ride.lowTicks`, `Ride.clearTicks` and the
+  Tally's the same with the knight's place of each. The control test holds the first bound MET TO THE TICK
+  (`toBe`), and the second met by a wait longer than nothing.
+- "RED FIRST" COULD NOT BE HAD HONESTLY: the rules already keep both bounds, so the hold was green at its
+  birth. Its red is the mutants', MEASURED (`python3 /tmp/j82/mut83.py`, each against
+  `still-knight-lands.test.ts -t "LA8|control"` on the thin lattice, /tmp/j82/mut83.log), 7 of 7 RED:
+  W1 the drum lies half again as long (5 failed; 10.80 s against 6.80 s). W2 a quarter again as long
+  (5 failed; 8.80 s). W3 a rest in an attack's place three rests long (4 failed; 6.60 s against 5.85 s).
+  W4 the opening twice as long as the kit has it (4 failed; 5.10 s against 4.75 s, 6.20 s against 5.85 s).
+  W5 the Smash recovers half as long (5 failed; 7.40 s). W6 the measure counts no tick with the solid
+  lying (1 failed, the control). W7 the measure counts no tick with none lying (1 failed, the control).
+  ONLY THE NEW HOLDS BITE W2 AND W5: every red line of theirs in the log is a new hold's ("a wait with its
+  low solid lying", the control's "to be 408"); and W2 passed the first draft of this rev (J 81's holds and
+  one bound of the two parts' sum), MEASURED, which is why the bound was cut in two.
+- MEASURED on dd64b495, THE WHOLE LATTICE OF LAND 8, ALONE (`STILL_KNIGHT=all nice npx vitest run
+  tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`, /tmp/j82/all8.log): 5 passed, 17 skipped,
+  187.90 s.
+  | fight | places | longest wait | with the drum lying, bound | with none lying, bound |
+  | --- | --- | --- | --- | --- |
+  | LA8.3 fight 2, the Breaker, Courtyard, 3 places a loop | 1,345 | 8.95 s | 6.80 s, 6.80 s | 3.10 s, 4.75 s |
+  | LA8.6 fight 1, the Breaker, Courtyard, 3 places | 1,345 | 8.95 s | 6.80 s, 6.80 s | 3.10 s, 4.75 s |
+  | LA8.8 fight 0, the stronger, Bridge, 4 places | 293 | 7.50 s | 6.80 s, 6.80 s | 4.20 s, 5.85 s |
+  | LA8.9 fight 1, the stronger, Courtyard, 4 places | 1,345 | 11.15 s | 6.80 s, 6.80 s | 4.35 s, 5.85 s |
+  The other counts are J 81's to the figure (80, 80, 0, 11 places with a bare loop; 0 and 0 in the two holds).
+- THE LEAD'S READING ("8.95 s and 11.15 s I take to be the life of the drum and what follows it until the
+  next tell ... say so if it is otherwise"): IT IS SO BUT FOR ITS START. The wait is counted from the end
+  of the Smash's recovery, 1.2 s after the drum is laid, so the drum's part is 6.80 s and not 8.0 s:
+  8.95 s = 6.80 s + 2.15 s and 11.15 s = 6.80 s + 4.35 s.
+  What follows the drum, STATED from one scratch trace of each place (not kept): at LA8.3 (12.36, -17.64)
+  the drum is gone 1.05 s before an opening ends, then the Charge's place is rested for (two rests) and the
+  Smash is told; at LA8.9 (-16.64, 13.36) it is gone 0.15 s before a rest ends, then the loop's rest, the
+  Twin's place rested for and the opening, the Charge's place rested for (two rests), and the Smash is told.
+  UNKNOWN: why the Charge's and the Twin's places are rested for there with no drum lying (my reading, not
+  traced: the Titan at the wall has no run); it is the part J 81 named "the stricter cause does not hold".
+- A LOOSE WORD OF MINE in the test's printed line: "held under 6.80 s" where the hold is "at the most"
+  (`toBeLessThanOrEqual`). The hold is right; the word is left, so that the sha stays the measured one.
+
+CLAUSE 2 ("where the 7.85 and 10.05 s of J 49 stand in your report or in a comment, set them right with
+the reason you gave me").
+- IN A COMMENT: none. `rg "7\.85|10\.05" src/sim/boss tests/sim/boss` names no line (read before this rev).
+- IN THIS REPORT: 5 notes "[SET RIGHT Dec 7, 2026 (J 83 ...)]", one under each place the two times stand
+  for land 8's still knight: the flag's whole lattice on T44's union; J 50; J 49 (one note for its item's
+  three mentions); J 48 (the table's row); J 47 (the finding's paragraph, where the times BEFORE the mend
+  are named UNKNOWN the same way). Each says: cut short by the ride's end; 8.95 s and 11.15 s uncut on
+  c5e09c9d (J 81, MEASURED); the uncut time on that section's own tree was never measured. Nothing of the
+  old text is taken out. J 81's own lines (its thin band's 7.85 s is of the uncut measure, on the band) stand.
+
+MEASURED ON dd64b495 (the lists ALONE, niced; the whole npm test NOT RUN, the lead's rule of Dec 6, 3:36 AM):
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`: 290 files: 284 passed, 1 failed, 5 skipped; tests 4,984 passed,
+  1 failed, 40 skipped, 13 todo (5,038); 764.35 s. The same counts as J 81 (no test is new: holds were
+  added to tests that stood).
+- THE ONE RED is J 75's known one, as on J 81: players-ride, judged/la1-1-none-seed-20261202-wide.json,
+  118 of 121 checkpoints equal, checkpoint 119, step 44579 (world tick 43869), recorded 532fe1334b73636c,
+  played 5391d85ed4ce3c6f. It waits on T56's recording. No test of this rev is in it.
+- `nice npx tsc --noEmit`: 0. `nice npm run build`: 0, 987 files in dist.
+- `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: 6 of index.ts in the code and not in the file
+  (l.107, l.765, l.1446, l.1470, l.1644, l.2560): J 81's 6, NONE NEW.
+- Free disk: 6,396 MB.
+
+PICKS: none new.
+
+NOT DONE:
+- agent/boss-39 (J 82) does not hold this sha yet: I merge it there after this mail (a merge commit with
+  the trailer, the report's top closed by hand), and say the merge's sha with J 84.
+- Owed by the lead's mail of 4:28 AM, next, over J 82: the Twin's second run gets a test of its own; where
+  in each of the three red rides the Charge is stopped, probed.
+- Why a place is rested for with no drum lying at the two places above: not traced.
+
+## J 82: O1827, A BREAKER'S CHARGE THAT A SOLID STOPS ENDS ON THE SOLID'S RIM, RED FIRST; A MOVER OF STORED RIDES (Dec 7, 2026, 4:25 AM MT)
+
+THE HEAD: agent/boss-39. Over J 81 (321c4565): 12d42b9c (the red, a test alone), 31db536f (the rule and
+its tests) and this report. Never rebased, never forced. FOR THE NEXT ROUND THAT RECORDS RIDES ANEW, as my
+line to the lead of 3:23 AM said: it is a RULE MOVER and a MOVER OF STORED RIDES. J 81 (321c4565) lies
+under it whole and can be taken alone by its sha. Not sent to A: the head holds reds (the stored rides).
+`git diff --stat 321c4565 31db536f`: 3 files (src/sim/boss/index.ts, tests/sim/boss/run-stop.test.ts,
+tests/sim/boss/breaker-la8.test.ts). Not src/data/MANIFEST.json, no stored ride, no file of another's.
+
+THE ROW (work/OWED.md, O1827): "The Breaker's Charge stopped by a prop: its rim was taken out again and
+its test is a todo."
+
+WHAT WAS WRONG, MEASURED BEFORE THE MEND (a scratch copy of the test, not kept; the test of 12d42b9c
+holds the first figure, so the rest is STATED until read below):
+- The Ogre of land 1, a Medium prop in its lane, 48 ways round the ring: its Charge stopped by the prop
+  ended IN the prop by 9.3132e-10 L in 48 of 48 ways (the width the run's end is asked by, EDGE).
+- With the knight then set against its other side, its next Charge, away from the prop, was rested for
+  (no tell, a rest in its place) in 27 of the 48. With the knight 0.001 L off its body the Ogre's walk
+  seats it again and nothing is refused: the fault needs the knight to press on it.
+- RED FIRST, MEASURED on 12d42b9c: `npx vitest run tests/sim/boss/run-stop.test.ts`: 1 failed, 1 passed
+  of 2 ("in the prop by nothing: expected -9.31322685637781e-10"); tsc 0.
+
+THE MEND (src/sim/boss/index.ts, 31db536f):
+- `runSolids(state, fight, boss)` (l.2487): the solids a run is asked by, those that stop the body less
+  the low things of the land's signature. It is the filter `runMeets` had, lifted out word for word, and
+  `runMeets` (l.2493) reads it. The drum's PICK comment moved with it (the same pick, no new one).
+- The strike tick of `charge` and `twin` (l.3363): on the run's last tick `endOnRim(runSolids(...), boss)`.
+  It is the lunge's own setting-out (the contract's moveRound with no step), over the solids the run was
+  asked by; a body clear of them stands where it stood, bit for bit.
+- That is the whole of the source change: 1 new line of rule, 1 function lifted out, comments.
+
+A FAULT OF MY OWN RED SHA, SAID PLAINLY: the test of 12d42b9c asked the next Charge's whole lane from the
+body's radius; the lane is from the front, which is the hurt radius (index.ts, `front`). 31db536f mends
+the test's line (`b.hurtRadius`). The red of 12d42b9c was the gap's line before that line, so the red
+was a true red; the second line would have been a false one after the mend.
+
+THE TESTS (31db536f):
+- run-stop.test.ts l.131: the todo is a test. 48 ways: the Charge stopped by a prop ends on it, the gap
+  within the file's hair either way; with the knight against its other side the next loop's first place is
+  a tell of the Charge with its whole lane.
+- run-stop.test.ts l.194: the stronger Ogre's Twin Charge, first run, 48 ways: on the prop, in it by nothing.
+- run-stop.test.ts l.230: a Charge no solid stops, a Medium prop a hair clear of its body's way: the end
+  is the same to the bit as with no prop.
+- breaker-la8.test.ts l.962: land 8, a Titan's Charge whose run ENDS on a lying drum: the Titan stands on
+  the drum deeper than a hair and stands, to the bit, where it stands with no drum there.
+
+MUTANTS, MEASURED (`python3 /tmp/j82/mut.py`, each over run-stop, breaker-la8 and charge-short-lane
+tests, 48 tests): 6 of 7 RED, 1 survivor that is the same rule.
+- R1 no rim at a run's end: 2 failed. R2 the rim for the Charge alone: 1 failed. R3 for the Twin alone:
+  1 failed. R4 the rim over every solid, the low drum with them: 1 failed (the new land 8 test; before
+  that test this mutant passed 39 of 39). R6 the run asked by the low drum too: 4 failed. R7 the rim a
+  hair off the solid: 3 failed.
+- R5 "the rim on the last two ticks" (`tick + 2 >= own.until`): 48 passed. STATED why: a tick before its
+  last the body is clear of the solid that stops it, and a setting-out of nothing moves nothing; the last
+  tick is still set out. Not a hole of the tests.
+
+MEASURED ON 31db536f (the lists ALONE, niced; the whole npm test NOT RUN, the lead's rule of Dec 6, 3:36 AM):
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`: 290 files: 284 passed, 1 failed, 5 skipped; tests 4,986 passed,
+  3 failed, 40 skipped, 12 todo (5,041); 746.12 s.
+- THE 3 REDS are 3 of the 16 stored rides of tests/capture/players-ride.test.ts, each "plays again
+  otherwise than its checkpoints":
+  - judged/la1-1-none-seed-20261202-ipad.json: 117 of 120 equal; checkpoint 118, step 45459 (world tick
+    44811), recorded f221dec8a82d8685, played 5f7b5956d8cc0b3a.
+  - judged/la1-1-none-seed-20261202-wide.json: 117 of 121 equal; checkpoint 118, step 43979 (world tick
+    43269), recorded 73bf5448fcb0e100, played f6be606dff4e04a8; "the end differs: played null". This is
+    the ride J 75 already moved (it was red on J 81 at checkpoint 119, step 44579); it now parts a
+    checkpoint sooner.
+  - judged/la1-1-none-seed-20261203-phone-upright.json: 124 of 127 equal; checkpoint 125, step 38377
+    (world tick 37465), recorded 9a37bad8713c92de, played ccb14d6fae38f388.
+  The other 13 stored rides passed. On J 81 (321c4565) the same lists had 1 red (the wide ride): so this
+  rev moves 2 rides more and the wide ride sooner.
+- STATED, not probed: that each of the three parts where a solid stops the Ogre's Charge. The reason: the
+  one new line of rule moves a body only where a run's last tick leaves it in a solid the run was asked
+  by; all three are rides of LA1.1, the Ogre's level, as the two the rim moved on Dec 4 were.
+- `nice npx tsc --noEmit`: 0. `nice npm run build`: 0, 987 files in dist.
+- `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: 6 of index.ts in the code and not in the file
+  (l.107, l.765, l.1446, l.1470, l.1644, l.2571): the same 6 as J 81 (its l.2560 is l.2571 now), NONE NEW.
+- Trailer check over main 82bb6099: 25 commits, 0 with an empty field (read before the push of 31db536f).
+- Free disk: 6,400 MB.
+
+PICKS: none new.
+
+NOT DONE:
+- The stored rides are not recorded anew (the lead's: "Record no stored rides yourselves").
+- The key `pieces` (index.ts l.107) is not dropped: ruled for the round that records rides anew, to be
+  named to the capture builder when that round is called. It can ride with this rev then.
+- The second run of a Twin Charge stopped by a prop has no test of its own (the first run has; the line
+  of rule is the same for both).
+- Where in each of the three rides the Charge is stopped: not probed (STATED above).
+- O1512's rest: a read of the rides after T56's recording. The no-room lattice for each later land with a
+  lunging giant: when that land is played.
+
+## J 81: O1826, LAND 8'S DRUM ON A STILL KNIGHT IS HELD BY A TEST (Dec 7, 2026, 3:58 AM MT)
+
+THE HEAD: agent/boss-39. Over J 80 (c5e09c9d, RECEIVED for the round after by the lead's mail of 3:22 AM):
+aba6f8a1 (the tests) and this report. Never rebased, never forced. For the round after T56.
+`git diff --name-only c5e09c9d aba6f8a1` names 2 files, both tests of my piece. TESTS ALONE: no source
+file, no rule, no stored ride and not src/data/MANIFEST.json is moved. My pick of my rows was said to the
+lead in one line at 3:23 AM, as his mail of 3:22 AM asked.
+
+THE ROW (work/OWED.md, O1826): "Land 8's drum on a still knight is printed and not held by a test." The
+finding is the lead's ruled one (Dec 4, 2026, 1:01 PM MT, as the test file's head has it: "it stands as
+built"): the Titan's drum comes to
+lie on a knight who stands at a wall, no attack has its way out while it lies, and a loop passes with
+nothing told. Until now tests/sim/boss/still-knight-lands.test.ts held of land 8 only "no tell without its
+way out" and "no fight with nothing told in any loop", and printed the rest.
+
+WHAT IT HOLDS
+- tests/sim/boss/still-knight-measure.ts: the ride reads, beside the tells, the ticks of each loop in which
+  a LOW SOLID OF THE BREAKER'S OWN lay on the knight's body (`Ride.under`), from the signature's own list
+  (breaker.ts, BreakerSeams.low: no name of a drum and no number in the measure); `Field` carries its land.
+  `still(..., after)` and `measure(..., after)`: where the last loop of the count told nothing the ride
+  goes on through ONE loop more, so the loop after a bare loop is always ridden and the time between two
+  attacks is not cut off by the ride's end. `Tally` gains `under`, `bareClear`, `twice`, `more`, `cause`;
+  `sayLow` prints them. A ride without `after` reads as before (tells, time, faults, moved: the same code).
+- tests/sim/boss/still-knight-lands.test.ts, the four fights of the low land, held from every place:
+  1. THE CAUSE: a loop with nothing told is a loop in which the low solid lay on the knight's body
+     (`bareClear` 0): no loop passes bare for anything else.
+  2. THE END: never two loops running with nothing told (`twice` 0): the knight under the drum is attacked
+     again in the next loop.
+  The other lands are held, beside what they were, to `under` 0: no low solid in them, so the reading is
+  the low land's alone.
+- A CONTROL, new, 1 test: on the low land's first walled field, on the lattice every run rides, the finding
+  IS met (the low solid on him, a loop with nothing told, a last loop of the count ridden on), so the two
+  holds are not empty there. A day the drum shuts no way out it goes red and says so.
+- NO TIME IS HELD, and that is said in the file's head: the plan gives the drum its life
+  (`titan.drum_life_s`) and no bound of the time between two attacks; no line of mine types one.
+
+MEASURED ON aba6f8a1
+- THE WHOLE LATTICE OF LAND 8, alone, niced, 3:40 to 3:43 AM:
+  `STILL_KNIGHT=all nice npx vitest run tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`:
+  5 passed, 17 skipped, 185.87 s (/tmp/j81/all8b.log).
+
+  | Fight | Places | A loop with nothing told | The low solid on him | Such a loop with no low solid on him | Two such loops running | Ridden a loop more | Longest between two attacks |
+  |---|---|---|---|---|---|---|---|
+  | LA8.3 fight 2, the Breaker, Courtyard | 1,345 | 80 | 182 | 0 | 0 | 58 | 8.95 s, the knight at (12.36, -17.64) |
+  | LA8.6 fight 1, the Breaker, Courtyard | 1,345 | 80 | 182 | 0 | 0 | 58 | 8.95 s, the same place |
+  | LA8.8 fight 0, the stronger, Bridge | 293 | 0 | 26 | 0 | 0 | 0 | 7.50 s, (-6.00, 10.64) |
+  | LA8.9 fight 1, the stronger, Courtyard | 1,345 | 11 | 198 | 0 | 0 | 11 | 11.15 s, (-16.64, 13.36) |
+
+  Tells without their counted way out 0 and fights with nothing told in any loop 0, in all four.
+- THE LATTICE EVERY RUN RIDES (the walls' band, 4 L along the walls; the lists' run below): LA8.3 and
+  LA8.6 36 places, 20 with a loop with nothing told, the low solid on him at 32, 14 ridden a loop more,
+  7.85 s; LA8.8 8 places, 0, 8, 0, 7.50 s; LA8.9 36 places, 0, 30, 0, 7.50 s; the two holds 0 in all.
+- THE BITE, 7 mutants, each against `still-knight-lands.test.ts -t "LA8|control"` on the thin lattice
+  (/tmp/j81/mut.py, /tmp/j81/mut.log), 7 of 7 RED:
+  the drum lies four lives long (src/sim/boss/breaker-la8.ts): 5 failed, "never two loops running";
+  a rest in an attack's place gives no ground (index.ts, restInstead): 4 failed, the cause;
+  a Charge at a wall never gives ground (index.ts, leansOnWall): 4 failed, the cause;
+  the drum is not named low (breaker-la8.ts, `low`): 5 failed, the cause and the control;
+  the measure reads no low solid on him: 3 failed; the measure reads it a body further off: 3 failed;
+  the ride never goes on a loop: 1 failed, the control.
+  BEFORE THIS REV THE TWO MUTANTS OF index.ts WERE GREEN IN LAND 8, MEASURED: with the two test files as
+  c5e09c9d has them, `still-knight-lands.test.ts -t "LA8"` under each: 4 passed, 0 failed.
+- THE LISTS, ALONE, niced, 3:43 to 3:56 AM: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts` (/tmp/g200.log):
+  290 files: 284 passed, 1 failed, 5 skipped; 4,984 passed, 1 failed, 40 skipped, 13 todo; 751.97 s.
+  One test more than J 80's 4,983: the control. still-knight-lands.test.ts: 22 tests, 30.3 s in that run.
+  THE ONE RED is J 75's, unmoved: tests/capture/players-ride.test.ts, judged/la1-1-none-seed-20261202-wide.json,
+  118 of 121 checkpoints equal, checkpoint 119 at step 44579, played hash 5391d85ed4ce3c6f. It waits on the
+  recording of T56. Not mine to record.
+- `nice npx tsc --noEmit`: exit 0. `nice npm run build`: exit 0, 987 files in dist.
+- `node tools/picks.mjs --check`: the same 6 in the code and not in the file as J 80 (src/sim/boss/index.ts
+  l.107, l.765, l.1446, l.1470, l.1644, l.2560). NO PICK is new in this rev.
+- Free disk 6,405 MB (`df -m /`, 3:58 AM). The whole `npm test`: NOT RUN (the lead's order of Dec 6, 3:36 AM).
+
+READINGS THAT MOVED, AND WHY
+- THE LONGEST TIME BETWEEN TWO ATTACKS ON THE WHOLE LATTICE IS LONGER THAN J 49 PRINTED: 8.95 s (LA8.3,
+  LA8.6) and 11.15 s (LA8.9), where J 49 said 7.85 s and 10.05 s. MEASURED on c5e09c9d by a scratch of the
+  old measure over the whole lattice (not kept): the longest 7.85 s and 10.05 s, as J 49 said; with the ride
+  gone on a loop where its last loop told nothing, 8.95 s and 11.15 s. So the old rides ended with the
+  count of loops, in the middle of a wait, and the time was cut off there. Both are longer than the drum's
+  life. STATED, my reading and not traced tick by tick: the wait runs on after the drum is gone, through the
+  rests the refused places laid.
+- THE COUNTS OF PLACES WITH A BARE LOOP ARE NOT J 49's: 80, 80, 0, 11 now; 74, 74, 0, 2 then (Dec 4). The
+  ride's going on does not move this count (it only adds a loop after a bare one). STATED, not traced: the
+  rules that landed since moved it.
+- THE STRICTER CAUSE DOES NOT HOLD AND IS NOT CLAIMED: "every place refused in a bare loop was refused
+  under the drum" fails at LA8.9 (MEASURED by the scratch: a bare loop of 4 refused places, 3 of them with
+  the drum on him and 1 with none). What is held is the loop, not each place of it.
+
+STATED, NOT MEASURED
+- That the same holds on a field of the real loop (the bed): the measure plays the boss's fixture with the
+  field's own solids and the game's own rider, as every test of the still knight does.
+- That a player meets this: land 8, a knight standing still at a wall through a Smash. Nothing of it was
+  seen in a browser.
+
+NOT DONE
+- A bound of the time itself: the plan names none (above). If the lead wants one, it is a number of the
+  plan's, not mine.
+- O1827 (the Breaker's Charge stopped by a prop ends on the prop's rim): next, red first, a mover of stored
+  rides by its own history, for the next round that records rides anew; the key `pieces` dropped with it.
+- O1512's rest (whether a stored ride carries a land's rule): a read after T56's recording.
+- The no-room lattice of each later land with a lunging giant: when that land is played (the lead, 2:32 AM).
+
+## J 80: O1300, THE QUAKE OF LAND 7 IS ONE MARK WITH THE STRIP AS ITS HOLE, RED FIRST; O1849, MY READERS THAT FILL A HOLE (Dec 7, 2026, 2:38 AM MT)
+
+THE HEAD: agent/boss-39. Over J 79 (f1e46056, RECEIVED for the round after by the lead's mail of 2:32 AM):
+24d52ddc (the tests, red first), 2cab1048 (the rule), 4a744fbb (O1849 and one assert more), and this report.
+Never rebased, never forced. For the round after T56. `git diff --name-only f1e46056 HEAD` names 11 files,
+all of my piece, and this report. A RULE MOVER for the Quake of land 7 where its strip is shown, and for
+nothing else (below). src/data/MANIFEST.json is not moved. No stored ride is recorded by me.
+
+WHAT IT HOLDS
+- src/sim/boss/index.ts: `quakeBand`, `quakeHole`, `quakeMark` stand in the place of `quakePieces`,
+  `layPieces`, `spendPieces`, `arcsLess` and `spend`. The Quake's mark is ONE hazard from the tell to the
+  strike's end: the kit's band (a sector), and where the land's signature answers a strip, that band with
+  the strip as its hole (the contract's 3C, `shapeHoled(band, box)`). The box is made ONCE as the tell
+  begins, from the stone's far side to the ring's wall on the line from the Boggart through the stone, the
+  strip's whole half width to each side; the hazard carries it, and every tick of the strike lays the band
+  of that tick with the hazard's own hole. No further hazard, no `group`, no flip of pieces to live.
+- src/sim/boss/breaker.ts: `BreakerLee` gains `toL` (the ring's wall on the strip's line); the seam's words.
+- src/sim/boss/breaker-la7.ts: `shelter` hands `toL`; `tick` reads the band's reach by `wholeOf` on the
+  Quake's own hazard; the header's STAND-IN paragraph is gone (the strip is the card's whole width beside
+  the stone now), and it says where the scene finds the strip: `Hazard.shape.hole`.
+- The three PICKs of the sectors (the wedge at the inner edge; the tell's rings; a rounding short for a
+  piece the wedge cut) are gone with the code they stood on.
+
+WHAT THE PLAYER GETS (LA7-gloaming-glade.md l.53, l.54, l.56). MEASURED by tests/sim/boss/breaker-la7.test.ts:
+- the strip is straight and 2.10 L wide on every line across it from the stone's far side to the ring's
+  wall: the rule leaves 2.102 L unhurt at the least (the measure's hair) on 69 lines (the stone where the
+  Smash laid it) and on 71 (the nearest stone a strip is shown for). Under the stand-in the clear floor
+  was a wedge, narrower than the card beside the stone and wider toward the band's outer edge.
+- a real rider whose hurt circle lies inside the strip against its edge, his body just past the stone's
+  far side, is hit by nothing; his hurt circle a hair over the edge, he is hit. This case was RED on the
+  red sha on the second half (0 hits a hair over the edge: the wedge's overrun).
+- the tell's hole and the strike's are one box, to the bit, on every tick; no floor the tell shows clear is
+  hurt (M9's floor: 60 ticks of the strike, 139,872 places, 0 untold, 0 late).
+
+RED FIRST. MEASURED on 24d52ddc: `npx vitest run tests/sim/boss/breaker-la7.test.ts tests/sim/boss/m9.test.ts`:
+9 failed, 65 passed of 74; tsc 0. On 2cab1048: 74 passed of 74.
+THREE THINGS OF THE RED SHA'S TESTS WERE WRONG AND ARE SET RIGHT IN 2cab1048, the rule not bent to them:
+1. The lines across the strip ran to the band's end; they run to the ring's wall where that is nearer. The
+   card ends the strip at "the toadstool ring", and no knight stands beyond it (the nearest stone: the
+   Boggart is off the ring's middle).
+2. "A hair inside the strip's edge at the band's inner edge" was asked on the band's arc, also before the
+   strip's near end. The near end is straight across at the stone's far side: the place is asked only
+   where it is of the strip.
+3. "The band's sides are the tell's own in the strike, to the bit", with "the first place the tell marks at
+   the gap's edge is hurt": WITHDRAWN, for the finding below. The tests ask now: the band about the tell's
+   own middle to the bit, its sides inside the tell's by less than the test's hair, ONE made pair for the
+   whole strike.
+
+A FINDING, and the PICK it leaves (index.ts l.765). I built the strike first with the tell's own two sides,
+to the bit. MEASURED then: the test of O1062 (the real rider at the gap's very edge) went red on one side:
+the knight at the last angle the tell shows him clear took 1 riderHit in the strike; the other side passed.
+WHY (STATED, by a read of src/sim/rider/geometry.ts, shapeTouchesRider, case 'sector'): outside the angle his
+hurt circle is tried against each straight side as a line from `rInner` to `rOuter`, and the line's two
+ends are worked from the radii. A strike's tick has other radii than the tell, so the same side is read a
+last bit apart. A place of no width reads the two alike (the angle alone); a round body does not.
+So the strike of a Quake WITH A HOLE ends a rounding (EDGE, 2^-30 of a radian) short of the kit's gap on both
+sides, one made number for the whole strike: as the stand-in did for a piece the wedge cut (Decision 212
+(a), the rounding accepted). MEASURED: 9.31e-10 rad inside the tell's; 3.26e-9 L of floor at 3.5 L out that
+the tell marks and no strike hurts; no hit on a knight the tell shows clear, both sides.
+The Quake with NO strip is as it was, the kit's edge in tell and strike, to the bit (held by a test now:
+breaker-la7.test.ts, wholeBand). So the same last bit stands, STATED and not measured, for the Quake of every
+land and for the giants' Bulwark Slam (card G4, bandShape): a knight the tell shows clear by one double of
+the angle can be hit. No player can stand there by will. It is not mine to cure: the reading is the
+rider's file.
+
+O1849, my five readers, each turned or named with its why:
+- tests/sim/boss/marks-seen.ts, "did the strike reach him": TURNED, it tests the hole
+  (marks-window.ts, `bodyGap`: a body wholly inside the hole is not reached; its gap is its rim's way to
+  the hole's nearest edge). Its kept shape of a mark gone from the state: filled by name (asked only for a
+  hit the rules said).
+- tests/sim/boss/marks-window.ts, `warningMark`: filled by name (where the mark lies against the window).
+- src/sim/boss/beats.ts, the place of a beat: filled by name (a place for the sound).
+- tests/sim/boss/beat-travel-mouth.test.ts: filled by name (a ground's lane has no hole).
+Tests: holed-helpers.test.ts (bodyGap), marks-seen.test.ts (the count on a mark with a hole).
+NOT MINE, not touched: bombardier.ts, marksman-la7.ts, runner-la2.ts, skylord.ts (the roles' builder's lines
+of the same row).
+
+MUTANTS, MEASURED (/tmp/j80/mut.py, each against the files that hold it): 12 of 12 red. The strike drops
+the hole (7 failed); the tell is laid with no hole (9); the hole ends short of the ring's wall (4); the
+strike is not short of the gap (1); the hole half as wide (4); the hole begins at the Boggart (3); a strike
+with no strip is short too (6, after the assert added in 4a744fbb: it survived before); the strike's hole a
+hair wider than the tell's (3); the tantrum reads the band's inner edge (1); bodyGap fills the hole (2); the
+count fills the hole (1); the frame hands no wall (5).
+
+MEASURED on 4a744fbb, the lists ALONE, niced (the whole npm test NOT RUN, by the order of Dec 6, 3:36 AM):
+- `npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`: 290 files: 284 passed, 1 failed, 5 skipped; 4,983 passed, 1 failed,
+  40 skipped, 13 todo; 732.05 s.
+- THE ONE RED is not this rev's: players-ride, judged/la1-1-none-seed-20261202-wide.json, checkpoint 119 of
+  121, step 44579, played hash 5391d85ed4ce3c6f: the same checkpoint and the same hash as on J 75 to J 79
+  (J 75's mover; it waits on T56's one recording). 15 of 16 stored rides pass.
+- `npx tsc --noEmit`: 0. `npm run build`: 0, 987 files in dist/.
+- `node tools/picks.mjs --check`: 6 in the code and not in the file, all in src/sim/boss/index.ts (l.107,
+  l.765, l.1446, l.1470, l.1644, l.2560); 5 in the file and no more in the code.
+- Free disk 6,408 MB.
+
+WHAT MOVES. The 16 stored rides the list plays are of land 1 by their names (MEASURED by the run's own
+lines: 5 of replays/ and 11 of judged/, each la1-*); none is of land 7. STATED: A Quake with no strip lays the same numbers as before (the same sums; held by the lists: 15 of 16
+rides to the bit, the 16th red where it was). The bag keeps its key `pieces`, always empty (PICK, l.107),
+so that no ride's state moves by a key.
+
+PICKS of this rev (2): index.ts l.107 (the key `pieces` kept, empty); l.765 (the strike of a holed Quake a
+rounding short). Gone: the three of the sectors.
+
+NOT DONE
+- The key `pieces` and its reader (sayMarks' call): to drop in a round that records the rides anew.
+- The rider's reading of a band's side at two radii (above): the rider's file.
+- The strip's thin ivory edge lines (l.53): the scene's, from `Hazard.shape.hole`.
+- Nothing of this is seen in a browser by me. No ride of land 7 on the real loop beyond the tests named.
+- O1827, O1826, O1512.
+
+QUESTIONS, each with my pick
+1. The last bit at a growing band's side (every Quake, the Bulwark Slam): my pick: the rider's builder reads
+   a sector's side by the place's own way along it and across it (no end worked from a radius), then my
+   `short` goes in the same round; until then leave it: one double of an angle.
+2. The key `pieces`: my pick: dropped by me in the next round that records the stored rides anew.
+
+## J 79: THE LAST RESORT OF A REFUSED GIANT (the lead's ruling of 1:23 AM), RED FIRST; THE MEASURE OF THE PLACES WITH NO ROOM TO BACK OFF ON THE FIELDS OF LAND 1 (Dec 7, 2026, 2:04 AM MT)
+
+THE HEAD: agent/boss-39. Over J 78 (ec7f8de3, TAKEN for T56 by the lead's mail of 1:23 AM): 1eb9a648 (the
+test, red first: MEASURED 32 failed, 6 passed of 38; tsc 0), 18a0ae8f (the rule, the asserts on the count, the
+measure), and this report. Never rebased, never forced. For the round after T56, as the lead ordered.
+`git diff --name-only 82bb6099 HEAD` names only files of my piece (9).
+
+THE RULING (1:23 AM): "Where a refused giant cannot give ground the width through one whole rest (the ring
+wall or a second solid at his back), the lunge is laid as the plan lays it, cut at the solid, even under its
+marks width: a short lane is a smaller fault than a knight who is never attacked."
+
+WHAT IS BUILT (src/sim/boss/index.ts).
+- giveGround (l.1555): on a tick on which a giant backs off from the rider and does not come to the place its
+  whole stride straight away from him leads to (a solid or the ring's wall stopped it or turned it, or it
+  stands on his very middle), the count `held` of its bag grows by one (l.139; the key is there only while
+  the count is over 0).
+- lastResort (l.1762): the count is as many ticks as the land's rest is long. lungeFrom (l.1722) then no
+  longer refuses a lane for a solid's cut under the mark's width: the next try lays it, cut at the solid.
+  Nothing else of lungeFrom moves: a lane shorter than one tick of the lunge is still not laid.
+- The count is spent when a lunge is told (startLunges, l.1864) and when the giant walks at the rider with
+  its lane not so cut (l.3398).
+- PICK (l.1540): the ruling names no measure of "cannot give ground ... through one whole rest"; mine is the
+  count above. A giant that backs off freely is never counted (slowed, it backs on as built). A giant that
+  SLIDES along the ring's wall or round a solid is counted on every tick it slides: a giant that creeps
+  toward the place where it stands for good would otherwise leave the knight unattacked for as long as it
+  creeps. The measure below says what that costs. To undo: drop `held` in giveGround and lastResort's one
+  reader.
+- backsOn is as in J 78 (a clause I had added to it, "no backing on under the last resort", made no test red
+  when dropped and, in a scratch trace of 8 scenes, told the lunge later in 2 and no sooner in any: taken
+  out before the commit. STATED: the trace is not kept).
+
+THE TESTS.
+- tests/sim/boss/giant-last-resort.test.ts, 42 cases and 2 todo. For the giant made of the Pack Flanker and
+  of the Charger, the knight against its body and standing still, a prop beside the line that leaves a
+  quarter of the width, and at its back the ring's wall or a wall of the field (a capsule), with no room or a
+  quarter of the width behind it, the prop on either side, at its pace and at half (32 scenes): a lunge is
+  told; its lane is under the width and as long as the body's way to the prop; its mark is laid; the giant
+  stood refused through exactly one rest of the land; the count stood at one rest's ticks when the lunge
+  spent it; the count and `backs` are gone after. MEASURED (the red-first run's twin on the rule, /tmp/r2.log,
+  STATED for this head: the lines are printed, not asserted): lanes of 0.325 L and 0.650 L (the Cut-in, mark
+  1.3 L) and 0.475 L and 0.950 L (the Ram, mark 1.9 L), told after 480 to 599 ticks.
+  Controls: with the room behind it (no wall, or a wall a width and a half behind) it backs off and tells no
+  lane the prop cuts under the width (6 cases); the count is spent where it walks at a knight who has ridden
+  off, its lane no longer cut (2 cases).
+- MUTANTS, each MEASURED on giant-last-resort.test.ts with giant-lunge-short-lane.test.ts (117 cases, 115
+  pass and 2 todo on the head), index.ts restored after (cmp): lastResort never true: 32 failed; the count
+  never grown: 34 failed; the count not spent by the lunge: 32 failed; not spent by the walk: 2 failed;
+  every backing tick counted: 16 failed; half a rest: 16 failed; two rests: 32 failed; the cut under the
+  width never refused: 107 failed.
+- FOUND WITH IT, NOT CURED, a todo in the file (2, one a giant): where the lane the last resort would lay is
+  shorter than one tick of the lunge (the prop against the giant's body, the wall at its back, the knight
+  against it), nothing is laid, as the PICK of lungeFrom (l.1714) has it for every lane, and the knight who
+  stands still is not attacked. MEASURED in a scratch trace (not kept; STATED): of 8 such scenes, no lunge in
+  6 in a level's length (36,000 ticks), a lunge after 8,640 and 10,368 ticks in 2. The measure below finds
+  no such pair on the fields of land 1. MY PICK: leave it; the cure would be a lunge with no travel, which no
+  card of the plan has.
+
+THE MEASURE (tests/sim/boss/giant-no-room.measure.test.ts; it runs only with the word, holds no rule).
+`GIANT_NO_ROOM=1 nice npx vitest run tests/sim/boss/giant-no-room.measure.test.ts`, MEASURED on 18a0ae8f's
+tree (1:49 AM, /tmp/m6.log; 2 passed, 1 skipped: the third giant of land 1 has no lunge for its plain attack).
+- WHAT IT SAMPLES: the two fights of land 1 with a giant whose plain attack is a lunge, both on an Open
+  Field: LA1.2 fight 0 (the giant of the Pack Flanker; the Cut-in, mark 1.3 L, tried to 2.4 L) and LA1.4
+  fight 1 (the giant of the Charger; the Ram, mark 1.9 L, tried to 4.5 L). The knight stands still on each
+  place of BUILD-55's lattice of 1 L; the fight is begun there, so the ring lies where the game lays it. An
+  Open Field has no end and is kept clear round the start (a first run on the start's own patch found no
+  refused pair at all), so the lattice is laid over NINE PATCHES, the start's and the eight round it at 4
+  rings' radii (the measure's own choice, on the fixture's own seed: one field of the many a seed makes).
+  For each place of the giant on the lattice of 1 L round the knight, in the ring, clear of solids, in the
+  lunge's range: the giant is set in the rest that stands in an attack's place (by the test's hand on the
+  bag) and the module's own giveGround is run for one rest, then for a second rest's ticks.
+- LA1.2 fight 0: 1,481 places of the knight; 28,736 pairs (884 more with the giant's place in a solid);
+  REFUSED 248; all 248 back off freely and their way opens; THE LAST RESORT 0.
+- LA1.4 fight 1: 1,483 places of the knight; 95,307 pairs (3,776 more in a solid); REFUSED 2,036: 1,602 back
+  off freely, 433 are held on some ticks of the rest, 1 through the whole rest. In a second rest's ticks the
+  way opens for 1,627 and the count fills for 408. THE LAST RESORT IN ALL: 409 pairs, at 229 places of the
+  knight. Let back on for 10 rests' ticks more (the rest held on by the test's hand), the way would have
+  opened for 29 of them (after 3 ticks at the least, 156 in the middle, 473 at the most) and for 380 NEVER:
+  those are the places with no room to back off. None has a lane under one tick of the lunge.
+- THE WORST PLACE: the shortest lane the last resort lays is 0.281 L (of a mark 1.9 L wide): the knight at
+  (5.00, 25.00), the giant set at (2.00, 22.00) and standing at (2.24, 21.61) after the rest, the ring's
+  middle at (6.59, 24.82).
+- THE ANSWER IN ONE LINE: of 124,043 pairs of knight and giant on the two fields, 380 (all of the Charger's
+  giant, 0.31 in a hundred) leave him no room to back off, and 29 more are laid by the last resort before
+  sliding on would have opened them (3 to 473 ticks before).
+
+MEASURED ON 18a0ae8f (hours MT, Dec 7; one run, alone, niced; /tmp/g198.log).
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts` (1:50 to 2:02 AM): 290 files: 284 passed, 1 failed, 5 skipped; 4,980
+  tests passed, 1 failed, 40 skipped, 13 todo; 740.55 s.
+- THE ONE RED, KNOWN (J 75 to J 78): tests/capture/players-ride.test.ts,
+  judged/la1-1-none-seed-20261202-wide.json: 118 of 121 checkpoints equal, checkpoint 119, step 44579, played
+  hash 5391d85ed4ce3c6f: the same hash at the same step as on J 78. J 75's mover, recorded anew once on the
+  lead's join, not by me.
+- WHICH STORED RIDE THE LAST RESORT MOVES, BY players-ride: NONE of the 15 of 16 that pass; of the 16th
+  (above) UNKNOWN past its step 44579. No ride made anew.
+- still-knight.test.ts (31 tests, 1 todo), still-knight-lands.test.ts (21), still-knight-giants.test.ts (22),
+  giant-lunge-short-lane.test.ts (75): passed in that run.
+- `nice npx tsc --noEmit`: exit 0 (2:02 AM). `nice npm run build`: exit 0, dist/ holds 987 files (2:03 AM).
+- Free disk after the run: 6,417 MB.
+- `node tools/picks.mjs --check`: names index.ts alone (4 in the code and not in the file: l.1516, l.1540,
+  l.1714, l.2633; 2 in the file and no more in the code); work/PICKS.md is main's, untouched by me.
+- NOT RUN: the whole `npm test` (the lead's order of Dec 6, 3:36 AM).
+
+PICKS over main: 3, all in src/sim/boss/index.ts. (1) runLane, l.2633, J 75, ruled YES. (2) giveGround's
+backsOff, l.1516, J 78, ruled "(A), as built". (3) NEW: the measure of the last resort, l.1540. (l.1714 is
+main's own pick of the lane under a tick, with the two RULED lines written under it: STATED.)
+
+NOT DONE.
+- The lane under one tick of the lunge (above): the lead's word.
+- The measure on a walled field: land 1 has no giant with a lunge on one; the measure rides a walled field
+  whole when it is given one (STATED: that branch of it has not run).
+- O1300 and O1849 (the Quake's hole of LA7): begun after this hand-in, one sha over main for the round after.
+- O1827, O1826, O1512: open.
+
 ## J 78: O1885 BUILT ON MY PICK (A): A GIANT'S LUNGE A SOLID CUTS UNDER ITS MARK'S WIDTH IS NOT LAID, AND A GIANT SO REFUSED BACKS OFF FROM THE RIDER UNTIL THE WAY OPENS; OVER THE LANDED MAIN 82bb6099 (Dec 7, 2026, 1:19 AM MT)
 
 THE HEAD: agent/boss-39. Over J 77 (8c0d2dbe): ccf80bbe (the test, red first: 7 red of 13), 82a5bf88 (the
@@ -2966,6 +3827,7 @@ still-knight.test.ts, left out by the name) (74). Duration 837.91 s. Free disk 7
 - Places with a loop in which nothing was told: 0 in 44 fights; LA8.3 and LA8.6 74 each, LA8.9 2: land 8's
   known finding, the same counts as on 3ac379a0 and 770c1f1a (ruled then: "it stands as built"). The longest
   time between two attacks 10.05 s (LA8.9), as before.
+  [SET RIGHT Dec 7, 2026 (J 83, the lead's clause of 4:25 AM MT): land 8's 7.85 s and 10.05 s here were CUT SHORT: the ride ended with its count of loops in the middle of the wait. On c5e09c9d the old measure still read 7.85 s and 10.05 s and the ride gone on a loop reads 8.95 s (LA8.3, LA8.6) and 11.15 s (LA8.9), MEASURED (J 81); the uncut time on this section's own tree was never measured. LA8.8's 7.50 s is not cut.]
 - The lattices are whole, by their sizes: 14 fights of 1,345 places (a Courtyard), 24 of 169 (a giant's
   field), 9 Bridges of 293 to 299 places.
 - NO RED: so no place and no owner to name, and nothing that blocks T44's landing: on this lattice no knight
@@ -3567,6 +4429,7 @@ skipped (the roles' part of still-knight.test.ts, left out by the name), 1,973.5
   giants 169 places each, 0 bare, 2.30, 2.00, 2.00 s.
 - THE OTHER LANDS, as in J 49: 44 of the 47 fights with no bare loop; land 8's known finding (ruled, "it
   stands as built"): LA8.3 and LA8.6 74 places with a bare loop each, LA8.9 2; longest 10.05 s.
+  [SET RIGHT Dec 7, 2026 (J 83, the lead's clause of 4:25 AM MT): land 8's 7.85 s and 10.05 s here were CUT SHORT: the ride ended with its count of loops in the middle of the wait. On c5e09c9d the old measure still read 7.85 s and 10.05 s and the ride gone on a loop reads 8.95 s (LA8.3, LA8.6) and 11.15 s (LA8.9), MEASURED (J 81); the uncut time on this section's own tree was never measured. LA8.8's 7.50 s is not cut.]
 
 ### LAND 1 THIN: the three conditions of 2:36 PM
 
@@ -3675,6 +4538,7 @@ but reads of files and one mail (/tmp/g63.log):
   (-13.64, -12.64); LA7.9 4.40 to 5.60 s) and never above the band's own 6.40 s.
   AGAINST THE THIN ROW: LA8.9's 2 bare places and its 10.05 s, and LA8.8's 7.50 s, are not on it (thin: LA8.9
   0 bare 7.50 s, LA8.8 3.10 s); land 8 is printed and not held, so no held line is lost by it.
+  [SET RIGHT Dec 7, 2026 (J 83, the lead's clause of 4:25 AM MT): land 8's 7.85 s and 10.05 s in this item (the whole lattice's and the band's of 1 L) were CUT SHORT: the ride ended with its count of loops in the middle of the wait. On c5e09c9d the old measure still read 7.85 s and 10.05 s and the ride gone on a loop reads 8.95 s (LA8.3, LA8.6) and 11.15 s (LA8.9), MEASURED (J 81); the uncut time on this section's own tree was never measured. LA8.8's 7.50 s is not cut.]
 - THE THIN SCANS' READINGS (8823bee9, /tmp/thin1.log, 1:04:33 to 1:05:28 PM, the two files side by side: 21 s
   + 53 s, 43 tests green): giants 21 fights, 25 places each, 0 bare, 0 faults, longest 2.00 to 2.53 s; the
   Breakers of lands 2 to 7: 0 bare, 0 faults, longest 3.20 to 6.40 s (LA3.8); LA8.3 and LA8.6: 19 of 36
@@ -3756,6 +4620,8 @@ The two new files add about 404 s of two cores to every whole run (MEASURED alon
 | Breakers, land 1, whole lattice | 3 | 1,345 / 295 / 296 | 0 | 0 | 4.80 / 3.60 / 5.20 s |
 | Breakers, lands 2 to 7, walls' band of 1 L | 16 | 280 a Courtyard, 52 a Bridge | 0 | 0 | 3.20 to 6.40 s (6.40 s: LA3.8, Bridge) |
 | Breakers, land 8, walls' band (the drum) | 4 | 280 / 52 | LA8.3 and LA8.6 74; LA8.9 2; LA8.8 0 | 0 | 7.85 s; 10.05 s; 7.50 s |
+
+[SET RIGHT Dec 7, 2026 (J 83, the lead's clause of 4:25 AM MT): land 8's 7.85 s and 10.05 s in the table's last row were CUT SHORT: the ride ended with its count of loops in the middle of the wait. On c5e09c9d the old measure still read 7.85 s and 10.05 s and the ride gone on a loop reads 8.95 s (LA8.3, LA8.6) and 11.15 s (LA8.9), MEASURED (J 81); the uncut time on this section's own tree was never measured. LA8.8's 7.50 s is not cut.]
 
 So 24 of 24 giants (J 47 said 23 of 24: LA2.1 is the mended one). The whole lattice of the Breakers of lands
 2 to 8 was MEASURED only as a scratch: before the merge on J 47 (in J 47's section), and again on 01968be2 for
@@ -3935,6 +4801,7 @@ longest time between two attacks 7.85 s; LA8.9 (stronger): 2 places, 10.05 s; LA
 7.50 s. BEFORE the mend, the same tree: 68 places and 13.70 s (LA8.3, LA8.6); 9 places and 17.00 s
 (LA8.9); 0 and 5.30 s (LA8.8). So the mend shortens the longest time on the Courtyard there, lengthens it on the Bridge, and does not
 empty the loops (74 places against 68 on LA8.3).
+[SET RIGHT Dec 7, 2026 (J 83, the lead's clause of 4:25 AM MT): land 8's 7.85 s and 10.05 s in this paragraph were CUT SHORT: the ride ended with its count of loops in the middle of the wait. On c5e09c9d the old measure still read 7.85 s and 10.05 s and the ride gone on a loop reads 8.95 s (LA8.3, LA8.6) and 11.15 s (LA8.9), MEASURED (J 81); the uncut time on this section's own tree was never measured. LA8.8's 7.50 s is not cut. The times BEFORE the mend (13.70 s, 17.00 s) are of the same old measure and may be cut the same way: UNKNOWN.]
 THE CAUSE, READ from one place's trace (the knight at (-17.64, -10.64), LA8.3) and not from the other
 places, nor for LA8.9:
 the Titan's Overhead Smash knocks its drum to the far edge of the Smash (LA8-dawnreach-terrace.md l.56),

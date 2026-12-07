@@ -768,6 +768,254 @@ describe('Crossfire (LA6-ashen-citadel.md l.79 to l.85), the Twin Forge-Wardens\
   });
 });
 
+// ---------------------------------------------------------------------------------------------------
+// ROW O1851 (the lead's ruling of Dec 6, 2026, 9:00 PM MT: "PICK YES, a row of its own: the Hammer Warden is
+// drawn in before the Slag-Vent Slam by the same rule as O1807, so the plus of four rings stands whole inside
+// the ring wall"; ENEMIES-bosses.md l.127 "No attack lands from outside the ring"; the card l.76 "4 Landing
+// rings ... in a plus shape ahead, behind, left and right at 2.5 L around Hammer Warden"). The rule of O1807
+// (the lead, Dec 6, 2026, 4:52 PM MT): "with the ring locked, before the tell he walks toward the rings middle
+// until he stands no farther from it than r less the cards away ..., then tells; the loops order stands".
+// The riders, the counts of loops and the hair of a comparison are the test's own; the ring's radius is the
+// fight's, the card's length the data's.
+
+/** The loops a rider of this row is ridden: a count of the test. */
+const LOOPS = [LOB, ROLL, RING].length;
+/** How far from the ring's middle the ruling lets the Hammer Warden stand when the Slam is told: the ring's radius less the card's length. */
+const reach = (f: F): number => f.fight.ring!.r - kitNumber('Bo3', 'Tell', 'away_L');
+/** The ticks a walk in may last: those of a walk across the whole ring at Walk (the PICK of O1807, read from the data). */
+const walkTicks = (f: F): number => f.ctx.ticks((TWO * f.fight.ring!.r) / (n(f, 'speed_walk') * n(f, 'knight_ride_speed_L_s')));
+
+type Way = 'stands at the ring\'s wall, across from where the wardens come in' | 'stands at the ring\'s wall, a quarter round from where the wardens come in'
+  | 'circles the ring\'s middle by the wall, at the ride speed';
+/** The knights who keep the Hammer Warden at the wall (the three the roles' file leaves to this one: bombardier-ring-wall.test.ts). */
+const AT_THE_WALL: Way[] = [
+  'stands at the ring\'s wall, across from where the wardens come in', 'stands at the ring\'s wall, a quarter round from where the wardens come in',
+  'circles the ring\'s middle by the wall, at the ride speed',
+];
+/** Where a knight of the row stands before each tick. */
+function putOf(f: F, how: Way): (i: number) => Vec {
+  const wall = f.fight.ring!.r - n(f, 'rider_body_radius_L');
+  const start = way(middle(f), f.body.pos);
+  switch (how) {
+    case 'stands at the ring\'s wall, across from where the wardens come in': return () => at(middle(f), start + Math.PI, wall);
+    case 'stands at the ring\'s wall, a quarter round from where the wardens come in': return () => at(middle(f), start + Math.PI * HALF, wall);
+    case 'circles the ring\'s middle by the wall, at the ride speed': return (i) => at(middle(f), start + Math.PI + (i * n(f, 'knight_ride_speed_L_s')) / wall / f.data.stepHz, wall);
+  }
+}
+
+/** A Slag-Vent Slam as it locked: its rings' middles and where the Hammer Warden stood on that tick. */
+interface Slam {
+  loop: number;
+  tick: number;
+  stood: Vec;
+  kegs: Vec[];
+}
+interface Ridden {
+  slams: Slam[];
+  /** The attacks in the order their first mark locked, loop by loop. */
+  order: string[][];
+  /** The Hammer Warden's longest stride of a tick in which he ran from no Molten Crucible, in L. */
+  stride: number;
+  /** The ticks he moved while a Slam's tell or strike stood. */
+  movedInSlam: number;
+  /** The ticks he stood too far out for the plus while a Slam's tell or strike stood. */
+  outInSlam: number;
+}
+/** Ride the wardens for so many loops; `put` gives the knight's place before each tick, `each` is the test's own hand before it. */
+function ridden(f: F, put: (i: number) => Vec, loops = LOOPS, each?: (i: number) => void): Ridden {
+  const out: Ridden = { slams: [], order: [], stride: [].length, movedInSlam: [].length, outInSlam: [].length };
+  const seen = new Set<number>();
+  // Long enough for the loops asked: a limit of the test, no number of the game.
+  const cap = (loops + ONE) * f.ctx.ticks(n(f, 'level_length_s'));
+  for (let i = [].length; i < cap && own(f).loop < loops; i += ONE) {
+    rideTo(f, put(i));
+    f.body.hp = f.body.maxHp;
+    each?.(i);
+    const h = hammerOf(f.state, f.fight);
+    const before = h ? { ...h.pos } : null;
+    const was = own(f).attack;
+    tick(f);
+    const o = own(f);
+    if (h && before) {
+      const moved = far(before, h.pos);
+      if (o.attack !== 'barrel' && was !== 'barrel') out.stride = Math.max(out.stride, moved);
+      if (was === 'ring' && o.attack === 'ring' && (o.phase === 'tell' || o.phase === 'strike')) {
+        if (moved > [].length) out.movedInSlam += ONE;
+        if (far(h.pos, middle(f)) > reach(f) + NEAR) out.outInSlam += ONE;
+      }
+    }
+    const fresh = o.blasts.filter((b) => !seen.has(b.id));
+    for (const b of fresh) seen.add(b.id);
+    const loop = (out.order[o.loop] ??= []);
+    for (const b of fresh) if (loop[loop.length - ONE] !== b.attack) loop.push(b.attack);
+    const kegs = fresh.filter((b) => b.attack === 'ring');
+    if (kegs.length > [].length) out.slams.push({ loop: o.loop, tick: now(f), stood: { ...hammer(f).pos }, kegs: kegs.map((b) => ({ x: b.x, y: b.y })) });
+  }
+  return out;
+}
+/** The farthest ring's middle of a ride from the ring's middle, in L; nought where no Slam locked. */
+const farthest = (f: F, r: Ridden): number => Math.max([].length, ...r.slams.flatMap((p) => p.kegs.map((k) => far(k, middle(f)))));
+
+describe('the Slag-Vent Slam\'s plus lies inside a locked ring (row O1851; ENEMIES-bosses.md l.127; LA6-ashen-citadel.md l.76; the lead\'s ruling of Dec 6, 2026, 9:00 PM MT)', () => {
+  it('THE ROW: with the ring locked, the middle of every ring of the Slam lies inside the wall against a knight who keeps to the wall, on both forms, and a Slam is told in every loop', () => {
+    for (const strong of [false, true]) {
+      for (const how of AT_THE_WALL) {
+        const f = open(wardens(strong));
+        expect(f.fight.ring!.locked, 'the fixture\'s ring is locked').toBe(true);
+        const r = ridden(f, putOf(f, how));
+        const what = `${strong ? 'the stronger form' : 'the first form'}, the knight who ${how}`;
+        console.log(`SLAG-VENT SLAM, ${what}: ${r.slams.length} Slams in ${LOOPS} loops; the farthest ring's middle ${farthest(f, r).toFixed(TWO)} L from the middle of a ring of ${f.fight.ring!.r} L; `
+          + `the Hammer Warden stood ${r.slams.map((p) => far(p.stood, middle(f)).toFixed(TWO)).join(', ')} L from the middle when it was told`);
+        expect(r.slams.map((p) => p.loop), what).toEqual(Array.from({ length: LOOPS }, (_, k) => k));
+        for (const p of r.slams) {
+          expect(p.kegs, `${what}, loop ${p.loop}`).toHaveLength(kitNumber('Bo3', 'Tell', 'count'));
+          for (const k of p.kegs) expect(far(k, middle(f)), `${what}, loop ${p.loop}, tick ${p.tick}`).toBeLessThanOrEqual(f.fight.ring!.r + NEAR);
+        }
+      }
+    }
+  });
+
+  it('the plus stays whole and its middle is drawn in: the Slam is told only where the Hammer Warden stands no farther from the ring\'s middle than its radius less the card\'s length, each ring the card\'s length from him, and he stands through it', () => {
+    for (const how of AT_THE_WALL) {
+      const f = open(wardens());
+      const r = ridden(f, putOf(f, how));
+      expect(r.slams.length, how).toBeGreaterThan([].length);
+      for (const p of r.slams) {
+        expect(far(p.stood, middle(f)), `the knight who ${how}, loop ${p.loop}: where he stood`).toBeLessThanOrEqual(reach(f) + NEAR);
+        for (const k of p.kegs) expect(far(k, p.stood), `the knight who ${how}, loop ${p.loop}: a ring's length from him`).toBeCloseTo(kitNumber('Bo3', 'Tell', 'away_L'));
+      }
+      // (l.76) "Plants both iron boots wide at the centre of the four rings".
+      expect(r.movedInSlam, how).toBe([].length);
+      expect(r.outInSlam, how).toBe([].length);
+    }
+  });
+
+  it('he is drawn in at Walk, whole strides and no farther than he must: no stride of his is longer than Walk\'s, and where he walked in he stands less than a stride inside the ruling\'s length', () => {
+    const f = open(wardens());
+    const r = ridden(f, putOf(f, AT_THE_WALL[[].length]!));
+    expect(r.stride).toBeLessThanOrEqual(stride(f) + NEAR);
+    expect(r.slams.length).toBeGreaterThan([].length);
+    for (const p of r.slams) {
+      expect(far(p.stood, middle(f)), `loop ${p.loop}`).toBeLessThanOrEqual(reach(f) + NEAR);
+      expect(far(p.stood, middle(f)), `loop ${p.loop}`).toBeGreaterThan(reach(f) - stride(f) - NEAR);
+    }
+  });
+
+  it('the loop\'s order stands (ENEMIES-bosses.md l.395 "last of the loop"): against the knight at the wall each loop locks its attacks in the order of the knight who stands in the ring\'s middle', () => {
+    for (const strong of [false, true]) {
+      const calm = open(wardens(strong));
+      const first = ridden(calm, () => middle(calm), ONE).order[[].length]!;
+      expect(first[first.length - (strong ? TWO : ONE)], 'the Slam\'s place in the loop of the knight in the middle').toBe('ring');
+      const f = open(wardens(strong));
+      const r = ridden(f, putOf(f, AT_THE_WALL[[].length]!));
+      for (let k = [].length; k < LOOPS; k += ONE) expect(r.order[k], `${strong ? 'the stronger form' : 'the first form'}, loop ${k}`).toEqual(first);
+    }
+  });
+
+  it('a knight who keeps him off the wall draws nobody in: a Slam in every loop, told from inside the ruling\'s length, and the signature\'s state holds no word of a walk on any tick', () => {
+    const f = open(wardens());
+    const words = Object.keys(sign(f)).sort().join();
+    let other = [].length;
+    const r = ridden(f, () => middle(f), LOOPS, () => { if (Object.keys(sign(f)).sort().join() !== words) other += ONE; });
+    expect(other).toBe([].length);
+    expect(r.slams.map((p) => p.loop)).toEqual(Array.from({ length: LOOPS }, (_, k) => k));
+    for (const p of r.slams) expect(far(p.stood, middle(f))).toBeLessThanOrEqual(reach(f) + NEAR);
+  });
+
+  it('a walk in that does not arrive ends (ENEMIES-bosses.md l.145 "the boss takes its rest instead"): a Hammer Warden held at the wall for the ticks of a walk across the whole ring tells no Slam, no ring lies outside the wall and the loop goes on', () => {
+    const f = open(wardens());
+    const put = putOf(f, AT_THE_WALL[[].length]!);
+    // The test's own hold: he is set back at the wall, by the knight, before every tick of the first loop.
+    const r = ridden(f, put, TWO, (i) => {
+      const h = hammerOf(f.state, f.fight);
+      if (h && own(f).loop < ONE) h.pos = at(middle(f), way(middle(f), put(i)), f.fight.ring!.r - h.radius);
+    });
+    expect(r.slams.filter((p) => p.loop < ONE)).toEqual([]);
+    expect(farthest(f, r)).toBeLessThanOrEqual(f.fight.ring!.r + NEAR);
+    // The loop went on: its second loop tells the Slam, he being free to walk.
+    expect(r.slams.filter((p) => p.loop === ONE)).toHaveLength(ONE);
+    expect(own(f).loop).toBe(TWO);
+  });
+
+  /** True while the Cannon Warden stands waiting at the Slam's joint: a stand, the Slam next. */
+  const waits = (f: F): boolean => own(f).phase === 'beat' && own(f).inter?.part === 'stand' && own(f).inter?.next === 'ring';
+  /**
+   * The first loop against a Hammer Warden the test holds at the wall, by the knight, before every tick, to
+   * the loop's opening: the ticks the Cannon Warden waited for him, those of them he stood open, and those
+   * on which he moved. `each`: the test's own hand before a tick, told whether he waits and the ticks waited.
+   */
+  function heldWait(f: F, each?: (waiting: boolean, waited: number) => void): { waited: number; openIn: number; movedIn: number } {
+    const put = putOf(f, AT_THE_WALL[[].length]!);
+    const out = { waited: [].length, openIn: [].length, movedIn: [].length };
+    // Long enough for a loop: a limit of the test, no number of the game.
+    const cap = TWO * f.ctx.ticks(n(f, 'level_length_s'));
+    for (let i = [].length; i < cap && own(f).phase !== 'opening'; i += ONE) {
+      rideTo(f, put(i));
+      const h = hammerOf(f.state, f.fight);
+      if (h) h.pos = at(middle(f), way(middle(f), f.state.rider.pos), f.fight.ring!.r - h.radius);
+      const was = waits(f);
+      each?.(was, out.waited);
+      const stood = { ...cannon(f).pos };
+      if (was) {
+        out.waited += ONE;
+        if (f.fight.open) out.openIn += ONE;
+      }
+      tick(f);
+      if (was && waits(f) && far(stood, cannon(f).pos) > [].length) out.movedIn += ONE;
+    }
+    expect(own(f).phase).toBe('opening');
+    return out;
+  }
+
+  it('the wait is the walk across the ring and no longer: held at the wall, the Cannon Warden stands waiting for him for the ticks of a walk across the whole ring at Walk, not open, and the loop\'s opening follows', () => {
+    const f = open(wardens());
+    const r = heldWait(f);
+    expect(rings(f, 'ring')).toEqual([]);
+    expect(r.waited).toBe(walkTicks(f));
+    expect(r.openIn).toBe([].length);
+    expect(r.movedIn).toBe([].length);
+  });
+
+  it('a tick a Freeze holds him is no tick of his walk (LR67): frozen in the wait for ticks of the test\'s own, the Slam waits that many ticks longer', () => {
+    const f = open(wardens());
+    // The test's own hold: the ticks of the loop's opening, no number of this rule.
+    const frozen = f.ctx.ticks(n(f, 'boss_opening_s'));
+    const r = heldWait(f, (waiting, waited) => {
+      if (waiting && waited === ONE) hammer(f).stunUntil = now(f) + ONE + frozen;
+    });
+    expect(rings(f, 'ring')).toEqual([]);
+    expect(r.waited).toBe(walkTicks(f) + frozen);
+  });
+
+  it('a Rise again in the wait ends it (LR34): the ticks he walked are not kept, the state holds no word of a walk from the next tick, and the Slam of the loop begun again waits the whole walk for him', () => {
+    const f = open(wardens());
+    const words = Object.keys(sign(f)).sort().join();
+    // The test's own: the Rise again falls half the walk into the wait, and its rest is the loop's opening's seconds.
+    const half = Math.floor(walkTicks(f) * HALF);
+    let rose = [].length;
+    let after = [].length;
+    // The ticks after the Rise again on which he does not wait and the state yet holds a word of a walk.
+    let bare = [].length;
+    const r = heldWait(f, (waiting, waited) => {
+      if (rose > [].length) {
+        if (!waiting) bare += Object.keys(sign(f)).sort().join() === words ? [].length : ONE;
+        else after += ONE;
+        return;
+      }
+      if (!waiting || waited < half) return;
+      expect(Object.keys(sign(f)).sort().join()).not.toBe(words);
+      f.role.rest!(f.state, f.ctx, f.fight, f.body, n(f, 'boss_opening_s'));
+      rose = waited;
+      tick(f);
+    });
+    expect(rose).toBe(half);
+    expect(bare).toBe([].length);
+    expect(after).toBe(walkTicks(f));
+    // The ticks counted before it: the half, and the tick of the Rise again itself.
+    expect(r.waited).toBe(half + ONE + walkTicks(f));
+  });
+});
+
 /**
  * The Cannon Warden's own Lob on himself: the knight stands apart but for the tick of the first throw, when
  * he stands by the Cannon Warden, on the side the Hammer Warden is not; the ring thrown on him reaches the

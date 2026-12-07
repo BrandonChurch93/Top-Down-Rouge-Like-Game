@@ -26,7 +26,7 @@ import { describe, expect, it } from 'vitest';
 import { levelFactsOf, weaponIdsByName } from '../../../bots/command';
 import { readCardScore, readRecipes } from '../../../bots/plan';
 import type { RiderName } from '../../../bots/plan';
-import { decide, makeMind } from '../../../bots/policy';
+import { RIDES_WITH, decide, makeMind } from '../../../bots/policy';
 import { riderStart } from '../../../bots/riders';
 import { hypot } from '../../../src/core/math';
 import { firstRideStart } from '../../../src/sim/contract/index';
@@ -45,19 +45,23 @@ const RIDER: RiderName = 'all';
  * The seeds of the rides, in the order they are ridden: names of rides, no numbers of the game. The test
  * SEEKS ITS CASE ON THE SEEDS IN TURN, and the first ride that brings one ends it. First the seeds that
  * brought a case on a rev that was measured, the newest rev's first:
+ *   - 10: the rider with the boss's body on (RIDES_WITH, the riders' 8df94fc8; MEASURED Dec 7, 2026: of the
+ *     seeds 26, 32, 41, 8, 3, 10 ridden in turn the first that brings a case, a live blast; the five before
+ *     it bring none with that rider);
  *   - 26, 32, 41: the enemies' pack rev 8be4e2e5 (agent/enemies-pack, MEASURED Dec 5, 2026: 3 of the seeds 0
  *     to 47; the pack keeps bodies off one another's places, and a grown bud is seldom killed with the
  *     Duchess in its disk: none of the sixteen seeds of the list before brought a case there);
  *   - 8, 3, 10, 12: the main the gates landed on (c4e49921, MEASURED Dec 4, 2026: 4 of the seeds 0 to 15).
  * Then every other seed below `SOUGHT`, in turn, for the day a rev moves the rides again.
  */
-const KNOWN = [26, 32, 41, 8, 3, 10, 12] as const;
+const KNOWN = [10, 26, 32, 41, 8, 3, 12] as const;
 /** How many seeds are sought, from seed 0 on: the test's own patience. */
 const SOUGHT = 48;
 const SEEDS: number[] = [...KNOWN, ...Array.from({ length: SOUGHT }, (_, seed) => seed).filter((seed) => !(KNOWN as readonly number[]).includes(seed))];
 /**
  * The seeds of LA7.8's rides, names of rides as above. The first eight bring a live Lit Fuse onto the boss on
- * the trial's head aff077ff (MEASURED Dec 4, 2026: 8 of the 16, 13 such ticks), the earliest first.
+ * the trial's head aff077ff (MEASURED Dec 4, 2026: 8 of the 16, 13 such ticks), the earliest first. With the
+ * rider's boss body on (RIDES_WITH) the first of them, seed 9, still brings one (MEASURED Dec 7, 2026).
  */
 const LIT_SEEDS = [9, 14, 10, 13, 7, 12, 2, 11, 0, 1, 3, 4, 5, 6, 8, 15] as const;
 /** The tests' own limits: a ride's, for each ride of the list. */
@@ -90,7 +94,10 @@ function ride(level: LevelId, seed: number, lit: boolean): Case | null {
   const start = riderStart(RIDER, { level, view: firstRideStart(data).view, modelWay: false, data });
   const sim = createSim(structuredClone(start), seed, 'computer', buildModules());
   const state = sim.state;
-  const mind = makeMind({ data, seed, score, recipes, modelWay: false, lord: facts.lord });
+  // The rider as every file of bots/ makes him (RIDES_WITH of bots/policy.ts, the lead's ruling of Dec 7, 2026,
+  // 5:54 AM MT): the test only watches a Sapper's blast with the boss's body in its disk, wherever the knight
+  // is, so it does not need him AT that body and he takes it as the solid the fight names.
+  const mind = makeMind({ ...RIDES_WITH, data, seed, score, recipes, modelWay: false, lord: facts.lord });
   const cap = 2 * Math.round(sim.data.level(level).lengthS * sim.data.stepHz);
   /** The rings of each lit Sapper, kept from its tell: they are spent on the tick it strikes. */
   const rings = new Map<number, Zone[]>();

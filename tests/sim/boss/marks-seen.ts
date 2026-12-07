@@ -37,7 +37,7 @@
  */
 import { wholeOf } from '../../../src/sim/index';
 import type { AnyShape, Hazard, SimEvent, State } from '../../../src/sim/index';
-import { gapTo, hiddenShare, partIn, warningMark } from './marks-window';
+import { bodyGap, gapTo, hiddenShare, partIn, warningMark } from './marks-window';
 import type { Rect } from './marks-window';
 
 /** When the edge marker of a hidden danger mark shows (addendum 041): the least share of the mark's paint hidden, and the farthest its nearest paint may lie from the knight's place, in L. */
@@ -184,6 +184,8 @@ export class Seen {
         this.open.set(h.id, t);
       }
       const a = this.of(h.attack);
+      // Kept WHOLE, by name (the contract's 3C, wholeOf; row O1849): where the mark stood when it is gone
+      // from the state, asked only for a hit the rules said, and a knight who was hit lay in no hole.
       t.shape = wholeOf(h.shape);
       if (h.phase === 'tell') {
         telling.add(h.id);
@@ -225,7 +227,9 @@ export class Seen {
       // Spent in its tell: no strike of its own. From its live step on: where its shape stands against his
       // body (a shot spent by its hit is given the hit by the rules' word below, not by where it lies).
       if (h.phase !== 'live' && tick < t.liveAt) continue;
-      t.gap = gapTo(wholeOf(h.shape), knight.x, knight.y) - this.bodyR;
+      // Did the strike reach him: the hole is TESTED (marks-window.ts, bodyGap; row O1849). A knight wholly
+      // inside the hole of a mark is not reached by it.
+      t.gap = bodyGap(h.shape, knight.x, knight.y, this.bodyR);
       if (h.phase !== 'live') continue;
       t.live = true;
       if (t.gap <= 0) t.reached = true;

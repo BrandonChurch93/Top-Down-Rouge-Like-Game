@@ -24,7 +24,7 @@ import { BUILD_FILE, MODEL_FILE, RIDER_NAMES, SYSTEMS_FILE, S_PER_MIN, readCardS
 import type { RiderName } from './plan';
 import { BOSS_OWNER, NO_END_WORDS, PART_FORM, playRun } from './play';
 import type { SimLike } from './play';
-import { makeMind } from './policy';
+import { RIDES_WITH, makeMind } from './policy';
 import { riderStart } from './riders';
 import { show } from './table';
 
@@ -588,7 +588,7 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
       },
       replay: () => made.replay(),
     };
-    const mind = makeMind({ data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord: facts.lord, ...(holds !== undefined ? { holds } : {}) });
+    const mind = makeMind({ ...RIDES_WITH, data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord: facts.lord, ...(holds !== undefined ? { holds } : {}) });
     const record = playRun(counted, mind, { data, aliveAtS: [], tell });
     ride.end = { route: record.route, steps: record.steps, kills: record.kills, runLevel: record.runLevel, fightsWon: record.bossKillS.filter((s) => s !== null).length };
   } catch (error) {
