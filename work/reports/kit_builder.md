@@ -5,6 +5,27 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 96: THE LOOK AT ROUND T54's HEAD e962ba75 (over main d76bc4f5) IN THE FOUR WINDOWS, BY THE LEAD'S ORDER OF 5:49 PM (written 6:03 PM MT by the clock, Dec 6, 2026); a look, nothing built, nothing committed on that head
+
+FIRST: no test of `npm test` holds the base's table; nothing of the kit is changed by this block. The head was fetched by its full sha (free disk 4,192 MB before, 3,765 MB after the build and the stills), checked out detached, and left again; my branch stays `agent/world-kit-cap-stick`.
+
+- WHAT I RAN on e962ba75c77e4f9792a787d091bdc48c9725fc5b, MEASURED, nothing heavy beside it but its own build:
+  - the 21 checks of my list (/tmp/k47/checks.sh): all exit 0, 5:52 to 5:54 PM. The kit's register: 236 parts on 234 pictures, 239 files, 30,531,989 B; the trim whole; the base's table 122 files, 57,864,076 B loaded. The kit's own files on this head equal be3ae9db's.
+  - 50 stills by my stills tool from the source (`tests/world/kit/stills.mjs --source`, the carried layouts drawn raw, no binder of the app): 12 moments in the four windows and the lesson for a controller on the computer and the sideways phone: defeat_standard, defeat_boss_ring, victory_first_clear, title/first_ride, main_menu/early_locked, hud_chest_arrow, level_up/hand_standard, chest_summary_one, pause_build, bar_runner_escaping, bar_runner_running, codex_achievements/list_save_a, teach_ride_controller.
+  - `npm run build`: exit 0. Two rides by `tools/judged.mjs`: LA1.5, rider none, seed 20261202, death at step 15861, the screen Defeat, 40 checkpoints equal, end hash 8d477b323fe2e7be; LA1.1, rider none, seed 1, death at step 13039, 40 checkpoints equal, end hash 32b3863bc07ab48f; both PASS.
+  - 8 stills by the game (`npm run view --replay ... --tick <death step> --window all`): Defeat in the ring and in the open field, the four windows; view PASS 4 of 4 twice.
+- WHAT HOLDS, MEASURED on the 8 stills of the game: the field under Defeat is dimmed (the brightest px of the top 4 percent of rows: 102 of 255 on the computer and the iPad in the ring, 101 on the upright phone; 102, 101, 86 in the field: black of 0.60 lets no more than 102 through); the knight is cut free in all four windows; on the upright phone he lies with his foot on the panel's frame. SEEN at 100 percent on the iPad: the escape bar's rim and the gate's strip (KIT 87) and the Achievements bar's groove (KIT 90) are whole.
+- FAULTS SEEN (4), none new by T54's kit:
+  1. The lesson for a controller, "Hold to ride": the cap of the stick is the plate of a missing piece on the computer and the sideways phone (cap.stick has no row on this head). KNOWN, cured by KIT 93 (ebe5309a, c290ab9b), for the round after T54.
+  2. Level Up on the iPad, hand_standard, by the composer's still: "Knight's Lance" stands on two lines and its first line's capitals begin at y653, 6 px under the foot of the tag "Evolve Ready" (y647; 3 units); no overlap. The layouts under src/ui/layouts are the same on this head as on main d76bc4f5 (`git diff --stat`, MEASURED: no line), so it is not new; G3's lay, named here, not touched. Whether the game's binder lays the same: NOT RUN.
+  3. Defeat on the upright phone, by the game: the wax seal covers the knight's forearm where he lies on the frame. KNOWN (the lead's look of KIT 88), not mine to move.
+  4. A pickup of the field shows beside and under the knight on the iPad (a gem between cloak and arm): the truth of the field, KNOWN (the lead's (5) of Dec 5).
+- NOT A FAULT OF THE GAME: my stills tool draws Defeat's layout raw, so its still shows the placeholder's purple box and words; the game's binder lays the knight there (the 8 stills by the game show none of it).
+- NOT RUN on this head: the whole `npm test`, any test file, `npm run marks`, Text 125 and 150, Victory, the chest, Level Up, Pause and the lesson BY THE GAME (the composer's stills only), a ride with a controller.
+- The stills lie in out/work/t54 (not committed): nothing of them is a proof file; no sheet was made, a look rides in no round.
+- G3's mail of 5:54 PM answered at 5:57 PM (low): the standing rule holds for the tall ribbon (a name with no tail by the middle of the face; a tailed name with its tail exactly 2 clear); my lay row (w) is turned to it in my child for the round after T54, red first; the tall ribbon's 2 and 3 more rows at Text 125 and 150 on the computer are a row of mine, STATED by his probe until my measure holds it.
+
+
 ## KIT 95: THE CAPS' TEST HOLDS EVERY PART A CARRIED LAYOUT NAMES; THE LOCK'S ROW AS I WOULD BUILD IT, NOT BUILT; THREE SLIPS OF MINE (written 5:48 PM MT by the clock, Dec 6, 2026); branch `agent/world-kit-cap-stick`, commit ac85f86b
 
 FIRST: no test of `npm test` holds the base's table; nothing of the kit is changed by this block.
