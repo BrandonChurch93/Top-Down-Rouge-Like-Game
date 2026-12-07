@@ -2,6 +2,29 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 2:01 AM MT: the lord level of land 1 measured whole by a scratch ride (report only, on f0350a49; no code, no data moved)
+
+My pick of the 1:56 AM mail ("the lord level of land 1 measured whole by a scratch ride ... committed as a test only if it rides in about 90 s, else its figures in the report"). It rides in 207.6 s here (106,372 steps), so NO test is committed: the figures stand here, MEASURED once, seed 1, the first start laid on level 10 of land 1, kept alive, real modules, a knight who stands; the scratch file is removed.
+
+| What | The data's word | MEASURED, seed 1 | Agrees |
+|---|---|---|---|
+| The fights | `bossTimesS(10)`: 300, 600, 900 | warnings with the wave clock on 300.0, 600.0, 900.0 s: Skull-Banner Warchief (killed 154.0 s after), Siege-Breaker Ogre (127.3 s), Castellan Vane, the lord (phase 2 at 147.6 s, phase 3 at 433.7 s, killed 579.6 s after; `last`) | yes |
+| A boss's chest | ENEMIES-behaviours.md l.697 | one on each of the two middle kills, none at the lord's | yes |
+| Chests of a clear | BALANCE.md l.55: 7 | 7 dropped (all five elites and the two middle bosses) | yes |
+| Elites | `eliteTimesS(10)`: 120, 240, 450, 720, 810 | on those seconds of the wave clock, and no other | yes |
+| Quarter marks | `quarterBonusMarksS(900)`: 225, 450, 675 | on those seconds; `gold.quarters` 3 | yes |
+| The gold runner | `goldRunnerTimesS(900)`: 180, 510, 675 | 180.0, 510.0 and 720.0 s | the third NOT on its time: see below |
+| The end | the contract's EndRoute | `clear` at 1,765.1 s of the world's clock | yes |
+| The gold | BALANCE.md l.399 to l.403 | banked 1,631 = coin 174 + pouch 50 + chest_gold 240 + boss_gold_pile 120 (3 x 40: the two bosses and the lord) + breakable 2 + chest_gold_at_end 270 + quarter_bonus 75 + clear_bonus 300 (`lord_clear_bonus`) + first_clear_bonus 400 (`lord_first_clear_bonus`) | yes |
+
+**The gold runner's third time (the question already with the lead, one measure more).** The plan's 11:15 (675 s) falls 15 s after the stampede of 660.0 s; when the gap is over (680 s) the ambush that was due at 660 s goes first, at 700.0 s the ring that was due at 690 s, and he comes at 720.0 s, 45 s after his time: among events due on one tick he is the last served. The same thing as on the 10 minute level (2:20 for 2:15, 8:20 for 8:00), by the director's marked pick of BALANCE.md l.330; my pick stands (the game and the data stay; the plan's line is the lead's).
+
+**FOUND, a test that is missing, not a fault:** no test of the repo holds that a lord's clear is paid `lord_clear_bonus` and `lord_first_clear_bonus` at the settlement (`rg` over tests/: only tests/ui/binders/land_view.test.ts names them, for the reward the land's view shows). MEASURED here in play that it is (300 and 400). A whole ride is too long for a test; the field's own fixture (tests/sim/field/settle.test.ts asks the clear of an ordinary level) could ask it in a moment. Not my folder: a line to the lead with my pick (a low row for the field's owner).
+
+**NOT MEASURED:** another seed; a knight who steers; any screen; nothing of this is held by a committed test of mine.
+
+**No list run for this rev:** the report alone moved since f0350a49, whose own list was green (104 files, 516 passed; pipeline tests 288 of 288; 1:53:01 to 1:55:28 AM MT).
+
 ## Dec 7, 2026, 1:56 AM MT: the gold runner in play, and a defeat in land 2 (code 2afcfa79d on be9f7f2b; no data moved)
 
 The lead's YES of 1:48 AM ("the gold runner in play on the first level that has one, and the lands gold factor on a defeat in land 2; no mover"). No value changed: no file of src/, no stored ride, no setting; MANIFEST not moved; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7 as before. be9f7f2b TAKEN for the movers round (1:48 AM).
