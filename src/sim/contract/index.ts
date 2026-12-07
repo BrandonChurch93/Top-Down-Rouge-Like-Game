@@ -16,6 +16,8 @@ export * from './shapes';
 export * from './marks';
 export * from './clip';
 export * from './pieces';
+export * from './figures';
+export * from './seen';
 export * from './post';
 export * from './ground';
 export * from './hits';
