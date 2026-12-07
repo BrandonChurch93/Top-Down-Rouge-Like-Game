@@ -2,6 +2,29 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 11:22 PM MT: MEASURED: `w_fireball_quiver_rule` on the Fireball itself, the Quiver carried as the relic. Code dec96899fd3b11a04540638285c88afd8b0696fd (over 57a5186b05571c788007eb52e447d8e58792ecbd). The data set is NOT moved: d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889.
+
+1. THE RULE (game-plan/BALANCE-weapons.md l.346: "before evolving, each Quiver extra throws one more ball at the next densest spot at `quiver_extra_hit_share`; after evolving, each extra adds one child blast on a diagonal"). The weapons' own tests hold it for the Comet Flail (tests/sim/weapons/fusions.test.ts); no test of tests/sim/weapons/fireball.test.ts names the Quiver. The row of `pipeline/settings-unread.read.tsv` said so ("the Fireball's own test of it was not looked for"); it now says the measure.
+
+2. THE MEASURE: tests/data/fireball-quiver-in-play.test.ts, 12 tests. The bed carries the relic `relic_quiver` at each of its ranks and the game makes the build's figures (src/sim/weapons/stats.ts); the extras and the share the test expects are read from the data's two rows (`relic_quiver`, `quiver_extra_hit_share`). No number of the game is typed. Three beds, on still foes that cannot die, critical hits laid out:
+- a lone foe, before evolving: one ball whole and one more for each extra at the share; without the Quiver one ball and no more;
+- two foes mirrored about the knight, before evolving: the foe the whole ball did not take takes a ball at the share;
+- a cross of five that one spot of the grid holds whole, after evolving: the foe at the middle takes each blast of the row (`w_fireball_blasts_evolved`) whole and one more for each extra at the share.
+All 12 pass: MEASURED 11:17:35 PM MT.
+
+3. HOW IT CAME TO BE, said as it went.
+- NOT RED FIRST for the rows before evolving: 11 of 12 passed at the first run, 11:16:05 PM MT.
+- The one red of that first run (the Evolved row: a blast of 10.5 where 7 was owed) was A FAULT OF MY BED, not of the game: my bed made the build again (`weapons.rebuild`), which brings the base critical chance back, and 10.5 is 7 times `crit_damage_mult`. Cured by laying the chance to 0 after the rebuild, as tests/sim/weapons/helper.ts l.78 does. Green 11:16:50 PM MT.
+- THE FIRST FORM COULD NOT FAIL ON TWO OF THREE COUNTS, and I say so: it laid the extras and the share into the build's figures by hand from the same rows it then expected, so a copy with the share halved and a copy with one extra too many both PASSED (11:17:02 PM MT; only the copy with a blast too few went red). Cured: the bed now carries the relic and the game derives the figures. On the cured form the same three copies fail: the share halved, 11 of 12 red; one extra too many, 11 of 12 red; a blast too few, 1 of 12 red (11:17:35 PM MT). The copies are removed.
+
+4. A READING, no fault: "the next densest spot" leaves out only the very spot of the grid the ball before it took (src/sim/weapons/frame.ts, `densestSpot`, l.451), so on one real crowd the extra ball lands on the neighbouring spot of the same crowd. The plan's words fit that as written; they name no distance apart (the Mire's rule does, the Fireball's does not).
+
+5. MEASURED on dec96899's own tree (staged whole, committed after with no change), alone, nothing beside it, 11:18:48 to 11:20:15 PM MT: data:check 0; plan-values 0; tsc 0; build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 96 files, 459 passed, 0 failed, 0 skipped. `node --test pipeline/tests/`: 288 of 288, 11:20:55 PM MT. The settings list: 139 of 139 rows stand.
+
+6. NOT MEASURED: where on a diagonal a child blast stands (the plan names no order; the weapons' pick, src/sim/weapons/fireball.ts l.76); a critical hit on an extra ball.
+
+7. NOT DONE, held back on purpose: the row of the stronger standard's reach (`warchief.standard_lie_reach_strong_L`) moves the data set and the last mover was handed in at 10:45 PM MT, so it is kept off this sha and comes as its own after 11:45 PM MT.
+
 ## Dec 6, 2026, 11:06 PM MT: MEASURED: `weapon_anim_scale_rule` on every weapon it can be seen on, apart from the hand. Code 8e71dd83176ada7bf5a834ee96bcd52f404bb48b (over 0e70a031f9882c601ae332a8a264785a32a773bd); the data set NOT moved (d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889)
 
 1. THE RULE (game-plan/BALANCE-weapons.md l.79: "the attack animation (wind-up, hit span, end) keeps its authored length unless the period is shorter than the end time; then every timing of that attack is multiplied by period divided by the end time"). Words; the hand builds it (src/sim/weapons/frame.ts l.158, `animScale`), and the weapons' own test asks that same function for what it expects. The Longbow alone was measured apart from it till now (tests/data/anim-scale-in-play.test.ts, 10:24 PM).
