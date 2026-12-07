@@ -287,7 +287,9 @@ describe('the table of what each level loads (pipeline/art/LEVELS.tsv)', () => {
     expect(readFileSync(join(ROOT, LEVELS_FILE), 'utf8'), 'Run: node pipeline/art/dev/levels.mjs --write').toBe(tableOf(packs, levels, groupsOf, shown));
   });
 
-  it('reads the bodies a level can show as the director bears them: a row a body and form, the further picture for a regular of the tougher tier alone', () => {
+  // The lead's rulings of Dec 7, 2026, 9:40 AM and 3:07 PM MT: on a level of the tougher tier the scene's list
+  // says BOTH pictures of a regular, the first then the further; `shownOf` reads the same.
+  it('reads the bodies a level can show as the director bears them: a row a body and form, and for a regular of the tougher tier two rows, the first picture then the further', () => {
     const shown = shownOf({ sim: { levelBodies }, contract: { buildData, parseLevelId }, kinds: { bodyLook, FURTHER_PICTURE, tougherFromLevel } });
     const data = buildData();
     const from = tougherFromLevel();
@@ -296,8 +298,12 @@ describe('the table of what each level loads (pipeline/art/LEVELS.tsv)', () => {
         const level = `${land.code}.${row.level}`;
         const bodies = levelBodies(data, data.level(level as Parameters<typeof data.level>[0]));
         const rows = shown(level) as { look: string; form: string; picture: number | undefined }[];
-        expect(rows.map((r) => `${r.look} ${r.form}`), level).toEqual(bodies.map((b) => `${bodyLook(b.body).id} ${b.form}`));
-        for (const r of rows) expect(r.picture, `${level} ${r.look} ${r.form}`).toBe(r.form === 'regular' && row.level >= from ? FURTHER_PICTURE : undefined);
+        const both = (form: string): boolean => form === 'regular' && row.level >= from;
+        expect(rows.map((r) => `${r.look} ${r.form} ${r.picture ?? 1}`), level).toEqual(bodies.flatMap((b) => {
+          const id = `${bodyLook(b.body).id} ${b.form}`;
+          return both(b.form) ? [`${id} 1`, `${id} ${FURTHER_PICTURE}`] : [`${id} 1`];
+        }));
+        for (const r of rows) if (!both(r.form)) expect(r.picture, `${level} ${r.look} ${r.form}`).toBeUndefined();
       }
     }
   });
