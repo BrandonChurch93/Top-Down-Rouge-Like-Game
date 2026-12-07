@@ -1091,7 +1091,8 @@ export function isChargeShield(it: { look: string; shape?: string | undefined })
  * the plan does): 0.1 s, the life of the scene's own trace of a hit, which stood for a weapon's swing until
  * the shapes came. A number of the scene's drawing, not of the game: no rule reads it.
  * One sort of shape is listed longer (kit/REQUESTS.md R91; model.ts, keptAfter): a mutation line's circle of
- * one tick, on the very ticks a burst born on its tick is (standin-style.ts, LIFE_S.burst).
+ * one tick, the ticks of standin-style.ts LIFE_S.burst in all (not the life of a death's burst,
+ * deathBurstTicks: the lead's ruling of Dec 7, 2026, 3:12 AM MT).
  */
 export const SHAPE_KEPT_S = 0.1;
 
@@ -2083,8 +2084,8 @@ export function isKnight(it: { readonly kind: string; readonly form: string }): 
 }
 
 /**
- * The ticks the burst at a death lives, and the kept circle of a mutation line's one tick beside it a tick
- * less (R91): the plan's Steel fall, "`steel_blood_fade_s` 0.50 s; no pools, stains or limbs"
+ * The ticks the burst at a death lives (not the kept circle of a mutation line's one tick, which keeps the
+ * stand-in's figure: model.ts, keptAfter): the plan's Steel fall, "`steel_blood_fade_s` 0.50 s; no pools, stains or limbs"
  * (game-plan/ENEMIES-behaviours.md l.63, the table of the falls, the row Steel, the column Remnant), read by
  * the data's name (the lead's ruling of Dec 7, 2026, 12:31 AM MT: "the sprays life is read from the datas name
  * and not typed"; before it the stand-in's own LIFE_S.burst stood here, which stays the stand-in's figure in

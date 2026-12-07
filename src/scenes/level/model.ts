@@ -443,11 +443,16 @@ export class SceneModel {
   private readonly shortShow = shortShowTicks();
   /**
    * How many ticks a shape that left the rules' list is listed on: the scene's short time (SHAPE_KEPT_S); a
-   * mutation line's circle of one tick, a burst's life less its own tick, so that it is listed on the very
-   * ticks the burst of a death of its tick is (kit/REQUESTS.md R91, the lead's ruling of Dec 4, 2026, 7:51 AM
-   * MT, the effects' painter's ask: "the blight's stain on the floor lasts as long as the splash on the dying
-   * body"). Counted on the scene's own clock, as the burst's life is: where the world stands at a gate both
-   * run on by the gate's ticks (shapes, "a short show of the rules").
+   * mutation line's circle of one tick, the flash's own life less its own tick (kit/REQUESTS.md R91, the
+   * lead's ruling of Dec 4, 2026, 7:51 AM MT, the effects' painter's ask: the circle listed `LIFE_S.burst`).
+   * THE LEAD'S RULING OF Dec 7, 2026, 3:12 AM MT: "keptAfter gives a one-tick circle of a line LIFE_S.burst
+   * less one again": since the death's burst lives the plan's Steel fade (deathBurst, below) the circle had
+   * followed it, and every line's flash (the Storm's strike, the breath, the pulse), which its painter plays
+   * over the kept time (keptUntil), showed longer and ran slower. The two lives are apart now: R91's own
+   * sentence, "the blight's stain on the floor lasts as long as the splash on the dying body", is no longer
+   * so (the stain ends first); the Blight's burst at a death is drawn from the `burst` item and is not cut.
+   * Counted on the scene's own clock, as the burst's life is: where the world stands at a gate both run on
+   * by the gate's ticks (shapes, "a short show of the rules").
    */
   /**
    * True for a SHORT SHOW of the rules: a weapon's shape that the scene MAY let run out on its own clock
@@ -492,7 +497,7 @@ export class SceneModel {
     if (isShapeKeptItsLife(it.look, it.shape) && it.state === SHAPE_LIVE && it.stateSince !== undefined && it.until !== undefined) {
       return Math.max(0, it.until - it.stateSince + 1);
     }
-    return isLineFlash(it) ? this.deathBurst - 1 : this.shapeKept;
+    return isLineFlash(it) ? this.life.burst - 1 : this.shapeKept;
   }
   /**
    * The Unbroken Charge's block (kinds.ts, CHARGE_BLOCK): the tick of the rules' last beat `block` of the
@@ -770,9 +775,9 @@ export class SceneModel {
     number: ticksOf(LIFE_S.number),
   };
   /**
-   * The ticks the burst at a death lives, and a line's kept circle of one tick beside it a tick less (R91): the
-   * plan's Steel fade by the data's name (kinds.ts, deathBurstTicks), one life for every form. `life.burst`
-   * above is the stand-in's own figure and stays in the chest ring's sum alone.
+   * The ticks the burst at a death lives: the plan's Steel fade by the data's name (kinds.ts,
+   * deathBurstTicks), one life for every form. `life.burst` above is the stand-in's own figure and stays in
+   * the chest ring's sum and in the kept time of a line's circle of one tick (keptAfter).
    */
   private readonly deathBurst = deathBurstTicks();
   /** The word of the player's Damage numbers (setDamageNumbers); the setting's start until it is handed. */
