@@ -1,3 +1,27 @@
+## THE TELLS ROW WITH THE TRIAL HEAD OF T55 MERGED UNDER IT (the lead's order of 10:31 PM MT, Dec 6, 2026)
+
+Written at 23:36:51 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No file of the tree written by me but this report; no stored ride made anew. What the row holds and its five PICKS stand as written in the sections below.
+
+### The merge
+
+- e559d4015f686d71b1980ec3f3eceaa4b5b1cbf2: the trial head trial/t55 9909ab68e4cf39ee658bd6d89d853088275ffc59 merged under the row c028ec20 (a merge commit with the trailer; no clash; free disk read before the fetch: 4,451 MB). THE CODE IS THIS SHA; every figure below is of its tree.
+- WHETHER THE MERGE TOUCHED A FILE OF MY PIECE: NO. MEASURED by name (`git diff --name-only --no-renames 6315bbcc 9909ab68`, 861 names): none under src/sim/weapons/ or tests/sim/weapons/; neither replays/ nor judged/; neither src/data/settings.json nor src/data/MANIFEST.json. The fifteen names that both sides moved since 6315bbcc are the contract's and the integration bed's (src/contracts/world.ts, seven files of src/sim/contract/ and tests/sim/contract/, tests/sim/integration/bed.ts, solid-to-be.ts and its test), which my row held by its merges of the contract's 36c79e42 and c7f761dd. tests/sound/hunt.test.ts moved on the trial's side alone (the helper's tests/sound/hunt.ts on mine): green in the list below.
+
+### MEASURED on e559d401, one chain, each run alone on the machine (beside it only mail and text under /tmp)
+
+- `npx tsc --noEmit`: exit 0.
+- My folder at 0.75, `npx vitest run tests/sim/weapons`, 22:32:45 to 22:49:47 MT: 108 files passed, 3,225 tests passed, 0 failed, 1 skipped. The carrier hits_before is in it: NO HIT MOVED, no row written anew.
+- My folder with the ONE line 1.00 laid over src/data/settings.json (l.2746; put back, committed nowhere), 22:49:47 to 23:07:02 MT: 108 files passed, 3,225 tests passed, 0 failed, 1 skipped.
+- `npm run build`: exit 0, 23:07:02 to 23:07:39 MT.
+- WHETHER A STORED RIDE MOVES: YES, ALL SIXTEEN, as on the main (the tells of the Greatsword, with which each starts). `node tools/replay.mjs`, 23:07:39 to 23:18:33 MT: 0 of 16 equal at every checkpoint, each from its checkpoint 2, all 16 end hashes moved; the END FACTS of all 16 (route, tick, banked gold, run level, kills) are equal to the stored ones. NONE MADE ANEW. Whether the sixteen are equal on the trial head without my row: NOT RUN by me on this tree.
+- THE READERS OF SHAPES OUTSIDE MY FOLDER (tests/sim/contract, tests/sim/cards/relics.test.ts, tests/sim/enemies/glamour*, tests/sim/integration/contract3-fills.test.ts, tests/scenes/level, tests/world/effects, tests/sound, tests/capture/walk.test.ts, tests/capture/playproof-frames.test.ts, tests/bots): 23:18:33 to 23:36:34 MT: 374 files passed, 0 failed; 3,486 tests: 3,478 passed, 0 failed, 5 expected fail, 3 skipped.
+
+### NOT DONE, NOT RUN, UNKNOWN
+
+- NOT RUN on e559d401: `npm test` whole; `node tools/plan-values.mjs --check`; any bot's ride or the play proof; the built page's checks; tests/ui, tests/app, tests/world outside effects, tests/capture outside the two files named.
+- UNKNOWN: whether the painter's lines for the tells of the Greatsword and the Frost Horn stand on the trial head (until they do, those two are drawn as the blow: STATED by him at 5:58 PM).
+- sinceTurn: no writer built; it waits on the lead's order.
+
 ## THE TELLS ROW OVER THE LANDED MAIN OF T54, for the round T55 (the lead's order of 8:19 PM MT, Dec 6, 2026)
 
 Written at 21:24:17 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No number typed; no setting added or moved; no file outside src/sim/weapons/, tests/sim/weapons/ and this report written by me. What the row holds, its PICKS (five) and the red-first figures are in the section below this one and stand as written there; this section is the measure of the row on its own tree over the landed main.
