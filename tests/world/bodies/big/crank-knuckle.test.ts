@@ -19,7 +19,7 @@ import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { STRONGER_PICTURE } from '../../../../src/world/bodies/big/big';
 import * as layered from '../../../../src/world/bodies/big/layered';
 import { bowAt, layeredPainter, layersOf } from '../../../../src/world/bodies/big/layered';
-import type { BowLay, BowLayer, LayeredBody, Layers } from '../../../../src/world/bodies/big/layered';
+import type { BowLay, BowLayer, LayeredBody } from '../../../../src/world/bodies/big/layered';
 import { QUARRELMASTER_PART, quarrelmasterBody } from '../../../../src/world/bodies/big/quarrelmaster';
 import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { readPng } from '../png';
