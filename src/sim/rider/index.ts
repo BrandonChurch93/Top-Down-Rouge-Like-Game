@@ -5,7 +5,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { fieldZoomStep } from './field-zoom';
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, isSpent, mayLand, ofSpentGroup, overlapClock, slowShare, spend, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -2343,7 +2343,11 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       (strikes ??= []).push({ height: ctx.data.number(classSetting(h.class)), hazard: h, at, body: null });
     }
     for (const e of state.enemies) {
-      if (!e.contact || e.gone) continue;
+      // (A helper its boss holds harmless is passed over: Enemy.harmlessUntil, the contract's one reading
+      // harmlessAt of sent.ts; OWED O297, boss-cards/LA3-blighted-mire.md l.141, "harmless while moving".
+      // The touch alone, by the contract's pick: Enemy.contact is not written, and a hazard it laid is
+      // walked above as any other.)
+      if (!e.contact || e.gone || harmlessAt(e, now)) continue;
       const dx = e.pos.x - r.pos.x;
       const dy = e.pos.y - r.pos.y;
       const reach = e.radius + radius;

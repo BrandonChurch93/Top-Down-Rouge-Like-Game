@@ -1,3 +1,52 @@
+## Dec 6, 2026, 11:03 PM MT: ONE SHA OVER THE T55 TRIAL HEAD: T, the O902 cure, the trial head 9909ab68 merged under, the contract builder's 4b88ec4a, and O297'S LINE (a body its boss holds harmless lands no touch)
+
+Branch `agent/rider-field-o447`. Over ac9ae0c7 (the O902 cure, the entry below): two merges, the RED of O297,
+then the line with this report. MANIFEST not moved. Never rebased, never forced. Free disk 3349 MB (MEASURED,
+`df -m`, 11:02 PM; under 4 GB, said to the lead before the fetch).
+
+THE TWO MERGES (each fetched by its full sha, blobs of the sparse cone alone; each closed with the trailer)
+- f21f68fa: the T55 trial head 9909ab68e4cf39ee658bd6d89d853088275ffc59 (the lead, 10:31 PM). No conflict. It
+  touched NO file of my piece (src/sim/rider, src/sim/field, tests/sim/rider, tests/sim/field, this report)
+  and my piece touched no file of it (MEASURED: `git diff --name-only ac9ae0c7 f21f68fa` against my paths).
+- 1b830a09: the contract builder's 4b88ec4a6ef1dd6015eb6b20e7ff6af3637d2ede (O297's words harmlessUntil and
+  harmlessAt, O199's key; merge base 12d5bc7b, which the trial head holds). No conflict, no file of mine.
+
+O297, MY ONE LINE (the lead, 10:11 PM: "after the camera cure of O902, over the contract builders 4b88ec4a,
+red first"; the contract builder, 9:39 PM: "the touch test also passes over a body for which harmlessAt(e,
+tick) is true ... Enemy.contact is not written for it")
+- src/sim/rider/index.ts, the touch walk of the hits: `if (!e.contact || e.gone || harmlessAt(e, now))
+  continue;` and the import of harmlessAt. Nothing else. The contract's pick is followed and is not mine: THE
+  TOUCH ALONE; a hazard such a body laid before it was sent is walked as any other and hits as it stands.
+- RED FIRST: 4b6a81cb, tests/sim/rider/harmless.test.ts alone (new, 8 tests; MEASURED 10:50 PM: 3 failed, 5
+  passed; the 5 hold what stays). Its clauses: the plan's line as the file reads it; the contract's reading;
+  on every tick before the one the key names no event, his pool whole, no timer of his begun; on the tick
+  named the touch lands whole, as that of the same body with no key; a key left to pass says nothing; the
+  body's own words are not written (contact stays true, the key stays what its boss wrote); beside a body with
+  no key that one's touch lands and the harmless one's higher class is not taken in its stead; a hazard it
+  laid hits as it stands. Every number is read from the data.
+- PICKS: none new.
+- A STORED RIDE: O297 MOVES NONE (STATED: MEASURED by `rg harmlessUntil src` on this tree that no module but
+  the contract's own sent.ts and types.ts names the key, so no body carries it and the walk is as it was; no
+  stored ride was played). THE SHA AS A WHOLE MOVES EVERY STORED RIDE WITH A FIGHT, by the O902 cure (the view
+  of a warning and of the ticks after a lock) and by T (the let-go); none is made anew by me, by the lead's word.
+
+MEASURED on this tree (the trial head and the contract merged, the line in), ONE run, alone but for file
+reads and one file written in /tmp (10:50:45 to 11:02:20 PM MT, niced, /tmp/o-box/g2.sh):
+- tsc --noEmit: exit 0.
+- vitest run tests/sim/rider tests/sim/field: 98 files passed of 98; 2067 tests: 2066 passed, 1 expected fail
+  (the old one, tests/sim/rider/holed.test.ts `past`), 0 failed, 0 skipped; 658 s.
+- npm run build: exit 0.
+
+NOT RUN on this tree: the whole npm test (the plan-values check and every other owner's files); the stored
+rides' replays; the other owners' ring tests (on ac9ae0c7 they were run: the one red is the scene builder's
+tests/scenes/level/ring-spot.test.ts l.179, "lies on the camera's aim", his to turn by the lead's word; it
+stands red on this sha too, STATED). The trial head's own two reds (the walks' list; one judged ride of the
+lord's level on the iPad) are not mine and were not run.
+
+NOT DONE: the strip of one giant's warning through the lock (the lead, 10:49 PM; next, on a side branch, never
+to land); the second T55 head (when the lead names it); O199's sender (three lines; waits for the lead's
+word); the first holed hazard's ride tests (after T55 lands with the flip).
+
 ## Dec 6, 2026, 10:35 PM MT: O902 IS CURED (the lead's ruling of 10:05 PM): through a warning the camera aims at the knight held inside the map's walls; from the lock it goes once to the locked centre
 
 Branch `agent/rider-field-o447`, two commits over T (25402fd2): the RED 29f6bdf9, then the cure with this
