@@ -17,15 +17,16 @@
 // dies with its boss"), which this painter reads from the day an item carries them (`standardMomentOf`,
 // `standardPoseAt`). THE WORD'S NAME is the contract's (the contract's builder's mail of Dec 6, 2026, 1:06 AM MT:
 // src/contracts/world.ts on agent/contract-t51, `stand` with `how`, `since` and `until`, on an item of the form
-// `part`; absent, paint as today). This tree's contract does not hold it yet: `Stand` below names the same
-// shape until it does, and an item's own `state` is not read for it.
+// `part`; absent, paint as today). The contract holds it now (src/contracts/world.ts, WorldItem.stand) and
+// this painter reads the item's own field; an item's own `state` is not read for it.
 //   - `stand.how` 'lie' with `since`, the tick it fell, and `until`, the tick it stands again, from the step
 //     the raising begins: it tips over, lies in the toppled key, and is heaved upright for his stamp;
 //   - `deadAt`, the tick its boss died, on a part listed as long as its boss: it falls with him and pales with
 //     him; with the `stand` it bore last, a standard that lay when he died lies on;
 //   - `stand.how` 'held' (he holds it up), 'planted' and no word: it stands. IN HIS FIST it is laid by the Warchief's
 //     own painter, behind his body, from the planted keys (./carried.ts), which tells this painter (`tellCarried`):
-//     in a picture in which he holds it this painter lays nothing, by no word of the item.
+//     in a picture in which he holds it this painter lays nothing. Where the item says 'held' it lays nothing
+//     by that word alone (`standardInHand`): the scene lays the part before him, and his word comes too late.
 // NO RULES AND NO SCENE SAY THEM on the tree this was written on (over main 054cb0ea): the tests and the dev
 // page hand them, and nothing of it is a claim at play. Without the words, as before:
 //   - it STANDS, wherever the rules put it, and its banner ripples through the three planted keys;
@@ -82,7 +83,8 @@ export function plantedStandardKey(key: string): boolean {
 
 /**
  * The Warchief's painter tells that it has laid the standard in his fist in this picture (./carried.ts): the
- * part's painter, laid right after him, lays nothing in the same picture. What is remembered is that one word,
+ * part's painter, where it is laid after him, lays nothing in the same picture (laid before him it goes by
+ * its item's own word, `standardInHand`). What is remembered is that one word,
  * from his painting to the part's in the same picture (`sink.now`), as the ice remembers its body (../ice.ts).
  */
 let carried: { now: number; look: string } | null = null;
@@ -96,6 +98,24 @@ export function forgetCarried(look: string): void {
 /** True where the boss of the look `look` was painted holding the standard in this picture. */
 export function toldCarried(sink: WorldSink, look: string): boolean {
   return carried !== null && carried.look === look && carried.now === (sink.now ?? 0);
+}
+
+/** The word of a part its boss holds in his hands (src/contracts/world.ts, WorldItem.stand; src/sim/boss/warlord.ts, sayStand). */
+const HELD = 'held';
+/**
+ * True where the item's own word says the standard is IN HIS HANDS at the moment `now`: `stand.how` 'held',
+ * and its boss alive or inside the hitstop of his death (through which he is drawn holding it, ./carried.ts;
+ * from its end the standard falls by itself, `standardPoseAt`).
+ * WHY THE ITEM'S WORD AND NOT HIS ALONE: the scene lays a part that stands inside its boss's body circle
+ * right BEFORE him (src/scenes/level/model.ts, heldParts; on main since de2507cb0), so his word
+ * (`tellCarried`) comes after the part is laid, and both standards were drawn through the whole Roar (SEEN
+ * Dec 6, 2026, on a clip of his fight made from main 7e5612b0). The rules write 'held' from the tick the tell
+ * of a Roar or of a Muster Line begins to the tick its strike ends, the very ticks his keys hold it
+ * (./carried.ts, FIST; ./warchief.ts, PLAIN). His word still stands for an item that carries no `stand`.
+ * To undo: the one line of `standardPainter` that asks this.
+ */
+export function standardInHand(body: StandardBody, item: Pick<WorldItem, 'stand' | 'deadAt'>, now: number): boolean {
+  return item.stand?.how === HELD && (item.deadAt === undefined || now - item.deadAt < body.death.hitstop);
 }
 
 /** A key of the part that the stronger form alone shows: no key of the plain standard. */
@@ -225,16 +245,14 @@ export interface StandardPose {
 export type StandardMoment = Pick<WorldItem, 'state' | 'stateSince' | 'until' | 'deadAt'>;
 
 /**
- * The word of how a boss's part stands, as the contract names it on an item of the form `part` (see the head of
- * this file): 'planted' it stands in the ground by itself; 'held' its boss carries it or holds it up; 'lie' it
- * is toppled and lies. `since`, the tick it came to stand so; `until`, on a lying part once the heave has
- * begun, the tick it stands again.
+ * What the pose reads of an item: its `stand` and its `deadAt`. `stand` is the contract's word of how a boss's
+ * part stands (WorldItem.stand, on an item of the form `part`; see the head of this file): 'planted' it stands in
+ * the ground by itself; 'held' its boss carries it or holds it up; 'lie' it is toppled and lies. `since`, the
+ * tick it came to stand so; `until`, on a lying part once the heave has begun, the tick it stands again. An
+ * item's own `state` is not the part's word and is not read.
  */
-export interface Stand { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined }
-
-/** What the pose reads of an item: its `stand` and its `deadAt`. An item's own `state` is not the part's word and is not read. */
 export function standardMomentOf(item: WorldItem): StandardMoment {
-  const stand = (item as WorldItem & { readonly stand?: Stand | undefined }).stand;
+  const stand = item.stand;
   return stand === undefined ? { deadAt: item.deadAt } : { state: stand.how, stateSince: stand.since, until: stand.until, deadAt: item.deadAt };
 }
 
@@ -310,6 +328,8 @@ export function standardPainter(body: StandardBody, frames: FrameBook): WorldPai
     const now = sink.now ?? 0;
     // in his fist: the Warchief's painter has laid it behind his body in this picture (./carried.ts)
     if (toldCarried(sink, item.look)) return;
+    // in his hands by the rules' own word: laid by him, whichever of the two the scene lays first
+    if (standardInHand(body, item, now)) return;
     const pose = standardPoseAt(body, standardMomentOf(item), now);
     if (pose === null) return;
     const plain = pose.lying ? standardLieKey(body) : standardKeyAt(body, pose.at);

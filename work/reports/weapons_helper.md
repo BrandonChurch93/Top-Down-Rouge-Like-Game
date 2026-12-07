@@ -2,6 +2,409 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T53 HAND-IN ON THE LANDED MAIN: THE WALL ROWS AND THE RUNE STONES, MEASURED AGAIN (Dec 6, 2026, 11:58 AM MT)
+
+THE ONE SHA: the head of agent/helper-ring, this report's commit, whose one parent is the measured merge
+220b549cb5506ca1a321c029d853a91a7f5d0984 = e0bba928 (taken for T53, 11:16 AM) merged with origin/main
+7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52 landed). A git merge, no rebase, no force; the trailer once on
+every commit. The merge was automatic (frame.ts and rune_stones.ts merged by text, no clash; the weapons
+builder's `beatWay` and my `wallStop` both stand in frame.ts). The head differs from 220b549c by this file alone.
+
+WHAT IT HOLDS OVER MAIN (a row a line; `git diff --name-only origin/main HEAD`: 17 files, all in
+src/sim/weapons/, tests/sim/weapons/ and this report)
+- Rune Stones: a ring turns no stone at a map's wall, the stone turns with its rim on the face (taken before as
+  6baa1857): rune_stones.ts, rune_stones_box.test.ts.
+- A map's wall and the player's shots and snares, the ruling of 9:58 AM (the section below): frame.ts
+  (wallStop), longbow.ts, the_wild_hunt.ts, cinder_hatchets.ts, rime_glaive.ts, iron_snares.ts; the bed
+  wall_bed.ts and six test files; foe_at_wall.test.ts (the measure of bound (1) held).
+- The three picks stand by the lead's word of 11:16 AM (a shot ends where its middle meets the face; a snare's
+  trigger rim on the face; places past one face stack).
+
+MEASURED ON 220b549c (alone on this machine each time, nothing beside a folder run)
+- tsc (`npx tsc --noEmit -p .`), 11:12 AM: exit 0.
+- Weapons folder at field_zoom_start 0.75 (the data's), 11:12 to 11:28 AM, `nice npx vitest run
+  tests/sim/weapons --reporter=json`: exit 0; 101 files, 3,139 tests, 3,138 passed, 0 failed, 1 skipped.
+- Build (`npm run build`), 11:29 AM: exit 0.
+- My eight files (the seven wall files and rune_stones_box), 11:29 AM: at 0.75: 8 files, 313 passed of 313; at
+  1.00 (the start laid back in the working tree): 8 files, 313 passed of 313.
+- Weapons folder at 1.00 (the start laid back in the working tree, undone after), 11:29 to 11:45 AM, the same
+  command: exit 0; 101 files, 3,139 tests, 3,138 passed, 0 failed, 1 skipped.
+- The lead's quick list (work/INTEGRATION.md l.1059: tests/sim/contract, tests/sim/integration, tests/sim/loop,
+  tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/bots/replays.test.ts,
+  tests/sim/rider/walls-clip.test.ts), niced, alone, at 0.75, 11:46 to 11:58 AM: exit 0; 153 files; 1,362
+  tests: 1,321 passed, 0 failed, 37 skipped, 4 todo. In it tests/bots/replays.test.ts: 10 passed of 10.
+NOT RUN: the whole npm test; the quick list at 1.00; `npm run replay` (the stored rides by the tool); the page
+check; any look at the picture.
+KNOWN RED: none of mine. The one skipped test is tests/sim/weapons/blight_curse.real (OWED, not mine, as before).
+MANIFEST: src/data/MANIFEST.json is main's own (no difference to origin/main); I move no data file.
+RIDES' HASHES: can move on walled levels as listed in (5) below (STATED). MEASURED: the stored rides that
+tests/bots/replays.test.ts reads did not go red on this head (10 of 10); which of them ride a walled level with
+one of these weapons I did not read (UNKNOWN), so this is no proof that none moves.
+LANDS TOGETHER WITH: the contract builder's words at SOLID_STOPS (agent/contract-t53, his to hand in); without
+them solids.ts still says a weapon of the player is stopped by none.
+FILES OUTSIDE MY FOLDERS: none.
+
+## A MAP'S WALL AND THE PLAYER'S SHOTS AND SNARES: THE LEAD'S RULING OF 9:58 AM, BUILT (Dec 6, 2026, 11:05 AM MT)
+
+The lead's ruling of 9:58 AM MT on the list below (the plan silent): (a) a snare past a wall laid at the face;
+(b) arrows and hatchets end at the face, the glaive turns back at it; (c) beams, swings and falcons: the rules
+stay, the cut of the PICTURE is the scene builder's. Bounds (1) to (6) of that mail, in order.
+
+SHAS (branch agent/helper-ring, on main fe55e8f6, T51; trial/t52 NOT merged)
+- 6fcf96b82a (tests, red first), 87de112ac84758f621d09b7ef11ca9a971b886e1 (the cure: every src change),
+  5c317732d0e8e81ad9e86f028f4e5c4cf4ae26a2 (one more test file, no src: the measure of (1) held). This section
+  is a commit of its own on top (the report alone).
+
+(1) THE ONE MEASURE BEFORE THE CURE: CAN A FOE'S BODY STAND PAST A WALL'S INNER FACE?
+HELD BY A TEST NOW (5c317732d, tests/sim/weapons/foe_at_wall.test.ts, 12 tests, MEASURED green at both views):
+the real loop without the director, on LA1.3 (Walled Courtyard) and LA1.5 (Bridge), at each of the six walls:
+the knight rides into the wall and is held by it (in a gate's mouth where the start's line meets one); all 12
+bodies of the land's roster, the Plunderer among them, are put along the wall with their rims on the face and
+do what their behaviour does until none is on the field. At every tick the middle of a body on the field is
+inside the face or on it; the one body that leaves past a face is the Plunderer, by a gate, and he is gone on
+the tick his middle is past. A control at each wall: a Swarmer set a gate's width past the face by hand is
+read as past, and the next step has it inside. What the test does NOT hold: the director's own entries and a
+whole level's crowd; those are the probe below, whose figures stay STATED (the contract builder quotes them
+nowhere, his mail of 10:41 AM).
+THE PROBE (I ran it; no committed test holds its figures):
+- Scratch (never committed), on f80e8f34, 10:08 to 10:20 AM: the real loop whole (director, enemies, boss,
+  rider, field), the riders' own mind (bots/policy `decide`), 15 rides on the walled levels: LA1.3 (all);
+  LA1.5 (all, none); LA1.6 (all, none at two seeds); LA1.8 (none, two seeds); LA1.9 (all, none); LA2.6, LA3.8
+  (none); LA4.5, LA5.9 (all); LA7.6 (none). 6,644 s of play, 17,702,987 foe-ticks: every living foe on every
+  world tick against state.field.bounds.
+- NO FOE'S MIDDLE lay past a face on any tick (the nearest: 0.0125 L inside). NO FOE stood wholly past (0).
+- A BODY'S CIRCLE past a face: the escaping Plunderer alone, in a gate's mouth: 11 escapes, 45 ticks in all
+  (4 ticks an escape), at most 0.227 L of his 0.24 L radius past; his hurt rim to 0.267 L past. He is gone on
+  the tick his middle crosses (src/sim/enemies/plunderer.ts, gatePass: STATED).
+- Every other body: its circle at most on the face (1.6e-15 L past, a rounding); its HURT rim pokes at most
+  0.07 L past (hurtRadius less radius), anywhere along a wall.
+- An entry: the director's spawnPlace lays a body strictly inside the walls (STATED, read).
+THE ANSWER: no foe can stand past a face with its middle. So I named NO place where a shot must pass, and
+took this PICK instead, which loses no aimed hit anywhere:
+
+PICK 1 (the ruling names the face and not what of the shot ends at it): a shot ends, and the glaive turns,
+where its MIDDLE meets the face, not its rim. Why it is enough: any straight way from inside into the part of
+a hurt circle that pokes past the face crosses that circle's own chord on the face, so the shot's middle is
+inside the body on or before the face: the Plunderer in the gate's mouth is hit as before. Why not the rim: a
+shot's radius grown by Area is over the knight's own stand-off from a wall (rider_body_radius_L 0.36; glaive
+0.35, hatchet 0.25, arrow 0.12 before Area), so at a wall a shot would end in his hand. What is lost: a graze
+whose nearest point to the foe lies past the face (the shot would be in the wall there). To undo (one line of
+frame.ts, wallStop): end the stretch its radius short. If the lead would rather open the gate's mouth: one
+change in wallStop (ask gatesNear), not built.
+
+(2) ONE ROW A WEAPON (each in its own test file, on the shared bed tests/sim/weapons/wall_bed.ts)
+
+| Weapon | What it does at a map's wall now | Src | Its test | Tests | Red on the old src |
+|---|---|---|---|---|---|
+| Longbow | an arrow ends where its middle meets the face; what stood before the face is hit | longbow.ts (frame.ts wallStop) | longbow_wall.test.ts | 10 | 6 (the 4 keeps green) |
+| The Wild Hunt | its arrows as the Longbow's; the falcons read no wall (held equal to a field with none, step for step) | the_wild_hunt.ts | the_wild_hunt_wall.test.ts | 6 | 4 (2 keeps) |
+| Cinder Hatchets | a hatchet ends where its middle meets the face; one that had hit a foe bursts there as at any end | cinder_hatchets.ts | cinder_hatchets_wall.test.ts | 10 | 6 (4 keeps) |
+| Rime Glaive | on its way out it turns back at the face on that tick, hits a foe at the wall once on each leg, and is caught (beat `catch`, never `end`); the evolved row's second glaive too | rime_glaive.ts | rime_glaive_wall.test.ts | 10 | 8 (2 keeps) |
+| Iron Snares | a snare whose trigger circle would pass a face is laid at the face, the circle's rim on it, along each axis by itself; a foe between it and the wall springs it | iron_snares.ts `laid` | iron_snares_wall.test.ts | 22 | 16 (6 keeps) |
+| Stormward Snares | the same, by the Iron Snares' own drop (dropOnCooldown) | iron_snares.ts `laid` | stormward_snares_wall.test.ts | 8 | 6 (2 keeps) |
+| Rune Stones | (done before, 6baa1857, taken for T53) a stone turns with its rim on the face | rune_stones.ts | rune_stones_box.test.ts | (its own) | (its own) |
+
+- The beds: the weapons' own bed on the first level of each walled map shape of the data (LA1.3 Walled
+  Courtyard, LA1.5 Bridge), the level's bounds laid as the field lays them (boundsOf), the knight a gate's
+  width (escape_gate_width_L) off each wall and in each corner, a still foe ON the face (where the Plunderer's
+  middle comes to at its deepest) straight before him and a gate's width along the wall to either hand; and
+  THE REAL LOOP: the real rider rides from the start to the first wall, a Swarmer of the land's roster held
+  against it (its rim on the face). First rank and Evolved; a fusion at its one row. View of 1 BY NAME; every
+  loop bounded by the level's ticks; no number of the game typed.
+- RED FIRST, MEASURED 10:29 AM: the six test files on the old src (the six src files stashed, tree at
+  f80e8f34): 66 tests, 46 failed, 20 passed (the 20 are the keeps, by name). On the cure: 66 passed, 0 failed.
+- PICK 2 (snares; the ruling names the face and not what of the snare lies at it): the trigger circle's rim
+  (w_snares_trigger_radius_L, which no Area scales) on the face, so the whole waiting snare lies on the floor.
+  To undo: hold the middle at the face.
+- PICK 3 (snares): the places of one drop that pass the same face on one line (a rank's line straight behind
+  a knight whose back is to the wall) come to ONE place at the face and are laid there together (held by
+  iron_snares_wall.test.ts, "THE PICK"). To undo: lay only the first.
+- A corner: a shot met by two faces at once ends in the corner itself (wallStop holds both axes).
+- The glaive's way back homes on the knight, who stands inside the walls, so it reads no wall (STATED).
+
+(3) (c) THE RULES THAT STAY, MAILED TO THE SCENE BUILDER 10:31 AM (the face's line: state.field.bounds x0, x1,
+y0, y1, the inner faces; null = no wall that side; the camera shows camera_wall_overscan_L past it)
+- BEAMS: Saint's Ray, Cathedral of Dawn.
+- SWINGS and what he carries or casts round him: Greatsword, Knight Lance, Spiked Flail, Frost Horn, Iron
+  Bulwark, Censer, Pyre Nova, Unbroken Charge, Comet Flail, Frostfire Maelstrom.
+- FALCONS: Storm Falcons, The Wild Hunt's flock.
+- Also told him: with the middle rule a shot still shows up to its own radius past the face on the step it
+  ends or turns, and a sprung snare's snap circle may overlap the face.
+
+(4) THE CONTRACT'S LINE: the words mailed to the contract builder 10:30 AM (src/sim/contract/solids.ts l.69,
+"A weapon of the player is stopped by none: no card names a wall for one", was untrue from this cure on). His
+answer of 10:41 AM (STATED, his): the words stand in the sentence at SOLID_STOPS on agent/contract-t53 at
+30f9edd2c4b33f2fed718269bccd0dbfb580ee66 (not yet handed in), with a column `weapons` and a word stopsWeapon by
+the lead's yes of 10:11; "your readers hold as they are". I read state.field.bounds as before and touched no
+file of src/sim/contract/.
+
+(5) STORED RIDES: WHICH WEAPONS MOVE A RIDE'S HASH (STATED: by the rules' reach; no stored ride was replayed)
+- On a WALLED level only (levels 3, 5, 6, 8, 9 of a land); an Open Field ride moves by none of these.
+- Rune Stones (by b0eaa97a, in 6baa1857): any ride that throws a stone within the box's half of a wall.
+- Longbow, The Wild Hunt, Cinder Hatchets, Rime Glaive: a ride in which a shot's middle came to a face (the
+  shot's place and life differ from that tick; the shapes are hashed).
+- Iron Snares (every rank and the Maw) and Stormward Snares: a ride in which a drop's place fell within the
+  trigger's radius of a face or past it.
+- src/data/MANIFEST.json does NOT move: no data file is touched.
+
+(6) For Brandon's one line: the knight's shots end at a level's outer wall (the glaive comes back from it, a
+snare is set down at it). If he says no, (a) and (b) come out by taking the calls of wallStop and `laid` out
+(five call sites); (c) stays.
+
+MEASURED ON 87de112ac (alone on this machine each time; trial/t52 not merged)
+- Weapons folder at field_zoom_start 0.75 (the data's), 10:30 to 10:45 AM, `nice npx vitest run tests/sim/weapons
+  --reporter=json`: exit 0; 99 files, 3,079 tests, 3,078 passed, 0 failed, 1 skipped. (Before the cure: 93
+  files, 3,013 tests; the six new files are the 66 more.)
+- Weapons folder at 1.00 (the start laid back in the working tree, undone after), 10:46 to 11:02 AM, the same
+  command: exit 0; 99 files, 3,079 tests, 3,078 passed, 0 failed, 1 skipped. (While it ran I wrote and ran the
+  one new test file beside it; nothing else.)
+- The six wall files alone: at 0.75, 10:29 AM: 66 passed of 66; at 1.00, 10:46 AM: 66 passed of 66.
+- tsc (`npx tsc --noEmit -p .`), 10:46 AM: exit 0. Build (`npm run build`), 10:46 AM: exit 0.
+MEASURED ON 5c317732d (the head before this report; it adds foe_at_wall.test.ts alone, no src)
+- The seven files (`npx vitest run` of the six and foe_at_wall), 11:03 AM: at 0.75: 7 files, 78 passed of 78;
+  at 1.00: 7 files, 78 passed of 78.
+- tsc, 11:04 AM: exit 0. Build, 11:04 AM: exit 0.
+- NOT RUN on 5c317732d: the weapons folder (its two runs above are of 87de112ac, the same src).
+
+NOT RUN: the whole npm test; the stored rides' replay; any look at the picture; trial/t52's head with this.
+KNOWN RED: none of mine. The folder's one skipped test is tests/sim/weapons/blight_curse.real (OWED, as before).
+WHEN T52 LANDS: I merge origin/main and measure again as a new sha. STATED by the weapons builder (10:26 and
+10:51 AM): his 58eeeff4 on trial/t52 also edits src/sim/weapons/frame.ts (`beatWay`), a merge of text is
+likely there; and his T53 row (agent/weapons-t53 58be5269, not handed in) adds a `reads` row to each weapon's
+definition line and a field to WeaponDef in frame.ts, nothing near shotStop: my five files changed no
+definition line, so he expects no conflict.
+FILES OUTSIDE MY FOLDERS: none (src/sim/weapons/ and tests/sim/weapons/ by the weapons builder's lend, told
+him 10:20 AM which six src files; this report).
+
+## THE LIST: WHICH OF THE PLAYER'S WEAPONS' THINGS PASS A MAP'S WALL OR GATE TODAY (Dec 6, 2026, 9:50 AM MT)
+
+The lead's yes of 9:45 AM MT ("a list first, no cure before my word"). No src, no test: this section is the
+whole of the commit. Every figure below is a PROBE'S: I ran it, but no committed test holds it, so by the
+lead's rule of Dec 5, 2:20 AM it is STATED until one does. The reads are STATED.
+
+THE ANSWER IN SIX LINES
+1. No weapon but the Rune Stones reads a map's wall or a gate. Every other weapon's thing passes the wall's
+   face as if it were not there; a gate and the wall beside it give the same counts, to the last thing.
+2. WHAT FLIES AND FLIES ON: the Longbow's arrows and The Wild Hunt's (to 4.29 L past the face), the Cinder
+   Hatchets (to 5.89 L), the Rime Glaive (to 2.98 L, then back).
+3. WHAT IS LAID AND LOST: the evolved Iron Snares. With the knight at the wall, 20 of 48 jaws were laid
+   wholly past it, where no foe can come: the two of each four that fall on the wall's side.
+4. BEAMS: the Saint's Ray and the Cathedral of Dawn reach 3.65 to 4.34 L past the face.
+5. WHAT HE SWINGS OR CARRIES ROUND HIM reaches past the face by its own reach when he stands at it (1.04 to
+   3.04 L): no foe stands there, so nothing is lost; whether it is DRAWN there is the scene's (UNKNOWN).
+6. NONE PAST THE FACE in these beds: the Rune Stones (the wall), the Thunder Bell, the Blight Curse, the Iron
+   Snares at Rank 1, the Stormward Snares, the Fireball and the Plague Mire at Rank 1.
+The camera shows `camera_wall_overscan_L` = 1.5 L past a wall's face (probe: the window's edge lay 1.5 L past
+it in every bed, on the bed's window, the judged wide and the judged upright phone). So a thing more than
+1.5 L past the face is off the screen; a thing nearer is on it, if the scene draws it there (UNKNOWN: no look).
+
+READ (STATED)
+- `rg -n bounds src/sim/weapons`: rune_stones.ts alone reads state.field.bounds. The weapons' one door to a
+  solid is frame.ts `shotMeets`: "(f.state.field.barriers ?? []).filter((b) => b.stopsShots === true)", a
+  barrier that stops shots (the Sand Ridge), never a wall or a gate. Its callers: longbow, the_wild_hunt,
+  cinder_hatchets, rime_glaive, rune_stones.
+- The contract, src/sim/contract/solids.ts l.69: "A weapon of the player is stopped by none: no card names a
+  wall for one." SOLID_STOPS: wall and gate stop ground bodies, fliers, the enemies' shots and clip a mark.
+- The plan: game-plan/BALANCE-weapons.md has no word of a map's wall (`rg -i wall`: l.407 "a wall of fire"
+  alone); BALANCE-feel.md l.326 speaks of PROPS ("never stops ... a weapon of the player").
+
+THE PROBE (scratch, tests/sim/weapons/zz_wall.scratch.test.ts, not committed; on 6baa1857; 126 cases, 126
+passed, 9:47 AM, 23 s; run again on the judged wide window and the judged upright phone: every count the same)
+- The real loop, LA1.3 (Walled Courtyard, walls at 18 L, gate G2 at (18, 0)), view 1, the knight alone with
+  one weapon, by the plan's check rows: Rank 1 and Evolved, a fusion at its one row. Three foes (land 1's
+  first Swarmer, health times a million, held in place each step). Watched 30 s (1,800 steps).
+- Bed A: he rides right from the start and stops 4 L before the gate; the foes stand 1 L inside the wall
+  before him. Bed B: he rides on against the gate G2 and stands (0.36 L from the face), facing it; the foes
+  3 L behind him. Bed C: the same at the wall 6 L from the gate (no gate within 1 L of him).
+- Each step, every shape the weapon shows (state.shapes): does it reach past the wall's face, and does it lie
+  wholly past it. A cell reads "kind phase: reached past of all seen, N wholly past". Counts are of things.
+
+| Weapon, row | Its thing | Kind | A: 4 L before the gate, foes at the wall | B: at the gate G2, facing it | C: at the wall 6 L from the gate | Farthest past the face (L) |
+|---|---|---|---|---|---|---|
+| greatsword, Rank 1 | his cut (a sector round him) | swung | none | sector live: 54 of 54 | sector live: 55 of 55 | 1.64 |
+| greatsword, Evolved | his cut (a sector round him) | swung | none | sector live: 79 of 79 | sector live: 79 of 79 | 1.64 |
+| knight_lance, Rank 1 | his thrust (a lane ahead) | swung | none | capsule live: 20 of 20; capsule tell: 20 of 20 | capsule live: 20 of 20; capsule tell: 20 of 20 | 2.14 |
+| knight_lance, Evolved | his thrust (a lane ahead) | swung | none | capsule live: 26 of 26; capsule tell: 25 of 25 | capsule live: 25 of 25; capsule tell: 25 of 25 | 2.54 |
+| spiked_flail, Rank 1 | the ball on its chain | swung | none | circle live: 1 of 1, 1 wholly | circle live: 1 of 1, 1 wholly | 1.59 |
+| spiked_flail, Evolved | the ball on its chain | swung | none | circle live: 2 of 2, 2 wholly | circle live: 2 of 2, 2 wholly | 2.09 |
+| longbow, Rank 1 | arrows | flies | capsule in flight live: 35 of 36, 35 wholly | none | none | 4.29 |
+| longbow, Evolved | arrows | flies | capsule in flight live: 114 of 114, 112 wholly | none | none | 4.29 |
+| fireball, Rank 1 | a lobbed ball, its blast | from above | none | none | none | none |
+| fireball, Evolved | a lobbed ball, its blast | from above | circle live: 22 of 110; circle tell: 23 of 115 | none | none | 0.37 |
+| frost_horn, Rank 1 | the blast (a sector) | swung | none | sector live: 15 of 15 | sector live: 15 of 15 | 2.64 |
+| frost_horn, Evolved | the blast (a sector) | swung | none | sector live: 25 of 25 | sector live: 25 of 25 | 2.84 |
+| iron_bulwark, Rank 1 | the bash round him | swung | none | circle live: 10 of 10; circle tell: 10 of 10 | circle live: 10 of 10; circle tell: 10 of 10 | 1.84 |
+| iron_bulwark, Evolved | the bash round him | swung | none | circle live: 13 of 13; circle tell: 13 of 13 | circle live: 14 of 14; circle tell: 14 of 14 | 2.24 |
+| thunder_bell, Rank 1 | bolts on foes | from above | none | none | none | none |
+| thunder_bell, Evolved | bolts on foes | from above | none | none | none | none |
+| censer, Rank 1 | the smoke round him | swung | none | circle live: 1 of 1 | circle live: 1 of 1 | 1.04 |
+| censer, Evolved | the smoke round him | swung | none | circle live: 1 of 1 | circle live: 1 of 1 | 1.34 |
+| blight_curse, Rank 1 | a mark on a foe | on a foe | none | none | none | none |
+| blight_curse, Evolved | a mark on a foe | on a foe | none | none | none | none |
+| cinder_hatchets, Rank 1 | hatchets | flies | capsule in flight live: 93 of 93, 90 wholly | capsule in flight live: 90 of 90, 90 wholly | capsule in flight live: 93 of 93, 93 wholly | 5.89 |
+| cinder_hatchets, Evolved | hatchets | flies | capsule in flight live: 228 of 228, 228 wholly | capsule in flight live: 228 of 228, 228 wholly | capsule in flight live: 228 of 228, 228 wholly | 5.88 |
+| iron_snares, Rank 1 | jaws laid round him | laid | none | none | none | none |
+| iron_snares, Evolved | jaws laid round him | laid | none | circle armed: 20 of 48, 20 wholly; circle tell: 20 of 40, 20 wholly | circle armed: 22 of 48, 22 wholly; circle tell: 20 of 40, 20 wholly | 1.60 |
+| plague_mire, Rank 1 | pools laid on foes | laid | none | none | none | none |
+| plague_mire, Evolved | pools laid on foes | laid | circle live: 20 of 40; circle tell: 20 of 40 | none | none | 1.46 |
+| pyre_nova, Rank 1 | the ring from him | swung | none | ring live: 9 of 9 | ring live: 10 of 10 | 2.64 |
+| pyre_nova, Evolved | the ring from him | swung | none | ring live: 22 of 22 | ring live: 23 of 23 | 3.04 |
+| saints_ray, Rank 1 | the beam | beam | box live: 11 of 11 | box live: 11 of 11 | box live: 11 of 11 | 3.65 |
+| saints_ray, Evolved | the beam | beam | box live: 27 of 28 | box live: 28 of 28 | box live: 28 of 28 | 4.34 |
+| rime_glaive, Rank 1 | the glaive, out and back | flies | circle in flight live: 17 of 17 | none | none | 0.25 |
+| rime_glaive, Evolved | the glaive, out and back | flies | circle in flight live: 23 of 46 | circle in flight live: 23 of 46, 23 wholly | circle in flight live: 23 of 46, 23 wholly | 2.98 |
+| rune_stones, Rank 1 | stones | flies | none | none | none | none |
+| rune_stones, Evolved | stones | flies | none | none | none | none |
+| storm_falcons, Rank 1 | falcons | from above | none | circle in flight live: 22 of 22, 22 wholly; circle tell: 22 of 22, 22 wholly | circle in flight live: 22 of 22, 22 wholly; circle tell: 22 of 22, 22 wholly | 1.24 |
+| storm_falcons, Evolved | falcons | from above | none | circle in flight live: 15 of 60, 15 wholly; circle tell: 45 of 60, 15 wholly | circle in flight live: 15 of 60, 15 wholly; circle tell: 45 of 60, 15 wholly | 1.24 |
+| unbroken_charge, Unbroken Charge | his charge (a lane) | swung | none | capsule live: 27 of 27; capsule tell: 27 of 27 | capsule live: 28 of 28; capsule tell: 28 of 28 | 2.34 |
+| comet_flail, Comet Flail | the ball, its comet | swung | none | circle live: 1 of 31, 1 wholly | circle live: 1 of 30, 1 wholly | 2.24 |
+| cathedral_of_dawn, Cathedral of Dawn | beams, the hall round him | beam | box live show: 30 of 180 | box live show: 90 of 180; circle live: 1 of 1 | box live show: 90 of 180; circle live: 1 of 1 | 4.14 |
+| frostfire_maelstrom, Frostfire Maelstrom | the ring from him | swung | none | ring live: 26 of 26 | ring live: 25 of 25 | 2.54 |
+| the_wild_hunt, The Wild Hunt | arrows and falcons | flies | capsule in flight live: 86 of 86, 86 wholly | circle in flight live: 15 of 45, 15 wholly; circle tell: 15 of 45, 15 wholly | circle in flight live: 15 of 45, 15 wholly; circle tell: 15 of 45, 15 wholly | 4.29 |
+| stormward_snares, Stormward Snares | jaws laid round him | laid | none | none | none | none |
+
+NOTES ON THE TABLE
+- The falcons (Storm Falcons, The Wild Hunt): what lies past the face is the bird itself, risen from its orbit
+  round the knight, before it flies in at a foe inside. No dive struck past the wall.
+- The Fireball's blast and the Plague Mire's pools fall on foes; at a foe by the wall their circle overlaps
+  the face by a part of its radius (0.37, 1.46 L).
+- The Rime Glaive at Rank 1 passes the face by 0.25 L (bed A alone); evolved it is seen wholly past the
+  face, to 2.98 L (beds B and C). That it comes back from there is its rule (READ), not counted here.
+- The other three walls: not ridden; no weapon reads a side, so the same holds there (STATED).
+- NOT MEASURED: damage lost. Only the Snares can lose any (a jaw laid outside springs on nobody).
+
+WHAT I WOULD DO, FOR THE LEAD'S WORD (no cure built)
+1. Evolved Iron Snares: a jaw whose place lies past a wall's or a gate's face is laid at the face, its rim
+   inside. This is the one loss of play in the list and the first I would cure.
+2. Arrows and hatchets end at the face, as they end at a barrier that stops shots (the same door, `shotMeets`,
+   given the walls and gates). The glaive turns back there.
+3. Beams and what he swings: the rule stays; the scene cuts the picture at the wall, if it shows there at all.
+   A look by the scene's owner would tell (UNKNOWN today).
+4. The falcons stay: a bird over a wall is a flier's picture, and it strikes inside.
+Each of 1 and 2 moves stored rides on walled levels and changes the contract's line "stopped by none".
+
+## T53: A RING TURNS NO STONE (HELD), A LAND'S GATE (HELD), THE WINDOW'S EDGE HOLDS EVERY STONE (CURED), O1048 (Dec 6, 2026, 9:24 AM MT)
+
+The lead's mails of 8:22 AM and 8:45 AM MT. Branch agent/helper-ring, off agent/helper-wall 6513e2bd (the wall,
+tabled for T52; it holds origin main fe55e8f6). Two commits and this report:
+- dc32db3b, tests only, RED FIRST: tests/sim/weapons/rune_stones_box.test.ts, 170 cases to 235.
+- b0eaa97a, the cure: src/sim/weapons/rune_stones.ts (`edge`, its two calls in `fly`, comments), and the two
+  keep cases of the test told the new rule.
+No file outside my folders. src/data/MANIFEST.json does not move. Nothing of Level Up.
+
+ROW 1 (the mapper's O1765), "a ring turns no stone": MEASURED, was STATED
+- The cases: describe "the Rune Stones in a boss's ring in the real loop (the first fight of the first level,
+  the boss module's own ring): a ring's wall turns no stone", 8 cases: Rank 1 and Evolved, on the wide window
+  at the view of 1 and on the upright phone at each view of the data's list (0.67, 0.75, 0.83). The real
+  loop: LA1.1, the first fight brought on by `state.due.bossWarning` set to the first fight's own time, the
+  boss module's own ring locked; the knight rides in the ring to its wall on every side, casting. Held: stones
+  fly whole past the ring's wall (their middle farther from the ring's middle than its radius), and on the
+  wide window every stone that hit no foe goes step for step as the plan's box sends it.
+- RED on a ring that turns a stone, MEASURED (scratch: a turn at the ring's wall added to `fly` behind an
+  env word, /tmp/ring/patch.py, never committed; src restored, `git status` clean): `RING_TURNS=1 npx vitest
+  run tests/sim/weapons/rune_stones_box.test.ts`: 235 tests, 227 passed, 8 failed, the 8 ring cases and no
+  other.
+- Green on the head: in the figures below.
+
+ROW 2 (the mapper's O1766), a land's gate and a stone: NOTHING TO CURE, held by 41 cases
+- THE ANSWER: no land's gate is ever open to a stone, today or by the plan. A stone turns at a gate's line as
+  at the wall beside it. My pick is the lead's leaning; it is what the game does since the wall (6513e2bd).
+- STATED (read): game-plan/BALANCE-feel.md l.307, "permanent NPC-only barred perimeter gates ... solid to the
+  knight and ordinary enemies, passable only by an escaping Plunderer once its chase timer ends". The contract,
+  src/sim/contract/types.ts, FieldGate (l.1387: id, solid, x, y, along, width): it has no word `open`; "to
+  everybody else a gate is the wall". Only a Runner's RING has gates that open (BossRing.gates), and a ring
+  turns no stone (row 1). `state.field.bounds`, which the stones read, has no gap at a gate.
+- MEASURED: describe "the Rune Stones at a land's escape gate in the real loop (the real rider, his camera,
+  the field's own gates)", 41 cases: the Walled Courtyard LA1.3, its gates G1 to G4, and the Bridge LA1.5, its
+  nearest gate, each ridden to straight from the level's start, the gates found by the contract's own
+  `gatesNear`; Rank 1 and Evolved; the wide window at 1 and the upright phone at each view. Held: no stone's
+  rim passes the gate's line, and stones do turn there. All 41 green on 6513e2bd and on the head.
+- RED FIRST, MEASURED, on the src before the wall (`git show fe55e8f6:src/sim/weapons/rune_stones.ts` laid
+  over the file, restored after): 235 tests, 114 passed, 121 failed, of them 40 of the 41 gate cases (the
+  41st only counts the gates met).
+- NOT ASKED AND NOT BUILT: a Plunderer leaving by a gate opens nothing to a stone; a stone thrown at him as he
+  passes turns at the line. STATED from the contract's words, no case of its own.
+
+THE WINDOW'S EDGE (the fault mailed at 8:44 AM, the lead's yes of 8:45 AM): CURED
+- THE FAULT, on main since T51: the window's edge held a stone only where it was the nearest of the three
+  edges. The plan's edge holds no stone, so a stone it had passed while the knight rode off flew on outside
+  the box; the window's edge, farther from him, then passed it too and held nothing.
+- RED FIRST, MEASURED on dc32db3b (the tests on the uncured src), `npx vitest run
+  tests/sim/weapons/rune_stones_box.test.ts`: 235 tests, 224 passed, 11 failed, each a stone's middle past the
+  window's edge:
+
+| Window | View | Cases red | A stone's middle past the window's edge (L) |
+|---|---|---|---|
+| the computer's wide window | 1 | 2 (Rank 1, Evolved) | 4.95 |
+| the computer's wide window | 0.75 | 2 | 6.52 |
+| the computer's wide window | 0.83 | 2 | 6.02 |
+| the upright phone | 1 | 2 | 6.13 |
+| the upright phone, in a boss's ring | 0.67, 0.75, 0.83 | 3 (Evolved) | 2.17 |
+
+  The ride: he casts along the window's longer side and rides off along its shorter while a stone of that
+  cast flies. The computer's case is the first two rows and the next two: THE SUMS ARE HELD by the test
+  (the lead's word). The wide window at 0.67 was green before the cure (there the window's edge is the
+  nearest).
+- THE CURE (b0eaa97a): `edge` takes the window's or a wall's edge on each side as a place, not as a yes or no,
+  and its last line sets a stone that lies past it, and is not flying outward past the box, on that edge; it
+  keeps its way. The plan's edge still holds no stone. The lead's words stand over it in the src as a PICK
+  with its undo.
+- WHAT MOVES FOR A PLAYER, to be said plainly: "where the window holds the whole box nothing changes" is no
+  longer whole. On the computer at the view of 1 a stone the plan's edge has passed used to fly off the
+  screen and die there; now it stands on the screen's edge, carried along by it, and flies back in if its way
+  turns inward. The two keep cases (the wide window at 1, riding; the ring on the wide window) said "step for
+  step as the plan's box alone sends it" and went red on the cure: 1 and 3. They now add that one line (a
+  stone the window's edge has come to stands on it) and are green. Nothing else of the test moved.
+
+MEASURED ON b0eaa97a (each alone on the machine; the head is b0eaa97a and this report)
+- tsc: `npx tsc --noEmit -p .`, exit 0 (9:07 AM), on b0eaa97a.
+- My two files, `npx vitest run tests/sim/weapons/rune_stones_box.test.ts tests/sim/weapons/rune_stones.test.ts`,
+  on b0eaa97a: at the data's view of 0.75, 298 tests, 298 passed, 0 failed (8:50 AM); with field_zoom_start laid
+  to 1.00 in the working tree alone (restored after), 298 tests, 298 passed, 0 failed (8:51 AM).
+- The weapons folder at 0.75, `nice npx vitest run tests/sim/weapons`, on b0eaa97a, 8:51:26 to 9:07:10 AM: 93
+  files, 3,013 tests, 3,012 passed, 0 failed, 1 skipped (blight_curse.real, its OWED case).
+- Build: `npm run build`, exit 0 (9:07:29 to 9:07:51 AM), on b0eaa97a.
+- The head differs from b0eaa97a by this file alone; what was measured again on the head itself is in the mail
+  of the hand-in.
+
+NOT RUN: the whole `npm test`; `judged --check`; the pages; the stored rides. A RIDE'S HASH MAY MOVE: any
+stored ride that carries the Rune Stones and in which the knight outrides a stone moves with b0eaa97a.
+UNKNOWN which; to be made anew at the join.
+
+LANDS WITH: it stands on 6513e2bd (T52). With the weapons builder's 58eeeff4 (T52, the beats of
+rune_stones.ts): MEASURED, `git merge-tree --write-tree HEAD 58eeeff4` gives a tree and names no conflict.
+To be merged with main and measured again when T52 is on main.
+
+PICKS (both the lead's): the hold at the window's edge wherever it lies (8:45 AM); a land's gate turns a stone
+as the wall (8:22 AM, his leaning, as built).
+
+ROW 3, O1048: THE CARD READ FOR THE SEVEN SECOND BOSSES OF A SEVENTH LEVEL (no src)
+The eleven fights with no Snare damage are the weapons builder's (row O742). Seven of them are the fight of
+7:00 of a seventh level. All of this table is STATED (read by `git show origin/main:<path>` on fe55e8f6) but
+its last column, which is MEASURED on Dec 4 and not again (this file, "THE MANAGER'S ASK, BUILD-46 item 13").
+
+| Fight (level, seed) | The body, by the bosses' table (game-plan/ENEMIES-bosses.md) | Its card (game-plan/boss-cards/) | Can it be out of reach, by the card | How it leaves, by the card | What the card gives the rider to do | In the ride of Dec 4 (MEASURED then) |
+|---|---|---|---|---|---|---|
+| LA4.7, seed 0 | l.1016, "7:00, Dread Gold-Thief on a Sand Strider, Runner, stronger form" | LA4-scorched-wastes.md l.167, "Gold-Thief on a Sand Strider (Runner)" | l.194: underground in Sand-Plunge "for at most `goldthief.unreachable_max_s` = 1.5 s"; the escape bar does not run meanwhile | l.193: "At `runner.escape_s` ... rides for the gate farthest from the knight at Run with its usual Sprint bursts" | l.188: "Stay tight behind the Runner ... spur straight onto its tail to collapse the hole" | bossEscaped at 32.1 s; 0 jaws sprung by it; nearest 1.68 L |
+| LA4.7, seed 1 | the same | the same | the same | the same | the same | bossEscaped at 31.8 s; 0; 1.96 L |
+| LA4.7, seed 3 | the same | the same | the same | the same | the same | bossEscaped at 35.8 s; 0; 1.26 L |
+| LA5.7, seed 0 | l.1051, "7:00, Dread Draugr Sled-Robber, Runner, stronger form" | LA5-frostpeak-pass.md l.140, "Draugr Sled-Robber (Runner)" | l.164: "always hittable (`sled.unreachable_max_s` = 0, so the escape bar never stops for it)" | l.165: "At `runner.escape_s` the sled ... heads for the gate farthest from the knight" | l.161: "Push hard early to break 50% health before the 30 s escape bar runs low ... permanently slowing the sled to Walk" | bossEscaped at 35.6 s; 0; 1.17 L |
+| LA5.7, seed 1 | the same | the same | the same | the same | the same | bossEscaped at 33.4 s; 0; 2.35 L |
+| LA5.7, seed 3 | the same | the same | the same | the same | the same | bossEscaped at 34.8 s; 0; 0.64 L |
+| LA6.7, seed 0 | l.1086, "7:00, Dread Ashen Tithe-Rider, Runner, stronger form" | LA6-ashen-citadel.md l.139, "Ashen Tithe-Rider (Runner)" | l.163: "always hittable (`tithe_rider.unreachable_max_s` = 0, so the escape bar never stops for it)" | l.164: "At `runner.escape_s` the Tithe-Rider ... rides for the gate farthest from the knight" | l.160: "ride straight down the cooled line to scoop three coins within 2.0 s, and punish ... while closing the gap before the escape bar runs out" | bossEscaped at 31.9 s; 0; 0.07 L |
+
+The role's own words, the same for all seven (ENEMIES-bosses.md): l.82, the ring `boss_arena_radius_runner_L`
+"= 9 L for the Runner, with two gates"; l.541, "it runs at Run, always away from the rider, curving along the
+inside of the ring wall ... The knight at full speed is faster than its Run, so a straight chase gains on it";
+l.542, "`runner.escape_s` = 30 s"; l.543, "it rides through the gate and is gone".
+WHAT THE READ SAYS: by its card each of the seven is a body that keeps away from the knight and is meant to be
+chased; every card's "Can do" is a chase. A weapon laid round the knight (the evolved Snares, four jaws on
+his diagonals) meets such a body only where the knight closes in or has just been. No card keeps a Runner out
+of a jaw; two of the three say it is always hittable. So the seven noughts are the card kept, with a rider
+who did not chase (MEASURED on Dec 4: his goal was a chest or a pickup for the whole fight). Whether the
+riders' mind should chase a Runner is the riders' owner's row, not a weapon's.
+
 ## T52 CUT: THE WALL WITH MAIN fe55e8f6 MERGED (Dec 6, 2026, 8:05 AM MT)
 
 The lead's mails of 7:39 AM and 7:49 AM MT. Branch agent/helper-wall = ce53c9b6 (the wall, the section below) +
