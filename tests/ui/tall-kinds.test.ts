@@ -3,8 +3,14 @@
 // overflow), the name's line laid in the taller face by your line rule so that the capital has its clear rows
 // over and a tail its room under"; the picture is the kit's, KIT 71, whose sheet he looked at: every ribbon of a
 // card drawn as the tall part, "made as much higher as the tall picture is higher than the kept one (its box's
-// height times the two pictures' heights, raised to the layout's next half unit) ... IT GROWS ABOUT ITS OWN
-// MIDDLE (the upper half of what it grows cut down to a half unit) and NOTHING ELSE IS MOVED").
+// height times the two pictures' heights, raised to the layout's next half unit)").
+// IT GROWS UPWARD ALONE (the lead's order of Dec 6, 2026, 2:20 PM MT on the seventh reader's row 388, the tall
+// ribbon over the gold diamond rule under it: "the diamond rule shows as many rows as on f957cb44; whether the
+// ribbon grows upward or the rule moves down with it is your pick"; "A test for the kind: no boxed or tall plate
+// takes rows from the thing under it"). PICK (that order): upward, for the card under the rule has no row to give.
+// The piece that stood on the plate's top (the picture's tile) ends where the plate now begins, what it holds is
+// made as much lower with it (the picture is drawn whole, none of it covered), and what stood on the plate (its
+// name) keeps the plate's middle.
 // WHICH PLATES: src/ui/tail-plates.json `tall`, by screen (the carried file's `screen_id`), then the kept part and
 // its state, names the tall part. The pictures' heights are the committed register's. Nothing here and nothing in
 // the composer types a size, a part or a word of the game: both read the two tables.
@@ -15,7 +21,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { COMMITTED } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
-import { capsOf, deepTail, litRows, TAIL_CLEAR_PX, tailRow } from '../../src/ui/strip-words';
+import { capsOf, deepTail, litRows, TAIL_CLEAR_PX, tallKinds, tailRow } from '../../src/ui/strip-words';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { referenceSize } from '../../src/ui/window-rule';
 import { composed, holds, ready, WHOLE_PX } from './warning-walk';
@@ -37,6 +43,14 @@ interface Name { file: string; text: string; over: number; under: number }
 const ribbons: Ribbon[] = [];
 const names: Name[] = [];
 /** By file: the kept parts still drawn, the tall parts drawn and the ribbons the file lays. */
+/** How high a part's picture stands in the committed register, as the composer asks it. */
+const highOf = (part: string, state?: string): number | null => PARTS[state === undefined ? part : `${part}.${state}`]?.size[1] ?? null;
+type Box = [number, number, number, number];
+/** A plate of the table in a carried file, beside what the composer's rule lays of it: its own box, and each piece beside it in the file with its box, before and after. */
+interface Laid { file: string; name: string; before: Box; after: Box; beside: { name: string; before: Box; after: Box; inner: { name: string; before: Box; after: Box }[] }[] }
+const laidOut: Laid[] = [];
+/** By file: a composed tall plate and the pieces drawn in the file that begin on its lower half. */
+const covered: string[] = [];
 const drawn: { file: string; kept: number; tall: number; laid: number; heights: number[]; tops: number[] }[] = [];
 
 beforeAll(async () => {
@@ -56,13 +70,28 @@ beforeAll(async () => {
           if (tall !== undefined && el.box !== undefined) {
             const high = el.box[3]!;
             const grown = Math.ceil((high * PARTS[tall]!.size[1] / PARTS[keptRow(kindOf(el))]!.size[1]) * HALF) / HALF;
-            laid.push({ file: `${screen}/${name}`, tall, laidTop: el.box[1]!, laidHigh: high * px, grown: grown * px, up: (Math.floor(((grown - high) / HALF) * HALF) / HALF) * px, turned: spun });
+            laid.push({ file: `${screen}/${name}`, tall, laidTop: el.box[1]!, laidHigh: high * px, grown: grown * px, up: (grown - high) * px, turned: spun });
           }
           walk(el.children ?? [], spun);
         }
       };
       walk(file.elements, false);
       if (laid.length === 0) continue;
+      const pair = (before: LayoutElement[], after: LayoutElement[]): void => {
+        before.forEach((el, at) => {
+          if (el.part !== undefined && kinds[kindOf(el)] !== undefined && el.box !== undefined) {
+            laidOut.push({
+              file: `${screen}/${name}`, name: el.name, before: el.box as Box, after: after[at]!.box as Box,
+              beside: before.flatMap((other, k) => (k === at || other.box === undefined ? [] : [{
+                name: other.name, before: other.box as Box, after: after[k]!.box as Box,
+                inner: (other.children ?? []).flatMap((child, c) => (child.box === undefined ? [] : [{ name: child.name, before: child.box as Box, after: after[k]!.children![c]!.box as Box }])),
+              }])),
+            });
+          }
+          pair(el.children ?? [], after[at]!.children ?? []);
+        });
+      };
+      pair(file.elements, tallKinds(file, highOf).elements);
       ribbons.push(...laid);
       const items = composed(file);
       const keptParts = new Set(Object.keys(kinds).map((kind) => kind.split(' ')[0]!));
@@ -73,6 +102,16 @@ beforeAll(async () => {
         kept: items.filter((item) => item.kind !== 'text' && item.piece !== undefined && keptParts.has(item.piece.part) && Object.keys(kinds).includes(item.piece.state === undefined ? item.piece.part : `${item.piece.part} ${item.piece.state}`)).length,
         heights: plates.map((plate) => plate.rect.height), tops: [],
       });
+      // WHAT BEGINS ON A TALL PLATE'S LOWER HALF and ends under it: a piece the plate has taken rows from (a name's own box ends on the plate).
+      for (const plate of plates) {
+        if (plate.kind === 'text') continue;
+        const [middle, foot] = [plate.rect.y + plate.rect.height / HALF, plate.rect.y + plate.rect.height];
+        for (const item of items) {
+          if (item === plate || item.alpha <= 0 || JSON.stringify(item.turn) !== JSON.stringify(plate.turn)) continue;
+          if (item.rect.x + item.rect.width <= plate.rect.x || item.rect.x >= plate.rect.x + plate.rect.width) continue;
+          if (item.rect.y > middle && item.rect.y < foot - WHOLE_PX / HALF && item.rect.y + item.rect.height > foot + WHOLE_PX / HALF) covered.push(`${screen}/${name}: ${item.kind === 'text' ? item.text : item.piece?.part ?? item.kind} begins ${foot - item.rect.y} px over the foot of ${plate.piece!.part}`);
+        }
+      }
       // A NAME OF ONE LINE ON A TALL RIBBON that stands upright: the rows of the lit flat face over its capitals and under the face's deepest tail at its size.
       for (const plate of plates) {
         if (plate.kind === 'text' || plate.turn !== undefined) continue;
@@ -94,7 +133,7 @@ beforeAll(async () => {
   }
 }, TALL_MS);
 
-// THE TABLE IS EMPTY SINCE Dec 6, 2026, 2:20 PM MT (the lead's order: the plates are put back as on f957cb44 and ride the round after): with no plate named there is nothing to judge, and the clauses below are skipped, not passed; they judge again the day the table names a plate.
+// The table was empty from Dec 6, 2026, 2:20 PM MT (the lead's order: the plates put back as on f957cb44) until the rule that a tall plate grows upward alone; with no plate named there is nothing to judge and the clauses are skipped, not passed.
 describe.skipIf(Object.keys(TALL).length === 0)('a plate the table names a tall kind for is drawn as the tall kind', () => {
   it('the table names a tall kind on a screen, the register holds both pictures, the tall one the higher, and carried files lay the kept one', () => {
     const pairs = Object.values(TALL).flatMap((kinds) => Object.entries(kinds));
@@ -113,6 +152,47 @@ describe.skipIf(Object.keys(TALL).length === 0)('a plate the table names a tall 
       const asked = ribbons.filter((r) => r.file === d.file).map((r) => r.grown);
       return d.heights.length > 0 && d.heights.every((high) => asked.some((ask) => Math.abs(high - ask) <= WHOLE_PX / HALF)) ? [] : [`${d.file}: ${d.heights.join(', ')} px high for ${asked.join(', ')}`];
     });
+    expect(off).toEqual([]);
+  }, TALL_MS);
+
+  it('no tall plate takes rows from the thing under it: its foot is the kept plate\'s foot, and every piece of the file that stood at or under that foot is laid as the file lays it', () => {
+    expect(laidOut.length).toBeGreaterThan(0);
+    const same = (a: Box, b: Box): boolean => a.every((n, i) => n === b[i]);
+    const off = laidOut.flatMap((plate) => {
+      const foot = plate.before[1] + plate.before[3];
+      return [
+        ...(plate.after[1] + plate.after[3] === foot && plate.after[3] > plate.before[3] && plate.after[0] === plate.before[0] && plate.after[2] === plate.before[2] ? [] : [`${plate.file}: ${plate.name} [${plate.before.join(', ')}] is laid [${plate.after.join(', ')}]`]),
+        ...plate.beside.filter((el) => el.before[1] >= foot && !same(el.before, el.after)).map((el) => `${plate.file}: ${el.name} under ${plate.name}: [${el.before.join(', ')}] is laid [${el.after.join(', ')}]`),
+      ];
+    });
+    expect(off).toEqual([]);
+  }, TALL_MS);
+
+  it('composed, nothing begins on a tall plate\'s lower half and ends under it: the rule under the ribbon shows as many rows as the file lays', () => {
+    expect(drawn.length).toBeGreaterThan(0);
+    expect(covered).toEqual([]);
+  }, TALL_MS);
+
+  it('the thing over it gives the rows: a piece whose foot stood on the plate\'s top ends where the plate now begins, keeps its top, and what it holds keeps its distance to its head and to its foot; no other piece of the file lies under the plate', () => {
+    const off = laidOut.flatMap((plate) => {
+      const [top, more] = [plate.after[1], plate.before[1] - plate.after[1]];
+      const over = plate.beside.filter((el) => el.before[1] + el.before[3] === plate.before[1]);
+      const crossed = (el: { after: Box }): boolean => el.after[0] < plate.after[0] + plate.after[2] && el.after[0] + el.after[2] > plate.after[0] && el.after[1] < plate.before[1] && el.after[1] + el.after[3] > top;
+      return [
+        ...(over.length > 0 ? [] : [`${plate.file}: nothing stands on the top of ${plate.name}`]),
+        ...over.filter((el) => !(el.after[1] === el.before[1] && el.after[1] + el.after[3] === top && el.after[0] === el.before[0] && el.after[2] === el.before[2])).map((el) => `${plate.file}: ${el.name} over ${plate.name}: [${el.before.join(', ')}] is laid [${el.after.join(', ')}] and the plate begins at ${top}`),
+        ...over.flatMap((el) => el.inner.filter((child) => !(child.after[1] === child.before[1] && child.after[3] === child.before[3] - more && child.after[3] > 0)).map((child) => `${plate.file}: ${child.name} in ${el.name}: [${child.before.join(', ')}] is laid [${child.after.join(', ')}] where its tile is ${more} lower`)),
+        ...plate.beside.filter((el) => crossed(el)).map((el) => `${plate.file}: ${el.name} [${el.after.join(', ')}] lies under the rows ${plate.name} grew into`),
+      ];
+    });
+    expect(off).toEqual([]);
+  }, TALL_MS);
+
+  it('what stood on the plate keeps the plate\'s middle', () => {
+    const off = laidOut.flatMap((plate) => plate.beside
+      .filter((el) => el.before[1] >= plate.before[1] && el.before[1] + el.before[3] <= plate.before[1] + plate.before[3])
+      .filter((el) => (el.after[1] + el.after[3] / HALF) - (plate.after[1] + plate.after[3] / HALF) !== (el.before[1] + el.before[3] / HALF) - (plate.before[1] + plate.before[3] / HALF) || el.after[3] !== el.before[3])
+      .map((el) => `${plate.file}: ${el.name} on ${plate.name}: [${el.before.join(', ')}] is laid [${el.after.join(', ')}]`));
     expect(off).toEqual([]);
   }, TALL_MS);
 
