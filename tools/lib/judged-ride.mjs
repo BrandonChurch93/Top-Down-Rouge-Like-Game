@@ -132,6 +132,29 @@ export async function chestShowOf(rules) {
         held = answer.player;
       }
     },
+    /**
+     * The moments of the show of that chest, as the app's player answers them step by step to its end, with
+     * the settings as they stand in the state: `moments`, each `{ name, place, first, steps }` by the app's
+     * own name of it, and `of`, the step the end is told on (the show's whole length). For the still of a
+     * chest opening (tools/lib/judged-find.mjs, chestOpening): the peak is found by its name, no step typed.
+     */
+    moments(state, chest) {
+      let held = this.begin(state, chest);
+      const moments = [];
+      for (;;) {
+        const answer = player.asked(held, data);
+        const at = answer.now.moment;
+        if (at !== null) {
+          // The player says how many steps of the moment went before this one: none on a moment's first step.
+          if (at.step === 0 || moments.length === 0) moments.push({ name: at.name, place: at.place, first: answer.now.step, steps: 1 });
+          else moments.at(-1).steps += 1;
+        }
+        if (answer.now.end !== null) return { moments, of: answer.now.step };
+        // As in `steps`: a player that neither counts on nor tells its end would be asked for ever.
+        if (answer.player.over || answer.player.step <= held.step) throw new Error(`${CHEST_SHOW_PLAYER}: the show of a chest of ${chest.count} places tells no end (asked at step ${held.step}).`);
+        held = answer.player;
+      }
+    },
   };
 }
 
@@ -318,17 +341,26 @@ export function traceOf(rules, replay, measures = {}) {
   let struck = null;
   // For the wait through the first chest's show (firstChestFault): what the ride's first chest was and how long its reveal stood.
   let firstChest = null;
+  // For the still of a chest opening (judged-find.mjs, chestOpening): the moments of that chest's show, counted once as it opens.
+  let firstShow = null;
   for (let step = 0; step < replay.steps; step++) {
     if (measures.picture) for (const e of run.state.enemies) radii.set(e.id, e.radius);
     const before = { gate: run.state.run.gateTick, paused: run.state.run.pause !== null };
     const told = run.step(inputs.get(step) ?? []);
-    if (measures.chestShow) firstChest = firstChestSeen(firstChest, run.state, step + 1, before, measures.chestShow);
+    if (measures.chestShow) {
+      const opens = firstChest === null;
+      firstChest = firstChestSeen(firstChest, run.state, step + 1, before, measures.chestShow);
+      if (opens && firstChest !== null && firstChest.reveal) firstShow = measures.chestShow.moments(run.state, run.state.run.overlay);
+    }
     if (measures.picture) {
       dying = dyingOf(dying, told.events, run.state.clock.tick, radii, measures.picture);
       for (const e of told.events) if (e.type === ENEMY_KILLED) radii.delete(e.id);
     }
     struck = fightStruck(struck, told.events, run.state);
-    trace.push(factsOf(run.state, step + 1, measures, told.events, dying, struck));
+    const facts = factsOf(run.state, step + 1, measures, told.events, dying, struck);
+    const show = firstChestShowAt(firstChest, firstShow, run.state, step + 1);
+    if (show !== null) facts.show = show;
+    trace.push(facts);
   }
   return { trace, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state, firstChest };
 }
@@ -361,6 +393,28 @@ export function firstChestSeen(seen, state, step, before, show) {
   const held = seen.held + (before.paused ? 1 : 0);
   if (chest !== null && chest.chestId === seen.id && chest.stage === 'reveal') return held === seen.held ? seen : { ...seen, held };
   return { ...seen, held, stood: step - seen.step - held };
+}
+
+/**
+ * Where the app's show of the ride's first chest stands in the picture of a step, or null where it shows none
+ * of it: before that chest, once the rules have left its reveal, under a later chest, and past the show's
+ * last step while the reveal still stands for the rules' guard. The show's step is counted as the app counts
+ * it (src/app/core.ts, chestShowStep and showCount; waitingRun above): 0 on the step the chest opens, one
+ * more each later step, none under Pause. The settings are read as they stood at the opening (a setting
+ * moved in mid show is not followed here; no judged rider moves one).
+ * @param {ReturnType<typeof firstChestSeen>} seen the first chest as kept after this step
+ * @param {{ moments: { name: string, place: number | null, first: number, steps: number }[], of: number } | null} show chestShowOf().moments() of that chest
+ * @param {object} state the state after the step
+ * @param {number} step the step's number, counted from 1
+ * @returns {{ moment: string, place: number | null, step: number, of: number } | null}
+ */
+export function firstChestShowAt(seen, show, state, step) {
+  if (seen === null || show === null || !seen.reveal || seen.stood !== null) return null;
+  const open = state.run.overlay;
+  if (open === null || open.kind !== 'chest' || open.chestId !== seen.id || open.stage !== 'reveal') return null;
+  const at = step - seen.step - seen.held;
+  const moment = show.moments.find((m) => at >= m.first && at < m.first + m.steps);
+  return moment === undefined ? null : { moment: moment.name, place: moment.place, step: at, of: show.of };
 }
 
 /**

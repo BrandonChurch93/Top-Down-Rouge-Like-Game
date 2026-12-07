@@ -3,6 +3,94 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AY: ON THE JOIN OF T56 (aaae4d6a): THE CAMPAIGN'S CASE TURNED, THE TABLE OF LA1.1 ANEW ON THE DATA SET 136ea754; A FINDING ON LEVEL 1 (Dec 7, 2026, 3:26 AM MT)
+
+The lead's orders of 2:26, 2:32 and 2:41 AM. ONE sha over the joined head aaae4d6a77dd7021bbdb163804767a49400fd175
+(trial/t56-join with the lead's cures), files of bots/ and tests/bots alone: agent/riders-t56-join. This branch does
+NOT hold 8d1edad1 (RIDERS-AX, the other reading of the clock and the campaign's record: the round after).
+
+### The red and its cause (MEASURED)
+
+- `NO_COLOR=1 npx vitest run tests/bots/campaign.test.ts` on aaae4d6a, alone, 2:28 AM: 1 red of 13, l.206,
+  `expect(one.fights.length).toBeGreaterThan(0)`, expected 0 to be greater than 0.
+- The case rides ONE live ride (LA1.1, the second seed of the attempt, one rank bought, rode before) and held as a
+  figure that he comes to a fight. On the joined tree (data set 136ea754) he falls in the wave at tick 14355 (239.2 s
+  of the wave clock), before the first fight (tick 18180 in every ride that came to it), by the touch of bodies
+  alone: 25 hits, 20 of gargoyle hounds (100 health), 4 of boar raiders (20), 1 of the captain (10); 39 bodies alive
+  at the last. Neither the campaign's code nor the rider's is at fault in it: the round moved the ride.
+
+### The cure (red first)
+
+- bots/campaign-ride.ts: `sightFights(fights, state)`, the three lines that say what he held when a fight began,
+  taken out of playAttempt's own teller so that a test can lay a state under them. Nothing else of bots/ moves.
+- tests/bots/campaign.test.ts: (a) a new case, "says of each fight begun since he last said so what he holds now,
+  once", on a laid state (makeFixture, the starter laid as the weapons module lays it): RED FIRST at 2:41:54 AM
+  ("sightFights is not a function"), green after; (b) in the live case, l.206 is turned: the count of fights he says
+  is read from the ride's own wave clock against the data's fight times (a fight whose time the clock passed began;
+  one whose time it never reached did not; one it stands at may have, the clock being held from the warning to the
+  fight's end). No figure is typed, no seed is swapped, no expect of another fact is weakened: a ride that clears
+  still says every fight.
+
+### A FINDING on level 1, not a fault called (a probe of mine: STATED until a test holds it)
+
+/tmp/t56/harm2.mjs on aaae4d6a, 2:32:19 to 2:39:42 AM, 4 abreast, nothing beside it: the campaign's own first
+attempt of LA1.1 (bank 0, first run, the same 20 seeds).
+
+| Tree | Clears of 20 | Deaths |
+|---|---|---|
+| 814a07d4 (the campaign's record, data 0d23a57c) | 19 | seed 1, before the first fight (213 s) |
+| aaae4d6a (the join of T56, data 136ea754) | 17 | seeds 1, 3, 18, all before the first fight (222.7 s, 155.1 s, 297.7 s) |
+
+- Each of the three falls to hound touches (22, 12 and 23 touches of 5 health). Over the 20 rides the health lost
+  before the first fight: the touch of gargoyle hounds 870.5, of boar raiders 137.0, the hound's Cut-in read and
+  still hit 108.0; all else under 21.
+- 17 against 19 of twenty lie inside each other's 95% interval. The lead names it to Brandon as a finding; the row
+  that takes one piece of the round out at a time (the Greatsword's held facing 5bfa5b72, then the enemies' piece
+  66f0b04d) is NEXT, after this sha.
+
+### The table of LA1.1 anew (row O1370), MEASURED
+
+`GIT_NO_LAZY_FETCH=1 node bots/run.mjs --level LA1.1 --seeds 20 --out bots/out/LA1.1.md` on be07ff52 (aaae4d6a + the
+cure; the tree clean), ALONE, 2:44:09 to 3:19:06 AM, exit 0: 60 runs in 2,093.8 s (34.90 s a run; 1,896.4 s on
+the data set before). Its head: data 136ea754261b2df7..., build be07ff522, the tree holds main 82bb6099. All 33
+rows of its targets table are there; 28 moved in a figure. The words that moved (before, on 0d23a57c, to now):
+
+| Row | Rider | Before | Now |
+|---|---|---|---|
+| Clear rate, first attempt, level 1 of a land (l.45) | expected | 95% (19 of 20): met | 85% (17 of 20, 95% 64.0 to 94.8): at the edge |
+| Health lost per minute (l.51) | expected | 9.5%: not met | 10.3%: at the edge |
+| Worst single minute (l.52) | expected | 30%: not met | 33.5%: at the edge |
+| Cards per 10 minute clear (l.54) | expected | 25: met | 22 (17 clears, 95% 18 to 25): at the edge |
+| First level-up card (l.59) | all | 5.4 s: not met | 7.8 s: at the edge |
+
+- Beside them: the giant's fight is won in 49 s by the expected rider (39.9 s before; the band 30 to 70 s, met);
+  hits by touch 302 (268 before), by a tell 26 (10 before), over the twenty rides of the expected rider.
+- The table still carries the line that its rider is blind to a wind-up with no mark. No lever is named by me on
+  one table of one level.
+
+### MEASURED on be07ff52 with the table (the tree of the hand-in but for this report), alone
+
+- Tree of be07ff52 with the new table in it (`git status`: bots/out/LA1.1.md alone, and the scratch out/t54/).
+- `NO_COLOR=1 npx vitest run tests/bots`, 3:19:18 AM on, 296.4 s: 32 files, 385 tests: 384 GREEN, 1 RED.
+  campaign.test.ts 14 of 14 (it was 12 of 13); table-data.test.ts 2 of 2 (the table is of this tree's data set);
+  replays.test.ts 14 of 14.
+- THE ONE RED IS NOT OF THIS SHA'S FILES and waits on the capture builder's rides, by the lead's word of 2:41 AM:
+  tests/bots/courtier-ride.test.ts l.138, "is the ride this tree's rider rides: his inputs to the end of her fight
+  are the file's". The stored replays/la7-5-all-seed-0.json is of the data set before; this tree's rider steers
+  another way from tick 204 on. Its other three cases are green on this tree, and the ride anew comes to the end
+  of her fight (l.136 holds): a ride recorded by `node bots/run.mjs --record replays` on this tree is by its
+  making the ride the test rides. STATED, not run: I record no ride. The test file reads nothing this sha moves.
+- `npx tsc --noEmit -p .` exit 0 (3:24:17 AM). `npm run build` exit 0 (dist/ 996 files; paths not relative 0;
+  outside addresses that could be loaded 0). End 3:24:57 AM.
+
+### NOT RUN, NOT DONE
+
+- The whole npm test; the gate; replay --all-rates; determinism. No stored ride is recorded by me (the capture
+  builder records them on the joined head): whether tests/bots/replays.test.ts and courtier-ride.test.ts hold on his
+  rides is UNKNOWN until they exist; on this tree they read the rides of the data set 0d23a57c and are 14 of 14 green and 3 of 4 green (the one red above).
+- The measure of LA1.5 by the source of harm: ridden once (20 rides, each equal to the campaign's record), but my
+  probe left the boss's own marks out of its sorting; it is mended and is ridden again before a figure is mailed.
+
 ## RIDERS-AW: THE CAMPAIGN OF LAND 1 ON MAIN 6315bbcc (T54) WITH MY TWO PIECES, THE SWITCH OFF; THE LORD'S ROW O1888 (Dec 7, 2026, 1:14 AM MT)
 
 The lead's order (5:11 PM and 9:47 PM, Dec 6). `GIT_NO_LAZY_FETCH=1 node bots/campaign.mjs --out
