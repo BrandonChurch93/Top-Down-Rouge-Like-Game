@@ -6,6 +6,16 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## UPDATE 35b: R202 to R207 laid in `kit/REQUESTS.md` on the lead's file, handed in (Dec 6, 2026, 5:16 PM MT)
+
+- The lead's mail of 5:14 PM MT: update 35 `3f64b224` TAKEN for T54; the six lines I had quoted back came as his file `requests_six.md`; lay them as R202 to R207 as ONE child over `3f64b224`, nothing else in it.
+- HANDED IN: `98acb08cf0e2b5338fc1248fbefebba15e09b103` on `agent/lead-u34`, one child of `3f64b22440b8a3e44bdd1778e0f4c13611e1c00f`, pushed and read back (MEASURED); one file, `kit/REQUESTS.md`, 6 lines in. `src/data/MANIFEST.json` not moved by me.
+- The words asked are word for word from between the file's marks BEGIN and END; each state is the lead's. R203 (`bigDeathBoxL`): the lead does not hold that line; laid word for word from the giants' painter's report at `7ab115f7d850c016416a41a9e65f13dae71d2c20`, l.152 (read by `gh api`, no fetch).
+- PICK (the lead's "lay them ... nothing else in it"): the columns To and Files hold only what the lead's heads, lines and states name; Blocks reads "not told in the lead's file".
+- LEFT STANDING: `kit/PROGRESS.md` untouched, so Open items 187 (c) still says no row is laid for the six; owed in update 36.
+- RAN, alone: `tests/tools`, 21 files, 481 passed, on my tree `1c1d942e` with update 35's files and this file laid over it, then restored clean (MEASURED 5:16 PM MT). NOT RUN: `tests/tools` on `main`'s tree, the whole npm test, the gate, the build.
+- Mailed to the lead at 5:16 PM MT.
+
 ## UPDATE 35 laid as the lead's scribe after the landing of T53, for T54: the lead's rulings of 12:04 to 4:47 PM, R201, nine Judged rows, handed in (Dec 6, 2026, 5:12 PM MT)
 
 - The lead's orders of 12:16, 4:46 and 4:48 PM MT: update 35 of `kit/PROGRESS.md` as ONE sha over `main` `d76bc4f5fa369c3bba11f42389b0def180772ee1` by 5:35 PM MT; his extract of the ledger (77 blocks, 12:20 to 4:47 PM MT, 314,209 bytes) laid whole, every ruling one line in Decision 300.
