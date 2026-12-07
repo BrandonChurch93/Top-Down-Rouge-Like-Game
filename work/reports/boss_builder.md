@@ -1,5 +1,84 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 76: THE T55 TRIAL HEAD 9909ab68 MERGED UNDER J 75; MY LISTS ON THE MERGED TREE; A STORED RIDE THE TRIAL ITSELF MOVES; THE COUNTS OWED (the wall alone, the lunges) (Dec 6, 2026, 11:02 PM MT)
+
+THE HEAD: agent/boss-39. Over J 75 (66f778b6) one merge commit, a1b9c060dd0b474d62025eed23dc91db438d9f7e
+(parents 66f778b6 and trial/t55 9909ab68e4cf39ee658bd6d89d853088275ffc59, the trailer on it), and this report.
+Never rebased, never forced. The lead's order of 10:31 PM MT.
+
+THE MERGE.
+- Clean: no conflict. DID IT TOUCH A FILE OF MY PIECE: NO. MEASURED: `git diff --no-renames --name-only
+  HEAD...9909ab68` (855 paths the trial moved since the base 7931300b) against the files of my piece over
+  main (10 paths): none in both. `git diff --no-renames --name-only 9909ab68 <the merge>` names 5 paths, the
+  piece of J 75 whole: src/sim/boss/index.ts, tests/sim/boss/breaker-sign-held.test.ts,
+  tests/sim/boss/charge-short-lane.test.ts, tests/sim/boss/lanes.test.ts, work/reports/boss_builder.md.
+- In my folders the trial moved three files that are not of this piece (A's flip, 12d5bc7b, which is in
+  the trial: `git merge-base --is-ancestor 12d5bc7b HEAD` true): tests/sim/boss/beat-travel-mouth.test.ts,
+  tests/sim/boss/marks-seen.ts, tests/sim/boss/marks-window.ts.
+- MY WORK TREE, said because it bears on what I can run: free space before the fetch 1,787 MB (said to the
+  lead at 10:37 PM). The trial moves 537 pictures under assets-src/ (215 MB by GitHub's sizes), and my work
+  tree held 4.7 GB of assets-src/. I took the pictures of assets-src/ (png, jpg, webp, mp4) out of my sparse
+  checkout and kept its json, py, md and txt (tsc reads the part.json files). Free after: 6,477 MB. No clone
+  or tree was made, nothing was removed from .git. So on this tree a test that opens a picture under
+  assets-src/ cannot pass; none of my lists, tsc or the build reads one (MEASURED below: they ran so).
+  To undo: `git sparse-checkout set` with the first five lines (the pictures come back from the local pack,
+  the 537 new ones by a fetch).
+
+MEASURED on the merged tree (a1b9c060), Dec 6, every run niced and ALONE:
+- `nice npx tsc --noEmit`, 10:42 PM MT: exit 0.
+- THE LISTS, 10:43 to 10:55 PM MT: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`: 287 files: 282 passed, 1
+  failed, 4 skipped; 4,864 passed, 2 failed, 37 skipped, 11 todo; 755.13 s. tests/sim/boss: 0 failed.
+- THE TWO REDS, both in tests/capture/players-ride.test.ts:
+  (1) judged/la1-1-none-seed-20261202-wide.json: MINE, the ride the ruling of O1860 moves, the same words and
+      hashes as on J 75 (118 of 121 checkpoints equal; checkpoint 119 at step 44579).
+  (2) judged/la1-10-all-seed-20261203-ipad.json: NOT MINE, THE TRIAL'S OWN. "187 of 191 checkpoints equal;
+      checkpoint 188 of 191: recorded livePlay at step 59822 (world tick 58547) hash 68bdb23c8bbf1de1, played
+      ... hash 406cd118862ef5a1". MEASURED apart, 10:56 to 10:58 PM MT: with the trial's own index.ts put in
+      for the run (my one line out; it is byte for byte the trial's file, cmp) `nice npx vitest run
+      tests/capture/players-ride.test.ts -t "la1-10"`: 1 failed, the same two hashes; 113.27 s. The file put
+      back after (cmp). Mailed to the lead at 10:58 PM. Which piece of the cut moves it: UNKNOWN, not looked
+      for. On J 74 alone (cae84ff4 over main 6315bbcc) the same test was green (J 74's lists).
+- `nice npm run build`, 10:58 to 10:59 PM MT: exit 0; dist/ holds 987 files, 151854487 bytes.
+- NOT RUN: the whole `npm test`; `npm run replay`; the marks' measure.
+
+DOES A STORED RIDE MOVE BY MY PIECE ON THE MERGED HEAD: ONE, as on J 75,
+judged/la1-1-none-seed-20261202-wide.json. I made no stored ride anew.
+
+THE COUNTS THE LEAD ASKED AT 10:24 PM (measures only). STATED, both: my own scratch probe (an index.ts of the
+OLD rule that says each lane runLane gave and each lunge laid, with what cut it; every stored ride played
+whole, every ride's checkpoints equal to the recorded; removed after, not in the head; the print is at
+/tmp/j74/probe2.json; no test holds a count).
+- THE WALL ALONE: 0. Of the 16 stored rides' 28 calls of runLane: 11 lanes uncut (the Charge's whole
+  length), 10 cut by the ring wall alone, 7 cut by a solid (6 of class 'long', 1 'medium'). The shortest
+  lane the wall alone cut is 3.486 L (judged/la1-1-none-seed-20261202-phone-sideways.json, step 43985); none
+  of the 10 is under the front. Under the front: 4 calls, all cut by a solid 'long': the 2 told (0.349 L
+  and 0.240 L, the wide ride) and 2 the old one-step line already refused (0.000 L in the wide ride at step
+  43818, 0.003 L in judged/la1-1-none-seed-20261202-ipad.json at step 45597). So the 26 told of J 75 are
+  these 28 less those 2.
+- THE LUNGES: 0 laid and 0 refused in the 16 stored rides. No giant of the stored rides lunges at all (the
+  rides are LA1.1, LA1.5 and LA1.10), so the stored rides say nothing of the row O1885. A count needs rides
+  of levels whose giants lunge (the Cut-in, the Ram, the Pounce Chain, the Wall Breaker), ridden by a rider
+  of bots/; not done.
+
+NOT DONE.
+- THE STILL of a warning the wall alone cuts under the front: NOT MADE. No stored ride holds one (above).
+  Tried, 10:59 to 11:01 PM MT: a scratch pilot (removed) that plays judged/la1-1-none-seed-20261203-wide.json
+  to the Ogre's fight and then rides the knight to the ring's wall three ways (stand still; stand on the
+  wall behind the Ogre; move a sixth of the ring after each stun). In each the Ogre told one Charge (lane
+  8.000 L) and died within 760 steps of the fight's start, so no such warning was told. `npm run view`
+  draws a still from a replay alone, so the picture needs a ride that holds the case.
+- O1300, O1849: on the lead's word that the flip is on main. O1885 (the lunge): on the lead's word after a
+  count. O1827, O1826, O1512: open.
+
+QUESTIONS, each with my pick.
+1. The still: a ride that holds the wall's case has to be made for it. MY PICK: I go on with the pilot on the
+   longer fights of the seed 20261202 rides and send the still when one holds the case; it moves no file of
+   the repo.
+2. The count of lunges: MY PICK: one ride each of the levels of land 1 whose giants lunge, by `node
+   tools/judged.mjs --ride` into out/work/rides (a folder git ignores), counted by the same probe; on the
+   lead's word, since the stored rides hold none.
+
 ## J 75: A CHARGE LANE A SOLID CUTS SHORTER THAN THE FRONT THAT HURTS IS NO RUN (O1860, the lead's ruling of 9:35 PM), A RULE MOVER, ONE STORED RIDE MOVES; O1828's TEST; THE MARKS ON THE POWDER RING 339a5205 (Dec 6, 2026, 10:21 PM MT)
 
 THE HEAD: agent/boss-39, ONE sha over main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8, for the round AFTER T55.
