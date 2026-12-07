@@ -2,6 +2,13 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 6:57 PM MT: a8da4efb TAKEN in the place of 9b23475d; my next row is O1500's strip, begun at the landed main's name
+
+- THE LEAD (6:53 PM, STATED): a8da4efb TAKEN for the round after T54 in the place of 9b23475d (it holds it whole); the outside line in tests/app/card-share.test.ts stands; 549dfb27 is in the landing head aa73b7e9 (cut 6:46 PM). At his name of the landed main: merge it into a8da4efb, measure again (tsc, the quick list, build, the mutants), hand in ONE sha. c2d19355 rides J2's head.
+- MY QUESTION (6:55 PM) AND HIS YES (6:57 PM, STATED): I hold no row that waits on nothing (OWED rev 152 read by gh api, no fetch); O1128 and O1455 read stale (NO SWAP stands, said to the mapper in one line at 6:55 PM). MY NEXT ROW: O1500's strip, the show of the first chest of the judged ride of each of the four windows, through the built page, each still naming its replay and its step; begun after the merge and the hand-in of the one sha.
+- ONE THING MORE FOR THE STRIP (the lead, STATED): say on the strip which stills are the page played by its own loop and which are driven; if the judged ride can be played by the page itself up to the first chest (the capture builder's door, npm run view), take the show from the drop of the chest to Collect on that played page and write the times between its moments beside the stills.
+- UNTIL THE NAME: nothing built, nothing fetched.
+
 ## Dec 6, 2026, 6:50 PM MT: the stand-in's row built ahead as a8da4efb (the doors ask the weapons' pure forms alone); 549dfb27 TAKEN for T54's landing
 
 - THE LEAD (6:34 PM, STATED): 549dfb27 TAKEN FOR THE LANDING OF T54; "Fetch nothing until then and carry on with your next row."
