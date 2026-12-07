@@ -1,8 +1,16 @@
 // The rules that find a judged view's moment in a ride (tools/lib/judged-find.mjs): each on a made-up trace,
 // where the step it must find is known by how the trace was made. No rules of the game are run here, and no
 // number of the game stands here: the counts below are of this file's own traces.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { FINDERS, SEVERAL, SEVERAL_LEAST, SEVERAL_SAID, findMoment } from '../../tools/lib/judged-find.mjs';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: none of this folder's files stands on the runner's own limit, which a loaded machine has run a test
+ * of seven times over (the lead's rule of Dec 4, 2026, 1:22 AM MT; tests/capture/time-limits.test.ts).
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 type Boss = { fight: number; last: boolean; stage: string; phase?: number; phases?: number; whole?: boolean; flash?: boolean };
 type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string; mutation?: string; mutationFinal?: string; pickupsInView?: number; statusInView?: number; named?: string; namedWhole?: string; chests?: string; drops?: string; bare?: string };

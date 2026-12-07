@@ -6,13 +6,15 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { at } from '../../tools/lib.mjs';
 import { pngSize, sha256 } from '../../tools/lib/game-page.mjs';
 import { ENCODER, encoderFound, encoderWords, writeClip } from '../../tools/views.mjs';
 
 /** The time one case may take: the encoder is started a few times on pictures of a thumb's size. */
 const CASE_MS = 60_000;
+// The hooks and any case that names none stand on it too, never on the runner's own limit (tests/capture/time-limits.test.ts).
+vi.setConfig({ testTimeout: CASE_MS, hookTimeout: CASE_MS });
 const has = encoderFound() !== null;
 /** The test pictures: how many, how wide and high (even and odd sides both), and the clip's pictures a second. */
 const SHAPES = [{ name: 'even', width: 64, height: 48 }, { name: 'odd', width: 63, height: 47 }];
