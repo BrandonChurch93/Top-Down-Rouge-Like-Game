@@ -2,6 +2,52 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:41 PM MT: MEASURED: the five checks on trial/t55 9909ab68, that head merged under my piece, the swing's pace measured apart from the hand, LA1's gold read. Code a1624646a0943e730c64312634611a2a57aa06d6 (over merge 6af18ca2bd1b4d99e5c76f36ee6cd12a420d86e7 of 9909ab68e4cf39ee658bd6d89d853088275ffc59 under 66f75e69835177f84879895c30c46dc91a900906). The data set is not moved: a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722.
+
+1. THE FIVE CHECKS ON trial/t55 9909ab68e4cf39ee658bd6d89d853088275ffc59 (tree af3f8ad4ca556c909c8a5f8a1e9bdcb4c039b688, read back from my fetch by full sha at 10:32:04 PM MT; a detached checkout of a clean tree, nothing beside it on my machine, GIT_NO_LAZY_FETCH=1). MEASURED, 10:32:52 to 10:34:12 PM MT:
+
+| Check | Result | Ended |
+|---|---|---|
+| `npm run data:check` | exit 0; "src/data/ equals a fresh build, 99 files"; data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0 (the same as d2c9fdb1's MANIFEST, l.367) | 10:32:56 PM |
+| `node tools/plan-values.mjs --check` | exit 0; 13 settings, 4 windows, 5 enemy classes; the 12 named settings equal settings.json; the plan commit equals the MANIFEST (540d55cd) | 10:32:56 PM |
+| `node --test pipeline/tests/` | exit 0; 271 tests, 271 passed, 0 failed, 0 skipped | 10:33:29 PM |
+| `npx vitest run tests/data` | exit 0; 83 files, 390 passed, 0 failed, 0 skipped | 10:34:00 PM |
+| `node pipeline/mutation-pictures.mjs --check` | exit 0; PASS, 37 files of public/assets/mutations are the recipe's (37,557,308 B loaded, 1,799,554 B as files) | 10:34:12 PM |
+
+The tree was clean after the five. The trial head's data set is the one of the pieces taken for T55 (0d23a57c); my piece for the round after moves it to a79c99d3 (the view `landRuleNames`, d4d6a887), as mailed then.
+
+2. THE MERGE (6af18ca2, 10:34:34 PM MT, automatic, no hand in it; never rebased, never forced). The merge base is d2c9fdb1 (MU rev 2). 797 files differ from my head before it; of pipeline/ it moves `pipeline/PICTURE-MEMORY.tsv` and `pipeline/art/` (LEVELS.tsv, held.json, ui_kit.mjs, three proofs) alone, none mine; of src/data/, tests/data/, assets-src/mutations/, public/assets/mutations/ and my report: NO FILE. No new file of kit/addenda/ came with it (047 is not on this head). WHETHER A STORED RIDE MOVES: my piece changes no file of src/sim, bots/, replays/ or judged/ and the merge left the data set of my piece as it was (a79c99d3, `npm run data` on the merged tree: 0 settings differ; the tree unchanged by it). The data set of my piece DIFFERS from the trial head's (a79c99d3 against 0d23a57c) by the view `landRuleNames` and the notes of d4d6a887; a ride stored with the data set's hash in it moves by that, as I said at d4d6a887; UNKNOWN which stored rides carry the hash: I made none anew and read none.
+
+After the merge my hand readings were checked against the merged tree, and one commit over the merge (a1624646a0943e730c64312634611a2a57aa06d6) puts them right in `pipeline/settings-unread.read.tsv`: `tier2_hp`, `tier2_dmg`, `tier2_xp` (src/sim/enemies/index.ts l.1090 to l.1099) and `breakable_avg_gold` (src/sim/field/index.ts l.450 to l.451) read again by hand at their new lines; the row of `level_up_long_press_s` goes, since the game reads it now (src/app/hand-moment/data.ts l.36 `restData`, asked by src/app/core.ts l.1792; commit fc864060 on the trial head). MEASURED after: settings 138 of 138 stand (139 before; "Readings of a name the list now places (0)"); offers 24 of 24; words 128 of 128.
+
+3. `weapon_anim_scale_rule` APART FROM THE HAND (66f75e69, before the merge). tests/data/anim-scale-in-play.test.ts, 7 tests: the test writes the plan's sentence itself (game-plan/BALANCE-weapons.md l.79: the scale is the period over the swing's end when the period is the shorter, else 1; the period the greater of `cooldown_min_s` and the cooldown over the rate) and asks nothing of the hand's `animScale`. With the Longbow at each of the 6 rows of its check and the attack rate set so the period is 3/2, 3/4, 1/2 and 1/4 of `w_longbow_anim_s`, the tick of the first hit is the plain one less ticks(windup) plus ticks(windup x scale). NOT RED FIRST: green at its first run, 10:24:58 PM MT; shown able to fail at 10:25:28 PM with the scale forced to 1 (6 failed, "expected 14 to be 16"), then restored (7 passed). NOT MEASURED: the hit span, the swing's end, and any weapon but the Longbow.
+
+4. THE GOLD OF LA1 (14,497 in the ride against the model's 15,584; a gap of 1,087, 7.0 percent). READ, no file changed.
+MEASURED from the model (research/round8/model/balance_model_corrected.py, read by `git show`, run in /tmp with its own `cell` and the campaign of its `def campaign` for land 1, n=40, 10:27:31 to 10:27:37 PM MT; it ends at 15,584 and 12.2 attempts, the figures of research/round8/model/balance_model_corrected_output.txt l.11):
+
+| Level | Model: gold on arrival | Ride: gold on arrival (STATED) | Model: attempts | Model: banked here |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 1.00 | 1,178 |
+| 2 | 1,178 | 1,205 | 1.00 | 1,172 |
+| 3 | 2,350 | 2,380 | 1.00 | 1,344 |
+| 4 | 3,694 | 3,858 | 1.00 | 1,332 |
+| 5 | 5,026 | 5,231 | 1.12 | 1,447 |
+| 6 | 6,473 | 6,803 | 1.18 | 1,508 |
+| 7 | 7,981 | 8,139 | 1.07 | 1,420 |
+| 8 | 9,401 | 9,467 | 1.31 | 1,588 |
+| 9 | 10,989 | 11,040 | 1.24 | 1,495 |
+| 10 (the lord) | 12,484 | 12,582 | 2.32 | 3,101 |
+| after | 15,584 | 14,497 | 12.2 in all | |
+
+STATED: the ride's column, work/reports/riders_builder.md l.100 to l.137 (the campaign ride on b61a879d, 20 rides an attempt; its record under out/work/bots/campaign/ was never committed, so I could not read the ride's gold of each attempt: UNKNOWN).
+THE READING: on arrival at the lord the ride holds 12,582 and the model 12,484 (the ride 98 ahead, 0.8 percent): levels 1 to 9 bank the same. The whole gap arises at the lord's level, where the model banks 3,101 and the ride 1,915 (14,497 less 12,582). The model clears the lord 42 in 100 at each attempt (45 at the eighth) and so stands 2.32 attempts there, each banking about 1,335 on average (1,959 on a clear, about 870 on a defeat); the ride cleared it 15 of 20 at each of three attempts (STATED), which by the same weighting is 1.31 attempts. 1.31 attempts at about 1,460 an attempt is the ride's 1,915. So: the ride's lord is easier than the model's (75 in 100 against 42), fewer lost attempts are ridden there, and their defeat gold (about 870 each) is not banked. It is no fault of the gold's rules: a clear banks 1,959 in the model, and the ride's mean of about 1,460 at 75 in 100 fits a clear near 1,660 to 1,960 with a defeat of 870 to 0 (an ESTIMATE from two STATED figures, not a measure). The question it leaves is the lord's clear rate (75 against the model's 42), which is the riders' and the lord's builders' row, not the data's: a row for the mapper, low.
+
+5. MEASURED on a1624646a0943e730c64312634611a2a57aa06d6's own tree (staged whole, committed after with no change), alone, 10:39:14 to 10:41:03 PM MT: data:check 0 (data set a79c99d3...); plan-values 0; tsc 0; build 0; tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts: 92 files, 428 passed, 0 failed, 0 skipped (10:39:56 to 10:40:29 PM). Before staging, on the same tree but for nothing: `node --test pipeline/tests/` 288 of 288 (10:37:16 to 10:38:27 PM); `npm run data` 0 settings differ, the tree unchanged. `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files (10:41 PM). `node src/app/doorways/touch-wordings.mjs --check`: "app-wordings.json is current" (10:41 PM) (text.json not changed by me).
+
+DISK: 4,155 MB free before the fetch, 4,127 after it, 3,737 after the checkout of the trial head (under 4 GB, over the 3 GB I must leave); no gc, no repack.
+
+NOT DONE: the whole `npm test` (the lead's rule); no stored ride made anew (the lead's word); the row of 047 (not on main); `weapon_mark_colour_rule` by a measure; the hit span and end of the swing's pace and the other weapons; `dreadlie-1`; addendum 022's row (ruled no).
+
 ## Dec 6, 2026, 10:22 PM MT: MEASURED: the rules of words looked up in play, and the tenth number of the land rules' view; c7ea13e5850166284d7358dda488925afa01067c (over 2af8926b). The data set is not moved
 
 1. THE SNAG'S FADE (the tenth number of `views.landRuleAttacks`, `recovery_s` 0.30; game-plan/ENEMIES-behaviours.md l.543: "0.30 s harmless fade; tips unhook, fold and become flat leaf scraps"). MEASURED by reading: the hand reads the snag's card for its Tell and its Strike alone (src/sim/enemies/landrule.ts l.263, l.270) and lays the patch to end at `liveAt` plus the live time (l.310); no line of code of src/world, src/scenes or src/app asks a card for its 'Recovery' but the Dead Fuse's (src/world/effects/index.ts l.437). So no line of the game reads the 0.30 s. UNKNOWN: what a player sees at the snag's end (not run; a patch's painter stands in src/world/marks/paint.ts). A row for the mapper, the enemies' builder's or the marks' painter's; a fade of 0.3 s in land 2, not a fault of the first ten minutes.
