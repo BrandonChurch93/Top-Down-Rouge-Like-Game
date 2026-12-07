@@ -17,6 +17,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
 import { rowOf } from '../../../src/scenes/level/table';
 import { inCut, wallCut } from '../../../src/scenes/level/wall-clip';
+import { modelLessEdges } from './less-edges';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
 const U = settingNumber('rider_hurt_radius_L');
@@ -207,7 +208,7 @@ function bed(solids: readonly Solid[]): Bed & { x: number; y: number } {
   const x = state.rider.pos.x + U * 24;
   const y = state.rider.pos.y;
   state.field.solids = solids.map((s) => ({ ...s, shape: { ...s.shape, x: s.shape.x - C.x + x, y: s.shape.y - C.y + y } }));
-  return { state, model: new SceneModel(), x, y };
+  return { state, model: modelLessEdges(), x, y };
 }
 function lay(b: Bed, shape: Shape, more: Partial<Hazard> = {}): Hazard {
   const tick = b.state.clock.tick;

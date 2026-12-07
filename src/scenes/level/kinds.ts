@@ -135,7 +135,16 @@ export interface DrawItem {
   /**
    * kind shape, on a kept shape alone (kit/REQUESTS.md R94; src/contracts/world.ts, `keptUntil`): the last
    * tick the scene lists it, whichever length of the scene's keeps it (model.ts, keptAfter). Undefined while
-   * the shape is in the rules' list and on every other kind.
+   * the shape is in the rules' list and on every other kind but this one:
+   * kind warning, on a land rule's patch in its harmless fade alone (patch-fades.ts; the mapper's row O1898;
+   * game-plan/ENEMIES-behaviours.md l.543, the Briar Snag: "0.30 s harmless fade"): the patch is listed on,
+   * where and as it stood in its last live picture, from the tick the rules ended it, which stands in
+   * `endAt` as before (Hazard.endAt: the first tick the rules list it no more), to the tick before this
+   * one: here it is the FIRST tick the scene lists it no more, `endAt` and the ticks of the card's
+   * Recovery. So the share of the fade that is spent is `sink.now` less `endAt` over `keptUntil` less
+   * `endAt`, as on a kept shape, from 0 at its first picture to under 1 at its last. Undefined on a patch
+   * the rules still list, and on a mark that has no such fade. A NEED of the contract, said in the report:
+   * src/contracts/world.ts gives the word to a kept shape alone.
    */
   keptUntil: number | undefined;
   /**
@@ -324,16 +333,18 @@ export interface DrawItem {
    * knight's, so that no line crosses a painted body that laid it nor the rider. Every other field stands
    * on it as on the first, and `line` is true on it too: a painter that reads `line` and not this word lays
    * the pale line alone and never the mark a second time.
-   * A NEED of the contract (src/contracts/world.ts has no such word yet; the lead ordered it of the
-   * contract's builder at 10:03 PM MT): until it stands the word is the scene's own, read by its stand-in
-   * alone. Undefined on every other listing and every other kind; there is no false.
+   * The contract's word for it: src/contracts/world.ts, WorldItem.edges (the contract's builder's 6da2950b),
+   * read by the marks' painter before `line` (src/world/marks/paint.ts, edgesOf), who asks the sink's
+   * `riderBox()` and `laidBox(maker)` for the two boxes (view.ts). Undefined on every other listing and every
+   * other kind; there is no false.
    */
   edges: true | undefined;
   /**
    * kind hazard (R123; src/contracts/world.ts, WorldItem.maker): the id of the body that laid the mark, the
-   * `id` of its own item of the kind enemy: the rules' Hazard.ownerId where Hazard.owner is 'enemies' and a
-   * body made it (src/sim/contract/types.ts, Hazard.ownerId: "or -1 for one of the field"). On both
-   * listings. Undefined on a boss's mark, on one of the field and on every other kind.
+   * `id` of its own item of the kind enemy: the rules' `makerOf(hazard)` (src/sim/contract/maker.ts), which
+   * is Hazard.ownerId wherever it names a body, on an enemy's mark and on a boss's and a lord's alike (the
+   * lead's order of Dec 6, 2026, 10:03 PM MT, with the edges). On every listing. Undefined on a mark no body
+   * made (the field's) and on every other kind.
    */
   maker: number | undefined;
   /**
@@ -449,18 +460,34 @@ export const MARK_LINE_LISTED: boolean = true;
 /**
  * THE ONE SWITCH of the edges over the weapons' shapes (DrawItem.edges; the lead's ruling of Dec 6, 2026,
  * 10:03 PM MT: "every danger mark that hurts is listed once more right after the last weapon shape with
- * line true and your word edges true, behind the one switch MARK_EDGES_LISTED, OFF in this sha, so nothing
- * of the page moves by it ... THE FLIP is a later row").
- * OFF: the marks' painter of the tree reads `line` and not `edges`, so of such an item it would lay the
- * pale line alone, whole over a boss's or a lord's own body (their marks carry no `maker` yet) and over the
- * knight, and game-plan/ENEMIES-lords.md l.31 says "never over the rider". With it off the scene lists no
- * such item and every picture is as it was.
- * THE FLIP waits on: the contract's word, `maker` on a boss's and a lord's mark and a way to ask the
- * knight's laid box (the contract's builder), and the painting of the two lines less both boxes (the
- * marks' painter). To flip: this one word; tests/scenes/level/mark-edges.test.ts holds the listing with
- * the switch either way (SceneModel.markEdges, LevelView.markEdges) and the word as it stands.
+ * line true and your word edges true, behind the one switch MARK_EDGES_LISTED").
+ * ON (the lead's order of Dec 6, 2026, 11:22 PM MT: "THE FLIP of MARK_EDGES_LISTED ... flip the switch red
+ * first ... ONE sha; your flip and his painter ride ONE round, neither alone"), over the marks' painter's
+ * MARKS 101 (6fd18d0c) and the contract's 6da2950b: the painter of that tree reads `edges` before `line`
+ * and lays of such an item the dark outer and the pale inner edge alone, less the knight's box and the
+ * maker's (src/world/marks/paint.ts, edgesOf), which the view's sink answers (view.ts, riderBox and
+ * laidBox), a boss's and a lord's mark naming its maker now (model.ts, makerOf). It was OFF while the
+ * painter read `line` alone: it would have laid the pale line whole over a boss's own body and over the
+ * knight, and game-plan/ENEMIES-lords.md l.31 says "never over the rider".
+ * To undo: this one word; with it off the scene lists no such item and every picture is as it was.
+ * tests/scenes/level/mark-edges.test.ts holds the listing with the switch either way (SceneModel.markEdges,
+ * LevelView.markEdges) and the word as it stands; mark-edges-view.test.ts what the view's sink answers.
+ * Its cost on a real card is UNKNOWN: no measure of it is in the tree.
  */
-export const MARK_EDGES_LISTED: boolean = false;
+export const MARK_EDGES_LISTED: boolean = true;
+
+/**
+ * Whether a land rule's patch that ran out is listed on through its card's harmless fade (patch-fades.ts; the
+ * mapper's row O1898; game-plan/ENEMIES-behaviours.md l.543, the Briar Snag: "0.30 s harmless fade"). ON: the
+ * patch stands for the card's Recovery after the rules ended it, with `keptUntil` on its item
+ * (DrawItem.keptUntil), so that its painter can lay the fade (the marks' painter's row O1883). Until that
+ * painter reads the word the patch is laid on as it stood at its last live tick: more is shown than slows,
+ * for the ticks of the fade, never less.
+ * To undo: this one word; with it off a patch is listed to the end of its live time and no tick more, as
+ * before the row. The model reads it (model.ts, SceneModel.patchFade); tests/scenes/level/snag-fade.test.ts
+ * holds the listing with the switch either way.
+ */
+export const PATCH_FADE_LISTED: boolean = true;
 
 /**
  * Whether a mark of the rules is listed a second time as its line (addendum 029, rule 6: "A mark on the
@@ -1064,7 +1091,8 @@ export function isChargeShield(it: { look: string; shape?: string | undefined })
  * the plan does): 0.1 s, the life of the scene's own trace of a hit, which stood for a weapon's swing until
  * the shapes came. A number of the scene's drawing, not of the game: no rule reads it.
  * One sort of shape is listed longer (kit/REQUESTS.md R91; model.ts, keptAfter): a mutation line's circle of
- * one tick, on the very ticks a burst born on its tick is (standin-style.ts, LIFE_S.burst).
+ * one tick, the ticks of standin-style.ts LIFE_S.burst in all (not the life of a death's burst,
+ * deathBurstTicks: the lead's ruling of Dec 7, 2026, 3:12 AM MT).
  */
 export const SHAPE_KEPT_S = 0.1;
 
@@ -1111,6 +1139,33 @@ export function isShapeKeptItsLife(look: string, shape: string | undefined): boo
 export function shortShowTicks(): number {
   return ticksOf(settingNumber('card_input_delay_s'));
 }
+
+/**
+ * WHEN A SHOW OF THE RULES RUNS OUT ON THE SCENE'S OWN CLOCK UNDER A STOPPED WORLD (the lead's order of Dec
+ * 7, 2026, 2:23 AM MT, on the weapons builder's measure: the Frost Horn's gust, live from tick 12733 to
+ * 12747, ran its look out under a hand opened on tick 12737, and when the world went on the rules listed it
+ * ten ticks more, where it still struck, with no picture: "a look of a shape stands by the WORLD's ticks
+ * while the world stands under a hand, a pause or a chest, and goes on from where it stood"). The three
+ * words:
+ *  - `always`: as it stood before the order (the ruling of Dec 6, 2026, 1:12 AM MT): every show runs out
+ *    by the gate's ticks from the step the world stops, and does not come back;
+ *  - `spent`: a show WITH LIFE LEFT in the world (its `until` ahead of the world's tick) stands with the
+ *    world and goes on from where it stood; one ON ITS LAST TICK when the world stops runs out by the
+ *    gate's ticks, and so does every show after a run's END;
+ *  - `never`: no show runs out but after a run's end: one on its last tick hangs for the whole stand.
+ * PICK (the order says "a look of a shape stands" and names no show on its last tick; the rulings of Dec 6,
+ * 2026, 2:10 and 2:34 AM MT, T51, src/sim/contract/types.ts at WeaponShape.show: "a show of ONE step ...
+ * could not be told from a standing thing's first step by its ticks alone, so it hung through the stand";
+ * the order's fault is a look gone while its shape still strikes): `spent`. A show on its last tick is
+ * listed by the rules no more when the world goes on and strikes no more, so nothing of it is left to "go
+ * on from where it stood", and running it out keeps the cure of T51 whole (a burst of one step does not hang
+ * behind the cards). And after a run's end the world never goes on (the order names a hand, a pause and a
+ * chest; the lead's ruling of Dec 6, 2026, 6:08 PM MT has every mark run out after the end). To undo: the
+ * word below; `never` is the order to the letter, `always` the state before it.
+ */
+export const SHOW_RUNS_OUT = { always: 'always', spent: 'spent', never: 'never' } as const;
+export type ShowRunsOut = (typeof SHOW_RUNS_OUT)[keyof typeof SHOW_RUNS_OUT];
+export const SHOW_RUNS_OUT_WHEN: ShowRunsOut = SHOW_RUNS_OUT.spent;
 
 /**
  * THE RUNE STONES' TWO LINES (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, in the scene's order by
@@ -2026,6 +2081,25 @@ export const RIDER_FORM = { own: '', safetyRing: 'safetyRing' } as const;
  */
 export function isKnight(it: { readonly kind: string; readonly form: string }): boolean {
   return it.kind === 'rider' && it.form !== RIDER_FORM.safetyRing;
+}
+
+/**
+ * The ticks the burst at a death lives (not the kept circle of a mutation line's one tick, which keeps the
+ * stand-in's figure: model.ts, keptAfter): the plan's Steel fall, "`steel_blood_fade_s` 0.50 s; no pools, stains or limbs"
+ * (game-plan/ENEMIES-behaviours.md l.63, the table of the falls, the row Steel, the column Remnant), read by
+ * the data's name (the lead's ruling of Dec 7, 2026, 12:31 AM MT: "the sprays life is read from the datas name
+ * and not typed"; before it the stand-in's own LIFE_S.burst stood here, which stays the stand-in's figure in
+ * the chest ring's sum). The effects' painter imports it (his word of 1:02 AM: the item's `t` alone times his
+ * picture, and he reckons the shares of the cut, the fan and the spray inside it himself).
+ * ONE LIFE FOR EVERY DEATH: a regular's, an elite's, a giant's, a part's, a child's, a helper's, a lord's and a
+ * boss's burst live the same ticks; the scene lays one burst a record `enemyKilled` and reads no form for it.
+ * PICK (game-plan/ENEMIES-behaviours.md l.59, "Use the killing hit's element", and l.64 to l.68, the other
+ * five elements' remnants of 1.00 s to 2.00 s): the record of a death names no element (src/sim/contract/
+ * events.ts, enemyKilled), so every burst lives the Steel row's figure, the one the tree's painter draws. To
+ * undo: this function.
+ */
+export function deathBurstTicks(): number {
+  return ticksOf(settingNumber('steel_blood_fade_s'));
 }
 
 /**

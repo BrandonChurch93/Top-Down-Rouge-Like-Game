@@ -55,7 +55,10 @@ function scene(word: Word, live: boolean, share: number, reduce = false): Laid {
   if (reduce) model.setReduceMotion(true);
   model.tick(f.state, []);
   const ids = rows.map((h) => h.id);
-  const items = model.list(f.state, 0).filter((it) => it.kind === 'hazard' && ids.includes(it.id)).map((it) => ({ ...it }) as unknown as WorldItem);
+  // Less the mark's listing once more as its EDGES over the weapons' shapes (the scene's flip of
+  // MARK_EDGES_LISTED, src/scenes/level/kinds.ts, DrawItem.edges; the lead's order of Dec 6, 2026, 10:03 PM
+  // MT): this test reads how the mark is listed ON THE GROUND; its edges are held by edges.test.ts.
+  const items = model.list(f.state, 0).filter((it) => it.kind === 'hazard' && ids.includes(it.id) && it.edges !== true).map((it) => ({ ...it }) as unknown as WorldItem);
   return { rows, items };
 }
 

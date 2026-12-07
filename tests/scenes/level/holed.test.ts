@@ -20,6 +20,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, LIFE_S } from '../../../src/scenes/level/standin-style';
 import { rowOf } from '../../../src/scenes/level/table';
+import { modelLessEdges } from './less-edges';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
 /** The unit of every length here: the rider's hurt radius. */
@@ -31,7 +32,7 @@ const HOLED_TEST_MS = 60_000;
 interface Bed { state: State; model: SceneModel; x: number; y: number }
 function bed(): Bed {
   const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
-  return { state, model: new SceneModel(), x: state.rider.pos.x + U * 24, y: state.rider.pos.y };
+  return { state, model: modelLessEdges(), x: state.rider.pos.x + U * 24, y: state.rider.pos.y };
 }
 
 /** The whole shapes a hole is cut out of, about a middle: one of every kind the contract has. */

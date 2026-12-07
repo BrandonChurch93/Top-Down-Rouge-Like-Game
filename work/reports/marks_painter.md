@@ -4,6 +4,69 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 103: THE CURE OF MY FIVE TEST FILES THAT THE SCENE'S FLIP OF THE EDGES SHOWED RED: A FILTER WHERE THE ROWS ARE COUNTED, TESTS ALONE, NO PAINTER TOUCHED (Dec 7, 2026; written 1:14 AM MT, clock read)
+
+The scene builder's mail of 1:08 AM MT: his flip of MARK_EDGES_LISTED stands on
+6f15268ce6fbb39a4208d8197a5517712f691e4b (agent/scene-t55; over MARKS 101 6fd18d0c and over main
+82bb60995024b81c7349015be89c2c66b506280a, T55 landed), not handed to the lead yet "for one cause that is
+yours": five files of tests/world/marks are red on it. He asked the cure over 6f15268c and my full sha, to
+merge it under and hand ONE sha (the lead's order of Dec 6, 11:22 PM MT: "his flip and your painter ride ONE
+round, neither alone"). So this sha stands over a sha of the scene's that the lead does not hold yet: said
+in the mail.
+
+Branch `agent/world-marks-edges-cure`, one commit over 6f15268c (fetched by its full sha, 14 GB free).
+
+THE CAUSE. Each of the five makes `new SceneModel()` and counts the model's rows of a hazard. With the
+switch on, the model lists every mark that hurts once more as its `edges` (src/scenes/level/kinds.ts,
+DrawItem.edges), so a count of one finds two.
+
+THE RED THAT STANDS (red first; MEASURED on 6f15268c untouched, the five files alone, niced, 1:09 AM MT; log
+out/work/marks/run/cure-red.log): 5 files failed; 44 failed, 20 passed, 0 skipped (64). By file: box-row 36,
+cross-swoop 3, sweep-beam-wired 3, teeth-wired 1, tick-cover 1. The same counts as the scene builder's.
+
+THE CURE, MY PICK of his two: the filter `it.edges !== true` where the rows are counted, not
+`model.markEdges = false`. Why: the five then read the game's own listing with the switch ON, as the player
+gets it, and say by name what they leave out; a model switched off would test a listing the game no longer
+makes. What the edges themselves paint is held by tests/world/marks/edges.test.ts (MARKS 100) and by the
+scene's tests/scenes/level/mark-edges-painted.test.ts.
+ - tests/world/marks/box-row.test.ts: the filter of `rows` (one row of a hazard on the ground).
+ - tests/world/marks/cross-swoop.test.ts: the filter in `lanes()`.
+ - tests/world/marks/teeth-wired.test.ts: the filter of `items`.
+ - tests/world/marks/sweep-beam-wired.test.ts: the filter of `items` (the ground's one row at each alpha).
+ - tests/world/marks/tick-cover.test.ts: the helper `twice` took the edges' listing for the pale line above
+   the bodies, since that row says `line` too: it now asks `line === true && edges !== true`; the RED
+   CONTROL filters the edges out and stands on the mark and its pale line, `[false, true]`, as before.
+No file of src/ is touched: `src/world/marks/dev/tick-cover.ts` counts `item.line !== true`, and an edges
+row says `line`, so the dev measure already left it out (read, not changed).
+
+MEASURED on the cured tree, each alone and niced, nothing beside it:
+ - the five files: 5 passed; 64 passed, 0 failed, 0 skipped (1:10 AM MT; cure-green.log).
+ - the quick list (tests/world/marks and the others of my list, with tests/no-clock.test.ts and
+   tests/engine-math.test.ts): 179 files passed; 3,186 passed, 0 failed, 0 skipped; 167.15 s (1:10 to
+   1:13 AM MT; cure-list.log).
+ - tsc --noEmit: clean (1:13 AM MT). npm run build: built (1:14 AM MT).
+NOT RUN: the whole npm test (the lead's order of Dec 6, 3:36 AM MT); the scene builder's quick list of 508
+files (his); no browser, no film, no still. Stored rides: NOT PLAYED. Takes: 0 made, 0 kept. Free: 14 GB.
+
+THE LEAD'S ASK of 1:13 AM MT (the edge and the line over the LOOKS of the listed weapons, the fill under;
+row O1895): nothing of MARKS 101 stands against it. The painter lays an item that says `edges` as the dark
+outer and the pale inner line alone, no fill and no front, wherever the scene lists it: the order is the
+list's. Two things it does that the scene builder must know when he asks me for the edge and the line there:
+the lines are left out inside the maker's box and the knight's box (the order of Dec 6, 10:03 PM MT), so a
+weapon's look that stands inside the knight's box gets no line over it; and where the sink has no riderBox,
+nothing of an edges item is laid (the contract builder's word of Dec 6, 11:13 PM MT).
+
+NOT DONE (carried): `--expect none` of edges-game-sheet.py on the flip, the acceptance strip (a Greatsword
+cut over V1's fan, the lines equal with and without the weapon) and the lead's sheet (a boss's mark and a
+lord's mark after the hit, computer and upright phone, the game itself): they wait until the lead has the
+joined sha (the scene builder: "Film only when the lead has the sha"). The boxes of the drawn picture: the
+view's doors LevelView.riderBox(), laidBox(id), shake() stand; window.game is the app's, so where my probe
+cannot hold the view the boxes are laid by hand and the sheet says HELD-BY-HAND. The rest of the list as in
+MARKS 101 and MARKS 102.
+
+Start 2:32 AM MT Dec 3. Working minutes: 5,504 at 1:14 AM MT Dec 7.
+
+
 ## MARKS 101: THE SECOND T55 HEAD UNDER MARKS 95 AND UNDER THE MARKS' EDGES: TWO MERGES THAT CLOSED BY THEMSELVES, EACH MEASURED ON ITS OWN TREE, ALL GREEN (Dec 6, 2026; written 11:40 PM MT, clock read)
 
 The lead's order of 11:33 PM MT: "where your sha holds 9909ab68 merged under, merge the second head under
