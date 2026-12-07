@@ -4,6 +4,126 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 107: THE FADE AT A CUT END OF A MARK'S EDGE LINES, AND THE LIST OF BOXES (EVERY BODY, EVERY HEALTH MARK), ONE SHA OVER THE SCENE'S 2fce0e33 (Dec 7, 2026; written 4:04 AM MT, clock read)
+
+The lead's order of 3:12 AM MT, two rows for the round after: "(1) THE FADE: where a line of a mark is cut at a
+box (the knight, the maker) it ends square today, a stump. The cut ends in a fade over a short length, the length
+named where your other lengths are named ... red first, with one sheet ... (2) THE LIST OF BOXES: both lines are
+to be left out of the box of EVERY body laid in the picture and of every health mark ... your cut then reads a
+list of boxes where it reads two today, each end with the fade of (1). ... Say the cost in parts at each cut and
+in a crowd. ONE sha at the end, over the main that lands."
+
+Branch `agent/world-marks-edge-fade`, begun over MARKS 106 bf0bb8a8, then over the scene builder's
+2fce0e337c5d42e6568a8b815d0a05f39b7b1a8c (fetched by its full sha with 9.6 GB free; merged with no conflict; no
+file of the marks was in the merge). Origin main stood at 82bb6099 (T55) when this was written: T56 had not
+landed, so this sha is NOT over the main that lands; a merge of that main is a new sha, made on the lead's word.
+
+WHAT IT HOLDS, a rev a thing.
+- d9d3246e8 RED of row (1): `tests/world/marks/edge-fade.test.ts`, MEASURED 21 failed / 2 passed; numbers.ts,
+  the PICK `EDGE_FADE`.
+- fc2ae9bf2 CURE of row (1): `src/world/marks/box-fade.ts` (the layings of a line near a list of boxes: the whole
+  line beyond the fade's length, then one laying a step at that step's strength, nothing in a box); paint.ts,
+  edgesOf lays by it. One clause of edges.test.ts changed and said in the commit (cut pieces at the whole
+  strength OR a step's).
+- feb1d4b87 the cost in parts held by a test (`tests/world/marks/edge-fade-cost.test.ts`, 14 clauses); paint.ts,
+  `edgesLess(it, sink, boxes, steps)`, the lines less a list of any length.
+- 8b0846212 the dev lay `edge`, its stills and its sheet (HAND-SET, HELD).
+- cea4a513f the merge of the scene's 2fce0e33 (the view answers `coverBox`).
+- 0d4d29bb7 and 18ffe9076 RED of row (2): eleven clauses more in edge-fade.test.ts, MEASURED 10 failed / 23
+  passed, and the eleventh alone 1 failed.
+- e052a7db9 CURE of row (2): edgesOf walks `sink.coverBox` from 0 to the first null, each answer read at once,
+  and lays less every box; a sink with no coverBox lays NOTHING of an item with edges (the contract's sentence).
+- e14125b9f one line of the scene builder's test, LENT by him by name (3:49 AM MT): the sink of
+  tests/scenes/level/mark-edges-painted.test.ts says coverBox.
+- fd6e20a16 the dev lay's crowd, the sheet script's crowd way, and the two sheets under assets-src/marks/proof/.
+- d67092e4c one row of tests/sim/cards/outside-rides.list.ts, LENT by the cards' and chests' builder by name
+  (3:58 AM MT): the dev lay places the rider by hand.
+- this rev: this section.
+
+PICKS (each at its place in the code with its way back; no line of the plan names a fade of a mark's line).
+1. `EDGE_FADE.inLines` 3: the fade's length is three breadths of the two lines together (0.27 L at the plain
+   widths; it grows with the highlighted attacks and with a window that widens the lines). numbers.ts.
+2. `EDGE_FADE.steps` 3, the strengths 3/4, 2/4, 1/4 toward the box: a seam's shape is flat (WorldSink.add: one
+   colour, one strength), so a fade is steps.
+3. WHERE: outside the box alone, measured straight out from the box's sides (its corners stay square).
+4. Within a step the dark edge still reaches under the pale one (darkWide), as in the whole line.
+5. The pale line above the bodies (lineOf, addendum 029) is NOT faded: it ends square at the maker's box as ruled
+   (QUESTION (a) of the mail).
+6. A box of the door whose numbers are no numbers: NOTHING of the item, as either other box.
+7. `EDGE_FADE.mostBoxes` 4096: a door that never says null ends the walk there and NOTHING is laid; a guard, no
+   number of the game.
+8. A box that reaches no line of the mark, grown by the fade's length, is dropped before the cut.
+
+MEASURED (each alone on this machine, niced; nothing beside it).
+- 4:03 AM MT, on the tree of d67092e4c: the marks' list with tests/scenes/level/mark-edges-painted,
+  mark-edges-view and cover-box beside it: 188 files; 3286 passed / 0 failed / 0 skipped; 224.86 s
+  (out/work/marks/run/list-107b.log). tsc 0.
+- 3:58 AM MT, on the tree of fd6e20a16 (no file of src/ moved after it): the build, exit 0.
+- The same list at 3:57 AM MT on fd6e20a16: 3284 passed / 1 failed (outside-rides.test.ts l.155, the dev lay
+  with no row), cured by the lent row.
+- NOT RUN: the whole npm test (the lead's ruling of Dec 6, 3:36 AM MT); the scene's quick list at both views; a
+  ride of the game; a film. Stored rides: NOT PLAYED. Free space 9.2 GB.
+
+THE COST.
+In parts (a part is one shape handed to the sink; a cut piece of a line becomes about eight). The ceilings are
+MEASURED, held by edge-fade-cost.test.ts on six shapes; the ranges are a probe's and STATED
+(out/work/marks/run/edge-fade-cost-probe-kept.txt).
+
+| a mark's two lines | square cut (before), parts | with the fade, parts | ceiling the test holds (square / faded) |
+| --- | --- | --- | --- |
+| no box, or boxes far from every line | 2 to 16 | the same, part for part | equal |
+| one body across the outline | 27 to 52 | 130 to 282 | 80 / 320 |
+| six bodies across it | 82 to 270 | 366 to 1226 | 300 / 1400 |
+| six bodies and their six health marks | 144 to 386 | 406 to 1476 | 430 / 1700 |
+| twelve bodies | 66 to 490 | 210 to 2024 | 560 / 2300 |
+
+So a cut costs about 100 to 230 parts more with the fade than square (about ten parts a line a step a
+crossing), and a crowd of twelve on one mark's rim about 2000 parts, STATED 0.9 to 2.5 ms a mark in node on this
+machine. A box that reaches no line costs four compares and no part.
+On the card, MEASURED by the stills' script (software drawing, the GPU UNKNOWN): 12 draws before and after in
+every still. The fade at the knight's and the maker's box: about 600 indices more (the computer, dark floor:
+9855 to 10461). The list of boxes with six elite hounds and their health marks on the rim (14 boxes in the
+view's list): 177 to 225 indices more than the two boxes with the fade (the computer, dark floor: 12405 to
+12582; the upright phone: 12300 to 12525).
+
+THE TWO SHEETS (both HELD, both HAND-SET by dev/edge-lay.ts, both proved by the script before it wrote: a pair
+with no pixel changed stops it).
+- "Dusk Knight - edge lines at the knights and the makers box before and after the fade HELD - 2676x2256.png":
+  BEFORE paint.ts of bf0bb8a8, AFTER the tree of 8b084621 (the fade; before the list). MEASURED: the computer,
+  pale and dark alike, 467 px changed in the knight's cell, 485 in the maker's, 698 in the whole still, the
+  farthest 43.0 px (0.403 L) from the nearer box; the upright phone 667 / 693 / 1014, the farthest 52.3 px
+  (0.407 L). The farthest lies beyond the fade's 0.27 L because the slices of a line the cut meets beyond it
+  are laid again as straight pieces (STATED).
+- "Dusk Knight - edge lines over a crowd and its health marks before and after the list of boxes HELD -
+  3412x2786.png": BEFORE paint.ts of 8b084621 on the last tree, AFTER the last tree. MEASURED: the computer 804
+  and 777 px changed in the two cells, 4098 in the whole still, the farthest 30.2 px (0.284 L) from the nearest
+  box; the upright phone 1183 / 1144 / 5929, the farthest 39.8 px (0.310 L).
+I looked at both at 100 percent of the sheet (its cells at 300 percent and at true size).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md).
+- Visible seam or edge: at 300 percent the three steps of the fade read as three blocks, not as one soft end;
+  at true size they read as a short soft end.
+- One thing reads as another: where foes stand shoulder to shoulder on a rim, the rim over them is the pale line
+  alone (the other listing's, addendum 029) and the dark edge shows only on the floor between them, so the rim
+  reads thinner along a crowd than beside it.
+- Visible seam or edge: a box is a rectangle about a picture, wider than the body in it, so the dark edge ends
+  in the open beside a body and not at its outline.
+- Does not match the approved picture: no approved picture shows a fade of a mark's line.
+- The weapon's look in both sheets is one cut of the Greatsword laid by hand; no other weapon was looked at.
+
+NOT DONE.
+- The fade and the list in the game itself: a still or a film of a ride (the sheets are a dev lay's).
+- The fade on a lane, a cone, a ring and a holed mark looked at on a sheet (the tests hold them; no eye did).
+- The fade of the pale line above the bodies (lineOf).
+- The cheaper build of the fade (a step laid as whole shapes along the line, one part a step, its ends square
+  to the line and not to the box).
+- A crowd denser than six on one rim on the card, and the cost in a real GPU.
+- This sha over the main that lands (T56 had not landed).
+- All rows of MARKS 106's list stand.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026; 5,674 working minutes at 4:04 AM MT, Dec 7.
+
+
 ## MARKS 106: THE BRIAR SNAG'S FADE CURED TWICE AND WIRED, ONE SHA OVER THE SCENE'S c97c7aa1; BEFORE AND AFTER ON ONE SHEET (Dec 7, 2026; written 2:55 AM MT, clock read)
 
 The lead's ruling of 2:33 AM MT on MARKS 105: the three keys read as a fade and the plan line is held; "YOUR TWO
