@@ -209,24 +209,32 @@ function stack(groups: LayoutElement[][], wide: number, pad: number, file: BindC
   return { height: y + pad, over };
 }
 
-/** The sheet over a card: everything the card says, set as the card sets it. */
-function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, told: CardTold, land: number, file: BindContext['file']): LayoutElement | null {
-  if (card.box === undefined) return null;
-  const p = patternsOf(card);
-  const text = p.stat ?? p.rank ?? p.name;
-  if (text === undefined) return null;
+/** The pieces of a bound card a detail's lines are set by. */
+type Patterns = ReturnType<typeof patternsOf>;
+
+/**
+ * What a card says on demand, in groups, each line a copy of `text` or of the card's own piece of that kind:
+ * what it is; every stat line; the stage card; the evolve line. `name` begins every line's name.
+ * `whole` (the sheet, which hides its card): the card's name stands first, the stage card under a rule of the
+ * card's own, and a line whose kind the card lays no piece for is not said (as the sheet stood before the strip).
+ * Not `whole` (the strip, beside its card): the card's name is not said again, no rule is laid, and `New` or
+ * the rank and the element are set as `text` where the card lays no piece of theirs (rule 4 of 037 has them on
+ * demand, and the card's face of 037 holds neither).
+ */
+function saysOf(p: Patterns, text: LayoutElement, name: string, c: HandCard, told: CardTold, land: number, whole: boolean): LayoutElement[][] {
   const fallback = c.kind === 'heal' || c.kind === 'gold';
-  const name = `detail ${card.name}`;
   const element = c.kind === 'weapon' && c.item !== null ? factsOf(c.item)?.element : undefined;
   // The stage's id is the door's to tell (`MountTold.id`, "the id its card's text keys hold"): none is worked out here.
   const stage = told.mount === null || !hasWords(stageName(told.mount.id)) ? undefined : told.mount.id;
   const partner = partnerLine(c.kind, c.item);
-  const groups = (): LayoutElement[][] => [
+  const rank = p.rank ?? (whole ? undefined : text);
+  const kind = p.kind ?? (whole ? undefined : text);
+  return [
     // What it is: its name as the card shows it, `New` or its rank, its element.
     [
-      ...(p.name === undefined ? [] : [lineOf(p.name, `${name} name`, null)]),
-      ...(p.rank === undefined || fallback ? [] : [lineOf(p.rank, `${name} rank`, c.isNew ? { key: RANK_NEW, vars: {} } : { key: RANK_CHANGE, vars: { from: c.rank - 1, to: c.rank } })]),
-      ...(p.kind === undefined || element === undefined ? [] : [lineOf(p.kind, `${name} element`, { key: `${ELEMENT_KEY}${element.toLowerCase()}`, vars: {} })]),
+      ...(p.name === undefined || !whole ? [] : [lineOf(p.name, `${name} name`, null)]),
+      ...(rank === undefined || fallback ? [] : [lineOf(rank, `${name} rank`, c.isNew ? { key: RANK_NEW, vars: {} } : { key: RANK_CHANGE, vars: { from: c.rank - 1, to: c.rank } })]),
+      ...(kind === undefined || element === undefined ? [] : [lineOf(kind, `${name} element`, { key: `${ELEMENT_KEY}${element.toLowerCase()}`, vars: {} })]),
     ],
     // Every stat line of the pick (src/ui/card-lines.ts: the plan's own lines of this rank).
     bodyLines(c.kind, c.item, c.rank, land).map((line, i) => lineOf(text, `${name} line ${i + 1}`, line)),
@@ -234,9 +242,9 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
     // "the stage name and one line [...], never a health number (LR56). The stage word sits above the name"):
     // under a rule of the card's own, the stage word, the stage's name, its one line.
     // PICK D3 (the same ruling: "on the face of the card the gold band of the mount keeps run.card.mutation_line"):
-    // the sheet does not say `Your mount gains {stage}.` again: the stage card names the stage.
+    // the detail does not say `Your mount gains {stage}.` again: the stage card names the stage.
     stage === undefined || told.mount === null ? [] : [
-      ...(p.rule === undefined ? [] : [lineOf(p.rule, `${name} stage rule`, null)]),
+      ...(p.rule === undefined || !whole ? [] : [lineOf(p.rule, `${name} stage rule`, null)]),
       lineOf(text, `${name} stage word`, { key: STAGE_WORD, vars: { n: told.mount.stage } }),
       lineOf(p.name === undefined ? text : { ...text, style: p.name.style }, `${name} stage name`, { key: stageName(stage), vars: {} }),
       lineOf(text, `${name} stage line`, { key: stageLine(stage), vars: {} }),
@@ -244,6 +252,16 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
     // The evolve line, where the plan gives the item one.
     partner === null ? [] : [lineOf(text, `${name} evolve line`, partner)],
   ];
+}
+
+/** The sheet over a card: everything the card says, set as the card sets it. */
+function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, told: CardTold, land: number, file: BindContext['file']): LayoutElement | null {
+  if (card.box === undefined) return null;
+  const p = patternsOf(card);
+  const text = p.stat ?? p.rank ?? p.name;
+  if (text === undefined) return null;
+  const name = `detail ${card.name}`;
+  const groups = (): LayoutElement[][] => saysOf(p, text, name, c, told, land, true);
   // PICK D2 (rule 4, "the sheet over the card"; point 17 of the planning's mail, "the full text opens over it"):
   // the sheet is as wide as its card and each line takes the lines its words need in it; it begins where the
   // card does with its tags (so no half of a tag shows over it) and is as tall as its lines, never shorter than
@@ -323,6 +341,70 @@ export function handDetail(elements: LayoutElement[], ctx: Pick<BindContext, 'st
   }
   if (made !== null) elements.push(made);
   return made;
+}
+
+/** The name a hand's file gives the room of the detail strip, as it names its `build strip` (the apps builder's word of Dec 6, 2026, 6:40 PM MT: "build on `detail strip`"). */
+const STRIP = 'detail strip';
+
+/**
+ * The strip of a card: what the card says on demand (`saysOf`), in the file's room.
+ * PICK D27 (rule 4 names what stands on demand and not how the strip lays it; addendum 038 l.35 gives the room,
+ * "detail strip 640 by 42", wide and low): the groups stand side by side as columns of one width, the card's
+ * own air about each: what it is; every stat line; the stage card and the evolve line. The name is not said
+ * again: the card stands beside its strip.
+ * PICK D28 (no line says what a strip does whose lines ask more than its room): it keeps the room's top, its
+ * left and its width, and is as high as its tallest column asks, never lower than the room.
+ * A line is set as the file sets a line of the strip where its room holds one, else as the card sets its own.
+ */
+function cardStrip(room: LayoutElement, card: LayoutElement, c: HandCard, told: CardTold, land: number, file: BindContext['file']): boolean {
+  if (room.box === undefined) return false;
+  const p = patternsOf(card);
+  const text = kids(room).find((el) => says(el) && el.box !== undefined) ?? p.stat ?? p.rank ?? p.name;
+  if (text?.box === undefined) return false;
+  const columns = ((groups: LayoutElement[][]): LayoutElement[][] => [groups[0]!, groups[1]!, [...groups[2]!, ...groups[3]!]])(saysOf(p, text, STRIP, c, told, land, false)).filter((column) => column.length > 0);
+  if (columns.length === 0) return false;
+  const wide = (room.box[W]! - p.pad * (columns.length + 1)) / columns.length;
+  let tall = room.box[H]!;
+  columns.forEach((column, n) => {
+    tall = Math.max(tall, stack([column], wide + p.pad * HALVES, p.pad, file).height);
+    for (const el of column) el.box![X]! += n * (wide + p.pad);
+  });
+  room.box = [room.box[X]!, room.box[Y]!, room.box[W]!, tall];
+  room.children = columns.flat();
+  return true;
+}
+
+/**
+ * Draw the detail strip on a bound hand, from the fact of what has the focus of a mouse, keys or a controller
+ * (rule 4 of 037: "the detail strip, wherever a card or a tool has the focus"; the app's fact `ui.handFocus`,
+ * in the kinds of `handDetail`). The lead's ruling of Dec 6, 2026, 6:38 PM MT: "the place of the strip is read
+ * from an element the file names for it; where a file names none, no strip is drawn; for a tool the focus
+ * draws the plate over the top edge of the tool."
+ * - A file that names no room (`detail strip`, at its top): nothing is drawn and nothing changed; null.
+ * - A card in focus: the room is drawn with the card's lines (`cardStrip`) and returned.
+ *   PICK D29 (rule 8 of 037: "With keys or a controller on a phone, the detail strip stands where the hint line
+ *   stands"; addendum 038, rule 7, the same of the iPad): where the strip is drawn, a bare line of words the
+ *   file lays inside its room is hidden; with no focus that line stays and the room is not drawn.
+ * - A tool in focus: the room is not drawn; the plate over the tool is laid last, as a finger at rest lays it
+ *   (`handDetail`), and returned.
+ * - No focus, no hand open, a card or a tool the file does not lay: the room is not drawn; null.
+ * One line calls it from the hand's binder, after the hand is bound: `handStrip(elements, ctx, ui.handFocus)`.
+ */
+export function handStrip(elements: LayoutElement[], ctx: Pick<BindContext, 'state' | 'file'>, focus: HandDetail | undefined, tell: (state: State, card: HandCard) => CardTold = cardTold, tools: (state: State, hand: HandOverlay) => ToolTold = toolTold): LayoutElement | null {
+  const room = elements.find((el) => el.name === STRIP);
+  if (room === undefined) return null;
+  room.hidden = true;
+  const { state, file } = ctx;
+  const overlay = state?.run.overlay ?? null;
+  if (focus === null || focus === undefined || state === null || overlay === null || overlay.kind !== 'hand') return null;
+  if (!('card' in focus)) return handDetail(elements, ctx, focus, tell, tools);
+  const card = elements.filter(isCard)[focus.card];
+  const c = overlay.cards[focus.card];
+  const laid = room.box === undefined ? undefined : [...room.box] as Box;
+  if (card === undefined || c === undefined || laid === undefined || !cardStrip(room, card, c, tell(state, c), state.meta.level.land, file)) return null;
+  delete room.hidden;
+  for (const el of elements) if (el !== room && shown(el) && says(el) && el.part === undefined && el.control === undefined && holds(laid, el.box as Box)) el.hidden = true;
+  return room;
 }
 
 /**

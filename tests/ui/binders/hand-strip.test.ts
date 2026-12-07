@@ -149,12 +149,19 @@ describe('the detail strip of the hand: what a card says on demand, in the room 
   }, G2_READS_FILES_MS);
 
   it('THE STRIP\'S LINES stand in columns, each whole inside the strip, none over another, each in the lines its words ask in its width', () => {
+    let strips = 0;
+    let grew = 0;
+    const across = new Set<number>();
     for (const h of hands) {
       hand.forEach((_, i) => {
         const { all, room } = roomed(h);
+        const laid = room.box![H]!;
         handStrip(all, ctxOf(h), { card: i }, plain);
         const at = `${h.at} card ${i}`;
         const lines = linesIn(room);
+        strips += ONE;
+        if (room.box![H]! > laid + DUST) grew += ONE;
+        across.add(new Set(lines.map((el) => el.box![X]!)).size);
         const inner = [NONE, NONE, room.box![W]!, room.box![H]!];
         expect([at, lines.filter((el) => !within(el, inner)).map((el) => el.name)]).toEqual([at, []]);
         expect([at, lines.filter((a, n) => lines.some((b, m) => m > n && laps(rect(a), rect(b)))).map((el) => el.name)]).toEqual([at, []]);
@@ -167,6 +174,7 @@ describe('the detail strip of the hand: what a card says on demand, in the room 
         }
       });
     }
+    console.info(`[hand-strip] ${strips} strips on ${hands.length} files; columns ${sorted([...across].map(String)).join(', ')}; ${grew} higher than the room this test lays`);
   }, G2_READS_FILES_MS);
 
   it('THE STAGE CARD, WHOLE, in the strip of a card whose pick would bring a new stage of the mount: the stage word above the name, the name above the one line of that stage, in one column', () => {
