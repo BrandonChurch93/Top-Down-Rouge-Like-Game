@@ -45,6 +45,7 @@ import { shotPainter } from './shots';
 import { pyreRing } from './pyre';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
+import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
 import { unbrokenWave } from './unbroken';
@@ -560,6 +561,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and lays nothing, and the rules' own ring and lane stand as the scene draws them. The blast alone reads the
   // player's Effect brightness (kegs.ts, PICK K10); every keg reads the word of `flashing` off the sink itself.
   for (const look of KEG_LOOKS) paint(PACK, KEG_KIND, look, any, kegPainter(look, frameInfo, kegFacts, false, effects) as WorldPainter);
+  // The Badger's hoof-dust, the kick of one stride (hoof.ts; the lead's rulings of Dec 7, 2026, 10:43 and 11:53 AM MT: the kick H, built). The
+  // ring's look is a word PROPOSED to the scene (kit/REQUESTS.md): on a tree before it no item carries the look and the line answers nothing.
+  // Named for the pack every land shares, as the kegs' lines are and for the same reason, although the frames lie in land 1's
+  // (assets-src/fx-hoof/part.json): where a pack holds no frame of it the painter lays nothing.
+  paint(PACK, 'ring', HOOF_DUST_LOOK, any, hoofDust(frameInfo));
   // The Dead Fuse's pop (deadfuse.ts; the lead's ruling of Dec 6, 2026, 5:39 AM MT: the flash and the grit under the
   // bodies' feet, the puffs over the bodies). The two looks are the scene's when it lists them (kit/REQUESTS.md): on a
   // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares, as the
@@ -600,7 +606,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
 }
 
 export { PART };

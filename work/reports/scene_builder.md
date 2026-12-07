@@ -3,6 +3,80 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+
+## THE BADGER'S HOOF DUST, the scene's row (the lead's row of Dec 7, 12:39 PM MT; written Dec 7, 2:14 PM MT by my clock)
+
+BRANCH scene-hoof (origin: agent/scene-hoof) over 350c7457, with the effects' painter's a6f2edbf merged under it
+(e2713c0a).
+
+THE HAND-IN: bc2d23c719a57caa657e42c37589134c5622e188, the landed main of round T57
+(d84a114ef638213131950148c2f37b699f84ab89, tree 2e0fbcbe as the lead named it, fetched by its full sha) merged
+under the line. The commit over it holds this file alone.
+- FOUR FILES OF THE EFFECTS' PAINTER MET in the merge (his hoof dust of a6f2edbf, not on main, against his Ogre's
+  shuffle dust on main) and are JOINED BY ME, both sides kept; they are his to read: src/world/effects/index.ts
+  (both imports; the count of the lines one more for each), tests/world/effects/rings.test.ts (the list: the
+  bounce, the shuffle dust, the hoof dust), src/world/effects/dev/dev.ts (withHoofDust over withShuffleStand),
+  work/reports/effects_painter.md (the entries of both, newest on top).
+- MEASURED ON bc2d23c7 (my clone, Dec 7, 2:16 to 2:35 PM MT): `npx tsc --noEmit` exit 0; `npx vitest run
+  tests/scenes/level tests/world/effects tests/no-clock.test.ts` exit 0: 246 files of 246; 1,786 passed, 0 failed,
+  6 expected fail, 3 skipped (1,795); 1,109.82 s (the machine was loaded); the four files of the row are in it
+  (hoof-dust of the scene, seam, hoof-dust and hoof-order of the effects). `npm run build` exit 0: dist/ 996
+  files, 158,167,767 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- MANIFEST: src/data/MANIFEST.json NOT moved (`git diff d84a114e bc2d23c7 -- src/data/MANIFEST.json replays
+  public`: nothing). No stored ride moved, none stored by me. public/assets/ not written.
+- NOT MEASURED on bc2d23c7: a whole `npm test`; the bots; hoof-step.mjs run anew (its stills are of 4dec5d74,
+  before the merge); `node tools/picks.mjs`.
+
+WHAT IT HOLDS:
+- kinds.ts: `RING_HOOF_DUST = 'hoofDust'`, the item said whole there.
+- hoof-dust.ts: `hoofDustBorn(state)`: a stride falls on this tick (the painter's `strideFallsOn(tick)`, no formula
+  copied), the knight rides, a ring of the Keg Lob stands in its tell, and `holdStillOwn(fight).still === 0` (the
+  boss builder's reader, never the bag by its key).
+- model.ts: on such a tick one ring: x, y his ground place of that tick and never moved; size his radius; facing
+  that of his item; stateSince the stride's tick; t the share gone of one stride (`strideTicks()`); flags 0, under
+  Reduce motion too. Listed with the Ogre's shuffle dust: over the floor, under every danger mark, body and the
+  knight. Asked once of a tick of the rules (a tick told twice while the world stands kicks nothing more).
+- table.ts: the stand-in (the dashes of the stone's bounce) and the case of the look.
+- dev/dev.ts, dev/hoof-step.mjs: the single step of the dust's ride on my dev page (hoofRide, hoofStep, hoofProof).
+
+PICKS, each with its undo at its line:
+1. HE RIDES where his own item would say a speed over none and he is not down (hoof-dust.ts, `rides`).
+2. THE TELL is a ring of the Keg Lob in its phase `tell`; the wind-up before the keg leaves the hand is not taken
+   (the scene is handed no word for which attack a wind-up is of) (`lobTold`).
+3. A FIGHT WHOSE READER THROWS keeps no Hold Still and kicks no dust (`stoodTicks`).
+4. BETWEEN THE TWO DUSTS: the hoof dust after the Ogre's (no fight of the plan holds both).
+5. THE STAND-IN: the same as the shuffle dust's, no new colour.
+ONE NEED: a reader of the boss builder that answers null where a fight keeps no Hold Still (today it throws and
+the scene catches it).
+
+MEASURED (my clone, head 6b926611, Dec 7, 1:47 to 1:58 PM MT):
+- `npx tsc --noEmit`: exit 0 (again on 4dec5d74: exit 0).
+- `npx vitest run tests/scenes/level tests/world/effects tests/no-clock.test.ts`: 245 files of 245; 1,772 passed,
+  0 failed, 6 expected fail, 3 skipped (1,781); 629.77 s. In it tests/scenes/level/hoof-dust.test.ts, 9 tests
+  (red first: 27b0dc3a): one item a stride in a throw's tell and for no other tick; stays where the stride fell;
+  listed one stride; THE STILL KNIGHT: none born from the step he stands; none at no speed and none at no health;
+  none in a fight that keeps no Hold Still; under the marks and the bodies, over the floor; the same under Reduce
+  motion; one alone where a tick is told twice.
+NOT MEASURED: no whole `npm test`, no `npm run build`, no bots, on this branch.
+
+THE STEP ON THE DEV PAGE (HAND-SET stills: the fights before the Badger marked done, the clock a tick before his,
+the knight kept alive; LA1.3, seed 1, the wide window, 30 steps ridden then 30 stood, a cut every 4):
+- FOUND, MEASURED on 6b926611 WITH THE GAME'S COMMITTED PACK: the kick is listed and THE PAINTER LAYS NOTHING (0
+  pixels differ on every kept step). The cause: `node pipeline/art/pack.mjs --check` names the six frames of
+  fx-hoof as named by the manifest and not in public/assets/la1. The part stands in assets-src/ alone; the pack is
+  the sheets builder's to make. UNTIL IT IS PACKED THE GAME SHOWS NO HOOF DUST, though the scene lists it.
+- So `hoof-step.mjs --scratch` (4dec5d74): this tree's parts packed anew by the packer's own script into
+  out/work/scene/hoof-pack/ (nothing of public/assets/ written), as the effects' still.mjs does; a still's name
+  says SCRATCH PACK. MEASURED on 4dec5d74, exit 0: kicks born on ticks 288 and 313, both ridden, 0 on a tick he
+  stood; the painter laid the kick on every kept step inside his share of the stride (0.52): 375, 509, 596 pixels
+  at steps 0, 4, 8; 602, 232, 230 at steps 28, 32, 36; none from the step he stands on (the standing count runs
+  from 1 at step 34 to 27 at step 60, strides of the gallop's count fall at ticks 339 and after, nothing is born).
+- LOOKED AT (eight of the 16 cuts side by side): a small pale kick at the hind hooves where the stride fell; it
+  stays on the ground as he rides on; gone by half the stride; the marks' lines and the knight lie over it; after
+  he stops the last kick goes out and no other comes. Inside a deep red fill it is faint (the lead's ruling of
+  10:43 AM MT: "firm on bare earth and faint in a deep fill"). NOT LOOKED AT: the phone's windows; a knight
+  looking left; a second seed.
+
 ## SCENE 39 (R85), SCENE 40 (R87) and their whole run (written Dec 4, 5:17 AM MT by my clock)
 
 THE TWO REVS, each over the t39 candidate 59d588e7f7697ee6839e883f8090eee17d34c042 (so each sha carries SCENE 33
