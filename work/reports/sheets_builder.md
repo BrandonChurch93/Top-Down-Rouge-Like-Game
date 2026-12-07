@@ -12,6 +12,52 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE BOOT LIST UNDER A BUILD OF TWO ENTRIES (Dec 7, 2026, 5:06 AM MT; sha 2c3ef03d)
+
+The lead's order of 4:56 AM MT: `npm run packs` exit code 1, 0 green of 28, the plugin's words "boot-list: the
+build has 2 entries; the list is made for one page". The proof build (src/packs/build/build.mjs l.90) has two
+inputs, index.html and src/packs/proof/packs.html; vite.config.ts lays `bootList()` on every build.
+
+ONE commit, 2c3ef03d8d8e0c618599ef5050d0ef96cb2a3bb6, branch agent/world-sheets-boot-two, parent
+86ef8dcadbe95dd3b3af5cf2ae5905d693b57d3d. Two files: pipeline/art/boot-list.mjs, tests/page/boot-mark.test.ts.
+
+- THE CURE: `entryOf(html, entries)` in pipeline/art/boot-list.mjs. A build of one entry takes that one, as
+  before, and the page is not asked. A build of more takes the entry whose file a script of the built
+  index.html names. Where the page names none or more than one of them the build stops, so a list is never
+  made for the wrong page. A build of no entry or no folder stops as it did.
+- PICK (the lead's YES of 4:59 AM MT): the proof page gets NO list and is not touched. The list is read by the
+  boot mark alone (src/app/boot-mark.ts), which index.html types and the packs page does not.
+- RED FIRST, MEASURED on 86ef8dca with the tests alone (the cure stashed): tests/page/boot-mark.test.ts
+  3 failed, 20 passed, 4 skipped; the 4 are the made page's tests, whose build of two stopped. After the cure
+  27 passed in that file.
+- THE TESTS: the plugin's own step (`writeBundle`) on a made-up bundle of one entry and of two: the page of
+  one entry is the list makers' page byte for byte; the games page of two entries is that same page,
+  whichever entry the bundler names first; the other page lies as the bundler wrote it; the build stops where
+  the entry cannot be told. And the small made page built by vite with a second page beside it: the list
+  holds the games entry and not the second page's entry, nor the file the second page alone loads.
+
+MEASURED on 2c3ef03d's tree:
+
+| What | Result |
+|---|---|
+| Showcase build before the cure and after | index.html sha256 250cdac3ca124d07bee7036fd7342034b8cd4d11e57cc11a88bdda56307bdad2, 18,889 B, both; `diff -rq` of the two whole builds: no line |
+| `npm run packs` whole | exit code 0; "packs: PASS. 56 tests in 9 files: 56 passed, 0 failed, 0 did not run"; proof build 1,384 files, 160,716,782 B |
+| The 28 names of game-plan/PACKS.md, section 12, on the proof build | 28 green of 28, none lacking, read with the gate's `packTests` and `testsNamed` (tools/lib/gate2.mjs) over out/work/packs/packs.json. The gate's own M13 line is STATED: `npm run gate` was not run |
+| `npm run build` | exit code 0 (plan values, tsc, vite); 996 files, 157,867,961 B |
+| hostcheck | PASS, exit code 0, as `npm run hostcheck -- --no-build` on that build. The plain command removes dist and builds on disk; this build lay in /dev/shm |
+| The list of the showcase build | page 18,889 B; 43 files, 8,899,636 B; beyond 1,227,631 B; entry assets/index-CfdDQYJe.js in it; 0 files off their bytes on disk |
+| The list of the proof build's games page | page 19,363 B; 50 files, 8,987,072 B; entry assets/index-Ceha-nVD.js in it; 0 files off their bytes on disk |
+| The proof page | src/packs/proof/packs.html, 2,997 B, no list, no mark; its entry assets/packs-DbFilzZq.js is not in the games list |
+| vitest tests/page tests/packs tests/doorways/rights.test.ts | 13 files, 107 passed, 0 failed, 0 skipped |
+| tsc | 0 |
+| Boot check on the proof build's games page | 58 PASS, exit code 0, Chromium 156.0.8078.48 |
+
+NOT RUN: npm test whole, `npm run gate`, the boot check on the showcase build (its files are byte for byte the
+build before the cure), the played check, the picture memory (public/assets is not touched).
+
+On this machine only, not committed: out/work/packs is a link to /dev/shm/packs-work, so the proof build lay
+off the disk. Free disk at the hand-in 11,069 MB. Start 12:53 AM Dec 3, 6013 working minutes at the mail.
+
 ## THE KNIGHT'S WING IN THE COMMON PACK, DRY (local, never pushed), AND THE LEAD'S QUESTION OF THE TIGHTER LAY (mailed 3:48 and 4:51 AM MT Dec 7, clock read; 5998 working minutes; disk free 11,093 MB)
 
 - THE SOURCE: the lead's order of 1:41 AM named 5f26f224; the knight painter mailed f633fb0d at 3:42 AM (the wing laid back; the lead's YES of 3:53 AM) and agent/knight-wing-tips 7edbdf48 at 4:49 AM (4 commits over f633fb0d by GitHub's compare, 61 files of assets-src/mount-destrier/wing/). My pick, mailed 4:51 AM: the real pack over 7edbdf48, ONE sha over the landed sha of the movers round when the lead mails it. At 4:51 AM origin main read 82bb6099 still.
