@@ -2,6 +2,24 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 8:15 AM MT: two asks more on rides already ridden: the experience curve and the safety after a hit (code 4085f388, over the report-only dabd57c0; no ride added, no data moved)
+
+**WHY:** the lead took cee67c2a at 8:09 AM and said YES to my next; no ride may be added to tests/data without his word, so these two ask more of rides the files already make. No file of the game is touched. src/data is untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7). No stored ride is moved or stored.
+
+**1. The experience curve, in play** (`tests/data/first-level-end-in-play.test.ts`, one test more, 12 in the file). The plan: game-plan/BALANCE.md l.354, "Experience curve (`experience_curve`) | XP for the next level from level n"; the numbers as the plan's model printed them, game-plan/model/balance_model_output.txt l.5, "XP needed for each level-up (level 1 to 30)", read by the test from that file (it stops by name when the file holds no one line that starts so). The ask: he starts at the list's first level holding nothing; after every step of the standing knight's whole first level that tells experience (the event `xpGained`), all the experience told so far is what the levels he has left cost by the list plus what he holds toward the next; he never holds a level's whole cost; each level earned is one more than the one before.
+- MEASURED, seed 1: 10,348.6 experience told in 578 steps (gems 9,812.7, the fights 536.0); he ends at level 31 holding 637.6; 578 of 578 steps asked. Level 31 lies one past the list's end: the sum is still asked there, the "less than the cost" is not.
+- NOT red first (the game charges by the curve already; the owners' tests/sim/cards/xp.test.ts holds `xpNeed` to the same list). SHOWN ABLE TO FAIL on a scratch copy (removed): one cost of the list made one more, and the test fell at tick 3512, level 5 ("expected 99 to be close to 100").
+- NOT asked: the curve by its three settings (`xp_first`, `xp_step`, `xp_curve`) worked by a formula of the test's own: that would type the plan's formula by hand; the model's list is the plan's own print of it. What a gem of each kind gives.
+
+**2. `safety_after_hit_s`, in play** (`tests/data/rider-hit-push-in-play.test.ts`, the two rides it had, one test more, 4 in the file). The plan: game-plan/BALANCE.md l.72, "After any hit the knight cannot be hurt again for this long, from any source". The ask, on each seed: a step tells one landed hit at the most (the event `riderHit`, sent by src/sim/rider/index.ts l.1807 for a hit that landed and no other), and two such steps lie no fewer ticks apart than the setting; over the two seeds together the nearest two lie exactly the setting apart, so a safety made longer is seen as one made shorter is.
+- MEASURED: 0.5 s is 30 ticks; seed 1, 137 hits landed, the nearest two 30 ticks apart; seed 2, 78 hits, the nearest two 30 ticks apart.
+- NOT red first. SHOWN ABLE TO FAIL both ways on a scratch copy (removed): with the setting read as `lord_hit_grace_s` (45 ticks) three tests fall ("expected 30 to be greater than or equal to 45"); read as `overlay_safety_s` (24 ticks) the last test falls ("expected 30 to be 24").
+- NOT asked: a lord's own grace (no lord in the first level); a knight who steers; the hit before the first steer (addendum 042). The last test reads the two rides before it and stops by name when the file is not run whole.
+
+**MEASURED on 4085f388's tree, the own list alone (8:09:42 to 8:14:12 AM MT; no other run beside it; a note was written and one mail sent while it ran):** data:check 0, plan-values 0, tsc 0, build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 107 files, 551 passed, 0 failed, 0 skipped (549 before); the pipeline's own tests 288 of 288. The whole npm test NOT run (the lead's rule).
+
+**ALSO:** the food taken by a whole knight was named once to the mapper as a row (the lead's word of 8:09 AM; no ruling now).
+
 ## Dec 7, 2026, 8:02 AM MT: my three lists read against the mapper's OWED rev 167 (report only, over cee67c2a5; no code, no data)
 
 **WHAT I READ (MEASURED, by a script over the three hand-reading lists and work/OWED.md of the mapper's head 86ca4995, read by gh):** every setting, word and offer that my lists call `unbuilt`, `typed` or `moment` on the landed main c1274b26.
