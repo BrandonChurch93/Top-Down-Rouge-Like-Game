@@ -132,6 +132,11 @@ function orbit(state: State, ctx: Ctx, e: Enemy, host: Host): 'busy' {
 }
 
 export const flier: Hand = {
+  // O297 (Hand.walks): the orbit (l.436) is the body's walk between two dives; its boss's pause and sending
+  // take it, and the body stays aloft (think takes its touch off on every tick it is asked). The drift of the
+  // tell and the descent are the Dive's own travel, and no walk.
+  walks: true,
+
   // No push moves the dive (O347; "Ignore external push during authored strike travel", ENEMIES-behaviours.md
   // l.28). The tell keeps the class's push (the shadow drifts in it, l.441) and so does the Recovery (l.444,
   // "Full push").

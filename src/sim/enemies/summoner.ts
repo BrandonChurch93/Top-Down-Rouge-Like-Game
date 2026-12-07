@@ -4,13 +4,13 @@
 // NOT BUILT: "Walk along the inner screen edge" (l.362: the camera is not the rules'); "Respect ... safe route
 // before starting" (l.399: the way out rule, l.39, is not built); a summon gives "no independent experience
 // or loot" (l.369): the module's kill reads `isSummon` once the hands are wired.
-import { summonerRaiseCount } from '../../data/index';
+import { rosterRaise, summonerRaiseCount } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { bodyDef, bodyId, rosterBody } from './bodies';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, clearAt, dist, enter, faceRider, holdHazard, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
-import { classOf, COUNT_WORDS, NEUTRAL_CLASS, num, tierNum } from './reads';
+import { classOf, NEUTRAL_CLASS, num, tierNum } from './reads';
 
 const ROLE = 'Summoner';
 /** The behaviour of "local Fodder swarm bodies" (l.366). */
@@ -88,15 +88,13 @@ function rosterWords(ctx: Ctx, body: DataId): string {
 
 /**
  * The bodies of one cast (l.366, "up to two ... unless the roster names three"; l.377, l.388, l.399: the
- * count the card names).
- * A stand-in until the data names the count on the body: the roster's line is read for the other count's
- * word before the swarm body's name (ENEMIES-rosters.md: "conjure three Sand Skitterers").
+ * count the card names). For the card Raise the count is the data's view of the caster's roster line
+ * (views.rosterRaises, `rosterRaise` by the body's name as the rosters write it); for a body the view names
+ * no raise for, the plan's own lesser count (l.366, "up to two").
  */
 export function castCount(ctx: Ctx, e: Enemy, heading: string): number {
   if (heading !== RAISE) return num(heading, 'count');
-  const swarm = rosterBody(ctx.data, swarmBody(ctx, e.body)).name;
-  const word = COUNT_WORDS[summonerRaiseCount(true)];
-  return summonerRaiseCount(new RegExp(`\\b${word}\\b[^.;]*${swarm}`).test(rosterWords(ctx, e.body)));
+  return rosterRaise(rosterBody(ctx.data, e.body).name)?.count ?? summonerRaiseCount(false);
 }
 
 /** The most summons a caster owns (l.366, `LiveAdds`; l.377, l.388, l.399: the card's own). */
@@ -206,6 +204,10 @@ function bear(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): vo
 }
 
 export const summoner: Hand = {
+  // O297 (Hand.walks): the retreat and the walk round the band (l.362) are the body's walk between two casts;
+  // its boss's pause and sending take them.
+  walks: true,
+
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (ctx: Ctx, e: Enemy): string => summonerCard(ctx, e),
 

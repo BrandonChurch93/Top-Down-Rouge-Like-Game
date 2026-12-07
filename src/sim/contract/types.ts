@@ -906,6 +906,54 @@ export interface Enemy {
    * ahead, from its own clock; no reader changes.
    */
   passesGates?: true;
+  /**
+   * A helper its boss sends to a place (OWED O297; ASKS N5, the boss roles builder's ask; the lead's order
+   * of Dec 6, 2026, 9:00 PM MT; boss-cards/LA3-blighted-mire.md l.141, "Already risen guards walk to the
+   * indicated bank, harmless while moving"). The place, on the state's ground: the body walks to it at its
+   * own pace and stands there, in place of its chase. Absent = it is sent nowhere: its normal walk.
+   * WRITTEN by its boss alone (the roles of the Warlord, in boss.move), on every tick the sending stands,
+   * and taken off (deleted, never null) on the tick it ends. READ through sentTo(enemy) of sent.ts, the one
+   * reading, by the body's owner in its walk, one tick later (step 6 calls enemies.move before boss.move).
+   * The word moves no body by itself and holds back no attack: that is Enemy.holdAttackUntil, which the
+   * same boss writes beside it. No event and no call go with it. Hashed where given (rule 5 of hash.ts: an
+   * absent key is not hashed, so a ride with no sent body hashes as before the word).
+   * sentStrays(enemies) of sent.ts names what a list breaks of this form; the bed holds it on every ride.
+   * PICK (LA3-blighted-mire.md l.141 names a bank and no point for each guard): one place for a body, a
+   * pair, as its boss names it; where several are sent to the same place they stand about it by their
+   * owner's own keeping apart. To undo: the boss writes a place for each; no reader changes.
+   */
+  goTo?: Vec;
+  /**
+   * A helper whose touch deals nothing for a time (OWED O297; ASKS N5; boss-cards/LA3-blighted-mire.md
+   * l.141, "Already risen guards walk to the indicated bank, harmless while moving"). The tick the time
+   * ends: on every tick before it the body's touch (Enemy.contact) lands no hit on the rider. Absent = no
+   * such time: its touch is its own. WRITTEN by its boss alone, in boss.move, a tick ahead for as long as
+   * the body is to be harmless (it ends by itself if the boss writes no more), and taken off (deleted) or
+   * left to pass. READ through harmlessAt(enemy, tick) of sent.ts, the one reading, where a body's touch is
+   * tested against the rider. Enemy.contact is not written for it: that stays the body's own word.
+   * Hashed where given (rule 5 of hash.ts). sentStrays(enemies) of sent.ts names what a list breaks of this
+   * form (a whole tick from nought on; never NO_TICK); the bed holds it on every ride.
+   * PICK (LA3-blighted-mire.md l.141 says "harmless" of the walk and names no strike under way): the touch
+   * alone. A strike the body began before it was sent runs out as it stands; that it begins none after is
+   * Enemy.holdAttackUntil. To undo: the reader of a hazard's hit asks harmlessAt of its owner too.
+   */
+  harmlessUntil?: Tick;
+  /**
+   * A helper its boss stands still for a time (OWED O297; ASKS N6; boss-cards/LA4-scorched-wastes.md l.158,
+   * "pauses that opposite flank's guards for 1.0 s"). The tick the pause ends: on every tick before it the
+   * body does not walk. Absent = no pause. WRITTEN by its boss alone, in boss.move, once, with the tick
+   * the pause ends (it ends by itself), and taken off (deleted) or left to pass. READ through
+   * pausedAt(enemy, tick) of sent.ts, the one reading, by the body's owner in its walk, one tick later.
+   * It is no stun: no status is shown for it (Enemy.shown), Enemy.stunUntil stays the weapons', and a push
+   * or a carry of the rider's moves the body as on any tick. That it begins no attack is
+   * Enemy.holdAttackUntil, which the same boss writes beside it. Hashed where given (rule 5 of hash.ts).
+   * sentStrays(enemies) of sent.ts names what a list breaks of this form (a whole tick from nought on;
+   * never NO_TICK); the bed holds it on every ride.
+   * PICK (LA4-scorched-wastes.md l.158 says "pauses" and no more): the feet alone, by its own walk; a
+   * paused body that is also sent (goTo) stands until the pause ends and walks on then. To undo: one line
+   * of the owner's walk.
+   */
+  pausedUntil?: Tick;
 }
 
 /** A push asked of a body (revision 1): the whole displacement in L, and the world tick it was asked on. */

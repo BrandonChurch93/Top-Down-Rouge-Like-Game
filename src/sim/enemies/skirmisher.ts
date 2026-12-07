@@ -403,6 +403,10 @@ export function shotsOver(state: State, ctx: Ctx): void {
 }
 
 export const skirmisher: Hand = {
+  // O297 (Hand.walks): the retreat and the strafe (l.238) are the body's walk between two shots; its boss's
+  // pause and sending take them.
+  walks: true,
+
   // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36).
   planted: (e: Enemy): boolean => keysOf(e).st === 'tell',
 
