@@ -43,11 +43,14 @@ const STEP_SHARE = 1 / 3;
 const DEEP_SHARE = 0.3;
 const SAME = 1e-9;
 const PAST = 0.3;
+// How far beside a place the parts are asked again where the place itself lies on the very side two pieces
+// of a cut share (none on it, or both), in L, and how much of that the second way moves.
+const SIDE = 1e-7;
+const SKEW = 0.37;
 const MAKER = 31;
 
 const N = paintNumbers();
 const W = widths(N, POINT_L, true);
-const TOL = W.pale * STRIP.rimOff;
 const IVORY = parseInt(settingWord('edge_ivory_rgb').slice(1), 16);
 
 const STEPS = EDGE_FADE.steps;
@@ -127,7 +130,17 @@ interface Seen { inside: number; whole: number; steps: number[]; clear: number; 
  */
 function held(mark: WorldItem, whole: readonly Part[], cut: readonly Part[], boxes: readonly LaidBox[], length = LENGTH, w = W): Seen {
   const wholeAt = reader(whole);
-  const cutAt = lister(cut);
+  const listed = lister(cut);
+  const twice = (on: readonly Part[]): boolean => new Set(on.map((p) => p.colour)).size < on.length;
+  /** The parts on a place; where it lies on a side two pieces share, the parts beside it. A true lap or a true gap has a breadth and is still met. */
+  const cutAt = (x: number, y: number): Part[] => {
+    const on = listed(x, y);
+    if (on.length > 0 && !twice(on)) return on;
+    const a = listed(x + SIDE, y + SIDE * SKEW);
+    const b = listed(x - SIDE, y - SIDE * SKEW);
+    if (on.length === 0) return a.length > 0 && b.length > 0 ? a : on;
+    return twice(a) || twice(b) ? on : a;
+  };
   const d = w.pale * DEEP_SHARE;
   const about: readonly (readonly [number, number])[] = [[d, 0], [-d, 0], [0, d], [0, -d], [d, d], [d, -d], [-d, d], [-d, -d]];
   const seen: Seen = { inside: 0, whole: 0, steps: Array.from({ length: STEPS + 1 }, () => 0), clear: 0, colours: new Set() };

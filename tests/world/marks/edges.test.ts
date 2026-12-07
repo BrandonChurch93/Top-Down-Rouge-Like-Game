@@ -35,7 +35,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingWord } from '../../../src/data/index';
 import { MARK_ROWS, cardOf, painterFaults, paintNumbers, widths } from '../../../src/world/marks/index';
-import { ACCENT_TICKS, SPENT, STRIP, dangerPalette } from '../../../src/world/marks/numbers';
+import { ACCENT_TICKS, EDGE_FADE, SPENT, STRIP, dangerPalette } from '../../../src/world/marks/numbers';
 import { hazard, warning } from '../../../src/world/marks/paint';
 import { grid, item, reader, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
@@ -55,6 +55,13 @@ const DEEP_SHARE = 0.3;
 const REACH = 0.25;
 const TELL_T = 0.4;
 const MAKER = 31;
+// How far beside a place a line is asked again where none lies on the place itself, in L, and how much of
+// that the second way moves: a place of the lattice may lie on the very side two pieces of a cut share.
+const SIDE = 1e-7;
+const SKEW = 0.37;
+// The strengths a line of the edges' listing is laid at: whole, or a step of the fade at a box (the lead's
+// order of Dec 7, 2026, 3:12 AM MT; numbers.ts, EDGE_FADE; edge-fade.test.ts holds the fade's own law).
+const STRENGTHS: readonly number[] = [1, ...Array.from({ length: EDGE_FADE.steps }, (_, i) => (i + 1) / (EDGE_FADE.steps + 1))];
 
 const N = paintNumbers();
 const W = widths(N, POINT_L, true);
@@ -138,7 +145,7 @@ function held(mark: WorldItem, whole: readonly Part[], cut: readonly Part[], box
     const near = about.map(([dx, dy]) => wholeAt(x + dx, y + dy) > 0);
     if (here && near.every(Boolean)) {
       deep++;
-      if (!(cutAt(x, y) > 0)) faults.push(`no line outside the boxes at (${x}, ${y})`);
+      if (!(cutAt(x, y) > 0) && !(cutAt(x + SIDE, y + SIDE * SKEW) > 0 && cutAt(x - SIDE, y - SIDE * SKEW) > 0)) faults.push(`no line outside the boxes at (${x}, ${y})`);
     } else if (!here && !near.some(Boolean)) {
       clear++;
       if (cutAt(x, y) !== 0) faults.push(`a line off the whole lines at (${x}, ${y})`);
@@ -311,7 +318,7 @@ describe('never over the rider (ENEMIES-lords.md l.31; WorldSink.riderBox)', () 
         const cut = edgesOf(mark, LATER, rider(box));
         for (const p of cut) {
           expect([N.edge, N.palette.bright]).toContain(p.colour);
-          expect(p.alpha).toBe(1);
+          expect(STRENGTHS).toContain(p.alpha);
         }
         const seen = held(mark, whole, cut, [box]);
         expect(seen.deep, 'places of the lines outside the box were asked').toBeGreaterThan(0);

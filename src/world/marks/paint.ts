@@ -10,11 +10,12 @@
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
+import { boxFade } from './box-fade';
 import { allOf, bandsOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
@@ -1245,15 +1246,38 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
 }
 
 /**
- * A box of the sink (`laidBox`, `riderBox`) as a thing that cuts, read at once and not kept: added to
- * `into` where it holds ground. False: its numbers are no numbers, and nothing is to be laid (the PICK of
+ * A box of the sink (`laidBox`, `riderBox`), read at once and not kept: its four numbers added to `into`
+ * where it holds ground. False: its numbers are no numbers, and nothing is to be laid (the PICK of
  * lineOf). A box with no width or no height holds no body and cuts nothing.
  */
-function boxInto(b: LaidBox, into: Cutter[]): boolean {
+function boxInto(b: LaidBox, into: LaidBox[]): boolean {
   if (!Number.isFinite(b.x0) || !Number.isFinite(b.y0) || !Number.isFinite(b.x1) || !Number.isFinite(b.y1)) return false;
-  const h = boxHole(b.x0, b.y0, b.x1, b.y1);
-  if (h) into.push(lessOf(sidesOf(h)));
+  if (b.x1 > b.x0 && b.y1 > b.y0) into.push({ x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 });
   return true;
+}
+
+/** A sink that lays every shape at a share of its strength: a step of a fade (box-fade.ts). All else is the sink's own. */
+function faint(sink: WorldSink, strength: number): WorldSink {
+  const out = Object.create(sink) as { -readonly [K in keyof WorldSink]: WorldSink[K] };
+  out.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => sink.add(shape, x, y, sx, sy, rot, colour, alpha * strength, p0, p1);
+  return out;
+}
+
+/**
+ * Whether a box grown by `g` reaches the square about a card's grown shape (`outset`): a box that does not
+ * cuts no line of it and fades none, and is asked of no piece.
+ */
+function reaches(b: LaidBox, card: Card, outset: number, g: number): boolean {
+  let x = card.x;
+  let y = card.y;
+  let r = card.r + outset;
+  if (card.kind === 'lane') {
+    const frame = laneFrame(card);
+    x = (card.x + card.x2) / 2;
+    y = (card.y + card.y2) / 2;
+    r += frame.len / 2 + Math.max(frame.reach, card.r);
+  }
+  return b.x0 - g < x + r && b.x1 + g > x - r && b.y0 - g < y + r && b.y1 + g > y - r;
 }
 
 /**
@@ -1271,6 +1295,12 @@ function boxInto(b: LaidBox, into: Cutter[]): boolean {
  * contract's sentence); a box, the lines less that box, by the cut of a holed mark (hole.ts).
  * OFF THE MAKER'S PAINTED BODY: an item with a `maker` asks `laidBox` of it, and the lines are laid less
  * that box too. Each box is the sink's own: it is read at once, before the next asking, and not kept.
+ * THE CUT ENDS IN A FADE (the lead's order of Dec 7, 2026, 3:12 AM MT: "where a line of a mark is cut at a
+ * box (the knight, the maker) it ends square today, a stump. The cut ends in a fade over a short length";
+ * numbers.ts, EDGE_FADE; box-fade.ts): nothing in a box as before; beyond the fade's length from every box
+ * the lines whole; between, the same lines laid once a step at that step's strength, weaker toward the box.
+ * A faded step lies beside its neighbours and over nothing (twice is darker); within it the dark edge
+ * still reaches under the pale one to its middle (darkWide), as in the whole line, so the two never part.
  * PICKS (the contract: "null from either: no picture laid there, yours to say"; ENEMIES-lords.md l.31 names
  * no such case):
  *  - `riderBox()` null (no picture of the knight laid in this picture): the lines whole. To undo: return
@@ -1287,13 +1317,13 @@ function boxInto(b: LaidBox, into: Cutter[]): boolean {
  */
 function edgesOf(it: WorldItem, sink: WorldSink): void {
   if (!sink.riderBox) return;
-  const boxes: Cutter[] = [];
+  const read: LaidBox[] = [];
   const rider = sink.riderBox();
-  if (rider && !boxInto(rider, boxes)) return;
+  if (rider && !boxInto(rider, read)) return;
   if (it.maker !== undefined) {
     if (!sink.laidBox) return;
     const made = sink.laidBox(it.maker);
-    if (made && !boxInto(made, boxes)) return;
+    if (made && !boxInto(made, read)) return;
   }
   // The card, the cuts and the accent as the first listing has them (dangerOf).
   const first = cardFor(it);
@@ -1308,12 +1338,19 @@ function edgesOf(it: WorldItem, sink: WorldSink): void {
   const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
   if (!share) return;
   const lap = lapOf(sink);
-  const less = (cutters: Cutter[]): WorldSink => {
-    const by = boxes.length > 0 ? [...cutters, ...boxes] : cutters;
-    return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
-  };
-  edgeLines(card, less(share.length > 0 ? [...all, ...share] : all), n, w, !spent && strikesNow(it, sink));
-  if (hole) sideLines(layer(less(walls), STRIP.line, 1), hole, card, n.outsetL, w.pale);
+  // The fade's length, and the boxes near enough to cut a line of this mark or to fade one.
+  const length = EDGE_FADE.inLines * (w.dark + w.pale);
+  const boxes = read.filter((b) => reaches(b, card, n.outsetL, length));
+  const accent = !spent && strikesNow(it, sink);
+  for (const step of boxFade(boxes, length, EDGE_FADE.steps)) {
+    const less = (cutters: Cutter[]): WorldSink => {
+      const by = step.cutters.length > 0 ? [...cutters, ...step.cutters] : cutters;
+      const cut = by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
+      return step.strength < 1 ? faint(cut, step.strength) : cut;
+    };
+    edgeLines(card, less(share.length > 0 ? [...all, ...share] : all), n, w, accent);
+    if (hole) sideLines(layer(less(walls), STRIP.line, 1), hole, card, n.outsetL, w.pale);
+  }
 }
 
 /**
