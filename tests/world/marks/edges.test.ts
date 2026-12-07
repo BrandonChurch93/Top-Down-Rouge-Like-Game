@@ -35,7 +35,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingWord } from '../../../src/data/index';
 import { MARK_ROWS, cardOf, painterFaults, paintNumbers, widths } from '../../../src/world/marks/index';
-import { ACCENT_TICKS, EDGE_FADE, SPENT, STRIP, dangerPalette } from '../../../src/world/marks/numbers';
+import { ACCENT_TICKS, SPENT, STRIP, dangerPalette } from '../../../src/world/marks/numbers';
 import { hazard, warning } from '../../../src/world/marks/paint';
 import { grid, item, reader, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
@@ -59,13 +59,20 @@ const MAKER = 31;
 // that the second way moves: a place of the lattice may lie on the very side two pieces of a cut share.
 const SIDE = 1e-7;
 const SKEW = 0.37;
-// The strengths a line of the edges' listing is laid at: whole, or a step of the fade at a box (the lead's
+// A line of the edges' listing is laid whole, or in a fade at a box at a strength above nothing (the lead's
 // order of Dec 7, 2026, 3:12 AM MT; numbers.ts, EDGE_FADE; edge-fade.test.ts holds the fade's own law).
-const STRENGTHS: readonly number[] = [1, ...Array.from({ length: EDGE_FADE.steps }, (_, i) => (i + 1) / (EDGE_FADE.steps + 1))];
+// HOW NEAR A BOX A PLACE OF A LINE MAY BE BARE, in breadths of the two lines together: since the cure of
+// Dec 7, 2026, 5:20 AM MT (the fading box) a line ends SQUARE TO ITSELF where its breadth first meets a box
+// (src/world/marks/edge-ends.ts, covered), no longer along the box's own side, so where a line meets a box
+// aslant, or passes its corner, the places of that stretch beside the box are bare: none farther from the
+// box than the line is broad, the way off a ring a straight part may lie and the sliver a fade's end is
+// drawn in by. Farther than this from every box a place of the whole lines wears a line.
+const BARE_BREADTHS = 2;
 
 const N = paintNumbers();
 const W = widths(N, POINT_L, true);
 const TOL = W.pale * STRIP.rimOff;
+const BARE = BARE_BREADTHS * (W.dark + W.pale);
 /** The plan's ivory, the line of a hole's sides (hole.test.ts), by its name of the data. */
 const IVORY = parseInt(settingWord('edge_ivory_rgb').slice(1), 16);
 
@@ -122,7 +129,7 @@ const edgesOf = (it: WorldItem, now: number, more: Partial<WorldSink> = NO_RIDER
 /** The last parts of a list, as many as another has. */
 const tail = (parts: readonly Part[], n: number): Part[] => parts.slice(parts.length - n);
 
-/** Hold lines cut by boxes against the same lines whole, place by place: nothing in a box, the same lines outside them. */
+/** Hold lines cut by boxes against the same lines whole, place by place: nothing in a box, the same lines outside them (farther than BARE). */
 function held(mark: WorldItem, whole: readonly Part[], cut: readonly Part[], boxes: readonly LaidBox[]): { inside: number; deep: number; clear: number; taken: number } {
   const wholeAt = reader(whole);
   const cutAt = reader(cut);
@@ -140,7 +147,7 @@ function held(mark: WorldItem, whole: readonly Part[], cut: readonly Part[], box
       if (cutAt(x, y) !== 0) faults.push(`a line inside a box at (${x}, ${y})`);
       continue;
     }
-    if (boxes.some((b) => inBox(b, x, y, -(TOL + d)))) continue;
+    if (boxes.some((b) => inBox(b, x, y, -(Math.max(TOL, BARE) + d)))) continue;
     const here = wholeAt(x, y) > 0;
     const near = about.map(([dx, dy]) => wholeAt(x + dx, y + dy) > 0);
     if (here && near.every(Boolean)) {
@@ -318,7 +325,8 @@ describe('never over the rider (ENEMIES-lords.md l.31; WorldSink.riderBox)', () 
         const cut = edgesOf(mark, LATER, rider(box));
         for (const p of cut) {
           expect([N.edge, N.palette.bright]).toContain(p.colour);
-          expect(STRENGTHS).toContain(p.alpha);
+          expect(p.alpha).toBeGreaterThan(0);
+          expect(p.alpha).toBeLessThanOrEqual(1);
         }
         const seen = held(mark, whole, cut, [box]);
         expect(seen.deep, 'places of the lines outside the box were asked').toBeGreaterThan(0);
