@@ -6,23 +6,39 @@
 //     (atan2(dy, dx)) and the step's length in L in `size2`; 0 and 0 where the scene has not seen it move (its
 //     first tick), and on a circle with no `flight`.
 // RED before the row: no item for the bounce; `angle` and `size2` 0 on every circle.
+// (C) THE WAY OF A BOUNCE (T55; the lead's yes of Dec 6, 2026, 5:41 PM MT, "the angle and size2 of stoneBounce
+//     from weaponFired.way, red first"; src/contracts/world.ts, the sentence at the look `stoneBounce`: "`angle`
+//     the stone's NEW way ... `size2` 1 where `angle` is told, `size2` 0 and `angle` 0 where it is not ...
+//     `stateSince` the bounce's tick"; the effects' painter's lines of 5:36 PM and 5:48 PM MT): the ring says
+//     the event's `way` (src/sim/contract/events.ts, weaponFired) and that it is told; a bounce whose event
+//     tells none says 0 and not told; either says the tick of the bounce.
+//     RED before the row: `angle` 0 and `size2` 0 on every such ring, no `stateSince`.
+// (D) the same against the weapon's REAL rules (the weapons' own bed, tests/sim/weapons/helper.ts): every bounce
+//     the stones make in a stone's life, one that tells a way and one that tells none.
 // The state is the scene's demo state; every length is the knight's radius, every time a named one. Neither
 // line reads the view: the bed is laid at no view by name. No number of the game is typed.
 import { describe, expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State, WeaponShape } from '../../../src/sim/contract/index';
 import { runeStones } from '../../../src/sim/weapons/rune_stones';
+import { weapons } from '../../../src/sim/weapons/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { RING_LOOKS, RING_STONE_BOUNCE, RUNE_STONES_BOUNCE, RUNE_STONES_LOOK, riderRadius } from '../../../src/scenes/level/kinds';
+import { RING_LOOKS, RING_STONE_BOUNCE, RUNE_STONES_BOUNCE, RUNE_STONES_LOOK, WAY_NOT_TOLD, WAY_TOLD, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { casesOf } from '../../../src/scenes/level/table';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+import { bound, checkRows, forward, still, weaponFixture } from '../../sim/weapons/helper';
 
 /** A made-up run that reads no file: the machine's time for it (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
 const TEST_MS = 60_000;
 const R = riderRadius();
+/** A lone foe's place ahead of the knight: half a bounce's reach, as the weapons' own bed lays it (rune_stones_way.test.ts). */
+const REACH_HALF = settingNumber('w_runestones_bounce_reach_L') / [R, R].length;
+/** The weapon's real rules ride its files: the machine's time for it (the lead's rule 1 of T37). */
+const REAL_MS = 240_000;
 /** The ids of the shapes laid here. */
 const ID = { stone: 1, still: 2, notFlown: 3 } as const;
 
@@ -118,4 +134,76 @@ describe('the Rune Stones\' two lines', () => {
       }
     }
   }, TEST_MS);
+
+  it('(C) the ring of a bounce says the way its event tells and that it is told; a bounce that tells none says 0 and not told; each says the tick of the bounce', () => {
+    const { state, model, events } = bed();
+    model.tick(state, events);
+    const pos = { x: state.rider.pos.x + R, y: state.rider.pos.y - R };
+    // Ways of the bed, no number of the game: up and to the left; straight to the right, which is 0 and is TOLD.
+    const ways = [Math.atan2(-R, -R), Math.atan2(0, R)];
+    expect(ways[1]).toBe(0);
+    for (const way of ways) {
+      state.clock.tick++;
+      const born = state.clock.tick;
+      const told: Fired = { type: 'weaponFired', tick: born, slot: 0, weapon: RUNE_STONES_LOOK, form: 'base', beat: RUNE_STONES_BOUNCE, pos: { ...pos }, way };
+      // RED CONTROL: the same bounce a knight's length off with no way in its event.
+      const mute: Fired = { type: 'weaponFired', tick: born, slot: 0, weapon: RUNE_STONES_LOOK, form: 'base', beat: RUNE_STONES_BOUNCE, pos: { x: pos.x + R, y: pos.y } };
+      model.tick(state, [told, mute]);
+      // At the tick and between two ticks: the way is the event's, not the picture's.
+      for (const alpha of [0, 0.5]) {
+        const got = bounces(copy(model.list(state, alpha))).filter((it) => it.stateSince === born);
+        const [withWay] = got.filter((it) => it.x === pos.x);
+        const [without] = got.filter((it) => it.x === mute.pos.x);
+        expect(got.length, `way ${way}, alpha ${alpha}: the two rings of this tick say its tick`).toBe([told, mute].length);
+        expect(withWay!.angle, `way ${way}, alpha ${alpha}`).toBe(way);
+        expect(withWay!.size2, `way ${way}, alpha ${alpha}: told`).toBe(WAY_TOLD);
+        expect(without!.angle, `no way, alpha ${alpha}`).toBe(0);
+        expect(without!.size2, `no way, alpha ${alpha}: not told`).toBe(WAY_NOT_TOLD);
+      }
+    }
+    expect(WAY_TOLD).not.toBe(WAY_NOT_TOLD);
+  }, TEST_MS);
+
+  it('(D) by the weapon\'s real rules: every bounce of a stone\'s life is a ring that says the event\'s way where it tells one, and not told where it tells none', () => {
+    const row = checkRows(RUNE_STONES_LOOK)[0]!;
+    // Two beds: no foe (every turn is at the box's edge and tells a way), and one lone foe ahead (the stone's
+    // return on a lone target tells none: the weapons' builder's PICK, src/sim/weapons/rune_stones.ts).
+    const seen = { told: 0, notTold: 0 };
+    for (const lone of [false, true]) {
+      const fx = weaponFixture(RUNE_STONES_LOOK, row.rank, row.form);
+      if (lone) still(fx, forward(fx).x * REACH_HALF, forward(fx).y * REACH_HALF);
+      const model = new SceneModel();
+      const turn = bound(fx);
+      const step = (): void => {
+        fx.ctx.takeEvents();
+        weapons.fire(fx.state, fx.ctx);
+        const fired = fx.ctx.takeEvents();
+        model.tick(fx.state, fired);
+        const rings = bounces(copy(model.list(fx.state, 0)));
+        for (const e of fired) {
+          if (e.type !== 'weaponFired' || e.weapon !== RUNE_STONES_LOOK || e.beat !== RUNE_STONES_BOUNCE) continue;
+          const at = `lone foe ${lone}, the bounce at tick ${e.tick}, (${e.pos.x}, ${e.pos.y})`;
+          const mine = rings.filter((it) => it.stateSince === e.tick && it.x === e.pos.x && it.y === e.pos.y);
+          expect(mine.length, `${at}: its ring, with its tick`).toBeGreaterThan(0);
+          for (const it of mine) {
+            if (e.way === undefined) {
+              seen.notTold++;
+              expect(it.size2, `${at}: not told`).toBe(WAY_NOT_TOLD);
+              expect(it.angle, `${at}: no way made up`).toBe(0);
+            } else {
+              seen.told++;
+              expect(it.size2, `${at}: told`).toBe(WAY_TOLD);
+              expect(it.angle, `${at}: the event's way`).toBe(e.way);
+            }
+          }
+        }
+        fx.state.clock.tick += 1;
+      };
+      while (fx.slot.own['named'] === undefined && turn()) step();
+      for (let i = fx.ctx.ticks(settingNumber('w_runestones_life_s')); i > 0; i--) step();
+    }
+    // Both kinds were met: the test holds what it says.
+    expect(seen.told, 'a bounce that tells a way').toBeGreaterThan(0);
+    expect(seen.notTold, 'a bounce that tells none').toBeGreaterThan(0);
+  }, REAL_MS);
 });

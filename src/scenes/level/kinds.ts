@@ -1100,6 +1100,13 @@ export function shortShowTicks(): number {
 export const RUNE_STONES_LOOK = 'rune_stones';
 export const RUNE_STONES_BOUNCE = 'bounce' satisfies WeaponBeat;
 export const RING_STONE_BOUNCE = 'stoneBounce';
+/**
+ * WHETHER `angle` TELLS A WAY, in `size2` of a ring of the look `stoneBounce` (src/contracts/world.ts, the
+ * sentence at that look: "`size2` 1 where `angle` is told, `size2` 0 and `angle` 0 where it is not. So a
+ * painter reads `size2` before `angle`"): the contract's two words, no number of the game.
+ */
+export const WAY_TOLD = 1;
+export const WAY_NOT_TOLD = 0;
 
 /**
  * WHEN A SMALL HEALTH BAR IS LIFTED OVER A RAISED POSE, AND HOW (the lead's ruling of Dec 6, 2026, 4:21 AM MT,
