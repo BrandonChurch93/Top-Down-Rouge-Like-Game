@@ -81,7 +81,7 @@ def main():
             lines.append(f"{window}, Flashing {word}: the rules landed NO hit on a held regular of him well inside the view within {said['within']} s: nothing to show.")
             continue
         side = round(SIDE_L * hit['pxPerL'])
-        crops, facts = {}, {}
+        crops, facts, off = {}, {}, []
         for name, _ in STILLS:
             s = c['stills'].get(name)
             if s is None:
@@ -91,7 +91,12 @@ def main():
                 stop(f"{s['file']} is not the still the record names")
             im = Image.open(f).convert('RGB')
             x, y = round(s['px'] - side / 2), round(s['py'] - LIFT_L * hit['pxPerL'] - side / 2)
-            x, y = max(0, min(im.width - side, x)), max(0, min(im.height - side, y))
+            if x < 0 or y < 0 or x + side > im.width or y + side > im.height:
+                # the view went on with the knight and the body's box is no longer whole in the window: no cell of it
+                if name in ('hit', 'withheld'):
+                    stop(f"{s['file']}: the body's box is not whole in the window at the hit's tick")
+                off.append(name)
+                continue
             crops[name] = im.crop((x, y, x + side, y + side))
             l, near = light(crops[name])
             facts[name] = {'file': os.path.basename(s['file']), 'sha256': s['sha256'], 'tick': s['tick'], 'box': [x, y, side, side], 'meanL': l, 'nearWhitePct': near}
@@ -103,7 +108,7 @@ def main():
                 'stills': facts, 'flashLaidPx': {'differ': laid[0], 'seen': laid[1]}, 'hitBesideHeldPx': None if beside is None else {'differ': beside[0], 'seen': beside[1]}}
         cases.append(case)
         title = f"{window}, Flashing {word}: tick {hit['tick']}, body {hit['id']}, key {hit['key']}, hit by {hit['weapon']}; of {hit['tried']} hit(s) on a held body the scene handed {'this one WITH the flash' if hit['flash'] else 'NOT ONE with the flash'}; the painter laid at his place: {', '.join(own) if own else 'no flash'}; the hit's tick is {flash}."
-        lines.append(f"{window}, Flashing {word}: " + '; '.join(f"{n} mean L* {v['meanL']}, near white {v['nearWhitePct']} %" for n, v in facts.items()) + f"; the flash as laid: {laid[0]} px differ, {laid[1]} seen" + ('' if beside is None else f"; hit beside held: {beside[0]} px differ, {beside[1]} seen") + '.')
+        lines.append(f"{window}, Flashing {word}: " + '; '.join(f"{n} mean L* {v['meanL']}, near white {v['nearWhitePct']} %" for n, v in facts.items()) + f"; the flash as laid: {laid[0]} px differ, {laid[1]} seen" + ('' if beside is None else f"; hit beside held: {beside[0]} px differ, {beside[1]} seen") + (f"; no cell of {', '.join(off)}: the view went on with the knight and the body's box was no longer whole in the window" if off else '') + '.')
         cells = []
         for name, what in STILLS:
             if name in crops:
