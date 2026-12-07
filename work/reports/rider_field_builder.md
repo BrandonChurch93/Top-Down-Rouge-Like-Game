@@ -1,3 +1,66 @@
+## Dec 7, 2026, 5:20 AM MT: THE HOLED HAZARD'S RIDE TESTS (the lead's word of 3:37 AM, item 4), ONE SHA OVER 0c7d8544, TESTS ALONE
+
+Branch `agent/rider-field-holed-rides`, made from 0c7d8544e5d89bb0cdb1551bd7db3919e36d3c8d (the side at the
+let-go). MANIFEST not moved. No file of src/ touched: tests alone. Never rebased, never forced. Free disk
+3214 MB (MEASURED, `df -m`, 5:19 AM; under 4 GB, over 1,500 MB).
+
+NO FAULT SHOWN. Every clause is green on the rider as he stands, and each is shown to bite by a mutant (below).
+
+WHAT IT HOLDS
+1. `tests/sim/rider/holed-ride.test.ts`, new, 5 tests, on the real loop (createSim, every real module, the
+   bed's start and first seed; limits RIDE_LIMIT_MS and TEST_LIMIT_MS by name). The plan: game-plan/boss-cards/
+   LA7-gloaming-glade.md l.53 (the strip `boggart.lee_width_L` wide) and l.54 ("the band passes on both sides
+   of the stone and the strip behind it stays safe"). No module lays a holed shape yet, so the band is laid by
+   the file's own hand with the contract's maker (addHazard, no cast): a pool about his place with the strip
+   cut through it, laid on the call after his first steer (addendum 042), his health filled before each call.
+   - the plan's lines: the two sentences are read off the card; his hurt circle is narrower than the strip.
+   - (a) THE STILL KNIGHT in the strip: wholly in it on every tick of the band's life (three safety windows),
+     not hit by it once; the same ride under the band with the hole filled (wholeOf) hits him on every tick
+     his safety has run out, more than once.
+   - (b) THE STILL KNIGHT under the band beside the strip is hit the same way: the hole spares nothing outside.
+   - (c) he rides ACROSS (band, strip, band): a hit of the band lands only on a tick he does not lie wholly in
+     the strip (bodyInBox of the hole at his place, his hurt radius); on every tick he does not and his safety
+     has run out a hit lands; hit before the strip, not once in it though his safety had run out there, hit
+     again past it.
+   - (d) O199 on those rides: every hit of the band carries `pos` equal to the contract's hitPlace of the
+     shape at his place on that tick, and no `pos` strays (riderHitPosStrays).
+   - (e) a slow patch with the same hole (BriarSpeedShare): against the same steers with no patch, his speed
+     on each tick is the share of his own while his ground pivot (radius none, the place the tick began at) is
+     under the patch, and his own while it is in the strip; both kinds of tick are met.
+2. `tests/sim/rider/helpers.ts`: `hazard` takes a HazardShape (it took AnyShape). `tests/sim/rider/
+   holed.test.ts`: the cast `past` is gone, 9 calls hand the holed shape as it is. `tests/sim/rider/
+   hit-pos.test.ts`: `laid as AnyShape` is gone. No expect of these files moved; tsc holds that no cast is
+   needed since the contract's flip.
+
+MEASURED (my machine, each run alone, nothing beside it)
+- The ride's own figures, read by a probe line in the test and taken out again (STATED until a test holds
+  them, and the tests hold each as a clause, not as a typed number): (a) filled, 3 hits in 90 ticks, the first
+  on the band's first tick; (b) 3 hits; (c) 111 ticks, 22 wholly in the strip, hits at ticks 2 and 32
+  (standing), 76 (the first tick past the strip) and 106; (e) 119 steers, 56 ticks slowed, 32 at his own speed.
+- THE CLAUSES BITE, five mutants of src/sim/rider, each put in, the file run, and taken out (the tree is
+  clean of them: `git status` shows tests alone):
+  - the hole ignored (geometry.ts, shapeTouchesRider reads shape.of): (a), (c), (e) red; 3 failed, 2 passed.
+  - the hole spares the whole shape: (b), (c), (e) red; 3 failed, 2 passed.
+  - the hole asked at the tick's first place, not his place: (c) red; 1 failed, 4 passed.
+  - the hole asked of his pivot, not his hurt circle: (c) red; 1 failed, 4 passed.
+  - the hazard's hit names no place (index.ts): (a), (b), (c) red; 3 failed, 2 passed.
+- The file alone on the finished tree: `npx vitest run tests/sim/rider/holed-ride.test.ts
+  tests/sim/rider/holed.test.ts tests/sim/rider/hit-pos.test.ts`: 3 files, 27 passed, 0 failed.
+- The gate, alone, 5:06:57 to 5:18:54 AM: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/rider
+  tests/sim/field`: 101 files passed, 2091 passed, 1 expected fail (way-out-door.test.ts l.143, a named limit),
+  0 failed, 0 skipped; `npm run build` exit 0.
+
+NOT RUN: `npm test` whole (the plan-values check and the other seats' folders); tests/sim/integration and
+tests/sim/contract (no file of src/ moved; they were run on 0c7d8544: 135 files, 134 passed, 1 failed, the
+stored-rides red the lead holds). No stored ride played: no rule moved.
+UNKNOWN: the Boggart's own band (the boss builder's): its shape is a ring's band with the strip behind a
+stone, not this file's pool; the rider's rule is asked through the contract's one reading (touchesHoled)
+either way, but the real band has not ridden here.
+PICKS: none new.
+STATED, for the contract builder (a low line sent): tests/sim/integration/hazard-holed-ride.test.ts steers
+with COMPASS[0] (1, 0) as the input's x, y; the input is on the grid of STEER_GRID (1000), so that knight
+rides at a thousandth of a tilt. His clauses hold; the ride is nearly a stand.
+
 ## Dec 7, 2026, 5:00 AM MT: THE SIDE AT THE LET-GO, SAID WHOLE (the lead's rulings of 3:58 AM and 4:11 AM), ONE SHA OVER db3a56ce
 
 Branch `agent/rider-field-let-go-side`, made from db3a56ceeab307efed7e095e6ecaa36d96befc7b (O199's sender).
