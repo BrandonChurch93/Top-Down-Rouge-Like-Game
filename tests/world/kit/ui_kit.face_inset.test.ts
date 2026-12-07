@@ -77,7 +77,8 @@ type Row = { file: string; size: [number, number]; kind: string; caps?: [number,
 type Img = { width: number; height: number; data: Uint8Array };
 type Built = { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
 
-const made = build(ROOT) as Built;
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as Built;
 const parts = made.register.parts;
 const tablePath = INSETS === undefined ? undefined : join(ROOT, SRC, INSETS);
 const table = tablePath !== undefined && existsSync(tablePath) ? (JSON.parse(readFileSync(tablePath, 'utf8')) as { asked: string[]; rows: Record<string, Inset> }) : undefined;

@@ -1,0 +1,185 @@
+KIT 108, the red first, Dec 7, 2026, 3:19 PM MT (clock read before the run), on 4c81cd18 with the new test tests/world/kit/ui_kit.lossless.test.ts alone in the working tree: npx vitest run tests/world/kit/ui_kit.lossless.test.ts
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts (6 tests | 4 failed) 2316ms
+   ❯ the pictures the kit lets go ship as lossless WebP (KIT 108) (6)
+     ✓ builds with no fault 2ms
+     × no picture held for the menus or for a screen over a land ships as PNG, but the ones the script names with a reason 8ms
+     × every other one is a lossless WebP by its header and by its name, and no row names a file that does not ship 1ms
+     × the index names each with the PNG it was made of, as the kit cuts it today, and with the bytes that ship; each is fewer bytes than its PNG 2ms
+     × every pixel is the one of the PNG: the script's own check decodes each WebP again and holds it px for px 11ms
+     ✓ nothing else of the register moves: with the step left out every row is the same but the names of the files 2291ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > no picture held for the menus or for a screen over a land ships as PNG, but the ones the script names with a reason
+AssertionError: expected [ 'icon/icon-any-512.png', …(100) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "icon/icon-any-512.png",
++   "kit/art.defeat.knight.png",
++   "kit/art.defeat.knight.sword.png",
++   "kit/art.title.rider.png",
++   "kit/badge.iron.png",
++   "kit/base.knight.png",
++   "kit/button.danger.png",
++   "kit/button.dock.png",
++   "kit/button.seat.png",
++   "kit/button.second2.png",
++   "kit/cap.trigger.wide.png",
++   "kit/chip.selected.png",
++   "kit/chip.unselected.png",
++   "kit/field.text.png",
++   "kit/flourish.rule.png",
++   "kit/frame.page.corners.t2.png",
++   "kit/frame.page.rails.t1.png",
++   "kit/header.bar.png",
++   "kit/icon.achievement.all_six_ablaze.png",
++   "kit/icon.achievement.bound_in_union.png",
++   "kit/icon.achievement.dawnbringer.png",
++   "kit/icon.achievement.forge_master.png",
++   "kit/icon.achievement.keeper_of_the_bestiary.png",
++   "kit/icon.achievement.rider_of_every_beast.png",
++   "kit/icon.achievement.slayer_of_hosts.png",
++   "kit/icon.achievement.unbroken_oath.png",
++   "kit/icon.achievement.unscathed.png",
++   "kit/icon.book.png",
++   "kit/icon.castle.png",
++   "kit/icon.chevrons.danger.png",
++   "kit/icon.crossed_swords.png",
++   "kit/icon.crown.png",
++   "kit/icon.element.blight.png",
++   "kit/icon.element.fire.png",
++   "kit/icon.element.frost.png",
++   "kit/icon.element.holy.png",
++   "kit/icon.element.steel.png",
++   "kit/icon.element.storm.png",
++   "kit/icon.guide_arrow.elite.png",
++   "kit/icon.horse.gold.png",
++   "kit/icon.land_badge.flame.png",
++   "kit/icon.land_badge.tower.png",
++   "kit/icon.laurel_padlock.png",
++   "kit/icon.padlock.png",
++   "kit/icon.single.card_pair.png",
++   "kit/icon.single.chest.png",
++   "kit/icon.single.winged_heart.png",
++   "kit/icon.stat.area.png",
++   "kit/icon.stat.armour.png",
++   "kit/icon.stat.attack_speed.png",
++   "kit/icon.stat.damage.png",
++   "kit/icon.stat.gold.png",
++   "kit/icon.stat.healing.png",
++   "kit/icon.stat.health.png",
++   "kit/icon.stat.hourglass.png",
++   "kit/icon.stat.level.png",
++   "kit/icon.stat.mount_speed.png",
++   "kit/icon.stat.pickup.png",
++   "kit/icon.stat.xp.png",
++   "kit/icon.tick.png",
++   "kit/icon.turn_left.png",
++   "kit/light.ray.not_approved.png",
++   "kit/medallion.element.png",
++   "kit/node.current.png",
++   "kit/panel.gold.png",
++   "kit/panel.parchment.ornament.png",
++   "kit/path.dash.travelled.png",
++   "kit/pennant.victory.png",
++   "kit/picture.mount_aurochs.png",
++   "kit/picture.mount_destrier.png",
++   "kit/picture.mount_giant_boar.png",
++   "kit/picture.mount_gryphon.png",
++   "kit/picture.mount_ninth.png",
++   "kit/picture.mount_sabre_cat.png",
++   "kit/picture.mount_war_bear.png",
++   "kit/picture.mount_war_wolf.png",
++   "kit/picture.mount_wingless_drake.png",
++   "kit/pips.dot.empty.png",
++   "kit/pips.dot.filled.png",
++   "kit/plaque.land.png",
++   "kit/plate.boss_name.tall.png",
++   "kit/plate.name.mount.png",
++   "kit/plate.wallet.png",
++   "kit/portrait.knight.png",
++   "kit/portrait.mount_aurochs.png",
++   "kit/portrait.mount_destrier.png",
++   "kit/portrait.mount_giant_boar.png",
++   "kit/portrait.mount_gryphon.png",
++   "kit/portrait.mount_ninth.png",
++   "kit/portrait.mount_sabre_cat.png",
++   "kit/portrait.mount_war_bear.png",
++   "kit/portrait.mount_war_wolf.png",
++   "kit/portrait.mount_wingless_drake.png",
++   "kit/ring.medallion.png",
++   "kit/scroll.thumb.png",
++   "kit/scroll.track.rim.png",
++   "kit/scroll.track.well.under.png",
++   "kit/section.strip.gold.png",
++   "kit/tag.new.png",
++   "kit/well.art.chosen.png",
++   "kit/well.art.locked.png",
++ ]
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:41:17
+     39|     expect(letGo.length).toBeGreaterThan(0);
+     40|     const png = letGo.filter((s) => isPng(made.files.get(s.file)!)).ma…
+     41|     expect(png).toEqual(Object.keys(LEFT_AS_PNG).sort());
+       |                 ^
+     42|     for (const why of Object.values(LEFT_AS_PNG)) expect(why.length).t…
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > every other one is a lossless WebP by its header and by its name, and no row names a file that does not ship
+AssertionError: icon/icon-any-512.png: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:48:48
+     46|     for (const s of letGo) {
+     47|       if (s.file in LEFT_AS_PNG) continue;
+     48|       expect(s.file.endsWith('.webp'), s.file).toBe(true);
+       |                                                ^
+     49|       expect(isLosslessWebp(made.files.get(s.file)!), s.file).toBe(tru…
+     50|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > the index names each with the PNG it was made of, as the kit cuts it today, and with the bytes that ship; each is fewer bytes than its PNG
+AssertionError: expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:60:29
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > every pixel is the one of the PNG: the script's own check decodes each WebP again and holds it px for px
+Error: Cannot find module '/pipeline/art/ui_kit.lossless.mjs' imported from /home/user/workspace/dusk-knight/tests/world/kit/ui_kit.lossless.test.ts
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:80:21
+     78|
+     79|   it('every pixel is the one of the PNG: the script\'s own check decod…
+     80|     const script = (await import('../../../pipeline/art/ui_kit.lossles…
+       |                     ^
+     81|     const said = script.checkLossless(ROOT);
+     82|     expect(said.faults).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  22:19:52
+   Duration  6.45s (import 62%, tests 37%, transform 1%)
+

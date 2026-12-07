@@ -24,7 +24,8 @@
 // colour is worked out or typed here: each is the record's own number, and the size is checked against the
 // picture's header. The pictures: the kit's own files (references/kit/parts/), byte for byte.
 //
-// WHAT IT WRITES. public/assets/ui/kit/<name>.<png|webp>, a byte copy of the kit's file; the face under
+// WHAT IT WRITES. public/assets/ui/kit/<name>.<png|webp>, a byte copy of the kit's file (a PNG that is let go at a
+// land's load as the lossless WebP of it, the same pixels: LOSSLESS below); the face under
 // public/assets/ui/fonts/ (its licence's text beside it as fonts/OFL.txt, a byte copy of the one under assets-src/ui-kit/fonts/); and public/assets/ui/kit/register.json in the shape the screens'
 // painter reads (src/ui/kit-register.ts of the build team: `parts{}` by the layout's name with `file`, `size`,
 // `kind` frame, plate or piece, `slice` and `slice_pt`, `caps`, `states`, `from`; `originals{}` path to sha256;
@@ -710,6 +711,23 @@ export const FACE = { role: 'display', from: 'research/round7/compose/fonts/Voll
 /** My folder and what ships. */
 export const SRC = 'assets-src/ui-kit';
 export const OUT = 'public/assets/ui';
+/**
+ * THE PICTURES LET GO SHIP AS LOSSLESS WEBP (KIT 108; the lead's ruling of Dec 7, 2026, 1:33 PM MT: "B: YES, AFTER A").
+ * A picture held for the menus or for a screen over a land (HOLDS) is let go at a land's load, and its file as
+ * fetched is what stays of it through the ride (src/ui/paint.ts `browserIo`; the ledger of picture memory counts
+ * those bytes beside the land). The same pixels as lossless WebP are fewer bytes, so each such PNG ships as the WebP
+ * pipeline/art/ui_kit.lossless.mjs made of it, byte for byte, and the register names that file. This is the index
+ * of those files under assets-src/ui-kit/: each with the sha256 of the PNG it was made of, so a picture cut
+ * otherwise since is a fault of the build and never an old file shipped. No pixel moves (the script's --check).
+ * A picture of a run stays as it is: it is never let go, and its file's bytes count nowhere while it is loaded.
+ */
+export const LOSSLESS = 'lossless/index.json';
+/** The pictures let go that stay PNG, each with why. */
+export const LEFT_AS_PNG = {
+  'icon/icon-any-512.png': 'the app\'s icon: the page\'s manifest names this file by its path and its type (public/manifest.webmanifest, "image/png"), and it is an export of assets-src/ui-kit/icon/make.py held to that record byte for byte',
+};
+/** The PNG bytes of a picture as the kit cut it, where it ships as a lossless WebP; else the file as it ships. For a reader of pixels that reads PNG alone. */
+export const cutOf = (made, file) => made.asCut?.get(file) ?? made.files.get(file);
 /** The shape of the register. Raised when a reader of an older register would read it wrong. */
 export const VERSION = 1;
 /** The states the kit makes by code from the one painted piece: the rows of `states` of the styles (LR239; styles.json, `states`: a filter, an effect, a label's treatment). */
@@ -1041,7 +1059,7 @@ function glyphRow(icons, name, sha) {
   return { kind: 'glyph', by_code: true, box: [Number(box[1]), Number(box[2])], strokes, ...GLYPH_ENDS, ink: 'the label\'s colour', glyph, record: GLYPHS, record_sha256: sha, status: 'placeholder' };
 }
 
-const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 const json = (o) => `${JSON.stringify(o, null, 2)}\n`;
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -1559,7 +1577,8 @@ export function holdsOf(root, parts) {
 
 /**
  * The register and the files, in memory, out of assets-src/ui-kit/ and the layouts.
- * @returns {{ register: object, files: Map<string, Uint8Array>, faults: string[], bytes: number }}
+ * @returns {{ register: object, files: Map<string, Uint8Array>, faults: string[], bytes: number, asCut: Map<string, Uint8Array>, was: Map<string, string> }}
+ * `asCut`: the PNG of every picture that ships as its lossless WebP (LOSSLESS), by the file it ships as; `was`: that PNG's name as the kit cuts it, by the same.
  */
 export function build(root = ROOT, given = {}) {
   const faults = [];
@@ -2077,6 +2096,41 @@ export function build(root = ROOT, given = {}) {
   const held = holdsOf(root, parts);
   faults.push(...held.faults, ...letGoFaults(parts, held.askedBy));
   for (const row of Object.values(parts)) if (row.file) row.hold = held.holds.get(row.file);
+  // THE PICTURES LET GO SHIP AS LOSSLESS WEBP (LOSSLESS): the file made of the PNG as it is cut here, in its place and
+  // under its own name on every row. It is the last step of the WHOLE build alone. `given.lossless === false` is the
+  // making script's, a measure's and a test's: the kit as cut, every picture by the name its tables are keyed by.
+  // A build that is given anything else (other asks, other trims: a measure's, a test's) is the kit as cut as well,
+  // so that two such builds are told apart by what they were given and by nothing else.
+  const asCut = new Map();
+  const wasOf = new Map();
+  const whole = Object.keys(given).every((word) => word === 'lossless');
+  if (given.lossless ?? whole) {
+    const index = existsSync(join(root, SRC, LOSSLESS)) ? readJson(join(root, SRC, LOSSLESS)).files ?? {} : {};
+    const again = 'run node pipeline/art/ui_kit.lossless.mjs';
+    const [stays] = HOLDS;
+    const swapped = new Map();
+    for (const [was, hold] of [...held.holds]) {
+      if (hold === stays || !was.endsWith('.png') || Object.hasOwn(LEFT_AS_PNG, was) || !files.has(was)) continue;
+      const row = index[was];
+      const cut = files.get(was);
+      if (!row || row.from_sha256 !== sha256(cut)) { if (whole) faults.push(`${was}: let go at a land's load, a PNG, and ${SRC}/${LOSSLESS} holds ${row ? 'a WebP made of another PNG than the kit cuts now' : 'no row of it'} (${again})`); continue; }
+      const path = join(root, SRC, String(row.file));
+      if (!existsSync(path)) { faults.push(`${was}: its lossless WebP ${SRC}/${row.file} is not there (${again})`); continue; }
+      const webp = readFileSync(path);
+      if (sha256(webp) !== row.sha256) { faults.push(`${was}: ${SRC}/${row.file} is not the file ${SRC}/${LOSSLESS} holds (sha256)`); continue; }
+      if (sizeOf(webp, row.file).join() !== sizeOf(cut, was).join()) { faults.push(`${was}: ${SRC}/${row.file} is of another size than the PNG (${again})`); continue; }
+      if (files.has(row.ships)) { faults.push(`${was}: the kit ships a file ${row.ships} already`); continue; }
+      swapped.set(was, row.ships);
+      wasOf.set(row.ships, was);
+      asCut.set(row.ships, cut);
+      files.delete(was);
+      files.set(row.ships, webp);
+      held.holds.delete(was);
+      held.holds.set(row.ships, hold);
+    }
+    if (whole) for (const was of Object.keys(index)) if (!swapped.has(was)) faults.push(`${was}: ${SRC}/${LOSSLESS} holds a row of it, and the kit ${Object.hasOwn(LEFT_AS_PNG, was) ? 'leaves it as PNG (LEFT_AS_PNG)' : 'lets no such PNG go now'} (${again})`);
+    for (const row of Object.values(parts)) for (const word of ['file', 'well_mask', ...RIM_FILES.map(([w]) => w)]) if (swapped.has(row[word])) row[word] = swapped.get(row[word]);
+  }
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));
   // The soft end of a cut list is the one this script names, in kit.json as here.
@@ -2121,6 +2175,8 @@ export function build(root = ROOT, given = {}) {
   };
   for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const at = sheets.length;
+    // A picture that ships as the lossless WebP of its PNG (LOSSLESS) is traced as its PNG is: by that file's name.
+    const was = wasOf.get(path) ?? path;
     // A picture of one window's family says so on its row of the pack too (WINDOW_KEY): the picture ledger reads the
     // pack alone (src/app/doorways/picture-memory.mjs), and a window holds its own painting and none of the others'.
     const windowOf = Object.values(register.parts).find((row) => row.file === path && row[WINDOW_KEY] !== undefined)?.[WINDOW_KEY];
@@ -2143,18 +2199,18 @@ export function build(root = ROOT, given = {}) {
       continue;
     }
     // The picture of a well: made by assets-src/ui-kit/wells/make.py from its track's picture, which is its original.
-    const track = wellFiles.get(path);
+    const track = wellFiles.get(was);
     // (The mask of a track painted again larger, REDRAWN, is read on the made picture: traced as that picture is.)
-    if (track) { const [w, h] = sizeOut(track); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(`kit/${track}${path.slice(path.lastIndexOf('.'))}`, track) ?? [`${SRC}/${kit.rows[track].original}`] }; continue; }
+    if (track) { const [w, h] = sizeOut(track); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(`kit/${track}${was.slice(was.lastIndexOf('.'))}`, track) ?? [`${SRC}/${kit.rows[track].original}`] }; continue; }
     // A picture of a rim: made by assets-src/ui-kit/rims/make.py from its track's picture and the shape of its well: traced as the track is.
-    const rim = rimFiles.get(path);
+    const rim = rimFiles.get(was);
     if (rim) { const [w, h] = rim.size; frames[`${path.slice('kit/'.length, path.lastIndexOf('.'))}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(shipsAs(rim.track), rim.track) ?? [`${SRC}/${kit.rows[rim.track].original}`] }; continue; }
     // An export of the app's icon: made by assets-src/ui-kit/icon/make.py from the take and the picked original.
-    const cut = iconFiles.get(path);
+    const cut = iconFiles.get(was);
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
     const [w, h] = sizeOut(name);
-    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(path, name) ?? [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
+    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(was, name) ?? [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
     packer: PACKER,
@@ -2167,7 +2223,7 @@ export function build(root = ROOT, given = {}) {
   files.set('pack.json', Buffer.from(json(pack)));
   let bytes = 0;
   for (const b of files.values()) bytes += b.length;
-  return { register, files, faults, bytes, sources };
+  return { register, files, faults, bytes, sources, asCut, was: wasOf };
 }
 
 const walk = (dir, under = '') => (existsSync(dir) ? readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), `${under}${n}/`) : [`${under}${n}`])) : []);

@@ -250,7 +250,8 @@ export function planOf(W, H, rows, scale, { larger = false, short } = {}) {
 
 /** The plan of the whole kit, measured on the kit with no trim. */
 export async function planOfKit(root = ROOT) {
-  const made = build(root, { trim: {}, redrawn: {} });
+  // (`lossless: false`, here and at every build of this script: the kit as it is cut, by the names its tables are keyed by, before a picture let go ships as its lossless WebP, pipeline/art/ui_kit.mjs LOSSLESS.)
+  const made = build(root, { trim: {}, redrawn: {}, lossless: false });
   if (made.faults.length > 0) throw new Error(`the kit has faults: ${made.faults[0]}`);
   const parts = made.register.parts;
   const { windows, draws } = await drawsOf(root, made);
@@ -364,7 +365,7 @@ async function main(argv) {
   // --where <file> ...: every layout that draws each of these files, by window (the scale and the element's
   // box in px of the window), as JSON on the standard output: read by the trim's proof sheet.
   if (argv.includes('--where')) {
-    const made = build(ROOT);
+    const made = build(ROOT, { lossless: false });
     const { windows, draws } = await drawsOf(ROOT, made);
     // (a part's name or a file it ships as)
     const names = argv.slice(argv.indexOf('--where') + 1);
@@ -393,7 +394,7 @@ async function main(argv) {
   const plain = (rows, keys) => JSON.stringify(Object.fromEntries(Object.entries(rows ?? {}).map(([f, r]) => [f, Object.fromEntries(keys.map((k) => [k, k === 'rows' ? Object.fromEntries(Object.entries(r.rows ?? {}).map(([n, v]) => { const { well: _well, ...numbers } = v; return [n, numbers]; })) : r[k]]))])));
   const PLAN = ['take', 'take_sha256', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'rows'];
   if (plain(asked.redrawn, PLAN) !== plain(again.rows, PLAN)) faults.push(`${SRC}/${REDRAWN} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/redrawn/make.py)`);
-  const made = build(ROOT);
+  const made = build(ROOT, { lossless: false });
   for (const f of made.faults) faults.push(f);
   const parts = made.register.parts;
   const { draws } = await drawsOf(ROOT, made);
@@ -429,7 +430,7 @@ async function main(argv) {
       for (const [file, d] of ds) for (const [key, p] of Object.entries(d.places ?? {})) out.set(`${file} ${key}`, p.rect.map((v) => v.toFixed(BOX_PLACES)).join(', '));
       return out;
     };
-    const [with_, without] = [boxes(draws), boxes((await drawsOf(ROOT, build(ROOT, { redrawn: {} }))).draws)];
+    const [with_, without] = [boxes(draws), boxes((await drawsOf(ROOT, build(ROOT, { redrawn: {}, lossless: false }))).draws)];
     placesHeld = with_.size;
     const other = [...new Set([...with_.keys(), ...without.keys()])].filter((k) => with_.get(k) !== without.get(k));
     if (other.length > 0) faults.push(`${other.length} places of the page are laid in another box with the pictures painted again than with the record's (the first: ${other[0]}: [${without.get(other[0]) ?? 'no place'}] with the record's, [${with_.get(other[0]) ?? 'no place'}] with them)`);

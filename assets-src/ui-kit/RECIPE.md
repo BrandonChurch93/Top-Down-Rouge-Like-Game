@@ -2,6 +2,18 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 108: THE PICTURES THE KIT LETS GO SHIP AS LOSSLESS WEBP (written 4:02 PM MT by the clock, Dec 7, 2026); nothing generated, no take, no model, no call of a picture tool, no pixel changed
+
+The lead's ruling of Dec 7, 2026, 1:33 PM MT on the kit builder's read: "B: YES, AFTER A, as a second sha over A that can wait a round by itself."
+
+Made by code alone: `node pipeline/art/ui_kit.lossless.mjs` reads every PNG the kit cuts whose hold is `menus` or `over` (let go when a land is loaded; its file as fetched is what stays through the ride), but the one `LEFT_AS_PNG` of `pipeline/art/ui_kit.mjs` names (the app's icon of 512 px, which the page's manifest names by path and type), and writes each as a WebP: Pillow 13.0.0 on libwebp 1.6.0, `lossless=True, exact=True, method=6, quality=100`. Each file is read back and held to its PNG px for px by Pillow and, apart from it, by this repo's own PNG reader (`pipeline/art/lib/png.mjs`), the two as one sha256 of the RGBA bytes.
+
+MEASURED by the script at the making: 100 files; 12,112,003 B as PNG, 8,591,314 B as WebP, 3,520,689 B fewer (hold `menus`: 66 files, 9,486,405 to 6,749,008 B; hold `over`: 34 files, 2,625,598 to 1,842,306 B). No picture of a window's own among them, so the figure is the same in the four windows.
+
+The files: `assets-src/ui-kit/lossless/kit/<name>.webp`, the index `assets-src/ui-kit/lossless/index.json` (each with the sha256 and bytes of the PNG it was made of, and its own). The kit ships each byte for byte in place of the PNG and names it on its rows (`pipeline/art/ui_kit.mjs` `build`, LOSSLESS); a PNG cut otherwise since is a fault of the build, never an old file shipped. A picture of a run stays as it is. A picture the kit holds as a WebP already (16 of the let-go ones) is not touched.
+
+The status of each picture is its own row's, unchanged: a working picture is a working picture still.
+
 ## KIT 106: AN OFFER, NOT CUT IN: THE NAME PLATE OF THE BOSS'S BAR WITH POINTED ENDS, ITS STUDS AT THEIR OWN SIZE AND ONE RIM (written 1:03 PM MT by the clock, Dec 7, 2026, AFTER the cut: the picture is of 12:47 PM MT by its file's time); nothing generated, no take, no model, no call of a picture tool
 
 The lead's order of Dec 7, 2026, 12:39 PM MT: "NEXT, ONE SHEET AND NOTHING BUILT: one offer of the boss name plate at the same outer height and with a lit face no smaller than KIT 105, that carries the pointed ends and the diamond studs of the approved picture and ONE rim in place of the double rim, laid beside KIT 105 and the approved picture in the four windows at true size, with the bytes it would cost; a new cut of the kept painting if that can give it, else at most ONE generated take, and say which. Your own list of faults first." And of 12:48 PM MT, after my word that the approved plate's studs are round domes: "YES, ROUND GOLD DOMES as the plate of the approved UI2-1 has them, the kept paintings own studs at their own size, your pick. My word diamond was wrong ... Pointed ends and the one thin rim as you read them. The ONE sheet about 3:00 PM, a new cut by code, no generated take: taken."

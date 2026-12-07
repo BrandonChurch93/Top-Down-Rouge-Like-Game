@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, cutOf as kitCutOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
@@ -91,7 +91,11 @@ type Trimmed = { trimmed?: { from: [number, number] } };
  * that was cut at (`from`) and what the record's row held (`before`): as cut, it is the record's file too
  * (tests/world/kit/ui_kit.redrawn.test.ts holds the made picture and its row). */
 type Redrawn = { redrawn?: { from: [number, number]; of: string; before: Record<string, unknown> } };
-const asCut = (row: { file: string }): Uint8Array | undefined => ((row as Trimmed).trimmed === undefined && (row as Redrawn).redrawn === undefined ? files : untrimmed).get(row.file);
+/** A PICTURE LET GO AT A LAND'S LOAD SHIPS AS THE LOSSLESS WEBP OF ITS PNG (KIT 108; pipeline/art/ui_kit.mjs LOSSLESS;
+ * tests/world/kit/ui_kit.lossless.test.ts holds it px for px): as cut it is that PNG (`cutOf`), under the PNG's name (`made.was`). */
+const cutOf = (file: string): Uint8Array | undefined => (kitCutOf as (made: unknown, file: string) => Uint8Array | undefined)(made, file);
+const wasOf = (file: string): string => (made as unknown as { was?: Map<string, string> }).was?.get(file) ?? file;
+const asCut = (row: { file: string }): Uint8Array | undefined => ((row as Trimmed).trimmed === undefined && (row as Redrawn).redrawn === undefined ? cutOf(row.file) : untrimmed.get(wasOf(row.file)));
 /** The size a row's picture was cut at: its own, or what its row says it was before the trim or before it was painted again. */
 const sizeCut = (row: { size: [number, number] }): [number, number] => (row as Trimmed).trimmed?.from ?? (row as Redrawn).redrawn?.from ?? row.size;
 /** The height a piece cut again from its take is made at (assets-src/ui-kit/trim/asked.json, `recut`: its widest draw). */
@@ -621,7 +625,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(b.take, name).toBe(binds[CUT[0]!]!.take);
       picked ??= decodePng(readFileSync(join(ROOT, SRC, b.take)), b.take) as { width: number; height: number; data: Uint8Array };
       // Pixel for pixel a box of it: the piece's every px is the picture's px at one place, the same for all of them.
-      const cut = decodePng(Buffer.from(files.get(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
+      const cut = decodePng(Buffer.from(cutOf(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
       expect([cut.width, cut.height], name).toEqual(row.size);
       const places: string[] = [];
       for (let y0 = 0; y0 + cut.height <= picked.height && places.length < 2; y0++) for (let x0 = 0; x0 + cut.width <= picked.width && places.length < 2; x0++) {
@@ -702,7 +706,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       const rings = holds.map((held) => outline.outlines[held]!);
       expect(rings.every((ring) => Array.isArray(ring) && ring.length > 0), `${name}: its outlines ${holds.join(', ')}`).toBe(true);
       expect(outline.picture, name).toBe(b.take);
-      const cut = decodePng(Buffer.from(files.get(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
+      const cut = decodePng(Buffer.from(cutOf(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
       const [x0, y0] = placed.get(name)!;
       // THE BOX HOLDS HIM WHOLE: every point of the outlines lies in the box, deeper than the cleared rim from each side.
       const points = rings.flat();
