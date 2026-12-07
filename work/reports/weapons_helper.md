@@ -2,6 +2,53 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE CINDER HATCHETS: A TEST HOLDS THE QUIVER'S CAP ON ONE FOE, ONE COMMIT OVER 4d503a59 (Dec 7, 2026, 4:01 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. NO src IN THIS COMMIT, so no ride moves: the diff is one test added
+to tests/sim/weapons/cinder_hatchets.test.ts and this section. No ride stored by me.
+
+The order (lead, 3:58 PM): "Pick (5): YES, build the test of the cap of the Cinder Hatchets (two hatchets on one
+body), red first by the cap line cut, ONE sha over 4d503a59". Before it the Cinder Hatchets were the one weapon of
+the nine with no test of `quiver_extra_same_target_cap` (section below: its cap line cut, 10 files and 685 tests
+stayed green).
+
+THE TEST: 'Quiver's cap on one foe: a body more extra hatchets of one volley meet than
+quiver_extra_same_target_cap takes the cap of them, and the hatchet that passes it by still strikes a body it alone
+meets', in the describe 'the Cinder Hatchets: Quiver and Fletching'.
+- The bed, every figure from the data (the row's count and fan, the weapon's radius and range, the Quiver's extras
+  at its last rank, the cap, the share): the Quiver's extras of the left side fly the fan's spacing apart. A body
+  is laid between the first `cap + 1` of them on a line through the knight, at the distance radius / sin(their
+  spread), so that each of them holds it and no other hatchet of the volley does; a lone body is laid far out
+  (range less radius) on the line of the last of them.
+- The bed checks itself before the weapon is run: the hatchets of the volley whose line holds the body are those
+  `cap + 1` extras and no other; the lone body is held by the last of them alone; the side has more extras than
+  the cap.
+- Asked: the body takes `quiver_extra_same_target_cap` hits, each the row's damage times the Quiver's share; the
+  lone body takes one hit at the share (the plan's "unused extras can still hit other enemies",
+  game-plan/BALANCE-build.md l.24).
+
+MEASURED, each on the tree of this commit less this section (the section is the commit's one other path; the
+same runs repeated on the sha itself are in my mail), 4:00 to 4:01 PM:
+- RED FIRST, 4:00:24 PM: the cap line of src/sim/weapons/cinder_hatchets.ts cut
+  (`sed -i "/>= num('quiver_extra_same_target_cap')) continue;/d"`, 1 line), `npx vitest run
+  tests/sim/weapons/cinder_hatchets.test.ts`: 40 tests, 1 failed, 39 passed; the failed one is the new test,
+  "AssertionError: expected 2 to be 1" on the body's hits. The line put back (`git checkout --`), the same command:
+  40 of 40, 4:00:31 PM.
+- At field_zoom_start 1.00 (laid in the working tree, put back after, never committed): 40 of 40.
+- `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0 (dist removed after).
+- main read by `git ls-remote origin main` at 4:01 PM: d84a114ef638213131950148c2f37b699f84ab89, the head already
+  under 4d503a59.
+
+NOT RUN on this sha at the hand-in: the whole weapons folder at both views and the quick list (MEASURED on
+4d503a59's tree, section below; this commit adds one test to one test file and no src), the whole npm test,
+tests/scenes, tests/world, players-ride.
+
+STATED, not measured: the bed is laid for the weapon's first row (rank 1, base form) as the other tests of that
+describe are; the cap line is one line shared by every rank and form, so the cut reddens it there.
+
+PICKS: none new. The test names the bearing of an extra hatchet by the same rule the test above it uses
+(left first, the fan's spacing beyond the edge), read from the weapon's code, not from the plan: STATED.
+
 ## THE COMET FLAIL'S QUIVER BALLS TAKE THE FIREBALL'S RULE, ONE COMMIT OVER 1fbb5d11, MAIN d84a114e (T57) MERGED UNDER IT (Dec 7, 2026, 3:55 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. A MOVER OF EVERY RIDE WITH THE COMET FLAIL AND A QUIVER, from its
