@@ -18,6 +18,8 @@
 //     1.00 s | Combined per-kill weapon heals, not Halo."
 //   BALANCE.md l.77, `food_heal`: "Health it gives back."; the setting `full_build_heal`, a share of his
 //     maximum health.
+//   game-plan/GAME-PLAN-exact-rules.md l.95, G2: "Rise again spends a `revive_charges` use and restores
+//     `revive_health` of maximum."
 //   The contract, src/sim/contract/types.ts (RunStart.keptAlive): "while it is on a hit lands, is counted and
 //     is sent as it is ... but the knight's health never falls under 1".
 //
@@ -41,12 +43,14 @@
 //      carried weapon's to no more than `kill_heal_cap_per_s` so; food's each to no more than `food_heal`;
 //      the full build's to no more than `full_build_heal` of his maximum. A heal of another source stops
 //      the ask by name.
+//   5. a rise (the event `revived`) finds him at nothing and leaves him at `revive_health` of his maximum.
 // The file stops by name where BALANCE-build.md no longer writes the two formulas of a hit in code marks, or
 // no longer gives a cap's rolling window on its row, or the contract no longer names the floor.
 //
 // NOT asked: a hit turned away before it lands (a block, the safety: no event tells one; the safety is
 // tests/data/rider-hit-push-in-play.test.ts's); how much a mutation or a weapon asks to heal under its cap;
-// the Revive (a ride kept alive meets none); the parts of his Armour and his maximum (the build's own tests).
+// what a rise does beside his health (tests/data/revive-in-play.test.ts); the parts of his Armour and his
+// maximum (the build's own tests).
 // No number of the game is typed.
 import { readFileSync } from 'node:fs';
 import { expect } from 'vitest';
@@ -75,11 +79,12 @@ const MUTATION_CAP = 'mutation_heal_cap_per_s';
 const KILL_CAP = 'kill_heal_cap_per_s';
 const FULL_BUILD = 'full_build_heal';
 const FOOD = 'food_heal';
+const REVIVE_HEALTH = 'revive_health';
 /** How near a number stands to what is asked, in health: for the order sums are taken in. */
 const NEAR = 1e-9;
 
 /** One hit or one heal as its event tells it. */
-export type Told = { kind: 'hit'; class: string; raw: number; taken: number; attack: string } | { kind: 'heal'; amount: number; source: string };
+export type Told = { kind: 'hit'; class: string; raw: number; taken: number; attack: string } | { kind: 'heal'; amount: number; source: string } | { kind: 'rise' };
 
 /** One step of the ride on which his health, his maximum or an event of his health moved. */
 export interface KnightStep {
@@ -126,6 +131,7 @@ export class KnightWatch {
     for (const e of events) {
       if (e.type === 'riderHit') told.push({ kind: 'hit', class: e.class, raw: e.raw, taken: e.taken, attack: e.attack });
       if (e.type === 'riderHealed') told.push({ kind: 'heal', amount: e.amount, source: e.source });
+      if (e.type === 'revived') told.push({ kind: 'rise' });
     }
     const r = this.state.rider;
     const d = this.state.build.derived;
@@ -161,6 +167,8 @@ export interface KnightTally {
   regenExact: number; regenFilled: number;
   /** Steps on which his maximum rose. */
   raised: number;
+  /** Rises from nothing (the event `revived`). */
+  risen: number;
   /** How far his maximum stood under his build's before the first step (the first step raises it). */
   startedUnder: number;
   floor: number;
@@ -215,7 +223,7 @@ export function askKnight(watch: KnightWatch, keptAlive: boolean): KnightTally {
   const crushingCap = number('crushing_cap_share');
   const windows = { mutation: windowOf(MUTATION_CAP), kill: windowOf(KILL_CAP) };
   const mutationSource = mutationId('');
-  const tally: KnightTally = { hits: 0, lessened: 0, capped: 0, shared: 0, held: 0, heals: new Map(), regenSteps: 0, regenMost: 0, regenExact: 0, regenFilled: 0, raised: 0, startedUnder: 0, floor, windows, least: Infinity };
+  const tally: KnightTally = { hits: 0, lessened: 0, capped: 0, shared: 0, held: 0, heals: new Map(), regenSteps: 0, regenMost: 0, regenExact: 0, regenFilled: 0, raised: 0, risen: 0, startedUnder: 0, floor, windows, least: Infinity };
   const heal = (kind: string, amount: number): void => {
     const h = tally.heals.get(kind) ?? { count: 0, sum: 0, mostInWindow: 0 };
     h.count += 1; h.sum += amount;
@@ -270,6 +278,11 @@ export function askKnight(watch: KnightWatch, keptAlive: boolean): KnightTally {
         const stands = Math.max(Math.min(hp, floor), left);
         if (stands > left) tally.held += 1;
         hp = stands;
+      } else if (t.kind === 'rise') {
+        // G2: "restores `revive_health` of maximum"; a rise is of a knight at nothing.
+        expect(hp, `${where}: a rise of a knight who stands at ${hp}`).toBe(0);
+        hp = s.maxAfter * number(REVIVE_HEALTH);
+        tally.risen += 1;
       } else {
         expect(t.amount, `${where}: a heal of "${t.source}" that gives nothing`).toBeGreaterThan(0);
         expect(t.amount, `${where}: a heal of "${t.source}" gave ${t.amount} where he lacked ${s.maxAfter - hp}`).toBeLessThanOrEqual(s.maxAfter - hp + NEAR);
@@ -329,5 +342,5 @@ export function knightTold(t: KnightTally): string {
   const heals = [...t.heals].map(([kind, h]) => `${h.count} of a ${kind} giving ${h.sum.toFixed(2)}${h.mostInWindow > 0 ? ` (at the most ${h.mostInWindow} in a window)` : ''}`).join(', ') || 'none';
   return `${t.hits} hits took what the plan's formula gives (${t.lessened} lessened by Armour, ${t.shared} of them to the plan's share, ${t.capped} by the cap of a Crushing one, ${t.held} leaving him at the floor ${t.floor}); `
     + `heals: ${heals}; windows of ${t.windows.mutation} s and ${t.windows.kill} s; ${t.regenSteps} steps of regeneration (at the most ${t.regenMost}; ${t.regenExact} asked to the number, ${t.regenFilled} of them filling what he lacked); `
-    + `${t.raised} rises of his maximum${t.startedUnder !== 0 ? ` (before the first step it stood ${t.startedUnder} under his build's)` : ''}; his health at the least ${t.least}`;
+    + `${t.risen > 0 ? `${t.risen} rises from nothing; ` : ''}${t.raised} rises of his maximum${t.startedUnder !== 0 ? ` (before the first step it stood ${t.startedUnder} under his build's)` : ''}; his health at the least ${t.least}`;
 }
