@@ -7,7 +7,35 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
-## THE LEAD'S QUESTION D: A GIANT DOES NOT TAKE THE CAP OF A BOSS'S HIT; the measure and the rule, on main 6315bbcc; written Dec 6, 2026, 9:13 PM MT (sandbox clock by `TZ=America/Boise date`)
+## A LOOK, IN NO ROUND: THE SIEGE-BREAKER OGRE (LA1.1, THE LAST BOSS OF THE FIRST LEVEL, AT 10:00), ITS THREE ATTACKS AT 60 A SECOND; written Dec 6, 2026, 9:21 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+The lead's YES of 8:19 PM (4). Nothing of it is in a commit but this block; the files lie under out/work/mail/ogre/ (git ignores it): four clips, four sheets, four whole views.
+
+**How it was made.**
+- The judged ride of the repo, judged/la1-1-none-seed-20261202-wide.json, read only. Four clips by `npm run view -- --replay ... --tick <step> --clock step --window wide --clip <s> --no-still --keep-frames`, each PASS, each ALONE (a chain of mine ran clip, sheet, still and the deleting one after another; I polled and ran nothing beside):
+  - Breaker Charge 1: steps 43600 to 43839 (world ticks 42890 to 43129), 240 pictures, 8:12 to 8:16:03 PM, sha256 93d75ed1e03f.
+  - Quake Stomp 1: steps 43900 to 44139 (ticks 43190 to 43429), 240 pictures, 8:17:11 to 8:20:20 PM, ca74b407dfd6.
+  - Breaker Charge 2, the one that hits the knight: steps 44225 to 44344 (ticks 43515 to 43634), 120 pictures, 9:12:53 to 9:14:48 PM, 3fc9b3570938.
+  - Overhead Smash 1: steps 44420 to 44599 (ticks 43710 to 43889), 180 pictures, 9:14:56 to 9:17:28 PM, 8add238421d8.
+- WHICH BUILD: the first two on the build of aa73b7e9's src (made 8:05 PM), the last two on the build of main 6315bbcc (made 8:23 PM). The two trees differ by work/PICKS.md alone (MEASURED by `git diff --stat`), so the names and the titles say "trial t54 aa73b7e9" on all four; the game is the landed one.
+- EVERY STILL: a kept picture of a clip, drawn by the recorder through the capture door (`gamePng`, alpha 1) at its own whole step, the interface on, Flashing on. None by window.game.draw().
+- THE FOUR SHEETS, MEASURED by the script that made them (out/work/fox/sheet.mjs): each "PASS 10 crops ... each different from every other (sha256 of its pixels)": 6245ce7e795c (Charge 1), 60e183942fc1 (Stomp), 22196eb50e55 (Charge 2), 77d51bd7719c (Smash).
+- DISK: at most 1.2 GB of kept pictures at a time, deleted after each sheet; free 3,430 MB after, never under 2,315 MB. The chain was stopped by me at 8:21 PM for the lead's (1) and taken up at 9:12 PM.
+
+**What the scouts read (STATED: probes of mine over the ride's own states, out/work/fox/acts.mjs and out/work/ogre/lane.mjs, held by no test).**
+- Breaker Charge 1: tell at world tick 42909 for 78 ticks, strike 42987 for 14 ticks, recovery 43001 to 43108 (108 ticks). The bag of the fight says `lane` 1.738 L and `toWall` true; the ogre ran 1.74 L.
+- Quake Stomp 1: tell 43205 for 72 ticks, strike 43277 for 60, recovery to 43403. Overhead Smash 1: tell 43723 for 60, strike 43783 for 9, recovery to 43863; the ring's centre 2.6 L from the ogre's centre, radius 2 L (the card: "centred 1.8 L ahead of its front edge").
+- Breaker Charge 2: tell 43524 for 66 ticks, strike 43590 for 3 ticks; `lane` 0.349 L, `toWall` true; the knight's health 130 to 110.005 at the strike's first tick.
+
+**What the pictures show (STATED, by my eye).**
+- A. ALL THREE WIND-UPS ARE DRAWN AND READ, each mark laid from the first tick of its tell with a fill that runs to the strike. The charge: the club comes off the shoulder and is levelled like a ram. The stomp: a disc with a wedge left open, and at the strike a band that runs outward with the same wedge open; the knight stood in the wedge. The smash: the club goes up overhead and comes down, the ogre turned to the ring.
+- B. THE OGRE FACES ITS AIM AND STANDS through each tell and recovery; in the charge it runs along its lane.
+- C. NOT UNDER THE BARS: its centre 644 px or more down the window in all four spans.
+- D. A HIT ON THE OGRE IS THE CAPPED PULSE (the block below: mean share to white 0.320); his drawing reads in every picture.
+- E. THE HIT ON THE KNIGHT READS: the knight goes white with a dark rim for the 3 ticks of the strike and a gold spark stands between the two; the health bar drops.
+- F. BOTH CHARGES OF THIS RIDE ARE CUT SHORT BY THE RUBBLE THAT LIES IN THE RING, and the lane's mark then does not say which way the run goes. The card gives the lane 1.6 L wide and "8 L long or to the ring wall if that is nearer" (kit card B1); the rules end it at a solid as at the wall (src/sim/boss/index.ts, runLane, l.2457 to 2485, with its PICKS, BALANCE-feel.md l.326). In Charge 1 the lane is 1.74 L long and 1.6 L wide: a rounded square. In Charge 2 it is 0.35 L long and 1.6 L wide: a bar that lies ACROSS the aim, and by the eye it reads as a lane running the other way. Only the fill's sweep says the way. The Wall Stun after it (a blue star, 108 ticks) reads. Whether a mark shorter than it is wide should be drawn another way is the lead's and the effects painter's; a whole 8 L charge is in no picture of mine (UNKNOWN how it reads).
+
+## THE LEAD'S QUESTION D: A GIANT DOES NOT TAKE THE CAP OF A BOSS'S HIT; the measure and the rule, on main 6315bbcc; written Dec 6, 2026, 9:12 PM MT (sandbox clock by `TZ=America/Boise date`: 9:12:52 PM at its commit; a first writing of this line said 9:13 PM, a minute ahead, a slip, put right here)
 
 The lead's 8:19 PM (3): "MEASURE on one picture at the peak of the flash how far the body goes to white (the mean share on the pixels of his body) and READ which rule draws it (file and line) and whether a giant takes the cap". Said to the lead first, 9:12 PM, with the sheet. Nothing of it is in a commit but this block.
 
