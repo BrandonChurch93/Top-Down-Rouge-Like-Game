@@ -1,0 +1,28 @@
+READER 6, THE CAPTAIN'S SMALL BAR on T52's joined head 797e71729274bd59c1f731250efa93e05b2f2d06 (tree 810cb2678973854ca7ef8126934790d49d2be636). Clock read 9:26 AM MT, Dec 6, 2026. A reading; nothing changed, committed or pushed; git status 0 lines.
+
+WHERE HE STANDS (MEASURED, by playing the ride through the rules step by step with a scratch reader of my own outside the repo)
+- The ride: level LA1.1, rider none, seed 0, made by the riders' command of today: node bots/run.mjs --level LA1.1 --seeds 1 --rider none (one ride; its file is out/work/bots/LA1.1/none/seed-0.json, sha256 798353f5fddc0780..., 41266 steps, ends in clear at tick 40497, data de035cc1).
+- The Ironclad Captain (body enemy_la1_ironclad_captain, form namedElite, id 1242) is on the field from step 20894 to step 22555 (world ticks 20594 to about 22170; the HUD's clock reads 05:02 at step 21134 and 05:11 at step 21674, read off the stills). He comes with health 394 of 718, STATED by the rules' state, not by me why.
+- The still: step 21674 (world tick 21312, second 361.23, the clock at 05:11), by the view tool on the built page: node tools/view.mjs --replay out/work/bots/LA1.1/none/seed-0.json --tick 21674 --window wide,ipad. He stands in a tell, 6.27 L right and 1.22 L under the knight, health 336 of 718. The iPad's still carries the tool's own word that the field's edges are the recording window's.
+- Two more of the computer for the eye: step 21974 (he recovers, no ring about him) and step 21134 (he is one white shape: the hit's flash).
+
+HIS BAR, READ BY THE RULE (MEASURED at step 21674; window pixels)
+| | computer | iPad |
+| the bar's painted box (frame, pointed ends) | x1413..1505, y518..534: 93 by 17 | x1668..1799, y737..760: 132 by 24 |
+| the well inside the frame, on the middle row | x1418..1500: 83 px | x1675..1793: 119 px |
+| frame left / right of the well | 5 / 5 | 7 / 6 |
+| frame over / under the well | 4 / 4 (y518..521; y531 hairline and y532..534) | 6 / 5 (y737..742; y756..760) |
+| the red fill | x1418..1455, y522..530: 38 px of 83 = 45.8 percent | x1675..1729, y743..755: 55 px of 119 = 46.2 percent |
+| his health by the rules | 336 of 718 = 46.8 percent (38.8 px) | the same (55.7 px) |
+| the bar's middle against his own ring's middle | 1459.0 against 1458.5 | 1733.5 against 1733.5 |
+- So: the fill stands in the middle of its frame within 1 px on every side, it reads his health within 1 px, and the bar stands over his middle within 1 px, in both windows. NO FAULT of placing in the bar itself.
+- It is the same bar the plain elite wears (the elite boar raider in the same still: the frame's top line 79 px long on both, computer). Whether a named elite should read apart from a plain one by his bar: not mine to say; no line of the plan read by me.
+- Only looked: at step 21974 the bar stands clean over him, nothing under it. At step 21134 he is a white shape (the flash) and the hit's number 16 stands over the bar's left half, clear of it.
+
+ONE FAULT, in kit/FAULTS.md's form
+| # | View | Place | Kind | Grave | Crop | Seen on | State | Note |
+| R6-5 | LA1.1 seed 0, step 21674, computer and iPad | the Captain's bar: computer x1400..1522 y513..543, iPad x1649..1809 y730..773 | parts pass through each other | middle (seen at once at true size) | reader6_T52joined_captain_bar.png, first two crops | 797e7172 | open | His bar lies on the top of his own tell's ring. MEASURED: the ring's middle is x1458.5 y662.5 with a radius of 141.5 px on the computer (x1733.5 y937.5, 201.5 px on the iPad), so its top stands at y521 (y736), and the bar's rows are y518..534 (y737..760): the ring's top dash runs under the bar and its two dark ends stick out left and right of the frame like wings of the bar. It is no chance of this step: bar and ring share one middle, and the ring's reach is the bar's height over him, so it holds whenever he shows this ring. Whose it is (the mark's reach, or the bar's height over a body): yours to route. |
+
+DISK AND WHAT I CLEARED: 2.4 GB free (MEASURED). I dropped the ride file of seed 1 and two stills I no longer cite; they are small (under 12 MB together). The six stills and the ride files were never the weight. What would free room for the second head's walk: the last trial's walk of 46a3f3e0 in my scratch (t52g and its sandbox copy, 1.0 GB), which the joined head's walk replaces. I told you I would ask before dropping it: MAY I? Without it the second head's build and walk will take me near the 2 GB line.
+
+FILES with this mail: the sheet of six crops; the two whole stills of step 21674 (computer 1920 by 1080, iPad 2048 by 1536).

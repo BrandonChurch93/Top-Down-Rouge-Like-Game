@@ -100,7 +100,8 @@ function held(list: DrawItem[], where: string): void {
 describe('the Greatsword\'s sector is listed once more on the ground under the danger marks, as its reach', () => {
   it('names the one row, the sword\'s look by the rules\' own id with the kind of a sector, a word that is no danger mark\'s, and no row of another list', () => {
     expect(SWORD_LOOK).toBe(greatsword.id);
-    expect(SHAPES_REACH_UNDER_THE_MARKS.map(([look, shape]) => `${look} ${shape}`)).toEqual([`${greatsword.id} sector`]);
+    // The sword's one row; the list holds the Lance's lane beside it since T54 (lance-band-ground.test.ts).
+    expect(SHAPES_REACH_UNDER_THE_MARKS.filter(([look]) => look === SWORD_LOOK).map(([look, shape]) => `${look} ${shape}`)).toEqual([`${greatsword.id} sector`]);
     expect(isShapeReachUnderTheMarks(greatsword.id, 'sector')).toBe(true);
     expect(isShapeReachUnderTheMarks(greatsword.id, 'circle')).toBe(false);
     expect(isShapeReachUnderTheMarks(knightLance.id, 'sector')).toBe(false);
@@ -108,7 +109,8 @@ describe('the Greatsword\'s sector is listed once more on the ground under the d
     for (const [look, shape] of SHAPES_REACH_UNDER_THE_MARKS) {
       expect(GROUND_SHAPE_LOOKS, look).not.toContain(look);
       expect(isShapeUnderTheMarks(look, shape), look).toBe(false);
-      expect(isShapeUnderTheKnight(look, shape), look).toBe(false);
+      // The sword's cut stays over the knight; the Lance's thrust stays under him, where its own row has it.
+      if (look === SWORD_LOOK) expect(isShapeUnderTheKnight(look, shape), look).toBe(false);
     }
     // The lead's bound: the word is no word of a danger mark.
     expect(DANGER_MARK_KINDS as readonly string[]).not.toContain(SHAPE_REACH);
