@@ -1144,6 +1144,8 @@ const FILL_HAIR_PX = 1e-6;
 const LINE_FRAMES = new Set((tailPlates as unknown as { lines: string[] }).lines);
 /** THE PLATES ON WHOSE BOTTOM SHADE A TAIL MAY STAND (src/ui/tail-plates.json `shade`: the dark strip of a card's name). */
 const SHADE_PLATES = new Set((tailPlates as unknown as { shade: string[] }).shade);
+/** The plates whose lit face fades to its foot (src/ui/tail-plates.json `fades`: the chest's tall ribbon): a clear row of such a face is a row wholly on it (`litRows`). */
+const FADE_PLATES = new Set((tailPlates as unknown as { fades: string[] }).fades);
 /** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`), each as its screen and its part. */
 const BOXED_PLATES = new Set(Object.entries((tailPlates as unknown as { boxed: Record<string, string[]> }).boxed).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
 /** A letter or a figure: what a word must hold to have a capital's height to stand by. */
@@ -1203,10 +1205,15 @@ export const FACE_ROW_SHARE = 0.4;
 
 /**
  * THE ROWS OF A PLATE'S LIT FLAT FACE, WHOLE, as a reader counts them on the still: the first row that is the
- * face's from its top on, and the last row of which more than `FACE_ROW_SHARE` is the face's.
+ * face's from its top on, and the last row of which more than `FACE_ROW_SHARE` is the face's. OF A FACE THAT
+ * FADES TO ITS FOOT (`whole`; the plates of src/ui/tail-plates.json `fades`, `FADE_PLATES`) the last row is the
+ * last one WHOLLY on the face (the lead's word of Dec 6, 2026, 6:44 PM MT on the kit builder's pick: "a clear
+ * row is a whole row of the still, the half row of the table of G3 does not stand"): such a face is at its
+ * foot already darker than beside its letters, so a row that is half the face's and half the shade's under it
+ * is more than 4 levels under the face's own light and no row of it.
  */
-export function litRows(face: { top: number; foot: number }): { first: number; last: number } {
-  return { first: Math.ceil(face.top - FILL_HAIR_PX), last: Math.ceil(face.foot - FACE_ROW_SHARE - FILL_HAIR_PX) - 1 };
+export function litRows(face: { top: number; foot: number }, whole = false): { first: number; last: number } {
+  return { first: Math.ceil(face.top - FILL_HAIR_PX), last: (whole ? Math.floor(face.foot + FILL_HAIR_PX) : Math.ceil(face.foot - FACE_ROW_SHARE - FILL_HAIR_PX)) - 1 };
 }
 
 /**
@@ -1448,12 +1455,13 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     const tail = deepTail(size, item.weight);
     const face = tail === null ? null : kit.face(plate);
     if (tail === null || face === null) return;
-    const lit = litRows(face);
+    const fades = plate.kind !== 'text' && plate.piece !== undefined && FADE_PLATES.has(plate.piece.part);
+    const lit = litRows(face, fades);
     // (ii) So many rows short of 2 clear under a tail: the line is the highest that leaves exactly 2, and no higher.
     // A TAIL MAY STAND ON THE BOTTOM SHADE of the plates so named (`SHADE_PLATES`; the lead's ruling of 10:06 AM MT on the chest's name strips: "so long as
     // 2 dark rows or more stay between it and the gold line"): there the clear rows are counted to the last row of the ground, not of the lit face.
     const ground = plate.kind !== 'text' && plate.piece !== undefined && SHADE_PLATES.has(plate.piece.part) ? kit.ground(plate) : null;
-    const last = ground === null ? lit.last : litRows({ top: face.top, foot: ground.foot }).last;
+    const last = ground === null ? lit.last : litRows({ top: face.top, foot: ground.foot }, fades).last;
     const need = tailRow(base, tail) + TAIL_CLEAR_PX - last;
     if (need <= 0) return;
     // The capitals' first row, and how far it may rise and stay on the face.
@@ -1468,7 +1476,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     // ... and, on the plates so named (`RIM_PLATES`), A TAIL COMES NO NEARER THAN 2 ROWS TO THE INNER RIM (the lead's ruling of 4:09 AM MT; his ruling (B) of 10:35 AM MT, the boss name on the computer: "T52's row
     // stays", one row over main's): the word rises until its tail keeps 2 rows of the plate's whole ground under it, as far as its capitals stay on that ground.
     const whole = plate.kind !== 'text' && plate.piece !== undefined && RIM_PLATES.has(plate.piece.part) ? kit.ground(plate) : null;
-    const rim = whole === null ? null : litRows(whole);
+    const rim = whole === null ? null : litRows(whole, fades);
     const clear = rim === null ? 0 : Math.max(0, Math.min(tailRow(base, tail) + TAIL_CLEAR_PX - rim.last, top - rim.first));
     of.lift = Math.max(of.lift, Math.min(need, Math.max(room, kept)), clear);
   });
