@@ -368,18 +368,34 @@ export const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
  */
 export const HIT_CAPPED_FORM = 'boss';
 
+/**
+ * THE FORMS WHOSE HIT IS A CAPPED PULSE WITH FLASHING ON TOO: a boss (above) and a giant, the scene's form of a
+ * giant (src/contracts/world.ts, WorldItem.form). Words of the contract's forms, not numbers of the game.
+ * RULED by the lead, Dec 6, 2026, 9:13 PM MT, "as a working value of mine that Brandon may change: A GIANT TAKES
+ * THE SAME CAP AS A BOSS (the capped forms: boss and giant); a regular, an elite and a captain keep the whole
+ * white of the plan (HitFlash 0.05 s, GAME-PLAN-settings.md l.97)". WHY, his words: "the giant of minute 5 is the
+ * first big fight a player meets, and the reason of 3:36 PM (his drawing gone in each white frame under many
+ * hits) holds for him as for a boss". Drawing alone: no rule of play reads it.
+ */
+export const HIT_CAPPED_FORMS: readonly string[] = [HIT_CAPPED_FORM, 'giant'];
+
+/** Whether a body of this form is laid the capped pulse with Flashing on (HIT_CAPPED_FORMS). No form: no. */
+export function hitCapped(form: string | undefined): boolean {
+  return form !== undefined && HIT_CAPPED_FORMS.includes(form);
+}
+
 /** The form of the line of the register whose painter draws now (paintedAs), or none: a painter asked by itself. */
 let formNow: string | undefined;
 
 /**
  * The painter of a line of the register, drawing as a body of the line's `form`: what its hit lays is asked
- * with that form (hitLookOf). A painter of any other form than the capped one is handed back as it is. The
+ * with that form (hitLookOf). A painter of any other form than the capped ones is handed back as it is. The
  * words a painter carries for the scene (the contract's WorldPainter: dimInMark, wholeOverFoes) stay on it.
  * Nothing of the state is read or kept: the form stands for the one asking and is put back after it, also
  * where the painter throws. index.ts (bodyLines) lays it round every line, the great bodies' and a lord's too.
  */
 export function paintedAs(form: string, painter: WorldPainter): WorldPainter {
-  if (form !== HIT_CAPPED_FORM) return painter;
+  if (!hitCapped(form)) return painter;
   const as = (item: WorldItem, sink: WorldSink): void => {
     const was = formNow;
     formNow = form;
@@ -394,11 +410,12 @@ export function paintedAs(form: string, painter: WorldPainter): WorldPainter {
  * HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse`; l.36, `reduced caps luminance pulses`);
  * 'none' under `off` (l.36, `off removes all flashes`), whatever flag came with the item.
  * `form`: the form of the body hit; absent, the form of the register's line that draws now (paintedAs). A body
- * of HIT_CAPPED_FORM is laid 'tint' under on as under reduced: the same capped shape for the same time.
+ * of a capped form (HIT_CAPPED_FORMS: a boss, a giant) is laid 'tint' under on as under reduced: the same capped
+ * shape for the same time.
  */
 export function hitLookOf(flashing: string | undefined, form: string | undefined = formNow): 'white' | 'tint' | 'none' {
   if (flashing === FLASHING_OFF) return 'none';
-  return flashing === FLASHING_REDUCED || form === HIT_CAPPED_FORM ? 'tint' : 'white';
+  return flashing === FLASHING_REDUCED || hitCapped(form) ? 'tint' : 'white';
 }
 
 /** The white of the hit's shape as `on` lays it: the shape's own picture, no tint (regular.ts, WHITE). Not a number of the game. */
