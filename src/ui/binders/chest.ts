@@ -14,7 +14,7 @@ import type { Line } from '../card-lines';
 import type { RunUi } from '../flow';
 import { standInPart } from '../compose';
 import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
-import { tallnessOf } from '../item-shapes';
+import { inkAslantOf, sizeOf, tallnessOf } from '../item-shapes';
 import { COMMITTED } from '../kit-register';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { lineCount, wordWidth } from '../own-words';
@@ -977,8 +977,16 @@ function wayTo(list: readonly LayoutElement[], to: LayoutElement): LayoutElement
  * Longbow's string then lies under its stave, as a bow rests on a table; looked at both ways on the picture).
  * PICK (the row says "a WEAPON" and "NO relic"; an evolved form and a fusion are weapons' pictures): every
  * reward that is no relic.
- * PICK (the row says "the broad tile"): a room broader than high; in a square or an upright room (the phones'
- * small tiles) a tall picture stands as it does today.
+ * PICK (the row says "the broad tile"): a room broader than high.
+ *   ASLANT (the lead's ruling of Dec 6, 2026, 3:56 PM MT, on my sheet of three stills of the phones: "THE THIRD,
+ * aslant and 1.2 times as long [...] no number typed"; of 4:12 PM MT: the ink's shape from the pack's record or
+ * the table made from it). In a room NOT broader than high (the phones' square tiles) the same picture is turned
+ * clockwise till its file's diagonal from the lower left to the upper right stands at the half of a quarter
+ * turn (the half of a quarter turn less the lean of that diagonal: the way the Greatsword's picture points), and
+ * is as large as its ink then fills the room, the ink's middle on the room's (src/ui/item-shapes.ts
+ * `inkAslantOf`, the table src/ui/item-ink.json). The Longbow is then about 1.2 times as long as it stood
+ * (432 of its pixels high, its ink aslant 355: the table's row; no number of it is typed here). Where the table
+ * tells no ink of a picture it stands as the file lays it.
  *   A CARD OF THE FAN (the peak's cards are turned about their own middles, and the composer tells an item one
  * turn, the innermost: src/ui/compose.ts `tellTurn`): the picture takes the card's turn onto its own, and its
  * box is moved to where the card's turn carries its middle, so it lies in its field as the field is drawn.
@@ -1007,25 +1015,36 @@ function layFields(elements: readonly LayoutElement[], rows: readonly LayoutElem
     const tall = tallnessOf(reward.item);
     if (tall === null || !(tall > pickNumber(ON_SIDE)) || (relics.items as Record<string, unknown>)[reward.item] !== undefined) return;
     const [x, y, w, h] = boxOf(art) as [number, number, number, number];
-    if (!(w > h + HAIR)) return;
     const above = way.slice(0, -1);
     const turned = above.filter((el) => el.rotate !== undefined && Math.abs(el.rotate) > HAIR);
     if (above.some(isPane) || turned.length > 1) return;
-    // Lying, the picture is as long as the room lets it and as high as its shape then asks; its box is that shape upright, about the room's middle.
-    const long = Math.min(w, h * tall);
-    const high = long / tall;
-    art.box = [x + (w - high) / HALF, y + (h - long) / HALF, high, long];
-    art.rotate = QUARTER_TURN;
+    let turn = QUARTER_TURN;
+    if (w > h + HAIR) {
+      // Lying, the picture is as long as the room lets it and as high as its shape then asks; its box is that shape upright, about the room's middle.
+      const long = Math.min(w, h * tall);
+      const high = long / tall;
+      art.box = [x + (w - high) / HALF, y + (h - long) / HALF, high, long];
+    } else {
+      // Aslant, the picture is as large as its ink fills the room; its box is its own shape upright, where the ink's middle is the room's.
+      const [ink, size] = [inkAslantOf(reward.item), sizeOf(reward.item)];
+      if (ink === null || size === null) return;
+      const [left, top, right, foot] = ink;
+      const per = Math.min(w / (left + right), h / (top + foot));
+      const [wide, high] = [size[X] * per, size[Y] * per];
+      art.box = [x + (w - wide) / HALF - ((right - left) / HALF) * per, y + (h - high) / HALF - ((foot - top) / HALF) * per, wide, high];
+      turn = QUARTER_TURN / HALF - (Math.atan(1 / tall) * HALF_TURN) / Math.PI;
+    }
+    art.rotate = turn;
     const holder = turned[0];
     if (holder === undefined) return;
     // From the holder's middle to the picture's, in the holder's own units: the boxes between them are each laid from the corner of the one above.
     const between = above.slice(above.indexOf(holder) + 1);
-    const from = [x + w / HALF - boxOf(holder)[W]! / HALF, y + h / HALF - boxOf(holder)[H]! / HALF] as [number, number];
+    const from = [art.box[X]! + art.box[W]! / HALF - boxOf(holder)[W]! / HALF, art.box[Y]! + art.box[H]! / HALF - boxOf(holder)[H]! / HALF] as [number, number];
     for (const el of between) { from[X] += boxOf(el)[X]!; from[Y] += boxOf(el)[Y]!; }
     const by = (holder.rotate! * Math.PI) / HALF_TURN;
     const carried = [from[X] * Math.cos(by) - from[Y] * Math.sin(by), from[X] * Math.sin(by) + from[Y] * Math.cos(by)];
-    art.box = [art.box[X]! + carried[X]! - from[X], art.box[Y]! + carried[Y]! - from[Y], high, long];
-    art.rotate = QUARTER_TURN + holder.rotate!;
+    art.box = [art.box[X]! + carried[X]! - from[X], art.box[Y]! + carried[Y]! - from[Y], art.box[W]!, art.box[H]!];
+    art.rotate = turn + holder.rotate!;
   });
 }
 
