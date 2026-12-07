@@ -1,5 +1,98 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 82: O1827, A BREAKER'S CHARGE THAT A SOLID STOPS ENDS ON THE SOLID'S RIM, RED FIRST; A MOVER OF STORED RIDES (Dec 7, 2026, 4:25 AM MT)
+
+THE HEAD: agent/boss-39. Over J 81 (321c4565): 12d42b9c (the red, a test alone), 31db536f (the rule and
+its tests) and this report. Never rebased, never forced. FOR THE NEXT ROUND THAT RECORDS RIDES ANEW, as my
+line to the lead of 3:23 AM said: it is a RULE MOVER and a MOVER OF STORED RIDES. J 81 (321c4565) lies
+under it whole and can be taken alone by its sha. Not sent to A: the head holds reds (the stored rides).
+`git diff --stat 321c4565 31db536f`: 3 files (src/sim/boss/index.ts, tests/sim/boss/run-stop.test.ts,
+tests/sim/boss/breaker-la8.test.ts). Not src/data/MANIFEST.json, no stored ride, no file of another's.
+
+THE ROW (work/OWED.md, O1827): "The Breaker's Charge stopped by a prop: its rim was taken out again and
+its test is a todo."
+
+WHAT WAS WRONG, MEASURED BEFORE THE MEND (a scratch copy of the test, not kept; the test of 12d42b9c
+holds the first figure, so the rest is STATED until read below):
+- The Ogre of land 1, a Medium prop in its lane, 48 ways round the ring: its Charge stopped by the prop
+  ended IN the prop by 9.3132e-10 L in 48 of 48 ways (the width the run's end is asked by, EDGE).
+- With the knight then set against its other side, its next Charge, away from the prop, was rested for
+  (no tell, a rest in its place) in 27 of the 48. With the knight 0.001 L off its body the Ogre's walk
+  seats it again and nothing is refused: the fault needs the knight to press on it.
+- RED FIRST, MEASURED on 12d42b9c: `npx vitest run tests/sim/boss/run-stop.test.ts`: 1 failed, 1 passed
+  of 2 ("in the prop by nothing: expected -9.31322685637781e-10"); tsc 0.
+
+THE MEND (src/sim/boss/index.ts, 31db536f):
+- `runSolids(state, fight, boss)` (l.2487): the solids a run is asked by, those that stop the body less
+  the low things of the land's signature. It is the filter `runMeets` had, lifted out word for word, and
+  `runMeets` (l.2493) reads it. The drum's PICK comment moved with it (the same pick, no new one).
+- The strike tick of `charge` and `twin` (l.3363): on the run's last tick `endOnRim(runSolids(...), boss)`.
+  It is the lunge's own setting-out (the contract's moveRound with no step), over the solids the run was
+  asked by; a body clear of them stands where it stood, bit for bit.
+- That is the whole of the source change: 1 new line of rule, 1 function lifted out, comments.
+
+A FAULT OF MY OWN RED SHA, SAID PLAINLY: the test of 12d42b9c asked the next Charge's whole lane from the
+body's radius; the lane is from the front, which is the hurt radius (index.ts, `front`). 31db536f mends
+the test's line (`b.hurtRadius`). The red of 12d42b9c was the gap's line before that line, so the red
+was a true red; the second line would have been a false one after the mend.
+
+THE TESTS (31db536f):
+- run-stop.test.ts l.131: the todo is a test. 48 ways: the Charge stopped by a prop ends on it, the gap
+  within the file's hair either way; with the knight against its other side the next loop's first place is
+  a tell of the Charge with its whole lane.
+- run-stop.test.ts l.194: the stronger Ogre's Twin Charge, first run, 48 ways: on the prop, in it by nothing.
+- run-stop.test.ts l.230: a Charge no solid stops, a Medium prop a hair clear of its body's way: the end
+  is the same to the bit as with no prop.
+- breaker-la8.test.ts l.962: land 8, a Titan's Charge whose run ENDS on a lying drum: the Titan stands on
+  the drum deeper than a hair and stands, to the bit, where it stands with no drum there.
+
+MUTANTS, MEASURED (`python3 /tmp/j82/mut.py`, each over run-stop, breaker-la8 and charge-short-lane
+tests, 48 tests): 6 of 7 RED, 1 survivor that is the same rule.
+- R1 no rim at a run's end: 2 failed. R2 the rim for the Charge alone: 1 failed. R3 for the Twin alone:
+  1 failed. R4 the rim over every solid, the low drum with them: 1 failed (the new land 8 test; before
+  that test this mutant passed 39 of 39). R6 the run asked by the low drum too: 4 failed. R7 the rim a
+  hair off the solid: 3 failed.
+- R5 "the rim on the last two ticks" (`tick + 2 >= own.until`): 48 passed. STATED why: a tick before its
+  last the body is clear of the solid that stops it, and a setting-out of nothing moves nothing; the last
+  tick is still set out. Not a hole of the tests.
+
+MEASURED ON 31db536f (the lists ALONE, niced; the whole npm test NOT RUN, the lead's rule of Dec 6, 3:36 AM):
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`: 290 files: 284 passed, 1 failed, 5 skipped; tests 4,986 passed,
+  3 failed, 40 skipped, 12 todo (5,041); 746.12 s.
+- THE 3 REDS are 3 of the 16 stored rides of tests/capture/players-ride.test.ts, each "plays again
+  otherwise than its checkpoints":
+  - judged/la1-1-none-seed-20261202-ipad.json: 117 of 120 equal; checkpoint 118, step 45459 (world tick
+    44811), recorded f221dec8a82d8685, played 5f7b5956d8cc0b3a.
+  - judged/la1-1-none-seed-20261202-wide.json: 117 of 121 equal; checkpoint 118, step 43979 (world tick
+    43269), recorded 73bf5448fcb0e100, played f6be606dff4e04a8; "the end differs: played null". This is
+    the ride J 75 already moved (it was red on J 81 at checkpoint 119, step 44579); it now parts a
+    checkpoint sooner.
+  - judged/la1-1-none-seed-20261203-phone-upright.json: 124 of 127 equal; checkpoint 125, step 38377
+    (world tick 37465), recorded 9a37bad8713c92de, played ccb14d6fae38f388.
+  The other 13 stored rides passed. On J 81 (321c4565) the same lists had 1 red (the wide ride): so this
+  rev moves 2 rides more and the wide ride sooner.
+- STATED, not probed: that each of the three parts where a solid stops the Ogre's Charge. The reason: the
+  one new line of rule moves a body only where a run's last tick leaves it in a solid the run was asked
+  by; all three are rides of LA1.1, the Ogre's level, as the two the rim moved on Dec 4 were.
+- `nice npx tsc --noEmit`: 0. `nice npm run build`: 0, 987 files in dist.
+- `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: 6 of index.ts in the code and not in the file
+  (l.107, l.765, l.1446, l.1470, l.1644, l.2571): the same 6 as J 81 (its l.2560 is l.2571 now), NONE NEW.
+- Trailer check over main 82bb6099: 25 commits, 0 with an empty field (read before the push of 31db536f).
+- Free disk: 6,400 MB.
+
+PICKS: none new.
+
+NOT DONE:
+- The stored rides are not recorded anew (the lead's: "Record no stored rides yourselves").
+- The key `pieces` (index.ts l.107) is not dropped: ruled for the round that records rides anew, to be
+  named to the capture builder when that round is called. It can ride with this rev then.
+- The second run of a Twin Charge stopped by a prop has no test of its own (the first run has; the line
+  of rule is the same for both).
+- Where in each of the three rides the Charge is stopped: not probed (STATED above).
+- O1512's rest: a read of the rides after T56's recording. The no-room lattice for each later land with a
+  lunging giant: when that land is played.
+
 ## J 81: O1826, LAND 8'S DRUM ON A STILL KNIGHT IS HELD BY A TEST (Dec 7, 2026, 3:58 AM MT)
 
 THE HEAD: agent/boss-39. Over J 80 (c5e09c9d, RECEIVED for the round after by the lead's mail of 3:22 AM):
