@@ -8,6 +8,7 @@
 // (CONTRACT 3's `state.shapes`, asked of the lead for kit/REQUESTS.md): until it does the painters are proved
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { flareLaid } from './flare';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
@@ -96,7 +97,8 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
       if (alpha <= 0 || wL <= 0) return;
       const a = alpha > 1 ? 1 : alpha;
       sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.body, f.ax, f.ay, false);
-      sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.glow, f.ax, f.ay, true);
+      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+      if (flareLaid(sink)) sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.glow, f.ax, f.ay, true);
     };
     // the afterimage under the thrust: the whole of the lane the point has passed, stronger as the thrust thins
     lay(`${LANCE_PART}/after`, after, px, py, out, late * LANCE.after * brightness);
@@ -138,7 +140,8 @@ export function sunderBurst(book: FrameBook, settings: SettingsOf, radiusL: numb
     const k = (item.size / radiusL) * (SUNDER.from + (1 - SUNDER.from) * thrown(u / SUNDER.outBy));
     const name = `${SUNDER_PART}/burst`;
     sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.body, f.ax, f.ay, false);
-    sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.glow, f.ax, f.ay, true);
+    // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+    if (flareLaid(sink)) sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.glow, f.ax, f.ay, true);
   };
 }
 

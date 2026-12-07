@@ -24,7 +24,12 @@
 //      and of a land together: the frames of line 2 are the painted ones, and a land sent to the card and
 //      the menus let go inside one step are between two of them (BOTH_SCRIPT: the count is read at every
 //      picture the page lays on the card, after the page's own count has taken it);
-//   4. no file of the menus is asked of the server from the ride's beginning on.
+//   4. no file of the menus is asked of the server A SECOND TIME from the ride's beginning on. The bytes of
+//      the menus' rows a ride cut short are asked for once, from the ride's first step on (the lead's ruling of
+//      Dec 6, 2026, 12:29 PM MT, "from the first step of the ride"; src/app/game.ts `brought`, src/ui/paint.ts
+//      `Kit.bring`), and are counted and said; that no picture is made of them in the stretch is lines 2 and 3.
+//      The line read "no file of the menus is asked" before, and went red in ride 1 of all four windows with
+//      K1's cb0ebfaa (the asking told from the first picture on which the ride may step).
 // Last line: `pointer-ride: PASS` or `pointer-ride: FAIL`; exit code 0 only on PASS.
 import { readFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
@@ -97,11 +102,17 @@ try {
     page.on('pageerror', (e) => faults.push(String(e.message).slice(0, 200)));
     let riding = false;
     const late = [];
+    /** Every file of the menus asked of the server since the page was opened, by its path; and those first asked in a ride. */
+    const askedOnce = new Set();
+    const brought = [];
     /** The files of the first land's pack asked of the server so far, by their names. */
     const ofLand = [];
     page.on('request', (r) => {
-      if (riding && ofMenus(r.url())) late.push(r.url().split('/').pop());
       const path = decodeURIComponent(new URL(r.url()).pathname);
+      if (ofMenus(r.url())) {
+        if (riding) (askedOnce.has(path) ? late : brought).push(path.split('/').pop());
+        askedOnce.add(path);
+      }
       if (path.includes(`/assets/${FIRST_PACK}/`)) ofLand.push(path.split('/').pop());
     });
     await page.goto(`${site.url}?mode=live&window=${name}`);
@@ -174,6 +185,7 @@ try {
       if (!stands) { say(false, `${name}, ride ${ride}: the road to ${lastId} was not walked: ${lost ?? `${lastId} never stood on ${lastOn}`}`); break; }
       const from = await page.evaluate(() => { const B = window.__pointerBoth; B.hits = []; B.laid = 0; B.on = true; return window.__pointerRide.rows.length; });
       late.length = 0;
+      brought.length = 0;
       const pressed = Date.now();
       const took = await point(lastId);
       const began = took && await until(() => window.game.state() !== null);
@@ -193,7 +205,7 @@ try {
       say(landAtStep > 0 && together.length === 0, `${name}, ride ${ride}: no painted frame from the press to the first step holds the menus' pictures and a land's together (${together.length} of ${wait.length} frames${together.length ? `, for ${together.at(-1).t - together[0].t} ms, laid ${[...new Set(together.map((r) => r.laid))].join(', ')}, the menus' ${Math.max(...together.map((r) => r.menus))} with the land's ${Math.max(...together.map((r) => r.land))}` : ''}; the frame of the first step holds ${landAtStep} of the land's and ${first < 0 ? '-' : seen[first].menus} of the menus')`);
       say(both.laid > 0 && both.hits.length === 0, `${name}, ride ${ride}: at no instant of that stretch is a picture laid on the card while it holds the menus' pictures and a land's together (${both.hits.length} of ${both.laid} layings${both.hits.length ? `; the most: the menus' ${Math.max(...both.hits.map((h) => h.menus))} with the land's ${Math.max(...both.hits.map((h) => h.land))}; laid ${[...new Set(both.hits.map((h) => h.laid))].join(', ')}; the ride's state stood at ${both.hits.filter((h) => h.ride).length} of them` : ''})`);
       await page.waitForTimeout(REST_MS);
-      say(late.length === 0, `${name}, ride ${ride}: no file of the menus is asked from the ride's beginning on (${late.length} asked${late.length ? `: ${late.slice(0, 4).join(', ')}` : ''})`);
+      say(late.length === 0, `${name}, ride ${ride}: no file of the menus is asked a second time from the ride's beginning on (${late.length} asked again${late.length ? `: ${late.slice(0, 4).join(', ')}` : ''}; ${brought.length} asked for the first time, their bytes alone)`);
       if (ride < Math.min(rides, INTO.length)) {
         const out = await walk(END);
         const home = out === null && await until(() => { const g = window.game; return String(g.laid ? g.laid() : g.screen().id).startsWith('main_menu/') && g.state() === null; });

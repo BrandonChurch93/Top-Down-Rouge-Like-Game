@@ -12,6 +12,7 @@ import { lookFor } from '../../world/index';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
+import { figurePale } from './row-figures';
 import { SHAPE_REACH, gateWidthL, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
@@ -1549,6 +1550,49 @@ function ashBy(s: PictureSink, share: number, foot: number): PictureSink {
   return t.sink;
 }
 
+interface Paler { sink: PictureSink; into: PictureSink; strength: number; pale: number }
+const palers = new WeakMap<PictureSink, Paler>();
+
+/**
+ * The sink `s` for a figure of a row (kinds.ts, DrawItem.pale; row-figures.ts; game-plan/ENEMIES-bosses.md
+ * l.524, "pale and see-through, no rim"; l.526, "with a pale wash"), laid at `strength`:
+ *  - SEE-THROUGH: every part is laid at `strength` of its own;
+ *  - PALE: a shape's colour goes the rest of the way (1 - strength) to the pale; a picture is laid again as
+ *    its own shape in the pale (shapeOf), the two so strong that what is seen of both is `strength` and the
+ *    pale's part of it is the rest: the pale at strength * (1 - strength), the picture under it at
+ *    strength * strength / (1 - strength * (1 - strength)). A sink that cannot lay a frame's shape lays the
+ *    picture at `strength`.
+ * A picture that adds its light is thinned and gets no pale over it; a piece of a picture is thinned alone.
+ * One is kept for each sink and used again.
+ */
+function paleBy(s: PictureSink, strength: number): PictureSink {
+  let t = palers.get(s);
+  if (!t) {
+    const made: Paler = { sink: s, into: s, strength, pale: figurePale() };
+    const sink = Object.create(s) as { add: PictureSink['add']; wash: PictureSink['wash']; picture: PictureSink['picture']; part: PictureSink['part']; shapeOf: PictureSink['shapeOf'] };
+    const rest = (): number => 1 - made.strength;
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.add(shape, x, y, sx, sy, rot, toward(colour, made.pale, rest()), alpha * made.strength, p0, p1);
+    if (s.wash) sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.wash!(shape, x, y, sx, sy, rot, toward(colour, made.pale, rest()), alpha * made.strength, p0, p1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
+      const k = made.strength;
+      const over = k * rest();
+      if (add === true || !made.into.shapeOf || over >= 1) {
+        made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, add, cutFoot);
+        return;
+      }
+      made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * k * k / (1 - over), ax, ay, add, cutFoot);
+      made.into.shapeOf(frame, x, y, sx, sy, rot, made.pale, alpha * over, ax, ay, false);
+    };
+    if (s.part) sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => made.into.part!(frame, x, y, sx, sy, rot, tint, alpha * made.strength, ax, ay, add, x0, y0, x1, y1, cutFoot);
+    if (s.shapeOf) sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => made.into.shapeOf!(frame, x, y, sx, sy, rot, toward(rgb, made.pale, rest()), alpha * made.strength, ax, ay, add);
+    made.sink = sink as PictureSink;
+    palers.set(s, made);
+    t = made;
+  }
+  t.strength = strength;
+  return t.sink;
+}
+
 /**
  * Lays one thing: by its painter of src/world/ where one is registered for its kind, look and form; else by
  * its stand-in, exactly as before the seam. The scene lays nothing over a painted thing: what it once kept
@@ -1564,6 +1608,8 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   if (it.thins !== undefined) s = thinBy(s, 1 - it.thins);
   // A body the field's clearing took (kinds.ts, DrawItem.ash): all that is laid for it crumples, thins and greys.
   if (it.ash !== undefined) s = ashBy(s, it.ash, it.y);
+  // A figure of a row (kinds.ts, DrawItem.pale): all that is laid for it is thinned and washed pale.
+  if (it.pale !== undefined) s = paleBy(s, it.pale);
   // The foot of a map's wall (wall-foot.ts, R116) is laid by the painter named for the foot and by nothing
   // else: a stand-in is laid once, by the wall's own item, and the wall's painter of every form (a pack whose
   // code names no foot) is not handed the wall a second time, under the marks.

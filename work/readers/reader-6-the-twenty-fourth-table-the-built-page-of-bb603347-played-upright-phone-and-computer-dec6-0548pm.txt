@@ -1,0 +1,96 @@
+READER 6, TABLE 24: THE BUILT PAGE OF bb603347 (= the game of main d76bc4f5), PLAYED. Upright phone, then computer.
+Order: the lead's of 4:46 PM MT, Dec 6. Nothing changed, nothing committed, nothing pushed. No fetch.
+
+HOW IT WAS PLAYED (all of it STATED by me, the figures in it MEASURED)
+- The page at its plain address (live; its own loop; the moments counted). Every press a real touch (phone) or a real pointer
+  and real keys W A S D (computer), sent by the browser's own input door. Of window.showcase only the reading calls were
+  made (screen, info, controls, layout, gameState); no step was asked of the page's driver.
+- The pictures are the browser's own record of every picture the page showed, taken beside the page (no screenshot call).
+- NOT TRUE SIZE, and why: on this machine's software card the upright phone at true size (1179 x 2556) draws 1.6 pictures
+  a second and the computer at 1920 x 1080 draws 2.6; the page's own rule pauses a ride at any picture over 0.50 s, so at
+  true size every picture brought a Pause. Played instead at: upright phone 786 x 1704 (393 x 852 points at scale 2; the
+  family upright_phone; two thirds of true size; 5.8 pictures a second in the ride, about 3 in a hand) and computer
+  1280 x 720 (family computer, layout scale 0.667; 7.9 pictures a second). So EVERY CROP HERE IS AT THE PLAYED SIZE, two
+  thirds of true size; a figure "at true size" below is the played figure times 1.5 and is STATED, not measured.
+- The page takes at most 6 steps a picture (sim_max_steps_per_frame 6), so in a hand each picture stands 6 steps (0.1 s of
+  the moment) after the one before: the row of stills is 6 steps apart. Wall time between them was 0.2 to 0.4 s.
+- Stall Pauses that came by themselves ("The game stalled and paused itself."): upright 5 in the first ride; computer 0.
+  They are the software card's; not judged. I pressed Resume each time.
+- Rides: upright up2b (to Defeat at 1:13, 5 hands), up3 to up6 (chest hunts), up7 (a third of true size, full speed, chest
+  hunt); computer pc1 (to Defeat at 1:38, 7 hands). Logs /home/user/look/ride_*.log; pictures /home/user/play.
+
+WHAT YOU ASKED FOR, THING BY THING
+ 1. Title .......................................... SAW, both windows. No fault found.
+    RIDE pressed: the plate darkens a little, the gear turns into a back arrow, "Loading the land N%" and a thin bar come
+    (upright: words over the plate, bar under it; computer: bar then words under the plate). MEASURED upright: words
+    x279..504 (7%) and x273..511 (94%), middle 391.5 / 392.0; plate x72..713, middle 392.5; bar x63..721, middle 392.0:
+    exact, within 1. Computer: looked only.
+ 2. First ride to the first Level Up ............... SAW, both windows. "Hold to ride" stood (upright with the ring sign,
+    computer with the caps W A S D). First hand at 0:07 upright (tick 439) and 0:06 computer (tick 409). HUD: looked only.
+ 3. LEVEL UP, the new things of the round:
+    a. the field's dim comes down .................. SAW, both. MEASURED light of a strip of field: upright 103.5 riding,
+       then 90.8, 66.1, 41.1 and still (41.1 = 40% of 103: exact to level_up_field_light 0.4). Computer 111.9, then 103.0,
+       76.3, 67.5, 44.7 and still (40.0%). The whole top strip dims with it.
+    b. the cards rise one after another ............ SAW, both. Upright (cast 122, 123, 124): card 1 dim and 33 px under
+       its place, next picture card 1 lit and card 2 rising, next all three. Computer (cast 115, 116, 117): the same, in a
+       row, card 1 38 px under its place at first. (The 33 and 38 are the page's own controls, read.)
+    c. the tools fade in after them ................ SAW, both. One picture at part light (upright cast 125, computer
+       118), whole in the next.
+    d. a press is held until the entrance ends ..... SAW, both, with this said plainly: the early press is DROPPED, not
+       kept for later. Upright, two rides: a touch on the first card's place at about the hand's fifth picture (0.45 to
+       0.55 s of the moment) picked nothing, then and after; the hand stood open until I pressed again. Computer: a click
+       on the first card's place at the hand's first or second picture picked nothing. The first press made after the
+       tools stood whole (0.5 to 3.7 s after) picked, every time (upright 5 of 5, computer 7 of 7). Also upright, two rides: the steering
+       thumb held down as the hand opened (it lay on the third card's place) picked nothing in 1.5 s after the tools
+       stood, and nothing on lifting. The gate's own step I cannot give nearer than one picture (0.1 s).
+    e. on a pick the chosen card's frame pulses while the others fall and fade ... SAW, both. MEASURED upright (cast 133):
+       the two other cards stand 11 px lower and dimmed, the tools dimmed, the chosen card larger; next picture the two
+       and the tools are gone. Computer (cast 130): the chosen card's gold frame x163..480 against x172..471 at rest
+       (9 px wider each side), 6 px in the next picture; the others dimmed, then gone.
+ 4. One chest with its Treasure show ............... NOT SEEN. UNKNOWN from me. No chest was reached.
+    Chests fall only from an elite. The first elite came at about 1:30 with 718 health in every ride. In
+    six rides that reached it my hand never brought it under 554: up3 718 to 686 (and a second elite 551 to 494; I
+    stopped the ride at 3:20), up4 713 (stopped at 2:15), up5 575 at Defeat 2:09, up6 652 at Defeat 1:53, up7 (full
+    speed, a third of true size) 554 at Defeat 2:24, computer pc1 687 at Defeat 1:38. The fault is my playing hand at 3 to
+    8 pictures a second, not shown to be the game's. The five parts of the show, the lock, the peak and the summary on a
+    played page are all still to be looked at: by a person at a real device, or by a way of yours to put a chest before a
+    played rider.
+ 5. Defeat ......................................... SAW, both windows.
+    Upright (cast 936 to 942): three pictures of the field with the bar at "0 / 100", then the panel in one picture half
+    clear (the field shows through it) with its buttons dim, lit in the next, a last small change in the one after
+    (cast 941), still from cast 942.
+    Computer (cast 1221 to 1226): three pictures of the field, then the panel whole in one picture, small changes in the
+    next two. The rise itself I saw on the upright only.
+
+ROWS FOR YOUR RULING
+ P1. LEVEL UP: THE WORDS STAND LEFT OF THE MIDDLE, alone. MEASURED, both windows, every hand.
+     Upright: the words' ink x157..452, middle 304.5; the panel's two gold lines x55.5 and x729, middle 392; the wax seal
+     middle 391.5. The words stand 87.5 px left at the played size (131 at true size, STATED).
+     Computer: the words' ink x473..700, middle 586.5; the row of three cards x172..1107, middle 639.5; the window's
+     middle 640. 53 px left at the played size (80 at true size, STATED; my figure of 2:46 AM on a driven still was 81).
+     This is the row you ruled a fault at 2:49 AM (one panel, one middle; the kit builder's). New from play: on a first
+     Level Up no "1 of 3" pill stands beside the words, so the place to their right is empty and the eye sees it at once.
+     Pictures C (upright), F and G (computer).
+ P2. THE DARK PLATES OF THE HAND COME AND GO IN ONE PICTURE. SAW, both windows. Not in your list of the new things.
+     Coming: in the hand's first picture the whole dark panel (upright: seal, words, the 12 slots; computer: the words'
+     plate and the strip of 12 slots) stands whole while the field's light is still 88%.
+     Going: after the pick the field's light comes back (upright 41, 67, 98 of 103; computer 45, 62, 95, 107 of 112) and the chosen card fades
+     with it, but
+     the panel, seal, words and slots stand whole and unfaded over the fully lit field (upright cast 136, picture E;
+     computer cast 133 and 134, picture G) and are gone in the next picture. A player sees a dark slab snap away.
+ P3. NOT SEEN IN ANY HAND (kit/addenda/037 names them; whether T53 was to land them I do not know):
+     the gold ring running out from the knight (computer: only a small gold burst behind his head in the first two
+     pictures, no ring; upright: the panel covers his place); the words dropping in through three sizes and the sweep of
+     light (the words stand whole at their rest size and place from the hand's first picture: MEASURED, between the first
+     and the fourth picture no pixel inside the upright panel changes); sparks and rays behind the words; the XP bar's
+     gold pulse (the bar is empty and dark in the first picture); the level's figure rolling (the pill reads the new level
+     in the first picture); the chosen icon's flight to its slot.
+ P4. THE HAND'S LAYOUT is the earlier one: upright three cards one under another, a strip of 12 slots, four worded tools;
+     computer three cards in a row, the strip of 12 slots, four worded tools with caps R H B S and a line under each. The
+     HUD's own build rows are not shown through the hand. STATED only so you know on which layout the moment was seen.
+ P5. DEFEAT, upright, the list's fold: the last row in view ("Greatsword 1,203 16 DPS") has its top and side gold
+     lines and no lower one: cut at the fold. LOOKED, not measured. Same kind as Q1 and Q2 (8:50 AM rule).
+ P6. DEFEAT, computer: the row "Mount: Steel 19" in "Damage by weapon" has no icon and no DPS figure where the three
+     rows above it have both. LOOKED only; said, not judged.
+
+UNKNOWN STILL: a tailed boss name on a ride's bar (no boss was reached). The Treasure show (row 4).
