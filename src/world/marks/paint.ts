@@ -650,7 +650,7 @@ const ONE_DISC = 1e-6;
  * is not among them: the patch is then painted alone, as before.
  */
 function castOf(it: WorldItem, card: Extract<Card, { kind: 'round' }>): { discs: Disc[]; own: number } | null {
-  const said: unknown = (it as { cast?: unknown }).cast;
+  const said: unknown = it.cast;
   if (!Array.isArray(said) || said.length < 2) return null;
   const discs: Disc[] = [];
   let own = -1;
@@ -1660,7 +1660,7 @@ function entryMark(it: WorldItem, sink: WorldSink, broad: boolean): void {
  * throws.
  */
 function gapsOf(it: WorldItem, r: number, bandL: number): Cutter[] {
-  const said: unknown = (it as { gates?: unknown }).gates;
+  const said: unknown = it.gates;
   if (!Array.isArray(said) || said.length === 0) return [];
   const half = RING_GATE.widthL / 2;
   if (!(half > 0) || !(r > half) || !(bandL > 0)) return [];
