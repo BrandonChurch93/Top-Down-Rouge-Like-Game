@@ -82,11 +82,12 @@ const PLACE = 2;
  * The line of a shot's item, or null: an item with no list, a list that is no list of places (no array, an
  * odd count, a thing that is no number), a line of ONE piece (it is drawn as today: world.ts, "Absent: a
  * thing of one piece, as today"), a piece of no length. It reads the item, keeps nothing and never throws.
- * The field is read by its name off the item: the word stands in the contract's file from 1a9e8d12 on and
- * this file is built on a main that does not hold it yet.
+ * The field is read by the contract's own type (src/contracts/world.ts, WorldItem.boltPath), with no cast and no
+ * key of this file's: tests/sim/contract/world-bolt-path.test.ts holds that no painter reads it off the type.
+ * What it finds there it still takes as it comes (a scene may hand anything): a list that is no list lays nothing.
  */
 export function boltLine(item: WorldItem): BoltLine | null {
-  const list: unknown = (item as { boltPath?: unknown }).boltPath;
+  const list: unknown = item.boltPath;
   if (!Array.isArray(list) || list.length < PLACE * 3 || list.length % PLACE !== 0) return null;
   for (const v of list as unknown[]) if (typeof v !== 'number' || !Number.isFinite(v)) return null;
   const path = list as readonly number[];
