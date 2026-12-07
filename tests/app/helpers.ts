@@ -5,13 +5,16 @@ import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { buildModules, stepHz, stubBoss, stubDirector, stubEnemies } from '../../src/sim/index';
-import type { Modules } from '../../src/sim/index';
+import type { Modules, State } from '../../src/sim/index';
 import type { Kept } from '../../src/ui/binders/g2/account';
 import { bound } from '../../src/ui/bound';
 import { chestFile, pctOf } from '../../src/ui/chest-extras';
+import { CHEST_SHOW_DEPTHS } from '../../src/ui/chest-show-look';
 import { compose } from '../../src/ui/compose';
 import type { Composed } from '../../src/ui/compose';
+import { crossFade } from '../../src/ui/cross-fade';
 import { faultView, RIDE_STOPPED } from '../../src/ui/fault-plate';
+import type { RunUi, ScreenNow } from '../../src/ui/flow';
 import { LAND_REFUSED, PLATE_FORM, plateView } from '../../src/ui/land-refused';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { referenceWindow, textScales } from '../../src/ui/window-rule';
@@ -34,9 +37,16 @@ export function layoutFile(id: string, moment: string, family: string, textScale
 
 /** The screen showing, composed as the page composes it. */
 export function composed(core: Core, scroll?: Record<string, number>): Composed {
-  const screen = core.screen();
+  const now = composedAs(core, core.screen(), core.fixed() ? null : core.state(), core.ui(), scroll);
+  // The calm frame's fade (Core.fading): the frame and the decision it fades into, as one picture, as the page
+  // draws them (src/app/game.ts `showScreen`; src/ui/cross-fade.ts).
+  const fade = core.fading();
+  return fade === null ? now : crossFade(now, composedAs(core, fade.screen, fade.state, fade.ui, scroll), fade.share, [CHEST_SHOW_DEPTHS.under, CHEST_SHOW_DEPTHS.mid, CHEST_SHOW_DEPTHS.over]);
+}
+
+/** A screen of the core composed as the page composes it, from the state and the app's word given. */
+function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunUi, scroll?: Record<string, number>): Composed {
   const lay = core.layout();
-  const state = core.fixed() ? null : core.state();
   // The file of the Text size the store holds, as the page takes it.
   const scale = textScales().find((s) => pctOf(s) === core.store.textSizePct()) ?? textScales()[0]!;
   // The view of a land that did not load is a screen of its own, laid from the kit's recovery panel alone (src/app/game.ts).
@@ -47,7 +57,7 @@ export function composed(core: Core, scroll?: Record<string, number>): Composed 
   // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family, scale); } catch { return null; } };
-  const bare = bound(screen.id, file, state, core.ui(), !core.fixed(), sibling, core.view());
+  const bare = bound(screen.id, file, state, ui, !core.fixed(), sibling, core.view());
   // The review door of the play copy lays over the binder's work, as the page does (src/app/game.ts).
   const laid = !core.fixed() && core.review !== null ? core.review.lay(bare, screen, sibling) : bare;
   return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });

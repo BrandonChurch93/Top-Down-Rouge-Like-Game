@@ -138,6 +138,9 @@ export interface CoreOptions {
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
 export type Taken = 'input' | 'screen' | 'none';
 
+/** Core.fading: how much of the calm frame's fade has gone (over 0, to 1), and the decision it fades into. */
+export interface Fading { share: number; screen: ScreenNow; state: State; ui: RunUiFacts }
+
 export interface Core {
   readonly data: SimData;
   readonly store: Store;
@@ -310,6 +313,8 @@ export interface Core {
   /** The page's own loop: one picture's worth of steps by the accumulator. Returns the alpha of the drawing. */
   frame(frameS: number): number;
   ui(): RunUiFacts;
+  /** THE CALM FRAME'S FADE (game-plan/GAME-PLAN-settings.md l.98; kit/addenda/030, rule 10). NOT BUILT YET: null on every step. */
+  fading(): Fading | null;
   state(): State | null;
   /** The things of the owned packs the ride on hand began with (PACKS.md l.169); none with `packs` off or no ride from a screen. */
   packThings(): readonly string[];
@@ -2198,6 +2203,7 @@ export function createCore(options: CoreOptions): Core {
       return carry;
     },
     ui: () => ui,
+    fading: () => null,
     view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menuView),
     state: () => (sim === null ? null : sim.state),
     packThings: () => packThings ?? [],
