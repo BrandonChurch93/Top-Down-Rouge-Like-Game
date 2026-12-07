@@ -102,7 +102,13 @@ function headingOf(e: Enemy): string {
  * the early lands and the later count from the land the card names.
  * PICK (ENEMIES-behaviours.md l.242, "in early lessons": the card names no time): the first lesson beat of
  * a role, the director's lessonUntil, as the Cut-in's lesson cap reads it today.
- * NOT BUILT: "when the safe gap remains" (l.242). "A visible free line" (l.242) is lineFree's, below.
+ * PICK (ENEMIES-behaviours.md l.242, "three from LA6 when the safe gap remains", names no measure of the
+ * gap): the safe gap is Keep a way out (l.39, "This rule applies even when a difficulty cap would allow
+ * another attack"), asked of the rider's way out with the bolt's own shapes when the start takes its place
+ * (takePlace with shotLaid, below), as every start's is: with none the start is held under the cap, and no
+ * second measure of a gap is made here (tests/sim/enemies/skirmisher-safe-gap.test.ts). To undo: a measure
+ * of its own, read here for the later cap.
+ * "A visible free line" (l.242) is lineFree's, below.
  */
 export function skirmisherCap(state: State): number {
   if (inLesson(state)) return num(REGULAR, 'capInLessons');

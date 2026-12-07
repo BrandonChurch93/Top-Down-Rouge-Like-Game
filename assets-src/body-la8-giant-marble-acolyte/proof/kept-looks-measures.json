@@ -1,0 +1,339 @@
+{
+ "tree": "TREE: 57587bfba489121f439d81f812e3b92d0a4e1507, with 19 uncommitted file(s) of src/ or assets-src/",
+ "approved": "references/approved/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+ "approvedSha256": "3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59",
+ "pxPerL": 64.91815476190476,
+ "drawnLengthL": 1.85,
+ "looks": [
+  {
+   "name": "Marble Acolyte: the plan's EN38-3",
+   "model": null,
+   "file": "assets-src/body-la8-giant-marble-acolyte/passed-in/EN38-3-marble-acolyte-cut.png",
+   "canvas": [
+    687,
+    1417
+   ],
+   "outline": [
+    687,
+    1417
+   ],
+   "paintOnEdge": {
+    "left": 18,
+    "right": 8,
+    "top": 7,
+    "bottom": 20
+   }
+  },
+  {
+   "name": "Marble Acolyte: KEPT, take 2 of 2",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la8-giant-marble-acolyte/original/t2_look.png",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "outline": [
+    579,
+    1152
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "Eye-Wheel: the plan's EN38-4",
+   "model": null,
+   "file": "assets-src/body-la8-giant-brazen-eye-wheel/passed-in/EN38-4-brazen-eye-wheel-cut.png",
+   "canvas": [
+    1063,
+    1249
+   ],
+   "outline": [
+    1063,
+    1249
+   ],
+   "paintOnEdge": {
+    "left": 8,
+    "right": 7,
+    "top": 9,
+    "bottom": 4
+   }
+  },
+  {
+   "name": "Eye-Wheel: KEPT, take 1 of 1",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_look.png",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "outline": [
+    1005,
+    1237
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "Dawn Lancer: the plan's EN38-5",
+   "model": null,
+   "file": "assets-src/body-la8-giant-dawn-lancer/passed-in/EN38-5-dawn-lancer-cut.png",
+   "canvas": [
+    686,
+    1501
+   ],
+   "outline": [
+    686,
+    1501
+   ],
+   "paintOnEdge": {
+    "left": 1,
+    "right": 22,
+    "top": 5,
+    "bottom": 6
+   }
+  },
+  {
+   "name": "Dawn Lancer: KEPT, take 2 of 2",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la8-giant-dawn-lancer/original/t2_look.png",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "outline": [
+    1053,
+    1213
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  }
+ ],
+ "grounds": [
+  {
+   "ground": "the marble in the morning rays",
+   "patch": [
+    330,
+    215,
+    1350,
+    435
+   ],
+   "laidTimes": 1,
+   "looks": [
+    {
+     "name": "Marble Acolyte: the plan's EN38-3",
+     "asTaken": {
+      "p10": 3.68,
+      "middle": 5.71,
+      "contourPx": 292,
+      "differPx": 4491
+     },
+     "darkEdge": {
+      "p10": 3.38,
+      "middle": 6.02,
+      "contourPx": 292,
+      "differPx": 4717
+     }
+    },
+    {
+     "name": "Marble Acolyte: KEPT, take 2 of 2",
+     "asTaken": {
+      "p10": 3.94,
+      "middle": 6.25,
+      "contourPx": 310,
+      "differPx": 4793
+     },
+     "darkEdge": {
+      "p10": 3.03,
+      "middle": 5.81,
+      "contourPx": 308,
+      "differPx": 4969
+     }
+    },
+    {
+     "name": "Eye-Wheel: the plan's EN38-4",
+     "asTaken": {
+      "p10": 2.92,
+      "middle": 4.57,
+      "contourPx": 546,
+      "differPx": 7298
+     },
+     "darkEdge": {
+      "p10": 3.56,
+      "middle": 6.68,
+      "contourPx": 510,
+      "differPx": 7693
+     }
+    },
+    {
+     "name": "Eye-Wheel: KEPT, take 1 of 1",
+     "asTaken": {
+      "p10": 3.14,
+      "middle": 5.22,
+      "contourPx": 535,
+      "differPx": 7355
+     },
+     "darkEdge": {
+      "p10": 3.43,
+      "middle": 6.28,
+      "contourPx": 498,
+      "differPx": 7579
+     }
+    },
+    {
+     "name": "Dawn Lancer: the plan's EN38-5",
+     "asTaken": {
+      "p10": 2.04,
+      "middle": 4.02,
+      "contourPx": 499,
+      "differPx": 3616
+     },
+     "darkEdge": {
+      "p10": 3.25,
+      "middle": 5.84,
+      "contourPx": 459,
+      "differPx": 3969
+     }
+    },
+    {
+     "name": "Dawn Lancer: KEPT, take 2 of 2",
+     "asTaken": {
+      "p10": 2.64,
+      "middle": 4.26,
+      "contourPx": 564,
+      "differPx": 5175
+     },
+     "darkEdge": {
+      "p10": 3.48,
+      "middle": 6.43,
+      "contourPx": 547,
+      "differPx": 5493
+     }
+    }
+   ]
+  },
+  {
+   "ground": "the marble with the gold ring",
+   "patch": [
+    330,
+    440,
+    1350,
+    660
+   ],
+   "laidTimes": 1,
+   "looks": [
+    {
+     "name": "Marble Acolyte: the plan's EN38-3",
+     "asTaken": {
+      "p10": 3.91,
+      "middle": 5.83,
+      "contourPx": 292,
+      "differPx": 4487
+     },
+     "darkEdge": {
+      "p10": 3.28,
+      "middle": 5.93,
+      "contourPx": 292,
+      "differPx": 4717
+     }
+    },
+    {
+     "name": "Marble Acolyte: KEPT, take 2 of 2",
+     "asTaken": {
+      "p10": 4.18,
+      "middle": 6.41,
+      "contourPx": 310,
+      "differPx": 4800
+     },
+     "darkEdge": {
+      "p10": 3.1,
+      "middle": 6.0,
+      "contourPx": 308,
+      "differPx": 4972
+     }
+    },
+    {
+     "name": "Eye-Wheel: the plan's EN38-4",
+     "asTaken": {
+      "p10": 2.82,
+      "middle": 4.49,
+      "contourPx": 546,
+      "differPx": 7302
+     },
+     "darkEdge": {
+      "p10": 3.47,
+      "middle": 6.57,
+      "contourPx": 510,
+      "differPx": 7695
+     }
+    },
+    {
+     "name": "Eye-Wheel: KEPT, take 1 of 1",
+     "asTaken": {
+      "p10": 3.38,
+      "middle": 5.15,
+      "contourPx": 535,
+      "differPx": 7350
+     },
+     "darkEdge": {
+      "p10": 3.42,
+      "middle": 6.5,
+      "contourPx": 498,
+      "differPx": 7577
+     }
+    },
+    {
+     "name": "Dawn Lancer: the plan's EN38-5",
+     "asTaken": {
+      "p10": 2.14,
+      "middle": 4.15,
+      "contourPx": 499,
+      "differPx": 3626
+     },
+     "darkEdge": {
+      "p10": 3.44,
+      "middle": 6.36,
+      "contourPx": 459,
+      "differPx": 3969
+     }
+    },
+    {
+     "name": "Dawn Lancer: KEPT, take 2 of 2",
+     "asTaken": {
+      "p10": 2.53,
+      "middle": 4.2,
+      "contourPx": 564,
+      "differPx": 5170
+     },
+     "darkEdge": {
+      "p10": 3.36,
+      "middle": 6.36,
+      "contourPx": 547,
+      "differPx": 5489
+     }
+    }
+   ]
+  }
+ ],
+ "faults": [
+  "ALL SIX are laid by the page with no rim and no shadow, so they lie flat on the ground: a fault of how a look is laid, not of the paint. The ground is a painting's, not the game's floor: how they read on the game's floor of land 8 is UNKNOWN. The plan's three are WORKING pictures too: not one of the six is approved.",
+  "TO THE EYE all six stand clear of the pale marble, dark on light, on both cuts of the ground.",
+  "GIANT MARBLE ACOLYTE, take 2 (the lead's ruling of Dec 6, 2026, 5:21 PM MT: the hood clear of the canvas edge, the blank face of the card): THE FACE IS BLANK, one smooth oval of dark slate with nothing on it, and no paint stands on a canvas edge. It is broader at the hem than the plan's and than take 1, the robe spread like a bell, both boots whole under it. At 100 percent the blank face is a small dark oval in the hood: it reads as a hooded figure with no face, which is the card's.",
+  "GIANT BRAZEN EYE-WHEEL, take 1, ruled to stand as the working look (the lead, the same mail): six spokes and six blades by the card; turned less than the card's three-quarter view.",
+  "GIANT DAWN LANCER, take 2 (the same ruling: a squared bronze lance whose head is a squared spike, ONE gold sun, the wings swept back past the shoulders, the lance braced across the chest): THE LANCE IS SQUARED, a thick four-sided beam with a four-sided spike, braced across the chest at a slant, and THE WINGS SWEEP BACK past the near shoulder. A FAULT THAT REMAINS: TWO gold suns stand on the tabard, one on the chest and one below the belt, where ONE was asked in both takes. The lance's butt stands out to the left at the hip, clear of the legs; with the lance at its slant the figure is as broad as it is tall, so it is laid shorter in the body than the plan's upright one.",
+  "The tool gave 1254x1254 for every take where 1:1 was asked."
+ ],
+ "sheet": "Dusk Knight - Work In Progress - Land 8 giants, the plan's painting and the kept look of each, on the approved Dawnreach Terrace, a reference ground, 100 percent and 200 - 2070x3304.jpg",
+ "bytes": 2399393
+}

@@ -9,6 +9,7 @@
 // Nothing is typed of the game: the windows are the config's, the moments are the files of src/ui/layouts/.
 // Not a test: the proof sheets of assets-src/ui-kit/proof/ are composed from these (proof_screens.py).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { createServer } from 'vite';
 import { at, config, ROOT } from '../../../tools/lib.mjs';
 import { ensureBuilt, launch, openPage, pngBytes, serveDist } from '../../../tools/browser.mjs';
@@ -93,8 +94,15 @@ const WINDOWS = WINDOWS_AT < 0 ? null : process.argv[WINDOWS_AT + 1].split(',');
 // is asked for and none is read: a test that measures the painted still (tests/world/kit/ui_kit.lay.test.ts, KIT 53)
 // asks it, and may ask `--wordless` with it for the same still with no letter drawn.
 const SOURCE = process.argv.includes('--source');
-const FLAGS = ['--source', '--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out', '--text', '--lay', '--windows'];
-const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1) && !(WINDOW !== null && i === WINDOW_AT - 1) && !(OUT_ASKED !== null && i === OUT_AT - 1) && !(TEXT_AT >= 0 && i === TEXT_AT - 1) && !(LAY !== null && i === LAY_AT - 1) && !(WINDOWS !== null && i === WINDOWS_AT - 1));
+// `--other <dir>` (with `--source`): a file of src/ that <dir> holds at the same path (`<dir>/src/ui/compose.ts`) is
+// answered with <dir>'s text in the place of the tree's, so that the composer of ANOTHER HEAD draws this tree's
+// layouts and kit before it is merged (its files read with no pack: gh api, Accept: application/vnd.github.raw).
+// Nothing of src/ is written. It is the tool's trial, NOT a moment of the game, and what it draws is named so.
+const OTHER_AT = process.argv.indexOf('--other');
+const OTHER = OTHER_AT < 0 ? null : process.argv[OTHER_AT + 1];
+let otherRead = 0;
+const FLAGS = ['--source', '--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out', '--text', '--lay', '--windows', '--other'];
+const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1) && !(WINDOW !== null && i === WINDOW_AT - 1) && !(OUT_ASKED !== null && i === OUT_AT - 1) && !(TEXT_AT >= 0 && i === TEXT_AT - 1) && !(LAY !== null && i === LAY_AT - 1) && !(WINDOWS !== null && i === WINDOWS_AT - 1) && !(OTHER !== null && i === OTHER_AT - 1));
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
 const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
@@ -102,7 +110,7 @@ const judged = ONLY_WINDOW ? {} : windowsOf(config());
 if (WINDOWS !== null) for (const name of WINDOWS) if (judged[name] === undefined) throw new Error(`--windows names ${name}, no judged window of the config`);
 const windows = { ...(WINDOWS === null ? judged : Object.fromEntries(Object.entries(judged).filter(([name]) => WINDOWS.includes(name)))), ...(WINDOW === null ? {} : { [`${WINDOW[0]}x${WINDOW[1]}`]: { width: WINDOW[0], height: WINDOW[1], unnamed: true } }) };
 const OUT = OUT_ASKED !== null ? OUT_ASKED : LAY !== null ? 'out/work/stills/kit-lay' : AS !== null ? (LINE_OF !== null ? 'out/work/stills/kit-as-line' : 'out/work/stills/kit-as') : WITHOUT !== null ? 'out/work/stills/kit-without' : WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
-const FROM_SOURCE = SOURCE || WHOLE !== null || WITHOUT !== null || AS !== null || LAY !== null;
+const FROM_SOURCE = SOURCE || WHOLE !== null || WITHOUT !== null || AS !== null || LAY !== null || OTHER !== null;
 
 // The kit's files, as the register names them: a still is drawn only after the page has been answered for
 // every one (the painter loads them after its first use, each on its own, and draws a part's stand-in until
@@ -208,6 +216,17 @@ async function serveWhole() {
           res.end(readFileSync(at(from)));
         });
       },
+      // (`--other`: a file of src/ that the other head's folder holds is read from there.)
+      load(id) {
+        if (OTHER === null) return null;
+        const file = id.split('?')[0];
+        const src = `${at('src')}/`;
+        if (!file.startsWith(src)) return null;
+        const theirs = join(OTHER, 'src', file.slice(src.length));
+        if (!existsSync(theirs)) return null;
+        otherRead++;
+        return readFileSync(theirs, 'utf8');
+      },
       transform(code, id) {
         const file = id.split('?')[0];
         // (`--trial`: the register the page is built with, with the trial's rows beside its own.)
@@ -306,6 +325,7 @@ try {
   await site.close?.();
 }
 console.log(`stills: ${made} made in ${OUT}/`);
+if (OTHER !== null) console.log(`stills: ${otherRead} readings of a file of src/ answered from ${OTHER} (${otherRead === 0 ? 'NONE: these stills are the tree\'s own' : 'the tool\'s trial, not a moment of the game'})`);
 if (AS !== null) console.log(`stills: ${wholeChanged} elements drawn as ${AS.map(([w, p]) => `${w} = ${p}`).join(', ')}${WITHOUT !== null ? `, or left out (${WITHOUT.join(', ')})` : ''} (${wholeChanged === 0 ? 'NONE: these stills change nothing' : 'the tool\'s trial, not a moment of the game'})`);
 else if (LAY !== null) console.log(`stills: ${wholeChanged} elements laid by ${process.argv[LAY_AT + 1]} in the place of the layouts' own (${wholeChanged === 0 ? 'NONE: these stills change nothing' : 'the tool\'s trial, not a moment of the game'})`);
 else if (WITHOUT !== null) console.log(`stills: ${wholeChanged} elements of ${WITHOUT.join(', ')} left out (${wholeChanged === 0 ? 'NONE: these stills leave nothing out' : 'the tool\'s trial, not a moment of the game'})`);

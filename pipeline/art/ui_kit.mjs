@@ -81,6 +81,11 @@ export const AHEAD = [
   // `turned`; the register carries the word (the lead's yes of Dec 3, 2026, 9:15 AM MT; kit/REQUESTS.md R61).
   'base.knight', 'card.frame.evolved', 'seal.collar', 'scroll.thumb', 'scroll.track', 'button.disabled.run970',
   'pill.dark.plain.h160', 'cap.small', 'button.danger.c.t1', 'button.danger',
+  // KIT 93 (the mapper's O1713; MEASURED on four stills of main d76bc4f5, Dec 6, 2026, 5:21 PM MT): the stick's
+  // cap, asked by the first lesson of a ride for a controller (teach_captions, "Hold to ride": the left stick
+  // with its letter). No carried layout asked it when the caps were taken, so it had no row and the painter drew
+  // the plate of a missing piece. The record's own painted part, as `cap.round` is.
+  'cap.stick',
 ];
 /**
  * Names taken for the painter that no carried layout names: a part the plan's part list builds a thing from

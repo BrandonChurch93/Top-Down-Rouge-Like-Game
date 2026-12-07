@@ -7,8 +7,9 @@
 // HandOverlay.landedAt (the contract's revision 1).
 import { proseNumber } from '../../data/index';
 import type { CardsModule, Ctx, DataId, HandCard, HandOverlay, InputEvent, State } from '../contract/index';
-import { dealHand, canReroll, isRankTarget, itemCard, legalPicks, place, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
+import { dealHand, isRankTarget, itemCard, legalPicks, place, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
 import type { Deal } from './hand';
+import { toolTold } from './told';
 import { xpNeed } from './xp';
 
 /** The loan of a Ride from the reveal schedule (exact-rules E1), for whoever lays the run's start: `RunStart.loan`. */
@@ -161,8 +162,8 @@ function pick(state: State, ctx: Ctx, open: HandOverlay, position: number): void
 }
 
 function skip(state: State, ctx: Ctx, open: HandOverlay): void {
-  // Exact-rules C1: a fallback-only hand takes no Skip; it asks for a fallback pick.
-  if (!open.cards.some((c) => c.item !== null)) return;
+  // Exact-rules C1: a fallback-only hand takes no Skip; it asks for a fallback pick (the rule is told.ts's, toolTold).
+  if (toolTold(state, open).skip !== 'ready') return;
   // Exact-rules C5, LR234: the hand's own paid cost times skip_xp_share, rounded down, never under 1.
   const credit = Math.max(SKIP_FLOOR_XP, Math.floor(open.cost * ctx.data.number('skip_xp_share')));
   close(state);
@@ -172,7 +173,8 @@ function skip(state: State, ctx: Ctx, open: HandOverlay): void {
 }
 
 function reroll(state: State, ctx: Ctx, open: HandOverlay): void {
-  if (state.charges.reroll <= 0 || !canReroll(state, open.cards, open.handNo)) return;
+  // Exact-rules C2: a charge left and a place a Reroll would change (the rule is told.ts's, toolTold).
+  if (toolTold(state, open).reroll !== 'ready') return;
   const items = ctx.draw<(DataId | null)[]>('levelUp', open.handNo, open.op, (stream) => rerollItems(state, stream, open.cards, open.handNo));
   open.op += 1;
   state.charges.reroll -= 1;
@@ -184,8 +186,9 @@ function reroll(state: State, ctx: Ctx, open: HandOverlay): void {
 
 function hold(state: State, ctx: Ctx, open: HandOverlay, position: number): void {
   const card = open.cards[position];
-  // Exact-rules C3: one displayed legal item, never a fallback; at most one reserve going out.
-  if (!card || card.item === null || state.charges.hold <= 0 || state.xp.held !== null) return;
+  // Exact-rules C3: one displayed legal item, never a fallback; at most one reserve going out. The pressed
+  // place is read here; the charge and the reserve are told.ts's, toolTold.
+  if (!card || card.item === null || toolTold(state, open).hold !== 'ready') return;
   state.charges.hold -= 1;
   state.xp.held = card.item;
   card.held = true;
@@ -195,7 +198,9 @@ function hold(state: State, ctx: Ctx, open: HandOverlay, position: number): void
 
 function banish(state: State, ctx: Ctx, open: HandOverlay, position: number): void {
   const card = open.cards[position];
-  if (!card || card.item === null) return;
+  // The confirm of an ask: the ask stood on a tool told ready and no input between the two changes a charge,
+  // so the door answers here as it did there; it is read again so that the rule stands in one place.
+  if (!card || card.item === null || toolTold(state, open).banish !== 'ready') return;
   const item = card.item;
   state.charges.banish -= 1;
   state.build.banished.push(item);
@@ -248,7 +253,7 @@ function overlayInput(state: State, ctx: Ctx, input: InputEvent): void {
     case 'banish': {
       // Exact-rules C4: one displayed legal item, never a fallback; it asks for a confirm first.
       const card = open.cards[input.position];
-      if (card && card.item !== null && state.charges.banish > 0) open.banishAsk = input.position;
+      if (card && card.item !== null && toolTold(state, open).banish === 'ready') open.banishAsk = input.position;
       return;
     }
     default:

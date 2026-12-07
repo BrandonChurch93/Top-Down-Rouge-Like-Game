@@ -1,5 +1,207 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 8:19 PM MT (clock read). D T55: main 6315bbcc (T54 landed) merged into agent/enemies-t55
+
+The lead's order of 8:19 PM MT. A merge commit over 9cd185f4, never rebased; one conflict, this file, closed
+by hand: the entry the elites builder wrote here at 2:37 PM (it came with T54) is set under my three entries
+of T55, by its hour. The merge brings into my folders, by their owners: src/sim/enemies/landrule.ts and the
+tests briar-snags, snag-walls (the elites builder's Briar Snag at a solid) and three files of
+tests/sim/enemies/elites. No line of mine moves. The figures of the measure on the merged tree are in the
+hand-in mail. Of the entry below: the first run of my list on 9cd185f4 held three time-limit reds at 240,000
+ms (players-ride, judged phone-sideways; ride-list and words-made, la1-1-none-seed-0 in the window ipad),
+each green alone in 55.1 s, 153.4 s and 151.2 s, and the list again alone was 122 files, 986 passed in 791 s
+(MEASURED); STATED by a probe: one ride takes 46 to 48 s with the mend and without it.
+
+## Dec 6, 2026, 6:50 PM MT (clock read). D T55, third row: THE WRITER of Enemy.passesGates (the word of the gate)
+
+On agent/enemies-t55 over 13ebd89a (the row below), with the contract's 36c79e42 (agent/contract-t55:
+Enemy.passesGates, passerOf, gatePassStrays) merged in by a merge commit, f0da5a42, never rebased. The lead's
+order of 5:50 PM MT: "your solidsFor sets the word and takes it off, so that it says what your module already
+rules about who may pass a gate". src/data/MANIFEST.json does not move. It lands together with the contract's
+36c79e42 (the word and its guard are his). No file outside my folders is touched. The figures of the whole
+measure are in the hand-in mail.
+
+- RED FIRST: the commit before the mend holds the tests alone. tests/sim/enemies/gate.test.ts, a describe of
+  five tests more (23 in the file), a view of 1 by name, every loop bounded: (1, 2) Walled Courtyard and
+  Bridge: the Plunderer says nothing until its clock is over and true from that tick to the tick it leaves
+  by its gate, the word equal on every tick to the module's own answer (plunderer.ts, passesGates) and to
+  the contract's reading (passerOf gives GATE_PASSER), gatePassStrays empty on every tick; (3) an ordinary
+  ground body held at a gate for longer than the clock never says it; (4) a Plunderer on a field with no
+  walls never says it, past his clock too; (5) a word that stands where the module rules none is taken off
+  on the body's next step, never written false.
+- MEASURED, the file alone: without the mend 3 failed, 20 passed (1, 2 and 5); with it 23 passed. In the
+  red-first commit the count reads 4 failed: the fourth was (4), red by a fault of my bed (it read the walls
+  of a field that has none), mended in the bed in the mend's commit; (3) and (4) are green without a writer,
+  as they must be.
+- THEIR TEETH (probe edits of solidsFor, put back, the file alone): the word set on every ground body: 5 of
+  5 red; the word never taken off: 1 red (5).
+- THE MEND, one place: src/sim/enemies/index.ts, solidsFor. Where it leaves the gates out for the body (the
+  escaping Plunderer between walls whose clock is over) it sets e.passesGates = true; everywhere else,
+  fliers too, it deletes the key. Every body of the module comes through it on every tick (move's last pass,
+  after the crowd's push), so the word as a tick ends is the answer of that tick. No rule of mine reads the
+  word back; no rule moves, so no place, no count and no event of any ride moves.
+- THE RIDES: the word is hashed where given, so a hash moves only at a checkpoint taken while an escaping
+  Plunderer between walls is past his clock and not yet out. STATED by a scratch probe (deleted, 539 s,
+  6:41 to 6:50 PM MT; no test holds all of it): each of the 15 stored rides (5 of replays/, 10 of judged/;
+  LA1.1 and LA1.5) played on the real loop with the mend meets every checkpoint of its file and its end, and
+  on no tick of any does a body say the word. NOT RUN: the riders' table (bots); it holds counts, and no
+  count moves.
+- NOT DONE: nothing reads the word yet (the weapons builder's push is the first reader); no test of mine on
+  a whole level with a Plunderer past his clock (the bed of tests/sim/integration holds the form of the word
+  on every ride).
+- PICKS: none new. 189 marks in 24 files of src under my folders (STATED by count).
+- THE BURROWERS OF T54's HEAD (the lead's 6:19 PM; nothing built): my reading stood beside the weapons
+  builder's measured cause (the test's staging, moved by the Briar Snag laid at a solid). The far removal of
+  a plain Burrower alive with no credit is the plan's rule (BALANCE-feel.md l.400; ENEMIES-behaviours.md
+  l.29; index.ts, cleanUp). STATED by my probe: on the head the body met at tick 3625 at 11.3 L was gone at
+  4032 and never went under; with main's landrule.ts it dug at 4006 and 4767 and was gone at 7727.
+- A RUN THROWN AWAY: the whole measure of 13ebd89a was worked beside from 6:22 PM MT (the reading above) and
+  killed near 6:25 PM in its third part. Its first two parts ran alone, 5:46:37 to 6:07:33 PM, and stand
+  (own folders at 0.75 and at 1.00); its list and its build were not measured.
+
+## Dec 6, 2026, 5:46 PM MT (clock read). D T55, second row: "three from LA6 when the safe gap remains" (ENEMIES-behaviours.md l.242)
+
+On agent/enemies-t55 over 37def257 (the it.todo of the entry below). The lead's YES of 5:44 PM MT ("the safe
+gap asked of the wayOut of the rider with the bolt of the third added, one test red first if red, else green
+with its teeth shown; the PICK noted"). src/data/MANIFEST.json does not move. One file of src moves, mine,
+by a comment alone (skirmisher.ts): no rule moves, so no ride's hash moves and no stored ride is made anew.
+No file outside my folders is touched. The figures of the whole measure are in the hand-in mail.
+
+- THE READING, a PICK (skirmisher.ts, at skirmisherCap; it stood there as NOT BUILT): l.242 names no measure
+  of "the safe gap"; it is Keep a way out (l.39, "This rule applies even when a difficulty cap would allow
+  another attack"), asked of the rider's way out with the bolt's own shapes when the start takes its place,
+  never a second measure of mine (the lead's rule SAFE). Every Skirmisher's start asks so already (takePlace
+  with shotLaid, index.ts wayKept), so the clause was held by the standing rule and no rule is built.
+- THE TEST, new: tests/sim/enemies/skirmisher-safe-gap.test.ts, 4 tests, in the real module, a view of 1 by
+  name, the way out a double the test answers for (as wayout.test.ts): one Skirmisher more than the later cap
+  on a land of the later cap, each in its band. (1) the card names the later cap over the usual one and the
+  scene stands on it; (2) with a way out at every asking the later cap attack at once and never one more,
+  each start asked of a shape of its own and told begun; (3) with no way out for one more than the usual cap,
+  the usual cap attack at once, the next is held and shows nothing (no act, no stage, no hazard), is told
+  delayed and asked again, and each refused asking came under the later cap; (4) the gap come again, the held
+  one begins beside the usual cap within one tell.
+- GREEN AS BUILT (no rule was broken, so no red-first commit). ITS TEETH: a probe edit of skirmisher.ts put
+  back (the start takes its place with no shape, so nothing is asked): 3 of 4 red (MEASURED, the file alone).
+- STATED by a scratch probe (deleted; the test holds the counts, not these ticks): with the way shut at two
+  attacking, the third and the fourth were held from tick 55 and asked again every 6 ticks.
+- PICKS: +1 (skirmisher.ts, the reading above; the NOT BUILT note is gone). 189 marks in 24 files of src
+  under my folders (STATED by count).
+- THE GIANTS (the lead's question of 5:41 PM): answered by the boss's builder at 5:43 PM and the bodies'
+  builder at 5:45 PM; no giant comes through bodyDef (the boss's addEnemy, owner 'boss'; MEASURED by the
+  boss's tests giant-heavy.test.ts l.512 to l.520 and l.196 to l.215, his run; STATED for my director: it
+  names the forms regular, event, elite and namedElite alone). The bodies' builder: MEASURED by him on the
+  riders' tape LA1.10 seed 9, the Ogre-Knight beside the Warchief (enemy 743) is of the form helper with the
+  card "Shield Shove, Heavy Shieldbearer"; the giants' lines are /root/giants_painter's. No row for me.
+
+NOT DONE: as in the entries below (O34, O42, O430's rest, O481's rest, O1380, O706, O1164, O1035, O878, the
+pipeline's stand-ins, a still of the spark; the tier's first showing by the planner's word).
+
+## Dec 6, 2026, 4:58 PM MT (clock read). D T55 (for the round after T54): THE SHIELD SHOVE READ; a helper's and an event body's act held by a test
+
+THE HAND-IN is one commit over main d76bc4f5fa369c3bba11f42389b0def180772ee1 (T53 as landed; the branch
+agent/enemies-t55 is made at it, so no merge was needed and none was made; no rebase, no force). It holds
+tests/sim/enemies/act.test.ts and this report, nothing else. No file of src moves. src/data/MANIFEST.json
+does not move. No ride's hash moves and no stored ride is made anew. No file outside my folders is touched.
+It lands alone. THE FIGURES OF ITS MEASURE are in the hand-in mail (the measure is run on the commit that
+holds this entry, so that the handed sha is the measured one).
+
+THE LEAD'S FINDING (4:46 PM MT): "THE SHIELD SHOVE CANNOT BE READ": the Ogre-Knight who helps the Warchief
+(the riders' tape seed 9 of LA1.10 on eea2d7e7, shoves at world ticks 18700 to 18751 and 19438 to 19489)
+stands in one pose through the 0.85 s of the wind-up, no mark on the ground, nothing that grows or counts.
+
+THE READ, each labelled.
+- THE PLAN (STATED, read): ENEMIES-behaviours.md l.168 "No ground mark for a regular (LR467 (1)). The
+  wind-up is the warning, 0.85 s. Sound: plate rasp, low grunt."; l.170 three keys (W1 heels wide, the
+  shield dropped to show the eyes or visor; W2 the upper edge forward, rocked onto the back heel; W3 the chin
+  low behind the shield, the weapon arm hanging); l.36 "the body stays planted for the tell and the aim stays
+  locked from its first frame; no red is added to the body (LR467 (2))"; l.169 the Cone as a mark only "when
+  an elite, a giant, a boss or a lord uses this move". A helper is held to the same: ENEMIES-bosses.md l.110
+  "Helpers use their regular moves and tells, never shorter; a helper acting on its own plain card gets a
+  ground mark only where the regular rule gives one (LR467 (6))"; ENEMIES-lords.md l.31 the same of a lord's.
+  ENEMIES-rosters.md l.61 "Wind-up braces his iron-bound tower shield back tight against his chest while his
+  spiked morningstar hangs low". ENEMIES-animation.md l.46 to l.50: n = max(3, ceil(T/0.35)) keys, the last
+  reached at 0.8 T and held, "the code squash and tilt carry the motion between". So by the plan nothing
+  lies on the ground and nothing counts down: three painted keys, a lean, a sound.
+- THE RULES (mine: src/sim/enemies/index.ts setAct and sendBeat; bodies.ts, CardDef.mark; the contract's
+  types.ts l.682 EnemyAct): the scene is given Enemy.act { state 'tell', since, until = since + the card's
+  tell (51 ticks), card 'Shield Shove, Heavy Shieldbearer', dir locked } and the event attackBeat 'tell'
+  with liveAt; no hazard and no mark in the tell, the sector with the mark kind 'none' at the strike; the
+  contract holds no other pose word. MEASURED for the form regular before this rev (act.test.ts,
+  mark-none.test.ts). For the forms helper and event it was STATED by a scratch probe at 4:53 PM; IT IS
+  MEASURED BY THIS REV (below).
+- THE PICTURE (STATED by reading and by a scratch probe of the painter's own poseAt, not by the game's
+  screen; none of it is my folder): src/scenes/level/model.ts l.3362 to l.3368 copies act to the item for
+  every form; the Ogre-Knight is painted as a helper too (src/world/bodies/index.ts l.46); clip.ts
+  attackPose l.323 plays the wind-up keys 1, 2, 3 from ticks 0, 20.4 and 40.8 of 51, with a lean back that
+  grows to 8 degrees and a sink to about 6 percent (the settings enemy_facing_tilt_deg and
+  enemy_squash_height_share). The three painted keys (assets-src/body-la1-ogre-knight/keys/windup-1..3.png,
+  laid side by side with idle-1 and looked at by me): one stance, the shield a little more tilted and the
+  body a little lower key by key; the shield is not drawn back to the chest as the roster's l.61 says.
+  UNKNOWN to me: whether the lean shows on the capture builder's sheets (I have not seen them).
+- WHOSE: the attack's rules are mine and give what the plan names. The picture is the bodies' painter's
+  (/root/bodies_builder: src/world/bodies/, assets-src/body-la1-ogre-knight). The lead's finding went to him
+  from me at 4:54 PM MT with these lines.
+- THE CURE, as the lead ruled it at 4:55 PM MT: (a) YES, the three wind-up keys painted anew to the roster's
+  words, ordered of the bodies' builder, a sheet first; (b) NO CHANGE BY US: a cue for a regular that is no
+  ground mark and no red is a new rule of LR467, it goes to Brandon as a finding; (c) YES, this rev.
+
+WHAT THIS REV HOLDS: tests/sim/enemies/act.test.ts widened (25 tests, 10 before).
+- The one play of a card is now a function `play(heading, form, row, view)`; the regular's seven cases call
+  it as they stood (the bed on the data's view).
+- NEW, 14 tests: each of the seven cards whose Tell opens "No ground mark", played by the same roster body
+  as a helper and as a body of an event, on a view of 1 by name (not a test of the view): act says tell
+  from the tell's first tick for the card's whole tell with since, until, the card's heading and a bearing
+  of length 1; the strike is live on the tick the tell ends and on none before; then strike, recover,
+  nothing.
+- NEW in every play, the regular's too: one attackBeat 'tell' of the body, on the tick the tell began, of
+  the attack, with liveAt = the tick the strike is live. For a card of the module's own code (Hook, Cut-in,
+  Shield Shove): no hazard of the card lies on the field on any tick of the tell, and the bearing act says
+  on the tell's first tick is the one it says at the strike (l.36).
+- NEW, 1 test: the body of the Shield Shove here is LA1's Ogre-Knight, and the module reads that card for a
+  helper and for a body of an event with `mark` false.
+- GREEN AS BUILT: no rule is broken, so no red-first commit exists. ITS TEETH, shown by two probe edits of
+  src, each put back (git status clean of src after each): (1) bodies.ts, a helper's card read as no
+  regular's (`!elite && form !== 'helper'`): 4 red, the helper's Hook, Cut-in and Shield Shove and the
+  Ogre-Knight's test; (2) index.ts sendBeat, liveAt left off for an event's body: 7 red, every card as an
+  event. MEASURED, the file alone: 25 passed with src as it is.
+- Loops: the play's loop is bounded by the grace and the level's length as before; every time limit is the
+  driver's RIDE_LIMIT_MS (240,000).
+
+PICKS: none new. 188 marks in 24 files of src under my folders, as after row (5) (STATED: counted by git
+grep on this head).
+
+NOT DONE, and what is not mine in it: the picture (the bodies' builder's, ordered by the lead); a test that
+the scene's item carries act for a helper (the scene builder's folder; STATED by reading only). The older
+rows stand as in the entry below. Whether a body of the form 'giant' with a behaviour of the module's own
+would lay its mark (l.169 names the giant among the forms that keep it) is UNKNOWN: bodyDef reads every form
+that is no elite as a regular; I found no giant that is spawned through it (the giants are the boss's and
+the elites builder's), and I built nothing on it.
+ADDED 5:42 PM MT (clock read), by the lead's word of 5:41 PM: nothing built in src; ONE it.todo holds it,
+tests/sim/enemies/mark-none.test.ts, "ENEMIES-behaviours.md l.169: a body of the form giant with the Shield
+Shove lays the cone of l.169 as its mark, if a giant ever comes through bodyDef". STATED by reading: a giant
+is added by the boss's module itself (src/sim/boss/index.ts l.609 to l.614, addEnemy, owner 'boss', form
+'giant') and plays the boss's kit (src/sim/boss/kit.ts l.239, the Giant Shield Shove, ENEMIES-behaviours.md
+l.188 to l.197); my module thinks for the owner 'enemies' alone, and no caller of its spawn names the form
+giant. Asked of the bodies' builder and of the boss's builder after this entry; the answer goes to the lead.
+
+OWED FROM THE LAST STRETCH, said here once.
+- SLIP: my line to the lead of 11:55 AM MT was stamped without a clock read.
+- SLIP: at about 11:59 AM MT a `git grep` of a rev over the whole tree fetched blobs lazily in this partial
+  clone (free disk 3.1 to 2.5 GB). Killed. Not done again: `rg` on the worktree.
+- The machine was paused from about 12:25 PM to 4:46 PM MT (recorded with the platform; said to the lead at
+  about 12:45, 1:45, 2:25 and 4:47 PM). My own measure of 94feaed4 stands for one run alone: own folders at
+  0.75, 12:05:02 to 12:15:03 PM, 209 files, 5,847 passed, 0 failed, 1 skipped (MEASURED). The run at 1.00
+  was caught by the pause and is thrown away; the list and the build of 94feaed4 were never run by me (the
+  elites builder measured them, his mail of 1:28 PM; it rode T53).
+- ROW (5)'s pick (PICK at src/sim/enemies/index.ts spawnChild: ENEMIES-elites.md l.77 "Fodder" read as the
+  health class alone) and the briar snag at a wall were written by the elites builder on agent/elites-briar
+  8520c454 for T54, with an entry on top of this file there. THIS ENTRY WILL MEET HIS at the top of the file
+  when both land: after T54 lands I merge the new main into this branch and set his entry under mine (a
+  merge, no rebase), and measure again.
+- DISK: free space was 2.5 GB at 4:47 PM. I took assets-src/*/proof (films and stills, 2.5 GB) out of my
+  worktree's sparse checkout at 4:54 PM: 5.0 GB free after it. No file of the repo changes by it and nothing
+  of it is in a commit; no test of my folders or of the list reads a proof (STATED by rg; held by the
+  measure of this rev if it is green).
 ## Dec 6, 2026, 2:37 PM MT (clock read). WRITTEN BY /root/elites_builder from D's mail of 1:45 PM MT to the lead (the lead's order of 1:47 PM; D's machine was away): THE PICK OF ROW (5); and D's row of the briar snag at a map's wall, taken on agent/elites-briar
 
 THE PICK OF ROW (5) (STATED: the lead's words of 1:47 PM from D's mail of 1:45 PM; the writer did not read

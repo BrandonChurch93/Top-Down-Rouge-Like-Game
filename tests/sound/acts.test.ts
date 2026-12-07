@@ -8,8 +8,12 @@ import { ACTS, actedRides } from './acts';
 import { bossRide, middleBosses } from './bosses';
 import type { BossRide } from './bosses';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { nothingRiddenAtTheRead, once } from './read';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
+
+// The map's row O1556 (tests/sound/read.ts): no ride of this file is ridden where it is read.
+nothingRiddenAtTheRead();
 
 /** The ticks on which a ride asked for a cue. */
 function askedAt(ride: BossRide, cue: string): number[] {
@@ -19,14 +23,18 @@ function askedAt(ride: BossRide, cue: string): number[] {
   return out;
 }
 
-/** Each fight of a middle boss, its body (as the rider who stands finds it), its acted rides and the same rides idle. */
-const fights = middleBosses().map((row) => {
+/**
+ * Each fight of a middle boss, its body (as the rider who stands finds it), its acted rides and the same rides
+ * idle. Ridden once, by the first test that asks for them and inside its limit (the map's row O1556).
+ */
+const theFights = once(() => middleBosses().map((row) => {
   const body = bossRide(row, 'standing', 'long').body;
   return { row, body, acted: actedRides(row, body), idle: actedRides(row, body, true) };
-});
+}));
 
 describe('the acted rides of the middle bosses', () => {
   it('names each act by a cue once, and rides each in every form its boss is fought in', () => {
+    const fights = theFights();
     expect(new Set(ACTS.map((act) => act.cue)).size).toBe(ACTS.length);
     const cues = ACTS.flatMap((act) => [act.cue, ...(act.also ?? [])]);
     expect(new Set(cues).size, 'a cue is the cue of one act, or one of its others').toBe(cues.length);
@@ -40,6 +48,7 @@ describe('the acted rides of the middle bosses', () => {
   });
 
   it('makes each act (held by the owner\'s own state as the ride is ridden), with its boss standing, and says what each asked for', () => {
+    const fights = theFights();
     const lines: string[] = [];
     let heard = 0;
     for (const fight of fights) {
@@ -60,6 +69,7 @@ describe('the acted rides of the middle bosses', () => {
   });
 
   it('the act brings the moment: the same ride with the act left out does not ask for the cue (red control)', () => {
+    const fights = theFights();
     const faults: string[] = [];
     for (const fight of fights) {
       expect(fight.idle.map((ride) => ride.act)).toEqual(fight.acted.map((ride) => ride.act));
