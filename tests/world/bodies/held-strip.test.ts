@@ -26,6 +26,8 @@ const M = JSON.parse(readFileSync(resolve(PROOF, 'held-strip-body-la1-warhorn-he
 };
 /** The lead's rule of Dec 3, 2026, 1:03 AM MT for a proof sheet: at most 3 MB a file. A number of the kit, not of the game. */
 const SHEET_LIMIT = 3_000_000;
+/** How many times the ice's own blown-out share the pulse's must be, to be called the pulse's. A number of this test, not of the game. */
+const SEVERAL = 5;
 const perS: Record<string, number> = { on: hitFlashMostPerS('on'), reduced: hitFlashMostPerS('reduced') };
 
 describe('A HELD BODY UNDER MANY HITS: THE SHEETS\' MEASURE (assets-src/body-common/proof/held-strip-body-la1-warhorn-herald.json), NOTHING WIRED', () => {
@@ -62,7 +64,9 @@ describe('A HELD BODY UNDER MANY HITS: THE SHEETS\' MEASURE (assets-src/body-com
       const s = c.firstSecond, at = c.window;
       expect(s.heldWithTheFlag.ticks, at).toBeGreaterThan(0);
       expect(s.heldWithout.ticks, at).toBeGreaterThan(0);
-      expect(s.heldWithTheFlag.blownPctMean!, at).toBeGreaterThan(s.heldWithout.blownPctMean! * 10);
+      // by lightness the ice's own pale faces count as blown out between two hits (3.9 % and 4.9 % of his box; the count
+      // of before, a pixel's darkest channel, read them near 1 %): the pulse blows out several times that (7 and 9 times)
+      expect(s.heldWithTheFlag.blownPctMean!, at).toBeGreaterThan(s.heldWithout.blownPctMean! * SEVERAL);
       expect(s.heldWithTheFlag.meanL!, at).toBeGreaterThan(s.heldWithout.meanL!);
       expect(s.flagBesideNoFlagPx.seen, at).toBeGreaterThan(0);
     }
