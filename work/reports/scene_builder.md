@@ -1,3 +1,68 @@
+## SPIN rev 1: the Quarrelmaster's item says the ticks its crank still spins (the lead's row of Dec 7, 2026, 6:56 AM MT) (Dec 7, 2026, 7:54 AM MT by my clock)
+
+ONE sha: **c90d4ef1b7f55d6f3c5ef622d28ed00134f418f5** (agent/scene-t55), the landed main
+c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56) merged under it (a merge, its trailer on it; never rebased).
+The chain over the wing sweep d67f7aea9b8015a2146bb14945f438f7323a3eea: the contract builder's two, e46054b5 (his
+red) and 6974e57366b901343a1b3e8a4927882d2f566805 (src/contracts/world.ts alone: the field `spin`), joined by a
+fast-forward → 4e6b8891a1b9eee5f4b53c6b8ff8ec2642bcca9a (RED: tests/scenes/level/crank-spin.test.ts, the ride
+failed, 1 of 4) → 2c4ddd399e4f9fe654f2786f14bd2c112bb09b6f (the cure) → c90d4ef1 (the merge of main).
+src/contracts/world.ts moved by HIS hand alone. src/data/MANIFEST.json NOT moved (MEASURED: `git diff
+c1274b26 HEAD --stat -- src/data/MANIFEST.json` prints nothing).
+
+### What it holds
+- src/scenes/level/crank-wind.ts, `crankSpinOf(fight)`: the rules' own count, `crankWindOwn(fight).left`, where
+  the rules' `crankSpins(fight)` is true (src/sim/boss/marksman-la1.ts), undefined otherwise. It asks the rules'
+  two functions only behind a look at the form of the fight's two bags (the keys CRANK_WIND_KEY and MARKSMAN_KEY,
+  the rules' own names), since the rules' reader throws on a fight that holds none. This is the ONE reading of
+  fight.own ordered by name ("read from fight.own by name as your fox-trail.ts reads its own").
+- model.ts: `spin` on the item of the fight's own living body (`fight.enemyId === e.id`), on every picture of a
+  tick the crank spins; absent on every other tick, body and kind, and on a dead body. kinds.ts: DrawItem.spin.
+- tests/scenes/level/crank-spin.test.ts, 4 tests: the reader by hand (no fight, a fight of another role, a bag of
+  the wrong form: nothing said and nothing thrown), and the ride on real modules.
+
+### MEASURED
+- The ride (`npx vitest run tests/scenes/level/crank-spin.test.ts`, 4 passed): "LA1.2 Marksman: 384 steps, 60
+  ticks its item said a spin (the most left 60 of 60), 144 ticks its item said none". 60 is quarrel.crank_wind_s
+  in ticks, read from the data by the test.
+- RED first: on 4e6b8891 the ride failed (1 failed, 3 passed of 4), the item said no spin.
+- THE QUICK LIST AT BOTH VIEWS on c90d4ef1 (tests/scenes tests/no-clock.test.ts tests/world/marks
+  tests/world/effects tests/sim/contract tests/app), alone on my machine but for reading files and mails and
+  drafting the next row's test in a folder git ignores (out/work/; nothing under src/ or tests/ touched):
+  the data's view 0.75, 7:20:18 to 7:37:18 AM: 523 files passed, 6,575 passed, 0 failed, 5 expected fail,
+  3 skipped, 1 todo. The view 1.00 (the one line laid over src/data/settings.json, committed nowhere, put back),
+  7:37:18 to 7:52:44 AM: 523 files passed, 6,574 passed, 0 failed, 5 expected fail, 3 skipped, 1 todo.
+  A run on 2c4ddd39 (7:13:09 to 7:19:08 AM) was stopped by me for the merge of main and is thrown away.
+- `npx tsc --noEmit -p .`: clean. `npm run build`: exit 0, "dist/ holds 996 files, 157874084 bytes".
+- PICKS: 254 under src/scenes/level and tests/scenes/level (`node tools/picks.mjs`, counted, work/PICKS.md put
+  back): 253 and the one of this row.
+- Free disk after it all: 1,982 MB (`df -m .`).
+- NOT RUN: the whole `npm test` (not ordered); a ride of any stored recording.
+
+### Does a stored ride or a picture of the game move?
+- NO STORED RIDE MOVES (STATED): no file of the rules is touched (the diff of 6974e573..2c4ddd39 is
+  src/scenes/level/crank-wind.ts, kinds.ts, model.ts and the test), and the scene writes nothing into the state.
+- NO PICTURE MOVES TODAY (STATED, with one MEASURED leg): no painter reads the word (`rg "\.spin\b" src` outside
+  src/scenes/level finds only the kegs' splinters, a word of their own), and the scene's own table draws nothing
+  from it; the quick list, which holds the scene's and the painters' stored pictures, is green at both views
+  (MEASURED above). A picture moves when the giants' painter and the effects' painter draw from it.
+
+### PICK (1, model.ts at the fill; kinds.ts, DrawItem.spin)
+- The word is said on the fight's own body alone (BossFight.enemyId), never on a part or a helper of it, and not
+  on a dead body (the lists of the dead are filled elsewhere and say none). To undo: the one line of model.ts.
+
+### NEED of the contract (not read by guessing)
+- The spin is read from the fight's bag because the state tells it nowhere else: `state` and `card` do not tell
+  the rest after a Fan Volley from the rest after a Tracking Burst. A word of the state for it (BossFight, or the
+  body's pose) would let the scene drop the bag's reading.
+
+### NOT DONE
+- The dead body's absence is held by the code's shape and not by a ride (the Marksman is not killed in the ride).
+- No still: nothing is drawn from the word yet.
+
+### NEXT (forecast)
+- The Ogre's shuffle dust (the effects' painter's row of 7:10 AM): kind `ring`, look `shuffleDust`, red first, a
+  further sha over this one; its test is drafted.
+
 ## THE WING SWEEP: the light rides and turns with the knight while his wing is open (the lead's two rows of Dec 7, 2026, 5:29 AM MT) (Dec 7, 2026, 7:08 AM MT by my clock)
 
 ONE sha: **d67f7aea9b8015a2146bb14945f438f7323a3eea** (agent/scene-t55), over the fading box 19f5179644e783327d2c094c582425b9b0a55dfd.
