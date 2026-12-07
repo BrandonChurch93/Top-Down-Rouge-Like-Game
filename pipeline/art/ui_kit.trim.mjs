@@ -104,6 +104,18 @@ export const CUT_TO = {
   'light.ray.not_approved': { long: 1024 },
 };
 /**
+ * A TRIMMED PICTURE THAT NO LAYOUT DRAWS ANY MORE AND ANOTHER PICTURE OF THE KIT IS MADE OF (`KEPT_UNDRAWN`, KIT 105).
+ * The measure asks a trim of what the page draws; from the main c1274b26 no layout draws the chest's ribbon
+ * `kit/section.strip.iron.webp` (MEASURED Dec 7, 2026: its draws are none, every chest ribbon is the tall one), so
+ * the measure made again would drop its row, trim/make.py its file, and the tall ribbon, which is made of that
+ * trimmed file row for row (assets-src/ui-kit/tall/ribbon.py, ribbon.json), would stand on nothing
+ * (assets-src/ui-kit/red/, KIT 105). PICK (the lead's standing word: "What reads well as it is stays; nothing is made
+ * again for its own sake"): while the page draws none of it, its row of asked.json stays word for word as it
+ * stands, if it is still a row of the same file (`of_sha256`); the day a layout draws it again the measure rules.
+ * Easy to undo: an empty table. Each with the file that is made of it.
+ */
+export const KEPT_UNDRAWN = { 'kit/section.strip.iron.webp': 'tall/ribbon.json' };
+/**
  * The pictures painted again larger, each with its kept take (the tool's file, untouched, under original/takes/;
  * the words of each call, the model and the measures of each take: assets-src/ui-kit/RECIPE.md, KIT 34).
  */
@@ -288,6 +300,8 @@ export async function planOfKit(root = ROOT) {
   for (const file of Object.keys(SHORT)) if (!of.has(file) || !draws.get(file)) throw new Error(`${file}: named with a short run (SHORT), and the kit ships no picture of that name that the page draws`);
   const rows = {};
   const left = [];
+  /** asked.json as it stands (KEPT_UNDRAWN) */
+  const standing = existsSync(join(root, SRC, ASKED)) ? JSON.parse(readFileSync(join(root, SRC, ASKED), 'utf8')) : {};
   /** file to the name and the cut of a piece CUT_TO names */
   const cutTo = new Map();
   for (const [name, to] of Object.entries(CUT_TO)) {
@@ -319,7 +333,12 @@ export async function planOfKit(root = ROOT) {
     }
     if ((f.hold !== BASE && !BESIDE_THE_BASE.includes(file)) || recutFiles.has(file) || maskOf.has(file) || Object.hasOwn(redrawn, file)) continue;
     const d = draws.get(file);
-    if (!d) continue;
+    if (!d) {
+      // KEPT_UNDRAWN: the row as it stands, while it is a row of the same file.
+      const stands = Object.hasOwn(KEPT_UNDRAWN, file) ? standing.rows?.[file] : undefined;
+      if (stands !== undefined && stands.of === made.sources.get(file) && stands.of_sha256 === sha256(made.files.get(file))) rows[file] = stands;
+      continue;
+    }
     const scale = d.all.scale;
     const short = Object.hasOwn(SHORT, file) ? SHORT[file] : undefined;
     if (!(scale < 1 - HAIR) && short === undefined) continue;

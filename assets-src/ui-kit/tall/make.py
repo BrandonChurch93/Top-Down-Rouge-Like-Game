@@ -73,6 +73,17 @@ SOLID, FIELD_RED, FIELD_OTHER, GOLD_FROM = 250, 60, 32, 45
 ROUNDING = 1e-6
 
 kit = json.loads((SRC / 'kit.json').read_text())
+
+
+def kept(of):
+    # KIT 105. The plate a taller one is made of is the KEPT plate: where the kit's row of that name is cut anew of
+    # the record's picture (binds.json `cut_anew_of_the_record`, pipeline/art/ui_kit.mjs CUT_ANEW; the name plate
+    # of the boss's bar with a larger lit face), what the record's row held stands in the row as `record_row`, and
+    # the taller plate stays made of that (the lead's word of Dec 7, 2026, 10:43 AM MT: "plate.boss_name.tall stays
+    # as it is").
+    row = kit['rows'][of]
+    return row.get('record_row', row)
+
 styles = json.loads((ROOT / 'src/data/ui/styles.json').read_text())
 texts = json.loads((ROOT / 'src/data/text.json').read_text())
 judged = json.loads((ROOT / 'config/showcase.json').read_text())['windows']
@@ -374,7 +385,7 @@ def held_name(name, row, of, tall, found, faults):
         words = text_of(nm['text_key'], nm.get('vars')) if 'text_key' in nm else nm.get('text', '')
         if wide_of(words, nm['size'], nm['style']) <= nm['box'][2]: continue      # holds on one line of its box
         two += 1
-        s = plate['box'][3] / (high - row['high'] + kit['rows'][of]['size'][1])   # units of the layout to a px: the one-line plate's scale
+        s = plate['box'][3] / (high - row['high'] + kept(of)['size'][1])   # units of the layout to a px: the one-line plate's scale
         line = nm['box'][3] / lines
         room = room_px * s
         if room + ROUNDING < w['lines'] * line: fault(f'{path.name}: its name\'s room is {room:g} high for {w["lines"]} lines of {line:g}')
@@ -385,7 +396,7 @@ def held_name(name, row, of, tall, found, faults):
 
 def main_moved(name, row, words, binds, check, faults):
     of = row['of']
-    base = kit['rows'][of]
+    base = kept(of)
     im = Image.open(SRC / base['original']).convert('RGBA')
     if list(im.size) != base['size']: faults.append(f'{of}: its original is not of the size kit.json says')
     one = studs_two(im)
@@ -425,7 +436,7 @@ def main():
         of = row.get('of')
         if of is None: continue
         if 'moved' in row: main_moved(name, row, words, binds, check, faults); made += 1; continue
-        base = kit['rows'][of]
+        base = kept(of)
         if 'words' not in words.get(of, {}) or words[of]['words'].get('taller') != name: faults.append(f'{of}: words.json does not name {name} as its taller plate')
         im = Image.open(SRC / base['original']).convert('RGBA')
         found, level = studs(im)

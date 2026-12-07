@@ -2400,23 +2400,40 @@
     },
     "plate.boss_name": {
       "kind": "plate",
-      "size": [
-        1809,
-        159
+      "status": "not approved",
+      "bound": "KIT 105. THE NAME PLATE OF THE BOSS'S BAR WITH A LARGER LIT FACE, CUT IN: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 7, 2026, 9:17 AM MT, an offer on a sheet: the plate with a larger lit share at the same outer height; his ruling of 10:39 AM MT after his look at the sheet of KIT 104, aedb268d: \"YES, height 261 as offered: cut it in as ONE sha over the main c1274b26 (it takes the kept plates place, with its row of the part edges), for the round after T57. Still a working picture, NOT approved. The studs 39.1 percent smaller and the double rim stay named in your report as faults that stay\"). No tool's take and nothing generated, painted or stretched: the kept plate (its `take` here, the record's own picture under original/, which stays as it came and is what the row held before, `record_row`) with rows of its own flat face laid in by assets-src/ui-kit/lit/make.py by the numbers of lit/cut.json (height 261); every px is a px of the same column of the kept plate, so its ends, its run and the columns of its studs are the kept plate's (`caps` here as the record's row has them; `run` and `clear_from` carried from the record's row by pipeline/art/ui_kit.mjs, CUT_ANEW_KEEPS). Laid at the same outer height it shows its rims, its ends and its studs 39.1 percent smaller than the kept plate and its rim reads double: FAULTS THAT STAY, by the same ruling. The two-line plate `plate.boss_name.tall` stays made of the kept plate. No layout is touched.",
+      "record_row": {
+        "kind": "plate",
+        "status": "not judged",
+        "caps": [
+          75,
+          75
+        ],
+        "size": [
+          1809,
+          159
+        ],
+        "source": "references/kit/parts/redraw/plate.boss_name.png",
+        "original": "original/redraw/plate.boss_name.png",
+        "sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8"
+      },
+      "run": 1659,
+      "clear_from": [
+        74,
+        74
       ],
       "caps": [
         75,
         75
       ],
-      "run": 1659,
-      "status": "not judged",
-      "clear_from": [
-        74,
-        74
+      "original": "lit/plate.boss_name.lit.not_approved.png",
+      "take": "original/redraw/plate.boss_name.png",
+      "take_sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
+      "size": [
+        1809,
+        261
       ],
-      "source": "references/kit/parts/redraw/plate.boss_name.png",
-      "original": "original/redraw/plate.boss_name.png",
-      "sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8"
+      "sha256": "eead356455a77d8f9ce970f31c4b2a405b69e7c1a70ba88384212f34ed31dd76"
     },
     "plate.lesson": {
       "kind": "frame",

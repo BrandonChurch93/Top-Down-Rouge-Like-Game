@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KIT 104, AN OFFER, NOT CUT IN: the name plate of the boss's bar with a larger lit share at the same outer height.
+"""KIT 104, AN OFFER; CUT IN BY KIT 105 (the lead's ruling of Dec 7, 2026, 10:39 AM MT) as the kit's row plate.boss_name (binds.json, `cut_anew_of_the_record`): the name plate of the boss's bar with a larger lit share at the same outer height.
 
 The lead's order of Dec 7, 2026, 9:17 AM MT: "ONE offer of the same outer height whose lit flat face holds a name
 with tails at its size with 2 clear rows over and under it (rows of the true window) ... By a new cut of the same
@@ -141,7 +141,9 @@ def main():
     kit = json.loads((SRC / 'kit.json').read_text())
     words = json.loads((SRC / 'tall/words.json').read_text())['rows']
     of = numbers['of']
-    base = kit['rows'][of]
+    # The take is the record's picture: from KIT 105 the kit's row of that name is the cut itself (binds.json
+    # `cut_anew_of_the_record`), and what the record's row held stands in it as `record_row`.
+    base = kit['rows'][of].get('record_row', kit['rows'][of])
     moved = words[numbers['moved_of']]['moved']
     faults = []
     im = Image.open(SRC / base['original']).convert('RGBA')
@@ -171,7 +173,7 @@ def main():
     name = numbers['name']
     path = HERE / f'{name}.png'
     trial = {
-        'note': 'KIT 104, AN OFFER, NOT CUT IN: the row of the kit\'s trial of the painter (tests/world/kit/stills.mjs --trial) by which the sheet is made. A WORKING PICTURE, NOT APPROVED: in no register, no pack, no layout. Written by lit/make.py.',
+        'note': 'KIT 104, an offer; cut in by KIT 105 as the kit\'s row plate.boss_name (binds.json): the row of the kit\'s trial of the painter (tests/world/kit/stills.mjs --trial) by which the sheet of KIT 104 was made, the picture whole, before its trim. A WORKING PICTURE, NOT APPROVED. Written by lit/make.py.',
         'parts': {name: {'file': f'trial/{name}.png', 'size': list(offer.size), 'frame': {'x': 0, 'y': 0, 'w': offer.width, 'h': offer.height}, 'kind': 'plate', 'caps': base['caps'], 'status': 'not approved', 'from': str(path.relative_to(ROOT))}},
     }
     text = json.dumps(trial, indent=1) + '\n'
@@ -186,7 +188,7 @@ def main():
     if face_rows is not None: edge['face_rows'] = face_rows
     if oflat is not None: edge['flat'] = oflat
     if oends is not None: edge['flat_ends'] = oends
-    edge_text = json.dumps({'note': 'KIT 104: the row src/ui/part-edges.json would carry of the offer, made by the functions of tests/ui/fit/part-edges.py (read, never written by the kit) of the picture as the trial serves it. Written by lit/make.py.', 'parts': {name: edge}}) + '\n'
+    edge_text = json.dumps({'note': 'KIT 104: the row src/ui/part-edges.json would carry of the picture whole, before its trim (from KIT 105 that table carries the row of the shipped, trimmed file, written by the helper\'s own script), made by the functions of tests/ui/fit/part-edges.py (read, never written by the kit) of the picture as the trial serves it. Written by lit/make.py.', 'parts': {name: edge}}) + '\n'
     if check:
         if not path.exists() or path.read_bytes() != data: faults.append(f'{name}.png is not what {base["original"]} gives now')
         if not (HERE / 'trial.json').exists() or (HERE / 'trial.json').read_text() != text: faults.append('trial.json is not what the make writes now')
