@@ -38,7 +38,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `gate-pass.ts` | A body that passes a gate: `passerOf` (the one reading of `Enemy.passesGates`), `gatePassStrays` (the guard) |
 | `sent.ts` | A helper its boss sends or stands still: `sentTo`, `harmlessAt`, `pausedAt` (the one readings of `Enemy.goTo`, `harmlessUntil`, `pausedUntil`), `sentStrays` (the guard) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
-| `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded` |
+| `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded`. O199: `hitPlace` (where a mark's or a shot's hit on the knight comes from), `riderHitPosStrays` (the guard of `riderHit.pos`) |
 
 ## What a module is
 
@@ -1388,3 +1388,14 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Not picked: `goTo` as `Vec | null` (the asker's form: a null is hashed and a save keeps it; an absent key is neither); one key for the walk and the harm (a boss may hold a touch off a body it sends nowhere).
 - Who: the boss roles' builder writes the three (`src/sim/boss/warlord.ts`, `writeGuards`); the enemies' builder walks and stands (`enemies.move`); the rider field's builder reads the touch (`src/sim/rider/index.ts`, the contact test). No line of theirs is moved here; their parts are movers and ride one round together on the lead's word.
 - Held by `tests/sim/contract/enemy-sent-paused.test.ts` (11 tests). Red first: 9 of 11 and tsc 6 lines (40222abc).
+
+### The place a hit on the knight came from: `riderHit.pos` (Dec 6, 2026, 9:40 PM MT; OWED O199, ASKS N3, the scene builder's ask; the lead's yes of 9:00 PM MT)
+
+- WHY: his flinch is "away from the attacker" (`BALANCE-feel.md` l.252), and the kit's request for the rider's item says of its angle "or from the hit's place" (`kit/REQUESTS.md` l.25, R9). The event named a body (`from`) and no place, so a hit no standing body dealt (a mark with no owner, a shot whose owner is gone) is drawn as met head on, against his facing (`src/scenes/level/model.ts`, its PICK at `riderHit`).
+- THE KEYS: `pos?: Vec` on the event `riderHit` (`events.ts`) and on the hit handed to `rider.hurt` (`RiderHit`, `modules.ts`). The maker of a hit names the place where it knows one; the rider sends it on as the event's `pos`. Absent = none: a reader reads `from` as before.
+- THE ONE READING (`hits.ts`): `hitPlace(shape, x, y)`, where a mark's or a shot's hit comes from for a body at a place: the middle of a circle or a ring, the apex of a sector, the nearest point of the middle line of a capsule or a box, and for a shape with a hole that of its whole.
+- THE GUARD (`hits.ts`, `riderHitPosStrays(event)`): a place is a pair of finite numbers, or the key is left out. A row of the bed's events.
+- Additive, and no hash moves by it at all: an event is no part of the state. What moves is the picture of a hit, from the commit of the scene that reads it.
+- PICK (`events.ts`, at `riderHit`; `BALANCE-feel.md` l.252): the place is where the hurt came from on the ground, not the body that owns it. To undo: the sender hands the owner's place where one stands; no reader changes.
+- Who: the rider field's builder sends (`src/sim/rider/index.ts`, `land` and its two callers); the scene's builder reads (`src/scenes/level/model.ts`, `riderHit`); the sound may. No line of theirs is moved here.
+- Held by `tests/sim/contract/rider-hit-pos.test.ts` (8 tests). Red first: 6 of 8 and tsc 4 lines (9763ecd8).

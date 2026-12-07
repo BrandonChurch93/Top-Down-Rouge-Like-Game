@@ -10,7 +10,7 @@ import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
-  figureStrays, frontStrays, gatePassStrays, groundStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, seenStrays, sentStrays, shapeShowStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
+  figureStrays, frontStrays, gatePassStrays, groundStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -405,6 +405,8 @@ export function eventFaults(events: readonly SimEvent[], state: State): string[]
     if (plain !== null) faults.push(`not plain data: ${plain}`);
     // T51: a hit's event says `kind` for a tick of a status alone; a blow's word on it is a sender's fault.
     if (hitKindStrays(event)) faults.push(`enemyHit of enemy ${String((event as { id?: number }).id)} carries a kind that is not 'status'`);
+    // O199: a hit on the rider names the place it came from as a pair of finite numbers, or names none (hits.ts, riderHitPosStrays).
+    if (riderHitPosStrays(event)) faults.push(`riderHit (${String((event as { attack?: string }).attack)}) carries a place that is none: ${JSON.stringify((event as { pos?: unknown }).pos)}`);
     // T49, the end's own word: a barrier that is told as ended stands in the list no longer.
     if (event.type === 'barrierEnded' && event.tick === state.clock.tick && (state.field.barriers ?? []).some((b) => b.id === event.id)) faults.push(`barrierEnded (${event.how}) names barrier ${event.id}, which still stands`);
   }
