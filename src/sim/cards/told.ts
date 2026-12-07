@@ -9,17 +9,12 @@
 // pick would show"); game-plan/SOUND.md l.1524 (R006, the ready mark of the HUD's slot).
 //
 // No rule is written here. The pick is placed by the cards' own `place` (hand.ts: what grant does); the stage
-// is the weapons' own event of it (updateMutation, src/sim/weapons/recipes.ts) and the readiness the weapons'
-// own list (readyRecipes, the same file), so a change of either rule changes the door with it.
-//
-// STAND-IN, until the weapons' builder gives pure forms of his functions (asked of him by the lead, Dec 5,
-// 2026, 9:46 AM MT): updateMutation and applyRecipe write a state and send events, so the door calls them on
-// a COPY of the build, with a context that only collects what they send and refuses everything else. When
-// the pure forms stand, `copyOf` and `collecting` go and the three functions read them; no caller changes.
-// The pure forms stand since (recipes.ts: readyIn, mutationAfter, recipeAfter) and the chest's door of its
-// places (src/sim/chests/told.ts) is made of them. This door and after.ts keep the stand-in until a row of
-// their own, said to the lead on Dec 6, 2026: `copyOf` is read by tests/app/card-share.test.ts, which is not
-// this file's owner's to change.
+// is the weapons' own event of it (mutationAfter, src/sim/weapons/recipes.ts: the pure form of updateMutation)
+// and the readiness the weapons' own list (readyIn, the same file), so a change of either rule changes the
+// door with it. The pure forms "write nothing they were given and emit nothing" (recipes.ts): the door asks
+// them alone and holds no copier of the state and no context of its own (the stand-in it had until the
+// weapons' builder gave them is gone; tests/sim/cards/pure-doors.test.ts holds that, the emitting forms
+// refusing there).
 //
 // The lead's two rulings of the same mail, each undone in one line here:
 //   (a) a RELIC's card whose pick gives a weapon at rank_cap its partner shows ready ("a recipe ready after
@@ -42,8 +37,8 @@
 // name and one line ... The stage word sits above the name"), l.985 on (the keys card.mutation.stage,
 // card.mutation.<id>.name, card.mutation.<id>.line).
 import { dataTable, dataTableHas } from '../../data/index';
-import type { Ctx, DataId, HandCard, HandOverlay, SimEventBody, State } from '../contract/index';
-import { readyRecipes, updateMutation } from '../weapons/recipes';
+import type { Build, DataId, HandCard, HandOverlay, SimEventBody, State } from '../contract/index';
+import { mutationAfter, readyIn } from '../weapons/recipes';
 import { canReroll, place } from './hand';
 
 /**
@@ -83,61 +78,34 @@ export interface CardTold {
   ready: boolean;
 }
 
-const refuse = (what: string): never => {
-  throw new Error(`The door's context only collects events: ${what} was asked of it (src/sim/cards/told.ts)`);
-};
-
-/** A context that only collects: `emit` keeps the event, every other ask throws. The stand-in's half. */
-export function collecting(): { ctx: Ctx; events: SimEventBody[] } {
-  const events: SimEventBody[] = [];
-  const ctx: Ctx = {
-    get data() { return refuse('the data'); },
-    get modules() { return refuse('a module'); },
-    stream: () => refuse('a stream'),
-    draw: () => refuse('a draw'),
-    emit: (event) => { events.push(event); },
-    ticks: () => refuse('a length in ticks'),
-    checkpoint: () => refuse('a checkpoint'),
-  };
-  return { ctx, events };
+/** The evolutions ready in a build, each by the base weapon it evolves (ruling (b): fusions are not said ready). */
+function evolutions(build: Build): DataId[] {
+  return readyIn(build).filter((recipe) => recipe.kind === 'evolve').map((recipe) => recipe.from[0]!);
 }
 
 /**
- * A copy of the state whose build and stats may be written: what updateMutation (build.mutation) and
- * applyRecipe (build.weapons, build.closed, stats.firstEvolutionTick) write. The rest is the run's own, read only.
- */
-export function copyOf(state: State): State {
-  return { ...state, build: structuredClone(state.build), stats: structuredClone(state.stats) };
-}
-
-/** The evolutions ready on a state, each by the base weapon it evolves (ruling (b): fusions are not said ready). */
-function evolutions(state: State): DataId[] {
-  return readyRecipes(state, collecting().ctx).filter((recipe) => recipe.kind === 'evolve').map((recipe) => recipe.from[0]!);
-}
-
-/**
- * What the card's pick would show. The build is copied and its stages settled (so that a stage the build
- * shows already is never said the pick's); the pick is placed; the stage is the event the weapons then send,
- * and ready is an evolution on the weapons' list after the pick that is not on it now. A fallback tells nothing.
- * One pick places one item, of one element: there is at most one stage event, and the first is taken.
+ * What the card's pick would show. The build's stages are settled on the weapons' own copy of it (so that a
+ * stage the build shows already is never said the pick's); the pick is placed in that copy; the stage is the
+ * event the weapons then tell, and ready is an evolution on the weapons' list after the pick that is not on
+ * it now. A fallback tells nothing. One pick places one item, of one element: there is at most one stage
+ * event, and the first is taken.
  */
 export function cardTold(state: State, card: HandCard): CardTold {
   if (card.item === null) return { mount: null, ready: false };
-  const copy = copyOf(state);
-  updateMutation(copy, collecting().ctx);
-  const before = evolutions(copy);
-  place(copy, card.item);
-  const { ctx, events } = collecting();
-  updateMutation(copy, ctx);
+  const build = mutationAfter(state.build).build;
+  const before = evolutions(build);
+  // `place` reads the state for the tick a new slot joins on and writes the build alone: the copy, here.
+  place({ ...state, build }, card.item);
+  const after = mutationAfter(build);
   return {
-    mount: stagesTold(events)[0] ?? null,
-    ready: evolutions(copy).some((weapon) => !before.includes(weapon)),
+    mount: stagesTold(after.events)[0] ?? null,
+    ready: evolutions(after.build).some((weapon) => !before.includes(weapon)),
   };
 }
 
 /** True when the carried weapon stands ready to evolve now: the same word as the hand's tag, for the HUD's slot. */
 export function slotReady(state: State, item: DataId): boolean {
-  return evolutions(state).includes(item);
+  return evolutions(state.build).includes(item);
 }
 
 /**
