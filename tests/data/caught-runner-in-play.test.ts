@@ -14,6 +14,9 @@
 // the war chest's; the gold it stores is `chest_gold` of a count of `war_chest_odds` plus `war_chest_gold`;
 // opened, it holds the count its gold is the gold of; collected, the line `chest_gold` rises by what it
 // stored times the gold's multiplier of that step; and the boss's pile is paid for each fight won so far.
+// The same five on the home land's level whose fight of that role is in its stronger form (the data's
+// levels): there the count is `runner.dread_chest` alone (BALANCE.md l.1072: "Items in the stronger Runner's
+// chest, always 5 (LR66)"; exact rules D1: "The stronger Runner always uses `runner.dread_chest`").
 //
 // THE BED: the plan's rider with every upgrade, by the riders' own start and mind, read and not changed
 // (bots/riders.ts riderStart, bots/policy.ts makeMind and decide), kept alive (CONTRACT 3,
@@ -25,8 +28,7 @@
 // from the warning on this seed; 18.6 s on seed 2 and 15.2 s on seed 3; about 24 s by his own mind with no
 // chase on seed 1), which count the chest holds (3 on seeds 1, 2 and 3), the odds themselves (one chest
 // says nothing of them). A knight who
-// stands does not catch it: tests/data/three-fight-level-in-play.test.ts rides that. The stronger form's
-// chest. What a screen shows.
+// stands does not catch it: tests/data/three-fight-level-in-play.test.ts rides that. What a screen shows.
 // No number, name or word of the game is typed.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -35,9 +37,9 @@ import { levelFactsOf, weaponIdsByName } from '../../bots/command';
 import { BUILD_FILE, MODEL_FILE, SYSTEMS_FILE, readCardScore, readRecipes } from '../../bots/plan';
 import { decide, makeMind } from '../../bots/policy';
 import { riderStart } from '../../bots/riders';
-import { bossTimesS, settingNumber, settingNumbers, settings, views, warChestOdds } from '../../src/data/index';
+import { bossTimesS, levels, settingNumber, settingNumbers, settings, views, warChestOdds } from '../../src/data/index';
 import { STEER_GRID, buildData, firstRideStart, levelId } from '../../src/sim/contract/index';
-import type { ChestSource, InputBody, RunStart, SimEvent } from '../../src/sim/contract/index';
+import type { ChestSource, InputBody, LevelId, RunStart, SimEvent } from '../../src/sim/contract/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { buildModules, createSim } from '../../src/sim/index';
 
@@ -57,15 +59,31 @@ const of = <T extends SimEvent['type']>(events: readonly Stamped[], type: T): St
   events.filter((s): s is Stamped<Of<T>> => s.e.type === type);
 
 const S = settings as unknown as Record<string, { value: unknown } | undefined>;
+/** The rides, kept by level: the stronger form's tests read the plain form's ride for the role, and ride it once. */
+const RIDES = new Map<string, unknown>();
 
-describe('a boss that leaves, caught, pays its war chest and its pile as the data says, in play', () => {
+describe.each([['in its plain form', false], ['in its stronger form', true]] as const)('a boss that leaves, caught %s, pays its war chest and its pile as the data says, in play', (_form, strong) => {
   const data = buildData();
   const first = data.level(firstRideStart(data).level);
-  // The level ridden: the lowest number the view of boss_times_s gives more fights than the first level's.
+  // The plain form's level: the lowest number the view of boss_times_s gives more fights than the first level's.
   const more = views.bossTimes.rows.filter((r) => r.times_s.length > bossTimesS(first.level).length).flatMap((r) => r.levels);
-  const id = levelId({ land: first.land, level: Math.min(...more) });
-  const level = data.level(id);
-  const start: RunStart = { ...riderStart('all', { level: id, view: firstRideStart(data).view, modelWay: false, data }), keptAlive: true };
+  const plain = levelId({ land: first.land, level: Math.min(...more) });
+  const home = levels.find((l) => l.number === first.land)!;
+  /**
+   * The level ridden. The stronger form's: the home land's level whose fight of the leaver's role is in its
+   * stronger form, by the data's levels; the role is read from the data at the fight the plain ride met.
+   */
+  function levelRidden(): LevelId {
+    if (!strong) return plain;
+    const met = ride(plain).leavers;
+    expect(met.length).toBe(1);
+    const role = home.levels.find((l) => l.level === data.level(plain).level)!.fights[met[0]!]!.role;
+    const rows = home.levels.filter((l) => l.fights.some((f) => f.role === role && f.strongerForm));
+    expect(rows.length).toBe(1);
+    return levelId({ land: first.land, level: rows[0]!.level });
+  }
+  /** The counts a caught one's chest may hold on the level ridden. */
+  const mayHold = (): number[] => (strong ? [settingNumber('runner.dread_chest')] : warChestOdds().map((o) => o.items));
   const text = (file: string): string => readFileSync(join(__dirname, '..', '..', file), 'utf8');
   const seconds = (ticks: number): string => (ticks / ticksOf(1)).toFixed(1);
 
@@ -83,9 +101,11 @@ describe('a boss that leaves, caught, pays its war chest and its pile as the dat
     most: number;
     ended: boolean;
   }
-  let kept: Ride | null = null;
-  function ride(): Ride {
-    if (kept) return kept;
+  function ride(id: LevelId = levelRidden()): Ride {
+    const had = RIDES.get(id);
+    if (had) return had as Ride;
+    const level = data.level(id);
+    const start: RunStart = { ...riderStart('all', { level: id, view: firstRideStart(data).view, modelWay: false, data }), keptAlive: true };
     const sim = createSim(structuredClone(start), SEED, 'computer', buildModules());
     const state = sim.state;
     const mind = makeMind({
@@ -132,16 +152,19 @@ describe('a boss that leaves, caught, pays its war chest and its pile as the dat
         if (over < 0 && (e.type === 'bossKilled' || e.type === 'bossEscaped') && leavers.includes(e.fight)) over = step;
       }
     }
-    kept = { events, leavers, stored, before, lines: { ...state.gold.lines }, least, most, ended: state.run.end !== null };
-    return kept;
+    const made: Ride = { events, leavers, stored, before, lines: { ...state.gold.lines }, least, most, ended: state.run.end !== null };
+    RIDES.set(id, made);
+    return made;
   }
 
   it('meets one boss that leaves, not the last, and kills it before it gets away', () => {
+    const level = data.level(levelRidden());
     const { events, leavers, ended } = ride();
     expect(ended).toBe(false);
     expect(leavers.length).toBe(1);
     const at = leavers[0]!;
     expect(level.fights[at]!.last).toBe(false);
+    expect(home.levels.find((l) => l.level === level.level)!.fights[at]!.strongerForm).toBe(strong);
     const warned = of(events, 'bossWarning').filter((w) => w.e.fight === at);
     const killed = of(events, 'bossKilled').filter((k) => k.e.fight === at);
     expect(warned.length).toBe(1);
@@ -161,14 +184,15 @@ describe('a boss that leaves, caught, pays its war chest and its pile as the dat
     expect(of(events, 'chestDropped').filter((d) => d.step === killed!.step).length).toBe(1);
   }, RUNS_THE_LOOP_MS);
 
-  it('stores in it chest_gold of a count of war_chest_odds, and war_chest_gold over that', () => {
+  it('stores in it chest_gold of a count the plan gives a caught one there, and war_chest_gold over that', () => {
     const { events, stored } = ride();
     const golds = settingNumbers('chest_gold');
     const counts = Object.keys(S['chest_odds']!.value as Record<string, number>).map(Number).sort((a, b) => a - b);
     expect(counts.length).toBe(golds.length);
-    const odds = warChestOdds();
-    expect(odds.length).toBeGreaterThan(0);
-    const may = odds.map((o) => golds[counts.indexOf(o.items)]! + settingNumber('war_chest_gold'));
+    const level = data.level(levelRidden());
+    const hold = mayHold();
+    expect(hold.length).toBeGreaterThan(0);
+    const may = hold.map((n) => golds[counts.indexOf(n)]! + settingNumber('war_chest_gold'));
     const war = of(events, 'chestDropped').find((d) => d.e.source === WAR)!;
     expect(may).toContain(stored.get(war.e.id));
     // No other chest of the ride stores the war chest's extra.
@@ -178,12 +202,13 @@ describe('a boss that leaves, caught, pays its war chest and its pile as the dat
     expect(mine, 'the war chest is opened in the seconds ridden after the fight').toBeDefined();
     // Exact rules D2 (l.49): the first chest opened in a first run holds first_chest_rank_count; this one is not that.
     expect(opened.indexOf(mine!)).toBeGreaterThan(0);
-    expect(odds.map((o) => o.items)).toContain(mine!.e.count);
+    expect(hold).toContain(mine!.e.count);
     expect(golds[counts.indexOf(mine!.e.count)]! + settingNumber('war_chest_gold')).toBe(stored.get(war.e.id));
-    console.log(`level ${level.level}, seed ${SEED}: the war chest stores ${stored.get(war.e.id)} gold and holds ${mine!.e.count}; the plan's counts ${odds.map((o) => o.items).join(', ')}, their gold with the extra ${may.join(', ')}`);
+    console.log(`level ${level.level}, seed ${SEED}: the war chest stores ${stored.get(war.e.id)} gold and holds ${mine!.e.count}; the plan's counts ${hold.join(', ')}, their gold with the extra ${may.join(', ')}`);
   }, RUNS_THE_LOOP_MS);
 
   it('credits it at Collect as what it stored times the gold\'s multiplier, on the line of a chest', () => {
+    const level = data.level(levelRidden());
     const { events, stored, before, lines } = ride();
     const war = of(events, 'chestDropped').find((d) => d.e.source === WAR)!;
     const got = of(events, 'chestCollected').find((c) => c.e.id === war.e.id);
@@ -199,6 +224,7 @@ describe('a boss that leaves, caught, pays its war chest and its pile as the dat
   }, RUNS_THE_LOOP_MS);
 
   it('pays the boss\'s pile for each fight won, the caught one among them', () => {
+    const level = data.level(levelRidden());
     const { events, lines, least, most } = ride();
     const won = of(events, 'bossKilled').length;
     expect(won).toBeGreaterThan(1);
