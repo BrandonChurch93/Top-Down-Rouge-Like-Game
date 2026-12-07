@@ -322,3 +322,84 @@ describe('all that the edges\' listing lays fades alike', () => {
     expect(seen.whole).toBeGreaterThan(0);
   });
 });
+
+// THE LIST OF BOXES (the lead's order of Dec 7, 2026, 3:12 AM MT, row (2): "both lines are to be left out of
+// the box of EVERY body laid in the picture and of every health mark (addendum 029 rules 3 and 5: today the
+// rim crosses the foes and their bars) ... your cut then reads a list of boxes where it reads two today,
+// each end with the fade"; src/contracts/world.ts, WorldSink.coverBox: "A painter walks i from 0 until
+// null"; "Absent: the one who lays cannot say, and the marks' painter then lays NOTHING of an item with
+// `edges`"; "The box is the sink's own, used again at the next asking: read it, do not keep it").
+describe('the list of boxes: every body laid in the picture and every health mark (WorldSink.coverBox)', () => {
+  /** A sink's words: no knight, and these boxes by the door, each answer an object of its own. */
+  const cover = (boxes: readonly LaidBox[]): Partial<WorldSink> => ({ riderBox: () => null, coverBox: (i: number) => boxes[i] ?? null }) as Partial<WorldSink>;
+  // A health mark's box over a body's: as broad as the body's box and a little more, thin, a little above it (L).
+  const BAR_OVER = { more: 0.05, high: 0.08, gap: 0.06 } as const;
+  const barOver = (b: LaidBox): LaidBox => ({ x0: b.x0 - BAR_OVER.more, y0: b.y0 - BAR_OVER.gap - BAR_OVER.high, x1: b.x1 + BAR_OVER.more, y1: b.y0 - BAR_OVER.gap });
+
+  it('a sink with no coverBox cannot say the boxes: NOTHING of an item with edges, whatever else it says', () => {
+    for (const mark of Object.values(SHAPES)) {
+      expect(edges(mark, LATER, { riderBox: () => null } as Partial<WorldSink>)).toEqual([]);
+      expect(edges(mark, LATER, { riderBox: () => boxesOn(mark)[1]!, laidBox: () => null } as Partial<WorldSink>, { maker: MAKER })).toEqual([]);
+      // With the door and no box behind it: the lines whole.
+      expect(edges(mark, LATER, cover([])).length).toBeGreaterThan(0);
+    }
+  });
+
+  for (const [shape, mark] of Object.entries(SHAPES)) {
+    it(`${shape}: bodies and their health marks across the lines, nothing of either line in any box, the fade at each`, () => {
+      const whole = edges(mark, LATER, cover([]));
+      const bodies = boxesOn(mark);
+      const boxes = [...bodies, ...bodies.map(barOver)];
+      const cut = edges(mark, LATER, cover(boxes));
+      const seen = held(mark, whole, cut, boxes);
+      expect(seen.inside).toBeGreaterThan(0);
+      expect(seen.whole).toBeGreaterThan(0);
+      expect(seen.steps.reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+      // One box by the door is one box by the knight's word: the same parts.
+      for (const box of bodies) expect(edges(mark, LATER, cover([box]))).toEqual(edges(mark, LATER, { riderBox: () => box, coverBox: () => null } as Partial<WorldSink>));
+    });
+  }
+
+  it('the walk: from 0, each number once, to the first null and no further; an answer is read at once and not kept', () => {
+    const mark = SHAPES['a ring']!;
+    const boxes = boxesOn(mark);
+    const asked: number[] = [];
+    // The sink's ONE object, written again at every asking, as the view answers.
+    const one: { x0: number; y0: number; x1: number; y1: number } = { x0: 0, y0: 0, x1: 0, y1: 0 };
+    const sink: Partial<WorldSink> = {
+      riderBox: () => null,
+      coverBox: (i: number) => {
+        asked.push(i);
+        const b = boxes[i];
+        if (!b) return null;
+        one.x0 = b.x0; one.y0 = b.y0; one.x1 = b.x1; one.y1 = b.y1;
+        return one;
+      },
+    } as Partial<WorldSink>;
+    const cut = edges(mark, LATER, sink);
+    expect(asked).toEqual(boxes.map((_, i) => i).concat(boxes.length));
+    expect(cut).toEqual(edges(mark, LATER, cover(boxes)));
+  });
+
+  it('with the knight\'s box and the maker\'s grown box too: the law of them all', () => {
+    const mark = SHAPES['a disk']!;
+    const [a, b, c] = boxesOn(mark) as [LaidBox, LaidBox, LaidBox];
+    const whole = edges(mark, LATER, cover([]));
+    const sink = { riderBox: () => a, laidBox: () => b, coverBox: (i: number) => (i === 0 ? c : i === 1 ? barOver(c) : null) } as Partial<WorldSink>;
+    const boxes = [a, b, c, barOver(c)];
+    const seen = held(mark, whole, edges(mark, LATER, sink, { maker: MAKER }), boxes);
+    expect(seen.inside).toBeGreaterThan(0);
+    expect(seen.steps.reduce((x, y) => x + y, 0)).toBeGreaterThan(0);
+  });
+
+  it('a box of the door whose numbers are no numbers: NOTHING; one with no width or no height cuts nothing; boxes far from the lines change nothing', () => {
+    const mark = SHAPES['a ring']!;
+    const whole = edges(mark, LATER, cover([]));
+    const box = boxesOn(mark)[1]!;
+    for (const bad of [{ ...box, x0: NaN }, { ...box, y1: Infinity }]) expect(edges(mark, LATER, cover([box, bad]))).toEqual([]);
+    expect(edges(mark, LATER, cover([{ ...box, x1: box.x0 }, { ...box, y1: box.y0 }]))).toEqual(whole);
+    const card = cardOf(mark);
+    const far = Array.from({ length: 24 }, (_, i) => boxAbout(card.x + card.r + N.outsetL + LENGTH + 1 + i, card.y, 0.3, 0.4));
+    expect(edges(mark, LATER, cover(far))).toEqual(whole);
+  });
+});
