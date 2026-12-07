@@ -5,7 +5,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { fieldZoomStep } from './field-zoom';
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hitPlace, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, isSpent, mayLand, ofSpentGroup, overlapClock, slowShare, spend, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -1804,7 +1804,11 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
   const lost = state.stats.lostByMinute;
   while (lost.length <= state.clock.minute) lost.push(0);
   lost[state.clock.minute]! += taken;
-  ctx.emit({ type: 'riderHit', class: hit.class, raw: hit.raw, taken, attack: hit.attack, from: hit.from });
+  // O199 (src/sim/contract/events.ts at riderHit, modules.ts at RiderHit.pos; BALANCE-feel.md l.252, his
+  // flinch is "away from the attacker"): the place the hit came from is sent on where its maker named one,
+  // a pair of the event's own; with none the key is left out. It is read here for nothing else.
+  if (hit.pos === undefined) ctx.emit({ type: 'riderHit', class: hit.class, raw: hit.raw, taken, attack: hit.attack, from: hit.from });
+  else ctx.emit({ type: 'riderHit', class: hit.class, raw: hit.raw, taken, attack: hit.attack, from: hit.from, pos: { x: hit.pos.x, y: hit.pos.y } });
   return { landed: true, taken, waived: false };
 }
 
@@ -2363,14 +2367,17 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
         if (h === null) {
           const e = s.body!;
           // A body of the wave's strikes with the land's factor on (waveDamageMult); a boss's body without.
-          land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass, e.owner), attack: 'contact', from: e.id, contact: true }, 'contact');
+          // O199: the place of the body whose touch it was.
+          land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass, e.owner), attack: 'contact', from: e.id, contact: true, pos: { x: e.pos.x, y: e.pos.y } }, 'contact');
         } else if (h.phase === 'live' && !isSpent(h) && mayLand(words, h)) {
           // (Its own words let it land: its clock of `again` has run, and no hit of its cast landed on
           // this tick before it. One they hold back is not met by his timers and is not counted.)
           const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
           // A raw its maker gave is whole; one the rider reads for a wave's hazard takes the land's factor.
+          // O199: a mark's or a shot's hit comes from hitPlace of its shape, the contract's one reading, at his
+          // place on the tick it lands.
           const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class, h.owner);
-          const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
+          const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false, pos: hitPlace(h.shape, r.pos.x, r.pos.y) }, kindOf(state, false, h.ownerId, h.owner));
           if (result.landed) {
             // A shot is spent by its first landed hit; a pool stays. One its maker laid to be seen to its
             // end is spent by the word and keeps its phase and its place in the list (spend, ./words.ts).
