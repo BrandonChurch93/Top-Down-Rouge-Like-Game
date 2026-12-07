@@ -345,6 +345,13 @@ describe('never over the rider (ENEMIES-lords.md l.31; WorldSink.riderBox)', () 
     expect(first).toEqual(edgesOf(mark, LATER, rider(a)));
     expect(then).toEqual(edgesOf(mark, LATER, rider(b)));
     expect(first).not.toEqual(then);
+    // One object for both words (the contract: "the sink's own, used again at the next asking"): each box cuts by the numbers of its own asking.
+    const made = { ...mark, maker: MAKER } as WorldItem;
+    const oneObject: Partial<WorldSink> = { riderBox: () => Object.assign(own, a), laidBox: () => Object.assign(own, b) } as Partial<WorldSink>;
+    const got = edgesOf(made, LATER, oneObject);
+    expect(got).toEqual(edgesOf(made, LATER, both(a, b)));
+    expect(got).not.toEqual(first);
+    expect(got).not.toEqual(then);
   });
 });
 
