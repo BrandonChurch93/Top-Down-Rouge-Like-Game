@@ -70,6 +70,9 @@ const EDGES = (edges as unknown as { parts: Record<string, { size: [number, numb
  * "keeps ONE line for all the words it can show: the lifted line if any of them has a tail".
  */
 const TURNING = new Set(Object.entries((tailPlates as unknown as { turning: Record<string, string[]> }).turning).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
+/** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`), as "screen part": a word of small letters on one stands by the box of its stems and its tail's room in the middle of the face, not by this file's line of a tail; tests/ui/boxed-plates.test.ts holds them, row by row, and they are counted here and judged there. */
+const BOXED = new Set(Object.entries((tailPlates as unknown as { boxed: Record<string, string[]> }).boxed).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
+let boxedWords = 0;
 /** A word a tail can come into when it changes: it holds a small letter (one with a capital of its own). A count of figures and a word in capitals hold none. */
 const canTail = (text: string): boolean => [...text].some((ch) => ch !== ch.toUpperCase());
 /** The turning plates of the table a marked word of small letters was seen on. */
@@ -249,6 +252,7 @@ beforeAll(async () => {
           if (!own) liftedBare += 1;
         }
         onPlates.push({ item, plate, base });
+        if (canTail(item.text) && BOXED.has(`${file.screen_id} ${plate.piece.part}`)) { boxedWords += 1; continue; }
         // ONE ROW: the words alone on plates of the same rows, their own boxes on the same rows, their letters of one size and weight.
         const key = `${screen}/${name} ${[plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ')}`;
         const row = rowsOf.get(key) ?? [];
@@ -399,6 +403,7 @@ describe('a word is set up and down by its capitals only where it stands alone i
 
   it('(i) and (ii) ONE PLATE, ONE LINE, of a word with a tail: 2 rows of the lit flat face or more are clear under the tail with the capitals in the middle, exactly 2 where the word is lifted; on a plate too low for its letters the capitals\' top stands on the face\'s first row, or the word on main\'s line, or (on a plate named for the inner rim) on the line that leaves its tail exactly 2 rows to that rim', () => {
     console.log(`caps-on-plates: words lifted to leave a tail 2 clear rows, by their plate: ${[...lifted.entries()].sort().map(([part, count]) => `${part} ${count} (at most ${farthest.get(part)!.toFixed(1)} px)`).join(', ') || 'none'}`);
+    console.log(`caps-on-plates: words of small letters on a plate laid by its word's box, judged by tests/ui/boxed-plates.test.ts and not here: ${boxedWords}`);
     console.log(`caps-on-plates: THE PLATES THAT BREAK THE RULE: under 2 clear rows on a plate that is not too low: ${low.length}; lifted with no need: ${high.length}${[...low, ...high].slice(0, SHOWN).map((f) => `\n  ${f}`).join('')}`);
     console.log(`caps-on-plates: THE KIT'S ROWS, a plate too low for its letters (under 2 clear rows with the capitals on the face's first row or over it): ${[...short.entries()].sort().map(([part, count]) => `${part} ${count} (${[...(lacks.get(part) ?? new Map<number, number>()).entries()].sort((a, b) => a[0] - b[0]).map(([rows, n]) => `${rows} short: ${n}`).join(', ')})`).join(', ') || 'none'}`);
     expect(told(low)).toEqual(told([]));

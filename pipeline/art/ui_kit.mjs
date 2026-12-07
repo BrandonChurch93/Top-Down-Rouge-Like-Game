@@ -368,6 +368,11 @@ export const LAID_BY_CODE = {
   // KIT 53: the two-line name plate of a boss, the kept plate `plate.boss_name` made taller of its own px with its studs at the middle
   // (assets-src/ui-kit/tall/make.py `taller_moved`): laid in the place of `plate.boss_name` where a boss's name takes two lines.
   'plate.boss_name.tall': { screens: ['hud'], what: 'part', by: 'src/ui/compose.ts, where a boss\'s name takes two lines on its plate (the layouts of boss_bar); the lead\'s rule of Dec 6, 2026, 1:50 AM MT, point 4, and his word of 2:05 AM MT' },
+  // KIT 71: the tall chest ribbon, the kept ribbon `section.strip.iron` as the kit ships it made 32 rows higher of its own px
+  // (assets-src/ui-kit/tall/ribbon.py: pieces moved and cut, none mirrored): to be laid in the place of `section.strip.iron`
+  // where a chest's names stand on it. NOT WIRED: the kept ribbon stays until the third screens helper has wired every place,
+  // and nothing is wired before the lead has looked (his word of Dec 6, 2026, 10:42 AM MT).
+  'section.strip.iron.tall': { screens: ['chest'], what: 'part', by: 'src/ui/compose.ts, where a chest\'s names stand on the ribbon (the layouts of chest); the lead\'s row of Dec 6, 2026, 10:17 AM MT, and his word of 10:42 AM MT' },
   // KIT 64: the elements' marks, laid by the results' binder in the picture's place of a mutation line's row of the
   // list "Damage by weapon" (the lead's row of Dec 6, 2026, 7:25 AM MT: "A carry row so that icon.element.<line> ...
   // is also held where the results list draws"; the second screens helper's mail of 7:34 AM MT: the screens are the
@@ -436,6 +441,34 @@ export function wordsOf(root = ROOT) {
  *               meets the slant inside it. Which of the two a figure's room ends at is the lead's to rule.
  * A build given other pictures than the kit ships (a test's, the measure's) lays none of the four.
  */
+/**
+ * THE FLAT FACE OF A PLATE, UP AND DOWN (KIT 65; the lead's order of Dec 6, 2026, 7:54 AM MT: "measure the face's
+ * own middle (the flat field a word stands on, without rim, shadow and tail) against the frame's middle in px at the
+ * cut size, and write it into the kit's table as the face's inset (top, bottom), so that the screens centre a word
+ * on the FACE and not on the frame"; his yes of 8:06 AM MT to the word `face_inset`). assets-src/ui-kit/faces/
+ * inset.py MEASURES it on the picture the kit ships and writes faces/insets.json (held by its --check and by
+ * tests/world/kit/ui_kit.face_inset.test.ts); this script lays one word on the row of the register:
+ *   `face_inset`  [top, bottom], px IN from the shipped picture's top and bottom to the first and the last row of
+ *                 the flat face. A plate is drawn at any height: the two are shares of the picture's height.
+ * It is a word of its own and never `face`: the composer reads a row's `face` today (src/ui/strip-words.ts), and a
+ * new `face` on these rows would move words no one measured. A build given other pictures lays none.
+ */
+export const INSETS = 'faces/insets.json';
+export const INSET_KEYS = ['file', 'sha256', 'size', 'inset'];
+export function insetsOf(root = ROOT) {
+  const path = join(root, SRC, INSETS);
+  if (!existsSync(path)) return {};
+  const rows = JSON.parse(readFileSync(path, 'utf8')).rows ?? {};
+  const whole = (list, n) => Array.isArray(list) && list.length === n && list.every((v) => Number.isInteger(v) && v >= 0);
+  for (const [name, row] of Object.entries(rows)) {
+    const fault = (why) => new Error(`${SRC}/${INSETS}: ${name}: its inset ${why} (run python3 ${SRC}/faces/inset.py)`);
+    if (row === null || typeof row !== 'object' || Array.isArray(row)) throw fault('is no row');
+    for (const word of Object.keys(row)) if (!INSET_KEYS.includes(word)) throw fault(`says ${word}, no word of an inset (${INSET_KEYS.join(', ')})`);
+    if (typeof row.file !== 'string' || typeof row.sha256 !== 'string' || !whole(row.size, 2)) throw fault('names no picture with its sha256 and its size');
+    if (!whole(row.inset, 2) || row.inset[0] + row.inset[1] >= row.size[1]) throw fault('gives no two whole px in from the top and the bottom that leave a face');
+  }
+  return rows;
+}
 export const FACES = 'faces/faces.json';
 export const FACE_KEYS = ['file', 'sha256', 'size', 'face', 'air', 'band', 'point'];
 export function facesOf(root = ROOT) {
@@ -703,7 +736,7 @@ export function wordsTallFault(rules, rows) {
   return lost.length ? `the kit names a height in its word's size (words_tall) for ${lost.join(', ')}, and holds no row of that name` : null;
 }
 /** The words of a painted face on a row of the register (KIT 53): laid, as a rim's, only where the build ships the kit's own pictures. */
-export const FACE_WORDS = ['face', 'face_air', 'band', 'face_point'];
+export const FACE_WORDS = ['face', 'face_air', 'band', 'face_point', 'face_inset'];
 /**
  * A row without the words of its rim and of its painted face: what it is in a build given other pictures than the
  * kit ships, which holds no rims and no faces (both are measured on the pictures as shipped).
@@ -1438,6 +1471,7 @@ export function build(root = ROOT, given = {}) {
   // The pictures made smaller (TRIM), by the file they ship as. `given.trim` is a test's and the measure's: the build with other rows, or none.
   const words = given.words ?? wordsOf(root);
   const faces = given.faces ?? facesOf(root);
+  const insets = given.insets ?? insetsOf(root);
   const trim = given.trim ?? (existsSync(join(root, SRC, TRIM)) ? readJson(join(root, SRC, TRIM)).rows ?? {} : {});
   /** Where the bytes of each shipped picture come from, before any trim: the path under the tree (read by pipeline/art/ui_kit.trim.mjs). */
   const sources = new Map();
@@ -1681,6 +1715,12 @@ export function build(root = ROOT, given = {}) {
       if (face.band !== undefined) out.band = face.band;
       if (face.point !== undefined) out.face_point = face.point;
     }
+    // The flat face up and down (`insetsOf`): px of the picture as the kit ships it, measured on that file.
+    const inset = insets[name];
+    if (inset && asShipped) {
+      if (inset.file !== pic.file || inset.size[0] !== w || inset.size[1] !== h) faults.push(`${name}: ${SRC}/${INSETS} measured its inset on ${inset.file} of ${inset.size.join(' x ')}, and the kit ships ${pic.file} of ${w} x ${h} (run python3 ${SRC}/faces/inset.py)`);
+      out.face_inset = inset.inset;
+    }
     // The height of the plate where it holds a word, in its word's size (WORDS_TALL): a rule of the composer.
     if (WORDS_TALL.rows[name] !== undefined) out.words_tall = WORDS_TALL.rows[name];
     // The kit's own caps (OWN_CAPS): the right cap as short as the left, the run what they leave; the record's said beside them.
@@ -1864,6 +1904,8 @@ export function build(root = ROOT, given = {}) {
   }
   // A face (`facesOf`) is a row of the register.
   if (asShipped) for (const name of Object.keys(faces)) if (!parts[name]) faults.push(`${name}: ${SRC}/${FACES} gives it a face, and the register holds no row of it`);
+  // An inset (`insetsOf`) is a row of the register.
+  if (asShipped) for (const name of Object.keys(insets)) if (!parts[name]) faults.push(`${name}: ${SRC}/${INSETS} gives it an inset, and the register holds no row of it`);
   // A row of words (`wordsOf`) is a row of the register.
   for (const name of Object.keys(words)) if (!parts[name]) faults.push(`${name}: ${SRC}/${WORDS} gives it words, and the register holds no row of it`);
   // A name offered ahead of its layouts (OFFERED) says who waits for it the same way: the screens that hold its stand-in.
