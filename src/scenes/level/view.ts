@@ -539,8 +539,9 @@ export class LevelView implements LevelScene {
   /**
    * The player's `highlight_enemy_attacks` (true: on) and the word of his `danger_mark_palette`, for the
    * painters of the danger marks (`sink.highlightAttacks`, `sink.markPalette`; kit/REQUESTS.md R30); null
-   * takes one back. Handed by the one who shows the scene, as the blood and the brightness are. Not in the
-   * contract of the scene yet.
+   * takes one back. Handed by the one who shows the scene, as the blood and the brightness are: the
+   * contract's two members (src/contracts/level-scene.ts, setHighlightAttacks and setMarkPalette; the lead's
+   * ruling of Dec 7, 2026, 12:28 AM MT). Both are the player's words and stand through reset().
    */
   setHighlightAttacks(on: boolean | null): void {
     if (on === null) delete this.sink.highlightAttacks;
