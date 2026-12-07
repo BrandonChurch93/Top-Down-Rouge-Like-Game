@@ -4,11 +4,12 @@ Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = n
 
 ## Dec 6, 2026, 5:11 PM MT: THE LOOPS READ FOR A START THAT ENDS THEM (my pick of 5:10 PM): none found; one clause holds it
 
-The code commit is b492f43523bb0928b9f9b47ee0a1a963914f9f1b, on DV-T55a 78ba220f. No data moves; not mailed as a rev of its own (it rides with my next hand-in).
+The code commit is b492f43523bb0928b9f9b47ee0a1a963914f9f1b, on DV-T55a 78ba220f. No data moves.
 
 - MEASURED by a read of src/data/sound-ends.json against src/data/sound-triggers.json at data set 0d23a57c: 83 loops; 0 loops with no end; 0 lines that both start a loop and end it. The one loop whose end of an attack is an earlier beat than its start of the same attack is B137 (starts at the strike, cut at the lock), which is the sound builder's row as ruled. 9 loops end at the run's end alone: A001 to A008 (a land's air, "From level start to level end") and M010 (the ground under the feet, by land): as the plan's words say.
 - `tests/data/sound-ends.test.ts`, one clause (60,000 ms by the file's own constant): every loop has a start and no line of its ends is a line of its starts. Not seen red: no fault was found.
-- MEASURED: the file alone, 1 file, 5 passed, 0 failed; tsc 0. The whole own list NOT RUN on this commit.
+- MEASURED: the file alone, 1 file, 5 passed, 0 failed; tsc 0. Then the own list on cc9a5628 (this commit plus its report), alone, 5:11:34 to 5:12:38 PM: data:check 0, plan-values 0, tsc 0, vitest tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts = 84 files, 391 passed, 0 failed, 0 skipped; build 0. Handed in as DV-T55b by the lead's yes of 5:11 PM.
+- NOT RUN: the whole npm test, the page check.
 
 ## Dec 6, 2026, 5:09 PM MT: DV-T55a, {boss} IS FILLED WITH THE DREAD NAMES THE LEVELS HOLD (my older NOT DONE; the lead's yes of 5:06 PM), for the round after T54
 
