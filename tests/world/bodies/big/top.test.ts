@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, TOPS, bigPainter, bigTopL, captainBody, chargerGiantBody, drawnTopL, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, keyMotion, keyTopL, ogreBody, partReach, partTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, TOPS, bigPainter, bigTopL, captainBody, chargerGiantBody, drawnTopL, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, keyMotion, keyTopL, ogreBody, partReach, partTopL } from '../../../../src/world/bodies/big/index';
 import type { KeyMotion } from '../../../../src/world/bodies/big/index';
 import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
@@ -34,6 +34,7 @@ const thrall = giantBody(GIANT_THRALL_PART), wolf = flankerGiantBody(GIANT_WOLF_
 const drowned = giantBody(GIANT_DROWNED_PART), leech = flankerGiantBody(GIANT_LEECH_PART), troll = heavyGiantBody(GIANT_TROLL_PART);
 const skitterer = giantBody(GIANT_SKITTERER_PART), jackal = flankerGiantBody(GIANT_JACKAL_PART), golem = heavyGiantBody(GIANT_GOLEM_PART);
 const draugr = giantBody(GIANT_DRAUGR_PART), stalker = flankerGiantBody(GIANT_STALKER_PART), ram = chargerGiantBody(GIANT_RAM_PART);
+const redcap = giantBody(GIANT_REDCAP_PART), gloam = flankerGiantBody(GIANT_GLOAM_PART), knight = heavyGiantBody(GIANT_KNIGHT_PART);
 const houndmaster = houndmasterBody();
 const fight = (body: typeof giant): Record<string, unknown>[] => {
   const out: Record<string, unknown>[] = [{ deadAt: 0 }];
@@ -50,8 +51,11 @@ const duel = (body: typeof captain = captain): Record<string, unknown>[] => {
   body.clips.attacks.forEach((_, k) => { for (const state of ['tell', 'strike', 'recover']) out.push({ state, until: 130, card: k }, { state, until: 130, card: k, hitAt: 0 }, { state, until: 130, card: k, hitAt: 100 }); });
   return out;
 };
-/** `lying`: a body painted along the ground, whose part's size is its length and not its height (the Giant Gargoyle Hound). */
-const BIG: readonly { name: string; part: PartName; radiusL: number; painter: (book: FrameBook) => WorldPainter; moments: Record<string, unknown>[]; lying?: boolean }[] = [
+/**
+ * `lying`: a body painted along the ground, whose part's size is its length and not its height (the Giant Gargoyle Hound).
+ * `unlaid`: the keys of the part no painter lays yet, by name: a key laid and named here is red, and so is a key not laid and not named.
+ */
+const BIG: readonly { name: string; part: PartName; radiusL: number; painter: (book: FrameBook) => WorldPainter; moments: Record<string, unknown>[]; lying?: boolean; unlaid?: readonly string[] }[] = [
   { name: 'Giant Boar Raider', part: GIANT_BOAR_PART, radiusL: giant.radiusL, painter: (book) => bigPainter(giant, book), moments: fight(giant) },
   { name: 'Siege-Breaker Ogre', part: OGRE_PART, radiusL: ogre.radiusL, painter: (book) => bigPainter(ogre, book), moments: fight(ogre) },
   { name: 'Ironclad Captain', part: CAPTAIN_PART, radiusL: captain.radiusL, painter: (book) => elitePainter(captain, book), moments: duel() },
@@ -70,6 +74,12 @@ const BIG: readonly { name: string; part: PartName; radiusL: number; painter: (b
   { name: 'Giant Frost Draugr', part: GIANT_DRAUGR_PART, radiusL: draugr.radiusL, painter: (book) => bigPainter(draugr, book), moments: fight(draugr) },
   { name: 'Giant Snow Stalker', part: GIANT_STALKER_PART, radiusL: stalker.radiusL, painter: (book) => bigPainter(stalker, book), moments: fight(stalker), lying: true },
   { name: 'Giant Glacial Ram', part: GIANT_RAM_PART, radiusL: ram.radiusL, painter: (book) => bigPainter(ram, book), moments: fight(ram), lying: true },
+  { name: 'Giant Redcap Cutthroat', part: GIANT_REDCAP_PART, radiusL: redcap.radiusL, painter: (book) => bigPainter(redcap, book), moments: fight(redcap) },
+  // sized by its length as the other hounds, and no `lying`: it sits up tall with its ears straight (entry-3; the card, LA7-gloaming-glade.md l.221:
+  // "it sits up tall, ears straight"), higher than it is long. Its three keys of the land rule's step (the card l.227: "the giant draws its own
+  // step keys") are in the part and no painter of the step lays them yet (the lead's ruling of Dec 6, 2026, 5:50 PM MT: "laid when a painter of the step exists").
+  { name: 'Giant Gloam Hound', part: GIANT_GLOAM_PART, radiusL: gloam.radiusL, painter: (book) => bigPainter(gloam, book), moments: fight(gloam), unlaid: ['step-1', 'step-2', 'step-3'] },
+  { name: 'Giant Blackthorn Knight', part: GIANT_KNIGHT_PART, radiusL: knight.radiusL, painter: (book) => bigPainter(knight, book), moments: fight(knight) },
 ];
 
 const packs = new Map<string, Pack>();
@@ -278,7 +288,7 @@ for (const b of BIG) {
       const lawOf = (key: string) => keyMotion(key, counts.get(clipOfKey(key))!, kept.form === ELITE_FORM);
       expect(laid.length).toBeGreaterThan(0);
       // every key laid is a key of the part, and every key of the part is laid in some moment
-      expect([...new Set(laid.map((p) => p.key))].sort()).toEqual(Object.keys(kept.keys).sort());
+      expect([...new Set(laid.map((p) => p.key)), ...(b.unlaid ?? [])].sort()).toEqual(Object.keys(kept.keys).sort());
       const over = laid.filter((p) => !under(p, lawOf(p.key), 0));
       expect([...new Set(over.map((p) => `${p.key} up ${p.up.toFixed(4)} lean ${p.lean.toFixed(4)}`))]).toEqual([]);
       // not loose where the top is decided: the last key of every tell is drawn within a tenth of the squash
