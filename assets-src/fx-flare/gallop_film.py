@@ -74,12 +74,12 @@ FLOORS = [('p', 'the palest paving (level 1.5)'), ('d', 'the darkest floor (leve
 WINDOWS = [('wide', 'COMPUTER 1920x1080'), ('phoneUpright', 'UPRIGHT PHONE 1179x2556')]
 PARTS = [
     # the film it goes into, the part, the job, its twin without the thing, the least pictures of its life, the bar's title, the short word, the floors
-    ('wings', 'wings', 'glw', 'glwb', 6, 'THE WING SWEEP after the pass, in the layer under the marks at 0.7, a ring mark and a lane mark across it (ON)', 'the sweep', 'pd'),
+    ('wings', 'wings', 'glw', 'glwb', 6, 'THE WING SWEEP after the pass, under the marks at 0.7, a ring mark and a lane mark across it (ON)', 'the sweep', 'pd'),
     # the lead's word of 11:24 PM MT Dec 6: the sweep at the gallop under Reduced too, on the palest paving, where a pale fan would be lost
-    ('wings', 'wings reduced', 'glwr', 'glwrb', 6, 'THE WING SWEEP under REDUCED: the paint whole, no light laid, under the same two marks', 'the sweep', 'p'),
-    ('sparks', 'sparks', 'gls', 'glsb', 1, 'THE STATIC CHARGE: the offer of SMALL sparks in place of the crown (ON)', 'the sparks', 'pd'),
+    ('wings', 'wings reduced', 'glwr', 'glwrb', 6, 'THE WING SWEEP under REDUCED, the paint whole, no light laid, under the same two marks', 'the sweep', 'p'),
+    ('sparks', 'sparks', 'gls', 'glsb', 1, 'THE STATIC CHARGE, the offer of SMALL sparks in place of the crown (ON)', 'the sparks', 'pd'),
     # for the eye: what the game lays today, at the same gallop
-    ('sparks', 'sparks today', 'glst', 'glsb', 1, 'THE STATIC CHARGE AS BUILT TODAY: the crown of crackles at the rim (ON), for the eye', 'the crown', 'p'),
+    ('sparks', 'sparks today', 'glst', 'glsb', 1, 'THE STATIC CHARGE AS BUILT TODAY, the crown of crackles (ON), for the eye', 'the crown', 'p'),
 ]
 FILMS = {
     'wings': 'The wing sweep under a ring mark and a lane mark at the gallop, ON and under Reduced',
@@ -269,6 +269,11 @@ def write_film(film, what_it_shows, segs):
                             '-c:v', 'libx264', '-preset', 'ultrafast', '-qp', '0', '-pix_fmt', 'yuv444p', str(raw)], stdin=subprocess.PIPE)
     total = 0
     order = []
+    probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    for f, floor, part, title, short, got in segs:
+        longest = f'{title}. {floor}. A QUARTER OF THE SPEED. Tick 999. Cuts at 100 percent. A TRIAL, NOTHING WIRED. T55 trial {MAIN[:8]}.'
+        if probe.textlength(longest, font=f_small) > W - 24:
+            die(f'a line of the bar is wider than the film ({probe.textlength(longest, font=f_small):.0f} px): {longest}')
     for f, floor, part, title, short, got in segs:
         wA, wP = got['wide'], got['phoneUpright']
         ticks = list(range(wA[0]['ticks'][0], wA[0]['ticks'][1] + 1))
@@ -281,10 +286,10 @@ def write_film(film, what_it_shows, segs):
                 for n, (window, wname) in enumerate(WINDOWS):
                     m, A, pics, _, life, hit = got[window]
                     im.paste(Image.fromarray(pics[t]), (n * CW, 0))
-                    what = f'{short}, picture {t - life[0] + 1} of {len(life)}' if t in life else f'no {short.split(" ")[1]} laid'
+                    what = f'{short}, {t - life[0] + 1} of {len(life)}' if t in life else f'no {short.split(" ")[1]} laid'
                     if t in life and not part.startswith('wings'):
                         row = m['rows'][t - life[0]]
-                        what += f'; {row["pxInTheBoxOfAFoe"]} of its {row["px"]} px in a foe\'s box'
+                        what += f'; {row["pxInTheBoxOfAFoe"]} of {row["px"]} px on a foe'
                     if t in hit:
                         what += '; HE IS HIT'
                     label = f'{wname}: {what}'
@@ -292,7 +297,7 @@ def write_film(film, what_it_shows, segs):
                         die(f'a label of the bar is wider than its half: {label}')
                     d.text((n * CW + 12, CH + 6), label, font=f_lab, fill=INK)
                 d.line([(CW, 0), (CW, CH)], fill=BG, width=2)
-                line = f'{title}. {floor}. {speed}. Tick {t} of the rules. Cuts at 100 percent. A TRIAL of the dev page, NOTHING WIRED. T55 trial {MAIN[:8]}.'
+                line = f'{title}. {floor}. {speed}. Tick {t}. Cuts at 100 percent. A TRIAL, NOTHING WIRED. T55 trial {MAIN[:8]}.'
                 if d.textlength(line, font=f_small) > W - 24 or d.textlength(LINE, font=f_small) > W - 24:
                     die(f'a line of the bar is wider than the film: {line}')
                 d.text((12, CH + 32), line, font=f_small, fill=INK)
