@@ -50,7 +50,7 @@ import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
 import { withPaintings } from './title-art';
 import { DisplayDoors, valuesOf } from './display-doors';
-import type { DoorTold, TakesDisplay } from './display-doors';
+import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
@@ -119,7 +119,7 @@ export interface AppGame extends Game {
   guideArrows(): boolean;
   setGuideArrows(on: boolean): void;
   /**
-   * The five display doors (src/app/display-doors.ts), for a check on the built page: each setting with the
+   * The five display doors and the two of the danger marks (src/app/display-doors.ts), for a check on the built page: each setting with the
    * member of the scene that takes it, what the scene took last (null where it has no such part), what the
    * Settings hold now, and the values its row can take. A setting is set through `core.store.setSetting`; the
    * scene is told at the next drawing.
@@ -269,9 +269,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const tellArrows = (): void => world.guideArrows(scene as TakesGuideArrows, core.store.guideArrows());
   // The five display doors (src/app/display-doors.ts): Damage numbers, Screen shake, Effect brightness, Blood
   // and the Health bar under the mount, as the Settings store them; at boot before the first drawing and at
-  // each change, as the three above (the lead's order of Dec 5, 2026, 11:56 PM MT).
+  // each change, as the three above (the lead's order of Dec 5, 2026, 11:56 PM MT). With them, by the same
+  // teller, the two of the danger marks: the Danger mark palette and Highlight enemy attacks (the lead's row
+  // of Dec 7, 2026, 12:28 AM MT: "you hand the two to the scene as you hand the five").
   const display = new DisplayDoors();
-  const tellDisplay = (): void => display.tell(scene as TakesDisplay, (name) => core.store.setting(name));
+  const tellDisplay = (): void => display.tell(scene as TakesDoors, (name) => core.store.setting(name));
   tellQuality();
   tellFlashing();
   tellArrows();
