@@ -1,3 +1,116 @@
+## SHOW 1: a look that ran out under a Level Up hand (the lead's row of Dec 7, 2:23 AM MT) (Dec 7, 2026, 3:06 AM MT by my clock)
+
+;ONE sha over c97c7aa1: SHA (agent/scene-t55). Two commits: b780dcad (RED) and e7bda9f3 (the cure).
+
+### (1) Whose line dropped it
+MINE, src/scenes/level/model.ts, shapes() (on c97c7aa1 l.4349 to l.4353): `off = stood - seen.base` ran on by
+the gate's ticks for every short show from the step the scene first saw it, and
+`if (ended && now - (sh.until - off) > keptAfter) continue;` listed it no more once it had ended by that
+clock, though the rules listed it. It was built so on purpose, on the ruling of Dec 6, 1:12 AM MT ("the scene
+lets a short show of the rules run out on its own clock while the hand is open"), and the test of the stored
+ride held "is not back while the rules still list it". Nothing of src/world/effects/weapons.ts drops it:
+STATED (read, not run): his painters read `sink.now`, which stands with the world, against the item's ticks.
+
+### (2) How wide it was: MEASURED (a probe of mine, thrown away, in no sha; the rides as stored)
+World ticks on which a shape of the rules' list had no live item in the picture, over the whole ride:
+- replays/la1-1-none-seed-0.json (the starter alone): 50 of 90,945 listings; the Greatsword's stroke (35),
+  the Lance's lane live (8) and its tell (7);
+- replays/la1-1-all-seed-0.json: 96 of 210,998 (Greatsword 80, Lance 16);
+- replays/la1-5-all-seed-0.json: 119 of 124,660 (Greatsword 95, Lance 24).
+So it is a fault of the FIRST TEN MINUTES: the starter's own stroke struck with no picture after a hand.
+The figure is STATED until a test holds it; what the test holds is the first six such stands of the first
+ride (show-stands.test.ts).
+
+### (3) The cure
+A show WITH LIFE LEFT (its `until` ahead of the world's tick) stands with the world at every held step, told
+of the step or not, and goes on from where it stood: listed on every tick the rules list it, with the rules'
+own `stateSince` and `until` and its share by the world's tick; then kept its kept time and gone.
+THE PICK (kinds.ts, SHOW_RUNS_OUT_WHEN = `spent`; the words `always` and `never` beside it): two shows still
+run out by the gate's ticks:
+- one ON ITS LAST TICK when the world stops: the rules list it no more after the stand and it strikes no
+  more, so nothing of it is left to go on; running it out keeps T51's cure (a burst of one step, `from` and
+  `until` both the tick it was made, does not hang behind the cards for the whole hand);
+- every show after a run's END: the world never goes on (the ruling of Dec 6, 6:08 PM MT on the marks).
+`never` is the order to the letter (a show on its last tick hangs through the stand); one word to turn.
+
+### (4) What comes back with it (a fault, known, the price of the order)
+The effects' painter's fault of Dec 6, 1:13 AM MT: the knight's stroke caught mid-life on the step a level
+is earned HANGS BEHIND THE CARDS for the whole hand, as the bodies do. It is the same stroke that struck
+with no picture after the hand: the picture can stand with the world or run ahead of it, not both.
+
+### (5) The contract's words that now say otherwise (not mine to edit)
+- src/contracts/world.ts l.405 to l.416 ("WHILE THE WORLD STANDS ... the scene runs a show of the rules and
+  every kept shape out on the gate's ticks ... a show that ran out under a stand is listed kept ... though
+  the rules still list it, then no more, and does not come back when the world goes on");
+- src/sim/contract/types.ts l.540 ("while the world stands (a hand, a pause, a chest) the scene runs a short
+  show out on its own clock"); src/sim/contract/README.md the same sentence;
+- src/world/effects/dev/dev.ts l.943 (the effects' painter's comment).
+What stays true of them: a kept shape runs its kept time out on the gate's ticks; a show on its last tick.
+
+### (6) EVERY OTHER LOOK THAT COUNTS BY THE SCENE'S OWN CLOCK UNDER A STOPPED WORLD (STATED, read in model.ts)
+The scene's clock is the world's tick and what the world has stood in the gate's ticks (stoodBefore,
+stoodFor); after a run's end, the app's count of its steps (setSinceEnd).
+By that clock, so they RUN OUT under a hand, a pause that steps the gate, a chest, a prompt, an end:
+ 1. the marks of an event (Effect): a weapon's hit line (trace), a hit's spark (plain, guard, smite), the
+    burst of a death, the keg's burst, the rings (heal, revive and its floor ring, level, gem and pickup,
+    chest, the Rune Stones' bounce), the damage numbers;
+ 2. a body's white hit flash and the knight's own flash after a hit;
+ 3. the flash of the Unbroken Charge's block (while it is listed the waiting shield is not);
+ 4. a weapon's shape KEPT ON after it left the rules' list: the short time, the Lance's lane its own life,
+    a mutation line's circle of one tick a burst's life less one (R91);
+ 5. (this row) a show on its last tick, and every show after a run's end.
+By the count of the steps the scene is TOLD of (tick() calls), world tick or not:
+ 6. the shake's trauma (it decays a share each told step);
+ 7. `held(look, form)`: a look worn at the last told step.
+By the WORLD's tick, so they STAND with it:
+ 8. every body, hazard, warning, tell, pickup, solid; a weapon's shape in the rules' list (now a show with
+    life left too); the fade of a dead boss's ring band; the snag's fade (O1898); the cut's cross-fade; the
+    knight's rise and fall while the run goes on.
+None of 1 to 4 hides a thing that still strikes: each is the picture of a thing that HAS happened.
+
+### (7) The tests
+- tests/scenes/level/show-stands.test.ts (new, RED first on b780dcad: 2 of 5 failed on c97c7aa1's code, the
+  beds and the stored ride; the 2 controls of the pick and the lengths' test green): the scene's own beds at a
+  view of 1 by name; a show caught with life left stands at every held step, told or not, as the picture of
+  the step the world stopped on; when the world goes on it is listed on every tick the rules list it, with
+  their ticks and its share by the world's tick; then kept the short time and gone. The two controls of THE
+  PICK (last tick; after an end). On the stored ride replays/la1-1-none-seed-0.json: at every hand and chest
+  that opens on a shape with life left (the first six), the shape stands and is in the picture, live, on
+  every tick the rules list it after.
+- TURNED: show-runs-out.test.ts (4 tests: the run-out is a last tick's; ran out does not come back; halfway
+  stands and goes on; the stored ride stands and is seen on every listed tick) and show-word.test.ts (a long
+  worded show caught on its last tick). They held the ruling of Dec 6, 1:12 AM MT; the order of Dec 7,
+  2:23 AM MT replaces it.
+
+### (8) MEASURED on e7bda9f3's own tree
+- QUICK LIST (tests/scenes tests/no-clock.test.ts tests/world/marks tests/world/effects tests/sim/contract
+  tests/app; `nice -n 15 npx vitest run <the list>`), one run after the other; LIGHT WORK BESIDE BOTH, said
+  plainly: code read, three files of another head read by gh api, one still looked at, three scripts of a
+  sheet written in out/work/ and not run, this report drafted in /tmp, two low mails. No browser, no vite, no
+  test beside them.
+  - at the data's view (field_zoom_start 0.75), 2:37:13 to 2:51:17 AM MT: 511 files passed, 0 failed; 6,460
+    tests passed, 0 failed, 5 expected fail, 3 skipped, 1 todo.
+  - at a view of 1.00 (the one line laid over src/data/settings.json, committed nowhere, put back), 2:51:18
+    to 3:04:27 AM MT: 511 files passed, 0 failed; 6,459 passed, 0 failed, 5 expected fail, 3 skipped, 1 todo.
+- `npx tsc --noEmit -p .`: clean (no line).
+- `nice -n 15 npm run build`, 3:05:05 to 3:05:25 AM MT: exit 0; "dist/ holds 987 files, 151858825 bytes".
+- PICKS: `node tools/picks.mjs` (2,908 picks in 626 files); the lines of src/scenes/level and
+  tests/scenes/level: 250 (249 on c97c7aa1); work/PICKS.md put back by `git checkout`, in no commit of mine.
+- THE TRAILER CHECK over main 82bb6099: 77 commits, no line with an empty middle field.
+- NOT RUN: the whole `npm test` (the standing order); no ride of the bots; no still (the row asks none).
+- Free disk: 2,700 MB (`df -m /`). No new clone or tree.
+- The breadth's figures of (2) are a thrown probe's: STATED.
+
+### (9) PICKS, NOT DONE, QUESTIONS, A SLIP
+PICK (one, new): kinds.ts, SHOW_RUNS_OUT_WHEN = `spent` (the order names no last tick and no end; the
+ruling of Dec 6, 1:12 AM MT and T51 are kept for the show that has nothing left in the world).
+NOT DONE: the contract's three sentences of (5), not mine; the effects' painter's comment; no still.
+QUESTION 1: `spent` or `never`? MY PICK `spent`, built.
+QUESTION 2: the stroke hung behind the cards for the whole hand (4) is the price. MY PICK: it stands; the
+cure of both at once would be the RULES not striking with a show whose picture ran out, which is not mine.
+A SLIP of mine: a low mail to the boss roles' builder was stamped 2:39 AM when my clock read 2:37:47 (stamped
+without reading the clock).
+
 ## THE FLIP of MARK_EDGES_LISTED (row O1895) with its cost on a ride; the two doors of the danger marks in the scene's contract; O1898, the Briar Snag's fade; the Steel spray's life from the data: ONE sha over main 82bb6099 (Dec 7, 2026, 2:08 AM MT by my clock)
 
 **c97c7aa18a990f8d47bdd5030c63e1ed2dbf8ecb**, agent/scene-t55, over main 82bb60995024b81c7349015be89c2c66b506280a (merged under) and over
