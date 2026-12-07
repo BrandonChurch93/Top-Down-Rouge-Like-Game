@@ -111,6 +111,13 @@ const RULED_ON = { n: 24, square: 1030, faded: 166 } as const;
 // time the faded one may take, the crowd being the largest cap over the band.
 const TIMED = 9;
 const TIMES_SQUARE = 2;
+// THE LAYING WITH BODIES ALONG THE OUTLINE (the lead's ruling of Dec 7, 2026, 12:26 PM MT: "the time of the
+// laying is cured BEFORE the hand-in, red first, with a ceiling in milliseconds against the square laying").
+// Since the nearest-box law every body beside a line is asked at every place of it: MEASURED on a page of
+// the day, the view's own drawing with 24 along the rim went from 3.87 to 6.46 ms, and the laying alone
+// here from under 1 ms to 6. How many milliseconds more than the square laying of the same crowd the faded
+// one may take, the crowd being the one ruled on and the dearest. A guard of the test's own machine.
+const OVER_SQUARE_MS = 1;
 /** The middle time of `TIMED` runs of a piece of work, in milliseconds of the test's own machine. */
 function middle(work: () => void): number {
   const took: number[] = [];
@@ -161,6 +168,17 @@ describe('the worst rim of the game with and without the fade, in parts (the Qua
     expect(fades).toBeGreaterThan(0);
     expect(parts.filter((p) => p.shape !== 'fade' && p.alpha < 1).length).toBeLessThanOrEqual(fades);
   });
+
+  for (const crowd of [RULED_ON, DEAREST]) {
+    it(`${crowd.n} bodies along the outer outline: the faded laying takes no more than OVER_SQUARE_MS over the square one`, () => {
+      const boxes = along(crowd.n, OUTER + N.outsetL);
+      lay(boxes, 0);
+      lay(boxes, EDGE_FADE.steps);
+      const square = middle(() => lay(boxes, 0));
+      const faded = middle(() => lay(boxes, EDGE_FADE.steps));
+      expect(faded, `faded ${faded.toFixed(2)} ms, square ${square.toFixed(2)} ms`).toBeLessThanOrEqual(square + OVER_SQUARE_MS);
+    });
+  }
 
   it('the largest cap over the band: the faded laying takes no more than TIMES_SQUARE the time of the square one', () => {
     const boxes = over(Math.max(...CAPS.map((c) => settingNumber(c))));
