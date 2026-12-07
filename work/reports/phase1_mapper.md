@@ -1,6 +1,6 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
-## OWED rev 153, between landings, a plain rev over rev 152 (7:38 PM MT, Dec 6, 2026): HANDED IN by its full sha at 7:35 PM MT
+## OWED rev 153, between landings, a plain rev over rev 152 (7:37 PM MT, Dec 6, 2026): HANDED IN by its full sha at 7:35 PM MT
 
 - THE SHA: `agent/phase2-map` 871574ebbc5e15938d61bda6852a9e5aadefccb5, pushed 7:35 PM MT, Dec 6. One commit (`work/OWED.md` alone, MEASURED by `git diff --name-only HEAD^ HEAD`) over rev 152 1e837d7271771038482ef48b260984757fd0c890. No merge. One whole fetch, ended 7:13 PM MT. `git ls-remote origin main` read d76bc4f5fa369c3bba11f42389b0def180772ee1 before the push (MEASURED).
 - `src/data/MANIFEST.json`: NOT MOVED by this rev's commit.
@@ -18,7 +18,7 @@
 - NOT DONE: the lead's answers to Q1 to Q5 and Q7 of rev 152 are not in my hands and their rows stand as laid; no report of another owner was read for this rev; the lead's mails of 5:41, 5:56, 6:08, 6:34, 6:36 and 6:53 PM MT to other owners are not in my hands and are laid by the owners' words and by his line of 6:16 PM MT; nothing of aa73b7e9 was run or read but the subjects of its commits and the ledger's blob; the stills the second screens' helper names were seen as two reduced pictures, not one by one.
 - QUESTIONS TO THE LEAD, each with my pick (mailed 7:35 PM MT): (1) does O1801 close on the ruling of 6:36 PM MT; pick: close. (2) whose is O1831; pick: the scene's builder. (3) O1683, closed on the built lines or after a looker's still of the pennant on main; pick: a still first. (4) the next rev on one merge of aa73b7e9; pick: no, until the lead names a head or T54 lands.
 - MAILS TO OWNERS, once each, low, 7:36 PM MT: the scene's builder (O1830; O1831 and O1832 named beside it), the apps' builder (O1829), the cards and chests' builder (O1128 and O1455 closed; O1818, O1785, O1383, O1807; the look row of the ledger's l.60 that no open row of the list holds), the sound's builder (O1655 and O1617 closed; O1556; O362).
-- OF THIS BLOCK: the mail of the hand-in counted the picks as 5 and named six things; the list above is the whole of them.
+- OF THIS BLOCK: the mail of the hand-in counted the picks as 5 and named six things; the list above is the whole of them. The block was first pushed (ed4a549a) with a stamp of 7:38 PM MT in its head while the clock read 7:37 PM MT: the stamp was written before the clock was read, and is set right here.
 
 ## OWED rev 152, between landings, on one merge of the head of round T54 (6:15 PM MT, Dec 6, 2026): HANDED IN by its full sha at 6:14 PM MT, for the round after T54
 
