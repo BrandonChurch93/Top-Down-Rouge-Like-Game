@@ -1,3 +1,110 @@
+## THE SHAKE AT A LORD'S STRIKE: read and measured, no code (the lead's row of 9:50 PM; Dec 6, 2026, 9:54 PM MT by my clock)
+
+On my own tree, agent/scene-t55 ae9e1bda (main 6315bbcc's Castellan Vane; NOT the join with LORD 65 0899d962). By a
+probe test that is deleted and committed nowhere: the lords' own fixture (tests/sim/boss/lords/helpers.ts: the lords'
+frame, the REAL rider's takeHits, every other module a stub, so no weapon of the knight strikes), the scene's
+LevelView in a window of 1920x1080, the view laid as the rules' ringFit gives it for the lord's ring (r 8 L on the
+computer's 24 x 13.5 L with its top strip 2.59375 L: need 1.54, cap 1.25, so zoom 1.25, 64 px to the L), Screen shake
+100, each picture drawn at the step's own end (share 1). By the standing rule a probe's figure is STATED until a test
+holds it: these were run by me once, and no test holds them.
+
+### (1) What adds shake at step 0 of V1's strike
+
+- src/scenes/level/model.ts l.1512 to l.1516 (tick): a hazard that turns `live` at this tick, whose owner is `boss`
+  and that is no neutral mark, jolts by slamShakeL(class). src/scenes/level/kinds.ts slamShakeL: `Crushing` the
+  range's high end (camera_shake_boss_slam_max_L, 0.28 L), `Heavy` its low end (camera_shake_boss_slam_min_L,
+  0.20 L), a `Graze` or a `Hit` 0. It is a PICK of mine, marked there (BALANCE-feel.md l.177 "boss slams and crushes
+  apply 0.20 to 0.28 L" names no attack and no class).
+- V1 Gate Sweep is `Heavy` (ENEMIES-lords.md V1; the hazard read in the probe: "Gate Sweep/live/Heavy/boss"). So at
+  step 0 of the strike: a jolt of 0.20 L, trauma 0.20 / 0.28 = 0.7143, whoever stands where.
+- THE KNIGHT'S OWN WEAPON HITS ARE NOT WHAT IS SEEN: they add nothing today. model.ts l.1605 jolts a light hit by
+  camera_shake_light_hit_min_L (a crit by ..._max_L), and both are 0 in the data (src/data/views.json, "overridden":
+  true, over the plan's "0.03 to 0.05 L"). MEASURED in the probe's read of the scene's numbers: lightMinL 0,
+  lightMaxL 0.
+- The hit on the knight (model.ts l.1678, riderHitShakeL): by the hit's class, `Heavy` 0.20 L again (SOUND.md l.259,
+  row M012: "when the hit is of class Heavy (20%) or Crushing (35%), such as a boss slam; the shake is 0.20 to
+  0.28 L"; the manager's order of Dec 2, 10:03 PM), a `Graze` or `Hit` 0.14 L. Two jolts are not summed: the larger
+  stands (model.ts, jolt).
+- The decay: each step the trauma keeps 1 - 1/ticksOf(0.22 s) of itself; under a hundredth it is 0.
+
+### (2) The offsets step by step, the knight standing in the fan (he is hit at tick 275, seven steps after step 0)
+
+| step of the rules | tick | trauma | most move, L | most move, px | x, px | y, px | roll, deg | a corner by the roll, px |
+|---|---|---|---|---|---|---|---|---|
+| tell | 267 | 0.0000 | 0.0000 | 0.00 | 0.00 | 0.00 | 0.000 | 0.00 |
+| strike | 268 | 0.7143 | 0.2000 | 12.80 | 10.71 | -11.56 | -0.279 | 5.36 |
+| strike | 269 | 0.6633 | 0.1857 | 11.88 | -10.78 | -5.18 | -0.262 | 5.04 |
+| strike | 270 | 0.6159 | 0.1724 | 11.03 | -8.02 | -4.44 | -0.104 | 2.00 |
+| strike | 271 | 0.5719 | 0.1601 | 10.25 | -6.38 | 1.36 | 0.039 | 0.76 |
+| strike | 272 | 0.5310 | 0.1487 | 9.52 | 2.05 | -7.23 | 0.428 | 8.23 |
+| strike | 273 | 0.4931 | 0.1381 | 8.84 | -5.36 | -2.64 | -0.560 | 10.77 |
+| strike | 274 | 0.4579 | 0.1282 | 8.20 | -4.80 | -3.00 | 0.010 | 0.20 |
+| strike | 275 | 0.7143 | 0.2000 | 12.80 | 3.66 | -7.31 | 0.268 | 5.15 |
+| strike | 276 | 0.6633 | 0.1857 | 11.88 | -7.21 | -5.76 | 0.566 | 10.87 |
+| strike | 277 | 0.6159 | 0.1724 | 11.03 | -5.55 | -8.86 | 0.667 | 12.82 |
+| strike | 278 | 0.5719 | 0.1601 | 10.25 | 1.29 | 2.05 | 0.446 | 8.58 |
+| strike | 279 | 0.5310 | 0.1487 | 9.52 | -4.55 | 5.94 | 0.042 | 0.82 |
+| strike | 280 | 0.4931 | 0.1381 | 8.84 | -2.41 | -7.32 | 0.151 | 2.90 |
+| strike | 281 | 0.4579 | 0.1282 | 8.20 | -1.95 | 6.39 | 0.464 | 8.93 |
+| strike | 282 | 0.4252 | 0.1191 | 7.62 | -2.85 | 4.10 | -0.103 | 1.99 |
+| strike | 283 | 0.3948 | 0.1105 | 7.07 | 2.38 | 0.48 | -0.006 | 0.12 |
+| strike | 284 | 0.3666 | 0.1027 | 6.57 | -6.17 | -1.33 | 0.277 | 5.33 |
+| strike | 285 | 0.3404 | 0.0953 | 6.10 | 4.24 | -2.15 | 0.124 | 2.39 |
+| strike | 286 | 0.3161 | 0.0885 | 5.66 | 2.02 | -5.13 | -0.059 | 1.13 |
+| strike | 287 | 0.2935 | 0.0822 | 5.26 | 3.52 | -1.47 | 0.312 | 6.00 |
+| strike | 288 | 0.2726 | 0.0763 | 4.88 | 2.74 | 3.09 | -0.316 | 6.08 |
+
+The move is of the picture's pivot (the picture goes the other way by the same count). The most a point moves by the
+move alone is the fourth column; the roll adds the last column at a corner. After the strike's last step the shake
+runs on through the recovery for 30 steps more, under 1 px from about tick 303.
+
+### (3) A strike that hits nobody
+
+- One that is no slam or crush BY ITS CLASS (`Graze`, `Hit`): 0, nothing of its own.
+- But a boss's `Heavy` or `Crushing` hazard shakes at the step it turns live WHETHER IT HITS OR NOT. The same V1 with
+  the knight moved behind Vane during the tell (hp 100 to the end, no riderHit):
+
+| step of the rules | tick | trauma | most move, L | most move, px | x, px | y, px | roll, deg | a corner by the roll, px |
+|---|---|---|---|---|---|---|---|---|
+| tell | 267 | 0.0000 | 0.0000 | 0.00 | 0.00 | 0.00 | 0.000 | 0.00 |
+| strike | 268 | 0.7143 | 0.2000 | 12.80 | 10.71 | -11.56 | -0.279 | 5.36 |
+| strike | 269 | 0.6633 | 0.1857 | 11.88 | -10.78 | -5.18 | -0.262 | 5.04 |
+| strike | 270 | 0.6159 | 0.1724 | 11.03 | -8.02 | -4.44 | -0.104 | 2.00 |
+| strike | 271 | 0.5719 | 0.1601 | 10.25 | -6.38 | 1.36 | 0.039 | 0.76 |
+| strike | 272 | 0.5310 | 0.1487 | 9.52 | 2.05 | -7.23 | 0.428 | 8.23 |
+| strike | 273 | 0.4931 | 0.1381 | 8.84 | -5.36 | -2.64 | -0.560 | 10.77 |
+| strike | 274 | 0.4579 | 0.1282 | 8.20 | -4.80 | -3.00 | 0.010 | 0.20 |
+| strike | 275 | 0.4252 | 0.1191 | 7.62 | 2.18 | -4.35 | 0.160 | 3.07 |
+| strike | 276 | 0.3948 | 0.1105 | 7.07 | -4.29 | -3.43 | 0.337 | 6.47 |
+| strike | 277 | 0.3666 | 0.1027 | 6.57 | -3.30 | -5.28 | 0.397 | 7.63 |
+| strike | 278 | 0.3404 | 0.0953 | 6.10 | 0.77 | 1.22 | 0.266 | 5.11 |
+| strike | 279 | 0.3161 | 0.0885 | 5.66 | -2.71 | 3.54 | 0.025 | 0.49 |
+| strike | 280 | 0.2935 | 0.0822 | 5.26 | -1.43 | -4.36 | 0.090 | 1.73 |
+| strike | 281 | 0.2726 | 0.0763 | 4.88 | -1.16 | 3.81 | 0.276 | 5.31 |
+| strike | 282 | 0.2531 | 0.0709 | 4.54 | -1.70 | 2.44 | -0.062 | 1.18 |
+| strike | 283 | 0.2350 | 0.0658 | 4.21 | 1.41 | 0.29 | -0.004 | 0.07 |
+| strike | 284 | 0.2182 | 0.0611 | 3.91 | -3.67 | -0.79 | 0.165 | 3.17 |
+| strike | 285 | 0.2026 | 0.0567 | 3.63 | 2.52 | -1.28 | 0.074 | 1.42 |
+| strike | 286 | 0.1882 | 0.0527 | 3.37 | 1.20 | -3.06 | -0.035 | 0.67 |
+| strike | 287 | 0.1747 | 0.0489 | 3.13 | 2.10 | -0.88 | 0.186 | 3.57 |
+| strike | 288 | 0.1622 | 0.0454 | 2.91 | 1.63 | 1.84 | -0.188 | 3.62 |
+
+### Against the lead's reading ("a sweep that hits nobody shakes nothing of its own; the hit on the rider shakes 0.14 L once")
+
+- Today is NOT that: the sweep shakes 0.20 L at its first step by its class alone, and the hit on the knight shakes
+  0.20 L (Heavy), not 0.14 L.
+- To make it that: (a) model.ts l.1515, the jolt of a boss's live hazard, goes out or is kept for attacks NAMED slams
+  and crushes (the plan names none: a list is wanted, or a word on the card); (b) the knight's hit stays as it is, or
+  takes 0.14 L for every class, which would part from SOUND.md l.259 (M012 says 0.20 to 0.28 L for Heavy and
+  Crushing). Both are one line each and their tests (tests/scenes/level/shake*.test.ts read the same readers).
+
+### UNKNOWN
+
+- The same on the joined head with LORD 65 (not in my tree; not named to me), and on the page itself: the zoom the
+  lords' builder's film stood at, and the share its pictures were drawn at (a picture at share 0 shows the step
+  before's shake, so on the page step 0's jolt can be first seen one picture later).
+- Why the light hits are overridden to 0 in the data (not mine; read only).
+
 ## T55, SEVENTH REV, THE HAND-IN FOR THE ROUND AFTER T54: agent/scene-t55 at ae9e1bda00fde911d0548aedab0b79ff3b5014cd (Dec 6, 2026, 8:53 PM MT by my clock)
 
 ONE sha over main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (T54 landed). It is rev 6 (ea0107bd: rev 5 fd68d9af and
