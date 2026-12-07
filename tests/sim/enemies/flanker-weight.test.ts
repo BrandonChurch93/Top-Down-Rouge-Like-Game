@@ -26,7 +26,7 @@ import { CAP_ROW, levelFactsOf, startWindow, weaponIdsByName } from '../../../bo
 import type { HudStrip } from '../../../bots/command';
 import { readCardScore, readRecipes } from '../../../bots/plan';
 import { NO_END_WORDS, STEP_GUARD } from '../../../bots/play';
-import { decide, makeMind } from '../../../bots/policy';
+import { RIDES_WITH, decide, makeMind } from '../../../bots/policy';
 import { riderStart } from '../../../bots/riders';
 import { buildText, data, modelText, read, systemsText } from '../../bots/files';
 
@@ -98,7 +98,10 @@ function ride(level: LevelId, seed: number): Weight {
   const barView = barViewOf(hudTop, data, level, viewOfKind);
   const start = riderStart('all', { level, view: barView.start, modelWay: false, data });
   const run = simIndex.createSim(structuredClone(start), seed, CAP_ROW, simIndex.buildModules(), { data, buildCommit: '' });
-  const mind = makeMind({ data, seed, score, recipes, modelWay: false, lord: levelFactsOf(level, data).lord });
+  // The rider as every file of bots/ makes him (RIDES_WITH of bots/policy.ts, the lead's ruling of Dec 7, 2026,
+  // 5:54 AM MT): this test weighs what the Flankers land on the rider the tables ride, and rides to the first
+  // fight's warning, so it needs him nowhere near a boss's body.
+  const mind = makeMind({ ...RIDES_WITH, data, seed, score, recipes, modelWay: false, lord: levelFactsOf(level, data).lord });
   const tell = barView.teller();
   const state = run.state;
   const guard = data.level(level).lengthS * data.stepHz * STEP_GUARD;

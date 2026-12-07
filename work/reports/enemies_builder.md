@@ -1,5 +1,43 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 7, 2026, 6:03 AM MT (clock read). D T56, fifth rev: my two own riders take RIDES_WITH; rev 4's rulings and measures
+
+On agent/enemies-t56 over rev 4 66f0b04d16c36351eacb793d3ed88418680b795d (taken by the lead in the join of the
+movers' round, 2:10 AM MT). It holds the riders' 8df94fc8f0e9edad005938353e97b7885b95a85e (RIDERS-BB) by a
+merge, as its builder wrote it, and LANDS TOGETHER WITH it. src/data/MANIFEST.json is not moved by me. No file
+outside my folders is touched by me. No new skip, todo or expected fail. No new PICK. The measures of this rev
+are in the mail, taken alone on the handed sha.
+
+REV 4, WHAT WAS RULED AND MEASURED (it stood in the mails alone)
+- The lead, 2:32 AM MT: the pick of stepInView is KEPT (ENEMIES-behaviours.md l.362: the edge is the
+  rectangle of state.view with the whole box of the body inside it). One low row of his, not mine to build
+  now: on the upright phone the box may stand under the top strip, a look for the mapper once a land with a
+  Summoner is played.
+- 9770cfc0 (after the entry below was written): summoner-edge.test.ts reads the start value from the setting
+  and holds at 0.75 and at 1.00 (41 tests). The whole run at 1.00 on 0970f7a4 was red in three tests of the
+  measure that took the setting for a closer view; the mend is in the test alone.
+- MEASURED alone on 66f0b04d, 1:15:57 to 1:52:10 AM MT, one script, nothing beside it: tsc 0; the neighbours'
+  list 126 files, 1,145 passed, 0 failed; tests/sim/enemies and tests/sim/director at 0.75: 221 files, 6,141
+  passed, 0 failed, 1 skipped, 1 todo; the same at 1.00: 6,138 passed, 1 failed (the known red of
+  walls-ride.test.ts, the stored ride of LA1.1), 1 skipped, 1 todo; build exit 0. After it:
+  tests/sim/cards/outside-rides.test.ts 48 passed. PLAYED: 0 of 16 stored rides moved.
+
+REV 5, THE TWO RIDERS (the lead's ruling of 5:54 AM MT by the riders' mail of 5:56 AM, his yes of 6:01 AM)
+The riders of bots/ now take the fight's boss body as solid (RIDES_WITH of bots/policy.ts, { bossBody: true }).
+Two tests of mine make a rider of their own with the switch off. Neither needs him AT the boss's body, so
+both take it, each with a comment at the call that says why:
+- tests/sim/enemies/flanker-weight.test.ts: it weighs what the Pack Flankers land on the rider the tables
+  ride, to the first fight's warning; no boss's body stands on the field before that.
+- tests/sim/enemies/sapper-boss-wave.test.ts: it only watches a Sapper's blast with the boss's body in its
+  disk. The rides in the fight move with the rider. MEASURED by a probe taken out again (a line that printed
+  the case found): with RIDES_WITH the seeds 26, 32, 41, 8, 3 of LA7.3 bring no case and seed 10 brings one
+  (tick 13,213, a live blast); LA7.8's first seed, 9, still brings a live Lit Fuse (tick 14,156). The file
+  alone before the reorder: 2 passed, 108.50 s (the first test 84.9 s). Seed 10 is set first in KNOWN, with
+  its line in the comment; no expect is moved.
+
+NOT DONE: the contract builder's eight reads of director-words (cb1cb927, his mail of 1:46 AM MT): I turn my
+lines when the lead says it is in.
+
 ## Dec 7, 2026, 12:35 AM MT (clock read). D T56, fourth rev: the Summoner and the screen's edge (O34's rest); the hands' headers; my rows of OWED rev 160 read against the tree
 
 On agent/enemies-t56, three children of 2f0fc1dc0790f7fce8cba87a4fd4d74eef52c5df (rev 3, taken by the lead at
@@ -50,7 +88,7 @@ WHAT IS BUILT (my pick; the lead at 12:34 AM MT: "YOUR PICK IS NOT RULED YET ...
 - Not built, said plainly: the Skirmisher's FireBand and the other hands read no edge of the view (the plan
   names the screen's edge for the Summoner alone, l.362).
 
-THE TESTS (tests/sim/enemies/summoner-edge.test.ts, 39 tests; the rule's on the real module, the view the
+THE TESTS (tests/sim/enemies/summoner-edge.test.ts, 41 tests since 9770cfc0, 39 when this was written; the rule's on the real module, the view the
 camera gives a judged window written on the bed's state)
 - at each closer view the data names (0.67, 0.75, 0.83), on each phone: set in its band inside the view, on
   a whole way round the rider no part of its box leaves the view, it walks, and it is on the edge's inner
