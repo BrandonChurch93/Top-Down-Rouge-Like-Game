@@ -947,6 +947,90 @@ export class TapRider implements BedRider {
 }
 
 /**
+ * The knight who fights and meets a hand of Level Up (game-plan/BALANCE.md l.59, the first card "8 to 17 s
+ * into a run"), with the thumb the app tells the rules of (tests/app/page-check.mjs, "the finger on the
+ * stick through a hand: no steer off the ride, the steer again when the ride comes back"). Until the run's
+ * first hand opens he rides at the nearest body, at full tilt on the steer's grid, and sends nothing while
+ * no body is on the field. He answers a hand, a chest and the prompt as the other riders of the bed do. At
+ * his askings under that hand (and under what opens after it with no live step between) he sends the steers
+ * of `under`, one an asking, and then, where `tells`, a steer of nought once: the app's word when a hand
+ * opens. Where `held`, he sends his last steer of the ride again at his first asking after it: the app's
+ * word when the ride is back and the finger never left. And nothing ever after. `openAt` and `backAt` are
+ * the world's ticks he was asked on when that hand was first open and first gone, LIFT_NOT_YET until then;
+ * `lean` is his last steer of the ride, null while he has sent none; `told` counts the steers he sent under
+ * the hand. `turnAt`, where it is a tick, is the world's tick from whose asking on he rides a quarter turn
+ * off his last steer at the body, until the hand opens: a turn in the last steps before it. `seen`, where
+ * it is given, is handed the state at every asking, before anything is answered.
+ */
+export class HandRider implements BedRider {
+  private readonly answers = new Answers();
+  private words: (InputBody & { type: 'steer' })[] | null = null;
+  private turned = false;
+  openAt: number = LIFT_NOT_YET;
+  backAt: number = LIFT_NOT_YET;
+  lean: (InputBody & { type: 'steer' }) | null = null;
+  told = 0;
+
+  constructor(
+    private readonly tells: boolean,
+    private readonly under: (lean: InputBody & { type: 'steer' }) => readonly (InputBody & { type: 'steer' })[],
+    private readonly held: boolean,
+    private readonly turnAt: number = LIFT_NOT_YET,
+    private readonly seen: ((state: State) => void) | null = null,
+  ) {}
+
+  inputs(state: State): InputBody[] {
+    this.seen?.(state);
+    const answer = this.answers.answer(state);
+    if (this.openAt === LIFT_NOT_YET) {
+      if (answer === null) {
+        if (this.turnAt !== LIFT_NOT_YET && state.clock.tick >= this.turnAt && this.lean !== null) {
+          if (!this.turned) this.lean = { type: 'steer', x: -this.lean.y + 0, y: this.lean.x };
+          this.turned = true;
+          return [this.lean];
+        }
+        const way = bodyWay(state);
+        if (way === null) return [];
+        this.lean = way;
+        return [way];
+      }
+      // A chest or the prompt before the first hand is answered, and the ride goes on.
+      if (state.run.overlay?.kind !== 'hand') return answer;
+      this.openAt = state.clock.tick;
+      this.words = this.lean === null ? [] : [...this.under(this.lean)];
+      if (this.tells) this.words.push({ type: 'steer', x: 0, y: 0 });
+    }
+    if (this.backAt === LIFT_NOT_YET) {
+      if (answer !== null) {
+        const word = this.words?.shift();
+        if (word === undefined) return answer;
+        this.told += 1;
+        return [word, ...answer];
+      }
+      this.backAt = state.clock.tick;
+      return this.held && this.lean !== null ? [this.lean] : [];
+    }
+    return answer ?? [];
+  }
+}
+
+/** The steer at the nearest body, at full tilt on the steer's grid (the first of the list where two are as near); null with no body on the field. */
+function bodyWay(state: State): (InputBody & { type: 'steer' }) | null {
+  let near = Infinity;
+  let way: readonly [number, number] | null = null;
+  for (const enemy of state.enemies) {
+    const dx = enemy.pos.x - state.rider.pos.x;
+    const dy = enemy.pos.y - state.rider.pos.y;
+    const d = hypot(dx, dy);
+    if (d <= 0 || d >= near) continue;
+    near = d;
+    way = [dx / d, dy / d];
+  }
+  // `+ 0` so that no minus zero goes into an input, as the kiter's steer.
+  return way === null ? null : { type: 'steer', x: Math.round(way[0] * STEER_GRID) + 0, y: Math.round(way[1] * STEER_GRID) + 0 };
+}
+
+/**
  * The kiter who stands in a prop's pocket through a boss's warning (kit/addenda/007-a-ring-and-the-solids.md,
  * rules 2 and 6: through the warning BossRing's x and y are "where the ring would lock on this tick", slid
  * off a prop that would make a pocket at its wall). He rides as EveryTickRider does, and answers a hand, a

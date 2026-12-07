@@ -15,7 +15,10 @@
 //   kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md, rule 1, "On the tick the steering falls silent
 //     after a ride, rider.dir is set to the way he had rider_stop_s before his last steering sample. From
 //     that tick on he keeps it while he stands": from the ride's coming back on his way is the way he had
-//     rider_stop_s before the hand opened, at every step;
+//     rider_stop_s before the hand opened, at every step; and so that the clause has a way to keep, the
+//     knight who TURNED a quarter in the last steps before the hand: where the hand opened within
+//     rider_stop_s of his turn he keeps the way he rode before it, and where it opened later he keeps the
+//     turn (the rider's clause (b), "a turn of more than rider_stop_s steps is kept, as built");
 //   a steer under a hand that is taken back under it is no ride (no step of the world runs under a hand: the
 //     plan's B1, quoted by kit/addenda/037-level-up-is-a-moment.md, rule 13, "No live step of the field
 //     stands between two hands"): the knight whose thumb rolled a quarter turn under the hand before it
@@ -47,7 +50,7 @@ rideLimit();
 type Steer = InputBody & { type: 'steer' };
 /** The bed's rider of this file, taken by name so that the file runs where he is not yet. */
 type Hand = BedRider & { openAt: number; backAt: number; lean: Steer | null; told: number };
-const HandRider = (bed as unknown as { HandRider: new (tells: boolean, under: (lean: Steer) => readonly Steer[], held: boolean, seen?: (state: State) => void) => Hand }).HandRider;
+const HandRider = (bed as unknown as { HandRider: new (tells: boolean, under: (lean: Steer) => readonly Steer[], held: boolean, turnAt: number, seen: (state: State) => void) => Hand }).HandRider;
 
 /** Counts of the test, no number of the game. */
 const NONE = 0;
@@ -64,6 +67,8 @@ const WATCH = TWO * (STOP + ACCEL);
 const STEPS = ticksOf(settingNumber('teach_ride_caption_s')) * TWO * TWO;
 /** The rolls of a thumb under the hand: the least, one step, and the whole look back. */
 const ROLLS: readonly number[] = [ONCE, STOP];
+/** The turns before the hand, in steps before the tick the never-told knight's hand opened on: the least, the whole look back, and one more. */
+const TURNS: readonly number[] = [ONCE, STOP, STOP + ONCE];
 /** The views: the data's own start, and a view of 1 by name. */
 const VIEWS: readonly (readonly [string, RunStart])[] = [
   ['the data\'s own start', { ...start, keptAlive: true }],
@@ -79,23 +84,23 @@ const rollOf = (steps: number) => (lean: Steer): readonly Steer[] => Array.from(
 /** What a world's tick of a ride showed, read at the first asking on it, before the step that follows. */
 interface Seen { tick: number; dir: string; vel: string; x: number; y: number }
 /** What a ride of this file met. */
-interface Met { name: string; openAt: number; backAt: number; gates: number; lean: Steer | null; told: number; rows: Map<number, Seen>; hash: string; faults: number; firstFault: string; ridden: number }
+interface Met { name: string; openAt: number; backAt: number; gates: number; lean: Steer | null; told: number; turnAt: number; rows: Map<number, Seen>; hash: string; faults: number; firstFault: string; ridden: number }
 
-/** One ride on the real modules, to STEPS steps. */
-function rideOf(name: string, seed: number, st: RunStart, tells: boolean, under: (lean: Steer) => readonly Steer[], held: boolean): Met {
+/** One ride on the real modules, to STEPS steps; `turnAt` is NO_TICK for the knight who rides at the body to the hand. */
+function rideOf(name: string, seed: number, st: RunStart, tells: boolean, under: (lean: Steer) => readonly Steer[], held: boolean, turnAt: number = NO_TICK): Met {
   const rows = new Map<number, Seen>();
   let gates = NONE;
-  const rider: Hand = new HandRider(tells, under, held, (state) => {
+  const rider: Hand = new HandRider(tells, under, held, turnAt, (state) => {
     const r = state.rider;
     if (rider.openAt !== NO_TICK && rider.backAt === NO_TICK && state.run.overlay !== null) gates += ONCE;
     if (!rows.has(state.clock.tick)) rows.set(state.clock.tick, { tick: state.clock.tick, dir: `${r.dir.x},${r.dir.y}`, vel: `${r.vel.x},${r.vel.y}`, x: r.pos.x, y: r.pos.y });
   });
   const run = bedRun(name, seed, rider, { start: st, capSteps: STEPS });
-  return { name, openAt: rider.openAt, backAt: rider.backAt, gates, lean: rider.lean, told: rider.told, rows, hash: run.hash, faults: run.faultCount, firstFault: run.faults[NONE] ?? '', ridden: run.steps };
+  return { name, openAt: rider.openAt, backAt: rider.backAt, gates, lean: rider.lean, told: rider.told, turnAt, rows, hash: run.hash, faults: run.faultCount, firstFault: run.faults[NONE] ?? '', ridden: run.steps };
 }
 
-/** The knights of one bed: the never-told, the lifted, the rolled (one a roll of ROLLS) and the held. */
-interface Bed { name: string; never: Met; lifted: Met; rolled: Met[]; held: Met }
+/** The knights of one bed: the never-told, the lifted, the rolled (one a roll of ROLLS), the held, and the turned (one a turn of TURNS, each lifted under the hand). */
+interface Bed { name: string; never: Met; lifted: Met; rolled: Met[]; held: Met; turned: Met[] }
 
 /** The rides of this file, ridden once at the first asking. */
 let ridden: Bed[] | null = null;
@@ -103,18 +108,22 @@ function beds(): Bed[] {
   if (ridden === null) {
     ridden = VIEWS.flatMap(([view, st]) => BED_SEEDS.map((seed): Bed => {
       const name = `${view}, seed ${seed}`;
+      const never = rideOf(`${name}, never told`, seed, st, false, NO_ROLL, false);
       return {
         name,
-        never: rideOf(`${name}, never told`, seed, st, false, NO_ROLL, false),
+        never,
         lifted: rideOf(`${name}, lifted under the hand`, seed, st, true, NO_ROLL, false),
         rolled: ROLLS.map((steps) => rideOf(`${name}, rolled ${steps} under the hand and lifted`, seed, st, true, rollOf(steps), false)),
         held: rideOf(`${name}, held through the hand`, seed, st, true, NO_ROLL, true),
+        turned: TURNS.map((steps) => rideOf(`${name}, turned ${steps} before the hand and lifted under it`, seed, st, true, NO_ROLL, false, never.openAt - steps)),
       };
     }));
   }
   return ridden;
 }
-const everyRide = (b: Bed): Met[] => [b.never, b.lifted, ...b.rolled, b.held];
+/** The knights who rode at the body to the hand: they meet it on one tick. */
+const straight = (b: Bed): Met[] => [b.never, b.lifted, ...b.rolled, b.held];
+const everyRide = (b: Bed): Met[] => [...straight(b), ...b.turned];
 
 /** The row of a ride on a world's tick. */
 function at(m: Met, tick: number): Seen {
@@ -138,12 +147,14 @@ describe('the thumb under the first hand of Level Up, on the real loop: lifted h
     const BEDS = beds();
     expect(BEDS.length).toBe(VIEWS.length * BED_SEEDS.length);
     for (const b of BEDS) {
+      for (const m of straight(b)) {
+        expect([m.openAt, m.backAt, m.gates], m.name).toEqual([b.never.openAt, b.never.backAt, b.never.gates]);
+        expect(m.lean, m.name).toEqual(b.never.lean);
+      }
       for (const m of everyRide(b)) {
         expect(m.ridden, m.name).toBe(STEPS);
         expect(m.openAt, m.name).not.toBe(NO_TICK);
         expect(m.backAt, m.name).toBeGreaterThan(m.openAt);
-        expect([m.openAt, m.backAt, m.gates], m.name).toEqual([b.never.openAt, b.never.backAt, b.never.gates]);
-        expect(m.lean, m.name).toEqual(b.never.lean);
         expect(m.lean, m.name).not.toBeNull();
         // He was riding when the hand opened, and had ridden past the look back.
         expect(at(m, m.openAt).vel, m.name).not.toBe(AT_REST);
@@ -155,6 +166,9 @@ describe('the thumb under the first hand of Level Up, on the real loop: lifted h
       expect(b.lifted.told, b.name).toBe(ONCE);
       expect(b.held.told, b.name).toBe(ONCE);
       expect(b.rolled.map((m) => m.told), b.name).toEqual(ROLLS.map((steps) => steps + ONCE));
+      expect(b.turned.map((m) => m.told), b.name).toEqual(TURNS.map(() => ONCE));
+      // A turned knight's hand opened after his turn began: he turned before it and not under it.
+      for (const m of b.turned) expect(m.openAt, m.name).toBeGreaterThan(m.turnAt);
       // The rolls had room under the hand: more askings under it than the longest roll and its nought.
       expect(b.never.gates, b.name).toBeGreaterThan(STOP + ONCE);
     }
@@ -177,15 +191,33 @@ describe('the thumb under the first hand of Level Up, on the real loop: lifted h
     }
   });
 
-  it('addendum 046, rule 1: from the ride\'s coming back on his way is the way he had rider_stop_s before the hand opened', () => {
-    let turned = NONE;
+  it('addendum 046, rule 1: from the ride\'s coming back on his way is the way he had rider_stop_s before the hand opened; a turn in the look back is not kept, a longer one is (the red control)', () => {
+    let short = NONE;
+    let long = NONE;
     for (const b of beds()) {
-      const m = b.lifted;
-      const kept = at(m, m.openAt - STOP).dir;
-      for (const tick of ticksFrom(m, m.backAt)) expect(at(m, tick).dir, `${b.name}, tick ${tick}`).toBe(kept);
-      if (at(m, m.openAt).dir !== kept) turned += ONCE;
+      for (const m of [b.lifted, ...b.turned]) {
+        const kept = at(m, m.openAt - STOP).dir;
+        for (const tick of ticksFrom(m, m.backAt)) expect(at(m, tick).dir, `${m.name}, tick ${tick}`).toBe(kept);
+      }
+      for (const m of b.turned) {
+        // His turn showed from the tick after its first asking: the last way before it, and the turn's way when the hand opened.
+        const [before, turn, kept] = [at(m, m.turnAt).dir, at(m, m.openAt).dir, at(m, m.backAt).dir];
+        expect(turn, m.name).not.toBe(before);
+        if (m.openAt - m.turnAt <= STOP) {
+          // The way he keeps is a way of before the turn (the look back reaches before it), and not the turn's.
+          short += ONCE;
+          expect(m.openAt - STOP, m.name).toBeLessThanOrEqual(m.turnAt);
+          expect(kept, m.name).not.toBe(turn);
+        } else {
+          long += ONCE;
+          expect(kept, m.name).toBe(turn);
+        }
+      }
     }
-    console.log(`  the kept way under a hand: on ${turned} of ${beds().length} beds the way he kept was not the way of his last sample`);
+    // The clause had a way to keep and a turn to keep: both sorts were met.
+    expect(short).toBeGreaterThan(NONE);
+    expect(long).toBeGreaterThan(NONE);
+    console.log(`  the kept way under a hand: ${short} turned knights met the hand within the look back of their turn and kept the way before it; ${long} met it later and kept the turn`);
   });
 
   it('a steer under the hand that is taken back under it is no ride: the knight whose thumb rolled a quarter turn before it lifted is the knight whose thumb lifted, to the bit', () => {
