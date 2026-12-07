@@ -10,12 +10,13 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { artAddress } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
+import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
+import { capRoomLines } from './cap-lines';
 import { clearOf, COMMITTED, lay as layPart, plateRooms, rowOf } from './kit-register';
 import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
@@ -124,7 +125,7 @@ export interface Line { from: { x: number; y: number }; to: { x: number; y: numb
 
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -1157,6 +1158,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const shutEls = new Set<LayoutElement>();
   /** The plates drawn dead in the place of a live one (`DEAD_PLATE`: a control its binder turned off), each with the part it stood as alive. */
   const stoodAs = new Map<Item, string>();
+  /** How wide a word's letters are on one line with the picture beside it and their gap, by the breaker's measure, in the window's pixels (`PlateWords.wide`). */
+  const wides = new WeakMap<Item, number>();
   const isOff = (el: LayoutElement): boolean => el.off === true || shutEls.has(el);
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
@@ -1463,6 +1466,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           ...((el.tracking_em ?? paint.tracking) !== null ? { tracking: (el.tracking_em ?? paint.tracking)! } : {}),
           ...((ink !== null ? inkOf : paint.treatment) !== null ? { treatment: (ink !== null ? inkOf : paint.treatment)! } : {}),
         });
+        const wideOf = mark !== null ? null : lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+        if (wideOf !== null) wides.set(items[items.length - 1]!, wideOf(words, sizeAt(el, file)) * scale + (beside === null || beside.side === 'top' ? 0 : iconWidth(COMMITTED, beside.piece, beside.h) + beside.gap));
       }
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
         const id = controlId(el, cards);
@@ -1636,6 +1641,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     },
     ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
     ends: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceEnds(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    wide: (item) => wides.get(item) ?? null,
     across: (item) => {
       const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
       return drawn !== null && drawn.kind === 'whole' ? { left: drawn.x, right: drawn.x + drawn.width } : { left: item.rect.x, right: item.rect.x + item.rect.width };
@@ -1645,6 +1651,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // A key cap on the plate ends the word's room: the word stands in the middle between the inner rim of the plate's lit
   // flat face and the cap (the lead's ruling (A) of Dec 6, 2026, 10:35 AM MT, the computer's tool row; `capRooms`).
   capRooms(items, plateWords);
+  // The lines of a plate that holds more than one beside its key cap stand in the same room (reader 6's table 27,
+  // C4: Skip's two lines; src/ui/cap-lines.ts, the stand-in in the screens' own file).
+  capRoomLines(items, plateWords);
   // Then an icon and its word that stand alone in the middle of a plate are one group by their ink (the lead's
   // rule of a word in its box, point 2; his order of Dec 6, 2026, 9:11 AM MT, (b); `besideInk`): by the kit's
   // whole picture of the icon. An icon of a plate's seat stands in its socket (src/ui/seat.ts) and is no group.
@@ -1653,5 +1662,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const row = rowOf(COMMITTED, icon.piece)?.row;
     return row === undefined || row.bleed !== undefined || row.turned === true || seat.includes(icon.piece.part) ? null : iconWidth(COMMITTED, icon.piece, icon.h);
   });
+  // And the picture beside a one-line word that is not set by its capitals comes up to the middle of the word's
+  // capitals (the lead's yes of Dec 7, 2026, 2:29 AM MT: "the word holds, the picture comes to it"; `besideRows`).
+  besideRows(items, (item) => wides.get(item) ?? null, (icon) => seat.includes(icon.piece.part));
   return depths.length > 0 ? { items, controls, scrolls, depths } : { items, controls, scrolls };
 }

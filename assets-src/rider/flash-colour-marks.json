@@ -1,0 +1,34 @@
+{
+ "note": "Marks for the LOOK of the knight's own flash at a hit in the colour of addendum 047 (assets-src/rider/flash-colour-look.py; the mapper's row O1889). Nothing here is read by the game.",
+ "addendum": {
+  "file": "kit/addenda/047-a-hits-pulse-is-warm-white.md",
+  "at": "8fb771138ae855a7863cf72ca9156dcb4b2b7378 of agent/lead-addenda-047 (not on main 6315bbcc; the one file read through the host's API on Dec 6, 2026, 11:45 PM MT, nothing fetched)",
+  "setting": "HitFlash_rgb",
+  "value": "#FFF4DE",
+  "stated": "typed here from the addendum's line `- `HitFlash_rgb` = #FFF4DE`: no file of this tree holds the setting yet; the script reads it from the data instead as soon as the data holds it"
+ },
+ "builtWhite": {
+  "file": "src/world/rider/index.ts",
+  "line": "const WHITE = 0x"
+ },
+ "windows": [
+  "wide",
+  "phoneUpright"
+ ],
+ "keys": [
+  [
+   "halt-1",
+   "AT THE HALT"
+  ],
+  [
+   "gallop-1",
+   "AT THE GALLOP"
+  ]
+ ],
+ "cutL": {
+  "side": 0.98,
+  "up": 1.42,
+  "down": 0.4
+ },
+ "times": 3
+}

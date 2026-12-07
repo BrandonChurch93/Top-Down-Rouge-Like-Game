@@ -21,6 +21,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
 import { rowOf } from '../../../src/scenes/level/table';
+import { modelLessEdges } from './less-edges';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 import type { Part } from './run';
 
@@ -45,7 +46,7 @@ interface Bed { state: State; model: SceneModel; x: number; y: number }
 function bed(): Bed {
   const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
   // The boxes stand off the knight, by more than the longest of them reaches.
-  return { state, model: new SceneModel(), x: state.rider.pos.x + U * 24, y: state.rider.pos.y };
+  return { state, model: modelLessEdges(), x: state.rider.pos.x + U * 24, y: state.rider.pos.y };
 }
 
 function boxes(b: { x: number; y: number }): Asked[] {

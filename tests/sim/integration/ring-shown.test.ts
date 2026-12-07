@@ -6,7 +6,7 @@ import { settingNumber } from '../../../src/data/index';
 import { buildModules, createSim, ticksOf } from '../../../src/sim/index';
 import type { State } from '../../../src/sim/index';
 import { BED_SEEDS, data, start } from './bed';
-import { RING_BAND_L, dueTicks, glideLength, newRingFacts, newRingWatch, shownSpot, slideMost, watchRing } from './ring';
+import { RING_BAND_L, dueTicks, glideLength, heldSide, newRingFacts, newRingWatch, shownSpot, slideMost, watchRing } from './ring';
 import type { RingFacts } from './ring';
 import { rideLimit } from './limits';
 
@@ -191,11 +191,76 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
     expect(out.firstKnightOut).not.toBe('');
   });
 
-  it('on a walled map the warning\'s ticks are counted apart and the view is not held against the knight\'s own place', () => {
-    const state = warning(east(APART), east(APART));
-    state.field.bounds = { x0: -OUTER, y0: -OUTER, x1: OUTER, y1: OUTER };
-    const walled = watched(state).coming;
-    expect([walled.warnTicks, walled.walledTicks, walled.knightOffTicks, walled.knightOutTicks]).toEqual([NONE, ONCE, NONE, NONE]);
+  // BALANCE-feel.md l.175, the hold at a map's edge, as the watch reckons it side to side (heldSide). The
+  // made view's half is OUTER + APART; the west wall is laid so that the view may stand no farther west than
+  // APART east of HERE, and the east wall far off.
+  const HALF = OUTER + APART;
+  const OVER = settingNumber('camera_wall_overscan_L');
+  const WEST = APART - HALF + OVER;
+  const WALLS = { x0: WEST, y0: null, x1: WEST + HALF + HALF + HALF + HALF, y1: null };
+
+  it('the hold at a map\'s edge, the watch\'s own sum: no wall and no hold, a place inside is kept, one past a wall stands the overscan past it, a window wider than the map and both overscans stands on its middle', () => {
+    const w = HALF + HALF;
+    expect(heldSide(undefined, w, WEST)).toBe(WEST);
+    expect(heldSide({ x0: null, y0: WEST, x1: null, y1: -WEST }, w, WEST)).toBe(WEST);
+    expect(heldSide(WALLS, w, APART + APART)).toBe(APART + APART);
+    expect(heldSide(WALLS, w, HERE.x)).toBeCloseTo(APART);
+    expect(heldSide(WALLS, w, WALLS.x1)).toBeCloseTo(WALLS.x1 + OVER - HALF);
+    // A map narrower than the window less both overscans: the middle line, the rider's logged pick.
+    const narrow = { x0: -APART, y0: null, x1: APART, y1: null };
+    expect(w).toBeGreaterThan(APART + APART + OVER + OVER);
+    expect(heldSide(narrow, w, APART)).toBe(HERE.x);
+  });
+
+  it('on a walled map it measures the view against the knight held at the map\'s edge: the held middle counts nothing, the knight\'s own place past the hold is counted off', () => {
+    const kept = warning(HERE, east(APART));
+    kept.field.bounds = WALLS;
+    const coming = watched(kept).coming;
+    expect([coming.warnTicks, coming.walledTicks, coming.knightOffTicks, coming.knightOutTicks]).toEqual([ONCE, ONCE, NONE, NONE]);
+    expect(coming.heldTicks).toBe(ONCE);
+
+    // The red control: the view on the knight's own place, which the hold does not let it take.
+    const past = warning(HERE, HERE);
+    past.field.bounds = WALLS;
+    const off = watched(past).coming;
+    expect([off.warnTicks, off.walledTicks, off.knightOffTicks]).toEqual([ONCE, ONCE, ONCE]);
+    expect(off.knightOffMost).toBeCloseTo(APART);
+    expect(off.firstKnightOff).not.toBe('');
+
+    // Inside the walls, where the hold moves nothing, the view on the knight counts nothing and no held tick.
+    const inside = warning(HERE, HERE);
+    inside.field.bounds = { x0: -(HALF + HALF), y0: null, x1: HALF + HALF, y1: null };
+    const free = watched(inside).coming;
+    expect([free.warnTicks, free.walledTicks, free.knightOffTicks]).toEqual([ONCE, ONCE, NONE]);
+    expect(free.heldTicks).toBe(NONE);
+    expect(free.firstHeld).toBe('');
+    // The first tick the hold is met on is said, with the knight's place and the stretch.
+    expect(coming.firstHeld).not.toBe('');
+
+    // The red control of a tick the hold does not meet: there the stretch is the knight's own place, and a
+    // view off him is counted off as on a map with no wall.
+    const loose = warning(HERE, east(APART));
+    loose.field.bounds = { x0: -(HALF + HALF), y0: null, x1: HALF + HALF, y1: null };
+    const strayed = watched(loose).coming;
+    expect([strayed.warnTicks, strayed.walledTicks, strayed.heldTicks, strayed.knightOffTicks]).toEqual([ONCE, ONCE, NONE, ONCE]);
+    expect(strayed.knightOffMost).toBeCloseTo(APART);
+  });
+
+  it('at rest on a walled map it measures the view against the locked centre held at the map\'s edge: the held middle is no fault, the centre\'s own place past the hold is', () => {
+    const kept = locked(east(APART));
+    kept.field.bounds = WALLS;
+    const rest = watched(kept).rest;
+    expect([rest.ticks, rest.sideOffTicks, rest.cutTicks]).toEqual([ONCE, NONE, NONE]);
+    expect(rest.heldTicks).toBe(ONCE);
+    expect(rest.heldMost).toBeCloseTo(APART);
+
+    // The red control: the view on the centre itself, farther west than the hold lets it stand.
+    const past = locked(HERE);
+    past.field.bounds = WALLS;
+    const off = watched(past).rest;
+    expect([off.ticks, off.sideOffTicks]).toEqual([ONCE, ONCE]);
+    expect(off.sideOffMost).toBeCloseTo(APART);
+    expect(off.heldTicks).toBe(ONCE);
   });
 
   it('through a warning it measures the drawn ring against the knight: off him by a whole slide is no fault, farther is counted', () => {
@@ -251,6 +316,30 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
     const away = ridden([warning(from, HERE), locked(from, from), locked(east(GAP + GLIDE), from)]).coming;
     expect([away.aimFastTicks, away.aimGrewTicks]).toEqual([NONE, ONCE]);
     expect(away.firstAimGrew).not.toBe('');
+  });
+
+  it('from the lock it measures the view\'s whole step in a tick, up and down as well: a way straight down of a glide\'s length a tick is no fault, the whole way in one step is counted though side to side nothing shows, and a tick the zoom moved in is not judged', () => {
+    const south = (far: number): Spot => ({ x: HERE.x, y: far });
+    const from = south(GAP);
+    const way = [warning(from, HERE), locked(from, from)];
+    for (let n = STEPS - ONCE; n > NONE; n -= 1) way.push(locked(south(GAP - (STEPS - n) * GLIDE), from));
+    way.push(locked(HERE, from));
+    const glided = ridden(way).coming;
+    expect([glided.moveFastTicks, glided.firstMoveFast, glided.moveUnjudged]).toEqual([NONE, '', NONE]);
+    expect(glided.moveMost).toBeCloseTo(GLIDE);
+    expect(glided.aimStepMost).toBeCloseTo(NONE);
+
+    // The red control: the view on the locked centre a tick after the lock, the whole way down in one step.
+    const jumped = ridden([warning(from, HERE), locked(from, from), locked(HERE, from)]).coming;
+    expect([jumped.moveFastTicks, jumped.aimFastTicks]).toEqual([ONCE, NONE]);
+    expect(jumped.moveMost).toBeCloseTo(GAP);
+    expect(jumped.firstMoveFast).not.toBe('');
+
+    // The same jump in a tick the zoom moved in: the hold and the strip move with the zoom, and the tick is counted apart.
+    const zoomed = locked(HERE, from);
+    zoomed.view = { ...zoomed.view, zoom: zoomed.view.zoom + zoomed.view.zoom };
+    const apart = ridden([warning(from, HERE), locked(from, from), zoomed]).coming;
+    expect([apart.moveFastTicks, apart.moveUnjudged]).toEqual([NONE, ONCE]);
   });
 
   it('the rest begins on the tick the gap is spent: a view off the centre is on its way before it and a fault of the rest from it', () => {
