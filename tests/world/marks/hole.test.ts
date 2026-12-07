@@ -225,12 +225,16 @@ describe('a holed mark (R81)', () => {
           let on = 0;
           for (const side of [-1, 1]) {
             for (let u = -hole.size2 + EPS; u <= hole.size2 - EPS; u += STEP / 4) {
-              // On the side itself, and in the middle of the line, which lies inside the hole along it.
-              const sx = mx + ux * u - uy * hole.size * side;
-              const sy = my + uy * u + ux * hole.size * side;
+              // In the middle of the line, which lies inside the hole along the side.
+              // EDITED Dec 6, 2026 (the side line of the T-join; tests/world/marks/side-line.test.ts): the paint
+              // is asked at the line's own middle, no longer on the side itself. The line ends as the paint
+              // ends across its whole width, so where the mark's edge crosses the side aslant the line's middle
+              // ends where the edge crosses IT, a little along from where it crosses the side. Six clauses of
+              // this law were red by that alone (a ring with its gap and a lane with square ends, 0.010 and
+              // 0.011 L). The law's words, its margins and its places stand as they were.
               const lx = mx + ux * u - uy * (hole.size - LINE / 2) * side;
               const ly = my + uy * u + ux * (hole.size - LINE / 2) * side;
-              const d = away(card, sx, sy);
+              const d = away(card, lx, ly);
               const laid = ivory(lx, ly) > 0;
               if (d <= o - EPS * 2) {
                 on++;

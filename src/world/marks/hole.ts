@@ -757,44 +757,86 @@ function toLine(px: number, py: number, ax: number, ay: number, bx: number, by: 
 const SIDE_PLACES = 256;
 const HALVINGS = 20;
 
+/** The stretches of a line of the hole, from `-half` to `half` along it, that `inside` says yes to: each end found by halving. */
+function stretches(half: number, inside: (t: number) => boolean): [number, number][] {
+  const edge = (a: number, b: number): number => {
+    // `a` lies in the paint and `b` outside it, or the other way: where the paint ends between them.
+    const first = inside(a);
+    for (let i = 0; i < HALVINGS; i++) {
+      const m = (a + b) / 2;
+      if (inside(m) === first) a = m;
+      else b = m;
+    }
+    return (a + b) / 2;
+  };
+  const got: [number, number][] = [];
+  const step = (half * 2) / SIDE_PLACES;
+  let start: number | null = inside(-half) ? -half : null;
+  for (let i = 1; i <= SIDE_PLACES; i++) {
+    const t = -half + step * i;
+    const now = inside(t);
+    if (now && start === null) start = edge(t - step, t);
+    else if (!now && start !== null) {
+      const end = edge(t - step, t);
+      if (end > start) got.push([start, end]);
+      start = null;
+    }
+  }
+  if (start !== null && half > start) got.push([start, half]);
+  return got;
+}
+
 /**
  * The line of the hole's two long sides (LA7 l.53: "The strip's edges are drawn with a thin ivory line, never
- * the danger colour"): along each, inside the hole and flush with the side, `wide` across, wherever the side
- * lies in the mark's paint (the card grown by `grown`). Laid through `lay` at full strength.
+ * the danger colour"): along each, inside the hole and flush with the side, `wide` across, wherever it lies
+ * in the mark's paint (the card grown by `grown`). Laid through `lay` at full strength.
+ *
+ * The line ends as the paint ends, across its whole width (tests/world/marks/side-line.test.ts): where the
+ * mark's edge crosses the side aslant, it crosses the line's outer edge (the side itself) and its inner edge
+ * at two places, and the end between them is laid straight from the one to the other. Each stretch is one box
+ * as long as both edges lie in the paint, and at an end that is aslant one triangle with two equal sides: its
+ * point where the longer edge leaves the paint, one side along the slant, the other back along that edge
+ * under the box. No two pieces lie side by side, so no pixel between them is left bare. Between its two edges
+ * a round rim parts from the straight end by its rise over that chord, far under a screen pixel (STATED).
+ * Where the two edges do not lie in the paint in the same stretches, one beside the other (a rim that grazes
+ * the line), each stretch of the side itself ends square, as all did before.
  */
 export function sideLines(lay: Lay, hole: Hole, card: Card, grown: number, wide: number): void {
   if (!(wide > 0)) return;
   const across = Math.min(wide, hole.wide);
   const rot = Math.atan2(hole.uy, hole.ux);
   for (const s of [-1, 1]) {
-    // The side itself, and the middle of the line beside it.
-    const sx = hole.x - hole.uy * hole.wide * s;
-    const sy = hole.y + hole.ux * hole.wide * s;
-    const lx = hole.x - hole.uy * (hole.wide - across / 2) * s;
-    const ly = hole.y + hole.ux * (hole.wide - across / 2) * s;
-    const inside = (t: number): boolean => away(card, sx + hole.ux * t, sy + hole.uy * t) <= grown;
-    const edge = (a: number, b: number): number => {
-      // `a` lies in the paint and `b` outside it, or the other way: where the paint ends between them.
-      const first = inside(a);
-      for (let i = 0; i < HALVINGS; i++) {
-        const m = (a + b) / 2;
-        if (inside(m) === first) a = m;
-        else b = m;
-      }
-      return (a + b) / 2;
+    // A place of the line: `t` along the hole, `v` in from the side.
+    const at = (t: number, v: number): [number, number] => [hole.x + hole.ux * t - hole.uy * (hole.wide - v) * s, hole.y + hole.uy * t + hole.ux * (hole.wide - v) * s];
+    const painted = (v: number) => (t: number): boolean => away(card, ...at(t, v)) <= grown;
+    const square = (from: number, to: number): void => {
+      if (to > from) lay('box', ...at((from + to) / 2, across / 2), to - from, across, rot);
     };
-    const step = (hole.half * 2) / SIDE_PLACES;
-    let start: number | null = inside(-hole.half) ? -hole.half : null;
-    for (let i = 1; i <= SIDE_PLACES; i++) {
-      const t = -hole.half + step * i;
-      const now = inside(t);
-      if (now && start === null) start = edge(t - step, t);
-      else if (!now && start !== null) {
-        const end = edge(t - step, t);
-        if (end > start) lay('box', lx + hole.ux * ((start + end) / 2), ly + hole.uy * ((start + end) / 2), end - start, across, rot);
-        start = null;
-      }
+    const outer = stretches(hole.half, painted(0));
+    const inner = stretches(hole.half, painted(across));
+    const beside = outer.length === inner.length && outer.every((o, i) => Math.min(o[1], inner[i]![1]) > Math.max(o[0], inner[i]![0]));
+    if (!beside) {
+      for (const [from, to] of outer) square(from, to);
+      continue;
     }
-    if (start !== null && hole.half > start) lay('box', lx + hole.ux * ((start + hole.half) / 2), ly + hole.uy * ((start + hole.half) / 2), hole.half - start, across, rot);
+    for (let i = 0; i < outer.length; i++) {
+      const [o0, o1] = outer[i]!;
+      const [i0, i1] = inner[i]!;
+      const from = Math.max(o0, i0);
+      const to = Math.min(o1, i1);
+      square(from, to);
+      // An end aslant: `near` is where the box ends, `far` where the longer edge leaves the paint, `back` the way under the box.
+      const slant = (near: number, far: number, vFar: number, back: number, other: number): void => {
+        if (far === near) return;
+        const long = Math.hypot(far - near, across);
+        const [ax, ay] = at(far, vFar);
+        const [bx, by] = at(near, across - vFar);
+        // Back under the box as far as the slant is long, where the box is that long; else the corner alone, as two.
+        if ((far - back * long - other) * back >= 0) equalSided(lay, ax, ay, bx, by, ...at(far - back * long, vFar));
+        else right(lay, ...at(near, vFar), ax, ay, bx, by, 0);
+      };
+      slant(from, Math.min(o0, i0), o0 < i0 ? 0 : across, -1, to);
+      slant(to, Math.max(o1, i1), o1 > i1 ? 0 : across, 1, from);
+    }
   }
 }
