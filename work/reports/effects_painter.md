@@ -1,5 +1,45 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 9:48 AM MT: THE FILM OF THE BADGER'S HOOF-DUST (K beside the game as it is), a draft on the dev page; and THE CAUSE of the Ogre dust's downward offset
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A SCRATCH AND A DRAFT: nothing built, nothing wired, rides in no round. The head is a push, not a hand-in. src/data/MANIFEST.json: not moved. No ride stored.
+
+THE ORDER (lead, 8:09 AM; "NEXT, the film of the hoof dust: YES", 9:35 AM): "one film before any ruling, K beside the game as it is, riding through a tell and then stopping, computer and upright phone at true size, true speed then a quarter".
+
+WHAT WAS MADE
+- THE FILM (NOT committed; out/work/mail/): `Dusk Knight - The Badgers hoof-dust K beside the game as it is, riding through a tell and stopping, computer and upright phone at true size, a draft on the dev page - main c1274b26 - 1898x578.mp4`, 2,758,382 B, 12.50 s, 60 pictures a second: the ride twice at true speed, then once at a quarter. Four panes: computer the game as it is | computer K | upright phone the game as it is | upright phone K, each cut from its window at 100 percent.
+- THE STRIP (committed): `assets-src/fx-hoof/proof/Dusk Knight - The Badgers hoof-dust K beside the game as it is, the last two strides of the tell and the stop, computer and upright phone at true size, a draft on the dev page - main c1274b26 - 1788x900.png`, 2,305,415 B.
+- THE MEASURES: `assets-src/fx-hoof/proof/hoof-dust-film-measures.json`. THE FAULTS: `assets-src/fx-hoof/faults/hoof-dust-film.txt`.
+- THE TOOLS: `src/world/effects/dev/still.mjs`, a new mode `--hooffilm <from>:<count> [--hoofbox x,y,w,h]` (one ride of the dev page a window, two pictures a tick: K laid, and the game as it is); `assets-src/fx-hoof/hoof_dust_film.py` (proves, then makes the film and the strip; its head holds the two commands with their boxes).
+
+MEASURED BY THE SCRIPT BEFORE THE FILM WAS MADE (both windows alike; level 1.5, the real Powder-Badger, seed 20261202)
+- The cut pane equals the whole picture's px at that place (a picture is never drawn larger than its file: 100 percent).
+- The stills differ: the strides that wear dust fell at ticks 13685, 13710, 13736, each while a tell was on and the rules counted no standing tick; a stride's dust lives 25 ticks.
+- The reins are let go at tick 13745; the rules count him standing from tick 13749; the last px of dust differs at 13759; K IS the game as it is, pixel for pixel, from tick 13761 to the film's end (13800), with 22 ticks of a tell still on after the last dust. Strides' ticks that fell with NO dust: 13762 (a tell on, standing 14 ticks) and 13788 (no tell, standing 40).
+- The px K lightens (by 8 of 765 or more) RISE through each life while the light falls: computer about 1,000 px at 2 ticks on (mean rise 43 to 50 of 255) to about 3,100 to 3,400 px at 22 on (mean 6 to 8 of 255); upright phone about 1,400 to 1,600 px to about 4,500 to 4,900 px, the same means. No px is darkened on the 15 stills read for this (3 strides, 5 ages, both windows).
+- MEASURED after (a one-off, on the stride of tick 13710, tick by tick): the sum of the light K gives steps up at 4 and 8 ticks on and drops at 12 to 13 on, in both windows; the cause NOT MEASURED (UNKNOWN).
+
+WHAT A FRESH EYE WOULD FAULT (whole in the faults file; no number): K IS STILL LOST UNDER THE FILL. One thing reads as another (a paler patch of the danger fill or his shadow gone pale, not dust; and what is left when it is broadest is a faint smear BEHIND him, a trail, not a beat under him); empty or unfinished area (nothing found at a glance in the first ticks, the horse stands over it); flicker or pop (the uneven light above, cause unknown); flat or plastic material; does not match the approved picture (no outline). Motion: NOT JUDGED by me: the painter sees pictures, not a film in motion; the lead's look says how the beat goes at true speed.
+WHAT HOLDS: the stop is right in the rules' terms (none after he stands); it is the seeing that fails.
+
+MY PICK, held for the lead (nothing built, no take made): by the ruling of 8:09 AM (b), ONE take of a hoof-dust piece with a firm rim (gpt_image_2_6_flare, transparent), a sheet of it before any build. PICK marked by game-plan LA1-borderland-keep.md l.93 and l.245 (the puffs under the horse with every stride through each throw's tell, none when he stops; the hoof-dust shows the rider why stopping works).
+
+THE CAUSE OF THE OGRE DUST'S 1.8 TO 4.8 PX DOWNWARD (ordered 9:35 AM: "find the cause in the round after and say it in one line"; FOUND 9:38 AM, MEASURED by reading public/assets/common/pack.json beside the painter)
+- The painter (src/world/effects/ogre.ts, on agent/world-effects-dust 0b50ad4f) lays each piece by the MIDDLE of its trimmed frame (0.5, 0.5), while the frames' own anchors in the pack are below the middle: `fx-steel/dust-1` ax 0.5, ay 0.538462; `fx-steel/dust-2` ax 0.499086, ay 0.579365. (ay - 0.5) times the laid height gives 1.9 px at 4 ticks on and about 3 to 3.8 px at 10 on (computer), 1.2 times that on the phone: the stand-ins' offsets. On his real step it reads about 1.5 px more because his boot covers the puff's top.
+- THE CURE, NOT BUILT ("no cure in this round"): lay by the frame's own ax, ay. The dev T that was ruled laid it by the middle too, so the game shows what was ruled.
+- The full entry of the Ogre dust's hand-in (0b50ad4fc16b3510d0c3f9e76f639cedf53634c6, TAKEN for T57) lives in this report on the branch agent/world-effects-dust; the two reports are joined by hand at the next merge, both kept.
+
+ORDERED 9:44 AM, BEHIND THIS FILM, NOTHING BUILT: one sheet of the Ogre's trip in the game (the same ride and steps, computer and upright phone, true size and the place enlarged, beside the twin) with at most two offers of mine by which the three steps are told apart and found at a glance; no flash, nothing that reads as a danger mark. Begun after this push.
+
+MEASURED ON THIS TREE (no still job beside): `npx tsc --noEmit -p .` exit 0. `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/effects/ --testTimeout 240000`: 41 files, 726 passed, 0 failed, 0 skipped, 5 expected fail. `npm run build` exit 0. The whole npm test: NOT RUN (as ordered).
+THE DISK: 2,193 MB free at 9:46 AM after the scratch stills were removed (1,741 MB with them).
+
+NOT DONE: no take; nothing wired; the film on bare earth (no fill under him) was not made: the card lays the dust through a tell, and the tell here is the Keg Lob's filled rings.
+
+Written 9:48 AM MT Dec 7 (clock read). Takes: 36 made in all (STATED), none new. Working minutes since the start (Dec 3, 2:32 AM MT): 6196.
+
 ## Dec 7, 2026, 9:07 AM MT: THE WING'S LIGHT WITH THE TRUE WING PLAYING, AT THE GALLOP: ONE FILM (the lead's order of 7:55 AM): stage 2 told by the dev page, the darkest floor and the palest paving, computer and upright phone at true size, true speed three times then a quarter twice; a look, nothing wired
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

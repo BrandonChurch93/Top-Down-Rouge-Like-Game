@@ -1238,6 +1238,55 @@ try {
     }
   }
 
+  // --hooffilm <from>:<count> [--hoofbox x,y,w,h] [--halt <tick>]: THE HOOF-DUST K IN MOTION BESIDE THE GAME AS IT IS (the lead's ruling of Dec 7, 2026, 8:09 AM MT:
+  // "one film before any ruling, K beside the game as it is, riding through a tell and then stopping, computer and upright phone at true size, true speed then a
+  // quarter"). One ride of the page; from the tick named, each tick two pictures: `K` (dev/hoof.ts, my offer, under the marks) and `bare` (the game as it is),
+  // each CUT to the box named at its own size (dev.ts, pngCut), as <out>/hooffilm-<window>/<what>-NNNN.png. With no box: no picture, the facts alone (where
+  // the knight and each living stride stand in the picture, what the rules say), from which the box is picked. On the first tick the cut is proved equal to
+  // the whole picture's px. Nothing of the rules' state is written.
+  if (typeof a.hooffilm === 'string') {
+    const [from, count] = a.hooffilm.split(':').map(Number);
+    const box = typeof a.hoofbox === 'string' ? a.hoofbox.split(',').map(Number) : null;
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const dir = `${OUT}/hooffilm-${name}`;
+      if (box) { rmSync(at(dir), { recursive: true, force: true }); mkdirSync(at(dir), { recursive: true }); }
+      let got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [from - 1]);
+      const said = [];
+      let cutProved = null, life = null;
+      for (let i = 0; i < count && got.end === 'reached'; i++) {
+        got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
+        const shot = await w.page.evaluate(([b, prove]) => {
+          const d = window.effectsDev, out = {};
+          out.laid = d.hoofDustAs('K');
+          if (b) out.K = d.pngCut(1, b[0], b[1], b[2], b[3]); else d.show(1);
+          if (b && prove) out.wholeK = d.png(1);
+          d.hoofDustAs(null);
+          if (b) out.bare = d.pngCut(1, b[0], b[1], b[2], b[3]);
+          out.knight = d.riderNow();
+          const log = d.stridesLog();
+          out.log = { still: log.still, told: log.told, halt: log.halt, card: log.card, strideTicks: log.strideTicks, lastStrides: log.strides.slice(-4), lobs: log.lobs.slice(-6) };
+          return out;
+        }, [box, i === 0]);
+        const n = String(i).padStart(4, '0');
+        if (box) {
+          writeFileSync(at(`${dir}/K-${n}.png`), pngBytes(shot.K));
+          writeFileSync(at(`${dir}/bare-${n}.png`), pngBytes(shot.bare));
+          if (shot.wholeK) { writeFileSync(at(`${dir}/whole-K-${n}.png`), pngBytes(shot.wholeK)); cutProved = `whole-K-${n}.png`; }
+        }
+        life = shot.laid.lifeTicks;
+        const k = shot.knight;
+        said.push({ frame: i, tick: got.tick, live: shot.laid.live, still: shot.log.still, told: shot.log.told, card: shot.log.card, lastStrides: shot.log.lastStrides, lobs: i === count - 1 ? shot.log.lobs : undefined, knight: { px: k.px, py: k.py, x: k.x, y: k.y, facing: k.facing } });
+      }
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
+      writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, from, box, halt: haltAt, wholeOfFirst: cutProved, pxPerL: got.pxPerL, perSecond: got.hz ?? null, lifeTicks: life,
+        by: 'the dev page on a real fight: the rules\' own Keg Lob and their own count of the ticks he has stood; the strides are the knight\'s painter\'s own keys by the tick; the dust is the draft painter of dev/hoof.ts (K) on a stand-in twin shown to the scene\'s draw in a copy of the state (dev.ts, withHoofDust); nothing of it in the game', pictures: said }));
+      console.log(`effects still: ${dir}: ${said.length} ticks from ${from}${box ? ', two pictures a tick, cut to ' + box.join(',') : ', facts alone'}`);
+      await w.context.close();
+    }
+  }
+
   // --ogrefilm <from>:<count> [--ogrebox x,y,w,h] [--ogrenobody t1,t2]: THE RULED DUST IN MOTION (the lead's mail of Dec 7, 2026, 5:57 AM MT: "ONE film of it at true
   // size, the computer and the upright phone side by side, three steps running, before any build"). One ride of the page; from the tick named, each tick two pictures:
   // `bare` (the game as it is) and `R` (dev/ogre.ts, the ruled B), each CUT to the box named at its own size (dev.ts, pngCut), as <out>/ogrefilm-<window>/<what>-NNNN.png;
