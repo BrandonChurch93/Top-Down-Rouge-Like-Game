@@ -6,6 +6,17 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## A FINDING ADDED TO THE SECOND READING OF DECISION 302: line (am) is of the same kind as (o) and (aw); 15 lines differ, not 14 (Dec 7, 2026, 1:46 AM MT, clock read)
+
+- A FAULT OF MY READING, found by me while drafting update 38 (1:43 to 1:46 AM MT): the ground "the block names no earlier ruling as changed" was applied by eye to (o) and (aw) and missed in (am). The nine lines that say THIS CHANGES, NARROWS, WIDENS or OPENS AGAIN of a lead's ruling were read again on that one point, each against its own block (STATED, my reading).
+- (am): "THIS NARROWS the lead's ruling of 9:02 PM MT (each of the panel's two buttons prints its key cap)" is the scribe's own reading; the block of 10:25 PM names no earlier ruling (it says "QUESTION row (3), the panel's key caps" and "his pick YES as a working value of mine, no new binding"); the hour 9:02 PM is by the block of 9:03 PM.
+- (bc): its block of 11:22 PM says "MY SENTENCE FOR ADDENDUM 048 CHANGES"; the word NARROWS and the hour 10:05 PM (by the block of 10:09 PM) are the scribe's.
+- (bn): its block of 12:41 AM says "NOT RULED by me yet; A FAULT OF MY RULING of O1885"; the hour 12:28 AM of that ruling is by the block of 12:29 AM, not in the line's own block.
+- (a), (p), (y), (af): the block itself names the earlier ruling or word. WIDENS in (p) is the scribe's word for the block's "A GIANT TAKES THE SAME CAP AS A BOSS".
+- ALSO, a thing I said too simply in the section below: the program's pass flagged 27 things not in a line's own blocks, not the five kinds listed there; the others are hours and quotations of a neighbouring block or line that the line itself names (in (w), (ai), (am), (ar), (aw), (bc), (bg), (bj), (bk), (bn), (bp)). One hit of the program was false: "6:44 PM" of (o) found inside "8:56:44 PM" of the block of 9:03 PM; that hour stands in no block of the 58.
+- SO: 15 lines differ, 54 do not. The section below says 14 and 55 and is left as it was written. A mail to the lead (low) says it.
+- NOT DONE: nothing laid, nothing run in the repo.
+
 ## THE SECOND READING OF DECISION 302 BY EYE IS DONE: all 69 lines (a) to (bq) against their blocks; nothing new laid, the findings wait for update 38 (Dec 7, 2026, 1:42 AM MT, clock read)
 
 - ORDER: the lead's mail of 1:35 AM MT Dec 7 (update 37 `b443cc81b7e8b89b594e6991dcb7f89fbe3e887b` TAKEN for T56; my four picks ruled yes; "NEXT, low: the second reading by eye of the 69 lines against their blocks; the backslashes of Decisions 300 and 301 are mended in update 38 with a line that says so").
