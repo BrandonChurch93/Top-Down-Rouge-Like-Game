@@ -1047,7 +1047,7 @@ function headsIn(elements: readonly LayoutElement[], sidesOf: (word: LayoutEleme
 
 /** Where a word's ink stands in its letters, in px at the word's size: how far after the first letter's start it begins, how far before the last letter's end it ends, and how high its capitals and figures stand over the baseline. */
 export interface WordInk { left: number; right: number; caps: number }
-interface FaceInk { caps: number; ascent?: number; sides: Record<string, [number, number] | undefined>; tails?: Record<string, number | undefined> }
+interface FaceInk { caps: number; ascent?: number; sides: Record<string, [number, number] | undefined>; tails?: Record<string, number | undefined>; hangs?: Record<string, number | undefined> }
 const FACES = (ink as unknown as { weights: Record<string, FaceInk | undefined> }).weights;
 
 /** The ink of a word on one line at a size and weight; null where the table has no such weight or lacks the word's first or last letter. */
@@ -1183,6 +1183,18 @@ export function tailOf(text: string, sizePx: number, weight: number): number | n
   const tails = FACES[String(weight)]?.tails;
   if (tails === undefined) return null;
   const deep = [...text].map((ch) => tails[ch]).filter((d): d is number => d !== undefined);
+  return deep.length === 0 ? null : Math.max(...deep) * sizePx;
+}
+
+/**
+ * How far the deepest ink of a word reaches under the baseline at a size and weight, in px: a letter's tail (`tailOf`) or the hang of any other character of the face
+ * (src/ui/face-ink.json `hangs`: a comma, a bracket, the capital J and Q); null where the word holds neither or the table has no such weight. The kit builder's reader on
+ * e458d8bb (Dec 7, 2026, 12:40 AM MT): the comma of "2,014" on the Kills plate of Defeat, its foot ON the plate's lower gold line.
+ */
+export function hangOf(text: string, sizePx: number, weight: number): number | null {
+  const face = FACES[String(weight)];
+  if (face === undefined) return null;
+  const deep = [...text].map((ch) => face.tails?.[ch] ?? face.hangs?.[ch]).filter((d): d is number => d !== undefined);
   return deep.length === 0 ? null : Math.max(...deep) * sizePx;
 }
 
