@@ -1,0 +1,25 @@
+{
+ "note": "KIT 104, AN OFFER, NOT CUT IN: the row of the kit's trial of the painter (tests/world/kit/stills.mjs --trial) by which the sheet is made. A WORKING PICTURE, NOT APPROVED: in no register, no pack, no layout. Written by lit/make.py.",
+ "parts": {
+  "plate.boss_name.lit.not_approved": {
+   "file": "trial/plate.boss_name.lit.not_approved.png",
+   "size": [
+    1809,
+    261
+   ],
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1809,
+    "h": 261
+   },
+   "kind": "plate",
+   "caps": [
+    75,
+    75
+   ],
+   "status": "not approved",
+   "from": "assets-src/ui-kit/lit/plate.boss_name.lit.not_approved.png"
+  }
+ }
+}

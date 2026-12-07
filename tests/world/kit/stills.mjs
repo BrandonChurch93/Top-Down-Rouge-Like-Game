@@ -222,8 +222,10 @@ async function serveWhole() {
         if (OTHER === null || !importer || !source.startsWith('.')) return null;
         const file = join(dirname(importer.split('?')[0]), source);
         const src = `${at('src')}/`;
-        if (!file.startsWith(src) || existsSync(file)) return null;
-        return existsSync(join(OTHER, 'src', file.slice(src.length))) ? file : null;
+        if (!file.startsWith(src) || existsSync(file) || existsSync(`${file}.ts`)) return null;
+        // (a module the other head adds is asked for without its ending, as the page's own are)
+        for (const named of [file, `${file}.ts`]) if (existsSync(join(OTHER, 'src', named.slice(src.length)))) return named;
+        return null;
       },
       // (`--other`: a file of src/ that the other head's folder holds is read from there.)
       load(id) {
