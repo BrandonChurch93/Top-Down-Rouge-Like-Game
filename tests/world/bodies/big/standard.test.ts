@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
-import { settingNumber } from '../../../../src/data';
+import { pickNumber, settingNumber, views } from '../../../../src/data';
 import { PART_FORM } from '../../../../src/sim/boss/role';
 import { buildData } from '../../../../src/sim/contract/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
@@ -233,6 +233,27 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     // planted, or a word it does not know: as it stands with no word; held up: nothing, he lays it (./carried.test.ts)
     for (const state of ['stand', 'planted', '']) expect(lay({ state, stateSince: 5 }, 40), state).toEqual(lay({}, 40));
     expect(lay({ state: 'held', stateSince: 5 }, 40)).toEqual([]);
+  });
+
+  // THE ONE DATUM OF THE LYING POLE (the lead's ruling of Dec 6, 2026, 3:56 PM MT: "you measure it on your cut picture at
+  // the game size ... and ask the data builder for the one row with that figure; the rules read the row; no number is typed
+  // in the rules or in your painter"; the row's own source: "A test of the giants' painter's folder holds the row against
+  // the picture's reach"). The picture's reach is the toppled key's farthest corner out from its foot, key and dark edge,
+  // as tops.json holds it of the files (./tops.mjs); the row is that figure rounded to the decimals it is written with.
+  it('the row warchief.standard_lie_reach_L of the data is the toppled key\'s reach from its foot, and never short of it', () => {
+    const ROW = 'warchief.standard_lie_reach_L';
+    const reach = Math.max(...partReach(P).keys['lie-1']!.map((corner) => corner[1]!));
+    const written = (views.picks.values as Record<string, { value: string }>)[ROW]!.value;
+    const step = 10 ** -(written.split('.')[1] ?? '').length;
+    expect(reach).toBeGreaterThan(0);
+    expect(pickNumber(ROW)).toBe(Number(written));
+    // the rules choose the side of the fall by it: it says no less than the picture reaches, and less than one step of its own writing more
+    expect(pickNumber(ROW)).toBeGreaterThanOrEqual(reach);
+    expect(pickNumber(ROW) - reach).toBeLessThan(step);
+    // red control: the stronger form's toppled key reaches past the row, so a row held against another key is red
+    expect(Math.max(...partReach(P).keys['dreadlie-1']!.map((corner) => corner[1]!)) - pickNumber(ROW)).toBeGreaterThan(step);
+    // red control: the key's height over its foot is not its reach
+    expect(Math.max(...partReach(P).keys['lie-1']!.map((corner) => corner[0]!))).toBeLessThan(pickNumber(ROW) - step);
   });
 
   it('is one thing that falls: the toppled key reaches as far from its foot as the planted key stands tall, its edge and its hit\'s shape with it', () => {

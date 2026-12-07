@@ -2,7 +2,7 @@
 
 Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder through `src/world/bodies/big/dev/prepare.py`; edit those, not this file. Every claim below is MEASURED on the files of this folder and on the plan's lines it cites, unless it says otherwise.
 
-**STATE: BUILT. 20 takes made, 14 kept; 35 of the 35 keys cut from 13 kept sheets by `src/world/bodies/big/dev/build.py`, and `part.json` stands (move 3, entry 3, open 2, ram-tell 3, wall-tell 4, wall-strike 2, wall-recovery 3, death 3, rest 3, ram-strike 3, ram-recovery 3, flinch 3). WORKING PICTURES, none approved: what Brandon has not seen is not approved.** The reference pose of every sheet is the approved painting; the keys are the tool's. Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` cut off EN38-5 are cuts of a WORKING picture of the plan (Round 5), not an approved one, by script, not made ones. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+**STATE: BUILT. 20 takes made, 14 kept; 35 of the 35 keys cut from 13 kept sheets by `src/world/bodies/big/dev/build.py`, and `part.json` stands (move 3, entry 3, open 2, ram-tell 3, breaker-tell 4, breaker-strike 2, breaker-recovery 3, death 3, rest 3, ram-strike 3, ram-recovery 3, flinch 3). WORKING PICTURES, none approved: what Brandon has not seen is not approved.** The reference pose of every sheet is the approved painting; the keys are the tool's. Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` cut off EN38-5 are cuts of a WORKING picture of the plan (Round 5), not an approved one, by script, not made ones. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ## What is here
 
@@ -107,7 +107,7 @@ Counts the card gives by a number, and the keys that answer them: ram-tell 3 (l.
 
 ## NOT DONE
 
-- Keys not yet cut: breaker-recovery-1, breaker-recovery-2, breaker-recovery-3, breaker-strike-1, breaker-strike-2, breaker-tell-1, breaker-tell-2, breaker-tell-3, breaker-tell-4. Brandon has seen none of these keys: WORKING PICTURES. The part is in no pack until the sheets' owner (Q1) packs it; `public/assets/` is not the painter's to commit.
+- No key is missing: every key of the plan is cut. Brandon has seen none of these keys: WORKING PICTURES. The part is in no pack until the sheets' owner (Q1) packs it; `public/assets/` is not the painter's to commit.
 - The layers the card names as painted apart (above).
 
 ## The prompts, whole

@@ -128,14 +128,10 @@ export function standardInHand(body: StandardBody, item: Pick<WorldItem, 'stand'
  * on the tick `how` becomes 'lie' and keep it while it lies, and do NOT turn the item's facing: a standing
  * standard stands where the facing put it, and where it lies is the painter's (`standardPainter`, WHERE IT
  * FALLS). Read on a lying part alone: a part that stands or is held has no side to fall to.
- * A TYPE OF MY OWN, UNTIL THE CONTRACT'S SHA IS MERGED HERE (the second boss roles builder's word of Dec 6,
- * 2026, 3:09 PM MT; the contract's cure stood on agent/contract-t55, on no main, when this was written):
- * `FallWord` below and the one cast that reads through it; both go out on that merge, and `item.stand?.fall`
- * is read plainly.
+ * The contract holds the word from main 6315bbcc (round T54): it is read plainly, through no type of my own.
  */
-type FallWord = { readonly how?: string; readonly fall?: 1 | -1 | undefined };
 export function standardFallSide(item: Pick<WorldItem, 'stand'>): 1 | -1 | null {
-  const stand = item.stand as FallWord | undefined;
+  const stand = item.stand;
   return stand?.how === LIES && (stand.fall === 1 || stand.fall === -1) ? stand.fall : null;
 }
 
@@ -280,7 +276,7 @@ export function standardLieScale(body: StandardBody, frames: FrameBook, strong =
  * THE WORD IS ASKED AND NOT WRITTEN YET: `room` of the item's `stand`, beside `fall` (the row asked of the lead
  * for kit/REQUESTS.md). No rules and no scene write it today, so every standard answers null here.
  * A TYPE OF MY OWN UNTIL THE CONTRACT HOLDS THE WORD: `RoomWord` and the one cast that reads through it, as
- * `FallWord` above. Read on a lying part alone; a word that is no length of 0 or more is no word.
+ * `fall` was until main 6315bbcc held it. Read on a lying part alone; a word that is no length of 0 or more is no word.
  */
 type RoomWord = { readonly how?: string; readonly room?: unknown };
 export function standardRoom(item: Pick<WorldItem, 'stand'>): number | null {
