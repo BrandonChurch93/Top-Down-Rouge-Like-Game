@@ -161,7 +161,8 @@ for (const row of HANDS) {
       const ticks = whole(bed, headingOf(row));
       holdBack(e, bed.state.clock.tick + ticks + ticks);
       e.goTo = place;
-      bed.step();
+      // A stride off: the tick's step, and one more where the stride as the walk reckons it falls a last bit short.
+      for (let i = 0; i < grace(bed) && (e.pos.x !== place.x || e.pos.y !== place.y); i++) bed.step();
       expect(e.pos).toEqual({ x: place.x, y: place.y });
       bed.step(ticks, () => {
         // The rider rides on east: a strafe, an orbit, a flight and a walk round a band all follow the rider.
@@ -223,21 +224,23 @@ describe('the words are of the feet alone: a card is not the walk (types.ts, pau
     a.pausedUntil = beds[0]!.state.clock.tick + ticks + ticks;
     const seen = new Set<string>();
     let flown = 0;
-    for (i = 0; i < ticks && b.act !== undefined && b.act.state !== 'move'; i++) {
+    let stood = { ...a.pos };
+    for (i = 0; i < ticks; i++) {
+      stood = { ...a.pos };
       const was = { ...b.pos };
       for (const bed of beds) bed.step();
+      if (b.act === undefined || b.act.state === 'move') break;
       expect(a.pos).toEqual(b.pos);
       expect(a.act).toEqual(b.act);
-      if (b.act) seen.add(b.act.state);
+      seen.add(b.act.state);
       flown += dist(was, b.pos);
     }
     expect(i).toBeLessThan(ticks);
     // The card was whole, and its travel was a way of some length.
     for (const stage of ['tell', 'strike', 'recover']) expect(seen.has(stage)).toBe(true);
     expect(flown).toBeGreaterThan(0);
-    // The card over, the paused one stands where the dive left it and the twin flies its orbit on.
-    const stood = { ...a.pos };
-    for (const bed of beds) bed.step();
+    // On the tick the card ends the paused one stands where the dive left it and the twin flies its orbit on.
+    expect(a.act).toEqual(b.act);
     expect(a.pos).toEqual(stood);
     expect(dist(stood, b.pos)).toBeGreaterThan(0);
   }, RIDE_LIMIT_MS);

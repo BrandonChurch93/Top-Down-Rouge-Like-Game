@@ -1772,6 +1772,9 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
     ai.ruleStep = tick;
     return;
   }
+  // OWED O297, the hands' own walks (Hand.walks): where its boss stands this body still or sends it, the place
+  // it stands on is kept before the hand is asked. The one reading of the two words: pausedAt and sentTo.
+  const led = hand.walks === true && (pausedAt(e, tick) || sentTo(e) !== undefined) ? { x: e.pos.x, y: e.pos.y } : null;
   const says = hand.think(state, ctx, e, host);
   // A step a rule began on this tick (LandRule.start, through Host.ruleStart): as above.
   if (ai.ruleStep === tick) {
@@ -1780,7 +1783,21 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
   }
   // No touch through a strike, as for the module's own cards: the strike's hazard is the hit.
   if (ai.st === 'strike') e.contact = false;
-  if (says === 'busy' || e.gone) return;
+  if (e.gone) return;
+  if (says === 'busy') {
+    // PICK (src/sim/contract/types.ts, Enemy.goTo, "in place of its chase ... holds back no attack", and
+    // Enemy.pausedUntil, "the feet alone, by its own walk"; LA3-blighted-mire.md l.141 and
+    // LA4-scorched-wastes.md l.158 name guards and no hand): a hand's walk between two cards is the body's
+    // walk, and the words take it; a card is not. So the hand is asked on every tick: a card it has under
+    // way runs out as it stands, its travel with it (a dive's descent), and one it may begin it begins
+    // (that it begins none is Enemy.holdAttackUntil, which hostOf's mayStart reads). Where it holds no
+    // card after its answer, the step it took by its own walk is put back and the module's pursuit walks
+    // the body: no step for a paused one, a stride at its own gait to the place for a sent one, and no
+    // step on the place. The hand's word on the touch stands (a Flier walked so stays aloft, l.436).
+    // To undo: `walks` off the hand.
+    if (led === null || ai.st !== 'move') return;
+    e.pos = led;
+  }
   pursue(state, ctx, e, def, solids);
 }
 

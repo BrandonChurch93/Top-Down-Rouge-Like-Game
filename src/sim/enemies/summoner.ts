@@ -204,6 +204,10 @@ function bear(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): vo
 }
 
 export const summoner: Hand = {
+  // O297 (Hand.walks): the retreat and the walk round the band (l.362) are the body's walk between two casts;
+  // its boss's pause and sending take them.
+  walks: true,
+
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (ctx: Ctx, e: Enemy): string => summonerCard(ctx, e),
 
