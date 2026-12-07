@@ -7,9 +7,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { levels, roleCaps } from '../../../src/data/index';
 import { levelId } from '../../../src/sim/contract/index';
-import type { DataId, EnemyForm, LevelData, SimEvent, State } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyForm, LevelData, SimEvent, State } from '../../../src/sim/contract/index';
 import {
-  firstPastPursuit, goldRunner, learnedRoles, profilesByMinute, shownNow, slotRoles, taughtBodies, tierOfArrival, tierPlan,
+  EVENT_KINDS, eventBody, firstPastPursuit, goldRunner, learnedRoles, profilesByMinute, shownNow, slotRoles, taughtBodies, tierOfArrival, tierPlan,
 } from '../../../src/sim/director/index';
 import type { TierBook } from '../../../src/sim/director/index';
 import { sweepBody } from '../../../src/sim/director/sweep';
@@ -31,6 +31,13 @@ const ofLand = all.filter((l) => l.land === FIRST_LAND);
 const before = ofLand.filter((l) => l.level < TIER).reduce((a, b) => (b.level > a.level ? b : a));
 const first = ofLand.find((l) => l.level === TIER)!;
 const route = ofLand.filter((l) => l.level > CAP).reduce((a, b) => (b.level < a.level ? b : a));
+
+/** The health classes BALANCE.md l.325 to l.327 name for the bodies of each event: the plan's words, no number. */
+const EVENT_CLASSES: Record<(typeof EVENT_KINDS)[number], readonly string[]> = { stampede: ['Fodder', 'Light'], ring: ['Fodder'], ambush: ['Light', 'Medium'] };
+/** A body's health asked as its class has it: the multiplier that changes nothing. */
+const NO_GROWTH = 1;
+/** One more of a count. */
+const STEP = 1;
 
 const bedOn = (level: LevelData, seed?: number): Bed => makeBed({
   ...(seed === undefined ? {} : { seed }),
@@ -133,6 +140,39 @@ describe('the tier of an arrival', () => {
       for (const held of [null, book]) expect(ask(bodyOf(first, role), 'event', held), role).toBe(ask(bodyOf(first, role), 'regular', held));
     }
     expect(ask(bodyOf(first, b.tough), 'event')).toBe('first');
+  });
+
+  it('BALANCE.md l.325 to l.327 under the tier (the lead\'s line of Dec 7, 2026, 11:53 AM MT): on every level each body an event can bring is of a class its line names, and a body asked for tougher is born with the class, the health and the size of the plain one', { timeout: RIDE_LIMIT_MS }, () => {
+    const brought = new Map<string, Set<string>>();
+    for (const level of all) {
+      const taught = taughtBodies(data, level);
+      for (const kind of EVENT_KINDS) {
+        // Every answer a draw can give: a draw answers a place among the choices, and each place is asked.
+        for (const b of new Set(taught.map((_, i) => eventBody(kind, taught, (n) => i % n)))) {
+          expect(EVENT_CLASSES[kind], `${level.landCode}.${level.level}, ${kind}: ${b.name} (${b.role})`).toContain(b.hpClass);
+          const key = `${kind}: ${b.role}, ${b.hpClass}`;
+          brought.set(key, (brought.get(key) ?? new Set()).add(`${level.landCode}.${level.level}`));
+        }
+      }
+    }
+    for (const [key, on] of brought) console.log(`tier-clock: an event's body, ${key}: on ${on.size} levels of ${all.length}`);
+    // The tier moves no class (the lead's ruling of 9:22 AM MT, reading (a)): the tier's first level of each land.
+    let asked = 0;
+    for (const level of all.filter((l) => l.level === TIER)) {
+      const bed = bedOn(level);
+      const taught = taughtBodies(data, level);
+      const bodies = new Set(EVENT_KINDS.flatMap((kind) => taught.map((_, i) => eventBody(kind, taught, (n) => i % n))));
+      for (const b of bodies) {
+        const pos = { x: bed.state.rider.pos.x + bed.state.view.w, y: bed.state.rider.pos.y };
+        const bear = (word: { tougher?: true }): Enemy => bed.sim.modules.enemies.spawn(bed.state, bed.sim.ctx, { body: b.id, form: 'event', pos, hpMult: NO_GROWTH, hp: null, slot: -1, ...word });
+        const plain = bear({});
+        const tough = bear({ tougher: true });
+        expect([tough.hpClass, tough.maxHp, tough.hp, tough.radius, tough.hurtRadius], `${level.landCode}.${level.level}: ${b.name}`).toEqual([plain.hpClass, plain.maxHp, plain.hp, plain.radius, plain.hurtRadius]);
+        expect([plain.tougher === true, tough.tougher === true], `${level.landCode}.${level.level}: ${b.name}`).toEqual([false, true]);
+        asked += STEP;
+      }
+    }
+    expect(asked).toBeGreaterThan(0);
   });
 
   it('l.719, "only after the first middle fight": on a level after the cap\'s a block\'s further roles are plain until a fight has ended, and tougher from then', { timeout: RIDE_LIMIT_MS }, () => {
