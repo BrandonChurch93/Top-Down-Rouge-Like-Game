@@ -1,0 +1,56 @@
+// THE MUSTER LINE'S ROW, SEEN WHERE IT HURTS (the lead's rulings of Dec 6, 2026, 3:14 PM MT: "on every tick
+// of the march of W4 the row itself is seen where it hurts (plan l.524: its six guards, and the mark clears
+// behind the row as the row passes)", and 3:19 PM MT: "first the row seen where it hurts with no new word
+// (the band alone from Hazard.shape on every marching tick ...; the stand-in band is never shown as art),
+// then the six guards when the word stands"; card W4, game-plan/ENEMIES-bosses.md l.519 to l.528; the
+// mapper's row O1774: the row was drawn by no part).
+//
+// WHAT THE RULES HOLD (src/sim/boss/warlord.ts, startMuster, rowOf, sideMark; the role's maker's words of
+// Dec 6, 2026, 3:23 PM MT): the row is two hazards of the boss, one a side of the aisle, each named by the
+// kit card W4. In the TELL a side's shape is the way-out check's lane, a capsule ALONG the march and far wider
+// than the ring: no row. LIVE it is the row on that side on that tick: a capsule ACROSS the march from the
+// aisle's edge to the ring's wall, its radius half the row's depth (less on the march's first ticks and
+// where the wall leaves less room); a side with no floor is a point without size, its mark `none`. SPENT, it
+// keeps its last shape and is not drawn. Each side's printed mark (Hazard.mark, a Stampede's box) is the
+// floor still to be struck, from the row's back to the far wall: the scene lists it as before.
+//
+// WHAT IS LISTED: on every tick a side is live, ONE band more, after every mark of the ground and before
+// every body: kind `hazard`, the hazard's own id, the capsule's two ends and its radius, `form` 'live', `t`
+// 1, the danger look of a capsule of the hazard's class, the hazard's two ticks, and NO word of a printed
+// mark: a plain live capsule, which the marks' painter lays as it lays every strike of a lane with no card.
+// It is a STAND-IN (rowOf: "a STAND-IN, a capsule across the march whose far round end touches the wall
+// from inside"), never shown as art: the band's own picture is the effects' painter's, in a round he names.
+//
+// WHAT IS READ, and nothing of the fight's bag: the hazard alone (its owner, its name, its phase, its shape).
+// PICKS (each the easiest to undo):
+//  - THE ROW IS KNOWN BY ITS NAME (`attack`, the kit card's: as the Great Barrel is, kegs.ts, standingKegOf):
+//    a hazard says no more of what it is. A boss's other live capsule is no row. To undo: isMusterRow.
+//  - THE BAND IS THE TICK'S SHAPE AS IT STANDS, nothing laid between two ticks (src/contracts/world.ts,
+//    WorldItem.part: "Nothing is reckoned from ticks and nothing is laid between two ticks: the part shown
+//    is the part that hurts"): between two ticks the band stands where the row hurt on the last one, at
+//    most one tick's march behind. To undo: keep the shape of the tick before in the model and lay between.
+//  - FROM THE CAPSULE, not from the mark's box cut to the row's depth (the role's maker: "the mark's box
+//    clipped to the row's depth is nearer the card than the capsule's round ends; draw from which you like
+//    and say it"): the capsule is what hurts, and a band wider than it would mark floor that does not hurt.
+//  - A SIDE WITH NO FLOOR is no band: a shape without size (its radius nought or less) lists nothing.
+import { kitCard } from '../../data/index';
+import type { Hazard } from '../../sim/contract/index';
+
+/** The name the row's hazards carry: the kit card's own (src/sim/boss/warlord.ts, startMuster: `attack: m.name`). */
+export function musterAttack(): string {
+  return kitCard('W4').name;
+}
+
+/** The row on one side as the rules hold it on this tick: the capsule that hurts. */
+export interface MusterRow { readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number; readonly r: number }
+
+/**
+ * The row a hazard is on this tick, or null: a boss's live hazard of the Muster Line's name whose shape is a
+ * capsule with a size. The tell's lane, a spent side, a side with no floor and every other hazard are null.
+ */
+export function musterRowOf(h: Hazard): MusterRow | null {
+  if (h.owner !== 'boss' || h.phase !== 'live' || h.attack !== musterAttack()) return null;
+  const s = h.shape;
+  if (s.kind !== 'capsule' || !(s.r > 0)) return null;
+  return s;
+}

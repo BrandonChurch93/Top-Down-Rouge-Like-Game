@@ -23,7 +23,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { LANCE_LOOK, SHAPES_KEPT_THEIR_LIFE, SHAPE_KEPT_S, isShapeKeptItsLife, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, firsts } from './run';
 
 /** Places a picture is asked at between two ticks: no number of the game. */
 const ALPHAS = [0, 0.5, 1] as const;
@@ -89,7 +89,8 @@ function ride(couched: boolean): { seen: Record<number, Seen[]>; last: AnyShape 
     }
     model.tick(state, []);
     for (const alpha of ALPHAS) {
-      for (const it of copy(model.list(state, alpha))) if (it.kind === 'shape' && seen[it.id] !== undefined) seen[it.id]!.push({ tick, alpha, item: it });
+      // Each lane's first listing: the Lance's is listed once more as its reach (lance-band-ground.test.ts).
+      for (const it of firsts(copy(model.list(state, alpha)))) if (it.kind === 'shape' && seen[it.id] !== undefined) seen[it.id]!.push({ tick, alpha, item: it });
     }
   }
   return { seen, last: last!, until, live, end, rode: Math.hypot(state.rider.pos.x - start.x, state.rider.pos.y - start.y) };
