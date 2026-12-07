@@ -12,11 +12,15 @@
 // box, the one wholly over the other, and nothing else. The rows are counted as a reader counts them on the still
 // (`litRows`, `tailRow`); the baselines are the painter's (`lineBase`: the line's box in the middle of the word's
 // box, the baseline on a whole point).
+// A BUTTON A BINDER TURNS OFF is drawn on its dead plate (src/ui/compose.ts `DEAD_PLATE`), whose lit face is not
+// the live plate's to the row; its block stands where it stood alive (tests/ui/dead-words.test.ts: "where they
+// stood"), so that no word moves under the player's eye when a button dies in its place.
 // The numbers here are the build's own, not numbers of the game.
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { DEAD_PLATE } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
-import type { LayoutFile } from '../../src/ui/layouts';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
 import { capsOf, lineBase, litRows, TAIL_CLEAR_PX, tailOf, tailRow, TOO_HIGH_ROWS } from '../../src/ui/strip-words';
 import tailPlates from '../../src/ui/tail-plates.json';
@@ -51,6 +55,16 @@ const stacks: Stack[] = [];
 /** The pieces with a face on which a carried file stacks two words, each with a file that does. */
 const seen = new Map<string, string>();
 let files = 0;
+/** The words of a block on a live button of the rule, as they stand when a binder turns the button off: where each stood alive and where it stands dead, up and down. */
+const turnedOff: { file: string; part: string; word: string; was: number[]; now: number[] }[] = [];
+/** Every element of a file that is shown, the hidden ones and what they hold left out. */
+function* shownOf(els: readonly LayoutElement[]): Generator<LayoutElement> {
+  for (const el of els) {
+    if (el.hidden === true) continue;
+    yield el;
+    yield* shownOf(el.children ?? []);
+  }
+}
 
 beforeAll(async () => {
   await ready();
@@ -74,6 +88,8 @@ beforeAll(async () => {
           return;
         }
       });
+      /** The words of this file's blocks on a live button that has a dead plate. */
+      const dying = new Set<string>();
       for (const [i, words] of on) {
         const plate = items[i]!;
         if (plate.kind === 'text' || plate.piece === undefined || words.length !== HALF) continue;
@@ -82,6 +98,7 @@ beforeAll(async () => {
         if (edge?.flat === undefined || upper.lines !== 1 || lower.lines !== 1 || (upper.told?.length ?? 1) > 1 || (lower.told?.length ?? 1) > 1) continue;
         if (upper.valign !== 'middle' || lower.valign !== 'middle' || lower.rect.y < upper.rect.y + upper.rect.height - HAIR) continue;
         seen.set(plate.piece.part, seen.get(plate.piece.part) ?? `${screen}/${name}`);
+        if (STACKS.parts.includes(plate.piece.part) && DEAD_PLATE[plate.piece.part] !== undefined) for (const word of [upper, lower]) dying.add(word.text);
         if (!STACKS.parts.includes(plate.piece.part)) continue;
         const scale = plate.rect.height / edge.size[1];
         const face = { top: plate.rect.y + edge.flat[0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat[1] * scale };
@@ -96,6 +113,18 @@ beforeAll(async () => {
           off: (first - caps + last) / HALF - (face.top + face.foot) / HALF,
           clear: tail === null ? null : rows.last - tailRow(last, tail),
         });
+      }
+      if (dying.size === 0) continue;
+      const ys = (list: readonly Item[], word: string): number[] => list.filter((item) => item.kind === 'text' && item.text === word).map((item) => item.rect.y);
+      for (const el of shownOf(file.elements)) {
+        if (el.part === undefined || DEAD_PLATE[el.part] === undefined || !STACKS.parts.includes(el.part) || el.state !== undefined || el.off === true) continue;
+        el.off = true;
+        const dead = composed(file);
+        delete el.off;
+        for (const word of dying) {
+          const [was, now] = [ys(items, word), ys(dead, word)];
+          turnedOff.push({ file: `${screen}/${name}`, part: el.part, word, was, now });
+        }
       }
     }
   }
@@ -152,5 +181,12 @@ describe('two words, one over the other, alone on one button', () => {
     for (const s of listed) byPart.set(s.part, (byPart.get(s.part) ?? 0) + 1);
     console.log(`stacked-words: blocks whose tail keeps fewer than ${TAIL_CLEAR_PX} clear rows: ${short.length}; all on a plate too short for two lines and a tail (the kit's or the planner's rows): ${[...byPart].map(([part, n]) => `${part} ${n}`).join(', ')}; the least ${Math.min(Infinity, ...short.map((s) => s.clear!))} clear rows; e.g. ${listed.slice(0, 3).map(told).join(' | ')}`);
     expect(fault, few(fault)).toEqual([]);
+  }, STACKS_MS);
+
+  it('A BUTTON A BINDER TURNS OFF KEEPS ITS BLOCK WHERE IT STOOD: on the dead plate each of the two words stands on the rows it stood on alive', () => {
+    const moved = turnedOff.filter((t) => t.was.length !== t.now.length || t.was.some((y, n) => Math.abs(y - t.now[n]!) > HAIR));
+    console.log(`stacked-words: ${turnedOff.length} words of blocks on a live button read with a button of their file turned off (${[...new Set(turnedOff.map((t) => t.part))].sort().join(', ')}); moved ${moved.length}`);
+    expect(turnedOff.length).toBeGreaterThan(0);
+    expect(moved.slice(0, 6).map((t) => `${t.file} ${t.part} "${t.word}": ${t.was.join(',')} alive, ${t.now.join(',')} dead`), `${moved.length} moved`).toEqual([]);
   }, STACKS_MS);
 });
