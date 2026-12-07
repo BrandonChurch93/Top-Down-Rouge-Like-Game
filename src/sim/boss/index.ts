@@ -131,6 +131,12 @@ export type BossOwn = {
    * slot that begins with the lane still cut, until the way opens or the rider leaves the card's range (backsOn).
    */
   backs?: true;
+  /**
+   * THE LAST RESORT'S COUNT (giveGround, lastResort): the ticks, since its last lunge was told or its way last
+   * stood open, on which it backed off from the rider and could not take its whole stride straight away from
+   * him. The key is in the bag only while the count is over 0.
+   */
+  held?: number;
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
   unheld: Tick;
   /**
@@ -1521,10 +1527,30 @@ function restInstead(state: State, ctx: Ctx, fight: BossFight, gives = true): vo
  * is still so cut and the rider is in the range of the card's When (backsOn): it never backs out of the range
  * it may lunge from. Addendum 005, rule 2 ("while it is open the giant walks at the rider and tries on every
  * tick") stands for every other tick of a slot: the try is made on every tick as written. A giant whose lane
- * was never so cut in that rest goes to the middle as before; every other boss does. NOT CURED: a giant with
- * the ring's wall or a second solid at its back, which cannot back the width off; it stands there, as it
- * stood before. To undo: drop the block of lungeCutHere and the line after it in giveGround, and `backs` in
- * beginStep and in the loop's walk up.
+ * was never so cut in that rest goes to the middle as before; every other boss does. To undo: drop the block
+ * of lungeCutHere and the line after it in giveGround, and `backs` in beginStep and in the loop's walk up.
+ *
+ * THE LAST RESORT (the lead's ruling of Dec 7, 2026, 1:23 AM MT, which rules backsOff "(A), as built" and
+ * adds: "Where a refused giant cannot give ground the width through one whole rest (the ring wall or a second
+ * solid at his back), the lunge is laid as the plan lays it, cut at the solid, even under its marks width: a
+ * short lane is a smaller fault than a knight who is never attacked." ENEMIES-bosses.md l.636 to l.641, l.154
+ * "a mark that would pass the ring wall, a map wall or a solid block is drawn only up to it"). FOUND by
+ * tests/sim/boss/giant-last-resort.test.ts: such a giant stood where it stood, and the knight who stands still
+ * beside it was never attacked.
+ * PICK (the ruling names the wall or a second solid at its back and no measure of "cannot give ground";
+ * ENEMIES-bosses.md l.636 to l.641 name none): a tick on which it backs off and does not come to the place
+ * its whole stride straight away from him leads to (a solid or the ring's wall stopped it or turned it, or
+ * it stands on his very middle) is a tick it could not give ground on (own.held). When it has had as many
+ * such ticks as the land's rest is long, since its last lunge was told, its lunge is no longer refused for a
+ * solid's cut under the width (lungeFrom, lastResort): the next try lays it, cut at the solid. The count is
+ * spent when a lunge is told (startLunges) and when it walks at him with its lane not so cut. A giant that
+ * backs off freely is never counted: slowed, it backs on as built, however long. A giant that slides along a
+ * wall for a whole rest's ticks without its way opening is counted, as one that stands (MEASURED on the
+ * fields of land 1, tests/sim/boss/giant-no-room.measure.test.ts and my report J 79: most of those so counted
+ * never open their way by sliding on). To undo: drop `held` in giveGround and lastResort's one reader.
+ * NOT CURED BY IT (my report J 79): where the lane the last resort would lay is shorter than one tick of the
+ * lunge, nothing is laid, as before (lungeFrom); it backs on as built (backsOn). The measure finds no such
+ * pair on the fields of land 1.
  */
 function giveGround(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const kit = kitFor(state, ctx);
@@ -1542,18 +1568,26 @@ function giveGround(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void
   if (lungeCutHere(state, kit, own, boss)) {
     own.backs = true;
     // On his very middle no way leads away from him.
-    if (was <= EDGE) return;
-    const to = moveRound(solids, from.x, from.y, boss.radius, ((from.x - rider.x) / was) * pace, ((from.y - rider.y) / was) * pace);
-    if (!placeFree(solids, to.x, to.y, boss.radius, -EDGE)) return;
-    boss.pos.x = to.x;
-    boss.pos.y = to.y;
-    holdInRing(fight, boss);
-    // The ring's wall may put it back into a solid, or nearer him while it lies over him: it then stands
-    // where it stood at the tick's start (walk).
-    if (!placeFree(solids, boss.pos.x, boss.pos.y, boss.radius, -EDGE) || (over && dist(rider, boss.pos) < was)) {
-      boss.pos.x = from.x;
-      boss.pos.y = from.y;
+    if (was <= EDGE) {
+      own.held = (own.held ?? 0) + 1;
+      return;
     }
+    // Where its whole stride straight away from him leads.
+    const whole = { x: from.x + ((from.x - rider.x) / was) * pace, y: from.y + ((from.y - rider.y) / was) * pace };
+    const to = moveRound(solids, from.x, from.y, boss.radius, whole.x - from.x, whole.y - from.y);
+    if (placeFree(solids, to.x, to.y, boss.radius, -EDGE)) {
+      boss.pos.x = to.x;
+      boss.pos.y = to.y;
+      holdInRing(fight, boss);
+      // The ring's wall may put it back into a solid, or nearer him while it lies over him: it then stands
+      // where it stood at the tick's start (walk).
+      if (!placeFree(solids, boss.pos.x, boss.pos.y, boss.radius, -EDGE) || (over && dist(rider, boss.pos) < was)) {
+        boss.pos.x = from.x;
+        boss.pos.y = from.y;
+      }
+    }
+    // THE LAST RESORT'S COUNT: a tick on which it did not come to that place.
+    if (dist(boss.pos, whole) > EDGE) own.held = (own.held ?? 0) + 1;
     return;
   }
   // The way has opened: it stands, and the loop's next place tries the lunge from here.
@@ -1680,7 +1714,8 @@ function lungeTicks(ctx: Ctx, card: AttackTimes & LungeLane, travel: number): nu
  * PICK (l.152 "on a clear flank"; no line says how clear): a lane cut shorter than one tick of the lunge at
  * its pace is no clear flank, so no lunge is told along it.
  * RULED (the lead, Dec 7, 2026, 12:28 AM MT): nor is a lane that a solid cuts under its mark's width; the ring
- * wall's cut stays measured by the tick alone.
+ * wall's cut stays measured by the tick alone. RULED (the lead, Dec 7, 2026, 1:23 AM MT): but for the last
+ * resort of a giant that cannot give ground (giveGround, lastResort).
  * No Wall Stun follows a lunge that the wall cut short: the Wall Stun is the Breaker's (ENEMIES-bosses.md
  * l.263) and the card says "no separate endpoint hit".
  */
@@ -1699,7 +1734,8 @@ function lungeFrom(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: 
   // free of a solid. The ring wall stays as it is." (ENEMIES-bosses.md l.638, l.641.) Each caller takes this
   // null as it takes the one above: an inherited slot stays open and tries on, an added attack falls to its
   // plain one and that to the land's rest, a later lane of a Pounce Chain is cancelled (showNextLane).
-  if (cutUnderWidth(met, card)) return null;
+  // THE LAST RESORT (giveGround): a giant that could not give ground through one whole rest lays it all the same.
+  if (cutUnderWidth(met, card) && !lastResort(ctx, kitFor(state, ctx), bossOwn(fight))) return null;
   return { x: from.x, y: from.y, aim, travel };
 }
 
@@ -1717,6 +1753,14 @@ function lungeMeets(state: State, boss: Enemy, card: LungeLane, from: Vec, aim: 
 function backsOn(state: State, kit: Kit, own: BossOwn, boss: Enemy): boolean {
   const move = plainOf(own);
   return isInherited(move) && inheritedRange(state, kit, boss, move) && lungeCutHere(state, kit, own, boss);
+}
+
+/**
+ * THE LAST RESORT (giveGround; the lead's ruling of Dec 7, 2026, 1:23 AM MT): the giant could not give ground
+ * on as many ticks as the land's rest is long, "through one whole rest".
+ */
+function lastResort(ctx: Ctx, kit: Kit, own: BossOwn): boolean {
+  return own.held !== undefined && own.held >= ctx.ticks(kit.restS);
 }
 
 /** A solid cuts a lunge's lane under its mark's width (lungeFrom, the ruling of Dec 7, 2026, 12:28 AM MT). */
@@ -1816,6 +1860,8 @@ function startLunges(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card
   own.chainAt = state.clock.tick;
   own.chainOff = false;
   own.run = 0;
+  // A lunge is told: the last resort's count is spent (giveGround), and a later lane of this card is refused again.
+  delete own.held;
   const told = layLunge(state, ctx, fight, boss, card, l, tellS, word);
   own.hazard = told.hazard;
   own.lane = told.travel;
@@ -3348,6 +3394,8 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
         if (own.backs && backsOn(state, kit, own, boss)) giveGround(state, ctx, fight, boss);
         else {
           delete own.backs;
+          // The last resort's count is spent where its lane is not so cut (giveGround).
+          if (own.held !== undefined && !lungeCutHere(state, kit, own, boss)) delete own.held;
           walk(state, ctx, fight, boss);
         }
       } else {

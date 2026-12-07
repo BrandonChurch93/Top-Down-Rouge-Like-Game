@@ -150,20 +150,26 @@ function meets(f: BossFixture, prop: Solid, l: { x: number; y: number; aim: numb
   return Infinity;
 }
 
-/** The knight stands still until a lunge is told: the ticks it took, and the ticks of them the giant stood in a rest with its lane cut under the width. */
-function untilLunge(f: BossFixture, slow: number): { ticks: number; refused: number } {
+/**
+ * The knight stands still until a lunge is told: the ticks it took, the ticks of them the giant stood in a
+ * rest with its lane cut under the width, and the module's count of the ticks it could not give ground on
+ * (own.held) as it last stood before the lunge spent it.
+ */
+function untilLunge(f: BossFixture, slow: number): { ticks: number; refused: number; held: number } {
   const b = bossBody(f);
   const limit = f.ctx.ticks(f.data.number('level_length_s'));
   let ticks = 0;
   let refused = 0;
+  let held = 0;
   while (!(own(f).phase === 'tell' && isLunge(own(f).attack))) {
     expect(ticks, 'no lunge was told in a level\'s length: the knight who stands still is never attacked').toBeLessThan(limit);
     b.slowMult = slow;
     tick(f);
     ticks += 1;
     if (own(f).phase === 'rest' && own(f).backs === true) refused += 1;
+    held = own(f).held ?? held;
   }
-  return { ticks, refused };
+  return { ticks, refused, held };
 }
 
 describe.each<Behaviour>(['Pack Flanker', 'Charger'])('the giant made of the %s, refused for a lane a prop cuts under its mark\'s width, with no room at its back', (of) => {
@@ -190,10 +196,46 @@ describe.each<Behaviour>(['Pack Flanker', 'Charger'])('the giant made of the %s,
     expect(Math.abs(meets(f, prop, l, wide) - l.travel)).toBeLessThanOrEqual(NEAR + NEAR);
     // Its mark is laid.
     expect(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent').length).toBeGreaterThanOrEqual(1);
-    // Not before one whole rest of the land in which it stood refused.
-    expect(got.refused).toBeGreaterThanOrEqual(restTicks(f));
+    // After one whole rest of the land in which it stood refused, and no second: not before it could not give
+    // ground on as many ticks as that rest is long, and on the first try after.
+    expect(got.refused).toBe(restTicks(f));
+    expect(got.held).toBe(restTicks(f));
+    // The count is spent with the lunge: the next refusal has its whole rest again.
+    expect(own(f).held).toBeUndefined();
     expect(own(f).backs).toBeUndefined();
   });
+
+  it('the count is spent where it walks at a knight who has ridden off, its lane no longer cut: the next refusal has its whole rest again', () => {
+    const f = giant(of);
+    const c = inherited(of);
+    const ring = f.state.boss!.ring!;
+    beforeFirst(f);
+    // The prop south of the line; a quarter of the width behind it: it backs, then is held, in its first rest.
+    pinned(f, 'the ring wall', LANE * c.wide, c.wide / 4, -1);
+    until(f, () => own(f).phase === 'rest' && (own(f).held ?? 0) > 0 && (own(f).held ?? 0) < restTicks(f), 'a rest in which it is held, the count not yet full');
+    // He rides off to the ring's north end, a body's width inside it (the test's own place): the prop cuts no lane at him there.
+    const body = f.data.number('rider_body_radius_L');
+    const far = at(ring, Math.PI / 2, ring.r - body - body);
+    rideTo(f, far);
+    rideTo(f, far);
+    const b = bossBody(f);
+    const from = { ...b.pos };
+    // It walks at him: until it has walked its own body's width (the test's own measure) no lunge is told.
+    until(f, () => {
+      expect(own(f).phase === 'tell', 'a lunge was told before it walked: the test wants him out of every range').toBe(false);
+      return own(f).phase === 'approach' && away(b.pos, from) > b.radius + b.radius;
+    }, 'the giant has walked at him');
+    expect(away(b.pos, far)).toBeLessThan(away(from, far));
+    expect(own(f).held).toBeUndefined();
+    expect(own(f).backs).toBeUndefined();
+  });
+
+  // FOUND with the last resort, NOT CURED (my report J 79; the lead's word wanted): where the lane the last
+  // resort would lay is shorter than one tick of the lunge (the prop against the giant's body, the wall at its
+  // back, the knight against it), nothing is laid, as the PICK of lungeFrom has it for every lane, and the
+  // knight who stands still is not attacked. The measure of the fields of land 1 finds no such pair
+  // (tests/sim/boss/giant-no-room.measure.test.ts).
+  it.todo('pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still');
 
   it.each([1, -1])('with the room behind it to back the width off (no wall at its back), it backs off and tells no lane under the width, as before (the prop on side %d)', (side) => {
     const f = giant(of);
@@ -206,6 +248,7 @@ describe.each<Behaviour>(['Pack Flanker', 'Charger'])('the giant made of the %s,
     const l = own(f).chain[0]!;
     const wide = own(f).attack === c.attack ? c.wide : widths(of)[1]!;
     expect(meets(f, prop, l, wide), 'the prop cuts the lane told under its width').toBe(Infinity);
+    expect(own(f).held).toBeUndefined();
   });
 
   it('a wall a whole width and more behind it is no wall at its back: it backs off and tells no lane under the width', () => {
