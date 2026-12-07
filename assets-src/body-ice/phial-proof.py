@@ -112,7 +112,7 @@ def main():
     M['heaviest']['mostHeldInAll'] = {'case': all_top, 'window': real[all_top]['window'], 'heldInAll': real[all_top]['held']['all'], 'heldInView': real[all_top]['held']['inView'],
                                       'inView': real[all_top]['inView'], 'ride': real[all_top]['ride']}
     heaviest_line = (f"THE HEAVIEST REAL FREEZE OF THIS TREE'S RIDES, counted by the bodies held IN VIEW, holds {M['heaviest']['now']['heldInView']} ({S.WINDOWS[real[top]['window']]})"
-                     + ('' if all_top == top else f"; the {S.WINDOWS[real[all_top]['window']]}'s holds more IN ALL ({real[all_top]['held']['all']}) and fewer in view ({real[all_top]['held']['inView']})")
+                     + ('' if all_top == top else f"; the {S.WINDOWS[real[all_top]['window']]}'s holds more IN ALL ({real[all_top]['held']['all']}) and {'fewer' if real[all_top]['held']['inView'] < real[top]['held']['inView'] else 'as many'} in view ({real[all_top]['held']['inView']})")
                      + f". THE HEAVIEST EVER MEASURED held {M['heaviest']['everMeasured']['heldInView']} in view "
                      f"({S.WINDOWS[ever['case']['window']]}; {ever['case']['freeze']}), on an older data set: NOT made anew, NOT a figure of this tree. "
                      + ('This measure is WEAKER than it was: its heaviest case here is not the worst of the game.' if M['heaviest']['weakerThanEverMeasured'] else 'This tree holds a case as heavy.'))
