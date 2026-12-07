@@ -172,20 +172,22 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
 
   // THE PILLAR'S OWN SHADOW (the lead's ruling of Dec 7, 2026, 10:39 AM MT, after his look at the sheet of the
   // widths: "width 1.9 for the pillar alone, a value of its own in src/world/floors/look.ts ... The fallen
-  // block and the pikes keep 1.15"). The plan gives a contact shadow (game-plan/BALANCE-feel.md l.216) and no
-  // width for a pillar: the width is the build's pick, held here to its name, no figure typed.
-  it('lays a Courtyard\'s pillar over a shadow of its own width (look.ts, PILLAR_SHADOW), wider than the other solids\'; theirs stays', { timeout: SUMS_MS }, () => {
+  // block and the pikes keep 1.15"; and its condition: "the mark must not be dimmed by it"). A standing solid is
+  // listed among the bodies (src/scenes/level/kinds.ts, STANDING_SOLIDS), over every danger mark, and so is all
+  // its painter lays: a shadow laid in the pillar's own call darkens a mark that lies across it (MEASURED on
+  // four drawings of one state, assets-src/floor-la1/proof_pillar_cut.py). So the pillar's painter lays the
+  // pillar ALONE, and the ground's painter lays the pillars' shadows with the ground, under every mark and
+  // every body (pillar-shadow.test.ts holds that half). Every other solid keeps its shadow in its own call.
+  it('lays a Courtyard\'s pillar as its picture alone, with no shadow in its own call (the ground lays it: pillar-shadow.test.ts); the other solids keep theirs, narrower than the pillar\'s', { timeout: SUMS_MS }, () => {
     expect(PILLAR_SHADOW.wide).toBeGreaterThan(SOLID_SHADOW.wide);
     hold(json as never); registerSolids();
     try {
       const widest = (c: string, id: number): number => Math.max(...paintOne(solid(c, id)).slice(0, SHADOW_STEPS).map((s) => s.sx));
       for (let id = 0; id < 12; id++) {
         const got = paintOne(solid('pillar', id));
-        expect(got).toHaveLength(SHADOW_STEPS + 1);
-        for (const s of got.slice(0, SHADOW_STEPS)) { expect(s.what).toBe('disc'); expect([s.x, s.y]).toEqual([3, -2]); }
-        // as strong as every solid's: the plan's own share; the width alone is the pillar's
-        expect(1 - got.slice(0, SHADOW_STEPS).reduce((clear, s) => clear * (1 - s.alpha), 1)).toBeCloseTo(things.shadow.alphaPct / 100, 9);
-        expect(widest('pillar', id)).toBeCloseTo(BODY_L.pillar! / 2 * PILLAR_SHADOW.wide, 9);
+        expect(got).toHaveLength(1);
+        expect(SOLIDS.find((s) => s.frame === got[0]!.what)?.class).toBe('pillar');
+        expect([got[0]!.x, got[0]!.y, got[0]!.alpha]).toEqual([3, -2, 1]);
         for (const c of ['small', 'medium']) expect(widest(c, id), c).toBeCloseTo(BODY_L[c]! / 2 * SOLID_SHADOW.wide, 9);
       }
     } finally { unregisterSolids(); drop(json as never); }

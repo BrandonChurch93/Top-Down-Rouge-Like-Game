@@ -15,7 +15,6 @@ import { planPoint } from '../../../src/sim/contract/ground';
 import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { PACK } from '../../../src/world/floors/layout';
-import { SHADOW_STEPS } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
 import solids from '../../../src/world/floors/solids.json';
 import { drop, hold } from '../../../src/world/sheets/pack';
@@ -80,9 +79,9 @@ describe('the Walled Courtyard\'s pillars from the rules to the painter', () => 
       for (const s of held) {
         laid.length = 0;
         painter!(Object.freeze({ ...blankItem(), kind: 'solid', id: s.id, look: PILLAR, form: '', x: s.shape.x, y: s.shape.y, size: s.shape.kind === 'circle' ? s.shape.r : 0 }) as unknown as WorldItem, sink);
-        // the plan's shadow, then one picture, on the place the rules hold
-        expect(laid).toHaveLength(SHADOW_STEPS + 1);
-        const pic = laid[SHADOW_STEPS]!;
+        // one picture, on the place the rules hold; its shadow is the ground's to lay (pillar-shadow.test.ts)
+        expect(laid).toHaveLength(1);
+        const pic = laid[0]!;
         expect(pic.what, `pillar ${s.id}`).toBe(rows[s.id % rows.length]!.frame);
         expect([pic.x, pic.y]).toEqual([s.shape.x, s.shape.y]);
         worn.add(pic.what);
