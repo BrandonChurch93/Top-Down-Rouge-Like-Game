@@ -1,0 +1,2400 @@
+{
+ "made": "assets-src/fx-quarrel/bolt_sheet.py; no take",
+ "main": "7e5612b0fc7f53c9d56addfdd78797b7e3e184ee",
+ "palette": "default",
+ "core": [
+  205,
+  36,
+  73
+ ],
+ "shot_tail_alpha": 0.6,
+ "readThroughTool": {
+  "of": "the marks painter, agent/world-marks-bolt-one 8be4552ef3670de09e5d3d0d96ed768ed0d02d10, src/world/marks/dev/read-through.mjs",
+  "sha256": "24fa0f5f7ab7539066548bba1bd0046189c49c98c760f9a28e4da9cdb1ead484"
+ },
+ "theScripts": {
+  "leastStrengthOfABlend": 0.04,
+  "farthestFromABlend": 14.0,
+  "groundAtLeastSoFarFromTheCore": 90.0,
+  "missileBoxHalfL": 0.15,
+  "missileBoxPastItsEndsL": 0.06,
+  "zoom": 3
+ },
+ "sets": {
+  "line A": {
+   "dir": "out/work/bolt_a",
+   "floor": "the palest paving",
+   "window": "wide",
+   "still": [
+    1920,
+    1080
+   ],
+   "tick": 300,
+   "seed": 20261202,
+   "level": "1.5",
+   "pxPerL": 106.66666666666667,
+   "theTailsFirstPieceByThePlan": 0.5667,
+   "breadthL": 0.25,
+   "waysRad": [
+    0.12,
+    -0.5,
+    1.3
+   ],
+   "longsL": [
+    3,
+    2.2,
+    2.4
+   ],
+   "bendsDeg": [
+    35.5,
+    103.1
+   ],
+   "turnMostDeg": 120.0,
+   "flown": {
+    "3.1": {
+     "joint": 1,
+     "bendDeg": 35.5,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 687,
+     "after": {
+      "tailPx": 160,
+      "meanToOneSidePx": 0.41,
+      "farthestPx": 5.52,
+      "shareWithin": {
+       "6px": 1.0,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.363,
+      "middleLeast": 0.099,
+      "middleMost": 0.234,
+      "middlePlaces": 25,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.0,
+       2.55
+      ],
+      "box": [
+       589,
+       348,
+       823,
+       582
+      ]
+     },
+     "before": {
+      "tailPx": 393,
+      "meanToOneSidePx": -19.83,
+      "farthestPx": 36.79,
+      "shareWithin": {
+       "6px": 0.0,
+       "9px": 0.0127,
+       "12px": 0.0611
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.0,
+      "middlePlaces": 25,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.0,
+       2.55
+      ],
+      "box": [
+       589,
+       348,
+       823,
+       582
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9238,
+      "read": 9238,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "14901fe9f1770afd3151619aaac8369257a11d06e91fcfe63c3925cf832bad97",
+      "before": "cbc468eab54fca93b0aa3e0fea4c4b63a1216604c8453035e8c25473d72ce3ab",
+      "bare": "162149f67dca3de6d2b7973d42d9d945c6f5a9c93f4b1f714d98180caf3677c0",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "7c12a3700b0c0096603f9eadf072e28586f7b90eea661992b9913f6fb555121a",
+      "overBare": "9085403608ace19cad9e0fe31129a8060002308f1919ee9569bc2f156add4af1"
+     }
+    },
+    "3.3": {
+     "joint": 1,
+     "bendDeg": 35.5,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 644,
+     "after": {
+      "tailPx": 391,
+      "meanToOneSidePx": -0.83,
+      "farthestPx": 7.45,
+      "shareWithin": {
+       "6px": 0.9412,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.717,
+      "middleLeast": 0.094,
+      "middleMost": 0.717,
+      "middlePlaces": 56,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.05,
+       2.6
+      ],
+      "box": [
+       607,
+       338,
+       841,
+       572
+      ]
+     },
+     "before": {
+      "tailPx": 395,
+      "meanToOneSidePx": -7.51,
+      "farthestPx": 23.71,
+      "shareWithin": {
+       "6px": 0.2987,
+       "9px": 0.4633,
+       "12px": 0.6127
+      },
+      "strongest": 0.716,
+      "middleLeast": 0.0,
+      "middleMost": 0.499,
+      "middlePlaces": 56,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.05,
+       2.6
+      ],
+      "box": [
+       607,
+       338,
+       841,
+       572
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9238,
+      "read": 9238,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "f1fe02d8759fea5baa7466649291adf5c1adf5e1e79416035c3d2cd6c231bb28",
+      "before": "6e0a657d02f6825bd64cbca421737e4e92ed885df376550f45b8e6053b433c34",
+      "bare": "162149f67dca3de6d2b7973d42d9d945c6f5a9c93f4b1f714d98180caf3677c0",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "8492409dc789a0c83a2d157455086f7e237a24ab3185041389f4770524f4ad8b",
+      "overBare": "9085403608ace19cad9e0fe31129a8060002308f1919ee9569bc2f156add4af1"
+     }
+    },
+    "3.45": {
+     "joint": 1,
+     "bendDeg": 35.5,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 316,
+     "after": {
+      "tailPx": 388,
+      "meanToOneSidePx": -0.15,
+      "farthestPx": 7.21,
+      "shareWithin": {
+       "6px": 0.951,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.095,
+      "middleMost": 0.495,
+      "middlePlaces": 56,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.2,
+       2.75
+      ],
+      "box": [
+       621,
+       330,
+       855,
+       564
+      ]
+     },
+     "before": {
+      "tailPx": 390,
+      "meanToOneSidePx": -1.42,
+      "farthestPx": 14.09,
+      "shareWithin": {
+       "6px": 0.7205,
+       "9px": 0.8821,
+       "12px": 0.9744
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.495,
+      "middlePlaces": 56,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.2,
+       2.75
+      ],
+      "box": [
+       621,
+       330,
+       855,
+       564
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9238,
+      "read": 9238,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "2ae2ab5f05ef34383a2203c772534f616f5245453bd0e8bb83675b07aca2e6a4",
+      "before": "599737ce5aac2fac91e87e34091cfbc4a0eab1d83f03ceed2affc7351b34f6e4",
+      "bare": "162149f67dca3de6d2b7973d42d9d945c6f5a9c93f4b1f714d98180caf3677c0",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "ddff01ab9fd208b0259eabfedadf381ce54e782c07bb7dfb0e44998023af461e",
+      "overBare": "9085403608ace19cad9e0fe31129a8060002308f1919ee9569bc2f156add4af1"
+     }
+    },
+    "3.6": {
+     "joint": 1,
+     "bendDeg": 35.5,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 76,
+     "after": {
+      "tailPx": 399,
+      "meanToOneSidePx": -0.08,
+      "farthestPx": 7.33,
+      "shareWithin": {
+       "6px": 0.9398,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.712,
+      "middleLeast": 0.095,
+      "middleMost": 0.495,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.35,
+       2.9
+      ],
+      "box": [
+       635,
+       322,
+       869,
+       556
+      ]
+     },
+     "before": {
+      "tailPx": 401,
+      "meanToOneSidePx": -0.12,
+      "farthestPx": 7.33,
+      "shareWithin": {
+       "6px": 0.9401,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.712,
+      "middleLeast": 0.097,
+      "middleMost": 0.495,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.35,
+       2.9
+      ],
+      "box": [
+       635,
+       322,
+       869,
+       556
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9238,
+      "read": 9238,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "08bada06344e8e273c4645f9bcb4cc11e93c897398ddda9c0c3a457b6dd099cd",
+      "before": "5b077c860470ca06c35ca792d85782f54dba1929182e7f6d5fdea19fa530392f",
+      "bare": "162149f67dca3de6d2b7973d42d9d945c6f5a9c93f4b1f714d98180caf3677c0",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "adca1bcda7b8304686108bf20a6ecf05beab2c7fd4bb2d1f2fa5120d49c2bef7",
+      "overBare": "9085403608ace19cad9e0fe31129a8060002308f1919ee9569bc2f156add4af1"
+     }
+    },
+    "3.75": {
+     "joint": 1,
+     "bendDeg": 35.5,
+     "tailAcrossAJoint": false,
+     "afterDiffersFromBeforePx": 0,
+     "after": {
+      "tailPx": 398,
+      "meanToOneSidePx": 0.05,
+      "farthestPx": 7.34,
+      "shareWithin": {
+       "6px": 0.9472,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.095,
+      "middleMost": 0.494,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.5,
+       3.05
+      ],
+      "box": [
+       649,
+       315,
+       883,
+       549
+      ]
+     },
+     "before": {
+      "tailPx": 398,
+      "meanToOneSidePx": 0.05,
+      "farthestPx": 7.34,
+      "shareWithin": {
+       "6px": 0.9472,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.095,
+      "middleMost": 0.494,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.5,
+       3.05
+      ],
+      "box": [
+       649,
+       315,
+       883,
+       549
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9238,
+      "read": 9238,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "8fef4bf9cba7f76931c82344d377eb3c64c5bf1618ecd56abc17b3eebb873658",
+      "before": "8fef4bf9cba7f76931c82344d377eb3c64c5bf1618ecd56abc17b3eebb873658",
+      "bare": "162149f67dca3de6d2b7973d42d9d945c6f5a9c93f4b1f714d98180caf3677c0",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "57ff2f4e9eb074935b2a7c6e15736b6921a4570aca09f785ddf5fe98bcb853ed",
+      "overBare": "9085403608ace19cad9e0fe31129a8060002308f1919ee9569bc2f156add4af1"
+     }
+    },
+    "5.3": {
+     "joint": 2,
+     "bendDeg": 103.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 795,
+     "after": {
+      "tailPx": 258,
+      "meanToOneSidePx": 0.26,
+      "farthestPx": 6.36,
+      "shareWithin": {
+       "6px": 0.9845,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.436,
+      "middleLeast": 0.097,
+      "middleMost": 0.368,
+      "middlePlaces": 47,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.2,
+       4.75
+      ],
+      "box": [
+       788,
+       251,
+       1022,
+       485
+      ]
+     },
+     "before": {
+      "tailPx": 401,
+      "meanToOneSidePx": 33.35,
+      "farthestPx": 58.67,
+      "shareWithin": {
+       "6px": 0.0,
+       "9px": 0.0,
+       "12px": 0.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.0,
+      "middlePlaces": 47,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.2,
+       4.75
+      ],
+      "box": [
+       788,
+       251,
+       1022,
+       485
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5541,
+      "read": 5471,
+      "share": 0.9873669012813572,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "4b1f673ac7003ac831ba474f0181199c4784f61bedb432975f78fd987cc8c7d7",
+      "before": "d58022e5b0ace1286b3e518b180e99b5fdd20dcd2e1310025836537d7a57cc23",
+      "bare": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "60881fa9de8f51a01260664fd0b741b366a57313d4e4b78dcd684450751c8210",
+      "overBare": "162149f67dca3de6d2b7973d42d9d945c6f5a9c93f4b1f714d98180caf3677c0"
+     }
+    },
+    "5.5": {
+     "joint": 2,
+     "bendDeg": 103.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 746,
+     "after": {
+      "tailPx": 261,
+      "meanToOneSidePx": 2.09,
+      "farthestPx": 7.95,
+      "shareWithin": {
+       "6px": 0.954,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.57,
+      "middleLeast": 0.095,
+      "middleMost": 0.3,
+      "middlePlaces": 35,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.25,
+       4.8
+      ],
+      "box": [
+       794,
+       271,
+       1028,
+       505
+      ]
+     },
+     "before": {
+      "tailPx": 400,
+      "meanToOneSidePx": 9.52,
+      "farthestPx": 37.36,
+      "shareWithin": {
+       "6px": 0.135,
+       "9px": 0.2575,
+       "12px": 0.3625
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.0,
+      "middlePlaces": 35,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.25,
+       4.8
+      ],
+      "box": [
+       794,
+       271,
+       1028,
+       505
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5541,
+      "read": 5541,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "a6c8b903b52ce1b04e7d3b843d97650fad56490f24c8e8c35074aa8d4444cdea",
+      "before": "7788d5155aa665730a19e96678e90f88a4b989f7df873e7e63278046bcca99ba",
+      "bare": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "7e844a036fbd85e3caba387f9bff268eca3d8f60600ad53f8d7b35328464f9be",
+      "overBare": "162149f67dca3de6d2b7973d42d9d945c6f5a9c93f4b1f714d98180caf3677c0"
+     }
+    },
+    "5.65": {
+     "joint": 2,
+     "bendDeg": 103.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 437,
+     "after": {
+      "tailPx": 349,
+      "meanToOneSidePx": 0.46,
+      "farthestPx": 7.29,
+      "shareWithin": {
+       "6px": 0.9456,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.095,
+      "middleMost": 0.495,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.4,
+       4.95
+      ],
+      "box": [
+       798,
+       287,
+       1032,
+       521
+      ]
+     },
+     "before": {
+      "tailPx": 401,
+      "meanToOneSidePx": 1.32,
+      "farthestPx": 21.51,
+      "shareWithin": {
+       "6px": 0.596,
+       "9px": 0.7357,
+       "12px": 0.8055
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.495,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.4,
+       4.95
+      ],
+      "box": [
+       798,
+       287,
+       1032,
+       521
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5541,
+      "read": 5541,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "94f7b9ad8ca147f5913cc62b0f9956957387f46a4edf9e5316f0bc7759342e49",
+      "before": "87d8b9352b37d2d11f6d35a5fc0e7c2c2a034d682bfa9838798e913086d96fa1",
+      "bare": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "4a30b2674684d1ab2d0c447ce16f27227e8f5389c9c0eff8941492b254f3290f",
+      "overBare": "162149f67dca3de6d2b7973d42d9d945c6f5a9c93f4b1f714d98180caf3677c0"
+     }
+    },
+    "5.8": {
+     "joint": 2,
+     "bendDeg": 103.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 123,
+     "after": {
+      "tailPx": 373,
+      "meanToOneSidePx": 0.08,
+      "farthestPx": 7.4,
+      "shareWithin": {
+       "6px": 0.9491,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.159,
+      "middleMost": 0.435,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.55,
+       5.1
+      ],
+      "box": [
+       802,
+       302,
+       1036,
+       536
+      ]
+     },
+     "before": {
+      "tailPx": 391,
+      "meanToOneSidePx": 0.13,
+      "farthestPx": 7.4,
+      "shareWithin": {
+       "6px": 0.9514,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.096,
+      "middleMost": 0.435,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.55,
+       5.1
+      ],
+      "box": [
+       802,
+       302,
+       1036,
+       536
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5541,
+      "read": 5541,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "d9c77aa3e65a00fed8f176521e64237fdd142ce4ee823bd5bb1845e6b0bd2dab",
+      "before": "b55244d11f066951f1949ca26142baf097b4555ebf61c360e4af945fd4510570",
+      "bare": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "f1f09a5207a8b93237774eed2a21c60d4bc2c5c0de05a02879da00f6650c5b88",
+      "overBare": "162149f67dca3de6d2b7973d42d9d945c6f5a9c93f4b1f714d98180caf3677c0"
+     }
+    },
+    "5.95": {
+     "joint": 2,
+     "bendDeg": 103.1,
+     "tailAcrossAJoint": false,
+     "afterDiffersFromBeforePx": 0,
+     "after": {
+      "tailPx": 397,
+      "meanToOneSidePx": -0.04,
+      "farthestPx": 7.32,
+      "shareWithin": {
+       "6px": 0.9446,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.71,
+      "middleLeast": 0.099,
+      "middleMost": 0.435,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.7,
+       5.25
+      ],
+      "box": [
+       807,
+       317,
+       1041,
+       551
+      ]
+     },
+     "before": {
+      "tailPx": 397,
+      "meanToOneSidePx": -0.04,
+      "farthestPx": 7.32,
+      "shareWithin": {
+       "6px": 0.9446,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.71,
+      "middleLeast": 0.099,
+      "middleMost": 0.435,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.7,
+       5.25
+      ],
+      "box": [
+       807,
+       317,
+       1041,
+       551
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5541,
+      "read": 5541,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "9fc7f64aede5b38fcff2e1e71705bfeaf56bc24ba6df6b2433e20488cc2205e9",
+      "before": "9fc7f64aede5b38fcff2e1e71705bfeaf56bc24ba6df6b2433e20488cc2205e9",
+      "bare": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "a118359e1628807917ddb34955b09cf98001bfdbadfd21990443a0ed2d22b2ef",
+      "overBare": "162149f67dca3de6d2b7973d42d9d945c6f5a9c93f4b1f714d98180caf3677c0"
+     }
+    }
+   }
+  },
+  "line B": {
+   "dir": "out/work/bolt_b",
+   "floor": "the palest paving",
+   "window": "wide",
+   "still": [
+    1920,
+    1080
+   ],
+   "tick": 300,
+   "seed": 20261202,
+   "level": "1.5",
+   "pxPerL": 106.66666666666667,
+   "theTailsFirstPieceByThePlan": 0.5667,
+   "breadthL": 0.25,
+   "waysRad": [
+    0.3,
+    2.3,
+    0.03
+   ],
+   "longsL": [
+    2.5,
+    2,
+    2
+   ],
+   "bendsDeg": [
+    114.6,
+    130.1
+   ],
+   "turnMostDeg": 120.0,
+   "flown": {
+    "2.6": {
+     "joint": 1,
+     "bendDeg": 114.6,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 790,
+     "after": {
+      "tailPx": 250,
+      "meanToOneSidePx": 0.52,
+      "farthestPx": 6.69,
+      "shareWithin": {
+       "6px": 0.984,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.435,
+      "middleLeast": 0.099,
+      "middleMost": 0.367,
+      "middlePlaces": 45,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       2.5,
+       2.05
+      ],
+      "box": [
+       616,
+       327,
+       850,
+       561
+      ]
+     },
+     "before": {
+      "tailPx": 400,
+      "meanToOneSidePx": 31.12,
+      "farthestPx": 58.68,
+      "shareWithin": {
+       "6px": 0.0,
+       "9px": 0.0,
+       "12px": 0.0
+      },
+      "strongest": 0.644,
+      "middleLeast": 0.0,
+      "middleMost": 0.0,
+      "middlePlaces": 45,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       2.5,
+       2.05
+      ],
+      "box": [
+       616,
+       327,
+       850,
+       561
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9145,
+      "read": 9107,
+      "share": 0.9958447238928376,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "45b7c86cfb47c874f7378a65f12087e078ae7b13fdfda6602c9384992535b091",
+      "before": "df6d35c12c8239c2c1c35484d622b0b49ce32e487efc8d58ab1426bf47796109",
+      "bare": "5dcbba2451a4a575b176c473ab3734d8ebb8f650cb80b925799b00cab358e7e6",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "3c57c009b4a185f691c78289698efea1a290df7abda4217ffe8777aa36b0edd7",
+      "overBare": "17ac233e964367b252883f91a7a5a2c95adbebb0a4269be9f885144792bdf342"
+     }
+    },
+    "2.8": {
+     "joint": 1,
+     "bendDeg": 114.6,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 703,
+     "after": {
+      "tailPx": 202,
+      "meanToOneSidePx": 1.54,
+      "farthestPx": 7.21,
+      "shareWithin": {
+       "6px": 0.9703,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.094,
+      "middleMost": 0.303,
+      "middlePlaces": 33,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       2.55,
+       2.1
+      ],
+      "box": [
+       602,
+       343,
+       836,
+       577
+      ]
+     },
+     "before": {
+      "tailPx": 400,
+      "meanToOneSidePx": 4.63,
+      "farthestPx": 37.34,
+      "shareWithin": {
+       "6px": 0.1175,
+       "9px": 0.245,
+       "12px": 0.355
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.0,
+      "middlePlaces": 33,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       2.55,
+       2.1
+      ],
+      "box": [
+       602,
+       343,
+       836,
+       577
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9145,
+      "read": 9145,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "8099709604e62eedefe8c98dbb9c7a76adc1409807b4e16ee204ec40d0fb65ca",
+      "before": "ee3770c2a7fc2769f00f71a81873a59c2ae14e73725c9d05dc4181dda739d2df",
+      "bare": "5dcbba2451a4a575b176c473ab3734d8ebb8f650cb80b925799b00cab358e7e6",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "b8379808cf2106680155258ca66963fce89d6105880de7f4164afa5d1755f186",
+      "overBare": "17ac233e964367b252883f91a7a5a2c95adbebb0a4269be9f885144792bdf342"
+     }
+    },
+    "2.95": {
+     "joint": 1,
+     "bendDeg": 114.6,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 483,
+     "after": {
+      "tailPx": 322,
+      "meanToOneSidePx": 0.31,
+      "farthestPx": 7.36,
+      "shareWithin": {
+       "6px": 0.9472,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.101,
+      "middleMost": 0.496,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       2.7,
+       2.25
+      ],
+      "box": [
+       591,
+       355,
+       825,
+       589
+      ]
+     },
+     "before": {
+      "tailPx": 397,
+      "meanToOneSidePx": 1.04,
+      "farthestPx": 21.41,
+      "shareWithin": {
+       "6px": 0.5945,
+       "9px": 0.7355,
+       "12px": 0.8136
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.496,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       2.7,
+       2.25
+      ],
+      "box": [
+       591,
+       355,
+       825,
+       589
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9145,
+      "read": 9145,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "d53c8352b48fe77057cd896a898d4d5104b686704cebbfe1ec4c601d92ae1d6c",
+      "before": "cccb588973bcc6c930945c6c063fd9ca5e9c0521ec95d98d84a3bea695827f85",
+      "bare": "5dcbba2451a4a575b176c473ab3734d8ebb8f650cb80b925799b00cab358e7e6",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "6ace1441801583330ce2038482279a21a9e3e02840081c072df3543717dfc4ad",
+      "overBare": "17ac233e964367b252883f91a7a5a2c95adbebb0a4269be9f885144792bdf342"
+     }
+    },
+    "3.1": {
+     "joint": 1,
+     "bendDeg": 114.6,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 160,
+     "after": {
+      "tailPx": 361,
+      "meanToOneSidePx": 0.04,
+      "farthestPx": 7.15,
+      "shareWithin": {
+       "6px": 0.9418,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.095,
+      "middleMost": 0.5,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       2.85,
+       2.4
+      ],
+      "box": [
+       580,
+       366,
+       814,
+       600
+      ]
+     },
+     "before": {
+      "tailPx": 397,
+      "meanToOneSidePx": 0.15,
+      "farthestPx": 7.15,
+      "shareWithin": {
+       "6px": 0.9446,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.161,
+      "middleMost": 0.5,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       2.85,
+       2.4
+      ],
+      "box": [
+       580,
+       366,
+       814,
+       600
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9145,
+      "read": 9145,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "4d506af20948ee2ecac529d6ecc9f9b93809ec2130f5b5cb53512618e96a42a8",
+      "before": "27b05b68cc0f7503c3b4c835ed3e6d9510b06327ed618558c3e64bc45e834f45",
+      "bare": "5dcbba2451a4a575b176c473ab3734d8ebb8f650cb80b925799b00cab358e7e6",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "8b72fe227bb6844cdd8971eab5f1ab6aa3994b55e2e67c2cd007aff0294d597a",
+      "overBare": "17ac233e964367b252883f91a7a5a2c95adbebb0a4269be9f885144792bdf342"
+     }
+    },
+    "3.25": {
+     "joint": 1,
+     "bendDeg": 114.6,
+     "tailAcrossAJoint": false,
+     "afterDiffersFromBeforePx": 0,
+     "after": {
+      "tailPx": 402,
+      "meanToOneSidePx": -0.06,
+      "farthestPx": 7.34,
+      "shareWithin": {
+       "6px": 0.9403,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.096,
+      "middleMost": 0.499,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.0,
+       2.55
+      ],
+      "box": [
+       570,
+       378,
+       804,
+       612
+      ]
+     },
+     "before": {
+      "tailPx": 402,
+      "meanToOneSidePx": -0.06,
+      "farthestPx": 7.34,
+      "shareWithin": {
+       "6px": 0.9403,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.096,
+      "middleMost": 0.499,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.0,
+       2.55
+      ],
+      "box": [
+       570,
+       378,
+       804,
+       612
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9145,
+      "read": 9145,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "99da3216e10f0ed2e65e097ea70db5471e861b25647e44c29def84d4dfb279e2",
+      "before": "99da3216e10f0ed2e65e097ea70db5471e861b25647e44c29def84d4dfb279e2",
+      "bare": "5dcbba2451a4a575b176c473ab3734d8ebb8f650cb80b925799b00cab358e7e6",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "9ce26875682933378f89758f9dd32c202f0784fa3085764f45e4eb8fd0ec74c6",
+      "overBare": "17ac233e964367b252883f91a7a5a2c95adbebb0a4269be9f885144792bdf342"
+     }
+    },
+    "4.6": {
+     "joint": 2,
+     "bendDeg": 130.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 744,
+     "after": {
+      "tailPx": 209,
+      "meanToOneSidePx": -0.91,
+      "farthestPx": 5.87,
+      "shareWithin": {
+       "6px": 1.0,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.552,
+      "middleLeast": 0.097,
+      "middleMost": 0.367,
+      "middlePlaces": 39,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       4.5,
+       4.05
+      ],
+      "box": [
+       492,
+       478,
+       726,
+       712
+      ]
+     },
+     "before": {
+      "tailPx": 392,
+      "meanToOneSidePx": -26.19,
+      "farthestPx": 58.06,
+      "shareWithin": {
+       "6px": 0.0,
+       "9px": 0.0,
+       "12px": 0.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.0,
+      "middlePlaces": 39,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       4.5,
+       4.05
+      ],
+      "box": [
+       492,
+       478,
+       726,
+       712
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5838,
+      "read": 5838,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "d4517118e00ff0c4ed6d2c9113db62409518b9a0b9994d81c760e5b5f7b6e9e5",
+      "before": "cb006441bcf8afa4f4bc95370c5b354d138aa602edcec2a93014ad105fadd2d6",
+      "bare": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "96b54f8da2b7fd86320261e5dadb1bf2c10f4934c5ace1686342d160783a10d3",
+      "overBare": "5dcbba2451a4a575b176c473ab3734d8ebb8f650cb80b925799b00cab358e7e6"
+     }
+    },
+    "4.8": {
+     "joint": 2,
+     "bendDeg": 130.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 661,
+     "after": {
+      "tailPx": 172,
+      "meanToOneSidePx": -2.16,
+      "farthestPx": 7.41,
+      "shareWithin": {
+       "6px": 0.9419,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.095,
+      "middleMost": 0.302,
+      "middlePlaces": 27,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       4.55,
+       4.1
+      ],
+      "box": [
+       513,
+       479,
+       747,
+       713
+      ]
+     },
+     "before": {
+      "tailPx": 395,
+      "meanToOneSidePx": -1.8,
+      "farthestPx": 37.11,
+      "shareWithin": {
+       "6px": 0.1063,
+       "9px": 0.2481,
+       "12px": 0.3595
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.0,
+      "middlePlaces": 27,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       4.55,
+       4.1
+      ],
+      "box": [
+       513,
+       479,
+       747,
+       713
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5838,
+      "read": 5838,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "a8f8a6cddd31eb1d3397b1b9561b8715fef9b422bab9a54cdb5a883d8f10dd4a",
+      "before": "a681f48d947a02bd31c6f5c7d9d1b59530dc78f9327a8ca2afca4f214bb397d6",
+      "bare": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "26a3812c7a7513a84f1e2174a29d096ad58be7cbbc4a5fb83b78673d636d0c8b",
+      "overBare": "5dcbba2451a4a575b176c473ab3734d8ebb8f650cb80b925799b00cab358e7e6"
+     }
+    },
+    "4.95": {
+     "joint": 2,
+     "bendDeg": 130.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 425,
+     "after": {
+      "tailPx": 326,
+      "meanToOneSidePx": -0.77,
+      "farthestPx": 6.86,
+      "shareWithin": {
+       "6px": 0.9571,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.607,
+      "middleLeast": 0.094,
+      "middleMost": 0.598,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       4.7,
+       4.25
+      ],
+      "box": [
+       529,
+       479,
+       763,
+       713
+      ]
+     },
+     "before": {
+      "tailPx": 390,
+      "meanToOneSidePx": -1.01,
+      "farthestPx": 21.22,
+      "shareWithin": {
+       "6px": 0.6128,
+       "9px": 0.741,
+       "12px": 0.8154
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.495,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       4.7,
+       4.25
+      ],
+      "box": [
+       529,
+       479,
+       763,
+       713
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5838,
+      "read": 5838,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "36f8ed0100a0ec883231755058dffb523e59a147f2e7130a946d7a7408c32aa6",
+      "before": "2ad205368bfed6172ace7c5a9dd0f0947affce196af62b876c70947758f9483d",
+      "bare": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "9167b9b2ee74a972d2ff29d48997adb20a0332f6d5f8326be8fc2c9b852453dc",
+      "overBare": "5dcbba2451a4a575b176c473ab3734d8ebb8f650cb80b925799b00cab358e7e6"
+     }
+    },
+    "5.1": {
+     "joint": 2,
+     "bendDeg": 130.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 130,
+     "after": {
+      "tailPx": 365,
+      "meanToOneSidePx": -0.22,
+      "farthestPx": 7.38,
+      "shareWithin": {
+       "6px": 0.9397,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.164,
+      "middleMost": 0.494,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       4.85,
+       4.4
+      ],
+      "box": [
+       545,
+       480,
+       779,
+       714
+      ]
+     },
+     "before": {
+      "tailPx": 393,
+      "meanToOneSidePx": -0.28,
+      "farthestPx": 7.38,
+      "shareWithin": {
+       "6px": 0.9415,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.162,
+      "middleMost": 0.494,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       4.85,
+       4.4
+      ],
+      "box": [
+       545,
+       480,
+       779,
+       714
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5838,
+      "read": 5838,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "9e56abb9e9260b7865aba34256adc1029feb16c690878b5f753685157eb41224",
+      "before": "7917ffe8ee36cac10ff489d3b66e4af70b7ad75d58939c3043657b3d3b9cfca5",
+      "bare": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "7f1c10fd8b242e35ac94b0256a64a54a83154e0ffcd5c54b1c37e43df6a623a1",
+      "overBare": "5dcbba2451a4a575b176c473ab3734d8ebb8f650cb80b925799b00cab358e7e6"
+     }
+    },
+    "5.25": {
+     "joint": 2,
+     "bendDeg": 130.1,
+     "tailAcrossAJoint": false,
+     "afterDiffersFromBeforePx": 0,
+     "after": {
+      "tailPx": 390,
+      "meanToOneSidePx": 0.02,
+      "farthestPx": 7.19,
+      "shareWithin": {
+       "6px": 0.9487,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.101,
+      "middleMost": 0.494,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.0,
+       4.55
+      ],
+      "box": [
+       561,
+       480,
+       795,
+       714
+      ]
+     },
+     "before": {
+      "tailPx": 390,
+      "meanToOneSidePx": 0.02,
+      "farthestPx": 7.19,
+      "shareWithin": {
+       "6px": 0.9487,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.101,
+      "middleMost": 0.494,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.0,
+       4.55
+      ],
+      "box": [
+       561,
+       480,
+       795,
+       714
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5838,
+      "read": 5838,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "39ea6df1844d7b149bd55adbb44dccb6501b51c53af919d619d6e602e1037f54",
+      "before": "39ea6df1844d7b149bd55adbb44dccb6501b51c53af919d619d6e602e1037f54",
+      "bare": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "none": "955add9fa98166500ad1a8aaf20d89b0812f8cae62e5002557636838c5b0e83e",
+      "over": "4bd572f24d8ae2a6b8c6d12992333fd60712a0df5a0366a8f72c0cde3d49463c",
+      "overBare": "5dcbba2451a4a575b176c473ab3734d8ebb8f650cb80b925799b00cab358e7e6"
+     }
+    }
+   }
+  },
+  "line A again": {
+   "dir": "out/work/bolt_ad",
+   "floor": "the darkest floor",
+   "window": "wide",
+   "still": [
+    1920,
+    1080
+   ],
+   "tick": 300,
+   "seed": 20261202,
+   "level": "1.1",
+   "pxPerL": 106.66666666666667,
+   "theTailsFirstPieceByThePlan": 0.5667,
+   "breadthL": 0.25,
+   "waysRad": [
+    0.12,
+    -0.5,
+    1.3
+   ],
+   "longsL": [
+    3,
+    2.2,
+    2.4
+   ],
+   "bendsDeg": [
+    35.5,
+    103.1
+   ],
+   "turnMostDeg": 120.0,
+   "flown": {
+    "3.1": {
+     "joint": 1,
+     "bendDeg": 35.5,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 696,
+     "after": {
+      "tailPx": 163,
+      "meanToOneSidePx": 0.52,
+      "farthestPx": 6.04,
+      "shareWithin": {
+       "6px": 0.9939,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.368,
+      "middleLeast": 0.098,
+      "middleMost": 0.235,
+      "middlePlaces": 25,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.0,
+       2.55
+      ],
+      "box": [
+       589,
+       86,
+       823,
+       320
+      ]
+     },
+     "before": {
+      "tailPx": 395,
+      "meanToOneSidePx": -19.87,
+      "farthestPx": 36.27,
+      "shareWithin": {
+       "6px": 0.0,
+       "9px": 0.0101,
+       "12px": 0.0582
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.0,
+      "middlePlaces": 25,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.0,
+       2.55
+      ],
+      "box": [
+       589,
+       86,
+       823,
+       320
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9222,
+      "read": 9222,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "7df4a92464054af9cd40b3af64849bc2c1f7e753a91f50b94fcb003958f5e998",
+      "before": "5caefeda8f0046f5bdc7a7019ef76c7070e53741180a8274878862777f57ff68",
+      "bare": "60341eaef7f634f569399e4c6f0eda2e02f9c67ee4752e0a11e31c1ca0ff85d2",
+      "none": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "over": "6506194a86a5f1fc7e5eb35ad2649878b28f17132161db4bd8a627dd3b3fd074",
+      "overBare": "4c5619b7aff18dbbe0179a7db514880af56d230fd5fb306a20ca7f1da9a4ea73"
+     }
+    },
+    "3.3": {
+     "joint": 1,
+     "bendDeg": 35.5,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 661,
+     "after": {
+      "tailPx": 404,
+      "meanToOneSidePx": -0.82,
+      "farthestPx": 7.93,
+      "shareWithin": {
+       "6px": 0.9282,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.569,
+      "middleLeast": 0.097,
+      "middleMost": 0.499,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.05,
+       2.6
+      ],
+      "box": [
+       607,
+       76,
+       841,
+       310
+      ]
+     },
+     "before": {
+      "tailPx": 401,
+      "meanToOneSidePx": -7.52,
+      "farthestPx": 24.07,
+      "shareWithin": {
+       "6px": 0.3017,
+       "9px": 0.4613,
+       "12px": 0.6135
+      },
+      "strongest": 0.555,
+      "middleLeast": 0.0,
+      "middleMost": 0.499,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.05,
+       2.6
+      ],
+      "box": [
+       607,
+       76,
+       841,
+       310
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9222,
+      "read": 9222,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "926958a1e302720b65cc378cdf7c9b58de9916998116588dcd7321b11df1d36f",
+      "before": "ec9af95cd8d587dda682fe70a79e2d859470f36c3ef69a5a5dd191be80f00d98",
+      "bare": "60341eaef7f634f569399e4c6f0eda2e02f9c67ee4752e0a11e31c1ca0ff85d2",
+      "none": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "over": "b07be8ad0312f222298069f77652010ef63dfe8b719b1784a7d7cb9f816178a3",
+      "overBare": "4c5619b7aff18dbbe0179a7db514880af56d230fd5fb306a20ca7f1da9a4ea73"
+     }
+    },
+    "3.45": {
+     "joint": 1,
+     "bendDeg": 35.5,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 316,
+     "after": {
+      "tailPx": 394,
+      "meanToOneSidePx": -0.14,
+      "farthestPx": 7.18,
+      "shareWithin": {
+       "6px": 0.9492,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.095,
+      "middleMost": 0.5,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.2,
+       2.75
+      ],
+      "box": [
+       621,
+       68,
+       855,
+       302
+      ]
+     },
+     "before": {
+      "tailPx": 394,
+      "meanToOneSidePx": -1.4,
+      "farthestPx": 14.57,
+      "shareWithin": {
+       "6px": 0.7183,
+       "9px": 0.8832,
+       "12px": 0.9695
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.5,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.2,
+       2.75
+      ],
+      "box": [
+       621,
+       68,
+       855,
+       302
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9222,
+      "read": 9222,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "6159541e5bb7eb06e3ac2c6fb070c5855d49624a948fd7d87bbbd9f5fd3cf218",
+      "before": "ab619a234c75d83932c5ccb4f3d8007a00fb643a04763c9f8fc63b3451cdcf14",
+      "bare": "60341eaef7f634f569399e4c6f0eda2e02f9c67ee4752e0a11e31c1ca0ff85d2",
+      "none": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "over": "cb2074de0845f59b6c2b135c161df1a83291ccd76e6aff8e4bc31067a26deb61",
+      "overBare": "4c5619b7aff18dbbe0179a7db514880af56d230fd5fb306a20ca7f1da9a4ea73"
+     }
+    },
+    "3.6": {
+     "joint": 1,
+     "bendDeg": 35.5,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 75,
+     "after": {
+      "tailPx": 393,
+      "meanToOneSidePx": -0.01,
+      "farthestPx": 7.27,
+      "shareWithin": {
+       "6px": 0.9466,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.099,
+      "middleMost": 0.496,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.35,
+       2.9
+      ],
+      "box": [
+       635,
+       61,
+       869,
+       295
+      ]
+     },
+     "before": {
+      "tailPx": 396,
+      "meanToOneSidePx": -0.04,
+      "farthestPx": 7.27,
+      "shareWithin": {
+       "6px": 0.947,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.101,
+      "middleMost": 0.496,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.35,
+       2.9
+      ],
+      "box": [
+       635,
+       61,
+       869,
+       295
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9222,
+      "read": 9222,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "50206e2f36fcc15beaefa1121e052b6ea746ac84cb0919fd4b26907385909ba7",
+      "before": "40897fe8d8e2ff5adec9e93b1169a168a75b841106668aeae66423a0a63487ba",
+      "bare": "60341eaef7f634f569399e4c6f0eda2e02f9c67ee4752e0a11e31c1ca0ff85d2",
+      "none": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "over": "a5ab868f96a7d90c336ac250726b0e596a8783b27cfea64ecb61f8ef61631bcd",
+      "overBare": "4c5619b7aff18dbbe0179a7db514880af56d230fd5fb306a20ca7f1da9a4ea73"
+     }
+    },
+    "3.75": {
+     "joint": 1,
+     "bendDeg": 35.5,
+     "tailAcrossAJoint": false,
+     "afterDiffersFromBeforePx": 0,
+     "after": {
+      "tailPx": 400,
+      "meanToOneSidePx": -0.01,
+      "farthestPx": 7.4,
+      "shareWithin": {
+       "6px": 0.94,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.096,
+      "middleMost": 0.497,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.5,
+       3.05
+      ],
+      "box": [
+       649,
+       53,
+       883,
+       287
+      ]
+     },
+     "before": {
+      "tailPx": 400,
+      "meanToOneSidePx": -0.01,
+      "farthestPx": 7.4,
+      "shareWithin": {
+       "6px": 0.94,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.096,
+      "middleMost": 0.497,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       3.5,
+       3.05
+      ],
+      "box": [
+       649,
+       53,
+       883,
+       287
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 9222,
+      "read": 9222,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "602b2d7b077aa176f6f943ad5fe9a0c6864e73bf0950e6c75baa0cf0f25c0021",
+      "before": "602b2d7b077aa176f6f943ad5fe9a0c6864e73bf0950e6c75baa0cf0f25c0021",
+      "bare": "60341eaef7f634f569399e4c6f0eda2e02f9c67ee4752e0a11e31c1ca0ff85d2",
+      "none": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "over": "322801de06413d98cbbc1d3a1c24680756342bfa0d17e3376f389cf6b4dfd796",
+      "overBare": "4c5619b7aff18dbbe0179a7db514880af56d230fd5fb306a20ca7f1da9a4ea73"
+     }
+    },
+    "5.3": {
+     "joint": 2,
+     "bendDeg": 103.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 794,
+     "after": {
+      "tailPx": 259,
+      "meanToOneSidePx": 0.23,
+      "farthestPx": 6.09,
+      "shareWithin": {
+       "6px": 0.9884,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.435,
+      "middleLeast": 0.101,
+      "middleMost": 0.366,
+      "middlePlaces": 47,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.2,
+       4.75
+      ],
+      "box": [
+       788,
+       0,
+       1022,
+       223
+      ]
+     },
+     "before": {
+      "tailPx": 398,
+      "meanToOneSidePx": 33.45,
+      "farthestPx": 58.64,
+      "shareWithin": {
+       "6px": 0.0,
+       "9px": 0.0,
+       "12px": 0.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.0,
+      "middlePlaces": 47,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.2,
+       4.75
+      ],
+      "box": [
+       788,
+       0,
+       1022,
+       223
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5531,
+      "read": 5500,
+      "share": 0.9943952269029108,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "47c2cdadcb782f4deaa10665f7f53fdcf104da10501df08439cfc34ca3ae13b5",
+      "before": "d18409b60aef07da850de2221fce0f166489be36d7afc27889eb1ad28d88865c",
+      "bare": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "none": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "over": "8dcd8d4e96e11e877c8c91d9f1f550f36f85645fd759ffc0d9fffe08f3e43f3d",
+      "overBare": "60341eaef7f634f569399e4c6f0eda2e02f9c67ee4752e0a11e31c1ca0ff85d2"
+     }
+    },
+    "5.5": {
+     "joint": 2,
+     "bendDeg": 103.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 735,
+     "after": {
+      "tailPx": 259,
+      "meanToOneSidePx": 2.25,
+      "farthestPx": 7.92,
+      "shareWithin": {
+       "6px": 0.9537,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.57,
+      "middleLeast": 0.096,
+      "middleMost": 0.301,
+      "middlePlaces": 35,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.25,
+       4.8
+      ],
+      "box": [
+       794,
+       10,
+       1028,
+       244
+      ]
+     },
+     "before": {
+      "tailPx": 399,
+      "meanToOneSidePx": 9.49,
+      "farthestPx": 37.34,
+      "shareWithin": {
+       "6px": 0.1328,
+       "9px": 0.2556,
+       "12px": 0.3659
+      },
+      "strongest": 0.642,
+      "middleLeast": 0.0,
+      "middleMost": 0.0,
+      "middlePlaces": 35,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.25,
+       4.8
+      ],
+      "box": [
+       794,
+       10,
+       1028,
+       244
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5531,
+      "read": 5531,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "fcda6d75e62dffafbac4b8f5a5f14084718e8c2b429372d8dd29080e21df23bf",
+      "before": "3cfaab91e6d554dfb5bf3dececb4d42b989ced9ddb532a0b21ccb91659711a47",
+      "bare": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "none": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "over": "f717d9f5d520fe5d3f0d7f970e973b1c9063a4e0e3f1f47343365aaa082cb3bd",
+      "overBare": "60341eaef7f634f569399e4c6f0eda2e02f9c67ee4752e0a11e31c1ca0ff85d2"
+     }
+    },
+    "5.65": {
+     "joint": 2,
+     "bendDeg": 103.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 437,
+     "after": {
+      "tailPx": 352,
+      "meanToOneSidePx": 0.42,
+      "farthestPx": 7.16,
+      "shareWithin": {
+       "6px": 0.9517,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.093,
+      "middleMost": 0.433,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.4,
+       4.95
+      ],
+      "box": [
+       798,
+       25,
+       1032,
+       259
+      ]
+     },
+     "before": {
+      "tailPx": 399,
+      "meanToOneSidePx": 1.28,
+      "farthestPx": 21.32,
+      "shareWithin": {
+       "6px": 0.604,
+       "9px": 0.7343,
+       "12px": 0.807
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.0,
+      "middleMost": 0.433,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.4,
+       4.95
+      ],
+      "box": [
+       798,
+       25,
+       1032,
+       259
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5531,
+      "read": 5531,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "cdff7ebfacb7d7114abe20b353c28f2837f9ff964a300db53e603452f2d01b86",
+      "before": "4db95c400637a03581d56ef4d16c356fcccaa16c667a292758d9282daa1cdb57",
+      "bare": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "none": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "over": "9bae85a6dfc35f16981369fd032890b7cd22f9207cf27b3cf0e21d72c58b64e4",
+      "overBare": "60341eaef7f634f569399e4c6f0eda2e02f9c67ee4752e0a11e31c1ca0ff85d2"
+     }
+    },
+    "5.8": {
+     "joint": 2,
+     "bendDeg": 103.1,
+     "tailAcrossAJoint": true,
+     "afterDiffersFromBeforePx": 120,
+     "after": {
+      "tailPx": 381,
+      "meanToOneSidePx": 0.05,
+      "farthestPx": 7.29,
+      "shareWithin": {
+       "6px": 0.9396,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.639,
+      "middleLeast": 0.161,
+      "middleMost": 0.493,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.55,
+       5.1
+      ],
+      "box": [
+       802,
+       41,
+       1036,
+       275
+      ]
+     },
+     "before": {
+      "tailPx": 400,
+      "meanToOneSidePx": 0.11,
+      "farthestPx": 7.29,
+      "shareWithin": {
+       "6px": 0.94,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.639,
+      "middleLeast": 0.097,
+      "middleMost": 0.493,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.55,
+       5.1
+      ],
+      "box": [
+       802,
+       41,
+       1036,
+       275
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5531,
+      "read": 5531,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "fb133043eb1c8ec929560b576433600d7babd584a0a80b26bfa4ddcbbc89aa46",
+      "before": "e1db03048c2ce8e772f8d42b608d0f70532ed61b53f401ed6c94fc4e985e7f3f",
+      "bare": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "none": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "over": "263cb11c319d79aa3b8fec92a669e56c96ee0bcd3d0730a467f80a16cfca9622",
+      "overBare": "60341eaef7f634f569399e4c6f0eda2e02f9c67ee4752e0a11e31c1ca0ff85d2"
+     }
+    },
+    "5.95": {
+     "joint": 2,
+     "bendDeg": 103.1,
+     "tailAcrossAJoint": false,
+     "afterDiffersFromBeforePx": 0,
+     "after": {
+      "tailPx": 397,
+      "meanToOneSidePx": -0.02,
+      "farthestPx": 7.38,
+      "shareWithin": {
+       "6px": 0.9395,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.096,
+      "middleMost": 0.5,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.7,
+       5.25
+      ],
+      "box": [
+       807,
+       56,
+       1041,
+       290
+      ]
+     },
+     "before": {
+      "tailPx": 397,
+      "meanToOneSidePx": -0.02,
+      "farthestPx": 7.38,
+      "shareWithin": {
+       "6px": 0.9395,
+       "9px": 1.0,
+       "12px": 1.0
+      },
+      "strongest": 0.5,
+      "middleLeast": 0.096,
+      "middleMost": 0.5,
+      "middlePlaces": 60,
+      "ofTheRimsColourPx": 0,
+      "ofTheBrightColourPx": 0,
+      "stretchL": [
+       5.7,
+       5.25
+      ],
+      "box": [
+       807,
+       56,
+       1041,
+       290
+      ]
+     },
+     "readThrough": {
+      "passed": true,
+      "pairs": 5531,
+      "read": 5531,
+      "share": 1,
+      "run": 0,
+      "faults": [],
+      "palette": "default"
+     },
+     "sha256": {
+      "after": "5d85f5aa3bfa01310b5b96ff95a8a41a9263ed514500132a5e3800d4b52615dd",
+      "before": "5d85f5aa3bfa01310b5b96ff95a8a41a9263ed514500132a5e3800d4b52615dd",
+      "bare": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "none": "c4f2a089066813c7f2064497d9e1dbcffe7c6ffa08df4064256658dc3efa430f",
+      "over": "0e282c7794634ae2bce6dab7c78b4f879fc56dc94d1a5402c3c0f5f7108a4cb1",
+      "overBare": "60341eaef7f634f569399e4c6f0eda2e02f9c67ee4752e0a11e31c1ca0ff85d2"
+     }
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "assets-src/fx-quarrel/proof/Dusk Knight - The tail of a bolt of several pieces, before beside after, line A, the palest paving, computer, 100 and 300 percent - main 7e5612b0 - 2592x2892.png",
+   "bytes": 1391794,
+   "sha256": "4c3ca926bdc1cb95f0270b5bd5f094bd3a2c9e6b2e6bfb923e682660d527c489",
+   "size": [
+    2592,
+    2892
+   ]
+  },
+  {
+   "file": "assets-src/fx-quarrel/proof/Dusk Knight - The tail of a bolt of several pieces, before beside after, line B, the palest paving, computer, 100 and 300 percent - main 7e5612b0 - 2592x2890.png",
+   "bytes": 1137597,
+   "sha256": "ceb234529bf5aeabfd5ad9871140847891cb383710301fef79f841ab157288a6",
+   "size": [
+    2592,
+    2890
+   ]
+  },
+  {
+   "file": "assets-src/fx-quarrel/proof/Dusk Knight - The tail of a bolt of several pieces, before beside after, line A again, the darkest floor, computer, 100 and 300 percent - main 7e5612b0 - 2592x2882.png",
+   "bytes": 1315227,
+   "sha256": "4e468b7dc1dc9bf55adde1612762507ff120d5918c9124f844a79937468e9a7b",
+   "size": [
+    2592,
+    2882
+   ]
+  }
+ ]
+}

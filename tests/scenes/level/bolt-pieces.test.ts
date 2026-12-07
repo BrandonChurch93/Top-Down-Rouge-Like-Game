@@ -19,6 +19,7 @@
 // No number of the game is typed: every length is the knight's radius, the counts and the ways are the test's own.
 import { describe, expect, it } from 'vitest';
 import { ZOOM_NONE, addHazard, pieceStrays, thingOf } from '../../../src/sim/contract/index';
+import type { WorldItem } from '../../../src/contracts/world';
 import type { Hazard, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { riderRadius } from '../../../src/scenes/level/kinds';
@@ -272,5 +273,128 @@ describe('a bolt the rules lay as several pieces is one thing of the picture', (
       expect(got.map((o) => o.id)).toEqual(live.map((h) => h.id));
       for (const o of got) expect(o.boltPath).toBeUndefined();
     }
+  }, TEST_MS);
+});
+
+// THE TWO NUMBERS OF THE ONE LINE (the round after T53; src/contracts/world.ts, WorldItem.boltTold and
+// WorldItem.boltOver; the marks' painter's R-BOLT-1 and R-BOLT-2; the lead's yes of Dec 6, 2026, 2:25 PM MT:
+// the words are the contract's to type, the scene's to write, the marks' painter's to read).
+//  - boltTold: "how far the tell of the thing's FIRST piece has run, a share from 0 to 1, as `t` is of an
+//    item's own tell; 1 from the tick that piece is live, and after it is over and out of the state. The same
+//    number on every item of the thing in one picture";
+//  - boltOver: "the count of the thing's pieces, from its first and with no piece skipped, that are over and
+//    out of the state ... 0 while the first piece stands. A piece over before one that comes earlier in the
+//    list is not counted until those before it are over";
+//  - "Absent: an item with no `boltPath`".
+/** The two numbers of an item as a painter reads them. */
+const toldOf = (o: DrawItem): number | undefined => (o as unknown as WorldItem).boltTold;
+const overOf = (o: DrawItem): number | undefined => (o as unknown as WorldItem).boltOver;
+/** The pieces of the made bolt, from its first and none skipped, that are over at the tick `t` of its flight. */
+function overAt(t: number): number {
+  let n = 0;
+  while (n < AT.pieces && t >= offOf(n)) n++;
+  return n;
+}
+/** The items of a thing in a picture: its pieces on the ground and its shot. */
+const itemsOfBolt = (list: readonly DrawItem[]): DrawItem[] => list.filter((o) => (o.kind === 'shot' || o.kind === 'hazard') && o.line !== true);
+
+describe('the two numbers of a bolt drawn as one line (WorldItem.boltTold, WorldItem.boltOver)', () => {
+  it('RED FIRST: in the tell every piece says how far the FIRST piece\'s tell has run, the first piece\'s own `t`, and that no piece is over', () => {
+    for (const way of WAYS) {
+      const { state, model } = bed();
+      const bolt = lay(state, way, true);
+      const first = bolt.pieces[0]!;
+      const runs: number[] = [];
+      for (let i = 0; i < AT.tell; i++) {
+        model.tick(state, []);
+        for (const alpha of ALPHAS) {
+          const got = marks(model.list(state, alpha));
+          expect(got.length).toBe(AT.pieces);
+          // As `t` is of an item's own tell: the share of the first piece's tell run at this picture, read from its two ticks.
+          const want = Math.min(1, Math.max(0, (state.clock.tick + alpha - first.tellAt!) / (first.liveAt - first.tellAt!)));
+          expect(got[0]!.t).toBeCloseTo(want, NEAR);
+          for (const o of got) {
+            expect(toldOf(o)).toBe(got[0]!.t);
+            expect(overOf(o)).toBe(0);
+          }
+          // A piece after the first is told longer: its own `t` is its own and no copy of the number.
+          expect(got[AT.pieces - 1]!.t).toBeLessThan(toldOf(got[AT.pieces - 1]!)! + (alpha === 0 && i === 0 ? 1 : 0));
+          runs.push(toldOf(got[0]!)!);
+        }
+        state.clock.tick++;
+      }
+      // The number runs on with the pictures and is never above a whole.
+      for (let k = 1; k < runs.length; k++) expect(runs[k]!).toBeGreaterThanOrEqual(runs[k - 1]!);
+      expect(runs[runs.length - 1]!).toBeGreaterThan(runs[0]!);
+      expect(Math.max(...runs)).toBeLessThanOrEqual(1);
+    }
+  }, TEST_MS);
+
+  it('RED FIRST: in flight every item of the thing, its shot and the pieces told ahead, says the tell run whole and the count of the pieces over from the first, also with the first piece out of the state', () => {
+    for (const way of WAYS) {
+      const { state, model } = bed();
+      const bolt = lay(state, way, true);
+      for (let i = 0; i < AT.tell; i++) { state.clock.tick = bolt.from - AT.tell + i; model.tick(state, []); }
+      const counts = new Set<number>();
+      for (let t = 0; t < AT.strike; t++) {
+        fly(state, bolt, t, true);
+        model.tick(state, []);
+        for (const alpha of ALPHAS) {
+          const items = itemsOfBolt(model.list(state, alpha));
+          expect(items.filter((o) => o.kind === 'shot').length).toBe(1);
+          for (const o of items) {
+            expect(o.boltPath).toBeDefined();
+            expect(toldOf(o)).toBe(1);
+            expect(overOf(o)).toBe(overAt(t));
+          }
+        }
+        counts.add(overAt(t));
+      }
+      // The made flight holds pictures with none over and with several over: the count is read on both.
+      expect(counts.has(0)).toBe(true);
+      expect(Math.max(...counts)).toBeGreaterThan(1);
+      expect(Math.max(...counts)).toBeLessThan(AT.pieces);
+    }
+  }, TEST_MS);
+
+  it('RED FIRST: no piece is skipped: a piece over before one that comes earlier is not counted until those before it are over; and a spent piece that still stands in the state is over', () => {
+    const { state, model } = bed();
+    const bolt = lay(state, WAYS[0], true);
+    model.tick(state, []);
+    const [first, second] = bolt.pieces as [Hazard, Hazard];
+    // The second piece is out of the state while the first stands told: none is counted.
+    state.clock.tick++;
+    state.hazards = state.hazards.filter((h) => h !== second);
+    model.tick(state, []);
+    const before = marks(model.list(state, ALPHAS[0]));
+    expect(before.map((o) => o.id)).toEqual(bolt.pieces.filter((h) => h !== second).map((h) => h.id));
+    for (const o of before) expect(overOf(o)).toBe(0);
+    // The first is spent and stands in the state still (listed no more): it is over, and the second behind it counts with it.
+    state.clock.tick++;
+    first.phase = 'spent';
+    model.tick(state, []);
+    const after = marks(model.list(state, ALPHAS[0]));
+    expect(after.map((o) => o.id)).toEqual(bolt.pieces.filter((h) => h !== second && h !== first).map((h) => h.id));
+    for (const o of after) {
+      expect(overOf(o)).toBe([first, second].length);
+      expect(toldOf(o)).toBe(1);
+    }
+  }, TEST_MS);
+
+  it('an item with no list says neither number: the pieces with no word of a thing, and a bolt the scene never saw told', () => {
+    const plain = bed();
+    const loose = lay(plain.state, WAYS[0], false);
+    plain.model.tick(plain.state, []);
+    for (const o of marks(plain.model.list(plain.state, ALPHAS[1]))) expect([o.boltPath, toldOf(o), overOf(o)]).toEqual([undefined, undefined, undefined]);
+    fly(plain.state, loose, 0, true);
+    plain.model.tick(plain.state, []);
+    for (const o of itemsOfBolt(plain.model.list(plain.state, ALPHAS[1]))) expect([o.boltPath, toldOf(o), overOf(o)]).toEqual([undefined, undefined, undefined]);
+    const unseen = bed();
+    const bolt = lay(unseen.state, WAYS[0], true);
+    fly(unseen.state, bolt, 1, true);
+    unseen.model.tick(unseen.state, []);
+    const items = itemsOfBolt(unseen.model.list(unseen.state, ALPHAS[1]));
+    expect(items.length).toBeGreaterThan(1);
+    for (const o of items) expect([o.boltPath, toldOf(o), overOf(o)]).toEqual([undefined, undefined, undefined]);
   }, TEST_MS);
 });

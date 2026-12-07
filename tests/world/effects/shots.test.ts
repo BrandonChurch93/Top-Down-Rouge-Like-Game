@@ -245,6 +245,213 @@ describe('the shaft of an arrowed shot (the lead\'s ruling of Dec 5, 2026, 10:07
   });
 });
 
+describe('the tail of a bolt of several pieces (WorldItem.boltPath of the contract\'s 1a9e8d12: the middle line of the one drawn thing, x then y in L, the mouth, each joint once, the far tip; the scene\'s 2533cafe: ONE shot, `flown` along that line; the lead\'s ruling of Dec 6, 2026, 1:00 PM MT, point 5)', () => {
+  type Laid = Part & { p0: number | undefined; p1: number | undefined };
+  const HEIGHT = settingNumber('shot_flight_height_L');
+  const LEN = settingNumber('shot_body_max_len_L') * QUARREL.len;
+  const MOST = settingNumber('shot_tail_len_L');
+  /** A bolt of three pieces by hand: the ways and the lengths are the test's own (a soft bend, then a hard one the other way). */
+  const WAYS = [0.2, 0.8, -0.9];
+  const LONG = [3, 2, 2.5];
+  const MOUTH = { x: 1, y: 2 };
+  const PLACES = [MOUTH];
+  for (let k = 0; k < WAYS.length; k++) PLACES.push({ x: PLACES[k]!.x + Math.cos(WAYS[k]!) * LONG[k]!, y: PLACES[k]!.y + Math.sin(WAYS[k]!) * LONG[k]! });
+  const STARTS = [0, LONG[0]!, LONG[0]! + LONG[1]!];
+  const PATH = PLACES.flatMap((p) => [p.x, p.y]);
+  const pieceAt = (s: number): number => (s < STARTS[1]! ? 0 : s < STARTS[2]! ? 1 : 2);
+  /** The place on the line `s` L from the mouth, and the piece it lies on. */
+  const along = (s: number, k = pieceAt(s)): { x: number; y: number; k: number } => ({ x: PLACES[k]!.x + Math.cos(WAYS[k]!) * (s - STARTS[k]!), y: PLACES[k]!.y + Math.sin(WAYS[k]!) * (s - STARTS[k]!), k });
+  /** The word of this test for an item that carries no list at all (an `undefined` handed here would be taken for the list left out, and the bent one laid). */
+  const NO_LIST = Symbol('no list');
+  const bolt = (flown: number, list: unknown = PATH): WorldItem => {
+    const head = along(flown), was = along(Math.max(0, flown - STEP));
+    const it = shot({ x: head.x, y: head.y, x2: was.x, y2: was.y, angle: WAYS[head.k]!, from: MOUTH, flown });
+    return (list === NO_LIST ? it : { ...it, boltPath: list }) as WorldItem;
+  };
+  const laid = (item: WorldItem): Laid[] => {
+    const parts: Laid[] = [];
+    const sink = {
+      now: RELEASE + 30,
+      add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); },
+      picture: () => undefined,
+    };
+    shotPainter(none)(item, sink as unknown as WorldSink);
+    return parts;
+  };
+  const boxes = (p: Laid[]): Laid[] => p.filter((x) => x.shape === 'box' && x.colour === palette.core);
+  const turns = (p: Laid[]): Laid[] => p.filter((x) => x.shape === 'sector');
+  /** Where a drawn place lies by the line: lowered to the ground, its length from the mouth along the piece `k` and how far beside it. */
+  const byPiece = (x: number, y: number, k: number): { s: number; off: number } => {
+    const dx = x - PLACES[k]!.x, dy = y + HEIGHT - PLACES[k]!.y, c = Math.cos(WAYS[k]!), s = Math.sin(WAYS[k]!);
+    return { s: STARTS[k]! + dx * c + dy * s, off: -dx * s + dy * c };
+  };
+  /** The piece a box lies on: the one it is turned along (the three ways differ). */
+  const pieceOf = (b: Laid): number => WAYS.findIndex((w) => Math.abs(Math.sin(b.rot - w)) < 1e-9 && Math.cos(b.rot - w) > 0);
+  const ends = (b: Laid): { k: number; far: number; near: number; off: number } => {
+    const k = pieceOf(b);
+    const m = byPiece(b.x, b.y, Math.max(0, k));
+    return { k, far: m.s - b.sx / 2, near: m.s + b.sx / 2, off: m.off };
+  };
+  const close = (a: Laid[], b: Laid[]): void => {
+    expect(a.length).toBe(b.length);
+    for (let i = 0; i < a.length; i++) {
+      expect(a[i]!.shape).toBe(b[i]!.shape);
+      expect(a[i]!.colour).toBe(b[i]!.colour);
+      for (const f of ['x', 'y', 'sx', 'sy', 'alpha'] as const) expect(a[i]![f]).toBeCloseTo(b[i]![f], 9);
+      expect(Math.cos(a[i]!.rot - b[i]!.rot)).toBeCloseTo(1, 12);
+    }
+  };
+  /** Where the tail begins, by the build's own rule: at the nock, or at the last joint the missile stands across. */
+  const startOf = (flown: number): number => {
+    const joint = STARTS.filter((s, k) => k > 0 && s < flown).at(-1);
+    return joint !== undefined && joint > flown - LEN / 2 ? joint : flown - LEN / 2;
+  };
+
+  it('is laid as with no list, part for part, while its whole reach lies on one piece: a list of one piece, a bent list before its first joint, and well past a joint', () => {
+    close(laid(bolt(1.2, PATH.slice(0, 4))), laid(bolt(1.2, NO_LIST)));
+    close(laid(bolt(1.2)), laid(bolt(1.2, NO_LIST)));
+    close(laid(bolt(STARTS[1]! + 1)), laid(bolt(STARTS[1]! + 1, NO_LIST)));
+    close(laid(bolt(0.1)), laid(bolt(0.1, NO_LIST)));
+  });
+
+  it('BENDS WITH THE LINE: past a joint by less than it reaches, every part of it lies on the line, turned along the piece it lies on, and none crosses the joint (RED before the build: straight behind the missile, it left the line at the joint)', () => {
+    for (const joint of [1, 2]) {
+      const flown = STARTS[joint]! + 0.4;
+      const t = boxes(laid(bolt(flown)));
+      const on = new Set<number>();
+      for (const b of t) {
+        const e = ends(b);
+        expect(e.k, `a part turned ${b.rot} lies along no piece`).toBeGreaterThanOrEqual(0);
+        on.add(e.k);
+        expect(Math.abs(e.off)).toBeLessThan(1e-9);
+        expect(e.far).toBeGreaterThanOrEqual(STARTS[e.k]! - 1e-9);
+        expect(e.near).toBeLessThanOrEqual(STARTS[e.k]! + LONG[e.k]! + 1e-9);
+      }
+      expect([...on].sort()).toEqual([joint - 1, joint]);
+    }
+  });
+
+  it('reaches back along the line the plan\'s length and no more, from the nock, and from the joint while the missile stands across it (RED before the build)', () => {
+    for (const flown of [STARTS[1]! + 0.1, STARTS[1]! + 0.4, STARTS[1]! + 0.6, STARTS[2]! + 0.05, STARTS[2]! + 0.3, STARTS[2]! + 0.69]) {
+      const t = boxes(laid(bolt(flown))).map(ends);
+      const start = startOf(flown);
+      expect(Math.min(...t.map((e) => e.far))).toBeCloseTo(start - MOST, 9);
+      // no straight part of it before the place it begins (a turn's pull back may leave it short of that place, never past it)
+      expect(Math.max(...t.map((e) => e.near))).toBeLessThanOrEqual(start + 1e-9);
+      expect(t.reduce((sum, e) => sum + e.near - e.far, 0)).toBeLessThanOrEqual(MOST + 1e-9);
+    }
+  });
+
+  // RESTATED BEFORE THE BUILD (the first form asked a part of the tail at every place within its breadth beside the line,
+  // also round the joint; that shape is no shape straight parts and one round part can lay without painting a corner
+  // twice): a bend is turned ABOUT ITS INNER CORNER, so within the turn's own stretch of the line the outer corner is
+  // rounded off and the inner side belongs to the neighbour; there the middle line alone is asked for paint, and the
+  // next test asks that the round part's two sides are the ends of the straight parts it joins. Nowhere twice, as before.
+  it('IS PAINTED ONCE ROUND A BEND AND HAS NO HOLE: every place within its breadth along its reach lies in one part of it, to within one step of its own taper; within a turn\'s own stretch the middle line does (RED before the build)', () => {
+    const inBox = (b: Laid, x: number, y: number, grow: number): boolean => {
+      const dx = x - b.x, dy = y - b.y, c = Math.cos(b.rot), s = Math.sin(b.rot);
+      return Math.abs(dx * c + dy * s) <= b.sx / 2 + grow && Math.abs(-dx * s + dy * c) <= b.sy / 2 + grow;
+    };
+    const inTurn = (t: Laid, x: number, y: number, grow: number): boolean => {
+      const dx = x - t.x, dy = y - t.y, d = Math.hypot(dx, dy);
+      if (d > t.sx + grow) return false;
+      if (d <= Math.abs(grow)) return grow > 0;
+      const a = Math.abs(Math.atan2(Math.sin(Math.atan2(dy, dx) - t.rot), Math.cos(Math.atan2(dy, dx) - t.rot)));
+      // the two straight sides, grown or shrunk by the same hair as the round
+      return d * Math.sin(Math.max(0, a - (t.p0 ?? 0))) <= grow || (a <= (t.p0 ?? 0) && d * Math.sin((t.p0 ?? 0) - a) >= -grow);
+    };
+    for (const flown of [STARTS[1]! + 0.02, STARTS[1]! + 0.3, STARTS[1]! + 0.45, STARTS[1]! + 0.62, STARTS[2]! + 0.02, STARTS[2]! + 0.3, STARTS[2]! + 0.5, STARTS[2]! + 0.66]) {
+      const parts = laid(bolt(flown));
+      const t = boxes(parts), round = turns(parts);
+      for (const r of round) expect(r.colour).toBe(palette.core);
+      const hair = (t[0]!.sy * (1 - QUARREL.tailEndWide)) / QUARREL.tailPieces;
+      const start = startOf(flown), end = start - MOST;
+      const measured = t.map((b) => ({ b, e: ends(b) }));
+      let asked = 0;
+      for (let s = end + 2 * hair; s < start - 2 * hair; s += 0.0037) {
+        const k = pieceAt(s);
+        // the breadth there: that of the part whose stretch of the line holds the place, or of the nearest one
+        let best = measured[0]!, gap = Infinity;
+        for (const m of measured) {
+          if (m.e.k !== k) continue;
+          const g = s < m.e.far ? m.e.far - s : s > m.e.near ? s - m.e.near : 0;
+          if (g < gap) { gap = g; best = m; }
+        }
+        const half = best.b.sy / 2 - hair;
+        const p = along(s, k);
+        // within the stretch of the line a turn takes (the breadth's half times the tangent of half the bend, each side of the joint)
+        const inTurnStretch = [1, 2].some((j) => Math.abs(s - STARTS[j]!) <= (t[0]!.sy / 2 + hair) * Math.tan(Math.abs(WAYS[j]! - WAYS[j - 1]!) / 2) + hair);
+        for (const f of [-1, -0.5, 0, 0.5, 1]) {
+          const x = p.x - Math.sin(WAYS[k]!) * half * f, y = p.y + Math.cos(WAYS[k]!) * half * f - HEIGHT;
+          const cover = t.filter((b) => inBox(b, x, y, hair)).length + round.filter((r) => inTurn(r, x, y, hair)).length;
+          const twice = t.filter((b) => inBox(b, x, y, -hair)).length + round.filter((r) => inTurn(r, x, y, -hair)).length;
+          if (f === 0 || !inTurnStretch) expect(cover, `flown ${flown}: a hole ${s} L from the mouth, ${f} of the half breadth to the side`).toBeGreaterThanOrEqual(1);
+          expect(twice, `flown ${flown}: painted twice ${s} L from the mouth, ${f} of the half breadth to the side`).toBeLessThanOrEqual(1);
+          asked++;
+        }
+      }
+      expect(asked).toBeGreaterThan(400);
+    }
+  });
+
+  it('turns the bend with ONE round part of the tail\'s own colour and paint there, laid under the missile\'s lines, and adds no line of the mark\'s two colours along it or across a joint (the marks painter\'s bound of Dec 6, 2026, 2:48 PM MT) (RED before the build: no part at the bend)', () => {
+    const flown = STARTS[1]! + 0.4;
+    const parts = laid(bolt(flown)), plain = laid(bolt(flown, NO_LIST));
+    const round = turns(parts);
+    expect(round.length).toBe(1);
+    const r = round[0]!;
+    expect(r.colour).toBe(palette.core);
+    expect(r.p0).toBeCloseTo(Math.abs(WAYS[1]! - WAYS[0]!) / 2, 9);
+    expect(r.p1 ?? 0).toBe(0);
+    const t = boxes(parts);
+    expect(r.alpha).toBeLessThanOrEqual(Math.max(...t.map((b) => b.alpha)));
+    expect(r.alpha).toBeGreaterThanOrEqual(Math.min(...t.map((b) => b.alpha)));
+    // as broad as the tail there: its round reaches the tail's two edges and no further
+    expect(r.sx).toBeLessThanOrEqual(t[0]!.sy + 1e-9);
+    expect(r.sx).toBeGreaterThanOrEqual(t.at(-1)!.sy - 1e-9);
+    // IT TURNS ABOUT THE BEND'S INNER CORNER: its point is the inner end corner of the straight part before the joint
+    // and of the one after it, its two sides are their end edges, and its round reaches the tail's outer edge
+    const bend = WAYS[1]! - WAYS[0]!, inner = Math.sign(bend);
+    const pull = (r.sx / 2) * Math.tan(Math.abs(bend) / 2);
+    const before = t.map(ends).filter((e) => e.k === 0), after = t.map(ends).filter((e) => e.k === 1);
+    expect(Math.max(...before.map((e) => e.near))).toBeCloseTo(STARTS[1]! - pull, 9);
+    expect(Math.min(...after.map((e) => e.far))).toBeCloseTo(STARTS[1]! + pull, 9);
+    for (const [k, at] of [[0, STARTS[1]! - pull], [1, STARTS[1]! + pull]] as const) {
+      const c = byPiece(r.x, r.y, k);
+      expect(c.s).toBeCloseTo(at, 9);
+      expect(c.off).toBeCloseTo((inner * r.sx) / 2, 9);
+    }
+    expect(Math.cos(r.rot - (WAYS[0]! + bend / 2 - (inner * Math.PI) / 2))).toBeCloseTo(1, 12);
+    const firstRim = parts.findIndex((p) => p.colour === palette.rim);
+    expect(parts.indexOf(r)).toBeLessThan(firstRim);
+    for (const c of [palette.rim, palette.bright]) expect(parts.filter((p) => p.colour === c).length).toBe(plain.filter((p) => p.colour === c).length);
+    // the missile, its lines and its shadow are those of a shot with no list
+    close(parts.filter((p) => p.colour !== palette.core), plain.filter((p) => p.colour !== palette.core));
+  });
+
+  it('never throws and lays the tail as with no list where the list is no list of places, holds a piece of no length, or is not the line the head stands on', () => {
+    const flown = STARTS[1]! + 0.4;
+    const plain = laid(bolt(flown, NO_LIST));
+    const far = PATH.map((v, i) => (i % 2 === 0 ? v + 40 : v));
+    close(laid({ ...bolt(flown, NO_LIST), boltPath: undefined } as unknown as WorldItem), plain);
+    for (const list of ['line', 7, null, [], [1, 2], [1, 2, 3], PATH.slice(0, 5), PATH.map((v, i) => (i === 3 ? Number.NaN : v)), PATH.map((v, i) => (i === 2 ? 'x' : v)), [...PATH.slice(0, 4), ...PATH.slice(2)], far]) {
+      close(laid(bolt(flown, list)), plain);
+    }
+  });
+
+  it('never throws on a line that turns back on itself or whose pieces are too short to round: straight parts alone there, every number finite', () => {
+    const back = [0, 0, 2, 0, 0.5, 0.0001];
+    const short = [0, 0, 2, 0, 2.01, 0.02, 2.02, 0, 4, 0.3];
+    for (const [list, flown, x, y, way] of [[back, 2.3, 1.7, 0.0001 * (0.3 / 1.5), Math.PI], [short, 2.3, 2 + 0.26, 0.04, 0.15]] as const) {
+      const parts = laid({ ...shot({ x, y, x2: x, y2: y, angle: way, from: { x: 0, y: 0 }, flown }), boltPath: list } as unknown as WorldItem);
+      expect(boxes(parts).length).toBeGreaterThan(0);
+      for (const p of parts) for (const f of ['x', 'y', 'sx', 'sy', 'rot', 'alpha'] as const) expect(Number.isFinite(p[f])).toBe(true);
+    }
+    const parts = laid({ ...shot({ x: 1.7, y: 0, x2: 1.8, y2: 0, angle: Math.PI, from: { x: 0, y: 0 }, flown: 2.3 }), boltPath: back } as unknown as WorldItem);
+    expect(turns(parts).length).toBe(0);
+  });
+});
+
 describe('the painter and the clock', () => {
   it('lays the same parts for the same item and the same moment, twice over and from a fresh painter: nothing of a clock, nothing random', () => {
     const one = sinkOf(RELEASE + 5.25), two = sinkOf(RELEASE + 5.25), three = sinkOf(RELEASE + 5.25);

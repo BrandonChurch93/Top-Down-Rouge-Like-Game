@@ -17,7 +17,7 @@ import {
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import { hazardLookParts } from './kinds';
-import type { BlastBody, DeadBody } from './bodies';
+import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, topOver, turnedBoxOf } from './measure';
 import type { LaidBox } from './measure';
@@ -26,6 +26,7 @@ import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
 import { ShotFlights } from './shot-flights';
 import { BoltPaths, flownBefore, namedAfter, stepOf } from './bolt-paths';
+import type { BoltPath } from './bolt-paths';
 import { GateLeavers } from './gate-leaving';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
@@ -47,6 +48,8 @@ import { aimAngle, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
+import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
+import { musterRowOf } from './muster-band';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
@@ -659,7 +662,9 @@ export class SceneModel {
   private readonly auraBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
   /** The auras of this picture that stand about the body that made them, two numbers each: the hazard's id, its maker's (hazard, auraBegins). */
   private readonly auras: number[] = [];
-  private readonly beforeSolid: { dead: boolean; blast?: true; at: number; solid: number }[] = [];
+  private readonly beforeSolid: { dead: boolean; blast?: true; ash?: true; at: number; solid: number }[] = [];
+  /** The tick of the last clearing of the field the rules said (the event fieldCleared); -1: none. */
+  private fieldClearedAt = -1;
   private readonly markOutset = markOutsetL();
   /** The share a standing solid's part over its foot is seen through at: behind it a mark or a body, and the knight. */
   private readonly seenThrough = solidSeenThroughShare();
@@ -920,6 +925,7 @@ export class SceneModel {
     this.nextEffectId = 1;
     this.flashAt.clear();
     this.moments.reset();
+    this.fieldClearedAt = -1;
     this.props.reset();
     this.brokenProps.reset();
     this.goneBarriers.reset();
@@ -1261,6 +1267,31 @@ export class SceneModel {
       const blast = d.blast;
       if (blast) this.moments.blasted(d.enemyId, d.tick, d.pos.x, d.pos.y, blast.strikeUntil, blast.recoverUntil);
     }
+    // THE CROWD CLEARED AT A BOSS'S WARNING (the lead's row of Dec 6, 2026, 2:14 PM MT; game-plan/
+    // ENEMIES-bosses.md l.67: "every ordinary enemy on the screen dies at once ... each crumples and fades to
+    // grey ash in 0.4 s"): on the tick the rules say the clearing (the event fieldCleared), every body the
+    // state's records say left on that tick with no credit is kept for the ash's time (bodies.ts, AshBody),
+    // before the look below forgets it. Not an elite (the clearing takes none: one that left on that tick
+    // withdrew), not a body of another owner (a boss's helper, a part), not one that perished at its own
+    // blast (it is kept for its card, above).
+    // PICK (the record says no way of leaving: src/sim/contract/types.ts, Departure, holds no word that
+    // tells a body cleared ON the screen, which leaves its gems and turns to ash, from one cleared OFF it,
+    // which leaves nothing, nor from a far removal on the same tick; a NEED of the contract, in the report):
+    // the scene asks the rules' own question of the clearing again (src/sim/boss/index.ts, onScreen: the
+    // body's place nearer the view's middle than half the view and its radius, on each axis), with the
+    // state's view as it stands after the step and the radius the body had at the last tick the scene saw
+    // it alive. The rider's module moves the view before the boss's module clears (MODULE_NAMES), so the
+    // two read one view. To undo: read the record's own word once it has one.
+    if (this.fieldClearedAt === now) {
+      const v = state.view;
+      for (const d of state.departed) {
+        if (d.tick !== now || d.credit || d.owner !== 'enemies' || d.blast !== undefined || ELITE_FORMS.includes(d.form)) continue;
+        const r = this.moments.radiusOf(d.enemyId);
+        if (r === undefined) continue;
+        if (!(Math.abs(d.pos.x - v.x) < v.w / 2 + r && Math.abs(d.pos.y - v.y) < v.h / 2 + r)) continue;
+        this.moments.cleared(d.enemyId, d.tick, d.pos.x, d.pos.y);
+      }
+    }
     // A boss's part that left with its killed boss (T51; bodies.ts, partsFell): kept as a dead body by the
     // frame's record of its leaving, on the step of the kill, before the look below forgets the part.
     this.moments.partsFell(state.departed);
@@ -1560,6 +1591,12 @@ export class SceneModel {
       case 'ringFell':
       case 'bossKilled':
         if (this.ringSeen && this.ringSeen.id === e.fight && this.ringDiedAt < 0) this.ringDiedAt = e.tick;
+        break;
+      // The field's clearing at a boss's warning (src/sim/boss/index.ts, clearField; a lord's the same,
+      // src/sim/boss/lords/frame.ts): the tick is kept, and the bodies it took are read from the state's
+      // records of that tick (tick, below).
+      case 'fieldCleared':
+        this.fieldClearedAt = e.tick;
         break;
       case 'enemyKilled': {
         const body = enemyById(state, e.id);
@@ -2755,8 +2792,8 @@ export class SceneModel {
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
-    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined;
-    it.line = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined;
+    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined;
+    it.line = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -2806,6 +2843,11 @@ export class SceneModel {
     if (this.cutAt < 0 || this.cutFades <= 0) return 0;
     const t = (state.clock.tick + shareOf(state, alpha) - this.cutAt) / this.cutFades;
     return t < 0 || t >= 1 ? 0 : 1 - t;
+  }
+
+  /** The bodies the field's clearing took and that the scene still keeps (bodies.ts, AshBody), the oldest first: for a test and a dev page. */
+  ashes(): readonly AshBody[] {
+    return this.moments.ashes;
   }
 
   /**
@@ -3144,6 +3186,13 @@ export class SceneModel {
     marks.sort((p, q) => underMarks(q) - underMarks(p) || q.liveAt - p.liveAt);
     // The walls a clipped mark is cut by, once for this tick's solids (clipOf).
     this.clipsFor(state, now);
+    // The Fox's dust trail (fox-trail.ts; card LA1 l.175: "a faint dust trail (neutral, not the danger
+    // colour)"): the first thing listed over the floor.
+    // PICK (the lead's yes of Dec 6, 2026, 2:14 PM MT to "laid under every danger mark"; the card names no
+    // place among the floor's own things): under a line's splash, the Level Up ring and the knight's own
+    // shapes of the ground too, as dust of the floor itself: nothing that tells a player a thing is ever
+    // veiled by it. To undo: move this one line.
+    if (fight) this.foxTrail(state, fight, a);
     // A line's splash at a death (kit/REQUESTS.md R108; the lead's mail of Dec 4, 2026, 11:16 AM MT: the
     // Rot's splash at a rotted body's death "is listed UNDER the living bodies and OVER the floor"): the
     // death's burst that says a mutation line (isSplash), here on the floor.
@@ -3183,6 +3232,9 @@ export class SceneModel {
     }
     if (fight) this.wallMarks(state, fight, now, a);
     if (fight) this.gust(state, fight, now, a);
+    // The Muster Line's row where it hurts (muster-band.ts; the lead's rulings of Dec 6, 2026, 3:14 and
+    // 3:19 PM MT): over every mark's fill, the gust's too, and under every body.
+    if (fight) this.musterBands(state);
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
     // 2026, 9:02 AM MT: "those two looks before the bodies"; kinds.ts, GROUND_SHAPE_LOOKS): under every body,
@@ -3387,6 +3439,37 @@ export class SceneModel {
       if (solid >= 0) beforeSolid.push({ dead: false, blast: true, at: k, solid });
       else layBlast(b);
     }
+    // The bodies the field's clearing took at a boss's warning (bodies.ts, AshBody; ENEMIES-bosses.md l.67):
+    // each at the place it left, as itself and as it stood (no `deadAt`: "They do not use their element
+    // deaths"), with the share of the ash's time run (DrawItem.ash): the scene crumples, thins and greys
+    // what is laid for it (table.ts, ashBy).
+    // PICKS (the row, "the scene keeps the picture of each cleared body 0.4 s, crumpling and fading to
+    // grey", names no place in the order and no body without a painter):
+    //  - laid with the dead, after them and after the blasts, under every living body, and on the dead's
+    //    side of a standing solid: the boss that enters walks over the ash. To undo: lay it by its y;
+    //  - a stand-in's body too (the dead of a stand-in are a burst; a cleared body has none): the crowd
+    //    of a dev page crumples as a painted one does. To undo: the lookFor of the dead, here.
+    //  - no mark of health and no status mark is listed for it: it is in no list of the state.
+    const layAsh = (b: AshBody): void => {
+      const it = this.item('enemy', b.id, b.x, b.y, b.radius);
+      it.look = bodyLook(b.body).id;
+      it.form = b.form;
+      it.facing = b.facing;
+      it.speed = 0;
+      it.since = b.since;
+      it.hitAt = b.hitAt;
+      it.ash = clamp01((now + a - b.at) / (b.until - b.at));
+      it.flags |= this.veteranBit(state, b.form);
+      it.picture = this.pictureOf(state, b.form, b.id, fight);
+    };
+    const ashBodies = this.moments.ashes;
+    for (let k = 0; k < ashBodies.length; k++) {
+      const b = ashBodies[k]!;
+      if (now + a >= b.until || !seen(b.x, b.y, b.radius)) continue;
+      const solid = this.solidBehind(b.x, b.y, b.radius, b.air);
+      if (solid >= 0) beforeSolid.push({ dead: false, ash: true, at: k, solid });
+      else layAsh(b);
+    }
     // Lays the standing solid at the place `k` of their order, and after it the dead and the goings before it.
     const layStanding = (k: number): void => {
       const st = standing[k]!;
@@ -3402,6 +3485,7 @@ export class SceneModel {
         if (b.solid !== k) continue;
         if (b.dead) layDead(deadBodies[b.at]!);
         else if (b.blast === true) layBlast(blastBodies[b.at]!);
+        else if (b.ash === true) layAsh(ashBodies[b.at]!);
         else layGoing(this.goings[b.at]!);
       }
     };
@@ -4283,6 +4367,56 @@ export class SceneModel {
   }
 
   /**
+   * THE FOX'S DUST TRAIL (the lead's order of Dec 6, 2026, 1:47 PM MT; card game-plan/boss-cards/
+   * LA1-borderland-keep.md l.175 to l.178): one `warning` of the look `trail`, the marks' painter's row
+   * (src/world/marks/trail.ts), while the fight's bag holds a trail (fox-trail.ts, foxTrailOf: the one reading
+   * of fight.own, by name): `x`, `y` the Runner's shown place in this picture, `size` its body's radius,
+   * `path` the rules' own list. Listed where the Runner's body is not (a body out of the view is not
+   * listed; its dust may lie in it).
+   * WITH NO PAINTER OF THE LOOK NOTHING IS LISTED: the stand-in of a `warning` is a ring of its `size`, a
+   * ring about the Runner that no card names.
+   * PICK (the painter's word is "the Runner's shown place"; a fight whose boss's body is gone from the state
+   * has none): no body, no trail.
+   */
+  private foxTrail(state: State, fight: BossFight, alpha: number): void {
+    const places = foxTrailOf(fight);
+    if (places === null || lookFor('warning', TRAIL_LOOK, '') === null) return;
+    for (const e of state.enemies) {
+      if (e.id !== fight.enemyId) continue;
+      const it = this.item('warning', TRAIL_ID, lerp(e.prev.x, e.pos.x, alpha), lerp(e.prev.y, e.pos.y, alpha), e.radius);
+      it.look = TRAIL_LOOK;
+      it.path = places;
+      return;
+    }
+  }
+
+  /**
+   * THE MUSTER LINE'S ROW, SEEN WHERE IT HURTS (muster-band.ts; card W4, game-plan/ENEMIES-bosses.md l.524):
+   * for each side that is live, ONE band, the capsule that hurts on this tick as the rules hold it: a plain
+   * live danger capsule with no word of a printed mark, under the hazard's own id. Its printed mark, the
+   * floor still to be struck, is listed before it among the marks (hazard). A STAND-IN, never shown as art.
+   * The locked ring's fence is said on it as on every mark of the ground (hazard, fenceOf).
+   */
+  private musterBands(state: State): void {
+    for (const h of state.hazards) {
+      const row = musterRowOf(h);
+      if (row === null) continue;
+      const it = this.item('hazard', h.id, row.x0, row.y0, row.r);
+      it.x2 = row.x1;
+      it.y2 = row.y1;
+      it.form = h.phase;
+      it.t = 1;
+      it.look = hazardLook('capsule', h.class);
+      it.liveAt = h.liveAt;
+      it.endAt = h.endAt;
+      if (this.fenceStands) {
+        const f = this.fence;
+        if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, true) > f.r) it.paintCut = this.fenceCut;
+      }
+    }
+  }
+
+  /**
    * THE RALLYING ROAR'S GUST (the lead's ruling of Dec 5, 2026, 9:29 AM MT, (2), and his order of 2:46 PM
    * MT; card W2, game-plan/ENEMIES-bosses.md l.497 to l.504): one `warning` of the look `gust`, the marks'
    * painter's row (src/world/marks/gust.ts), at the banner's foot. In the Roar's tell: `form` 'tell', `t`
@@ -4467,7 +4601,14 @@ export class SceneModel {
     it.form = h.phase;
     // A piece of a bolt of several, on the ground (its tell): the line of the whole, the same array on each
     // of the thing's pieces and on its shot (kinds.ts, DrawItem.boltPath; bolt-paths.ts).
-    if (!shot && !this.boltPaths.none) it.boltPath = this.boltPaths.of(thingOf(h))?.path;
+    // With it the two numbers of the one line (boltNumbers).
+    if (!shot && !this.boltPaths.none) {
+      const line = this.boltPaths.of(thingOf(h));
+      if (line !== undefined) {
+        it.boltPath = line.path;
+        this.boltNumbers(it, line, now, alpha);
+      }
+    }
     if (printed) it.mark = printed.kind;
     // An aura about the body that made it (kinds.ts, AURA_MARK): where its line begins is said once his small
     // bar is listed (auraBegins), so the hazard and its maker are kept for this picture alone.
@@ -4532,20 +4673,7 @@ export class SceneModel {
       // for one of the field"); none on a boss's mark.
       if (!shot && h.owner === 'enemies' && h.ownerId >= 0) it.maker = h.ownerId;
     }
-    if (h.phase !== 'tell') {
-      it.t = 1;
-    } else if (printed && printed.preview === true) {
-      // A footprint shown ahead of its tell (types.ts l.655, HazardMark.preview: "shown as an outline only
-      // and cannot hurt yet"; the lead's ruling of Dec 3, 2026, 8:14 AM MT: "a preview is drawn whole").
-      // PICK (the seam has no word for an outline only): the mark at the first moment of its tell, `t` 0,
-      // where nothing has grown; the item's `mark` says its kind. A need of the seam: a word.
-      it.t = 0;
-    } else {
-      // The tick its tell began: the one its maker wrote (Hazard.tellAt, H6), else the first the scene saw it.
-      const from = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
-      const span = h.liveAt - from;
-      it.t = span > 0 ? clamp01((now + alpha - from) / span) : 1;
-    }
+    it.t = this.toldShare(h, printed, now, alpha);
     // A spawn mark turns in place over its tell and stands turned through its strike (entry-marks.ts).
     if (spawn) it.angle = spawnMarkTurn(it.t);
     // THE LOCKED RING'S FENCE (fenceOf): on a mark of the ground whose grown circle passes the face, the face
@@ -4560,6 +4688,34 @@ export class SceneModel {
       if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, shape === 'capsule') > f.r) it.paintCut = this.fenceCut;
     }
     return it;
+  }
+
+  /**
+   * How far a hazard's tell has run at a picture, 0 to 1 (the item's `t`): 1 from the tick it is live.
+   */
+  private toldShare(h: Hazard, printed: HazardMark | null, now: number, alpha: number): number {
+    if (h.phase !== 'tell') return 1;
+    // A footprint shown ahead of its tell (types.ts l.655, HazardMark.preview: "shown as an outline only
+    // and cannot hurt yet"; the lead's ruling of Dec 3, 2026, 8:14 AM MT: "a preview is drawn whole").
+    // PICK (the seam has no word for an outline only): the mark at the first moment of its tell, `t` 0,
+    // where nothing has grown; the item's `mark` says its kind. A need of the seam: a word.
+    if (printed && printed.preview === true) return 0;
+    // The tick its tell began: the one its maker wrote (Hazard.tellAt, H6), else the first the scene saw it.
+    const from = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
+    const span = h.liveAt - from;
+    return span > 0 ? clamp01((now + alpha - from) / span) : 1;
+  }
+
+  /**
+   * THE TWO NUMBERS OF A BOLT DRAWN AS ONE LINE (kinds.ts, DrawItem.boltTold and DrawItem.boltOver;
+   * src/contracts/world.ts, the marks' painter's R-BOLT-1 and R-BOLT-2), on an item that carries the line:
+   * the share of the FIRST piece's tell run at this picture, reckoned as that piece's own `t` is (toldShare),
+   * 1 once it is told no more; and the count of the thing's pieces over from its first (bolt-paths.ts).
+   */
+  private boltNumbers(it: DrawItem, line: BoltPath, now: number, alpha: number): void {
+    const first = line.first;
+    it.boltTold = first !== null ? this.toldShare(first, printedOf(first), now, alpha) : 1;
+    it.boltOver = line.over;
   }
 
   /**
@@ -4641,6 +4797,7 @@ export class SceneModel {
     const line = this.boltPaths.of(thing);
     if (line === undefined) return;
     it.boltPath = line.path;
+    this.boltNumbers(it, line, now, alpha);
     if (head.mouth === undefined) it.from = line.mouth;
     if (head.flown === undefined) {
       const flown = this.boltPaths.flownTo(line, head.id, it.x, it.y);
