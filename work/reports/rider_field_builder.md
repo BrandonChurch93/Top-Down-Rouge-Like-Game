@@ -1,3 +1,54 @@
+## Dec 6, 2026, 8:05 PM MT: O931 RETIRED ON MY PICK (prev under a closed gate is ruled as built); the rows of mine in work/OWED.md, where each stands
+
+Branch `agent/rider-field-o447`. THE MEASURED HEAD IS 5a5e58a3a53c91bfb1fd4bcfe145b334549257e0 (one commit over
+the hand-in 701a9955, a test file alone); this report is the one commit over it, no code and no test in it.
+MANIFEST not moved by me. Never rebased, never forced. Free disk 3.5 GB (MEASURED, `df -h`, 8:05 PM).
+
+O931, BUILT ON MY PICK (QUESTION 2 of my mail of 7:51 PM; no answer yet; a wrong pick costs one revert)
+THE ROW: `rider.prev` stands off `rider.pos` while the world is held; mended for the settling alone; "the other
+held states are left as built".
+WHAT STOOD: tests/sim/rider/prev-at-rest.test.ts held four `it.fails` under "WANTED BY THE LEAD'S WORD" (prev
+equal to pos under a closed gate, a state for a state) beside four pins AS BUILT. A wanted test that fails says
+a thing is owed; the lead's ruling of Dec 4, 12:44 AM MT says it is not: no rule of the sim moves, the drawing
+is laid at alpha 1 where the world is held. STATED (read, not run by me here): the ruling as carried in
+src/scenes/level/model.ts (shareOf) and held by tests/scenes/level/stands-at-one.test.ts, both another owner's.
+AS BUILT (5a5e58a3, tests/sim/rider/prev-at-rest.test.ts alone, 12 lines in, 13 out): the four `it.fails` are
+taken out; the four pins AS BUILT stay, not a figure of them moved; the head of the file reads RULED and names
+the ruling and the two places that carry it; one PICK mark fewer in that head (the reading is ruled, no pick).
+No test is weakened: the four taken out were expected to fail and asserted what the ruling refuses.
+MEASURED: `git diff --no-renames --stat 3f299f18 HEAD -- src` prints nothing (no line of src moved since the
+whole run's head).
+THE UNDO: `git revert 5a5e58a3` gives the four wanted tests back.
+
+MEASURED, THE GATES ON 5a5e58a3 (no other run beside it, niced; /tmp/o-box/rt6.log; 7:52:48 to 8:04:23 PM)
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field`: 94 files passed of 94; 2,022 tests: 2,021 passed, 1
+  expected fail, 0 failed, 0 skipped; 654.91 s; exit 0. (Against the whole run's 2,026 of these folders: the
+  four `it.fails` gone, nothing else.) The one expected fail left is tests/sim/rider/way-out-door.test.ts's: MEASURED
+  by `rg -c "it\.fails" tests/sim/rider tests/sim/field` (that file 1, no other file).
+- `npm run build`: exit 0.
+NOT RUN on this head: the whole `npm test` (the last whole run is on 3f299f18, the entry below; over it only
+this one test file moved), the replay of the stored rides, the bots, the play proof.
+
+THE ROWS OF MINE IN work/OWED.md (STATED: read at main d76bc4f5 as merged here; the mapper's lines)
+- O729 (BUILD-32, my two points): not owed. The row itself says "no rev": the answer is as built.
+- O838 (a laid shape carries no key and counts whole behind a wall): its second half (a slow of a clipped shape
+  slowed through a wall) is cured by slowShare (a037789d, received by the lead for the round after T54). Its
+  first half (a LaidShape has no key) waits for an owner who needs it: a contract's word, not mine to type.
+- O931: this entry.
+- O1513 (B PEN 1: the ridge is not asked whether it is the cause of the pen): NOT BUILT, a question to the lead
+  with my pick. The plan (game-plan/ENEMIES-behaviours.md l.564) says "If either fails, go straight to harmless
+  crumble" and names no cause; the PICK in src/sim/rider/way-out.ts ("A barrier alone", 3) errs to the crumble,
+  never to a pen. My pick: close the row as the plan's literal reading; build the cause asking (a second asking
+  with the solids to be left out, the undo way-out.ts names) only on the lead's word or when a ride shows a
+  ridge that never stands on a map.
+- O1701 (nothing of the map stands in the band of the wall while a ring stands): BUILT and in main. MEASURED:
+  `git log -S"function clearBand" -- src/sim/field/index.ts` gives 832499f90 (B BAND 1), and `git merge-base
+  --is-ancestor` says it is in main d76bc4f5; its test is tests/sim/field/ring-band.test.ts (green in the run
+  above, with its folder). The row can close by the mapper's read.
+STILL OPEN WITH THE LEAD: QUESTION 1 of 7:51 PM (the cost of a made door's "none"; my pick: keep (c)).
+UNKNOWN: whether the landed main of T54 is named (no mail of it read by me at this stamp).
+
 ## Dec 6, 2026, 7:50 PM MT: THE WAY OUT'S LIST TYPED BY HazardShape (O1300's named limit); O447 (c) HANDED IN WITH ITS WHOLE RUN; slowShare under the same run
 
 Branch `agent/rider-field-o447`. THE MEASURED HEAD IS 3f299f18779906b89dc3e409ca80eee547c17124; this report is
