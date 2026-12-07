@@ -146,6 +146,163 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE TIDY OF THE STANDARD: a toppled standard is no target from the toppling hit's own tick (LA1 l.148, l.149; the lead's ruling of Dec 7, 2026, 10:10 AM MT, row 4, and word of 11:53 AM MT; written 1:48 PM MT)
+
+Signed J2. Head `3a28b8e23ce8d37ef04650c2be151052f658ceef`, three commits over THE PROOF
+`ff394cad32559e7da7dc7a07aa819ca06509b54c` (handed 11:23 AM MT, received by the lead 11:31 AM MT), before this
+block's own commit. ONE sha of its own over the proof, for the round after J2's. `src/data/MANIFEST.json`
+not moved. No stored ride written. PICKS: none new.
+
+| commit | what |
+|---|---|
+| `e541701dee700fc5c0293632d97a86a1a5d7e916` | RED FIRST: `tests/sim/boss/warlord-standard-target.test.ts`, three tests; MEASURED alone at 11:27:05 AM MT: 2 failed, 1 passed of 3 |
+| `abe8643a2f90adebfd7156218a5813a70ba8b893` | THE CURE: one line (and its comment) in `src/sim/boss/warlord.ts`, `tend`; MEASURED the same file alone: 3 passed of 3 |
+| `3a28b8e23ce8d37ef04650c2be151052f658ceef` | the low line of the scene builder's list: `tests/sim/boss/role-corners.measure.test.ts` l.230 gains `it.edges !== true` |
+
+### The fault and the one line
+
+READ: a hit on the standard goes `boss.damage` -> the role's `hit` -> `tend(false)`, which topples the
+standard on the hit's own tick (`topple`, `sayStand`). The word `targetable` of the part was written only
+by the role's next step (`tend`, `up`). The weapons fire after the role's step, so for the rest of the
+toppling hit's tick a standard at no health was still named a target: a second weapon of the same tick
+spent its hit on it. THE CURE: `part.targetable = false` inside the fall, on the hit's own tick. What
+follows writes the same word every tick it lies, as before. No number of the game typed; no rule added.
+
+### What the test holds (3 tests, `FILE_MS` by name; a fixture, not the real loop)
+
+- the hit that empties the bar topples it, and on that same tick, before any step of the role, it is no
+  target: its health is none, and a second hit of the same tick deals nothing (RED before the cure);
+- a hit that leaves health in the bar topples nothing and leaves it a target (green before and after);
+- while it lies it is no target on any tick, and the tick it stands again it is one, with a full bar
+  (RED before the cure: the first tick it lay).
+
+### MEASURED (each run alone on the machine, niced 15; clock read before each stamp, MT, Dec 7, 2026)
+
+| what | tree | when | result |
+|---|---|---|---|
+| tsc --noEmit | `abe8643a` | 11:27:36 AM | exit 0 |
+| tests/sim/boss | `abe8643a` | 11:27:47 to 11:39:56 AM | 298 files (293 passed, 5 skipped); 4,972 passed, 0 failed, 40 skipped, 10 todo |
+| the quick list | `abe8643a` | 11:40:06 to 11:50:57 AM | 177 files; 1,739 passed, 0 failed, 37 skipped, 4 todo |
+| tests/sim/enemies | `abe8643a` | 11:51:15 to 11:55:41 AM | 185 files; 5,634 passed, 0 failed, 1 skipped, 1 todo |
+| npm run build | `abe8643a` | 11:56:11 to 11:56:37 AM | exit 0; 996 files, 157,869,762 B |
+| tsc --noEmit | `3a28b8e2` | 11:58:07 AM | exit 0 |
+| the corners' measure alone, `LANE_CORNERS=1` | `3a28b8e2` | before 11:59 AM | 6 passed; the printed counts the same before and after the line |
+| tests/sim/boss | `3a28b8e2` | 12:01:47 to 12:13:59 PM | 298 files (293 passed, 5 skipped); 4,972 passed, 0 failed, 40 skipped, 10 todo |
+| the replay, `--twice --all-rates`, 17 rides | `3a28b8e2` | 12:14:13 to 1:30:56 PM | exit 1; 2 of 17 equal to the stored rides; 17 of 17 the same twice (below) |
+| the replay, plain (one play a ride), 17 rides | THE PROOF `ff394cad`, checked out whole, clean | 1:31:31 to 1:46:42 PM | exit 1; 2 of 17 equal to the stored rides; every ride's end as on `3a28b8e2` (below) |
+
+The quick list is `tests/sim/contract tests/sim/integration tests/sim/loop tests/sound
+tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts
+tests/sim/rider/walls-clip.test.ts`. BESIDE THE RUNS: nothing of the machine ran beside the folder's runs, the quick list, the enemies, the build
+or the second replay. Beside the second folder run: two mails. Beside the first replay (77 minutes): mails
+read and answered, this block drafted outside the clone, read-only git calls under `GIT_NO_LAZY_FETCH=1`
+(log, diff, grep, show of main's `warlord.ts`), reads of five files of another head by `gh api` raw, one
+`git merge-file` of three texts outside the clone, and two short reads of `src/data` by python; no node, no
+test, no edit of the tree.
+
+NOT RUN: the whole `npm test` (the lead's rule: no owner runs it before handing in). On `3a28b8e2` the
+quick list, the enemies and the build were not run again: MEASURED, `git diff --name-only abe8643a..3a28b8e2`
+names `tests/sim/boss/role-corners.measure.test.ts` alone, a file of the folder that is skipped unless
+`LANE_CORNERS=1` is set, and the folder and tsc were run again on it. `tools/picks.mjs` not run.
+
+### THE STORED RIDES THIS SHA MOVES (the replay on my own tree; nothing stored)
+
+**THE TIDY MOVES NO STORED RIDE.** MEASURED by two replays on the same joined tree, the tidy's and the
+proof's, the repo's own tool both times (`node tools/replay.mjs`), nothing stored, nothing recorded:
+
+- On `3a28b8e2` (`--twice --all-rates`, alone, 12:14:13 to 1:30:56 PM MT, exit 1): 17 rides played; each
+  ride's two plays give equal checkpoints and the same end (17 of 17); 2 of 17 equal to the stored rides
+  (`replays/la1-1-death-revive.json`, `replays/la1-1-death.json`, at every rate too).
+- On THE PROOF `ff394cad32559e7da7dc7a07aa819ca06509b54c`, checked out whole (status clean before and
+  after; the branch checked out again after), plain, alone, 1:31:31 to 1:46:42 PM MT, exit 1: 2 of 17 equal,
+  the same two.
+- THE TWO SIDE BY SIDE: for all 17 rides the played end is the same in both trees (end hash, steps, last
+  tick, the end's route, gold, level and kills, read from the two records), and the 34 lines of the two logs
+  that name a ride and its first checkpoint off the stored one are the same to the letter, the played
+  hashes with them. So the one line of `tend` changes no ride of the seventeen, `judged/la1-10-all-seed-
+  20261203-ipad.json` among them (the one stored ride that holds a Warlord).
+
+WHY 15 OF 17 ARE OFF THE STORED RIDES, on both trees alike (not this sha's): the joined head `c7b52d26`
+under my work holds no recording of its own yet (the lead, 8:21 AM MT: the boss cure fails 15 of 17 at
+`bossWarning`). 14 first differ at `bossWarning` (world tick 18,000 in la1-1 and la1-10, 12,600 in la1-5 and
+la7-5); `judged/la1-1-none-seed-20261202-phone-sideways.json` first differs at checkpoint 35 of 115,
+`livePlay`, step 14,251, world tick 14,111. Which of the join's movers that last one is: UNKNOWN, not
+probed; it is not J2's (on c2046953, main c1274b26 + J2, that ride played equal: the block below).
+
+A checkpoint of a ride between its first one off and its end was not laid side by side (the tool names
+the first alone); the end hash is the state's whole hash at the ride's last step.
+
+### The corners' measure (the scene builder's line)
+
+`tests/sim/boss/role-corners.measure.test.ts` l.230 counted the scene's items of a card by id and kind. A
+mark listed once more as its edges (`DrawItem.edges`, `src/scenes/level/kinds.ts`) carries the hazard's
+own id and kind, so with the edges listed it would be counted twice. The filter gains `it.edges !== true`.
+The file prints and asserts nothing of that count and runs only with `LANE_CORNERS=1`. MEASURED with the
+switch on, before and after the line: 6 passed, the same printed counts (`MARK_EDGES_LISTED` is off, so no
+such item is listed today).
+
+### THE ONE LOCK, a probe (STATED: an uncommitted probe, removed; no test holds a figure of it)
+
+The lead's question 2 (11:53 AM MT): the one pair of reading C where the rider's reader answered none
+with the Warlord's tell alone and the mark was not the Muster Line: Scimitar Reave, land 1, the plain form,
+seed 20261202, the bed's kiter. The probe ran 11:59:54 AM to 12:01:03 PM MT, alone.
+
+- THE LOCK: tick 11,306; the tell 54 ticks, live 12 (it hurts from tick 11,360). The knight inside the
+  sector (gap none), 1.11 L from the Warlord's centre, 5.64 L from the middle of a ring of 6 L: at the
+  ring's wall. Eight bodies within 3 L of him: the Warlord, the standard, two ogre knights, two boar
+  raiders, two gargoyle hounds, one hound in the tell of a card of its own.
+- WHAT `wayOutOf` ANSWERED: a way. READ: the Reave is laid only where `frame.wayOut` answers true
+  (`warlord.ts`, `if (!frame.wayOut(...)) return plainInstead(...)`), and the Frame's door stores the answer
+  in `bossOwn(fight).way`. At the lock it held `clear` null (he was not over the body) and `place`
+  (9.33, 0.76), 2.72 L from him.
+- WHETHER A RIDE OUT STOOD: YES. From the state at the lock, by the real loop, standing still and 32
+  straight bearings at full tilt until the Reave's end: 15 bearings take no Reave hit (the probe's 79 to
+  236 degrees: along the wall and inward), 17 take it, standing still takes it. Of the 15, 8 take no hit at
+  all; 7 take a guard's Cut-in on the way (the hound's card that was in its tell at the lock: reading C's
+  pair, seen here from the knight's side).
+- WHETHER THE HIT LANDED: YES, in the ride of the bed: tick 11,360, Scimitar Reave, Heavy, raw 23, taken 23.
+- WHY: the kiter steered away from the bodies into the pocket between the Warlord's body and the ring's
+  wall and stood at one place (11.760, -0.691) from tick 11,319 to 11,359, 41 ticks, at full tilt, inside
+  the sector. The reader's none of the proof was asked from that wedge at 11,319, 13 ticks after the lock.
+- SO: no pin by the attack and no fault of J's check at the lock; the bed's rider wedged himself. UNKNOWN
+  whether a player would steer so. A straight bearing is not every ride. Nothing built.
+
+FOR READING C (the lead's word: the check is J's to read first; nothing built by me), said to J and to
+the lead at 12:02 PM MT, STATED of the same probe's count over the proof's 16 rides (lands 1 and 3): the
+longest a guard's shape hurts is 16 ticks (Cut-in; Shield Shove 9, Hook 6); the shortest tell of a mark of
+the Warlord is 54 ticks (Scimitar Reave; Muster Line 72). READ beside it, of
+`src/data/enemy-card-measures.json` (Tell and Strike of each card, in the loop's steps, each rounded up as
+the probe saw them): a guard's card from its start to the end of its hurt is 60 ticks for the Cut-in (it
+hurts from 44 to 60) and for the Shield Shove (from 51 to 60), 48 for the Hook (from 42 to 48). My mail of
+12:02 PM MT said 60 and named the first two; the Hook's 48 is said here.
+
+### TWO ANSWERS THE LEAD ASKED FOR THE HAND-IN (his low mail of 12:55 PM MT)
+
+- MY READING OF A STANDING HAZARD THAT STILL HURTS, in one sentence (`hurtsAt` of
+  `tests/sim/boss/warlord-guards-way-out.test.ts`): a hazard that deals damage (it has no `effect`), whose
+  phase is not `spent` and whose `endAt` is after the tick asked, in its tell or live alike. My measure of
+  reading C counts only those of owner `enemies` whose `ownerId` is a guard the fight ever held, and only
+  while the fight's stage is `fight`.
+- THE DIVE OF ANOTHER BODY AT A BOSS FIGHT'S FIRST STEP (the lords builder's probe, STATED by him): my
+  reading C does NOT read it. READ: my 16 rides begin one tick before the fight's start with no wave on
+  the field, and the measure reads guards' shapes alone, so no hazard of an ordinary enemy can stand in
+  them; at the one lock I probed the only hazard that hurt was the Reave itself (STATED). BY THE PLAN
+  (ENEMIES-bosses.md l.60 "At 1.0 s: the field clears", l.71 "Enemy shots and harmful ground marks still on
+  screen vanish, and marks not yet released are dropped"): a hazard of an ordinary enemy stands rightly in
+  the warning's first second and not after it; a lock of a boss's mark comes after the ring locks at 3.0 s
+  (l.60). So ten steps of a Dive at the warning's first ticks are within the plan; if one of an ordinary
+  enemy still stood at a lock, the clearing should have spent it, and a reader that counts it there is
+  right to count it and shows the clearing's fault. Whether the Dive he saw stood before or after the
+  clearing: UNKNOWN to me, not probed.
+
+### NOT DONE, OPEN
+
+- Reading C: no build before the lead's word.
+- J2b's guards' row, `60fc5684bc1f7aa833973a4150810302f4b6909e` over main `c1274b26`, handed to me at 1:03
+  PM MT: read in part (no fetch), not yet run; by the lead's order of 1:43 PM MT it waits behind the cure
+  of the barrier ids' sign (five signatures; a sha of its own over `e12425d6`, nothing of J2 under it).
+- The merge of a named main under this head: when the lead names it, on a new head, all anew.
+
 ## J2: THE GUARDS' WAY OUT, A PROOF: every card a guard begins asked the way and was answered open (ENEMIES-bosses.md l.485; ENEMIES-behaviours.md l.39; the lead's ruling of Dec 7, 2026, 10:10 AM MT; written 11:22 AM MT)
 
 Signed J2. Head `8d2e8458a27f12fc79465e4cd408f3204f5f2536`, two commits over the handed
