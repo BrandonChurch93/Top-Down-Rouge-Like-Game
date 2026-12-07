@@ -2,6 +2,48 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 12:30 PM MT: the played row of picture memory written on the last cut of T57 (d7f73127)
+
+WHAT IT IS. One commit over the lead's last cut of round T57, head d7f73127aa89c53648ba55b6aedf68e8c096bfc0, tree
+5be938a68bc9ff02fb9cbe61288438c057549111 (both read back before a run; fetched by its full sha, free disk 3.22 GB
+said before). My branch was moved to the cut by a fast forward (e0e33de6 lies inside it). The commit holds three
+paths: pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv and this report. src/data/MANIFEST.json not
+moved. No stored ride moved and none was stored. Ordered by the lead 11:53 AM and 12:02 PM: ledger, ride, ledger.
+
+MEASURED, each alone and niced, nothing beside:
+- ledger (node src/app/doorways/picture-memory.mjs) exit 0, tree clean after it; --check exit 0: base 75.1 MB, the
+  peak 289.1 MB of the ledger's 300 MB.
+- npm run build exit 0: 996 files, 158,165,684 B.
+- the played check with --write, 12:04:17 to 12:28:20 PM: exit 0, 110 clauses PASS, 0 FAIL. The stored ride
+  judged/la1-1-none-seed-20261202-ipad.json (48,197 steps, the capture builder's one recording) ends LA1.1 on
+  victory again: the three reds of the stored kind of the first cut are green.
+- ledger again exit 0, --check exit 0.
+- the quick list, 12:28:49 to 12:29:26 PM: 35 files, 239 passed, 0 failed, 3 expected fail. tsc exit 0.
+
+THE ROW, `played` (what a ride holds beside its land at the highest count of its heavy moments), before and now:
+- wide 108,957,620 to 109,875,124 B (109.0 to 109.9 MB) at pause/pause_build, 917,504 B more.
+- ipad 115,474,356 B at chest/chest_open to 115,896,248 B at end_run_confirm/end_run_confirm (115.5 to 115.9 MB),
+  421,892 B more.
+- phoneUpright 119,984,036 to 120,901,548 B (120.0 to 120.9 MB) at leave_prompt/leave_prompt, 917,512 B more.
+- phoneSideways 117,067,684 to 117,985,188 B (117.1 to 118.0 MB) at end_run_confirm/end_run_confirm, 917,504 B more.
+The `shown` and `ride` lines of the four windows did not move. The cause in three windows is the knight's common
+sheet, 14,843,904 to 15,761,408 B (917,504 B, the 60 wing frames). Why the iPad moved by less and changed its
+moment: UNKNOWN, not looked into. Every figure equals to the byte what the first cut d95c206c measured at
+10:39 AM to 11:02 AM without --write: no row moved between the two cuts.
+
+THE THREE LINES. The danger line of the plan, about 300 MB (game-plan/STORES.md l.175): the ledger's peak 289.1 MB.
+The tripwire 290 for a played ride on the iPad: the highest played figure 245.1 MB (245,093,556 B, the lord's
+Victory on LA1.10, the result's first picture), 44.9 MB under; by the row's own sum (115.9 beside + LA1.10 130.8)
+246.7 MB. The 297 of Dec 6 for painted packs: the LA1 forecast 297.4 to 298.3 MB, as the tsv of the cut already said.
+
+THE PAGE WORD items=hand, on the first cut d95c206c alone (11:02:47 to 11:25:46 AM, a scratch copy of the check,
+in no commit, deleted): the iPad's highest played figure 237.8 MB (237,805,632 B) against 245.1 MB with it off;
+beside the land wide 86.2, ipad 92.0, phoneUpright 95.9, phoneSideways 93.0 MB. STATED: one ride each way, no
+test holds it. Not measured on the last cut.
+
+NOT RUN on this head: npm test whole, draw cost, stand-in, hand-paint, lost-context, the page check.
+Free disk 3.03 GB.
+
 ## Dec 7, 2026, 7:46 AM MT: the hand-in for the round after T56: the lost-context check made firm, over the landed main c1274b26; the played row stands
 
 WHAT IT IS. The landed main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (tree 8119653c) merged under my work (the
