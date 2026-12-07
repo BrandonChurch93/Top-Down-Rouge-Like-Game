@@ -11,6 +11,8 @@ import { bindHud, byKey, count, each, find, kids, setText } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import { bodyLines, relicTags } from '../card-lines';
 import type { Line } from '../card-lines';
+import { CHEST_SHOW_DEPTHS, LOOK } from '../chest-show-look';
+import type { ChestShowShares } from '../chest-show-look';
 import type { RunUi } from '../flow';
 import { standInPart } from '../compose';
 import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
@@ -21,7 +23,7 @@ import { lineCount, needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
 import { designBox, ownMargin } from '../window-rule';
 import { nameOf, words as said } from '../words';
-import { firstChestLesson, layFirstChestLesson } from './g2/first-chest-lesson';
+import { firstChestLesson, firstChestLessonBox, layFirstChestLesson } from './g2/first-chest-lesson';
 
 export const screens = ['chest'] as const;
 
@@ -31,7 +33,7 @@ export const KEY_GOLD = 'run.chest.gold';
 const KEY_WAR = 'run.chest.war_gold';
 export const KEY_REDRAW = 'run.chest.redraw';
 export const KEY_COLLECT = 'run.chest.collect';
-const KEY_SKIP = 'run.chest.skip';
+export const KEY_SKIP = 'run.chest.skip';
 export const REDRAW_DIM_USED = 'run.chest.redraw_dim_used';
 export const REDRAW_DIM_NONE = 'run.chest.redraw_dim_none';
 export type RedrawDim = typeof REDRAW_DIM_USED | typeof REDRAW_DIM_NONE;
@@ -782,12 +784,15 @@ export interface ShowAt {
   gold: number | null;
 }
 
+/** The app's count with the shares the show's look reads beside it (src/ui/chest-show-look.ts `ChestShowShares`), where the app gives them. */
+export type ShowCount = ShowAt & Partial<Omit<ChestShowShares, 'part'>> & { part?: ShowPart };
+
 /**
  * Where the app's count stands, as the app gives it on the run's own words.
  * PICK (the field is the app's to give, src/ui/flow.ts `RunUi`, the apps builder's file): it is read as
  * `chestShow`, by its type here, until `RunUi` names it.
  */
-export const showAt = (ui: RunUi): ShowAt | null => (ui as RunUi & { chestShow?: ShowAt }).chestShow ?? null;
+export const showAt = (ui: RunUi): ShowCount | null => (ui as RunUi & { chestShow?: ShowCount }).chestShow ?? null;
 
 /** The counts of places a chest may hold, rising (the counts of `chest_odds`). */
 export function chestCounts(): number[] {
@@ -864,10 +869,10 @@ function scaleBoxes(list: LayoutElement[], by: number): void {
  * chest holds one, three or five places, of which some may pay gold and show no item.
  * PICK (no file composes the fan or the tiles of another count; RULES.md l.119, rule 30: "the fan of `burst`
  * with `rotate` at the painted spread", the tiles "as high as the piece's own proportion gives"): `n` items
- * stand about the file's middle place on the file's own steps (its step across, its drop and its turn from one
- * place to the next, each side its own), so three stand as composed, one in the middle and five reach two steps
- * out; where they would pass the page's side margin (`Skip`'s left edge, mirrored about the middle) they are
- * made smaller together about the middle, places and pictures alike, until they hold.
+ * stand about the middle of the file's row on the file's own steps (its step across, its drop and its turn from one
+ * place to the next, each side its own), one in the middle and five reaching two steps out, no place on its
+ * neighbour (below); where they would pass the page's side margin (`Skip`'s left edge, and the same room at the
+ * window's other side) they are made smaller together about the middle, places and pictures alike, until they hold.
  * Returns the places, in order; a file's place that is not needed is not shown.
  */
 function spread(elements: LayoutElement[], places: ShowPlace[], n: number): ShowPlace[] {
@@ -882,14 +887,26 @@ function spread(elements: LayoutElement[], places: ShowPlace[], n: number): Show
   const mid = (file - 1) / HALF;
   // The place of the i-th of n on the file's line: the file's middle is the middle of the n.
   const at = (i: number): number => mid + i - (n - 1) / HALF;
-  const cx = along(mid, xs);
   const cy = along(mid, ys);
+  // NO PLACE ON ITS NEIGHBOUR (the lead's ruling of Dec 6, 2026, 10:49 PM MT, F11: "the three items of the burst
+  // do not lie over one another, spread them along the layouts own places so each picture is told apart at the
+  // bursts end"): the places keep the file's line, its order, its drops and its turns, and where two of its
+  // places stand nearer than a place is wide the step between them is the place's width. The row keeps the
+  // middle of the file's own row.
+  const line = Array.from({ length: n }, (_, i) => along(at(i), xs));
+  const across = [0];
+  for (let i = 1; i < n; i++) across.push(across[i - 1]! + Math.max(line[i]! - line[i - 1]!, w));
+  const cx = (line[0]! + line[n - 1]!) / HALF;
+  const half = across[n - 1]! / HALF;
+  // The page's side margin is Skip's left edge, and the same room at the window's other side (the dim layer is the window).
   const skip = byKey(elements, KEY_SKIP)[0];
   const margin = skip === undefined ? null : boxOf(skip)[X]!;
+  const pane = elements.find((el) => el.dim !== undefined && el.dim !== false);
   let by = 1;
   if (margin !== null && cx > margin) {
-    const reach = Math.max(cx - (along(at(0), xs) - w / HALF), along(at(n - 1), xs) + w / HALF - cx);
-    if (reach > cx - margin + HAIR) by = (cx - margin) / reach;
+    const room = pane === undefined ? cx - margin : Math.min(cx - margin, right(pane) - margin - cx);
+    const reach = half + w / HALF;
+    if (room > 0 && reach > room + HAIR) by = room / reach;
   }
   const last = places[file - 1]!;
   const out: ShowPlace[] = [];
@@ -907,9 +924,11 @@ function spread(elements: LayoutElement[], places: ShowPlace[], n: number): Show
     }
     const { el } = place;
     if (Math.abs(by - 1) > HAIR) scaleBoxes(kids(el), by);
-    const x = cx + (along(at(i), xs) - cx) * by;
+    const x = cx + (across[i]! - half) * by;
     const y = cy + (along(at(i), ys) - cy) * by;
-    el.box = [onHalf(x - (w * by) / HALF), onHalf(y - (h * by) / HALF), w * by, h * by];
+    // On the half pixel, and never over the place before it by the rounding.
+    const before = out[i - 1]?.el;
+    el.box = [Math.max(onHalf(x - (w * by) / HALF), before === undefined ? -Infinity : right(before)), onHalf(y - (h * by) / HALF), w * by, h * by];
     const turn = along(at(i), turns);
     if (Math.abs(turn) > HAIR) el.rotate = turn; else delete el.rotate;
     delete el.hidden;
@@ -919,6 +938,9 @@ function spread(elements: LayoutElement[], places: ShowPlace[], n: number): Show
   return out;
 }
 
+/** The place of the chest each row stands for: a place that pays gold locks as any does and shows no item. */
+const placesOf = (overlay: ChestOverlay): number[] => overlay.places.map((p, i) => (p.kind === 'gold' || p.item === null ? -1 : i)).filter((i) => i >= 0);
+
 /**
  * The show's items on a file that holds places for them: each rank the chest brings, in the places' order, as
  * its item's picture. A place that has not begun to lock stands unframed where its tile will stand
@@ -926,18 +948,18 @@ function spread(elements: LayoutElement[], places: ShowPlace[], n: number): Show
  * PICK (no line says what a place shows between the stream and its own lock): its picture, without the frame. A chest with a change ready has no place before the choice and shows no item (addendum 030,
  * rule 6: "the items are not drawn until the choice is made").
  */
-function bindShowItems(elements: LayoutElement[], overlay: ChestOverlay, rewards: Reward[], at: ShowAt | null): boolean {
+function bindShowItems(elements: LayoutElement[], overlay: ChestOverlay, rewards: Reward[], at: ShowAt | null): { framed: boolean; stand: LayoutElement[] } {
   const places = showPlaces(elements);
-  if (places.length === 0) return false;
+  if (places.length === 0) return { framed: false, stand: [] };
   const framed = places.some((p) => p.art !== p.el);
-  // The place of the chest each row stands for: a place that pays gold locks as any does and shows no item.
-  const of = overlay.places.map((p, i) => (p.kind === 'gold' || p.item === null ? -1 : i)).filter((i) => i >= 0);
+  const of = placesOf(overlay);
   const locked = at?.locked ?? overlay.places.length;
-  spread(elements, places, rewards.length).forEach((place, i) => {
+  const stand = spread(elements, places, rewards.length);
+  stand.forEach((place, i) => {
     showItem(place.art, rewards[i]!.item);
     if (place.art !== place.el && (of[i] ?? i) >= locked) delete place.el.part;
   });
-  return framed;
+  return { framed, stand: stand.map((place) => place.el) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -998,13 +1020,24 @@ function footGap(elements: LayoutElement[] | undefined): number {
   return boxOf(lower)[Y]! >= bottom(upper) - HAIR ? boxOf(lower)[Y]! - bottom(upper) : 0;
 }
 
+/** The gap under the chest's foot in a file's window and Text size, as the page reads it (`footGap`), for the tests. */
+export const chestFootGap = (file: LayoutFile, sibling?: (moment: string) => LayoutFile | null): number => footGap(sibling?.(PAIR_FILE)?.elements ?? file.elements);
+
 /**
  * Where a file lets the chest end: the foot of the chest's own box in it, lifted until every button of the
- * file that stands under the chest's top, across the landing's span, is `gap` clear of it.
+ * file that stands under the chest's top, across the landing's span, is `gap` clear of it, and the place of the
+ * first chest's lesson with them.
  */
-function footOn(elements: LayoutElement[], chest: LayoutElement, span: number[], gap: number): number {
+function footOn(elements: LayoutElement[], chest: LayoutElement, span: number[], gap: number, file: Pick<LayoutFile, 'shape' | 'text_scale'>): number {
   const buttons = elements.filter((el) => el.pin === undefined && (el.text_key === KEY_COLLECT || el.text_key === KEY_REDRAW || el.text_key === KEY_SKIP));
-  return Math.min(bottom(chest), ...buttons.filter((b) => besideX(boxOf(b), span) && boxOf(b)[Y]! > boxOf(chest)[Y]!).map((b) => boxOf(b)[Y]! - gap));
+  const under = buttons.map(boxOf);
+  // THE FIRST CHEST'S LESSON (the mapper's O1869: on the upright phone at Text 125 the lesson's plate touched
+  // the chest's foot): the plate stands over Skip on the moving parts of the run's first chest (addendum 030,
+  // rule 13), under the chest on the upright phone. Its place counts as a button's does on every file that holds
+  // Skip, the lesson standing or not, so the chest of a window keeps its one line on every chest of every ride.
+  const lesson = firstChestLessonBox(file, elements.find((el) => el.pin === undefined && el.text_key === KEY_SKIP));
+  if (lesson !== null) under.push(lesson);
+  return Math.min(bottom(chest), ...under.filter((b) => besideX(b, span) && b[Y]! > boxOf(chest)[Y]!).map((b) => b[Y]! - gap));
 }
 
 /**
@@ -1025,10 +1058,10 @@ function oneChest(elements: LayoutElement[], file: LayoutFile, sibling: ((moment
   const landing = chestOn(sibling?.(LANDING)?.elements ?? []);
   const span = boxOf((landing ?? own).el);
   const gap = footGap(sibling?.(PAIR_FILE)?.elements ?? file.elements);
-  let foot = footOn(file.elements, chestOn(file.elements)?.el ?? own.el, span, gap);
+  let foot = footOn(file.elements, chestOn(file.elements)?.el ?? own.el, span, gap, file);
   for (const list of lists) {
     const stand = chestOn(list);
-    if (stand !== null) foot = Math.min(foot, footOn(list, stand.el, span, gap));
+    if (stand !== null) foot = Math.min(foot, footOn(list, stand.el, span, gap, file));
   }
   const high = span[W]! * (own.high / own.wide);
   own.el.box = [span[X]!, foot - high, span[W]!, high];
@@ -1059,6 +1092,76 @@ function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
     }
   });
   return under * HALF > wide * high + HAIR;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// THE SHOW'S PAINT (the lead's ruling of Dec 6, 2026, 10:49 PM MT: "YES, WIRE IT, as a working look"; the seam
+// agreed with the apps builder the same night). The light, the coins and the motion of the show are the look's
+// (src/ui/chest-show-look.ts, a pure drawer) and are drawn by the app; the binder names where they lie on the
+// page as laid, and nothing more: a name on an element the file has, or a mark beside one.
+
+/** The kit's name of the open chest, which the files' stand-in is read as (src/ui/compose.ts `standInPart`). */
+const OPEN_CHEST = 'chest.front.open';
+/**
+ * The kit's name of the same chest with its lid half open (the kit builder's KIT 101, his mail of Dec 7, 2026,
+ * 12:27 AM MT: a row of the register, laid by code, screens `chest`, status not approved; shipped in "the open
+ * piece's own box (same width, feet under half a px apart)"). STATED by that mail; no row of this tree holds it
+ * yet, and until one does the lid opens as it did (`layHalfLid`).
+ */
+export const HALF_OPEN_CHEST = 'chest.front.half.not_approved';
+const anyCut = (): boolean => true;
+
+/**
+ * THE HALF-OPEN LID (the ruling's F10: "take the half-open lid when the kit builder has one, else as it is"; the
+ * lead's order of Dec 6, 2026, 11:15 PM MT: "wire the look so that it draws with them when they are bound and as
+ * today when they are not; no file of the kit is yours to bind"): on the lid's first share (the look's
+ * `LOOK.lid.half`) the open chest is the kit's half-open piece, where the register holds one. The element is
+ * given the piece's NAME and nothing else, after the chest has its one size (`oneChest`): it keeps the open
+ * chest's own box, so the chest has one breadth and one foot through the lid (the lead's ruling D40 of 11:37 PM
+ * MT: "hold the half-open piece to the open pieces box"), and it keeps the picture the chest is known by. The
+ * painter lays a piece whole and centred in its box. The name is laid as a part and not as a stand-in's file
+ * name: a name of the kit may hold an underscore, which a file name read with dots for underscores cannot say.
+ */
+export function layHalfLid(chest: LayoutElement | null, at: ShowCount | null, cut: (part: string) => boolean): void {
+  if (chest === null || chest.part !== undefined || at === null || at.part !== LID_PART) return;
+  if (at.step === undefined || at.steps === undefined || !(at.steps > 0) || !(at.step / at.steps < LOOK.lid.half)) return;
+  if (standInPart(chest.picture, anyCut) !== OPEN_CHEST || !cut(HALF_OPEN_CHEST)) return;
+  chest.part = HALF_OPEN_CHEST;
+}
+
+const mark = (depth: string): LayoutElement => ({ name: depth, depth });
+/** The kit's coin, as the counter's file names it. */
+const COIN = 'icon.coin';
+/** The part the lid opens in, by the schedule's word. */
+const LID_PART: ShowPart = 'lid';
+
+/**
+ * WHERE THE SHOW'S PAINT LIES (src/ui/chest-show-look.ts `CHEST_SHOW_DEPTHS`; the composer tells each depth's
+ * place and box, src/ui/compose.ts `Depth`): the chest's own piece; a mark straight over it, under the heading
+ * and the items (where the file holds no chest: under the first item); each item by the chest's place it
+ * stands for, with all it holds; the gold counter, and its coin; a mark straight over the counter, under Skip
+ * and the lesson's plate, so no light lies on a button's words. `stand` and `cards` are in the rewards' order.
+ */
+function layShowDepths(elements: LayoutElement[], chest: LayoutElement | null, stand: LayoutElement[], overlay: ChestOverlay): void {
+  const D = CHEST_SHOW_DEPTHS;
+  const of = placesOf(overlay);
+  const items = stand.filter((el) => el.hidden !== true);
+  stand.forEach((el, i) => { if (el.hidden !== true) el.depth = D.place(of[i] ?? i); });
+  const top = (el: LayoutElement): number => elements.findIndex((t) => find([t], (d) => d === el) !== null);
+  const counter = elements.find((el) => el.pin === undefined && el.hidden !== true && find([el], (d) => d.text_key === KEY_GOLD) !== null);
+  if (counter !== undefined) {
+    counter.depth = D.mid;
+    const coin = find(kids(counter), (d) => d.icon === COIN || d.part === COIN);
+    if (coin !== null) coin.depth = D.coin;
+    elements.splice(elements.indexOf(counter) + 1, 0, mark(D.over));
+  } else elements.push(mark(D.mid), mark(D.over));
+  if (chest !== null && chest.hidden !== true && elements.includes(chest)) {
+    chest.depth = D.chest;
+    elements.splice(elements.indexOf(chest) + 1, 0, mark(D.under));
+  } else {
+    const first = items.map(top).filter((i) => i >= 0).sort((a, b) => a - b)[0];
+    elements.splice(first ?? Math.max(0, elements.findIndex((el) => el.depth === D.mid)), 0, mark(D.under));
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1309,7 +1412,7 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   const rows = rewardRows(elements);
   // The show's items, on a file that holds places for them (chest_burst, chest_lock_in).
   const show = showAt(ui);
-  const tiles = bindShowItems(elements, overlay, rewards, show);
+  const { framed: tiles, stand: risers } = bindShowItems(elements, overlay, rewards, show);
   // The figure. On the summary it is the chest's whole gold. On a file of the show (a file with Skip) it is the
   // share the app's count gives (addendum 030, rule 3); with no word of the app the file shows its moment at its
   // end: the whole where the items stand locked or as cards (chest_lock_in, the peaks), nothing counted before.
@@ -1380,5 +1483,11 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   if ((show as (ShowAt & { part?: ShowPart }) | null)?.part === CALM_PART) for (const el of byKey(elements, KEY_SKIP)) el.hidden = true;
   // The pictures' fields, last: the cards stand where they stay.
   layFields(elements, rows, rewards);
+  // The show's paint, while the app counts a show: the half-open lid in the open chest's box, and the depths of
+  // the light, the coins and the pieces that move. The items are the file's risers or tiles, else its cards.
+  if (show !== null && moving) {
+    layHalfLid(stand, show, isCut);
+    layShowDepths(elements, stand, risers.length > 0 ? risers : rows.filter((_, i) => rewards[i] !== undefined), overlay);
+  }
   return stand;
 }

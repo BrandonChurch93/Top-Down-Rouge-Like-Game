@@ -28,7 +28,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Modules, Sim, State } from '../../../src/sim/index';
 import { find } from '../../../src/ui/bind';
-import { bind, chestOf, rewardRows, showMoment, summaryMoment } from '../../../src/ui/binders/chest';
+import { standInPart } from '../../../src/ui/compose';
+import { bind, chestFootGap, chestOf, rewardRows, showMoment, summaryMoment } from '../../../src/ui/binders/chest';
 import type { ShowAt, ShowPart } from '../../../src/ui/binders/chest';
 import { firstChestLesson, holdsFirstChestLesson } from '../../../src/ui/binders/g2/first-chest-lesson';
 import { CHEST_MOMENTS, FIRST, FIRST_CHEST, platesOf } from '../../../src/ui/binders/teach_captions';
@@ -193,6 +194,45 @@ describe('the first chest\'s lesson on the show', () => {
         expect(ran.stderr.toString()).toContain(`${CHEST_MOMENTS.reveal}_${FAMILIES[0]}.json:`);
       }
     } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, G2_READS_FILES_MS);
+
+  it('THE PLATE STANDS CLEAR OF THE CHEST AS THE PAGE LAYS IT (the mapper\'s O1869): with the window\'s other files to hand the chest stands on its one foot line; the plate shares no ground with it, and a plate under the chest stands the foot\'s own gap under it', () => {
+    const faults: string[] = [];
+    const feet = new Map<string, Set<number>>();
+    let under = 0;
+    const all = carried(SCREEN);
+    const chestIn = (elements: LayoutElement[]): LayoutElement | undefined => elements.find((el) => el.hidden !== true && el.pin === undefined && standInPart(el.picture, () => true) !== undefined);
+    for (const part of parts()) {
+      for (const c of filesOf(showMoment(part, chestOf(sim.state)!))) {
+        const own = all.filter((o) => o.family === c.family && o.size === c.size);
+        const sibling = (moment: string): LayoutFile | null => own.find((o) => o.moment === moment)?.file ?? null;
+        const lay = (ui: Given): LayoutElement[] => {
+          const elements = structuredClone(c.file.elements);
+          bind(elements, { screen: SCREEN, state: structuredClone(sim.state), ui, file: c.file, sibling });
+          return elements;
+        };
+        const elements = lay(given(part));
+        const chest = chestIn(elements);
+        if (chest === undefined) continue;
+        // ONE FOOT: the chest of a window and Text size ends on one line, the lesson standing or seen.
+        const window = `${c.family}${c.size}`;
+        for (const el of [chest, chestIn(lay(given(part, { lessonsSeen: [FIRST_CHEST] })))]) if (el !== undefined) feet.set(window, (feet.get(window) ?? new Set()).add(bottom(el)));
+        const plate = plates(elements)[0]?.plate;
+        if (plate === undefined) continue;
+        const at = `${part} ${c.name}`;
+        if (cross(plate, chest)) faults.push(`${at}: the plate ${JSON.stringify(box(plate))} lies on the chest ${JSON.stringify(box(chest))}`);
+        const across = box(plate)[X]! < right(chest) - NEAR && box(chest)[X]! < right(plate) - NEAR;
+        if (!across || box(plate)[Y]! < box(chest)[Y]!) continue;
+        under++;
+        const gap = chestFootGap(c.file, sibling);
+        if (!(gap > 0)) faults.push(`${at}: no gap is read`);
+        if (box(plate)[Y]! - bottom(chest) < gap - NEAR) faults.push(`${at}: the plate's top ${box(plate)[Y]} stands ${box(plate)[Y]! - bottom(chest)} under the chest's foot ${bottom(chest)}; the gap is ${gap}`);
+      }
+    }
+    for (const [window, lines] of feet) if (lines.size !== FIRST) faults.push(`${window}: the chest ends on ${JSON.stringify([...lines])}`);
+    console.log(`the first chest's lesson and the chest: ${under} files hold the plate under the chest; ${faults.length} faults`);
+    expect(under).toBeGreaterThan(0);
+    expect(faults, faults.slice(0, 16).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 
   it('NO PLATE: a lesson seen, a later chest, no lesson facts, no word of the show, the calm frame, the summary', () => {
