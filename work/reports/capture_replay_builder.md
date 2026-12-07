@@ -7,6 +7,25 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## T55 HAND-IN: ab6d126e OVER MAIN 6315bbcc (the time limits of tests/capture, tests alone); AND THE PLAY RECORD AND THE JUDGED CHECK OF THE LANDED MAIN 6315bbcc (T54); written Dec 6, 2026, 9:03 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+Orders: the lead's 8:19 PM ((1) the play record of the landed main and the judged rides on it, (2) ff343f50 with this main merged under it, ONE sha); the scaffold builder's 8:22 PM (the play record as a file).
+
+**(1) THE LANDED MAIN 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8, tree 4f1f29bd194e754af3acd4f634be8a0a5ec75b18.** MEASURED, each alone, nothing beside it on this machine but what is said, a worktree detached at it, status clean before and after, real node_modules. Free disk 3,514 MB before the fetch (said to the lead first, 8:22 PM); fetched by its full sha.
+- `npm run build` exit 0, 8:22:47 to 8:23:02 PM.
+- `node tools/playproof.mjs --gate 2 --side-by-side` exit 0, 8:23:02 to 8:42:00 PM: "GATE 2 PASS 12 of 12 pairs passed; the real-frames leg: 2 of 2 green, the first-second rule NOT JUDGED: a software card (no --gpu); whether the start's Pause is gone on a real machine is UNKNOWN by this leg; commit 6315bbcc, dist 945 files"; this run 1138 s, the record 1132 s; `dirty` false, `notGreen` false, `pastTime` empty. The dist it carries: 945 files, 145,714,199 bytes, sha256 af79e55b706ba79418f1361d298f3c8e23fc451bc2c27f4c53cf129284d50585. Mailed to the scaffold builder at 8:42 PM (a copy in out/work/mail/play/, 68,511 bytes, sha256 2fc0c25a80a1); he read it and found the dist EQUAL to his own fresh build's (his mail of 8:44 PM, MEASURED by him).
+- `node tools/judged.mjs --check` exit 0, 8:42:27 to 8:51:35 PM: "PASS 37 views of the config found again at their seconds in their replays; 6 of 6 views of a screen stand on the built page in their windows as the config names them; 1 of 1 clips of a route pass their screens into a level on the built page and hold the ride their rule gives". Beside it, said: one call of gh api of about a second (the commits of two paths of tests/ui, for the lead's question of 8:42 PM).
+- DISK: the proof's pictures took 2,103 MB (free 1,403 MB at its end, over the floor of 1 GB); thrown away after (my own, of a landed round; the five records stay): free 3,505 MB.
+
+**(2) THE SHA.** `agent/capture-t54-limits` = ab6d126e5aaa87abf41abc37bbd33a0f5392b4ec (tree 16d26297856f9dd7e254a0435add3e337d225192), pushed and read back by ls-remote. It is ff343f50 with main 6315bbcc merged under it by a merge closed by hand with the trailer. The trailer check `git log 6315bbcc..HEAD --format="%h|%(trailers...)|%s"`: 3 lines (ab6d126e5, ff343f508, a38d70639), none with an empty middle field. Over main: 17 paths, all of tests/capture (1 added, 16 changed), MEASURED by `git diff --name-status`; nothing of src, tools, judged or config. What it is: the block of 8:04 PM below.
+- MEASURED on ab6d126e, alone, nothing beside it: `npx vitest run tests/capture` exit 0, 8:51:48 to 9:02:53 PM: 29 files, 541 passed, 0 failed, 0 skipped (662.81 s). `npx tsc --noEmit -p .` exit 0, 9:02:53 to 9:03:03 PM. Status clean after.
+- NOT RUN: the whole `npm test` (the lead's rule); a build of ab6d126e (no src, tool or data moved over 6315bbcc, whose build stands in dist).
+- PICKS: none new.
+
+**Not mine, said.** tests/ui/ride-list.test.ts and tests/ui/fit/patience.ts (the riders builder's time-limit red of his sixth ride): answered to him and to the lead at 8:42 and 8:43 PM.
+
+**The ogre's look** was stopped by me at 8:21 PM for (1), two of its four clips done and sheeted (Breaker Charge 1, Quake Stomp 1); it goes on after the lead's question on the flash.
+
 ## A LOOK, IN NO ROUND: THE GIANT BOAR RAIDER (LA1.1, THE FIRST BOSS A PLAYER MEETS, AT 5:00), ITS GIANT HOOK AND ITS WARCRY RALLY AT 60 A SECOND ON trial/t54 aa73b7e9; written Dec 6, 2026, 8:09 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 My open row after the fox (the lead's 4:46 PM order: the next open row over the new main; Brandon's "keep working"). Nothing of it is in a commit but this block; no file of the repo moved; the clips, the sheets and the stills lie under out/work/mail/boar/ (git ignores it). The disk line went to the lead at 7:45 PM.
