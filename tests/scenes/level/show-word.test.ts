@@ -9,8 +9,10 @@
 //  - a shape of one step that SAYS THE WORD, caught on the step the world stops, runs out by the gate's
 //    ticks: kept the scene's short time and gone; RED CONTROL, the same shape without the word stands for the
 //    whole stand, as a standing thing's first step must;
-//  - a shape that says the word and whose life is LONGER than the scene's short time runs on by the gate's
-//    ticks too (the word, not its ticks, makes it a show); RED CONTROL, the same without the word stands.
+//  - a shape that says the word and whose life is LONGER than the scene's short time, caught on its last
+//    tick, runs out by the gate's ticks too (the word, not its ticks, makes it a show); RED CONTROL, the same
+//    without the word stands. (Caught with life left it stands with the world: the lead's order of Dec 7,
+//    2026, 2:23 AM MT, show-stands.test.ts.)
 // The rule reads no view: the bed is laid at no view by name. No tick of a life is typed: each is read from
 // the scene's own names and the data.
 import { describe, expect, it } from 'vitest';
@@ -99,32 +101,30 @@ describe('a show that says so (WeaponShape.show)', () => {
     }
   }, TEST_MS);
 
-  it('a show longer than the scene\'s short time that says the word runs on by the gate\'s ticks under a held world; the same without the word stands (RED CONTROL)', () => {
+  it('a show longer than the scene\'s short time that says the word, caught on its last tick, runs out by the gate\'s ticks under a held world; the same without the word stands (RED CONTROL)', () => {
+    // TURNED by the lead's order of Dec 7, 2026, 2:23 AM MT (kinds.ts, SHOW_RUNS_OUT_WHEN; show-stands.test.ts):
+    // a show with life left stands with the world, so the word is read here on the show's LAST tick, where
+    // it has nothing left in the world.
     // Longer than the short time by the kept time: no length of the game typed.
     const life = SHORT + KEPT;
     const bed = begin();
     const said = burst(bed, 1, life, true);
     const silent = burst(bed, 2, life, false);
-    const first = step(bed);
+    let first: DrawItem[] = [];
+    // The loop's bound: the show's own life.
+    for (let n = 0; n < life; n++) first = step(bed);
     const now = bed.state.clock.tick;
-    const left = said.until - now;
-    expect(left).toBeGreaterThan(0);
-    let last = of(first, said.id)!.t;
-    // The loop's bound: what is left of its life, its kept time and two steps over it.
-    for (let n = 1; n <= left + KEPT + 2; n++) {
+    expect(now).toBe(said.until);
+    expect(of(first, said.id)?.endAt).toBeUndefined();
+    // The loop's bound: its kept time and two steps over it.
+    for (let n = 1; n <= KEPT + 2; n++) {
       const list = held(bed, n % 2 === 0);
       const at = `held step ${n}`;
       const item = of(list, said.id);
-      if (n <= left) {
-        expect(item, at).toBeDefined();
-        expect(item!.endAt, at).toBeUndefined();
-        expect(item!.t, at).toBeCloseTo((now + n - said.from) / (said.until - said.from));
-        expect(item!.t, at).toBeGreaterThan(last);
-        last = item!.t;
-      } else if (n <= left + KEPT) {
+      if (n <= KEPT) {
         expect(item, at).toBeDefined();
         expect(item!.t, at).toBe(1);
-        expect(now - item!.endAt!, at).toBe(n - left);
+        expect(now - item!.endAt!, at).toBe(n);
       } else {
         expect(item, at).toBeUndefined();
       }
