@@ -1289,6 +1289,23 @@ export type HazardEffect = (typeof HAZARD_EFFECTS)[number];
 export const HAZARD_CLIPS = ['walls'] as const;
 export type HazardClip = (typeof HAZARD_CLIPS)[number];
 
+/**
+ * The words of a hazard that is seen to the end of its strike (Hazard.seen):
+ *  - 'hurting': its maker laid it to be seen to its end; its hit has not landed.
+ *  - 'spent': its hit landed, or its group's: it is seen and hurts no more.
+ */
+export const HAZARD_SEENS = ['hurting', 'spent'] as const;
+export type HazardSeen = (typeof HAZARD_SEENS)[number];
+
+/** One figure of a row a hazard lays (Hazard.figures): whose walk it wears, and where it stands. */
+export interface HazardFigure {
+  /** The catalogue's id of the enemy whose walk the figure wears (as Enemy.body), never a shown name. */
+  body: DataId;
+  /** Its ground point in the world, in L. */
+  x: number;
+  y: number;
+}
+
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
 export interface Hazard {
   id: number;
@@ -1442,6 +1459,59 @@ export interface Hazard {
    * clause more in pieceStrays.
    */
   pieceOf?: number;
+  /**
+   * THE FIGURES OF A ROW (the round after the round after T53; the lead's yes of Dec 6, 2026, 3:19 PM MT
+   * to the scene builder's muster row: "for each guard that shows, the data id of its look and its
+   * place"; the scene builder's key, with `body` for his `look`; the second boss roles' builder's yes of
+   * 3:23 PM MT). The plan, game-plan/ENEMIES-bosses.md: l.522, the Tell ("Six spectral guards form side
+   * by side in one straight row along the wall behind the Warlord"); l.524, the Strike ("where the
+   * round wall cuts the row short, those beyond the wall do not show" and "They are a formation effect,
+   * not helpers"); l.526 ("the spectral guards are the guards' own walk poses with a pale wash").
+   * On a hazard that lays a row of figures alone (today W4 Muster Line, each side's hazard its own
+   * guards): the figures that SHOW on this tick, in their order along the row from the aisle outward;
+   * those beyond the round wall are left out. Each says `body`, the catalogue's id of the enemy whose
+   * walk the figure wears (as Enemy.body, never a shown name), and `x`, `y`, its ground point in the
+   * world, in L. Given from the tick the tell begins to the hazard's end (the second boss roles'
+   * builder's pick: the row forms at the start wall in the tell, l.522), and written anew by its maker on
+   * each tick the row moves. A figure says no way: the march's way is the mark's own.
+   * Absent on every other hazard: a reader then draws the band alone, as before the key. No reader of
+   * the rules reads it: a figure hurts nothing and is no body, no helper and no count toward a cap; the
+   * hazard hurts by its shape as it did. It is for the picture alone: the scene lays each figure as a
+   * body of that look and washes it. Hashed where given (rule 5 of hash.ts: an absent key is not hashed),
+   * the list in the order it stands (rule 3: a figure has no id). The guard is figureStrays of
+   * figures.ts; the bed asks it of every ride.
+   * PICK (game-plan/ENEMIES-bosses.md l.524, "those beyond the wall do not show", names no row of
+   * which none shows): an empty list is let stand, no figure shows on this tick, and a reader draws the
+   * band alone as where the key is absent. To undo: one clause more in figureStrays.
+   */
+  figures?: HazardFigure[];
+  /**
+   * SEEN AND HURTING NO MORE (the lead's order of Dec 6, 2026, 3:30 PM MT on the lords builder's finding
+   * of 3:28 PM MT: the rider spends a `once` hazard at its landed hit and a spent hazard leaves the
+   * lists, so the fan of V1 Gate Sweep and the beam of F1 left the floor bare for the rest of their
+   * strike). The plan, game-plan/ENEMIES-lords.md: l.34 ("One damage event per card, even if more than
+   * one patch overlaps the rider or the rider re-enters"); l.389 ("sweeps the marked angle at steady
+   * pace; only the beam hurts"): the hit is one, and the strike goes on to its end before his eyes.
+   * A word of HAZARD_SEENS, on a `once` hazard alone:
+   *  - 'hurting': written by its maker when it lays the hazard: it is to be seen to the end of its
+   *    strike, whether its hit lands or not. Until the hit it is a hazard as any other.
+   *  - 'spent': written by the rider's rule, and by no other hand, in the place of the phase 'spent', on
+   *    the tick its hit lands or its group is spent (H2, `group`): it is seen and hurts no more. Its phase
+   *    stays what it was and goes on as its maker moves it; it keeps its id, its mark and its place in
+   *    the list; its maker goes on writing its shape; and it ends as it ended before the key, at `endAt`
+   *    or when its maker ends it. The word never goes back to 'hurting'.
+   * Who reads what: whoever asks whether a hazard can hurt (the rider's hurt, the spending of a group, a
+   * rider's way out, a bot) reads 'spent' as a hazard that is spent, by seenSpent of seen.ts, the ONE
+   * reading; the scene and the painters read it as ground that is live still, and may show that its
+   * hurt is spent. sweepStrays, frontStrays and every other guard go on being asked of it.
+   * Absent = as before: a `once` hazard is spent by its landed hit and leaves the lists at the clean-up.
+   * Hashed where given (rule 5 of hash.ts: an absent key is not hashed). The guard is seenStrays of
+   * seen.ts; the bed asks it of every ride.
+   * PICK (game-plan/ENEMIES-lords.md l.34 names the one damage event and nothing of the mark after
+   * it): the key says no tick of the hit; a painter that must know since when asks one key more. To
+   * undo: nothing of this key; a key beside it.
+   */
+  seen?: HazardSeen;
 }
 
 // ---------------------------------------------------------------------------------------------------
