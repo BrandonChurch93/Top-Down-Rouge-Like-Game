@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 6, 2026, 10:18 PM MT: THE HAND-IN OF THE READING BY TYPE, 9874b2afb1623e418b6c1b802045ca279ab8ca64 over main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (T54 landed), with its whole run
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE SHA: 9874b2afb1623e418b6c1b802045ca279ab8ca64, the merge of main 6315bbcc (the lead's mail of 8:19 PM MT) into `agent/world-floors`, pushed 8:21 PM MT. The merge went by itself. Trailer check `git log 6315bbcc..HEAD`: 11 commits, none with an empty trailer field (MEASURED).
+- WHAT IT HOLDS FOR A ROUND, one piece: 9e31e6ec, `src/world/floors/ring-wall.ts` reads `WorldItem.solids` and `gates` by the contract's type (no cast, no form of its own), red first in `tests/world/floors/ring-wall.test.ts`. The rest over main is sheets and their scripts (the floor answer 0d035eeb, the ninth and tenth sheet of land 2's rim), which ride no round.
+- MEASURED ON THIS TREE, the run ALONE on my machine, niced, nothing beside it and no edit of the tree while it ran: tsc exit 0 (8:21 PM MT); `npm test` whole, 8:30:29 PM to 10:17:40 PM MT: 1,882 files: 1,876 passed, 0 failed, 6 skipped; tests 30,631 passed, 35 expected fail, 143 skipped, 16 todo; exit 0. `npm run build` exit 0. `git status` clean after it. Free space after the run 1,774 MB.
+- THE DISK: before the fetch 1,812 MB; I threw away 470 MB of my own old scratch stills (/tmp and `out/work/floors` of landed rounds: mend-pair, rim-eighth, rim-ninth; no file of the repo); the fetch by full sha and the merge took 390 MB.
+- O1700 (the mapper's note of 8:44 PM MT): my side, no piece of the ring laid over the foot of a listed solid, rode T54 in a8faeb7e and is on main. NOT BUILT, not mine: no file under `src/scenes` fills `solids` on the wall's item, so in the game the wall still stands over a pillar's foot (MEASURED by rg on this tree). Said to the mapper.
+- NEXT, my pick said to the lead at 8:21 PM MT: O1362, the threshold of land 1's two gates toned toward the wall's own stone and its near edge broken, by script, a sheet first, no take.
+
 ## Dec 6, 2026, 7:44 PM MT: THE TENTH SHEET OF LAND 2'S RIM (the lead's word of 7:30 PM MT): take 10 of the right side cut in scratch, the join of two strips mended. WORKING, not approved; nothing cut into a piece, nothing packed, the rim rides nothing
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
