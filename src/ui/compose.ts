@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type Inked, type PlateWords } from './strip-words';
+import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -1030,15 +1030,36 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // A plate whose row of the register names how many times its word's size it stands high is laid so, its top edge kept
   // (the lead's rulings of Dec 6, 2026, 7:21 AM MT on the strip "Escaping"; src/ui/strip-words.ts `tallPlates`): the figure is the row's `words_tall`, read here and typed nowhere.
   const tallOf = (el: LayoutElement): number | null => (rowOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 })?.row as { words_tall?: number } | undefined)?.words_tall ?? null;
-  // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, about its own middle
-  // (the lead's order of Dec 6, 2026, 12:03 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
+  // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, upward alone (its foot kept, the piece over it giving the rows)
+  // (the lead's orders of Dec 6, 2026, 12:03 and 2:20 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
   const pictureHigh = (part: string, state?: string): number | null => rowOf(COMMITTED, { part, ...(state !== undefined ? { state } : {}), pt: 1 })?.row.size[1] ?? null;
   const tall = tallPlates(tallKinds(slotsClear(carried), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
-  const plated = platedWords(
+  const platedAs = platedWords(
     tall,
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
     (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
   );
+  // Then a boss's name and its plate: the plate as wide as the name and the carry's margin, a name too wide for the bar on two lines on a bar-wide plate
+  // one line higher, what hangs under the plate moved with its foot (the lead's ruling of Dec 6, 2026, 5:41 PM MT; src/ui/strip-words.ts `namePlates`).
+  /** The lines a trial box is told so that the breaker wraps the words in it: more than one. */
+  const WRAPPED = 2;
+  const wideOf = (el: LayoutElement): { said: string; wide: number; size: number; weight: number; line: number } | null => {
+    const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    if (said === null || el.size === undefined || measure === null) return null;
+    const size = sizeAt(el, platedAs);
+    return { said, wide: measure(said, size), size, weight: textPaint(el.style).weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+  };
+  const named = namePlates(platedAs, wideOf);
+  // Then the got-away notice and its plate: the plate as wide as its sentence and the carry's margin, a sentence too wide for the bar on the lines the record's breaker
+  // makes of it on a bar-wide plate as high as its lines, the bar moved with its foot (the lead's order of Dec 6, 2026, 7:30 PM MT; src/ui/strip-words.ts `noticePlates`).
+  const plated = noticePlates(named, (el) => {
+    const of = wideOf(el);
+    if (of === null) return null;
+    // The lines of the sentence in a room: one where the room holds it, else the breaker's on a box of that width (two lines told, so the words wrap).
+    const linesIn = (room: number): number => (of.wide <= room ? 1 : (linesTold({ ...el, box: [0, 0, room, of.line * WRAPPED], lines: WRAPPED, break: el.break ?? 'sentence' }, named, of.said) ?? [of.said]).length);
+    return { ...of, linesIn };
+  });
   const clearIn = (el: LayoutElement, box: Rect) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box);
   // The strip's rooms end where the PAINT ends (the lead's rule of Dec 6, 2026, 1:48 AM MT; `paintedClear`): the part as the register lays it on its box.
   const paintedIn = (el: LayoutElement, box: Rect, on?: string) => paintedClear(layPart(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box), box, clearIn(el, box), on);
@@ -1071,7 +1092,21 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const drawn = layPart(COMMITTED, { part, pt: 1 }, { x: 0, y: 0, width: side, height: side });
     return drawn.kind === 'whole' ? drawn.width : side;
   };
-  const file = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: aloneWide(iconPart(el.icon), el.icon_h ?? el.box[3]! / 2) }));
+  const lined = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: aloneWide(iconPart(el.icon), el.icon_h ?? el.box[3]! / 2) }));
+  // Then the pictures before a plate's words stand with the words, as one group, in the middle of the plate, and a word on more lines
+  // than one by its ink up and down (the lead's order of Dec 6, 2026, 4:12 PM MT on the mount's plate; `plateGroups`): the lines are the breaker's.
+  const linesIn = (el: LayoutElement): GroupLines | null => {
+    const said = saidOf(el);
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    if (said === null || el.size === undefined || measure === null) return null;
+    const [size, weight] = [sizeAt(el, lined), textPaint(el.style).weight];
+    const lines = linesTold(el, lined, said) ?? [said];
+    const starts = lines.map((line) => wordInk(line, size, weight)?.left ?? 0);
+    const ends = lines.map((line) => measure(line, size) - (wordInk(line, size, weight)?.right ?? 0));
+    return { lines, starts, ends, size, weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+  };
+  // A picture is drawn where its file is told below (an item's own file, whole): every other is the stand-in plate alone and no ink of a group.
+  const file = plateGroups(lined, linesIn, (el) => el.picture !== undefined && el.fit === FIT_WHOLE && el.crop === undefined && itemOf(el.picture) !== null);
   const items: Item[] = [];
   /** The depths a binder named (`LayoutElement.depth`), and what waits to be laid at one (`at_depth`), in the file's order. */
   const depths: Depth[] = [];

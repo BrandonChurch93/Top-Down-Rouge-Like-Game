@@ -764,6 +764,48 @@
         "cap.round": {}
       }
     },
+    "kit/cap.stick.webp": {
+      "of": "assets-src/ui-kit/original/cap.stick.cap.webp",
+      "of_sha256": "92023fe79dbf0891d1785747f0f56d2de8e3abb8566c111ca76ec2af041ad17e",
+      "from": [
+        313,
+        323
+      ],
+      "scale": 0.3157894736842105,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "teach_captions/teach_ride_controller_computer_t150",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          313,
+          99
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          323,
+          102
+        ]
+      ],
+      "size": [
+        99,
+        102
+      ],
+      "rows": {
+        "cap.stick": {}
+      }
+    },
     "kit/card.frame.dark.png": {
       "of": "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png",
       "of_sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",

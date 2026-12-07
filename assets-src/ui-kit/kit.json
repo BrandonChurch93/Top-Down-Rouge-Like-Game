@@ -835,6 +835,17 @@
       "original": "original/cap.small.cap.webp",
       "sha256": "e3d30b5a69eaf1b63c1d572afd16a9deeb1ac44cb74ecfb549bcaf8cd8224582"
     },
+    "cap.stick": {
+      "kind": "piece",
+      "size": [
+        313,
+        323
+      ],
+      "status": "passed",
+      "source": "references/kit/parts/cap.stick.cap.webp",
+      "original": "original/cap.stick.cap.webp",
+      "sha256": "92023fe79dbf0891d1785747f0f56d2de8e3abb8566c111ca76ec2af041ad17e"
+    },
     "cap.trigger.wide": {
       "kind": "plate",
       "size": [
