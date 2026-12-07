@@ -35,8 +35,9 @@ PROOF = os.path.join(HERE, 'proof')
 STEM = f"Dusk Knight - A hit on a {WHO} the ice holds, the body free, held, hit, and the hit with its flash held back by the page, Flashing on and reduced"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # THE SHEET'S OWN, no number of the game: the box cut round the body's ground point, in L each way and how far over it
-# its middle lies; the enlarged cell; a pixel is NEAR WHITE where its darkest channel is at least this.
-SIDE_L, LIFT_L, LARGE, NEAR_WHITE = 1.6, 0.35, 3, 230
+# its middle lies; the enlarged cell; a pixel is BLOWN OUT where its L* is at least this (a measure by lightness: the
+# lead's ruling of Dec 6, 2026, 10:52 PM MT; the count of before, darkest channel at least 230, reads 0 for a warm white).
+SIDE_L, LIFT_L, LARGE, BLOWN_L = 1.6, 0.35, 3, 90
 PAD, GAP = 10, 16
 GROUND, WORDS = (24, 24, 26), (236, 236, 236)
 WINDOWS = {'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone', 'wide': 'computer', 'ipad': 'iPad'}
@@ -52,16 +53,27 @@ def stop(why):
 
 
 def light(im):
-    """(mean L* of the picture, share of its pixels that are near white), each of the inner half of the box: the body."""
+    """(mean L* of the picture, share of its pixels that are blown out: L* at least BLOWN_L), each of the inner half of the box: the body."""
     a = np.asarray(im.convert('RGB'), dtype=np.float64)
     h, w = a.shape[:2]
     a = a[h // 4: h - h // 4, w // 4: w - w // 4]
-    near = float((a.min(axis=2) >= NEAR_WHITE).mean())
     c = a / 255
     lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
     y = lin @ np.array([0.2126, 0.7152, 0.0722])
     l = np.where(y > 216 / 24389, 116 * np.cbrt(y) - 16, y * 24389 / 27)
+    near = float((l >= BLOWN_L).mean())
     return round(float(l.mean()), 1), round(near * 100, 1)
+
+
+def hexa(rgb):
+    return f'#{rgb:06X}'
+
+
+def colour_read(said):
+    """The colour the game lays a hit's shape in, as the tool read it of the page (the setting HitFlash_rgb, addendum 047)."""
+    if said.get('pulse') is None:
+        stop('the stills name no colour of the hit: made by a tool of before the wiring of addendum 047')
+    return hexa(said['pulse'])
 
 
 def main():
@@ -99,7 +111,7 @@ def main():
                 continue
             crops[name] = im.crop((x, y, x + side, y + side))
             l, near = light(crops[name])
-            facts[name] = {'file': os.path.basename(s['file']), 'sha256': s['sha256'], 'tick': s['tick'], 'box': [x, y, side, side], 'meanL': l, 'nearWhitePct': near}
+            facts[name] = {'file': os.path.basename(s['file']), 'sha256': s['sha256'], 'tick': s['tick'], 'box': [x, y, side, side], 'meanL': l, 'blownPct': near}
         laid = D.measure(crops['hit'], crops['withheld'])
         beside = D.measure(crops['hit'], crops['held']) if 'held' in crops else None
         own = c['flashesAtBody']
@@ -108,7 +120,7 @@ def main():
                 'stills': facts, 'flashLaidPx': {'differ': laid[0], 'seen': laid[1]}, 'hitBesideHeldPx': None if beside is None else {'differ': beside[0], 'seen': beside[1]}}
         cases.append(case)
         title = f"{window}, Flashing {word}: tick {hit['tick']}, body {hit['id']}, key {hit['key']}, hit by {hit['weapon']}; of {hit['tried']} hit(s) on a held body the scene handed {'this one WITH the flash' if hit['flash'] else 'NOT ONE with the flash'}; the painter laid at his place: {', '.join(own) if own else 'no flash'}; the hit's tick is {flash}."
-        lines.append(f"{window}, Flashing {word}: " + '; '.join(f"{n} mean L* {v['meanL']}, near white {v['nearWhitePct']} %" for n, v in facts.items()) + f"; the flash as laid: {laid[0]} px differ, {laid[1]} seen" + ('' if beside is None else f"; hit beside held: {beside[0]} px differ, {beside[1]} seen") + (f"; no cell of {', '.join(off)}: the view went on with the knight and the body's box was no longer whole in the window" if off else '') + '.')
+        lines.append(f"{window}, Flashing {word}: " + '; '.join(f"{n} mean L* {v['meanL']}, blown out {v['blownPct']} %" for n, v in facts.items()) + f"; the flash as laid: {laid[0]} px differ, {laid[1]} seen" + ('' if beside is None else f"; hit beside held: {beside[0]} px differ, {beside[1]} seen") + (f"; no cell of {', '.join(off)}: the view went on with the knight and the body's box was no longer whole in the window" if off else '') + '.')
         cells = []
         for name, what in STILLS:
             if name in crops:
@@ -139,7 +151,7 @@ def main():
         y += r.height + GAP
     words = [
         f"THE REAL LEVEL: land 1, {said['level']}, as the game draws it in the bodies' page (the game's painted floor, marks, knight and weapons), seed {said['seed']}, the starter that chills ({said['starter']}), the page's rider ({said['rider']}), the knight kept alive; {said['page']}. The rules were ridden to their first hit on a regular {WHO} THE ICE HOLDS well inside the view (the first of at most {said['tries']} such hits that the scene handed its painter with the flash). Every cell is the body's own box of {SIDE_L} L, cut from the game's window at 100 percent.",
-        "WHAT THE GAME LAYS OF THE FLASH is counted as the difference of the hit's tick as the game lays it and the same tick with every shape of a flash held back by the page; near white: a pixel whose darkest channel is at least " + str(NEAR_WHITE) + ", counted in the inner half of the box (the body).",
+        "WHAT THE GAME LAYS OF THE FLASH is counted as the difference of the hit's tick as the game lays it and the same tick with every shape of a flash held back by the page. " + f"BLOWN OUT: a pixel whose L* is at least {BLOWN_L}, a measure by lightness (the lead's ruling of Dec 6, 2026, 10:52 PM MT; the count of before, a pixel whose darkest channel is at least 230, reads 0 for a warm white whose blue is 222), counted in the inner half of the box (the body). THE COLOUR OF THE HIT'S SHAPE, READ of the page's painters: {colour_read(said)}, the setting HitFlash_rgb (src/world/bodies/plan.ts, hitPulseRgb; kit/addenda/047-a-hits-pulse-is-warm-white.md); under reduced the same colour at the capped share.",
         "MEASURED: " + ' '.join(lines),
         "THE PLAN: game-plan/ENEMIES-animation.md l.87, \"enemies play a 0.05 s HitFlash and recoil\", and l.112, \"HitFlash lasts 0.05 s\"; game-plan/BALANCE-build.md l.94 (LR80), \"When a regular or an elite freezes, its body and all its clocks stop\"; the plan names no other look of a hit on a frozen body.",
         "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): not yet said: the sheet is looked at whole first.",
@@ -160,7 +172,7 @@ def write(said, cases, body, words, fault=None):
     file = f"{STEM}, {windows}, {S.main_of()} - {out.width}x{out.height}.jpg"
     size = S.write(out, os.path.join(PROOF, file))
     record = {'tree': said['tree'], 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'], 'part': PART, 'seed': said['seed'], 'level': said['level'], 'starter': said['starter'], 'rider': said['rider'],
-              'from': said['from'], 'within': said['within'], 'tries': said['tries'], 'boxL': SIDE_L, 'nearWhiteFrom': NEAR_WHITE, 'seenOver': D.SEEN, 'cases': cases, 'sheet': file}
+              'from': said['from'], 'within': said['within'], 'tries': said['tries'], 'boxL': SIDE_L, 'hitColour': colour_read(said), 'blownFromL': BLOWN_L, 'seenOver': D.SEEN, 'cases': cases, 'sheet': file}
     name = f'held-hit-{PART}.json'
     json.dump(record, open(os.path.join(PROOF, name), 'w'), indent=1)
     open(os.path.join(PROOF, name), 'a').write('\n')

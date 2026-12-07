@@ -82,11 +82,15 @@ describe("the Greatsword's reach: the rules' own wedge, filled, for the item the
     expect(fill.shapes.length).toBeGreaterThan(0);
     expect(fill.pictures).toEqual([]);
     expect(seen).toEqual([]);
-    for (const state of ['live', undefined, 'tell']) {
+    // RESTATED Dec 6, 2026, 6:02 PM MT (the tell before the hit, the lead's row of 5:41 PM MT): this clause named `tell` among the states the cut is laid
+    // for, when no shape of the Greatsword was ever in that phase; the weapons builder now lists one, and it is not the cut (weapons.test.ts holds that).
+    for (const state of ['live', undefined]) {
       const cut = run(paint, item({ ...WEDGE, state } as Partial<WorldItem>), 100);
       expect(cut.shapes).toEqual([]);
     }
-    expect(seen.map((s) => s.who)).toEqual(['greatsword', 'greatsword', 'greatsword']);
+    expect(seen.map((s) => s.who)).toEqual(['greatsword', 'greatsword']);
+    expect(run(paint, item({ ...WEDGE, state: 'tell' }), 100).shapes).toEqual([]);
+    expect(seen.length).toBe(2);
     // another geometry under the same look and word: nothing
     expect(run(paint, item({ ...WEDGE, shape: 'circle', state: REACH_STATE }), 100).shapes).toEqual([]);
   });

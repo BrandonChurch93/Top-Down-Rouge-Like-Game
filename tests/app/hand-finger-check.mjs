@@ -21,7 +21,17 @@
 //      controller, on every shape"): the mouse moved over a card, the fact `ui().handFocus` says that card;
 //      moved off every control, it says nothing; a key pressed, it says what the keys' focus is on
 //      (`window.game.focus()`); and none of it chooses;
-//   7. a tap, down and up at once, chooses: the choice is told.
+//   7. a tap, down and up at once, chooses: the choice is told;
+//   8. THE MOUSE (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release
+//      on the same card"): the mouse pressed on a card and held chooses nothing at the press, and released
+//      off that card it chooses nothing;
+//   9. with `--choose=mouse` the choice of 7 is the mouse's: pressed on the card and held it chooses nothing,
+//      and its release on the same card chooses.
+//  10. THE BANISH PROMPT'S TWO BUTTONS (the lead's ruling of Dec 6, 2026, 9:25 PM MT, on reader 6's table 27:
+//      "the panel's CANCEL and BANISH at the finger down" is a fault): the prompt opened by taps (the Banish
+//      tool, then a card), a finger down on CANCEL and held answers nothing, and its lift cancels with the
+//      charge unspent; opened again, a finger down on BANISH and held answers nothing, slid off and lifted
+//      it answers nothing, and a tap on BANISH banishes: the prompt closes and the charge is spent.
 // Last line: `hand-finger: PASS` or `hand-finger: FAIL`; exit code 0 only on PASS.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -75,6 +85,8 @@ const WATCH_SCRIPT = `(() => {
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? null;
 const only = arg('window') ?? WINDOW;
 const stills = arg('stills');
+/** Who makes the one choice of the check: the finger (as it stood) or the mouse. */
+const chooseBy = arg('choose') ?? 'finger';
 
 ensureBuilt();
 const site = await serveDist();
@@ -113,6 +125,7 @@ try {
       cards: hand === null ? null : JSON.stringify(hand.cards),
       charges: state === null ? null : JSON.stringify(state.charges),
       part: (ui.handMoment ?? null) === null ? null : ui.handMoment.name,
+      ask: hand === null ? null : hand.banishAsk,
       detail: ui.handDetail ?? null,
       paused: state !== null && state.run.pause !== null,
       pictures: window.__handFinger.pictures,
@@ -260,12 +273,100 @@ try {
   say(focus !== null && focus.keys === true, `${name}: a key pressed: the fact says what the keys' focus is on (${focus?.keysOn}: ${JSON.stringify(focus?.keysSaid ?? null)})`);
   say(focus !== null && focus.after.part === 'rest' && same(focus.before, focus.after), `${name}: the focus chose nothing (${JSON.stringify(focus === null ? null : { part: focus.after.part, hand: focus.after.hand })})`);
 
-  // 7. A tap chooses.
-  let tap = null;
+  // 8. The mouse pressed on a card and released off it.
+  let press = null;
+  if (focus !== null && focus.places.on !== null && focus.places.off !== null && await atRest()) {
+    const before = await read();
+    await page.mouse.move(focus.places.on.x, focus.places.on.y);
+    await page.mouse.down();
+    await pictures(AFTER);
+    const held = await read();
+    await page.mouse.move(focus.places.off.x, focus.places.off.y);
+    await page.mouse.up();
+    await pictures(AFTER);
+    press = { before, held, after: await read() };
+  }
+  say(press !== null && press.held.part === 'rest' && same(press.before, press.held),
+    `${name}: the mouse pressed on ${LAST_CARD} and held chose nothing at the press (${JSON.stringify(press === null ? null : { part: press.held.part, hand: press.held.hand })})`);
+  say(press !== null && press.after.part === 'rest' && same(press.before, press.after),
+    `${name}: the mouse released off the card chose nothing (${JSON.stringify(press === null ? null : { part: press.after.part, hand: press.after.hand })})`);
+
+  // 10. The Banish prompt's two buttons under the finger.
+  const BANISH_TOOL = 'run.card.tool_banish';
+  const CONFIRM = 'run.card.banish_confirm';
+  const CANCEL = 'run.card.cancel';
+  /** The prompt stands (or, `up` false, is gone) and the hand takes a press. */
+  const prompt = (up) => until(`the Banish prompt ${up ? 'up' : 'gone'}`, (want) => {
+    const s = window.game.state();
+    const o = s ? s.run.overlay : null;
+    return !!o && o.kind === 'hand' && s.run.pause === null && (o.banishAsk !== null) === want && s.run.gateTick >= o.inputFrom && window.game.controls().some((b) => b.id === (want ? 'run.card.cancel' : 'card:0'));
+  }, up, FOCUS_MS);
+  /** The prompt opened as a player opens it: a tap on the tool, a tap on a card. */
+  const openPrompt = async () => {
+    if (!await atRest()) return false;
+    await finger('pointerdown', BANISH_TOOL);
+    await finger('pointerup', BANISH_TOOL);
+    await pictures(AFTER);
+    await finger('pointerdown', LAST_CARD);
+    await finger('pointerup', LAST_CARD);
+    return prompt(true);
+  };
+  let panel = null;
   if (tool !== null && tool.fault === undefined && await atRest()) {
     const before = await read();
-    await finger('pointerdown', FIRST_CARD);
-    await finger('pointerup', FIRST_CARD);
+    const up = await openPrompt();
+    await pictures(AFTER);
+    await finger('pointerdown', CANCEL);
+    await pictures(AFTER);
+    const held = await read();
+    await finger('pointerup', CANCEL);
+    const gone = await prompt(false);
+    const cancelled = await read();
+    const again = await openPrompt();
+    await pictures(AFTER);
+    await finger('pointerdown', CONFIRM);
+    await pictures(AFTER);
+    const heldOn = await read();
+    await finger('pointermove', CONFIRM, 2);
+    await finger('pointerup', CONFIRM, 2);
+    await pictures(AFTER);
+    const slidOff = await read();
+    await finger('pointerdown', CONFIRM);
+    await finger('pointerup', CONFIRM);
+    const done = await prompt(false);
+    panel = { before, up, held, gone, cancelled, again, heldOn, slidOff, done, after: await read() };
+  }
+  const asks = (r) => r !== undefined && r.ask !== null && r.ask !== undefined;
+  say(panel !== null && panel.up && panel.again, `${name}: the Banish prompt opens by a tap on the tool and a tap on ${LAST_CARD} (${JSON.stringify(panel === null ? null : { first: panel.up, again: panel.again })})`);
+  say(panel !== null && panel.up && asks(panel.held), `${name}: a finger down on CANCEL and held answers nothing (${JSON.stringify(panel === null ? null : { ask: panel.held.ask })})`);
+  say(panel !== null && panel.gone && !asks(panel.cancelled) && same(panel.before, panel.cancelled), `${name}: its lift cancels, the charge unspent and the cards as they were (${JSON.stringify(panel === null ? null : { ask: panel.cancelled.ask, charges: panel.cancelled.charges })})`);
+  say(panel !== null && panel.again && asks(panel.heldOn), `${name}: a finger down on BANISH and held answers nothing (${JSON.stringify(panel === null ? null : { ask: panel.heldOn.ask })})`);
+  say(panel !== null && panel.again && asks(panel.slidOff), `${name}: slid off BANISH and lifted it answers nothing (${JSON.stringify(panel === null ? null : { ask: panel.slidOff.ask })})`);
+  say(panel !== null && panel.done && !asks(panel.after) && panel.after.charges !== panel.before.charges && panel.after.hand === panel.before.hand, `${name}: a tap on BANISH banishes: the prompt closes and the charge is spent (${JSON.stringify(panel === null ? null : { ask: panel.after.ask, charges: panel.after.charges, from: panel.before.charges })})`);
+
+  // 7 and 9. A tap chooses; or the mouse's release on the card it pressed.
+  let tap = null;
+  let heldBy = null;
+  if (tool !== null && tool.fault === undefined && await atRest()) {
+    const before = await read();
+    if (chooseBy === 'mouse') {
+      const at = await page.evaluate((id) => {
+        const canvas = document.getElementById('stage');
+        const r = canvas.getBoundingClientRect();
+        const k = window.game.controls().find((b) => b.id === id);
+        return k ? { x: r.left + r.width * (k.x + k.width / 2) / canvas.width, y: r.top + r.height * (k.y + k.height / 2) / canvas.height } : null;
+      }, FIRST_CARD);
+      if (at !== null) {
+        await page.mouse.move(at.x, at.y);
+        await page.mouse.down();
+        await pictures(AFTER);
+        heldBy = await read();
+        await page.mouse.up();
+      }
+    } else {
+      await finger('pointerdown', FIRST_CARD);
+      await finger('pointerup', FIRST_CARD);
+    }
     const chose = await until('the choice', () => {
       const g = window.game;
       const s = g.state();
@@ -274,8 +375,10 @@ try {
     });
     tap = { before, chose, after: await read() };
   }
+  if (chooseBy === 'mouse') say(tap !== null && heldBy !== null && heldBy.part === 'rest' && same(tap.before, heldBy),
+    `${name}: the mouse pressed on ${FIRST_CARD} and held chose nothing at the press (${JSON.stringify(heldBy === null ? null : { part: heldBy.part, hand: heldBy.hand })})`);
   say(tap !== null && tap.chose && (tap.after.part === 'choice' || tap.after.hand !== tap.before.hand),
-    `${name}: a tap on ${FIRST_CARD} chose (${JSON.stringify(tap === null ? null : { part: tap.after.part, hand: tap.after.hand, from: tap.before.hand })})`);
+    `${name}: ${chooseBy === 'mouse' ? 'the mouse released on' : 'a tap on'} ${FIRST_CARD} chose (${JSON.stringify(tap === null ? null : { part: tap.after.part, hand: tap.after.hand, from: tap.before.hand })})`);
 
   const told = await page.evaluate(() => window.__handFinger);
   console.log(`hand-finger: NOTE  ${name}: the ride before the first hand was hastened by ${told.hastened} steps of the page's own core; the page paused itself on a stalled picture and was resumed ${told.resumed} times (software drawing)`);

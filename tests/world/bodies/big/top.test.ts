@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, TOPS, bigPainter, bigTopL, captainBody, chargerGiantBody, drawnTopL, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, keyMotion, keyTopL, ogreBody, partReach, partTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, CAPTAIN_PART, GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LANCER_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, TOPS, bigPainter, bigTopL, captainBody, chargerGiantBody, drawnTopL, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, keyMotion, keyTopL, ogreBody, partReach, partTopL } from '../../../../src/world/bodies/big/index';
 import type { KeyMotion } from '../../../../src/world/bodies/big/index';
 import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
@@ -36,6 +36,7 @@ const drowned = giantBody(GIANT_DROWNED_PART), leech = flankerGiantBody(GIANT_LE
 const skitterer = giantBody(GIANT_SKITTERER_PART), jackal = flankerGiantBody(GIANT_JACKAL_PART), golem = heavyGiantBody(GIANT_GOLEM_PART);
 const draugr = giantBody(GIANT_DRAUGR_PART), stalker = flankerGiantBody(GIANT_STALKER_PART), ram = chargerGiantBody(GIANT_RAM_PART);
 const redcap = giantBody(GIANT_REDCAP_PART), gloam = flankerGiantBody(GIANT_GLOAM_PART), knight = heavyGiantBody(GIANT_KNIGHT_PART);
+const acolyte = giantBody(GIANT_ACOLYTE_PART), wheel = flankerGiantBody(GIANT_WHEEL_PART), lancer = chargerGiantBody(GIANT_LANCER_PART);
 const houndmaster = houndmasterBody();
 const fight = (body: typeof giant): Record<string, unknown>[] => {
   const out: Record<string, unknown>[] = [{ deadAt: 0 }];
@@ -81,6 +82,10 @@ const BIG: readonly { name: string; part: PartName; radiusL: number; painter: (b
   // step keys") are in the part and no painter of the step lays them yet (the lead's ruling of Dec 6, 2026, 5:50 PM MT: "laid when a painter of the step exists").
   { name: 'Giant Gloam Hound', part: GIANT_GLOAM_PART, radiusL: gloam.radiusL, painter: (book) => bigPainter(gloam, book), moments: fight(gloam), unlaid: ['step-1', 'step-2', 'step-3'] },
   { name: 'Giant Blackthorn Knight', part: GIANT_KNIGHT_PART, radiusL: knight.radiusL, painter: (book) => bigPainter(knight, book), moments: fight(knight) },
+  // land 8's three (game-plan/boss-cards/LA8-dawnreach-terrace.md l.209 to l.249), each sized by its height in the kept look's pose: none lies along the ground
+  { name: 'Giant Marble Acolyte', part: GIANT_ACOLYTE_PART, radiusL: acolyte.radiusL, painter: (book) => bigPainter(acolyte, book), moments: fight(acolyte) },
+  { name: 'Giant Brazen Eye-Wheel', part: GIANT_WHEEL_PART, radiusL: wheel.radiusL, painter: (book) => bigPainter(wheel, book), moments: fight(wheel) },
+  { name: 'Giant Dawn Lancer', part: GIANT_LANCER_PART, radiusL: lancer.radiusL, painter: (book) => bigPainter(lancer, book), moments: fight(lancer) },
 ];
 
 const packs = new Map<string, Pack>();

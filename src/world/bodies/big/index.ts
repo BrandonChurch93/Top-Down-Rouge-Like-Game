@@ -17,13 +17,13 @@ import type { FrameBook } from '../regular';
 import { deathTicks } from './big';
 import { CAPTAIN_PART, captainBody } from './captain';
 import { warchiefPainter } from './carried';
-import { GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
+import { GIANT_LANCER_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
 import { BADGER_PART, badgerBody, strongerBadgerKey } from './badger';
 import { elitePainter } from './elite';
 import { FOX_PART, foxBody, saddleRiseL } from './fox';
-import { GIANT_GLOAM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
-import { GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
+import { GIANT_GLOAM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
+import { GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
 import { GIANT_GOLEM_PART, GIANT_KNIGHT_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
 import type { LayeredBody } from './layered';
@@ -111,6 +111,9 @@ const foxOnce = once(() => foxBody(FOX_PART));
 const redcapOnce = once(() => giantBody(GIANT_REDCAP_PART));
 const gloamOnce = once(() => flankerGiantBody(GIANT_GLOAM_PART));
 const knightOnce = once(() => heavyGiantBody(GIANT_KNIGHT_PART));
+const acolyteOnce = once(() => giantBody(GIANT_ACOLYTE_PART));
+const wheelOnce = once(() => flankerGiantBody(GIANT_WHEEL_PART));
+const lancerOnce = once(() => chargerGiantBody(GIANT_LANCER_PART));
 let standard: StandardBody | null = null;
 function standardOnce(): StandardBody {
   standard ??= standardBody(STANDARD_PART);
@@ -143,6 +146,9 @@ const FOX = partKeys(FOX_PART);
 const REDCAP = partKeys(GIANT_REDCAP_PART);
 const GLOAM = partKeys(GIANT_GLOAM_PART);
 const KNIGHT = partKeys(GIANT_KNIGHT_PART);
+const ACOLYTE = partKeys(GIANT_ACOLYTE_PART);
+const WHEEL = partKeys(GIANT_WHEEL_PART);
+const LANCER = partKeys(GIANT_LANCER_PART);
 
 /** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
 export const LINES: readonly BodyLine[] = [
@@ -175,6 +181,10 @@ export const LINES: readonly BodyLine[] = [
   { pack: REDCAP.pack, look: REDCAP.look, form: REDCAP.form, painter: (frames: FrameBook) => bigPainter(redcapOnce(), frames) },
   { pack: GLOAM.pack, look: GLOAM.look, form: GLOAM.form, painter: (frames: FrameBook) => bigPainter(gloamOnce(), frames) },
   { pack: KNIGHT.pack, look: KNIGHT.look, form: KNIGHT.form, painter: (frames: FrameBook) => bigPainter(knightOnce(), frames) },
+  // land 8's three giants (game-plan/boss-cards/LA8-dawnreach-terrace.md l.209 to l.249)
+  { pack: ACOLYTE.pack, look: ACOLYTE.look, form: ACOLYTE.form, painter: (frames: FrameBook) => bigPainter(acolyteOnce(), frames) },
+  { pack: WHEEL.pack, look: WHEEL.look, form: WHEEL.form, painter: (frames: FrameBook) => bigPainter(wheelOnce(), frames) },
+  { pack: LANCER.pack, look: LANCER.look, form: LANCER.form, painter: (frames: FrameBook) => bigPainter(lancerOnce(), frames) },
 ];
 
 /** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
@@ -287,6 +297,9 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   { part: GIANT_REDCAP_PART, keys: REDCAP, radiusL: () => redcapOnce().radiusL, deathTicks: () => deathTicks(redcapOnce().clips) },
   { part: GIANT_GLOAM_PART, keys: GLOAM, radiusL: () => gloamOnce().radiusL, deathTicks: () => deathTicks(gloamOnce().clips) },
   { part: GIANT_KNIGHT_PART, keys: KNIGHT, radiusL: () => knightOnce().radiusL, deathTicks: () => deathTicks(knightOnce().clips) },
+  { part: GIANT_ACOLYTE_PART, keys: ACOLYTE, radiusL: () => acolyteOnce().radiusL, deathTicks: () => deathTicks(acolyteOnce().clips) },
+  { part: GIANT_WHEEL_PART, keys: WHEEL, radiusL: () => wheelOnce().radiusL, deathTicks: () => deathTicks(wheelOnce().clips) },
+  { part: GIANT_LANCER_PART, keys: LANCER, radiusL: () => lancerOnce().radiusL, deathTicks: () => deathTicks(lancerOnce().clips) },
 ];
 const topOf = (line: (typeof TOP_LINES)[number]): number => (line.topL ? line.topL() : partTopL(line.part));
 
@@ -361,7 +374,7 @@ export function installBig(): number {
   return BODIES.length;
 }
 
-export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART, GIANT_REDCAP_PART } from './giant';
+export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART, GIANT_REDCAP_PART, GIANT_ACOLYTE_PART } from './giant';
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
@@ -377,9 +390,9 @@ export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt,
 export type { LayeredBody, LayeredPart, Layers, Laid, BowLay, BowLayer } from './layered';
 export { namedEliteBody } from './named';
 export type { CardPrefix } from './named';
-export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART, GIANT_GLOAM_PART } from './flanker';
+export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART, GIANT_GLOAM_PART, GIANT_WHEEL_PART } from './flanker';
 export { heavyGiantBody, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_GOLEM_PART, GIANT_KNIGHT_PART } from './heavy';
-export { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART } from './charger';
+export { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_LANCER_PART } from './charger';
 export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, eliteRingSteps } from './elite';
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';
 export { bigPainter } from './painter';

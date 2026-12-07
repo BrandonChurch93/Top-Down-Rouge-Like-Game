@@ -246,7 +246,30 @@ export function listInto(html, first, beyond) {
 }
 
 /**
+ * The entry the list is made for: the games page's (`index.html`).
+ * A build of one entry (the showcase build) has that one, as before, and the page is not asked. A build of more
+ * (the proof build of `npm run packs`, src/packs/build/build.mjs: index.html and the packs page together) has
+ * the one whose file a script of the built index.html names; where the page names none or more than one of
+ * them the build stops, so a list is never made for the wrong page.
+ * PICK (the lead's order of Dec 7, 2026, 4:56 AM MT: "what the proof page needs you pick and say"): the other
+ * page gets NO list and is not touched. The list is read by the boot mark alone (src/app/boot-mark.ts), which
+ * index.html types and the packs page does not; its files come as they did before this plugin.
+ * @template {{ fileName: string }} E
+ * @param {string} html the built index.html
+ * @param {E[]} entries the bundle's entry chunks, one at the least
+ * @returns {E}
+ */
+export function entryOf(html, entries) {
+  if (entries.length === 1) return entries[0];
+  const named = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => m[1]);
+  const own = entries.filter((entry) => named.some((src) => src === entry.fileName || src.endsWith(`/${entry.fileName}`)));
+  if (own.length !== 1) throw new Error(`boot-list: the build has ${entries.length} entries and ${PAGE} names ${own.length} of them; the list is made for the one entry of ${PAGE}`);
+  return own[0];
+}
+
+/**
  * Vite's plugin: at the build, the list into the built index.html.
+ * In a build of two pages the list is made for index.html's entry alone (`entryOf`).
  * When every file is written (`writeBundle`), not before: MEASURED Dec 6, 2026, 6:57 AM MT, three scripts of the
  * first list (the entry, the game's, the engine's) are not yet at their last bytes when the page is made
  * (`transformIndexHtml`): the bundler types the lists of what each `import()` brings after it. So each file
@@ -261,11 +284,12 @@ export function bootList() {
     writeBundle(options, bundle) {
       const dir = options.dir;
       const entries = Object.values(bundle).filter((file) => file.type === 'chunk' && file.isEntry);
-      if (dir === undefined || entries.length !== 1) throw new Error(`boot-list: the build has ${entries.length} entries${dir === undefined ? ' and no folder' : ''}; the list is made for one page`);
+      if (dir === undefined || entries.length === 0) throw new Error(`boot-list: the build has ${entries.length} entries${dir === undefined ? ' and no folder' : ''}; the list is made for one page`);
       const page = join(dir, PAGE);
       if (!existsSync(page)) throw new Error(`boot-list: the build wrote no ${PAGE} into ${dir}`);
-      const first = firstOf(entries[0], bundle, (file) => statSync(join(dir, file.fileName)).size);
-      writeFileSync(page, listInto(readFileSync(page, 'utf8'), { ...first, ...faceOf(publicDir) }, beyondOf(publicDir)));
+      const html = readFileSync(page, 'utf8');
+      const first = firstOf(entryOf(html, entries), bundle, (file) => statSync(join(dir, file.fileName)).size);
+      writeFileSync(page, listInto(html, { ...first, ...faceOf(publicDir) }, beyondOf(publicDir)));
     },
   };
 }
