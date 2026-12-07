@@ -942,13 +942,21 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
       expect(wholeBox(p)).toBe(true);
       butPlace({ ...p, sy: 0 }, { ...b, sy: 0 });
       expect(p.sx - b.sx).toBeCloseTo(LAP, 9);
-      expect(Math.abs(b.sy) - Math.abs(p.sy)).toBeCloseTo(LAP * 2, 9);
+      // Across: each side of the stretch is drawn in by the lap, or by what a later line covers of it and
+      // the lap (the dark line's side under the pale one): the pale stretch by the lap on either side.
+      const ux = Math.cos(b.rot);
+      const uy = Math.sin(b.rot);
+      const along = (p.x - b.x) * ux + (p.y - b.y) * uy;
+      const across = -(p.x - b.x) * uy + (p.y - b.y) * ux;
+      const less = (Math.abs(b.sy) - Math.abs(p.sy)) / 2;
+      expect(Math.min(less + across, less - across)).toBeCloseTo(LAP, 9);
+      if (p.colour === N.palette.bright) expect(Math.max(less + across, less - across)).toBeCloseTo(LAP, 9);
+      else expect(Math.max(less + across, less - across)).toBeGreaterThan(LAP);
       // The end that moved: the place half the lap beyond the stretch's end lies in a fading box of its colour.
-      const moved = Math.hypot(p.x - b.x, p.y - b.y);
-      expect(moved).toBeCloseTo(LAP / 2, 9);
-      const far = (b.sx / 2 + LAP / 2) / moved;
-      const x = b.x + (p.x - b.x) * far;
-      const y = b.y + (p.y - b.y) * far;
+      expect(Math.abs(along)).toBeCloseTo(LAP / 2, 9);
+      const far = Math.sign(along) * (b.sx / 2 + LAP / 2);
+      const x = b.x + ux * far - uy * across;
+      const y = b.y + uy * far + ux * across;
       expect(inPart(p, x, y)).toBe(true);
       expect(inPart(b, x, y)).toBe(false);
       expect(over.some((f) => f.shape === 'fade' && f.colour === p.colour && inPart(f, x, y))).toBe(true);

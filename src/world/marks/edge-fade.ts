@@ -26,13 +26,18 @@
 // its numbers) and straight boxes for what is left to either side; a stretch that holds no step of the
 // ladder is straight boxes alone. At full strength a part may lie over its neighbour: a straight stretch
 // reaches the part beside it on its whole breadth and the lap more, so no hairline stands open.
-// A WHOLE STRETCH OF A CUT STRAIGHT PIECE LIES INSIDE THE LINE AS IT CAME, by the lap on either side across
-// (`inside`): the same line lies whole on the ground under it (the scene lays a mark's lines once on the
-// ground and once more above the weapons), and a shorter box about another middle is another shape to the
-// drawer, whose side falls on a pixel the whole line's side does not: single pixels along the side that
-// change with every step of the body that cuts the line. Drawn in by the lap, the stretch's side lies clear
-// inside the whole line's, and the rim is the ground's alone. With no device pixel said the lap is nothing
-// and the stretch is as broad as its piece. A ring's whole stretches are not drawn in (not asked).
+// A WHOLE STRETCH OF A CUT STRAIGHT PIECE LIES INSIDE THE BARE PART OF ITS LINE AS IT CAME, by the lap on
+// either side across (`inside`; the bare part: what no later stroke covers, as a fade's breadth is): the
+// same lines lie whole on the ground under it (the scene lays a mark's lines once on the ground and once
+// more above the weapons), and a shorter box about another middle is another shape to the drawer, whose
+// side falls on a pixel the whole line's side does not: single pixels along the side that change with
+// every step of the body that cuts the line. Drawn in by the lap, every side of a stretch lies clear inside
+// the ground's line of its own colour: no stroke is laid under a later one there (a later stroke drawn in
+// would bare it), and the rims, and the side the two lines share, are the ground's alone. Over a weapon's
+// look each line is so a quarter of a device pixel narrower, and between two lines a quarter of a device
+// pixel shows that look over the ground's line. With no device pixel said the lap is nothing and a stretch
+// is as broad as its piece, under the later strokes too. A ring's whole stretches are not drawn in (not
+// asked).
 // BESIDE THE MARK'S OWN CUT (a hole, a wall: the sink given cuts) a `fade` would be laid whole (hole.ts,
 // cut), so there a run is laid in `steps` flat boxes, which the cut cuts (law 9).
 // A JOIN (the lead's word of Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"): where the
@@ -463,9 +468,11 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
       const far0 = joinWhole && joins(i, 0) ? beyond[k]![i]![0] : 0;
       const far1 = joinWhole && joins(i, 1) ? beyond[k]![i]![1] : 0;
       const left = leftOf(ends[i]!.cut, len, closed);
-      // A straight stretch of a cut piece: inside the line as it came (the file's head).
-      const within = inside(over, ask.lap);
-      if (p.kind === 'bar') {
+      // A straight stretch of a cut piece: inside the bare part of the line as it came (the file's head);
+      // nothing of a stroke that the later ones cover whole.
+      const bare = faded[k]![i];
+      const within = ask.lap > 0 ? (bare ? inside(bare, ask.lap) : null) : over;
+      if (p.kind === 'bar' && within) {
         if (far0 > 0 && !(left.length > 0 && left[0]![0] <= 0)) boxOn(sink, 'box', barRun(p, 0, len), -far0, 0, within, s.colour, 1);
         if (far1 > 0 && !(left.length > 0 && left[left.length - 1]![1] >= len)) boxOn(sink, 'box', barRun(p, 0, len), len, len + far1, within, s.colour, 1);
       }
@@ -474,7 +481,7 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
         const out0 = a > 0 || closed;
         const out1 = b < len || closed;
         if (p.kind === 'bar') {
-          boxOn(sink, 'box', barRun(p, a, b), a - (out0 ? ask.lap : a <= 0 ? far0 : 0), b + (out1 ? ask.lap : b >= len ? far1 : 0), within, s.colour, 1);
+          if (within) boxOn(sink, 'box', barRun(p, a, b), a - (out0 ? ask.lap : a <= 0 ? far0 : 0), b + (out1 ? ask.lap : b >= len ? far1 : 0), within, s.colour, 1);
           continue;
         }
         const mid = (p.outer + p.inner) / 2;
