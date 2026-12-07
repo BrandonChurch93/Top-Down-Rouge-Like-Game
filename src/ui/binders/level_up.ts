@@ -727,16 +727,30 @@ function layPaint(elements: LayoutElement[]): void {
 /** The word of a filled pip's state in the hand's files (src/ui/bind.ts `setPips`). */
 const FILLED = 'filled';
 
-function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }): void {
-  bindHud(elements, state);
+/** The layer a file of the Banish prompt lays between its hand and its panel, by its word in a layout file (src/data/ui/styles.json `dim_layer_panel`). */
+const PANEL_DIM = 'panel';
+/**
+ * THE BANISH PROMPT STANDS OVER THE HAND THE PLAYER HOLDS (the lead's row of Dec 6, 2026, 6:48 PM MT, reader
+ * 6's table 26, RULED A FAULT: "with the BANISH? panel up the hand behind it is the sample of the file, not
+ * the hand of the player ...; the panel stands over the hand the player holds"). A file of the prompt lays a
+ * hand, then the prompt's own layer and its panel over it: all that is laid under that layer is bound as the
+ * hand's own binder binds it (`bindHand`: the cards dealt, the tools, the build, the frame of the moment),
+ * and the panel says the item asked for, by its name and by its picture. Before, the first card of the file
+ * was made the card asked for and the rest stayed the file's sample.
+ */
+function bindBanish(elements: LayoutElement[], ctx: BindContext & { state: NonNullable<BindContext['state']> }): void {
+  const { state } = ctx;
   const overlay = state.run.overlay;
-  if (overlay === null || overlay.kind !== 'hand' || overlay.banishAsk === null) return;
-  const c = overlay.cards[overlay.banishAsk];
-  if (c === undefined) return;
+  const c = overlay === null || overlay.kind !== 'hand' || overlay.banishAsk === null ? undefined : overlay.cards[overlay.banishAsk];
+  const under = elements.map((el) => el.dim).lastIndexOf(PANEL_DIM);
+  if (c === undefined || under < 0) { bindHud(elements, state); return; }
+  const hand = elements.slice(0, under);
+  bindHand(hand, ctx);
+  elements.splice(0, under, ...hand);
   const name = c.item === null ? '' : nameOf(c.item);
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
-  const card = [...each(elements)].find(isCard);
-  if (card) bindCard(card, c, state.meta.level.land, formOf([card], file, [...each(elements)].filter(isCard)), isLoan(state, c), cardTold(state, c));
+  // The panel's own picture is the item's (src/ui/item-art.ts `showItem`; the rules ask for no fallback, exact-rules C4).
+  if (c.item !== null) for (const el of each(elements.slice(hand.length))) showItem(el, c.item);
 }
 /**
  * The hand bound as `bind` binds it, and what the fitting of each card shown came to, in the cards' order. `tell`
