@@ -1,0 +1,45 @@
+THE BADGER'S HOOF-DUST, THE KICK H IN MOTION BESIDE THE GAME AS IT IS (the film of Dec 7, 2026; main c1274b26; a draft on the dev page, nothing built)
+What a fresh eye would fault, by the kinds of kit/FAULTS.md. No picture gets a number. LOOKED AT by the painter picture by picture (the strip, and the
+film's own pictures taken out one by one); NOT in motion: the painter sees pictures, not a film played. What is said of motion below is read from the
+pictures and their measures and is marked so; the eye in motion is the lead's and Brandon's.
+
+THE FILM ITSELF
+- blurry where it should be sharp: the film is an encoded picture under the cap of 3,000,000 B and is softer than the game. MEASURED by the script, the
+  film read back at every picture a whole kick is laid, against the still's own px (mean of the three colours, of 255): at true speed 13.2 on the computer
+  (worst 15.6) and 12.5 on the phone (worst 14.4); at a quarter 12.0 and 11.5. One still stored lossless in the film's colour form gives 3.6 at the kick.
+  LOOKED AT: in the film the kick keeps its shape, its pale top and its dark outline; the outline is softer than in the game and the floor's grain is
+  smeared. The strip is the stills' own px: where the two disagree the strip is right.
+
+THE YOUNG PIECE TURNING INTO THE OPENED ONE
+- flicker or pop: the young piece stands three pictures (0.05 s), then the opened piece is laid whole in ONE picture: 1.4 to 1.5 times as wide and 1.2 to 1.4
+  times as high by the kind (MEASURED as laid: 37 to 54 px wide on the computer, 45 to 65 px on the phone, the kind of the first stride; the px that
+  differ from the game as it is, 617 then 921 on the computer). The opened piece keeps the
+  young piece's root and its lower edge and swells up and back, so picture by picture it reads as the same puff opening, not as a second thing. But it is
+  a STEP, not a growth: nothing lies between the two sizes. READ FROM THE PICTURES: at true speed the young piece is too short to be seen as a shape of
+  its own and the step falls inside the stride's own beat; at a quarter the step is plainly one jump. Whether that reads as a burst or as a pop is the
+  eye's in motion. UNKNOWN to the painter.
+- the same step, a second cause: for its first pictures the horse's hind legs cover part of the young piece (the kick lies under the bodies), so the puff
+  also seems to come out from behind the leg: MEASURED, the differing px rise within the young piece itself (512, 562, 617) before the opened one is laid.
+
+ONE KICK A STRIDE
+- motion that stutters or floats: one kick every stride, 25 ticks apart (2.4 a second), seen 12 ticks and gone 13: even, and as long on as off. It does
+  not float: on the computer it stands still on the floor where the stride fell; on the phone, where the camera rides with him, it slides back on the
+  screen at his pace (the root 6 px a picture) and is left behind, as dust left on the ground should be.
+- the kicks are not alike: three kinds are drawn by the stride's count, and the largest is a fifth wider than the smallest (the young piece 34, 37 and 41
+  px wide on the computer; 41, 45 and 49 px on the phone). Read from the pictures: the beat is even in time and uneven in size.
+- flicker or pop: the end is two pictures of thinning (0.67 and 0.33 left) and gone; no hold, no pop seen picture by picture.
+
+UNDER THE FILL OF A TELL AND ON BARE EARTH (as on the sheet; the film adds nothing against it)
+- one thing reads as another: under a fill the kick takes the fill's red and is a darker drawn shape inside the mark (MEASURED, the mean difference from
+  the game as it is: 123 to 140 under a pale early fill, 66 to 93 where fills lie deeper over it, 136 to 186 on bare earth). Where two fills lie over it,
+  it is not found at a glance; the three strides of this ride that fall under fills are the common case, since he throws while he rides.
+- visible seam or edge: on bare earth beside a fill, the far clods of the opened piece lie over the fill's rim (the kick is under the marks, so the rim
+  is drawn over them and they are cut by it).
+
+WHEN HE STOPS
+- the stride of tick 13762 falls on bare earth, the reins are let go 4 ticks later, and its kick stands at his hind hooves as he comes to a stand, thins
+  and is gone at tick 13774; the next stride tick (13788) falls with him standing and wears no kick, with 9 ticks of the tell still on. Read from the
+  pictures: the dust ends with the ride, at once, which is what the card's l.245 wants shown. The last kick is the largest kind by chance of the count.
+- parts pass through each other: as he halts the horse's hind legs stand over the last kick's root; the kick is under the body and is covered there.
+
+NOT SEEN: empty or unfinished area; stretched or smeared surface (in the stills). Picture and sound out of step: no sound is tied to it.

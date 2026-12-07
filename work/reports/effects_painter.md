@@ -1,5 +1,37 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 11:05 AM MT: THE FILM OF THE HOOF-DUST KICK H, BESIDE THE GAME AS IT IS (the lead's ruling of 10:43 AM; a draft on the dev page, nothing built)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ORDER (lead, 10:43 AM): "(c) YES, ONE film before any build: H beside the game as it is, through a tell and stopping, both windows, true speed then a quarter; say in its mail whether the young piece turning into the opened one pops and whether one kick a stride reads as a beat."
+
+WHAT WAS MADE (no take; nothing of the game's painters touched; nothing wired)
+- The film (committed nowhere, sent by mail): `Dusk Knight - The Badgers hoof-dust, the kick H beside the game as it is, riding through a tell and stopping, computer and upright phone at true size, a draft on the dev page - main c1274b26 - 1818x458.mp4`, 2,709,154 B, 10.83 s, 60 pictures a second: the ride once at true speed, then once at a quarter. Four panes: computer as it is, computer H, phone as it is, phone H; each a part of its window's cut at 100 percent.
+- The strip (committed): `assets-src/fx-hoof/proof/Dusk Knight - The Badgers hoof-dust, the kick H picture by picture beside the game as it is, under a fill and on bare earth, computer and upright phone at true size, a draft on the dev page - main c1274b26 - 1664x1020.png`, 1,885,568 B: the stills' own px.
+- `assets-src/fx-hoof/kick_film.py`, `proof/kick-film-measures.json`, `faults/kick-film.txt`, a section of `RECIPE.md`.
+- THE RIDE: the dev page, the real Powder-Badger of level 1.5, seed 20261202; ticks 13676 to 13805; the page's rider lets the reins go at tick 13766 (`--halt`, the dev page's rider alone), four ticks after a stride that falls on bare earth.
+
+MEASURED by `kick_film.py` on the drawn pictures, both windows alike (it stops where one fails)
+- The cut is the whole picture's own px in its box. The knight is inside the film's pane on every tick.
+- On every tick the page says no kick is laid, H IS the game as it is, pixel for pixel. On every tick a whole kick is laid, H differs, and no px differs further from the root than the piece reaches (0.0 px past it).
+- Kicks are worn by the strides of ticks 13685, 13710, 13736 (under fills) and 13762 (bare earth), each while the rules said a tell was on and counted no standing tick. The rules count him standing from tick 13770; the last kick is gone from 13774, 9 ticks of a tell still on; the stride tick 13788 fell with no kick (no ride, 19 standing ticks).
+- A kick: the young piece 3 pictures, the opened piece whole 7, thinning 2 (0.67, 0.33 left), gone: seen 12 ticks of the stride's 25.
+- THE STEP from young to opened falls in ONE picture: as laid 1.42 to 1.5 times as wide and 1.18 to 1.37 times as high, by the kind (computer 37.3 to 53.7, 33.9 to 50.8, 40.7 to 57.7 px wide; phone 45.0 to 64.7, 40.9 to 61.3, 49.0 to 69.6); the px differing from the game as it is, 617 then 921 (computer, stride 13685), 632 then 892 (stride 13762).
+- Mean difference of the differing px from the game as it is (sum of the three colours): under a pale early fill 123 to 140; under deeper fills 66 to 93; on bare earth the young piece 161 to 186, the opened 136 to 149; thinning 90 to 99 then 46 to 50 (bare earth and the pale fill), 45 to 52 then 23 to 26 (deeper fills).
+- On the phone the root slides back on the screen each picture (the camera rides with him), about 6 px a picture; on the computer it stands still.
+- THE FILM IS SOFTER THAN THE GAME: read back at every picture a whole kick is laid (40 a window, a speed), against the still's own px, mean of the three colours of 255: true speed, computer 13.21 (worst 15.58), phone 12.49 (worst 14.41); a quarter, 12.04 (worst 14.69) and 11.49 (worst 14.56). One still stored lossless in the film's colour form: 3.63 at the kick. Six makes, one kept; none of the others sent. The strip is the picture to judge the shape by; the film is for the motion.
+
+THE TWO THINGS ASKED (the painter sees pictures, not a film played: what follows is READ FROM THE PICTURES and their measures, and the eye in motion is the lead's)
+- DOES THE YOUNG PIECE TURNING INTO THE OPENED ONE POP: it is a step of about 1.4 times in one picture, after a young piece that stands 0.05 s. The opened piece keeps the young one's root and lower edge and swells up and back, so it reads as one puff opening and not as a second thing; but nothing lies between the two sizes. MY PICK: it is a step and should be a growth; the cure is small and by code (the young piece grown toward the opened one's size over its three pictures), NOT built, offered.
+- DOES ONE KICK A STRIDE READ AS A BEAT: the beat is even: every 25 ticks (2.4 a second), on 12 and off 13. On bare earth each is found at a glance; under two fills it is faint (as ruled: nothing may hide a warning). The kinds differ in size by a fifth, so the beat is even in time and uneven in size. When he stops, the last kick stands at his hind hooves, thins and no other follows.
+
+WHAT A FRESH EYE WOULD FAULT: `assets-src/fx-hoof/faults/kick-film.txt` (blurry where it should be sharp: the film's encoding; flicker or pop: the step; one thing reads as another under a fill; visible seam or edge: the far clods cut by a fill's rim on bare earth beside a fill; parts pass through each other: the hind legs over the root).
+
+MEASURED on this tree (no still job beside): tsc 0; vitest (tests/engine-math.test.ts, tests/no-clock.test.ts, tests/world/effects/) 41 files, 726 passed, 0 failed, 0 skipped, 5 expected fail. Build not run (no line of src/ moved by this commit). src/data/MANIFEST.json not moved. No stored ride moved.
+
+TAKES: none new; 37 in all. NOT DONE: no build (none before the lead's word); the growth of the young piece (offered); a part.json for the packer and the scene's word for a stride (both after a ruling); then offer B of the Ogre's trip with the anchor cure and its film.
+
 ## Dec 7, 2026, 10:37 AM MT: THE ONE TAKE OF THE HOOF-DUST PIECE (the kick) and ITS SHEET, beside the game as it is; a scratch on the dev page
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
