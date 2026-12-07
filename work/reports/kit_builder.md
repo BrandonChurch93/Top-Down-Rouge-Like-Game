@@ -5,6 +5,19 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 102: KIT 101 TAKEN FOR THE ROUND AFTER T55; THE ROW OF THE STICK'S CAP IN ASSETS.md TURNED TO THE REPORT'S QUOTATION; WHAT IS LEFT TO THE CAP (written 12:34 AM MT by the clock, Dec 7, 2026); branch `agent/world-kit-over-t55`, a child of d99b9ae0 (KIT 101, taken); NOT YET HANDED: it waits for the main the lead names
+
+FIRST: no test of `npm test` holds the base's table; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in (last run on 80433dcb at KIT 101, exit 0; this commit moves no picture and no layout).
+
+- THE LEAD, 12:31 AM MT: "KIT 101 d99b9ae0ca53a33786831b9b88a88218e632307b TAKEN for the round after T55 ... It LANDS TOGETHER WITH the third screens helpers part-edges.json made again and the picture ledgers file made again"; "YOUR PICK YES: the cap stays as painted. No look of a lighter rim now; it is a row for the mapper, to be judged at a play review. When main moves I name it; then your child over it and one line whether the tree moved."
+- THE LEAD, 12:28 AM MT: "YOUR PICK YES: in the round after, the row of ASSETS.md l.776 carries the reports quotation in place of the words in quote marks; one line, no picture moves." DONE in this commit: the row now gives his words of Dec 6, 5:20 PM MT as KIT 93 of this report holds them ("red first, a child over be3ae9db for the round after T54, with the sheet of the four windows before and after."). One line of ASSETS.md; no other file but this report.
+- MEASURED on this tree (12:28:58 to 12:33:31 AM MT, nothing beside): `node pipeline/assets-rows.mjs --check`: 1026 table rows, 0 twice; `npm run marks` exit 0, last line "marks: PASS  1100 pictures read of this tree (1086 named by a row of ASSETS.md, 14 with no row) ... 0 faults"; tests/tools/marks.test.ts: 1 file passed, 65 tests passed.
+- NOT RUN on this tree: tsc, my list of tests, the build (KIT 101's figures stand for its parent's tree; one line of ASSETS.md and this report differ).
+- WHAT IS LEFT TO THE CAP (the lead's ask of 12:31 AM; mailed to him and named to the prober at 12:34 AM MT): today 11.8 MB at the peak (300 less 288.2) and 46.7 MB played on the iPad (290 less 243.3), MEASURED by the ledger's `--check` on 80433dcb. Of the kit's rows still to come only the lock costs memory, 278,640 B at its small cut (KIT 92's table, STATED until built): 11.5 MB and 46.4 MB after it. The tall chest ribbon (1,744,320 B) and the boss's tall name plate (1,411,020 B) are in the base already. The 32 icons of O1755: UNKNOWN, not painted. A land's heaviest level has 142.6 MB at the peak where LA1.10 takes 130.8 (STATED, my sum of the ledger's line).
+- TOLD (low mails, 12:28 AM MT): the third helper (his table of the parts, four rows more), the sheets builder (the ledger's file), the second helper (the four rows' names and sizes).
+- WAITING ON THE LEAD'S WORD, not built: as KIT 98's list; the second take of the chest (his NO of 11:15 PM); the cap's lighter rim (a row for the mapper, a play review).
+
+
 ## KIT 101: THE TREASURE SHOW'S FOUR WORKING PIECES ARE ROWS OF THE REGISTER AND RIDE THE PACK, RED FIRST, CUT ONCE; OVER THE SECOND HEAD OF T55; THE BUILT PAGE WITH A CONTROLLER (written 12:23 AM MT by the clock, Dec 7, 2026); branch `agent/world-kit-over-t55`
 
 FIRST: no test of `npm test` holds the base's table; `node pipeline/art/ui_kit.base_table.mjs --check` ran in my list on the measured tree, exit 0: 127 files, 60,791,388 B loaded, whole (it was 123 files, 57,904,468 B: 4 files and 2,886,920 B more, the four new rows held as the open chest is held).
