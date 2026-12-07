@@ -4,6 +4,71 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE KEG'S SHADOW UNDER THE BODIES (the lead's ruling of Dec 7, 4:20 PM MT; written Dec 7, 4:58 PM MT by my clock)
+
+THE HAND-IN: 6014d002a6d703d73b8b0e371cde44fa50e1fd4a on scene-hoof, ONE row over the scene head b41cfdef (between
+them the report commits dbffb3f7 and c532635e, this file alone). Red first: its parent 9922056999bba1680f1883fc72d365f42e9a5651.
+The commit over it holds this file alone. It rides the round after the tougher foes; this round's scene head stays b41cfdef.
+- model.ts, list: each told ring of the Keg Lob is listed twice where the keg's painter answers. Once with the form
+  `shadow`, right over the last of the danger marks and under every body; once with no form where it was, over
+  every body. The two say the same id, place, size and share of the tell.
+- src/world/effects/kegs.ts (the effects' painter's file, with his yes of 4:24 PM MT; he reads it after): kegLob
+  takes a last word for the part (both, keg, shadow; both where none is named, so his direct calls stand); the
+  painter lays the soft disc alone on the form `shadow`, and the keg, its fuse and its light with no disc on any
+  other form. One line of the register, KEGS untouched, `alone` as it was.
+- src/scenes/level/kegs.ts: KEG_SHADOW_FORM (the painter's word) and isKegShadow.
+- WHAT CHANGES FOR A PLAYER: a keg's shadow no longer darkens the knight, his horse or a foe that stands on the
+  ring; it lies on the ground under them. The keg, the ring and every number of the game are as they were.
+
+MEASURED (4:22 to 4:56 PM MT):
+- Red first, on 99220569: tests/scenes/level/keg-shadow.test.ts and tests/world/effects/kegs.test.ts, 35 tests,
+  5 failed and 30 passed; tsc 0.
+- On 6014d002: `npx tsc --noEmit` 0. My list (tests/scenes/level, tests/world/effects, no-clock, world-looks,
+  groups, hold-still-reader): 252 files passed; 1,845 passed, 5 expected fail, 3 skipped; 655 s. `npm run build`
+  0: 996 files, 158,168,879 bytes. `git diff d84a114e HEAD --stat -- src/data/MANIFEST.json replays public judged`:
+  empty. MANIFEST not moved, no ride moved, no ride stored by me, public/assets not written.
+- THE SHEET (out/work/scene/keg-shadow-sheet.png, git ignores it; sha256 d1eab0f9...; sent with the hand-in):
+  HAND-SET, LA1.3, seed 1, SCRATCH PACK of this tree's parts, the knight held still under the third ring of a Keg
+  Lob; the upright phone (1179 x 2556) and the computer (1920 x 1080); cuts at true size of steps 37, 73, 106,
+  107, 108 (the tell's first, middle and last three steps) and 109 (the step after it lands), the same steps
+  before (on 99220569) and after. The painter was handed one item a ring before, two after (shadow first).
+  Dots of the cut that differ after from before: phone 79, 250, 772, 602, 214, 0; computer 122, 338, 380, 257,
+  115, 0. Looked at: before, the dark disc lies on horse and knight; after, under them on the ring's fill; the
+  keg, its smoke and the burst are the same.
+
+RESTATED TESTS, NAMED:
+- tests/world/effects/kegs.test.ts, one clause: the keg's item of the scene lays no shadow; its shadow is read
+  from the item of the form `shadow`. The painter's own tests of kegLob called directly stand unchanged.
+- tests/scenes/level/kegs-lob-set.test.ts: its count of kegs in the air leaves the shadows out.
+- tests/scenes/level/keg-shadow.test.ts, restated between the red and the cure: a told mark is listed again over
+  the bodies as its line, so "over every mark" is now "after the first mark, and no mark between the shadow and
+  the first body".
+
+PICKS, each with its undo:
+- THE SHADOW'S PLACE: right over the last of the marks (the gust's and the Muster Line's row too), under the
+  knight's weapons' shapes on the ground. To undo: move the one call of kegLobs in model.ts.
+- The shadow is listed wherever the keg's painter answers (one register line; the painter keys on the form). To
+  undo: the form's test in kegPainter.
+- The keg set on the ground and the rolling keg are NOT split (the effects' painter's point d): they are laid
+  among the bodies by their foot, so their disc lies under whatever stands in front. To undo: the same form there.
+
+JUDGED STILLS AND STORED RIDES THAT CHANGE WITH IT:
+- STORED RIDES: 0 of 17 (6 of replays/, 11 of judged/). STATED: a ride holds inputs, the rules' checkpoints and
+  the data's hash; the cure moves no rule and no data. MEASURED for the 5 rides of LA1.5 and LA1.10: played again
+  on this tree, every checkpoint the same.
+- JUDGED STILLS: 0 of the 25 that are set. MEASURED on the rides as they stand (out/work/scene/judged-lob.mjs, my
+  own): none of the 6 stills of LA1.5 and the 1 of LA1.10 has a told ring of the Keg Lob at its step. STATED for
+  the 18 of LA1.1: no Bombardier fights there (src/data/levels.json).
+- ONE CLIP changes: land-1 clip (upright phone, LA1.5, 20 s): 120 of its 1,201 steps have a told ring of the Keg
+  Lob in the view. The other 6 clips that are set are of LA1.1.
+- UNKNOWN: where the views fall once the round of the tougher foes records the rides anew.
+
+NOT MEASURED: the other windows (iPad, sideways phone); the real pack (the sheet is on a scratch pack); a foe on
+the ring (the test holds a body there, the sheet the knight alone); the effects' painter's page of
+src/world/effects/dev/, which shows no shadow under the game's painters until he adds the second item there (his,
+after this sha). Free disk: 1,440 MB.
+
+
 ## THE DARK BLOT ON THE PHONE SHEET OF THE HOOF DUST IS THE KEG'S SHADOW (the lead's ask of Dec 7, 4:05 PM MT; written Dec 7, 4:19 PM MT by my clock)
 
 No commit of the tree: a check of my own in out/work/scene/blot-step.mjs (git ignores it), on the tree of b41cfdef.
