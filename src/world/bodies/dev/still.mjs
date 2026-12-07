@@ -60,6 +60,8 @@
 //   --every 3              with --play: a still every that many ticks (3 where none is given)
 //   --level LA1.2          the stills, --probe, --act and --death in that level and not in the first ride's (a body the
 //                          roster first sends later: the Ogre-Knight at Level 2)
+//   --src out/x/trial-src  the packs made of that folder and not of assets-src/ (a TRIAL's sources for a sheet, written
+//                          under out/ by a trial's script: nothing of the game is built from them), into <out>/pack-trial
 //   --tell                 with --play: the card's stills stop at the release (a part with no key of the strike)
 //   --cell 2.4             with --play: the least width of a still in L (a strike that reaches past the page's cell)
 //   --clips walk,idle      with --play: only those of its clips (walk, card, death, hit, arrival, idle); all where none
@@ -101,7 +103,10 @@ const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
 // The packs: the sheets' packer (pipeline/art/pack.mjs, /root/sheets_builder's), told to write under out/work/.
 const PACKER = 'pipeline/art/pack.mjs';
 if (!existsSync(at(PACKER))) { console.error(`bodies still: ${PACKER} is not in this tree yet (it is on agent/world-sheets); the stills need the packs it makes`); process.exit(1); }
-const packed = spawnSync(process.execPath, [at(PACKER), '--src', 'assets-src', '--out', `${OUT}/pack`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+const TRIAL = typeof a.src === 'string';
+if (TRIAL && !a.src.startsWith('out/')) { console.error('bodies still: --src names a trial\'s sources under out/ alone'); process.exit(1); }
+const PACK = TRIAL ? `${OUT}/pack-trial` : `${OUT}/pack`;
+const packed = spawnSync(process.execPath, [at(PACKER), '--src', TRIAL ? a.src : 'assets-src', '--out', PACK, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 process.stdout.write(packed.stdout);
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
 
@@ -147,7 +152,7 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-    const loaded = await page.evaluate(() => window.bodiesDev.load());
+    const loaded = await page.evaluate((b) => (b === null ? window.bodiesDev.load() : window.bodiesDev.load(b)), TRIAL ? `/${PACK}/` : null);
     await page.evaluate(([s, m, k, p, row, lv]) => { window.bodiesDev.ride(m, p); window.bodiesDev.startRun(row, s, k, null, lv); }, [seed, RIDER, MEET, CROSS ? a.part : null, row, LEVEL]);
     if (typeof a.probe === 'string') {
       // which second shows the crowd: the boars in the view at each second named, and nothing else
@@ -505,7 +510,7 @@ try {
     if (outside.length) failed = true;
     await context.close();
   }
-  const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
+  const pack = JSON.parse(readFileSync(at(`${PACK}/la1/pack.json`), 'utf8'));
   if (typeof a.probe === 'string') writeFileSync(at(`${OUT}/PROBE.json`), JSON.stringify({ browser: version, drawing, seed, rider: RIDER, keptAlive: MEET, seconds: probes }, null, 2) + '\n');
   else if (a.floor !== undefined) writeFileSync(at(`${OUT}/FLOOR${a.floor === 'painted' ? '-PAINTED' : ''}.json`), JSON.stringify({ browser: version, drawing, seed, painted: a.floor === 'painted', stills: floorStills, over: floorOver }, null, 2) + '\n');
   else if (typeof a.play === 'string') writeFileSync(at(`${OUT}/PLAY.json`), JSON.stringify({ browser: version, drawing, seed, part: a.part, every: typeof a.every === 'string' ? Number(a.every) : 3, floors: `${a.play}/floors.json`, packPxPerL: pack.pxPerL, stills: plays }, null, 2) + '\n');
