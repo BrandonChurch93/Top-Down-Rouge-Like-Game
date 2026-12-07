@@ -8,6 +8,7 @@
 // of four, every other row set half a place aside, their middles so many of the body's own radius apart
 // that floor is seen between two free bodies. To undo: any other layout; the measure is made on the stills.
 import { enemyAttackNumber, settingNumber } from '../../../data/index';
+import { wedgeBuild } from '../shapes';
 
 export const PACK = {
   /** The lead's count. */
@@ -241,4 +242,35 @@ export function holedPlaces(cx: number, cy: number, r: number = packRadius()): {
   const mid = (ring.rInner + ring.rOuter) / 2;
   const half = HOLED.half * r;
   return [1, -1].map((side) => ({ x: ring.x + Math.cos(a) * mid - Math.sin(a) * half * side, y: ring.y + Math.sin(a) * mid + Math.cos(a) * half * side }));
+}
+
+// A CLOSING WEDGE WITH AN OPEN HOLE, for the sheet of its fill and its line (tests/world/marks/closing-hole.test.ts;
+// the lead's order of Dec 6, 2026, 6:57 PM MT: "the closing wedge"). NO CARD OF THE GAME IS SUCH A BAND
+// (tests/world/marks/fill-join.test.ts, its header): a stand-in of this page, hand-set.
+//
+// PICKS, all the page's own and none a number of the game: a band wider than a half turn about the place
+// where the pack page's ring stands, its outer radius the ring's (packRing), its hole a count of the paint's
+// growths (`mark_paint_outset_L`, by its name), so that its safe wedge is narrower than twice the growth at
+// the hole and the hole stays open under the paint (shapes.ts, wedgeBuild: `closing`; islandOf). `half` is
+// the band's half angle as a share of a half turn and `dir` its way as a share of a turn: geometry.
+//   before   the hole ends before the foot of the grown apex: the island's point lies between the two
+//   beyond   the hole ends beyond the foot: the closed part is the two corners' rounds alone
+//   narrow   a narrow safe wedge and a wide hole: the island large, its point short
+// A band whose safe wedge closes wholly under the paint is painted as a round (wedgeBuild: `round`) and is no
+// case of this sheet: closingBand throws where a stand-in is not built `closing`.
+export const CLOSING = {
+  before: { half: 0.83, dir: 0.11, holes: 1.5 },
+  beyond: { half: 0.67, dir: 0.02, holes: 1.1 },
+  narrow: { half: 0.9, dir: 0.38, holes: 2.4 },
+} as const;
+export type ClosingWhich = keyof typeof CLOSING;
+
+/** The stand-in band `which` about (cx, cy), as the rules' sector. */
+export function closingBand(cx: number, cy: number, which: ClosingWhich, r: number = packRadius()): { x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number } {
+  const c = CLOSING[which];
+  const grown = settingNumber('mark_paint_outset_L');
+  const band = { x: cx, y: cy, rInner: grown * c.holes, rOuter: packRing(cx, cy, r).rOuter, dir: c.dir * Math.PI * 2, halfAngle: c.half * Math.PI };
+  const build = wedgeBuild({ r: band.rOuter, hole: band.rInner, half: band.halfAngle }, grown);
+  if (build !== 'closing' || !(band.rInner > grown)) throw new Error(`The stand-in band "${which}" is built "${build}" under the paint, not as a closing wedge with an open hole`);
+  return band;
 }

@@ -6,8 +6,8 @@ import { levels, settingNumber } from '../../../data/index';
 import { addEnemy, addHazard, levelId, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
 import type { AnyShape, DamageClass, Enemy, EnemyForm, HazardShape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
-import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
-import type { CapName } from './pack-places';
+import { PACK, barPlaces, closingBand, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
+import type { CapName, ClosingWhich } from './pack-places';
 import { slabBoard, slabCard } from './slabs';
 import { layPatches, patchCard, patchRow } from './patch-lay';
 import { barrelCard, layBarrel } from './barrel-lay';
@@ -94,7 +94,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'bolt';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'bolt' | 'closing';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -259,6 +259,8 @@ export interface Asked {
   fans?: number;
   /** Of the lay `sweep`, read by the page (dev/sweep-hand.ts): `notch` false, a card with notches (A6) is handed without them. */
   notch?: boolean;
+  /** Of the lay `closing` alone: which stand-in band (pack-places.ts, CLOSING); left out, `before`. */
+  band?: ClosingWhich;
   /** Of the lay `sweep`: true, a stand-in stone's strip is cut out of the cone along its middle way (dev/sweep-lay.ts, STONE); 'through', one that runs on out past the cone's paint (STONE_THROUGH). */
   stone?: boolean | 'through';
   part?: boolean;
@@ -649,6 +651,10 @@ export function packState(asked: Asked, aspect: number): PackState {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.
     return { state, tick, at: [{ x: laid.runner.pos.x, y: laid.runner.pos.y }, ...laid.trail.map((p) => ({ x: p.x, y: p.y }))] };
+  } else if (asked.lay === 'closing') {
+    // A closing wedge with an open hole (pack-places.ts, CLOSING): a stand-in, no card of the game; no body.
+    const c = at[0]!;
+    lay({ kind: 'sector', ...closingBand(c.x, c.y, asked.band ?? 'before') }, 'Heavy', 'closing band');
   } else if (asked.lay === 'holed') {
     const c = at[0]!;
     const strip = holedStrip(c.x, c.y);
@@ -672,5 +678,5 @@ export function packState(asked: Asked, aspect: number): PackState {
       }
     }
   }
-  return { state, tick, at: dense || asked.lay === 'bar' || asked.lay === 'holed' || asked.lay === 'every' ? at.slice(0, 1) : at };
+  return { state, tick, at: dense || asked.lay === 'bar' || asked.lay === 'holed' || asked.lay === 'closing' || asked.lay === 'every' ? at.slice(0, 1) : at };
 }

@@ -1,6 +1,6 @@
 """THE HOLE OF A MARK THAT HURTS, as it is seen, before and after, on the drawn stills (tests/world/marks/hole-hurt.test.ts).
 
-    python3 src/world/marks/dev/seen-hole-sheet.py --row "<words>|<before dir>|<after dir>|<stem>" [--row ...] --said <words> [--note <words>] --out <file.png>
+    python3 src/world/marks/dev/seen-hole-sheet.py --row "<words>|<before dir>|<after dir>|<stem>" [--row ...] --said <words> [--note <words>] [--near <px>] --out <file.png>
 
 Reads the stills of dev/sweep-still.mjs of two revs of the marks' source: for each row the same still
 (<stem>.png: land, window, card and shot) in each folder, and the floor's still beside each
@@ -10,6 +10,8 @@ and it says, of the px they differ in, how many are bare before and painted afte
 The sheet, a row each: the whole mark BEFORE and AFTER, the box about all its paint in either still, both at
 one size, and a third picture of the same box where each px bare before and painted after is laid white and
 each px the other way red, on the floor darkened. It writes no sheet of 3 MB or more. Reads PIL and numpy.
+With --near <px> the box of a row is laid about the px that CHANGE, that many px of the still to each side,
+in the place of the whole mark (the stills of dev/closing-still.mjs: tests/world/marks/closing-hole.test.ts).
 Every number is read from the pictures; the margins and the widths of the sheet are the tool's own. No size
 of the game is typed here.
 """
@@ -48,7 +50,7 @@ def row_of(words, before, after, stem):
     said = (f"{words}: {count} px differ: {int(gained.sum())} bare before and painted after, {int(lost.sum())} the other way, "
             f"{both} painted in both; painted px in the whole still: {int(painted[0].sum())} before, {int(painted[1].sum())} after")
     print("seen hole sheet: " + stem + ": " + said)
-    return {"said": said, "pics": pics, "floor": floors[0], "painted": painted[0] | painted[1], "gained": gained, "lost": lost}
+    return {"said": said, "pics": pics, "floor": floors[0], "painted": painted[0] | painted[1], "gained": gained, "lost": lost, "changed": differ}
 
 
 def main():
@@ -56,6 +58,7 @@ def main():
     ap.add_argument("--row", action="append", required=True)
     ap.add_argument("--said", required=True)
     ap.add_argument("--note", default="")
+    ap.add_argument("--near", type=int, default=0)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     rows = []
@@ -71,9 +74,10 @@ def main():
         font = small = ImageFont.load_default()
     crops = []
     for r in rows:
-        ys, xs = np.nonzero(r["painted"])
+        ys, xs = np.nonzero((r["gained"] | r["lost"] | r["changed"]) if a.near > 0 else r["painted"])
         h, w = r["painted"].shape
-        box = (max(int(xs.min()) - ABOUT, 0), max(int(ys.min()) - ABOUT, 0), min(int(xs.max()) + ABOUT, w), min(int(ys.max()) + ABOUT, h))
+        about = a.near if a.near > 0 else ABOUT
+        box = (max(int(xs.min()) - about, 0), max(int(ys.min()) - about, 0), min(int(xs.max()) + about, w), min(int(ys.max()) + about, h))
         scale = WIDE / (box[2] - box[0])
         crops.append((box, scale, int(round((box[3] - box[1]) * scale))))
     head = PAD + 20 + 18 + (18 if a.note else 0) + 10
@@ -82,7 +86,7 @@ def main():
     sheet = Image.new("RGB", (width, height), (20, 20, 24))
     d = ImageDraw.Draw(sheet)
     d.text((PAD, PAD), a.said, font=font, fill=(255, 255, 255))
-    d.text((PAD, PAD + 20), "MEASURED on these stills (software drawing). The whole mark BEFORE and AFTER at one size; at the right each px bare before and painted after in white, each the other way in red.", font=small, fill=(200, 200, 200))
+    d.text((PAD, PAD + 20), "MEASURED on these stills (software drawing). " + (f"The mark about the px that change ({a.near} px of the still to each side)" if a.near > 0 else "The whole mark") + " BEFORE and AFTER at one size; at the right each px bare before and painted after in white, each the other way in red.", font=small, fill=(200, 200, 200))
     if a.note:
         d.text((PAD, PAD + 38), a.note, font=small, fill=(200, 200, 200))
     top = head
