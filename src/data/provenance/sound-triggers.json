@@ -1331,8 +1331,11 @@
     "B137": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the tell of the attacks named",
-      "line": 449
+      "how": "by the fromEntry row of the where file: a loop from the body's entry on, back at that beat of the attacks named (the row's beat), then the entry of the body",
+      "line": 449,
+      "whereLines": [
+        339
+      ]
     },
     "B138": {
       "field": "plays_when",
