@@ -4,6 +4,144 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 108: A CROWD WALKING ACROSS A RIM, STEP BY STEP (THE STRIP OWED), THE ONE LINE ON THE MESH, AND THE WORST RIM IN PARTS (Dec 7, 2026; written 4:46 AM MT, clock read)
+
+The lead's mail of 4:25 AM MT (MARKS 107 08dbfbb7 TAKEN): "OWED WITH YOUR NEXT SHA, for my look, because a still
+cannot show it: one strip of 12 steps of the clock of the game, true size, computer and upright phone, of a crowd
+WALKING across a rim, with the count of the pixels of the edge that change from one step to the next (the measure
+of rule 10 of 029), so I can see whether the short pieces of dark edge between two bodies flicker as the boxes
+move." And: "if your mesh can carry the strength at each corner, ONE part whose strength runs from full to nothing
+is fewer parts than three steps ...; say in one line whether it can". And: "on the worst rim of the game (name it:
+the largest mark with the cap of bodies standing on it) count the parts and the indices with and without the fade
+and send the row; I rule on that row."
+
+Branch `agent/world-marks-edge-walk`, begun on the handed 08dbfbb7 (MARKS 107), which is not rewritten. Origin
+main stood at 82bb6099 (T55) when this was written; main is not merged in. No code of the game is changed in this
+sha: dev files, one test file, two proofs, this report.
+
+WHAT IT HOLDS, a rev a thing.
+- 3003e5fd4 dev: `dev/edge-lay.ts`, the word `walk` (a step): three plain hounds walk across the outline of the
+  hound's live disk at the data's walking speed (`speed_walk` times `knight_ride_speed_L_s`, by name, a step of
+  `sim_step_hz`), crossing it at the middle of twelve steps; the cut of the Greatsword lies over them, its look
+  held at one step of its own time, so that what changes from a step to the next is the bodies and the lines
+  alone. `dev/edges-game.ts`: the page's views of the game's own edges' listing, `off` (the item not laid) and
+  `whole` (laid with nobody's box). `dev/edge-still.mjs --walk N`: three stills a step. `dev/edge-walk-strip.py`:
+  the strip.
+- 07d642c6c `tests/world/marks/edge-fade-worst.test.ts`, 8 clauses: the worst rim in parts, held part for part.
+- this rev: the two strips under assets-src/marks/proof/, and this report.
+
+THE STRIPS (both HAND-SET by dev/edge-lay.ts and HELD: the window does not move). 144 stills (2 floors, 2 windows,
+12 steps, each as built, `off` and `whole`), drawn in software (SwiftShader): the GPU is UNKNOWN.
+- `Dusk Knight - edge lines as a crowd walks across the rim step by step computer HELD - 3786x1310.png`
+- `Dusk Knight - edge lines as a crowd walks across the rim step by step upright phone HELD - 4554x1470.png`
+Each floor two rows, a column a step: above the picture as built at true size; under it THE EDGE read from the
+drawn pictures (every pixel in which the picture as built differs from the same step with the edges' listing not
+laid), black where it stood at the step before, red where it came, blue where it went.
+
+MEASURED by the script before it wrote each strip (it stops if two neighbouring steps are one picture or a step
+has no edge): all twelve steps differ, each has an edge. Both floors gave the same counts of the edge.
+- computer (106.7 px to one L, a cell of 307x239 px): the edge holds 124 to 885 px a step; from a step to the
+  next 138 113 101 95 83 79 87 127 178 131 316 of them change; pieces a step 9 8 7 6 5 5 6 6 7 6 6 4, of them 40
+  px or fewer 5 5 6 4 3 3 4 4 4 3 3 2; px that are edge for ONE step alone (steps 1 to 10): 0 1 46 11 19 9 1 2 3
+  1; px bare for one step alone: 0 51 9 0 0 8 6 0 2 1.
+- upright phone (a cell of 371x289 px): 173 to 1298 px a step; 214 164 167 128 123 129 124 196 232 210 471
+  change; pieces 16 15 13 13 11 11 13 13 13 13 12 10, short 12 11 10 11 9 9 11 10 10 10 9 8; edge for one step
+  alone: 0 0 68 14 36 20 2 1 1 1; bare for one step alone: 0 75 16 0 1 10 9 1 1 1.
+- The edge shows in these counts only where a weapon's look lies under it (elsewhere the edges' listing lies part
+  for part on the mark's own lines and no pixel differs), so the counts are of the stretch under the cut's look.
+- The column "the edge uncut" of the strip's head (15 to 190 px a step on the computer) is no still reference: the
+  uncut lines show over the bodies, and the bodies move.
+
+WHAT THE STRIP SHOWS, AND WHY (looked at by me at 100 percent, both windows, both floors).
+- The pieces of dark edge between two bodies SLIDE: an end moves with its body's box, three to four px a step, and
+  a piece shrinks to nothing over three to five steps and grows again behind the body. No piece comes whole and
+  goes whole.
+- ONE POP, and its cause is read (STATED from FACTS.json of the stills, the view's own boxes): at step 3 the box of
+  the middle hound is another box (its top 640.6 px at step 2, 643.9 at step 3, 641.0 at step 4, its right side
+  917.3, 913.6, 911.5; its height 59.7, 52.7, 51.9), because the hound's walking picture changes its frame there
+  and the box is the picture's. The top of the box steps 3 px back against the walk for one step: a sliver of
+  about 46 px (computer) and 68 px (phone) of dark edge is there for that one step, and 51 and 75 px are bare
+  for the one step before. The same happens at each change of a walking picture's frame (steps 4 to 6 hold 9 to
+  19 px and 14 to 36 px of it).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md).
+- flicker or pop: the sliver above, where a body's walking picture changes its frame. At true size it is a block of about 3 by 15 px under a white cut; I could not tell it in the row of
+  stills without the row under it. A film would say whether an eye catches it; none is made (no film is
+  committed, and no ride without the lead's word).
+- visible seam or edge: a piece between two bodies ends on the straight side of a box and not on the body's
+  outline (step 0, the dark block in the white of the cut, a body's breadth from the hound). This is the fault the
+  lead named as staying ("the dark edge ends in the open beside a body").
+- one thing reads as another: at steps 9 to 11 the piece that grows behind a hound reads for a moment as a dark
+  bar the hound drags, until it joins the line.
+- A thing seen and not a fault of the lines: at step 11 the edge shows as a thin line through a hound's shadow on
+  the rim (the shadow darkens the mark's own line; the edges' listing lies above it and is not darkened; a shadow
+  is in no list of boxes).
+PICK: nothing is cured here, and my pick is to leave it until a film of the game says an eye catches it. The box
+that steps is the view's (`coverBox`, the box of the picture's frame), so a cure at its root is the scene's: one
+box for a walking body that holds across its frames. Not asked, not built.
+
+THE ONE LINE ON THE MESH. NO, as the door stands (STATED, read): `WorldSink.add` hands one colour and one strength
+a part (src/contracts/world.ts l.933), the view lays a part as one Graphics with one `tint` and one `alpha`
+(src/scenes/level/view.ts l.1192 to l.1193), and the unit shapes are flat white. It could with ONE new unit shape
+of the scene's (a box whose strength runs from full to nothing along its length): then one part a line a cut end,
+its end square to the line; on the fade's 0.27 L of a rim of 1.77 L a straight box stands about 0.005 L off the
+arc. That is a door of the scene's and a row of kit/REQUESTS.md (the lead's pen). Not asked, not built.
+
+THE WORST RIM, IN PARTS (MEASURED by tests/world/marks/edge-fade-worst.test.ts, which holds each count part for
+part). A part is one shape handed to the sink, and the view lays each as one Graphics (view.ts l.1186 to l.1193).
+- PICK, the mark: the tell of the Quake Stomp, kit card B3 (src/data/kit-cards.json, B3, Tell: "the band from 1 L
+  out to the ring wall ... with one gap 70 degrees wide"; Strike `to_L` 6). Its outer arc alone (about 33 L with
+  the outset) is longer than the whole outline of the next, the Skylord's lane of 12 L (S1, about 31 L with the
+  outset; both by my arithmetic, STATED). The lords' cards
+  (boss-cards.json, attack-cards.json) were searched by their words for a length in L and name none longer: that
+  search is STATED, no test holds it.
+- PICK, the cap: the settings' six by name. PICK, standing on it, two ways: along the outer outline (each body
+  across both lines), and over the band (six rows from the inner outline to the outer). A body's box is the
+  test's own (0.5 by 0.7 L); no health mark is counted.
+
+| bodies | where | whole lines | cut square | cut with the fade |
+|---|---|---|---|---|
+| nobody | | 16 | 16 | 16 |
+| 150 (cap_phone) | along the outer outline | | 62 | 346 |
+| 150 (cap_phone) | over the band | | 1020 | 2268 |
+| 220 (cap_ipad, cap_event_phone) | along | | 58 | 300 |
+| 220 | over the band | | 104 | 1063 |
+| 300 (cap_computer, cap_event_ipad) | along | | 58 | 302 |
+| 300 | over the band | | 128 | 1137 |
+| 450 (cap_event_computer) | along | | 62 | 356 |
+| 450 | over the band | | 108 | 1328 |
+| 24, THE DEAREST of every count from 1 to 450 along the outer outline | along | | 1030 | 3926 |
+
+- What the row says: a cap of bodies shoulder to shoulder closes the line and is CHEAP (the boxes join and little
+  line is left); the dear case is two dozen bodies spaced along the rim, each cutting its own piece: about 43
+  parts a body with the square cut and about 164 with the fade, on ONE mark. With the fade the lines of that one
+  mark are 3,926 Graphics of the view, where the whole lines are 16.
+- Why a cut is dear at all (STATED, read in paint.ts and box-fade.ts): a line that is an arc cannot be cut by a
+  box in unit shapes, so near a box the arc is laid as short straight pieces; the fade lays that stretch once more
+  a step.
+- THE INDICES of this row are NOT COUNTED: the dev page has no lay of the Quake's band with a crowd on it and no
+  view of the square cut. Both are dev work of mine and are my next row.
+- The dearest clause runs 9.6 s alone and niced under its limit of READ_LIMIT_MS (60,000 ms).
+
+MEASURED on this tree (the rev before this report; dev files, one test, two proofs and this report since).
+- The quick LIST of the marks (tests/world/marks, the scene's and the sim's tests that read the marks or a dev
+  page, tests/no-clock.test.ts, tests/engine-math.test.ts), alone and niced, nothing beside it: 189 files, 3295
+  passed / 0 failed / 0 skipped, 225.5 s.
+- tsc 0, alone. Build 0, alone.
+- The whole `npm test` is NOT RUN (the lead's rule of Dec 6, 3:36 AM MT). No ride was recorded or played: stored
+  rides NOT PLAYED. No film. No real GPU.
+- Free space 8.3 GB.
+
+TAKES: 0 made, 0 kept.
+
+NOT DONE (new rows; the list of MARKS 107 stands under it).
+- The indices of the worst rim with and without the fade (above).
+- A film or a strip of the GAME ITSELF of a crowd crossing a rim (no ride without the lead's word).
+- The pop where a walking picture changes its frame: named, not cured.
+- The same strip on a lane, a cone, a ring; with elite bodies and their health marks walking.
+
+
+
 ## MARKS 107: THE FADE AT A CUT END OF A MARK'S EDGE LINES, AND THE LIST OF BOXES (EVERY BODY, EVERY HEALTH MARK), ONE SHA OVER THE SCENE'S 2fce0e33 (Dec 7, 2026; written 4:04 AM MT, clock read)
 
 The lead's order of 3:12 AM MT, two rows for the round after: "(1) THE FADE: where a line of a mark is cut at a
