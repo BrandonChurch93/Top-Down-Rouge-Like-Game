@@ -134,7 +134,34 @@
     },
     {
       "name": "bowdown-1",
-      "file": "layers/bow-down.png",
+      "file": "layers/bow-down-1.png",
+      "from": "original/t2_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "bowdown-2",
+      "file": "layers/bow-down-2.png",
+      "from": "original/t2_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "bowdown-3",
+      "file": "layers/bow-down-3.png",
+      "from": "original/t2_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "bowdown-4",
+      "file": "layers/bow-down-4.png",
       "from": "original/t2_aim_down.png",
       "anchor": [
         630.8,
@@ -277,6 +304,33 @@
       ]
     },
     {
+      "name": "edge-bowdown-2",
+      "file": "edge/bowdown-2.png",
+      "from": "original/t2_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-bowdown-3",
+      "file": "edge/bowdown-3.png",
+      "from": "original/t2_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-bowdown-4",
+      "file": "edge/bowdown-4.png",
+      "from": "original/t2_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
       "name": "edge-hood-1",
       "file": "edge/hood-1.png",
       "from": "original/t1_body.png"
@@ -326,7 +380,10 @@
           "bow-4"
         ],
         "bowdown": [
-          "bowdown-1"
+          "bowdown-1",
+          "bowdown-2",
+          "bowdown-3",
+          "bowdown-4"
         ],
         "hood": [
           "hood-1"

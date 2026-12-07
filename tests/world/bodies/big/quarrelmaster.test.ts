@@ -178,11 +178,15 @@ describe('the bow\'s two pictures and their hand-over', () => {
     expect(Math.hypot(steep.dx, steep.dy)).toBe(0);
   });
 
-  it('turns the crank through its frames in order, once round a turn, on the level layer alone', () => {
+  it('turns the crank through its frames in order, once round a turn, on the level layer and on the layer of a steep aim down by its own frames', () => {
     const n = l.crankTurn.length;
     expect(n).toBeGreaterThan(1);
     for (let k = 0; k < 3 * n; k++) expect(bowAt(l, 0, (k + 1 / 2) / n).frame).toBe(l.crankTurn[k % n]);
-    expect(bowAt(l, Math.PI / 2, 1 / 2).frame).toBe(DOWN_FRAME);
+    // the down layer's turn (the lead's order of Dec 7, 2026, 6:53 AM MT; crank-down.test.ts): as many frames, its first the layer's own
+    const down = l.downTurn!;
+    expect(down.length).toBe(n);
+    expect(down[0]).toBe(DOWN_FRAME);
+    for (let k = 0; k < 3 * n; k++) { const bow = bowAt(l, Math.PI / 2, (k + 1 / 2) / n); expect(bow.frame).toBe(down[k % n]); expect(bow.steep).toBe(true); }
   });
 
   it('keeps the picture of the locked aim through a kick off it', () => {
@@ -236,7 +240,7 @@ describe('what the Quarrelmaster shows, state by state', () => {
     for (const aim of [deg(-80), 0, deg(40), deg(60), deg(90)]) {
       let last: number | undefined, changes = 0, lastDown: boolean | undefined, most = 0;
       for (const { m, now } of fanRun()) {
-        const s = shows(m, now, aim), bow = s.bow!, down = bowAt(l, bow.rad, bow.turn, bow.of).frame === DOWN_FRAME;
+        const s = shows(m, now, aim), bow = s.bow!, down = bowAt(l, bow.rad, bow.turn, bow.of).steep;
         if (last !== undefined) most = Math.max(most, Math.abs(bow.rad - last));
         if (lastDown !== undefined && down !== lastDown) changes++;
         last = bow.rad;

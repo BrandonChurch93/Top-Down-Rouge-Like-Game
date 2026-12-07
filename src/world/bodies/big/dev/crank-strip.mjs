@@ -67,7 +67,7 @@ try {
     const pose = layered.layeredPoseAt(body, m, now), laid = body.lay(pose, m, aim, now);
     if (!laid.bow) return { clip: pose.clip, key: laid.body, bow: null, down: false, turn: null };
     const bow = layered.bowAt(l, laid.bow.rad, laid.bow.turn, laid.bow.of);
-    return { clip: pose.clip, key: laid.body, bow: bow.frame, down: bow.frame === layered.DOWN_FRAME, turn: laid.bow.turn };
+    return { clip: pose.clip, key: laid.body, bow: bow.frame, down: bow.steep, turn: laid.bow.turn };
   };
   for (const path of REPLAYS) {
     if (!existsSync(at(path))) { console.error(`crank strip: ${path} is not there`); failed = true; continue; }

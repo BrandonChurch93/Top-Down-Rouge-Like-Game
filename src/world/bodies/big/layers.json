@@ -81,6 +81,14 @@
     "bow-2"
    ],
    "reachL": 1.4923,
+   "downTurn": [
+    "bowdown-1",
+    "bowdown-2",
+    "bowdown-3",
+    "bowdown-4",
+    "bowdown-3",
+    "bowdown-2"
+   ],
    "stronger": {
     "level": {
      "paintedRad": -0.06449,
@@ -103,6 +111,14 @@
      "dreadbow-4",
      "dreadbow-3",
      "dreadbow-2"
+    ],
+    "downTurn": [
+     "dreadbowdown-1",
+     "dreadbowdown-2",
+     "dreadbowdown-3",
+     "dreadbowdown-4",
+     "dreadbowdown-3",
+     "dreadbowdown-2"
     ]
    }
   }

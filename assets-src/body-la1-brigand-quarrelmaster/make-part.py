@@ -95,6 +95,16 @@ def is_further(name):
     return further_set((name[len('edge-'):] if name.startswith('edge-') else name).rsplit('-', 1)[0])
 
 
+def down_frames(clip, layer, of, crank):
+    """The frames of a layer of a steep aim down: the places of its crank's turn where turn-crank.py made them
+    (layers/index.json, `crankDown`, `dreadCrankDown`), else the one picture cut-layers.py lifted."""
+    row = LAYERS[of]
+    if crank in LAYERS:
+        return [{'name': f"{clip}-{name.rsplit('-', 1)[1]}", 'file': made['file'], 'from': row['sheet'], 'anchor': row['pivot']}
+                for name, made in LAYERS[crank]['frames'].items()]
+    return [{'name': f'{clip}-1', 'file': f'layers/{layer}.png', 'from': row['sheet'], 'anchor': row['pivot']}]
+
+
 def main():
     L, line = drawn_length()
     px_l = SPEC['reference']['heightPx'] / L
@@ -105,14 +115,14 @@ def main():
     plain.append({'name': 'brace-1', 'file': 'layers/body.png', 'from': LAYERS['body']['sheet']})
     for name, made in LAYERS['crank']['frames'].items():
         plain.append({'name': name, 'file': made['file'], 'from': LAYERS['bow']['sheet'], 'anchor': pivot})
-    plain.append({'name': 'bowdown-1', 'file': 'layers/bow-down.png', 'from': LAYERS['bowDown']['sheet'], 'anchor': LAYERS['bowDown']['pivot']})
+    plain.extend(down_frames('bowdown', 'bow-down', 'bowDown', 'crankDown'))
     plain.append({'name': 'hood-1', 'file': 'layers/hood.png', 'from': LAYERS['body']['sheet']})
     # his stronger form's layers (layers.json, dreadBow, dreadBowDown, dreadCrank), the same anchor as the plain form's
     strong = 'dreadBow' in LAYERS
     if strong:
         for name, made in LAYERS['dreadCrank']['frames'].items():
             plain.append({'name': name, 'file': made['file'], 'from': LAYERS['dreadBow']['sheet'], 'anchor': LAYERS['dreadBow']['pivot']})
-        plain.append({'name': 'dreadbowdown-1', 'file': 'layers/dreadbow-down.png', 'from': LAYERS['dreadBowDown']['sheet'], 'anchor': LAYERS['dreadBowDown']['pivot']})
+        plain.extend(down_frames('dreadbowdown', 'dreadbow-down', 'dreadBowDown', 'dreadCrankDown'))
     frames = list(plain)
     for f in plain:
         edge = {'name': 'edge-' + f['name'], 'file': f"edge/{f['name']}.png", 'from': f['from']}
@@ -197,9 +207,13 @@ def main():
         'crankTurn': [f'bow-{k}' for k in LAYERS['crank']['turn']],
         'reachL': round(reach, 4),
     }
+    if 'crankDown' in LAYERS:
+        row['downTurn'] = [f'bowdown-{k}' for k in LAYERS['crankDown']['turn']]
     if strong:
         row['stronger'] = {'level': layer(LAYERS['dreadBow']), 'down': layer(LAYERS['dreadBowDown']),
                            'crankTurn': [f'dreadbow-{k}' for k in LAYERS['dreadCrank']['turn']]}
+        if 'dreadCrankDown' in LAYERS:
+            row['stronger']['downTurn'] = [f'dreadbowdown-{k}' for k in LAYERS['dreadCrankDown']['turn']]
     out = os.path.join(ROOT, OUT)
     kept = json.load(open(out)) if os.path.exists(out) else {'note': 'MADE BY assets-src/<part>/make-part.py of each body painted in layers, from its layers.json and layers/index.json. Never edit by hand.', 'parts': {}}
     kept['parts'][os.path.basename(HERE)] = row

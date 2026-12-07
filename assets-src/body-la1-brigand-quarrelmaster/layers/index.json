@@ -289,5 +289,73 @@
    3,
    2
   ]
+ },
+ "crankDown": {
+  "from": "t2_aim_down.png",
+  "shaftDeg": 4.2,
+  "frames": {
+   "bow-down-1": {
+    "file": "layers/bow-down-1.png",
+    "across": 1,
+    "differs": 3032
+   },
+   "bow-down-2": {
+    "file": "layers/bow-down-2.png",
+    "across": 0.5,
+    "differs": 2653
+   },
+   "bow-down-3": {
+    "file": "layers/bow-down-3.png",
+    "across": -0.5,
+    "differs": 2647
+   },
+   "bow-down-4": {
+    "file": "layers/bow-down-4.png",
+    "across": -1,
+    "differs": 2984
+   }
+  },
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
+ },
+ "dreadCrankDown": {
+  "from": "t1_dread_aim_down.png",
+  "shaftDeg": -21.8,
+  "frames": {
+   "dreadbow-down-1": {
+    "file": "layers/dreadbow-down-1.png",
+    "across": 1,
+    "differs": 2402
+   },
+   "dreadbow-down-2": {
+    "file": "layers/dreadbow-down-2.png",
+    "across": 0.5,
+    "differs": 2167
+   },
+   "dreadbow-down-3": {
+    "file": "layers/dreadbow-down-3.png",
+    "across": -0.5,
+    "differs": 2160
+   },
+   "dreadbow-down-4": {
+    "file": "layers/dreadbow-down-4.png",
+    "across": -1,
+    "differs": 2409
+   }
+  },
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
  }
 }
