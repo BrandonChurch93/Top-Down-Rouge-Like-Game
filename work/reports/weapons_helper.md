@@ -2,6 +2,126 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O1904, A MEASURE AND NO CODE: WHERE THE FIREBALL'S QUIVER BALL LANDS FROM THE BALL BEFORE IT, ON REAL CROWDS (Dec 7, 2026, 11:41 AM MT)
+
+FIRST LINE: NO STORED RIDE MOVES AND NO HASH MOVES: one new test file and this report, no file of src touched
+(MEASURED: `git diff --stat 90229239 7fab817d` names tests/sim/weapons/fireball_quiver_spots.test.ts alone; the
+17 stored rides played whole on this tree all the same, below). src/data/MANIFEST.json: NOT MOVED. No ride
+stored by me.
+
+The lead's yes of Dec 7, 10:43 AM MT ("A MEASURE AND NO CODE, with the weapons builders word first"); the
+weapons builder's word of 10:45 AM MT: "YES: lay the one new test file ... I hold no measure of it", with the
+folder's rules (its own named time limit, its bed at view 1 by name, every loop bounded, the radius read from
+the data, no file of src touched): all kept. The code is 7fab817df2ef7ba442a6f5d8c8fb307d61135f40, ONE commit
+over 90229239; this report is one commit on top.
+
+### THE RULE AND WHAT IS BUILT (STATED: read)
+
+- THE PLAN (BALANCE-weapons.md l.346, `w_fireball_quiver_rule`): "before evolving, each Quiver extra throws one
+  more ball at the next densest spot at `quiver_extra_hit_share`".
+- AS BUILT (fireball.ts `tick`; frame.ts `densestSpot`): the search for the next ball leaves out the very grid
+  spots (`aim_densest_grid_L`) the balls before it took, and no other. The plan names no distance apart.
+
+### THE BED (real crowds)
+
+Four rides of the first level in the real loop with every real module (as real_ride.ts): the Fireball owned
+from the start at its first rank, the Quiver carried at its first rank (1 extra) and at its last (3 extras),
+the bed's two seeds, the bed's every-tick rider, the knight kept whole, the view of 1 by name; each to the
+first fight (tick 18,180) and one checkpoint's time into it (tick 18,780). The rider takes cards as he does,
+so the Fireball's rank rose in the ride (the radius read is 1.2 L, then 1.25 L); it never evolved. Every cast
+before evolving is read: 792 casts, 788 of them with an extra ball, 1,578 extra balls; 27.8 foes a weapon may
+aim at stood in the view on a cast in the mean, 77 at most.
+
+### THE FIGURES (PRINTED by the test, `FIREBALL QUIVER, ...`; held by no test; the two runs I made printed the same)
+
+| | Quiver Rank 1, seed 20261202 | Rank 1, seed 20261203 | Rank 5, seed 20261202 | Rank 5, seed 20261203 | ALL |
+|---|---|---|---|---|---|
+| extra balls | 195 | 198 | 588 | 597 | 1,578 |
+| from the ball before it, in L: least / middle / mean / greatest | 0.5 / 0.5 / 0.793 / 6.576 | 0.5 / 0.5 / 0.825 / 8.846 | 0.5 / 0.707 / 1.264 / 11.068 | 0.5 / 0.707 / 0.989 / 7.000 | 0.5 / 0.707 / 1.047 / 11.068 |
+| the same in radii of the ball: least / middle / mean / greatest | 0.400 / 0.417 / 0.655 / 5.480 | 0.400 / 0.417 / 0.669 / 7.372 | 0.400 / 0.566 / 1.036 / 9.223 | 0.400 / 0.566 / 0.798 / 5.600 | 0.400 / 0.566 / 0.853 / 9.223 |
+| on a spot BESIDE the ball before it (one grid step or none on each axis) | 163 (83.6%) | 163 (82.3%) | 373 (63.4%) | 397 (66.5%) | 1,096 (69.5%) |
+| its CENTRE INSIDE the ball before it (under one radius) | 177 (90.8%) | 182 (91.9%) | 468 (79.6%) | 502 (84.1%) | 1,329 (84.2%) |
+| the two circles overlap (one radius to under two) | 10 (5.1%) | 6 (3.0%) | 43 (7.3%) | 62 (10.4%) | 121 (7.7%) |
+| APART (two radii or more) | 8 (4.1%) | 10 (5.1%) | 77 (13.1%) | 33 (5.5%) | 128 (8.1%) |
+| under one radius from the NEAREST of all the balls before it | 177 (90.8%) | 182 (91.9%) | 505 (85.9%) | 540 (90.5%) | 1,404 (89.0%) |
+| foes the first ball holds, mean | 7.02 | 6.99 | 4.28 | 5.61 | 5.98 |
+| foes an extra ball holds, mean | 6.58 | 6.56 | 3.86 | 5.02 | 4.97 |
+| of them, foes NO ball before it holds, mean | 1.18 | 0.96 | 0.50 | 0.56 | 0.67 |
+| extra balls that hold NO foe but those a ball before it holds | 71 (36.4%) | 89 (44.9%) | 409 (69.6%) | 380 (63.7%) | 949 (60.1%) |
+| extra balls that hold ONLY foes no ball before it holds | 10 (5.1%) | 10 (5.1%) | 51 (8.7%) | 25 (4.2%) | 96 (6.1%) |
+| of the balls that hold no new foe: another foe stood in reach, held by no ball before it | 66 of 71 (93.0%) | 83 of 89 (93.3%) | 390 of 409 (95.4%) | 356 of 380 (93.7%) | 895 of 949 (94.3%) |
+
+The least distance is the grid's step (0.5 L, 0.4 of a radius); the middle is one step straight or one step on
+the diagonal (0.707 L).
+
+IN WORDS: on a real crowd the Quiver's next ball is thrown, 84 times in 100, with its centre INSIDE the ball
+before it, and 70 times in 100 on the very next spot of the grid. 60 extra balls in 100 hold no foe that a
+ball before them does not hold already, though on 94 in 100 of those another foe stood in the search's reach
+outside every ball before. An extra ball brings 0.67 new foes in the mean. So as built the Quiver's extra is,
+on a crowd, a second hit at the Quiver's share on the same foes, and seldom a ball at another group.
+
+### THE PICKS OF THE MEASURE (in the test's head)
+
+- THE FOES ARE COUNTED BEFORE THE WEAPONS' STEP: the search reads the foes in the middle of the step, after
+  the slots before the Fireball's have struck; the test stands outside it. The counts of foes are the
+  measure's alone and may be off by a foe a slot before killed on that tick; the DISTANCES ARE EXACT (the
+  slot's own `blasts`, the blast's own circle in state.shapes).
+- A foe is in a ball by its centre inside the circle (as the search counts), a boss as one body (the search
+  counts a boss as `boss_crowd_count`).
+- "In reach" for the last row: no further from the knight than `aim_reach_densest_L` and one radius.
+
+### MY PICK FOR THE RULING (the lead's to rule; the weapons builder's code; nothing built)
+
+"The next densest spot" is not met, as a player reads it, by the spot beside the first on one crowd: the ball
+lands inside the ball before it and reads as one blast. MY PICK: the next ball's search leaves out every spot
+nearer than two of the ball's radii to a ball before it (the circles do not overlap; the radius is the row's,
+no new number), and where no such spot holds a foe it falls back to the search as built. Its cost: it moves
+the hash of every ride on which a Fireball is thrown with a Quiver carried (UNKNOWN whether a stored ride is
+one: `fireball` is in the stored rides' lists, the Quiver I did not look for), and the Comet Flail (comet_flail.ts
+l.46) and the data builder's test read the same search. The other way: it stands as built, and the plan's line
+gets the words "the next spot of the grid".
+
+### MEASURED (all on head 7fab817d, the code's own commit, over 90229239 over main c1274b26)
+
+| what | command | result |
+|---|---|---|
+| the new file | `npx vitest run tests/sim/weapons/fireball_quiver_spots.test.ts` | 5 of 5 green, exit 0, twice (about 108 s a run; the four rides 24 to 29 s each); the figures the same in both |
+| my folder | `nice npx vitest run tests/sim/weapons` | exit 0: 115 files, 3,401 tests, 3,400 passed, 1 skipped, 0 failed (10:51:56 to 11:12:32 AM MT; before it 114 files and 3,396 tests: the new file and its 5 tests) |
+| the quick list | `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0: 177 files, 1,780 tests, 1,739 passed, 37 skipped, 4 todo, 0 failed (11:12:32 to 11:23:40 AM MT) |
+| the stored rides, played | `nice npx vitest run tests/capture/players-ride.test.ts` | exit 0: 29 of 29 green, of them the 17 rows "<ride> passes the guard, played whole", 0 failed (11:23:41 to 11:40:21 AM MT) |
+| tsc | `nice npx tsc --noEmit -p .` | exit 0 |
+| the build | `nice npm run build` | exit 0 (tsc and the build 11:40:21 to 11:41:31 AM MT; dist/ removed after) |
+| trailers | `git log 82bb6099..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"` | 0 lines with an empty middle field, read before this report's commit and again after it, before the push |
+
+The new file lays its bed at the view of 1 by name (BED_VIEW), so it rides the same at either start view of the
+data: NOT RUN at the laid 1.00 apart (STATED from the bed's line). THE WHOLE `npm test`: NOT RUN (the lead's
+rule). tests/scenes, tests/world: NOT RUN (not my folders). The chain ran alone on my machine, each step on a
+clean tree.
+
+### FOR THE CAPTURE BUILDER (the lead's order of 10:43 AM MT, (2)): WHAT A RIDE MUST PICK TO HOLD THE FOUR
+
+To go to him as one low line NOT BEFORE 12:15 PM MT (the lead's word: he records until then), copy to the lead; not sent when this report was written. All STATED (read in src/sim/cards/pool.ts,
+hand.ts, src/sim/weapons/recipes.ts, src/data; nothing run, no ride made by me):
+
+| to hold | id | how it comes into the choice | to hold its flown circle | its evolved form |
+|---|---|---|---|---|
+| Rune Stones | `rune_stones` | found at LA1 level 8: the start's `loan` on LA1.8 (the first hand offers it by the rules' guarantee), or in `poolUnlocks` on any level | the first rank flies | `evolved_wyrd_stones`: the slot at `rank_cap` (5), the relic `relic_fletching` held, then a chest |
+| Rime Glaive | `rime_glaive` | found at LA5 level 3: `loan` on LA5.3, or `poolUnlocks` | the first rank flies | `evolved_winters_crescent` (its second glaive is thrown the opposite way, a throw of its own): `rank_cap`, `relic_lodestone`, a chest |
+| Storm Falcons | `storm_falcons` | found at LA7 level 3: `loan` on LA7.3, or `poolUnlocks` | the first rank dives | `evolved_storm_eagles`: `rank_cap`, `relic_quiver`, a chest |
+| The Wild Hunt | `the_wild_hunt` | no card: a fusion, made at a chest when `storm_falcons` and `longbow` are both carried at `rank_cap` (an evolved parent counts; recipes.ts `readyIn`) | its flock dives once it is made | none |
+
+ONE RIDE FOR THE FOUR: a start with `poolUnlocks: ['rune_stones', 'rime_glaive', 'storm_falcons']` (the bots'
+word `--unlock ITEM`, bots/command.ts l.41), the Longbow as the starter or taken from a hand (a starter is in
+every pool), four weapon slots of the six (`slot_counts`), five where the starter is another weapon. The least that holds three of the four writers'
+words: one pick each of the three found weapons. The Hunt needs eight more picks (the Falcons and the Longbow
+to rank 5) and a chest, and once it is made the Falcons' own slot is gone, so the ride holds the Falcons' dives
+before the chest and the Hunt's after. A start may hold ONE loan, so by loans alone no one ride holds more
+than one of the three found weapons. UNKNOWN: whether the players' guard (tests/capture/players-ride.test.ts)
+takes a start with `poolUnlocks`; whether a rider of bots/ can be told which cards to take (levels-ride.ts
+l.509 has a rider who "holds a weapon" by the loan).
+
+Main was c1274b26 still at 11:41 AM MT (`git ls-remote origin refs/heads/main`): no main is merged under this.
+
 ## THE KEEP OF THE WORD: A FALCON'S DIVE WRITES `sinceTurn`, EVERY FLOWN CIRCLE IS HELD TO IT, THE HUNT'S ARROW IS MEASURED (Dec 7, 2026, 10:33 AM MT)
 
 FIRST LINE: THIS MOVES NO STORED RIDE (MEASURED by playing them: 17 of 17 play whole equal to their checkpoints
