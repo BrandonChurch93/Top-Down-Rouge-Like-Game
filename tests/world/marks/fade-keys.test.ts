@@ -12,18 +12,23 @@
 //  - which key a tick wears: none while the rules list the patch (no `keptUntil`), none before `endAt`,
 //    none where the sink says no tick; then the keys in their order, each as many ticks as the others where
 //    the card's Recovery divides, the last at the last tick the scene lists it;
-//  - NOTHING IS WIRED (the lead's order of Dec 5, 2026, 3:56 AM MT: "TO ME FIRST, each: I look before one
-//    is wired into the game"): FADE.inGame is false, and the game's row lays a patch in its fade as it stood
-//    live, part for part; the door by hand lays the keys;
+//  - WIRED (the lead looked at the sheet of MARKS 105 and ruled on Dec 7, 2026, 2:33 AM MT: "lay it again
+//    and wire it as ONE sha over the scenes c97c7aa1"; his order of Dec 5, 3:56 AM MT, "TO ME FIRST, each: I
+//    look before one is wired into the game", is so kept): FADE.inGame is true, and the game's row lays on
+//    every tick of the fade what the door by hand lays, part for part; before its end the live patch;
 //  - a key is a step and no tween: two ticks of one key lay the same parts;
-//  - every key is the cue's two colours at full strength, lies inside the footprint, leaves the middle bare,
-//    and each of its pieces lies under the live arc it came from;
-//  - the fade is told by shape: the paint of each key is less than the one before and its farthest place
-//    nearer the middle, and the first key has let go of the rim ("tips unhook": a dark edge's breadth of
-//    bare floor outside it);
+//  - every key is the cue's colours at full strength, lies inside the footprint, leaves the middle bare,
+//    and each of its pieces lies under the live arc it came from; the keys before the last wear the cue's
+//    two colours, THE LAST THE DARK ONE ALONE (the lead's second cure of 2:33 AM MT: "key 3 flat and dull,
+//    no pale core, so the scraps do not read as small gems or pickups");
+//  - the fade is told by shape: the paint of each key is less than the one before;
+//  - THE PIECES SHRINK IN PLACE (his first cure: "the pieces shrink IN PLACE, each on the radius it stood
+//    at, so the ring does not read as drawing in on the knight"): the middle of every piece of every key
+//    stands on the radius the middle of the live cue's line stands on, and no key comes nearer the middle
+//    of the snag than the live cue does;
 //  - no piece of a key is a block (the lead's fault on the spark: "reads as dominoes"): each is at least
 //    SLENDER times as long as it is broad;
-//  - the last key is leaf scraps: lozenges (two triangles base to base), no arc;
+//  - the last key is leaf scraps: lozenges (two triangles base to base) in the dark colour, no arc;
 //  - a neutral mark that is no whole circle, or wears another form, is laid as it stood, by hand too;
 //  - an item that says half of it never throws.
 // No picture is read. The radius, the Recovery and the count of keys are the data's by name; the item's
@@ -53,6 +58,8 @@ const GRID = 1 / 60;
 const MIDDLE = 1 / 4;
 /** How many times as long as broad a piece is at the least: the test's own. */
 const SLENDER = 1.75;
+/** How far a piece's middle may stand off the radius it stood at, in dark edges: the test's own. */
+const IN_PLACE = 1 / 4;
 const TURN = Math.PI * 2;
 const RAD = Math.PI / 180;
 
@@ -100,6 +107,20 @@ function cover(parts: readonly Part[]): { places: number; far: number; near: num
   return { places, far, near, bearings };
 }
 
+/** How far from the snag's middle a part's own middle lies. */
+const out = (p: Part): number => Math.hypot(p.x - AT.x, p.y - AT.y);
+/**
+ * The radii the middles of a picture's dark pieces stand on: of an arc's boxes each one's; of a lozenge (two
+ * triangles base to base, laid one after the other) the place half way between the two.
+ */
+function middles(parts: readonly Part[]): number[] {
+  const dark = parts.filter((p) => p.colour === NEUTRAL.outer);
+  if (dark.every((p) => p.shape === 'box')) return dark.map(out);
+  const radii: number[] = [];
+  for (let i = 0; i + 1 < dark.length; i += 2) radii.push(Math.hypot((dark[i]!.x + dark[i + 1]!.x) / 2 - AT.x, (dark[i]!.y + dark[i + 1]!.y) / 2 - AT.y));
+  return radii;
+}
+
 /** Whether a bearing lies under one of the live cue's arcs (numbers.ts, CUE), with `slack` at each end. */
 function underAnArc(a: number, slack: number): boolean {
   for (let i = 0; i < CUE.arcs; i++) {
@@ -141,11 +162,18 @@ describe('the three keys of a neutral patch\'s harmless fade (O1883; ENEMIES-beh
     expect(fadeKeyOf(fading({ keptUntil: Number.NaN }), END_AT)).toBe(-1);
   });
 
-  it('NOTHING IS WIRED: FADE.inGame is false and the game\'s row lays a patch in its fade as it stood live, part for part, on every tick of the fade', () => {
-    expect(FADE.inGame).toBe(false);
+  it('WIRED (the lead, Dec 7, 2026, 2:33 AM MT): FADE.inGame is true and the game\'s row lays on every tick of the fade what the door by hand lays, part for part, and never the live patch; before its end, and with no last tick, the live patch', () => {
+    expect(FADE.inGame).toBe(true);
     const live = laid(warning, snag(), END_AT - 1);
     expect(live.length).toBeGreaterThan(0);
-    for (let t = END_AT; t < END_AT + RECOVERY; t++) expect(laid(warning, fading(), t), `tick ${t}`).toEqual(live);
+    expect(laid(warning, fading(), END_AT - 1)).toEqual(live);
+    expect(laid(warning, snag(), END_AT + 1)).toEqual(live);
+    for (let t = END_AT; t < END_AT + RECOVERY; t++) {
+      const got = laid(warning, fading(), t);
+      expect(got.length, `tick ${t}`).toBeGreaterThan(0);
+      expect(got, `tick ${t}`).toEqual(laid(fadeByHand, fading(), t));
+      expect(got, `tick ${t}`).not.toEqual(live);
+    }
   });
 
   it('by hand: before its end and with no last tick the patch is the live one; in its fade every key is another picture, and a key is a step (the same parts on its first and its last tick)', () => {
@@ -164,11 +192,11 @@ describe('the three keys of a neutral patch\'s harmless fade (O1883; ENEMIES-beh
     }
   });
 
-  it('every key: the cue\'s two colours at full strength, inside the footprint, the middle bare, every piece under the live arc it came from', () => {
+  it('every key: the cue\'s colours at full strength, inside the footprint, the middle bare, every piece under the live arc it came from; the keys before the last wear both colours, the last the dark one alone (the lead: "key 3 flat and dull, no pale core")', () => {
     for (let k = 0; k < KEYS; k++) {
       const parts = laid(fadeByHand, fading(), firstOf(k));
       expect(parts.some((p) => p.colour === NEUTRAL.outer), `key ${k}`).toBe(true);
-      expect(parts.some((p) => p.colour === NEUTRAL.inner), `key ${k}`).toBe(true);
+      expect(parts.some((p) => p.colour === NEUTRAL.inner), `key ${k}: a pale core`).toBe(k < KEYS - 1);
       for (const p of parts) {
         expect([NEUTRAL.outer, NEUTRAL.inner], `key ${k}`).toContain(p.colour);
         expect(p.alpha, `key ${k}`).toBe(1);
@@ -183,20 +211,36 @@ describe('the three keys of a neutral patch\'s harmless fade (O1883; ENEMIES-beh
     }
   });
 
-  it('the fade is told by shape: each key is less paint than the one before and its farthest place nearer the middle; the first key has let go of the rim', () => {
+  it('the fade is told by shape: each key is less paint than the one before', () => {
     let before = cover(laid(warning, snag(), END_AT - 1));
     // the live cue's line lies along the rim, its outer side on the footprint's
     expect(before.far).toBeGreaterThan(R - WIDE / 2);
     for (let k = 0; k < KEYS; k++) {
       const c = cover(laid(fadeByHand, fading(), firstOf(k)));
       expect(c.places, `key ${k}`).toBeLessThan(before.places);
-      expect(c.far, `key ${k}`).toBeLessThan(before.far);
-      if (k === 0) expect(c.far, 'tips unhook: a dark edge\'s breadth of bare floor lies between the first key and the footprint\'s rim').toBeLessThan(R - w.dark);
       before = c;
     }
   });
 
-  it('the last key is leaf scraps: as many lozenges as the cue has arcs, each two triangles in each colour, and no arc; the keys before it are arcs', () => {
+  it('the pieces shrink IN PLACE (the lead, Dec 7, 2026, 2:33 AM MT: "each on the radius it stood at, so the ring does not read as drawing in on the knight"): the middle of every piece stands on the radius of the live line\'s middle, and no key comes nearer the snag\'s middle than the live cue', () => {
+    const liveParts = laid(warning, snag(), END_AT - 1);
+    const stood = middles(liveParts);
+    expect(stood.length).toBeGreaterThan(0);
+    const at = stood.reduce((sum, r) => sum + r, 0) / stood.length;
+    // the live line's own middles stand on one radius
+    for (const r of stood) expect(Math.abs(r - at)).toBeLessThanOrEqual(w.dark * IN_PLACE);
+    const live = cover(liveParts);
+    for (let k = 0; k < KEYS; k++) {
+      const parts = laid(fadeByHand, fading(), firstOf(k));
+      const radii = middles(parts);
+      expect(radii.length, `key ${k}`).toBeGreaterThanOrEqual(CUE.arcs);
+      for (const r of radii) expect(Math.abs(r - at), `key ${k}: a piece's middle at ${r.toFixed(4)} L, the live line's at ${at.toFixed(4)} L`).toBeLessThanOrEqual(w.dark * IN_PLACE);
+      // a step of the grid is the slack of the reading
+      expect(cover(parts).near, `key ${k}`).toBeGreaterThanOrEqual(live.near - R * GRID);
+    }
+  });
+
+  it('the last key is leaf scraps: as many lozenges as the cue has arcs, each two triangles in the dark colour and none in the pale, and no arc; the keys before it are arcs', () => {
     for (let k = 0; k < KEYS - 1; k++) {
       const parts = laid(fadeByHand, fading(), firstOf(k));
       expect(parts.every((p) => p.shape === 'box'), `key ${k}`).toBe(true);
@@ -204,7 +248,7 @@ describe('the three keys of a neutral patch\'s harmless fade (O1883; ENEMIES-beh
     const last = laid(fadeByHand, fading(), firstOf(KEYS - 1));
     expect(last.every((p) => p.shape === 'tri')).toBe(true);
     expect(last.filter((p) => p.colour === NEUTRAL.outer).length).toBe(CUE.arcs * 2);
-    expect(last.filter((p) => p.colour === NEUTRAL.inner).length).toBe(CUE.arcs * 2);
+    expect(last.filter((p) => p.colour === NEUTRAL.inner).length).toBe(0);
   });
 
   it('no piece of a key is a block (the lead on the spark, Dec 6, 2026, 6:58 AM MT: "reads as dominoes"): an arc\'s dark piece is at least so many times as long as it is broad, and a leaf\'s', () => {
