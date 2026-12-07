@@ -1349,3 +1349,14 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Not picked: a door of the contract that reckons it (the contract would need the owner's clock).
 - Who: the enemies' builder writes it (`src/sim/enemies/index.ts`, `solidsFor`); the weapons' builder reads it (`src/sim/weapons/frame.ts`, `pushEnd`). No line of theirs is moved here.
 - Held by `tests/sim/contract/enemy-passes-gates.test.ts` (7 tests). Red first: 5 of 7 and tsc 2 lines (74ea36fd).
+
+### How far a shape in flight has flown since its turn: `WeaponShape.sinceTurn` (Dec 6, 2026, 5:47 PM MT; the lead's yes of 5:41 PM MT, the effects painter's ask through the scene builder, 5:46 PM MT)
+
+- WHY: a Rune Stone turns at a foe and at its box's edge (`BALANCE-weapons.md` l.703), and for the ticks after a corner the trace the scene draws behind a shape in flight lay along the new way, on ground the stone never crossed.
+- THE KEY (`types.ts`, on `WeaponShape`): `sinceTurn?: number`, in L, on a shape that says `flight` alone: the straight way from the place it last turned (its release, where it has never turned) to its place on this tick. Nought on the tick of a turn or of the release. Written on every tick the shape is listed.
+- THE GUARD (`shapes.ts`, `sinceTurnStrays(shapes)`): the word is a length of nought or more, on a shape in flight alone. A row of the bed.
+- Additive. Hashed where given, so a ride moves from the commit of the weapon that first writes it.
+- PICK (`types.ts`, at the bullet of `sinceTurn`; `BALANCE-weapons.md` l.703): the far end is the shape's place on this tick, not the place of the tick before. To undo: the sentence, and the writer takes the last step off.
+- Who: the weapons' builder writes it (`src/sim/weapons/rune_stones.ts` first); the scene's builder hands it on; the effects' painter has the look. No line of theirs is moved here. The scene's item has no word for it yet: `src/contracts/world.ts` is the lead's, and the sentence there waits on its loan.
+- Held by `tests/sim/contract/shape-since-turn.test.ts` (8 tests). Red first: 6 of 8 and tsc 3 lines (51c063e6).
+

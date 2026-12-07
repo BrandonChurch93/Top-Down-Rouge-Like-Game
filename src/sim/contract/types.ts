@@ -544,6 +544,22 @@ export interface Build {
  *    shapeShowStrays of shapes.ts, which the bed asks of every state of every ride. The word is hashed
  *    with its shape (hash.ts, rule 9: no word of the state is left out of the hash for a look's sake), so
  *    the rev that fills it moves the end hash of every ride that lays such a shape.
+ *  - `sinceTurn`: on a shape that says `flight` alone, how far it has flown since its way last turned, in
+ *    L: the length of the straight way from the place it last turned (the place it was released, where
+ *    it has never turned) to its place on this tick. Nought on a tick it stands on its turn or its
+ *    release. (The lead's yes of Dec 6, 2026, 5:41 PM MT; the effects painter's ask through the scene
+ *    builder, 5:46 PM MT.) Why: a Rune Stone turns at a foe and at its box's edge (BALANCE-weapons.md
+ *    l.703, "then bounce off foes and off the edges of a fixed 10.0 x 10.0 L box"), and the trace the
+ *    scene draws behind a shape in flight must not lie along the new way past the corner. Written on
+ *    every tick the shape is listed, by the weapon that lays it; never under nought. Absent on every
+ *    shape reads as before the word: the trace as the scene draws it today. The weapons fill it; no rule
+ *    reads it. The guard is sinceTurnStrays of shapes.ts, which the bed asks of every state of every
+ *    ride. Hashed with its shape (hash.ts, rule 9), so the rev that fills it moves the end hash of every
+ *    ride that lays such a shape.
+ *    PICK (BALANCE-weapons.md l.703 names the bounce and no measure of a trace): the far end is the
+ *    shape's place on THIS tick, not the place of the tick before (as `flown` of a hazard's shot is), since
+ *    a weapon's shape in flight is listed as a circle at its place and not as the piece flown. To undo:
+ *    the word's sentence, and its writer takes the last step off.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
  * PICK (work/CONTRACT-3-ASKS.md, section 4, "One habit for a box and a capsule in Shape, SolidShape and
@@ -562,6 +578,7 @@ export interface WeaponShape {
   phase: 'tell' | 'armed' | 'live';
   flight?: true;
   show?: true;
+  sinceTurn?: number;
   shape: AnyShape;
 }
 
