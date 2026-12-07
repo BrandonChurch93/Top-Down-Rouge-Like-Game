@@ -96,6 +96,15 @@ function toppled(f: F): void {
     return own(f).toppled;
   }, 'the standard is toppled');
 }
+/**
+ * The side a standard toppled on this tick falls to (the contract's `fall` on a lying stand; the lead's
+ * ruling of Dec 6, 2026, 3:05 PM MT; warlord-standard-fall.test.ts): away from the knight, counted from the
+ * pole's foot. The knight of these tests is kept off the pole's line.
+ */
+function away(f: F): 1 | -1 {
+  expect(f.state.rider.pos.x, 'the knight is off the pole\'s line').not.toBe(own(f).banner.x);
+  return f.state.rider.pos.x < own(f).banner.x ? 1 : -1;
+}
 /** What the bag says of the standard, in the contract's words. */
 const bagSays = (f: F): PartStand['how'] => (own(f).toppled ? 'lie' : own(f).planted ? 'planted' : 'held');
 
@@ -143,12 +152,14 @@ describe('the standard says how it stands (Enemy.stand of the part; T51)', () =>
     planted(f);
     toppled(f);
     const fell = now(f);
-    expect(word(f)).toEqual({ how: 'lie', since: fell });
+    // The lying word names the side it fell to, from the topple tick and as it is while it lies.
+    const lay = away(f);
+    expect(word(f)).toEqual({ how: 'lie', since: fell, fall: lay });
     // The run to it: the tick it stands again is not known.
     let ran = 0;
     keptAt(f, () => {
       if (own(f).phase !== 'toBanner') return true;
-      expect(word(f)).toEqual({ how: 'lie', since: fell });
+      expect(word(f)).toEqual({ how: 'lie', since: fell, fall: lay });
       expect('until' in word(f)).toBe(false);
       expect(partStandStrays(f.state)).toBe(false);
       ran += 1;
@@ -163,7 +174,7 @@ describe('the standard says how it stands (Enemy.stand of the part; T51)', () =>
     keptAt(f, () => {
       if (now(f) >= stands) return true;
       expect(own(f).phase).toBe('raise');
-      expect(word(f)).toEqual({ how: 'lie', since: fell, until: stands });
+      expect(word(f)).toEqual({ how: 'lie', since: fell, fall: lay, until: stands });
       expect(partStandStrays(f.state)).toBe(false);
       heaved += 1;
       return false;
@@ -245,7 +256,7 @@ describe('the standard says how it stands (Enemy.stand of the part; T51)', () =>
         if (own(f).toppled) {
           // It lies from the hit's own tick.
           topples += 1;
-          expect(word(f)).toEqual({ how: 'lie', since: now(f) });
+          expect(word(f)).toEqual({ how: 'lie', since: now(f), fall: away(f) });
           last = 'lie';
         }
       }

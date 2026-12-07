@@ -13,6 +13,7 @@ import { hudTopShareOf } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS, EveryTickRider, data, start } from './bed';
 import { frameZoom, knightRoom, lockZoom, ringNeed } from './ring';
+import { aimClauses } from './ring-aim';
 import { bedSuite } from './suite';
 import { rideLimit } from './limits';
 
@@ -68,26 +69,35 @@ bedSuite({
     });
 
     // The bed's word on addendum 019 (the lead's yes of Dec 4, 2026, 4:46 AM MT): under the composed block
-    // this window still holds no ring at the cap, so the lock stands still and the two tests below may ask
-    // the outer ring whole in every tick. A deeper block or a data set that turned it into a held window
+    // this window still holds no ring at the cap, so the lock stands still and the test below may ask the
+    // outer ring whole in every tick of the rest. A deeper block or a data set that turned it into a held window
     // would say so here, and not as a ring cut.
     it('the frame of addendum 018 (the outer ring and the knight\'s room above it) fits this window at or under the cap: no ring is held here (addendum 019, rule 4)', () => {
       expect(frameZoom(data, VIEW, run().facts.ring.ringR)).toBeLessThanOrEqual(settingNumber('boss_camera_max_zoom_out'));
     });
 
-    it('from the ease\'s end to the fight\'s end the whole outer ring lies inside the HUD-clear rectangle', () => {
+    // Turned by rule 9 of kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md (the lead's order
+    // of Dec 7, 2026, 2:23 AM MT). The clause was "from the ease's end to the fight's end", on the ring as
+    // drawn, the warning's ticks among them: rule 6 of addendum 007 aimed the camera at the would-be spot.
+    // Addendum 048 aims it at the knight through the warning and brings it to the locked centre by the
+    // glide's length a tick (its rule 2: "until the lock, and through the glide after it, the faint ring may
+    // stand off the picture's middle by its slide"), so the ring whole in the picture is the plan's line 176
+    // from the camera's rest alone (./ring.ts, RingRest and dueTicks), on the locked wall.
+    // The clause that stood beside it is turned into this one and the two of ./ring-aim.ts. It was the lead's
+    // bound of Dec 3, 2026, 2:28 AM MT under rule 6 of addendum 007: "the locked wall is cut only while the
+    // drawn ring stands off it, and by no more than the gap left on that tick". With the camera aimed at the
+    // knight the wall may be cut while the drawn ring rests on it, on the camera's own way, so that bound is
+    // no rule any more: its two counts are said below, not held. What is held is that the wall is cut in no
+    // tick of the rest, and the way itself.
+    it('from the camera\'s rest on the locked centre to the fight\'s end the whole outer ring of the locked wall lies inside the HUD-clear rectangle: the wall is cut only on the camera\'s way to it', () => {
       const ring = run().facts.ring;
-      expect(ring.firstCut).toBe('');
-      expect(ring.cutTicks).toBe(0);
+      console.log(`  the locked wall: cut in ${ring.wallCutTicks} watched ticks, ${ring.rest.cutTicks} of them in the ${ring.rest.ticks} ticks of the rest (the old bound's counts, said: ${ring.wallCutAtRest} with the drawn ring at rest on it, ${ring.wallCutPastGap} by more than the drawn ring's gap); the drawn ring cut from the ease's end in ${ring.cutTicks}`);
+      expect(ring.rest.ticks).toBeGreaterThan(0);
+      expect(ring.rest.firstCut).toBe('');
+      expect(ring.rest.cutTicks).toBe(0);
     });
 
-    // The lead's bound of Dec 3, 2026, 2:28 AM MT (kit/addenda/007-a-ring-and-the-solids.md, rule 6): the
-    // drawn ring is never cut; the wall may be out of view only while the drawn ring glides to it.
-    it('the locked wall is cut only while the drawn ring stands off it, and by no more than the gap left on that tick', () => {
-      const ring = run().facts.ring;
-      expect(ring.wallCutAtRest).toBe(0);
-      expect(ring.wallCutPastGap).toBe(0);
-    });
+    aimClauses(run);
 
     it('after a lock the drawn ring closes on the wall: the gap between them never grows', () => {
       const ring = run().facts.ring;
