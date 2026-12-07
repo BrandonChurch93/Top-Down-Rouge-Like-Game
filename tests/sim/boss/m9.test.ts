@@ -13,6 +13,7 @@ import { attackCard, attackCardHas, attackCardLaysMark, bossAttackCards, groundM
 import type { BossAttack, BossAttackCard } from '../../../src/data/index';
 import { standingStone } from '../../../src/sim/boss/breaker-la7';
 import { kitOf } from '../../../src/sim/boss/kit';
+import { isHoled, shapeHoled, wholeOf } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, HazardShape, LevelId } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, groundOf, own, rideTo, tick, untold } from './helpers';
 import type { BossFixture } from './helpers';
@@ -118,14 +119,16 @@ function play(f: BossFixture, spoil?: Spoil, hide?: Hide): { seen: Seen[]; floor
     const now = new Map<number, HazardShape[]>();
     for (const h of f.state.hazards as Hazard[]) {
       if (h.owner !== 'boss') continue;
-      // The hazards of one cast are one mark (the contract's H2, Hazard.group): a Quake whose band is left
-      // unfilled in a strip lays its tell and its strike in pieces (index.ts, layPieces), and the pieces of
-      // the tell are not, one for one, the pieces of the strike. So a mark that is a group is held to the
-      // line by the floor: every piece of it that hurts lies, by sampled ground, inside what the pieces of
-      // its group's tell showed (helpers.ts, untold). A piece with no tell of its own passes only where
-      // other pieces of its cast told all its ground.
+      // The hazards of one cast are one mark (the contract's H2, Hazard.group), laid in pieces, and the
+      // pieces of the tell are not, one for one, the pieces of the strike. So a mark that is a group is held
+      // to the line by the floor: every piece of it that hurts lies, by sampled ground, inside what the
+      // pieces of its group's tell showed (helpers.ts, untold). A piece with no tell of its own passes only
+      // where other pieces of its cast told all its ground.
+      // A MARK WITH A HOLE is held by the floor the same way, as a cast of one piece: a Quake whose band is
+      // left unfilled in a strip is one hazard, the band with the strip as its hole (index.ts, quakeMark;
+      // the contract's 3C), and the hole is tested, not filled (helpers.ts, inside).
       const mark = h.group ?? h.id;
-      if (h.group !== undefined) {
+      if (h.group !== undefined || isHoled(h.shape)) {
         if (!shown.has(mark)) shown.set(mark, new Map());
         const tells = shown.get(mark)!;
         if (h.phase === 'tell') {
@@ -240,30 +243,34 @@ describe('M9: a boss of this folder lays the ground mark of every attack of its 
     });
   }
 
-  it('M9: a mark laid in pieces is held by the floor, and the proof goes red when one piece that hurts is laid outside its cast\'s tell', () => {
-    // The Breaker of land 7 lays its Quake in pieces where its stone shelters a strip (breaker-la7.ts).
+  it('M9: a mark with a hole is held by the floor, and the proof goes red when it hurts outside its tell: turned, its hole filled, or told late', () => {
+    // The Breaker of land 7 lays its Quake with a hole where its stone shelters a strip (breaker-la7.ts).
     const b = BREAKERS.find((x) => Number(x.land.slice(2)) === standingStone().land)!;
     const whole = play(fixtureOf(b)).floor;
     expect(whole.groups).toBeGreaterThan(0);
     expect(whole.places).toBeGreaterThan(0);
     expect(whole.untold).toBe(0);
     // Control 1: the first piece that hurts is laid turned half round, across the kit's gap. One piece, one tick.
-    const turned = play(fixtureOf(b), (h) => (h.shape.kind === 'sector' ? { ...h.shape, dir: h.shape.dir + Math.PI } : null)).floor;
+    const turned = play(fixtureOf(b), (h) => {
+      const band = wholeOf(h.shape);
+      return isHoled(h.shape) && band.kind === 'sector' ? shapeHoled({ ...band, dir: band.dir + Math.PI }, h.shape.hole) : null;
+    }).floor;
     expect(turned.pieces).toBe(whole.pieces);
     expect(turned.untold).toBeGreaterThan(0);
-    // Control 2: a piece of the band beyond the stone's far side is laid in the strip itself, as wide as the
-    // strip at that band's outer edge. One piece, one tick.
+    // Control 2: the band beyond the stone's far side is laid with its hole filled, over the strip itself.
+    // One piece, one tick.
     const f = fixtureOf(b);
     const inStrip = play(f, (h) => {
       const lee = own(f).lee;
-      if (lee === null || h.shape.kind !== 'sector' || h.shape.rInner < lee.fromL) return null;
-      return { ...h.shape, dir: lee.dir, halfAngle: Math.asin(lee.halfL / h.shape.rOuter) };
+      const band = wholeOf(h.shape);
+      if (lee === null || !isHoled(h.shape) || band.kind !== 'sector' || band.rInner < lee.fromL) return null;
+      return band;
     }).floor;
     expect(inStrip.pieces).toBe(whole.pieces);
     expect(inStrip.untold).toBeGreaterThan(0);
-    // Control 4, the late-laid tell: one piece of a tell is left unseen on the first tick of its cast's tell
-    // and seen on every tick after. Read over the whole tell at once every place was shown on some tick, so
-    // the first reading holds nothing against it; read tick by tick the places of that piece are late.
+    // Control 4, the late-laid tell: the mark's tell is left unseen on the first tick of its cast's tell and
+    // seen on every tick after. Read over the whole tell at once every place was shown on some tick, so the
+    // first reading holds nothing against it; read tick by tick every place it hurts is late.
     expect(whole.late).toBe(0);
     let lateLaid = -1;
     const laidLate = play(fixtureOf(b), undefined, (h, nth) => {
@@ -275,7 +282,7 @@ describe('M9: a boss of this folder lays the ground mark of every attack of its 
     expect(laidLate.pieces).toBe(whole.pieces);
     expect(laidLate.untold).toBe(0);
     expect(laidLate.late).toBeGreaterThan(0);
-    expect(laidLate.late).toBeLessThan(laidLate.places);
+    expect(laidLate.late).toBeLessThanOrEqual(laidLate.places);
     // Control 3: a piece whose cast told nothing: every place of it is untold.
     const some: AnyShape = { kind: 'circle', x: 0, y: 0, r: GRAIN_L * 4 };
     expect(untold([], some, GRAIN_L).length).toBe(groundOf(some, GRAIN_L).length);
