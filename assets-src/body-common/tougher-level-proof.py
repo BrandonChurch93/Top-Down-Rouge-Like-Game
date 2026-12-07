@@ -129,6 +129,8 @@ def main():
 def write(said, first, tougher, facts, differ, not_met, body, words, window, fault=None):
     if fault:
         words = [w if not w.startswith('WHAT A FRESH EYE') else fault for w in words]
+    if said['tree'] != S.tree().removeprefix('TREE: '):
+        words = [*words[:-1], f"THE STILLS are of the tree {said['tree']}; the sheet is laid from them by the tree named below.", words[-1]]
     out = S.legend(body, f"THE TOUGHER FORM IN THE REAL LEVEL: a regular {WHO} in {first['level']} and in {tougher['level']}, {window}", words)
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
@@ -146,6 +148,8 @@ def write(said, first, tougher, facts, differ, not_met, body, words, window, fau
     }
     if said.get('seedsTried'):
         record['seedsTried'], record['only'] = said['seedsTried'], said.get('only')
+    if said.get('ride'):
+        record['ride'] = said['ride']
     json.dump(record, open(os.path.join(PROOF, RECORD), 'w'), indent=1)
     open(os.path.join(PROOF, RECORD), 'a').write('\n')
     print(f'WROTE {file} ({size} bytes) and {RECORD}')
