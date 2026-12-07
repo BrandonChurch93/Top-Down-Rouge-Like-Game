@@ -3,15 +3,19 @@
 
 Run after cut-layers.py: python3 assets-src/body-la1-brigand-quarrelmaster/turn-crank.py
 
-layers.json, `crank`, says what is read: the handle's outline on the keys' canvas, the knuckle where it meets the
-shaft, a second point of the shaft's line, and how wide the handle shows across that line in each picture (1: as
-painted). The arm's own pixels are lifted by its outline and laid back squashed ACROSS the shaft's line about the
-knuckle; along the line nothing moves, so the arm stays on its shaft. The grip lies along the shaft, so it keeps its
-thickness: its pixels are moved, unscaled, across the line by as much as the arm's end moves. Nothing is painted in
-and no colour is changed but by the resampling of the arm. The first picture is layers/bow.png itself, byte for byte.
+layers.json, `crank` (and `dreadCrank`, the stronger form's level layer, layers/dreadbow.png), says what is read:
+the grip's outline with the collar the arm enters, the arm's outline, their `joint`, the knuckle where the arm meets
+the shaft, the radius of the knuckle's disc, a second point of the shaft's line, and how wide the handle shows
+across that line in each picture (1: as painted). The handle is painted IN the level layer, so level_places() parts
+it there into disc, grip and arm, each pixel in one piece, and lays the pieces back: the arm squashed ACROSS the
+shaft's line about the knuckle (along the line nothing moves, so the arm stays on its shaft); the grip, which lies
+along the shaft and so keeps its thickness, moved unscaled across the line by as much as the arm's end moves and,
+while the arm is past the line, mirrored in it with the disc; the shaft and all else as painted. Nothing is painted
+in and no colour is changed but by the resampling of the moved pieces. The first picture is layers/bow.png itself,
+byte for byte, and the pieces laid back unmoved must give it again or the script stops.
 
   layers/bow-2.png, bow-3.png, bow-4.png   the level layer with the handle at the other three places of its turn
-  layers/index.json, `crank`               the files, and how many pixels of each differ from layers/bow.png
+  layers/index.json, `crank`, `dreadCrank` the files, and how many pixels of each differ from the layer as painted
 
 THE LAYERS OF A STEEP AIM DOWN (layers.json, `crankDown` and `dreadCrankDown`, where the file holds them): the down
 layers were lifted off their sheets without a handle (the plain form's) or with its shaft's end alone (the stronger
@@ -34,7 +38,7 @@ but by the resampling of the arm, the grip and the disc.
 """
 import importlib.util, json, math, os
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -133,6 +137,92 @@ def turn_down(key, layer, of):
     print(json.dumps(index[key]))
 
 
+def level_places(spec, bow):
+    """The places of the turn of a LEVEL layer's handle, which is painted in the layer itself: (number, across, pixels).
+
+    The outlines of `spec` part the handle into the knuckle's disc, the grip (with the collar the arm enters) and
+    the arm, each pixel in ONE piece (the disc first, then the grip, then the arm), so that the pieces laid back as
+    they were lifted give the layer again, pixel for pixel. The grip's border with the arm lies along the shaft's
+    own direction through `joint`: the squash of the arm and the move of the grip keep such a line whole, so the
+    two pieces meet again along it in every place. The disc and the shaft stay as painted; the arm is squashed
+    across the shaft's line about the knuckle; the grip is moved by what the arm's end moves and, while the arm is
+    past the line, mirrored in it with the disc, as turn_down() does.
+
+    A moved piece is read from the WHOLE layer and then cut by its outline moved the same way (nearest pixel), not
+    cut first and then moved: a piece cut first gets a soft rim from the resampling, and two soft rims that meet
+    leave a half-clear seam in the middle of the handle."""
+    size = bow.size
+    k = np.array(spec['knuckle'], float)
+    u = np.array(spec['shaftTo'], float) - k
+    u /= np.hypot(*u)
+    n = np.array([-u[1], u[0]])
+    r = spec['discRadius']
+
+    def mask_of(outline):
+        mask = Image.new('L', size, 0)
+        ImageDraw.Draw(mask).polygon([tuple(p) for p in outline], fill=255)
+        return np.array(mask) > 0
+
+    in_disc = mask_of([(k[0] + r * math.cos(t * math.pi / 8), k[1] + r * math.sin(t * math.pi / 8)) for t in range(16)])
+    in_grip = mask_of(spec['grip']) & ~in_disc
+    in_arm = mask_of(spec['arm']) & ~in_disc & ~in_grip
+    # the arm reaches one pixel under the grip and under the disc, so that a rounding of the moved outlines opens no crack
+    wide = np.array(Image.fromarray((in_arm * 255).astype(np.uint8), 'L').filter(ImageFilter.MaxFilter(3))) > 0
+    arm_under = in_arm | (wide & (in_grip | in_disc))
+    painted = np.array(bow)
+    painted[painted[..., 3] == 0] = 0
+    whole = Image.fromarray(painted, 'RGBA')
+
+    def piece(mask):
+        px = painted.copy()
+        px[~mask] = 0
+        return Image.fromarray(px, 'RGBA')
+
+    def moved(mask, coeffs):
+        """The layer read through the affine `coeffs` (a pixel of the picture shows the layer's pixel coeffs gives), cut by `mask` read the same way."""
+        px = np.array(whole.transform(size, Image.AFFINE, coeffs, resample=Image.BICUBIC))
+        cut = np.array(Image.fromarray((mask * 255).astype(np.uint8), 'L').transform(size, Image.AFFINE, coeffs, resample=Image.NEAREST)) > 0
+        px[~cut] = 0
+        return Image.fromarray(px, 'RGBA')
+
+    bare = piece(~(in_grip | in_arm | in_disc))
+    with_disc = piece(~(in_grip | in_arm))
+    over = Image.alpha_composite
+
+    if spec['across'][0] != 1:
+        raise SystemExit('the first picture of the turn is the layer as painted: across 1')
+    # the joint's distance from the shaft's line, and the mirror in that line (its own inverse)
+    d = float((np.array(spec['joint'], float) - k) @ n)
+    m = np.outer(u, u) - np.outer(n, n)
+
+    def mirror(by):
+        """Mirrored in the shaft's line and then moved by `by`: a pixel q shows the layer's pixel k + M (q - by - k)."""
+        mo = k - m @ (k + by)
+        return (m[0, 0], m[0, 1], mo[0], m[1, 0], m[1, 1], mo[1])
+
+    for i, c in enumerate(spec['across'], start=1):
+        if c == 1:
+            out = over(over(over(bare, piece(in_arm)), piece(in_grip)), piece(in_disc))
+        else:
+            # a pixel q of the picture shows the arm's pixel p = k + A (q - k), A = u u' + n n' / c
+            a = np.outer(u, u) + np.outer(n, n) / c
+            off = k - a @ k
+            turned = moved(arm_under, (a[0, 0], a[0, 1], off[0], a[1, 0], a[1, 1], off[1]))
+            if c > 0:
+                # the grip keeps its side: moved across the line by what the arm's end moves; the disc as painted over the arm's end
+                move = (c - 1) * d * n
+                out = over(over(over(bare, turned), moved(in_grip, (1, 0, -move[0], 0, 1, -move[1]))), piece(in_disc))
+            else:
+                # past the line: the mirror puts the joint at -d of the line, the arm's end stands at c d; the
+                # mirrored disc lies over the disc as painted
+                out = over(over(over(with_disc, turned), moved(in_grip, mirror((c + 1) * d * n))), moved(in_disc, mirror(np.zeros(2))))
+        px = np.array(out)
+        px[px[..., 3] == 0] = 0
+        yield i, c, px
+    level_places.shaft_deg = round(float(np.degrees(np.arctan2(u[1], u[0]))), 1)
+    level_places.handle = int((painted[..., 3] > 0)[in_grip | in_arm | in_disc].sum())
+
+
 def turn(key, layer):
     spec = json.load(open(os.path.join(HERE, 'layers.json'))).get(key)
     if spec is None:
@@ -140,43 +230,22 @@ def turn(key, layer):
     index_path = os.path.join(HERE, 'layers', 'index.json')
     index = json.load(open(index_path))
     bow = Image.open(os.path.join(HERE, 'layers', layer + '.png')).convert('RGBA')
-    def lifted(outline):
-        mask = Image.new('L', bow.size, 0)
-        ImageDraw.Draw(mask).polygon([tuple(p) for p in outline], fill=255)
-        piece = Image.new('RGBA', bow.size, (0, 0, 0, 0))
-        piece.paste(bow, (0, 0), mask)
-        return piece, np.array(mask) > 0
-
-    arm, arm_mask = lifted(spec['arm'])
-    grip, grip_mask = lifted(spec['grip'])
-    bare = np.array(bow)
-    bare[arm_mask | grip_mask] = 0
-    bare = Image.fromarray(bare, 'RGBA')
-    k = np.array(spec['knuckle'], float)
-    u = np.array(spec['shaftTo'], float) - k
-    u /= np.hypot(*u)
-    n = np.array([-u[1], u[0]])
-    made = {layer + '-1': {'file': f'layers/{layer}.png', 'across': spec['across'][0], 'differs': 0}}
-    if spec['across'][0] != 1:
-        raise SystemExit('the first picture of the turn is the layer as painted: across 1')
-    base = np.array(bow)[..., :3].astype(int)
-    for i, c in enumerate(spec['across'][1:], start=2):
-        # a pixel q of the picture shows the arm's pixel p = k + A (q - k), A = u u' + n n' / c
-        a = np.outer(u, u) + np.outer(n, n) / c
-        off = k - a @ k
-        turned = arm.transform(bow.size, Image.AFFINE, (a[0, 0], a[0, 1], off[0], a[1, 0], a[1, 1], off[1]), resample=Image.BICUBIC)
-        # the grip: moved across the line by what the arm's end moves, (c - 1) times its middle's distance from the line
-        move = (c - 1) * float((np.array(spec['gripMiddle'], float) - k) @ n) * n
-        moved = grip.transform(bow.size, Image.AFFINE, (1, 0, -move[0], 0, 1, -move[1]), resample=Image.BICUBIC)
-        out = Image.alpha_composite(Image.alpha_composite(bare, turned), moved)
-        px = np.array(out)
-        px[px[..., 3] == 0] = 0
+    painted = np.array(bow).astype(int)
+    made = {}
+    for i, c, px in level_places(spec, bow):
+        # what the eye can tell: a pixel's solidness, or its colour where either picture is painted
+        differs = int(((px[..., 3] != painted[..., 3]) | (((px[..., 3] > 0) | (painted[..., 3] > 0)) & (np.abs(px[..., :3].astype(int) - painted[..., :3]).max(axis=2) > 0))).sum())
+        if i == 1:
+            # the first place is the file of the layer itself: the pieces laid back as they were lifted must give it again
+            if differs != 0:
+                raise SystemExit(f'{layer}: the handle laid back as painted differs from the layer in {differs} pixels')
+            made[layer + '-1'] = {'file': f'layers/{layer}.png', 'across': c, 'differs': 0}
+            continue
         Image.fromarray(px, 'RGBA').save(os.path.join(HERE, 'layers', f'{layer}-{i}.png'), optimize=True)
-        differs = int((np.abs(px[..., :3].astype(int) - base).max(axis=2) > 0).sum())
         if differs == 0:
             raise SystemExit(f'{layer}-{i}: no pixel differs from the layer as painted')
         made[f'{layer}-{i}'] = {'file': f'layers/{layer}-{i}.png', 'across': c, 'differs': differs}
-    index[key] = {'handlePixels': int((np.array(arm)[..., 3] > 0).sum() + (np.array(grip)[..., 3] > 0).sum()), 'shaftDeg': round(float(np.degrees(np.arctan2(u[1], u[0]))), 1), 'frames': made, 'turn': spec['turn']}
+    index[key] = {'handlePixels': level_places.handle, 'shaftDeg': level_places.shaft_deg, 'frames': made, 'turn': spec['turn']}
     json.dump(index, open(index_path, 'w'), indent=1)
     print(json.dumps(index[key]))
 
