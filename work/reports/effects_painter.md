@@ -1,5 +1,37 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 8:25 PM MT: FOR ROUND T55: THE FLASHING RULE, the added light of a knight's blow is not laid under Flashing reduced and off (one sha over main 6315bbcc)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 8:25 PM MT (clock read 8:25:32 PM). Takes: 36 made in all (STATED), none new. Working minutes since the start (Dec 3, 2:32 AM MT): 5,393 (counted on from 5,315 at 7:07 PM). Free disk 3,458 MB (under 4 GB, said to the lead at 8:19 PM before the fetch of the main by its full sha).
+
+- WHY: the lead's rulings of 6:44 PM and 7:09 PM on the four-ways sheet (cdfa32fd): by game-plan/GAME-PLAN-settings.md l.36 the added light of a blow of a knight weapon is a bright strike flare; under REDUCED it is not laid, under OFF it is not laid, the paint stays in both at its strength; "build the rule red first as ONE sha over the landed main of T54 ..., apart from the RIM sha: two shas, the rule first. The rule covers every knight weapon that lays an added light (your seven files), not the Greatsword alone; name in the report each weapon and what it lays under on, reduced and off."
+- THE SHA: branch `agent/world-effects-t55-flare`, two commits over main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (cut from it, nothing rebased): RED 48815be98 (`tests/world/effects/flare-flashing.test.ts`, 5 clauses, and `src/world/effects/flare.ts`, `flareLaid(sink)`, `FLARE_DROPPED`), GREEN af5ad3004 (six files ask `flareLaid` before their added-light picture: `greatsword.ts`, `starters.ts`, `pyre.ts`, `unbroken.ts`, `mutations.ts`, `open.ts`), then this report. The seventh file, `stones.ts` (the Rune Stones' trace), is NOT in this sha: the trace is on no main (the bounce, c7ea7e0e, waits on the lead's look); its own green (279da684) stays on `agent/world-effects` and rides with the bounce.
+- MEASURED on this main's tree: at the RED commit 48815be98 `npx vitest run tests/world/effects/flare-flashing.test.ts`: 1 file, 3 passed / 2 failed / 0 skipped (the two that fail: no added picture under reduced; none under off). At the GREEN head af5ad300486caf8025adc042bd09401ae5989c6a (8:20:36 to 8:24:37 PM): `npx tsc --noEmit -p .` 0; `npx vitest run tests/app tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 135 files, 2,318 passed / 0 failed / 0 skipped, 5 expected fail, 1 todo; `node tools/build.mjs` 0. src/data/MANIFEST.json does not move.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM); no still and no film of the built rule yet (owed below).
+- THE RULE, weapon by weapon (the shares are the code's own names and lines, read, not typed anew; "paint" is the picture laid over what lies under it, "light" the same picture laid ADDED): under ON each lays its paint and its light as before; under REDUCED and under OFF each lays ITS PAINT ALONE AT ITS STRENGTH and no light.
+  - Greatsword, the cut (`greatsword.ts`, SWING l.39 to l.40): paint 0.75, light 0.3. The reach fill under it is paint alone and does not move.
+  - Lance, the thrust and its afterimage (`starters.ts`, LANCE l.50 to l.51): paint 0.75, light 0.3. The held band is paint alone and does not move.
+  - The Sunder's burst, the evolved Lance (`starters.ts`, SUNDER l.119 to l.120): paint 0.7, light 0.45.
+  - Pyre Nova, embers and front (`pyre.ts`, PYRE l.91 to l.92; its line waits on a look, `index.ts` WAITS_ON_A_LOOK): paint 0.8, light 0.55.
+  - Unbroken Charge, the warm ring (`unbroken.ts`, CHARGE_WAVE l.46 to l.47): paint 0.55, light 0.5; its wave is the Bulwark's and its thrust the Lance's, by their own lines.
+  - Fireball (`open.ts`, FIREBALL l.75 to l.80): blast and embers paint 0.6, light 0.4; the ball paint 0.9, light 0.4.
+  - Frost Horn, gust and after (`open.ts`, HORN l.138 to l.139): paint 0.42, light 0.28.
+  - Iron Bulwark, the wave (`open.ts`, BULWARK l.173 to l.174): paint 0.7, light 0.45.
+  - Thunder Bell, strike and bolt (`open.ts`, BELL l.205 to l.206): paint 0.75, light 0.6.
+  - Blight Curse, strike and vines (`open.ts`, CURSE l.312 to l.313): paint 1, light 0.3.
+  - The fire line's trail (`mutations.ts`, TRAIL l.64 to l.65): paint 0.6, light 0.4.
+  - The storm line's sparks (`mutations.ts`, SPARKS l.256 to l.257): paint 0.35, light 0.8.
+  - The holy line's wings (`mutations.ts`, WINGS l.302 to l.303): paint 0.2, light 0.85.
+  - The frost line's breath and the steel line's pulse lay a light only where a pack lacks their own pictures (they fall back on the Horn's gust and the Bulwark's wave, by those lines); with their pictures they lay paint alone.
+- OUT OF THE RULE, each with my pick: `status.ts` (the slowed ring's light, the stunned stars, which are light alone, the gold glint: steady signs of a STATE on a body, not a blow; PICK: left as today, a row if the lead reads them as flares); `smite.ts` (the rays stay with Flashing off by BUILD-36B 3 (c); left as ruled); the kegs, steel, great, rings, deadfuse and the rot burst read the word already and do not move.
+- A FLAG, STATED from the shares, measured on no still: the holy wings (paint 0.2) and the storm sparks (paint 0.35) are mostly light, so with the paint alone they are likely too weak to be seen under reduced and off. A cure is by paint alone, a sheet first; nothing built before the lead's word. They come back with the film of the built rule.
+- WHAT THE TEST HOLDS: over every line of `weaponLines` and `mutationLines`, with a book that holds every frame and with books that lack each part a line lays, for shapes sector, capsule, circle, ring and box, base and evolved, over the ticks of a life: with no word and with `on` the named weapons lay paint and light, the two alike; with `reduced` no picture is laid added; with `off` none; the paint is laid call for call as with `on`; `flareLaid` answers the three words and no word.
+- UNKNOWN: whether the far end of the cut can be found on the palest paving under reduced and off (my faults 2 and 3 of the four-ways sheet stay listed); whether the paint alone at 0.75 reads as a pulse on small bodies (the lead's point 6). Both wait on the film of the built rule.
+- OWED WITH THE BUILT RULE (the lead, 7:09 PM): a film of it (on, reduced, off) and stills on the palest paving and the darkest floor, computer and upright phone, with the Lance, the iPad and the sideways phone; if the far end cannot be found, ONE cure by paint alone, a sheet first, nothing built before his word.
+- PICKS: 1. `FLARE_DROPPED` names the two words of the setting (`src/world/effects/flare.ts` l.17; the plan, game-plan/GAME-PLAN-settings.md l.36); a word the file does not know lays the light, as a sink with no word does (l.24 to l.27). 2. `status.ts` and `smite.ts` left out, as said above.
+
 ## Dec 6, 2026, 4:55 PM MT: FOR ROUND T54: the line of 0e00abdb with main d76bc4f5 merged, measured again on the merged head
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
