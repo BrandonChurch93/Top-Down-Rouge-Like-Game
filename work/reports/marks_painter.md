@@ -4,6 +4,94 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 100: THE MARKS' EDGES OVER THE WEAPONS' EFFECTS: THE PAINTER READS `edges`, RED FIRST, OVER MARKS 95 WITH THE CONTRACT'S WORD MERGED UNDER; THE SWITCH IS OFF, NO PICTURE MOVES (Dec 6, 2026; written 11:31 PM MT, clock read)
+
+The lead's row of 10:03 PM MT ("THE MARKS EDGES OVER WEAPON EFFECTS ... of that item paint the dark outer
+and the pale inner line alone, no fill, no front, less the makers box and the knights box (never over the
+rider, never whole over the lords own body). Red first"); the contract builder named the word at 11:13 PM
+MT; the lead said YES to my pick at 11:22 PM MT ("build on it by my word").
+Branch `agent/world-marks-edges`, from MARKS 95's ef5cc1fc (not rewritten). MARKS 96 to 99 are sheets and
+a RED branch that ride in no round: they stand on `agent/world-marks-upright-strip` (f9b863a1) with their
+own sections of this report, and are not under this head.
+
+THE REVS, in order:
+1. 0d644275 the merge of the contract's 6da2950b8c7aaf48bb48eabd4a687a2d3e60b74f (fetched by its full sha,
+   14 GB free). It closed by itself. It touches NO file of src/world/marks/ nor of tests/world/marks/
+   (16 files of src/contracts/, src/sim/contract/, tests/sim/contract/, tests/sim/integration/).
+2. 2a0fa880 RED: tests/world/marks/edges.test.ts, before the painter. MEASURED alone 11:25 PM MT: 123
+   tests, 21 passed, 102 failed, 0 skipped. The 21 that passed hold what must not move (the first listing
+   and the pale line as they were) or are true of nothing laid.
+3. 7af4a59d RED: one clause more in it (one object of the sink for both boxes).
+4. f068564d the painter. MEASURED alone 11:26 PM MT: the file 123 passed, 0 failed, 0 skipped.
+
+WHAT THE PAINTER DOES (src/world/marks/paint.ts):
+- `hazard` reads `edges` BEFORE `line` (the contract's sentence).
+- `edgesOf`: the mark's two edge lines and nothing else: the dark outer edge and the pale inner edge,
+  the last two strokes of the first listing a second time. They are now laid in ONE place (`edgeLines`),
+  which the mark that hurts, the lingering patch, the spent strike and the edges' listing all end in: so
+  the lines over a weapon's shape are the lines under it, by the same code. Cut by the mark's hole, its
+  walls and its share of a cast as the first listing is. No wash, fill, front, fuse, shadow nor notch.
+- NEVER OVER THE RIDER: a sink without `riderBox`, NOTHING of the item; a box, the lines less that box.
+- OFF THE MAKER'S BODY: an item with a `maker` asks `laidBox`, and the lines are laid less that box too.
+- each box is read at once, before the next asking, and not kept (one object for both is held by a test).
+- the rows `warning` and the entry by hand, and the facing blade (facing.ts), lay nothing of an item
+  with `edges`; the row's guard (index.ts) lays no plain rim in the place of an edges' item that threw.
+
+PICKS (5), each marked in paint.ts at `edgesOf` (the contract, src/contracts/world.ts WorldItem.edges and
+WorldSink.riderBox: "null from either: no picture laid there, yours to say"; ENEMIES-lords.md l.31 names
+no such case):
+1. `riderBox()` null (no picture of the knight laid): the lines whole.
+2. a maker and a sink without `laidBox`: NOTHING (the pale line's rule 4, addendum 029); `laidBox` null
+   (the maker gone): the lines whole.
+3. a box whose numbers are no numbers, either one: NOTHING; a box of no width or no height cuts nothing.
+4. THE ACCENT of a strike's first tick is worn as the first listing wears it (the dark edge laid pale,
+   where the flashing is on). This listing lies over the first: a dark edge here would paint the accent
+   out of every picture once the switch is on. A spent strike wears none.
+5. a hole's two sides are an edge of the mark: laid in the strip's thin line as the first listing lays
+   them last, cut by the walls and the two boxes.
+
+WHAT THE TEST HOLDS (tests/world/marks/edges.test.ts, 123 tests; no picture read; six shapes: a ring, a
+ring with its gap, a disk, a cone, a lane with square ends, a lane with round ends):
+- in its tell, in its strike, on the strike's first tick: the parts are the LAST parts of the first
+  listing, part for part, as many as the same mark spent lays (the two lines alone); no wash asked;
+- `edges` before `line`; its pale parts are the pale line's own; spent; the flashing off; the palettes
+  and the attacks highlighted; a patch alone and a patch of a cast;
+- the knight's box: no word, nothing; null, whole; across the lines, nothing of either line inside and
+  the same lines outside (place by place); the mark whole inside, nothing; no-number boxes;
+- the maker's box the same, and both boxes at once;
+- a hole, a ring wall, a hole with the knight's box; a throw of either word; a look with no shape;
+  numbers that are no numbers; the row warning.
+
+MEASURED on f068564d (each alone on this machine, niced, nothing beside it):
+- THE LIST 11:27:09 to 11:29:41 PM MT: 179 files; 3,184 passed, 1 failed, 0 skipped; 151.34 s. The red:
+  tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the players' way
+  ... is listed": the T55 trial head's own (death-white.mjs with no row), NOT MINE, ruled so by the lead
+  at 10:46 PM MT, cured by fe30b362 in the second T55 head. tests/sim/contract/world-mark-edges.test.ts
+  (the contract's 15) is in the list and green.
+- tsc 11:29:46 to 11:29:57 PM MT: exit 0.
+- the build 11:30:01 to 11:30:15 PM MT: exit 0 (dist/ 987 files).
+NOT RUN: the whole npm test (the ruling of 3:36 AM MT); any picture, still or film of the game (the
+scene's switch MARK_EDGES_LISTED is off and its listing is not under this head); a real GPU (UNKNOWN).
+
+DOES A STORED RIDE MOVE: STATED no. No item says `edges` under this head (the scene's listing, his
+3b36797c, is not merged here), so `edgesOf` is never reached; the three painters that lay the two lines
+call the same two strokes as before through `edgeLines`, and every test of the marks that reads those
+parts is green in the list. No stored ride was made anew.
+
+THE ACCEPTANCE IS NOT DONE: "a strip of the game through a Greatsword cut over V1s fan with the switch
+on, the lines equal with and without the weapon", and the lead's sheet of 11:22 PM MT ("one boss mark and
+one lords mark after the hit, computer and upright phone, true size, the game itself"). Both need the
+scene's listing and `riderBox` in view.ts over this head with the switch on: his flip, red first, in a
+sha with this one under it (the lead, 11:22 PM MT).
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 5,401 at 11:31 PM MT. Free space 14 GB.
+
+NOT DONE (carried, no order now): the strip and the sheet above; what the edges look like where the
+knight's box crosses a thin lane (NOT SEEN: no still); the edges of a bent bolt and of a bolt's one
+outline (MARKS 72/82, not in main); the second T55 head under MARKS 95 when it is named; the rim px's ONE
+green sha; and every row of MARKS 99's list on the sheets' branch.
+
+
 ## MARKS 95: THE SPENT LOOK OVER THE T55 TRIAL HEAD, ONE SHA; THE THREE STRIPS OF THE GAME ON IT; NO SHELL IS LAID IN A CHAIN (Dec 6, 2026; written 10:42 PM MT, clock read)
 
 The lead's mails of 10:12 PM MT (a dry merge of 7241521b over the cut 83d12456 and the two strips on it; a
