@@ -2,6 +2,27 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 12:54 PM MT: HELD, not handed in: the Gold gain and its cap, in play (d05f8fc98c20c062702ee4f4a8abea904efc0087)
+
+**WHY:** `gold_gain_mult_cap` was named in no test. The field's own tests set the build's gain by hand (`derived.goldMult = 1 + rank * up_gold`), so no test asked what the game itself makes of a rank of `up_gold`, and none the cap.
+
+**WHAT:** NEW `tests/data/gold-gain-in-play.test.ts` (8 tests), the whole game; game-plan/BALANCE.md l.110, l.395, l.412, l.1003; game-plan/BALANCE-build.md l.43. The knight is the bots' rider of no upgrades, kept alive, ranks of `up_gold` laid on his start; one seed; the first level of the first land and of the last, each for the first quarter of its wave clock.
+- The table: the full rank (read from the table's header) times `up_gold` is the table's "Full" cell, and one and that is the cap ("These mirror present upgrade totals").
+- The build the game makes: 1 + rank x `up_gold` at every rank to the full one; the cap, no more, at three ranks the table does not sell (laid by the test).
+- In play, rides at no rank, rank 1, the full rank and one over it: the same ride event for event and the same spot at the end; every line of the run's gold is the no-rank ride's times the gain; the coins' line at no rank is the coins taken times `coin` times the land's factor; the ride over the table collects what the full one collects.
+- "before land": in the last land at the full rank a coin pays `coin` x the land's factor x the cap, over the cap.
+
+**SAID PLAINLY:** the full rank comes to the cap exactly (1 + 5 x 0.06 = 1.30), so no rank the Store sells is cut by it: the cap is met only by a rank the test lays over the table. AN ASK OF MINE WAS WRONG FIRST: I held the rides to tell the same events whole, and the `checkpoint` events differed; they are a hash of the whole state, the start's ranks and the gold in it. The ask now leaves the checkpoints aside and says so; the game was not at fault.
+
+**MEASURED (12:47:30 to 12:52:51 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 115 files, 696 passed, 0 failed, 0 skipped (12:47:44 to 12:52:31 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run.
+- LA1.1, seed 3, 9,000 ticks of the wave clock in 9,180 steps: 9 coins and 2 breakables: at no rank coin 9, breakable 2; rank 1 (gain 1.06) 9.54 and 2.12; rank 5 (1.3) 11.7 and 2.6; rank 6 (1.3) 11.7 and 2.6. LA8.1 (the land's factor 2.75): at no rank coin 2.75, breakable 5.5; at the full rank 3.575 and 7.15.
+- THE COST, said because it grows: this file 58 s alone (six rides), the bosses' file 84 s alone; my own list took 3 min 59 s at 12:11 PM, 4 min 24 s at 12:29 PM and 4 min 47 s now. If the whole test's time is short, the last land's two rides here and the last land's two there are the ones to cut: say so and I cut them.
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed; 12:42:11 to 12:47:25 PM), 9 of 9 red: the asked cap x1.02 and x0.98, the asked worth x1.02, a build with no cap, a ride's gold 1% high, a ride with no cap over the table, a ride that tells one event less, one coin more counted (my first writing of this one changed nothing and stayed green; written again, red), the land's factor left out.
+- NOT asked: the settlement's lines; a chest's gold, a boss's pile, a Runner's spill at a rank (the rides end before the first fight); `xp_mult_cap`.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves; no file of src/ moves.
+
 ## Dec 7, 2026, 12:35 PM MT: HELD, not handed in: the health a boss or a giant enters with, every level; the stronger form in the whole game (58b7f014e797148f95171c88b8e565146cd4df67)
 
 **WHY:** `strong_boss_mult` was named in no test. The boss's own test of health (tests/sim/boss/health.test.ts) asks the two bosses of the first level of the first land, where none is of the stronger form: the stronger form's health and every level past the first were asked nowhere.
