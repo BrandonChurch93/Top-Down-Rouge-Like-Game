@@ -2,6 +2,35 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 4:25 PM MT: THE ONE NAME UNDER THE STRIP, CURED BY THE LEAD'S RULING (a): one line at the floor of text between the plate's inner rims
+
+HEAD: see the mail. A child of 175136fc021947438a5bfd1bc16997839a9df4ad (the name rows, taken for the round of the tougher foes).
+
+COMMITS, red first:
+- cb6e685f7 RED: tests/ui/bar-in-strip.test.ts, the clause of the names on two lines loses its mark (`it.fails`) and its row of tests/tools/skips.list.ts (that one line, by the tools builder's yes of 3:21 PM MT); a new clause: of the names the game writes, each under its own kind of bar, ONE stands without the carry's clear room, in one window under one kind of bar, at every Text size, and its block ends no lower than the strip. tests/ui/boss-name-wide.test.ts: a new clause for the rule on every name in every carried file; the clauses of the names set smaller read the same rule. src/ui/tail-plates.json `hung`, the table the rule reads. MEASURED 4:24 PM MT: the two files, 3 failed, 15 passed.
+- 983b6e259 CURED: src/ui/strip-words.ts `namePlates`. Where a part of `hung` (the gate's clock, `bar.escape.`) hangs under the bar in its columns, pinned as the plate, a name that the floor of text holds on one line only without the carry's clear room stands so: one line at the floor, the plate of one line as wide as the bar, the name's box between the inner rims. MEASURED 4:24 PM MT: tests/ui/bar-in-strip, boss-name-wide, boss-name-one-line: 3 files, 20 passed; tsc 0.
+
+THE RULING (the lead, 4:18 PM MT): "(a), your pick, at 33 px, for that one name under a Runners bar: one plate, one line, nothing else of the block moves, no number of the layout or the strip moves; the clear room to the inner rims is given up for this one case and no other; a working pick, shown to Brandon as his to refuse."
+
+WHAT THE TESTS PRINT ON THE CURE:
+- bar-in-strip: upright phone, 3 names on two lines (Dread Bloodfen Mosquito Queen, Dread Seraph of the Long Watch, Dread Sand-Khan of the Jackals), 0 under the strip. WITHOUT THE CLEAR ROOM: 3 laid (the three Text sizes), one name: Dread Gold-Thief on a Sand Strider under the runner bar, upright phone, 0 units clear for 13.7.
+- boss-name-wide (every name in every carried file, also where the game never shows it): 36 laid without the clear room, 4 names in 9 files (the three moments of a Runner's bar that carry the gate's clock, at the three Text sizes), upright phone alone.
+
+WHY A TABLE AND NOT "ANYTHING UNDER THE BAR": on the upright phone a pill hangs under the bar in bar_level_clear and in the two Lord's moments as well. A rule on anything that hangs there would set a Dread name of two lines on one line at 33 px the moment "Level clear" is shown: a second case, against the ruling. NOT MEASURED: whether the Level-clear pill under a name of two lines stands under the strip (no kind of bar of hud-top is that moment; a row for later).
+
+THE PROBE OF 4:00 TO 4:16 PM MT (the lead's order of 3:58 PM), on a scratch join of 175136fc and the kit's way A 4c81cd18468e2ef17f3123af07d0ca1bcd467f6c, nothing committed, nothing pushed, the join thrown away:
+- MEASURED: tests/ui/boss-name-wide, boss-name-one-line, bar-in-strip: 3 files, 17 passed, 0 failed, 1 expected fail. The table of the clear room made anew by boss-name-wide is the stored one.
+- STATED (a probe file, deleted): the table of the names is the same at Text 100, 125 and 150 and the same as on 175136fc. Two lines hold across: the nearest to an inner rim is Dread Seraph of the Long Watch, 63.6 px inside it.
+- THE ONE CASE, strip 600 px, three ways staged by a scratch change (STATED): as laid, two lines at 48 px, foot 658.5, 58.5 px under. (a) one line: with the carry's clear room (43 px a side) only at 28.5 px, under the floor of 33 px; at 33 px between the studs with about 6 px to each stud, foot 600. (b) two lines at 33 px on a plate 97.5 px high: foot 622.5, 22.5 px under; no cure (two lines of 33 px are 62.6 px of ink, the face of one line 57.1 px). (c) the gate and its clock laid under the slot rows, the clock 390 px long for 525: the bar's foot 574.5, the gate's 588.
+- The smallest size a carried file of the upright phone writes is 12 units (36 px), in 34 elements; the floor of text there is 11 units (33 px), where three names stand already.
+
+PROBE 2, THE POINTED PLATE OF KIT 106 (the lead's order of 4:03 PM), figures read 4:18 PM MT on the same scratch join with the offer's row (assets-src/ui-kit/point/edges.json: 1809 x 159, the ends inside the rims 103 and 103) put into src/ui/part-edges.json on the working tree alone. STATED until its sheet:
+- The table of the clear room made anew: computer 1.7, iPad 1.7, sideways phone 3.8, upright phone 3.8 units (22.6, 16, 13.7, 13.7 on KIT 105).
+- One line: the same counts as on KIT 105 (the rule's plate is the carried plate's width). Twin Forge-Wardens stands on ONE line at 48 px on the upright phone, 12.7 px inside the left rim; Dread Twin Forge-Wardens on one line at 36 px.
+- Two lines on the upright phone: the room between the rims of the plate 133.5 px high is 424 px. Dread Gold-Thief on a Sand Strider 13.1 px inside the nearer rim. Dread Sand-Khan of the Jackals FALLS TO THREE LINES and stands 21 to 22 px past the face up and down: its two lines are 399 px of ink and the rule's room (the rims less the clear room at both ends) is 401 px. boss-name-wide with that table: 4 of its 12 clauses red.
+
+A STAMP CORRECTED: the entry of the name rows said the run stood "2:36 to 2:44 PM"; by the logs it ended about 2:43 PM.
+
 ## Dec 7, 2026, 1:18 PM MT: THE NAME ROWS OVER KIT 105 (the lead's order of 10:39 AM MT, (2)): a name too wide is set smaller on ONE line; every name on ONE line of the kit's plate with the larger lit face; the two-line lay inside the lit face. And THE MEASURE of the words on their plates (his orders of 11:53 AM and 12:11 PM), taken by him at 1:00 PM
 
 HEAD: see the mail. Over f0b26b4db6a2b8a5d73aff9bac4162c97ea0ec06 (taken for T57) and over KIT 105 3ffa37413ecc12abfdac250d84c3f707539f7bf2 (merged with --no-ff, 71c6b7f49; KIT 105 stands over main c1274b26).
