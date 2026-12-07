@@ -17,9 +17,9 @@ import { bound } from '../../src/ui/bound';
 import { pctOf } from '../../src/ui/chest-extras';
 import { parsePaint } from '../../src/ui/compose';
 import { freshRunUi } from '../../src/ui/flow';
-import type { LayoutElement } from '../../src/ui/layouts';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { layoutsOf } from '../../src/ui/layouts';
-import { FAMILIES, textScales } from '../../src/ui/window-rule';
+import { textScales } from '../../src/ui/window-rule';
 import { composed, handLimit, layoutFile, makeCore, WINDOW_NAMES } from './helpers';
 import showcase from '../../config/showcase.json';
 
@@ -46,50 +46,65 @@ function* each(elements: readonly LayoutElement[]): Generator<LayoutElement> {
 /** The words of the dim layers a file holds, in its order (a layer with no word of its own is told as `true`). */
 const grounds = (elements: readonly LayoutElement[]): (string | true)[] => [...each(elements)].flatMap((el) => (el.dim === undefined || el.dim === false ? [] : [el.dim]));
 
-/** Every carried file of a screen: each moment, in each family, at each Text size. */
-function filesOf(id: string): { moment: string; family: (typeof FAMILIES)[number]; scale: number }[] {
-  return FAMILIES.flatMap((family) => textScales().flatMap((scale) => layoutsOf([id], family, pctOf(scale)).map(([, moment]) => ({ moment, family, scale }))));
-}
-
 describe('the chest\'s show stands on its own ground, black at chest_show_ground_black (addendum 045)', () => {
   it('the styles\' row of the chest\'s ground is the data\'s setting, and it is not the ground of live play', () => {
     expect(OWN).toBe(settingNumber(SETTING));
     expect(OWN).not.toBe(PLAY);
   });
 
-  it('every moment of the chest\'s screen, in every family and at every Text size, lays its ground by the chest\'s row and none by live play\'s', () => {
-    const files = filesOf(CHEST);
-    expect(files.length).toBeGreaterThan(0);
-    let layers = 0;
-    for (const { moment, family, scale } of files) {
-      const file = layoutFile(CHEST, moment, family, scale);
-      // The carried file says live play: the page answers it with the chest's own (rule 4).
-      const carried = grounds(file.elements);
-      for (const live of [false, true]) {
-        const laid = grounds(bound(CHEST, file, null, freshRunUi(), live).elements);
-        expect(laid, `${family}/${moment} at ${scale}${live ? '' : ', opened from outside'}`).toEqual(carried.map((word) => (word === 'play' ? CHEST : word)));
-        expect(laid).not.toContain('play');
-      }
-      layers += carried.filter((word) => word === 'play').length;
-      // The file itself is not changed.
-      expect(grounds(file.elements)).toEqual(carried);
-    }
-    // The test holds something: the carried files of the chest do lay grounds of live play.
-    expect(layers).toBeGreaterThanOrEqual(files.length);
-  });
+  /** The strength of every layer that covers the whole window on the picture the page lays (tests/app/hand-dim.test.ts reads the hand's so). */
+  function taken(core: ReturnType<typeof makeCore>): number[] {
+    const lay = core.layout();
+    return composed(core).items.flatMap((item) => (item.kind === 'rect' && item.fill !== null && item.rect.width >= lay.widthPx && item.rect.height >= lay.heightPx ? [item.fill.alpha * item.alpha] : []));
+  }
 
-  it('Level up, Evolve and Pause keep theirs: every ground of their files stands by the word the file carries', () => {
-    for (const id of OTHERS) {
-      const files = filesOf(id);
-      expect(files.length, id).toBeGreaterThan(0);
-      let layers = 0;
-      for (const { moment, family, scale } of files) {
+  /** Every carried file of a screen in a window, at each Text size, opened from outside: the strengths the page lays, beside the words the file carries. */
+  function* opened(window: string, id: string): Generator<{ at: string; file: LayoutFile; laid: number[]; carried: (string | true)[] }> {
+    const core = makeCore(window);
+    for (const scale of textScales()) {
+      core.setTextSize(pctOf(scale));
+      const family = core.layout().family;
+      for (const [, moment] of layoutsOf([id], family, pctOf(scale))) {
         const file = layoutFile(id, moment, family, scale);
         const carried = grounds(file.elements);
-        expect(grounds(bound(id, file, null, freshRunUi(), false).elements), `${id}/${family}/${moment} at ${scale}`).toEqual(carried);
-        expect(carried).not.toContain(CHEST);
-        layers += carried.filter((word) => word === 'play').length;
+        core.openScreen(id, moment);
+        expect(core.fixed()).toBe(true);
+        yield { at: `${window}: ${id}/${moment} at ${scale}`, file, laid: taken(core), carried };
+        // The file itself is not changed.
+        expect(grounds(layoutFile(id, moment, family, scale).elements)).toEqual(carried);
       }
+    }
+  }
+
+  it.each(WINDOWS)('%s: every moment of the chest\'s screen, at every Text size, opened from outside, lays its ground at the chest\'s strength and none at live play\'s; the file keeps its word', (window) => {
+    let files = 0, layers = 0;
+    for (const { at, file, laid, carried } of opened(window, CHEST)) {
+      files += 1;
+      // The carried file says live play: the page answers it with the chest's own (rule 4), where the ground is laid.
+      expect(carried, at).not.toContain(CHEST);
+      layers += carried.filter((word) => word === 'play').length;
+      expect(laid.length, at).toBeGreaterThan(0);
+      for (const strength of laid) expect(strength, at).toBe(OWN);
+      // A screen opened from outside is its file as it stands (tests/ui/binders/chest.test.ts holds the same of the binder).
+      expect(bound(CHEST, file, null, freshRunUi(), false), at).toBe(file);
+    }
+    // The test holds something: the carried files of the chest do lay grounds of live play.
+    expect(files).toBeGreaterThan(0);
+    expect(layers).toBeGreaterThanOrEqual(files);
+  });
+
+  it.each(WINDOWS)('%s: Level up, Evolve and Pause keep theirs: every ground of their files is laid at live play\'s strength and none at the chest\'s', (window) => {
+    for (const id of OTHERS) {
+      let files = 0, layers = 0;
+      for (const { at, laid, carried } of opened(window, id)) {
+        files += 1;
+        expect(carried, at).not.toContain(CHEST);
+        const plays = carried.filter((word) => word === 'play').length;
+        layers += plays;
+        expect(laid, at).not.toContain(OWN);
+        if (plays > 0) expect(laid, at).toContain(PLAY);
+      }
+      expect(files, id).toBeGreaterThan(0);
       expect(layers, `${id}: its files lay grounds of live play`).toBeGreaterThan(0);
     }
   });
@@ -109,12 +124,6 @@ describe('the chest\'s show stands on its own ground, black at chest_show_ground
         },
       };
     };
-  }
-
-  /** The strength of every layer that covers the whole window on the picture the page lays (tests/app/hand-dim.test.ts reads the hand's so). */
-  function taken(core: ReturnType<typeof makeCore>): number[] {
-    const lay = core.layout();
-    return composed(core).items.flatMap((item) => (item.kind === 'rect' && item.fill !== null && item.rect.width >= lay.widthPx && item.rect.height >= lay.heightPx ? [item.fill.alpha * item.alpha] : []));
   }
 
   it.each(WINDOWS)('%s: on a ride, every step of a chest from its landing to its summary lays the chest\'s ground alone; Pause over the ride lays live play\'s', (window) => {
