@@ -228,7 +228,13 @@ const CHEVRONS: DangerMarkKind = 'chevrons';
  */
 const WAY_A: readonly string[] = ['cutin', 'pounce'];
 
-describe('a giant\'s lunge a pillar cuts shorter than it is wide hurts nowhere beyond its lane (ENEMIES-bosses.md l.155; GAME-PLAN-settings.md l.133)', () => {
+// THE SCENE MOVED WITH THE RULE (the lead's ruling of Dec 7, 2026, 12:28 AM MT, the mapper's row O1885: "A lunge
+// whose lane a SOLID cuts to under its marks width is not laid ... The ring wall stays as it is"): a lunge
+// shorter than it is wide was made here by a pillar in the giant's way, half its hurt radius from its body;
+// such a lunge is no longer told (giant-lunge-short-lane.test.ts holds that). The lane shorter than it is
+// wide that is left is the one the ring's wall alone cuts, and what is held of it is what was held: the told
+// shape and the body that hurts lie in the lane's rectangle on every tick.
+describe('a giant\'s lunge the ring\'s wall cuts shorter than it is wide hurts nowhere beyond its lane (ENEMIES-bosses.md l.155; GAME-PLAN-settings.md l.133)', () => {
   for (const kind of ['Charger', 'Pack Flanker']) {
     it(`the giant ${kind}: the told shape and the body that hurts lie in the lane's rectangle on every tick`, () => {
       let made: BossFixture | null = null;
@@ -246,12 +252,16 @@ describe('a giant\'s lunge a pillar cuts shorter than it is wide hurts nowhere b
       let short = 0;
       let live = 0;
       for (let i = 0; i < RIDE_S * f.data.stepHz; i++) {
-        // The rider keeps a place; between a tell and the next a pillar stands in the giant's way to him, half its hurt radius from its body.
+        // While a slot of the loop is open the giant stands with its front its own hurt radius from the ring's
+        // wall (the test's own length), and the rider against its body, between it and the wall: the lunge at
+        // him runs along a lane the wall cuts shorter than it is wide. No solid stands in the ring.
         const b = bossBody(f);
-        rideTo(f, { x: ring.x + ring.r / 2, y: ring.y });
-        const aim = Math.atan2(f.state.rider.pos.y - b.pos.y, f.state.rider.pos.x - b.pos.x);
-        const p = at(b.pos, aim, b.radius + b.hurtRadius / 2 + b.hurtRadius);
-        if (own(f).phase !== 'tell' && own(f).phase !== 'strike') f.state.field.solids = [{ id: 1, class: 'pillar', shape: { kind: 'circle', x: p.x, y: p.y, r: b.hurtRadius } }];
+        const from = { x: ring.x + ring.r - 2 * b.hurtRadius, y: ring.y };
+        if (own(f).phase === 'approach') {
+          b.pos = { ...from };
+          b.prev = { ...from };
+        }
+        rideTo(f, { x: from.x + b.radius + f.data.number('rider_body_radius_L'), y: ring.y });
         const was = own(f).phase;
         const feet = { ...b.pos };
         tick(f);
@@ -283,6 +293,7 @@ describe('a giant\'s lunge a pillar cuts shorter than it is wide hurts nowhere b
           if (h.phase === 'live') live += 1;
         }
       }
+      console.log(`LANES: the giant ${kind}: ${short} lunges told along a lane the ring's wall cut shorter than it is wide, ${live} ticks of a live shape of theirs looked at`);
       expect(short).toBeGreaterThan(1);
       expect(live).toBeGreaterThan(0);
     });

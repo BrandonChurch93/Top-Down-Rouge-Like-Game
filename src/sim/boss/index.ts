@@ -124,6 +124,13 @@ export type BossOwn = {
    * it carried before.
    */
   gives?: true;
+  /**
+   * True while it gives ground AWAY FROM THE RIDER and not toward the ring's middle (giveGround, backsOff): a
+   * giant whose lunge a solid cuts under its mark's width. The key is in the bag only from the tick such a
+   * rest first finds the lane so cut to the tick the loop's next place begins, and on through an inherited
+   * slot that begins with the lane still cut, until the way opens or the rider leaves the card's range (backsOn).
+   */
+  backs?: true;
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
   unheld: Tick;
   /**
@@ -1491,21 +1498,69 @@ function restInstead(state: State, ctx: Ctx, fight: BossFight, gives = true): vo
  * `gives` in restInstead.
  * NOT GIVEN: a rest for a Charge that a prop at the Ogre's own body leaves no run of (runLane's PICK): there
  * it walks on round the prop, as built. A map's wall has no way round: there it gives ground.
+ *
+ * backsOff: A GIANT WHOSE LUNGE A SOLID CUTS UNDER ITS MARK'S WIDTH GIVES GROUND AWAY FROM THE RIDER (the
+ * lead's ruling of Dec 7, 2026, 12:28 AM MT, the mapper's row O1885: "A lunge whose lane a SOLID cuts to under
+ * its marks width is not laid"; BUILD-55 above: "it gives ground at its own gait until a way opens"). FOUND
+ * by tests/sim/boss/giant-lunge-short-lane.test.ts: with that ruling alone a knight who stands still beside a
+ * prop is never attacked by a giant made of the Pack Flanker or of the Charger, whose every attack is a lunge:
+ * each lane at him passes the prop and is cut under the width, the giant walks up to him, is refused in its
+ * three places, gives ground toward the ring's middle (which he may stand at, or between it and which he may
+ * stand) and walks up again. The Ogre has its Smash and its Quake, which are no lanes; these two have none.
+ * PICK (BUILD-55 leaves the how to the builder; no line of the plan says where a refused giant goes): in the
+ * rest that stands in an attack's place, on every tick on which a solid cuts the lane of the giant's plain
+ * lunge at its plain aim under the mark's width (lungeCutHere, the ruling's own measure), the giant takes its
+ * stride straight away from the rider and not toward the ring's middle, slid by the solids and held in the
+ * ring as ever; on the first tick the lane is free for the width it stands, until the loop's next place
+ * begins and tries the lunge from there. By my reckoning (no test holds it for every shape) a body that
+ * touches a solid and the knight at once has its lane free for the width once it has backed the width off: a
+ * solid with no hollow lies wholly to the side of the line between them or wholly behind it. Where the rest
+ * ends before the way has opened (the
+ * Giant Ram's mark is as wide as the land's rest at Walk is long, to a tick; a slowed giant walks less), it
+ * backs on in the inherited slot that follows, at its gait, on every tick on which its try fails, the lane
+ * is still so cut and the rider is in the range of the card's When (backsOn): it never backs out of the range
+ * it may lunge from. Addendum 005, rule 2 ("while it is open the giant walks at the rider and tries on every
+ * tick") stands for every other tick of a slot: the try is made on every tick as written. A giant whose lane
+ * was never so cut in that rest goes to the middle as before; every other boss does. NOT CURED: a giant with
+ * the ring's wall or a second solid at its back, which cannot back the width off; it stands there, as it
+ * stood before. To undo: drop the block of lungeCutHere and the line after it in giveGround, and `backs` in
+ * beginStep and in the loop's walk up.
  */
 function giveGround(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const ring = fight.ring!;
   const from = { x: boss.pos.x, y: boss.pos.y };
-  const far = dist(ring, from);
-  if (far <= EDGE) return;
-  const stride = Math.min(far, (paceOf(kit, own) * boss.slowMult) / ctx.data.stepHz);
   const rider = state.rider.pos;
   const body = ctx.data.number('rider_body_radius_L');
   const was = dist(rider, from);
   const over = was < boss.radius + body - EDGE;
   const props = solidsFor(state, boss);
   const solids: readonly Solid[] = over ? props : [...props, { id: KNIGHT_AS_SOLID, class: 'small', shape: solidCircle(rider.x, rider.y, body) }];
+  const pace = (paceOf(kit, own) * boss.slowMult) / ctx.data.stepHz;
+  // A GIANT WHOSE LUNGE A SOLID CUTS UNDER ITS WIDTH BACKS OFF FROM HIM (backsOff).
+  if (lungeCutHere(state, kit, own, boss)) {
+    own.backs = true;
+    // On his very middle no way leads away from him.
+    if (was <= EDGE) return;
+    const to = moveRound(solids, from.x, from.y, boss.radius, ((from.x - rider.x) / was) * pace, ((from.y - rider.y) / was) * pace);
+    if (!placeFree(solids, to.x, to.y, boss.radius, -EDGE)) return;
+    boss.pos.x = to.x;
+    boss.pos.y = to.y;
+    holdInRing(fight, boss);
+    // The ring's wall may put it back into a solid, or nearer him while it lies over him: it then stands
+    // where it stood at the tick's start (walk).
+    if (!placeFree(solids, boss.pos.x, boss.pos.y, boss.radius, -EDGE) || (over && dist(rider, boss.pos) < was)) {
+      boss.pos.x = from.x;
+      boss.pos.y = from.y;
+    }
+    return;
+  }
+  // The way has opened: it stands, and the loop's next place tries the lunge from here.
+  if (own.backs) return;
+  const far = dist(ring, from);
+  if (far <= EDGE) return;
+  const stride = Math.min(far, pace);
   const to = moveRound(solids, from.x, from.y, boss.radius, ((ring.x - from.x) / far) * stride, ((ring.y - from.y) / far) * stride);
   // Over him, it takes no step toward him; held in the corner of two solids, it stands where it stood.
   if ((over && dist(rider, to) < was) || !placeFree(solids, to.x, to.y, boss.radius, -EDGE)) return;
@@ -1624,16 +1679,61 @@ function lungeTicks(ctx: Ctx, card: AttackTimes & LungeLane, travel: number): nu
  * Charge's lane does, and where its body, by its own radius as every ground body's, meets a solid.
  * PICK (l.152 "on a clear flank"; no line says how clear): a lane cut shorter than one tick of the lunge at
  * its pace is no clear flank, so no lunge is told along it.
+ * RULED (the lead, Dec 7, 2026, 12:28 AM MT): nor is a lane that a solid cuts under its mark's width; the ring
+ * wall's cut stays measured by the tick alone.
  * No Wall Stun follows a lunge that the wall cut short: the Wall Stun is the Breaker's (ENEMIES-bosses.md
  * l.263) and the card says "no separate endpoint hit".
  */
 function lungeFrom(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, from: Vec, aim: number): { x: number; y: number; aim: number; travel: number } | null {
   const u = unitOf(aim);
   const wall = toRingWall(fight.ring!, { x: from.x + u.x * boss.hurtRadius, y: from.y + u.y * boss.hurtRadius }, aim);
-  const met = firstHit(solidsOf(state), from.x, from.y, from.x + u.x * card.longL, from.y + u.y * card.longL, boss.radius - EDGE);
+  const met = lungeMeets(state, boss, card, from, aim);
   const travel = Math.min(card.longL, wall, met === null ? card.longL : met.t * card.longL);
   if (travel < lungeStride(ctx, card)) return null;
+  // A LANE A SOLID CUTS UNDER ITS MARK'S WIDTH IS NO LUNGE (the lead's ruling of Dec 7, 2026, 12:28 AM MT, the
+  // mapper's row O1885, on my count of rides of LA1.2 and LA1.4: of 59 lunges told, 4 lay along a lane that a
+  // solid cut under its width, the shortest 0.27 L of a mark 1.3 L wide: a plate across the aim, as the
+  // Ogre's short Charge was, runLane): "A lunge whose lane a SOLID cuts to under its marks width is not laid;
+  // by the plans own pattern that lane and the ones after it are cancelled and recovery starts after the last
+  // lunge; where it is the FIRST lane the card is not begun, as the Ogres charge is not begun under 1 length
+  // free of a solid. The ring wall stays as it is." (ENEMIES-bosses.md l.638, l.641.) Each caller takes this
+  // null as it takes the one above: an inherited slot stays open and tries on, an added attack falls to its
+  // plain one and that to the land's rest, a later lane of a Pounce Chain is cancelled (showNextLane).
+  if (cutUnderWidth(met, card)) return null;
   return { x: from.x, y: from.y, aim, travel };
+}
+
+/** The first solid a lunge's body meets along its lane from a place along an aim, by its own radius (lungeFrom); null where it meets none in the lane's length. */
+function lungeMeets(state: State, boss: Enemy, card: LungeLane, from: Vec, aim: number): SolidHit | null {
+  const u = unitOf(aim);
+  return firstHit(solidsOf(state), from.x, from.y, from.x + u.x * card.longL, from.y + u.y * card.longL, boss.radius - EDGE);
+}
+
+/**
+ * A giant that backed off in a rest (giveGround, backsOff) and whose rest ended before the way opened backs
+ * on in the inherited slot that follows: while a solid still cuts its lane under the width and the rider is
+ * in the range of its card's When, so that it never backs out of the range it may lunge from.
+ */
+function backsOn(state: State, kit: Kit, own: BossOwn, boss: Enemy): boolean {
+  const move = plainOf(own);
+  return isInherited(move) && inheritedRange(state, kit, boss, move) && lungeCutHere(state, kit, own, boss);
+}
+
+/** A solid cuts a lunge's lane under its mark's width (lungeFrom, the ruling of Dec 7, 2026, 12:28 AM MT). */
+function cutUnderWidth(met: SolidHit | null, card: LungeLane): boolean {
+  return met !== null && met.t * card.longL < card.wideL;
+}
+
+/**
+ * A giant whose plain attack is a lunge stands where a solid cuts that lunge's lane, at its plain aim, under
+ * its mark's width: where the ruling of Dec 7, 2026, 12:28 AM MT lets it tell no lunge (giveGround).
+ */
+function lungeCutHere(state: State, kit: Kit, own: BossOwn, boss: Enemy): boolean {
+  if (own.kind !== 'giant') return false;
+  const move = plainOf(own);
+  if (move !== 'cutin' && move !== 'ram') return false;
+  const card = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
+  return cutUnderWidth(lungeMeets(state, boss, card, boss.pos, lungeAim(state, kit, own, boss, move)), card);
 }
 
 /** A lunge's lane as its card draws it: square-ended from the feet to the lunge's end, as wide as the card says. */
@@ -2527,6 +2627,9 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
   own.step = step;
   // The loop's next place begins: it gives ground no longer (giveGround).
   delete own.gives;
+  // It backs off no longer, but into an inherited slot that begins with its lane still cut (backsOn).
+  const backed = own.backs === true;
+  delete own.backs;
   if (own.kind === 'giant') {
     const move = step === LAST_STEP ? addedOf(own) : inheritedOf(own);
     // The Warcry Rally is played at any range (card G1, l.627).
@@ -2566,6 +2669,7 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
     own.attack = move;
     own.from = state.clock.tick;
     own.until = own.from + slotTicks(ctx, kit, move);
+    if (backed && step !== LAST_STEP && lungeCutHere(state, kit, own, boss)) own.backs = true;
     return;
   }
   if (step === LAST_STEP) return startTell(state, ctx, fight, boss, 'quake');
@@ -3238,10 +3342,20 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
         stepBegan(state, fight, boss);
         break;
       }
-      if (word === 'wait' || !tries(state, ctx, fight, boss, move)) walk(state, ctx, fight, boss);
-      // A card that begins on the tick its slot began (beginStep, where the rule is asked first) begins as
-      // one that the slot's first try began: the slot's own start is not kept in the strike's place.
-      else if (own.from === tick) own.from = struck;
+      if (word === 'wait' || !tries(state, ctx, fight, boss, move)) {
+        // It backs on from the rest it backed off in, while the lane is still cut and he is in the card's
+        // range (backsOn); otherwise it walks at him as ever.
+        if (own.backs && backsOn(state, kit, own, boss)) giveGround(state, ctx, fight, boss);
+        else {
+          delete own.backs;
+          walk(state, ctx, fight, boss);
+        }
+      } else {
+        delete own.backs;
+        // A card that begins on the tick its slot began (beginStep, where the rule is asked first) begins as
+        // one that the slot's first try began: the slot's own start is not kept in the strike's place.
+        if (own.from === tick) own.from = struck;
+      }
       break;
     }
     case 'rest':

@@ -50,6 +50,14 @@ const LAND = 1;
 const SHORT = [1 / 4, 1 / 2, 9 / 10];
 /** Lanes of the width and more, as shares of the width: the test's own. Each is shorter than the card's lane (held below), so the prop cuts it. */
 const LONG = [101 / 100, 3 / 2];
+/**
+ * The places of the knight who stands still, the test's own: the side of the lunge's line the prop stands on,
+ * how far off the ring's level line the giant and the knight stand (in L), and the share of its pace the giant
+ * walks at (1: unslowed; under 1: slowed, as a weapon's slow leaves it, so that the land's rest is too short to
+ * back the width off in).
+ */
+const STILL: readonly (readonly [number, number, number])[] = [1, -1].flatMap((side) => [0, 1 / 1000, -1 / 1000, 1 / 10, -1 / 10, 1 / 2, 1, -1].flatMap((off) => [1, 1 / 2].map((slow) => [side, off, slow] as const)));
+
 /** How far off the lunge's line a prop's middle stands, as a share of the reach at which the two bodies touch: the test's own. */
 const SIDE = 9 / 10;
 
@@ -130,15 +138,16 @@ function beside(f: BossFixture, from: Vec, aim: number, travel: number, side: nu
 }
 
 /**
- * The giant a quarter of the ring west of its middle, the knight east of it at the distance given, still, and
- * a prop beside the line between them that cuts the lane to the length given. Gives the prop.
+ * The giant a quarter of the ring west of its middle (and off the ring's level line by the length given), the
+ * knight east of it at the distance given, still, and a prop beside the line between them, on the side given,
+ * that cuts the lane to the length given. Gives the prop.
  */
-function cut(f: BossFixture, lane: number, knightAt: number): Solid {
+function cut(f: BossFixture, lane: number, knightAt: number, side = 1, off = 0): Solid {
   const ring = f.state.boss!.ring!;
   const b = bossBody(f);
-  const from = { x: ring.x - ring.r / 2, y: ring.y };
+  const from = { x: ring.x - ring.r / 2, y: ring.y + off };
   const knight = { x: from.x + knightAt, y: from.y };
-  const prop = beside(f, from, 0, lane, 1);
+  const prop = beside(f, from, 0, lane, side);
   // The knight is clear of the prop.
   expect(solidGap(prop.shape, knight.x, knight.y, f.data.number('rider_body_radius_L'))).toBeGreaterThan(0);
   b.pos = { ...from };
@@ -220,26 +229,34 @@ describe.each<Behaviour>(['Pack Flanker', 'Charger'])('the inherited lunge of th
     expect(marks(f)).toBe(1);
   });
 
-  it('the giant so refused is not stalled: the knight standing still, it lays a lunge again, of the width or more where a solid cuts it, and never walks into the prop', () => {
+  it.each(STILL)('the giant so refused is not stalled: the knight standing still, it lays a lunge again, of the width or more where a solid cuts it, and never walks into the prop (the prop on side %d, the giant %f L off the level line, at the share %f of its pace)', (side, off, slow) => {
     const f = giant(of);
     const c = inherited(of);
     const b = bossBody(f);
     beforePlace(f, 0);
-    const prop = cut(f, c.wide / 2, c.to / 2);
+    const prop = cut(f, c.wide / 2, c.to / 2, side, off);
+    b.slowMult = slow;
     tick(f);
     expect(own(f).phase).toBe('approach');
     expect(marks(f)).toBe(0);
     const limit = f.ctx.ticks(f.data.number('level_length_s'));
     let ticks = 0;
     let least = Infinity;
+    let far = 0;
     while (!(own(f).phase === 'tell' && isLunge(own(f).attack))) {
       expect(ticks, 'no lunge was told in a level\'s length').toBeLessThan(limit);
+      b.slowMult = slow;
       tick(f);
       ticks += 1;
       least = Math.min(least, solidGap(prop.shape, b.pos.x, b.pos.y, b.radius));
+      // While it backs off in a rest it takes no step nearer him: it backs, and where the way has opened it
+      // stands until the loop's next place begins.
+      const d = away(b.pos, f.state.rider.pos);
+      if (own(f).phase === 'rest' && own(f).backs === true) expect(d, `tick ${ticks}: it stepped nearer him in the rest it backs off in`).toBeGreaterThanOrEqual(far);
+      far = d;
     }
     const l = own(f).chain[0]!;
-    console.log(`GIANT-LUNGE-SHORT-LANE: the giant made of the ${of}, refused for a lane of half its mark's width, told a lunge again (${own(f).attack}) after ${ticks} ticks (${(ticks / f.data.stepHz).toFixed(2)} s), its lane ${l.travel.toFixed(3)} L; nearest to the prop ${least.toFixed(3)} L`);
+    console.log(`GIANT-LUNGE-SHORT-LANE: the giant made of the ${of} (the prop on side ${side}, ${off} L off the level line, at ${slow} of its pace), refused for a lane of half its mark's width, told a lunge again (${own(f).attack}) after ${ticks} ticks (${(ticks / f.data.stepHz).toFixed(2)} s), its lane ${l.travel.toFixed(3)} L; nearest to the prop ${least.toFixed(3)} L`);
     expect(least).toBeGreaterThan(-NEAR);
     // The lane it tells then is not one the prop cuts under its width: the body, run along it, does not meet
     // the prop short of the width (the step of the look is the test's own).
