@@ -1,5 +1,42 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 4:30 PM MT: Q7 CRANK GLINT rev 1: THE BUILT FORM C (O1461), over the giants' painter's 2a449e4b, red first
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE SAID BACK: branch agent/world-effects-crank; under it main T57 d84a114e, my 0e8c114d (the hoof-dust's row), the crank film's branch, and the giants' painter's 2a449e4b merged under by 18f8ab42 (merge, no rebase). RED 86f687e7acd8a9166f30f22e39e76a8fd467b9cc (the test file alone; it fails whole: no module of the glint). GREEN code 6fed8117a1eca00a754e4612353898906f478a8b. This commit over it adds a look's script, its strip, its measures and this report: no code of the game.
+
+WHAT IT HOLDS
+- src/world/effects/crank.ts: `crankGlint(frames, body)`, a painter over the BODY's own item. It reads the item's `spin` (src/contracts/world.ts, WorldItem.spin), the place from the giants' painter's `knuckleOf(body, item, now, frames)` (src/world/bodies/big/layered.ts) and nothing else; no point picked by eye. The form C as ruled 3:58 PM: the steady small glint and the twinkles over it, the piece `fx-steel/glint` of the shared pack, never laid larger than the pack holds it. Under Flashing reduced and off: the steady glint alone, as paint, no light laid. The window is `quarrel.crank_wind_s`, the twinkle's pace `chest_flashes_most_per_s`, both by name. NO TAKE.
+- tests/world/effects/crank-glint.test.ts: 11 clauses (10 pass, 1 expected failure: the wiring, below). Six changes of the painter by hand each turned a clause red and were undone (light under Flashing off; no cap at the pack's size; the place moved a thousandth of a L; a twinkle under Flashing off; thrice the cap of flashes; the window not read).
+- src/world/effects/dev/dev.ts and still.mjs: the way `built` of the page (`--crankbuilt`): the game's own painter laid as the Quarrelmaster's line would lay it, after the body's painter, on the body's own item.
+- assets-src/fx-crank/crank_built_look.py, proof/crank-built-look-measures.json, and the strip proof/"Dusk Knight - The Quarrelmasters crank glint by the built painter beside the films draft C and the game as it is, Flashing on and off, computer and upright phone at true size, a look on the dev page - main d84a114e - 978x1732.png" (2,104,416 B).
+
+MEASURED on 6fed8117: tsc exit 0; my list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts): 45 files, 774 passed, 0 failed, 0 skipped, 6 expected failures; build exit 0 (dist removed). src/data/MANIFEST.json does not move (no file of src/data differs from main d84a114e). No ride stored.
+
+MEASURED BY THE LOOK'S SCRIPT, on the drawn pictures (the film's own ride: level 1.4, the Longbow first, seed 20261202, ticks 16264 to 16339, computer 1920x1080 and upright phone 1179x2556; the stills drawn by the code of 6fed8117 before it was committed, byte for byte the same but for one key's name in the still job's JSON):
+- The first cut is the whole window's picture in its box, pixel for pixel.
+- On the 16 ticks his item says no spin the built way IS the game as it is, pixel for pixel, under Flashing on and off. On the 60 ticks it says a spin the built way draws a glint, and every px it changes lies within the piece's own reach of the middle of its light (23.7 px of 31.7 on the computer, 28.7 of 37.8 on the upright phone).
+- THE OFFSET, the built glint from the film's draft C (0 wanted): 0.067 px at the most on the computer under Flashing on and 0.093 under off; 0.068 and 0.096 on the upright phone. The two pictures are not equal pixel for pixel: up to 223 px differ on the computer (313 on the phone), by 55 of 765 at the most (51 on the phone): the page's point picked by eye and the book's knuckle stand a tenth of a px apart, and a star of 13 px shows it.
+- The draft lays its glint on every tick the built way does: no tick of this window shows a layer of a steep aim down, so the knuckle of that layer is held by the test alone, not seen in a picture.
+- Said, not held: on 58 of the 60 ticks the glint under Flashing off changes no px more strongly than under on.
+- The strip's cells of the built way are proved to differ from the game as it is before it is written.
+
+WHAT A FRESH EYE WOULD FAULT on the strip, by the kinds of kit/FAULTS.md:
+- empty or unfinished area: under Flashing off the glint is faint from the start and hardly seen in the window's last quarter (ticks 16321 and 16329, both windows): the sign of the window is weak there. It is the form the lead looked at (3:58 PM: "stays as a faint one under Flashing off"); said so it is not taken for a miss.
+- one thing reads as another: at tick 16329 on the computer the knight's own hit spark burns a few px from where the glint dies; the eye goes to the spark.
+- flicker or pop: not read from a strip.
+
+PICKS (2)
+1. THE STRONGER FORM: the ruling of 6:53 AM says "on the stronger form the glint lies on the wheel at its side" (the card's l.48). The stronger form's layer as painted holds a handle and NO wheel (seen by me on assets-src/body-la1-brigand-quarrelmaster/layers/dreadbow.png). The glint lies on the knuckle the book tells for that layer (src/world/effects/crank.ts, head; src/world/bodies/big/layers.json, stronger.level.knuckleL). A wheel would be a take of the giants' painter's.
+2. THE WIRING: the register holds one painter for a kind, a look and a form (src/world/index.ts l.43: "A second naming replaces the first"), and the Quarrelmaster's is the giants' painter's line (src/world/bodies/big/index.ts l.173). My pick: that line calls `crankGlint(frames, quarrelmasterOnce())` after its own painter; one line of his, asked of him by mail. The other way: the scene lists a twin of the body's item for a line of mine (a row of kit/REQUESTS.md, and the glint then lies over every body). Until one is done NOTHING OF THIS IS DRAWN BY THE GAME; the test's last clause holds that as an expected failure and turns red the day the line calls it.
+
+NOT DONE: the wiring (above); no picture of the stronger form or of a steep aim down with the glint; the dev draft (src/world/effects/dev/crank.ts) stands beside the built painter until the wiring lands, then it can go; the iPad and the sideways phone not drawn.
+
+ALSO, BY MAIL OF THE SCENE BUILDER (4:22 PM; the lead's ruling of 4:20 PM as he says it): the keg's shadow becomes an item of its own under the bodies (kind burst, look keg_lob, form `shadow`). I said YES to the item, the word and the painter's split, and that he writes the few lines in src/world/effects/kegs.ts in his one sha, red first; I asked that kegLob keeps laying both by default, that `alone` stays, that dev/ is not touched, and named kegSet as the same build. I read his sha when he names it.
+
+DISK: 2,275 MB free before the fetch of 2a449e4b by its full sha and 2,266 MB after the merge (the merge fetched the blobs of his changed files of my sparse set: the one git call without GIT_NO_LAZY_FETCH, beside no run). The look's stills are removed.
+
 ## Dec 7, 2026, 4:11 PM MT: A LOOK: the hoof-dust's kick drawn by the GAME ITSELF through the scene's own item (closes my NOT DONE of 2:48 PM; nothing built, rides in no round)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
