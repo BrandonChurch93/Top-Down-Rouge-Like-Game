@@ -21,10 +21,17 @@
 // THE RED CONTROL is in the two clauses of the roll's way: the straight twin's shape of the same id has
 // another aim, so the roll turned what was born in it. The file was green at its first run: it holds the
 // rule as built, and cures nothing.
-// NOT ASKED: a cut whose tell was born BEFORE the roll and which is born inside it (the rule's words do not
-// say whether such a cut is "a weapon that fires inside the roll"). STATED, my own probe of Dec 7, 2026,
-// 5:56 AM MT on one way and a quarter turn, held by no test: such a cut falls where its tell lay, the
-// ride's way, as the straight twin's does.
+// THE OTHER HALF, by the lead's reading of rule 2 (his mail of Dec 7, 2026, 6:01 AM MT, to be written into
+// addendum 051): "the tell is the firing. A cut falls where its tell lay: a tell born before the roll
+// keeps the rides way though its cut is born inside the roll; a tell born inside the roll keeps the rolls
+// way though its cut is born after the let-go. No fault." Held AS BUILT, green at its first run, by the
+// second block: the lifts whose roll holds the tick of the CUT of a tell born before it, each beside its
+// straight twin:
+//   the cut born inside the roll has the form and the aim of the straight twin's cut of the same id,
+//     though on the tick it is born his way is the roll's and not the twin's;
+//   and every shape of the ride, to its end, has the form and the aim of the straight twin's.
+// NOT HELD: "a weapon with no tell fires on the tick its first shape is born" (the same mail): the run's
+// first weapon has a tell.
 // NOT HELD HERE: a weapon other than the run's first; a roll that is kept; a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // seed is the bed's first, the tick of the tell is the scout's own, and every count is of what the rides met.
@@ -71,7 +78,7 @@ const VIEWS: readonly (readonly [string, RunStart])[] = [
 /** A weapon's shape as it was first seen. */
 interface Born { id: number; from: number; weapon: string; form: string; phase: string; kind: string; aim: string }
 /** What a ride of this file met. */
-interface Met { name: string; letGoAt: number; shapes: Born[]; faults: number; firstFault: string; ridden: number }
+interface Met { name: string; letGoAt: number; shapes: Born[]; dirs: Map<number, string>; faults: number; firstFault: string; ridden: number }
 
 /** The aim of a shape: every field of it that is no place, as written. */
 function aimOf(shape: object): string {
@@ -82,8 +89,11 @@ function aimOf(shape: object): string {
 /** One ride on the real modules: `way` for `ride` steps, `turn` for `roll` more (`way` on, where `turn` is null), a let-go, and he stands. */
 function rideOf(view: string, st: RunStart, way: Steer, ride: number, turn: Steer | null, roll: number): Met {
   const shapes: Born[] = [];
+  // His way after each tick of the world, as written.
+  const dirs = new Map<number, string>();
   let newest = NONE;
   const rider = new LiftRider(way, ride, turn, roll, (state) => {
+    dirs.set(state.clock.tick, `${state.rider.dir.x},${state.rider.dir.y}`);
     for (const s of state.shapes) {
       if (s.id <= newest) continue;
       newest = s.id;
@@ -92,15 +102,19 @@ function rideOf(view: string, st: RunStart, way: Steer, ride: number, turn: Stee
   });
   const name = `${view}, the way ${way.x},${way.y} for ${ride}, ${turn === null ? 'no turn' : `a turn to ${turn.x},${turn.y}`} for ${roll}`;
   const run = bedRun(name, BED_SEEDS[NONE], rider, { start: st, capSteps: STEPS });
-  return { name, letGoAt: rider.letGoAt, shapes, faults: run.faultCount, firstFault: run.faults[NONE] ?? '', ridden: run.steps };
+  return { name, letGoAt: rider.letGoAt, shapes, dirs, faults: run.faultCount, firstFault: run.faults[NONE] ?? '', ridden: run.steps };
 }
 
 /** A lift whose roll holds the tick of a tell, beside its two twins. */
 interface Trio { name: string; tellAt: number; tellId: number; ride: number; roll: number; lift: Met; straight: Met; turned: Met }
 
-/** Every lift of a view: for each way, turn and roll, the tell's tick at each place of the roll. */
-function triosOf(view: string, st: RunStart): { trios: Trio[]; scouts: Met[] } {
+/** A lift whose roll holds the tick of the cut of a tell born before the roll, beside its straight twin. */
+interface Pair { name: string; tellAt: number; tellId: number; cutAt: number; ride: number; roll: number; lift: Met; straight: Met }
+
+/** Every lift of a view: for each way, turn and roll, the tell's tick at each place of the roll, and the tick of its cut at each. */
+function triosOf(view: string, st: RunStart): { trios: Trio[]; pairs: Pair[]; scouts: Met[] } {
   const trios: Trio[] = [];
+  const pairs: Pair[] = [];
   const scouts: Met[] = [];
   for (const way of WAYS) {
     // The scout never lets go: he rides the way to the ride's end.
@@ -123,9 +137,21 @@ function triosOf(view: string, st: RunStart): { trios: Trio[]; scouts: Met[] } {
           trios.push({ name: `${lift.name}, the tell of tick ${tell.from} on step ${place} of the roll`, tellAt: tell.from, tellId: tell.id, ride, roll, lift, straight: straights.get(key)!, turned: turneds.get(ride)! });
         }
       }
+      // The other half: the tick of that tell's cut at each place of the roll.
+      const cut = tellAndCut(scout, tell.id).cut;
+      if (cut === undefined) continue;
+      for (const roll of ROLLS) {
+        for (let place = ONCE; place <= roll; place += ONCE) {
+          const ride = cut.from - place;
+          const key = `${ride} ${roll}`;
+          if (!straights.has(key)) straights.set(key, rideOf(view, st, way, ride, null, roll));
+          const lift = rideOf(view, st, way, ride, turn, roll);
+          pairs.push({ name: `${lift.name}, the cut of tick ${cut.from} on step ${place} of the roll`, tellAt: tell.from, tellId: tell.id, cutAt: cut.from, ride, roll, lift, straight: straights.get(key)! });
+        }
+      }
     }
   }
-  return { trios, scouts };
+  return { trios, pairs, scouts };
 }
 
 /** The shape of a ride with an id, and the weapon's next shape after it: the tell and the cut it shows. */
@@ -142,11 +168,11 @@ function afterCut(m: Met, id: number): Born[] {
 }
 
 /** The rides of this file, ridden once at the first asking. */
-let ridden: { trios: Trio[]; scouts: Met[] } | null = null;
-function rides(): { trios: Trio[]; scouts: Met[] } {
+let ridden: { trios: Trio[]; pairs: Pair[]; scouts: Met[] } | null = null;
+function rides(): { trios: Trio[]; pairs: Pair[]; scouts: Met[] } {
   if (ridden === null) {
     const each = VIEWS.map(([view, st]) => triosOf(view, st));
-    ridden = { trios: each.flatMap((e) => e.trios), scouts: each.flatMap((e) => e.scouts) };
+    ridden = { trios: each.flatMap((e) => e.trios), pairs: each.flatMap((e) => e.pairs), scouts: each.flatMap((e) => e.scouts) };
   }
   return ridden;
 }
@@ -209,6 +235,50 @@ describe('addendum 046, rule 2, on the real loop: a weapon that fires inside the
     for (const m of SCOUTS) expect([m.name, m.faults, m.firstFault], m.name).toEqual([m.name, NONE, '']);
     for (const { name, lift, straight, turned } of TRIOS) {
       for (const m of [lift, straight, turned]) expect([name, m.faults, m.firstFault], m.name).toEqual([name, NONE, '']);
+    }
+  });
+});
+
+describe('the lead\'s reading of rule 2 (Dec 7, 2026, 6:01 AM MT): a cut falls where its tell lay, so a tell born before the roll keeps the ride\'s way though its cut is born inside the roll', () => {
+  it('the rides are whole: every lift\'s tell was born before its roll and that tell\'s cut inside it, where his way was the roll\'s and not the straight twin\'s', () => {
+    const PAIRS = rides().pairs;
+    const places = ROLLS.reduce((sum, roll) => sum + roll, NONE);
+    expect(PAIRS.length).toBe(VIEWS.length * WAYS.length * TURNS.length * places);
+    for (const { name, tellAt, tellId, cutAt, ride, roll, lift, straight } of PAIRS) {
+      for (const m of [lift, straight]) expect(m.ridden, m.name).toBe(STEPS);
+      expect(lift.letGoAt, name).toBe(ride + roll);
+      expect(straight.letGoAt, name).toBe(lift.letGoAt);
+      const mine = tellAndCut(lift, tellId);
+      expect([mine.tell?.phase, mine.tell?.from, mine.cut?.from], name).toEqual([TELL, tellAt, cutAt]);
+      // The tell before the roll: no later than the ride's last step. The cut inside it.
+      expect(tellAt, name).toBeLessThanOrEqual(ride);
+      expect(cutAt, name).toBeGreaterThan(ride);
+      expect(cutAt, name).toBeLessThanOrEqual(lift.letGoAt);
+      // The roll was a real one on the tick the cut was born.
+      expect(lift.dirs.get(cutAt), name).toBeDefined();
+      expect(lift.dirs.get(cutAt), name).not.toBe(straight.dirs.get(cutAt));
+      expect(lift.shapes.map((s) => `${s.id} ${s.from}`), name).toEqual(straight.shapes.map((s) => `${s.id} ${s.from}`));
+    }
+    const ticks = [...new Set(PAIRS.map((p) => p.cutAt))];
+    console.log(`  a cut born inside the roll of a tell born before it: ${PAIRS.length} lifts at ${VIEWS.length} views, each beside its straight twin; the cut's tick ${ticks.join(', ')}`);
+  });
+
+  it('the cut born inside the roll has the form and the aim of the straight twin\'s cut of the same id: it falls where its tell lay', () => {
+    for (const { name, tellId, lift, straight } of rides().pairs) {
+      const mine = tellAndCut(lift, tellId);
+      const his = tellAndCut(straight, tellId);
+      expect(mine.tell, name).toEqual(his.tell);
+      expect(mine.cut, name).toEqual(his.cut);
+    }
+  });
+
+  it('every shape of such a ride, to its end, has the form and the aim of the straight twin\'s shape of the same id', () => {
+    for (const { name, lift, straight } of rides().pairs) expect(lift.shapes, name).toEqual(straight.shapes);
+  });
+
+  it('the bed\'s guards find no fault on any of these rides', () => {
+    for (const { name, lift, straight } of rides().pairs) {
+      for (const m of [lift, straight]) expect([name, m.faults, m.firstFault], m.name).toEqual([name, NONE, '']);
     }
   });
 });
