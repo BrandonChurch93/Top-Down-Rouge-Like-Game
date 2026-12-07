@@ -3,6 +3,47 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## A FAULT OF MINE: the stored ride judged/la1-10-all-seed-20261203-ipad.json is moved by LORD 64
+
+Written 10:57 PM MT, Dec 6 (clock read). No code; a report alone, a child of LORD 67 7b785bda.
+
+WHAT I SAID WRONG. LORD 67 (below) says "NO RIDE MOVES" and its mail "DOES A STORED RIDE MOVE: NO". That
+rested on my own 84 LORD RIDE lines alone, the printed lines of tests/sim/boss/lords/lord-ride-by-play.test.ts.
+I had played no file of judged/ or replays/. The lead's word of 10:50 PM MT: the T55 head 9909ab68 no longer
+plays that ride to its stored checkpoints (the capture builder: 187 of 191 equal, it departs before step
+59822). It is my piece. The line of LORD 67 is taken back here; its block is left as it was written.
+
+BY READING. LORD 64 writes the contract's word `seen: 'hurting'` on the hazard of V1, V5, W2 (cards.ts
+l.105, fanCard) and F1 (sovereign.ts l.85) at its laying, through frame.ts l.338 seenToItsEnd. The contract
+orders it so (src/sim/contract/types.ts l.1533: 'hurting' is "written by its maker when it lays the
+hazard"). A hazard is state and is hashed. The ride was stored at 766a09c4 (T54), before the word. It is the
+ONE stored ride that starts in a level with a lord's fight (my own pikes-what.test.ts l.14 to l.19 says so),
+so "on the iPad alone" is no clue of a view.
+
+BY A PLAY (STATED: my probe /tmp/scratch/judged_probe.mjs, no test holds it; on c3317689, LORD 66 with
+trial/t55 9909ab68; the file played by tools/lib/replay-run.mjs, a hash made at each stored checkpoint;
+two plays, 10:52:08 to 10:54:01 and 10:54:22 to 10:56:11 PM MT, the same figures)
+- 60986 steps played; the end equal: clear at tick 59711, gold 2165, level 46, kills 10961.
+- 189 of the 191 stored checkpoints equal as they stand: the first 187 (the last of them step 59222, tick
+  57947), bossDeath at step 60914 and the end at step 60986 (hash ec2eb1d200386294).
+- TWO differ: step 59822 (tick 58547): stored 68bdb23c8bbf1de1, played 406cd118862ef5a1; step 60422 (tick
+  59147): stored 8f15be3f48e95394, played efe9c80f327791f4. On each, ONE hazard of the lord stands in its
+  tell with the word: id 861 and id 864, both V5.
+- THE PROOF: with `seen` taken off that one hazard on the live state, the hash is 68bdb23c8bbf1de1 at
+  step 59822 and 8f15be3f48e95394 at step 60422, the stored ones; put back, the played ones again.
+- The first departing step: V5's mark is laid at step 59763 (tick 58488). The rider's hp is 150 on every
+  step from 59222 to 59830: no hit in that stretch.
+
+SO: the tape plays the same ride to the same end; two checkpoint hashes are new because the state holds a
+word more. My piece is a MOVER of that one stored ride. MY PICK (asked of the lead 10:56 PM): the ride is
+recorded anew on the lead's join by the capture builder; no code of mine changes, since the contract orders
+the maker to write the word at the laying.
+WHY I MISSED IT: no list of mine plays a stored ride, and I named the whole npm test NOT RUN in LORD 64, 65,
+66 and 67 as the rule of the day orders; the fault is that I answered "does a stored ride move" from a list
+that cannot know it, where the true word was UNKNOWN, NOT RUN. From now: that question is answered by a play
+of the stored rides of the lords' levels (this probe), or said UNKNOWN.
+NOT RUN: the same play on main 6315bbcc (no second tree on this disk); any test. DISK: 1,701 MB free.
+
 ## LORD 67: the T55 trial head merged under my piece for the round after (the lead's order of 10:31 PM MT)
 
 Written 10:48 PM MT, Dec 6 (clock read). NO CODE OF MINE MOVED. The merge: c331768997ea59d53bb4aef110515e8cab87663b,
