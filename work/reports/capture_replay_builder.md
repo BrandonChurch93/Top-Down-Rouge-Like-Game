@@ -7,6 +7,21 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE GATE'S RED ON tests/capture/walk-holds.test.ts AND ITS CURE: ff343f50 OVER trial/t54 aa73b7e9, every test file of tests/capture names its own time limit; written Dec 6, 2026, 8:04 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+**The red (the gate's mail of 7:46 PM, his figures MEASURED by him).** The whole gate of main d76bc4f5, step M1 (npm test): tests/capture/walk-holds.test.ts, "says so of every file of the tree whose text holds the key with a value, and of no other": "Test timed out in 5000ms", 10,943 ms in the whole run; 30,046 tests, 1 failed.
+
+**A time-limit red, not a fault; both times.** MEASURED by me, alone, nothing beside it, a worktree detached at d76bc4f5: `npx vitest run tests/capture/walk-holds.test.ts`, 7:48:22 to 7:48:27 PM: 8 of 8 passed, that test 1,540 ms. Said to the lead at once (7:49 PM).
+
+**The cause is mine.** The file reads every layout file of the tree and named no time limit, against the lead's rule 1 (a reader of packs names 60,000 ms or more; none on the runner's own limit). MEASURED alone on aa73b7e9 (7:48:56 to 7:49:04 PM, the 14 files that named none, 187 tests passed): the slowest tests are walk-holds 1,632 ms, walk-made-up 714 ms (seven times that, as the gate ran the first, is 5,000 ms), walk-holds 342 ms, walk-braces 249 ms and 194 ms; every test of the other eleven files under 50 ms.
+
+**The sha.** `agent/capture-t54-limits` = ff343f508c92d2bea18b9516c370ac2ba72a3f6c (tree ce9f4794), pushed and read back. Two commits over aa73b7e9f403b2664d2dfdc6378907be9469f0f1, 17 paths, all of tests/capture (1 added, 16 changed); nothing of src, tools, judged or config.
+- a38d70639e4801340e80e7a7e86b94751e7be0b9, RED FIRST: tests/capture/time-limits.test.ts. It holds that every test file of the folder, at any depth, names its own limit in the folder's one form (`const NAME_MS = <whole number>;` and, at the start of a line, `vi.setConfig({ testTimeout: NAME_MS, hookTimeout: NAME_MS })`), each of the two a constant the file declares, at or over the rule's lower floor of 60,000 ms. Four cases: the reader on made-up texts (two), the files found with itself among them, the files each whole. MEASURED red, 7:50:57 to 7:50:59 PM: 1 failed, 3 passed; 16 files named: 14 that named no limit, and clip-encode and clip-held, which named one for their cases and none for their hooks.
+- ff343f50, the cure: the 16 files each name 60,000 ms for their tests and hooks. No case of theirs changed.
+- NOT HELD by the guard: that a file riding the real loop names the higher floor of 240,000 ms; that is not read from a file's text. By eye: six files ride it and name 240,000 or more (replay, players-ride, playproof-ride, game-interface 240,000; judged-ride 480,000; barrier-rides 600,000). SLIP: my 8:03 PM mail said "the nine"; six is the count, put right by one line at 8:04 PM.
+
+**MEASURED on ff343f50, alone, nothing beside it, real node_modules, status clean.** `npx vitest run tests/capture` exit 0, 7:51:56 to 8:02:48 PM: 29 files, 541 passed, 0 failed, 0 skipped (the landing head's 537 and the guard's 4). `npx tsc --noEmit -p .` exit 0, 8:02:48 to 8:02:57 PM. NOT RUN: the whole `npm test`; a build (the dist of aa73b7e9 of 6:59 PM stood; no src moved). Free disk 2,343 MB.
+
 ## A LOOK, IN NO ROUND: THE FOX PLUNDER-RIDER'S KNIFE FLICK AT 60 A SECOND ON trial/t54 aa73b7e9; written Dec 6, 2026, 7:39 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 My open row, taken with the landing head's two figures handed (the lead's YES of 7:27 PM: the clip thrown away after the sheet, my floor of 1 GB held). Nothing of it is in a commit but this block; no file of the repo moved; the ride, the clips and the sheets lie under out/work/ (git ignores it).
