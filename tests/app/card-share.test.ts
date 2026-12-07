@@ -26,7 +26,7 @@ import '../ui/fit/limit-loop';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { rankCards, relics, settingNumber, weapons } from '../../src/data/index';
 import { fallbackCard, itemCard, place } from '../../src/sim/cards/hand';
-import { cardTold, copyOf } from '../../src/sim/cards/told';
+import { cardTold } from '../../src/sim/cards/told';
 import type { CardTold } from '../../src/sim/cards/told';
 import type { HandCard, State } from '../../src/sim/contract/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
@@ -40,6 +40,9 @@ import { widths } from '../../src/ui/own-words';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { layoutFile, makeCore, toHand } from './helpers';
+
+/** A state whose build is its own, to place picks in: `place` writes the build alone (src/sim/cards/hand.ts). */
+const copyOf = (state: State): State => ({ ...state, build: structuredClone(state.build) });
 
 /** The binder's door of the fitting, read by cast so that this file compiles before the door stands. */
 interface CardFit { card: string; share: number; holds(share: number, risen?: boolean): boolean }
@@ -92,7 +95,7 @@ function tellings(c: HandCard): CardTold[] {
   const out: CardTold[] = [{ mount: null, ready: false }];
   const element = c.kind === 'weapon' && c.item !== null ? factsOf(c.item)?.element : undefined;
   const stages = element === undefined ? [] : LINES[element.toLowerCase()] ?? [];
-  stages.forEach((_, i) => out.push({ mount: { element: element!, stage: i + WHOLE }, ready: false }));
+  stages.forEach((id, i) => out.push({ mount: { element: element!, stage: i + WHOLE, id }, ready: false }));
   return out;
 }
 

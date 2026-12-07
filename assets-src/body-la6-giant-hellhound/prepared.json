@@ -1,0 +1,619 @@
+{
+ "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "id": "enemy_la6_giant_hellhound",
+ "name": "Giant Hellhound",
+ "land": 6,
+ "landName": "Ashen Citadel",
+ "giantOf": "Pack Flanker",
+ "card": {
+  "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+  "from": 183,
+  "to": 195,
+  "head": {
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 183,
+   "quote": "### Giant Hellhound"
+  }
+ },
+ "parent": {
+  "key": "EN20-2",
+  "name": "Hellhound",
+  "where": "top middle",
+  "sheet": "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png",
+  "blob": "99c6ddbf63b3335c93700f6fc96878caed60d940",
+  "seed": [
+   827,
+   264
+  ],
+  "box": [
+   586,
+   128,
+   1090,
+   440
+  ],
+  "paintPx": 71412,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN20-2-hellhound-cut.png",
+   "w": 504,
+   "h": 312,
+   "bytes": 206534,
+   "sha256": "f61d6687046dbaa2ef53e7ca9e12f2adc44db9730bd59da8fa109d2a09528768"
+  },
+  "crop": {
+   "file": "passed-in/EN20-2-hellhound-crop.png",
+   "w": 552,
+   "h": 360,
+   "bytes": 174087,
+   "sha256": "1848b673f6df6b2b17eed51bfa92caf5868dbd9363cdb212b122a7ebe880b5eb"
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-hellhound-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "e67809d7179b7c637b832e67f160c007f61863b35a9220c9277062911c66ea2c",
+  "box": [
+   85,
+   25,
+   1521,
+   992
+  ],
+  "w": 1484,
+  "h": 1015,
+  "bytes": 1603730,
+  "sha256": "d91cfbed0af31859a408af6871a5fdecd7f11ffadad1a2a356250f522da5206b",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Run",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 125,
+   "quote": "Light, Run until `flank_near_L` 1.70 L"
+  },
+  "pick": "this card names no gait by its word (`game-plan/boss-cards/LA6-ashen-citadel.md` l.186 paints the stride, \"low, spring-coiled basalt-clawed lope\", and names no pace); the gait is its kind's, the Pack Flanker's",
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 190,
+   "quote": "Opening pose (held, and what breathes): Belly nearly touching the basalt tiles with forelegs splayed wide and muzzle panting hot sparks between the paws, ears pinned slack and orange eyes half-shut; lava-veined flanks heave fast and thin smoke rises from the jaws"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 619,
+   "quote": "sits back on its haunches, wings drooped, tongue out, chain collar slack"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+  "line": 187,
+  "quote": "Painted apart: Head and hinged jaw, neck and pale bone-ash dorsal spine ridge, cracked-lava torso, near foreleg, far foreleg, hind legs, cracked black tail"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+  "line": 185,
+  "quote": "Picture: To be drawn, 2.5x the knight's size, painted right-facing three-quarter and mirrored, based on MEASURED Round 3 `EN20-2` (Hellhound)"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "cutin-tell",
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 193,
+    "quote": "Tell poses (3)"
+   }
+  },
+  {
+   "clip": "cutin-strike",
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 193,
+    "quote": "Strike poses (2)"
+   }
+  },
+  {
+   "clip": "cutin-recovery",
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 193,
+    "quote": "Recovery poses (3, 0.60 s)"
+   }
+  },
+  {
+   "clip": "pounce-tell",
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 194,
+    "quote": "Tell poses (3 per pounce)"
+   }
+  },
+  {
+   "clip": "pounce-recovery",
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 194,
+    "quote": "Recovery poses (3, 1.0 s open after the third pounce)"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN20-2-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Hellhound's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the lope, its kind's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 186,
+     "quote": "low, spring-coiled basalt-clawed lope that strikes brief orange sparks off the stone tiles on every bounding stride, pale dorsal spines bristling as it circles the flank"
+    }
+   ],
+   "gait": "Run",
+   "pick": "three keys of the lope (gathered, the spring, the landing); the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624). The sparks off the tiles are the effects', not painted.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "figures": 4,
+   "keys": [
+    "pace-1",
+    "pace-2",
+    "pace-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the walk it rests at",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 186,
+     "quote": "low, spring-coiled basalt-clawed lope that strikes brief orange sparks off the stone tiles on every bounding stride, pale dorsal spines bristling as it circles the flank"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "a walk of three keys beside the run, since its kind's gait is Run and a giant in a rest stands or walks at Walk (the lead, Dec 4, 2026, 6:12 AM MT); the card names no walk, so these keys stand on the rule and not on a line of the card. The fourth key of the walk's loop is pace-2 again (pace-1, pace-2, pace-3, pace-2).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 188,
+     "quote": "1. Bounds out of the lava mist at full stretch, forepaws tucked tight and molten rib cracks glowing bright, orange eyes locked on the rider. 2. Drops into a sparking four-paw braking crouch on the basalt tiles, fangs bared wide and bone spines raised, eyes blazing orange. 3. Creeps two low paces sideways along the flank, tail straight behind, orange eyes tracking"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 3,
+   "keys": [
+    "rest-1",
+    "rest-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 189,
+     "quote": "1. Low predatory crouch with chin close to the stone, cracked tail swaying slow behind, orange eyes locked onto the rider's flank. 2. Shifts weight lightly from claw to claw with a low furnace growl, pale dorsal spines quivering, eyes steady"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the pulse of the cracks, the embers from the fangs and the twitch of the tail tip between them are small motion by code and the effects.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 190,
+     "quote": "Opening pose (held, and what breathes): Belly nearly touching the basalt tiles with forelegs splayed wide and muzzle panting hot sparks between the paws, ears pinned slack and orange eyes half-shut; lava-veined flanks heave fast and thin smoke rises from the jaws"
+    }
+   ],
+   "pick": "two keys of the card's one held pose: the breath in and the breath out (\"lava-veined flanks heave fast\"); the hot sparks and the thin smoke are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 3,
+   "keys": [
+    "flinch-1",
+    "flinch-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 191,
+     "quote": "1. Skids backward off its foreclaws with a sharp stone scuff, jaws snapping at the air, orange eyes flaring wide. 2. Digs hind claws into the basalt cracks and drops straight back into a low flank crouch, eyes glaring"
+    }
+   ],
+   "pick": "two keys, the card's two poses; flinch one is asked long and low from its first take, as the Giant Snow Stalker's second take of this sheet had to be.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "figures": 4,
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 193,
+     "quote": "Tell poses (3): 1. Drops its lava-veined chest almost flat onto the basalt, haunches bunched high, ears pinned and orange eyes locked down the lane. 2. Hind claws scuff bright sparks off the stone, white fangs bared wide and bone spines bristling, eyes blazing orange. 3. Held coiled spring crouch vibrating with heat haze, muzzle aimed straight down the filled lane, orange eyes fierce"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the sparks and the heat haze are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "figures": 3,
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 193,
+     "quote": "Strike poses (2): 1. Travel pose: stretched low horizontal pounce across the 2.25 L lane, claws reaching forward, jaws wide, eyes bright. 2. Impact pose: snapping fang-and-claw lunge at the lane end, forepaws striking sparks on landing, orange eyes glowing"
+    }
+   ],
+   "pick": "two keys, the card's own count (`game-plan/ENEMIES-behaviours.md` l.157 gives the regular's move three; this card dresses it on a travel pose and an impact pose), as RULED on land 4's by the lead (Dec 4, 2026, 3:53 PM MT).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "figures": 4,
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 193,
+     "quote": "Recovery poses (3, 0.60 s): 1. Skids half a pace on splayed claws, ash puffing ahead, eyes tracking. 2. Gathers hind legs back under the hips, shaking sparks off the muzzle, eyes steady. 3. Settles into low prowling rest, orange eyes locked on the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the ash and the sparks are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "figures": 4,
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 194,
+     "quote": "Tell poses (3 per pounce): 1. Pivots sharply on its sparking foreclaws to face the rider's new line, haunches dropping low, orange eyes locking. 2. Haunches coil tight as lava cracks flare white-orange down the ribs, fangs bared, eyes blazing. 3. Held taut spring poise at the back of the filled lane, dorsal bone spines rigid, orange eyes fierce"
+    }
+   ],
+   "pick": "three keys, the card's three poses, used for each of the three pounces; the white-orange flare of the rib cracks in the second key is painted, as the card names it.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "figures": 4,
+   "keys": [
+    "pounce-travel-1",
+    "pounce-strike-1",
+    "pounce-crouch-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "a pounce of Pounce Chain: its travel, its impact and the crouch between two",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 194,
+     "quote": "Strike poses (2 per pounce, 3 beats): 1. Travel pose: full-stretch leap across the 2.25 L lane, foreclaws reaching, jaws wide, eyes blazing. 2. Impact pose: heavy snapping bite-and-rake touchdown into a 0.15 s spring crouch (or long skid on the third pounce), orange eyes bright"
+    }
+   ],
+   "pick": "one key of the travel and one of the impact for all three pounces (the card: \"2 per pounce\") and one key of the crouch between two (the card: \"a 0.15 s spring crouch\").",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "figures": 4,
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 194,
+     "quote": "Recovery poses (3, 1.0 s open after the third pounce): 1. Skids long across the basalt into the open Opening pose, forelegs splayed and jaws panting sparks. 2. Holds the panting open sprawl while molten ribs heave and ears droop, orange eyes blinking. 3. Scrambles back onto all four claws into prowling rest, eyes refocusing"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 192,
+     "quote": "1. Forelegs buckle mid-stride as the molten-orange rib cracks cool to dull grey, hound tumbling sideways with jaws falling slack, orange eyes sputtering. 2. Lies stretched on its cracked black flank, pale dorsal spines snapping dull, tail going still, eyes going dark. 3. Breaks apart into a short fading spray of black basalt dust and dying orange sparks that clears cleanly, leaving no pool and no loose parts"
+    }
+   ],
+   "pick": "three keys, the card's three poses: the last is the low remains the code fades; the spray of basalt dust, the dying sparks and the fade are laid by code and by the effects, not painted into a key (\"leaving no pool and no loose parts\": the pieces lie together and fade with the body). The Cinder Fall the card names (l.192) is the rules' and the effects', no key of this body.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 6, 2026, 4:17 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN20-2-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1536,
+   "h": 1024,
+   "bytes": 2480393,
+   "sha256": "e67809d7179b7c637b832e67f160c007f61863b35a9220c9277062911c66ea2c",
+   "kept": true,
+   "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, the cracked black hide with its molten-orange cracks, the ridge of pale spines taller and more jagged, the paws oversized with long pale claws. STATED, my eye: it stands in the low prowl asked, all four paws down, the head lower than the shoulders, the fangs bared; the tail hangs down and curls in beside the hind legs, so the body fills the picture; the glow of the cracks does not spill onto the background. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "cutin-recovery-1",
+  "cutin-recovery-2",
+  "cutin-recovery-3",
+  "cutin-strike-1",
+  "cutin-strike-2",
+  "cutin-tell-1",
+  "cutin-tell-2",
+  "cutin-tell-3",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "pace-1",
+  "pace-2",
+  "pace-3",
+  "pounce-crouch-1",
+  "pounce-recovery-1",
+  "pounce-recovery-2",
+  "pounce-recovery-3",
+  "pounce-strike-1",
+  "pounce-tell-1",
+  "pounce-tell-2",
+  "pounce-tell-3",
+  "pounce-travel-1",
+  "rest-1",
+  "rest-2"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

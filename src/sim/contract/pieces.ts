@@ -4,7 +4,8 @@
 //
 // Pure functions: they read the list and write nothing; no rule reads the machine, and no rule reads the word.
 import { hypot } from '../../core/math';
-import type { AnyShape, Hazard } from './types';
+import { wholeOf } from './shapes';
+import type { AnyShape, Hazard, HazardShape } from './types';
 
 /** The two ends of a piece's middle line: the first, where the thing comes on to it, and the last. */
 export interface PieceEnds { x0: number; y0: number; x1: number; y1: number }
@@ -36,16 +37,21 @@ export function piecesOf(hazards: readonly Hazard[], thing: number): Hazard[] {
  * The two ends of the middle line of a shape that has two: a capsule's `x0`, `y0` and `x1`, `y1`; a box's
  * middle less and plus its half length (`hx`, `hy`). Null for a circle, a sector and a ring, which have none.
  * The ends are the middle line's: a capsule's round ends reach half its breadth (`r`) past them.
+ * Of a shape with a hole (contract 3C, HoledShape): the ends of the WHOLE shape, the hole filled (wholeOf).
+ * PICK (game-plan/boss-cards/LA7-gloaming-glade.md l.53, the plan's one hole, a strip cut out of a band:
+ * the plan words no drawn thing of pieces that has a hole): a piece's middle line is its whole shape's, and
+ * the hole moves no end and no joint. To undo: this one `wholeOf`, and the one in toldShape.
  */
-export function pieceEndsOf(shape: AnyShape): PieceEnds | null {
-  if (shape.kind === 'capsule') return { x0: shape.x0, y0: shape.y0, x1: shape.x1, y1: shape.y1 };
-  if (shape.kind === 'box') return { x0: shape.x - shape.hx, y0: shape.y - shape.hy, x1: shape.x + shape.hx, y1: shape.y + shape.hy };
+export function pieceEndsOf(shape: HazardShape): PieceEnds | null {
+  const whole = wholeOf(shape);
+  if (whole.kind === 'capsule') return { x0: whole.x0, y0: whole.y0, x1: whole.x1, y1: whole.y1 };
+  if (whole.kind === 'box') return { x0: whole.x - whole.hx, y0: whole.y - whole.hy, x1: whole.x + whole.hx, y1: whole.y + whole.hy };
   return null;
 }
 
-/** What a piece prints in its tell: its mark's shape where it carries a mark (H7), else its own shape. */
+/** What a piece prints in its tell: its mark's shape where it carries a mark (H7), else its own shape, the whole of it where it has a hole. */
 function toldShape(hazard: Hazard): AnyShape {
-  return hazard.mark?.shape ?? hazard.shape;
+  return hazard.mark?.shape ?? wholeOf(hazard.shape);
 }
 
 /**
