@@ -36,6 +36,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `clip.ts` | The walls' clip: `isHazardClip`, `clipCentre`, `clipStrays` (the guard), `clipWalls`, `clipCuts`, `clippedAt` (the one reading of `Hazard.clip`), `cutFrom` (the same reading from a place that is no hazard's centre) |
 | `pieces.ts` | A piece of one drawn thing: `thingOf`, `piecesOf` (the one reading of `Hazard.pieceOf`), `pieceEndsOf` (a piece's two ends), `piecePathOf` (the raw middle line of a thing, each joint once), `pieceStrays` (the guard, which the bed asks of every ride). |
 | `gate-pass.ts` | A body that passes a gate: `passerOf` (the one reading of `Enemy.passesGates`), `gatePassStrays` (the guard) |
+| `sent.ts` | A helper its boss sends or stands still: `sentTo`, `harmlessAt`, `pausedAt` (the one readings of `Enemy.goTo`, `harmlessUntil`, `pausedUntil`), `sentStrays` (the guard) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 | `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded` |
 
@@ -1372,3 +1373,18 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - PICK (the lead's yes of 6:01 PM MT; the sentence of `src/contracts/world.ts` at `shape`; `BALANCE-weapons.md` l.703): `arc` 0 reads both as not told and as nought, since on the tick of a turn there is no trace to lay. To undo: a second word of the item, which is a key and the lead's.
 - The name stands as `sinceTurn` (the lead, 6:01 PM MT): `Hazard.flown` already means another length.
 
+
+### A helper its boss sends, and one it stands still: `Enemy.goTo`, `harmlessUntil`, `pausedUntil` (Dec 6, 2026, 9:02 PM MT; OWED O297, ASKS N5 and N6, the boss roles builder's ask; the lead's yes of 9:00 PM MT)
+
+- WHY: `boss-cards/LA3-blighted-mire.md` l.141, "Already risen guards walk to the indicated bank, harmless while moving"; `boss-cards/LA4-scorched-wastes.md` l.158, "pauses that opposite flank's guards for 1.0 s". The place and the pause stood in the Warlord's own bag (`src/sim/boss/warlord.ts`, `guardsTo`, `paused`), which the body's owner cannot read: a sent guard began no attack (`Enemy.holdAttackUntil`) but chased the knight with a touch that hurt, and a paused guard walked.
+- THE KEYS (`types.ts`, on `Enemy`, each optional): `goTo?: Vec` (the place its boss sends it: it walks there and stands, in place of its chase), `harmlessUntil?: Tick` (its touch lands no hit before this tick), `pausedUntil?: Tick` (it does not walk before this tick). Written by its boss alone, in `boss.move`; a place is taken off (deleted) when the sending ends, a tick is taken off or left to pass, so a word ends by itself if the boss is gone.
+- THE ONE READINGS (`sent.ts`): `sentTo(enemy)`, `harmlessAt(enemy, tick)`, `pausedAt(enemy, tick)`. The walk's reader is the body's owner, one tick later (step 6 calls `enemies.move` before `boss.move`); the touch's reader is where a body's touch is tested against the rider.
+- THE GUARD (`sent.ts`, `sentStrays(enemies)`): a place is a pair of finite numbers; a tick is a whole number from nought on, never `NO_TICK` and never null. A row of the bed.
+- Additive. Hashed where given (rule 5 of `hash.ts`), so a ride moves from the commit of the owner that first writes one, and only a ride that meets a Warlord whose guards are sent or paused. Held on the real loop: a ride whose bodies carry the three keys with no value hashes at every checkpoint as the ride without them (`tests/sim/integration/enemy-sent-ride.test.ts`).
+- NOT a stun and not the post: no status is shown for a pause (`Enemy.shown`), `Enemy.stunUntil` stays the weapons'; `Enemy.post` (R73) is not widened, its `face` is a compass word of LA8 held by `postStrays`.
+- PICK (`types.ts`, at `goTo`; `LA3-blighted-mire.md` l.141): one place for a body, as its boss names it; several sent to one place stand about it by their owner's own keeping apart. To undo: the boss writes a place for each.
+- PICK (`types.ts`, at `harmlessUntil`; `LA3-blighted-mire.md` l.141): the touch alone; a strike begun before the sending runs out as it stands. To undo: the reader of a hazard's hit asks `harmlessAt` of its owner too.
+- PICK (`types.ts`, at `pausedUntil`; `LA4-scorched-wastes.md` l.158): the feet alone, by the body's own walk; a push or a carry moves it as on any tick, and a paused body that is also sent walks on when the pause ends. To undo: one line of the owner's walk.
+- Not picked: `goTo` as `Vec | null` (the asker's form: a null is hashed and a save keeps it; an absent key is neither); one key for the walk and the harm (a boss may hold a touch off a body it sends nowhere).
+- Who: the boss roles' builder writes the three (`src/sim/boss/warlord.ts`, `writeGuards`); the enemies' builder walks and stands (`enemies.move`); the rider field's builder reads the touch (`src/sim/rider/index.ts`, the contact test). No line of theirs is moved here; their parts are movers and ride one round together on the lead's word.
+- Held by `tests/sim/contract/enemy-sent-paused.test.ts` (11 tests). Red first: 9 of 11 and tsc 6 lines (40222abc).
