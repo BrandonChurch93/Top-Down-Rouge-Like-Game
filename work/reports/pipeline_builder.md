@@ -2,6 +2,42 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 9:50 PM MT: THE THIRD LIST: what the data offers that no file of the game takes; cf8a61dd325d5d1c3df08b684a4b43939cbd37c4 (my own row, told to the lead at 9:37 PM; a list and no gate; pipeline/ alone; THE DATA SET IS NOT MOVED: a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722)
+
+Why: the two older lists ask whether the game NAMES a setting or a key of the words. Neither asks whether the game TAKES what the data built for it: 56 views and 298 exports, many of them made on an agent's asking. A view nobody reads is either the model's, or a number the game still gets by a way of its own (a pattern over the plan's words, a stand-in, a typed number).
+
+What it is:
+
+- `node pipeline/data-unread.mjs` (`--write <file>`, `--root`, `--at`): the list. Reader `pipeline/lib/dataunread.mjs` (`importsOf`, `offersOf`, `viewsReached`, `howTaken`). A file of the game takes an export when it imports it by name from a module of the data; a view when its lines hold `views.<name>` or `views['<name>']`, or when it takes an export whose lines reach the view. Every file is read without its comments (`pipeline/lib/nocomment.mjs`).
+- `pipeline/data-unread.read.tsv`: 24 rows read by hand, one for each view no file of the game takes (11) and each such export that stands for no view (13); kinds `OFFER_KINDS` of `pipeline/lib/readings.mjs` (an added export; nothing there changed). Each row's line was found by its words by a script; no number of a line was typed. The list checks each row against the tree at every run.
+- One paragraph of `pipeline/README.md`.
+
+RED FIRST: `pipeline/tests/dataunread.test.mjs`, its first four tests at 9:37:41 PM MT (the module missing); the fifth (the readings' kinds) at 9:40:10 PM; the seventh (`export ... from`, a running `import(...)`) at 9:46:58 PM. The sixth (three dots, a part's name in a type, a word of a sentence) was written AFTER the mend it holds and was NOT run red: it holds three faults I met on the first run of the list on the real tree (12 views and 37 exports then; 11 and 43 after the mend).
+
+MEASURED on cf8a61dd's own tree (staged whole before the runs, committed after with no change), alone, 9:47:57 to 9:49:23 PM MT:
+
+- `node --test pipeline/tests/` (before the staging, the same tree): 287 tests, 287 pass, 0 fail (280 before).
+- `npm run data:check` exit 0; `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 86 files, 409 passed, 0 failed, 0 skipped.
+- `node pipeline/data-unread.mjs`: 23 typed modules, 298 exports (146 that hold a value, 152 types), 56 views; 748 files of the game's code, 2,364 files of code outside it. Views: 45 taken by the game, 11 by code outside it alone, 0 by no file. Exports that hold a value: 99 by the game, 4 through another export, 41 by code outside alone, 2 by no file. Types: 21, 131, 0, 0. Read by hand: 24 of 24; 24 stand; 0 without a reading.
+- What the list cannot see, as it says itself: 0 files hand the views on whole; 0 take a module whole under one name; 0 hand the data on by `export ... from` or ask for it while they run; 6 JSON files of the data are imported past the typed modules (ui/styles.json by 16 files, ui/rules.json 9, settings.json 2, catalogue.json, ui/kit_parts.json, ui/icons.json 1 each).
+- NOT RUN: `npm run data` (no reader of the data changed; data:check is green), the two older lists (their code is not touched; `readings.mjs` gained one export), the whole `npm test` (the lead's rule).
+
+THE 24 READINGS, by kind:
+
+- read by the game by a way of its own (10): `views.armourSetPrices` (the Store reads each set's own price cell; MEASURED 12 of 12 cells are the view's prices), `views.landRuleAttacks` (the rule's own card among the behaviours' cards), `views.quarterBonusMarks` (the contract splits the setting's words under a marked PICK, src/sim/contract/data.ts), `views.regularMovePoseRate` (a pattern over the plan's table: row O1448), `views.rosterRaises` (A STAND-IN, see below), `bossAttackCards`, `soundEndLines`, `soundTriggerLines` (the same lists whole), `soundCueIsLoop` (the sound reads the cue's own word; MEASURED the two name the same 83 cues), `packsPlanTable` (the packs' check reads the same JSON by its path).
+- the model's, a test's or a tool's alone (11): `views.attackSpeeds` (the plan's own check of its tells, a scenario), `views.landRuleDamageShare`, `views.testUpgradeSet`, `views.weaponKindBudgets`, `groundMarkCounts`, `planTableNames`, `dataTableNames`, `dataTableNumbers`, `soundTrigger`, `soundCueIsLoose`, `placeholders`.
+- typed in the game's code, where the data gives it (1): `views.composeDefaults`: `export const LINE_HEIGHT = 1.2;` (src/ui/own-words.ts l.52). Row O654 of work/OWED.md asks "keep it so, or a row ... laid by the data"; the view answers it since fb7d5dcb (Dec 3, on main) and no file asks `composeDefault('line_height')`.
+- not read, by a marked pick (1): `views.landRuleNames` (the binder's PICK (2); its owner binds after the view lands, his line of 9:36 PM, STATED).
+- not built (1): `packsPlaceholders` (the build setting packs is off).
+
+TWO FINDINGS for the mapper (mailed to him; neither is a fault a player meets: the numbers shown are the plan's today):
+
+1. src/sim/enemies/summoner.ts, `castCount`: "A stand-in until the data names the count on the body": it searches the roster's line for the other count's word before the swarm body's name. The data names the count on the body since 00015a85 (DV48, Dec 5, on main): `rosterRaise(body)`. NOT MEASURED that the two give the same count for each of the five bodies.
+2. Row O654: `composeDefault('line_height')` is on main since Dec 3; src/ui/own-words.ts l.52 and (STATED by the row) tests/ui/fit/measure.ts still type 1.2.
+
+NOT DONE / NOT MEASURED: the 16 exports that are "another door to a view the game takes otherwise" (`bossTimeMarks`, `lordFight`, `eliteAttack` and the rest) have no hand reading: the view is taken, the door is one of several. Whether each card's speed and tell equals its row of `views.attackSpeeds`. Whether the game's land rules read every number of the three cards of `views.landRuleAttacks`. No export was removed: the rule is additive only, and a test or a tool reads each of them but two.
+
 ## Dec 6, 2026, 9:34 PM MT: THE VIEW landRuleNames: the text key of the name of a land's rule, by land; d4d6a887c91188a3a933cdff99026a46e81c9ed6 (the lead's yes of 9:25 PM; for the round after T55; THE DATA SET MOVES: a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722, from 0d23a57c…)
 
 Why: finding 3 of the block below. `menu.land.event_rule` = "Land rule: {rule}" (game-plan/GAME-PLAN-text.md l.440, "Levels 2 and 3 in LA2 to LA8"). src/ui/binders/land_view.ts l.60 shows no featured event on those levels by its marked PICK (2): "needs the rule's name, which no view of the data gives". The plan gives the fill in the row of the blank, l.82: "Land rule name (`menu.codex.rule_la2` to `_la8`)".
