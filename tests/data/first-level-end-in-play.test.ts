@@ -43,7 +43,7 @@
 import { describe, expect, it } from 'vitest';
 import { eliteTimesS, quarterBonusMarksS, settingNumber, settingNumbers, settings } from '../../src/data/index';
 import { buildData, firstRideStart } from '../../src/sim/contract/index';
-import type { EndRoute, Gold, RunEnd, RunStart, SimEvent } from '../../src/sim/contract/index';
+import type { ChestSource, EndRoute, Gold, RunEnd, RunStart, SimEvent } from '../../src/sim/contract/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { GOLD_EVENT } from '../../src/sim/director/index';
 import { goldRunner } from '../../src/sim/director/plan-of-level';
@@ -56,6 +56,9 @@ const RUNS_THE_LOOP_MS = 240_000;
 const SEED = 1;
 /** The contract's word for a level won (src/sim/contract/types.ts, EndRoute): tsc holds it to that list. */
 const WON: EndRoute = 'clear';
+/** The contract's words for whose chest it is (src/sim/contract/types.ts, ChestSource): tsc holds them to that list. */
+const OF_ELITE: ChestSource = 'elite';
+const OF_FIGHT: ChestSource = 'boss';
 
 type Of<T extends SimEvent['type']> = Extract<SimEvent, { type: T }>;
 /** An event with the wave clock as it stood when the event was sent. */
@@ -220,6 +223,29 @@ describe('the first level comes to its end where the data says, in play', () => 
     const dropped = of(events, 'chestDropped').length;
     expect(dropped).toBeGreaterThan(0);
     expect(dropped).toBeLessThanOrEqual(eliteTimesS(level.level).length + fights.filter((f) => !f.last).length);
+  }, RUNS_THE_LOOP_MS);
+
+  it('drops an elite\'s one chest on the tick he dies, a fight\'s at each kill before the last, and no chest of another kind', () => {
+    // Exact rules D1 (l.47): "Each killed elite and middle boss drops its one chest, not the last boss."
+    const { events } = ride();
+    const arrived = of(events, 'eliteArrived');
+    const chests = of(events, 'chestDropped');
+    expect(arrived.length).toBeGreaterThan(0);
+    let died = 0;
+    for (const a of arrived) {
+      const deaths = of(events, 'enemyKilled').filter((k) => k.e.id === a.e.id);
+      expect(deaths.length, `elite ${a.e.body}`).toBeLessThanOrEqual(1);
+      if (deaths.length === 0) continue;
+      died += 1;
+      const his = chests.filter((c) => c.e.tick === deaths[0]!.e.tick && c.e.source === OF_ELITE);
+      expect(his.length, `elite ${a.e.body}`).toBe(1);
+    }
+    expect(died).toBeGreaterThan(0);
+    const middle = of(events, 'bossKilled').filter((k) => !k.e.last).length;
+    expect(chests.filter((c) => c.e.source === OF_ELITE).length).toBe(died);
+    expect(chests.filter((c) => c.e.source === OF_FIGHT).length).toBe(middle);
+    expect(chests.length).toBe(died + middle);
+    console.log(`first level whole, seed ${SEED}: ${arrived.length} elites came, ${died} died, each with his one chest on that tick; ${middle} of a fight's; ${chests.length} chests in all`);
   }, RUNS_THE_LOOP_MS);
 
   it('warns of each fight with the wave clock on its time, kills each, and drops a boss\'s chest at every kill but the last', () => {
