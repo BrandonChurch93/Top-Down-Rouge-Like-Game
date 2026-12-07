@@ -2,6 +2,107 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE GREATSWORD'S HELD FACING: A MOVER, ONE SHA OVER MAIN 82bb6099, FOR THE MOVERS ROUND (Dec 7, 2026, 1:46 AM MT)
+
+The lead's ruling of Dec 7, 12:28 AM MT and order of 12:53 AM and 1:23 AM MT (OWED O1901). **IT IS A MOVER:
+every stored ride plays apart on it (16 of 16, below); none is recorded anew here.**
+
+THE SHA: the commit of this report (its parent e0471b9338ad5fc71d8b9bbe1c13b0e142ce575e holds every file of the game and of the tests; the full sha is in the mail) on agent/helper-ring = main 82bb60995024b81c7349015be89c2c66b506280a merged (c55d898c, by
+itself), the weapons builder's handed-in tells efa2383435c8b0f3ca5d3ba29766a18c4e6f741d merged UNDER it
+(56d2424a; his yes by mail, 12:41 AM), the tests turned on that (e0471b93), and this report alone on top.
+WHY HIS ROW IS UNDER MINE (my PICK, said in the mail's first lines): our two hands meet in the same lines of
+src/sim/weapons/greatsword.ts (his tell, my kept facing), so a join of the two pieces apart does not close by
+itself. Closed by hand in that one place: his lines whole, one clock (his `waitsFrom` / `tellFrom`), the kept
+facing read above `told`. The piece WITHOUT his row is the ancestor c55d898cd4d623e9caf7387fb9d6ee3562150306
+(main 82bb6099 + my red-first test + the cure; it also holds my half of the tells, 390e8465, which is under
+his row already). Every figure below is of e0471b93's tree; c55d898c's own are named where I have them.
+
+### WHAT IS BUILT
+
+- RED FIRST, d741c33ad5757d844585d26cd04ae19d00ba12dc: tests/sim/weapons/facing_step.test.ts alone. MEASURED
+  on it, `npx vitest run tests/sim/weapons/facing_step.test.ts`: 82 tests, 30 failed (the Greatsword's, five a
+  row of its six rows: a half turn after the wind-up's first step moved the cut; the centre's; the next
+  attack's), 52 passed.
+- THE CURE, 15276656173cbac248dee0e1cd81236639fbed19: src/sim/weapons/greatsword.ts. Each SIDE cut's facing
+  is read once, on the first step of its own wind-up (cut 1: the attack's start; a later cut: the step after
+  the cut before ends), and kept to the cut's end; the centre is the knight's place of each step; the evolved
+  circle reads the facing on every step, as before. The Lance, the Unbroken Charge and the Frost Horn are not
+  touched. MEASURED on it, the same command: 82 passed.
+- (a) THE TEST THAT HOLDS THE STEP (facing_step.test.ts, the Greatsword's part, ranks 1 to 5 and the evolved
+  row, a ring of 24 still bodies at half the reach): a half turn before the fire of ANY step after the first
+  of a cut's wind-up, to the last step of its hit span, moves no hit and no listed shape (every step to the
+  cut's end deep-equals the unturned ride's), for cut 1 and for cut 2; a half turn ON the first step of its
+  wind-up turns the whole cut and its hits lie in the arc it lists (so the step is held from both sides: for
+  cut 2 that is the step after cut 1 ends); the centre follows a knight who rides off, on the kept aim, tell
+  and cut; the next attack reads anew; the circle turns its start on the very step and moves no hit.
+- (b) THE THREE THAT STAY AS BUILT, each held: Knight's Lance (6 rows), Unbroken Charge, Frost Horn (6 rows):
+  a body behind him and none ahead; a half turn on any step of the hit span turns the listed shape on that
+  very step and hits the body on it; a half turn in the wind-up turns the tell on that very step. MEASURED
+  that they are no accident, by hand and undone: the Horn made to keep its facing from the hit's first step:
+  6 red; the Lance and the Charge made to keep theirs from the attack's start: 14 red (12 and 2).
+- (c) THE KEPT WORD: the slot's own list `faced` (state.build.weapons[i].own.faced), emptied at each attack's
+  start beside `side` and `circle`; one angle a side cut, in the cuts' order (the state's angle, as
+  facingAngle gives it); the circle keeps none. WHAT IT MOVES IN THE HASH: STATED (src/sim/contract/hash.ts:
+  the hash walks build.weapons whole, `own` with it): the key and its angles are in every hash from the first
+  step of the Greatsword's first attack, so every ride that carries the Greatsword hashes apart from its
+  first checkpoint after that step even where no hit moves; and where he turns in a cut, the cut's listed
+  `dir` (state.shapes, hashed) and the hits part too. MEASURED last night on main 6315bbcc with a switch (a
+  probe, in the report below): the word alone, with the play left as built, parted all 16.
+- THE TELL (the weapons builder's, under this sha): a side cut's tell now lies on the aim its cut keeps from
+  the wind-up's first step; only its centre goes with the knight. His report says "the facing of that tick"
+  for all six tells: for the Greatsword's two side cuts that is now the facing of the tell's FIRST tick. The
+  circle's tell, the Horn's, the Lance's and the Charge's go with the facing every tick. Named to him (his
+  yes) and, for the light that stays behind a turned back, to the effects painter (his to judge on a film).
+
+### ONE TEST OF THE BUILDER'S TURNED (PICK)
+
+tests/sim/weapons/steel_pulse_loop.test.ts rides the real loop with the Steel line's weapon, which is the
+Greatsword. The held facing moved its first ride (LA2.5, seed 20261202), no rule failed: MEASURED 34 pulses,
+59 capsules, 57 bodies took the push, whole 57, stopped short 0, capsules off their body's place 0; so the
+asking "a body stopped short" went red (the ONE red of the weapons folder on 15276656: 3,274 tests, 3,272
+passed, 1 failed, 1 skipped, 12:34 to 12:52 AM). The bed's second seed on the same level: whole 14, stopped
+short 2. PICK: the two witnesses are asked of the level's rides with the bed's two seeds together, and every
+other asking of the first ride is asked of both (the lead's ruling of Dec 5, 8:11 AM, for the wall's witness:
+"does not hang on one body of one seed"). The asking is not moved. MEASURED after, the file alone: 11 passed,
+688 s (1:00 to 1:12 AM). Said to the builder at 1:13 AM.
+
+### MEASURED ON e0471b93 (main 82bb6099 and efa23834 merged), nothing beside each run
+
+- THE WEAPONS FOLDER: `nice npx vitest run tests/sim/weapons --reporter=json`: 109 files, 3,314 tests, 3,313
+  passed, 0 failed, 1 skipped; exit 0; 1:12 to 1:31 AM.
+- THE QUICK LIST: `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts`:
+  171 files, 1,707 tests, 1,665 passed, 1 FAILED, 37 skipped; 1:31 to 1:43 AM. THE ONE RED IS THE MOVER'S:
+  tests/sim/integration/stored-rides.test.ts, "the shortest stored ride of this tree's data set, played anew,
+  meets every checkpoint of its file" (replays/la1-1-death.json: 16 checkpoints met of 40). It turns green
+  when the rides are recorded anew on the join; nothing else of the list is red.
+- THE STORED RIDES: `nice npx vitest run tests/capture/players-ride.test.ts`: 28 tests, 11 passed, 17 FAILED;
+  1:43 to 1:44 AM. PLAYED: ALL 16 STORED RIDES ARE MOVED: replays/ la1-1-all-seed-0, la1-1-death-revive,
+  la1-1-death, la1-1-none-seed-0, la1-5-all-seed-0; judged/ la1-1-none-seed-20261202 -ipad, -phone-sideways,
+  -phone-upright, -wide; la1-1-none-seed-20261203 -phone-upright, -wide; la1-10-all-seed-20261203-ipad;
+  la1-5-none-seed-20261202 -ipad, -phone-sideways, -phone-upright, -wide. The 17th red is "passes a stored ride
+  cut at a checkpoint", which cuts one of them. (On this tree the builder's tells move every hash too; that the
+  held facing parts all 16 by itself, hash and play, was MEASURED last night on main 6315bbcc, a probe.)
+- tsc: `nice npx tsc --noEmit -p .`: exit 0, no line. THE BUILD: `nice npm run build`: exit 0 (1:44 to 1:45 AM).
+- facing_step.test.ts alone on e0471b93: 88 passed. On 56d2424a (the merge closed, before the tests were
+  turned): facing_step, contract3, greatsword, hits_before: 4 files, 395 passed, 0 failed; tsc 0.
+- ON c55d898c (the piece without the builder's row): NOT MEASURED as a tree of its own. Its parent 15276656
+  (before main 82bb6099 was merged): the weapons folder 3,272 passed of 3,274, 1 failed (the steel pulse's
+  witness, turned since on e0471b93 and not on c55d898c), 1 skipped; facing_step 82 passed; tsc 0.
+
+NOT RUN: the whole npm test; tests/scenes; any ride recorded anew.
+
+### PICKS AND OPEN THINGS
+
+- PICK: the builder's row merged under mine (above); the lead may take c55d898c in its place and close
+  greatsword.ts at the join.
+- PICK: a wind-up begins no later than its own hit span (`Math.min(tellFrom, hitFrom)`): the data's times do
+  not lay a cut over the one before it today; were they to, the cut still has a facing kept. No number.
+- PICK: the steel pulse's first ride asked of two seeds (above).
+- A cut in its hit span with no facing kept throws (it cannot be reached: the push stands above it on the
+  same step).
+- NOT MINE: the tell's drawing, the cut's paint, the stored rides.
+
 ## THE GREATSWORD'S AIM WHEN HE TURNS MID-SWING: A MEASURE AND A LOOK (Dec 7, 2026, 12:16 AM MT)
 
 The lead's order of Dec 6, 11:19 PM MT (OWED O1901). NO HAND-IN: this commit holds this report alone; no file
