@@ -31,6 +31,7 @@ import { each, find, kids } from '../../../src/ui/bind';
 import { bind, chestOf, rewardRows } from '../../../src/ui/binders/chest';
 import { relicTags } from '../../../src/ui/card-lines';
 import { freshRunUi } from '../../../src/ui/flow';
+import { inkAslantOf } from '../../../src/ui/item-shapes';
 import { COMMITTED } from '../../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
@@ -40,7 +41,7 @@ import { carried } from './g2-kit';
 const shapeless = vi.hoisted(() => ({ on: false }));
 vi.mock('../../../src/ui/item-shapes', async (real) => {
   const shapes = await real<typeof import('../../../src/ui/item-shapes')>();
-  return { ...shapes, tallnessOf: (id: string): number | null => (shapeless.on ? null : shapes.tallnessOf(id)) };
+  return { ...shapes, tallnessOf: (id: string): number | null => (shapeless.on ? null : shapes.tallnessOf(id)), inkAslantOf: (id: string): ReturnType<typeof shapes.inkAslantOf> => (shapeless.on ? null : shapes.inkAslantOf(id)) };
 });
 
 const FIRST = 1;
@@ -175,11 +176,16 @@ describe('the picture\'s field of a chest\'s card', () => {
     expect(fields).toBeGreaterThan(0);
   });
 
-  it('A WEAPON WHOSE PICTURE IS TALLER THAN THE MEASURE LIES ON ITS SIDE in a room broader than high: its own shape, inside the room, on the room\'s middle, with the card\'s turn on a card of the fan; every other picture stands as the file lays it; no relic is turned', () => {
+  // THE ASLANT (the lead's ruling of Dec 6, 2026, 3:56 PM MT, on my sheet of three: "THE THIRD, aslant and 1.2 times
+  // as long [...] no number typed"): in a room not broader than high the picture stands aslant, its file's diagonal
+  // at the half of a quarter turn, as large as its ink (src/ui/item-ink.json) fills the room.
+  it('A WEAPON WHOSE PICTURE IS TALLER THAN THE MEASURE LIES ON ITS SIDE in a room broader than high (its own shape, inside the room, on the room\'s middle) AND STANDS ASLANT in a room not broader (its ink inside the room, reaching it, about its middle), with the card\'s turn on a card of the fan; every other picture stands as the file lays it; no relic is turned', () => {
     const told: string[] = [];
     const lain = new Set<string>();
+    const leant = new Set<string>();
     const stood = new Set<string>();
-    let [seen, fanned, windowed] = [0, 0, 0];
+    const longer = new Set<string>();
+    let [seen, fanned, windowed, aslants] = [0, 0, 0, 0];
     for (const c of FILES) for (const pay of all) {
       const bound = boundWith(c.file, sim, pay.item, pay.rank);
       bound.held.forEach((now, i) => {
@@ -191,11 +197,40 @@ describe('the picture\'s field of a chest\'s card', () => {
         const above = wayTo(bound.elements, now.art).slice(0, -FIRST);
         const holders = above.filter((el) => el.rotate !== undefined && Math.abs(el.rotate) > NEAR);
         const cut = above.some((el) => el.clip !== undefined && el.clip !== false);
-        const tall = !isRelic(pay.item) && tallness(pay.item) > ON_SIDE && room[W]! > room[H]! + NEAR;
+        const broad = room[W]! > room[H]! + NEAR;
+        const tall = !isRelic(pay.item) && tallness(pay.item) > ON_SIDE && broad;
         const lies = tall && !cut && holders.length <= FIRST;
+        const leans = !isRelic(pay.item) && tallness(pay.item) > ON_SIDE && !broad && !cut && holders.length <= FIRST;
         if (tall && cut) windowed += FIRST;
         if (isRelic(pay.item) && tallness(pay.item) > ON_SIDE && room[W]! > room[H]! + NEAR) stood.add(pay.item);
         const box = now.art.box!;
+        if (leans) {
+          aslants += FIRST;
+          leant.add(pay.item);
+          const holder = holders[0];
+          // The turn: the half of a quarter turn less the lean of the file's own diagonal, and the card's on a card of the fan.
+          const turn = QUARTER_TURN / HALVES - (Math.atan(FIRST / tallness(pay.item)) * (QUARTER_TURN + QUARTER_TURN)) / Math.PI;
+          if (Math.abs((now.art.rotate ?? 0) - (holder?.rotate ?? 0) - turn) > NEAR) told.push(`${at}: turned by ${String(now.art.rotate)} on a card turned by ${String(holder?.rotate ?? 0)}, aslant is ${turn}`);
+          if (Math.abs(box[H]! / box[W]! - tallness(pay.item)) > NEAR) told.push(`${at}: a box of ${box[W]!} by ${box[H]!}, the picture is ${tallness(pay.item)} as high as wide`);
+          const ink = inkAslantOf(pay.item);
+          if (ink === null) { told.push(`${at}: the table tells no ink of it`); return; }
+          // The ink in the room's units: a pixel of the picture is as large as its box makes it.
+          const per = box[W]! / PICTURES.get(pay.item)!.width;
+          const [wide, high] = [(ink[X] + ink[W]) * per, (ink[Y] + ink[H]) * per];
+          if (wide > room[W]! + NEAR || high > room[H]! + NEAR) told.push(`${at}: its ink is ${wide} by ${high} in a room of ${room[W]!} by ${room[H]!}`);
+          if (Math.abs(wide - room[W]!) > NEAR && Math.abs(high - room[H]!) > NEAR) told.push(`${at}: its ink is ${wide} by ${high} and reaches the room of ${room[W]!} by ${room[H]!} on no axis`);
+          // The ink's middle is the room's: the picture's own middle stands off it by the half of what the ink
+          // lies further to one side than the other; on a card of the fan that middle is carried by the card's turn.
+          const off = [((ink[W] - ink[X]) / HALVES) * per, ((ink[H] - ink[Y]) / HALVES) * per];
+          const between = holder === undefined ? [] : above.slice(above.indexOf(holder) + FIRST);
+          const corner: [number, number] = holder === undefined ? [0, 0] : [-holder.box![W]! / HALVES, -holder.box![H]! / HALVES];
+          for (const el of between) { corner[X] += el.box![X]!; corner[Y] += el.box![Y]!; }
+          const want = turnedBy([corner[X] + room[X]! + room[W]! / HALVES - off[X]!, corner[Y] + room[Y]! + room[H]! / HALVES - off[Y]!], holder?.rotate ?? 0);
+          const has = [corner[X] + box[X]! + box[W]! / HALVES, corner[Y] + box[Y]! + box[H]! / HALVES];
+          if (Math.abs(want[X] - has[X]!) > NEAR || Math.abs(want[Y] - has[Y]!) > NEAR) told.push(`${at}: its middle at [${has.join(', ')}], its ink's middle on the room's asks [${want.join(', ')}]`);
+          longer.add(`${pay.item} ${(box[H]! / room[H]!).toFixed(HALVES + FIRST)}`);
+          return;
+        }
         if (!lies) {
           if (!room.every((v, n) => Math.abs(v - box[n]!) < NEAR)) told.push(`${at}: stands at [${box.join(', ')}], the file gives it [${room.join(', ')}]`);
           if ((now.art.rotate ?? 0) !== 0) told.push(`${at}: turned by ${String(now.art.rotate)}`);
@@ -219,8 +254,10 @@ describe('the picture\'s field of a chest\'s card', () => {
         if (Math.abs(want[X] - has[X]!) > NEAR || Math.abs(want[Y] - has[Y]!) > NEAR) told.push(`${at}: its middle at [${has.join(', ')}] from the card's, the room's is carried to [${want.join(', ')}]`);
       });
     }
+    console.log(`chest tile: ${seen} pictures bound; lying ${[...lain].join(', ')}; aslant in ${aslants} rooms not broader than high: ${[...leant].join(', ')}; as long as the room is high, times: ${[...longer].join(', ')}; ${told.length} faults`);
     expect(told.length, told.slice(0, 20).join('\n')).toBe(0);
     expect(seen).toBeGreaterThan(0);
+    expect(leant.size).toBeGreaterThan(0);
     // The data and the files hold each case: a weapon that lies, one on a card of the fan, a relic as tall that
     // stands in a broad room, and a tall weapon in a window that cuts.
     expect(lain.size).toBeGreaterThan(0);

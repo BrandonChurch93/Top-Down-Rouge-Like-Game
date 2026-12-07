@@ -36,6 +36,9 @@ const BODIES = [
   { name: 'Giant Frost Draugr', part: 'body-la5-giant-frost-draugr', look: 'enemy_la5_giant_frost_draugr', form: 'giant', className: 'Giant', over: ['edge-'] },
   { name: 'Giant Snow Stalker', part: 'body-la5-giant-snow-stalker', look: 'enemy_la5_giant_snow_stalker', form: 'giant', className: 'Giant', over: ['edge-'] },
   { name: 'Giant Glacial Ram', part: 'body-la5-giant-glacial-ram', look: 'enemy_la5_giant_glacial_ram', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Redcap Cutthroat', part: 'body-la7-giant-redcap-cutthroat', look: 'enemy_la7_giant_redcap_cutthroat', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Gloam Hound', part: 'body-la7-giant-gloam-hound', look: 'enemy_la7_giant_gloam_hound', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Blackthorn Knight', part: 'body-la7-giant-blackthorn-knight', look: 'enemy_la7_giant_blackthorn_knight', form: 'giant', className: 'Giant', over: ['edge-'] },
 ] as const;
 
 interface Part {

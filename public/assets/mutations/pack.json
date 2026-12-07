@@ -1,0 +1,646 @@
+{
+ "packer": "mutations",
+ "part": "mutations",
+ "status": "passed by the planning's index, not approved",
+ "note": "Single pictures a screen places by name, two a mutation stage (`<id>.webp` the stall's, `<id>_cue.webp` the cue's), made by pipeline/mutation-pictures.mjs from assets-src/mutations/recipe.json; never by hand. Each is a plain cut of its original, a tile of the planning's reference round 4, by the planning's own index; nothing was generated and nothing is repainted. `sheets[]` is the list of the files, each with the picture ledger's word; `frames{}` traces each to its original (tools/marks.mjs).",
+ "sources": {
+  "assets-src/mutations/recipe.json": "69402b27f6fde2366e2c5eca18a268201e3a085a43a4883da0dacc5107e292c4"
+ },
+ "originals": {
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-4 - Clean - 1448x1086.png": "6a65a669f5a7637e914bc4d866fc6d29a0533c22cca0bbb5564580d404560051",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-5 - Clean - 1448x1086.png": "a45452e4bb1e320514501a436b72cdcf321f423e723e3674a46d883aff816ef7",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-6 - Clean - 1448x1086.png": "be3aafea8d2809b7b372cf8ab24a5b89c01c76772ff637bcb5f771cc28c1e6cc",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-4 - Clean - 1449x1085.png": "03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-5 - Clean - 1450x1085.png": "69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-6 - Clean - 1450x1085.png": "20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-1 - Clean - 1448x1086.png": "848dec89c3128334f467499777f3aa0ebe8dc24acf17afc42e5315df87440a92",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-2 - Clean - 1448x1086.png": "fe1e6b69c761c1b84159432304855789330faeb0508363360381bac8334cd2e7",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-3 - Clean - 1448x1086.png": "131238c2cd792769561f0966c5368b8b7d98e520aeacc9358c643409017db74d",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-1 - Clean - 1449x1085.png": "20d7facf50b03225a4a9c71357acd4d736a25d7a45d72bbbf4b224602e5f8653",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-2 - Clean - 1450x1085.png": "fca541ff9221f036f427a43922861d17101abff82b7ef835c7051d6c989d9152",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-3 - Clean - 1450x1085.png": "f85eaa9baaf9c40f45dd19af26d11716695ce05923f0780e97b4ab9b79c9d14b",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-1 - Clean - 1449x1085.png": "39459dea3a534e05d1d5ec0743b68f041997def5bc14f34ef4d3657871c9e59c",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-2 - Clean - 1450x1085.png": "9bb8430dc8a35fb0ed26928dfdbff621b0d80af2478fadf213cc848e73a3130b",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-3 - Clean - 1450x1085.png": "06ce828ad917a879324603503e3732c531be25a97d355f72b0e008145d9324b9",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-4 take 2 - Clean - 1449x1085.png": "b633c9f2a8c6ced47c13162c91618bef3be16f93c3572c3644a410d863a80852",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-5 take 2 - Clean - 1450x1085.png": "0de9e9d916f0ea11eecd418dd3d4f88ea165d3f013b133b457890c4bddfa239e",
+  "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-6 take 2 - Clean - 1450x1085.png": "08d7f75639b5e2dc771b4c50f0cc49e1920d4a59df1f984bef2ee9fa04bfbf06"
+ },
+ "sheets": [
+  {
+   "file": "mutation_fire_ember_hooves.webp",
+   "width": 822,
+   "height": 617,
+   "bytes": 87730,
+   "sha256": "4e2043504e673a56821661bbebad39b0c457bd4f58414f5474e22cc7cf1c76d9",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_fire_ember_hooves_cue.webp",
+   "width": 144,
+   "height": 99,
+   "bytes": 9704,
+   "sha256": "d4479bae3d62fceea61f5ba9ca4a404e62233c2e5686baaa4278ec026dd1db25",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_fire_blazing_hooves.webp",
+   "width": 822,
+   "height": 617,
+   "bytes": 106094,
+   "sha256": "0e0dc6204b4993d3c7a4bf33defdc515538755dae48d6b52a436c72322a58b46",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_fire_blazing_hooves_cue.webp",
+   "width": 144,
+   "height": 85,
+   "bytes": 8682,
+   "sha256": "2393e35fbd6b04689bfed8baf9deecbcf24ffb0db80672c4bbc7d3428b1e1577",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_fire_scorched_earth.webp",
+   "width": 822,
+   "height": 617,
+   "bytes": 113252,
+   "sha256": "dfdda71aee1b0844c8f6e578c33df134b994e298d63108fbfda09830b03bb641",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_fire_scorched_earth_cue.webp",
+   "width": 144,
+   "height": 85,
+   "bytes": 8820,
+   "sha256": "5a21d4c71b1777e320a55f98ce08b52f722a952963b8aea2ae9103ee299ebef2",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_storm_static_charge.webp",
+   "width": 822,
+   "height": 616,
+   "bytes": 103826,
+   "sha256": "de537bb1c7ba0faf859646becd073a63f625c8c536d651c346364b32394c402a",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_storm_static_charge_cue.webp",
+   "width": 144,
+   "height": 111,
+   "bytes": 10210,
+   "sha256": "327e85b94d16536eeb6daf3c72ad7422eb8275424667c99b6cc62716fdf8f9ec",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_storm_stormcrest.webp",
+   "width": 822,
+   "height": 615,
+   "bytes": 106846,
+   "sha256": "a0bc9e31454f4235135b671512b705265ee2715c5fc8347476440446ec84544c",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_storm_stormcrest_cue.webp",
+   "width": 144,
+   "height": 110,
+   "bytes": 9990,
+   "sha256": "fcc861df6b2e184891ee168de15b19a4e364dc51fef891c1be9f8b3f3552df71",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_storm_living_lightning.webp",
+   "width": 822,
+   "height": 615,
+   "bytes": 119958,
+   "sha256": "f210a006551be375b6388cbb8b4314720485569ba72e4d9c25e2e800fd43a72f",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_storm_living_lightning_cue.webp",
+   "width": 144,
+   "height": 103,
+   "bytes": 10234,
+   "sha256": "246679fd28c13ce1b14dac2b2fdc99e9f116512ee3b2b82934816856962d3577",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_steel_forged_plate.webp",
+   "width": 822,
+   "height": 617,
+   "bytes": 71928,
+   "sha256": "80fb41d33b367a482d897408165fac2395ebb4f11165c704149fefe4cfa0de5a",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_steel_forged_plate_cue.webp",
+   "width": 144,
+   "height": 113,
+   "bytes": 9672,
+   "sha256": "780b0516fd6602c0bf3b078d288ea583d8a99c92326351ad463ad0040fc35bc0",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_steel_war_barding.webp",
+   "width": 822,
+   "height": 617,
+   "bytes": 76208,
+   "sha256": "d2c43cd168b7b83a81c82b65d889613c56ec9044d3ce61d68dc2aa3dfa11e71d",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_steel_war_barding_cue.webp",
+   "width": 144,
+   "height": 113,
+   "bytes": 9542,
+   "sha256": "8970d19c2ea3266ef498622ee98192757fd4bf86d50d263530f77d7869958543",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_steel_ironclad.webp",
+   "width": 822,
+   "height": 617,
+   "bytes": 82642,
+   "sha256": "38306caa86f2dd65364ecd0bb9673751227f2e2043a43ab48408015b77344868",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_steel_ironclad_cue.webp",
+   "width": 144,
+   "height": 112,
+   "bytes": 10126,
+   "sha256": "bb5702ee8d80f8be43a28b7a282e14c7e46090ac29b1826a1589356c72504d61",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_blight_blight_veins.webp",
+   "width": 822,
+   "height": 616,
+   "bytes": 75388,
+   "sha256": "6dfddf872b722c1259f8824e2a6e5c235d9a66985bb8664db7286de001fd8669",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_blight_blight_veins_cue.webp",
+   "width": 144,
+   "height": 113,
+   "bytes": 9616,
+   "sha256": "e71a5987eaf8bdf4119fd405a7fba33e3e2d04a9bc22013f8d5b9a886cc36eff",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_blight_plague_hide.webp",
+   "width": 822,
+   "height": 615,
+   "bytes": 75388,
+   "sha256": "aaee6044016ccf6912d1a828c67abb4cbc642b68bc5cc67f9c06f1bbc712b175",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_blight_plague_hide_cue.webp",
+   "width": 142,
+   "height": 113,
+   "bytes": 9722,
+   "sha256": "adc332d7a853a75d663b14b161d3744be5ea5fab7d7ca980894f3a4f6b27679e",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_blight_blightborn.webp",
+   "width": 822,
+   "height": 615,
+   "bytes": 84336,
+   "sha256": "e5c1e44f1887e9db2e601a72a3d9ab6d164af4b2599bd16ad24729d3090fdd43",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_blight_blightborn_cue.webp",
+   "width": 142,
+   "height": 113,
+   "bytes": 9944,
+   "sha256": "9784c448b90e611f05874e0ad973ccd86c0d4b54e358450cc65628e12d918a87",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_frost_frost_breath.webp",
+   "width": 822,
+   "height": 616,
+   "bytes": 78994,
+   "sha256": "e4f1cc55a67761c3f0a773e207cda72760b84991da4f74b8232d6d40f08c6337",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_frost_frost_breath_cue.webp",
+   "width": 144,
+   "height": 112,
+   "bytes": 10366,
+   "sha256": "95fa600795e279ad5969d29de49dc74ca88e619b0dae45c35c4d0e727414a5cb",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_frost_rime_horns.webp",
+   "width": 822,
+   "height": 615,
+   "bytes": 94202,
+   "sha256": "2171dd0339c7858634230bd9b4d862692a74be908266570bf47b791b6eb6605b",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_frost_rime_horns_cue.webp",
+   "width": 144,
+   "height": 113,
+   "bytes": 10910,
+   "sha256": "7c4dea0cec55e4842b7f8893bccd556f4ef580e1cacc2783c9ac3b89d05c38a5",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_frost_winter_crown.webp",
+   "width": 822,
+   "height": 615,
+   "bytes": 105078,
+   "sha256": "f91addeac1084b80215d3ee71ec63e76b0c0a5c69b4029edf4bcba9ddf4eccea",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_frost_winter_crown_cue.webp",
+   "width": 144,
+   "height": 93,
+   "bytes": 8712,
+   "sha256": "546b0616ea1202403c13603a801051b102f5b0ed4ae41ff03ddf32a259f471e7",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_holy_halo.webp",
+   "width": 822,
+   "height": 616,
+   "bytes": 75464,
+   "sha256": "e77ea50cd75cf01ff2d42b2e7669e4daee28b33282d9815857afa705fc9654f5",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_holy_halo_cue.webp",
+   "width": 144,
+   "height": 113,
+   "bytes": 9712,
+   "sha256": "c196a808ca64ac1bb116d2653b563226fd1593649856864ecd3af1fcfa0230dd",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_holy_wings_of_light.webp",
+   "width": 822,
+   "height": 615,
+   "bytes": 75728,
+   "sha256": "1b798ab04a6dd92385fc0c3af02a561b54c8123be889b80cddd8da93a82f621c",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_holy_wings_of_light_cue.webp",
+   "width": 143,
+   "height": 113,
+   "bytes": 9838,
+   "sha256": "e65cd1d8883c82301d5a6818a1194205704e233ef9b64c2b703bcd072284a1b4",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_holy_radiant_glory.webp",
+   "width": 822,
+   "height": 615,
+   "bytes": 89746,
+   "sha256": "8097e3c08b5da5baee85e4ac6475162de993fc3febf9c05bce20ac43cb512a4d",
+   "hold": "menus"
+  },
+  {
+   "file": "mutation_holy_radiant_glory_cue.webp",
+   "width": 144,
+   "height": 111,
+   "bytes": 10946,
+   "sha256": "42ef94fe9932a7be7ebd39cf65a68818d9d6b15012728704654883562275651e",
+   "hold": "asked"
+  }
+ ],
+ "frames": {
+  "mutation_fire_ember_hooves/stall": {
+   "sheet": 0,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-4 - Clean - 1448x1086.png"
+   ]
+  },
+  "mutation_fire_ember_hooves/cue": {
+   "sheet": 1,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-4 - Clean - 1448x1086.png"
+   ],
+   "box": [
+    182,
+    220,
+    998,
+    688
+   ]
+  },
+  "mutation_fire_blazing_hooves/stall": {
+   "sheet": 2,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-5 - Clean - 1448x1086.png"
+   ]
+  },
+  "mutation_fire_blazing_hooves/cue": {
+   "sheet": 3,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-5 - Clean - 1448x1086.png"
+   ],
+   "box": [
+    36,
+    215,
+    1181,
+    696
+   ]
+  },
+  "mutation_fire_scorched_earth/stall": {
+   "sheet": 4,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-6 - Clean - 1448x1086.png"
+   ]
+  },
+  "mutation_fire_scorched_earth/cue": {
+   "sheet": 5,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-6 - Clean - 1448x1086.png"
+   ],
+   "box": [
+    18,
+    211,
+    1201,
+    708
+   ]
+  },
+  "mutation_storm_static_charge/stall": {
+   "sheet": 6,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-4 - Clean - 1449x1085.png"
+   ]
+  },
+  "mutation_storm_static_charge/cue": {
+   "sheet": 7,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-4 - Clean - 1449x1085.png"
+   ],
+   "box": [
+    187,
+    106,
+    1096,
+    843
+   ]
+  },
+  "mutation_storm_stormcrest/stall": {
+   "sheet": 8,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-5 - Clean - 1450x1085.png"
+   ]
+  },
+  "mutation_storm_stormcrest/cue": {
+   "sheet": 9,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-5 - Clean - 1450x1085.png"
+   ],
+   "box": [
+    155,
+    95,
+    1114,
+    850
+   ]
+  },
+  "mutation_storm_living_lightning/stall": {
+   "sheet": 10,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-6 - Clean - 1450x1085.png"
+   ]
+  },
+  "mutation_storm_living_lightning/cue": {
+   "sheet": 11,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-6 - Clean - 1450x1085.png"
+   ],
+   "box": [
+    74,
+    84,
+    1197,
+    856
+   ]
+  },
+  "mutation_steel_forged_plate/stall": {
+   "sheet": 12,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-1 - Clean - 1448x1086.png"
+   ]
+  },
+  "mutation_steel_forged_plate/cue": {
+   "sheet": 13,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-1 - Clean - 1448x1086.png"
+   ],
+   "box": [
+    265,
+    172,
+    910,
+    711
+   ]
+  },
+  "mutation_steel_war_barding/stall": {
+   "sheet": 14,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-2 - Clean - 1448x1086.png"
+   ]
+  },
+  "mutation_steel_war_barding/cue": {
+   "sheet": 15,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-2 - Clean - 1448x1086.png"
+   ],
+   "box": [
+    252,
+    164,
+    932,
+    729
+   ]
+  },
+  "mutation_steel_ironclad/stall": {
+   "sheet": 16,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-3 - Clean - 1448x1086.png"
+   ]
+  },
+  "mutation_steel_ironclad/cue": {
+   "sheet": 17,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-3 - Clean - 1448x1086.png"
+   ],
+   "box": [
+    250,
+    167,
+    936,
+    728
+   ]
+  },
+  "mutation_blight_blight_veins/stall": {
+   "sheet": 18,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-1 - Clean - 1449x1085.png"
+   ]
+  },
+  "mutation_blight_blight_veins/cue": {
+   "sheet": 19,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-1 - Clean - 1449x1085.png"
+   ],
+   "box": [
+    267,
+    214,
+    910,
+    714
+   ]
+  },
+  "mutation_blight_plague_hide/stall": {
+   "sheet": 20,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-2 - Clean - 1450x1085.png"
+   ]
+  },
+  "mutation_blight_plague_hide/cue": {
+   "sheet": 21,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-2 - Clean - 1450x1085.png"
+   ],
+   "box": [
+    263,
+    211,
+    898,
+    715
+   ]
+  },
+  "mutation_blight_blightborn/stall": {
+   "sheet": 22,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-3 - Clean - 1450x1085.png"
+   ]
+  },
+  "mutation_blight_blightborn/cue": {
+   "sheet": 23,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU7-3 - Clean - 1450x1085.png"
+   ],
+   "box": [
+    239,
+    175,
+    936,
+    743
+   ]
+  },
+  "mutation_frost_frost_breath/stall": {
+   "sheet": 24,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-1 - Clean - 1449x1085.png"
+   ]
+  },
+  "mutation_frost_frost_breath/cue": {
+   "sheet": 25,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-1 - Clean - 1449x1085.png"
+   ],
+   "box": [
+    267,
+    220,
+    908,
+    706
+   ]
+  },
+  "mutation_frost_rime_horns/stall": {
+   "sheet": 26,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-2 - Clean - 1450x1085.png"
+   ]
+  },
+  "mutation_frost_rime_horns/cue": {
+   "sheet": 27,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-2 - Clean - 1450x1085.png"
+   ],
+   "box": [
+    237,
+    165,
+    990,
+    774
+   ]
+  },
+  "mutation_frost_winter_crown/stall": {
+   "sheet": 28,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-3 - Clean - 1450x1085.png"
+   ]
+  },
+  "mutation_frost_winter_crown/cue": {
+   "sheet": 29,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-3 - Clean - 1450x1085.png"
+   ],
+   "box": [
+    227,
+    156,
+    1191,
+    771
+   ]
+  },
+  "mutation_holy_halo/stall": {
+   "sheet": 30,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-4 take 2 - Clean - 1449x1085.png"
+   ]
+  },
+  "mutation_holy_halo/cue": {
+   "sheet": 31,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-4 take 2 - Clean - 1449x1085.png"
+   ],
+   "box": [
+    267,
+    213,
+    908,
+    711
+   ]
+  },
+  "mutation_holy_wings_of_light/stall": {
+   "sheet": 32,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-5 take 2 - Clean - 1450x1085.png"
+   ]
+  },
+  "mutation_holy_wings_of_light/cue": {
+   "sheet": 33,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-5 take 2 - Clean - 1450x1085.png"
+   ],
+   "box": [
+    257,
+    209,
+    903,
+    716
+   ]
+  },
+  "mutation_holy_radiant_glory/stall": {
+   "sheet": 34,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-6 take 2 - Clean - 1450x1085.png"
+   ]
+  },
+  "mutation_holy_radiant_glory/cue": {
+   "sheet": 35,
+   "from": [
+    "assets-src/mutations/original/Rouge lite Game - Round 4 MU6-6 take 2 - Clean - 1450x1085.png"
+   ],
+   "box": [
+    246,
+    194,
+    929,
+    716
+   ]
+  }
+ },
+ "memoryBytes": 37557308
+}

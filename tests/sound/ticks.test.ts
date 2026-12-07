@@ -25,10 +25,14 @@ import type { Signal } from '../../src/sound/index';
 import type { HitKind, SimEvent } from '../../src/sim/contract/index';
 import { start } from '../sim/integration/bed';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { nothingRiddenAtTheRead } from './read';
 import { DOTS, SENDERS, bossRides, commonRides, lordRides, partRides, tickFaults, unseenRides } from './ticks';
 import type { Dot, Sender, TickRide } from './ticks';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
+
+// The map's row O1556 (tests/sound/read.ts): no ride of this file is ridden where it is read.
+nothingRiddenAtTheRead();
 
 /** The word a tick of a status is asked by (HitKind, src/sim/contract/modules.ts). */
 const TICK: HitKind = 'status';
