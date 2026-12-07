@@ -199,6 +199,8 @@ def alone(stages, w, facts):
             reach = m if reach is None else (reach | m)
     xs = np.where(reach.any(axis=0))[0]
     x0, x1 = max(0, int(xs.min()) - 2 * GAP), min(reach.shape[1], int(xs.max()) + 1 + 2 * GAP)
+    ys = np.where(reach.any(axis=1))[0]
+    y0, y1 = max(0, int(ys.min()) - 2 * GAP), min(reach.shape[0], int(ys.max()) + 1 + 4 * GAP)   # the shadow lies under the feet
     rows, differs = [], []
     for floor in ('palest', 'darkest'):
         for which, name in STAGES:
@@ -207,19 +209,19 @@ def alone(stages, w, facts):
             for clip, t, word in shown:
                 st = by[(w, clip, floor, t)]
                 im = Image.open(st['path']).convert('RGB')
-                cells.append((im.crop((x0, 0, x1, im.height)), word if clip == 'idle' else f"{word} {key[t][-1] if clip == 'card' and t in tell else ''}".strip()))
+                cells.append((im.crop((x0, y0, x1, y1)), word if clip == 'idle' else f"{word} {key[t][-1] if clip == 'card' and t in tell else ''}".strip()))
             rows.append((f"{name}, the {floor} place of the floor, 100 percent ({NAMES[w]}): one still of the idle; the tell, a still every {EVERY} ticks and its last, each with its key's number; the strike's first still", strip(cells, font)))
         for clip, t, word in shown:
             if clip == 'card' and t in tell:
                 a, b = (Image.open(stages[s][0][(w, clip, floor, t)]['path']) for s in ('today', 'new'))
                 differ.must_differ(a, b, f'{w}, {floor}, tell {t}: today and anew')
                 differs.append({'floor': floor, 'tick': t, 'differPx': differ.measure(a, b)[0]})
-    for floor in ('palest', 'darkest'):
+    for floor in ('darkest',):   # the harder floor for a dark body; both floors at ZOOM pass the limit of a sheet's bytes
         cells = []
         for which, name in STAGES:
             by = stages[which][0]
             for t in firsts:
-                im = Image.open(by[(w, 'card', floor, t)]['path']).convert('RGB').crop((x0, 0, x1, by[(w, 'card', floor, t)]['height']))
+                im = Image.open(by[(w, 'card', floor, t)]['path']).convert('RGB').crop((x0, y0, x1, y1))
                 cells.append((im.resize((im.width * ZOOM, im.height * ZOOM), Image.NEAREST), f"{'today' if which == 'today' else 'anew'}: key {key[t][-1]}, its first still (tell {t})"))
         rows.append((f"Each pixel {ZOOM} times, the {floor} place: the first still of each of the three keys, today's three and then the three painted anew", strip(cells, font)))
     st = stages['today'][0][(w, 'card', 'flat', tell[0])]
@@ -233,7 +235,7 @@ def alone(stages, w, facts):
     words = [
         f"THE BODY ALONE, as the game's own painter draws it (the bodies' page, the pack of this tree, his card's own clip with its lean and its sink), at the game's size on the {NAMES[w]}: {st['pxPerL']:.2f} px a L at the view {st['zoom']} of a level of land 1; seed {facts['seed']}. No ground mark is drawn: the plan gives a regular and a helper none (ENEMIES-behaviours.md l.168).",
         f"MEASURED on the stills of the page's flat ground (the pixels of the body that are in one still and not in the other, as a share of those in either). {line('today')}. {line('new')}.",
-        "THE NEW KEYS are take 2 of the wind-up (gpt_image_2_6_flare; the piece stands at 11 takes made), cut, edged and baked by the part's own scripts; nothing of them is in the game before the lead's look. THEIR DEPARTURE FROM THE PLAN'S WORDS: in key 2 the slab leans back with him, its lower edge forward, where ENEMIES-behaviours.md l.170 says the upper edge forward.",
+        "THE NEW KEYS are take 5 of the wind-up (gpt_image_2_6_flare; 4 takes made of the lead's 6, the piece stands at 13), cut, edged and baked by the part's own scripts; nothing of them is in the game before the lead's look. THEIR DEPARTURE FROM THE PLAN'S WORDS: in key 2 the slab is thrown up and out in front of him, but its upper rim still leans a little back toward him, where ENEMIES-behaviours.md l.170 says the upper edge forward (three takes asked it and none gave it).",
         EYE.get(w, 'WHETHER A FRESH EYE SEES THE SHOVE COMING: not yet looked at.'),
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it: the palest and the darkest place of this window's still of it.",
         STATUS,
@@ -306,7 +308,7 @@ def crowd(stages, facts):
     return file, S.write(out, os.path.join(PROOF, file))
 
 
-CROWD_L = {'side': 1.5, 'up': 1.6, 'down': 0.6}   # the cut of the crowd's stills round the body, in L: the sheet's own layout
+CROWD_L = {'side': 1.25, 'up': 1.6, 'down': 0.6}   # the cut of the crowd's stills round the body, in L: the sheet's own layout
 
 
 def sheet():
