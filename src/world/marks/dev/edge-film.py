@@ -39,6 +39,10 @@ HOLD = 45
 REST = 20
 TRUE_RUNS = 3
 QUARTER = 4
+# A sheet: at most so many rows; two trees that differ by no more px of a crop than this differ along a
+# line's side alone (single pixels where a line is laid in other pieces).
+ROWS = 12
+SIDE_PX = 60
 BACK = (18, 18, 22)
 INK = (235, 235, 235)
 DIM = (160, 160, 170)
@@ -46,9 +50,9 @@ WINDOWS = [("wide", "computer"), ("phoneUpright", "upright phone")]
 # Each way: its words, and where the crop looks, in L from the place (right, down).
 WAYS = {
     "down": ("THE WALK IN AND THE WALK OUT", "one hound down the notch onto the join of the two sides and on out under it", (0.0, 0.0)),
-    "beside": ("BESIDE A RIM, NOT TOUCHING IT", "one hound down the screen beside the upright side of the notch, inside the mark, his box clear of the line all the way", (0.0, -0.35)),
+    "beside": ("BESIDE A RIM, NOT TOUCHING IT", "one hound down the screen beside the upright side of the notch, inside the mark, his box clear of the line all the way (FACTS.json, `cover`)", (0.0, -0.35)),
     "square": ("SQUARE ON (worked by hand, case 1)", "one hound from the left across the upright side: the flat sides of his box meet the line and leave it square on", (0.0, -0.35)),
-    "under": ("CORNER TO SIDE (worked by hand, case 2)", "one hound from the left under the join, inside the mark, not touching it: the nearest place of his box to the join passes from a corner to its top side and on to the other corner", (0.0, 0.2)),
+    "under": ("CORNER TO SIDE (worked by hand, case 2)", "one hound from the left under the join, inside the mark, his box under the join's place and clear of it (his head, drawn above his box, is not): the nearest place of his box to the join passes from a corner to its top side and on to the other corner", (0.0, 0.2)),
 }
 
 
@@ -166,14 +170,18 @@ def main():
                 d.text((x, y), f"{word}, {name}, each pixel {ZOOM} by {ZOOM}", font=f_small, fill=INK if k else DIM)
                 im.paste(Image.fromarray(got[i]).resize(cell, Image.NEAREST), (x, y + 26))
         y = HEAD
-        d.text((side_x, y), WAYS[way][0], font=f_head, fill=INK)
-        y += 44
+        for line in wrap(d, WAYS[way][0], f_head, side_w):
+            d.text((side_x, y), line, font=f_head, fill=INK)
+            y += 34
+        y += 10
         for line in wrap(d, WAYS[way][1], f_word, side_w):
             d.text((side_x, y), line, font=f_word, fill=INK)
             y += 26
         y += 24
-        d.text((side_x, y), speed, font=f_big, fill=(255, 210, 120))
-        y += 54
+        for line in wrap(d, speed, f_big, side_w):
+            d.text((side_x, y), line, font=f_big, fill=(255, 210, 120))
+            y += 44
+        y += 10
         d.text((side_x, y), f"step {steps[way][i]} of the game's clock ({rate} a second)", font=f_word, fill=INK)
         y += 50
         for line in wrap(d, "HELD: the window does not move and the cut's look stands at one step of its own time. HAND-SET, every part (dev/edge-lay.ts): a disk with a notch laid live as a plain danger mark, the knight in the notch, one cut of the Greatsword over the place (the edge lines show over a weapon's look alone), one plain hound at the data's walking speed. Not the game itself. Drawn in " + ", ".join(sorted(drawings)) + ".", f_small, side_w):
@@ -199,7 +207,7 @@ def main():
 
     for way in ways:
         n = len(steps[way])
-        true = [frame(way, i, f"TRUE SPEED ({rate} pictures a second)") for i in range(n)]
+        true = [frame(way, i, "TRUE SPEED") for i in range(n)]
         for _ in range(TRUE_RUNS):
             put(true[0], HOLD)
             for pic in true:
@@ -222,31 +230,38 @@ def main():
         f_title = font(22, True)
         for way in ways:
             n = len(steps[way])
-            # The steps in which the two trees differ most on the computer, and their neighbours: every third step of the stretch that differs.
+            # The stretch of the walk in which the two trees differ by more than single pixels of a line's side
+            # on the computer, a step before and after; of it as many evenly spaced steps as the sheet has rows.
             b, c = cut[(way, "wide")]
             differ = [int(np.any(b[i] != c[i], axis=2).sum()) for i in range(n)]
-            on = [i for i in range(n) if differ[i] > 0]
+            on = [i for i in range(n) if differ[i] > SIDE_PX] or list(range(n))
             lo, hi = max(0, on[0] - 1), min(n - 1, on[-1] + 1)
-            every = max(1, (hi - lo + 9) // 10)
+            every = max(1, -(-(hi - lo + 1) // ROWS))
             chosen = list(range(lo, hi + 1, every))
             cols = [(w, k) for w, _ in WINDOWS for k in (0, 1)]
-            head = 150
-            width = 4 * CROP[0] + 5 * PAD
-            height = head + len(chosen) * (CROP[1] + 22 + PAD) + PAD
+            gutter = 78
+            width = gutter + 4 * CROP[0] + 5 * PAD
+            im = Image.new("RGB", (width, 100), BACK)
+            d = ImageDraw.Draw(im)
+            said = wrap(d, WAYS[way][1] + ". TRUE SIZE, a pixel of the still a pixel of the sheet. Every " + ("step" if every == 1 else f"{every} steps") + f" of the game's clock from step {steps[way][chosen[0]]} to {steps[way][chosen[-1]]} (the stretch in which the two trees differ on the computer by more than {SIDE_PX} px of the crop, and a step before and after; beyond it they differ by single pixels along a line's side alone). HELD and HAND-SET (dev/edge-lay.ts): the window does not move, the cut's look stands at one step of its own time. Not the game itself. Drawn in " + ", ".join(sorted(drawings)) + ".", f_cap, width - 2 * PAD)
+            head = 46 + 19 * len(said) + 30
+            height = head + len(chosen) * (CROP[1] + PAD) + PAD
             im = Image.new("RGB", (width, height), BACK)
             d = ImageDraw.Draw(im)
-            d.text((PAD, 10), f"Dusk Knight, marks 115: {WAYS[way][0]}", font=f_title, fill=INK)
+            d.text((PAD, 10), f"Dusk Knight, marks 115: {WAYS[way][0]}, HELD", font=f_title, fill=INK)
             y = 42
-            for line in wrap(d, WAYS[way][1] + ". TRUE SIZE. Every " + ("step" if every == 1 else f"{every} steps") + f" of the game's clock from step {steps[way][chosen[0]]} to {steps[way][chosen[-1]]} (the steps in which the two trees differ on the computer, and one before and after). HELD and HAND-SET (dev/edge-lay.ts): the window does not move, the cut's look stands at one step of its own time. Not the game itself. Drawn in " + ", ".join(sorted(drawings)) + ".", f_cap, width - 2 * PAD):
+            for line in said:
                 d.text((PAD, y), line, font=f_cap, fill=DIM)
                 y += 19
+            for k, (window, tree) in enumerate(cols):
+                x = gutter + PAD + k * (CROP[0] + PAD)
+                d.text((x, head - 24), f"{(a.before_word, a.after_word)[tree]}, {dict(WINDOWS)[window]}", font=f_cap, fill=INK if tree else DIM)
             for r, i in enumerate(chosen):
-                yy = head + r * (CROP[1] + 22 + PAD)
+                yy = head + r * (CROP[1] + PAD)
+                d.text((PAD, yy + CROP[1] // 2 - 10), f"step {steps[way][i]}", font=f_cap, fill=INK)
                 for k, (window, tree) in enumerate(cols):
-                    x = PAD + k * (CROP[0] + PAD)
-                    name = dict(WINDOWS)[window]
-                    d.text((x, yy), f"step {steps[way][i]}, {(a.before_word, a.after_word)[tree]}, {name}"[:46], font=f_cap, fill=INK if tree else DIM)
-                    im.paste(Image.fromarray(cut[(way, window)][tree][i]), (x, yy + 20))
+                    x = gutter + PAD + k * (CROP[0] + PAD)
+                    im.paste(Image.fromarray(cut[(way, window)][tree][i]), (x, yy))
             path = os.path.join(a.sheets, f"Dusk Knight - marks 115 {way} as built and the cure, HELD - {width}x{height}.png")
             im.save(path, optimize=True)
             print(f"edge film: {path}: {os.path.getsize(path)} bytes")
