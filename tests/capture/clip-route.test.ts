@@ -4,10 +4,18 @@
 // (tools/playproof.mjs, SEAM.lead), each menu held the time a hand is held (tools/views.mjs, HAND_HELD), and
 // then the level it enters, step by step. The pages here are made up, a few bytes a picture: nothing of the
 // game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SEAM } from '../../tools/playproof.mjs';
 import { CLIP, CLIP_ROUTES, viewLacks } from '../../tools/lib/views-read.mjs';
 import { rideTakenWords, routeSource, routeWords, taken } from '../../tools/views.mjs';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: none of this folder's files stands on the runner's own limit, which a loaded machine has run a test
+ * of seven times over (the lead's rule of Dec 4, 2026, 1:22 AM MT; tests/capture/time-limits.test.ts).
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 const WINDOWS = ['wide', 'phoneUpright'];
 /** The pictures a made-up menu is held, and the most presses a made-up route may take: the cases' own, no number of the game. */

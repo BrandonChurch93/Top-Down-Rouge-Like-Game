@@ -23,10 +23,14 @@ import { bossRide, middleBosses } from './bosses';
 import type { BossRide } from './bosses';
 import { madeFor } from './events';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { nothingRiddenAtTheRead, once } from './read';
 import { start } from './ride';
 import { undoneOf } from './undone';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
+
+// The map's row O1556 (tests/sound/read.ts): no ride of this file is ridden where it is read.
+nothingRiddenAtTheRead();
 
 /** The loop: the plan's row of the Queen's wings. */
 const BUZZ = 'B137';
@@ -64,10 +68,10 @@ const isLane = (event: SimEvent, word: AttackBeat): event is Extract<SimEvent, {
 
 /**
  * Her fights of the data, each form, ridden in the real boss module (tests/sound/bosses.ts): once long with no
- * blow, once to her death.
+ * blow, once to her death. Ridden once, by the test that asks for them and inside its limit (the map's row O1556).
  */
-const RIDES: BossRide[] = middleBosses().filter((row) => catalogueId(row.land, row.card) === QUEEN)
-  .flatMap((row) => [bossRide(row, 'standing', 'long'), bossRide(row, 'chasing', 'kill')]);
+const herRides = once((): BossRide[] => middleBosses().filter((row) => catalogueId(row.land, row.card) === QUEEN)
+  .flatMap((row) => [bossRide(row, 'standing', 'long'), bossRide(row, 'chasing', 'kill')]));
 const titleOf = (ride: BossRide): string => `${ride.level}${ride.strong ? ', the stronger form' : ''}, ${ride.rider}, ${ride.end}`;
 
 /**
@@ -130,6 +134,7 @@ describe('the wing buzz of the Mosquito Queen and its cut', () => {
   });
 
   it('her own rides, with each lane\'s lock before its tell: the buzz sounds from her entry, is silent through every tell and back at every strike while she stands', () => {
+    const RIDES = herRides();
     expect(RIDES.length).toBeGreaterThan(0);
     expect(RIDES.some((ride) => ride.strong)).toBe(true);
     const said: string[] = [];
