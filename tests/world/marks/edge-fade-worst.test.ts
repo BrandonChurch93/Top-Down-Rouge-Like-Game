@@ -1,0 +1,132 @@
+// THE WORST RIM OF THE GAME, WITH AND WITHOUT THE FADE, IN PARTS (the lead's order of Dec 7, 2026, 4:25 AM MT:
+// "The trigger is a measure and not a guess: on the worst rim of the game (name it: the largest mark with the
+// cap of bodies standing on it) count the parts and the indices with and without the fade and send the row;
+// I rule on that row"; his rule of Dec 5, 2026, 2:20 AM MT: "a figure of a builders own probe is STATED until
+// a test holds it"). A part is one shape handed to the sink (WorldSink.add). The indices are a drawn page's
+// word and are not counted here.
+//
+// PICK (the largest mark, named): the tell of the Quake Stomp, kit card B3 (src/data/kit-cards.json, B3,
+// Tell: "drawn as its full path: the band from 1 L out to the ring wall ... with one gap 70 degrees wide";
+// Strike: "to_L" 6). Of the kit cards' marks it has the longest outline: its outer arc alone is longer than
+// the outline of the next (the Skylord's lane of 12 L, S1). The lords' own cards were searched by their
+// words for a length in L and name none longer; no test holds that search.
+// PICK (the cap of bodies, named): each window's cap and each window's cap in an event (settings, cap_phone,
+// cap_ipad, cap_computer, cap_event_phone, cap_event_ipad, cap_event_computer), the largest last.
+// PICK (standing on it, two ways, both counted): ALONG THE OUTLINE, the bodies evenly along the outer arc,
+// each across both lines (the dearest a body can stand: with more bodies than the arc holds side by side the
+// boxes close the line and the parts FALL); and OVER THE BAND, the same bodies in rows across the whole band,
+// as a crowd stands on a mark. A body's box is this test's own (as edge-fade-cost.test.ts has it).
+//
+// HELD: the counts of the day, part for part (the report, MARKS 108). A change is a red to look at and to
+// count again, not a law of the game.
+import { describe, expect, it, vi } from 'vitest';
+import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world';
+import { kitCardNumber, settingNumber } from '../../../src/data/index';
+import { cardOf, paintNumbers } from '../../../src/world/marks/index';
+import { ACCENT_TICKS, EDGE_FADE } from '../../../src/world/marks/numbers';
+import { edgesLess } from '../../../src/world/marks/paint';
+import { item, recorder, type Part } from './raster';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
+
+// The test's own: the length of a point in L; the tick the mark went live and a moment well after it; half
+// the breadth and the height of a body's box (L); how many rows of bodies stand across the band.
+const POINT_L = 1 / 80;
+const LIVE_AT = 500;
+const LATER = LIVE_AT + ACCENT_TICKS + 7;
+const BODY = { halfWide: 0.25, halfHigh: 0.35 } as const;
+const ROWS = 6;
+const RAD = Math.PI / 180;
+
+const N = paintNumbers();
+const AT = { x: 10.3, y: 8.1 } as const;
+const INNER = kitCardNumber('B3', 'Tell', 'inside_L');
+const OUTER = kitCardNumber('B3', 'Strike', 'to_L');
+const HALF = ((360 - kitCardNumber('B3', 'Tell', 'wide_deg')) / 2) * RAD;
+const QUAKE = item('hazard', { look: 'sector.Hit', ...AT, size: OUTER, size2: INNER, angle: 0.4, arc: HALF, form: 'live', t: 1, liveAt: LIVE_AT });
+const CAPS = ['cap_phone', 'cap_ipad', 'cap_event_phone', 'cap_computer', 'cap_event_ipad', 'cap_event_computer'] as const;
+
+function lay(boxes: readonly LaidBox[], steps: number): Part[] {
+  const got = recorder(POINT_L, LATER);
+  (got.sink as { flashing?: string }).flashing = 'on';
+  edgesLess({ ...QUAKE, line: true, edges: true } as WorldItem, got.sink as WorldSink, boxes, steps);
+  return got.parts;
+}
+const about = (x: number, y: number): LaidBox => ({ x0: x - BODY.halfWide, y0: y - BODY.halfHigh, x1: x + BODY.halfWide, y1: y + BODY.halfHigh });
+/** `n` bodies evenly along the arc of the radius `r`, inside the mark's own angle. */
+function along(n: number, r: number): LaidBox[] {
+  const card = cardOf(QUAKE);
+  return Array.from({ length: n }, (_, i) => {
+    const a = QUAKE.angle - HALF + ((i + 0.5) / n) * 2 * HALF;
+    return about(card.x + Math.cos(a) * r, card.y + Math.sin(a) * r);
+  });
+}
+/** `n` bodies over the band: `ROWS` arcs from the inner outline to the outer, each with its share by its length. */
+function over(n: number): LaidBox[] {
+  const radii = Array.from({ length: ROWS }, (_, k) => INNER - N.outsetL + ((OUTER + N.outsetL - (INNER - N.outsetL)) * k) / (ROWS - 1));
+  const whole = radii.reduce((s, r) => s + r, 0);
+  const out: LaidBox[] = [];
+  let left = n;
+  radii.forEach((r, k) => {
+    const share = k === ROWS - 1 ? left : Math.min(left, Math.round((n * r) / whole));
+    left -= share;
+    out.push(...along(share, r));
+  });
+  return out;
+}
+const count = (boxes: readonly LaidBox[]): { square: number; faded: number } => ({ square: lay(boxes, 0).length, faded: lay(boxes, EDGE_FADE.steps).length });
+
+// The counts of the day (MARKS 108), the caps in the order of CAPS.
+const WHOLE = 16;
+const ALONG: Record<string, { square: number; faded: number }> = {
+  cap_phone: { square: 62, faded: 346 },
+  cap_ipad: { square: 58, faded: 300 },
+  cap_event_phone: { square: 58, faded: 300 },
+  cap_computer: { square: 58, faded: 302 },
+  cap_event_ipad: { square: 58, faded: 302 },
+  cap_event_computer: { square: 62, faded: 356 },
+};
+const OVER: Record<string, { square: number; faded: number }> = {
+  cap_phone: { square: 1020, faded: 2268 },
+  cap_ipad: { square: 104, faded: 1063 },
+  cap_event_phone: { square: 104, faded: 1063 },
+  cap_computer: { square: 128, faded: 1137 },
+  cap_event_ipad: { square: 128, faded: 1137 },
+  cap_event_computer: { square: 108, faded: 1328 },
+};
+// The dearest count of bodies along the outer outline, of every count from one to the largest cap.
+const DEAREST = { n: 24, square: 1030, faded: 3926 } as const;
+
+describe('the worst rim of the game with and without the fade, in parts (the Quake Stomp\'s tell under each cap of bodies)', () => {
+  it('the mark is the kit card\'s: a band from its inner radius to the ring wall with its gap, and its outline is whole with nobody on it', () => {
+    expect(INNER).toBeGreaterThan(0);
+    expect(OUTER).toBeGreaterThan(INNER);
+    const whole = lay([], EDGE_FADE.steps);
+    expect(lay([], 0)).toEqual(whole);
+    expect(whole.filter((p) => p.alpha < 1).length).toBe(0);
+    expect(whole.length).toBe(WHOLE);
+  });
+
+  for (const cap of CAPS) {
+    it(`${cap}: the bodies along the outer outline, and over the band: the parts, square and faded`, () => {
+      const n = settingNumber(cap);
+      const a = count(along(n, OUTER + N.outsetL));
+      const o = count(over(n));
+      expect(a).toEqual(ALONG[cap]);
+      expect(o).toEqual(OVER[cap]);
+    });
+  }
+
+  it('the dearest crowd along the outer outline, of every count to the largest cap: no cap is dearer than it', () => {
+    const most = Math.max(...CAPS.map((c) => settingNumber(c)));
+    let dear = { n: 0, square: 0, faded: 0 };
+    for (let n = 1; n <= most; n++) {
+      const c = count(along(n, OUTER + N.outsetL));
+      if (c.faded > dear.faded) dear = { n, ...c };
+    }
+    expect(dear).toEqual(DEAREST);
+    for (const cap of CAPS) expect(ALONG[cap]!.faded).toBeLessThanOrEqual(DEAREST.faded);
+  });
+});
