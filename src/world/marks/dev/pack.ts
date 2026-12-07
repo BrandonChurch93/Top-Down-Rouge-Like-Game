@@ -288,6 +288,22 @@ const packDev = {
     stage.renderer.render(top);
     finish(stage);
   },
+  /**
+   * The boxes the view says of the picture last drawn (src/scenes/level/view.ts, riderBox and laidBox: the
+   * sink's two words the edges of a mark are cut by), in L of the world, and each enemy's by his id; null
+   * where the view says none.
+   */
+  boxes(): { rider: { x0: number; y0: number; x1: number; y1: number } | null; laid: { id: number; x0: number; y0: number; x1: number; y1: number }[] } {
+    if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
+    const view = scene as unknown as { riderBox(): { x0: number; y0: number; x1: number; y1: number } | null; laidBox(id: number): { x0: number; y0: number; x1: number; y1: number } | null };
+    const r = view.riderBox();
+    const laid: { id: number; x0: number; y0: number; x1: number; y1: number }[] = [];
+    for (const e of shown.enemies) {
+      const b = view.laidBox(e.id);
+      if (b) laid.push({ id: e.id, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 });
+    }
+    return { rider: r ? { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 } : null, laid };
+  },
   /** Nothing: what a call into the page costs by itself. */
   nothing(): number { return 0; },
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */

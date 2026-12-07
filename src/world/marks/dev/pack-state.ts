@@ -23,6 +23,7 @@ import type { SweepWhich } from './sweep-lay';
 import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
 import { laySnag, snagCard } from './snag-lay';
+import { layEdge } from './edge-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -94,7 +95,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -234,6 +235,8 @@ export interface Asked {
    * its end, and the scene lists the fade itself (its row O1898).
    */
   fade?: number;
+  /** Of the lay `edge` alone (dev/edge-lay.ts): false, no cut of the Greatsword is laid over the mark; left out, one is. */
+  cut?: boolean;
   /**
    * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
    * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
@@ -578,6 +581,15 @@ export function packState(asked: Asked, aspect: number): PackState {
     const point = { x: apex.x - u.x * back, y: apex.y - u.y * back };
     const end = (a: number): { x: number; y: number } => ({ x: point.x + Math.cos(a) * (card.reach + back), y: point.y + Math.sin(a) * (card.reach + back) });
     return { state, tick, at: [point, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
+  } else if (asked.lay === 'edge') {
+    // The cut ends of a mark's edge lines (dev/edge-lay.ts): the knight at `place`, the window on him; `marks`
+    // 'none', no disk; `cut` false, no weapon's look; `step`, the ticks of the cut's time that are run.
+    const mid = asked.place ?? { x: 0, y: 0 };
+    state.view.x = mid.x;
+    state.view.y = mid.y;
+    const laid = layEdge(state, mid, tick, (x, y) => placeHound(state, x, y), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)) });
+    // The knight's feet, the hound's, then the disk's middle: the sheet reads the picture there.
+    return { state, tick, at: [mid, laid.maker, laid.middle] };
   } else if (asked.lay === 'snag') {
     const card = snagCard();
     const mid = asked.place ?? { x: 0, y: 0 };
