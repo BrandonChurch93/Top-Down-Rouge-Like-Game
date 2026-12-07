@@ -15,6 +15,10 @@
 // A BUTTON A BINDER TURNS OFF is drawn on its dead plate (src/ui/compose.ts `DEAD_PLATE`), whose lit face is not
 // the live plate's to the row; its block stands where it stood alive (tests/ui/dead-words.test.ts: "where they
 // stood"), so that no word moves under the player's eye when a button dies in its place.
+// THE PLATE OF A STAT of Victory and of Defeat (`STAT_PLATE`: its time, its kills, its level) holds its label over
+// its figure on the upright phone, beside its icon: the same block. It is read here whatever the table says of
+// it, and the plates of one row of a file carry their blocks on the same lines (the lead's rule: "words on like
+// plates in ONE ROW seen together share one baseline").
 // The numbers here are the build's own, not numbers of the game.
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -22,7 +26,7 @@ import { DEAD_PLATE } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
-import { capsOf, lineBase, litRows, TAIL_CLEAR_PX, tailOf, tailRow, TOO_HIGH_ROWS } from '../../src/ui/strip-words';
+import { capsOf, lineBase, litRows, STAT_PLATE, TAIL_CLEAR_PX, tailOf, tailRow, TOO_HIGH_ROWS } from '../../src/ui/strip-words';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { composed, ready } from './warning-walk';
 
@@ -50,6 +54,8 @@ interface Stack {
   clear: number | null;
   /** The pixels of a point in the file's window. */
   unit: number;
+  /** The row of like plates the block stands in (its file, its piece, its plate's top), and the baselines of its two words. */
+  row: string; lines: [number, number];
 }
 const stacks: Stack[] = [];
 /** The pieces with a face on which a carried file stacks two words, each with a file that does. */
@@ -99,7 +105,7 @@ beforeAll(async () => {
         if (upper.valign !== 'middle' || lower.valign !== 'middle' || lower.rect.y < upper.rect.y + upper.rect.height - HAIR) continue;
         seen.set(plate.piece.part, seen.get(plate.piece.part) ?? `${screen}/${name}`);
         if (STACKS.parts.includes(plate.piece.part) && DEAD_PLATE[plate.piece.part] !== undefined) for (const word of [upper, lower]) dying.add(word.text);
-        if (!STACKS.parts.includes(plate.piece.part)) continue;
+        if (!STACKS.parts.includes(plate.piece.part) && plate.piece.part !== STAT_PLATE) continue;
         const scale = plate.rect.height / edge.size[1];
         const face = { top: plate.rect.y + edge.flat[0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat[1] * scale };
         const rows = litRows(face);
@@ -112,6 +118,7 @@ beforeAll(async () => {
           over: first - Math.round(caps) - rows.first, under: rows.last - (last - 1),
           off: (first - caps + last) / HALF - (face.top + face.foot) / HALF,
           clear: tail === null ? null : rows.last - tailRow(last, tail),
+          row: `${screen}/${name} ${plate.piece.part} y${plate.rect.y}`, lines: [first, last],
         });
       }
       if (dying.size === 0) continue;
@@ -181,6 +188,20 @@ describe('two words, one over the other, alone on one button', () => {
     for (const s of listed) byPart.set(s.part, (byPart.get(s.part) ?? 0) + 1);
     console.log(`stacked-words: blocks whose tail keeps fewer than ${TAIL_CLEAR_PX} clear rows: ${short.length}; all on a plate too short for two lines and a tail (the kit's or the planner's rows): ${[...byPart].map(([part, n]) => `${part} ${n}`).join(', ')}; the least ${Math.min(Infinity, ...short.map((s) => s.clear!))} clear rows; e.g. ${listed.slice(0, 3).map(told).join(' | ')}`);
     expect(fault, few(fault)).toEqual([]);
+  }, STACKS_MS);
+
+  it('THE PLATE OF A STAT IS OF THE RULE, and like plates in one row of a file carry their blocks on the same two lines', () => {
+    const stats = stacks.filter((s) => s.part === STAT_PLATE);
+    const off = stats.filter((s) => Math.abs(s.off) > MIDDLE_PX + HAIR);
+    const rows = new Map<string, Stack[]>();
+    for (const s of stacks) rows.set(s.row, [...(rows.get(s.row) ?? []), s]);
+    const shared = [...rows.values()].filter((row) => row.length > 1);
+    const uneven = shared.filter((row) => row.some((s) => s.lines[0] !== row[0]!.lines[0] || s.lines[1] !== row[0]!.lines[1]));
+    console.log(`stacked-words: ${stats.length} blocks on ${STAT_PLATE}, farther than ${MIDDLE_PX} px off the middle: ${off.length}, the farthest ${Math.max(0, ...stats.map((s) => Math.abs(s.off))).toFixed(1)} px; rows of like plates with a block on each: ${shared.length}, not on the same lines: ${uneven.length}`);
+    expect(stats.length).toBeGreaterThan(0);
+    expect(shared.length).toBeGreaterThan(0);
+    expect(off, few(off)).toEqual([]);
+    expect(uneven.slice(0, 6).map((row) => row.map(told).join(' | '))).toEqual([]);
   }, STACKS_MS);
 
   it('A BUTTON A BINDER TURNS OFF KEEPS ITS BLOCK WHERE IT STOOD: on the dead plate each of the two words stands on the rows it stood on alive', () => {
