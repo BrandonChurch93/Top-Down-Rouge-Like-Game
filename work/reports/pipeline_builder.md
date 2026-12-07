@@ -2,6 +2,31 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 9:10 AM MT: the gems asked of the three-fight level too, with the Runner's escape, by one shared reader (code 27bad54c, over 236d9b5b which the lead took for round T57; HELD FOR THE ROUND AFTER T57, not handed in; no ride added, no data moved)
+
+**WHY:** the lead took 236d9b5b at 8:56 AM and I stand for round T57. This is work for the round after it: more asked of a ride the file already made. Three files of tests/data, none of the game; src/data untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7); no stored ride moved or stored.
+
+**WHAT:**
+- `tests/data/gems-asked.ts` (new; no test of its own): the watch of the experience on the ground (`GemWatch`: `before` ahead of a step, `after` behind it) and its asks (`askGems`), moved out of first-level-end-in-play.test.ts, with the reading of the model's list of the levels' costs (`levelCosts`; it stops by name where the line no longer reads so).
+- `tests/data/first-level-end-in-play.test.ts`: its gems test and its experience test read the shared file; what they ask of the first level is unchanged (3,654 steps asked to the setting, 0 otherwise but the 2 clearings and the settling).
+- `tests/data/three-fight-level-in-play.test.ts`: one test more on its one ride (7 in the file).
+
+**WHAT LEVEL 3 BROUGHT THAT THE FIRST LEVEL DID NOT (each red on my first writing; each by the plan, none a fault of the game):**
+- A body another body called pays nothing: game-plan/ENEMIES-behaviours.md l.343 (a split's children: "They give no experience so the same parent does not pay twice"), l.369 (a Summoner's: "give no independent experience or loot"). Known here by the contract's `parent` (Enemy: "the id of the body that summoned it ... absent when none did"). 64 such kills.
+- A body gone by no kill of the rider's may leave its gem: l.283, the Sapper's blast ("Self dies at S1 and leaves its normal experience ... A self-detonation is not a rider kill"); no event of a kill tells it (src/sim/enemies/index.ts, `fall`, a marked pick of its owner for the blast's other dead). Such a step is asked between nothing and the settings of the bodies that so left: 99 steps, 342.0 laid in all.
+- A body that came and was killed inside one step did not stand before it, so its kind is not known to the watch: 8 steps not asked, counted and printed.
+- The Runner's escape (game-plan/BALANCE.md l.407, l.1069, `runner.escape_payout_levels`): the step that tells `bossEscaped` lays, over its kills, the setting times the cost of the level he stands at: 160.50 = 0.75 of level 13's 214 (the cost from the model's list).
+
+**MEASURED, level 3, seed 1:** 3,141 steps of live play asked to the setting; kills by `xp_fodder` 3,239, `xp_light` 1,225, `xp_medium` 810, `xp_heavy` 133, `xp_elite` 2: all five settings of BALANCE.md l.947 are now asked in play (the first level asks three). 3 clearings laid 325.0; 1 escape; 2 steps of the settling, nothing made or lost.
+
+**SHOWN ABLE TO FAIL on scratch copies (removed):** the payout read from another setting falls at tick 30582 ("the escape laid 160.5; ... is 21.4"); `parent` not read falls at tick 25957 ("expected 4 to be close to 6").
+
+**ALSO SET RIGHT:** the head of three-fight-level-in-play.test.ts said the last fight took 160.4 s; on the tree of today it takes 123.3 s (printed by the test; not asked). The note of how many elites he kills is dropped (not measured anew).
+
+**SEEN, not mine:** the Summoner's summons carry the form `regular`, where the contract's EnemyForm gives `child` for "a body another body summoned"; the mapper's row O450 names the form `child` as NOT DONE already.
+
+**MEASURED on the tree before the last comment-only edit of three-fight-level's head (own list alone, 9:02:29 to 9:06:54 AM MT; no other run beside it):** data:check 0, plan-values 0, tsc 0, build 0; 107 files, 554 passed, 0 failed, 0 skipped. After the comment edit: tsc 0, that file alone 7 of 7, the pipeline's own tests 288 of 288. The whole npm test NOT run. To be measured anew on the merged tree after round T57 lands.
+
 ## Dec 7, 2026, 8:45 AM MT: MY OWN ASK SET RIGHT: the safety after a reward no longer stands on the luck of one hit (code d8e5fc36, over the hand-in 088bfbd0; no ride added, no data moved)
 
 **WHAT WAS WRONG IN 088bfbd0 (mine, found by reading my own tests for asks that stand on one seed's luck):** the second half of the `overlay_safety_s` test, "the nearest hit of the ride lands exactly the setting later", held on this seed because 3 of 14 closes were followed by a hit on the first tick it could land. That is luck: when another builder's work moves the spawns, none may land so, and the test would go red with no fault in the game. It is the lesson of the Keg's seed (7:26 AM today), and I wrote the same kind of ask an hour later.
