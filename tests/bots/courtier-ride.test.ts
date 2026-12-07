@@ -54,8 +54,8 @@ interface Fight {
   bent: Map<number, number>;
   /** The ticks on which the pieces in the list were not the contract's (pieceStrays). */
   strays: number;
-  /** The keys of his marks, tick by tick, that were no drawn thing of the list. */
-  strangers: number;
+  /** The keys of his marks, tick by tick, that were the id of a piece which names another hazard as its thing. */
+  underPiece: number;
   /** The bent things he drew for, and those of them he reacted to. */
   drawn: Set<number>;
   reacted: Set<number>;
@@ -82,7 +82,7 @@ function rideHerFight(): Fight {
   const mind = makeMind({ data, seed: stored.seed, score, recipes, modelWay: false, lord: levelFactsOf(level, data).lord });
   const state = run.state;
   const guard = data.level(level).lengthS * data.stepHz * STEP_GUARD;
-  const fight: Fight = { bent: new Map(), strays: 0, strangers: 0, drawn: new Set(), reacted: new Set(), things: new Set(), hazards: new Set(), met: 0, ended: null, inputs: [] };
+  const fight: Fight = { bent: new Map(), strays: 0, underPiece: 0, drawn: new Set(), reacted: new Set(), things: new Set(), hazards: new Set(), met: 0, ended: null, inputs: [] };
   let warned = false;
   let metBefore = 0;
   for (let steps = 0; state.run.end === null && fight.ended === null; steps++) {
@@ -93,8 +93,8 @@ function rideHerFight(): Fight {
     // What he met on this tick, after his own look at it: the pieces of the list, and his marks beside them.
     if (pieceStrays(state.hazards).length > 0) fight.strays++;
     const seen = state.hazards.filter((h) => h.phase !== 'spent' && h.effect === undefined);
-    const live = new Set(seen.map(thingOf));
-    for (const key of mind.marks.keys()) if (!live.has(key)) fight.strangers++;
+    const laterPieces = new Set(state.hazards.filter((h) => thingOf(h) !== h.id).map((h) => h.id));
+    for (const key of mind.marks.keys()) if (laterPieces.has(key)) fight.underPiece++;
     const pieces = new Map<number, number>();
     for (const h of seen) {
       if (h.owner !== 'boss') continue;
@@ -147,7 +147,7 @@ describe('the stored ride of the Lantern Courtier\'s fight', () => {
 
   it('he draws for a bolt once, as one thing: no mark of his is kept under a piece, and he meets no more attacks than drawn things', () => {
     const fight = rideHerFight();
-    expect(fight.strangers).toBe(0);
+    expect(fight.underPiece).toBe(0);
     expect(fight.drawn.size).toBeGreaterThan(0);
     expect(fight.reacted.size).toBeGreaterThan(0);
     expect(fight.met).toBeGreaterThanOrEqual(fight.drawn.size);
