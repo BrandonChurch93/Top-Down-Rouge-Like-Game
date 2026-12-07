@@ -12,7 +12,7 @@ import showcase from '../../../config/showcase.json';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, ZOOM_NONE, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture, SimData } from '../../../src/sim/contract/index';
-import { ringFit, rider } from '../../../src/sim/rider/index';
+import { RING_TOP_STOP, ringFit, rider } from '../../../src/sim/rider/index';
 import { hudTopShareOf } from '../../../src/ui/hud-top';
 import type { BarKind } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
@@ -348,20 +348,34 @@ describe('addendum 019: a standard ring held at the cap', () => {
     }
   });
 
+  // The lever of the ring's top wall (RING_TOP_STOP, on in the build as a working value by the lead's ruling of
+  // Dec 6, 2026, 3:58 PM MT; tests/sim/rider/camera-ring-top.test.ts holds the stop itself): l.176 as written
+  // is the camera with the lever off, so the clause of the floor's foot turns it off here; with the lever as
+  // the build has it the ring is not held, the zoom stays, and he at the floor's top, where no stop bears,
+  // rests as the field camera rests.
   it('rule 4, a phone held upright stays with l.176: its ring is not held, the zoom stays ZOOM_NONE and the rectangle is the field camera\'s', () => {
     const TALL = ALL.filter((w) => w.aspect < 1);
     expect(TALL.length).toBeGreaterThan(0);
-    for (const w of TALL) {
-      expect(heldAtCap(w.data, baseOf(w), RING_R), w.name).toBe(false);
-      const f = fight(w);
-      const v = f.state.view;
-      expect(v.zoom).toBe(ZOOM_NONE);
-      stand(f, REACH);
-      const low = f.state.view.y - f.state.rider.pos.y;
-      for (let i = 0; i < EASE * PER_CENT / TWO; i++) tick(f);
-      const rest = v.h / TWO - settingNumber('camera_rest_y_portrait') * v.h;
-      expect(f.state.view.y - f.state.rider.pos.y, w.name).toBeCloseTo(rest, 6);
-      expect(low).not.toBe(Infinity);
+    const built = RING_TOP_STOP.on;
+    try {
+      for (const w of TALL) {
+        expect(heldAtCap(w.data, baseOf(w), RING_R), w.name).toBe(false);
+        for (const [lever, to] of [[false, REACH], [built, -REACH]] as const) {
+          RING_TOP_STOP.on = lever;
+          const f = fight(w);
+          const v = f.state.view;
+          expect(v.zoom).toBe(ZOOM_NONE);
+          stand(f, to);
+          const low = f.state.view.y - f.state.rider.pos.y;
+          for (let i = 0; i < EASE * PER_CENT / TWO; i++) tick(f);
+          expect(f.state.view.zoom, w.name).toBe(ZOOM_NONE);
+          const rest = v.h / TWO - settingNumber('camera_rest_y_portrait') * v.h;
+          expect(f.state.view.y - f.state.rider.pos.y, w.name).toBeCloseTo(rest, 6);
+          expect(low).not.toBe(Infinity);
+        }
+      }
+    } finally {
+      RING_TOP_STOP.on = built;
     }
   });
 });
