@@ -2,15 +2,17 @@
 // aim_reach_densest_L, by the blast radius; holds when empty. A lobbed ball that bursts and pushes; Burn
 // from rank 3. Evolved (Hellfire Barrage): five blasts at once, one on the spot and four
 // w_fireball_child_offset_L from it in a plus turned to the facing. Quiver: before evolving one more ball
-// at the next densest spot for each extra, after evolving one more child blast on a diagonal, at
-// quiver_extra_hit_share. Flight speed shortens the lob; Area scales the blast and the child offset.
+// at the next densest spot for each extra (the plan's gap from every ball of the cast before it: quiverSpots,
+// below), after evolving one more child blast on a diagonal, at quiver_extra_hit_share. Flight speed shortens
+// the lob; Area scales the blast and the child offset.
 import { cos, sin } from '../../core/math';
 import type { Json, Vec } from '../contract/index';
 import {
   addBurn, animScale, beat, cycle, densestSpot, facingAngle, foes, hit, inCircle, nameOf, num, ownList, periodS,
-  push, row, rowFlag, rowHas, show, strikeProps, TURN,
+  push, row, rowFlag, rowHas, show, spotsNear, strikeProps, TURN,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
+import { planWord } from './plan_words';
 import { sized } from './shapes';
 
 export interface Blast {
@@ -61,6 +63,32 @@ export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, 
   return blasts.filter((b) => f.now + 1 < b.to);
 }
 
+/**
+ * The spots of the Quiver's extra balls of one cast, in the order thrown (w_fireball_quiver_rule, l.346:
+ * "before evolving, each Quiver extra throws one more ball at the next densest spot").
+ * THE LEAD'S RULING of Dec 7, 2026, 11:53 AM MT (a working pick; the plan gives the phrase "next densest spot"
+ * its meaning once, at the Mire, l.953, `w_mire_place_rule`: "next densest spot at least 1.5 x radius from the
+ * others; if none, the densest again"): "Each extra ball of a cast goes to the densest spot at least 1.5 times
+ * the blast radius from every ball of that cast before it; if no such spot holds a foe, the densest again, the
+ * search as built. The search of the first ball is not touched". The number is the Mire's own view of the plan
+ * (plan_words.ts, w_mire_place_gap_radii): none is new. Before the ruling the search left out only the very
+ * spots the balls before it took, and on real crowds the centre of 84 in 100 extra balls lay inside the ball
+ * before it (tests/sim/weapons/fireball_quiver_spots.test.ts).
+ * PICK ("the densest again, the search as built", where the Mire's own "densest again" is its first spot
+ * once more): the search as it was built, the densest spot no ball of the cast has taken, so that a lone foe
+ * takes the balls it took before the ruling. To undo: `?? first` in place of the second search.
+ */
+function quiverSpots(f: Fire, first: Vec, radius: number): Vec[] {
+  const used: Vec[] = [first];
+  const gap = planWord('w_mire_place_gap_radii') * radius;
+  for (let i = 0; i < f.d.extraCount; i++) {
+    const next = densestSpot(f, radius, spotsNear(f, used, gap)) ?? densestSpot(f, radius, used);
+    if (!next) break;
+    used.push(next);
+  }
+  return used.slice(1);
+}
+
 function tick(f: Fire): void {
   const cooldown = row(f, 'cooldown_s');
   const radius = sized(f, row(f, 'radius_L'));
@@ -82,13 +110,7 @@ function tick(f: Fire): void {
       blasts.push(...all, ...diagonals);
     } else {
       blasts.push(...blastsAt(f, spot, landsAt, 1, 0, offset, 0));
-      const used: Vec[] = [spot];
-      for (let i = 0; i < f.d.extraCount; i++) {
-        const next = densestSpot(f, radius, used);
-        if (!next) break;
-        used.push(next);
-        blasts.push(...blastsAt(f, next, landsAt, share, 0, offset, 0));
-      }
+      for (const next of quiverSpots(f, spot, radius)) blasts.push(...blastsAt(f, next, landsAt, share, 0, offset, 0));
     }
   }
   f.own['blasts'] = burst(f, blasts, radius, row(f, 'damage'), row(f, 'push_L'), rowFlag(f, 'burn'));

@@ -7,8 +7,8 @@
 // tick. Pools stay on the ground.
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addRot, beat, byNearThenOld, cycle, densestSpot, dist, foes, hit, inCircle, nameOf, num, ownList, row, rowHas,
-  show, strikeProps,
+  addRot, beat, byNearThenOld, cycle, densestSpot, foes, hit, inCircle, nameOf, num, ownList, row, rowHas,
+  show, spotsNear, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { planWord } from './plan_words';
@@ -19,25 +19,6 @@ import { sized } from './shapes';
 interface Pool extends JsonObject { x: number; y: number; openAt: Tick; life: number; nextAt: Tick; born: Tick; n: number }
 
 /**
- * The spots of the densest search's grid that lie nearer than `gap` to a pool already placed: the frame's
- * search leaves them out. The grid is the frame's own (densestSpot): aim_densest_grid_L round the knight
- * within aim_reach_densest_L.
- */
-function near(f: Fire, taken: readonly Vec[], gap: number): Vec[] {
-  const grid = num('aim_densest_grid_L');
-  const n = Math.floor(num('aim_reach_densest_L') / grid);
-  const at = f.state.rider.pos;
-  const out: Vec[] = [];
-  for (let iy = -n; iy <= n; iy++) {
-    for (let ix = -n; ix <= n; ix++) {
-      const spot = { x: at.x + ix * grid, y: at.y + iy * grid };
-      if (taken.some((t) => dist(t, spot) < gap)) out.push(spot);
-    }
-  }
-  return out;
-}
-
-/**
  * The spots of one cast (w_mire_place_rule, l.948): the densest spot; then for each pool more the next
  * densest spot at least the rule's share of the radius from the others; if none, the densest again.
  * PICK (BALANCE-weapons.md l.948, "from the others", names no set): the others are the pools of the same
@@ -46,7 +27,7 @@ function near(f: Fire, taken: readonly Vec[], gap: number): Vec[] {
 function spots(f: Fire, first: Vec, radius: number): Vec[] {
   const out: Vec[] = [first];
   const gap = planWord('w_mire_place_gap_radii') * radius;
-  for (let i = 1; i < row(f, 'count'); i++) out.push(densestSpot(f, radius, near(f, out, gap)) ?? first);
+  for (let i = 1; i < row(f, 'count'); i++) out.push(densestSpot(f, radius, spotsNear(f, out, gap)) ?? first);
   return out;
 }
 

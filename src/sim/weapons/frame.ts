@@ -476,6 +476,26 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
 }
 
 /**
+ * The spots of the densest search's grid that lie nearer than `gap` to a spot already taken: the search
+ * leaves them out when they are handed to it (densestSpot, `skipSpots`). The grid is the search's own:
+ * aim_densest_grid_L round the knight within aim_reach_densest_L. Read by the Plague Mire's pools
+ * (w_mire_place_rule) and by the Fireball's Quiver balls (w_fireball_quiver_rule).
+ */
+export function spotsNear(f: Fire, taken: readonly Vec[], gap: number): Vec[] {
+  const grid = num('aim_densest_grid_L');
+  const n = Math.floor(num('aim_reach_densest_L') / grid);
+  const at = f.state.rider.pos;
+  const out: Vec[] = [];
+  for (let iy = -n; iy <= n; iy++) {
+    for (let ix = -n; ix <= n; ix++) {
+      const spot = { x: at.x + ix * grid, y: at.y + iy * grid };
+      if (taken.some((t) => dist(t, spot) < gap)) out.push(spot);
+    }
+  }
+  return out;
+}
+
+/**
  * THE WAY FORWARD (GAME-PLAN-systems.md l.92: "Facing is the last direction ridden; he keeps it while standing
  * still. Forward weapons use it. Each run starts facing right"; l.93, the option; kit/addenda/036, rules 2 and
  * 5): the direction the knight's forward weapons take, of length 1. It is THE CONTRACT'S ONE FUNCTION,
