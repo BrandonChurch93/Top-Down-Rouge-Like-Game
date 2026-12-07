@@ -7,7 +7,13 @@
 // rest of the plate stands empty: the group's middle is left of the plate's.
 // THE RULE (src/ui/strip-words.ts `plateGroups`): the pictures and the words are moved as one, the room between
 // them the file's, so that THEIR INK has its middle at the middle between the plate's inner rims: from the first
-// picture's left to the last ink of the widest line the window draws. PICK (the order names the middle of the
+// picture's left to the last ink of the widest line the window draws.
+// A PICTURE THE WINDOW DOES NOT DRAW IS NO INK (PICK, the rule of the round: nothing rides that makes a thing worse
+// than main): the mount's pictures are owed, and their place is the composer's stand-in, a dark plate at half
+// strength that shows nothing on the plate's dark face. With it counted the words stood up to 41 px RIGHT of the
+// middle of a plate that shows words alone (STATED, stills of 8c928a8f). So such a picture stays where the file
+// lays it and the words alone stand in the middle, from their first ink to their last; the day the picture is
+// drawn it is the group's first ink, with no change here. PICK (the order names the middle of the
 // face and no line of a block): a word on more lines than one stands up and down by its ink too, the middle
 // between its first line's capitals' top and its last line's baseline at the middle of the lit flat face, as a
 // word of one line stands by its capitals.
@@ -62,6 +68,8 @@ interface Plate {
   laid: { plate: Box; pieces: Box[]; word: Box; align: string | undefined };
   /** The composed: the plate, the pictures, the word, its lines as drawn and each line's box. */
   plate: Thing; pieces: Thing[]; word: Word; lines: string[]; boxes: Rect[];
+  /** Of each picture: whether the window draws it (the composer tells its file's address); else its place is the stand-in plate alone. */
+  seen: boolean[];
   /** The lines the breaker tells of the word in the box the file gives it; null where it tells none. */
   fileLines: string[] | null;
   /** A GROUP: pictures before a word set left, nothing after it. */
@@ -115,7 +123,7 @@ beforeAll(async () => {
         const group = l.word.align === 'left' && l.pieces.every((piece) => piece.box![0]! + piece.box![2]! <= l.word.box![0]! + HAIR);
         plates.push({
           file: `${screen}/${name}`, part: l.el.part!, laid: { plate: l.el.box as Box, pieces: l.pieces.map((piece) => piece.box as Box), word: l.word.box as Box, align: l.word.align },
-          plate: d.plate, pieces: d.pieces, word: d.word, lines, boxes: lineBoxes(d.word, l.word, lines), group, fileLines: linesTold(l.word, file, d.word.text),
+          plate: d.plate, pieces: d.pieces, seen: d.pieces.map((piece) => piece.art !== undefined), word: d.word, lines, boxes: lineBoxes(d.word, l.word, lines), group, fileLines: linesTold(l.word, file, d.word.text),
         });
         const key = `${file.screen_id} ${l.el.part!}`;
         const count = met.get(key) ?? { plates: 0, groups: 0 };
@@ -125,10 +133,11 @@ beforeAll(async () => {
   }
 }, GROUPS_MS);
 
-/** Where the group's ink begins and ends across: the first picture's left, the last ink of the widest line. */
+/** Where the group's ink begins and ends across: the left of the first picture the window draws, else the first ink of the lines; the last ink of the widest line. */
 function inkAcross(p: Plate): { from: number; to: number } {
+  const starts = p.lines.map((line, i) => p.boxes[i]!.x + (wordInk(line, p.word.sizePx, p.word.weight)?.left ?? 0));
   const ends = p.lines.map((line, i) => p.boxes[i]!.x + p.boxes[i]!.width - (wordInk(line, p.word.sizePx, p.word.weight)?.right ?? 0));
-  return { from: Math.min(...p.pieces.map((piece) => piece.rect.x)), to: Math.max(...ends) };
+  return { from: Math.min(...starts, ...p.pieces.filter((_, i) => p.seen[i]).map((piece) => piece.rect.x)), to: Math.max(...ends) };
 }
 /** The rows of a word's ink: its first line's capitals' top and its last line's baseline. */
 function inkRows(p: Plate): { top: number; base: number } {
@@ -149,7 +158,7 @@ describe('the pictures before a plate\'s words and the words are one group in th
     expect(none).toEqual([]);
   }, GROUPS_MS);
 
-  it('ACROSS: the group\'s ink, from the first picture\'s left to the last ink of the widest line, has its middle within the mark of the middle between the plate\'s inner rims', () => {
+  it('ACROSS: the group\'s ink, from the left of the first picture the window draws (else the first ink of the words) to the last ink of the widest line, has its middle within the mark of the middle between the plate\'s inner rims', () => {
     const off = plates.filter((p) => p.group).map((p) => {
       const face = faceOf(p.plate)!;
       const { from, to } = inkAcross(p);
@@ -160,7 +169,7 @@ describe('the pictures before a plate\'s words and the words are one group in th
     expect(off.filter((o) => Math.abs(o.by) > MARK_PX).map((o) => `${o.file}: ${o.by.toFixed(1)} px`)).toEqual([]);
   }, GROUPS_MS);
 
-  it('THE GROUP STAYS ON THE FACE: its first picture begins and its widest line ends between the plate\'s inner rims', () => {
+  it('THE GROUP STAYS ON THE FACE: its first ink begins and its widest line ends between the plate\'s inner rims', () => {
     const out = plates.filter((p) => p.group).flatMap((p) => {
       const face = faceOf(p.plate)!;
       const { from, to } = inkAcross(p);
@@ -190,8 +199,20 @@ describe('the pictures before a plate\'s words and the words are one group in th
     expect(near).toEqual([]);
   }, GROUPS_MS);
 
-  it('MOVED AS ONE: the room between the pictures and between the last picture and the word is the file\'s, and the pictures keep the file\'s rows on the plate', () => {
-    const moved = plates.filter((p) => p.group).flatMap((p) => {
+  it('A PICTURE THE WINDOW DOES NOT DRAW STAYS: the stand-in of an owed picture stands on the plate where the file lays it', () => {
+    const owed = plates.filter((p) => p.group).flatMap((p) => p.pieces.map((piece, i) => ({ p, piece, i })).filter((q) => !p.seen[q.i]));
+    const moved = owed.flatMap(({ p, piece, i }) => {
+      const px = p.plate.rect.width / p.laid.plate[2];
+      const [wasX, wasY] = [(p.laid.pieces[i]![0] - p.laid.plate[0]) * px, (p.laid.pieces[i]![1] - p.laid.plate[1]) * px];
+      const [isX, isY] = [piece.rect.x - p.plate.rect.x, piece.rect.y - p.plate.rect.y];
+      return Math.abs(wasX - isX) > HAIR || Math.abs(wasY - isY) > HAIR ? [`${p.file}: picture ${i + 1} stood ${wasX.toFixed(2)}, ${wasY.toFixed(2)} px from the plate's corner, stands ${isX.toFixed(2)}, ${isY.toFixed(2)}`] : [];
+    });
+    console.log(`plate-groups: ${owed.length} pictures of ${plates.filter((p) => p.group).length} groups that the window does not draw (owed)`);
+    expect(moved).toEqual([]);
+  }, GROUPS_MS);
+
+  it('MOVED AS ONE: where the window draws the pictures, the room between them and between the last picture and the word is the file\'s, and the pictures keep the file\'s rows on the plate', () => {
+    const moved = plates.filter((p) => p.group && p.seen.every((seen) => seen)).flatMap((p) => {
       // The pixels of a unit of the file, by the plate itself.
       const px = p.plate.rect.width / p.laid.plate[2];
       const laid = [...p.laid.pieces.map((b) => ({ x: b[0], y: b[1], w: b[2] })), { x: p.laid.word[0], y: p.laid.word[1], w: 0 }];
