@@ -1,0 +1,431 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_pillars.py out/work/floors/pillars-today-b out/work/floors/pillars-offer-b out/work/floors/pillars-today-c out/work/floors/pillars-offer-c out/work/floors/pillars-today-wide-ab out/work/floors/pillars-offer-wide-ab out/work/floors/pillars-today-wide-c out/work/floors/pillars-offer-wide-c \"main c1274b26\"",
+ "dry": false,
+ "the_tree_of_the_stills": "7867f24f97699de6ee52884a6407250325f16f5e",
+ "the_tree_of_this_script": "f4b833a58b719b636daad93eb440bd5aacb13a29",
+ "main": "main c1274b26",
+ "PACKS_APART_of_255": 1,
+ "GROW_px": 8,
+ "the_offer": {
+  "part": "floor-la1",
+  "what": "the pillars' repeat: a keeps both blooms, b the violet alone, c the yellow alone; by script, no take",
+  "files": {
+   "solid_pillar_b.png": {
+    "bloom_toned": "yellow",
+    "px_toned": 126,
+    "box": [
+     10,
+     117,
+     32,
+     132
+    ],
+    "clusters_of_the_colour_px": [
+     68,
+     29,
+     14,
+     7,
+     6
+    ],
+    "leaf_px_read": 647,
+    "size": [
+     128,
+     151
+    ],
+    "sha256_of_the_games": "104a9fc9b583920c7290427e23eeb4b81ee87e2130200883a9f4dd36708ad47a",
+    "sha256": "2858353b40bfe6692dcbeb8335d4915f68fcb14940022d37529a8769fa63604e"
+   },
+   "solid_pillar_c.png": {
+    "bloom_toned": "violet",
+    "px_toned": 223,
+    "box": [
+     94,
+     42,
+     118,
+     67
+    ],
+    "clusters_of_the_colour_px": [
+     175,
+     1,
+     1
+    ],
+    "leaf_px_read": 646,
+    "size": [
+     126,
+     110
+    ],
+    "sha256_of_the_games": "09ceb9b15b1ad376c34f0b9eca800e15db2efebfe8f43e50f9a7cdd3ffc8d90a",
+    "sha256": "b805c5e865f7bbc1b68ed36720ca4ea0146961c07f949c3ac6ebe27a6d049ab4"
+   }
+  }
+ },
+ "pillars_of_the_plan_by_picture": {
+  "a": 3,
+  "b": 3,
+  "c": 2
+ },
+ "pairs": [
+  {
+   "window": "ipad",
+   "today": "out/work/floors/pillars-today-b/courtyard-ipad-at-data-through-the-door.png",
+   "the_offer": "out/work/floors/pillars-offer-b/courtyard-ipad-at-data-through-the-door.png",
+   "sha256_today": "d0d1c4f45763f5f5da54713ec87216dfc9db920797b8cb2db86446b60250f182",
+   "sha256_of_the_offer": "a077e9c5d4c132d4320046b0002acb496bbd3dff439f04cda3f2982bc00dc047",
+   "made_today": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad --toward 1 --share 0.6 --seconds 20 --packed",
+   "made_the_offer": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad --toward 1 --share 0.6 --seconds 20 --offer out/work/floors/pillars --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 98,
+   "bodies": 4,
+   "rider": {
+    "x": 4.525483399593903,
+    "y": -4.525483399593903
+   },
+   "view": {
+    "x": 4.5647582132577345,
+    "y": -5.032411931301332,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "px_a_L": 131.379,
+   "px_in_which_the_stills_differ": 317,
+   "px_in_which_they_differ_away_from_a_toned_bloom": 0,
+   "pillars_in_the_window": [
+    {
+     "pillar": 1,
+     "picture": "solid_pillar_b",
+     "at_px": [
+      1409.6,
+      443.8
+     ],
+     "picture_box_px": [
+      1324,
+      289,
+      1492,
+      487
+     ],
+     "whole_in_the_window": true,
+     "bloom_toned": "yellow",
+     "bloom_box_px_by_the_facts_view": [
+      1336.3,
+      443.4,
+      1365.6,
+      463.4
+     ],
+     "px_that_differ_box": [
+      1339,
+      440,
+      1369,
+      461
+     ],
+     "px_that_differ": 317,
+     "px_of_the_blooms_colour_today": 111,
+     "px_of_the_blooms_colour_in_the_offer": 1,
+     "bloom_whole_in_the_window": true
+    }
+   ]
+  },
+  {
+   "window": "ipad",
+   "today": "out/work/floors/pillars-today-c/courtyard-ipad-at-data-through-the-door.png",
+   "the_offer": "out/work/floors/pillars-offer-c/courtyard-ipad-at-data-through-the-door.png",
+   "sha256_today": "02b4034bc5b92a9744733deb2a9509243d0b60c5e7d012f210046feeaae2893b",
+   "sha256_of_the_offer": "0c02d94f09ff073f521ea92c29ac445913d08fbac3207feeaeb2e50430d32cd0",
+   "made_today": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad --toward 2 --share 0.6 --seconds 20 --packed",
+   "made_the_offer": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad --toward 2 --share 0.6 --seconds 20 --offer out/work/floors/pillars --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 98,
+   "bodies": 4,
+   "rider": {
+    "x": 4.525483399593903,
+    "y": 4.525483399593903
+   },
+   "view": {
+    "x": 4.5647582132577345,
+    "y": 4.097104495214137,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "px_a_L": 131.379,
+   "px_in_which_the_stills_differ": 546,
+   "px_in_which_they_differ_away_from_a_toned_bloom": 0,
+   "pillars_in_the_window": [
+    {
+     "pillar": 2,
+     "picture": "solid_pillar_c",
+     "at_px": [
+      1409.6,
+      1215.1
+     ],
+     "picture_box_px": [
+      1325,
+      1113,
+      1491,
+      1257
+     ],
+     "whole_in_the_window": true,
+     "bloom_toned": "violet",
+     "bloom_box_px_by_the_facts_view": [
+      1449.3,
+      1168.1,
+      1481.3,
+      1201.4
+     ],
+     "px_that_differ_box": [
+      1452,
+      1171,
+      1485,
+      1205
+     ],
+     "px_that_differ": 546,
+     "px_of_the_blooms_colour_today": 302,
+     "px_of_the_blooms_colour_in_the_offer": 0,
+     "bloom_whole_in_the_window": true
+    }
+   ]
+  },
+  {
+   "window": "wide",
+   "today": "out/work/floors/pillars-today-wide-ab/courtyard-wide-at-one-through-the-door.png",
+   "the_offer": "out/work/floors/pillars-offer-wide-ab/courtyard-wide-at-one-through-the-door.png",
+   "sha256_today": "d2fc5ef7a4d012396c647010e7cbaa9910508830f96cf06513da3f4fa40eda8f",
+   "sha256_of_the_offer": "d1d6ea1b81b4a4577f787bd53e99605a42c91d2632ee22a1623cd340dfb2bc63",
+   "made_today": "node tests/world/floors/dev/courtyard-still.mjs --windows wide --toward 0,1 --share 1 --seconds 20 --packed",
+   "made_the_offer": "node tests/world/floors/dev/courtyard-still.mjs --windows wide --toward 0,1 --share 1 --seconds 20 --offer out/work/floors/pillars --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 115,
+   "bodies": 5,
+   "rider": {
+    "x": 0,
+    "y": -7.533333333333326
+   },
+   "view": {
+    "x": 0,
+    "y": -8.37887497546818,
+    "w": 24,
+    "h": 13.5
+   },
+   "px_a_L": 80.0,
+   "px_in_which_the_stills_differ": 120,
+   "px_in_which_they_differ_away_from_a_toned_bloom": 0,
+   "pillars_in_the_window": [
+    {
+     "pillar": 0,
+     "picture": "solid_pillar_a",
+     "at_px": [
+      360.0,
+      610.3
+     ],
+     "picture_box_px": [
+      307,
+      507,
+      411,
+      637
+     ],
+     "whole_in_the_window": true
+    },
+    {
+     "pillar": 1,
+     "picture": "solid_pillar_b",
+     "at_px": [
+      1560.0,
+      610.3
+     ],
+     "picture_box_px": [
+      1508,
+      516,
+      1610,
+      637
+     ],
+     "whole_in_the_window": true,
+     "bloom_toned": "yellow",
+     "bloom_box_px_by_the_facts_view": [
+      1515.3,
+      610.1,
+      1533.2,
+      622.2
+     ],
+     "px_that_differ_box": [
+      1515,
+      607,
+      1534,
+      620
+     ],
+     "px_that_differ": 120,
+     "px_of_the_blooms_colour_today": 40,
+     "px_of_the_blooms_colour_in_the_offer": 1,
+     "bloom_whole_in_the_window": true
+    },
+    {
+     "pillar": 4,
+     "picture": "solid_pillar_b",
+     "at_px": [
+      -40.0,
+      210.3
+     ],
+     "picture_box_px": [
+      -92,
+      116,
+      10,
+      237
+     ],
+     "whole_in_the_window": false,
+     "bloom_toned": "yellow",
+     "bloom_box_px_by_the_facts_view": [
+      -84.7,
+      210.1,
+      -66.8,
+      222.2
+     ]
+    },
+    {
+     "pillar": 5,
+     "picture": "solid_pillar_c",
+     "at_px": [
+      1960.0,
+      210.3
+     ],
+     "picture_box_px": [
+      1909,
+      148,
+      2009,
+      236
+     ],
+     "whole_in_the_window": false,
+     "bloom_toned": "violet",
+     "bloom_box_px_by_the_facts_view": [
+      1984.2,
+      181.7,
+      2003.7,
+      202.0
+     ]
+    }
+   ]
+  },
+  {
+   "window": "wide",
+   "today": "out/work/floors/pillars-today-wide-c/courtyard-wide-at-one-through-the-door.png",
+   "the_offer": "out/work/floors/pillars-offer-wide-c/courtyard-wide-at-one-through-the-door.png",
+   "sha256_today": "665ff03e0d3690552ad8efc4ff5dbc64121009a6c148942e44eda33697f6f4be",
+   "sha256_of_the_offer": "25127ba1b44a3b36518ba6fa6853573940cb02e78864baac70fff2238fdd8ba7",
+   "made_today": "node tests/world/floors/dev/courtyard-still.mjs --windows wide --toward 2 --share 0.6 --seconds 20 --packed",
+   "made_the_offer": "node tests/world/floors/dev/courtyard-still.mjs --windows wide --toward 2 --share 0.6 --seconds 20 --offer out/work/floors/pillars --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 98,
+   "bodies": 4,
+   "rider": {
+    "x": 4.525483399593903,
+    "y": 4.525483399593903
+   },
+   "view": {
+    "x": 4.741508038024637,
+    "y": 4.201508038024637,
+    "w": 24,
+    "h": 13.5
+   },
+   "px_a_L": 80.0,
+   "px_in_which_the_stills_differ": 208,
+   "px_in_which_they_differ_away_from_a_toned_bloom": 0,
+   "pillars_in_the_window": [
+    {
+     "pillar": 2,
+     "picture": "solid_pillar_c",
+     "at_px": [
+      1180.7,
+      803.9
+     ],
+     "picture_box_px": [
+      1129,
+      742,
+      1230,
+      830
+     ],
+     "whole_in_the_window": true,
+     "bloom_toned": "violet",
+     "bloom_box_px_by_the_facts_view": [
+      1204.9,
+      775.3,
+      1224.3,
+      795.6
+     ],
+     "px_that_differ_box": [
+      1206,
+      777,
+      1227,
+      798
+     ],
+     "px_that_differ": 208,
+     "px_of_the_blooms_colour_today": 106,
+     "px_of_the_blooms_colour_in_the_offer": 0,
+     "bloom_whole_in_the_window": true
+    },
+    {
+     "pillar": 3,
+     "picture": "solid_pillar_a",
+     "at_px": [
+      -19.3,
+      803.9
+     ],
+     "picture_box_px": [
+      -73,
+      701,
+      31,
+      831
+     ],
+     "whole_in_the_window": false
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The pillars' repeat, today beside an offer by script, LA1.3, the iPad at the closer start and the computer at the whole view, main c1274b26 - 2162x4373.jpg",
+   "bytes": 2867141,
+   "quality": 92,
+   "size": [
+    2162,
+    4373
+   ]
+  }
+ ],
+ "the_panels_cuts": [
+  {
+   "window": "ipad",
+   "cut_px": [
+    1088,
+    138,
+    1728,
+    638
+   ]
+  },
+  {
+   "window": "ipad",
+   "cut_px": [
+    1088,
+    935,
+    1728,
+    1435
+   ]
+  },
+  {
+   "window": "wide",
+   "cut_px": [
+    0,
+    382,
+    1920,
+    762
+   ]
+  },
+  {
+   "window": "wide",
+   "cut_px": [
+    860,
+    586,
+    1500,
+    986
+   ]
+  }
+ ]
+}

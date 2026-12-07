@@ -42,6 +42,16 @@ export interface DecalKind {
    * (paving: its slabs keep LA1's set on a corner), or 'none' (painted with a side to it: only mirrored).
    */
   readonly turns: 'any' | 'quarter' | 'none';
+  /**
+   * Each picture of the kind at a size of its own: the least and the greatest share of the sides it was painted at,
+   * a cell's by a number of its own (layout.ts). None: as painted. The small stones and the flowers name it (TUFT).
+   */
+  readonly sizes?: readonly [number, number];
+  /**
+   * A kind that is not turned leans: at most this far either way, in radians, a cell's by a number of its own
+   * (layout.ts). None: upright. The small stones and the flowers name it (TUFT).
+   */
+  readonly lean?: number;
   /** How solid it is drawn, 0 to 1: under 1 the grass under it shows through. */
   readonly alpha: number;
   /** Frames of which one lies under it at its own place, turned any way (the worn earth under a group of paving). */
@@ -153,12 +163,37 @@ const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'pa
  * same field of 40 tiles a side); drawn as painted the lots are smaller, fewer lie too near another, and 0.580
  * hold one. No hand was laid on the lay for it (`tries` and `apartL` stand): `share` alone says what lies, 0.73,
  * from 0.65, whose 0.65 x 0.79 = 0.513 already stood 0.047 under what lay.
+ * THE TUFTS NOT ALL ALIKE (blind reading 3, reader 8: the same small flower tuft marked as a repeat, the yellow one 6
+ * to 10 times in a picture, the violet 2 to 8 times, one group of four pebbles four times; the lead's ruling of Dec
+ * 7, 2026, 1:35 AM MT: "the cure that costs no byte first (size by the number of the cell, a small lean, the violet
+ * named as often as the yellow), on ONE sheet before it is cut in"; the lead on that sheet, 2:33 AM MT: "Q1 YES, the
+ * least size about 0.8 of the painted size (the violet no longer a speck) ... cut it in"). The same cells hold a tuft
+ * as before, each still as painted or mirrored by its cell's number; the same six pictures, no byte of the pack.
+ * PICK (TUFT and the flowers' row), none a number of the game:
+ *  - `sizes`: 0.8 to 1 of the painted sides (the least by the lead's ruling), never larger than painted (at the
+ *    closer start a tuft is already drawn larger than it was cut, and a larger one is softer);
+ *  - `lean`: 0.2 radians either way (about 11 degrees): a flower still stands and a stone's shade still falls its way;
+ *  - the flowers' row names the violet as often as the yellow (until Dec 7, 2026 the yellow twice of three).
+ * tests/world/floors/tufts.test.ts holds the row and that the cut moved the tufts alone.
+ * TWO PICTURES OF TUFTS MORE (the same finding of blind reading 3; the lead's ruling of Dec 7, 2026, 2:33 AM MT,
+ * "two or three more pictures of tufts on ONE sheet first", and on that sheet, 5:44 AM MT: "the two violet tufts (4)
+ * and the six cobbles (6) are cut in, the yellow crescent stays out"): `flowers_violet_b` and `stones_e`, cut by
+ * assets-src/floor-la1/make.py from the take of tufts at their kin's scale. Two frames more for land 1's pack.
+ * PICK (the two rows' order, none a number of the game):
+ *  - the flowers' row is the row of two said twice with the new violet in the second violet place: a cell of
+ *    flowers keeps its colour (the lay takes a cell's picture by its number over the row's length, layout.ts,
+ *    spotOf), a yellow cell holds the picture it held, the violet is still named as often as the yellow, and of the
+ *    violet cells half hold the new picture;
+ *  - the small stones' row names the new scatter last: five pictures, each in a fifth of the stones' cells, so
+ *    nearly every scatter of the field takes another picture than it had (as on the sheet the lead looked at).
+ * tests/world/floors/tufts.test.ts holds both rows and that this cut changed pictures alone.
  */
+const TUFT = { sizes: [0.8, 1], lean: 0.2 } as const;
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },
   PAVING,
-  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
-  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
+  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'stones_e'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1, ...TUFT },
+  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow', 'flowers_violet_b'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1, ...TUFT },
 ];
 
 /**
@@ -247,6 +282,23 @@ export const BREAK = { burstShare: 0.2, fadeShare: 0.5 } as const;
  * than the stone, so that it darkens the grass at its foot and is not seen as a shape of its own.
  */
 export const SOLID_SHADOW = { wide: 1.15 } as const;
+
+/**
+ * How wide the contact shadow of a Walled Courtyard's PILLAR is, as a share of its painted body's width: a value
+ * of its own (the lead's ruling of Dec 7, 2026, 10:39 AM MT, after his look at the sheet of the widths: "width
+ * 1.9 for the pillar alone ... a WORKING PICK"; at `SOLID_SHADOW.wide` the pillar "sits like a sticker", one
+ * step narrower than this is "too faint to tell", one wider "a stain of its own"). The plan gives a contact
+ * shadow for the rider alone (game-plan/BALANCE-feel.md l.216: "Shadows are for grounding, not substitutes for
+ * outline contrast") and no width for a pillar: THE WIDTH IS THE BUILD'S PICK. The fallen block, the pikes and
+ * every other solid keep `SOLID_SHADOW.wide`.
+ * TWO FAULTS THAT STAY, named with the ruling: the shadow is the plan's oval and the pillar's base a square block
+ * seen cornerwise, so the dark shows as two wings beside the base and not before its near corner; and it darkens
+ * the lit side of the pillar as much as the far side.
+ * WHO LAYS IT (the lead's ruling of Dec 7, 2026, 11:18 AM MT, on the builder's finding that a danger mark
+ * across the shadow was dimmed by it): the GROUND's painter, flat with the ground and under every mark and
+ * every body (solids.ts, pillarShadows; index.ts, paintGround); the pillar's own painter lays none.
+ */
+export const PILLAR_SHADOW = { wide: 1.9 } as const;
 
 /**
  * The map walls of land 1 (kit/addenda/016-the-hold-under-the-strip.md, rule 6; game-plan/BALANCE-feel.md

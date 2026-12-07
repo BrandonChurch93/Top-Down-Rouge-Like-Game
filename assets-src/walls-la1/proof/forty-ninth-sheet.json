@@ -1,0 +1,393 @@
+{
+  "made": "python3 assets-src/walls-la1/proof49.py",
+  "tree": "565e3fad901034e1d9b1e9a36bc8b1bd42c2af56",
+  "main": "82bb60995024b81c7349015be89c2c66b506280a",
+  "windows": {
+    "wide": {
+      "size": [
+        1920,
+        1080
+      ],
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 232,
+      "rider": {
+        "x": 0,
+        "y": 15.327999999999966
+      },
+      "view": {
+        "x": 0,
+        "y": 14.4375,
+        "w": 18,
+        "h": 10.125
+      },
+      "bodies": 8,
+      "pictures_drawn": 234,
+      "sha256": {
+        "was": "dda80f2a025f5cdc1f56ee0b977640194e44e957df9b2bcc4d38e19c3d939d65",
+        "cut": "fad4430cf1ff01aa45497acb8714c0b7c7b88fdaaf02278634471d573403d42b"
+      },
+      "stills_made": {
+        "was": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view --offer out/work/floors/threshold-was --packed",
+        "cut": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view"
+      },
+      "px_that_differ": 5476,
+      "box_of_all_that_differs": [
+        852,
+        1005,
+        1067,
+        1041
+      ],
+      "the_gate_by_the_state_px": {
+        "px_per_L": 106.67,
+        "x": 960.0,
+        "half": 186.67,
+        "deep": 80.0,
+        "y": 1000.0
+      },
+      "middles": {
+        "the_threshold_as_it_was": {
+          "hue_degrees": 33.3,
+          "lightness": 0.3676,
+          "saturation": 0.0897,
+          "colour": [
+            101,
+            95,
+            88
+          ],
+          "px": 5476
+        },
+        "the_threshold_cut": {
+          "hue_degrees": 37.5,
+          "lightness": 0.3412,
+          "saturation": 0.1649,
+          "colour": [
+            101,
+            92,
+            72
+          ],
+          "px": 5476
+        },
+        "the_stones_beside_it": {
+          "hue_degrees": 35.7,
+          "lightness": 0.3549,
+          "saturation": 0.2319,
+          "colour": [
+            112,
+            98,
+            69
+          ],
+          "px": 12256
+        },
+        "the_bare_ground": {
+          "hue_degrees": 37.0,
+          "lightness": 0.4961,
+          "saturation": 0.4667,
+          "colour": [
+            182,
+            140,
+            70
+          ],
+          "px": 9947
+        },
+        "the_pale_of_the_stones_beside_it": {
+          "hue_degrees": 27.3,
+          "lightness": 0.5745,
+          "saturation": 0.1814,
+          "colour": [
+            169,
+            147,
+            127
+          ],
+          "px": 3077
+        }
+      },
+      "the_threshold_against_the_stones_and_the_bare_ground": {
+        "was": {
+          "saturation_on_the_way_from_the_stones_0_to_the_bare_ground_1": -0.606,
+          "lightness_less_the_stones": 0.0127,
+          "hue_less_the_stones_degrees": -2.4,
+          "share_of_its_px_stronger_in_colour_than_the_stones_middle": 0.0374,
+          "the_far_half": {
+            "hue_degrees": 30.0,
+            "lightness": 0.3686,
+            "saturation": 0.0783,
+            "colour": [
+              100,
+              94,
+              86
+            ],
+            "px": 2723,
+            "share_stronger_than_the_stones_middle": 0.0165
+          },
+          "the_near_half": {
+            "hue_degrees": 40.0,
+            "lightness": 0.3667,
+            "saturation": 0.1048,
+            "colour": [
+              104,
+              98,
+              91
+            ],
+            "px": 2753,
+            "share_stronger_than_the_stones_middle": 0.0581
+          }
+        },
+        "cut": {
+          "saturation_on_the_way_from_the_stones_0_to_the_bare_ground_1": -0.285,
+          "lightness_less_the_stones": -0.0137,
+          "hue_less_the_stones_degrees": 1.8,
+          "share_of_its_px_stronger_in_colour_than_the_stones_middle": 0.2663,
+          "the_far_half": {
+            "hue_degrees": 35.4,
+            "lightness": 0.3333,
+            "saturation": 0.1543,
+            "colour": [
+              100,
+              89,
+              70
+            ],
+            "px": 2723,
+            "share_stronger_than_the_stones_middle": 0.2387
+          },
+          "the_near_half": {
+            "hue_degrees": 42.4,
+            "lightness": 0.349,
+            "saturation": 0.1771,
+            "colour": [
+              103,
+              94,
+              76
+            ],
+            "px": 2753,
+            "share_stronger_than_the_stones_middle": 0.2935
+          }
+        }
+      },
+      "the_rows_halved_at": 1023,
+      "shown": {
+        "box": [
+          649,
+          780,
+          1269,
+          1080
+        ],
+        "cut": [
+          646,
+          910,
+          1273,
+          1080
+        ]
+      },
+      "the_field_read_over_row": 912
+    },
+    "phoneUpright": {
+      "size": [
+        1179,
+        2556
+      ],
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 232,
+      "rider": {
+        "x": 0,
+        "y": 15.327999999999966
+      },
+      "view": {
+        "x": 0,
+        "y": 9.561352327542147,
+        "w": 9.168752430225203,
+        "h": 19.877295344915705
+      },
+      "bodies": 10,
+      "pictures_drawn": 235,
+      "sha256": {
+        "was": "cf286de597560192b66a7bee60c64d94af20482a958fe94dc37cdfe5d9346c99",
+        "cut": "8d95f928fb17e47130d35135b68824abf0a20261c7f917ca66ec086bae87f6d6"
+      },
+      "stills_made": {
+        "was": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view --offer out/work/floors/threshold-was --packed",
+        "cut": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view"
+      },
+      "px_that_differ": 8093,
+      "box_of_all_that_differs": [
+        459,
+        2466,
+        719,
+        2509
+      ],
+      "the_gate_by_the_state_px": {
+        "px_per_L": 128.59,
+        "x": 589.5,
+        "half": 225.03,
+        "deep": 96.44,
+        "y": 2459.56
+      },
+      "middles": {
+        "the_threshold_as_it_was": {
+          "hue_degrees": 32.5,
+          "lightness": 0.3627,
+          "saturation": 0.0901,
+          "colour": [
+            98,
+            93,
+            88
+          ],
+          "px": 8093
+        },
+        "the_threshold_cut": {
+          "hue_degrees": 37.5,
+          "lightness": 0.3392,
+          "saturation": 0.1667,
+          "colour": [
+            98,
+            90,
+            72
+          ],
+          "px": 8093
+        },
+        "the_stones_beside_it": {
+          "hue_degrees": 36.0,
+          "lightness": 0.351,
+          "saturation": 0.2346,
+          "colour": [
+            111,
+            97,
+            68
+          ],
+          "px": 13134
+        },
+        "the_bare_ground": {
+          "hue_degrees": 37.0,
+          "lightness": 0.4902,
+          "saturation": 0.4661,
+          "colour": [
+            179,
+            138,
+            69
+          ],
+          "px": 7582
+        },
+        "the_pale_of_the_stones_beside_it": {
+          "hue_degrees": 27.6,
+          "lightness": 0.5843,
+          "saturation": 0.1867,
+          "colour": [
+            172,
+            149,
+            130
+          ],
+          "px": 3301
+        }
+      },
+      "the_threshold_against_the_stones_and_the_bare_ground": {
+        "was": {
+          "saturation_on_the_way_from_the_stones_0_to_the_bare_ground_1": -0.624,
+          "lightness_less_the_stones": 0.0117,
+          "hue_less_the_stones_degrees": -3.5,
+          "share_of_its_px_stronger_in_colour_than_the_stones_middle": 0.0327,
+          "the_far_half": {
+            "hue_degrees": 30.0,
+            "lightness": 0.3667,
+            "saturation": 0.0776,
+            "colour": [
+              100,
+              94,
+              86
+            ],
+            "px": 3946,
+            "share_stronger_than_the_stones_middle": 0.015
+          },
+          "the_near_half": {
+            "hue_degrees": 36.5,
+            "lightness": 0.3588,
+            "saturation": 0.1034,
+            "colour": [
+              97,
+              92,
+              89
+            ],
+            "px": 4147,
+            "share_stronger_than_the_stones_middle": 0.0497
+          }
+        },
+        "cut": {
+          "saturation_on_the_way_from_the_stones_0_to_the_bare_ground_1": -0.293,
+          "lightness_less_the_stones": -0.0118,
+          "hue_less_the_stones_degrees": 1.5,
+          "share_of_its_px_stronger_in_colour_than_the_stones_middle": 0.2537,
+          "the_far_half": {
+            "hue_degrees": 36.0,
+            "lightness": 0.3333,
+            "saturation": 0.1533,
+            "colour": [
+              100,
+              89,
+              71
+            ],
+            "px": 3946,
+            "share_stronger_than_the_stones_middle": 0.2266
+          },
+          "the_near_half": {
+            "hue_degrees": 40.0,
+            "lightness": 0.3471,
+            "saturation": 0.1814,
+            "colour": [
+              97,
+              91,
+              75
+            ],
+            "px": 4147,
+            "share_stronger_than_the_stones_middle": 0.2795
+          }
+        }
+      },
+      "the_rows_halved_at": 2487,
+      "shown": {
+        "box": [
+          279,
+          2256,
+          899,
+          2556
+        ],
+        "cut": [
+          276,
+          2386,
+          903,
+          2556
+        ]
+      },
+      "the_field_read_over_row": 2355
+    }
+  },
+  "fault": "1. ONE THING READS AS ANOTHER, THE CUT: behind the bars and in their shade the cut threshold is a dull olive brown with green stains; at 100 percent it reads as trodden earth or a mossed floor as much as a stone step, and on the wide window it is hard to find at all. As it was it reads as stone at once, but as the cleanest and greyest stone of the wall, a lilac grey that no block beside it has. 2. DOES NOT MATCH, THE STONES BESIDE IT: by the middle the cut is the greyer and a little the darker of the two (the measures), so the fault as the 48th sheet named it, warmer than the stones beside it and near the bare ground's brown, is not borne by the middles: the bare ground is far lighter and far stronger in colour. What the eye sets the threshold against is the blocks' lit tops, pale and pinkish: against those the cut is yellower and darker, and it lies nearer the dark grass before the gate than any block does. 3. FLAT MATERIAL: neither threshold has what makes the wall's blocks read as stone, a lit top edge and a dark joint. The cut's stains break its face but give it no joint the eye can follow at 100 percent. 4. BLURRY WHERE IT SHOULD BE SHARP: at 200 percent the flags of both are soft where the blocks beside them are crisp; the tone moved the colour, not the grain. 5. VISIBLE EDGE: the near edge is as straight as before under the iron's lowest rail, in both; the scene's weeds stand on that line. 6. THE PAGE ITSELF: the lower gate lies at the foot of the window in the wall's own shade, so the two thresholds are set side by side in shade alone; the upper gate, in the light, is on the 48th sheet and not here. No body is in the picture.",
+  "stills_tree": "77debe4dadbf812a456fd66e911e8f9ea544c167",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "as_it_was": {
+    "as_it_was": {
+      "before": "aa7a56e94bc7d9168baa6a36df03a1cd775a57a1",
+      "the_pieces_that_differ_are_the_same_bytes_as_git_holds_at_before": true
+    },
+    "files_that_differ_from_the_kept": [
+      "run_low.png",
+      "run_low_1.png",
+      "run_low_2.png",
+      "run_top.png",
+      "run_top_1.png",
+      "run_top_2.png"
+    ]
+  },
+  "files_that_differ_between_the_two_trees": [
+    "assets-src/walls-la1/proof49.py"
+  ],
+  "sheet": {
+    "file": "Dusk Knight - Working - The lower gate's threshold as it was beside the cut, with the stones beside it, land 1, the wide window and the upright phone, main 82bb6099 - forty-ninth sheet - 1510x4522.jpg",
+    "bytes": 1929341,
+    "quality": 92,
+    "size": [
+      1510,
+      4522
+    ]
+  }
+}
