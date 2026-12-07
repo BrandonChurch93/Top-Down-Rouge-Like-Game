@@ -1,3 +1,84 @@
+## Dec 6, 2026, 10:35 PM MT: O902 IS CURED (the lead's ruling of 10:05 PM): through a warning the camera aims at the knight held inside the map's walls; from the lock it goes once to the locked centre
+
+Branch `agent/rider-field-o447`, two commits over T (25402fd2): the RED 29f6bdf9, then the cure with this
+report. MANIFEST not moved. Never rebased, never forced. Free disk 3456 MB (MEASURED, `df -m`, 10:19 PM).
+For the round after T55: IT MOVES EVERY STORED RIDE WITH A FIGHT (the view of a warning and of the ticks after
+a lock, and two new keys of the camera's own part; STATED, by the code; no stored ride was made anew by me).
+
+THE MEASURE BEFORE (a probe of mine on main 6315bbcc, never committed; STATED, no test holds a figure of it)
+- 15 of the 16 stored rides played from their own inputs (ends equal; la1-5 wide not run) and the scene
+  builder's Runner ride made anew (LA1.6, wide, seed 20261202, r 9, lock at tick 12,780): 25 warnings.
+- In 22 of the 25 the would-be spot (state.boss.ring through the warning) jumps over 0.5 L between two ticks,
+  1 to 4 times a warning (the largest 4.94 L; the Runner's 3 times, 2.53 L at tick 12,713). The drawn ring
+  glides after it (0.133 L a tick at r 6, 0.233 at r 9) and the camera stood on the drawn ring to the bit,
+  as addendum 007 rule 6 ordered: the shown offset travels 3.3 to 12.8 L in a warning to end 0.1 to 4.8 L
+  from where it began. In the wide window the picture moves against him by 8.7 px a tick (the Runner 14.9).
+- A player meets it at 5:00 of LA1.1 (the first fight, tick 18,000). It is not the Runner's alone.
+- The cause is no fault of one module: the nearest free spot is a saw (it flips sides of a prop as he passes),
+  and the rule laid the picture on it.
+
+THE RULING (the lead, 10:05 PM): "through the warning the camera aims at the knight held inside the maps walls
+and takes no props slide; from the lock it goes ONCE to the locked centre at the glides own length. THE COST
+TAKEN: in the warning the faint ring may stand off the pictures middle by its slide (your figure: at most
+2.12 L) until the lock plus 11 ticks. ... you copy the walls hold from your own field.bounds, with the test on
+the real loop that holds your aim equal to the bosss would-be spot where no prop is in reach".
+
+WHAT IS BUILT (src/sim/rider/index.ts alone; the header's "The aim at a ring")
+- `heldInWalls`: the knight where a ring round him lies whole inside the walls (and on a map with none); else
+  the nearest place that keeps the radius and boss_arena_band_L from every wall (the line midway where two
+  walls are nearer than the ring is wide), and, where that leaves a part of his body outside the ring, the
+  place the radius less rider_body_radius_L from him toward it. A TWIN of the boss's ringSpot with no prop
+  (its wallRoom, its EDGE): whoever moves the one moves the other; the last clause below holds them equal.
+- `glideOf`: the boss's glide's own length a tick, of the same three names. No number is new.
+- camera(): through a warning the aim (cam.ax, cam.ay) is heldInWalls; of the boss's offset only whether the
+  fight writes one is read. From the lock the aim's slip from the locked centre (cam.slip, begun from the
+  warning's last aim, cam.faint) shrinks by glideOf a tick and is gone; then the aim is the centre.
+- What stands on the aim follows it and is otherwise untouched: the window's stand, the held ring's stand of
+  addendum 019 (his place across the floor is read from the aim) and the upright phone's top stop.
+
+THE PICKS (2, marked in src/sim/rider/index.ts, the header)
+1. A FIGHT THAT WRITES NO SHOWN SPOT (a lord's: its ring rides on him, held by no wall) is aimed at the knight
+   unheld through its warning, as before, so that the aim and the ring that locks are one place at the lock.
+2. A RING FIRST SEEN LOCKED is aimed at its centre at once, as before.
+
+THE TESTS (red first: 29f6bdf9, the two files alone, MEASURED 10:17 PM: 36 tests, 27 failed, 9 passed)
+- tests/sim/rider/camera-warning-aim.test.ts (new, 20): in every window of the plan's table of shapes: the
+  drawn ring saws from side to side and the aim is his place to the bit; the view of a warning and of the
+  fight after it is to the bit that of one whose drawn ring never left him; the one way from the lock (from
+  him, each tick nearer by the glide's length, there in the slide's own ticks, at rest while he rides on).
+  The walls: one wall, a corner, two walls nearer than the ring, his body at the wall, the hold moves by no
+  more than his step. Not red before the cure, as they hold what stays: a lord's fight; a ring first seen
+  locked; THE REAL LOOP: on the first walled level of the first land (the courtyard), through the first
+  fight's warning, on every tick after the first the aim is the boss's own exported ringSpot given no solid,
+  to the bit, and is held off him by a wall (he rides along the wall through it; the old offset stood on
+  that spot too, so the clause holds the twin and was no red).
+- tests/sim/rider/camera-shown.test.ts: its four kinds of clause that held the rectangle ON THE DRAWN RING in
+  a warning hold it ON HIM, and after the lock on its one way; no clause is dropped.
+
+MEASURED on this tree, ONE run, alone but for one python read of a second and file reads (10:19:59 to
+10:34:47 PM MT, niced, /tmp/o-box/g1.sh):
+- tsc --noEmit: exit 0.
+- vitest tests/sim/rider tests/sim/field: 97 files, 97 passed; 2059 tests: 2058 passed, 0 failed, 1 expected
+  fail; 650 s.
+- THE OTHER OWNERS' RING TESTS, read and not touched (tests/scenes/level/ring-spot, ring-fence-cut,
+  warning-seen, seam-18; tests/sim/boss/ringshown, pose; tests/sim/integration/ring-frame, ring-shown,
+  run-wall, run-wide, run-wide-block, run-held): 12 files, 11 passed, 1 failed; 134 tests: 114 passed,
+  1 failed, 19 skipped; 200 s. THE ONE RED IS THE SCENE BUILDER'S and falls by the ruling:
+  tests/scenes/level/ring-spot.test.ts l.179, "... the drawn ring ... lies on the camera's aim on every tick
+  ..." (it reads cam.ax, cam.ay). Its owner turns it or says no; I touched nothing of it. The bed's cut counts
+  (run-wide, run-wide-block, run-held, run-wall) PASS: the drawn ring's cut in a warning did not rise there.
+- npm run build: exit 0.
+NOT RUN: the whole `npm test` (about 96 minutes); every stored ride's replay (they move; made anew on the
+lead's join); any test of another owner not named above.
+UNKNOWN: whether a still or a film of a warning looks right; no picture was made.
+
+O442, MEASURED ANEW ON MAIN 6315bbcc (a probe; STATED) AND RULED (the lead, 10:11 PM): IT STANDS, NO CURE
+- Sideways phone, three r 6 fights, 12,722 fight ticks at 1.25: the floor's top under the top strip in 7,780
+  ticks (61 %), at most 0.63 L; its foot past the window's bottom in 11,165 (88 %), at most 1.27 L; the knight
+  under a strip or a plate in 0; the rim under a plate of the tray below the strip in 0 ticks.
+- It is addendum 019's held frame as laid (rule 2, rule 6 (b)); BALANCE-feel.md l.85 names the ring clipped
+  there and 1.46 as the other cap. The lead: the half "under the slots" closes; the cap is the plan's.
+
 ## Dec 6, 2026, 9:47 PM MT: T IS BUILT (the lead's ruling of 9:19 PM): at a let-go he keeps the way he had rider_stop_s before his last sample
 
 Branch `agent/rider-field-o447`, two commits over 51173862 (the RED, then the cure with this report). MANIFEST

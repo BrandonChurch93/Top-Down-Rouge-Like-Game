@@ -104,9 +104,9 @@ const KEPT_ALIVE_HP = 1;
  *  - zoom, onX, onY: the zoom and the ring's weight on each axis as the last tick wrote them. A weight is 0
  *    when the rectangle stands on the field camera and 1 when it stands on the ring.
  *  - zoomFrom, zoomTo, onXFrom, onXTo, onYFrom, onYTo, easeAt: the ease that runs, and the tick it counts from.
- *  - ax, ay: the ring's shown spot the rectangle stands on; kept after the fight, for the way back. The
- *    camera's aim: the spot the ring is drawn at, to the bit (kit/addenda/007, rule 6), with the knight's
- *    room and without it.
+ *  - ax, ay: the camera's aim at a ring, the spot the rectangle stands on; kept after the fight, for the
+ *    way back. Through a warning the knight held inside the map's walls, from the lock on its way to the
+ *    locked centre and then the centre ("The aim at a ring" below), with the knight's room and without it.
  *  - up: how far the rectangle's middle stands above that spot: for the knight's room (kit/addenda/018:
  *    half the room shown), and at a standard ring held at the cap for his place across the floor
  *    (kit/addenda/019, rule 2; under nothing where the spot stands above the rectangle's middle). Set on
@@ -143,6 +143,64 @@ interface CameraOwn {
    */
   lift?: number;
   liftAt?: number;
+  /** The aim of the last tick was a warning's (the ring not locked): the lock's first tick starts the one way from it. */
+  faint?: true;
+  /** From a locked ring's centre to the aim, while the aim is on its one way there after the lock (camera, "The aim at a ring"). */
+  slip?: Vec;
+}
+
+/**
+ * The boss's rounding of a place at a wall (src/sim/boss/index.ts, EDGE), said again here so that the two
+ * sums are one to the bit. No number of the game: a guard of the arithmetic.
+ */
+const HOLD_EDGE = 1 / (1 << 30);
+
+/** Where a ring's middle may lie along one way of the map to keep `margin` from both walls (the boss's wallRoom). */
+function wallRoom(least: number | null, most: number | null, margin: number): { lo: number; hi: number } {
+  const lo = least === null ? -Infinity : least + margin;
+  const hi = most === null ? Infinity : most - margin;
+  if (lo <= hi) return { lo, hi };
+  const mid = (least! + most!) / 2;
+  return { lo: mid, hi: mid };
+}
+
+/**
+ * THE KNIGHT HELD INSIDE THE MAP'S WALLS, as a ring of radius `r` round him is (kit/addenda/007, rule 5; the
+ * boss's ringSpot with no prop in reach, src/sim/boss/index.ts: "Kept always: the knight is not moved and
+ * his whole body is inside the ring's wall ... Kept next: the ring lies whole inside the map's walls,
+ * measured at the outer edge of its band"): his own place where a ring round him lies whole inside the walls
+ * (and on a map with none, state.field.bounds unset); else the nearest place that keeps the radius and
+ * boss_arena_band_L from every wall, and, where that place would leave a part of his body outside the ring,
+ * the place nearest it that holds him whole (the radius less rider_body_radius_L from him).
+ * A TWIN OF THE BOSS'S SUM, by the lead's ruling of Dec 6, 2026, 10:05 PM MT ("you copy the walls hold from
+ * your own field.bounds, with the test on the real loop that holds your aim equal to the bosss would-be spot
+ * where no prop is in reach"): tests/sim/rider/camera-warning-aim.test.ts holds the two equal on a walled
+ * level's own warning. Whoever moves the one moves the other.
+ */
+function heldInWalls(state: State, ctx: Ctx, r: number): Vec {
+  const knight = state.rider.pos;
+  const bounds = state.field.bounds;
+  if (bounds === undefined) return { x: knight.x, y: knight.y };
+  const margin = r + proseNumber('boss_arena_band_L');
+  const x = wallRoom(bounds.x0, bounds.x1, margin);
+  const y = wallRoom(bounds.y0, bounds.y1, margin);
+  const first = { x: Math.min(x.hi, Math.max(x.lo, knight.x)), y: Math.min(y.hi, Math.max(y.lo, knight.y)) };
+  const nearest = hypot(first.x - knight.x, first.y - knight.y);
+  const most = Math.max(0, r - ctx.data.number('rider_body_radius_L'));
+  if (nearest > Math.max(0, r - ctx.data.number('boss_arena_slide_keep_inside_L')) + HOLD_EDGE && nearest > most + HOLD_EDGE) {
+    return { x: knight.x + ((first.x - knight.x) / nearest) * most, y: knight.y + ((first.y - knight.y) / nearest) * most };
+  }
+  return first;
+}
+
+/**
+ * The length the camera's aim goes in a tick on its one way to a locked ring's centre: the boss's glide's own
+ * (src/sim/boss/index.ts, glideRing: knight_ride_speed_L_s x (the ring's radius less
+ * boss_arena_slide_keep_inside_L) / boss_arena_slide_keep_inside_L, a tick's share of it). No new number.
+ */
+function glideOf(ctx: Ctx, r: number): number {
+  const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
+  return (ctx.data.number('knight_ride_speed_L_s') * (r - keep)) / keep / ctx.data.stepHz;
 }
 
 /**
@@ -277,16 +335,31 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    With the knight's room (BUILD-41A, at ringFit above and at the spot below) it is the box, the outer
  *    ring and the room above it, that stands in the rectangle: the ring's centre lies under the rectangle's
  *    by half the room shown.
- *  - The ring's shown spot (kit/addenda/007-a-ring-and-the-solids.md, rule 6: the faint ring and the
- *    camera's aim are one spot; the lead's order of Dec 3, 2026, 2:08 AM MT). The boss module writes its
- *    offset (state.boss.ringShownOff by Contract 3, state.boss.own.ringShownOff before it: the shown
- *    spot's offset for this tick, from the knight's place
- *    while the ring is not locked, from the locked centre once it is; the boss builder's mail of
- *    Dec 3, 2026, 1:58 AM MT), and the rectangle stands on that sum, not on the rules' ring (fight.ring
- *    is the wall's spot). The boss writes the same sum as own.ringShown for the scene, so the camera
- *    stands on the drawn ring to the bit on every tick. A ring that locks off the spot it was shown at is
- *    closed on by the boss's glide, a fixed length a tick: the camera takes no slip of its own and has no
- *    catch-up at a ring. Where no offset is written the offset is none.
+ *  - The aim at a ring (O902; the lead's ruling of Dec 6, 2026, 10:05 PM MT, which amends the camera's
+ *    clause of kit/addenda/007-a-ring-and-the-solids.md, rule 6, for the warning alone: "through the
+ *    warning the camera aims at the knight held inside the maps walls and takes no props slide; from the
+ *    lock it goes ONCE to the locked centre at the glides own length"). What was built before it (the
+ *    lead's order of Dec 3, 2026, 2:08 AM MT: the rectangle on the boss's shown spot, the drawn ring, to
+ *    the bit) was measured: the would-be spot of a warning is the nearest free spot, it jumps from one
+ *    side of a prop to the other as he rides by, and the picture went after it in 22 of 25 warnings
+ *    (work/reports/rider_field_builder.md, O902). So now:
+ *    THROUGH THE WARNING the aim is the knight, held inside the map's walls as the ring's own lock is
+ *    (heldInWalls above: the boss's would-be spot with no prop in reach, to the bit; a wall is straight
+ *    and the hold moves by no more than his step). No length of a prop's slide is read: of the boss's
+ *    offset (state.boss.ringShownOff by Contract 3, state.boss.own.ringShownOff before it) only whether
+ *    the fight writes one. THE COST THE RULING TAKES: the faint ring, which the scene draws at the boss's
+ *    shown spot (own.ringShown), may stand off the aim by its slide until the lock and the glide after.
+ *    FROM THE LOCK the aim goes once to the locked centre, from where the warning left it, the boss's
+ *    glide's own length a tick (glideOf above: at most the slide's own ticks), and rests on it: no
+ *    catch-up at a ring, and nothing of the knight's ride after the lock moves it.
+ *    PICK (kit/addenda/007-a-ring-and-the-solids.md, rule 6, as the ruling amends it, names the walls'
+ *    hold of every warning; a lord's ring rides on him and is held by no wall, src/sim/boss/lords, and its
+ *    fight writes no shown spot): a fight that writes no shown spot is aimed at the knight unheld through
+ *    its warning, as before the ruling, so that the aim and the ring that locks are one place at the lock.
+ *    To undo: drop `slides` in camera().
+ *    PICK (kit/addenda/007-a-ring-and-the-solids.md, rule 6, and the ruling name the way from a warning;
+ *    a ring first seen locked has none): it is aimed at its centre at once, as before. To undo: start a
+ *    slip from the knight there.
  *  - Where the ring does not fit at the cap (rule 5; l.176), in a window taller than wide (the upright
  *    phone): the zoom is the cap (1.00) and the rectangle is the field camera's, with no pull of the ring.
  *  - Where it does not fit at the cap in a window wider than tall (the manager's point 5 of 8:40 PM MT: a
@@ -410,13 +483,37 @@ function camera(state: State, ctx: Ctx, rides = true): void {
       onXTo = fit.fitsX ? 1 : ringShare;
       onYTo = fit.fitsY ? 1 : ringShare;
     } else followed = fit;
-    // The shown spot, as the boss's glide has it for this tick: the fight's own field (Contract 3, B12:
-    // BossFight.ringShownOff), and where the fight has none yet, the key of the boss's own part that held
-    // it before the contract did (its owner moves it from fight.own to the fight; README, "What each
-    // owner fills"). The field stands over the key.
-    const off = fight?.ringShownOff ?? placeOf(fight?.own.ringShownOff);
-    cam.ax = (ring.locked ? ring.x : r.pos.x) + (off !== null ? off.x : 0);
-    cam.ay = (ring.locked ? ring.y : r.pos.y) + (off !== null ? off.y : 0);
+    // THE AIM AT A RING (the lead's ruling of Dec 6, 2026, 10:05 PM MT, on O902; the header above, "The
+    // aim at a ring"). A fight whose ring slides carries the boss's shown spot (Contract 3, B12:
+    // BossFight.ringShownOff, and before the contract the key of the boss's own part, README, "What each
+    // owner fills"; the field stands over the key). Whether it carries one is all that is read of it: no
+    // length of the slide reaches the picture.
+    const slides = (fight?.ringShownOff ?? placeOf(fight?.own.ringShownOff)) !== null;
+    if (!ring.locked) {
+      // Through the warning: the knight, held inside the map's walls where the ring's own lock is held.
+      const at = slides ? heldInWalls(state, ctx, ring.r) : r.pos;
+      cam.ax = at.x;
+      cam.ay = at.y;
+      cam.faint = true;
+      delete cam.slip;
+    } else {
+      // From the lock: once to the locked centre, from where the warning left the aim, the glide's length
+      // a tick. A ring first seen locked is aimed at where it stands.
+      let slip = cam.faint === true ? { x: cam.ax - ring.x, y: cam.ay - ring.y } : cam.slip;
+      delete cam.faint;
+      if (slip !== undefined) {
+        const gap = hypot(slip.x, slip.y);
+        const step = glideOf(ctx, ring.r);
+        slip = gap > step && step > 0 ? { x: slip.x - (slip.x / gap) * step, y: slip.y - (slip.y / gap) * step } : undefined;
+      }
+      if (slip !== undefined) cam.slip = slip;
+      else delete cam.slip;
+      cam.ax = ring.x + (slip !== undefined ? slip.x : 0);
+      cam.ay = ring.y + (slip !== undefined ? slip.y : 0);
+    }
+  } else {
+    delete cam.faint;
+    delete cam.slip;
   }
   if (zoomTo !== cam.zoomTo || onXTo !== cam.onXTo || onYTo !== cam.onYTo) {
     cam.zoomFrom = cam.zoom;
@@ -448,8 +545,8 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   // the ring's middle by half the room this tick's zoom gives over the outer ring, so the outer ring's
   // lower edge lies on the lower edge of the HUD-clear rectangle and the room above the ring: all of it at
   // the box's zoom, "what room there is" at the cap, none while the zoom still holds no more than the ring.
-  // It is kept beside the spot (cam.up), not laid into it: the spot (cam.ax, cam.ay) stays the ring's shown
-  // spot to the bit, which the scene draws the ring at (kit/addenda/007, rule 6). Like the spot it is set
+  // It is kept beside the spot (cam.up), not laid into it: the spot (cam.ax, cam.ay) stays the camera's aim
+  // at the ring to the bit ("The aim at a ring" above). Like the spot it is set
   // anew on every tick of a ring and stands after it: so it grows with the ease in by no jump and goes out
   // with the ease back as the spot does.
   // PICK (the ruling speaks of a fit by the height; where the window holds the box with height to spare,
@@ -467,10 +564,10 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   // ring itself misses) and, across the floor, by what the frame lacks. It is kept as cam.up like the room,
   // so the ease in and the way back go to it and from it as before; in the warning the faint ring rides
   // with him, he is at its middle, and it is half the room.
-  // PICK (rule 2 says "the floor" and "the ring's lower edge"; a ring is drawn at its shown spot and its
-  // wall stands at the rules' ring, a glide apart at the most, addendum 007 rule 6): his place across the
-  // floor is read from the shown spot, the one the rectangle stands on, so the picture and the drawn ring
-  // are one frame on every tick. To undo: read it from fight.ring once the ring is locked.
+  // PICK (rule 2 says "the floor" and "the ring's lower edge"; the rectangle stands on the camera's aim,
+  // which is on its one way to the rules' ring for the slide's own ticks after the lock, "The aim at a
+  // ring" above): his place across the floor is read from the aim, the one the rectangle stands on, so the
+  // stand takes no step at the lock. To undo: read it from fight.ring once the ring is locked.
   if (ring !== null) {
     let up = 0;
     if (held !== null) {
@@ -540,8 +637,8 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   let toY = r.pos.y + rest.y + leadY * (1 - onY);
   // THE TOP WALL OF A RING ON THE UPRIGHT PHONE (RING_TOP_STOP above; with the lever off none of this is
   // read): where the camera follows him in a ring (l.176, the upright phone), the place it goes to is never
-  // so low that the top of the outer ring (the floor and its band, at the ring's shown spot: the one the
-  // scene draws it at) passes under the foot of the top strip and the tray (the contract's hudFoot), both
+  // so low that the top of the outer ring (the floor and its band, at the camera's aim: through a warning
+  // the knight held inside the walls, from the lock the locked centre, "The aim at a ring" above) passes under the foot of the top strip and the tray (the contract's hudFoot), both
   // at the zoom the ring's view goes to.
   // PICK (the lead's row asks "a STOP like heldAtEdge" and that nothing jump; heldAtEdge stops the rectangle
   // itself, which a wall of the map allows because he is never past it, while a ring comes, locks, glides
