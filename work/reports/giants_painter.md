@@ -1,3 +1,26 @@
+## Dec 6, 2026, LAND 7: THE KEYS OF THE REDCAP AND THE HOUND CUT IN MY WORKTREE, ONE SHEET OF EVERY CUT KEY BESIDE THE KEPT LOOK FOR EACH; NO KEY, NO part.json AND NO edge/ COMMITTED (branch agent/world-giants, over 71358788)
+
+Start: 2:32 AM MT of Dec 3. Written at 5:32 PM MT of Dec 6 (5,220 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json does not move by a file of mine. NO FILE UNDER AN `edge/` IS ADDED OR CHANGED: the keys were cut in my worktree and are NOT in this sha. NOTHING IS PACKED AND NOTHING IS IN THE GAME. No code and no test changed. SHEETS RIDE IN NO ROUND.
+- WHY: the lead, Dec 6, 2026, 5:07 PM MT: "the keys of the Redcap and the Hound, a sheet of every cut key beside the kept look to me before anything is rowed into the pack."
+- WHAT THE SHA HOLDS: `cut.json` of each folder (the Redcap: measured by its height; the Hound: by its width, anchored by its mass, as every body on four legs here), the two sheets under each folder's `proof/`, this entry. The cut keys, `part.json`, `edge/`, `flash/` and `marks.json` that `src/world/bodies/big/dev/build.py` wrote are held outside the repo until the lead's word on the sheets; `build.py` writes the same bytes again from the committed takes and `cut.json`.
+- MEASURED by `build.py` (unchanged), on 71358788518268cc1571b4adca6adbc0851e9dca (main d76bc4f5fa369c3bba11f42389b0def180772ee1 in it):
+  - GIANT REDCAP CUTTHROAT: 33 keys of 33 cut from its 12 kept sheets; the reference pose 542 px high; one factor a sheet, the 12 factors from 0.71504 to 1.00743; every key fits the canvas.
+  - GIANT GLOAM HOUND: 38 keys of 38 cut from its 13 kept sheets; the reference pose 541 px long; the 13 factors from 0.82975 to 1.09736; every key fits the canvas.
+- THE SHEETS, each by `src/world/bodies/big/dev/keys-sheet.py` (unchanged) at 50 percent of the painting's size, every clip a row, the kept look first in each row, the ground line and the anchor's column drawn:
+  - `assets-src/body-la7-giant-redcap-cutthroat/proof/Dusk Knight - Work In Progress - Giant Redcap Cutthroat every cut key beside the kept look, a working picture, at 50 percent of the painting's size, keys cut on 71358788 with main d76bc4f5 in it - 1472x3888.jpg` (1,256,936 B, sha256 `ea7adcc87b65eac0041c0563174ad59b5eb304a520ca1bc9658c0886ce925173`).
+  - `assets-src/body-la7-giant-gloam-hound/proof/Dusk Knight - Work In Progress - Giant Gloam Hound every cut key beside the kept look, a working picture, at 50 percent of the painting's size, keys cut on 71358788 with main d76bc4f5 in it - 1420x4069.jpg` (1,062,891 B, sha256 `aa1781d71261c9a8361d314ade1036717b774275446d349de1e02ccc72b6c301`).
+  - LAID BY THE PAGE, NOT BY THE GAME: no key is in a pack, so no sheet by the game can be made yet.
+- SEEN by me (STATED; both sheets whole, in three parts each, at their own size):
+  - REDCAP: one body through all 33 keys, the same cap, beard, bells and sickle; each stands on the ground line with its anchor between the boots. FAULTS: a key whose boots are off the ground (`entry-1`, the hop; `flinch-2`, the hop back) is set with its lowest paint ON the ground line, as in every giant `build.py` has built (MEASURED: no `cut.json` of the tree names a ground row): the rise of a hop is the code's, not the key's. `open-1`, `open-2`, `flinch-1` and `flinch-2` are turned nearer to full face than the look. `cry-tell-3` is leaner and more upright than the look. `hook-strike-3` holds the blade in front of the far shoulder, not beyond the far hip. The dropped sickle of `death-1` and `death-2` lies in front of the boots and is cut with the body.
+  - HOUND: one body through all 38 keys, the collar and the ears in each. FAULTS: the keys in the air (`move-2`, `entry-1`, `cutin-strike-1`, `cutin-strike-2`, `step-2`, `flinch-2`) are set with their lowest paint on the ground line, as above. The three keys of `pace` differ only a little by their legs. `pounce-recovery-3` hides the face behind the two fallen ears. `rest-1` to `rest-3` and the crouched keys are far lower than the look, as asked.
+- NOT DONE: nothing rowed into a pack; no `part.json` committed; no sheet at the game's size (it needs the part); whether `src/world/bodies/big/` draws these two from their keys once a part stands is NOT MEASURED; the Knight's keys wait for the game's floor of land 7; land 8's keys wait for the lead's word.
+- DISK, MEASURED when this was written: 1,564 MB free.
+- The measure of the sha that holds this is run alone and stands in the mail of the hand-in. The whole npm test: NOT RUN.
+
 ## Dec 6, 2026, LAND 8: THE SECOND TAKES OF THE ACOLYTE AND THE LANCER, THE KEPT SHEET; LAND 7: EVERY SHEET OF KEYS OF THE REDCAP AND THE HOUND TAKEN AND BOOKED, NO KEY CUT YET (branch agent/world-giants, over 57587bfb)
 
 Start: 2:32 AM MT of Dec 3. Written at 5:26 PM MT of Dec 6 (5,214 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
