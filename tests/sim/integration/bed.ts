@@ -1034,6 +1034,27 @@ function bodyWay(state: State): (InputBody & { type: 'steer' }) | null {
 }
 
 /**
+ * THE BED'S FIGHTER: a rider who is in every fight a level sends. At every asking with no reward open he
+ * says one thing, the steer at the nearest body at full tilt on the steer's grid (bodyWay), to the ride's
+ * end; with no body on the field he says nothing; a hand, a chest and the prompt he answers as the bed's
+ * riders do, and gives no steer under them. He seeks no gem and turns from no body and round no solid: a
+ * ride of his that is not kept alive ends where the bodies end it. HandRider is NOT he: that rider steers
+ * at the nearest body only until the reward he waits for and gives no steer after it.
+ * tests/sim/integration/fight-rider.test.ts holds that he is what this says. A rider of the bed and no
+ * rule of the game.
+ */
+export class FightRider implements BedRider {
+  private readonly answers = new Answers();
+
+  inputs(state: State): InputBody[] {
+    const answer = this.answers.answer(state);
+    if (answer !== null) return answer;
+    const way = bodyWay(state);
+    return way === null ? [] : [way];
+  }
+}
+
+/**
  * The kiter who stands in a prop's pocket through a boss's warning (kit/addenda/007-a-ring-and-the-solids.md,
  * rules 2 and 6: through the warning BossRing's x and y are "where the ring would lock on this tick", slid
  * off a prop that would make a pocket at its wall). He rides as EveryTickRider does, and answers a hand, a
