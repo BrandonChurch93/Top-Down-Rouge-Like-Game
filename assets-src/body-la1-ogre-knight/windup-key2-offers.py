@@ -39,13 +39,15 @@ ZOOM = look.ZOOM
 CLEAR = 0.12     # clear floor round the widest figure, in L: the sheet's own layout
 SEEN = 32        # of 255: a pixel of a take with more cover than this is paint (the figures of a sheet are told apart by it)
 GROUND, WORDS, GAP, PAD, LABEL = (22, 22, 24), (232, 228, 216), 4, 16, 18
-TAKE5 = 'windup-take5'
+# THE SHEET IN proof/ WAS MADE AT 52508290, when take 5 and its cut lay in windup-take5/ and take 6 in not-kept/ (nothing rode).
+# After the lead's ruling of 7:19 PM MT they are the part's own (original/, keys/), and key 1 is cut to the idle's height by cut-keys.py:
+# run today, the script reads them there, and its line of key 1 says the same height twice.
 # The offers: (its word on the sheet, the picture, which figure of it from the left, the picture whose first figure sets its scale).
 OFFERS = (
-    ('A', "take 5's key 2 as it lies: the slab thrown up, the front leg thrown out, the rim leaning back", f'{TAKE5}/t5_windup.png', 3, f'{TAKE5}/t5_windup.png'),
-    ('B', "take 6's key 2: both feet planted, the weight on the rear heel; the rim still leans back", 'not-kept/t6_windup.png', 3, 'not-kept/t6_windup.png'),
+    ('A', "take 5's key 2 as it lies: the slab thrown up, the front leg thrown out, the rim leaning back", 'original/t5_windup.png', 3, 'original/t5_windup.png'),
+    ('B', "take 6's key 2: both feet planted, the weight on the rear heel; the rim still leans back", 'original/t6_windup.png', 3, 'original/t6_windup.png'),
     ('C', "take 7's key 2 (asked with the paste-up of row D passed in): planted; the rim still leans back", 'not-kept/t7_windup.png', 3, 'not-kept/t7_windup.png'),
-    ('D', "NOT PAINTED, a paste-up by script: take 6's key 2 with its slab mirrored so that the rim leans forward (the arm a flat bar): what a mend by hand would paint", 'passed-in/t7-guide.png', 1, 'not-kept/t6_windup.png'),
+    ('D', "NOT PAINTED, a paste-up by script: take 6's key 2 with its slab mirrored so that the rim leans forward (the arm a flat bar): what a mend by hand would paint", 'passed-in/t7-guide.png', 1, 'original/t6_windup.png'),
     ('E', "no key 2: the tell of two keys, 1 then 3", None, 0, None),
 )
 STEM = "Dusk Knight - The Ogre-Knight's wind-up, the offers of key 2 for a ruling (take 5, take 6, take 7, a paste-up with the rim forward, and the tell of two keys), reduced by script to the game's size"
@@ -91,7 +93,7 @@ def main():
     def small(im, by):
         return im.resize((max(1, round(im.width * by)), max(1, round(im.height * by))), Image.LANCZOS)
     idle = small(cut('keys/idle-1.png'), per_px)
-    k1, k3 = cut(f'{TAKE5}/keys/windup-1.png'), cut(f'{TAKE5}/keys/windup-3.png')
+    k1, k3 = cut('keys/windup-1.png'), cut('keys/windup-3.png')
     key1 = small(k1, per_px * cut('keys/idle-1.png').height / k1.height)    # cut to the idle's height
     key3 = small(k3, per_px)
     rows_of, facts = [], {'made': 'assets-src/body-la1-ogre-knight/windup-key2-offers.py', 'window': WINDOW, 'pxPerL': px_l, 'zoom': ZOOM, 'floorOf': floors.get('seed'),

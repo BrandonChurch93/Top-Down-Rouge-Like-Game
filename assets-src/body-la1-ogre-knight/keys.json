@@ -11,17 +11,71 @@
     "footY": 600
   },
   "rearHeel": [
-    "t1_windup.png",
+    "t5_windup.png",
+    "t6_windup.png",
     "t1_strike.png",
     "t1_recovery.png"
   ],
   "sheets": {
-    "t3_move.png": ["cal", "move-1", "move-2", "move-3", "move-4", "move-5", "move-6"],
-    "t1_idlehit.png": ["cal", "idle-1", "idle-2", "hit-1", "hit-2", "hit-3"],
-    "t1_arrival.png": ["cal", "arrival-1", "arrival-2", "arrival-3"],
-    "t1_windup.png": ["cal", "windup-1", "windup-2", "windup-3"],
-    "t1_strike.png": ["cal", "strike-1", "strike-2", "strike-3"],
-    "t1_recovery.png": ["cal", "recovery-1", "recovery-2", "recovery-3"],
-    "t1_death.png": ["cal", "death-1", "death-2", "death-3", "death-4"]
+    "t3_move.png": [
+      "cal",
+      "move-1",
+      "move-2",
+      "move-3",
+      "move-4",
+      "move-5",
+      "move-6"
+    ],
+    "t1_idlehit.png": [
+      "cal",
+      "idle-1",
+      "idle-2",
+      "hit-1",
+      "hit-2",
+      "hit-3"
+    ],
+    "t1_arrival.png": [
+      "cal",
+      "arrival-1",
+      "arrival-2",
+      "arrival-3"
+    ],
+    "t5_windup.png": [
+      "cal",
+      "windup-1",
+      "unused",
+      "windup-3"
+    ],
+    "t6_windup.png": [
+      "cal",
+      "unused",
+      "windup-2",
+      "unused"
+    ],
+    "t1_strike.png": [
+      "cal",
+      "strike-1",
+      "strike-2",
+      "strike-3"
+    ],
+    "t1_recovery.png": [
+      "cal",
+      "recovery-1",
+      "recovery-2",
+      "recovery-3"
+    ],
+    "t1_death.png": [
+      "cal",
+      "death-1",
+      "death-2",
+      "death-3",
+      "death-4"
+    ]
+  },
+  "toHeightOf": {
+    "note": "A key named here is brought, after its sheet's one factor, to the height of the key it names (the lead's ruling of Dec 6, 2026, 7:09 PM and 7:19 PM MT: key 1 of the wind-up is cut to the height of the idle, no step up at the first still of the tell; by the cut, no new take). The named key stands on a sheet cut before it.",
+    "keys": {
+      "windup-1": "idle-1"
+    }
   }
 }
