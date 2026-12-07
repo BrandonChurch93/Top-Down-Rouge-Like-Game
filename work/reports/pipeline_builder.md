@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:03 PM MT: MEASURED: the land rules' own cards and three rows of the table of attacks, beside what the game reads; 19acec449a8856f3d9c981a6dfa536a9431573ff (over c4a0808df020e4d8be06933ecff0a46bd4685caa; the lead's yes of 9:57 PM; tests/data and two rows of the third list; THE DATA SET IS NOT MOVED)
+
+Two rows of the third list said "not measured". Each has a test now, written to call the game's own readers.
+
+1. `views.landRuleAttacks` (c4a0808d, `tests/data/land-rule-attacks-in-play.test.ts`, 4 tests). The three cards of the view are the cards of the three rules the hands name (`SNAG_RULE`, `GLAMOUR_RULE`, `FORMATION_RULE`). 9 of the view's 10 numbers are the hands' own:
+
+| The rule's card | the hand reads | the view names | same |
+|---|---|---|---|
+| Briar Snags | `snagRadius()` × 2; `snagTimes().tell`; `.live` | `diameter_L` 0.9; `tell_s` 0.6; `live_s` 2 | 3 of 3 |
+| Fae Glamour | `glamourMeasures()`: offset, clearance, appear, step, dissolve | `offset_L` 0.75, `clearance_L` 0.1, `appear_s` 0.25, `step_s` 0.22, `dissolve_s` 0.2 | 5 of 5 |
+| Geometric Formation | `fileRelease()` | `release_L` 2 | 1 of 1 |
+
+The tenth, the snag's `recovery_s` 0.30 ("0.30 s harmless fade", game-plan/ENEMIES-behaviours.md l.543), is read by no line of src/sim/enemies/landrule.ts (MEASURED: the card's name stands on l.263, l.270 and l.311 alone); it is a picture's time, and which file of the scene plays the fade I did NOT read.
+
+THE FINDING (a row for the mapper, the enemies' builder's; no fault a player meets): two of the three hands read BY PLACE under marked PICKs that name their own end: src/sim/enemies/glamour.ts, over `glamourMeasures`: "To undo: the four places below, when the data names them"; src/sim/enemies/formation.ts, over `fileRelease`: "To undo: this place, when the data names it". The data names them: `landRuleAttackNumber(card, key)`, on main: views.json of main 6315bbcc holds the ten numbers of the three cards (MEASURED by git show); the view itself came with DV23 7b122c42 (STATED by work/OWED.md l.514). A swap changes no play on this plan.
+
+2. `views.attackSpeeds` (this sha, `tests/data/attack-speeds-in-play.test.ts`, 2 tests). 3 of the 11 rows are what the game reads, found with no name typed in the test: the gaits' four speeds are `gaitSpeed(data, i)` of src/sim/enemies/bodies.ts (1.8, 2.4, 3.2, 4.4 L/s); the speed and the tell of Breaker Charge (8 L/s, 1.1 s) and of Skylord Swoop (10 L/s, 1.2 s) are the settings `<row>.pace_L_per_s` and `<row>.tell_s` a boss's kit reads. NOT MEASURED, the other 8 rows: four of their speeds (5.82, 6.86, 6.96, 7.69) stand as a number in no other file of the data (MEASURED by a walk of views.json, enemy-card-measures.json, kit-cards.json, settings.json, attack-cards.json): they are the model's quotient of a card's length by its time; to set them beside the game would need a hand map of row to card, names typed. MY PICK: not built. The Stampede's row is held by tests/sim/director/stampede-ring.test.ts (STATED by its lines 14 and 32 to 33; not mine, not run by me).
+
+RED: neither test was red first: each is a measure whose answer I did not know, green at its first run. That each can fail was shown once by a wrong expectation: land rules 9:57:20 PM MT (3 failed, 1 passed; "expected 0.9 to be 1.9"); attack speeds 10:01:13 PM (2 failed; "Slow: expected 1.8 to be close to 2.8"); each put back.
+
+MEASURED on each sha's own tree (staged whole, committed after with no change), alone:
+
+- c4a0808d, 9:57:57 to 9:59:36 PM: data:check 0; plan-values 0; tsc 0; build 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 88 files, 415 passed, 0 failed, 0 skipped.
+- this sha, 10:01:31 to 10:03:02 PM: data:check 0; plan-values 0; tsc 0; build 0; the same list: 89 files, 417 passed, 0 failed, 0 skipped. `node pipeline/data-unread.mjs`: 24 of 24 rows stand.
+- NOT RUN on these two: `node --test pipeline/tests/` (no file it reads moved but the rows' notes of the TSV; 287 of 287 on 00194364); the whole `npm test` (the lead's rule).
+
 ## Dec 6, 2026, 9:55 PM MT: MEASURED: the hand's count of a Summoner's cast is the data's `rosterRaise` for the five Summoners; 00194364ba9190d84d895dfcad20df8f5dd14b52 (the lead's yes of 9:51 PM; tests/data and one row of the third list; THE DATA SET IS NOT MOVED)
 
 Finding 1 of the block below said NOT MEASURED. Now MEASURED by `tests/data/roster-raises-in-play.test.ts` (2 tests), which calls the game's own `castCount`, `summonerCard` and `swarmBody` (src/sim/enemies/summoner.ts) on the game's own data (`buildData()`), for every body of `views.rosterRaises.order`:
