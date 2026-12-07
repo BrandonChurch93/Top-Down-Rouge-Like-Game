@@ -36,6 +36,8 @@ const HALF = 2;
 const GRID = 1 / HALF;
 /** What two drawn places may differ by, in px: a sum's rounding, far under a pixel. */
 const SUM_PX = 0.01;
+/** What a sum of the file's units may be off by before it is taken up to the half unit: far under any unit. */
+const SUM = 1e-6;
 /** What a word laid on whole pixels may stand from a reckoned place, in px. */
 const WHOLE_PX = 1;
 /** The tenths the table of the carry's clear room is written in. */
@@ -153,9 +155,9 @@ beforeAll(async () => {
           const of = wordInk(t, sizePx * fit, now.word.weight) ?? { left: 0, right: 0, caps: 0 };
           return { left: middle - w / HALF + of.left, right: middle + w / HALF - of.right };
         });
-        // Up and down, the lines as the painter lays them: the block of the lines in the middle of the word's box, each line's baseline under its middle by the face's rise and fall in whole px.
+        // Up and down, the lines as the painter lays them (src/ui/paint.ts `lineBox`): the block of the lines in the middle of the word's box, each line's baseline under its box's top by half the leading floored to a whole point and the face's rise in whole points.
         const linePx = sizePx * Math.max(now.word.lineHeight, 1);
-        const under = baseUnder(linePx, { rise: Math.round(LINE.rise * sizePx), fall: Math.round(LINE.fall * sizePx), unit: 1 });
+        const under = baseUnder(linePx, { rise: Math.round((LINE.rise * sizePx) / unit), fall: Math.round((LINE.fall * sizePx) / unit), unit });
         const blockTop = mid(now.word.rect).y - (linePx * told.length) / HALF;
         const caps = capsOf(sizePx, now.word.weight) ?? 0;
         // Item by item against the file's own sample: what moved.
@@ -167,7 +169,7 @@ beforeAll(async () => {
           plate: now.plate.rect, bar: now.bar.rect,
           inkLeft: Math.min(...inks.map((k) => k.left)), inkRight: Math.max(...inks.map((k) => k.right)),
           rimLeft: now.plate.rect.x + edge.flat_ends![0] * scale, rimRight: right(now.plate.rect) - edge.flat_ends![1] * scale,
-          inkTop: blockTop + linePx / HALF + under - caps, inkFoot: blockTop + linePx * (told.length - 1) + linePx / HALF + under,
+          inkTop: blockTop + under - caps, inkFoot: blockTop + linePx * (told.length - 1) + under,
           faceTop: now.plate.rect.y + edge.flat![0] * scale, faceFoot: foot(now.plate.rect) - edge.flat![1] * scale,
           wide: feed.wide * unit, unit, line,
           barDown: now.bar.rect.y - own.bar.rect.y,
@@ -187,7 +189,7 @@ const px = (n: number): number => Math.round(n * TENTHS) / TENTHS;
 function ruled(l: Laid, part: string, oneHigh: number): number {
   const edge = EDGES[part]!;
   const units = l.wide / l.unit + HALF * CLEAR[part]![l.shape]! + (edge.flat_ends![0] + edge.flat_ends![1]) * (oneHigh / l.unit / edge.size[1]);
-  return Math.ceil(units / GRID - SUM_PX) * GRID * l.unit;
+  return Math.ceil(units / GRID - SUM) * GRID * l.unit;
 }
 const PART = Object.keys(NAME_BARS)[0]!;
 /** By window: the height of the plate of one line, in px (the lowest plate drawn there). */
@@ -203,7 +205,7 @@ describe('a boss\'s name and its plate: the plate runs with the name, and a name
     const table = Object.fromEntries([...carried].sort(([a], [b]) => a.localeCompare(b)).map(([shape, of]) => [shape, Math.floor(Math.min(...of.map((c) => c.clear)) * TENTHS + SUM_PX) / TENTHS]));
     console.log(`boss-name-wide: the carry's clear room at each end, by window: ${JSON.stringify(table)}; from ${[...carried.values()].reduce((n, of) => n + of.length, 0)} carried plates of one line in ${files} files`);
     expect(CLEAR[PART]).toEqual(table);
-    const off = [...carried].flatMap(([shape, of]) => of.filter((c) => Math.abs(Math.ceil((c.wide + HALF * table[shape]! + c.ends) / GRID - SUM_PX) * GRID - c.plate) > GRID + SUM_PX).map((c) => `${c.file}: the carry's ${c.plate}, the rule's ${px(c.wide + HALF * table[shape]! + c.ends)}`));
+    const off = [...carried].flatMap(([shape, of]) => of.filter((c) => Math.abs(Math.ceil((c.wide + HALF * table[shape]! + c.ends) / GRID - SUM) * GRID - c.plate) > GRID + SUM_PX).map((c) => `${c.file}: the carry's ${c.plate}, the rule's ${px(c.wide + HALF * table[shape]! + c.ends)}`));
     expect(few(off)).toEqual(few([]));
   }, WIDE_MS);
 
@@ -227,7 +229,7 @@ describe('a boss\'s name and its plate: the plate runs with the name, and a name
     const two = laid.filter((l) => ruled(l, PART, oneHigh(l.shape)) > l.bar.width + SUM_PX);
     console.log(`boss-name-wide: names on two lines, by window: ${[...new Set(laid.map((l) => l.shape))].map((s) => `${s} ${new Set(two.filter((l) => l.shape === s).map((l) => l.name)).size} of ${new Set(laid.filter((l) => l.shape === s).map((l) => l.name)).size}`).join(', ')}`);
     expect(new Set(two.map((l) => l.shape)).size).toBe(new Set(laid.map((l) => l.shape)).size);
-    const off = two.filter((l) => l.lines !== HALF || Math.abs(l.plate.width - l.bar.width) > SUM_PX || Math.abs(l.plate.x - l.bar.x) > SUM_PX || Math.abs(l.plate.height - oneHigh(l.shape) - Math.ceil(l.line / GRID - SUM_PX) * GRID * l.unit) > SUM_PX)
+    const off = two.filter((l) => l.lines !== HALF || Math.abs(l.plate.width - l.bar.width) > SUM_PX || Math.abs(l.plate.x - l.bar.x) > SUM_PX || Math.abs(l.plate.height - oneHigh(l.shape) - Math.ceil(l.line / GRID - SUM) * GRID * l.unit) > SUM_PX)
       .map((l) => `${l.file} ${l.name}: ${l.lines} lines, plate ${px(l.plate.x)} ${px(l.plate.width)} by ${px(l.plate.height)}, bar ${px(l.bar.x)} ${px(l.bar.width)}, a plate of one line ${px(oneHigh(l.shape))}`);
     expect(few(off)).toEqual(few([]));
   }, WIDE_MS);
