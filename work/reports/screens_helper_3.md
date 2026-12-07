@@ -29,8 +29,8 @@ Under four fifths of its size on the upright phone (the lead's word on the WARNI
 
 THE SHEETS (out/work/g3/t28-<window>-before4743cb53-after56180224-trial.png, four, at the true size of each window, no pixel scaled, made by a script that proves each pair differs; not committed). The boss rows of bar_giant and bar_dread are the staged moments as the tool draws them; the two-line name and the sheet over the card are THE TOOL'S TRIAL (--lay), not a moment of the game: the play case is not measured by me. Figures read from the stills' pixels, a row = one px of the window, the lit flat face = every row its table touches (the sixth reader's count):
 - computer, Giant Battering Rammer: before ink y127..157 on a lit face y130..155 (3 rows over it, 2 under); after ink y146..176 on y138..178 (8 clear over, 2 under the tail). Dread Hollow Sentinel: before 1 and 1; after 7 and 10: the same line as the name with tails.
-- iPad: before 5 over and 4 under the lit face; after 10 clear and 3.
-- sideways phone: before 6 over and 2 under the lit face; after 12 clear and 2.
+- iPad, Giant Battering Rammer: before 4 rows over and 3 under the lit face; after 10 clear and 3.
+- sideways phone, Giant Battering Rammer: before 6 rows over and 2 under the lit face; after 12 clear and 2.
 - upright phone, Giant Battering Rammer: before two lines, 14 rows over and 13 under the lit face, ink on the rim; after one line at 12 of 16, 17 clear over and 9 under. Trial, Dread Crag Wyvern Matriarch: before two lines 14 over and 17 under the lit face; after two lines at 13 on a grown plate (y393..598), 12 clear over and 4 under.
 - the sheet, upright phone: before ink 9 px from the left line and 10 px under the top, 52 px free under; after 25 px, 28 px (31 to the capitals), 34 px. Computer: before 4, 4, 210 px under; after in the middle (69 left, 70 right; 92 over, 94 under). iPad after 97 and 96, 123 and 124. Sideways phone after 25 from the left, 108 over and 109 under.
 
