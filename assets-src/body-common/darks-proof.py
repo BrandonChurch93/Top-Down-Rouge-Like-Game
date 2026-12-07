@@ -9,8 +9,9 @@ land 1, the computer and the upright phone at true size and 300 percent, and say
 
 A stage: the palest and the darkest place of each shown window's still of land 1's painted floor are cut (the
 Ogre-Knight's look-proof.py, places; out/work/bodies/FLOOR-PAINTED.json: node src/world/bodies/dev/still.mjs --seed
-<seed> --floor painted), and the bodies' dev page draws the body alone by the game's own painter in its idle
-(still.mjs --play --clips idle), on the page's flat ground with no shadow (for the measure) and on both places.
+<seed> --floor painted), and the bodies' dev page draws the body alone, living, at tick 0, by the game's own line
+(src/world/bodies/dev/darks-still.mjs: the tougher form is a further picture of its regular and is laid as the level
+lays it), on flat black and flat white with no shadow (for the measure) and with its shadow on both places.
 `regular` is the plain form's part, `today` the tougher form's as it lies; `third` and `twothirds` are the tougher
 form's with its darks lifted by darks-trial.py (a trial's sources under out/, packed by the sheets' own packer; nothing
 under assets-src/, public/ or src/ is written by a stage).
@@ -75,9 +76,6 @@ def stage(which):
     floors_at = f'{KEPT}-floors'
     shutil.rmtree(os.path.join(out, floors_at), ignore_errors=True)
     os.makedirs(os.path.join(out, floors_at))
-    for f in os.listdir(out):
-        if f.startswith('play-') and f.endswith('.png'):
-            os.remove(os.path.join(out, f))
     folder = os.path.join(ROOT, 'assets-src', TOUGHER)   # one cell for all four stages: the tougher part's reach (the plain form's canvas is the same)
     spec, index, size = (json.load(open(os.path.join(folder, f))) for f in ('keys.json', 'keys/index.json', 'part.json'))
     foot_x = spec['canvas']['footX']
@@ -106,44 +104,40 @@ def stage(which):
         if run.returncode != 0:
             sys.exit(f'STOPPED: darks-trial.py failed:\n{run.stderr[-1500:]}')
         lifted, src = json.load(open(os.path.join(ROOT, to + '.json'))), ['--src', to]
-    run = subprocess.run(['node', 'src/world/bodies/dev/still.mjs', '--seed', str(seed), '--windows', ','.join(SHOWN), '--play', f'{OUT}/{floors_at}', '--part', part,
-                          '--clips', 'idle', '--cell', f'{cell_l:.4f}', *src], cwd=ROOT, capture_output=True, text=True)
-    sys.stdout.write('\n'.join(l for l in run.stdout.splitlines() if l.startswith('bodies still')) + '\n')
-    if run.returncode != 0:
-        sys.exit(f'STOPPED: still.mjs --play failed:\n{run.stderr[-1500:]}')
     kept = os.path.join(out, KEPT, which)
-    shutil.rmtree(kept, ignore_errors=True)
-    os.makedirs(kept)
-    n = 0
-    for f in os.listdir(out):
-        if f.startswith('play-') and f.endswith('.png'):
-            shutil.move(os.path.join(out, f), os.path.join(kept, f))
-            n += 1
-    shutil.copy(os.path.join(out, 'PLAY.json'), os.path.join(kept, 'PLAY.json'))
+    run = subprocess.run(['node', 'src/world/bodies/dev/darks-still.mjs', '--seed', str(seed), '--windows', ','.join(SHOWN), '--floors', f'{OUT}/{floors_at}', '--part', part,
+                          '--out', f'{OUT}/{KEPT}/{which}', *src], cwd=ROOT, capture_output=True, text=True)
+    sys.stdout.write('\n'.join(l for l in run.stdout.splitlines() if l.startswith('bodies darks')) + '\n')
+    if run.returncode != 0:
+        sys.exit(f'STOPPED: darks-still.mjs failed:\n{run.stderr[-1500:]}')
+    made = json.load(open(os.path.join(kept, 'STILLS.json')))['stills']
+    n = len(made)
+    for st in made:   # a floor's cut is laid about the still's middle: it must cover the still
+        side = found_at[st['window']]['palest']['sidePx']
+        if st['width'] > side or st['height'] > side:
+            sys.exit(f"STOPPED: the still {st['file']} ({st['width']}x{st['height']}) is wider than the floor's cut ({side} px)")
     json.dump({'part': part, 'share': SHARES.get(which), 'lifted': lifted, 'floors': found_at, 'cellL': cell_l, 'tree': S.tree()}, open(os.path.join(kept, 'STAGE.json'), 'w'), indent=1)
     print(f'KEPT {n} stills of the stage `{which}` under {OUT}/{KEPT}/{which}/')
 
 
 def read_stage(which):
     d = os.path.join(ROOT, OUT, KEPT, which)
-    if not os.path.isfile(os.path.join(d, 'PLAY.json')):
+    if not os.path.isfile(os.path.join(d, 'STAGE.json')):
         stop(f'the stage `{which}` is not made (darks-proof.py --stage {which})')
-    play, said = json.load(open(os.path.join(d, 'PLAY.json'))), json.load(open(os.path.join(d, 'STAGE.json')))
-    by = {}
-    for st in sorted(play['stills'], key=lambda s: -s['tick']):   # the first still of the idle stands
-        by[(st['window'], st['floor'] or 'flat')] = dict(st, path=os.path.join(d, os.path.basename(st['file'])))
+    made, said = json.load(open(os.path.join(d, 'STILLS.json'))), json.load(open(os.path.join(d, 'STAGE.json')))
+    by = {(st['window'], st['ground']): dict(st, path=os.path.join(d, os.path.basename(st['file']))) for st in made['stills']}
     return by, said
 
 
-def body_of(st):
-    """The pixels of a flat still that are not the page's ground (by more than differ.SEEN of 255 on a channel)."""
-    g = st['ground']
-    px = np.asarray(Image.open(st['path']).convert('RGB'), dtype=np.int16)
-    return np.abs(px - np.array([(g >> 16) & 255, (g >> 8) & 255, g & 255], dtype=np.int16)).max(axis=2) > differ.SEEN
+def body_of(by, w):
+    """The body's own opaque pixels in a window: where its still on flat black and its still on flat white are one colour
+    (to differ.SEEN of 255 on a channel): what lies there is the body's paint and nothing of the ground."""
+    black, white = (np.asarray(Image.open(by[(w, g)]['path']).convert('RGB'), dtype=np.int16) for g in ('black', 'white'))
+    return np.abs(black - white).max(axis=2) <= differ.SEEN
 
 
 def lightness(st, mask):
-    """Of the body's pixels on the flat still, as drawn: the mean and the median L*, and the L* its darkest tenth lies under."""
+    """Of the body's opaque pixels on the flat black still, as drawn: the mean and the median L*, and the L* its darkest tenth lies under."""
     l = trial.to_lab(np.asarray(Image.open(st['path']).convert('RGB'), float) / 255)[..., 0][mask]
     return {'meanL': round(float(l.mean()), 2), 'medianL': round(float(np.median(l)), 2), 'tenthL': round(float(np.percentile(l, 10)), 2)}
 
@@ -198,16 +192,19 @@ def sheet():
              'stages': {which: said for which, (_, said) in stages.items()}, 'windows': {}}
     rows = []
     for w in SHOWN:
+        sizes = {(stages[which][0][(w, 'black')]['width'], stages[which][0][(w, 'black')]['height']) for which, _ in STAGES}
+        if len(sizes) != 1:
+            stop(f'{w}: the stages\' stills are not of one size ({sorted(sizes)}): they cannot be cut at one place')
+        masks = {which: body_of(stages[which][0], w) for which, _ in STAGES}
         reach = None
-        for which, _ in STAGES:
-            m = body_of(stages[which][0][(w, 'flat')])
+        for m in masks.values():
             reach = m if reach is None else (reach | m)
         xs, ys = np.where(reach.any(axis=0))[0], np.where(reach.any(axis=1))[0]
         x0, x1 = max(0, int(xs.min()) - 6 * GAP), min(reach.shape[1], int(xs.max()) + 1 + 6 * GAP)
         y0, y1 = max(0, int(ys.min()) - 4 * GAP), min(reach.shape[0], int(ys.max()) + 1 + 5 * GAP)
-        st0 = stages['today'][0][(w, 'flat')]
-        facts['windows'][w] = {'pxPerL': st0['pxPerL'], 'zoom': st0['zoom'], 'key': st0['key'], 'tick': st0['tick'],
-                               'body': {which: lightness(stages[which][0][(w, 'flat')], body_of(stages[which][0][(w, 'flat')])) for which, _ in STAGES}, 'differ': []}
+        st0 = stages['today'][0][(w, 'black')]
+        facts['windows'][w] = {'pxPerL': st0['pxPerL'], 'zoom': st0['zoom'], 'frames': {which: stages[which][0][(w, 'black')]['frames'] for which, _ in STAGES},
+                               'body': {which: lightness(stages[which][0][(w, 'black')], masks[which]) for which, _ in STAGES}, 'differ': []}
         for floor in ('palest', 'darkest'):
             cuts = {which: Image.open(stages[which][0][(w, floor)]['path']).convert('RGB').crop((x0, y0, x1, y1)) for which, _ in STAGES}
             for a, b in (('regular', 'today'), ('today', 'third'), ('third', 'twothirds')):
@@ -237,10 +234,10 @@ def sheet():
         return f"pair {s['pairGreyPct'][0]:.1f} to {s['pairGreyPct'][1]:.1f}, floor {s['floorSepPct'][0]:.1f} to {s['floorSepPct'][1]:.1f}" + (f", UNDER A GATE: {', '.join(s['under'])}" if s['under'] else ', no key under a gate')
     seen = lambda w: '; '.join(f"{name} {facts['windows'][w]['body'][which]['meanL']:.1f} (its darkest tenth under {facts['windows'][w]['body'][which]['tenthL']:.1f})" for which, name in STAGES)
     words = [
-        f"THE BODY ALONE in the first still of its idle, as the game's own painter draws it (the bodies' page), at the game's size: the upright phone {facts['windows']['phoneUpright']['pxPerL']:.2f} and the computer {facts['windows']['wide']['pxPerL']:.2f} px a L at the view {facts['windows']['wide']['zoom']} of a level of land 1; seed {facts['seed']}. Left to right: the plain form (the first part's picture), the tougher form as it lies today, and the tougher form with its darks lifted a third and two thirds of the way.",
+        f"THE BODY ALONE, living, at tick 0, as the game's own line lays it (the bodies' page; the tougher form as the level lays it from the tougher tier on), at the game's size: the upright phone {facts['windows']['phoneUpright']['pxPerL']:.2f} and the computer {facts['windows']['wide']['pxPerL']:.2f} px a L at the view {facts['windows']['wide']['zoom']} of a level of land 1; seed {facts['seed']}. Left to right: the plain form (the first part's picture), the tougher form as it lies today, and the tougher form with its darks lifted a third and two thirds of the way.",
         "HOW THE TOUGHER PART IS MADE (the knight painter's folder, its RECIPE.md and make.py; read, not changed): BY TAKES, not by a recolour: the plain form's own sheets were painted again figure for figure in the approved tougher figure's colours (EN7-4) by gpt_image_2_6_flare (18 takes made, 7 kept), then cut, coloured, edged and baked by the plain form's own scripts. Its darks are as dark as the approved figure's (STATED by that RECIPE).",
         "THE LIFT is a recolour BY SCRIPT of the keys as they lie, a trial under out/ and nothing built (darks-trial.py): on each key every pixel darker than the key's own middle lightness (the median L* of its paint) is moved toward that middle by the share; hue, chroma, the middle tones, the lights and THE DARK EDGE are not touched. " + ' '.join(f"{dict(STAGES)[w].capitalize()}: the keys' mean L* {lift[w]['meanLBefore']} to {lift[w]['meanLAfter']}." for w in SHARES),
-        f"MEASURED on the stills of the page's flat ground, the mean L* of the body as drawn. Upright phone: {seen('phoneUpright')}. Computer: {seen('wide')}.",
+        f"MEASURED on the stills on flat black, the mean L* of the body's own opaque pixels as drawn (its dark edge among them). Upright phone: {seen('phoneUpright')}. Computer: {seen('wide')}.",
         f"THE PLAN'S TWO GATES OF THE TOUGHER TIER on all {len(g['stages']['today']['keys'])} keys against the plain form's (the plan's own tool; the lines: pair at least {g['lines']['pairGreyPct']}, floor at least {g['lines']['floorSepPct']}): today {gate_line('today')}; a third {gate_line('third')}; two thirds {gate_line('twothirds')}." + ('' if g['todayAgreesWithThePartsRecord'] else " TODAY'S FIGURES DO NOT AGREE WITH THE PART'S OWN RECORD (gates.json)."),
         EYE or 'WHAT A FRESH EYE SEES: not yet looked at.',
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it: the palest and the darkest place of each window's still of it.",
