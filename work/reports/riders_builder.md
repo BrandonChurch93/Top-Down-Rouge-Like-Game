@@ -126,7 +126,7 @@ merged tree, src/data/MANIFEST.json said moved or not, every stored ride that mo
 - MEASURED on 6f8e31c8, alone, 7:19:49 to 7:26:23 AM: `npx tsc --noEmit -p .` exit 0; `NO_COLOR=1 npx vitest run
   tests/bots` 35 files of 35, 415 tests of 415 passed, exit 0; `npm run build` exit 0 ("built in 10.55s").
 - src/data/MANIFEST.json: NOT MOVED by me. MEASURED: `git diff --quiet c1274b26 -- work/PICKS.md src/data` on the
-  merged tree, exit 0. Against the landed main the merged tree differs in bots/ (eight files and the campaign's
+  merged tree, exit 0. Against the landed main the merged tree differs in bots/ (nine files and the campaign's
   record of RIDERS-AX), tests/bots/ (five files), work/OWED.md and this file, and in nothing else.
 - Stored rides: none named as moving by this sha. MEASURED only so far: the stored rides' tests of tests/bots are
   green on the merged tree (the Lantern Courtier's among them). The rides were not ridden anew by me, and
