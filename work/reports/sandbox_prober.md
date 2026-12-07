@@ -30,9 +30,9 @@ MEASURED, ms, the median of ten rides (least to most in brackets). A step of the
 | phoneSideways | 473 | 3.3 | 407.6 | **780.0** (727.1 to 903.7) | 633.6 | 138.3 (87.5 to 286.9) | 222.9 |
 
 WHAT IT SAYS.
-1. THE LONGEST STEP OF THE OPENING IS THE ONE THE HAND OPENS IN, in every window and in each of the 40 rides
-   but for single pictures after it that the software card made as long (the longest of the ten after: median
-   488.4, 705.7, 814.0, 756.5).
+1. THE LONGEST STEP OF THE OPENING IS THE ONE THE HAND OPENS IN, by the median in every window, and in 34 of
+   the 40 rides (9, 8, 9, 8 of ten); in the other 6 one picture of the ten after it was longer on this
+   software card (the longest of the ten after: median 488.4, 705.7, 814.0, 756.5).
 2. The rules' own step is nothing in it (about 3 ms, the most 10.5): the time is the picture.
 3. The opening costs 112 to 138 ms MORE THAN THE HAND STANDING. That is the one-time work, the part the
    hand-paint check counts (on main: 44, 44, 43, 38 textures made; 218, 203, 187, 186 texts written on a canvas;
