@@ -5,6 +5,17 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 95: THE CAPS' TEST HOLDS EVERY PART A CARRIED LAYOUT NAMES; THE LOCK'S ROW AS I WOULD BUILD IT, NOT BUILT; THREE SLIPS OF MINE (written 5:48 PM MT by the clock, Dec 6, 2026); branch `agent/world-kit-cap-stick`, commit ac85f86b
+
+FIRST: no test of `npm test` holds the base's table; nothing of the kit is changed by this block.
+
+- THE TEST (ac85f86b): `tests/world/kit/ui_kit.caps_asked.test.ts` holds one row more: every part a carried layout names is a row of the register, painted or by code, not the caps alone. Green when written: 4 passed, 0 parts with no row (MEASURED working, 5:44 PM, not alone). It would have been red on the stick's cap, as the caps' own row was (81054271).
+- THE LEAD, 5:41 PM: "THE ROOM HOLDS ... the lock goes ahead by the small cut as ruled, measured on the built tree by the packs checker before the hand-in." Read by me as his ruling of 5:20 PM standing (the scratch and the sheet, mailed 5:39 PM); no row is built before his look (his bound of 5:18 AM: "a short cut rides only where the pixels that differ are 0, or I have looked and said yes").
+- THE ROW AS I WOULD BUILD IT (READ in pipeline/art/ui_kit.mjs, nothing run): (1) a picture's hold is its FILE's and is worked out: `run` when a carried layout of a ride's screen names it (l.548). So on the day chest_lock_in is carried naming `well.art.chosen`, the 564 x 540 becomes `run` by the kit's own rule, 1,218,240 B into the base, and the kit's checks are red until `--take` is run. (2) No carried layout of chest holds a box of the lock's tile today (MEASURED: none of the 144 files), so the trim cannot measure the cut's widest draw before the carry. (3) So the kit's row lands WITH the carry, in one round: a rule of the kit (a part a ride's binder lays in the place of a menus' part: the asks of that screen do not move the menus' file's hold; the cut is a row of its own, hold `run`, made once at the widest draw of the part on that screen, read from the carried files), red first; the chest's binder writes the name. My pick, to be put to the lead with the hand-in of KIT 93.
+- SLIP 1: my line to the mapper said "5:47 PM MT (clock read)"; the clock read 5:45 PM when it was sent. A time typed from no read. Said to the mapper in my next line.
+- SLIP 2: I took the mapper's O1712 (the seven rows by code, one sheet) for open and wrote a new `assets-src/ui-kit/proof_by_code.py` over the committed one of KIT 82, whose sheet has stood since 2:11 PM. Seen when I looked at the picture; the script restored by `git checkout`, the new sheet removed, nothing committed, `git status` clean. The rule I broke: read my own report for a row before I work it.
+- SLIP 3 (the same root): the mapper's O1669 and O1752 I read in the report first and found answered (KIT 43 and 44; KIT 63); said to the mapper at 5:45 PM.
+
 ## KIT 94: A SHEET, NO REV, A SCRATCH. THE CHOSEN TILE OF THE CHEST'S LOCKS FROM THE MENUS' LARGE PICTURE AND FROM A CUT AT ITS WIDEST DRAW (written 5:40 PM MT by the clock, Dec 6, 2026); branch `agent/world-kit-cap-stick`, commit 44de9733
 
 FIRST: no test of `npm test` holds the base's table; nothing of the kit is changed here, so its `--check` says what KIT 93 says.
