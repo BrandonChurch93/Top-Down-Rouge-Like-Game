@@ -1,6 +1,6 @@
 ## SHOW 1: a look that ran out under a Level Up hand (the lead's row of Dec 7, 2:23 AM MT) (Dec 7, 2026, 3:06 AM MT by my clock)
 
-;ONE sha over c97c7aa1: SHA (agent/scene-t55). Two commits: b780dcad (RED) and e7bda9f3 (the cure).
+ONE sha over c97c7aa18a990f8d47bdd5030c63e1ed2dbf8ecb: **e7bda9f32c0cf84be5697ef3ce8871df2cf39f32** (agent/scene-t55). Two commits: b780dcad (RED) and e7bda9f3 (the cure).
 
 ### (1) Whose line dropped it
 MINE, src/scenes/level/model.ts, shapes() (on c97c7aa1 l.4349 to l.4353): `off = stood - seen.base` ran on by
