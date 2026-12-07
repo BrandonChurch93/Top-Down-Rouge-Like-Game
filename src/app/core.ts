@@ -1818,10 +1818,18 @@ export function createCore(options: CoreOptions): Core {
     resting = { on, steps: 0 };
     return true;
   }
-  /** RED: the clock's telling is not heard yet. */
-  function handRested(): void { /* the cure counts here */ }
-  function handLift(): 'tap' | 'read' | 'none' {
+  /**
+   * The rest by the page's clock (`Core.handRested`): whole at the setting's seconds, whatever the steps say.
+   * The count in steps (`restStep`) stays beside it for a page that tells no clock; it never runs ahead of the
+   * clock by more than the picture the finger landed in, since a picture steps at most its own time.
+   */
+  function handRested(seconds: number): void {
+    if (resting === null || !restable(sim === null ? null : sim.state)) return;
+    if (seconds >= restData().longPressS) ui.handDetail = resting.on;
+  }
+  function handLift(seconds?: number): 'tap' | 'read' | 'none' {
     if (resting === null) return 'none';
+    if (seconds !== undefined) handRested(seconds);
     const read = (ui.handDetail ?? null) !== null;
     resting = null;
     ui.handDetail = null;

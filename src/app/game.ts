@@ -353,6 +353,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   let rest: number | null = null;
   /**
+   * When that finger landed, by the page's clock (the lead's order of Dec 7, 2026, 3:22 AM MT: "the hold is
+   * counted by the clock of the page"), in the milliseconds the browser stamps its events and its pictures
+   * with (`restLanded`).
+   */
+  let restAt = 0;
+  /** The stamp of the newest picture of the loop (`loop`), in the same milliseconds. */
+  let pictureAt = 0;
+  /**
    * The mouse pressed on a card of the open hand and not yet released (kit/addenda/037-level-up-is-a-moment.md
    * l.112, rule 10: "A choice needs a press and a release on the same card"): its pointer, the card, the screen
    * that stood. Null: none is.
@@ -1320,6 +1328,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (under !== null && core.handRest({ id: under.id, name: under.name })) {
       taps.begin({ pointer: e.pointerId, id: under.id, screen: screenKey(), x: p.x, y: p.y, along });
       rest = e.pointerId;
+      restAt = restLanded(e.timeStamp);
       e.preventDefault();
       return;
     }
@@ -1370,6 +1379,24 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       stick.begin(e.pointerId, p.x, p.y, stickRest(core.window(), core.layout()));
       core.steer(0, 0);
     }
+  };
+  /**
+   * THE FINGER'S REST BY THE PAGE'S CLOCK. The browser stamps an event and a picture of the loop with the same
+   * clock (milliseconds since the page began), so the rest is the picture's stamp less the landing's.
+   * PICK (the order names "the clock of the page" and no stamp; no `Date` and no `performance.now` is read in
+   * src/): a landing whose stamp is older than the newest picture's (a browser that stamps events otherwise, a
+   * made-up event with none) is taken as landed at that picture, so its rest is counted at most one picture
+   * long; a stamp from another clock altogether (far ahead) gives a rest under nothing, and the count in steps
+   * stands as before (src/app/core.ts `restStep`). Easiest to undo: these three words.
+   */
+  /** The milliseconds of a second: a unit, no number of the game. */
+  const MS_A_SECOND = 1000;
+  const restLanded = (stamp: number): number => Math.max(stamp, pictureAt);
+  const restedS = (stamp: number): number | undefined => (stamp >= restAt ? (stamp - restAt) / MS_A_SECOND : undefined);
+  const tellRest = (stamp: number): void => {
+    if (rest === null) return;
+    const rested = restedS(stamp);
+    if (rested !== undefined) core.handRested(rested);
   };
   const onPointerMove = (e: PointerEvent): void => {
     if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; }
@@ -1431,7 +1458,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The finger of the open hand lifted: a tap acts now, on the control under the landing if it is still the
       // one pressed on the screen that stood then; a rest that showed the detail chooses nothing, and neither
       // does a finger that left its landing or a touch the browser took away (pointercancel).
-      const how = core.handLift();
+      const how = core.handLift(restedS(e.timeStamp));
       const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
       taps.drop();
       if (how === 'tap' && tap !== null && core.pressed() && tap.screen === screenKey()) {
@@ -1503,6 +1530,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   function loop(t: number): void {
     if (dead) return;
+    pictureAt = t;
     // The land's first picture is drawn with no step and the clock begins after it (src/app/frame-clock.ts):
     // the land's own first drawing is no stall of the ride (game-plan/BALANCE-feel.md l.412).
     // After a lost context nothing steps until a press (core.holding); the pictures laid again are a first drawing too.
@@ -1516,7 +1544,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const ran = underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
       if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !formsOwed && !core.holding(), {
         // The controller is read once per step; the accumulator says how many steps this picture runs.
-        step: (frameS) => { steerAll(); tellHandFocus(); return core.frame(frameS); },
+        // (The finger's rest on the open hand is told by the clock before the steps: `core.handRested`.)
+        step: (frameS) => { steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
         idle: pollPad,
         paint,
         wait: () => { if (stage) finish(stage); },

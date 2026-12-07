@@ -12,9 +12,11 @@
 //
 // The proof holds when, on the first hand of a fresh ride, at rest:
 //   1. the page is slow: the pictures that span the long press step fewer steps than the long press has;
-//   2. a finger rests on a card: the sheet's fact (`ui().handDetail`) stands at a picture less than
-//      OVER_PICTURES pictures of the slow page after the setting's time (one for the picture that draws it,
-//      one for this check's own reading, which is made at the picture after), and nothing is chosen;
+//   2. a finger rests on a card: the sheet's fact (`ui().handDetail`) stands less than OVER_PICTURES pictures
+//      of the slow page after the setting's time, and nothing is chosen. HOW FAR OVER THE SETTING A SLOW PAGE
+//      MAY OPEN THE SHEET: the fact stands at the first picture whose stamp lies the setting's time after the
+//      landing, so less than one picture over it by the stamps; and that picture is then drawn, which takes
+//      the slow page a picture's time more;
 //   3. a finger that lands on a card and lifts after HELD_TIMES the setting's time, by the stamps of the two
 //      events, chooses nothing (reader 6: "a press of 732 ms still chose the card");
 //   4. a tap, down and up at once, still chooses.
@@ -30,7 +32,7 @@ const REST_MS = 50;
 const HASTE = 30;
 /** The slow page: the least time between two pictures, in ms (reader 6's table 28: "about 5 pictures a second here"; the check's own, a little slower). */
 const SLOW_PICTURE_MS = 250;
-/** How many pictures of the slow page after the setting's time the sheet's fact may be read (2 above). */
+/** How many pictures of the slow page after the setting's time the sheet's fact stands, read when its picture is done (2 above). */
 const OVER_PICTURES = 2;
 /** How long the finger of 3 is held, in the setting's time (the check's own: over it, and under what the steps of a slow page make of it). */
 const HELD_TIMES = 1.5;
@@ -76,7 +78,11 @@ const WATCH_SCRIPT = `(() => {
             W.hastened += 1;
           }
         } else if (state.run.overlay !== null && state.run.overlay.kind === 'hand') W.met = true;
-        if (W.downAt !== null && W.detailAt === null && (ui.handDetail ?? null) !== null) W.detailAt = now;
+        // The sheet's fact is read once the pictures of this frame are done (the page's own loop runs after this
+        // watch), and stamped then.
+        setTimeout(() => {
+          try { if (W.downAt !== null && W.detailAt === null && (g.core.ui().handDetail ?? null) !== null) W.detailAt = performance.now(); } catch (e) { W.faults.push(String(e && e.message ? e.message : e).slice(0, 200)); }
+        }, 0);
       }
     } catch (e) { W.faults.push(String(e && e.message ? e.message : e).slice(0, 200)); }
     requestAnimationFrame(look);
