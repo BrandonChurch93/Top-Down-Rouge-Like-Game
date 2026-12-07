@@ -2004,6 +2004,7 @@
       },
       "from": "assets-src/ui-kit/original/cap.round.cap.webp",
       "asked_by": [
+        "banish_confirm",
         "buy_confirm",
         "controller_lost",
         "loadout",
@@ -5107,6 +5108,7 @@
       "asked_by": [
         "pause",
         "abandon_confirm",
+        "banish_confirm",
         "buy_confirm",
         "campaign_ending",
         "credits",
