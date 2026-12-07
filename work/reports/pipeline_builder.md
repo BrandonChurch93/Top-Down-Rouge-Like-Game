@@ -2,6 +2,35 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:57 PM MT: MEASURED: `weapon_mark_colour_rule` on the weapons' own pictures; a finding under the two other palettes. Code b46ae149b588bfced9d1ca4faa559479c0166393 (over 65f097d575894c844f5bee030007e53bec5e1a40). The data set is not moved: d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889.
+
+1. THE RULE (game-plan/BALANCE-weapons.md l.1212: "`weapon_mark_colour_rule` = never the danger colour (rule): no weapon effect uses the enemy danger mark colour or its dark outer border"). Words, so no line of the game reads it; my row said "not measured for every weapon's effect". No test of the tree held the weapons' pictures against the danger palettes (MEASURED by a search of tests/ for the palette's reader and the rule's line: the marks' tests hold the marks, the trail, the gust and the cues, none a weapon's picture).
+
+2. THE MEASURE: tests/data/weapon-mark-colour-in-play.test.ts, 2 tests, of letters and pixels, not of a screen.
+- The danger colours: the three rows of the plan's table of `danger_mark_palette` (game-plan/GAME-PLAN-settings.md l.195 to l.199), read from the data's `planTable` by the heads of the columns (Dark outer rim, Core stroke, Translucent fill, Bright interior motion).
+- A weapon's pictures: the pieces of every part of assets-src/ whose size is a setting of the file that holds the rule (part.json `size.setting`, the data's record of where the setting stands): 14 parts, 33 pieces, 3,491,386 painted pixels (every pixel that is not clear). No weapon is named in the test.
+- HELD: under the palette the plan sets (`danger_mark_palette` = default), no painted pixel of a weapon's piece is one of the palette's four colours.
+- TOLD, line by line: under each palette, how many painted pixels lie nearer to the palette's core or fill than those two lie to each other (the plan's own yard, 41.1, 26.2 and 31.6 of 255 a channel; no number typed for "near").
+NOT RED FIRST: green at its first run, 10:52:47 PM MT (2 passed). Shown able to fail at 10:53:03 PM with the set palette forced to red_green ("assets-src/fx-bell/pieces/bolt.png: pixels that are #1A75FF (Core stroke, the palette red_green): expected 2 to be +0"), then restored (2 passed); tsc 0.
+
+3. WHAT IT FOUND, MEASURED 10:52 PM MT.
+
+| Palette | Painted pixels near its core or fill, of 3,491,386 | Where |
+|---|---|---|
+| `default` (#CD2449, #E63962), the plan's set value | 2 | one pixel each of the Fireball's embers and the Hatchets' flight: nothing |
+| `red_green` (#1A75FF, #2E86FF) | 27,571 | the Bell: strike 3,688 of 34,959 (10.5 in 100), bolt 1,744 of 47,511 (3.7 in 100; 2 pixels are #1A75FF itself); the Rune Stones: 8,013 and 7,813 (2.4 and 2.5 in 100); the Horn: after 2,356 and 1,721 (1.7 and 1.6 in 100), gust 473 and 409; the Bulwark's wave 1,354 (0.4 in 100) |
+| `blue_yellow` (#E03A14, #F05024) | 5,337 | the Fireball: blast 3,642 of 193,752 (1.9 in 100), ball 192 (1.7 in 100), embers 775 (0.8 in 100); the Hatchets 356 (0.6 in 100); the Lance and its burst 372 in all |
+
+Beside it, by my scratch script at 10:51 PM MT (the same pixels, the bright colour, which the test does not count): under `red_green` 7.6 to 7.7 in 100 of the Horn's gust lie nearer to the bright #A6E9FF than the yard, 8 pixels being that colour itself.
+
+THE READING. With the default palette the weapons' pictures keep the rule: no danger colour in them. With the red-green safe palette the danger colour is a cobalt blue and the Bell's bolt and strike are painted in that blue (a tenth of the strike's pixels), with the Rune Stones' glow and the Horn's wake near it; with the blue-yellow safe palette the danger colour is a vermilion and about 2 in 100 of the Fireball's pixels are near it. So a player who picks a safe palette meets weapons of his own in or near the colour that then means danger. The plan leaves this open: GAME-PLAN-settings.md l.211, "Rendered legibility in-engine, including ... weapon layering, is `UNKNOWN` until drawn and verified in the running build (LR90)". No fault of the first ten minutes (the default is clean). A ROW FOR THE MAPPER, low: the weapons' pictures under the two other palettes; whose it is (the painter's of the effects, or the planner's for the palettes) is the lead's to say.
+
+NOT MEASURED: the parts with no setting for their size (fx-frost, fx-pulse, fx-keg, fx-trail by their part.json; fx-banner, fx-coin, fx-levelup, fx-muster, fx-pyre, fx-status, fx-tell, fx-thread, fx-unbroken, which hold no part.json): not told weapon's or not by the data, so left out; the dark rim by nearness (a dark outline is near any dark colour; held only as "is not the colour itself"); a colour a painter lays by code; the pack as written (the pieces are the source the pack is made of); a screen.
+
+4. MEASURED on b46ae149b588bfced9d1ca4faa559479c0166393's own tree (staged whole, committed after with no change), alone, 10:54:45 to 10:56:06 PM MT: data:check 0; plan-values 0; tsc 0; build 0; tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts: 94 files, 432 passed, 0 failed, 0 skipped (10:55:05 to 10:55:37 PM). `node --test pipeline/tests/`: 288 of 288 (10:56:17 to 10:56:52 PM, on the staged tree). Settings list 139 of 139 stand (the rule's row now names the measure). Beside it, with the three new tests of this stretch in the tree, 10:53:49 to 10:54:00 PM: tests/tools/git-reads, skips, seams, picks-unnamed, pre-push-guards: 5 files, 102 passed.
+
+NOT DONE: the whole `npm test` (the lead's rule); `dreadlie-1`; the swing's hit span and end and the other weapons; addendum 022's row (ruled no); the unbuilt row of `HitFlash_rgb` waits for the painters.
+
 ## Dec 6, 2026, 10:48 PM MT: MEASURED: `HitFlash_rgb` is in the data (addendum 047's row, red first). Code ec0ffc103e1fd3aaee0095f05338f63a5a6aa6e1 (over merge c52355f77880912b275eff277491ca61d019363e of 8fb771138ae855a7863cf72ca9156dcb4b2b7378 under e8b2d59bb9230ae1a522a28ccded22860d09c0ff). THE DATA SET IS MOVED: d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889 (was a79c99d3).
 
 1. THE MERGE (c52355f7, 10:43 PM MT, automatic; the head the lead's mail of 10:42 PM names): three paths, kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md, kit/addenda/047-a-hits-pulse-is-warm-white.md and kit/addenda/README.md; no file of my piece. Under it stand the T55 trial head 9909ab68 (merge 6af18ca2) and my piece.
