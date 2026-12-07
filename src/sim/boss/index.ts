@@ -7,7 +7,7 @@
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, isHoled, moveRound, noteDeparture, placeFree, shapeBox, shapeHoled, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, isHoled, moveRound, noteDeparture, placeFree, seenSpent, shapeBox, shapeHoled, solidCircle, solidGap, solidNormal, solidsOf, touchesHoled, wholeOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
@@ -1001,7 +1001,13 @@ interface Kept {
  * runs through it. A mark that starts at the boss's front leaves the ground under and behind the boss clear of
  * damage; a knight shut in by a solid, the wall and the boss was told at for that ground, which he cannot
  * reach. The body stands in the list as one more round solid, so a ride is slid round it as round a prop.
- * PICK (the same line): no mark of the boss is live while a tell is laid.
+ * EVERY MARK LIVE THEN (the same line; READING C, the lead's ruling of Dec 7, 2026, 12:39 PM MT, which turns
+ * the pick that stood here, "no mark of the boss is live while a tell is laid", for the shapes of OTHER
+ * bodies): a shape of another body that hurts in the tell is read by the ticks it hurts, for the places and
+ * for the path (blowsOf and wayOutOf, where each pick of the reading stands). A check that finds no way for
+ * it answers as any other does: the plain attack, and the rest where that fails too (l.145).
+ * PICK (the same ruling: the earlier marks of the boss himself are a step of its own, not built): no mark of
+ * the boss himself is read. To undo: that step.
  * THE KNIGHT OVER THE BODY (kit/addenda/008-a-boss-over-the-knight.md, rules 3 and 4, which mend rule 1 of
  * addendum 007 for this one case): where his circle lies over the body of the boss or the giant as a tell
  * locks, that body does not shut him in where he can ride out of it. The way out of it is the shove's own way
@@ -1043,6 +1049,7 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
   let rider = knight;
   let reach = reachOf(kit, tellS);
   let clear: WayOut['clear'] = null;
+  let shoved = 0;
   const shoveWay = (ctx.modules.rider as { shoveWay?: ShoveWayOf }).shoveWay;
   if (boss && !boss.gone && dist(knight, boss.pos) < boss.radius + body - EDGE) {
     // No way out of the body is known without the rider's function: the check fails. Run from his own place
@@ -1056,7 +1063,142 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
     if (reach <= 0) return null;
     rider = { x: way.at.x, y: way.at.y };
     clear = { at: { x: way.at.x, y: way.at.y }, ticks };
+    shoved = ticks;
   }
+  const blows = blowsOf(state, ctx, fight, tellS);
+  // With no shape of another body that can hurt in this tell the check is the one it was, to the last place.
+  if (blows.length === 0) {
+    const place = placeOf(state, ctx, fight, kit, boss, rider, reach, mark, raised, null);
+    return place === null ? null : { clear, place };
+  }
+  // THE SHAPES OF OTHER BODIES, BY TIME (blowsOf). The ticks of his way: the way out of the boss's body where
+  // he lay over it, then the ticks he waits where he stands, then his ride, then his stand at its end.
+  const now = state.clock.tick;
+  const stride = kit.rideLs / ctx.data.stepHz;
+  // The blow he stands in as the tell locks: the one thing he may wait out where it lies over him.
+  const stoodIn = blows.filter((b) => hurtsAt(b, now) && b.touches(knight));
+  const struck = (at: Vec, tick: Tick, spared: readonly Blow[]): boolean => blows.some((b) => hurtsAt(b, tick) && !spared.includes(b) && b.touches(at));
+  // The way out of the body is the shove's, no choice of his: only a blow he did not stand in refuses it.
+  // PICK (addendum 008 rule 3 gives the way's end and its length, not his place on each tick of it): he is
+  // read on the straight line from his place to its end, a tick a share. To undo: read the end alone.
+  for (let i = 1; i <= shoved; i++) {
+    const at = { x: knight.x + ((rider.x - knight.x) * i) / shoved, y: knight.y + ((rider.y - knight.y) * i) / shoved };
+    if (struck(at, now + i, stoodIn)) return null;
+  }
+  const set = now + shoved;
+  // PICK (ENEMIES-behaviours.md l.39 "checking swept travel against solids and hazard start/end times", "A
+  // standstill answer counts if it remains safe"; the lead's yes of Dec 7, 2026, 12:48 PM MT, Q2): he may
+  // wait where he stands and set out on the tick before a shape of another body ends, so that his first
+  // stride falls on the tick it hurts no more; the ticks waited are taken from his reach. The waits tried
+  // are none and one for each such end: no other wait opens a way that these do not. To undo: try none only.
+  const waits: number[] = [0];
+  for (const b of blows) {
+    const wait = b.to - 1 - set;
+    if (wait > 0 && !waits.includes(wait)) waits.push(wait);
+  }
+  waits.sort((a, b) => a - b);
+  let stood = 0;
+  for (const wait of waits) {
+    const left = reach - wait * stride;
+    if (left < 0) break;
+    // He stands through the wait: a blow he did not stand in at the lock may not come over him there. A wait
+    // it refuses refuses every longer one.
+    let safe = true;
+    for (; stood < wait && safe; stood++) safe = !struck(rider, set + stood + 1, stoodIn);
+    if (!safe) break;
+    const out = set + wait;
+    // PICK (ENEMIES-bosses.md l.144 "at least boss_safe_gap_L = 2.1 L wide between two danger marks"; the
+    // lead's yes of 12:48 PM MT, Q3): a shape of another body that hurts on a tick after he sets out forbids
+    // its ground, grown by boss_safe_gap_L / 2, as the handed mark does, even where it ends while he rides or
+    // before the strike; one that has ended by then forbids none. The strict side. To undo the growth: hand
+    // `placeOf` the handed mark alone (the path and the stand below still keep him out of the shape itself).
+    // To undo the rule to the strike: keep of `later` only those that hurt on the strike's own tick.
+    const later = blows.filter((b) => b.to > out + 1);
+    const whole = later.length === 0 ? mark : marksAsOne([mark, ...later.map((b) => b.mark)], true);
+    const place = placeOf(state, ctx, fight, kit, boss, rider, left, whole, raised, { out, strike: now + ctx.ticks(tellS), struck: (at, tick) => struck(at, tick, NO_BLOWS) });
+    if (place !== null) return { clear, place };
+  }
+  return null;
+}
+
+/**
+ * A shape of another body that can hurt in a tell (READING C; the lead's ruling of Dec 7, 2026, 12:39 PM MT:
+ * "for shapes of OTHER bodies only, by liveAt and endAt"): the ticks it hurts, from `from` up to and not on
+ * `to`; whether the knight's hurt circle at a place touches it; and what it gives the check of the places.
+ */
+interface Blow {
+  from: Tick;
+  to: Tick;
+  touches: (at: Vec) => boolean;
+  mark: (fromDamage: number) => Kept;
+}
+const NO_BLOWS: readonly Blow[] = Object.freeze([]);
+
+function hurtsAt(blow: Blow, tick: Tick): boolean {
+  return blow.from <= tick && tick < blow.to;
+}
+
+/** The ticks of a way the check of the places asks about: the tick he sets out, the strike, and the touch of a tick. */
+interface Timed {
+  out: Tick;
+  strike: Tick;
+  struck: (at: Vec, tick: Tick) => boolean;
+}
+
+/**
+ * The shapes of other bodies that hurt on a tick after the lock and up to the strike (ENEMIES-bosses.md
+ * l.144 "every mark live then"; ENEMIES-behaviours.md l.39 "hazard start/end times ... through the latest
+ * scheduled hit"). Another body's: a hazard of the enemies' that is not laid under the boss's own id (a
+ * helper's, an elite's left on the field, one of the field: NO_MAKER).
+ * PICK (the lead's ruling of 12:39 PM MT, "the earlier marks of the boss himself" are "a step of its own"):
+ * no mark of the boss is read, neither one he laid (owner 'boss', his own or a part's) nor the giant's
+ * inherited move, which the enemies' module lays under his id. Until that step a mark of his that is live
+ * while a tell is laid forbids nothing. To undo: that step.
+ * PICK (the lead's yes of 12:48 PM MT, Q4; types.ts, Hazard.effect: "a hazard with `effect` never hurts"):
+ * a hazard with an effect is not read here, nor one that is spent or seen and hurting no more (seenSpent).
+ * A solid that stands is read as before, by solidsOf, and a solid a signature raises by `raised`. KNOWN GAPS,
+ * nothing built: a patch that slows (l.144 gives the knight his plain speed and no slower), and a solid of
+ * another body that is yet to rise (effect 'solid' in its tell) is no solid to this check before it stands.
+ * The ticks are the rider's reader's own (src/sim/rider/way-out.ts, gather): a live hazard hurts from now, one
+ * in its tell from `liveAt`, each up to and not on `endAt`.
+ * PICK (Q4): a shape that moves (a shot, a dash written anew each tick) is read where it lies at the lock,
+ * to its end: the check has no reading of where its maker moves it. To undo: leave out a hazard that says
+ * `prev`.
+ * PICK (the lead's yes of 12:48 PM MT, Q1; l.144 names no pad, the ClearancePad of l.39 is the regulars'):
+ * a touch is the knight's own hurt circle (rider_hurt_radius_L) on the shape; a shape with a hole touches as
+ * the contract's one rule says (touchesHoled), a clipped one not where a wall cuts it (clippedAt); for the
+ * places the hole is filled and the clip not read (wholeOf: wrong toward danger only).
+ */
+function blowsOf(state: State, ctx: Ctx, fight: BossFight, tellS: number): Blow[] {
+  const now = state.clock.tick;
+  const strike = now + ctx.ticks(tellS);
+  const hurt = ctx.data.number('rider_hurt_radius_L');
+  const out: Blow[] = [];
+  for (const h of state.hazards) {
+    if (h.owner !== 'enemies' || h.ownerId === fight.enemyId) continue;
+    if (h.phase === 'spent' || seenSpent(h) || h.effect !== undefined) continue;
+    const from = h.phase === 'live' ? now : h.liveAt;
+    // It hurts on no tick after the lock and up to the strike.
+    if (!(h.endAt > now + 1) || from > strike || !(h.endAt > from)) continue;
+    const shape = h.shape;
+    const whole = shapeMark(wholeOf(shape));
+    const near = whole(hurt);
+    const touchesWhole = (at: Vec): boolean => !near.counts(at);
+    const touches = isHoled(shape)
+      ? (at: Vec): boolean => touchesHoled(shape, at.x, at.y, hurt, () => touchesWhole(at))
+      : touchesWhole;
+    out.push({ from, to: h.endAt, touches: h.clip === undefined ? touches : (at) => touches(at) && !clippedAt(state, h, at.x, at.y), mark: whole });
+  }
+  return out;
+}
+
+/**
+ * The place that counts and is in reach, or null (the check of wayOutOf from the place his ride starts at).
+ * `timed` is null where no shape of another body is read: the check as it was. Else no tick of his way to
+ * the place, nor of his stand there to the strike, may be struck (wayOutOf).
+ */
+function placeOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, boss: Enemy | undefined, rider: Vec, reach: number, mark: (fromDamage: number) => Kept, raised: readonly SolidShape[], timed: Timed | null): Vec | null {
+  const body = ctx.data.number('rider_body_radius_L');
   const ring = fight.ring!;
   const fromSolid = kit.wayOutClearL / 2;
   const floor: Circle = { x: ring.x, y: ring.y, r: ring.r - fromSolid };
@@ -1085,6 +1227,13 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
     for (const other of edges) places.push(...edgesCross(edge, other));
     for (let k = i + 1; k < added.length; k++) places.push(...edgesCross(edge, added[k]!));
   }
+  const stride = kit.rideLs / ctx.data.stepHz;
+  // His way by time: no tick of the ride is struck, nor a tick of his stand at its end up to the strike.
+  const ridden = timed === null ? undefined : (x: number, y: number, i: number): boolean => !timed.struck({ x, y }, timed.out + i);
+  const stands = timed === null ? undefined : (x: number, y: number, i: number): boolean => {
+    for (let tick = timed.out + i + 1; tick <= timed.strike; tick++) if (timed.struck({ x, y }, tick)) return false;
+    return true;
+  };
   for (const p of places) {
     if (!counts(p) || !within(floor, p)) continue;
     if (!placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)) continue;
@@ -1093,18 +1242,23 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
     // No path is shorter than the straight line.
     if (Math.sqrt(dx * dx + dy * dy) - fromSolid > reach) continue;
     // The straight way there, for his body less the arithmetic's own width: a line of sight itself is clear.
-    if (firstHit(solids, rider.x, rider.y, p.x, p.y, body - EDGE) === null) return { clear, place: { x: p.x, y: p.y } };
-    if (ridesTo(solids, ring, rider, p, body, fromSolid, kit.rideLs / ctx.data.stepHz, Math.floor(reach / (kit.rideLs / ctx.data.stepHz)))) return { clear, place: { x: p.x, y: p.y } };
+    if (firstHit(solids, rider.x, rider.y, p.x, p.y, body - EDGE) === null) {
+      if (ridden === undefined || ridesTo(NO_SOLIDS_IN_WAY, ring, rider, p, body, fromSolid, stride, Math.ceil(reach / stride), ridden, stands)) return { x: p.x, y: p.y };
+      continue;
+    }
+    if (ridesTo(solids, ring, rider, p, body, fromSolid, stride, Math.floor(reach / stride), ridden, stands)) return { x: p.x, y: p.y };
   }
   return null;
 }
+/** The straight way with no solid in it, stepped a tick a stride (placeOf). */
+const NO_SOLIDS_IN_WAY: readonly Solid[] = Object.freeze([]);
 
 /**
  * True when a knight steered straight at a place gets his pivot within `near` of it in so many ticks, a solid
  * in his way sliding him along its edge as it does on the field (the contract's moveRound, by his body's
  * radius) and the ring's wall holding him.
  */
-function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: number }, from: Vec, to: Vec, body: number, near: number, stride: number, ticks: number): boolean {
+function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: number }, from: Vec, to: Vec, body: number, near: number, stride: number, ticks: number, ridden?: (x: number, y: number, i: number) => boolean, stands?: (x: number, y: number, i: number) => boolean): boolean {
   let x = from.x;
   let y = from.y;
   const most = ring.r - body;
@@ -1112,7 +1266,7 @@ function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: numb
     const dx = to.x - x;
     const dy = to.y - y;
     const d = Math.sqrt(dx * dx + dy * dy);
-    if (d <= near) return true;
+    if (d <= near) return stands === undefined || stands(x, y, i);
     if (i >= ticks) return false;
     const step = Math.min(stride, d);
     const next = moveRound(solids, x, y, body, (dx / d) * step, (dy / d) * step);
@@ -1128,6 +1282,8 @@ function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: numb
     if (mx * mx + my * my <= EDGE * EDGE) return false;
     x = next.x;
     y = next.y;
+    // By time (wayOutOf): the tick this stride ends on may not be struck.
+    if (ridden !== undefined && !ridden(x, y, i + 1)) return false;
   }
 }
 
