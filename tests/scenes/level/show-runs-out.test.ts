@@ -23,9 +23,10 @@ import type { State, WeaponShape } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import type { ReplayFile } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { SHAPE_KEPT_S, deathBurstTicks, riderRadius, shapeCases, shortShowTicks } from '../../../src/scenes/level/kinds';
+import { SHAPE_KEPT_S, riderRadius, shapeCases, shortShowTicks } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { LIFE_S } from '../../../src/scenes/level/standin-style';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 
 /** The limit of a test of this file that rides no loop, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
@@ -38,8 +39,11 @@ const RIDE = 'replays/la1-1-none-seed-0.json';
 /** The longest life a short show has, in ticks, and the scene's short kept time. */
 const SHORT = shortShowTicks();
 const KEPT = ticksOf(SHAPE_KEPT_S);
-/** The ticks a burst is listed: a mutation line's flash of one tick is kept a tick less (R91). */
-const BURST = deathBurstTicks();
+/**
+ * The ticks a mutation line's flash of one tick is listed in all, its tick among them (R91; the lead's ruling of
+ * Dec 7, 2026, 3:12 AM MT: "LIFE_S.burst less one again" after its tick, apart from the life of a death's burst).
+ */
+const BURST = ticksOf(LIFE_S.burst);
 const lines = shapeCases().map(([look]) => look).filter((look) => look.startsWith('mutation_'));
 const LINE = lines[0]!;
 const WEAPON = shapeCases().map(([look]) => look).find((look) => !look.startsWith('mutation_'))!;
@@ -214,7 +218,7 @@ describe('a short show of the rules where the world stands', () => {
     STANDS.delete(standing.id);
   }, TEST_MS);
 
-  it('a shape kept on runs its kept time out under a held world and does not come back: one of the scene\'s short time, and a line\'s flash of one tick caught on the very step, kept as long as a burst', () => {
+  it('a shape kept on runs its kept time out under a held world and does not come back: one of the scene\'s short time, and a line\'s flash of one tick caught on the very step, kept its own life', () => {
     // The stroke left the rules' list a tick before the world stood.
     const bed = begin();
     const sh = stroke(bed, 2);
