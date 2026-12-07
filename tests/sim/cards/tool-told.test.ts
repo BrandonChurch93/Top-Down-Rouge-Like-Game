@@ -23,6 +23,7 @@ import { toolTold } from '../../../src/sim/cards/told';
 import type { ToolTold } from '../../../src/sim/cards/told';
 import { answer, arm, cap, carry, fullBuild, handOf, openQueued, resume, rig } from './helpers';
 import type { Rig } from './helpers';
+import { plainRule } from './tool-rules';
 import { CARRIED_FILE_MS } from './helpers';
 
 /** Every test of this file reads the plan's carried tables through the rig: its time limit is that kind's (helpers.ts), not vitest's own. */
@@ -76,6 +77,15 @@ function acts(r: Rig, tool: Tool): boolean {
   arm(copy.state);
   const before = JSON.stringify(copy.state);
   answer(copy, tool === 'reroll' || tool === 'skip' ? { type: tool } : { type: tool, position: itemPlace(handOf(copy.state)) });
+  return JSON.stringify(copy.state) !== before;
+}
+
+/** A tool pressed at a place, on a copy of the ride as `acts` makes it: true when the press left the copy other than it was. */
+function actsAt(r: Rig, tool: Tool, position: number): boolean {
+  const copy = resume(r);
+  arm(copy.state);
+  const before = JSON.stringify(copy.state);
+  answer(copy, tool === 'reroll' || tool === 'skip' ? { type: tool } : { type: tool, position });
   return JSON.stringify(copy.state) !== before;
 }
 
@@ -210,5 +220,47 @@ describe('toolTold over walks of hands at the plan\'s settings', () => {
       expect([...met].some((m) => m.startsWith(`${tool} `) && m !== `${tool} ready`), `${tool} refused`).toBe(true);
     }
     expect(met.has('skip ready')).toBe(true);
+  });
+
+  /**
+   * THE PROBE, KEPT (the lead's word of Dec 6, 2026, on the hand-in of the door: "Your probe of point 5 becomes
+   * a kept test when you next touch told.ts"). The probe walked these hands before and after the four refusals
+   * were turned to read the door and found the same presses taken and the same refused. Kept, it is the same
+   * walk held to the plain rules of section C (tool-rules.ts: no word of the door), at EVERY place of the hand
+   * and one place past its end, so the line of the pressed card is held too.
+   * PICK (the lead's word names "the digests held" and no form of the kept test): no digest is pinned, because
+   * a digest of a walk moves with every data rev that moves a hand and would say nothing of which rule moved;
+   * undone by pinning one beside the counts below.
+   */
+  it('the probe, kept: every tool pressed at every place of every hand of the walks acts exactly when the plain rule of section C says so', () => {
+    const met = new Set<string>();
+    let presses = NONE;
+    /** Every tool at every place of the standing hand, and one place past its end. */
+    const everyPlace = (r: Rig, where: string): void => {
+      const hand = handOf(r.state);
+      for (const tool of TOOLS) {
+        const places = tool === 'reroll' || tool === 'skip' ? [NONE] : Array.from({ length: hand.cards.length + ONE }, (_, i) => i);
+        for (const position of places) {
+          const rule = plainRule(r.state, hand, tool, position);
+          const fallback = hand.cards[position] !== undefined && hand.cards[position]!.item === null;
+          presses += ONE;
+          met.add(`${tool} ${rule}`);
+          if (fallback && tool !== 'reroll' && tool !== 'skip' && r.state.charges[tool] > NONE) met.add(`${tool} on a fallback, its charge left`);
+          expect(actsAt(r, tool, position), `${where}, hand ${hand.handNo}: ${tool} at place ${position}`).toBe(rule);
+        }
+      }
+    };
+    for (const seed of SEEDS) walk(seed, (r) => everyPlace(r, `seed ${seed}`));
+    // The made hands of the cases above: every charge and three items, fallbacks alone (J2), two items and Heal (J3).
+    const opened = start();
+    openQueued(opened);
+    everyPlace(opened, 'three items');
+    everyPlace(fallbacksAlone(), 'J2');
+    everyPlace(nothingOutside(), 'J3');
+    // Every tool was met acting and refused, Skip both ways, and Hold and Banish on a fallback with their charge left: the case is not empty.
+    for (const tool of CHARGED) for (const rule of [true, false]) expect(met.has(`${tool} ${rule}`), `${tool} ${rule}`).toBe(true);
+    for (const rule of [true, false]) expect(met.has(`skip ${rule}`), `skip ${rule}`).toBe(true);
+    for (const tool of ['hold', 'banish']) expect(met.has(`${tool} on a fallback, its charge left`), `${tool} on a fallback`).toBe(true);
+    expect(presses).toBeGreaterThan(SEEDS.length * HANDS * TOOLS.length);
   });
 });

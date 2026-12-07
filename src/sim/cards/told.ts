@@ -16,6 +16,10 @@
 // 2026, 9:46 AM MT): updateMutation and applyRecipe write a state and send events, so the door calls them on
 // a COPY of the build, with a context that only collects what they send and refuses everything else. When
 // the pure forms stand, `copyOf` and `collecting` go and the three functions read them; no caller changes.
+// The pure forms stand since (recipes.ts: readyIn, mutationAfter, recipeAfter) and the chest's door of its
+// places (src/sim/chests/told.ts) is made of them. This door and after.ts keep the stand-in until a row of
+// their own, said to the lead on Dec 6, 2026: `copyOf` is read by tests/app/card-share.test.ts, which is not
+// this file's owner's to change.
 //
 // The lead's two rulings of the same mail, each undone in one line here:
 //   (a) a RELIC's card whose pick gives a weapon at rank_cap its partner shows ready ("a recipe ready after
@@ -29,17 +33,52 @@
 // (index.ts: skip, reroll, hold, and Banish at its ask and at its confirm) read it, and the screen binds its dim
 // lines to it (game-plan/GAME-PLAN-text.md, run.card.tool_dim_reroll, _used, _hold, _banish, _skip). Read-only
 // as the rest of the file: no word of the state, no event, no hashed key, no line of the contract.
+//
+// THE STAGE BY ITS NAME (the lead's ruling of Dec 6, 2026, 5:11 PM MT, on the mapper's row O1785: "mount also
+// gives the stage's id as the table mutations names it"): `stagesTold` below is the ONE reader that turns the
+// weapons' events of a stage into what a door tells, for the hand here and for the chest's places
+// (src/sim/chests/told.ts). The plan's words: game-plan/GAME-PLAN-systems.md l.321 ("A new stage shows with a
+// short glow on the mount and a line on the card"); game-plan/GAME-PLAN-text.md l.981 ("Each stage card shows the stage
+// name and one line ... The stage word sits above the name"), l.985 on (the keys card.mutation.stage,
+// card.mutation.<id>.name, card.mutation.<id>.line).
+import { dataTable, dataTableHas } from '../../data/index';
 import type { Ctx, DataId, HandCard, HandOverlay, SimEventBody, State } from '../contract/index';
 import { readyRecipes, updateMutation } from '../weapons/recipes';
 import { canReroll, place } from './hand';
 
+/**
+ * A stage of the mount's line as a door tells it: the element and the stage reached, as the rules' event
+ * `mutationStage` says them, and the stage's id as the table `mutations` names it (the id its card's text
+ * keys hold: card.mutation.<id>.name and card.mutation.<id>.line).
+ */
+export interface MountTold {
+  element: string;
+  stage: number;
+  id: string;
+}
+
+/**
+ * The id of a stage in the table `mutations`. The line of an element is the table's own id of its row ("the
+ * first word of the first cell, in small letters": the table's idRule), which is the element's word of the
+ * weapon table in small letters (src/sim/weapons/mutation.ts reads its lines so too). A stage the table does
+ * not hold is refused aloud: the rules told a stage no card can name.
+ */
+function stageId(element: string, stage: number): string {
+  const line = element.toLowerCase();
+  const found = dataTableHas('mutations', line) ? (dataTable('mutations').rows[line].stages ?? []).find((row) => row.stage === stage) : undefined;
+  if (found === undefined) throw new Error(`The table mutations holds no stage ${stage} of a line "${line}" (src/sim/cards/told.ts)`);
+  return found.id;
+}
+
+/** The stages a list of the weapons' events tells, in their order: the one reader of both doors. */
+export function stagesTold(events: readonly SimEventBody[]): MountTold[] {
+  return events.flatMap((event) => (event.type === 'mutationStage' ? [{ element: event.element, stage: event.stage, id: stageId(event.element, event.stage) }] : []));
+}
+
 /** What a card tells of its pick beyond its rank. */
 export interface CardTold {
-  /**
-   * The stage of the mount's line the pick would show, as the rules' event `mutationStage` says it: the
-   * element (a line of the table `mutations`) and the stage reached. Null when the pick shows no new stage.
-   */
-  mount: { element: string; stage: number } | null;
+  /** The stage of the mount's line the pick would show. Null when the pick shows no new stage. */
+  mount: MountTold | null;
   /** True when the pick leaves a weapon ready to evolve that is not ready now. */
   ready: boolean;
 }
@@ -90,9 +129,8 @@ export function cardTold(state: State, card: HandCard): CardTold {
   place(copy, card.item);
   const { ctx, events } = collecting();
   updateMutation(copy, ctx);
-  const stage = events.find((event) => event.type === 'mutationStage');
   return {
-    mount: stage !== undefined && stage.type === 'mutationStage' ? { element: stage.element, stage: stage.stage } : null,
+    mount: stagesTold(events)[0] ?? null,
     ready: evolutions(copy).some((weapon) => !before.includes(weapon)),
   };
 }
