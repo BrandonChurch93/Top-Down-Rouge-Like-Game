@@ -14,10 +14,12 @@ import { describe, expect, it } from 'vitest';
 import { cos, sin } from '../../src/core/math';
 import { STEER_GRID, ZOOM_NONE, addEnemy, addHazard, makeFixture } from '../../src/sim/contract/index';
 import type { Enemy, State, Vec } from '../../src/sim/contract/index';
-import { OWN, RIDES_WITH, goalOf, makeMind, ridesTo, steerOf } from '../../bots/policy';
+import { OWN, RIDES_WITH, goalOf, makeMind, ridesTo, steerOf, wayOf } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
+import { kitCardNumber } from '../../src/data/kit-cards';
+import { kitNumber } from '../../src/data/views';
 import { buildText, data, modelText, systemsText } from './files';
 import { LOOP_MS } from './limits';
 
@@ -163,5 +165,105 @@ describe('the boss\'s body: where a heading takes him is where the body leaves h
     const to = ridesTo(on.state, mind, steer.x, steer.y);
     expect(dist(to, on.mark)).toBeGreaterThan(on.wide + margin);
     expect(dist(to, on.boss.pos)).toBeGreaterThan(on.rim - NEAR);
+  }, LOOP_MS);
+});
+
+/**
+ * The Powder Badger's first ring of LA1.5, seed 2, as the trace of Dec 7, 2026 found it on the join's rules
+ * (work/reports/riders_builder.md, RIDERS-BD: tick 13,470 of the first fight), laid from the data: a boss body
+ * of the data's radius east of him, the four kegs of card Bo3 about it (ahead, behind, left and right: east,
+ * west, north and south), told for the card's tell; he stands on the west arm, midway between the body's rim
+ * and that keg's middle. The scene's own: which way the arms lie, and his place on the arm.
+ */
+function ring(): { state: State; boss: Enemy; reach: number; rim: number; kegs: Vec[]; wide: number } {
+  const state = makeFixture({ start: { fieldZoomStart: ZOOM_NONE } }).state;
+  const p = state.rider.pos;
+  const radius = data.number('enemy_boss_body_radius_L');
+  const rim = radius + bodyR;
+  const away = kitNumber('Bo3', 'Tell', 'away_L');
+  const wide = kitCardNumber('Bo3', 'Tell', 'radius_L');
+  const at = { x: p.x + (rim + away) / 2, y: p.y };
+  const boss = addEnemy(state, {
+    body: 'test_boss', role: 'test', hpClass: 'test', form: 'regular', owner: 'boss', pos: { ...at }, prev: { ...at }, vel: { x: 0, y: 0 },
+    radius, hurtRadius: radius, hp: 1, maxHp: 1, spawnTick: 0, onScreenTick: 0,
+    targetable: true, contact: false, contactClass: 'Hit', slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
+  } as Omit<Enemy, 'id'>);
+  state.boss = { fight: 0, last: false, card: 'test', enemyId: boss.id, stage: 'fight', warningUntil: 0, ring: null, open: false, openUntil: 0, own: {} };
+  const count = kitNumber('Bo3', 'Tell', 'count');
+  const kegs: Vec[] = [];
+  const liveAt = state.clock.tick + Math.round(data.number('bombardier.ring.tell_s') * data.stepHz);
+  for (let i = 0; i < count; i++) {
+    // The arm he stands on first: west of the body.
+    const a = Math.PI + (2 * Math.PI * i) / count;
+    const keg = { x: at.x + cos(a) * away, y: at.y + sin(a) * away };
+    kegs.push(keg);
+    addHazard(state, { ownerId: boss.id, owner: 'boss', attack: 'test_ring', class: 'Heavy', phase: 'tell', shape: { kind: 'circle', x: keg.x, y: keg.y, r: wide }, liveAt, endAt: liveAt + data.stepHz, once: false, own: {} });
+  }
+  const reach = state.build.derived.mountSpeed * makeMind({ data, seed: 1, score, recipes, modelWay: true, lord: false }).senses.lookS;
+  return { state, boss, reach, rim, kegs, wide };
+}
+
+describe('the way as ridden: with the boss\'s body about him, a mark is read at the places the slide leaves him (under the switch bossBody)', () => {
+  /** The shares of the straight line from his place to a place: where a mark was read before, and is with the switch off. */
+  const shares = (state: State, to: Vec): Vec[] => {
+    const p = state.rider.pos;
+    const way: Vec[] = [];
+    for (let i = 1; i <= OWN.pathSamples; i++) {
+      const t = i / OWN.pathSamples;
+      way.push({ x: p.x + (to.x - p.x) * t, y: p.y + (to.y - p.y) * t });
+    }
+    return way;
+  };
+
+  it('off: the way of every heading is the straight line to its place, in the shares a mark is read at', () => {
+    for (const named of [undefined, false]) {
+      const { state, reach } = scene();
+      const mind = mindOf(named);
+      for (const s of headings()) expect(wayOf(state, mind, s.x, s.y), `named ${named}, heading ${s.x},${s.y}`).toEqual(shares(state, straight(state, reach, s)));
+    }
+  }, LOOP_MS);
+
+  it('on: no place of a way lies in the body, the last is where the heading takes him, and a heading that is slid round the body has a straight line that crosses it', () => {
+    const { state, boss, rim } = scene();
+    const mind = mindOf(true);
+    let crossed = 0;
+    for (const s of headings()) {
+      const way = wayOf(state, mind, s.x, s.y);
+      expect(way.length).toBe(OWN.pathSamples);
+      for (const place of way) expect(dist(place, boss.pos), `heading ${s.x},${s.y}`).toBeGreaterThan(rim - NEAR);
+      const to = ridesTo(state, mind, s.x, s.y);
+      expect(way[way.length - 1]).toEqual(to);
+      if (shares(state, to).some((place) => dist(place, boss.pos) < rim - NEAR)) crossed++;
+    }
+    // The scene is what it says: the straight line of some heading he is slid on lies through the body.
+    expect(crossed).toBeGreaterThan(0);
+  }, LOOP_MS);
+
+  it('on, with no body about him (no fight names it, or it is gone): the straight line, as with the switch off', () => {
+    const loose = scene(false);
+    const gone = scene();
+    gone.boss.gone = true;
+    const mind = mindOf(true);
+    for (const made of [loose, gone]) for (const s of headings()) expect(wayOf(made.state, mind, s.x, s.y)).toEqual(shares(made.state, straight(made.state, made.reach, s)));
+  }, LOOP_MS);
+
+  it('the Badger\'s first ring of LA1.5, seed 2: on, he leaves the arm sideways and does not ride at the body', () => {
+    const { state, boss, reach, rim, kegs, wide } = ring();
+    const p = state.rider.pos;
+    // The scene is what it says: he stands in the west arm's keg and in no other, by his own width; the body
+    // lies inside one look ahead; a tell of the card's length leaves him the time to ride out of the keg.
+    expect(dist(p, kegs[0]!)).toBeLessThan(wide);
+    for (const keg of kegs.slice(1)) expect(dist(p, keg)).toBeGreaterThan(wide + margin);
+    expect(dist(p, boss.pos) - rim).toBeLessThan(reach);
+    expect(state.build.derived.mountSpeed * data.number('bombardier.ring.tell_s')).toBeGreaterThan(2 * (wide + margin));
+    const mind = mindOf(true);
+    const steer = steerOf(state, mind);
+    expect(Math.hypot(steer.x, steer.y)).toBeGreaterThan(0);
+    // He does not ride at the body: the heading he takes is slid on nothing, and no place of its way lies at the rim.
+    const to = ridesTo(state, mind, steer.x, steer.y);
+    expect(dist(to, straight(state, reach, steer)), `heading ${steer.x},${steer.y}`).toBeLessThan(NEAR);
+    for (const place of wayOf(state, mind, steer.x, steer.y)) expect(dist(place, boss.pos), `heading ${steer.x},${steer.y}`).toBeGreaterThan(rim + NEAR);
+    // He leaves the arm sideways: the place the heading takes him to is out of the keg he stood in, by his own width.
+    expect(dist(to, kegs[0]!), `heading ${steer.x},${steer.y}`).toBeGreaterThan(wide + margin);
   }, LOOP_MS);
 });
