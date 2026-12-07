@@ -2,6 +2,31 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 11:25 AM MT: HELD, not handed in: the knight's permanent ranks of health, Armour and healing asked in play, and his health to the hit he falls by (d1a9abc23c7fdccb4891c1dc467585fe51dd03b0, tests only, over 34410c62). The MANIFEST does not move by it.
+
+**WHY:** the block below said the two whole rides hold no Armour, no regeneration and no rise of his maximum, so the ask was thin there. This sha rides the knight the plan sells and the knight who falls (the lead's YES of 8:21 AM MT to asks with no new ride; no ride is stored).
+
+**WHAT:**
+- NEW `tests/data/knight-ranks-in-play.test.ts` (4 tests). The full rank is read from the table's own header (game-plan/BALANCE.md l.99, "Full (rank <n>)", through the data's table `upgrades`; it stops by name where the header no longer reads so), and each of `up_health`, `up_armour`, `up_healing` has as many prices. At every rank from none to the full one the build holds the kind's worth times the rank (BALANCE-build.md l.40, l.41) and the other two stand; at the full rank it holds what the table's own column says (the health in the brackets of "+50% (150)", "3.0", "+0.5 per second"), each within its cap. Then four rides (seeds 1 to 4) of a knight of the full ranks who stands and can fall, asked by the helper.
+- `tests/data/knight-asked.ts` asks more of every step: on a step the wave clock moved, with his regeneration unchanged and not held (the contract's isRegenHeld), what the hits and heals leave over IS one step's regeneration, or what he lacked where that is less (BALANCE-build.md l.40: "Regen adds after damage and healing events for the tick and never exceeds missing HP"); no such step on which he lacked health passes with his health unmoved; from the first step on his maximum is his build's. The tally tells the hits lessened by Armour apart from those held at the plan's share (BALANCE.md l.74).
+- `tests/data/first-level-defeat-in-play.test.ts` (+1 test on each of its three lands, now 18): the account asked of all 24 knights who can fall; one who falls falls by a hit, on the tick the run's end names, with his health at nothing and not under it, and at nothing on no step before (exact-rules G1, l.93).
+
+**NOT RED FIRST, AND SAID SO:** every new test was green once its own asks were right: no fault of the game found. Shown able to fail (MEASURED 11:17 AM MT on a scratch copy, removed, never committed; the ride unchanged passes): ten of ten changes red by name: a step of regeneration giving nothing, half, a tenth more; a quiet step that owed regeneration; a hit on no Armour; a hit taking raw less Armour under the share; a hit taking the share where Armour takes less; his maximum not followed in the first step; a rise that does not raise his health; his health under nothing at the end. Two asks of mine were wrong at first and were corrected, not the game: I asked his maximum to be his build's BEFORE the first step, and one rise a ride.
+
+**SEEN, not a fault by my reading (the rider's own PICK, src/sim/rider/index.ts, init, about l.2114):** before the first step a start with Health ranks holds `rider.maxHp` and `rider.hp` at `knight_health` (100) while `build.derived.maxHp` is 150; the first tick raises both to 150. UNKNOWN: whether a screen draws the state before the first step (I ran no browser); if one does, it would show 100 of 100 for that frame.
+
+**MEASURED (the run's own lines, own list of 11:20 AM MT):**
+- the full rank 5: maximum health 150 (the table: 150), Armour 3, regeneration 0.5 a second; with no rank 100, 0, 0.
+- the four rides of the full ranks: seed 1 falls at 83.1 s (77 hits), seed 2 at 102.0 s (47 hits; 2 rises: his maximum 150, then 160, his regeneration 0.6: a relic his hands gave him), seed 3 at 97.3 s (36), seed 4 at 69.3 s (71). 231 hits, every one lessened by Armour, 191 of them to the plan's share and 40 by Armour off the hit; 17,762 steps mended to the number; 5 rises of his maximum.
+- beside a knight of no rank on the same seeds (printed, not asked: the plan lays no number on it): no rank falls at 31.9, 70.2, 73.7, 24.1 s; the full ranks at 83.1, 102.0, 97.3, 69.3 s.
+- the knights who fall, seed 1 of each land: land 1, 24 and 21 hits; land 2, 19 and 19; land 8, 12 and 12; each with 1 hit leaving him at nothing.
+
+**STILL NOT EXERCISED by any ride of tests/data (UNKNOWN in play):** a regeneration that fills the last of what he lacks (0 of 17,762), a Crushing hit at its cap, food, a carried weapon's heal, the full build's heal, the Revive, a knight who steers with ranks. Barding was met by no ride; Troll's Heart by one.
+
+**MEASURED on d1a9abc2's tree:** my own list ALONE (nothing beside it on this machine), 11:20:04 to 11:24:26 AM MT: data:check 0, plan-values 0, tsc 0, build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 109 files, 570 passed, 0 failed, 0 skipped. Pipeline tests 288 of 288. The data set stands: facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. The whole npm test: NOT run (the lead's rule).
+
+**NOT DONE:** no merge of main; no fetch (disk 3,030 MB, under 4 GB); no ride stored; nothing mailed for this sha.
+
 ## Dec 7, 2026, 11:04 AM MT: HELD, not handed in: the knight's own health asked in play (742ca0d5468704cc747b403e9ca8fb8b9521d76b, tests only, over the taken 3e9f8709). The MANIFEST does not move by it.
 
 **WHY:** the lead's YES of 8:21 AM MT to more asks of tests/data with no new ride, while this line stands for the landing of round T57 (the lead, 10:50 AM MT: 3e9f8709 TAKEN for the round of the tougher foes; "No build is ordered of you now"). This sha is not a hand-in: it is named in the next one.
