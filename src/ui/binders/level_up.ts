@@ -17,7 +17,7 @@ import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, shownItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
-import { handDetail } from './hand-detail';
+import { handDetail, handStrip } from './hand-detail';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS } from '../hand-moment';
 
@@ -661,6 +661,11 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: Bind
   // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
   // Null or absent: nothing changes.
   handDetail(elements, { state, file }, (ui as RunUiFacts).handDetail);
+  // THE DETAIL STRIP (rule 4: "wherever a card or a tool has the focus of a mouse, keys or a controller, on
+  // every shape"; the second screens helper's `handStrip`, his word of 6:47 PM MT; the lead's of 6:48 PM: "the
+  // call line in level_up.ts is yours"): the room a file names for it, drawn from the fact of the focus. A
+  // file that names no room draws no strip.
+  handStrip(elements, { state, file }, (ui as RunUiFacts).handFocus);
 }
 
 /** The list an element lies in: the file's own, or the children of the element that holds it; null where it is in none. */
