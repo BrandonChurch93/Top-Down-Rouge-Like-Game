@@ -1491,7 +1491,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /**
    * THE FINGER'S REST BY THE PAGE'S CLOCK. The browser stamps an event and a picture of the loop with the same
    * clock (milliseconds since the page began), so the rest is the picture's stamp less the landing's.
-   * PICK (the order names "the clock of the page" and no stamp; no `Date` and no `performance.now` is read in
+   * PICK (the order names "the clock of the page" and no stamp; no clock of the machine is read in
    * src/): a landing whose stamp is older than the newest picture's (a browser that stamps events otherwise, a
    * made-up event with none) is taken as landed at that picture, so its rest is counted at most one picture
    * long; a stamp from another clock altogether (far ahead) gives a rest under nothing, and the count in steps
