@@ -898,6 +898,55 @@ export class LiftRider implements BedRider {
 }
 
 /**
+ * The knight who rides one way, lets go, stands, and taps a way (kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md,
+ * rule 3: "a tap from a standstill turns him to the tap"). He answers a hand, a chest and the prompt as the
+ * other riders of the bed do. At his askings with no overlay open he sends `way` for `ride` of them, a steer
+ * of nought at the next, nothing until `stand` of them have passed since his last sample of the ride, `tap`
+ * for `taps` of them, a steer of nought at the next, and nothing ever after. Where `tap` is null he sends
+ * nothing at the tap's askings and none of its noughts: the knight who never tapped, on the same steps.
+ * `letGoAt`, `tapAt` and `tapLetGoAt` are the world's ticks he was asked on when he sent the ride's nought,
+ * the tap's first sample and the tap's nought (or would have), LIFT_NOT_YET until then. `seen`, where it is
+ * given, is handed the state at every asking, before anything is answered.
+ */
+export class TapRider implements BedRider {
+  private readonly answers = new Answers();
+  private asked = 0;
+  letGoAt: number = LIFT_NOT_YET;
+  tapAt: number = LIFT_NOT_YET;
+  tapLetGoAt: number = LIFT_NOT_YET;
+
+  constructor(
+    private readonly way: InputBody & { type: 'steer' },
+    private readonly ride: number,
+    private readonly stand: number,
+    private readonly tap: (InputBody & { type: 'steer' }) | null,
+    private readonly taps: number,
+    private readonly seen: ((state: State) => void) | null = null,
+  ) {}
+
+  inputs(state: State): InputBody[] {
+    this.seen?.(state);
+    const answer = this.answers.answer(state);
+    if (answer !== null) return answer;
+    this.asked += 1;
+    const tapFrom = this.ride + this.stand;
+    if (this.asked <= this.ride) return [this.way];
+    if (this.asked === this.ride + 1) {
+      this.letGoAt = state.clock.tick;
+      return [{ type: 'steer', x: 0, y: 0 }];
+    }
+    if (this.asked <= tapFrom) return [];
+    if (this.asked <= tapFrom + this.taps) {
+      if (this.asked === tapFrom + 1) this.tapAt = state.clock.tick;
+      return this.tap === null ? [] : [this.tap];
+    }
+    if (this.asked > tapFrom + this.taps + 1) return [];
+    this.tapLetGoAt = state.clock.tick;
+    return this.tap === null ? [] : [{ type: 'steer', x: 0, y: 0 }];
+  }
+}
+
+/**
  * The kiter who stands in a prop's pocket through a boss's warning (kit/addenda/007-a-ring-and-the-solids.md,
  * rules 2 and 6: through the warning BossRing's x and y are "where the ring would lock on this tick", slid
  * off a prop that would make a pocket at its wall). He rides as EveryTickRider does, and answers a hand, a
