@@ -17,20 +17,20 @@ type Time = { pictures: number; median: number; ninetyFifth: number; worst: numb
 type Share = { median: number; ninetyFifth: number };
 type Figures = Record<'tint' | 'all' | 'shape', { luminance: number; blueLessRed: number }>;
 type Case = {
-  window: string; ride: string; step: number; freeze: string; inView: number; held: { all: number; inView: number; bakedInView: number };
+  window: string; ride: string; step: number; into: number; freeze: string; inView: number; held: { all: number; inView: number; bakedInView: number };
   drawCalls: Record<'game' | 'built' | 'tint' | 'all' | 'shape', Calls>;
   timeMs: Record<'game' | 'built' | 'tint' | 'all' | 'shape', Time> & Record<'builtOverTint' | 'allOverTint' | 'shapeOverTint', Share>;
   builtNotTintPx?: number; bodies?: Record<'palest' | 'darkest', { part: string; touchedPx: number; pairsLeastPx: number; figures: Figures }>; sheet?: string;
 };
 const M = JSON.parse(readFileSync(resolve('assets-src/body-ice/proof/phial-measures.json'), 'utf8')) as {
-  tree: string; drawing: string; picturesTimed: number; sources: Record<string, string>; cases: Record<string, Case>;
+  tree: string; into: number; drawing: string; picturesTimed: number; sources: Record<string, string>; cases: Record<string, Case>;
 };
 /** The order's own word: "more than a tenth of the frame". PICK (bodies builder): read as the time of one picture of the level against the same picture with the colour alone. No number of the game. */
 const TENTH = 1.1;
 /** The draw calls an added picture costs: it ends a batch before it and after it. */
 const A_BODY = 2;
 /** The real Freezes (the rules' own, by a Stillwater Phial of a stored ride) and the page's stand-in for a fuller screen than any stored ride gives. */
-const REAL = ['wide', 'phoneUpright'] as const;
+const REAL = ['wide', 'phoneUpright', 'phoneSideways'] as const;
 const STAND_IN = 'cap';
 const ALL = [...REAL, STAND_IN];
 
@@ -43,13 +43,16 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     expect(M.tree).toMatch(/^[0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
   });
 
-  it('the Freezes: the rules\' own on the computer and the upright phone, every held body in view of a baked part or nearly; the fuller screen is the page\'s stand-in and is said so', () => {
+  it('the Freezes: the rules\' own on the computer, the upright phone and the sideways phone, every held body in view of a baked part or nearly; the fuller screen is the page\'s stand-in and is said so', () => {
     expect(Object.keys(M.cases).sort()).toEqual([...ALL].sort());
     for (const name of REAL) {
       const c = M.cases[name]!;
       expect(c.freeze.startsWith('the rules\' own: the Stillwater Phial touched')).toBe(true);
       expect(c.held.bakedInView).toBeGreaterThan(0);
       expect(c.held.inView).toBeLessThanOrEqual(c.inView);
+      // drawn some steps into the Freeze, never more than the probe's own count; fewer where the level ends on the Freeze
+      expect(c.into).toBeGreaterThan(0);
+      expect(c.into).toBeLessThanOrEqual(M.into);
     }
     const cap = M.cases[STAND_IN]!;
     expect(cap.freeze.startsWith('A STAND-IN OF THE PAGE')).toBe(true);

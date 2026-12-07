@@ -96,6 +96,9 @@ export function layoutScript(id) {
  *             script reads a few files of them, and a script's first line waits for every script its first
  *             lines ask for. MEASURED with the world in one script: the page's script waited for 41 scripts of
  *             6,899,272 B and the mark's fill stood 6.9 s at 1,000,000 bytes a second before it was watched;
+ *   contract  the words the rules, the world and the screens share (src/sim/contract), one script whoever reads
+ *             them. MEASURED without it on the head of T54 (e962ba75): a file of the contract that no rule reads
+ *             (pieces.ts) was laid inside the game's script, and the world's script asked the game's for it;
  *   data      every other list (.json), kept apart as the library is, in pieces near `PIECE`.
  * What is in no group lies where the bundler lays it: the game's script (the screens and the app), the rules'.
  * WHY BY SEAMS: a script runs after the scripts its first lines ask for, so a cut is safe where the files of one
@@ -112,6 +115,7 @@ export function scripts() {
         { name: 'library', test: /[\\/]node_modules[\\/]/, priority: 4, entriesAware: true },
         { name: 'layouts', test: /[\\/]src[\\/]ui[\\/](?:layouts|window-rule)\.ts$/, priority: 3, includeDependenciesRecursively: false },
         { name: 'world', test: /[\\/]src[\\/](?:world|scenes)[\\/].*\.ts$/, priority: 3, entriesAware: true, includeDependenciesRecursively: false },
+        { name: 'contract', test: /[\\/]src[\\/]sim[\\/]contract[\\/].*\.ts$/, priority: 2, includeDependenciesRecursively: false },
         { name: 'data', test: /\.json$/, priority: 1, entriesAware: true, maxSize: PIECE },
       ],
     },

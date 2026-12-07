@@ -10,7 +10,12 @@
 // nothing else:
 //   - the level is the first of the data on which a land's Burrower is met (the roster's Behaviour and its
 //     "First met"); it is ridden from its first tick, and the body followed is the first plain Burrower the
-//     director brings;
+//     director brings. WHERE THAT BODY LEAVES THE FIELD ALIVE (the lead's order of Dec 6, 2026, 6:19 PM MT, on
+//     the red of the round T54: the Briar Snag now laid at a wall moved the knight's ride of this level, and
+//     the director's first plain Burrower came in behind him, never dug and was retired unseen, state.departed
+//     with no credit) the next plain Burrower the director brings is followed in its place, from its own first
+//     tick: what the test asks is asked of a Burrower that goes under the soil, whichever the ride brings to
+//     it. The ride has its bound as before (the level's ticks, twice); no expect is moved;
 //   - the knight carries no weapon, so that nothing but a status lowers a body's health and no body but the
 //     one asked for dies; he is steered as the integration bed steers its rider, and his health is made
 //     whole on every tick (the test asks a tick's landing, not the rider's life);
@@ -128,6 +133,8 @@ interface Ridden {
   gems: { tick: number; pos: Vec; xp: number }[];
   /** Whether the body was among the field's bodies, and how many marks on the ground were its own, as the ride ended. */
   thereAtEnd: boolean; marksAtEnd: number;
+  /** The plain Burrowers followed before this one, each of which left the field alive (the header), in their order. */
+  left: number[];
   threw: string | null;
 }
 
@@ -146,7 +153,7 @@ function ride(dot: Dot, until: (r: Ridden, tick: number) => boolean, killAt = -1
   const bed = new EveryTickRider(SEED);
   const slot: Slot = { item: dot.weapon, rank: checkRows(dot.weapon)[0]!.rank, form: 'base', since: state.clock.tick, own: {} };
   const life = ticksOf(dot.seconds);
-  const out: Ridden = { level, dot, form, wait, body: -1, steps: [], due: [], laid: [], unseen: [], killLaid: -1, events: [], gems: [], thereAtEnd: false, marksAtEnd: 0, threw: null };
+  const out: Ridden = { level, dot, form, wait, body: -1, steps: [], due: [], laid: [], unseen: [], killLaid: -1, events: [], gems: [], thereAtEnd: false, marksAtEnd: 0, left: [], threw: null };
   const bodyNow = (): Enemy | undefined => {
     if (out.body < 0) {
       const first = state.enemies.find((e) => e.role === ROLE && e.form === 'regular' && !e.gone);
@@ -190,6 +197,20 @@ function ride(dot: Dot, until: (r: Ridden, tick: number) => boolean, killAt = -1
       for (const e of events) out.events.push(e);
       for (const g of state.field.gems) if (!gemsBefore.has(g.id)) out.gems.push({ tick: state.clock.tick, pos: { x: g.pos.x, y: g.pos.y }, xp: g.xp });
       if (b === undefined || state.clock.tick === tick) {
+        if (until(out, state.clock.tick)) break;
+        continue;
+      }
+      // THE DIRECTOR'S OWN BODY THAT LEFT THE FIELD ALIVE in this step (the header; state.departed, read as the
+      // step left it: no credit, so no death) is followed no more, and nothing read of it is kept: the next
+      // plain Burrower the director brings is met as the first was.
+      if (form === 'regular' && !state.enemies.some((e) => e.id === b.id && !e.gone) && (state.departed ?? []).some((d) => d.enemyId === b.id && !d.credit)) {
+        out.left.push(b.id);
+        out.body = -1;
+        out.steps = [];
+        out.due = [];
+        out.laid = [];
+        out.unseen = [];
+        met = false;
         if (until(out, state.clock.tick)) break;
         continue;
       }

@@ -626,9 +626,12 @@ describe("a swept cone's strike (the lead's row of Dec 6, 2026, 3:15 AM MT)", ()
         }
       });
 
-      it(`${name}, "${word}": the core once on every place of the painted fan the blade has crossed, none ahead of it; at the last tick the whole painted fan`, () => {
+      // The two clauses of the look named `crossed` (numbers.ts, SWEEP.asCrossed): the look the word alone wore
+      // until the lever was turned to the kept look (the lead's order of Dec 6, 2026, 4:46 PM MT). It stays by
+      // name, to undo; the kept look's own clauses are tests/world/marks/sweep-strike-kept.test.ts.
+      it(`${name}, "${word}", the look named crossed: the core once on every place of the painted fan the blade has crossed, none ahead of it; at the last tick the whole painted fan`, () => {
         for (let i = 0; i < OF; i++) {
-          const core = laid(struck(c, word, turn, i)).filter(isCore);
+          const core = laid(struck(c, `${word}.${SWEEP.asCrossed}`, turn, i)).filter(isCore);
           const st: Stand = { lam: 0, span: (2 * c.half * (i + 1)) / OF, mu: i === OF - 1 ? under : 0 };
           let asked = 0;
           for (let y = c.y - reach + 0.0137; y <= c.y + reach; y += 0.0531) {
@@ -643,9 +646,9 @@ describe("a swept cone's strike (the lead's row of Dec 6, 2026, 3:15 AM MT)", ()
         }
       });
 
-      it(`${name}, "${word}": it wears the whole fan's wash and rim as the strike without the word, no crescent and no line of the tell`, () => {
+      it(`${name}, "${word}", the look named crossed: it wears the whole fan's wash and rim as the strike without the word, no crescent and no line of the tell`, () => {
         for (let i = 0; i < OF; i += 5) {
-          const mine = laid(struck(c, word, turn, i));
+          const mine = laid(struck(c, `${word}.${SWEEP.asCrossed}`, turn, i));
           const plain = laid(row(c, 1, undefined, { form: 'live' }));
           // What it lays that the plain strike does not is the core alone, at the core's whole strength.
           const left = new Map<string, number>();

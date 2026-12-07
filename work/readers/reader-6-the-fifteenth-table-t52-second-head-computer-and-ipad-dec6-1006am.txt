@@ -1,0 +1,71 @@
+READER 6, FIFTEENTH TABLE: T52's SECOND HEAD, computer and iPad (clock read at writing: 10:06 AM MT, Dec 6)
+
+HEAD SAID BACK (MEASURED): ccf2bd12140e8bfbadcf4111f8591f4f9ecb234b, tree 538d4cb98df5940710a114f3c31fd652e33ace66 (equal to the lead's). Fetched by sha, detached, sparse lines 10, git status 0 lines before and after, nothing committed or pushed, no gc, no repack.
+BUILD (MEASURED): npm run build exit 0.
+WALK (MEASURED): npm run walk, windows wide + ipad, the same 12 screens as on the joined head (hud, boss_bar, level_up, pause, chest, revive_prompt, post_revive, defeat, victory, teach_captions, title, boss_warning): PASS, 125 stills (63 computer, 62 iPad), 0 failed. All 125 decode whole.
+NOT RUN: the tests. NOT WALKED: the phones (reader 7's).
+
+ONE INCIDENT, MINE (MEASURED): from 9:57:02 to 9:58:58 AM a git fetch in my clone wrote a 3.26 GB temporary pack and took the disk to 0 free just as the walk ended. Which command asked for it is UNKNOWN: it began while the walk ran. The walk's record calls git status and git rev-parse (tools/browser.mjs, no lazy-fetch guard), but git status with the guard on reads clean here and asks for nothing, so a read of mine across the two heads is the likely one. Mended: no git process was alive, I removed only that dead temporary pack (no gc, no repack), free disk back to 3.1 GB; head, tree, status 0 and the 10 sparse lines read back after. Every git read of mine now runs with GIT_NO_LAZY_FETCH=1.
+
+WHAT MOVED BETWEEN THE JOINED HEAD 797e7172 AND THIS HEAD (MEASURED, pixel by pixel, both walks)
+- Computer: 54 of 63 stills pixel-equal. iPad: 53 of 62 pixel-equal.
+- The 9 that differ in each window are all Treasure stills (chest_overflow, chest_peak_one/three/five, chest_summary_no_redraw/one/redraw_0/redraw_1, teach_first_chest_summary), and in them ONLY the item names on their plates moved. No plate, rim or face pixel moved.
+- So every row that was open on the joined head outside the Treasure stands as it stood, to the pixel: C19, C12, C11, C21, C24 (computer); P29, P12, P11 (iPad). Every closed row stands closed.
+- No plate is taller on this head: boss_bar stills (the Escaping strip, the boss name plate) are pixel-equal to the joined head. The new entry plate.boss_name.tall and the larger section.strip / chest.front.open sizes in src/ui/part-edges.json (STATED, read in the diff) paint nothing new on these 12 screens.
+
+THE TREASURE NAMES WITH THE TABLE'S CURE IN (MEASURED; whole-pixel shift of the word's ink, fit 0.94 to 1.00)
+  how far each name stands on this head            from main fe55e8f6    from joined 797e7172
+  COMPUTER chest_overflow (both names)              0 px                  2 px up
+  COMPUTER chest_summary_one                        0 px                  2 px up
+  COMPUTER chest_summary_no_redraw/redraw_0/1 (3)   1 px down             1 px up
+  COMPUTER chest_peak_one, peak_three (3), peak_five (5), teach_first_chest_summary (3)   1 px down   1 px up
+  IPAD chest_summary_no_redraw/redraw (3), summary_one, overflow (2), peak_five top row (3), teach_first_chest_summary (3)   3 px down   1 px up
+  IPAD chest_peak_three (3), peak_five bottom row (2)   2 px down          1 px up
+  IPAD chest_peak_one                               1 px up               2 px up
+  Sideways: 0 px everywhere.
+
+  The plates read (face rows by my count, D1; capitals top / baseline / tail foot):
+  C25 COMPUTER chest_summary_no_redraw, "Knight's Lance" (tail) and the middle name (no tail); face y478..521 (44 rows)
+      main    caps y480 base y509 tail y519   2 clear rows under the tail
+      joined  caps y482 base y511 tail y521   0 clear
+      SECOND  caps y481 base y510 tail y520   1 clear; T3 B11. Tail-less name on the same line (base y510): level.
+  C26 COMPUTER chest_overflow, "Greatsword" (no tail) and "Gilded Spurs" (tail); face y472..514 (43 rows)
+      main    caps y474 base y503 tail y513   1 clear
+      joined  caps y476 base y505 tail y515   1 past the face
+      SECOND  caps y474 base y503 tail y513   1 clear; T2 B11: main's own pixels. Both names level.
+  P25 IPAD chest_summary_no_redraw, "Knight's Lance" and the middle name; face y687..733 (47 rows)
+      main    caps y688 base y719 tail y730   3 clear
+      joined  caps y692 base y723 tail y734   1 past the face
+      SECOND  caps y691 base y722 tail y733   0 clear: the tail's foot stands ON the face's last row. T4 B11. Both names level.
+  P26 IPAD chest_overflow, "Greatsword" and "Gilded Spurs"; face y716..761 (46 rows)
+      main    caps y716 base y747 tail y758   3 clear
+      joined  caps y720 base y751 tail y762   1 past the face
+      SECOND  caps y719 base y750 tail y761   0 clear: the tail's foot ON the face's last row. T3 B11. Both names level.
+  C30 COMPUTER chest_peak_one "Greatsword"; face y539..577 (39 rows)
+      main caps y538 base y567 | joined caps y540 base y569 | SECOND caps y539 base y568: T0 B9. A tail here (10 rows) would end y578, 1 past the face.
+  P30 IPAD chest_peak_one "Greatsword"; face y780..835 (56 rows)
+      main caps y782 base y823 | joined caps y783 base y824 | SECOND caps y781 base y822: T1 B13. No tail in this still: where one would end is UNKNOWN (about 14 rows under the baseline by the letters' proportion, STATED; that is 1 past the face).
+
+  What the cure did, read plainly (MEASURED): on this head every name plate read stands with its baseline 11 rows above the face's last row, in both windows (B11 four times). The tail is 10 rows deep on the computer and 11 on the iPad. So the computer keeps 1 clear row and the iPad keeps none. The rule's 2 clear rows need B12 on the computer and B13 on the iPad.
+
+COUNT AGAINST MY FOURTEENTH TABLE
+  COMPUTER. Closed stand: 21 of the 27 faults on main. Open on the joined head: 8 (6 of main's + 2 made). On this head:
+    C26 (made) CLOSED: back on main's own pixels (0 px).
+    C25 (made) CLOSED AS A FAULT, 1 px NAMED: 1 px under main's line, 1 clear row where the rule asks 2. It is under the 2 px mark; it is the helper's e0731ec4 line and my twelfth table's F3, which was named and not called a fault. Yours to overrule: by ONE PLATE ONE LINE (ii) it is one row short.
+    Open: 6, all of main's, none made: C19, C12, C11, C21, C24 (pixel-equal to the joined head) and C30 (name 1 px up, plate too low: kit's).
+  IPAD. Closed stand: 18 of the 22 faults on main. Open on the joined head: 6 (4 of main's + 2 made). On this head:
+    P25 (made) OPEN: 1 px better, tail on the face's last row (0 clear), word 2 px under the rule's line (base y720), 3 px under main.
+    P26 (made) OPEN: 1 px better, tail on the face's last row (0 clear), word 2 px under the rule's line (base y748), 3 px under main.
+    Every other iPad Treasure name got the same 1 px lift from the joined head and still stands 2 or 3 px under main (summary_one, peak_five, peak_three, teach_first_chest_summary).
+    Open: 6, of which 2 made since main: P29, P12, P11 (pixel-equal to the joined head), P30 (name 2 px up, plate too low: kit's), P25, P26.
+
+THE OPEN ROWS THAT DID NOT MOVE (pixel-equal to the joined head; figures as in the fourteenth table, MEASURED there)
+  C19 level_up counter T5 B10 | C12 teach_ride caption T13 B23, L40 R46 | C11 "Escaping" caps y223 base y243 tail y250, face y223..251 | C21 "Holy" tail on the face's last row (face y507..527) | C24 Skip, two lines, T1
+  P29 "+550" T21 B26 | P12 teach_ride caption T13 B25, L38 R48 | P11 "Escaping" caps y340 base y375 tail y386, face y341..389, 9 px above the other tags' line
+  Crops of these: the joined head's sheets (same pixels on this head).
+
+NOT COUNTED (as ruled): dashes for values, the purple Defeat art box, chest_burst's box and chest_open's field, dim 164 / 96.
+STATED BY THE LEAD, not read by me on this head: the Captain's ring is the Rally's neutral aura; its rim crosses the bar's band on 8 to 13 steps of the tell.
+UNKNOWN: anything in a ride (this walk's stills are fixed moments); the tests' result on this head; the phones.
+
+FILES: reader6_T52second_chest_names_computer.png, reader6_T52second_chest_names_ipad.png (main / joined / second, magnified, rows numbered); the joined head's open-row sheets for the rows that did not move.

@@ -14,6 +14,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { COMMITTED } from '../../src/ui/kit-register';
 import type { LayoutFile } from '../../src/ui/layouts';
+import edges from '../../src/ui/part-edges.json';
 import { referenceSize } from '../../src/ui/window-rule';
 import { composed, holds, ready, WHOLE_PX } from './warning-walk';
 
@@ -24,7 +25,8 @@ const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 /** The parts whose row of the register names how many times its word's size the part stands high. */
 const TALL = new Map(Object.entries(COMMITTED.parts as Record<string, { words_tall?: number }>).filter(([, row]) => row.words_tall !== undefined).map(([part, row]) => [part, row.words_tall!]));
 
-interface Read { file: string; part: string; times: number; word: string | null; wordPx: number | null; top: number; high: number; laidTop: number; laidHigh: number; mids: number[] }
+interface Read { file: string; part: string; times: number; word: string | null; wordPx: number | null; top: number; high: number; laidTop: number; laidHigh: number; mids: number[]; wordMid: number | null; lift: number; beside: number[] }
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; flat?: [number, number] }> }).parts;
 const reads: Read[] = [];
 
 beforeAll(async () => {
@@ -47,6 +49,8 @@ beforeAll(async () => {
           file: `${screen}/${name}`, part: el.part, times: TALL.get(el.part)!, word: word?.text ?? null, wordPx: word?.sizePx ?? null,
           top: plate.rect.y, high: plate.rect.height, laidTop: el.box[1]! * px, laidHigh: el.box[3]! * px,
           mids: on.filter((item) => item.kind === 'text' || item.piece === undefined || item.piece.part !== el.part).map((item) => item.rect.y + item.rect.height / HALF),
+          wordMid: word === undefined ? null : word.rect.y + word.rect.height / HALF, lift: word?.lift ?? 0,
+          beside: on.filter((item) => item.kind !== 'text' && item.piece !== undefined && item.piece.part !== el.part).map((item) => item.rect.y + item.rect.height / HALF),
         });
       }
     }
@@ -70,9 +74,34 @@ describe('a plate stands as many times its word\'s size high as its row of the r
     expect(reads.filter((r) => Math.abs(r.top - r.laidTop) > WHOLE_PX).map((r) => `${r.file}: ${r.top} for ${r.laidTop}`)).toEqual([]);
   }, TALL_MS);
 
-  it('the word and what stands beside it on the part keep the part\'s middle row', () => {
-    const off = reads.filter((r) => r.word !== null && r.mids.some((mid) => Math.abs(mid - (r.top + r.high / HALF)) > WHOLE_PX));
-    expect(off.map((r) => `${r.file}: middles ${r.mids.join(', ')} on a part whose middle is ${r.top + r.high / HALF}`)).toEqual([]);
+  // THE MIDDLE OF THE LIT FLAT FACE, not of the picture's box (the lead's row of Dec 6, 2026, 3:19 PM MT, on the kit builder's measure of 3:15 PM:
+  // "in tallPlates the word goes to the middle of the lit flat face by the flat of the table ... on every window": the face of bar.escape.track does not
+  // stand in the middle of its picture, its top shade is the deeper, so a word in the box's middle stood 3.0 high on the iPad). The face's rows are
+  // src/ui/part-edges.json's `flat`, read here by the part's name; the tail's line is the line rule's (tests/ui/caps-on-plates.test.ts), counted from this middle.
+  it('the word and what stands beside it on the part keep the middle row of the part\'s lit flat face', () => {
+    const faceMid = (r: Read): number => {
+      const edge = EDGES[r.part];
+      if (edge?.flat === undefined) return r.top + r.high / HALF;
+      const scale = r.high / edge.size[1];
+      return r.top + (edge.flat[0] * scale + (r.high - edge.flat[1] * scale)) / HALF;
+    };
+    const worded = reads.filter((r) => r.word !== null);
+    expect(worded.filter((r) => EDGES[r.part]?.flat !== undefined).length).toBeGreaterThan(0);
+    // The word's box, and what stands beside it before the word is lifted for its tail (a piece beside it rides the word's lift: the clause under this one).
+    const off = worded.filter((r) => Math.abs(r.wordMid! - faceMid(r)) > WHOLE_PX || r.beside.some((mid) => Math.abs(mid + r.lift - faceMid(r)) > WHOLE_PX));
+    console.log(`words-tall: ${worded.length} worded parts; ${off.length} with a middle off the face's middle row, e.g. ${off.slice(0, HALF).map((r) => `${r.file}: middles ${r.mids.join(', ')}, the face's middle ${faceMid(r)}, the box's ${r.top + r.high / HALF}`).join('; ')}`);
+    expect(off.map((r) => `${r.file}: middles ${r.mids.join(', ')} on a part whose face has its middle on ${faceMid(r)}`)).toEqual([]);
+  }, TALL_MS);
+
+  // THE PIECES BESIDE THE WORD RIDE ITS LIFT. A word with a tail is lifted off the face's middle row so that its tail keeps 2 clear rows (the line rule,
+  // tests/ui/caps-on-plates.test.ts); the chevrons at its two ends are marks of the word's own line, and left on the middle row they stood under the
+  // capitals' middle (the computer: 3 px, where on main, word and chevrons in the middle of the box, they stood on one row).
+  it('what stands beside the word on the part stands on the middle row of the word\'s capitals: it is lifted as the word is', () => {
+    const worded = reads.filter((r) => r.word !== null && r.beside.length > 0);
+    expect(worded.length).toBeGreaterThan(0);
+    expect(worded.filter((r) => r.lift > 0).length).toBeGreaterThan(0);
+    const off = worded.filter((r) => r.beside.some((mid) => Math.abs(mid - (r.wordMid! - r.lift)) > WHOLE_PX));
+    expect(off.map((r) => `${r.file}: beside "${r.word}" (its box's middle ${r.wordMid}, lifted ${r.lift}) pieces with their middles on ${r.beside.join(', ')}`)).toEqual([]);
   }, TALL_MS);
 
   it('with no word on it the part is drawn as high as the file lays it', () => {
