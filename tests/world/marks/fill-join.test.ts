@@ -14,10 +14,12 @@
 // shape and on none outside it (marks.test.ts, "the grown footprint", holds that; one case is asked again
 // here beside the law, on the cone with the hole).
 //
-// NOT ASKED, AND SAID: a wedge wider than a half turn whose hole stays open but too narrow for the paint
-// (wedgeBuild: `closing`, with a hole): its closed part is two triangles from the apex, and the sector's
-// inner end lies on the first one's side. The last test holds that as it stands. No case of this file's
-// cones of the game is one.
+// A wedge wider than a half turn whose hole stays open but too narrow for the paint (wedgeBuild: `closing`,
+// with a hole) was NOT ASKED here and held as a fault that stands until Dec 6, 2026 (MARKS 88): its closed
+// part was two triangles from the apex, and the sector's inner end lay on the first one's side. It is laid
+// beside its island now (shapes.ts, closedBeside), and tests/world/marks/closing-hole.test.ts holds this
+// file's law and the footprint on it; the last test here asks the law of the same card. No case of this
+// file's cones of the game is one.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { cutSink, cutting, lessOf, type Cutter } from '../../../src/world/marks/hole';
@@ -334,12 +336,15 @@ describe("a cone's fill through a sink that cuts it: the cut learns the three pi
   }
 });
 
-describe("a cone's fill: what is not asked", () => {
-  it('THE FAULT AS IT STANDS: a closing wedge with an open hole has the sector end on the side of its closed part', () => {
+describe("a cone's fill: a closing wedge with an open hole", () => {
+  // EDITED Dec 6, 2026 (MARKS 88; its red: closing-hole.test.ts): this clause held THE FAULT AS IT STOOD (the
+  // sector's end on the side of the closed part: some fault). It asks the law now.
+  it('no piece ends on the middle of another\'s side', () => {
     // Wider than a half turn; the hole is open under the paint, and too narrow at the apex to be left open.
     const g = n.outsetL;
     const card: Wedge = { kind: 'wedge', x: 0, y: 0, r: 4, half: 2.6, dir: 0.7, hole: g * 1.5 };
     expect(wedgeBuild(card, g)).toBe('closing');
-    expect(faults(laid(card, g)).length).toBeGreaterThan(0);
+    expect(laid(card, g).length).toBeGreaterThan(0);
+    expect(faults(laid(card, g))).toEqual([]);
   });
 });
