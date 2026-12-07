@@ -71,7 +71,7 @@ WHAT IT SAYS, each MEASURED on main unless marked:
      uColorMatrix uAlpha uTexture: the library's ColorMatrixFilter, which src/ui/paint.ts gives to a part in a
      state, to a glow and to an icon's ink), slow once in every ride measured (34: the 20 of run 1, 9.6 to 18.5
      ms over the hand standing, medians 14.4 to 15.3; 2 of a ride to name the program, 16.0 and 17.2 over; the 12
-     of run 3, 14.3 to 22.5 ms against 0.3 to 0.4 after). MENDED 12:53 AM: this line said "14 to 17 ms ... in
+     of run 3, 14.3 to 22.5 ms against 0.3 to 0.4 after). MENDED 12:52 AM (the clock read 12:52:40): this line said "14 to 17 ms ... in
      every one of the 32 rides" before I had read run 1 ride by ride. The program was linked AND drawn with before the hand (run 3; warmPicture draws a thing under a
      colour matrix, 16 px wide: that it is the one that did it is my reading, STATED). So warmPicture does not
      take this away as it stands. WHY it is slow once: UNKNOWN; my pick of the likeliest is the filter's first
