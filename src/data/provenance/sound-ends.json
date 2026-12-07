@@ -127,7 +127,7 @@
     "B137": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the cut at the lock of the attack's tell",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the cut at the lock of the attack's tell; the last body of the kind is gone",
       "line": 449,
       "plan": [
         {

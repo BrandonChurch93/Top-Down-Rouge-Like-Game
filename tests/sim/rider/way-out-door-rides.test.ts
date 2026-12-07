@@ -1,17 +1,20 @@
-// O447's last limit, measured on rides (work/OWED.md, O447: "a door narrower than about a step may be
-// missed (errs to no way out)"; the lead's yes of Dec 5, 2026, 5:46 AM MT, and its word of the same hour:
-// "of the nulls the squares give where a half-size square finds a way, how many fall on an asking with
-// nothing laid (a ridge's lay or raise, a land effect's lay), by land"). The probe is not changed.
+// O447's limit and its cure, measured on rides (work/OWED.md, O447: "a door narrower than about a step may
+// be missed (errs to no way out)"; the lead's yes of Dec 5, 2026, 5:46 AM MT, and its word of the same hour:
+// "of the nulls the squares give ..., how many fall on an asking with nothing laid (a ridge's lay or raise,
+// a land effect's lay), by land"; the lead's ruling of Dec 6, 2026, 11:54 AM MT: "a second, closer look at a
+// third of the step ONLY where the squares answer none").
 //
 // THE MEASURE. Whole rides of real levels in the real loop, every module the real one, steered by the
 // riders' own mind (bots/policy). Every asking of the rider's way out that a hand of the game makes is
-// answered as it is built, and the answer the hand gets is that one; beside it the same asking is made
-// with squares of half the size (tests/sim/rider/way-out-door.ts, halfSquares) and the two are counted:
-//   asked           every asking; `bare` of them with nothing laid (a ridge's lay or raise, an effect's lay);
-//   none            the squares answer no way out;
-//   missed          the squares answer none where the half-size squares find a way: the limit's cost;
-//   the other way   the squares find a way where the half-size squares find none (a closer look is not
-//                   a wider one: the half-size squares ask his speed among bodies at twice the places).
+// answered as it is built, and the answer the hand gets is that one; beside it the same asking is made of
+// the first look alone (src/sim/rider/way-out.ts, wayOutFirstLook: the way out as it stood before the
+// closer look) and the two are counted:
+//   asked        every asking; `bare` of them with nothing laid (a ridge's lay or raise, an effect's lay);
+//   first none   the first look alone answers no way out: the askings the closer look is made for;
+//   found        of them, a way as built: what the closer look is worth;
+//   none         no way out as built, by both looks;
+//   moved        the first look finds a way and the answer as built is another: never, the closer look
+//                is made only where the first answers none.
 // The made doors are the measure's other half (./way-out-door.test.ts).
 //
 // WHAT IS RIDDEN. By default one ride, a new save's rider on the first level of the first land: what holds
@@ -31,9 +34,10 @@ import { firstRideStart, hashState, levelId } from '../../../src/sim/contract/in
 import type { Ctx, LaidShape, LevelId, Modules, State } from '../../../src/sim/contract/index';
 import { RIDGE_CARRIERS } from '../../../src/sim/enemies/ridges';
 import { buildModules, createSim } from '../../../src/sim/index';
+import { wayOutFirstLook } from '../../../src/sim/rider/way-out';
 import { buildText, data, modelText, systemsText } from '../../bots/files';
 import { RIDE_LIMIT_MS } from './ride-limit';
-import { TWO, halfSquares } from './way-out-door';
+import { TWO } from './way-out-door';
 
 const WHOLE = process.env['WAY_OUT_DOOR'] === 'whole';
 /** Names of rides, no numbers of the game. */
@@ -45,15 +49,18 @@ interface Ride { land: number; level: LevelId; rider: RiderName; seed: number }
 
 interface Counts {
   asked: number; bare: number;
+  /** The first look alone answers none. */
+  firstNone: number; firstNoneBare: number;
+  /** Of them, a way as built: found by the closer look. */
+  found: number; foundBare: number;
+  /** None as built. */
   none: number; noneBare: number;
-  missed: number; missedBare: number;
-  converse: number; converseBare: number;
-  /** The askings whose two answers agree: a way by both, none by both. */
-  bothWay: number; bothNone: number;
+  /** The first look finds a way and the answer as built is not that answer, to the bit. */
+  moved: number;
   /** The askings after which the state's hash was not the hash before them. */
   impure: number;
 }
-const noCounts = (): Counts => ({ asked: 0, bare: 0, none: 0, noneBare: 0, missed: 0, missedBare: 0, converse: 0, converseBare: 0, bothWay: 0, bothNone: 0, impure: 0 });
+const noCounts = (): Counts => ({ asked: 0, bare: 0, firstNone: 0, firstNoneBare: 0, found: 0, foundBare: 0, none: 0, noneBare: 0, moved: 0, impure: 0 });
 function add(to: Counts, c: Counts): void {
   for (const key of Object.keys(to) as (keyof Counts)[]) to[key] += c[key];
 }
@@ -92,25 +99,25 @@ function ride(r: Ride): { counts: Counts; end: string; ticks: number } {
       ...modules.rider,
       wayOut(state: State, ctx: Ctx, laid: readonly LaidShape[]) {
         const before = hashState(state);
-        const squares = real(state, ctx, laid);
-        const half = real(state, halfSquares(ctx), laid);
+        const built = real(state, ctx, laid);
+        const first = wayOutFirstLook(state, ctx, laid);
         if (hashState(state) !== before) counts.impure += 1;
         const bare = laid.length === 0;
         counts.asked += 1;
         if (bare) counts.bare += 1;
-        if (squares === null) {
+        if (first === null) {
+          counts.firstNone += 1;
+          if (bare) counts.firstNoneBare += 1;
+          if (built !== null) {
+            counts.found += 1;
+            if (bare) counts.foundBare += 1;
+          }
+        } else if (built === null || !Object.is(built.place.x, first.place.x) || !Object.is(built.place.y, first.place.y) || built.at !== first.at || built.still !== first.still) counts.moved += 1;
+        if (built === null) {
           counts.none += 1;
           if (bare) counts.noneBare += 1;
         }
-        if (squares === null && half !== null) {
-          counts.missed += 1;
-          if (bare) counts.missedBare += 1;
-        } else if (squares !== null && half === null) {
-          counts.converse += 1;
-          if (bare) counts.converseBare += 1;
-        } else if (squares === null) counts.bothNone += 1;
-        else counts.bothWay += 1;
-        return squares;
+        return built;
       },
     },
   };
@@ -127,22 +134,23 @@ function ride(r: Ride): { counts: Counts; end: string; ticks: number } {
 }
 
 const line = (c: Counts): string =>
-  `asked ${c.asked} (nothing laid ${c.bare}); none by the squares ${c.none} (nothing laid ${c.noneBare}); MISSED, none by the squares and a way by the half-size ${c.missed} (nothing laid ${c.missedBare}); the other way round ${c.converse} (nothing laid ${c.converseBare})`;
+  `asked ${c.asked} (nothing laid ${c.bare}); none by the first look alone ${c.firstNone} (nothing laid ${c.firstNoneBare}); FOUND by the closer look ${c.found} (nothing laid ${c.foundBare}); none as built ${c.none} (nothing laid ${c.noneBare}); the first look's way moved ${c.moved}`;
 
 /** What holds for every count, whatever the ride. */
 function sound(c: Counts, name: string): void {
-  // Neither asking wrote a thing: the way out is a pure function of the state, with either size of squares.
+  // Neither asking wrote a thing: the way out is a pure function of the state, with one look or with two.
   expect(c.impure, name).toBe(0);
   expect(c.asked, name).toBeGreaterThan(0);
-  expect(c.bothWay + c.bothNone + c.missed + c.converse, name).toBe(c.asked);
-  expect(c.missed + c.bothNone, name).toBe(c.none);
-  expect(c.noneBare, name).toBeLessThanOrEqual(c.bare);
-  expect(c.missedBare, name).toBeLessThanOrEqual(c.noneBare);
+  // The closer look is made only where the first answers none: a way the first look finds is the answer.
+  expect(c.moved, name).toBe(0);
+  expect(c.none + c.found, name).toBe(c.firstNone);
+  expect(c.noneBare + c.foundBare, name).toBe(c.firstNoneBare);
+  expect(c.firstNoneBare, name).toBeLessThanOrEqual(c.bare);
 }
 
-describe('O447, a narrow door: how often the probe\'s squares miss a way on rides of real levels', () => {
+describe('O447, a narrow door: how often the first look misses a way on rides of real levels, and what the closer look finds', () => {
   const list = rides();
-  it(`${WHOLE ? `the whole measure, ${list.length} rides` : `the sample, ${list[0]!.level} by a new save's rider`}: every asking of a ride answered by the squares and by the half-size squares, counted; neither asking writes the state`, () => {
+  it(`${WHOLE ? `the whole measure, ${list.length} rides` : `the sample, ${list[0]!.level} by a new save's rider`}: every asking of a ride answered as built and by the first look alone, counted; neither asking writes the state, and a way the first look finds is the answer`, () => {
     const byLand = new Map<number, Counts>();
     const all = noCounts();
     const say: string[] = [];

@@ -1276,3 +1276,52 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - THE PICTURE'S SEAM (`src/contracts/world.ts`, lent by the lead by name for this ONE key): `WorldItem.stand` carries `fall?: 1 | -1`, the rules' key handed on as it is; a dead part's item keeps it with the rest of its last word.
 - Who: the second boss roles' builder writes it (`src/sim/boss/warlord.ts`: away from the rider, his own rule); the scene's builder hands it on; the giants' painter reads it. No line of theirs is moved here.
 - Held by `tests/sim/contract/part-stand.test.ts` (4 tests more) and `tests/sim/contract/world-part-stand.test.ts` (2 tests more). Red first: 3 of 20 and tsc 18 lines (2fb234e8).
+
+### The bolt's two numbers on the picture's seam: `WorldItem.boltTold` and `WorldItem.boltOver` (the round after the round after T53; Dec 6, 2026, 3:39 PM MT; the marks painter's R-BOLT-1 and R-BOLT-2 of MARKS 72; the lead's yes of 2:25 PM MT and his lend of 2:51 PM MT)
+
+- The fault a fresh eye meets (the marks painter's report): a bolt of three pieces is filled three times, each fill from its own piece's start with its own head line; and with the first piece flown the next ends flat at the cut with no outline.
+- `boltTold?: number` (`src/contracts/world.ts`, after `boltPath`): on an item that carries `boltPath` alone, how far the tell of the thing's FIRST piece has run, a share from 0 to 1; 1 from the tick that piece is live and after it is over. The same on every item of the thing in one picture. For ONE fill along the whole line.
+- `boltOver?: number` (after `boltTold`): how many of the first places of `boltPath` lie behind pieces that are over, counted from the first with no piece skipped; a whole number from 0 to the list's places less one. For the end toward the mouth closed round.
+- Absent, both: an item with no `boltPath`, and an item of a scene that does not write them yet; a painter then lays each piece as before.
+- Who: the scene's builder writes them (`src/scenes/level/model.ts`); the marks' painter reads them. No line of `src/sim` is moved: the rules say neither number, the scene counts them from what it kept of the tell.
+- Held by `tests/sim/contract/world-bolt-told.test.ts` (4 tests). Red first: 3 of 4 and tsc 9 lines (f4443890).
+
+### The figures of a row: `Hazard.figures` (the round after the round after T53; Dec 6, 2026, 3:40 PM MT; the lead's yes of 3:19 PM MT to the scene builder's muster row; settled by the scene builder, the second boss roles' builder and me)
+
+- The plan (`game-plan/ENEMIES-bosses.md` l.522, l.524, l.526): six spectral guards form in one row along the wall and march; those beyond the round wall do not show; they are a formation effect, not helpers; they are the guards' own walk poses with a pale wash. The picture had the band alone: no word said which figure stands where.
+- THE KEY (`types.ts`): `figures?: HazardFigure[]` on `Hazard`, `HazardFigure = { body: DataId; x: number; y: number }`. On a hazard that lays a row of figures alone (today W4 Muster Line, each side's hazard its own guards): the figures that SHOW on this tick, from the aisle outward; `body` the catalogue's id of the enemy whose walk the figure wears (as `Enemy.body`; the scene's `look` is made from it); `x`, `y` its ground point in L. Given from the tick the tell begins to the hazard's end.
+- Additive. Absent = as before: a reader draws the band alone. No reader of the rules reads it. It is plain data of the state, so the hash of a state that says it moves, and of no other.
+- THE GUARD (`figures.ts`, `figureStrays(hazards)`): a key that is no list, a figure that is none, a body that is no word, a place that is no number. A row of the bed (`tests/sim/integration/bed.ts`, `stateFaults`).
+- PICK (`types.ts`, at the key; ENEMIES-bosses.md l.524): an empty list is let stand (no figure shows on this tick). To undo: one clause more in `figureStrays`.
+- Who: the second boss roles' builder writes it (`src/sim/boss/warlord.ts`); the scene's builder lays each figure as a body of that look and washes it. No word of `WorldItem` is asked.
+- Held by `tests/sim/contract/hazard-figures.test.ts` (7 tests). Red first: 6 of 7 and tsc 5 lines (6f26388f).
+
+### Seen and hurting no more: `Hazard.seen` (the round after the round after T53; Dec 6, 2026, 3:52 PM MT; the lead's order of 3:30 PM MT on the lords builder's finding of 3:28 PM MT)
+
+- The fault a player meets: the rider spends a `once` hazard at its landed hit and a spent hazard leaves the lists, so the fan of V1 Gate Sweep and the beam of F1 leave the floor bare for the rest of the strike, while the lord goes on sweeping. The plan (`game-plan/ENEMIES-lords.md` l.34, l.389): one damage event per card; the beam sweeps the marked angle.
+- THE KEY (`types.ts`): `seen?: HazardSeen`, a word of `HAZARD_SEENS`, on a `once` hazard alone. `'hurting'`: written by its maker when it lays the hazard: it is to be seen to the end of its strike. `'spent'`: written by the rider's rule, and by no other hand, in the place of the phase `'spent'`, on the tick its hit lands or its group is spent: seen and hurting no more. Its phase, id, mark and place in the list stay; its maker goes on writing its shape; it ends as before.
+- THE ONE READING (`seen.ts`): `seenSpent(hazard)`. Whoever asks whether a hazard can hurt reads it beside the phase; the scene and the painters read the hazard as live ground.
+- THE GUARD (`seen.ts`, `seenStrays(hazards)`): a word that is none of the two; either word on a hazard that stays (`once` false). A row of the bed.
+- Additive. Absent = as before. Hashed where given, so a ride moves from the commit of the first maker that writes `'hurting'`, not from this one.
+- PICK (`types.ts`, at the key; ENEMIES-lords.md l.34): the key says no tick of the hit. To undo: nothing; a key beside it.
+- Who: the lords' builder writes `'hurting'` (V1, F1) and keeps rewriting the shape (`frame.ts`, `laid`); the rider and field builder writes `'spent'` (`src/sim/rider/index.ts`, where the hit lands and where a spent group's mark is spent) and reads `seenSpent`; the marks' painter has the look. No line of theirs is moved here; no word of `WorldItem` is laid.
+- Held by `tests/sim/contract/hazard-seen.test.ts` (8 tests). Red first: 7 of 8 and tsc 4 lines (116c070e).
+
+### Two words on the picture's seam: `WorldItem.seen` and `WorldItem.solids` (the round after the round after T53; Dec 6, 2026, 4:19 PM MT; the lead's loan of 4:16 PM MT, of these two keys alone)
+
+- `seen?: 'spent'` (`src/contracts/world.ts`, after `cut`; the marks' painter's ask of 4:08 PM MT): on an item of the row `warning` or `hazard` that the scene lists for a hazard of the state, `'spent'` from the tick the hazard's own `seen` says `'spent'` (`seenSpent` of `seen.ts`) to the end of its strike. Absent: a hazard that hurts or can hurt still, as before the word. The hurting word is not on the item. The scene's builder writes it; the marks' painter reads it, his look a sheet to the lead first.
+- `solids?: { x; y; size; x2; y2 }[]` (after `gates`; the floors' builder's ask; the lead's ruling of Dec 6, 12:49 AM MT, row (c): "a solid that cannot break keeps its place"): on the kind `arenaWall` alone, the standing solids of the map that cannot break (a pillar, a stone, a wall of the map; never one a lord's ring cleared, never a raised barrier), each the five numbers of that solid's own item: its middle, its radius, its half spine (0, 0: round). At least those whose foot reaches the band (`BossRing.r` to that and `boss_arena_band_L`); the scene may list more. Absent or empty: the wall as before the word. The scene's builder fills it; the floors' builder leaves the wall's pieces off their feet.
+- Additive, both. No item of the state and no maker's line is moved: no stored ride and no hash moves.
+- PICK (`world.ts`, at `solids`; the lead's word "whose foot reaches the band"; `game-plan/BALANCE-feel.md` l.132): a solid reaches the band where any part of its capsule lies between the two reaches, as the field reads a prop's foot. To undo: the scene's fill alone.
+- Held by `tests/sim/contract/world-seen-spent.test.ts` (3 tests; red first 2 of 3 and tsc 6 lines, e693cbd7) and `tests/sim/contract/world-wall-solids.test.ts` (3 tests; red first 2 of 3 and tsc 11 lines, b21acd4a).
+
+### A signature's neutral ground: `BossFight.grounds` (Dec 6, 2026, 5:03 PM MT; `kit/REQUESTS.md` R26, the lead's yes of Dec 3, 4:12 AM MT; the mapper's row O275; the lead's yes to the row and the pick, Dec 6, 5:02 PM MT)
+
+- The fault a player meets: the Hollow Sentinel of land 2 offers Crossed Graft and its card tells him to "Ride across the marked seam" (`game-plan/boss-cards/LA2-blackwood-weald.md` l.34); the seam stood in `fight.own['breaker.la2']` (`src/sim/boss/breaker-la2.ts`) and was drawn by nobody.
+- THE KEY (`types.ts`): `grounds?: FightGround[]` on `BossFight`; `FightGround { id; kind; shape; since; until; state?; stateSince?; side? }`. Ground that is shown and is no hazard: it hurts nobody, stops nobody and slows nobody, and no rule reads it. A ground stands in the list from its `since` and only while `until` is ahead of the world's tick; absent: none is shown; never empty.
+- THE ONE READING (`grounds.ts`): `groundsOf(fight)`, an empty list where there is none.
+- THE GUARD (`grounds.ts`, `groundStrays(fight, tick?)`): the form of every ground, and with the world's tick that none is said before it is shown or stands past its end. A row of the bed.
+- Additive. Hashed where given, in id order, so a ride moves from the commit of the first signature that writes it, not from this one.
+- PICK (`types.ts`, at `FightGround`; LA2-blackwood-weald.md l.32, l.33): `kind` and `state` are open words their owner gives, as `role` and `pose` are, and `side` is the one fact of a line the plan asks beside them. To undo: a closed list and one clause of the guard.
+- Who: the boss's builder writes it (Crossed Graft's seam first; the Hart's arrow, R45, may follow); the scene's builder lists it; the marks' painter has the look. No line of theirs is moved here.
+- Held by `tests/sim/contract/fight-grounds.test.ts` (8 tests). Red first: 7 of 8 and tsc 2 lines (05f531de).

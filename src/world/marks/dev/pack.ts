@@ -50,6 +50,8 @@ const top = new Container();
 const scene = createLevelScene();
 top.addChild(scene.root);
 scene.resize(width, height);
+// The Screen shake of a picture asked `still` (dev/cut.ts): none. A dev page's own setting.
+const STILL = 0;
 let shown: State | null = null;
 /** The states of the measure's ride (rideLoad), in their order. */
 let ridden: State[] = [];
@@ -85,13 +87,16 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // A swept cone's edge by hand (dev/sweep-hand.ts): asked of the lay `sweep` alone, and not with `word` false.
   const swept = asked.lay === 'sweep' && asked.word !== false ? sweepCardOf(asked.sweep ?? 'V1') : null;
   // Of a beam's cone (F1) the beam's middle line in its strike is the lay's own (dev/pack-state.ts, sweepLine).
-  sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true, ...(swept.wide > 0 ? { beam: { wide: swept.wide, line: asked.part === true && asked.marks === 'live' ? sweepLine(asked, width / height) : null } } : {}), ...(swept.disk > 0 ? { head: asked.part === true && asked.marks === 'live' ? sweepHead(asked, width / height) : null, notches: asked.notch !== false } : {}) } : {});
+  sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true, ...(asked.strike ? { strike: asked.strike } : {}), ...(swept.wide > 0 ? { beam: { wide: swept.wide, line: asked.part === true && asked.marks === 'live' ? sweepLine(asked, width / height) : null } } : {}), ...(swept.disk > 0 ? { head: asked.part === true && asked.marks === 'live' ? sweepHead(asked, width / height) : null, notches: asked.notch !== false } : {}) } : {});
   // A lane's teeth by hand (dev/teeth-hand.ts): asked of the lay `teeth` alone, and not with `word` false.
   // `wired`: the word stands in the state and nothing is handed by hand; Reduce Motion is then the scene's own.
   teethOver(asked.lay === 'teeth' && asked.word !== false && asked.wired !== true, asked.reduce === true);
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
+  // `still`: the picture held still (dev/cut.ts, MARKS 60): the player's Screen shake handed as none; a dev
+  // page's own setting, the game's is the player's (game-plan/GAME-PLAN-settings.md l.35).
+  (scene as { setScreenShake?: (pct: number | null) => void }).setScreenShake?.(asked.still === true ? STILL : null);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;

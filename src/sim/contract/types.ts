@@ -1289,6 +1289,23 @@ export type HazardEffect = (typeof HAZARD_EFFECTS)[number];
 export const HAZARD_CLIPS = ['walls'] as const;
 export type HazardClip = (typeof HAZARD_CLIPS)[number];
 
+/**
+ * The words of a hazard that is seen to the end of its strike (Hazard.seen):
+ *  - 'hurting': its maker laid it to be seen to its end; its hit has not landed.
+ *  - 'spent': its hit landed, or its group's: it is seen and hurts no more.
+ */
+export const HAZARD_SEENS = ['hurting', 'spent'] as const;
+export type HazardSeen = (typeof HAZARD_SEENS)[number];
+
+/** One figure of a row a hazard lays (Hazard.figures): whose walk it wears, and where it stands. */
+export interface HazardFigure {
+  /** The catalogue's id of the enemy whose walk the figure wears (as Enemy.body), never a shown name. */
+  body: DataId;
+  /** Its ground point in the world, in L. */
+  x: number;
+  y: number;
+}
+
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
 export interface Hazard {
   id: number;
@@ -1442,6 +1459,59 @@ export interface Hazard {
    * clause more in pieceStrays.
    */
   pieceOf?: number;
+  /**
+   * THE FIGURES OF A ROW (the round after the round after T53; the lead's yes of Dec 6, 2026, 3:19 PM MT
+   * to the scene builder's muster row: "for each guard that shows, the data id of its look and its
+   * place"; the scene builder's key, with `body` for his `look`; the second boss roles' builder's yes of
+   * 3:23 PM MT). The plan, game-plan/ENEMIES-bosses.md: l.522, the Tell ("Six spectral guards form side
+   * by side in one straight row along the wall behind the Warlord"); l.524, the Strike ("where the
+   * round wall cuts the row short, those beyond the wall do not show" and "They are a formation effect,
+   * not helpers"); l.526 ("the spectral guards are the guards' own walk poses with a pale wash").
+   * On a hazard that lays a row of figures alone (today W4 Muster Line, each side's hazard its own
+   * guards): the figures that SHOW on this tick, in their order along the row from the aisle outward;
+   * those beyond the round wall are left out. Each says `body`, the catalogue's id of the enemy whose
+   * walk the figure wears (as Enemy.body, never a shown name), and `x`, `y`, its ground point in the
+   * world, in L. Given from the tick the tell begins to the hazard's end (the second boss roles'
+   * builder's pick: the row forms at the start wall in the tell, l.522), and written anew by its maker on
+   * each tick the row moves. A figure says no way: the march's way is the mark's own.
+   * Absent on every other hazard: a reader then draws the band alone, as before the key. No reader of
+   * the rules reads it: a figure hurts nothing and is no body, no helper and no count toward a cap; the
+   * hazard hurts by its shape as it did. It is for the picture alone: the scene lays each figure as a
+   * body of that look and washes it. Hashed where given (rule 5 of hash.ts: an absent key is not hashed),
+   * the list in the order it stands (rule 3: a figure has no id). The guard is figureStrays of
+   * figures.ts; the bed asks it of every ride.
+   * PICK (game-plan/ENEMIES-bosses.md l.524, "those beyond the wall do not show", names no row of
+   * which none shows): an empty list is let stand, no figure shows on this tick, and a reader draws the
+   * band alone as where the key is absent. To undo: one clause more in figureStrays.
+   */
+  figures?: HazardFigure[];
+  /**
+   * SEEN AND HURTING NO MORE (the lead's order of Dec 6, 2026, 3:30 PM MT on the lords builder's finding
+   * of 3:28 PM MT: the rider spends a `once` hazard at its landed hit and a spent hazard leaves the
+   * lists, so the fan of V1 Gate Sweep and the beam of F1 left the floor bare for the rest of their
+   * strike). The plan, game-plan/ENEMIES-lords.md: l.34 ("One damage event per card, even if more than
+   * one patch overlaps the rider or the rider re-enters"); l.389 ("sweeps the marked angle at steady
+   * pace; only the beam hurts"): the hit is one, and the strike goes on to its end before his eyes.
+   * A word of HAZARD_SEENS, on a `once` hazard alone:
+   *  - 'hurting': written by its maker when it lays the hazard: it is to be seen to the end of its
+   *    strike, whether its hit lands or not. Until the hit it is a hazard as any other.
+   *  - 'spent': written by the rider's rule, and by no other hand, in the place of the phase 'spent', on
+   *    the tick its hit lands or its group is spent (H2, `group`): it is seen and hurts no more. Its phase
+   *    stays what it was and goes on as its maker moves it; it keeps its id, its mark and its place in
+   *    the list; its maker goes on writing its shape; and it ends as it ended before the key, at `endAt`
+   *    or when its maker ends it. The word never goes back to 'hurting'.
+   * Who reads what: whoever asks whether a hazard can hurt (the rider's hurt, the spending of a group, a
+   * rider's way out, a bot) reads 'spent' as a hazard that is spent, by seenSpent of seen.ts, the ONE
+   * reading; the scene and the painters read it as ground that is live still, and may show that its
+   * hurt is spent. sweepStrays, frontStrays and every other guard go on being asked of it.
+   * Absent = as before: a `once` hazard is spent by its landed hit and leaves the lists at the clean-up.
+   * Hashed where given (rule 5 of hash.ts: an absent key is not hashed). The guard is seenStrays of
+   * seen.ts; the bed asks it of every ride.
+   * PICK (game-plan/ENEMIES-lords.md l.34 names the one damage event and nothing of the mark after
+   * it): the key says no tick of the hit; a painter that must know since when asks one key more. To
+   * undo: nothing of this key; a key beside it.
+   */
+  seen?: HazardSeen;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1820,6 +1890,46 @@ export interface EntryMarks {
   endAt: Tick;
 }
 
+/**
+ * R26 (kit/REQUESTS.md; the lead's yes of Dec 3, 2026, 4:12 AM MT; the mapper's row O275; built Dec 6, 2026,
+ * 5:02 PM MT): a NEUTRAL GROUND of a fight's signature: ground that is shown and is no hazard. It hurts
+ * nobody, stops nobody and slows nobody, and no rule of another module reads it: the signature's own rule
+ * stays in its own bag (BossFight.own), and a ground is what the picture may read of it. The first: the seam
+ * of Crossed Graft, the Hollow Sentinel's (game-plan/boss-cards/LA2-blackwood-weald.md l.32, "A dashed seam
+ * `sentinel.graft.seam_L` = 1.6 L long has hoof ticks on both sides"; l.33, "No damage, solid wall or slow";
+ * l.34, "Ride across the marked seam"), which stood in fight.own['breaker.la2'] and was drawn by nobody.
+ *  - `id`: which ground of the fight, a whole number its owner gives, nought or more; no two grounds of one
+ *    list say the same, and a ground keeps its number while it stands, so that a picture follows it.
+ *  - `kind`: the ground's word, one a look, an open word its owner gives and lists ('seam' the first).
+ *  - `shape`: where it lies, in L on the state's ground; a capsule of the radius nought is a line.
+ *  - `since`, `until`: the tick it is shown from and the tick it is over. A ground stands in the list from
+ *    its `since` and only while `until` is ahead of the world's tick: its owner takes it out in its own step
+ *    of the tick `until`, as BossFight.entryMarks goes on its `endAt`, and at once where the fight gives it
+ *    up (a Rise again, the death, the fight's end).
+ *  - `state`: the word of its state, by which the picture changes, an open word its owner gives and lists;
+ *    absent: its first state. The seam's: l.33, "At the first crossing through the seam, thin pale roots
+ *    follow under the horse and the far ticks turn into return arrows".
+ *  - `stateSince`: the tick `state` was written; absent where `state` is.
+ *  - `side`: on a ground that is a line, the side its owner speaks of: 1 or -1, the sign of
+ *    (x1 - x0) * (py - y0) - (y1 - y0) * (px - x0) for a place (px, py) on that side of the capsule's spine
+ *    from (x0, y0) to (x1, y1). The seam's: l.32, "light the nearer side's ticks first". Absent: no side is
+ *    told. Never on a shape that is no capsule.
+ * PICK (LA2-blackwood-weald.md l.32, l.33: the plan names the seam, its ticks and its arrows, and no list of
+ * such grounds, of their words or of their states): `kind` and `state` are open words their owner gives, as
+ * BossFight.role and BossFight.pose are, and `side` is the one fact of a line the plan asks beside them. To
+ * undo: a closed list here and one clause of groundStrays.
+ */
+export interface FightGround {
+  id: number;
+  kind: string;
+  shape: Shape;
+  since: Tick;
+  until: Tick;
+  state?: string;
+  stateSince?: Tick;
+  side?: 1 | -1;
+}
+
 export interface BossFight {
   /** The index of the fight in the level's list, and whether it is the level's last. */
   fight: number;
@@ -1875,6 +1985,19 @@ export interface BossFight {
    * not spent, a role's through the call's tell). To undo: one tick later, here and in entryMarksStray.
    */
   entryMarks?: EntryMarks;
+  /**
+   * R26 (kit/REQUESTS.md; the mapper's row O275): the neutral grounds of the fight's signature that are
+   * shown on this tick (FightGround). A ground is known by its id, not by its turn in the list. Written by
+   * the boss module alone, in its own step: a ground is laid on the tick it is first shown, its `state` is
+   * rewritten as its signature turns, and it is taken out on the tick `until`; the key is deleted with the
+   * last ground. It is read by the scene, with groundsOf(fight) of grounds.ts, for a mark that warns of
+   * nothing. No rule reads it: what a ground does (an opening earned, a crossing counted) stays the
+   * signature's own, in BossFight.own.
+   * Absent: none is shown; never empty, never null. Hashed where given, in id order (rules 3 and 5 of
+   * hash.ts), so a ride moves from the commit of the first signature that writes it, not from this one. The
+   * guard is groundStrays of grounds.ts; the bed asks it of every ride with the world's tick.
+   */
+  grounds?: FightGround[];
   /**
    * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the
    * enemies' ask; game-plan/ENEMIES-bosses.md l.67, "At 1.0 s into the warning every ordinary enemy on the

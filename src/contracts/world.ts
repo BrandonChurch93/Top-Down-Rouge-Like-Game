@@ -535,6 +535,16 @@ export interface WorldItem {
    */
   readonly cut?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
   /**
+   * A strike seen and hurting no more (the lead's order of Dec 6, 2026, 3:30 PM MT; the marks painter's
+   * word of 4:08 PM MT). On an item of the row `warning` or `hazard` that the scene lists for a hazard of
+   * the state: 'spent' from the tick the hazard's own `seen` says 'spent' (src/sim/contract/types.ts,
+   * Hazard.seen; the ONE reading is seenSpent of src/sim/contract/seen.ts) to the end of its strike: the
+   * strike is shown still and hurts no more. Written by the scene; a reader reads it and never writes it.
+   * Absent: a hazard that hurts or can hurt still, as before the word, and every other kind. A painter
+   * that does not read it lays the strike as one that hurts: more is warned of, never less.
+   */
+  readonly seen?: 'spent' | undefined;
+  /**
    * kinds hazard and warning, on an item the scene makes from a hazard whose shape that hurts has a hole (R81,
    * the scene's need; the lead's ruling of Dec 4, 2026, 3:17 AM MT; src/sim/contract/types.ts, HoledShape:
    * `of` the whole shape, `hole` a box cut out of it; game-plan/boss-cards/LA7-gloaming-glade.md l.53, "left
@@ -702,6 +712,24 @@ export interface WorldItem {
    */
   readonly gates?: readonly { readonly dir: number; readonly open: boolean }[] | undefined;
   /**
+   * kind arenaWall alone (the lead's loan of Dec 6, 2026, 4:16 PM MT, asked by the floors' builder for the
+   * ring wall; his ruling of 12:49 AM MT, its row (c): "a solid that cannot break keeps its place"): the
+   * standing solids of the map that cannot break (a pillar, a stone, a wall of the map); never one a lord's
+   * ring cleared, never a raised barrier. With it the wall's painter leaves the wall's pieces off their
+   * feet. Each is the five numbers of the item of that solid in the same picture (kind solid): `x`, `y` its
+   * middle, `size` its radius, `x2`, `y2` its half spine (0, 0: round), in L on the state's ground.
+   * At least every one whose foot reaches the band of the wall: from BossRing.r to that and
+   * boss_arena_band_L, measured from the ring's centre, the item's own `x`, `y`. The scene may list more:
+   * a painter asks each whether it reaches. Written by the scene; a reader reads the list and never keeps
+   * or writes it. Absent or empty: the wall as before the word.
+   * PICK (the lead's word of 4:16 PM MT, "whose foot reaches the band"; game-plan/BALANCE-feel.md l.132
+   * names the band and no solid on it): a solid reaches the band where any part of its body on the ground,
+   * the capsule of its spine and its radius (src/sim/contract/solids.ts, solidCapsule), lies between the
+   * two reaches, as the field reads a prop's foot (src/sim/field/index.ts, THE BAND OF A RING IS CLEAR).
+   * To undo: the scene's fill alone, since it may list more.
+   */
+  readonly solids?: readonly { readonly x: number; readonly y: number; readonly size: number; readonly x2: number; readonly y2: number }[] | undefined;
+  /**
    * kind shot (the lead's yes of Dec 5, 2026, 11:11 AM MT; the effects' painter's ask by the mapper's row
    * O1398): the bow's mouth, the place the missile left its maker, in L. With it `angle` says the
    * missile's way (in radians as a sector's `dir`; the way of its last step where it stands for a tick) and
@@ -731,9 +759,38 @@ export interface WorldItem {
    * its two outer places out by the half breadth along the outer pieces' own ways, to the mouth and to
    * the tip: a capsule's round ends reach half its breadth past its middle line's ends, and the rules'
    * Hazard.flown counts from the mouth.
-   * The name: not `path`, which is the fox's dust trail's word, another list (the next word).
+   * The name: not `path`, which is the fox's dust trail's word, another list (typed below, after the
+   * bolt's two numbers).
    */
   readonly boltPath?: readonly number[] | undefined;
+  /**
+   * The tell of a bolt of several pieces, run as ONE (the marks painter's R-BOLT-1 of MARKS 72; the lead's
+   * yes of Dec 6, 2026, 2:25 PM MT, and the file lent by name at 2:51 PM MT for this number and the next;
+   * the scene builder's mail of 2:47 PM MT). On an item that carries `boltPath` alone: how far the tell of
+   * the thing's FIRST piece has run, a share from 0 to 1, as `t` is of an item's own tell; 1 from the tick
+   * that piece is live, and after it is over and out of the state. The same number on every item of the
+   * thing in one picture, whichever piece the item is of; the item's own `t` stays its own piece's. With
+   * it a painter lays ONE fill along the whole line of `boltPath` and one head line, so that no edge of a
+   * fill lies on a cut between two pieces. Written by the scene, which keeps the first piece's two ticks
+   * from the tell as it keeps the list; a reader reads it and never writes it.
+   * Absent: an item with no `boltPath`, and an item of a scene that does not write the number yet, on
+   * which a painter fills each piece by its own `t` as before the number.
+   */
+  readonly boltTold?: number | undefined;
+  /**
+   * The pieces of a bolt that are over (the marks painter's R-BOLT-2 of MARKS 72; the same yes, lend and
+   * mail as `boltTold`). On the same items: how many of the first places of `boltPath` lie behind pieces
+   * that are over: the count of the thing's pieces, from its first and with no piece skipped, that are
+   * over and out of the state; a whole number from 0 to the list's places less one. 0 while the first
+   * piece stands. A piece over before one that comes earlier in the list is not counted until those
+   * before it are over. The same number on every item of the thing in one picture. With it a painter
+   * closes the end toward the mouth round, with its outline, as a capsule's: the line it lays begins at
+   * the place of `boltPath` that the number names, and the places before it are laid no more. Written by
+   * the scene; a reader reads it and never writes it.
+   * Absent: an item with no `boltPath`, and an item of a scene that does not write the number yet, on
+   * which a painter lays each piece's own ends as before the number.
+   */
+  readonly boltOver?: number | undefined;
   /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
