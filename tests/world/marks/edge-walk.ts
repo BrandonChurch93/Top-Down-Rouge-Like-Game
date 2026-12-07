@@ -3,13 +3,41 @@
 // point by point of the boxes, and the way of every walked place to the nearest covered one found over the
 // walked places as a net (a place and the next of its piece; an end of a piece and the end of another that
 // lies on it). It shares no working with src/world/marks/edge-ends.ts but the pieces themselves.
+// A JOIN (the lead's word of Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"): a line may
+// hold shapes that are no pieces of it, the triangles where the two sides of a closing wedge meet. A join is
+// ONE place of the line with no length: the ends of pieces that lie on its triangles are joined through it,
+// it is covered where a box holds a place of a triangle, and every place of it wears the one way.
 import type { LaidBox } from '../../../src/contracts/world';
 import { lengthOf, type EdgePiece } from '../../../src/world/marks/edge-ends';
 
 /** How the walk is made: the step along a piece, how many points are asked across its breadth, how near two ends of pieces are one joint (L). */
 export interface Walk { readonly step: number; readonly across: number; readonly joint: number }
 
+/** A walked place: of a piece (its number from 0, the way `s` along it), or of a join (the number -1 less the join's, `s` 0). */
 export interface Walked { piece: number; s: number; x: number; y: number; covered: boolean; way: number }
+
+/** A corner, a triangle, and a join: its triangles. */
+export type Corner = readonly [number, number];
+export type Triangle = readonly [Corner, Corner, Corner];
+export type Join = readonly Triangle[];
+
+/** How far a place lies from a triangle: 0 in it or on it. */
+export function fromTriangle(t: Triangle, x: number, y: number): number {
+  const side = (a: Corner, b: Corner): number => (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+  const turns = [side(t[0], t[1]), side(t[1], t[2]), side(t[2], t[0])];
+  if (turns.every((v) => v >= 0) || turns.every((v) => v <= 0)) return 0;
+  let least = Infinity;
+  for (let i = 0; i < 3; i++) {
+    const a = t[i]!;
+    const b = t[(i + 1) % 3]!;
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const l2 = dx * dx + dy * dy;
+    const u = l2 > 0 ? Math.min(1, Math.max(0, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)) : 0;
+    least = Math.min(least, Math.hypot(x - a[0] - dx * u, y - a[1] - dy * u));
+  }
+  return least;
+}
 
 /** A place of a piece's middle line at the way `s` along it, and the unit across it. */
 export function placeOf(p: EdgePiece, s: number): { x: number; y: number; nx: number; ny: number; half: number } {
@@ -25,8 +53,12 @@ export function placeOf(p: EdgePiece, s: number): { x: number; y: number; nx: nu
 
 const inBox = (b: LaidBox, x: number, y: number): boolean => x > b.x0 && x < b.x1 && y > b.y0 && y < b.y1;
 
-/** The oracle: every piece walked, the covered places asked point by point, the ways along the line over the net of the walked places. */
-export function walk(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], pad: number, how: Walk): Walked[] {
+/**
+ * The oracle: every piece walked, the covered places asked point by point, the ways along the line over the
+ * net of the walked places. `joins`: the line's joins, each asked over a lattice of places of its triangles
+ * (as many a side as are asked across a breadth), all of them one place of the net.
+ */
+export function walk(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], pad: number, how: Walk, joins: readonly Join[] = []): Walked[] {
   const all: Walked[] = [];
   const firstOf: number[] = [];
   const lastOf: number[] = [];
@@ -62,6 +94,29 @@ export function walk(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], pa
       if (p.piece !== q.piece && Math.hypot(p.x - q.x, p.y - q.y) < how.joint) links.push([ends[a]!, ends[b]!, 0]);
     }
   }
+  // A join: the places of its triangles, the first of them the join's own; every other and every end of a
+  // piece that lies on a triangle is that place.
+  joins.forEach((join, j) => {
+    const own = all.length;
+    for (const t of join) {
+      const n = Math.max(2, how.across - 1);
+      for (let a = 0; a <= n; a++) {
+        for (let b = 0; a + b <= n; b++) {
+          const c = n - a - b;
+          const x = (t[0][0] * a + t[1][0] * b + t[2][0] * c) / n;
+          const y = (t[0][1] * a + t[1][1] * b + t[2][1] * c) / n;
+          const hit = boxes.some((box) => inBox(box, x, y));
+          if (all.length > own) links.push([own, all.length, 0]);
+          all.push({ piece: -1 - j, s: 0, x, y, covered: hit, way: hit ? 0 : Infinity });
+        }
+      }
+    }
+    if (all.length === own) return;
+    for (const e of ends) {
+      const p = all[e]!;
+      if (join.some((t) => fromTriangle(t, p.x, p.y) < how.joint)) links.push([own, e, 0]);
+    }
+  });
   // The ways settle in passes over the links: the net is small.
   for (let moved = true; moved; ) {
     moved = false;
