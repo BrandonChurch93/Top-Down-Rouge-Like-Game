@@ -11,14 +11,14 @@ import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import { levelId } from '../../src/sim/contract/index';
 import type { LevelId } from '../../src/sim/contract/index';
-import { CAMPAIGN_USAGE, attemptSeeds, attemptStart, campaignSetup, campaignText, clearRowOf, ofLandMean, parseCampaignArgs, playAttempt, rideCampaign, shareWords } from '../../bots/campaign-ride';
+import { CAMPAIGN_USAGE, KEPT_FOLDER, attemptSeeds, attemptStart, campaignSetup, campaignText, clearRowOf, keptRecordOf, ofLandMean, parseCampaignArgs, playAttempt, rideCampaign, shareWords } from '../../bots/campaign-ride';
 import type { AttemptAsk, AttemptRide, CampaignArgs } from '../../bots/campaign-ride';
 import { GATE_SEEDS, levelFactsOf } from '../../bots/command';
 import type { CommandIo, SimApi } from '../../bots/command';
 import { CORRECTED_OUTPUT_FILE, MODEL_OUTPUT_FILE, modelLevelColumn, readBuyOrder, readCampaignRule, readModelCampaign, readModelSeeds } from '../../bots/plan';
 import { expectedRanks, ownsRevive, rankPrice } from '../../bots/riders';
 import { rateInterval, readLr93 } from '../../bots/stats';
-import { show } from '../../bots/table';
+import { harmNotes, show } from '../../bots/table';
 import { appRule } from './doubles';
 import { balanceText, correctedOutputText, data, modelOutputText, modelText, read } from './files';
 import { LOOP_MS, PACK_MS } from './limits';
@@ -45,7 +45,20 @@ const rowOf = (text: string, level: LevelId): string => text.split('\n').find((l
 
 describe('the words of the campaign command', () => {
   it('rides the first land with the gate\'s count of seeds when no word is given', () => {
-    expect(parseCampaignArgs([])).toMatchObject({ land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, play: null, part: null });
+    expect(parseCampaignArgs([])).toMatchObject({ land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, keep: null, play: null, part: null });
+  }, PACK_MS);
+
+  it('keeps the record under bots/records/ only when a day is named, by the land, the data set and that day', () => {
+    const day = '2026-12-07';
+    expect(parseCampaignArgs(['--keep', day]).keep).toBe(day);
+    expect(() => parseCampaignArgs(['--keep', 'today'])).toThrow(/--keep takes a day/);
+    const name = keptRecordOf(setupOf().land, data.hash, day);
+    expect(name.startsWith(`${KEPT_FOLDER}/campaign-la${setupOf().land}-`)).toBe(true);
+    expect(name.endsWith(`-${day}.json`)).toBe(true);
+    const dataWord = name.slice(`${KEPT_FOLDER}/campaign-la${setupOf().land}-`.length, -`-${day}.json`.length);
+    expect(dataWord.length).toBeGreaterThan(0);
+    expect(data.hash.startsWith(dataWord)).toBe(true);
+    expect(name).toBe(name.toLowerCase());
   }, PACK_MS);
 
   it('refuses a word it does not know, and a share of an attempt named by halves', () => {
@@ -112,6 +125,10 @@ describe('the table of a campaign', () => {
     expect(asked[0]).toEqual({ level: LEVELS[0], attempt: 0, banked: 0, rodeBefore: false });
     expect(asked.slice(1).every((a) => a.rodeBefore)).toBe(true);
     const text = campaignText(setup, result, '');
+    // The table counts deaths: it says what its rider is blind to, and the harm of his steering in each fight of the land that holds it (bots/table.ts, harmNotes).
+    const notes = harmNotes(LEVELS.map((id) => ({ id, fights: data.level(id).fights })));
+    expect(notes.length).toBeGreaterThan(1);
+    for (const line of notes) expect(text.split('\n')).toContain(line);
     const corrected = readModelCampaign(correctedOutputText, CORRECTED_OUTPUT_FILE, land.number).value;
     const plan = readModelCampaign(modelOutputText, MODEL_OUTPUT_FILE, land.number).value;
     LEVELS.forEach((id, i) => {
