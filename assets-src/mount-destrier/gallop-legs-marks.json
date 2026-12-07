@@ -1,0 +1,156 @@
+{
+ "note": "THE PICKS OF assets-src/mount-destrier/gallop-legs-look.py: a LOOK on stills, no take, at the lead's named fault of the stage-3 beat at the gallop (`the near wing lies over the hind legs for the length of the beat and hides their stride`). Nothing is cut, nothing is wired. Every figure below is MY PICK for the look and no number of the game. A row of `offers` or of `tries`: its words; what the beat adds to the NEAR wing where it is whole (`asBuilt`: the rig's own; else L to the right, L down, degrees clockwise: less than nothing turns the wing down and out). `steps`: a step of the beat: its words, which share of the beat (`opening`, `whole`, `closing`) and how far through that share. `legsBelowL`: the line below which the horse's picture is its legs, in L from his place on the ground (less than nothing: above the ground). `boxL`: the cut round him. `times`: how much larger the sheet for the eye is. `leastPx`: by how many pixels two cells must differ at least. `tries`: what I laid before I chose the offers (the grid, for my eye alone).",
+ "offers": [
+  [
+   "AS BUILT",
+   "asBuilt"
+  ],
+  [
+   "THE ARC SHORTER: half as far turned and moved",
+   [
+    -0.03,
+    0.03,
+    -15
+   ]
+  ],
+  [
+   "HIGHER: the root lifted, the arc shorter",
+   [
+    -0.04,
+    -0.1,
+    -18
+   ]
+  ],
+  [
+   "WHAT I SEE: swung BACK over the tail, not down over the legs",
+   [
+    -0.25,
+    0,
+    -18
+   ]
+  ]
+ ],
+ "tries": [
+  [
+   "AS BUILT",
+   "asBuilt"
+  ],
+  [
+   "shorter: half the arc",
+   [
+    -0.03,
+    0.03,
+    -15
+   ]
+  ],
+  [
+   "two thirds of the arc",
+   [
+    -0.04,
+    0.03,
+    -20
+   ]
+  ],
+  [
+   "higher: the same arc, the root lifted",
+   [
+    -0.06,
+    -0.1,
+    -30
+   ]
+  ],
+  [
+   "higher and shorter",
+   [
+    -0.04,
+    -0.1,
+    -18
+   ]
+  ],
+  [
+   "the arc as built about a root set back and up",
+   [
+    -0.14,
+    -0.08,
+    -30
+   ]
+  ],
+  [
+   "swung back",
+   [
+    -0.25,
+    0,
+    -18
+   ]
+  ],
+  [
+   "back, half as far",
+   [
+    -0.14,
+    0,
+    -22
+   ]
+  ],
+  [
+   "back and up, clear of the cape",
+   [
+    -0.3,
+    -0.05,
+    20
+   ]
+  ],
+  [
+   "level: turned to lie along his back",
+   [
+    -0.12,
+    -0.05,
+    -10
+   ]
+  ]
+ ],
+ "steps": [
+  [
+   "the wing half open",
+   "opening",
+   0.5
+  ],
+  [
+   "whole, its first tick",
+   "whole",
+   0
+  ],
+  [
+   "whole, the middle",
+   "whole",
+   0.5
+  ],
+  [
+   "whole, its last tick",
+   "whole",
+   1
+  ]
+ ],
+ "legsBelowL": -0.32,
+ "windows": [
+  "phoneUpright"
+ ],
+ "boxL": [
+  -1.35,
+  -1.5,
+  1.1,
+  0.3
+ ],
+ "times": 2,
+ "leastPx": 12,
+ "verdict": "WHAT I SAW (my eye, STATED, on these stills at the upright phone's true size; a script's picture, not the game's; in motion UNKNOWN). FIRST, what the rows share: AT REST the wing already lies level over the hind quarter and the top of the hind legs at the gallop (row 0); the fault is what the beat adds to that. (1) AS BUILT the wing turns down over the hind legs: on the key the legs are gathered under him it covers them to the hooves, on the others to below the hock; it is the largest beat and the one row that reads at once as a stroke. (2) THE ARC SHORTER: the lower hind legs show on three of the four steps and the wing stays at his shoulder; it is still a stroke about the root, of half the size, and at true size it reads as a dip of the wing; on the gathered key the legs are under it almost as much as built. (3) HIGHER: the legs are as free as at rest, but the wing hardly leaves where it rests (its tip moves least) and the beat is nearly not told; its root rises under the cape. (4) SWUNG BACK: the legs are free from the stifle down on three of the four steps and the wing moves far, but it is no stroke: the wing slides back along the horse, its blunt root comes out from under his leg and lies bare beside the croup, and it covers the tail instead. NO ROW takes the fault away and keeps the beat: one stiff picture laid over the horse covers what it is turned down over. MY PICK: (2), the arc shorter, as the working trade: the only offer that is still a wing beating about its root. If the beat must stay as large as built, (4), and then a film first: a root that slides is a fault of motion that stills do not show. Not (3). What would truly mend it is not in these rows: a wing that beats UP and is seen (a new picture, ruled `not now`), or the wing laid under the horse's hind legs, which one picture of the horse cannot give.",
+ "faults": [
+  "parts pass through each other: (1) the wing lies over the hind legs for the length of the beat, to the hooves on the gathered key (the lead's named fault); (2) the same on the gathered key, less on the others; (4) the wing lies over the tail and beside the croup; (3) the root slides up under the cape.",
+  "one thing reads as another: (2) and (3) can read as a wing that dips or shrugs, not one that beats, and (3) is hard to tell from the wing at rest; (4) reads as a wing that grows from the croup or is let trail behind him.",
+  "visible seam or edge: (4) the wing's blunt root is bare behind the saddle cloth, with a gap between it and his leg; none found in (1) to (3) at true size.",
+  "motion that stutters or floats: UNKNOWN from stills. I would expect (4) to float (the whole wing slides a quarter L back and forth along the horse); none of the offers is filmed.",
+  "flat or plastic material: in every row the wing turns as one stiff board about its root, no feather bends and no shade moves on the horse (the lead's named fault).",
+  "empty or unfinished area: in every row it is a beat of one wing (the lead's named fault); the dark far wing is not moved and shows only as a dark fringe over the near one.",
+  "blurry where it should be sharp: none found at true size (rigdraw samples bicubic, the game linear: STATED, not measured in the game).",
+  "does not match the approved picture: UNKNOWN to me (MU6-6 shows the wings still)."
+ ]
+}

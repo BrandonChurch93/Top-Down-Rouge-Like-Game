@@ -1,0 +1,181 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/gallop-legs-look.py. A LOOK laid by a script, not the game: the gallop of Holy stage 3 while the sweep's beat plays. Nothing is cut and nothing is wired. `nearBeat`: what the beat adds to the near wing where it is whole in that row (L right, L down, degrees clockwise); `legsHiddenPx`: pixels of the horse's own picture below the legs' line under the near wing's own shape, a step; `fromAsBuiltPx`: how many pixels of the cell differ from the row as built on that step; `tipMovesL`: how far the beat carries the wing's tip from where it rests, in L (the point of the wing's picture furthest from its root).",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "packPxPerL": 131.312,
+ "ticksASecond": 60,
+ "gallopKeysASecond": 14,
+ "theBeat": {
+  "cueTicks": 42.0,
+  "wholeFromTick": 11,
+  "closingFromTick": 32,
+  "overAtTick": 42
+ },
+ "steps": [
+  {
+   "words": "the wing half open",
+   "ticksAfterTheSweep": 5,
+   "open": 0.4643,
+   "key": "gallop-2",
+   "mane": "mane-2",
+   "tail": "tail-3",
+   "cape": "cape-1"
+  },
+  {
+   "words": "whole, its first tick",
+   "ticksAfterTheSweep": 11,
+   "open": 1.0,
+   "key": "gallop-3",
+   "mane": "mane-3",
+   "tail": "tail-2",
+   "cape": "cape-2"
+  },
+  {
+   "words": "whole, the middle",
+   "ticksAfterTheSweep": 21,
+   "open": 1.0,
+   "key": "gallop-5",
+   "mane": "mane-1",
+   "tail": "tail-2",
+   "cape": "cape-3"
+  },
+  {
+   "words": "whole, its last tick",
+   "ticksAfterTheSweep": 31,
+   "open": 1.0,
+   "key": "gallop-2",
+   "mane": "mane-2",
+   "tail": "tail-1",
+   "cape": "cape-2"
+  }
+ ],
+ "legsBelowL": -0.32,
+ "windows": {
+  "phoneUpright": {
+   "name": "upright phone",
+   "pxPerL": 128.58777552565698,
+   "drawnOfThePack": 0.979,
+   "floors": [
+    "wear a",
+    "paving c p4"
+   ],
+   "rows": [
+    {
+     "row": "AS BUILT",
+     "nearBeat": [
+      -0.06,
+      0.05,
+      -30.0
+     ],
+     "legsHiddenPx": [
+      296,
+      1327,
+      669,
+      697
+     ],
+     "legsHiddenOverTheStepsPx": 2989,
+     "fromAsBuiltPx": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "tipMovesL": 0.493
+    },
+    {
+     "row": "THE ARC SHORTER: half as far turned and moved",
+     "nearBeat": [
+      -0.03,
+      0.03,
+      -15.0
+     ],
+     "legsHiddenPx": [
+      69,
+      1160,
+      357,
+      370
+     ],
+     "legsHiddenOverTheStepsPx": 1956,
+     "fromAsBuiltPx": [
+      4974,
+      5823,
+      5831,
+      5830
+     ],
+     "tipMovesL": 0.258
+    },
+    {
+     "row": "HIGHER: the root lifted, the arc shorter",
+     "nearBeat": [
+      -0.04,
+      -0.1,
+      -18.0
+     ],
+     "legsHiddenPx": [
+      0,
+      542,
+      78,
+      0
+     ],
+     "legsHiddenOverTheStepsPx": 620,
+     "fromAsBuiltPx": [
+      5647,
+      6961,
+      6996,
+      6989
+     ],
+     "tipMovesL": 0.172
+    },
+    {
+     "row": "WHAT I SEE: swung BACK over the tail, not down over the legs",
+     "nearBeat": [
+      -0.25,
+      0,
+      -18.0
+     ],
+     "legsHiddenPx": [
+      12,
+      686,
+      163,
+      12
+     ],
+     "legsHiddenOverTheStepsPx": 873,
+     "fromAsBuiltPx": [
+      5482,
+      7303,
+      7335,
+      7344
+     ],
+     "tipMovesL": 0.346
+    }
+   ],
+   "leastApartPx": 4830,
+   "leastApartOnTheDarkestPx": 4827,
+   "atRest": {
+    "legsHiddenPx": [
+     0,
+     377,
+     0,
+     0
+    ],
+    "legsHiddenOverTheStepsPx": 377
+   }
+  }
+ },
+ "sheets": [
+  {
+   "file": "proof/Dusk Knight - The gallop of Holy stage 3 while the sweep's beat plays, a LOOK laid by a script, upright phone at TRUE SIZE, the palest floor - 1500x1748.jpg",
+   "bytes": 962858,
+   "quality": 92
+  },
+  {
+   "file": "proof/Dusk Knight - The gallop of Holy stage 3 while the sweep's beat plays, a LOOK laid by a script, upright phone at TRUE SIZE, the darkest floor - 1500x2141.jpg",
+   "bytes": 1168427,
+   "quality": 92
+  },
+  {
+   "file": "proof/Dusk Knight - The gallop of Holy stage 3 while the sweep's beat plays, a LOOK laid by a script, upright phone at 200 PERCENT, the palest floor - 2582x2643.jpg",
+   "bytes": 2222158,
+   "quality": 92
+  }
+ ]
+}
