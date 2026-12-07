@@ -6,6 +6,20 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## UPDATE 35 laid as the lead's scribe after the landing of T53, for T54: the lead's rulings of 12:04 to 4:47 PM, R201, nine Judged rows, handed in (Dec 6, 2026, 5:12 PM MT)
+
+- The lead's orders of 12:16, 4:46 and 4:48 PM MT: update 35 of `kit/PROGRESS.md` as ONE sha over `main` `d76bc4f5fa369c3bba11f42389b0def180772ee1` by 5:35 PM MT; his extract of the ledger (77 blocks, 12:20 to 4:47 PM MT, 314,209 bytes) laid whole, every ruling one line in Decision 300.
+- HANDED IN: `3f64b22440b8a3e44bdd1778e0f4c13611e1c00f` on `agent/lead-u34`, one child of that `main`, a fast-forward of `0f68e025`, pushed and read back (MEASURED); docs only, 21 paths (4 changed, 17 added). `src/data/MANIFEST.json` not moved by me.
+- `kit/PROGRESS.md`: Decision 300, 212 lines lettered (a) to (hd), drawn through the last block (4:47 PM MT); the lead's faults kept by name. NOT DONE: the lines from the block of 3:54 PM on were drawn in haste and not read a second time against their blocks; the Decision says at its head that the block stands where they differ. A second reading is owed in update 36.
+- The ledger's file: 263 blocks (184 + the blocks of 12:04 and 12:11 PM + the 77). Open items 187. `kit/REQUESTS.md`: R201, the effects' painter's line word for word. `work/lead/statuses-dec6/`: the statuses 83, 84, 85, byte for byte. `work/readers/`: fourteen texts of the floor reader 6 (tables 13 to 23 and the record of the dropped walks; no picture).
+- The Judged list: one line at its head (the config is the authority) and nine rows, figures from `config/showcase.json` on `main`. MEASURED 12:18 PM by grep over the then `main` `7e5612b0` (3,006 code files): no tool or test reads the second of a Judged row. Not read again on `d76bc4f5`.
+- QUOTED BACK to the lead, not guessed: his lines of 12:56 PM for `work/OWED.md` (the first mapper's file; passed to him word for word); the blocks' "R200" for the batch's clamp (the repo's R200 is the marks' painter's line); six lines the blocks say are laid or to lay in `kit/REQUESTS.md` and that are not in my hand (the batch's clamp, the giants' painter's two, R-MARKS-RIDE, the floors' `solids`, the key `WorldItem.seen` spent): no row laid.
+- RAN, alone: `tests/tools`, 21 files, 481 passed, on my tree `1c1d942e` with the 21 files laid over it, then restored clean (MEASURED 5:12 PM MT). NOT RUN: `tests/tools` on `main`'s tree, the whole npm test, the gate, `judged --check`, `picks --check`, the build, the page check.
+- STATED, held by no test: the counts of lines, letters and blocks are my script's own asserts (`/tmp/u38/up38.py`).
+- FAULTS OF MINE: two mails stamped 4:49 and 4:55 PM MT ahead of the clock; "six texts" said of the reader's tables 18 to 23 where there are seven; both named in the update. A fallback commit `cdc82625` (stopped at 2:51 PM) was made locally and never pushed.
+- NOT IN MY HAND: the texts of the statuses 86 to 89; the floor reader 7's tables after his twelfth; addendum 045.
+- Mailed to the lead at 5:12 PM MT.
+
 ## UPDATE 34 laid as the lead's scribe after the landing of T52, for T53: the lead's rulings of 7:58 to 11:56 AM, R200, five Judged rows, handed in (Dec 6, 2026, 12:11 PM MT)
 
 - The lead's order of 11:57 AM MT: lay `kit/PROGRESS.md` from the ledger's lines 1930 to its end (31 new blocks, 8:01 to 11:56 AM MT) on my own branch over `main` `7e5612b0fc7f53c9d56addfdd78797b7e3e184ee`, one sha, its faults kept by name. With it its orders of 8:09 AM (the statuses 80 to 82, the twelfth tables of the floor readers 6 and 7) and of 8:33 AM (the Judged rows, R200).
