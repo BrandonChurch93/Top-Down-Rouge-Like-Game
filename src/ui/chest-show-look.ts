@@ -135,6 +135,8 @@ export const LOOK = {
   lid: {
     /** The spring of the chest as the lid bursts open. */
     wide: 0.1, low: 0.2, dies: 10, swings: 37.2,
+    /** The lid stands half open for this share of the moment, where the kit holds a picture of it. */
+    half: 0.07,
     /** The glow comes out of the mouth from this share, over this share; the first beam rises from and over these. */
     open: { from: 0.017, over: 0.15 }, up: { from: 0.033, over: 0.367 },
     /** The coins that leap out and fall back: how many, when they are born and how long they live (shares of the moment). */
