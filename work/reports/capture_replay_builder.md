@@ -7,7 +7,7 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
-## T54, THE ONE SHA OVER THE HEAD: 8e283edd OVER trial/t54 e962ba75: the eleven judged rides recorded anew on the data set 0d23a57c1cc6, land-1 still 3 out of the lord's white flash, the riders' five rides and the effects painter's line joined; written Dec 6, 2026, 6:56 PM MT (sandbox clock by `TZ=America/Boise date`)
+## T54, THE ONE SHA OVER THE HEAD: 8e283edd OVER trial/t54 e962ba75: the eleven judged rides recorded anew on the data set 0d23a57c1cc6, land-1 still 3 out of the lord's white flash, the riders' five rides and the effects painter's line joined; written Dec 6, 2026, 6:55 PM MT (sandbox clock by `TZ=America/Boise date`: 6:55:54 PM)
 
 Orders: the lead's 5:29 PM (the cure of still 3, red first), 5:49 PM (ONE child over e962ba75), 5:52 PM (merge the riders' child), 6:04 and 6:13 PM (join the effects painter's commit), 6:16 PM (more files to measure), 6:22 PM (why the one ride moved). Taken by the lead at 6:48 PM, first in the list of the landing.
 
