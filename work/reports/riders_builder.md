@@ -3,6 +3,99 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AU: THE MEND OF THE DRAW FOR A DRAWN THING, ONE STORED RIDE OF THE LANTERN COURTIER'S FIGHT, THE HARM LINES IN THE TABLES; ONE RED OF ANOTHER OWNER'S TEST BY THE SIXTH RIDE (A TIME LIMIT) (Dec 6, 2026, 8:40 PM MT)
+
+The lead's orders of 5:11 PM (the mend, red first; no stored or judged ride of land 1 moves; ONE ride of her fight
+stored after it), 3:56 PM and 5:29 PM (the lines the tables carry) and 8:19 PM (merge main 6315bbcc). Branch
+agent/riders-t54-piece; the measured tree is 2a5222f450e9b67652254e9e92dd1283f1cdfed4 (this entry is the one commit
+over it and moves this file alone). It holds main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (T54 landed).
+
+### THE ONE RED, FIRST: NOT IN MY FILES, BY MY SIXTH RIDE
+
+tests/ui/ride-list.test.ts plays every file of replays/ (read from the folder) and gives each ride RIDES_LOOP_MS
+(tests/ui/fit/patience.ts l.169). The row "la7-5-all-seed-0.json in the window ipad > is of this tree's data and is
+played whole" is a TIME-LIMIT RED, MEASURED twice: 292,235 ms beside tests/capture/players-ride.test.ts (8:11:37 to
+8:26:30 PM, on c96956d9), and 275,050 ms ALONE (`npx vitest run tests/ui/ride-list.test.ts -t "la7-5"`, 8:27:09 to
+8:31:50 PM, on 2a5222f4), against the limit's 240,000 ms. Its four counting rows for the ride are green (no picture
+fetched while it stands, none painted twice, none fetched while it goes, no late ask), and its own line reads 46047
+pictures of the file's 46047 steps: the ride plays whole and clean, it is 46047 steps of a land-7 crowd and the
+limit was fitted to rides of land 1 (la1-5-all-seed-0: 188,345 ms in the same run). By the lead's ruling of 1:47 PM
+no ride is dropped to make a count fit; the limit and the test are not mine. Named to the lead and to the capture
+builder. NOT MENDED by me.
+
+### What is in the sha
+
+| Commit | What |
+|---|---|
+| e32b500be | merge of the contract builder's 0ef01cd0 (Hazard.pieceOf, thingOf; it rode T54) |
+| ace125746 | THE MEND, bots/policy.ts `see()`: the draw is kept under the drawn thing (`thingOf(h)`), one draw a thing; two passes, so every piece of a thing he reacted to is steered by, whichever piece he drew at. `mind.shown` and the list of live hazards stay by the hazard's id. tests/bots/piece-draw.test.ts (7 tests) |
+| 71a27fd88 | tests/bots/lane-ride.test.ts reads his draw under the drawn thing |
+| a71c40cd2 | merge of my 2e52c03a (the five rides and the table on T54's data) |
+| d98a70f4e | bots/table.ts: BLIND_NOTE, STEERING_ROLE, steeringNote, harmNotes; printed by bots/command.ts (the table of a level) and bots/campaign-ride.ts (the campaign's text). tests/bots/harm-notes.test.ts (3), expects added in run.test.ts and campaign.test.ts; tests/bots/courtier-ride.test.ts (4) |
+| e0169aa83 | merge of the landing head aa73b7e9 |
+| ca24bd00d | replays/la7-5-all-seed-0.json and its README line; the five of land 1 recorded with it (build word d98a70f4e) |
+| c96956d9d | bots/out/LA1.1.md made anew (the note carries the blind line) |
+| 2a5222f45 | merge of main 6315bbcc (moves work/PICKS.md alone on my tree) |
+
+### MEASURED
+
+- RED FIRST. tests/bots/piece-draw.test.ts on the old `see()`: 5 of 7 fail; with the mend 7 of 7. The test of the
+  stored ride (tests/bots/courtier-ride.test.ts) on the old `see()`: 2 of 4 fail (a later piece of a bolt drawn for
+  again; the inputs differ from the stored ride's); with the mend 4 of 4.
+- NO RIDE OF LAND 1 MOVES. The ten judged rides of land 1 ridden anew with the mend (scratch /tmp/t54/judged.mjs over
+  tools/lib/judged-ride.mjs, 5:43:35 to 5:46:25 PM, on e32b500be and the mend, the data of then 133022e5): every key
+  equal, the checkpoints too. The five stored rides of land 1 recorded with the mend (6:52:18 to 7:01:29 PM, on
+  d98a70f4e, data 0d23a57c): inputs, steps and end equal to those of 43f8aa16; the build word and with it the
+  checkpoint hashes alone differ. Land 1 lays no hazard in pieces, so the mend has nothing to change there (STATED).
+- THE TABLE OF SIXTY, alone, 7:08:48 to 7:40:27 PM, on ca24bd00d: 1,896.4 s, "bots: PASS  60 of 60 rides reached an
+  end without error". `diff` against the table of 2e52c03a: the build word and the new blind line, no figure moved.
+- THE STORED RIDE OF HER FIGHT: replays/la7-5-all-seed-0.json, level LA7.5, rider all, seed 0, data 0d23a57c1cc6:
+  46047 steps, 134 checkpoints, clear at tick 45239, 299,035 characters (under 2 MB). `node tools/replay.mjs
+  --all-rates` (7:46:24 PM on, on c96956d9): PASS for each of the six stored rides, checkpoints equal (129, 46, 40,
+  118, 140, 134 of as many), the end the same at 30, 60 and 120 pictures a second; hers ends at hash
+  25ffcbe45457076f. tests/capture/players-ride.test.ts with the six: green, hers "passes the guard, played whole".
+- ON THE HANDED TREE 2a5222f4, alone, 8:32:04 to 8:37:15 PM: `NO_COLOR=1 npx vitest run tests/bots` 31 files, 379
+  tests, all green; `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0. The same counts on c96956d9 (7:41:02 to
+  7:46:13 PM). tests/bots/replays.test.ts is 14 tests with six rides (12 with five).
+- The trailer check of the lead's 8:19 PM mail over origin/main..HEAD: no line with an empty middle field.
+
+### STATED (my own probes, held by no test; or read)
+
+- Her fight in the stored ride: 33 bent bolts of 9 to 10 pieces each, 33 drawn for, 27 reacted to, no stray piece;
+  79 things of a boss among 369 hazards, 72 met; she falls at step 16595. The old `see()` on the same seed met 167
+  where 81 things were laid. The test holds only that no later piece of a thing is drawn for and that the ride is
+  the stored one.
+- The README's last line says "The tree holds main d76bc4f5": true of the recording (6:52 PM); the branch holds
+  6315bbcc since 8:27 PM and the rides were not recorded again for the word.
+
+### The lines the tables now carry
+
+- Every table that counts harm (the table of a level, the campaign's text): "a test rider who is blind to a wind-up
+  with no mark" (game-plan/ENEMIES-behaviours.md l.168; the lead's ruling of 3:56 PM).
+- Every table of a level whose first or second boss is a Marksman (read from the plan's order table,
+  game-plan/ENEMIES-bosses.md l.906 to l.921: LA1.2, LA1.4, LA1.6, LA1.8 in land 1): one line that it counts harm of
+  his steering (RIDERS-AT; the lead's ruling of 5:29 PM). LA1.1 has no Marksman, so its table carries the first alone.
+
+### PICK
+
+- bots/policy.ts `see()`: one draw for one drawn thing; the pieces of a thing he did not come near stay unread until
+  he nears one, a thing is never half read (game-plan/boss-cards/LA7-gloaming-glade.md l.76 counts the bolts and
+  does not say how a rider meets one laid in pieces). To undo: the draw under `h.id`, steer by `h` alone.
+- Seed 0 for the stored ride of her fight: the first seed (the order names no seed).
+
+### NOT DONE, NOT RUN
+
+- The whole `npm test`: NOT RUN (the lead's rule). `node tools/determinism.mjs --replays-only`: NOT RUN.
+  `tools/replay.mjs --all-rates` was stopped by me at 8:11:28 PM inside the judged rides (the capture builder's;
+  the first of them had passed): the six of replays/ were done, the judged ones are NOT MEASURED by me at three
+  rates. tests/ui/ride-list.test.ts for the five rides of land 1 on this tree: green in the run of 8:11 PM that
+  rode beside players-ride (58 of 59), not run again alone.
+- The harm lines are NOT in bots/out/levels.md and held.md (their printers are the capture builder's) nor in the
+  stand table (the standing knight never steers).
+- RIDERS-P3-2 (the clock in his cost of a read lane, behind a switch that is off; the mapper's row O1823): NOT
+  BUILT; it is the row in hand next. The campaign of land 1 on the landed main: NOT RUN. The ride
+  la1-5-all-seed-0 the elites builder's 9e976ead turns: recorded anew when the lead names the joined head.
+
 ## RIDERS-AT: WHY A STRAIGHT BOLT HE HAS READ STILL LANDS: THE WARNING IS WHOLE, THE RIDER'S STEERING IS THE SHORT ONE; IT IS IN LAND 1 TOO (Dec 6, 2026, 5:27 PM MT)
 
 The lead's order of 5:11 PM (at most 45 minutes). All figures STATED: my own probe (scratch /tmp/t53h/courtier4.mjs,
