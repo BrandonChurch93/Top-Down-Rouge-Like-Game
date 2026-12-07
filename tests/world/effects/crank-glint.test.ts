@@ -23,8 +23,8 @@ import { knuckleOf, layersOf } from '../../../src/world/bodies/big/layered';
 import type { LayeredBody } from '../../../src/world/bodies/big/layered';
 import { QUARRELMASTER_PART, quarrelmasterBody } from '../../../src/world/bodies/big/quarrelmaster';
 import { wholePart } from '../../../src/world/bodies/big/whole-part.mjs';
+import type { FrameBook } from '../../../src/world/bodies/regular';
 import { CRANK_GLINT, CRANK_GLINT_PIECE, crankGlint, crankWindTicks } from '../../../src/world/effects/crank';
-import type { FrameBook } from '../../../src/world/effects/steel';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule: a reader of the pack no less than this).
 const OWN_LIMIT_MS = 60_000;
@@ -105,9 +105,10 @@ describe('the Quarrelmaster\'s crank glint: what it reads', () => {
 
   it('lays nothing where no knuckle is told (no weapon laid, the body not drawn) and where the pack holds no piece', () => {
     // a whole key holds the weapon itself: the giants' painter tells no knuckle there, and no glint hangs in the air
-    const dead = spinning(WHOLE, { state: 'dead' });
-    expect(knuckleOf(body, dead, 200, book)).toBeUndefined();
-    expect(laidFor(dead, 200).pics).toEqual([]);
+    for (const whole of [spinning(WHOLE, { deadAt: 190 }), spinning(WHOLE, { state: 'opening' })]) {
+      expect(knuckleOf(body, whole, 200, book)).toBeUndefined();
+      for (const word of [{ flashing: ON }, { flashing: OFF }]) expect(laidFor(whole, 200, word).pics).toEqual([]);
+    }
     expect(knuckleOf(body, spinning(WHOLE), 7, noBody)).toBeUndefined();
     expect(laidFor(spinning(WHOLE), 7, {}, noBody).pics).toEqual([]);
     expect(knuckleOf(body, spinning(WHOLE), 7, noPiece)).toBeDefined();

@@ -1475,29 +1475,32 @@ try {
         const before = await w.page.evaluate(() => window.effectsDev.crankLog());
         let hpWas = before.all.length ? before.all[before.all.length - 1].hp : null;
         const said = [];
+        // --crankbuilt: THE BUILT GLINT BESIDE THE FILM'S DRAFT: in place of `G` and `twin`, the picture `built` (the game's own painter, ../crank.ts, laid by the
+        // page after the body's painter) and `builtoff` under the player's `flashing` off; a proof script holds `built` against `C` on the px.
+        const WHATS = a.crankbuilt ? ['C', 'built', 'bare', 'Coff', 'builtoff', 'bareoff'] : ['C', 'G', 'twin', 'bare', 'Coff', 'Goff', 'bareoff'];
         for (let i = 0; i < count && got.end === 'reached'; i++) {
           got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
-          const shot = await w.page.evaluate(([b, pts, prove]) => {
+          const shot = await w.page.evaluate(([b, pts, prove, whats]) => {
             const d = window.effectsDev, out = { seen: {} };
-            for (const o of ['C', 'G', 'twin', 'bare', 'Coff', 'Goff', 'bareoff']) {
-              const off = o.endsWith('off'), way = o === 'bare' || o === 'bareoff' || o === 'twin' ? null : o.slice(0, 1);
+            for (const o of whats) {
+              const off = o.endsWith('off'), way = o === 'bare' || o === 'bareoff' || o === 'twin' ? null : o.startsWith('built') ? 'built' : o.slice(0, 1);
               d.sceneMotion(false, off ? 'off' : null);
               d.crankGlintAs(way, pts, o === 'twin');
               if (b) out[o] = d.pngCut(1, b[0], b[1], b[2], b[3]); else d.show(1);
-              if (o === 'C' || o === 'G' || o === 'bare') out.seen[o] = d.crankSeen();
+              if (o === 'C' || o === 'G' || o === 'bare' || o === 'built') out.seen[o] = d.crankSeen();
               if (b && prove && o === 'C') out.wholeC = d.png(1);
             }
             d.sceneMotion(false, null); d.crankGlintAs(null, pts, false);
             out.knight = d.riderNow();
             const log = d.crankLog(); out.last = log.all.length ? log.all[log.all.length - 1] : null;
             return out;
-          }, [box, points, i === 0]);
+          }, [box, points, i === 0, WHATS]);
           const n = String(i).padStart(4, '0');
           if (box) {
-            for (const o of ['C', 'G', 'twin', 'bare', 'Coff', 'Goff', 'bareoff']) writeFileSync(at(`${dir}/${o}-${n}.png`), pngBytes(shot[o]));
+            for (const o of WHATS) writeFileSync(at(`${dir}/${o}-${n}.png`), pngBytes(shot[o]));
             if (shot.wholeC) writeFileSync(at(`${dir}/whole-C-${n}.png`), pngBytes(shot.wholeC));
           }
-          const last = shot.last, sc = shot.seen.C, sg = shot.seen.G;
+          const last = shot.last, sc = shot.seen.C, sg = shot.seen.G ?? { said: null };
           said.push({ frame: i, tick: got.tick, step: got.step, rules: last ? { left: last.left, spins: last.spins, phase: last.phase, attack: last.attack } : null,
             hp: last ? last.hp : null, hpFell: last && hpWas !== null ? Math.round((hpWas - last.hp) * 1000) / 1000 : null,
             spinSaid: sc.said ? sc.said.spinSaid : null, spent: sc.said ? sc.said.spentTicks : null, laidC: sc.said ? sc.said.laid : null, laidG: sg.said ? sg.said.laid : null,
@@ -1508,8 +1511,8 @@ try {
         }
         await w.page.evaluate(() => { window.effectsDev.sceneMotion(false, null); window.effectsDev.crankOff(); });
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
-        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, starter: typeof a.starter === 'string' ? a.starter : null, from, box, wholeOfFirst: box ? 'whole-C-0000.png' : null, pxPerL: got.pxPerL, perSecond: got.hz ?? null, wholeTicks: before.wholeTicks, points, canvasPxPerL: pxL, by, pictures: said }));
-        console.log(`effects still: ${dir}: ${said.length} ticks from ${from}${box ? ', seven pictures a tick, cut to ' + box.join(',') : ', facts alone'}`);
+        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, starter: typeof a.starter === 'string' ? a.starter : null, from, box, whats: WHATS, wholeOfFirst: box ? 'whole-C-0000.png' : null, pxPerL: got.pxPerL, perSecond: got.hz ?? null, wholeTicks: before.wholeTicks, points, canvasPxPerL: pxL, by, pictures: said }));
+        console.log(`effects still: ${dir}: ${said.length} ticks from ${from}${box ? ', ' + WHATS.length + ' pictures a tick, cut to ' + box.join(',') : ', facts alone'}`);
         await w.context.close();
         continue;
       }

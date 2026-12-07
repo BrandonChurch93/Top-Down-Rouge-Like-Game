@@ -81,6 +81,7 @@ import { hoofDust, hoofKickAt, hoofRingLong, hoofRingWide } from './hoof';
 import type { HoofDustWay, HoofStride } from './hoof';
 import { strideFallsOn, strideTicks } from '../hoof';
 import { crankGlint, crankGlintFacts } from './crank';
+import { crankGlint as builtCrankGlint } from '../crank';
 import type { CrankGlintWay, CrankSpin } from './crank';
 import { CRANK_WIND_KEY, crankSpins } from '../../../sim/boss/marksman-la1';
 import { MARKSMAN_KEY } from '../../../sim/boss/marksman';
@@ -690,7 +691,9 @@ const crankTicks: CrankTick[] = [];
 /** Every tick of the fight (see `watchCrank`): for a film's scan alone. */
 const crankAll: CrankTick[] = [];
 let crankWatchedAt = -1;
-let crankWay: CrankGlintWay | null = null;
+let crankWay: CrankGlintWay | 'built' | null = null;
+/** The game's own painter of the glint (../crank.ts), made once for the page's book. */
+let crankBuilt: WorldPainter | null = null;
 let crankTwin = false;
 let crankPoints: CrankPoints | null = null;
 let crankInner: WorldPainter | null = null;
@@ -762,7 +765,10 @@ function crankWrap(item: WorldItem, sink: WorldSink): void {
   // the window off the item, as a painter of the game would; the rules' own count is kept beside it in what the page says, for a film's proof that the two agree.
   const saidSpin = item.spin;
   const spin: CrankSpin | null = saidSpin !== undefined && saidSpin > 0 && place ? { x: place.x, y: place.y, scale, spent: Math.max(0, whole - saidSpin), whole, perSecond: ticksOf(1), mostPerS: settingNumber('chest_flashes_most_per_s'), grip: grip ?? undefined } : null;
-  if (spin && crankWay) crankGlint(frameInfo, crankWay, spin, sink);
+  // 'built': THE GAME'S OWN PAINTER of the glint (../crank.ts), laid as the Quarrelmaster's line would lay it: after the body's painter, on the body's own item,
+  // on the knuckle the layers' book tells and on no point of this page. Until that line calls it, this is the one place it is drawn.
+  if (crankWay === 'built') (crankBuilt ??= builtCrankGlint(frameInfo, body))(item, sink);
+  else if (spin && crankWay) crankGlint(frameInfo, crankWay, spin, sink);
   crankSaid = {
     id: item.id, x: item.x, y: item.y, size: item.size, facing: item.facing, state: at.state ?? null, clip: pose.clip, key: pose.key, bodyKey: laid.body, frame, turn: laid.bow ? laid.bow.turn : null,
     rad: laid.bow ? laid.bow.rad : null, scale, knuckle: place, grip, spinSaid: saidSpin ?? null, rules: c, wholeTicks: whole, spentTicks: spin ? spin.spent : null, laid: spin && crankWay ? crankWay : null, glint: spin ? crankGlintFacts(frameInfo, spin) : null,
@@ -2614,7 +2620,7 @@ const effectsDev = {
    * null: none (the game as it is). `points`: the knuckle's place on the weapon from its anchor, in L of the picture's own space as painted (the plain form's
    * and the stronger form's), read by the still job from the body's source files. `twin`: the measure's twin (the handle half a turn on, no glint).
    */
-  crankGlintAs(way: CrankGlintWay | null, points: CrankPoints | null = null, twin = false): { look: string; form: string } {
+  crankGlintAs(way: CrankGlintWay | 'built' | null, points: CrankPoints | null = null, twin = false): { look: string; form: string } {
     const st = need().state, e = st.boss ? st.enemies.find((x) => x.id === st.boss!.enemyId) : undefined;
     if (!crankInner) {
       if (!e) throw new Error('No body of a fight stands at this tick');
