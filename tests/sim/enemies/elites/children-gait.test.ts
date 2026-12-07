@@ -93,7 +93,7 @@ describe('the gait and the pursuit of an elite\'s summoned child are the ones it
       const named = gaitOfLine(c.heading);
       expect(named.length, `${c.heading}: one gait of the child in its Strike line`).toBe(1);
       expect(GAITS.some((g) => g === named[0]), `${c.heading}: a gait of the module`).toBe(true);
-      expect((c.summon as unknown as { childGait?: string | null }).childGait, c.heading).toBe(named[0]);
+      expect(c.summon!.childGait, c.heading).toBe(named[0]);
     }
     expect(new Set(summons.map((c) => gaitOfLine(c.heading)[0])).size, 'the cases below tell two gaits apart').toBeGreaterThan(1);
   });

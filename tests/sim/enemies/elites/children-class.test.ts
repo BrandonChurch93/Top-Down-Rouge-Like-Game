@@ -17,7 +17,7 @@
 //  - its size and its touch stay the roster's body's (the enemies builder's pick at spawnChild: "the class
 //    is the health class alone").
 //  - and, so that the cases can fail: of the six children one at least is of another class in the roster.
-// What it does NOT hold: the child's gait and pursuit (cards.ts lists them as waiting); the real loop (the
+// What it does NOT hold: the child's gait and pursuit (./children-gait.test.ts holds them); the real loop (the
 // children's grace, pay and cap ride it in ./children-loop.test.ts); a veteran's trim.
 // Not about the view: the bed is laid as the window itself, by name. No number and no class word is typed.
 import { describe, expect, it } from 'vitest';

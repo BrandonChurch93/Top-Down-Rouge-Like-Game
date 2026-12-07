@@ -1,7 +1,7 @@
-// The one read of this folder that is by a card's WORDS, and it is no number: the health class of a summoning
-// card's child. Every number a card plays is read by name in ./reads.ts, which reads no card's words
-// (tests/sim/enemies/elites/reads.test.ts holds that of that file); no view of the data names this word, so
-// it stands here, alone, until one does.
+// The reads of this folder that are by a card's WORDS, and none is a number: the health class and the gait
+// of a summoning card's child. Every number a card plays is read by name in ./reads.ts, which reads no
+// card's words (tests/sim/enemies/elites/reads.test.ts holds that of that file); no view of the data names
+// these words, so they stand here, alone, until one does.
 import { enemyCards, settings } from '../../../data/index';
 
 /**
@@ -22,5 +22,28 @@ export function eliteChildClass(heading: string): string | null {
   if (line === undefined) throw new Error(`The data's cards hold no Strike line of "${heading}"`);
   const named = [...new Set((line.match(/[A-Z][a-z]+/g) ?? []).filter((w) => `hp_${w.toLowerCase()}` in settings))];
   if (named.length > 1) throw new Error(`The Strike line of "${heading}" names more than one health class: ${named.join(', ')}`);
+  return named[0] ?? null;
+}
+
+/**
+ * The gait a summoning card's Strike line names of its child (game-plan/ENEMIES-elites.md l.21, "Raise rules
+ * (Fodder, Walk, ..."; the Houndmaster's card, l.77: "Deliberate named-elite exception to shared `Raise`
+ * defaults (which normally raise Fodder/Walk bodies with Hook): Kennel Call raises Fodder Gargoyle Hounds at
+ * Run speed with Pack Flanker pursuit and Cut-in"; the lead's order of Dec 6, 2026, 6:44 PM MT).
+ * PICK (no view of the data names the word, and the Houndmaster's line says two gaits, the default it
+ * leaves and its own): a gait word is a capitalised word the settings hold a speed for (`speed_<word>`);
+ * the child's is the one the line says with "speed" after it ("at Run speed"), else the line's one gait
+ * word. Null when the line names none; a line that leaves two throws, here, at the cards' making.
+ * The hand hands this word to nobody: Host.spawnChild leaves a child the roster's gait, and the roster's is
+ * this word for each of the six children (tests/sim/enemies/elites/children-gait.test.ts holds the two
+ * equal and the born child's stride to it). To undo: a key of the data's view, read by name in ./reads.ts.
+ */
+export function eliteChildGait(heading: string): string | null {
+  const line = enemyCards.find((c) => c.heading === heading)?.fields['Strike']?.raw;
+  if (line === undefined) throw new Error(`The data's cards hold no Strike line of "${heading}"`);
+  const gaits = [...new Set((line.match(/[A-Z][a-z]+/g) ?? []).filter((w) => `speed_${w.toLowerCase()}` in settings))];
+  const said = gaits.filter((w) => line.includes(`${w} speed`));
+  const named = said.length > 0 ? said : gaits;
+  if (named.length > 1) throw new Error(`The Strike line of "${heading}" names more than one gait of its child: ${named.join(', ')}`);
   return named[0] ?? null;
 }

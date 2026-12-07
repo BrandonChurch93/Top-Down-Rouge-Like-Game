@@ -42,7 +42,7 @@
 //        site clear of him and his weapons killed her before she bore again. No rule was broken (a rider who
 //        steers into a log stands); the rider of ./real-loop.ts now goes round what holds him.
 // What it does NOT hold: the children's class (./children-class.test.ts holds it, in the module on its bed),
-// their gait or pursuit (cards.ts lists them as waiting), how many are born of a call
+// their gait or pursuit (./children-gait.test.ts holds them, on a bed), how many are born of a call
 // (./summon-cap.test.ts, on a bed), the boss's warning (l.19).
 // The ride is ./real-loop.ts's (the knight on a circle, the regulars about); no number of the game is typed.
 import { describe, expect, it } from 'vitest';
