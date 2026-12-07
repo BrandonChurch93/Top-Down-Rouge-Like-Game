@@ -747,120 +747,34 @@ export function sideLines(lay: Lay, hole: Hole, card: Card, grown: number, wide:
   const across = Math.min(wide, hole.wide);
   const rot = Math.atan2(hole.uy, hole.ux);
   for (const s of [-1, 1]) {
-    // The line's two edges: the side itself, and the edge `across` inside the hole.
-    const at = (deep: number, t: number): [number, number] => [hole.x - hole.uy * (hole.wide - deep) * s + hole.ux * t, hole.y + hole.ux * (hole.wide - deep) * s + hole.uy * t];
-    const own = runsOf(hole, card, grown, (t) => at(0, t));
-    const inner = runsOf(hole, card, grown, (t) => at(across, t));
-    // The side's own edge says where the line is. Where the inner edge runs with it, piece for piece, each
-    // end is laid aslant from the one edge's end to the other's, so the line ends WITH the paint: no corner
-    // of it past the mark's outline and none short of it (tests/world/marks/strip-end.test.ts). Where it
-    // does not (a paint that ends between the two edges): the line square from end to end of its own edge.
-    const aslant = inner.length === own.length && own.every(([a0, a1], i) => Math.max(a0, inner[i]![0]) < Math.min(a1, inner[i]![1]));
-    for (let i = 0; i < own.length; i++) {
-      const [a0, a1] = own[i]!;
-      const [b0, b1] = aslant ? inner[i]! : own[i]!;
-      const from = Math.max(a0, b0);
-      const to = Math.min(a1, b1);
-      const [mx, my] = at(across / 2, (from + to) / 2);
-      lay('box', mx, my, to - from, across, rot);
-      // Each end's corner: a triangle with its right corner where the box ends on the longer edge.
-      if (a0 < b0) right(lay, ...at(0, b0), ...at(0, a0), ...at(across, b0), 0);
-      else if (b0 < a0) right(lay, ...at(across, a0), ...at(across, b0), ...at(0, a0), 0);
-      if (a1 > b1) right(lay, ...at(0, b1), ...at(0, a1), ...at(across, b1), 0);
-      else if (b1 > a1) right(lay, ...at(across, a1), ...at(across, b1), ...at(0, a1), 0);
+    // The side itself, and the middle of the line beside it.
+    const sx = hole.x - hole.uy * hole.wide * s;
+    const sy = hole.y + hole.ux * hole.wide * s;
+    const lx = hole.x - hole.uy * (hole.wide - across / 2) * s;
+    const ly = hole.y + hole.ux * (hole.wide - across / 2) * s;
+    const inside = (t: number): boolean => away(card, sx + hole.ux * t, sy + hole.uy * t) <= grown;
+    const edge = (a: number, b: number): number => {
+      // `a` lies in the paint and `b` outside it, or the other way: where the paint ends between them.
+      const first = inside(a);
+      for (let i = 0; i < HALVINGS; i++) {
+        const m = (a + b) / 2;
+        if (inside(m) === first) a = m;
+        else b = m;
+      }
+      return (a + b) / 2;
+    };
+    const step = (hole.half * 2) / SIDE_PLACES;
+    let start: number | null = inside(-hole.half) ? -hole.half : null;
+    for (let i = 1; i <= SIDE_PLACES; i++) {
+      const t = -hole.half + step * i;
+      const now = inside(t);
+      if (now && start === null) start = edge(t - step, t);
+      else if (!now && start !== null) {
+        const end = edge(t - step, t);
+        if (end > start) lay('box', lx + hole.ux * ((start + end) / 2), ly + hole.uy * ((start + end) / 2), end - start, across, rot);
+        start = null;
+      }
     }
+    if (start !== null && hole.half > start) lay('box', lx + hole.ux * ((start + hole.half) / 2), ly + hole.uy * ((start + hole.half) / 2), hole.half - start, across, rot);
   }
-}
-
-/** The parts of a line along a hole, end to end of it, that lie in a mark's paint (the card grown by `grown`): each its two ends, from the hole's middle. */
-function runsOf(hole: Hole, card: Card, grown: number, at: (t: number) => [number, number]): [number, number][] {
-  const inside = (t: number): boolean => away(card, ...at(t)) <= grown;
-  const edge = (a: number, b: number): number => {
-    // `a` lies in the paint and `b` outside it, or the other way: where the paint ends between them.
-    const first = inside(a);
-    for (let i = 0; i < HALVINGS; i++) {
-      const m = (a + b) / 2;
-      if (inside(m) === first) a = m;
-      else b = m;
-    }
-    return (a + b) / 2;
-  };
-  const runs: [number, number][] = [];
-  const step = (hole.half * 2) / SIDE_PLACES;
-  let start: number | null = inside(-hole.half) ? -hole.half : null;
-  for (let i = 1; i <= SIDE_PLACES; i++) {
-    const t = -hole.half + step * i;
-    const now = inside(t);
-    if (now && start === null) start = edge(t - step, t);
-    else if (!now && start !== null) {
-      const end = edge(t - step, t);
-      if (end > start) runs.push([start, end]);
-      start = null;
-    }
-  }
-  if (start !== null && hole.half > start) runs.push([start, hole.half]);
-  return runs;
-}
-
-// THE GROWTH BEHIND A HOLE'S END (`behind`). How many rows of places are asked across the growth, how many
-// places a row holds from side to side of the hole, the most rows asked, how far apart two places are asked
-// for the way to a card's nearest place, how far off 1 that way's slope may be, and how near a hole's side a
-// nearest place counts as in the hole (L).
-const BEHIND_ROWS = 8;
-const BEHIND_ACROSS = 17;
-const BEHIND_ROWS_MOST = 64;
-const FOOT_STEP = 1e-6;
-const FOOT_SLACK = 1e-3;
-const FOOT_IN = 1e-6;
-
-/**
- * How far the paint's growth behind one end of a hole is the hole's to take (`way` 1: the far end; -1: the
- * near one), or 0. It is the hole's where no place behind the end lies in the card's own shape, and the
- * card's nearest place to every painted place behind it lies in the hole: the danger that growth would mark
- * is ground the hole takes. Asked row by row out from the end, until a row lies wholly beyond the paint.
- */
-function reachBehind(hole: Hole, card: Card, grown: number, way: 1 | -1): number {
-  const step = grown / BEHIND_ROWS;
-  for (let k = 1; k <= BEHIND_ROWS_MOST; k++) {
-    const t = hole.half + step * k;
-    let beyond = true;
-    for (let j = 0; j < BEHIND_ACROSS; j++) {
-      const v = hole.wide * ((2 * j) / (BEHIND_ACROSS - 1) - 1);
-      const x = hole.x + hole.ux * t * way - hole.uy * v;
-      const y = hole.y + hole.uy * t * way + hole.ux * v;
-      const d = away(card, x, y);
-      if (!(d > 0)) return 0;
-      if (d > grown) continue;
-      beyond = false;
-      // The card's nearest place: back down the slope of the way out.
-      const gx = (away(card, x + FOOT_STEP, y) - away(card, x - FOOT_STEP, y)) / (2 * FOOT_STEP);
-      const gy = (away(card, x, y + FOOT_STEP) - away(card, x, y - FOOT_STEP)) / (2 * FOOT_STEP);
-      if (!(Math.abs(Math.hypot(gx, gy) - 1) <= FOOT_SLACK)) return 0;
-      const fx = x - gx * d - hole.x;
-      const fy = y - gy * d - hole.y;
-      if (Math.abs(fx * hole.ux + fy * hole.uy) > hole.half + FOOT_IN || Math.abs(-fx * hole.uy + fy * hole.ux) > hole.wide + FOOT_IN) return 0;
-    }
-    // One row more: the paint may end between this row's places.
-    if (beyond) return step * (k + 1);
-  }
-  return 0;
-}
-
-/**
- * THE HOLE AS THE PAINT IS CUT BY IT: the rules' hole, made longer at an end that lies outside the card where
- * the growth of the paint behind that end marks no danger (`reachBehind`): so no piece of the mark's rim
- * stands alone behind a strip that ends between the rim's lines, and the strip's side lines run on to the
- * paint's end (tests/world/marks/strip-end.test.ts). PICK (game-plan/boss-cards/LA7-gloaming-glade.md l.53:
- * "left unfilled behind it ... the strip runs from the stone's far side to the toadstool ring"). NEVER LESS:
- * a hole that ends inside the card, one with the card's danger ahead of its end, and one that lies beside
- * the card are the rules' hole as it came, the same object. Numbers that are no numbers: as it came.
- */
-export function behind(hole: Hole, card: Card, grown: number): Hole {
-  if (!(grown > 0) || !Number.isFinite(grown)) return hole;
-  const fore = reachBehind(hole, card, grown, 1);
-  const back = reachBehind(hole, card, grown, -1);
-  if (!(fore > 0) && !(back > 0)) return hole;
-  if (!Number.isFinite(fore) || !Number.isFinite(back)) return hole;
-  const move = (fore - back) / 2;
-  return { ...hole, x: hole.x + hole.ux * move, y: hole.y + hole.uy * move, half: hole.half + (fore + back) / 2 };
 }

@@ -220,11 +220,7 @@ describe('a holed mark (R81)', () => {
               const sy = my + uy * u + ux * hole.size * side;
               const lx = mx + ux * u - uy * (hole.size - LINE / 2) * side;
               const ly = my + uy * u + ux * (hole.size - LINE / 2) * side;
-              // Where the mark's paint ends ASLANT to the side, the line ends aslant with it (strip-end.test.ts):
-              // the line's middle is asked by the paint at the line's middle, and where the paint ends between
-              // the side and it (the two disagree) the place is left to that file.
-              const d = away(card, lx, ly);
-              if (d <= o !== away(card, sx, sy) <= o) continue;
+              const d = away(card, sx, sy);
               const laid = ivory(lx, ly) > 0;
               if (d <= o - EPS * 2) {
                 on++;

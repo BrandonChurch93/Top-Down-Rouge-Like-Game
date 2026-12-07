@@ -38,7 +38,6 @@ import { laneFrame } from '../../../src/world/marks/shapes';
 import { paintNumbers, STRIP } from '../../../src/world/marks/numbers';
 import type { Card } from '../../../src/world/marks/index';
 import { cardOf, hazard, paintSpent, widths } from '../../../src/world/marks/paint';
-import { behind, holeOf, type Hole } from '../../../src/world/marks/hole';
 import { READ_LIMIT_MS } from './limits';
 import { grid, item, outside, reader, recorder, type Part } from './raster';
 
@@ -233,44 +232,28 @@ describe('the two edge lines of a danger mark through a cut: no bare floor betwe
     return { x: mx - Math.cos(way) * run, y: my - Math.sin(way) * run, x2: mx + Math.cos(way) * run, y2: my + Math.sin(way) * run, size: WIDE, size2: half, angle: way };
   };
   /** Whether a place lies in the strip grown by `by` (drawn in by a `by` under 0). */
-  const inStrip = (h: Hole, x: number, y: number, by: number): boolean => {
-    const dx = x - h.x;
-    const dy = y - h.y;
-    const u = dx * h.ux + dy * h.uy;
-    const v = -dx * h.uy + dy * h.ux;
-    return Math.abs(u) < h.half + by && Math.abs(v) < h.wide + by;
+  const inStrip = (h: NonNullable<WorldItem['hole']>, x: number, y: number, by: number): boolean => {
+    const dx = x - (h.x + h.x2) / 2;
+    const dy = y - (h.y + h.y2) / 2;
+    const u = dx * Math.cos(h.angle) + dy * Math.sin(h.angle);
+    const v = -dx * Math.sin(h.angle) + dy * Math.cos(h.angle);
+    return Math.abs(u) < h.size2 + by && Math.abs(v) < h.size + by;
   };
   // The test's own: how far the strip is turned off the cone's middle way.
   const TURNS = [0, 0.2, -0.35] as const;
   const CUT = ["V1's fan", "V5's fan", "W2's fan with a hole"] as const;
 
-  // EDITED with the cure of strip-end.test.ts (Dec 6, 2026): the paint is cut by the hole made longer behind an
-  // end that lies between the rim's lines (hole.ts, `behind`), so the stone's far end no longer takes the
-  // pale line and leaves the dark one whole. The guard holds what is left to ask: the rules' own strip still
-  // ends between the two lines, and the paint is cut through both; the band is asked beside the strip's sides.
-  it("a guard: on V1 the stone's own far end lies in the pale line, and the cut takes both lines behind it", () => {
+  it('a guard: on V1 the stone takes a part of the pale line straight where the dark line beside it is a true arc', () => {
     const [, px, points] = WINDOWS[1]!;
     const it0 = { ...MARKS["V1's fan"]!, form: 'tell', t: 0.3 } as WorldItem;
-    const hole = strip(it0, 0);
-    const got = linesOf(px, points, (sink) => hazard({ ...it0, hole } as WorldItem, sink));
+    const got = linesOf(px, points, (sink) => hazard({ ...it0, hole: strip(it0, 0) } as WorldItem, sink));
     const rim = it0.size + got.outset - got.dark1;
-    const end = it0.size2 + (it0.size - it0.size2) * TO;
-    expect(end).toBeGreaterThan(rim - got.pale1);
-    expect(end).toBeLessThan(rim);
     const x = it0.x + Math.cos(it0.angle) * (rim - got.pale1 / 8);
     const y = it0.y + Math.sin(it0.angle) * (rim - got.pale1 / 8);
     const xd = it0.x + Math.cos(it0.angle) * (rim + got.dark1 / 2);
     const yd = it0.y + Math.sin(it0.angle) * (rim + got.dark1 / 2);
-    expect(got.pale.filter((p) => reader([p])(x, y) > 0).map((p) => p.shape)).toEqual([]);
-    expect(got.dark.filter((p) => reader([p])(xd, yd) > 0).map((p) => p.shape)).toEqual([]);
-    // And beside the strip's side, a line's width off it, both lines stand.
-    const off = WIDE + got.pale1;
-    const sx = -Math.sin(it0.angle) * off;
-    const sy = Math.cos(it0.angle) * off;
-    const far = Math.sqrt((rim - got.pale1 / 2) ** 2 - off ** 2);
-    const farDark = Math.sqrt((rim + got.dark1 / 2) ** 2 - off ** 2);
-    expect(reader(got.pale)(it0.x + Math.cos(it0.angle) * far + sx, it0.y + Math.sin(it0.angle) * far + sy)).toBeGreaterThan(0);
-    expect(reader(got.dark)(it0.x + Math.cos(it0.angle) * farDark + sx, it0.y + Math.sin(it0.angle) * farDark + sy)).toBeGreaterThan(0);
+    expect(got.pale.filter((p) => reader([p])(x, y) > 0).map((p) => p.shape)).not.toContain('sector');
+    expect(got.dark.filter((p) => reader([p])(xd, yd) > 0).map((p) => p.shape)).toEqual(['sector']);
   });
   for (const [window, px, points] of WINDOWS) {
     for (const name of CUT) {
@@ -281,11 +264,8 @@ describe('the two edge lines of a danger mark through a cut: no bare floor betwe
           let asked = 0;
           const wrong: string[] = [];
           for (const turn of TURNS) {
-            const said = strip(it0, turn);
-            const got = linesOf(px, points, (sink) => hazard({ ...it0, hole: said } as WorldItem, sink));
-            // The strip as the paint is cut by it: longer behind an end that lies between the rim's lines
-            // (hole.ts, `behind`; strip-end.test.ts holds where it may be).
-            const hole = behind(holeOf({ ...it0, hole: said } as WorldItem)!, card, got.outset);
+            const hole = strip(it0, turn);
+            const got = linesOf(px, points, (sink) => hazard({ ...it0, hole } as WorldItem, sink));
             const read = reader([...got.dark, ...got.pale]);
             // From the pale line's middle out to the dark line's, in steps of a quarter of the pale line's
             // own slack off its circle (STRIP.rimOff).
