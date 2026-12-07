@@ -80,7 +80,10 @@ function rowOf(b: BoxShape, printed: boolean): WorldItem {
   });
   const model = new SceneModel();
   model.tick(f.state, []);
-  const rows = model.list(f.state, 0).filter((it) => it.kind === 'hazard' && it.id === h.id);
+  // Less the mark's listing once more as its EDGES over the weapons' shapes (the scene's flip of
+  // MARK_EDGES_LISTED, src/scenes/level/kinds.ts, DrawItem.edges; the lead's order of Dec 6, 2026, 10:03 PM
+  // MT): this test reads how the mark is listed ON THE GROUND; its edges are held by edges.test.ts.
+  const rows = model.list(f.state, 0).filter((it) => it.kind === 'hazard' && it.id === h.id && it.edges !== true);
   expect(rows.length).toBe(1);
   return { ...rows[0]! } as unknown as WorldItem;
 }

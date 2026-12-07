@@ -22,6 +22,9 @@ import { isBarrierFoot, isWallFoot } from './wall-foot';
 export const STATIC_SHAPES = [
   'disc', 'discBig', 'half', 'edge', 'edgeThin', 'dash', 'arena', 'box', 'tri', 'diamond', 'tile0', 'tile1', 'tile2',
   'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9',
+  // The fading box (shapes.ts): a box whose strength falls evenly from the whole at its near end (x = -1/2)
+  // to nothing at its far end (x = +1/2). For a painter's faded end, ONE part; no stand-in of the scene lays it.
+  'fade',
 ] as const;
 /**
  * The line shapes that are no closed line: a ring of separated segments (shapes.ts, dashesOf). A harmless
@@ -68,6 +71,21 @@ export interface PartSink {
    * mark's maker. Absent: the one who lays cannot say.
    */
   laidBox?: WorldSink['laidBox'];
+  /**
+   * The box on the ground about every picture laid so far in this picture for the knight's own item
+   * (src/contracts/world.ts, WorldSink.riderBox): the marks' painter asks it for a mark's `edges`, which are
+   * never laid over the rider, and lays nothing of them where the word is absent. The view's sink carries it
+   * (view.ts); a sink made over it reads it through. Absent: the one who lays cannot say.
+   */
+  riderBox?: WorldSink['riderBox'];
+  /**
+   * The box about the pictures laid so far in this picture for the i-th item of the kind `enemy` or `health`
+   * (src/contracts/world.ts, WorldSink.coverBox): the marks' painter walks it for a mark's `edges`, which are
+   * left out of every body's box and every health mark's, and lays nothing of them where the word is absent.
+   * The view's sink carries it (view.ts); a sink made over it reads it through. Absent: the one who lays
+   * cannot say.
+   */
+  coverBox?: WorldSink['coverBox'];
 }
 
 /**
