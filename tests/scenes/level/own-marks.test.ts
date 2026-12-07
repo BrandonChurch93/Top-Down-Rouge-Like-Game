@@ -15,7 +15,8 @@
 //  - the BOX: `over` says whether the box of the window touches THAT mark as painted: a box about the apex
 //    does, a box clear of the grown mark does not, and a box on another body's mark is `over` for that body's
 //    mark alone; no box given: false;
-//  - a mark is listed once though the scene lists it twice (its line: kinds.ts, DrawItem.line).
+//  - a mark is listed once though the scene lists it twice (its line: kinds.ts, DrawItem.line);
+//  - after reset() nothing is answered of the last picture.
 // RED before the row: the view has no such word.
 // Not a test of the view's zoom: the bed is laid at a view of 1 by name (ZOOM_NONE). No number of the game is
 // typed: every length is the plan's ring, a body's own size, the data's outset or a share of the test's own.
@@ -181,6 +182,9 @@ describe("LevelView.ownMarks: the marks of one body in the last picture, as pain
       expect(got.over, `${name}: shaken, a box about the painted middle`).toBe(true);
       // RED CONTROL of the shake: the place moved in the window.
       expect(Math.hypot(got.x - still.x, got.y - still.y), `${name}: the shaken place is another`).toBeGreaterThan(0);
+      // A level's end (reset): no picture stands, nothing is answered of the last.
+      scene.reset();
+      expect(scene.ownMarks(a.id), `${name}: after reset`).toEqual([]);
       scene.destroy();
     }
   }, TEST_MS);
