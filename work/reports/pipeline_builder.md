@@ -2,6 +2,26 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 11:28 PM MT: MEASURED: `weapon_anim_scale_rule` on 13 of the 18 weapons (the Iron Bulwark's pulse and the Storm Falcons' dive join). Code 7ed597a86c76c1a0a4d3bdb4bed21ed2f375cdd4 (over fd2a9b7fcf78669365c8c176b5b30d7e345d045e). The data set is NOT moved: d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889.
+
+1. WHAT CHANGED in tests/data/anim-scale-all-weapons.test.ts (17 tests, were 15).
+- A PERIOD IS READ BY THREE ENDINGS of a setting's name: `_cooldown_s`, and the two the plan's table of what attack speed shortens names otherwise: the Iron Bulwark's `_pulse_s` (game-plan/BALANCE-weapons.md l.1229, "pulse and recharge") and the Storm Falcons' `_dive_s` (l.1233, "dive cooldown"). Both weapons have a wind-up and an end in the plan's table of timings, and both start their first attack on the first tick carried (src/sim/weapons/frame.ts `cycle`; src/sim/weapons/storm_falcons.ts, the flock's first round), so the test's one question (the tick of the first hit on a still foe) holds for them as it is.
+- A FLIGHT IS TOLD FROM A HIT SPAN by the data: a weapon with a `<key>_hit_s` whose key also holds a flight speed of its own (`<key>_..._speed_L_s`; the Falcons' `w_falcons_dive_speed_L_s`) comes later on a farther foe by its flight, which is no timing of the attack, so it is held to the wind-up kind. A FAULT OF MY TEST'S TELLING, found by the probe at 11:22:45 PM MT and not a fault of the game: under the old telling (a hit span and a later hit on a farther foe) the Falcons were taken for the span kind and went red (the hit came on tick 8, exactly where the wind-up's lost ticks put it; the whole time multiplied would have asked 5 to 7).
+
+2. WHAT IT FOUND, MEASURED 11:24:05 PM MT (17 passed).
+- Measured, 13: blight_curse, cinder_hatchets, fireball, frost_horn, greatsword, iron_bulwark, knight_lance, longbow, pyre_nova, rime_glaive, rune_stones, storm_falcons, thunder_bell.
+- Of the span kind (the hit span itself scales): iron_bulwark (its wave), pyre_nova (its ring).
+- Left out, 5: censer, saints_ray, spiked_flail (no period, wind-up and end together), plague_mire (its wind-up is not shorter than its end; the plan's l.968: the cast cooldown only), iron_snares (no hit on a still foe).
+- At the greatest attack speed the plan sells (1.45) the rule is still met by the Greatsword alone (Rank 4, Rank 5, Evolved); the Bulwark and the Falcons never meet it there.
+
+3. NOT RED FIRST for the Bulwark (green at the probe). The Falcons were red at the probe by my telling, as said. Shown able to fail at 11:24:14 PM MT on two copies, removed after: the plan's sentence written wrong (the scale halved) turns all 13 weapons red; the flight's telling taken out turns the Falcons red alone.
+
+4. MEASURED on 7ed597a86c76c1a0a4d3bdb4bed21ed2f375cdd4's own tree (staged whole, committed after with no change), alone, nothing beside it, 11:25:47 to 11:27:15 PM MT: data:check 0; plan-values 0; tsc 0; build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 96 files, 461 passed, 0 failed, 0 skipped. `node --test pipeline/tests/`: 288 of 288, 11:27:58 PM MT. The settings list: 139 of 139 rows stand.
+
+5. A SLIP OF MINE in the block under this one: its heading reads 11:22 PM MT; the clock at its push read 11:21:44 PM MT.
+
+6. NOT DONE: the Iron Snares (needs a foe that walks into a snare); the end of an attack itself (nothing in play lands on it).
+
 ## Dec 6, 2026, 11:22 PM MT: MEASURED: `w_fireball_quiver_rule` on the Fireball itself, the Quiver carried as the relic. Code dec96899fd3b11a04540638285c88afd8b0696fd (over 57a5186b05571c788007eb52e447d8e58792ecbd). The data set is NOT moved: d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889.
 
 1. THE RULE (game-plan/BALANCE-weapons.md l.346: "before evolving, each Quiver extra throws one more ball at the next densest spot at `quiver_extra_hit_share`; after evolving, each extra adds one child blast on a diagonal"). The weapons' own tests hold it for the Comet Flail (tests/sim/weapons/fusions.test.ts); no test of tests/sim/weapons/fireball.test.ts names the Quiver. The row of `pipeline/settings-unread.read.tsv` said so ("the Fireball's own test of it was not looked for"); it now says the measure.
