@@ -18,7 +18,7 @@ import type { CommandIo, SimApi } from '../../bots/command';
 import { CORRECTED_OUTPUT_FILE, MODEL_OUTPUT_FILE, modelLevelColumn, readBuyOrder, readCampaignRule, readModelCampaign, readModelSeeds } from '../../bots/plan';
 import { expectedRanks, ownsRevive, rankPrice } from '../../bots/riders';
 import { rateInterval, readLr93 } from '../../bots/stats';
-import { show } from '../../bots/table';
+import { harmNotes, show } from '../../bots/table';
 import { appRule } from './doubles';
 import { balanceText, correctedOutputText, data, modelOutputText, modelText, read } from './files';
 import { LOOP_MS, PACK_MS } from './limits';
@@ -112,6 +112,10 @@ describe('the table of a campaign', () => {
     expect(asked[0]).toEqual({ level: LEVELS[0], attempt: 0, banked: 0, rodeBefore: false });
     expect(asked.slice(1).every((a) => a.rodeBefore)).toBe(true);
     const text = campaignText(setup, result, '');
+    // The table counts deaths: it says what its rider is blind to, and the harm of his steering in each fight of the land that holds it (bots/table.ts, harmNotes).
+    const notes = harmNotes(LEVELS.map((id) => ({ id, fights: data.level(id).fights })));
+    expect(notes.length).toBeGreaterThan(1);
+    for (const line of notes) expect(text.split('\n')).toContain(line);
     const corrected = readModelCampaign(correctedOutputText, CORRECTED_OUTPUT_FILE, land.number).value;
     const plan = readModelCampaign(modelOutputText, MODEL_OUTPUT_FILE, land.number).value;
     LEVELS.forEach((id, i) => {

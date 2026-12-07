@@ -9,7 +9,7 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, directorWordsStray, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
   figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
@@ -331,6 +331,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   for (const fault of sentStrays(state.enemies)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
   // The marks' edges, Hazard.ownerId: a mark's maker is a body the state has made, or NO_MAKER (maker.ts, makerStrays).
   for (const fault of makerStrays(state.hazards, state.nextId.enemy)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
+  // O433, O43, O44: the words of the director's bag that the enemies read have their form (director-words.ts, directorWordsStray).
+  for (const fault of directorWordsStray(state)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
   // T50, Rider.dir: the last direction ridden is a pair of length 1 in every state (GAME-PLAN-systems.md l.92).
   if (riderDirStrays(state)) faults.push(`the rider's last direction ridden is no pair of length 1: ${JSON.stringify(state.rider.dir)}`);
   // T51, Rider.faceToldDir: a told direction stands only beside a told side and is of length 1.
@@ -828,6 +830,29 @@ export class ScriptedRider implements BedRider {
     this.sent = leg;
     const [x, y] = LEGS[leg]!;
     return [{ type: 'steer', x, y }];
+  }
+}
+
+/**
+ * The knight who never steers (kit/addenda/042-no-hurt-before-the-first-steer.md, rule 1: "a press that is
+ * no move ... does not end the window"): he answers a hand, a chest and the prompt as the other riders of
+ * the bed do, and sends nothing else. `hold`, where it is given, is the knight who took hold on the
+ * level's first step and let go: the steer is sent once, at his first asking with no overlay open, a steer
+ * of nought at the next, and nothing ever after.
+ */
+export class StandRider implements BedRider {
+  private readonly answers = new Answers();
+  private asked = 0;
+
+  constructor(private readonly hold: (InputBody & { type: 'steer' }) | null = null) {}
+
+  inputs(state: State): InputBody[] {
+    const answer = this.answers.answer(state);
+    if (answer !== null || this.hold === null) return answer ?? [];
+    this.asked += 1;
+    if (this.asked === 1) return [this.hold];
+    if (this.asked === 2) return [{ type: 'steer', x: 0, y: 0 }];
+    return [];
   }
 }
 

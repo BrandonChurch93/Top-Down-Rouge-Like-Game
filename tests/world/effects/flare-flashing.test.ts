@@ -12,7 +12,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { mutationLines, weaponLines } from '../../../src/world/effects/index';
-import { FROST_PART, PULSE_PART } from '../../../src/world/effects/mutations';
+import { FROST_PART, PULSE_PART, SPARKS } from '../../../src/world/effects/mutations';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { flareLaid } from '../../../src/world/effects/flare';
 
@@ -100,6 +100,17 @@ const LAYS_LIGHT = [
 /** The lines that lay a light where a pack lacks their own pictures: the look, the part that is lacking. */
 const LAYS_LIGHT_LACKING = [['mutation_frost', FROST_PART], ['mutation_steel', PULSE_PART]] as const;
 
+/**
+ * The lines whose paint is laid STRONGER under `reduced` and `off` than with `on`, by name (the lead's ruling of
+ * Dec 6, 2026, 9:28 PM MT, on the sheet of the Static Charge's sparks under the two words: with the light not
+ * laid the crackles' paint at its strength with `on` is lost on the floor; "sparks 0.7 under Reduced/Off YES").
+ * The paint is still paint, laid over and never added: the plan's words hold (game-plan/GAME-PLAN-settings.md
+ * l.36, "drops bright strike flares").
+ */
+const PAINT_STRONGER_ALONE: readonly string[] = ['mutation_storm'];
+/** Where a call's strength stands among what `picture` is given after the frame's name (x, y, sx, sy, rot, tint, alpha, ...). */
+const ALPHA_AT = 6;
+
 describe('the added light of a knight\'s blow under the player\'s Flashing', () => {
   it('with no word and with `on` the named weapons lay their paint and their light, the two words alike', () => {
     const named = new Map(cases().map((c) => [c.name, c]));
@@ -118,11 +129,35 @@ describe('the added light of a knight\'s blow under the player\'s Flashing', () 
   it('under `off` no line of a weapon or of a mutation lays a picture added', () => {
     expect(cases().filter((c) => all(c.painter, c.look, 'off').light.length > 0).map((c) => c.name)).toEqual([]);
   });
-  it('under `reduced` and under `off` the paint stays whole: every picture laid over is laid as with `on`, call for call, at its own strength', () => {
+  it('under `reduced` and under `off` the paint stays whole: every picture laid over is laid as with `on`, call for call, at its own strength (but for the lines named whose paint is laid STRONGER when it stands alone)', () => {
     for (const c of cases()) {
+      if (PAINT_STRONGER_ALONE.includes(c.look)) continue;
       const on = all(c.painter, c.look, 'on');
       for (const word of ['reduced', 'off']) expect(all(c.painter, c.look, word).paint, `${c.name} under ${word}`).toEqual(on.paint);
     }
+  });
+  it('the storm line\'s sparks under `reduced` and under `off`: every crackle is laid as with `on`, call for call, in its place, its size and its turn, and its paint alone is stronger by the share of the two named strengths (SPARKS.bodyAlone over SPARKS.body), no stronger than whole', () => {
+    const alone = (SPARKS as Record<string, number>)['bodyAlone'] ?? Number.NaN;
+    expect(alone).toBeGreaterThan(SPARKS.body);
+    expect(alone).toBeLessThanOrEqual(1);
+    const mine = cases().filter((c) => PAINT_STRONGER_ALONE.includes(c.look));
+    expect(mine.map((c) => c.look)).toContain('mutation_storm');
+    let seen = 0;
+    for (const c of mine) {
+      const on = all(c.painter, c.look, 'on').paint;
+      for (const word of ['reduced', 'off']) {
+        const got = all(c.painter, c.look, word).paint;
+        expect(got.length, `${c.name} under ${word}`).toBe(on.length);
+        got.forEach((call, i) => {
+          const was = on[i]!;
+          expect(call.frame, `${c.name} under ${word}, call ${i}`).toBe(was.frame);
+          expect(call.rest.filter((_, at) => at !== ALPHA_AT), `${c.name} under ${word}, call ${i}`).toEqual(was.rest.filter((_, at) => at !== ALPHA_AT));
+          expect(call.rest[ALPHA_AT] as number, `${c.name} under ${word}, call ${i}`).toBeCloseTo(((was.rest[ALPHA_AT] as number) * alone) / SPARKS.body, 9);
+          seen++;
+        });
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
   });
   it('`flareLaid` answers the sink\'s word: laid with none and with `on`, not laid with `reduced` and with `off`; a word it does not know lays it', () => {
     expect(flareLaid({})).toBe(true);

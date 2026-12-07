@@ -350,6 +350,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * pointer. Null: none is.
    */
   let rest: number | null = null;
+  /**
+   * The mouse pressed on a card of the open hand and not yet released (kit/addenda/037-level-up-is-a-moment.md
+   * l.112, rule 10: "A choice needs a press and a release on the same card"): its pointer, the card, the screen
+   * that stood. Null: none is.
+   */
+  let pick: { pointer: number; id: string; screen: string; along: number | undefined } | null = null;
+  /**
+   * The finger pressed on a button of the Banish prompt and not yet lifted (the lead's ruling of Dec 6, 2026,
+   * 9:25 PM MT: CANCEL and BANISH answer at the lift, not at the finger down): its pointer. Null: none is.
+   */
+  let answer: number | null = null;
   /** The pointer heard last was a finger's, not the mouse's: the mouse's place, if it ever had one, is stale and has no focus. */
   let fingerLast = false;
   /** A finger's press on a control inside a list that scrolls, held until it lifts or drags (src/app/inputs/tap.ts). */
@@ -1257,6 +1268,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (taken === null || !core.asking() || composed === null) return false;
     return composed.controls.some((c) => c.id === BACK && c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height);
   }
+  /** True where the control is a card of a hand that takes a press, by the core's own fact of the focus (`Core.handFocus`). */
+  const onHandCard = (control: { id: string; name: string }): boolean => {
+    core.handFocus(control);
+    const on = core.ui().handFocus ?? null;
+    return on !== null && 'card' in on;
+  };
+  /** True while the Banish prompt stands over the open hand (the rules' own word, `banishAsk`). */
+  const prompted = (): boolean => {
+    const overlay = core.state()?.run.overlay ?? null;
+    return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
+  };
   const onPointerDown = (e: PointerEvent): void => {
     if (!core.pressed()) return;
     lastDevice = 'pointer';
@@ -1299,11 +1321,34 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       e.preventDefault();
       return;
     }
+    // A FINGER ON A BUTTON OF THE BANISH PROMPT answers at its lift, as a card is chosen (reader 6's table 27:
+    // "CANCEL and BANISH both answer at the finger down", ruled a fault by the lead, Dec 6, 2026, 9:25 PM MT;
+    // kit/addenda/037-level-up-is-a-moment.md l.112 says it of a card: "a press and a release on the same card").
+    // The lift answers where the finger stayed on its landing, on the button pressed.
+    // PICK (the ruling names the finger): the mouse, the keys and the controller answer the prompt at the press
+    // as they did (game-plan/SCREENS-run.md l.1050: "Mouse click, touch tap, keyboard ... or controller `A`").
+    if (!byMouse && hit !== null && prompted()) {
+      taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
+      answer = e.pointerId;
+      e.preventDefault();
+      return;
+    }
     const within = hit === null || byMouse || hit.list === undefined ? undefined : composed?.scrolls.find((sc) => sc.name === hit.list);
     if (hit !== null && within !== undefined && keptUnder(within).over > 0) {
       taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
       // The window dragged is the one under the finger, as where the finger lands beside the control.
       drag = { pointer: e.pointerId, name: (list ?? within).name, x: p.x, y: p.y, bar: false };
+      e.preventDefault();
+      return;
+    }
+    // THE MOUSE ON A CARD OF THE OPEN HAND chooses at its release on the same card, not at the press
+    // (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release on the same
+    // card"; the lead's ruling of Dec 6, 2026, 6:59 PM MT). The card is told by the core's own fact of the focus
+    // (`Core.handFocus`: a card of a hand that takes a press, and nothing else). A tool under the mouse acts at
+    // the press as it did (l.75: "They work as they do today"), and so does a card before the hand takes presses,
+    // which the rules refuse (l.110).
+    if (byMouse && hit !== null && e.button === MOUSE_LEFT && onHandCard(hit)) {
+      pick = { pointer: e.pointerId, id: hit.id, screen: screenKey(), along };
       e.preventDefault();
       return;
     }
@@ -1335,6 +1380,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
       return;
     }
+    if (answer === e.pointerId) {
+      // A finger that leaves its landing on a button of the prompt answers nothing at its lift (as on a card).
+      const p = toCanvas(e);
+      taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
+      return;
+    }
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
       // A finger still inside the stick's dead zone of its landing on a control has not begun to drag: nothing moves.
@@ -1362,6 +1413,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   const onPointerUp = (e: PointerEvent): void => {
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
+    if (pick !== null && pick.pointer === e.pointerId) {
+      // The mouse released: the card pressed is chosen where the release lies on it, on the screen that stood
+      // then; released elsewhere, or taken away by the browser (pointercancel), it chooses nothing.
+      const was = pick;
+      pick = null;
+      if (e.type === 'pointerup' && e.button === MOUSE_LEFT && core.pressed() && was.screen === screenKey()) {
+        const hit = controlAt(toCanvas(e));
+        if (hit !== null && hit.id === was.id) { focus.press(core.screen(), hit.id); core.act(hit.id, was.along); }
+      }
+      return;
+    }
     if (rest === e.pointerId) {
       rest = null;
       // The finger of the open hand lifted: a tap acts now, on the control under the landing if it is still the
@@ -1371,6 +1433,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
       taps.drop();
       if (how === 'tap' && tap !== null && core.pressed() && tap.screen === screenKey()) {
+        const hit = controlAt(tap);
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+      }
+      return;
+    }
+    if (answer === e.pointerId) {
+      answer = null;
+      const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
+      taps.drop();
+      if (tap !== null && core.pressed() && tap.screen === screenKey()) {
         const hit = controlAt(tap);
         if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
       }
@@ -1398,6 +1470,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (stick.pointer !== null) stick.end();
     drag = null;
     taps.drop();
+    pick = null;
+    answer = null;
     if (rest !== null) { rest = null; core.handLift(); }
     mouse.held = false;
     core.steer(0, 0);

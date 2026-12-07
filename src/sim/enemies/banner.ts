@@ -203,6 +203,10 @@ function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
 }
 
 export const banner: Hand = {
+  // O297 (Hand.walks): the seeking of a group and the way out of the rider's circle (l.410) are the body's
+  // walk between two rallies; its boss's pause and sending take them.
+  walks: true,
+
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
 

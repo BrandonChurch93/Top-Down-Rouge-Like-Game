@@ -537,10 +537,13 @@ export interface Build {
  *    a beam's flash); absent on a thing that STANDS in the world (a zone, an aura, a tell, a shot in
  *    flight), which the rules may list again with a later `until`. A show is never listed again with a
  *    later `until`; it says the word on every tick it is listed; it is no `flight`. Why the word: while the
- *    world stands (a hand, a pause, a chest) the scene runs a short show out on its own clock, and a show
- *    of ONE step (`from` and `until` both the tick it was made) could not be told from a standing thing's
- *    first step by its ticks alone, so it hung through the stand. Absent on every shape reads as before the
- *    word: the scene tells a show by its ticks. The weapons fill it; no rule reads it. The guard is
+ *    world stands (a hand, a pause, a chest) the scene runs a short show ON ITS LAST TICK out on its own
+ *    clock (one with life left stands with the world and goes on from where it stood: the lead's order of
+ *    Dec 7, 2026, 2:23 AM MT; src/contracts/world.ts at the item's `shape`), and a show of ONE step
+ *    (`from` and `until` both the tick it was made, so on its last tick from its first) could not be told
+ *    from a standing thing's first step by its ticks alone, so it hung through the stand. Absent on every
+ *    shape reads as before the word: the scene tells a show by its ticks. The weapons fill it; no rule
+ *    reads it. The guard is
  *    shapeShowStrays of shapes.ts, which the bed asks of every state of every ride. The word is hashed
  *    with its shape (hash.ts, rule 9: no word of the state is left out of the hash for a look's sake), so
  *    the rev that fills it moves the end hash of every ride that lays such a shape.
