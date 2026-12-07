@@ -12,6 +12,37 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE FIRST CUT OF ROUND T57, MY OWN LIST ON IT (the lead's order of 10:37 AM MT Dec 7; mailed 11:07 AM MT, clock read)
+
+Head d95c206c3efc6b34bb507cf1cd57ed89138be61b, tree 9feb5317fa27b3d6c0c78424f2e8b7189a43d46f (`trial/t57-cut1`), fetched by its full sha and read back before the run; my 383485a8 is an ancestor. Run alone, 10:38 to 11:07 AM MT, by /tmp/closer/cut-check.sh; the build in /dev/shm; Chromium 156.0.8078.48. Nothing pushed, nothing written. Free 10,759 MB after.
+
+| Check | Exit | MEASURED |
+|---|---|---|
+| `node pipeline/art/pack.mjs --check` | 0 | 73 parts, 6 packs, 47 sheets, 3,224 frames, whole; items 56 pictures, the menus' 2, whole |
+| The common pack | | 301 frames, common-0.webp 2048x1924, file 4,255,190 B |
+| The ledger's peak (`measure()`) | | 289,127,689 B |
+| `node pipeline/assets-rows.mjs` | 0 | 1,072 table rows, 0 stand more than once |
+| The wing's four rows in ASSETS.md | | once each |
+| tests/page/boot-mark-scripts.test.ts | 0 | 9 passed |
+| tests/page/boot-mark.test.ts | 0 | 27 passed |
+| tests/data/assets-rows.test.ts | 0 | 3 passed |
+| tests/world/sheets/held.test.ts | 0 | 3 passed |
+| tests/world/sheets/passed.test.ts | 0 | 3 passed |
+| tests/doorways/rights.test.ts | 0 | 5 passed |
+| tsc | 0 | |
+| build to /dev/shm/after | 0 | |
+| tests/page/boot-mark-check.mjs, three times | 0, 0, 0 | 58 PASS each |
+| tests/doorways/picture-memory-check.mjs (the played check) | 1 | 112 PASS, 8 FAIL; the iPad's highest played 245.1 MB of 290 (the lord's Victory) |
+| The writer `node src/app/doorways/picture-memory.mjs` | 0 | git status after it: 0 files |
+| The writer `node pipeline/art/dev/levels.mjs --write` | 0 | git status after it: 0 files |
+| The writer `node pipeline/assets-rows.mjs --write` | 0 | git status after it: 0 files; `git diff` 0 lines |
+
+THE EIGHT FAILS OF THE PLAYED CHECK
+- FIVE, the played row of the prober (named in my hand-in of 383485a8; four there): `the heavy ride holds no tenth of a MB more beside its land than the ledger's row says`: wide 109,875,124 B measured against 108,957,620 in the row, 917,504 apart; upright phone 120,901,548 against 119,984,036, 917,512 apart; sideways phone 117,985,188 against 117,067,684, 917,504 apart (the line stands twice in the log); iPad 115,896,248 at end_run_confirm against 115,474,356 in the row at chest/chest_open, 421,892 apart. The 917,504 B are the wing's rows in the common sheet. The mend is the prober's `--write` on the last cut.
+- THREE, OF THE STORED KIND, iPad: `a change of level is ridden by the game's own road (judged/la1-1-none-seed-20261202-ipad.json, 48170 steps: LA1.1 to its end, on defeat; run.victory.next pressed, then defeat ...)`, and its two followers (`through the change by Next ... the page never holds the lists of two levels`; `the peak through the change by Next`). The stored ride ends LA1.1 on defeat with the movers in and the rides anew not yet in. The same ride is why the iPad's row is 421,892 and not 917,504 apart: its chest moment holds 115.6 MB where it held 116.4 on my sha. On 383485a8 these three passed (115 PASS, 4 FAIL).
+
+NOT RUN on this head: the whole list, bitmaps-check, lost-context, the first load's bytes.
+
 ## BOTH PICTURES OF A REGULAR FROM LEVEL 6 ON: A MEASURE, READ ONLY, NO SHA (the lead's order of 9:35 AM MT Dec 7; mailed 9:39 AM MT, clock read)
 
 The question: the plan wants the tougher forms to arrive one role at a time beside plain ones (game-plan/ENEMIES-behaviours.md l.717 to l.719); the list today names ONE picture of a regular a level (src/world/sheets/levels.ts l.110, `needsOf`). What does a level cost that lists BOTH?
@@ -45,6 +76,8 @@ UNKNOWN: the iPad's played peak with both listed (not played).
 A SECOND CORRECTION (owed in my next mail to the lead): the mail of 9:39 AM said `lands 2 to 8 have no groups in my pack`. Wrong: lands 4, 5, 7 and 8 have a pack of 3 groups each (lands 2, 3 and 6 have no pack). None of them holds a row of a further picture, and MEASURED on the draft below no row of theirs in pipeline/art/LEVELS.tsv moves: the five rows of LA1.6 to LA1.10 are the only ones.
 
 THE DRAFT FOR THE SCENE BUILDER (his mail of 9:50 AM MT: his `levelLooks` lists a regular twice from the tier on, and his test holds his rows against `needsOf`). MY PICK, built on: a draft pushed so that he can turn his red green before the landing; it is no hand-in and rides no round. `agent/world-sheets-both-draft` e1b73cbf4aa1c535f6220870b6cea5f64c3fdf63, ONE commit over 383485a8: levels.ts (`needsOf` names a regular in the picture 1 and, from `tier2_from_level` on, in the picture 2 too, in that order), groups.test.ts, LEVELS.tsv, PACK.md, PICTURE-MEMORY.tsv. MEASURED on it: red first 3 failed, 26 passed (groups.test.ts); after the cure tests/world/sheets/, tests/app/, tests/doorways/rights.test.ts, tests/scenes/level/level-looks.test.ts, picture.test.ts and tests/world/bodies/tougher-level.test.ts 129 files, 1,962 passed, 0 failed, 1 todo (tougher-level red once for its proof pictures not written out in my sparse tree, 6 passed alone once they were); tsc 0; the ledger's peak 289,668,361 B, PASS, the same as the sum; its played row 246.2 -> 246.8 MB of 290. NOT RUN on it: the whole list, the build, the boot check, the played ride. The real sha is made anew over the landed main on the lead's landing mail.
+
+THE FLOORS BUILDER'S ASK OF 10:46 AM MT (the pillars' repeat cut in over his 670593e1: the colours of 126 px of solid_pillar_b and 223 px of solid_pillar_c, no alpha, no size, no anchor), answered 10:53 AM MT, all STATED: 2,113 frames, 194,865,296 B once loaded (+32,768 B, la1-0 2048x2032 to 2048x2036, the two tufts' dry figure of 6:08 AM); the pillars move no lay and no sheet's size, only the file bytes and sha256 of la1-0.webp (UNKNOWN until packed); the card about 289,160,457 B, with both pictures listed about 289,701,129 B.
 
 THE CROWS (the scene builder's find): `needsOf` names `enemy_la1_carrion_crow_swarm` a regular on LA1.5 to LA1.10 and the director bears it as form `event`, which the scene draws in the first picture. No fault and no byte today: the pack holds ONE row of it (form regular, picture 1), my need of picture 2 falls back to it and his form `event` falls to the same row (`partsOfShown`). A ROW FOR LATER: when a tougher flock is painted (ENEMIES-behaviours.md l.121), the list would load it whether or not the scene draws it.
 
