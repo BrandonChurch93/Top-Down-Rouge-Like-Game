@@ -38,6 +38,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `gate-pass.ts` | A body that passes a gate: `passerOf` (the one reading of `Enemy.passesGates`), `gatePassStrays` (the guard) |
 | `sent.ts` | A helper its boss sends or stands still: `sentTo`, `harmlessAt`, `pausedAt` (the one readings of `Enemy.goTo`, `harmlessUntil`, `pausedUntil`), `sentStrays` (the guard) |
 | `maker.ts` | The maker of a mark: `NO_MAKER`, `makerOf` (the one reading of `Hazard.ownerId`), `makerStrays` (the guard) |
+| `director-words.ts` | The words two modules share in a bag: `DIRECTOR_WORDS`, `lessonOf`, `ringGapAt`, `crossingAt`, `promisedBodies`; `CARRY_WORDS`, `carryOf`, `carryBack`; `directorWordsStray` (the guard) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 | `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded`. O199: `hitPlace` (where a mark's or a shot's hit on the knight comes from), `riderHitPosStrays` (the guard of `riderHit.pos`) |
 
@@ -1411,3 +1412,14 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - PICK (`world.ts`, at `edges`; the order: "WorldItem.edges, or line as edges; your pick, say which"): a word of its own beside `line`. To undo: take the field out; the listing is then a second `line`.
 - Who: the scene's builder lists the item, drops `h.owner === 'enemies'` at his `maker` and fills `riderBox` in his view; the marks' painter paints the two edges and asks the two boxes. No line of theirs is moved here.
 - Held by `tests/sim/contract/world-mark-edges.test.ts` (15 tests). Red first: 9 of 15 and tsc 12 lines (51c365fd).
+
+### The words two modules share in a bag: `director-words.ts` (Dec 7, 2026, 12:26 AM MT; OWED O433, O43, O44 and O1884, the row of `pending` and `crossing`; the lead's yes of Dec 6, 10:05 PM MT)
+
+- WHY: the enemies read six words of the director's own bag by a typed string (`lessonUntil`, `lessonRole`, `lessonTold`, `gap`, `crossing`, `pending`), and the director carries two words of a withdrawn elite's bag (`left`, `note`): stand-ins that named themselves, each waiting on a word of the contract. No player meets any of it.
+- THE NAMES: `DIRECTOR_WORDS` (the director writes, the enemies read) and `CARRY_WORDS` (the enemies write, the director carries).
+- THE ONE READINGS: `lessonOf(state)` (the beat that runs: its end, its role, whether its first tell was seen; `ENEMIES-behaviours.md` l.38, l.646), `ringGapAt(state, tick)` (`BALANCE.md` l.326), `crossingAt(state, tick)`, `promisedBodies(state)`, `carryOf(enemy)` and `carryBack(enemy, carry)` (`ENEMIES-bosses.md` l.71).
+- THE GUARD (`directorWordsStray(state)`): each of the six, where the bag holds it, has its form. A row of the bed.
+- NO HASH MOVES, by this or by the owner's turning: the words lie where they lay, in the form they had. Held on the real loop by `tests/sim/integration/director-words-ride.test.ts`: at every call of the enemies in the bed's kiter's ride to the first ring (it meets a lesson's beat with its role and its tell, a warning's promise and a ring's gap) each reading says what the enemies' line of today says, and a ride that asks the readings is the ride that asks none.
+- PICK (`director-words.ts`, its head; `work/OWED.md` O433: "A field of the contract (A's) would replace three reads"): readers over the bag and not fields of the state, since `lessonUntil` and `gap` lie in the bag from tick 0 and a field would move the hash of every stored ride. To undo: give the state the fields and turn the bodies of these functions alone.
+- Who: the enemies' builder turns his six reads (`src/sim/enemies/index.ts`: `promisedBodies`, `openBook`, `capOf`, the body's first tick twice; `hand.ts`, `inLesson`) and the director's two (`src/sim/director/index.ts`, `withdrawElites` and the return) into calls. No line of his is moved here.
+- Held by `tests/sim/contract/director-words.test.ts` (15 tests) and `tests/sim/integration/director-words-ride.test.ts` (2 tests). Red first: 6584e785 (17 of 17 red, tsc 4 lines) and 96015691 (the ride lengthened to the first ring, the bed's kiter its rider: 17 of 17 red).
