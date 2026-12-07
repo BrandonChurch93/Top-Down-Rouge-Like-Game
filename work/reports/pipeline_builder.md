@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 8:45 AM MT: MY OWN ASK SET RIGHT: the safety after a reward no longer stands on the luck of one hit (code d8e5fc36, over the hand-in 088bfbd0; no ride added, no data moved)
+
+**WHAT WAS WRONG IN 088bfbd0 (mine, found by reading my own tests for asks that stand on one seed's luck):** the second half of the `overlay_safety_s` test, "the nearest hit of the ride lands exactly the setting later", held on this seed because 3 of 14 closes were followed by a hit on the first tick it could land. That is luck: when another builder's work moves the spawns, none may land so, and the test would go red with no fault in the game. It is the lesson of the Keg's seed (7:26 AM today), and I wrote the same kind of ask an hour later.
+
+**THE CURE, one file (`tests/data/first-level-end-in-play.test.ts`, 14 tests as before):** "no longer than the setting" is asked now of every close, by the game's own word and not by a lucky hit: the contract's `safetyUntil` (src/sim/contract/types.ts: "No hit of any kind lands before this tick") stands, after the step that closes a hand or a chest, at the larger of where it stood before and the close's tick plus the setting. Of use: at one close at the least the reward's own safety is the one that holds him. The ask in play stays: the first hit after a close lands no sooner than the setting. How many land on the first tick is printed, not asked.
+- MEASURED, seed 1: 15 closes; at 12 of them the reward's own safety holds him (at 3 a safety after a hit ends later); 14 followed by a hit before the next close; the nearest 24 ticks after, 3 on the first tick.
+- SHOWN ABLE TO FAIL both ways on a scratch copy (removed): 30 ticks asked falls ("the 4. close that a hit followed: expected 29 to be greater than or equal to 30"); 23 asked falls ("the close on tick 490: expected 514 to be 513").
+- THE SAME QUESTION ASKED OF `safety_after_hit_s` in tests/data/rider-hit-push-in-play.test.ts ("the nearest two hits lie exactly the setting apart"): MEASURED by a scratch count (removed), 69 of the 136 gaps of seed 1 and 48 of the 77 of seed 2 are exactly the setting. That is a knight in a crowd, not luck; left as it is.
+- The other asks of today (the experience curve, the gems) hold at every step of the ride and need nothing of the ride but that it is won, which the file's first test asks.
+
+**MEASURED on d8e5fc36's tree, the own list alone (8:39:30 to 8:44:01 AM MT; no other run beside it):** data:check 0, plan-values 0, tsc 0, build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 107 files, 553 passed, 0 failed, 0 skipped; the pipeline's own tests 288 of 288. The whole npm test NOT run (the lead's rule). src/data untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7).
+
 ## Dec 7, 2026, 8:34 AM MT: two asks more on the whole first level's one ride: the gems by their settings and the safety after a reward (code 3c11d023, over the hand-in a31d7ad4; no ride added, no data moved)
 
 **WHY:** the lead's YES of 8:21 AM to my next ("more such asks with no new ride: the gem values of BALANCE.md l.947, overlay_safety_s after a hand closes"). One file touched, `tests/data/first-level-end-in-play.test.ts` (14 tests, 12 before). No file of the game is touched; src/data is untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7); no stored ride is moved or stored.
