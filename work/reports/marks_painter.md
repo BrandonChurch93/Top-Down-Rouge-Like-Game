@@ -4,6 +4,66 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 105: O1883, THE THREE KEYS OF THE BRIAR SNAG'S HARMLESS FADE, HELD SHEETS, NOTHING WIRED (Dec 7, 2026; written 2:10 AM MT, clock read)
+
+The row: the mapper's O1883 (11:37 PM MT Dec 6: "the snag's harmless fade is drawn, not ruled; you draw the three
+fade keys"), built as the lead ordered marks on Dec 5, 3:56 AM MT: red first, on a dev lay that hands the word by
+hand, a sheet to the lead first, wired after his look. Branch `agent/world-marks-snag-fade`, over main
+82bb60995024b81c7349015be89c2c66b506280a (round T55).
+
+WHAT IT HOLDS, a rev a thing.
+- 080295a1a RED: `tests/world/marks/fade-keys.test.ts`, MEASURED 9 failed of 9.
+- 13f2392c0 the painter: `FADE` in `src/world/marks/numbers.ts`; `fadeKeyOf`, `fadeByHand` and `fadeKey` in
+  `src/world/marks/paint.ts`; a tenth clause of the test (no piece of a key is a block), red on the first numbers
+  (1 failed, 9 passed), green on these: MEASURED 10 passed of 10.
+- 180fa775f the dev lay: `src/world/marks/dev/snag-lay.ts`, `snag-hand.ts`, `snag-still.mjs`, `snag-sheet.py`;
+  `dev/pack.ts` and `dev/pack-state.ts` learn the lay `snag` and the fade handed by hand.
+- this rev: the two sheets under `assets-src/marks/proof/` and this section.
+
+NOTHING IS WIRED. `FADE.inGame` is false: the game's row lays a patch in its fade as it stood live. On main
+nothing hands `keptUntil` to a patch; the scene builder's O1898 (his head c97c7aa18a990f8d47bdd5030c63e1ed2dbf8ecb,
+read by gh api, not merged here) does, with `endAt` the rules' end tick and `keptUntil` the first tick listed no
+more. The flip of the one flag waits on the lead's look and rides with O1898, never before it.
+
+THE LOOK (PICKS, mine until ruled; each marked at `FADE` in numbers.ts).
+- Three keys, each worn a third of the fade, a step and no tween (game-plan/ENEMIES-behaviours.md l.543 "0.30 s
+  harmless fade; tips unhook, fold and become flat leaf scraps", l.544 "3 / 1 / 3 overlay keys"). The count is
+  read from the data card by the test, the fade's length from the item's own two ticks.
+- Key 1, tips unhook: each arc has let go of the rim and lost a quarter of its length. Key 2, fold: shorter,
+  its line two thirds as broad. Key 3, flat leaf scraps: a slender lozenge along the circle, its line half as broad.
+- Full strength on every key: the fade is told by shape, as every neutral cue (no strength under 1).
+- Only a neutral patch on a whole circle with the plain broken rim fades by keys; every other shape is as it was.
+- A snag dropped before its end gets no fade: the scene's pick (O1898), followed.
+
+MEASURED (alone on this machine, niced, on the tree of 180fa775f; this rev adds two pictures and this file).
+- The marks list (tests/world/marks and the eight files beside it, with tests/engine-math.test.ts and
+  tests/no-clock.test.ts): 174 files; 3007 passed / 0 failed / 0 skipped; 134.37 s. Log out/work/marks/run/fade-list.log.
+- tsc --noEmit: exit 0, no line. npm run build: exit 0.
+- The sheets, by the script before it wrote (snag-sheet.py, refuse_equal): every two cells of a row differ, 20
+  pairs a window; the px that are not the bare floor's fall from state to state: computer 2844, 2153, 1147, 441;
+  upright phone 4143, 3145, 1656, 629. The farthest changed px lies at 1.01, 0.86, 0.78, 0.73 of the snag's radius.
+- Free space 9.5 GB.
+
+NOT RUN: the whole npm test (the lead, 3:36 AM MT Dec 6). Stored rides: NOT PLAYED. No film. The game itself: the
+sheets are HELD, a dev page with the fade handed by hand, drawn in software (SwiftShader); the GPU is UNKNOWN.
+
+WHAT A FRESH EYE WOULD FAULT (looked at: the computer sheet whole at about 55 percent, its cells so at about 165
+percent; the upright phone's first three cells at 300 percent and their true-size cells at 100 percent).
+- One thing reads as another: over the three keys the pieces also stand a little nearer the middle (1.01 to 0.73
+  of the radius), so at true size the fade can read as the ring drawing in and not as briars letting go.
+- One thing reads as another: key 3's lozenges read as small gems or arrowheads more than as leaf scraps; at
+  true size on the computer each is some 6 px long, three dark specks.
+- Flat or plastic material: hard two-colour shapes on a painted floor, as the live cue is; nothing of a briar in them.
+- Does not match the approved picture: UNKNOWN, there is no approved picture of this fade; the floor is land 1's
+  (no pack of land 2, the snag's land, stands under public/assets).
+- Flicker or pop, motion that stutters: UNKNOWN on a still; three steps of 0.10 s each are a pop by design.
+
+NOT DONE: the Hex-Cross Root Glyph's fade (game-plan/ENEMIES-elites.md l.143; the scene lists it on in no head);
+a strip of the game through a snag's fade (waits on O1898 in a head and on the flag); the same on land 2's floor.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+
 ## MARKS 103: THE CURE OF MY FIVE TEST FILES THAT THE SCENE'S FLIP OF THE EDGES SHOWED RED: A FILTER WHERE THE ROWS ARE COUNTED, TESTS ALONE, NO PAINTER TOUCHED (Dec 7, 2026; written 1:14 AM MT, clock read)
 
 The scene builder's mail of 1:08 AM MT: his flip of MARK_EDGES_LISTED stands on

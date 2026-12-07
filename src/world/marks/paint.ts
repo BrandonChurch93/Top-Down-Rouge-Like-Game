@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -1346,6 +1346,34 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
  * family's own form.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
+  warningOf(it, sink, FADE.inGame);
+}
+
+/**
+ * The row `warning` by hand, with the keys of a neutral patch's harmless fade laid (numbers.ts, FADE; the
+ * mapper's row O1883): for the tests and the dev page, while `FADE.inGame` is false (a sheet to the lead
+ * first). Nothing of the game calls it.
+ */
+export function fadeByHand(it: WorldItem, sink: WorldSink): void {
+  warningOf(it, sink, true);
+}
+
+/**
+ * The key of its harmless fade an item wears at the tick `now` (numbers.ts, FADE.keys): -1 where it is in no
+ * fade (the rules still list it: no `keptUntil`; `now` before its `endAt`; no tick said; a last tick that
+ * is not after its end). The share of the fade that is spent is `now` less `endAt` over `keptUntil` less
+ * `endAt` (the scene's row O1898), and each key is worn for the same share of it; a tick at or after
+ * `keptUntil`, which the scene lists no more, wears the last key and never one that is not there.
+ */
+export function fadeKeyOf(it: WorldItem, now: number | undefined): number {
+  const end = it.endAt;
+  const until = it.keptUntil;
+  if (now === undefined || end === undefined || until === undefined || !(until > end) || !(now >= end)) return -1;
+  const keys = FADE.keys.length;
+  return Math.max(0, Math.min(keys - 1, Math.floor(((now - end) * keys) / (until - end))));
+}
+
+function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
   // PICK (addendum 029 rule 6: the line is for the row hazard, "warnings stay as built"; the contract: `line`
   // is absent on every other kind, and "an item with line is never painted as the mark's fill"): an item of
   // this row that carries the word all the same lays nothing, so no warning is ever painted whole above the
@@ -1379,7 +1407,9 @@ export function warning(it: WorldItem, sink: WorldSink): void {
     }
     const form = formOf(it, card);
     // The aura's pale inside is a word of its own in the data's picks (numbers.ts, PICK 33); every other form's is the cue's off-white.
-    brokenMark(card, into, it.look === SOLID_LOOK ? SOLID.tan : form === 'aura' ? NEUTRAL.aura : NEUTRAL.inner, form, it.t, it.form === 'live', form === 'aura' ? auraClear(it) : 0);
+    // A neutral patch in its harmless fade (numbers.ts, FADE): the key of this tick, where the keys are asked.
+    const key = fade && it.look === NEUTRAL_LOOK ? fadeKeyOf(it, sink.now) : -1;
+    brokenMark(card, into, it.look === SOLID_LOOK ? SOLID.tan : form === 'aura' ? NEUTRAL.aura : NEUTRAL.inner, form, it.t, it.form === 'live', form === 'aura' ? auraClear(it) : 0, key);
     return;
   }
   dangerOf(it, sink);
@@ -1450,6 +1480,26 @@ function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: n
 }
 
 /**
+ * A key of a neutral patch's harmless fade (numbers.ts, FADE; game-plan/ENEMIES-behaviours.md l.543: "tips
+ * unhook, fold and become flat leaf scraps"): each of the cue's arcs as one piece under its own middle, at
+ * the key's share of the live line's radius, of the live arc's length and of the line's breadth: an arc, or
+ * a lozenge that lies along the circle. Every piece lies inside the footprint and none at its middle.
+ */
+function fadeKey(card: { readonly x: number; readonly y: number; readonly r: number }, live: CueLine, key: (typeof FADE.keys)[number], lap: number): void {
+  const rim = card.r - live.wide / 2;
+  // The key's own line: the cue's, its breadth and its dark edge at the key's share.
+  const c: CueLine = { ...live, wide: live.wide * key.line, dark: live.dark * key.line };
+  const r = rim * key.at;
+  const long = CUE.arcDeg * RAD * rim * key.long;
+  if (!(r > 0) || !(long > 0)) return;
+  for (let i = 0; i < CUE.arcs; i++) {
+    const mid = CUE.firstDeg * RAD + (TURN * i) / CUE.arcs + (CUE.arcDeg * RAD) / 2;
+    if (key.leaf) cueLozenge(c, card.x + Math.cos(mid) * r, card.y + Math.sin(mid) * r, mid + HALF, -long / 2, long / 2, (c.wide * FADE.broad) / 2, lap);
+    else cueArc(c, card.x, card.y, r, mid - long / r / 2, mid + long / r / 2);
+  }
+}
+
+/**
  * A mark that hurts no rider, as the broken rim of its footprint: the tell of a thing that will stand solid
  * (game-plan/ENEMIES-behaviours.md l.562, the Sand Ridges: "neutral broken tan bracket bounds a 1.50 L ridge
  * ... No arrows, red fill or glow spilling outside the footprint"; "Keep the bracket static", l.563) and the
@@ -1482,7 +1532,7 @@ function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: n
  *     turning and drawing in over the tell ("broken rings rotate toward the centres").
  * `t` is the share of the tell gone and `live` the strike, as the item says them: no clock of the painter's.
  */
-function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: number, live: boolean, clear = 0): void {
+function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: number, live: boolean, clear = 0, fade = -1): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, false, sink.pixelL);
   const line = (room: number): CueLine | null => {
@@ -1570,6 +1620,12 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
     const band = card.hole > 0 ? card.r - card.hole : card.r;
     const c = line(band);
     if (!c) return;
+    // The plain rim of a whole circle in its harmless fade: the key's pieces in the arcs' place (fadeKey).
+    const key = whole && form === 'plain' && fade >= 0 ? FADE.keys[Math.min(fade, FADE.keys.length - 1)] : undefined;
+    if (key) {
+      fadeKey(card, c, key, lapOf(sink));
+      return;
+    }
     arcs(card.r - c.wide / 2, 0, c);
     // The hole's rim, where the band holds two lines and floor between them; its arcs stand between the outer ones.
     if (card.hole > 0 && band > c.wide * 2) arcs(card.hole + c.wide / 2, TURN / CUE.arcs / 2, c);

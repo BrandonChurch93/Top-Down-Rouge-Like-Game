@@ -40,6 +40,8 @@ import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
 import { sparkCard } from './spark-lay';
+import { fadeKeyLaid, fadeOver, fadesHanded } from './snag-hand';
+import { snagCard } from './snag-lay';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -94,6 +96,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
+  // The snag's fade by hand (dev/snag-hand.ts): asked of the lay `snag` alone, with `fade`.
+  fadeOver(asked.lay === 'snag' && asked.fade !== undefined ? { tick: asked.fade, ticks: snagCard().fadeTicks } : null);
   // `still`: the picture held still (dev/cut.ts, MARKS 60): the player's Screen shake handed as none; a dev
   // page's own setting, the game's is the player's (game-plan/GAME-PLAN-settings.md l.35).
   (scene as { setScreenShake?: (pct: number | null) => void }).setScreenShake?.(asked.still === true ? STILL : null);
@@ -199,6 +203,14 @@ const packDev = {
   sparkCard(): { name: string; radius: number; hz: number; delay: number; strike: number } {
     const card = sparkCard();
     return { name: card.name, radius: card.radiusL, hz: card.hz, delay: card.delayTicks, strike: card.strikeTicks };
+  },
+  /** How many patches the page laid in a fade since it began, and the key the last one wore (dev/snag-hand.ts). */
+  fadesHanded,
+  fadeKeyLaid,
+  /** Of the lay `snag` (dev/snag-lay.ts): the snag's radius in L, the rules' ticks in a second, how many its tell, its live time and its fade last. */
+  snagCard(): { name: string; radius: number; hz: number; tell: number; live: number; fade: number } {
+    const card = snagCard();
+    return { name: card.name, radius: card.radiusL, hz: card.hz, tell: card.tellTicks, live: card.liveTicks, fade: card.fadeTicks };
   },
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,
