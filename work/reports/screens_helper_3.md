@@ -2,6 +2,30 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 9:21 PM MT: THE BANNER of the boss warning by the plan as written (its own sha, for the round after T55)
+
+HEAD: see the mail. Branch agent/screens-3-banner: the red 3781310e0, the cure 78a71a58, the side on the half unit 774e81396, the merge 287a898fd of the T55 hand-in 88849a65.
+
+HEARD: the lead's 8:19 PM MT: "THE BANNER, both picks YES, the plan as written (game-plan/SCREENS-run.md l.948 [...]): (a) the bound is the ROOM between the slots, the name never under its size, the room grows, then a second line; (b) on the iPad alone a name that misses one line at its size and holds on one line one step down (26 pt, the kind word size) stands there on one line, a name that step does not hold keeps two lines at full size, no name under the kind word size; [...] the four fifths of T50 goes. Red first, its own sha after the got-away notice, not inside it." His 9:13 PM MT: "The banner for the round after T55: yes".
+
+THE RULE AS BUILT (src/ui/line-break.ts `platedWords`, lent; tables in src/ui/name-plates.json):
+- THE ROOM is read from the file, no width typed: about the window's middle, inside the design box, clear by the shape's `gap_min` of every piece of the top row pinned to a side that stands in the rows of the taller banner (`roomAbout`). MEASURED: computer 934, iPad 420, sideways phone 362, upright phone 361 units: the planner's own rooms (his files `warning_longest_name_*`).
+- THE SIDE of a one-line plate: a corner stud's end (the kit's register, `plateRooms(...).studs`) and the air of the table (`clear["banner.danger"]`: computer 10.5, touch 7.9, MEASURED from the carried banners wider than their bar; the iPad and the sideways phone have no such banner and share the upright's: PICK, the plan names no figure), laid on the carry's half unit: 44.5, 28.5, 22.5, 22.5 units. These are the sides the planner's module lays (research/round7/compose/screens/boss_warning.py `side`), STATED from reading it; MEASURED only by the carried plates, which the rule gives again to half a unit for their own samples.
+- ONE LINE at full size where the name (or the kind word's row, if wider) and two sides are no wider than the room; the plate as wide as that asks, taken up to the half unit, never shorter than the bar (`least`: 625, 400, 296, 199, held by the test to the carried bars), never wider than the room, about the file's middle.
+- THE iPad ALONE (`step`): else one line at the kind word's size, read from the file's kind word, where that holds.
+- ELSE TWO LINES at full size on the taller plate, as wide as the room, the same top and middle; what hangs under moves down as before.
+- ADDED BY A RED OF AN OLD CLAUSE (tests/ui/warning-plate.test.ts "the kind word is one size in a window"): the plate is never too narrow for the kind word at its size in the room the register names for it. One name meets it: DREAD GREAT ROC on the upright phone, plate 257 units where the name alone asks 252.5.
+
+MEASURED (tests/ui/warning-room.test.ts, 6 clauses, 3,072 layings = 128 names in 24 files): names on one line of 128: computer 114, iPad 97 (33 of them a step down), sideways phone 110, upright phone 110; on two lines: computer 14, iPad 31, sideways 18, upright 18. The planner's module states for the iPad 64 at 30, 33 at 26, 31 on two lines, and for the upright phone 110 and 18: the same. Before the cure the smallest name stood at 0.800 of its size; now none under its size but the iPad's 33 at the kind word's size (0.867).
+
+A FIGURE THAT MOVED WHILE I BUILT: with the side NOT on the half unit the iPad gave 32 and 32 (GIANT BATTERING RAMMER an eighth of a unit short of one line at 26). Reading the planner's `side` showed his is laid on the half unit; 774e81396 does so.
+
+MY OWN OLD CLAUSES MOVED (written by me in T50, no other owner's): tests/ui/warning-plate.test.ts two clauses and tests/ui/plated-words.test.ts three clauses that named four fifths now state the same things by the rule of the room. tests/ui/warning-names.test.ts "no name is set under four fifths" is left: still true, the weaker floor.
+
+STILLS (not committed): out/work/g3/bn3, three names (GIANT BOAR RAIDER, GIANT BATTERING RAMMER, DREAD GIANT DUNE SCORPION), Text 100 and 150, four windows, before (line-break.ts of 1e7a891a = main 6315bbcc's banner) and after (774e8139). Four sheets `banner_<window>_main-6315bbcc_1e7a891a-to-774e8139.png`, made by a script that proves each pair differs; a pair that is the same still pixel for pixel is shown once and labelled so (the iPad's and the sideways phone's GIANT BOAR RAIDER: the plate was the bar's width and stays). LOOKED AT by me, all four. Text 100 and 150 are the same picture of the banner in every pair (the name and the kind word do not grow with Text size).
+
+NOT DONE: no reader has measured it again; the kit's row for two lines on the taller banner is his.
+
 ## Dec 6, 2026, 8:54 PM MT: the table of parts made again for the kit's cap.stick (the ONE sha for T55, in the place of 1e7a891a)
 
 HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). Over 1e7a891a: the merge e8901597a of the kit builder's a81b0c39db09adffd774b9eba7decd0c68809003 (cap.stick, the stick cap of the first lesson for a controller; over main 6315bbcc; no conflict), then `src/ui/part-edges.json` made again by `python3 tests/ui/fit/part-edges.py`.
