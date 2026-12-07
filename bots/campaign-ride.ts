@@ -22,7 +22,7 @@ import type { CampaignRule, CardScore, Cited, LevelFacts, ModelCampaign, TargetR
 import { readTargetsMore } from './bands';
 import { playRun } from './play';
 import type { SimLike } from './play';
-import { makeMind } from './policy';
+import { RIDES_WITH, makeMind } from './policy';
 import { campaign, ownsRevive, ranksBought, riderStart } from './riders';
 import type { Campaign, CampaignRide } from './riders';
 import { median, rateInterval, readLr93 } from './stats';
@@ -233,7 +233,7 @@ export function playAttempt(setup: CampaignSetup, ask: AttemptAsk, part: { index
     if (part !== null && i % part.of !== part.index) return;
     try {
       const run: SimLike = setup.sim.createSim!(structuredClone(start), seed, CAP_ROW, setup.sim.buildModules(), { data: setup.data, buildCommit: setup.buildCommit });
-      const mind = makeMind({ data: setup.data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord });
+      const mind = makeMind({ ...RIDES_WITH, data: setup.data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord });
       const tell = teller();
       const fights: FightSight[] = [];
       const record = playRun(run, mind, {

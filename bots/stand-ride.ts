@@ -19,7 +19,7 @@ import { levelsSetup, rideWindows } from './levels-ride';
 import type { LevelsSetup, RideWindow, WindowRule } from './levels-ride';
 import { MODEL_FILE, readModelSeeds } from './plan';
 import { STEP_GUARD } from './play';
-import { decide, makeMind } from './policy';
+import { RIDES_WITH, decide, makeMind } from './policy';
 import { riderStart } from './riders';
 import { median } from './stats';
 
@@ -116,7 +116,7 @@ export function standRide(setup: LevelsSetup, level: LevelId, window: RideWindow
   const tell = barView.teller();
   const start: RunStart = { ...riderStart('none', { level, view: barView.start, modelWay: false, data }), fieldZoomStart: zoom };
   const run = sim.createSim!(structuredClone(start), seed, window.capRow, sim.buildModules(), { data, buildCommit: setup.buildCommit ?? '' });
-  const mind = makeMind({ data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord: false });
+  const mind = makeMind({ ...RIDES_WITH, data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord: false });
   const state = run.state;
   const hz = data.stepHz;
   const ride: StandRide = { window: window.name, seed, way, zoom, fell: false, deathS: null, firstHitS: null, leastGapS: null, healthAt: [], kills: 0, runLevel: 0, firstCard: null, by: {}, moved: false, steps: 0 };

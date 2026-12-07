@@ -1,7 +1,8 @@
 // The boss's body in the rider's sums of where a heading takes him (the lead's ruling of Dec 7, 2026, 4:11 AM
 // MT: "(2) THE BOSS BODY: where a heading takes him is where a boss body leaves him, as bots/solids.ts does for
 // the field solids ... behind a switch of its own, OFF as the default ... red first, on the policy alone"). The
-// switch is MindOptions.bossBody (bots/policy.ts), off when absent. What it answers (work/reports/
+// switch is MindOptions.bossBody (bots/policy.ts), off when absent, and on in every rider a file of bots/ makes
+// (RIDES_WITH; his ruling of 5:20 AM MT). What it answers (work/reports/
 // riders_builder.md, RIDERS-AZ): he took the gap in the middle of the Powder Badger's four rings for clear
 // ground and the body that fills it for nothing, rode a ring he had read at the Badger and was held at its body
 // inside the ring (game-plan/ENEMIES-bosses.md, card Bo3: "There is no room beside it that a rider can count
@@ -13,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { cos, sin } from '../../src/core/math';
 import { STEER_GRID, ZOOM_NONE, addEnemy, addHazard, makeFixture } from '../../src/sim/contract/index';
 import type { Enemy, State, Vec } from '../../src/sim/contract/index';
-import { OWN, goalOf, makeMind, ridesTo, steerOf } from '../../bots/policy';
+import { OWN, RIDES_WITH, goalOf, makeMind, ridesTo, steerOf } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
@@ -66,11 +67,27 @@ function scene(fight = true): { state: State; boss: Enemy; reach: number; rim: n
 const straight = (state: State, reach: number, s: Vec): Vec => ({ x: state.rider.pos.x + (s.x / STEER_GRID) * reach, y: state.rider.pos.y + (s.y / STEER_GRID) * reach });
 
 describe('the boss\'s body: where a heading takes him is where the body leaves him (the switch bossBody)', () => {
-  it('is off when it is not named, and no file of bots/ but the policy names it', () => {
+  it('is off in a mind made with no word of it, and no file of bots/ but the policy names it', () => {
     expect(mindOf().bossBody).toBe(false);
     const dir = resolve(__dirname, '../../bots');
     const naming = readdirSync(dir).filter((f) => /\.(ts|mjs)$/.test(f) && readFileSync(resolve(dir, f), 'utf8').includes('bossBody'));
     expect(naming).toEqual(['policy.ts']);
+  }, LOOP_MS);
+
+  // The lead's ruling of Dec 7, 2026, 5:20 AM MT: "(2) bossBody: GOES ON for every rider the tables are made by
+  // ... ONE more sha over bd54a2cc that turns it on where the riders are made, red first".
+  it('is on in every rider a file of bots/ makes: each makes him with RIDES_WITH, which turns this switch on and no other', () => {
+    expect(RIDES_WITH).toEqual({ bossBody: true });
+    expect(makeMind({ ...RIDES_WITH, data, seed: 1, score, recipes, modelWay: false, lord: false }).bossBody).toBe(true);
+    expect(makeMind({ ...RIDES_WITH, data, seed: 1, score, recipes, modelWay: false, lord: false }).keptArc).toBe(false);
+    const dir = resolve(__dirname, '../../bots');
+    const count = (text: string, word: string): number => text.split(word).length - 1;
+    const makers = readdirSync(dir)
+      .filter((f) => /\.(ts|mjs)$/.test(f) && f !== 'policy.ts')
+      .map((f) => ({ file: f, text: readFileSync(resolve(dir, f), 'utf8') }))
+      .filter((f) => count(f.text, 'makeMind(') > 0);
+    expect(makers.length).toBeGreaterThan(0);
+    for (const f of makers) expect(count(f.text, 'makeMind({ ...RIDES_WITH, '), f.file).toBe(count(f.text, 'makeMind('));
   }, LOOP_MS);
 
   it('the scene is what it says: the body lies inside one look ahead, and the straight place east lies past its middle', () => {
