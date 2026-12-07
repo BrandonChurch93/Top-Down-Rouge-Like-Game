@@ -1,5 +1,52 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 45b, for the cut of T54: SOUND 45 over the data's 0a0c299f, whose view holds B137's three start lines; the pairing stands no cue ahead (Dec 6, 2026; written 5:31 PM MT, the clock read)
+
+The order. The lead, 5:03 PM MT: "the data builders 0a0c299fa6bf4d21269ba02c4e0e0ec352680ea4 lays B137 as three
+lines ... ONE sha over 0a0c299f (fetched by its full sha) that makes the three lines, has pairing-ahead.json
+back at {} and tests/sound whole green, with its figures in my mail by 5:35 PM; it then takes the place of
+028a7420." The data builder, 5:02 PM: over his sha with main's src/sound, tests/sound/pairing.test.ts is red
+twice.
+
+Commits over 028a7420 (SOUND 45), on a line of its own that is merged into agent/sound after this hand-in:
+41bab2a9 (the merge of 0a0c299f, fetched by its full sha with 4.4 GB free; it carries main d76bc4f5 and the
+data's other rows), df516459 (src/sound/pairing-ahead.json back at {} by its maker, SOUND_PAIRING_WRITE=1, never
+by hand), and this report. One file of mine moved: src/sound/pairing-ahead.json. src/data/MANIFEST.json is
+moved by the data's merge, not by me. SOUND 46 (1c759bd1, the rides of the second seed and of the away rider
+kept alive) is NOT in this sha: it is not measured whole yet.
+
+MEASURED (alone on this machine, niced, but where I say otherwise):
+- THE HANDED TREE df516459, one chain from 5:05:50 PM: tsc 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files passed, 253 passed, 0 failed, 0 skipped,
+  413.53 s, ended 5:13:00 PM (439 kinds on 16 rides, 304 heard, 135 deaf; 22 listed); npm run build 0, ended
+  5:13:29 PM. "SOUND pairing: 1356 cues by the data's view; 0 ahead of it; triggers of the sound the view does
+  not name: none; triggers of the view the sound does not name: none". Free disk 4.4 GB; git status clean.
+  Beside its first minute (tsc): one name-only git diff and a write of this draft outside the clone. This
+  report is the one file that differs from the measured tree.
+- Her four rides (tests/sound/buzz.test.ts, 8 passed): as at SOUND 45 below, the locks made by the test.
+- THE DEEP FILE on df516459 (SOUND_DEEP=1), the chain's last step, 5:13:29 to 5:31:23 PM: 13 passed, 0 failed,
+  64 rides, 1,071.61 s (1,205 kinds, 784 heard, 421 deaf; 22 listed). Beside its last
+  minutes: the write of this report.
+
+NOT RUN:
+- The whole npm test (the lead's rule).
+- SOUND_KEPT=1, SOUND_REST=1, SOUND_REST_KEPT=1 on this sha (SOUND_KEPT=1 rode 69e259c8: SOUND 45 below).
+- 9338cc8b, the sender of the lock: on no head I hold.
+THROWN AWAY: the run of SOUND_KEPT_AWAY=1 on fd9b1121 (SOUND 46), begun 4:51:59 PM, killed by me at 5:05:16 PM
+for this order: no count of it stands.
+
+PICKS: none new (51 in src/sound and tests/sound, as at SOUND 45).
+
+A LINE OF MINE THAT WAS STALE: "the gate has no SOUND_DEEP step" (my NOT DONE of many revs, SOUND 45 below
+too). tools/gate.mjs l.130 holds the step (read on this head; it stood on 7e5612b0 already). The row is done.
+
+NOT DONE:
+- SOUND 46 (O362's last part): built and pushed as 1c759bd1, SOUND_SEED=1 measured green on it (15 passed, 32
+  rides, 651.08 s, 4:40:31 to 4:51:24 PM, alone); SOUND_KEPT_AWAY=1 and the chain owed; it rides the round
+  after T54.
+- As before: O361 (B247, B668 wait on the scene); the Level Up cue waits for Brandon's letter;
+  sound_skipped_fade_ms is read by nothing; the ride of 9338cc8b when it stands on a head I hold.
+
 ## SOUND 45: the Mosquito Queen's wing buzz (B137) is cut at every lane's lock: it starts at her entry and comes back at each strike; a watch over every ride for an end of a loop undone on its own tick (Dec 6, 2026; written 4:36 PM MT, the clock read)
 
 The order. The lead, 12:49 PM MT: "B137 (Bloodfen Mosquito Queen buzz) is never cut ... red first, your pick asked
