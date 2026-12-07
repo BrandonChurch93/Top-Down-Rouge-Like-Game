@@ -92,7 +92,9 @@ describe('a mark the scene lists a second time for its pale line is one mark', (
     const two = Object.create(model) as SceneModel;
     two.list = (state: State, alpha: number) => {
       const rows = model.list(state, alpha);
-      if (rows.some((r) => (r as unknown as WorldItem).line === true)) return rows;
+      // The listing once more as the mark's EDGES over the weapons' shapes says `line` too (the scene's flip of
+      // MARK_EDGES_LISTED, src/scenes/level/kinds.ts, DrawItem.edges): it is not the pale line above the bodies.
+      if (rows.some((r) => (r as unknown as WorldItem).line === true && r.edges !== true)) return rows;
       return [...rows, ...rows.filter((r) => r.kind === 'hazard').map((r) => ({ ...r, line: true }))] as typeof rows;
     };
     return two;
@@ -112,7 +114,8 @@ describe('a mark the scene lists a second time for its pale line is one mark', (
     model.reset();
     state.clock.tick = tick;
     model.tick(state, []);
-    const rows = twice(model).list(state, 0.5).filter((r) => r.kind === 'hazard') as unknown as WorldItem[];
+    // Less the edges' listing (above): the mark and its pale line.
+    const rows = twice(model).list(state, 0.5).filter((r) => r.kind === 'hazard' && r.edges !== true) as unknown as WorldItem[];
     expect(rows).toHaveLength(2);
     expect(rows.map((r) => r.line === true)).toEqual([false, true]);
   });
