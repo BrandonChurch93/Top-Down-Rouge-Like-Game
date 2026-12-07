@@ -16,7 +16,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { SHOW_PEAK, findMoment } from '../../tools/lib/judged-find.mjs';
-import { chestShowOf, firstChestFault, firstChestSeen, firstChestShowAt, recordRide, traceOf, waitingRun, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { chestShowOf, firstChestFault, firstChestSeen, firstChestShowAt, raisesOf, recordRide, traceOf, waitingRun, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { configWindows } from '../../tools/lib/views-read.mjs';
 import * as bots from '../../bots/index';
 import { createCore } from '../../src/app/core';
@@ -404,6 +404,35 @@ describe('what the recorder hands the riders', () => {
     expect(d.runs[0]!.waitsFirstChest).toBe(true);
     expect((d.runs[0]!.state as State).meta.seed).toBe(cfg.seed);
   });
+  it('makes the rider\'s mind with the switches every rider of bots/ rides with (RIDES_WITH), whether the ride waits or not', async () => {
+    // The lead's ruling of Dec 7, 2026, 5:54 AM MT: "the makers whose rides are STORED or SHOWN take RIDES_WITH
+    // too ... tools/lib/judged-ride.mjs is yours: spread it into its makeMind". The switches are bots/policy.ts's
+    // as they stand there, none named here, and the list may stand empty (the lead's word of 7:18 AM MT): so
+    // the riders' module is doubled with a switch of this test's own, which no mind of bots/ knows, and the
+    // recorder must hand it on as it would any switch of the list.
+    expect(typeof (bots as { RIDES_WITH?: unknown }).RIDES_WITH).toBe('object');
+    const own = { aSwitchOfThisTest: true };
+    const start = await windowStart(rules, cfg, bots.WINDOW_NAME);
+    for (const waits of [false, true]) {
+      const asked: Record<string, unknown>[] = [];
+      const double = {
+        ...bots,
+        RIDES_WITH: { ...bots.RIDES_WITH, ...own },
+        makeMind: (options: Parameters<typeof bots.makeMind>[0]) => { asked.push(options as unknown as Record<string, unknown>); return bots.makeMind(options); },
+        playRun: () => ended,
+      };
+      const doubledRules = { sim, data, load: async (file: string) => (file === 'bots/index.ts' ? double : modules[file]!) };
+      await recordRide(doubledRules, io, { level, rider: bots.RIDER_NAMES[0]!, seed: cfg.seed, start, ...(waits ? { waitsFirstChest: true } : {}) });
+      expect(asked.length, `waits ${waits}`).toBe(1);
+      expect(asked[0], `waits ${waits}`).toMatchObject({ ...bots.RIDES_WITH, ...own });
+      // The ride's own words stand over a switch of the same name: the seed asked is the seed the mind is made with.
+      expect(asked[0]!.seed, `waits ${waits}`).toBe(cfg.seed);
+    }
+    // A module of riders that names no list is refused by name: a recorded ride is never made without it unseen.
+    const { RIDES_WITH: _none, ...bare } = bots;
+    const bareRules = { sim, data, load: async (file: string) => (file === 'bots/index.ts' ? bare : modules[file]!) };
+    await expect(recordRide(bareRules, io, { level, rider: bots.RIDER_NAMES[0]!, seed: cfg.seed, start })).rejects.toThrow(/gives no RIDES_WITH/);
+  });
 });
 
 describe('a ride of the first level that waits, through the real rules to the end of its first chest, and the app\'s own play of it', () => {
@@ -459,6 +488,11 @@ describe('a ride of the first level that waits, through the real rules to the en
     const waited = again.firstChest;
     expect(waited).toEqual({ id: waited!.id, step: unwaited!.step, places: unwaited!.places, reveal: true, due: unwaited!.due, held: 0, stood: unwaited!.due });
     expect(firstChestFault(waited)).toBeNull();
+    // The play of a kept ride (raisesOf, of `--ride`) reads the first chest in its own pass as the trace does: of
+    // the ride that waited and of the one that did not.
+    expect(raisesOf(rules, replay, { chestShow: show }).firstChest).toEqual(waited);
+    expect(raisesOf(rules, today, { chestShow: show }).firstChest).toEqual(unwaited);
+    expect(raisesOf(rules, replay).firstChest).toBeNull();
     expect(seen.opened, 'the ride opens no chest before its end').toBeGreaterThanOrEqual(0);
     expect(seen.gone, 'the first chest of the ride is never collected').toBeGreaterThan(seen.opened);
     // The chest is a plain one on a new save, so the show is the whole one and the summary follows it.

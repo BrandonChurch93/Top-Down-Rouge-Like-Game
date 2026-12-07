@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, ROUTES_ASKED, SEAM, WINDOWS, answersTaken, chestOwnPress, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gateLine, gatePairs, gateRecord, keysOf, padScript, riderDir, routesOf, sideArgs, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, ROUTES_ASKED, SEAM, WINDOWS, answersTaken, chestOwnPress, landLine, landRides, landsPlace, axesOf, firstLaunchInput, liveRiderEntry, focusFollower, gateLine, gatePairs, gateRecord, keysOf, padScript, riderDir, routesOf, sideArgs, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import * as policy from '../../bots/policy';
 import { Focus } from '../../src/app/inputs/intents';
 import { Stream, hashString } from '../../src/core/rng';
 import { STEER_GRID, firstRideStart } from '../../src/sim/index';
@@ -156,6 +157,20 @@ describe('the gate of a phase (--gate N)', () => {
     // A run's own folder for the rider it bundles: no two runs side by side write one file.
     expect(riderDir(1)).not.toBe(riderDir(2));
     expect(riderDir(1).startsWith(`${OUT}/`)).toBe(true);
+  });
+
+  it('makes the live rider\'s mind with the switches every rider of bots/ rides with (RIDES_WITH), read from bots/policy.ts', () => {
+    // The lead's ruling of Dec 7, 2026, 5:54 AM MT ("the makers whose rides are STORED or SHOWN take RIDES_WITH
+    // too") and the riders' line of 5:56 AM MT (tools/playproof.mjs, the live rider's makeMind). The rider is
+    // bundled for the page from this text; the switches are bots/policy.ts's as they stand, none named here.
+    expect(typeof (policy as { RIDES_WITH?: unknown }).RIDES_WITH).toBe('object');
+    const text = liveRiderEntry('../../..') as string;
+    expect(text).toContain("import { RIDES_WITH, decide, makeMind } from '../../../bots/policy';");
+    expect(text).toContain("import { buildData } from '../../../src/sim/index';");
+    // One mind is made in it, and the switches are spread into it before the ride's own words.
+    expect(text.split('makeMind(').length - 1).toBe(1);
+    expect(text).toContain('mind = makeMind({ ...RIDES_WITH, data, seed: o.seed, score: o.score, recipes: o.recipes, modelWay: false, lord: o.lord });');
+    expect(text).toContain('window.__proofRider = {');
   });
 
   it('says the gate\'s line from the record alone: the word, the pairs passed of the pairs owed, the two times', () => {

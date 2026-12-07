@@ -6,7 +6,7 @@
 // game is typed.
 import { describe, expect, it, vi } from 'vitest';
 import { SEAM } from '../../tools/playproof.mjs';
-import { CLIP, CLIP_ROUTES, viewLacks } from '../../tools/lib/views-read.mjs';
+import { CLIP, CLIP_ROUTES, ROUTE_LEVEL_SECOND, viewLacks } from '../../tools/lib/views-read.mjs';
 import { rideTakenWords, routeSource, routeWords, taken } from '../../tools/views.mjs';
 
 /**
@@ -78,30 +78,34 @@ const times = (n: number, word: string): string[] => Array.from({ length: n }, (
 
 describe('a view that is a clip of a route', () => {
   const route = CLIP_ROUTES[0] as string;
-  const whole = { window: 'phoneUpright', route, seed: 7, lengthSeconds: 2 };
+  // A level of the cases' own: no level of the game.
+  const whole = { window: 'phoneUpright', route, seed: 7, level: 'L', second: ROUTE_LEVEL_SECOND, lengthSeconds: 2 };
 
   it('names a route the proof rides, and the list of them holds no other', () => {
     expect(CLIP_ROUTES.length).toBeGreaterThan(0);
     for (const name of CLIP_ROUTES) expect(Object.keys(SEAM.routes)).toContain(name);
   });
 
-  it('is whole with its window, its route, its seed and its length: it needs no level, second or replay', () => {
+  it('is whole with its window, its route, its seed, the level its route enters, that level\'s first second and its length: it needs no replay', () => {
     expect(viewLacks({ name: CLIP, kind: 'clip', view: whole }, WINDOWS)).toEqual([]);
   });
 
   it('lacks what it does not name, and a route the list does not hold is named with the list', () => {
-    expect(viewLacks({ name: CLIP, kind: 'clip', view: { window: 'phoneUpright', route } }, WINDOWS)).toEqual(['seed', 'lengthSeconds']);
+    expect(viewLacks({ name: CLIP, kind: 'clip', view: { window: 'phoneUpright', route } }, WINDOWS)).toEqual(['seed', 'level', 'second', 'lengthSeconds']);
+    expect(viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, level: null, second: null } }, WINDOWS)).toEqual(['level', 'second']);
     const lacks = viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, route: 'nowhere' } }, WINDOWS);
     expect(lacks).toHaveLength(1);
     expect(lacks[0]).toContain('nowhere');
     for (const name of CLIP_ROUTES) expect(lacks[0]).toContain(name);
   });
 
-  it('is of a clip alone, and never with a replay, a second or a level of its own', () => {
+  it('is of a clip alone, never with a replay of its own, and of no second of its level but the first', () => {
     expect(viewLacks({ name: 'still1', kind: 'still', view: { ...whole, level: 'L', second: 1 } }, WINDOWS).join(' ')).toMatch(/route/);
     expect(viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, replay: 'a.json' } }, WINDOWS).join(' ')).toMatch(/replay/);
-    expect(viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, second: 3 } }, WINDOWS).join(' ')).toMatch(/second/);
-    expect(viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, level: 'L' } }, WINDOWS).join(' ')).toMatch(/level/);
+    const later = viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, second: ROUTE_LEVEL_SECOND + 3 } }, WINDOWS);
+    expect(later).toHaveLength(1);
+    expect(later[0]).toContain(`second ${ROUTE_LEVEL_SECOND}`);
+    expect(later[0]).toContain(String(ROUTE_LEVEL_SECOND + 3));
   });
 
   it('may name the ride its level is ridden by, as the path of a replay, and a clip of a replay names none', () => {
