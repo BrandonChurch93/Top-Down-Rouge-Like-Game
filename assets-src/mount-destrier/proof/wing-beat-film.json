@@ -1,5 +1,5 @@
 {
- "note": "MADE BY assets-src/mount-destrier/wing-beat-film.mjs. THE FILM IS NOT COMMITTED (scratch under out/work/rider/film/; it goes with the mail). Every picture is the game's own of one tick of a ride by the rules, cut round him, with the sweep's tick told to the painter by the proof page; in the game as it stands the wing rests folded.",
+ "note": "HAND-SET (not a player's ride). MADE BY assets-src/mount-destrier/wing-beat-film.mjs. THE FILM IS NOT COMMITTED (scratch under out/work/rider/film/; it goes with the mail). Every picture is the game's own of one tick of a ride by the rules, cut round him, with the sweep's tick told to the painter by the proof page; in the game as it stands the wing rests folded.",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "window": "wide screen",
@@ -60,5 +60,17 @@
   756
  ],
  "pictures": 230,
- "seconds": 3.8333333333333335
+ "seconds": 3.8333333333333335,
+ "handSet": {
+  "by": "assets-src/mount-destrier/hand-set.py",
+  "note": "HAND-SET (not a player's ride): the films named here are NOT COMMITTED and none was made anew or changed: they went with their mail and their scratch is gone. Their pictures carry no line of words; this record is where they say it."
+ },
+ "playersRide": false,
+ "handed": {
+  "startOf": "replays/la1-1-none-seed-0.json",
+  "starter": "saints_ray",
+  "seed": 4,
+  "said": "the whole start of replays/la1-1-none-seed-0.json (its view, its level, its cap row) with saints_ray in the place of its starter and the seed 4 in the place of its own; the stick held by the automated rider of bots/policy.ts, who takes saints_ray whenever a hand offers it, and let go from tick 3206 to tick 3426; no state written by hand",
+  "replay": "out/work/rider/sweep/ride.json (scratch, never committed: made anew by node assets-src/mount-destrier/wing-sweep-ride.mjs)"
+ }
 }

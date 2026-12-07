@@ -23,6 +23,10 @@ The sheet sets the two side by side. The script stops with NOT PROVEN unless
 It measures ON THE STILLS how many pixels the telling changes and for how many ticks the game's light of the sweep
 is on the ground. Writes proof/wing-sweep.json and the sheet under proof/ (JPEG of quality 92; 3,000,000 B or more
 stops it).
+
+NO PLAYER'S RIDE: what this script makes hangs on wing-sweep-ride.mjs (tests/sim/cards/outside-rides.list.ts). After
+it, `python3 assets-src/mount-destrier/hand-set.py` lays HAND-SET and the facts line (playersRide: false) into its
+record and its sheet's title; tests/world/rider/hand-set.test.ts is red until then.
 """
 import json, os, shutil, sys, tempfile
 import numpy as np
