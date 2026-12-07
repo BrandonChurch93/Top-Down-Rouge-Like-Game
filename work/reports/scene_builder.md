@@ -47,8 +47,8 @@ scene-t55 417597d0 - 1500x4133.png", 2,118,661 B, sha256 1c8130ec3311acf8ef65f0f
   wall), one of them stands behind the Warlord's own body and is all but hidden, the other two are small pale
   shapes beside a full-strength boss; on the phone ONE guard shows on that tick, a faint shape by a ruin. (2) The
   guards are far smaller than the Warlord: a "row of six" does not read as a row at the first step in either
-  window. (3) In the lane's pale wash (mid march) a guard loses about half its contrast against a guard on the
-  red. (4) The phone's mid march pane holds the knight's hit flash and a number over the band: the ride's, not
+  window. (3) In the lane's pale wash (mid march) a guard reads weaker to my eye than a guard on the red (not
+  measured). (4) The phone's mid march pane holds the knight's hit flash and a number over the band: the ride's, not
   the sheet's.
 - NOT DONE: no film; the first step with all six showing (the rules do not lay them there); the Reduce motion look.
 
