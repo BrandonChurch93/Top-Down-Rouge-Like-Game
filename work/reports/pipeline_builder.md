@@ -2,6 +2,16 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 2:54 AM MT: no other test of mine steers off the grid; the first chest of a later run in play (code ebc565434 on b85bfc13; no data moved by this rev)
+
+**The same fault looked for in every test of mine.** MEASURED by a search of tests/data: 7 `steer` inputs in all; 5 are the standing knight's (0, 0); the 2 that steer are on the grid (`first-level-defeat-in-play.test.ts` l.97, `caught-runner-in-play.test.ts` l.117). No other test of mine steered, so none had the fault.
+
+**`tests/data/first-level-end-in-play.test.ts`, 9 tests (one new):** exact rules D2 (l.49) is the first run's alone (BALANCE.md l.1055: "later runs and later chests roll as usual"). The same start with the first run behind it (`firstRun: false`), ridden to its first chest opened, about 4 s: the count it holds is the count its stored gold is the gold of. MEASURED, seed 1: opened at 126.4 s, holds 1, stored 60. In the first run the same chest holds 3 for the same 60 (`first_chest_rank_count`; the test of 2:21 AM prints "opened 3 for 60"), which is what this ask would fail on: so the two tests together hold D2 from both sides. NOT RED FIRST; no scratch copy was run for this one, the first run's own print is the showing.
+
+My NEXT of 2:49 AM ("the chests' count of a first run on seeds where the first chest is a 150") is not needed: seed 1 is already the telling case (3 items for a chest that stored the gold of 1).
+
+**MEASURED on this tree, alone, 2:50:23 to 2:53:22 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; own list 105 files, 528 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole npm test NOT run (the lead's rule). The data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved by this rev.
+
 ## Dec 7, 2026, 2:48 AM MT: A FAULT OF MINE MENDED (the defeat test's knight rode at the least speed); a caught Runner in play; the lord level's third gold runner (code a0b873207 on fd59f054; no data moved by this rev)
 
 **THE FAULT, mine, found by me while reading the boss roles builder's measure test.** A `steer` holds whole numbers on the contract's grid (src/sim/contract/inputs.ts l.10 to l.13, `STEER_GRID`; the rider rounds what it is given, src/sim/rider/index.ts l.1976). My `tests/data/first-level-defeat-in-play.test.ts` of the revs 944816d2 to fd59f054 gave the cosine and the sine themselves, so the game took a tilt of one step of the grid. MEASURED now: that knight did ride his circle, at the game's least speed (`steer_min_speed_ratio`), and came 1.8 L from his start at the farthest; at full tilt he comes 7.6 L. What I wrote of him in the mails of 1:36, 1:56 and 2:07 AM ("a circling knight") was true in the letter and wrong in what it let a reader think: he was nearly a standing knight. No figure of those mails was wrong as a figure: each is that slow knight's, and the test prints the same ones still. No assertion was wrong: every one held the plan's sum.
