@@ -1094,6 +1094,27 @@ export const FADE = {
   inGame: true,
 } as const;
 
+// THE FADE AT A CUT END OF A MARK'S EDGE LINES (the lead's order of Dec 7, 2026, 3:12 AM MT: "where a line
+// of a mark is cut at a box (the knight, the maker) it ends square today, a stump. The cut ends in a fade
+// over a short length, the length named where your other lengths are named (no bare number in the code)").
+// The lines are those of the edges' listing above the weapons (paint.ts, edgesOf), which are left out of the
+// knight's box and of the maker's (the order of Dec 6, 2026, 10:03 PM MT; game-plan/ENEMIES-lords.md l.31,
+// "draw marks above weapon effects, never over the rider"). No line of the plan names a fade of a mark's
+// line, its length or its steps; no approved picture shows one.
+// PICK EDGE_FADE (the lead looks at its sheet before it rides):
+//   `inLines`: the fade's length, in breadths of the mark's two edge lines together (the dark edge and the
+//     pale one as this picture lays them: paint.ts, widths), so it grows with every setting and every window
+//     that widens the lines and holds no length of its own.
+//   `steps`: how many strengths the line wears on that length, each on an equal share of it. A seam's shapes
+//     are flat (src/contracts/world.ts, WorldSink.add: one colour, one strength), so a fade is steps; each
+//     step is one more laying of the lines, and so few.
+//   The strengths fall by equal steps from the whole line to nothing at the box: step k of `steps`, counted
+//     from the box, is worn at k parts of `steps` + 1. Both lines, and a hole's side line, fade alike.
+//   WHERE: outside the box alone. Inside it nothing is laid, as ruled; the fade is the last `inLines` of
+//     the line before the box, measured straight out from the box's sides (its corners stay square).
+// To undo: `steps` 0 lays the cut as it was, square at the box.
+export const EDGE_FADE = { inLines: 3, steps: 3 } as const;
+
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
 // table of src/data carries a tan; research/round6/tools/mark_paint.py l.69, the palette `neutral` of the
 // fixtures the bracket was drawn with: graphite `#30343C`, off-white `#DEDFDD` and, as its third and fourth,
