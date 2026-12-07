@@ -257,7 +257,7 @@
       "hold": "menus"
     },
     "art.defeat.knight": {
-      "file": "kit/art.defeat.knight.png",
+      "file": "kit/art.defeat.knight.webp",
       "size": [
         410,
         153
@@ -279,7 +279,7 @@
       "hold": "over"
     },
     "art.defeat.knight.sword": {
-      "file": "kit/art.defeat.knight.sword.png",
+      "file": "kit/art.defeat.knight.sword.webp",
       "size": [
         410,
         194
@@ -355,7 +355,7 @@
       "hold": "menus"
     },
     "art.title.rider": {
-      "file": "kit/art.title.rider.png",
+      "file": "kit/art.title.rider.webp",
       "size": [
         792,
         543
@@ -435,7 +435,7 @@
       "hold": "menus"
     },
     "badge": {
-      "file": "kit/badge.iron.png",
+      "file": "kit/badge.iron.webp",
       "size": [
         79,
         72
@@ -543,7 +543,7 @@
       "hold": "run"
     },
     "badge.iron": {
-      "file": "kit/badge.iron.png",
+      "file": "kit/badge.iron.webp",
       "size": [
         79,
         72
@@ -1222,7 +1222,7 @@
       "hold": "run"
     },
     "base.knight": {
-      "file": "kit/base.knight.png",
+      "file": "kit/base.knight.webp",
       "size": [
         123,
         45
@@ -1285,7 +1285,7 @@
       "hold": "run"
     },
     "button.danger": {
-      "file": "kit/button.danger.png",
+      "file": "kit/button.danger.webp",
       "size": [
         676,
         204
@@ -1447,7 +1447,7 @@
       "hold": "run"
     },
     "button.dock": {
-      "file": "kit/button.dock.png",
+      "file": "kit/button.dock.webp",
       "size": [
         1112,
         240
@@ -1682,7 +1682,7 @@
       "hold": "run"
     },
     "button.seat": {
-      "file": "kit/button.seat.png",
+      "file": "kit/button.seat.webp",
       "size": [
         241,
         236
@@ -1731,7 +1731,7 @@
       "hold": "menus"
     },
     "button.second2": {
-      "file": "kit/button.second2.png",
+      "file": "kit/button.second2.webp",
       "size": [
         1242,
         222
@@ -2073,7 +2073,7 @@
       "hold": "run"
     },
     "cap.trigger.wide": {
-      "file": "kit/cap.trigger.wide.png",
+      "file": "kit/cap.trigger.wide.webp",
       "size": [
         1405,
         462
@@ -2539,7 +2539,7 @@
       "hold": "run"
     },
     "chip": {
-      "file": "kit/chip.unselected.png",
+      "file": "kit/chip.unselected.webp",
       "size": [
         652,
         156
@@ -2578,7 +2578,7 @@
       "hold": "menus"
     },
     "chip.selected": {
-      "file": "kit/chip.selected.png",
+      "file": "kit/chip.selected.webp",
       "size": [
         655,
         156
@@ -2608,7 +2608,7 @@
       "hold": "menus"
     },
     "chip.unselected": {
-      "file": "kit/chip.unselected.png",
+      "file": "kit/chip.unselected.webp",
       "size": [
         652,
         156
@@ -2838,7 +2838,7 @@
       "hold": "run"
     },
     "field.text": {
-      "file": "kit/field.text.png",
+      "file": "kit/field.text.webp",
       "size": [
         969,
         154
@@ -2917,7 +2917,7 @@
       "hold": "run"
     },
     "flourish.rule": {
-      "file": "kit/flourish.rule.png",
+      "file": "kit/flourish.rule.webp",
       "size": [
         1185,
         72
@@ -2941,7 +2941,7 @@
       "hold": "over"
     },
     "frame.page.corners.t2": {
-      "file": "kit/frame.page.corners.t2.png",
+      "file": "kit/frame.page.corners.t2.webp",
       "size": [
         1500,
         800
@@ -2962,7 +2962,7 @@
       "hold": "over"
     },
     "frame.page.rails.t1": {
-      "file": "kit/frame.page.rails.t1.png",
+      "file": "kit/frame.page.rails.t1.webp",
       "size": [
         1499,
         800
@@ -3021,7 +3021,7 @@
       "hold": "run"
     },
     "header.bar": {
-      "file": "kit/header.bar.png",
+      "file": "kit/header.bar.webp",
       "size": [
         1363,
         216
@@ -3105,7 +3105,7 @@
       "hold": "run"
     },
     "icon.achievement.all_six_ablaze": {
-      "file": "kit/icon.achievement.all_six_ablaze.png",
+      "file": "kit/icon.achievement.all_six_ablaze.webp",
       "size": [
         228,
         228
@@ -3125,7 +3125,7 @@
       "hold": "menus"
     },
     "icon.achievement.bound_in_union": {
-      "file": "kit/icon.achievement.bound_in_union.png",
+      "file": "kit/icon.achievement.bound_in_union.webp",
       "size": [
         228,
         228
@@ -3145,7 +3145,7 @@
       "hold": "menus"
     },
     "icon.achievement.dawnbringer": {
-      "file": "kit/icon.achievement.dawnbringer.png",
+      "file": "kit/icon.achievement.dawnbringer.webp",
       "size": [
         228,
         228
@@ -3165,7 +3165,7 @@
       "hold": "menus"
     },
     "icon.achievement.forge_master": {
-      "file": "kit/icon.achievement.forge_master.png",
+      "file": "kit/icon.achievement.forge_master.webp",
       "size": [
         228,
         228
@@ -3185,7 +3185,7 @@
       "hold": "menus"
     },
     "icon.achievement.keeper_of_the_bestiary": {
-      "file": "kit/icon.achievement.keeper_of_the_bestiary.png",
+      "file": "kit/icon.achievement.keeper_of_the_bestiary.webp",
       "size": [
         228,
         228
@@ -3205,7 +3205,7 @@
       "hold": "menus"
     },
     "icon.achievement.rider_of_every_beast": {
-      "file": "kit/icon.achievement.rider_of_every_beast.png",
+      "file": "kit/icon.achievement.rider_of_every_beast.webp",
       "size": [
         228,
         228
@@ -3225,7 +3225,7 @@
       "hold": "menus"
     },
     "icon.achievement.slayer_of_hosts": {
-      "file": "kit/icon.achievement.slayer_of_hosts.png",
+      "file": "kit/icon.achievement.slayer_of_hosts.webp",
       "size": [
         228,
         228
@@ -3245,7 +3245,7 @@
       "hold": "menus"
     },
     "icon.achievement.unbroken_oath": {
-      "file": "kit/icon.achievement.unbroken_oath.png",
+      "file": "kit/icon.achievement.unbroken_oath.webp",
       "size": [
         228,
         228
@@ -3265,7 +3265,7 @@
       "hold": "menus"
     },
     "icon.achievement.unscathed": {
-      "file": "kit/icon.achievement.unscathed.png",
+      "file": "kit/icon.achievement.unscathed.webp",
       "size": [
         228,
         228
@@ -3385,7 +3385,7 @@
       "hold": "run"
     },
     "icon.book": {
-      "file": "kit/icon.book.png",
+      "file": "kit/icon.book.webp",
       "size": [
         141,
         88
@@ -3436,7 +3436,7 @@
       "hold": "run"
     },
     "icon.castle": {
-      "file": "kit/icon.castle.png",
+      "file": "kit/icon.castle.webp",
       "size": [
         90,
         78
@@ -3498,7 +3498,7 @@
       "hold": "run"
     },
     "icon.chevrons.danger": {
-      "file": "kit/icon.chevrons.danger.png",
+      "file": "kit/icon.chevrons.danger.webp",
       "size": [
         134,
         102
@@ -3681,7 +3681,7 @@
       "hold": "run"
     },
     "icon.crossed_swords": {
-      "file": "kit/icon.crossed_swords.png",
+      "file": "kit/icon.crossed_swords.webp",
       "size": [
         84,
         78
@@ -3723,7 +3723,7 @@
       "hold": "menus"
     },
     "icon.crown": {
-      "file": "kit/icon.crown.png",
+      "file": "kit/icon.crown.webp",
       "size": [
         36,
         23
@@ -3743,7 +3743,7 @@
       "hold": "menus"
     },
     "icon.element.blight": {
-      "file": "kit/icon.element.blight.png",
+      "file": "kit/icon.element.blight.webp",
       "size": [
         186,
         186
@@ -3767,7 +3767,7 @@
       "hold": "over"
     },
     "icon.element.fire": {
-      "file": "kit/icon.element.fire.png",
+      "file": "kit/icon.element.fire.webp",
       "size": [
         186,
         186
@@ -3791,7 +3791,7 @@
       "hold": "over"
     },
     "icon.element.frost": {
-      "file": "kit/icon.element.frost.png",
+      "file": "kit/icon.element.frost.webp",
       "size": [
         186,
         186
@@ -3815,7 +3815,7 @@
       "hold": "over"
     },
     "icon.element.holy": {
-      "file": "kit/icon.element.holy.png",
+      "file": "kit/icon.element.holy.webp",
       "size": [
         186,
         186
@@ -3839,7 +3839,7 @@
       "hold": "over"
     },
     "icon.element.steel": {
-      "file": "kit/icon.element.steel.png",
+      "file": "kit/icon.element.steel.webp",
       "size": [
         186,
         186
@@ -3863,7 +3863,7 @@
       "hold": "over"
     },
     "icon.element.storm": {
-      "file": "kit/icon.element.storm.png",
+      "file": "kit/icon.element.storm.webp",
       "size": [
         186,
         186
@@ -3975,7 +3975,7 @@
       "hold": "run"
     },
     "icon.guide_arrow.elite": {
-      "file": "kit/icon.guide_arrow.elite.png",
+      "file": "kit/icon.guide_arrow.elite.webp",
       "size": [
         112,
         112
@@ -4073,7 +4073,7 @@
       "hold": "run"
     },
     "icon.horse.gold": {
-      "file": "kit/icon.horse.gold.png",
+      "file": "kit/icon.horse.gold.webp",
       "size": [
         123,
         117
@@ -4143,7 +4143,7 @@
       "hold": "run"
     },
     "icon.land_badge.flame": {
-      "file": "kit/icon.land_badge.flame.png",
+      "file": "kit/icon.land_badge.flame.webp",
       "size": [
         71,
         72
@@ -4163,7 +4163,7 @@
       "hold": "menus"
     },
     "icon.land_badge.tower": {
-      "file": "kit/icon.land_badge.tower.png",
+      "file": "kit/icon.land_badge.tower.webp",
       "size": [
         70,
         72
@@ -4183,7 +4183,7 @@
       "hold": "menus"
     },
     "icon.laurel_padlock": {
-      "file": "kit/icon.laurel_padlock.png",
+      "file": "kit/icon.laurel_padlock.webp",
       "size": [
         210,
         77
@@ -4273,7 +4273,7 @@
       "hold": "run"
     },
     "icon.padlock": {
-      "file": "kit/icon.padlock.png",
+      "file": "kit/icon.padlock.webp",
       "size": [
         180,
         232
@@ -4468,7 +4468,7 @@
       "hold": "run"
     },
     "icon.single.card_pair": {
-      "file": "kit/icon.single.card_pair.png",
+      "file": "kit/icon.single.card_pair.webp",
       "size": [
         48,
         45
@@ -4490,7 +4490,7 @@
       "hold": "over"
     },
     "icon.single.chest": {
-      "file": "kit/icon.single.chest.png",
+      "file": "kit/icon.single.chest.webp",
       "size": [
         48,
         37
@@ -4512,7 +4512,7 @@
       "hold": "over"
     },
     "icon.single.winged_heart": {
-      "file": "kit/icon.single.winged_heart.png",
+      "file": "kit/icon.single.winged_heart.webp",
       "size": [
         48,
         34
@@ -4581,7 +4581,7 @@
       "hold": "run"
     },
     "icon.stat.area": {
-      "file": "kit/icon.stat.area.png",
+      "file": "kit/icon.stat.area.webp",
       "size": [
         36,
         33
@@ -4603,7 +4603,7 @@
       "hold": "over"
     },
     "icon.stat.armour": {
-      "file": "kit/icon.stat.armour.png",
+      "file": "kit/icon.stat.armour.webp",
       "size": [
         31,
         36
@@ -4625,7 +4625,7 @@
       "hold": "over"
     },
     "icon.stat.attack_speed": {
-      "file": "kit/icon.stat.attack_speed.png",
+      "file": "kit/icon.stat.attack_speed.webp",
       "size": [
         36,
         34
@@ -4647,7 +4647,7 @@
       "hold": "over"
     },
     "icon.stat.damage": {
-      "file": "kit/icon.stat.damage.png",
+      "file": "kit/icon.stat.damage.webp",
       "size": [
         36,
         36
@@ -4669,7 +4669,7 @@
       "hold": "over"
     },
     "icon.stat.gold": {
-      "file": "kit/icon.stat.gold.png",
+      "file": "kit/icon.stat.gold.webp",
       "size": [
         33,
         36
@@ -4691,7 +4691,7 @@
       "hold": "over"
     },
     "icon.stat.healing": {
-      "file": "kit/icon.stat.healing.png",
+      "file": "kit/icon.stat.healing.webp",
       "size": [
         36,
         36
@@ -4713,7 +4713,7 @@
       "hold": "over"
     },
     "icon.stat.health": {
-      "file": "kit/icon.stat.health.png",
+      "file": "kit/icon.stat.health.webp",
       "size": [
         36,
         33
@@ -4735,7 +4735,7 @@
       "hold": "over"
     },
     "icon.stat.hourglass": {
-      "file": "kit/icon.stat.hourglass.png",
+      "file": "kit/icon.stat.hourglass.webp",
       "size": [
         90,
         113
@@ -4756,7 +4756,7 @@
       "hold": "over"
     },
     "icon.stat.level": {
-      "file": "kit/icon.stat.level.png",
+      "file": "kit/icon.stat.level.webp",
       "size": [
         87,
         102
@@ -4777,7 +4777,7 @@
       "hold": "over"
     },
     "icon.stat.mount_speed": {
-      "file": "kit/icon.stat.mount_speed.png",
+      "file": "kit/icon.stat.mount_speed.webp",
       "size": [
         36,
         36
@@ -4799,7 +4799,7 @@
       "hold": "over"
     },
     "icon.stat.pickup": {
-      "file": "kit/icon.stat.pickup.png",
+      "file": "kit/icon.stat.pickup.webp",
       "size": [
         35,
         36
@@ -4821,7 +4821,7 @@
       "hold": "over"
     },
     "icon.stat.xp": {
-      "file": "kit/icon.stat.xp.png",
+      "file": "kit/icon.stat.xp.webp",
       "size": [
         36,
         36
@@ -4918,7 +4918,7 @@
       "hold": "run"
     },
     "icon.tick": {
-      "file": "kit/icon.tick.png",
+      "file": "kit/icon.tick.webp",
       "size": [
         73,
         66
@@ -4944,7 +4944,7 @@
       "hold": "menus"
     },
     "icon.tick.dark": {
-      "file": "kit/icon.tick.png",
+      "file": "kit/icon.tick.webp",
       "size": [
         73,
         66
@@ -4967,7 +4967,7 @@
       "hold": "menus"
     },
     "icon.turn_left": {
-      "file": "kit/icon.turn_left.png",
+      "file": "kit/icon.turn_left.webp",
       "size": [
         76,
         90
@@ -5167,7 +5167,7 @@
       "hold": "run"
     },
     "light.ray.not_approved": {
-      "file": "kit/light.ray.not_approved.png",
+      "file": "kit/light.ray.not_approved.webp",
       "size": [
         147,
         1024
@@ -5223,7 +5223,7 @@
       "hold": "run"
     },
     "medallion.element": {
-      "file": "kit/medallion.element.png",
+      "file": "kit/medallion.element.webp",
       "size": [
         118,
         120
@@ -5243,7 +5243,7 @@
       "hold": "menus"
     },
     "node": {
-      "file": "kit/node.current.png",
+      "file": "kit/node.current.webp",
       "size": [
         176,
         183
@@ -5324,7 +5324,7 @@
       "hold": "menus"
     },
     "node.current": {
-      "file": "kit/node.current.png",
+      "file": "kit/node.current.webp",
       "size": [
         176,
         183
@@ -5480,7 +5480,7 @@
       "hold": "run"
     },
     "panel.gold": {
-      "file": "kit/panel.gold.png",
+      "file": "kit/panel.gold.webp",
       "size": [
         1283,
         861
@@ -5565,7 +5565,7 @@
       "hold": "over"
     },
     "panel.parchment.ornament": {
-      "file": "kit/panel.parchment.ornament.png",
+      "file": "kit/panel.parchment.ornament.webp",
       "size": [
         216,
         162
@@ -5587,7 +5587,7 @@
       "hold": "over"
     },
     "path.dash": {
-      "file": "kit/path.dash.travelled.png",
+      "file": "kit/path.dash.travelled.webp",
       "size": [
         27,
         11
@@ -5611,7 +5611,7 @@
       "hold": "menus"
     },
     "path.dash.travelled": {
-      "file": "kit/path.dash.travelled.png",
+      "file": "kit/path.dash.travelled.webp",
       "size": [
         27,
         11
@@ -5628,7 +5628,7 @@
       "hold": "menus"
     },
     "pennant.victory": {
-      "file": "kit/pennant.victory.png",
+      "file": "kit/pennant.victory.webp",
       "size": [
         780,
         197
@@ -5648,7 +5648,7 @@
       "hold": "over"
     },
     "picture.mount_aurochs": {
-      "file": "kit/picture.mount_aurochs.png",
+      "file": "kit/picture.mount_aurochs.webp",
       "size": [
         539,
         403
@@ -5671,7 +5671,7 @@
       "hold": "menus"
     },
     "picture.mount_destrier": {
-      "file": "kit/picture.mount_destrier.png",
+      "file": "kit/picture.mount_destrier.webp",
       "size": [
         515,
         401
@@ -5694,7 +5694,7 @@
       "hold": "menus"
     },
     "picture.mount_giant_boar": {
-      "file": "kit/picture.mount_giant_boar.png",
+      "file": "kit/picture.mount_giant_boar.webp",
       "size": [
         522,
         409
@@ -5717,7 +5717,7 @@
       "hold": "menus"
     },
     "picture.mount_gryphon": {
-      "file": "kit/picture.mount_gryphon.png",
+      "file": "kit/picture.mount_gryphon.webp",
       "size": [
         523,
         411
@@ -5740,7 +5740,7 @@
       "hold": "menus"
     },
     "picture.mount_ninth": {
-      "file": "kit/picture.mount_ninth.png",
+      "file": "kit/picture.mount_ninth.webp",
       "size": [
         539,
         383
@@ -5763,7 +5763,7 @@
       "hold": "menus"
     },
     "picture.mount_sabre_cat": {
-      "file": "kit/picture.mount_sabre_cat.png",
+      "file": "kit/picture.mount_sabre_cat.webp",
       "size": [
         495,
         400
@@ -5786,7 +5786,7 @@
       "hold": "menus"
     },
     "picture.mount_war_bear": {
-      "file": "kit/picture.mount_war_bear.png",
+      "file": "kit/picture.mount_war_bear.webp",
       "size": [
         506,
         437
@@ -5809,7 +5809,7 @@
       "hold": "menus"
     },
     "picture.mount_war_wolf": {
-      "file": "kit/picture.mount_war_wolf.png",
+      "file": "kit/picture.mount_war_wolf.webp",
       "size": [
         514,
         358
@@ -5832,7 +5832,7 @@
       "hold": "menus"
     },
     "picture.mount_wingless_drake": {
-      "file": "kit/picture.mount_wingless_drake.png",
+      "file": "kit/picture.mount_wingless_drake.webp",
       "size": [
         539,
         390
@@ -6152,7 +6152,7 @@
       "hold": "run"
     },
     "pips.dot.empty": {
-      "file": "kit/pips.dot.empty.png",
+      "file": "kit/pips.dot.empty.webp",
       "size": [
         61,
         63
@@ -6169,7 +6169,7 @@
       "hold": "menus"
     },
     "pips.dot.filled": {
-      "file": "kit/pips.dot.filled.png",
+      "file": "kit/pips.dot.filled.webp",
       "size": [
         61,
         63
@@ -6252,7 +6252,7 @@
       "hold": "run"
     },
     "plaque.land": {
-      "file": "kit/plaque.land.png",
+      "file": "kit/plaque.land.webp",
       "size": [
         1927,
         681
@@ -6366,7 +6366,7 @@
       "hold": "run"
     },
     "plate.boss_name.tall": {
-      "file": "kit/plate.boss_name.tall.png",
+      "file": "kit/plate.boss_name.tall.webp",
       "size": [
         1809,
         195
@@ -6565,7 +6565,7 @@
       "hold": "run"
     },
     "plate.name.mount": {
-      "file": "kit/plate.name.mount.png",
+      "file": "kit/plate.name.mount.webp",
       "size": [
         1416,
         154
@@ -6793,7 +6793,7 @@
       "hold": "run"
     },
     "plate.wallet": {
-      "file": "kit/plate.wallet.png",
+      "file": "kit/plate.wallet.webp",
       "size": [
         585,
         156
@@ -6866,7 +6866,7 @@
       "hold": "menus"
     },
     "portrait.knight": {
-      "file": "kit/portrait.knight.png",
+      "file": "kit/portrait.knight.webp",
       "size": [
         251,
         251
@@ -6897,7 +6897,7 @@
       "hold": "menus"
     },
     "portrait.mount_aurochs": {
-      "file": "kit/portrait.mount_aurochs.png",
+      "file": "kit/portrait.mount_aurochs.webp",
       "size": [
         195,
         195
@@ -6928,7 +6928,7 @@
       "hold": "menus"
     },
     "portrait.mount_destrier": {
-      "file": "kit/portrait.mount_destrier.png",
+      "file": "kit/portrait.mount_destrier.webp",
       "size": [
         187,
         187
@@ -6959,7 +6959,7 @@
       "hold": "menus"
     },
     "portrait.mount_giant_boar": {
-      "file": "kit/portrait.mount_giant_boar.png",
+      "file": "kit/portrait.mount_giant_boar.webp",
       "size": [
         205,
         205
@@ -6990,7 +6990,7 @@
       "hold": "menus"
     },
     "portrait.mount_gryphon": {
-      "file": "kit/portrait.mount_gryphon.png",
+      "file": "kit/portrait.mount_gryphon.webp",
       "size": [
         177,
         177
@@ -7021,7 +7021,7 @@
       "hold": "menus"
     },
     "portrait.mount_ninth": {
-      "file": "kit/portrait.mount_ninth.png",
+      "file": "kit/portrait.mount_ninth.webp",
       "size": [
         227,
         227
@@ -7052,7 +7052,7 @@
       "hold": "menus"
     },
     "portrait.mount_sabre_cat": {
-      "file": "kit/portrait.mount_sabre_cat.png",
+      "file": "kit/portrait.mount_sabre_cat.webp",
       "size": [
         170,
         170
@@ -7083,7 +7083,7 @@
       "hold": "menus"
     },
     "portrait.mount_war_bear": {
-      "file": "kit/portrait.mount_war_bear.png",
+      "file": "kit/portrait.mount_war_bear.webp",
       "size": [
         209,
         209
@@ -7114,7 +7114,7 @@
       "hold": "menus"
     },
     "portrait.mount_war_wolf": {
-      "file": "kit/portrait.mount_war_wolf.png",
+      "file": "kit/portrait.mount_war_wolf.webp",
       "size": [
         184,
         184
@@ -7145,7 +7145,7 @@
       "hold": "menus"
     },
     "portrait.mount_wingless_drake": {
-      "file": "kit/portrait.mount_wingless_drake.png",
+      "file": "kit/portrait.mount_wingless_drake.webp",
       "size": [
         238,
         238
@@ -7176,7 +7176,7 @@
       "hold": "menus"
     },
     "ring.medallion": {
-      "file": "kit/ring.medallion.png",
+      "file": "kit/ring.medallion.webp",
       "size": [
         411,
         375
@@ -7197,7 +7197,7 @@
       "hold": "over"
     },
     "scroll.thumb": {
-      "file": "kit/scroll.thumb.png",
+      "file": "kit/scroll.thumb.webp",
       "size": [
         36,
         127
@@ -7258,8 +7258,8 @@
         21
       ],
       "status": "fault",
-      "rim": "kit/scroll.track.rim.png",
-      "well_under": "kit/scroll.track.well.under.png",
+      "rim": "kit/scroll.track.rim.webp",
+      "well_under": "kit/scroll.track.well.under.webp",
       "under": 2,
       "from": "assets-src/ui-kit/original/scroll.track.webp",
       "asked_by": [
@@ -7522,7 +7522,7 @@
       "hold": "menus"
     },
     "section.strip.gold": {
-      "file": "kit/section.strip.gold.png",
+      "file": "kit/section.strip.gold.webp",
       "size": [
         864,
         108
@@ -8084,7 +8084,7 @@
       "hold": "run"
     },
     "tag.new": {
-      "file": "kit/tag.new.png",
+      "file": "kit/tag.new.webp",
       "size": [
         240,
         87
@@ -8349,7 +8349,7 @@
       "hold": "run"
     },
     "well.art.chosen": {
-      "file": "kit/well.art.chosen.png",
+      "file": "kit/well.art.chosen.webp",
       "size": [
         564,
         540
@@ -8419,7 +8419,7 @@
       "hold": "run"
     },
     "well.art.field.chosen": {
-      "file": "kit/well.art.chosen.png",
+      "file": "kit/well.art.chosen.webp",
       "size": [
         564,
         540
@@ -8454,7 +8454,7 @@
       "hold": "menus"
     },
     "well.art.field.locked": {
-      "file": "kit/well.art.locked.png",
+      "file": "kit/well.art.locked.webp",
       "size": [
         564,
         540
@@ -8490,7 +8490,7 @@
       "hold": "menus"
     },
     "well.art.locked": {
-      "file": "kit/well.art.locked.png",
+      "file": "kit/well.art.locked.webp",
       "size": [
         564,
         540
